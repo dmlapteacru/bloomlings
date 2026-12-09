@@ -135,10 +135,10 @@ Use case: stylized-concept. Transparent production UI accessory atlas for Blooml
 
 Owner-approved references: `product/previews/wardrobe-scroll-concepts-v1/wardrobe-scroll.png` and `product/previews/leaderboard-wardrobe-concepts-v1/leaderboard.png`. Generated with built-in OpenAI ImageGen. Exact prompts and original generated file paths: `product/previews/meta-shelves-implemented-v1/prompts.json`.
 
-- `meta-wardrobe-stage-v1.png`: transparent stone arch, pedestal and blank family name plate; existing characters remain runtime layers.
+- `meta-wardrobe-stage-v1.png` (archived with the 3D Wardrobe on 2026-12-09, `archive/wardrobe-3d/`): transparent stone arch, pedestal and blank family name plate; existing characters remain runtime layers.
 - `meta-shelf-atlas-v1.png`: shelf, ranking plank, item pedestal and blank caption. Atlas fragments are cropped at runtime; plank and caption use independent nine-slice geometry.
 - `meta-leaderboard-podium-v1.png`: three bases and blank medals, with transparent avatar spaces. Fixed portrait frames and baked name/level plaques were removed through ImageGen so each player's own frame, avatar and badge stay independent.
-- `meta-hats-atlas-v1.png`: all eleven existing catalog hats, rendered only on meta heroes. Original worker/tile variant signals and gameplay cosmetic tints are unchanged.
+- `meta-hats-atlas-v1.png` (archived with the 3D Wardrobe on 2026-12-09, `archive/wardrobe-3d/`): all eleven existing catalog hats, rendered only on meta heroes. Original worker/tile variant signals and gameplay cosmetic tints are unchanged.
 
 Original PNG RGBA bytes and transparency are preserved. `MetaScreenArt` shares crop bounds between Unity, Skia and Android. Dimensions and SHA-256 are recorded in manifest version 6. All names, levels, prices, equipped states and cosmetic IDs are live data, never baked labels.
 

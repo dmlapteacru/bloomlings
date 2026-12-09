@@ -1,5 +1,13 @@
 # Accepted modular hero pipeline
 
+**The 3D Wardrobe is out of the game (the owner, 2026-12-09).** The game ships only the eight
+stock frames listed in `stock-heroes.json` (a front and a three-quarter Home view of each family,
+`StockHeroArt` in the kit); heroes always show their stock look. The outfit frames, their kit data,
+the add-on bake scripts (eyewear, Bloom extras, Sprig / Twig additions, garment finish) and the
+Wardrobe screens are kept under `archive/wardrobe-3d/` with a README on what bringing them back
+needs. `node bake.mjs` refuses to run; the models, references and family bake records below stay
+as the provenance of the stock frames and the profile identities.
+
 All four production identities are **SprigHeroV2, BloomHeroV2, DropHeroV2 and TwigHeroV2**.
 The owner accepted the quartet permanently. Previous hero meshes, experiments, animation
 lab, archived motion frames and their bake scripts have been removed from the current tree.
@@ -13,15 +21,15 @@ items, rigs, clips, UVs, source hashes and rebuild instructions are in:
 - [Bloom V2](models/bloom-v2/README.md)
 - [Drop V2](models/drop-v2/README.md), including the final FBX handoff ZIP
 - [Twig V2](models/twig-v2/README.md)
-- [Sprig and Twig fitted additions](models/wardrobe-additions-v1/README.md): fourteen Head and three Body items
-- [Bloom fitted additions](models/bloom-extras-v1/README.md): seven Head and two Body items
-- [Separate owner eyewear](models/eyewear-v1/README.md): two Face choices for Sprig, Bloom and Twig
+- Archived with the Wardrobe (their models stay here, their bake scripts in `archive/wardrobe-3d/tools/heroanim/`):
+  [Sprig and Twig fitted additions](models/wardrobe-additions-v1/README.md),
+  [Bloom fitted additions](models/bloom-extras-v1/README.md),
+  [separate owner eyewear](models/eyewear-v1/README.md)
 
 Current generation references, including bald modeling bases, are in `references/{family}-v2/`.
 A bald base is never a stock game appearance. Stock Head is Leafy / Petals / NativeDrop /
-Acorn. Separate owner-fitted glasses provide two Face choices for Sprig, Bloom and Twig;
-Drop retains the shared round shape in its family color. Wardrobe combines
-Head, Face, Body and Accessories; Shop has no Cosmetics tab.
+Acorn. The game shows only that stock look; the bottom menu's Wardrobe is a "new looks are
+coming soon" page, and Shop has no Cosmetics tab.
 
 ## Prepare and bake
 
@@ -33,16 +41,14 @@ blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/heroanim/p
 blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/heroanim/prepare-bloom-v2.py
 blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/heroanim/prepare-twig-v2.py
 blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/heroanim/prepare-drop-v2-game.py
-blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/heroanim/prepare-eyewear-v1.py
-blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/heroanim/prepare-bloom-extras-v1.py
-blender -b --factory-startup -t 2 --python-exit-code 1 --python tools/heroanim/prepare-wardrobe-additions-v1.py
-node tools/heroanim/bake.mjs
 node tools/heroanim/check.mjs
 ```
 
-`bake.mjs --only sprig|bloom|drop|twig` rebuilds one frontal family followed by the four
-Home views, the separate eyewear extension and fitted Bloom / Sprig / Twig additions. Each `bake-{family}-v2.mjs` can also run directly. Frontal sprites serve Wardrobe,
-icons and victory. Home uses gentle three-quarter views toward the lotus: Sprig +30°,
+The family bakes (`bake-{family}-v2.mjs`, `bake-home-heroes.mjs`) wrote every outfit layer and
+the kit's `*Data.cs`, which are archived now: do not run them against the client without first
+restoring the archive (`archive/wardrobe-3d/README.md`). A stock frame that has to change is
+re-baked into a work folder and copied over the one file, then `stock-heroes.json` is updated.
+Frontal sprites serve victory and the latch's hero. Home uses gentle three-quarter views toward the lotus: Sprig +30°,
 Bloom 0°, Drop −25°, Twig −30°, in `home-heroes-look.json`. `bake-home-heroes.mjs --review`
 writes the four stock views to ignored work files; normal baking covers every outfit recipe,
 with depth occlusion and garment-aware scarf fits. Identical pixels / crop coordinates share
@@ -55,8 +61,9 @@ achievement medals, No Ads sprites, solo / blank / group fallback art and their 
 Avatar and item IDs, ownership, saved selection and prices are stable.
 
 The background pipeline is independent: `layers.mjs`, `saturation.mjs`, `backdrops.mjs`.
-`check.mjs` verifies the current sources, all runtime sprite hashes and sizes, generated C#,
-references, identity art, Home views and finished backgrounds. Run it before any art commit.
+`check.mjs` verifies the eight stock frames against their bakes and `StockHeroArt`, that the
+frames folder holds nothing else, that the archived outfit frames are whole, and the references,
+identity art, Home bake record and finished backgrounds. Run it before any art commit.
 The separate action / skeletal animation feature remains planned; the old model-specific
 lab has been removed. See [source and rights](SOURCE.md).
 
