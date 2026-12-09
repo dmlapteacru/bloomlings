@@ -64,6 +64,8 @@
       bytes (HeroFrameStore). Found by their names alone, as the backgrounds (PainterBase.HeroMotionPrefix).
     -->
     <AndroidAsset Include="../../client/Assets/Bloomlings/Art/Heroes/Resources/HeroMotion/*.png" Link="Assets/heromotion/%(Filename)%(Extension)" />
+    <!-- The owner's hero video looks (the pilot of 2026-12-09, tools/heroanim/import-hero-video.mjs): palette frames found as hero frames. -->
+    <AndroidAsset Include="../herovideo/*.png" Link="Assets/heromotion/%(Filename)%(Extension)" />
   </ItemGroup>
   <Import Project="../OptimizeAssets.targets" />
   <Import Project="../OnlineServices.props" />

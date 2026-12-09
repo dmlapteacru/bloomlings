@@ -185,6 +185,7 @@ namespace Bloomlings.Client.UI.Design
     public sealed class HomeMotion
     {
         private readonly Dictionary<Family, HeroMotionPlayer> _players = new Dictionary<Family, HeroMotionPlayer>();
+        private readonly Dictionary<Family, HeroVideoPlayer> _videos = new Dictionary<Family, HeroVideoPlayer>();
         private float _nextReaction;
         private int _turn;
 
@@ -193,6 +194,11 @@ namespace Bloomlings.Client.UI.Design
             foreach (Family family in HomeLayers.DrawOrder)
             {
                 _players[family] = new HeroMotionPlayer(family, start - HomeLayers.Phase(family));
+                HeroVideoLook? look = HeroVideo.HomeLook(family);
+                if (look != null)
+                {
+                    _videos[family] = new HeroVideoPlayer(look, start);
+                }
             }
 
             _nextReaction = start + HomeLayers.FirstReaction;
@@ -200,9 +206,17 @@ namespace Bloomlings.Client.UI.Design
 
         public HeroMotionPlayer Player(Family family) => _players[family];
 
+        /// <summary>The hero's video look's player (<see cref="HeroVideo.HomeLook"/>), or null when it has none.</summary>
+        public HeroVideoPlayer? Video(Family family) => _videos.TryGetValue(family, out HeroVideoPlayer? video) ? video : null;
+
         /// <summary>Starts the reactions whose turn came by <paramref name="now"/>.</summary>
         public void Update(float now)
         {
+            foreach (HeroVideoPlayer video in _videos.Values)
+            {
+                video.Update(now);
+            }
+
             while (now >= _nextReaction)
             {
                 Family family = HomeLayers.ReactionOrder[_turn % HomeLayers.ReactionOrder.Count];

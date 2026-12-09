@@ -58,3 +58,14 @@ place, solid blue background, no shadow, no floor, no particles, no motion blur.
 
 Действия: `waves hello with his right hand and smiles`; `does a short happy dance, bouncing and swinging his arms`;
 `breathes gently and blinks, tiny idle sway` (покой).
+
+## В игре (09.12.2026, первый ролик: валентинка, одна запись 10 с)
+
+Ролик владельца (`tools/heroanim/video/sprig-valentine.mp4`, 940×940, 24 к/с) разрезан по кадрам покоя
+(`tools/heroanim/hero-video.json`): покой 1–36 по кругу, «Jump for joy» 37–111 (возврат в покой на кадре 24),
+«Send a heart» 121–211 (возврат на кадре 14); каждое переключение — затухание 0,17 с. Масштаб в ролике стабилен
+(ноги на одной линии все 10 с), подгонка не понадобилась. `node tools/heroanim/import-hero-video.mjs` вырезает синий
+фон и пишет 202 палитровых кадра (10,4 МБ, 27 МиБ в памяти) в `playtest/herovideo/` и таблицу кадров
+`client/Assets/Bloomlings/UI/Design/HeroVideoData.cs`. На главной плейтеста Сприг всегда в этом образе (без покупки);
+нажатие на него открывает пузырь с двумя действиями. Предпросмотр: кадры 284–286, `home-valentine-sprig.jpg`.
+Звук ролика пока не играет. Unity-клиент кадров не несёт (только код).

@@ -145,6 +145,11 @@ namespace Bloomlings.Playtest.Design
             {
                 Kit.Toast(p, new Box(r.Safe.Left, r.Diorama.Top, r.Safe.Right, r.Plaque.Top), toast);
             }
+
+            if (app.HeroMenu is Family menu && app.Overlays.Count == 0)
+            {
+                HeroMenu(p, r, app, menu);
+            }
         }
 
         /// <summary>
@@ -415,7 +420,13 @@ namespace Bloomlings.Playtest.Design
                 p.PushTransform(0f, heroRise, 1f, 0f, 0f);
                 Box cell = HomeLayers.HeroCell(picture, family);
                 Outfit? outfit = outfitOf?.Invoke(family);
-                if (Visuals.HasMotion(p, family))
+                HeroVideoPlayer? video = motion.Video(family);
+                if (video != null && HasVideo(p, video.Look))
+                {
+                    VideoHero(p, cell, video.Look, video.Pose(app.Now));
+                    moving = true;
+                }
+                else if (Visuals.HasMotion(p, family))
                 {
                     Visuals.MotionHero(p, cell, family, motion.Player(family).Pose(app.Now), outfit, towardLotus: true);
                     moving = true;
@@ -431,6 +442,77 @@ namespace Bloomlings.Playtest.Design
 
             return moving;
         }
+
+        /// <summary>Whether the build carries a video look's frames (the pilot's, <see cref="HeroVideo"/>).</summary>
+        private static bool HasVideo(IPainter p, HeroVideoLook look) =>
+            p.HasSprite(PainterBase.HeroMotionPrefix + look.Clip(HeroVideoAction.Idle).Frames[0].Name);
+
+        /// <summary>A video hero's pose in its cell: the frame, and the frame it fades from just after a switch.</summary>
+        private static void VideoHero(IPainter p, Box cell, HeroVideoLook look, HeroVideoPose pose)
+        {
+            p.Mark(HeroMotion.Slot(look.Family));
+            p.Sprite(PainterBase.HeroMotionPrefix + pose.Frame.Name, HeroVideo.PictureBox(cell, look, pose.Frame));
+            if (pose.From.HasValue)
+            {
+                p.PushAlpha(pose.FromAlpha);
+                p.Sprite(PainterBase.HeroMotionPrefix + pose.From.Value.Name, HeroVideo.PictureBox(cell, look, pose.From.Value));
+                p.PopAlpha();
+            }
+        }
+
+        /// <summary>
+        /// The video hero's choice bubble (the pilot of 2026-12-09: the owner's look on Home, no purchase): the guides'
+        /// parchment bubble over the hero's head, its tail toward the head, one green button per action of the look; a
+        /// choice plays it, a tap anywhere outside closes the bubble.
+        /// </summary>
+        private static void HeroMenu(IPainter p, ReferenceHomeRegions r, DesignApp app, Family family)
+        {
+            HeroVideoPlayer? video = app.HomeMotion.Video(family);
+            if (video == null || !HasVideo(p, video.Look))
+            {
+                return;
+            }
+
+            p.Mark("ui.home.hero.menu");
+            p.Hit(new Box(0f, 0f, p.Width, p.Height), app.CloseHeroMenu);
+            Box picture = HomeLayers.Stage(new Box(0f, 0f, p.Width, p.Height));
+            Box figure = HeroVideo.FigureBox(HomeLayers.HeroCell(picture, family), video.Look);
+            IReadOnlyList<HeroVideoAction> actions = video.Look.Actions;
+            float pad = p.U(14f), gap = p.U(10f), tail = p.U(22f);
+            float buttonH = Math.Max(p.U(DesignTokens.Size.TouchMin), p.U(52f));
+            float width = Math.Min(r.Safe.Width * 0.84f, p.U(360f));
+            float height = (pad * 2f) + (actions.Count * buttonH) + ((actions.Count - 1) * gap);
+            float tailX = Math.Clamp(figure.CenterX, r.Safe.Left + (width * 0.2f), r.Safe.Right - (width * 0.2f));
+            float left = Math.Clamp(figure.CenterX - (width / 2f), r.Safe.Left, r.Safe.Right - width);
+            float bottom = Math.Max(r.Safe.Top + height, figure.Top + (figure.Height * 0.08f) - tail);
+            var bubble = new Box(left, bottom - height, left + width, bottom);
+            float pop = AlbumLook.TipPop(app.HeroMenuSince);
+            p.PushTransform(0f, 0f, pop, tailX, bubble.Bottom + (tail / 2f));
+            p.PushRotate(45f, tailX, bubble.Bottom);
+            Box diamond = Box.FromCenter(tailX, bubble.Bottom, tail * 1.1f, tail * 1.1f);
+            p.FillRound(diamond, p.U(6f), C.ParchmentBottom);
+            p.StrokeRound(diamond, p.U(6f), p.U(DesignTokens.Garden.OutlineWidth) * .8f, C.ParchmentLine);
+            p.PopTransform();
+            Kit.CardFrame(p, bubble);
+            p.Hit(bubble, () => { });
+            for (int i = 0; i < actions.Count; i++)
+            {
+                HeroVideoAction action = actions[i];
+                float top = bubble.Top + pad + (i * (buttonH + gap));
+                var button = new Box(bubble.Left + pad, top, bubble.Right - pad, top + buttonH);
+                Kit.PrimaryButton(p, button, PlaytestText.T(ActionKey(action)), () => app.PlayHeroAction(family, action));
+            }
+
+            p.PopTransform();
+        }
+
+        /// <summary>The label of a video look's action (Strings_en.csv).</summary>
+        public static string ActionKey(HeroVideoAction action) => action switch
+        {
+            HeroVideoAction.Jump => "home.hero.jump",
+            HeroVideoAction.Heart => "home.hero.heart",
+            _ => "home.hero.idle",
+        };
 
         /// <summary>The soft shadow under a hero's feet (<see cref="HomeLayers.ShadowBox"/>), when the picture is embedded.</summary>
         private static void LayerShadow(IPainter p, Box picture, Family family)
@@ -461,6 +543,20 @@ namespace Bloomlings.Playtest.Design
             for (int i = HomeLayers.DrawOrder.Count - 1; i >= 0; i--)
             {
                 Family family = HomeLayers.DrawOrder[i];
+                HeroVideoPlayer? video = app.HomeMotion.Video(family);
+                if (video != null && HasVideo(p, video.Look))
+                {
+                    Box figure = HeroVideo.FigureBox(HomeLayers.HeroCell(picture, family), video.Look);
+                    Box tap = Clear(new Box(Math.Max(figure.Left, r.Safe.Left), Math.Max(figure.Top, r.Safe.Top), Math.Min(figure.Right, r.Safe.Right), Math.Min(figure.Bottom, r.Safe.Bottom)), taken);
+                    if (tap.Width >= min && tap.Height >= min)
+                    {
+                        taken.Add(tap);
+                        p.Hit(tap, () => app.ToggleHeroMenu(family));
+                    }
+
+                    continue;
+                }
+
                 if (!Visuals.HasMotion(p, family))
                 {
                     continue;

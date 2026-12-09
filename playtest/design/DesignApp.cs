@@ -944,6 +944,31 @@ namespace Bloomlings.Playtest.Design
         {
             HomeMotion = new HomeMotion(Now);
             _promoOpenedAt = Now;
+            HeroMenu = null;
+        }
+
+        /// <summary>The hero whose video look's choice bubble is open on Home (the pilot of 2026-12-09), or null.</summary>
+        public Bloomlings.Core.Variants.Family? HeroMenu { get; private set; }
+
+        private float _heroMenuAt;
+
+        /// <summary>Seconds since the hero's choice bubble opened.</summary>
+        public float HeroMenuSince => Now - _heroMenuAt;
+
+        /// <summary>A tap on a video hero: its choice bubble opens, or closes when open.</summary>
+        public void ToggleHeroMenu(Bloomlings.Core.Variants.Family family)
+        {
+            HeroMenu = HeroMenu == family ? (Bloomlings.Core.Variants.Family?)null : family;
+            _heroMenuAt = Now;
+        }
+
+        public void CloseHeroMenu() => HeroMenu = null;
+
+        /// <summary>A choice in the bubble: the hero plays it now and the bubble closes.</summary>
+        public void PlayHeroAction(Bloomlings.Core.Variants.Family family, HeroVideoAction action)
+        {
+            HomeMotion.Video(family)?.Play(action, Now);
+            HeroMenu = null;
         }
 
         public void OpenOverlay(Overlay overlay)

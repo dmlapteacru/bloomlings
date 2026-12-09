@@ -138,7 +138,8 @@ namespace Bloomlings.Playtest.Droid
                 }
             }
 
-            return (width, height);
+            (int videoWidth, int videoHeight) = HeroVideo.LargestFrame();
+            return (Math.Max(width, videoWidth), Math.Max(height, videoHeight));
         }
 
         private sealed class Entry
