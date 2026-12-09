@@ -7,7 +7,7 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>What one drawn item of a clearing style is (<see cref="FxList"/>).</summary>
     public enum FxKind
     {
-        /// <summary>A variant's 2D character (the host's walker figure, in its outfit in Unity).</summary>
+        /// <summary>A variant's 2D character (the host's walker figure).</summary>
         Character,
 
         /// <summary>A variant's candy tile, as on the board.</summary>

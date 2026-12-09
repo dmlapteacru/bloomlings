@@ -25,7 +25,7 @@ namespace Bloomlings.Playtest.Design
                 string displayName=entry==null?"—":DisplayName(entry);
                 Box name=LeaderboardHonorDesign.NamePlate(r.Name(rank),p.MeasureText(displayName,LeaderboardHonorDesign.SmallName));
                 Skin(p,MetaScreenArt.Plank,name);Name(p,name.Inset(name.Width*.08f,0),displayName,LeaderboardHonorDesign.SmallName);
-                Skin(p,MetaScreenArt.Tag,r.Level(rank));ProfileGamePainter.Label(p,r.Level(rank).Inset(r.Level(rank).Width*.08f,0),entry==null?"—":PlaytestText.F("common.level",entry.Level),WardrobeShelfDesign.Status);
+                Skin(p,MetaScreenArt.Tag,r.Level(rank));ProfileGamePainter.Label(p,r.Level(rank).Inset(r.Level(rank).Width*.08f,0),entry==null?"—":PlaytestText.F("common.level",entry.Level),LeaderboardHonorDesign.Status);
                 ProfileGamePainter.Label(p,r.Medal(rank),rank.ToString(),LeaderboardHonorDesign.Number);
             }
             var rows=new List<LeaderboardEntry>();if(page!=null)foreach(var entry in page.Entries)if(entry.Rank>3&&!entry.IsPlayer)rows.Add(entry);
@@ -41,7 +41,7 @@ namespace Bloomlings.Playtest.Design
             p.VerticalScroll(r.Viewport,dy=>app.LeaderboardScrollOffset=Math.Max(0,Math.Min(r.Maximum(rows.Count),app.LeaderboardScrollOffset-dy)));
             var own=page?.Player??new LeaderboardEntry(0,PlaytestText.T("leaderboard.you"),app.Meta.Progression.HighestCompletedLevel,true);
             Row(p,r.Player,own,app);
-            ProfileGamePainter.Label(p,new Box(r.Status.Left,r.Status.Top,r.Status.CenterX,r.Status.Bottom),PlaytestText.T("leaderboard.offline"),WardrobeShelfDesign.Status);
+            ProfileGamePainter.Label(p,new Box(r.Status.Left,r.Status.Top,r.Status.CenterX,r.Status.Bottom),PlaytestText.T("leaderboard.offline"),LeaderboardHonorDesign.Status);
             Kit.SecondaryButton(p, RulesButton(p), PlaytestText.T("leaderboard.rules"), () => app.OpenOverlay(Overlay.CompetitionRules));
             Kit.RoundButton(p,r.Refresh.CenterX,r.Refresh.CenterY,r.Refresh.Width,"ui.restart",()=>app.HomeToast(PlaytestText.T("leaderboard.offline_empty")));
             Kit.BottomNav(p,HomeScreen.Nav(p,NavPlace.Leaderboard),look,app.Navigate);

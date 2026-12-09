@@ -162,7 +162,6 @@ namespace Bloomlings.Playtest.Design
         public static void HeroWalker(IPainter p, Box box, Family family, int pose, HeroCue cue = HeroCue.None, Rgba color = default)
         {
             Box cell = HeroWalkerCell(box);
-            Outfit? outfit = cue == HeroCue.Scarf ? ScarfOutfit(family) : null;
             if (pose != WalkerLook.PoseHands)
             {
                 if (cue == HeroCue.Ring)
@@ -187,31 +186,19 @@ namespace Bloomlings.Playtest.Design
                     {
                         p.PushAlpha(alpha);
                         p.PushSquash(k, k, px, py);
-                        HeroSilhouette(p, cell, family, outfit, color);
+                        HeroSilhouette(p, cell, family, color);
                         p.PopTransform();
                         p.PopAlpha();
                     }
                 }
 
-                Hero(p, cell, family, outfit);
+                Hero(p, cell, family);
                 if (cue == HeroCue.Tint)
                 {
                     // (d): the whole hero washed toward the cube's colour.
                     p.PushAlpha(0.6f);
-                    HeroSilhouette(p, cell, family, outfit, color);
+                    HeroSilhouette(p, cell, family, color);
                     p.PopAlpha();
-                }
-                else if (cue == HeroCue.Scarf)
-                {
-                    // (b): his knitted scarf in the cube's colour.
-                    for (int i = 0; i < HeroGearArt.LayerCount; i++)
-                    {
-                        HeroFrame? layer = HeroGearArt.Layer(family, HeroGearArt.DisplayOutfit(outfit), i);
-                        if (layer.HasValue && layer.Value.Name.Contains("scarf"))
-                        {
-                            p.SpriteTint(PainterBase.HeroMotionPrefix + layer.Value.Name, HeroMotion.PictureBox(cell, layer.Value), color.WithAlpha(0.72f));
-                        }
-                    }
                 }
 
                 return;
@@ -221,11 +208,11 @@ namespace Bloomlings.Playtest.Design
             foreach (Box hand in new[] { left, right })
             {
                 p.PushClipRound(hand, hand.Width / 2f);
-                Hero(p, cell, family, outfit);
+                Hero(p, cell, family);
                 if (cue == HeroCue.Tint)
                 {
                     p.PushAlpha(0.6f);
-                    HeroSilhouette(p, cell, family, outfit, color);
+                    HeroSilhouette(p, cell, family, color);
                     p.PopAlpha();
                 }
 
@@ -233,24 +220,11 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        // A hero's layers as one flat silhouette in a colour.
-        private static void HeroSilhouette(IPainter p, Box cell, Family family, Outfit? outfit, Rgba color)
+        // A hero's stock picture as one flat silhouette in a colour.
+        private static void HeroSilhouette(IPainter p, Box cell, Family family, Rgba color)
         {
-            for (int i = 0; i < HeroGearArt.LayerCount; i++)
-            {
-                HeroFrame? layer = HeroGearArt.Layer(family, HeroGearArt.DisplayOutfit(outfit), i);
-                if (layer.HasValue)
-                {
-                    p.SpriteTint(PainterBase.HeroMotionPrefix + layer.Value.Name, HeroMotion.PictureBox(cell, layer.Value), color);
-                }
-            }
-        }
-
-        // The stock hero wearing his family's knitted scarf (the colour-cue mock's scarf).
-        private static Outfit? ScarfOutfit(Family family)
-        {
-            string id = "scarf." + family.ToString().ToLowerInvariant() + "_knit";
-            return PlaytestMeta.Cosmetics.TryGet(id, out CosmeticItem? scarf) && scarf != null ? new Outfit(null, null, null, null, Scarf: scarf) : null;
+            HeroFrame frame = StockHeroArt.Front(family);
+            p.SpriteTint(PainterBase.HeroMotionPrefix + frame.Name, HeroMotion.PictureBox(cell, frame), color);
         }
 
         /// <summary>A hero walker's cell on the walker box (<see cref="WalkerLook.HeroCell"/>).</summary>
@@ -294,28 +268,20 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A family's 3D hero (meta screens only, FR-016 and FR-017) in its outfit: the skin masked by the picture in the
-        /// skin's tint, the hat on top, and a worn expression over the blank face when the blank twin is the same character
-        /// (<see cref="CharacterArt.HasMatchingBlank"/>), else as a badge beside the face. Without the pictures it draws the
-        /// family body.
+        /// A family's 3D hero (meta screens only, FR-016 and FR-017) in its stock look (<see cref="StockHeroArt"/>; heroes wear
+        /// no outfits since the 3D Wardrobe was removed on 2026-12-09). Without its picture, the still hero; without that,
+        /// the family body.
         /// </summary>
-        public static void Hero(IPainter p, Box box, Family family, Outfit? outfit)
+        public static void Hero(IPainter p, Box box, Family family)
         {
-            if (HeroGearArt.Supports(family) && p.HasSprite(PainterBase.HeroMotionPrefix + HeroGearArt.Layer(family, null, 0)!.Value.Name))
+            if (p.HasSprite(PainterBase.HeroMotionPrefix + StockHeroArt.Front(family).Name))
             {
-                ModularHero(p, HeroMotion.Cell(box), family, outfit);
+                StockHero(p, HeroMotion.Cell(box), family);
                 return;
             }
-            p.Mark(CharacterArt.HeroSlot(family));
-            bool expression = outfit?.Expression != null;
-            bool blank = expression && CharacterArt.HasMatchingBlank(family);
-            string name = CharacterArt.Hero(family, blank: blank);
-            if (blank && !p.HasSprite(name))
-            {
-                blank = false;
-                name = CharacterArt.Hero(family);
-            }
 
+            p.Mark(CharacterArt.HeroSlot(family));
+            string name = CharacterArt.Hero(family);
             if (!p.HasSprite(name))
             {
                 p.Mark(ShapeLibrary.SilhouetteId(family));
@@ -323,38 +289,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            Box picture = PainterBase.Fit(box, CharacterArt.HeroWidth, CharacterArt.HeroHeight);
-            if (outfit?.Trail != null)
-            {
-                p.Shape(ShapeLibrary.CosmeticId(outfit.Trail.Shape), CharacterArt.TrailBox(picture), Tint(outfit.Trail));
-            }
-
-            p.Sprite(name, picture);
-            if (outfit?.Skin != null)
-            {
-                p.Mark(ShapeLibrary.CosmeticId(outfit.Skin.Shape));
-                p.SpriteSkin(name, picture, outfit.Skin.Shape, Tint(outfit.Skin).WithAlpha(CosmeticCatalog.SkinOpacity));
-            }
-
-            if (outfit?.Expression != null)
-            {
-                string glyph = ShapeLibrary.CosmeticId(outfit.Expression.Shape);
-                if (blank)
-                {
-                    (float x, float y) = CharacterArt.FaceCenterHero(family);
-                    p.Shape(glyph, CharacterArt.ExpressionBox(picture, (x, y)), C.TextPrimary);
-                }
-                else
-                {
-                    // The hero keeps its drawn face; the expression shows on a cream badge beside it (pictures.md A5).
-                    ExpressionBadge(p, CharacterArt.ExpressionBadge(picture), glyph);
-                }
-            }
-
-            if (outfit?.Hat != null)
-            {
-                Hat(p, CharacterArt.HatOnHero(picture, family, outfit.Hat.Shape), outfit.Hat);
-            }
+            p.Sprite(name, PainterBase.Fit(box, CharacterArt.HeroWidth, CharacterArt.HeroHeight));
         }
 
         /// <summary>
@@ -373,116 +308,36 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// A family's animated hero (spec 005 FR-028; meta screens only, constitution VII: flat pre-rendered frames) in its
         /// frame cell <paramref name="cell"/> (<see cref="HeroMotion.Cell"/>, <see cref="HomeLayers.HeroCell"/>) at
-        /// <paramref name="pose"/>: the pose's frame, and over it the idle frame it cross-fades from at the pose's alpha. In
-        /// <paramref name="outfit"/>: the trail behind (<see cref="CharacterArt.TrailBox"/> of the cell), the skin through
-        /// each frame's own alpha, the expression on its cream badge (frames have no blank twin) and the hat on the head
-        /// turned with it (<see cref="HeroMotion.Hat"/>, between the two frames' while they cross-fade). Callers check
-        /// <see cref="HasMotion"/> first.
+        /// <paramref name="pose"/>: the stock picture breathing (<see cref="StockHeroArt.PoseCell"/>), turned toward Home's
+        /// middle when <paramref name="towardLotus"/>; else the pose's baked frame, and over it the idle frame it cross-fades
+        /// from at the pose's alpha. Callers check <see cref="HasMotion"/> first.
         /// </summary>
-        public static void MotionHero(IPainter p, Box cell, Family family, HeroPose pose, Outfit? outfit, bool towardLotus = false)
+        public static void MotionHero(IPainter p, Box cell, Family family, HeroPose pose, bool towardLotus = false)
         {
-            if (HeroGearArt.Supports(family) && p.HasSprite(PainterBase.HeroMotionPrefix + HeroGearArt.Layer(family, null, 0)!.Value.Name))
+            if (p.HasSprite(PainterBase.HeroMotionPrefix + StockHeroArt.Front(family).Name))
             {
-                ModularHero(p, HeroGearArt.PoseCell(cell, pose, family), family, outfit, towardLotus);
+                StockHero(p, StockHeroArt.PoseCell(cell, pose, family), family, towardLotus);
                 return;
             }
+
             p.Mark(HeroMotion.Slot(family));
             HeroFrame frame = HeroMotion.Frame(family, pose.Clip, pose.Index);
             HeroFrame? from = pose.FromIdle >= 0 && pose.FromAlpha > 0f ? HeroMotion.Frame(family, pose.FromClip, pose.FromIdle) : (HeroFrame?)null;
-            if (outfit?.Trail != null)
-            {
-                p.Shape(ShapeLibrary.CosmeticId(outfit.Trail.Shape), CharacterArt.TrailBox(cell), Tint(outfit.Trail));
-            }
-
-            MotionFrameIn(p, cell, frame, outfit);
+            p.Sprite(MotionFrame(frame), HeroMotion.PictureBox(cell, frame));
             if (from.HasValue)
             {
                 p.PushAlpha(pose.FromAlpha);
-                MotionFrameIn(p, cell, from.Value, outfit);
+                p.Sprite(MotionFrame(from.Value), HeroMotion.PictureBox(cell, from.Value));
                 p.PopAlpha();
             }
-
-            if (outfit?.Expression != null)
-            {
-                ExpressionBadge(p, CharacterArt.ExpressionBadge(cell), ShapeLibrary.CosmeticId(outfit.Expression.Shape));
-            }
-
-            if (outfit?.Hat != null)
-            {
-                (Box box, float degrees) = HeroMotion.Hat(cell, family, frame, outfit.Hat.Shape);
-                if (from.HasValue)
-                {
-                    (Box fromBox, float fromDegrees) = HeroMotion.Hat(cell, family, from.Value, outfit.Hat.Shape);
-                    float k = pose.FromAlpha;
-                    box = Box.FromCenter(box.CenterX + ((fromBox.CenterX - box.CenterX) * k), box.CenterY + ((fromBox.CenterY - box.CenterY) * k), box.Width, box.Height);
-                    degrees += (fromDegrees - degrees) * k;
-                }
-
-                p.PushRotate(degrees, box.CenterX, box.CenterY);
-                Hat(p, box, outfit.Hat);
-                p.PopTransform();
-            }
         }
 
-        private static void ModularHero(IPainter p, Box cell, Family family, Outfit? outfit, bool towardLotus = false)
+        // The family's stock picture in its frame cell, frontal or turned toward Home's middle.
+        private static void StockHero(IPainter p, Box cell, Family family, bool towardLotus = false)
         {
-            outfit = HeroGearArt.DisplayOutfit(outfit);
             p.Mark(HeroMotion.Slot(family));
-            if (outfit?.Trail != null) p.Shape(ShapeLibrary.CosmeticId(outfit.Trail.Shape), CharacterArt.TrailBox(cell), Tint(outfit.Trail));
-            for (int i = 0; i < HeroGearArt.LayerCount; i++)
-            {
-                HeroFrame? layer = towardLotus ? HomeHeroArt.Layer(family, outfit, i) : HeroGearArt.Layer(family, outfit, i);
-                if (!layer.HasValue) continue;
-                string name = PainterBase.HeroMotionPrefix + layer.Value.Name;
-                Box picture = HeroMotion.PictureBox(cell, layer.Value);
-                p.Sprite(name, picture);
-                if (i == 0 && outfit?.Skin != null) p.SpriteSkin(name, picture, outfit.Skin.Shape, Tint(outfit.Skin).WithAlpha(CosmeticCatalog.SkinOpacity));
-            }
-            if (outfit?.Expression != null) ExpressionBadge(p, CharacterArt.ExpressionBadge(cell), ShapeLibrary.CosmeticId(outfit.Expression.Shape));
-            if (outfit?.Hat != null && !HeroGearArt.HasBakedHat(family, outfit)) Hat(p, CharacterArt.HatOnHero(cell, family, outfit.Hat.Shape), outfit.Hat);
-        }
-
-        /// <summary>One hero frame in its cell, with the worn skin through the frame's own alpha.</summary>
-        private static void MotionFrameIn(IPainter p, Box cell, HeroFrame frame, Outfit? outfit)
-        {
-            string name = MotionFrame(frame);
-            Box box = HeroMotion.PictureBox(cell, frame);
-            p.Sprite(name, box);
-            if (outfit?.Skin != null)
-            {
-                p.Mark(ShapeLibrary.CosmeticId(outfit.Skin.Shape));
-                p.SpriteSkin(name, box, outfit.Skin.Shape, Tint(outfit.Skin).WithAlpha(CosmeticCatalog.SkinOpacity));
-            }
-        }
-
-        /// <summary>A worn expression on a cream badge beside a hero's drawn face (pictures.md A5).</summary>
-        private static void ExpressionBadge(IPainter p, Box badge, string glyph)
-        {
-            float line = Math.Max(1f, badge.Width * 0.06f);
-            p.FillCircle(badge.CenterX, badge.CenterY + (line * 0.6f), badge.Width / 2f, C.InkBrown.WithAlpha(0.25f));
-            p.FillCircle(badge.CenterX, badge.CenterY, badge.Width / 2f, C.CreamTop);
-            p.StrokeCircle(badge.CenterX, badge.CenterY, (badge.Width / 2f) - (line / 2f), line, C.CreamLine);
-            p.Shape(glyph, Box.FromCenter(badge.CenterX, badge.CenterY, badge.Width * 0.7f, badge.Width * 0.47f), C.InkBrown);
-        }
-
-        /// <summary>A worn hat in full color: a darker outline of its own tint, the fill, a light top-left.</summary>
-        private static void Hat(IPainter p, Box hatBox, CosmeticItem item)
-        {
-            string? asset=ShopCatalogDesign.Accessory(item.Id);
-            if(asset!=null&&p.HasSprite(asset)){p.Mark("ui.shop.illustrations");p.Sprite(asset,MetaScreenArt.Is(asset)?MetaScreenArt.FitHat(asset,hatBox):hatBox);return;}
-            string hat = ShapeLibrary.CosmeticId(item.Shape);
-            Rgba tint = Tint(item);
-            if (ShapeLibrary.Has(hat))
-            {
-                Func<float, float, float> sdf = ShapeLibrary.Get(hat);
-                p.ShapeOf(hat + "/line", (x, y) => sdf(x, y) - 0.06f, hatBox, tint.Darken(0.45f));
-                p.Shape(hat, hatBox, tint);
-                p.ShapeOf(hat + "/light", (x, y) => Math.Max(sdf(x + 0.05f, y - 0.06f) + 0.07f, sdf(x, y) + 0.03f), hatBox, tint.Lighten(0.35f).WithAlpha(0.5f));
-            }
-            else
-            {
-                p.Shape(hat, hatBox, tint);
-            }
+            HeroFrame frame = StockHeroArt.Of(family, towardLotus);
+            p.Sprite(PainterBase.HeroMotionPrefix + frame.Name, HeroMotion.PictureBox(cell, frame));
         }
 
         /// <summary>The four 3D heroes on the stone pedestal (the win and milestone cards).</summary>

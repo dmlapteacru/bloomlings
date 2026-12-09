@@ -57,15 +57,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(HeroMotionImporter.FramesFolder, Is.EqualTo("Assets/Bloomlings/Art/Heroes/Resources/" + HeroMotion.Folder + "/"));
             var expected = new HashSet<string>(HeroMotion.AllFrames());
             Assert.That(expected, Has.Count.EqualTo(4), "all four families use their current modular base");
-            expected.UnionWith(HomeHeroArt.AllFrames.Select(f => f.Name));
-            expected.UnionWith(TwigV2Art.AllFrames.Select(f => f.Name));
-            expected.UnionWith(SprigV2Art.AllFrames.Select(f => f.Name));
-            expected.UnionWith(BloomV2Art.AllFrames.Select(f => f.Name));
-            expected.UnionWith(DropV2Art.AllFrames.Select(f => f.Name));
-            expected.UnionWith(EyewearArt.AllFrames.Select(f => f.Name));
-            expected.UnionWith(BloomExtrasArt.AllFrames.Select(f => f.Name));
-            expected.UnionWith(WardrobeAdditionsArt.AllFrames.Select(f => f.Name));
-            expected.UnionWith(WardrobeFinishArt.AllFrames.Select(f => f.Name));
+            expected.UnionWith(StockHeroArt.AllFrames.Select(f => f.Name));
+            Assert.That(expected, Has.Count.EqualTo(8), "the four stock heroes, front and Home views, and nothing else (the Wardrobe's outfits are archived)");
             foreach (string name in expected)
             {
                 Assert.That(File.Exists(Path.Combine(folder, name + ".png")), Is.True, name + ".png");

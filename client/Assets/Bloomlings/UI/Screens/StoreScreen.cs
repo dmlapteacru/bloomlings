@@ -106,7 +106,6 @@ namespace Bloomlings.Client.UI.Screens
         private Action? _clearingChanged;
         private string? _clearingNote;
         private int _pageIndex;
-        private int _family;
         private int _outfitPage;
         private int _pages = 1;
         private int _petals;
@@ -297,8 +296,7 @@ namespace Bloomlings.Client.UI.Screens
                 return;
             }
             string name = item.Name ?? item.Title;
-            Family family = WardrobeService.Families[Mathf.Clamp(_family, 0, WardrobeService.Families.Count - 1)];
-            Action<RectTransform> picture = rect => ItemPicture(rect, item, family);
+            Action<RectTransform> picture = rect => ItemPicture(rect, item);
             if (item.PetalPrice.HasValue)
             {
                 _confirm.ShowPetals(PurchaseOffer.ForPetals(name, item.PetalPrice.Value), _petals, picture, item.Buy, () => { });
@@ -311,19 +309,13 @@ namespace Bloomlings.Client.UI.Screens
             }
         }
 
-        /// <summary>An item's picture in the confirmation's well: a booster's icon, the hero in the cosmetic, else the lotus.</summary>
-        private static void ItemPicture(RectTransform well, StoreItem item, Family family)
+        /// <summary>An item's picture in the confirmation's well: a booster's icon, else the lotus.</summary>
+        private static void ItemPicture(RectTransform well, StoreItem item)
         {
             if (item.BoosterId != null)
             {
                 Image icon = UiKit.BoosterIcon("Icon", well, item.BoosterId);
                 UiFactory.Place(icon.rectTransform, 0.08f, 0.08f, 0.92f, 0.92f);
-                return;
-            }
-
-            if (item.Cosmetic != null)
-            {
-                Preview(well, family, item.Cosmetic);
                 return;
             }
 
@@ -434,11 +426,7 @@ namespace Bloomlings.Client.UI.Screens
                 }
             }
 
-            if (_tab == StoreTab.Cosmetics && _wardrobe != null)
-            {
-                Outfits(shown, _wardrobe);
-            }
-            else if (_tab == StoreTab.Shop)
+            if (_tab == StoreTab.Shop)
             {
                 ShopCards(shown);
             }
@@ -697,7 +685,7 @@ namespace Bloomlings.Client.UI.Screens
             string name=Loc.T(ClearStyles.NameKey(style));
             Action? tap=action==ClearingAction.Chosen ? (Action?)null : ()=>TapClearing(style,name,clearing);
             RectTransform card=ShopCatalogView.Create(_shopContent,false,wide,name,action,clearing.PriceOf(style),action==ClearingAction.Chosen,ClearStyles.IsFree(style),tap,
-                picture=>ClearPreviewView.Create(picture,style,_wardrobe!=null ? _wardrobe.OutfitOf : (Func<Family,Outfit>?)null,catalog:true));
+                picture=>ClearPreviewView.Create(picture,style,catalog:true));
             UiKit.PlaceBox(card,box,content);
         }
 
@@ -713,7 +701,7 @@ namespace Bloomlings.Client.UI.Screens
         {
             if (clearing.Check(style, _level) == ClearingTap.Bought)
             {
-                _confirm.ShowPetals(PurchaseOffer.ForPetals(name, clearing.PriceOf(style)), _petals, well => ClearPreviewView.Create(well, style, _wardrobe != null ? _wardrobe.OutfitOf : (Func<Family, Outfit>?)null), () => Tapped(clearing.Tap(style, _level)), () => Tapped(ClearingTap.Short));
+                _confirm.ShowPetals(PurchaseOffer.ForPetals(name, clearing.PriceOf(style)), _petals, well => ClearPreviewView.Create(well, style), () => Tapped(clearing.Tap(style, _level)), () => Tapped(ClearingTap.Short));
                 return;
             }
 
@@ -749,142 +737,11 @@ namespace Bloomlings.Client.UI.Screens
             Refresh();
         }
 
-        // ---- The cosmetics in the reference Wardrobe's look (spec 005 §4.6) ----
-
-        /// <summary>
-        /// Cosmetics: a fixed family row and a two-column catalog of Default, free equipment and items still for sale.
-        /// </summary>
-        private void Outfits(List<StoreItem> shown,WardrobeService wardrobe)
-        {
-            ReferenceStoreRegions r=_regions;
-            IReadOnlyList<Family> families=WardrobeService.Families;
-            _family=Mathf.Clamp(_family,0,families.Count-1);
-            Family family=families[_family];
-            shown=shown.FindAll(i=>i.Cosmetic==null||(i.Cosmetic.Fits(family)&&HeroGearArt.CanPreview(i.Cosmetic)));
-            FamilyTabs(ShopCatalogDesign.FamilyTabs(r),r.OutfitPanel,families,wardrobe);
-            Box area=ShopCatalogDesign.Viewport(r,true);
-            Box content=CatalogContent(area,ShopCatalogDesign.CosmeticsHeight(area,shown.Count+1));
-            bool chosen=HeroGearArt.DisplayOutfit(wardrobe.OutfitOf(family))!.IsEmpty;
-            string status=Loc.T(chosen ? "clearing.chosen" : "wardrobe.default");
-            RectTransform plain=ShopCatalogView.Create(_shopContent,true,false,Loc.T("wardrobe.default"),chosen ? ClearingAction.Chosen : ClearingAction.Choose,0,chosen,false,()=>{wardrobe.UnequipAll(family);Refresh();},picture=>Preview(picture,family,null),status);
-            UiKit.PlaceBox(plain,ShopCatalogDesign.CosmeticCard(area,0),content);
-            for(int i=0;i<shown.Count;i++)
-            {
-                StoreItem item=shown[i];
-                CosmeticItem? cosmetic=item.Cosmetic;
-                bool owned=cosmetic!=null&&wardrobe.Owns(cosmetic),equipped=cosmetic!=null&&wardrobe.EquippedFor(family,cosmetic.Kind)?.Id==cosmetic.Id;
-                Action? tap=owned ? ()=>{if(equipped)wardrobe.Unequip(family,cosmetic!.Kind);else wardrobe.Equip(family,cosmetic!.Id);Refresh();} : item.Enabled ? ()=>Confirm(item) : (Action?)null;
-                RectTransform card=ShopCatalogView.Create(_shopContent,true,false,item.Name??item.Title,owned ? equipped ? ClearingAction.Chosen : ClearingAction.Choose : ClearingAction.Buy,item.PetalPrice??0,equipped,cosmetic?.Free==true,tap,picture=>Preview(picture,family,cosmetic),owned&&equipped ? Loc.T("wardrobe.remove") : null);
-                UiKit.PlaceBox(card,ShopCatalogDesign.CosmeticCard(area,i+1),content);
-            }
-        }
-
         private void TurnOutfits(int by)
         {
             _outfitPage += by;
             _clearingNote = null;
             Refresh();
-        }
-
-        private void SelectFamily(int index)
-        {
-            _family = index;
-            _shopScroll.StopMovement();
-            _shopContent.anchoredPosition=Vector2.zero;
-            _outfitPage = 0;
-            Refresh();
-        }
-
-        /// <summary>
-        /// Fixed cream family navigation outside the scrolling catalog, with the shared family icons and live labels.
-        /// </summary>
-        private void FamilyTabs(Box tabs, Box panel, IReadOnlyList<Family> families, WardrobeService wardrobe)
-        {
-            Box barBox=NavigationSkin.FamilyBar(tabs,families.Count);
-            RectTransform bar=UiKit.NavigationBar("FamilyNavigation",_list,families.Count);
-            PlaceInList(bar,barBox);
-            FamilyTabView? selected = null;
-            for (int i = 0; i < families.Count; i++)
-            {
-                int index = i;
-                bool on = i == _family;
-                Family family = families[i];
-                FamilyTabView tab = UiKit.FamilyTab(family.ToString(), _list, Loc.T("family." + WardrobeService.FamilyKey(family)), () => SelectFamily(index));
-                Box cell = NavigationSkin.Segment(barBox,i,families.Count);
-                PlaceInList((RectTransform)tab.transform, cell);
-                tab.Select(on);
-                if (on)
-                {
-                    selected = tab;
-                }
-            }
-
-            selected?.transform.SetAsLastSibling();
-        }
-
-        /// <summary>
-        /// An outfit card (the shared <see cref="UiKit.OutfitCard"/>, the playtest's <c>Kit.OutfitCard</c>) in
-        /// <paramref name="box"/>: the family's hero wearing the item (or the item's own mark for a profile item) in the
-        /// well, the name below it; the worn one green with the check. Every card keeps the cost pill's room so a row lines
-        /// up; a <paramref name="cost"/> shows the pill, and the card is the touch target when <paramref name="buy"/> is set.
-        /// </summary>
-        private void OutfitCard(Box box, string name, bool worn, Family family, CosmeticItem? item, Cost? cost, Action? buy)
-        {
-            OutfitCardView card = UiKit.OutfitCard("Outfit", _list, name, buy, cost, pillRoom: true);
-            PlaceInList((RectTransform)card.transform, box);
-            Preview(card.Picture, family, item);
-            card.Show(worn);
-        }
-
-        /// <summary>
-        /// An outfit card's picture (the playtest's <c>StoreScreen.Preview</c>): the family's hero wearing the item (skins,
-        /// hats, trails, faces), or its plain look for the Default card, its feet near the well's bottom and clipped by the
-        /// well; a profile item (frame, badge, marker) as its own mark, a frame around a small hero.
-        /// </summary>
-        private static void Preview(RectTransform picture, Family family, CosmeticItem? item)
-        {
-            HeroFrame? icon=item!=null ? HeroGearArt.Icon(item.Id) : null;
-            if(icon.HasValue)
-            {
-                Image image=UiFactory.CreateImage("Accessory",picture,HeroGearView.Picture(icon.Value.Name),Color.white);
-                image.preserveAspect=true;image.raycastTarget=false;UiFactory.Stretch(image.rectTransform);return;
-            }
-            if (item == null || item.IsWorn)
-            {
-                Outfit? outfit = item == null ? null : item.Kind switch
-                {
-                    CosmeticKind.Skin => new Outfit(item, null, null, null),
-                    CosmeticKind.Hat => new Outfit(null, item, null, null),
-                    CosmeticKind.Trail => new Outfit(null, null, item, null),
-                    _ => new Outfit(null, null, null, item),
-                };
-                BloomlingFigure hero = BloomlingFigure.Create("Hero", picture);
-                hero.ShowHero(family, outfit);
-                hero.Body.raycastTarget = false;
-                OutfitCardView.PlaceHero(hero.Rect, picture, hat: item != null && item.Kind == CosmeticKind.Hat);
-                return;
-            }
-
-            BoxLayout layout = BoxLayout.On(picture);
-            Box Mark(Box well)
-            {
-                float size = Mathf.Min(well.Width, well.Height) * 0.8f;
-                return Box.FromCenter(well.CenterX, well.CenterY, size, size);
-            }
-
-            if (item.Kind == CosmeticKind.Frame)
-            {
-                BloomlingFigure small = BloomlingFigure.Create("Hero", picture);
-                small.ShowHero(family, null);
-                small.Body.raycastTarget = false;
-                layout.Add(small.Rect, well => Mark(well).Inset(Mark(well).Width * 0.16f));
-            }
-
-            string? asset=ShopCatalogDesign.Accessory(item.Id);
-            Sprite? illustration=asset!=null ? ShopArt.Get(asset) : null;
-            Image mark = UiFactory.CreateImage("Mark", picture, illustration??ProceduralSprites.Accessory(item.Shape), illustration!=null ? Color.white : BloomlingFigure.Tint(item));
-            mark.preserveAspect = true;
-            layout.Add(mark.rectTransform, well => item.Kind == CosmeticKind.Frame ? Mark(well) : Mark(well).Inset(Mark(well).Width * 0.08f));
         }
     }
 }

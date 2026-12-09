@@ -100,6 +100,21 @@ namespace Bloomlings.Playtest.Design
             NoticeLine(p, PlaytestText.T("locked.hint"), r.Hint, LockedNoticeRegions.HintTextShare, T.Body, C.InkBrownSoft);
         }
 
+        /// <summary>
+        /// The notice of a <paramref name="place"/> whose page is still to come (<c>ui.locked.notice</c>, in the locked
+        /// notice's layout; Unity's <c>LockedNoticeView.ShowSoon</c>): the place's icon without the padlock, then
+        /// "New looks are coming soon!" and its hint. The Wardrobe's page since the owner removed the 3D Wardrobe on
+        /// 2026-12-09. Never a touch target.
+        /// </summary>
+        public static void SoonNotice(IPainter p, Box area, NavPlace place)
+        {
+            p.Mark("ui.locked.notice");
+            LockedNoticeRegions r = ScreenLayout.LockedNotice(area);
+            NavIcon(p, place, r.Icon);
+            NoticeLine(p, PlaytestText.T("wardrobe.soon_message"), r.Message, LockedNoticeRegions.MessageTextShare, T.Title, C.InkBrown);
+            NoticeLine(p, PlaytestText.T("wardrobe.soon_hint"), r.Hint, LockedNoticeRegions.HintTextShare, T.Body, C.InkBrownSoft);
+        }
+
         /// <summary>A line of the locked notice: <paramref name="share"/> of its box tall, shrunk to the box's width, centered.</summary>
         private static void NoticeLine(IPainter p, string text, Box line, float share, TypeStyle style, Rgba ink)
         {

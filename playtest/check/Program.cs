@@ -333,7 +333,7 @@ Check(meta.Collection.Count == 1 && meta.Collection.Entries[0].LevelNumber == 26
 Check(Achievements.Of(meta.Save).First(s => s.Def.Id == "natural_talent").Value == 1,
     "the playtest persists achievement evidence with the new win");
 meta.SkipTo(44);
-Check(meta.Wardrobe.IsAvailable, "the Wardrobe opens at L44");
+Check(meta.Progression.IsUnlocked("system.album"), "the Scene Album is open by L44");
 var reloaded = new PlaytestMeta(temp);
 Check(!reloaded.FirstLaunch && reloaded.CurrentLevel == 45 && reloaded.Economy.Petals == meta.Economy.Petals && reloaded.Collection.Count == 1, "progress survives a restart");
 Check(reloaded.Wardrobe.Profile.Badge?.Id == "badge.achievement.first_bloom", "the selected achievement badge survives a restart");
@@ -341,10 +341,10 @@ Check(Achievements.Of(reloaded.Save).First(s => s.Def.Id == "natural_talent").Va
     "achievement progress survives a restart");
 // The tester's level jump (spec 006 FR-063): past the last round level for the meta of later levels, and back.
 reloaded.JumpTo(50);
-Check(reloaded.CurrentLevel == 50 && reloaded.Wardrobe.IsAvailable && PlaytestMeta.BeyondLastLevel(reloaded.CurrentLevel, 20),
+Check(reloaded.CurrentLevel == 50 && reloaded.Progression.IsUnlocked("system.album") && PlaytestMeta.BeyondLastLevel(reloaded.CurrentLevel, 20),
     "a jump sets the save's progress past the last round level (\"new levels soon\")");
 reloaded.JumpTo(3);
-Check(reloaded.CurrentLevel == 3 && reloaded.Wardrobe.IsAvailable && !PlaytestMeta.BeyondLastLevel(reloaded.CurrentLevel, 20),
+Check(reloaded.CurrentLevel == 3 && reloaded.Progression.IsUnlocked("system.album") && !PlaytestMeta.BeyondLastLevel(reloaded.CurrentLevel, 20),
     "a jump back keeps the unlocks");
 var fresh = PlaytestMeta.ResetProfile(temp);
 Check(fresh.CurrentLevel == 1 && fresh.Economy.Petals == 0, "reset starts over");

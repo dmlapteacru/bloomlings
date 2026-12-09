@@ -26,7 +26,7 @@ namespace Bloomlings.Playtest.Preview
                 var probe = (DelayedPictures)(object)proxy;
                 probe.Painter = painter; probe.Frames = frames;
                 var app = new DesignApp(folder, content, new Silence(), false);
-                app.Meta.SkipTo(87); app.Meta.Save.Cosmetics.Owned.Add(TwigV2Art.BucketId); app.Meta.Collection.Add(content.GetLevel(11), 11); app.GoHome();
+                app.Meta.SkipTo(87); app.Meta.Collection.Add(content.GetLevel(11), 11); app.GoHome();
                 bool Draw(string label)
                 {
                     frames.Begin(); painter.BeginFrame(); app.Draw(proxy, 0f);
@@ -37,14 +37,10 @@ namespace Bloomlings.Playtest.Preview
                 probe.ReleaseAll = false;
                 var steps = new (string Name, Action Open)[]
                 {
-                    // Acorn is already loaded as the stock Home hero; a different hat exercises a genuinely cold dependency.
-                    ("twig-home", () => { app.Meta.Wardrobe.Equip(Family.Twig, TwigV2Art.BucketId); app.GoHome(); }),
                     ("shop", () => app.Navigate(NavPlace.Shop)),
                     ("shop-packs-scroll", () => app.ShopScrollOffset = 900f),
-                    ("sprig-fit", () => { app.Navigate(NavPlace.Wardrobe); app.WardrobeBrowse.Select(Family.Sprig); }),
-                    ("sprig-fit-body", () => app.WardrobeBrowse.Select(CosmeticKind.Clothes)),
+                    ("wardrobe", () => app.Navigate(NavPlace.Wardrobe)),
                     ("animations", () => { app.Navigate(NavPlace.Shop); app.StoreTab = 1; app.ShopScrollOffset = 0; }),
-                    ("wardrobe-scarf", () => { app.Navigate(NavPlace.Wardrobe); app.WardrobeBrowse.Select(CosmeticKind.Scarf); }),
                     ("leaderboard", () => app.Navigate(NavPlace.Leaderboard)),
                     ("album", () => app.Navigate(NavPlace.Album)),
                     ("profile", app.OpenProfile),

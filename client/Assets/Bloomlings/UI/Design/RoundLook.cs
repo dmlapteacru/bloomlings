@@ -34,7 +34,7 @@ namespace Bloomlings.Client.UI.Design
     /// <item><description>A hidden cell (17 §8 «Скрытые клетки») is the neutral "?" cube (<see cref="HiddenCellSlot"/>) until
     /// it reveals, then pops into its material (<see cref="CellRevealScale"/>, <see cref="CellRevealVeil"/>).</description></item>
     /// <item><description>A latch (17 §8, FR-068; the owner's look of 2026-11-02) hides the pod it holds: in its place stands
-    /// the hero of that pod's colour (<see cref="LatchFamily"/>; Twig for a hidden pod) in the player's outfit holding a padlock
+    /// the hero of that pod's colour (<see cref="LatchFamily"/>; Twig for a hidden pod) in its stock look holding a padlock
     /// in that colour (<see cref="PadlockSlot"/>,
     /// <see cref="HeroCell"/>, <see cref="HeroLock"/>, <see cref="HeroHands"/>); its key (<see cref="KeySlot"/>) is an ordinary
     /// big key in that pod's colour standing upright on its tip over its board cell, hovering, bobbing and turning
@@ -69,8 +69,8 @@ namespace Bloomlings.Client.UI.Design
         /// The latch's asset slot (rules 17 §8, spec 006 FR-068; the owner's look of 2026-11-02, the hero of the held pod's colour): while a latch is
         /// closed the pod it holds (the pod right behind it in its column, <see cref="RoundAnimator.HeldPod"/>) is not drawn at
         /// all; in its place stands the hero of that pod's colour (<see cref="LatchFamily"/>: Sprig, Bloom, Drop or Twig; Twig for
-        /// a hidden pod), the owner's modular V2 frames in the player's equipped outfit for that family
-        /// (<see cref="HeroGearArt.Layer"/>, stock when none; <see cref="HeroCell"/>), holding in front of his belly a
+        /// a hidden pod), the owner's modular V2 hero in its stock look
+        /// (<see cref="StockHeroArt.Front"/>; <see cref="HeroCell"/>), holding in front of his belly a
         /// padlock whose body is the held pod's colour (<see cref="UiRaster.Padlock"/>, <see cref="KeyMetal"/>; brass for a
         /// hidden pod or a latch with no pod of its own; <see cref="HeroLock"/>), his hands over its sides
         /// (<see cref="HeroHands"/>: the hero's own layers again, clipped to two discs), a soft contact shadow under his feet

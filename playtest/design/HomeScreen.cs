@@ -46,7 +46,7 @@ namespace Bloomlings.Playtest.Design
     /// corners, and the profile avatar at the top right (a tap says "Profile coming soon" until the profile page
     /// comes); the wooden logo across the top, the diorama (the owner's layered Home with the four animated heroes
     /// around the lotus fountain, spec 005 FR-028, <see cref="LayeredStage"/>; or the drawn stand-in's four still
-    /// heroes around the lotus fountain on the stone; in their outfits once the Wardrobe is open), the level on a wooden plaque and the big Play button in its
+    /// heroes around the lotus fountain on the stone, always in their stock look), the level on a wooden plaque and the big Play button in its
     /// wooden rim. A tap on an animated hero makes it react (<see cref="HomeMotion.Tap"/>).</description></item>
     /// <item><description>The promo scenes under the logo (spec 005 FR-032, <see cref="Promo"/>): No Ads at the left from
     /// level 1 while Remove Ads is not owned (a tap opens the Remove Ads card), the Daily Reward at the right from its
@@ -85,22 +85,22 @@ namespace Bloomlings.Playtest.Design
             // Over the owner's layered Home: the fountain and the four animated heroes around the lotus (a tap makes one
             // react; the buttons drawn after keep their taps), and the drifting petals when Settings switched them on.
             // Else the drawn stand-in's four still heroes around the lotus fountain (none over the owner's garden picture
-            // alone) and a few drawn petals drifting through the garden. The heroes wear their outfits once the Wardrobe
-            // is open.
+            // alone) and a few drawn petals drifting through the garden. The heroes always show their stock look (the 3D
+            // Wardrobe was removed by the owner on 2026-12-09).
             bool heroes;
             app.HomeMoving = false;
             if (StageOf(p, BackdropScene.Home) == HomeStageKind.Layered)
             {
-                app.HomeMoving = LayeredStage(p, app, OutfitsOf(app));
+                app.HomeMoving = LayeredStage(p, app);
                 HeroTaps(p, r, look, app);
                 heroes = true;
             }
             else
             {
-                heroes = Stage(p, r, BackdropScene.Home, OutfitsOf(app));
+                heroes = Stage(p, r, BackdropScene.Home);
             }
 
-            if (heroes && look.Hero)
+            if (heroes)
             {
                 p.Mark("char.hero.home");
             }
@@ -112,7 +112,7 @@ namespace Bloomlings.Playtest.Design
             Kit.SparkleBurst(p, petals.Lotus.CenterX, petals.Lotus.CenterY, petals.Pill.Height, app.SinceRewardBurst);
             ProfileLook profile = meta.Wardrobe.Profile;
             AvatarItem avatar = meta.Profile.Avatar;
-            Kit.Avatar(p,r.Avatar,avatar,profile.Frame,null,null,OutfitsOf(app)?.Invoke(avatar.Family),sceneFrame:true);
+            Kit.Avatar(p,r.Avatar,avatar,profile.Frame,null,null,sceneFrame:true);
             if(profile.Badge!=null)ProfileGamePainter.Badge(p,AvatarLook.Badge(r.Avatar),profile.Badge);
             p.Hit(GameNavigationDesign.ProfileBounds(r.Avatar),app.OpenProfile);
 
@@ -381,9 +381,6 @@ namespace Bloomlings.Playtest.Design
         public static BottomNavRegions Nav(IPainter p, NavPlace active) =>
             ScreenLayout.BottomNav(p.Width, p.Height, p.Insets, BottomNav.Order, active);
 
-        /// <summary>The outfits Home's heroes wear: the player's, once the Wardrobe is open; else none.</summary>
-        public static Func<Family, Outfit>? OutfitsOf(DesignApp app) => app.Meta.Wardrobe.OutfitOf;
-
         /// <summary>
         /// How Home and the splash of <paramref name="scene"/> stand their heroes (<see cref="HomeStage.ShowsHeroes"/>):
         /// over the owner's layered Home when the scene shows the owner's Home garden (pictures.md B1; the splash takes it
@@ -404,11 +401,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The owner's layered Home over the backdrop's terrace (spec 005 FR-028, <see cref="HomeLayers"/>; no fountain since
         /// 2026-10-31): the heroes far to near, each on its soft shadow, at their depth on the terrace. Each hero shows its pose of <see cref="DesignApp.HomeMotion"/> (<see cref="Visuals.MotionHero"/>), or its
-        /// still picture while its frames are missing, in <paramref name="outfitOf"/>'s outfit; the heroes and their shadows
+        /// still picture while its frames are missing, in the stock look; the heroes and their shadows
         /// fade in with <paramref name="heroAlpha"/> and the heroes rise by <paramref name="heroRise"/> (the splash).
         /// Returns whether a hero moves.
         /// </summary>
-        public static bool LayeredStage(IPainter p, DesignApp app, Func<Family, Outfit>? outfitOf, float heroAlpha = 1f, float heroRise = 0f)
+        public static bool LayeredStage(IPainter p, DesignApp app, float heroAlpha = 1f, float heroRise = 0f)
         {
             Box picture = HomeLayers.Stage(new Box(0f, 0f, p.Width, p.Height));
             HomeMotion motion = app.HomeMotion;
@@ -419,7 +416,6 @@ namespace Bloomlings.Playtest.Design
                 LayerShadow(p, picture, family);
                 p.PushTransform(0f, heroRise, 1f, 0f, 0f);
                 Box cell = HomeLayers.HeroCell(picture, family);
-                Outfit? outfit = outfitOf?.Invoke(family);
                 HeroVideoPlayer? video = motion.Video(family);
                 if (video != null && HasVideo(p, video.Look))
                 {
@@ -428,12 +424,12 @@ namespace Bloomlings.Playtest.Design
                 }
                 else if (Visuals.HasMotion(p, family))
                 {
-                    Visuals.MotionHero(p, cell, family, motion.Player(family).Pose(app.Now), outfit, towardLotus: true);
+                    Visuals.MotionHero(p, cell, family, motion.Player(family).Pose(app.Now), towardLotus: true);
                     moving = true;
                 }
                 else
                 {
-                    Visuals.Hero(p, cell, family, outfit);
+                    Visuals.Hero(p, cell, family);
                 }
 
                 p.PopTransform();
@@ -562,7 +558,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                Box seam = HeroMotion.PictureBox(HomeLayers.HeroCell(picture, family), HomeHeroArt.Layer(family, HeroGearArt.DisplayOutfit(app.Meta.Wardrobe.OutfitOf(family)), 0) ?? HeroMotion.Frame(family, MotionClip.Idle, 0));
+                Box seam = HeroMotion.PictureBox(HomeLayers.HeroCell(picture, family), StockHeroArt.Home(family));
                 Box target = Clear(new Box(Math.Max(seam.Left, r.Safe.Left), Math.Max(seam.Top, r.Safe.Top), Math.Min(seam.Right, r.Safe.Right), Math.Min(seam.Bottom, r.Safe.Bottom)), taken);
                 if (target.Width < min || target.Height < min)
                 {
@@ -642,14 +638,13 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The drawn stand-in's heroes on Home and the splash (spec 005 FR-024, §4.5, §6.4), each in
-        /// <paramref name="outfitOf"/>'s outfit, when <see cref="StageOf"/> is <see cref="HomeStageKind.Diorama"/> (no owner
+        /// The drawn stand-in's heroes on Home and the splash (spec 005 FR-024, §4.5, §6.4), in their stock look, when <see cref="StageOf"/> is <see cref="HomeStageKind.Diorama"/> (no owner
         /// picture): the drawn stage (<see cref="HomeStage.ReferenceDiorama"/>) in the diorama box, the stone ring, Bloom,
         /// Drop and Sprig behind the lotus fountain, Twig in front. Over the owner's layered Home the heroes stand by
         /// <see cref="LayeredStage"/> instead, and over the owner's garden picture alone there are none. Returns whether
         /// heroes were drawn.
         /// </summary>
-        public static bool Stage(IPainter p, ReferenceHomeRegions r, BackdropScene scene, Func<Family, Outfit>? outfitOf = null)
+        public static bool Stage(IPainter p, ReferenceHomeRegions r, BackdropScene scene)
         {
             if (StageOf(p, scene) != HomeStageKind.Diorama)
             {
@@ -667,7 +662,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 (Family family, Box box) = diorama.Heroes[i];
-                Visuals.Hero(p, box, family, outfitOf?.Invoke(family));
+                Visuals.Hero(p, box, family);
             }
 
             return true;

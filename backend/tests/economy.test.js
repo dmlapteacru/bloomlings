@@ -30,29 +30,30 @@ class Store {
 }
 const service = store => createEconomyService(store,{clock:()=>NOW});
 const op = (kind, fields={}, sequence=1, installationId='phone-a') => ({kind,installationId,sequence,catalogVersion:catalog.version,...(['claim_daily','claim_booster_ad'].includes(kind)?{date:'2026-10-22'}:{}),...fields});
-const hat = 'hat.twig_nightcap';
-const hatPrice = catalog.cosmetics[hat].price;
+const item = 'frame.bramble'; // a priced profile frame (the hero outfits left with the Wardrobe on 2026-12-09)
+const itemPrice = catalog.cosmetics[item].price;
 const initialized = (overrides={}) => { const s = new Store(); s.seed('alice',{petals:10000,highestCompletedLevel:100,...overrides}); return s; };
 
 test('generated deployment/catalog exactly match current client prices, unlocks and sources', () => {
   cp.execFileSync(process.execPath,['tools/backend/build-economy.cjs','--check'],{cwd:path.resolve(__dirname,'../..')});
   const root = path.resolve(__dirname,'../..');
   const client = JSON.parse(fs.readFileSync(path.join(root,'client/Assets/Bloomlings/Meta/Wardrobe/Resources/CosmeticCatalog.json')));
-  for (const item of client.items) {
-    if (item.retired || item.defaultLook) assert.equal(catalog.cosmetics[item.id],undefined);
-    else { assert.equal(catalog.cosmetics[item.id].price,item.price||0); assert.equal(catalog.cosmetics[item.id].free,item.free===true); }
+  for (const listed of client.items) {
+    assert.equal(catalog.cosmetics[listed.id].price,listed.price||0); assert.equal(catalog.cosmetics[listed.id].free,listed.free===true);
   }
+  // The 3D-hero Wardrobe's outfits left the game on 2026-12-09: the server sells none of them.
+  assert.equal(Object.keys(catalog.cosmetics).some(id=>/^(hat|clothes|glasses|scarf|backpack|skin|trail|expression)\./.test(id)),false);
   assert.equal(catalog.boosters.shuffle.price,1200);
   assert.equal(catalog.boosters.bloomBurst.quantity,1);
 });
 
 test('wallet, item and receipt commit together; retry returns original result without another debit', async () => {
-  const store=initialized(); const handle=service(store); const buy=op('buy_cosmetic',{itemId:hat});
+  const store=initialized(); const handle=service(store); const buy=op('buy_cosmetic',{itemId:item});
   const first=await handle('alice',buy); const again=await handle('alice',buy);
   assert.equal(first.ok,true); assert.equal(again.replayed,true);
   assert.deepEqual(again.effects,first.effects);
-  assert.equal(store.value().petals,10000-hatPrice);
-  assert.deepEqual(store.value().owned,[hat]); assert.equal(store.writes,1);
+  assert.equal(store.value().petals,10000-itemPrice);
+  assert.deepEqual(store.value().owned,[item]); assert.equal(store.writes,1);
   assert.equal(store.value().receipts[0].sequence,1);
 });
 
@@ -80,9 +81,9 @@ test('two devices cannot spend the same petals twice', async () => {
 
 test('duplicate purchase of one cosmetic on different installations is charged once', async () => {
   const store=initialized(); const handle=service(store);
-  const results=await Promise.all(['a','b'].map(device=>handle('alice',op('buy_cosmetic',{itemId:hat},1,device))));
+  const results=await Promise.all(['a','b'].map(device=>handle('alice',op('buy_cosmetic',{itemId:item},1,device))));
   assert.equal(results.filter(r=>r.ok).length,1); assert.equal(results.filter(r=>r.code==='already-owned').length,1);
-  assert.equal(store.value().petals,10000-hatPrice);
+  assert.equal(store.value().petals,10000-itemPrice);
 });
 
 test('business rejection stays rejected even after a subsequent reward adds money', async () => {
@@ -99,17 +100,17 @@ test('business rejection stays rejected even after a subsequent reward adds mone
 test('missing, empty or stale write lock never falls back to unconditional writes', async () => {
   for (const lock of [undefined,null,'']) {
     const store=initialized(); store.documents.get('alice').writeLock=lock;
-    assert.equal((await service(store)('alice',op('buy_cosmetic',{itemId:hat}))).code,'missing-write-lock');
+    assert.equal((await service(store)('alice',op('buy_cosmetic',{itemId:item}))).code,'missing-write-lock');
     assert.equal(store.writes,0);
   }
-  const empty=new Store(); assert.equal((await service(empty)('alice',op('buy_cosmetic',{itemId:hat}))).code,'needs-initialization'); assert.equal(empty.writes,0);
+  const empty=new Store(); assert.equal((await service(empty)('alice',op('buy_cosmetic',{itemId:item}))).code,'needs-initialization'); assert.equal(empty.writes,0);
   const contended=initialized(); contended.conflict=true;
-  const answer=await service(contended)('alice',op('buy_cosmetic',{itemId:hat}));
+  const answer=await service(contended)('alice',op('buy_cosmetic',{itemId:item}));
   assert.equal(answer.code,'contention'); assert.equal(answer.retryable,true); assert.equal(contended.writes,0);
 });
 
 test('ambiguous write timeout is resolved by retrying the exact operation', async () => {
-  const store=initialized(); const handle=service(store); const buy=op('buy_cosmetic',{itemId:hat});
+  const store=initialized(); const handle=service(store); const buy=op('buy_cosmetic',{itemId:item});
   store.afterWrite=async()=>{throw Error('timeout after commit');};
   assert.equal((await handle('alice',buy)).retryable,true);
   store.afterWrite=null; const retry=await handle('alice',buy);
@@ -126,15 +127,15 @@ test('read snapshots cannot mutate stored state or expose internal registries', 
 test('read snapshot precedes concurrent state change; CAS retry re-evaluates all conditions', async () => {
   const store=initialized({petals:1200}); const handle=service(store);
   store.beforeWrite=async()=>{store.beforeWrite=null; await handle('alice',op('buy_booster',{boosterKind:'shuffle'},1,'other'));};
-  const answer=await handle('alice',op('buy_cosmetic',{itemId:hat}));
+  const answer=await handle('alice',op('buy_cosmetic',{itemId:item}));
   assert.equal(answer.code,'insufficient-petals'); assert.equal(store.value().petals,0);
   assert.deepEqual(store.value().owned,[]);
 });
 
 test('evicted receipts never permit old work to execute again', async () => {
-  const store=initialized(); const handle=service(store); const first=op('buy_cosmetic',{itemId:hat});
+  const store=initialized(); const handle=service(store); const first=op('buy_cosmetic',{itemId:item});
   await handle('alice',first);
-  for (let sequence=2;sequence<=core.LIMITS.receipts+2;sequence++) await handle('alice',op('buy_cosmetic',{itemId:hat},sequence));
+  for (let sequence=2;sequence<=core.LIMITS.receipts+2;sequence++) await handle('alice',op('buy_cosmetic',{itemId:item},sequence));
   const before=copy(store.value()); const old=await handle('alice',first);
   assert.equal(old.code,'receipt-expired'); assert.equal(old.replayed,true); assert.deepEqual(store.value(),before);
   assert.equal(store.value().installations['phone-a'],130);
@@ -142,32 +143,32 @@ test('evicted receipts never permit old work to execute again', async () => {
 
 test('sequence gaps and installation limit are rejected without losing previous cursors', async () => {
   const store=initialized(); const handle=service(store);
-  assert.equal((await handle('alice',op('buy_cosmetic',{itemId:hat},2))).code,'sequence-gap');
-  for(let i=0;i<core.LIMITS.installations;i++) await handle('alice',op('buy_cosmetic',{itemId:hat},1,'device-'+i));
-  assert.equal((await handle('alice',op('buy_cosmetic',{itemId:hat},1,'extra'))).code,'installation-limit');
+  assert.equal((await handle('alice',op('buy_cosmetic',{itemId:item},2))).code,'sequence-gap');
+  for(let i=0;i<core.LIMITS.installations;i++) await handle('alice',op('buy_cosmetic',{itemId:item},1,'device-'+i));
+  assert.equal((await handle('alice',op('buy_cosmetic',{itemId:item},1,'extra'))).code,'installation-limit');
   assert.equal(Object.keys(store.value().installations).length,32);
 });
 
 test('malicious operation fields and numeric/identifier edge cases fail before any mutation', async () => {
   const invalid=[
-    op('buy_cosmetic',{itemId:hat,price:1}),op('buy_cosmetic',{itemId:hat,petals:90000}),op('claim_level',{level:101,ticketId:'x',grants:{petals:900}}),
-    {...op('buy_cosmetic',{itemId:hat}),sequence:1.5},{...op('buy_cosmetic',{itemId:hat}),sequence:Infinity},
-    {...op('buy_cosmetic',{itemId:hat}),installationId:'__proto__'},op('buy_cosmetic',{itemId:'x'.repeat(129)}),
+    op('buy_cosmetic',{itemId:item,price:1}),op('buy_cosmetic',{itemId:item,petals:90000}),op('claim_level',{level:101,ticketId:'x',grants:{petals:900}}),
+    {...op('buy_cosmetic',{itemId:item}),sequence:1.5},{...op('buy_cosmetic',{itemId:item}),sequence:Infinity},
+    {...op('buy_cosmetic',{itemId:item}),installationId:'__proto__'},op('buy_cosmetic',{itemId:'x'.repeat(129)}),
     op('refund_booster',{boosterKind:'shuffle'}),op('buy_booster',{boosterKind:'__proto__'}),
-    JSON.parse('{"installationId":"phone","sequence":1,"catalogVersion":"'+catalog.version+'","kind":"buy_cosmetic","itemId":"'+hat+'","__proto__":{"petals":99999}}')
+    JSON.parse('{"installationId":"phone","sequence":1,"catalogVersion":"'+catalog.version+'","kind":"buy_cosmetic","itemId":"'+item+'","__proto__":{"petals":99999}}')
   ];
   for (const request of invalid) { const store=initialized(); const result=await service(store)('alice',request); assert.equal(result.code,'invalid-operation'); assert.equal(store.writes,0); }
 });
 
 test('outdated operation catalog, future schema and malformed state fail closed', async () => {
   const corrupt=[s=>s.schemaVersion=2,s=>s.ownerId='bob',s=>s.petals=-1,s=>s.petals=Number.MAX_SAFE_INTEGER,s=>s.boosters.shuffle=NaN,s=>s.installations.bad=-1,s=>s.catalogVersion=null];
-  for(const alter of corrupt){const store=initialized();alter(store.value());const response=await service(store)('alice',op('buy_cosmetic',{itemId:hat}));assert.equal(response.code,'invalid-server-state');assert.equal(store.writes,0);}
-  const store=initialized();const request={...op('buy_cosmetic',{itemId:hat}),catalogVersion:'outdated'};
+  for(const alter of corrupt){const store=initialized();alter(store.value());const response=await service(store)('alice',op('buy_cosmetic',{itemId:item}));assert.equal(response.code,'invalid-server-state');assert.equal(store.writes,0);}
+  const store=initialized();const request={...op('buy_cosmetic',{itemId:item}),catalogVersion:'outdated'};
   assert.equal((await service(store)('alice',request)).code,'catalog-changed'); assert.equal(store.writes,0);
 });
 
 test('retired, default, unknown, locked and milestone-only items cannot be bought', async () => {
-  for (const [itemId,code,highest] of [['hat.acorn_cap','unknown-item',100],['not.real','unknown-item',100],['frame.daisy','not-for-sale',100],[hat,'item-locked',10]]) {
+  for (const [itemId,code,highest] of [['hat.acorn_cap','unknown-item',100],['not.real','unknown-item',100],['frame.daisy','not-for-sale',100],[item,'item-locked',10]]) {
     const store=initialized({highestCompletedLevel:highest});assert.equal((await service(store)('alice',op('buy_cosmetic',{itemId}))).code,code);assert.equal(store.value().petals,10000);
   }
 });
@@ -257,9 +258,9 @@ const call=(params,owner='alice')=>endpoint({params,context:{projectId:'p',playe
 
 test('standalone UGS endpoint scopes identity, applies CAS and rejects client identity/amount overrides', async () => {
   apiState.store=initialized();apiState.calls=[];
-  const params={action:'execute',expectedOwnerId:'alice',operationJson:JSON.stringify(op('buy_cosmetic',{itemId:hat}))};
+  const params={action:'execute',expectedOwnerId:'alice',operationJson:JSON.stringify(op('buy_cosmetic',{itemId:item}))};
   assert.equal((await call(params,'bob')).code,'owner-mismatch');assert.deepEqual(apiState.calls,[]);
-  assert.equal((await call(params)).ok,true);assert.equal(apiState.store.value().petals,10000-hatPrice);
+  assert.equal((await call(params)).ok,true);assert.equal(apiState.store.value().petals,10000-itemPrice);
   assert.equal(apiState.calls.find(c=>c[0]==='write')[2],'v0');
   const retry=await call(params);assert.equal(retry.replayed,true);
   const read=await call({action:'read',expectedOwnerId:'alice',installationId:'phone-a'});assert.equal(read.nextSequence,2);
@@ -276,20 +277,20 @@ test('UGS missing-record initialization and missing-lock writes are blocked', as
   apiState.store=new Store();apiState.calls=[];
   assert.equal((await call({action:'read',expectedOwnerId:'alice'})).code,'needs-initialization');
   apiState.store=initialized();apiState.noLock=true;
-  assert.equal((await call({action:'execute',expectedOwnerId:'alice',operationJson:JSON.stringify(op('buy_cosmetic',{itemId:hat}))})).code,'missing-write-lock');
+  assert.equal((await call({action:'execute',expectedOwnerId:'alice',operationJson:JSON.stringify(op('buy_cosmetic',{itemId:item}))})).code,'missing-write-lock');
   assert.equal(apiState.calls.filter(c=>c[0]==='write').length,0);apiState.noLock=false;
 });
 
 test('catalog rollout preserves wallet reads, old receipts, ownership and permanent claims', async () => {
-  const store=initialized();const handle=service(store);const request=op('buy_cosmetic',{itemId:hat});
+  const store=initialized();const handle=service(store);const request=op('buy_cosmetic',{itemId:item});
   await handle('alice',request);
   const state=store.value();state.catalogVersion='economy-previous';state.milestones=[25];
   const read=await handle('alice');assert.equal(read.ok,true);assert.equal(read.catalogVersion,catalog.version);
   const retry=await handle('alice',request);assert.equal(retry.replayed,true);assert.equal(store.writes,1);
   const next=await handle('alice',op('buy_booster',{boosterKind:'shuffle'},2));
   assert.equal(next.ok,true);assert.equal(store.value().catalogVersion,catalog.version);
-  assert.deepEqual(store.value().owned,[hat]);assert.deepEqual(store.value().milestones,[25]);
-  assert.equal(store.value().petals,10000-hatPrice-1200);
+  assert.deepEqual(store.value().owned,[item]);assert.deepEqual(store.value().milestones,[25]);
+  assert.equal(store.value().petals,10000-itemPrice-1200);
 });
 
 test('installation IDs matching inherited object names still have integer sequence cursors', async () => {
@@ -334,19 +335,19 @@ test('Daily Challenge and free booster ads require evidence and cannot be claime
 
 test('inventory and total-document limits cannot produce partial purchases or erase replay protection', async () => {
   const full=initialized();full.value().owned=Array.from({length:core.LIMITS.owned},(_,i)=>'hat.fixture_'+i);
-  const response=await service(full)('alice',op('buy_cosmetic',{itemId:hat}));
+  const response=await service(full)('alice',op('buy_cosmetic',{itemId:item}));
   assert.equal(response.code,'inventory-limit');assert.equal(full.value().petals,10000);assert.equal(full.value().owned.length,core.LIMITS.owned);
   const big=initialized();const state=big.value();state.installations.seed=1;
   state.receipts=[{installationId:'seed',sequence:1,hash:'a'.repeat(64),outcome:{ok:true,code:'seeded',effects:{padding:''}}}];
   state.receipts[0].outcome.effects.padding='x'.repeat(core.LIMITS.bytes-Buffer.byteLength(JSON.stringify(state))-30);
   const before=copy(state);
-  assert.equal((await service(big)('alice',op('buy_cosmetic',{itemId:hat}))).code,'state-size-limit');
+  assert.equal((await service(big)('alice',op('buy_cosmetic',{itemId:item}))).code,'state-size-limit');
   assert.deepEqual(big.value(),before);assert.equal(big.writes,0);
 });
 
 test('final representable sequence never returns an unsafe next number', async () => {
   const store=initialized();store.value().installations['phone-a']=Number.MAX_SAFE_INTEGER-1;
-  const response=await service(store)('alice',op('buy_cosmetic',{itemId:hat},Number.MAX_SAFE_INTEGER));
+  const response=await service(store)('alice',op('buy_cosmetic',{itemId:item},Number.MAX_SAFE_INTEGER));
   assert.equal(response.ok,true);assert.equal(response.nextSequence,null);
 });
 
@@ -377,19 +378,19 @@ test('consumed explicitly distinguishes remembered business rejection from unpro
 
 const cancel = purchase => op('cancel_purchase',{purchaseJson:JSON.stringify(purchase)},purchase.sequence,purchase.installationId);
 test('cancellation wins atomically, replaying original never purchases, and sequence advances', async () => {
-  const store=initialized(), handle=service(store), buy=op('buy_cosmetic',{itemId:hat}), stop=cancel(buy);
+  const store=initialized(), handle=service(store), buy=op('buy_cosmetic',{itemId:item}), stop=cancel(buy);
   const cancelled=await handle('alice',stop);
   assert.equal(cancelled.code,'purchase-cancelled'); assert.equal(cancelled.consumed,true);
   const replay=await handle('alice',buy);
   assert.equal(replay.code,'purchase-cancelled'); assert.equal(replay.replayed,true);
   assert.equal(store.value().petals,10000); assert.deepEqual(store.value().owned,[]); assert.equal(store.writes,1);
-  assert.equal((await handle('alice',op('buy_cosmetic',{itemId:hat},2))).ok,true);
+  assert.equal((await handle('alice',op('buy_cosmetic',{itemId:item},2))).ok,true);
 });
 test('purchase wins before cancellation: cancellation returns the committed purchase, no fake refund', async () => {
-  const store=initialized(), handle=service(store), buy=op('buy_cosmetic',{itemId:hat});
+  const store=initialized(), handle=service(store), buy=op('buy_cosmetic',{itemId:item});
   await handle('alice',buy); const result=await handle('alice',cancel(buy));
   assert.equal(result.code,'purchased'); assert.equal(result.replayed,true);
-  assert.equal(store.value().petals,10000-hatPrice); assert.equal(store.writes,1);
+  assert.equal(store.value().petals,10000-itemPrice); assert.equal(store.writes,1);
 });
 test('concurrent cancellation and purchase have one terminal outcome', async () => {
   for (const cancelFirst of [true,false]) {
@@ -401,13 +402,13 @@ test('concurrent cancellation and purchase have one terminal outcome', async () 
   }
 });
 test('cancellation needs exact matching purchase sequence and cannot cancel a reward or nested cancellation', async () => {
-  const store=initialized(),handle=service(store),buy=op('buy_cosmetic',{itemId:hat});
+  const store=initialized(),handle=service(store),buy=op('buy_cosmetic',{itemId:item});
   for (const value of [op('claim_milestone',{level:25}),cancel(buy),{...buy,sequence:2},op('consume_booster',{boosterKind:'shuffle'})])
     assert.equal((await handle('alice',op('cancel_purchase',{purchaseJson:JSON.stringify(value)}))).code,'invalid-operation');
   assert.equal(store.writes,0);
 });
 test('stale catalog cannot prevent cancelling, and unrelated old payload cannot reuse its sequence', async () => {
-  const store=initialized(),handle=service(store),buy=op('buy_cosmetic',{itemId:hat});
+  const store=initialized(),handle=service(store),buy=op('buy_cosmetic',{itemId:item});
   const stop=cancel(buy);stop.catalogVersion='stale-prices';
   assert.equal((await handle('alice',stop)).code,'purchase-cancelled');
   assert.equal((await handle('alice',op('buy_booster',{boosterKind:'return'}))).code,'sequence-reused');

@@ -333,18 +333,20 @@ namespace Bloomlings.Client.Services.Save
         /// <summary>The board slot of the chosen bought clearing style: <c>board.clearing</c> (none: the free style, Munchers).</summary>
         public const string ClearingKind = "clearing";
 
-        /// <summary>The kinds of slot each owner has (the family slots are worn, the profile and board slots are shown).</summary>
+        /// <summary>
+        /// The kinds of slot each owner has: the profile's and the board's (the heroes' family outfit slots left the save
+        /// with the 3D-hero Wardrobe on 2026-12-09).
+        /// </summary>
         public static string[] KindsOf(string owner) => owner == ProfileOwner
             ? new[] { "frame", "badge", "marker", AvatarKind }
             : owner == BoardOwner
                 ? new[] { ClearingKind }
-                : new[] { "skin", "hat", "trail", "expression", "glasses", "backpack", "scarf", "clothes" };
+                : System.Array.Empty<string>();
 
         public SortedSet<string> Owned { get; } = new SortedSet<string>(StringComparer.Ordinal);
 
         /// <summary>
-        /// Slot → item id. A slot is <c>owner.kind</c>: a family wears one skin, hat, trail, expression, glasses, backpack, scarf and clothes
-        /// (<c>drop.hat</c>), the profile shows one frame, badge, marker and avatar (<c>profile.frame</c>,
+        /// Slot → item id. A slot is <c>owner.kind</c>: the profile shows one frame, badge, marker and avatar (<c>profile.frame</c>,
         /// <c>profile.avatar</c>), and the board plays one bought clearing style (<c>board.clearing</c>). The bought avatars
         /// and clearing styles are in <see cref="Owned"/> by their ids (<c>avatar.drop_sailor_sticker</c>, <c>clear.bubbles</c>).
         /// </summary>

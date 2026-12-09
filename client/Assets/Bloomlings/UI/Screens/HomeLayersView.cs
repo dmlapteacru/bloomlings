@@ -83,10 +83,9 @@ namespace Bloomlings.Client.UI.Screens
 
         /// <summary>
         /// Lays the layers out over <paramref name="screen"/> (the full-screen box the backdrop cover-fits into, in screen
-        /// pixels), the stage's parent lying at <paramref name="parent"/>; each hero wears <paramref name="outfitOf"/>'s
-        /// outfit (null: nothing; Home passes it once the Wardrobe is open).
+        /// pixels), the stage's parent lying at <paramref name="parent"/>; each hero in its stock look.
         /// </summary>
-        public void Place(Box screen, Box parent, Func<Family, Outfit?>? outfitOf = null)
+        public void Place(Box screen, Box parent)
         {
             _picture = HomeLayers.Stage(screen);
             _parent = parent;
@@ -94,19 +93,17 @@ namespace Bloomlings.Client.UI.Screens
             {
                 Family family = _families[i];
                 Box cell = HomeLayers.HeroCell(_picture, family);
-                Outfit? outfit = outfitOf?.Invoke(family);
                 UiKit.PlaceBox(_shadows[i].rectTransform, HomeLayers.ShadowBox(_picture, family), parent);
                 Box touch = cell;
                 if (_heroes[i] != null)
                 {
                     UiKit.PlaceBox(_heroes[i]!.Rect, cell, parent);
-                    _heroes[i]!.Wear(outfit);
-                    touch = HeroMotion.PictureBox(cell, HomeHeroArt.Layer(family, HeroGearArt.DisplayOutfit(outfit), 0) ?? HeroFrames.Of(family).Frame(MotionClip.Idle, 0));
+                    touch = HeroMotion.PictureBox(cell, StockHeroArt.Home(family));
                 }
                 else if (_stills[i] != null)
                 {
                     UiKit.PlaceBox(_stills[i]!.Rect, cell, parent);
-                    _stills[i]!.ShowHero(family, outfit);
+                    _stills[i]!.ShowHero(family);
                 }
 
                 if (_touches[i] != null)

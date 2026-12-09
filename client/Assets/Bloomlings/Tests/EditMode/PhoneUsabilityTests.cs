@@ -75,9 +75,6 @@ namespace Bloomlings.Client.Tests
                 Assert.That(plus.CenterY, Is.InRange(booster.Top, booster.Bottom));
                 Assert.That(plus.Bottom, Is.LessThan(gameplay.PodRow.Top), "the plus never covers the pod below");
             }
-            var wardrobe = WardrobeShelfDesign.Page(width, height, Insets.None);
-            Assert.That(ProfileGameDesign.PurchaseFace(WardrobeShelfDesign.Action(wardrobe.Cell(0))).Height, Is.GreaterThan(width * .06f),"three-column Wardrobe keeps its price readable");
-            Assert.That(WardrobeShelfDesign.PurchaseTouch(wardrobe.Cell(0)).Height, Is.GreaterThanOrEqualTo(DesignTokens.Size.TouchMin * DesignTokens.ScaleFor(width,height)));
         }
 
         [Test]

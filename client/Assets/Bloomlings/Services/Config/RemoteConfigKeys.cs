@@ -113,9 +113,8 @@ namespace Bloomlings.Client.Services.Config
         public static readonly IntKey InterstitialMinLevels = new IntKey("ads.interstitial.minLevels", 3, 1, 10);
         public static readonly IntKey RescuePerAttempt = new IntKey("ads.rescue.perAttempt", 1, 0, 1);
 
-        // Feature flags (FR-062 to FR-064).
+        // Feature flags (FR-062 to FR-064; the Wardrobe's feature.wardrobe left with it on 2026-12-09).
         public static readonly BoolKey DailyChallengeEnabled = new BoolKey("feature.dailyChallenge", true);
-        public static readonly BoolKey WardrobeEnabled = new BoolKey("feature.wardrobe", true);
         public static readonly BoolKey LeaderboardEnabled = new BoolKey("feature.leaderboard", true);
 
         // Content updates (FR-078). Empty skips the update check; anything else must be an https URL.
@@ -138,7 +137,7 @@ namespace Bloomlings.Client.Services.Config
             FxBacklogThresholdMs,
         };
 
-        public static IReadOnlyList<BoolKey> AllBools { get; } = new[] { DailyChallengeEnabled, WardrobeEnabled, LeaderboardEnabled };
+        public static IReadOnlyList<BoolKey> AllBools { get; } = new[] { DailyChallengeEnabled, LeaderboardEnabled };
 
         public static IReadOnlyList<StringKey> AllStrings { get; } = new[] { ContentManifestUrl };
     }

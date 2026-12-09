@@ -89,9 +89,6 @@ namespace Bloomlings.Playtest.Design
 
             switch (tabs[tab])
             {
-                case "store.tab_cosmetics":
-                    Outfits(p, app, r);
-                    break;
                 case "store.tab_animations":
                     // The cards' live previews loop all the time: the host keeps drawing (FR-038 as amended).
                     app.StoreMoving = true;
@@ -312,56 +309,6 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The Store's cosmetics in the reference Wardrobe's look (spec 005 §4.6): the four family tabs with their heroes,
-        /// the outfit cards of the chosen family (the "Default" look, worn while the family wears nothing, then each item
-        /// for sale shown on the family's hero with its cost pill; a tap buys), as many to a page as the page's height holds
-        /// (<see cref="ReferenceStoreRegions.OutfitsPerPage"/>), and the footer line with the page arrows.
-        /// </summary>
-        private static void Outfits(IPainter p,DesignApp app,ReferenceStoreRegions r)
-        {
-            WardrobeService wardrobe=app.Meta.Wardrobe;
-            IReadOnlyList<Family> families=WardrobeService.Families;
-            int selected=Math.Max(0,Math.Min(families.Count-1,app.StoreFamily));
-            Family family=families[selected];
-            Box bar=ShopCatalogDesign.FamilyTabs(r);
-            Kit.NavigationBar(p,bar,families.Count);
-            var items=new List<CosmeticItem?>{null};foreach(var item in wardrobe.ShopItems)if(item.Fits(family)&&HeroGearArt.CanPreview(item))items.Add(item);
-            Box area=ShopCatalogDesign.Viewport(r,true);Box viewport=ShopCatalogDesign.ScrollViewport(r,true);
-            float max=Math.Max(0,ShopCatalogDesign.CosmeticsHeight(area,items.Count)-area.Height);
-            app.ShopScrollOffset=Math.Max(0,Math.Min(max,app.ShopScrollOffset));
-            p.PushClip(viewport);
-            for(int i=0;i<items.Count;i++)
-            {
-                CosmeticItem? item=items[i];
-                Box card=ShopCatalogDesign.CosmeticCard(area,i).Offset(0,-app.ShopScrollOffset);
-                if(card.Bottom<=viewport.Top||card.Top>=viewport.Bottom)continue;
-                bool chosen=item==null ? HeroGearArt.DisplayOutfit(wardrobe.OutfitOf(family))!.IsEmpty : wardrobe.EquippedFor(family,item.Kind)?.Id==item.Id;
-                string name=item==null ? PlaytestText.T("wardrobe.default") : MetaCards.ItemName(item);
-                Action? tap=item==null ? ()=>wardrobe.UnequipAll(family) : ()=>BuyCosmetic(app,family,item);
-                var action=item==null||wardrobe.Owns(item) ? chosen ? ClearingAction.Chosen : ClearingAction.Choose : ClearingAction.Buy;
-                ShopCatalogPainter.Card(p,card,area,true,false,name,action,item==null?0:app.Meta.Wardrobe.PriceOf(item),chosen,item?.Free==true,tap,well=>Preview(p,well,family,item),item==null ? PlaytestText.T(chosen ? "clearing.chosen" : "wardrobe.default") : item.Free&&chosen ? PlaytestText.T("wardrobe.remove") : null);
-            }
-            p.PopClip();
-            p.VerticalScroll(viewport,dy=>app.ShopScrollOffset=Math.Max(0,Math.Min(max,app.ShopScrollOffset-dy)));
-            p.BlockInput(bar);
-            for(int i=0;i<families.Count;i++)
-            {
-                int index=i;
-                Kit.NavigationTab(p,NavigationSkin.Segment(bar,i,families.Count),PlaytestText.T("family."+WardrobeService.FamilyKey(families[i])),NavigationSkin.FamilyIcon(families[i]),i,i==selected,()=>{app.StoreFamily=index;app.ShopScrollOffset=0;});
-            }
-        }
-        private static void BuyCosmetic(DesignApp app,Family family,CosmeticItem item)
-        {
-            if(app.Meta.Wardrobe.Owns(item))
-            {
-                if(app.Meta.Wardrobe.EquippedFor(family,item.Kind)?.Id==item.Id)app.Meta.Wardrobe.Unequip(family,item.Kind);else app.Meta.Wardrobe.Equip(family,item.Id);
-                return;
-            }
-            if(app.Meta.Economy.Petals<app.Meta.Wardrobe.PriceOf(item)){Refuse(app);return;}
-            app.ConfirmPurchase(PurchaseOffer.ForItem(MetaCards.ItemName(item),app.Meta.Wardrobe.PriceOf(item),item.Id),(q,well)=>Preview(q,well,family,item),()=>{bool bought=app.Meta.Wardrobe.TryBuy(item.Id);if(!bought)Refuse(app);return bought;});
-        }
-
-        /// <summary>
         /// The Store's Animations (spec 005 FR-038 as amended on 2026-10-11, contracts/look.md §6.12): the free style's card
         /// (Munchers) first, then each bought clearing style, each card holding the style's live preview (<see cref="Kit.ClearingPreview"/>),
         /// looping all the time, and its action button (<see cref="Kit.ClearingButton"/>): the green "Buy" with the price
@@ -432,51 +379,6 @@ namespace Bloomlings.Playtest.Design
                     app.HomeToast(PlaytestText.T("store.unavailable"));
                     break;
             }
-        }
-
-        /// <summary>
-        /// An outfit card's picture: the family's hero wearing the item (skins, hats, trails, faces), or its plain look for
-        /// the Default card; a profile item (frame, badge, marker) as its own shape with a small portrait of the hero.
-        /// </summary>
-        private static void Preview(IPainter p, Box well, Family family, CosmeticItem? item)
-        {
-            HeroFrame? icon=item!=null ? HeroGearArt.Icon(item.Id) : null;
-            if(icon.HasValue){p.Sprite(PainterBase.HeroMotionPrefix+icon.Value.Name,PainterBase.Fit(well,icon.Value.Width,icon.Value.Height));return;}
-            // The hero fills the well with its feet near the bottom; a hat sits above the picture, so with a hat the hero
-            // is a little smaller and lower to keep the hat inside the well.
-            bool hat = item != null && item.Kind == CosmeticKind.Hat;
-            float height = well.Height * (hat ? 0.96f : 1.1f);
-            Box hero = HomeStage.Figure(well.CenterX, well.Bottom - (well.Height * (hat ? 0.02f : 0.05f)), height);
-            if (item == null || item.IsWorn)
-            {
-                Outfit? outfit = item == null ? null : item.Kind switch
-                {
-                    CosmeticKind.Skin => new Outfit(item, null, null, null),
-                    CosmeticKind.Hat => new Outfit(null, item, null, null),
-                    CosmeticKind.Trail => new Outfit(null, null, item, null),
-                    _ => new Outfit(null, null, null, item),
-                };
-                Visuals.Hero(p, hero, family, outfit);
-                return;
-            }
-
-            float size = Math.Min(well.Width, well.Height) * 0.8f;
-            string shape = ShapeLibrary.CosmeticId(item.Shape);
-            Box mark = Box.FromCenter(well.CenterX, well.CenterY, size, size);
-            string? asset=ShopCatalogDesign.Accessory(item.Id);
-            if(asset!=null&&p.HasSprite(asset))
-            {
-                if(item.Kind==CosmeticKind.Frame)Visuals.Hero(p,mark.Inset(size*.16f),family,null);
-                p.Mark("ui.shop.illustrations");p.Sprite(asset,mark);return;
-            }
-            if (item.Kind == CosmeticKind.Frame)
-            {
-                Visuals.Hero(p, mark.Inset(size * 0.16f), family, null);
-                p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", mark, Visuals.Tint(item));
-                return;
-            }
-
-            p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", mark.Inset(size * 0.08f), Visuals.Tint(item));
         }
     }
 }

@@ -24,6 +24,8 @@ namespace Bloomlings.Client.UI.Design
         public static readonly TypeStyle NameType=new TypeStyle("type.shop.leaderboard_name",38,true,false,0,16);
         public static readonly TypeStyle SmallName=new TypeStyle("type.shop.leaderboard_podium_name",30,true,false,0,16);
         public static readonly TypeStyle Number=new TypeStyle("type.shop.leaderboard_rank",38,true,false,0,16);
+        /// <summary>The small status and level labels (once the Wardrobe shelf's, kept after its removal on 2026-12-09).</summary>
+        public static readonly TypeStyle Status=new TypeStyle("type.shop.status",26,true,false,0,16);
         public static LeaderboardHonorRegions Page(float width,float height,Insets insets)
         {
             var page=ScreenLayout.ReferenceStore(width,height,insets,false,false);float w=page.W;
@@ -50,7 +52,7 @@ namespace Bloomlings.Client.UI.Design
             return new ProfileLook(Get(appearance?.Frame,CosmeticKind.Frame),Get(appearance?.Badge,CosmeticKind.Badge),Get(appearance?.Marker,CosmeticKind.Marker));
         }
         public static Box NamePlate(Box maximum,float measuredWidth) => Box.FromCenter(maximum.CenterX,maximum.CenterY,Math.Min(maximum.Width,Math.Max(maximum.Height*1.8f,measuredWidth+maximum.Height*.5f)),maximum.Height);
-        public static Box In(Box b,float l,float t,float r,float bottom)=>WardrobeShelfDesign.In(b,l,t,r,bottom);
+        public static Box In(Box b,float l,float t,float r,float bottom)=>new Box(b.Left+b.Width*l,b.Top+b.Height*t,b.Left+b.Width*r,b.Top+b.Height*bottom);
         /// <summary>Keep the full model value. Ellipsize at grapheme boundaries without shrinking below the chosen font.</summary>
         public static string FitName(string? name,float width,Func<string,float> measure)
         {

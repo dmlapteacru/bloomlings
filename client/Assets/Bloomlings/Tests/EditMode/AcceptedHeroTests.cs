@@ -10,15 +10,13 @@ namespace Bloomlings.Client.Tests
     public class AcceptedHeroTests
     {
         [Test]
-        public void RuntimeHeroResourcesContainOnlyTheAcceptedQuartetHomeViewsAndRegisteredEyewear()
+        public void RuntimeHeroResourcesContainOnlyTheStockQuartetAndItsHomeViews()
         {
             string dir=Path.Combine(Application.dataPath,"Bloomlings/Art/Heroes/Resources/HeroMotion");
-            string[] allowed={"sprigv2-","bloomv2-","dropv2-","twigv2-","homehero-"};
-            Assert.That(Directory.GetFiles(dir,"*.png").Select(Path.GetFileName).Where(n=>!allowed.Any(p=>n!.StartsWith(p,System.StringComparison.Ordinal))&&!EyewearArt.AllFrames.Any(f=>f.Name+".png"==n)&&!BloomExtrasArt.AllFrames.Any(f=>f.Name+".png"==n)&&!WardrobeFinishArt.AllFrames.Any(f=>f.Name+".png"==n)&&!WardrobeAdditionsArt.AllFrames.Any(f=>f.Name+".png"==n)),Is.Empty);
+            Assert.That(Directory.GetFiles(dir,"*.png").Select(Path.GetFileName),Is.EquivalentTo(StockHeroArt.AllFrames.Select(f=>f.Name+".png")),"only the stock heroes ship; the outfit frames are archived");
             string root=Path.GetFullPath(Path.Combine(Application.dataPath,"..",".."));
             foreach(string file in new[]{"heroes.glb","sprig-lab.glb","sprig-plant-study.glb","sprig-outfit-study.glb"})
                 Assert.That(File.Exists(Path.Combine(root,"tools/heroanim/models",file)),Is.False,"retired model "+file);
-            Assert.That(HeroGearArt.Icon("backpack.sprig_leaf"),Is.Null,"no legacy mesh icon can resurrect a retired hero");
         }
 
         [Test]
@@ -26,7 +24,7 @@ namespace Bloomlings.Client.Tests
         {
             foreach(var family in CharacterArt.Families)
             {
-                Assert.That(SimpleHeroArt.Frame(family).Name,Does.StartWith(family.ToString().ToLowerInvariant()+"v2-"));
+                Assert.That(StockHeroArt.Front(family).Name,Does.StartWith(family.ToString().ToLowerInvariant()+"v2-"));
                 Assert.That(CharacterArt.OwnerBlanks.Contains(family),Is.True,"the fallback blank must match the accepted identity");
             }
             Assert.That(AvatarCatalog.All.Select(a=>a.Id),Is.EquivalentTo(new[]{

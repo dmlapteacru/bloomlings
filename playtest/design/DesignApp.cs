@@ -236,7 +236,7 @@ namespace Bloomlings.Playtest.Design
         public Screen Screen
         {
             get => _screen;
-            private set { if (_screen == Screen.Wardrobe && value != _screen) WardrobeBrowse.ResetPreview(); _screen = value; }
+            private set { _screen = value; }
         }
 
         public LevelScreen? Level { get; private set; }
@@ -279,9 +279,6 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The Store's selected tab (0 shop, 1 cosmetics).</summary>
         public int StoreTab { get; set; }
 
-        /// <summary>The Store cosmetics' selected family tab (an index into the four families, spec 005 §4.6).</summary>
-        public int StoreFamily { get; set; }
-
         /// <summary>The Store cosmetics' page of outfit cards.</summary>
         public int StorePage { get; set; }
 
@@ -297,13 +294,6 @@ namespace Bloomlings.Playtest.Design
         /// the Leaderboard or the Collection).
         /// </summary>
         public Screen StoreReturn { get; private set; } = Screen.Home;
-
-        /// <summary>The Wardrobe's chosen family (an index into the four families, spec 005 §6.5).</summary>
-        public WardrobeBrowseState WardrobeBrowse { get; } = new WardrobeBrowseState();
-        public int WardrobeFamily { get => (int)WardrobeBrowse.Family; set => WardrobeBrowse.Select(WardrobeService.Families[Math.Max(0,Math.Min(3,value))]); }
-
-        /// <summary>The Wardrobe's page of outfit cards.</summary>
-        public int WardrobePage { get; set; }
 
         public IReadOnlyList<(Overlay Overlay, float OpenedAt)> Overlays => _overlays;
 
@@ -560,12 +550,11 @@ namespace Bloomlings.Playtest.Design
             // calls for it until it is opened that day.
         }
 
-        /// <summary>Opens the Wardrobe over Home (spec 005 FR-025) on its first page.</summary>
+        /// <summary>Opens the Wardrobe's "new looks are coming soon" page over Home (the 3D Wardrobe was removed on 2026-12-09).</summary>
         public void OpenWardrobe()
         {
             Sound.Play(SoundCue.Click);
             ClearOverlays();
-            WardrobeBrowse.ResetPreview();
             Screen = Screen.Wardrobe;
         }
 
@@ -1080,9 +1069,7 @@ namespace Bloomlings.Playtest.Design
                 string name = PlaytestMeta.Cosmetics.TryGet(pending.Target, out CosmeticItem? item) && item != null ? MetaCards.ItemName(item) : pending.Target;
                 offer = PurchaseOffer.ForItem(name, ServerClient!.Catalog.QuoteItem(pending.Target)?.Price ?? 0, pending.Target);
                 if (item != null)
-                    picture = (p,well) => { string? asset = WardrobeShelfDesign.ItemPicture(item.ForFamily ?? Bloomlings.Core.Variants.Family.Twig, item.Kind, item);
-                        if (asset != null) { HeroFrame? icon = HeroGearArt.Icon(item.Id); Box area = well.Inset(well.Width*.12f);
-                            p.Sprite(asset, icon.HasValue ? CharacterArt.FitBox(area, icon.Value.Width, icon.Value.Height) : area); } };
+                    picture = (p,well) => MetaCards.ItemPicture(p, well, item);
             }
             else offer = PurchaseOffer.ForBooster(pending.Target, ServerClient!.Catalog.QuoteBooster(pending.Target)?.Price ?? 0, pending.Target, pending.Kind == "consume_booster");
             PurchasePicture = picture; _purchaseCancelled = null; _purchaseSucceeded = null;
@@ -1246,10 +1233,9 @@ namespace Bloomlings.Playtest.Design
             if (editor.NeedsBuying && Meta.Economy.Petals >= editor.Price)
             {
                 AvatarItem avatar = editor.Avatar;
-                Outfit? outfit = Meta.Wardrobe.OutfitOf(avatar.Family);
                 ConfirmPurchase(
                     PurchaseOffer.ForItem(PlaytestText.T("purchase.avatar"), editor.Price, avatar.Id),
-                    (q, well) => Kit.AvatarPicture(q, well.Inset(well.Width * 0.08f), avatar, outfit),
+                    (q, well) => Kit.AvatarPicture(q, well.Inset(well.Width * 0.08f), avatar),
                     () => { FinishProfileEdit(editor); return Meta.Profile.Owns(avatar); }, onPurchased: () => FinishProfileEdit(editor));
                 return;
             }

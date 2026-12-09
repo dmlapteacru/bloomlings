@@ -44,7 +44,7 @@ namespace Bloomlings.Client.Tests
             foreach (AvatarItem avatar in AvatarCatalog.All)
             {
                 Assert.That(avatar.Id, Is.EqualTo(AvatarCatalog.Prefix + avatar.Picture));
-                Assert.That(avatar.Picture, Does.StartWith(WardrobeService.FamilyKey(avatar.Family) + "_"), "the picture portrays its family");
+                Assert.That(avatar.Picture, Does.StartWith(avatar.Family.ToString().ToLowerInvariant() + "_"), "the picture portrays its family");
             }
         }
 
@@ -161,15 +161,14 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheEditor_BuysThenSaves_AndKeepsFramesForTheWardrobe()
+        public void TheEditor_BuysThenSaves_AndListsEveryOwnedFrame()
         {
             ProfileService profile = Service(out PlayerSave save, out EconomyService economy);
-            var wardrobe = new WardrobeService(save, CosmeticCatalog.Parse(File.ReadAllText(CatalogPath)), new BundledRemoteConfigService(), () => { }, economy);
+            var wardrobe = new WardrobeService(save, CosmeticCatalog.Parse(File.ReadAllText(CatalogPath)), () => { }, economy);
             save.Cosmetics.Owned.Add("frame.daisy");
 
             var editor = new ProfileEditor(profile, wardrobe);
-            Assert.That(editor.ProfileItemsOpen, Is.False, "the Wardrobe's frames wait for it");
-            Assert.That(editor.Owned(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(FreeFrames), "only the free frames before the Wardrobe opens");
+            Assert.That(editor.Owned(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(FreeFrames.Concat(new[] { "frame.daisy" })), "every owned frame from Level 1 (no Wardrobe gate since its removal)");
 
             editor.PickAvatar("avatar.bloom_ribbon_plush");
             Assert.That(editor.Action, Is.EqualTo(ProfileAction.Buy));
@@ -187,7 +186,6 @@ namespace Bloomlings.Client.Tests
             Assert.That(profile.Avatar.Id, Is.EqualTo("avatar.sprig_default"));
             Assert.That(profile.Name, Is.EqualTo("Sprout"));
 
-            save.Unlocks.Flags[WardrobeService.UnlockId] = true;
             save.Cosmetics.Owned.Add("frame.ivy");
             editor = new ProfileEditor(profile, wardrobe, ProfileTab.Frame);
             Assert.That(editor.Owned(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(FreeFrames.Concat(new[] { "frame.daisy", "frame.ivy" })), "the free frames first");
@@ -200,7 +198,7 @@ namespace Bloomlings.Client.Tests
 
         /// <summary>
         /// The owner's request of 2026-10-06: five different free frames from Level 1. They are owned without a save entry
-        /// (no migration), listed and picked in the edit card while the Wardrobe is still closed, shown on the profile once
+        /// (no migration), listed and picked in the edit card, shown on the profile once
         /// saved, never shown by default, never sold; the Badge tab remains available for its "No badge" choice.
         /// </summary>
         [Test]
@@ -208,15 +206,14 @@ namespace Bloomlings.Client.Tests
         {
             ProfileService profile = Service(out PlayerSave save, out EconomyService economy);
             CosmeticCatalog catalog = CosmeticCatalog.Parse(File.ReadAllText(CatalogPath));
-            var wardrobe = new WardrobeService(save, catalog, new BundledRemoteConfigService(), () => { }, economy);
+            var wardrobe = new WardrobeService(save, catalog, () => { }, economy);
             IReadOnlyList<CosmeticItem> free = catalog.FreeOf(CosmeticKind.Frame);
             Assert.That(free.Select(i => i.Id), Is.EqualTo(FreeFrames));
             Assert.That(free.Select(i => ProfileFrames.StyleOf(i.Shape)), Is.EqualTo(ProfileFrames.All.Cast<ProfileFrameStyle?>()), "five different drawn frames");
-            Assert.That(catalog.Items.Where(i => i.Free && !i.IsWorn).All(i => i.Kind == CosmeticKind.Frame && !i.ForSale && !i.Starter), Is.True);
+            Assert.That(catalog.Items.Where(i => i.Free).All(i => i.Kind == CosmeticKind.Frame && !i.ForSale), Is.True);
             Assert.That(catalog.Items.Where(i => i.Kind == CosmeticKind.Frame && !i.Free).Select(i => i.Shape).Distinct(), Is.EqualTo(new[] { "frame" }), "the earlier frames keep their plain ring");
 
-            // Level 1: the Wardrobe closed, nothing stored, every free frame owned, none shown yet.
-            Assert.That(wardrobe.IsAvailable, Is.False);
+            // Level 1: nothing stored, every free frame owned, none shown yet.
             Assert.That(free.All(wardrobe.Owns), Is.True);
             Assert.That(save.Cosmetics.Owned, Is.Empty, "owned without a save entry");
             Assert.That(wardrobe.Profile, Is.EqualTo(ProfileLook.None), "no frame until the player picks one");
@@ -233,21 +230,20 @@ namespace Bloomlings.Client.Tests
             Assert.That(editor.Frame!.Name, Is.EqualTo("Golden Ribbon"), "the preview shows the pick");
             Assert.That(wardrobe.Profile.Frame, Is.Null, "kept only on Save");
             Assert.That(editor.Confirm(), Is.EqualTo(ProfileOutcome.Saved));
-            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.golden_ribbon"), "shown before the Wardrobe opens");
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.golden_ribbon"), "shown from Level 1");
             Assert.That(wardrobe.Profile.Badge, Is.Null);
             Assert.That(save.Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.golden_ribbon"));
             Assert.That(save.Cosmetics.Owned, Is.Empty, "still nothing stored as owned");
             Assert.That(SaveSerializer.Read(SaveSerializer.Write(save)).Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.golden_ribbon"), "the save keeps the choice");
 
-            // Another free frame through the editor again; the choice stays once the Wardrobe opens and frames are earned.
+            // Another free frame through the editor again; the choice stays once frames are earned.
             editor = new ProfileEditor(profile, wardrobe, ProfileTab.Frame);
             Assert.That(editor.FrameId, Is.EqualTo("frame.golden_ribbon"), "the card opens on the shown frame");
             editor.PickFrame("frame.stone_ring");
             Assert.That(editor.Confirm(), Is.EqualTo(ProfileOutcome.Saved));
-            save.Unlocks.Flags[WardrobeService.UnlockId] = true;
             save.Cosmetics.Owned.Add("frame.daisy");
             Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.stone_ring"), "a chosen free frame stays chosen");
-            Assert.That(wardrobe.OwnedOf(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(FreeFrames.Concat(new[] { "frame.daisy" })), "the Wardrobe lists them too");
+            Assert.That(wardrobe.OwnedOf(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(FreeFrames.Concat(new[] { "frame.daisy" })), "the owned frames list them too");
 
             // Nothing chosen: the default is the newest earned frame, never a free one.
             save.Cosmetics.Equipped.Remove("profile.frame");
@@ -261,14 +257,14 @@ namespace Bloomlings.Client.Tests
         {
             _ = Service(out PlayerSave save, out EconomyService economy);
             CosmeticCatalog catalog = CosmeticCatalog.Parse(File.ReadAllText(CatalogPath));
-            var wardrobe = new WardrobeService(save, catalog, new BundledRemoteConfigService(), () => { }, economy);
+            var wardrobe = new WardrobeService(save, catalog, () => { }, economy);
             const string badge = "badge.achievement.hero_sprig";
             Assert.That(wardrobe.Show(badge), Is.False, "the portrait must be completed first");
             save.Collection.Add(new CollectionEntry("hero_sprig", 1, "won", 100));
             Assert.That(wardrobe.Show(badge), Is.True);
             PlayerSave restored = SaveSerializer.Read(SaveSerializer.Write(save));
             Assert.That(Achievements.Unlocked(restored, "hero_sprig"), Is.True);
-            var reopened = new WardrobeService(restored, catalog, new BundledRemoteConfigService(), () => { });
+            var reopened = new WardrobeService(restored, catalog, () => { });
             Assert.That(reopened.Profile.Badge!.Id, Is.EqualTo(badge));
         }
 
@@ -277,7 +273,7 @@ namespace Bloomlings.Client.Tests
         {
             ProfileService profile = Service(out PlayerSave save, out EconomyService economy);
             CosmeticCatalog catalog = CosmeticCatalog.Parse(File.ReadAllText(CatalogPath));
-            var wardrobe = new WardrobeService(save, catalog, new BundledRemoteConfigService(), () => { }, economy);
+            var wardrobe = new WardrobeService(save, catalog, () => { }, economy);
             save.Progression.HighestCompletedLevel = 1;
             Assert.That(wardrobe.Show("badge.achievement.first_bloom"), Is.True);
             Assert.That(wardrobe.Profile.Badge!.Id, Is.EqualTo("badge.achievement.first_bloom"));
@@ -289,7 +285,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(save.Cosmetics.Equipped["profile.badge"], Is.EqualTo(WardrobeService.HiddenProfileItemId));
 
             PlayerSave restored = SaveSerializer.Read(SaveSerializer.Write(save));
-            var afterRestart = new WardrobeService(restored, catalog, new BundledRemoteConfigService(), () => { });
+            var afterRestart = new WardrobeService(restored, catalog, () => { });
             Assert.That(afterRestart.Profile.Badge, Is.Null);
         }
 

@@ -37,7 +37,7 @@ namespace Bloomlings.Client.App.Home
     /// and account linking), the Store (from L12), the Daily Reward popup (from L7), the optional free-booster ad, Home's
     /// promo scenes (spec 005 FR-032, FR-033: No Ads, opening the <see cref="RemoveAdsCard"/> at every level until Remove
     /// Ads is owned, and the Daily Reward's, opening its popup once unlocked), and
-    /// the long-run features (US7): the leaderboard rank (L10), the Wardrobe (L44), the Daily Challenge (L48), the
+    /// the long-run features (US7): the leaderboard rank (L10), the Daily Challenge (L48), the
     /// Collection, the milestone teaser and the band's background theme. Home and its four pages (the Store, the Wardrobe,
     /// the Leaderboard and the Collection; every place a page since the owner's request of 2026-10-04) each show the
     /// bottom menu (spec 005 FR-030), whose places this controller navigates (<c>Navigate</c>): all five always show, a
@@ -113,16 +113,13 @@ namespace Bloomlings.Client.App.Home
                     next?.WinsToGo,
                     dailyChallenge.IsAvailable,
                     dailyChallenge.CompletedToday,
-                    wardrobe.IsAvailable,
                     collection.Count > 0,
                     background,
                     flow.CanPlay(progression.CurrentLevel),
                     accent,
                     Theme: band,
                     DailyChallengePetals: DailyChallengeService.RewardPetals,
-                    OutfitOf: wardrobe.OutfitOf,
                     Profile: wardrobe.Profile,
-                    AvatarOutfit: wardrobe.OutfitOf(profile.Avatar.Family),
                     NoAdsPromo: !ledger.RemoveAds,
                     DailyRewardPromo: daily.IsUnlocked,
                     DailyRewardWaiting: daily.CanClaim,
@@ -164,8 +161,6 @@ namespace Bloomlings.Client.App.Home
             HomeLook NavLook() => new HomeLook(
                 Store: progression.IsUnlocked(HomeLook.StoreUnlock),
                 Teaser: false,
-                Hero: wardrobe.IsAvailable,
-                Wardrobe: wardrobe.IsAvailable,
                 Collection: collection.Count > 0,
                 Rank: leaderboard.IsUnlocked,
                 DailyChallenge: false,
@@ -226,15 +221,8 @@ namespace Bloomlings.Client.App.Home
                 switch (place)
                 {
                     case NavPlace.Wardrobe:
-                        if (open)
-                        {
-                            wardrobeScreen.Show();
-                        }
-                        else
-                        {
-                            wardrobeScreen.ShowLocked(UnlockLevel(place));
-                        }
-
+                        // Since the 3D Wardrobe's removal (2026-12-09) its place says new looks are coming soon.
+                        wardrobeScreen.Show();
                         break;
                     case NavPlace.Leaderboard:
                         if (open)
@@ -281,7 +269,7 @@ namespace Bloomlings.Client.App.Home
             }
 
             // The pages' Petals pills: their "+" shows once the Store is open (a locked page can show from L1, FR-030).
-            wardrobeScreen = WardrobeScreen.Create(root, wardrobe, () => economy.Petals, () => StoreFrom("wardrobe"), Navigate, NavLook, () => profile.Avatar);
+            wardrobeScreen = WardrobeScreen.Create(root, () => economy.Petals, () => StoreFrom("wardrobe"), Navigate, NavLook);
             wardrobe.Changed += Refresh;
             Action submitAppearance = () => RunInBackground(leaderboard.SubmitPending());
             wardrobe.Changed += submitAppearance;
@@ -304,8 +292,6 @@ namespace Bloomlings.Client.App.Home
                 wardrobe,
                 save,
                 () => progression.CurrentLevel,
-                UnlockLevel(NavPlace.Wardrobe),
-                wardrobe.OutfitOf,
                 () => economy.Petals,
                 () => StoreFrom("profile"),
                 NavLook,

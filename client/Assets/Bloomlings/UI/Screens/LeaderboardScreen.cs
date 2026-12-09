@@ -54,7 +54,7 @@ namespace Bloomlings.Client.UI.Screens
                 LeaderboardEntry? entry=null;if(page!=null)foreach(var candidate in page.Entries)if(candidate.Rank==rank){entry=candidate;break;}
                 if(entry!=null)Portrait(_body,r.Portrait(rank),entry,own,avatar);
                 NamePlate(_body,r.Name(rank),entry==null?"—":DisplayName(entry),LeaderboardHonorDesign.SmallName,wood:true);
-                Plate(_body,r.Level(rank),entry==null?"—":Loc.F("common.level",entry.Level),WardrobeShelfDesign.Status);
+                Plate(_body,r.Level(rank),entry==null?"—":Loc.F("common.level",entry.Level),LeaderboardHonorDesign.Status);
                 Label(_body,r.Medal(rank),rank.ToString(),LeaderboardHonorDesign.Number);
             }
             Image viewport=UiFactory.CreateImage("RankViewport",_body,null,Color.clear,raycast:true);_viewport=viewport.rectTransform;
@@ -75,10 +75,10 @@ namespace Bloomlings.Client.UI.Screens
             else if(localHighestLevel>0)Row(_body,r.Player,null,new LeaderboardEntry(0,Loc.T("leaderboard.you"),localHighestLevel,true),own,avatar);
             else
             {
-                Plate(_body,r.Player,Loc.T(stale?"leaderboard.offline_empty":"leaderboard.empty"),WardrobeShelfDesign.Status);
+                Plate(_body,r.Player,Loc.T(stale?"leaderboard.offline_empty":"leaderboard.empty"),LeaderboardHonorDesign.Status);
             }
             string status=stale?Loc.T("leaderboard.offline"):string.Empty;
-            Label(_body,r.Status,status,WardrobeShelfDesign.Status);
+            Label(_body,r.Status,status,LeaderboardHonorDesign.Status);
             Button refresh=UiKit.RoundIconButton("Refresh",_body,"ui.restart",_refresh);
             UiKit.PlaceScreen((RectTransform)refresh.transform,r.Refresh);
         }
@@ -118,7 +118,7 @@ namespace Bloomlings.Client.UI.Screens
                 Image neutral=UiFactory.CreateImage("UnknownPortrait",parent,ProceduralSprites.Shape("ui.person"),UiTheme.Of(ShopBodyDesign.Card.Line));
                 Place(neutral.rectTransform,box,container);return;
             }
-            var view=ProfileAvatar.Create("PlayerPortrait",parent,sceneFrame:true);view.Show(look,Outfit.None,avatar);Place(view.Rect,box,container);
+            var view=ProfileAvatar.Create("PlayerPortrait",parent,sceneFrame:true);view.Show(look,avatar);Place(view.Rect,box,container);
         }
         private static void Place(RectTransform rect,Box box,Box? container){if(container.HasValue)UiKit.PlaceBox(rect,box,container.Value);else UiKit.PlaceScreen(rect,box);}
         private static void Label(Transform parent,Box box,string text,TypeStyle type,Box? container=null)

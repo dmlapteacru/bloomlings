@@ -12,8 +12,7 @@ namespace Bloomlings.Client.Gameplay.Tray
     /// <summary>
     /// A latch's hero (17 §8, spec 006 FR-068; the owner's look of 2026-11-02; the playtest's <c>Kit.LatchHero</c>): in the
     /// place of the pod the latch holds, the hero of that pod's colour (<see cref="RoundLook.LatchFamily"/>; Twig for a hidden
-    /// pod) in the player's outfit for his family (the owner's modular V2 frames, <see cref="HeroGearView"/>; stock without
-    /// one) on a soft contact shadow, holding the padlock in the held
+    /// pod) in his stock look (the owner's modular V2 frame, <see cref="HeroGearView"/>) on a soft contact shadow, holding the padlock in the held
     /// pod's colour in front of his belly, his hands drawn again over its sides (the hero's layers in a disc mask round each
     /// hand, <see cref="RoundLook.HeroHands"/>), lightened in rows 2 and 3 (a white veil masked by his base layer); opening, the
     /// padlock springs open and drops (<see cref="RoundLook.PadlockOpen"/>) and he steps aside and fades
@@ -29,7 +28,6 @@ namespace Bloomlings.Client.Gameplay.Tray
         private readonly (Image Mask, Image Veil) _veil;
         private readonly Image _padlock;
         private readonly Hand[] _hands = new Hand[2];
-        private Outfit? _worn;
         private Family _family;
         private bool _dressed;
         private string? _padlockKey;
@@ -75,18 +73,17 @@ namespace Bloomlings.Client.Gameplay.Tray
 
         /// <summary>
         /// Shows <paramref name="family"/>'s hero in the pod's place <paramref name="place"/> (the parent's top-down canvas units)
-        /// in <paramref name="outfit"/>, holding a padlock of <paramref name="body"/> with <paramref name="pips"/>,
+        /// holding a padlock of <paramref name="body"/> with <paramref name="pips"/>,
         /// <paramref name="since"/> seconds after the latch opened (-1: closed), stepping toward <paramref name="side"/>;
         /// <paramref name="waiting"/> in rows 2 and 3.
         /// </summary>
-        public void Show(Box place, Family family, Outfit? outfit, Rgba body, int pips, float since, int side, bool waiting)
+        public void Show(Box place, Family family, Rgba body, int pips, float since, int side, bool waiting)
         {
-            if (!_dressed || _family != family || !Equals(_worn, outfit))
+            if (!_dressed || _family != family)
             {
                 _dressed = true;
                 _family = family;
-                _worn = outfit;
-                Dress(family, outfit);
+                Dress(family);
             }
 
             Box cell = RoundLook.HeroCell(place);
@@ -137,16 +134,16 @@ namespace Bloomlings.Client.Gameplay.Tray
 
         public void Hide() => _root.gameObject.SetActive(false);
 
-        private void Dress(Family family, Outfit? outfit)
+        private void Dress(Family family)
         {
-            _gear.Wear(family, outfit);
+            _gear.Show(family);
             foreach (Hand hand in _hands)
             {
-                hand.Gear.Wear(family, outfit);
+                hand.Gear.Show(family);
             }
 
             // the veils follow his base layer's picture and box in the cell
-            HeroFrame? layer = HeroGearArt.Layer(family, HeroGearArt.DisplayOutfit(outfit), 0);
+            HeroFrame? layer = StockHeroArt.Front(family);
             Sprite? picture = layer.HasValue ? HeroGearView.Picture(layer.Value.Name) : null;
             foreach (Image mask in new[] { _veil.Mask, _hands[0].Veil.Mask, _hands[1].Veil.Mask })
             {

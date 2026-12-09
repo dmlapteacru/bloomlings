@@ -46,8 +46,8 @@ namespace Bloomlings.Client.Tests
             }
 
             // The others are shown where they happen: the core tap in Level 1, the Daily Reward popup, and the later
-            // milestones on the Win screen.
-            var elsewhere = new[] { "system.core", "system.daily_reward", "system.milestone_75", "system.milestone_100", "system.milestone_200", "system.milestone_500" };
+            // milestones on the Win screen. The roadmap's system.wardrobe has none: the 3D Wardrobe was removed on 2026-12-09.
+            var elsewhere = new[] { "system.core", "system.daily_reward", "system.milestone_75", "system.milestone_100", "system.milestone_200", "system.milestone_500", "system.wardrobe" };
             Assert.That(systems.Except(DemoScripts.HomeSystems).Except(elsewhere), Is.Empty);
         }
     }

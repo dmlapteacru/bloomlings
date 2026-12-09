@@ -11,7 +11,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The Store page (open from L12; before it, the page says so).</summary>
         Shop,
 
-        /// <summary>The Wardrobe page (open from L44; before it, the page says so).</summary>
+        /// <summary>The Wardrobe page: since the 3D Wardrobe's removal (the owner, 2026-12-09) it says new looks are coming soon.</summary>
         Wardrobe,
 
         /// <summary>Home, always open.</summary>
@@ -35,9 +35,10 @@ namespace Bloomlings.Client.UI.Design
     /// The bottom menu's rules (spec 005 FR-030, contracts/look.md §6.7; the owner's request of 2026-10-04, the wooden
     /// variant): the places in their order, which are open, from which level, their names, slots and stand-in glyphs, both
     /// builds. Every place always shows (the owner's request of 2026-10-04: "the menu's places must always be visible"). A
-    /// place is open once its feature is unlocked (<see cref="IsOpen"/>): the Shop with <see cref="HomeLook.Store"/>, the
-    /// Wardrobe with <see cref="HomeLook.Wardrobe"/>, the Leaderboard with <see cref="HomeLook.Rank"/>, the Scene Album
-    /// with <see cref="HomeLook.Album"/> (spec 007; it replaced the Collection, which stays switched off); Home always. A locked place keeps its icon, still tappable, with a padlock
+    /// place is open once its feature is unlocked (<see cref="IsOpen"/>): the Shop with <see cref="HomeLook.Store"/>,  the
+    /// Leaderboard with <see cref="HomeLook.Rank"/>, the Scene Album
+    /// with <see cref="HomeLook.Album"/> (spec 007; it replaced the Collection, which stays switched off); Home and the Wardrobe always (since the 3D Wardrobe's removal on 2026-12-09 its place opens a
+    /// page saying new looks are coming soon). A locked place keeps its icon, still tappable, with a padlock
     /// badge (<see cref="LockBox"/>), and its page says from which level it is available
     /// (<see cref="UnlockLevel"/>, <see cref="ScreenLayout.LockedNotice"/>). Engine-free.
     /// </summary>
@@ -104,14 +105,13 @@ namespace Bloomlings.Client.UI.Design
         public static IReadOnlyList<NavPlace> Order { get; } = new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album };
 
         /// <summary>
-        /// Whether <paramref name="place"/> is open for a player whose Home looks like <paramref name="look"/>: Home always,
-        /// the others once their feature is unlocked. A place that is not open still shows, with a padlock badge, and its
+        /// Whether <paramref name="place"/> is open for a player whose Home looks like <paramref name="look"/>: Home and the Wardrobe's
+        /// coming-soon page always, the others once their feature is unlocked. A place that is not open still shows, with a padlock badge, and its
         /// page says from which level it is available (<see cref="UnlockLevel"/>).
         /// </summary>
         public static bool IsOpen(NavPlace place, HomeLook look) => place switch
         {
             NavPlace.Shop => look.Store,
-            NavPlace.Wardrobe => look.Wardrobe,
             NavPlace.Leaderboard => look.Rank,
             NavPlace.Collection => look.Collection,
             NavPlace.Album => look.Album,
@@ -121,17 +121,16 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The level from which <paramref name="place"/> is available, as its locked page says: the roadmap's level
         /// of the feature's unlock (<paramref name="levelOf"/>, the build's own roadmap, <c>UnlockRoadmap.LevelOf</c>): the
-        /// Shop's <see cref="HomeLook.StoreUnlock"/> (L12), the Wardrobe's <see cref="HomeLook.WardrobeUnlock"/> (L44),
+        /// Shop's <see cref="HomeLook.StoreUnlock"/> (L12),
         /// the Leaderboard's <see cref="HomeLook.LeaderboardUnlock"/> (L10), the Scene Album's <see cref="HomeLook.AlbumUnlock"/>
         /// (L27); the switched-off Collection from
-        /// <see cref="CollectionLevel"/>; Home from Level 1. An unlock the roadmap does not list counts from Level 1.
+        /// <see cref="CollectionLevel"/>; Home and the Wardrobe from Level 1. An unlock the roadmap does not list counts from Level 1.
         /// </summary>
         public static int UnlockLevel(NavPlace place, Func<string, int?> levelOf)
         {
             string? unlock = place switch
             {
                 NavPlace.Shop => HomeLook.StoreUnlock,
-                NavPlace.Wardrobe => HomeLook.WardrobeUnlock,
                 NavPlace.Leaderboard => HomeLook.LeaderboardUnlock,
                 NavPlace.Album => HomeLook.AlbumUnlock,
                 _ => null,

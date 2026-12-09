@@ -26,9 +26,6 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A coloured ring under his feet.</summary>
         Ring,
 
-        /// <summary>A scarf in the cube's colour (his wardrobe's knitted scarf, tinted).</summary>
-        Scarf,
-
         /// <summary>A soft glow round him in the cube's colour.</summary>
         Glow,
 

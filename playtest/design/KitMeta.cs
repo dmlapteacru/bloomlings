@@ -10,8 +10,7 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// The reference look's meta pieces (spec 005 <c>specs/005-reference-look/contracts/look.md</c> §4.5, §4.6): the
-    /// Wardrobe's family tabs and outfit cards (the playtest's Store cosmetics), the green check badge of a worn item,
-    /// a picture frame (the Collection), a parchment pill (Home's rows) and the lotus fountain of the drawn Home stage.
+    /// green check badge of a chosen item, a picture frame (the Collection), a parchment pill (Home's rows) and the lotus fountain of the drawn Home stage.
     /// Each piece marks the asset slots it draws; screens only call them.
     /// </summary>
     public static partial class Kit
@@ -28,157 +27,6 @@ namespace Bloomlings.Playtest.Design
             WoodSign(p, header.Banner, title, T.Title, SignDecor.Ivy, ivyScale: Bloomlings.Client.UI.Design.PageHeader.IvyScale);
             PetalsPill(p, header.Petals, petals, onPlus);
         }
-
-        /// <summary>
-        /// Family navigation on one shared cream bar, with gameplay symbols and live names.
-        /// Selection uses the same green inset as the Shop. Legacy outfit/cell arguments are retained for callers;
-        /// segments now divide the shared bar evenly. Returns the panel's content box.
-        /// </summary>
-        public static Box FamilyTabs(IPainter p, Box tabs, Box panel, IReadOnlyList<Family> families, IReadOnlyList<string> names, int selected, Action<int> onSelect, Func<Family, Outfit?>? outfitOf = null, IReadOnlyList<Box>? cells = null)
-        {
-            p.Mark("ui.tab.family");
-            Panel(p,panel);
-            Box bar=NavigationSkin.FamilyBar(tabs,families.Count);
-            NavigationBar(p,bar,families.Count);
-            for(int i=0;i<families.Count;i++)
-            {
-                int index=i;
-                Box box=NavigationSkin.Segment(bar,i,families.Count);
-                NavigationTab(p,box,names[i],NavigationSkin.FamilyIcon(families[i]),i,i==selected,()=>onSelect(index));
-            }
-            return panel.Inset(p.U(22));
-        }
-
-        /// <summary>
-        /// A family tab's name and hero (spec 005 FR-049, the owner, 2026-10-08: the names lay over the panel below): the
-        /// name's middle at 83% of the tab, or higher so the whole name keeps clear of the panel's edge at
-        /// <paramref name="panelTop"/> (a line of <paramref name="text"/> pixels), and the hero's height so its feet keep
-        /// clear of the name (Unity's <c>WardrobeScreen</c> ends an unselected tab at the panel's edge to the same end).
-        /// </summary>
-        public static (float NameY, float Figure) FamilyTabParts(float top, float height, float width, float panelTop, float text)
-        {
-            float nameY = Math.Min(top + (height * 0.83f), panelTop - (text * 0.62f));
-            float room = (nameY - (text * 0.58f)) - (top + (height * 0.08f));
-            float figure = Math.Max(0f, Math.Min(Math.Min(width * 0.66f, height * 0.6f), room / 1.02f));
-            return (nameY, figure);
-        }
-
-        /// <summary>The corner radius of the Wardrobe's lighter panel (<see cref="Panel"/>), in reference units.</summary>
-        public const float PanelRadius = 26f;
-
-        /// <summary>
-        /// The Wardrobe's lighter panel (§4.6; under the family tabs, and the locked Wardrobe's, spec 005 FR-030): the
-        /// <c>parchment.top</c> to <c>cream.top</c> gradient, lighter than a card's parchment, with a thin <c>cream.line</c>
-        /// outline, its corners rounded by <see cref="PanelRadius"/>.
-        /// </summary>
-        public static void Panel(IPainter p, Box panel)
-        {
-            p.Mark("mat.parchment");
-            float line = PanelLine(p);
-            float radius = p.U(PanelRadius);
-            p.FillRoundGradient(panel, radius, C.ParchmentTop, C.CreamTop);
-            p.StrokeRound(panel.Inset(line / 2f), radius - (line / 2f), line, C.CreamLine);
-        }
-
-        private static float PanelLine(IPainter p) => Math.Max(1f, p.U(DesignTokens.Garden.OutlineWidth) * 0.8f);
-
-        /// <summary>
-        /// A tab's face: <paramref name="tab"/> with its top corners rounded by <paramref name="radius"/> and its bottom
-        /// cut at <paramref name="clipBottom"/>; the outline stops at <paramref name="outlineBottom"/> (the panel's edge).
-        /// </summary>
-        private static void TabFace(IPainter p, Box tab, float radius, Rgba top, Rgba bottom, float line, float clipBottom, float? outlineBottom = null)
-        {
-            var tall = new Box(tab.Left, tab.Top, tab.Right, tab.Bottom + radius);
-            p.PushClip(new Box(tab.Left - line, tab.Top - line, tab.Right + line, clipBottom));
-            p.FillRoundGradient(tall, radius, top, bottom);
-            p.PopClip();
-            p.PushClip(new Box(tab.Left - line, tab.Top - line, tab.Right + line, outlineBottom ?? clipBottom));
-            p.StrokeRound(tall.Inset(line / 2f), radius - (line / 2f), line, C.CreamLine);
-            p.PopClip();
-        }
-
-        /// <summary>
-        /// An outfit card (§4.6, <c>ui.card.outfit</c>; the reference Wardrobe): since spec 005 FR-047 a cream card in a thin
-        /// wooden rim (<see cref="Kit.FramedTile"/>) with a beige picture well,
-        /// which <paramref name="picture"/> fills (the hero wearing the item), and the item's name below it. The worn one
-        /// (<paramref name="worn"/>) has a green-tinted well with a green border and the check badge. A
-        /// <paramref name="cost"/> adds the cost pill on the card's bottom edge (the Store); <paramref name="box"/> then
-        /// holds the card and the pill below it (<paramref name="pillRoom"/> keeps that room without a pill, so cards in a
-        /// row line up), and the whole box is the touch target. A <paramref name="locked"/> item (earned later, the
-        /// Wardrobe) fades its picture and carries the padlock badge instead; <paramref name="dim"/> false keeps the
-        /// picture bright (a clearing style's live preview before L40, spec 005 FR-038).
-        /// </summary>
-        public static void OutfitCard(IPainter p, Box box, string name, bool worn, Action<Box> picture, Cost? cost = null, Action? action = null, bool pillRoom = false, bool locked = false, bool dim = true)
-        {
-            p.Mark("ui.card.outfit");
-            const float pillShare = 0.2f;
-            float bodyHeight = cost.HasValue || pillRoom ? box.Height / (1f + (0.6f * pillShare)) : box.Height;
-            var card = new Box(box.Left, box.Top, box.Right, box.Top + bodyHeight);
-            float depth = Press(p, box, action != null);
-            Squash(p, card, depth, tile: true);
-            float w = card.Width;
-            float radius = w * 0.11f;
-            float line = Math.Max(1f, w * 0.011f);
-            // The card in a thin wooden rim (spec 005 FR-047, the owner's references of 2026-10-08).
-            Box face = FramedTile(p, card, OutfitRadiusShare);
-
-            float pad = w * 0.055f;
-            var well = new Box(face.Left + pad, face.Top + pad, face.Right - pad, face.Top + pad + (face.Height * 0.64f));
-            float wellRadius = radius * 0.7f;
-            if (worn)
-            {
-                p.FillRoundGradient(well, wellRadius, GardenLook.Green.Top.Mix(C.CreamTop, 0.55f), GardenLook.Green.Face.Mix(C.CreamTop, 0.5f));
-            }
-            else
-            {
-                p.FillRoundGradient(well, wellRadius, C.ParchmentWell.Mix(C.CreamTop, 0.35f), C.ParchmentWell);
-            }
-
-            p.PushClip(well);
-            p.FillRoundGradient(new Box(well.Left, well.Top, well.Right, well.Top + (well.Height * 0.2f)), wellRadius, C.GardenShadow.WithAlpha(0.1f), C.GardenShadow.WithAlpha(0f));
-            p.PushAlpha(locked && dim ? GardenLook.PictureDisabledAlpha : 1f);
-            picture(well);
-            p.PopAlpha();
-            p.PopClip();
-            if (worn)
-            {
-                float border = Math.Max(p.U(4f), w * 0.022f);
-                p.StrokeRound(well.Inset(border / 2f), wellRadius - (border / 2f), border, GardenLook.Green.Face);
-                float badge = w * 0.22f;
-                CheckBadge(p, well.Right - (badge * 0.42f), well.Bottom - (badge * 0.42f), badge);
-            }
-            else
-            {
-                p.StrokeRound(well.Inset(line / 2f), wellRadius - (line / 2f), line, C.ParchmentEdge.Darken(0.08f));
-            }
-
-            if (locked)
-            {
-                float badge = w * 0.22f;
-                LockBadge(p, well.Right - (badge * 0.42f), well.Bottom - (badge * 0.42f), badge);
-            }
-
-            float nameTop = well.Bottom;
-            float nameBottom = cost.HasValue || pillRoom ? face.Bottom - ((box.Height - bodyHeight) * 0.5f) : face.Bottom;
-            float scale = Math.Min(1f, ((nameBottom - nameTop) * 0.62f) / p.U(T.ButtonSecondary.Size));
-            Rgba ink = locked ? C.InkBrownSoft : C.InkBrown;
-            p.Text(name, card.CenterX, (nameTop + nameBottom) / 2f, T.ButtonSecondary, ink, w * 0.88f, scale, TextLook.Plain(ink));
-            p.PopTransform();
-
-            if (cost.HasValue)
-            {
-                float pillHeight = bodyHeight * pillShare;
-                CostPill(p, Box.FromCenter(card.CenterX, card.Bottom + (pillHeight * 0.1f), w * 0.78f, pillHeight), cost.Value, button: true);
-            }
-
-            if (action != null)
-            {
-                p.Hit(Touch(p, box), action);
-            }
-        }
-
-        /// <summary>An outfit card's corners in its rim, as a share of its shorter side (spec 005 FR-047).</summary>
-        public const float OutfitRadiusShare = 0.11f;
 
         /// <summary>
         /// A cream ‹ or › button (§4.6: the Wardrobe's arrows; the Store's pages): the icon buttons' rounded square in its
@@ -258,45 +106,6 @@ namespace Bloomlings.Playtest.Design
             p.Picture("ui.toggle/knob", Box.FromCenter(cx, cy, size, size), (w, h) => UiRaster.ToggleKnob(Math.Min(w, h)));
             p.Shape("ui.lock", Box.FromCenter(cx, cy, size * 0.56f, size * 0.56f), C.InkBrown);
         }
-
-        /// <summary>
-        /// The Wardrobe's name card (§6.5, the reference Wardrobe; <c>mat.parchment</c>): a wide parchment card whose middle
-        /// rises into a tab (<paramref name="tab"/>: rounded top corners, flowing into the card) carrying
-        /// <paramref name="name"/> in <c>type.title</c> <c>ink.title</c>. The card's body starts at the tab's middle and
-        /// runs to <paramref name="card"/>'s bottom, where the family tabs cover it. Never a touch target.
-        /// </summary>
-        public static void NameCard(IPainter p, Box card, Box tab, string name)
-        {
-            float line = p.U(DesignTokens.Garden.FrameWidth) * 0.8f;
-            var body = new Box(card.Left, tab.Top + (tab.Height * 0.42f), card.Right, card.Bottom);
-            float radius = Math.Min(body.Width, body.Height) * 0.16f;
-            Paper(p, body, radius, DesignTokens.Garden.FrameWidth, DesignTokens.Garden.FrameDepthCard * 0.5f);
-
-            // The tab: the card's parchment rising above its edge, its face covering the card's outline under it and its own
-            // outline stopping where it meets the card.
-            float r = tab.Height * 0.34f;
-            Rgba join = C.ParchmentTop.Mix(C.ParchmentBottom, 0.08f);
-            var tall = new Box(tab.Left, tab.Top, tab.Right, body.Top + (tab.Height * 0.6f));
-            SoftShadow(p, new Box(tab.Left, tab.Top, tab.Right, body.Top), r, 0.12f, 0.04f);
-            p.PushClip(new Box(tab.Left - line, tab.Top - line, tab.Right + line, body.Top + (line * 2.5f)));
-            p.FillRoundGradient(tall, r, C.ParchmentTop.Lighten(0.2f), join);
-            p.PopClip();
-            p.PushClip(new Box(tab.Left - line, tab.Top - line, tab.Right + line, body.Top + (line * 0.5f)));
-            p.StrokeRound(tall.Inset(line / 2f), r - (line / 2f), line, C.ParchmentLine);
-            p.PopClip();
-
-            float scale = Math.Min(tab.Height * 0.62f, tab.Width * 0.13f) / p.U(T.Title.Size);
-            p.Text(name, tab.CenterX, tab.CenterY + (tab.Height * 0.04f), T.Title, C.InkTitle, tab.Width * 0.86f, scale, TextLook.Plain(C.InkTitle));
-
-            // The flowers at the card's ends (spec 005 FR-047, the owner's references of 2026-10-08).
-            float flowers = body.Height * NameCardFlowerShare;
-            var ends = new Box(body.Left, body.Top, body.Right, body.Top + (body.Height * 0.72f));
-            CornerFlowers(p, CardLook.CornerBox(ends, Corner.BottomLeft, flowers), Corner.BottomLeft);
-            CornerFlowers(p, CardLook.CornerBox(ends, Corner.BottomRight, flowers), Corner.BottomRight);
-        }
-
-        /// <summary>The flowers at the Wardrobe name card's ends, as a share of its body's height.</summary>
-        public const float NameCardFlowerShare = 0.5f;
 
         /// <summary>
         /// A picture frame (the Collection, <c>collection.frame</c>): since spec 005 FR-047 a cream tile in a thin wooden rim

@@ -14,7 +14,7 @@ namespace Bloomlings.Playtest.Design
             var meta=app.Meta;var profile=meta.Profile;var r=ScreenLayout.ReferenceProfile(p.Width,p.Height,p.Insets);bool covered=app.Overlays.Count>0;
             DesignApp.DrawBackdrop(p,BackdropScene.Home,meta.CurrentLevel,OwnerPictures.Profile);
             p.Mark("ui.shop.illustrations");p.Sprite(ProfileGameDesign.Showcase,r.Panel);
-            Kit.Avatar(p,r.Avatar,profile.Avatar,meta.Wardrobe.Profile.Frame,meta.Wardrobe.Profile.Badge,null,HomeScreen.OutfitsOf(app)?.Invoke(profile.Avatar.Family),sceneFrame:true);
+            Kit.Avatar(p,r.Avatar,profile.Avatar,meta.Wardrobe.Profile.Frame,meta.Wardrobe.Profile.Badge,null,sceneFrame:true);
             if(!covered)p.Hit(ProfileGameDesign.AvatarTouch(r.Avatar),()=>app.OpenProfileEdit(ProfileTab.Avatar));
             ProfileGamePainter.Label(p,r.Name,NameOf(profile),ProfileGameDesign.Name,ShopBodyDesign.Letters);
             p.Mark("ui.edit");p.Shape("ui.edit",ProfileGameDesign.Pencil(r.Edit),Rgba.White);

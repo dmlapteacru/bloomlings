@@ -37,7 +37,6 @@ namespace Bloomlings.Client.UI.Screens
     /// </summary>
     public sealed class MilestoneCard : MonoBehaviour
     {
-        public Func<Family, Bloomlings.Client.Meta.Wardrobe.Outfit>? OutfitOf { get; set; }
         private readonly List<GameObject> _items = new List<GameObject>();
         private GameObject _root = null!;
         private RectTransform _rect = null!;
@@ -115,7 +114,7 @@ namespace Bloomlings.Client.UI.Screens
 
             _sign.Text = Loc.F("common.level", NumberText.Group(grant.Level));
             Family? celebrant=level!=null ? CharacterArt.CelebrantOf(level.LevelNumber) : (Family?)null;
-            _celebration.ShowHero(celebrant, CharacterArt.CelebrationTurn(level?.LevelNumber??0),celebrant.HasValue ? OutfitOf?.Invoke(celebrant.Value) : null);
+            _celebration.ShowHero(celebrant, CharacterArt.CelebrationTurn(level?.LevelNumber??0));
             _confettiClip.gameObject.SetActive(level != null);
             if (level != null)
             {
@@ -135,7 +134,7 @@ namespace Bloomlings.Client.UI.Screens
                 bool known = catalog != null && catalog.TryGet(grant.Item, out item);
                 Image icon = UiFactory.CreateImage("Item", _row, known ? ProceduralSprites.Accessory(item!.Shape) : ProceduralSprites.Star, known ? BloomlingFigure.Tint(item!) : UiTheme.Of(C.MedalGold));
                 icon.preserveAspect = true;
-                rewards.Add((icon, known ? WardrobeScreen.Name(item!) : grant.Item));
+                rewards.Add((icon, known ? ItemName(item!) : grant.Item));
             }
 
             if (grant.Petals > 0)
@@ -221,6 +220,14 @@ namespace Bloomlings.Client.UI.Screens
 
             _rowFade.alpha = 1f;
             _row.anchoredPosition = Vector2.zero;
+        }
+
+        /// <summary>A granted profile item's name: an achievement's, a level badge or marker's, else its catalog name.</summary>
+        public static string ItemName(CosmeticItem item)
+        {
+            if (item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix, StringComparison.Ordinal)) return Loc.T("profile.achievement." + item.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length));
+            if (item.MilestoneLevel.HasValue) return Loc.F(item.Kind == CosmeticKind.Marker ? "cosmetic.level_marker" : "cosmetic.level_badge", item.MilestoneLevel.Value);
+            return Loc.T("cosmetic." + item.Id, item.Name);
         }
     }
 }

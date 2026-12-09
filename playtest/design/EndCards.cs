@@ -118,7 +118,7 @@ namespace Bloomlings.Playtest.Design
             p.PushAlpha(rise);
             p.PushTransform(0f, (1f - rise) * p.U(30f), 1f, 0f, 0f);
             if (s.Payout?.PendingVerification == true)
-                ProfileGamePainter.Label(p,r.Reward,PlaytestText.T("win.reward_pending"),WardrobeShelfDesign.Status);
+                ProfileGamePainter.Label(p,r.Reward,PlaytestText.T("win.reward_pending"),LeaderboardHonorDesign.Status);
             else if (reward != null)
             {
                 RewardPill(p, r.Reward, reward.Petals, since - 0.15f);
@@ -630,7 +630,7 @@ namespace Bloomlings.Playtest.Design
             s.HeroMoving = hero.Moving;
             if (hero.Moving)
             {
-                Visuals.MotionHero(p, HeroMotion.Cell(hero.Picture), family, CelebrationPose(family, CharacterArt.CelebrationTurn(s.Level), since), s.Meta.Wardrobe.OutfitOf(family));
+                Visuals.MotionHero(p, HeroMotion.Cell(hero.Picture), family, CelebrationPose(family, CharacterArt.CelebrationTurn(s.Level), since));
             }
             else if (hero.Cheer != null)
             {

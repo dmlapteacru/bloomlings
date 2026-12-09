@@ -998,7 +998,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The latches (FR-068; the owner's look of 2026-11-02): in the place of the pod each holds (not drawn while it is
-            // closed), the hero of that pod's colour (Twig for a hidden pod) in the player's outfit for his family, holding a
+            // closed), the hero of that pod's colour (Twig for a hidden pod) in his stock look, holding a
             // padlock in that colour (Twig with a brass one when the latch holds no pod of its own); lightened in rows 2 and 3.
             // Opening, the padlock springs open and drops and he steps aside from the pod, drawn behind him.
             foreach ((int latch, int st, bool holds, int row, Box drawn) in latches)
@@ -1006,7 +1006,7 @@ namespace Bloomlings.Playtest.Design
                 int material = a.KeyMaterial(latch);
                 Family family = RoundLook.LatchFamily(material, holds);
                 Rgba body = holds ? RoundLook.KeyMetal(material) : RoundLook.KeyBrass;
-                Kit.LatchHero(p, drawn, family, s.OutfitOf(family), body, a.LatchPips(latch), a.LatchOpenSince(latch), RoundLook.HeroSide(st, columns), row > 0);
+                Kit.LatchHero(p, drawn, family, body, a.LatchPips(latch), a.LatchOpenSince(latch), RoundLook.HeroSide(st, columns), row > 0);
                 cache.LatchLocks[latch] = RoundLook.HeroLock(RoundLook.HeroCell(drawn), family);
             }
 
@@ -1200,7 +1200,7 @@ namespace Bloomlings.Playtest.Design
             float content = pictureUnits + (lines.Count * lineUnits) + buttonUnits + 40f;
             CardRegions r = Kit.Card(p, content, PlaytestText.T(card.TitleKey), null, Kit.Pop(since));
             float y = r.Body.Top + p.U(10f);
-            IntroPicture(p, card.Picture, new Box(r.Body.Left, y, r.Body.Right, y + p.U(pictureUnits - 20f)), since, s.OutfitOf(RoundIntroLatch.Hero));
+            IntroPicture(p, card.Picture, new Box(r.Body.Left, y, r.Body.Right, y + p.U(pictureUnits - 20f)), since);
             y += p.U(pictureUnits);
             foreach ((string text, bool first) in lines)
             {
@@ -1217,9 +1217,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The introduction card's picture, made of the level's own pieces (pods, tube, water, plank, cubes; the latch's hero
-        /// <see cref="RoundIntroLatch.Hero"/> in <paramref name="outfit"/>).
+        /// <see cref="RoundIntroLatch.Hero"/>).
         /// </summary>
-        private static void IntroPicture(IPainter p, RoundIntroPicture picture, Box area, float since, Outfit? outfit)
+        private static void IntroPicture(IPainter p, RoundIntroPicture picture, Box area, float since)
         {
             float h = area.Height;
             float podW = h * 0.62f;
@@ -1264,7 +1264,7 @@ namespace Bloomlings.Playtest.Design
 
                     if (t < RoundLook.LatchOpenSeconds)
                     {
-                        Kit.LatchHero(p, look.Pod, RoundIntroLatch.Hero, outfit, metal, 0, t, -1, false);
+                        Kit.LatchHero(p, look.Pod, RoundIntroLatch.Hero, metal, 0, t, -1, false);
                     }
 
                     if (t >= 0f)

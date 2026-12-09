@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Bloomlings.Client.UI.Design;
-using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Core.Variants;
 using Bloomlings.Playtest.Design;
 using SkiaSharp;
@@ -35,18 +34,11 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
             }
-            foreach (Family family in CharacterArt.Families)
-            {
-                HeroFrame frame = SimpleHeroArt.Frame(family);
-                string? problem = Check(assembly, Visuals.MotionFrame(frame), frame, allowFullColor: true);
-                if (problem != null) yield return "simplified hero " + family + ": " + problem;
-            }
-            foreach (var frames in new[] { WardrobeFinishArt.AllFrames, WardrobeAdditionsArt.AllFrames, BloomExtrasArt.AllFrames, EyewearArt.AllFrames, HomeHeroArt.AllFrames, TwigV2Art.AllFrames, SprigV2Art.AllFrames, BloomV2Art.AllFrames, DropV2Art.AllFrames })
-            foreach (HeroFrame frame in frames)
+            foreach (HeroFrame frame in StockHeroArt.AllFrames)
             {
                 string name = Visuals.MotionFrame(frame);
                 string? problem = Check(assembly, name, frame, allowFullColor: true);
-                if (problem != null) yield return "Modular V2 sprite " + name + ": " + problem;
+                if (problem != null) yield return "stock hero " + name + ": " + problem;
             }
         }
 

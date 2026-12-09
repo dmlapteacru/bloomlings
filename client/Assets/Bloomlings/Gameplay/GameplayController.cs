@@ -160,19 +160,11 @@ namespace Bloomlings.Client.Gameplay
             _timeline = gameObject.AddComponent<EventTimeline>();
             _timeline.Bind(this);
             _workers = WorkerPool.Create(gameObject, _board, _timeline, _visuals, _workerCapacity);
-            WardrobeService? wardrobe = Service<WardrobeService>();
-            if (wardrobe != null)
-            {
-                _workers.Outfits = wardrobe.OutfitOf;
-                _fxBoard.Outfits = wardrobe.OutfitOf;
-                _fxOver.Outfits = wardrobe.OutfitOf;
-            }
             // The end screens first, then the pause card over them: the win and the milestone cover the whole screen, top
             // bar included (spec 005 FR-023), while Pause stays usable during a jam (its scrim lets taps through over the
             // top bar), so the pause card must cover the jam card (Settings, built when first opened, comes above it).
             _win = WinScreen.Create(root, Next);
             _milestoneCard = MilestoneCard.Create(root, Next);
-            if(wardrobe!=null){_win.OutfitOf=wardrobe.OutfitOf;_milestoneCard.OutfitOf=wardrobe.OutfitOf;}
             _jam = JamScreen.Create(root, RestartFromJam, OnRecovery, _hud.TopBar);
             _pause = PauseScreen.Create(root, ClosePause, RestartFromPause, Leave, OpenSettings);
             _banner = DifficultyBanner.Create(root);

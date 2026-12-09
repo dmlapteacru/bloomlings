@@ -15,8 +15,6 @@ namespace Bloomlings.Client.UI.Design
     public sealed record HomeLook(
         bool Store,
         bool Teaser,
-        bool Hero,
-        bool Wardrobe,
         bool Collection,
         bool Rank,
         bool DailyChallenge,
@@ -24,7 +22,6 @@ namespace Bloomlings.Client.UI.Design
     {
         public const string StoreUnlock = "system.store";
         public const string LeaderboardUnlock = "system.leaderboard";
-        public const string WardrobeUnlock = "system.wardrobe";
         public const string DailyChallengeUnlock = "system.daily_challenge";
 
         /// <summary>The Scene Album's unlock (spec 007, L27).</summary>
@@ -40,10 +37,10 @@ namespace Bloomlings.Client.UI.Design
         public bool AlbumNews { get; init; }
 
         /// <summary>The early look of frame 2: nothing beyond the essentials.</summary>
-        public static HomeLook Early { get; } = new HomeLook(false, false, false, false, false, false, false, false);
+        public static HomeLook Early { get; } = new HomeLook(false, false, false, false, false, false);
 
         /// <summary>A long-run player's look: everything unlocked (the bottom menu's look on a screen not told its own).</summary>
-        public static HomeLook All { get; } = new HomeLook(true, true, true, true, true, true, true, true) { Album = true };
+        public static HomeLook All { get; } = new HomeLook(true, true, true, true, true, true) { Album = true };
 
         /// <param name="isUnlocked">Whether a roadmap unlock id is reached.</param>
         /// <param name="collectionCount">Pictures in the Collection.</param>
@@ -52,12 +49,9 @@ namespace Bloomlings.Client.UI.Design
         /// <param name="freeBoosterOffer">The optional free-booster ad offer is available (spec 001 FR-052).</param>
         public static HomeLook From(Func<string, bool> isUnlocked, int collectionCount, bool hasNextMilestone, bool dailyChallengeAvailable, bool freeBoosterOffer)
         {
-            bool wardrobe = isUnlocked(WardrobeUnlock);
             return new HomeLook(
                 Store: isUnlocked(StoreUnlock),
                 Teaser: hasNextMilestone,
-                Hero: wardrobe,
-                Wardrobe: wardrobe,
                 Collection: collectionCount > 0,
                 Rank: isUnlocked(LeaderboardUnlock),
                 DailyChallenge: isUnlocked(DailyChallengeUnlock) && dailyChallengeAvailable,

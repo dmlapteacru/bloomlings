@@ -46,7 +46,6 @@ namespace Bloomlings.Client.UI.Screens
         // The won round level's picture (spec 006 FR-046), while the celebration shows one.
         private RoundWinPicture? _round;
 
-        public Func<Family, Bloomlings.Client.Meta.Wardrobe.Outfit>? OutfitOf { get; set; }
         private const float RevealSeconds = 1.2f;
 
         /// <summary>How long the celebration takes to fade in over the revealed board.</summary>
@@ -206,7 +205,7 @@ namespace Bloomlings.Client.UI.Screens
             int won = session?.Definition.LevelNumber ?? round?.LevelNumber ?? 0;
             bool level = session != null || round != null;
             Family? celebrant = level ? CharacterArt.CelebrantOf(won) : (Family?)null;
-            _celebration.ShowHero(celebrant, CharacterArt.CelebrationTurn(won), celebrant.HasValue ? OutfitOf?.Invoke(celebrant.Value) : null);
+            _celebration.ShowHero(celebrant, CharacterArt.CelebrationTurn(won));
             _confettiClip.gameObject.SetActive(level);
             if (session != null)
             {

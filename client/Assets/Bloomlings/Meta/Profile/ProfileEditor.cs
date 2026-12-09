@@ -42,9 +42,9 @@ namespace Bloomlings.Client.Meta.Profile
     /// <summary>
     /// The "Edit profile" card's state (spec 005 FR-037, both builds draw it): the tab shown and the choices picked but not
     /// kept yet (an avatar, a frame, a badge, a name). An avatar not owned yet turns the main button into "Buy" at its
-    /// price; Save keeps every choice at once and Close forgets them. Frames and badges are the Wardrobe's items: the five
-    /// free frames (<see cref="CosmeticItem.Free"/>, spec 005 FR-037 as amended 2026-10-06) are listed from Level 1, the
-    /// frames and badges of milestones and the Store once the Wardrobe opens; the Badge tab always starts with an explicit
+    /// price; Save keeps every choice at once and Close forgets them. Frames and badges are the profile items: the five
+    /// free frames (<see cref="CosmeticItem.Free"/>, spec 005 FR-037 as amended 2026-10-06) are listed from Level 1 with
+    /// every owned frame and badge (milestones, achievements, the Store; no Wardrobe gate since its removal on 2026-12-09); the Badge tab always starts with an explicit
     /// "No badge" choice. Engine-free.
     /// </summary>
     public sealed class ProfileEditor
@@ -85,27 +85,12 @@ namespace Bloomlings.Client.Meta.Profile
 
         public CosmeticItem? Badge => Item(BadgeId);
 
-        /// <summary>Whether every owned frame and badge can be picked: the Wardrobe is open (they are its items).</summary>
-        public bool ProfileItemsOpen => _wardrobe != null && _wardrobe.IsAvailable;
+        /// <summary>The frames or badges a tab lists: every owned one (the free ones first, in catalog order).</summary>
+        public IReadOnlyList<CosmeticItem> Owned(CosmeticKind kind) =>
+            _wardrobe == null ? Array.Empty<CosmeticItem>() : _wardrobe.OwnedOf(kind);
 
-        /// <summary>
-        /// The frames or badges a tab lists: every owned one while the Wardrobe is open (the free ones first, in catalog
-        /// order), only the free ones before.
-        /// </summary>
-        public IReadOnlyList<CosmeticItem> Owned(CosmeticKind kind)
-        {
-            if (_wardrobe == null) return Array.Empty<CosmeticItem>();
-            IReadOnlyList<CosmeticItem> all = _wardrobe.OwnedOf(kind);
-            if (ProfileItemsOpen) return all;
-            var early = new List<CosmeticItem>();
-            foreach (CosmeticItem item in all)
-                if (item.Free || item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix, StringComparison.Ordinal))
-                    early.Add(item);
-            return early;
-        }
-
-        /// <summary>Whether a tab is locked until the Wardrobe opens. Badge stays available for its "No badge" choice.</summary>
-        public bool IsLocked(CosmeticKind kind) => kind != CosmeticKind.Badge && !ProfileItemsOpen && Owned(kind).Count == 0;
+        /// <summary>Whether a tab has nothing to pick. Badge stays available for its "No badge" choice.</summary>
+        public bool IsLocked(CosmeticKind kind) => kind != CosmeticKind.Badge && Owned(kind).Count == 0;
 
         public void PickAvatar(string avatarId)
         {

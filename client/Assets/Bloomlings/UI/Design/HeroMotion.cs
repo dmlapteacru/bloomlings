@@ -97,10 +97,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A frame's picture name: <c>sprig-idle-07</c>.</summary>
         public static string FrameName(Family family, MotionClip clip, int index) =>
-            family == Family.Twig ? TwigV2Art.Layer(null, 0)!.Value.Name :
-            family == Family.Sprig ? SprigV2Art.Layer(null, 0)!.Value.Name :
-            family == Family.Bloom ? BloomV2Art.Layer(null, 0)!.Value.Name :
-            family == Family.Drop ? DropV2Art.Layer(null, 0)!.Value.Name :
+            family == Family.Twig || family == Family.Sprig || family == Family.Bloom || family == Family.Drop ? StockHeroArt.Front(family).Name :
             CharacterArt.FamilyName(family) + "-" + ClipName(clip) + "-" + index.ToString("00", CultureInfo.InvariantCulture);
 
         /// <summary>The asset slot of a family's frames: <c>char.hero3d.motion.sprig</c>.</summary>
@@ -306,13 +303,13 @@ namespace Bloomlings.Client.UI.Design
 
             public ClipData(string clip, int count)
             {
-                Family = "twig"; Clip = clip; _still = TwigV2Art.Layer(null, 0)!.Value; _stillCount = count;
+                Family = "twig"; Clip = clip; _still = StockHeroArt.Front(Bloomlings.Core.Variants.Family.Twig); _stillCount = count;
                 _crops = Array.Empty<short>(); _points = Array.Empty<float>(); _names = Array.Empty<string>();
             }
 
             public ClipData(string family, string clip, int count)
             {
-                Family = family; Clip = clip; _still = family == "bloom" ? BloomV2Art.Layer(null, 0)!.Value : family == "drop" ? DropV2Art.Layer(null, 0)!.Value : SprigV2Art.Layer(null, 0)!.Value; _stillCount = count;
+                Family = family; Clip = clip; _still = StockHeroArt.Front(family == "bloom" ? Bloomlings.Core.Variants.Family.Bloom : family == "drop" ? Bloomlings.Core.Variants.Family.Drop : Bloomlings.Core.Variants.Family.Sprig); _stillCount = count;
                 _crops = Array.Empty<short>(); _points = Array.Empty<float>(); _names = Array.Empty<string>();
             }
 

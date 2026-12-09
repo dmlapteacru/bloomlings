@@ -260,7 +260,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         // The pieces large on the board's surface: each of the four heroes holding a padlock of his colour, Twig with a hidden
-        // pod's brass one, one with pips, one in a waiting row and one in an outfit; the opening's frames with the key flying in from the right; and
+        // pod's brass one, one with pips and one in a waiting row, all in their stock look; the opening's frames with the key flying in from the right; and
         // the upright key turning (a frame every eighth of a turn) over a few cubes, in a few colours.
         private static void Parts(string into, DesignApp app)
         {
@@ -268,29 +268,23 @@ namespace Bloomlings.Playtest.Preview
             painter.BeginFrame();
             Kit.BoardSurface(painter, new Box(0f, 0f, 1500f, 1900f), 0f);
             float pod = 170f;
-            Outfit? stock = null;
-            CosmeticCatalog catalog = app.Meta.Wardrobe.Catalog;
-            catalog.TryGet(TwigV2Art.BucketId, out CosmeticItem? hat);
-            catalog.TryGet(TwigV2Art.JacketId, out CosmeticItem? jacket);
-            catalog.TryGet(TwigV2Art.ScarfId, out CosmeticItem? scarf);
-            var dressed = new Outfit(null, hat, null, null, Scarf: scarf, Clothes: jacket);
 
             // the four heroes, each holding a padlock of his colour (the first row: leaf, petal, water, amber; then a hidden pod's
-            // brass one on Twig and one with pips), then another colour of each family (Sprig's in a waiting row, Twig dressed)
-            var heroes = new List<(int Material, int Pips, bool Waiting, bool Dressed)> { (0, 0, false, false), (1, 0, false, false), (2, 0, false, false), (3, 0, false, false), (-1, 0, false, false), (5, 2, false, false) };
+            // brass one on Twig and one with pips), then another colour of each family (Sprig's in a waiting row)
+            var heroes = new List<(int Material, int Pips, bool Waiting)> { (0, 0, false), (1, 0, false), (2, 0, false), (3, 0, false), (-1, 0, false), (5, 2, false) };
             foreach (Family family in new[] { Family.Sprig, Family.Bloom, Family.Drop, Family.Twig })
             {
                 RoundMaterial other = RoundMaterial.All.Last(m => m.Family == family && m.Index > 3);
-                heroes.Add((other.Index, 0, family == Family.Sprig, family == Family.Twig));
+                heroes.Add((other.Index, 0, family == Family.Sprig));
             }
 
             for (int i = 0; i < heroes.Count; i++)
             {
                 var place = new Box(40f + ((i % 6) * 240f), 110f + ((i / 6) * 260f), 40f + ((i % 6) * 240f) + pod, 110f + ((i / 6) * 260f) + pod);
                 painter.StrokeRound(place, 12f, 2f, Rgba.White.WithAlpha(0.5f));
-                (int m, int pips, bool waiting, bool dressedUp) = heroes[i];
+                (int m, int pips, bool waiting) = heroes[i];
                 Family family = RoundLook.LatchFamily(m);
-                Kit.LatchHero(painter, place, family, dressedUp ? dressed : stock, RoundLook.KeyMetal(m), pips, -1f, 1, waiting);
+                Kit.LatchHero(painter, place, family, RoundLook.KeyMetal(m), pips, -1f, 1, waiting);
             }
 
             // the opening at 0, 0.16, 0.32, 0.48, 0.56, 0.62, 0.72, 0.85 s (Drop's, water); the pod behind the hero from the event on
@@ -299,7 +293,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 var place = new Box(30f + (i * 180f), 760f, 30f + (i * 180f) + 130f, 760f + 130f);
                 Kit.RoundPod(painter, PodChip.Cube(place), RoundMaterial.All[2], 28, PodLook.Exposed, false, false);
-                Kit.LatchHero(painter, place, Family.Drop, stock, RoundLook.KeyMetal(2), 0, times[i], 1, false);
+                Kit.LatchHero(painter, place, Family.Drop, RoundLook.KeyMetal(2), 0, times[i], 1, false);
                 var keyCell = new Box(place.Left + 60f, 1100f, place.Left + 100f, 1135f);
                 Kit.FlyingKey(painter, RoundLook.KeyBox(keyCell), RoundLook.HeroLock(RoundLook.HeroCell(place), Family.Drop), RoundLook.KeyMetal(2), 0, times[i], 0f);
             }
