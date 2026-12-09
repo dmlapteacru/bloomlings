@@ -2,8 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Bloomlings.Client.Meta.Wardrobe;
-using Bloomlings.Core.Variants;
 using Bloomlings.Content.Json;
 using Newtonsoft.Json.Linq;
 
@@ -56,15 +54,6 @@ namespace Bloomlings.Client.Services.Economy.Online
         public OnlineEconomyClient(EconomyJournal journal, IEconomyTransport transport)
         { _journal = journal; _transport = transport; _catalog = journal.Catalog; _snapshot = journal.Snapshot; }
         public bool Owns(string itemId) => Catalog.Item(itemId)?.Free == true || _snapshot?.Owns(itemId) == true;
-        public string? Equipped(string slot) => (string?)((JObject)_journal.Data["outfit"]!)[slot];
-
-        public bool Equip(Family family, string itemId, CosmeticCatalog definitions)
-        {
-            if (_disposed || !Owns(itemId) || !definitions.TryGet(itemId, out CosmeticItem? item) || item == null || item.Retired || !item.IsWorn || !item.Fits(family)) return false;
-            string slot = family.ToString().ToLowerInvariant() + "." + CosmeticCatalog.KindName(item.Kind);
-            _journal.Commit(doc => ((JObject)doc["outfit"]!)[slot] = itemId);
-            Changed?.Invoke(); return true;
-        }
         public int AvailableCharges(string kind)
         {
             int available = _snapshot?.Charges(kind) ?? 0;

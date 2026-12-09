@@ -142,46 +142,17 @@ namespace Bloomlings.Playtest.Preview
                 app.GoHome(); CloseAll(app); Run(app, p, .4f);
             });
 
-            foreach(var target in new[]{(108,"sprig-wardrobe-preview",Family.Sprig),(112,"twig-wardrobe-preview",Family.Twig)})
+            foreach(var target in new[]{(109,"simple-heroes-home"),(117,"simple-heroes-fresh-home")})
             {
                 var scene=target;
-                yield return new Fixture(scene.Item1,scene.Item2,"Fitted equipment is available in Wardrobe",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();app.WardrobeBrowse.Select(scene.Item3);
-                    p.DrawnSprites.Clear();Run(app,p,.15f);
-                    var frame=HeroGearArt.Layer(scene.Item3,app.Meta.Wardrobe.OutfitOf(scene.Item3),0)!.Value;
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+frame.Name),"Wardrobe draws new stock family base");
-                });
-            }
-            foreach(var target in new[]{(109,"simple-heroes-home",false),(113,"simple-heroes-saved-outfit",true),(114,"simple-heroes-reloaded",true),(117,"simple-heroes-fresh-home",false)})
-            {
-                var scene=target;
-                yield return new Fixture(scene.Item1,scene.Item2,"All four new models draw on Home, including an existing equipment save",(p,data)=>
+                yield return new Fixture(scene.Item1,scene.Item2,"All four heroes stand on Home in their stock look",(p,data)=>
                 {
                     var app=App(data);if(scene.Item1!=117)app=Progressed(app,content,87);CloseAll(app);
-                    if(scene.Item3)
-                    {
-                        Expect(app.Meta.Wardrobe.Equip(Family.Twig,"hat.twig_flower_cap"),"legacy Twig selection is retained");
-                        foreach(string id in new[]{SprigV2Art.CapId,SprigV2Art.GlassesId,"backpack.sprig_leaf"})Expect(app.Meta.Wardrobe.Equip(Family.Sprig,id),"legacy Sprig selections are retained");
-                        if(scene.Item1==114){app=App(data);CloseAll(app);}
-                    }
                     app.GoHome();p.DrawnSprites.Clear();Run(app,p,.5f);
-                    foreach(Family family in CharacterArt.Families)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+HomeHeroArt.Layer(family,app.Meta.Wardrobe.OutfitOf(family),0)!.Value.Name),"Home draws new "+family);
-                    Expect(!p.DrawnSprites.Any(n=>n.StartsWith(PainterBase.HeroMotionPrefix+"sprigmod-",StringComparison.Ordinal)||n.StartsWith(PainterBase.HeroMotionPrefix+"twigmod-",StringComparison.Ordinal)),"previous fitted meshes cannot override the new models");
-                    if(scene.Item3)Expect(App(data).Meta.Wardrobe.OutfitOf(Family.Twig).Hat?.Id==TwigV2Art.BucketId,"displaying the new base never erases saved gear");
+                    foreach(Family family in CharacterArt.Families)if(app.HomeMotion.Video(family)==null)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+StockHeroArt.Home(family).Name),"Home draws the stock "+family+" (a hero of the video pilot plays its video instead)");
+                    var videos=CharacterArt.Families.Select(f=>app.HomeMotion.Video(f)).Where(v=>v!=null).Select(v=>PainterBase.HeroMotionPrefix+v!.Look.Id+"-").ToList();
+                    Expect(!p.DrawnSprites.Any(n=>n.StartsWith(PainterBase.HeroMotionPrefix,StringComparison.Ordinal)&&!videos.Any(v=>n.StartsWith(v,StringComparison.Ordinal))&&!StockHeroArt.AllFrames.Any(f=>PainterBase.HeroMotionPrefix+f.Name==n)&&!HeroMotion.AllFrames().Any(f=>PainterBase.HeroMotionPrefix+f==n)),"Home draws no outfit layer");
                     Expect(!p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+"twigv2-base-none"),"Home never draws the modeling-only bald base");
-                });
-            }
-            foreach(var target in new[]{(110,"simple-sprig-wardrobe",Family.Sprig),(115,"simple-twig-wardrobe",Family.Twig),(118,"simple-bloom-wardrobe",Family.Bloom),(119,"simple-drop-wardrobe",Family.Drop)})
-            {
-                var scene=target;
-                yield return new Fixture(scene.Item1,scene.Item2,"The Wardrobe previews the owner's new "+scene.Item3,(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);app.WardrobeBrowse.Select(scene.Item3);app.OpenWardrobe();
-                    p.DrawnSprites.Clear();Run(app,p,.5f);
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+HeroGearArt.Layer(scene.Item3,app.Meta.Wardrobe.OutfitOf(scene.Item3),0)!.Value.Name),"Wardrobe draws the new base");
-                    Expect(!WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,scene.Item3).Any(c=>c.Item?.MetaOnly==true&&!HeroGearArt.CanPreview(c.Item)),"unfitted previous 3D attachments are withheld from the shelf");
-                    if(scene.Item3==Family.Twig)Expect(!p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+"twigv2-base-none"),"the wardrobe Default preview restores the stock hat");
                 });
             }
             foreach(var target in new[]{(111,"simple-sprig-win",12,Family.Sprig),(116,"simple-twig-win",13,Family.Twig)})
@@ -194,307 +165,10 @@ namespace Bloomlings.Playtest.Preview
                     Expect(win.Status==SolveStatus.Solvable,"the actual level is solvable");
                     p.DrawnSprites.Clear();Play(app,p,win.Trace,win.Trace.Count);Settle(app,p);Run(app,p,1.1f);
                     Expect(app.Level!.Won&&app.Meta.CurrentLevel==scene.Item3+1,"victory preserves progression");
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+HeroGearArt.Layer(scene.Item4,app.Meta.Wardrobe.OutfitOf(scene.Item4),0)!.Value.Name),"victory draws the new "+scene.Item4);
+                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+StockHeroArt.Front(scene.Item4).Name),"victory draws the stock "+scene.Item4);
                 });
             }
 
-            yield return new Fixture(120,"twig-modular-wardrobe-trial","Wardrobe fits and persists every delivered Twig item",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();app.WardrobeBrowse.Select(Family.Twig);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                long petals=app.Meta.Economy.Petals;
-                void Choose(string id)
-                {
-                    app.Meta.Wardrobe.Catalog.TryGet(id,out var item);app.WardrobeBrowse.Select(item!.Kind);
-                    var shelf=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,item.Kind,Family.Twig).ToList();
-                    int index=shelf.FindIndex(c=>c.Item?.Id==id);Expect(index>0,"item is present in its Wardrobe category");
-                    var card=r.Cell(index);app.WardrobeBrowse.SetOffset(card.Top-r.Area.Top-r.Area.Height*.08f,r.Maximum(shelf.Count));Run(app,p,.1f);
-                    Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.EquippedFor(Family.Twig,item.Kind)?.Id==id,"actual shelf card equips "+id);
-                    Expect(App(data).Meta.Wardrobe.EquippedFor(Family.Twig,item.Kind)?.Id==id,"restart retains "+id);
-                }
-                foreach(string id in TwigV2Art.ItemIds)Choose(id);
-                foreach(var kind in CosmeticCatalog.WornKinds)
-                {
-                    app.WardrobeBrowse.Select(kind);app.WardrobeBrowse.SetOffset(0,0);Run(app,p,.1f);
-                    Outfit before=app.Meta.Wardrobe.OutfitOf(Family.Twig);Tap(p,r.Cell(0));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(Family.Twig).Get(kind)==null,"Default clears only "+kind);
-                    foreach(var other in CosmeticCatalog.WornKinds)if(other!=kind)Expect(app.Meta.Wardrobe.OutfitOf(Family.Twig).Get(other)?.Id==before.Get(other)?.Id,"other slots survive Default");
-                }
-                Choose(TwigV2Art.BeretId);Choose(TwigV2Art.GlassesId);Choose(TwigV2Art.ScarfId);Choose(TwigV2Art.CoatId);
-                Expect(app.Meta.Economy.Petals==petals&&app.Overlays.Count==0,"free trial spends nothing");
-            });
-            foreach(var target in new[]{(121,"twig-modular-home-acorn",TwigV2Art.AcornId),(122,"twig-modular-home-panama",TwigV2Art.BucketId),(123,"twig-modular-wardrobe-panama",TwigV2Art.BucketId)})
-            {
-                var scene=target;
-                yield return new Fixture(scene.Item1,scene.Item2,"The same Twig base wears the selected fitted headwear",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);Expect(app.Meta.Wardrobe.Equip(Family.Twig,scene.Item3),"fitted hat equips");
-                    if(scene.Item1==123){app.WardrobeBrowse.Select(Family.Twig);app.OpenWardrobe();}else app.GoHome();
-                    p.DrawnSprites.Clear();Run(app,p,.5f);
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+(scene.Item1==123?HeroGearArt.Layer(Family.Twig,app.Meta.Wardrobe.OutfitOf(Family.Twig),0):HomeHeroArt.Layer(Family.Twig,app.Meta.Wardrobe.OutfitOf(Family.Twig),0))!.Value.Name),"the actual host draws the selected new Twig state");
-                    foreach(Family family in CharacterArt.Families)if(scene.Item1!=123&&family!=Family.Twig)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+HomeHeroArt.Layer(family,app.Meta.Wardrobe.OutfitOf(family),0)!.Value.Name),"other simplified heroes remain");
-                });
-            }
-            yield return new Fixture(124,"twig-modular-win-panama","The Panama remains on Twig after a solved level",(p,data)=>
-            {
-                var app=App(data);app.Meta.SkipTo(12);Expect(app.Meta.Wardrobe.Equip(Family.Twig,TwigV2Art.BucketId),"Panama equips before L44");
-                Expect(app.Meta.Wardrobe.Equip(Family.Twig,TwigV2Art.GlassesId)&&app.Meta.Wardrobe.Equip(Family.Twig,TwigV2Art.ScarfId),"glasses and scarf equip independently");
-                Expect(app.Meta.Wardrobe.Equip(Family.Twig,TwigV2Art.CoatId),"autumn coat equips on victory celebrant");
-                app.LoadLevel(13);CloseDemo(app);Run(app,p,.1f);
-                SolveResult win=new Solver.Solver().Solve(Session(content,13),SolveOptions.Default);Expect(win.Status==SolveStatus.Solvable,"actual L13 is solvable");
-                p.DrawnSprites.Clear();Play(app,p,win.Trace,win.Trace.Count);Settle(app,p);Run(app,p,1.1f);
-                Expect(app.Level!.Won&&app.Meta.CurrentLevel==14,"progression completes normally");
-                Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+"twigv2-base-buckethat"),"victory keeps the selected Panama");
-                for(int layer=1;layer<HeroGearArt.LayerCount;layer++)if(HeroGearArt.Layer(Family.Twig,app.Meta.Wardrobe.OutfitOf(Family.Twig),layer) is HeroFrame worn)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+worn.Name),"victory keeps the saved accessory layer");
-            });
-
-            yield return new Fixture(125,"twig-v2-wardrobe-trial","Wardrobe fits and persists every delivered Twig item",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();app.WardrobeBrowse.Select(Family.Twig);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                long petals=app.Meta.Economy.Petals;
-                void Choose(string id)
-                {
-                    app.Meta.Wardrobe.Catalog.TryGet(id,out var item);app.WardrobeBrowse.Select(item!.Kind);
-                    var shelf=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,item.Kind,Family.Twig).ToList();
-                    int index=shelf.FindIndex(c=>c.Item?.Id==id);Expect(index>0,"item is present in its Wardrobe category");
-                    var card=r.Cell(index);app.WardrobeBrowse.SetOffset(card.Top-r.Area.Top-r.Area.Height*.08f,r.Maximum(shelf.Count));Run(app,p,.1f);
-                    Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.EquippedFor(Family.Twig,item.Kind)?.Id==id,"actual shelf card equips "+id);
-                    Expect(App(data).Meta.Wardrobe.EquippedFor(Family.Twig,item.Kind)?.Id==id,"restart retains "+id);
-                }
-                foreach(string id in TwigV2Art.ItemIds)Choose(id);
-                foreach(var kind in CosmeticCatalog.WornKinds)
-                {
-                    app.WardrobeBrowse.Select(kind);app.WardrobeBrowse.SetOffset(0,0);Run(app,p,.1f);
-                    Outfit before=app.Meta.Wardrobe.OutfitOf(Family.Twig);Tap(p,r.Cell(0));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(Family.Twig).Get(kind)==null,"Default clears only "+kind);
-                    foreach(var other in CosmeticCatalog.WornKinds)if(other!=kind)Expect(app.Meta.Wardrobe.OutfitOf(Family.Twig).Get(other)?.Id==before.Get(other)?.Id,"other slots survive Default");
-                }
-                Choose(TwigV2Art.BeretId);Choose(TwigV2Art.GlassesId);Choose(TwigV2Art.ScarfId);Choose(TwigV2Art.CoatId);
-                Expect(app.Meta.Economy.Petals==petals&&app.Overlays.Count==0,"free trial spends nothing");
-            });
-            foreach(var target in new[]{(126,"twig-v2-home-beret",TwigV2Art.BeretId,false),(127,"twig-v2-home-winter",TwigV2Art.EarmuffsId,true),(128,"twig-v2-wardrobe-holiday",TwigV2Art.XmasId,false)})
-            {
-                var scene=target;
-                yield return new Fixture(scene.Item1,scene.Item2,"V2 headwear and scarf share the saved appearance across hosts",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    Expect(app.Meta.Wardrobe.Equip(Family.Twig,scene.Item3)&&app.Meta.Wardrobe.Equip(Family.Twig,TwigV2Art.ScarfId),"V2 outfit equips");
-                    if(scene.Item4)Expect(app.Meta.Wardrobe.Equip(Family.Twig,TwigV2Art.GlassesId),"glasses combine with headwear");
-                    app=App(data);CloseAll(app);
-                    if(scene.Item1==128){app.WardrobeBrowse.Select(Family.Twig);app.OpenWardrobe();}else app.GoHome();
-                    p.DrawnSprites.Clear();Run(app,p,.4f);
-                    for(int layer=0;layer<HeroGearArt.LayerCount;layer++)if((scene.Item1==128?HeroGearArt.Layer(Family.Twig,app.Meta.Wardrobe.OutfitOf(Family.Twig),layer):HomeHeroArt.Layer(Family.Twig,app.Meta.Wardrobe.OutfitOf(Family.Twig),layer)) is HeroFrame frame)
-                        Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+frame.Name),"host draws saved "+frame.Name);
-                });
-            }
-
-            foreach(var selection in new[]{(129,"twig-v2-winter-jacket",TwigV2Art.JacketId,TwigV2Art.EarmuffsId),(130,"twig-v2-autumn-coat",TwigV2Art.CoatId,TwigV2Art.BeretId),(131,"twig-v2-garden-overalls",TwigV2Art.OverallsId,TwigV2Art.BucketId),(132,"twig-v2-winter-jacket-fit",TwigV2Art.JacketId,TwigV2Art.EarmuffsId),(133,"twig-v2-autumn-coat-fit",TwigV2Art.CoatId,TwigV2Art.BeretId)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"Garment, headwear, glasses and scarf persist independently across hosts",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    foreach(string id in new[]{scene.Item3,scene.Item4,TwigV2Art.GlassesId})Expect(app.Meta.Wardrobe.Equip(Family.Twig,id),"outfit equips "+id);
-                    if(scene.Item1<131)Expect(app.Meta.Wardrobe.Equip(Family.Twig,TwigV2Art.ScarfId),"scarf combines with garment");
-                    app=App(data);CloseAll(app);
-                    Expect(app.Meta.Wardrobe.OutfitOf(Family.Twig).Clothes?.Id==scene.Item3,"clothes survive restart");
-                    if(scene.Item1>=131){app.WardrobeBrowse.Select(Family.Twig);app.OpenWardrobe();}else app.GoHome();
-                    p.DrawnSprites.Clear();Run(app,p,.4f);
-                    for(int layer=0;layer<HeroGearArt.LayerCount;layer++){
-                        HeroFrame? frame=scene.Item1>=131?HeroGearArt.Layer(Family.Twig,app.Meta.Wardrobe.OutfitOf(Family.Twig),layer):HomeHeroArt.Layer(Family.Twig,app.Meta.Wardrobe.OutfitOf(Family.Twig),layer);
-                        if(frame.HasValue)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+frame.Value.Name),"host draws each saved layer");
-                    }
-                });
-            }
-
-            foreach(var selection in new[]{(135,"sprig-v2-home-stock",SprigV2Art.LeafyId,""),(136,"sprig-v2-home-winter",SprigV2Art.EarmuffsId,SprigV2Art.JacketId),(137,"sprig-v2-home-summer",SprigV2Art.BucketId,SprigV2Art.OverallsId)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"New Sprig and aligned wearables appear on Home",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    Expect(app.Meta.Wardrobe.Equip(Family.Sprig,scene.Item3),"new head equips");
-                    if(scene.Item4.Length>0){app.Meta.Wardrobe.Equip(Family.Sprig,scene.Item4);app.Meta.Wardrobe.Equip(Family.Sprig,SprigV2Art.GlassesId);}
-                    if(scene.Item1==136)app.Meta.Wardrobe.Equip(Family.Sprig,SprigV2Art.ScarfId);
-                    app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                    var outfit=app.Meta.Wardrobe.OutfitOf(Family.Sprig);
-                    for(int i=0;i<HeroGearArt.LayerCount;i++)if(HomeHeroArt.Layer(Family.Sprig,outfit,i) is HeroFrame layer)
-                        Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+layer.Name),"Home draws saved Sprig layer "+i);
-                    Expect(!p.DrawnSprites.Any(n=>n.Contains("sprig-idle-",StringComparison.Ordinal)||n.Contains("sprigmod-",StringComparison.Ordinal)),"retired Sprig cannot replace V2");
-                });
-            }
-            foreach(var selection in new[]{(138,"sprig-v2-wardrobe-head",CosmeticKind.Hat),(139,"sprig-v2-wardrobe-face",CosmeticKind.Glasses),(140,"sprig-v2-wardrobe-body",CosmeticKind.Clothes),(141,"sprig-v2-wardrobe-accessories",CosmeticKind.Scarf)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"Wardrobe categories isolate equip and Default actions",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    foreach(string id in new[]{SprigV2Art.SwirlId,SprigV2Art.CoatId,SprigV2Art.GlassesId,SprigV2Art.ScarfId})app.Meta.Wardrobe.Equip(Family.Sprig,id);
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(Family.Sprig);app.WardrobeBrowse.Select(scene.Item3);Run(app,p,.1f);
-                    var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                    Outfit before=app.Meta.Wardrobe.OutfitOf(Family.Sprig);
-                    Tap(p,r.Cell(0));Run(app,p,.1f);
-                    var reset=App(data).Meta.Wardrobe.OutfitOf(Family.Sprig);
-                    Expect(reset.Get(scene.Item3)==null,"Default persists only current slot");
-                    foreach(var other in CosmeticCatalog.WornKinds)if(other!=scene.Item3)Expect(reset.Get(other)?.Id==before.Get(other)?.Id,"Default preserves "+other);
-                    foreach(string label in new[]{"Head","Face","Body","Accessories"})Expect(Shows(p,label),"category label "+label);
-                    Expect(!Shows(p,"Skins")&&!Shows(p,"Trails")&&!Shows(p,"Faces"),"unused categories are hidden");
-                    Tap(p,r.Cell(1));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(Family.Sprig).Get(scene.Item3)!=null,"category item equips through real tap");
-                });
-            }
-            foreach(var selection in new[]{(146,"bloom-v2-home-stock",BloomV2Art.PetalsId,""),(147,"bloom-v2-home-winter",BloomV2Art.EarmuffsId,BloomV2Art.JacketId),(148,"bloom-v2-home-summer",BloomV2Art.BucketId,BloomV2Art.OverallsId)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"New Bloom and aligned wearables appear on Home",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    Expect(app.Meta.Wardrobe.Equip(Family.Bloom,scene.Item3),"new head equips");
-                    if(scene.Item4.Length>0){app.Meta.Wardrobe.Equip(Family.Bloom,scene.Item4);app.Meta.Wardrobe.Equip(Family.Bloom,BloomV2Art.GlassesId);}
-                    if(scene.Item1==147)app.Meta.Wardrobe.Equip(Family.Bloom,BloomV2Art.KnitId);
-                    app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                    var outfit=app.Meta.Wardrobe.OutfitOf(Family.Bloom);
-                    for(int i=0;i<HeroGearArt.LayerCount;i++)if(HomeHeroArt.Layer(Family.Bloom,outfit,i) is HeroFrame layer)
-                        Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+layer.Name),"Home draws saved Bloom layer "+i);
-                    Expect(!p.DrawnSprites.Any(n=>n.Contains("bloom-idle-",StringComparison.Ordinal)||n.Contains("bloommod-",StringComparison.Ordinal)),"retired Bloom cannot replace V2");
-                });
-            }
-            foreach(var selection in new[]{(149,"bloom-v2-wardrobe-head",CosmeticKind.Hat),(150,"bloom-v2-wardrobe-face",CosmeticKind.Glasses),(151,"bloom-v2-wardrobe-body",CosmeticKind.Clothes),(152,"bloom-v2-wardrobe-accessories",CosmeticKind.Scarf)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"Wardrobe categories isolate equip and Default actions",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    foreach(string id in new[]{BloomV2Art.RoseId,BloomV2Art.CoatId,BloomV2Art.GlassesId,BloomV2Art.KnitId})app.Meta.Wardrobe.Equip(Family.Bloom,id);
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(Family.Bloom);app.WardrobeBrowse.Select(scene.Item3);Run(app,p,.1f);
-                    var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                    Outfit before=app.Meta.Wardrobe.OutfitOf(Family.Bloom);
-                    Tap(p,r.Cell(0));Run(app,p,.1f);
-                    var reset=App(data).Meta.Wardrobe.OutfitOf(Family.Bloom);
-                    Expect(reset.Get(scene.Item3)==null,"Default persists only current slot");
-                    foreach(var other in CosmeticCatalog.WornKinds)if(other!=scene.Item3)Expect(reset.Get(other)?.Id==before.Get(other)?.Id,"Default preserves "+other);
-                    foreach(string label in new[]{"Head","Face","Body","Accessories"})Expect(Shows(p,label),"category label "+label);
-                    Expect(!Shows(p,"Skins")&&!Shows(p,"Trails")&&!Shows(p,"Faces"),"unused categories are hidden");
-                    Tap(p,r.Cell(1));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(Family.Bloom).Get(scene.Item3)!=null,"category item equips through real tap");
-                });
-            }
-            foreach(var selection in new[]{(144,"sprig-stable-wardrobe-shelves",Family.Sprig),(145,"twig-stable-wardrobe-shelves",Family.Twig),(153,"bloom-stable-wardrobe-shelves",Family.Bloom),(162,"drop-stable-wardrobe-shelves",Family.Drop)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"Only the fitting stand changes while other shelf previews stay identical",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();app.WardrobeBrowse.Select(scene.Item3);Run(app,p,.1f);
-                    var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                    string[] ids=scene.Item3==Family.Sprig
-                        ?new[]{SprigV2Art.BucketId,SprigV2Art.GlassesId,SprigV2Art.JacketId,SprigV2Art.ScarfId}
-                        :scene.Item3==Family.Bloom?new[]{BloomV2Art.BucketId,BloomV2Art.GlassesId,BloomV2Art.JacketId,BloomV2Art.StripeId}
-                        :scene.Item3==Family.Drop?new[]{DropV2Art.BucketId,DropV2Art.GlassesId,DropV2Art.JacketId,DropV2Art.StripeId}
-                        :new[]{TwigV2Art.BucketId,TwigV2Art.GlassesId,TwigV2Art.JacketId,TwigV2Art.ScarfId};
-                    void Category(CosmeticKind kind)
-                    {
-                        int index=CosmeticCatalog.WornKinds.ToList().IndexOf(kind);
-                        Tap(p,NavigationSkin.Segment(r.Categories,index,4));Run(app,p,.1f);
-                    }
-                    foreach(var kind in new[]{CosmeticKind.Hat,CosmeticKind.Glasses,CosmeticKind.Scarf,CosmeticKind.Clothes})
-                    {
-                        app.Meta.Wardrobe.UnequipAll(scene.Item3);Category(kind);app.WardrobeBrowse.SetOffset(0,0);Run(app,p,.1f);
-                        using var before=SkiaSharp.SKBitmap.Decode(p.Png());
-                        int count=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,kind,scene.Item3).Count;
-                        foreach(string id in ids)
-                        {
-                            app.Meta.Wardrobe.Catalog.TryGet(id,out var item);if(item!.Kind==kind)continue;
-                            Category(item.Kind);
-                            var shelf=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,item.Kind,scene.Item3).ToList();
-                            int index=shelf.FindIndex(c=>c.Item?.Id==id);Expect(index>0,"fitted item exists");
-                            Box card=r.Cell(index);app.WardrobeBrowse.SetOffset(card.Top-r.Area.Top-r.Area.Height*.08f,r.Maximum(shelf.Count));Run(app,p,.1f);
-                            Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);
-                            Expect(app.Meta.Wardrobe.EquippedFor(scene.Item3,item.Kind)?.Id==id,"real shelf tap equips item");
-                        }
-                        Category(kind);app.WardrobeBrowse.SetOffset(0,0);Run(app,p,.1f);
-                        using var after=SkiaSharp.SKBitmap.Decode(p.Png());
-                        for(int i=0;i<Math.Min(3,count);i++)
-                        {
-                            Box picture=WardrobeShelfDesign.Picture(r.Cell(i)).Inset(2);
-                            for(int y=(int)picture.Top;y<(int)picture.Bottom;y+=2)
-                            for(int x=(int)picture.Left;x<(int)picture.Right;x+=2)
-                                Expect(before.GetPixel(x,y)==after.GetPixel(x,y),"shelf preview stays unchanged after equipping other categories: "+kind+" item "+i);
-                        }
-                        bool changed=false;
-                        for(int y=(int)r.Hero.Top;y<(int)r.Hero.Bottom&&!changed;y+=2)
-                        for(int x=(int)r.Hero.Left;x<(int)r.Hero.Right;x+=2)if(before.GetPixel(x,y)!=after.GetPixel(x,y)){changed=true;break;}
-                        Expect(changed,"main fitting hero shows the combined outfit");
-                    }
-                });
-            }
-            yield return new Fixture(143,"sprig-v2-victory-outfit","New Sprig retains its complete outfit on victory",(p,data)=>
-            {
-                var app=App(data);app.Meta.SkipTo(11);
-                foreach(string id in new[]{SprigV2Art.SwirlId,SprigV2Art.OverallsId,SprigV2Art.GlassesId,SprigV2Art.ScarfId})
-                    Expect(app.Meta.Wardrobe.Equip(Family.Sprig,id),"Sprig outfit equips before victory");
-                app.LoadLevel(12);CloseDemo(app);Run(app,p,.1f);
-                SolveResult win=new Solver.Solver().Solve(Session(content,12),SolveOptions.Default);
-                Expect(win.Status==SolveStatus.Solvable,"actual L12 is solvable");
-                Play(app,p,win.Trace,win.Trace.Count);Settle(app,p);p.DrawnSprites.Clear();Run(app,p,1.1f);
-                Expect(app.Level!.Won&&app.Meta.CurrentLevel==13,"victory preserves progression");
-                for(int i=0;i<HeroGearArt.LayerCount;i++)if(HeroGearArt.Layer(Family.Sprig,app.Meta.Wardrobe.OutfitOf(Family.Sprig),i) is HeroFrame layer)
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+layer.Name),"victory draws saved Sprig layer "+i);
-            });
-            yield return new Fixture(154,"bloom-v2-home-striped","Bloom wears the alternate scarf with her complete outfit on Home",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);
-                foreach(string id in new[]{BloomV2Art.RoseId,BloomV2Art.OverallsId,BloomV2Art.GlassesId,BloomV2Art.StripeId})
-                    Expect(app.Meta.Wardrobe.Equip(Family.Bloom,id),"Bloom outfit equips");
-                app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                for(int i=0;i<HeroGearArt.LayerCount;i++)if(HomeHeroArt.Layer(Family.Bloom,app.Meta.Wardrobe.OutfitOf(Family.Bloom),i) is HeroFrame layer)
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+layer.Name),"Home draws saved Bloom layer "+i);
-            });
-            foreach(var selection in new[]{(155,"four-v2-home-stock",0),(156,"four-v2-home-winter",1),(157,"four-v2-home-summer",2)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"All four current heroes and family-colored round glasses share one Home",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    if(scene.Item3>0)
-                    {
-                        bool winter=scene.Item3==1;
-                        var looks=new[]{
-                            (Family.Sprig,new[]{winter?SprigV2Art.EarmuffsId:SprigV2Art.BucketId,SprigV2Art.GlassesId,winter?SprigV2Art.JacketId:SprigV2Art.OverallsId}),
-                            (Family.Bloom,new[]{winter?BloomV2Art.EarmuffsId:BloomV2Art.BucketId,BloomV2Art.GlassesId,winter?BloomV2Art.JacketId:BloomV2Art.OverallsId}),
-                            (Family.Drop,new[]{winter?DropV2Art.EarmuffsId:DropV2Art.BucketId,DropV2Art.GlassesId,winter?DropV2Art.JacketId:DropV2Art.OverallsId}),
-                            (Family.Twig,new[]{winter?TwigV2Art.EarmuffsId:TwigV2Art.BucketId,TwigV2Art.GlassesId,winter?TwigV2Art.JacketId:TwigV2Art.OverallsId})};
-                        foreach(var look in looks)foreach(string id in look.Item2)Expect(app.Meta.Wardrobe.Equip(look.Item1,id),"family gear equips "+id);
-                        if(winter)foreach(var scarf in new[]{(Family.Sprig,SprigV2Art.ScarfId),(Family.Bloom,BloomV2Art.KnitId),(Family.Drop,DropV2Art.KnitId),(Family.Twig,TwigV2Art.ScarfId)})
-                            Expect(app.Meta.Wardrobe.Equip(scarf.Item1,scarf.Item2),"scarf fits over winter clothing");
-                        app=App(data);CloseAll(app);
-                    }
-                    app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                    foreach(Family family in CharacterArt.Families)
-                    for(int i=0;i<HeroGearArt.LayerCount;i++)if(HomeHeroArt.Layer(family,app.Meta.Wardrobe.OutfitOf(family),i) is HeroFrame layer)
-                        Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+layer.Name),"Home draws current saved layer "+layer.Name);
-                    foreach(Family family in CharacterArt.Families)
-                    for(int i=0;i<HeroGearArt.LayerCount;i++)if(HeroGearArt.Layer(family,app.Meta.Wardrobe.OutfitOf(family),i) is HeroFrame front)
-                        Expect(!p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+front.Name),"Home never substitutes a frontal outfit layer");
-                    Expect(!p.DrawnSprites.Any(n=>n.Contains("drop-idle-",StringComparison.Ordinal)||n.Contains("drop-react-",StringComparison.Ordinal)||n.Contains("simplehero-drop",StringComparison.Ordinal)),"legacy Drop never replaces the fitted model");
-                });
-            }
-            foreach(var selection in new[]{(158,"drop-v2-wardrobe-head",CosmeticKind.Hat),(159,"drop-v2-wardrobe-face",CosmeticKind.Glasses),(160,"drop-v2-wardrobe-body",CosmeticKind.Clothes),(161,"drop-v2-wardrobe-accessories",CosmeticKind.Scarf)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,scene.Item2,"Drop has separate fitted Head, Face, Body and Accessories",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);
-                    foreach(string id in new[]{DropV2Art.WhirlpoolId,DropV2Art.CoatId,DropV2Art.GlassesId,DropV2Art.StripeId})Expect(app.Meta.Wardrobe.Equip(Family.Drop,id),"Drop item equips");
-                    app=App(data);CloseAll(app);app.OpenWardrobe();app.WardrobeBrowse.Select(Family.Drop);app.WardrobeBrowse.Select(scene.Item3);p.DrawnSprites.Clear();Run(app,p,.2f);
-                    for(int i=0;i<HeroGearArt.LayerCount;i++)if(HeroGearArt.Layer(Family.Drop,app.Meta.Wardrobe.OutfitOf(Family.Drop),i) is HeroFrame layer)
-                        Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+layer.Name),"fitting stand draws saved Drop layer "+i);
-                    foreach(string label in new[]{"Head","Face","Body","Accessories"})Expect(Shows(p,label),"category label "+label);
-                    Expect(!p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+"dropv2-base-none"),"bald scaffold is never a game look");
-                });
-            }
             yield return new Fixture(142,"shop-without-cosmetics","Shop contains Shop and Animations only",(p,data)=>
             {
                 var app=Progressed(App(data),content,87);CloseAll(app);app.OpenStore();Run(app,p,.1f);
@@ -611,16 +285,6 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.CollectionDetail == -1 && app.Screen == Design.Screen.Collection && app.CollectionScrollOffset == offset,
                     "the close cross restores the gallery's exact scroll position");
                 Run(app, p, .2f);
-            });
-
-            yield return new Fixture(88, "wardrobe-purchase-sizes", "Wardrobe shelf scrolled to items for sale", (p, data) =>
-            {
-                var app = Progressed(App(data), content, 87); CloseAll(app); app.OpenWardrobe();
-                var r = WardrobeShelfDesign.Page(p.Width, p.Height, p.Insets);
-                var cards = WardrobeShelfCatalog.Build(app.Meta.Wardrobe, CosmeticKind.Hat);
-                int first = Enumerable.Range(0, cards.Count).First(i => cards[i].State == WardrobeItemState.ForSale);
-                app.WardrobeBrowse.SetOffset(r.Cell(first).Top - r.Area.Top - r.W * .025f, r.Maximum(cards.Count));
-                Run(app, p, .4f);
             });
 
             yield return new Fixture(85, "phone-scroll", "Quick swipe, glide, interrupt and fresh Shop entry", (p, data) =>
@@ -753,11 +417,12 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(2, "home-early", "Home (early levels)", (p, data) =>
             {
                 // Level 5 with the pictures of the four won levels, as a player has them: the bottom menu shows its five
-                // places (spec 005 FR-030), the Shop, the Wardrobe and the Leaderboard with their padlocks.
+                // places (spec 005 FR-030), the Shop and the Leaderboard with their padlocks; the Wardrobe's coming-soon page is
+                // open from Level 1 (the 3D Wardrobe was removed on 2026-12-09).
                 DesignApp app = Early(App(data), content, 4);
                 Run(app, p, 0.3f);
                 Expect(Nav(p, app).Places.Count == 5, "every place shows on an early Home");
-                Expect(!app.PlaceOpen(NavPlace.Shop) && !app.PlaceOpen(NavPlace.Wardrobe) && !app.PlaceOpen(NavPlace.Leaderboard), "the Shop, the Wardrobe and the Leaderboard are locked at Level 5");
+                Expect(!app.PlaceOpen(NavPlace.Shop) && app.PlaceOpen(NavPlace.Wardrobe) && !app.PlaceOpen(NavPlace.Leaderboard), "the Shop and the Leaderboard are locked at Level 5, the Wardrobe page open");
                 Expect(app.PlaceOpen(NavPlace.Home) && !app.PlaceOpen(NavPlace.Album), "Home is open and the Scene Album locked at Level 5");
 
                 // The header row (the owner's request of 2026-10-04): a tap on the avatar opens the profile page (spec 005
@@ -1025,8 +690,8 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// Extra review images beyond the board's 17 frames: themes, Settings, a Collection picture, a demo, boosters in use,
-        /// the kit, the Store's cosmetics, the Wardrobe, Home's heroes in outfits, the bottom menu's locked places (the
-        /// Store page, the Wardrobe and the Leaderboard page before their unlock), and the Remove Ads card.
+        /// the kit, the Wardrobe's coming-soon page, Home's heroes in their stock look, the bottom menu's locked places (the
+        /// Store page and the Leaderboard page before their unlock, the Wardrobe page at Level 15), and the Remove Ads card.
         /// </summary>
         public static IEnumerable<Fixture> Extras(ContentSet content)
         {
@@ -1266,34 +931,6 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.2f);
             });
             yield return new Fixture(24, "bloomlings", "Extra: Bloomlings", (p, data) => Bloomlings(p));
-            yield return new Fixture(26,"wardrobe-purchases","Wardrobe purchases confirm before spending",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);app.Meta.Economy.Grant(12000,null);CloseAll(app);app.OpenWardrobe();Run(app,p,.1f);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                var shelf=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig).ToList();
-                int index=shelf.FindIndex(c=>c.State==WardrobeItemState.ForSale);Expect(index>0,"paid head item remains available");
-                var card=r.Cell(index);app.WardrobeBrowse.SetOffset(card.Top-r.Area.Top-r.Area.Height*.08f,r.Maximum(shelf.Count));Run(app,p,.1f);
-                long petals=app.Meta.Economy.Petals;
-                Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);
-                Expect(!app.IsOpen(Overlay.Purchase)&&app.WardrobeBrowse.PreviewItem?.Id==shelf[index].Item?.Id,"card tap only fits the item");
-                Tap(p,WardrobeShelfDesign.Action(card.Offset(0,-app.WardrobeBrowse.Offset)));Run(app,p,.1f);
-                Expect(app.IsOpen(Overlay.Purchase),"Wardrobe asks before buying");Expect(app.Meta.Economy.Petals==petals,"opening confirmation spends nothing");
-                app.Back();Run(app,p,.1f);Expect(app.Meta.Economy.Petals==petals,"cancel spends nothing");
-            });
-            yield return new Fixture(55,"wardrobe-bottom","Wardrobe scroll reaches its last item above the menu",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);var shelf=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig);
-                app.WardrobeBrowse.SetOffset(r.Maximum(shelf.Count),r.Maximum(shelf.Count));Run(app,p,.1f);
-                Expect(r.Cell(shelf.Count-1).Bottom-app.WardrobeBrowse.Offset<=r.NavTop,"last item clears menu");
-                Expect(app.Overlays.Count==0,"scroll opens no purchase");
-            });
-            yield return new Fixture(56,"wardrobe-bloom","Wardrobe family switching preserves category",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();app.WardrobeBrowse.Select(CosmeticKind.Glasses);Run(app,p,.1f);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);Tap(p,NavigationSkin.Segment(r.Families,1,4));Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.Family==Family.Bloom&&app.WardrobeBrowse.Kind==CosmeticKind.Glasses,"family switch retains selected slot");
-            });
             yield return new Fixture(25, "kit", "Extra: reference look kit", (p, data) => KitSheet(p));
             yield return new Fixture(73, "leaderboard-customized", "Leaderboard: saved avatars, frames, badges and long names", (p,data) =>
             {
@@ -1313,283 +950,12 @@ namespace Bloomlings.Playtest.Preview
                 Drag(p,r.Rows.CenterX,r.Rows.CenterY,r.Rows.CenterX,r.Rows.CenterY-r.W*.12f);Run(app,p,.1f);
                 Expect(app.LeaderboardScrollOffset>0,"rank rows scroll with fixed podium and own row");
             });
-            yield return new Fixture(74, "wardrobe-scroll", "Wardrobe: drag, filter memory and purchase confirmation", (p,data) =>
-            {
-                DesignApp app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();
-                app.Meta.Wardrobe.Equip(Family.Sprig,SprigV2Art.RosetteId);Run(app,p,.1f);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                Drag(p,r.Area.CenterX,r.Area.CenterY,r.Area.CenterX,r.Area.Top-6000);Run(app,p,.1f);
-                float offset=app.WardrobeBrowse.Offset;Expect(offset>0,"a long inventory scrolls to the last shelf");
-                Expect(app.Meta.Wardrobe.EquippedFor(Family.Sprig,CosmeticKind.Hat)?.Id==SprigV2Art.RosetteId,"swiping cannot equip or buy an item");
-                Drag(p,r.Categories.CenterX,r.Categories.CenterY,r.Categories.CenterX,r.Categories.CenterY-r.W*.2f);Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.Offset==offset,"filters intercept drags");
-                var nav=HomeScreen.Nav(p,NavPlace.Wardrobe);Box menu=GameNavigationDesign.NavButton(nav,1);
-                Drag(p,menu.CenterX,menu.CenterY,menu.CenterX,menu.CenterY-r.W*.2f);Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.Offset==offset&&app.Screen==Design.Screen.Wardrobe&&app.Overlays.Count==0,"dragging off the menu never scrolls, fits or opens a purchase");
-                Tap(p,NavigationSkin.Segment(r.Families,1,4));Run(app,p,.1f);Expect(app.WardrobeBrowse.Family==Family.Bloom&&app.WardrobeBrowse.Offset==0,"new family starts at its own offset");
-                Tap(p,NavigationSkin.Segment(r.Families,0,4));Run(app,p,.1f);Expect(app.WardrobeBrowse.Offset==offset,"returning to family restores its offset");
-                Tap(p,NavigationSkin.Segment(r.Categories,1,4));Run(app,p,.1f);Expect(app.WardrobeBrowse.Kind==CosmeticKind.Glasses,"category filters the catalog");
-                Tap(p,NavigationSkin.Segment(r.Categories,0,4));Run(app,p,.1f);Expect(app.WardrobeBrowse.Offset==offset,"category restores its own scroll");
-                var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig);int bucket=Enumerable.Range(0,cards.Count).First(i=>cards[i].Item?.Id==SprigV2Art.BucketId);
-                Box bucketBox=r.Cell(bucket);app.WardrobeBrowse.SetOffset(bucketBox.Bottom-r.Area.Bottom+r.W*.025f,r.Maximum(cards.Count));Run(app,p,.1f);offset=app.WardrobeBrowse.Offset;
-                long before=app.Meta.Economy.Petals;Tap(p,WardrobeShelfDesign.Action(bucketBox.Offset(0,-offset)));Run(app,p,.1f);
-                Expect(app.IsOpen(Overlay.Purchase)&&app.Meta.Economy.Petals==before,"tap opens confirmation without spending");
-                Tap(p,ScreenLayout.PurchaseConfirm(p.Width,p.Height,p.Insets).Cancel);Run(app,p,.1f);
-                Expect(app.Meta.Economy.Petals==before&&app.WardrobeBrowse.Offset==offset,"cancel preserves balance and scroll");
-            });
-            yield return new Fixture(75, "wardrobe-purchase", "Wardrobe: confirmed purchase equips once without losing scroll", (p,data) =>
-            {
-                DesignApp app=Progressed(App(data),content,87);CloseAll(app);app.OpenWardrobe();Run(app,p,.1f);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                Drag(p,r.Area.CenterX,r.Area.CenterY,r.Area.CenterX,r.Area.Top-6000);Run(app,p,.1f);
-                float offset=app.WardrobeBrowse.Offset;
-                var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig);
-                int index=Enumerable.Range(0,cards.Count).First(i=>cards[i].Item?.Id==SprigV2Art.BucketId);
-                long balance=app.Meta.Economy.Petals;
-                app.WardrobeBrowse.SetOffset(r.Cell(index).Bottom-r.Area.Bottom+r.W*.025f,r.Maximum(cards.Count));Run(app,p,.1f);offset=app.WardrobeBrowse.Offset;
-                Box bucket=r.Cell(index).Offset(0,-offset);
-                Tap(p,bucket);Run(app,p,.1f);
-                Expect(!app.IsOpen(Overlay.Purchase)&&app.WardrobeBrowse.PreviewItem?.Id==SprigV2Art.BucketId,"unowned card is a free temporary fitting");
-                Tap(p,WardrobeShelfDesign.Action(bucket));Run(app,p,.1f);
-                Expect(app.IsOpen(Overlay.Purchase),"green price button asks for confirmation");
-                Tap(p,ScreenLayout.PurchaseConfirm(p.Width,p.Height,p.Insets).Confirm);Run(app,p,.1f);
-                Expect(app.Meta.Save.Cosmetics.Owned.Contains(SprigV2Art.BucketId)&&app.Meta.Economy.Petals==balance-650,"confirmation buys at the catalog price once");
-                Expect(app.Meta.Wardrobe.EquippedFor(Family.Sprig,CosmeticKind.Hat)?.Id==SprigV2Art.BucketId&&app.WardrobeBrowse.Offset==offset,"purchase equips without moving the shelves");
-                Tap(p,bucket);Run(app,p,.1f);
-                Expect(app.Meta.Wardrobe.EquippedFor(Family.Sprig,CosmeticKind.Hat)?.Id==SprigV2Art.BucketId&&app.Meta.Economy.Petals==balance-650,"owned item stays equipped without another charge");
-                Tap(p,bucket);Run(app,p,.1f);
-                Expect(app.Meta.Wardrobe.EquippedFor(Family.Sprig,CosmeticKind.Hat)?.Id==SprigV2Art.BucketId&&app.Overlays.Count==0,"owned item equips immediately");
-            });
-            foreach(var selection in new[]{
-                (171,"sprig-round",Family.Sprig,SprigV2Art.GlassesId),(172,"sprig-square",Family.Sprig,EyewearArt.SprigSquareId),
-                (173,"bloom-pink",Family.Bloom,BloomV2Art.GlassesId),(174,"bloom-heart",Family.Bloom,EyewearArt.BloomHeartId),
-                (175,"twig-brown",Family.Twig,TwigV2Art.GlassesId),(176,"twig-octagon",Family.Twig,EyewearArt.TwigOctagonId)})
-            {
-                var scene=selection;
-                yield return new Fixture(scene.Item1,"eyewear-"+scene.Item2,"Owner eyewear: real Face card equips and persists in both views",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                    if(scene.Item1%2==0)
-                        foreach(string id in scene.Item3 switch {
-                            Family.Sprig=>new[]{SprigV2Art.EarmuffsId,SprigV2Art.JacketId,SprigV2Art.ScarfId},
-                            Family.Bloom=>new[]{BloomV2Art.RoseId,BloomV2Art.CoatId,BloomV2Art.KnitId},
-                            _=>new[]{TwigV2Art.BucketId,TwigV2Art.CoatId,TwigV2Art.ScarfId}})
-                            Expect(app.Meta.Wardrobe.Equip(scene.Item3,id),"headwear, clothes and scarf fit together with new eyewear");
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(scene.Item3);app.WardrobeBrowse.Select(CosmeticKind.Glasses);Run(app,p,.1f);
-                    var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Glasses,scene.Item3).ToList();
-                    int index=cards.FindIndex(c=>c.Item?.Id==scene.Item4);Expect(index>0,"delivered Face item appears");Tap(p,r.Cell(index));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(scene.Item3).Glasses?.Id==scene.Item4,"Face card equips without changing Head");
-                    app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                    var home=HomeHeroArt.Layer(scene.Item3,app.Meta.Wardrobe.OutfitOf(scene.Item3),3)!.Value;
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+home.Name),"Home draws the new angled eyewear");
-                    app.OpenWardrobe();p.DrawnSprites.Clear();Run(app,p,.1f);
-                    var front=HeroGearArt.Layer(scene.Item3,app.Meta.Wardrobe.OutfitOf(scene.Item3),3)!.Value;
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+front.Name),"fitting stand draws the new frontal eyewear");
-                });
-            }
-            yield return new Fixture(177,"eyewear-home","New square, heart and octagon glasses on the fountain heroes",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                foreach(var pair in new[]{(Family.Sprig,EyewearArt.SprigSquareId),(Family.Bloom,EyewearArt.BloomHeartId),(Family.Twig,EyewearArt.TwigOctagonId)})
-                    Expect(app.Meta.Wardrobe.Equip(pair.Item1,pair.Item2),"new Face item equips");
-                app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                foreach(var family in new[]{Family.Sprig,Family.Bloom,Family.Twig})
-                    Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+HomeHeroArt.Layer(family,app.Meta.Wardrobe.OutfitOf(family),3)!.Value.Name),"equipped eyewear remains on Home");
-            });
-            foreach(var selection in new[]{
-                (178,"boater","hat.bloom_boater",CosmeticKind.Hat),
-                (179,"buckethatgreen","hat.bloom_bucket_green",CosmeticKind.Hat),
-                (180,"crownhair","hat.bloom_crown",CosmeticKind.Hat),
-                (181,"dresspurple","clothes.bloom_dress_purple",CosmeticKind.Clothes),
-                (182,"flowerhat","hat.bloom_flower_hat",CosmeticKind.Hat),
-                (183,"headscarf","hat.bloom_headscarf",CosmeticKind.Hat),
-                (184,"nightcap","hat.bloom_nightcap",CosmeticKind.Hat),
-                (185,"panama","hat.bloom_summer_panama",CosmeticKind.Hat),
-                (186,"topflower","clothes.bloom_top_flower",CosmeticKind.Clothes)})
-            {
-                var item=selection;
-                yield return new Fixture(item.Item1,"bloom-extra-"+item.Item2,"Bloom fitted item: selection, Home and return",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                    app.Meta.Wardrobe.Equip(Family.Bloom,EyewearArt.BloomHeartId);
-                    if(item.Item4==CosmeticKind.Hat)app.Meta.Wardrobe.Equip(Family.Bloom,"clothes.bloom_dress_purple");
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(Family.Bloom);app.WardrobeBrowse.Select(item.Item4);Run(app,p,.1f);
-                    var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,item.Item4,Family.Bloom).ToList();
-                    int index=cards.FindIndex(c=>c.Item?.Id==item.Item3);Expect(index>0,"new Bloom item appears in its category");
-                    var card=r.Cell(index);app.WardrobeBrowse.SetOffset(card.Top-r.Area.Top-r.Area.Height*.08f,r.Maximum(cards.Count));Run(app,p,.1f);
-                    Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(Family.Bloom).Get(item.Item4)?.Id==item.Item3,"new item equips from its real card");
-                    app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                    for(int layer=0;layer<HeroGearArt.LayerCount;layer++)
-                    {
-                        var frame=HomeHeroArt.Layer(Family.Bloom,app.Meta.Wardrobe.OutfitOf(Family.Bloom),layer);
-                        if(frame.HasValue)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+frame.Value.Name),"Home draws the complete new outfit");
-                    }
-                    app.OpenWardrobe();Run(app,p,.1f);
-                });
-            }
-            yield return new Fixture(187,"bloom-extra-outfit","Bloom crown, dress, heart glasses and scarf",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                foreach(string id in new[]{"hat.bloom_crown","clothes.bloom_dress_purple",EyewearArt.BloomHeartId,BloomV2Art.KnitId})Expect(app.Meta.Wardrobe.Equip(Family.Bloom,id),"combined Bloom outfit equips");
-                app.OpenWardrobe();app.WardrobeBrowse.Select(Family.Bloom);app.WardrobeBrowse.Select(CosmeticKind.Clothes);Run(app,p,.1f);
-            });
-            yield return new Fixture(188,"bloom-extra-home","Fitted Bloom accessories on Home",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                foreach(string id in new[]{"hat.bloom_flower_hat","clothes.bloom_top_flower",EyewearArt.BloomHeartId,BloomV2Art.StripeId})Expect(app.Meta.Wardrobe.Equip(Family.Bloom,id),"combined Home outfit equips");
-                app.GoHome();Run(app,p,.4f);
-            });
-            foreach(var selection in new[]{
-                (189,"sprig-bowlerhat",Family.Sprig,"hat.sprig_bowler",CosmeticKind.Hat),
-                (190,"sprig-explorerhat",Family.Sprig,"hat.sprig_explorer",CosmeticKind.Hat),
-                (191,"sprig-hairclover",Family.Sprig,"hat.sprig_clover",CosmeticKind.Hat),
-                (192,"sprig-hairsprout",Family.Sprig,"hat.sprig_sprout",CosmeticKind.Hat),
-                (193,"sprig-headscarf",Family.Sprig,"hat.sprig_headscarf",CosmeticKind.Hat),
-                (194,"sprig-nightcap",Family.Sprig,"hat.sprig_nightcap",CosmeticKind.Hat),
-                (195,"sprig-vestexplorer",Family.Sprig,"clothes.sprig_explorer_vest",CosmeticKind.Clothes),
-                (196,"twig-vestexplorer",Family.Twig,"clothes.twig_explorer_vest",CosmeticKind.Clothes),
-                (197,"sprig-boater",Family.Sprig,"hat.sprig_boater",CosmeticKind.Hat),
-                (198,"twig-hairpinecone",Family.Twig,"hat.twig_pinecone",CosmeticKind.Hat),
-                (199,"twig-headscarf",Family.Twig,"hat.twig_headscarf",CosmeticKind.Hat),
-                (200,"twig-mushroomcap",Family.Twig,"hat.twig_mushroom",CosmeticKind.Hat),
-                (201,"twig-nightcap",Family.Twig,"hat.twig_nightcap",CosmeticKind.Hat),
-                (202,"twig-shirtexplorer",Family.Twig,"clothes.twig_explorer_shirt",CosmeticKind.Clothes),
-                (203,"twig-boater",Family.Twig,"hat.twig_boater",CosmeticKind.Hat),
-                (204,"twig-bowlerhat",Family.Twig,"hat.twig_bowler",CosmeticKind.Hat),
-                (205,"twig-explorerhat",Family.Twig,"hat.twig_explorer",CosmeticKind.Hat)})
-            {
-                var item=selection;
-                yield return new Fixture(item.Item1,"addition-"+item.Item2,"Fitted Sprig/Twig item: select, Home, return",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                    app.Meta.Wardrobe.Equip(item.Item3,item.Item3==Family.Sprig?EyewearArt.SprigSquareId:EyewearArt.TwigOctagonId);
-                    if(item.Item5==CosmeticKind.Hat)app.Meta.Wardrobe.Equip(item.Item3,item.Item3==Family.Sprig?"clothes.sprig_explorer_vest":"clothes.twig_explorer_vest");
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(item.Item3);app.WardrobeBrowse.Select(item.Item5);Run(app,p,.1f);
-                    var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,item.Item5,item.Item3).ToList();
-                    int index=cards.FindIndex(c=>c.Item?.Id==item.Item4);Expect(index>0,"new item has its own card");var card=r.Cell(index);
-                    app.WardrobeBrowse.SetOffset(card.Top-r.Area.Top-r.Area.Height*.08f,r.Maximum(cards.Count));Run(app,p,.1f);
-                    Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(item.Item3).Get(item.Item5)?.Id==item.Item4,"new item equips in its correct slot");
-                    app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                    for(int layer=0;layer<HeroGearArt.LayerCount;layer++)
-                    {
-                        var frame=HomeHeroArt.Layer(item.Item3,app.Meta.Wardrobe.OutfitOf(item.Item3),layer);
-                        if(frame.HasValue)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+frame.Value.Name),"Home keeps every fitted outfit layer");
-                    }
-                    app.OpenWardrobe();Run(app,p,.1f);
-                });
-            }
-            foreach(var combo in new[]{(206,Family.Sprig,"hat.sprig_headscarf","clothes.sprig_explorer_vest",EyewearArt.SprigSquareId,SprigV2Art.ScarfId),(207,Family.Twig,"hat.twig_mushroom","clothes.twig_explorer_shirt",EyewearArt.TwigOctagonId,TwigV2Art.ScarfId)})
-            {
-                var look=combo;
-                yield return new Fixture(look.Item1,"addition-outfit-"+look.Item2.ToString().ToLowerInvariant(),"Fitted Head, Body, Face and scarf",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                    foreach(string id in new[]{look.Item3,look.Item4,look.Item5,look.Item6})Expect(app.Meta.Wardrobe.Equip(look.Item2,id),"combined outfit equips");
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(look.Item2);app.WardrobeBrowse.Select(CosmeticKind.Clothes);Run(app,p,.1f);
-                });
-            }
-            yield return new Fixture(208,"addition-home","New Sprig and Twig outfits around the lotus",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                foreach(var item in new[]{(Family.Sprig,"hat.sprig_clover"),(Family.Sprig,"clothes.sprig_explorer_vest"),(Family.Sprig,SprigV2Art.GlassesId),(Family.Twig,"hat.twig_pinecone"),(Family.Twig,"clothes.twig_explorer_vest"),(Family.Twig,TwigV2Art.GlassesId)})Expect(app.Meta.Wardrobe.Equip(item.Item1,item.Item2),"new Home outfit equips");
-                app.GoHome();Run(app,p,.4f);
-            });
-            foreach(var selection in new[]{
-                (209,"nightcap",Family.Drop,"hat.drop_nightcap",CosmeticKind.Hat),
-                (210,"topsailor",Family.Drop,"clothes.drop_sailor_top",CosmeticKind.Clothes),
-                (211,"hairshell",Family.Drop,"hat.drop_shell",CosmeticKind.Hat),
-                (212,"sailorhat",Family.Drop,"hat.drop_sailor_hat",CosmeticKind.Hat),
-                (213,"headscarf",Family.Drop,"hat.drop_headscarf",CosmeticKind.Hat),
-                (214,"shirtmint",Family.Drop,"clothes.drop_mint_shirt",CosmeticKind.Clothes),
-                (215,"explorerhat",Family.Drop,"hat.drop_explorer",CosmeticKind.Hat),
-                (216,"boater",Family.Drop,"hat.drop_boater",CosmeticKind.Hat),
-                (217,"rainhat",Family.Drop,"hat.drop_rain_hat",CosmeticKind.Hat)})
-            {
-                var item=selection;
-                yield return new Fixture(item.Item1,"drop-extra-"+item.Item2,"Fitted Drop item: select, Home, return",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                    app.Meta.Wardrobe.Equip(item.Item3,DropV2Art.GlassesId);
-                    if(item.Item5==CosmeticKind.Hat)app.Meta.Wardrobe.Equip(item.Item3,"clothes.drop_sailor_top");
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(item.Item3);app.WardrobeBrowse.Select(item.Item5);Run(app,p,.1f);
-                    var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,item.Item5,item.Item3).ToList();
-                    int index=cards.FindIndex(c=>c.Item?.Id==item.Item4);Expect(index>0,"new item has its own card");var card=r.Cell(index);
-                    app.WardrobeBrowse.SetOffset(card.Top-r.Area.Top-r.Area.Height*.08f,r.Maximum(cards.Count));Run(app,p,.1f);
-                    Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);
-                    Expect(app.Meta.Wardrobe.OutfitOf(item.Item3).Get(item.Item5)?.Id==item.Item4,"new item equips in its correct slot");
-                    app.GoHome();p.DrawnSprites.Clear();Run(app,p,.4f);
-                    for(int layer=0;layer<HeroGearArt.LayerCount;layer++)
-                    {
-                        var frame=HomeHeroArt.Layer(item.Item3,app.Meta.Wardrobe.OutfitOf(item.Item3),layer);
-                        if(frame.HasValue)Expect(p.DrawnSprites.Contains(PainterBase.HeroMotionPrefix+frame.Value.Name),"Home keeps every fitted outfit layer");
-                    }
-                    app.OpenWardrobe();Run(app,p,.1f);
-                });
-            }
-            foreach(var combo in new[]{(218,Family.Sprig,"hat.sprig_clover","clothes.sprig_explorer_vest",EyewearArt.SprigSquareId,SprigV2Art.ScarfId),(219,Family.Twig,"hat.twig_pinecone","clothes.twig_coat",EyewearArt.TwigOctagonId,TwigV2Art.ScarfId),(220,Family.Bloom,"hat.bloom_crown","clothes.bloom_dress_purple",EyewearArt.BloomHeartId,BloomV2Art.KnitId),(221,Family.Drop,"hat.drop_boater","clothes.drop_mint_shirt",DropV2Art.GlassesId,DropV2Art.StripeId)})
-            {
-                var look=combo;
-                yield return new Fixture(look.Item1,"clothes-finish-"+look.Item2.ToString().ToLowerInvariant(),"Cleaned garments with Head, Face and scarf",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                    foreach(string id in new[]{look.Item3,look.Item4,look.Item5,look.Item6})Expect(app.Meta.Wardrobe.Equip(look.Item2,id),"cleaned outfit equips");
-                    app.OpenWardrobe();app.WardrobeBrowse.Select(look.Item2);app.WardrobeBrowse.Select(CosmeticKind.Clothes);Run(app,p,.1f);
-                });
-            }
-            yield return new Fixture(222,"clothes-finish-home","Accepted quartet with cleaned garments and Drop additions",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);CloseAll(app);OwnHeroGear(app);
-                foreach(var look in new[]{(Family.Sprig,"hat.sprig_clover","clothes.sprig_explorer_vest",EyewearArt.SprigSquareId),(Family.Bloom,"hat.bloom_crown","clothes.bloom_top_flower",EyewearArt.BloomHeartId),(Family.Drop,"hat.drop_rain_hat","clothes.drop_sailor_top",DropV2Art.GlassesId),(Family.Twig,"hat.twig_pinecone","clothes.twig_explorer_shirt",EyewearArt.TwigOctagonId)})
-                    foreach(string id in new[]{look.Item2,look.Item3,look.Item4})Expect(app.Meta.Wardrobe.Equip(look.Item1,id),"Home outfit equips");
-                app.GoHome();Run(app,p,.4f);
-            });
-            yield return new Fixture(223,"wardrobe-release-before-44","Wardrobe remains locked before Level 44",(p,data)=>
-            {
-                var app=Progressed(App(data),content,42);CloseAll(app);app.OpenWardrobe();Run(app,p,.3f);
-                Expect(!app.Meta.Wardrobe.IsAvailable&&!app.Meta.Wardrobe.HasFreeHeroItems,"starter gear cannot bypass the L44 gate");
-            });
-            foreach(var sample in new[]{(224,44,Family.Sprig,CosmeticKind.Hat),(225,44,Family.Bloom,CosmeticKind.Clothes),(226,60,Family.Twig,CosmeticKind.Hat),(227,80,Family.Drop,CosmeticKind.Hat),(228,100,Family.Bloom,CosmeticKind.Hat)})
-            {
-                var scene=sample;
-                yield return new Fixture(scene.Item1,"wardrobe-release-l"+scene.Item2+"-"+scene.Item3.ToString().ToLowerInvariant(),"Release assortment: starters, prices and level locks",(p,data)=>
-                {
-                    var app=Progressed(App(data),content,scene.Item2-1);CloseAll(app);app.OpenWardrobe();app.WardrobeBrowse.Select(scene.Item3);app.WardrobeBrowse.Select(scene.Item4);Run(app,p,.3f);
-                    var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,scene.Item4,scene.Item3);
-                    Expect(cards.All(c=>c.Item==null||(!c.Item.Retired&&!c.Item.DefaultLook)),"only fitted, distinct gear appears");
-                    Expect(cards.Any(c=>c.State==WardrobeItemState.ForSale),"new players see affordable choices");
-                    Expect(Shows(p,"350")||Shows(p,"650")||Shows(p,"850")||Shows(p,NumberText.Group(1000)),"available price is drawn");
-                    if(scene.Item2<100)Expect(cards.Any(c=>c.State==WardrobeItemState.LevelLocked),"later gear remains visibly locked");
-                    else Expect(cards.All(c=>c.State!=WardrobeItemState.LevelLocked),"all choices are open by L100");
-                });
-            }
-            yield return new Fixture(229,"wardrobe-release-buy","Real card: try, cancel, buy, reload, re-tap",(p,data)=>
-            {
-                var app=Progressed(App(data),content,43);CloseAll(app);app.OpenWardrobe();Run(app,p,.2f);
-                var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig).ToList();
-                int index=cards.FindIndex(c=>c.Item?.Id==SprigV2Art.CapId);var item=cards[index].Item!;
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);Box cell=r.Cell(index);
-                app.WardrobeBrowse.SetOffset(cell.Bottom-r.Area.Bottom+r.W*.025f,r.Maximum(cards.Count));Run(app,p,.1f);cell=cell.Offset(0,-app.WardrobeBrowse.Offset);
-                int balance=app.Meta.Economy.Petals;
-                Tap(p,cell);Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.PreviewItem?.Id==item.Id&&app.Meta.Wardrobe.OutfitOf(Family.Sprig).Hat==null,"unowned tap only fits");
-                Tap(p,WardrobeShelfDesign.Action(cell));Run(app,p,.3f);
-                Expect(app.IsOpen(Overlay.Purchase)&&app.Meta.Economy.Petals==balance,"green Petal button asks first");
-                app.Back();Run(app,p,.1f);Expect(!app.Meta.Wardrobe.Owns(item),"cancel keeps item unowned");
-                Tap(p,WardrobeShelfDesign.Action(cell));Run(app,p,.3f);Tap(p,ScreenLayout.PurchaseConfirm(p.Width,p.Height,p.Insets).Confirm);Run(app,p,.1f);
-                Expect(app.Meta.Wardrobe.OutfitOf(Family.Sprig).Hat?.Id==item.Id&&app.Meta.Economy.Petals==balance-item.Price,"confirmation pays exact catalog price and equips");
-                Tap(p,cell);Run(app,p,.1f);Expect(app.Meta.Economy.Petals==balance-item.Price,"owned tap never charges again");
-                var restored=App(data);Expect(restored.Meta.Wardrobe.OutfitOf(Family.Sprig).Hat?.Id==item.Id&&restored.Meta.Economy.Petals==balance-item.Price,"purchase and outfit survive disk reload");
-                app.GoHome();Run(app,p,.1f);app.OpenWardrobe();Run(app,p,.1f);
-            });
             foreach(var sample in new[]{(230,false),(231,true)})
             {
                 var scene=sample;
-                yield return new Fixture(scene.Item1,"settings-petals-"+(scene.Item2?"pause":"home"),"Petal controls persist without resetting progress or outfit",(p,data)=>
+                yield return new Fixture(scene.Item1,"settings-petals-"+(scene.Item2?"pause":"home"),"Petal controls persist without resetting progress",(p,data)=>
                 {
                     var app=Progressed(App(data),content,43);CloseAll(app);
-                    app.Meta.Wardrobe.Equip(Family.Sprig,SprigV2Art.RosetteId);
                     if(scene.Item2){app.LoadLevel(12);CloseDemo(app);Run(app,p,.1f);app.OpenOverlay(Overlay.Pause);}
                     app.OpenOverlay(Overlay.Settings);Run(app,p,.5f);
                     int level=app.Meta.CurrentLevel,initial=app.Meta.Economy.Petals;
@@ -1602,63 +968,24 @@ namespace Bloomlings.Playtest.Preview
                     Tap(p,p.Texts.First(t=>t.Text=="−100").Box);Run(app,p,.1f);
                     Expect(app.Meta.Economy.Petals==0&&app.Meta.CurrentLevel==level,"wallet reset and subtract at zero leave level intact");
                     Expect(app.IsOpen(Overlay.Settings)&&app.Screen==(scene.Item2?Design.Screen.Level:Design.Screen.Home),"wallet buttons keep the current screen and Settings open");
-                    Expect(app.Meta.Wardrobe.OutfitOf(Family.Sprig).Hat?.Id==SprigV2Art.RosetteId,"wallet changes preserve outfit");
                     Tap(p,p.Texts.First(t=>t.Text=="+1000").Box);Run(app,p,.1f);
                     var restored=App(data);Expect(restored.Meta.Economy.Petals==1000&&restored.Meta.CurrentLevel==level,"balance persists to disk");
                     Expect(Shows(p,PlaytestText.T("settings.petals_label")+" "+NumberText.Group(1000)),"label refreshes on the same card");
                 });
             }
-            yield return new Fixture(232,"wardrobe-release-locked-preview","Locked item can be tried on without purchase or saved changes",(p,data)=>
+            yield return new Fixture(27, "wardrobe", "Extra: Wardrobe's coming-soon page (the 3D Wardrobe removed on 2026-12-09)", (p, data) =>
             {
-                var app=Progressed(App(data),content,43);CloseAll(app);app.OpenWardrobe();Run(app,p,.2f);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig).ToList();
-                int index=cards.FindIndex(c=>c.State==WardrobeItemState.LevelLocked);var item=cards[index].Item!;int petals=app.Meta.Economy.Petals;
-                Box cell=r.Cell(index);app.WardrobeBrowse.SetOffset(cell.Bottom-r.Area.Bottom+r.W*.025f,r.Maximum(cards.Count));Run(app,p,.1f);cell=cell.Offset(0,-app.WardrobeBrowse.Offset);
-                Tap(p,cell);Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.ShownOutfit(app.Meta.Wardrobe).Hat?.Id==item.Id,"locked gear appears on the fitting stand");
-                Tap(p,WardrobeShelfDesign.Action(cell));Run(app,p,.1f);
-                Expect(!app.IsOpen(Overlay.Purchase)&&app.Meta.Economy.Petals==petals&&!app.Meta.Wardrobe.TryBuy(item.Id),"level lock has no active price button and cannot be bypassed");
-                Expect(app.Meta.Wardrobe.OutfitOf(Family.Sprig).Hat==null,"fitting never persists");
-                Expect(Shows(p,PlaytestText.F("wardrobe.unlock_level",item.UnlockLevel)),"lock explains its exact level");
-            });
-            yield return new Fixture(170,"wardrobe-fitting","Wardrobe: temporary fittings never leak into saved outfits",(p,data)=>
-            {
-                var app=Progressed(App(data),content,87);app.Meta.Economy.Grant(12000,null);CloseAll(app);app.OpenWardrobe();
-                app.Meta.Save.Cosmetics.Owned.Add(SprigV2Art.BucketId);app.Meta.Wardrobe.Equip(Family.Sprig,SprigV2Art.BucketId);Run(app,p,.1f);
-                var r=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                var cards=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig).ToList();
-                int index=cards.FindIndex(c=>c.State==WardrobeItemState.ForSale);var item=cards[index].Item!;
-                Box card=r.Cell(index);app.WardrobeBrowse.SetOffset(card.Bottom-r.Area.Bottom+r.W*.025f,r.Maximum(cards.Count));Run(app,p,.1f);
-                void Fit(){Tap(p,card.Offset(0,-app.WardrobeBrowse.Offset));Run(app,p,.1f);}
-                long balance=app.Meta.Economy.Petals;Fit();
-                Expect(app.WardrobeBrowse.ShownOutfit(app.Meta.Wardrobe).Hat?.Id==item.Id,"stand shows the selected unowned item");
-                Expect(app.Meta.Wardrobe.OutfitOf(Family.Sprig).Hat?.Id==SprigV2Art.BucketId,"saved outfit stays intact");
-                Expect(app.Meta.Economy.Petals==balance&&!app.Meta.Wardrobe.Owns(item)&&app.Overlays.Count==0,"fitting spends nothing and opens no modal");
-                Tap(p,NavigationSkin.Segment(r.Categories,1,4));Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.PreviewItem==null,"category switch ends the fitting");
-                Tap(p,NavigationSkin.Segment(r.Categories,0,4));Run(app,p,.1f);Fit();
-                Tap(p,NavigationSkin.Segment(r.Families,1,4));Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.PreviewItem==null,"family switch ends the fitting");
-                Tap(p,NavigationSkin.Segment(r.Families,0,4));Run(app,p,.1f);Fit();
-                app.OpenStore();app.CloseStore();Run(app,p,.1f);
-                Expect(app.Screen==Design.Screen.Wardrobe&&app.WardrobeBrowse.PreviewItem==null,"leaving for Shop and returning restores the saved outfit");
-                Fit();app.CloseWardrobe();app.OpenWardrobe();Run(app,p,.1f);
-                Expect(app.WardrobeBrowse.PreviewItem==null&&app.Meta.Wardrobe.OutfitOf(Family.Sprig).Hat?.Id==SprigV2Art.BucketId,"reopening discards the fitting");
-                Expect(!p.DrawnSprites.Contains(MetaScreenArt.Stage)&&!p.DrawnSprites.Contains(MetaScreenArt.Shelf),"new layout has no arch or shelves");
-                Fit(); // Render the temporary preview state, including its label and green purchase button.
-            });
-            yield return new Fixture(27, "wardrobe", "Extra: Wardrobe (spec 005 FR-025)", (p, data) =>
-            {
-                // From the bottom menu's Wardrobe (FR-030); its Shop opens the Store page over it (whose back returns
-                // here), its Leaderboard the Leaderboard page, whose Collection opens the Collection page. Then a tap on
-                // the starter cap's card puts it on Sprig, so the hero and the green worn card show an outfit.
+                // From the bottom menu's Wardrobe (FR-030): the "new looks are coming soon" page in the locked page's look,
+                // with no padlock. Its Shop opens the Store page over it (whose back returns here), its Leaderboard the
+                // Leaderboard page, whose Album opens the Scene Album page.
                 DesignApp app = Progressed(App(data), content, 87);
                 CloseAll(app);
                 Run(app, p, 0.1f);
                 Expect(Nav(p, app).Places.Count == 5, "every place shows on a progressed Home");
                 Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
-                Expect(app.Screen == Design.Screen.Wardrobe, "the bottom menu's Wardrobe opens the Wardrobe");
+                Expect(app.Screen == Design.Screen.Wardrobe, "the bottom menu's Wardrobe opens the Wardrobe page");
                 Run(app, p, 0.1f);
+                Expect(Shows(p, PlaytestText.T("wardrobe.soon_message")), "the Wardrobe page says new looks are coming soon");
                 Tap(p, NavTouch(p, app, NavPlace.Shop));
                 Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Wardrobe, "the Wardrobe's Shop opens the Store page over it");
                 Run(app, p, 0.1f);
@@ -1673,37 +1000,14 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
                 Expect(app.Screen == Design.Screen.Wardrobe, "the Scene Album page's Wardrobe opens the Wardrobe again");
-                Run(app, p, 0.1f);
-                var shelf=WardrobeShelfCatalog.Build(app.Meta.Wardrobe,CosmeticKind.Hat,Family.Sprig);
-                int starter=Enumerable.Range(0,shelf.Count).First(i=>shelf[i].Item?.Id=="hat.sprout_cap");
-                var shelfPage=WardrobeShelfDesign.Page(p.Width,p.Height,p.Insets);
-                float reveal=Math.Max(0,shelfPage.Cell(starter).Bottom-shelfPage.Area.Bottom)+shelfPage.W*.03f;
-                Drag(p,shelfPage.Area.CenterX,shelfPage.Area.CenterY,shelfPage.Area.CenterX,shelfPage.Area.CenterY-reveal);Run(app,p,.1f);
-                Tap(p, shelfPage.Cell(starter).Offset(0,-app.WardrobeBrowse.Offset));
-                Expect(app.Meta.Wardrobe.EquippedFor(Family.Sprig, Client.Meta.Wardrobe.CosmeticKind.Hat)?.Id == "hat.sprout_cap", "a tap on an owned item's card wears it");
                 Run(app, p, 0.5f);
             });
-            yield return new Fixture(28, "home-outfits", "Extra: Home's animated heroes in outfits (spec 005 FR-028)", (p, data) =>
+            yield return new Fixture(28, "home-heroes", "Extra: Home's animated heroes in their stock look (spec 005 FR-028)", (p, data) =>
             {
-                // The progressed Home with an outfit on every hero (a hat each, Sprig's speckles, Bloom's wink, Twig's
-                // sparkle trail), so the frames' outfit layers show: the hats turn with the heads and the skin keeps to
-                // each frame. A tap on Play still plays; a tap on Twig's body makes it react at once, shown mid-reaction.
+                // The progressed Home with the four heroes in their stock look (the 3D Wardrobe was removed on 2026-12-09).
+                // A tap on Play still plays; a tap on Twig's body makes it react at once, shown mid-reaction.
                 DesignApp app = Progressed(App(data), content, 87);
                 CloseAll(app);
-                foreach (string id in new[] { "hat.sprout_cap", "hat.straw_hat", "hat.flower_crown", "hat.acorn_cap", "skin.speckles", "trail.petal_sparkle", "expression.wink" })
-                {
-                    app.Meta.Save.Cosmetics.Owned.Add(id);
-                }
-
-                foreach ((Family family, string id) in new[]
-                {
-                    (Family.Sprig, "hat.sprout_cap"), (Family.Bloom, "hat.flower_crown"), (Family.Drop, "hat.straw_hat"), (Family.Twig, "hat.acorn_cap"),
-                    (Family.Sprig, "skin.speckles"), (Family.Twig, "trail.petal_sparkle"), (Family.Bloom, "expression.wink"),
-                })
-                {
-                    Expect(app.Meta.Wardrobe.Equip(family, id), "an owned " + id + " can be worn by " + family);
-                }
-
                 Run(app, p, 0.5f);
                 Tap(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).Play);
                 Expect(app.Screen == Design.Screen.Level, "a tap on Play plays, whatever hero stands behind it");
@@ -1737,30 +1041,29 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Screen == Design.Screen.Store, "the locked Shop opens the Store page again");
                 Run(app, p, 0.5f);
             });
-            yield return new Fixture(30, "wardrobe-locked", "Extra: locked Wardrobe (spec 005 FR-030)", (p, data) =>
+            yield return new Fixture(30, "wardrobe-early", "Extra: the Wardrobe's coming-soon page at Level 15", (p, data) =>
             {
-                // Level 15: the Store, the Leaderboard and the Collection are open, the Wardrobe not yet (L44). The menu's
-                // Wardrobe opens the Wardrobe locked, saying its level; its Shop opens the open Store page over it, whose
-                // back returns here, and so does its Petals "+".
+                // Level 15: the Store, the Leaderboard and the Collection are open; the Wardrobe place shows its coming-soon
+                // page (no padlock, no level). Its Shop opens the open Store page over it, whose back returns here, and so
+                // does its Petals "+".
                 DesignApp app = Progressed(App(data), content, 14);
                 CloseAll(app);
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
-                Expect(app.Screen == Design.Screen.Wardrobe && !app.PlaceOpen(NavPlace.Wardrobe), "the locked Wardrobe place opens the Wardrobe");
-                Expect(app.UnlockLevel(NavPlace.Wardrobe) == 44, "the Wardrobe opens from the roadmap's level 44");
+                Expect(app.Screen == Design.Screen.Wardrobe && app.PlaceOpen(NavPlace.Wardrobe), "the Wardrobe place is open and shows its page");
                 Run(app, p, 0.1f);
-                Expect(Shows(p, "Available from level 44"), "the locked Wardrobe says its level");
+                Expect(Shows(p, PlaytestText.T("wardrobe.soon_message")) && !Shows(p, "Available from level 44"), "the Wardrobe page says new looks are coming soon, with no level");
                 Tap(p, NavTouch(p, app, NavPlace.Shop));
-                Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Wardrobe, "the locked Wardrobe's Shop opens the Store page over it");
+                Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Wardrobe, "the Wardrobe's Shop opens the Store page over it");
                 Run(app, p, 0.1f);
                 Expect(!Shows(p, "Available from level 12"), "the Store page is open at Level 15");
                 Tap(p, ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets).Back);
-                Expect(app.Screen == Design.Screen.Wardrobe, "the Store page's back returns to the locked Wardrobe");
+                Expect(app.Screen == Design.Screen.Wardrobe, "the Store page's back returns to the Wardrobe page");
                 Run(app, p, 0.1f);
                 Box petals = ScreenLayout.LockedPage(p.Width, p.Height, p.Insets).Header.Petals;
                 Tap(p, Box.FromCenter(petals.Right - petals.Height, petals.CenterY, 1f, 1f));
-                Expect(app.Screen == Design.Screen.Store, "the locked Wardrobe's Petals \"+\" opens the Store page");
-                Expect(app.Back() && app.Screen == Design.Screen.Wardrobe, "the system back returns to the locked Wardrobe");
+                Expect(app.Screen == Design.Screen.Store, "the Wardrobe page's Petals \"+\" opens the Store page");
+                Expect(app.Back() && app.Screen == Design.Screen.Wardrobe, "the system back returns to the Wardrobe page");
                 Run(app, p, 0.5f);
             });
             yield return new Fixture(31, "leaderboard-locked", "Extra: locked Leaderboard page (spec 005 FR-030)", (p, data) =>
@@ -1850,7 +1153,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, Box.FromCenter(edit.Tabs.Left + (edit.Tabs.Width * 1.5f / ProfileEditor.Tabs.Count), edit.Tabs.CenterY, 1f, 1f));
                 Run(app, p, 0.1f);
                 ProfileEditor editor = app.ProfileEditor!;
-                Expect(editor.Tab == ProfileTab.Frame && !editor.ProfileItemsOpen && !editor.IsLocked(Client.Meta.Wardrobe.CosmeticKind.Frame), "the Frame tab is open before the Wardrobe");
+                Expect(editor.Tab == ProfileTab.Frame && !editor.IsLocked(Client.Meta.Wardrobe.CosmeticKind.Frame), "the Frame tab is open at Level 15");
                 PickProfileCell(app,p,4,frames:true);Run(app,p,.1f);
                 Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 5 && ProfileFrames.All.All(s => p.Slots.Contains(ProfileFrames.Slot(s))), "the five free frames, each drawn");
                 app.ProfileScrollOffset=0;Run(app,p,.1f);
@@ -1934,7 +1237,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.ProfileEditor!.Tab == ProfileTab.Frame, "the Frame tab");
                 Run(app, p, 0.5f);
                 ProfileEditor editor = app.ProfileEditor;
-                Expect(editor.ProfileItemsOpen && editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 7, "the five free frames and the two owned ones at Level 45");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 7, "the five free frames and the two owned ones at Level 45");
                 Expect(editor.FrameId == "frame.ivy", "the newest owned frame is shown by default, never a free one");
                 Expect(p.Slots.Contains("cosmetic.frame"), "visible frame cards and the fixed profile preview");
                 Tap(p, r.Cell(1,true));
@@ -2948,13 +2251,6 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>A profile at Level <paramref name="highest"/>+1 with some Petals and pictures in its Collection, on Home.</summary>
-        // Art-only fixtures own their gear explicitly. Release purchase/unlock fixtures use fresh inventories.
-        private static void OwnHeroGear(DesignApp app)
-        {
-            foreach(var item in app.Meta.Wardrobe.Catalog.Items)
-                if(item.ForFamily.HasValue&&!item.Retired)app.Meta.Save.Cosmetics.Owned.Add(item.Id);
-        }
-
         private static DesignApp Progressed(DesignApp app, ContentSet content, int highest)
         {
             app.Meta.SkipTo(highest);
@@ -3213,7 +2509,7 @@ namespace Bloomlings.Playtest.Preview
                 var pedestal = Box.FromCenter(cx, body.Bottom - (heroes * 0.13f), hw * 0.78f, heroes * 0.26f);
                 Kit.StonePedestal(p, pedestal);
                 float top = HomeStage.PedestalTop(pedestal).CenterY;
-                Visuals.Hero(p, HomeStage.Figure(cx, top, heroes * 0.86f), CharacterArt.Families[f], null);
+                Visuals.Hero(p, HomeStage.Figure(cx, top, heroes * 0.86f), CharacterArt.Families[f]);
             }
         }
 
@@ -3281,7 +2577,7 @@ namespace Bloomlings.Playtest.Preview
             Kit.LightRays(p, pedestal.CenterX, pedestal.Top - p.U(70f), p.U(200f), p.Now);
             Box top = Kit.StonePedestal(p, pedestal);
             float hero = p.U(190f);
-            Visuals.Hero(p, new Box(top.CenterX - (hero * 0.45f), top.CenterY - hero, top.CenterX + (hero * 0.45f), top.CenterY + (hero * 0.06f)), Family.Bloom, null);
+            Visuals.Hero(p, new Box(top.CenterX - (hero * 0.45f), top.CenterY - hero, top.CenterX + (hero * 0.45f), top.CenterY + (hero * 0.06f)), Family.Bloom);
 
             // The drawn Home stage's lotus fountain (ui.fountain), shown on Home only while the owner's picture is missing.
             Kit.LotusFountain(p, Box.FromCenter(pedestal.Left + (pedestal.Width * 0.08f), pedestal.Bottom - (pedestal.Height * 0.12f), pedestal.Width * 0.42f, pedestal.Width * 0.15f));

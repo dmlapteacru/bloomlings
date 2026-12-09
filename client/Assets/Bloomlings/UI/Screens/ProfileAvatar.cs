@@ -17,8 +17,8 @@ namespace Bloomlings.Client.UI.Screens
     /// <see cref="ProfileFrames"/>, or the plain tinted band); the chosen avatar's picture fills the rounded square inside
     /// it (spec 005 FR-037, <see cref="OwnerArt.Avatar"/> in a rounded mask inside a thin <c>wood.line</c> ring, with no
     /// gap: the owner, 2026-10-06; it was round, with a cream lip and the frame over the rim; while it is missing, the
-    /// avatar's family hero in its outfit on a soft green middle), the shown badge at its foot and the leaderboard marker
-    /// at its shoulder. The profile page and its edit card use it too. The Wardrobe (its profile tab) and the leaderboard row use
+    /// avatar's family hero on a soft green middle), the shown badge at its foot and the leaderboard marker
+    /// at its shoulder. The profile page and its edit card use it too. The leaderboard row uses
     /// it, and Home's header shows it at the top right with its frame and badge (the owner's request of 2026-10-04; it was
     /// Home's Wardrobe button until the bottom menu, spec 005 FR-030, took that place). Never a touch target itself (its
     /// button is).
@@ -91,9 +91,8 @@ namespace Bloomlings.Client.UI.Screens
         public static ProfileAvatar Create(string name, Transform parent,bool sceneFrame=false) => new ProfileAvatar(UiFactory.CreateRect(name, parent),sceneFrame);
 
         /// <param name="look">The shown frame, badge and marker (each may be none).</param>
-        /// <param name="outfit">What the pictured hero wears while the avatar's picture is missing.</param>
         /// <param name="avatar">The chosen avatar (spec 005 FR-037); none shows the profile hero.</param>
-        public void Show(ProfileLook? look, Outfit? outfit, AvatarItem? avatar = null)
+        public void Show(ProfileLook? look, AvatarItem? avatar = null)
         {
             Texture2D? picture = avatar == null ? null : OwnerArt.Avatar(avatar.Picture);
             _picture.texture = picture;
@@ -102,7 +101,7 @@ namespace Bloomlings.Client.UI.Screens
             _figure.Rect.gameObject.SetActive(picture == null);
             if (picture == null)
             {
-                _figure.ShowHero(avatar?.Family ?? HeroFamily, outfit);
+                _figure.ShowHero(avatar?.Family ?? HeroFamily);
             }
 
             // A frame is the border: it takes the wood rim's place and the picture grows under its band.

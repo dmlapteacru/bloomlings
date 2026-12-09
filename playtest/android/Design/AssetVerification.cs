@@ -71,7 +71,7 @@ namespace Bloomlings.Playtest.Droid
                 GameNavigationDesign.Console, GameNavigationDesign.Selected, GameNavigationDesign.Wallet,
                 "navigation/game-control-1", "navigation/game-frame-0", PopupDesign.Frame, PopupDesign.Header,
                 PopupDesign.SoundIcon, PopupDesign.HapticsIcon, NavigationSkin.CreamBar, "navigation/icon-packs",
-                "shop/price-button", "shop/hero-card-v2", MetaScreenArt.Stage, MetaScreenArt.Podium, MetaScreenArt.Shelf,
+                "shop/price-button", "shop/hero-card-v2", MetaScreenArt.Podium, MetaScreenArt.Shelf,
                 "gameplay/atlas", "gameplay/pod-leaf"
             };
             foreach (string key in keys)

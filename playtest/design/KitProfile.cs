@@ -18,7 +18,7 @@ namespace Bloomlings.Playtest.Design
         /// <c>wood.line</c> ring on the picture's edge, and the profile badge at the lower left (0.36 of the side). With
         /// <paramref name="action"/> it presses like an icon button and a tap runs it.
         /// </summary>
-        public static void Avatar(IPainter p, Box box, AvatarItem avatar, CosmeticItem? frame, CosmeticItem? badge, Action? action, Outfit? outfit = null,bool sceneFrame=false)
+        public static void Avatar(IPainter p, Box box, AvatarItem avatar, CosmeticItem? frame, CosmeticItem? badge, Action? action, bool sceneFrame=false)
         {
             p.Mark("ui.button.round");
             float depth = Press(p, box, action != null);
@@ -34,7 +34,7 @@ namespace Bloomlings.Playtest.Design
             float radius = AvatarLook.DiscRadius(box, framed);
             float ring = AvatarLook.Ring(disc, p.U(2f));
             p.FillRound(disc, radius, C.WoodLine);
-            AvatarPicture(p, AvatarLook.Picture(disc, ring), avatar, outfit, ring: false, radius: radius - ring);
+            AvatarPicture(p, AvatarLook.Picture(disc, ring), avatar, ring: false, radius: radius - ring);
             if (dark > 0f)
             {
                 // Pressed, the picture darkens as the icon buttons' faces do.
@@ -94,11 +94,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// An avatar's picture filling the rounded square <paramref name="picture"/> (its corners <paramref name="radius"/>,
         /// by default <see cref="AvatarLook.Radius"/>; the owner's <c>Avatars/{picture}.jpg</c>, clipped to it), or, while it is
-        /// missing, the avatar's family hero (in <paramref name="outfit"/>) on the soft green middle Home's avatar had
+        /// missing, the avatar's family hero on the soft green middle Home's avatar had
         /// before; with <paramref name="ring"/>, a thin <c>cream.line</c> ring over its edge (the leaderboard's portrait,
         /// whose disc has no ring of its own).
         /// </summary>
-        public static void AvatarPicture(IPainter p, Box picture, AvatarItem avatar, Outfit? outfit = null, bool ring = true, float? radius = null)
+        public static void AvatarPicture(IPainter p, Box picture, AvatarItem avatar, bool ring = true, float? radius = null)
         {
             p.Mark(OwnerPictures.AvatarSlot);
             string name = PainterBase.AvatarPrefix + avatar.Picture;
@@ -112,7 +112,7 @@ namespace Bloomlings.Playtest.Design
             else
             {
                 p.FillRoundGradient(picture, r, GardenLook.Green.Top.Mix(C.CreamTop, 0.6f), GardenLook.Green.Face.Mix(C.CreamTop, 0.45f));
-                Visuals.Hero(p, AvatarLook.Hero(picture), avatar.Family, outfit);
+                Visuals.Hero(p, AvatarLook.Hero(picture), avatar.Family);
             }
 
             if (ring)

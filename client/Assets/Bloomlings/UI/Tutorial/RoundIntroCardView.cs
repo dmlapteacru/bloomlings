@@ -35,9 +35,6 @@ namespace Bloomlings.Client.UI.Tutorial
 
         public bool IsOpen => _card != null && _card.activeSelf;
 
-        /// <summary>The player's equipped outfit of a family (the wardrobe's): the latch card's hero wears his family's (stock while null).</summary>
-        public Func<Family, Outfit>? OutfitOf { get; set; }
-
         public static RoundIntroCardView Create(Transform parent)
         {
             RectTransform host = UiFactory.Stretch(UiFactory.CreateRect("RoundIntro", parent));
@@ -69,7 +66,7 @@ namespace Bloomlings.Client.UI.Tutorial
             _card = view.Root;
             Box body = view.Regions.Body;
             float y = body.Top + (10f * u);
-            Picture(view.Body, card.Picture, new Box(body.Left, y, body.Right, y + ((PictureUnits - 20f) * u)), body, OutfitOf?.Invoke(RoundIntroLatch.Hero));
+            Picture(view.Body, card.Picture, new Box(body.Left, y, body.Right, y + ((PictureUnits - 20f) * u)), body);
             y += PictureUnits * u;
             foreach ((string text, bool first) in lines)
             {
@@ -98,7 +95,7 @@ namespace Bloomlings.Client.UI.Tutorial
         }
 
         /// <summary>The card's picture in <paramref name="area"/> (screen pixels) of the body whose screen box is <paramref name="body"/>.</summary>
-        private static void Picture(RectTransform parent, RoundIntroPicture picture, Box area, Box body, Outfit? outfit)
+        private static void Picture(RectTransform parent, RoundIntroPicture picture, Box area, Box body)
         {
             RectTransform holder = UiKit.PlaceBox(UiFactory.CreateRect("Picture", parent), area, body);
 
@@ -151,7 +148,7 @@ namespace Bloomlings.Client.UI.Tutorial
                     GridPodView pod = UiKit.GridPod("Pod", holder);
                     BoxLayout.Place((RectTransform)pod.transform, look.Pod);
                     pod.ShowRound(RoundIntroLatch.Material, RoundIntroLatch.Count, PodLook.Exposed, false, false);
-                    holder.gameObject.AddComponent<LatchIntroLoop>().Build(holder, look, pod.gameObject, outfit);
+                    holder.gameObject.AddComponent<LatchIntroLoop>().Build(holder, look, pod.gameObject);
                     break;
                 }
 
@@ -243,15 +240,13 @@ namespace Bloomlings.Client.UI.Tutorial
         private Image _shadow = null!;
         private Image _key = null!;
         private Image _ring = null!;
-        private Outfit? _outfit;
         private bool? _back;
         private float _start;
 
-        public void Build(RectTransform holder, RoundIntroLatch look, GameObject pod, Outfit? outfit)
+        public void Build(RectTransform holder, RoundIntroLatch look, GameObject pod)
         {
             _look = look;
             _pod = pod;
-            _outfit = outfit;
             _start = Time.unscaledTime;
             _shadow = UiFactory.CreateImage("KeyShadow", holder, null, Color.white);
             _shadow.raycastTarget = false;
@@ -280,7 +275,7 @@ namespace Bloomlings.Client.UI.Tutorial
             _pod.SetActive(t >= 0f);
             if (t < RoundLook.LatchOpenSeconds)
             {
-                _hero.Show(_look.Pod, RoundIntroLatch.Hero, _outfit, metal, 0, t, -1, false);
+                _hero.Show(_look.Pod, RoundIntroLatch.Hero, metal, 0, t, -1, false);
             }
             else
             {

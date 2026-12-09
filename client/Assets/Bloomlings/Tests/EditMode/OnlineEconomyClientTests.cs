@@ -48,16 +48,16 @@ namespace Bloomlings.Client.Tests
             _client = new OnlineEconomyClient(_journal,_server);
         }
         private void Ready() { Run(_client!.Refresh()); Assert.That(_client.LastCode, Is.EqualTo("loaded")); }
-        private EconomyQuote Hat() => _client!.Catalog.QuoteItem("hat.twig_nightcap")!;
+        private EconomyQuote Hat() => _client!.Catalog.QuoteItem("frame.bramble")!;
         private static void Run(IEnumerator routine)
         {
             try { while(routine.MoveNext()) if(routine.Current is IEnumerator nested) Run(nested); }
             finally { (routine as IDisposable)?.Dispose(); }
         }
-        private PurchasePanel OpenPurchasePanel(string target = "hat.twig_nightcap")
+        private PurchasePanel OpenPurchasePanel(string target = "frame.bramble")
         {
             var p = new PurchasePanel();
-            p.Open(PurchaseOffer.ForItem("Hat", 650, target), new OnlinePurchaseOperation(_client!, "buy_cosmetic", target, Run));
+            p.Open(PurchaseOffer.ForItem("Hat",350, target), new OnlinePurchaseOperation(_client!, "buy_cosmetic", target, Run));
             return p;
         }
         [Test] public void InGamePurchaseLostAcknowledgementChecksExactOperationWithoutSpendingTwice()
@@ -67,12 +67,12 @@ namespace Bloomlings.Client.Tests
             string original = _server.Sent[0]; Assert.That(_server.Applied, Is.EqualTo(1));
             _server.DropResponse = false; p.Check();
             Assert.That(p.Stage, Is.EqualTo(PurchaseStage.Complete)); Assert.That(_server.Applied, Is.EqualTo(1));
-            Assert.That(_server.Sent[1], Is.EqualTo(original)); Assert.That(_client!.Confirmed!.Petals, Is.EqualTo(9350));
+            Assert.That(_server.Sent[1], Is.EqualTo(original)); Assert.That(_client!.Confirmed!.Petals, Is.EqualTo(9650));
         }
         [Test] public void InGameRepriceRequiresSecondTapBeforeSameSequenceMayExecute()
         {
             var p = OpenPurchasePanel(); _server.Catalog["version"] = "new-price";
-            _server.Catalog["cosmetics"]!["hat.twig_nightcap"]!["price"] = 800;
+            _server.Catalog["cosmetics"]!["frame.bramble"]!["price"] = 800;
             p.Confirm(); Assert.That(p.Stage, Is.EqualTo(PurchaseStage.Reprice));
             Assert.That(p.Offer!.Petals, Is.EqualTo(800)); Assert.That(_server.Applied, Is.Zero);
             p.Confirm(); Assert.That(p.Stage, Is.EqualTo(PurchaseStage.Complete)); Assert.That(_server.Applied, Is.EqualTo(1));
@@ -90,14 +90,14 @@ namespace Bloomlings.Client.Tests
         {
             var p = OpenPurchasePanel(); _server.State["petals"] = 0; p.Confirm();
             Assert.That(p.Stage, Is.EqualTo(PurchaseStage.Failed)); Assert.That(p.Code, Is.EqualTo("insufficient-petals"));
-            Assert.That(_client!.PendingCount, Is.Zero); Assert.That(_client.Owns("hat.twig_nightcap"), Is.False);
+            Assert.That(_client!.PendingCount, Is.Zero); Assert.That(_client.Owns("frame.bramble"), Is.False);
         }
         [Test] public void OpeningOtherItemCannotReplayOrReplacePendingProduct()
         {
             var first = OpenPurchasePanel(); _server.DropResponse = true; first.Confirm(); first.Close();
-            int sent = _server.Sent.Count; var other = OpenPurchasePanel("hat.twig_boater");
+            int sent = _server.Sent.Count; var other = OpenPurchasePanel("badge.watering_can");
             Assert.That(other.Stage, Is.EqualTo(PurchaseStage.Failed)); Assert.That(_server.Sent.Count, Is.EqualTo(sent));
-            Assert.That(_client!.PendingPurchase!.Target, Is.EqualTo("hat.twig_nightcap"));
+            Assert.That(_client!.PendingPurchase!.Target, Is.EqualTo("frame.bramble"));
         }
         [Test] public void SessionSwitchDuringBuyCannotShowSuccessOrMutateOtherProfile()
         {
@@ -109,8 +109,8 @@ namespace Bloomlings.Client.Tests
         [Test] public void ScheduledConsentCannotSpendAfterSessionChangesBeforeCoroutineStarts()
         {
             Ready(); IEnumerator? scheduled = null;
-            var operation = new OnlinePurchaseOperation(_client!, "buy_cosmetic", "hat.twig_nightcap", routine => scheduled = routine);
-            var p = new PurchasePanel(); p.Open(PurchaseOffer.ForItem("Hat", 650, "hat.twig_nightcap"), operation);
+            var operation = new OnlinePurchaseOperation(_client!, "buy_cosmetic", "frame.bramble", routine => scheduled = routine);
+            var p = new PurchasePanel(); p.Open(PurchaseOffer.ForItem("Hat",350, "frame.bramble"), operation);
             Run(scheduled!); Assert.That(p.CanBuy, Is.True); p.Confirm();
             _client!.InvalidateSession(); Run(_client.Refresh()); // same owner, new verified client epoch
             Run(scheduled!);
@@ -191,7 +191,7 @@ namespace Bloomlings.Client.Tests
         {
             Ready(); _server.DuringExecute=()=>throw new IOException("before commit"); Run(_client!.Purchase(Hat()));
             _server.DuringExecute=null; int calls=_server.Sent.Count;
-            var panel=new PurchasePanel(); panel.OpenPending(PurchaseOffer.ForItem("Hat",650,"hat.twig_nightcap"),new OnlinePurchaseOperation(_client,"buy_cosmetic","hat.twig_nightcap",Run));
+            var panel=new PurchasePanel(); panel.OpenPending(PurchaseOffer.ForItem("Hat",350,"frame.bramble"),new OnlinePurchaseOperation(_client,"buy_cosmetic","frame.bramble",Run));
             Assert.That(_server.Sent.Count,Is.EqualTo(calls)); Assert.That(panel.CanCancelPurchase,Is.True);
             panel.CancelPurchase(); Assert.That(panel.Stage,Is.EqualTo(PurchaseStage.Cancelled)); Assert.That(_client.Confirmed!.Petals,Is.EqualTo(10000));
             Assert.That(_server.Applied,Is.Zero); Assert.That(_client.PendingCount,Is.Zero);
@@ -200,13 +200,13 @@ namespace Bloomlings.Client.Tests
         {
             var panel=OpenPurchasePanel();_server.DropResponse=true;panel.Confirm();_server.DropResponse=false;
             panel.CancelPurchase(); Assert.That(panel.Stage,Is.EqualTo(PurchaseStage.Complete));
-            Assert.That(_client!.Confirmed!.Petals,Is.EqualTo(9350));Assert.That(_server.Applied,Is.EqualTo(1));
+            Assert.That(_client!.Confirmed!.Petals,Is.EqualTo(9650));Assert.That(_server.Applied,Is.EqualTo(1));
         }
         [Test] public void CancellationKeepsOwnOutcomeWhenLaterBoosterUseIsQueued()
         {
             _server.State["boosters"]!["shuffle"]=1;Ready();_server.DuringExecute=()=>throw new IOException("before commit");Run(_client!.Purchase(Hat()));
             _server.DuringExecute=null;Assert.That(_client.QueueBoosterUse("shuffle"),Is.True);
-            var panel=new PurchasePanel();panel.OpenPending(PurchaseOffer.ForItem("Hat",650,"hat.twig_nightcap"),new OnlinePurchaseOperation(_client,"buy_cosmetic","hat.twig_nightcap",Run));
+            var panel=new PurchasePanel();panel.OpenPending(PurchaseOffer.ForItem("Hat",350,"frame.bramble"),new OnlinePurchaseOperation(_client,"buy_cosmetic","frame.bramble",Run));
             panel.CancelPurchase();Assert.That(panel.Stage,Is.EqualTo(PurchaseStage.Cancelled));Assert.That(_client.PendingCount,Is.EqualTo(1));
             Run(_client.Flush());Assert.That(_client.PendingCount,Is.Zero);Assert.That(_client.Confirmed!.Charges("shuffle"),Is.Zero);
         }
@@ -221,7 +221,7 @@ namespace Bloomlings.Client.Tests
         [Test] public void OldCancellationCannotCancelNextPurchaseOfSameItem()
         {
             Ready();_server.DuringExecute=()=>throw new IOException("before commit");Run(_client!.Purchase(Hat()));_server.DuringExecute=null;
-            var old=new OnlinePurchaseOperation(_client,"buy_cosmetic","hat.twig_nightcap",Run);
+            var old=new OnlinePurchaseOperation(_client,"buy_cosmetic","frame.bramble",Run);
             Run(_client.CancelPendingPurchase());Ready();_server.DuringExecute=()=>throw new IOException("before commit");Run(_client.Purchase(Hat()));_server.DuringExecute=null;
             int calls=_server.Sent.Count;Assert.That(old.CanCancel,Is.False);PurchaseReply? result=null;old.Cancel(r=>result=r);
             Assert.That(result!.Code,Is.EqualTo("result-unavailable"));Assert.That(_server.Sent.Count,Is.EqualTo(calls));Assert.That(_client.PendingPurchase!.Sequence,Is.EqualTo(2));
@@ -238,7 +238,7 @@ namespace Bloomlings.Client.Tests
         {
             Ready();_server.DuringExecute=()=>throw new IOException("before commit");Run(_client!.Purchase(Hat()));_server.DuringExecute=null;
             _server.DropResponse=true;Run(_client.CancelPendingPurchase());string exact=_server.Sent.Last();Open();Ready();_server.DropResponse=false;
-            var panel=new PurchasePanel();panel.OpenPending(PurchaseOffer.ForItem("Hat",650,"hat.twig_nightcap"),new OnlinePurchaseOperation(_client!,"buy_cosmetic","hat.twig_nightcap",Run));
+            var panel=new PurchasePanel();panel.OpenPending(PurchaseOffer.ForItem("Hat",350,"frame.bramble"),new OnlinePurchaseOperation(_client!,"buy_cosmetic","frame.bramble",Run));
             panel.Check();Assert.That(panel.Stage,Is.EqualTo(PurchaseStage.Cancelled));Assert.That(_server.Sent.Last(),Is.EqualTo(exact));Assert.That(_server.Applied,Is.Zero);
         }
         [Test] public void DailyQueueUsesServerDayAndAdStubCannotAuthorizeAdSteps()
@@ -251,14 +251,14 @@ namespace Bloomlings.Client.Tests
         [Test] public void ServerProjectionDisablesLegacyMoneyAndEntitlementMigrations()
         {
             Ready();var save=PlayerSave.CreateNew("local",DateTime.UtcNow);save.CloudOwnerId="alice";save.Progression.HighestCompletedLevel=100;
-            save.Wallet.SetPetals(999999);save.Cosmetics.Equipped["twig.hat"]="hat.twig_nightcap";
+            save.Wallet.SetPetals(999999);
             int projections=0;using var authority=new ServerEconomy(_client!,Run,activationApproved:true);authority.Bind(save,()=>projections++);
             int initial=projections;Ready();Assert.That(projections,Is.EqualTo(initial),"unchanged quote/read must not persist the projected save again");
             var economy=new EconomyService(save,EconomyConfig.Bundled,()=>{},authority);
             economy.Grant(10000,null);economy.GrantLevelReward(101,DifficultyClass.SuperHard,0);economy.Refund(BoosterKind.Shuffle);economy.OnUnlock("booster.shuffle");economy.AdjustPetalsForTesting(10000);
             Assert.That(economy.TryBuy(BoosterKind.Shuffle),Is.False);Assert.That(economy.TrySpend(1),Is.False);
-            var wardrobe=new WardrobeService(save,CosmeticCatalog.Parse(File.ReadAllText(Path.Combine(Repo(),"client/Assets/Bloomlings/Meta/Wardrobe/Resources/CosmeticCatalog.json"))),new BundledRemoteConfigService(),()=>{},economy);
-            Assert.That(save.Cosmetics.Owned.Contains("hat.twig_nightcap"),Is.False);Assert.That(save.Wallet.Petals,Is.EqualTo(10000));Assert.That(save.Boosters.Get(BoosterKind.Shuffle),Is.Zero);
+            var wardrobe=new WardrobeService(save,CosmeticCatalog.Parse(File.ReadAllText(Path.Combine(Repo(),"client/Assets/Bloomlings/Meta/Wardrobe/Resources/CosmeticCatalog.json"))),()=>{},economy);
+            Assert.That(save.Cosmetics.Owned.Contains("frame.bramble"),Is.False);Assert.That(save.Wallet.Petals,Is.EqualTo(10000));Assert.That(save.Boosters.Get(BoosterKind.Shuffle),Is.Zero);
             var milestones=new Bloomlings.Client.App.Progression.MilestoneService(save,Bloomlings.Client.App.Progression.MilestoneTable.Default,economy,()=>{});
             Assert.That(milestones.OnLevelCompleted(100),Is.Null);Assert.That(save.Milestones.IsClaimed(100),Is.False);
             var daily=new Bloomlings.Client.Meta.DailyReward.DailyRewardService(save,new SystemClock(),new BundledRemoteConfigService(),economy,()=>{});
@@ -283,34 +283,25 @@ namespace Bloomlings.Client.Tests
             var read=new EconomyReply((JObject)_fixture["read"]!);
             var purchase=new EconomyReply((JObject)_fixture["purchase"]!);
             Assert.That(read.Catalog!.Version,Is.EqualTo(_catalog.Version));
-            Assert.That(purchase.State!.Petals,Is.EqualTo(9350));
+            Assert.That(purchase.State!.Petals,Is.EqualTo(9650));
             Assert.That(purchase.Consumed,Is.True);
-            Assert.That(purchase.State.Owns("hat.twig_nightcap"),Is.True);
+            Assert.That(purchase.State.Owns("frame.bramble"),Is.True);
             var bundle=EconomyCatalog.Parse(File.ReadAllText(Path.Combine(Repo(),"client/Assets/Bloomlings/Services/Economy/Resources/ServerEconomyCatalog.json")));
             Assert.That(bundle.Version,Is.EqualTo(read.Catalog.Version));
         }
         [Test] public void OfflineFirstLaunchCanBrowseBundledPricesButCannotQueueAPurchase()
         {
             _server.IsAvailable=false;
-            Assert.That(Hat().Price,Is.EqualTo(650));
+            Assert.That(Hat().Price,Is.EqualTo(350));
             Run(_client!.Purchase(Hat()));
             Assert.That(_client.LastCode,Is.EqualTo("offline"));Assert.That(_client.PendingCount,Is.Zero);Assert.That(_server.Sent,Is.Empty);
         }
         [Test] public void CacheSurvivesRestartButDoesNotGrantFreshOnlinePurchaseAuthority()
         {
             Ready();Run(_client!.Purchase(Hat()));Open();_server.IsAvailable=false;
-            Assert.That(_client!.Owns("hat.twig_nightcap"),Is.True);Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9350));
+            Assert.That(_client!.Owns("frame.bramble"),Is.True);Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9650));
             _server.IsAvailable=true;Assert.That(_client.CanStartPurchase,Is.False);
-            Run(_client.Purchase(_client.Catalog.QuoteItem("hat.twig_boater")!));Assert.That(_client.LastCode,Is.EqualTo("refresh-required"));
-        }
-        [Test] public void OwnedClothingCanBeEquippedOfflineAndSelectionSurvivesRestart()
-        {
-            Ready();Run(_client!.Purchase(Hat()));_server.IsAvailable=false;
-            var item=new CosmeticItem("hat.twig_nightcap",CosmeticKind.Hat,"Nightcap","cap","#FFFFFF",false,650,ForFamily:Family.Twig);
-            var definitions=new CosmeticCatalog(new[]{item});
-            Assert.That(_client.Equip(Family.Twig,item.Id,definitions),Is.True);
-            Assert.That(_client.Equip(Family.Bloom,item.Id,definitions),Is.False);
-            Open();Assert.That(_client!.Equipped("twig.hat"),Is.EqualTo(item.Id));
+            Run(_client.Purchase(_client.Catalog.QuoteItem("badge.watering_can")!));Assert.That(_client.LastCode,Is.EqualTo("refresh-required"));
         }
         [Test] public void LostResponseRetriesExactlyTheSameSerializedOperationWithoutAddingEffects()
         {
@@ -318,7 +309,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(_client.PendingCount,Is.EqualTo(1));Assert.That(_client.Confirmed!.Petals,Is.EqualTo(10000));
             Open();Run(_client!.Flush());
             Assert.That(_server.Sent.Count,Is.EqualTo(2));Assert.That(_server.Sent[1],Is.EqualTo(_server.Sent[0]));Assert.That(_server.Applied,Is.EqualTo(1));
-            Assert.That(_client.PendingCount,Is.Zero);Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9350),"effects are never added to the snapshot");
+            Assert.That(_client.PendingCount,Is.Zero);Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9650),"effects are never added to the snapshot");
         }
         [Test] public void CrashBeforeDispatchDoesNotAutoBuyAfterRestart()
         {
@@ -333,7 +324,7 @@ namespace Bloomlings.Client.Tests
             Ready();_server.DuringExecute=()=>_journal!.AfterTempWrite=()=>throw new IOException("ack crash");
             Assert.Throws<IOException>(()=>Run(_client!.Purchase(Hat())));
             _journal!.AfterTempWrite=null;_server.DuringExecute=null;Open();Run(_client!.Flush());
-            Assert.That(_server.Applied,Is.EqualTo(1));Assert.That(_client.PendingCount,Is.Zero);Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9350));
+            Assert.That(_server.Applied,Is.EqualTo(1));Assert.That(_client.PendingCount,Is.Zero);Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9650));
         }
         [Test] public void PriceChangeBlocksOldOperationUntilARefreshAndExplicitConfirmation()
         {
@@ -347,7 +338,7 @@ namespace Bloomlings.Client.Tests
         {
             Ready();_server.DropResponse=true;Run(_client!.Purchase(Hat()));string sent=_server.Sent[0];
             _server.DropResponse=false;_server.Catalog["version"]="changed";_server.Catalog["cosmetics"]![Hat().Target]!["price"]=800;
-            Ready();Run(_client.Flush());Assert.That(_server.Sent[1],Is.EqualTo(sent));Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9350));
+            Ready();Run(_client.Flush());Assert.That(_server.Sent[1],Is.EqualTo(sent));Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9650));
         }
         [Test] public void DefinitiveProtocolFailureDoesNotDropRequestOrAdvanceChannel()
         {
@@ -394,12 +385,12 @@ namespace Bloomlings.Client.Tests
         [Test] public void DifferentOwnerCannotApplyCachedWalletOrSendAnotherPlayersQueue()
         {
             Ready();_server.DropResponse=true;Run(_client!.Purchase(Hat()));_server.PlayerId="bob";Run(_client.Flush());Assert.That(_server.Sent.Count,Is.EqualTo(1));
-            Open("bob");Assert.That(_client!.Confirmed,Is.Null);Assert.That(_client.PendingCount,Is.Zero);Assert.That(_client.Owns("hat.twig_nightcap"),Is.False);
+            Open("bob");Assert.That(_client!.Confirmed,Is.Null);Assert.That(_client.PendingCount,Is.Zero);Assert.That(_client.Owns("frame.bramble"),Is.False);
         }
         [Test] public void StaleAndWrongOwnerSnapshotsNeverReplaceTheCache()
         {
             Ready();Run(_client!.Purchase(Hat()));_server.OverrideRead=(JObject)_fixture["read"]!.DeepClone();Run(_client.Refresh());
-            Assert.That(_client.LastCode,Is.EqualTo("stale-response"));Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9350));
+            Assert.That(_client.LastCode,Is.EqualTo("stale-response"));Assert.That(_client.Confirmed!.Petals,Is.EqualTo(9650));
             _server.OverrideRead["state"]!["ownerId"]="bob";Run(_client.Refresh());Assert.That(_client.LastCode,Is.EqualTo("invalid-response"));
         }
         [Test] public void SameRevisionWithDifferentBalanceIsRejected()

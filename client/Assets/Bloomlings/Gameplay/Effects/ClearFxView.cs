@@ -17,7 +17,7 @@ namespace Bloomlings.Client.Gameplay.Effects
 {
     /// <summary>
     /// Draws one layer of the clearing style's items (spec 005 FR-038; the kit's <see cref="ClearLook"/>, the same list
-    /// the playtest draws) with pooled Bloomling figures (the walkers, in their family's outfit) and images: candy tiles,
+    /// the playtest draws) with pooled Bloomling figures (the walkers) and images: candy tiles,
     /// circles, rings, rounded boxes and the shape library's shapes. Each item is placed by its center, turned and
     /// squashed about it; the items keep the list's order. <see cref="Map"/> turns the kit's cell units into this
     /// layer's coordinates (from its bottom left), <see cref="Cell"/> is a cell's size in them. A round level's items
@@ -39,9 +39,6 @@ namespace Bloomlings.Client.Gameplay.Effects
 
         /// <summary>A cell's size in this layer's units.</summary>
         public float Cell { get; set; } = 1f;
-
-        /// <summary>What each family wears (the Wardrobe, FR-063); presentation only.</summary>
-        public Func<Family, Outfit>? Outfits { get; set; }
 
         /// <summary>
         /// The walkers are the family hero tinted in their colour (spec 006 FR-048: round levels and the Store's previews); a
@@ -265,15 +262,15 @@ namespace Bloomlings.Client.Gameplay.Effects
 
                 _family = family;
                 _glowColor = null;
-                _gear.Wear(family, null);
+                _gear.Show(family);
                 foreach ((RectTransform _, HeroGearView gear) in _glow)
                 {
-                    gear.Wear(family, null);
+                    gear.Show(family);
                 }
 
                 foreach ((Image _, RectTransform _, HeroGearView gear) in _hands)
                 {
-                    gear.Wear(family, null);
+                    gear.Show(family);
                 }
             }
 
@@ -439,7 +436,7 @@ namespace Bloomlings.Client.Gameplay.Effects
                 }
                 else if (CatalogIcons)
                 {
-                    figure.ShowHero(family, Outfits?.Invoke(family));
+                    figure.ShowHero(family);
                 }
                 else if (hero)
                 {
@@ -447,7 +444,7 @@ namespace Bloomlings.Client.Gameplay.Effects
                 }
                 else
                 {
-                    figure.ShowCharacter(variant, Outfits?.Invoke(family));
+                    figure.ShowCharacter(variant);
                 }
 
                 _figures[index] = (figure, canvas, wanted);

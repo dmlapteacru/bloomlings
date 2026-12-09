@@ -47,7 +47,7 @@ namespace Bloomlings.Client.Services.Economy.Online
                     if (ownerFolderExisted || File.Exists(MainPath) || File.Exists(MainPath + ".bak") || File.Exists(MainPath + ".tmp"))
                         throw new InvalidDataException("Economy journal is unreadable; refusing to reset request identity.");
                     Data = new JObject { ["format"] = 1, ["ownerId"] = ownerId, ["installationId"] = Guid.NewGuid().ToString("N"), ["nextSequence"] = 1,
-                        ["catalog"] = bundled.ToJson(), ["snapshot"] = null, ["pending"] = new JArray(), ["rewards"] = new JObject(), ["outfit"] = new JObject(), ["lastResult"] = null };
+                        ["catalog"] = bundled.ToJson(), ["snapshot"] = null, ["pending"] = new JArray(), ["rewards"] = new JObject(), ["lastResult"] = null };
                     Commit(_ => { }); // persist installation identity before any request, even read
                 }
                 Validate(Data);
@@ -166,8 +166,7 @@ namespace Bloomlings.Client.Services.Economy.Online
                 EconomyProtocol.Require(RegexHash((string?)reward["evidenceHash"]), "invalid evidence hash");
                 EconomyProtocol.Bool(reward["settled"]);
             }
-            foreach (JProperty slot in EconomyProtocol.Obj(data["outfit"]).Properties())
-                EconomyProtocol.Require(EconomyProtocol.IsId(slot.Name) && EconomyProtocol.IsId((string?)slot.Value), "invalid outfit selection");
+            // A journal written before 2026-12-09 may still hold the removed Wardrobe's "outfit" selections: they are ignored.
         }
         private static bool RegexHash(string? text) => text != null && System.Text.RegularExpressions.Regex.IsMatch(text, "^[a-f0-9]{64}$");
         internal static string Digest(string text) => PackIntegrity.ComputeSha256Hex(Encoding.UTF8.GetBytes(text));

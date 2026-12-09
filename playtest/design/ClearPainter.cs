@@ -124,7 +124,7 @@ namespace Bloomlings.Playtest.Design
                 {
                     case FxKind.Character:
                         if (item.Material >= 0) Visuals.Walker(p, box, RoundMaterial.All[item.Material], item.Pose, item.Facing);
-                        else if(icons)Visuals.Hero(p,box.Inset(-box.Width*.25f),Visuals.FamilyOf(item.Variant),null);
+                        else if(icons)Visuals.Hero(p,box.Inset(-box.Width*.25f),Visuals.FamilyOf(item.Variant));
                         else if (heroWalkers) Visuals.Walker(p, box, Visuals.FamilyOf(item.Variant), Visuals.ColorOf(item.Variant));
                         else Visuals.Character(p, box, item.Variant, item.Mood);
                         break;

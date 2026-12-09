@@ -38,7 +38,7 @@ namespace Bloomlings.Client.Gameplay.Effects
         private float _cell;
 
         /// <summary>A preview filling <paramref name="well"/> (a card's picture rect, which clips it).</summary>
-        public static ClearPreviewView Create(RectTransform well, ClearStyle style, System.Func<Family, Outfit>? outfits = null, bool catalog = false)
+        public static ClearPreviewView Create(RectTransform well, ClearStyle style, bool catalog = false)
         {
             RectTransform root = UiFactory.Stretch(UiFactory.CreateRect("ClearingPreview", well));
             var view = root.gameObject.AddComponent<ClearPreviewView>();
@@ -46,11 +46,11 @@ namespace Bloomlings.Client.Gameplay.Effects
             view._style = style;
             view._catalog = catalog;
             view._scene = catalog ? ClearPreview.Catalog(style) : ClearPreview.Of(style);
-            view.Build(outfits);
+            view.Build();
             return view;
         }
 
-        private void Build(System.Func<Family, Outfit>? outfits)
+        private void Build()
         {
             _grid = UiFactory.CreateRect("Grid", _root);
             _ground = UiFactory.CreateImage("Ground", _grid, null, Color.white);
@@ -72,8 +72,6 @@ namespace Bloomlings.Client.Gameplay.Effects
             _slot.gameObject.SetActive(!_catalog);
             _fxBoard = ClearFxView.Create(_grid, "ClearFx");
             _fxOver = ClearFxView.Create(_grid, "ClearFxOver");
-            _fxBoard.Outfits = outfits;
-            _fxOver.Outfits = outfits;
             _fxBoard.CatalogIcons = _catalog;
             _fxOver.CatalogIcons = _catalog;
 

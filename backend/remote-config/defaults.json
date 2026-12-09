@@ -180,10 +180,6 @@
       "default": true,
       "type": "bool"
     },
-    "feature.wardrobe": {
-      "default": true,
-      "type": "bool"
-    },
     "fx.backlogThresholdMs": {
       "default": 60000,
       "max": 120000,

@@ -39,14 +39,13 @@ namespace Bloomlings.Client.UI.Screens
         private bool _nameDirty;
         private Action _changed=()=>{};
         private float _statusUntil=-1;
-        private int _wardrobeLevel;
         private ProfileGameEditRegions _regions=null!;
         public bool IsOpen=>_root.activeSelf;
 
-        public static ProfileEditCard Create(Transform parent,ProfileService profile,WardrobeService wardrobe,int wardrobeLevel,Action changed,Func<int>? level=null,Func<long>? petals=null,Action? onStore=null,Func<bool>? storeOpen=null)
+        public static ProfileEditCard Create(Transform parent,ProfileService profile,WardrobeService wardrobe,Action changed,Func<int>? level=null,Func<long>? petals=null,Action? onStore=null,Func<bool>? storeOpen=null)
         {
             Image root=UiFactory.CreateImage("ProfileEdit",parent,null,Color.clear,raycast:true);UiFactory.Stretch(root.rectTransform);
-            var screen=root.gameObject.AddComponent<ProfileEditCard>();screen._root=root.gameObject;screen._profile=profile;screen._wardrobe=wardrobe;screen._wardrobeLevel=wardrobeLevel;screen._changed=changed;screen._level=level??(()=>1);screen._petals=petals;screen._storeOpen=storeOpen??(()=>onStore!=null);
+            var screen=root.gameObject.AddComponent<ProfileEditCard>();screen._root=root.gameObject;screen._profile=profile;screen._wardrobe=wardrobe;screen._changed=changed;screen._level=level??(()=>1);screen._petals=petals;screen._storeOpen=storeOpen??(()=>onStore!=null);
             BackdropView.Create(root.rectTransform,OwnerPictures.Profile,BackdropScene.Home);
             screen._tabsBox=UiFactory.CreateRect("Tabs",root.transform);
             var keys=new string[4];var labels=new string[4];for(int i=0;i<4;i++){keys[i]=ProfileGameDesign.TabKey(ProfileEditor.Tabs[i]);labels[i]=Loc.T(keys[i]);}
@@ -94,7 +93,7 @@ namespace Bloomlings.Client.UI.Screens
         private void Redraw()
         {
             var editor=_editor;if(editor==null)return;
-            _preview.Show(new ProfileLook(editor.Frame,editor.Badge,null),null,editor.Avatar);_previewName.text=editor.Name??Loc.F("profile.default_name",_profile.DefaultNumber);_levelSign.Text=Loc.F("common.level",NumberText.Group(_level()));
+            _preview.Show(new ProfileLook(editor.Frame,editor.Badge,null),editor.Avatar);_previewName.text=editor.Name??Loc.F("profile.default_name",_profile.DefaultNumber);_levelSign.Text=Loc.F("common.level",NumberText.Group(_level()));
             bool name=editor.Tab==ProfileTab.Name;foreach(GameObject item in new[]{_nameCard.gameObject,_nameTitle.gameObject,_nameIcon.gameObject,_field.gameObject,_hint.gameObject})item.SetActive(name);_viewport.gameObject.SetActive(!name);_note.gameObject.SetActive(false);
             for(int i=_content.childCount-1;i>=0;i--){var child=_content.GetChild(i);child.gameObject.SetActive(false);Destroy(child.gameObject);}
             if(!name)
@@ -113,7 +112,7 @@ namespace Bloomlings.Client.UI.Screens
                     Image hit=UiFactory.CreateImage("Selection"+i,_content,null,Color.clear,raycast:true);UiKit.TapTarget(hit,()=>Pick(index),press:true);
                     Image frame=ProfileGameView.Skin("Frame",hit.transform,chosen ? ShopCatalogDesign.SelectedFrame : frames ? ProfileGameDesign.Gold : ShopCatalogDesign.AnimationFrame);UiFactory.Stretch(frame.rectTransform);
                     RectTransform picture;
-                    if(frames){var a=ProfileAvatar.Create("Avatar",hit.transform);a.Show(new ProfileLook(item,null,null),null,avatar);picture=a.Rect;}
+                    if(frames){var a=ProfileAvatar.Create("Avatar",hit.transform);a.Show(new ProfileLook(item,null,null),avatar);picture=a.Rect;}
                     else if(badges){if(item==null)picture=ProfileGameView.NoBadge(hit.transform);else{var image=UiFactory.CreateImage("Badge",hit.transform,ProfileGameView.Badge(item),ProfileGameView.BadgeColor(item));image.preserveAspect=true;picture=image.rectTransform;}}
                     else picture=ProfileGameView.Portrait(hit.transform,avatar);
                     RectTransform? check=chosen ? ProfileGameView.Check(hit.transform) : null;
@@ -168,7 +167,7 @@ namespace Bloomlings.Client.UI.Screens
                     {
                         ProfileAvatar picture = ProfileAvatar.Create("Avatar", well);
                         UiFactory.Stretch(picture.Rect);
-                        picture.Show(null, null, avatar);
+                        picture.Show(null, avatar);
                     },
                     () => Finish(editor),
                     () => Say(Loc.T("gameplay.not_enough_petals")));

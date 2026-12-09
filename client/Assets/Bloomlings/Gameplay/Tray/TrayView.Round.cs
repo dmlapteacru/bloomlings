@@ -20,7 +20,7 @@ namespace Bloomlings.Client.Gameplay.Tray
     /// column's last shown row (<see cref="RoundAnimator.LinkMarks"/>, <see cref="LinkTube.HiddenTube"/>); and the pulse round
     /// the partner a refused tap waits for (along that tube and at its end while it is hidden). The pods slide up a row
     /// when the top one leaves. A closed latch (17 §8, FR-068; the owner's look of 2026-11-02) hides the pod it holds: in its
-    /// place stands the hero of that pod's colour (Twig for a hidden pod) in the player's outfit holding a padlock in that colour
+    /// place stands the hero of that pod's colour (Twig for a hidden pod) in his stock look holding a padlock in that colour
     /// (<see cref="LatchHeroView"/>); when it opens the key flies into the padlock (<c>RoundFlightsView</c>), the shackle springs
     /// open and the padlock drops, the hero steps aside from the pod, which takes taps from the event on.
     /// </summary>
@@ -48,9 +48,6 @@ namespace Bloomlings.Client.Gameplay.Tray
         private readonly Dictionary<int, LatchHeroView> _roundLatches = new Dictionary<int, LatchHeroView>();
         private readonly HashSet<int> _roundLatchShown = new HashSet<int>();
         private readonly Dictionary<int, Box> _roundLatchLocks = new Dictionary<int, Box>();
-
-        /// <summary>The player's equipped outfit of a family (the wardrobe's); a latch's hero wears his family's (stock while null).</summary>
-        public System.Func<Bloomlings.Core.Variants.Family, Bloomlings.Client.Meta.Wardrobe.Outfit>? OutfitOf { get; set; }
 
         /// <summary>
         /// The padlock box of latch <paramref name="latch"/> in the tray area's top-down canvas units while its hero is shown (the
@@ -134,7 +131,7 @@ namespace Bloomlings.Client.Gameplay.Tray
                         int keyMaterial = a.KeyMaterial(item.Id);
                         Bloomlings.Core.Variants.Family family = RoundLook.LatchFamily(keyMaterial, item.Holds);
                         Rgba body = item.Holds ? RoundLook.KeyMetal(keyMaterial) : RoundLook.KeyBrass;
-                        ShowLatch(item.Id).Show(place, family, OutfitOf?.Invoke(family), body, a.LatchPips(item.Id), a.LatchOpenSince(item.Id), RoundLook.HeroSide(s, columns), depth > 0);
+                        ShowLatch(item.Id).Show(place, family, body, a.LatchPips(item.Id), a.LatchOpenSince(item.Id), RoundLook.HeroSide(s, columns), depth > 0);
                         _roundLatchShown.Add(item.Id);
                         _roundLatchLocks[item.Id] = RoundLook.HeroLock(RoundLook.HeroCell(place), family);
                         continue;

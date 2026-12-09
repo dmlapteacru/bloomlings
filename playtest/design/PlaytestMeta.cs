@@ -31,7 +31,7 @@ namespace Bloomlings.Playtest
     /// <item><description>the Daily Reward;</description></item>
     /// <item><description>the Collection (switched off in the menu since spec 007, still recording wins);</description></item>
     /// <item><description>the Scene Album (spec 007);</description></item>
-    /// <item><description>the Wardrobe;</description></item>
+    /// <item><description>the profile decorations (frames and badges; the 3D Wardrobe was removed on 2026-12-09);</description></item>
     /// <item><description>the profile (avatars, name, joining day).</description></item>
     /// </list>
     /// The playtest only calls them; their rules live in <c>client/</c>.
@@ -65,7 +65,7 @@ namespace Bloomlings.Playtest
             Milestones = new MilestoneService(Save, MilestoneTable.Default, Economy, _saves.Save);
             DailyReward = new DailyRewardService(Save, clock, config, Economy, _saves.Save);
             Collection = new CollectionService(Save, _saves.Save);
-            Wardrobe = new WardrobeService(Save, Cosmetics, config, _saves.Save, Economy);
+            Wardrobe = new WardrobeService(Save, Cosmetics, _saves.Save, Economy);
             Profile = new ProfileService(Save, config, clock, _saves.Save, Economy);
             Clearing = new ClearingService(Save, config, _saves.Save, Economy);
             Album = new AlbumService(Save, AlbumCatalog, albumLevels ?? AlbumService.PictureLevels(AlbumCatalog, null), config, Economy, _saves.Save);
@@ -73,7 +73,6 @@ namespace Bloomlings.Playtest
             Progression.UnlockReached += entry =>
             {
                 Economy.OnUnlock(entry.UnlockId);
-                Wardrobe.OnUnlock(entry.UnlockId);
                 NewUnlocks.Add(entry);
             };
             Progression.LevelCompleted += level => Milestones.OnLevelCompleted(level);

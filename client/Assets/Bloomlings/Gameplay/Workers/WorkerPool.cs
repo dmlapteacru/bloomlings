@@ -24,9 +24,6 @@ namespace Bloomlings.Client.Gameplay.Workers
 
         public int Capacity { get; private set; } = 60;
 
-        /// <summary>What each family wears (the Wardrobe, FR-063); presentation only.</summary>
-        public System.Func<Family, Outfit>? Outfits { get; set; }
-
         public static WorkerPool Create(GameObject host, BoardView board, EventTimeline timeline, VariantVisualCatalog? visuals, int capacity)
         {
             var pool = host.AddComponent<WorkerPool>();
@@ -38,7 +35,7 @@ namespace Bloomlings.Client.Gameplay.Workers
         }
 
         /// <summary>
-        /// The win celebration: one Bloomling per variant of the level, in its colors and outfit, hops below the board
+        /// The win celebration: one Bloomling per variant of the level, in its colors, hops below the board
         /// for a moment (decorative; the level is already won).
         /// </summary>
         public void Celebrate(IReadOnlyList<VariantId> variants)
@@ -53,7 +50,7 @@ namespace Bloomlings.Client.Gameplay.Workers
                 figure.Body.raycastTarget = false;
                 var at = new Vector2(center + ((i - ((count - 1) / 2f)) * size * 1.15f), -size * 0.55f);
                 UiFactory.PlaceAbsolute(figure.Rect, at, Vector2.one * size);
-                figure.ShowCharacter(visual.Id, Outfits?.Invoke(visual.Family));
+                figure.ShowCharacter(visual.Id);
                 figure.Rect.gameObject.AddComponent<Cheer>().Begin(at, size, i * 0.7f);
             }
         }

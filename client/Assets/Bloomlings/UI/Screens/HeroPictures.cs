@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Bloomlings.Client.Art;
 using Bloomlings.Client.Gameplay.Workers;
-using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Core.Variants;
 using UnityEngine;
@@ -139,7 +138,6 @@ namespace Bloomlings.Client.UI.Screens
         private readonly HeroMotionView _motion;
         private Family? _family;
         private int _turn;
-        private Bloomlings.Client.Meta.Wardrobe.Outfit? _outfit;
 
         internal CelebrationView(RectTransform card)
         {
@@ -167,11 +165,10 @@ namespace Bloomlings.Client.UI.Screens
         /// animated hero plays its celebration for its <paramref name="turn"/>-th win (<see cref="CharacterArt.CelebrationTurn"/>).
         /// Call <see cref="Place(Box, Box, float, float)"/> or <see cref="Place(WinRegions, Box, bool)"/> after it.
         /// </summary>
-        public void ShowHero(Family? family, int turn = 0, Bloomlings.Client.Meta.Wardrobe.Outfit? outfit = null)
+        public void ShowHero(Family? family, int turn = 0)
         {
             _family = family;
             _turn = turn;
-            _outfit = outfit;
         }
 
         /// <summary>
@@ -204,7 +201,6 @@ namespace Bloomlings.Client.UI.Screens
             UiKit.PlaceBox(_motion.Rect, HeroMotion.Cell(box), parent);
             _motion.Rect.gameObject.SetActive(true);
             _motion.Celebrate(_family.Value, _turn);
-            _motion.Wear(_outfit);
         }
 
         /// <summary>
@@ -349,10 +345,9 @@ namespace Bloomlings.Client.UI.Screens
         /// (<see cref="HomeLayersView"/>, over the whole screen); over an owner picture without the layers, none. Without
         /// the owner's picture, the drawn diorama in <paramref name="stage"/> (<see cref="HomeStage.ReferenceDiorama"/>:
         /// the stone ring, the lotus fountain and the four still heroes), where <paramref name="front"/> (the player's
-        /// hero) swaps places with Sprig at the left front. Each hero wears <paramref name="outfitOf"/>'s outfit (null:
-        /// nothing).
+        /// hero) swaps places with Sprig at the left front. Heroes show their stock look.
         /// </summary>
-        public void Place(Box stage, Box parent, BackdropScene scene, Func<Family, Outfit?>? outfitOf = null, Family front = Family.Sprig)
+        public void Place(Box stage, Box parent, BackdropScene scene, Family front = Family.Sprig)
         {
             bool owner = OwnerArt.BackgroundOf(scene) != null;
             HomeHeroes kind = HeroPictures.StageOf(owner, owner && HomeLayersView.Shows(scene));
@@ -367,7 +362,7 @@ namespace Bloomlings.Client.UI.Screens
                 }
 
                 _layers.gameObject.SetActive(true);
-                _layers.Place(parent, parent, outfitOf);
+                _layers.Place(parent, parent);
                 return;
             }
 
@@ -381,7 +376,7 @@ namespace Bloomlings.Client.UI.Screens
                 return;
             }
 
-            // The drawn stand-in's heroes ("char.hero.home": in their outfits once the Wardrobe is open).
+            // The drawn stand-in's heroes ("char.hero.home").
             HomeDiorama diorama = HomeStage.ReferenceDiorama(stage);
             UiKit.PlaceBox(_pedestal, diorama.Pedestal, parent);
             UiKit.PlaceBox(_fountain, diorama.Fountain, parent);
@@ -401,7 +396,7 @@ namespace Bloomlings.Client.UI.Screens
                     family = family == Family.Sprig ? front : Family.Sprig;
                 }
 
-                _heroes[i].ShowHero(family, outfitOf?.Invoke(family));
+                _heroes[i].ShowHero(family);
                 UiKit.PlaceBox(_heroes[i].Rect, box, parent);
             }
         }

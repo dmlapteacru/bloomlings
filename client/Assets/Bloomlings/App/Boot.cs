@@ -157,10 +157,10 @@ namespace Bloomlings.Client.App
             var economy = new EconomyService(save, EconomyConfig.From(services.Get<IRemoteConfigService>()), saves.Save);
             services.Register(economy);
 
-            // Long-run motivation (US7): milestones, Wardrobe, Collection; all local and offline-first.
+            // Long-run motivation (US7): milestones, profile items, Collection; all local and offline-first.
             TextAsset? cosmeticsJson = Resources.Load<TextAsset>("CosmeticCatalog");
             CosmeticCatalog cosmetics = cosmeticsJson != null ? CosmeticCatalog.Parse(cosmeticsJson.text) : new CosmeticCatalog(Array.Empty<CosmeticItem>());
-            var wardrobe = new WardrobeService(save, cosmetics, remote, saves.Save, economy);
+            var wardrobe = new WardrobeService(save, cosmetics, saves.Save, economy);
             var milestones = new MilestoneService(save, MilestoneTable.Default, economy, saves.Save);
             var collection = new CollectionService(save, saves.Save);
             services.Register(wardrobe);
@@ -195,11 +195,9 @@ namespace Bloomlings.Client.App
             var progression = new ProgressionService(save, UnlockRoadmap.Default, saves.Save);
             progression.UnlockReached += entry => Debug.Log($"[Progression] Unlocked {entry.UnlockId} at L{entry.Level}.");
             progression.UnlockReached += entry => economy.OnUnlock(entry.UnlockId);
-            progression.UnlockReached += entry => wardrobe.OnUnlock(entry.UnlockId);
             progression.UnlockReached += entry => analytics.Unlock(entry.UnlockId, entry.Kind.ToString().ToLowerInvariant());
             progression.LevelCompleted += level => milestones.OnLevelCompleted(level);
             milestones.Granted += grant => analytics.MilestoneClaim(grant.Level, grant.Cadence.Tier.ToString().ToLowerInvariant() + "_" + grant.Cadence.Every.ToString(System.Globalization.CultureInfo.InvariantCulture));
-            wardrobe.Equipped += (family, itemId) => analytics.CosmeticEquip(WardrobeService.FamilyKey(family), itemId);
             services.Register(progression);
             progression.Initialize();
 

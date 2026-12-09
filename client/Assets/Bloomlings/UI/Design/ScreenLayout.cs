@@ -226,7 +226,7 @@ namespace Bloomlings.Client.UI.Design
             Box rankRow = look.Rank ? Box.FromCenter(rank.CenterX, rank.CenterY, Math.Min(rank.Width, 520f * u), rank.Height) : rank;
 
             var hero = new Box(safe.Left, top.Bottom + (12f * u), safe.Right, level.Top - (12f * u));
-            float featureWidth = look.Wardrobe || look.Collection ? DesignTokens.Size.IconButton * u : 0f;
+            float featureWidth = look.Collection ? DesignTokens.Size.IconButton * u : 0f;
             var features = new Box(left, hero.Top + (40f * u), left + featureWidth, hero.Bottom - (40f * u));
             return new HomeRegions(safe, top, hero, features, level, teaserPill, play, rankRow, daily, extra);
         }

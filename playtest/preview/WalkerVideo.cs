@@ -37,7 +37,6 @@ namespace Bloomlings.Playtest.Preview
             "trails-creatures" => WalkerLook.TrailsCreatures,
             "trails-heroes" => WalkerLook.TrailsHeroes,
             "heroes-ring" => WalkerLook.HeroesWith(HeroCue.Ring),
-            "heroes-scarf" => WalkerLook.HeroesWith(HeroCue.Scarf),
             "heroes-glow" => WalkerLook.HeroesWith(HeroCue.Glow),
             "heroes-tint" => WalkerLook.HeroesWith(HeroCue.Tint),
             _ => null,
@@ -277,14 +276,14 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// <c>--hero-cues &lt;out.png&gt;</c>: the colour-cue mock of 2026-11-04: each real hero (a row) holding a cube of a material of
-        /// his family whose colour is not his own, with no cue, then a ring under his feet, a scarf, a glow and a wash in the cube's
+        /// his family whose colour is not his own, with no cue, then a ring under his feet, a glow and a wash in the cube's
         /// colour (the columns). Review material only.
         /// </summary>
         public static int HeroCues(string outPng)
         {
             const int Cell = 220;
             (Family Family, int Material)[] rows = { (Family.Sprig, 7), (Family.Bloom, 6), (Family.Drop, 4), (Family.Twig, 5) };
-            HeroCue[] cues = { HeroCue.None, HeroCue.Ring, HeroCue.Scarf, HeroCue.Glow, HeroCue.Tint };
+            HeroCue[] cues = { HeroCue.None, HeroCue.Ring, HeroCue.Glow, HeroCue.Tint };
             using var painter = new SkiaPainter(cues.Length * Cell, 2 * rows.Length * Cell, new Insets(0, 0));
             painter.BeginFrame();
             painter.FillRect(new Box(0, 0, cues.Length * Cell, 2 * rows.Length * Cell), DesignTokens.Colors.BoardSurface);

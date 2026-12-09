@@ -787,32 +787,30 @@ namespace Bloomlings.Client.Tests
         {
             Assert.That(BottomNav.Order, Is.EqualTo(new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album }));
 
-            // Which places are open: Home always; each other with its feature.
+            // Which places are open: Home and the Wardrobe's coming-soon page always; each other with its feature.
             foreach (NavPlace place in BottomNav.Order)
             {
-                Assert.That(BottomNav.IsOpen(place, HomeLook.Early), Is.EqualTo(place == NavPlace.Home), place + " on an early Home");
+                Assert.That(BottomNav.IsOpen(place, HomeLook.Early), Is.EqualTo(place == NavPlace.Home || place == NavPlace.Wardrobe), place + " on an early Home");
                 Assert.That(BottomNav.IsOpen(place, HomeLook.All), Is.True, place + " once everything is unlocked");
             }
 
             Assert.That(BottomNav.IsOpen(NavPlace.Shop, HomeLook.Early with { Store = true }), Is.True);
-            Assert.That(BottomNav.IsOpen(NavPlace.Wardrobe, HomeLook.Early with { Wardrobe = true }), Is.True);
             Assert.That(BottomNav.IsOpen(NavPlace.Leaderboard, HomeLook.Early with { Rank = true }), Is.True);
             Assert.That(BottomNav.IsOpen(NavPlace.Collection, HomeLook.Early with { Collection = true }), Is.True);
             Assert.That(BottomNav.IsOpen(NavPlace.Album, HomeLook.Early with { Album = true }), Is.True);
             Assert.That(BottomNav.IsOpen(NavPlace.Album, HomeLook.Early with { Collection = true }), Is.False, "the album opens with its own unlock");
             Assert.That(BottomNav.IsOpen(NavPlace.Shop, HomeLook.Early with { Rank = true, Collection = true }), Is.False, "one unlock opens its own place only");
-            Assert.That(BottomNav.IsOpen(NavPlace.Wardrobe, HomeLook.All with { Wardrobe = false }), Is.False);
 
             // From which level a locked place is available: the roadmap's unlocks, the Collection's first picture, Home's 1.
             Func<string, int?> roadmap = UnlockRoadmap.Default.LevelOf;
             Assert.That(BottomNav.UnlockLevel(NavPlace.Shop, roadmap), Is.EqualTo(12));
-            Assert.That(BottomNav.UnlockLevel(NavPlace.Wardrobe, roadmap), Is.EqualTo(44));
+            Assert.That(BottomNav.UnlockLevel(NavPlace.Wardrobe, roadmap), Is.EqualTo(1), "the coming-soon page opens from Level 1");
             Assert.That(BottomNav.UnlockLevel(NavPlace.Leaderboard, roadmap), Is.EqualTo(10));
             Assert.That(BottomNav.UnlockLevel(NavPlace.Collection, roadmap), Is.EqualTo(2).And.EqualTo(BottomNav.CollectionLevel));
             Assert.That(BottomNav.UnlockLevel(NavPlace.Album, roadmap), Is.EqualTo(27));
             Assert.That(BottomNav.UnlockLevel(NavPlace.Home, roadmap), Is.EqualTo(1));
             Assert.That(BottomNav.UnlockLevel(NavPlace.Shop, id => id == HomeLook.StoreUnlock ? 15 : (int?)null), Is.EqualTo(15), "the build's own roadmap decides");
-            Assert.That(BottomNav.UnlockLevel(NavPlace.Wardrobe, _ => null), Is.EqualTo(1), "an unlock the roadmap does not list counts from Level 1");
+            Assert.That(BottomNav.UnlockLevel(NavPlace.Shop, _ => null), Is.EqualTo(1), "an unlock the roadmap does not list counts from Level 1");
 
             // The screens lay the five places out whatever the look; each locked place's badge stays on its icon.
             foreach ((float w, float h, Insets insets) in Phones())

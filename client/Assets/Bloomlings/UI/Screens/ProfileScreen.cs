@@ -44,7 +44,6 @@ namespace Bloomlings.Client.UI.Screens
         private ProfileService _profile = null!;
         private WardrobeService _wardrobe = null!;
         private Func<int> _level = () => 1;
-        private Func<Family, Outfit>? _outfitOf;
         private Func<long>? _petalsSource;
         private Func<HomeLook>? _navLook;
         private bool _store;
@@ -54,8 +53,6 @@ namespace Bloomlings.Client.UI.Screens
         public bool IsOpen => _root.activeSelf;
 
         /// <param name="level">The level Home shows (the plaque's).</param>
-        /// <param name="wardrobeLevel">The level named if a future profile-item tab has no early choice.</param>
-        /// <param name="outfitOf">What the avatar's hero wears while its picture is missing (once the Wardrobe is open).</param>
         /// <param name="petals">The Petals balance for the header's pill; null hides the pill.</param>
         /// <param name="onStore">Opens the Store page from the pill's "+" (once the Store is open); null shows no "+".</param>
         /// <param name="navLook">Tells whether the Store is open (<see cref="HomeLook.Store"/>) for the pill's "+".</param>
@@ -66,14 +63,12 @@ namespace Bloomlings.Client.UI.Screens
             WardrobeService wardrobe,
             PlayerSave save,
             Func<int> level,
-            int wardrobeLevel,
-            Func<Family, Outfit>? outfitOf = null,
             Func<long>? petals = null,
             Action? onStore = null,
             Func<HomeLook>? navLook = null,
             Action? onChanged = null)
         {
-            // A full screen over Home that takes every tap, on the Wardrobe's garden, as the other pages.
+            // A full screen over Home that takes every tap, on the garden, as the other pages.
             Image shade = UiFactory.CreateImage("Profile", parent, null, Color.clear, raycast: true);
             UiFactory.Stretch(shade.rectTransform);
             var screen = shade.gameObject.AddComponent<ProfileScreen>();
@@ -83,7 +78,6 @@ namespace Bloomlings.Client.UI.Screens
             screen._save = save;
             screen._onChanged = onChanged;
             screen._level = level;
-            screen._outfitOf = outfitOf;
             screen._petalsSource = petals;
             screen._store = onStore != null;
             screen._navLook = navLook;
@@ -143,7 +137,7 @@ namespace Bloomlings.Client.UI.Screens
             // The header stays outside the content; the editor covers this page.
 
             screen._header = UiKit.PageHeader(root, Loc.T("profile.title"), screen.Hide, petals != null, onStore);
-            screen._editCard = ProfileEditCard.Create(root, profile, wardrobe, wardrobeLevel, () =>
+            screen._editCard = ProfileEditCard.Create(root, profile, wardrobe, () =>
             {
                 screen.Refresh();
                 onChanged?.Invoke();
@@ -175,7 +169,7 @@ namespace Bloomlings.Client.UI.Screens
         private void Refresh()
         {
             AvatarItem avatar = _profile.Avatar;
-            _avatar.Show(_wardrobe.Profile with { Marker = null }, _outfitOf?.Invoke(avatar.Family), avatar);
+            _avatar.Show(_wardrobe.Profile with { Marker = null }, avatar);
             _name.text = NameOf(_profile);
             _id.text = Loc.F("profile.id", _profile.ShortId);
             _joined.text = Loc.F("profile.joined", _profile.JoinedMonth);

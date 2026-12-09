@@ -1,0 +1,110 @@
+{
+ "note": "The eight stock hero frames the game ships since the owner removed the 3D Wardrobe on 2026-12-09 (archive/wardrobe-3d/). Each is one output of its family bake (front) or the Home bake (home), unchanged; check.mjs verifies them and that StockHeroArt.cs (data) gives each its crop.",
+ "data": "client/Assets/Bloomlings/UI/Design/StockHeroArt.cs",
+ "frames": [
+  {
+   "family": "sprig",
+   "view": "front",
+   "file": "sprigv2-base-hairleafy.png",
+   "sha256": "c3d0d7200685130ef49a09c6e03589bcc42b6ae3337423b3bf68b59a6eccfbc8",
+   "crop": [
+    60,
+    31,
+    316,
+    424
+   ],
+   "bake": "tools/heroanim/sprig-v2.json"
+  },
+  {
+   "family": "bloom",
+   "view": "front",
+   "file": "bloomv2-base-hairpetals.png",
+   "sha256": "a7e997b78e7356e04ee02c5f9f30eb5fddda54ff70313aa909733d2fab3d7efe",
+   "crop": [
+    55,
+    19,
+    338,
+    436
+   ],
+   "bake": "tools/heroanim/bloom-v2.json"
+  },
+  {
+   "family": "drop",
+   "view": "front",
+   "file": "dropv2-base-nativedrop.png",
+   "sha256": "ed48be7f85422ea0a62a54352dd9c8e1fcc71ae230567c9fc85dee93119a43a3",
+   "crop": [
+    100,
+    74,
+    250,
+    381
+   ],
+   "bake": "tools/heroanim/drop-v2.json"
+  },
+  {
+   "family": "twig",
+   "view": "front",
+   "file": "twigv2-base-pumpkinhat.png",
+   "sha256": "ab1aeea5cf32d682bfcafe6fb84e265b9252484cdfdc51eb60f85032d54c1617",
+   "crop": [
+    78,
+    11,
+    292,
+    444
+   ],
+   "bake": "tools/heroanim/twig-v2.json"
+  },
+  {
+   "family": "sprig",
+   "view": "home",
+   "file": "homehero-sprig-001.png",
+   "sha256": "c23a132de72a37e14b6b1449c9c690dd0fa88a6e726f170b9417ec7e9dbcc2fb",
+   "crop": [
+    74,
+    31,
+    289,
+    424
+   ],
+   "bake": "tools/heroanim/home-heroes.json"
+  },
+  {
+   "family": "bloom",
+   "view": "home",
+   "file": "homehero-bloom-001.png",
+   "sha256": "a7e997b78e7356e04ee02c5f9f30eb5fddda54ff70313aa909733d2fab3d7efe",
+   "crop": [
+    55,
+    19,
+    338,
+    436
+   ],
+   "bake": "tools/heroanim/home-heroes.json"
+  },
+  {
+   "family": "drop",
+   "view": "home",
+   "file": "homehero-drop-000.png",
+   "sha256": "5e39334ea0526187e5a116614385774fe77cad1e0aa619d0caba40c493aac144",
+   "crop": [
+    94,
+    74,
+    246,
+    381
+   ],
+   "bake": "tools/heroanim/home-heroes.json"
+  },
+  {
+   "family": "twig",
+   "view": "home",
+   "file": "homehero-twig-001.png",
+   "sha256": "e5e2edfcedaf732ab4db3e9312dd40a595d210e76f6a80b8b285371dd236f332",
+   "crop": [
+    81,
+    11,
+    283,
+    444
+   ],
+   "bake": "tools/heroanim/home-heroes.json"
+  }
+ ]
+}

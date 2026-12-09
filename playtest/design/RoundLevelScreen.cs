@@ -105,8 +105,6 @@ namespace Bloomlings.Playtest.Design
 
         public PlaytestMeta Meta => _app.Meta;
 
-        /// <summary>The player's equipped outfit for <paramref name="family"/>: a latch's hero wears it (spec 006 FR-068, the owner's look of 2026-11-02).</summary>
-        public Outfit? OutfitOf(Family family) => Meta.Wardrobe.OutfitOf(family);
 
         public DesignApp App => _app;
 

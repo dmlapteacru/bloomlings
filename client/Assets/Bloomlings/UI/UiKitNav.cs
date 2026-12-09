@@ -184,6 +184,7 @@ namespace Bloomlings.Client.UI
         private Image _icon = null!;
         private TextMeshProUGUI _message = null!;
         private TextMeshProUGUI _hint = null!;
+        private RectTransform _badge = null!;
         private bool _owner;
 
         /// <summary>The message's label ("Available from level N").</summary>
@@ -196,6 +197,7 @@ namespace Bloomlings.Client.UI
             _icon = UiFactory.CreateImage("Icon", root, null, Color.white);
             _icon.raycastTarget = false;
             RectTransform badge = UiKit.LockBadge("Lock", root);
+            _badge = badge;
             _message = UiKit.KitLabel("Message", root, string.Empty, T.Title, TextLook.Plain(C.InkBrown));
             _hint = UiKit.KitLabel("Hint", root, Loc.T("locked.hint"), T.Body, TextLook.Plain(C.InkBrownSoft));
             _message.raycastTarget = false;
@@ -217,9 +219,23 @@ namespace Bloomlings.Client.UI
         /// <summary>Shows the notice of <paramref name="place"/>, available from <paramref name="level"/> (<see cref="Design.BottomNav.UnlockLevel"/>).</summary>
         public void Show(NavPlace place, int level)
         {
+            _badge.gameObject.SetActive(true);
             _owner = UiKit.SetNavIcon(_icon, place);
             _message.text = Loc.F("locked.message", NumberText.Group(level));
             _hint.text = Loc.T("locked.hint");
+            _layout.Apply();
+        }
+
+        /// <summary>
+        /// The same notice saying what <paramref name="place"/> is coming soon, without the padlock: the Wardrobe's page since the
+        /// 3D Wardrobe was removed (the owner, 2026-12-09): "New looks are coming soon!" (<c>wardrobe.soon_message</c>).
+        /// </summary>
+        public void ShowSoon(NavPlace place)
+        {
+            _badge.gameObject.SetActive(false);
+            _owner = UiKit.SetNavIcon(_icon, place);
+            _message.text = Loc.T("wardrobe.soon_message");
+            _hint.text = Loc.T("wardrobe.soon_hint");
             _layout.Apply();
         }
 

@@ -55,7 +55,13 @@ namespace Bloomlings.Client.Services.Save
     {
         private static readonly string[] BoosterNames = { "extraSlot", "shuffle", "return", "bloomBurst" };
 
-        private static readonly string[] CosmeticsOwners = { "sprig", "bloom", "drop", "twig", CosmeticsData.ProfileOwner, CosmeticsData.BoardOwner };
+        /// <summary>
+        /// The heroes' family outfit slots of the removed 3D-hero Wardrobe (2026-12-09, no save migration): an older save
+        /// that still holds them reads without them, and they are never written.
+        /// </summary>
+        private static readonly string[] RemovedOutfitOwners = { "sprig", "bloom", "drop", "twig" };
+
+        private static readonly string[] CosmeticsOwners = { CosmeticsData.ProfileOwner, CosmeticsData.BoardOwner, "sprig", "bloom", "drop", "twig" };
 
         public static PlayerSave Read(string json, SaveMigrations? migrations = null) =>
             Read(JsonDoc.ParseObject(json, "save"), migrations);
@@ -146,18 +152,8 @@ namespace Bloomlings.Client.Services.Save
             foreach (JProperty owner in equipped.Properties())
             {
                 string path = "cosmetics.equipped." + owner.Name;
-                if (owner.Value.Type == JTokenType.String && owner.Name != CosmeticsData.ProfileOwner && owner.Name != CosmeticsData.BoardOwner)
+                if (Array.IndexOf(RemovedOutfitOwners, owner.Name) >= 0)
                 {
-                    // Early saves held one item per family: its slot is the kind its id names.
-                    string id = JsonDoc.String(owner.Value, path);
-                    int dot = id.IndexOf('.');
-                    string kind = dot > 0 ? id.Substring(0, dot) : string.Empty;
-                    if (Array.IndexOf(CosmeticsData.KindsOf(owner.Name), kind) < 0)
-                    {
-                        throw new ContentFormatException(path, $"'{id}' is not a worn cosmetic");
-                    }
-
-                    save.Cosmetics.Equipped[CosmeticsData.Slot(owner.Name, kind)] = id;
                     continue;
                 }
 

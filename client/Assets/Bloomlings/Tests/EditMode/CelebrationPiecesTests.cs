@@ -66,21 +66,5 @@ namespace Bloomlings.Client.Tests
             Assert.That(group.Top + (group.Height * CharacterArt.GroupHeadShare), Is.GreaterThanOrEqualTo(stage.Top - 0.5f), "the heads stay in the stage");
             Assert.That(raysY, Is.LessThan(feet), "the rays turn behind the heroes' bodies");
         }
-
-        [Test]
-        public void TheOutfitCard_KeepsThePillsRoom_AndItsWellAbove()
-        {
-            var box = new Box(0f, 0f, 300f, 400f);
-            Box card = OutfitCardView.CardBox(box, pillRoom: true);
-            Assert.That(card.Height, Is.EqualTo(400f / (1f + (0.6f * OutfitCardView.PillShare))).Within(0.01f));
-            Assert.That(OutfitCardView.CardBox(box, pillRoom: false), Is.EqualTo(box));
-            // The well on the face's top in the card's thin wooden rim (spec 005 FR-047), 5.5% of the card's width in.
-            Box well = OutfitCardView.WellBox(box, pillRoom: false);
-            Box face = CardLook.TileTop(box);
-            Assert.That(well.Left, Is.EqualTo(face.Left + (300f * 0.055f)).Within(0.01f));
-            Assert.That(well.Width, Is.EqualTo(face.Width - (2f * 300f * 0.055f)).Within(0.01f));
-            Assert.That(well.Height, Is.EqualTo(face.Height * 0.64f).Within(0.01f), "the well is 64% of the face");
-            Assert.That(well.Bottom, Is.LessThan(face.Bottom), "the name has room below the well");
-        }
     }
 }

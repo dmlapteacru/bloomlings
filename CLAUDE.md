@@ -53,7 +53,7 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   are hidden pods, links, the Sprig bridge, hidden cells (`cells`, introduced on L51/L53 without a popup; never with hidden
   pods) and the latch with its key (`latch`, `latches` of `round-level.v1`, introduced on L61/L63 with an
   explanation popup and a reminder; spec 006 FR-068; the owner's look of 2026-11-02: while closed the held pod is not
-  drawn and the hero of its colour (Sprig, Bloom, Drop or Twig, in the player's outfit; Twig for a hidden pod) stands in
+  drawn and the hero of its colour (Sprig, Bloom, Drop or Twig, in its stock look; Twig for a hidden pod) stands in
   its place holding a padlock in that colour (`RoundLook.LatchFamily`, `HeroFit`, `LatchHeroView`); the key in the same
   colour stands upright on its tip, hovering over its cell and turning; on `latchOpen` it flies to the keyhole, the
   padlock opens and the hero steps aside, `LatchOpenUs` 0.9 s), the Drop water channel (`canal`, `board.channel`, introduced on
@@ -115,8 +115,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   its meta layer runs progression and economy.
 - `dotnet run --project playtest/preview` renders the full playtest's designed screens (spec 002) for every design
   board frame (1–17, plus extras 18–32: themes, Settings, Collection picture, 21 a booster's guided demo, boosters in
-  use, the Bloomlings sheet, 25 the reference-look kit, 26 the Store cosmetics, 27 the Wardrobe, 28 Home's animated heroes
-  in outfits, the bottom menu's locked places: 29 the locked Store page, 30 the locked Wardrobe, 31 the locked
+  use, the Bloomlings sheet, 25 the reference-look kit, 27 the Wardrobe's coming-soon page, 28 Home's animated heroes
+  in their stock look, the bottom menu's locked places: 29 the locked Store page, 30 the Wardrobe page at L15, 31 the locked
   Leaderboard page, and 32 the Remove Ads card of Home's No Ads scene; and the guided spotlights 33–38: the entry, the
   first tap, the blocked entry, the kept charge, Return's slot, Bloom Burst's tiles; the profile 39–41: the page, the
   edit card's avatars, its name and frames; and the Store's Animations 42–43: the clearing styles' live previews, then
@@ -213,7 +213,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   2D character whose whole shape is its symbol, with a face (happy, asleep in the stack, worried when stuck, blank under
   a worn expression), as the walking Bloomlings and on the Bloomlings sheet (since spec 005, pods, slots and board
   tiles show candy tiles instead); the four families are 3D heroes on the meta screens only (splash, Home, win and
-  milestone cards, Wardrobe, profile). `tools/artgen` (SkiaSharp
+  milestone cards, profile). `tools/artgen` (SkiaSharp
   vector drawing and a CPU raymarcher, not in the solution) writes them as PNG files with a `manifest.json` into
   `client/Assets/Bloomlings/Art/Characters/Resources/Characters/`: `dotnet run --project tools/artgen -- build`
   (about 10 minutes for the 3D set; `--only 2d` takes a second), `-- check` (must pass before committing art changes),
@@ -302,17 +302,18 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the bald base: `tools/heroanim/references/twig-v2/README.md`. SprigHeroV2 is the new modular Sprig preview:
   `tools/heroanim/models/sprig-v2/README.md` (13 fitted items; stock HairLeafy, never bald in game; scarf garment fits).
   BloomHeroV2 is the accepted modular Bloom: `tools/heroanim/models/bloom-v2/README.md` (15 fitted items;
-  stock HairPetals, never bald; two interchangeable scarves, knitted scarf garment fits). DropHeroV2 is the accepted modular Drop; its final FBX handoff, fitted parts and source records are in `models/drop-v2/`. Wardrobe uses Head / Face / Body / Accessories, with category-local
-  Default and independent saved slots. Shelf cards always preview only their own item on the stock hero; fitting changes
-  only the main stand, never neighboring shelf previews. Cosmetics has been removed from Shop by owner request; equipment lives only in Wardrobe.
-  Twig has 12 fitted items: seven Head choices, one Glasses, three Clothes, one Neck; `models/twig-v2/ITEMS.md` lists IDs.
-  Stock Twig always wears the Acorn Hat, including fresh / removed / Default states; the bald base is for modeling only.
-  Sprig modular-base generation reference: `tools/heroanim/references/sprig-v2/README.md`.
-  The latest source includes four additional FBXs alongside the original ZIP. Clothes saves independently; 35
-  sprites cover 128 outfits. Warm brown eyewear / Panama materials: `tools/heroanim/twig-v2-look.json`.
+  stock HairPetals, never bald; two interchangeable scarves, knitted scarf garment fits). DropHeroV2 is the accepted modular Drop; its final FBX handoff, fitted parts and source records are in `models/drop-v2/`.
+  **The 3D-hero Wardrobe is out of the game (the owner, 2026-12-09): "remove it all, keep it in the repo".** Its outfit
+  items, prices, shelves, equipping, saved outfit slots, outfit frames (1240 PNGs), kit data, screens, tests and add-on
+  bakes are in `archive/wardrobe-3d/` (its README says what bringing it back needs). Heroes always show their stock look:
+  the eight frames of `tools/heroanim/stock-heroes.json` (a front and a Home view per family; the kit's `StockHeroArt`),
+  stock Twig in the Acorn Hat; the bald base is for modeling only. The bottom menu keeps its Wardrobe place, a "New
+  looks are coming soon!" page in the locked page's look (`wardrobe.soon_message`); the profile's frames and badges stay
+  (`WardrobeService` / `CosmeticCatalog` now hold profile items only). `node tools/heroanim/bake.mjs` refuses; the
+  models, references and family bake records stay as provenance. Sprig modular-base generation reference:
+  `tools/heroanim/references/sprig-v2/README.md`. Warm brown eyewear / Panama materials: `tools/heroanim/twig-v2-look.json`.
   Meta screens use static 2D renders plus breathing; skeletal actions / action selection remain separate future work.
-  Old model meshes, motion libraries, prototype helpers and the old Hero lab are removed from the current tree.
-  The bake entry point publishes only the four accepted V2 families. Old item IDs resolve compatibly (flower cap → Panama). The three Twig
+  Old model meshes, motion libraries, prototype helpers and the old Hero lab are removed from the current tree. The three Twig
   avatar IDs, medal and solo / group fallback art use V2. L2000 mosaic is deliberately unchanged by owner request.
   The owner's Blender project remains the sole editable master; no second maintained `.blend`.
   Home layers and backgrounds remain recorded in `tools/heroanim/layers.json` / `backdrops.json`. Runtime remains
@@ -330,7 +331,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `UiKit.RaisedPlate`; `GardenLook.IconRadiusShare`, `IconRimShare`; FR-044, below); they were circles. Five drawn rounded-square frames (`ProfileFrames`,
   `UiRaster.ProfileFrame`: Wooden Frame, Leaf Frame, Flower Wreath, Stone Frame, Golden Ribbon; their catalog ids keep
   the `_ring` names) are the cosmetic catalog's `free` items: everyone's from Level 1 with no save entry
-  (`WardrobeService.Owns`), listed first in the Frame tab before the Wardrobe opens too, never a default frame. The
+  (`WardrobeService.Owns`), listed first in the Frame tab, never a default frame. The
   data is engine-free in `client/Assets/Bloomlings/Meta/Profile/` (`ProfileService`,
   `ProfileEditor`, linked into the playtest); the save keeps bought avatars in `cosmetics.owned`, the shown one in
   `cosmetics.equipped.profile.avatar`, the name and joining day in the optional `profile` section. The name stays on

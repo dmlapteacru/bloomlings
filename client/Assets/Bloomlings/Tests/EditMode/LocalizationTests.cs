@@ -65,22 +65,6 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void KeysBuiltFromAFamily_AreInTheEnglishTable()
-        {
-            // The Wardrobe and the Store's cosmetics build these keys from WardrobeService.FamilyKey, and the Wardrobe's
-            // Profile tab from "profile".
-            Dictionary<string, string> english = English;
-            var missing = new List<string>();
-            foreach (string key in WardrobeService.Families.Select(WardrobeService.FamilyKey))
-            {
-                missing.AddRange(new[] { "family." + key, "wardrobe.role." + key, "wardrobe.about." + key }.Where(k => !english.ContainsKey(k)));
-            }
-
-            missing.AddRange(new[] { "wardrobe.role.profile", "wardrobe.about.profile", "wardrobe.tab_profile" }.Where(k => !english.ContainsKey(k)));
-            Assert.That(missing, Is.Empty);
-        }
-
-        [Test]
         public void NoPlayerFacingLiteral_IsLeftInTheUi()
         {
             var patterns = new[]
@@ -135,24 +119,12 @@ namespace Bloomlings.Client.Tests
             }
         }
 
-        /// <summary>
-        /// The Wardrobe and the Store build these keys from <see cref="WardrobeService.FamilyKey"/>, so the key check above
-        /// cannot see them: every family has its name, its role and its line, and the profile tab its role and line.
-        /// </summary>
+        /// <summary>The Wardrobe's place says new looks are coming soon since the 3D Wardrobe's removal (2026-12-09).</summary>
         [Test]
-        public void EnglishTable_NamesEveryFamily_AndTheProfile()
+        public void EnglishTable_HasTheWardrobesComingSoonPage()
         {
             Dictionary<string, string> english = English;
-            var keys = new List<string> { "wardrobe.role.profile", "wardrobe.about.profile" };
-            foreach (Family family in (Family[])System.Enum.GetValues(typeof(Family)))
-            {
-                string key = WardrobeService.FamilyKey(family);
-                keys.Add("family." + key);
-                keys.Add("wardrobe.role." + key);
-                keys.Add("wardrobe.about." + key);
-            }
-
-            Assert.That(keys.Where(k => !english.ContainsKey(k)), Is.Empty);
+            Assert.That(new[] { "wardrobe.title", "wardrobe.soon_message", "wardrobe.soon_hint" }.Where(k => !english.ContainsKey(k)), Is.Empty);
         }
 
         [Test]

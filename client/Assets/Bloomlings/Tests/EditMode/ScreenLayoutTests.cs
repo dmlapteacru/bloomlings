@@ -51,7 +51,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void Home_KeepsItsOrder_AndCollapsesLockedFeatures()
         {
-            var full = new HomeLook(true, true, true, true, true, true, true, true);
+            var full = new HomeLook(true, true, true, true, true, true);
             foreach ((float w, float h, Insets insets) in Phones())
             {
                 foreach (HomeLook look in new[] { HomeLook.Early, full })

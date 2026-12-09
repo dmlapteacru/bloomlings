@@ -139,6 +139,29 @@ namespace Bloomlings.Playtest.Design
                 panel.CanCancelPurchase ? panel.CancelPurchase : app.CloseOverlay, Kit.Pop(since), action, price, panel.CanCancelPurchase ? "purchase.cancel_pending" : price ? "common.cancel" : "common.close");
         }
 
+        /// <summary>
+        /// A profile item's picture in a purchase's <paramref name="well"/>: a frame drawn round an empty disc, a badge as
+        /// the profile shows it, else its catalog shape in its tint.
+        /// </summary>
+        public static void ItemPicture(IPainter p, Box well, CosmeticItem item)
+        {
+            float size = Math.Min(well.Width, well.Height) * 0.8f;
+            Box mark = Box.FromCenter(well.CenterX, well.CenterY, size, size);
+            switch (item.Kind)
+            {
+                case CosmeticKind.Frame:
+                    Kit.Frame(p, mark.Inset(size * 0.12f), item);
+                    return;
+                case CosmeticKind.Badge:
+                    ProfileGamePainter.Badge(p, mark, item);
+                    return;
+                default:
+                    string shape = ShapeLibrary.CosmeticId(item.Shape);
+                    p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", mark.Inset(size * 0.08f), Visuals.Tint(item));
+                    return;
+            }
+        }
+
         /// <summary>An item's player-facing name (<c>cosmetic.{id}</c> in the string table), else its catalog name.</summary>
         public static string ItemName(CosmeticItem item) =>
             item.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix, StringComparison.Ordinal)

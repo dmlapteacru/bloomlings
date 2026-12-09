@@ -206,22 +206,10 @@ namespace Bloomlings.Client.Gameplay.Rounds
             // The end screens, then the pause card over them (as the legacy level: Pause stays usable during a jam).
             _win = WinScreen.Create(_root, Next);
             _milestoneCard = MilestoneCard.Create(_root, Next);
-            WardrobeService? wardrobe = Service<WardrobeService>();
-            if (wardrobe != null)
-            {
-                _win.OutfitOf = wardrobe.OutfitOf;
-                _milestoneCard.OutfitOf = wardrobe.OutfitOf;
-                _tray.OutfitOf = wardrobe.OutfitOf;
-            }
-
             _jam = JamScreen.Create(_root, RestartFromJam, OnRecovery, _hud.TopBar);
             _pause = PauseScreen.Create(_root, ClosePause, RestartFromPause, Leave, OpenSettings);
             _banner = DifficultyBanner.Create(_root);
             _intro = RoundIntroCardView.Create(_root);
-            if (wardrobe != null)
-            {
-                _intro.OutfitOf = wardrobe.OutfitOf;
-            }
             _guide = GuideOverlay.Create(_root);
 
             // Let the canvas scaler size the layout before the board measures its area.

@@ -8,9 +8,11 @@ const remote = read('backend/remote-config/defaults.json').keys;
 const roadmap = read('content/roadmap/unlock-roadmap.json').entries;
 const level = id => { const row = roadmap.find(e => e.unlockId === id); if (!row) throw Error(id); return row.level; };
 const value = key => { const v = remote[key]?.default; if (!Number.isSafeInteger(v) || v < 0) throw Error(key); return v; };
+// The profile cosmetics (frames, badges, markers; the 3D-hero Wardrobe's outfits left the game on 2026-12-09). A free
+// frame is everyone's from Level 1; the others keep the level of the former Wardrobe unlock (system.wardrobe, L44, still
+// in the shared roadmap), where milestone frames and badges first appear.
 const cosmetics = Object.fromEntries(read('client/Assets/Bloomlings/Meta/Wardrobe/Resources/CosmeticCatalog.json').items
-  .filter(i => !i.retired && !i.defaultLook)
-  .map(i => [i.id, { price: i.price || 0, free: i.free === true, minLevel: i.free && !i.metaOnly ? 1 : Math.max(level('system.wardrobe'), i.unlockLevel || 0) }]));
+  .map(i => [i.id, { price: i.price || 0, free: i.free === true, minLevel: i.free ? 1 : level('system.wardrobe') }]));
 // Existing avatar/clearing catalogs are C# tables. Extract their finite declarations and fail if the
 // expected shape changes; --check in tests prevents publishing a server/client price mismatch.
 const avatarSource = fs.readFileSync(path.join(root,'client/Assets/Bloomlings/Meta/Profile/AvatarCatalog.cs'),'utf8');
@@ -49,7 +51,7 @@ const publicCatalog={version:catalog.version,cosmetics:catalog.cosmetics,booster
 outputs.set('client/Assets/Bloomlings/Services/Economy/Resources/ServerEconomyCatalog.json',JSON.stringify(publicCatalog,null,2)+'\n');
 const core=require('../../backend/economy/core.js');
 const initial=core.emptyState('alice',catalog);initial.petals=10000;initial.highestCompletedLevel=100;
-const operation={kind:'buy_cosmetic',installationId:'fixture-phone',sequence:1,catalogVersion:catalog.version,itemId:'hat.twig_nightcap'};
+const operation={kind:'buy_cosmetic',installationId:'fixture-phone',sequence:1,catalogVersion:catalog.version,itemId:'frame.bramble'};
 const applied=core.execute(initial,operation,catalog,null,Date.UTC(2026,9,22));
 outputs.set('backend/tests/fixtures/economy-client.json',JSON.stringify({
   catalog:publicCatalog,initialState:core.snapshot(initial),operation,

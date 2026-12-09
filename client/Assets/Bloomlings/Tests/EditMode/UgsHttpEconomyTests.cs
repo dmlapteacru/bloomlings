@@ -77,7 +77,7 @@ namespace Bloomlings.Client.Tests
             };
             using var transport = new UgsHttpEconomyTransport(Project, session, handler); EconomyReply? reply = null;
             Run(transport.Execute("alice", session.SessionVersion, original, value => reply = value));
-            Assert.That(reply!.Consumed, Is.True); Assert.That(reply.State!.Petals, Is.EqualTo(9350)); Assert.That(handler.Calls, Is.EqualTo(1));
+            Assert.That(reply!.Consumed, Is.True); Assert.That(reply.State!.Petals, Is.EqualTo(9650)); Assert.That(handler.Calls, Is.EqualTo(1));
         }
         [TestCase(401)] [TestCase(429)] [TestCase(500)] [TestCase(302)]
         public void HttpErrorsNeverBecomeAcknowledgementsOrTriggerAutomaticRetries(int status)

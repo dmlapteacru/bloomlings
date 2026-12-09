@@ -20,8 +20,8 @@ namespace Bloomlings.Client.UI.Screens
     /// <summary>
     /// What Home shows (FR-058), with the long-run features once unlocked (US7): the unlocks also decide which of the bottom
     /// menu's places are open (spec 005 FR-030: all five show, a locked one with a padlock; the rank shows on the
-    /// Leaderboard page it opens). <see cref="Profile"/> and <see cref="AvatarOutfit"/> dress the header's profile avatar
-    /// (its frame and badge; what the pictured hero wears, once the Wardrobe is open). The promo scenes (spec 005 FR-032):
+    /// Leaderboard page it opens). <see cref="Profile"/> dresses the header's profile avatar
+    /// (its frame and badge). The promo scenes (spec 005 FR-032):
     /// <see cref="NoAdsPromo"/> until Remove Ads is owned, <see cref="DailyRewardPromo"/> once the Daily Reward is unlocked,
     /// calling for attention while <see cref="DailyRewardWaiting"/> (a step of today's can be claimed), and wearing the "!"
     /// while <see cref="DailyRewardBadge"/> (a step waits and the card was not opened today; spec 005 FR-050).
@@ -35,16 +35,13 @@ namespace Bloomlings.Client.UI.Screens
         int? LevelsToMilestone,
         bool DailyChallengeAvailable = false,
         bool DailyChallengeDone = false,
-        bool WardrobeAvailable = false,
         bool CollectionAvailable = false,
         Color? Background = null,
         bool LevelAvailable = true,
         Color? Accent = null,
         BackgroundTheme? Theme = null,
         int DailyChallengePetals = 0,
-        Func<Family, Outfit?>? OutfitOf = null,
         ProfileLook? Profile = null,
-        Outfit? AvatarOutfit = null,
         bool NoAdsPromo = false,
         bool DailyRewardPromo = false,
         bool DailyRewardWaiting = false,
@@ -81,9 +78,8 @@ namespace Bloomlings.Client.UI.Screens
     /// <see cref="HomeLayersView"/>: Sprig at the left, Bloom behind the lotus, Drop at the right back, Twig at the right
     /// front), each idling and taking turns to react, reacting at once to a tap, with petals drifting over them once
     /// Settings switches them on (off by default since 2026-10-05), in the blurred garden (FR-036); without
-    /// the picture, the drawn diorama (the stone ring, the lotus fountain and the four still heroes), where the player's
-    /// hero (<see cref="ProfileAvatar.HeroFamily"/>) stands at the left front. Once the Wardrobe is open (L44) each hero
-    /// wears its outfit.</description></item>
+    /// the picture, the drawn diorama (the stone ring, the lotus fountain and the four still heroes), Sprig at the left
+    /// front. Every hero shows its stock look (<see cref="StockHeroArt"/>).</description></item>
     /// <item><description>The promo scenes under the header (spec 005 FR-032, FR-036, <see cref="HomePromoView"/>): No Ads
     /// at the left until Remove Ads is owned (a tap opens the Remove Ads card), the Daily Reward at the right once unlocked
     /// (L7; a tap opens its card, and it calls for attention only while today's reward waits), each the owner's animated
@@ -94,7 +90,7 @@ namespace Bloomlings.Client.UI.Screens
     /// the optional free-booster ad offer as a cream "Free" pill beside it.</description></item>
     /// <item><description>The bottom menu (spec 005 FR-030, <see cref="BottomNavView"/>): the wooden bar with its five
     /// places always shown (the Shop, the Wardrobe, Home, the Leaderboard and the Collection; the Shop open from L12, the
-    /// Wardrobe from L44, the Leaderboard from L10, the Collection once a picture is won, a locked one with a padlock
+    /// Wardrobe's coming-soon page always, the Leaderboard from L10, the Collection once a picture is won, a locked one with a padlock
     /// badge), Home in the raised medallion. It replaced Home's Store, Wardrobe (the profile avatar) and Collection side
     /// buttons and the rank pill (the owner's requests of 2026-10-04).</description></item>
     /// </list>
@@ -233,13 +229,12 @@ namespace Bloomlings.Client.UI.Screens
 
         /// <summary>
         /// What a system's Home demo points at (roadmap L10–L100), or null while it is not on screen: the bottom menu's
-        /// Leaderboard, Shop and Wardrobe places (spec 005 FR-030), the Daily Challenge button and the milestone teaser.
+        /// Leaderboard, Shop and Album places (spec 005 FR-030), the Daily Challenge button and the milestone teaser.
         /// </summary>
         public RectTransform? DemoTarget(string unlockId) => unlockId switch
         {
             "system.leaderboard" => _nav.PlaceRect(NavPlace.Leaderboard),
             "system.store" => _nav.PlaceRect(NavPlace.Shop),
-            "system.wardrobe" => _nav.PlaceRect(NavPlace.Wardrobe),
             "system.album" => _nav.PlaceRect(NavPlace.Album),
             "system.daily_challenge" => Visible(_daily),
             "system.milestone_25" => Visible(_teaser.gameObject),
@@ -254,8 +249,6 @@ namespace Bloomlings.Client.UI.Screens
         private HomeLook LookOf(HomeModel model) => new HomeLook(
             Store: model.StoreUnlocked,
             Teaser: model.NextMilestoneLevel.HasValue,
-            Hero: model.WardrobeAvailable,
-            Wardrobe: model.WardrobeAvailable,
             Collection: model.CollectionAvailable,
             Rank: model.LeaderboardUnlocked,
             DailyChallenge: model.DailyChallengeAvailable,
@@ -281,8 +274,8 @@ namespace Bloomlings.Client.UI.Screens
             UiKit.PlaceBox(_profileBadge.rectTransform,AvatarLook.Badge(r.Avatar),profileBounds);
 
             // The four heroes (frames 2 and 3): on the owner's layered fountain, or around the drawn diorama's lotus
-            // fountain with the player's hero at the left front; once the Wardrobe is open each in its outfit.
-            _stage.Place(r.Diorama, screen, BackdropScene.Home, outfitOf: model.OutfitOf, front: look.Hero ? ProfileAvatar.HeroFamily : Family.Sprig);
+            // fountain, each in its stock look.
+            _stage.Place(r.Diorama, screen, BackdropScene.Home);
 
             // The promo scenes under the header, and the Daily Challenge, the right column's first side button, under the
             // Daily Reward's scene.
@@ -320,7 +313,7 @@ namespace Bloomlings.Client.UI.Screens
             _petals.Show(model.Petals, model.StoreUnlocked);
 
             // The avatar shows the profile's frame and badge (the leaderboard marker stays on the Leaderboard page).
-            _avatar.Show(model.Profile == null ? null : model.Profile with { Marker = null, Badge=null }, model.AvatarOutfit, model.Avatar);
+            _avatar.Show(model.Profile == null ? null : model.Profile with { Marker = null, Badge=null }, model.Avatar);
             _profileBadge.gameObject.SetActive(model.Profile?.Badge!=null);
             if(model.Profile?.Badge!=null){_profileBadge.sprite=ProfileGameView.Badge(model.Profile.Badge);_profileBadge.color=ProfileGameView.BadgeColor(model.Profile.Badge);}
             _daily.SetActive(model.DailyChallengeAvailable);
