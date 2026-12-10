@@ -13,8 +13,9 @@ namespace Bloomlings.Content.Rounds
     /// </summary>
     public sealed class RoundPicture
     {
-        /// <summary>The largest picture side (44); the board adds a ring and a wall on each side (48).</summary>
-        public const int MaxSide = 44;
+        /// <summary>The largest picture side (60, the event large scenes, the owner, 2026-12-10); the board adds a ring and
+        /// a wall on each side (64).</summary>
+        public const int MaxSide = 60;
 
         public RoundPicture(
             string id,

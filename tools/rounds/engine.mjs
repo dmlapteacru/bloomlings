@@ -4,7 +4,8 @@
 // - slot positions of §1: a single pod takes the first free place, a release leaves a hole, only an accepted group
 //   compacts to the left;
 // - a group is available when no other pod stands before any of its members (§8: members may stand over each other);
-// - boards up to 48×48 with the frame (pictures up to 1400 cells, §2);
+// - boards up to 64×64 with the frame (calendar pictures up to 1400 cells, §2; the event large scenes up to 60×60, the
+//   owner, 2026-12-10);
 // - 4 or 5 places (§1; the repair of the fifth place, §8, is not played yet).
 // Mechanics it plays: hidden pods (reveal on reaching the top), linked groups, Sprig's bridge, hidden cells (a «?» cell
 // reveals when it gets an open neighbour reachable from an entry, 17 §8; rules.cjs revealCells), the latch with its acorn

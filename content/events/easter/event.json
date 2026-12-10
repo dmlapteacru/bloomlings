@@ -34,9 +34,35 @@
   "P9327",
   "P9328",
   "P9329",
-  "P9330"
+  "P9330",
+  "P9331",
+  "P9332",
+  "P9333",
+  "P9334",
+  "P9335",
+  "P9336",
+  "P9337",
+  "P9338",
+  "P9339",
+  "P9340",
+  "P9341",
+  "P9342",
+  "P9343",
+  "P9344",
+  "P9345",
+  "P9346",
+  "P9347",
+  "P9348",
+  "P9349",
+  "P9350",
+  "P9351",
+  "P9352",
+  "P9353",
+  "P9354",
+  "P9355"
  ],
  "palettes": [
-  "content/experiments/egg-trail-2/palette.json"
+  "content/experiments/egg-trail-2/palette.json",
+  "content/events/easter/palette-large.json"
  ]
 }

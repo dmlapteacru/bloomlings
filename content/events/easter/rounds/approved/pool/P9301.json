@@ -1,7 +1,7 @@
 {
  "code": "P9301",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0002",
  "version": 1,
  "title": "Яйцо на подставке",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

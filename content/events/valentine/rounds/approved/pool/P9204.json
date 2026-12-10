@@ -1,7 +1,7 @@
 {
  "code": "P9204",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0006",
  "version": 1,
  "title": "Подарок-сердце",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

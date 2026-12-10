@@ -1,7 +1,7 @@
 {
  "code": "P9015",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0016",
  "version": 1,
  "title": "Фестивальные фонарики",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

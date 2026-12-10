@@ -1,7 +1,7 @@
 {
  "code": "P9221",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0022",
  "version": 1,
  "title": "Сердце-пазл",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

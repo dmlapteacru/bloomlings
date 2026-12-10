@@ -1,7 +1,7 @@
 {
  "code": "P9112",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0033",
  "version": 1,
  "title": "Стрекоза",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

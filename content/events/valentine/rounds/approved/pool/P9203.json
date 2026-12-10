@@ -1,7 +1,7 @@
 {
  "code": "P9203",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0002",
  "version": 1,
  "title": "Шарик-сердце",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

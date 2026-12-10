@@ -1,7 +1,7 @@
 {
  "code": "P9107",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0029",
  "version": 1,
  "title": "Спасательный круг",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

@@ -1,7 +1,7 @@
 {
  "code": "P9224",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0023",
  "version": 1,
  "title": "Дерево любви",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

@@ -1,7 +1,7 @@
 {
  "code": "P9206",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0003",
  "version": 1,
  "title": "Роза",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

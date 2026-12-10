@@ -1,7 +1,7 @@
 {
  "code": "P9202",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0001",
  "version": 1,
  "title": "Два сердца",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

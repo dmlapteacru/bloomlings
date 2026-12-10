@@ -1,7 +1,7 @@
 {
  "code": "P9116",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0035",
  "version": 1,
  "title": "Попкорн",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

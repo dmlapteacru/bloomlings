@@ -1,7 +1,7 @@
 {
  "code": "P9302",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0001",
  "version": 1,
  "title": "Шоколадный кролик",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

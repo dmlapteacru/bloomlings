@@ -1,7 +1,7 @@
 {
  "code": "P9103",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0023",
  "version": 1,
  "title": "Клубника",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

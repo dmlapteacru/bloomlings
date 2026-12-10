@@ -1,7 +1,7 @@
 {
  "code": "P9113",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0030",
  "version": 1,
  "title": "Божья коровка",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

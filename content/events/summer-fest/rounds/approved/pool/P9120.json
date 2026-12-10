@@ -1,7 +1,7 @@
 {
  "code": "P9120",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0040",
  "version": 1,
  "title": "Фестивальная палатка",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

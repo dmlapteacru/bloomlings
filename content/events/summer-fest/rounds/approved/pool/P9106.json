@@ -1,7 +1,7 @@
 {
  "code": "P9106",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0026",
  "version": 1,
  "title": "Маска и трубка",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

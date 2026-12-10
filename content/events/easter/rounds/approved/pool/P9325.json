@@ -1,7 +1,7 @@
 {
  "code": "P9325",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0025",
  "version": 1,
  "title": "Морковный торт",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

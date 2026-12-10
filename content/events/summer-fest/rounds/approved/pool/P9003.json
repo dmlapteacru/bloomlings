@@ -1,7 +1,7 @@
 {
  "code": "P9003",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0004",
  "version": 1,
  "title": "Мороженое",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

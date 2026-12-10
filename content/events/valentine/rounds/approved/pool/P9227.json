@@ -1,7 +1,7 @@
 {
  "code": "P9227",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0024",
  "version": 1,
  "title": "Почтовый ящик",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

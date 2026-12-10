@@ -8,12 +8,23 @@ They are saved here so the event bubble can take them as they are once the event
 
 | Event | Folder | Pictures | Shown as | Levels (built 2026-12-10) |
 |---|---|---|---|---|
-| Valentine's Day | `valentine/` | P9201–P9230 (Sweet Hearts — Silhouettes v2) | `event.sweet_hearts` | 30: 24 Normal, 6 Hard |
-| Easter | `easter/` | P9301–P9330 (Egg Trail — Part 2) | `event.egg_trail_2` | 30: 24 Normal, 6 Hard |
-| Summer festival | `summer-fest/` | P9001–P9020, P9101–P9120 (Summer Fest, parts 1 and 2) | `event.summer_fest` | 40: 32 Normal, 8 Hard |
+| Valentine's Day | `valentine/` | P9201–P9230 (Sweet Hearts — Silhouettes v2), P9231–P9255 (large scenes) | `event.sweet_hearts` | see `report.md` |
+| Easter | `easter/` | P9301–P9330 (Egg Trail — Part 2), P9331–P9355 (large scenes) | `event.egg_trail_2` | see `report.md` |
+| Summer festival | `summer-fest/` | P9001–P9020, P9101–P9120 (Summer Fest, parts 1 and 2), P9121–P9145 (large scenes) | `event.summer_fest` | see `report.md` |
 
 Every picture is in its event's series once. Egg Trail part 1 (the round-palette experiment removed from
 `content/experiments/` on 2026-12-10, in git history) is not used.
+
+## Large scenes (the owner, 2026-12-10)
+
+The owner's second sheet per event, "Large Scenes": 25 scenes each, 50×50 to 59×59 cells (2500–3500), 12 colours, read
+from the sheets cell by cell (`src/large-scenes.mjs`, `palette-large.json`; every pair of a scene's colours ΔE2000 16 apart,
+each colour moved at most 10 from the sheet's). The owner chose them in full size and every picture in the series:
+17 §2 as amended on 2026-12-10, the engine and the game take boards up to 64×64 (`RoundLevel.MaxSide`,
+`RoundPicture.MaxSide` 60, `rules.cjs` validate), the pod budget over 1400 cells is W/62–W/40 (`lib.mjs budget`). Such
+a level plays about 15–25 minutes. The large scenes are built as Normal only (a Hard that long would be punishing; the
+small pictures fill the Hard positions), and the series mixes them with the small pictures: the large ones are spread
+evenly over the Normal positions after the first, each kind keeping its sheet order.
 
 ## An event's folder
 
@@ -53,6 +64,8 @@ ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P##
   --recipes links+hidden,latch+links --candidates 16 --no-intro
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
   --recipes none,hidden,cells --candidates 3 --no-intro --slot breather   # a picture too easy for the above
+ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
+  --recipes <one recipe> --candidates 3 --no-intro     # a large scene (several minutes a candidate)
 node tools/rounds/events.mjs series <event>     # pick the series from the bank
 node tools/rounds/events.mjs export <event>     # the game's formats in game/
 dotnet run --project core/src/Bloomlings.Pipeline -- rounds validate --rounds content/events/<event>/game

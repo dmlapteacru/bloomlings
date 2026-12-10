@@ -1,7 +1,7 @@
 {
  "code": "P9001",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0001",
  "version": 1,
  "title": "Солнышко",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

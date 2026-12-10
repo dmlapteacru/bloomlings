@@ -1,7 +1,7 @@
 {
  "code": "P9213",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0012",
  "version": 1,
  "title": "Кольцо в коробочке",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

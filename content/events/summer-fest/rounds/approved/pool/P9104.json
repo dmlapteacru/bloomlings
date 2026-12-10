@@ -1,7 +1,7 @@
 {
  "code": "P9104",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0024",
  "version": 1,
  "title": "Пляжный зонтик",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

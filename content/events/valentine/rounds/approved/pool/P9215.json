@@ -1,7 +1,7 @@
 {
  "code": "P9215",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0021",
  "version": 1,
  "title": "Леденец-сердце",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

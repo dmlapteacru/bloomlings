@@ -1,7 +1,7 @@
 {
  "code": "P9324",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0020",
  "version": 1,
  "title": "Пасхальный подарок",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

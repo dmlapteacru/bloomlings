@@ -1,7 +1,7 @@
 {
  "code": "P9306",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0007",
  "version": 1,
  "title": "Цыплёнок в шляпе",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

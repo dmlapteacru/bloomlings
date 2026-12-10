@@ -66,7 +66,8 @@ export function fitsStage(m,level){const s=stageOf(level),wide=c=>c===11;
 export const FIXED_VOLUMES={1:[128,48,5],2:[120,97,19,4],3:[76,70,69,51,13,2]};
 export const sizeBin=n=>n<500?'200–499':n<1000?'500–999':'1000–1400';
 // pod budget and columns by area (§3): budget P by W, columns by N
-export function budget(W){return W<400?[9,24]:W<700?[18,30]:W<1000?[24,40]:[30,48];}
+// the event large scenes (2500–3500 cells, the owner, 2026-12-10): about one pod for every 40–62 cells
+export function budget(W){if(W>1400)return [Math.ceil(W/62),Math.ceil(W/40)];return W<400?[9,24]:W<700?[18,30]:W<1000?[24,40]:[30,48];}
 export function columnsFor(N){return N<700?[3]:N<1000?[3,4]:[4,5];}
 
 // ---- difficulty calendar (§5) and mechanic introductions (§9) ----

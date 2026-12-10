@@ -1,7 +1,7 @@
 {
  "code": "P9013",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0013",
  "version": 1,
  "title": "Летний коктейль",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

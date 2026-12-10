@@ -1,7 +1,7 @@
 {
  "code": "P9006",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0005",
  "version": 1,
  "title": "Очки и гибискус",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

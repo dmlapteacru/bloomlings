@@ -1,7 +1,7 @@
 {
  "code": "P9225",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0025",
  "version": 1,
  "title": "Баночка с сердцами",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

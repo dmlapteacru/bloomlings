@@ -50,16 +50,24 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
   bank[id]=(b?b.candidates:[]).filter(c=>{const why=!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':c.random.borderline?'на границе класса':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:null;
    if(why)refused[why]=(refused[why]||0)+1;return !why;});}
  const left=order.filter(id=>bank[id].length),N=left.length,hardIds=new Set(left.filter(id=>bank[id].some(c=>c.random.cls==='Hard')));
+ // the owner's large scenes (2026-12-10: "mix them so it is interesting"): a picture over 1400 cells is large; the large
+ // ones are spread evenly over the Normal positions after the first (wantLarge), each kind keeping its own sheet order
+ const cellsOf=id=>{const r=readJSON(path.join(PIC,id+'.json')).rows;return r.join('').replace(/[^A-Za-z]/g,'').length;};
+ const large=new Set(left.filter(id=>cellsOf(id)>1400)),kindOrder=k=>left.filter(id=>large.has(id)===k);
+ const normals=[];for(let n=2;n<=N;n++)if(n%every!==0)normals.push(n);
+ const wantLarge=new Set();{const B=Math.min(large.size,normals.length);for(let i=0;i<B;i++)wantLarge.add(normals[Math.min(normals.length-1,Math.floor((i+0.5)*normals.length/B))]);}
  const used=new Set(),out=[];let hardsMissed=0;
  for(let n=1;n<=N;n++){let cls=n%every===0?'Hard':'Normal';
   const prev=out[out.length-1],gentle=n===1||(prev&&prev.cls==='Hard');
   // a Hard position takes a Hard only when one is left; else it stays Normal (counted)
   if(cls==='Hard'&&![...hardIds].some(id=>!used.has(id))){cls='Normal';hardsMissed++;}
-  const wantHard=cls==='Hard',firstFree=order.findIndex(id=>!used.has(id)&&bank[id].length);let best=null;
+  const wantHard=cls==='Hard';let best=null;
   for(const id of order){if(used.has(id)||!bank[id].length)continue;
    // keep Hard pictures for Hard positions while enough are left for the Hard positions still to come
    const hardsLeft=Math.floor(N/every)-Math.floor(n/every)+(wantHard?1:0),freeHard=[...hardIds].filter(x=>!used.has(x)).length;
-   for(const c of bank[id]){if(c.random.cls!==cls)continue;const s=c.random.share,ty=types(c);let sc=Math.max(0,order.indexOf(id)-order.indexOf(order[firstFree]))*0.6;
+   const ko=kindOrder(large.has(id)),first=ko.findIndex(x=>!used.has(x));
+   for(const c of bank[id]){if(c.random.cls!==cls)continue;const s=c.random.share,ty=types(c);let sc=Math.max(0,ko.indexOf(id)-first)*0.6;
+    if(large.has(id)!==wantLarge.has(n))sc+=8;if(large.has(id)&&prev&&large.has(prev.picture))sc+=3;
     if(!wantHard&&hardIds.has(id)&&freeHard<=hardsLeft)sc+=6;
     if(n===1&&ty.length)sc+=20;
     if(cls==='Normal')sc+=gentle?(s<0.75?(0.75-s)*40:s>0.95?(s-0.95)*40:0):(s<0.5?(0.5-s)*40:s>0.8?(s-0.8)*20:0);

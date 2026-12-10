@@ -1,7 +1,7 @@
 {
  "code": "P9105",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0025",
  "version": 1,
  "title": "Резиновая уточка",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

@@ -1,7 +1,7 @@
 {
  "code": "P9220",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0017",
  "version": 1,
  "title": "Мишка с сердцем",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

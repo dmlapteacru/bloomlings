@@ -1,7 +1,7 @@
 {
  "code": "P9210",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0010",
  "version": 1,
  "title": "Две свечи",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

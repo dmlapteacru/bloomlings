@@ -1,7 +1,7 @@
 {
  "code": "P9014",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0014",
  "version": 1,
  "title": "Корзинка для пикника",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

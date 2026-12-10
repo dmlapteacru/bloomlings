@@ -1,7 +1,7 @@
 {
  "code": "P9115",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0037",
  "version": 1,
  "title": "Летняя кепка",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

@@ -1,7 +1,7 @@
 {
  "code": "P9326",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0027",
  "version": 1,
  "title": "Шоколадное яйцо",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

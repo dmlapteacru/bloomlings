@@ -865,7 +865,7 @@ namespace Bloomlings.Content.Tests.Rounds
 
         // ------------------------------------------------------------ T008 seam
         // TODO(T008, after the merge): assert RoundLevelValidator's errors on levels read by RoundJson here:
-        //   "board 7–48 wide, 8–48 high"; row length and characters; "tray is a partition of the pods", 2–6 columns,
+        //   "board 7–64 wide, 8–64 high"; row length and characters; "tray is a partition of the pods", 2–6 columns,
         //   capacity 5; pod count 1–60; "exact accounting: cells of each code equal the sum of counts" (the level of
         //   DefinitionRules_AreTheValidatorsJob); "groups are pairs in different columns at equal start depth"; "hidden pods
         //   are at most 6, never in a group"; "bridge sites are walls with an orthogonal neighbour as anchor"; mechanics match pods

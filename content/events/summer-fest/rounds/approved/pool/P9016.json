@@ -1,7 +1,7 @@
 {
  "code": "P9016",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0017",
  "version": 1,
  "title": "Музыкальная колонка",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

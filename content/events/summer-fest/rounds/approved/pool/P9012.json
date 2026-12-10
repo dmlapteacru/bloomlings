@@ -1,7 +1,7 @@
 {
  "code": "P9012",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0012",
  "version": 1,
  "title": "Сёрфинг",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

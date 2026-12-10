@@ -17,7 +17,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0001"
   },
   {
    "id": "P9002",
@@ -35,7 +35,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0002"
   },
   {
    "id": "P9003",
@@ -53,7 +53,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0004"
   },
   {
    "id": "P9004",
@@ -71,7 +71,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0003"
   },
   {
    "id": "P9005",
@@ -89,7 +89,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0006"
   },
   {
    "id": "P9006",
@@ -107,7 +107,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0005"
   },
   {
    "id": "P9007",
@@ -125,7 +125,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0007"
   },
   {
    "id": "P9008",
@@ -143,7 +143,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0008"
   },
   {
    "id": "P9009",
@@ -161,7 +161,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0009"
   },
   {
    "id": "P9010",
@@ -179,7 +179,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0010"
   },
   {
    "id": "P9011",
@@ -197,7 +197,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0011"
   },
   {
    "id": "P9012",
@@ -215,7 +215,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0012"
   },
   {
    "id": "P9013",
@@ -233,7 +233,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0013"
   },
   {
    "id": "P9014",
@@ -251,7 +251,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0014"
   },
   {
    "id": "P9015",
@@ -269,7 +269,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0016"
   },
   {
    "id": "P9016",
@@ -287,7 +287,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0017"
   },
   {
    "id": "P9017",
@@ -305,7 +305,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0015"
   },
   {
    "id": "P9018",
@@ -323,7 +323,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0018"
   },
   {
    "id": "P9019",
@@ -341,7 +341,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0019"
   },
   {
    "id": "P9020",
@@ -359,7 +359,7 @@
    "status": "approved",
    "batch": "summer-fest",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0021"
   },
   {
    "id": "P9101",
@@ -377,7 +377,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0020"
   },
   {
    "id": "P9102",
@@ -395,7 +395,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0022"
   },
   {
    "id": "P9103",
@@ -413,7 +413,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0023"
   },
   {
    "id": "P9104",
@@ -431,7 +431,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0024"
   },
   {
    "id": "P9105",
@@ -449,7 +449,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0025"
   },
   {
    "id": "P9106",
@@ -467,7 +467,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0026"
   },
   {
    "id": "P9107",
@@ -485,7 +485,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0029"
   },
   {
    "id": "P9108",
@@ -503,7 +503,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0027"
   },
   {
    "id": "P9109",
@@ -521,7 +521,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0028"
   },
   {
    "id": "P9110",
@@ -539,7 +539,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0031"
   },
   {
    "id": "P9111",
@@ -557,7 +557,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0032"
   },
   {
    "id": "P9112",
@@ -575,7 +575,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0033"
   },
   {
    "id": "P9113",
@@ -593,7 +593,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0030"
   },
   {
    "id": "P9114",
@@ -611,7 +611,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0034"
   },
   {
    "id": "P9115",
@@ -629,7 +629,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0037"
   },
   {
    "id": "P9116",
@@ -647,7 +647,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0035"
   },
   {
    "id": "P9117",
@@ -665,7 +665,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0036"
   },
   {
    "id": "P9118",
@@ -683,7 +683,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0038"
   },
   {
    "id": "P9119",
@@ -701,7 +701,7 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0039"
   },
   {
    "id": "P9120",
@@ -719,7 +719,482 @@
    "status": "approved",
    "batch": "summer-fest-2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0040"
+  },
+  {
+   "id": "P9121",
+   "seq": 9121,
+   "version": 1,
+   "title": "Пляжный отдых",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 54,
+   "h": 54,
+   "N": 2916,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9122",
+   "seq": 9122,
+   "version": 1,
+   "title": "Барбекю на закате",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 57,
+   "h": 57,
+   "N": 3249,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9123",
+   "seq": 9123,
+   "version": 1,
+   "title": "Фестивальная сцена",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 59,
+   "h": 59,
+   "N": 3481,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9124",
+   "seq": 9124,
+   "version": 1,
+   "title": "Колесо обозрения",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 53,
+   "h": 53,
+   "N": 2809,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9125",
+   "seq": 9125,
+   "version": 1,
+   "title": "Гамак под пальмами",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 50,
+   "h": 50,
+   "N": 2500,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9126",
+   "seq": 9126,
+   "version": 1,
+   "title": "Тропические напитки",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 55,
+   "h": 55,
+   "N": 3025,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9127",
+   "seq": 9127,
+   "version": 1,
+   "title": "Пикник в парке",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 58,
+   "h": 58,
+   "N": 3364,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9128",
+   "seq": 9128,
+   "version": 1,
+   "title": "Арбузный стол",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 56,
+   "h": 56,
+   "N": 3136,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9129",
+   "seq": 9129,
+   "version": 1,
+   "title": "Луг с воздушным змеем",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 54,
+   "h": 54,
+   "N": 2916,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9130",
+   "seq": 9130,
+   "version": 1,
+   "title": "Ракушки у моря",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 52,
+   "h": 52,
+   "N": 2704,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9131",
+   "seq": 9131,
+   "version": 1,
+   "title": "Пирс с мороженым",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 59,
+   "h": 59,
+   "N": 3481,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9132",
+   "seq": 9132,
+   "version": 1,
+   "title": "Костёр у озера",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 54,
+   "h": 54,
+   "N": 2916,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9133",
+   "seq": 9133,
+   "version": 1,
+   "title": "Бассейн",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 57,
+   "h": 57,
+   "N": 3249,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9134",
+   "seq": 9134,
+   "version": 1,
+   "title": "Музыкальная вечеринка",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 56,
+   "h": 56,
+   "N": 3136,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9135",
+   "seq": 9135,
+   "version": 1,
+   "title": "Фестивальный салют",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 58,
+   "h": 58,
+   "N": 3364,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9136",
+   "seq": 9136,
+   "version": 1,
+   "title": "Лимонадная лавка",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 53,
+   "h": 53,
+   "N": 2809,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9137",
+   "seq": 9137,
+   "version": 1,
+   "title": "Замок из песка",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 59,
+   "h": 59,
+   "N": 3481,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9138",
+   "seq": 9138,
+   "version": 1,
+   "title": "Ярмарочные игры",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 57,
+   "h": 57,
+   "N": 3249,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9139",
+   "seq": 9139,
+   "version": 1,
+   "title": "Лодка на озере",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 58,
+   "h": 58,
+   "N": 3364,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9140",
+   "seq": 9140,
+   "version": 1,
+   "title": "Фруктовый рынок",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 55,
+   "h": 55,
+   "N": 3025,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9141",
+   "seq": 9141,
+   "version": 1,
+   "title": "Поле подсолнухов",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 56,
+   "h": 56,
+   "N": 3136,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9142",
+   "seq": 9142,
+   "version": 1,
+   "title": "Пляжная терраса",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 54,
+   "h": 54,
+   "N": 2916,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9143",
+   "seq": 9143,
+   "version": 1,
+   "title": "Лагерь в лесу",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 52,
+   "h": 52,
+   "N": 2704,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9144",
+   "seq": 9144,
+   "version": 1,
+   "title": "Обед у моря",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 53,
+   "h": 53,
+   "N": 2809,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
+  },
+  {
+   "id": "P9145",
+   "seq": 9145,
+   "version": 1,
+   "title": "Праздник фонарей",
+   "theme": "Summer Fest — Large Scenes (ивент, 2026-12-10)",
+   "family": "Праздники и сезоны",
+   "direction": null,
+   "forLevel": 70,
+   "w": 58,
+   "h": 58,
+   "N": 3364,
+   "colours": 12,
+   "status": "approved",
+   "batch": "large-scenes",
+   "note": "большая сцена владельца для ивента (2026-12-10): 2500–3500 клеток, 12 цветов, расширенный набор 17 §2 (поправка 10.12.2026); ивентовый уровень, не календарь",
+   "usedBy": null,
+   "decidedAt": "2026-12-10"
   }
  ]
 }

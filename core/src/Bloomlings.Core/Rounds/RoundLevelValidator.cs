@@ -15,7 +15,7 @@ namespace Bloomlings.Core.Rounds
     /// </summary>
     public static class RoundLevelValidator
     {
-        public const string BoardSize = "board 7–48 wide, 8–48 high";
+        public const string BoardSize = "board 7–64 wide, 8–64 high";
         public const string LevelNumber = "level number ≥ 1";
         public const string Rows = "row length and characters";
         public const string TrayPartition = "tray is a partition of the pods";

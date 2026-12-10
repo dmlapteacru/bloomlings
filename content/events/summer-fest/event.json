@@ -44,10 +44,36 @@
   "P9117",
   "P9118",
   "P9119",
-  "P9120"
+  "P9120",
+  "P9121",
+  "P9122",
+  "P9123",
+  "P9124",
+  "P9125",
+  "P9126",
+  "P9127",
+  "P9128",
+  "P9129",
+  "P9130",
+  "P9131",
+  "P9132",
+  "P9133",
+  "P9134",
+  "P9135",
+  "P9136",
+  "P9137",
+  "P9138",
+  "P9139",
+  "P9140",
+  "P9141",
+  "P9142",
+  "P9143",
+  "P9144",
+  "P9145"
  ],
  "palettes": [
   "content/experiments/summer-fest/palette.json",
-  "content/experiments/summer-fest-2/palette.json"
+  "content/experiments/summer-fest-2/palette.json",
+  "content/events/summer-fest/palette-large.json"
  ]
 }

@@ -1,7 +1,7 @@
 {
  "code": "P9117",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0036",
  "version": 1,
  "title": "Сахарная вата",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

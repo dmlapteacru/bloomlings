@@ -1,7 +1,7 @@
 {
  "code": "P9323",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0024",
  "version": 1,
  "title": "Ободок с ушками",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

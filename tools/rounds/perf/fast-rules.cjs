@@ -267,7 +267,7 @@
 
   // fast twin: the same BFS (entries in order, then up, left, right, down), so distance and parent are the reference's;
   // the targets are the colour cells beside a reached cell or on an entry, found from the reached cells, with the same
-  // targetDistance, ordered by (targetDistance, index) through one numeric key (td × 65536 + index; boards are ≤ 48×48)
+  // targetDistance, ordered by (targetDistance, index) through one numeric key (td × 65536 + index; boards are ≤ 64×64)
   function reach(state) {
     if (state._reach) return state._reach;
     const { board, meta } = state, n = board.length, nb = meta.neighbours, em = meta.entryMask;
@@ -587,7 +587,7 @@
 
   function validate(level) {
     const errors = [];
-    if (!Number.isInteger(level.id) || level.id < 1 || level.w < 7 || level.h < 8 || level.w > 48 || level.h > 48) errors.push('dimensions/id');
+    if (!Number.isInteger(level.id) || level.id < 1 || level.w < 7 || level.h < 8 || level.w > 64 || level.h > 64) errors.push('dimensions/id');
     if (level.rowsBottomFirst.length !== level.h || level.rowsBottomFirst.some(r => r.length !== level.w || new RegExp('[^'+CHANNELS+'.#]').test(r))) errors.push('grid');
     if (level.tray.length < 2 || level.tray.length > 6) errors.push('columns');
     if(level.capacity!==undefined&&![4,5].includes(level.capacity))errors.push('capacity');

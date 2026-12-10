@@ -1,7 +1,7 @@
 {
  "code": "P9230",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0030",
  "version": 1,
  "title": "Праздничный торт",
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",

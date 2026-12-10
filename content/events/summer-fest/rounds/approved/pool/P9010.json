@@ -1,7 +1,7 @@
 {
  "code": "P9010",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0010",
  "version": 1,
  "title": "Ракушка и звезда",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

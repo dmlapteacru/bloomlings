@@ -34,9 +34,35 @@
   "P9227",
   "P9228",
   "P9229",
-  "P9230"
+  "P9230",
+  "P9231",
+  "P9232",
+  "P9233",
+  "P9234",
+  "P9235",
+  "P9236",
+  "P9237",
+  "P9238",
+  "P9239",
+  "P9240",
+  "P9241",
+  "P9242",
+  "P9243",
+  "P9244",
+  "P9245",
+  "P9246",
+  "P9247",
+  "P9248",
+  "P9249",
+  "P9250",
+  "P9251",
+  "P9252",
+  "P9253",
+  "P9254",
+  "P9255"
  ],
  "palettes": [
-  "content/experiments/sweet-hearts/palette.json"
+  "content/experiments/sweet-hearts/palette.json",
+  "content/events/valentine/palette-large.json"
  ]
 }

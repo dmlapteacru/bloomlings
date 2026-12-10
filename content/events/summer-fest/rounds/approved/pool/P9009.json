@@ -1,7 +1,7 @@
 {
  "code": "P9009",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0009",
  "version": 1,
  "title": "Песочный замок",
  "theme": "Summer Fest (эксперимент 2026-12-10)",

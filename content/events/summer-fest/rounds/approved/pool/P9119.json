@@ -1,7 +1,7 @@
 {
  "code": "P9119",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0039",
  "version": 1,
  "title": "Радуга",
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",

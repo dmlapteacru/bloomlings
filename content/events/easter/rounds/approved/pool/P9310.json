@@ -1,7 +1,7 @@
 {
  "code": "P9310",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0010",
  "version": 1,
  "title": "Тачка с яйцами",
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",

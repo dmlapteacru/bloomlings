@@ -271,8 +271,9 @@ namespace Bloomlings.Core.Rounds
     /// </summary>
     public sealed class RoundLevel
     {
-        /// <summary>The largest board side with the frame (48 × 48).</summary>
-        public const int MaxSide = 48;
+        /// <summary>The largest board side with the frame (64 × 64: the event large scenes, up to 60 × 60, the owner,
+        /// 2026-12-10; calendar pictures stay within 44 × 44 by 17 §2).</summary>
+        public const int MaxSide = 64;
 
         public const sbyte Open = -1;
 
