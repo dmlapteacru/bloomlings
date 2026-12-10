@@ -1,4 +1,4 @@
-// Summer Fest — Part 2: the owner's sheet (2026-12-10) as cells, each picture in its own colours (colors: code → the sheet's hex, every pair ΔE2000 ≥ 10)
+// Summer Fest — Part 2: the owner's sheet (2026-12-10) as cells, each picture in its own colours (colors: code → the sheet's hex, every pair ΔE2000 ≥ 16 since the owner asked for more distinct shades on 2026-12-10)
 export default {
  "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
  "pictures": [
@@ -11,12 +11,12 @@ export default {
    "colors": {
     "S": "#9AF2F9",
     "O": "#FBA604",
-    "Y": "#FAD007",
-    "M": "#20892C",
-    "G": "#559C00",
-    "L": "#78BE28",
+    "Y": "#FBD40F",
+    "M": "#00771A",
+    "G": "#549B00",
+    "L": "#8CD33B",
     "T": "#79D19E",
-    "C": "#C7D886"
+    "C": "#D8D694"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -61,7 +61,7 @@ export default {
     "O": "#C97E5E",
     "U": "#6F9E08",
     "Y": "#FDC41C",
-    "G": "#AAC25B"
+    "G": "#B9D06A"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -106,10 +106,10 @@ export default {
     "K": "#FDC8E6",
     "R": "#F32938",
     "G": "#7CAF1A",
-    "O": "#F66345",
+    "O": "#FF7E57",
     "P": "#F9859D",
     "Y": "#FCC73E",
-    "L": "#B8BD7B",
+    "L": "#BFBA7D",
     "A": "#BA6727"
    },
    "rows": [
@@ -150,10 +150,10 @@ export default {
     "S": "#9BDCFA",
     "R": "#FA4166",
     "Z": "#FACF8E",
-    "C": "#FBEACE",
-    "A": "#CC3838",
-    "P": "#E5808B",
-    "X": "#A9B7B8",
+    "C": "#FBF1E3",
+    "A": "#C12E30",
+    "P": "#FA97A2",
+    "X": "#A9B5B5",
     "G": "#7BB024"
    },
    "rows": [
@@ -197,8 +197,8 @@ export default {
    "colors": {
     "H": "#D5C2FB",
     "Y": "#FFD100",
-    "L": "#DACE57",
-    "C": "#FFFE92",
+    "L": "#B5B74B",
+    "C": "#FFFF95",
     "K": "#DEC2BE",
     "O": "#FB7F07",
     "A": "#936E0E"
@@ -238,11 +238,11 @@ export default {
    "colors": {
     "H": "#D5CBFA",
     "S": "#83CEF7",
-    "N": "#2783D1",
+    "N": "#157AC8",
     "Y": "#F2DB22",
-    "B": "#ADECF5",
-    "L": "#C3D47D",
-    "X": "#5C9DBF",
+    "B": "#B7F6F5",
+    "L": "#C0D57F",
+    "X": "#5899AF",
     "P": "#F85E7A"
    },
    "rows": [
@@ -286,9 +286,9 @@ export default {
    "colors": {
     "S": "#96F3F4",
     "R": "#F84565",
-    "W": "#FDF5EE",
-    "C": "#D4F5F1",
-    "P": "#EB899B"
+    "W": "#FFF0EE",
+    "C": "#DCF1FD",
+    "P": "#F494A6"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSS",
@@ -328,10 +328,10 @@ export default {
     "W": "#F5F2EE",
     "R": "#F43648",
     "Y": "#FBD839",
-    "X": "#BFB1B0",
-    "P": "#F26586",
+    "X": "#BDAEAD",
+    "P": "#FF7495",
     "A": "#A14722",
-    "B": "#54BAF5"
+    "B": "#37A6E2"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -372,10 +372,10 @@ export default {
    "colors": {
     "C": "#FDF2D1",
     "R": "#FF0530",
-    "Z": "#FBC396",
-    "A": "#C73031",
-    "P": "#F49483",
-    "O": "#E96963",
+    "Z": "#FBC392",
+    "A": "#B01723",
+    "P": "#FFA090",
+    "O": "#EA687F",
     "E": "#7F564B"
    },
    "rows": [
@@ -421,13 +421,13 @@ export default {
    "subject": "Ведёрко и лопатка",
    "colors": {
     "S": "#A9F6D8",
-    "Y": "#F7C97E",
-    "P": "#EF3A7C",
+    "Y": "#F7C998",
+    "P": "#DE1D70",
     "R": "#FD749A",
     "B": "#3A98E5",
-    "Z": "#FBBD00",
-    "F": "#E33F52",
-    "K": "#D197AF"
+    "Z": "#F9BE00",
+    "F": "#E34244",
+    "K": "#C39EB6"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -471,12 +471,12 @@ export default {
    "colors": {
     "C": "#BCFAD6",
     "Y": "#FCD507",
-    "G": "#57A217",
+    "G": "#549F13",
     "A": "#B95A1E",
-    "L": "#E2E662",
+    "L": "#E5FA71",
     "E": "#7E391D",
-    "T": "#7EC460",
-    "O": "#CD9E10"
+    "T": "#87D373",
+    "O": "#C8990A"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -518,10 +518,10 @@ export default {
    "colors": {
     "C": "#FDF1D6",
     "S": "#78D9FF",
-    "B": "#4CB9FA",
-    "W": "#B7ECF5",
+    "B": "#2AA2E5",
+    "W": "#CCF3EE",
     "V": "#8636A7",
-    "F": "#A358C5",
+    "F": "#B167D4",
     "K": "#CDA9CA"
    },
    "rows": [
@@ -564,12 +564,12 @@ export default {
    "subject": "Божья коровка",
    "colors": {
     "L": "#C9F8C3",
-    "G": "#7AAB1E",
+    "G": "#6E9F0D",
     "E": "#673422",
     "R": "#F83D43",
-    "A": "#C23734",
+    "A": "#B3282A",
     "Z": "#C0B493",
-    "C": "#9ED267",
+    "C": "#AFD754",
     "U": "#8E7C63"
    },
    "rows": [
@@ -613,11 +613,11 @@ export default {
    "subject": "Фотоаппарат",
    "colors": {
     "H": "#D7CBFA",
-    "V": "#7C3EAC",
-    "F": "#945CD2",
+    "V": "#7738A6",
+    "F": "#9D65DB",
     "N": "#2F86D2",
-    "W": "#E3E7FB",
-    "X": "#AEA4E6",
+    "W": "#E8F1FB",
+    "X": "#9296D2",
     "Y": "#FAD623",
     "C": "#E6CEA1"
    },
@@ -665,9 +665,9 @@ export default {
     "S": "#A1F0FC",
     "W": "#FAF5EC",
     "P": "#F64975",
-    "B": "#2E96E2",
+    "B": "#168BD8",
     "Y": "#FDE286",
-    "X": "#66BCEB",
+    "X": "#66BFF0",
     "K": "#D3A6BD"
    },
    "rows": [
@@ -710,11 +710,11 @@ export default {
    "colors": {
     "H": "#D8BAFB",
     "C": "#FBEFD4",
-    "R": "#F64254",
+    "R": "#E7324A",
     "Y": "#FDDB54",
-    "L": "#FBECA4",
-    "K": "#EFABB8",
-    "P": "#F57781"
+    "L": "#E1F8A0",
+    "K": "#EAB6C5",
+    "P": "#FE8088"
    },
    "rows": [
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -760,9 +760,9 @@ export default {
    "colors": {
     "S": "#99E1FD",
     "P": "#FC9FC6",
-    "F": "#FC6EA0",
-    "W": "#B4C8E4",
-    "K": "#FDCFE4",
+    "F": "#E65689",
+    "W": "#B8C3E2",
+    "K": "#FFE0F5",
     "A": "#C66520",
     "Z": "#BA937F"
    },
@@ -803,13 +803,13 @@ export default {
    "source": "владелец",
    "subject": "Фестивальный барабан",
    "colors": {
-    "C": "#FDF2D5",
-    "R": "#E93C46",
-    "Y": "#FCAE0D",
-    "L": "#FDD93E",
+    "C": "#F9F4D5",
+    "R": "#DA2B3C",
+    "Y": "#E79900",
+    "L": "#F3DE3E",
     "P": "#EF7971",
-    "Z": "#FAD890",
-    "K": "#FAACA4",
+    "Z": "#FFCC93",
+    "K": "#FFBDB5",
     "O": "#DE6D27"
    },
    "rows": [

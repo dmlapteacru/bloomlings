@@ -1,4 +1,4 @@
-// Sweet Hearts — Silhouettes v2: the owner's sheet (2026-12-10) as cells, each picture in its own colours (colors: code → the sheet's hex, every pair ΔE2000 ≥ 10)
+// Sweet Hearts — Silhouettes v2: the owner's sheet (2026-12-10) as cells, each picture in its own colours (colors: code → the sheet's hex, every pair ΔE2000 ≥ 16 since the owner asked for more distinct shades on 2026-12-10)
 export default {
  "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
  "pictures": [
@@ -47,7 +47,7 @@ export default {
    "colors": {
     "C": "#FEF2D7",
     "R": "#E91E56",
-    "P": "#FD6C9A",
+    "P": "#FE6E9D",
     "K": "#FED5E2"
    },
    "rows": [
@@ -86,7 +86,7 @@ export default {
    "colors": {
     "S": "#CDEEFD",
     "R": "#ED2757",
-    "B": "#84D8FD",
+    "B": "#5CC0EA",
     "W": "#FDEDE1"
    },
    "rows": [
@@ -170,7 +170,7 @@ export default {
     "H": "#D3C2F9",
     "W": "#FEFDFD",
     "R": "#E61A4F",
-    "K": "#FDC6D8"
+    "K": "#FFC6D7"
    },
    "rows": [
     "HHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -254,7 +254,7 @@ export default {
     "R": "#E72D60",
     "P": "#FC92AE",
     "M": "#3D9043",
-    "K": "#FCC7D4"
+    "K": "#FCD3E0"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -303,7 +303,7 @@ export default {
     "H": "#E1C3F8",
     "R": "#ED2863",
     "C": "#FCDFBF",
-    "F": "#C4093F",
+    "F": "#AC002F",
     "E": "#632310"
    },
    "rows": [
@@ -348,10 +348,10 @@ export default {
    "subject": "Кекс с сердцем",
    "colors": {
     "C": "#FDE5D0",
-    "W": "#FEFDFD",
+    "W": "#F3FFFF",
     "P": "#FC548A",
-    "R": "#E71F57",
-    "K": "#FC8BAF"
+    "R": "#D6004A",
+    "K": "#FFA3C7"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -394,7 +394,7 @@ export default {
     "K": "#E8D1F9",
     "P": "#FD6797",
     "C": "#FDF6E5",
-    "R": "#EF2C5D",
+    "R": "#E21153",
     "Y": "#FCAC0B"
    },
    "rows": [
@@ -481,7 +481,7 @@ export default {
    "colors": {
     "H": "#E2C4F7",
     "R": "#C40240",
-    "P": "#EB2D63"
+    "P": "#FA406E"
    },
    "rows": [
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -525,11 +525,11 @@ export default {
    "subject": "Кольцо в коробочке",
    "colors": {
     "K": "#FCC5D8",
-    "R": "#DE0037",
-    "P": "#E03A68",
-    "F": "#AF0E3E",
+    "R": "#DF0025",
+    "P": "#E23D6D",
+    "F": "#A7003B",
     "Y": "#FCC138",
-    "W": "#FDF1F3"
+    "W": "#FDF3F4"
    },
    "rows": [
     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
@@ -571,11 +571,11 @@ export default {
    "subject": "Флакон духов",
    "colors": {
     "C": "#FEF2D7",
-    "R": "#F23464",
-    "P": "#FF4D96",
-    "K": "#FB89AB",
-    "W": "#FDDAE5",
-    "F": "#C52152"
+    "R": "#F23450",
+    "P": "#FF4799",
+    "K": "#FFA0C1",
+    "W": "#FDDEE7",
+    "F": "#B70A4A"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -617,8 +617,8 @@ export default {
    "colors": {
     "K": "#FDDEE7",
     "R": "#F43663",
-    "P": "#FDBAD6",
-    "W": "#FDF8F2"
+    "P": "#EEA1C2",
+    "W": "#FBFBF3"
    },
    "rows": [
     "KKKKKKKKKKKKKKKKKKKKKKKKK",
@@ -656,7 +656,7 @@ export default {
    "subject": "Очки-сердечки",
    "colors": {
     "S": "#D1EEFD",
-    "B": "#8ED9FD",
+    "B": "#5FC1EC",
     "R": "#D71446",
     "K": "#FDBED4"
    },
@@ -698,7 +698,7 @@ export default {
    "colors": {
     "K": "#FDD0E1",
     "R": "#ED3263",
-    "P": "#FC7BA3",
+    "P": "#FF80A8",
     "E": "#9D172A"
    },
    "rows": [
@@ -743,7 +743,7 @@ export default {
    "colors": {
     "C": "#FDF0CC",
     "R": "#D31950",
-    "W": "#FEFDFD"
+    "W": "#FFFBFF"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -831,10 +831,10 @@ export default {
    "subject": "Мишка с сердцем",
    "colors": {
     "C": "#FEE8CB",
-    "A": "#B35F38",
+    "A": "#B9643C",
     "R": "#EF2455",
-    "E": "#873C1E",
-    "J": "#4B1509"
+    "E": "#83391B",
+    "J": "#450F06"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -883,7 +883,7 @@ export default {
     "H": "#D3CDFB",
     "R": "#E5245D",
     "P": "#FC7EA2",
-    "K": "#FDD2E1"
+    "K": "#FFD2DE"
    },
    "rows": [
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -1059,10 +1059,10 @@ export default {
    "subject": "Баночка с сердцами",
    "colors": {
     "C": "#FEECCA",
-    "W": "#FEFDFD",
+    "W": "#FFFAFF",
     "P": "#FF6E9C",
-    "R": "#EB0047",
-    "F": "#E93F77"
+    "R": "#EB0035",
+    "F": "#D6246F"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -1146,11 +1146,11 @@ export default {
    "subject": "Почтовый ящик",
    "colors": {
     "S": "#C8F4DC",
-    "R": "#F53A70",
+    "R": "#FF4D7F",
     "W": "#FDFBFC",
-    "F": "#DC0746",
+    "F": "#DC073C",
     "A": "#94451F",
-    "E": "#A80A36"
+    "E": "#8D002B"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -1239,7 +1239,7 @@ export default {
    "colors": {
     "C": "#FEF0CF",
     "P": "#F94F83",
-    "R": "#DC2054",
+    "R": "#CE0049",
     "K": "#FDDEE3"
    },
    "rows": [
@@ -1286,7 +1286,7 @@ export default {
     "K": "#FDC8DD",
     "W": "#FEF7EB",
     "R": "#EA3265",
-    "P": "#FF5E93"
+    "P": "#FF78AE"
    },
    "rows": [
     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",

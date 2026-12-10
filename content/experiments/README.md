@@ -18,7 +18,13 @@ areas that close, such as a white dove on cream, are pushed apart to 10 instead)
 specks) take their neighbours'. Each colour left is a round material code (the nearest palette colour, unique, so the
 rules and the walkers' heroes stay the round engine's), and `<id>/palette.json` maps the picture's codes to its own hex.
 The playtest shows a pack's level in those colours (`RoundLook.UsePalette`, presentation only; every other level keeps
-the round palette). Every pair of colours in a picture is at least ΔE2000 10 apart.
+the round palette).
+
+**More distinct shades (the owner, 2026-12-10: close shades are hard to play, "but don't overdo it").** After the
+first look every picture's colours were moved apart until every pair is at least ΔE2000 16 (the round palette's own
+closest pair is 14.0): each colour moves at most ΔE2000 10 from the sheet's (4.7 on average), small areas more than big
+ones, inside sRGB. Only the hexes changed (`colors` in `src/<id>.mjs` and `palette.json`); the rows, codes, levels and
+published sets stay as they were.
 
 Per pack:
 

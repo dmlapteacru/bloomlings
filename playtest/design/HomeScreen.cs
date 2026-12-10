@@ -721,7 +721,14 @@ namespace Bloomlings.Playtest.Design
         {
             float size = r.W * ReferenceHomeRegions.SideButtonShare;
             float bottom = Math.Min(r.NoAds.Top, r.DailyReward.Top);
+            float band = bottom - r.Header.Bottom;
             float cy = ((r.Header.Bottom + bottom) / 2f) - (0.1f * size);
+            if (band < 1.4f * size)
+            {
+                // A short screen (16:9): the row shrinks into the sky between the header and the promo scenes.
+                size = Math.Max(band * 0.8f, 0.6f * size);
+                cy = r.Header.Bottom + (band / 2f);
+            }
             float cx = r.Safe.CenterX + ((index - ((count - 1) / 2f)) * r.W * 0.2f);
             return Box.FromCenter(cx, cy, size, size);
         }

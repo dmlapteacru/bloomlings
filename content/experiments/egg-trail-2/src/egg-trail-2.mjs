@@ -1,4 +1,4 @@
-// Egg Trail — Part 2: the owner's sheet (2026-12-10) as cells, each picture in its own colours (colors: code → the sheet's hex, every pair ΔE2000 ≥ 10)
+// Egg Trail — Part 2: the owner's sheet (2026-12-10) as cells, each picture in its own colours (colors: code → the sheet's hex, every pair ΔE2000 ≥ 16 since the owner asked for more distinct shades on 2026-12-10)
 export default {
  "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
  "pictures": [
@@ -10,11 +10,11 @@ export default {
    "subject": "Яйцо на подставке",
    "colors": {
     "S": "#A4DDFC",
-    "P": "#FA5892",
+    "P": "#E5437D",
     "C": "#FBF0DD",
     "K": "#F690B1",
-    "Z": "#FBC6CE",
-    "H": "#CF9CC6"
+    "Z": "#FBCED2",
+    "H": "#BD9BD2"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -55,9 +55,9 @@ export default {
     "C": "#FDF2D5",
     "E": "#8C4425",
     "P": "#F97BA1",
-    "Z": "#E7CBB2",
-    "A": "#AD6240",
-    "R": "#C0746C"
+    "Z": "#E5BEAA",
+    "A": "#BC7040",
+    "R": "#B86C6B"
    },
    "rows": [
     "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
@@ -149,11 +149,11 @@ export default {
     "S": "#BFF4E2",
     "Y": "#FBD815",
     "P": "#F67298",
-    "U": "#60971E",
+    "U": "#5D941B",
     "O": "#FB9405",
-    "L": "#DDE97C",
-    "G": "#8AC274",
-    "K": "#DCACBA"
+    "L": "#DDF182",
+    "G": "#89C276",
+    "K": "#D9AEBB"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -199,9 +199,9 @@ export default {
     "O": "#F97D1A",
     "G": "#80B01F",
     "C": "#FAEAD2",
-    "Z": "#F9C3A8",
-    "Y": "#F7A561",
-    "L": "#CAC794"
+    "Z": "#FDBFA6",
+    "Y": "#E8AF5F",
+    "L": "#C2C991"
    },
    "rows": [
     "KKKKKKKKKKKKKKKKKKKKKKKKK",
@@ -290,11 +290,11 @@ export default {
    "colors": {
     "K": "#FCCFE6",
     "B": "#2EA9ED",
-    "N": "#278AD8",
+    "N": "#0079C7",
     "Y": "#F8DB5A",
-    "S": "#8EB6E6",
+    "S": "#9FB3E6",
     "X": "#75B1B9",
-    "L": "#BFCA83"
+    "L": "#B9C786"
    },
    "rows": [
     "KKKKKKKKKKKKKKKKKKKKKKKK",
@@ -331,12 +331,12 @@ export default {
    "subject": "Пряник-кролик",
    "colors": {
     "S": "#BAF4DC",
-    "C": "#FCEDD4",
-    "O": "#E38E30",
+    "C": "#FFF1DA",
+    "O": "#DF8620",
     "K": "#F8BBB3",
-    "Z": "#C1BD98",
-    "Y": "#E9B271",
-    "A": "#AA8263"
+    "Z": "#BBB892",
+    "Y": "#FBC483",
+    "A": "#A67F62"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -375,12 +375,12 @@ export default {
    "source": "владелец",
    "subject": "Пасхальный венок",
    "colors": {
-    "C": "#FBF3D4",
-    "U": "#669A20",
+    "C": "#FFF7E0",
+    "U": "#578B0F",
     "P": "#F36084",
-    "K": "#FA91B0",
-    "G": "#A1B467",
-    "L": "#E0DC97",
+    "K": "#FFA8C7",
+    "G": "#9EB164",
+    "L": "#E3F198",
     "H": "#B270DA",
     "Y": "#F9CC27"
    },
@@ -431,9 +431,9 @@ export default {
     "S": "#A8DFFE",
     "E": "#884A2A",
     "P": "#F3608D",
-    "B": "#6FB7E0",
+    "B": "#59A3CC",
     "Y": "#F7CD31",
-    "K": "#F49FB9",
+    "K": "#FFABC5",
     "U": "#949C5D",
     "C": "#F2E9BD"
    },
@@ -483,7 +483,7 @@ export default {
     "P": "#F2639A",
     "W": "#FAF3E8",
     "Y": "#FBCB47",
-    "K": "#EC9ACD",
+    "K": "#FDA9DC",
     "G": "#74AA24",
     "C": "#A8BC92",
     "V": "#7E4597"
@@ -531,11 +531,11 @@ export default {
    "subject": "Курочка с яйцом",
    "colors": {
     "S": "#A8E0FC",
-    "W": "#FAF5EF",
-    "Z": "#F5D1BA",
+    "W": "#F8F6EF",
+    "Z": "#F8CEB5",
     "P": "#F986AE",
     "R": "#ED4B54",
-    "K": "#C8B6B3",
+    "K": "#C3B6BD",
     "O": "#F3A224",
     "E": "#7A5748"
    },
@@ -584,10 +584,10 @@ export default {
     "V": "#A258D3",
     "Y": "#FBD842",
     "P": "#C48B9B",
-    "H": "#B9B9DA",
-    "F": "#B47BCB",
-    "Z": "#E0B66F",
-    "W": "#F3E8F2"
+    "H": "#B6B8D9",
+    "F": "#C88EDB",
+    "Z": "#E8B26F",
+    "W": "#F9ECF4"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSS",
@@ -623,12 +623,12 @@ export default {
    "subject": "Тапочки-кролики",
    "colors": {
     "H": "#D5CAFB",
-    "C": "#FCF0E1",
-    "K": "#FCA9C1",
-    "W": "#F2C9D1",
-    "P": "#FA789D",
+    "C": "#FAF2E1",
+    "K": "#FCA5BF",
+    "W": "#FFE0E5",
+    "P": "#E55D85",
     "A": "#A27B65",
-    "Z": "#CDB29E"
+    "Z": "#CBB09B"
    },
    "rows": [
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -669,11 +669,11 @@ export default {
    "source": "владелец",
    "subject": "Лейка с тюльпаном",
    "colors": {
-    "S": "#AEE4FC",
+    "S": "#B4E9FF",
     "B": "#5EB4EC",
     "P": "#F57AB2",
     "G": "#78AC1B",
-    "X": "#2E8CD8",
+    "X": "#1981CE",
     "W": "#F0EEED",
     "T": "#84C39E",
     "Y": "#FDDF5A"
@@ -719,13 +719,13 @@ export default {
    "subject": "Пасхальные пряники",
    "colors": {
     "K": "#FDD1E7",
-    "C": "#FDF2E2",
+    "C": "#FDF4E4",
     "O": "#E58F20",
-    "Z": "#F8CAC1",
+    "Z": "#FDCAB6",
     "P": "#FC8BAF",
-    "Y": "#F4CAA2",
-    "A": "#E7A371",
-    "R": "#CE752C"
+    "Y": "#E7C586",
+    "A": "#E98B68",
+    "R": "#BD601B"
    },
    "rows": [
     "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
@@ -771,7 +771,7 @@ export default {
     "Y": "#FAD04F",
     "V": "#A457CA",
     "C": "#D1DFA5",
-    "H": "#C38CE2",
+    "H": "#C791E6",
     "Z": "#D4997F",
     "W": "#F8F0EB",
     "U": "#669B1B"
@@ -816,11 +816,11 @@ export default {
    "colors": {
     "C": "#FCF2D6",
     "Y": "#FDDA38",
-    "O": "#DE8A2E",
-    "A": "#BF6528",
+    "O": "#DE8B2A",
+    "A": "#B95F24",
     "P": "#F967A9",
-    "Z": "#E7CC96",
-    "K": "#E1956C",
+    "Z": "#D1B483",
+    "K": "#E4987D",
     "G": "#689B29"
    },
    "rows": [
@@ -918,12 +918,12 @@ export default {
    "subject": "Капкейк-кролик",
    "colors": {
     "C": "#FDEFCB",
-    "W": "#FDF6F0",
+    "W": "#FDF6FA",
     "P": "#FE90AF",
-    "K": "#FABBBE",
-    "R": "#F46083",
+    "K": "#FBC7C2",
+    "R": "#E14B70",
     "O": "#DF7F38",
-    "Z": "#D8A57A",
+    "Z": "#CDAB7C",
     "A": "#8D6452"
    },
    "rows": [
@@ -968,7 +968,7 @@ export default {
     "Y": "#FBC916",
     "P": "#FA76A3",
     "G": "#6F9E1F",
-    "Z": "#EFC0B8",
+    "Z": "#EFC0B0",
     "A": "#9B5124",
     "O": "#B4916D"
    },
@@ -1017,11 +1017,11 @@ export default {
     "S": "#B7F4DE",
     "B": "#5AAEE7",
     "P": "#FA77A5",
-    "W": "#9CDCF6",
+    "W": "#A5E5FF",
     "Y": "#F1B83E",
     "G": "#6EA133",
     "C": "#FAEAE2",
-    "K": "#D9ACC0"
+    "K": "#D5AEC0"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -1062,12 +1062,12 @@ export default {
    "source": "владелец",
    "subject": "Ободок с ушками",
    "colors": {
-    "H": "#CCC1FC",
-    "W": "#FCF5F2",
+    "H": "#C9BEF9",
+    "W": "#FFFBE8",
     "P": "#FCA1B7",
-    "K": "#E5DEF7",
-    "Z": "#FBCAD4",
-    "R": "#F8557D"
+    "K": "#E4EFFF",
+    "Z": "#FFDEE1",
+    "R": "#F8527B"
    },
    "rows": [
     "HHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -1105,13 +1105,13 @@ export default {
    "subject": "Пасхальный подарок",
    "colors": {
     "S": "#ADE4FC",
-    "P": "#F363AB",
+    "P": "#E6549D",
     "F": "#B25FD3",
-    "K": "#FA97CE",
-    "B": "#73C3F3",
+    "K": "#FF9DD4",
+    "B": "#5AACDD",
     "W": "#F2F3F1",
-    "V": "#8F42BD",
-    "H": "#C6B1E1"
+    "V": "#8033AF",
+    "H": "#C2B3E1"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -1153,12 +1153,12 @@ export default {
    "source": "владелец",
    "subject": "Морковный торт",
    "colors": {
-    "C": "#FCFBE4",
-    "O": "#E88825",
-    "Z": "#FFE5BA",
-    "A": "#AB5825",
-    "E": "#873B17",
-    "Y": "#D7BC84",
+    "C": "#F6FFEA",
+    "O": "#EA8A25",
+    "Z": "#FFE1B8",
+    "A": "#B7612A",
+    "E": "#813715",
+    "Y": "#BFA56C",
     "G": "#6EA11D"
    },
    "rows": [
@@ -1204,11 +1204,11 @@ export default {
     "S": "#9ED8FC",
     "E": "#813C20",
     "P": "#F975B0",
-    "A": "#9D5E52",
+    "A": "#9F695C",
     "R": "#C74C6D",
-    "X": "#9FAABC",
-    "Z": "#D5AD87",
-    "K": "#F4CCBA"
+    "X": "#9FA8B9",
+    "Z": "#CFA77E",
+    "K": "#FED6C9"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -1248,12 +1248,12 @@ export default {
    "subject": "Два грибочка",
    "colors": {
     "S": "#B5F3D9",
-    "C": "#FAECD9",
-    "R": "#F24A4B",
+    "C": "#F8EDD9",
+    "R": "#EF4749",
     "H": "#AD6BCE",
     "G": "#70AA1D",
-    "Z": "#E3C4AF",
-    "P": "#EC847D"
+    "Z": "#DEB7A3",
+    "P": "#FD9190"
    },
    "rows": [
     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
@@ -1299,9 +1299,9 @@ export default {
     "G": "#70A524",
     "A": "#B66632",
     "P": "#FA7695",
-    "K": "#D2B1BF",
+    "K": "#D2AEB6",
     "Y": "#FCD540",
-    "Z": "#B29981"
+    "Z": "#B09982"
    },
    "rows": [
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -1344,7 +1344,7 @@ export default {
    "subject": "Голубь с веточкой",
    "colors": {
     "C": "#FDF2D1",
-    "W": "#FDFAF7",
+    "W": "#FEF9FF",
     "G": "#76AC22",
     "O": "#F8A526"
    },
@@ -1388,10 +1388,10 @@ export default {
    "colors": {
     "K": "#FFD4EA",
     "Y": "#FDD420",
-    "P": "#FB597E",
+    "P": "#E6446D",
     "F": "#CA62CA",
     "H": "#FD83B3",
-    "W": "#ECABD5"
+    "W": "#D3A5EB"
    },
    "rows": [
     "KKKKKKKKKKKKKKKKKWKKKKKKKKKKKKK",
