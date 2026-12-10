@@ -6,128 +6,202 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 5,
+    "pod": 22,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 1,
-    "atUs": 1900000
-   },
-   {
-    "type": "tap",
-    "pod": 16,
-    "atUs": 19575000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 23775000
-   },
-   {
-    "type": "tap",
-    "pod": 12,
-    "atUs": 37075000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 37075000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 55150000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 74925000
+    "pod": 7,
+    "atUs": 0
    },
    {
     "type": "tap",
     "pod": 15,
-    "atUs": 95850000
+    "atUs": 20175000
    },
    {
     "type": "tap",
-    "pod": 7,
-    "atUs": 113825000
+    "pod": 21,
+    "atUs": 20175000
    },
    {
     "type": "tap",
-    "pod": 2,
-    "atUs": 120575000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 150075000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 158575000
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 168000000
+    "pod": 24,
+    "atUs": 32575000
    },
    {
     "type": "tap",
     "pod": 8,
-    "atUs": 184250000
+    "atUs": 43925000
    },
    {
     "type": "tap",
-    "pod": 14,
-    "atUs": 202200000
+    "pod": 18,
+    "atUs": 53900000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 56350000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 64600000
    },
    {
     "type": "tap",
     "pod": 17,
-    "atUs": 210025000
+    "atUs": 94450000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 118850000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 129300000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 156100000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 171250000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 182400000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 202800000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 222650000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 234875000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 262425000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 262425000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 282725000
    },
    {
     "type": "tap",
     "pod": 13,
-    "atUs": 214550000
+    "atUs": 299100000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 320725000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 341550000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 362900000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 377125000
    }
   ],
   "outcome": "Won",
-  "endUs": 223600000
+  "endUs": 402100000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 100,
-  "wins": 89,
-  "share": 0.89,
+  "wins": 87,
+  "share": 0.87,
   "wilson95": [
-   0.814,
-   0.937
+   0.79,
+   0.922
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "breather": true,
-  "forced": 0.12,
+  "forced": 0.08,
   "opening": null,
-  "hold": null,
-  "greedyLoses": null,
+  "hold": true,
+  "greedyLoses": true,
   "hiddenMatters": null,
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.25,
-   "tight": 0.89
+   "stuck": 1.43,
+   "tight": 0.87
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 161,
+   "share": 0.805,
+   "wilson95": [
+    0.745,
+    0.854
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
   },
   "traps": {
    "links": 0,
    "traps": 0,
    "top": 0
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "Y",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 19,
+       "count": 2,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.43,
+    "without": 1
+   }
   }
  },
  "audit": {

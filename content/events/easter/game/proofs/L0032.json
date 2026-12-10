@@ -6,133 +6,173 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 4,
+    "pod": 22,
     "atUs": 0
    },
    {
     "type": "tap",
     "pod": 19,
-    "atUs": 17325000
+    "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 23,
-    "atUs": 17325000
+    "pod": 11,
+    "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 3,
-    "atUs": 29025000
+    "pod": 26,
+    "atUs": 18325000
    },
    {
     "type": "tap",
     "pod": 14,
-    "atUs": 48450000
-   },
-   {
-    "type": "tap",
-    "pod": 5,
-    "atUs": 48450000
+    "atUs": 18325000
    },
    {
     "type": "tap",
     "pod": 10,
-    "atUs": 69025000
+    "atUs": 18325000
    },
    {
     "type": "tap",
-    "pod": 16,
-    "atUs": 79000000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 81450000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 151925000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 179600000
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 200250000
-   },
-   {
-    "type": "tap",
-    "pod": 18,
-    "atUs": 232500000
-   },
-   {
-    "type": "tap",
-    "pod": 24,
-    "atUs": 269800000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 282025000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 302250000
+    "pod": 29,
+    "atUs": 32575000
    },
    {
     "type": "tap",
     "pod": 1,
-    "atUs": 312325000
+    "atUs": 43475000
    },
    {
     "type": "tap",
     "pod": 6,
-    "atUs": 333075000
+    "atUs": 59325000
    },
    {
     "type": "tap",
-    "pod": 7,
-    "atUs": 354425000
+    "pod": 25,
+    "atUs": 75275000
    },
    {
     "type": "tap",
-    "pod": 22,
-    "atUs": 379150000
+    "pod": 2,
+    "atUs": 75275000
    },
    {
     "type": "tap",
-    "pod": 9,
-    "atUs": 394275000
+    "pod": 0,
+    "atUs": 92075000
    },
    {
     "type": "tap",
     "pod": 15,
-    "atUs": 409725000
+    "atUs": 205200000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 240900000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 262800000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 280875000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 299275000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 318275000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 346375000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 358225000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 369475000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 408325000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 421525000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 431775000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 445725000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 462725000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 480500000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 492675000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 502775000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 518025000
    }
   ],
   "outcome": "Won",
-  "endUs": 423400000
+  "endUs": 537750000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 400,
-  "wins": 240,
-  "share": 0.6,
+  "wins": 232,
+  "share": 0.58,
   "wilson95": [
-   0.551,
-   0.647
+   0.531,
+   0.627
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "forced": 0.26,
+  "forced": 0.05,
   "opening": null,
   "hold": true,
   "greedyLoses": false,
@@ -140,25 +180,25 @@
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.41,
-   "tight": 0.94
+   "stuck": 1.47,
+   "tight": 0.92
   },
   "calm": {
    "runs": 200,
-   "wins": 130,
-   "share": 0.65,
+   "wins": 123,
+   "share": 0.615,
    "wilson95": [
-    0.582,
-    0.713
+    0.546,
+    0.68
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
    "seedBase": 3
   },
   "traps": {
-   "links": 3,
-   "traps": 3,
-   "top": 1
+   "links": 0,
+   "traps": 0,
+   "top": 0
   }
  },
  "audit": {

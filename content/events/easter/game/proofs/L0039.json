@@ -6,134 +6,219 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 16,
+    "pod": 0,
     "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 15,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 5,
-    "atUs": 14425000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 59625000
-   },
-   {
-    "type": "tap",
-    "pod": 7,
-    "atUs": 67600000
-   },
-   {
-    "type": "tap",
-    "pod": 1,
-    "atUs": 67600000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 85675000
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 103575000
    },
    {
     "type": "tap",
     "pod": 11,
-    "atUs": 113900000
+    "atUs": 17575000
    },
    {
     "type": "tap",
-    "pod": 12,
-    "atUs": 145025000
+    "pod": 19,
+    "atUs": 17575000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 40875000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 77075000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 95275000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 115050000
    },
    {
     "type": "tap",
     "pod": 14,
-    "atUs": 152725000
+    "atUs": 125525000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 133800000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 146625000
    },
    {
     "type": "tap",
     "pod": 4,
-    "atUs": 171475000
+    "atUs": 146625000
    },
    {
     "type": "tap",
-    "pod": 6,
-    "atUs": 188875000
+    "pod": 3,
+    "atUs": 168525000
    },
    {
     "type": "tap",
-    "pod": 0,
-    "atUs": 217000000
+    "pod": 16,
+    "atUs": 191025000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 204575000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 227150000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 232525000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 244075000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 296200000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 308400000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 317400000
    },
    {
     "type": "tap",
     "pod": 9,
-    "atUs": 236850000
+    "atUs": 340025000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 350350000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 370475000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 380450000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 402675000
    }
   ],
   "outcome": "Won",
-  "endUs": 250575000
+  "endUs": 408600000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 100,
-  "wins": 62,
-  "share": 0.62,
+  "wins": 77,
+  "share": 0.77,
   "wilson95": [
-   0.522,
-   0.709
+   0.678,
+   0.842
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "forced": 0.21,
+  "forced": 0.07,
   "opening": null,
   "hold": true,
   "greedyLoses": false,
-  "hiddenMatters": null,
+  "hiddenMatters": {
+   "ok": false,
+   "pods": [
+    {
+     "pod": 15,
+     "revealAt": 8,
+     "gap": 0,
+     "newColour": false
+    },
+    {
+     "pod": 20,
+     "revealAt": 17,
+     "gap": 2,
+     "newColour": true
+    },
+    {
+     "pod": 9,
+     "revealAt": 20,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.2,
-   "tight": 0.88
+   "stuck": 1.11,
+   "tight": 0.85
   },
   "calm": {
-   "runs": 400,
-   "wins": 233,
-   "share": 0.583,
+   "runs": 200,
+   "wins": 150,
+   "share": 0.75,
    "wilson95": [
-    0.534,
-    0.63
+    0.686,
+    0.805
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
    "seedBase": 3
   },
   "traps": {
-   "links": 2,
-   "traps": 2,
-   "top": 1
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "N",
+     "name": "Глубина",
+     "from": "W",
+     "cells": 9,
+     "clusters": 3,
+     "pods": [
+      {
+       "pod": 24,
+       "count": 9,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 9,
+   "pressure": {
+    "with": 1.11,
+    "without": 0.88
+   }
   }
  },
  "audit": {

@@ -6,143 +6,118 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 19,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 12925000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 28925000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 42500000
-   },
-   {
-    "type": "tap",
-    "pod": 1,
-    "atUs": 56825000
-   },
-   {
-    "type": "tap",
-    "pod": 22,
-    "atUs": 71825000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 81550000
-   },
-   {
-    "type": "tap",
-    "pod": 18,
-    "atUs": 97175000
-   },
-   {
-    "type": "tap",
     "pod": 16,
-    "atUs": 112875000
-   },
-   {
-    "type": "tap",
-    "pod": 15,
-    "atUs": 142975000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 208250000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 221000000
-   },
-   {
-    "type": "tap",
-    "pod": 21,
-    "atUs": 239625000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 248450000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 255550000
-   },
-   {
-    "type": "tap",
-    "pod": 5,
-    "atUs": 265400000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 280575000
-   },
-   {
-    "type": "tap",
-    "pod": 23,
-    "atUs": 296450000
-   },
-   {
-    "type": "tap",
-    "pod": 12,
-    "atUs": 306800000
+    "atUs": 0
    },
    {
     "type": "tap",
     "pod": 7,
-    "atUs": 318100000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 333900000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 350475000
+    "atUs": 12850000
    },
    {
     "type": "tap",
     "pod": 14,
-    "atUs": 370850000
+    "atUs": 12850000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 14675000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 14675000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 28900000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 28900000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 41150000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 51725000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 68025000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 85375000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 110325000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 126950000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 133650000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 151875000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 170625000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 190075000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 197625000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 218875000
    }
   ],
   "outcome": "Won",
-  "endUs": 380200000
+  "endUs": 229650000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 100,
-  "wins": 95,
-  "share": 0.95,
+  "wins": 83,
+  "share": 0.83,
   "wilson95": [
-   0.888,
-   0.978
+   0.745,
+   0.891
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "forced": 0.07,
+  "forced": 0.09,
   "opening": null,
   "hold": true,
   "greedyLoses": false,
@@ -150,16 +125,16 @@
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.03,
-   "tight": 0.86
+   "stuck": 1.43,
+   "tight": 0.88
   },
   "calm": {
    "runs": 200,
-   "wins": 189,
-   "share": 0.945,
+   "wins": 173,
+   "share": 0.865,
    "wilson95": [
-    0.904,
-    0.969
+    0.811,
+    0.906
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
@@ -169,29 +144,6 @@
    "links": 0,
    "traps": 0,
    "top": 0
-  },
-  "accents": {
-   "materials": [
-    {
-     "code": "Y",
-     "name": "Солнце",
-     "from": "E",
-     "cells": 8,
-     "clusters": 2,
-     "pods": [
-      {
-       "pod": 20,
-       "count": 8,
-       "row": 2
-      }
-     ]
-    }
-   ],
-   "cells": 8,
-   "pressure": {
-    "with": 1.03,
-    "without": 0.69
-   }
   }
  },
  "audit": {
