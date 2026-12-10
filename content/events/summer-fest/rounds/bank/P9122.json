@@ -1,0 +1,35 @@
+{
+ "picture": "P9122",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|none||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 0.62,
+    "attempts": 3,
+    "quick": 12,
+    "evaluated": 2,
+    "seconds": 16
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|none|regular": {
+   "t": 0.62,
+   "cols": 4,
+   "offset": -7.27,
+   "quick": 0.525,
+   "at": "2026-12-10"
+  }
+ }
+}
