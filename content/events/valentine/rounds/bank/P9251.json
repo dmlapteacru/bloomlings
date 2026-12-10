@@ -1,0 +1,81 @@
+{
+ "picture": "P9251",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 7,
+    "evaluated": 0,
+    "seconds": 11
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  },
+  {
+   "combo": "Normal|none||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 5,
+    "evaluated": 1,
+    "seconds": 5
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "быстрая оценка вне зоны после поправок": 1,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  },
+  {
+   "combo": "Normal|hidden||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 5,
+    "evaluated": 1,
+    "seconds": 3
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "быстрая оценка вне зоны после поправок": 1,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links|regular": {
+   "offset": -6.41
+  },
+  "Normal|none|regular": {
+   "offset": -3.66
+  },
+  "Normal|hidden|regular": {
+   "offset": -3.66
+  },
+  "Hard|none|Hard": {
+   "t": 0,
+   "cols": 4,
+   "offset": -5.3,
+   "quick": 0.325,
+   "at": "2026-12-10"
+  }
+ }
+}

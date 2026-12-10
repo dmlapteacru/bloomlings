@@ -47,8 +47,12 @@ const lead=c=>types(c)[0]||'none';
 
 function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},refused={};
  for(const id of order){const b=readJSON(path.join(BANK,id+'.json'));
-  bank[id]=(b?b.candidates:[]).filter(c=>{const why=!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':c.random.borderline?'на границе класса':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:null;
-   if(why)refused[why]=(refused[why]||0)+1;return !why;});}
+  // a candidate near a class border (its Wilson interval crosses it) only when the picture has no other: the event takes
+  // a Normal at 50–55 % as a slightly heavier Normal rather than leave the owner's picture out
+  const okBut=c=>!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:null;
+  const all=b?b.candidates:[],firm=all.filter(c=>!okBut(c)&&!c.random.borderline);
+  bank[id]=firm.length?firm:all.filter(c=>!okBut(c)&&c.random.borderline&&(c.random.cls!=='Normal'||c.random.share>=0.5));
+  for(const c of all){const why=okBut(c)||(c.random.borderline&&!bank[id].includes(c)?'на границе класса':null);if(why)refused[why]=(refused[why]||0)+1;}}
  const left=order.filter(id=>bank[id].length),N=left.length,hardIds=new Set(left.filter(id=>bank[id].some(c=>c.random.cls==='Hard')));
  // the owner's large scenes (2026-12-10: "mix them so it is interesting"): a picture over 1400 cells is large; the large
  // ones are spread evenly over the Normal positions after the first (wantLarge), each kind keeping its own sheet order
@@ -90,8 +94,9 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  const ru={none:'—',hidden:'скрытые поды',links:'связки',cells:'скрытые клетки',latch:'засов с ключом'};
  const lines=[`# ${cfg.title}: серия уровней ивента`,'',`Правило владельца (2026-12-10): Normal и Hard, только общие механики (скрытые поды, связки, скрытые клетки, засов с ключом), без моста, канала и створок. Hard на каждой ${every}-й позиции, мягкий Normal (75 %+ в случайном тесте) первым и после каждого Hard.`,'',
   `Уровней: ${out.length} (Normal ${out.filter(x=>x.cls==='Normal').length}, Hard ${out.filter(x=>x.cls==='Hard').length}).`+(hardsMissed?` Позиций Hard без Hard-кандидата (стали Normal): ${hardsMissed}.`:'')+(missing.length?` Картинки без принятого кандидата: ${missing.join(', ')}.`:''),'',
+  `Большие сцены (больше 1400 клеток): ${out.filter(x=>x.N>1400).length}, разнесены по Normal-позициям. «~» — результат у границы класса (интервал Уилсона пересекает 50 %): взят, только когда у картинки нет другого кандидата.`,'',
   '| № | Класс | Картинка | Клеток | Цветов | Подов | Механики | Случайный тест | Ближайшие оттенки |','|---:|---|---|---:|---:|---:|---|---:|---|'];
- for(const x of out)lines.push(`| ${x.n} | ${x.cls} | ${x.picture} ${readJSON(path.join(PIC,x.picture+'.json')).title} | ${x.N} | ${x.colours} | ${x.P} | ${types(x.c).map(t=>ru[t]).join(' + ')||'—'} | ${Math.round(x.share*100)} % (${x.runs}) | ${x.closest.pair} ${x.closest.de.toFixed(1)} |`);
+ for(const x of out)lines.push(`| ${x.n} | ${x.cls} | ${x.picture} ${readJSON(path.join(PIC,x.picture+'.json')).title} | ${x.N} | ${x.colours} | ${x.P} | ${types(x.c).map(t=>ru[t]).join(' + ')||'—'} | ${Math.round(x.share*100)} % (${x.runs})${x.c.random.borderline?' ~':''} | ${x.closest.pair} ${x.closest.de.toFixed(1)} |`);
  fs.writeFileSync(path.join(EV,'report.md'),lines.join('\n')+'\n');
  console.log(`${event}: ${out.length} уровней, Hard ${out.filter(x=>x.cls==='Hard').length}`+(hardsMissed?`, Hard-позиций без Hard ${hardsMissed}`:'')+(missing.length?`, без кандидата: ${missing.join(' ')}`:''));
  for(const x of out)console.log(lid(x.n),x.cls.padEnd(6),x.picture,x.recipe.padEnd(14),Math.round(x.share*100)+' %');}
