@@ -1,0 +1,31 @@
+{
+ "picture": "P9245",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+hidden||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 8,
+    "evaluated": 1,
+    "seconds": 46
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: спокойная игра: Hard выигрывается в 81 % (не больше 50 %, §5)": 1,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "быстрая оценка вне зоны после поправок": 1,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+hidden|regular": {
+   "offset": -4.36
+  }
+ }
+}

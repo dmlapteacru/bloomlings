@@ -1,0 +1,35 @@
+{
+ "picture": "P9345",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 0.07,
+    "attempts": 3,
+    "quick": 9,
+    "evaluated": 2,
+    "seconds": 41
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: нет связки-ловушки: у каждой связки материалы открыты с самого начала (§8)": 1,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "быстрая оценка вне зоны после поправок": 1,
+    "evaluate: честность скрытых клеток не подтверждена": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+cells|regular": {
+   "t": 0.07,
+   "cols": 4,
+   "offset": -3.97,
+   "quick": 0.525,
+   "at": "2026-12-10"
+  }
+ }
+}
