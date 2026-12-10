@@ -6,192 +6,139 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 20,
+    "pod": 6,
     "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 12,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 16,
-    "atUs": 13750000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 13750000
    },
    {
     "type": "tap",
     "pod": 8,
-    "atUs": 40550000
-   },
-   {
-    "type": "tap",
-    "pod": 7,
-    "atUs": 54200000
+    "atUs": 12625000
    },
    {
     "type": "tap",
     "pod": 14,
-    "atUs": 70675000
+    "atUs": 23325000
    },
    {
     "type": "tap",
-    "pod": 6,
-    "atUs": 84475000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 101650000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 122700000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 140750000
+    "pod": 16,
+    "atUs": 40175000
    },
    {
     "type": "tap",
     "pod": 15,
-    "atUs": 160825000
+    "atUs": 54000000
    },
    {
     "type": "tap",
-    "pod": 21,
-    "atUs": 183275000
-   },
-   {
-    "type": "tap",
-    "pod": 23,
-    "atUs": 191200000
-   },
-   {
-    "type": "tap",
-    "pod": 5,
-    "atUs": 195475000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 215100000
-   },
-   {
-    "type": "tap",
-    "pod": 1,
-    "atUs": 224325000
-   },
-   {
-    "type": "tap",
-    "pod": 18,
-    "atUs": 244650000
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 256725000
-   },
-   {
-    "type": "tap",
-    "pod": 19,
-    "atUs": 272600000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 278075000
-   },
-   {
-    "type": "tap",
-    "pod": 22,
-    "atUs": 291125000
+    "pod": 4,
+    "atUs": 67175000
    },
    {
     "type": "tap",
     "pod": 2,
-    "atUs": 296875000
+    "atUs": 80400000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 94150000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 114375000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 126425000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 132725000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 141975000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 156950000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 173275000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 186800000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 202825000
    }
   ],
   "outcome": "Won",
-  "endUs": 320250000
+  "endUs": 221550000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 100,
-  "wins": 77,
-  "share": 0.77,
+  "wins": 82,
+  "share": 0.82,
   "wilson95": [
-   0.678,
-   0.842
+   0.733,
+   0.883
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "forced": 0.05,
+  "forced": 0.15,
   "opening": null,
   "hold": true,
-  "greedyLoses": false,
-  "hiddenMatters": null,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": false,
+   "pods": [
+    {
+     "pod": 5,
+     "revealAt": 2,
+     "gap": 10,
+     "newColour": true
+    }
+   ]
+  },
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 0.96,
-   "tight": 0.82
+   "stuck": 0.7,
+   "tight": 0.8
   },
   "calm": {
    "runs": 200,
-   "wins": 150,
-   "share": 0.75,
+   "wins": 162,
+   "share": 0.81,
    "wilson95": [
-    0.686,
-    0.805
+    0.75,
+    0.858
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
    "seedBase": 3
   },
   "traps": {
-   "links": 0,
-   "traps": 0,
-   "top": 0
-  },
-  "accents": {
-   "materials": [
-    {
-     "code": "F",
-     "name": "Фуксия",
-     "from": "Y",
-     "cells": 5,
-     "clusters": 2,
-     "pods": [
-      {
-       "pod": 19,
-       "count": 5,
-       "row": 2
-      }
-     ]
-    }
-   ],
-   "cells": 5,
-   "pressure": {
-    "with": 0.96,
-    "without": 1.03
-   }
+   "links": 2,
+   "traps": 2,
+   "top": 2
   }
  },
  "audit": {

@@ -6,162 +6,153 @@
   "commands": [
    {
     "type": "tap",
-    "pod": 1,
+    "pod": 10,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 3,
-    "atUs": 16400000
-   },
-   {
-    "type": "tap",
-    "pod": 23,
-    "atUs": 33675000
-   },
-   {
-    "type": "tap",
     "pod": 22,
-    "atUs": 35525000
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 35525000
-   },
-   {
-    "type": "tap",
-    "pod": 24,
-    "atUs": 85250000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 91650000
-   },
-   {
-    "type": "tap",
-    "pod": 7,
-    "atUs": 112050000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 130900000
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 136250000
-   },
-   {
-    "type": "tap",
-    "pod": 19,
-    "atUs": 142825000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 161375000
-   },
-   {
-    "type": "tap",
-    "pod": 21,
-    "atUs": 172050000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 181575000
-   },
-   {
-    "type": "tap",
-    "pod": 25,
-    "atUs": 219175000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 227875000
-   },
-   {
-    "type": "tap",
-    "pod": 5,
-    "atUs": 275000000
-   },
-   {
-    "type": "tap",
-    "pod": 15,
-    "atUs": 299875000
-   },
-   {
-    "type": "tap",
-    "pod": 12,
-    "atUs": 308525000
-   },
-   {
-    "type": "tap",
-    "pod": 14,
-    "atUs": 315525000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 330650000
+    "atUs": 13025000
    },
    {
     "type": "tap",
     "pod": 18,
-    "atUs": 354200000
+    "atUs": 13025000
    },
    {
     "type": "tap",
-    "pod": 0,
-    "atUs": 377925000
+    "pod": 7,
+    "atUs": 13025000
    },
    {
     "type": "tap",
-    "pod": 16,
-    "atUs": 397300000
+    "pod": 23,
+    "atUs": 48125000
    },
    {
     "type": "tap",
-    "pod": 4,
-    "atUs": 427200000
+    "pod": 3,
+    "atUs": 61425000
    },
    {
     "type": "tap",
     "pod": 8,
-    "atUs": 447800000
+    "atUs": 78900000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 97075000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 119000000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 134375000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 158000000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 158000000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 177750000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 190150000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 200575000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 248250000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 258650000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 297275000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 315950000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 326325000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 347650000
    }
   ],
   "outcome": "Won",
-  "endUs": 472025000
+  "endUs": 370900000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
-  "runs": 400,
-  "wins": 256,
-  "share": 0.64,
+  "runs": 100,
+  "wins": 65,
+  "share": 0.65,
   "wilson95": [
-   0.592,
-   0.686
+   0.553,
+   0.736
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
-  "forced": 0.08,
+  "forced": 0.22,
   "opening": null,
   "hold": true,
-  "greedyLoses": true,
-  "hiddenMatters": null,
+  "greedyLoses": false,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 18,
+     "revealAt": 2,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 0,
+     "revealAt": 19,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.37,
-   "tight": 0.9
+   "stuck": 1.14,
+   "tight": 0.89
   },
   "calm": {
    "runs": 200,
@@ -176,9 +167,9 @@
    "seedBase": 3
   },
   "traps": {
-   "links": 0,
-   "traps": 0,
-   "top": 0
+   "links": 3,
+   "traps": 2,
+   "top": 1
   }
  },
  "audit": {

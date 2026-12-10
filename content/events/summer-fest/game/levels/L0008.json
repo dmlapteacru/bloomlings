@@ -65,7 +65,8 @@
   },
   {
    "code": "C",
-   "count": 54
+   "count": 54,
+   "mystery": "depth"
   },
   {
    "code": "C",
@@ -105,7 +106,8 @@
   },
   {
    "code": "R",
-   "count": 16
+   "count": 16,
+   "mystery": "depth"
   },
   {
    "code": "Z",
@@ -125,7 +127,8 @@
   },
   {
    "code": "Y",
-   "count": 14
+   "count": 14,
+   "mystery": "depth"
   },
   {
    "code": "Y",
@@ -161,7 +164,9 @@
    6
   ]
  ],
- "mechanics": [],
+ "mechanics": [
+  "hidden"
+ ],
  "engine": {
   "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
   "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
