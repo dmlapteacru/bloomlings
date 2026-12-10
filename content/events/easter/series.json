@@ -1,0 +1,439 @@
+{
+ "event": "easter",
+ "title": "Egg Trail",
+ "rule": "Hard every 5th, Normal otherwise; mechanics hidden, links, cells, latch",
+ "levels": [
+  {
+   "level": 1,
+   "class": "Normal",
+   "picture": "P9302",
+   "title": "Шоколадный кролик",
+   "candidate": "P9302-Nnone-g1107-a-4",
+   "recipe": "none",
+   "randomShare": 0.95,
+   "runs": 100,
+   "closestShades": {
+    "pair": "AR",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 2,
+   "class": "Normal",
+   "picture": "P9301",
+   "title": "Яйцо на подставке",
+   "candidate": "P9301-Nhidden-g1107-2",
+   "recipe": "hidden",
+   "randomShare": 0.65,
+   "runs": 100,
+   "closestShades": {
+    "pair": "ZK",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 3,
+   "class": "Normal",
+   "picture": "P9304",
+   "title": "Букет нарциссов",
+   "candidate": "P9304-Nlatch+links-g1107-0",
+   "recipe": "latch+links",
+   "randomShare": 0.63,
+   "runs": 400,
+   "closestShades": {
+    "pair": "LY",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 4,
+   "class": "Normal",
+   "picture": "P9303",
+   "title": "Роспись яйца",
+   "candidate": "P9303-Nhidden-g1107-0",
+   "recipe": "hidden",
+   "randomShare": 0.57,
+   "runs": 400,
+   "closestShades": {
+    "pair": "KP",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 5,
+   "class": "Hard",
+   "picture": "P9305",
+   "title": "Морковка с бантом",
+   "candidate": "P9305-Hlinks+cells-g1107-a-1",
+   "recipe": "links+cells",
+   "randomShare": 0.26,
+   "runs": 400,
+   "closestShades": {
+    "pair": "CL",
+    "deltaE2000": 16.2
+   }
+  },
+  {
+   "level": 6,
+   "class": "Normal",
+   "picture": "P9307",
+   "title": "Яйцо со звёздами",
+   "candidate": "P9307-Nnone-g1107-0",
+   "recipe": "none",
+   "randomShare": 0.75,
+   "runs": 100,
+   "closestShades": {
+    "pair": "NB",
+    "deltaE2000": 16.3
+   }
+  },
+  {
+   "level": 7,
+   "class": "Normal",
+   "picture": "P9306",
+   "title": "Цыплёнок в шляпе",
+   "candidate": "P9306-Nlinks+cells-g1107-0",
+   "recipe": "links+cells",
+   "randomShare": 0.61,
+   "runs": 100,
+   "closestShades": {
+    "pair": "SB",
+    "deltaE2000": 17.5
+   }
+  },
+  {
+   "level": 8,
+   "class": "Normal",
+   "picture": "P9309",
+   "title": "Пасхальный венок",
+   "candidate": "P9309-Nlinks+hidden-g1107-0",
+   "recipe": "links+hidden",
+   "randomShare": 0.63,
+   "runs": 100,
+   "closestShades": {
+    "pair": "GL",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 9,
+   "class": "Normal",
+   "picture": "P9308",
+   "title": "Пряник-кролик",
+   "candidate": "P9308-Nlatch-g1107-a-1",
+   "recipe": "latch",
+   "randomShare": 0.66,
+   "runs": 100,
+   "closestShades": {
+    "pair": "YC",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 10,
+   "class": "Hard",
+   "picture": "P9310",
+   "title": "Тачка с яйцами",
+   "candidate": "P9310-Hlinks+hidden-g1107-a-4",
+   "recipe": "links+hidden",
+   "randomShare": 0.273,
+   "runs": 400,
+   "closestShades": {
+    "pair": "PK",
+    "deltaE2000": 16.2
+   }
+  },
+  {
+   "level": 11,
+   "class": "Normal",
+   "picture": "P9313",
+   "title": "Яйцо с зигзагом",
+   "candidate": "P9313-Nnone-g1107-br-0",
+   "recipe": "none",
+   "randomShare": 0.89,
+   "runs": 100,
+   "closestShades": {
+    "pair": "VF",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 12,
+   "class": "Normal",
+   "picture": "P9311",
+   "title": "Бабочка на ромашке",
+   "candidate": "P9311-Nlatch-g1107-3",
+   "recipe": "latch",
+   "randomShare": 0.62,
+   "runs": 100,
+   "closestShades": {
+    "pair": "PK",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 13,
+   "class": "Normal",
+   "picture": "P9312",
+   "title": "Курочка с яйцом",
+   "candidate": "P9312-Nhidden-g1107-a-1",
+   "recipe": "hidden",
+   "randomShare": 0.77,
+   "runs": 100,
+   "closestShades": {
+    "pair": "WZ",
+    "deltaE2000": 16.3
+   }
+  },
+  {
+   "level": 14,
+   "class": "Normal",
+   "picture": "P9315",
+   "title": "Лейка с тюльпаном",
+   "candidate": "P9315-Nlinks+hidden-g1107-2",
+   "recipe": "links+hidden",
+   "randomShare": 0.6,
+   "runs": 100,
+   "closestShades": {
+    "pair": "SB",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 15,
+   "class": "Hard",
+   "picture": "P9314",
+   "title": "Тапочки-кролики",
+   "candidate": "P9314-Hlinks+cells-g1107-a-0",
+   "recipe": "links+cells",
+   "randomShare": 0.258,
+   "runs": 400,
+   "closestShades": {
+    "pair": "PF",
+    "deltaE2000": 15.6
+   }
+  },
+  {
+   "level": 16,
+   "class": "Normal",
+   "picture": "P9316",
+   "title": "Пасхальные пряники",
+   "candidate": "P9316-Nnone-g1107-2",
+   "recipe": "none",
+   "randomShare": 0.77,
+   "runs": 100,
+   "closestShades": {
+    "pair": "ZY",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 17,
+   "class": "Normal",
+   "picture": "P9317",
+   "title": "Весенняя шляпка",
+   "candidate": "P9317-Nlatch-g1107-0",
+   "recipe": "latch",
+   "randomShare": 0.65,
+   "runs": 100,
+   "closestShades": {
+    "pair": "VH",
+    "deltaE2000": 16.3
+   }
+  },
+  {
+   "level": 18,
+   "class": "Normal",
+   "picture": "P9318",
+   "title": "Цыплёнок в корзинке",
+   "candidate": "P9318-Nlinks+cells-g1107-2",
+   "recipe": "links+cells",
+   "randomShare": 0.563,
+   "runs": 400,
+   "closestShades": {
+    "pair": "OA",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 19,
+   "class": "Normal",
+   "picture": "P9319",
+   "title": "Пчёлка и цветок",
+   "candidate": "P9319-Nlinks-g1107-6",
+   "recipe": "links",
+   "randomShare": 0.6,
+   "runs": 400,
+   "closestShades": {
+    "pair": "YO",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 20,
+   "class": "Hard",
+   "picture": "P9324",
+   "title": "Пасхальный подарок",
+   "candidate": "P9324-Hlatch+hidden-g1107-a-13",
+   "recipe": "latch+hidden",
+   "randomShare": 0.38,
+   "runs": 100,
+   "closestShades": {
+    "pair": "FV",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 21,
+   "class": "Normal",
+   "picture": "P9322",
+   "title": "Птичка и яйцо",
+   "candidate": "P9322-Nnone-g1107-3",
+   "recipe": "none",
+   "randomShare": 0.77,
+   "runs": 100,
+   "closestShades": {
+    "pair": "WB",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 22,
+   "class": "Normal",
+   "picture": "P9320",
+   "title": "Капкейк-кролик",
+   "candidate": "P9320-Ncells-g1107-2",
+   "recipe": "cells",
+   "randomShare": 0.603,
+   "runs": 400,
+   "closestShades": {
+    "pair": "KP",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 23,
+   "class": "Normal",
+   "picture": "P9321",
+   "title": "Сапожки с тюльпанами",
+   "candidate": "P9321-Nlinks+hidden-g1107-a-1",
+   "recipe": "links+hidden",
+   "randomShare": 0.63,
+   "runs": 100,
+   "closestShades": {
+    "pair": "KZ",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 24,
+   "class": "Normal",
+   "picture": "P9323",
+   "title": "Ободок с ушками",
+   "candidate": "P9323-Nlinks-g1107-0",
+   "recipe": "links",
+   "randomShare": 0.62,
+   "runs": 100,
+   "closestShades": {
+    "pair": "HK",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 25,
+   "class": "Hard",
+   "picture": "P9325",
+   "title": "Морковный торт",
+   "candidate": "P9325-Hlatch+links-g1107-a-1",
+   "recipe": "latch+links",
+   "randomShare": 0.32,
+   "runs": 100,
+   "closestShades": {
+    "pair": "ZY",
+    "deltaE2000": 16.2
+   }
+  },
+  {
+   "level": 26,
+   "class": "Normal",
+   "picture": "P9329",
+   "title": "Голубь с веточкой",
+   "candidate": "P9329-Nlatch-g1107-0",
+   "recipe": "latch",
+   "randomShare": 0.75,
+   "runs": 100,
+   "closestShades": {
+    "pair": "CW",
+    "deltaE2000": 16.7
+   }
+  },
+  {
+   "level": 27,
+   "class": "Normal",
+   "picture": "P9326",
+   "title": "Шоколадное яйцо",
+   "candidate": "P9326-Nnone-g1107-a-1",
+   "recipe": "none",
+   "randomShare": 0.65,
+   "runs": 100,
+   "closestShades": {
+    "pair": "AE",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 28,
+   "class": "Normal",
+   "picture": "P9327",
+   "title": "Два грибочка",
+   "candidate": "P9327-Nlinks+hidden-g1107-2",
+   "recipe": "links+hidden",
+   "randomShare": 0.613,
+   "runs": 400,
+   "closestShades": {
+    "pair": "CZ",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 29,
+   "class": "Normal",
+   "picture": "P9330",
+   "title": "Пасхальный воздушный змей",
+   "candidate": "P9330-Nhidden-g1107-3",
+   "recipe": "hidden",
+   "randomShare": 0.63,
+   "runs": 100,
+   "closestShades": {
+    "pair": "PH",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 30,
+   "class": "Hard",
+   "picture": "P9328",
+   "title": "Указатель Egg Trail",
+   "candidate": "P9328-Hlinks+hidden-g1107-a-6",
+   "recipe": "links+hidden",
+   "randomShare": 0.32,
+   "runs": 100,
+   "closestShades": {
+    "pair": "ZO",
+    "deltaE2000": 16.1
+   }
+  }
+ ],
+ "hardPositionsWithoutHard": 0,
+ "picturesLeftOut": [],
+ "refusedCandidates": {
+  "на границе класса": 74,
+  "цвета PF ближе ΔE2000 16": 1,
+  "цвета CW ближе ΔE2000 16": 3,
+  "класс Super Hard": 5,
+  "цвета FV ближе ΔE2000 16": 2,
+  "цвета VF ближе ΔE2000 16": 1,
+  "цвета FH ближе ΔE2000 16": 2,
+  "цвета PR ближе ΔE2000 16": 4
+ }
+}

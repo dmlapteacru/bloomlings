@@ -6,11 +6,14 @@ hidden cells, the latch and its key), never a bridge, the water channel, the shu
 They are saved here so the event bubble can take them as they are once the events are built (live-ops plan
 `product/plans/liveops-plan-2027-02-07.md` §4.5).
 
-| Event | Folder | Pictures | Shown as |
-|---|---|---|---|
-| Valentine's Day | `valentine/` | P9201–P9230 (Sweet Hearts — Silhouettes v2) | `event.sweet_hearts` |
-| Easter | `easter/` | P9301–P9330 (Egg Trail — Part 2) | `event.egg_trail_2` |
-| Summer festival | `summer-fest/` | P9001–P9020, P9101–P9120 (Summer Fest, parts 1 and 2) | `event.summer_fest` |
+| Event | Folder | Pictures | Shown as | Levels (built 2026-12-10) |
+|---|---|---|---|---|
+| Valentine's Day | `valentine/` | P9201–P9230 (Sweet Hearts — Silhouettes v2) | `event.sweet_hearts` | 30: 24 Normal, 6 Hard |
+| Easter | `easter/` | P9301–P9330 (Egg Trail — Part 2) | `event.egg_trail_2` | 30: 24 Normal, 6 Hard |
+| Summer festival | `summer-fest/` | P9001–P9020, P9101–P9120 (Summer Fest, parts 1 and 2) | `event.summer_fest` | 40: 32 Normal, 8 Hard |
+
+Every picture is in its event's series once. Egg Trail part 1 (the round-palette experiment removed from
+`content/experiments/` on 2026-12-10, in git history) is not used.
 
 ## An event's folder
 
@@ -32,7 +35,11 @@ They are saved here so the event bubble can take them as they are once the event
   in the random test); no Super Hard.
 - The first level has no mechanic; no lead mechanic three times in a row; a mechanic on about two Normals of three.
 - Each picture once, as close to the owner's order as the classes allow. A candidate whose board shows two colours
-  closer than ΔE2000 16 (an accent the builder painted included) is not taken.
+  closer than ΔE2000 16 (an accent the builder painted included; 15.5 counts, the hex rounding of the owner's
+  separation) is not taken.
+- A picture too easy for a regular Normal (the 2–4 colour Valentine pictures: over the zone even in the reverse order)
+  is built as a breather (`--slot breather`, 17 §5 «Передышка»: none or one easy mechanic, 75 %+) and placed in the
+  gentle positions.
 - Every level is solved (a saved winning solution without boosters), its class measured by the §5 random test (100
   games, 400 near a border) and its hidden pods and cells checked for fairness, as in the main waves.
 
@@ -44,6 +51,8 @@ ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P##
   --recipes none,hidden,links --candidates 8 --no-intro
 ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Hard \
   --recipes links+hidden,latch+links --candidates 16 --no-intro
+ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
+  --recipes none,hidden,cells --candidates 3 --no-intro --slot breather   # a picture too easy for the above
 node tools/rounds/events.mjs series <event>     # pick the series from the bank
 node tools/rounds/events.mjs export <event>     # the game's formats in game/
 dotnet run --project core/src/Bloomlings.Pipeline -- rounds validate --rounds content/events/<event>/game

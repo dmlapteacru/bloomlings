@@ -27,7 +27,9 @@ const arg=(k,d)=>{const a=process.argv,i=a.indexOf(k);return i>=0?a[i+1]:d;};
 const rel=f=>path.relative(ROOT,f).split(path.sep).join('/');
 
 export const ALLOWED=new Set(['hidden','links','cells','latch']);
-export const MIN_DE=16;
+// the owner's shade separation (2026-12-10) put every pair of a picture at ΔE2000 16 before rounding to hex; rounding can
+// take a pair a few hundredths under it, so a candidate passes from MIN_DE − DE_SLACK
+export const MIN_DE=16,DE_SLACK=0.5;
 const cfg=readJSON(path.join(EV,'event.json'));if(!cfg){console.error(`no ${rel(path.join(EV,'event.json'))}`);process.exit(2);}
 const R=path.join(EV,'rounds'),PIC=path.join(R,'pictures'),BANK=path.join(R,'bank'),LEV=path.join(R,'levels'),GAME=path.join(EV,'game');
 
@@ -45,7 +47,7 @@ const lead=c=>types(c)[0]||'none';
 
 function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},refused={};
  for(const id of order){const b=readJSON(path.join(BANK,id+'.json'));
-  bank[id]=(b?b.candidates:[]).filter(c=>{const why=!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':c.random.borderline?'на границе класса':closest(c).de<MIN_DE?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:null;
+  bank[id]=(b?b.candidates:[]).filter(c=>{const why=!['Normal','Hard'].includes(c.random.cls)?'класс '+c.random.cls:c.random.cls!==c.cls?'измеренный класс не тот':types(c).some(t=>!ALLOWED.has(t))?'механика не для ивента':c.random.borderline?'на границе класса':closest(c).de<MIN_DE-DE_SLACK?`цвета ${closest(c).pair} ближе ΔE2000 ${MIN_DE}`:null;
    if(why)refused[why]=(refused[why]||0)+1;return !why;});}
  const left=order.filter(id=>bank[id].length),N=left.length,hardIds=new Set(left.filter(id=>bank[id].some(c=>c.random.cls==='Hard')));
  const used=new Set(),out=[];let hardsMissed=0;

@@ -1,0 +1,450 @@
+{
+ "level": 25,
+ "cls": "Hard",
+ "intro": null,
+ "gen": "2026-11-07",
+ "picture": "P9105",
+ "candidate": "P9105-Hlinks+hidden-g1107-a-6",
+ "recipe": "links+hidden",
+ "N": 529,
+ "W": 529,
+ "colours": 8,
+ "P": 19,
+ "columns": 3,
+ "linked": 6,
+ "hidden": 1,
+ "random": {
+  "runs": 100,
+  "wins": 37,
+  "share": 0.37,
+  "wilson95": [
+   0.282,
+   0.468
+  ],
+  "cls": "Hard",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 18
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   }
+  ],
+  "forks": 2,
+  "singleSafe": 2,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 58.9
+  }
+ },
+ "fairness": {
+  "checked": 0,
+  "fair": true,
+  "note": "одна скрытая — нечего переставлять"
+ },
+ "strategies": {
+  "left-to-right|left": true,
+  "left-to-right|right": true,
+  "right-to-left|left": false,
+  "right-to-left|right": false,
+  "top-down|left": false,
+  "top-down|right": false,
+  "bottom-up|left": true,
+  "bottom-up|right": true,
+  "diagonal|left": false,
+  "diagonal|right": false,
+  "small-first|left": false,
+  "small-first|right": false,
+  "most-now|left": false,
+  "most-now|right": false,
+  "fast-release|left": false,
+  "fast-release|right": false
+ },
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 3.29,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 1.94,
+    "minFree": 0,
+    "fullShare": 0.04,
+    "maxWaiting": 3
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 3.19,
+    "minFree": 1,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 4.33,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.47,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 5,
+  "lastLaunchAtW": 98,
+  "seconds": 168.7
+ },
+ "dosePos": 0.5,
+ "checks": {
+  "forced": 0.26,
+  "opening": {
+   "first": {
+    "openings": 2,
+    "wins": 0
+   },
+   "three": {
+    "openings": 9,
+    "wins": 2,
+    "share": 0.22
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": false,
+   "pods": [
+    {
+     "pod": 1,
+     "revealAt": 8,
+     "gap": 0,
+     "newColour": false
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.89,
+   "tight": 0.9
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 68,
+   "share": 0.34,
+   "wilson95": [
+    0.278,
+    0.408
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 3,
+   "top": 2
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "Y",
+     "cells": 7,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 14,
+       "count": 4,
+       "row": 1
+      },
+      {
+       "pod": 15,
+       "count": 3,
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "cells": 7,
+   "pressure": {
+    "with": 1.89,
+    "without": 1.1
+   }
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "event": "summer-fest",
+ "definition": {
+  "id": 25,
+  "title": "Резиновая уточка",
+  "subject": "P9105",
+  "w": 27,
+  "h": 27,
+  "rowsBottomFirst": [
+   "#############.#############",
+   "#.........................#",
+   "#.HHHHHHHKLLLLLLLKHHHHHHH.#",
+   "#.HHHHHKLYYYYYYYYYYLHHHHH.#",
+   "#.HHHHLYYYYYYYYYYYYYLHHHH.#",
+   "#.HHHKYYYYYYYLLYYFYYYLHHH.#",
+   "#.HHHLYYYYYLCCCYFFFYYYLHH.#",
+   "#.HHHLYYYYYCCCLYYYYYYYYHH.#",
+   "#.HHHLYYYYLCCCLCCCCYYYYKH.#",
+   "#.HHHHYYYYYCCCCCCCCCYYYLH.#",
+   "#.HHHHKYYYYYLLYYYYYYYYYLH.#",
+   "#.HHHHHKYYYYYYYLLLYYYYYKH.#",
+   "#.HHHKLLYYYYYYYYLHHLYYYHH.#",
+   "#.HHHOOOOYYYYYYYYKHHLYKHH.#",
+   "#.HHKOOOOOYYYYYYYLHHHHHHH.#",
+   "#.HHOOOOOYYYYYYYYLHHHHHHH.#",
+   "#.HKOOOOYYAYYYFYYLHHHHHHH.#",
+   "#.HHKKHLYYAAYYFFYLHHHHHHH.#",
+   "#.HHHHHKYYYYYYYYYKHHHHHHH.#",
+   "#.HHHHHHLYYYYYYYLHHHHHHHH.#",
+   "#.HHHHHHHKLYYYLKHHHHHHHHH.#",
+   "#.HHHHHHHHHHKHHHHHHHHHHHH.#",
+   "#.HHHHHHHHHHHHHHHHHHHHHHH.#",
+   "#.HHHHHHHHHHHHHHHHHHHHHHH.#",
+   "#.HHHHHHHHHHHHHHHHHHHHHHH.#",
+   "#.........................#",
+   "###########################"
+  ],
+  "entries": [
+   13
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "H",
+    "count": 51,
+    "group": "A"
+   },
+   {
+    "color": "H",
+    "count": 50,
+    "mystery": "depth"
+   },
+   {
+    "color": "H",
+    "count": 50
+   },
+   {
+    "color": "H",
+    "count": 50
+   },
+   {
+    "color": "H",
+    "count": 50
+   },
+   {
+    "color": "K",
+    "count": 10
+   },
+   {
+    "color": "K",
+    "count": 10
+   },
+   {
+    "color": "L",
+    "count": 22
+   },
+   {
+    "color": "L",
+    "count": 21,
+    "group": "C"
+   },
+   {
+    "color": "Y",
+    "count": 42,
+    "group": "B"
+   },
+   {
+    "color": "Y",
+    "count": 41,
+    "group": "B"
+   },
+   {
+    "color": "Y",
+    "count": 41
+   },
+   {
+    "color": "Y",
+    "count": 41,
+    "group": "A"
+   },
+   {
+    "color": "A",
+    "count": 3
+   },
+   {
+    "color": "F",
+    "count": 4,
+    "group": "C"
+   },
+   {
+    "color": "F",
+    "count": 3
+   },
+   {
+    "color": "O",
+    "count": 18
+   },
+   {
+    "color": "C",
+    "count": 11
+   },
+   {
+    "color": "C",
+    "count": 11
+   }
+  ],
+  "tray": [
+   [
+    12,
+    8,
+    13,
+    9,
+    3,
+    1
+   ],
+   [
+    16,
+    11,
+    18,
+    10,
+    4,
+    5
+   ],
+   [
+    0,
+    14,
+    7,
+    15,
+    6,
+    2,
+    17
+   ]
+  ],
+  "recipe": "links+hidden",
+  "recolor": [
+   [
+    12,
+    7,
+    "F"
+   ],
+   [
+    13,
+    7,
+    "F"
+   ],
+   [
+    12,
+    8,
+    "F"
+   ],
+   [
+    14,
+    18,
+    "F"
+   ],
+   [
+    15,
+    18,
+    "F"
+   ],
+   [
+    16,
+    18,
+    "F"
+   ],
+   [
+    15,
+    19,
+    "F"
+   ]
+  ],
+  "difficulty": "Hard"
+ }
+}

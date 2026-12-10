@@ -1,0 +1,204 @@
+{
+ "format": "round-proof.v1",
+ "number": 3,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 16125000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 16125000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 16125000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 47875000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 94750000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 112450000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 155375000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 166625000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 174300000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 237350000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 243025000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 261600000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 270050000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 289500000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 310075000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 323950000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 331775000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 341200000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 351000000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 362675000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 383350000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 408050000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 252,
+  "share": 0.63,
+  "wilson95": [
+   0.582,
+   0.676
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.18,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 2.03,
+   "tight": 0.91
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 121,
+   "share": 0.605,
+   "wilson95": [
+    0.536,
+    0.67
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 1,
+   "top": 1
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 1,
+     "depth": 3,
+     "behind": 5,
+     "key": 758,
+     "atW": 0.435,
+     "command": 10,
+     "waitMs": 0
+    }
+   ],
+   "maxBlocked": 0,
+   "limit": 1,
+   "lastOpenAtW": 0.435,
+   "waits": false,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/easter/report.md",
+  "notes": [
+   "event series easter: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "format": "round-level.v1",
+ "number": 19,
+ "definitionVersion": 1,
+ "class": "Normal",
+ "picture": {
+  "id": "P9019",
+  "version": 1
+ },
+ "board": {
+  "w": 38,
+  "h": 38,
+  "rowsBottomFirst": [
+   "###################.##################",
+   "#....................................#",
+   "#.YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.#",
+   "#.LLLLYYYYYYYYYYYYYYYYYYYYYYYYYYLLLL.#",
+   "#.LGGLLLGGLLLYYYYYYYYYYYYLLLGGLLLGGG.#",
+   "#.LGGLLLGGGGGGSSSSSSSSSSTGGGGGGLLLGL.#",
+   "#.LLLLLGGGGLLSSSSSSSSSSSSTLLGGGLLLLL.#",
+   "#.LLLLLGGGLSSSSSSKKKKSSSSSSSGGGOLLLL.#",
+   "#.SOOOOTLTSSSSKPPPPPPPPKSSSSSTTOOOOK.#",
+   "#.SOOOOKSSSSKPPPPPPPPPPPPKSSSSSOOOOK.#",
+   "#.SOOOOKSSSKPPPPKKKKPPPPPPKSSSSOOOOK.#",
+   "#.SOOOOKSSSPPKKYYYYYYYKKPPPKSSSOOOOK.#",
+   "#.SOOOOKSSPPKYYKKKPKKKYYKPPPKSSOOOOS.#",
+   "#.SKOOOKSKPKYKPPPPPPPPPKYYKPPSSOOOOS.#",
+   "#.SKOOOKSPKKPPPKKKKKKKPPPKYKPKSOOOOS.#",
+   "#.SSOOOOKKKPKSSSSSSSSSSSKPKYKPKOOOKS.#",
+   "#.SSOOOOPKPSSSSSSSSSSSSSSSKKYPKOOOSS.#",
+   "#.SSKOOKYKSSSSSSSSSSSSSSSSSSSYYOOOSS.#",
+   "#.SSSKYYYSSSSSSSSSSSSSSSSSSSSSYKYKSS.#",
+   "#.SSSOOOKSSSSSSSSSSSSSSSSSSSSSOOOKSS.#",
+   "#.SSSKOOOSSSTTSSSSSSSGTSSSSSSKOOOSSS.#",
+   "#.SSSSOOOSSSGGSSSSSSSGGTSSSSSOOOKSSS.#",
+   "#.SSSSKOOOOTGGTSSSTSSGGGTSSKOOOOKSSS.#",
+   "#.GTSSOOOOOGGGTSTGGSSLLGGGTOOOOOOKST.#",
+   "#.GGGTOOOOGGGGSTGGLSSTLLLLGOOOOOOTGG.#",
+   "#.LGGGOOOGGGGGLLLLLSSSLLLLLLOOOOOGGG.#",
+   "#.LGGGGGGGLLLLLLLLSSTSSLLLLLLLGGGGGG.#",
+   "#.TLGGGGGLLLLLLLLTSTGGGLLLLLLGGGGGGL.#",
+   "#.STLLLGLLLLLLLLTSSSLLGGGGLGLLGGGGGL.#",
+   "#.SSSTLLLLLLLLLTTTTSTLLLLLLLLLLLLLGT.#",
+   "#.TLLGLLLLTLLLLLLLLSSTLLLLTTLLLLSSSS.#",
+   "#.LLLLLLLTSTLLLLLLSSSSSSSSSSLLLLTSSS.#",
+   "#.STLLLLTSSSTTLTTSSSSSSSSSSSTLLLLLTS.#",
+   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSTLLLLTS.#",
+   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
+   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
+   "#....................................#",
+   "######################################"
+  ],
+  "entries": [
+   19
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "S",
+   "count": 46
+  },
+  {
+   "code": "S",
+   "count": 46
+  },
+  {
+   "code": "S",
+   "count": 46
+  },
+  {
+   "code": "S",
+   "count": 45
+  },
+  {
+   "code": "S",
+   "count": 45
+  },
+  {
+   "code": "S",
+   "count": 45
+  },
+  {
+   "code": "S",
+   "count": 45,
+   "group": "A"
+  },
+  {
+   "code": "S",
+   "count": 45,
+   "group": "C"
+  },
+  {
+   "code": "S",
+   "count": 45,
+   "group": "C"
+  },
+  {
+   "code": "T",
+   "count": 27,
+   "group": "B"
+  },
+  {
+   "code": "T",
+   "count": 27
+  },
+  {
+   "code": "L",
+   "count": 50,
+   "group": "B"
+  },
+  {
+   "code": "L",
+   "count": 49
+  },
+  {
+   "code": "L",
+   "count": 49
+  },
+  {
+   "code": "L",
+   "count": 49
+  },
+  {
+   "code": "G",
+   "count": 40
+  },
+  {
+   "code": "G",
+   "count": 40
+  },
+  {
+   "code": "G",
+   "count": 39
+  },
+  {
+   "code": "O",
+   "count": 43
+  },
+  {
+   "code": "O",
+   "count": 43
+  },
+  {
+   "code": "O",
+   "count": 43
+  },
+  {
+   "code": "K",
+   "count": 29
+  },
+  {
+   "code": "K",
+   "count": 28
+  },
+  {
+   "code": "K",
+   "count": 28
+  },
+  {
+   "code": "Y",
+   "count": 33
+  },
+  {
+   "code": "Y",
+   "count": 32
+  },
+  {
+   "code": "Y",
+   "count": 32
+  },
+  {
+   "code": "P",
+   "count": 23
+  },
+  {
+   "code": "P",
+   "count": 22,
+   "group": "A"
+  },
+  {
+   "code": "P",
+   "count": 22
+  }
+ ],
+ "tray": [
+  [
+   3,
+   19,
+   22,
+   12,
+   24,
+   15
+  ],
+  [
+   28,
+   1,
+   20,
+   7,
+   25,
+   16
+  ],
+  [
+   14,
+   26,
+   23,
+   8,
+   4,
+   11
+  ],
+  [
+   29,
+   27,
+   10,
+   0,
+   13,
+   2
+  ],
+  [
+   6,
+   17,
+   21,
+   5,
+   18,
+   9
+  ]
+ ],
+ "mechanics": [
+  "links"
+ ],
+ "engine": {
+  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
