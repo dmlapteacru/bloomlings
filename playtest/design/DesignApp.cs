@@ -157,12 +157,13 @@ namespace Bloomlings.Playtest.Design
         /// The round levels (spec 006 FR-060): the game builds' only levels; then <paramref name="content"/>'s legacy levels
         /// are never played. Null for the preview's design board frames, which still play the legacy levels.
         /// </param>
-        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IRoundLevelSource? eventRounds = null)
+        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null)
         {
             _dataFolder = dataFolder;
             Content = content;
             Rounds = rounds;
-            EventRounds = eventRounds != null && eventRounds.LevelCount > 0 ? eventRounds : null;
+            Events = events ?? Array.Empty<EventPack>();
+            RoundLook.UsePalette(null, string.Empty);
             Sound = sound;
             ServerClient = serverEconomy;
             _serverEconomy = serverEconomy == null ? null : new ServerEconomy(serverEconomy, OnlineRoutines.Run, activateServerEconomy);
@@ -199,33 +200,29 @@ namespace Bloomlings.Playtest.Design
         public IRoundLevelSource? Rounds { get; }
 
         /// <summary>
-        /// The experiment's own round set behind Home's event bubble (the owner, 2026-12-09: the Summer Fest pictures as
-        /// levels, browsed with ◀ ▶ and never counted as progress), when the build carries it.
+        /// Home's event bubbles (the owner, 2026-12-09 / 2026-12-10): each the owner's picture sheet as a round set, browsed
+        /// with ‹ › and never counted as progress, its pictures in their own colours; empty when the build carries none.
         /// </summary>
-        public IRoundLevelSource? EventRounds { get; }
+        public IReadOnlyList<EventPack> Events { get; }
 
-        /// <summary>Opens level <paramref name="index"/> of the event bubble's set (1-based, clamped) on the round level screen.</summary>
-        public void OpenEvent(int index)
+        /// <summary>Opens level <paramref name="index"/> of <paramref name="pack"/> (1-based, clamped) on the round level screen.</summary>
+        public void OpenEvent(EventPack pack, int index)
         {
-            if (EventRounds == null)
-            {
-                return;
-            }
-
-            int count = EventRounds.LevelCount;
+            int count = pack.Rounds.LevelCount;
             int number = Math.Max(1, Math.Min(count, index));
-            Bloomlings.Core.Rounds.RoundLevel level = EventRounds.GetLevel(number);
+            Bloomlings.Core.Rounds.RoundLevel level = pack.Rounds.GetLevel(number);
             RoundPicture? picture = null;
             try
             {
-                picture = EventRounds.GetPicture(level).Recolored(level.Recolor);
+                picture = pack.Rounds.GetPicture(level).Recolored(level.Recolor);
             }
             catch (Exception error) when (error is ContentIntegrityException || error is KeyNotFoundException || error is InvalidOperationException)
             {
             }
 
             Sound.Play(SoundCue.Click);
-            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(number, count)));
+            IReadOnlyDictionary<char, string>? palette = picture == null ? null : pack.PaletteOf(picture.Id);
+            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)))));
         }
 
         /// <summary>The round level <see cref="Screen.RoundLevel"/> plays (0 when none).</summary>
@@ -517,6 +514,8 @@ namespace Bloomlings.Playtest.Design
             _levelPrepared = true;
             Round = screen;
             Screen = Screen.RoundLevel;
+            // An event pack's picture shows in its own colours; every other level in the round palette.
+            RoundLook.UsePalette(screen.Browse?.Palette, screen.Browse?.Tag ?? string.Empty);
         }
 
         /// <summary>A round level's screen from the round source, with its picture when the source carries it.</summary>
@@ -574,6 +573,7 @@ namespace Bloomlings.Playtest.Design
             ClearOverlays();
             Level = null;
             Round = null;
+            RoundLook.UsePalette(null, string.Empty);
             Screen = Screen.Home;
             _promoOpenedAt = Now;
 

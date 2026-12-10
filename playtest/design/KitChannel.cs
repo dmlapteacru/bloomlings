@@ -145,7 +145,7 @@ namespace Bloomlings.Playtest.Design
         {
             RoundMaterial m = RoundMaterial.All[Math.Max(0, material)];
             Rgba color = RoundLook.ColorOf(m);
-            p.Picture(UiRaster.ChannelBubbleKey(m.Code), bubble, (w, h) => UiRaster.ChannelBubble(Math.Min(w, h), color));
+            p.Picture(UiRaster.ChannelBubbleKey(m.Code) + RoundLook.PaletteTag, bubble, (w, h) => UiRaster.ChannelBubble(Math.Min(w, h), color));
         }
 
         // A well: still, with the awake picture over it by how awake it is.

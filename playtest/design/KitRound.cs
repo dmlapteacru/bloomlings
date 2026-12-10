@@ -15,8 +15,8 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public static partial class Kit
     {
-        private static readonly Dictionary<(TileStyle Style, TileState State, int Material, bool Symbol), (string, Func<int, int, byte[]>)> MaterialTiles =
-            new Dictionary<(TileStyle, TileState, int, bool), (string, Func<int, int, byte[]>)>();
+        private static readonly Dictionary<(TileStyle Style, TileState State, int Material, bool Symbol, string Tag), (string, Func<int, int, byte[]>)> MaterialTiles =
+            new Dictionary<(TileStyle, TileState, int, bool, string), (string, Func<int, int, byte[]>)>();
 
         private static readonly string[] WaterKeys = MakeWater(k => RoundBoardLayout.WaterSlot + "/" + k);
 
@@ -40,12 +40,12 @@ namespace Bloomlings.Playtest.Design
                 p.Mark(RoundLook.SymbolOf(material));
             }
 
-            (string key, Func<int, int, byte[]> render) = Recipe(MaterialTiles, (Style: style, State: state, Material: material.Index, Symbol: symbol), k =>
+            (string key, Func<int, int, byte[]> render) = Recipe(MaterialTiles, (Style: style, State: state, Material: material.Index, Symbol: symbol, Tag: RoundLook.PaletteTag), k =>
             {
                 RoundMaterial m = RoundMaterial.All[k.Material];
                 Rgba color = RoundLook.ColorOf(m);
                 string? mark = k.Symbol ? RoundLook.SymbolOf(m) : null;
-                return ("tile.round/" + k.Style + "/" + k.State + "/" + m.Code + (k.Symbol ? "/symbol" : string.Empty),
+                return ("tile.round/" + k.Style + "/" + k.State + "/" + m.Code + (k.Symbol ? "/symbol" : string.Empty) + k.Tag,
                     (w, h) => UiRaster.MaterialTile(Math.Min(w, h), color, mark, k.Style, k.State));
             });
             float s = Math.Min(box.Width, box.Height);
@@ -154,11 +154,11 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static readonly Dictionary<(int Material, RoundPodLook Look, bool Symbol, bool Grey), (string, Func<int, int, byte[]>)> RoundPods =
-            new Dictionary<(int, RoundPodLook, bool, bool), (string, Func<int, int, byte[]>)>();
+        private static readonly Dictionary<(int Material, RoundPodLook Look, bool Symbol, bool Grey, string Tag), (string, Func<int, int, byte[]>)> RoundPods =
+            new Dictionary<(int, RoundPodLook, bool, bool, string), (string, Func<int, int, byte[]>)>();
 
-        private static readonly Dictionary<(int Material, bool Symbol, string Look), (string, Func<int, int, byte[]>)> BoardCubes =
-            new Dictionary<(int, bool, string), (string, Func<int, int, byte[]>)>();
+        private static readonly Dictionary<(int Material, bool Symbol, string Look, string Tag), (string, Func<int, int, byte[]>)> BoardCubes =
+            new Dictionary<(int, bool, string, string), (string, Func<int, int, byte[]>)>();
 
         private static readonly Dictionary<string, BoardCubeLook> CubeLooks = new Dictionary<string, BoardCubeLook>();
 
@@ -180,13 +180,13 @@ namespace Bloomlings.Playtest.Design
             }
 
             CubeLooks[look.Key] = look;
-            (string key, Func<int, int, byte[]> render) = Recipe(BoardCubes, (Material: material.Index, Symbol: symbolsMode, Look: look.Key), k =>
+            (string key, Func<int, int, byte[]> render) = Recipe(BoardCubes, (Material: material.Index, Symbol: symbolsMode, Look: look.Key, Tag: RoundLook.PaletteTag), k =>
             {
                 RoundMaterial m = RoundMaterial.All[k.Material];
                 Rgba color = RoundLook.ColorOf(m);
                 string? mark = k.Symbol ? RoundLook.SymbolOf(m) : null;
                 BoardCubeLook shown = CubeLooks[k.Look];
-                return (UiRaster.BoardCubeKey(m.Code, k.Symbol, shown), (w, h) => UiRaster.BoardCube(w, h, color, mark, shown));
+                return (UiRaster.BoardCubeKey(m.Code, k.Symbol, shown) + k.Tag, (w, h) => UiRaster.BoardCube(w, h, color, mark, shown));
             });
             p.Picture(key, box, render);
         }
@@ -226,8 +226,8 @@ namespace Bloomlings.Playtest.Design
             p.Picture(UiRaster.HiddenSideFaceKey(left, share), box, (w, h) => UiRaster.SideFace(w, h, RoundLook.HiddenPodColor, left, share));
         }
 
-        private static readonly Dictionary<(char Code, bool Left, int Top, bool Grey), (string, Func<int, int, byte[]>)> SideFaces =
-            new Dictionary<(char, bool, int, bool), (string, Func<int, int, byte[]>)>();
+        private static readonly Dictionary<(char Code, bool Left, int Top, bool Grey, string Tag), (string, Func<int, int, byte[]>)> SideFaces =
+            new Dictionary<(char, bool, int, bool, string), (string, Func<int, int, byte[]>)>();
 
         /// <summary>
         /// A cube's side face in <paramref name="box"/> (<c>pod.cube.side</c>, constitution 1.2.0 VII, <see cref="UiRaster.SideFace"/>):
@@ -243,7 +243,7 @@ namespace Bloomlings.Playtest.Design
 
             p.Mark(RoundLook.SideSlot);
             int top = (int)Math.Round(topShare * 100f);
-            (string key, Func<int, int, byte[]> render) = Recipe(SideFaces, (Code: material?.Code ?? '?', Left: left, Top: top, Grey: grey), k =>
+            (string key, Func<int, int, byte[]> render) = Recipe(SideFaces, (Code: material?.Code ?? '?', Left: left, Top: top, Grey: grey, Tag: RoundLook.PaletteTag), k =>
             {
                 Rgba color = k.Code == '?' ? DesignTokens.Colors.TileMystery : RoundLook.ColorOf(k.Code);
                 if (k.Grey)
@@ -252,7 +252,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 float share = k.Top / 100f;
-                return (UiRaster.SideFaceKey(k.Code, k.Left, share, k.Grey), (w, h) => UiRaster.SideFace(w, h, color, k.Left, share));
+                return (UiRaster.SideFaceKey(k.Code, k.Left, share, k.Grey) + k.Tag, (w, h) => UiRaster.SideFace(w, h, color, k.Left, share));
             });
             p.Picture(key, box, render);
         }
@@ -276,13 +276,13 @@ namespace Bloomlings.Playtest.Design
                 p.Mark(RoundLook.SymbolOf(material!));
             }
 
-            (string key, Func<int, int, byte[]> render) = Recipe(RoundPods, (Material: material?.Index ?? -1, Look: look, Symbol: symbol, Grey: grey), k =>
+            (string key, Func<int, int, byte[]> render) = Recipe(RoundPods, (Material: material?.Index ?? -1, Look: look, Symbol: symbol, Grey: grey, Tag: RoundLook.PaletteTag), k =>
             {
                 RoundMaterial m = RoundMaterial.All[Math.Max(0, k.Material)];
                 Rgba color = k.Grey ? RoundLook.ColorOf(m).Grey() : RoundLook.ColorOf(m);
                 string? mark = k.Symbol ? RoundLook.SymbolOf(m) : null;
                 bool none = k.Material < 0;
-                return (UiRaster.PodCubeKey(m.Code, none, k.Look, k.Symbol, k.Grey), (w, h) => UiRaster.PodCube(Math.Min(w, h), color, mark, none, k.Look));
+                return (UiRaster.PodCubeKey(m.Code, none, k.Look, k.Symbol, k.Grey) + k.Tag, (w, h) => UiRaster.PodCube(Math.Min(w, h), color, mark, none, k.Look));
             });
             float s = Math.Min(box.Width, box.Height);
             p.Picture(key, Box.FromCenter(box.CenterX, box.CenterY, s, s), render);

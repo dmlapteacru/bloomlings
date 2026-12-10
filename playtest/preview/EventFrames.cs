@@ -1,0 +1,110 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Bloomlings.Client.UI.Design;
+using Bloomlings.Content.Packs;
+using Bloomlings.Content.Rounds;
+using Bloomlings.Core.Definitions;
+using Bloomlings.Core.Rounds;
+using Bloomlings.Playtest.Design;
+
+namespace Bloomlings.Playtest.Preview
+{
+    /// <summary>
+    /// Home's event bubbles (the owner, 2026-12-09 / 2026-12-10; frames 310–315): Home with a bubble a pack in a row across
+    /// the sky, each opening its pack's first level; each pack's first level as it opens (‹ › round
+    /// "Title N / M", back to Home in Pause's place) in its picture's own colours; and a level a few taps in, counting no
+    /// progress. The packs are <c>content/experiments/events.json</c>'s (its README); without them the frames are skipped.
+    /// </summary>
+    public static partial class Fixtures
+    {
+        public static IEnumerable<Fixture> Events(string root)
+        {
+            RoundContentSet Read(string folder) => RoundContentSet.Read(path =>
+            {
+                string file = Path.Combine(folder, path);
+                return File.Exists(file) ? File.ReadAllBytes(file) : null;
+            });
+
+            string folder = Path.Combine(root, "content", "experiments");
+            IReadOnlyList<EventPack> packs = EventPack.Read(path =>
+            {
+                string file = Path.Combine(folder, path);
+                return File.Exists(file) ? File.ReadAllBytes(file) : null;
+            });
+            if (packs.Count == 0)
+            {
+                yield break;
+            }
+
+            DesignApp Open(string data)
+            {
+                var empty = new ContentSet(0, 0, Array.Empty<LevelDefinition>(), Array.Empty<BasePicture>());
+                var app = new DesignApp(data, empty, new Silence(), false,
+                    rounds: Read(Path.Combine(root, "content", "game", "rounds", "published")), events: packs);
+                app.Meta.Save.Progression.HighestCompletedLevel = 30;
+                return app;
+            }
+
+            yield return new Fixture(310, "events-home", "Events: Home's bubbles, one a pack (the owner, 2026-12-10)", (p, data) =>
+            {
+                DesignApp app = Open(data);
+                app.GoHome();
+                RunTo(app, p, 1.5f);
+                for (int i = 0; i < packs.Count; i++)
+                {
+                    Expect(Shows(p, PlaytestText.T(packs[i].TitleKey)), "Home shows bubble " + (i + 1) + "'s label");
+                }
+
+                ReferenceHomeRegions r = ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
+                for (int i = 0; i < packs.Count; i++)
+                {
+                    app.GoHome();
+                    RunTo(app, p, 0.5f);
+                    Tap(p, HomeScreen.EventBubble(r, i, packs.Count));
+                    Run(app, p, 0.1f);
+                    Expect(app.Round?.Browse?.Pack == packs[i] && app.Round.Browse.Index == 1, "bubble " + (i + 1) + " opens its pack's first level");
+                }
+
+                app.GoHome();
+                Expect(RoundLook.PaletteTag.Length == 0, "Home brings the round palette back");
+                RunTo(app, p, 1.5f);
+            });
+
+            for (int i = 0; i < packs.Count && i < 4; i++)
+            {
+                EventPack pack = packs[i];
+                yield return new Fixture(311 + i, "events-" + pack.Id, "Events: " + pack.Id + "'s first level in its picture's own colours", (p, data) =>
+                {
+                    DesignApp app = Open(data);
+                    app.OpenEvent(pack, 1);
+                    Run(app, p, 1.2f);
+                    RoundBrowse? browse = app.Round?.Browse;
+                    Expect(browse?.Index == 1 && browse.Count == pack.Rounds.LevelCount, "the pack's first level opens");
+                    Expect(Shows(p, PlaytestText.F("event.level", PlaytestText.T(pack.TitleKey), 1, pack.Rounds.LevelCount)), "the sign shows its place in the pack");
+                    if (browse?.Palette is IReadOnlyDictionary<char, string> palette)
+                    {
+                        Expect(palette.All(c => RoundLook.ColorOf(c.Key).Hex.Equals(Rgba.FromHex(c.Value).Hex, StringComparison.OrdinalIgnoreCase)), "its materials show the picture's own colours");
+                    }
+                });
+            }
+
+            yield return new Fixture(315, "events-playing", "Events: a level a few taps in, the Bloomlings clearing, nothing counted", (p, data) =>
+            {
+                DesignApp app = Open(data);
+                app.OpenEvent(packs[packs.Count - 1], 1);
+                Run(app, p, 0.5f);
+                RoundLevelScreen s = app.Round!;
+                for (int i = 0; i < 3; i++)
+                {
+                    TapTop(s, i % s.Round.Tray.Count);
+                    Run(app, p, 0.6f);
+                }
+
+                Run(app, p, 1.5f);
+                Expect(app.Meta.Save.Progression.HighestCompletedLevel == 30, "an event level counts no progress");
+            });
+        }
+    }
+}

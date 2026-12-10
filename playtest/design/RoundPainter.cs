@@ -256,10 +256,10 @@ namespace Bloomlings.Playtest.Design
             Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.GoHome : null);
             float w = r.Sign.Width / 0.42f;
             Box sign = Box.FromCenter(r.Sign.CenterX, r.Sign.CenterY, 0.34f * w, r.Sign.Height);
-            Kit.LevelPill(p, sign, PlaytestText.F("event.summer_fest_level", browse.Index, browse.Count), false);
+            Kit.LevelPill(p, sign, PlaytestText.F("event.level", PlaytestText.T(browse.Pack.TitleKey), browse.Index, browse.Count), false);
             float size = 0.105f * w;
-            Kit.ArrowButton(p, r.Sign.CenterX - (0.25f * w), r.Sign.CenterY, size, false, live && browse.Index > 1 ? () => s.App.OpenEvent(browse.Index - 1) : null);
-            Kit.ArrowButton(p, r.Sign.CenterX + (0.25f * w), r.Sign.CenterY, size, true, live && browse.Index < browse.Count ? () => s.App.OpenEvent(browse.Index + 1) : null);
+            Kit.ArrowButton(p, r.Sign.CenterX - (0.25f * w), r.Sign.CenterY, size, false, live && browse.Index > 1 ? () => s.App.OpenEvent(browse.Pack, browse.Index - 1) : null);
+            Kit.ArrowButton(p, r.Sign.CenterX + (0.25f * w), r.Sign.CenterY, size, true, live && browse.Index < browse.Count ? () => s.App.OpenEvent(browse.Pack, browse.Index + 1) : null);
         }
 
         /// <summary>The full-screen win and milestone, once the win has faded in over the level (as <see cref="LevelScreen"/>).</summary>

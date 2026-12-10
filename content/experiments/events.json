@@ -1,0 +1,10 @@
+{
+ "format": "bloomlings-events-1",
+ "note": "Home's event bubbles of the full playtest (the owner, 2026-12-09 / 2026-12-10): each a browse-only set of the owner's picture sheet, in this order; title is a Strings_en.csv key. README.md.",
+ "events": [
+  {"id": "summer-fest", "title": "event.summer_fest", "pictureBase": 9000},
+  {"id": "summer-fest-2", "title": "event.summer_fest_2", "pictureBase": 9100},
+  {"id": "sweet-hearts", "title": "event.sweet_hearts", "pictureBase": 9200},
+  {"id": "egg-trail-2", "title": "event.egg_trail_2", "pictureBase": 9300}
+ ]
+}

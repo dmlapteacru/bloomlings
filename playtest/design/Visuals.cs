@@ -116,7 +116,7 @@ namespace Bloomlings.Playtest.Design
                     p.PushSquash(-1f, 1f, box.CenterX, box.CenterY);
                 }
 
-                p.Picture("walker.creature." + material.Code + "." + pose, box, (w, h) => UiRaster.Creature(w, h, body, line, family, pose));
+                p.Picture("walker.creature." + material.Code + "." + pose + RoundLook.PaletteTag, box, (w, h) => UiRaster.Creature(w, h, body, line, family, pose));
                 if (mirror)
                 {
                     p.PopTransform();

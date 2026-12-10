@@ -22,18 +22,16 @@
     <RoundContentPicturePack Include="$(RoundContentDir)pictures/*.jsonl.gz" />
   </ItemGroup>
   <!--
-    An experiment's own round set for Home's event bubble (the owner, 2026-12-09): the Summer Fest pictures as levels,
-    browsed with ◀ ▶ and never counted as progress. Packed under events/summer-fest/ when its published folder exists
-    (content/experiments/summer-fest/README.md); EventContentDir names another one.
+    Home's event bubbles (the owner, 2026-12-09 / 2026-12-10): content/experiments/events.json and each pack's published
+    round set and palette.json (content/experiments/README.md), browsed with ‹ › and never counted as progress. Packed
+    under events/ as they lie; EventsDir names another folder.
   -->
   <PropertyGroup>
-    <EventContentDir Condition="'$(EventContentDir)' == ''">$(MSBuildThisFileDirectory)../content/experiments/summer-fest/published/</EventContentDir>
-    <EventContentDir Condition="!HasTrailingSlash('$(EventContentDir)')">$(EventContentDir)/</EventContentDir>
+    <EventsDir Condition="'$(EventsDir)' == ''">$(MSBuildThisFileDirectory)../content/experiments/</EventsDir>
+    <EventsDir Condition="!HasTrailingSlash('$(EventsDir)')">$(EventsDir)/</EventsDir>
   </PropertyGroup>
-  <ItemGroup Condition="Exists('$(EventContentDir)manifest.json')">
-    <EventContentManifest Include="$(EventContentDir)manifest.json" />
-    <EventContentLevelPack Include="$(EventContentDir)levels/*.jsonl.gz" />
-    <EventContentPicturePack Include="$(EventContentDir)pictures/*.jsonl.gz" />
+  <ItemGroup Condition="Exists('$(EventsDir)events.json')">
+    <EventContentFile Include="$(EventsDir)events.json;$(EventsDir)*/palette.json;$(EventsDir)*/published/**/*" />
   </ItemGroup>
   <Target Name="CheckRoundContent" BeforeTargets="PrepareForBuild">
     <Error Condition="'@(RoundContentManifest)' == ''"

@@ -750,7 +750,7 @@ namespace Bloomlings.Playtest.Design
         {
             if (Browse != null)
             {
-                _app.OpenEvent(Browse.Index < Browse.Count ? Browse.Index + 1 : 1);
+                _app.OpenEvent(Browse.Pack, Browse.Index < Browse.Count ? Browse.Index + 1 : 1);
                 return;
             }
 
@@ -810,5 +810,9 @@ namespace Bloomlings.Playtest.Design
     }
 
     /// <summary>An event bubble's level: its number <paramref name="Index"/> of <paramref name="Count"/> in the bubble's set.</summary>
-    public sealed record RoundBrowse(int Index, int Count);
+    /// <summary>
+    /// A level of an event pack (<see cref="EventPack"/>), browsed: its place in the pack and its picture's own colours
+    /// (<see cref="Palette"/>, null for the round palette) under <see cref="Tag"/> (<see cref="RoundLook.UsePalette"/>).
+    /// </summary>
+    public sealed record RoundBrowse(EventPack Pack, int Index, int Count, IReadOnlyDictionary<char, string>? Palette, string Tag);
 }

@@ -546,14 +546,52 @@ namespace Bloomlings.Client.UI.Design
 
         private static readonly Rgba[] Colors = BuildColors();
 
+        /// <summary>The colours shown: the round palette, or a picture's own (<see cref="UsePalette"/>).</summary>
+        private static Rgba[] _shown = Colors;
+
+        /// <summary>
+        /// Empty with the round palette; while a picture's own colours show (<see cref="UsePalette"/>), "@" and its tag. A host
+        /// that caches material pictures by code adds it to the key, so a picture's colours never stand in for the palette's.
+        /// </summary>
+        public static string PaletteTag { get; private set; } = string.Empty;
+
+        /// <summary>
+        /// Shows the materials in <paramref name="colors"/> (material code → hex) in their place, until called again; null or
+        /// empty brings the round palette back. Presentation only: the rules still tell materials by code. The full playtest's
+        /// event packs (the owner, 2026-12-10: each picture in the sheet's own colours, every pair told apart) use it; the
+        /// game's levels never do.
+        /// </summary>
+        public static void UsePalette(IReadOnlyDictionary<char, string>? colors, string tag)
+        {
+            if (colors == null || colors.Count == 0)
+            {
+                _shown = Colors;
+                PaletteTag = string.Empty;
+                return;
+            }
+
+            var shown = (Rgba[])Colors.Clone();
+            foreach (KeyValuePair<char, string> entry in colors)
+            {
+                int index = RoundMaterial.IndexOf(entry.Key);
+                if (index >= 0)
+                {
+                    shown[index] = Rgba.FromHex(entry.Value);
+                }
+            }
+
+            _shown = shown;
+            PaletteTag = "@" + tag;
+        }
+
         /// <summary>The material's normal palette colour (FR-047: readability-checked under normal vision).</summary>
-        public static Rgba ColorOf(RoundMaterial material) => Colors[material.Index];
+        public static Rgba ColorOf(RoundMaterial material) => _shown[material.Index];
 
         /// <summary>The colour of a material code (<see cref="RoundMaterial.Codes"/>).</summary>
         public static Rgba ColorOf(char code) => ColorOf(RoundMaterial.Of(code));
 
         /// <summary>The colour of a material index (a board cell's value, a pod's colour).</summary>
-        public static Rgba ColorOf(int index) => Colors[index];
+        public static Rgba ColorOf(int index) => _shown[index];
 
         /// <summary>
         /// A waiting pod's colour (rows 2 and 3 of its column, FR-064): its material's colour lightened

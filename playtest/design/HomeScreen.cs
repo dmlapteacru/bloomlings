@@ -675,18 +675,19 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private static void SideButtons(IPainter p, ReferenceHomeRegions r, HomeLook look, DesignApp app)
         {
-            if (app.EventRounds != null)
+            for (int i = 0; i < app.Events.Count; i++)
             {
-                // The event bubble (the owner, 2026-12-09): an empty round badge under No Ads, as the Daily Challenge's on the
-                // right, with its label; a tap opens the set's first level, browsed with ‹ ›.
-                Box box = r.SideButton(false, 0);
+                // The event bubbles (the owner, 2026-12-09 / 2026-12-10): empty round badges as the Daily Challenge's, one a
+                // sheet of the owner's pictures, in a row across the sky; a tap opens the set's first level, browsed with ‹ ›.
+                EventPack pack = app.Events[i];
+                Box box = EventBubble(r, i, app.Events.Count);
                 float depth = Kit.Press(p, box, true);
                 Kit.Squash(p, box, depth);
                 Box disc = HomePromo.ChallengeDisc(box);
                 BadgeDisc(p, disc);
-                BadgeLabel(p, disc, PlaytestText.T("event.summer_fest"));
+                BadgeLabel(p, disc, PlaytestText.T(pack.TitleKey));
                 p.PopTransform();
-                p.Hit(Kit.Touch(p, box), () => app.OpenEvent(1));
+                p.Hit(Kit.Touch(p, box), () => app.OpenEvent(pack, 1));
             }
 
             if (look.DailyChallenge)
@@ -710,6 +711,19 @@ namespace Bloomlings.Playtest.Design
                 p.PopTransform();
                 p.Hit(Kit.Touch(p, r.Daily), () => app.OpenOverlay(Overlay.DailyChallenge));
             }
+        }
+
+        /// <summary>
+        /// Event bubble <paramref name="index"/> of <paramref name="count"/>: a side button's size, in one row across the sky
+        /// between the header and the promo scenes, centred, 0.2 W apart (the owner's packs, 2026-12-10).
+        /// </summary>
+        public static Box EventBubble(ReferenceHomeRegions r, int index, int count)
+        {
+            float size = r.W * ReferenceHomeRegions.SideButtonShare;
+            float bottom = Math.Min(r.NoAds.Top, r.DailyReward.Top);
+            float cy = ((r.Header.Bottom + bottom) / 2f) - (0.1f * size);
+            float cx = r.Safe.CenterX + ((index - ((count - 1) / 2f)) * r.W * 0.2f);
+            return Box.FromCenter(cx, cy, size, size);
         }
 
         private static void PromoSeal(IPainter p, Box box, bool completed)

@@ -142,7 +142,10 @@ difficulty.super_hard,Super Hard
 hud.pause,II
 daily.short,Challenge
 event.summer_fest,Summer Fest
-event.summer_fest_level,Summer Fest {0} / {1}
+event.summer_fest_2,Summer Fest 2
+event.sweet_hearts,Sweet Hearts
+event.egg_trail_2,Egg Trail 2
+event.level,{0}: {1} / {2}
 daily.description,"A new puzzle every day, the same challenge for everyone."
 daily.reward,+{0} Petals
 daily.reward_collected,Collected
