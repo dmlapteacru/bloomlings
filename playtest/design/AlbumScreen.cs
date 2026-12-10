@@ -163,6 +163,12 @@ namespace Bloomlings.Playtest.Design
                 p.FillRect(sceneBox, C.CreamTop);
             }
 
+            // The event packs' contact layer: shadows and joins, always in colour, under the objects.
+            if (scene.Contact is { } contact && p.HasSprite(PainterBase.AlbumPrefix + contact.Layer))
+            {
+                p.Sprite(PainterBase.AlbumPrefix + contact.Layer, AlbumLook.LayerBox(sceneBox, scene.CanvasWidth, contact.X, contact.Y, contact.Width, contact.Height));
+            }
+
             foreach (AlbumObjectView item in view.Objects)
             {
                 Box layer = AlbumLook.LayerBox(sceneBox, scene.CanvasWidth, item.Item.X, item.Item.Y, item.Item.Width, item.Item.Height);

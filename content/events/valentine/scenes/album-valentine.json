@@ -1,0 +1,154 @@
+{
+  "format": "bloomlings-album-catalog.v1",
+  "source": "the owner's event scene pack of 2026-12-10 (tools/album/import_event_scenes.py)",
+  "locked": {
+    "saturation": 0,
+    "brightness": 0.85
+  },
+  "scenes": [
+    {
+      "id": "cupid_post",
+      "title": "album.scene.cupid_post",
+      "canvas": [
+        927,
+        1648
+      ],
+      "background": "valentine-cupid_post-background",
+      "contact": {
+        "layer": "valentine-cupid_post-contact",
+        "rect": [
+          0,
+          123,
+          927,
+          1525
+        ]
+      },
+      "objects": [
+        {
+          "id": "balloon",
+          "title": "album.object.cupid_post.balloon",
+          "picture": "P9228",
+          "levelHint": 42,
+          "layer": "valentine-cupid_post-balloon",
+          "rect": [
+            228,
+            139,
+            394,
+            429
+          ]
+        },
+        {
+          "id": "mailbox",
+          "title": "album.object.cupid_post.mailbox",
+          "picture": "P9227",
+          "levelHint": 39,
+          "layer": "valentine-cupid_post-mailbox",
+          "rect": [
+            428,
+            586,
+            485,
+            693
+          ]
+        },
+        {
+          "id": "letter",
+          "title": "album.object.cupid_post.letter",
+          "picture": "P9205",
+          "levelHint": 15,
+          "layer": "valentine-cupid_post-letter",
+          "rect": [
+            307,
+            1296,
+            426,
+            281
+          ]
+        },
+        {
+          "id": "rose",
+          "title": "album.object.cupid_post.rose",
+          "picture": "P9206",
+          "levelHint": 4,
+          "layer": "valentine-cupid_post-rose",
+          "rect": [
+            0,
+            1122,
+            377,
+            437
+          ]
+        }
+      ]
+    },
+    {
+      "id": "romantic_celebration",
+      "title": "album.scene.romantic_celebration",
+      "canvas": [
+        927,
+        1648
+      ],
+      "background": "valentine-romantic_celebration-background",
+      "contact": {
+        "layer": "valentine-romantic_celebration-contact",
+        "rect": [
+          13,
+          148,
+          914,
+          1303
+        ]
+      },
+      "objects": [
+        {
+          "id": "tree",
+          "title": "album.object.romantic_celebration.tree",
+          "picture": "P9224",
+          "levelHint": 40,
+          "layer": "valentine-romantic_celebration-tree",
+          "rect": [
+            467,
+            164,
+            460,
+            585
+          ]
+        },
+        {
+          "id": "swans",
+          "title": "album.object.romantic_celebration.swans",
+          "picture": "P9219",
+          "levelHint": 28,
+          "layer": "valentine-romantic_celebration-swans",
+          "rect": [
+            139,
+            693,
+            402,
+            182
+          ]
+        },
+        {
+          "id": "glasses",
+          "title": "album.object.romantic_celebration.glasses",
+          "picture": "P9223",
+          "levelHint": 35,
+          "layer": "valentine-romantic_celebration-glasses",
+          "rect": [
+            112,
+            1012,
+            358,
+            376
+          ]
+        },
+        {
+          "id": "cake",
+          "title": "album.object.romantic_celebration.cake",
+          "picture": "P9230",
+          "levelHint": 50,
+          "layer": "valentine-romantic_celebration-cake",
+          "rect": [
+            439,
+            806,
+            446,
+            526
+          ]
+        }
+      ]
+    }
+  ]
+}

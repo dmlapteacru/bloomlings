@@ -33,6 +33,25 @@ Eight scenes measure only Super Hard (6–16 % random wins whatever the mechanic
 P9232, P9243, P9251, P9253; Egg Trail P9336, P9342, P9346; Summer Fest P9135. So the series are 51 (Valentine),
 52 (Easter) and 64 (Summer Fest) levels.
 
+## Scenes (the owner, 2026-12-10)
+
+Each event has two Scene Album scenes from the owner's packs (Sweet Hearts: Cupid Post, Romantic Celebration; Egg Trail:
+Easter Bunny Garden, Egg Trail Parade; Summer Fest: Sunny Beach Day, Festival Meadow), 927×1648, four objects each over a
+`contact` layer of shadows and joins. `tools/album/import_event_scenes.py <pack> <event>` writes `scenes/`: the background
+(JPEG), the contact layer and the objects cropped to their pixels, and `album-<event>.json` (`bloomlings-album-catalog.v1`
+with the scene's `contact`). Each object is bound to the event level of the same subject (the rose to «Роза», the hen to
+«Курочка с яйцом» …, the table in the script) and opens when that level is won, so the objects open in the series' order:
+
+| Event | Scene 1 (levels of its objects) | Scene 2 |
+|---|---|---|
+| Valentine | Cupid Post: 4, 15, 39, 42 | Romantic Celebration: 28, 35, 40, 50 |
+| Easter | Easter Bunny Garden: 1, 10, 23, 26 | Egg Trail Parade: 15, 20, 29, 50 |
+| Summer Fest | Sunny Beach Day: 40, 47, 49, 59 | Festival Meadow: 55, 60, 62, 64 |
+
+The contact layer is always in colour (the pack's README); a locked object is grey as the game's album draws it (82 %
+brightness; the pack's README says 85 %). The game does not ship them yet (the event page is not built): the preview
+embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4 / 4 and with the chest claimed.
+
 ## An event's folder
 
 - `event.json`: title, the pictures in the owner's order, the palettes they are shown in (each picture's own sheet
@@ -42,6 +61,7 @@ P9232, P9243, P9251, P9253; Egg Trail P9336, P9342, P9346; Summer Fest P9135. So
   and `bank/` (every candidate `levels.mjs build` accepted, with its solution, random test and checks), `levels/` (the
   series picked from the bank, the round tools' level files).
 - `series.json`, `report.md`: the series, level by level (class, picture, mechanics, random test, the closest shades).
+- `scenes/`: the event's two Scene Album scenes (above).
 - `game/`: the series in the game's round formats, written by `events.mjs export`: `levels/L####.json`
   (round-level.v1, numbered 1..N within the event), `pictures/`, `proofs/` (saved solution, random test, checks),
   `conformance/` (the reference engine's replays for the C# check), `palette.json` (the pictures' own colours,

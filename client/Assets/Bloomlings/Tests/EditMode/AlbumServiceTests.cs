@@ -56,6 +56,41 @@ namespace Bloomlings.Client.Tests
             }
         }
 
+        [TestCase("valentine", "cupid_post", "romantic_celebration")]
+        [TestCase("easter", "easter_bunny_garden", "egg_trail_parade")]
+        [TestCase("summer-fest", "sunny_beach_day", "festival_meadow")]
+        public void EventCatalog_HoldsTwoScenes_WithTheirContactLayer_BoundToTheEventsPictures(string name, string first, string second)
+        {
+            string folder = Path.Combine(DevContent.RepositoryContentFolder, "events", name);
+            AlbumCatalog catalog = AlbumCatalog.Parse(File.ReadAllText(Path.Combine(folder, "scenes", "album-" + name + ".json")));
+            string series = File.ReadAllText(Path.Combine(folder, "series.json"));
+            Assert.That(catalog.Scenes.Select(s => s.Id), Is.EqualTo(new[] { first, second }));
+            foreach (AlbumScene scene in catalog.Scenes)
+            {
+                Assert.That(scene.Contact, Is.Not.Null, scene.Id + ": the pack's contact layer");
+                Assert.That(scene.Contact!.X + scene.Contact.Width, Is.LessThanOrEqualTo(scene.CanvasWidth), scene.Id);
+                Assert.That(File.Exists(Path.Combine(folder, "scenes", scene.Contact.Layer + ".png")), Is.True, scene.Contact.Layer);
+                Assert.That(scene.Objects.Count, Is.EqualTo(4), scene.Id);
+                foreach (AlbumObject item in scene.Objects)
+                {
+                    Assert.That(series, Does.Contain("\"" + item.Picture + "\""), item.Id + ": an event level's picture");
+                    Assert.That(File.Exists(Path.Combine(folder, "scenes", item.Layer + ".png")), Is.True, item.Layer);
+                }
+            }
+        }
+
+        [Test]
+        public void Catalog_ReadsAContactLayer_AndRefusesOneOffTheCanvas()
+        {
+            string json = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings/Meta/Album/Resources/AlbumCatalog.json"));
+            string with = json.Replace("\"background\": \"forest-background\",", "\"background\": \"forest-background\", \"contact\": {\"layer\": \"forest-contact\", \"rect\": [5, 67, 800, 1400]},");
+            Assert.That(with, Is.Not.EqualTo(json));
+            AlbumScene forest = AlbumCatalog.Parse(with).Scenes[0];
+            Assert.That(forest.Contact, Is.EqualTo(new AlbumContact("forest-contact", 5, 67, 800, 1400)));
+            Assert.That(AlbumCatalog.Parse(json).Scenes[0].Contact, Is.Null, "the game's scenes have none");
+            Assert.Throws<ContentFormatException>(() => AlbumCatalog.Parse(with.Replace("[5, 67, 800, 1400]", "[5, 67, 900, 1400]")));
+        }
+
         [Test]
         public void Catalog_RefusesAPictureThatOpensTwoObjects()
         {

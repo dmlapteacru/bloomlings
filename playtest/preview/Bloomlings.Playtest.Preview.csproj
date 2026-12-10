@@ -84,6 +84,9 @@
     <!-- The owner's Scene Album scenes (spec 007), embedded without the extension as the backgrounds. -->
     <EmbeddedResource Include="../../client/Assets/Bloomlings/Art/Album/Resources/Album/*.png;../../client/Assets/Bloomlings/Art/Album/Resources/Album/*.jpg" LogicalName="album/%(Filename)" />
     <EmbeddedResource Include="../../client/Assets/Bloomlings/Meta/Album/Resources/AlbumCatalog.json" LogicalName="album/AlbumCatalog.json" />
+    <!-- The owner's event scenes of 2026-12-10 (content/events/<event>/scenes/, not in the game yet): frames 320+. -->
+    <EmbeddedResource Include="../../content/events/*/scenes/*.png;../../content/events/*/scenes/*.jpg" LogicalName="album/%(Filename)" />
+    <EmbeddedResource Include="../../content/events/*/scenes/album-*.json" LogicalName="albumevents/%(Filename).json" />
     <EmbeddedResource Include="../../client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/*.jpg" LogicalName="avatars/%(Filename)" />
     <!--
       The owner's animated heroes as flat frames (spec 005 FR-028, tools/heroanim; no 3D model in the game): the splash,

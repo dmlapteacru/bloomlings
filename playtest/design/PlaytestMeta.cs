@@ -50,7 +50,11 @@ namespace Bloomlings.Playtest
         /// The campaign level of a picture code for the Scene Album (<see cref="AlbumService.PictureLevels"/> on the build's
         /// round levels); null: the album catalog's own level hints (no round levels, the preview's legacy frames).
         /// </param>
-        public PlaytestMeta(string dataFolder, IClock clock, IAuthoritativeEconomy? authority = null, Func<string, int?>? albumLevels = null)
+        /// <param name="albumCatalog">
+        /// The album's scenes; null: the game's (<see cref="AlbumCatalog"/>). The preview passes an event's scenes (frames
+        /// 320+) to show them in the album's look.
+        /// </param>
+        public PlaytestMeta(string dataFolder, IClock clock, IAuthoritativeEconomy? authority = null, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null)
         {
             _saves = new SaveService(Path.Combine(dataFolder, SaveService.FolderName), clock);
             Save = _saves.Load();
@@ -68,7 +72,8 @@ namespace Bloomlings.Playtest
             Wardrobe = new WardrobeService(Save, Cosmetics, _saves.Save, Economy);
             Profile = new ProfileService(Save, config, clock, _saves.Save, Economy);
             Clearing = new ClearingService(Save, config, _saves.Save, Economy);
-            Album = new AlbumService(Save, AlbumCatalog, albumLevels ?? AlbumService.PictureLevels(AlbumCatalog, null), config, Economy, _saves.Save);
+            AlbumCatalog album = albumCatalog ?? AlbumCatalog;
+            Album = new AlbumService(Save, album, albumLevels ?? AlbumService.PictureLevels(album, null), config, Economy, _saves.Save);
             Progression = new ProgressionService(Save, UnlockRoadmap.Default, _saves.Save);
             Progression.UnlockReached += entry =>
             {
@@ -204,7 +209,7 @@ namespace Bloomlings.Playtest
         }
 
         /// <summary>Tester control: deletes the save and starts a brand-new profile (Level 1, nothing unlocked).</summary>
-        public static PlaytestMeta ResetProfile(string dataFolder, Func<string, int?>? albumLevels = null)
+        public static PlaytestMeta ResetProfile(string dataFolder, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null)
         {
             string folder = Path.Combine(dataFolder, SaveService.FolderName);
             if (File.Exists(Path.Combine(folder, SaveService.AuthoritySealName)))
@@ -216,7 +221,7 @@ namespace Bloomlings.Playtest
                 Directory.Delete(folder, recursive: true);
             }
 
-            return new PlaytestMeta(dataFolder, new SystemClock(), null, albumLevels);
+            return new PlaytestMeta(dataFolder, new SystemClock(), null, albumLevels, albumCatalog);
         }
 
         private static AlbumCatalog LoadAlbum()

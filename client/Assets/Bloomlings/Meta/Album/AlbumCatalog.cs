@@ -16,10 +16,17 @@ namespace Bloomlings.Client.Meta.Album
     public sealed record AlbumObject(string Id, string TitleKey, string Picture, int LevelHint, string Layer, int X, int Y, int Width, int Height);
 
     /// <summary>
-    /// A Scene Album scene (spec 007): its id, its name's localization key, its canvas (every layer shares it), its
-    /// opaque background picture and its 3–5 objects in layer order.
+    /// A scene's contact layer (the owner's event packs of 2026-12-10): the shadows and joins where the objects meet their
+    /// surroundings, one picture over the background and under the objects, always in colour (never greyed with a locked
+    /// object). Its <see cref="Layer"/> picture lies at <see cref="X"/>, <see cref="Y"/> on the canvas, cropped to its size.
     /// </summary>
-    public sealed record AlbumScene(string Id, string TitleKey, int CanvasWidth, int CanvasHeight, string Background, IReadOnlyList<AlbumObject> Objects)
+    public sealed record AlbumContact(string Layer, int X, int Y, int Width, int Height);
+
+    /// <summary>
+    /// A Scene Album scene (spec 007): its id, its name's localization key, its canvas (every layer shares it), its
+    /// opaque background picture, its 3–5 objects in layer order and, in the event packs, its contact layer (or null).
+    /// </summary>
+    public sealed record AlbumScene(string Id, string TitleKey, int CanvasWidth, int CanvasHeight, string Background, IReadOnlyList<AlbumObject> Objects, AlbumContact? Contact = null)
     {
         /// <summary>The object of that id, or null.</summary>
         public AlbumObject? Find(string id)
@@ -119,7 +126,7 @@ namespace Bloomlings.Client.Meta.Album
             {
                 string path = JsonDoc.Index("scenes", s);
                 JObject scene = JsonDoc.Object(list[s], path);
-                JsonDoc.AllowOnly(scene, path, "id", "title", "canvas", "background", "objects");
+                JsonDoc.AllowOnly(scene, path, "id", "title", "canvas", "background", "contact", "objects");
                 string id = JsonDoc.Id(JsonDoc.Required(scene, path, "id"), JsonDoc.Join(path, "id"));
                 if (!sceneIds.Add(id))
                 {
@@ -149,11 +156,7 @@ namespace Bloomlings.Client.Meta.Album
                         throw new ContentFormatException(JsonDoc.Join(at, "picture"), $"'{picture}' is not a picture code or opens two objects");
                     }
 
-                    JArray rect = JsonDoc.Array(JsonDoc.Required(item, at, "rect"), JsonDoc.Join(at, "rect"), 4, 4);
-                    int x = JsonDoc.Int(rect[0], JsonDoc.Join(at, "rect[0]"), 0, width - 1);
-                    int y = JsonDoc.Int(rect[1], JsonDoc.Join(at, "rect[1]"), 0, height - 1);
-                    int w = JsonDoc.Int(rect[2], JsonDoc.Join(at, "rect[2]"), 1, width - x);
-                    int h = JsonDoc.Int(rect[3], JsonDoc.Join(at, "rect[3]"), 1, height - y);
+                    (int x, int y, int w, int h) = Rect(item, at, width, height);
                     objects.Add(new AlbumObject(
                         objectId,
                         JsonDoc.String(JsonDoc.Required(item, at, "title"), JsonDoc.Join(at, "title")),
@@ -166,16 +169,38 @@ namespace Bloomlings.Client.Meta.Album
                         h));
                 }
 
+                AlbumContact? contact = null;
+                if (scene["contact"] != null)
+                {
+                    string at = JsonDoc.Join(path, "contact");
+                    JObject item = JsonDoc.Object(scene["contact"]!, at);
+                    JsonDoc.AllowOnly(item, at, "layer", "rect");
+                    (int x, int y, int w, int h) = Rect(item, at, width, height);
+                    contact = new AlbumContact(JsonDoc.String(JsonDoc.Required(item, at, "layer"), JsonDoc.Join(at, "layer")), x, y, w, h);
+                }
+
                 scenes.Add(new AlbumScene(
                     id,
                     JsonDoc.String(JsonDoc.Required(scene, path, "title"), JsonDoc.Join(path, "title")),
                     width,
                     height,
                     JsonDoc.String(JsonDoc.Required(scene, path, "background"), JsonDoc.Join(path, "background")),
-                    objects));
+                    objects,
+                    contact));
             }
 
             return new AlbumCatalog(scenes);
+        }
+
+        /// <summary>A layer's <c>rect</c> (x, y, width, height) inside the canvas.</summary>
+        private static (int X, int Y, int W, int H) Rect(JObject item, string at, int width, int height)
+        {
+            JArray rect = JsonDoc.Array(JsonDoc.Required(item, at, "rect"), JsonDoc.Join(at, "rect"), 4, 4);
+            int x = JsonDoc.Int(rect[0], JsonDoc.Join(at, "rect[0]"), 0, width - 1);
+            int y = JsonDoc.Int(rect[1], JsonDoc.Join(at, "rect[1]"), 0, height - 1);
+            int w = JsonDoc.Int(rect[2], JsonDoc.Join(at, "rect[2]"), 1, width - x);
+            int h = JsonDoc.Int(rect[3], JsonDoc.Join(at, "rect[3]"), 1, height - y);
+            return (x, y, w, h);
         }
     }
 }

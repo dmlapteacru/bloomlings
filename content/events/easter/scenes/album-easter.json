@@ -1,0 +1,154 @@
+{
+  "format": "bloomlings-album-catalog.v1",
+  "source": "the owner's event scene pack of 2026-12-10 (tools/album/import_event_scenes.py)",
+  "locked": {
+    "saturation": 0,
+    "brightness": 0.85
+  },
+  "scenes": [
+    {
+      "id": "easter_bunny_garden",
+      "title": "album.scene.easter_bunny_garden",
+      "canvas": [
+        927,
+        1648
+      ],
+      "background": "easter-easter_bunny_garden-background",
+      "contact": {
+        "layer": "easter-easter_bunny_garden-contact",
+        "rect": [
+          6,
+          68,
+          921,
+          1434
+        ]
+      },
+      "objects": [
+        {
+          "id": "wreath",
+          "title": "album.object.easter_bunny_garden.wreath",
+          "picture": "P9309",
+          "levelHint": 10,
+          "layer": "easter-easter_bunny_garden-wreath",
+          "rect": [
+            140,
+            111,
+            385,
+            472
+          ]
+        },
+        {
+          "id": "bunny",
+          "title": "album.object.easter_bunny_garden.bunny",
+          "picture": "P9302",
+          "levelHint": 1,
+          "layer": "easter-easter_bunny_garden-bunny",
+          "rect": [
+            79,
+            690,
+            361,
+            498
+          ]
+        },
+        {
+          "id": "watering_can",
+          "title": "album.object.easter_bunny_garden.watering_can",
+          "picture": "P9315",
+          "levelHint": 23,
+          "layer": "easter-easter_bunny_garden-watering_can",
+          "rect": [
+            543,
+            728,
+            353,
+            352
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "album.object.easter_bunny_garden.cookies",
+          "picture": "P9316",
+          "levelHint": 26,
+          "layer": "easter-easter_bunny_garden-cookies",
+          "rect": [
+            346,
+            1109,
+            489,
+            309
+          ]
+        }
+      ]
+    },
+    {
+      "id": "egg_trail_parade",
+      "title": "album.scene.egg_trail_parade",
+      "canvas": [
+        927,
+        1648
+      ],
+      "background": "easter-egg_trail_parade-background",
+      "contact": {
+        "layer": "easter-egg_trail_parade-contact",
+        "rect": [
+          0,
+          360,
+          914,
+          998
+        ]
+      },
+      "objects": [
+        {
+          "id": "sign",
+          "title": "album.object.egg_trail_parade.sign",
+          "picture": "P9328",
+          "levelHint": 50,
+          "layer": "easter-egg_trail_parade-sign",
+          "rect": [
+            589,
+            376,
+            308,
+            381
+          ]
+        },
+        {
+          "id": "chick",
+          "title": "album.object.egg_trail_parade.chick",
+          "picture": "P9318",
+          "levelHint": 29,
+          "layer": "easter-egg_trail_parade-chick",
+          "rect": [
+            59,
+            543,
+            269,
+            364
+          ]
+        },
+        {
+          "id": "wheelbarrow",
+          "title": "album.object.egg_trail_parade.wheelbarrow",
+          "picture": "P9310",
+          "levelHint": 15,
+          "layer": "easter-egg_trail_parade-wheelbarrow",
+          "rect": [
+            220,
+            747,
+            355,
+            332
+          ]
+        },
+        {
+          "id": "hen",
+          "title": "album.object.egg_trail_parade.hen",
+          "picture": "P9312",
+          "levelHint": 20,
+          "layer": "easter-egg_trail_parade-hen",
+          "rect": [
+            469,
+            797,
+            429,
+            470
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -723,6 +723,13 @@ namespace Bloomlings.Client.UI.Screens
                     UiKit.PlaceBox(image.rectTransform, sceneBox, sceneBox);
                 }
 
+                // The event packs' contact layer: shadows and joins, always in colour, under the objects.
+                if (scene.Contact is { } contact && AlbumArt.Picture(contact.Layer) is { } contactPicture)
+                {
+                    RawImage image = Raw("Contact", _clip, contactPicture);
+                    UiKit.PlaceBox(image.rectTransform, new Box(contact.X, contact.Y, contact.X + contact.Width, contact.Y + contact.Height), sceneBox);
+                }
+
                 foreach (AlbumObject item in scene.Objects)
                 {
                     var box = new Box(item.X, item.Y, item.X + item.Width, item.Y + item.Height);

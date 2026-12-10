@@ -214,6 +214,36 @@ album.object.airmail.mill,Windmill
 album.object.airmail.airship,Airship
 album.object.airmail.fox,Postman Fox
 album.object.airmail.bicycle,Flower Bicycle
+album.scene.cupid_post,Cupid Post
+album.object.cupid_post.balloon,Hot-Air Balloon
+album.object.cupid_post.mailbox,Mailbox
+album.object.cupid_post.letter,Valentine
+album.object.cupid_post.rose,Rose
+album.scene.romantic_celebration,Romantic Celebration
+album.object.romantic_celebration.tree,Love Tree
+album.object.romantic_celebration.swans,Swans
+album.object.romantic_celebration.glasses,Two Glasses
+album.object.romantic_celebration.cake,Party Cake
+album.scene.easter_bunny_garden,Easter Bunny Garden
+album.object.easter_bunny_garden.wreath,Easter Wreath
+album.object.easter_bunny_garden.bunny,Chocolate Bunny
+album.object.easter_bunny_garden.watering_can,Watering Can
+album.object.easter_bunny_garden.cookies,Easter Cookies
+album.scene.egg_trail_parade,Egg Trail Parade
+album.object.egg_trail_parade.sign,Egg Trail Sign
+album.object.egg_trail_parade.chick,Chick in a Basket
+album.object.egg_trail_parade.wheelbarrow,Egg Wheelbarrow
+album.object.egg_trail_parade.hen,Hen
+album.scene.sunny_beach_day,Sunny Beach Day
+album.object.sunny_beach_day.umbrella,Beach Umbrella
+album.object.sunny_beach_day.ring,Swim Ring
+album.object.sunny_beach_day.bucket,Bucket and Spade
+album.object.sunny_beach_day.cap,Summer Cap
+album.scene.festival_meadow,Festival Meadow
+album.object.festival_meadow.tent,Festival Tent
+album.object.festival_meadow.cotton,Cotton Candy
+album.object.festival_meadow.drum,Festival Drum
+album.object.festival_meadow.popcorn,Popcorn
 demo.skip,Skip
 demo.tap_continue,Tap to continue
 demo.first_tap,Tap a pod to send its Bloomlings

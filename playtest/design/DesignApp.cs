@@ -150,6 +150,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The Scene Album's picture → level map of this build's round levels (spec 007).</summary>
         private readonly Func<string, int?> _albumLevels;
+
+        /// <summary>The album's scenes when not the game's (the preview's event scenes), else null.</summary>
+        private readonly AlbumCatalog? _album;
         private readonly List<(Overlay Overlay, float OpenedAt)> _overlays = new List<(Overlay, float)>();
         private readonly bool _firstLaunch;
 
@@ -157,7 +160,11 @@ namespace Bloomlings.Playtest.Design
         /// The round levels (spec 006 FR-060): the game builds' only levels; then <paramref name="content"/>'s legacy levels
         /// are never played. Null for the preview's design board frames, which still play the legacy levels.
         /// </param>
-        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null)
+        /// <param name="album">
+        /// The album's scenes; null: the game's. The preview's event scenes (frames 320+) pass an event's catalog, its objects
+        /// bound by their level hints (the event levels).
+        /// </param>
+        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null)
         {
             _dataFolder = dataFolder;
             Content = content;
@@ -167,8 +174,9 @@ namespace Bloomlings.Playtest.Design
             Sound = sound;
             ServerClient = serverEconomy;
             _serverEconomy = serverEconomy == null ? null : new ServerEconomy(serverEconomy, OnlineRoutines.Run, activateServerEconomy);
-            _albumLevels = AlbumService.PictureLevels(PlaytestMeta.AlbumCatalog, rounds);
-            Meta = new PlaytestMeta(dataFolder, new SystemClock(), _serverEconomy, _albumLevels);
+            _album = album;
+            _albumLevels = AlbumService.PictureLevels(album ?? PlaytestMeta.AlbumCatalog, album == null ? rounds : null);
+            Meta = new PlaytestMeta(dataFolder, new SystemClock(), _serverEconomy, _albumLevels, album);
             Purchase.Changed += PurchaseChanged;
             Account = new AccountPanel(accountGateway ?? (serverEconomy != null ? ServerAccountGateway() : new DelegateAccountPanelGateway(
                 () => new AccountPanelSnapshot(Meta.Save.LocalPlayerId, Meta.Save.UpdatedAt,
@@ -1357,7 +1365,7 @@ namespace Bloomlings.Playtest.Design
         public void ResetProfile()
         {
             if (ServerClient != null) return;
-            Meta = PlaytestMeta.ResetProfile(_dataFolder, _albumLevels);
+            Meta = PlaytestMeta.ResetProfile(_dataFolder, _albumLevels, _album);
             HomeToast("New profile");
         }
 
