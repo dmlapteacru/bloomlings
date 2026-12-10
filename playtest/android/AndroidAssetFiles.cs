@@ -44,6 +44,31 @@ namespace Bloomlings.Playtest
 
                 _folders[folder + "/"] = files;
             }
+
+            // Home's event packs (playtest/Catalog.props): events/events.json and events/<id>/{palette.json, published/…},
+            // listed folder by folder down the tree, since their folders come from content/experiments/events.json.
+            Walk(EventsRoot);
+        }
+
+        /// <summary>The root of the event packs' tree of assets, listed recursively (<see cref="Walk"/>).</summary>
+        private const string EventsRoot = "events";
+
+        /// <summary>Records every file under <paramref name="folder"/>: an entry that lists entries of its own is a folder.</summary>
+        private void Walk(string folder)
+        {
+            foreach (string entry in _assets.List(folder) ?? Array.Empty<string>())
+            {
+                string path = folder + "/" + entry;
+                string[]? inner = _assets.List(path);
+                if (inner != null && inner.Length > 0)
+                {
+                    Walk(path);
+                }
+                else
+                {
+                    _paths[path] = path;
+                }
+            }
         }
 
         public bool Has(string name) => _paths.ContainsKey(name);
