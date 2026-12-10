@@ -4,251 +4,191 @@
  "definitionVersion": 1,
  "class": "Normal",
  "picture": {
-  "id": "P9311",
+  "id": "P9307",
   "version": 1
  },
  "board": {
-  "w": 36,
-  "h": 36,
+  "w": 28,
+  "h": 28,
   "rowsBottomFirst": [
-   "##################.#################",
-   "#..................................#",
-   "#.HHHHHHHHCGGGHHHHHHCGGGCCHHHHHHHH.#",
-   "#.HHHHHHCGGGGGHHHHHHHGGGGGGCHHHHHH.#",
-   "#.HHHHCGGGGCGGWWWWWHHCGGGGGGCHHHHH.#",
-   "#.HHHCGGGGGCCGWWWWWHHHGGGGGGGCHHHH.#",
-   "#.HHCGGGCWCHCGWWWWWHHHWWWGGGGGCHHH.#",
-   "#.HHGGGCWWWWHCWWWWWHWWWWWCGGGGGHHH.#",
-   "#.HCGGGCWWWWWCWWWWWWWWWWWCGGGGGCHH.#",
-   "#.HCGGGCWWWWWWWWWWWWWWWWWHCGGGGCHH.#",
-   "#.HCGGCHHWWWWWWWYWWWWW..HHHHHCCCHH.#",
-   "#.HHHHHHHHWWWYYYYYYWWW..PPPKHHHHHH.#",
-   "#.HHHHHWWWWWWYYYYYYVPPPPPPPPPHHHHH.#",
-   "#.HHHHWWWWWWYYYYYVVVPPYYYYPPPHHHHH.#",
-   "#.HHHHWWWWWWWYYGVVPPPYYYYYPPPKHHHH.#",
-   "#.HHHHWWWWWWWKCVVPPPYYYYYYPPPHHHHH.#",
-   "#.HHHHHHHWWWKVVVPPKKPPPPPPPPKHHHHH.#",
-   "#.HHHHHHHHHWCVVPPPKKKKPPPPPHHHHHHH.#",
-   "#.HHHHHHHHHWVVPPYYPKKKKKPPPKHHHHHH.#",
-   "#.HHHHHHHKKVVKPPYYPPKKKKKKPPKHHHHH.#",
-   "#.HHHHHHHKKKVKPPYYYPKKKKKKKPPHHHHH.#",
-   "#.HHHHHHHHHHHPPYYYYPPKKKKKKPPKHHHH.#",
-   "#.HHHHHKVVVHHPPYYYYYPPKKKKKKPPHHHH.#",
-   "#.HHHHHHHHHHKPPYYYYYYPPKKKKKPPHHHH.#",
-   "#.HHHHHHHHHHKPPYYYYYYPPPKKKPPKHHHH.#",
-   "#.HHHHHHHHHHKPPYYYYYYPPPPPPPPHHHHH.#",
-   "#.HHHHHHHHHHKPPYYYYYYPPKPPPPKHHHHH.#",
-   "#.HHHHHHHHHHHPPYYYYYYPKHHHHHHHHHHH.#",
-   "#.HHHHHHHHHHHPPPYYYYPPKHHHHHHHHHHH.#",
-   "#.HHHHHHHHHHHKPPPPYPPPHHHHHHHHHHHH.#",
-   "#.HHHHHHHHHHHHKPPPPPPKHHHHHHHHHHHH.#",
-   "#.HHHHHHHHHHHHHKPPPPKHHHHHHHHHHHHH.#",
-   "#.HHHHHHHHHHHHHHKKKHHHHHHHHHHHHHHH.#",
-   "#.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.#",
-   "#..................................#",
-   "####################################"
+   "##############.#############",
+   "#..........................#",
+   "#.KKKKKKKKKKKKKKKKKKKKKKKK.#",
+   "#.KKKKKKKKKSSSSSSKKKKKKKKK.#",
+   "#.KKKKKKKSNNNNNNNNSKKKKKKK.#",
+   "#.KKKKKSNNNNNXLNXXNNSKKKKK.#",
+   "#.KKKKSNNSKBNXYYYXNNNSKKKK.#",
+   "#.KKKKBNNBSNBLYYYXNNNBKKKK.#",
+   "#.KKKSNNNNNNXYYYYYNSKNSKKK.#",
+   "#.KKKSNLLLYBNNLYXBNBSNBKKK.#",
+   "#.KKKBNLYYYBBBXXBNNNNNNKKK.#",
+   "#.KKKBBLYYYLBBBBBLXXLNNKKK.#",
+   "#.KKKBXYYYYLBBBBBYYYLBBKKK.#",
+   "#.KKKBBBXYXBBKSBXYYYYXBKKK.#",
+   "#.KKKSBBBXBBBSSBLYYYYLSKKK.#",
+   "#.KKKSBBBBBBBBBBBBYYBBSKKK.#",
+   "#.KKKKBBKSBXBBXBBBXXBBKKKK.#",
+   "#.KKKKSBSSBLYLYBBBBBBSKKKK.#",
+   "#.KKKKKBBBBLYYYBBSSBBKKKKK.#",
+   "#.KKKKKSBBXYYYYYBSSBSKKKKK.#",
+   "#.KKKEKKSBXXYYLXBBBSKKEKKK.#",
+   "#.KKKEEKKSBBXLBBBBSKKEEKKK.#",
+   "#.KKKKKKKKSBBBBBBSKKKKKKKK.#",
+   "#.KKKKKKKKKSBBBBSKKKKKKKKK.#",
+   "#.KKKKKKKKKKKKKKKKKKKKKKKK.#",
+   "#.KKKKKKKKKKKKKKKKKKKKKKKK.#",
+   "#..........................#",
+   "############################"
   ],
   "entries": [
-   18
+   14
   ],
-  "overlay": {
-   "walls": [],
-   "sites": [],
-   "keys": [
-    [
-     20,
-     22
-    ],
-    [
-     21,
-     22
-    ],
-    [
-     20,
-     23
-    ],
-    [
-     21,
-     23
-    ]
+  "recolor": [
+   [
+    3,
+    4,
+    "E"
+   ],
+   [
+    4,
+    4,
+    "E"
+   ],
+   [
+    19,
+    4,
+    "E"
+   ],
+   [
+    20,
+    4,
+    "E"
+   ],
+   [
+    3,
+    5,
+    "E"
+   ],
+   [
+    20,
+    5,
+    "E"
    ]
-  }
+  ]
  },
  "capacity": 5,
  "pods": [
   {
-   "code": "H",
-   "count": 44
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
-  },
-  {
-   "code": "H",
-   "count": 43
+   "code": "K",
+   "count": 55
   },
   {
    "code": "K",
-   "count": 26
+   "count": 55
   },
   {
    "code": "K",
-   "count": 26
+   "count": 54
   },
   {
    "code": "K",
-   "count": 25
+   "count": 54
   },
   {
-   "code": "P",
-   "count": 44
+   "code": "K",
+   "count": 54
   },
   {
-   "code": "P",
-   "count": 44
+   "code": "S",
+   "count": 23
   },
   {
-   "code": "P",
-   "count": 44
+   "code": "S",
+   "count": 22
   },
   {
-   "code": "Y",
-   "count": 29
+   "code": "B",
+   "count": 36
   },
   {
-   "code": "Y",
-   "count": 29
+   "code": "B",
+   "count": 36
   },
   {
-   "code": "Y",
-   "count": 28
+   "code": "B",
+   "count": 35
   },
   {
-   "code": "V",
-   "count": 11
+   "code": "E",
+   "count": 6
   },
   {
-   "code": "V",
+   "code": "X",
+   "count": 14
+  },
+  {
+   "code": "X",
+   "count": 13
+  },
+  {
+   "code": "L",
    "count": 10
   },
   {
-   "code": "W",
-   "count": 39
+   "code": "L",
+   "count": 10,
+   "mystery": "depth"
   },
   {
-   "code": "W",
-   "count": 38
+   "code": "Y",
+   "count": 25,
+   "mystery": "depth"
   },
   {
-   "code": "W",
-   "count": 38
+   "code": "Y",
+   "count": 24
   },
   {
-   "code": "C",
-   "count": 19
+   "code": "N",
+   "count": 25
   },
   {
-   "code": "C",
-   "count": 19
-  },
-  {
-   "code": "G",
-   "count": 26
-  },
-  {
-   "code": "G",
-   "count": 26
-  },
-  {
-   "code": "G",
+   "code": "N",
    "count": 25
   }
  ],
  "tray": [
   [
-   1,
-   27,
-   26,
-   20,
-   25,
-   23,
-   9
-  ],
-  [
-   3,
-   21,
-   24,
-   18,
-   10,
-   2,
-   7
-  ],
-  [
-   19,
-   14,
    12,
-   17,
-   22,
-   13,
+   18,
+   6,
+   4,
    5,
-   8
+   1
   ],
   [
-   28,
-   6,
-   29,
    0,
-   11,
+   8,
+   15,
+   10,
+   17,
+   3
+  ],
+  [
+   9,
    16,
-   4,
-   15
+   13,
+   11,
+   7,
+   2,
+   14
   ]
  ],
- "latches": [
-  {
-   "column": 3,
-   "depth": 3,
-   "key": 382
-  }
- ],
  "mechanics": [
-  "latch"
+  "hidden"
  ],
  "engine": {
-  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
   "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
   "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
