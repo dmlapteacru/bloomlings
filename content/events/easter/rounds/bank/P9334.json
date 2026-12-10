@@ -1,0 +1,34 @@
+{
+ "picture": "P9334",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+links||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 0.3,
+    "attempts": 3,
+    "quick": 8,
+    "evaluated": 1,
+    "seconds": 18
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|latch+links|regular": {
+   "t": 0.3,
+   "cols": 5,
+   "offset": -2.79,
+   "quick": 0.6,
+   "at": "2026-12-10"
+  }
+ }
+}

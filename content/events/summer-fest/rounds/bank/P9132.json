@@ -1,0 +1,15 @@
+{
+ "picture": "P9132",
+ "candidates": [],
+ "rejected": [],
+ "searched": [],
+ "tune": {
+  "Normal|links+cells|regular": {
+   "t": 0.28,
+   "cols": 5,
+   "offset": -3.29,
+   "quick": 0.6,
+   "at": "2026-12-10"
+  }
+ }
+}

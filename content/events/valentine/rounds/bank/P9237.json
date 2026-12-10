@@ -1,0 +1,30 @@
+{
+ "picture": "P9237",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch+links||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 42
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "засов: ключ недоступен (материал пути заперт за засовом) или не хватило колонок нужной глубины": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "evaluate: спокойная игра: Hard выигрывается в 57 % (не больше 50 %, §5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|latch+links|regular": {
+   "offset": -1.42
+  }
+ }
+}

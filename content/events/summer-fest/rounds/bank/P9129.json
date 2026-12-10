@@ -1,0 +1,35 @@
+{
+ "picture": "P9129",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+hidden||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 0.73,
+    "attempts": 3,
+    "quick": 9,
+    "evaluated": 1,
+    "seconds": 27
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "связки: доза снижена до минимума (вынужденные решения)": 1,
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+hidden|regular": {
+   "t": 0.73,
+   "cols": 5,
+   "offset": -8.98,
+   "quick": 0.6,
+   "at": "2026-12-10"
+  }
+ }
+}
