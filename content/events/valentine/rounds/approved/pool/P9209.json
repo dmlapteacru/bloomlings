@@ -1,0 +1,79 @@
+{
+ "code": "P9209",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Кекс с сердцем",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Кекс с сердцем",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 5,
+ "volumes": {
+  "C": {
+   "cells": 481,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "W": {
+   "cells": 134,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "P": {
+   "cells": 97,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "R": {
+   "cells": 48,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "K": {
+   "cells": 24,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCRRCCRRCCCCCCCCCCC",
+  "CCCCCCCCCCRRRRRRRRCCCCCCCCCC",
+  "CCCCCCCCCRRRRRRRRRCCCCCCCCCC",
+  "CCCCCCCCCCRRRRRRRRCCCCCCCCCC",
+  "CCCCCCCCCCRRRRRRRRCCCCCCCCCC",
+  "CCCCCCCCWWWRRRRRRWWWCCCCCCCC",
+  "CCCCCCCWWWWWRRRRWWWWCCCCCCCC",
+  "CCCCCCCWWWWWWRWWWWWWCCCCCCCC",
+  "CCCCCCCWWWWWWWWWWWWWWCCCCCCC",
+  "CCCCCWWWWWWWWWWWWWWWWWCCCCCC",
+  "CCCCCWWWWWWWWWWWWWWWWWWCCCCC",
+  "CCCCWWWWWWWWWWWWWWWWWWWCCCCC",
+  "CCCCCWWWWWWWWWWWWWWWWWWCCCCC",
+  "CCCCCWWWWWWWWWWWWWWWWWCCCCCC",
+  "CCCCCCPPPPPPWWWWPPPPPPCCCCCC",
+  "CCCCCCPPPPKPPPPPPPPPPPCCCCCC",
+  "CCCCCCPPPPKPPPPPKKPPPPCCCCCC",
+  "CCCCCCCPPPKKPPPPKKPPPCCCCCCC",
+  "CCCCCCCPPPKKPPPPKKPPPCCCCCCC",
+  "CCCCCCCPPPKKPPPPKKPPPCCCCCCC",
+  "CCCCCCCCPPKKPPPPKPPPCCCCCCCC",
+  "CCCCCCCCPPKKPPPPKPPPCCCCCCCC",
+  "CCCCCCCCPPPKPPPPKPPCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

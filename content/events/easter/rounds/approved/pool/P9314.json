@@ -1,0 +1,90 @@
+{
+ "code": "P9314",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Тапочки-кролики",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Тапочки-кролики",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 29,
+ "N": 841,
+ "colours": 7,
+ "volumes": {
+  "H": {
+   "cells": 377,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "C": {
+   "cells": 206,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "K": {
+   "cells": 98,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "W": {
+   "cells": 84,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "P": {
+   "cells": 60,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "A": {
+   "cells": 8,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "Z": {
+   "cells": 8,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHWKKKKKHHHHHHHHHH",
+  "HHHHCCCCHHHHKKPPPPPKHHHHHHHHH",
+  "HHHHCWWCCHWCCCPPPPPKWHHHHHHHH",
+  "HHHCWKKCCWCCWCCPPPPKKHWWKWHHH",
+  "HHHCWKKCCCWKKCCPPPKPPKKPPPKWH",
+  "HHHCWKKCCCKKKCWPCCWPKPPPPPPKH",
+  "HHHCWKWCCWKKWCKCWCCKPPWKPPPKW",
+  "HHHCCCCCCWKWCWWCKKCKWCCCKPPKW",
+  "HHCCCCCCCCCCWPCWKWCWCWKCWPKKW",
+  "HCCCCCCCCCCCKPCWKWCCWKKCWPKKK",
+  "HCCAACCCCCCCCKCKKCCCKKWCKKKKK",
+  "HCCWZCCZWWCCCWCCCCCWKKCWKKKKK",
+  "CCCCZWCZWWCCCCCCCCCCCCCKKKKPH",
+  "WCCCZAACCCCCCCCCCCCCCCKKKKPKH",
+  "WCCCCCCCCCCCCAACCCCCCCWKKKPHH",
+  "HKWCCCCCCCCCCCWCCAAWCCCKKPWHH",
+  "HHPKWWWWWKWCCCWZWCWWCCCKPWHHH",
+  "HHHKPPPPPPWCCCWZZCCCCCWPWHHHH",
+  "HHHHHHHHHHWWCCCCCCCCCWPWHHHHH",
+  "HHHHHHHHHHHKKWCCCCCWKPWHHHHHH",
+  "HHHHHHHHHHHHKPPKKKPPKHHHHHHHH",
+  "HHHHHHHHHHHHHHWWKWWHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+ ]
+}

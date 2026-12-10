@@ -1,0 +1,90 @@
+{
+ "code": "P9327",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Два грибочка",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Два грибочка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 29,
+ "N": 841,
+ "colours": 7,
+ "volumes": {
+  "S": {
+   "cells": 377,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "C": {
+   "cells": 138,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "R": {
+   "cells": 112,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "H": {
+   "cells": 64,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "G": {
+   "cells": 62,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "Z": {
+   "cells": 51,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "P": {
+   "cells": 37,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSZZZZSSSSSSSSSSSSSSSS",
+  "SSSSSSSZRRRRRZCSSSSSSSSSSSSSS",
+  "SSSSSSPRRRRRPCCCZSSSSSSSSSSSS",
+  "SSSSSRRPPRRRRCCCPPSSSSSSSSSSS",
+  "SSSSPRCCCZRRRRPPRRPSSSSSSSSSS",
+  "SSSZRPCCCCRRRRRRRRRZSSSSSSSSS",
+  "SSSRRPCCCPRRRPRRRRRRSSSSSSSSS",
+  "SSPRRRPPPRRRCCPRRRRRZSSSSSSSS",
+  "SSRRPRRRRRRRCCPRRRRRPSSSSSSSS",
+  "SZRCCPRRRRRRRPRRRRRRPSSSSSSSS",
+  "SPRCCRRRRRRRRRRRRRRRZSSSSSSSS",
+  "SPRRRRRRPPZZZZZPPRRPHHHHHSSSS",
+  "SZRRRPZZZCCCCZZZZZZHHHCCZHSSS",
+  "SSPRRZZZCCCCCCZZZHHZHHCCCHHSS",
+  "SSSSZPPPZCCCCCSSHHCCZHHHHHHSS",
+  "SSSSSSSSCCCCCCCSHHZCHHHHHHHHS",
+  "SSSSSSSSCCCCCCCHHHHHHHHHZCHHS",
+  "SSSSSSSSCCCCCCCSHHHHHHHHHCHHS",
+  "SSSGGSSSCCCCCCCCSHHZCCZHHHHHS",
+  "SSSGGGSCCCCCCCCCSSSCCCCZZHHSS",
+  "SSSSGGGCCCCCCCCCGSCCCCCSSSSSS",
+  "SGGGGGGZZGCCCCCZGGCCCCCGSSSSS",
+  "SSGGGGGGGGCCCZGGGGCCCCGGSGSSS",
+  "SSSGGGGGGGCCCCGGGGCCCZGGGGSSS",
+  "SSSSGGGGGGCCCCSGGGZCCGGGGSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

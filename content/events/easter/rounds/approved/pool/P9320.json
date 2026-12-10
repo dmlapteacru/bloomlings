@@ -1,0 +1,94 @@
+{
+ "code": "P9320",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Капкейк-кролик",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Капкейк-кролик",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 8,
+ "volumes": {
+  "C": {
+   "cells": 397,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "W": {
+   "cells": 176,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "P": {
+   "cells": 89,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "K": {
+   "cells": 44,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "R": {
+   "cells": 41,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "O": {
+   "cells": 25,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "Z": {
+   "cells": 8,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "A": {
+   "cells": 4,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCWWWWCCCCCCWWWWCCCCCCC",
+  "CCCCCCCWCCWWCCCCWWCWWCCCCCCC",
+  "CCCCCCWWPPCWCCCCWCPKWCCCCCCC",
+  "CCCCCCWWPPPWWCCWWPPKWCCCCCCC",
+  "CCCCCCCWKPPKWCCWKPPKWCCCCCCC",
+  "CCCCCCCWWPPKWCCWKPPWWCCCCCCC",
+  "CCCCCCCCWKPKWWWWKPKWCCCCCCCC",
+  "CCCCCCCCWWWWWWWWWWWCCCCCCCCC",
+  "CCCCCCCCWWWWWWWWWWWWCCCCCCCC",
+  "CCCCCCCWWWCWWWWWWCWWWCCCCCCC",
+  "CCCCCCWWWKAAWWWWAAKWWCCCCCCC",
+  "CCCCCWWWWCCCWKKWCCCWWWWCCCCC",
+  "CCCCWWWKKWWWZZZWWWWKKWWWCCCC",
+  "CCCCWWWKKWWWWCCWWWWKKWWWCCCC",
+  "CCCCWWWWWWWWWWWWWWWWWWWWCCCC",
+  "CCCCWWWWWWWWWWWWWWWWWWWWCCCC",
+  "CCCCCZZZWWWWWCWWWWWZZKWCCCCC",
+  "CCCCKOOOOOKOOOKCWCOOOOOCCCCC",
+  "CCCCCRRPOOOOOOOOOOOORRPCCCCC",
+  "CCCCCPPPRRRPPRRPPPRRPPKCCCCC",
+  "CCCCCKPPPRRPPPRPPPRPPPKCCCCC",
+  "CCCCCCPPPRRPPPRPPRRPPPCCCCCC",
+  "CCCCCCPPPRRPPPRPPRRPPKCCCCCC",
+  "CCCCCCKPPRRPPPRPPRRPPKCCCCCC",
+  "CCCCCCCPPRRPPPRPPRRPPCCCCCCC",
+  "CCCCCCCKPRRPPRRPPRRPKCCCCCCC",
+  "CCCCCCCCCKKKKPPKKKKCCCCCCCCC"
+ ]
+}

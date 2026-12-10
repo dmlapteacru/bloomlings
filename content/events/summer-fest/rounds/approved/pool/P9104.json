@@ -1,0 +1,95 @@
+{
+ "code": "P9104",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пляжный зонтик",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Пляжный зонтик",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 29,
+ "N": 841,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 385,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "R": {
+   "cells": 117,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "Z": {
+   "cells": 106,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "C": {
+   "cells": 93,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "A": {
+   "cells": 47,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "P": {
+   "cells": 41,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "X": {
+   "cells": 26,
+   "name": "Туман",
+   "hex": "#8E959D"
+  },
+  "G": {
+   "cells": 26,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSAPSSSSSSSSSS",
+  "SSSSSSSSSSPPRRRPZRPSSSSSSSSSS",
+  "SSSSSSSXPRRRRPCCPRCPPSSSSSSSS",
+  "SSSSSSPRRRRRZCCCRRZCPRXSSSSSS",
+  "SSSSSRRRRRPCCCCRRRPCCRRPSSSSS",
+  "SSSSRRRRRRCCCCZRRRPCCZRRPSSSS",
+  "SSSPRRRRRCCCCCRRRRPCCCPRRXSSS",
+  "SSPRRRRRCCCCCZRRRRPCCCZRRRSSS",
+  "SSRRRRRPCCCCCPRRRRPCCCCRRRPSS",
+  "SXRRRRRCCCCCCRRRRRPCCCCPRRRSS",
+  "SSAAAARZZCCCPRRRRRPCCCCZRRRXS",
+  "SSSPAAPZZZZZAAARRRPCCCCCRRRPS",
+  "SSSSXXXZZZZZAAAAAAZCCCCCRRRRS",
+  "SSSSSSSSCZZXAAAAAAZZZCCCRRRRS",
+  "SSSSSSSSSSSSXAAAARZZZZZZRRRRS",
+  "SSSSSSSSSSSSSAAXXSZZZZZRAARRS",
+  "SSSSSSSSSSSSSAASSSSXCCXAAAAPS",
+  "SSSSSSSSSSSSXAPSSSSSSSSSXXXSS",
+  "SSSSGXSSGGSSPAXSSSSSSSSSSSSSS",
+  "SSSXGGGXGGXSAASSSSSSSSSSSSSSS",
+  "SSSSGGGGGGXXAASSSSSSSSSSSSSSS",
+  "SSGGGGGGZZZPAPCCCCCCSSSSSSSSS",
+  "SXGGGGZZZZZAAZZZCCCCCCSSSSSSS",
+  "SSGGZZZZZZZAAZZZZZCCCZZCSSSSS",
+  "SSSZZZZZZZZPPZZZZZZZZZZZZSSSS",
+  "SSZZZZZZZZZZZZZZZZZZZZZZZZSSS"
+ ]
+}

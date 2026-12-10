@@ -1,0 +1,88 @@
+{
+ "code": "P9117",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Сахарная вата",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Сахарная вата",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 27,
+ "N": 729,
+ "colours": 7,
+ "volumes": {
+  "S": {
+   "cells": 379,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "P": {
+   "cells": 224,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "F": {
+   "cells": 78,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  },
+  "W": {
+   "cells": 23,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "K": {
+   "cells": 13,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "A": {
+   "cells": 8,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "Z": {
+   "cells": 4,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSWPPPPWSSSSSSSSS",
+  "SSSSSSSSSSSSPPPPPPSSSSSSSSS",
+  "SSSSSSSSSSWPPKKPPPPWSSSSSSS",
+  "SSSSSSSWPPPPKKKPPPPFSSSSSSS",
+  "SSSSSSPPPPPPKPPPPPPFWSSSSSS",
+  "SSSSSSPPKPPPPPPPPPFFPSSSSSS",
+  "SSSSWPPKKPPPPPPPPFFFPPSSSSS",
+  "SSSSWPKKKPPPPPPPPPPPPPPWSSS",
+  "SSSSWPPKPPPPPPPPPPPPPPPPSSS",
+  "SSSSWPPPPPPPPPPPPPPPPPPPSSS",
+  "SSSWPPPPPPPPPPPPPPPPPPPPSSS",
+  "SSSPPPPPPFFFFFFPPPPPPPFWSSS",
+  "SSWPPPPPFFFFFFPPPPPPPFFSSSS",
+  "SSWPPPPPPPPPPPPPPPFFFFPSSSS",
+  "SSWPPPPPPPPPPPPPPPFFFFFSSSS",
+  "SSSPPPPPPPPPPPPPPPFFFFFSSSS",
+  "SSSWPPPPPFPPPPPPPFFFFFFSSSS",
+  "SSSSWPFFFFFFPPPFFFFFFFSSSSS",
+  "SSSSSSFFFFFFFFFFFFFPSSSSSSS",
+  "SSSSSSSWPPZFFFFFFFWSSSSSSSS",
+  "SSSSSSSSSSZAFPFPSSSSSSSSSSS",
+  "SSSSSSSSSSAAWSSSSSSSSSSSSSS",
+  "SSSSSSSSSWAASSSSSSSSSSSSSSS",
+  "SSSSSSSSSZAASSSSSSSSSSSSSSS",
+  "SSSSSSSSSZAWSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

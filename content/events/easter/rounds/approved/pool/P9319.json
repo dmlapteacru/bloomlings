@@ -1,0 +1,97 @@
+{
+ "code": "P9319",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пчёлка и цветок",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Пчёлка и цветок",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 31,
+ "N": 961,
+ "colours": 8,
+ "volumes": {
+  "H": {
+   "cells": 463,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "P": {
+   "cells": 118,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "W": {
+   "cells": 101,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "Y": {
+   "cells": 87,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "Z": {
+   "cells": 63,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "G": {
+   "cells": 58,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "E": {
+   "cells": 57,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "O": {
+   "cells": 14,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHWWHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHWWWWHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHWWWWWWHHHZZHHHHHHHHH",
+  "HHHHHHWWWWHWWWWWWHHZEEHHHHHHHHH",
+  "HHHHHWWWWWWWWWWWWHHEEZHHEEHHHHH",
+  "HHHHWWWWWWWWWWWWWHHEHHHZEEZHHHH",
+  "HHHHWWWWWWWWWWWWWHZZHHZEHZHHHHH",
+  "HHHHWWWWWWWWWWWZZYYYYZEHHHHHHHH",
+  "HHHHHWWWWWWWWYEEYYYYYYYHHHHHHHH",
+  "HHHHHHWWWWWZYYEEYYYYYYYYHHHHHHH",
+  "HHHHHHHHWHZEYOEEYYEYYOEYHHHHHHH",
+  "HHHHHHHHHEEOYOEEYYEYYOEYZHHHHHH",
+  "HHHHHHHHYEEOYOEEYYYOOEYYZHHHHHH",
+  "HHHHHHHZYEEOYOEEYYYYOYYYHHHHHHH",
+  "HHHHHHHYYEEEYYEEYYYYYYYYHHHHHHH",
+  "HHHHHHZYYOEEYYEEEYYYYYYHHZZGZHH",
+  "HHHHHZEEYOEEYYYEEZPPYZHHGGGGZHH",
+  "HHHHHZZZYYEEEYYYPPPPPHHGGGGGHHH",
+  "HHHHHHHHHZYEEEYYPPPPPHZGGGGZHHH",
+  "HHHHHHHHHHHHZZHHPPPPPPPPPZGHHHH",
+  "HHHZGGZZZHHHPPPPPPPPPPPPPPPHHHH",
+  "HHHHGGGGGGZHPPPPPPWWPPPPPPPHHHH",
+  "HHHHZGGGGGGZPPPPWWWWWWPPPPPHHHH",
+  "HHHHHZGGGGGZPPPPPWYYWPPPPZGGZHH",
+  "HHHHHHZGGGGGZPPPPWWWWPPPGGGGZHH",
+  "HHHHHHHHHZZZZZPPPWPPWPPPZGGZHHH",
+  "HHHHHHHZGGGGGGPPPPPPPPPPPHHHHHH",
+  "HHHHHHHGGGGGZZPPPPPPPPPPPHHHHHH",
+  "HHHHHHHZZZZHHHPPPPPHPPPPHHHHHHH",
+  "HHHHHHHHHHHHHHHPPPHHHPPHHHHHHHH"
+ ]
+}

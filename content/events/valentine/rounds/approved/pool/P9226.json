@@ -1,0 +1,63 @@
+{
+ "code": "P9226",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Луна и сердца",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Луна и сердца",
+ "source": "владелец",
+ "locked": null,
+ "stages": [],
+ "w": 26,
+ "h": 26,
+ "N": 676,
+ "colours": 3,
+ "volumes": {
+  "H": {
+   "cells": 486,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "Y": {
+   "cells": 149,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "R": {
+   "cells": 41,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHYYYHHHHHHHHHHHHH",
+  "HHHHHHHHYYYYHHHHHHHHHHHHHH",
+  "HHHHHHHYYYYHHHHHHHHHHHHHHH",
+  "HHHHHHYYYYYHHHHHRRHRRRHHHH",
+  "HHHHHYYYYYHHHHHRRRRRRRHHHH",
+  "HHHHYYYYYYHHHHHRRRRRRRHHHH",
+  "HHHHYYYYYYHHHHHHRRRRRHHHHH",
+  "HHHHYYYYYYHHHHHHHRRRHHHHHH",
+  "HHHYYYYYYYHHHRHHHHHHHHHHHH",
+  "HHHYYYYYYYHHRRRRRHHHHHHHHH",
+  "HHHYYYYYYYHHRRRRRHHHHHHHHH",
+  "HHHYYYYYYYYHHRRRHHHHHHHHHH",
+  "HHHHYYYYYYYHHHHHHHHHHHHHHH",
+  "HHHHYYYYYYYYHHHHHHHHHHHHHH",
+  "HHHHYYYYYYYYYYHHHHHHYHHHHH",
+  "HHHHHYYYYYYYYYYYYYYYYHHHHH",
+  "HHHHHHYYYYYYYYYYYYYYHHHHHH",
+  "HHHHHHHYYYYYYYYYYYYHHHHHHH",
+  "HHHHHHHHYYYYYYYYYHHHHHHHHH",
+  "HHHHHHHHHHHYYYYHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHH"
+ ]
+}

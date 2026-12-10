@@ -1,0 +1,55 @@
+{
+ "code": "P9201",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Красное сердце",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Красное сердце",
+ "source": "владелец",
+ "locked": null,
+ "stages": [],
+ "w": 23,
+ "h": 23,
+ "N": 529,
+ "colours": 2,
+ "volumes": {
+  "K": {
+   "cells": 362,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "R": {
+   "cells": 167,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKRRKKKKKKRKKKKKKK",
+  "KKKKKRRRRRRKKRRRRRKKKKK",
+  "KKKKRRRRRRRRRRRRRRRKKKK",
+  "KKKKRRRRRRRRRRRRRRRKKKK",
+  "KKKRRRRRRRRRRRRRRRRRKKK",
+  "KKKRRRRRRRRRRRRRRRRRKKK",
+  "KKKKRRRRRRRRRRRRRRRKKKK",
+  "KKKKRRRRRRRRRRRRRRRKKKK",
+  "KKKKRRRRRRRRRRRRRRKKKKK",
+  "KKKKKRRRRRRRRRRRRRKKKKK",
+  "KKKKKKRRRRRRRRRRRKKKKKK",
+  "KKKKKKKRRRRRRRRRKKKKKKK",
+  "KKKKKKKKRRRRRRRKKKKKKKK",
+  "KKKKKKKKKRRRRKKKKKKKKKK",
+  "KKKKKKKKKKKRKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKK"
+ ]
+}

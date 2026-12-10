@@ -1,0 +1,96 @@
+{
+ "code": "P9304",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Букет нарциссов",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Букет нарциссов",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 449,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "Y": {
+   "cells": 182,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "P": {
+   "cells": 76,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "U": {
+   "cells": 69,
+   "name": "Олива",
+   "hex": "#84892C"
+  },
+  "O": {
+   "cells": 47,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "L": {
+   "cells": 39,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "G": {
+   "cells": 28,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "K": {
+   "cells": 10,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSLLSSSSS",
+  "SSSSSSSSSSSSSSSLYYLSSLYYYLSSSS",
+  "SSSSSSSSSSSSSSSLYYYYLYYYYLSSSS",
+  "SSSSSSSYYLSSSSSLYYYYYYYYYLSSSS",
+  "SSSSSSLYYYLSSSLLYYYYOOYYYSSSSS",
+  "SSSSSSYYYYYSLYYYYYYOOOOOYYLSSS",
+  "SSSSSSYYYYYYYYYYYYOOOOOOYYYYSS",
+  "SSSLLLYYYYYYYYYYYYOOOOOOYYYYYS",
+  "SSYYYYYYOOOOYYYYYYYOOOOYYYYYLS",
+  "SLYYYYYOOOOOOYYYYYYYYYYYYLLSSS",
+  "SSYYYYYOOOOOOYYYYYYYYYYYYSSSSS",
+  "SSSLYYYOOOOOYYYYYLUGYYYYYSSSSS",
+  "SSSSSYYYOOOYYYYYYUUSLYYYYSSSSS",
+  "SSSSLYYYYYYYYYYYYUGSSSLYLSSSSS",
+  "SSSSYYYYYYYYULLLGUSSSSSSSSSSSS",
+  "SSSSLYYYLSLGUGSSUGSSSGUUUGSSSS",
+  "SSSSSLLSSSSSUUSGUGSGUUUUUGSSSS",
+  "SSSGUUUUGGSSGUSGUSGUUUUUSSSSSS",
+  "SSSSGUUUUUUGSUGUUGUUUUGSSSSSSS",
+  "SSSSSGUUUUUUGUGUUUUUUGSSSSSSSS",
+  "SSSSSSSGPPPPPUUUUUPPPPKSSSSSSS",
+  "SSSSSSSSPPPPPPPPPPPPPPKSSSSSSS",
+  "SSSSSSSSPPPPPPPPPPPPPPKSSSSSSS",
+  "SSSSSSSSPPPPPPPPPPPPPPKSSSSSSS",
+  "SSSSSSSSSSSPPPUUPPPKKKSSSSSSSS",
+  "SSSSSSSSSSSPPPUUPPPKSSSSSSSSSS",
+  "SSSSSSSSSSPPPPUUSPPPKSSSSSSSSS",
+  "SSSSSSSSSSPPPSUUSPPPKSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "event": "easter",
+ "title": "Egg Trail",
+ "titleKey": "event.egg_trail_2",
+ "season": "Easter",
+ "source": "the owner's picture sheets of 2026-12-10 (content/experiments/egg-trail-2), shades separated to ΔE2000 16",
+ "pictures": [
+  "P9301",
+  "P9302",
+  "P9303",
+  "P9304",
+  "P9305",
+  "P9306",
+  "P9307",
+  "P9308",
+  "P9309",
+  "P9310",
+  "P9311",
+  "P9312",
+  "P9313",
+  "P9314",
+  "P9315",
+  "P9316",
+  "P9317",
+  "P9318",
+  "P9319",
+  "P9320",
+  "P9321",
+  "P9322",
+  "P9323",
+  "P9324",
+  "P9325",
+  "P9326",
+  "P9327",
+  "P9328",
+  "P9329",
+  "P9330"
+ ],
+ "palettes": [
+  "content/experiments/egg-trail-2/palette.json"
+ ]
+}

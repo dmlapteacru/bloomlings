@@ -1,0 +1,93 @@
+{
+ "code": "P9008",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Шлёпанцы",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Шлёпанцы",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 27,
+ "N": 729,
+ "colours": 8,
+ "volumes": {
+  "C": {
+   "cells": 356,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "S": {
+   "cells": 120,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "W": {
+   "cells": 95,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "P": {
+   "cells": 48,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "X": {
+   "cells": 40,
+   "name": "Туман",
+   "hex": "#8E959D"
+  },
+  "R": {
+   "cells": 37,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "B": {
+   "cells": 31,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "H": {
+   "cells": 2,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCWWWWCCCCCCC",
+  "CCCCCCCCCCCCCCCSSSSSSWCCCCC",
+  "CCCCCCCCCCCCCCXWWSSSSSSCCCC",
+  "CCCCCCCCCCCCCCSWWWWWWWWCCCC",
+  "CCCCCSSSSSWCCXSWWWPPWWWWCCC",
+  "CCCCSSSSSSSWCXSSSPPPPXSWCCC",
+  "CCCSSSSWWWWWWXBSPPRRPPSSSCC",
+  "CCCSWWWWWWWWSCBPPRBBRPPSSCC",
+  "CCXWWWWPPXSSSCPPRRWSBRPPXCC",
+  "CCXWWWPPPPPSBCPPRWWWWRRPXCC",
+  "CCXSSPPRRRPPBCPRBWWWWXRRCCC",
+  "CCXSBPPRBBRPPCPRBSSSSSHRCCC",
+  "CCCBPPRSWWXRRPCRBSSSSSHRCCC",
+  "CCCBPRXWWWWBRPCRXWWSSSRPCCC",
+  "CCCXPPWWSSSSRPCSWWWWWXRCCCC",
+  "CCCXRRSSSSSSRCXSSSWWWWXCCCC",
+  "CCCCRRSSSSSWXCXSSSSSSSXCCCC",
+  "CCCCPRSSWWWWWXXSSSSSSBCCCCC",
+  "CCCCCXXWWWWWSSXSWWWSSBCCCCC",
+  "CCCCCXSWWSSSSSCBWWWWSXCCCCC",
+  "CCCCCCBSSSSSSBCXBBBBXCCCCCC",
+  "CCCCCCXBSSSWBXCCCXXCCCCCCCC",
+  "CCCCCCCBBSBBXCCCCCCCCCCCCCC",
+  "CCCCCCCCCXXCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

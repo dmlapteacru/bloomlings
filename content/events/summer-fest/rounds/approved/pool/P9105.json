@@ -1,0 +1,83 @@
+{
+ "code": "P9105",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Резиновая уточка",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Резиновая уточка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "61+"
+ ],
+ "w": 23,
+ "h": 23,
+ "N": 529,
+ "colours": 7,
+ "volumes": {
+  "H": {
+   "cells": 251,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "Y": {
+   "cells": 172,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "L": {
+   "cells": 43,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "C": {
+   "cells": 22,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "K": {
+   "cells": 20,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "O": {
+   "cells": 18,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "A": {
+   "cells": 3,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHKHHHHHHHHHHHH",
+  "HHHHHHHKLYYYLKHHHHHHHHH",
+  "HHHHHHLYYYYYYYLHHHHHHHH",
+  "HHHHHKYYYYYYYYYKHHHHHHH",
+  "HHKKHLYYAAYYYYYLHHHHHHH",
+  "HKOOOOYYAYYYYYYLHHHHHHH",
+  "HHOOOOOYYYYYYYYLHHHHHHH",
+  "HHKOOOOOYYYYYYYLHHHHHHH",
+  "HHHOOOOYYYYYYYYKHHLYKHH",
+  "HHHKLLYYYYYYYYLHHLYYYHH",
+  "HHHHHKYYYYYYYLLLYYYYYKH",
+  "HHHHKYYYYYLLYYYYYYYYYLH",
+  "HHHHYYYYYCCCCCCCCCYYYLH",
+  "HHHLYYYYLCCCLCCCCYYYYKH",
+  "HHHLYYYYYCCCLYYYYYYYYHH",
+  "HHHLYYYYYLCCCYYYYYYYLHH",
+  "HHHKYYYYYYYLLYYYYYYLHHH",
+  "HHHHLYYYYYYYYYYYYYLHHHH",
+  "HHHHHKLYYYYYYYYYYLHHHHH",
+  "HHHHHHHKLLLLLLLKHHHHHHH"
+ ]
+}

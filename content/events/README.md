@@ -1,0 +1,60 @@
+# Event level series (2026-12-10)
+
+The owner's request of 2026-12-10: turn the event pictures (the Home bubbles of `content/experiments/`) into real,
+solved levels for the future seasonal events, Normal and Hard, with only the common mechanics (hidden pods, links,
+hidden cells, the latch and its key), never a bridge, the water channel, the shutters or another special mechanic.
+They are saved here so the event bubble can take them as they are once the events are built (live-ops plan
+`product/plans/liveops-plan-2027-02-07.md` §4.5).
+
+| Event | Folder | Pictures | Shown as |
+|---|---|---|---|
+| Valentine's Day | `valentine/` | P9201–P9230 (Sweet Hearts — Silhouettes v2) | `event.sweet_hearts` |
+| Easter | `easter/` | P9301–P9330 (Egg Trail — Part 2) | `event.egg_trail_2` |
+| Summer festival | `summer-fest/` | P9001–P9020, P9101–P9120 (Summer Fest, parts 1 and 2) | `event.summer_fest` |
+
+## An event's folder
+
+- `event.json`: title, the pictures in the owner's order, the palettes they are shown in (each picture's own sheet
+  shades, `content/experiments/<pack>/palette.json`, every pair at least ΔE2000 16 apart).
+- `rounds/`: a rounds folder (`ROUNDS_DIR`) of the round tools: `pictures/` (the owner's pictures, approved for the event;
+  eight Valentine pictures have 2–3 colours, below the main calendar's stage minimum of 4, kept as the owner drew them)
+  and `bank/` (every candidate `levels.mjs build` accepted, with its solution, random test and checks), `levels/` (the
+  series picked from the bank, the round tools' level files).
+- `series.json`, `report.md`: the series, level by level (class, picture, mechanics, random test, the closest shades).
+- `game/`: the series in the game's round formats, written by `events.mjs export`: `levels/L####.json`
+  (round-level.v1, numbered 1..N within the event), `pictures/`, `proofs/` (saved solution, random test, checks),
+  `conformance/` (the reference engine's replays for the C# check), `palette.json` (the pictures' own colours,
+  `RoundLook.UsePalette`), `export.json`.
+
+## The series
+
+- A Hard on every 5th position, Normal otherwise; the first level and each one after a Hard a gentler Normal (75 %+
+  in the random test); no Super Hard.
+- The first level has no mechanic; no lead mechanic three times in a row; a mechanic on about two Normals of three.
+- Each picture once, as close to the owner's order as the classes allow. A candidate whose board shows two colours
+  closer than ΔE2000 16 (an accent the builder painted included) is not taken.
+- Every level is solved (a saved winning solution without boosters), its class measured by the §5 random test (100
+  games, 400 near a border) and its hidden pods and cells checked for fairness, as in the main waves.
+
+## Rebuild
+
+```sh
+# candidates (per picture: Normal 'none' + two recipes, Hard two recipes on pictures of 4+ colours)
+ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Normal \
+  --recipes none,hidden,links --candidates 8 --no-intro
+ROUNDS_DIR=content/events/<event>/rounds node tools/rounds/levels.mjs build <P####> --classes Hard \
+  --recipes links+hidden,latch+links --candidates 16 --no-intro
+node tools/rounds/events.mjs series <event>     # pick the series from the bank
+node tools/rounds/events.mjs export <event>     # the game's formats in game/
+dotnet run --project core/src/Bloomlings.Pipeline -- rounds validate --rounds content/events/<event>/game
+```
+
+## Before an event goes into the game
+
+`rounds validate` passes every check on these levels (schemas, accounting, picture ↔ board, proofs, the C# replay of
+every saved solution and random game against the fixtures) except the two placement rules of the main calendar, which
+an event series does not follow: the calendar class by number (every 15th level Super Hard) and the mechanic
+introductions of 17 §9 (a mechanic only after its introduction level). The event feature needs an event mode in
+`RoundLevelValidator` (Normal / Hard only, the event's mechanics, no calendar) before `rounds publish` can pack them;
+then the experiment bubbles' browse-only sets can be replaced by these levels. A player below L51 / L61 meets hidden
+cells or the latch first in an event, so the event screen should show those mechanics' introduction cards there.

@@ -1,0 +1,96 @@
+{
+ "code": "P9316",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пасхальные пряники",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Пасхальные пряники",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "K": {
+   "cells": 391,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "C": {
+   "cells": 180,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "O": {
+   "cells": 70,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "Z": {
+   "cells": 69,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "P": {
+   "cells": 59,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "Y": {
+   "cells": 52,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "A": {
+   "cells": 46,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "R": {
+   "cells": 33,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKYAYZKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKOAZYOZKKKKKKKK",
+  "KKKKKKKKKKKKKKKYACCCYAKKZYYZKK",
+  "KKKKKKKKKKKKKKKAYCPZCOZYOYYOYK",
+  "KKKKKKKYAAAZKKKOYCPPCAOACCCCOZ",
+  "KKKKKKAOYZYOYKKOYCPPCYOCCZZCAY",
+  "KKKKKZOCCCCYOKKAOCZPCYYCPPZCOY",
+  "KKKKZAACCCCCOAAORZKPCYCZPZCYRK",
+  "KKAOOOYCCCCCAYYORACCCCCPZCZOAK",
+  "KAAZCCCCPPZCCCCCAOCCCCCCCZORKK",
+  "ZOCCCCCKPPPCKCCZOZCCCCCCYORZKK",
+  "YACCCZPPPPPPPZCOZCCCCCCCYOKKKK",
+  "YOCCCPPPAOAPPZYOCCAYCCCCCOKKKK",
+  "ZOYCCZPPOOAPZCYOCCZCCZRCCOZKKK",
+  "KROAZCZPPAPPKCYOCCCCCCZCCAZKKK",
+  "KKOOCCPPPPPPZYOZCCCCCCCCZRZKKK",
+  "KKAYCCPPPCPPZOZCZZCCCCCCAOKKKK",
+  "KKOZCCCCCCCCAACZPPZCCCKCZOKKKK",
+  "KKOYCCCCCZCCOYCPPPZCCPPPCAYKKK",
+  "KKOOZCCZAOYCOACKZZCCCPPPKZAKKK",
+  "KKYROOOORRROROYCCCCCCZPPCYOKKK",
+  "KKKYRRRRAZORRRRAZCZCCCKCCAAKKK",
+  "KKKKKZZKKKKKKZRRROOOYCCCYOYKKK",
+  "KKKKKKKKKKKKKKKYARRRROOORRKKKK",
+  "KKKKKKKKKKKKKKKKKKKZORRRAKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+ ]
+}

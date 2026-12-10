@@ -1,0 +1,94 @@
+{
+ "code": "P9317",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Весенняя шляпка",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Весенняя шляпка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 395,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "Y": {
+   "cells": 189,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "V": {
+   "cells": 63,
+   "name": "Слива",
+   "hex": "#7851A5"
+  },
+  "C": {
+   "cells": 40,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "H": {
+   "cells": 31,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "Z": {
+   "cells": 25,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "W": {
+   "cells": 21,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "U": {
+   "cells": 20,
+   "name": "Олива",
+   "hex": "#84892C"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSCCSSSSSSSSSSSSS",
+  "SSSSSSSSSSCYYYYYYCSSSSSSSSSS",
+  "SSSSSSSSCYYYYYYYYYYCSSSSSSSS",
+  "SSSSSSSCYYYYYYYYYYYYCSSSSSSS",
+  "SSSSSSSYYYYYYYYYYYYYYSSSSSSS",
+  "SSSSSSCYYYYYYYYYYYUUYCSSSSSS",
+  "SSSSSSYYYYYYYUUYYUUUYCSSSSSS",
+  "SSSSSSYYYYYYYUUUUUUUZVCSSSSS",
+  "SSSSSCYYYYYYYUUUCUUZVVZYYSSS",
+  "SSSCYZVZZYYYYYUCWCCHVVVVYYCS",
+  "SSYYYZVVVVVVHCCWWWWWHVVVYYYC",
+  "SYYYYZVVVVHHHWWWYYWWVVVZYYYC",
+  "CYYYYYZVVVHHHHWWYYWHVVZYYYYY",
+  "CYYYYYYYYZHHHHHWWWWWZYYYYYYC",
+  "CYYYYYYYYYZHHHHWWHHHVZYYYYYC",
+  "CYYYYYYYYYZHHHVVVZZVVVZYYYCS",
+  "SCYYYYYYYYYYYYVVVZYVVVVZYCSS",
+  "SSCYYYYYYYYYYZVVVZYZVVVVSSSS",
+  "SSSSCYYYYYYYYVVVVZYCHVHSSSSS",
+  "SSSSSSSSCCCCCVVVVHSSSHSSSSSS",
+  "SSSSSSSSSSSSSVVVVHSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

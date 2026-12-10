@@ -1,0 +1,94 @@
+{
+ "code": "P9111",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Подсолнух",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Подсолнух",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 8,
+ "volumes": {
+  "C": {
+   "cells": 304,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "Y": {
+   "cells": 225,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "G": {
+   "cells": 78,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "A": {
+   "cells": 66,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "L": {
+   "cells": 37,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "E": {
+   "cells": 33,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "T": {
+   "cells": 27,
+   "name": "Мята",
+   "hex": "#22A88C"
+  },
+  "O": {
+   "cells": 14,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCLYLCCCCCCCCCCCC",
+  "CCCCCCCCCCCCLYYYLCCCCCCCCCCC",
+  "CCCCCCCCCCCCYYYYYCCLLYLCCCCC",
+  "CCCCCCYYYLCCYYYYYLLYYYYCCCCC",
+  "CCCCCLYYYYYLYYYYYYYYYYYCCCCC",
+  "CCCCCLYYYYYYYYYYYYYYYYYCCCCC",
+  "CCCCCCYYYYYYOOAOOYYYYYLCCCCC",
+  "CCCCCCLYYYYAAAAAAAYYYYLLCCCC",
+  "CCCCCLLYYYAAAAAAAAAYYYYYYLCC",
+  "CCCLYYYYYYAAEEEEEAAAYYYYYYLC",
+  "CCLYYYYYYAAAEEEEEEAAOYYYYYLC",
+  "CCLYYYYYYAAAEEEEEEAAOYYYYLCC",
+  "CCCYYYYYYAAAEEEEEEAAOYYLLCCC",
+  "CCCCLLYYYAAAEEEEEEAAOYYYCCCC",
+  "CCCCCCYYYAAAAEEEEAAAYYYYYCCC",
+  "CCCCCYYYYYAAAAAAAAAAYYYYYLCC",
+  "CCCCLYYYYYYAAAAAAAYYYYYYYYCC",
+  "CCCCYYYYYYYYYYOOYYYYLYYYYLCC",
+  "CTTTYYYYYLYYYYYYYYYYLCCCCCCC",
+  "CTGGGOOTCCYYYYYYYYYYYCCCCCCC",
+  "CTGGGGGGTCYYYYYCYYYYYCCCCCCC",
+  "CCGGGGGGGTLYYYCCCYYYYGGGCCCC",
+  "CCTGGGGGGGCYYTCCGGOOGGGGCCCC",
+  "CCCGGGGGGGCTGTCGGGGGGGGTCCCC",
+  "CCCCTGGGGGCGGTTGGGGGGGGCCCCC",
+  "CCCCCCTTGGTGGTGGGGGGGTCCCCCC",
+  "CCCCCCCCCCGGGGTTTTTTCCCCCCCC"
+ ]
+}

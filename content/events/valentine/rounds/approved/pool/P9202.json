@@ -1,0 +1,70 @@
+{
+ "code": "P9202",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Два сердца",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Два сердца",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "10–24",
+  "61+"
+ ],
+ "w": 24,
+ "h": 24,
+ "N": 576,
+ "colours": 4,
+ "volumes": {
+  "C": {
+   "cells": 383,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "R": {
+   "cells": 119,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "P": {
+   "cells": 68,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "K": {
+   "cells": 6,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCRRRCCCCCCCC",
+  "CCCCCCCCCCCRRRRRRCCCCCCC",
+  "CCCCCRRRRCRRRRRRRRCCCCCC",
+  "CCCCRRRRRRRRRRRRRRCCCCCC",
+  "CCCRRRRRRRRRRRRRRRCCCCCC",
+  "CCCRRRRRRRRRRRRRRRCCCCCC",
+  "CCCRRRRRRRRRRKKRRRCCCCCC",
+  "CCCRRRRRRRRRPPPRRCCCCCCC",
+  "CCCRRRRRRRKPPPPPPPPPCCCC",
+  "CCCCRRRRRRKPPPPPPPPPPCCC",
+  "CCCCCRRRRRKPPPPPPPPPPCCC",
+  "CCCCCCRRRRKPPPPPPPPPPCCC",
+  "CCCCCCCRRRRPPPPPPPPPCCCC",
+  "CCCCCCCCRRRPPPPPPPPCCCCC",
+  "CCCCCCCCCCRCPPPPPPCCCCCC",
+  "CCCCCCCCCCCCCPPPCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

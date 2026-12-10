@@ -1,0 +1,70 @@
+{
+ "code": "P9205",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Валентинка",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Валентинка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "61+"
+ ],
+ "w": 25,
+ "h": 25,
+ "N": 625,
+ "colours": 4,
+ "volumes": {
+  "H": {
+   "cells": 421,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "W": {
+   "cells": 153,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "R": {
+   "cells": 29,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "K": {
+   "cells": 22,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHWWWWWWWWWWWWWWWWWHHHH",
+  "HHHHKWWWWWWWWWWWWWWWKHHHH",
+  "HHHHKKWWWWWWWWWWWWWKKHHHH",
+  "HHHHWWKWWWWWWWWWWWKWWHHHH",
+  "HHHHWWWKWRRRRRRRWKWWWHHHH",
+  "HHHHWWWWKRRRRRRRKWWWWHHHH",
+  "HHHHWWWWWRRRRRRRWWWWWHHHH",
+  "HHHHWWWWKWRRRRRWKWWWWHHHH",
+  "HHHHWWWKWWWRRRWWWKWWWHHHH",
+  "HHHHWWKWWWWWWWWWWWKWWHHHH",
+  "HHHHWKWWWWWWWWWWWWWKWHHHH",
+  "HHHHKWWWWWWWWWWWWWWWKHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH"
+ ]
+}

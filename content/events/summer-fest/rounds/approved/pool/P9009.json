@@ -1,0 +1,96 @@
+{
+ "code": "P9009",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Песочный замок",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Песочный замок",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 405,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "Y": {
+   "cells": 184,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "Z": {
+   "cells": 113,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "C": {
+   "cells": 97,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "O": {
+   "cells": 41,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "W": {
+   "cells": 36,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "R": {
+   "cells": 16,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSPPPSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSPRRRSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSPRRRRRRSSSSSSSSS",
+  "SSSSSSSSSSSSSSPRRRRRRSSSSSSSSS",
+  "SSSSSSSSSSSSSSPRSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSPOSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSWWSWOSWWWSSSSSSSSSS",
+  "SSSSSSSSSSCCYWCYWYYYWSSSSSSSSS",
+  "SSSSSSSSSSYYYCYYYYYYWSSSSSSSSS",
+  "SSSSSSSSSWYYYYYYYYYYWSSSSSSSSS",
+  "SSSSSSSSSWYYZZZZZZZZCSSSSSSSSS",
+  "SSSSSSSSSSZZZZZZZZZZWSSSSSSSSS",
+  "SSSSWWSSWWCZYYZZYYZZWWWSWWSSSS",
+  "SSSSCYCWCCZZYZOOZYZZCCCWYYWSSS",
+  "SSSWYYYCYYZZYZOOOYZZYYYYYYWSSS",
+  "SSSWYYYYYYZZYZOOOYZZYYYYYYCSSS",
+  "SSSWYYYYYYZCCYCCYYCZYYYYYYCSSS",
+  "SSSWZZZZZZZYYYYYYYYYZZZZZZWSSS",
+  "SSSSCZZZZZYYYYYYYYYYZZYZZZSSSS",
+  "SSSSYYZZZZYYYYZZYYYYYZZOZZSSSS",
+  "SSSSYZOOZZYYYOOOOZYYYZZOZZWSSS",
+  "SSSSZZZZZZYYZOOOOOYYYZZZZZWSSS",
+  "SWCYZZZZZZYYOOOOOOYYYZZZZZYCWS",
+  "CYYYZZYYYZYYOOOOOOZYYZYYZZZYYC",
+  "YYYYCCCCCCCYOOOOOOYCCCCCCCYYYC",
+  "YYCCCCCCCCCCYYYYYYCCYYYYYCYYCC",
+  "CCCYYYYYYYYYCCCCCCCYYYYYYYYYYC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

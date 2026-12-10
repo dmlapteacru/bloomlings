@@ -1,0 +1,96 @@
+{
+ "code": "P9303",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Роспись яйца",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Роспись яйца",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "H": {
+   "cells": 457,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "P": {
+   "cells": 118,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "B": {
+   "cells": 108,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "Y": {
+   "cells": 79,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "C": {
+   "cells": 65,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "K": {
+   "cells": 32,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "L": {
+   "cells": 32,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "O": {
+   "cells": 9,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHKPPHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHKPPPHH",
+  "HHHHHHHHHHBBBBBBBHHHHHHHPPPPHH",
+  "HHHHHHHHHBBBBBBBBBHHHHHPPPPKHH",
+  "HHHHHHHHBBBBBBBBBBBHHHKPPPPHHH",
+  "HHHHHHHBBBBBBBBBBBBBHHPPPPPHHH",
+  "HHHHHHLYYYBBBBLYYLBBBHPPPPKHHH",
+  "HHHHHLYYYYYLLYYYYYLLLPPPPPHHHH",
+  "HHHHHYYYLYYYYYYYYYYYYPPPPKHHHH",
+  "HHHHLYLBBBYYYYLBBLYYYPPPPHHHHH",
+  "HHHHBBBBBBBLLBBBBBLLPPPPKHHHHH",
+  "HHHHBBBBBBBBBBBBBBBBYPPPHHHHHH",
+  "HHHBBBBBBBBBBBBBBBBLYYYLHHHHHH",
+  "HHHHBBBCCHBBBBHCCBBYYYYBHHHHHH",
+  "HHHCHHCCCCCHBCCCCCLOYYLBHHHHHH",
+  "HHHCCCCCCCCCCCCCCCLOOOCCHHHHHH",
+  "HHHKCCKPPKCCCCKPPKOOOLCCHHHHHH",
+  "HHHPPPPPPPPKKPPPKKLOOKCKKHHHHH",
+  "HHHPPPPPPPPPPPPCCCCCKPPPHHHHHH",
+  "HHHKPPPPPPPPPPKCCCCCCPPPHHHHHH",
+  "HHHHPPPYYYPPPPLCCCCCCPPKHHHHHH",
+  "HHHHKYYYYYYYYYLCCCCCKPPHHHHHHH",
+  "HHHHHLYYYYYYYYPPPKCCPPHHHHHHHH",
+  "HHHHHHLYYYYYYYPPPPPPPHHHHHHHHH",
+  "HHHHHHHHLYYYYPPPPPPKHHHHHHHHHH",
+  "HHHHHHHHHHKLLKKKKHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "code": "P9102",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Кокос с трубочкой",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Кокос с трубочкой",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "C": {
+   "cells": 469,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "A": {
+   "cells": 157,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "P": {
+   "cells": 127,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "Z": {
+   "cells": 51,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "O": {
+   "cells": 41,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "U": {
+   "cells": 34,
+   "name": "Олива",
+   "hex": "#84892C"
+  },
+  "Y": {
+   "cells": 17,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "G": {
+   "cells": 4,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCZCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCZZPPPZCC",
+  "CCCCCCCCCCCCCCCCCCCZPPPPPPPZCC",
+  "CCCCCCCCCCCCCCCCCCPPPPPPPZZCCC",
+  "CCCCCGGGGZCCCCCCCCPPPZZCCCCCCC",
+  "CCCZUUUUUUCCCCCCCZPPZCCCCCCCCC",
+  "CCCCUUUUUUOPZCCCCZPPCCCCCCCCCC",
+  "CCCCZUUUUPPPPZCCCPPPCCCCCCCCCC",
+  "CCCCCUUUOPPPPPOOOPPPCCCCCCCCCC",
+  "CCCCCZOOPPPPPPZZZPPOAOZCCCCCCC",
+  "CCCCPPPPPPYPPPZCPPPCCZOAZCCCCC",
+  "CCCZPPPPOOYOPPPPPPZCCCCZAZCCCC",
+  "CCCZPPPOYYYYYPPPPPZCCCCCOACCCC",
+  "CCCZPPPPOYYYYPPPPZCCCCCCOAZCCC",
+  "CCCCZPPPYYYYPPPPZCCCCCCZAAOCCC",
+  "CCCCZPPPYPOYPPPZCCCCCZOAAAOCCC",
+  "CCCCAPPPPPPPPPPOOOOOAAAAAAOCCC",
+  "CCCUAPPPPPPPPPPAAAAAAAAAAAOCCC",
+  "CCCUUOPPPAPPPPAAAAAAAAAAAAOCCC",
+  "CCUUUUAAAAAOOAAAAAAAAAAAAAOCCC",
+  "CCUUUUAAAAAAAAAAAAAAAAAAAAZCCC",
+  "CCUUUUZAAAAAAAAAAAAAAAAAAOCCCC",
+  "CCCZCCCOAAAAAAAAAAAAAAAAAZCCCC",
+  "CCCCCCCCOAAAAAAAAAAAAAAAZCCCCC",
+  "CCCCCCCCCOAAAAAAAAAAAAAZCCCCCC",
+  "CCCCCCCCCCZAAAAAAAAAAOZCCCCCCC",
+  "CCCCCCCCCCCCZOAAAAOOZCCCCCCCCC"
+ ]
+}

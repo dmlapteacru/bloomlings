@@ -1,0 +1,91 @@
+{
+ "code": "P9325",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Морковный торт",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Морковный торт",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 7,
+ "volumes": {
+  "C": {
+   "cells": 439,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "O": {
+   "cells": 130,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "Z": {
+   "cells": 125,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "A": {
+   "cells": 73,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "E": {
+   "cells": 58,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "Y": {
+   "cells": 49,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "G": {
+   "cells": 26,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCYGCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCGGYYYZCCCCCCC",
+  "CCCCCCCCCCCCCCCCYGGGGGYCCCCCCC",
+  "CCCCCCCCCCCCCCCZYGGGGGZCCCCCCC",
+  "CCCCCCCCCCCCCYOOOOGGGGOYCCCCCC",
+  "CCCCCCCCCCCZOOOOOOOGGGGGCCCCCC",
+  "CCCCCCCCCCZOOOOOOOOGGGGYCCCCCC",
+  "CCCCCCCCCCOOOOOOOOOOYYZCCCCCCC",
+  "CCCCCCCCCYOOOOOOOOOZCCCCCCCCCC",
+  "CCCCCCCCCOOOOOOOOYCCCCCCCCCCCC",
+  "CCCCCCCCZOOOOOYZCCCCCCCCCCZCCC",
+  "CCCCCCCCCCZCCCCCCCCCCCCCZZZCCC",
+  "CCCCCCCCCCCCCCZZCZZZZZZZZZYZCC",
+  "CCCCCCZZZZZZZZZZZZZZZZZZZYEZCC",
+  "CCCZZZZZZZZZZZOOYZYAEAYZYAEZCC",
+  "CCCYYYOAEAYYYAAEEEAAAAAEAAEZCC",
+  "CCCOAEAAAAAEAAAAAAAEEAAAAAEZCC",
+  "CCCOAEEAAAAAAAAAAAAAAAAAAAEZCC",
+  "CCCOAAAAAAOOOOOOYYYYZZZZZYEZCC",
+  "CCCZZZZZZZZZZZZZZZZZZZZZZZEZCC",
+  "CCCZZZZZZZZZZZZZZZZYZZZZYOEZCC",
+  "CCCZZZYYYZZYOOOYYOOOOOOOOOEZCC",
+  "CCCYOOOOOOOOOOOOOOOOOOOOOOEZCC",
+  "CCCYOOOOOOOOOOOOOOOOOOOOOAEZCC",
+  "CCCYOOOOAAAAAAAAAEEEEEEEEEACCC",
+  "CCCOEEEEEEEEEEEEEEEEEEEEEAYCCC",
+  "CCCYEEEEEAAAOOOOOYYYYZZCCCCCCC",
+  "CCCCCZCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

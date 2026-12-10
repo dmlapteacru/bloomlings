@@ -1,0 +1,88 @@
+{
+ "code": "P9308",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пряник-кролик",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Пряник-кролик",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 27,
+ "N": 729,
+ "colours": 7,
+ "volumes": {
+  "S": {
+   "cells": 290,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "C": {
+   "cells": 202,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "O": {
+   "cells": 78,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "K": {
+   "cells": 57,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "Z": {
+   "cells": 51,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "Y": {
+   "cells": 41,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "A": {
+   "cells": 10,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSZSSSSSSSS",
+  "SSSSSSSZZSSSSSSZOOYOYSSSSSS",
+  "SSSSSZOYYOYSSSZOKCCCYYSSSSS",
+  "SSSSZYCCCCYYSSOKCCCCCOSSSSS",
+  "SSSSOKCCCCCYYZYCCKKCCOZSSSS",
+  "SSSSOCCKKKCCOOKCKKKCCOZSSSS",
+  "SSSSOKCKKKCCYOCCKKKCCOZSSSS",
+  "SSSSOYCCKKKCYOCCKKKCYOSSSSS",
+  "SSSSYOCCKKKCKOCKKKCCOOSSSSS",
+  "SSSSSOYCCKKKCYCKKCCYOZSSSSS",
+  "SSSSSZOYCCCCCCCCCCKOOSSSSSS",
+  "SSSSSSOOKCCCCCCCCCCOYSSSSSS",
+  "SSSSSZOKCCCCCCCCCCCCYOSSSSS",
+  "SSSSZOKCCCCCCCCCCCCCCYOSSSS",
+  "SSSSOCCCCZACCCCCAACCCCYYSSS",
+  "SSSYYCCCKAAACKCZZZZCCCKOSSS",
+  "SSSOCCKCCCCCKYKCCCCZCCCOZSS",
+  "SSZOCCAAACCKKKKZCCZZKCCOZSS",
+  "SSZOCCCZACCCCZCCCCZZZCCOZSS",
+  "SSSOKCCZCCCCCCCCCCCCZCYOZSS",
+  "SSSOOCCCCCCCCCCCCCCCCKOOSSS",
+  "SSSZOOKCCCCCCCCCCCCCYOOZSSS",
+  "SSSSOOOYYYYKCCCKOYYOOOZSSSS",
+  "SSSSSZOOOOOOYYYOOOOOOZSSSSS",
+  "SSSSSSSZZZZOOOOOZZZSSSSSSSS",
+  "SSSSSSSSSSSSSZZSSSSSSSSSSSS"
+ ]
+}

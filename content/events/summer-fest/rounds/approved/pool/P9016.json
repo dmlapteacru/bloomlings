@@ -1,0 +1,97 @@
+{
+ "code": "P9016",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Музыкальная колонка",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Музыкальная колонка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 31,
+ "N": 961,
+ "colours": 8,
+ "volumes": {
+  "C": {
+   "cells": 494,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "V": {
+   "cells": 174,
+   "name": "Слива",
+   "hex": "#7851A5"
+  },
+  "F": {
+   "cells": 73,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  },
+  "K": {
+   "cells": 70,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "H": {
+   "cells": 57,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "Z": {
+   "cells": 46,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "Y": {
+   "cells": 27,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "P": {
+   "cells": 20,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCZCCCCCCCCCCCCCCCCCKKCCC",
+  "CCCCCZPPPZCCCCCCCCCCCCCCCCHVHCC",
+  "CCCCCPPPZPCCCCCCCCCCCCCCCCHZVCC",
+  "CCCCCPCCCPCCCCCCCCCCCCCCKKHCHCC",
+  "CCCCCPCCZPZCCCCCCCCCCCCKVVKCCCC",
+  "CCCCZPZZPPZCZKKKKKKKKZCZVVCCCCC",
+  "CCCZPPZCPPZHHHHHVVHHHHHZCCCCCCC",
+  "CCCZPPZCCZHVVVVHHVVVVVHVKCCCCCC",
+  "CCCCZCCCCHVFVVKKKKHVVVVVVCCCCCC",
+  "CCCCCCCCCHVVVKKFFHKVVVVVFZCCCCC",
+  "CCCCCCCCCHVVHKVFFFKHVVVVFZCCCCC",
+  "CCCCCCCCZVVVHKFFFFKHVVVVFZCCCCC",
+  "CCCCYCCCKVVVVKHVVHKVVVVFFCCCCCC",
+  "CCCCYYCCKVVVVHKKKKVVVVVFFCCYYCC",
+  "CCCCCYYCHVVVVVVVVVVVVVVFFCYYYCC",
+  "CCCCCCCCHVVVVKKKKHVVVVVFVCYCCCC",
+  "CCYYYYCCVVVHKKHHKKKVVVVFVCCCCCC",
+  "CCYYCCCCVVHKHFFFFVKHVVVFVCYYYYC",
+  "CCCCCCCZVVKKFFFFFFHKVVVFHCCCYYC",
+  "CCCCYYCKVVKVFFVVFFVKVVFFHCCCCCC",
+  "CCCYYCCHVHKFFFVVFFFKVVFFHCCCCCC",
+  "CCCCCCCHVHKFFFVVFFVKVVFFKCCCCCC",
+  "CCCCCCCVVVKHFFFFFFKKVVFFKCCCCCC",
+  "CCCCCCCVVVHKVFFFFHKVVVFFZCCCCCC",
+  "CCCCCCZVVVVKKKHHKKHVVVFFZCCCCCC",
+  "CCCCCCZVVVVVHKKKHVVVVVFFZCCCCCC",
+  "CCCCCCCHVVVVVVVVVVVVVFVZZCCCCCC",
+  "CCCCCCCCCZZZZZZZZZZZZCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "code": "P9110",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Ведёрко и лопатка",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Ведёрко и лопатка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 407,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "Y": {
+   "cells": 139,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "P": {
+   "cells": 91,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "R": {
+   "cells": 85,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "B": {
+   "cells": 70,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "Z": {
+   "cells": 52,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "F": {
+   "cells": 37,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  },
+  "K": {
+   "cells": 19,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSBBSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSBBBBBBSSSSS",
+  "SSSSSSSSSSSSSSSSSSSBBBBBBBBSSS",
+  "SSSSSSSSSSSSSSSSSSSBBSSSSBBSSS",
+  "SSSSSSSSSSSSSSSSSSBBBSSSSBBSSS",
+  "SSSSSSSSSSSSSSSSSSSBBBBBBBSSSS",
+  "SSSSSSSSSSSYYYYSSSSSBBBBBBSSSS",
+  "SSSSSSSSSSYYYYYYSSSSBBBBBSSSSS",
+  "SSSSSSSYYYYYYYYYYYYBBBBSSSSSSS",
+  "SSSSSSYYYYYYYYYYYYYBBBBSSSSSSS",
+  "SSSSRRYYYYYYYYYYBBBBBBKKKSSSSS",
+  "SSKRPYYYYYYYYYYBBBBBBBBPRKSSSS",
+  "SSKRRRRRYYYYYYYBBBBBKKKRRKSSSS",
+  "SSKRRRRRRRRRRRRRRRRRRRRRRKSSSS",
+  "SSKRRRRRRRRRRRRRRRRRRRRRRKSSSS",
+  "SSSRRRRRRRRRZZYRRRRRRRRRRSSSSS",
+  "SSSSFFFPPPPZZZZRPPPPPFFFZSSSSS",
+  "SSSSRFFFFFFZZZZFFFFFFFFFZYSSSS",
+  "SSSSKPPPPPPZZZZZPPPPPPPYZZSSSS",
+  "SSSSKPPPPPPFFZZZZPPPPPPSZZSSSS",
+  "SSSSKPPPPPPPFFZZZZPPPPRSZZSSSS",
+  "SSSSSPPPPPPPPPFZZZZFPPRYZZSSSS",
+  "SSSSSPPPPPPPPPFFZZZZZZZZZYSSSS",
+  "SSSSSRPPPPPPPPPFFFZZZZZZYSSSSS",
+  "SSSSSKPPPRYYYRPPPFFFFFYSSSSSSS",
+  "SSSSSKPPYYYYYYRPPPPPPPSSSSSSSS",
+  "SSSSSYRYYYYYYYYYYYYRRYYYSSSSSS",
+  "SSSSYYYYYYYYYYYYYYYYYYYYYYSSSS",
+  "SSSYYYYYYYYYYYYYYYYYYYYYYYSSSS"
+ ]
+}

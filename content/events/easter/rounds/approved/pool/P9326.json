@@ -1,0 +1,93 @@
+{
+ "code": "P9326",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Шоколадное яйцо",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Шоколадное яйцо",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 27,
+ "N": 729,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 333,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "E": {
+   "cells": 126,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "P": {
+   "cells": 119,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "A": {
+   "cells": 54,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "R": {
+   "cells": 44,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "X": {
+   "cells": 23,
+   "name": "Туман",
+   "hex": "#8E959D"
+  },
+  "Z": {
+   "cells": 15,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "K": {
+   "cells": 15,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSXXXSSSSSSSSSSSS",
+  "SSSSSSSSSSXAEEEEXSSSSSSSSSS",
+  "SSSSSSSSSAEEEAZKKKSSSSSSSSS",
+  "SSSSSSSSAEEAZAZAEEASSSSSSSS",
+  "SSSSSSSAEAZAZAEEEEAASSSSSSS",
+  "SSSSSSXZZAZAEEEAZKKKKSSSSSS",
+  "SSSSSSZZZAEEEEEAZAEEEXSSSSS",
+  "SSSSSAEEEEEEAKKAEEEEEASSSSS",
+  "SSSSSERPPAAZAKEEEERPRESSSSS",
+  "SSSSXEPPPPPZAEEEAPPPPEXSSSS",
+  "SSSSAAPPPPPREEEAPPPPPAASSSS",
+  "SSSSPPPPPPPPRRAPPPPPPPPSSSS",
+  "SSSXPPPPPPPPPKKPPPPPPPPXSSS",
+  "SSSPPPRRRRPPPKKPPRRRRPPXSSS",
+  "SSSPPPRRRRRRPKPRRRRRRPPXSSS",
+  "SSSXARRRARPPPAPPPRARRRAXSSS",
+  "SSSXEEEEAPPPRERPPPREEEESSSS",
+  "SSSXEEEAPPPPAEEPPPPREEESSSS",
+  "SSSSEEEPPPPPEEEPPPPPAEASSSS",
+  "SSSSAERPPPPREEEAPPPPPEXSSSS",
+  "SSSSSERRPPPEEEEEPPRAAASSSSS",
+  "SSSSSXEEEPPEEEEERPEEESSSSSS",
+  "SSSSSSAEEEEEEEEEEEEEXSSSSSS",
+  "SSSSSSSXEEEEEEEEEEASSSSSSSS",
+  "SSSSSSSSSXAEEEEEAXSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

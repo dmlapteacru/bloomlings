@@ -1,0 +1,94 @@
+{
+ "code": "P9011",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Воздушный змей",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Воздушный змей",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 448,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "P": {
+   "cells": 96,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "W": {
+   "cells": 94,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "Y": {
+   "cells": 74,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "H": {
+   "cells": 34,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "B": {
+   "cells": 21,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "Z": {
+   "cells": 12,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "O": {
+   "cells": 5,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSWSHSSSSSSS",
+  "SSSSSSSSSSSSSSSSWYYPPHSSSSSS",
+  "SSSSSSSSSSSSSSYYYYYPPPSSSSSS",
+  "SSSSSSSSSSSWYYYYYYYPPPHSSSSS",
+  "SSSSSSSSSSYYYYYYYYPPPPPSSSSS",
+  "SSSSSSSSSHYYYYYYYYPPPPPHSSSS",
+  "SSSSSSSSSHPPPPOOOYPPPPPPSSSS",
+  "SSSSSSSSSSPPPPPPPYYPPPPPHSSS",
+  "SSSSSSSSSSPPPPPPPYYYYYPPPSSS",
+  "SSWWWWSSSSHPPPPPYYYYYYYYZHSS",
+  "WWWWWWWSSSSPPPPPYYYYYYYZZSSS",
+  "WWWWWWWSSSSPPPPYYYYYYZZSSSSS",
+  "WWWWWWWWWSSHPPPYYYYYZZSSSSSS",
+  "WWWWWWWWWSSSPPPYYYZZSSSSSSSS",
+  "WWWWWWWWWSSSPPYYYYZSSSSSSSSS",
+  "SSSSSSSSSSSSHPYYYSSSSSSSSSSS",
+  "SSSSSSSSSSSSSOZZSSSSSSSSSSSS",
+  "SSSSSHHHHSSSHOPSSSSSSSSWWWWW",
+  "SSSHPPPPPPPPPBPHSSSSSSWWWWWW",
+  "SSSPPPHSHHHHBBPHSSSSWWWWWWWW",
+  "SSHPPSSSSSSBBSPHSSSWWWWWWWWW",
+  "SSSSHSSBBBBBSHPHSSSWWWWWWWWW",
+  "SSSSSSBBBBSSHPPSSSSWWWWWWWWW",
+  "SSSSSBBBSSSHPPHSSSSSSSSSSSSS",
+  "SSSSSBBBSSSSHHSSSSSSSSSSSSSS",
+  "SSSSSSSBSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "code": "P9119",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Радуга",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Радуга",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 25,
+ "N": 625,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 309,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "W": {
+   "cells": 103,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "P": {
+   "cells": 66,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "Y": {
+   "cells": 53,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "G": {
+   "cells": 41,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "K": {
+   "cells": 25,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "B": {
+   "cells": 22,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "O": {
+   "cells": 6,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSKKKKSSSSSSSSSS",
+  "SSSSSSSSKPPPPPPPKKSSSSSSS",
+  "SSSSSSKPPPPPPPPPPPKSSSSSS",
+  "SSSSSPPPPOOYYYOOPPPPSSSSS",
+  "SSSSPPPPYYYYYYYYYPPPPSSSS",
+  "SSSKPPPYYYYYYYYYYYPPPKSSS",
+  "SSSPPPYYYYGGGGGYYYYPPPSSS",
+  "SSKPPYYYGGGGGGGGGYYYPPKSS",
+  "SSPPPYYGGGGGGGGGGGYYPPPSS",
+  "SKPPYYYGGGBBBBBGGGYYYPPKS",
+  "SKPPYYGGGBBBBBBBGGGYYOPKS",
+  "SKPKWWSGBBBSSSBBBGGYYOPKS",
+  "SKKWWWWSBBSSSSSBBGWWWWPKS",
+  "SKWWWWWWSSSSSSSSSSWWWWWKS",
+  "SWWWWWWWWWWSSSWWWWWWWWWWS",
+  "WWWWWWWWWWWSSSWWWWWWWWWWW",
+  "SWWWWWWWWWWSSSWWWWWWWWWWS",
+  "SWWWWWWWWWSSSSWWWWWWWWWSS",
+  "SSSSSSWSSSSSSSSSSSSSWSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "code": "P9310",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Тачка с яйцами",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Тачка с яйцами",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 32,
+ "h": 32,
+ "N": 1024,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 559,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "E": {
+   "cells": 107,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "P": {
+   "cells": 100,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "B": {
+   "cells": 85,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "Y": {
+   "cells": 56,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "K": {
+   "cells": 47,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "U": {
+   "cells": 45,
+   "name": "Олива",
+   "hex": "#84892C"
+  },
+  "C": {
+   "cells": 25,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSCCCSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSCYYYYSSSSSSSSSS",
+  "SSSSSSSSSBBBSSSSCCCCCYYSSSSSSSSS",
+  "SSSSSSSSBBBBBBSYYYYCCCCSSSSSSSSS",
+  "SSSSSSSBBBSBBBBYYYYYYYYSSSSSSSSS",
+  "SSSSSSSBBBBBBSSBYYYYYYYYSSSSSSSS",
+  "SSSSSSSBBBBBBSSBSCCCCYYYSSSSSSSS",
+  "SSUUUBBSSBBBBBBBBYYCCCCCSSUEEEES",
+  "SSUUUUBSBBSBBBBBBYYYYYYCSSEEEEES",
+  "SSUUUUBBBBSSBBBBBUYYYYYYSUEUUUBS",
+  "SSBUUUUBBBBBBBCCBKYKKKKKKEESSSSS",
+  "SSSUUUUBKKKKKKKKKKKKKKKKKEUSSSSS",
+  "SSSKKKKKKKKKKKKKKKPPPPPPEESSSSSS",
+  "SSSKKKKKKPPPPPPPPPPPPPPPEESSSSSS",
+  "SSSSKPPPPPPPPPPPPPPPPPPEEUSSSSSS",
+  "SSSSSPPPPPPPPPPPPPPPPPPEESSSSSSS",
+  "SSSSSKPPPPPPPPPPPPPPPPPEUSSSSSSS",
+  "SSSSSSPPEEPPPPPPPPPPPPEEBSSSSSSS",
+  "SSSSSBEEEEEEPPPPPPPPPEEESSSSSSSS",
+  "SSSSBEEEEEEEEPPPEEEEEEEUSSSSSSSS",
+  "SSSSEEEYYYYEEEEEEEUUBUEBSSSSSSSS",
+  "SSSSEEUYEEEEEEUBBEUSSEESSSSSSSSS",
+  "SSSSEEYYEEYEEESSSUEBBEUSSSSSSSSS",
+  "SSSSEEEYYYYEEUSSSBEUUEBSSSSSSSSS",
+  "SSSSBEEEEEEEESSSSSUEEESSSSSSSSSS",
+  "SSSSSUEEEEEEBSSSSSSBUSSSSSSSSSSS",
+  "SSSSSSBUEEUBSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

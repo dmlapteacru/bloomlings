@@ -1,0 +1,88 @@
+{
+ "code": "P9001",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Солнышко",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Солнышко",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "61+"
+ ],
+ "w": 23,
+ "h": 23,
+ "N": 529,
+ "colours": 8,
+ "volumes": {
+  "B": {
+   "cells": 197,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "Y": {
+   "cells": 99,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "L": {
+   "cells": 98,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "O": {
+   "cells": 47,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "S": {
+   "cells": 42,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "G": {
+   "cells": 26,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "A": {
+   "cells": 12,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "Z": {
+   "cells": 8,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "BBBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBLGBBBBBBBBBB",
+  "BBBBBBGBBBYLYBBBBBBBBBB",
+  "BBBBBGLLGGYYYYBLLLBBBBB",
+  "BBBBBGYYYYYYYYYYYYBBBBB",
+  "BBBBBGYYLLLLLLLYYYBBBBB",
+  "BBBGGYYLLLLLLLLLYYGGBBB",
+  "BBLLYYLLLLLLLLLLLYYLLGB",
+  "BBYYYYLLLLLLLLLLLLYYYGB",
+  "BBGYOLLLLLLLLLAAOLYYOBB",
+  "BBBOYLLLYLLLLYAYOLYOBBB",
+  "BBGYYLLAAALLLYYLZZYYGBB",
+  "BGYYYLYALYLAAALLZZYOYGB",
+  "BYYYOLYZZLLAAOLLLYOOYYB",
+  "BBGOOYOZZLLLYLLLYYOOOBB",
+  "BBBBOOYLLLLLLLYYYOOBBBB",
+  "BBBBYOOYYYYYYYYYOOYBBBB",
+  "BBBBYOOOYYYYYYYOOOYBBBB",
+  "BBBBYOGGOOOOOOOGGOYBBSS",
+  "SSSBBBBBOOOGOOOBBBBBSSS",
+  "SSSSBBBBYOGBGYYBBBSSSSS",
+  "SSSSSSBBBBBBBBBBBSSSSSS",
+  "SSSSSSSBBBBBBBBBBSSSSSS"
+ ]
+}

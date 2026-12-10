@@ -1,0 +1,86 @@
+{
+ "code": "P9307",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Яйцо со звёздами",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Яйцо со звёздами",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 24,
+ "h": 24,
+ "N": 576,
+ "colours": 7,
+ "volumes": {
+  "K": {
+   "cells": 278,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "B": {
+   "cells": 107,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "N": {
+   "cells": 50,
+   "name": "Глубина",
+   "hex": "#2C5AA8"
+  },
+  "Y": {
+   "cells": 49,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "S": {
+   "cells": 45,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "X": {
+   "cells": 27,
+   "name": "Туман",
+   "hex": "#8E959D"
+  },
+  "L": {
+   "cells": 20,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKSBBBBSKKKKKKKKK",
+  "KKKKKKKKSBBBBBBSKKKKKKKK",
+  "KKKKKKKSBBXLBBBBSKKKKKKK",
+  "KKKKKKSBXXYYLXBBBSKKKKKK",
+  "KKKKKSBBXYYYYYBSSBSKKKKK",
+  "KKKKKBBBBLYYYBBSSBBKKKKK",
+  "KKKKSBSSBLYLYBBBBBBSKKKK",
+  "KKKKBBKSBXBBXBBBXXBBKKKK",
+  "KKKSBBBBBBBBBBBBYYBBSKKK",
+  "KKKSBBBXBBBSSBLYYYYLSKKK",
+  "KKKBBBXYXBBKSBXYYYYXBKKK",
+  "KKKBXYYYYLBBBBBYYYLBBKKK",
+  "KKKBBLYYYLBBBBBLXXLNNKKK",
+  "KKKBNLYYYBBBXXBNNNNNNKKK",
+  "KKKSNLLLYBNNLYXBNBSNBKKK",
+  "KKKSNNNNNNXYYYYYNSKNSKKK",
+  "KKKKBNNBSNBLYYYXNNNBKKKK",
+  "KKKKSNNSKBNXYYYXNNNSKKKK",
+  "KKKKKSNNNNNXLNXXNNSKKKKK",
+  "KKKKKKKSNNNNNNNNSKKKKKKK",
+  "KKKKKKKKKSSSSSSKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKK"
+ ]
+}

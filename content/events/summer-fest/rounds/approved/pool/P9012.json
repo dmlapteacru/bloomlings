@@ -1,0 +1,95 @@
+{
+ "code": "P9012",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Сёрфинг",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Сёрфинг",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 29,
+ "N": 841,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 348,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "B": {
+   "cells": 182,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "O": {
+   "cells": 89,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "C": {
+   "cells": 57,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "Z": {
+   "cells": 56,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "W": {
+   "cells": 55,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "Y": {
+   "cells": 45,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "L": {
+   "cells": 9,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSLLSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSOYCCSSSS",
+  "SSSSSSSSSSSSSSSSSSSSOOCCOSSSS",
+  "SSSSSSSSSSSSSSSSSSSOOYCCOOSSS",
+  "SSSSSSSSSSSSSSSSSSOOOCCYOOSSS",
+  "SSSSSSSSSSSSSSSSSOOOOCCOOOLSS",
+  "SSSSSSSSSSSSSSSSOOOOCCCOOOLSS",
+  "SSSSSSSSSSSSSSSSOOOOCCYOOOOSS",
+  "SSSSSSSSSSSSSSSOOOOYCCOOOOOSS",
+  "SSSSSSSSSSSSSSSOOOOCCCOOOOOSS",
+  "SSSSSSSSSSSSSSOOOOOCCCOYYYYSS",
+  "SSSSSWWWWWWWSSOOOOYCCYYYYYYSS",
+  "SSSSWWWWWWWWWWOOOOCCCYYYYYYSS",
+  "SSSWWWWWWWWWWWOOOOCCCYYYYYLSS",
+  "SSWWWWWWWWWWWWOOOYCCCYYYYYLSS",
+  "SSWWSBBSWWWSWWOOOCCCYYYYYOSSS",
+  "SWWSBBBBSSBBWWOZZCCCYYYYOZSSS",
+  "SWSBBBBBBBBSSZZZOCCCYYOZZZSSS",
+  "SWBBBBBBBBBSSZZZOCCYOZZZZSSSS",
+  "WSBBBBBBBBBSSZZZCCCOZZZZZSSSS",
+  "WBBBBBBBBBBSSZZZCCCZZZZZZSSSS",
+  "SBBBBBBBBBBSSZZZCCOZZZZZSSSSS",
+  "BBBBBBSSBBBBBZZOCCOZZZZZSSSSS",
+  "BBBBBBBSSSBBBLLLCCZZZZZBBBSSS",
+  "BBBBBBBBBBBSSSSSSBZOZZBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBSSBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+ ]
+}

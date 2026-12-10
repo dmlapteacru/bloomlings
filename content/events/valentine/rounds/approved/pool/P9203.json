@@ -1,0 +1,71 @@
+{
+ "code": "P9203",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Шарик-сердце",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Шарик-сердце",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "61+"
+ ],
+ "w": 26,
+ "h": 26,
+ "N": 676,
+ "colours": 4,
+ "volumes": {
+  "S": {
+   "cells": 389,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "R": {
+   "cells": 189,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "B": {
+   "cells": 91,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "W": {
+   "cells": 7,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSRRSSSSSRRRSSSSSSS",
+  "SSSSSSSRRRRRRSRRRRRRSSSSSS",
+  "SSSSSSRRWWRRRRRRRRRRRSSSSS",
+  "SSSSSRRWWRRRRRRRRRRRRSSSSS",
+  "SSSSSRRWRRRRRRRRRRRRRRSSSS",
+  "SSSSSRWWRRRRRRRRRRRRRRSSSS",
+  "SSSSSRRRRRRRRRRRRRRRRSSSSS",
+  "SSSSSRRRRRRRRRRRRRRRRSSSSS",
+  "SSSSSRRRRRRRRRRRRRRRRSSSSS",
+  "SSSSSSRRRRRRRRRRRRRRSSSSSS",
+  "SSSSSSSRRRRRRRRRRRRSSSSSSS",
+  "SSSSSSSSRRRRRRRRRRSSSSSSSS",
+  "SSSSSSSSSRRRRRRRRSSSSSSSSS",
+  "SSSSSSSSSSRRRRRRSSSSSSSSSS",
+  "SSSSSSSSSSSBRRSSSSSSSSSSSS",
+  "SSSSSSSSSSSRRRRSSSSSSSSSSS",
+  "SSSSSSSSSSSBRRSSSSSSSSSSSS",
+  "SSSSSSSSSSSBBRSSSSSSSSSSSS",
+  "SSSSSSSSSSBBRSSSSSSSSSSSSS",
+  "SSSBBBSSSBBRRBBSSBSBSSBSSS",
+  "SSSBBBBBBBBRBBBBBBBBBBBSSS",
+  "SSSBBBBBBBRRBBBBBBBBBBBSSS",
+  "SSSBBBBBBBBRBBBBBBBBBBBSSS",
+  "SSSBBBBBBBBBBBBBBBBBBBSSSS"
+ ]
+}

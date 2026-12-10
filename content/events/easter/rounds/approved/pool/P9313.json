@@ -1,0 +1,88 @@
+{
+ "code": "P9313",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Яйцо с зигзагом",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Яйцо с зигзагом",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "61+"
+ ],
+ "w": 23,
+ "h": 23,
+ "N": 529,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 238,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "V": {
+   "cells": 104,
+   "name": "Слива",
+   "hex": "#7851A5"
+  },
+  "Y": {
+   "cells": 58,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "P": {
+   "cells": 40,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "H": {
+   "cells": 31,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "F": {
+   "cells": 30,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  },
+  "Z": {
+   "cells": 24,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "W": {
+   "cells": 4,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSHHSSSSSSSSSS",
+  "SSSSSSSSHFVVVFHSSSSSSSS",
+  "SSSSSSSHVVVVVVVHSSSSSSS",
+  "SSSSSSHVVVVVVVVVHSSSSSS",
+  "SSSSSSZZPPPPPPPZYSSSSSS",
+  "SSSSSPYYYYYYYYYYZPSSSSS",
+  "SSSSHVVFPPPPPPFVVVHSSSS",
+  "SSSSFHHVVVVFVVVVHHVSSSS",
+  "SSSSVWWVVVFFHVVVWWVHSSS",
+  "SSSHVFFVFVFHFVPVVVVZSSS",
+  "SSSYPVVZYZVVVZYZFVPYSSS",
+  "SSSYYPZYYYZVZYYYYPYYSSS",
+  "SSSZYYYYPYYYYYPZYYYPHSS",
+  "SSSVZYZFVFYYYPVVZYZVHSS",
+  "SSSVVPVVFVFZPVFVVFVVSSS",
+  "SSSFVVVHFFVVVVFHVVVVSSS",
+  "SSSHPVVVHVVVVVFVVVPZSSS",
+  "SSSSYYZPPPFFFPPZZYYSSSS",
+  "SSSSSZYYYYYYYYYYYPHSSSS",
+  "SSSSSSVVPPPPPPFVVHSSSSS",
+  "SSSSSSSHVVVVVVVFSSSSSSS",
+  "SSSSSSSSSSHHHHSSSSSSSSS"
+ ]
+}

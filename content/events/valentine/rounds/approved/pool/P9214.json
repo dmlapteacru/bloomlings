@@ -1,0 +1,84 @@
+{
+ "code": "P9214",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Флакон духов",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Флакон духов",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 6,
+ "volumes": {
+  "C": {
+   "cells": 510,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "R": {
+   "cells": 80,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "P": {
+   "cells": 73,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "K": {
+   "cells": 63,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "W": {
+   "cells": 53,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "F": {
+   "cells": 5,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCRRRRCCCCCCCCCCCCCC",
+  "CCCCCCCCCCRRRRFFFCCRRCCCCCCC",
+  "CCCCCCCCCCRRRRFCFRRRRRRCCCCC",
+  "CCCCCCCCCCRRRRCCCRRRRRRRCCCC",
+  "CCCCCCCCCCCPPCCCCRRRRRRRCCCC",
+  "CCCCCCCCCRRRRRRCCRRRRRRRRCCC",
+  "CCCCCCCCRRRRRRRCCCRRRRRRCCCC",
+  "CCCCCCCCRRRRRRRCCCCRRRRRCCCC",
+  "CCCCCCCKKKKKKKKKKCCCRRRCCCCC",
+  "CCCCCKKKKKKKKKKKKKCCCCCCCCCC",
+  "CCCCCKKKKKKKKKKKKKKCCCCCCCCC",
+  "CCCCKKKKWWWKKWWWKKKKCCCCCCCC",
+  "CCCCKKKKWWWWWWWWKKKKCCCCCCCC",
+  "CCCCKKKWWWWWWWWWWPKKCCCCCCCC",
+  "CCCCPKKWWWWWWWWWPPPPCCCCCCCC",
+  "CCCCPPPKWWWWWWWWPPPPCCCCCCCC",
+  "CCCCPPPPPWWWWWWPPPPPCCCCCCCC",
+  "CCCCPPPPPPWWWWPPPPPPCCCCCCCC",
+  "CCCCCPPPPPPWWPPPPPPCCCCCCCCC",
+  "CCCCCPPPPPPPPPPPPPCCCCCCCCCC",
+  "CCCCCCPPPPPPPPPPPCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "code": "P9301",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Яйцо на подставке",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Яйцо на подставке",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 26,
+ "h": 26,
+ "N": 676,
+ "colours": 6,
+ "volumes": {
+  "S": {
+   "cells": 373,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "P": {
+   "cells": 121,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "C": {
+   "cells": 119,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "K": {
+   "cells": 32,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "Z": {
+   "cells": 28,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "H": {
+   "cells": 3,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSPZZKKSSSSSSSSSS",
+  "SSSSSSSSSKPPCCKPPSSSSSSSSS",
+  "SSSSSSSSKPPPPPPPPPSSSSSSSS",
+  "SSSSSSSSPKPPPPPPPPPSSSSSSS",
+  "SSSSSSSPZCZPPPPCCKPSSSSSSS",
+  "SSSSSSKPZCZPPPPCCKPPSSSSSS",
+  "SSSSSSPPPPPPPPPKKPPPSSSSSS",
+  "SSSSSSPPPPPPKPPPPPPKPSSSSS",
+  "SSSSSPPPPPPZCCPPPPCCKSSSSS",
+  "SSSSSKCCPPPZCZPPPPCCKHSSSS",
+  "SSSSSKCCPPPPKPPPPPPKPHSSSS",
+  "SSSSSPKKPPPPPPPKZPPPPHSSSS",
+  "SSSSCKPPPKZKPPPCCKPPPZSSSS",
+  "SSSSCCCZZZCZKKKZZZZCCCSSSS",
+  "SSSSCCCCCCCCCCCCCCCCCCSSSS",
+  "SSSSSCCCCCCKZZKCCCCCCCSSSS",
+  "SSSSSCCCCCZPPPPKCCCCCSSSSS",
+  "SSSSSSCCCCZPPPPZCCCCSSSSSS",
+  "SSSSSSSCCCCZPPZCCCCSSSSSSS",
+  "SSSSSSSSSCCCCZCCCSSSSSSSSS",
+  "SSSSSSSSSSCCCCCCSSSSSSSSSS",
+  "SSSSSSSSCCCCCCCCCCSSSSSSSS",
+  "SSSSSSSSCCCCCCCCCCSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

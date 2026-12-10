@@ -1,0 +1,94 @@
+{
+ "code": "P9006",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Очки и гибискус",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Очки и гибискус",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 8,
+ "volumes": {
+  "K": {
+   "cells": 360,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "P": {
+   "cells": 113,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "Y": {
+   "cells": 86,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "E": {
+   "cells": 76,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "Z": {
+   "cells": 40,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "G": {
+   "cells": 39,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "A": {
+   "cells": 36,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "H": {
+   "cells": 34,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKYYYYKKK",
+  "KKKKKKKKKKKKKKKKKKYYYYYYYYKK",
+  "KKKKKKKKKKKKKKKKYYZAEEEAYYZK",
+  "KKKKKKKKKKKKKKKYYAEAEEEEZYKK",
+  "KKKKKKKYYYYYKKYYAEHHEEEEAYKK",
+  "KKKKYYYYZZZYYYYYAAHAEEEEAYKK",
+  "KKYYYZAEEEEEYYYYAEEEEEEEAYKK",
+  "KYYYAEAHEEEEAYZYZEEEEEEEZYKK",
+  "KYYYEAHAEEEEAYHZYAEEEEEAYKKK",
+  "KYYYEAAEEEEEAYHHYYZAAAZYZKKK",
+  "KKZYAEEEEEEEAYKHHZZYYYYZKKKK",
+  "KKKYZEEEEEEEYZHPPPPHKKKKKKKK",
+  "KKKZYAEEEEEZYKHPPPPPKGGGGZKK",
+  "KKKKYYZZZZYZHHPPPPPZYGGGGGKK",
+  "KKKKKZYYYYZPPPPPPPZYYGGGGZKK",
+  "KKKKKKKKKKPPPPPPPZYPZAGGGKKK",
+  "KKKKKKKKGAPPPPPPPYZPPPPHKKKK",
+  "KKKKKKZGGAPPPPPPZZPPPPPPHKKK",
+  "KKKKKZGGGGPPPPPPPPPPPPPPPKKK",
+  "KKKKKGGGGGGAPPPPPPPPPPPPPKKK",
+  "KKKKKGGGGGGGPPPPPPPPPPPPHKKK",
+  "KKKKKKAGGGAHPPPPPPPPPPPPKKKK",
+  "KKKKKHHHHHHHHPPPPPPHHHHHKKKK",
+  "KKKKKKKKKKKKKHPPPHKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKKK"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "code": "P9005",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пляжный мяч",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Пляжный мяч",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 26,
+ "h": 26,
+ "N": 676,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 305,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "P": {
+   "cells": 84,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "C": {
+   "cells": 81,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "Y": {
+   "cells": 63,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "B": {
+   "cells": 57,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "Z": {
+   "cells": 32,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "K": {
+   "cells": 30,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "O": {
+   "cells": 24,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSBKKKKKKSSSSSSSSSS",
+  "SSSSSSSBKKKKKPPPZCSSSSSSSS",
+  "SSSSSSZKZZKKPPPPKCCSSSSSSS",
+  "SSSSSCCCCCCCZKKKZCCCSSSSSS",
+  "SSSSSCCCCCCCCCCCCCSSBSSSSS",
+  "SSSSCCCCCCCCCCCCCCBBBBSSSS",
+  "SSSCCCCCCCYYYYCCCCBBBBBSSS",
+  "SSSCCCCYYYYYYYOZCCSBBBBSSS",
+  "SSSCCCYYYYYYYYPPKCCSBBBSSS",
+  "SSSCYYYYYYYYYKPPPCCCSBBBSS",
+  "SSSZYYYYYYYYOPPPPZCCCBBBSS",
+  "SSZOYYYYYYYYPPPPPKCCCZBBSS",
+  "SSZOYYYYYYYKPPPPPKCCCZBSSS",
+  "SSSOOYYYYYOPPPPPPKCCCZBSSS",
+  "SSSOOOYYYYPPPPPPPKCCZZBSSS",
+  "SSSZOOYYYOPPPPPPPKCZZZSSSS",
+  "SSSSOOOOOPPPPPPPPKZZZSSSSS",
+  "SSSSSOOOOPPPPPPPPZZZZSSSSS",
+  "SSSSSSOOPPPPPPPPPZZZSSSSSS",
+  "SSSSBBBZPPPPPPPPKZBBBBSSSS",
+  "SSSSBBBBBKPPPPPKBBBBBBSSSS",
+  "SSSSSSSSBBBBBBBBBSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "code": "P9324",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Пасхальный подарок",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Пасхальный подарок",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 379,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "P": {
+   "cells": 139,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "F": {
+   "cells": 112,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  },
+  "K": {
+   "cells": 94,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "B": {
+   "cells": 59,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "W": {
+   "cells": 51,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "V": {
+   "cells": 39,
+   "name": "Слива",
+   "hex": "#7851A5"
+  },
+  "H": {
+   "cells": 27,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSBBBSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSBBBBBBSSSSSSSSSSSS",
+  "SSSSSSSSSSSBBBBBBBSSSSSSSSSSSS",
+  "SSSSSSSSSSWWWWSSWWWWSSSSSSSSSS",
+  "SSSSSSSSSSWWWWWWWWWWSSSSSSSSSS",
+  "SSSSSSSSBBBSWWWWWSSBBBSSSSSSSS",
+  "SSSSSSSSBBBBBBBBBBBBBBSSSSSSSS",
+  "SSSSSSSSBBBBBBBBBBBBBSSSSSSSSS",
+  "SSSSSSSWWSSBBBBBBBBSWWWSSSSSSS",
+  "SSSSSSSWWWWWWWWWWWWWWWWHHSSSSS",
+  "SSSSSHPSHFFFHWWWWWFFFHSPPHSSSS",
+  "SSSSHPFBFFFFFHWWHFFFFFBFPPSSSS",
+  "SSSKPPPHFFFFFFFFFFFFFFHPPPKSSS",
+  "SSHKKKKKFVVFFVFFFFFVVFKKKKKSSS",
+  "SSHKKKKKVVVVVVFFVVVVVVKKKKKSSS",
+  "SSHKKKKKFVVVVVVFFVVVVFKKKKKSSS",
+  "SSHKKKKKKKKKVVFFFFFFKKKKKKKSSS",
+  "SSSKKKKKKKKFVVFFFFFFFKKKKKKSSS",
+  "SSSHPPPPPPFVVFFFFFFFFFPPPPSSSS",
+  "SSSHPPKPPPVVVFFFFPPFFFPPPPSSSS",
+  "SSSHPKKKPPVVVFFFFPPFPPPKKPSSSS",
+  "SSSHPPKPPPPPPFFFFPPPPPPKKPSSSS",
+  "SSSHPPPPPPKPPFFFFPPPPPPPPPSSSS",
+  "SSSHPPPPPKKKPFFFFPPKKPPPPPSSSS",
+  "SSSHPKKPPPKKPFFFFPKKKPPPPPSSSS",
+  "SSSHPKKPPPPPPFFFFPPKPPPKKPSSSS",
+  "SSSHPKKPPPPPPFFFFPPPPPPKKPSSSS",
+  "SSSSHPPPPPPPPFFFFFPPPPPPKHSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

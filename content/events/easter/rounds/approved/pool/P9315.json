@@ -1,0 +1,96 @@
+{
+ "code": "P9315",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Лейка с тюльпаном",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Лейка с тюльпаном",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 497,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "B": {
+   "cells": 182,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "P": {
+   "cells": 64,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "G": {
+   "cells": 55,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "X": {
+   "cells": 50,
+   "name": "Туман",
+   "hex": "#8E959D"
+  },
+  "W": {
+   "cells": 29,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "T": {
+   "cells": 17,
+   "name": "Мята",
+   "hex": "#22A88C"
+  },
+  "Y": {
+   "cells": 6,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSPPPPPSSSSSSSSSSSSS",
+  "SSSSSSSSSWPPPPPPPPSSSSSSSSSSSS",
+  "SSSSSSSSSPPPPPPPPPSSSSSSSSSSSS",
+  "SSSSSSSSSPPPPPPPPPWSSSSSSSSSSS",
+  "SSSSSSSSSPPPPPPPPPWSSTTGTSSSSS",
+  "SSSSSSSSSSPPPPPPPPSSGGGGTSSSSS",
+  "SSSSSSSSSSPPPPPPPPSGGGGGSSSSSS",
+  "SSSSSSSSSSSPPPPPPSGGGGGGSSSSSS",
+  "SSSSSSSSSTTTSPPGTTGGGGGSSSSSSS",
+  "SSSSSBSSSTGGGGSGTGGGGGGSSSSSSS",
+  "SSSBBBBSSSGGGGGGGGGGGGSBBBSSSS",
+  "SSBBBBBSSSBGGGGGGGGGGBXXXXXSSS",
+  "SBBBBBXSSSBBBTTTTTTBBBXXBXXXSS",
+  "SBBBBXXSSSBBBBBBBBBBXXBSSBXXSS",
+  "SBBXXXXBSSBBBBBBBBBBBBSSSSXXBS",
+  "SSSSBXXXBSBBBBBSSBBBBBSSSSXXBS",
+  "SSSSSBXXXBBBBBBWWBBBBBSSSSXXSS",
+  "SSSSSSXXXBBBSWWWWSWSBBBSSBXXSS",
+  "SSSSSSBXXBBBWWWYYWWWBBBSBXXBSS",
+  "SSSSSSSXXBBBSWWYYWWSBBBBXXBSSS",
+  "SSSSSSSSXBBBBSWYYWSBBBBXXBSSSS",
+  "SSSSSSSSBBBBBWWWWWWBBBBXBSSSSS",
+  "SSSSSSSSBBBBBSWSBSSBBBBBSSSSSS",
+  "SSSSSSSSBBBBBBBBBBBBBBBBSSSSSS",
+  "SSSSSSSSBBBBBBBBBBBBBBBBSSSSSS",
+  "SSSSSSSSSSBBBBBBBBBBBBSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

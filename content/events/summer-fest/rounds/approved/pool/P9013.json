@@ -1,0 +1,96 @@
+{
+ "code": "P9013",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Летний коктейль",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Летний коктейль",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 550,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "P": {
+   "cells": 67,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "W": {
+   "cells": 65,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "Y": {
+   "cells": 65,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "O": {
+   "cells": 60,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "Z": {
+   "cells": 57,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "G": {
+   "cells": 21,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "K": {
+   "cells": 15,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSWSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSPPKKKKWSSSSSSSSSSSSSS",
+  "SSSSSSSSWPPPPPPPPPPSSSSSSSSSSS",
+  "SSSSSSSWPPPPPPPPPPWSSSGGSSSSSS",
+  "SSSSSSSPPPPPPPPPPWSSSGGGSSSSSS",
+  "SSSSSSPPPPPPPPPPSYYYYGGGSSSSSS",
+  "SSSSSPPPPPPPPPPSSYYYYGGGGGGSSS",
+  "SSSSSPPPPPPPPSSSYYYYYYYGGGGSSS",
+  "SSSSPPPPPPWPOWWYYYYOYYYGGGSSSS",
+  "SSSSSSSSSWWSOWWYYYYOYYYSSSSSSS",
+  "SSSSSSSSSWWWWWWWWYYYYYYSSSSSSS",
+  "SSSSSSSSSWYYYYYYYYYYYYYSSSSSSS",
+  "SSSSSSSSSWYYYZZZZZYYKSSSSSSSSS",
+  "SSSSSSSSSWYYYZZZZZZZKSSSSSSSSS",
+  "SSSSSSSSSWYYYYZZZZZZYWSSSSSSSS",
+  "SSSSSSSSWYYYYZZZZZZZZWSSSSSSSS",
+  "SSSSSSSSWZZZZZZZZZZZZWSSSSSSSS",
+  "SSSSSSSSKZZZZZZZZZZZZKSSSSSSSS",
+  "SSSSSSSWKOZZZZZZZOOOOKSSSSSSSS",
+  "SSSSSSSWKOOOOOOOOOOOOKSSSSSSSS",
+  "SSSSSSSSKOOOOOOOOOOOOWSSSSSSSS",
+  "SSSSSSSSWOOOOOOOOOOOOWSSSSSSSS",
+  "SSSSSSSSSWOOOOOOOOOOWSSSSSSSSS",
+  "SSSSSSSSSSWKKOOOOOWWSSSSSSSSSS",
+  "SSSSSSSSSSSSWWWWWWSSSSSSSSSSSS",
+  "SSSSSSSSSSSSWWWWWSSSSSSSSSSSSS",
+  "SSSSSSSSSSSWWWWWWWWSSSSSSSSSSS",
+  "SSSSSSSSSSSSWWWWWWSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

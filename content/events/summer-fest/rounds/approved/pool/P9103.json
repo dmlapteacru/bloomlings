@@ -1,0 +1,91 @@
+{
+ "code": "P9103",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Клубника",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Клубника",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 25,
+ "N": 625,
+ "colours": 8,
+ "volumes": {
+  "K": {
+   "cells": 301,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "R": {
+   "cells": 174,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "G": {
+   "cells": 78,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "O": {
+   "cells": 25,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "P": {
+   "cells": 23,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "Y": {
+   "cells": 12,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "L": {
+   "cells": 7,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "A": {
+   "cells": 5,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKGGKKKKKKKK",
+  "KKKKKKKKKKKKKKGGGKKKKKKKK",
+  "KKKKKKKKGKKKKGGGGKKKKKKKK",
+  "KKKKKKKGGGGLLGGLKKKKKKKKK",
+  "KKKKKKKGGGGGGGGLLGLLKKKKK",
+  "KKKKKKPOGGGGGGGGGGGGGKKKK",
+  "KKKKPRRRRGGGGGGGGGGGGKKKK",
+  "KKKPRRRRRGGGGGGGGGGGGKKKK",
+  "KKKRRORRGGGGGGGGGARRPKKKK",
+  "KKPROYORAAARRGGGGARRRPKKK",
+  "KKPROYRRRRRRRRGGGRRRROKKK",
+  "KKPRRRRRRRRYORRRRRRORRKKK",
+  "KKPRRRRRRROYORRRRROORRKKK",
+  "KKPRRROYRRRRRRRRRROORRKKK",
+  "KKPRRRYYRRRRRROORRRRROKKK",
+  "KKKRRRRRRRRRRRYYRRRRRKKKK",
+  "KKKPRRRRRRRRRRYORRRRPKKKK",
+  "KKKKRRRRRYORRRRRRRRPKKKKK",
+  "KKKKORRRRYORRRRRRRPKKKKKK",
+  "KKKKKRRRRORRRRRRRPKKKKKKK",
+  "KKKKKPRRRRRRRRROKKKKKKKKK",
+  "KKKKKKPRRRRRROPKKKKKKKKKK",
+  "KKKKKKKKPPPPKKKKKKKKKKKKK"
+ ]
+}

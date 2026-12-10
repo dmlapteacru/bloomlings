@@ -1,0 +1,96 @@
+{
+ "code": "P9113",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Божья коровка",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Божья коровка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 8,
+ "volumes": {
+  "L": {
+   "cells": 413,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "G": {
+   "cells": 166,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "E": {
+   "cells": 138,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "R": {
+   "cells": 116,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "A": {
+   "cells": 34,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "Z": {
+   "cells": 12,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "C": {
+   "cells": 12,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "U": {
+   "cells": 9,
+   "name": "Олива",
+   "hex": "#84892C"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLEELLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLEELLLLLLLL",
+  "LLLLLLLLLLLLLZZLLLLLEELLLUULLL",
+  "LLLLLLLLLLRAEEEARLLLLELLLEELLL",
+  "LLLLLLLLRRRAEEEARRRZZELLEEELLL",
+  "LLLLLLLRRRRRAARRRAEEEEEUULLLLL",
+  "LLLLLLRRAAARRRRRAEEEEEEEULLLLL",
+  "LLLLLRRAEEERRRRREEEEEEEEELLLLL",
+  "LLLLLRREEEERRRRAEEZLZEEEEELLLL",
+  "LLLLRRREEEARRRRAEEZEZEULLEZLLL",
+  "LLLZRRRRRRRRAEEAEEEEEEUEUUZLLL",
+  "LLLZRRRRRRRREEEAEEEEEEEEEELLLL",
+  "LLLRRRARRRRREEEAREEEEEEEEELLLL",
+  "LLLRREEERRRRAEARRAEEEEEEEELLLL",
+  "LLLRAEEERRRRRRRRRRRAEEEGGGGLLL",
+  "LLLLAEEERRRRARRRRRREEEGGGGGGLL",
+  "LLLLRAARRRREEERRRRGGEEGGGGGGLL",
+  "LLLLGRRRRRAEEEARAEGGGGGGGGGLLL",
+  "LLLGGGARRRAEEEGGEEGGGGGGGGGLLL",
+  "LLGGGGGGEEGGGGGGGGGGGGGGGGLLLL",
+  "LLGGGGGEEGGGGGGGGGGGGGGGGLLLLL",
+  "LCGGGGGGGGGGGGGGGGGGGGGGLLLLLL",
+  "LCGGGGGGGGGGGGGGGGGGGGGLLLLLLL",
+  "LGGGGGGGGGGGGGGGGGGGGLLLLLLLLL",
+  "LGGGGGGGGGGGGGGGGGGLLLLLLLLLLL",
+  "LCCLLLLLCCCCCCCCLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+ ]
+}

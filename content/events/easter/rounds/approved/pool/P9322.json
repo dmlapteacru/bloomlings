@@ -1,0 +1,95 @@
+{
+ "code": "P9322",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Птичка и яйцо",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Птичка и яйцо",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 29,
+ "N": 841,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 424,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "B": {
+   "cells": 169,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "P": {
+   "cells": 73,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "W": {
+   "cells": 62,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "Y": {
+   "cells": 58,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "G": {
+   "cells": 22,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "C": {
+   "cells": 22,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "K": {
+   "cells": 11,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSWWBBWWSSSSSSSSSSS",
+  "SSSSSSSSSSSBBBBBBBWSSSSSSSSSS",
+  "SSSSSSSSSSBBBBBBBBBWSSSSSSSSS",
+  "SSSSSSSSSBBBBBBBBBBBSSSSSSSSS",
+  "SSSSSSSSWBBBBBBGGGBBYYYSSSSSS",
+  "SSSSSSSSBBBBBBBBBBBYYYYSSSSSS",
+  "SSSSSSSSBBBBBBBBBBBBYYSSSSSSS",
+  "SSSSSSSWBBBBBBBBBBBBBSSSSSSSS",
+  "SSSBBWBBBBBWWWBBBBBBBSSSSSSSS",
+  "SSWBBBBBBWWWWWWBBBBBBKKSSSSSS",
+  "SSWBBBBBWWWWWWWBBBBKPPPPSSSSS",
+  "SBBBBBBWWWWWWWWBBBCKPPPPPSSSS",
+  "SBBBBBWWWWWWWWWBBCCCCCCCPPSSS",
+  "SWBBBBWWWWWWWWBBKKKCCCCCCCCSS",
+  "SSBBBBBBWWWWWBBBPPPCCCPPCCCSS",
+  "SSSWBBBBBBBBBBBBPPPPPPPPPPPSS",
+  "SSSSWBBBBBBBBBBYYYPPPPPPPPPSS",
+  "SSSSSSWBBBBBBBBYYYYYYYYYPPYSS",
+  "SSGGGGGSSYYWYYSYPYYYYYYYYYYSS",
+  "SSSGGGGGSYYSYYYPPPYYYPPYYYYSS",
+  "SSSSGGGGGYYYYYYPPPPPPPPPPPSSS",
+  "SSSSSGGGGSYYYSSSPPPPPPPPPPSSS",
+  "SSSSSSSSSSSSSSSSSPPPPPPPPSSSS",
+  "SSSSSSSSSSSSSSSSSSSKKKKSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

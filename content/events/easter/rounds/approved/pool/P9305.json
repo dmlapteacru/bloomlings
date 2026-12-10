@@ -1,0 +1,86 @@
+{
+ "code": "P9305",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Морковка с бантом",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Морковка с бантом",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 25,
+ "N": 625,
+ "colours": 7,
+ "volumes": {
+  "K": {
+   "cells": 336,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "O": {
+   "cells": 127,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "G": {
+   "cells": 69,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "C": {
+   "cells": 31,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "Z": {
+   "cells": 29,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "Y": {
+   "cells": 29,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "L": {
+   "cells": 4,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKLLKKKKKKKKKKK",
+  "KKKKKKKLLKKGGGGKKZKKKKKKK",
+  "KKKKKKGGGGGGGGGGGGGKKKKKK",
+  "KKKKKKGGGGGGGGGGGGGKKKKKK",
+  "KKKKKKGGGGGGGGGGGGGZKKKKK",
+  "KKKKKKKGGGGGGGGGGGGKKKKKK",
+  "KKKKKKKKGGGGGGGGGGKKKKKKK",
+  "KKKKKKKKCCCGGGGCCCCKKKKKK",
+  "KKKKKKKKCZYZCCCYYYCCKKKKK",
+  "KKKKKKKYCZYZCCCZYYCCKKKKK",
+  "KKKKKZOOYZZYZYZCCCZKKKKKK",
+  "KKKKKYOOOOOOCYYCYOOYKKKKK",
+  "KKKKZOOOOOOZCOOZCYOOZKKKK",
+  "KKKKZOOOOOYCZOOYCCOOZKKKK",
+  "KKKKZOOOOOCCYOOOZYOOKKKKK",
+  "KKKKKOOOOOYYOOOOOOOOKKKKK",
+  "KKKKKOOOOOOOOOOOOOOZKKKKK",
+  "KKKKKYOOOOOOOOOOOOOKKKKKK",
+  "KKKKKKOOOOOOOOOOOOZKKKKKK",
+  "KKKKKKYOOOOOOOOOOYKKKKKKK",
+  "KKKKKKKOOOOOOOOOOKKKKKKKK",
+  "KKKKKKKZOOOOOOOOZKKKKKKKK",
+  "KKKKKKKKYOOOOOOZKKKKKKKKK",
+  "KKKKKKKKKZYOOYZKKKKKKKKKK"
+ ]
+}

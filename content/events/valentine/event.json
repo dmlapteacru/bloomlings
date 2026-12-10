@@ -1,0 +1,42 @@
+{
+ "event": "valentine",
+ "title": "Sweet Hearts",
+ "titleKey": "event.sweet_hearts",
+ "season": "Valentine’s Day",
+ "source": "the owner's picture sheets of 2026-12-10 (content/experiments/sweet-hearts), shades separated to ΔE2000 16",
+ "pictures": [
+  "P9201",
+  "P9202",
+  "P9203",
+  "P9204",
+  "P9205",
+  "P9206",
+  "P9207",
+  "P9208",
+  "P9209",
+  "P9210",
+  "P9211",
+  "P9212",
+  "P9213",
+  "P9214",
+  "P9215",
+  "P9216",
+  "P9217",
+  "P9218",
+  "P9219",
+  "P9220",
+  "P9221",
+  "P9222",
+  "P9223",
+  "P9224",
+  "P9225",
+  "P9226",
+  "P9227",
+  "P9228",
+  "P9229",
+  "P9230"
+ ],
+ "palettes": [
+  "content/experiments/sweet-hearts/palette.json"
+ ]
+}

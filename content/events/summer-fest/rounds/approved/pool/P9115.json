@@ -1,0 +1,89 @@
+{
+ "code": "P9115",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Летняя кепка",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Летняя кепка",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 7,
+ "volumes": {
+  "S": {
+   "cells": 426,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "W": {
+   "cells": 117,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "P": {
+   "cells": 112,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "B": {
+   "cells": 60,
+   "name": "Вода",
+   "hex": "#36B7DA"
+  },
+  "Y": {
+   "cells": 43,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "X": {
+   "cells": 14,
+   "name": "Туман",
+   "hex": "#8E959D"
+  },
+  "K": {
+   "cells": 12,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSXXXSSSSSSSS",
+  "SSSSSSSSSSSSSSWSSBBBXSSSSSSS",
+  "SSSSSSSSSSWWWWWWWWWXXSSSSSSS",
+  "SSSSSSSSSWWWWYWWWWWWXBSSSSSS",
+  "SSSSSSSSWYYWYYWWWWWWSBBSSSSS",
+  "SSSSSSSWWWYWYYWYYWWWWXBBSSSS",
+  "SSSSSSSWWWWYYYYWWWWWWXBBBSSS",
+  "SSSSSSWWYYYYYYYWYWWWWSBBBBSS",
+  "SSSSSSWWWWYYYYYYYYWWWSBBBBSS",
+  "SSSSSSWWWYYYYYYWWWWWWWBBBBBS",
+  "SSSSSWWWWYWYYWYYWWWWWWBBBBBS",
+  "SSSSSWWWWWWYYWWWWWWWWSBBBBBS",
+  "SSSSSPPPPPPKKWWWWWWWWSBBBBBX",
+  "SSSPPPPPPPPPPPPWWWWWWSBBBBBX",
+  "SSPPPPPPPPPPPPPPPWWWWXBBBBBX",
+  "SSPPPPPPPPPPPPPPPPPWWXBBBBBS",
+  "SPPPPPPPPPPPPPPPPPPPKBBBBBBS",
+  "SPPPPPPPPPPPPPPPPPPPKSSSSSSS",
+  "SPPPPPPSSPPPPPPPPPPPSSSSSSSS",
+  "SSKKKKSSSSSPPPPPPPSSSSSSSSSS",
+  "SSSSSSSSSSSSSKKKKSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

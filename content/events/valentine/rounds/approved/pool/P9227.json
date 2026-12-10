@@ -1,0 +1,86 @@
+{
+ "code": "P9227",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Почтовый ящик",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Почтовый ящик",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 30,
+ "h": 30,
+ "N": 900,
+ "colours": 6,
+ "volumes": {
+  "S": {
+   "cells": 554,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "R": {
+   "cells": 183,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "W": {
+   "cells": 68,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "F": {
+   "cells": 40,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  },
+  "A": {
+   "cells": 32,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "E": {
+   "cells": 23,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSRFRRRSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSRFFRFSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSFFFRRSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSFRSSSSSSSSSS",
+  "SSSSSSSSSSSSRRRRRRFFSSSSSSSSSS",
+  "SSSSSSSSSRRRRRRRRRFFRRRRSSSSSS",
+  "SSSSSSSSFEEEEERRRRFFRRRRRSSSSS",
+  "SSSSSSSFEEEEEEERRRFFRRRRRSSSSS",
+  "SSSSSSSFEEEEEEERRRFFRRRRRRSSSS",
+  "SSSSSSSEEEEWWWWRRRRRRRRRRRSSSS",
+  "SSSSSSWWWWWWWWWRRRRRRRRRRRSSSS",
+  "SSSSWWWWWWWWWWWRRRRRRRRRRRSSSS",
+  "SSSSWWWWRFFFFWWRRRRRRRRRRRSSSS",
+  "SSSSWWWWRRFFWWWRRRRRRRRRRRSSSS",
+  "SSSSSWWWFFRFWWWRRRRRRRRRRRSSSS",
+  "SSSSSWWWWWRWWWWRRRRRRRRRRRSSSS",
+  "SSSSSWWWWWWWWWWRRRRRRRRRRRSSSS",
+  "SSSSSWWWWWWRRFFRRRRRRRRRRRSSSS",
+  "SSSRRRRRRRRRFFFRRRRRRSSSSSSSSS",
+  "SSSRRRRRFFFFFSSAAAASSSSSSSSSSS",
+  "SSSSRRRSSSSSSSSAAAASSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSAAAASSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSAAAASSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSAAAASSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSAAAASSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSAAAASSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSAAAASSSSSSSSSSS"
+ ]
+}

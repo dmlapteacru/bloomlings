@@ -1,0 +1,84 @@
+{
+ "code": "P9302",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Шоколадный кролик",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Шоколадный кролик",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 28,
+ "h": 28,
+ "N": 784,
+ "colours": 6,
+ "volumes": {
+  "C": {
+   "cells": 367,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "E": {
+   "cells": 225,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  },
+  "P": {
+   "cells": 70,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "Z": {
+   "cells": 45,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "A": {
+   "cells": 43,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "R": {
+   "cells": 34,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCZAARZCCCCCCCCCCC",
+  "CCCCCCCCCCCZEEEEERCCCCCCCCCC",
+  "CCCCCCCCCCCAEAAAEERCCCCCCCCC",
+  "CCCCCCCCCCCAEAAAAEEZCCCCCCCC",
+  "CCCCCCCCCCCREEAAAEEACCCCCCCC",
+  "CCCCCCCCCCCZEEAAAAEEZCCCCCCC",
+  "CCCCCCCCCCCCZEEAAAEERZCCCCCC",
+  "CCCCCCCCCCCCCREEEAEEEEERCCCC",
+  "CCCCCCCCCCCCCCZEEEEEEEEEAZCC",
+  "CCCCCCCCCCCCCCCREEEEEEEEEACC",
+  "CCCCCCCCCCZZCCZEEEEEEEEEEEZC",
+  "CCCCCCCCCZPPPZZEEEEEEEEEEERC",
+  "CCCCCCCCCPPPPPREEEEEEEEEEEZC",
+  "CCCCCCCCZPPPPPPRAEEEEEEEEACC",
+  "CCCCCCCCZPPPPPPPPRPRRAEEAZCC",
+  "CCCCCCZEERRPPPPPPPPPPPAZCCCC",
+  "CCCCCREEEEERPPPRPPPPPRZCCCCC",
+  "CCCCZEEEEEPPPPARPPPPPARCCCCC",
+  "CCCCAEEEEPPPPRERPPARAERCCCCC",
+  "CCCZEEEEERPPPEERPPPEEERCCCCC",
+  "CCCZEEEEEEAPAEEEPPPREEZCCCCC",
+  "CCEEEEEEEEEEEEEEPPPREEZCCCCC",
+  "CZEEEEEEEEEEEEEEAAEEEERCCCCC",
+  "CREEEEEEEEEEEEEEEEEEEEEACCCC",
+  "CZEEEEEEEEEEEEEEEEEEEEEECCCC",
+  "CCZAAREEEEEEEEEEEEEEEEEACCCC",
+  "CCCCCCCZZZZZZZZZCCZZZZCCCCCC"
+ ]
+}

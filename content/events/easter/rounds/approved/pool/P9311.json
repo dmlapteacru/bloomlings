@@ -1,0 +1,97 @@
+{
+ "code": "P9311",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Бабочка на ромашке",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Бабочка на ромашке",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 32,
+ "h": 32,
+ "N": 1024,
+ "colours": 8,
+ "volumes": {
+  "H": {
+   "cells": 474,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "P": {
+   "cells": 133,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "W": {
+   "cells": 117,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "Y": {
+   "cells": 86,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "K": {
+   "cells": 78,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "G": {
+   "cells": 77,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "C": {
+   "cells": 38,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "V": {
+   "cells": 21,
+   "name": "Слива",
+   "hex": "#7851A5"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHKKKHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHKPPPPKHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHKPPPPPPKHHHHHHHHHHHH",
+  "HHHHHHHHHHHKPPPPYPPPHHHHHHHHHHHH",
+  "HHHHHHHHHHHPPPYYYYPPKHHHHHHHHHHH",
+  "HHHHHHHHHHHPPYYYYYYPKHHHHHHHHHHH",
+  "HHHHHHHHHHKPPYYYYYYPPKPPPPKHHHHH",
+  "HHHHHHHHHHKPPYYYYYYPPPPPPPPHHHHH",
+  "HHHHHHHHHHKPPYYYYYYPPPKKKPPKHHHH",
+  "HHHHHHHHHHKPPYYYYYYPPKKKKKPPHHHH",
+  "HHHHHKVVVHHPPYYYYYPPKKKKKKPPHHHH",
+  "HHHHHHHHHHHPPYYYYPPKKKKKKPPKHHHH",
+  "HHHHHHHKKKVKPPYYYPKKKKKKKPPHHHHH",
+  "HHHHHHHKKVVKPPYYPPKKKKKKPPKHHHHH",
+  "HHHHHHHHHWVVPPYYPKKKKKPPPKHHHHHH",
+  "HHHHHHHHHWCVVPPPKKKKPPPPPHHHHHHH",
+  "HHHHHHHWWWKVVVPPKKPPPPPPPPKHHHHH",
+  "HHHHWWWWWWWKCVVPPPYYYYYYPPPHHHHH",
+  "HHHHWWWWWWWYYGVVPPPYYYYYPPPKHHHH",
+  "HHHHWWWWWWYYYYYVVVPPYYYYPPPHHHHH",
+  "HHHHHWWWWWWYYYYYYVPPPPPPPPPHHHHH",
+  "HHHHHHHHWWWYYYYYYWWWKPPPPKHHHHHH",
+  "HCGGCHHWWWWWWWYWWWWWWWHHHHHCCCHH",
+  "HCGGGCWWWWWWWWWWWWWWWWWHCGGGGCHH",
+  "HCGGGCWWWWWCWWWWWWWWWWWCGGGGGCHH",
+  "HHGGGCWWWWHCWWWWWHWWWWWCGGGGGHHH",
+  "HHCGGGCWCHCGWWWWWHHHWWWGGGGGCHHH",
+  "HHHCGGGGGCCGWWWWWHHHGGGGGGGCHHHH",
+  "HHHHCGGGGCGGWWWWWHHCGGGGGGCHHHHH",
+  "HHHHHHCGGGGGHHHHHHHGGGGGGCHHHHHH",
+  "HHHHHHHHCGGGHHHHHHCGGGCCHHHHHHHH"
+ ]
+}

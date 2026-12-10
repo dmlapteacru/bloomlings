@@ -1,0 +1,76 @@
+{
+ "code": "P9107",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Спасательный круг",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Спасательный круг",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 24,
+ "h": 24,
+ "N": 576,
+ "colours": 5,
+ "volumes": {
+  "S": {
+   "cells": 300,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "R": {
+   "cells": 129,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "W": {
+   "cells": 105,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "C": {
+   "cells": 22,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "P": {
+   "cells": 20,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSCCCCCCSSSSSSSSS",
+  "SSSSSSSPRRWWWWWWSSSSSSSS",
+  "SSSSSSRRRRWWWWWWRRSSSSSS",
+  "SSSSSRRRRRWWWWWPRRRSSSSS",
+  "SSSSRRRRRRWWWWWRRRRRSSSS",
+  "SSSRRRRRRRRWWWPRRRRRRSSS",
+  "SSSRRRRRRRRSSCRRRRRRRSSS",
+  "SSWWRRRRRSSSSSSRRRRRPSSS",
+  "SSWWWWWPSSSSSSSSRPWWWWSS",
+  "SSWWWWWCSSSSSSSSCWWWWWSS",
+  "SCWWWWWCSSSSSSSSCWWWWWSS",
+  "SSWWWWWCSSSSSSSSCWWWWWSS",
+  "SSWWWWWPSSSSSSSSCWWWWWSS",
+  "SSWWPRRRPSSSSSSPRRPWWCSS",
+  "SSSRRRRRRPSSSSRRRRRRPSSS",
+  "SSSRRRRRRRWWWWRRRRRRRSSS",
+  "SSSRRRRRRPWWWWRRRRRRRSSS",
+  "SSSSPRRRRWWWWWPRRRRRSSSS",
+  "SSSSSPRRPWWWWWWRRRRSSSSS",
+  "SSSSSSRRPWWWWWWRPSSSSSSS",
+  "SSSSSSSSSCCCCCCSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSS"
+ ]
+}

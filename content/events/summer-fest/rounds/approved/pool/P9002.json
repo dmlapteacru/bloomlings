@@ -1,0 +1,91 @@
+{
+ "code": "P9002",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Арбуз",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Арбуз",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 24,
+ "h": 24,
+ "N": 576,
+ "colours": 8,
+ "volumes": {
+  "L": {
+   "cells": 301,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "R": {
+   "cells": 106,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "G": {
+   "cells": 40,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "T": {
+   "cells": 36,
+   "name": "Мята",
+   "hex": "#22A88C"
+  },
+  "C": {
+   "cells": 30,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "P": {
+   "cells": 28,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "Z": {
+   "cells": 18,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "E": {
+   "cells": 17,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "LLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLL",
+  "LLLLLLLLLLLLZZLLLLLLLLLL",
+  "LLLLLLLLLLLZPRPLLLLLLLLL",
+  "LLLLLLLLLLZPPRRZLLLLLLLL",
+  "LLLLLLLLLZPPRRRRLLLLLLLL",
+  "LLLLLLLLLPPRRRRRPLLLLLLL",
+  "LLLLLLLLPPRRRRRRRZLLLLLL",
+  "LLLLLLLPPRRRREERRRLLLLLL",
+  "LLLLLLZPPRRRREERRRPLLLLL",
+  "LLLLLZPPRRRRRRRRRRRZLLLL",
+  "LLLLLPPRRRERRRRRRERPLLLL",
+  "LLLLPPRRREERRRRREERRZLLL",
+  "LLLZPRRRRRERRERRRERRRLLL",
+  "LLLCZRRRRRRRREERRRRRPLLL",
+  "LTGCCCPRRRRRREERRRRZCCLL",
+  "LTGGTCCCZPRRRRRRPZCCCGTL",
+  "LLTGGGCCCCCCZZCCCCCGGGTL",
+  "LLLTGGGGTCCCCCCCTGGGGTLL",
+  "LLLLLTGGGGGGGGGGGGGTLLLL",
+  "LLLTTTTTGGGGGGGGGTTTTLLL",
+  "LLLLLTTTTTTTTTTTTTTTLLLL",
+  "LLLLLLLLLLLLLLLLLLLLLLLL"
+ ]
+}

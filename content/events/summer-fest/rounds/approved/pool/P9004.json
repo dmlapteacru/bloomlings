@@ -1,0 +1,81 @@
+{
+ "code": "P9004",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Фруктовый лёд",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Фруктовый лёд",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 25,
+ "N": 625,
+ "colours": 6,
+ "volumes": {
+  "K": {
+   "cells": 366,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "S": {
+   "cells": 80,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "Y": {
+   "cells": 72,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "P": {
+   "cells": 62,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "H": {
+   "cells": 35,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "Z": {
+   "cells": 10,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKHHHHKKKKKKKKK",
+  "KKKKKKKKKKHHHPPPPHKKKKKKK",
+  "KKKKKKKKKPHKHPPPPPHKKKKKK",
+  "KKKKKKKKHPKHPPPPPPPHKKKKK",
+  "KKKKKKKKPPPPPPPPPPPPKKKKK",
+  "KKKKKKKHPPPPPPPPPPPPKKKKK",
+  "KKKKKKKZZZZPPPPPPPPPKKKKK",
+  "KKKKKKKYYYYYYPPPPPPPKKKKK",
+  "KKKKKKYYYYYYYYYYPPPHKKKKK",
+  "KKKKKKYYYYYYYYYYYYPKKKKKK",
+  "KKKKKKYYYYYYYYYYYYZKKKKKK",
+  "KKKKKSSSYYYYYYYYYYZKKKKKK",
+  "KKKKKSSSSSSSYYYYYYKKKKKKK",
+  "KKKKKSSSSSSSSSSYYZKKKKKKK",
+  "KKKKSSSSSSSSSSSSSZKKKKKKK",
+  "KKKKSSSSSSSSSSSSSSKKKKKKK",
+  "KKKKKSSSSSSSSSSSSKKKKKKKK",
+  "KKKKKKSSSSSSSSSSSKKKKKKKK",
+  "KKKKKKKKYYSSSSSSSKKKKKKKK",
+  "KKKKKKKKYYYZKSSSKKKKKKKKK",
+  "KKKKKKKKYYYZKKKKKKKKKKKKK",
+  "KKKKKHHKYYYHHHHHHHKKKKKKK",
+  "KKKKKHHHYYYHHHHHHHKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKK"
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "code": "P9323",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Ободок с ушками",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Ободок с ушками",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 25,
+ "h": 25,
+ "N": 625,
+ "colours": 6,
+ "volumes": {
+  "H": {
+   "cells": 362,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "W": {
+   "cells": 91,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "P": {
+   "cells": 66,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "K": {
+   "cells": 53,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "Z": {
+   "cells": 32,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "R": {
+   "cells": 21,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHKHHHHH",
+  "HHHKWWWKHHHHHHHHHKWWWWHHH",
+  "HHKWWWWWKHHHHHHHKWWWWWKHH",
+  "HHKWWZZWWKHHHHHKWWZZWWKHH",
+  "HHKWZPPZWWHHHHHWWZPPZWKHH",
+  "HHKWZPPPZWKHHHKWZPPPZWKHH",
+  "HHKWZPPPPWWHHHWZPPPPZWKHH",
+  "HHHWWPPPPZWKHKWZPPPPWWHHH",
+  "HHHKWZPPPPWKHKWPPPPZWKHHH",
+  "HHHHWWZPPPZWHWZPPPZWWHHHH",
+  "HHHHKWWPPPZWHWZPPPWWKHHHH",
+  "HHHHHKWZPPPWHWPPPZWKHHHHH",
+  "HHHHHHKZRRRPPPRRRPKHHHHHH",
+  "HHHHHHHPRRRRRRRRRPHHHHHHH",
+  "HHHHHHHZRRRPPPRRRPKHHHHHH",
+  "HHHHHKWWPPZKKKZPPZWKHHHHH",
+  "HHHHHWWWKHHHHHHHKWWWHHHHH",
+  "HHHHKWWHHHHHHHHHHHWWKHHHH",
+  "HHHHWWHHHHHHHHHHHHKWWHHHH",
+  "HHHKWWHHHHHHHHHHHHHWWHHHH",
+  "HHHKWKHHHHHHHHHHHHHKWKHHH",
+  "HHHKWKHHHHHHHHHHHHHKWHHHH",
+  "HHHHKHHHHHHHHHHHHHHHKHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHH"
+ ]
+}

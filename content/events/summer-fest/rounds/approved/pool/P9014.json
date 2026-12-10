@@ -1,0 +1,97 @@
+{
+ "code": "P9014",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Корзинка для пикника",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Корзинка для пикника",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "25–60",
+  "61+"
+ ],
+ "w": 32,
+ "h": 32,
+ "N": 1024,
+ "colours": 8,
+ "volumes": {
+  "C": {
+   "cells": 454,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "O": {
+   "cells": 184,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "A": {
+   "cells": 112,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "Y": {
+   "cells": 71,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "R": {
+   "cells": 69,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "K": {
+   "cells": 59,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "V": {
+   "cells": 55,
+   "name": "Слива",
+   "hex": "#7851A5"
+  },
+  "G": {
+   "cells": 20,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCYYYYCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCYOOOOOOOYYCCCCCCCCCCC",
+  "CCCCCCCCCCYOOOOOOOOOOYCCCCCCCCCC",
+  "CCCCCCCCCYOOOYYCCYOAOOOCCCCCCCCC",
+  "CCCCCCCCYOOOCCCCCCCYAOAYCCCCCCCC",
+  "CCCCCCCYOOOCCCCCCCCCYAAOCCCCCCCC",
+  "CCCCCCCOOOCCCCCCCCCCCAAOYCCCCCCC",
+  "CCCCCCYOOOCKYCYGGCCCCYAOOCCCCCCC",
+  "CCCCCCOOOCCAAGGGGCCCCCAAOCCYCCCC",
+  "CCCCCYOOOCKKAGGGCCCVVVRRRGGGGGCC",
+  "CCCCCYOARRRRRRRRKCKVVVVVVGGGGYCC",
+  "CCCCCOARRKKRRRRRRKVVVVVVVVKGGCCC",
+  "CCCCCOARKKRRRRRRRRVVVVVVVVVVCCCC",
+  "CCYOAAARRRRRRRRRRRVVVVVVVVVVYCCC",
+  "CYOAAARRRRRRRRRRRVVVVVVVVVVRAYCC",
+  "CYOOOAARRRRRRRRRRVVVVVVVVRROOOCC",
+  "COOOOOOOCCCKKKCCCCKKKCCCYOOOOOCC",
+  "CYOOOOOOKKKKKKKCCKKKKKKYOOOOOOCC",
+  "CCOOOOOOAAKKCKKKKKKCKKRAOOOOOYCC",
+  "CCYAAAAAAAKCCCKRRKCCCKAAAAAAOCCC",
+  "CCCAOOAAAAAKCKKRRKKCKAAAAOOAYCCC",
+  "CCCOOOOOOAOAKKKKKKKAAAAOOOOACCCC",
+  "CCCOOAOOAAOOARKCCKAAAAAOOAAOCCCC",
+  "CCCYOOAOOOOAAAOCCOAAOOOOAAOOCCCC",
+  "CCCCOAAOOOOOAAAOOAAAOOOOAAAYCCCC",
+  "CCCCOOOOOAOOAAAAAAAAOAAOOOOCCCCC",
+  "CCYYYOOOOAAOOOOAAOOOOAAOOOYYYCCC",
+  "CCYYYYYOOAAOOOAAAOOOOAOOOYYYYCCC",
+  "CCCCCCCCYYYYYYYYYYYYYYYYCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+ ]
+}

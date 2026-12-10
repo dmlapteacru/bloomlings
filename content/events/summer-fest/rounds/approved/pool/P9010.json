@@ -1,0 +1,90 @@
+{
+ "code": "P9010",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Ракушка и звезда",
+ "theme": "Summer Fest (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Ракушка и звезда",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 29,
+ "h": 29,
+ "N": 841,
+ "colours": 7,
+ "volumes": {
+  "H": {
+   "cells": 454,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "O": {
+   "cells": 135,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "Z": {
+   "cells": 124,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "K": {
+   "cells": 98,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "Y": {
+   "cells": 13,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "P": {
+   "cells": 9,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "A": {
+   "cells": 8,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHZZZZKHHHHHHHHHHHHHH",
+  "HHHHHHHHHKZZZZKKZZZHHHHHHHHHH",
+  "HHHHHHZZKKZZZZKKZZZZHHHHHHHHH",
+  "HHHHHZZZKKKZZZKKZZZKHHHHHHHHH",
+  "HHHHZZZZZKKZZZKKZZZKKHHHHHHHH",
+  "HHHHKZZZZZKZZZKKZZKKZZHHHHHHH",
+  "HHHKKKZZZZKZZZKZZZKKZZHHHHHHH",
+  "HHZZKKKZZZKKZZKZZZKZZKHHHHHHH",
+  "HHZZZZKKZZZKZZKZZKKOOOHHHHHHH",
+  "HHZZZZZKZZZKZZKZZKKOYOHHHHHHH",
+  "HHZZZZZZKZZZKZKZKKOYYOKHHHHHH",
+  "HHKKZZZZZKZZOOOOOOOOOOKHHHHHH",
+  "HHKKKKZZZKKOOOOOOOOYOOKKHHHHH",
+  "HHKKKKKKZZKOOOOOOOOYOOOOOOHHH",
+  "HHHPPKKKKZKOOOOOOOOOOOOOYYOAH",
+  "HHHHHPPKKKKKOOOOOOYYOYYOOOOAH",
+  "HHHHHHHKKKKKKAOOOOOOOOOOOOOHH",
+  "HHHHHHHKKKKKAAOOOOOOYOOOOHHHH",
+  "HHHHHHHPPPHHAOOOOOOOYOOOHHHHH",
+  "HHHHHHHHHHHHOOOOOOOOOOOOHHHHH",
+  "HHHHHHHHHHHHOOOOOAAOOOOOHHHHH",
+  "HHHHHHHHHHHHOOOOOHHOOOOOPHHHH",
+  "HHHHHHHHHHHHHHHHHHHHOOOOPHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+ ]
+}

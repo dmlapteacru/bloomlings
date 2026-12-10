@@ -1,0 +1,92 @@
+{
+ "code": "P9101",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Ананас",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Ананас",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 26,
+ "h": 26,
+ "N": 676,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 332,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "O": {
+   "cells": 102,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "Y": {
+   "cells": 93,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "M": {
+   "cells": 45,
+   "name": "Мох",
+   "hex": "#2F7D45"
+  },
+  "G": {
+   "cells": 39,
+   "name": "Лист",
+   "hex": "#6DBE45"
+  },
+  "L": {
+   "cells": 36,
+   "name": "Лайм",
+   "hex": "#CDEB5E"
+  },
+  "T": {
+   "cells": 23,
+   "name": "Мята",
+   "hex": "#22A88C"
+  },
+  "C": {
+   "cells": 6,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSTMMTSSSSLLTSSSSSS",
+  "SSSSSSSSSSMMMTSTLLLTSSSSSS",
+  "SSSSSSSSSSMMMMTLLLLSSSSSSS",
+  "SSSSSTGGGLMMMMLLLLTTTSSSSS",
+  "SSSSTGGGGGGGMGLLLLMMMMMSSS",
+  "SSSSSSLGGGGGGLLLLGMMMMMSSS",
+  "SSSSSSSTGGGGGLLLLMMMMTSSSS",
+  "SSSSSTMMGGGGGGLLGMMMTSSSSS",
+  "SSSSTMMMMGGGLLLLMMMGGLSSSS",
+  "SSSSMMMMMLYYYYOOOLGGGGTSSS",
+  "SSSSSSSTYOOYYYOOOOYTTTTSSS",
+  "SSSSSSSYYYOOYOOYYOOOSSSSSS",
+  "SSSSSSCYYYYOOOYYYYOOSSSSSS",
+  "SSSSSSCOYYOOOOYYYOOOSSSSSS",
+  "SSSSSSYOOOOYYOOOOOYYYSSSSS",
+  "SSSSSCYYOOYYYYOOOYYYYSSSSS",
+  "SSSSSCYOOOOYYOOOOOYYOSSSSS",
+  "SSSSSCOOYYOOOOYYYOOOOSSSSS",
+  "SSSSSCOYYYYOOYYYYYOOOSSSSS",
+  "SSSSSSOOYYOOOOYYOOYYOSSSSS",
+  "SSSSSSYOOOOYYYOOOYYYSSSSSS",
+  "SSSSSSSOOOYYYYOOOYYYSSSSSS",
+  "SSSSSSSSYOOYYOOYOOYSSSSSSS",
+  "SSSSSSSSYYOOOOYYYOSSSSSSSS"
+ ]
+}

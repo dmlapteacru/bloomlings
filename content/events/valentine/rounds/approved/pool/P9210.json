@@ -1,0 +1,78 @@
+{
+ "code": "P9210",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Две свечи",
+ "theme": "Sweet Hearts — Silhouettes v2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Две свечи",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 27,
+ "h": 27,
+ "N": 729,
+ "colours": 5,
+ "volumes": {
+  "K": {
+   "cells": 487,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "P": {
+   "cells": 79,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "C": {
+   "cells": 71,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  },
+  "R": {
+   "cells": 59,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "Y": {
+   "cells": 33,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKYKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKYYYKKKKKKKKKKKKKKK",
+  "KKKKKKKKKYYYKKKKKKKKKKKKKKK",
+  "KKKKKKKKYYYYYKKKKKKKKKKKKKK",
+  "KKKKKKKKKYYYKKKKKYKKKKKKKKK",
+  "KKKKKKKKKYYKKKKKKYYKKKKKKKK",
+  "KKKKKKKKKKRKKKKKYYYKKKKKKKK",
+  "KKKKKKCCCCCCCCCKYYYYKKKKKKK",
+  "KKKKKCCCCCCCCCCKYYYYKKKKKKK",
+  "KKKKKCCCCCCCCCCKKYYKKKKKKKK",
+  "KKKKKKCPCCCPPCKKKRKKKKKKKKK",
+  "KKKKKKPPCCCPPPCCCCCCCKKKKKK",
+  "KKKKKKPPPPPPPCCCCCCCCCKKKKK",
+  "KKKKKKPPPPPPPCCCCCCCCCKKKKK",
+  "KKKKKKPPPPPPPCCRCCCRCCKKKKK",
+  "KKKKKKPPPPPPPRRRCCRRRRKKKKK",
+  "KKKKKKPPPPPPPRRRRRRRRRKKKKK",
+  "KKKKKKPPPPPPPRRRRRRRRKKKKKK",
+  "KKKKKKPPPPPPPRRRRRRRRKKKKKK",
+  "KKKKKKPPPPPPPRRRRRRRRKKKKKK",
+  "KKKKKKPPPPPPPRRRRRRRRKKKKKK",
+  "KKKKKKPPPPPPPPRRRRRRRKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKK",
+  "KKKKKKKKKKKKKKKKKKKKKKKKKKK"
+ ]
+}

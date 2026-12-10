@@ -1,0 +1,97 @@
+{
+ "code": "P9312",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Курочка с яйцом",
+ "theme": "Egg Trail — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Курочка с яйцом",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 31,
+ "N": 961,
+ "colours": 8,
+ "volumes": {
+  "S": {
+   "cells": 465,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "W": {
+   "cells": 228,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "Z": {
+   "cells": 98,
+   "name": "Песок",
+   "hex": "#DFB48F"
+  },
+  "P": {
+   "cells": 80,
+   "name": "Лепесток",
+   "hex": "#EB799C"
+  },
+  "R": {
+   "cells": 37,
+   "name": "Ягода",
+   "hex": "#D8394B"
+  },
+  "K": {
+   "cells": 33,
+   "name": "Румянец",
+   "hex": "#F9C6D6"
+  },
+  "O": {
+   "cells": 16,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "E": {
+   "cells": 4,
+   "name": "Кора",
+   "hex": "#6A3A1E"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSKKSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSRRRPKPKSSSSSSSSSSSSSSS",
+  "SSSSSSSSKRRRRRRRKSSSSSSSSSSSSSS",
+  "SSSSSSSSKRRRRRRRKSSSSSSSSSSSSSS",
+  "SSSSSSSSKZZWZPRRRRKSSSSSSSSSSSS",
+  "SSSSSSSSWWWWWWZRRRRSSSSSSSSSSSS",
+  "SSSSKKKWWWWWWWWZRRRSSSSSSSSSSSS",
+  "SSSKOOOWZEEEWWWWRRKSSSSSSSSSSSS",
+  "SSSSKOZWKZWEKWWWWSSSSSSSSSSSSSS",
+  "SSSSSOZWWWWZWWWWWSSSSSSSSWWSSSS",
+  "SSSSPRZWWWWWWWWWWWSSSSSSWWWWSSS",
+  "SSSPRRZWWWWWWWWWWWWWSSWWWWWWSSS",
+  "SSSRRRZWWWWWWWWWWWWWWWWWWWWWWSS",
+  "SSSKRPWWWWWWWWZZZZZZWWZWWWWWWSS",
+  "SSSSWWWWWWWWZZZZZZZZZZZZWWWWWSS",
+  "SSSSWWWWWWWWZZZZZZZZZZZZWWWWWSS",
+  "SSSSWWWWWWWWZZZZZZZZZZZWWWWWSSS",
+  "SSSSWWWWWWWWZZZZZZZZZZZWWWWWWSS",
+  "SSSSSWWWWWWWZZZZZZZZPPPPPWWWWSS",
+  "SSSSSWWWWWWWWZZZZZPZZPPWZPWWSSS",
+  "SSSSSWWWWWWWWWZZZPPZZPPZPPPWSSS",
+  "SSSSSSWWWWWWWWWWZPPPPPPPPPPSSSS",
+  "SSSSSSSWWWWWWWWWPPPPPZWPPWZSSSS",
+  "SSSSSSSSSWWWWWWWPZWPPZZPPPPSSSS",
+  "SSSSSSSSSKOZZWWWPPPPPPPPPPPSSSS",
+  "SSSSSSSKOOOOOKSSPPPPPPPZZPKSSSS",
+  "SSSSSSSKKOOOOKSSPPPWWPPPPPSSSSS",
+  "SSSSSSSSSKOKSSSSSPPPPPPPKSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSKKKKSSSSSSSS"
+ ]
+}

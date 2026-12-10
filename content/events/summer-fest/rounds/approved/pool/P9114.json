@@ -1,0 +1,97 @@
+{
+ "code": "P9114",
+ "state": "free",
+ "usedBy": null,
+ "version": 1,
+ "title": "Фотоаппарат",
+ "theme": "Summer Fest — Part 2 (эксперимент 2026-12-10)",
+ "family": "Праздники и сезоны",
+ "subject": "Фотоаппарат",
+ "source": "владелец",
+ "locked": null,
+ "stages": [
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 31,
+ "h": 31,
+ "N": 961,
+ "colours": 8,
+ "volumes": {
+  "H": {
+   "cells": 448,
+   "name": "Лаванда",
+   "hex": "#B39CE3"
+  },
+  "V": {
+   "cells": 170,
+   "name": "Слива",
+   "hex": "#7851A5"
+  },
+  "F": {
+   "cells": 131,
+   "name": "Фуксия",
+   "hex": "#C8329C"
+  },
+  "N": {
+   "cells": 67,
+   "name": "Глубина",
+   "hex": "#2C5AA8"
+  },
+  "W": {
+   "cells": 52,
+   "name": "Снег",
+   "hex": "#F3F7FC"
+  },
+  "X": {
+   "cells": 49,
+   "name": "Туман",
+   "hex": "#8E959D"
+  },
+  "Y": {
+   "cells": 34,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "C": {
+   "cells": 10,
+   "name": "Жемчуг",
+   "hex": "#F5E6BD"
+  }
+ },
+ "approvedAt": "2026-12-10",
+ "rows": [
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHCCHHHH",
+  "HHHHHHHHHHHHHHHHHHHHCYCHHYYHHHH",
+  "HHHHHHHHHHHHHHHHHHHHCYCHHYYHHHH",
+  "HHHHHHHHHHHHHHHHHHHHCYCHYYHHHHH",
+  "HHHHHHHHHHHHXXXXXXHHHYHHYYHHYCH",
+  "HHHHHHHHHHHFFFFFFFFHHHHHHHHYYCH",
+  "HHHHHHHHHHXFFFFFFFFXHHHHHHYYYHH",
+  "HHHHHYYYYHFFXHHHHXFFHHHHHHHHHHH",
+  "HHHHHYYYYFFFHHHHHHFFXHHHHHHHHHH",
+  "HHHXFFFFFFFFFFFFFFFFFFFFFFFXHHH",
+  "HHXFFFFFFFFFFFFFFFFFFFFFFFFFXHH",
+  "HHFFFFFFFFFFHWWWWHXFFFYYYYFFFHH",
+  "HHFFFFFFFFXWWWHHHWWHFFYYYYFFFHH",
+  "HHFFFFFFFXWWXNNNNNHWHFFFFFFFFHH",
+  "HXVVVVVVVWWNNNXXNNNHWXFVVFFFFHH",
+  "HXVVVVVVXWXNXWWWNNNNWHVVVVVVVHH",
+  "HXVVVVVVHWNNWWWHNNNNHWVVVVVVVHH",
+  "HXVVVVVVHWNNWWHNNNNNXWFVVVVVVHH",
+  "HXVVVVVVHWNNXXNNNNNNXWFVVVVVVHH",
+  "HXVVVVVVXWNNNNNNNNNNWWVVVVVVVHH",
+  "HXVVVVVVFWHNNNNNNNNNWXVVVVVVVHH",
+  "HHVVVVVVVHWXNNNNNNNWWFVVVVVVVHH",
+  "HHVVVVVVVFWWXNNNNXWWXVVVVVVVVHH",
+  "HHVVVVVVVVFHWWWWWWWXVVVVVVVVFHH",
+  "HHXVVVVVVVVVXHWWHXVVVVVVVVVVXHH",
+  "HHHXFVVVVVVVVVVVVVVVVVVVVVFXHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+ ]
+}
