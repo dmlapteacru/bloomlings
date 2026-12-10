@@ -41,6 +41,16 @@ namespace Bloomlings.Playtest
         public static RoundContentSet LoadRounds() => RoundContentSet.Read(path => PlaytestFiles.ReadBytes(RoundPrefix + path));
 
         /// <summary>
+        /// Where a build carries an experiment's own round set for Home's event bubble (the owner, 2026-12-09: the Summer
+        /// Fest pictures, browsed without progress): <c>events/summer-fest/manifest.json</c> and its packs.
+        /// </summary>
+        public const string EventPrefix = "events/summer-fest/";
+
+        /// <summary>The experiment's round set when the build carries it (playtest/Catalog.props), else null.</summary>
+        public static RoundContentSet? LoadEvent() =>
+            PlaytestFiles.Has(EventPrefix + RoundContentManifest.FileName) ? RoundContentSet.Read(path => PlaytestFiles.ReadBytes(EventPrefix + path)) : null;
+
+        /// <summary>
         /// The legacy levels (curated L1–10 plus <c>content/catalog/levels</c>) and picture library, as the preview embeds
         /// them for its design board frames. As with <c>publish --allow-draft</c>, pictures still waiting for approval
         /// (FR-084) are used as in-memory preview copies, so this content is for previews only. Empty in the APKs.

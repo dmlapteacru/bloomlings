@@ -675,6 +675,20 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private static void SideButtons(IPainter p, ReferenceHomeRegions r, HomeLook look, DesignApp app)
         {
+            if (app.EventRounds != null)
+            {
+                // The event bubble (the owner, 2026-12-09): an empty round badge under No Ads, as the Daily Challenge's on the
+                // right, with its label; a tap opens the set's first level, browsed with ‹ ›.
+                Box box = r.SideButton(false, 0);
+                float depth = Kit.Press(p, box, true);
+                Kit.Squash(p, box, depth);
+                Box disc = HomePromo.ChallengeDisc(box);
+                BadgeDisc(p, disc);
+                BadgeLabel(p, disc, PlaytestText.T("event.summer_fest"));
+                p.PopTransform();
+                p.Hit(Kit.Touch(p, box), () => app.OpenEvent(1));
+            }
+
             if (look.DailyChallenge)
             {
                 // A floating button as the promo scenes' (the owner, 2026-10-31): the board on the round badge, its label on the pill.

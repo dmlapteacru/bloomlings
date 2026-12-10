@@ -65,6 +65,10 @@
     <AndroidAsset Include="@(RoundContentManifest)" Link="Assets/rounds/manifest.json" />
     <AndroidAsset Include="@(RoundContentLevelPack)" Link="Assets/rounds/levels/%(Filename)%(Extension)" />
     <AndroidAsset Include="@(RoundContentPicturePack)" Link="Assets/rounds/pictures/%(Filename)%(Extension)" />
+    <!-- An experiment's round set for Home's event bubble (Catalog.props), when present. -->
+    <AndroidAsset Include="@(EventContentManifest)" Link="Assets/events/summer-fest/manifest.json" />
+    <AndroidAsset Include="@(EventContentLevelPack)" Link="Assets/events/summer-fest/levels/%(Filename)%(Extension)" />
+    <AndroidAsset Include="@(EventContentPicturePack)" Link="Assets/events/summer-fest/pictures/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <!--

@@ -141,6 +141,8 @@ difficulty.hard,Hard
 difficulty.super_hard,Super Hard
 hud.pause,II
 daily.short,Challenge
+event.summer_fest,Summer Fest
+event.summer_fest_level,Summer Fest {0} / {1}
 daily.description,"A new puzzle every day, the same challenge for everyone."
 daily.reward,+{0} Petals
 daily.reward_collected,Collected

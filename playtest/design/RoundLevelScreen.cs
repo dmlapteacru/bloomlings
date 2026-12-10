@@ -48,9 +48,10 @@ namespace Bloomlings.Playtest.Design
         private bool _endSounded;
         private float _autoSince = -1f;
 
-        public RoundLevelScreen(DesignApp app, int levelNumber, RoundLevel level, RoundPicture? picture)
+        public RoundLevelScreen(DesignApp app, int levelNumber, RoundLevel level, RoundPicture? picture, RoundBrowse? browse = null)
         {
             _app = app;
+            Browse = browse;
             Level = Math.Max(1, levelNumber);
             Round = level ?? throw new ArgumentNullException(nameof(level));
             Picture = picture;
@@ -71,6 +72,12 @@ namespace Bloomlings.Playtest.Design
         }
 
         public int Level { get; }
+
+        /// <summary>
+        /// Set when the level is one of Home's event bubble's set (the owner, 2026-12-09: the Summer Fest experiment): its
+        /// number among them, browsed with ◀ ▶; no guide, no progress, no reward.
+        /// </summary>
+        public RoundBrowse? Browse { get; }
 
         /// <summary>The round level's definition.</summary>
         public RoundLevel Round { get; }
@@ -299,6 +306,11 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private void ShowIntro()
         {
+            if (Browse != null)
+            {
+                return;
+            }
+
             IReadOnlyList<GuideStep> guide = GuideTour.AtStart(Level, Meta.HasSeenDemo, Meta.Economy.IsUnlocked, Play.Timeline);
             if (guide.Count > 0)
             {
@@ -320,7 +332,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Return's guided demo: once a pod waits in a place with work left and no walker on the way.</summary>
         private void GuideWhenReady()
         {
-            if (Targeting != null || Won || Blocked)
+            if (Targeting != null || Won || Blocked || Browse != null)
             {
                 return;
             }
@@ -715,6 +727,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A won level is recorded and paid at once (closing the app during the celebration keeps it).</summary>
         private void AfterCommand()
         {
+            if (Won && Payout == null && Browse != null)
+            {
+                // An event bubble's level is only looked at: nothing is recorded or paid.
+                Payout = new WinPayout(null, null);
+            }
+
             if (Won && Payout == null)
             {
                 Payout = Meta.CompleteLevel(Level, Difficulty, Play.BoostersUsed - DemoBoosterUses) ?? new WinPayout(null, null);
@@ -730,6 +748,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Next on the win: the milestone card when this level had one, else the next level through the lotus iris.</summary>
         public void Next()
         {
+            if (Browse != null)
+            {
+                _app.OpenEvent(Browse.Index < Browse.Count ? Browse.Index + 1 : 1);
+                return;
+            }
+
             if (!ShowingMilestone && Payout?.Milestone != null)
             {
                 ShowingMilestone = true;
@@ -784,4 +808,7 @@ namespace Bloomlings.Playtest.Design
 
         public void Draw(IPainter p) => RoundPainter.Draw(p, this);
     }
+
+    /// <summary>An event bubble's level: its number <paramref name="Index"/> of <paramref name="Count"/> in the bubble's set.</summary>
+    public sealed record RoundBrowse(int Index, int Count);
 }

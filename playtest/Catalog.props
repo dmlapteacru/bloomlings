@@ -21,6 +21,20 @@
     <RoundContentLevelPack Include="$(RoundContentDir)levels/*.jsonl.gz" />
     <RoundContentPicturePack Include="$(RoundContentDir)pictures/*.jsonl.gz" />
   </ItemGroup>
+  <!--
+    An experiment's own round set for Home's event bubble (the owner, 2026-12-09): the Summer Fest pictures as levels,
+    browsed with ◀ ▶ and never counted as progress. Packed under events/summer-fest/ when its published folder exists
+    (content/experiments/summer-fest/README.md); EventContentDir names another one.
+  -->
+  <PropertyGroup>
+    <EventContentDir Condition="'$(EventContentDir)' == ''">$(MSBuildThisFileDirectory)../content/experiments/summer-fest/published/</EventContentDir>
+    <EventContentDir Condition="!HasTrailingSlash('$(EventContentDir)')">$(EventContentDir)/</EventContentDir>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(EventContentDir)manifest.json')">
+    <EventContentManifest Include="$(EventContentDir)manifest.json" />
+    <EventContentLevelPack Include="$(EventContentDir)levels/*.jsonl.gz" />
+    <EventContentPicturePack Include="$(EventContentDir)pictures/*.jsonl.gz" />
+  </ItemGroup>
   <Target Name="CheckRoundContent" BeforeTargets="PrepareForBuild">
     <Error Condition="'@(RoundContentManifest)' == ''"
            Text="No published round content in $(RoundContentDir) (manifest.json is missing). Publish it with `dotnet run --project core/src/Bloomlings.Pipeline -- rounds publish --out content/game/rounds/published`, or for local development make one from the export with `dotnet run --project playtest/check -- --publish-dev content/work/rounds-published` and build with -p:RoundContentDir=&lt;that folder's full path&gt;/" />

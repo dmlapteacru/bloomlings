@@ -157,11 +157,12 @@ namespace Bloomlings.Playtest.Design
         /// The round levels (spec 006 FR-060): the game builds' only levels; then <paramref name="content"/>'s legacy levels
         /// are never played. Null for the preview's design board frames, which still play the legacy levels.
         /// </param>
-        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null)
+        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IRoundLevelSource? eventRounds = null)
         {
             _dataFolder = dataFolder;
             Content = content;
             Rounds = rounds;
+            EventRounds = eventRounds != null && eventRounds.LevelCount > 0 ? eventRounds : null;
             Sound = sound;
             ServerClient = serverEconomy;
             _serverEconomy = serverEconomy == null ? null : new ServerEconomy(serverEconomy, OnlineRoutines.Run, activateServerEconomy);
@@ -196,6 +197,36 @@ namespace Bloomlings.Playtest.Design
         /// Null in the preview's legacy frames.
         /// </summary>
         public IRoundLevelSource? Rounds { get; }
+
+        /// <summary>
+        /// The experiment's own round set behind Home's event bubble (the owner, 2026-12-09: the Summer Fest pictures as
+        /// levels, browsed with ◀ ▶ and never counted as progress), when the build carries it.
+        /// </summary>
+        public IRoundLevelSource? EventRounds { get; }
+
+        /// <summary>Opens level <paramref name="index"/> of the event bubble's set (1-based, clamped) on the round level screen.</summary>
+        public void OpenEvent(int index)
+        {
+            if (EventRounds == null)
+            {
+                return;
+            }
+
+            int count = EventRounds.LevelCount;
+            int number = Math.Max(1, Math.Min(count, index));
+            Bloomlings.Core.Rounds.RoundLevel level = EventRounds.GetLevel(number);
+            RoundPicture? picture = null;
+            try
+            {
+                picture = EventRounds.GetPicture(level).Recolored(level.Recolor);
+            }
+            catch (Exception error) when (error is ContentIntegrityException || error is KeyNotFoundException || error is InvalidOperationException)
+            {
+            }
+
+            Sound.Play(SoundCue.Click);
+            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(number, count)));
+        }
 
         /// <summary>The round level <see cref="Screen.RoundLevel"/> plays (0 when none).</summary>
         public int RoundLevelNumber => Round?.Level ?? 0;

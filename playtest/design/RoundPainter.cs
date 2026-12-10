@@ -162,10 +162,18 @@ namespace Bloomlings.Playtest.Design
                 // The top bar (spec 005 §6.1): Pause, the level's sign, the speed pill; gone under Auto (FR-044).
                 p.PushAlpha(hud);
                 bool live = hud >= 1f;
-                Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.pause", live ? openPause : null);
-                p.Mark("ui.pause");
-                Kit.LevelPill(p, r.Sign, PlaytestText.F("common.level", NumberText.Group(s.Level)), s.Difficulty == DifficultyClass.SuperHard && badge.HasValue);
-                Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
+                if (s.Browse is RoundBrowse browse)
+                {
+                    BrowseBar(p, s, r, browse, live);
+                }
+                else
+                {
+                    Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.pause", live ? openPause : null);
+                    p.Mark("ui.pause");
+                    Kit.LevelPill(p, r.Sign, PlaytestText.F("common.level", NumberText.Group(s.Level)), s.Difficulty == DifficultyClass.SuperHard && badge.HasValue);
+                    Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
+                }
+
                 if (badge.HasValue)
                 {
                     Kit.Badge(p, r.Badge, badge.Value.Text, badge.Value.Color, badge.Value.Slot);
@@ -237,6 +245,21 @@ namespace Bloomlings.Playtest.Design
             {
                 Intro(p, s, s.UiNow - s.IntroOpenedAt);
             }
+        }
+
+        /// <summary>
+        /// The top bar of an event bubble's level (the owner, 2026-12-09): back to Home in Pause's place, ‹ and › round the
+        /// set's sign ("Summer Fest 3 / 20"), a narrower sign so both fit; no speed pill.
+        /// </summary>
+        private static void BrowseBar(IPainter p, RoundLevelScreen s, ReferenceGameplayRegions r, RoundBrowse browse, bool live)
+        {
+            Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.GoHome : null);
+            float w = r.Sign.Width / 0.42f;
+            Box sign = Box.FromCenter(r.Sign.CenterX, r.Sign.CenterY, 0.34f * w, r.Sign.Height);
+            Kit.LevelPill(p, sign, PlaytestText.F("event.summer_fest_level", browse.Index, browse.Count), false);
+            float size = 0.105f * w;
+            Kit.ArrowButton(p, r.Sign.CenterX - (0.25f * w), r.Sign.CenterY, size, false, live && browse.Index > 1 ? () => s.App.OpenEvent(browse.Index - 1) : null);
+            Kit.ArrowButton(p, r.Sign.CenterX + (0.25f * w), r.Sign.CenterY, size, true, live && browse.Index < browse.Count ? () => s.App.OpenEvent(browse.Index + 1) : null);
         }
 
         /// <summary>The full-screen win and milestone, once the win has faded in over the level (as <see cref="LevelScreen"/>).</summary>

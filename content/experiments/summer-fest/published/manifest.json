@@ -1,0 +1,291 @@
+{
+  "contentVersion": 1,
+  "engine": {
+    "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e",
+    "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+    "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
+    "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002"
+  },
+  "format": "round-content-manifest.v1",
+  "levels": [
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 1,
+      "picture": {
+        "id": "P9001",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 2,
+      "picture": {
+        "id": "P9002",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 3,
+      "picture": {
+        "id": "P9003",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 4,
+      "picture": {
+        "id": "P9004",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 5,
+      "picture": {
+        "id": "P9005",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 6,
+      "picture": {
+        "id": "P9006",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 7,
+      "picture": {
+        "id": "P9007",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 8,
+      "picture": {
+        "id": "P9008",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 9,
+      "picture": {
+        "id": "P9009",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 10,
+      "picture": {
+        "id": "P9010",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 11,
+      "picture": {
+        "id": "P9011",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 12,
+      "picture": {
+        "id": "P9012",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 13,
+      "picture": {
+        "id": "P9013",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 14,
+      "picture": {
+        "id": "P9014",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 15,
+      "picture": {
+        "id": "P9015",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 16,
+      "picture": {
+        "id": "P9016",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 17,
+      "picture": {
+        "id": "P9017",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 18,
+      "picture": {
+        "id": "P9018",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 19,
+      "picture": {
+        "id": "P9019",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 20,
+      "picture": {
+        "id": "P9020",
+        "version": 1
+      }
+    }
+  ],
+  "packs": [
+    {
+      "bytes": 6991,
+      "id": "round_levels_0001_0020",
+      "kind": "levels",
+      "levelRange": [1, 20],
+      "path": "levels/round_levels_0001_0020.jsonl.gz",
+      "sha256": "4590c895001f1819fdb85adfa4b0e66bb2f4d5341b3236595e43b42287a219f9"
+    },
+    {
+      "bytes": 4993,
+      "id": "round_pictures",
+      "kind": "pictures",
+      "path": "pictures/round_pictures.jsonl.gz",
+      "sha256": "d760631dfb9b66019c0fa7c13e145447a7d5abb4c18319a0c6bdf59f2537c091"
+    }
+  ],
+  "pictures": [
+    {
+      "id": "P9001",
+      "version": 1
+    },
+    {
+      "id": "P9002",
+      "version": 1
+    },
+    {
+      "id": "P9003",
+      "version": 1
+    },
+    {
+      "id": "P9004",
+      "version": 1
+    },
+    {
+      "id": "P9005",
+      "version": 1
+    },
+    {
+      "id": "P9006",
+      "version": 1
+    },
+    {
+      "id": "P9007",
+      "version": 1
+    },
+    {
+      "id": "P9008",
+      "version": 1
+    },
+    {
+      "id": "P9009",
+      "version": 1
+    },
+    {
+      "id": "P9010",
+      "version": 1
+    },
+    {
+      "id": "P9011",
+      "version": 1
+    },
+    {
+      "id": "P9012",
+      "version": 1
+    },
+    {
+      "id": "P9013",
+      "version": 1
+    },
+    {
+      "id": "P9014",
+      "version": 1
+    },
+    {
+      "id": "P9015",
+      "version": 1
+    },
+    {
+      "id": "P9016",
+      "version": 1
+    },
+    {
+      "id": "P9017",
+      "version": 1
+    },
+    {
+      "id": "P9018",
+      "version": 1
+    },
+    {
+      "id": "P9019",
+      "version": 1
+    },
+    {
+      "id": "P9020",
+      "version": 1
+    }
+  ]
+}
