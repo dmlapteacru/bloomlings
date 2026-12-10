@@ -55,10 +55,10 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
   for(const c of all){const why=okBut(c)||(c.random.borderline&&!bank[id].includes(c)?'на границе класса':null);if(why)refused[why]=(refused[why]||0)+1;}}
  const left=order.filter(id=>bank[id].length),N=left.length,hardIds=new Set(left.filter(id=>bank[id].some(c=>c.random.cls==='Hard')));
  // the owner's large scenes (2026-12-10: "mix them so it is interesting"): a picture over 1400 cells is large; the large
- // ones are spread evenly over the Normal positions after the first (wantLarge), each kind keeping its own sheet order
+ // ones are spread evenly over the Normal positions from the third (wantLarge), each kind keeping its own sheet order
  const cellsOf=id=>{const r=readJSON(path.join(PIC,id+'.json')).rows;return r.join('').replace(/[^A-Za-z]/g,'').length;};
  const large=new Set(left.filter(id=>cellsOf(id)>1400)),kindOrder=k=>left.filter(id=>large.has(id)===k);
- const normals=[];for(let n=2;n<=N;n++)if(n%every!==0)normals.push(n);
+ const normals=[];for(let n=3;n<=N;n++)if(n%every!==0)normals.push(n);
  const wantLarge=new Set();{const B=Math.min(large.size,normals.length);for(let i=0;i<B;i++)wantLarge.add(normals[Math.min(normals.length-1,Math.floor((i+0.5)*normals.length/B))]);}
  const used=new Set(),out=[];let hardsMissed=0;
  for(let n=1;n<=N;n++){let cls=n%every===0?'Hard':'Normal';
@@ -72,6 +72,8 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
    const ko=kindOrder(large.has(id)),first=ko.findIndex(x=>!used.has(x));
    for(const c of bank[id]){if(c.random.cls!==cls)continue;const s=c.random.share,ty=types(c);let sc=Math.max(0,ko.indexOf(id)-first)*0.6;
     if(large.has(id)!==wantLarge.has(n))sc+=8;if(large.has(id)&&prev&&large.has(prev.picture))sc+=3;
+    // keep to the schedule: the large scenes falling behind (or running ahead of) the even spread cost more each step
+    {const due=[...wantLarge].filter(x=>x<=n).length,done=out.filter(x=>large.has(x.picture)).length+(large.has(id)?1:0);sc+=Math.abs(due-done)>1?6*(Math.abs(due-done)-1):0;}
     if(!wantHard&&hardIds.has(id)&&freeHard<=hardsLeft)sc+=6;
     if(n===1&&ty.length)sc+=20;
     if(cls==='Normal')sc+=gentle?(s<0.75?(0.75-s)*40:s>0.95?(s-0.95)*40:0):(s<0.5?(0.5-s)*40:s>0.8?(s-0.8)*20:0);
@@ -82,6 +84,8 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
     if(prev&&prev.recipe===c.recipe)sc+=3;
     const lastN=out.slice(-3).filter(x=>x.cls==='Normal');if(cls==='Normal'&&n>1&&!ty.length&&lastN.some(x=>x.recipe==='none'))sc+=4;
     if(cls==='Hard'&&!ty.length)sc+=10;
+    // a picture that has only Hard candidates can go nowhere else: it takes a Hard position in the second half
+    if(wantHard&&!bank[id].some(x=>x.random.cls==='Normal'))sc+=n<N/2?4:-12;
     if(!best||sc<best.sc)best={sc,c};}}
   if(!best){console.error(`позиция ${n} (${cls}): нет кандидата`);continue;}
   const c=best.c;used.add(c.picture);

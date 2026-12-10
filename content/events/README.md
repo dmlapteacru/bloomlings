@@ -22,9 +22,16 @@ from the sheets cell by cell (`src/large-scenes.mjs`, `palette-large.json`; ever
 each colour moved at most 10 from the sheet's). The owner chose them in full size and every picture in the series:
 17 §2 as amended on 2026-12-10, the engine and the game take boards up to 64×64 (`RoundLevel.MaxSide`,
 `RoundPicture.MaxSide` 60, `rules.cjs` validate), the pod budget over 1400 cells is W/62–W/40 (`lib.mjs budget`). Such
-a level plays about 15–25 minutes. The large scenes are built as Normal only (a Hard that long would be punishing; the
-small pictures fill the Hard positions), and the series mixes them with the small pictures: the large ones are spread
-evenly over the Normal positions after the first, each kind keeping its sheet order.
+a level plays about 30–43 minutes at ×1 (15–22 at ×2; the saved solution's end time). The large scenes are built as
+Normal (a Hard that long would be punishing; the small pictures fill the Hard positions; Summer Fest's P9123 measures
+only Hard and stands at a Hard position in the second half), and the series mixes them with the small pictures: the large
+ones are spread evenly over the Normal positions from the third, each kind keeping its sheet order. A candidate whose
+random test straddles a class border (Wilson interval) is used only when its picture has no other, marked "~" in the
+report.
+
+Eight scenes measure only Super Hard (6–16 % random wins whatever the mechanics) and stay out of the series: Sweet Hearts
+P9232, P9243, P9251, P9253; Egg Trail P9336, P9342, P9346; Summer Fest P9135. So the series are 51 (Valentine),
+52 (Easter) and 64 (Summer Fest) levels.
 
 ## An event's folder
 

@@ -22,8 +22,8 @@
     "board": {
       "type": "object", "additionalProperties": false, "required": ["w", "h", "rowsBottomFirst", "entries"],
       "properties": {
-        "w": {"type": "integer", "minimum": 7, "maximum": 48},
-        "h": {"type": "integer", "minimum": 8, "maximum": 48},
+        "w": {"type": "integer", "minimum": 7, "maximum": 64},
+        "h": {"type": "integer", "minimum": 8, "maximum": 64},
         "rowsBottomFirst": {"type": "array", "items": {"type": "string", "pattern": "^[GPBACDVYOLMRKNSETUFHXWZJ.#]+$"}},
         "entries": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}},
         "hero": {
