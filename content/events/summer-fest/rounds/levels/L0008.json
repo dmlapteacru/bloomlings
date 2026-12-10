@@ -4,15 +4,15 @@
  "intro": null,
  "gen": "2026-11-07",
  "picture": "P9003",
- "candidate": "P9003-Nnone-g1107-0",
- "recipe": "none",
+ "candidate": "P9003-Nhidden-g1107-0",
+ "recipe": "hidden",
  "N": 625,
  "W": 625,
  "colours": 8,
  "P": 21,
  "columns": 3,
  "linked": 0,
- "hidden": 0,
+ "hidden": 3,
  "random": {
   "runs": 100,
   "wins": 70,
@@ -122,8 +122,11 @@
   }
  },
  "fairness": {
+  "checked": 5,
+  "unfair": 0,
+  "unknown": 0,
   "fair": true,
-  "checked": 0
+  "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
  },
  "strategies": {
   "left-to-right|left": true,
@@ -190,13 +193,35 @@
   "lastLaunchAtW": 92,
   "seconds": 297.8
  },
- "dosePos": null,
+ "dosePos": 0.5,
  "checks": {
   "forced": 0.08,
   "opening": null,
   "hold": true,
   "greedyLoses": false,
-  "hiddenMatters": null,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 4,
+     "revealAt": 1,
+     "gap": 0,
+     "newColour": false
+    },
+    {
+     "pod": 19,
+     "revealAt": 2,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 14,
+     "revealAt": 9,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
@@ -283,7 +308,8 @@
    },
    {
     "color": "C",
-    "count": 54
+    "count": 54,
+    "mystery": "depth"
    },
    {
     "color": "C",
@@ -323,7 +349,8 @@
    },
    {
     "color": "R",
-    "count": 16
+    "count": 16,
+    "mystery": "depth"
    },
    {
     "color": "Z",
@@ -343,7 +370,8 @@
    },
    {
     "color": "Y",
-    "count": 14
+    "count": 14,
+    "mystery": "depth"
    },
    {
     "color": "Y",
@@ -379,7 +407,7 @@
     6
    ]
   ],
-  "recipe": "none",
+  "recipe": "hidden",
   "difficulty": "Normal"
  }
 }

@@ -28,7 +28,7 @@
           "id": "balloon",
           "title": "album.object.cupid_post.balloon",
           "picture": "P9228",
-          "levelHint": 42,
+          "levelHint": 26,
           "layer": "valentine-cupid_post-balloon",
           "rect": [
             228,
@@ -41,7 +41,7 @@
           "id": "mailbox",
           "title": "album.object.cupid_post.mailbox",
           "picture": "P9227",
-          "levelHint": 39,
+          "levelHint": 18,
           "layer": "valentine-cupid_post-mailbox",
           "rect": [
             428,
@@ -54,7 +54,7 @@
           "id": "letter",
           "title": "album.object.cupid_post.letter",
           "picture": "P9205",
-          "levelHint": 15,
+          "levelHint": 5,
           "layer": "valentine-cupid_post-letter",
           "rect": [
             307,
@@ -67,7 +67,7 @@
           "id": "rose",
           "title": "album.object.cupid_post.rose",
           "picture": "P9206",
-          "levelHint": 4,
+          "levelHint": 12,
           "layer": "valentine-cupid_post-rose",
           "rect": [
             0,
@@ -100,7 +100,7 @@
           "id": "tree",
           "title": "album.object.romantic_celebration.tree",
           "picture": "P9224",
-          "levelHint": 40,
+          "levelHint": 45,
           "layer": "valentine-romantic_celebration-tree",
           "rect": [
             467,
@@ -113,7 +113,7 @@
           "id": "swans",
           "title": "album.object.romantic_celebration.swans",
           "picture": "P9219",
-          "levelHint": 28,
+          "levelHint": 31,
           "layer": "valentine-romantic_celebration-swans",
           "rect": [
             139,
@@ -126,7 +126,7 @@
           "id": "glasses",
           "title": "album.object.romantic_celebration.glasses",
           "picture": "P9223",
-          "levelHint": 35,
+          "levelHint": 40,
           "layer": "valentine-romantic_celebration-glasses",
           "rect": [
             112,

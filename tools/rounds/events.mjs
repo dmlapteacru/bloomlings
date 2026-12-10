@@ -57,7 +57,12 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  // the owner's large scenes (2026-12-10: "mix them so it is interesting"): a picture over 1400 cells is large; the large
  // ones are spread evenly over the Normal positions from the third (wantLarge), each kind keeping its own sheet order
  const cellsOf=id=>{const r=readJSON(path.join(PIC,id+'.json')).rows;return r.join('').replace(/[^A-Za-z]/g,'').length;};
- const large=new Set(left.filter(id=>cellsOf(id)>1400)),kindOrder=k=>left.filter(id=>large.has(id)===k);
+ // the event's two album scenes (content/events/<event>/scenes/, the owner, 2026-12-10: "rearrange the levels"): their 8
+ // objects open on the levels of their pictures, so those pictures are due evenly, the first scene's by the middle of the
+ // series and the second's by its end (object j of 8 at about (j+1)·N/8); they keep out of the sheet order
+ const sceneCat=readJSON(path.join(EV,'scenes',`album-${event}.json`),{scenes:[]}),scenePics=sceneCat.scenes.flatMap(sc=>sc.objects.map(o=>o.picture).sort((x,y)=>order.indexOf(x)-order.indexOf(y))).filter(id=>left.includes(id));
+ const dueAt=new Map(scenePics.map((id,j)=>[id,Math.max(2,Math.round((j+1)*N/scenePics.length))]));
+ const large=new Set(left.filter(id=>cellsOf(id)>1400)),kindOrder=k=>left.filter(id=>large.has(id)===k&&!dueAt.has(id));
  const normals=[];for(let n=3;n<=N;n++)if(n%every!==0)normals.push(n);
  const wantLarge=new Set();{const B=Math.min(large.size,normals.length);for(let i=0;i<B;i++)wantLarge.add(normals[Math.min(normals.length-1,Math.floor((i+0.5)*normals.length/B))]);}
  const used=new Set(),out=[];let hardsMissed=0;
@@ -70,11 +75,13 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
    // keep Hard pictures for Hard positions while enough are left for the Hard positions still to come
    const hardsLeft=Math.floor(N/every)-Math.floor(n/every)+(wantHard?1:0),freeHard=[...hardIds].filter(x=>!used.has(x)).length;
    const ko=kindOrder(large.has(id)),first=ko.findIndex(x=>!used.has(x));
-   for(const c of bank[id]){if(c.random.cls!==cls)continue;const s=c.random.share,ty=types(c);let sc=Math.max(0,ko.indexOf(id)-first)*0.6;
+   for(const c of bank[id]){if(c.random.cls!==cls)continue;const s=c.random.share,ty=types(c);let sc=dueAt.has(id)?0:Math.max(0,ko.indexOf(id)-first)*0.6;
+    // a scene object waits for its due level, then goes first, more so the later it gets
+    if(dueAt.has(id)){const d=dueAt.get(id);sc+=n<d-1?30:-12-2*Math.max(0,n-d);}
     if(large.has(id)!==wantLarge.has(n))sc+=8;if(large.has(id)&&prev&&large.has(prev.picture))sc+=3;
     // keep to the schedule: the large scenes falling behind (or running ahead of) the even spread cost more each step
     {const due=[...wantLarge].filter(x=>x<=n).length,done=out.filter(x=>large.has(x.picture)).length+(large.has(id)?1:0);sc+=Math.abs(due-done)>1?6*(Math.abs(due-done)-1):0;}
-    if(!wantHard&&hardIds.has(id)&&freeHard<=hardsLeft)sc+=6;
+    if(!wantHard&&hardIds.has(id)&&freeHard<=hardsLeft)sc+=dueAt.has(id)?24:6;
     if(n===1&&ty.length)sc+=20;
     if(cls==='Normal')sc+=gentle?(s<0.75?(0.75-s)*40:s>0.95?(s-0.95)*40:0):(s<0.5?(0.5-s)*40:s>0.8?(s-0.8)*20:0);
     else sc+=c.inZone?0:2;
@@ -94,14 +101,17 @@ function series(){const every=+arg('--hard-every',5),order=cfg.pictures,bank={},
  for(const x of out){const c=x.c;
   writeJSON(path.join(LEV,lid(x.n)+'.json'),{level:x.n,cls:x.cls,intro:null,...(c.breather?{breather:true}:{}),...(c.gen?{gen:c.gen}:{}),picture:c.picture,candidate:c.id,recipe:c.recipe,N:c.N,W:c.W,colours:c.colours,P:c.P,columns:c.columns,linked:c.linked,hidden:c.hidden,...(c.cells!=null?{cells:c.cells}:{}),...(c.latches!=null?{latches:c.latches}:{}),random:c.random,solution:c.solution,fairness:c.fairness,strategies:c.strategies,rhythm:c.rhythm,dosePos:c.dosePos??null,checks:c.checks,engine:c.engine,event:event,definition:{...c.level,id:x.n,difficulty:x.cls}});}
  const missing=order.filter(id=>!used.has(id));
- writeJSON(path.join(EV,'series.json'),{event,title:cfg.title,rule:`Hard every ${every}th, Normal otherwise; mechanics ${[...ALLOWED].join(', ')}`,levels:out.map(x=>({level:x.n,class:x.cls,picture:x.picture,title:readJSON(path.join(PIC,x.picture+'.json')).title,candidate:x.candidate,recipe:x.recipe,randomShare:x.share,runs:x.runs,closestShades:{pair:x.closest.pair,deltaE2000:+x.closest.de.toFixed(1)}})),hardPositionsWithoutHard:hardsMissed,picturesLeftOut:missing,refusedCandidates:refused});
+ const sceneAt=sceneCat.scenes.map(sc=>({scene:sc.id,levels:sc.objects.map(o=>{const x=out.find(y=>y.picture===o.picture);return x?x.n:null;})}));
+ writeJSON(path.join(EV,'series.json'),{event,title:cfg.title,rule:`Hard every ${every}th, Normal otherwise; mechanics ${[...ALLOWED].join(', ')}`,levels:out.map(x=>({level:x.n,class:x.cls,picture:x.picture,title:readJSON(path.join(PIC,x.picture+'.json')).title,candidate:x.candidate,recipe:x.recipe,randomShare:x.share,runs:x.runs,closestShades:{pair:x.closest.pair,deltaE2000:+x.closest.de.toFixed(1)}})),hardPositionsWithoutHard:hardsMissed,picturesLeftOut:missing,scenes:sceneAt,refusedCandidates:refused});
  const ru={none:'—',hidden:'скрытые поды',links:'связки',cells:'скрытые клетки',latch:'засов с ключом'};
  const lines=[`# ${cfg.title}: серия уровней ивента`,'',`Правило владельца (2026-12-10): Normal и Hard, только общие механики (скрытые поды, связки, скрытые клетки, засов с ключом), без моста, канала и створок. Hard на каждой ${every}-й позиции, мягкий Normal (75 %+ в случайном тесте) первым и после каждого Hard.`,'',
   `Уровней: ${out.length} (Normal ${out.filter(x=>x.cls==='Normal').length}, Hard ${out.filter(x=>x.cls==='Hard').length}).`+(hardsMissed?` Позиций Hard без Hard-кандидата (стали Normal): ${hardsMissed}.`:'')+(missing.length?` Картинки без принятого кандидата: ${missing.join(', ')}.`:''),'',
+  `Сцены Альбома (предмет открывается уровнем своей картинки; первая сцена — к середине серии, вторая — к концу): ${sceneAt.map(x=>x.scene+' — '+x.levels.join(', ')).join('; ')}.`,'',
   `Большие сцены (больше 1400 клеток): ${out.filter(x=>x.N>1400).length}, разнесены по Normal-позициям. «~» — результат у границы класса (интервал Уилсона пересекает 50 %): взят, только когда у картинки нет другого кандидата.`,'',
   '| № | Класс | Картинка | Клеток | Цветов | Подов | Механики | Случайный тест | Ближайшие оттенки |','|---:|---|---|---:|---:|---:|---|---:|---|'];
  for(const x of out)lines.push(`| ${x.n} | ${x.cls} | ${x.picture} ${readJSON(path.join(PIC,x.picture+'.json')).title} | ${x.N} | ${x.colours} | ${x.P} | ${types(x.c).map(t=>ru[t]).join(' + ')||'—'} | ${Math.round(x.share*100)} % (${x.runs})${x.c.random.borderline?' ~':''} | ${x.closest.pair} ${x.closest.de.toFixed(1)} |`);
  fs.writeFileSync(path.join(EV,'report.md'),lines.join('\n')+'\n');
+ for(const x of sceneAt)console.log('сцена',x.scene,x.levels.join(' '));
  console.log(`${event}: ${out.length} уровней, Hard ${out.filter(x=>x.cls==='Hard').length}`+(hardsMissed?`, Hard-позиций без Hard ${hardsMissed}`:'')+(missing.length?`, без кандидата: ${missing.join(' ')}`:''));
  for(const x of out)console.log(lid(x.n),x.cls.padEnd(6),x.picture,x.recipe.padEnd(14),Math.round(x.share*100)+' %');}
 

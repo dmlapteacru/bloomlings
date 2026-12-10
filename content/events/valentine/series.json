@@ -48,28 +48,28 @@
   {
    "level": 4,
    "class": "Normal",
-   "picture": "P9206",
-   "title": "Роза",
-   "candidate": "P9206-Nlinks+cells-g1107-5",
-   "recipe": "links+cells",
-   "randomShare": 0.64,
-   "runs": 100,
+   "picture": "P9207",
+   "title": "Букет сердец",
+   "candidate": "P9207-Nhidden-g1107-0",
+   "recipe": "hidden",
+   "randomShare": 0.618,
+   "runs": 400,
    "closestShades": {
-    "pair": "RK",
-    "deltaE2000": 31.7
+    "pair": "KP",
+    "deltaE2000": 16.2
    }
   },
   {
    "level": 5,
    "class": "Hard",
-   "picture": "P9207",
-   "title": "Букет сердец",
-   "candidate": "P9207-Hlinks+hidden-g1107-a-12",
-   "recipe": "links+hidden",
-   "randomShare": 0.3,
+   "picture": "P9205",
+   "title": "Валентинка",
+   "candidate": "P9205-Hlinks+cells-g1107-a-8",
+   "recipe": "links+cells",
+   "randomShare": 0.32,
    "runs": 100,
    "closestShades": {
-    "pair": "KP",
+    "pair": "HK",
     "deltaE2000": 16.2
    }
   },
@@ -160,10 +160,38 @@
   {
    "level": 12,
    "class": "Normal",
+   "picture": "P9206",
+   "title": "Роза",
+   "candidate": "P9206-Nlinks+cells-g1107-5",
+   "recipe": "links+cells",
+   "randomShare": 0.64,
+   "runs": 100,
+   "closestShades": {
+    "pair": "RK",
+    "deltaE2000": 31.7
+   }
+  },
+  {
+   "level": 13,
+   "class": "Normal",
+   "picture": "P9237",
+   "title": "Десерт при свечах",
+   "candidate": "P9237-Nhidden-g1107-1",
+   "recipe": "hidden",
+   "randomShare": 0.65,
+   "runs": 100,
+   "closestShades": {
+    "pair": "RP",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 14,
+   "class": "Normal",
    "picture": "P9204",
    "title": "Подарок-сердце",
-   "candidate": "P9204-Nhidden-g1107-br-0",
-   "recipe": "hidden",
+   "candidate": "P9204-Ncells-g1107-br-0",
+   "recipe": "cells",
    "randomShare": 0.92,
    "runs": 100,
    "closestShades": {
@@ -172,45 +200,17 @@
    }
   },
   {
-   "level": 13,
-   "class": "Normal",
-   "picture": "P9236",
-   "title": "Мишка у окна",
-   "candidate": "P9236-Nlinks+hidden-g1107-1",
-   "recipe": "links+hidden",
-   "randomShare": 0.553,
-   "runs": 400,
-   "closestShades": {
-    "pair": "FR",
-    "deltaE2000": 16
-   }
-  },
-  {
-   "level": 14,
-   "class": "Normal",
+   "level": 15,
+   "class": "Hard",
    "picture": "P9210",
    "title": "Две свечи",
-   "candidate": "P9210-Nlatch+links-g1107-3",
-   "recipe": "latch+links",
-   "randomShare": 0.77,
-   "runs": 100,
+   "candidate": "P9210-Hlinks+hidden-g1107-a-5",
+   "recipe": "links+hidden",
+   "randomShare": 0.388,
+   "runs": 400,
    "closestShades": {
     "pair": "PR",
     "deltaE2000": 16.5
-   }
-  },
-  {
-   "level": 15,
-   "class": "Hard",
-   "picture": "P9205",
-   "title": "Валентинка",
-   "candidate": "P9205-Hlinks+cells-g1107-a-8",
-   "recipe": "links+cells",
-   "randomShare": 0.32,
-   "runs": 100,
-   "closestShades": {
-    "pair": "HK",
-    "deltaE2000": 16.2
    }
   },
   {
@@ -244,29 +244,29 @@
   {
    "level": 18,
    "class": "Normal",
-   "picture": "P9237",
-   "title": "Десерт при свечах",
-   "candidate": "P9237-Nhidden-g1107-1",
-   "recipe": "hidden",
-   "randomShare": 0.65,
+   "picture": "P9227",
+   "title": "Почтовый ящик",
+   "candidate": "P9227-Nlinks+hidden-g1107-6",
+   "recipe": "links+hidden",
+   "randomShare": 0.64,
    "runs": 100,
    "closestShades": {
-    "pair": "RP",
-    "deltaE2000": 16.1
+    "pair": "RF",
+    "deltaE2000": 16
    }
   },
   {
    "level": 19,
    "class": "Normal",
-   "picture": "P9239",
-   "title": "Балкон на закате",
-   "candidate": "P9239-Nlinks+cells-g1107-0",
-   "recipe": "links+cells",
-   "randomShare": 0.57,
-   "runs": 400,
+   "picture": "P9241",
+   "title": "Фонтан-сердце",
+   "candidate": "P9241-Nhidden-g1107-1",
+   "recipe": "hidden",
+   "randomShare": 0.6,
+   "runs": 100,
    "closestShades": {
-    "pair": "PH",
-    "deltaE2000": 16
+    "pair": "SB",
+    "deltaE2000": 16.1
    }
   },
   {
@@ -300,15 +300,15 @@
   {
    "level": 22,
    "class": "Normal",
-   "picture": "P9241",
-   "title": "Фонтан-сердце",
-   "candidate": "P9241-Nhidden-g1107-1",
-   "recipe": "hidden",
-   "randomShare": 0.6,
-   "runs": 100,
+   "picture": "P9236",
+   "title": "Мишка у окна",
+   "candidate": "P9236-Nlinks+hidden-g1107-1",
+   "recipe": "links+hidden",
+   "randomShare": 0.553,
+   "runs": 400,
    "closestShades": {
-    "pair": "SB",
-    "deltaE2000": 16.1
+    "pair": "FR",
+    "deltaE2000": 16
    }
   },
   {
@@ -328,6 +328,48 @@
   {
    "level": 24,
    "class": "Normal",
+   "picture": "P9239",
+   "title": "Балкон на закате",
+   "candidate": "P9239-Nlinks+cells-g1107-0",
+   "recipe": "links+cells",
+   "randomShare": 0.57,
+   "runs": 400,
+   "closestShades": {
+    "pair": "PH",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 25,
+   "class": "Hard",
+   "picture": "P9217",
+   "title": "Влюблённые птички",
+   "candidate": "P9217-Hlinks-g1107-a-3",
+   "recipe": "links",
+   "randomShare": 0.248,
+   "runs": 400,
+   "closestShades": {
+    "pair": "PR",
+    "deltaE2000": 16.3
+   }
+  },
+  {
+   "level": 26,
+   "class": "Normal",
+   "picture": "P9228",
+   "title": "Воздушный шар",
+   "candidate": "P9228-Nnone-g1107-0",
+   "recipe": "none",
+   "randomShare": 0.74,
+   "runs": 100,
+   "closestShades": {
+    "pair": "SW",
+    "deltaE2000": 17.1
+   }
+  },
+  {
+   "level": 27,
+   "class": "Normal",
    "picture": "P9244",
    "title": "Валентинова спальня",
    "candidate": "P9244-Nlatch-g1107-1",
@@ -340,26 +382,12 @@
    }
   },
   {
-   "level": 25,
-   "class": "Hard",
-   "picture": "P9217",
-   "title": "Влюблённые птички",
-   "candidate": "P9217-Hlinks+cells-g1107-a-3",
-   "recipe": "links+cells",
-   "randomShare": 0.248,
-   "runs": 400,
-   "closestShades": {
-    "pair": "PR",
-    "deltaE2000": 16.3
-   }
-  },
-  {
-   "level": 26,
+   "level": 28,
    "class": "Normal",
    "picture": "P9212",
    "title": "Лук Купидона",
-   "candidate": "P9212-Nnone-g1107-br-0",
-   "recipe": "none",
+   "candidate": "P9212-Nlinks-g1107-br-1",
+   "recipe": "links",
    "randomShare": 1,
    "runs": 100,
    "closestShades": {
@@ -368,7 +396,7 @@
    }
   },
   {
-   "level": 27,
+   "level": 29,
    "class": "Normal",
    "picture": "P9242",
    "title": "Какао на двоих",
@@ -378,34 +406,6 @@
    "runs": 100,
    "closestShades": {
     "pair": "FR",
-    "deltaE2000": 16.1
-   }
-  },
-  {
-   "level": 28,
-   "class": "Normal",
-   "picture": "P9219",
-   "title": "Два лебедя",
-   "candidate": "P9219-Ncells-g1107-br-0",
-   "recipe": "cells",
-   "randomShare": 0.86,
-   "runs": 100,
-   "closestShades": {
-    "pair": "SW",
-    "deltaE2000": 18.9
-   }
-  },
-  {
-   "level": 29,
-   "class": "Normal",
-   "picture": "P9245",
-   "title": "Шоколадная лавка",
-   "candidate": "P9245-Nhidden-g1107-1",
-   "recipe": "hidden",
-   "randomShare": 0.64,
-   "runs": 100,
-   "closestShades": {
-    "pair": "AR",
     "deltaE2000": 16.1
    }
   },
@@ -426,19 +426,47 @@
   {
    "level": 31,
    "class": "Normal",
-   "picture": "P9215",
-   "title": "Леденец-сердце",
-   "candidate": "P9215-Nlinks-g1107-br-2",
-   "recipe": "links",
-   "randomShare": 0.98,
+   "picture": "P9219",
+   "title": "Два лебедя",
+   "candidate": "P9219-Nnone-g1107-br-0",
+   "recipe": "none",
+   "randomShare": 0.86,
    "runs": 100,
    "closestShades": {
-    "pair": "KP",
-    "deltaE2000": 16.1
+    "pair": "SW",
+    "deltaE2000": 18.9
    }
   },
   {
    "level": 32,
+   "class": "Normal",
+   "picture": "P9245",
+   "title": "Шоколадная лавка",
+   "candidate": "P9245-Nhidden-g1107-1",
+   "recipe": "hidden",
+   "randomShare": 0.64,
+   "runs": 100,
+   "closestShades": {
+    "pair": "AR",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 33,
+   "class": "Normal",
+   "picture": "P9221",
+   "title": "Сердце-пазл",
+   "candidate": "P9221-Ncells-g1107-br-0",
+   "recipe": "cells",
+   "randomShare": 0.84,
+   "runs": 100,
+   "closestShades": {
+    "pair": "HK",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 34,
    "class": "Normal",
    "picture": "P9238",
    "title": "Скамейка в розовом саду",
@@ -452,175 +480,7 @@
    }
   },
   {
-   "level": 33,
-   "class": "Normal",
-   "picture": "P9218",
-   "title": "Котики-силуэты",
-   "candidate": "P9218-Nlinks+cells-g1107-a-1",
-   "recipe": "links+cells",
-   "randomShare": 0.86,
-   "runs": 100,
-   "closestShades": {
-    "pair": "CW",
-    "deltaE2000": 16.3
-   }
-  },
-  {
-   "level": 34,
-   "class": "Normal",
-   "picture": "P9246",
-   "title": "Качели в цвету",
-   "candidate": "P9246-Nlatch+links-g1107-0",
-   "recipe": "latch+links",
-   "randomShare": 0.61,
-   "runs": 100,
-   "closestShades": {
-    "pair": "PK",
-    "deltaE2000": 16.2
-   }
-  },
-  {
    "level": 35,
-   "class": "Hard",
-   "picture": "P9223",
-   "title": "Два бокала",
-   "candidate": "P9223-Hlinks+cells-g1107-a-13",
-   "recipe": "links+cells",
-   "randomShare": 0.245,
-   "runs": 400,
-   "closestShades": {
-    "pair": "KW",
-    "deltaE2000": 17.3
-   }
-  },
-  {
-   "level": 36,
-   "class": "Normal",
-   "picture": "P9247",
-   "title": "Валентинова ярмарка",
-   "candidate": "P9247-Nnone-g1107-1",
-   "recipe": "none",
-   "randomShare": 0.8,
-   "runs": 100,
-   "closestShades": {
-    "pair": "KP",
-    "deltaE2000": 16
-   }
-  },
-  {
-   "level": 37,
-   "class": "Normal",
-   "picture": "P9221",
-   "title": "Сердце-пазл",
-   "candidate": "P9221-Nhidden-g1107-br-0",
-   "recipe": "hidden",
-   "randomShare": 0.84,
-   "runs": 100,
-   "closestShades": {
-    "pair": "HK",
-    "deltaE2000": 16
-   }
-  },
-  {
-   "level": 38,
-   "class": "Normal",
-   "picture": "P9252",
-   "title": "Кольцо и свечи",
-   "candidate": "P9252-Ncells-g1107-1",
-   "recipe": "cells",
-   "randomShare": 0.623,
-   "runs": 400,
-   "closestShades": {
-    "pair": "RF",
-    "deltaE2000": 16
-   }
-  },
-  {
-   "level": 39,
-   "class": "Normal",
-   "picture": "P9227",
-   "title": "Почтовый ящик",
-   "candidate": "P9227-Nlinks+hidden-g1107-6",
-   "recipe": "links+hidden",
-   "randomShare": 0.64,
-   "runs": 100,
-   "closestShades": {
-    "pair": "RF",
-    "deltaE2000": 16
-   }
-  },
-  {
-   "level": 40,
-   "class": "Hard",
-   "picture": "P9224",
-   "title": "Дерево любви",
-   "candidate": "P9224-Hlatch+hidden-g1107-a-4",
-   "recipe": "latch+hidden",
-   "randomShare": 0.27,
-   "runs": 400,
-   "closestShades": {
-    "pair": "RK",
-    "deltaE2000": 26.3
-   }
-  },
-  {
-   "level": 41,
-   "class": "Normal",
-   "picture": "P9250",
-   "title": "Снежный домик",
-   "candidate": "P9250-Nnone-g1107-1",
-   "recipe": "none",
-   "randomShare": 0.89,
-   "runs": 100,
-   "closestShades": {
-    "pair": "HW",
-    "deltaE2000": 16.6
-   }
-  },
-  {
-   "level": 42,
-   "class": "Normal",
-   "picture": "P9228",
-   "title": "Воздушный шар",
-   "candidate": "P9228-Nlatch+links-g1107-0",
-   "recipe": "latch+links",
-   "randomShare": 0.65,
-   "runs": 100,
-   "closestShades": {
-    "pair": "SW",
-    "deltaE2000": 17.1
-   }
-  },
-  {
-   "level": 43,
-   "class": "Normal",
-   "picture": "P9248",
-   "title": "Мостик с лебедями",
-   "candidate": "P9248-Nhidden-g1107-1",
-   "recipe": "hidden",
-   "randomShare": 0.67,
-   "runs": 100,
-   "closestShades": {
-    "pair": "MD",
-    "deltaE2000": 16.4
-   }
-  },
-  {
-   "level": 44,
-   "class": "Normal",
-   "picture": "P9229",
-   "title": "Парные варежки",
-   "candidate": "P9229-Nlatch-g1107-a-1",
-   "recipe": "latch",
-   "randomShare": 0.61,
-   "runs": 100,
-   "closestShades": {
-    "pair": "RP",
-    "deltaE2000": 16.5
-   }
-  },
-  {
-   "level": 45,
    "class": "Hard",
    "picture": "P9225",
    "title": "Баночка с сердцами",
@@ -634,17 +494,157 @@
    }
   },
   {
-   "level": 46,
+   "level": 36,
    "class": "Normal",
-   "picture": "P9255",
-   "title": "Терраса под луной",
-   "candidate": "P9255-Nnone-g1107-1",
-   "recipe": "none",
-   "randomShare": 0.69,
+   "picture": "P9248",
+   "title": "Мостик с лебедями",
+   "candidate": "P9248-Nhidden-g1107-1",
+   "recipe": "hidden",
+   "randomShare": 0.67,
    "runs": 100,
    "closestShades": {
-    "pair": "VN",
+    "pair": "MD",
+    "deltaE2000": 16.4
+   }
+  },
+  {
+   "level": 37,
+   "class": "Normal",
+   "picture": "P9218",
+   "title": "Котики-силуэты",
+   "candidate": "P9218-Nlinks+cells-g1107-a-1",
+   "recipe": "links+cells",
+   "randomShare": 0.86,
+   "runs": 100,
+   "closestShades": {
+    "pair": "CW",
+    "deltaE2000": 16.3
+   }
+  },
+  {
+   "level": 38,
+   "class": "Normal",
+   "picture": "P9246",
+   "title": "Качели в цвету",
+   "candidate": "P9246-Nlatch+links-g1107-0",
+   "recipe": "latch+links",
+   "randomShare": 0.61,
+   "runs": 100,
+   "closestShades": {
+    "pair": "PK",
+    "deltaE2000": 16.2
+   }
+  },
+  {
+   "level": 39,
+   "class": "Normal",
+   "picture": "P9215",
+   "title": "Леденец-сердце",
+   "candidate": "P9215-Nlinks-g1107-br-2",
+   "recipe": "links",
+   "randomShare": 0.98,
+   "runs": 100,
+   "closestShades": {
+    "pair": "KP",
+    "deltaE2000": 16.1
+   }
+  },
+  {
+   "level": 40,
+   "class": "Hard",
+   "picture": "P9223",
+   "title": "Два бокала",
+   "candidate": "P9223-Hlinks+cells-g1107-a-13",
+   "recipe": "links+cells",
+   "randomShare": 0.245,
+   "runs": 400,
+   "closestShades": {
+    "pair": "KW",
+    "deltaE2000": 17.3
+   }
+  },
+  {
+   "level": 41,
+   "class": "Normal",
+   "picture": "P9247",
+   "title": "Валентинова ярмарка",
+   "candidate": "P9247-Nnone-g1107-1",
+   "recipe": "none",
+   "randomShare": 0.8,
+   "runs": 100,
+   "closestShades": {
+    "pair": "KP",
     "deltaE2000": 16
+   }
+  },
+  {
+   "level": 42,
+   "class": "Normal",
+   "picture": "P9229",
+   "title": "Парные варежки",
+   "candidate": "P9229-Nlatch-g1107-a-1",
+   "recipe": "latch",
+   "randomShare": 0.61,
+   "runs": 100,
+   "closestShades": {
+    "pair": "RP",
+    "deltaE2000": 16.5
+   }
+  },
+  {
+   "level": 43,
+   "class": "Normal",
+   "picture": "P9252",
+   "title": "Кольцо и свечи",
+   "candidate": "P9252-Ncells-g1107-1",
+   "recipe": "cells",
+   "randomShare": 0.623,
+   "runs": 400,
+   "closestShades": {
+    "pair": "RF",
+    "deltaE2000": 16
+   }
+  },
+  {
+   "level": 44,
+   "class": "Normal",
+   "picture": "P9226",
+   "title": "Луна и сердца",
+   "candidate": "P9226-Nhidden-g1107-br-0",
+   "recipe": "hidden",
+   "randomShare": 0.93,
+   "runs": 100,
+   "closestShades": {
+    "pair": "HR",
+    "deltaE2000": 36.2
+   }
+  },
+  {
+   "level": 45,
+   "class": "Hard",
+   "picture": "P9224",
+   "title": "Дерево любви",
+   "candidate": "P9224-Hlatch+hidden-g1107-a-4",
+   "recipe": "latch+hidden",
+   "randomShare": 0.27,
+   "runs": 400,
+   "closestShades": {
+    "pair": "RK",
+    "deltaE2000": 26.3
+   }
+  },
+  {
+   "level": 46,
+   "class": "Normal",
+   "picture": "P9250",
+   "title": "Снежный домик",
+   "candidate": "P9250-Nnone-g1107-1",
+   "recipe": "none",
+   "randomShare": 0.89,
+   "runs": 100,
+   "closestShades": {
+    "pair": "HW",
+    "deltaE2000": 16.6
    }
   },
   {
@@ -678,15 +678,15 @@
   {
    "level": 49,
    "class": "Normal",
-   "picture": "P9226",
-   "title": "Луна и сердца",
-   "candidate": "P9226-Nhidden-g1107-br-0",
+   "picture": "P9255",
+   "title": "Терраса под луной",
+   "candidate": "P9255-Nhidden-g1107-1",
    "recipe": "hidden",
-   "randomShare": 0.93,
+   "randomShare": 0.69,
    "runs": 100,
    "closestShades": {
-    "pair": "HR",
-    "deltaE2000": 36.2
+    "pair": "VN",
+    "deltaE2000": 16
    }
   },
   {
@@ -724,6 +724,26 @@
   "P9243",
   "P9251",
   "P9253"
+ ],
+ "scenes": [
+  {
+   "scene": "cupid_post",
+   "levels": [
+    26,
+    18,
+    5,
+    12
+   ]
+  },
+  {
+   "scene": "romantic_celebration",
+   "levels": [
+    45,
+    31,
+    40,
+    50
+   ]
+  }
  ],
  "refusedCandidates": {
   "на границе класса": 42,

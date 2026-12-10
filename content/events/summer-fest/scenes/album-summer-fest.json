@@ -28,7 +28,7 @@
           "id": "umbrella",
           "title": "album.object.sunny_beach_day.umbrella",
           "picture": "P9104",
-          "levelHint": 40,
+          "levelHint": 7,
           "layer": "summer-fest-sunny_beach_day-umbrella",
           "rect": [
             0,
@@ -41,7 +41,7 @@
           "id": "ring",
           "title": "album.object.sunny_beach_day.ring",
           "picture": "P9107",
-          "levelHint": 47,
+          "levelHint": 16,
           "layer": "summer-fest-sunny_beach_day-ring",
           "rect": [
             23,
@@ -54,7 +54,7 @@
           "id": "bucket",
           "title": "album.object.sunny_beach_day.bucket",
           "picture": "P9110",
-          "levelHint": 49,
+          "levelHint": 23,
           "layer": "summer-fest-sunny_beach_day-bucket",
           "rect": [
             546,
@@ -67,7 +67,7 @@
           "id": "cap",
           "title": "album.object.sunny_beach_day.cap",
           "picture": "P9115",
-          "levelHint": 59,
+          "levelHint": 31,
           "layer": "summer-fest-sunny_beach_day-cap",
           "rect": [
             473,
@@ -100,7 +100,7 @@
           "id": "tent",
           "title": "album.object.festival_meadow.tent",
           "picture": "P9120",
-          "levelHint": 64,
+          "levelHint": 60,
           "layer": "summer-fest-festival_meadow-tent",
           "rect": [
             269,
@@ -113,7 +113,7 @@
           "id": "cotton",
           "title": "album.object.festival_meadow.cotton",
           "picture": "P9117",
-          "levelHint": 60,
+          "levelHint": 47,
           "layer": "summer-fest-festival_meadow-cotton",
           "rect": [
             201,
@@ -126,7 +126,7 @@
           "id": "drum",
           "title": "album.object.festival_meadow.drum",
           "picture": "P9118",
-          "levelHint": 62,
+          "levelHint": 56,
           "layer": "summer-fest-festival_meadow-drum",
           "rect": [
             397,
@@ -139,7 +139,7 @@
           "id": "popcorn",
           "title": "album.object.festival_meadow.popcorn",
           "picture": "P9116",
-          "levelHint": 55,
+          "levelHint": 39,
           "layer": "summer-fest-festival_meadow-popcorn",
           "rect": [
             19,

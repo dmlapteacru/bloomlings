@@ -28,7 +28,7 @@
           "id": "wreath",
           "title": "album.object.easter_bunny_garden.wreath",
           "picture": "P9309",
-          "levelHint": 10,
+          "levelHint": 12,
           "layer": "easter-easter_bunny_garden-wreath",
           "rect": [
             140,
@@ -41,7 +41,7 @@
           "id": "bunny",
           "title": "album.object.easter_bunny_garden.bunny",
           "picture": "P9302",
-          "levelHint": 1,
+          "levelHint": 6,
           "layer": "easter-easter_bunny_garden-bunny",
           "rect": [
             79,
@@ -54,7 +54,7 @@
           "id": "watering_can",
           "title": "album.object.easter_bunny_garden.watering_can",
           "picture": "P9315",
-          "levelHint": 23,
+          "levelHint": 20,
           "layer": "easter-easter_bunny_garden-watering_can",
           "rect": [
             543,
@@ -113,7 +113,7 @@
           "id": "chick",
           "title": "album.object.egg_trail_parade.chick",
           "picture": "P9318",
-          "levelHint": 29,
+          "levelHint": 45,
           "layer": "easter-egg_trail_parade-chick",
           "rect": [
             59,
@@ -126,7 +126,7 @@
           "id": "wheelbarrow",
           "title": "album.object.egg_trail_parade.wheelbarrow",
           "picture": "P9310",
-          "levelHint": 15,
+          "levelHint": 32,
           "layer": "easter-egg_trail_parade-wheelbarrow",
           "rect": [
             220,
@@ -139,7 +139,7 @@
           "id": "hen",
           "title": "album.object.egg_trail_parade.hen",
           "picture": "P9312",
-          "levelHint": 20,
+          "levelHint": 39,
           "layer": "easter-egg_trail_parade-hen",
           "rect": [
             469,

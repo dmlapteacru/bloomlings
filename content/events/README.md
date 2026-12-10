@@ -40,13 +40,15 @@ Easter Bunny Garden, Egg Trail Parade; Summer Fest: Sunny Beach Day, Festival Me
 `contact` layer of shadows and joins. `tools/album/import_event_scenes.py <pack> <event>` writes `scenes/`: the background
 (JPEG), the contact layer and the objects cropped to their pixels, and `album-<event>.json` (`bloomlings-album-catalog.v1`
 with the scene's `contact`). Each object is bound to the event level of the same subject (the rose to «Роза», the hen to
-«Курочка с яйцом» …, the table in the script) and opens when that level is won, so the objects open in the series' order:
+«Курочка с яйцом» …, the table in the script) and opens when that level is won. The series places those pictures (the
+owner, 2026-12-10: "rearrange the levels"): the 8 objects' pictures are due evenly, object j of 8 at about (j+1)·N/8, the
+first scene's by the middle of the series and the second's towards its end (`events.mjs`, `dueAt`; `series.json` `scenes`):
 
 | Event | Scene 1 (levels of its objects) | Scene 2 |
 |---|---|---|
-| Valentine | Cupid Post: 4, 15, 39, 42 | Romantic Celebration: 28, 35, 40, 50 |
-| Easter | Easter Bunny Garden: 1, 10, 23, 26 | Egg Trail Parade: 15, 20, 29, 50 |
-| Summer Fest | Sunny Beach Day: 40, 47, 49, 59 | Festival Meadow: 55, 60, 62, 64 |
+| Valentine (51) | Cupid Post: 5, 12, 18, 26 | Romantic Celebration: 31, 40, 45, 50 |
+| Easter (52) | Easter Bunny Garden: 6, 12, 20, 26 | Egg Trail Parade: 32, 39, 45, 50 |
+| Summer Fest (64) | Sunny Beach Day: 7, 16, 23, 31 | Festival Meadow: 39, 47, 56, 60 |
 
 The contact layer is always in colour (the pack's README); a locked object is grey as the game's album draws it (82 %
 brightness; the pack's README says 85 %). The game does not ship them yet (the event page is not built): the preview

@@ -4,8 +4,8 @@
  "intro": null,
  "gen": "2026-11-07",
  "picture": "P9217",
- "candidate": "P9217-Hlinks+cells-g1107-a-3",
- "recipe": "links+cells",
+ "candidate": "P9217-Hlinks-g1107-a-3",
+ "recipe": "links",
  "N": 900,
  "W": 900,
  "colours": 5,
@@ -13,7 +13,6 @@
  "columns": 3,
  "linked": 6,
  "hidden": 0,
- "cells": 45,
  "random": {
   "runs": 400,
   "wins": 99,
@@ -123,11 +122,8 @@
   }
  },
  "fairness": {
-  "checked": 12,
-  "unfair": 0,
-  "unknown": 0,
   "fair": true,
-  "note": "перестановки материалов двух скрытых клеток разного цвета"
+  "checked": 0
  },
  "strategies": {
   "left-to-right|left": false,
@@ -446,7 +442,7 @@
     0
    ]
   ],
-  "recipe": "links+cells",
+  "recipe": "links",
   "recolor": [
    [
     8,
@@ -483,53 +479,6 @@
     17,
     "Y"
    ]
-  ],
-  "hiddenCells": [
-   395,
-   396,
-   397,
-   398,
-   429,
-   430,
-   431,
-   432,
-   457,
-   458,
-   459,
-   460,
-   461,
-   462,
-   463,
-   464,
-   465,
-   466,
-   491,
-   492,
-   493,
-   494,
-   495,
-   496,
-   525,
-   526,
-   527,
-   528,
-   529,
-   530,
-   760,
-   761,
-   762,
-   763,
-   764,
-   765,
-   794,
-   795,
-   796,
-   797,
-   798,
-   799,
-   831,
-   832,
-   833
   ],
   "difficulty": "Hard"
  }
