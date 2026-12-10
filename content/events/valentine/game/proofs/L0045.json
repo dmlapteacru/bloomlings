@@ -1,0 +1,256 @@
+{
+ "format": "round-proof.v1",
+ "number": 45,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 13375000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 29375000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 48000000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 61400000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 75000000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 79000000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 128625000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 143750000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 160400000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 176225000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 196400000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 212800000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 229325000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 246200000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 263175000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 280500000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 298425000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 316450000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 334275000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 356000000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 28,
+  "share": 0.28,
+  "wilson95": [
+   0.201,
+   0.375
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.16,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 33,
+    "wins": 9,
+    "share": 0.27
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.91,
+   "tight": 0.93
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 102,
+   "share": 0.255,
+   "wilson95": [
+    0.215,
+    0.3
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 2,
+   "traps": 2,
+   "top": 1
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 0,
+     "depth": 4,
+     "behind": 2,
+     "key": 689,
+     "atW": 0.606,
+     "command": 14,
+     "waitMs": 159000
+    },
+    {
+     "latch": 1,
+     "column": 2,
+     "depth": 2,
+     "behind": 4,
+     "key": 236,
+     "atW": 0.527,
+     "command": 13,
+     "waitMs": 0
+    },
+    {
+     "latch": 2,
+     "column": 3,
+     "depth": 3,
+     "behind": 3,
+     "key": 640,
+     "atW": 0.352,
+     "command": 9,
+     "waitMs": 67825
+    }
+   ],
+   "maxBlocked": 2,
+   "limit": 2,
+   "lastOpenAtW": 0.606,
+   "waits": true,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "Y",
+     "name": "Солнце",
+     "from": "R",
+     "cells": 4,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 23,
+       "count": 4,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 4,
+   "pressure": {
+    "with": 1.91,
+    "without": 1.92
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/valentine/report.md",
+  "notes": [
+   "event series valentine: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
