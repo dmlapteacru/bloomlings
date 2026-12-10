@@ -4,47 +4,48 @@
  "definitionVersion": 1,
  "class": "Normal",
  "picture": {
-  "id": "P9228",
+  "id": "P9229",
   "version": 1
  },
  "board": {
-  "w": 34,
-  "h": 34,
+  "w": 35,
+  "h": 35,
   "rowsBottomFirst": [
-   "#################.################",
-   "#................................#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSAAAAAASSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSAAAAAASSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSAAAAAASSSSSSSSSSSS.#",
-   "#.SSSSWWWWWWSAAAAAAASSSSSSSSSSSS.#",
-   "#.SSSSWWWWWWWSAAAAAASSSSSSSSSSSS.#",
-   "#.SSSSWWWWWWSSASASSSSS..WWWWSSSS.#",
-   "#.SSSSSWWWWSSSASASSASS..WWWWSSSS.#",
-   "#.SSSSSSSSSSSASSASSASSSWWWWSSSSS.#",
-   "#.SSSSSSSSSSSARRRRRSASSSWWWSSSSS.#",
-   "#.SSSSSSSSSSRRRRRRRRRSSSSSSSSSSS.#",
-   "#.SSSSSSSSSRRRRRRRRRRRSSSSSSSSSS.#",
-   "#.SSSSSSSSRRRRRRRRRRRRRRSSSSSSSS.#",
-   "#.SSSSSSSRRRRRRRRRRRRRRRRSSSSSSS.#",
-   "#.SSSSSSRRRRRRRRRRRRRRRRRSSSSSSS.#",
-   "#.SSSSSSRRRRRRRRRRRRRRRRRRSSSSSS.#",
-   "#.SSSSSRRRRRRRRRRRRRRRRRRRSSSSSS.#",
-   "#.SSSSSRRRRRRRRRRRRRRRRRRRRSSSSS.#",
-   "#.SSSSSRRRRRRRRRRRRRRRRRRRRSSSSS.#",
-   "#.SSSSSRRRRRRRRRRRRRRRRRRRRSSSSS.#",
-   "#.SSSSSRRRRRRRRRRRRRRRRRRRRSSSSS.#",
-   "#.SSSSSRRRRRRRRRRRRRRRRRRRRSSSSS.#",
-   "#.SSSSSSRRRRRRRRRRRRRRRRRRSSSSSS.#",
-   "#.SSSSSSSRRRRRRRSSRRRRRRRSSSSSSS.#",
-   "#.SSSSSSSSSRRRSSSSSSRRRRSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#................................#",
-   "##################################"
+   "#################.#################",
+   "#.................................#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCRRRCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCRCCCCRRCCRRCCCCCCCCCCC.#",
+   "#.CCCCCCCCRCCCCRCCRCCCRCFFCCCCCCC.#",
+   "#.CCCCCCCCRCCCRCCCCCCCRCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCRCRCCCCCCRCCCCCCCCC.#",
+   "#.CCCCCCCRCCCCCCCCCCCCCRRCCCCCCCC.#",
+   "#.CCCCCCRRRRRCCCCCCCRRR..RCCCCCCC.#",
+   "#.CCCCCRRRRRRRRCCCRRRRR..RCCCCCCC.#",
+   "#.CCCCCRRRRRRRRRCCRRRRRRPPPCCCCCC.#",
+   "#.CCCCCPPPPPRRRRCCCRRPPPPPPPCCCCC.#",
+   "#.CCCCPPPPPPPPPPCCCPPPPKPPPPCCCCC.#",
+   "#.CCCCPPPKKKPPPPCCPPPPKKKKPPPCCCC.#",
+   "#.CCCCPPKKKKPPPPCCPPPPKKKKKPPCCCC.#",
+   "#.CCCPPKKKKKKPPPCCPPPPKKKKKKPCCCC.#",
+   "#.CCCPPKKKKKKPPPPCPPPPKKKKKPPCCCC.#",
+   "#.CCCPPPKPKKKPPPPCPPPPKKPPPPPPCCC.#",
+   "#.CCCPPPPPPPPPPPPCPPPPPPPPPPPPCCC.#",
+   "#.CCCPPPPPPPPPCPCCCCCPPPPPPPPCCCC.#",
+   "#.CCCCPPPPPPPPCCCCCCCPPPPPPPPCCCC.#",
+   "#.CCCCPPPPPPPCCCCCFCCCPPPPPPCCCCC.#",
+   "#.CCCCCPPPPPCCCCCCFFCCCCPPPCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCFCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.#",
+   "#.................................#",
+   "###################################"
   ],
   "entries": [
    17
@@ -54,166 +55,195 @@
    "sites": [],
    "keys": [
     [
-     20,
-     20
+     21,
+     19
+    ],
+    [
+     22,
+     19
     ],
     [
      21,
      20
     ],
     [
-     20,
-     21
-    ],
-    [
-     21,
-     21
+     22,
+     20
     ]
    ]
-  }
+  },
+  "recolor": [
+   [
+    16,
+    5,
+    "F"
+   ],
+   [
+    16,
+    6,
+    "F"
+   ],
+   [
+    17,
+    6,
+    "F"
+   ],
+   [
+    16,
+    7,
+    "F"
+   ],
+   [
+    22,
+    24,
+    "F"
+   ],
+   [
+    23,
+    24,
+    "F"
+   ]
+  ]
  },
  "capacity": 5,
  "pods": [
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 48
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 48
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 48
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 48
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 41
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 40
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 40
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 40
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 40
+   "code": "C",
+   "count": 47
   },
   {
-   "code": "S",
-   "count": 40
+   "code": "C",
+   "count": 47
+  },
+  {
+   "code": "F",
+   "count": 6
+  },
+  {
+   "code": "P",
+   "count": 45
+  },
+  {
+   "code": "P",
+   "count": 45
+  },
+  {
+   "code": "P",
+   "count": 44
+  },
+  {
+   "code": "P",
+   "count": 44
+  },
+  {
+   "code": "K",
+   "count": 23
+  },
+  {
+   "code": "K",
+   "count": 23
   },
   {
    "code": "R",
-   "count": 42
+   "count": 22
   },
   {
    "code": "R",
-   "count": 42
+   "count": 22
   },
   {
    "code": "R",
-   "count": 41
-  },
-  {
-   "code": "R",
-   "count": 41
-  },
-  {
-   "code": "R",
-   "count": 41,
-   "group": "A"
-  },
-  {
-   "code": "R",
-   "count": 41,
-   "group": "A"
-  },
-  {
-   "code": "A",
    "count": 21
-  },
-  {
-   "code": "A",
-   "count": 20
-  },
-  {
-   "code": "W",
-   "count": 19
-  },
-  {
-   "code": "W",
-   "count": 19
   }
  ],
  "tray": [
   [
-   19,
-   12,
-   3,
-   23,
-   5,
-   7,
-   16,
-   6
-  ],
-  [
-   18,
-   10,
-   15,
    13,
-   11,
+   23,
+   21,
    8,
    20,
+   4,
+   3,
    1
   ],
   [
-   0,
-   17,
    22,
+   12,
+   10,
    14,
-   21,
-   4,
+   2,
    9,
-   2
+   6,
+   0
+  ],
+  [
+   18,
+   17,
+   11,
+   16,
+   15,
+   19,
+   7,
+   5
   ]
  ],
  "latches": [
   {
    "column": 0,
-   "depth": 3,
-   "key": 362
+   "depth": 5,
+   "key": 443
   }
  ],
  "mechanics": [
-  "links",
   "latch"
  ],
  "engine": {
