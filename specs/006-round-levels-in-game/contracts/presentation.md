@@ -33,7 +33,7 @@ Engine-free render checks (preview frames) cover:
 - a link tube on a linked pair in the columns and in the places, and a straight tube from a pod to the bottom edge of its partner's column while the partner waits deeper than the shown rows;
 - HUD absent under Auto;
 - the introduction cards on L6/L8, L11/L13, L16/L18 (L61/L63, the latch, once transferred; none on L51/L53);
-- a 48×48 board fitting the phone frame;
+- a 64×64 board (the event large scenes, 17 §2 as amended on 2026-12-10) fitting the phone frame;
 - deep columns (FR-064): three cubes a column, one after another, apart, no "+N", before and after a tap
   (`rounds-play-deep-columns*.png`);
 - the owner's board of 2026-10-28: a 12×12, a 32×32 and a 48×48 board mid-clear in the same box, on the neutral surface

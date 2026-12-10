@@ -312,7 +312,7 @@ namespace Bloomlings.Content.Tests.Rounds
 
         [TestCase("pods[0].code", "Q", TestName = "BadCode_InAPod_IsRejected")]
         [TestCase("board.rowsBottomFirst[3]", "#.QP..#", TestName = "BadCode_InARow_IsRejected")]
-        [TestCase("board.w", 49, TestName = "FortyNineWideBoard_IsRejected")]
+        [TestCase("board.w", 65, TestName = "SixtyFiveWideBoard_IsRejected")]
         [TestCase("board.h", 7, TestName = "SevenHighBoard_IsRejected")]
         [TestCase("capacity", 4, TestName = "CapacityFour_IsRejected")]
         [TestCase("pods[1].count", 61, TestName = "CountSixtyOne_IsRejected")]
@@ -335,10 +335,10 @@ namespace Bloomlings.Content.Tests.Rounds
         }
 
         [Test]
-        public void Level_FortyNineWideBoard_NamesThePath()
+        public void Level_SixtyFiveWideBoard_NamesThePath()
         {
             JObject level = JObject.Parse(LevelSample);
-            level["board"]!["w"] = 49;
+            level["board"]!["w"] = 65;
 
             var ex = Assert.Throws<ContentFormatException>(() => RoundJson.ReadLevel(level.ToString()));
 
@@ -824,7 +824,7 @@ namespace Bloomlings.Content.Tests.Rounds
         }
 
         [TestCase("id", "P9")]
-        [TestCase("w", 45)]
+        [TestCase("w", 61)]
         [TestCase("rights", "franchise")]
         [TestCase("approval.status", "draft")]
         [TestCase("rows[0]", "GQP")]

@@ -292,10 +292,10 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ABoardOf48By48_FitsThePhoneFrame_InTheFixedBox()
+        public void ABoardOf64By64_FitsThePhoneFrame_InTheFixedBox()
         {
-            string row = new string('G', 44);
-            RoundLevel level = BoardOf(Enumerable.Repeat(row, 44).ToArray());
+            string row = new string('G', 60);
+            RoundLevel level = BoardOf(Enumerable.Repeat(row, 60).ToArray());
             Assert.That(level.Width, Is.EqualTo(RoundBoardLayout.MaxSide));
             Assert.That(level.Height, Is.EqualTo(RoundBoardLayout.MaxSide));
             foreach ((float w, float h) in new[] { (1080f, 1920f), (1080f, 2340f), (1080f, 2400f), (720f, 1600f) })
@@ -310,7 +310,8 @@ namespace Bloomlings.Client.Tests
                     Assert.That(layout.Outer.Width, Is.LessThanOrEqualTo((r.W * RoundScreenLook.BoardWidthShare) + 0.5f), at);
                     ReferenceGameplayRegions fullest = ScreenLayout.RoundGameplay(w, h, new Insets(h * 0.03f, h * 0.02f), 1, 5, true, true);
                     Assert.That(layout.Outer, Is.EqualTo(fullest.RoundBoard), at + ": the fullest layout's box");
-                    Assert.That(layout.Cell, Is.GreaterThanOrEqualTo(r.W * 0.012f), at + ": " + layout.Cell + " px a cell");
+                    // 1.2 % of the width up to 48 cells; the event large scenes (64 with the frame, 17 §2 as amended on 2026-12-10) take 1.05 %.
+                    Assert.That(layout.Cell, Is.GreaterThanOrEqualTo(r.W * 0.0105f), at + ": " + layout.Cell + " px a cell");
                     Box corner = layout.CellBox(level.Width - 2, level.Height - 2);
                     Assert.That(corner.Within(layout.Grid), Is.True, at);
                     Assert.That(layout.Grid.Within(layout.Surface), Is.True, at);
@@ -435,9 +436,9 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ABoardBeyond48_OrWithWrongRows_IsRefused()
+        public void ABoardBeyond64_OrWithWrongRows_IsRefused()
         {
-            string row = new string('G', 45);
+            string row = new string('G', 61);
             RoundLevel level = BoardOf(Enumerable.Repeat(row, 4).ToArray());
             Assert.Throws<ArgumentOutOfRangeException>(() => RoundBoardLayout.Fit(new Box(0f, 0f, 800f, 900f), level));
             Assert.Throws<ArgumentException>(() => RoundBoardLayout.Fit(new Box(0f, 0f, 800f, 900f), 5, 5, new[] { "#####", "#.G.#", "#####" }, new[] { 2 }, null));
