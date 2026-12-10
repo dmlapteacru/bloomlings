@@ -5803,6 +5803,12 @@
   "Normal|latch|regular": {
    "offset": 1.72
   },
-  "Hard|links+cells|Hard": {}
+  "Hard|links+cells|Hard": {
+   "t": 0.19,
+   "cols": 4,
+   "offset": -2.65,
+   "quick": 0.225,
+   "at": "2026-12-10"
+  }
  }
 }
