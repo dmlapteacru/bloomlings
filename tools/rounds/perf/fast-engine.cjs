@@ -7,9 +7,10 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const REF=path.join(__dirname,'..','engine');
 // SHA-256 of the reference files this twin was verified against (verify.mjs, 2026-11-05: the water channel and the
-// shutters; L1–L100, the fixture's cell, latch, channel and shutter cases, 0 differences)
+// shutters; L1–L100, the fixture's cell, latch, channel and shutter cases, 0 differences; 2026-12-10: boards up to 64×64
+// for the event large scenes, a limit of validate only; L1–L40 and the fixture's cases, 0 differences)
 const VERIFIED={
- 'rules.cjs':'3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da',
+ 'rules.cjs':'ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3',
  'timeline.cjs':'e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002',
  'idle-rules.cjs':'f72b5310ac4be2e475a2e225f2557ca1d242442a302719852d8fbeb12883eeca'};
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(REF,f))).digest('hex');
