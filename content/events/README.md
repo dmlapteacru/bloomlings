@@ -87,3 +87,8 @@ introductions of 17 §9 (a mechanic only after its introduction level). The even
 `RoundLevelValidator` (Normal / Hard only, the event's mechanics, no calendar) before `rounds publish` can pack them;
 then the experiment bubbles' browse-only sets can be replaced by these levels. A player below L51 / L61 meets hidden
 cells or the latch first in an event, so the event screen should show those mechanics' introduction cards there.
+These series carry the reference engine of 2026-12-10 (rules `ec8112e5…`, only validate's board limit raised to 64),
+the main game's published levels the earlier `3b0db65d…`: one published set takes one engine (`RoundJson.SameEngine`),
+so packing both needs the main levels re-exported or an engine-equivalence record, the owner's decision. The run of
+2026-12-10: Valentine 51, Easter 52, Summer Fest 64 levels, every saved solution and random game replayed identically
+in C# (32 300 random games).
