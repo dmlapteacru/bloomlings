@@ -1,0 +1,229 @@
+{
+ "format": "round-proof.v1",
+ "number": 45,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 11250000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 11250000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 55500000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 69375000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 84400000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 101550000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 117375000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 135100000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 152575000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 169750000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 190250000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 212875000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 222775000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 234550000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 245850000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 256150000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 269600000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 281875000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 297075000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 319875000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 336375000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 358875000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 380150000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 402125000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 423625000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 120,
+  "share": 0.3,
+  "wilson95": [
+   0.257,
+   0.347
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.34,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 34,
+    "wins": 0,
+    "share": 0
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.18,
+   "tight": 0.94
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 83,
+   "share": 0.415,
+   "wilson95": [
+    0.349,
+    0.484
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 5,
+   "traps": 5,
+   "top": 1
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "C",
+     "cells": 9,
+     "clusters": 3,
+     "pods": [
+      {
+       "pod": 25,
+       "count": 9,
+       "row": 3
+      }
+     ]
+    }
+   ],
+   "cells": 9,
+   "pressure": {
+    "with": 1.18,
+    "without": 1.13
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/summer-fest/report.md",
+  "notes": [
+   "event series summer-fest: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

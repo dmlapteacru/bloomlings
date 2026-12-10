@@ -1,0 +1,240 @@
+{
+ "format": "round-proof.v1",
+ "number": 64,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 14775000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 30950000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 30950000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 50550000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 65425000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 78400000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 123650000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 152650000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 173375000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 173375000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 192000000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 206525000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 227275000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 235550000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 235550000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 262325000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 283325000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 297175000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 306900000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 326075000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 347075000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 430700000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 445550000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 467425000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 491950000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 523525000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 536950000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 551375000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 565500000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 581825000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 61,
+  "share": 0.61,
+  "wilson95": [
+   0.512,
+   0.7
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.04,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 2,
+   "tight": 0.94
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 146,
+   "share": 0.73,
+   "wilson95": [
+    0.665,
+    0.787
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "G",
+     "cells": 4,
+     "clusters": 2,
+     "pods": [
+      {
+       "pod": 29,
+       "count": 4,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 4,
+   "pressure": {
+    "with": 2,
+    "without": 1.75
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/events/summer-fest/report.md",
+  "notes": [
+   "event series summer-fest: the main game's calendar and introductions do not apply (the owner, 2026-12-10)"
+  ]
+ },
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
