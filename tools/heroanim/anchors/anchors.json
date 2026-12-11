@@ -1,0 +1,217 @@
+{
+ "version": 1,
+ "source": "owner",
+ "received": "2026-12-11",
+ "note": "The owner's outfit anchor frames (no animation yet): base heroes and seasonal outfits, 941x1672 on a solid key background. Kept as given; videos come later (product/previews/hero-base-stills-2026-12-11/README.md).",
+ "anchors": [
+  {
+   "file": "base-sprig.png",
+   "group": "base",
+   "family": "Sprig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "63155d7d56754b58fb36493946853933c548c8f450de25eeeca8e4bda00bdc30"
+  },
+  {
+   "file": "base-bloom.png",
+   "group": "base",
+   "family": "Bloom",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "d14ea0f97448641ea684824976a77365807b1d6be71d404c82dd2d8da09307df"
+  },
+  {
+   "file": "base-drop.png",
+   "group": "base",
+   "family": "Drop",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "green",
+   "sha256": "b99bc51b75f159690c9a9cd3306ce4600028bcdab82965a7438f4401c887f89b"
+  },
+  {
+   "file": "base-twig.png",
+   "group": "base",
+   "family": "Twig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "e1e6fec7ff42739e5fba48df0721ea21c1c3297b5c2ed064cf6ef0eca2570918"
+  },
+  {
+   "file": "valentine-sprig.png",
+   "group": "valentine",
+   "family": "Sprig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "9990ce141fa181bbf996a377e12f9d040e69e422df4831b4d16ec1fdc449649d"
+  },
+  {
+   "file": "valentine-bloom.png",
+   "group": "valentine",
+   "family": "Bloom",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "cb4bfa2342fe74057dbe606db0df115accecd3a00bad3d2d91a1b6a94532ca9b"
+  },
+  {
+   "file": "valentine-drop.png",
+   "group": "valentine",
+   "family": "Drop",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "green",
+   "sha256": "916900d1b7e79dbe880e6573f5ff71acdd7de8df66130a5b304a939899695948"
+  },
+  {
+   "file": "valentine-twig.png",
+   "group": "valentine",
+   "family": "Twig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "adbb22df879060c2f22d2265893968e14a646f9ce6cf93ee2a43aebce32b3d32"
+  },
+  {
+   "file": "easter-sprig.png",
+   "group": "easter",
+   "family": "Sprig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "a21cecdd93561d2f7a805268069c41b64b9eaa9919f6667fa3c9f589c3f282f6"
+  },
+  {
+   "file": "easter-bloom.png",
+   "group": "easter",
+   "family": "Bloom",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "7bafdb04f7486148ae32316977e99379860d907a3e7b88e3fd655bea1b108297"
+  },
+  {
+   "file": "easter-drop.png",
+   "group": "easter",
+   "family": "Drop",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "green",
+   "sha256": "77c5302abdb5ec8200f5aff84f81d0c1cf29b9a552023a64ca3638f35a73f6ee"
+  },
+  {
+   "file": "easter-twig.png",
+   "group": "easter",
+   "family": "Twig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "8e619012849a7aa6712bd6f5891d96206734ece85a09d082ff11c2f729f844ab"
+  },
+  {
+   "file": "summer-sprig.png",
+   "group": "summer",
+   "family": "Sprig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "d60ae7e7f13e53f95077b5481568920c5cc63c5e9a5e37d86ca34d7e36b994c9"
+  },
+  {
+   "file": "summer-bloom.png",
+   "group": "summer",
+   "family": "Bloom",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "e5b7c4fb9fa3d98f57ada0f3ba500942a2b2c2123429b56ca9437e36a57333ac"
+  },
+  {
+   "file": "summer-drop.png",
+   "group": "summer",
+   "family": "Drop",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "green",
+   "sha256": "21c17e40a14b5cca0878aadd0ff1cf905abc575525977a1c7573a495433ff40f"
+  },
+  {
+   "file": "summer-twig.png",
+   "group": "summer",
+   "family": "Twig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "1073fc69d910be75323a17d285638d60e350c9515113fa1adf23f42260fe6fbc"
+  },
+  {
+   "file": "march8-bloom-fairy.png",
+   "group": "march8",
+   "family": "Bloom",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "00f42f959bee21823550bbeb935ba17680bd48caebfa9eb59e4633310c5fdf3d"
+  },
+  {
+   "file": "march8-bloom-tulips.png",
+   "group": "march8",
+   "family": "Bloom",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "fee1f98572bfaca3669e7d1c3dd53d59112d187814d18ef857ab23bd5f9f62c6"
+  },
+  {
+   "file": "earthday-sprig.png",
+   "group": "earthday",
+   "family": "Sprig",
+   "size": [
+    941,
+    1672
+   ],
+   "background": "blue",
+   "sha256": "9acff9886dd4e618826d986bce960a38e4e32a0c0c591b10cb3c1800fd255614"
+  }
+ ]
+}
