@@ -62,7 +62,7 @@ namespace Bloomlings.Playtest.Preview
                 {
                     app.GoHome();
                     RunTo(app, p, 0.5f);
-                    Tap(p, HomeScreen.EventBubble(r, i, packs.Count));
+                    Tap(p, HomeScreen.BubbleBox(r, app, "event:" + packs[i].Id));
                     Run(app, p, 0.1f);
                     Expect(app.Round?.Browse?.Pack == packs[i] && app.Round.Browse.Index == 1, "bubble " + (i + 1) + " opens its pack's first level");
                 }

@@ -116,14 +116,13 @@ namespace Bloomlings.Playtest.Design
             if(profile.Badge!=null)ProfileGamePainter.Badge(p,AvatarLook.Badge(r.Avatar),profile.Badge);
             p.Hit(GameNavigationDesign.ProfileBounds(r.Avatar),app.OpenProfile);
 
-            // The promo scenes under the header (spec 005 FR-032, FR-036): No Ads at the left, the Daily Reward at the right,
-            // each on its cream plate. They idle all the time, so Home keeps redrawing under a card too.
-            if (Promos(p, r, app))
+            // The bubbles under the header (the owner's mockup of 2026-12-11, HomeBubbles): the events, No Ads, the Daily
+            // Challenge and the Daily Reward, each its picture over a wooden plank, in two columns. They idle all the time,
+            // so Home keeps redrawing under a card too.
+            if (Bubbles(p, r, look, app))
             {
                 app.HomeMoving = true;
             }
-
-            SideButtons(p, r, look, app);
 
             // The level on its wooden plaque, Play, the milestone teaser.
             Kit.WoodSign(p, r.Plaque, PlaytestText.F("common.level", NumberText.Group(level)), T.LevelHome);
@@ -160,95 +159,11 @@ namespace Bloomlings.Playtest.Design
         public static bool ShowsPromo(DesignApp app, PromoScene scene) =>
             scene == PromoScene.NoAds ? !app.Meta.Save.Purchases.RemoveAds : app.Meta.DailyReward.IsUnlocked;
 
-        /// <summary>
-        /// Home's promo scenes in their boxes (<see cref="ReferenceHomeRegions.Promo"/>), each a touch target that presses
-        /// as a whole: No Ads opens the Remove Ads card at every level (<see cref="Overlay.RemoveAds"/>; the Store keeps its
-        /// own row), the Daily Reward its card (<see cref="DesignApp.OpenDailyReward"/>). No Ads always calls for attention, the
-        /// Daily Reward while a step can be claimed, and wears the "!" until its card is opened that day (spec 005 FR-050).
-        /// Returns whether a scene moves (its pictures are embedded, or the "!" pulses).
-        /// </summary>
-        private static bool Promos(IPainter p, ReferenceHomeRegions r, DesignApp app)
-        {
-            bool moving = false;
-            foreach (PromoScene scene in new[] { PromoScene.NoAds, PromoScene.Daily })
-            {
-                if (!ShowsPromo(app, scene))
-                {
-                    continue;
-                }
-
-                Box box = r.Promo(scene);
-                bool calling = scene == PromoScene.NoAds || app.Meta.DailyReward.CanClaim;
-                Action open = scene == PromoScene.NoAds ? () => app.OpenOverlay(Overlay.RemoveAds) : app.OpenDailyReward;
-                float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
-                Box disc = HomePromo.BadgeDisc(box);
-                p.PushSquash(press, press, disc.CenterX, disc.CenterY);
-                moving |= PromoBadge(p, scene, box, app.PromoSeconds, calling);
-
-                if (scene == PromoScene.Daily && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
-                {
-                    PromoSeal(p, HomePromo.BadgeSeal(disc), !app.Meta.DailyReward.CanClaim);
-                }
-
-                p.PopTransform();
-                p.Hit(Kit.Touch(p, box), open);
-            }
-
-            return moving;
-        }
-
-        /// <summary>
-        /// Home's floating button for a promo scene (the owner, 2026-10-31, as the reference game's): the one-colour round badge
-        /// in its gentle outline (<see cref="HomePromo.BadgeDisc"/>), the scene's props on it, a little out over the outline
-        /// (<see cref="HomePromo.BadgeLayers"/>), and the label on the pill over its bottom edge. Returns whether it moves.
-        /// </summary>
-        public static bool PromoBadge(IPainter p, PromoScene scene, Box box, float seconds, bool calling)
-        {
-            p.Mark(HomePromo.Slot(scene));
-            Box disc = HomePromo.BadgeDisc(box);
-            BadgeDisc(p, disc);
-            bool moving = false;
-            if (HasPromoPictures(p, scene))
-            {
-                foreach (PromoLayer layer in HomePromo.BadgeLayers(scene, box, seconds, calling))
-                {
-                    if (layer.Alpha <= 0f)
-                    {
-                        continue;
-                    }
-
-                    p.PushAlpha(layer.Alpha);
-                    p.PushRotate(layer.Rotation, layer.X, layer.Y);
-                    p.PushSquash(layer.ScaleX, layer.ScaleY, layer.X, layer.Y);
-                    p.Sprite(PainterBase.DecorPrefix + layer.Picture, layer.Box);
-                    p.PopTransform();
-                    p.PopTransform();
-                    p.PopAlpha();
-                }
-
-                moving = true;
-            }
-
-            BadgeLabel(p, disc, PlaytestText.T(HomePromo.LabelKey(scene)));
-            return moving;
-        }
-
         /// <summary>A floating button's round badge (<c>ui.promo.badge</c>, <see cref="UiRaster.PromoBadge"/>).</summary>
         private static void BadgeDisc(IPainter p, Box disc)
         {
             p.Mark("ui.promo.badge");
             p.Picture("ui.promo.badge", disc, (w, h) => UiRaster.PromoBadge(Math.Min(w, h), C.PromoBadge, HomePromo.BadgeRingShare));
-        }
-
-        /// <summary>A floating button's label on its pill (<c>ui.promo.badge_label</c>), in white.</summary>
-        private static void BadgeLabel(IPainter p, Box disc, string label)
-        {
-            p.Mark("ui.promo.badge_label");
-            Box pill = HomePromo.BadgePill(disc);
-            float ring = Math.Max(1f, disc.Width * HomePromo.BadgeRingShare);
-            p.Picture("ui.promo.badge_label/" + (int)Math.Round(ring), pill, (w, h) => UiRaster.PromoBadgePill(w, h, C.PromoBadgeLabel, ring));
-            float scale = pill.Height * HomePromo.BadgeLabelShare / p.U(HomePromo.LabelStyle.Size);
-            p.Text(label, pill.CenterX, pill.CenterY, HomePromo.LabelStyle, Rgba.White, pill.Width * 0.86f, scale, TextLook.Plain(Rgba.White));
         }
 
         /// <summary>
@@ -586,17 +501,11 @@ namespace Bloomlings.Playtest.Design
                 Kit.Touch(p, r.Teaser),
                 new Box(r.Safe.Left, r.NavTop, r.Safe.Right, r.Safe.Bottom),
             };
-            if (look.DailyChallenge)
+            IReadOnlyList<Bubble> bubbles = Bubbles(app, look);
+            int rows = Rows(bubbles);
+            foreach (Bubble b in bubbles)
             {
-                boxes.Add(Kit.Touch(p, r.Daily));
-            }
-
-            foreach (PromoScene scene in new[] { PromoScene.NoAds, PromoScene.Daily })
-            {
-                if (ShowsPromo(app, scene))
-                {
-                    boxes.Add(Kit.Touch(p, r.Promo(scene)));
-                }
+                boxes.Add(Kit.Touch(p, HomeBubbles.Bubble(r, b.Right, b.Row, rows)));
             }
 
             return boxes;
@@ -669,68 +578,143 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The cream side button of the unlocked Daily Challenge (§6.4), the right column's first: the sun. The Store,
-        /// the Wardrobe, the Collection and the rank are the bottom menu's places since the owner's request of 2026-10-04
-        /// (FR-030).
+        /// One bubble of Home (<see cref="HomeBubbles"/>): its key (<c>event:&lt;id&gt;</c>, <c>noads</c>, <c>challenge</c>,
+        /// <c>daily</c>), its label, its prop picture in the Decor folder (null for none yet), its asset slot, what a tap does,
+        /// whether it calls for attention, and its column and row.
         /// </summary>
-        private static void SideButtons(IPainter p, ReferenceHomeRegions r, HomeLook look, DesignApp app)
+        public sealed record Bubble(string Key, string Label, string? Picture, string Slot, Action Open, bool Calling, bool Right, int Row);
+
+        /// <summary>
+        /// Home's bubbles in their columns (the owner's mockup of 2026-12-11): the events split between the columns, the
+        /// first half at the left, then No Ads at the left's bottom (while Remove Ads is not owned) and the Daily Challenge
+        /// (once unlocked) and the Daily Reward (from its unlock) at the right's. An event shows its own picture
+        /// <c>Decor/bubble-&lt;id&gt;.png</c> once the owner's file is in.
+        /// </summary>
+        public static IReadOnlyList<Bubble> Bubbles(DesignApp app, HomeLook look)
         {
-            for (int i = 0; i < app.Events.Count; i++)
+            var list = new List<Bubble>();
+            int n = app.Events.Count, half = (n + 1) / 2, left = 0, right = 0;
+            for (int i = 0; i < n; i++)
             {
-                // The event bubbles (the owner, 2026-12-09 / 2026-12-10): empty round badges as the Daily Challenge's, one a
-                // sheet of the owner's pictures, in a row across the sky; a tap opens the set's first level, browsed with ‹ ›.
                 EventPack pack = app.Events[i];
-                Box box = EventBubble(r, i, app.Events.Count);
-                float depth = Kit.Press(p, box, true);
-                Kit.Squash(p, box, depth);
-                Box disc = HomePromo.ChallengeDisc(box);
-                BadgeDisc(p, disc);
-                BadgeLabel(p, disc, PlaytestText.T(pack.TitleKey));
-                p.PopTransform();
-                p.Hit(Kit.Touch(p, box), () => app.OpenEvent(pack, 1));
+                bool onRight = i >= half;
+                list.Add(new Bubble("event:" + pack.Id, PlaytestText.T(pack.TitleKey), "bubble-" + pack.Id, "ui.home.bubble.event",
+                    () => app.OpenEvent(pack, 1), false, onRight, onRight ? right++ : left++));
+            }
+
+            if (ShowsPromo(app, PromoScene.NoAds))
+            {
+                list.Add(new Bubble("noads", PlaytestText.T(HomePromo.LabelKey(PromoScene.NoAds)), HomePromo.NoAdsSign, HomePromo.Slot(PromoScene.NoAds),
+                    () => app.OpenOverlay(Overlay.RemoveAds), true, false, left++));
             }
 
             if (look.DailyChallenge)
             {
-                // A floating button as the promo scenes' (the owner, 2026-10-31): the board on the round badge, its label on the pill.
-                float depth = Kit.Press(p, r.Daily, true);
-                Kit.Squash(p, r.Daily, depth);
-                Box disc = HomePromo.ChallengeDisc(r.Daily);
-                BadgeDisc(p, disc);
-                p.Mark("ui.sun");
-                if (p.HasSprite(PainterBase.DecorPrefix + HomePromo.ChallengePicture))
-                {
-                    p.Sprite(PainterBase.DecorPrefix + HomePromo.ChallengePicture, HomePromo.BadgeChallenge(disc));
-                }
-                else
-                {
-                    Kit.RaisedGlyph(p, "ui.sun", disc.Inset(disc.Width * 0.2f), C.GardenFlowerCenter);
-                }
-
-                BadgeLabel(p, disc, PlaytestText.T("daily.short"));
-                p.PopTransform();
-                p.Hit(Kit.Touch(p, r.Daily), () => app.OpenOverlay(Overlay.DailyChallenge));
+                list.Add(new Bubble("challenge", PlaytestText.T("daily.short"), HomePromo.ChallengePicture, "ui.sun",
+                    () => app.OpenOverlay(Overlay.DailyChallenge), false, true, right++));
             }
+
+            if (ShowsPromo(app, PromoScene.Daily))
+            {
+                list.Add(new Bubble("daily", PlaytestText.T(HomePromo.LabelKey(PromoScene.Daily)), HomePromo.DailyBook, HomePromo.Slot(PromoScene.Daily),
+                    app.OpenDailyReward, app.Meta.DailyReward.CanClaim, true, right++));
+            }
+
+            return list;
+        }
+
+        /// <summary>The rows of the longer column.</summary>
+        private static int Rows(IReadOnlyList<Bubble> list)
+        {
+            int left = 0, right = 0;
+            foreach (Bubble b in list)
+            {
+                if (b.Right) right++; else left++;
+            }
+
+            return Math.Max(left, right);
+        }
+
+        /// <summary>The touch box of the bubble <paramref name="key"/> on Home now (empty when Home does not show it).</summary>
+        public static Box BubbleBox(ReferenceHomeRegions r, DesignApp app, string key)
+        {
+            IReadOnlyList<Bubble> list = Bubbles(app, Look(app));
+            foreach (Bubble b in list)
+            {
+                if (b.Key == key) return HomeBubbles.Bubble(r, b.Right, b.Row, Rows(list));
+            }
+
+            return new Box(0f, 0f, 0f, 0f);
         }
 
         /// <summary>
-        /// Event bubble <paramref name="index"/> of <paramref name="count"/>: a side button's size, in one row across the sky
-        /// between the header and the promo scenes, centred, 0.2 W apart (the owner's packs, 2026-12-10).
+        /// Home's bubbles (<see cref="Bubbles(DesignApp, HomeLook)"/>), each a touch target that presses as a whole: its
+        /// picture standing over its wooden plank with the label (<see cref="HomeBubbles"/>), bobbing gently and hopping now
+        /// and then while it calls (No Ads always, the Daily Reward while a step waits). The Daily Reward wears its seal: the
+        /// leaf until its card is opened that day, the check once every step is claimed (spec 005 FR-050). Returns whether a
+        /// bubble moves.
         /// </summary>
-        public static Box EventBubble(ReferenceHomeRegions r, int index, int count)
+        private static bool Bubbles(IPainter p, ReferenceHomeRegions r, HomeLook look, DesignApp app)
         {
-            float size = r.W * ReferenceHomeRegions.SideButtonShare;
-            float bottom = Math.Min(r.NoAds.Top, r.DailyReward.Top);
-            float band = bottom - r.Header.Bottom;
-            float cy = ((r.Header.Bottom + bottom) / 2f) - (0.1f * size);
-            if (band < 1.4f * size)
+            IReadOnlyList<Bubble> list = Bubbles(app, look);
+            int rows = Rows(list);
+            bool moving = false;
+            for (int i = 0; i < list.Count; i++)
             {
-                // A short screen (16:9): the row shrinks into the sky between the header and the promo scenes.
-                size = Math.Max(band * 0.8f, 0.6f * size);
-                cy = r.Header.Bottom + (band / 2f);
+                Bubble b = list[i];
+                Box box = HomeBubbles.Bubble(r, b.Right, b.Row, rows);
+                Box plank = HomeBubbles.Plank(box), prop = HomeBubbles.Prop(box);
+                float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
+                p.PushSquash(press, press, box.CenterX, box.CenterY);
+                p.Mark(b.Slot);
+                string picture = PainterBase.DecorPrefix + b.Picture;
+                if (b.Picture != null && p.HasSprite(picture))
+                {
+                    (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
+                    p.PushRotate(turn, prop.CenterX, prop.Bottom);
+                    p.PushSquash(sx, sy, prop.CenterX, prop.Bottom);
+                    p.Sprite(picture, prop.Offset(0f, -lift * prop.Height));
+                    p.PopTransform();
+                    p.PopTransform();
+                    moving = true;
+                }
+                else
+                {
+                    // Until the owner's picture is in: the old round badge as a stand-in.
+                    BadgeDisc(p, prop.Inset(prop.Width * 0.14f));
+                }
+
+                BubbleSign(p, plank, b.Label);
+                if (b.Key == "daily" && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
+                {
+                    PromoSeal(p, HomeBubbles.Seal(prop), !app.Meta.DailyReward.CanClaim);
+                }
+
+                p.PopTransform();
+                p.Hit(Kit.Touch(p, box), b.Open);
             }
-            float cx = r.Safe.CenterX + ((index - ((count - 1) / 2f)) * r.W * 0.2f);
-            return Box.FromCenter(cx, cy, size, size);
+
+            return moving;
+        }
+
+        /// <summary>A bubble's wooden plank with its leaves (<see cref="HomeBubbles.SignPicture"/>) and its label in the level plaque's letters.</summary>
+        private static void BubbleSign(IPainter p, Box plank, string label)
+        {
+            p.Mark("ui.home.bubble.sign");
+            string sign = PainterBase.DecorPrefix + HomeBubbles.SignPicture;
+            if (p.HasSprite(sign))
+            {
+                p.Sprite(sign, HomeBubbles.SignBox(plank));
+            }
+            else
+            {
+                p.Picture("ui.sign.wood/laminate", plank, (w, h) => UiRaster.LaminateSign(w, h, h * .28f));
+            }
+
+            Box text = HomeBubbles.Label(plank);
+            TextLook letters = NavigationSkin.TitleLetters;
+            p.Text(label, text.CenterX, text.CenterY, NavigationSkin.Title, letters.FillTop, text.Width,
+                plank.Height * HomeBubbles.LabelShare / p.U(NavigationSkin.Title.Size), letters);
         }
 
         private static void PromoSeal(IPainter p, Box box, bool completed)

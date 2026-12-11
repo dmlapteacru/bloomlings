@@ -322,7 +322,7 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(80,"home-promos-idle","Garden objects at rest",(p,data)=>
             {
                 DesignApp app=Progressed(App(data),content,87);CloseAll(app);Run(app,p,.4f);
-                Tap(p,ScreenLayout.ReferenceHome(p.Width,p.Height,p.Insets).Daily);
+                Tap(p,HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width,p.Height,p.Insets),app,"challenge"));
                 Expect(app.IsOpen(Overlay.DailyChallenge),"the puzzle board opens Daily Challenge");
                 app.Back();Run(app,p,.4f);
             });
@@ -468,7 +468,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Progressed(App(data), content, 87);
                 CloseAll(app);
                 Run(app, p, 0.3f);
-                Box scene = ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).DailyReward;
+                Box scene = HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, "daily");
                 Tap(p, scene);
                 Expect(app.Overlays.Count == 1 && app.IsOpen(Overlay.DailyReward), "a tap on the Daily Reward's scene opens its card");
                 Expect(!app.Meta.DailyReward.ShowsBadge, "opening the card hides the \"!\" for the day");
