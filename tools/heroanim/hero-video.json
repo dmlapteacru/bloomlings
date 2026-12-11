@@ -1,20 +1,5 @@
 {
-  "version": 1,
-  "note": "The owner's hero videos (pilot 2026-12-09, product/previews/hero-video-pilot-2026-12-09): a look's clips cut from one recording at its idle frames. Frame numbers are the source video's, from 1.",
-  "looks": [
-    {
-      "id": "sprig-valentine",
-      "family": "Sprig",
-      "source": "tools/heroanim/video/sprig-valentine.mp4",
-      "sha256": "20fc884e858e7aeb6630166526bf46e2a2513d30540ac74737167a53368df8e6",
-      "fps": 24,
-      "scale": 0.65,
-      "key": { "background": [0, 64, 181], "solid": 30, "clear": 100 },
-      "clips": [
-        { "name": "Idle", "from": 1, "to": 36, "loop": true },
-        { "name": "Jump", "from": 37, "to": 111, "returnAt": 24 },
-        { "name": "Heart", "from": 121, "to": 211, "returnAt": 14 }
-      ]
-    }
-  ]
+ "version": 1,
+ "note": "The owner's hero videos (pilot 2026-12-09, product/previews/hero-video-pilot-2026-12-09): a look's clips cut from one recording at its idle frames. Frame numbers are the source video's, from 1. The pilot's Valentine Sprig in the scarf was an experiment and is removed (the owner, 2026-12-11); the next looks come from the owner's anchor frames in tools/heroanim/anchors/.",
+ "looks": []
 }
