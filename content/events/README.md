@@ -113,4 +113,4 @@ These series carry the reference engine of 2026-12-10 (rules `ec8112e5…`, only
 the main game's published levels the earlier `3b0db65d…`: one published set takes one engine (`RoundJson.SameEngine`),
 so packing both needs the main levels re-exported or an engine-equivalence record, the owner's decision. The run of
 2026-12-10: Valentine 51, Easter 52, Summer Fest 64 levels, every saved solution and random game replayed identically
-in C# (32 300 random games).
+in C# (32 300 random games); re-exported on 2026-12-11 with the scene objects spread, 33 500 random games, the same result.
