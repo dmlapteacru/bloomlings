@@ -16,7 +16,15 @@
     "share": 0.85,
     "recipe": "links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P1014",
+    "candidate": "P1014-Nlinks+hidden-g1107-s2-3",
+    "share": 0.85,
+    "recipe": "links+hidden",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 29,
@@ -33,7 +41,15 @@
     "share": 0.75,
     "recipe": "links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P1181",
+    "candidate": "P1181-Nlinks+hidden-g1107-s4-0",
+    "share": 0.6,
+    "recipe": "links+hidden",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 38,
@@ -50,7 +66,15 @@
     "share": 0.573,
     "recipe": "links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P1008",
+    "candidate": "P1008-Nlinks+hidden-g1107-a-s4-1",
+    "share": 0.565,
+    "recipe": "links+hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 39,
@@ -67,7 +91,15 @@
     "share": 0.6,
     "recipe": "links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0290",
+    "candidate": "P0290-Nlinks+hidden-g1107-a-s3-25",
+    "share": 0.555,
+    "recipe": "links+hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 49,
@@ -84,7 +116,15 @@
     "share": 0.573,
     "recipe": "links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0995",
+    "candidate": "P0995-Nlinks+hidden-g1107-a-s3-25",
+    "share": 0.63,
+    "recipe": "links+hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   }
  ]
 }

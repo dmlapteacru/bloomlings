@@ -1139,19 +1139,20 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1086",
-   "title": "Жёлтая бетономешалка",
-   "N": 606,
+   "picture": "P1181",
+   "title": "Синий мешочек с золотой застёжкой",
+   "N": 603,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 2,
-   "P": 18,
+   "P": 21,
    "tried": [
     "P0030",
-    "P1096"
+    "P1096",
+    "P1086"
    ],
-   "swappedFrom": "P1096",
-   "swaps": 1
+   "swappedFrom": "P1086",
+   "swaps": 2
   },
   {
    "level": 38,
@@ -1159,20 +1160,21 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0968",
-   "title": "Сливовая крепость",
-   "N": 886,
+   "picture": "P1008",
+   "title": "Радужный ластик-качалка",
+   "N": 877,
    "band": "700–900",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
-   "P": 25,
+   "P": 24,
    "tried": [
     "P0160",
-    "P0327"
+    "P0327",
+    "P0968"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0327",
-   "swaps": 1
+   "swappedFrom": "P0968",
+   "swaps": 2
   },
   {
    "level": 39,
@@ -1201,17 +1203,20 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1008",
-   "title": "Радужный ластик-качалка",
-   "N": 877,
+   "picture": "P0995",
+   "title": "Пара рукавиц для кактуса",
+   "N": 1037,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 24,
+   "hidden": 2,
+   "P": 30,
    "tried": [
-    "P0167"
+    "P0167",
+    "P1008"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P1008",
+   "swaps": 1
   }
  ],
  "assignMissing": [],
