@@ -98,12 +98,67 @@
     "быстрая оценка вне зоны после поправок": 2,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|cells+links||tune|intro|2026-11-07",
+   "tune": {
+    "slot": "intro",
+    "t": 0.64,
+    "attempts": 64,
+    "quick": 65,
+    "evaluated": 64,
+    "seconds": 15
+   },
+   "tried": 64,
+   "found": 0,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 64
+   }
+  },
+  {
+   "combo": "Normal|cells+links||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 3,
+    "evaluated": 0,
+    "seconds": 1
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|cells+links|",
+   "steer": {
+    "t": 1,
+    "aim": 0.56
+   },
+   "tried": 64,
+   "found": 1,
+   "reasons": {
+    "не тот класс по быстрой оценке": 63
+   }
   }
  ],
  "tune": {
   "Normal|cells+links|regular": {
    "trap": true,
-   "offset": 0.02
+   "offset": -0.16
+  },
+  "Normal|cells+links|intro": {
+   "t": 0.64,
+   "cols": 3,
+   "offset": -1.65,
+   "quick": 1,
+   "at": "2026-12-12"
   }
- }
+ },
+ "placed": [
+  "P0056-Ncells+links-a-37"
+ ]
 }

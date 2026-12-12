@@ -42,30 +42,6 @@
     "compact": true
    },
    "recipe": "links+cells"
-  },
-  {
-   "level": 67,
-   "cls": "Normal",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "recipe": "cells+links"
   }
  ]
 }

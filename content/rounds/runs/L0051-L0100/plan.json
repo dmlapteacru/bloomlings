@@ -2127,9 +2127,8 @@
       "intro": null,
       "recipe": "cells+links",
       "slot": "regular",
-      "picture": "P0096",
-      "title": "Старый телефон",
-      "N": 773,
+      "picture": "P0056",
+      "title": "6–7",
       "band": "700–900",
       "pack": "batch-0061",
       "hidden": 2,
@@ -2137,10 +2136,11 @@
       "tried": [
         "P1024",
         "P0056",
-        "P0048"
+        "P0048",
+        "P0096"
       ],
       "wantLoss": true,
-      "swappedFrom": "P0048",
+      "swappedFrom": "P0096",
       "swaps": 2
     },
     {

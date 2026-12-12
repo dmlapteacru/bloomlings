@@ -1,7 +1,7 @@
 {
  "code": "P0056",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0067",
  "version": 1,
  "title": "6–7",
  "theme": "batch-0011",

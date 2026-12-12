@@ -992,7 +992,7 @@
    "status": "approved",
    "batch": "batch-0011",
    "note": null,
-   "usedBy": null,
+   "usedBy": "L0067",
    "rights": "owner",
    "rightsNote": "владелец 12.12.2026: «67 заменить на P0056»",
    "rightsAt": "2026-12-12"
