@@ -18,8 +18,11 @@ namespace Bloomlings.Client.Tests
         public void Ids_AreUnique_AndMatchTheirCategoryPrefix()
         {
             Assert.That(AssetSlots.All.Select(s => s.Id).Distinct().Count(), Is.EqualTo(AssetSlots.All.Count));
-            string fixtures=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","playtest","preview","Fixtures.cs"));
-            var knownFrames=Regex.Matches(File.ReadAllText(fixtures),@"new Fixture\((\d+)").Cast<Match>().Select(m=>int.Parse(m.Groups[1].Value)).ToHashSet();
+            // The fixtures live in Fixtures.cs and in its partial files (OfferFrames.cs, EventFrames.cs, ...).
+            string preview=Path.GetFullPath(Path.Combine(Application.dataPath,"..","..","playtest","preview"));
+            string fixtures=Path.Combine(preview,"Fixtures.cs");
+            string allFixtures=string.Concat(Directory.GetFiles(preview,"*.cs").OrderBy(f=>f,System.StringComparer.Ordinal).Select(File.ReadAllText));
+            var knownFrames=Regex.Matches(allFixtures,@"new Fixture\((\d+)").Cast<Match>().Select(m=>int.Parse(m.Groups[1].Value)).ToHashSet();
             // Account/purchase state fixtures are generated from explicit (frame, slug, state) tables.
             foreach (Match entry in Regex.Matches(File.ReadAllText(fixtures), @"\((\d+),\s*""[a-z0-9-]+"",\s*(?:AccountSaveState|PurchaseStage)\."))
                 knownFrames.Add(int.Parse(entry.Groups[1].Value));

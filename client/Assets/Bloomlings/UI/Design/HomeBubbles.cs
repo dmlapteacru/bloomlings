@@ -81,6 +81,24 @@ namespace Bloomlings.Client.UI.Design
             return new Box(bubble.CenterX - (size / 2f), bottom - size, bubble.CenterX + (size / 2f), bottom);
         }
 
+        /// <summary>
+        /// A picture of <paramref name="aspect"/> (width / height) standing on the plank: as big as fits the prop's height
+        /// and the plank's width, its bottom on the prop's bottom (a wide picture, such as the owner's 3:2 ones, takes the
+        /// plank's width rather than the square prop's).
+        /// </summary>
+        public static Box Picture(Box bubble, float aspect)
+        {
+            Box prop = Prop(bubble), plank = Plank(bubble);
+            float h = prop.Height, w = h * Math.Max(0.1f, aspect);
+            if (w > plank.Width)
+            {
+                w = plank.Width;
+                h = w / Math.Max(0.1f, aspect);
+            }
+
+            return new Box(prop.CenterX - (w / 2f), prop.Bottom - h, prop.CenterX + (w / 2f), prop.Bottom);
+        }
+
         /// <summary>The "!" or check seal on a bubble: over its prop's top right.</summary>
         public static Box Seal(Box prop) => Box.FromCenter(prop.Right - (prop.Width * 0.08f), prop.Top + (prop.Height * 0.14f), prop.Width * 0.34f, prop.Width * 0.34f);
 

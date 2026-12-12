@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 109 | 1 | 110 |
+| UI kit | 119 | 1 | 120 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **308** | **44** | **352** |
+| **All** | **318** | **44** | **362** |
 
 ## Brand
 
@@ -274,6 +274,16 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 |---|---|---|---|---|---|---|---|---|
 | `ui.promo.badge` | Home's floating button: a one-colour round badge in a gentle white outline (the owner, 2026-10-31, as the reference game's) | 2, 3 | Home: No Ads, the Daily Reward, the Daily Challenge | idle; pressed | Medium | no | Launch | UiRaster.PromoBadge: `ui.promo.badge`, a touch lighter at the top, a white outline of HomePromo.BadgeRingShare, a soft shadow |
 | `ui.home.bubble.event` | Home's event bubble picture: the event's own prop standing free over its plank (umbrella, tent, winged heart, egg; the owner's mockup of 2026-12-11) | 2, 3 | Home: the event bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-<event>.png` (the owner's pictures); until then the round badge |
+| `ui.home.bubble.offer` | Home's offer bubble (liveops plan §4.6; the owner's mockups of 2026-12-12): the offer's picture standing over its plank with the offer's name, its time left on a dark pill over the picture's foot, a tap opens its popup | 360 | Home: the column with fewer bubbles, while an offer's window is open (the playtest's stand-in window before the calendar starts) | idle; calling (a hop every few seconds); pressed | Medium | no | Launch | `Decor/bubble-offer-<art>.png` when the owner gives one, else the popup's own picture (`Decor/offer-<art>.png`, the owner's chest with Drop) |
+| `ui.offer.timer` | Offer: the time left ("Ends in 08:24:16", from a day on "2d 08h") on a dark pill with a gold stopwatch | 360, 361, 362 | The offer popup under its title; the offer bubble on Home (the time alone) | counting down | Small | yes | Launch | a rounded `ink.brown` pill, `UiRaster.Stopwatch` in `medal.gold` and `cream.face`, the time in cream letters |
+| `ui.offer.page` | Offer: the offer's page after Squeeze Pop's offers (the owner, 2026-12-12: "the cards must not be wooden, rather like Squeeze Pop's"): the whole screen dimmed evenly, no card frame, the close at the top right, the title in the title's letters | 361, 362 | Over Home, opened by the offer bubble | opening (the pop); closing on the close, "Maybe later" or Back | Large | no | Launch | `ui.surface.scrim` at 1.8 times a card's, the round close, the title in `NavigationSkin.TitleLetters` |
+| `ui.offer.ground` | Offer: the sun's rays behind the offer's picture (the owner's mockups of 2026-12-12) | 361, 362 | The offer page, behind its picture over the purchases' boxes | still | Large | no | Launch | `UiRaster.OfferGround` without hills: `garden.glow` and `ray.light` rays fading out into the scrim |
+| `ui.offer.picture` | Offer: the offer's own picture (the owner's: Drop in an open chest of coins with the lotus, 2026-12-12) | 361, 362 | The offer popup's picture strip, standing on its garden | still | Large | no | Launch | `Decor/offer-<art>.png` (the owner's `offer-bloom-chest.png`); without it the lotus |
+| `ui.offer.seal` | Offer: a purchase's discount sticker ("50%" over "OFF" alone, "−40%" for two), worked out from the numbers | 361, 362 | The offer page, on each box's top-right corner | still (turned a little) | Medium | yes | Launch | `UiRaster.OfferSeal`: a scalloped `badge.hard` badge with a darker rim, a gloss and a thin light ring, the text in the title's letters |
+| `ui.offer.box` | Offer: a purchase's volumetric box in its own colours (after Squeeze Pop's offer boxes; the smaller blue, the bigger lilac with a soft glow behind it) | 361, 362 | The offer page, under the picture: one wide box, or two side by side | still | Large | no | Launch | `UiRaster.OfferBox` from `set.blue` or `set.purple`: a dark lip, a rim lit from above, a glossy face shading down, a darker outline; the name in the set's label letters |
+| `ui.offer.panel` | Offer: a light inner panel in a box (a tile of one purchase, a row of two) holding an item's icon and count | 361, 362 | Inside each offer box | still | Medium | no | Launch | a `cream.face` gradient tinted by the box's set, a shade under it, a light edge |
+| `ui.offer.was` | Offer: the crossed-out "was" price (the dearest store price step the contents are worth) | 361, 362 | The offer page, on each box's face over its price button | still | Small | yes | Launch | the price in the box set's label letters struck through in `badge.hard` |
+| `ui.offer.later` | Offer: "Maybe later", a plain label under the boxes (not a button, as Squeeze Pop's), closing the page | 361, 362 | The offer page's foot | still | Small | yes | Launch | `type.button` in `cream.face`, no face |
 | `ui.promo.badge_label` | Home's floating button's label pill over the badge's bottom edge | 2, 3 | Home: the floating buttons' labels | idle | Small | no | Launch | UiRaster.PromoBadgePill: `ui.promo.badge_label` in the badge's white outline, the label in white |
 | `ui.panel` | Rounded panel base (9-slice) | 4, 5, 6, 10, 11, 15, 16, 17 | Every card, button, pill and tile | any tint | Small | no | Launch | shape `ui.panel` |
 | `ui.circle` | Disc (round buttons, badges, avatars) | 2, 3, 5, 7, 14 | Round buttons; badges; medals; avatars | any tint | Icon | no | Launch | shape `ui.circle` |

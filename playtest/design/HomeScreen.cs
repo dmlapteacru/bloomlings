@@ -582,7 +582,7 @@ namespace Bloomlings.Playtest.Design
         /// <c>daily</c>), its label, its prop picture in the Decor folder (null for none yet), its asset slot, what a tap does,
         /// whether it calls for attention, and its column and row.
         /// </summary>
-        public sealed record Bubble(string Key, string Label, string? Picture, string Slot, Action Open, bool Calling, bool Right, int Row);
+        public sealed record Bubble(string Key, string Label, string? Picture, string Slot, Action Open, bool Calling, bool Right, int Row, string? Timer = null, string? Alternate = null);
 
         /// <summary>
         /// Home's bubbles in their columns (the owner's mockup of 2026-12-11): the events split between the columns, the
@@ -618,6 +618,19 @@ namespace Bloomlings.Playtest.Design
             {
                 list.Add(new Bubble("daily", PlaytestText.T(HomePromo.LabelKey(PromoScene.Daily)), HomePromo.DailyBook, HomePromo.Slot(PromoScene.Daily),
                     app.OpenDailyReward, app.Meta.DailyReward.CanClaim, true, right++));
+            }
+
+            // The offer (liveops plan §4.6, the owner's mockups of 2026-12-12): the window open now, its time left on the
+            // bubble, a tap opens its popup. Its own bubble picture when the owner gives one, else the popup's.
+            // Before the calendar's first window the playtest shows its stand-in (OfferCatalog.Demo).
+            OfferEntry entry = app.OfferNow;
+            if (OfferCatalog.Get(entry.Variant) is OfferPack offer)
+            {
+                // In the column with fewer bubbles (the right one on a tie), so the columns stay even.
+                bool onRight = right <= left;
+                list.Add(new Bubble("offer", PlaytestText.T(offer.TitleKey), offer.BubblePicture, "ui.home.bubble.offer",
+                    () => app.OpenOffer(offer, entry.Ends), true, onRight, onRight ? right++ : left++,
+                    OfferCatalog.TimeLeft(entry.Ends - app.LocalNow), offer.Picture));
             }
 
             return list;
@@ -668,12 +681,16 @@ namespace Bloomlings.Playtest.Design
                 p.PushSquash(press, press, box.CenterX, box.CenterY);
                 p.Mark(b.Slot);
                 string picture = PainterBase.DecorPrefix + b.Picture;
-                if (b.Picture != null && p.HasSprite(picture))
+                if (b.Alternate != null && !p.HasSprite(picture))
+                {
+                    picture = PainterBase.DecorPrefix + b.Alternate;
+                }
+                if (b.Picture != null && p.SpriteSize(picture) is (int Width, int Height) size)
                 {
                     (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
                     p.PushRotate(turn, prop.CenterX, prop.Bottom);
                     p.PushSquash(sx, sy, prop.CenterX, prop.Bottom);
-                    p.Sprite(picture, prop.Offset(0f, -lift * prop.Height));
+                    p.Sprite(picture, HomeBubbles.Picture(box, size.Width / (float)Math.Max(1, size.Height)).Offset(0f, -lift * prop.Height));
                     p.PopTransform();
                     p.PopTransform();
                     moving = true;
@@ -685,6 +702,11 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 BubbleSign(p, plank, b.Label);
+                if (b.Timer != null)
+                {
+                    OfferCards.Timer(p, OfferLook.BubbleTimer(prop), b.Timer, prefix: false);
+                }
+
                 if (b.Key == "daily" && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
                 {
                     PromoSeal(p, HomeBubbles.Seal(prop), !app.Meta.DailyReward.CanClaim);

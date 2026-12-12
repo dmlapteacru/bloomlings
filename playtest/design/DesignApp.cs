@@ -63,6 +63,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The purchase confirmation (spec 005 FR-040), over whatever asked: nothing is spent until its Buy.</summary>
         Purchase,
 
+        /// <summary>The offer popup (<see cref="OfferCards"/>), opened from Home's offer bubble.</summary>
+        Offer,
+
         /// <summary>
         /// "New levels soon" (spec 006 FR-060, T028), over Home: the player's level is past the last round level, so no
         /// level follows until the next wave is transferred.
@@ -1156,6 +1159,30 @@ namespace Bloomlings.Playtest.Design
             return false;
         }
 
+        /// <summary>The player's local time (the offer's windows are local days); the preview sets a fixed one.</summary>
+        public Func<DateTime> LocalClock { get; set; } = () => DateTime.Now;
+
+        public DateTime LocalNow => LocalClock();
+
+        /// <summary>
+        /// The offer window Home shows now (<see cref="OfferCatalog"/>): the calendar's, else the playtest's stand-in so the
+        /// owner sees the offer before the calendar starts (<see cref="OfferCatalog.Demo"/>).
+        /// </summary>
+        public OfferEntry OfferNow => OfferCatalog.Active(LocalNow) ?? OfferCatalog.Demo(LocalNow);
+
+        /// <summary>The offer the open popup shows, and when its window closes.</summary>
+        public OfferPack? OfferShown { get; private set; }
+
+        public DateTime OfferEnds { get; private set; }
+
+        /// <summary>Opens the offer popup of <paramref name="pack"/>, its window closing at <paramref name="ends"/>.</summary>
+        public void OpenOffer(OfferPack pack, DateTime ends)
+        {
+            OfferShown = pack;
+            OfferEnds = ends;
+            OpenOverlay(Overlay.Offer);
+        }
+
         /// <summary>
         /// Opens the Daily Reward card (Home's Daily scene): its "!" hides until the next day (spec 005 FR-050).
         /// </summary>
@@ -1502,6 +1529,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.RemoveAds:
                         MetaCards.RemoveAds(p, this, since);
+                        break;
+                    case Overlay.Offer:
+                        OfferCards.Draw(p, this, since);
                         break;
                     case Overlay.ProfileEdit:
                         ProfileScreen.Edit(p, this, since);

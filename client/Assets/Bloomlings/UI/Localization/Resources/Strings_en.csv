@@ -41,6 +41,15 @@ remove_ads.buy,Remove Ads
 remove_ads.price,Remove Ads · {0}
 remove_ads.restore,Restore Purchases
 remove_ads.owned,Ads are removed. Thank you!
+offer.bloom_pack,Bloom Pack
+offer.bloom_deals,Bloom Deals
+offer.bud_pack,Bud Pack
+offer.ends_in,Ends in {0}
+offer.percent,{0}%
+offer.off,OFF
+offer.minus,−{0}%
+offer.times,×{0}
+offer.later,Maybe later
 locked.message,Available from level {0}
 locked.hint,Keep playing to unlock it!
 settings.title,Settings

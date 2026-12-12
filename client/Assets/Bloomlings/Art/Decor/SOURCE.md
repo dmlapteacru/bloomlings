@@ -34,3 +34,12 @@ with OpenAI ImageGen against the actual production model render. The old spiky-l
 pictures are replaced, not retained. Atlas extraction, alpha-safe resampling and hashes are
 recorded by `tools/heroanim/pack-current-heroes.py` and `current-identity.json`. Existing
 No Ads scene timing, sign movement and interactive action remain shared in `HomePromo`.
+
+## Offer picture — 2026-12-12
+
+`offer-bloom-chest.png` is the owner's picture for the offer popups (Drop in an open purple-and-gold chest of coins with
+the lotus and leaves, transparent background), sent in the chat on 2026-12-12 with the "Bloom Pack" and "Bloom Deals"
+mockups. Production derivative: the owner's 1600 px WebP (SHA-256
+`1349570ec28eb4e10748763a475150a1479ff695b2370428560813d1922a3f32`) cropped to its drawn content (44, 17)–(1569, 935)
+and resized to 900 × 542 PNG32 (SHA-256 `618ff17f0394729a162a9379f068505a5b1f28cea43e3863724b23eaf6275479`). No other
+change. Drawn by the offer page (`ui.offer.picture`) and, until the owner gives a bubble picture, by the offer bubble.
