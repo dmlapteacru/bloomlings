@@ -1,0 +1,204 @@
+{
+ "format": "round-proof.v1",
+ "number": 125,
+ "definitionVersion": 2,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 10600000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 18950000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 33450000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 38050000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 49050000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 60600000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 70725000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 83675000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 132000000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 132000000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 146075000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 165850000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 180875000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 195550000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 206900000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 219575000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 112,
+  "share": 0.28,
+  "wilson95": [
+   0.238,
+   0.326
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.26,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 15,
+    "wins": 0,
+    "share": 0
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 2.09,
+   "tight": 0.97
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 74,
+   "share": 0.37,
+   "wilson95": [
+    0.306,
+    0.439
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 2,
+   "traps": 2,
+   "top": 1
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "D",
+     "count": 55,
+     "cells": 9,
+     "atW": 0.294,
+     "command": 6,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.294,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "створки 1 (D 55): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "G",
+     "cells": 9,
+     "clusters": 3,
+     "pods": [
+      {
+       "pod": 17,
+       "count": 9,
+       "row": 1
+      }
+     ]
+    }
+   ],
+   "cells": 9,
+   "pressure": {
+    "with": 2.09,
+    "without": 0.98
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0101-L0150.md",
+  "notes": [
+   "створки 1 (D 55): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)",
+   "опасных развилок 1 (ориентир 2–5, §5)"
+  ]
+ },
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "format": "round-proof.v1",
+ "number": 148,
+ "definitionVersion": 3,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 19425000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 19425000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 39475000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 52475000
+   },
+   {
+    "type": "channel",
+    "exit": 0,
+    "atUs": 77850000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 77850000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 90650000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 95350000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 112925000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 131950000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 155325000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 181950000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 196075000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 202775000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 211150000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 228450000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 239050000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 287825000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 292400000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 307725000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 324250000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 364225000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 378150000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 220,
+  "share": 0.55,
+  "wilson95": [
+   0.501,
+   0.598
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.17,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.45,
+   "tight": 0.91
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 164,
+   "share": 0.82,
+   "wilson95": [
+    0.761,
+    0.867
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 1,
+   "top": 0
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 1,
+     "depth": 3,
+     "behind": 3,
+     "key": 231,
+     "atW": 0.281,
+     "command": 8,
+     "waitMs": 0
+    }
+   ],
+   "maxBlocked": 0,
+   "limit": 2,
+   "lastOpenAtW": 0.281,
+   "waits": false,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "channel": {
+   "each": [
+    {
+     "exit": 0,
+     "win": true,
+     "share": 0.15
+    },
+    {
+     "exit": 1,
+     "win": true,
+     "share": 0.98
+    }
+   ],
+   "gap": 0.83,
+   "decides": false,
+   "better": 1
+  },
+  "island": {
+   "island": {
+    "cells": 238,
+    "share": 0.296
+   },
+   "exitsOn": [
+    true,
+    true
+   ],
+   "ready": {
+    "atW": 0.213
+   },
+   "open": {
+    "exit": 0,
+    "atW": 0.281
+   },
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "H",
+     "name": "Лаванда",
+     "from": "G",
+     "cells": 7,
+     "clusters": 3,
+     "pods": [
+      {
+       "pod": 23,
+       "count": 7,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 7,
+   "pressure": {
+    "with": 1.45,
+    "without": 1.4
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0101-L0150.md",
+  "notes": [
+   "канал: остров 30 % N, родник при 21 % W, выход 1 при 28 % W (§8)",
+   "канал: выходы 1 выигрывает, 2 выигрывает (§8)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 98 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

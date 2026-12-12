@@ -1,0 +1,238 @@
+{
+ "format": "round-level.v1",
+ "number": 121,
+ "definitionVersion": 2,
+ "class": "Normal",
+ "introduction": {
+  "mechanic": "shutters",
+  "second": false
+ },
+ "picture": {
+  "id": "P0386",
+  "version": 1
+ },
+ "board": {
+  "w": 40,
+  "h": 43,
+  "rowsBottomFirst": [
+   "####################.###################",
+   "#......................................#",
+   "#.AAA..................................#",
+   "#.AAAA.................................#",
+   "#.AAAAA................................#",
+   "#..AAAAA...............................#",
+   "#..NAAAANNNNNNNNNN.....................#",
+   "#..NSAAAASSSSSSSSNNNNN.................#",
+   "#..NSSAAAASSSSSSSSSSSNNN...............#",
+   "#..NSSSAAAASSSSSSSSSSSSSBB.............#",
+   "#.NSSSSSAAVVVSSSBBBBBBBBBBSS...........#",
+   "#.NSSSSSSBVVVBBBBBBBBBBBBBSSS..........#",
+   "#.NSSSSSSBBVVVBBBBBBBBBBSSSSSNN........#",
+   "#.NSSSSSSRRRAVASSSSSSSSSSSSSSSN........#",
+   "#.NSSSSSSRRRAAAASSSSSSSSSSSSSYYY.......#",
+   "#.NSSSSSSRRSSAAAASSSSSSBBBBBYYYYY......#",
+   "#..NSSSSSRRSSSABBBBBBBBBBBBBYYYYSS.....#",
+   "#..NSSSSSRRSSSBBBBBBBBBBBBBBYYYSSS.....#",
+   "#..NSSSSSRRSSSRBBAAASSSSSSSSSSSSSSS....#",
+   "#..NSSSSRRRSSSRRAAAAASSSSSSSSSSSSSS....#",
+   "#...SSSSRRRSSSRRSAAAASSSSSSSSSBBBBBB...#",
+   "#...SSSSRCRSSRRRSSAABBBBBBBBBBBBBBBB...#",
+   "#....SSSCCCSSRRRSSSBBBBBBBBBBBBBBBBBN..#",
+   "#....SSCCCCSSRRRSSSRBBBBBSSSSSSSSSSSN..#",
+   "#.....CCCCCSSRRRSSSRRRAAASSSSSSSSSSSN..#",
+   "#......NCCSSSRRSSSSRRRAAAASSSSSSSSSSN..#",
+   "#......NNSSSSRRSSSSRRRSAAAASSSSSSSSSNN.#",
+   "#.......NNSSRRRSSSSRRRSSAAAASSSSSSSSSN.#",
+   "#........NNSRRRSSSSRRRSSSAAAASSSSSSSSN.#",
+   "#.........NNRRRSSSSRRRSSSSAAAASSSSSSSN.#",
+   "#...........RRSSSSSRRRSSSSSAAAASSSSSSN.#",
+   "#............SSSSSSRRRSSSSSAAAASSSSSSN.#",
+   "#..............NNSSRRRSSSSSSAAASSSSSSN.#",
+   "#...............NNNRRRSSSSSSSSSSSSSSSN.#",
+   "#.................NNRRSSSSSSSSSSSSSSSN.#",
+   "#...................NNNSSSSSSSSSSSSSSN.#",
+   "#......................SSSSSSSSSSSSSSN.#",
+   "#........................NNNSSSSSSSSSN.#",
+   "#...........................NNNNSSSSSN.#",
+   "#..............................NNNNSSN.#",
+   "#..................................NNN.#",
+   "#......................................#",
+   "########################################"
+  ],
+  "entries": [
+   20
+  ],
+  "shutters": [
+   {
+    "cells": [
+     1059,
+     1060,
+     1061,
+     1062,
+     1099,
+     1100,
+     1101,
+     1102,
+     1139,
+     1140,
+     1141,
+     1142,
+     1179,
+     1180,
+     1181,
+     1182,
+     1219,
+     1220,
+     1221,
+     1222,
+     1259,
+     1260,
+     1261,
+     1262
+    ],
+    "code": "B",
+    "count": 25
+   }
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "N",
+   "count": 29
+  },
+  {
+   "code": "N",
+   "count": 29
+  },
+  {
+   "code": "N",
+   "count": 29
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "S",
+   "count": 50
+  },
+  {
+   "code": "R",
+   "count": 29
+  },
+  {
+   "code": "R",
+   "count": 29
+  },
+  {
+   "code": "R",
+   "count": 29
+  },
+  {
+   "code": "A",
+   "count": 32
+  },
+  {
+   "code": "A",
+   "count": 31
+  },
+  {
+   "code": "A",
+   "count": 31
+  },
+  {
+   "code": "C",
+   "count": 15
+  },
+  {
+   "code": "B",
+   "count": 39
+  },
+  {
+   "code": "B",
+   "count": 39
+  },
+  {
+   "code": "B",
+   "count": 38
+  },
+  {
+   "code": "Y",
+   "count": 15
+  },
+  {
+   "code": "V",
+   "count": 10
+  }
+ ],
+ "tray": [
+  [
+   2,
+   1,
+   5,
+   7,
+   13,
+   8,
+   17,
+   14
+  ],
+  [
+   15,
+   22,
+   4,
+   23,
+   6,
+   20,
+   16,
+   21
+  ],
+  [
+   18,
+   12,
+   0,
+   3,
+   19,
+   9,
+   10,
+   11
+  ]
+ ],
+ "mechanics": [
+  "shutters"
+ ],
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

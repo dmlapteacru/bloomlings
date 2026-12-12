@@ -132,24 +132,5 @@
   ],
   "wins":100
  },
- "owner":[
-  {
-   "source":"product/playtests/pilot-v12-owner-2026-10-27/results.json",
-   "attempt":"2",
-   "commands":[
-    {"type":"tap","pod":0,"atUs":0},
-    {"type":"tap","pod":6,"atUs":687900},
-    {"type":"tap","pod":3,"atUs":1170800},
-    {"type":"tap","pod":8,"atUs":5730400},
-    {"type":"tap","pod":1,"atUs":6652300},
-    {"type":"tap","pod":7,"atUs":6907000},
-    {"type":"tap","pod":5,"atUs":10068900},
-    {"type":"tap","pod":4,"atUs":10176300},
-    {"type":"tap","pod":2,"atUs":10484600}
-   ],
-   "outcome":"won",
-   "endUs":25334600,
-   "finalSignature":"sha256:1b9e9f17410bdba3221589d392bc4587c23e6a45677ba294ee419ad7727834f5"
-  }
- ]
+ "owner":[]
 }
