@@ -36,10 +36,10 @@
  ],
  "tune": {
   "Super Hard|links+canal+shutters|Super Hard": {
-   "t": 0.05,
-   "cols": 4,
-   "offset": -4.8,
-   "quick": 0.1,
+   "t": 0.1,
+   "cols": 5,
+   "offset": -6.08,
+   "quick": 0.05,
    "at": "2026-12-12"
   }
  }

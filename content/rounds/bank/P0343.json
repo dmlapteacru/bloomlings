@@ -93,6 +93,13 @@
   "Normal|links+latch+cells|regular": {
    "trap": true,
    "offset": 1.84
+  },
+  "Super Hard|links+shutters+cells|Super Hard": {
+   "t": 1,
+   "cols": 3,
+   "offset": -1.15,
+   "quick": 0.05,
+   "at": "2026-12-12"
   }
  }
 }
