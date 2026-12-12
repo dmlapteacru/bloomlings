@@ -4326,10 +4326,10 @@
    "at": "2026-11-07"
   },
   "Hard|links+latch+cells|Hard": {
-   "t": 0.47,
+   "t": 0.57,
    "cols": 4,
-   "offset": -0.75,
-   "quick": 0.275,
+   "offset": 0.03,
+   "quick": 0.45,
    "at": "2026-12-12"
   }
  },
