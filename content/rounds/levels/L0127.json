@@ -4,7 +4,7 @@
  "intro": null,
  "gen": "2026-11-07",
  "picture": "P0216",
- "candidate": "P0216-Nshutters+links-g1107-s2-1",
+ "candidate": "P0216-Nshutters+links-g1107-s2-21",
  "recipe": "shutters+links",
  "N": 896,
  "W": 896,
@@ -14,12 +14,12 @@
  "linked": 2,
  "hidden": 0,
  "random": {
-  "runs": 400,
-  "wins": 240,
+  "runs": 100,
+  "wins": 60,
   "share": 0.6,
   "wilson95": [
-   0.551,
-   0.647
+   0.502,
+   0.691
   ],
   "cls": "Normal",
   "borderline": false,
@@ -30,19 +30,19 @@
   "route": [
    {
     "type": "tap",
-    "pod": 11
+    "pod": 15
    },
    {
     "type": "tap",
-    "pod": 17
+    "pod": 19
    },
    {
     "type": "tap",
-    "pod": 14
+    "pod": 4
    },
    {
     "type": "tap",
-    "pod": 16
+    "pod": 23
    },
    {
     "type": "tap",
@@ -54,11 +54,11 @@
    },
    {
     "type": "tap",
-    "pod": 8
+    "pod": 11
    },
    {
     "type": "tap",
-    "pod": 5
+    "pod": 17
    },
    {
     "type": "tap",
@@ -66,27 +66,15 @@
    },
    {
     "type": "tap",
-    "pod": 10
-   },
-   {
-    "type": "tap",
-    "pod": 22
-   },
-   {
-    "type": "tap",
-    "pod": 0
-   },
-   {
-    "type": "tap",
-    "pod": 4
-   },
-   {
-    "type": "tap",
-    "pod": 3
-   },
-   {
-    "type": "tap",
     "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 14
    },
    {
     "type": "tap",
@@ -94,11 +82,23 @@
    },
    {
     "type": "tap",
-    "pod": 12
+    "pod": 8
    },
    {
     "type": "tap",
-    "pod": 20
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22
+   },
+   {
+    "type": "tap",
+    "pod": 1
    },
    {
     "type": "tap",
@@ -106,11 +106,11 @@
    },
    {
     "type": "tap",
-    "pod": 19
+    "pod": 3
    },
    {
     "type": "tap",
-    "pod": 23
+    "pod": 10
    },
    {
     "type": "tap",
@@ -118,15 +118,15 @@
    },
    {
     "type": "tap",
-    "pod": 1
+    "pod": 12
    }
   ],
-  "forks": 0,
-  "singleSafe": 0,
+  "forks": 4,
+  "singleSafe": 1,
   "unknown": 0,
   "fast": {
-   "status": "won",
-   "seconds": 112.3
+   "status": "lost",
+   "seconds": 45.4
   }
  },
  "fairness": {
@@ -136,18 +136,18 @@
  "strategies": {
   "left-to-right|left": false,
   "left-to-right|right": false,
-  "right-to-left|left": false,
-  "right-to-left|right": false,
+  "right-to-left|left": true,
+  "right-to-left|right": true,
   "top-down|left": true,
   "top-down|right": true,
   "bottom-up|left": false,
   "bottom-up|right": false,
-  "diagonal|left": false,
-  "diagonal|right": false,
-  "small-first|left": false,
-  "small-first|right": false,
-  "most-now|left": true,
-  "most-now|right": true,
+  "diagonal|left": true,
+  "diagonal|right": true,
+  "small-first|left": true,
+  "small-first|right": true,
+  "most-now|left": false,
+  "most-now|right": false,
   "fast-release|left": true,
   "fast-release|right": true
  },
@@ -156,68 +156,68 @@
    {
     "from": 0,
     "to": 20,
-    "meanFree": 3.26,
-    "minFree": 2,
+    "meanFree": 1.67,
+    "minFree": 1,
     "fullShare": 0,
     "maxWaiting": 2
    },
    {
     "from": 20,
     "to": 40,
-    "meanFree": 1.85,
-    "minFree": 1,
-    "fullShare": 0,
+    "meanFree": 0.74,
+    "minFree": 0,
+    "fullShare": 0.33,
     "maxWaiting": 3
    },
    {
     "from": 40,
     "to": 60,
-    "meanFree": 2.33,
-    "minFree": 1,
-    "fullShare": 0,
+    "meanFree": 0.65,
+    "minFree": 0,
+    "fullShare": 0.48,
     "maxWaiting": 3
    },
    {
     "from": 60,
     "to": 80,
-    "meanFree": 3.93,
-    "minFree": 3,
+    "meanFree": 3.73,
+    "minFree": 1,
     "fullShare": 0,
-    "maxWaiting": 1
+    "maxWaiting": 2
    },
    {
     "from": 80,
     "to": 100,
-    "meanFree": 4.4,
+    "meanFree": 4.34,
     "minFree": 4,
     "fullShare": 0,
     "maxWaiting": 0
    }
   ],
-  "launchesAfter80": 5,
-  "lastLaunchAtW": 94,
-  "seconds": 438.3
+  "launchesAfter80": 3,
+  "lastLaunchAtW": 93,
+  "seconds": 471.1
  },
- "dosePos": 0.8,
+ "dosePos": 1,
  "checks": {
-  "forced": 0.08,
+  "forced": 0.11,
   "opening": null,
   "hold": true,
-  "greedyLoses": false,
+  "greedyLoses": true,
   "hiddenMatters": null,
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.92,
-   "tight": 0.91
+   "stuck": 1.89,
+   "tight": 0.93
   },
   "calm": {
    "runs": 200,
-   "wins": 143,
-   "share": 0.715,
+   "wins": 123,
+   "share": 0.615,
    "wilson95": [
-    0.649,
-    0.773
+    0.546,
+    0.68
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
@@ -225,8 +225,8 @@
   },
   "traps": {
    "links": 1,
-   "traps": 0,
-   "top": 0
+   "traps": 1,
+   "top": 1
   },
   "shutters": {
    "shutters": [
@@ -235,17 +235,15 @@
      "material": "G",
      "count": 70,
      "cells": 30,
-     "atW": 0.124,
-     "command": 3,
-     "front": 0
+     "atW": 0.408,
+     "command": 12,
+     "front": 5
     }
    ],
-   "lastOpenAtW": 0.124,
+   "lastOpenAtW": 0.408,
    "ok": true,
    "problems": [],
-   "notes": [
-    "створки 1 (G 70): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
-   ]
+   "notes": []
   }
  },
  "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
@@ -344,8 +342,7 @@
    },
    {
     "color": "M",
-    "count": 34,
-    "group": "A"
+    "count": 34
    },
    {
     "color": "G",
@@ -382,7 +379,8 @@
    },
    {
     "color": "K",
-    "count": 11
+    "count": 11,
+    "group": "A"
    },
    {
     "color": "E",
@@ -400,35 +398,35 @@
   "tray": [
    [
     15,
-    17,
-    14,
-    16,
+    19,
+    4,
+    23,
     21,
     9
    ],
    [
-    8,
-    5,
+    11,
+    17,
     7,
-    10,
-    22,
+    6,
+    16,
     0
    ],
    [
-    11,
-    4,
-    3,
-    6,
+    20,
+    5,
+    14,
     2,
-    12
+    22,
+    1
    ],
    [
-    20,
+    8,
     18,
-    19,
-    23,
+    3,
+    10,
     13,
-    1
+    12
    ]
   ],
   "recipe": "shutters+links",
