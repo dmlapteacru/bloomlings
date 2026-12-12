@@ -58,8 +58,9 @@ namespace Bloomlings.Playtest.Design
 
             // "Maybe later": a plain label, not a button (as Squeeze Pop's); it closes the page, as the close and Back do.
             p.Mark("ui.offer.later");
-            p.Text(PlaytestText.T("offer.later"), r.Later.CenterX, r.Later.CenterY, T.Button, C.CreamFace, r.Later.Width,
-                r.Later.Height * 0.5f / p.U(T.Button.Size), TextLook.Headline);
+            TextLook later = NavigationSkin.TitleLetters;
+            p.Text(PlaytestText.T("offer.later"), r.Later.CenterX, r.Later.CenterY, OfferLook.LaterType, later.FillTop, r.Later.Width,
+                r.Later.Height * 0.62f / p.U(OfferLook.LaterType.Size), later);
             p.Hit(r.Later.Inset(-p.U(24f), -p.U(40f)), app.CardClose);
 
             // Home's toast lies under the scrim while this page is open: it shows over the card's foot instead.
@@ -114,7 +115,7 @@ namespace Bloomlings.Playtest.Design
             {
                 TextLook look = NavigationSkin.TitleLetters;
                 p.Text(title, r.Title.CenterX, r.Title.CenterY, NavigationSkin.Title, look.FillTop, r.Title.Width,
-                    r.Title.Height * 0.72f / p.U(NavigationSkin.Title.Size), look);
+                    r.Title.Height * 0.86f / p.U(NavigationSkin.Title.Size), look);
                 return;
             }
 
@@ -143,7 +144,8 @@ namespace Bloomlings.Playtest.Design
             Box watch = Box.FromCenter(box.Left + (box.Height * 0.55f), box.CenterY, icon, icon);
             p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
             Box text = new Box(watch.Right + (box.Height * 0.12f), box.Top, box.Right - (box.Height * 0.3f), box.Bottom);
-            p.Text(prefix ? PlaytestText.F("offer.ends_in", left) : left, text.CenterX, text.CenterY, T.Count, C.CreamFace, text.Width, box.Height * 0.5f / p.U(T.Count.Size), TextLook.Plain(C.CreamFace));
+            p.Text(prefix ? PlaytestText.F("offer.ends_in", left) : left, text.CenterX, text.CenterY, OfferLook.TimerType, C.CreamTop, text.Width,
+                box.Height * 0.56f / p.U(OfferLook.TimerType.Size), TextLook.Plain(C.CreamTop));
         }
 
         /// <summary>
@@ -220,7 +222,8 @@ namespace Bloomlings.Playtest.Design
                     b.Name.Height * 0.66f / p.U(NavigationSkin.Title.Size), onBox);
             }
 
-            Rgba ink = b.Tiles ? C.InkBrown : set.Line;
+            Rgba ink = C.InkBrown;
+            TextLook count = NavigationSkin.TitleLetters;
             List<(string Count, string Name, Action<Box> Icon)> items = Items(p, buy);
             for (int i = 0; i < b.Items.Count && i < items.Count; i++)
             {
@@ -228,17 +231,17 @@ namespace Bloomlings.Playtest.Design
                 Panel(p, item, item.Height * (b.Tiles ? OfferLook.TileRadiusShare : OfferLook.RowRadiusShare), set);
                 if (b.Tiles)
                 {
-                    (Box icon, Box count, Box name) = OfferLook.Tile(item);
+                    (Box icon, Box amount, Box name) = OfferLook.Tile(item);
                     items[i].Icon(icon);
-                    p.Text(items[i].Count, count.CenterX, count.CenterY, T.Reward, ink, count.Width, count.Height * 0.86f / p.U(T.Reward.Size), GardenLook.SignLetters(ink));
-                    p.Text(items[i].Name, name.CenterX, name.CenterY, T.Count, ink, name.Width, name.Height * 0.56f / p.U(T.Count.Size), TextLook.Plain(ink));
+                    p.Text(items[i].Count, amount.CenterX, amount.CenterY, OfferLook.CountType, count.FillTop, amount.Width, amount.Height * 0.92f / p.U(OfferLook.CountType.Size), count);
+                    p.Text(items[i].Name, name.CenterX, name.CenterY, OfferLook.LabelType, ink, name.Width, name.Height * 0.9f / p.U(OfferLook.LabelType.Size), TextLook.Plain(ink));
                 }
                 else
                 {
                     (Box icon, Box line) = OfferLook.Row(item);
                     items[i].Icon(icon);
-                    p.Text(items[i].Count + " " + items[i].Name, line.CenterX, line.CenterY, T.Count, ink, line.Width,
-                        item.Height * 0.4f / p.U(T.Count.Size), GardenLook.SignLetters(ink));
+                    p.Text(items[i].Count + " " + items[i].Name, line.CenterX, line.CenterY, OfferLook.RowType, ink, line.Width,
+                        item.Height * 0.46f / p.U(OfferLook.RowType.Size), TextLook.Plain(ink));
                 }
             }
 
@@ -296,9 +299,9 @@ namespace Bloomlings.Playtest.Design
 
             p.Mark("ui.offer.was");
             string was = OfferCatalog.PriceText(buy.WasCents);
-            float scale = box.Height * 0.8f / p.U(T.Count.Size);
-            p.Text(was, box.CenterX, box.CenterY, T.Count, C.CreamFace, box.Width, scale, onPanel ? GardenLook.SignLetters(C.InkBrownSoft) : TextLook.OnColor(set));
-            float half = (p.MeasureText(was, T.Count) * scale / 2f) + (box.Height * 0.12f);
+            float scale = box.Height * 0.86f / p.U(OfferLook.WasType.Size);
+            p.Text(was, box.CenterX, box.CenterY, OfferLook.WasType, C.InkBrown, box.Width, scale, TextLook.Plain(C.InkBrown));
+            float half = (p.MeasureText(was, OfferLook.WasType) * scale / 2f) + (box.Height * 0.12f);
             p.Line(box.CenterX - half, box.CenterY + (box.Height * 0.08f), box.CenterX + half, box.CenterY - (box.Height * 0.08f), box.Height * 0.1f, C.BadgeHard);
         }
 

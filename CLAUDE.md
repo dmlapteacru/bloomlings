@@ -261,7 +261,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
   owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor, the purchases as tiles
   or blue and lilac boxes (`UiRaster.OfferBox`, as Squeeze Pop's) with the owner's red seal and honest discounts, "Maybe
-  later" as plain text under the card; drawn stand-ins while a picture is missing; preview frames 360–362; the playtest has
+  later" as plain text under the card, all its lettering in the game's Lilita One (`OfferLook.*Type`, `type.shop.offer_*`;
+  the owner: "as on the mockup"); drawn stand-ins while a picture is missing; preview frames 360–362; the playtest has
   no store. Every popup's close is the owner's red round close (`Decor/close-round.png`, `OwnerPictures.CloseRound`, slot
   `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
   `Kit.RoundButton` / `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls; the owner's

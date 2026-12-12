@@ -37,6 +37,18 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public static class OfferLook
     {
+        /// <summary>
+        /// The popup's lettering, all in the game's chunky Lilita One (<c>type.shop.*</c>, as the title and the prices; the
+        /// owner, 2026-12-12: "the font in the popup must change, as on the mockup, so it looks more attractive"): a tile's
+        /// count, a tile's name, a box's row, the timer, the crossed-out price and "Maybe later".
+        /// </summary>
+        public static readonly TypeStyle CountType = new TypeStyle("type.shop.offer_count", 64, true, false, 0, 24),
+            LabelType = new TypeStyle("type.shop.offer_label", 40, true, false, 0, 16),
+            RowType = new TypeStyle("type.shop.offer_row", 44, true, false, 0, 16),
+            TimerType = new TypeStyle("type.shop.offer_timer", 38, true, false, 0, 14),
+            WasType = new TypeStyle("type.shop.offer_was", 44, true, false, 0, 16),
+            LaterType = new TypeStyle("type.shop.offer_later", 46, true, false, 0, 16);
+
         /// <summary>The card's width share of the safe area and its widest, in reference units.</summary>
         public const float WidthShare = 0.9f, MaxWidth = 920f;
 
