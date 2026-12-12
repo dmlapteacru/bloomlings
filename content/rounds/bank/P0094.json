@@ -23468,10 +23468,10 @@
    "at": "2026-12-12"
   },
   "Normal|links+cells|regular": {
-   "t": 0.6,
+   "t": 0.54,
    "cols": 4,
-   "offset": -3.14,
-   "quick": 0.575,
+   "offset": -2.99,
+   "quick": 0.625,
    "at": "2026-12-12"
   }
  }

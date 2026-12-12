@@ -7445,8 +7445,8 @@
   "Normal|canal+cells|regular": {
    "t": 0.86,
    "cols": 4,
-   "offset": 0.18,
-   "quick": 0.625,
+   "offset": 0.54,
+   "quick": 0.6,
    "at": "2026-12-12"
   }
  },
