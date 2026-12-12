@@ -4,7 +4,7 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// Home's bubbles after the owner's mockup of 2026-12-11: no round badge any more, each bubble is its picture standing
-    /// free (the scene's prop: the No Ads sign, the Daily book, an event's own picture) over the pages' title sign (the
+    /// free (the owner's bubble pictures of 2026-12-12: No Ads' Sprig with the sign, the Daily gift basket; an event's own picture) over the pages' title sign (the
     /// owner's wooden plank, <c>navigation/page-sign-v1</c>; the owner's word of 2026-12-12: the game's plank, no new one),
     /// its label in the title's cream letters with a dark brown outline. The bubbles stand in two columns under the header row,
     /// one under another, the events first, then No Ads at the left and the Daily Challenge and the Daily Reward at the
@@ -12,6 +12,17 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public static class HomeBubbles
     {
+        /// <summary>
+        /// The owner's bubble pictures of 2026-12-12 in the Decor folder: the Daily Reward's gift basket, No Ads' Sprig
+        /// pushing the crossed sign and the Starter Pack's Twig with his backpack (kept for the Starter offer). While one is
+        /// missing the bubble shows its scene's old prop (<see cref="HomePromo.DailyBook"/>, <see cref="HomePromo.NoAdsSign"/>).
+        /// </summary>
+        public const string DailyPicture = "bubble-daily";
+
+        public const string NoAdsPicture = "bubble-noads";
+
+        public const string StarterPicture = "bubble-starter";
+
         /// <summary>One bubble's height (its prop over its plank, and the gap to the next), as a share of W.</summary>
         public const float PitchShare = 0.255f;
 

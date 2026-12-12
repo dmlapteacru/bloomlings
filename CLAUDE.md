@@ -252,7 +252,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`ui.promo.badge`) in a gentle white outline (`UiRaster.PromoBadge`, `HomePromo.BadgeDisc`), the scene's props on it a
   little out over the outline (`HomePromo.BadgeLayers`), the label in white on a pill over its bottom (`BadgePill`); the
   Remove Ads card keeps the stand. Since the owner's mockup of 2026-12-11 the full playtest's Home shows them as bubbles
-  (the kit's `HomeBubbles`): each its picture standing free (No Ads' sign, the Daily book, the challenge board, an event's
+  (the kit's `HomeBubbles`): each its picture standing free (the owner's bubble pictures of 2026-12-12, `Decor/bubble-noads.png`
+  and `bubble-daily.png`, `bubble-starter.png` kept for the Starter offer; the challenge board, an event's
   `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
   plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
   Challenge and the Daily Reward at the right's); Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of

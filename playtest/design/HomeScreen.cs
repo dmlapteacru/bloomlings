@@ -604,8 +604,8 @@ namespace Bloomlings.Playtest.Design
 
             if (ShowsPromo(app, PromoScene.NoAds))
             {
-                list.Add(new Bubble("noads", PlaytestText.T(HomePromo.LabelKey(PromoScene.NoAds)), HomePromo.NoAdsSign, HomePromo.Slot(PromoScene.NoAds),
-                    () => app.OpenOverlay(Overlay.RemoveAds), true, false, left++));
+                list.Add(new Bubble("noads", PlaytestText.T(HomePromo.LabelKey(PromoScene.NoAds)), HomeBubbles.NoAdsPicture, HomePromo.Slot(PromoScene.NoAds),
+                    () => app.OpenOverlay(Overlay.RemoveAds), true, false, left++, Alternate: HomePromo.NoAdsSign));
             }
 
             if (look.DailyChallenge)
@@ -616,8 +616,8 @@ namespace Bloomlings.Playtest.Design
 
             if (ShowsPromo(app, PromoScene.Daily))
             {
-                list.Add(new Bubble("daily", PlaytestText.T(HomePromo.LabelKey(PromoScene.Daily)), HomePromo.DailyBook, HomePromo.Slot(PromoScene.Daily),
-                    app.OpenDailyReward, app.Meta.DailyReward.CanClaim, true, right++));
+                list.Add(new Bubble("daily", PlaytestText.T(HomePromo.LabelKey(PromoScene.Daily)), HomeBubbles.DailyPicture, HomePromo.Slot(PromoScene.Daily),
+                    app.OpenDailyReward, app.Meta.DailyReward.CanClaim, true, right++, Alternate: HomePromo.DailyBook));
             }
 
             // The offer (liveops plan §4.6, the owner's mockups of 2026-12-12): the window open now, its time left on the

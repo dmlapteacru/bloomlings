@@ -58,3 +58,21 @@ with Lanczos to the width given, saved as PNG32; no other change.
 | `offer-frame.png` | the offer card's frame: orange with a thin gold inner line, flowers at the bottom corners, open inside | 1122 × 1402 PNG `57150712a26710e93029f677e09098c9ed01feb23c99c05e116849daeca62c38` | 900 × 1117 | `1cb572cce183351ac4f09275a5570b11623326a149e1083d9590cc69cff1936b` |
 | `offer-rays.png` | the offer's scene: the sun's rays with sparkles over bushes with flowers and a cream floor (opaque) | 1536 × 1024 WebP `0fea77da021b900e8b1b5f649c217ba2ffa92373f6c4f6f4506b54a2efbb897d` | 1024 × 683 | `92d6a5b743d57c5c5c29c27e0a17a6395f6680b28e02d38dd87dd23f15d17f1c` |
 | `offer-seal.png` | the discount seal: a red scalloped badge in a yellow rim, no text | 1254² WebP `7c56bb9489fd8bbdafb3d44e8338859680cdc385adf6b9e20a9768b83c1902d0` | 384 × 384 | `2fe476aee3b4e61b6af0633e4204c334dbbe403b75d6924d51763850d29b3275` |
+
+## Home bubble pictures and the coin — 2026-12-12
+
+Three bubble pictures the owner sent in the chat on 2026-12-12 ("Картинки пузырей No Ads, Starter Pack, Daily"; for the
+Starter Pack only the bubble picture). Each production derivative is the owner's 1536 × 1024 WebP cropped to its drawn
+content (alpha above 24, a 6 px margin; faint alpha of 8 or less cleared) and resized with Lanczos to 512 px on its long
+side, PNG32; no other change.
+
+| File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|---|
+| `bubble-daily.png` | the Daily Reward: a teal gift basket with a yellow bow, the pink lotus and a calendar with the sun | `403b2e69e9385a4a7aa32c2cf1deff235c5b90d831697bb93e7724e152ab6ed2` | (322, 19)–(1226, 999) | 472 × 512 | `5c994b4a17752eb3a37500b6d6bf4d373bf529ca931a9b1719d1ef0e14b3e505` |
+| `bubble-noads.png` | No Ads: Sprig in a pink heart scarf pushing the red crossed "AD" sign | `e5c6cbd9006b9e5c85e203caec6bbd61f9364add9dcc526426b4347c39566ca9` | (25, 45)–(1478, 987) | 512 × 332 | `aac164e3ba356ed7b097b75b3bc4f5d4e56ef452d79d42a12cf732e2a3e0b00d` |
+| `bubble-starter.png` | the Starter Pack: Twig in the acorn hat with a purple backpack holding the lotus and a gift; kept for the Starter offer, drawn nowhere yet | `958803ac4e9a5a9af515d754ed13064bec4463657a12d8e1e45e039e9586eaf3` | (134, 13)–(1357, 1007) | 512 × 416 | `a97632cd4296831015d3ace9385064cb60e9fe2762fd69c06aec532bc4d41e5a` |
+
+`Icons/currency-coin.png` (209 × 214, SHA-256 `aabf2c451e5c5034c5acd566ec702f43166b43f3735ecc1455492b3d0c4d318c`) is a
+byte-for-byte copy of the coin icon of the owner's own Squeeze Pop project (`client/Assets/Art/UI/Icons/coin_star.png`,
+the owner: "иконка монеты - возьми из squeeze pop", 2026-12-12): a gold coin with a star. It is kept for the switch from
+Petals to Coins (liveops plan §2.1) and drawn nowhere yet.
