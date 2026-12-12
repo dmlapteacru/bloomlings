@@ -2066,18 +2066,18 @@
       "intro": null,
       "recipe": "cells",
       "slot": "breather",
-      "picture": "P1100",
-      "title": "Тёплая грелка с сердцем",
-      "N": 558,
+      "picture": "P1112",
+      "title": "Веер из павлиньих перьев",
       "band": "400–700",
       "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
       "hidden": 3,
       "P": 18,
       "tried": [
         "P0373",
-        "P1174"
+        "P1174",
+        "P1100"
       ],
-      "swappedFrom": "P1174"
+      "swappedFrom": "P1100"
     },
     {
       "level": 111,
