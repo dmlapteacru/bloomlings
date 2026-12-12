@@ -1901,19 +1901,20 @@
    "intro": null,
    "recipe": "links",
    "slot": "regular",
-   "picture": "P0327",
-   "title": "Журавлик из ночного неба",
-   "N": 763,
+   "picture": "P0048",
+   "title": "Чемодан-путешественник",
+   "N": 784,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Уютная мистика",
-   "hidden": 2,
+   "pack": "batch-0011",
+   "hidden": 3,
    "P": 24,
    "tried": [
     "P0069",
-    "P0096"
+    "P0096",
+    "P0327"
    ],
-   "swappedFrom": "P0096",
-   "swaps": 1
+   "swappedFrom": "P0327",
+   "swaps": 2
   },
   {
    "level": 53,
@@ -2011,19 +2012,20 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P1017",
-   "title": "Папоротник-гармошка из ткани",
-   "N": 1180,
+   "picture": "P0948",
+   "title": "Колпак с садовым вихрем",
+   "N": 886,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
-   "P": 30,
+   "P": 24,
    "tried": [
     "P0266",
-    "P0343"
+    "P0343",
+    "P1017"
    ],
-   "swappedFrom": "P0343",
-   "swaps": 1
+   "swappedFrom": "P1017",
+   "swaps": 2
   },
   {
    "level": 59,
@@ -2123,20 +2125,21 @@
    "intro": null,
    "recipe": "cells+links",
    "slot": "regular",
-   "picture": "P0048",
-   "title": "Чемодан-путешественник",
-   "N": 784,
+   "picture": "P0096",
+   "title": "Старый телефон",
+   "N": 773,
    "band": "700–900",
-   "pack": "batch-0011",
-   "hidden": 3,
+   "pack": "batch-0061",
+   "hidden": 2,
    "P": 24,
    "tried": [
     "P1024",
-    "P0056"
+    "P0056",
+    "P0048"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0056",
-   "swaps": 1
+   "swappedFrom": "P0048",
+   "swaps": 2
   },
   {
    "level": 68,
@@ -2304,16 +2307,20 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0299",
-   "title": "Лес в спичечном коробке",
-   "N": 957,
+   "picture": "P0343",
+   "title": "Следы динозавра на куске Луны",
+   "N": 869,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 2,
+   "pack": "packs-0268-0467 · Доисторические находки",
+   "hidden": 3,
    "P": 24,
    "tried": [
-    "P0307"
-   ]
+    "P0307",
+    "P0299",
+    "P0302"
+   ],
+   "swappedFrom": "P0302",
+   "swaps": 2
   },
   {
    "level": 79,

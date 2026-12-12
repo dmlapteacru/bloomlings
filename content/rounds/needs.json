@@ -19,6 +19,99 @@
     ]
    },
    "placedException": "L0018 placed with the owner's exception (2026-10-27, both bridges win); replace when a picture with one deciding bridge exists"
+  },
+  {
+   "level": 52,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "recipe": "links"
+  },
+  {
+   "level": 58,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "recipe": "links+cells"
+  },
+  {
+   "level": 67,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "recipe": "cells+links"
+  },
+  {
+   "level": 78,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge",
+    "cells",
+    "latch"
+   ],
+   "stage": {
+    "cells": [
+     400,
+     1500
+    ],
+    "colours": [
+     4,
+     10
+    ],
+    "compact": true
+   },
+   "recipe": "links+hidden"
   }
  ]
 }

@@ -710,7 +710,15 @@
     "share": 0.613,
     "recipe": "links+latch+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0962",
+    "candidate": "P0962-Nlinks+latch+cells-g1107-s2-0",
+    "share": 0.59,
+    "recipe": "links+latch+cells",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 74,
@@ -1332,7 +1340,15 @@
     "share": 0.575,
     "recipe": "cells+links"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0295",
+    "candidate": "P0295-Ncells+links-g1107-a-s2-28",
+    "share": 0.555,
+    "recipe": "cells+links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 93,
@@ -1415,7 +1431,15 @@
     "share": 0.57,
     "recipe": "links+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0210",
+    "candidate": "P0210-Nlinks+cells-g1107-a-s2-1",
+    "share": 0.58,
+    "recipe": "links+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 95,
@@ -1492,7 +1516,15 @@
     "share": 0.245,
     "recipe": "links+latch+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0058",
+    "candidate": "P0058-Hlinks+latch+cells-g1107-a-s2-26",
+    "share": 0.213,
+    "recipe": "links+latch+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 96,
@@ -1671,7 +1703,15 @@
     "share": 0.588,
     "recipe": "latch+links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0344",
+    "candidate": "P0344-Nlatch+links+hidden-g1107-a-s2-1",
+    "share": 0.6,
+    "recipe": "latch+links+hidden",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 100,
