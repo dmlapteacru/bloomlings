@@ -20,12 +20,30 @@
     "evaluate: не тот класс по быстрой оценке": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links+cells||tune|after-hard|2026-11-07",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 3,
+    "quick": 6,
+    "evaluated": 2,
+    "seconds": 14
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 2,
+    "связки: доза снижена до минимума (вынужденные решения)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
   "Normal|links+cells|after-hard": {
    "trap": true,
-   "offset": 0.24
+   "offset": 0.17
   }
  }
 }

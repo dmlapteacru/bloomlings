@@ -2047,19 +2047,20 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0299",
-   "title": "Лес в спичечном коробке",
-   "N": 957,
+   "picture": "P0217",
+   "title": "Пиноккио",
+   "N": 900,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 2,
+   "pack": "batch-0168-C",
+   "hidden": 5,
    "P": 24,
    "tried": [
     "P0413",
-    "P0326"
+    "P0326",
+    "P0299"
    ],
-   "swappedFrom": "P0326",
-   "swaps": 1
+   "swappedFrom": "P0299",
+   "swaps": 2
   },
   {
    "level": 155,
@@ -2084,19 +2085,20 @@
    "intro": null,
    "recipe": "links",
    "slot": "after-hard",
-   "picture": "P0326",
-   "title": "Мягкий дорожный конус",
-   "N": 873,
+   "picture": "P0336",
+   "title": "Фарфоровый кактус",
+   "N": 1006,
    "band": "800–1200",
    "pack": "packs-0268-0467 · Обмен свойствами предметов",
-   "hidden": 2,
-   "P": 24,
+   "hidden": 3,
+   "P": 30,
    "tried": [
     "P0304",
-    "P0038"
+    "P0038",
+    "P0326"
    ],
-   "swappedFrom": "P0038",
-   "swaps": 1
+   "swappedFrom": "P0326",
+   "swaps": 2
   },
   {
    "level": 157,
@@ -2358,19 +2360,20 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P0302",
-   "title": "Вулкан попкорна в красном ведёрке",
-   "N": 1044,
+   "picture": "P0326",
+   "title": "Мягкий дорожный конус",
+   "N": 873,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "pack": "packs-0268-0467 · Обмен свойствами предметов",
    "hidden": 2,
-   "P": 30,
+   "P": 24,
    "tried": [
     "P0305",
-    "P0382"
+    "P0382",
+    "P0302"
    ],
-   "swappedFrom": "P0382",
-   "swaps": 1
+   "swappedFrom": "P0302",
+   "swaps": 2
   },
   {
    "level": 173,
@@ -2600,16 +2603,19 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "after-hard",
-   "picture": "P0390",
-   "title": "Арфа из колосьев",
-   "N": 855,
+   "picture": "P0035",
+   "title": "Остров в облаках",
+   "N": 1153,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Музыка",
-   "hidden": 0,
-   "P": 24,
+   "pack": "batch-0011",
+   "hidden": 2,
+   "P": 30,
    "tried": [
-    "P1031"
-   ]
+    "P1031",
+    "P0390"
+   ],
+   "swappedFrom": "P0390",
+   "swaps": 1
   },
   {
    "level": 187,
@@ -2695,16 +2701,20 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P0336",
-   "title": "Фарфоровый кактус",
-   "N": 1006,
+   "picture": "P1009",
+   "title": "Витрина трёх больших росинок",
+   "N": 974,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Обмен свойствами предметов",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
-   "P": 30,
+   "P": 28,
    "tried": [
-    "P0990"
-   ]
+    "P0990",
+    "P0336",
+    "P0994"
+   ],
+   "swappedFrom": "P0994",
+   "swaps": 2
   },
   {
    "level": 193,
