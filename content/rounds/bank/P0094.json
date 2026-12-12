@@ -14790,5 +14790,14 @@
    }
   }
  ],
- "placed": []
+ "placed": [],
+ "tune": {
+  "Normal|links|regular": {
+   "t": 0.49,
+   "cols": 3,
+   "offset": -3.5,
+   "quick": 0.625,
+   "at": "2026-12-12"
+  }
+ }
 }

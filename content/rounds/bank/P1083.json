@@ -1,0 +1,16 @@
+{
+ "picture": "P1083",
+ "candidates": [],
+ "rejected": [],
+ "searched": [],
+ "tune": {
+  "Normal|hidden|breather": {
+   "pair": true,
+   "t": 0.26,
+   "cols": 3,
+   "offset": -1.42,
+   "quick": 0.9,
+   "at": "2026-12-12"
+  }
+ }
+}

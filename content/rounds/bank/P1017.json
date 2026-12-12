@@ -1364,6 +1364,9 @@
   "Normal|links+cells|regular": {
    "trap": true,
    "offset": -0.88
+  },
+  "Normal|links+latch+cells|regular": {
+   "trap": true
   }
  }
 }
