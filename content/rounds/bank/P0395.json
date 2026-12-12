@@ -4324,6 +4324,13 @@
    "offset": 0.03,
    "quick": 0.5,
    "at": "2026-11-07"
+  },
+  "Hard|links+latch+cells|Hard": {
+   "t": 0.47,
+   "cols": 4,
+   "offset": -0.75,
+   "quick": 0.275,
+   "at": "2026-12-12"
   }
  },
  "placed": []
