@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heart Week trail — mockup 2026-12-12</title>
+<style>
+  @font-face { font-family: "Lilita"; src: url("../../../client/Assets/Bloomlings/UI/Fonts/Resources/LilitaOne-Regular.ttf"); }
+  @font-face { font-family: "Nunito"; font-weight: 800; src: url("../../../client/Assets/Bloomlings/UI/Fonts/Resources/Nunito-ExtraBold.ttf"); }
+  @font-face { font-family: "Nunito"; font-weight: 600; src: url("../../../client/Assets/Bloomlings/UI/Fonts/Resources/Nunito-SemiBold.ttf"); }
+  :root { --ink: #542713; --cream: #fff6e3; --creamFace: #fbe9c6; --pink: #ff5c8a; --pinkDeep: #d8346a; --green: #5cc93a; --greenDeep: #2f8f22; }
+  html, body { margin: 0; background: #2b1a12; }
+  body { display: flex; gap: 60px; padding: 0; width: max-content; }
+  .col { display: flex; flex-direction: column; gap: 24px; }
+  .cap { font-family: "Nunito"; font-weight: 800; font-size: 44px; color: #fbe9c6; padding: 30px 10px 0; width: 1060px; }
+  .cap small { display: block; font-weight: 600; font-size: 32px; color: #e9c99a; margin-top: 6px; }
+  .phone { position: relative; width: 1080px; height: 2340px; overflow: hidden; background: #000; }
+  .abs { position: absolute; }
+  /* the game's title letters: cream fill, dark brown outline */
+  .letters { font-family: "Lilita", sans-serif; color: var(--cream); -webkit-text-stroke: 0; paint-order: stroke fill;
+             text-shadow: 0 5px 0 rgba(84,39,19,.55); white-space: nowrap; }
+  .letters.o14 { -webkit-text-stroke: 14px var(--ink); }
+  .letters.o10 { -webkit-text-stroke: 10px var(--ink); }
+  .letters.o8  { -webkit-text-stroke: 8px var(--ink); }
+  .center { display: flex; align-items: center; justify-content: center; }
+
+  /* ---------- Home ---------- */
+  #home { background: url("assets/home-base.jpg") 0 0 / 1080px 2340px; }
+  .bubble { left: 30px; top: 318px; width: 340px; height: 270px; }
+  .bubble .heart { left: 72px; top: 0px; width: 196px; height: 182px; filter: drop-shadow(0 6px 4px rgba(84,39,19,.35)); }
+  .bubble .hero { left: 104px; top: 26px; width: 132px; filter: drop-shadow(0 4px 3px rgba(84,39,19,.35)); }
+  .bubble .timer { left: 70px; top: 150px; width: 200px; height: 50px; border-radius: 25px; background: rgba(62,32,18,.88);
+                   font-family: "Lilita"; font-size: 32px; color: var(--cream); gap: 8px; border: 3px solid #f4d7a0; box-sizing: border-box; }
+  .bubble .sign { left: 6px; top: 196px; width: 328px; height: 109px; background: url("../../../client/Assets/Bloomlings/UI/Resources/Navigation/page-sign-v1.png") center / 100% 100% no-repeat; }
+  .bubble .sign span { font-size: 40px; margin-top: -4px; }
+  .callout { font-family: "Nunito"; font-weight: 800; font-size: 34px; color: #fff; background: rgba(216,52,106,.92);
+             border-radius: 22px; padding: 14px 22px; box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+  .callout:before { content: ""; position: absolute; left: -22px; top: 26px; border: 14px solid transparent; border-right: 12px solid rgba(216,52,106,.92); }
+
+  /* ---------- Trail page ---------- */
+  #trail { background: url("assets/page-bg.jpg") 0 0 / 1080px 2340px; }
+  .round { width: 150px; height: 150px; filter: drop-shadow(0 6px 5px rgba(84,39,19,.35)); }
+  .titleSign { left: 220px; top: 92px; width: 640px; height: 213px; background: url("../../../client/Assets/Bloomlings/UI/Resources/Navigation/page-sign-v1.png") center / 100% 100% no-repeat; }
+  .titleSign span { font-size: 74px; margin-top: -8px; }
+  .timerPill { left: 400px; top: 300px; width: 280px; height: 68px; border-radius: 34px; background: rgba(62,32,18,.88);
+               border: 4px solid #f4d7a0; box-sizing: border-box; font-family: "Lilita"; font-size: 42px; color: var(--cream); gap: 12px; }
+  .progress { left: 110px; top: 400px; width: 860px; height: 150px; border-radius: 40px;
+              background: linear-gradient(#fffaf0, #fbe9c6); box-shadow: 0 10px 0 #c98f55, 0 14px 18px rgba(84,39,19,.35); }
+  .progress .bigHeart { left: -34px; top: -6px; width: 160px; height: 150px; }
+  .progress .bigHeart span { font-size: 64px; margin-top: -10px; }
+  .bar { left: 150px; top: 76px; width: 670px; height: 46px; border-radius: 23px; background: #e9c99a; box-shadow: inset 0 4px 6px rgba(84,39,19,.35); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 41.7%; border-radius: 23px; background: linear-gradient(#ff9ab7, var(--pink) 55%, var(--pinkDeep)); }
+  .bar b { position: absolute; inset: 0; font-family: "Lilita"; font-weight: normal; font-size: 36px; color: #fff; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }
+  .progress .hint { left: 150px; top: 14px; width: 670px; font-family: "Nunito"; font-weight: 800; font-size: 34px; color: var(--ink); text-align: center; }
+
+  .stop { position: absolute; }
+  .card { position: absolute; border-radius: 44px; background: linear-gradient(#fffaf0, #fbe9c6);
+          box-shadow: 0 10px 0 #c98f55, 0 14px 18px rgba(84,39,19,.35); display: flex; align-items: center; justify-content: center; gap: 26px; }
+  .item { position: relative; width: 120px; height: 120px; }
+  .item img { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(84,39,19,.3)); }
+  .item .n { position: absolute; right: -14px; bottom: -14px; font-size: 46px; }
+  .item.coins { width: 130px; }
+  .item.coins .n { right: auto; left: 50%; transform: translateX(-50%); bottom: -22px; }
+  .wins { position: absolute; width: 112px; height: 104px; }
+  .wins span { font-size: 46px; margin-top: -8px; }
+  .done { opacity: .72; }
+  .check { position: absolute; width: 84px; height: 84px; border-radius: 50%; left: -22px; top: -24px;
+           background: radial-gradient(circle at 35% 30%, #b8f08f, #5cc93a 45%, #2f8f22); box-shadow: 0 5px 6px rgba(0,0,0,.3); }
+  .glow { position: absolute; border-radius: 50%; background: radial-gradient(rgba(255,250,200,.95), rgba(255,170,200,.55) 45%, rgba(255,170,200,0) 70%); }
+  .btn { position: absolute; border-radius: 48px; background: linear-gradient(#a46a3b, #7a4524); padding: 0 0 9px 0; box-shadow: 0 8px 12px rgba(84,39,19,.4); }
+  .btn > div { height: 100%; border-radius: 44px; background: linear-gradient(#9be86a, var(--green) 45%, var(--greenDeep)); box-shadow: inset 0 5px 0 rgba(255,255,255,.45); }
+  .chip { position: absolute; font-family: "Nunito"; font-weight: 800; color: var(--ink); background: rgba(255,250,240,.95); border-radius: 30px; padding: 8px 26px; font-size: 34px; box-shadow: 0 4px 8px rgba(84,39,19,.3); white-space: nowrap; }
+  .locked .item img { filter: saturate(.55) brightness(1.02) drop-shadow(0 4px 3px rgba(84,39,19,.25)); }
+  .locked .card { background: linear-gradient(#f7efe2, #eadbc0); }
+  .avatarFrame { position: absolute; }
+  .tag { position: absolute; font-family: "Nunito"; font-weight: 800; font-size: 30px; color: #fff; background: var(--pinkDeep); border-radius: 22px; padding: 6px 20px; white-space: nowrap; box-shadow: 0 4px 8px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+
+<!-- ======================= Screen 1: Home with the Heart Week bubble ======================= -->
+<div class="col"><div class="cap">1 · Главная в сезон: пузырь «Неделя сердечек» первым в левой колонке<small>На месте сердца — ролик пузыря владельца (3 с); таймер и табличка — код. No Ads сдвигается на место ниже.</small></div>
+<div class="phone" id="home">
+  <div class="abs bubble">
+    <svg class="abs heart" viewBox="0 0 100 92"><defs>
+      <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa3c0"/><stop offset=".55" stop-color="#ff5c8a"/><stop offset="1" stop-color="#d8346a"/></linearGradient></defs>
+      <path d="M50 90 C20 68 2 52 2 30 C2 14 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 14 98 30 C98 52 80 68 50 90Z" fill="url(#hg)" stroke="#8e1f45" stroke-width="3"/>
+      <path d="M18 18 C22 10 32 8 38 12" stroke="#fff" stroke-opacity=".75" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <img class="abs hero" src="assets/valentine-bloom.png">
+    <div class="abs timer center"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="17" r="11" fill="none" stroke="#f4d7a0" stroke-width="4"/><path d="M15 17 V10 M12 3 H18" stroke="#f4d7a0" stroke-width="4" stroke-linecap="round"/></svg>6d 14h</div>
+    <div class="abs sign center"><span class="letters o8">Heart Week</span></div>
+  </div>
+  </div></div>
+
+<!-- ======================= Screen 2: the trail page ======================= -->
+<div class="col"><div class="cap">2 · Страница-тропинка: 12 побед, шаг каждые 2 победы<small>Забрано (галочка) · готово (сияние + Claim) · следующий (сколько побед осталось) · закрыто · финал: анимированный аватар и рамка.</small></div>
+<div class="phone" id="trail">
+  <svg class="abs" id="path" width="1080" height="2340" style="left:0;top:0"></svg>
+  <div id="stops"></div>
+
+  <img class="abs round" src="../../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/info-round.png" style="left:46px; top:120px;">
+  <img class="abs round" src="../../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/close-round.png" style="left:884px; top:120px;">
+  <div class="abs titleSign center"><span class="letters o14">Heart Week</span></div>
+  <div class="abs timerPill center"><svg width="40" height="40" viewBox="0 0 30 30"><circle cx="15" cy="17" r="11" fill="none" stroke="#f4d7a0" stroke-width="4"/><path d="M15 17 V10 M12 3 H18" stroke="#f4d7a0" stroke-width="4" stroke-linecap="round"/></svg>6d 14h</div>
+  <div class="abs progress">
+    <div class="abs hint">Win levels to walk the trail</div>
+    <div class="abs bar"><i></i><b class="center">Wins 5 / 12</b></div>
+    <div class="abs bigHeart center" data-heart="big"><span class="letters o10">5</span></div>
+  </div>
+
+  <div class="btn" style="left:290px; top:2150px; width:500px; height:150px;"><div class="center"><span class="letters o14" style="font-size:84px">Play</span></div></div>
+</div></div>
+
+<script>
+const HEART = (fill, stroke, opacity=1) => `<svg viewBox="0 0 100 92" width="100%" height="100%" style="position:absolute;left:0;top:0;opacity:${opacity}">
+  <path d="M50 90 C20 68 2 52 2 30 C2 14 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 14 98 30 C98 52 80 68 50 90Z" fill="${fill}" stroke="${stroke}" stroke-width="4"/>
+  <path d="M18 20 C22 12 30 10 36 13" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+const PINK = "url(#hgT)";
+const ICON = "../../../client/Assets/Bloomlings/Art/Icons/Resources/Icons/";
+const coin = n => ({ img: "assets/coin.png", n, coins: true });
+const booster = (b, n) => ({ img: ICON + "booster-" + b + ".png", n: "×" + n });
+
+// The step table: every 2 wins a step, 6 steps, 12 wins (a short trail).
+const steps = [
+  { wins: 2,  items: [coin(150)],                                   state: "claimed", x: 300, y: 1965 },
+  { wins: 4,  items: [booster("shuffle", 1), booster("return", 1)], state: "ready",   x: 770, y: 1750 },
+  { wins: 6,  items: [coin(250)],                                   state: "next",    x: 300, y: 1535 },
+  { wins: 8,  items: [booster("extra_slot", 1), booster("bloom_burst", 1)], state: "locked", x: 770, y: 1320 },
+  { wins: 10, items: [coin(300), booster("shuffle", 1)],            state: "locked",  x: 300, y: 1125 },
+  { wins: 12, final: true,                                          state: "locked",  x: 540, y: 790 },
+];
+const wins = 5;
+
+// the path: a smooth curve from below the screen through every stop
+const svg = document.getElementById("path");
+svg.innerHTML = `<defs><linearGradient id="hgT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa3c0"/><stop offset=".55" stop-color="#ff5c8a"/><stop offset="1" stop-color="#d8346a"/></linearGradient></defs>`;
+const pts = [{ x: 540, y: 2400 }, ...steps.map(s => ({ x: s.x, y: s.y }))];
+let d = `M${pts[0].x} ${pts[0].y}`;
+for (let i = 1; i < pts.length; i++) {
+  const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
+  d += ` C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;
+}
+const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "rgba(255,248,236,.55)");
+p.setAttribute("stroke-width", "70"); p.setAttribute("stroke-linecap", "round");
+svg.appendChild(p);
+// lengths at each stop, to know how far the player has walked
+const total = p.getTotalLength();
+const stopLen = [];
+{ let k = 1; for (let L = 0; L <= total && k < pts.length; L += 2) { const q = p.getPointAtLength(L); if (Math.hypot(q.x - pts[k].x, q.y - pts[k].y) < 3) { stopLen.push(L); k++; L += 40; } } }
+const lenAt = w => { const i = Math.floor(w / 2) - 1, f = (w % 2) / 2; const a = i < 0 ? 0 : stopLen[i], b = stopLen[i + 1]; return a + (b - a) * f; };
+const walked = lenAt(wins);
+for (let L = 40; L < total - 40; L += 74) {
+  if (stopLen.some(s => Math.abs(s - L) < 120)) continue;
+  const q = p.getPointAtLength(L); const on = L <= walked;
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.setAttribute("transform", `translate(${q.x - 26} ${q.y - 24}) scale(.52)`);
+  g.innerHTML = `<path d="M50 90 C20 68 2 52 2 30 C2 14 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 14 98 30 C98 52 80 68 50 90Z"
+     fill="${on ? PINK : "rgba(255,255,255,.75)"}" stroke="${on ? "#8e1f45" : "#e89ab2"}" stroke-width="5"/>`;
+  svg.appendChild(g);
+}
+
+// the stops
+const host = document.getElementById("stops");
+const html = [];
+for (const s of steps) {
+  if (s.final) {
+    const R = 170;
+    html.push(`<div class="glow" style="left:${s.x - 260}px; top:${s.y - 250}px; width:520px; height:520px; opacity:.55"></div>`);
+    html.push(`<svg class="avatarFrame" style="left:${s.x - R - 40}px; top:${s.y - R - 40}px" width="${2 * R + 80}" height="${2 * R + 80}" viewBox="${-R - 40} ${-R - 40} ${2 * R + 80} ${2 * R + 80}">
+      <defs><radialGradient id="av" cx=".5" cy=".4"><stop offset="0" stop-color="#ffe3ec"/><stop offset="1" stop-color="#ff9ab7"/></radialGradient>
+      <clipPath id="avc"><circle r="${R - 26}"/></clipPath></defs>
+      <circle r="${R}" fill="#ff7fa3" stroke="#8e1f45" stroke-width="6"/>
+      <circle r="${R - 14}" fill="#ffd0dd"/>
+      <circle r="${R - 26}" fill="url(#av)"/>
+      <image href="assets/valentine-bloom.png" x="${-R + 6}" y="${-R + 26}" width="${2 * R - 12}" height="${(2 * R - 12) * 640 / 438}" clip-path="url(#avc)"/>
+      ${Array.from({ length: 10 }, (_, i) => { const a = i / 10 * 2 * Math.PI - Math.PI / 2; const x = Math.cos(a) * (R - 4), y = Math.sin(a) * (R - 4);
+         return `<g transform="translate(${x - 17} ${y - 16}) scale(.34)"><path d="M50 90 C20 68 2 52 2 30 C2 14 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 14 98 30 C98 52 80 68 50 90Z" fill="${i % 2 ? "#fff" : "#d8346a"}" stroke="#8e1f45" stroke-width="6"/></g>`; }).join("")}
+    </svg>`);
+    html.push(`<div class="tag" style="left:${s.x - 200}px; top:${s.y + R - 36}px; width:360px; text-align:center">Animated avatar + frame</div>`);
+    html.push(`<div class="card" style="left:${s.x + 200}px; top:${s.y - 40}px; width:190px; height:150px"><div class="item coins"><img src="assets/coin.png"><span class="n letters o8">500</span></div></div>`);
+    html.push(`<div class="wins center" style="left:${s.x - 300}px; top:${s.y - 40}px">${HEART("url(#hgT)", "#8e1f45", .55)}<span class="letters o8" style="position:relative">12</span></div>`);
+    continue;
+  }
+  const w = s.items.length === 1 ? 230 : 380, h = 180;
+  const L = s.x - w / 2, T = s.y - h / 2;
+  const cls = s.state === "claimed" ? "done" : s.state === "locked" ? "locked" : "";
+  if (s.state === "ready") html.push(`<div class="glow" style="left:${s.x - 300}px; top:${s.y - 260}px; width:600px; height:520px"></div>`);
+  html.push(`<div class="stop ${cls}" style="left:0;top:0">
+    <div class="card" style="left:${L}px; top:${T}px; width:${w}px; height:${h}px; ${s.state === "ready" ? "transform:scale(1.07)" : ""}">
+      ${s.items.map(it => `<div class="item ${it.coins ? "coins" : ""}"><img src="${it.img}"><span class="n letters o8">${it.n}</span></div>`).join("")}
+      ${s.state === "claimed" ? `<div class="check center"><svg width="48" height="48" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 13" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>` : ""}
+    </div></div>`);
+  // the wins heart on the card's side facing the middle
+  const left = s.x < 540;
+  const hx = left ? L + w - 40 : L - 72, hy = T - 46;
+  const on = wins >= s.wins;
+  html.push(`<div class="wins center" style="left:${hx}px; top:${hy}px">${HEART(on ? "url(#hgT)" : "#fff7f9", on ? "#8e1f45" : "#e89ab2")}<span class="letters o8" style="position:relative; ${on ? "" : "color:#e2789a; -webkit-text-stroke:8px #fff"}">${s.wins}</span></div>`);
+  if (s.state === "ready")
+    html.push(`<div class="btn" style="left:${s.x - 130}px; top:${T + h - 8}px; width:260px; height:100px"><div class="center"><span class="letters o10" style="font-size:54px">Claim</span></div></div>`);
+  if (s.state === "next")
+    html.push(`<div class="chip" style="left:${s.x - 115}px; top:${T + h + 6}px">1 more win</div>`);
+}
+host.innerHTML = html.join("");
+// the big heart in the progress panel
+document.querySelector("[data-heart=big]").insertAdjacentHTML("afterbegin", HEART("url(#hgT)", "#8e1f45"));
+// the gradient lives in the path svg; card hearts reference it from the same document
+</script>
+</body>
+</html>
