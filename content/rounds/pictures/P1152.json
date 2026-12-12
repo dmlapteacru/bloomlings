@@ -54,11 +54,10 @@
   "Y": 50,
   "O": 31
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "packs-1083-1182",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01",
- "usedBy": "L0125"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

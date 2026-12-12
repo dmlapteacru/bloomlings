@@ -1935,14 +1935,16 @@
    "intro": null,
    "recipe": "links",
    "slot": "after-hard",
-   "picture": "P1001",
-   "title": "Водяная мельница из пуговицы",
-   "N": 1133,
+   "picture": "P1002",
+   "title": "Снежная лопата выращивает тюльпан",
+   "N": 1187,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 1,
    "P": 30,
-   "placed": true
+   "tried": [
+    "P1001"
+   ]
   },
   {
    "level": 152,
@@ -1988,24 +1990,16 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0413",
-   "title": "Аммонит с часовым механизмом",
-   "N": 882,
+   "picture": "P0326",
+   "title": "Мягкий дорожный конус",
+   "N": 873,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Доисторические находки",
-   "hidden": 4,
-   "P": 24,
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 3,
+   "P": 30,
    "tried": [
-    "P0403",
-    "P0074",
-    "P0281",
-    "P0299",
-    "P0354"
-   ],
-   "wantLoss": true,
-   "swappedFrom": "P0354",
-   "swaps": 2,
-   "placed": true
+    "P0413"
+   ]
   },
   {
    "level": 155,
@@ -2013,14 +2007,16 @@
    "intro": null,
    "recipe": "links+canal+cells",
    "slot": "Hard",
-   "picture": "P0416",
-   "title": "Каменный воздушный шар",
-   "N": 1224,
+   "picture": "P0097",
+   "title": "Летающий ретроавтобус",
+   "N": 1254,
    "band": "1200–1500",
-   "pack": "packs-0268-0467 · Обмен свойствами предметов",
-   "hidden": 7,
+   "pack": "packs-0268-0467 · Невозможная архитектура",
+   "hidden": 5,
    "P": 30,
-   "placed": true
+   "tried": [
+    "P0416"
+   ]
   },
   {
    "level": 156,
@@ -2028,19 +2024,16 @@
    "intro": null,
    "recipe": "links",
    "slot": "after-hard",
-   "picture": "P0304",
-   "title": "Ступеньки из падающих домино",
-   "N": 861,
+   "picture": "P0038",
+   "title": "Котёл с зельем",
+   "N": 873,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 3,
+   "pack": "batch-0061",
+   "hidden": 0,
    "P": 24,
-   "swappedFrom": "P0076",
-   "swaps": 1,
    "tried": [
-    "P0076"
-   ],
-   "placed": true
+    "P0304"
+   ]
   },
   {
    "level": 157,
@@ -2105,14 +2098,16 @@
    "intro": null,
    "recipe": "links+shutters+cells",
    "slot": "Super Hard",
-   "picture": "P0381",
-   "title": "Калькулятор с грядками вместо кнопок",
-   "N": 876,
+   "picture": "P0221",
+   "title": "Безумный Шляпник",
+   "N": 896,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Ретрофутуризм",
-   "hidden": 7,
-   "P": 25,
-   "placed": true
+   "pack": "batch-0061",
+   "hidden": 5,
+   "P": 30,
+   "tried": [
+    "P0381"
+   ]
   },
   {
    "level": 161,
@@ -2156,14 +2151,17 @@
    "intro": null,
    "recipe": "canal+cells",
    "slot": "regular",
-   "picture": "P0325",
-   "title": "Пикник на гигантской кувшинке",
-   "N": 874,
+   "picture": "P0046",
+   "title": "Батискаф",
+   "N": 1116,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Путешествия и походы",
-   "hidden": 6,
+   "pack": "batch-0168-C",
+   "hidden": 5,
    "P": 24,
-   "placed": true
+   "tried": [
+    "P0325"
+   ],
+   "wantLoss": true
   },
   {
    "level": 164,
@@ -2187,14 +2185,16 @@
    "intro": null,
    "recipe": "links+latch+cells",
    "slot": "Hard",
-   "picture": "P0223",
-   "title": "Дюймовочка в тюльпане",
-   "N": 837,
+   "picture": "P0395",
+   "title": "Гамак между гигантскими карандашами",
+   "N": 898,
    "band": "800–1200",
-   "pack": "batch-0168-C",
-   "hidden": 7,
-   "P": 25,
-   "placed": true
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 5,
+   "P": 30,
+   "tried": [
+    "P0223"
+   ]
   },
   {
    "level": 166,
@@ -2294,19 +2294,16 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P0305",
-   "title": "Раковина — орбитальная станция",
-   "N": 1083,
+   "picture": "P0382",
+   "title": "Карнавальная маска с днём и ночью",
+   "N": 985,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "pack": "batch-0011",
    "hidden": 3,
    "P": 30,
    "tried": [
-    "P0354",
-    "P0035"
-   ],
-   "wantLoss": true,
-   "placed": true
+    "P0305"
+   ]
   },
   {
    "level": 173,
@@ -2314,15 +2311,17 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P0331",
-   "title": "Факс печатает бумажный город",
-   "N": 1224,
+   "picture": "P0902",
+   "title": "Дикобраз примеряет бигуди",
+   "N": 1276,
    "band": "1200–1500",
-   "pack": "packs-0268-0467 · Ретрофутуризм",
+   "pack": "packs-0268-0467 · Путешествия и походы",
    "hidden": 4,
-   "P": 32,
-   "wantLoss": true,
-   "placed": true
+   "P": 30,
+   "tried": [
+    "P0331"
+   ],
+   "wantLoss": true
   },
   {
    "level": 174,
@@ -2330,15 +2329,16 @@
    "intro": null,
    "recipe": "canal+links",
    "slot": "regular",
-   "picture": "P0229",
-   "title": "Банан-супергерой в плаще",
-   "N": 960,
+   "picture": "P0323",
+   "title": "Окаменевшее гнездо с кристаллическим яйцом",
+   "N": 1132,
    "band": "800–1200",
-   "pack": "batch-0168-D",
-   "hidden": 7,
-   "P": 25,
-   "wantLoss": true,
-   "placed": true
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 30,
+   "tried": [
+    "P0229"
+   ]
   },
   {
    "level": 176,
@@ -2405,15 +2405,17 @@
    "intro": null,
    "recipe": "canal+cells",
    "slot": "regular",
-   "picture": "P0319",
-   "title": "Витрина потерянных теней",
-   "N": 899,
+   "picture": "P0228",
+   "title": "Картошка-культурист с гантелей",
+   "N": 986,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Необычные магазины",
-   "hidden": 6,
+   "pack": "packs-0268-0467 · Обмен свойствами предметов",
+   "hidden": 1,
    "P": 24,
-   "wantLoss": true,
-   "placed": true
+   "tried": [
+    "P0319"
+   ],
+   "wantLoss": true
   },
   {
    "level": 180,
@@ -2497,15 +2499,16 @@
    "intro": null,
    "recipe": "canal+hidden",
    "slot": "regular",
-   "picture": "P0366",
-   "title": "Стеклянный хлеб с клубничным вареньем",
-   "N": 1196,
+   "picture": "P0271",
+   "title": "Катушка радужной нити",
+   "N": 884,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Обмен свойствами предметов",
-   "hidden": 5,
-   "P": 30,
-   "wantLoss": true,
-   "placed": true
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 1,
+   "P": 25,
+   "tried": [
+    "P0366"
+   ]
   },
   {
    "level": 185,
@@ -2513,14 +2516,16 @@
    "intro": null,
    "recipe": "links+shutters+hidden",
    "slot": "Hard",
-   "picture": "P0402",
-   "title": "Подарочная коробка с бальным залом",
-   "N": 1225,
+   "picture": "P0230",
+   "title": "Тостер загорает на пляже",
+   "N": 1216,
    "band": "1200–1500",
-   "pack": "packs-0268-0467 · Праздники и карнавал",
+   "pack": "batch-0168-C",
    "hidden": 7,
    "P": 30,
-   "placed": true
+   "tried": [
+    "P0402"
+   ]
   },
   {
    "level": 186,
@@ -2528,20 +2533,16 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "after-hard",
-   "picture": "P1031",
-   "title": "Плетёный шлем с сахарной звездой",
-   "N": 1122,
+   "picture": "P0390",
+   "title": "Арфа из колосьев",
+   "N": 855,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 4,
-   "P": 30,
-   "swappedFrom": "P0380",
-   "swaps": 2,
+   "pack": "batch-0061",
+   "hidden": 1,
+   "P": 24,
    "tried": [
-    "P0390",
-    "P0380"
-   ],
-   "placed": true
+    "P1031"
+   ]
   },
   {
    "level": 187,
@@ -2549,19 +2550,17 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0403",
-   "title": "Метеорит с древним папоротником",
-   "N": 865,
+   "picture": "P0968",
+   "title": "Сливовая крепость",
+   "N": 886,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Доисторические находки",
-   "hidden": 4,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
    "P": 24,
-   "swappedFrom": "P1008",
-   "swaps": 1,
    "tried": [
-    "P1008"
+    "P0403"
    ],
-   "placed": true
+   "wantLoss": true
   },
   {
    "level": 188,
@@ -2629,19 +2628,16 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P0990",
-   "title": "Зелёный желудёвый лифт",
-   "N": 1018,
+   "picture": "P0336",
+   "title": "Фарфоровый кактус",
+   "N": 1006,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
    "P": 30,
    "tried": [
-    "P1031",
-    "P0934"
-   ],
-   "wantLoss": true,
-   "placed": true
+    "P0990"
+   ]
   },
   {
    "level": 193,
@@ -2725,17 +2721,16 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P0370",
-   "title": "Метроном-качели",
-   "N": 367,
+   "picture": "P1129",
+   "title": "Жёлтая куртка-дождевик",
+   "N": 488,
    "band": "400–700",
-   "pack": "packs-0268-0467 · Музыка",
-   "hidden": 3,
-   "P": 13,
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 2,
+   "P": 18,
    "tried": [
-    "P1129"
-   ],
-   "placed": true
+    "P0370"
+   ]
   },
   {
    "level": 198,
@@ -2743,19 +2738,17 @@
    "intro": null,
    "recipe": "shutters+links",
    "slot": "regular",
-   "picture": "P0335",
-   "title": "Подзорная труба с тропинкой внутри",
-   "N": 893,
+   "picture": "P0089",
+   "title": "Хрустальный шар с замком",
+   "N": 882,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Путешествия и походы",
-   "hidden": 3,
+   "pack": "owner-0010",
+   "hidden": 0,
    "P": 24,
    "tried": [
-    "P0281",
-    "P1008"
+    "P0335"
    ],
-   "wantLoss": true,
-   "placed": true
+   "wantLoss": true
   },
   {
    "level": 199,

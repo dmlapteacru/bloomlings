@@ -1,0 +1,90 @@
+{
+ "tag": "2026-11-07",
+ "levels": [
+  {
+   "level": 26,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0057",
+    "candidate": "P0057-Nlinks+hidden-w2-4",
+    "share": 0.85,
+    "recipe": "links+hidden"
+   },
+   "done": false
+  },
+  {
+   "level": 29,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0030",
+    "candidate": "P0030-Nlinks+hidden-12",
+    "share": 0.75,
+    "recipe": "links+hidden"
+   },
+   "done": false
+  },
+  {
+   "level": 38,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0160",
+    "candidate": "P0160-Nlinks+hidden-28",
+    "share": 0.573,
+    "recipe": "links+hidden"
+   },
+   "done": false
+  },
+  {
+   "level": 39,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0163",
+    "candidate": "P0163-Nlinks+hidden-15",
+    "share": 0.6,
+    "recipe": "links+hidden"
+   },
+   "done": false
+  },
+  {
+   "level": 49,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0167",
+    "candidate": "P0167-Nlinks+hidden-5",
+    "share": 0.573,
+    "recipe": "links+hidden"
+   },
+   "done": false
+  }
+ ]
+}

@@ -530,10 +530,10 @@
    "h": 44,
    "N": 1040,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0011",
-   "note": null,
-   "usedBy": "L0029"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0031",
@@ -987,7 +987,11 @@
    "colours": 6,
    "status": "approved",
    "batch": "batch-0011",
-   "note": null
+   "note": null,
+   "usedBy": null,
+   "rights": "owner",
+   "rightsNote": "владелец 12.12.2026: «67 заменить на P0056»",
+   "rightsAt": "2026-12-12"
   },
   {
    "id": "P0057",
@@ -1002,10 +1006,10 @@
    "h": 41,
    "N": 1139,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0011",
-   "note": null,
-   "usedBy": "L0026"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0058",
@@ -1212,10 +1216,10 @@
    "h": 32,
    "N": 896,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0061",
-   "note": null,
-   "usedBy": "L0052"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0070",
@@ -2037,10 +2041,10 @@
    "h": 22,
    "N": 594,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0116",
-   "note": null,
-   "usedBy": "L0004"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0117",
@@ -2811,10 +2815,10 @@
    "h": 28,
    "N": 896,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0155-0160-redraw",
-   "note": null,
-   "usedBy": "L0038"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0161",
@@ -2865,10 +2869,10 @@
    "h": 28,
    "N": 896,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0160-strong",
-   "note": null,
-   "usedBy": "L0039"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0164",
@@ -2937,10 +2941,10 @@
    "h": 30,
    "N": 900,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0167-strong",
-   "note": null,
-   "usedBy": "L0049"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0168",
@@ -3728,10 +3732,10 @@
    "h": 32,
    "N": 1152,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-C",
-   "note": null,
-   "usedBy": "L0148"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0212",
@@ -3890,10 +3894,10 @@
    "h": 21,
    "N": 378,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-C",
-   "note": null,
-   "usedBy": "L0119"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0221",
@@ -3944,10 +3948,10 @@
    "h": 31,
    "N": 837,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-C",
-   "note": null,
-   "usedBy": "L0165"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0224",
@@ -4052,10 +4056,10 @@
    "h": 32,
    "N": 960,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-D",
-   "note": null,
-   "usedBy": "L0174"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0230",
@@ -4717,10 +4721,10 @@
    "h": 30,
    "N": 900,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-E",
-   "note": null,
-   "usedBy": "L0058"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0267",
@@ -5077,10 +5081,10 @@
    "h": 35,
    "N": 1218,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0190"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0287",
@@ -5382,10 +5386,10 @@
    "h": 41,
    "N": 1214,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0122"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0304",
@@ -5400,10 +5404,10 @@
    "h": 32,
    "N": 861,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0156"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0305",
@@ -5418,10 +5422,10 @@
    "h": 38,
    "N": 1083,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0172"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0306",
@@ -5454,10 +5458,10 @@
    "h": 32,
    "N": 903,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0078"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0308",
@@ -5670,10 +5674,10 @@
    "h": 30,
    "N": 899,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0179"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0320",
@@ -5778,10 +5782,10 @@
    "h": 29,
    "N": 874,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0163"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0326",
@@ -5886,10 +5890,10 @@
    "h": 39,
    "N": 1224,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0173"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0332",
@@ -5922,10 +5926,10 @@
    "h": 43,
    "N": 918,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0092"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0334",
@@ -5940,10 +5944,10 @@
    "h": 39,
    "N": 869,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0095"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0335",
@@ -5958,10 +5962,10 @@
    "h": 38,
    "N": 893,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0198"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0336",
@@ -6227,10 +6231,10 @@
    "h": 42,
    "N": 939,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0101"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0351",
@@ -6425,10 +6429,10 @@
    "h": 38,
    "N": 875,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0129"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0362",
@@ -6514,10 +6518,10 @@
    "h": 37,
    "N": 1196,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0184"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0367",
@@ -6568,10 +6572,10 @@
    "h": 32,
    "N": 893,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0094"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0370",
@@ -6586,10 +6590,10 @@
    "h": 28,
    "N": 367,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0197"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0371",
@@ -6604,10 +6608,10 @@
    "h": 35,
    "N": 877,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0099"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0372",
@@ -6640,10 +6644,10 @@
    "h": 23,
    "N": 386,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0109"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0374",
@@ -6784,10 +6788,10 @@
    "h": 33,
    "N": 876,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0160"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0382",
@@ -6980,10 +6984,10 @@
    "h": 40,
    "N": 725,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0103"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0393",
@@ -7087,10 +7091,10 @@
    "h": 32,
    "N": 863,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0144"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0399",
@@ -7159,10 +7163,10 @@
    "h": 38,
    "N": 1225,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0185"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0403",
@@ -7177,10 +7181,10 @@
    "h": 40,
    "N": 865,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0187"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0404",
@@ -7231,10 +7235,10 @@
    "h": 38,
    "N": 894,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0121"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0407",
@@ -7357,10 +7361,10 @@
    "h": 32,
    "N": 882,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0154"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0414",
@@ -7393,10 +7397,10 @@
    "h": 34,
    "N": 881,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0124"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0416",
@@ -7411,10 +7415,10 @@
    "h": 36,
    "N": 1224,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0155"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0417",
@@ -7429,10 +7433,10 @@
    "h": 33,
    "N": 908,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
-   "usedBy": "L0114"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0418",
@@ -10260,10 +10264,10 @@
    "h": 42,
    "N": 1128,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
-   "usedBy": "L0073"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0937",
@@ -11231,10 +11235,10 @@
    "h": 37,
    "N": 1018,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
-   "usedBy": "L0192"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P0991",
@@ -11429,10 +11433,10 @@
    "h": 39,
    "N": 1133,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
-   "usedBy": "L0151"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P1002",
@@ -11627,10 +11631,10 @@
    "h": 39,
    "N": 1141,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
-   "usedBy": "L0127"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P1013",
@@ -11843,10 +11847,10 @@
    "h": 40,
    "N": 984,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
-   "usedBy": "L0067"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P1025",
@@ -11969,10 +11973,10 @@
    "h": 38,
    "N": 1122,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
-   "usedBy": "L0186"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P1032",
@@ -13572,7 +13576,7 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0004"
   },
   {
    "id": "P1121",
@@ -14144,10 +14148,10 @@
    "h": 29,
    "N": 689,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-1083-1182",
-   "note": null,
-   "usedBy": "L0125"
+   "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+   "usedBy": null
   },
   {
    "id": "P1153",

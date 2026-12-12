@@ -1879,14 +1879,16 @@
    "intro": "canal",
    "recipe": "canal",
    "slot": "intro",
-   "picture": "P0350",
-   "title": "Граммофон с ледяным рупором",
-   "N": 939,
+   "picture": "P0363",
+   "title": "Папоротник из каменных пластин",
+   "N": 840,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Музыка",
-   "hidden": 1,
-   "P": 25,
-   "placed": true
+   "pack": "packs-0268-0467 · Доисторические находки",
+   "hidden": 0,
+   "P": 26,
+   "tried": [
+    "P0350"
+   ]
   },
   {
    "level": 102,
@@ -1909,14 +1911,16 @@
    "intro": "canal",
    "recipe": "canal",
    "slot": "intro",
-   "picture": "P0392",
-   "title": "Хлопушка выпускает весну",
-   "N": 725,
+   "picture": "P0049",
+   "title": "Кристаллическая друза",
+   "N": 775,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Праздники и карнавал",
-   "hidden": 1,
+   "pack": "batch-0011",
+   "hidden": 0,
    "P": 24,
-   "placed": true
+   "tried": [
+    "P0392"
+   ]
   },
   {
    "level": 104,
@@ -2011,17 +2015,16 @@
    "intro": null,
    "recipe": "cells",
    "slot": "breather",
-   "picture": "P0373",
-   "title": "Янтарь с грозовым облаком",
-   "N": 386,
+   "picture": "P1174",
+   "title": "Долька карамболы с листом",
+   "N": 510,
    "band": "400–700",
-   "pack": "packs-0268-0467 · Доисторические находки",
-   "hidden": 4,
-   "P": 12,
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 3,
+   "P": 18,
    "tried": [
-    "P0063"
-   ],
-   "placed": true
+    "P0373"
+   ]
   },
   {
    "level": 111,
@@ -2079,14 +2082,16 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0417",
-   "title": "Каменная арка со шторой из снега",
-   "N": 908,
+   "picture": "P0934",
+   "title": "Клубничный экскаватор",
+   "N": 982,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Уютная мистика",
-   "hidden": 4,
-   "P": 25,
-   "placed": true
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
+   "P": 26,
+   "tried": [
+    "P0417"
+   ]
   },
   {
    "level": 115,
@@ -2158,17 +2163,16 @@
    "intro": null,
    "recipe": "hidden",
    "slot": "breather",
-   "picture": "P0220",
-   "title": "Гном с киркой",
-   "N": 378,
+   "picture": "P1083",
+   "title": "Щенок-бигль с большим ухом",
+   "N": 454,
    "band": "400–700",
-   "pack": "batch-0168-C",
-   "hidden": 4,
-   "P": 13,
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 3,
+   "P": 18,
    "tried": [
-    "P0243"
-   ],
-   "placed": true
+    "P0220"
+   ]
   },
   {
    "level": 120,
@@ -2198,14 +2202,16 @@
    "intro": "shutters",
    "recipe": "shutters",
    "slot": "intro",
-   "picture": "P0406",
-   "title": "Бумажная швейная машинка",
-   "N": 894,
+   "picture": "P0386",
+   "title": "Металлический лист с магнитными прожилками",
+   "N": 882,
    "band": "800–1200",
    "pack": "packs-0268-0467 · Обмен свойствами предметов",
-   "hidden": 0,
+   "hidden": 1,
    "P": 24,
-   "placed": true
+   "tried": [
+    "P0406"
+   ]
   },
   {
    "level": 122,
@@ -2213,15 +2219,17 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0303",
-   "title": "Гранат с сотами вместо зёрен",
-   "N": 1214,
+   "picture": "P0351",
+   "title": "Магнитофон с водяными колёсами",
+   "N": 1271,
    "band": "1200–1500",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "pack": "packs-0268-0467 · Ретрофутуризм",
    "hidden": 4,
    "P": 30,
    "wantLoss": true,
-   "placed": true
+   "tried": [
+    "P0303"
+   ]
   },
   {
    "level": 123,
@@ -2244,21 +2252,16 @@
    "intro": null,
    "recipe": "links+latch+cells",
    "slot": "regular",
-   "picture": "P0415",
-   "title": "Походные ботинки на гусеницах",
-   "N": 881,
+   "picture": "P1017",
+   "title": "Папоротник-гармошка из ткани",
+   "N": 1180,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Путешествия и походы",
-   "hidden": 3,
-   "P": 24,
-   "wantLoss": true,
-   "swappedFrom": "P0959",
-   "swaps": 2,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
+   "P": 30,
    "tried": [
-    "P0413",
-    "P0959"
-   ],
-   "placed": true
+    "P0415"
+   ]
   },
   {
    "level": 125,
@@ -2266,14 +2269,16 @@
    "intro": null,
    "recipe": "links+shutters",
    "slot": "Hard",
-   "picture": "P1152",
-   "title": "Листовой трон для жёлтого жука",
-   "N": 689,
+   "picture": "P1088",
+   "title": "Изумрудный жук с золотой спинкой",
+   "N": 449,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 4,
-   "P": 19,
-   "placed": true
+   "hidden": 3,
+   "P": 18,
+   "tried": [
+    "P1152"
+   ]
   },
   {
    "level": 126,
@@ -2296,20 +2301,17 @@
    "intro": null,
    "recipe": "shutters+links",
    "slot": "regular",
-   "picture": "P1012",
-   "title": "Лавовая капля в форме цветка",
-   "N": 1141,
+   "picture": "P0216",
+   "title": "Робин Гуд с луком",
+   "N": 896,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 30,
-   "wantLoss": true,
-   "swappedFrom": "P0364",
-   "swaps": 1,
+   "pack": "batch-0168-C",
+   "hidden": 5,
+   "P": 24,
    "tried": [
-    "P0364"
+    "P1012"
    ],
-   "placed": true
+   "wantLoss": true
   },
   {
    "level": 128,
@@ -2337,15 +2339,16 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P0361",
-   "title": "Радиоприёмник с антеннами-парусами",
-   "N": 875,
+   "picture": "P0963",
+   "title": "Бобр точит гигантский мелок",
+   "N": 880,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Ретрофутуризм",
-   "hidden": 3,
-   "P": 27,
-   "wantLoss": true,
-   "placed": true
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
+   "P": 24,
+   "tried": [
+    "P0361"
+   ]
   },
   {
    "level": 131,
@@ -2580,17 +2583,17 @@
    "intro": null,
    "recipe": "canal+cells",
    "slot": "regular",
-   "picture": "P0398",
-   "title": "Красильня внутри палитры",
-   "N": 863,
+   "picture": "P0289",
+   "title": "Магнитная буря над пустыней",
+   "N": 898,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Миниатюрные мастерские",
-   "hidden": 7,
-   "P": 25,
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 6,
+   "P": 26,
    "tried": [
-    "P0395"
+    "P0398"
    ],
-   "placed": true
+   "wantLoss": true
   },
   {
    "level": 145,
@@ -2652,20 +2655,17 @@
    "intro": null,
    "recipe": "canal+links+latch",
    "slot": "regular",
-   "picture": "P0211",
-   "title": "Серый Волк в бабушкином чепце",
-   "N": 1152,
+   "picture": "P0239",
+   "title": "Курица на роликах",
+   "N": 900,
    "band": "800–1200",
-   "pack": "batch-0168-C",
-   "hidden": 7,
-   "P": 30,
-   "tried": [
-    "P0074",
-    "P0398",
-    "P0223"
-   ],
+   "pack": "batch-0168-D",
+   "hidden": 6,
+   "P": 24,
    "wantLoss": true,
-   "placed": true
+   "tried": [
+    "P0211"
+   ]
   },
   {
    "level": 149,

@@ -2,6 +2,23 @@
  "tag": "2026-11-07",
  "levels": [
   {
+   "level": 151,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P1001",
+    "candidate": "P1001-Nlinks-g1107-3",
+    "share": 0.85,
+    "recipe": "links"
+   },
+   "done": false
+  },
+  {
    "level": 152,
    "tag": "2026-11-07",
    "why": [
@@ -30,26 +47,52 @@
    "level": 154,
    "tag": "2026-11-07",
    "why": [
-    "«по цветам» проигрывает 12 из 26 (нужно около 13)"
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
    ],
    "reassign": false,
-   "at": "2026-11-14",
-   "takes": 1,
+   "at": "2026-12-12",
+   "takes": 2,
    "from": {
-    "picture": "P0074",
-    "candidate": "P0074-Nlinks+hidden-g1107-a-16",
-    "share": 0.55,
-    "recipe": "links+hidden"
-   },
-   "done": true,
-   "to": {
     "picture": "P0413",
     "candidate": "P0413-Nlinks+hidden-g1107-a-s4-58",
     "share": 0.585,
-    "recipe": "links+hidden",
-    "lost": true,
-    "gen": "2026-11-07"
-   }
+    "recipe": "links+hidden"
+   },
+   "done": false
+  },
+  {
+   "level": 155,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0416",
+    "candidate": "P0416-Hlinks+canal+cells-g1107-a-10",
+    "share": 0.4,
+    "recipe": "links+canal+cells"
+   },
+   "done": false
+  },
+  {
+   "level": 156,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0304",
+    "candidate": "P0304-Nlinks-g1102b-0",
+    "share": 0.82,
+    "recipe": "links"
+   },
+   "done": false
   },
   {
    "level": 157,
@@ -102,6 +145,40 @@
    }
   },
   {
+   "level": 160,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0381",
+    "candidate": "P0381-Slinks+shutters+cells-g1107-a-9",
+    "share": 0.1,
+    "recipe": "links+shutters+cells"
+   },
+   "done": false
+  },
+  {
+   "level": 163,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0325",
+    "candidate": "P0325-Ncanal+cells-g1107-0",
+    "share": 0.558,
+    "recipe": "canal+cells"
+   },
+   "done": false
+  },
+  {
    "level": 164,
    "tag": "2026-11-07",
    "why": [
@@ -125,6 +202,23 @@
     "lost": true,
     "gen": "2026-11-07"
    }
+  },
+  {
+   "level": 165,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0223",
+    "candidate": "P0223-Hlinks+latch+cells-g1107-a-3",
+    "share": 0.31,
+    "recipe": "links+latch+cells"
+   },
+   "done": false
   },
   {
    "level": 167,
@@ -155,76 +249,69 @@
    "level": 172,
    "tag": "2026-11-07",
    "why": [
-    "медиана L155–L174 61 % вне 50–60 % (бот 71 %)"
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
    ],
    "reassign": false,
-   "at": "2026-11-13",
-   "takes": 1,
+   "at": "2026-12-12",
+   "takes": 2,
    "from": {
-    "picture": "P0305",
-    "candidate": "P0305-Nshutters+cells-g1107-17",
-    "share": 0.71,
-    "recipe": "shutters+cells"
-   },
-   "done": true,
-   "to": {
     "picture": "P0305",
     "candidate": "P0305-Nshutters+cells-g1107-s2-9",
     "share": 0.563,
-    "recipe": "shutters+cells",
-    "lost": false,
-    "gen": "2026-11-07"
-   }
+    "recipe": "shutters+cells"
+   },
+   "done": false
   },
   {
    "level": 173,
    "tag": "2026-11-07",
    "why": [
-    "«по цветам» проигрывает 10 из 25 (нужно около 13)"
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
    ],
    "reassign": false,
-   "at": "2026-11-13",
-   "takes": 1,
+   "at": "2026-12-12",
+   "takes": 2,
    "from": {
-    "picture": "P0331",
-    "candidate": "P0331-Nlatch+links+cells-g1107-6",
-    "share": 0.6,
-    "recipe": "latch+links+cells"
-   },
-   "done": true,
-   "to": {
     "picture": "P0331",
     "candidate": "P0331-Nlatch+links+cells-g1107-s2-0",
     "share": 0.515,
-    "recipe": "latch+links+cells",
-    "lost": true,
-    "gen": "2026-11-07"
-   }
+    "recipe": "latch+links+cells"
+   },
+   "done": false
   },
   {
    "level": 174,
    "tag": "2026-11-07",
    "why": [
-    "«по цветам» проигрывает 12 из 26 (нужно около 13)"
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
    ],
    "reassign": false,
-   "at": "2026-11-14",
-   "takes": 3,
+   "at": "2026-12-12",
+   "takes": 4,
    "from": {
-    "picture": "P0229",
-    "candidate": "P0229-Ncanal+links-g1107-5",
-    "share": 0.613,
-    "recipe": "canal+links"
-   },
-   "done": true,
-   "to": {
     "picture": "P0229",
     "candidate": "P0229-Ncanal+links-g1107-a-s4-28",
     "share": 0.583,
-    "recipe": "canal+links",
-    "lost": false,
-    "gen": "2026-11-07"
-   }
+    "recipe": "canal+links"
+   },
+   "done": false
+  },
+  {
+   "level": 179,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0319",
+    "candidate": "P0319-Ncanal+cells-g1107-12",
+    "share": 0.62,
+    "recipe": "canal+cells"
+   },
+   "done": false
   },
   {
    "level": 182,
@@ -277,6 +364,74 @@
    }
   },
   {
+   "level": 184,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0366",
+    "candidate": "P0366-Ncanal+hidden-g1107-5",
+    "share": 0.61,
+    "recipe": "canal+hidden"
+   },
+   "done": false
+  },
+  {
+   "level": 185,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0402",
+    "candidate": "P0402-Hlinks+shutters+hidden-g1107-a-0",
+    "share": 0.32,
+    "recipe": "links+shutters+hidden"
+   },
+   "done": false
+  },
+  {
+   "level": 186,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P1031",
+    "candidate": "P1031-Nlinks+cells-g1107-a-7",
+    "share": 0.83,
+    "recipe": "links+cells"
+   },
+   "done": false
+  },
+  {
+   "level": 187,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0403",
+    "candidate": "P0403-Nlatch+links+hidden-g1107-a-13",
+    "share": 0.575,
+    "recipe": "latch+links+hidden"
+   },
+   "done": false
+  },
+  {
    "level": 189,
    "tag": "2026-11-07",
    "why": [
@@ -305,26 +460,18 @@
    "level": 192,
    "tag": "2026-11-07",
    "why": [
-    "медиана L174–L193 60 % вне 50–60 % (бот 64 %)"
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
    ],
    "reassign": false,
-   "at": "2026-11-13",
-   "takes": 1,
+   "at": "2026-12-12",
+   "takes": 2,
    "from": {
-    "picture": "P0990",
-    "candidate": "P0990-Nshutters+cells-g1107-9",
-    "share": 0.64,
-    "recipe": "shutters+cells"
-   },
-   "done": true,
-   "to": {
     "picture": "P0990",
     "candidate": "P0990-Nshutters+cells-g1107-s2-2",
     "share": 0.63,
-    "recipe": "shutters+cells",
-    "lost": true,
-    "gen": "2026-11-07"
-   }
+    "recipe": "shutters+cells"
+   },
+   "done": false
   },
   {
    "level": 193,
@@ -355,51 +502,35 @@
    "level": 197,
    "tag": "2026-11-07",
    "why": [
-    "передышка 94 % вне 75–90 % и на последнем запасном ходе (ближайшая раскладка): другая картинка"
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
    ],
-   "reassign": true,
-   "at": "2026-11-13",
-   "takes": 1,
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 2,
    "from": {
-    "picture": "P1129",
-    "candidate": "P1129-Nlinks-g1107-br-1",
-    "share": 0.94,
-    "recipe": "links"
-   },
-   "done": true,
-   "to": {
     "picture": "P0370",
     "candidate": "P0370-Nhidden-g1107-br-s2-1",
     "share": 0.77,
-    "recipe": "hidden",
-    "lost": true,
-    "gen": "2026-11-07"
-   }
+    "recipe": "hidden"
+   },
+   "done": false
   },
   {
    "level": 198,
    "tag": "2026-11-07",
    "why": [
-    "«по цветам» проигрывает 11 из 24 (нужно около 12)"
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
    ],
    "reassign": false,
-   "at": "2026-11-13",
-   "takes": 1,
+   "at": "2026-12-12",
+   "takes": 2,
    "from": {
-    "picture": "P0335",
-    "candidate": "P0335-Nshutters+links-g1107-3",
-    "share": 0.5,
-    "recipe": "shutters+links"
-   },
-   "done": true,
-   "to": {
     "picture": "P0335",
     "candidate": "P0335-Nshutters+links-g1107-s2-12",
     "share": 0.56,
-    "recipe": "shutters+links",
-    "lost": false,
-    "gen": "2026-11-07"
-   }
+    "recipe": "shutters+links"
+   },
+   "done": false
   }
  ]
 }

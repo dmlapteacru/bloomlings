@@ -1,5 +1,5 @@
 {
- "tag": "2026-11-03c",
+ "tag": "2026-11-07",
  "levels": [
   {
    "level": 52,
@@ -48,6 +48,23 @@
     "lost": false,
     "gen": "2026-11-02c"
    }
+  },
+  {
+   "level": 52,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0069",
+    "candidate": "P0069-Nlinks-g1102c-3",
+    "share": 0.585,
+    "recipe": "links"
+   },
+   "done": false
   },
   {
    "level": 54,
@@ -144,6 +161,23 @@
     "lost": true,
     "gen": "2026-11-02b"
    }
+  },
+  {
+   "level": 58,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0266",
+    "candidate": "P0266-Nlinks+cells-g1102b-a-10",
+    "share": 0.565,
+    "recipe": "links+cells"
+   },
+   "done": false
   },
   {
    "level": 59,
@@ -331,6 +365,23 @@
     "lost": false,
     "gen": "2026-11-02c"
    }
+  },
+  {
+   "level": 67,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P1024",
+    "candidate": "P1024-Ncells+links-g1102c-18",
+    "share": 0.555,
+    "recipe": "cells+links"
+   },
+   "done": false
   },
   {
    "level": 68,
@@ -645,6 +696,23 @@
    }
   },
   {
+   "level": 73,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0936",
+    "candidate": "P0936-Nlinks+latch+cells-g1103b-a-1",
+    "share": 0.613,
+    "recipe": "links+latch+cells"
+   },
+   "done": false
+  },
+  {
    "level": 74,
    "tag": "2026-11-02b",
    "why": [
@@ -805,6 +873,23 @@
     "lost": true,
     "gen": "2026-11-02c"
    }
+  },
+  {
+   "level": 78,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0307",
+    "candidate": "P0307-Nlinks+hidden-g1102c-5",
+    "share": 0.578,
+    "recipe": "links+hidden"
+   },
+   "done": false
   },
   {
    "level": 79,
@@ -1233,6 +1318,23 @@
    }
   },
   {
+   "level": 92,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0333",
+    "candidate": "P0333-Ncells+links-g1102c-0",
+    "share": 0.575,
+    "recipe": "cells+links"
+   },
+   "done": false
+  },
+  {
    "level": 93,
    "tag": "2026-11-02c",
    "why": [
@@ -1299,6 +1401,23 @@
    }
   },
   {
+   "level": 94,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0369",
+    "candidate": "P0369-Nlinks+cells-a-4",
+    "share": 0.57,
+    "recipe": "links+cells"
+   },
+   "done": false
+  },
+  {
    "level": 95,
    "tag": "2026-11-03",
    "why": [
@@ -1357,6 +1476,23 @@
     "lost": true,
     "gen": "2026-11-03c"
    }
+  },
+  {
+   "level": 95,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0334",
+    "candidate": "P0334-Hlinks+latch+cells-g1103c-a-4",
+    "share": 0.245,
+    "recipe": "links+latch+cells"
+   },
+   "done": false
   },
   {
    "level": 96,
@@ -1519,6 +1655,23 @@
     "lost": false,
     "gen": "2026-11-03b"
    }
+  },
+  {
+   "level": 99,
+   "tag": "2026-11-07",
+   "why": [
+    "владелец 12.12.2026: непонятная картинка — заменить, сохранив геймплей"
+   ],
+   "reassign": false,
+   "at": "2026-12-12",
+   "takes": 1,
+   "from": {
+    "picture": "P0371",
+    "candidate": "P0371-Nlatch+links+hidden-g1103b-a-1",
+    "share": 0.588,
+    "recipe": "latch+links+hidden"
+   },
+   "done": false
   },
   {
    "level": 100,

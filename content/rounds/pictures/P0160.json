@@ -53,7 +53,7 @@
   "A": 110,
   "D": 174
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0155-0160-redraw",
  "createdAt": "2026-10-30",
  "history": [
@@ -94,7 +94,6 @@
    ]
   }
  ],
- "note": null,
- "decidedAt": "2026-10-30",
- "usedBy": "L0038"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

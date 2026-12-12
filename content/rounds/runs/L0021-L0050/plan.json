@@ -1104,5 +1104,95 @@
    "Фрукты и ягоды (2)",
    "Овощи и урожай (2)"
   ]
- }
+ },
+ "assign": [
+  {
+   "level": 26,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "after-hard",
+   "picture": "P1014",
+   "title": "Кресло-радуга из шарфа",
+   "N": 963,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 1,
+   "P": 25,
+   "tried": [
+    "P0057"
+   ]
+  },
+  {
+   "level": 29,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P1096",
+   "title": "Оранжевый дорожный каток",
+   "N": 628,
+   "band": "400–700",
+   "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
+   "hidden": 2,
+   "P": 19,
+   "tried": [
+    "P0030"
+   ]
+  },
+  {
+   "level": 38,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0327",
+   "title": "Журавлик из ночного неба",
+   "N": 763,
+   "band": "700–900",
+   "pack": "packs-0268-0467 · Уютная мистика",
+   "hidden": 2,
+   "P": 24,
+   "wantLoss": true,
+   "tried": [
+    "P0160"
+   ]
+  },
+  {
+   "level": 39,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P0302",
+   "title": "Вулкан попкорна в красном ведёрке",
+   "N": 1044,
+   "band": "800–1200",
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 2,
+   "P": 30,
+   "wantLoss": true,
+   "tried": [
+    "P0163"
+   ]
+  },
+  {
+   "level": 49,
+   "cls": "Normal",
+   "intro": null,
+   "recipe": "links+hidden",
+   "slot": "regular",
+   "picture": "P1008",
+   "title": "Радужный ластик-качалка",
+   "N": 877,
+   "band": "800–1200",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 24,
+   "wantLoss": true,
+   "tried": [
+    "P0167"
+   ]
+  }
+ ]
 }

@@ -1877,18 +1877,16 @@
    "intro": null,
    "recipe": "links",
    "slot": "regular",
-   "picture": "P0069",
-   "title": "Фонарь со светлячками",
-   "N": 896,
+   "picture": "P0096",
+   "title": "Старый телефон",
+   "N": 773,
    "band": "700–900",
    "pack": "batch-0061",
-   "hidden": 4,
+   "hidden": 2,
    "P": 24,
    "tried": [
-    "P0071",
-    "P0304"
-   ],
-   "placed": true
+    "P0069"
+   ]
   },
   {
    "level": 53,
@@ -1986,15 +1984,16 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0266",
-   "title": "Twig: «Всё нормально»",
-   "N": 900,
+   "picture": "P0343",
+   "title": "Следы динозавра на куске Луны",
+   "N": 869,
    "band": "800–1200",
-   "pack": "batch-0168-E",
-   "hidden": 4,
+   "pack": "packs-0268-0467 · Доисторические находки",
+   "hidden": 3,
    "P": 24,
-   "wantLoss": true,
-   "placed": true
+   "tried": [
+    "P0266"
+   ]
   },
   {
    "level": 59,
@@ -2093,23 +2092,17 @@
    "intro": null,
    "recipe": "cells+links",
    "slot": "regular",
-   "picture": "P1024",
-   "title": "Клён на скрепке-подставке",
-   "N": 984,
-   "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "picture": "P0056",
+   "title": "6–7",
+   "N": 747,
+   "band": "700–900",
+   "pack": "packs-0268-0467 · Ретрофутуризм",
    "hidden": 4,
-   "P": 25,
+   "P": 30,
    "tried": [
-    "P0326",
-    "P1010",
-    "P0027",
-    "P0326"
+    "P1024"
    ],
-   "wantLoss": true,
-   "swappedFrom": "P0326",
-   "swaps": 1,
-   "placed": true
+   "wantLoss": true
   },
   {
    "level": 68,
@@ -2202,15 +2195,16 @@
    "intro": null,
    "recipe": "links+latch+cells",
    "slot": "regular",
-   "picture": "P0936",
-   "title": "Бабочка из цветной бумаги",
-   "N": 1128,
+   "picture": "P0962",
+   "title": "Зефирный шлем для рыцаря-жёлудя",
+   "N": 1181,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
    "P": 30,
-   "wantLoss": true,
-   "placed": true
+   "tried": [
+    "P0936"
+   ]
   },
   {
    "level": 74,
@@ -2276,22 +2270,16 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0307",
-   "title": "Ракетка отбивает маленькое солнце",
-   "N": 903,
+   "picture": "P0299",
+   "title": "Лес в спичечном коробке",
+   "N": 957,
    "band": "800–1200",
    "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 3,
-   "P": 25,
+   "hidden": 2,
+   "P": 24,
    "tried": [
-    "P0068",
-    "P0326",
-    "P0071"
-   ],
-   "wantLoss": true,
-   "swappedFrom": "P0071",
-   "swaps": 2,
-   "placed": true
+    "P0307"
+   ]
   },
   {
    "level": 79,
@@ -2504,15 +2492,17 @@
    "intro": null,
    "recipe": "cells+links",
    "slot": "regular",
-   "picture": "P0333",
-   "title": "Бивень мамонта с ледником внутри",
-   "N": 918,
+   "picture": "P0295",
+   "title": "Парашют-одуванчик переносит чемодан",
+   "N": 1181,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Доисторические находки",
-   "hidden": 4,
-   "P": 24,
-   "wantLoss": true,
-   "placed": true
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 2,
+   "P": 30,
+   "tried": [
+    "P0333"
+   ],
+   "wantLoss": true
   },
   {
    "level": 93,
@@ -2539,15 +2529,16 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0369",
-   "title": "Прокат луж",
-   "N": 893,
+   "picture": "P0210",
+   "title": "Красная Шапочка с корзинкой",
+   "N": 896,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Необычные магазины",
-   "hidden": 3,
+   "pack": "batch-0168-C",
+   "hidden": 5,
    "P": 24,
-   "wantLoss": true,
-   "placed": true
+   "tried": [
+    "P0369"
+   ]
   },
   {
    "level": 95,
@@ -2555,14 +2546,16 @@
    "intro": null,
    "recipe": "links+latch+cells",
    "slot": "Hard",
-   "picture": "P0334",
-   "title": "Библиотека на винтовой лестнице",
-   "N": 869,
+   "picture": "P0058",
+   "title": "Енот в шарфе",
+   "N": 1155,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Невозможная архитектура",
-   "hidden": 7,
-   "P": 26,
-   "placed": true
+   "pack": "batch-0011-env",
+   "hidden": 6,
+   "P": 30,
+   "tried": [
+    "P0334"
+   ]
   },
   {
    "level": 96,
@@ -2631,15 +2624,17 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0371",
-   "title": "Телевизор с бумажным водопадом",
+   "picture": "P0344",
+   "title": "Дом с крышей из одеяла",
    "N": 877,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Ретрофутуризм",
-   "hidden": 4,
+   "pack": "packs-0268-0467 · Невозможная архитектура",
+   "hidden": 5,
    "P": 24,
-   "wantLoss": true,
-   "placed": true
+   "tried": [
+    "P0371"
+   ],
+   "wantLoss": true
   },
   {
    "level": 100,
