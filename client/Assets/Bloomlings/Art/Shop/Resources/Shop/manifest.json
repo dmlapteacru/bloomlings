@@ -1,0 +1,132 @@
+{
+  "tool": "OpenAI ImageGen (built-in)",
+  "version": 7,
+  "files": [
+    {
+      "path": "background.png",
+      "width": 853,
+      "height": 1844,
+      "sha256": "e4fd53c56bd2eac80dcc01bfb810aaf75edef2548b173f86c1bf8cf8c8e7e2ed",
+      "slot": "bg.shop",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "booster-atlas-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2db060ddb07b1d1e718e8223012acddad12246d031d3c064d878bfcac83dd86b",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "hero-card-v2.png",
+      "width": 1704,
+      "height": 923,
+      "sha256": "0883c88bf843734f9b8b763d74789f76026032211b4e662a4cbe7e88188475db",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "noads-basket-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a0e71fb6e59f68a0b25a15cec1e29cfc6242468dd6732e5ee2d8cff6b2311cf7",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "offer-atlas.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9491045ffac416f2bd5e310a7c985630c32eb94b05ad86ed3958a75746d61076",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "price-button.png",
+      "width": 2204,
+      "height": 713,
+      "sha256": "6a10a5a769e877eee398de13f46a01bc3400f00ab61a9ad2a941d18d3b38c17a",
+      "slot": "ui.shop.button",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "catalog-frames-v1.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "6d42ff26df1bac722b607f490c35474aa2c31d01da0b48e80dbc4b115bb82543",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "catalog-accessories-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a19ec427a8a3136ff97a4182524f9297ac5aa91c79d317b6682413a2a8637745",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "profile-gold-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ce4c4473ddac6c12bdae295714231713f37fa08677d884bf4fe3dcbf772e3510",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "profile-frames-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "2909a97dabc676b17936a348bf8999a2c69501070083509ad5dd8bcbd9340b20",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "profile-showcase-v1.png",
+      "width": 940,
+      "height": 1673,
+      "sha256": "a411c6de5f652f7903dcc56791490b627d337025f7a58e899fd6c4ee2cdfc9a8",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "profile-leaf-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "20e3b7c262851bd164d9486de9d101cf8e1474f1891ba6e3846d136861a109de",
+      "slot": "ui.shop.illustrations",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "meta-shelf-atlas-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "d770919482c45a7992efcb7c8644e20a23d5e86394880d8001a8eb2383f899a3",
+      "slot": "ui.leaderboard.illustrations",
+      "source": "imagegen",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "meta-leaderboard-podium-v1.png",
+      "width": 1796,
+      "height": 876,
+      "sha256": "2c448e3fbf94b4fcd6d3c5224bbd55c1e9935c8324296b4537c79a88f33aaff0",
+      "slot": "ui.leaderboard.illustrations",
+      "source": "imagegen",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    }
+  ]
+}

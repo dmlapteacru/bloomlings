@@ -2,16 +2,18 @@
   "finishedLook": {
     "mode": "auto"
   },
-  "height": 13,
+  "height": 15,
   "id": "bee_02",
   "legend": {
+    "f": "flower",
+    "g": "grass",
     "i": "wing",
     "k": "stripe",
     "s": "sky",
     "y": "body"
   },
   "review": {
-    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); needs a recognizability review (FR-084, SC-015).",
+    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); approved on import by the automated picture checks (FR-084 as amended).",
     "status": "draft"
   },
   "roles": [
@@ -35,6 +37,16 @@
       "colorGroup": "brown_orange",
       "name": "Stripes",
       "roleId": "stripe"
+    },
+    {
+      "colorGroup": "pink_purple",
+      "name": "Flower",
+      "roleId": "flower"
+    },
+    {
+      "colorGroup": "green",
+      "name": "Grass",
+      "roleId": "grass"
     }
   ],
   "source": {
@@ -52,6 +64,6 @@
       "garden"
     ]
   },
-  "version": 1,
-  "width": 13
+  "version": 2,
+  "width": 14
 }

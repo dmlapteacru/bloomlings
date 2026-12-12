@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using Bloomlings.Content.Json;
+using Bloomlings.Content.Packs;
 using Bloomlings.Content.Validation;
 using Bloomlings.Core.Definitions;
 using Bloomlings.Pipeline.Readability;
@@ -40,7 +41,7 @@ namespace Bloomlings.Pipeline.Catalog
         }
 
         /// <summary>Level definitions of a catalog or batch (<c>levels/</c>) or of a plain folder (top level only).</summary>
-        public static List<(string File, LevelDefinition Level)> LoadLevels(string folder)
+        public static List<(string File, LevelDefinition Level)> LoadLevels(string folder, int maxLevel = int.MaxValue)
         {
             string levels = Path.Combine(folder, LevelsFolder);
             string source = Directory.Exists(levels) ? levels : folder;
@@ -52,7 +53,10 @@ namespace Bloomlings.Pipeline.Catalog
 
             foreach (string file in Sorted(Directory.GetFiles(source, "level-*.json")))
             {
-                result.Add((file, DefinitionJson.Read(File.ReadAllText(file))));
+                string name = Path.GetFileNameWithoutExtension(file).Substring("level-".Length);
+                if (int.TryParse(name, NumberStyles.None, CultureInfo.InvariantCulture, out int number) && number > maxLevel) continue;
+                LevelDefinition definition = DefinitionJson.Read(File.ReadAllText(file));
+                if (definition.LevelNumber <= maxLevel) result.Add((file, definition));
             }
 
             return result.OrderBy(r => r.Item2.LevelNumber).ToList();
@@ -87,7 +91,49 @@ namespace Bloomlings.Pipeline.Catalog
             }
         }
 
+        /// <summary>Resumable builds never expose a truncated JSON file if the process is interrupted.</summary>
+        public static void WriteLevelAtomic(string folder, LevelDefinition level, ValidationRecord? record)
+        {
+            AtomicText(Path.Combine(folder,LevelsFolder,LevelFileName(level.LevelNumber)),DefinitionJson.Write(level));
+            if(record!=null)AtomicText(Path.Combine(folder,ValidationFolder,LevelFileName(level.LevelNumber)),record.Write());
+        }
+
+        public static void AtomicText(string path,string text)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+            string temporary=path+".tmp-"+Guid.NewGuid().ToString("N");
+            try { File.WriteAllText(temporary,text);File.Move(temporary,path,true); }
+            finally { if(File.Exists(temporary))File.Delete(temporary); }
+        }
+
         public static ApprovedPairs? LoadPairs(string path) => File.Exists(path) ? ApprovedPairs.Read(path) : null;
+
+        /// <summary>Whether a folder holds published content (a <c>manifest.json</c> and its packs).</summary>
+        public static bool IsPublished(string folder) => File.Exists(Path.Combine(folder, ManifestWriter.ManifestFileName));
+
+        /// <summary>A published content version (<c>publish</c> output), with its packs verified.</summary>
+        public static ContentSet LoadPublished(string folder)
+        {
+            ContentManifest manifest = ContentManifest.Read(File.ReadAllText(Path.Combine(folder, ManifestWriter.ManifestFileName)));
+            return ContentLoader.FromPacks(manifest, entry => File.ReadAllBytes(Path.Combine(folder, entry.Path ?? throw new InvalidDataException($"pack {entry.Id} has no path"))));
+        }
+
+        /// <summary>
+        /// The levels of a content source: a published content version (its manifest), a catalog or level folder, or
+        /// a git ref (read at <paramref name="gitFolder"/>). Returns the content version when the source has one.
+        /// </summary>
+        public static (List<LevelDefinition> Levels, int? ContentVersion) LoadAny(string source, string gitFolder)
+        {
+            if (Directory.Exists(source) && IsPublished(source))
+            {
+                ContentSet content = LoadPublished(source);
+                return (content.LevelNumbers.Select(content.GetLevel).ToList(), content.ContentVersion);
+            }
+
+            return Directory.Exists(source)
+                ? (LoadLevels(source).Select(l => l.Level).ToList(), null)
+                : (LoadLevelsAtGitRef(source, gitFolder), null);
+        }
 
         /// <summary>Level definitions at a git ref (for <c>diff --from main</c>).</summary>
         public static List<LevelDefinition> LoadLevelsAtGitRef(string gitRef, string folder)
@@ -100,6 +146,33 @@ namespace Bloomlings.Pipeline.Catalog
             }
 
             return levels;
+        }
+
+        /// <summary>The picture library at a git ref (for <c>diff --from main</c>).</summary>
+        public static List<BasePicture> LoadLibraryAtGitRef(string gitRef, string folder)
+        {
+            string listing = Git("ls-tree", "-r", "--name-only", gitRef, "--", folder);
+            var pictures = new List<BasePicture>();
+            foreach (string file in listing.Split('\n', StringSplitOptions.RemoveEmptyEntries).Where(f => f.EndsWith(".json", StringComparison.Ordinal)))
+            {
+                pictures.Add(BasePictureJson.Read(Git("show", gitRef + ":" + file)));
+            }
+
+            return pictures;
+        }
+
+        /// <summary>
+        /// The pictures a content source ships: a published version's own pictures, the library at a git ref, or the
+        /// current library for a catalog folder.
+        /// </summary>
+        public static List<BasePicture> PicturesOf(string source, string library)
+        {
+            if (Directory.Exists(source) && IsPublished(source))
+            {
+                return LoadPublished(source).Pictures.ToList();
+            }
+
+            return Directory.Exists(source) ? LoadLibrary(library) : LoadLibraryAtGitRef(source, library);
         }
 
         /// <summary>Files changed against a git ref (for <c>validate --changed-only</c>).</summary>

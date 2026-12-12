@@ -1,0 +1,165 @@
+{
+  "version": 9,
+  "files": [
+    {
+      "file": "page-sign-v1.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "a4e257ec5a1af9e988db661cb38c6c2dcd07182da97ad5a42f4d8154e2829c31",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "level-sign-v1.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "1f6525bd2f7d588e9e537a3a61b8e569f23ce736cbca99374a7dc80f5cad6f06",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "tab-icons-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "6a78fec7773e34acedb84fbd75b11fbcbe9983cd17e876f28ba0004650200e96",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "button-skins-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9996c61e4d757ddf4aa6d4a8008d6799d11f73fd94480fbb26bc5c9a6ee620a0",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "plus-v2.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "679174ad896b1424c401352d3485799e8f32e90ab251262343ee628cc42e02c5",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "cream-bar-v1.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "316795b8a41c5fe7fe8a2cf9cc082dd33a57d579640452d69e7c2513254f20c4",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "cream-selected-v1.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "5d5471f6da155ec1e7bf4a9b0003c4ac1d76d14ce783ee1c66da0243c8b6b11e",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "controls-v3.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "77783a82480e4f5a34314804967d455d11e3e331e7544008b96760079b0c09e5",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "primary-nav-v3.png",
+      "width": 1983,
+      "height": 793,
+      "sha256": "b1489659b11d7ae4fff1f669d3906286ad91b27c13afe78ce0c3522c73284a79",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "header-parts-v3.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "a53804bb55fde8ebfbaefae62544eead96194428ea214d6147968cfec3759bed",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "profile-rims-v3.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "ab50f9a76b1d6b2c1cef9ad11d557cbb6d2fb026fe77b6f06a958c7cb2c0c793",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "stone-wall-v1.png",
+      "width": 2182,
+      "height": 721,
+      "sha256": "220f6363c4af18fb632c5b0e89d105f5cafd817de8c743a96c45472ab062a46e",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "primary-buttons-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "bddd843b708d75dcc6b77f2407c47206ac57b6a39b72ab4c501fc9caed7c6897",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "play-reference-v2.png",
+      "width": 1961,
+      "height": 802,
+      "sha256": "ed1ee9700bd7bb1f4de93a0e8c9554bcfb73b72a9e8167697f32ceffb80d6424",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "reward-progress-v2.png",
+      "width": 2030,
+      "height": 775,
+      "sha256": "9c6d58ab8e68a2a6734d4389c4c299d4b250c4364eb065d78395e1be3f9c246e",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "wood-console-v1.png",
+      "width": 1997,
+      "height": 787,
+      "sha256": "64ef5fa554e54703c5185f39690fb1dcd42934d3f125f2de7b4756914fa99570",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "wood-selected-v1.png",
+      "width": 1159,
+      "height": 1356,
+      "sha256": "ec67af1f44b1b56dc58f7512a255889d2924349d67f545871a46602a3f7ca3da",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "popup-frame-v1.png",
+      "width": 1489,
+      "height": 1056,
+      "sha256": "cfbf83427256f801c037d2f1da68f1a526ea9b7d411a79cefaea7a4c065fa929",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "popup-title-v1.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "78e19ccd7ffcaf111dac63a0c5062af51835b91a8910f05b7deaca1be37c85e4",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    },
+    {
+      "file": "settings-controls-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "9f4940d7603aad571bcd9d50b80f9454a10509e43bc00d240cd1ef2195f2084d",
+      "alpha": true,
+      "generator": "built-in OpenAI ImageGen"
+    }
+  ]
+}

@@ -1,0 +1,1699 @@
+using System;
+using Bloomlings.Client.Services.Backend;
+using Bloomlings.Client.Services.Economy.Online;
+using Bloomlings.Client.Services.Clock;
+using System.Collections.Generic;
+using Bloomlings.Client.Gameplay.Themes;
+using Bloomlings.Client.Meta.Album;
+using Bloomlings.Client.Meta.DailyReward;
+using Bloomlings.Client.Meta.Profile;
+using Bloomlings.Client.Meta.Wardrobe;
+using Bloomlings.Client.Services.Feedback;
+using Bloomlings.Client.UI.Design;
+using Bloomlings.Content.Packs;
+using Bloomlings.Content.Rounds;
+
+namespace Bloomlings.Playtest.Design
+{
+    /// <summary>The full playtest's screens (spec 002 contracts/screen-map.md).</summary>
+    public enum Screen
+    {
+        Splash,
+        Home,
+        Level,
+        Wardrobe,
+        Store,
+
+        /// <summary>The Leaderboard page (spec 005 FR-030, contracts/look.md §6.8), a place of the bottom menu.</summary>
+        Leaderboard,
+
+        /// <summary>The Collection page (spec 005 FR-030, contracts/look.md §6.9), a place of the bottom menu.</summary>
+        Collection,
+
+        /// <summary>The profile page (spec 005 FR-037), opened from Home's avatar.</summary>
+        Profile,
+
+        /// <summary>The Scene Album page (spec 007-scene-album), a place of the bottom menu in the Collection's place.</summary>
+        Album,
+
+        /// <summary>
+        /// A round level (spec 006) on the round rules' live timeline (<see cref="RoundLevelScreen"/>). Only a build with
+        /// round content opens it.
+        /// </summary>
+        RoundLevel,
+    }
+
+    /// <summary>The cards shown over a screen.</summary>
+    public enum Overlay
+    {
+        Pause,
+        Settings,
+        PrivacyPolicy,
+        Account,
+        CompetitionRules,
+        DailyReward,
+        DailyChallenge,
+
+        /// <summary>The Remove Ads card (spec 005 FR-033), opened from Home's No Ads scene at every level.</summary>
+        RemoveAds,
+
+        /// <summary>The profile's "Edit profile" card (spec 005 FR-037), over the profile page.</summary>
+        ProfileEdit,
+
+        /// <summary>The purchase confirmation (spec 005 FR-040), over whatever asked: nothing is spent until its Buy.</summary>
+        Purchase,
+
+        /// <summary>The offer popup (<see cref="OfferCards"/>), opened from Home's offer bubble.</summary>
+        Offer,
+
+        /// <summary>
+        /// "New levels soon" (spec 006 FR-060, T028), over Home: the player's level is past the last round level, so no
+        /// level follows until the next wave is transferred.
+        /// </summary>
+        NewLevelsSoon,
+    }
+
+    /// <summary>
+    /// The host's text entry (the profile's name, spec 005 FR-037): the APK asks with the system's text dialog and calls
+    /// <c>done</c> with the typed text on the UI thread, or not at all when it is cancelled; the preview answers at once.
+    /// </summary>
+    public interface ITextPrompt
+    {
+        void Ask(string title, string text, int maxLength, Action<string> done);
+    }
+
+    /// <summary>
+    /// The full playtest in the design board's look (spec 002 FR-003):
+    /// <list type="bullet">
+    /// <item><description>the splash;</description></item>
+    /// <item><description>Home (frames 2 and 3);</description></item>
+    /// <item><description>the level (frames 7–14);</description></item>
+    /// <item><description>the Wardrobe (preview frame 27; spec 005 FR-025), opened from the bottom menu;</description></item>
+    /// <item><description>the Store page (preview frames 17 and 26; spec 005 FR-029), opened from the bottom menu or a
+    /// Petals pill's "+";</description></item>
+    /// <item><description>the Leaderboard page (preview frames 5 and 31) and the Collection page (frames 6 and 20; spec
+    /// 005 FR-030, the owner's request of 2026-10-04: "All the menu's places must be a separate page. Not popups."), opened
+    /// from the bottom menu;</description></item>
+    /// <item><description>the bottom menu on Home and the four pages (spec 005 FR-030, <see cref="Navigate"/>), its five
+    /// places always shown: a locked one with a padlock, its page saying from which level it is available;</description></item>
+    /// <item><description>the profile page (preview frame 39; spec 005 FR-037), opened from Home's avatar, and its edit
+    /// card (frames 40 and 41);</description></item>
+    /// <item><description>the cards over them (frames 4, 10, 11, 15 and 16; the Remove Ads card of Home's No Ads scene,
+    /// preview frame 32).</description></item>
+    /// </list>
+    /// The very first launch goes straight into Level 1, and later launches open Home (spec 001 US2). Progress, Petals,
+    /// booster charges, milestones, the Daily Reward and the Collection come from the Unity client's engine-free
+    /// services (<see cref="PlaytestMeta"/>). This class only navigates and draws. Engine-free: the APK hosts it in a
+    /// <c>DesignView</c>, and the preview tool renders it to PNG files.
+    /// </summary>
+    public sealed class DesignApp : IDisposable
+    {
+        /// <summary>
+        /// When the splash's lotus iris started to open on the first screen (spec 005 FR-039), or −1 while it loads: the
+        /// splash fills its ring of petals as the first screen's pictures are made (<see cref="SplashLoaded"/>), then the
+        /// iris opens from the lotus. It never waits for a tap (spec 002 FR-016).
+        /// </summary>
+        private float _splashOpenSince = -1f;
+
+        /// <summary>How many frames the splash has drawn (the first screen's pictures are warmed on its second).</summary>
+        private int _splashFrames;
+
+        /// <summary>When a menu page has been idle since (no card, no iris), or −1: it warms likely destinations.</summary>
+        private float _homeIdleSince = -1f;
+
+        /// <summary>How many of <see cref="WarmNext"/>'s steps an idle menu has warmed.</summary>
+        private int _warmStep;
+
+        /// <summary>The level whose Pause card was warmed, or null: a level warms it once, on the first frame after its start.</summary>
+        private LevelScreen? _pauseWarmedFor;
+
+        /// <summary>Runtime painters prepare resources behind the closed iris before revealing a level.</summary>
+        private bool _runtimePreparation;
+        private bool _levelPrepared;
+        private LevelScreen? _firstPreparedLevel;
+        private LevelScreen? _winWarmedFor;
+
+        /// <summary>
+        /// How far the splash's loading has come (0–1): with a warming painter (<see cref="IPictureWarmer"/>, the APK's)
+        /// the share of the first screen's pictures made, so its ring fills as they are and the first screen then opens
+        /// without a stall (when its resources are ready); without one, everything is loaded.
+        /// </summary>
+        public float SplashLoaded { get; private set; } = 1f;
+
+        /// <summary>When the lotus iris between two levels started (the win's Next, spec 005 FR-039), or −1.</summary>
+        private float _transitionSince = -1f;
+
+        /// <summary>The level the transition shows ("Level N") and starts under its closed cover.</summary>
+        private int _transitionLevel;
+
+        /// <summary>Whether the transition's level has started under the cover.</summary>
+        private bool _transitionSwitched;
+
+        private readonly string _dataFolder;
+
+        /// <summary>The Scene Album's picture → level map of this build's round levels (spec 007).</summary>
+        private readonly Func<string, int?> _albumLevels;
+
+        /// <summary>The album's scenes when not the game's (the preview's event scenes), else null.</summary>
+        private readonly AlbumCatalog? _album;
+        private readonly List<(Overlay Overlay, float OpenedAt)> _overlays = new List<(Overlay, float)>();
+        private readonly bool _firstLaunch;
+
+        /// <param name="rounds">
+        /// The round levels (spec 006 FR-060): the game builds' only levels; then <paramref name="content"/>'s legacy levels
+        /// are never played. Null for the preview's design board frames, which still play the legacy levels.
+        /// </param>
+        /// <param name="album">
+        /// The album's scenes; null: the game's. The preview's event scenes (frames 320+) pass an event's catalog, its objects
+        /// bound by their level hints (the event levels).
+        /// </param>
+        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null)
+        {
+            _dataFolder = dataFolder;
+            Content = content;
+            Rounds = rounds;
+            Events = events ?? Array.Empty<EventPack>();
+            RoundLook.UsePalette(null, string.Empty);
+            Sound = sound;
+            ServerClient = serverEconomy;
+            _serverEconomy = serverEconomy == null ? null : new ServerEconomy(serverEconomy, OnlineRoutines.Run, activateServerEconomy);
+            _album = album;
+            _albumLevels = AlbumService.PictureLevels(album ?? PlaytestMeta.AlbumCatalog, album == null ? rounds : null);
+            Meta = new PlaytestMeta(dataFolder, new SystemClock(), _serverEconomy, _albumLevels, album);
+            Purchase.Changed += PurchaseChanged;
+            Account = new AccountPanel(accountGateway ?? (serverEconomy != null ? ServerAccountGateway() : new DelegateAccountPanelGateway(
+                () => new AccountPanelSnapshot(Meta.Save.LocalPlayerId, Meta.Save.UpdatedAt,
+                    Meta.Save.Profile.Name ?? "", Meta.CurrentLevel, Meta.Economy.Petals,
+                    "account.panel.guest", AccountSaveState.Device),
+                (_, __, done) => done(new AccountPanelReply("account.panel.unavailable")))));
+            _firstLaunch = Meta.FirstLaunch;
+            Screen = showSplash ? Screen.Splash : Screen.Home;
+            StartHomeMotion();
+            _serverEconomy?.Synchronize();
+            if (!showSplash)
+            {
+                AfterSplash();
+            }
+        }
+
+        public void Dispose()
+        {
+            OnlineRoutines.Dispose(); _serverEconomy?.Dispose(); Account.Close(); Purchase.Close();
+        }
+
+        public ContentSet Content { get; }
+
+        /// <summary>
+        /// The round levels (spec 006 FR-060), when the build carries them (both APKs): levels 1..<see cref="IRoundLevelSource.LevelCount"/>
+        /// open as round levels, and a level past the last one shows "new levels soon" (<see cref="Overlay.NewLevelsSoon"/>).
+        /// Null in the preview's legacy frames.
+        /// </summary>
+        public IRoundLevelSource? Rounds { get; }
+
+        /// <summary>
+        /// Home's event bubbles (the owner, 2026-12-09 / 2026-12-10): each the owner's picture sheet as a round set, browsed
+        /// with ‹ › and never counted as progress, its pictures in their own colours; empty when the build carries none.
+        /// </summary>
+        public IReadOnlyList<EventPack> Events { get; }
+
+        /// <summary>Opens level <paramref name="index"/> of <paramref name="pack"/> (1-based, clamped) on the round level screen.</summary>
+        public void OpenEvent(EventPack pack, int index)
+        {
+            int count = pack.Rounds.LevelCount;
+            int number = Math.Max(1, Math.Min(count, index));
+            Bloomlings.Core.Rounds.RoundLevel level = pack.Rounds.GetLevel(number);
+            RoundPicture? picture = null;
+            try
+            {
+                picture = pack.Rounds.GetPicture(level).Recolored(level.Recolor);
+            }
+            catch (Exception error) when (error is ContentIntegrityException || error is KeyNotFoundException || error is InvalidOperationException)
+            {
+            }
+
+            Sound.Play(SoundCue.Click);
+            IReadOnlyDictionary<char, string>? palette = picture == null ? null : pack.PaletteOf(picture.Id);
+            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)))));
+        }
+
+        /// <summary>The round level <see cref="Screen.RoundLevel"/> plays (0 when none).</summary>
+        public int RoundLevelNumber => Round?.Level ?? 0;
+
+        /// <summary>The round level screen (spec 006 T026), while <see cref="Screen.RoundLevel"/> shows.</summary>
+        public RoundLevelScreen? Round { get; private set; }
+
+        /// <summary>A round level made ahead for its pictures (the splash, an idle Home), taken when it opens.</summary>
+        private RoundLevelScreen? _preparedRound;
+
+        /// <summary>Whether Play can start a level: always with round content (past the last one it says "new levels soon").</summary>
+        public bool CanStartLevel => Rounds != null || Content.LevelCount > 0;
+
+        /// <summary>
+        /// Whether Home offers the Daily Challenge: never with round content (spec 006 FR-063: it stays off until it has round
+        /// levels of its own; its card and code stay). The preview's legacy frames keep it.
+        /// </summary>
+        public bool DailyChallengeAvailable => Rounds == null;
+
+        /// <summary>Whether <paramref name="level"/> is past the last round level, so "new levels soon" shows instead (spec 006 T028).</summary>
+        public bool NewLevelsSoon(int level) => Rounds != null && PlaytestMeta.BeyondLastLevel(level, Rounds.LevelCount);
+
+        public ISoundOut Sound { get; }
+
+        /// <summary>The host's text entry for the profile's name; none in a host without one (the name then stays).</summary>
+        public ITextPrompt? TextPrompt { get; set; }
+
+        /// <summary>The open edit card's state (spec 005 FR-037), made when the card opens.</summary>
+        public ProfileEditor? ProfileEditor { get; private set; }
+
+        public PlaytestMeta Meta { get; private set; }
+
+        public AccountPanel Account { get; }
+        public OnlineEconomyClient? ServerClient { get; }
+        private readonly ServerEconomy? _serverEconomy;
+
+        private Screen _screen;
+        public Screen Screen
+        {
+            get => _screen;
+            private set { _screen = value; }
+        }
+
+        public LevelScreen? Level { get; private set; }
+
+
+        /// <summary>Seconds since launch (menu motion and toasts).</summary>
+        public float Now { get; private set; }
+
+        /// <summary>
+        /// Home's four heroes in motion (spec 005 FR-028), on <see cref="Now"/>'s clock: made when the splash or Home
+        /// appears (the splash's carries on into Home, so nothing jumps), updated every drawn frame and tapped by Home's
+        /// hero targets.
+        /// </summary>
+        public HomeMotion HomeMotion { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether Home's last frame drew animated heroes or promo scenes (then Home keeps redrawing under a card too).
+        /// </summary>
+        public bool HomeMoving { get; set; }
+
+        /// <summary>
+        /// Seconds since Home was last shown (the clock of its promo scenes, spec 005 FR-032, <see cref="HomePromo.Layers"/>):
+        /// from Home's first frame, also after the splash.
+        /// </summary>
+        public float PromoSeconds => Now - _promoOpenedAt;
+
+        private float _promoOpenedAt;
+
+        /// <summary>The Collection page's opened picture (an index into its entries), or −1 for its grid.</summary>
+        public int CollectionDetail { get; set; } = -1;
+
+        /// <summary>The Collection page's page of pictures.</summary>
+        public int CollectionPage { get; set; }
+
+        /// <summary>The current nine-badge page on the profile.</summary>
+        public int ProfileAchievementPage { get; set; }
+        public int ProfileBadgePage { get; set; }
+        public float ProfileScrollOffset { get; set; }
+
+        /// <summary>The Store's selected tab (0 shop, 1 cosmetics).</summary>
+        public int StoreTab { get; set; }
+
+        /// <summary>The Store cosmetics' page of outfit cards.</summary>
+        public int StorePage { get; set; }
+
+        /// <summary>The Store Shop's page of rows (when the rows take more than the page).</summary>
+        public int StoreRowsPage { get; set; }
+        public float ShopScrollOffset { get; set; }
+        public LeaderboardPage? PreviewLeaderboard { get; set; }
+        public float LeaderboardScrollOffset { get; set; }
+        public float CollectionScrollOffset { get; set; }
+
+        /// <summary>
+        /// The screen the Store page returns to: Home, or the page whose bottom menu or Petals "+" opened it (the Wardrobe,
+        /// the Leaderboard or the Collection).
+        /// </summary>
+        public Screen StoreReturn { get; private set; } = Screen.Home;
+
+        public IReadOnlyList<(Overlay Overlay, float OpenedAt)> Overlays => _overlays;
+
+        /// <summary>
+        /// The purchase waiting for the player's answer (spec 005 FR-040, the owner's request of 2026-10-06: "Every purchase
+        /// needs a confirmation popup"), shown by <see cref="Overlay.Purchase"/>.
+        /// </summary>
+        public PurchasePanel Purchase { get; } = new PurchasePanel();
+
+        /// <summary>The Android host supplies actual connectivity. Preview/local checks have an available network.</summary>
+        public Func<bool> PurchaseNetworkAvailable { get; set; } = () => true;
+        public UiRoutineQueue OnlineRoutines { get; } = new UiRoutineQueue();
+
+        /// <summary>The asked item's picture in the confirmation's well, drawn each frame; none for a plain card.</summary>
+        public Action<IPainter, Box>? PurchasePicture { get; private set; }
+
+        private Action? _purchaseCancelled;
+        private Action? _purchaseSucceeded;
+
+        /// <summary>
+        /// Whether the Store page's last frame drew the Animations tab, whose live previews loop all the time (spec 005
+        /// FR-038 as amended on 2026-10-06): the host keeps drawing frames for them.
+        /// </summary>
+        public bool StoreMoving { get; set; }
+
+        /// <summary>Whether the card being drawn lies under another open card (it then shows no close button of its own).</summary>
+        public bool DrawingCovered { get; private set; }
+
+        /// <summary>The close action of the card being drawn: none for a covered card, so only the top card has a ✕.</summary>
+        public Action? CardClose => DrawingCovered ? null : CloseOverlay;
+
+        /// <summary><paramref name="close"/>, or none when the card being drawn is covered by another card.</summary>
+        public Action? CardCloseWith(Action close) => DrawingCovered ? null : close;
+
+        /// <summary>
+        /// Whether the host should draw another frame soon: animations, the splash, toasts, the one breathing button
+        /// (PLAY on Home, CLAIM on the Daily Reward; spec 003 FR-019) and Home's animated heroes, which keep moving under
+        /// a card too (spec 005 FR-028).
+        /// </summary>
+        public bool NeedsFrames =>
+            Screen == Screen.Splash
+            || PreparingLevel
+            || SplashOpening
+            || Transitioning
+            || (Level != null && Screen == Screen.Level && Level.NeedsFrames)
+            || (Round != null && Screen == Screen.RoundLevel && Round.NeedsFrames)
+            || (_overlays.Count > 0 && Now - _overlays[_overlays.Count - 1].OpenedAt < 0.4f)
+            || (_homeToastUntil > Now)
+            || (Screen == Screen.Home && (_overlays.Count == 0 || HomeMoving))
+            || (Screen == Screen.Store && StoreMoving)
+            || (Screen == Screen.Album && AlbumMoving)
+            || IsOpen(Overlay.DailyReward)
+            || OnlineRoutines.HasWork
+            || IsOpen(Overlay.Purchase)
+            || (IsOpen(Overlay.Account) && Account.Busy);
+
+        /// <summary>
+        /// Whether the only motion left is slow: the open win or milestone card's (turning rays, falling petals, Next
+        /// breathing, the hero's 24 fps frames), or Home's heroes and petals under a settled card (but the Daily Reward's
+        /// breathing CLAIM). The host may then draw at about 30 frames a second instead of every display frame, to save
+        /// battery.
+        /// </summary>
+        public bool Calm =>
+            (_overlays.Count == 0 || Now - _overlays[_overlays.Count - 1].OpenedAt >= 0.4f)
+            && _homeToastUntil <= Now
+            && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
+                || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward))
+                || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
+
+        private string? _homeToast;
+        private float _homeToastUntil;
+
+        /// <summary>Repeat only beyond the last bundled level; a missing level inside the catalog is a build error.</summary>
+        public int Resolve(int levelNumber)
+        {
+            if (levelNumber < 1) throw new ArgumentOutOfRangeException(nameof(levelNumber));
+            if (Content.TryGetLevel(levelNumber, out _)) return levelNumber;
+            if (Content.LevelCount == 0 || levelNumber <= Content.MaxLevel)
+                throw new ContentIntegrityException("levels", "Missing bundled level " + levelNumber + "; rebuild with the complete launch catalog and curated tutorials.");
+            return Content.LevelNumbers[(levelNumber - 1) % Content.LevelCount];
+        }
+
+        // ---- Navigation ----
+
+        private void AfterSplash()
+        {
+            if (_firstLaunch && Rounds != null)
+            {
+                OpenRound(Meta.CurrentLevel);
+            }
+            else if (_firstLaunch)
+            {
+                ClearOverlays();
+                Level = _firstPreparedLevel ?? new LevelScreen(this, Meta.CurrentLevel);
+                Level.RestartIntroAnimation();
+                _firstPreparedLevel = null;
+                Screen = Screen.Level;
+                _levelPrepared = true;
+            }
+            else
+            {
+                GoHome();
+            }
+        }
+
+        public void StartLevel()
+        {
+            if (NewLevelsSoon(Meta.CurrentLevel)) ShowNewLevelsSoon();
+            else if (_runtimePreparation) NextLevel(); else LoadLevel(Meta.CurrentLevel);
+        }
+
+        /// <summary>
+        /// The win's Next (spec 005 FR-039): the lotus iris closes over the win, the next level starts under its closed
+        /// cover with "Level N" on it, and the iris opens on the level.
+        /// </summary>
+        public void NextLevel()
+        {
+            if (Transitioning)
+            {
+                return;
+            }
+
+            if (NewLevelsSoon(Meta.CurrentLevel))
+            {
+                // The last round level is won: no level follows yet (spec 006 T028).
+                ShowNewLevelsSoon();
+                return;
+            }
+
+            _transitionSince = Now;
+            _transitionLevel = Meta.CurrentLevel;
+            _transitionSwitched = false;
+            Sound.Play(SoundCue.Click);
+        }
+
+        /// <summary>Whether the lotus iris between two levels shows.</summary>
+        public bool Transitioning => _transitionSince >= 0f;
+
+        public bool PreparingLevel => _runtimePreparation && Screen == Screen.Level && !_levelPrepared;
+
+        /// <summary>Whether the splash's iris is opening on the first screen.</summary>
+        public bool SplashOpening => _splashOpenSince >= 0f;
+
+        public void LoadLevel(int levelNumber)
+        {
+            if (Rounds != null)
+            {
+                OpenRound(levelNumber);
+                return;
+            }
+
+            ClearOverlays();
+            Level = _firstPreparedLevel?.Level == levelNumber ? _firstPreparedLevel : new LevelScreen(this, levelNumber);
+            Level.RestartIntroAnimation();
+            _firstPreparedLevel = null;
+            _levelPrepared = false;
+            Screen = Screen.Level;
+        }
+
+        /// <summary>
+        /// Opens round level <paramref name="levelNumber"/> (spec 006 T026) on the round rules' level screen, or "new levels
+        /// soon" past the last one: the one place every round level starts.
+        /// </summary>
+        private void OpenRound(int levelNumber)
+        {
+            if (Rounds == null || NewLevelsSoon(levelNumber))
+            {
+                ShowNewLevelsSoon();
+                return;
+            }
+
+            ClearOverlays();
+            Level = null;
+            _firstPreparedLevel = null;
+            _levelPrepared = true;
+            int number = Math.Max(1, levelNumber);
+            Round = _preparedRound?.Level == number ? _preparedRound : MakeRound(number);
+            _preparedRound = null;
+            Round.RestartIntroAnimation();
+            Screen = Screen.RoundLevel;
+        }
+
+        /// <summary>Plays a given round level screen (the preview's and the frame-time harness's synthetic boards).</summary>
+        public void ShowRound(RoundLevelScreen screen)
+        {
+            ClearOverlays();
+            Level = null;
+            _firstPreparedLevel = null;
+            _levelPrepared = true;
+            Round = screen;
+            Screen = Screen.RoundLevel;
+            // An event pack's picture shows in its own colours; every other level in the round palette.
+            RoundLook.UsePalette(screen.Browse?.Palette, screen.Browse?.Tag ?? string.Empty);
+        }
+
+        /// <summary>A round level's screen from the round source, with its picture when the source carries it.</summary>
+        private RoundLevelScreen MakeRound(int number)
+        {
+            Bloomlings.Core.Rounds.RoundLevel level = Rounds!.GetLevel(number);
+            RoundPicture? picture = null;
+            try
+            {
+                // the level's finished picture: the approved one with its recolouring (rules 17 §3 and §6, 2026-11-01)
+                picture = Rounds.GetPicture(level).Recolored(level.Recolor);
+            }
+            catch (Exception error) when (error is ContentIntegrityException || error is KeyNotFoundException || error is InvalidOperationException)
+            {
+                // The win then shows the level's own rows as its finished picture.
+            }
+
+            return new RoundLevelScreen(this, number, level, picture);
+        }
+
+        /// <summary>Draws round level <paramref name="number"/> ahead for its pictures (the splash, an idle Home).</summary>
+        private void WarmRound(IPainter p, int number)
+        {
+            if (_preparedRound?.Level != number)
+            {
+                _preparedRound = MakeRound(number);
+            }
+
+            _preparedRound.Draw(p);
+        }
+
+        /// <summary>Home with the "new levels soon" card over it (spec 006 FR-060, T028).</summary>
+        public void ShowNewLevelsSoon()
+        {
+            if (Screen != Screen.Home)
+            {
+                GoHome();
+            }
+            else
+            {
+                ClearOverlays();
+            }
+
+            OpenOverlay(Overlay.NewLevelsSoon);
+        }
+
+        public void GoHome()
+        {
+            // Home's heroes start over, unless Home follows the splash, whose heroes already move.
+            if (Screen != Screen.Splash)
+            {
+                StartHomeMotion();
+            }
+
+            ClearOverlays();
+            Level = null;
+            Round = null;
+            RoundLook.UsePalette(null, string.Empty);
+            Screen = Screen.Home;
+            _promoOpenedAt = Now;
+
+            // The Daily Reward no longer opens by itself (spec 005 FR-050, the owner, 2026-10-09): the Daily scene's "!"
+            // calls for it until it is opened that day.
+        }
+
+        /// <summary>Opens the Wardrobe's "new looks are coming soon" page over Home (the 3D Wardrobe was removed on 2026-12-09).</summary>
+        public void OpenWardrobe()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            Screen = Screen.Wardrobe;
+        }
+
+        /// <summary>Back from the Wardrobe to Home (without reopening the Daily Reward).</summary>
+        public void CloseWardrobe() => EnterHome(click: true);
+
+        /// <summary>Home from a page (the Wardrobe, the Store, the Leaderboard or the Collection), without reopening the Daily Reward; its heroes start over.</summary>
+        private void EnterHome(bool click)
+        {
+            if (click)
+            {
+                Sound.Play(SoundCue.Click);
+            }
+
+            ClearOverlays();
+            StartHomeMotion();
+            Screen = Screen.Home;
+        }
+
+        /// <summary>
+        /// The bottom menu's place of the screen now (spec 005 FR-030): the Shop on the Store page, the Wardrobe on the
+        /// Wardrobe, the Leaderboard and the Collection on their pages, else Home.
+        /// </summary>
+        public NavPlace ActivePlace => Screen switch
+        {
+            Screen.Store => NavPlace.Shop,
+            Screen.Wardrobe => NavPlace.Wardrobe,
+            Screen.Leaderboard => NavPlace.Leaderboard,
+            Screen.Collection => NavPlace.Collection,
+            Screen.Album => NavPlace.Album,
+            _ => NavPlace.Home,
+        };
+
+        /// <summary>
+        /// Whether a place of the bottom menu is open now (<see cref="BottomNav.IsOpen"/> with Home's look): a locked one
+        /// still shows and opens its page, which says from which level it is available (<see cref="UnlockLevel"/>).
+        /// </summary>
+        public bool PlaceOpen(NavPlace place) => BottomNav.IsOpen(place, HomeScreen.Look(this));
+
+        /// <summary>The level a locked place's page names: its unlock's level in the progression's own roadmap (<see cref="BottomNav.UnlockLevel"/>).</summary>
+        public int UnlockLevel(NavPlace place) => BottomNav.UnlockLevel(place, Meta.Progression.Roadmap.LevelOf);
+
+        /// <summary>
+        /// A tap on a place of the bottom menu (spec 005 FR-030), with the click, straight from any page: the Shop opens the
+        /// Store page (<see cref="OpenStore"/>, its back returning to the page it was opened from), the Wardrobe the
+        /// Wardrobe, Home returns to Home, the Leaderboard and the Collection open their pages (<see cref="OpenLeaderboard"/>,
+        /// <see cref="OpenCollection"/>; the owner's request of 2026-10-04: "All the menu's places must be a separate page.
+        /// Not popups."). The active place does nothing. A locked place opens its page all the same, which then shows the
+        /// locked notice instead of its content (<see cref="PlaceOpen"/>; the owner's request of 2026-10-04).
+        /// </summary>
+        public void Navigate(NavPlace place)
+        {
+            if (place == ActivePlace)
+            {
+                return;
+            }
+
+            switch (place)
+            {
+                case NavPlace.Shop:
+                    OpenStore();
+                    break;
+                case NavPlace.Wardrobe:
+                    OpenWardrobe();
+                    break;
+                case NavPlace.Leaderboard:
+                    OpenLeaderboard();
+                    break;
+                case NavPlace.Collection:
+                    // Switched off since spec 007 (not in the menu); kept so its page still opens if asked.
+                    OpenCollection();
+                    break;
+                case NavPlace.Album:
+                    OpenAlbum();
+                    break;
+                default:
+                    EnterHome(click: true);
+                    break;
+            }
+        }
+
+        // ---- The Scene Album (spec 007-scene-album) ----
+
+        /// <summary>The album's shown scene, an index into <see cref="AlbumService.Shown"/>.</summary>
+        public int AlbumIndex { get; private set; }
+
+        /// <summary>The object whose sheet is open (its id in the shown scene), or null.</summary>
+        public string? AlbumSheet { get; private set; }
+
+        /// <summary>When the object sheet opened (its rise, the golden outline, the card's lift).</summary>
+        public float AlbumSheetSince => Now - _albumSheetAt;
+
+        /// <summary>The last turn's direction (+1 to the next scene, −1 back) and the seconds since (the card's snap).</summary>
+        public (int Step, float Since) AlbumTurn => (_albumTurnStep, Now - _albumTurnAt);
+
+        /// <summary>The shown scene's new reveals (their colour's return) and the seconds since it showed.</summary>
+        public (IReadOnlyList<string> Ids, float Since) AlbumReveals => (_albumReveals, Now - _albumShownAt);
+
+        /// <summary>Whether the album page's last frame had motion (a reveal, a snap, the sheet): the host keeps drawing frames.</summary>
+        public bool AlbumMoving { get; set; }
+
+        /// <summary>Whether the chest's tooltip is open (spec 007 FR-012: a tap on the chest), and the seconds since it opened.</summary>
+        public bool AlbumTipOpen { get; private set; }
+
+        public float AlbumTipSince => Now - _albumTipAt;
+
+        private float _albumTipAt = -10f;
+        private float _albumSheetAt = -10f;
+        private float _albumTurnAt = -10f;
+        private int _albumTurnStep;
+        private float _albumShownAt = -10f;
+        private IReadOnlyList<string> _albumReveals = Array.Empty<string>();
+
+        /// <summary>
+        /// Opens the Scene Album page (spec 007 FR-004): on the scene with a new reveal or a waiting reward, else the last
+        /// viewed incomplete one, else the nearest incomplete one. Locked before L27, the page says so.
+        /// </summary>
+        public void OpenAlbum()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            AlbumSheet = null;
+            AlbumTipOpen = false;
+            _albumTurnAt = -10f;
+            Screen = Screen.Album;
+            if (Meta.Album.IsUnlocked)
+            {
+                AlbumIndex = Math.Max(0, Meta.Album.OpeningIndex());
+                ShowAlbumScene();
+            }
+        }
+
+        /// <summary>
+        /// Turns the album by <paramref name="step"/> scenes (a swipe or an arrow: one card at a time, no cycling at the ends);
+        /// the object sheet closes.
+        /// </summary>
+        public void TurnAlbum(int step)
+        {
+            int count = Meta.Album.Shown.Count;
+            int next = AlbumIndex + Math.Sign(step);
+            if (step == 0 || next < 0 || next >= count)
+            {
+                return;
+            }
+
+            Sound.Play(SoundCue.Click);
+            AlbumSheet = null;
+            AlbumTipOpen = false;
+            AlbumIndex = next;
+            _albumTurnStep = Math.Sign(step);
+            _albumTurnAt = Now;
+            ShowAlbumScene();
+        }
+
+        /// <summary>The shown scene: its new reveals start their colour's return and it counts as viewed (<see cref="AlbumService.Viewed"/>).</summary>
+        private void ShowAlbumScene()
+        {
+            IReadOnlyList<Bloomlings.Client.Meta.Album.AlbumScene> shown = Meta.Album.Shown;
+            if (AlbumIndex < 0 || AlbumIndex >= shown.Count)
+            {
+                return;
+            }
+
+            _albumReveals = Meta.Album.NewReveals(shown[AlbumIndex]);
+            _albumShownAt = Now;
+            Meta.Album.Viewed(shown[AlbumIndex]);
+        }
+
+        /// <summary>A tap on an object or its medallion (spec 007 FR-009, FR-010): its sheet opens; the carousel stays.</summary>
+        public void OpenAlbumObject(string id)
+        {
+            Sound.Play(SoundCue.Click);
+            AlbumTipOpen = false;
+            AlbumSheet = id;
+            _albumSheetAt = Now;
+        }
+
+        /// <summary>A tap on the chest (spec 007 FR-012): its tooltip opens with the contents, a second tap closes it.</summary>
+        public void ToggleAlbumChest()
+        {
+            Sound.Play(SoundCue.Click);
+            AlbumTipOpen = !AlbumTipOpen;
+            _albumTipAt = Now;
+        }
+
+        /// <summary>Closes the chest's tooltip (a tap outside it, the system back).</summary>
+        public void CloseAlbumChest() => AlbumTipOpen = false;
+
+        /// <summary>Closes the object sheet (its ×, a swipe down, a tap outside, the system back).</summary>
+        public void CloseAlbumSheet()
+        {
+            if (AlbumSheet != null)
+            {
+                Sound.Play(SoundCue.Click);
+                AlbumSheet = null;
+            }
+        }
+
+        /// <summary>"Continue playing" (spec 007 FR-009): the next available level starts (not the object's level).</summary>
+        public void AlbumContinue()
+        {
+            AlbumSheet = null;
+            StartLevel();
+        }
+
+        /// <summary>
+        /// The tooltip's Claim: claims the shown scene's chest once (spec 007 FR-012: Petals, a Return and an Extra Slot charge in
+        /// one grant): a gift, no purchase confirmation; the tooltip stays and says "Reward claimed".
+        /// </summary>
+        public void ClaimAlbumReward()
+        {
+            IReadOnlyList<Bloomlings.Client.Meta.Album.AlbumScene> shown = Meta.Album.Shown;
+            if (AlbumIndex < 0 || AlbumIndex >= shown.Count)
+            {
+                return;
+            }
+
+            long before = Meta.Economy.Petals;
+            if (Meta.Album.Claim(shown[AlbumIndex]) != null)
+            {
+                Sound.Play(SoundCue.PodDone);
+                RewardBurst(before);
+            }
+            else if (!Meta.Album.CanPay)
+            {
+                HomeToast(PlaytestText.T("purchase.server_reward_unavailable"));
+            }
+        }
+
+        /// <summary>Back on the album page: the object sheet closes, else Home.</summary>
+        public void AlbumBack()
+        {
+            if (AlbumTipOpen)
+            {
+                CloseAlbumChest();
+                return;
+            }
+
+            if (AlbumSheet != null)
+            {
+                CloseAlbumSheet();
+                return;
+            }
+
+            EnterHome(click: true);
+        }
+
+        /// <summary>Opens the Leaderboard page (spec 005 FR-030, contracts/look.md §6.8), locked before L10.</summary>
+        public void OpenLeaderboard()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            Screen = Screen.Leaderboard;
+        }
+
+        /// <summary>Back from the Leaderboard page to Home (without reopening the Daily Reward).</summary>
+        public void CloseLeaderboard() => EnterHome(click: true);
+
+        /// <summary>
+        /// Opens the Collection page (spec 005 FR-030, contracts/look.md §6.9) on its grid's first page, locked before its
+        /// first picture.
+        /// </summary>
+        public void OpenCollection()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            CollectionDetail = -1;
+            CollectionPage = 0;
+            CollectionScrollOffset = 0;
+            Screen = Screen.Collection;
+        }
+
+        /// <summary>
+        /// Back on the Collection page (its back button and the system back): from a picture's detail to the grid, from the
+        /// grid to Home (without reopening the Daily Reward).
+        /// </summary>
+        public void CollectionBack()
+        {
+            if (CollectionDetail >= 0)
+            {
+                Sound.Play(SoundCue.Click);
+                CollectionDetail = -1;
+                return;
+            }
+
+            EnterHome(click: true);
+        }
+
+        /// <summary>
+        /// Opens the Store page (spec 005 FR-029) on its first pages: from Home (the bottom menu's Shop, the Petals pill's
+        /// "+") or from the Wardrobe, the Leaderboard or the Collection page (the same two), where its back returns
+        /// (<see cref="StoreReturn"/>).
+        /// </summary>
+        private ProfileEditor? _storeProfileDraft;
+        private float _storeProfileScroll;
+        public void OpenStoreFromProfileEdit()
+        {
+            var draft=ProfileEditor;float scroll=ProfileScrollOffset;OpenStore();_storeProfileDraft=draft;_storeProfileScroll=scroll;
+        }
+
+        public void OpenStore()
+        {
+            _storeProfileDraft=null;
+            Sound.Play(SoundCue.Click);
+            StoreReturn = Screen == Screen.Wardrobe || Screen == Screen.Leaderboard || Screen == Screen.Collection || Screen == Screen.Album || Screen == Screen.Profile ? Screen : Screen.Home;
+            ClearOverlays();
+            StorePage = 0;
+            StoreRowsPage = 0;
+            StoreTab = 0;
+            ShopScrollOffset = 0f;
+            Screen = Screen.Store;
+        }
+
+        /// <summary>Back from the Store page to where it was opened (Home without reopening the Daily Reward, or the page).</summary>
+        public void CloseStore()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            if (StoreReturn == Screen.Home)
+            {
+                StartHomeMotion();
+            }
+
+            Screen = StoreReturn;
+            if(Screen==Screen.Profile&&_storeProfileDraft!=null)
+            {
+                ProfileEditor=_storeProfileDraft;ProfileScrollOffset=_storeProfileScroll;_storeProfileDraft=null;OpenOverlay(Overlay.ProfileEdit);
+            }
+
+        }
+
+        /// <summary>
+        /// The system back (Android): closes the top card as its close does (the Remove Ads card, the Daily Reward, Settings,
+        /// the pause); else does what a page's back button does, on the Store page, the Wardrobe, the Leaderboard and the
+        /// Collection (a picture's detail back to the grid, the grid to Home). False anywhere else (the host then does what
+        /// the system does).
+        /// </summary>
+        public bool Back()
+        {
+            if (_overlays.Count > 0)
+            {
+                CloseOverlay();
+                return true;
+            }
+
+            switch (Screen)
+            {
+                case Screen.Store:
+                    CloseStore();
+                    return true;
+                case Screen.Wardrobe:
+                    CloseWardrobe();
+                    return true;
+                case Screen.Leaderboard:
+                    CloseLeaderboard();
+                    return true;
+                case Screen.Collection:
+                    CollectionBack();
+                    return true;
+                case Screen.Album:
+                    AlbumBack();
+                    return true;
+                case Screen.Profile:
+                    CloseProfile();
+                    return true;
+                case Screen.RoundLevel:
+                    GoHome();
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>Home's heroes start their motion now (<see cref="HomeMotion"/>).</summary>
+        private void StartHomeMotion()
+        {
+            HomeMotion = new HomeMotion(Now);
+            _promoOpenedAt = Now;
+            HeroMenu = null;
+        }
+
+        /// <summary>The hero whose video look's choice bubble is open on Home (the pilot of 2026-12-09), or null.</summary>
+        public Bloomlings.Core.Variants.Family? HeroMenu { get; private set; }
+
+        private float _heroMenuAt;
+
+        /// <summary>Seconds since the hero's choice bubble opened.</summary>
+        public float HeroMenuSince => Now - _heroMenuAt;
+
+        /// <summary>A tap on a video hero: its choice bubble opens, or closes when open.</summary>
+        public void ToggleHeroMenu(Bloomlings.Core.Variants.Family family)
+        {
+            HeroMenu = HeroMenu == family ? (Bloomlings.Core.Variants.Family?)null : family;
+            _heroMenuAt = Now;
+        }
+
+        public void CloseHeroMenu() => HeroMenu = null;
+
+        /// <summary>A choice in the bubble: the hero plays it now and the bubble closes.</summary>
+        public void PlayHeroAction(Bloomlings.Core.Variants.Family family, HeroVideoAction action)
+        {
+            HomeMotion.Video(family)?.Play(action, Now);
+            HeroMenu = null;
+        }
+
+        public void OpenOverlay(Overlay overlay)
+        {
+            if (overlay == Overlay.Account) Account.Open();
+            Sound.Play(SoundCue.Click);
+            _overlays.Add((overlay, Now));
+        }
+
+        public void CloseOverlay()
+        {
+            if (_overlays.Count > 0)
+            {
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
+                bool purchase = _overlays[_overlays.Count - 1].Overlay == Overlay.Purchase;
+                _overlays.RemoveAt(_overlays.Count - 1);
+                Sound.Play(SoundCue.Click);
+                if (purchase)
+                {
+                    // Closed without Buy (Cancel, the system back): nothing is bought.
+                    DropPurchase();
+                }
+            }
+        }
+
+        /// <summary>Closes presentation; sent online purchases remain in their durable owner-scoped outbox.</summary>
+        private void ClearOverlays()
+        {
+            _overlays.Clear();
+            Purchase.Close();
+            PurchasePicture = null;
+            _purchaseCancelled = null;
+        }
+
+        /// <summary>
+        /// Asks to confirm a purchase (spec 005 FR-040): the confirmation card opens over everything with the item's
+        /// <paramref name="picture"/>, its name and its price; <paramref name="buy"/> runs only on its Buy, and
+        /// <paramref name="cancelled"/> when it is closed without (Cancel, the system back). Nothing is spent before.
+        /// </summary>
+        public void ConfirmPurchase(PurchaseOffer offer, Action<IPainter, Box>? picture, Func<bool> buy, Action? cancelled = null,
+            Func<PurchaseOffer>? currentOffer = null, Action? onPurchased = null)
+        {
+            if (ServerClient != null)
+            {
+                if (offer.RealMoney || offer.ProductKind == null || offer.ProductTarget == null)
+                { HomeToast(PlaytestText.T("purchase.server_billing_unavailable")); return; }
+                ShowPurchase(offer, picture, new OnlinePurchaseOperation(ServerClient, offer.ProductKind, offer.ProductTarget, OnlineRoutines.Run), cancelled, onPurchased);
+                return;
+            }
+            var operation = new LocalPurchaseOperation(() => Meta.Save.LocalPlayerId, () => PurchaseNetworkAvailable(),
+                () => Meta.Economy.Petals, currentOffer ?? (() => CurrentPurchaseOffer(offer)), buy);
+            ShowPurchase(offer, picture, operation, cancelled);
+        }
+
+        private PurchaseOffer CurrentPurchaseOffer(PurchaseOffer offer)
+        {
+            if ((offer.ProductKind == "buy_booster" || offer.ProductKind == "consume_booster") &&
+                Enum.TryParse(offer.ProductTarget, true, out Bloomlings.Client.Services.Save.BoosterKind kind))
+                return offer.WithPrice(Meta.Economy.Price(kind));
+            if (offer.ProductKind == "buy_cosmetic" && offer.ProductTarget != null)
+            {
+                if (ServerClient?.Catalog.QuoteItem(offer.ProductTarget) is EconomyQuote quote) return offer.WithPrice(quote.Price);
+                if (PlaytestMeta.Cosmetics.TryGet(offer.ProductTarget, out CosmeticItem? item) && item != null) return offer.WithPrice(Meta.Wardrobe.PriceOf(item));
+                var avatar = AvatarCatalog.Get(offer.ProductTarget);
+                if (avatar != null) return offer.WithPrice(Meta.Profile.Price(avatar));
+                var style = ClearStyles.Parse(offer.ProductTarget);
+                if (style.HasValue) return offer.WithPrice(Meta.Clearing.PriceOf(style.Value));
+            }
+            return offer;
+        }
+
+        /// <summary>Used by a server-mode host after composing its authoritative wallet. Never runs local spending callbacks.</summary>
+        public void ShowPurchase(PurchaseOffer offer, Action<IPainter, Box>? picture, IPurchaseOperation operation, Action? cancelled = null, Action? onPurchased = null)
+        {
+            PurchasePicture = picture;
+            _purchaseCancelled = cancelled;
+            _purchaseSucceeded = onPurchased;
+            if (_overlays.Count == 0 || _overlays[_overlays.Count - 1].Overlay != Overlay.Purchase) OpenOverlay(Overlay.Purchase);
+            Purchase.Open(offer, operation);
+        }
+
+        public void BuyConfirmed()
+        {
+            Sound.Play(SoundCue.Click);
+            if (Purchase.CanCheck) Purchase.Check(); else Purchase.Confirm();
+        }
+
+        private void PurchaseChanged()
+        {
+            if (Purchase.Stage != PurchaseStage.Complete && Purchase.Stage != PurchaseStage.Cancelled) return;
+            bool success = Purchase.Stage == PurchaseStage.Complete;
+            Action? finished = success ? _purchaseSucceeded : _purchaseCancelled;
+            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.Purchase)
+                _overlays.RemoveAt(_overlays.Count - 1);
+            PurchasePicture = null; _purchaseCancelled = null; _purchaseSucceeded = null;
+            Purchase.Close();
+            finished?.Invoke();
+            if (!success) HomeToast(PlaytestText.T("purchase.cancelled"));
+        }
+
+        public void OpenPendingPurchase()
+        {
+            PendingEconomyPurchase? pending = ServerClient?.PendingPurchase;
+            if (pending == null) return;
+            PurchaseOffer offer;
+            Action<IPainter, Box>? picture = null;
+            if (pending.Kind == "buy_cosmetic")
+            {
+                string name = PlaytestMeta.Cosmetics.TryGet(pending.Target, out CosmeticItem? item) && item != null ? MetaCards.ItemName(item) : pending.Target;
+                offer = PurchaseOffer.ForItem(name, ServerClient!.Catalog.QuoteItem(pending.Target)?.Price ?? 0, pending.Target);
+                if (item != null)
+                    picture = (p,well) => MetaCards.ItemPicture(p, well, item);
+            }
+            else offer = PurchaseOffer.ForBooster(pending.Target, ServerClient!.Catalog.QuoteBooster(pending.Target)?.Price ?? 0, pending.Target, pending.Kind == "consume_booster");
+            PurchasePicture = picture; _purchaseCancelled = null; _purchaseSucceeded = null;
+            OpenOverlay(Overlay.Purchase);
+            Purchase.OpenPending(offer, new OnlinePurchaseOperation(ServerClient!, pending.Kind, pending.Target, OnlineRoutines.Run));
+        }
+
+        private IAccountPanelGateway ServerAccountGateway() => new DelegateAccountPanelGateway(
+            () => new AccountPanelSnapshot(ServerClient!.SessionKey, Meta.Save.UpdatedAt, Meta.Save.Profile.Name ?? "", Meta.CurrentLevel,
+                Meta.Economy.Petals, "account.panel.server_account", ServerClient.PendingCount > 0 || ServerClient.UnsettledRewardIds.Count > 0 ? AccountSaveState.Pending : AccountSaveState.Device,
+                CanSync: ServerClient.IsOnline),
+            (action, _, done) =>
+            {
+                if (action != AccountPanelAction.Sync) { done(new AccountPanelReply("account.panel.unavailable")); return; }
+                OnlineRoutines.Run(SyncAccount(done));
+            });
+        private System.Collections.IEnumerator SyncAccount(Action<AccountPanelReply> done)
+        {
+            yield return ServerClient!.Refresh();
+            if (ServerClient.LastCode == "loaded") yield return ServerClient.Flush();
+            done(new AccountPanelReply(ServerClient.PendingCount > 0 || ServerClient.UnsettledRewardIds.Count > 0 ? "account.panel.server_pending" : "account.panel.economy_checked"));
+        }
+
+        /// <summary>Dismisses the purchase presentation; a sent request is not undone by closing its window.</summary>
+        private void DropPurchase()
+        {
+            Action? cancelled = _purchaseCancelled;
+            Purchase.Close();
+            PurchasePicture = null;
+            _purchaseCancelled = null;
+            _purchaseSucceeded = null;
+            cancelled?.Invoke();
+        }
+
+        public bool IsOpen(Overlay overlay)
+        {
+            foreach ((Overlay o, float _) in _overlays)
+            {
+                if (o == overlay)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The player's local time (the offer's windows are local days); the preview sets a fixed one.</summary>
+        public Func<DateTime> LocalClock { get; set; } = () => DateTime.Now;
+
+        public DateTime LocalNow => LocalClock();
+
+        /// <summary>
+        /// The offer window Home shows now (<see cref="OfferCatalog"/>): the calendar's, else the playtest's stand-in so the
+        /// owner sees the offer before the calendar starts (<see cref="OfferCatalog.Demo"/>).
+        /// </summary>
+        public OfferEntry OfferNow => OfferCatalog.Active(LocalNow) ?? OfferCatalog.Demo(LocalNow);
+
+        /// <summary>The offer the open popup shows, and when its window closes.</summary>
+        public OfferPack? OfferShown { get; private set; }
+
+        public DateTime OfferEnds { get; private set; }
+
+        /// <summary>Opens the offer popup of <paramref name="pack"/>, its window closing at <paramref name="ends"/>.</summary>
+        public void OpenOffer(OfferPack pack, DateTime ends)
+        {
+            OfferShown = pack;
+            OfferEnds = ends;
+            OpenOverlay(Overlay.Offer);
+        }
+
+        /// <summary>
+        /// Opens the Daily Reward card (Home's Daily scene): its "!" hides until the next day (spec 005 FR-050).
+        /// </summary>
+        public void OpenDailyReward()
+        {
+            Meta.DailyReward.MarkSeen();
+            _dailyClaimStep = 0;
+            OpenOverlay(Overlay.DailyReward);
+        }
+
+        /// <summary>
+        /// Claims the Daily Reward's next step from its card (spec 001 FR-055 as amended on 2026-10-09): an ad step with the
+        /// ad's stand-in, as the playtest has no ads (<see cref="DailyRewardService.AdStub"/>). The card stays open; the
+        /// Petals pill counts up and the row shows the claim (<see cref="DailyClaim"/>).
+        /// </summary>
+        public void ClaimDailyStep(DailyRewardStep step)
+        {
+            if (_serverEconomy != null)
+            {
+                bool queued = _serverEconomy.RequestDaily(step.Number);
+                HomeToast(PlaytestText.T(queued ? "account.panel.pending_detail" : "purchase.server_reward_unavailable"));
+                return;
+            }
+            long before = Meta.Economy.Petals;
+            if (Meta.DailyReward.Claim(step.Number, adWatched: step.Ad && DailyRewardService.AdStub) > 0)
+            {
+                Sound.Play(SoundCue.Click);
+                RewardBurst(before);
+                _dailyClaimStep = step.Number;
+                _dailyClaimAt = Now;
+            }
+        }
+
+        /// <summary>The Daily Reward step claimed last on the open card (0 for none) and the seconds since.</summary>
+        public (int Step, float Since) DailyClaim => (_dailyClaimStep, Now - _dailyClaimAt);
+
+        private int _dailyClaimStep;
+        private float _dailyClaimAt;
+
+        /// <summary>
+        /// A claimed reward (spec 003 FR-020): the Petals pill counts up from <paramref name="before"/> and sparkles burst
+        /// around it.
+        /// </summary>
+        public void RewardBurst(long before)
+        {
+            _burstAt = Now;
+            _burstFrom = before;
+        }
+
+        /// <summary>Seconds since the last <see cref="RewardBurst"/>.</summary>
+        public float SinceRewardBurst => Now - _burstAt;
+
+        /// <summary>The Petals balance as shown: counting up after a claim.</summary>
+        public long ShownPetals
+        {
+            get
+            {
+                long now = Meta.Economy.Petals;
+                return SinceRewardBurst < DesignTokens.Motion.CountUp.Seconds && now > _burstFrom
+                    ? _burstFrom + GardenLook.CountUp(now - _burstFrom, SinceRewardBurst)
+                    : now;
+            }
+        }
+
+        private float _burstAt = -10f;
+        private long _burstFrom;
+
+        public void HomeToast(string message)
+        {
+            _homeToast = message;
+            _homeToastUntil = Now + 1.6f;
+        }
+
+        public string? HomeToastText => _homeToastUntil > Now ? _homeToast : null;
+
+        /// <summary>Home's profile avatar (spec 005 FR-037): opens the profile page.</summary>
+        public void OpenProfile()
+        {
+            Sound.Play(SoundCue.Click);
+            ClearOverlays();
+            ProfileAchievementPage = 0;
+            Screen = Screen.Profile;
+        }
+
+        /// <summary>Back from the profile page to Home (without reopening the Daily Reward).</summary>
+        public void CloseProfile()
+        {
+            ProfileEditor = null;
+            EnterHome(click: true);
+        }
+
+        /// <summary>Opens the edit card on <paramref name="tab"/> (the avatar's tap: Avatar; the pencil: Name).</summary>
+        public void OpenProfileEdit(ProfileTab tab)
+        {
+            ProfileBadgePage = 0;
+            ProfileScrollOffset = 0;
+            ProfileEditor = new ProfileEditor(Meta.Profile, Meta.Wardrobe, tab);
+            OpenOverlay(Overlay.ProfileEdit);
+        }
+
+        /// <summary>
+        /// The edit card's main button (<see cref="ProfileEditor.Confirm"/>): Save closes the card, a bought avatar shows
+        /// "New avatar!", short Petals or an empty name say so. "Buy for N" asks the purchase confirmation first (spec 005
+        /// FR-040): the avatar is bought only on its Buy.
+        /// </summary>
+        public void ConfirmProfileEdit()
+        {
+            ProfileEditor? editor = ProfileEditor;
+            if (editor == null)
+            {
+                return;
+            }
+
+            if (editor.NeedsBuying && Meta.Economy.Petals >= editor.Price)
+            {
+                AvatarItem avatar = editor.Avatar;
+                ConfirmPurchase(
+                    PurchaseOffer.ForItem(PlaytestText.T("purchase.avatar"), editor.Price, avatar.Id),
+                    (q, well) => Kit.AvatarPicture(q, well.Inset(well.Width * 0.08f), avatar),
+                    () => { FinishProfileEdit(editor); return Meta.Profile.Owns(avatar); }, onPurchased: () => FinishProfileEdit(editor));
+                return;
+            }
+
+            FinishProfileEdit(editor);
+        }
+
+        private void FinishProfileEdit(ProfileEditor editor)
+        {
+            switch (editor.Confirm())
+            {
+                case ProfileOutcome.Saved:
+                    Sound.Play(SoundCue.Click);
+                    CloseOverlay();
+                    break;
+                case ProfileOutcome.Bought:
+                    Sound.Play(SoundCue.PodDone);
+                    HomeToast(PlaytestText.T("profile.bought"));
+                    break;
+                case ProfileOutcome.NotEnoughPetals:
+                    Sound.Play(SoundCue.Refused);
+                    HomeToast(PlaytestText.T("gameplay.not_enough_petals"));
+                    break;
+                default:
+                    Sound.Play(SoundCue.Refused);
+                    HomeToast(PlaytestText.T("profile.name_empty"));
+                    break;
+            }
+        }
+
+        /// <summary>The Name tab's "Change name": asks the host for the name, then keeps it in the card until Save.</summary>
+        public void AskProfileName()
+        {
+            ProfileEditor? editor = ProfileEditor;
+            if (editor == null || TextPrompt == null)
+            {
+                return;
+            }
+
+            Sound.Play(SoundCue.Click);
+            string current = editor.Name ?? PlaytestText.F("profile.default_name", Meta.Profile.DefaultNumber);
+            TextPrompt.Ask(PlaytestText.T("profile.name_prompt"), current, ProfileService.MaxNameLength, text =>
+            {
+                if (!editor.EnterName(text))
+                {
+                    HomeToast(PlaytestText.T("profile.name_empty"));
+                }
+            });
+        }
+
+        /// <summary>
+        /// Playtest control (spec 006 FR-063, T029): asks for a level number (the host's text entry) and jumps the save's
+        /// progress there (<see cref="PlaytestMeta.JumpTo"/>), past the last round level too, so the meta of later levels
+        /// (the Store's animations at L40, the milestone at L50) can be checked; Play then says "new levels soon".
+        /// </summary>
+        public void AskJumpToLevel()
+        {
+            if (TextPrompt == null || ServerClient != null)
+            {
+                return;
+            }
+
+            Sound.Play(SoundCue.Click);
+            string current = Meta.CurrentLevel.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            TextPrompt.Ask(PlaytestText.T("round.jump.title"), current, 5, text => JumpToLevel(text));
+        }
+
+        /// <summary>The jump's answer: a level number from 1, else a toast and nothing changes.</summary>
+        public bool JumpToLevel(string text)
+        {
+            if (!int.TryParse(text.Trim(), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int level) || level < 1)
+            {
+                HomeToast(PlaytestText.T("round.jump.invalid"));
+                return false;
+            }
+
+            Meta.JumpTo(level);
+            if (Screen == Screen.Level || Screen == Screen.RoundLevel)
+            {
+                GoHome();
+            }
+
+            HomeToast(PlaytestText.F("round.jump.done", NumberText.Group(level)));
+            return true;
+        }
+
+        /// <summary>Playtest control: a brand-new profile (Level 1, nothing unlocked).</summary>
+        public void ResetProfile()
+        {
+            if (ServerClient != null) return;
+            Meta = PlaytestMeta.ResetProfile(_dataFolder, _albumLevels, _album);
+            HomeToast("New profile");
+        }
+
+        // ---- Frame ----
+
+        /// <summary>Advances the clock and the level's animation, then draws the current screen and its cards.</summary>
+        public void Draw(IPainter p, float dt)
+        {
+            OnlineRoutines.Tick();
+            Now += Math.Max(0f, Math.Min(0.1f, dt));
+            IPictureWarmer? warmer = p is IPictureWarmer w && w.WarmsPictures ? w : null;
+            _runtimePreparation = warmer != null;
+            if (Screen == Screen.Splash && warmer != null)
+            {
+                _splashFrames++;
+                if (_splashFrames >= 2) warmer.Warm(() => DrawFirstScreen(p));
+                SplashLoaded = _splashFrames < 2 ? 0f : warmer.WarmProgress;
+            }
+
+            if (Screen == Screen.Splash && LotusIris.SplashFull(Now, SplashLoaded))
+            {
+                // The ring is full: the first screen comes up under the cover and the iris opens on it.
+                _splashOpenSince = Now;
+                AfterSplash();
+            }
+            else if (SplashOpening && LotusIris.SplashDone(Now, _splashOpenSince))
+            {
+                _splashOpenSince = -1f;
+            }
+
+            if (Transitioning)
+            {
+                float since = Now - _transitionSince;
+                if (!_transitionSwitched && since >= LotusIris.SwitchAt)
+                {
+                    _transitionSwitched = true;
+                    LoadLevel(_transitionLevel);
+                }
+                else if (since >= LotusIris.TransitionSeconds && (warmer == null || _levelPrepared))
+                {
+                    _transitionSince = -1f;
+                }
+            }
+
+            if (warmer != null && Screen == Screen.Level && Level != null && !_levelPrepared)
+            {
+                warmer.Warm(() => Level.Draw(p));
+                _levelPrepared = warmer.WarmProgress >= 1f;
+                if (!_levelPrepared)
+                {
+                    if (Transitioning && Now - _transitionSince > LotusIris.OpenAt)
+                        _transitionSince = Now - LotusIris.OpenAt;
+                    LotusPainter.Draw(p, LotusIris.Transition(LotusIris.OpenAt), PlaytestText.F("common.level", Level.Level), false);
+                    return;
+                }
+            }
+            if (Transitioning && LotusIris.Transition(Now - _transitionSince).Open <= 0f)
+            {
+                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), PlaytestText.F("common.level", _transitionLevel), false);
+                return;
+            }
+
+            if (Screen == Screen.Splash || Screen == Screen.Home)
+            {
+                HomeMotion.Update(Now);
+            }
+
+            WarmWhileIdle(p, warmer);
+
+            switch (Screen)
+            {
+                case Screen.Splash:
+                    SplashScreen.Draw(p, this);
+                    return;
+                case Screen.Home:
+                    HomeScreen.Draw(p, this);
+                    break;
+                case Screen.Wardrobe:
+                    WardrobeScreen.Draw(p, this);
+                    break;
+                case Screen.Store:
+                    StoreScreen.Draw(p, this);
+                    break;
+                case Screen.Leaderboard:
+                    LeaderboardScreen.Draw(p, this);
+                    break;
+                case Screen.Collection:
+                    CollectionScreen.Draw(p, this);
+                    break;
+                case Screen.Album:
+                    AlbumScreen.Draw(p, this);
+                    break;
+                case Screen.Profile:
+                    ProfileScreen.Draw(p, this);
+                    break;
+                case Screen.Level:
+                    Level!.Advance(dt);
+                    Level.Draw(p);
+                    break;
+                case Screen.RoundLevel:
+                    Round!.Advance(dt);
+                    Round.Draw(p);
+                    break;
+            }
+
+            for (int i = 0; i < _overlays.Count; i++)
+            {
+                (Overlay overlay, float openedAt) = _overlays[i];
+                float since = Now - openedAt;
+                DrawingCovered = i < _overlays.Count - 1;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit) continue;
+                switch (overlay)
+                {
+                    case Overlay.Pause:
+                        MenuCards.Pause(p, this, since);
+                        break;
+                    case Overlay.Settings:
+                        MenuCards.Settings(p, this, since);
+                        break;
+                    case Overlay.Account:
+                        AccountScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.CompetitionRules:
+                        LeaderboardScreen.Rules(p, this, since);
+                        break;
+                    case Overlay.PrivacyPolicy:
+                        MenuCards.PrivacyPolicy(p,this,since);
+                        break;
+                    case Overlay.DailyReward:
+                        MetaCards.DailyReward(p, this, since);
+                        break;
+                    case Overlay.DailyChallenge:
+                        MetaCards.DailyChallenge(p,this,since);
+                        break;
+                    case Overlay.RemoveAds:
+                        MetaCards.RemoveAds(p, this, since);
+                        break;
+                    case Overlay.Offer:
+                        OfferCards.Draw(p, this, since);
+                        break;
+                    case Overlay.ProfileEdit:
+                        ProfileScreen.Edit(p, this, since);
+
+                        // The full-page editor owns the vertical catalog gesture; its navigation is fixed.
+                        break;
+                    case Overlay.Purchase:
+                        MetaCards.Purchase(p, this, since);
+                        break;
+                    case Overlay.NewLevelsSoon:
+                        EndCards.NewLevelsSoon(p, this, since);
+                        break;
+                }
+            }
+
+            DrawingCovered = false;
+            if (SplashOpening)
+            {
+                LotusPainter.Draw(p, LotusIris.Splash(Now, 1f, _splashOpenSince), PlaytestText.T("splash.loading"), splash: true);
+            }
+
+            if (Transitioning)
+            {
+                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), PlaytestText.F("common.level", _transitionLevel), splash: false);
+            }
+        }
+
+        /// <summary>
+        /// The garden backdrop of a level band's theme (FR-008, FR-066), cached by the painter. <paramref name="picture"/>
+        /// names another owner picture than the scene's (the Wardrobe's <see cref="OwnerPictures.Wardrobe"/>), with the
+        /// scene's drawn garden as its stand-in; <paramref name="place"/> places the owner's picture from its size (the
+        /// win's top-anchored garden), else it is cover-fitted.
+        /// </summary>
+        public static void DrawBackdrop(IPainter p, BackdropScene scene, int level, string? picture = null, Func<int, int, Box>? place = null)
+        {
+            BackgroundTheme theme = ThemeRotation.Default.ThemeFor(Math.Max(1, level));
+            if (picture == null)
+            {
+                // The scene's own slot, then the picture it shows: the splash shows the Home garden until its own exists.
+                p.Mark(OwnerPictures.SlotOf(OwnerPictures.Background(scene, theme.Id)));
+                picture = OwnerPictures.Resolve(scene, theme.Id, HasBackground(p));
+            }
+
+            p.Mark(OwnerPictures.SlotOf(picture));
+            var screen = new Box(0f, 0f, p.Width, p.Height);
+            // The owner's picture when it is embedded (spec 005 pictures.md B), else the code-drawn garden; Home and the
+            // splash in the warmer garden colors (spec 005 §4.2); the win's garden is the level's lawn, blurred.
+            BackdropColors colors = DesignTokens.Backdrop(theme.Background, theme.Accent);
+            bool warm = !BackdropRaster.IsLawn(scene);
+            if (warm)
+            {
+                colors = HomeStage.Garden(colors);
+            }
+
+            Visuals.Background(p, screen, picture, () =>
+                p.Backdrop(screen, colors, scene, theme.Id + "/" + scene + (warm ? "/warm" : string.Empty)), place);
+        }
+
+        /// <summary>The screen the splash opens on, drawn for its pictures only: Level 1 on a first launch, else Home.</summary>
+        private void DrawFirstScreen(IPainter p)
+        {
+            if (_firstLaunch && Rounds != null)
+            {
+                if (!NewLevelsSoon(Meta.CurrentLevel)) WarmRound(p, Meta.CurrentLevel);
+                else HomeScreen.Draw(p, this);
+            }
+            else if (_firstLaunch)
+            {
+                (_firstPreparedLevel ??= new LevelScreen(this, Meta.CurrentLevel)).Draw(p);
+            }
+            else
+            {
+                HomeScreen.Draw(p, this);
+            }
+        }
+
+        /// <summary>
+        /// On an idle menu page, warms one likely destination at a time, each once the last is made. Visible requests
+        /// overtake this speculative work; publication still waits for the actual visible frame's dependencies.
+        /// </summary>
+        private void WarmWhileIdle(IPainter p, IPictureWarmer? warmer)
+        {
+            if (warmer != null && Screen == Screen.Level && Level != null && Level.Won && Meta.CurrentLevel != Level.Level
+                && !Transitioning && warmer.WarmProgress >= 1f && _firstPreparedLevel?.Level != Meta.CurrentLevel)
+            {
+                // Prepare the next board while the player watches the win, rather than starting work at Next.
+                _firstPreparedLevel = new LevelScreen(this, Meta.CurrentLevel);
+                warmer.Warm(() => _firstPreparedLevel.Draw(p));
+            }
+
+            if (warmer != null && _levelPrepared && Screen == Screen.Level && Level != null && _pauseWarmedFor != Level && _overlays.Count == 0 && !Transitioning && warmer.WarmProgress >= 1f)
+            {
+                // A level warms its Pause card once (the same card for every level of a screen size, so mostly the first).
+                _pauseWarmedFor = Level;
+                warmer.Warm(() => MenuCards.Pause(p, this, 10f));
+            }
+
+            if (warmer != null && _levelPrepared && Screen == Screen.Level && Level != null && _pauseWarmedFor == Level && _winWarmedFor != Level && !Transitioning && _overlays.Count == 0 && warmer.WarmProgress >= 1f)
+            {
+                _winWarmedFor = Level;
+                warmer.Warm(() => EndCards.Win(p, Level, 10f));
+            }
+
+            if (warmer == null || Screen == Screen.Splash || Screen == Screen.Level || _overlays.Count > 0 || SplashOpening || Transitioning)
+            {
+                _homeIdleSince = -1f;
+                return;
+            }
+
+            if (_homeIdleSince < 0f)
+            {
+                _homeIdleSince = Now;
+                return;
+            }
+
+            if (_warmStep < WarmSteps && Now - _homeIdleSince >= .6f + (.45f * _warmStep) && warmer.WarmProgress >= 1f)
+            {
+                int step = _warmStep++;
+                warmer.Warm(() => WarmNext(p, step));
+            }
+        }
+
+        /// <summary>The likely destinations an idle menu warms, in order.</summary>
+        private const int WarmSteps = 7;
+
+        /// <summary>Prepares Shop, Wardrobe, Leaderboard, the Scene Album, Profile, Settings, then the next level.</summary>
+        private void WarmNext(IPainter p, int step)
+        {
+            switch (step)
+            {
+                case 0:
+                    StoreScreen.Draw(p, this);
+                    break;
+                case 1:
+                    WardrobeScreen.Draw(p, this);
+                    break;
+                case 2:
+                    LeaderboardScreen.Draw(p, this);
+                    break;
+                case 3:
+                    AlbumScreen.Draw(p, this);
+                    break;
+                case 4:
+                    ProfileScreen.Draw(p, this);
+                    break;
+                case 5:
+                    MenuCards.Settings(p, this, 10f);
+                    break;
+                default:
+                    if (Rounds != null)
+                    {
+                        if (!NewLevelsSoon(Meta.CurrentLevel)) WarmRound(p, Meta.CurrentLevel);
+                        break;
+                    }
+
+                    if (_firstPreparedLevel?.Level != Meta.CurrentLevel) _firstPreparedLevel = new LevelScreen(this, Meta.CurrentLevel);
+                    _firstPreparedLevel.Draw(p);
+                    break;
+            }
+        }
+
+        /// <summary>Whether the painter has an owner background of that name (pictures.md B).</summary>
+        public static Func<string, bool> HasBackground(IPainter p) => name => p.HasSprite(PainterBase.BackgroundPrefix + name);
+    }
+}

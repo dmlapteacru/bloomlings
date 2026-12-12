@@ -1,0 +1,187 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2742
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 94,
+  "locks": [
+    {
+      "keyId": "k1",
+      "target": {
+        "id": "door1",
+        "kind": "special"
+      }
+    }
+  ],
+  "mapping": {
+    "leaf": "moss",
+    "light": "vine",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["key"],
+  "overlays": {
+    "cells": [
+      {
+        "hole": true,
+        "x": 9,
+        "y": 8
+      },
+      {
+        "keyId": "k1",
+        "x": 11,
+        "y": 19
+      }
+    ]
+  },
+  "picture": {
+    "id": "diamond_wing_dragonfly",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 14,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 27,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 27,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 27,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 26,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 18,
+      "id": "p13",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p14",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p15",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p16",
+      "variantId": "flower"
+    },
+    {
+      "count": 20,
+      "id": "p17",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p18",
+      "variantId": "wood"
+    },
+    {
+      "count": 7,
+      "id": "p19",
+      "variantId": "vine"
+    },
+    {
+      "count": 5,
+      "id": "p20",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "14926132644323706653",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "condition": {
+        "keyId": "k1",
+        "kind": "key"
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "door1",
+      "type": "gate"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p05", "p09", "p20", "p18"],
+      ["p13", "p14", "p15", "p16", "p17", "p19"],
+      ["p02", "p06", "p10"],
+      ["p03", "p07", "p11"],
+      ["p04", "p08", "p12"]
+    ]
+  }
+}

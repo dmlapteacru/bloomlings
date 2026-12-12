@@ -31,6 +31,53 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void BatchedWin_WritesOneDurableSnapshot_AndNotifiesOnce()
+        {
+            var service = new SaveService(_folder, _clock);
+            service.Load();
+            int writes = 0;
+            service.Saved += () => writes++;
+            using (service.Batch())
+            {
+                service.Current.Progression.HighestCompletedLevel = 25;
+                service.Save();
+                using (service.Batch())
+                {
+                    service.Current.Wallet.AddPetals(100);
+                    service.Save();
+                }
+                Assert.That(writes, Is.Zero);
+                Assert.That(File.Exists(service.MainPath), Is.False);
+            }
+            Assert.That(writes, Is.EqualTo(1));
+            PlayerSave loaded = new SaveService(_folder, _clock).Load();
+            Assert.That(loaded.Progression.HighestCompletedLevel, Is.EqualTo(25));
+            Assert.That(loaded.Wallet.Petals, Is.EqualTo(100));
+            using (service.Batch()) { }
+            Assert.That(writes, Is.EqualTo(1), "an unchanged scope does not write");
+        }
+
+        [Test]
+        public void BatchDisposedDuringAnException_FlushesRequestedChanges_AndRestoresNormalSaving()
+        {
+            var service = new SaveService(_folder, _clock);
+            service.Load();
+            Assert.Throws<InvalidOperationException>(() =>
+            {
+                using (service.Batch())
+                {
+                    service.Current.Wallet.AddPetals(5);
+                    service.Save();
+                    throw new InvalidOperationException();
+                }
+            });
+            Assert.That(new SaveService(_folder, _clock).Load().Wallet.Petals, Is.EqualTo(5));
+            service.Current.Wallet.AddPetals(3);
+            service.Save();
+            Assert.That(new SaveService(_folder, _clock).Load().Wallet.Petals, Is.EqualTo(8));
+        }
+
+        [Test]
         public void FirstLoad_CreatesANewProfile()
         {
             var service = new SaveService(_folder, _clock);
@@ -68,6 +115,23 @@ namespace Bloomlings.Client.Tests
             Assert.That(save.Settings.Speed2x, Is.True);
             Assert.That(save.Stats.Groups["boostersUsed"]["shuffle"], Is.EqualTo(1));
             Assert.That(SaveService.Envelope(save), Is.EqualTo(File.ReadAllText(reloaded.MainPath)), "Stable canonical file.");
+        }
+
+        /// <summary>
+        /// Home's falling petals and their Settings switch were removed by the owner on 2026-10-06: a save no longer writes
+        /// the switch, and an older save that still has <c>homePetals</c> or <c>homePetalsOn</c> loads as before.
+        /// </summary>
+        [Test]
+        public void TheRemovedPetalsSwitch_IsNoLongerWritten_ButOlderSavesStillLoad()
+        {
+            PlayerSave save = PlayerSave.CreateNew("local", new DateTime(2026, 10, 6, 12, 0, 0, DateTimeKind.Utc));
+            save.Settings.Speed2x = true;
+            JObject document = SaveSerializer.ToJObject(save);
+            var settings = (JObject)document["settings"]!;
+            Assert.That(settings.ContainsKey("homePetals") || settings.ContainsKey("homePetalsOn"), Is.False, "the switch is gone");
+            settings["homePetals"] = true;
+            settings["homePetalsOn"] = true;
+            Assert.That(SaveSerializer.Read(document).Settings.Speed2x, Is.True, "an older save with the switch still loads");
         }
 
         [Test]

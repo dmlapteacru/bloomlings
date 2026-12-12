@@ -28,6 +28,15 @@ namespace Bloomlings.Client.Services.Save
 
         public string? DeviceId { get; set; }
 
+        /// <summary>Stable backend owner. Never inferred from a name or the current phone account.</summary>
+        public string? CloudOwnerId { get; internal set; }
+
+        /// <summary>Sticky economy mode: this profile must never reopen with local currency grants.</summary>
+        public string? ServerEconomyOwnerId { get; internal set; }
+
+        /// <summary>Fingerprint of the last acknowledged cloud snapshot; persisted for offline reconciliation.</summary>
+        public string? CloudBaseHash { get; internal set; }
+
         /// <summary>ISO 8601 UTC time of the last write, for example <c>2026-09-29T12:00:00Z</c>.</summary>
         public string UpdatedAt { get; internal set; } = string.Empty;
 
@@ -54,6 +63,12 @@ namespace Bloomlings.Client.Services.Save
         /// <summary>Counters such as <c>levelsWon</c>, and counter groups such as <c>boostersUsed</c>.</summary>
         public StatsData Stats { get; } = new StatsData();
 
+        /// <summary>The profile page's name and joining day (spec 005 FR-037); the chosen avatar is a profile slot of <see cref="Cosmetics"/>.</summary>
+        public ProfileData Profile { get; } = new ProfileData();
+
+        /// <summary>The Scene Album's state (spec 007), optional in the save as <c>album</c>: claimed rewards, seen reveals, the last scene viewed.</summary>
+        public AlbumData Album { get; } = new AlbumData();
+
         /// <summary>A fresh profile, created automatically on first launch with no sign-in (FR-087).</summary>
         public static PlayerSave CreateNew(string localPlayerId, DateTime utcNow)
         {
@@ -76,6 +91,9 @@ namespace Bloomlings.Client.Services.Save
             LocalPlayerId = source.LocalPlayerId;
             LinkedIdentity = source.LinkedIdentity;
             DeviceId = source.DeviceId;
+            CloudOwnerId = source.CloudOwnerId;
+            ServerEconomyOwnerId = source.ServerEconomyOwnerId;
+            CloudBaseHash = source.CloudBaseHash;
             UpdatedAt = source.UpdatedAt;
             Progression.HighestCompletedLevel = source.Progression.HighestCompletedLevel;
             Progression.ContentVersionSeen = source.Progression.ContentVersionSeen;
@@ -98,14 +116,22 @@ namespace Bloomlings.Client.Services.Save
 
             Daily.RewardLastClaimUtcDate = source.Daily.RewardLastClaimUtcDate;
             Daily.RewardStreak = source.Daily.RewardStreak;
+            Daily.RewardClaimed = source.Daily.RewardClaimed;
+            Daily.RewardSeenUtcDate = source.Daily.RewardSeenUtcDate;
             Daily.ChallengeLastCompletedUtcDate = source.Daily.ChallengeLastCompletedUtcDate;
+            Daily.FreeBoosterAdUtcDate = source.Daily.FreeBoosterAdUtcDate;
             Collection.Clear();
             Collection.AddRange(source.Collection);
             Settings.Music = source.Settings.Music;
             Settings.Sfx = source.Settings.Sfx;
             Settings.Haptics = source.Settings.Haptics;
             Settings.Speed2x = source.Settings.Speed2x;
+            Settings.Symbols = source.Settings.Symbols;
+            Settings.Walkers = source.Settings.Walkers;
             Settings.Language = source.Settings.Language;
+            Profile.Name = source.Profile.Name;
+            Profile.JoinedAt = source.Profile.JoinedAt;
+            Album.Assign(source.Album);
             Stats.Counters.Clear();
             foreach (KeyValuePair<string, long> pair in source.Stats.Counters)
             {
@@ -295,10 +321,101 @@ namespace Bloomlings.Client.Services.Save
 
     public sealed class CosmeticsData
     {
+        /// <summary>The owner of the profile slots (frame, badge, marker, avatar) in <see cref="Equipped"/>.</summary>
+        public const string ProfileOwner = "profile";
+
+        /// <summary>The profile slot of the chosen avatar picture (spec 005 FR-037): <c>profile.avatar</c>.</summary>
+        public const string AvatarKind = "avatar";
+
+        /// <summary>The owner of the board's slot (the chosen clearing style, spec 005 FR-038).</summary>
+        public const string BoardOwner = "board";
+
+        /// <summary>The board slot of the chosen bought clearing style: <c>board.clearing</c> (none: the free style, Munchers).</summary>
+        public const string ClearingKind = "clearing";
+
+        /// <summary>
+        /// The kinds of slot each owner has: the profile's and the board's (the heroes' family outfit slots left the save
+        /// with the 3D-hero Wardrobe on 2026-12-09).
+        /// </summary>
+        public static string[] KindsOf(string owner) => owner == ProfileOwner
+            ? new[] { "frame", "badge", "marker", AvatarKind }
+            : owner == BoardOwner
+                ? new[] { ClearingKind }
+                : System.Array.Empty<string>();
+
         public SortedSet<string> Owned { get; } = new SortedSet<string>(StringComparer.Ordinal);
 
-        /// <summary>Family (sprig, bloom, drop, twig) → equipped skin id.</summary>
+        /// <summary>
+        /// Slot → item id. A slot is <c>owner.kind</c>: the profile shows one frame, badge, marker and avatar (<c>profile.frame</c>,
+        /// <c>profile.avatar</c>), and the board plays one bought clearing style (<c>board.clearing</c>). The bought avatars
+        /// and clearing styles are in <see cref="Owned"/> by their ids (<c>avatar.drop_sailor_sticker</c>, <c>clear.bubbles</c>).
+        /// </summary>
         public SortedDictionary<string, string> Equipped { get; } = new SortedDictionary<string, string>(StringComparer.Ordinal);
+
+        public static string Slot(string owner, string kind) => owner + "." + kind;
+    }
+
+    /// <summary>
+    /// The profile page's own fields (spec 005 FR-037), optional in the save as <c>profile</c>: the player's chosen name
+    /// (null while they keep the default one) and the UTC day they joined (<c>yyyy-MM-dd</c>, set once).
+    /// </summary>
+    public sealed class ProfileData
+    {
+        public string? Name { get; set; }
+
+        public string? JoinedAt { get; set; }
+    }
+
+    /// <summary>
+    /// The Scene Album's own state (spec 007-scene-album), optional in the save as <c>album</c> (its own
+    /// <see cref="CurrentVersion"/>): which scenes' one-time rewards are claimed, which opened objects the player has seen
+    /// in colour (an opened object not yet seen plays the colour's return on the next album open, and the bottom menu's
+    /// Album wears the "!"), and the scene viewed last. Which objects are open is never stored: it follows from the won
+    /// levels (<see cref="ProgressionData.HighestCompletedLevel"/>) through the published round levels' pictures.
+    /// </summary>
+    public sealed class AlbumData
+    {
+        /// <summary>The <c>album</c> section's format: 1 (2026-11-02). A later format adds a step in <c>SaveSerializer</c>.</summary>
+        public const int CurrentVersion = 1;
+
+        /// <summary>The scenes whose reward was claimed (each once, FR-012).</summary>
+        public SortedSet<string> Claimed { get; } = new SortedSet<string>(StringComparer.Ordinal);
+
+        /// <summary>Scene id → the ids of its objects the player has seen opened.</summary>
+        public SortedDictionary<string, SortedSet<string>> Seen { get; } = new SortedDictionary<string, SortedSet<string>>(StringComparer.Ordinal);
+
+        /// <summary>The scene the album showed last, or null.</summary>
+        public string? LastViewed { get; set; }
+
+        /// <summary>Whether the section has nothing to write (an older save, or a player who never opened the album).</summary>
+        public bool IsEmpty => Claimed.Count == 0 && Seen.Count == 0 && LastViewed == null;
+
+        public bool HasSeen(string scene, string item) => Seen.TryGetValue(scene, out SortedSet<string>? items) && items.Contains(item);
+
+        /// <summary>Records that <paramref name="item"/> of <paramref name="scene"/> was seen opened; false when it already was.</summary>
+        public bool MarkSeen(string scene, string item)
+        {
+            if (!Seen.TryGetValue(scene, out SortedSet<string>? items))
+            {
+                items = new SortedSet<string>(StringComparer.Ordinal);
+                Seen[scene] = items;
+            }
+
+            return items.Add(item);
+        }
+
+        internal void Assign(AlbumData source)
+        {
+            Claimed.Clear();
+            Claimed.UnionWith(source.Claimed);
+            Seen.Clear();
+            foreach (KeyValuePair<string, SortedSet<string>> pair in source.Seen)
+            {
+                Seen[pair.Key] = new SortedSet<string>(pair.Value, StringComparer.Ordinal);
+            }
+
+            LastViewed = source.LastViewed;
+        }
     }
 
     public sealed class DailyData
@@ -306,9 +423,22 @@ namespace Bloomlings.Client.Services.Save
         /// <summary>UTC date <c>yyyy-MM-dd</c> of the last Daily Reward claim, or null.</summary>
         public string? RewardLastClaimUtcDate { get; set; }
 
+        /// <summary>The days in a row with a Daily Reward claim, up to the last claim (analytics).</summary>
         public int RewardStreak { get; set; }
 
+        /// <summary>
+        /// The Daily Reward's steps claimed on <see cref="RewardLastClaimUtcDate"/>, 0–5 (FR-055 as amended on 2026-10-09;
+        /// an older save's one claim of that day counts as step 1).
+        /// </summary>
+        public int RewardClaimed { get; set; }
+
+        /// <summary>UTC date <c>yyyy-MM-dd</c> the Daily Reward card was last opened (Home's "!", spec 005 FR-050), or null.</summary>
+        public string? RewardSeenUtcDate { get; set; }
+
         public string? ChallengeLastCompletedUtcDate { get; set; }
+
+        /// <summary>UTC date <c>yyyy-MM-dd</c> of the last free-booster rewarded ad on Home, or null.</summary>
+        public string? FreeBoosterAdUtcDate { get; set; }
     }
 
     public sealed record CollectionEntry(string PictureId, int PictureVersion, string MappingHash, int LevelNumber);
@@ -323,6 +453,19 @@ namespace Bloomlings.Client.Services.Save
 
         /// <summary>Default animation speed for new levels (FR-069).</summary>
         public bool Speed2x { get; set; }
+
+        /// <summary>
+        /// The symbols mode (spec 006 FR-047): each round material's symbol on cubes, pods and places, for colour-blind
+        /// players. Off by default; the save writes it only while on (<c>settings.symbols</c>, optional).
+        /// </summary>
+        public bool Symbols { get; set; }
+
+        /// <summary>
+        /// The walkers (Settings «Ходоки», the owner, 2026-11-04): <c>classic</c> (today's), <c>creatures</c> (with arms and legs) or
+        /// <c>heroes</c> (the owner's experiment with the real V2 heroes); <c>WalkerKinds.Parse</c> reads it. Classic by default; the
+        /// save writes it only when it is not (<c>settings.walkers</c>, optional; an older save without it is classic).
+        /// </summary>
+        public string Walkers { get; set; } = "classic";
 
         public string Language { get; set; } = "en";
     }

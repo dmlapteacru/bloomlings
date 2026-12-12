@@ -1,0 +1,113 @@
+{
+ "format": "round-proof.v1",
+ "number": 47,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 88375000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 104325000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 117525000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 139275000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 145475000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 162500000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 180575000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 199700000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 213675000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 228100000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 266300000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 274150000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 290500000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 61,
+  "share": 0.61,
+  "wilson95": [
+   0.512,
+   0.7
+  ],
+  "classOfShare": "Normal",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.11,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 2.24,
+   "tight": 0.87
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0021-L0050.md",
+  "notes": []
+ },
+ "engine": {
+  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

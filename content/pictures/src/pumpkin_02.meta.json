@@ -2,17 +2,17 @@
   "finishedLook": {
     "mode": "auto"
   },
-  "height": 13,
+  "height": 15,
   "id": "pumpkin_02",
   "legend": {
+    "f": "leaf",
     "g": "grass",
     "p": "pumpkin",
-    "r": "rib",
     "s": "sky",
     "t": "stem"
   },
   "review": {
-    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); needs a recognizability review (FR-084, SC-015).",
+    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); approved on import by the automated picture checks (FR-084 as amended).",
     "status": "draft"
   },
   "roles": [
@@ -28,11 +28,6 @@
       "roleId": "pumpkin"
     },
     {
-      "colorGroup": "brown_orange",
-      "name": "Ribs",
-      "roleId": "rib"
-    },
-    {
       "colorGroup": "green",
       "name": "Stem",
       "roleId": "stem"
@@ -41,6 +36,11 @@
       "colorGroup": "green",
       "name": "Grass",
       "roleId": "grass"
+    },
+    {
+      "colorGroup": "green",
+      "name": "Leaf",
+      "roleId": "leaf"
     }
   ],
   "source": {
@@ -58,6 +58,6 @@
       "garden"
     ]
   },
-  "version": 1,
-  "width": 13
+  "version": 2,
+  "width": 14
 }

@@ -1,0 +1,477 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2591
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 28,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 2156,
+  "mapping": {
+    "leaf": "leaf",
+    "light": "vine",
+    "shadow": "moss",
+    "sky": "dew"
+  },
+  "mechanics": ["connected_pair", "gate"],
+  "overlays": {
+    "cells": [
+      {
+        "hole": true,
+        "x": 14,
+        "y": 16
+      },
+      {
+        "hole": true,
+        "x": 15,
+        "y": 16
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 16
+      },
+      {
+        "hole": true,
+        "x": 14,
+        "y": 17
+      },
+      {
+        "hole": true,
+        "x": 15,
+        "y": 17
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 17
+      },
+      {
+        "hole": true,
+        "x": 14,
+        "y": 18
+      },
+      {
+        "hole": true,
+        "x": 15,
+        "y": 18
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 18
+      }
+    ]
+  },
+  "picture": {
+    "id": "thimble_cloud_portal",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 13,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 13,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p14",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p15",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p16",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p17",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p18",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p19",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p20",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p21",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p22",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p23",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p24",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p25",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p26",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p27",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p28",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p29",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p30",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p31",
+      "variantId": "leaf"
+    },
+    {
+      "count": 12,
+      "id": "p32",
+      "variantId": "leaf"
+    },
+    {
+      "count": 15,
+      "id": "p33",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p34",
+      "variantId": "leaf"
+    },
+    {
+      "count": 12,
+      "id": "p35",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p36",
+      "variantId": "leaf"
+    },
+    {
+      "count": 12,
+      "id": "p37",
+      "variantId": "leaf"
+    },
+    {
+      "count": 12,
+      "id": "p38",
+      "variantId": "leaf"
+    },
+    {
+      "count": 12,
+      "id": "p39",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p40",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p41",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p42",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p43",
+      "variantId": "moss"
+    },
+    {
+      "count": 13,
+      "id": "p44",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p45",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p46",
+      "variantId": "moss"
+    },
+    {
+      "count": 15,
+      "id": "p47",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p48",
+      "variantId": "moss"
+    },
+    {
+      "count": 13,
+      "id": "p49",
+      "variantId": "moss"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 9,
+      "id": "p50",
+      "variantId": "vine"
+    },
+    {
+      "count": 10,
+      "id": "p51",
+      "variantId": "vine"
+    },
+    {
+      "count": 9,
+      "id": "p52",
+      "variantId": "vine"
+    },
+    {
+      "count": 9,
+      "id": "p53",
+      "variantId": "vine"
+    },
+    {
+      "count": 8,
+      "id": "p54",
+      "variantId": "vine"
+    },
+    {
+      "count": 9,
+      "id": "p55",
+      "variantId": "vine"
+    },
+    {
+      "count": 9,
+      "id": "p56",
+      "variantId": "vine"
+    },
+    {
+      "count": 9,
+      "id": "p57",
+      "variantId": "vine"
+    },
+    {
+      "count": 14,
+      "id": "p58",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p59",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p60",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p61",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p62",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p63",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p64",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p65",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p66",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "18250551432032828292",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 14,
+          "y": 16
+        },
+        {
+          "x": 15,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        },
+        {
+          "x": 14,
+          "y": 17
+        },
+        {
+          "x": 15,
+          "y": 17
+        },
+        {
+          "x": 16,
+          "y": 17
+        },
+        {
+          "x": 14,
+          "y": 18
+        },
+        {
+          "x": 15,
+          "y": 18
+        },
+        {
+          "x": 16,
+          "y": 18
+        }
+      ],
+      "condition": {
+        "count": 2,
+        "kind": "clear_count_adjacent"
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "gate",
+      "type": "gate"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p06", "p11", "p16", "p21", "p26", "p31", "p36", "p41", "p46", "p59", "p64", "p55"],
+      ["p50", "p51", "p52", "p53", "p54", "p56"],
+      ["p02", "p07", "p12", "p17", "p22", "p27", "p32", "p37", "p42", "p47", "p60", "p65", "p57"],
+      ["p03", "p08", "p13", "p18", "p23", "p28", "p33", "p38", "p43", "p48", "p61", "p66"],
+      ["p04", "p09", "p14", "p19", "p24", "p29", "p34", "p39", "p44", "p49", "p62"],
+      ["p05", "p10", "p15", "p20", "p25", "p30", "p35", "p40", "p45", "p58", "p63"]
+    ]
+  }
+}

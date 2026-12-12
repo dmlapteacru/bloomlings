@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Bloomlings.Content.Json;
+using Bloomlings.Core.Definitions;
 using Bloomlings.Core.Variants;
 using Bloomlings.Solver;
 using Newtonsoft.Json.Linq;
@@ -23,12 +24,12 @@ namespace Bloomlings.Generator.Profiles
         {
             const string p = "";
             JObject root = JsonDoc.ParseObject(json, name);
-            JsonDoc.AllowOnly(root, p, "bandId", "levelRange", "boardSize", "picturePool", "structureTargets", "variantCount", "allowedVariants", "mappingConstraints", "entryLayouts", "maxLayerDepth", "allowedMechanics", "stacks", "podCount", "podSize", "work", "bufferPressureTarget", "durationTarget", "hardMode", "solver", "note");
+            JsonDoc.AllowOnly(root, p, "bandId", "levelRange", "boardSize", "picturePool", "structureTargets", "variantCount", "allowedVariants", "mappingConstraints", "entryLayouts", "maxLayerDepth", "allowedMechanics", "stacks", "podCount", "podSize", "work", "bufferPressureTarget", "durationTarget", "hardMode", "solver", "note", "readableMechanics", "pictureMirror");
 
             JObject board = Obj(root, "boardSize", "width", "height");
             JObject pool = Obj(root, "picturePool", "themes");
             JObject structure = Obj(root, "structureTargets", "nestingDepth", "backgroundSharePermille");
-            JObject mapping = Obj(root, "mappingConstraints", "allowRoleMerge");
+            JObject mapping = Obj(root, "mappingConstraints", "allowRoleMerge", "fixedMapping");
             JObject hard = Obj(root, "hardMode", "extraPods", "maxInjections", "hardPressure", "superHardPressure");
             JObject solver = Obj(root, "solver", "nodeBudget", "maxCandidatesPerLevel");
 
@@ -68,6 +69,22 @@ namespace Bloomlings.Generator.Profiles
                 JsonDoc.Int(JsonDoc.Required(solver, "solver", "nodeBudget"), "solver.nodeBudget", min: 100),
                 JsonDoc.Int(JsonDoc.Required(solver, "solver", "maxCandidatesPerLevel"), "solver.maxCandidatesPerLevel", min: 1));
 
+            profile = profile with { ReadableMechanics = JsonDoc.Optional(root, "readableMechanics") is JToken readable && JsonDoc.Bool(readable, "readableMechanics") };
+            if (JsonDoc.Optional(mapping, "fixedMapping") is JToken fixedToken)
+            {
+                var palette = new SortedDictionary<string, VariantId>(StringComparer.Ordinal);
+                foreach (JProperty role in JsonDoc.Object(fixedToken, "mappingConstraints.fixedMapping").Properties())
+                    palette.Add(role.Name, DefinitionJsonVariant(role.Value, "mappingConstraints.fixedMapping." + role.Name));
+                if (palette.Count == 0) throw new ContentFormatException("mappingConstraints.fixedMapping", "an art palette cannot be empty");
+                profile = profile with { FixedMapping = palette };
+            }
+            if (JsonDoc.Optional(root, "pictureMirror") is JToken mirror)
+                profile = profile with { PictureMirror = JsonDoc.String(mirror, "pictureMirror") switch
+                {
+                    "none" => Mirror.None,
+                    "horizontal" => Mirror.Horizontal,
+                    _ => throw new ContentFormatException("pictureMirror", "use none or horizontal; omit for random"),
+                } };
             if (profile.Stacks.Min < 2 || profile.Stacks.Max > 6)
             {
                 throw new ContentFormatException("stacks", "stacks must stay within 2–6");
@@ -80,7 +97,20 @@ namespace Bloomlings.Generator.Profiles
         /// Reads <c>difficulty-thresholds.json</c>: global integer weights per metric, and per-band class thresholds,
         /// because scores grow with level scale while the class is relative to the band (FR-082).
         /// </summary>
-        public static DifficultyThresholds ReadThresholds(string json, string bandId)
+        public static DifficultyThresholds ReadThresholds(string json, string bandId) => Read(json, bandId, big: false)!;
+
+        /// <summary>
+        /// The band's thresholds on the biggest board, 22 × 28: the band entry's optional <c>big</c> object, toward which a
+        /// big board's thresholds grow with its cells (<see cref="BandGuidelines.ThresholdsFor"/>). Null when the band has
+        /// none (it keeps its own on every board).
+        /// </summary>
+        public static DifficultyThresholds? ReadBigThresholds(string json, string bandId) => Read(json, bandId, big: true);
+
+        /// <summary>The thresholds that apply in the band to a board of <paramref name="cells"/> cells.</summary>
+        public static DifficultyThresholds ReadThresholdsFor(string json, string bandId, int cells) =>
+            BandGuidelines.ThresholdsFor(ReadThresholds(json, bandId), ReadBigThresholds(json, bandId), cells);
+
+        private static DifficultyThresholds? Read(string json, string bandId, bool big)
         {
             JObject root = JsonDoc.ParseObject(json, "difficulty-thresholds");
             JsonDoc.AllowOnly(root, string.Empty, "weights", "bands", "note");
@@ -91,10 +121,24 @@ namespace Bloomlings.Generator.Profiles
             }
 
             JObject bands = JsonDoc.Object(JsonDoc.Required(root, string.Empty, "bands"), "bands");
-            JObject band = JsonDoc.Object(bands[bandId] ?? throw new ContentFormatException("bands." + bandId, "no thresholds for this band"), "bands." + bandId);
-            JsonDoc.AllowOnly(band, "bands." + bandId, "hardMin", "superHardMin");
-            int hardMin = JsonDoc.Int(JsonDoc.Required(band, "bands." + bandId, "hardMin"), "hardMin", min: 0);
-            int superHardMin = JsonDoc.Int(JsonDoc.Required(band, "bands." + bandId, "superHardMin"), "superHardMin", min: hardMin);
+            string path = "bands." + bandId;
+            JObject band = JsonDoc.Object(bands[bandId] ?? throw new ContentFormatException(path, "no thresholds for this band"), path);
+            JsonDoc.AllowOnly(band, path, "hardMin", "superHardMin", "big");
+            if (big)
+            {
+                JToken? token = JsonDoc.Optional(band, "big");
+                if (token == null)
+                {
+                    return null;
+                }
+
+                path += ".big";
+                band = JsonDoc.Object(token, path);
+                JsonDoc.AllowOnly(band, path, "hardMin", "superHardMin");
+            }
+
+            int hardMin = JsonDoc.Int(JsonDoc.Required(band, path, "hardMin"), path + ".hardMin", min: 0);
+            int superHardMin = JsonDoc.Int(JsonDoc.Required(band, path, "superHardMin"), path + ".superHardMin", min: hardMin);
             return new DifficultyThresholds(weights, hardMin, superHardMin);
         }
 

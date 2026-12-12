@@ -1,73 +1,113 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using Bloomlings.Client.Art;
 using Bloomlings.Client.UI;
+using Bloomlings.Client.UI.Design;
 using Bloomlings.Core.Simulation;
+using Bloomlings.Core.Slots;
+using Bloomlings.Core.Variants;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Bloomlings.Client.UI.Localization;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
+using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
 
 namespace Bloomlings.Client.UI.Screens
 {
     /// <summary>
-    /// The Jam screen (FR-027, T051, T121). It covers only the bottom of the screen, so the board stays visible. It lists
-    /// the eligible boosters the player owns or can afford with Petals (the rewarded rescue joins with US6) and
-    /// Restart. It never opens the Store.
+    /// One Waiting Slot as the jam card shows it (spec 005 §4.3, <c>ui.jam.slots</c>): a pod's variant and its count
+    /// (<see cref="SlotPlateState.Working"/>; a null variant is a mystery pod), a free slot
+    /// (<see cref="SlotPlateState.Empty"/>) or a locked one (<see cref="SlotPlateState.Locked"/>).
     /// </summary>
+    /// <param name="Material">A round level's pod material (spec 006, <c>RoundMaterial.Index</c>): its plain tile shows
+    /// instead of the variant's, with its symbol when <paramref name="Symbols"/>; -1 for a legacy pod.</param>
+    public sealed record JamSlot(SlotPlateState State, VariantId? Variant, int Count, int Material = -1, bool Symbols = false);
+
+    /// <summary>Compact jam window: actual slot snapshot, eligible recoveries on one divided tray, secondary Restart.</summary>
     public sealed class JamScreen : MonoBehaviour
     {
-        private GameObject _root = null!;
-        private TextMeshProUGUI _title = null!;
-        private RectTransform _options = null!;
+        /// <summary>The title's letters fill at most this share of its box's height (the playtest's <c>EndCards.TitleFill</c>).</summary>
+        private const float TitleFill = 0.68f;
+
+        private RectTransform _host = null!;
+        private TextMeshProUGUI _probe = null!;
+        private GameObject? _card;
+        private Action _onRestart = () => { };
         private Action<Recovery> _onRecovery = _ => { };
 
-        public static JamScreen Create(Transform parent, Action onRestart, Action<Recovery> onRecovery)
+        public bool IsOpen => _host.gameObject.activeSelf;
+
+        /// <param name="tapThrough">
+        /// The gameplay top bar: the scrim lets taps through over it, so Pause stays usable while the card shows (spec 005
+        /// FR-002); null: the scrim takes every tap.
+        /// </param>
+        public static JamScreen Create(Transform parent, Action onRestart, Action<Recovery> onRecovery, RectTransform? tapThrough = null)
         {
-            Image panel = UiFactory.CreateImage("JamScreen", parent, Art.ProceduralSprites.RoundedSquare, UiTheme.Panel, raycast: true);
-            UiFactory.Place(panel.rectTransform, 0.05f, 0.03f, 0.95f, 0.30f);
-            var screen = panel.gameObject.AddComponent<JamScreen>();
-            screen._root = panel.gameObject;
+            // The card is built on each Show (its height follows the choices); the scrim keeps the screen in its place.
+            Image scrim = UiFactory.CreateImage("JamScreen", parent, null, UiTheme.PanelShade, raycast: true);
+            RectTransform host = UiFactory.Stretch(scrim.rectTransform);
+            scrim.gameObject.AddComponent<RaycastHole>().Hole = tapThrough;
+            var screen = host.gameObject.AddComponent<JamScreen>();
+            screen._host = host;
+            screen._onRestart = onRestart;
             screen._onRecovery = onRecovery;
-            screen._title = UiFactory.CreateText("Title", panel.transform, Loc.T("jam.title"), 64f, UiTheme.Warning);
-            UiFactory.Place(screen._title.rectTransform, 0f, 0.74f, 1f, 0.96f);
-            screen._options = UiFactory.Place(UiFactory.CreateRect("Recoveries", panel.transform), 0.05f, 0.40f, 0.95f, 0.72f);
-            Button restart = UiFactory.CreateButton("Restart", panel.transform, Loc.T("common.restart"), UiTheme.Text, onRestart);
-            UiFactory.Place((RectTransform)restart.transform, 0.25f, 0.06f, 0.75f, 0.34f);
-            panel.gameObject.SetActive(false);
+
+            // Measures the subtitle's lines; it never shows.
+            screen._probe = UiKit.Label("Probe", host, string.Empty, T.Body, Color.clear);
+            host.gameObject.SetActive(false);
             return screen;
         }
 
         /// <param name="recoveries">Only the recoveries the player can use now: owned, or affordable with Petals (FR-027).</param>
-        /// <param name="label">The button text, e.g. "Extra Slot ×1" or "Shuffle 40 ✿".</param>
-        /// <param name="rescue">The rewarded rescue (a free booster use, once per attempt), or null when not offered.</param>
-        public void Show(bool stuck, IReadOnlyList<Recovery> recoveries, Func<Recovery, string>? label = null, (string Label, Action Watch)? rescue = null)
+        /// <param name="cost">A recovery's cost pill: ×N charges, or the lotus and its price; null shows none.</param>
+        /// <param name="slots">The Waiting Slots' contents, left to right (<see cref="SlotsOf"/>).</param>
+        /// <param name="rescue">The rewarded rescue (a free use of that booster, once per attempt), or null when not offered.</param>
+        public void Show(bool stuck, IReadOnlyList<Recovery> recoveries, Func<Recovery, Cost?> cost, IReadOnlyList<JamSlot> slots, (Recovery Booster, Action Watch)? rescue = null)
         {
-            label ??= Label;
-            _title.text = stuck ? Loc.T("jam.stuck") : Loc.T("jam.title");
-            for (int i = _options.childCount - 1; i >= 0; i--)
+            if (_card != null)
             {
-                Destroy(_options.GetChild(i).gameObject);
+                Destroy(_card);
+                _card = null;
             }
 
-            int count = recoveries.Count + (rescue.HasValue ? 1 : 0);
-            float width = count == 0 ? 0f : 1f / count;
-            for (int i = 0; i < recoveries.Count; i++)
-            {
-                Recovery recovery = recoveries[i];
-                Button button = UiFactory.CreateButton(recovery.ToString(), _options, label(recovery), UiTheme.Accent, () => _onRecovery(recovery), 40f);
-                UiFactory.Place((RectTransform)button.transform, (i * width) + 0.01f, 0f, ((i + 1) * width) - 0.01f, 1f);
-            }
-
-            if (rescue.HasValue)
-            {
-                Button watch = UiFactory.CreateButton("Rescue", _options, rescue.Value.Label, UiTheme.Warning, rescue.Value.Watch, 36f);
-                UiFactory.Place((RectTransform)watch.transform, (recoveries.Count * width) + 0.01f, 0f, 0.99f, 1f);
-            }
-
-            _root.SetActive(true);
+            _host.gameObject.SetActive(true);
+            Build(stuck, recoveries, cost, slots, rescue);
         }
 
-        public void Hide() => _root.SetActive(false);
+        public void Hide() => _host.gameObject.SetActive(false);
+
+        /// <summary>The Waiting Slots of <paramref name="view"/> as the card shows them: every present slot, left to right.</summary>
+        public static IReadOnlyList<JamSlot> SlotsOf(LevelView view)
+        {
+            var slots = new List<JamSlot>();
+            for (int i = 0; i < view.SlotCapacity; i++)
+            {
+                SlotState state = view.SlotStateOf(i);
+                if (state == SlotState.Absent)
+                {
+                    continue;
+                }
+
+                string? pod = state == SlotState.Locked ? null : view.PodInSlot(i);
+                if (state == SlotState.Locked)
+                {
+                    slots.Add(new JamSlot(SlotPlateState.Locked, null, 0));
+                }
+                else if (pod == null)
+                {
+                    slots.Add(new JamSlot(SlotPlateState.Empty, null, 0));
+                }
+                else
+                {
+                    PodInfo info = view.Pod(pod);
+                    slots.Add(new JamSlot(SlotPlateState.Working, info.Variant, info.Remaining));
+                }
+            }
+
+            return slots;
+        }
 
         public static string Label(Recovery recovery) => recovery switch
         {
@@ -76,5 +116,131 @@ namespace Bloomlings.Client.UI.Screens
             Recovery.Return => Loc.T("booster.return"),
             _ => Loc.T("booster.bloom_burst"),
         };
+
+        private static string Id(Recovery recovery) => recovery switch
+        {
+            Recovery.ExtraSlot => "extra_slot",
+            Recovery.Shuffle => "shuffle",
+            Recovery.Return => "return",
+            _ => "bloom_burst",
+        };
+
+        /// <summary>The color of a recovery's choice, as on the reference's jam card: Extra Slot and Shuffle green, Return and Bloom Burst blue.</summary>
+        private static ColorSet ChoiceSet(string boosterId) => boosterId == "extra_slot" || boosterId == "shuffle" ? GardenLook.Green : GardenLook.Blue;
+
+        private void Build(bool stuck, IReadOnlyList<Recovery> recoveries, Func<Recovery, Cost?> cost, IReadOnlyList<JamSlot> slots, (Recovery Booster, Action Watch)? rescue)
+        {
+            var choices = new List<(string Id, ColorSet Set, string Label, Cost? Cost, Action Action)>();
+            foreach (Recovery recovery in recoveries)
+            {
+                Recovery chosen = recovery;
+                string id = Id(recovery);
+                Cost? recoveryCost = cost(recovery);
+                string label = recoveryCost.HasValue && recoveryCost.Value.Kind == CostKind.Petals && recovery != Recovery.BloomBurst
+                    ? Loc.F("store.booster_quantity", Label(recovery), 3)
+                    : Label(recovery);
+                choices.Add((id, ChoiceSet(id), label, recoveryCost, () => _onRecovery(chosen)));
+            }
+
+            if (rescue.HasValue)
+            {
+                // The free rescue: a green choice with the clapperboard's Free pill (a rewarded ad, spec 005 FR-051).
+                choices.Add((Id(rescue.Value.Booster), GardenLook.Green, Label(rescue.Value.Booster), Cost.Free, rescue.Value.Watch));
+            }
+
+            (float w, float h, Insets insets) = UiKit.ScreenFrame();
+            JamCardRegions r = ScreenLayout.JamCard(w, h, insets, choices.Count, hasClose: false);
+            float k = Mathf.Min(1f, r.Scale);
+            Box cardBox = r.Card;
+
+            // The popups' wooden frame (spec 005 FR-045; no corner sprigs since FR-049) that pops in (motion.pop); everything
+            // on it pops with it.
+            Image card = UiKit.CardFrame("Card", _host);
+            UiKit.PlaceScreen(card.rectTransform, cardBox);
+            card.gameObject.AddComponent<PopMotion>();
+            _card = card.gameObject;
+            CardStackMember member=_host.GetComponent<CardStackMember>() ?? _host.gameObject.AddComponent<CardStackMember>();member.Surface=_card;member.Shade=_host.GetComponent<Image>();
+
+            // The title in ink.title (its letters about 0.68 of its box tall, as the reference's "No More Space!"), and the
+            // subtitle in up to two balanced lines.
+            WoodSignView header=UiKit.WoodSign("Title",card.transform,stuck?Loc.T("jam.stuck"):Loc.T("jam.title"),PopupDesign.Title,SignDecor.None);
+            UiKit.PlaceBox((RectTransform)header.transform,r.Title.Inset(-r.W*.025f,0),cardBox);
+            Box subtitle = UiKit.ToLocal(r.Subtitle, cardBox);
+            float bodySize = UiKit.Units(T.Body.Size) * k;
+            List<string> lines = UiKit.BalancedLines(_probe, stuck ? Loc.T("jam.stuck_subtitle") : Loc.T("jam.subtitle"), bodySize, subtitle.Width);
+            float line = Mathf.Min(bodySize * 1.25f, subtitle.Height / Mathf.Max(1, lines.Count));
+            float first = subtitle.CenterY - (line * (lines.Count - 1) / 2f);
+            for (int i = 0; i < lines.Count; i++)
+            {
+                TextMeshProUGUI label = UiKit.KitLabel("Subtitle" + i.ToString(CultureInfo.InvariantCulture), card.transform, lines[i], T.Body, TextLook.Plain(C.InkBrownSoft));
+                KitText.Place(label, T.Body, subtitle.CenterX, first + (i * line), bodySize, subtitle.Width);
+            }
+
+            // The slots' contents, as in the reference's inset well.
+            Image well = UiKit.Well("Slots", card.transform, Mathf.Min(36f, r.Well.Height / Mathf.Max(0.0001f, UiKit.PixelsPerUnit) * 0.2f));
+            UiKit.PlaceBox(well.rectTransform, r.Well, cardBox);
+            SlotRow(well.rectTransform, r, slots);
+
+            for(int i=0;i<choices.Count;i++)
+            {
+                (string id,ColorSet set,string label,Cost? price,Action action)=choices[i];Box cell=r.Choices[i];
+                Image touch=UiFactory.CreateImage(id,card.transform,null,Color.clear,raycast:true);UiKit.PlaceBox(touch.rectTransform,cell,cardBox);
+                UiKit.FramedTile(BoxLayout.On(touch.rectTransform),touch.transform,.16f);UiKit.TapTarget(touch,action,press:true);
+                Image icon=UiKit.BoosterIcon("Icon",touch.transform,id);UiKit.PlaceBox(icon.rectTransform,PopupDesign.RecoveryIcon(cell),cell);
+                TextMeshProUGUI text=UiKit.Label("Label",touch.transform,label,PopupDesign.Label,UiTheme.Of(C.InkBrown),look:TextLook.Plain(C.InkBrown));UiKit.PlaceBox(text.rectTransform,PopupDesign.RecoveryLabel(cell),cell);
+                if(price.HasValue)
+                {
+                    CostPillView pill=UiKit.CostPill("Use",touch.transform,price.Value,button:true);pill.SetChargeIcon(GardenLook.BoosterIcon(id));
+                    UiKit.PlaceBox((RectTransform)pill.transform,price.Value.Kind==CostKind.Petals ? ProfileGameDesign.PurchaseFace(r.CostPills[i]) : r.CostPills[i],cell);
+                }
+            }
+
+            // Restart: a cream button with ⟳, as on the reference's jam card.
+            Button restart = UiKit.SecondaryButton("Restart", card.transform, Loc.T("common.restart"), _onRestart, "ui.restart", PrimaryActionDesign.Type(T.Button));
+            UiKit.PlaceBox((RectTransform)restart.transform, r.Restart, cardBox);
+        }
+
+        /// <summary>
+        /// The Waiting Slots' contents in the well (<see cref="JamCardRegions.WellCell"/>; the playtest's
+        /// <c>EndCards.SlotContents</c>): each pod's sticker tile with its count below it, a free slot as a small dashed
+        /// plate, a locked one with its padlock.
+        /// </summary>
+        private static void SlotRow(RectTransform well, JamCardRegions r, IReadOnlyList<JamSlot> slots)
+        {
+            for (int i = 0; i < slots.Count; i++)
+            {
+                JamSlot slot = slots[i];
+                string index = i.ToString(CultureInfo.InvariantCulture);
+                (Box tileBox, Box countBox) = r.WellCell(i, slots.Count);
+                if (slot.State == SlotPlateState.Working)
+                {
+                    if (slot.Material >= 0)
+                    {
+                        // A round pod: its material's plain tile (spec 006 FR-041, FR-047).
+                        int material = slot.Material;
+                        bool symbols = slot.Symbols;
+                        Image round = UiFactory.CreateImage("Tile" + index, well, null, Color.white);
+                        UiKit.PlaceBox(round.rectTransform, tileBox, r.Well);
+                        PictureFit.On(round, (w, h) => RoundSprites.PodCube(material, RoundPodLook.Placed, symbols, Math.Min(w, h)), square: true);
+                    }
+                    else
+                    {
+                        CandyTileView tile = UiKit.CandyTile("Tile" + index, well, slot.Variant, TileStyle.Sticker);
+                        UiKit.PlaceBox((RectTransform)tile.transform, tileBox, r.Well);
+                    }
+
+                    TextMeshProUGUI count = UiKit.KitLabel("Count" + index, well, slot.Count.ToString(CultureInfo.InvariantCulture), T.Count, TextLook.Plain(C.InkBrown));
+                    Box local = UiKit.ToLocal(countBox, r.Well);
+                    float digits = Mathf.Min(local.Height * 0.9f, UiKit.ToLocal(tileBox, r.Well).Height * 0.42f);
+                    UiKit.PlaceCount(count, Box.FromCenter(local.CenterX, local.Top + (digits * 0.62f), local.Width, digits), false, 1f);
+                }
+                else
+                {
+                    SlotPlateView plate = UiKit.SlotPlate("Slot" + index, well);
+                    plate.Show(slot.State == SlotPlateState.Locked ? SlotPlateState.Locked : SlotPlateState.Empty);
+                    UiKit.PlaceBox((RectTransform)plate.transform, tileBox, r.Well);
+                }
+            }
+        }
     }
 }

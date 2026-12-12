@@ -1,0 +1,215 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2777
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 144,
+  "locks": [
+    {
+      "keyId": "k1",
+      "target": {
+        "id": "p26",
+        "kind": "pod"
+      }
+    }
+  ],
+  "mapping": {
+    "leaf": "leaf",
+    "light": "vine",
+    "shadow": "moss",
+    "sky": "dew",
+    "wood": "acorn"
+  },
+  "mechanics": ["locked_pod", "stone"],
+  "overlays": {
+    "cells": [
+      {
+        "stone": true,
+        "x": 2,
+        "y": 10
+      },
+      {
+        "stone": true,
+        "x": 1,
+        "y": 11
+      },
+      {
+        "keyId": "k1",
+        "x": 15,
+        "y": 14
+      },
+      {
+        "stone": true,
+        "x": 2,
+        "y": 16
+      },
+      {
+        "stone": true,
+        "x": 7,
+        "y": 19
+      }
+    ]
+  },
+  "picture": {
+    "id": "maple_syrup_jug",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 10,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p14",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p15",
+      "variantId": "acorn"
+    },
+    {
+      "count": 19,
+      "id": "p16",
+      "variantId": "acorn"
+    },
+    {
+      "count": 18,
+      "id": "p17",
+      "variantId": "acorn"
+    },
+    {
+      "count": 19,
+      "id": "p18",
+      "variantId": "acorn"
+    },
+    {
+      "count": 13,
+      "id": "p19",
+      "variantId": "vine"
+    },
+    {
+      "count": 12,
+      "id": "p20",
+      "variantId": "vine"
+    },
+    {
+      "count": 12,
+      "id": "p21",
+      "variantId": "vine"
+    },
+    {
+      "count": 14,
+      "id": "p22",
+      "variantId": "vine"
+    },
+    {
+      "count": 10,
+      "id": "p23",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p24",
+      "variantId": "leaf"
+    },
+    {
+      "count": 9,
+      "id": "p25",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p26",
+      "lockKeyId": "k1",
+      "variantId": "moss"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "4334673761914223009",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p06", "p11", "p20", "p26"],
+      ["p15", "p16", "p17", "p18", "p19", "p21"],
+      ["p02", "p07", "p12", "p22"],
+      ["p03", "p08", "p13", "p23"],
+      ["p04", "p09", "p14", "p24"],
+      ["p05", "p10", "p25"]
+    ]
+  }
+}

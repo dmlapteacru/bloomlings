@@ -1,0 +1,399 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2978
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 11,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 2038,
+  "mapping": {
+    "light": "vine",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["environment_2", "layered_tile"],
+  "overlays": {
+    "cells": [
+      {
+        "layersBelow": ["vine"],
+        "x": 14,
+        "y": 1
+      },
+      {
+        "layersBelow": ["flower", "vine"],
+        "x": 6,
+        "y": 2
+      },
+      {
+        "layersBelow": ["flower"],
+        "x": 16,
+        "y": 3
+      },
+      {
+        "layersBelow": ["wood"],
+        "x": 11,
+        "y": 5
+      },
+      {
+        "layersBelow": ["dew"],
+        "x": 13,
+        "y": 7
+      },
+      {
+        "layersBelow": ["vine"],
+        "x": 14,
+        "y": 7
+      },
+      {
+        "layersBelow": ["flower", "vine"],
+        "x": 2,
+        "y": 8
+      },
+      {
+        "layersBelow": ["dew"],
+        "x": 7,
+        "y": 10
+      },
+      {
+        "layersBelow": ["vine"],
+        "x": 14,
+        "y": 11
+      },
+      {
+        "layersBelow": ["wood", "vine"],
+        "x": 11,
+        "y": 12
+      },
+      {
+        "layersBelow": ["dew"],
+        "x": 19,
+        "y": 13
+      },
+      {
+        "layersBelow": ["wood"],
+        "x": 19,
+        "y": 16
+      },
+      {
+        "layersBelow": ["vine"],
+        "x": 5,
+        "y": 20
+      },
+      {
+        "layersBelow": ["wood"],
+        "x": 12,
+        "y": 20
+      },
+      {
+        "layersBelow": ["vine"],
+        "x": 18,
+        "y": 20
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 21
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 21
+      },
+      {
+        "hole": true,
+        "x": 13,
+        "y": 21
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 22
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 22
+      },
+      {
+        "hole": true,
+        "x": 13,
+        "y": 22
+      },
+      {
+        "layersBelow": ["dew"],
+        "x": 1,
+        "y": 23
+      },
+      {
+        "layersBelow": ["flower", "wood"],
+        "x": 7,
+        "y": 23
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 23
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 23
+      },
+      {
+        "hole": true,
+        "x": 13,
+        "y": 23
+      },
+      {
+        "layersBelow": ["wood", "dew"],
+        "x": 10,
+        "y": 24
+      },
+      {
+        "layersBelow": ["vine"],
+        "x": 1,
+        "y": 25
+      },
+      {
+        "layersBelow": ["flower"],
+        "x": 10,
+        "y": 25
+      }
+    ]
+  },
+  "picture": {
+    "id": "conch_shell_clockwork",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 27,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 28,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 28,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 27,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 28,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 28,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p11",
+      "variantId": "flower"
+    },
+    {
+      "count": 19,
+      "id": "p12",
+      "variantId": "flower"
+    },
+    {
+      "count": 18,
+      "id": "p13",
+      "variantId": "flower"
+    },
+    {
+      "count": 18,
+      "id": "p14",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p15",
+      "variantId": "flower"
+    },
+    {
+      "count": 18,
+      "id": "p16",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p17",
+      "variantId": "flower"
+    },
+    {
+      "count": 19,
+      "id": "p18",
+      "variantId": "flower"
+    },
+    {
+      "count": 20,
+      "id": "p19",
+      "variantId": "wood"
+    },
+    {
+      "count": 22,
+      "id": "p20",
+      "variantId": "wood"
+    },
+    {
+      "count": 22,
+      "id": "p21",
+      "variantId": "wood"
+    },
+    {
+      "count": 21,
+      "id": "p22",
+      "variantId": "wood"
+    },
+    {
+      "count": 16,
+      "id": "p23",
+      "variantId": "vine"
+    },
+    {
+      "count": 16,
+      "id": "p24",
+      "variantId": "vine"
+    },
+    {
+      "count": 17,
+      "id": "p25",
+      "variantId": "vine"
+    },
+    {
+      "count": 17,
+      "id": "p26",
+      "variantId": "vine"
+    },
+    {
+      "count": 10,
+      "id": "p27",
+      "variantId": "wood"
+    },
+    {
+      "count": 5,
+      "id": "p28",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "4294284360011706423",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 21
+        },
+        {
+          "x": 12,
+          "y": 21
+        },
+        {
+          "x": 13,
+          "y": 21
+        },
+        {
+          "x": 11,
+          "y": 22
+        },
+        {
+          "x": 12,
+          "y": 22
+        },
+        {
+          "x": 13,
+          "y": 22
+        },
+        {
+          "x": 11,
+          "y": 23
+        },
+        {
+          "x": 12,
+          "y": 23
+        },
+        {
+          "x": 13,
+          "y": 23
+        }
+      ],
+      "condition": {
+        "kind": "clear_region",
+        "regionCells": [
+          {
+            "x": 11,
+            "y": 20
+          },
+          {
+            "x": 10,
+            "y": 21
+          },
+          {
+            "x": 11,
+            "y": 19
+          },
+          {
+            "x": 10,
+            "y": 20
+          }
+        ]
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "statue",
+      "type": "statue"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p03", "p05", "p07", "p09", "p11", "p13", "p15", "p17", "p28", "p24", "p27"],
+      ["p19", "p20", "p21", "p22", "p23", "p25"],
+      ["p02", "p04", "p06", "p08", "p10", "p12", "p14", "p16", "p18", "p26"]
+    ]
+  }
+}

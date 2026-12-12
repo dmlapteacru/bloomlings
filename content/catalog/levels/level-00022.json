@@ -1,0 +1,137 @@
+{
+  "boardLook": "peek",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2586
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 22,
+  "locks": [
+    {
+      "keyId": "k1",
+      "target": {
+        "id": "p15",
+        "kind": "pod"
+      }
+    }
+  ],
+  "mapping": {
+    "leaf": "leaf",
+    "petal": "violet_bud",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["locked_pod"],
+  "overlays": {
+    "cells": [
+      {
+        "keyId": "k1",
+        "x": 2,
+        "y": 16
+      }
+    ]
+  },
+  "picture": {
+    "id": "leaf_pinwheel",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 15,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 18,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 18,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 32,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p10",
+      "variantId": "leaf"
+    },
+    {
+      "count": 21,
+      "id": "p11",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p12",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p13",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 22,
+      "id": "p14",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p15",
+      "lockKeyId": "k1",
+      "variantId": "wood"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "9663606156434189251",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p04", "p07", "p15"],
+      ["p10", "p11", "p12", "p13", "p14"],
+      ["p02", "p05", "p08"],
+      ["p03", "p06", "p09"]
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "boardLook": "peek",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 1665
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 12,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.1",
+  "levelNumber": 210,
+  "mapping": {
+    "leaf": "leaf",
+    "light": "vine",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["mystery_tile"],
+  "overlays": {
+    "cells": [
+      {
+        "mystery": true,
+        "x": 10,
+        "y": 6
+      },
+      {
+        "mystery": true,
+        "x": 1,
+        "y": 11
+      }
+    ]
+  },
+  "picture": {
+    "id": "hurdy_gurdy",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 14,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p09",
+      "variantId": "leaf"
+    },
+    {
+      "count": 10,
+      "id": "p10",
+      "variantId": "leaf"
+    },
+    {
+      "count": 8,
+      "id": "p11",
+      "variantId": "leaf"
+    },
+    {
+      "count": 8,
+      "id": "p12",
+      "variantId": "wood"
+    },
+    {
+      "count": 11,
+      "id": "p13",
+      "variantId": "wood"
+    },
+    {
+      "count": 11,
+      "id": "p14",
+      "variantId": "wood"
+    },
+    {
+      "count": 10,
+      "id": "p15",
+      "variantId": "wood"
+    },
+    {
+      "count": 5,
+      "id": "p16",
+      "variantId": "flower"
+    },
+    {
+      "count": 5,
+      "id": "p17",
+      "variantId": "vine"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "7767430603878429952",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p05", "p03", "p07", "p09"],
+      ["p01", "p02", "p12", "p13", "p14", "p15", "p16", "p10"],
+      ["p04", "p08", "p11"],
+      ["p17"],
+      ["p06"]
+    ]
+  }
+}

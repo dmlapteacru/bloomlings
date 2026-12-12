@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using Bloomlings.Client.Art;
+using Bloomlings.Client.UI.Design;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Bloomlings.Client.UI.Screens
+{
+    /// <summary>Renders the shared shop composition as real uGUI images, text and buttons.</summary>
+    public static class ShopBodyView
+    {
+        public static void Draw(Transform parent, Box parentBox, IReadOnlyList<ShopVisual> nodes, Func<string, StoreItem?> item, Action<StoreItem> tap)
+        {
+            foreach (ShopVisual n in nodes)
+            {
+                if (n.Kind == ShopVisualKind.Text) { Text(parent, parentBox, n); continue; }
+                if (n.Kind == ShopVisualKind.Sprite)
+                {
+                    Sprite? sprite = n.Value.StartsWith("icon/", StringComparison.Ordinal) ? OwnerArt.Icon(n.Value.Substring(5)) : ShopArt.Get(n.Value);
+                    if (sprite == null) continue;
+                    Image art = UiFactory.CreateImage("ShopArt", parent, sprite, n.Tint.HasValue ? UiTheme.Of(n.Tint.Value) : Color.white);
+                    art.preserveAspect = true;
+                    UiKit.PlaceBox(art.rectTransform, n.Box, parentBox);
+                    continue;
+                }
+                bool painted = n.Kind == ShopVisualKind.Button && !n.Dark;
+                Image surface = UiFactory.CreateImage("Shop" + n.Kind, parent, painted ? ShopArt.Get("shop/price-button") : null, Color.white, n.Kind == ShopVisualKind.Button);
+                if (painted) surface.pixelsPerUnitMultiplier = 190f / (n.Box.Height / UiKit.PixelsPerUnit * 0.4f);
+                ShopVisualKind surfaceKind = n.Kind == ShopVisualKind.Button && n.Dark ? ShopVisualKind.Well : n.Kind;
+                if (!painted) PictureFit.On(surface, (w, h) => ProceduralSprites.Picture("shop.surface/" + surfaceKind + "/" + n.Group, w, h, (rw, rh) => ShopBodyDesign.Surface(surfaceKind, rw, rh, n.Group)));
+                UiKit.PlaceBox(surface.rectTransform, n.Box, parentBox);
+                if (n.Kind != ShopVisualKind.Button) continue;
+                StoreItem? offer = item(n.Id);
+                if (offer == null) continue;
+                Button button = surface.gameObject.AddComponent<Button>();
+                button.targetGraphic = surface;
+                button.transition = Selectable.Transition.None;
+                button.interactable = offer.Enabled || offer.PreviewOnly;
+                if (button.interactable)
+                {
+                    StoreItem chosen = offer;
+                    button.onClick.AddListener(() => tap(chosen));
+                    surface.gameObject.AddComponent<PressMotion>();
+                }
+                else surface.gameObject.AddComponent<CanvasGroup>().alpha = 0.55f;
+                Box textBox = ShopBodyDesign.ButtonLabel(n.Box, n.Dark);
+                if (n.Dark)
+                {
+                    Image petals = UiKit.PetalIcon("Petals", surface.transform);
+                    Box icon = ShopBodyDesign.ButtonPetal(n.Box);
+                    UiKit.PlaceBox(petals.rectTransform, icon, n.Box);
+                }
+                Text(surface.transform, n.Box, n with { Kind = ShopVisualKind.Text, Box = textBox, Look = ShopBodyDesign.LookFor(n) });
+                float min = DesignTokens.Size.TouchMin * DesignTokens.ScaleFor(UiKit.ScreenBox().Width, UiKit.ScreenBox().Height);
+                Image hit = UiFactory.CreateImage("Touch", surface.transform, null, Color.clear, raycast: true);
+                UiKit.PlaceBox(hit.rectTransform, Box.FromCenter(n.Box.CenterX, n.Box.CenterY, Math.Max(n.Box.Width, min), Math.Max(n.Box.Height, min)), n.Box);
+            }
+        }
+        private static void Text(Transform parent, Box parentBox, ShopVisual n)
+        {
+            TypeStyle type = n.Type ?? ShopBodyDesign.Title;
+            TextLook look = ShopBodyDesign.LookFor(n);
+            TextMeshProUGUI label = UiKit.Label("ShopLabel", parent, n.Value, type, UiTheme.Of(look.FillTop), look: look);
+            float pixels = Math.Min(type.Size * DesignTokens.ScaleFor(UiKit.ScreenBox().Width, UiKit.ScreenBox().Height), n.Box.Height * 0.79f);
+            label.fontSizeMax = pixels / UiKit.PixelsPerUnit;
+            label.fontSize = label.fontSizeMax;
+            label.fontSizeMin = Math.Min(label.fontSizeMax, 14f);
+            UiKit.PlaceBox(label.rectTransform, n.Box, parentBox);
+            label.rectTransform.localEulerAngles = new Vector3(0, 0, -n.Angle);
+        }
+    }
+}

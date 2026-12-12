@@ -1,0 +1,51 @@
+{
+ "inputs": {
+  "01_home_bg_back.png": "bbcc62502d5a2b0dfb2671ae8f9d0baeeba12b13f1d74439b08184b2b453c0f8",
+  "fountain basin (the owner's chat picture of 2026-10-08, 1448 x 1086)": "812e892037442319e7716d9ae75e6035ecf871ce04bb0a96f119ee3b0f571188",
+  "lotus (the owner's chat picture of 2026-10-08, 1448 x 1086)": "00f21b2d476d6a7f6e4da4aa925532ed61a421766d4f6c082be1fa365b07d53b",
+  "front bushes (the owner's chat picture of 2026-10-08, 1448 x 1086)": "4279554796a217a6327e637c94f4c60ad9363bf9976057f86d21342e86886e13",
+  "04_home_soft_shadow.png": "842696d90d0b83b6f8dd3b578691e469436df4a22224c65034833c72f308130f",
+  "exec-983ceaac-fe39-4db8-9b6e-d7f73087907a.png": "7eec67cca10df992b5aac1c8c5275659619bbd2a3efd75946fdc921910ea62a4",
+  "exec-2797d1b5-caa0-4d5d-aa3c-289845d6aaac.png": "b8027702908af474ba86d794ca174c15a2605da30398bb0d2ac9177e4d56a6c5",
+  "exec-e12f6e01-46a9-40a9-b22e-f9111488e8c5.png": "66e3fe0d38c317961258b36b548e9d563967f5222cb0f06388ad6ce186fd667d",
+  "exec-7a7dae9c-bed5-4994-a961-89633ef450bf.png": "8936041a2a09962f512341310dc97bb46fc123536ff9380a7cac1de7e8426442",
+  "exec-c8074ca1-56dd-433f-b12e-c6ab6ac7f4fe.png": "8d449ddd358dcca438e35d5d835a307a0860655e76f07ae985acf20f94cb862e",
+  "exec-539c0066-af90-446e-8e17-76ac14b934ff.png": "a0b3a99ef17c6fc05aed27e63a63116dab4758e4aad1e70152be741c8dfe6c3a",
+  "exec-f21dfaff-4d17-4e81-9fdc-e2500d83ea04.png": "4b7f8140bfa2d0e19f34282c77120e438fd29489a1d862d074af38328e52a72c"
+ },
+ "saturation": {
+  "factor": 1,
+  "heroesMean": 0.6602,
+  "share": null,
+  "note": "colors as delivered since 2026-10-08 (spec 005 FR-031 as changed by the owner); it was x0.738 to 70% of the heroes"
+ },
+ "data": "client/Assets/Bloomlings/UI/Design/HomeLayersData.cs",
+ "dataSha256": "23c9506fa995116e0d165b75be595bcbc8ff34e2bf2524414e602c503bb7bbb5",
+ "outputs": [
+  {
+   "name": "home.jpg",
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 941,
+    "h": 1672
+   },
+   "from": "the owner's sunlit stone terrace of 2026-10-31 (chat picture, 941 x 1672), no fountain; JPEG quality 90",
+   "sha256": "b9cadc5965416cb5e0867a5f1e23af3fd5fe8a8d1979191e3622a2d14c0daea6",
+   "bytes": 149566
+  },
+  {
+   "name": "home-shadow.png",
+   "box": {
+    "x": 0,
+    "y": 918,
+    "w": 410,
+    "h": 175
+   },
+   "from": "04_home_soft_shadow.png (the front left shadow; its colors as delivered since 2026-10-08)",
+   "sha256": "61b7b2fbb3aef58036f1510619630c89465721ace34f6c6bc5a4fff100b3457f",
+   "bytes": 105044
+  }
+ ],
+ "note": "since 2026-10-31 the Home is the owner's terrace with no fountain: home.jpg and the heroes' shadow; HomeLayersData.cs written by hand from it"
+}

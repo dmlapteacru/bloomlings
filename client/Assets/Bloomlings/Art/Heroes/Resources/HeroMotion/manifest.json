@@ -1,0 +1,78 @@
+{
+ "tool": "tools/heroanim/bake.mjs",
+ "note": "Stock heroes only since the 3D Wardrobe was removed (2026-12-09); the outfit frames and the full manifest are in archive/wardrobe-3d/.",
+ "files": [
+  {
+   "path": "sprigv2-base-hairleafy.png",
+   "width": 316,
+   "height": 424,
+   "sha256": "c3d0d7200685130ef49a09c6e03589bcc42b6ae3337423b3bf68b59a6eccfbc8",
+   "slot": "char.hero3d.motion.sprig",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  },
+  {
+   "path": "bloomv2-base-hairpetals.png",
+   "width": 338,
+   "height": 436,
+   "sha256": "a7e997b78e7356e04ee02c5f9f30eb5fddda54ff70313aa909733d2fab3d7efe",
+   "slot": "char.hero3d.motion.bloom",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  },
+  {
+   "path": "dropv2-base-nativedrop.png",
+   "width": 250,
+   "height": 381,
+   "sha256": "ed48be7f85422ea0a62a54352dd9c8e1fcc71ae230567c9fc85dee93119a43a3",
+   "slot": "char.hero3d.motion.drop",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  },
+  {
+   "path": "twigv2-base-pumpkinhat.png",
+   "width": 292,
+   "height": 444,
+   "sha256": "ab1aeea5cf32d682bfcafe6fb84e265b9252484cdfdc51eb60f85032d54c1617",
+   "slot": "char.hero3d.motion.twig",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  },
+  {
+   "path": "homehero-sprig-001.png",
+   "width": 289,
+   "height": 424,
+   "sha256": "c23a132de72a37e14b6b1449c9c690dd0fa88a6e726f170b9417ec7e9dbcc2fb",
+   "slot": "char.hero3d.motion.sprig",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  },
+  {
+   "path": "homehero-bloom-001.png",
+   "width": 338,
+   "height": 436,
+   "sha256": "a7e997b78e7356e04ee02c5f9f30eb5fddda54ff70313aa909733d2fab3d7efe",
+   "slot": "char.hero3d.motion.bloom",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  },
+  {
+   "path": "homehero-drop-000.png",
+   "width": 246,
+   "height": 381,
+   "sha256": "5e39334ea0526187e5a116614385774fe77cad1e0aa619d0caba40c493aac144",
+   "slot": "char.hero3d.motion.drop",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  },
+  {
+   "path": "homehero-twig-001.png",
+   "width": 283,
+   "height": 444,
+   "sha256": "e5e2edfcedaf732ab4db3e9312dd40a595d210e76f6a80b8b285371dd236f332",
+   "slot": "char.hero3d.motion.twig",
+   "source": "owner",
+   "record": "tools/heroanim/SOURCE.md"
+  }
+ ]
+}

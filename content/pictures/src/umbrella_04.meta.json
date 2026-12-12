@@ -2,7 +2,7 @@
   "finishedLook": {
     "mode": "auto"
   },
-  "height": 13,
+  "height": 15,
   "id": "umbrella_04",
   "legend": {
     "g": "grass",
@@ -12,7 +12,7 @@
     "v": "rib"
   },
   "review": {
-    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); needs a recognizability review (FR-084, SC-015).",
+    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); approved on import by the automated picture checks (FR-084 as amended).",
     "status": "draft"
   },
   "roles": [
@@ -57,6 +57,6 @@
       "cozy"
     ]
   },
-  "version": 1,
-  "width": 13
+  "version": 2,
+  "width": 14
 }

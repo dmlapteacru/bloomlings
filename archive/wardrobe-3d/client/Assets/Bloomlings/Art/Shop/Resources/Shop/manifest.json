@@ -1,0 +1,23 @@
+{
+  "note": "The two Shop pictures archived with the 3D Wardrobe (2026-12-09): their entries of the Shop manifest as they shipped. Source record: client/Assets/Bloomlings/Art/Shop/SOURCE.md.",
+  "files": [
+    {
+      "path": "meta-wardrobe-stage-v1.png",
+      "width": 1562,
+      "height": 1007,
+      "sha256": "6973eefb3efdd20b5eb96e5c9e2a862248939649ee6020bef9aea34955ac9a2c",
+      "slot": "ui.wardrobe.illustrations",
+      "source": "imagegen",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "meta-hats-atlas-v1.png",
+      "width": 1306,
+      "height": 1204,
+      "sha256": "7dbf704de132812b9db86f2498267b45f20ded9b6865010518fc7da72a637abd",
+      "slot": "ui.wardrobe.illustrations",
+      "source": "imagegen",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    }
+  ]
+}

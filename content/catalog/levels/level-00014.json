@@ -1,0 +1,157 @@
+{
+  "boardLook": "peek",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2546
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 12,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 14,
+  "locks": [
+    {
+      "keyId": "k1",
+      "target": {
+        "id": "door1",
+        "kind": "special"
+      }
+    }
+  ],
+  "mapping": {
+    "leaf": "leaf",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["key"],
+  "overlays": {
+    "cells": [
+      {
+        "keyId": "k1",
+        "x": 0,
+        "y": 7
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 8
+      }
+    ]
+  },
+  "picture": {
+    "id": "garden_hose_reel",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 18,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 18,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p07",
+      "variantId": "wood"
+    },
+    {
+      "count": 11,
+      "id": "p08",
+      "variantId": "wood"
+    },
+    {
+      "count": 10,
+      "id": "p09",
+      "variantId": "wood"
+    },
+    {
+      "count": 11,
+      "id": "p10",
+      "variantId": "wood"
+    },
+    {
+      "count": 10,
+      "id": "p11",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p12",
+      "variantId": "leaf"
+    },
+    {
+      "count": 10,
+      "id": "p13",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p14",
+      "variantId": "leaf"
+    },
+    {
+      "count": 9,
+      "id": "p15",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "10901955863210552211",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 8
+        }
+      ],
+      "condition": {
+        "keyId": "k1",
+        "kind": "key"
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "door1",
+      "type": "gate"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p02", "p03", "p04", "p05", "p15", "p12", "p14"],
+      ["p06", "p07", "p08", "p09", "p10", "p11", "p13"]
+    ]
+  }
+}

@@ -23,7 +23,9 @@ public sealed class LevelSession
 {
     public static LevelSession Load(LevelDefinition definition, BasePicture picture, SessionOptions options);
 
-    public LevelView View { get; }               // read-only snapshot for rendering and queries
+    public LevelView View { get; }               // read-only snapshot for rendering and queries; View.BoardLook is the
+                                                 // level's stored look, and on an icons board View.Cell(..).Next is null
+                                                 // (the next layer is a surprise, FR-036 as amended on 2026-10-06)
     public LevelStatus Status { get; }           // Playing | Won | Jammed | Stuck
     public ulong StateHash { get; }              // Zobrist hash of the logical state
 
@@ -46,6 +48,13 @@ public sealed record CommandResult(bool Accepted, RejectReason? Reason, IReadOnl
 `SessionOptions` carries `ContentVersion` (used to salt the PRNG) and `ShuffleNodeBudget`. The budget comes from the
 content manifest (`shuffleNodeBudget`) and is fixed per `contentVersion`. It is never read from Remote Config, app
 settings or device capabilities, and every golden case records it.
+
+## Visible stacks (FR-092, owner amendment 2026-10-15)
+
+`View.Cell(pos).StackRemaining` is the public count of a visible same-variant stack, including its top tile;
+zero denotes an ordinary cell or an empty stack. `TileCleared` and `LayerRevealed` still describe one work unit.
+Presentation decrements its displayed count at worker arrival rather than reading a later settled state.
+Hidden-layer fairness excludes these publicly known items from unknown-variant allocations.
 
 ## Rejection reasons (no state change)
 
@@ -106,7 +115,8 @@ public interface ISolver
 {
     SolveResult Solve(LevelSession start, SolveOptions options);                  // winning trace or unsolvable/unknown
     SolveResult FindJam(LevelSession start, SolveOptions options);                // jam witness (FR-081)
-    FairnessResult CheckPlayerInformation(LevelSession start, SolveOptions o);    // mystery fairness (R8)
+    FairnessResult CheckPlayerInformation(LevelSession start, SolveOptions o);    // mystery fairness (R8); on an icons board
+                                                                                  // the sampled hidden-layer check (R8b)
     Metrics Measure(LevelSession start, SolveOptions options);                    // difficulty metrics (FR-082)
 }
 ```

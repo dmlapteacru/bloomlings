@@ -1,0 +1,7 @@
+{
+  "config": "heroes.json",
+  "configSha256": "89689a5975cdfbd080861ffa8c5d21e00825b0bd5086b0f7e1dd9f76370e7405",
+  "data": "client/Assets/Bloomlings/UI/Design/HeroMotionData.cs",
+  "dataSha256": "98b0bd886dc4df741ac2df332229573b1beb7eb8ad84646f20f83e2720655bed",
+  "heroes": []
+}

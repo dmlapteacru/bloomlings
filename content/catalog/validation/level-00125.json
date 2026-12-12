@@ -1,0 +1,29 @@
+{
+  "checks": ["accounting", "band", "board", "board-build", "data-model", "losable", "picture-approved", "player-info-fair", "reachability", "readability", "solvable", "unlock", "variant-count"],
+  "definitionHash": "e0c33c6ce484b571049eb2650c8d4450b904bd745879935b03a82ad92cbe5c9d",
+  "definitionVersion": 2,
+  "jamWitness": ["tap:p02", "tap:p03", "tap:p04", "tap:p05", "tap:p15"],
+  "levelNumber": 125,
+  "metrics": {
+    "branchingX1000": 3875,
+    "connectedCommitments": 0,
+    "crossVariantLayers": 0,
+    "deadEndDepth": 5,
+    "dependencyDepth": 3,
+    "estimatedDurationMs": 55440,
+    "meanBufferX1000": 1312,
+    "peakBuffer": 2,
+    "podCount": 16,
+    "siblingPairs": 1,
+    "specialLoad": 0,
+    "totalWork": 262,
+    "unsafeChoicePermille": 0,
+    "variantCount": 5
+  },
+  "nodeBudget": 600000,
+  "nodesUsed": 21,
+  "playerInfoFair": true,
+  "result": "solvable",
+  "solutionTrace": ["tap:p01", "tap:p10", "tap:p02", "tap:p03", "tap:p04", "tap:p05", "tap:p15", "tap:p11", "tap:p06", "tap:p12", "tap:p07", "tap:p13", "tap:p08", "tap:p14", "tap:p09", "tap:p16"],
+  "solverVersion": "solver-1.0.0"
+}

@@ -1,0 +1,3743 @@
+{
+ "format": "colony-flow-rounds-1",
+ "built": "tools/colony-deep-research/rounds/build.mjs",
+ "tokens": "Tray columns list capsules top first: colour letter + count; \"?\" after the count = shown as \"?\" until it reaches the top; \":x\" = linked group x, one tap takes every capsule of the group. Board rows are top first; \".\" = no cube (open ground), \"?\" = a mystery tile on the board.",
+ "levels": [
+  {
+   "level": 1,
+   "difficulty": "Normal",
+   "title": "звезда",
+   "source": {
+    "video": "level-1-4.mp4",
+    "app": "Colony Flow v1.0.79",
+    "recorded": "2026-10-20",
+    "note": "transcribed in product/audits/colony-flow-levels-deep-dive-2026-10-20.md"
+   },
+   "board": {
+    "w": 13,
+    "h": 13,
+    "rows": [
+     "......O......",
+     ".....OYO.....",
+     ".....OYO.....",
+     "....OYYYO....",
+     "OOOOOYYYOOOOO",
+     "OYYYYYWYYYYYO",
+     ".OYYWWWWWYYO.",
+     "..OYYWWWYYO..",
+     "...OYWWWYO...",
+     "..OYYYYYYYO..",
+     "..OYYYOYYYO..",
+     ".OYYOO.OOYYO.",
+     ".OOO.....OOO."
+    ],
+    "legend": {
+     "Y": {
+      "name": "жёлтый",
+      "hex": "#ffe255"
+     },
+     "O": {
+      "name": "оранжевый",
+      "hex": "#fe982c"
+     },
+     "W": {
+      "name": "белый",
+      "hex": "#eef4f6"
+     }
+    },
+    "cells": 99
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "O14",
+     "Y15",
+     "W4"
+    ],
+    "c2": [
+     "Y15",
+     "W4",
+     "O14"
+    ],
+    "c3": [
+     "W4",
+     "O14",
+     "Y15"
+    ]
+   },
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "won",
+     "videos": [
+      "level-1-4.mp4"
+     ],
+     "start": 0,
+     "end": 31.5,
+     "taps": [
+      {
+       "t": 2.25,
+       "column": "c1",
+       "take": [
+        "c1 O14"
+       ],
+       "note": "orange 14, the tutorial hand's forced tap"
+      },
+      {
+       "t": 4.25,
+       "column": "c1",
+       "take": [
+        "c1 Y15"
+       ],
+       "note": "yellow 15"
+      },
+      {
+       "t": 5,
+       "column": "c2",
+       "take": [
+        "c2 Y15"
+       ],
+       "note": "yellow 15"
+      },
+      {
+       "t": 8.75,
+       "column": "c1",
+       "take": [
+        "c1 W4"
+       ],
+       "note": "white 4 (c1 now empty; tray re-centres on 2 columns)"
+      },
+      {
+       "t": 11.75,
+       "column": "c3",
+       "take": [
+        "c3 W4"
+       ],
+       "note": "white 4"
+      },
+      {
+       "t": 16,
+       "column": "c3",
+       "take": [
+        "c3 O14"
+       ],
+       "note": "orange 14"
+      },
+      {
+       "t": 20.25,
+       "column": "c2",
+       "take": [
+        "c2 W4"
+       ],
+       "note": "white 4"
+      },
+      {
+       "t": 20.75,
+       "column": "c3",
+       "take": [
+        "c3 Y15"
+       ],
+       "note": "yellow 15 (c3 empty)"
+      },
+      {
+       "t": 21,
+       "column": "c2",
+       "take": [
+        "c2 O14"
+       ],
+       "note": "orange 14 (tray empty)"
+      }
+     ],
+     "events": [
+      [
+       0,
+       "level-1-4.mp4 starts on Level 1: dimmed screen, hand on c1 orange 14, 'Tap a box to place into the slot.'"
+      ],
+      [
+       2.25,
+       "tutorial ends with the first tap; orange 14 counts 13 at 2.75, 9 at 4.0"
+      ],
+      [
+       8.5,
+       "orange 14 done (3 at 5.75, gone by 8.5); slot 1 free for white 4"
+      ],
+      [
+       12.25,
+       "dimmed hint over the speed button: 'Use Speed Up to make ants go faster!' (until ~14.25)"
+      ],
+      [
+       14.5,
+       "speed button green '2x' with a 20:00 timer: the rest of L1 runs at 2x"
+      ],
+      [
+       15,
+       "most slots in use: white 1, yellow 10, white 2 (max 4 slots used at once in L1)"
+      ],
+      [
+       21.75,
+       "tray empty; 3 capsules still working (yellow 13, white, orange 8)"
+      ],
+      [
+       31,
+       "all slots empty"
+      ],
+      [
+       31.5,
+       "win screen, +20 coins (Victory with two ant mascots)"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "storyboardText": "**Как шла партия** (≈30 с от старта до экрана победы):\n- 0 с: затемнение, рука на оранжевой 14 и подсказка «Tap a box to place into the slot». Других объяснений нет.\n- 2 с: оранжевая 14 (кол. 1). Муравьи выбегают из норки внизу, обходят рамку и едят оранжевый контур звезды.\n- 3–5 с: жёлтая 15 (кол. 1) и жёлтая 15 (кол. 2). Жёлтый под оранжевым, и он открывается по мере того, как уходит контур.\n- 7 с: оранжевая 14 закончилась, слот свободен. За 5 секунд одна капсула съела 14 клеток.\n- 9–12 с: белые 4 (кол. 1 и кол. 3). Белая серединка — слой 2.\n- 12 с: затемнение и рука на кнопке «×2»: «Use Speed Up to make ants go faster!». Ускорение включается с таймером 20:00.\n- 14–21 с: оставшиеся четыре капсулы. Одновременно занято не больше 4 слотов.\n- ~25 с: поле пустое; 32 с: «Victory!», +20 монет, два муравья-маскота.",
+   "mechanics": [
+    "Plain capsules only: no links, no hidden '?', no locks, no board mechanics.",
+    "Tutorial: a hand forces the first tap (c1 orange 14); then a hint at 12.25 s introduces Speed Up, which the player turned on (2x, 20:00 timer)."
+   ],
+   "uncertain": [
+    "Tap times ±0.25 s (frames every 0.25 s); a tap's time is the first frame where the capsule has left the tray.",
+    "Start set to 0.0 (the file opens on the tutorial overlay of Level 1)."
+   ],
+   "accounting": {
+    "O": {
+     "board": 42,
+     "capsules": 42
+    },
+    "W": {
+     "board": 12,
+     "capsules": 12
+    },
+    "Y": {
+     "board": 45,
+     "capsules": 45
+    }
+   }
+  },
+  {
+   "level": 2,
+   "difficulty": "Normal",
+   "title": "сердце",
+   "source": {
+    "video": "level-1-4.mp4",
+    "app": "Colony Flow v1.0.79",
+    "recorded": "2026-10-20",
+    "note": "transcribed in product/audits/colony-flow-levels-deep-dive-2026-10-20.md"
+   },
+   "board": {
+    "w": 19,
+    "h": 19,
+    "rows": [
+     "...PPPP.....PPPP...",
+     "..PPPPPP...PPPPPP..",
+     ".PPPPPPPP.PPPPPPPP.",
+     "PPPCCPPPPPPPPPCCPPP",
+     "PPCCCCPPPPPPPCCCCPP",
+     "PCCCCCCPPPPPCCCCCCP",
+     "CCCCCCCCCPCCCCCCCCC",
+     "CCCCCCCYCCCYCCCCCCC",
+     "CCCCCCYYYCYYYCCCCCC",
+     ".CCCCYYYYYYYYYCCCC.",
+     ".CCCCCYYYCYYYCCCCC.",
+     "..CCCCCYCCCYCCCCC..",
+     "...PPPCCCCCCCPPP...",
+     "....PPPPPCPPPPP....",
+     ".....PPPPPPPPP.....",
+     "......PPPPPPP......",
+     ".......PPPPP.......",
+     "........PPP........",
+     ".........P........."
+    ],
+    "legend": {
+     "C": {
+      "name": "голубой",
+      "hex": "#59ddf8"
+     },
+     "P": {
+      "name": "розовый",
+      "hex": "#ff78da"
+     },
+     "Y": {
+      "name": "жёлтый",
+      "hex": "#fee255"
+     }
+    },
+    "cells": 248
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "P37",
+     "C37",
+     "Y8"
+    ],
+    "c2": [
+     "P37",
+     "C38",
+     "Y9"
+    ],
+    "c3": [
+     "P37",
+     "C37",
+     "Y8"
+    ]
+   },
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "won",
+     "videos": [
+      "level-1-4.mp4"
+     ],
+     "start": 35,
+     "end": 72.5,
+     "taps": [
+      {
+       "t": 36.25,
+       "column": "c1",
+       "take": [
+        "c1 P37"
+       ],
+       "note": "pink 37"
+      },
+      {
+       "t": 37,
+       "column": "c2",
+       "take": [
+        "c2 P37"
+       ],
+       "note": "pink 37"
+      },
+      {
+       "t": 37.5,
+       "column": "c3",
+       "take": [
+        "c3 P37"
+       ],
+       "note": "pink 37"
+      },
+      {
+       "t": 45,
+       "column": "c1",
+       "take": [
+        "c1 C37"
+       ],
+       "note": "cyan 37"
+      },
+      {
+       "t": 47.25,
+       "column": "c2",
+       "take": [
+        "c2 C38"
+       ],
+       "note": "cyan 38 (5th slot: all 5 slots in use)"
+      },
+      {
+       "t": 53.5,
+       "column": "c1",
+       "take": [
+        "c1 Y8"
+       ],
+       "note": "yellow 8 (c1 empty)"
+      },
+      {
+       "t": 61,
+       "column": "c2",
+       "take": [
+        "c2 Y9"
+       ],
+       "note": "yellow 9 (c2 empty)"
+      },
+      {
+       "t": 61.375,
+       "column": "c3",
+       "take": [
+        "c3 C37"
+       ],
+       "note": "cyan 37"
+      },
+      {
+       "t": 61.75,
+       "column": "c3",
+       "take": [
+        "c3 Y8"
+       ],
+       "note": "yellow 8 (tray empty)"
+      }
+     ],
+     "events": [
+      [
+       31.75,
+       "L1 win screen; loading screen 33-35 s"
+      ],
+      [
+       35,
+       "Level 2 board and tray shown, 1x speed"
+      ],
+      [
+       37.5,
+       "three pinks working; slots 4-5 free until 45 s while the player waits"
+      ],
+      [
+       47.25,
+       "all 5 slots occupied, all working"
+      ],
+      [
+       53,
+       "slot 1 free (a pink finished); pinks at 6 and 9, cyans 11 and 19"
+      ],
+      [
+       61,
+       "slots: pink 4, cyan 2 working; then the last three capsules in 0.75 s"
+      ],
+      [
+       72,
+       "all slots empty"
+      ],
+      [
+       72.5,
+       "win screen, +20 coins"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "storyboardText": "**Как шла партия** (35 → 67 с, ≈32 с):\n- 36–37 с: три розовые 37 подряд. Розовые верх и низ сердца открыты сразу.\n- 37–44 с: два слота свободны, но ты ждёшь, пока розовые работают.\n- 45 и 47 с: голубые 37 и 38. Теперь все 5 слотов заняты, но **все работают**: полный ряд сам по себе не проигрыш.\n- 53 с: жёлтая 8. Жёлтый в середине, слой 1, он открылся, когда голубые прогрызли пояс.\n- 61–62 с: последние жёлтая 9, голубая 37 и жёлтая 8. Конец около 66 с.\n- Розовые 37 работали по 15–16 секунд каждая. Две из трёх простояли с остатком 4 около 5 секунд: последние розовые клетки нижнего острия открылись позже.",
+   "mechanics": [
+    "Plain capsules only: no links, no hidden '?', no locks, no board mechanics. Played at 1x."
+   ],
+   "uncertain": [
+    "Tap times ±0.25 s (the 61.0-61.75 taps read at 0.125 s steps)."
+   ],
+   "accounting": {
+    "C": {
+     "board": 112,
+     "capsules": 112
+    },
+    "P": {
+     "board": 111,
+     "capsules": 111
+    },
+    "Y": {
+     "board": 25,
+     "capsules": 25
+    }
+   }
+  },
+  {
+   "level": 3,
+   "difficulty": "Normal",
+   "title": "яблоко",
+   "source": {
+    "video": "level-1-4.mp4",
+    "app": "Colony Flow v1.0.79",
+    "recorded": "2026-10-20",
+    "note": "transcribed in product/audits/colony-flow-levels-deep-dive-2026-10-20.md"
+   },
+   "board": {
+    "w": 18,
+    "h": 18,
+    "rows": [
+     ".......####....##.",
+     ".....##GLLL##.#LL#",
+     "...##RRRGLLLG#LLL#",
+     "..#RRsssRGGGGLLL#.",
+     ".#RRsssRRRGLGLL#..",
+     ".#RsssWWRRGLLGGG#.",
+     "#RssssWWRRGLLLGL#.",
+     "#RssWRRRRRGGGGGLL#",
+     "#RssRRRRRRRRRRGLL#",
+     "#RsRRRRRRRRRRRRGL#",
+     "#RsRRRRRRRRRRRRRG#",
+     "#RsRRRRRRRRRRRRR#.",
+     "#RsRRRRRRRRRRRRR#.",
+     "#RRRRRRRRRRRRRR#..",
+     ".#RRRRRRRRRRRRR#..",
+     ".#RRRRRRRRRRRR#...",
+     "..##RRRRRRRR##....",
+     "....########......"
+    ],
+    "legend": {
+     "R": {
+      "name": "малиновый",
+      "hex": "#e03555"
+     },
+     "#": {
+      "name": "тёмный контур",
+      "hex": "#5e4b67"
+     },
+     "L": {
+      "name": "лайм",
+      "hex": "#b7f05d"
+     },
+     "G": {
+      "name": "зелёный",
+      "hex": "#58d068"
+     },
+     "s": {
+      "name": "лососевый (блик)",
+      "hex": "#f85e68"
+     },
+     "W": {
+      "name": "белый",
+      "hex": "#eef4f6"
+     }
+    },
+    "cells": 267
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "#26",
+     "s11",
+     "R52",
+     "G13"
+    ],
+    "c2": [
+     "#28",
+     "R18",
+     "L28",
+     "R16"
+    ],
+    "c3": [
+     "s10",
+     "R50",
+     "W5",
+     "G10"
+    ]
+   },
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "won",
+     "videos": [
+      "level-1-4.mp4"
+     ],
+     "start": 75.25,
+     "end": 130.75,
+     "taps": [
+      {
+       "t": 82.5,
+       "column": "c1",
+       "take": [
+        "c1 #26"
+       ],
+       "note": "dark 26"
+      },
+      {
+       "t": 83,
+       "column": "c2",
+       "take": [
+        "c2 #28"
+       ],
+       "note": "dark 28"
+      },
+      {
+       "t": 87.5,
+       "column": "c1",
+       "take": [
+        "c1 s11"
+       ],
+       "note": "salmon 11"
+      },
+      {
+       "t": 90.5,
+       "column": "c2",
+       "take": [
+        "c2 R18"
+       ],
+       "note": "crimson 18"
+      },
+      {
+       "t": 95.25,
+       "column": "c1",
+       "take": [
+        "c1 R52"
+       ],
+       "note": "crimson 52"
+      },
+      {
+       "t": 96.25,
+       "column": "c1",
+       "take": [
+        "c1 G13"
+       ],
+       "note": "green 13 (c1 empty)"
+      },
+      {
+       "t": 96.5,
+       "column": "c2",
+       "take": [
+        "c2 L28"
+       ],
+       "note": "lime 28"
+      },
+      {
+       "t": 97.75,
+       "column": "c3",
+       "take": [
+        "c3 s10"
+       ],
+       "note": "salmon 10 (6th slot: all 6 slots in use)"
+      },
+      {
+       "t": 107.25,
+       "column": "c2",
+       "take": [
+        "c2 R16"
+       ],
+       "note": "crimson 16 (c2 empty)"
+      },
+      {
+       "t": 108.25,
+       "column": "c3",
+       "take": [
+        "c3 R50"
+       ],
+       "note": "crimson 50"
+      },
+      {
+       "t": 120.25,
+       "column": "c3",
+       "take": [
+        "c3 W5"
+       ],
+       "note": "white 5"
+      },
+      {
+       "t": 120.75,
+       "column": "c3",
+       "take": [
+        "c3 G10"
+       ],
+       "note": "green 10 (tray empty)"
+      }
+     ],
+     "events": [
+      [
+       73,
+       "L2 win screen; loading 73.5-75 s"
+      ],
+      [
+       75.25,
+       "Level 3 opens with a 'Booster Unlock' card: Extra Slot, 'Add 1 extra slot.', Claim"
+      ],
+      [
+       76.5,
+       "Claim tapped; booster bar shows the Extra Slot booster (count 2)"
+      ],
+      [
+       78.25,
+       "guided spotlight on the Extra Slot booster; the player taps it (~79.5-80.25)"
+      ],
+      [
+       80.75,
+       "6 waiting slots from here on (booster count 1 left)"
+      ],
+      [
+       87.25,
+       "darks at 11 and 15 working"
+      ],
+      [
+       91.25,
+       "salmon 11 stays at 11 from 87.5 until after 98.5 (6 left at 107.0): layer 2 inside the crimson; crimson 18 at 16-17"
+      ],
+      [
+       98,
+       "all 6 slots in use, all but the salmon working"
+      ],
+      [
+       109,
+       "6 slots: crimson 7, crimson 11, salmon 6, crimson 48, lime 5, salmon 10 (salmon 10 still untouched); only white 5 and green 10 left in c3"
+      ],
+      [
+       120,
+       "slots: crimson 2, crimson 16, salmon 5 + three free; white 5 and green 10 tapped"
+      ],
+      [
+       130.25,
+       "all slots empty"
+      ],
+      [
+       130.75,
+       "win screen, +20 coins"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "storyboardText": "**Как шла партия** (76 → ≈125 с, ≈43 с от первого тапа):\n- 76–80 с: окно «открыт бустер» и рука на «+1 слот». Слот добавлен, играем на 6.\n- 82–83 с: тёмные 26 и 28 (кол. 1 и 2) — контур. Муравьи обходят рамку и прогрызают тёмный ободок со всех сторон.\n- 87 с: лососевая 11 (кол. 1). **15 секунд стоит на 11**: лососевый — это блик внутри красного, слой 2.\n- 90 с: малиновая 18 (кол. 2), 95 с: малиновая 52 (кол. 1).\n- 96–98 с: зелёная 13, лайм 28, лососевая 10. **Заняты все 6 слотов**, все работают, кроме лососевой.\n- 104–108 с: малиновые 16 и 50.\n- 112–119 с: слот свободен, но сверху лежит только белая 5 (тоже блик, слой 2), и ты ждёшь. 120 с: белая 5, 121 с: зелёная 10.\n- ≈125 с: конец, +20 монет.",
+   "mechanics": [
+    "Plain capsules only: no links, no hidden '?', no locks, no board mechanics. Played at 1x.",
+    "Booster: Extra Slot unlocked at the start of L3 ('Booster Unlock' card, Claim), then a guided tap on it before the first capsule: the level is played with 6 waiting slots. Booster counter 2 -> 1."
+   ],
+   "uncertain": [
+    "Tap times ±0.25 s.",
+    "The exact moment of the booster tap is between 79.5 and 80.25 s (the guided spotlight hides the hand)."
+   ],
+   "accounting": {
+    "#": {
+     "board": 54,
+     "capsules": 54
+    },
+    "G": {
+     "board": 23,
+     "capsules": 23
+    },
+    "L": {
+     "board": 28,
+     "capsules": 28
+    },
+    "R": {
+     "board": 136,
+     "capsules": 136
+    },
+    "W": {
+     "board": 5,
+     "capsules": 5
+    },
+    "s": {
+     "board": 21,
+     "capsules": 21
+    }
+   }
+  },
+  {
+   "level": 4,
+   "difficulty": "Normal",
+   "title": "грибной домик",
+   "source": {
+    "video": "level-1-4.mp4, level-4~2.mp4",
+    "app": "Colony Flow v1.0.79",
+    "recorded": "2026-10-20",
+    "note": "transcribed in product/audits/colony-flow-levels-deep-dive-2026-10-20.md"
+   },
+   "board": {
+    "w": 27,
+    "h": 26,
+    "rows": [
+     ".................#####.....",
+     "...........#####.#YYY#.....",
+     ".........##RRRRR##YYY#.....",
+     ".......##RRRppRRRR##Y#.....",
+     "CCCCCC#RRRRppppRRRRR##CCCCC",
+     "CCCC##RRRRRpp#pRRRRRR##CCCC",
+     "CCC#ppRRRRRRppRRRRRRRRR#CCC",
+     "CC#ppppRRRRRRRRRRRppRRRR#CC",
+     "CC#pp#pRRRRRRRRRRppppRRR#CC",
+     "C#RRppRRRppRRRRRRpp#pRRRR#C",
+     "C#RRRRRRppppRRRRRRppRRRRR#C",
+     "C#RRRRRRpp#pRRRRRRRRRRRRR#C",
+     "C#RRRRRRRppRRRRRRRRRRRRRR#C",
+     "C#RRRRRR###########RRRRRR#C",
+     "CC#RRR##YYYYYYYYYYY##RRR#CC",
+     "CCC###YYYYYYYYYYYYYYY###CCC",
+     "CCCCC#YYYYY#####YYYYY#CCCCC",
+     "CCCCC#YYYY#WWWWW#YYYY#CCCCC",
+     "CCCCC#YYY#WWWWWWW#YYY#CCCCC",
+     "CCCCC#YYY#WWbbbWW#YYY#CCCCC",
+     "CCCCC#YYY#Wbb#bbW#YYY#CCCCC",
+     "CCCCC#YYY#Wbb#bbW#YYY#CCCCC",
+     "CCCCG#YYY#Wbb#bbW#YYY#GCGCC",
+     "CCGGG#YYY#WWWWWWW#YYY#GGGCC",
+     "CGGGGG###############GGGGGC",
+     "GGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    ],
+    "legend": {
+     "R": {
+      "name": "красный",
+      "hex": "#e63559"
+     },
+     "C": {
+      "name": "голубой",
+      "hex": "#59ddf8"
+     },
+     "#": {
+      "name": "тёмный контур",
+      "hex": "#5e4a67"
+     },
+     "Y": {
+      "name": "жёлтый",
+      "hex": "#fee255"
+     },
+     "G": {
+      "name": "зелёный",
+      "hex": "#58d068"
+     },
+     "p": {
+      "name": "персиковый",
+      "hex": "#ffddba"
+     },
+     "W": {
+      "name": "белый",
+      "hex": "#eef4f6"
+     },
+     "b": {
+      "name": "коричневый",
+      "hex": "#b7614c"
+     }
+    },
+    "cells": 637
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "R15",
+     "C30",
+     "#25",
+     "R50",
+     "Y10",
+     "#35",
+     "p44",
+     "Y19",
+     "W14"
+    ],
+    "c2": [
+     "R15",
+     "Y8",
+     "C32",
+     "C32",
+     "#40",
+     "R35",
+     "G22",
+     "R35",
+     "b15"
+    ],
+    "c3": [
+     "G24",
+     "R15",
+     "C32",
+     "#25",
+     "W15",
+     "Y50"
+    ]
+   },
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "won",
+     "videos": [
+      "level-1-4.mp4",
+      "level-4~2.mp4"
+     ],
+     "start": 137,
+     "end": 230.19,
+     "taps": [
+      {
+       "t": 138.94,
+       "column": "c3",
+       "take": [
+        "c3 G24"
+       ],
+       "note": "green 24: tapped in the gap between the files (not filmed). At 0.0 s of level-4~2.mp4 it already shows 17 and green ants are on the board, so the tap was ~2 s before part 2 started"
+      },
+      {
+       "t": 140.94,
+       "column": "c3",
+       "take": [
+        "c3 R15"
+       ],
+       "note": "red 15"
+      },
+      {
+       "t": 141.44,
+       "column": "c3",
+       "take": [
+        "c3 C32"
+       ],
+       "note": "cyan 32"
+      },
+      {
+       "t": 141.94,
+       "column": "c3",
+       "take": [
+        "c3 #25"
+       ],
+       "note": "dark 25"
+      },
+      {
+       "t": 149.19,
+       "column": "c1",
+       "take": [
+        "c1 R15"
+       ],
+       "note": "red 15"
+      },
+      {
+       "t": 151.19,
+       "column": "c1",
+       "take": [
+        "c1 C30"
+       ],
+       "note": "cyan 30"
+      },
+      {
+       "t": 152.44,
+       "column": "c1",
+       "take": [
+        "c1 #25"
+       ],
+       "note": "dark 25"
+      },
+      {
+       "t": 153.69,
+       "column": "c3",
+       "take": [
+        "c3 W15"
+       ],
+       "note": "white 15 (5 slots full)"
+      },
+      {
+       "t": 160.69,
+       "column": "c3",
+       "take": [
+        "c3 Y50"
+       ],
+       "note": "yellow 50 (c3 empty)"
+      },
+      {
+       "t": 162.94,
+       "column": "c2",
+       "take": [
+        "c2 R15"
+       ],
+       "note": "red 15"
+      },
+      {
+       "t": 166.69,
+       "column": "c2",
+       "take": [
+        "c2 Y8"
+       ],
+       "note": "yellow 8"
+      },
+      {
+       "t": 168.19,
+       "column": "c1",
+       "take": [
+        "c1 R50"
+       ],
+       "note": "red 50"
+      },
+      {
+       "t": 173.94,
+       "column": "c2",
+       "take": [
+        "c2 C32"
+       ],
+       "note": "cyan 32"
+      },
+      {
+       "t": 174.19,
+       "column": "c1",
+       "take": [
+        "c1 Y10"
+       ],
+       "note": "yellow 10"
+      },
+      {
+       "t": 187.44,
+       "column": "c1",
+       "take": [
+        "c1 #35"
+       ],
+       "note": "dark 35"
+      },
+      {
+       "t": 187.94,
+       "column": "c2",
+       "take": [
+        "c2 C32"
+       ],
+       "note": "cyan 32"
+      },
+      {
+       "t": 188.19,
+       "column": "c1",
+       "take": [
+        "c1 p44"
+       ],
+       "note": "peach 44"
+      },
+      {
+       "t": 189.69,
+       "column": "c1",
+       "take": [
+        "c1 Y19"
+       ],
+       "note": "yellow 19"
+      },
+      {
+       "t": 207.69,
+       "column": "c1",
+       "take": [
+        "c1 W14"
+       ],
+       "note": "white 14 (c1 empty)"
+      },
+      {
+       "t": 207.94,
+       "column": "c2",
+       "take": [
+        "c2 #40"
+       ],
+       "note": "dark 40"
+      },
+      {
+       "t": 208.44,
+       "column": "c2",
+       "take": [
+        "c2 R35"
+       ],
+       "note": "red 35"
+      },
+      {
+       "t": 208.69,
+       "column": "c2",
+       "take": [
+        "c2 G22"
+       ],
+       "note": "green 22"
+      },
+      {
+       "t": 215.44,
+       "column": "c2",
+       "take": [
+        "c2 R35"
+       ],
+       "note": "red 35"
+      },
+      {
+       "t": 219.69,
+       "column": "c2",
+       "take": [
+        "c2 b15"
+       ],
+       "note": "brown 15 (tray empty)"
+      }
+     ],
+     "events": [
+      [
+       135.25,
+       "L3 win screen ends; loading"
+      ],
+      [
+       137,
+       "Level 4 board and full tray shown at the end of level-1-4.mp4; no tap before that file ends at 138.94"
+      ],
+      [
+       138.94,
+       "part 2 starts: level-4~2.mp4 (times below = 138.94 + its own time). Same attempt continued: tray still full except c3 green 24, already in slot 1 at 17; same Level 4, booster count 1 as before"
+      ],
+      [
+       142.19,
+       "slots: green 6, red 15 (c3, stuck at 15: red cap behind the outline), cyan 30, dark 25"
+      ],
+      [
+       148.94,
+       "green 24 done"
+      ],
+      [
+       153.94,
+       "all 5 slots occupied, all working except the first red 15"
+      ],
+      [
+       160.94,
+       "cyan 32 and dark 25 done; yellow 50 in slot 3"
+      ],
+      [
+       175.69,
+       "slots: red 44 (the 50), yellow 10, yellow 11, red 9, cyan 27 - all 5 in use"
+      ],
+      [
+       187.19,
+       "only red 26 left in the slots; 4 free while the player waited (from ~41 local)"
+      ],
+      [
+       190.44,
+       "all 5 slots in use"
+      ],
+      [
+       207.44,
+       "only peach 8 left in the slots (peach 44's last cells slow)"
+      ],
+      [
+       208.94,
+       "all 5 slots in use: white 10, dark 37, red 34, peach 7, green 22"
+      ],
+      [
+       220.44,
+       "last two capsules working: red 14, brown 8"
+      ],
+      [
+       229.69,
+       "all slots empty"
+      ],
+      [
+       230.19,
+       "win screen, +20 coins"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "storyboardText": "**Как шла партия** (запись `level-4~2`, ≈84 с; первая зелёная 24 тапнута до начала записи):\n\n```\nt, с           ||    |    |    |    |    |    |    |    |  \nзелён 24       |███                                        \nкрасн 15       | ░░░░░████████████                         \nголуб 32       | █████                                     \nтёмн 25        | █████                                     \nкрасн 15       |     ░█████████                            \nголуб 30       |      █████                                \nтёмн 25        |       ████                                \nбел 15         |       █████                               \nжёлт 50        |           ██████████                      \nкрасн 15       |            ████████████                   \nжёлт 8         |              ██                           \nкрасн 50       |              ░█████████████████           \nжёлт 10        |                 █████                     \nголуб 32       |                 ██████                    \nтёмн 35        |                        ██████             \nголуб 32       |                        ███████            \nперс 44        |                        ███████████████    \nжёлт 19        |                         ████████          \nбел 14         |                                  ████     \nтёмн 40        |                                  ███████  \nкрасн 35       |                                  ██████   \nзелён 22       |                                   ████    \nкрасн 35       |                                      ████ \nкорич 15       |                                        ░\n```\n\n- 2–3 с: красная 15, голубая 32 и тёмная 25 из правой колонки. Голубая и тёмная сразу работают.\n- **Красная 15 стоит на 15 с 2-й по 14-ю секунду**: красная шляпка за контуром. Потом ползёт: 11 → 5 → 3 → конец около 35 с. Капсула на 15 клеток держала слот 33 секунды.\n- 15–20, 28–30, 35–40, 51–58, 70–75 с: все пять слотов заняты, но всё работает.\n- 41–48 и 63–68 с: слоты свободны, ты ждёшь: сверху лежали тёмная 35 и голубая 32, потом белая 14 и тёмная 40.\n- Персиковая 44 (пятна на шляпке, слой 2) последние 8 клеток делала 12 секунд.\n- 81 с: последняя капсула, коричневая 15 (дверь, слой 3).",
+   "mechanics": [
+    "Plain capsules only: no links, no hidden '?', no locks, no board mechanics. Played at 1x; the Extra Slot booster (count 1) was not used.",
+    "level-4~2.mp4 is the continuation of the same L4 attempt, not a second attempt: level-1-4.mp4 ends with the untouched L4 board and full tray, and level-4~2.mp4 starts with the same tray minus green 24, which is already working (17 left) in slot 1."
+   ],
+   "uncertain": [
+    "The green 24 tap (c3) is not on video: it happened in the gap between the two files; its time is set to 138.94 (start of part 2). The gap's length is unknown, so part-2 times are concatenated per the file durations, not real elapsed time.",
+    "Tap times ±0.25 s.",
+    "Known tray kept unchanged; the video confirms every capsule, including c3 row 1 green 24 (seen in the slot at 17 and at the end of level-1-4.mp4)."
+   ],
+   "accounting": {
+    "#": {
+     "board": 125,
+     "capsules": 125
+    },
+    "C": {
+     "board": 126,
+     "capsules": 126
+    },
+    "G": {
+     "board": 46,
+     "capsules": 46
+    },
+    "R": {
+     "board": 165,
+     "capsules": 165
+    },
+    "W": {
+     "board": 29,
+     "capsules": 29
+    },
+    "Y": {
+     "board": 87,
+     "capsules": 87
+    },
+    "b": {
+     "board": 15,
+     "capsules": 15
+    },
+    "p": {
+     "board": 44,
+     "capsules": 44
+    }
+   }
+  },
+  {
+   "level": 5,
+   "difficulty": "Hard",
+   "title": "кольца",
+   "source": {
+    "video": "level-5.mp4",
+    "app": "Colony Flow v1.0.79",
+    "recorded": "2026-10-20",
+    "note": "transcribed in product/audits/colony-flow-levels-deep-dive-2026-10-20.md"
+   },
+   "board": {
+    "w": 24,
+    "h": 24,
+    "rows": [
+     ".......VVVVVVVVVV.......",
+     ".....VVVCCCCCCCCVVV.....",
+     "....VVCCCC####CCCCVV....",
+     "...VVCC###OOOO###CCVV...",
+     "..VVCC#OOccccccOO#CCVV..",
+     ".VVCC#lccOYcOOOYcl#CCVV.",
+     ".VCC#OccOOOcOOOYccO#CCV.",
+     "VVC#OccOYOOOOOOOOccO#CVV",
+     "VCC#OYYllGGPPGGllYcO#CCV",
+     "VC#OcOOOGPPOMPPGOOOcO#CV",
+     "VC#OcOOOGPOllOPGOOYcO#CV",
+     "VC#OcOOOPOlMlllPOcccO#CV",
+     "VC#OcccOlMlllMOPOOOcO#CV",
+     "VC#OcYOOGPOllOPGOOOcO#CV",
+     "VC#OcOOOGPPMOPPGOOOcO#CV",
+     "VCC#OcOYOGGPPGGOcYYO#CCV",
+     "VVC#OccOcOOOcOOYOccO#CVV",
+     ".VCC#OccYOOOcOOOccO#CCV.",
+     ".VVCC#lcYOOOcYOccl#CCVV.",
+     "..VVCC#OOccccccOO#CCVV..",
+     "...VVCC###OOOO###CCVV...",
+     "....VVCCCC####CCCCVV....",
+     ".....VVVCCCCCCCCVVV.....",
+     ".......VVVVVVVVVV......."
+    ],
+    "legend": {
+     "O": {
+      "name": "оранжевый",
+      "hex": "#ea812b"
+     },
+     "V": {
+      "name": "фиолетовый",
+      "hex": "#5b4dc3"
+     },
+     "C": {
+      "name": "голубой",
+      "hex": "#5be4f4"
+     },
+     "c": {
+      "name": "кремовый",
+      "hex": "#f5e28e"
+     },
+     "#": {
+      "name": "тёмный",
+      "hex": "#52405b"
+     },
+     "P": {
+      "name": "розовый",
+      "hex": "#e150c2"
+     },
+     "l": {
+      "name": "светло-розовый",
+      "hex": "#e9b2d6"
+     },
+     "Y": {
+      "name": "жёлтый",
+      "hex": "#f8b926"
+     },
+     "G": {
+      "name": "зелёный",
+      "hex": "#58df60"
+     },
+     "M": {
+      "name": "пурпурный",
+      "hex": ""
+     }
+    },
+    "cells": 484
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "c25",
+     "G16",
+     "#27",
+     "l19",
+     "c18",
+     "O34"
+    ],
+    "c2": [
+     "#25",
+     "V45",
+     "M5",
+     "Y16",
+     "O35",
+     "V47"
+    ],
+    "c3": [
+     "P20",
+     "C45",
+     "O35",
+     "O13",
+     "c16",
+     "C43"
+    ]
+   },
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "unfinished",
+     "videos": [
+      "level-5.mp4"
+     ],
+     "start": 0,
+     "end": 103.72,
+     "taps": [
+      {
+       "t": 0,
+       "column": "c2",
+       "take": [
+        "c2 #25"
+       ],
+       "note": "before the recording: dark 25 (slot 1); order of the first four taps inferred from their slots 1-4"
+      },
+      {
+       "t": 0,
+       "column": "c2",
+       "take": [
+        "c2 V45"
+       ],
+       "note": "before the recording: violet 45 (slot 2), already finished when the recording starts"
+      },
+      {
+       "t": 0,
+       "column": "c3",
+       "take": [
+        "c3 P20"
+       ],
+       "note": "before the recording: pink 20 (slot 3)"
+      },
+      {
+       "t": 0,
+       "column": "c3",
+       "take": [
+        "c3 C45"
+       ],
+       "note": "before the recording: cyan 45 (slot 4)"
+      },
+      {
+       "t": 2,
+       "column": "c3",
+       "take": [
+        "c3 O35"
+       ],
+       "note": "orange 35 -> slot 2"
+      },
+      {
+       "t": 10.75,
+       "column": "c1",
+       "take": [
+        "c1 c25"
+       ],
+       "note": "cream 25 -> slot 1"
+      },
+      {
+       "t": 19.7,
+       "column": "c1",
+       "take": [
+        "c1 G16"
+       ],
+       "note": "green 16 -> slot 1"
+      },
+      {
+       "t": 20,
+       "column": "c1",
+       "take": [
+        "c1 #27"
+       ],
+       "note": "dark 27 -> slot 2 (as orange 35 leaves it, 0.3 s after the green)"
+      },
+      {
+       "t": 35.75,
+       "column": "c3",
+       "take": [
+        "c3 O13"
+       ],
+       "note": "orange 13 -> slot 4"
+      },
+      {
+       "t": 39,
+       "column": "c3",
+       "take": [
+        "c3 c16"
+       ],
+       "note": "cream 16 -> slot 5"
+      },
+      {
+       "t": 42.25,
+       "column": "c3",
+       "take": [
+        "c3 C43"
+       ],
+       "note": "cyan 43 -> slot 4; c3 empty, all 5 slots full"
+      },
+      {
+       "t": 74.5,
+       "column": "c2",
+       "take": [
+        "c2 M5"
+       ],
+       "note": "purple 5 -> slot 1"
+      },
+      {
+       "t": 75.75,
+       "column": "c2",
+       "take": [
+        "c2 Y16"
+       ],
+       "note": "yellow 16 -> slot 3; all 5 slots full"
+      },
+      {
+       "t": 96.5,
+       "column": "c2",
+       "take": [
+        "c2 O35"
+       ],
+       "note": "orange 35 -> slot 5; all 5 slots full"
+      },
+      {
+       "t": 101.5,
+       "column": "c2",
+       "take": [
+        "c2 V47"
+       ],
+       "note": "violet 47 -> slot 2; c2 empty"
+      }
+     ],
+     "events": [
+      [
+       0,
+       "level-5.mp4 starts mid-attempt (the attempt's start and first four taps are not recorded): slots dark 9 | empty | pink 20 | cyan 8 | empty; tray tops cream 25, purple 5, orange 35"
+      ],
+      [
+       6,
+       "cyan 45 finished (slot 4 empties)"
+      ],
+      [
+       6.75,
+       "dark 25 finished (slot 1 empties)"
+      ],
+      [
+       10.25,
+       "slots: empty | orange 17 | pink 20 (untouched since the start) | empty | empty"
+      ],
+      [
+       19.5,
+       "cream 25 finished; orange 35 at 1"
+      ],
+      [
+       20.5,
+       "orange 35 finished"
+      ],
+      [
+       35.25,
+       "slots: green 10 | dark 20 | pink 13 | empty | empty"
+      ],
+      [
+       38.5,
+       "orange 13 at 4, finishes at about 41"
+      ],
+      [
+       42.25,
+       "all 5 slots full: green 8 | dark 20 | pink 10 | cyan 43 | cream 9"
+      ],
+      [
+       52,
+       "cream 16 down to 2, stays at 2 until about 96"
+      ],
+      [
+       64,
+       "pink 20 finished (slot 3 empties)"
+      ],
+      [
+       66,
+       "green 16 finished (after 2 and 1 left from about 56)"
+      ],
+      [
+       74,
+       "slots: empty | dark 12 | empty | cyan 22 | cream 2"
+      ],
+      [
+       75.75,
+       "all 5 slots full: purple 2 | dark 12 | yellow 16 | cyan 21 | cream 2"
+      ],
+      [
+       96,
+       "slots: purple 2 | dark 3 | yellow 7 | cyan 5 | empty (cream 16 finished)"
+      ],
+      [
+       101,
+       "dark 27 finished (slot 2 empties): purple 1 | empty | yellow 7 | cyan 1 | orange 5"
+      ],
+      [
+       102,
+       "orange 35 finished"
+      ],
+      [
+       103.5,
+       "recording ends: purple 1 | violet 34 | yellow 6 | empty | empty (cyan 43 finished); tray c1 still light pink 19, cream 18, orange 34; level not finished"
+      ]
+     ],
+     "trayLeft": 3
+    }
+   ],
+   "storyboardText": "**Как шла партия** (запись обрывается на 103-й секунде, уровень не закончен):\n\n```\nt, с           ||    |    |    |    |    |    |    |    |    |    |  \nтёмн 25 сл.1   |████                                                 \nголуб 45 сл.4  |████                                                 \nроз 20 сл.3    |░░░░░░░░░░░██████████████████████                    \nоранж 35 сл.2  | ██████████                                          \nкрем 25 сл.1   |     █████                                           \nзелён 16 сл.1  |          █████████████░██████░███                   \nтёмн 27 сл.2   |          ████████░░░░░█████░███░░███░█████████████  \nоранж 13 сл.4  |                  ███                                \nкрем 16 сл.5   |                   ████████░░░░░░░░░░░░░░░░░░░██     \nголуб 43 сл.4  |                     ███████████████████████████████ \nпурп 5 сл.1    |                                     ██░░░░░░░░░███░ \nжёлт 16 сл.3   |                                      ██░░░░░░░░░░██ \nоранж 35 сл.5  |                                                ████ \nфиол 47 сл.2   |                                                  ██\n```\n\n- Первые четыре тапа пришлись на разрыв записи: тёмная 25, фиолетовая 45, розовая 20, голубая 45.\n- **Розовая 20 простояла на 20 больше 23 секунд**: розовое в самом центре. Потом 36 секунд ползла по клетке и закончилась на 64-й секунде.\n- Зелёная 16 (центр) взята на 20-й секунде, жила 47 секунд, с остатками 2 и 1 ещё 10 секунд.\n- Тёмная 27 (кольцо, слой 2, открывается кусками) — 80 секунд, по клетке за 3–4 секунды.\n- **Кремовая 16: с 52-й по 94-ю секунду остаток 2** — 42 секунды держала слот ради двух клеток.\n- Пурпурная 5 (центр): остаток 2 с 75-й по 98-ю секунду. Жёлтая 16: остаток 7 с 78-й по 102-ю.\n- **Все пять слотов заняты с 42-й по 63-ю и с 76-й по 94-ю секунду.** Ничего нельзя нажать, муравьи ползают по одному.\n- На 103-й секунде в очереди ещё 113 клеток работы.",
+   "mechanics": [
+    "No special mechanics: no links, locks or hidden capsules. Purple HARD LEVEL interface; a 2x speed button at the top right (not seen in use)."
+   ],
+   "uncertain": [
+    "The recording starts mid-attempt: the attempt's start time and the first four taps (dark 25, violet 45 from c2; pink 20, cyan 45 from c3) are not in the video; they are entered at t=0 and their order is inferred from slots 1-4 (only the order within each column is certain).",
+    "Outcome 'unfinished': the recording stops at 103.72 s with 3 capsules (light pink 19, cream 18, orange 34) still in c1; win or loss unknown.",
+    "Finish times in events are read from frames every 0.5-2 s (about +-1 s)."
+   ],
+   "accounting": {
+    "#": {
+     "board": 52,
+     "capsules": 52
+    },
+    "C": {
+     "board": 88,
+     "capsules": 88
+    },
+    "G": {
+     "board": 16,
+     "capsules": 16
+    },
+    "M": {
+     "board": 5,
+     "capsules": 5
+    },
+    "O": {
+     "board": 117,
+     "capsules": 117
+    },
+    "P": {
+     "board": 19,
+     "capsules": 20
+    },
+    "V": {
+     "board": 92,
+     "capsules": 92
+    },
+    "Y": {
+     "board": 16,
+     "capsules": 16
+    },
+    "c": {
+     "board": 59,
+     "capsules": 59
+    },
+    "l": {
+     "board": 20,
+     "capsules": 19
+    }
+   }
+  },
+  {
+   "level": 10,
+   "difficulty": "Super Hard",
+   "title": "замок",
+   "source": {
+    "video": "level-10-fail-part1/2.mp4, level-10-done-part1/2/3.mp4",
+    "app": "Colony Flow v1.0.79",
+    "recorded": "2026-10-20",
+    "note": "transcribed in product/audits/colony-flow-levels-deep-dive-2026-10-20.md"
+   },
+   "board": {
+    "w": 29,
+    "h": 30,
+    "rows": [
+     "SSSSSSSSSSSSSS#SSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSS#Y#SSSSSSSSSSSSS",
+     "SSSSSSSSSSSSS#Y#SSSSSSSSSSSSS",
+     "SSSSSS#SSSSS#YYY#SSSSS#SSSSSS",
+     "SSSSS#Y#SSS##YYY##SSS#Y#SSSSS",
+     "SSSSS#O#SSS#YYYYY#SSS#O#SSSSS",
+     "SSSS#OOO#SS#OOOOO#SS#OOO#SSSS",
+     "SSSS#OOO#SS#OOOOO#SS#OOO##SSS",
+     "SSS#OOOOO#S#YYYYY#S#OOOOO#SSS",
+     "SSS#YOYOG#S##OOO##S#YOYOY#SSS",
+     "SS#YOYOYOY#S#ORO#S#YOYOYOY#SS",
+     "SS#WWTTTWW#S#ORO#S#WWTTTWW#SS",
+     "SS#WWTTTWW#S#OYO#S#WWTTTWW#SS",
+     "SS#WWTTTWW###ORO###WWTTTWW#SS",
+     "SS#OOOOOYO#Y#OYO#Y#OYOOOOO#SS",
+     "SSS#WWWYYYYYYYYYYYYYYYWWW#SSS",
+     "SSS#WWWOOO#########OOOWWW#SSS",
+     "SSS#WWWWOOOOOOOOOOOOOWWWW#SSS",
+     "SSG#WWTWWPPPPPPPPPPPWWTWW#GSS",
+     "SGgGWTTTWPPPPPPPPPPPWTTTWGgGS",
+     "SGGGWTTTWPPcPPPPPcPPWTTTWGGGS",
+     "GgGGGTTTWPcPcPcPcPcPWTTTGGGgG",
+     "GGGgGYYYWPPcPcccPcPPWYYYGgGGG",
+     "SGGGGWWWWPPPcccccPPPWWWWGGGGS",
+     "GGgGGWTTWRRRc###cRRRWTTWGGgGG",
+     "SGPGWWTTWPPPc###cPPPWTTWWGPGS",
+     "SSP#WWTTWRRRc###cRRRWTTWW#PSS",
+     "SSP#WWTTWPPPcccccPPPWTTWW#PSS",
+     "SGPGWWWWWRRRcccccRRRWWWWWGPGS",
+     "SSTTTTTTTcccccccccccTTTTTTTSS"
+    ],
+    "legend": {
+     "S": {
+      "name": "голубой (небо)",
+      "hex": "#59ddf8"
+     },
+     "#": {
+      "name": "тёмный контур",
+      "hex": "#5d4b67"
+     },
+     "W": {
+      "name": "белый",
+      "hex": "#eef4f6"
+     },
+     "O": {
+      "name": "оранжевый",
+      "hex": "#fe972c"
+     },
+     "P": {
+      "name": "розовый",
+      "hex": "#f857ae"
+     },
+     "T": {
+      "name": "бирюзовый",
+      "hex": "#00aeb8"
+     },
+     "Y": {
+      "name": "жёлтый",
+      "hex": "#febe23"
+     },
+     "G": {
+      "name": "зелёный",
+      "hex": "#58d067"
+     },
+     "c": {
+      "name": "кремовый",
+      "hex": "#fee998"
+     },
+     "R": {
+      "name": "красный",
+      "hex": "#e53559"
+     },
+     "g": {
+      "name": "тёмно-зелёный",
+      "hex": "#238b5d"
+     }
+    },
+    "cells": 870
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "S40",
+     "g8",
+     "Y30?",
+     "c22",
+     "W20",
+     "O30?",
+     "W49?",
+     "T25?",
+     "G25"
+    ],
+    "c2": [
+     "S40",
+     "S37?",
+     "T43",
+     "R6",
+     "#10?",
+     "P24?",
+     "G28",
+     "P25",
+     "#57",
+     "R15"
+    ],
+    "c3": [
+     "S40",
+     "S40",
+     "S40?",
+     "Y30",
+     "P20",
+     "O58",
+     "W35?",
+     "c22?",
+     "#45",
+     "S6"
+    ]
+   },
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "lost",
+     "videos": [
+      "level-10-fail-part1.mp4",
+      "level-10-fail-part2.mp4"
+     ],
+     "start": 0.5,
+     "end": 118.55,
+     "taps": [
+      {
+       "t": 5.25,
+       "column": "c2",
+       "take": [
+        "c2 S40"
+       ],
+       "note": "sky 40 -> slot 1; c2 ? opens: sky 37"
+      },
+      {
+       "t": 7.75,
+       "column": "c2",
+       "take": [
+        "c2 S37"
+       ],
+       "note": "sky 37 -> slot 2"
+      },
+      {
+       "t": 8.25,
+       "column": "c1",
+       "take": [
+        "c1 S40"
+       ],
+       "note": "sky 40 -> slot 3"
+      },
+      {
+       "t": 8.6,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "sky 40 -> slot 4"
+      },
+      {
+       "t": 17,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "sky 40 -> slot 5; c3 ? opens: sky 40"
+      },
+      {
+       "t": 24,
+       "column": "c1",
+       "take": [
+        "c1 g8"
+       ],
+       "note": "dark green 8 -> slot 1; c1 ? opens: yellow 30"
+      },
+      {
+       "t": 27.15,
+       "column": "c1",
+       "take": [
+        "c1 Y30"
+       ],
+       "note": "yellow 30 -> slot 2"
+      },
+      {
+       "t": 27.4,
+       "column": "c1",
+       "take": [
+        "c1 c22"
+       ],
+       "note": "cream 22 -> slot 3"
+      },
+      {
+       "t": 35.25,
+       "column": "c2",
+       "take": [
+        "c2 T43"
+       ],
+       "note": "teal 43 -> slot 4"
+      },
+      {
+       "t": 35.75,
+       "column": "c2",
+       "take": [
+        "c2 R6"
+       ],
+       "note": "red 6 -> slot 5; c2 ? opens: dark 10"
+      },
+      {
+       "t": 42.25,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "sky 40 (the opened one) -> slot 3"
+      },
+      {
+       "t": 45.25,
+       "column": "c2",
+       "take": [
+        "c2 #10"
+       ],
+       "note": "dark 10 -> slot 5; c2 ? opens: pink 24"
+      },
+      {
+       "t": 49.25,
+       "column": "c1",
+       "take": [
+        "c1 W20"
+       ],
+       "note": "white 20 -> slot 5; c1 ? opens: orange 30"
+      },
+      {
+       "t": 63.05,
+       "column": "c2",
+       "take": [
+        "c2 P24"
+       ],
+       "note": "pink 24 -> slot 5 (part 2, 6.5 s); all 5 slots full"
+      },
+      {
+       "t": 86.55,
+       "column": "c2",
+       "take": [
+        "c2 G28"
+       ],
+       "note": "green 28 -> slot 3 (part 2, 30.0 s)"
+      },
+      {
+       "t": 115.95,
+       "column": "c2",
+       "take": [
+        "c2 P25"
+       ],
+       "note": "pink 25 -> slot 3 (part 2, 59.4 s): all 5 slots full and nothing can work -> Out of slots"
+      }
+     ],
+     "events": [
+      [
+       0,
+       "level-10-fail-part1.mp4 starts on the loading screen (98%)"
+      ],
+      [
+       0.5,
+       "Level 10 screen, full tray"
+      ],
+      [
+       1,
+       "SUPER HARD LEVEL banner until about 2.75; tray playable from 3.0"
+      ],
+      [
+       16.5,
+       "the first four sky capsules at 3, 9, 13, 15"
+      ],
+      [
+       23.5,
+       "first five sky capsules finished except slot 5 (sky 29)"
+      ],
+      [
+       35.5,
+       "cream 22 finished"
+      ],
+      [
+       41,
+       "red 6 finished"
+      ],
+      [
+       42.75,
+       "slots: dark green 8 | yellow 30 | sky 38 | teal 29 | empty (yellow 30 and dark green 8 do not move)"
+      ],
+      [
+       48,
+       "dark 10 finished"
+      ],
+      [
+       56.25,
+       "part 1 ends: dark green 8 | yellow 30 | sky 16 | teal 23 | empty; tray tops orange 30, pink 24, yellow 30"
+      ],
+      [
+       56.55,
+       "level-10-fail-part2.mp4 starts (offset 56.55): dark green 8 | yellow 30 | sky 12 | teal 15 | empty (white 20 finished just before)"
+      ],
+      [
+       86.05,
+       "sky 40 finished; slots dark green 6 | yellow 30 | empty | teal 13 | pink 10"
+      ],
+      [
+       115.8,
+       "by part 2 59.25 s green 28 finished: dark green 2 | yellow 30 | empty | teal 13 | pink 10, none working; tops orange 30, pink 25, yellow 30"
+      ],
+      [
+       116.55,
+       "Out of slots card (900 coins to clear slots) with Fail Offer $5.99; 4 hearts, 17m38s"
+      ],
+      [
+       118.55,
+       "Level Failed: Home / Try Again"
+      ],
+      [
+       119.55,
+       "Try Again pressed: loading screen"
+      ],
+      [
+       121.55,
+       "a new attempt opens on the full tray (SUPER HARD banner) and part 2 ends at 122.04 before any tap; not transcribed as a round"
+      ]
+     ],
+     "trayLeft": 13
+    },
+    {
+     "attempt": 2,
+     "outcome": "won",
+     "videos": [
+      "level-10-done-part1.mp4",
+      "level-10-done-part2.mp4",
+      "level-10-done-part3.mp4"
+     ],
+     "start": 0,
+     "end": 228.8,
+     "taps": [
+      {
+       "t": 1.45,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "sky 40 -> slot 1"
+      },
+      {
+       "t": 1.7,
+       "column": "c2",
+       "take": [
+        "c2 S40"
+       ],
+       "note": "sky 40 -> slot 2; c2 ? opens: sky 37"
+      },
+      {
+       "t": 1.85,
+       "column": "c1",
+       "take": [
+        "c1 S40"
+       ],
+       "note": "sky 40 -> slot 3"
+      },
+      {
+       "t": 2.7,
+       "column": "c2",
+       "take": [
+        "c2 S37"
+       ],
+       "note": "sky 37 -> slot 4"
+      },
+      {
+       "t": 2.85,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "sky 40 -> slot 5; c3 ? opens: sky 40"
+      },
+      {
+       "t": 16.5,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "sky 40 (the opened one) -> slot 3"
+      },
+      {
+       "t": 29.5,
+       "column": "c2",
+       "take": [
+        "c2 T43"
+       ],
+       "note": "teal 43 -> slot 1"
+      },
+      {
+       "t": 30,
+       "column": "c2",
+       "take": [
+        "c2 R6"
+       ],
+       "note": "red 6 -> slot 2; c2 ? opens: dark 10"
+      },
+      {
+       "t": 30.75,
+       "column": "c2",
+       "take": [
+        "c2 #10"
+       ],
+       "note": "dark 10 -> slot 4; c2 ? opens: pink 24"
+      },
+      {
+       "t": 48.5,
+       "column": "c1",
+       "take": [
+        "c1 g8"
+       ],
+       "note": "dark green 8 -> slot 4; c1 ? opens: yellow 30"
+      },
+      {
+       "t": 49,
+       "column": "c1",
+       "take": [
+        "c1 Y30"
+       ],
+       "note": "yellow 30 -> slot 5"
+      },
+      {
+       "t": 66.14,
+       "column": "c1",
+       "take": [
+        "c1 c22"
+       ],
+       "note": "cream 22 -> slot 3 (part 2, 8.75 s)"
+      },
+      {
+       "t": 72.39,
+       "column": "c1",
+       "take": [
+        "c1 W20"
+       ],
+       "note": "white 20 -> slot 2; c1 ? opens: orange 30"
+      },
+      {
+       "t": 91.79,
+       "column": "c2",
+       "take": [
+        "c2 P24"
+       ],
+       "note": "pink 24 -> slot 2"
+      },
+      {
+       "t": 92.29,
+       "column": "c2",
+       "take": [
+        "c2 G28"
+       ],
+       "note": "green 28 -> slot 3"
+      },
+      {
+       "t": 116.89,
+       "column": "c1",
+       "take": [
+        "c1 O30"
+       ],
+       "note": "orange 30 -> slot 3 (part 2, 59.5 s): the position of the lost attempt, here the orange; c1 ? opens: white 49"
+      },
+      {
+       "t": 158,
+       "column": "c1",
+       "take": [
+        "c1 W49"
+       ],
+       "note": "white 49 -> slot 1 (part 3, 32.75 s); c1 ? opens: teal 25"
+      },
+      {
+       "t": 176.25,
+       "column": "c1",
+       "take": [
+        "c1 T25"
+       ],
+       "note": "teal 25 -> slot 1"
+      },
+      {
+       "t": 177.75,
+       "column": "c1",
+       "take": [
+        "c1 G25"
+       ],
+       "note": "green 25 -> slot 2; c1 empty"
+      },
+      {
+       "t": 179,
+       "column": "c2",
+       "take": [
+        "c2 P25"
+       ],
+       "note": "pink 25 -> slot 3"
+      },
+      {
+       "t": 180,
+       "column": "c2",
+       "take": [
+        "c2 #57"
+       ],
+       "note": "dark 57 -> slot 5"
+      },
+      {
+       "t": 190,
+       "column": "c2",
+       "take": [
+        "c2 R15"
+       ],
+       "note": "red 15 -> slot 1; c2 empty"
+      },
+      {
+       "t": 190.5,
+       "column": "c3",
+       "take": [
+        "c3 Y30"
+       ],
+       "note": "yellow 30 -> slot 4"
+      },
+      {
+       "t": 193,
+       "column": "c3",
+       "take": [
+        "c3 P20"
+       ],
+       "note": "pink 20 -> slot 3"
+      },
+      {
+       "t": 198.5,
+       "column": "c3",
+       "take": [
+        "c3 O58"
+       ],
+       "note": "orange 58 -> slot 5; c3 ? opens: white 35"
+      },
+      {
+       "t": 199.5,
+       "column": "c3",
+       "take": [
+        "c3 W35"
+       ],
+       "note": "white 35 -> slot 2; c3 ? opens: cream 22"
+      },
+      {
+       "t": 210.75,
+       "column": "c3",
+       "take": [
+        "c3 c22"
+       ],
+       "note": "cream 22 -> slot 2"
+      },
+      {
+       "t": 216.75,
+       "column": "c3",
+       "take": [
+        "c3 #45"
+       ],
+       "note": "dark 45 -> slot 1"
+      },
+      {
+       "t": 218.5,
+       "column": "c3",
+       "take": [
+        "c3 S6"
+       ],
+       "note": "sky 6 -> slot 2; tray empty"
+      }
+     ],
+     "events": [
+      [
+       0,
+       "level-10-done-part1.mp4 starts on Level 10 with the full tray (no loading screen, no banner, no ad banner at the bottom)"
+      ],
+      [
+       16,
+       "slots sky 7 | sky 2 | empty | sky 4 | sky 18"
+      ],
+      [
+       29,
+       "only sky 23 left in slot 3"
+      ],
+      [
+       48,
+       "dark 10 finished; slots teal 29 | red 6 | sky 8 | empty | empty"
+      ],
+      [
+       57,
+       "part 1 ends: teal 29 | red 6 | sky 3 | dark green 8 | yellow 30"
+      ],
+      [
+       57.39,
+       "level-10-done-part2.mp4 starts (offset 57.39): teal 29 | red 6 | empty | dark green 8 | yellow 30"
+      ],
+      [
+       71.89,
+       "red 6 finished"
+      ],
+      [
+       91.64,
+       "white 20 and cream 22 finished; slots teal 13 | empty | empty | dark green 8 | yellow 30"
+      ],
+      [
+       116.39,
+       "green 28 finished: teal 13 | pink 10 | empty | dark green 2 | yellow 30, tops orange 30, pink 25, yellow 30 (same position as the lost attempt)"
+      ],
+      [
+       124.89,
+       "part 2 ends: teal 13 | pink 10 | orange 26 | dark green 2 | yellow 30"
+      ],
+      [
+       125.25,
+       "level-10-done-part3.mp4 starts (offset 125.25): teal 13 | pink 10 | orange 24 | dark green 2 | yellow 30"
+      ],
+      [
+       145.25,
+       "teal 13 finished (slot 1 empty); yellow 30 working: 21"
+      ],
+      [
+       175.75,
+       "only dark green 2 left in the slots"
+      ],
+      [
+       189.5,
+       "slots empty | green 1 | pink 3 | empty | dark 26"
+      ],
+      [
+       223.25,
+       "only yellow 30 left at 5"
+      ],
+      [
+       225.75,
+       "last capsule finished, board empty"
+      ],
+      [
+       228.8,
+       "part 3 ends with the board empty and all slots free; the win screen itself is not in the recording"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "storyboardText": "**Две партии рядом** (полосы — ключевые капсулы):\n\n```\nПРОИГРЫШ\nt, с           ||         |         |         |        \nголуб 40 ×5    | ██████████                            \nт-зелён 8      |        ░░░░░░░░░░░░░░███░░░░░███░░░░░░\nжёлт 30        |         ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\nкрем 22        |         ████                          \nбирюз 43       |            ██░░░█████░░░░░░░░░░░░░░░░░\nкрасн 6        |            █                          \nголуб 40 (6-я) |              ██████████████           \nтёмн 10        |               ██                      \nбел 20         |                ███                    \nроз 24         |                    ████░░░░░░░░░░░░░░░\nзелён 28       |                            ███        \nроз 25 ✗       |                                      ░\nПОБЕДА\nt, с           ||         |         |         |         |         |         |         |   \nголуб 40 ×5    |█████████                                                                 \nголуб 40 (6-я) |     █████████████████                                                    \nбирюз 43       |         ███░░░░░░░░░░░░██░░██░░░░░░░░░░░░█████                           \nкрасн 6        |          ░░░░░░░░░░░░██                                                  \nтёмн 10        |          ██                                                              \nт-зелён 8      |                ░░░░░░░░░░░░░░░░███░░░░░░░░░░░░░░░░░░░░░░░██              \nжёлт 30        |                ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██████████                   \nкрем 22        |                      ███                                                 \nбел 20         |                        ███                                               \nроз 24         |                              ███░░░░░░░░░░░░░░░░░░████                   \nзелён 28       |                              ████                                        \nоранж 30 ★     |                                       ██████████████                     \nбел 49 ★       |                                                  ██████                  \nостальные 12   |                                                        ██████████████████\n```\n\n**Проигрыш (≈115 с, 16 тапов):**\n1. 5–17 с: пять голубых 40/37 — небо уходит за 12 секунд (десятки муравьёв, около 3 клеток в секунду на капсулу).\n2. 24–27 с: тёмно-зелёная 8, жёлтая 30, кремовая 22. **Жёлтая 30 не сдвинулась до конца партии.** Тёмно-зелёная 8 простояла 45 секунд, потом остаток 2.\n3. 35–49 с: бирюзовая 43 (дальше застряла на 29, потом на 13), красная 6, голубая 40, тёмная 10, белая 20.\n4. 60 с (часть 2, 6 с): розовая 24 — съела 14 и встала на 10. **С этого момента все 5 слотов заняты.**\n5. 39–59 с второй части: один слот свободен, в слотах тёмно-зелёная 2, жёлтая 30, бирюзовая 13 и розовая 10, и никто не работает. Сверху лежат оранжевая 30, розовая 25 и жёлтая 30.\n6. **Тап 16: розовая 25** (под ней тёмная 57, нужная для контура). Розовой работы нет, и через полсекунды «Out of slots» → «Fail Offer $5.99» → «Level Failed». На экране проигрыша 4 сердца и таймер восстановления 17:37.\n\n**Победа (≈220 с, 29 тапов):**\n- Первые 15 тапов — **тот же набор капсул**, только в другом порядке: бирюзовую, красную и тёмную взял раньше тёмно-зелёной, жёлтой и кремовой.\n- Пришёл **в ту же позицию**: в слотах тёмно-зелёная 2, жёлтая 30, бирюзовая 13, розовая 10 и один свободный; сверху оранжевая 30, розовая 25, жёлтая 30. Здесь ты простоял около 14 секунд.\n- **Тап 16: оранжевая 30.** Она могла работать (оранжевые шпили открылись), и под ней раскрылась **белая 49**.\n- Оранжевая медленно открыла путь, ожили бирюзовая и жёлтая, бирюзовая закончилась, и на освободившийся слот ушла белая 49. Белые стены сняли блок с розовой и тёмно-зелёной.\n- После 165-й секунды осталось 12 капсул, и они прошли без остановок.",
+   "mechanics": [
+    "Hidden capsules: 10 grey '?' capsules (c1 rows 3, 6, 7, 8; c2 rows 2, 5, 6; c3 rows 3, 7, 8) show their colour and count when they reach the top of their column; all values matched the known tray in both attempts.",
+    "No links, padlocks or keys. SUPER HARD LEVEL banner (red interface) at the start; an ad banner at the bottom in the lost attempt; the boosters bar (3 boosters, 1 each, 4th locked until Lv.16) and the 2x button were not used.",
+    "Loss flow: 'Out of slots' card (clear the slots for 900 coins) plus 'Fail Offer $5.99', then 'Level Failed' with Home / Try Again; lives shown as 4 hearts with a 17m38s timer."
+   ],
+   "uncertain": [
+    "The fail-part2 recording ends with a new attempt opening on the full tray (Try Again at about 119.5 s, tray at 121.55 s) and no taps; done-part1 starts on a fresh tray without the banner or the ad banner, so it may be that same restart or a later one; any attempts between are not recorded.",
+    "The win screen is not recorded: done-part3 stops about 3 s after the last capsule finishes; 'won' is from the empty board and empty slots.",
+    "Close taps (e.g. 8.25/8.6, 27.15/27.4 in the loss; 1.45/1.7/1.85, 2.7/2.85, 91.79/92.29 in the win) are read from 8 fps frames (about +-0.1 s); the others from 4 fps storyboards (about +-0.25 s).",
+    "Times of finished capsules in events are about +-1 s."
+   ],
+   "accounting": {
+    "#": {
+     "board": 112,
+     "capsules": 112
+    },
+    "G": {
+     "board": 53,
+     "capsules": 53
+    },
+    "O": {
+     "board": 88,
+     "capsules": 88
+    },
+    "P": {
+     "board": 69,
+     "capsules": 69
+    },
+    "R": {
+     "board": 21,
+     "capsules": 21
+    },
+    "S": {
+     "board": 243,
+     "capsules": 243
+    },
+    "T": {
+     "board": 68,
+     "capsules": 68
+    },
+    "W": {
+     "board": 104,
+     "capsules": 104
+    },
+    "Y": {
+     "board": 60,
+     "capsules": 60
+    },
+    "c": {
+     "board": 44,
+     "capsules": 44
+    },
+    "g": {
+     "board": 8,
+     "capsules": 8
+    }
+   }
+  },
+  {
+   "level": 20,
+   "difficulty": "Super Hard",
+   "title": "торт с клубникой",
+   "source": {
+    "video": "XRecorder_20261023_02.mp4",
+    "app": "Colony Flow v1.0.79",
+    "recorded": "2026-10-23",
+    "note": "won in one attempt (about 390 s); tap times detected automatically (slottaps.py, traytaps.py, align20.mjs), ±0.5 s"
+   },
+   "board": {
+    "w": 36,
+    "h": 36,
+    "rows": [
+     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSSSSSSSSSgSgSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSSSSSSSDDggGgSSSSSSSSS",
+     "SSSSSSSSSSSSSSSSSSSDDPPgGGGggSSSSSSS",
+     "SSSSSSSSSSSSSSSSSSDPSPgggGGgSSSSSSSS",
+     "SSSSSSSSSSSSSSSSSSDSSSPPPgGGgSSSSSSS",
+     "SSSSSSSSSSSSSSSSSDPPSPPPPggggSSSSSSS",
+     "SSSSSSSSSSDDDSSSSDSPPPPPPgRRgSSSSSSS",
+     "SSSSSSSSSDPPVDDDDDRSPPSPPRRRDSSSSSSS",
+     "SSSSSSSSDSPPVDPPPDRRPPPPRSRRDSSSSSSS",
+     "SSSSSSDDDPVVDSPPPPDRRRRRRRRDRDSSSSSS",
+     "SSSSSDSRDVVDSPPDPPVDSRRSRRRDRRDSSSSS",
+     "SSSSDSRRRDVDPVDDDVVDRRRRRDDRRRRDSSSS",
+     "SSSSDSRRRRDDVPPDPVVDDDDDDRRRRRRDSSSS",
+     "SSSSDRSRRRRRDVPVVVDRRRRRRRRRRSRDSSSS",
+     "SSSSDRPSSRRRRDVVVDRRRRRRRRRSSRRDSSSS",
+     "SSSSDRPPPSSSRRDDDRRRRRRRSSSPPRRDSSSS",
+     "SSSSDRRPPPPPSSSSSSSSSSSSPPPPPRRDSSSS",
+     "SSSSDRRPPPPRPPPPPPPPPRRPPPPPPRRDSSSS",
+     "SSSSDRRPPPRRRPPPPPPPRDDRRPPPRRDDSSSS",
+     "SSSSDDRRPRRDDRPPPPPRDYYDDRRRRDYDSSSS",
+     "SSSSDYDRRRDYYDRPPPPRDYYYYDRRDYYDSSSS",
+     "SSSBDYYDDDYYYDRRPPRDYYYYYYDDYYYDBSSS",
+     "SSBBDYYYYYYYYYDRRRRDYYYYYYYYYYYDBBSS",
+     "SBBBDYYYYYYYYYYDDDDYYYYYYYYYYYYDBBBS",
+     "BBBBDYYYYYYYYYYYYYYYYYYYYYYYYYYDBBBB",
+     "BBBBDYYYYYYYYYYYYYYYYYYYYYYYYYYDBBBB",
+     "BBBBBDYYYYYYYYYYYYYYYYYYYYYYYYDBBBBB",
+     "BBBBBBDYYYYYYYYYYYYYYYYYYYYYYDBBBBBB",
+     "SBBBBBBDDYYYYYYYYYYYYYYYYYYDDBBBBBBS",
+     "SSBBBBBBBDDDDYYYYYYYYYYDDDDBBBBBBBSS",
+     "SSSBBBBBBBBBBDDDDDDDDDDBBBBBBBBBBSSS",
+     "SSSSSBBBBBBBBBBBBBBBBBBBBBBBBBBSSSSS",
+     "SSSSSSSBBBBBBBBBBBBBBBBBBBBBBSSSSSSS",
+     "SSSSSSSSSSBBBBBBBBBBBBBBBBSSSSSSSSSS",
+     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    ],
+    "legend": {
+     "S": {
+      "name": "pale pink (background)"
+     },
+     "Y": {
+      "name": "yellow (cake)"
+     },
+     "B": {
+      "name": "brown (plate)"
+     },
+     "D": {
+      "name": "dark (outline)"
+     },
+     "R": {
+      "name": "red (strawberry, icing)"
+     },
+     "P": {
+      "name": "pink (icing)"
+     },
+     "V": {
+      "name": "purple (berries)"
+     },
+     "g": {
+      "name": "dark green (leaves)"
+     },
+     "G": {
+      "name": "green (leaves)"
+     }
+    },
+    "cells": 1296
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "S35",
+     "S35:a",
+     "G8:a",
+     "R28",
+     "S32",
+     "R30:f",
+     "B30:f",
+     "V11:h",
+     "D20",
+     "B32",
+     "D25"
+    ],
+    "c2": [
+     "S34:b",
+     "S35:b",
+     "Y30",
+     "D25:c",
+     "S30",
+     "R20",
+     "D25",
+     "Y30",
+     "Y30?",
+     "D25",
+     "S35:h",
+     "P10"
+    ],
+    "c3": [
+     "S30:d",
+     "B32",
+     "D25",
+     "V10:c",
+     "P35",
+     "S35",
+     "S30",
+     "P25",
+     "B36",
+     "S30?",
+     "B30"
+    ],
+    "c4": [
+     "S35:d",
+     "Y36",
+     "R30",
+     "g20:e",
+     "Y32:e",
+     "P38",
+     "S35:i",
+     "Y36:i",
+     "S34:j",
+     "S35:j",
+     "R32"
+    ]
+   },
+   "linkNote": "Links: a, b, e, f, i, j join a capsule and the one right under it in the same column (one tap takes both); c and d join capsules at the same depth in two columns; h joins col 1 row 8 and col 2 row 11, so it waits until both are on top.",
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "won",
+     "start": 0,
+     "end": 397.75,
+     "taps": [
+      {
+       "t": 2.5,
+       "column": "c1",
+       "take": [
+        "c1 S35"
+       ],
+       "note": null
+      },
+      {
+       "t": 3.5,
+       "column": "c2",
+       "take": [
+        "c2 S34",
+        "c2 S35"
+       ],
+       "note": null
+      },
+      {
+       "t": 4.25,
+       "column": "c3",
+       "take": [
+        "c3 S30",
+        "c4 S35"
+       ],
+       "note": null
+      },
+      {
+       "t": 16.5,
+       "column": "c3",
+       "take": [
+        "c3 B32"
+       ],
+       "note": null
+      },
+      {
+       "t": 21.75,
+       "column": "c1",
+       "take": [
+        "c1 S35",
+        "c1 G8"
+       ],
+       "note": null
+      },
+      {
+       "t": 22.75,
+       "column": "c3",
+       "take": [
+        "c3 D25"
+       ],
+       "note": null
+      },
+      {
+       "t": 36.5,
+       "column": "c2",
+       "take": [
+        "c2 Y30"
+       ],
+       "note": "detected together with the next tap"
+      },
+      {
+       "t": 36.5,
+       "column": "c4",
+       "take": [
+        "c4 Y36"
+       ],
+       "note": null
+      },
+      {
+       "t": 46.75,
+       "column": "c4",
+       "take": [
+        "c4 R30"
+       ],
+       "note": null
+      },
+      {
+       "t": 57,
+       "column": "c1",
+       "take": [
+        "c1 R28"
+       ],
+       "note": null
+      },
+      {
+       "t": 65,
+       "column": "c1",
+       "take": [
+        "c1 S32"
+       ],
+       "note": null
+      },
+      {
+       "t": 77.5,
+       "column": "c1",
+       "take": [
+        "c1 R30",
+        "c1 B30"
+       ],
+       "note": null
+      },
+      {
+       "t": 109.25,
+       "column": "c2",
+       "take": [
+        "c2 D25",
+        "c3 V10"
+       ],
+       "note": null
+      },
+      {
+       "t": 113.25,
+       "column": "c3",
+       "take": [
+        "c3 P35"
+       ],
+       "note": null
+      },
+      {
+       "t": 126.25,
+       "column": "c3",
+       "take": [
+        "c3 S35"
+       ],
+       "note": null
+      },
+      {
+       "t": 137.5,
+       "column": "c3",
+       "take": [
+        "c3 S30"
+       ],
+       "note": null
+      },
+      {
+       "t": 148.25,
+       "column": "c2",
+       "take": [
+        "c2 S30"
+       ],
+       "note": null
+      },
+      {
+       "t": 164,
+       "column": "c3",
+       "take": [
+        "c3 P25"
+       ],
+       "note": null
+      },
+      {
+       "t": 187.75,
+       "column": "c3",
+       "take": [
+        "c3 B36"
+       ],
+       "note": null
+      },
+      {
+       "t": 202,
+       "column": "c3",
+       "take": [
+        "c3 S30"
+       ],
+       "note": null
+      },
+      {
+       "t": 219.5,
+       "column": "c3",
+       "take": [
+        "c3 B30"
+       ],
+       "note": null
+      },
+      {
+       "t": 229.5,
+       "column": "c2",
+       "take": [
+        "c2 R20"
+       ],
+       "note": null
+      },
+      {
+       "t": 244.25,
+       "column": "c2",
+       "take": [
+        "c2 D25"
+       ],
+       "note": null
+      },
+      {
+       "t": 254.5,
+       "column": "c2",
+       "take": [
+        "c2 Y30"
+       ],
+       "note": null
+      },
+      {
+       "t": 265.25,
+       "column": "c2",
+       "take": [
+        "c2 Y30"
+       ],
+       "note": null
+      },
+      {
+       "t": 275.5,
+       "column": "c2",
+       "take": [
+        "c2 D25"
+       ],
+       "note": null
+      },
+      {
+       "t": 296.75,
+       "column": "c4",
+       "take": [
+        "c4 g20",
+        "c4 Y32"
+       ],
+       "note": null
+      },
+      {
+       "t": 319.5,
+       "column": "c4",
+       "take": [
+        "c4 P38"
+       ],
+       "note": null
+      },
+      {
+       "t": 340.5,
+       "column": "c4",
+       "take": [
+        "c4 S35",
+        "c4 Y36"
+       ],
+       "note": null
+      },
+      {
+       "t": 353,
+       "column": "c4",
+       "take": [
+        "c4 S34",
+        "c4 S35"
+       ],
+       "note": null
+      },
+      {
+       "t": 354,
+       "column": "c4",
+       "take": [
+        "c4 R32"
+       ],
+       "note": null
+      },
+      {
+       "t": 356.75,
+       "column": "c1",
+       "take": [
+        "c1 V11",
+        "c2 S35"
+       ],
+       "note": null
+      },
+      {
+       "t": 378,
+       "column": "c1",
+       "take": [
+        "c1 D20"
+       ],
+       "note": null
+      },
+      {
+       "t": 385,
+       "column": "c2",
+       "take": [
+        "c2 P10"
+       ],
+       "note": null
+      },
+      {
+       "t": 388,
+       "column": "c1",
+       "take": [
+        "c1 B32"
+       ],
+       "note": "detected together with the next tap"
+      },
+      {
+       "t": 388,
+       "column": "c1",
+       "take": [
+        "c1 D25"
+       ],
+       "note": null
+      }
+     ],
+     "events": [
+      [
+       397.75,
+       "Victory screen"
+      ],
+      [
+       0,
+       "G8 (link a) waited about 250 s for green to open; D25+V10 (link c) about 180 s (deep dive of 2026-10-23)"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "accounting": {
+    "B": {
+     "board": 160,
+     "capsules": 160
+    },
+    "D": {
+     "board": 145,
+     "capsules": 145
+    },
+    "G": {
+     "board": 8,
+     "capsules": 8
+    },
+    "P": {
+     "board": 108,
+     "capsules": 108
+    },
+    "R": {
+     "board": 140,
+     "capsules": 140
+    },
+    "S": {
+     "board": 500,
+     "capsules": 500
+    },
+    "V": {
+     "board": 21,
+     "capsules": 21
+    },
+    "Y": {
+     "board": 194,
+     "capsules": 194
+    },
+    "g": {
+     "board": 20,
+     "capsules": 20
+    }
+   }
+  },
+  {
+   "level": 25,
+   "difficulty": "Hard",
+   "title": "котёнок в клубнике",
+   "picture": "a dark kitten (green eyes in white rims, pink ears and cheeks) sitting in a red strawberry with white seeds, on a sky-blue background with white sparkles",
+   "source": {
+    "video": "XRecorder_20261024_02.mp4",
+    "app": "Colony Flow v1.0.81",
+    "recorded": "2026-10-24",
+    "length": "319 s",
+    "note": "two attempts: lost at 76 s, won at 309 s (Victory, +60 coins)"
+   },
+   "board": {
+    "w": 32,
+    "h": 32,
+    "rows": [
+     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+     "SSSSSSDDSSSSSSSSSSDDSSSSSWSSSSSS",
+     "SSSSSDDDDSSSSSSSDDDDDSSSSWSSSSSS",
+     "SSSSSDPPDDDSSSSDDDPPDSSSSWSSSSSS",
+     "SSSSSDPPPDDDDDDDDPPPDSSSWSWSSSSS",
+     "SSSSSDPDDDDDDDDDDDDPDSSSSWSSSSSS",
+     "SSSSSDDDDDDDDDDDDDDDDSSSSWSSSSSS",
+     "SSSSDDDDDDDDDDDDDDDDDDSSSWSSSSSS",
+     "SSSSDDDWWWDDDDDWWWDDDDDSSSSSSSSS",
+     "SSSDDDWGGGWDDDWGGGWDDDDSSSSSSSSS",
+     "SSSDDDWWGGWDDDWWGGWDDDDSSSSSWSSS",
+     "SSSDDDWGGGWDDDWGGGWDDDDSSSSWWWSS",
+     "SSSDPPWGGGWDDDWGGGWPPDDSSSSSWSSS",
+     "SSSDPPPWWWDDPDDWWWPPPDSSSSSSSSSS",
+     "SSSSDPPPDDDDDDDDDPPPDDDSSSSSSSSS",
+     "SSSSSDDDDDDDDDDDDDDDDDDDSSSSSSSS",
+     "SSSSSRRDDDDDDDDDDDDDRDDDDSSSSSSS",
+     "SSSSRRRRDDDDRRRRDDDDRRDDDSSDDSSS",
+     "SSSSRWRRDDDDRRRRDDDDRRRDDSSDDDSS",
+     "SSSRRWRRDDDDRRWRDDDDRRRDDSDDDDSS",
+     "SSSRRRRRDDDDRRWRDDDDRWRDSSDDDDSS",
+     "SSSRRRRRRDDRRRRRRDDRRWRDSDDDDSSS",
+     "SSSRRRRWRRRRRRRRRRRRRRRSSDDDDSSS",
+     "SSSSRRRWRRRRWRRWRRWRRRDDDDDDSSSS",
+     "SSSSRRRRRRRRWRRWRRWRRRDDDDDSSSSS",
+     "SSSSSRRRRWRRRRRRRRRRRDDDDSSSSSSS",
+     "SSSSWSRRRWRRRRRRRRRRSSSSSSSSWSSS",
+     "SSSSWSSRRRRRRWRRRRRSSSWSSSSWWWSS",
+     "SSSWWWSSSRRRRWRRRRSSSWWWSSSSWSSS",
+     "SSSSWSSSSSRRRRRRRSSSSSWSSSSSSSSS",
+     "SSSSWSSSSSSSRRRSSSSSSSWSSSSSSSSS",
+     "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    ],
+    "legend": {
+     "S": {
+      "name": "sky blue",
+      "hex": "#5cddf8"
+     },
+     "D": {
+      "name": "dark",
+      "hex": "#5e4c68"
+     },
+     "R": {
+      "name": "red",
+      "hex": "#f75d68"
+     },
+     "W": {
+      "name": "white",
+      "hex": "#f0f5f7"
+     },
+     "P": {
+      "name": "pink",
+      "hex": "#fe7ad8"
+     },
+     "G": {
+      "name": "green",
+      "hex": "#5cd06b"
+     }
+    },
+    "note": "Automatic cube recognition; sky blue reads 467 cells against 469 in the capsules (2 cells, probably on the frame edge); every other colour matches exactly.",
+    "cells": 1024
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "W28:a",
+     "R34",
+     "D30:b",
+     "S40",
+     "R30",
+     "D30"
+    ],
+    "c2": [
+     "W51:a",
+     "G22:b",
+     "S40",
+     "D30",
+     "R35:c",
+     "D24",
+     "S40",
+     "D30"
+    ],
+    "c3": [
+     "D30",
+     "S40",
+     "D30?",
+     "R34",
+     "D30:c",
+     "D30",
+     "S40?",
+     "S40"
+    ],
+    "c4": [
+     "R30",
+     "S40",
+     "S40?",
+     "S40",
+     "S40:d",
+     "P29:d",
+     "S35",
+     "S34"
+    ]
+   },
+   "linkNote": "a: c1 row 1 + c2 row 1 (side by side); b: c1 row 3 + c2 row 2 (drawn diagonally, both must be on top); c: c2 row 5 + c3 row 5; d: c4 row 5 + the pink right under it.",
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "lost",
+     "start": 0,
+     "end": 76,
+     "taps": [
+      {
+       "t": 4.5,
+       "column": "c3",
+       "take": [
+        "c3 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 5.5,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "c3 \"?\" reaches the top: dark 30"
+      },
+      {
+       "t": 8.5,
+       "column": "c4",
+       "take": [
+        "c4 R30"
+       ],
+       "note": null
+      },
+      {
+       "t": 9,
+       "column": "c4",
+       "take": [
+        "c4 S40"
+       ],
+       "note": "c4 \"?\" reaches the top: sky blue 40"
+      },
+      {
+       "t": 9.5,
+       "column": "c4",
+       "take": [
+        "c4 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 20,
+       "column": "c4",
+       "take": [
+        "c4 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 39.5,
+       "column": "c1",
+       "take": [
+        "c1 W28",
+        "c2 W51"
+       ],
+       "note": "pair a: white 28 + white 51"
+      },
+      {
+       "t": 40,
+       "column": "c1",
+       "take": [
+        "c1 R34"
+       ],
+       "note": null
+      },
+      {
+       "t": 52.5,
+       "column": "c1",
+       "take": [
+        "c2 G22",
+        "c1 D30"
+       ],
+       "note": "pair b: dark 30 + green 22"
+      }
+     ],
+     "events": [
+      [
+       0,
+       "Start. Visible rows: W28=W51 D30 R30 | R34 G22 S40 S40 | D30 S40 ? ?"
+      ],
+      [
+       9.5,
+       "All five slots full: D30 S27 R30 S38 S38"
+      ],
+      [
+       17.5,
+       "First sky blue done; 21 s the two S38 done; 22 s red 30 done"
+      ],
+      [
+       27.5,
+       "Dark 30 (tap 1) starts moving after 23 s at 30: its cells were behind the sky and red"
+      ],
+      [
+       52.5,
+       "Green 22 of pair b never moves: its cells are the eyes of the kitten, reachable only after the dark head around them is cleared"
+      ],
+      [
+       69.5,
+       "Last progress: dark 30 at 3, the white pair 40/9 and the dark/green pair 21/22 all wait"
+      ],
+      [
+       76,
+       "Loss: five slots full, nothing can move (slots D3, W40=W9, D21=G22). Fail Offer: revive for 2,700 coins or $5.99; Home / Try Again"
+      ]
+     ],
+     "trayLeft": 19
+    },
+    {
+     "attempt": 2,
+     "outcome": "won",
+     "start": 83,
+     "end": 309.5,
+     "taps": [
+      {
+       "t": 83.5,
+       "column": "c4",
+       "take": [
+        "c4 R30"
+       ],
+       "note": null
+      },
+      {
+       "t": 84,
+       "column": "c3",
+       "take": [
+        "c3 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 84.5,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": "c3 \"?\" reaches the top: dark 30"
+      },
+      {
+       "t": 84.75,
+       "column": "c4",
+       "take": [
+        "c4 S40"
+       ],
+       "note": "c4 \"?\" reaches the top: sky blue 40"
+      },
+      {
+       "t": 86,
+       "column": "c4",
+       "take": [
+        "c4 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 98.5,
+       "column": "c4",
+       "take": [
+        "c4 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 102.5,
+       "column": "c1",
+       "take": [
+        "c1 W28",
+        "c2 W51"
+       ],
+       "note": "pair a: white 28 + white 51"
+      },
+      {
+       "t": 103.5,
+       "column": "c1",
+       "take": [
+        "c1 R34"
+       ],
+       "note": null
+      },
+      {
+       "t": 137,
+       "column": "c1",
+       "take": [
+        "c2 G22",
+        "c1 D30"
+       ],
+       "note": "pair b: dark 30 + green 22"
+      },
+      {
+       "t": 137.5,
+       "column": "c2",
+       "take": [
+        "c2 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 150.5,
+       "column": "c1",
+       "take": [
+        "c1 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 164,
+       "column": "c1",
+       "take": [
+        "c1 R30"
+       ],
+       "note": null
+      },
+      {
+       "t": 176,
+       "column": "c1",
+       "take": [
+        "c1 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 200,
+       "column": "c2",
+       "take": [
+        "c2 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 210.5,
+       "column": "c3",
+       "take": [
+        "c3 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 221.5,
+       "column": "c3",
+       "take": [
+        "c3 R34"
+       ],
+       "note": null
+      },
+      {
+       "t": 240,
+       "column": "c2",
+       "take": [
+        "c2 R35",
+        "c3 D30"
+       ],
+       "note": "pair c: red 35 + dark 30"
+      },
+      {
+       "t": 245.5,
+       "column": "c2",
+       "take": [
+        "c2 D24"
+       ],
+       "note": null
+      },
+      {
+       "t": 253,
+       "column": "c4",
+       "take": [
+        "c4 S40",
+        "c4 P29"
+       ],
+       "note": "pair d: sky blue 40 + pink 29 (one column)"
+      },
+      {
+       "t": 257,
+       "column": "c2",
+       "take": [
+        "c2 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 270,
+       "column": "c3",
+       "take": [
+        "c3 D30"
+       ],
+       "note": "c3 \"?\" reaches the top: sky blue 40"
+      },
+      {
+       "t": 279.5,
+       "column": "c2",
+       "take": [
+        "c2 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 290,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 290.5,
+       "column": "c3",
+       "take": [
+        "c3 S40"
+       ],
+       "note": null
+      },
+      {
+       "t": 300,
+       "column": "c4",
+       "take": [
+        "c4 S35"
+       ],
+       "note": null
+      },
+      {
+       "t": 303.5,
+       "column": "c4",
+       "take": [
+        "c4 S34"
+       ],
+       "note": null
+      }
+     ],
+     "events": [
+      [
+       83,
+       "Try Again: the same level and tray from the start"
+      ],
+      [
+       86,
+       "Five slots full again (R30 D30 S S S), the same opening as attempt 1 in another order"
+      ],
+      [
+       99.5,
+       "Red 30 and the three sky blues done by 99.5 s"
+      ],
+      [
+       103.5,
+       "The white pair takes two slots from 102.5 s to the win (the left one stays at 8 from 248 s to 300 s)"
+      ],
+      [
+       116,
+       "Dark 30 (tap 2) holds at 10, 7 and 4 for 20 s: its cells open only as the sky clears around the cats"
+      ],
+      [
+       137,
+       "Dark/green pair b: the dark half is done at 184 s and waits for the green, which starts at 213 s and ends at 233.5 s"
+      ],
+      [
+       176,
+       "Only column 2-4 left; column 1 is empty"
+      ],
+      [
+       253,
+       "Pink 29 holds at 8 from 268 s and at 1 from 284 s; the pair ends at 288.5 s"
+      ],
+      [
+       309.5,
+       "All slots empty: win. Victory screen at 315 s, +60 coins"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "accounting": {
+    "D": {
+     "board": 264,
+     "capsules": 264
+    },
+    "G": {
+     "board": 22,
+     "capsules": 22
+    },
+    "P": {
+     "board": 29,
+     "capsules": 29
+    },
+    "R": {
+     "board": 163,
+     "capsules": 163
+    },
+    "S": {
+     "board": 467,
+     "capsules": 469
+    },
+    "W": {
+     "board": 79,
+     "capsules": 79
+    }
+   }
+  },
+  {
+   "level": 26,
+   "difficulty": "Normal",
+   "title": "корзина для пикника",
+   "picture": "a picnic basket (indigo weave, light-cyan trim, brown and white flecks) with a magenta-and-white checked cloth, a blue jar with an orange lid, on yellow and cream stripes; two grey \"?\" tile blocks",
+   "source": {
+    "video": "XRecorder_20261024_03.mp4",
+    "app": "Colony Flow v1.0.81",
+    "recorded": "2026-10-24",
+    "length": "325 s",
+    "note": "one attempt, won at 315.5 s (Victory, +20 coins)"
+   },
+   "board": {
+    "w": 35,
+    "h": 35,
+    "rows": [
+     "GGGGGGGGGGGGBBBBBAACDAGGGGGGGGGGGGB",
+     "GGGGGGGGGGBBBBBAACCCCDAGGGGGGGGGBBB",
+     "GGGGGGGGBBBBBAACCDAACDAGGGGGGGBBBBB",
+     "GGGGGGBBBBBAACCDAAEACDAGGGGGBBBBBBB",
+     "GGGGBBBBBAACCDAAEEFDACDAGGBBBBBBBBB",
+     "GGBBBBBAACCDAAEEFFDEACDABBBBBBBBBBB",
+     "BBBBBAACCDAAEEFFDEEFDACABBBBBBBBBBB",
+     "BBBAACCDAAEEJJDEEFFDEACDABBBBBBBBBB",
+     "BBACCDAAEEJJDEEFFDEEFACDABBBBBBAAAA",
+     "BACDAAEEJJDEEJJDEEFFDEACDABBFFADEEE",
+     "BAFDA????EEJJDEEFFDEEJACDAFFIADFFFC",
+     "BBACA????JJDEEJJDEEJJDEACAIIBADCCCC",
+     "BBACA????DEEJJDEEJJDEEJACDABBAFCCCC",
+     "GBACA????EJJDEEJJDEEJJDDADABBBAAFCC",
+     "GBAFD????JDEEJJDEEJJDDAACFAAABBIAAF",
+     "GBBACAJJDEEFFDEEJJDDAACFAADDDAABBIA",
+     "GGIAFADEEFFDEEJJDDAACCAACCAACDDABBB",
+     "GBIIAAAAADEEFFDDDACCFACCFFCCAACDAAB",
+     "BBAADDEEEAAFDDDAACFAACFCEECCCFAACDA",
+     "BAEEAAAAADEADAACCAACCCFCCC???ECCAAD",
+     "BADAFFIIIADAACCFACCCFCECFC???CCCFCA",
+     "BADAFFIIIADACFAACCFCECCCFC???FFCECA",
+     "BADAFFFFFADAAACFFCECCCFCEC???EECAAD",
+     "BAHDAAAAADHACFCEECCCFCECCC???CCADDF",
+     "BAHHDDDDDHHACFCCCFFCECCCCFE??ADDFFA",
+     "BAHHHHHHHHHAAECFCEECCCCFCECAADFFAAI",
+     "BAHHHHHHHHHADACFCCCCFFCECCADDFAAIII",
+     "BAHHHHHHHHHACDAECCFCEECCADDFFAIIIIB",
+     "BAHHHHHHHHHAACDACCFCCCCADFFAAIIIBBB",
+     "BAHHHHHHHHHAIACDACECCADDFAAIIIBBBBB",
+     "BAHHHHHHHHHAIIACDACADDFFAAIIIBBBBBB",
+     "BAHHHHHHHHHAIBIACDADFFAAIIIBBBBBBBB",
+     "BIAAHHHHHAAIIBBIACCFAAIIIIBBBBBBBBB",
+     "BBIIAAAAAIIIBBBBIAAAIIIIBBBBBBBBBBB",
+     "BBBBIIIIIIBBBBBBBIIIIIBBBBBBBBBBBBB"
+    ],
+    "legend": {
+     "A": {
+      "name": "dark",
+      "hex": "#5d4b67"
+     },
+     "B": {
+      "name": "yellow",
+      "hex": "#fee255"
+     },
+     "C": {
+      "name": "indigo",
+      "hex": "#665ece"
+     },
+     "D": {
+      "name": "light cyan",
+      "hex": "#c3f8fd"
+     },
+     "E": {
+      "name": "white",
+      "hex": "#eef4f5"
+     },
+     "F": {
+      "name": "brown",
+      "hex": "#b6614d"
+     },
+     "G": {
+      "name": "cream",
+      "hex": "#fee998"
+     },
+     "H": {
+      "name": "blue",
+      "hex": "#48a7fe"
+     },
+     "I": {
+      "name": "orange",
+      "hex": "#fdbe23"
+     },
+     "J": {
+      "name": "magenta",
+      "hex": "#d743fc"
+     }
+    },
+    "note": "\"?\" = a grey mystery tile on the board (37 cells in two blocks); its colour shows only when it is reached. The capsules hold exactly 37 cells more than the visible board, so the blocks hide: dark 1, indigo 12, light cyan 3, white 9, brown 4, magenta 8 (which cell is which is not visible before they open).",
+    "cells": 1225,
+    "mysteryTiles": 37
+   },
+   "capacity": 5,
+   "tray": {
+    "c1": [
+     "F25",
+     "E26",
+     "B45:a",
+     "D30",
+     "A38",
+     "E30:b",
+     "D27:b",
+     "C35",
+     "E25",
+     "H24",
+     "H25",
+     "B45:c"
+    ],
+    "c2": [
+     "H25",
+     "A40",
+     "I33:a",
+     "F25",
+     "C35:d",
+     "G43",
+     "J47",
+     "A40",
+     "G40",
+     "D30:c",
+     "C37",
+     "C35"
+    ],
+    "c3": [
+     "B45",
+     "C35",
+     "A35",
+     "A40",
+     "F25",
+     "A40:d",
+     "B45",
+     "F23",
+     "I35",
+     "E25",
+     "B42",
+     "D30"
+    ]
+   },
+   "linkNote": "a: c1 row 3 + c2 row 3; b: c1 white 30 + the light cyan 27 right under it; c: c1 row 12 + c2 row 10 (waits until both are on top); d: c2 row 5 + c3 row 6.",
+   "rounds": [
+    {
+     "attempt": 1,
+     "outcome": "won",
+     "start": 0,
+     "end": 315.5,
+     "taps": [
+      {
+       "t": 1,
+       "column": "c3",
+       "take": [
+        "c3 B45"
+       ],
+       "note": null
+      },
+      {
+       "t": 7,
+       "column": "c3",
+       "take": [
+        "c3 C35"
+       ],
+       "note": null
+      },
+      {
+       "t": 27.5,
+       "column": "c1",
+       "take": [
+        "c1 F25"
+       ],
+       "note": null
+      },
+      {
+       "t": 33.5,
+       "column": "c3",
+       "take": [
+        "c3 A35"
+       ],
+       "note": null
+      },
+      {
+       "t": 63.5,
+       "column": "c2",
+       "take": [
+        "c2 H25"
+       ],
+       "note": null
+      },
+      {
+       "t": 68.5,
+       "column": "c1",
+       "take": [
+        "c1 E26"
+       ],
+       "note": null
+      },
+      {
+       "t": 75.5,
+       "column": "c2",
+       "take": [
+        "c2 A40"
+       ],
+       "note": null
+      },
+      {
+       "t": 89.5,
+       "column": "c1",
+       "take": [
+        "c1 B45",
+        "c2 I33"
+       ],
+       "note": "pair a: yellow 45 + orange 33"
+      },
+      {
+       "t": 101,
+       "column": "c1",
+       "take": [
+        "c1 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 122.5,
+       "column": "c3",
+       "take": [
+        "c3 A40"
+       ],
+       "note": null
+      },
+      {
+       "t": 131,
+       "column": "c2",
+       "take": [
+        "c2 F25"
+       ],
+       "note": null
+      },
+      {
+       "t": 132.5,
+       "column": "c3",
+       "take": [
+        "c3 F25"
+       ],
+       "note": null
+      },
+      {
+       "t": 133,
+       "column": "c2",
+       "take": [
+        "c2 C35",
+        "c3 A40"
+       ],
+       "note": "pair d: indigo 35 + dark 40"
+      },
+      {
+       "t": 143.5,
+       "column": "c2",
+       "take": [
+        "c2 G43"
+       ],
+       "note": null
+      },
+      {
+       "t": 157.5,
+       "column": "c3",
+       "take": [
+        "c3 B45"
+       ],
+       "note": null
+      },
+      {
+       "t": 182,
+       "column": "c3",
+       "take": [
+        "c3 F23"
+       ],
+       "note": null
+      },
+      {
+       "t": 182.5,
+       "column": "c3",
+       "take": [
+        "c3 I35"
+       ],
+       "note": null
+      },
+      {
+       "t": 183.5,
+       "column": "c3",
+       "take": [
+        "c3 E25"
+       ],
+       "note": null
+      },
+      {
+       "t": 185.5,
+       "column": "c3",
+       "take": [
+        "c3 B42"
+       ],
+       "note": null
+      },
+      {
+       "t": 195.5,
+       "column": "c3",
+       "take": [
+        "c3 D30"
+       ],
+       "note": null
+      },
+      {
+       "t": 214,
+       "column": "c1",
+       "take": [
+        "c1 A38"
+       ],
+       "note": null
+      },
+      {
+       "t": 227.5,
+       "column": "c1",
+       "take": [
+        "c1 E30",
+        "c1 D27"
+       ],
+       "note": "pair b: white 30 + light cyan 27 (one column)"
+      },
+      {
+       "t": 229,
+       "column": "c1",
+       "take": [
+        "c1 C35"
+       ],
+       "note": null
+      },
+      {
+       "t": 241,
+       "column": "c1",
+       "take": [
+        "c1 E25"
+       ],
+       "note": null
+      },
+      {
+       "t": 242,
+       "column": "c1",
+       "take": [
+        "c1 H24"
+       ],
+       "note": null
+      },
+      {
+       "t": 251.5,
+       "column": "c1",
+       "take": [
+        "c1 H25"
+       ],
+       "note": null
+      },
+      {
+       "t": 261,
+       "column": "c2",
+       "take": [
+        "c2 J47"
+       ],
+       "note": null
+      },
+      {
+       "t": 272.5,
+       "column": "c2",
+       "take": [
+        "c2 A40"
+       ],
+       "note": null
+      },
+      {
+       "t": 273,
+       "column": "c2",
+       "take": [
+        "c2 G40"
+       ],
+       "note": null
+      },
+      {
+       "t": 292,
+       "column": "c1",
+       "take": [
+        "c2 D30",
+        "c1 B45"
+       ],
+       "note": "pair c: yellow 45 + light cyan 30"
+      },
+      {
+       "t": 309,
+       "column": "c2",
+       "take": [
+        "c2 C37"
+       ],
+       "note": null
+      },
+      {
+       "t": 309.5,
+       "column": "c2",
+       "take": [
+        "c2 C35"
+       ],
+       "note": null
+      }
+     ],
+     "events": [
+      [
+       0,
+       "Start. Visible rows: F25 H25 B45 | E26 A40 C35 | B45 I33 A35 (yellow 45 in c1 row 3 linked to orange 33 in c2 row 3)"
+      ],
+      [
+       7,
+       "Indigo 35 is slow: 20 left from 23 to 27 s, 18 from 28 to 37 s, done at 62.5 s"
+      ],
+      [
+       27.5,
+       "Brown 25 takes 60 s (done at 88 s): its cells open a few at a time"
+      ],
+      [
+       63.5,
+       "Blue 25 stays at 25 for 31 s (no blue reachable until the jar opens), then runs out in 8 s"
+      ],
+      [
+       95,
+       "Five slots full from 89.5 s; the yellow/orange pair: orange done at 99.5 s, waits for the yellow until 103.5 s"
+      ],
+      [
+       120,
+       "All slots empty from 120 to 122 s"
+      ],
+      [
+       133,
+       "Pair d holds two slots from 133 to 176 s; its indigo is done at 143.5 s and waits"
+      ],
+      [
+       132.5,
+       "Brown 25 (tap 12) waits at 19-13 from 140 to 190 s and at 9-7 until 244 s; done only near the end"
+      ],
+      [
+       205,
+       "Idle 9 s (205-214 s): three slots wait (brown 15, orange 6, brown 9), nothing on top helps"
+      ],
+      [
+       227.5,
+       "Pair b: light cyan 27 done at 235.5 s, waits for the white, which stays at 3 from 246 to 267 s"
+      ],
+      [
+       292,
+       "Pair c: light cyan done at 301.5 s, yellow at 1 from 305.5 to 307.5 s"
+      ],
+      [
+       315.5,
+       "All slots empty: win. Victory screen at 321 s, +20 coins"
+      ]
+     ],
+     "trayLeft": 0
+    }
+   ],
+   "accounting": {
+    "A": {
+     "board": 232,
+     "capsules": 233
+    },
+    "B": {
+     "board": 222,
+     "capsules": 222
+    },
+    "C": {
+     "board": 165,
+     "capsules": 177
+    },
+    "D": {
+     "board": 114,
+     "capsules": 117
+    },
+    "E": {
+     "board": 97,
+     "capsules": 106
+    },
+    "F": {
+     "board": 94,
+     "capsules": 98
+    },
+    "G": {
+     "board": 83,
+     "capsules": 83
+    },
+    "H": {
+     "board": 74,
+     "capsules": 74
+    },
+    "I": {
+     "board": 68,
+     "capsules": 68
+    },
+    "J": {
+     "board": 39,
+     "capsules": 47
+    }
+   }
+  }
+ ]
+}

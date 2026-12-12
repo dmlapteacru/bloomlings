@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Bloomlings.Core.Simulation;
 using Bloomlings.Core.Boards;
 using Bloomlings.Core.Definitions;
 using Bloomlings.Core.Tests.Fixtures;
@@ -23,6 +25,50 @@ namespace Bloomlings.Core.Tests.Board
         };
 
         private static BasePicture Flower() => TestContent.Picture("flower_pot", TestContent.GardenLegend, FlowerRows);
+
+        /// <summary>A water picture of <paramref name="width"/> × <paramref name="height"/> with a row of leaves on top.</summary>
+        private static BasePicture Plain(int width, int height) => TestContent.Picture(
+            "plain",
+            TestContent.GardenLegend,
+            Enumerable.Range(0, height).Select(y => new string(y == 0 ? 'l' : 'b', width)).ToArray());
+
+        [TestCase(22, 28)]
+        [TestCase(24, 24)]
+        [TestCase(30, 32)]
+        [TestCase(36, 36)]
+        public void Build_PlaysThroughEverySupportedLargeBoard(int width, int height)
+        {
+            // FR-008: a complete win and incremental hash cover even the last cell of each large board.
+            BasePicture big = Plain(width, height);
+            int water = width * (height - 1);
+            var pods = new[]
+            {
+                new PodDef("w1", VariantId.Water, water / 2, false, null, null),
+                new PodDef("w2", VariantId.Water, water - (water / 2), false, null, null),
+                new PodDef("l1", VariantId.Leaf, width, false, null, null),
+            };
+            LevelDefinition level = TestContent.Level(big, TestContent.GardenMapping(), pods: pods, stacks: new[] { new[] { "w1" }, new[] { "w2", "l1" } });
+
+            var board = BoardBuilder.Build(level, big, VariantCatalog.Default);
+            LevelSession session = LevelSession.Load(level, big, new SessionOptions(1, 20000));
+
+            Assert.That(board.CellCount, Is.EqualTo(width * height));
+            Assert.That(session.View.Cell(new CellPos(width - 1, height - 1)).Visible, Is.EqualTo(VariantId.Leaf));
+            Assert.That(session.Apply(new TapPod("w1")).Accepted, Is.True);
+            Assert.That(session.Apply(new TapPod("w2")).Accepted, Is.True);
+            Assert.That(session.Apply(new TapPod("l1")).Accepted, Is.True);
+            Assert.That(session.Status, Is.EqualTo(LevelStatus.Won));
+            Assert.That(session.State.ComputeFullHash(), Is.EqualTo(session.StateHash), "the hash covers every cell of the big board");
+        }
+
+        [TestCase(37, 36)]
+        [TestCase(36, 37)]
+        public void Build_RefusesBoardsOverTheLimit(int width, int height)
+        {
+            BasePicture picture = Plain(width, height);
+
+            Assert.Throws<InvalidLevelException>(() => BoardBuilder.Build(TestContent.Level(picture, TestContent.GardenMapping()), picture, VariantCatalog.Default));
+        }
 
         [Test]
         public void Build_MapsPictureRolesToTopLayerVariants()

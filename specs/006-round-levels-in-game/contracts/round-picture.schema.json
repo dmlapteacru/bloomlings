@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bloomlings.game/schemas/round-picture.v1.json",
+  "title": "round-picture.v1",
+  "description": "An approved round picture (spec 006 FR-021). Rows top first: material codes, '.' empty, '#' stream, 'b' bridge site.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "version", "title", "w", "h", "rows", "approval", "rights"],
+  "properties": {
+    "format": {"const": "round-picture.v1"},
+    "id": {"type": "string", "pattern": "^P[0-9]{4}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 1},
+    "family": {"type": "string"},
+    "direction": {"type": "string"},
+    "subject": {"type": "string"},
+    "source": {"type": "string"},
+    "w": {"type": "integer", "minimum": 1, "maximum": 60},
+    "h": {"type": "integer", "minimum": 1, "maximum": 60},
+    "rows": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[GPBACDVYOLMRKNSETUFHXWZJ.#b]+$"}},
+    "approval": {
+      "type": "object", "additionalProperties": false, "required": ["status", "by", "decidedAt"],
+      "properties": {"status": {"const": "approved"}, "by": {"const": "owner"}, "decidedAt": {"type": "string"}}
+    },
+    "rights": {"enum": ["own", "owner"], "description": "own: the project's own picture; owner: a third-party universe or meme picture the owner took in by his own decision (tools/rounds/pictures.mjs rights --owner, e.g. P0425 and P0465, 2026-11-01)"}
+  }
+}

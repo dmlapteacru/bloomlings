@@ -1,0 +1,259 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2523
+  },
+  "entries": [
+    {
+      "side": "right",
+      "x": 23,
+      "y": 8
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 1986,
+  "mapping": {
+    "leaf": "leaf",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "picture": {
+    "id": "french_press",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 13,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p14",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p15",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p16",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p17",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p18",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p19",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p20",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p21",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p22",
+      "variantId": "leaf"
+    },
+    {
+      "count": 16,
+      "id": "p23",
+      "variantId": "leaf"
+    },
+    {
+      "count": 16,
+      "id": "p24",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p25",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p26",
+      "variantId": "leaf"
+    },
+    {
+      "count": 7,
+      "id": "p27",
+      "variantId": "leaf"
+    },
+    {
+      "count": 10,
+      "id": "p28",
+      "variantId": "leaf"
+    },
+    {
+      "count": 14,
+      "id": "p29",
+      "variantId": "leaf"
+    },
+    {
+      "count": 9,
+      "id": "p30",
+      "variantId": "leaf"
+    },
+    {
+      "count": 8,
+      "id": "p31",
+      "variantId": "leaf"
+    },
+    {
+      "count": 10,
+      "id": "p32",
+      "variantId": "flower"
+    },
+    {
+      "count": 8,
+      "id": "p33",
+      "variantId": "flower"
+    },
+    {
+      "count": 11,
+      "id": "p34",
+      "variantId": "flower"
+    },
+    {
+      "count": 9,
+      "id": "p35",
+      "variantId": "flower"
+    },
+    {
+      "count": 8,
+      "id": "p36",
+      "variantId": "flower"
+    },
+    {
+      "count": 11,
+      "id": "p37",
+      "variantId": "flower"
+    },
+    {
+      "count": 8,
+      "id": "p38",
+      "variantId": "flower"
+    },
+    {
+      "count": 9,
+      "id": "p39",
+      "variantId": "flower"
+    },
+    {
+      "count": 13,
+      "id": "p40",
+      "variantId": "wood"
+    },
+    {
+      "count": 13,
+      "id": "p41",
+      "variantId": "wood"
+    },
+    {
+      "count": 10,
+      "id": "p42",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p43",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "3469092683844757174",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p06", "p11", "p16", "p21", "p26", "p31", "p37"],
+      ["p32", "p33", "p34", "p35", "p36", "p38"],
+      ["p02", "p07", "p12", "p17", "p22", "p27", "p42", "p39"],
+      ["p03", "p08", "p13", "p18", "p23", "p28", "p43", "p40"],
+      ["p04", "p09", "p14", "p19", "p24", "p29", "p41"],
+      ["p05", "p10", "p15", "p20", "p25", "p30"]
+    ]
+  }
+}

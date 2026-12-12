@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "htmlSHA256": "9cb94412bde36d5b75238ce81228d5f3707a18e22433b5a07538c31697718726",
+  "domWinningPlaythroughs": 30,
+  "responsiveLayouts": 36,
+  "checkpointReloads": 2,
+  "noExternalRequests": true,
+  "noBrowserErrors": true,
+  "exportReplayed": true,
+  "dispatchCountsAndReleaseTimesVerified": true,
+  "releasesBeforeReturnObserved": true,
+  "depthRevealsVerified": 20,
+  "hiddenCheckpointReloads": 1,
+  "limits": [
+    "Browser clock accelerated for QA; these are not human playtest timings."
+  ]
+}

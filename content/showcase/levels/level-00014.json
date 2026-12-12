@@ -1,8 +1,9 @@
 {
+  "boardLook": "peek",
   "definitionVersion": 1,
   "difficulty": {
     "class": "normal",
-    "score": 1219
+    "score": 1434
   },
   "entries": [
     {
@@ -11,7 +12,7 @@
       "y": 0
     }
   ],
-  "generatorVersion": "gen-1.0.0",
+  "generatorVersion": "gen-1.3.0",
   "levelNumber": 14,
   "locks": [
     {
@@ -23,11 +24,12 @@
     }
   ],
   "mapping": {
-    "can": "moss",
-    "drops": "dew",
-    "grass": "leaf",
-    "handle": "acorn",
-    "sky": "dew"
+    "background": "water",
+    "cherry": "violet_bud",
+    "leaf": "leaf",
+    "plate": "wood",
+    "stalk": "leaf",
+    "table": "wood"
   },
   "mechanics": ["key"],
   "overlays": {
@@ -35,73 +37,88 @@
       {
         "keyId": "k1",
         "x": 6,
-        "y": 0
+        "y": 2
       },
       {
         "hole": true,
-        "x": 6,
-        "y": 7
+        "x": 7,
+        "y": 8
       }
     ]
   },
   "picture": {
-    "id": "watering_can_01",
+    "id": "cherries_06",
     "version": 1
   },
   "pods": [
     {
-      "count": 10,
+      "count": 23,
       "id": "p01",
-      "variantId": "leaf"
+      "variantId": "wood"
     },
     {
-      "count": 9,
+      "count": 23,
       "id": "p02",
-      "variantId": "moss"
+      "variantId": "wood"
     },
     {
-      "count": 9,
+      "count": 17,
       "id": "p03",
-      "variantId": "moss"
+      "variantId": "water"
     },
     {
-      "count": 8,
+      "count": 15,
       "id": "p04",
-      "variantId": "moss"
+      "variantId": "water"
     },
     {
-      "count": 8,
+      "count": 15,
       "id": "p05",
-      "variantId": "moss"
+      "variantId": "water"
     },
     {
-      "count": 8,
+      "count": 17,
       "id": "p06",
-      "variantId": "dew"
+      "variantId": "water"
     },
     {
-      "count": 11,
+      "count": 15,
       "id": "p07",
-      "variantId": "dew"
+      "variantId": "water"
     },
     {
-      "count": 10,
+      "count": 17,
       "id": "p08",
-      "variantId": "dew"
+      "variantId": "water"
     },
     {
-      "count": 8,
+      "count": 17,
       "id": "p09",
-      "variantId": "dew"
+      "variantId": "water"
     },
     {
-      "count": 6,
+      "count": 15,
       "id": "p10",
-      "variantId": "acorn"
+      "variantId": "water"
+    },
+    {
+      "count": 19,
+      "id": "p11",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 17,
+      "id": "p12",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 22,
+      "id": "p13",
+      "variantId": "leaf"
     }
   ],
   "rewardProfile": "standard",
-  "seed": "9804590027991533031",
+  "seed": "9819041011858126870",
   "slots": {
     "count": 5
   },
@@ -109,8 +126,8 @@
     {
       "cells": [
         {
-          "x": 6,
-          "y": 7
+          "x": 7,
+          "y": 8
         }
       ],
       "condition": {
@@ -126,9 +143,10 @@
   ],
   "tray": {
     "stacks": [
-      ["p01", "p04", "p07", "p10"],
-      ["p02", "p05", "p08"],
-      ["p03", "p06", "p09"]
+      ["p01", "p05", "p09", "p13"],
+      ["p02", "p06", "p10"],
+      ["p03", "p07", "p11"],
+      ["p04", "p08", "p12"]
     ]
   }
 }

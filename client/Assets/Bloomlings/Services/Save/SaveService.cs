@@ -20,7 +20,7 @@ namespace Bloomlings.Client.Services.Save
     }
 
     /// <summary>
-    /// The local save file (R15, T059): <c>Application.persistentDataPath/save/player_save_v1.json</c>. The file is an
+    /// The local save file (R15, T059): <c>&lt;app data&gt;/save/player_save_v1.json</c>. The file is an
     /// envelope <c>{"checksum": sha256, "save": player-save.v1}</c>; the checksum covers the compact canonical save
     /// document. Writes are atomic: the new file is written to <c>.tmp</c> and then swapped in, keeping the previous
     /// version as <c>.bak</c>. A corrupt or partial main file falls back to the backup. The game saves after a win, a
@@ -29,10 +29,13 @@ namespace Bloomlings.Client.Services.Save
     public sealed class SaveService
     {
         public const string FileName = "player_save_v1.json";
+        public const string AuthoritySealName = "server-economy-owner";
 
         private readonly string _folder;
         private readonly IClock _clock;
         private readonly SaveMigrations _migrations;
+        private int _batchDepth;
+        private bool _savePending;
 
         public SaveService(string folder, IClock clock, SaveMigrations? migrations = null)
         {
@@ -44,9 +47,11 @@ namespace Bloomlings.Client.Services.Save
 
         public PlayerSave Current { get; private set; }
 
-        /// <summary>The save in <c>Application.persistentDataPath/save/</c>.</summary>
-        public static SaveService CreateDefault(IClock clock) =>
-            new SaveService(Path.Combine(UnityEngine.Application.persistentDataPath, "save"), clock);
+        /// <summary>
+        /// The save folder's name under the app's data folder (<c>Application.persistentDataPath</c> in Unity). The engine
+        /// path is resolved by the caller, so this class stays engine-free and the playtest client shares it.
+        /// </summary>
+        public const string FolderName = "save";
 
         public SaveSource Source { get; private set; } = SaveSource.New;
 
@@ -61,6 +66,9 @@ namespace Bloomlings.Client.Services.Save
 
         /// <summary>Raised after every successful write (the cloud sync queues the change).</summary>
         public event Action? Saved;
+
+        /// <summary>In-process revision after successful durable writes, for inexpensive UI invalidation.</summary>
+        public long WriteVersion { get; private set; }
 
         /// <summary>Test seam: runs between the temp write and the swap, to simulate a crash.</summary>
         internal Action? AfterTempWrite { get; set; }
@@ -90,13 +98,21 @@ namespace Bloomlings.Client.Services.Save
                 Source = SaveSource.New;
             }
 
+            CheckAuthoritySeal(create: Current.ServerEconomyOwnerId != null);
             return Current;
         }
 
         /// <summary>Writes <see cref="Current"/> atomically.</summary>
         public void Save()
         {
+            if (_batchDepth > 0)
+            {
+                _savePending = true;
+                return;
+            }
+
             Directory.CreateDirectory(_folder);
+            CheckAuthoritySeal(create: Current.ServerEconomyOwnerId != null);
             Current.Touch(_clock.UtcNow);
             byte[] bytes = Encoding.UTF8.GetBytes(Envelope(Current));
             using (var stream = new FileStream(TempPath, FileMode.Create, FileAccess.Write, FileShare.None))
@@ -124,7 +140,50 @@ namespace Bloomlings.Client.Services.Save
                 File.Move(TempPath, MainPath);
             }
 
+            WriteVersion++;
             Saved?.Invoke();
+        }
+
+        private void CheckAuthoritySeal(bool create)
+        {
+            string seal = Path.Combine(_folder, AuthoritySealName);
+            if (create && !File.Exists(seal))
+            {
+                if (Current.CloudOwnerId != Current.ServerEconomyOwnerId || string.IsNullOrWhiteSpace(Current.ServerEconomyOwnerId))
+                    throw new InvalidDataException("Invalid authoritative profile owner.");
+                byte[] bytes = Encoding.UTF8.GetBytes(Current.ServerEconomyOwnerId!);
+                using var stream = new FileStream(seal, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+                stream.Write(bytes, 0, bytes.Length); stream.Flush(true);
+            }
+            if (!File.Exists(seal)) return;
+            if (new FileInfo(seal).Length > 512) throw new InvalidDataException("Invalid authoritative profile seal.");
+            string owner = File.ReadAllText(seal, Encoding.UTF8);
+            if (string.IsNullOrWhiteSpace(owner) || owner != Current.ServerEconomyOwnerId || owner != Current.CloudOwnerId)
+                throw new InvalidDataException("Authoritative save recovery requires its matching account; files were preserved.");
+        }
+
+        /// <summary>Combines a synchronous operation's saves into one durable write when its outermost scope ends.</summary>
+        public IDisposable Batch()
+        {
+            _batchDepth++;
+            return new SaveBatch(this);
+        }
+
+        private sealed class SaveBatch : IDisposable
+        {
+            private SaveService? _owner;
+            public SaveBatch(SaveService owner) => _owner = owner;
+            public void Dispose()
+            {
+                SaveService? owner = _owner;
+                if (owner == null) return;
+                _owner = null;
+                if (--owner._batchDepth == 0 && owner._savePending)
+                {
+                    owner._savePending = false;
+                    owner.Save();
+                }
+            }
         }
 
         /// <summary>The envelope text written to disk.</summary>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Bloomlings.Core.Progression
 {
@@ -104,7 +105,8 @@ namespace Bloomlings.Core.Progression
         /// <summary>
         /// The roadmap of the spec. Defaults: the Key unlocks at L8 (<c>mechanic.key</c>) and Stones at L11
         /// (<c>mechanic.stone</c>). If the Mystery Pod passes the fairness solver and takes L8, <c>mechanic.key</c> moves
-        /// to L14. Milestone rows are listed as systems so that the first one can be demonstrated.
+        /// to L14. Milestone rows are listed as systems so that the first one can be demonstrated. The Wardrobe opens at L44
+        /// and the Daily Challenge at L48 (the owner's content-unlocks plan of 2026-11-01; before: L40 and L50).
         /// </summary>
         public static UnlockRoadmap Default { get; } = new UnlockRoadmap(new[]
         {
@@ -126,12 +128,13 @@ namespace Bloomlings.Core.Progression
             new UnlockEntry(18, "mechanic.connected_pair", UnlockKind.Mechanic, 0, false),
             new UnlockEntry(20, "profile.four_families", UnlockKind.Profile, 0, false),
             new UnlockEntry(25, "system.milestone_25", UnlockKind.System, 0, false),
+            new UnlockEntry(27, "system.album", UnlockKind.System, 0, false),
             new UnlockEntry(28, "mechanic.layered_tile", UnlockKind.Mechanic, 0, false),
             new UnlockEntry(32, "profile.five_variants", UnlockKind.Profile, 0, false),
             new UnlockEntry(35, "mechanic.gate", UnlockKind.Mechanic, 0, false),
-            new UnlockEntry(40, "system.wardrobe", UnlockKind.System, 0, false),
+            new UnlockEntry(44, "system.wardrobe", UnlockKind.System, 0, false),
             new UnlockEntry(45, "variant.pool_expansion_1", UnlockKind.Variant, 1, false),
-            new UnlockEntry(50, "system.daily_challenge", UnlockKind.System, 0, false),
+            new UnlockEntry(48, "system.daily_challenge", UnlockKind.System, 0, false),
             new UnlockEntry(60, "mechanic.fountain", UnlockKind.Mechanic, 0, false),
             new UnlockEntry(70, "profile.six_variants_hard", UnlockKind.Profile, 0, false),
             new UnlockEntry(75, "system.milestone_75", UnlockKind.System, 0, false),
@@ -139,6 +142,7 @@ namespace Bloomlings.Core.Progression
             new UnlockEntry(90, "mechanic.mystery_tile", UnlockKind.Mechanic, 0, true),
             new UnlockEntry(100, "system.milestone_100", UnlockKind.System, 0, false),
             new UnlockEntry(100, "system.theme_rotation", UnlockKind.System, 0, false),
+            new UnlockEntry(110, "mechanic.counted_stack", UnlockKind.Mechanic, 0, true),
             new UnlockEntry(125, "profile.layers_depth_3", UnlockKind.Profile, 0, false),
             new UnlockEntry(150, "mechanic.chest", UnlockKind.Mechanic, 0, true),
             new UnlockEntry(175, "profile.advanced_combinations", UnlockKind.Profile, 0, false),
@@ -150,6 +154,26 @@ namespace Bloomlings.Core.Progression
             new UnlockEntry(400, "mechanic.connected_triple", UnlockKind.Mechanic, 0, true),
             new UnlockEntry(500, "system.milestone_500", UnlockKind.System, 0, false),
         });
+
+        /// <summary>
+        /// The roadmap's Level 8 alternative (spec roadmap L8 and L14, open decision "Level 8: Mystery if fair, otherwise
+        /// Key"): the Mystery Pod takes L8, and the Key unlocks at L14 instead of its practice row. Use it only once the
+        /// fairness solver passes the Mystery Pod levels.
+        /// </summary>
+        public static UnlockRoadmap MysteryPodAtLevel8 { get; } = new UnlockRoadmap(Default._entries.Select(entry => entry.UnlockId switch
+        {
+            "mechanic.key" => entry with { UnlockId = "mechanic.mystery_pod", Optional = true },
+            "profile.key_practice" => entry with { UnlockId = "mechanic.key", Kind = UnlockKind.Mechanic },
+            _ => entry,
+        }));
+
+        /// <summary>The roadmap for a Level 8 choice: <c>key</c> (default) or <c>mystery_pod</c>.</summary>
+        public static UnlockRoadmap ForLevel8(string choice) => choice switch
+        {
+            "key" => Default,
+            "mystery_pod" => MysteryPodAtLevel8,
+            _ => throw new ArgumentException($"Level 8 is 'key' or 'mystery_pod', not '{choice}'.", nameof(choice)),
+        };
 
         private static bool IsValidId(string id)
         {

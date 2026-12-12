@@ -1,0 +1,279 @@
+{
+ "level": 119,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "gen": "2026-11-05",
+ "picture": "P0220",
+ "candidate": "P0220-Nlinks-g1105-br-5",
+ "recipe": "links",
+ "N": 378,
+ "W": 378,
+ "colours": 6,
+ "P": 13,
+ "columns": 3,
+ "linked": 2,
+ "hidden": 0,
+ "random": {
+  "runs": 100,
+  "wins": 84,
+  "share": 0.84,
+  "wilson95": [
+   0.756,
+   0.899
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   }
+  ],
+  "forks": 1,
+  "singleSafe": 1,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 43
+  }
+ },
+ "fairness": {
+  "fair": true,
+  "checked": 0
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 0,
+    "minFree": 0,
+    "fullShare": 1,
+    "maxWaiting": 4
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 2.46,
+    "minFree": 0,
+    "fullShare": 0.03,
+    "maxWaiting": 2
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 4.23,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 3.91,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 3.99,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 1,
+  "lastLaunchAtW": 94,
+  "seconds": 114.8
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.31,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.45,
+   "tight": 0.69
+  },
+  "traps": {
+   "links": 1,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 119,
+  "title": "Гном с киркой",
+  "subject": "P0220",
+  "w": 22,
+  "h": 25,
+  "rowsBottomFirst": [
+   "###########.##########",
+   "#....................#",
+   "#.DDDDDDDDDDDDDDDDDD.#",
+   "#.DDDDDAAADDAAADDDDD.#",
+   "#.DDDDDAAADDAAAAADDD.#",
+   "#.DDDDDSSSCCSSAAADDD.#",
+   "#.DDDDDSSCCCCSSAADDD.#",
+   "#.DDDDKSCCCCCCCAADDD.#",
+   "#.DDDKKKCCCCCCCAADDD.#",
+   "#.DDDKKKCCCCCCCAADDD.#",
+   "#.DDDDDCCCCCCCKKKDDD.#",
+   "#.DDDDDCCCRRCCKKKDDD.#",
+   "#.DDDDDKKKRRKKKKADDD.#",
+   "#.DDDDKKDDKKDDKKADDD.#",
+   "#.DDDDDKDDKKDDKAADDD.#",
+   "#.DDDDDDKKKKKKKAADDD.#",
+   "#.DDDDRRRRRRRRRRADSS.#",
+   "#.DDDDRRRRRRRRRRSSSD.#",
+   "#.DDDDDRRRRRRRRSSSDD.#",
+   "#.DDDDDDRRRRRRDDDDDD.#",
+   "#.DDDDDDDRRRRDDDDDDD.#",
+   "#.DDDDDDDDRRDDDDDDDD.#",
+   "#.DDDDDDDDDDDDDDDDDD.#",
+   "#....................#",
+   "######################"
+  ],
+  "entries": [
+   11
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "D",
+    "count": 52
+   },
+   {
+    "color": "D",
+    "count": 52,
+    "group": "A"
+   },
+   {
+    "color": "D",
+    "count": 52,
+    "group": "A"
+   },
+   {
+    "color": "D",
+    "count": 52
+   },
+   {
+    "color": "R",
+    "count": 22
+   },
+   {
+    "color": "R",
+    "count": 22
+   },
+   {
+    "color": "S",
+    "count": 18
+   },
+   {
+    "color": "A",
+    "count": 16
+   },
+   {
+    "color": "A",
+    "count": 16
+   },
+   {
+    "color": "K",
+    "count": 19
+   },
+   {
+    "color": "K",
+    "count": 18
+   },
+   {
+    "color": "C",
+    "count": 20
+   },
+   {
+    "color": "C",
+    "count": 19
+   }
+  ],
+  "tray": [
+   [
+    12,
+    11,
+    8,
+    7
+   ],
+   [
+    10,
+    9,
+    4,
+    2
+   ],
+   [
+    0,
+    3,
+    6,
+    1,
+    5
+   ]
+  ],
+  "recipe": "links",
+  "difficulty": "Normal"
+ }
+}

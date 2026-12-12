@@ -18,6 +18,7 @@ namespace Bloomlings.Client.UI.Tutorial.Demos
         public Func<RectTransform?> ConnectedPod { get; set; } = () => null;
 
         public Func<RectTransform?> LayeredTile { get; set; } = () => null;
+        public Func<RectTransform?> CountedStack { get; set; } = () => null;
 
         public Func<RectTransform?> Gate { get; set; } = () => null;
 
@@ -28,6 +29,13 @@ namespace Bloomlings.Client.UI.Tutorial.Demos
         public Func<RectTransform?> MysteryTile { get; set; } = () => null;
 
         public Func<RectTransform?> MysteryPod { get; set; } = () => null;
+
+        public Func<RectTransform?> Chest { get; set; } = () => null;
+
+        /// <summary>The Statue or Bridge (the L250 environmental object).</summary>
+        public Func<RectTransform?> Environment2 { get; set; } = () => null;
+
+        public Func<RectTransform?> TriplePod { get; set; } = () => null;
     }
 
     /// <summary>
@@ -58,6 +66,10 @@ namespace Bloomlings.Client.UI.Tutorial.Demos
                 unlockId,
                 new DemoStep(Loc.T("demo.layered_tile.1")) { PointAt = at.LayeredTile },
                 new DemoStep(Loc.T("demo.layered_tile.2")) { PointAt = at.LayeredTile }),
+            "mechanic.counted_stack" => new DemoScript(
+                unlockId,
+                new DemoStep(Loc.T("demo.counted_stack.1")) { PointAt = at.CountedStack },
+                new DemoStep(Loc.T("demo.counted_stack.2")) { PointAt = at.CountedStack }),
             "mechanic.gate" => new DemoScript(
                 unlockId,
                 new DemoStep(Loc.T("demo.gate")) { PointAt = at.Gate }),
@@ -74,6 +86,17 @@ namespace Bloomlings.Client.UI.Tutorial.Demos
             "mechanic.mystery_pod" => new DemoScript(
                 unlockId,
                 new DemoStep(Loc.T("demo.mystery_pod")) { PointAt = at.MysteryPod }),
+            "mechanic.chest" => new DemoScript(
+                unlockId,
+                new DemoStep(Loc.T("demo.chest.1")) { PointAt = at.Chest },
+                new DemoStep(Loc.T("demo.chest.2")) { PointAt = at.Chest }),
+            "mechanic.environment_2" => new DemoScript(
+                unlockId,
+                new DemoStep(Loc.T("demo.environment_2")) { PointAt = at.Environment2 }),
+            "mechanic.connected_triple" => new DemoScript(
+                unlockId,
+                new DemoStep(Loc.T("demo.connected_triple.1")) { PointAt = at.TriplePod },
+                new DemoStep(Loc.T("demo.connected_triple.2"))),
             _ => null,
         };
     }

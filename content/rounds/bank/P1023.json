@@ -1,0 +1,38 @@
+{
+ "picture": "P1023",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links||tune|after-hard",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.87,
+    "attempts": 2,
+    "quick": 5,
+    "evaluated": 2,
+    "seconds": 9
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 1,
+    "акценты: цветов уже предел (строим без них)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links|after-hard": {
+   "trap": true,
+   "t": 0.87,
+   "cols": 4,
+   "offset": 0.15,
+   "quick": 0.875,
+   "at": "2026-11-02"
+  }
+ },
+ "placed": [
+  "P1023-Nlinks-1"
+ ]
+}

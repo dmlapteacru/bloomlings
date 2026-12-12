@@ -1,0 +1,485 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "hard",
+    "score": 3805
+  },
+  "entries": [
+    {
+      "side": "left",
+      "x": 0,
+      "y": 9
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 1525,
+  "mapping": {
+    "light": "vine",
+    "petal": "violet_bud",
+    "shadow": "moss",
+    "sky": "dew",
+    "wood": "acorn"
+  },
+  "mechanics": ["chest", "connected_pair", "stone"],
+  "overlays": {
+    "cells": [
+      {
+        "stone": true,
+        "x": 12,
+        "y": 12
+      },
+      {
+        "stone": true,
+        "x": 15,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 14,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 15,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 13
+      },
+      {
+        "stone": true,
+        "x": 19,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 14,
+        "y": 14
+      },
+      {
+        "hole": true,
+        "x": 15,
+        "y": 14
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 14
+      },
+      {
+        "hole": true,
+        "x": 14,
+        "y": 15
+      },
+      {
+        "hole": true,
+        "x": 15,
+        "y": 15
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 15
+      },
+      {
+        "stone": true,
+        "x": 15,
+        "y": 17
+      },
+      {
+        "stone": true,
+        "x": 8,
+        "y": 20
+      }
+    ]
+  },
+  "picture": {
+    "id": "heron_blacksmith",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 12,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 6,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p14",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p15",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p16",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p17",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p18",
+      "variantId": "dew"
+    },
+    {
+      "count": 6,
+      "id": "p19",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p20",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p21",
+      "variantId": "dew"
+    },
+    {
+      "count": 6,
+      "id": "p22",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p23",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p24",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p25",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p26",
+      "variantId": "dew"
+    },
+    {
+      "count": 6,
+      "id": "p27",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p28",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p29",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p30",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p31",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p32",
+      "variantId": "moss"
+    },
+    {
+      "count": 9,
+      "id": "p33",
+      "variantId": "moss"
+    },
+    {
+      "count": 8,
+      "id": "p34",
+      "variantId": "moss"
+    },
+    {
+      "count": 7,
+      "id": "p35",
+      "variantId": "moss"
+    },
+    {
+      "count": 8,
+      "id": "p36",
+      "variantId": "moss"
+    },
+    {
+      "count": 6,
+      "id": "p37",
+      "variantId": "moss"
+    },
+    {
+      "count": 7,
+      "id": "p38",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p39",
+      "variantId": "moss"
+    },
+    {
+      "count": 8,
+      "id": "p40",
+      "variantId": "moss"
+    },
+    {
+      "count": 7,
+      "id": "p41",
+      "variantId": "moss"
+    },
+    {
+      "count": 9,
+      "id": "p42",
+      "variantId": "moss"
+    },
+    {
+      "count": 8,
+      "id": "p43",
+      "variantId": "moss"
+    },
+    {
+      "count": 7,
+      "id": "p44",
+      "variantId": "moss"
+    },
+    {
+      "count": 9,
+      "id": "p45",
+      "variantId": "moss"
+    },
+    {
+      "count": 6,
+      "id": "p46",
+      "variantId": "moss"
+    },
+    {
+      "count": 8,
+      "id": "p47",
+      "variantId": "moss"
+    },
+    {
+      "count": 7,
+      "id": "p48",
+      "variantId": "vine"
+    },
+    {
+      "count": 7,
+      "id": "p49",
+      "variantId": "vine"
+    },
+    {
+      "count": 8,
+      "id": "p50",
+      "variantId": "vine"
+    },
+    {
+      "count": 6,
+      "id": "p51",
+      "variantId": "vine"
+    },
+    {
+      "count": 8,
+      "id": "p52",
+      "variantId": "vine"
+    },
+    {
+      "count": 7,
+      "id": "p53",
+      "variantId": "vine"
+    },
+    {
+      "count": 6,
+      "id": "p54",
+      "variantId": "vine"
+    },
+    {
+      "count": 9,
+      "id": "p55",
+      "variantId": "vine"
+    },
+    {
+      "count": 14,
+      "id": "p56",
+      "variantId": "acorn"
+    },
+    {
+      "count": 14,
+      "id": "p57",
+      "variantId": "acorn"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 7,
+      "id": "p58",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 9,
+      "id": "p59",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 10,
+      "id": "p60",
+      "variantId": "violet_bud"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 8,
+      "id": "p61",
+      "variantId": "violet_bud"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "7869128874935373192",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 14,
+          "y": 13
+        },
+        {
+          "x": 15,
+          "y": 13
+        },
+        {
+          "x": 16,
+          "y": 13
+        },
+        {
+          "x": 14,
+          "y": 14
+        },
+        {
+          "x": 15,
+          "y": 14
+        },
+        {
+          "x": 16,
+          "y": 14
+        },
+        {
+          "x": 14,
+          "y": 15
+        },
+        {
+          "x": 15,
+          "y": 15
+        },
+        {
+          "x": 16,
+          "y": 15
+        }
+      ],
+      "condition": {
+        "count": 11,
+        "kind": "clear_count_adjacent"
+      },
+      "effect": {
+        "cells": [
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 15,
+            "y": 12
+          }
+        ],
+        "kind": "remove_stones"
+      },
+      "id": "chest",
+      "type": "chest"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p56", "p57", "p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p19", "p20", "p21", "p22", "p23", "p24", "p25", "p26", "p27", "p28", "p29", "p30", "p31", "p32", "p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55"],
+      ["p58", "p59", "p60"],
+      ["p61"]
+    ]
+  }
+}

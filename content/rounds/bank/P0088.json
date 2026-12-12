@@ -1,0 +1,111 @@
+{
+ "picture": "P0088",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|none|",
+   "tried": 32,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 32
+   }
+  },
+  {
+   "combo": "Normal|hidden|",
+   "tried": 32,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 32
+   }
+  },
+  {
+   "combo": "Normal|none|",
+   "tried": 48,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 48
+   }
+  },
+  {
+   "combo": "Normal|hidden|",
+   "tried": 48,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 48
+   }
+  },
+  {
+   "combo": "Normal|links+hidden|",
+   "tag": "w2",
+   "steer": {
+    "t": 1,
+    "aim": 0.56
+   },
+   "tried": 20,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 20
+   }
+  },
+  {
+   "combo": "Normal|links+hidden|",
+   "steer": {
+    "t": 1,
+    "aim": 0.56
+   },
+   "tried": 64,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 64
+   }
+  },
+  {
+   "combo": "Normal|none|",
+   "steer": {
+    "t": 1,
+    "aim": 0.56
+   },
+   "tried": 64,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 64
+   }
+  },
+  {
+   "combo": "Hard|links+hidden|",
+   "tried": 64,
+   "found": 0,
+   "reasons": {
+    "не тот класс по быстрой оценке": 62,
+    "жадная стратегия выигрывает (§5)": 2
+   }
+  },
+  {
+   "combo": "Normal|shutters|intro|tune|2026-11-05",
+   "tune": {
+    "slot": "intro",
+    "t": 0.32,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 18
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|shutters|intro": {
+   "t": 0.32,
+   "cols": 3,
+   "offset": -3.07,
+   "quick": 1,
+   "at": "2026-11-05"
+  }
+ },
+ "placed": [
+  "P0088-Nshutters-g1105-0-intro"
+ ]
+}

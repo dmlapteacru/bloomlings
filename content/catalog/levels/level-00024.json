@@ -1,0 +1,158 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2630
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 24,
+  "locks": [
+    {
+      "keyId": "k1",
+      "target": {
+        "id": "door1",
+        "kind": "special"
+      }
+    }
+  ],
+  "mapping": {
+    "leaf": "leaf",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "acorn"
+  },
+  "mechanics": ["key"],
+  "overlays": {
+    "cells": [
+      {
+        "keyId": "k1",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "hole": true,
+        "x": 9,
+        "y": 3
+      }
+    ]
+  },
+  "picture": {
+    "id": "leaf_seal_letter",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 18,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 36,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 36,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 36,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p06",
+      "variantId": "acorn"
+    },
+    {
+      "count": 20,
+      "id": "p07",
+      "variantId": "acorn"
+    },
+    {
+      "count": 20,
+      "id": "p08",
+      "variantId": "acorn"
+    },
+    {
+      "count": 19,
+      "id": "p09",
+      "variantId": "acorn"
+    },
+    {
+      "count": 19,
+      "id": "p10",
+      "variantId": "acorn"
+    },
+    {
+      "count": 20,
+      "id": "p11",
+      "variantId": "acorn"
+    },
+    {
+      "count": 18,
+      "id": "p12",
+      "variantId": "acorn"
+    },
+    {
+      "count": 20,
+      "id": "p13",
+      "variantId": "acorn"
+    },
+    {
+      "count": 16,
+      "id": "p14",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p15",
+      "variantId": "leaf"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "7753118322605440385",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 9,
+          "y": 3
+        }
+      ],
+      "condition": {
+        "keyId": "k1",
+        "kind": "key"
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "door1",
+      "type": "gate"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p02", "p03", "p04", "p05", "p11", "p13", "p15"],
+      ["p06", "p07", "p08", "p09", "p10", "p12", "p14"]
+    ]
+  }
+}

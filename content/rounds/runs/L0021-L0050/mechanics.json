@@ -1,0 +1,326 @@
+{
+ "format": "bloomlings-wave-mechanics-1",
+ "wave": [
+  21,
+  50
+ ],
+ "approved": "2026-10-29",
+ "approvedBy": "owner",
+ "plan": "product/plans/wave-L21-L50-mechanics-plan-2026-10-29.md",
+ "note": "The owner's breakdown of 2026-10-29: links dominate; hidden pods are never the lead; links may lead or be additional; a bridge is only the lead. Normal: 3 without extras (one in each ten: L22, L36, L47), 3 bridge + hidden with both bridges winning (L23, L33, L43), all others links + hidden. Hard: L25, L40 links + hidden; L35, L50 bridge + links + hidden with both bridges winning. Super Hard L30, L45: bridge (exactly one wins) + links + a couple of hidden pods. recipe is the builder's recipe string (lead first). strip 'gap': one whole picture split by a neutral strip in the board's colour, the bridges on the strip (owner, 2026-10-29). bridgeKind: single = exactly one bridge wins, better = both win and one is at least 10 points better by the random test. bridgeFamilies: the theme families kept for the bridge levels' split pictures; other positions do not take them. 2026-10-30: the bridge sides of L23 and L35 swapped (L35, the greenhouse, has its doors in front: bridges up; L23 gets a new picture with bridges to the right), still two up and two right in the wave.",
+ "levels": [
+  {
+   "level": 21,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 22,
+   "cls": "Normal",
+   "lead": null,
+   "add": [],
+   "recipe": "none"
+  },
+  {
+   "level": 23,
+   "cls": "Normal",
+   "lead": "bridge",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "bridge+hidden",
+   "bridgeSide": "right",
+   "strip": "gap",
+   "bridgeKind": "better",
+   "by": "hand"
+  },
+  {
+   "level": 24,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 25,
+   "cls": "Hard",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 26,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 27,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 28,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 29,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 30,
+   "cls": "Super Hard",
+   "lead": "bridge",
+   "add": [
+    "links",
+    "hidden"
+   ],
+   "recipe": "bridge+links+hidden",
+   "bridgeSide": "two",
+   "strip": "gap",
+   "bridgeKind": "single",
+   "hidden": 2,
+   "by": "hand"
+  },
+  {
+   "level": 31,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 32,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 33,
+   "cls": "Normal",
+   "lead": "bridge",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "bridge+hidden",
+   "bridgeSide": "left",
+   "strip": "gap",
+   "bridgeKind": "better",
+   "by": "hand"
+  },
+  {
+   "level": 34,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 35,
+   "cls": "Hard",
+   "lead": "bridge",
+   "add": [
+    "links",
+    "hidden"
+   ],
+   "recipe": "bridge+links+hidden",
+   "bridgeSide": "up",
+   "strip": "gap",
+   "bridgeKind": "better",
+   "by": "hand"
+  },
+  {
+   "level": 36,
+   "cls": "Normal",
+   "lead": null,
+   "add": [],
+   "recipe": "none"
+  },
+  {
+   "level": 37,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 38,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 39,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 40,
+   "cls": "Hard",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 41,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 42,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 43,
+   "cls": "Normal",
+   "lead": "bridge",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "bridge+hidden",
+   "bridgeSide": "right",
+   "strip": "gap",
+   "bridgeKind": "better",
+   "by": "hand"
+  },
+  {
+   "level": 44,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 45,
+   "cls": "Super Hard",
+   "lead": "bridge",
+   "add": [
+    "links",
+    "hidden"
+   ],
+   "recipe": "bridge+links+hidden",
+   "bridgeSide": "two",
+   "strip": "gap",
+   "bridgeKind": "single",
+   "hidden": 2,
+   "by": "hand"
+  },
+  {
+   "level": 46,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 47,
+   "cls": "Normal",
+   "lead": null,
+   "add": [],
+   "recipe": "none"
+  },
+  {
+   "level": 48,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 49,
+   "cls": "Normal",
+   "lead": "links",
+   "add": [
+    "hidden"
+   ],
+   "recipe": "links+hidden"
+  },
+  {
+   "level": 50,
+   "cls": "Hard",
+   "lead": "bridge",
+   "add": [
+    "links",
+    "hidden"
+   ],
+   "recipe": "bridge+links+hidden",
+   "bridgeSide": "up",
+   "strip": "gap",
+   "bridgeKind": "better",
+   "by": "hand"
+  }
+ ],
+ "supersedes": "product/plans/wave-L21-L50-mechanics-plan-2026-10-28.md",
+ "bridgeFamilies": [
+  "Городские пространства",
+  "Цветы и букеты",
+  "Морские и пресноводные обитатели",
+  "Ярмарки и праздники",
+  "Доисторический мир",
+  "Дома и архитектура",
+  "Фигуры, знаки и эмблемы"
+ ],
+ "builders": {
+  "decided": "2026-10-30",
+  "by": "owner",
+  "note": "Normal and Hard without a bridge: the generator (rounds.mjs run, the bots check every rule); Super Hard and every bridge level: by hand (levels.mjs adopt), the bridge pictures one whole picture with a contour from its own meaning (17 §8, §13). L30 and L45 locked."
+ }
+}

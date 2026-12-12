@@ -2,16 +2,17 @@
   "finishedLook": {
     "mode": "auto"
   },
-  "height": 13,
+  "height": 15,
   "id": "butterfly_03",
   "legend": {
     "b": "body",
     "d": "spot",
+    "g": "grass",
     "s": "sky",
     "w": "wing"
   },
   "review": {
-    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); needs a recognizability review (FR-084, SC-015).",
+    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); approved on import by the automated picture checks (FR-084 as amended).",
     "status": "draft"
   },
   "roles": [
@@ -35,6 +36,11 @@
       "colorGroup": "brown_orange",
       "name": "Body",
       "roleId": "body"
+    },
+    {
+      "colorGroup": "green",
+      "name": "Grass",
+      "roleId": "grass"
     }
   ],
   "source": {
@@ -52,6 +58,6 @@
       "garden"
     ]
   },
-  "version": 1,
-  "width": 12
+  "version": 2,
+  "width": 13
 }

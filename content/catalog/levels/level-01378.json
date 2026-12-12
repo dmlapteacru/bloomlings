@@ -1,0 +1,334 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2668
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 6,
+      "y": 0
+    },
+    {
+      "side": "bottom",
+      "x": 17,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 1378,
+  "mapping": {
+    "leaf": "leaf",
+    "petal": "flower",
+    "shadow": "moss",
+    "sky": "dew"
+  },
+  "mechanics": ["gate"],
+  "overlays": {
+    "cells": [
+      {
+        "hole": true,
+        "x": 16,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 18,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 18,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 14
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 14
+      },
+      {
+        "hole": true,
+        "x": 18,
+        "y": 14
+      }
+    ]
+  },
+  "picture": {
+    "id": "praying_mantis_blacksmith",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 15,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p14",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p15",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p16",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p17",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p18",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p19",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p20",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p21",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p22",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p23",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p24",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p25",
+      "variantId": "leaf"
+    },
+    {
+      "count": 17,
+      "id": "p26",
+      "variantId": "leaf"
+    },
+    {
+      "count": 18,
+      "id": "p27",
+      "variantId": "leaf"
+    },
+    {
+      "count": 18,
+      "id": "p28",
+      "variantId": "leaf"
+    },
+    {
+      "count": 20,
+      "id": "p29",
+      "variantId": "moss"
+    },
+    {
+      "count": 20,
+      "id": "p30",
+      "variantId": "moss"
+    },
+    {
+      "count": 21,
+      "id": "p31",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p32",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p33",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p34",
+      "variantId": "flower"
+    },
+    {
+      "count": 13,
+      "id": "p35",
+      "variantId": "flower"
+    },
+    {
+      "count": 23,
+      "id": "p36",
+      "variantId": "flower"
+    },
+    {
+      "count": 6,
+      "id": "p37",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "16876316757922175528",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 16,
+          "y": 12
+        },
+        {
+          "x": 17,
+          "y": 12
+        },
+        {
+          "x": 18,
+          "y": 12
+        },
+        {
+          "x": 16,
+          "y": 13
+        },
+        {
+          "x": 17,
+          "y": 13
+        },
+        {
+          "x": 18,
+          "y": 13
+        },
+        {
+          "x": 16,
+          "y": 14
+        },
+        {
+          "x": 17,
+          "y": 14
+        },
+        {
+          "x": 18,
+          "y": 14
+        }
+      ],
+      "condition": {
+        "count": 2,
+        "kind": "clear_count_adjacent"
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "gate",
+      "type": "gate"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p05", "p09", "p13", "p17", "p21", "p25", "p34"],
+      ["p29", "p30", "p31", "p32", "p33"],
+      ["p02", "p06", "p10", "p14", "p18", "p22", "p26", "p35"],
+      ["p03", "p07", "p11", "p15", "p19", "p23", "p27", "p36"],
+      ["p04", "p08", "p12", "p16", "p20", "p24", "p28", "p37"]
+    ]
+  }
+}

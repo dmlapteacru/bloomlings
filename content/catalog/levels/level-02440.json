@@ -1,0 +1,200 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2714
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 11,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 2440,
+  "mapping": {
+    "leaf": "leaf",
+    "light": "vine",
+    "petal": "flower",
+    "shadow": "moss",
+    "sky": "dew",
+    "wood": "acorn"
+  },
+  "picture": {
+    "id": "otter_florist",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 20,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 22,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 22,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p13",
+      "variantId": "moss"
+    },
+    {
+      "count": 13,
+      "id": "p14",
+      "variantId": "moss"
+    },
+    {
+      "count": 15,
+      "id": "p15",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p16",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p17",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p18",
+      "variantId": "leaf"
+    },
+    {
+      "count": 16,
+      "id": "p19",
+      "variantId": "vine"
+    },
+    {
+      "count": 17,
+      "id": "p20",
+      "variantId": "vine"
+    },
+    {
+      "count": 16,
+      "id": "p21",
+      "variantId": "vine"
+    },
+    {
+      "count": 15,
+      "id": "p22",
+      "variantId": "vine"
+    },
+    {
+      "count": 15,
+      "id": "p23",
+      "variantId": "acorn"
+    },
+    {
+      "count": 14,
+      "id": "p24",
+      "variantId": "acorn"
+    },
+    {
+      "count": 15,
+      "id": "p25",
+      "variantId": "acorn"
+    },
+    {
+      "count": 13,
+      "id": "p26",
+      "variantId": "acorn"
+    },
+    {
+      "count": 10,
+      "id": "p27",
+      "variantId": "flower"
+    },
+    {
+      "count": 13,
+      "id": "p28",
+      "variantId": "flower"
+    },
+    {
+      "count": 21,
+      "id": "p29",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p30",
+      "variantId": "moss"
+    },
+    {
+      "count": 6,
+      "id": "p31",
+      "variantId": "vine"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "15379414858249618583",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p05", "p09", "p17", "p21", "p29", "p24"],
+      ["p13", "p14", "p15", "p16", "p23", "p25"],
+      ["p02", "p06", "p10", "p18", "p22", "p31", "p26"],
+      ["p03", "p07", "p11", "p19", "p27", "p30"],
+      ["p04", "p08", "p12", "p20", "p28"]
+    ]
+  }
+}

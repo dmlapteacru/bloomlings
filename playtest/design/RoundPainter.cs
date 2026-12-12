@@ -1,0 +1,1459 @@
+using System;
+using System.Collections.Generic;
+using Bloomlings.Client.Meta.Wardrobe;
+using Bloomlings.Client.Services.Save;
+using Bloomlings.Client.UI.Design;
+using Bloomlings.Core.Definitions;
+using Bloomlings.Core.Rounds;
+using Bloomlings.Core.Simulation;
+using Bloomlings.Core.Variants;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
+using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
+
+namespace Bloomlings.Playtest.Design
+{
+    /// <summary>
+    /// Draws a round level (spec 006 T049, contracts/presentation.md) in the game's look, from <see cref="RoundAnimator"/>
+    /// and <see cref="RoundBoardLayout"/>; it holds no rules.
+    /// <list type="bullet">
+    /// <item><description>The board (the owner's board of 2026-10-28): one fixed box on every level, its stone frame the
+    /// same thickness whatever the picture, the entry arch in the frame; inside it one solid neutral surface (no grid, no
+    /// grass); water on the stream (carried on to the frame), a stone wall where the level's overlay laid one, the built
+    /// bridge's plank turned to its crossing (a buildable site glows toward its near bank and takes the tap), the cubes in
+    /// the round palette without icons (the symbol only in the symbols mode) at the largest size the picture fits the
+    /// surface with, and nothing where a cube was eaten; the clearing style's walkers follow their couriers on the live
+    /// timeline, the family hero tinted in the material's colour (FR-042, FR-048), scaled with the cubes.</description></item>
+    /// <item><description>The tray (FR-064, the owner's pods of 2026-10-28): the places' cream plates with the material's
+    /// cube and the count, the columns of pods as soft cubes with no frame (exactly three rows, one after another with a
+    /// small gap, no "+N"; the rows under the top one only a little lighter), a hidden pod's "?" cube until it reveals and
+    /// its glow then (FR-045), and the link tubes on the cubes' front faces, under the pods, in the columns and in the
+    /// places (FR-043).</description></item>
+    /// <item><description>The HUD (top bar, tray, boosters) fades away under Auto, leaving the board (FR-044).</description></item>
+    /// </list>
+    /// </summary>
+    public static class RoundPainter
+    {
+        /// <summary>The cached layout of one screen size (the board's layout allocates its cell tables).</summary>
+        public sealed class LayoutCache
+        {
+            public (float W, float H, Insets Insets, int Places, bool Boosters, bool Badge) Key;
+            public ReferenceGameplayRegions Regions = null!;
+            public RoundBoardLayout Board = null!;
+            public bool[] Held = Array.Empty<bool>();
+            public readonly List<int> HeldCells = new List<int>();
+            public readonly Dictionary<int, List<(float X, float Y)>> Points = new Dictionary<int, List<(float X, float Y)>>();
+            public readonly List<int> Gone = new List<int>();
+
+            /// <summary>Where Munchers' walkers step aside to eat (the Creatures and Heroes walkers, WalkerLook.AsideMunch).</summary>
+            public readonly AsideSpots Aside = new AsideSpots();
+
+            /// <summary>Each walker's lanes' free sides (the Trails walkers, TrailLanes), measured when it is first seen.</summary>
+            public readonly Dictionary<int, byte[]> Lanes = new Dictionary<int, byte[]>();
+            public readonly List<(int Pod, int Column, int Depth, Box Layout, Box Drawn, float Fade)> Pods = new List<(int, int, int, Box, Box, float)>();
+
+            // Latch + key (17 §8): a column's queue items and the latch blocks to draw this frame.
+            public readonly List<RoundQueueItem> Items = new List<RoundQueueItem>();
+            public readonly List<(int Latch, int Column, bool Holds, int Row, Box Drawn)> Latches = new List<(int, int, bool, int, Box)>();
+
+            /// <summary>The pods a closed latch hides this frame (its hero stands in their place, FR-068).</summary>
+            public readonly HashSet<int> Locked = new HashSet<int>();
+
+            /// <summary>Each shown latch's padlock box this frame (the opening key flies to its keyhole).</summary>
+            public readonly Dictionary<int, Box> LatchLocks = new Dictionary<int, Box>();
+            public Box?[] FrameOf = Array.Empty<Box?>();
+
+            /// <summary>The linked pairs whose partner waits deeper than the rows show, this frame (RoundAnimator.LinkMarks): their straight tubes.</summary>
+            public readonly List<RoundLinkMark> Marks = new List<RoundLinkMark>();
+            public readonly bool[] Reachable = new bool[RoundMaterial.Codes.Length];
+
+            /// <summary>The water channel's look on this board (17 §8, FR-069), or null.</summary>
+            public ChannelLook? Channel;
+
+            /// <summary>The wooden shutters' looks on this board (17 §8, FR-070).</summary>
+            public List<ShutterLook> Shutters = new List<ShutterLook>();
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<RoundLevelScreen, LayoutCache> Caches =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<RoundLevelScreen, LayoutCache>();
+
+        /// <summary>
+        /// Look mocks only (the preview's review stills, never set by the game): drawn on the board after the stream's banks,
+        /// under the cubes. Null in both APKs, so the game draws nothing more.
+        /// </summary>
+        public static Action<IPainter, RoundLevelScreen, RoundBoardLayout>? MockUnderCubes { get; set; }
+
+        /// <summary>Look mocks only: drawn on the board over the cubes, keys and bridges, under the entry arches and the walkers. Null in the game.</summary>
+        public static Action<IPainter, RoundLevelScreen, RoundBoardLayout>? MockOverCubes { get; set; }
+
+        /// <summary>The variant a round material's family is drawn with by hosts that know only variants.</summary>
+        public static VariantId FamilyVariant(int material) => RoundLook.WalkerVariant(RoundMaterial.All[material].Family);
+
+        /// <summary>This frame's regions and board layout for <paramref name="s"/> (cached by screen size and tray).</summary>
+        public static LayoutCache Layout(IPainter p, RoundLevelScreen s, bool hasBoosters, bool hasBadge)
+        {
+            LayoutCache cache = Caches.GetValue(s, _ => new LayoutCache());
+            var key = (p.Width, p.Height, p.Insets, s.Animator.PlaceCount, hasBoosters, hasBadge);
+            if (cache.Regions == null || !cache.Key.Equals(key))
+            {
+                ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(p.Width, p.Height, p.Insets, Math.Max(1, s.Round.Tray.Count), s.Animator.PlaceCount, hasBoosters, hasBadge);
+                RoundBoardLayout board = RoundBoardLayout.In(r, s.Round);
+                cache.Key = key;
+                cache.Regions = ScreenLayout.AlignRound(r, board.Outer);
+                cache.Board = board;
+                cache.Held = new bool[s.Round.CellCount];
+                cache.HeldCells.Clear();
+                cache.Points.Clear();
+                cache.Lanes.Clear();
+                cache.FrameOf = new Box?[s.Round.Pods.Count];
+                cache.Channel = ChannelLook.For(board, s.Round.Channel);
+                cache.Shutters = ShutterLook.For(board, s.Round, ShutterLook.TagMin(p.Width));
+            }
+
+            return cache;
+        }
+
+        public static bool HasBoosters(RoundLevelScreen s)
+        {
+            foreach ((BoosterKind kind, Recovery _, string _) in LevelScreen.Boosters)
+            {
+                if (s.Meta.Economy.IsUnlocked(kind))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static (string Text, Rgba Color, string Slot)? Badge(RoundLevelScreen s)
+        {
+            (string Text, Rgba Color, string Slot)? badge = Visuals.DifficultyBadge(s.Difficulty);
+            if (badge.HasValue && !s.Meta.Progression.IsUnlocked(s.Difficulty == DifficultyClass.Hard ? "profile.hard" : "profile.super_hard"))
+            {
+                return null;
+            }
+
+            return badge;
+        }
+
+        public static void Draw(IPainter p, RoundLevelScreen s)
+        {
+            if (s.Guide != null && (s.Won || s.Blocked))
+            {
+                s.SkipGuide();
+            }
+
+            if (DrawEndScreen(p, s))
+            {
+                return;
+            }
+
+            bool boosters = HasBoosters(s);
+            (string Text, Rgba Color, string Slot)? badge = Badge(s);
+            LayoutCache cache = Layout(p, s, boosters, badge.HasValue);
+            ReferenceGameplayRegions r = cache.Regions;
+            RoundBoardLayout board = cache.Board;
+            DesignApp.DrawBackdrop(p, BackdropScene.Gameplay, s.Level);
+
+            float hud = s.HudAlpha;
+            Action openPause = () => s.App.OpenOverlay(Overlay.Pause);
+            if (hud > 0.001f)
+            {
+                // The top bar (spec 005 §6.1): Pause, the level's sign, the speed pill; gone under Auto (FR-044).
+                p.PushAlpha(hud);
+                bool live = hud >= 1f;
+                if (s.Browse is RoundBrowse browse)
+                {
+                    BrowseBar(p, s, r, browse, live);
+                }
+                else
+                {
+                    Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.pause", live ? openPause : null);
+                    p.Mark("ui.pause");
+                    Kit.LevelPill(p, r.Sign, PlaytestText.F("common.level", NumberText.Group(s.Level)), s.Difficulty == DifficultyClass.SuperHard && badge.HasValue);
+                    Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
+                }
+
+                if (badge.HasValue)
+                {
+                    Kit.Badge(p, r.Badge, badge.Value.Text, badge.Value.Color, badge.Value.Slot);
+                }
+
+                p.PopAlpha();
+            }
+
+            Board(p, s, cache);
+
+            if (hud > 0.001f)
+            {
+                p.PushAlpha(hud);
+                LevelScreen.TrayPanel(p, r);
+                Places(p, s, cache);
+                if (boosters)
+                {
+                    BoosterBar(p, s, r.Boosters);
+                }
+
+                Columns(p, s, cache);
+                Flights(p, s, cache);
+                KeyFlights(p, s, cache);
+                p.PopAlpha();
+            }
+
+            // The clearing style's items over the tray (fireflies, bubbles and sparkles flying to the places).
+            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Over, board.Grid.Left, board.Grid.Top, board.Cell, symbols: s.Symbols);
+
+            string? toast = s.ToastText;
+            if (toast != null)
+            {
+                Kit.Toast(p, board.Outer, toast);
+            }
+
+            if (s.Guide != null && s.Intro == null)
+            {
+                GuidePainter.Draw(p, s, board, r);
+            }
+
+            if (s.Play.Settled && (s.Won || (s.Blocked && !s.JamHidden)) && s.Intro == null)
+            {
+                if (s.EndShownAt < 0f)
+                {
+                    s.EndShownAt = s.UiNow;
+                }
+
+                float since = s.UiNow - s.EndShownAt;
+                if (s.Won && s.ShowingMilestone)
+                {
+                    EndCards.Milestone(p, s, since);
+                }
+                else if (s.Won)
+                {
+                    EndCards.Win(p, s, since);
+                }
+                else if (s.App.Overlays.Count == 0)
+                {
+                    EndCards.Jam(p, s, since);
+                }
+
+                if (s.Won)
+                {
+                    p.Hit(Kit.Touch(p, r.Pause), openPause);
+                }
+            }
+
+            if (s.Intro != null)
+            {
+                Intro(p, s, s.UiNow - s.IntroOpenedAt);
+            }
+        }
+
+        /// <summary>
+        /// The top bar of an event bubble's level (the owner, 2026-12-09): back to Home in Pause's place, ‹ and › round the
+        /// set's sign ("Summer Fest 3 / 20"), a narrower sign so both fit; no speed pill.
+        /// </summary>
+        private static void BrowseBar(IPainter p, RoundLevelScreen s, ReferenceGameplayRegions r, RoundBrowse browse, bool live)
+        {
+            Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.GoHome : null);
+            float w = r.Sign.Width / 0.42f;
+            Box sign = Box.FromCenter(r.Sign.CenterX, r.Sign.CenterY, 0.34f * w, r.Sign.Height);
+            Kit.LevelPill(p, sign, PlaytestText.F("event.level", PlaytestText.T(browse.Pack.TitleKey), browse.Index, browse.Count), false);
+            float size = 0.105f * w;
+            Kit.ArrowButton(p, r.Sign.CenterX - (0.25f * w), r.Sign.CenterY, size, false, live && browse.Index > 1 ? () => s.App.OpenEvent(browse.Pack, browse.Index - 1) : null);
+            Kit.ArrowButton(p, r.Sign.CenterX + (0.25f * w), r.Sign.CenterY, size, true, live && browse.Index < browse.Count ? () => s.App.OpenEvent(browse.Pack, browse.Index + 1) : null);
+        }
+
+        /// <summary>The full-screen win and milestone, once the win has faded in over the level (as <see cref="LevelScreen"/>).</summary>
+        private static bool DrawEndScreen(IPainter p, RoundLevelScreen s)
+        {
+            if (!s.Won || !s.Play.Settled || s.EndShownAt < 0f || (!s.ShowingMilestone && s.UiNow - s.EndShownAt < EndCards.WinFadeSeconds))
+            {
+                return false;
+            }
+
+            float since = s.UiNow - s.EndShownAt;
+            if (s.ShowingMilestone)
+            {
+                EndCards.Milestone(p, s, since);
+            }
+            else
+            {
+                EndCards.Win(p, s, since);
+            }
+
+            return true;
+        }
+
+        // ---- The board ----
+
+        /// <summary>
+        /// The board (FR-040 to FR-042, the owner's board of 2026-10-28): the fixed stone frame and the neutral surface, the
+        /// strips carried on to the frame, each strip cell as water or stone and each standing cube (an eaten one leaves the
+        /// surface bare), the bridge and its sites, the entry arches, then the clearing style's walkers over the cubes.
+        /// </summary>
+        public static void Board(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            RoundBoardLayout board = cache.Board;
+            RoundAnimator a = s.Animator;
+            bool symbols = s.Symbols;
+            Kit.RoundBoardFrame(p, board);
+            foreach (RoundStripPiece piece in board.StripPieces)
+            {
+                if (board.IsStone(piece.Cell))
+                {
+                    Kit.Wall(p, piece.Box, piece.X, piece.Y);
+                }
+                else
+                {
+                    Kit.Water(p, piece.Box, piece.X);
+                }
+            }
+
+            BuildFx(s, cache);
+            bool[] held = cache.Held;
+            long now = s.Play.ClockUs;
+            bool bursting = s.Targeting == Recovery.BloomBurst;
+            int w = board.Width;
+            for (int y = 1; y < board.Height - 1; y++)
+            {
+                for (int x = 1; x < w - 1; x++)
+                {
+                    int cell = (y * w) + x;
+                    Box full = board.CellBox(cell);
+                    switch (board.KindOf(cell))
+                    {
+                        case RoundCellKind.Stream:
+                            Kit.Water(p, full, x);
+                            break;
+                        case RoundCellKind.Wall:
+                            Kit.Wall(p, full, x, y);
+                            break;
+                        case RoundCellKind.BridgeSite:
+                            if (board.IsStone(cell))
+                            {
+                                Kit.Wall(p, full, x, y);
+                            }
+                            else
+                            {
+                                Kit.Water(p, full, x);
+                            }
+
+                            break;
+                        default:
+                            // The walkway ring, the picture's background and the cubes' cells: the surface shows through.
+                            break;
+                    }
+                }
+            }
+
+            // The stone banks along the water, under the cubes (the owner, 2026-10-31).
+            Kit.Banks(p, board);
+            MockUnderCubes?.Invoke(p, s, board);
+
+            // The cubes, the far (top) row first: each nearer cube hides the front face of the one behind it, so a front shows
+            // only on the picture's bottom edge, at its steps and where a cube was eaten (the owner's oblique cubes, FR-064).
+            for (int y = board.Height - 2; y >= 1; y--)
+            {
+                for (int x = 1; x < w - 1; x++)
+                {
+                    int cell = (y * w) + x;
+                    if (board.KindOf(cell) != RoundCellKind.Material)
+                    {
+                        continue;
+                    }
+
+                    int m = a.MaterialAt(cell);
+                    if (m >= 0 && !held[cell])
+                    {
+                        // Its side face where the neighbour on the side it faces is empty (constitution 1.2.0 VII).
+                        int beside = board.SideNeighbour(cell);
+                        bool veiled = a.Veiled(cell);
+                        if (beside >= 0 && (board.KindOf(beside) != RoundCellKind.Material || a.MaterialAt(beside) < 0 || held[beside]))
+                        {
+                            if (veiled)
+                            {
+                                Kit.HiddenSideFace(p, board.SideBox(cell), board.SideStepOf(cell) < 0, board.SideTopShare);
+                            }
+                            else
+                            {
+                                Kit.SideFace(p, board.SideBox(cell), RoundMaterial.All[m], board.SideStepOf(cell) < 0, board.SideTopShare);
+                            }
+                        }
+
+                        if (veiled)
+                        {
+                            // A hidden cell (17 §8 «Скрытые клетки»): the neutral "?" cube until its cellReveal plays.
+                            Kit.HiddenCube(p, board.CubeBox(cell), board.Look);
+                        }
+                        else
+                        {
+                            float since = a.CellRevealSince(cell);
+                            if (since >= 0f)
+                            {
+                                // Its reveal: the material's cube pops in, the "?" fading over it.
+                                Box cube = board.CubeBox(cell);
+                                float scale = RoundLook.CellRevealScale(since);
+                                p.PushTransform(0f, 0f, scale, cube.CenterX, cube.CenterY);
+                                Kit.BoardCube(p, cube, RoundMaterial.All[m], symbols, board.Look);
+                                float veil = RoundLook.CellRevealVeil(since);
+                                if (veil > 0f)
+                                {
+                                    p.PushAlpha(veil);
+                                    Kit.HiddenCube(p, cube, board.Look);
+                                    p.PopAlpha();
+                                }
+
+                                p.PopTransform();
+                            }
+                            else
+                            {
+                                Kit.BoardCube(p, board.CubeBox(cell), RoundMaterial.All[m], symbols, board.Look);
+                            }
+                        }
+                    }
+                    else if (m < 0 && a.Burst(cell))
+                    {
+                        // An eaten cube leaves the neutral surface bare: no imprint (the owner, 2026-10-28).
+                        BurstPuff(p, board, cell, a.BurstVeiled(cell) ? -2 : a.OriginalMaterial(cell), now - a.ClearedAt(cell));
+                    }
+                }
+
+                // A shutter's crate lid after the cubes of its bottom row, so the nearer rows stand in front of its edge (FR-070).
+                foreach (ShutterLook lid in cache.Shutters)
+                {
+                    if (lid.BottomRow == y && a.ShutterShown(lid.Index))
+                    {
+                        Kit.ShutterLid(p, lid, ShutterLook.OpenShare(a.ShutterOpenSince(lid.Index)));
+                    }
+                }
+            }
+
+            if (bursting)
+            {
+                // Bloom Burst's targets glow on their tops, over every cube.
+                float pulse = 0.5f + (0.5f * (float)Math.Sin(p.Now * 6f));
+                for (int cell = 0; cell < board.Width * board.Height; cell++)
+                {
+                    int m = board.KindOf(cell) == RoundCellKind.Material && !a.Veiled(cell) ? a.MaterialAt(cell) : -1;
+                    if (m >= 0 && !held[cell] && RoundBoosters.CanBloomBurst(s.Play.Timeline, RoundMaterial.All[m].Code) == RoundRefusal.None)
+                    {
+                        p.Mark("fx.burst");
+                        p.StrokeRound(board.CellBox(cell).Inset(board.Cell * 0.06f), board.Cell * 0.16f, Math.Max(1f, board.Cell * 0.08f), C.GardenGlow.WithAlpha(0.5f + (0.5f * pulse)));
+                    }
+                }
+            }
+
+            // The keys (17 §8, FR-068; the owner's look of 2026-11-02): each closed latch's big key in its held pod's colour
+            // standing upright over its empty cell, hovering over its soft shadow, bobbing and turning, over the cubes round it.
+            // An opening latch's key flies to its padlock over the tray (KeyFlights).
+            for (int latch = 0; latch < a.LatchCount; latch++)
+            {
+                if (a.LatchClosed(latch))
+                {
+                    Kit.WaitingKey(p, board.CellBox(a.Level.Latches[latch].Key), board.Surface, RoundLook.KeyMetal(a.KeyMaterial(latch)), a.LatchPips(latch), KeySeconds(s.ShowSeconds, latch));
+                }
+            }
+
+            // The bridges over the cubes (17 §8 as amended on 2026-10-31): the built one; a site that can be built, whole,
+            // breathing and ringed in the glow, taking the tap (FR-009); a site shown from the start (RoundBridgeSite.Shown)
+            // faint until its approach opens; a site not shown stays unseen until then.
+            List<int> buildable = s.BuildableBridges();
+            foreach (RoundBridgeSite site in board.Bridges)
+            {
+                if (a.Bridge == site.Index)
+                {
+                    Kit.BridgePlank(p, site);
+                }
+                else if (a.Bridge < 0 && buildable.Contains(site.Index))
+                {
+                    p.Mark(RoundBoardLayout.BridgeSlot);
+                    float pulse = RoundBoardLayout.BridgePulse(p.Now);
+                    Box ring = board.BridgeOutline(site, pulse);
+                    p.StrokeRound(ring, Math.Min(ring.Width, ring.Height) * 0.3f, Math.Max(2f, board.Cell * RoundBoardLayout.BridgeRingStroke), C.GardenGlow.WithAlpha(RoundBoardLayout.BridgeRingAlpha(pulse)));
+                    Kit.BridgePlank(p, site, 1f + (RoundBoardLayout.BridgeBreath * pulse));
+                    int choice = site.Index;
+                    if (s.HudAlpha >= 1f)
+                    {
+                        p.Hit(Kit.Touch(p, board.BridgeOutline(site, 1f)), () => s.BuildBridge(choice));
+                    }
+                }
+                else if (a.Bridge < 0 && site.Shown)
+                {
+                    p.PushAlpha(RoundBoardLayout.ShownBridgeAlpha);
+                    Kit.BridgePlank(p, site);
+                    p.PopAlpha();
+                }
+            }
+
+            // The water channel over the cubes (17 §8, FR-069; the owner's look A of 2026-11-05): dotted routes, the spring and the
+            // exits; once the spring is reached both exits call and take the tap (the game keeps running); the chosen route's
+            // stream, and the walkers riding it in their bubbles.
+            float shown = a.Now / 1_000_000f;
+            ChannelLook? channel = cache.Channel;
+            if (channel != null)
+            {
+                ChannelPose pose = ChannelLook.Pose(a);
+                Kit.Channel(p, channel, pose, shown);
+                Kit.ChannelRiders(p, channel, a.ShownWalkers, a.Now);
+                if (pose.Calling && s.HudAlpha >= 1f)
+                {
+                    float min = p.U(DesignTokens.Size.TouchMin);
+                    foreach (int exit in s.ChannelChoices())
+                    {
+                        int choice = exit;
+                        p.Hit(channel.Touch(exit, min), () => s.ChooseExit(choice));
+                    }
+                }
+            }
+
+            // The shutters' tags, sparks and opening bits over the cubes and the lids (FR-070; the owner's look B).
+            foreach (ShutterLook lid in cache.Shutters)
+            {
+                if (a.ShutterShown(lid.Index))
+                {
+                    long counted = a.ShutterCountedAt(lid.Index);
+                    float sinceCount = counted == RoundAnimator.Before ? -1f : (a.Now - counted) / 1_000_000f;
+                    Kit.ShutterOver(p, lid, board, a, a.ShutterLeft(lid.Index), sinceCount, ShutterLook.OpenShare(a.ShutterOpenSince(lid.Index)), shown, symbols);
+                }
+            }
+
+            MockOverCubes?.Invoke(p, s, board);
+            foreach (RoundGate gate in board.Gates)
+            {
+                Kit.EntryArch(p, gate.Arch);
+            }
+
+            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Board, board.Grid.Left, board.Grid.Top, board.Cell, symbols: symbols);
+
+            if (bursting)
+            {
+                // Bloom Burst's target: the cube under the finger picks the material (cells are smaller than a touch target).
+                p.Hit(board.Grid, () =>
+                {
+                    (float tx, float ty) = p.TapPoint;
+                    int cell = board.CellAt(tx, ty);
+                    if (cell >= 0)
+                    {
+                        s.BurstCell(cell);
+                    }
+                });
+            }
+        }
+
+        /// <summary>
+        /// A cube cleared by Bloom Burst: it swells and fades in a ring of sparkles (<c>fx.burst</c>); <paramref name="material"/>
+        /// -2 is a hidden cell taken while still veiled (its "?" cube puffs).
+        /// </summary>
+        private static void BurstPuff(IPainter p, RoundBoardLayout board, int cell, int material, long sinceUs)
+        {
+            if ((material < 0 && material != -2) || sinceUs < 0 || sinceUs >= RoundAnimator.BurstUs)
+            {
+                return;
+            }
+
+            float k = sinceUs / (float)RoundAnimator.BurstUs;
+            p.Mark("fx.burst");
+            Box cube = board.CubeBox(cell);
+            p.PushAlpha(1f - k);
+            p.PushTransform(0f, 0f, 1f + (0.35f * k), cube.CenterX, cube.CenterY);
+            if (material == -2)
+            {
+                Kit.HiddenCube(p, cube, board.Look);
+            }
+            else
+            {
+                Kit.BoardCube(p, cube, RoundMaterial.All[material], false, board.Look);
+            }
+
+            p.PopTransform();
+            p.StrokeCircle(cube.CenterX, cube.CenterY, cube.Width * (0.4f + (0.5f * k)), Math.Max(1f, cube.Width * 0.08f), Rgba.White);
+            p.PopAlpha();
+        }
+
+        /// <summary>
+        /// This frame's clearing-style items (spec 006 T044): each walker as a live walk of the timeline (its depart, arrive,
+        /// clear and return), from the gate's door along its route, its tiles going to its pod's place; each cube cleared
+        /// within <see cref="ClearStyles.RestoreSeconds"/> plays the style's restore.
+        /// </summary>
+        // A walker's way in the board's cell units: its route's walker points (made once a walker).
+        private static List<(float X, float Y)> PointsOf(LayoutCache cache, RoundWalk walk)
+        {
+            if (!cache.Points.TryGetValue(walk.Id, out List<(float X, float Y)>? points))
+            {
+                RoundBoardLayout board = cache.Board;
+                points = new List<(float X, float Y)>(walk.Route.Count);
+                foreach (int cell in walk.Route)
+                {
+                    (float px, float py) = board.Point(cell);
+                    points.Add(((px - board.Grid.Left) / board.Cell, (py - board.Grid.Top) / board.Cell));
+                }
+
+                cache.Points[walk.Id] = points;
+            }
+
+            return points;
+        }
+
+        private static void BuildFx(RoundLevelScreen s, LayoutCache cache)
+        {
+            FxList list = s.Fx;
+            list.Clear();
+            foreach (int cell in cache.HeldCells)
+            {
+                cache.Held[cell] = false;
+            }
+
+            cache.HeldCells.Clear();
+            RoundAnimator a = s.Animator;
+            RoundBoardLayout board = cache.Board;
+            ClearStyle style = s.Style;
+            float now = s.ShowSeconds;
+            float cubesAcross = board.Surface.Width / Math.Max(1f, board.Cell);
+            bool aside = style == ClearStyle.Munchers && WalkerLook.Current.AsideMunch;
+            if (aside)
+            {
+                cache.Aside.Update(a, board, now, WalkerLook.Current.WalkerCubes(cubesAcross), walk => PointsOf(cache, walk));
+            }
+
+            foreach (RoundWalk walk in a.ShownWalkers)
+            {
+                if (walk.Route.Count == 0)
+                {
+                    continue;
+                }
+
+                List<(float X, float Y)> points = PointsOf(cache, walk);
+                ClearWalk live = ClearWalk.Live(points, walk.Material, FamilyVariant(walk.Material), walk.Start / 1_000_000f, walk.Arrive / 1_000_000f, walk.Clear / 1_000_000f, walk.Done / 1_000_000f, Seat(s, cache, walk.Pod),
+                    cubesAcross);
+                if (aside)
+                {
+                    live = live.WithAside(cache.Aside.Of(walk.Id));
+                }
+
+                if (WalkerLook.Current.Trails)
+                {
+                    if (!cache.Lanes.TryGetValue(walk.Id, out byte[]? lanes))
+                    {
+                        lanes = TrailLanes.Flags(points, WalkerLook.Current.WalkerCubes(cubesAcross), board, a);
+                        cache.Lanes[walk.Id] = lanes;
+                    }
+
+                    live = live.WithLanes(lanes);
+                }
+                if (ClearLook.Holds(style, live, now) && !cache.Held[walk.Cell])
+                {
+                    cache.Held[walk.Cell] = true;
+                    cache.HeldCells.Add(walk.Cell);
+                }
+
+                ClearLook.Walker(list, style, live, now);
+            }
+
+            // Forget the routes of walkers that are home.
+            if (cache.Points.Count > a.ShownWalkers.Count + 64)
+            {
+                cache.Gone.Clear();
+                foreach (int id in cache.Points.Keys)
+                {
+                    bool walking = false;
+                    foreach (RoundWalk walk in a.ShownWalkers)
+                    {
+                        walking |= walk.Id == id;
+                    }
+
+                    if (!walking)
+                    {
+                        cache.Gone.Add(id);
+                    }
+                }
+
+                foreach (int id in cache.Gone)
+                {
+                    cache.Points.Remove(id);
+                    cache.Lanes.Remove(id);
+                }
+            }
+
+            long restore = (long)(ClearStyles.RestoreSeconds * 1_000_000f);
+            long clock = s.Play.ClockUs;
+            if (clock - a.LastEventAt >= restore + 1)
+            {
+                return;
+            }
+
+            for (int cell = 0; cell < board.Width * board.Height; cell++)
+            {
+                long at = a.ClearedAt(cell);
+                if (at < 0 || clock - at >= restore || a.Burst(cell))
+                {
+                    continue;
+                }
+
+                (float px, float py) = board.Point(cell);
+                int material = a.OriginalMaterial(cell);
+                ClearLook.Restore(list, style, new ClearFade(((px - board.Grid.Left) / board.Cell, (py - board.Grid.Top) / board.Cell), FamilyVariant(material), at / 1_000_000f, null, material), now);
+            }
+        }
+
+        /// <summary>Where a pod's tiles go in its place (the plate's tile), in cell units of the grid; null when in none.</summary>
+        private static Box? Seat(RoundLevelScreen s, LayoutCache cache, int pod)
+        {
+            int place = s.Animator.PlaceOf(pod);
+            if (place < 0 || place >= cache.Regions.Slots.Count)
+            {
+                return null;
+            }
+
+            RoundBoardLayout board = cache.Board;
+            Box tile = ReferenceGameplayRegions.SlotTile(cache.Regions.Slots[place]);
+            float ox = board.Grid.Left;
+            float oy = board.Grid.Top;
+            float cell = board.Cell;
+            return new Box((tile.Left - ox) / cell, (tile.Top - oy) / cell, (tile.Right - ox) / cell, (tile.Bottom - oy) / cell);
+        }
+
+        // ---- The places ----
+
+        /// <summary>
+        /// The places (spec 005 §3.7 plates): empty, the last free one in danger, a working pod's material tile and count, a
+        /// waiting pod (work left, none in reach) greyed with the hourglass; a pod flying in fades in as it lands and a
+        /// finished one puffs away; Return's targets glow; the link tubes between linked places first.
+        /// </summary>
+        private static void Places(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            ReferenceGameplayRegions r = cache.Regions;
+            RoundAnimator a = s.Animator;
+            RoundTimeline t = s.Play.Timeline;
+            s.PlaceBoxes.Clear();
+            int count = Math.Min(a.PlaceCount, r.Slots.Count);
+            for (int k = 0; k < count; k++)
+            {
+                s.PlaceBoxes.Add(r.Slots[k]);
+            }
+
+            foreach (RoundTube tube in a.Tubes(r.PodRows))
+            {
+                int pa = a.PlaceOf(tube.First);
+                int pb = a.PlaceOf(tube.Second);
+                if (tube.Place == RoundTubePlace.Places && pa < count && pb < count)
+                {
+                    Kit.LinkTubeStepped(p, LinkTube.Between(r.Slots[pa], RoundLook.ColorOf(a.MaterialOf(tube.First)), r.Slots[pb], RoundLook.ColorOf(a.MaterialOf(tube.Second))));
+                }
+            }
+
+            ReachableMaterials(t, cache.Reachable);
+            int free = 0;
+            for (int k = 0; k < count; k++)
+            {
+                free += a.PodIn(k) < 0 ? 1 : 0;
+            }
+
+            long now = s.Play.ClockUs;
+            for (int k = 0; k < count; k++)
+            {
+                Box plate = r.Slots[k];
+                bool extra = k >= RoundRules.Capacity;
+                int pod = a.PodIn(k);
+                if (pod < 0)
+                {
+                    bool danger = free == 1 && s.Play.Status == RoundStatus.Playing && !s.Auto;
+                    Kit.SlotPlate(p, plate, danger ? SlotPlateState.Danger : SlotPlateState.Empty, extra: extra);
+                    (int left, long leftAt) = a.Leaving(k);
+                    if (left >= 0 && now - leftAt < RoundAnimator.ExitUs && now >= leftAt)
+                    {
+                        float q = (now - leftAt) / (float)RoundAnimator.ExitUs;
+                        p.Mark("fx.puff");
+                        Box tile = ReferenceGameplayRegions.SlotTile(plate);
+                        p.PushAlpha(1f - q);
+                        p.PushTransform(0f, 0f, 1f + (0.3f * q), tile.CenterX, tile.CenterY);
+                        Kit.PlacedCube(p, tile, RoundMaterial.All[a.MaterialOf(left)], null, false, s.Symbols);
+                        p.PopTransform();
+                        p.PopAlpha();
+                    }
+
+                    continue;
+                }
+
+                RoundMaterial material = RoundMaterial.All[a.MaterialOf(pod)];
+                bool working = t.InFlight[pod] > 0 || (a.Remaining(pod) > 0 && cache.Reachable[material.Index]);
+                float arrival = Visuals.Clamp01((now - a.CommittedAt(pod)) / (float)RoundAnimator.FlightUs);
+                bool target = s.Targeting == Recovery.Return && RoundBoosters.CanReturn(t, pod) == RoundRefusal.None;
+                if (target)
+                {
+                    SlotPainter.TargetGlow(p, plate);
+                }
+
+                if (arrival < 1f)
+                {
+                    Kit.SlotPlate(p, plate, SlotPlateState.Empty, extra: extra);
+                    p.PushAlpha(0.25f + (0.75f * arrival * arrival));
+                }
+
+                bool symbols = s.Symbols;
+                Kit.SlotPlate(p, plate, working ? SlotPlateState.Working : SlotPlateState.Stuck, null, a.Remaining(pod), extra, tile: (box, stuck) =>
+                    Kit.PlacedCube(p, box, material, a.Remaining(pod), stuck, symbols));
+                if (arrival < 1f)
+                {
+                    p.PopAlpha();
+                }
+
+                if (target)
+                {
+                    int chosen = pod;
+                    p.Hit(Kit.Touch(p, plate), () => s.ReturnPod(chosen));
+                }
+            }
+        }
+
+        /// <summary>The side face's step of a pod or place at <paramref name="box"/>, by its distance from the screen's middle (constitution 1.2.0 VII).</summary>
+
+        /// <summary>The materials with a cube in reach now (a place whose material has none waits, greyed).</summary>
+        private static void ReachableMaterials(RoundTimeline t, bool[] into)
+        {
+            Array.Clear(into, 0, into.Length);
+            RoundState state = t.State;
+            foreach (int cell in state.Reach().Targets)
+            {
+                if (state.Board[cell] >= 0)
+                {
+                    into[state.Board[cell]] = true;
+                }
+            }
+        }
+
+        /// <summary>A committed pod's tile flying from its column to its place (presentation only).</summary>
+        private static void Flights(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            RoundAnimator a = s.Animator;
+            long now = s.Play.ClockUs;
+            for (int k = 0; k < Math.Min(a.PlaceCount, cache.Regions.Slots.Count); k++)
+            {
+                int pod = a.PodIn(k);
+                if (pod < 0 || !s.LaunchBoxes[pod].HasValue)
+                {
+                    continue;
+                }
+
+                float q = (now - a.CommittedAt(pod)) / (float)RoundAnimator.FlightUs;
+                if (q < 0f || q >= 1f)
+                {
+                    continue;
+                }
+
+                Box from = s.LaunchBoxes[pod]!.Value;
+                Box to = ReferenceGameplayRegions.SlotTile(cache.Regions.Slots[k]);
+                float lift = (float)Math.Sin(q * Math.PI);
+                float e = Kit.Ease(q);
+                float x = from.CenterX + ((to.CenterX - from.CenterX) * e);
+                float y = from.CenterY + ((to.CenterY - from.CenterY) * e) - (lift * to.Height * 0.5f);
+                float size = (from.Width + ((to.Width - from.Width) * e)) * (1f + (0.12f * lift));
+                Box box = Box.FromCenter(x, y, size, size);
+                Kit.SoftShadow(p, box.Offset(0f, size * (0.06f + (0.12f * lift))), size * 0.2f, 0.25f * (1f - (0.5f * lift)));
+                float rest = to.Width;
+                p.PushTransform(0f, 0f, size / Math.Max(1f, rest), x, y);
+                Kit.PlacedCube(p, Box.FromCenter(x, y, rest, rest), RoundMaterial.All[a.MaterialOf(pod)], null, false, s.Symbols);
+                p.PopTransform();
+            }
+        }
+
+        // ---- The columns ----
+
+        /// <summary>
+        /// The columns of pods (spec 006 FR-064, the owner's pods of 2026-10-28, as in Colony Flow): one column per stack, its
+        /// first <see cref="ReferenceGameplayRegions.PodRows"/> pods as cubes one after another, the top one taking the tap,
+        /// nothing for the rest (no "+N"): every shown pod's box first (sliding up a row as the top one leaves, the next one
+        /// rising into the last row, <see cref="TrayMotion"/>), then the link tubes between linked cubes' front faces, then
+        /// the pods over them, a reveal glow behind a pod that has just revealed, and the pulse round a partner a refused tap
+        /// waits for.
+        /// </summary>
+        private static void Columns(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            ReferenceGameplayRegions r = cache.Regions;
+            RoundAnimator a = s.Animator;
+            float now = s.ShowSeconds;
+            int columns = Math.Min(a.ColumnCount, r.Columns.Count);
+            TrayMotion motion = s.TrayMotion;
+            motion.BeginFrame();
+            List<(int Pod, int Column, int Depth, Box Layout, Box Drawn, float Fade)> pods = cache.Pods;
+            pods.Clear();
+            for (int pod = 0; pod < cache.FrameOf.Length; pod++)
+            {
+                cache.FrameOf[pod] = null;
+                s.PodBoxes[pod] = null;
+            }
+
+            bool swirl = s.LastBooster.HasValue && s.LastBooster.Value.Kind == BoosterKind.Shuffle && s.Play.ClockUs - s.LastBooster.Value.At < 450_000;
+            List<(int Latch, int Column, bool Holds, int Row, Box Drawn)> latches = cache.Latches;
+            latches.Clear();
+            cache.Locked.Clear();
+            cache.LatchLocks.Clear();
+            for (int st = 0; st < columns; st++)
+            {
+                int waiting = a.Waiting(st);
+                if (waiting == 0)
+                {
+                    continue;
+                }
+
+                // The column's queue with its latches at their places (17 §8, FR-068): a latch shares the row of the pod it
+                // holds, drawn on that pod.
+                a.ColumnItems(st, r.PodRows + 1, cache.Items);
+                for (int k = cache.Items.Count - 1; k >= 0; k--)
+                {
+                    RoundQueueItem item = cache.Items[k];
+                    int row = item.Row;
+                    bool shown = r.Shows(row);
+                    Box layout = shown ? r.Pod(st, row) : r.Pod(st, r.PodRows - 1);
+                    Box target = shown ? layout : new Box(layout.Left, layout.Bottom, layout.Right, layout.Bottom);
+                    TrayMotion.Slide slide = motion.Track(item.IsLatch ? LatchKey(item.Id) : s.KeyOf(item.Id), st, row, target, now, snap: swirl);
+                    if (item.IsLatch)
+                    {
+                        if (shown)
+                        {
+                            latches.Add((item.Id, st, item.Holds, row, slide.Box));
+                        }
+
+                        continue;
+                    }
+
+                    // A pod behind a closed latch is no top pod and takes no tap: the one the latch holds is not drawn at all (the
+                    // latch's hero stands in its place, FR-068; its tubes still end there), the ones behind it as waiting ones.
+                    int pod = item.Id;
+                    bool held = a.HeldBehind(cache.Items, k);
+                    bool locked = held && k > 0 && cache.Items[k - 1].IsLatch && cache.Items[k - 1].Holds && a.LatchClosed(cache.Items[k - 1].Id);
+                    int depth = held && !locked ? item.Depth + 1 : item.Depth;
+                    if (locked)
+                    {
+                        cache.Locked.Add(pod);
+                        if (shown)
+                        {
+                            cache.FrameOf[pod] = PodChip.Cube(slide.Box).Frame;
+                        }
+
+                        continue;
+                    }
+                    bool entering = slide.Moving && !r.Shows(slide.FromDepth);
+                    if (!shown && !slide.Moving)
+                    {
+                        continue;
+                    }
+
+                    float fade = entering ? Kit.Ease(slide.Progress) : shown ? 1f : 1f - slide.Progress;
+                    pods.Add((pod, st, depth, layout, slide.Box, fade));
+                    if (shown)
+                    {
+                        PodChip chip = PodChip.Cube(slide.Box, depth > 0);
+                        cache.FrameOf[pod] = chip.Frame;
+                        s.PodBoxes[pod] = chip.Tile;
+                    }
+                }
+            }
+
+            // The tubes first, so they pass under the pods (FR-043).
+            foreach (RoundTube tube in a.Tubes(r.PodRows))
+            {
+                if (tube.Place == RoundTubePlace.Columns && cache.FrameOf[tube.First].HasValue && cache.FrameOf[tube.Second].HasValue)
+                {
+                    Kit.LinkTubeStepped(p, LinkTube.BetweenCubes(cache.FrameOf[tube.First]!.Value, RoundLook.ColorOf(a.MaterialOf(tube.First)), cache.FrameOf[tube.Second]!.Value, RoundLook.ColorOf(a.MaterialOf(tube.Second))));
+                }
+            }
+
+            // A partner deeper than the rows show (the owner's reviews of 2026-11-02): one straight tube from the shown pod to the
+            // bottom edge of the partner column's last shown row, under the pods too.
+            a.LinkMarks(r.PodRows, cache.Marks);
+            foreach (RoundLinkMark mark in cache.Marks)
+            {
+                if (cache.FrameOf[mark.Pod].HasValue && mark.Column < r.Columns.Count)
+                {
+                    p.Mark(LinkTube.MarkSlot);
+                    Kit.LinkTubePicture(p, LinkTube.HiddenTube(r, mark, cache.FrameOf[mark.Pod]!.Value));
+                }
+            }
+
+            for (int st = 0; st < columns; st++)
+            {
+                if (a.Waiting(st) == 0)
+                {
+                    PodPainter.EmptyColumn(p, r.Pod(st, 0));
+                }
+                else
+                {
+                    p.Mark("pod.deck");
+                }
+            }
+
+            bool interactive = s.HudAlpha >= 1f;
+            foreach ((int pod, int st, int depth, Box layout, Box drawn, float fade) in pods)
+            {
+                bool exposed = depth == 0;
+                Box touch = Kit.Touch(p, layout);
+                if (exposed && interactive)
+                {
+                    int tapped = pod;
+                    p.Hit(touch, () => s.Tap(tapped));
+                }
+
+                if (fade < 1f)
+                {
+                    p.PushAlpha(fade);
+                }
+
+                PodChip chip = PodChip.Cube(layout, depth > 0);
+                float glow = s.RevealGlow(pod);
+                if (glow > 0f)
+                {
+                    Kit.RevealGlow(p, PodChip.Cube(drawn).Frame, glow);
+                }
+
+                float press = exposed && interactive ? Kit.Press(p, touch, true) : 0f;
+                PodLook look = exposed && interactive && p.Pressed(touch) ? PodLook.Pressed : PodLook.Exposed;
+                p.PushTransform(drawn.Left - layout.Left, drawn.Top - layout.Top, 1f, 0f, 0f);
+                p.PushSquash(drawn.Width / Math.Max(1f, layout.Width), drawn.Height / Math.Max(1f, layout.Height), layout.Left, layout.Top);
+                Kit.Squash(p, layout, press, tile: true);
+                RoundMaterial? material = a.Revealed(pod) ? RoundMaterial.All[a.MaterialOf(pod)] : null;
+                Kit.RoundPod(p, chip, material, a.Remaining(pod), look, depth > 0, s.Symbols);
+                p.PopTransform();
+                p.PopTransform();
+                p.PopTransform();
+                if (fade < 1f)
+                {
+                    p.PopAlpha();
+                }
+            }
+
+            // The latches (FR-068; the owner's look of 2026-11-02): in the place of the pod each holds (not drawn while it is
+            // closed), the hero of that pod's colour (Twig for a hidden pod) in his stock look, holding a
+            // padlock in that colour (Twig with a brass one when the latch holds no pod of its own); lightened in rows 2 and 3.
+            // Opening, the padlock springs open and drops and he steps aside from the pod, drawn behind him.
+            foreach ((int latch, int st, bool holds, int row, Box drawn) in latches)
+            {
+                int material = a.KeyMaterial(latch);
+                Family family = RoundLook.LatchFamily(material, holds);
+                Rgba body = holds ? RoundLook.KeyMetal(material) : RoundLook.KeyBrass;
+                Kit.LatchHero(p, drawn, family, body, a.LatchPips(latch), a.LatchOpenSince(latch), RoundLook.HeroSide(st, columns), row > 0);
+                cache.LatchLocks[latch] = RoundLook.HeroLock(RoundLook.HeroCell(drawn), family);
+            }
+
+            Hint(p, s, cache);
+        }
+
+        /// <summary>
+        /// The opening latches' keys (FR-068; the owner's look of 2026-11-02), over the tray: each flies from its cell on the board
+        /// to its padlock's keyhole in the hero's hands, turns there and the shackle springs open (<see cref="Kit.FlyingKey"/>).
+        /// </summary>
+        private static void KeyFlights(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            RoundAnimator a = s.Animator;
+            RoundBoardLayout board = cache.Board;
+            for (int latch = 0; latch < a.LatchCount; latch++)
+            {
+                float since = a.LatchOpenSince(latch);
+                if (since < 0f)
+                {
+                    continue;
+                }
+
+                RoundLatch l = a.Level.Latches[latch];
+                Box padlock = cache.LatchLocks.TryGetValue(latch, out Box shown) ? shown : RoundLook.HeroLock(RoundLook.HeroCell(cache.Regions.Pod(Math.Min(l.Column, cache.Regions.Columns.Count - 1), 0)), RoundLook.LatchFamily(a.KeyMaterial(latch)));
+                Box cell = board.CellBox(l.Key);
+                float turns = RoundLook.KeyTurns(KeySeconds(s.ShowSeconds - since, latch));
+                Kit.FlyingKey(p, RoundLook.KeyBox(cell, board.Surface), padlock, RoundLook.KeyMetal(a.KeyMaterial(latch)), a.LatchPips(latch), since, turns);
+            }
+        }
+
+        /// <summary>A latch's key's own clock (its bob and turn), a little apart from the others'.</summary>
+        private static float KeySeconds(float seconds, int latch) => seconds + (latch * 0.4f);
+
+        /// <summary>The tray motion's key of a latch block (pods use <see cref="RoundLevelScreen.KeyOf"/>).</summary>
+        private static string LatchKey(int latch) => "latch:" + latch.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>
+        /// The pulse round the link partner a refused tap waits for, or, while it waits deeper than the rows show, along the
+        /// straight tube towards it (<see cref="LinkTube.HiddenTube"/>) with a ring at the tube's open end.
+        /// </summary>
+        private static void Hint(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            if (!s.LinkHint.HasValue)
+            {
+                return;
+            }
+
+            (int pod, float at) = s.LinkHint.Value;
+            float k = PodLinks.Hint(s.UiNow - at);
+            if (k <= 0f)
+            {
+                return;
+            }
+
+            RoundAnimator a = s.Animator;
+            ReferenceGameplayRegions r = cache.Regions;
+            foreach (int member in a.GroupOf(pod))
+            {
+                if (member == pod)
+                {
+                    continue;
+                }
+
+                Box ring;
+                Rgba color = RoundLook.ColorOf(a.MaterialOf(member));
+                if (cache.FrameOf[member].HasValue)
+                {
+                    ring = cache.FrameOf[member]!.Value;
+                }
+                else if (RouteTo(cache.Marks, member) is RoundLinkMark mark && cache.FrameOf[mark.Pod].HasValue && mark.Column < r.Columns.Count)
+                {
+                    // Hidden deeper than the rows show: its tube glows along its length and a ring pulses at its open end.
+                    LinkTubeShape tube = LinkTube.HiddenTube(r, mark, cache.FrameOf[mark.Pod]!.Value);
+                    color = RoundLook.ColorOf(mark.Material);
+                    Rgba glowColor = color.WithAlpha(0.35f + (0.65f * k));
+                    float width = p.U(4f) * (0.6f + (0.4f * k));
+                    float g = tube.Thickness * (0.1f + (0.3f * k));
+                    Box glow = tube.Box.Inset(-g);
+                    p.PushRotate(tube.Degrees, glow.CenterX, glow.CenterY);
+                    p.StrokeRound(glow, glow.Height / 2f, width, glowColor);
+                    p.PopTransform();
+                    (float ex, float ey) = LinkTube.OpenEnd(tube);
+                    p.StrokeCircle(ex, ey, tube.Thickness * (0.7f + (0.6f * k)), width, glowColor);
+                    continue;
+                }
+                else if (a.ColumnOf(member) >= 0 && a.ColumnOf(member) < r.Columns.Count)
+                {
+                    ring = r.Pod(a.ColumnOf(member), r.PodRows - 1);
+                }
+                else
+                {
+                    continue;
+                }
+
+                float grow = ring.Height * (0.06f + (0.1f * k));
+                p.StrokeRound(ring.Inset(-grow), (ring.Height * 0.22f) + grow, p.U(5f) * (0.6f + (0.4f * k)), color.WithAlpha(0.35f + (0.65f * k)));
+            }
+        }
+
+        /// <summary>The hidden tube's mark that leads to hidden pod <paramref name="pod"/> this frame, or null.</summary>
+        private static RoundLinkMark? RouteTo(List<RoundLinkMark> marks, int pod)
+        {
+            foreach (RoundLinkMark mark in marks)
+            {
+                if (mark.Partner == pod)
+                {
+                    return mark;
+                }
+            }
+
+            return null;
+        }
+
+        // ---- The boosters ----
+
+        /// <summary>The booster bar (spec 005 §3.7) on the round rules: a booster the rules would not take now is greyed.</summary>
+        private static void BoosterBar(IPainter p, RoundLevelScreen s, IReadOnlyList<Box> places)
+        {
+            s.BoosterBoxes.Clear();
+            int i = 0;
+            bool interactive = s.HudAlpha >= 1f;
+            foreach ((BoosterKind kind, Recovery recovery, string id) in LevelScreen.Boosters)
+            {
+                if (!s.Meta.Economy.IsUnlocked(kind) || i >= places.Count)
+                {
+                    continue;
+                }
+
+                Box box = places[i++];
+                s.BoosterBoxes[kind] = box;
+                int charges = s.Meta.Economy.Charges(kind);
+                var state = new BoosterTileState(
+                    charges,
+                    s.Meta.Economy.Price(kind),
+                    selected: s.Targeting == recovery,
+                    usable: (charges == 0 || s.Applicable(kind)) && !s.Won,
+                    affordable: charges > 0 || s.Meta.Economy.CanAfford(kind));
+                BoosterKind pressed = kind;
+                Kit.BoosterTile(p, box, id, state, state.Disabled || !interactive ? (Action?)null : () =>
+                {
+                    if (s.Meta.Economy.Charges(pressed) == 0 && s.Guide == null) s.BuyBooster(pressed);
+                    else s.PressBooster(pressed);
+                });
+            }
+        }
+
+        // ---- Cards ----
+
+        /// <summary>The jam card's well: each place's material tile and count, an empty place as its plate.</summary>
+        public static void JamWell(IPainter p, JamCardRegions r, RoundLevelScreen s)
+        {
+            p.Mark("ui.jam.slots");
+            Kit.Well(p, r.Well, r.Well.Height * 0.2f);
+            RoundAnimator a = s.Animator;
+            for (int n = 0; n < a.PlaceCount; n++)
+            {
+                (Box tile, _) = r.WellCell(n, a.PlaceCount);
+                int pod = a.PodIn(n);
+                if (pod < 0)
+                {
+                    Kit.SlotPlate(p, tile, SlotPlateState.Empty);
+                }
+                else
+                {
+                    Kit.PlacedCube(p, tile, RoundMaterial.All[a.MaterialOf(pod)], a.Remaining(pod), false, s.Symbols);
+                }
+            }
+        }
+
+        /// <summary>
+        /// A round level's introduction card (spec 006 FR-045, <see cref="RoundIntroCards"/>): the mechanic's picture (a
+        /// hidden pod beside the same pod revealed and glowing, two pods joined by the tube, or the stream with a plank), its
+        /// title on the card's sign, its lines (three for the explanation, one for the reminder) and "Got it".
+        /// </summary>
+        public static void Intro(IPainter p, RoundLevelScreen s, float since)
+        {
+            RoundIntroCard card = s.Intro!;
+            float width = ScreenLayout.Card(p.Width, p.Height, p.Insets, 0f).Body.Width * 0.94f;
+            var lines = new List<(string Text, bool First)>();
+            for (int i = 0; i < card.LineKeys.Count; i++)
+            {
+                foreach (string line in EndCards.Lines(p, PlaytestText.T(card.LineKeys[i]), i == 0 ? T.ButtonSecondary : T.Body, width, 3))
+                {
+                    lines.Add((line, i == 0));
+                }
+            }
+
+            const float lineUnits = 58f;
+            const float pictureUnits = 230f;
+            const float buttonUnits = 150f;
+            float content = pictureUnits + (lines.Count * lineUnits) + buttonUnits + 40f;
+            CardRegions r = Kit.Card(p, content, PlaytestText.T(card.TitleKey), null, Kit.Pop(since));
+            float y = r.Body.Top + p.U(10f);
+            IntroPicture(p, card.Picture, new Box(r.Body.Left, y, r.Body.Right, y + p.U(pictureUnits - 20f)), since);
+            y += p.U(pictureUnits);
+            foreach ((string text, bool first) in lines)
+            {
+                Rgba ink = first ? C.InkBrown : C.InkBrownSoft;
+                p.Text(text, r.Body.CenterX, y + p.U(lineUnits / 2f), first ? T.ButtonSecondary : T.Body, ink, r.Body.Width, look: TextLook.Plain(ink));
+                y += p.U(lineUnits);
+            }
+
+            float bw = Math.Min(r.Body.Width * 0.7f, p.U(520f));
+            var button = new Box(r.Body.CenterX - (bw / 2f), y + p.U(24f), r.Body.CenterX + (bw / 2f), y + p.U(24f + 110f));
+            Kit.PrimaryButton(p, button, PlaytestText.T(card.ButtonKey), s.CloseIntro, T.Button);
+            p.PopTransform();
+        }
+
+        /// <summary>
+        /// The introduction card's picture, made of the level's own pieces (pods, tube, water, plank, cubes; the latch's hero
+        /// <see cref="RoundIntroLatch.Hero"/>).
+        /// </summary>
+        private static void IntroPicture(IPainter p, RoundIntroPicture picture, Box area, float since)
+        {
+            float h = area.Height;
+            float podW = h * 0.62f;
+            float gap = h * 0.5f;
+            switch (picture)
+            {
+                case RoundIntroPicture.HiddenPod:
+                {
+                    var left = Box.FromCenter(area.CenterX - ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f);
+                    var right = Box.FromCenter(area.CenterX + ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f);
+                    Kit.RoundPod(p, PodChip.Cube(left), null, 0, PodLook.Exposed, false, false);
+                    p.Shape("ui.chevron", Box.FromCenter(area.CenterX, area.CenterY, h * 0.28f, h * 0.28f), C.InkBrownSoft);
+                    PodChip revealed = PodChip.Cube(right);
+                    Kit.RevealGlow(p, revealed.Frame, 0.4f + (0.6f * GardenLook.Glow(p.Now)));
+                    Kit.RoundPod(p, revealed, RoundMaterial.All[1], 12, PodLook.Exposed, false, false);
+                    break;
+                }
+
+                case RoundIntroPicture.Latch:
+                {
+                    // The hero of the pod's colour holding the padlock in that colour in the pod's place, and the key upright and
+                    // turning over its cell on a patch of the board between cubes (17 §8, FR-068; the owner's look of 2026-11-02):
+                    // in a loop the key flies to the keyhole, the padlock opens and the hero steps aside from the pod.
+                    float t = RoundIntroLatch.Since(since);
+                    RoundIntroLatch look = RoundIntroLatch.In(area);
+                    RoundMaterial material = RoundMaterial.All[RoundIntroLatch.Material];
+                    Rgba metal = RoundLook.KeyMetal(RoundIntroLatch.Material);
+                    Kit.BoardSurface(p, look.Patch, look.Cell * 0.3f);
+                    foreach ((Box cube, int m) in look.Cubes)
+                    {
+                        Kit.BoardCube(p, cube, RoundMaterial.All[m], false);
+                    }
+
+                    if (t < 0f)
+                    {
+                        Kit.WaitingKey(p, look.KeyCell, null, metal, 0, since);
+                    }
+                    else
+                    {
+                        Kit.RoundPod(p, PodChip.Cube(look.Pod), material, RoundIntroLatch.Count, PodLook.Exposed, false, false);
+                    }
+
+                    if (t < RoundLook.LatchOpenSeconds)
+                    {
+                        Kit.LatchHero(p, look.Pod, RoundIntroLatch.Hero, metal, 0, t, -1, false);
+                    }
+
+                    if (t >= 0f)
+                    {
+                        Kit.FlyingKey(p, look.KeyBox, look.Lock, metal, 0, t, RoundLook.KeyTurns(since - t));
+                    }
+
+                    break;
+                }
+
+                case RoundIntroPicture.Channel:
+                {
+                    // The water channel (17 §8, FR-069; the owner's look A): the exits call, the straight one is chosen, the water
+                    // runs to it and a walker's bubble rides it, in a loop.
+                    RoundIntroChannel look = RoundIntroChannel.In(area);
+                    IntroCubes(p, look.Board, cell => false);
+                    Kit.Channel(p, look.Look, RoundIntroChannel.Pose(since), since);
+                    if (look.Bubble(since, out Box bubble))
+                    {
+                        Kit.ChannelBubble(p, bubble, RoundIntroChannel.BubbleMaterial);
+                    }
+
+                    break;
+                }
+
+                case RoundIntroPicture.Shutters:
+                {
+                    // The wooden shutters (17 §8, FR-070; the owner's look B): the tag counts the green cubes as they go, then the
+                    // crate's slats pop off, in a loop.
+                    RoundIntroShutters look = RoundIntroShutters.In(area, ShutterLook.TagMin(p.Width));
+                    int gone = RoundIntroShutters.Gone(since);
+                    float open = RoundIntroShutters.Open(since);
+                    IntroCubes(p, look.Board, cell => Gone(look.Counted, cell, gone), look.Look, open);
+                    Kit.ShutterOver(p, look.Look, look.Board, null, RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(since), open, since, false);
+                    break;
+                }
+
+                case RoundIntroPicture.LinkedPair:
+                {
+                    PodChip a = PodChip.Cube(Box.FromCenter(area.CenterX - ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f));
+                    PodChip b = PodChip.Cube(Box.FromCenter(area.CenterX + ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f));
+                    Kit.LinkTubeStepped(p, LinkTube.BetweenCubes(a.Frame, RoundLook.ColorOf(0), b.Frame, RoundLook.ColorOf(8)));
+                    Kit.RoundPod(p, a, RoundMaterial.All[0], 20, PodLook.Exposed, false, false);
+                    Kit.RoundPod(p, b, RoundMaterial.All[8], 14, PodLook.Exposed, false, false);
+                    break;
+                }
+
+                default:
+                {
+                    float cell = h * 0.34f;
+                    int cells = 6;
+                    float left = area.CenterX - (cell * cells / 2f);
+                    var banks = new Box(left, area.CenterY - (cell * 1.5f), left + (cell * cells), area.CenterY + (cell * 1.5f));
+                    Kit.BoardSurface(p, banks, cell * 0.12f);
+                    for (int x = 0; x < cells; x++)
+                    {
+                        Kit.Water(p, new Box(left + (x * cell), area.CenterY - (cell * 0.5f), left + ((x + 1) * cell), area.CenterY + (cell * 0.5f)), x);
+                    }
+
+                    // The stream's stone banks, as on the board.
+                    float band = cell * RoundBoardLayout.BankShare;
+                    float rule = Math.Max(1f, cell * RoundBoardLayout.BankLineShare);
+                    p.FillRect(new Box(left, area.CenterY - (cell * 0.5f), left + (cell * cells), area.CenterY - (cell * 0.5f) + band), C.StoneTop);
+                    p.FillRect(new Box(left, area.CenterY + (cell * 0.5f) - band, left + (cell * cells), area.CenterY + (cell * 0.5f)), C.StoneTop);
+                    p.FillRect(new Box(left, area.CenterY - (cell * 0.5f) + band - rule, left + (cell * cells), area.CenterY - (cell * 0.5f) + band), C.StoneLine);
+                    p.FillRect(new Box(left, area.CenterY + (cell * 0.5f) - band, left + (cell * cells), area.CenterY + (cell * 0.5f) - band + rule), C.StoneLine);
+
+                    Box site = Box.FromCenter(area.CenterX + (cell * 0.5f), area.CenterY, cell, cell);
+                    float plank = Kit.Ease(Visuals.Clamp01((since - 0.2f) / 0.4f));
+                    p.PushAlpha(plank);
+                    p.Mark(RoundBoardLayout.BridgeSlot);
+                    p.PushRotate(90f, site.CenterX, site.CenterY);
+                    p.Picture("board.bridge/3", Box.FromCenter(site.CenterX, site.CenterY, cell * (1f + (2f * RoundBoardLayout.PlankReach)), cell * RoundBoardLayout.PlankWidth), (w, hh) => UiRaster.FootBridge(w, hh, 3));
+                    p.PopTransform();
+                    p.PopAlpha();
+                    break;
+                }
+            }
+        }
+
+        // Whether cell is among the first gone of counted.
+        private static bool Gone(IReadOnlyList<int> counted, int cell, int gone)
+        {
+            for (int k = 0; k < gone && k < counted.Count; k++)
+            {
+                if (counted[k] == cell)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // An introduction picture's small board: its surface and its cubes far to near (but those <paramref name="gone"/>), and
+        // a shutter's lid after its bottom row.
+        private static void IntroCubes(IPainter p, RoundBoardLayout board, Func<int, bool> gone, ShutterLook? lid = null, float open = 0f)
+        {
+            Kit.BoardSurface(p, board.Outer, board.Cell * 0.3f);
+            for (int y = board.Height - 2; y >= 1; y--)
+            {
+                for (int x = 1; x < board.Width - 1; x++)
+                {
+                    int cell = (y * board.Width) + x;
+                    int m = board.MaterialOf(cell);
+                    if (board.KindOf(cell) == RoundCellKind.Material && m >= 0 && !gone(cell))
+                    {
+                        Kit.BoardCube(p, board.CubeBox(cell), RoundMaterial.All[m], false, board.Look);
+                    }
+                }
+
+                if (lid != null && lid.BottomRow == y && open < 1f)
+                {
+                    Kit.ShutterLid(p, lid, open);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The finished picture on the win (FR-046): the approved picture's cells as the board's cubes in a thin stone frame
+        /// on the board's neutral surface (empty cells show the surface, the stream as water), as large as fits in
+        /// <paramref name="box"/>.
+        /// </summary>
+        public static void FinishedPicture(IPainter p, Box box, RoundLevelScreen s)
+        {
+            p.Mark("tile.picture");
+            (int w, int h) = s.PictureSize;
+            w = Math.Max(1, w);
+            h = Math.Max(1, h);
+            const float thin = 0.3f;
+            float rim = BoardLayout.Gap + thin;
+            float cell = Math.Min(box.Width / (w + (2f * rim)), box.Height / (h + (2f * rim)));
+            float ox = box.CenterX - (cell * w / 2f);
+            float oy = box.CenterY - (cell * h / 2f);
+            var grid = new Box(ox, oy, ox + (cell * w), oy + (cell * h));
+            Kit.StoneBorder(p, grid, cell, thin);
+            Kit.BoardSurface(p, grid, cell * BoardLayout.Gap * 2f);
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    char c = CellOf(s, x, y);
+                    var full = new Box(ox + (x * cell), oy + (y * cell), ox + ((x + 1) * cell), oy + ((y + 1) * cell));
+                    int material = RoundMaterial.IndexOf(c);
+                    if (material >= 0)
+                    {
+                        Kit.MaterialTile(p, full.Inset(cell * RoundBoardLayout.CubeInset), RoundMaterial.All[material], RoundLook.CubeStyle, s.Symbols);
+                    }
+                    else if (c == '#' || c == 'b')
+                    {
+                        Kit.Water(p, full, x);
+                    }
+                }
+            }
+        }
+
+        // The picture's cell at (x, y), the top row first: the approved picture's, else the level's rows inside the ring.
+        private static char CellOf(RoundLevelScreen s, int x, int y)
+        {
+            if (s.Picture != null)
+            {
+                return s.Picture.RowsTopFirst[y][x];
+            }
+
+            RoundLevel level = s.Round;
+            return level.RowsBottomFirst[level.Height - 2 - y][x + 1];
+        }
+    }
+}

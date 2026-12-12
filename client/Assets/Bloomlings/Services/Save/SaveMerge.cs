@@ -16,13 +16,19 @@ namespace Bloomlings.Client.Services.Save
     /// re-applied once by its transaction id, so merging again changes nothing.</item>
     /// </list>
     /// The identity fields (<c>localPlayerId</c>, <c>deviceId</c>) stay the local device's. Daily claims keep the later
-    /// date on each side, so a reward claimed on another device today is not claimable again; statistics keep the larger
-    /// value of each counter. Neither input is modified.
+    /// date on each side (on the same day the more Daily Reward steps claimed), so a reward claimed on another device
+    /// today is not claimable again; statistics keep the larger
+    /// value of each counter; the profile keeps the base's name (else the other's) and the earlier joining day (spec 005
+    /// FR-037); the Scene Album's claimed rewards and seen reveals are unions (spec 007). Neither input is modified.
     /// </summary>
     public static class SaveMerge
     {
         public static PlayerSave Merge(PlayerSave local, PlayerSave remote)
         {
+            // Historical offline migration only. Account-bound saves use revisioned snapshot sync;
+            // unioning inventory with a different wallet can refund a spent balance.
+            if (local.CloudOwnerId != null || remote.CloudOwnerId != null)
+                throw new InvalidOperationException("Account saves must use CloudSaveSync, not legacy union merge.");
             bool localIsBase = CompareProgress(local, remote) >= 0;
             PlayerSave merged = Clone(localIsBase ? local : remote);
             PlayerSave other = localIsBase ? remote : local;
@@ -84,6 +90,27 @@ namespace Bloomlings.Client.Services.Save
                 }
             }
 
+            // The profile: the base's name unless it kept the default one; the earlier joining day.
+            merged.Profile.Name ??= other.Profile.Name;
+            if (other.Profile.JoinedAt != null
+                && (merged.Profile.JoinedAt == null || string.CompareOrdinal(other.Profile.JoinedAt, merged.Profile.JoinedAt) < 0))
+            {
+                merged.Profile.JoinedAt = other.Profile.JoinedAt;
+            }
+
+            // The Scene Album (spec 007): a reward claimed on either device stays claimed (never paid twice), a reveal seen
+            // on either is seen; the base's last scene, else the other's.
+            merged.Album.Claimed.UnionWith(other.Album.Claimed);
+            foreach (KeyValuePair<string, SortedSet<string>> scene in other.Album.Seen)
+            {
+                foreach (string item in scene.Value)
+                {
+                    merged.Album.MarkSeen(scene.Key, item);
+                }
+            }
+
+            merged.Album.LastViewed ??= other.Album.LastViewed;
+
             MergeDaily(merged.Daily, other.Daily);
             MergeCollection(merged.Collection, other.Collection);
             MergeStats(merged.Stats, other.Stats);
@@ -102,16 +129,29 @@ namespace Bloomlings.Client.Services.Save
 
         private static void MergeDaily(DailyData merged, DailyData other)
         {
+            // The later claim day wins; on the same day the more steps claimed (FR-055 as amended on 2026-10-09), then the longer streak.
             int byDate = string.CompareOrdinal(other.RewardLastClaimUtcDate ?? string.Empty, merged.RewardLastClaimUtcDate ?? string.Empty);
-            if (byDate > 0 || (byDate == 0 && other.RewardStreak > merged.RewardStreak))
+            int bySteps = other.RewardClaimed.CompareTo(merged.RewardClaimed);
+            if (byDate > 0 || (byDate == 0 && (bySteps > 0 || (bySteps == 0 && other.RewardStreak > merged.RewardStreak))))
             {
                 merged.RewardLastClaimUtcDate = other.RewardLastClaimUtcDate;
                 merged.RewardStreak = other.RewardStreak;
+                merged.RewardClaimed = other.RewardClaimed;
+            }
+
+            if (string.CompareOrdinal(other.RewardSeenUtcDate ?? string.Empty, merged.RewardSeenUtcDate ?? string.Empty) > 0)
+            {
+                merged.RewardSeenUtcDate = other.RewardSeenUtcDate;
             }
 
             if (string.CompareOrdinal(other.ChallengeLastCompletedUtcDate ?? string.Empty, merged.ChallengeLastCompletedUtcDate ?? string.Empty) > 0)
             {
                 merged.ChallengeLastCompletedUtcDate = other.ChallengeLastCompletedUtcDate;
+            }
+
+            if (string.CompareOrdinal(other.FreeBoosterAdUtcDate ?? string.Empty, merged.FreeBoosterAdUtcDate ?? string.Empty) > 0)
+            {
+                merged.FreeBoosterAdUtcDate = other.FreeBoosterAdUtcDate;
             }
         }
 

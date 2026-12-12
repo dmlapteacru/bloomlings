@@ -1,0 +1,145 @@
+{
+  "boardLook": "peek",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2532
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 8,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 19,
+  "mapping": {
+    "leaf": "moss",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "acorn"
+  },
+  "mechanics": ["connected_pair"],
+  "picture": {
+    "id": "scallop_seaweed",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 18,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 18,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p10",
+      "variantId": "moss"
+    },
+    {
+      "count": 9,
+      "id": "p11",
+      "variantId": "moss"
+    },
+    {
+      "count": 17,
+      "id": "p12",
+      "variantId": "moss"
+    },
+    {
+      "count": 16,
+      "id": "p13",
+      "variantId": "flower"
+    },
+    {
+      "count": 15,
+      "id": "p14",
+      "variantId": "flower"
+    },
+    {
+      "count": 14,
+      "id": "p15",
+      "variantId": "flower"
+    },
+    {
+      "count": 17,
+      "id": "p16",
+      "variantId": "flower"
+    },
+    {
+      "count": 16,
+      "id": "p17",
+      "variantId": "flower"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 15,
+      "id": "p18",
+      "variantId": "flower"
+    },
+    {
+      "count": 12,
+      "id": "p19",
+      "variantId": "acorn"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 9,
+      "id": "p20",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "12492554105205389889",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p04", "p07", "p20", "p15", "p19"],
+      ["p10", "p11", "p12", "p13", "p14", "p16"],
+      ["p02", "p05", "p08", "p17"],
+      ["p03", "p06", "p09", "p18"]
+    ]
+  }
+}

@@ -1,0 +1,634 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "super_hard",
+    "score": 4856
+  },
+  "entries": [
+    {
+      "side": "right",
+      "x": 29,
+      "y": 10
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 2091,
+  "mapping": {
+    "leaf": "leaf",
+    "light": "vine",
+    "petal": "violet_bud",
+    "shadow": "moss",
+    "sky": "dew"
+  },
+  "mechanics": ["environment_2", "gate", "stone"],
+  "overlays": {
+    "cells": [
+      {
+        "stone": true,
+        "x": 4,
+        "y": 1
+      },
+      {
+        "hole": true,
+        "x": 25,
+        "y": 22
+      },
+      {
+        "hole": true,
+        "x": 26,
+        "y": 22
+      },
+      {
+        "hole": true,
+        "x": 27,
+        "y": 22
+      },
+      {
+        "hole": true,
+        "x": 25,
+        "y": 23
+      },
+      {
+        "hole": true,
+        "x": 26,
+        "y": 23
+      },
+      {
+        "hole": true,
+        "x": 27,
+        "y": 23
+      },
+      {
+        "hole": true,
+        "x": 25,
+        "y": 24
+      },
+      {
+        "hole": true,
+        "x": 26,
+        "y": 24
+      },
+      {
+        "hole": true,
+        "x": 27,
+        "y": 24
+      },
+      {
+        "stone": true,
+        "x": 26,
+        "y": 27
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 28
+      },
+      {
+        "hole": true,
+        "x": 18,
+        "y": 28
+      },
+      {
+        "hole": true,
+        "x": 19,
+        "y": 28
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 29
+      },
+      {
+        "hole": true,
+        "x": 18,
+        "y": 29
+      },
+      {
+        "hole": true,
+        "x": 19,
+        "y": 29
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 30
+      },
+      {
+        "hole": true,
+        "x": 18,
+        "y": 30
+      },
+      {
+        "hole": true,
+        "x": 19,
+        "y": 30
+      }
+    ]
+  },
+  "picture": {
+    "id": "lotus_flower_seed_symphony",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 7,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 6,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p14",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p15",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p16",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p17",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p18",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p19",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p20",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p21",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p22",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p23",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p24",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p25",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p26",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p27",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 13,
+      "id": "p28",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 11,
+      "id": "p29",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 13,
+      "id": "p30",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 13,
+      "id": "p31",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 11,
+      "id": "p32",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 14,
+      "id": "p33",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p34",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p35",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 14,
+      "id": "p36",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p37",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 11,
+      "id": "p38",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 13,
+      "id": "p39",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p40",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 13,
+      "id": "p41",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p42",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 13,
+      "id": "p43",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 11,
+      "id": "p44",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 14,
+      "id": "p45",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 11,
+      "id": "p46",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 13,
+      "id": "p47",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 11,
+      "id": "p48",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p49",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p50",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p51",
+      "variantId": "moss"
+    },
+    {
+      "count": 9,
+      "id": "p52",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p53",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p54",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p55",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p56",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p57",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p58",
+      "variantId": "moss"
+    },
+    {
+      "count": 9,
+      "id": "p59",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p60",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p61",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p62",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p63",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p64",
+      "variantId": "vine"
+    },
+    {
+      "count": 12,
+      "id": "p65",
+      "variantId": "vine"
+    },
+    {
+      "count": 11,
+      "id": "p66",
+      "variantId": "vine"
+    },
+    {
+      "count": 14,
+      "id": "p67",
+      "variantId": "vine"
+    },
+    {
+      "count": 13,
+      "id": "p68",
+      "variantId": "vine"
+    },
+    {
+      "count": 12,
+      "id": "p69",
+      "variantId": "vine"
+    },
+    {
+      "count": 13,
+      "id": "p70",
+      "variantId": "vine"
+    },
+    {
+      "count": 12,
+      "id": "p71",
+      "variantId": "vine"
+    },
+    {
+      "count": 8,
+      "id": "p72",
+      "variantId": "leaf"
+    },
+    {
+      "count": 8,
+      "id": "p73",
+      "variantId": "leaf"
+    },
+    {
+      "count": 13,
+      "id": "p74",
+      "variantId": "violet_bud"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "13911096985742373079",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 28
+        },
+        {
+          "x": 18,
+          "y": 28
+        },
+        {
+          "x": 19,
+          "y": 28
+        },
+        {
+          "x": 17,
+          "y": 29
+        },
+        {
+          "x": 18,
+          "y": 29
+        },
+        {
+          "x": 19,
+          "y": 29
+        },
+        {
+          "x": 17,
+          "y": 30
+        },
+        {
+          "x": 18,
+          "y": 30
+        },
+        {
+          "x": 19,
+          "y": 30
+        }
+      ],
+      "condition": {
+        "count": 2,
+        "kind": "clear_count_adjacent"
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "gate",
+      "type": "gate"
+    },
+    {
+      "cells": [
+        {
+          "x": 25,
+          "y": 22
+        },
+        {
+          "x": 26,
+          "y": 22
+        },
+        {
+          "x": 27,
+          "y": 22
+        },
+        {
+          "x": 25,
+          "y": 23
+        },
+        {
+          "x": 26,
+          "y": 23
+        },
+        {
+          "x": 27,
+          "y": 23
+        },
+        {
+          "x": 25,
+          "y": 24
+        },
+        {
+          "x": 26,
+          "y": 24
+        },
+        {
+          "x": 27,
+          "y": 24
+        }
+      ],
+      "condition": {
+        "kind": "clear_region",
+        "regionCells": [
+          {
+            "x": 25,
+            "y": 21
+          },
+          {
+            "x": 24,
+            "y": 22
+          },
+          {
+            "x": 25,
+            "y": 20
+          },
+          {
+            "x": 24,
+            "y": 21
+          }
+        ]
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "statue",
+      "type": "statue"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p64", "p65", "p32", "p66", "p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p19", "p20", "p21", "p22", "p23", "p24", "p25", "p26", "p27", "p58", "p29", "p30", "p31", "p33", "p34", "p35", "p36", "p37", "p38", "p39", "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49", "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p59", "p60", "p61", "p62", "p63", "p74", "p70", "p73"],
+      ["p67", "p68", "p71"],
+      ["p28", "p69", "p72"]
+    ]
+  }
+}

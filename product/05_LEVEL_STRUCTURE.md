@@ -1,7 +1,13 @@
 # 05 — Level Structure
 
 **Status:** LOCKED (2026-09-29)  
-**Revision 2026-09-29:** levels are picture-first mosaics (§1, §4, §5, §6, §11, §18; spec `001` FR-006).
+**Owner amendment · 2026-10-26:** board size, palette, pod budget, columns and duration for new rounds follow [`17_LEVEL_GENERATION_RULES.md`](17_LEVEL_GENERATION_RULES.md) §2–§4 and §12.
+**Revision 2026-09-29:** levels are picture-first mosaics (§1, §4, §5, §6, §11, §18; spec `001` FR-006).  
+**Revision 2026-10-05 (product owner):** more, smaller cells from Level 1, so clearing takes longer from the start
+(§2, §3, §13, §15; spec `001` FR-008 and the Level Band Guidelines).
+**Revision 2026-10-06 (product owner):** at least 224 cells from Level 11, regular boards of 224–288 cells, and boards
+up to 22×28 only for rare big levels, whose board look (stored in the level) hides the next layer (§2, §3, §5, §13, §15;
+spec `001` FR-008, FR-036 and the Level Band Guidelines).
 
 ## 1. Core structural goal
 
@@ -15,32 +21,32 @@ The grid may be rectangular internally. The visible playable area follows the pi
 
 Suggested logical ranges:
 
-### Tutorial
-- 7×8
-- 8×8
+Since 2026-10-05 no shipped board is smaller than 11×12 (it was 7×8 in the tutorial). Since 2026-10-06 boards of
+11×12–12×12 are for the curated tutorial only, and from Level 11 every board has at least 224 cells.
 
-### Early standard
-- 9×10
-- 10×10
-
-### Standard
-- 10×12
+### Tutorial (L1–10)
 - 11×12
 - 12×12
 
-### Large/advanced
-- 12×14
-- 14×14
-- up to ~14×16 if phone readability remains good.
+### Regular (L11+, since 2026-10-06)
+- 224–288 cells: 14×16 up to 16×18 (before: 12×12–12×13 at L11–25, 12×13–13×14 at L26–50, 13×14–14×16 later)
+- the layer peek shows the next layer
+
+### Big levels (rare, late; since 2026-10-06)
+- 289–616 cells, at most 22×28;
+- default "rare": every milestone level (every 25th) from L525, always a Normal level;
+- icons only, the next layer hidden: a layered tile's next layer is a surprise, so no big level may force a blind
+  guess (a sampled fairness check), and no mystery tile or pod shares the board.
 
 ## 3. Work volume
 
 Processable tile-layers:
 
-- tutorial: 30–60
-- early: 50–100
-- standard: 90–180
-- hard/late: 150–300+
+- tutorial: 95–140 (was 30–60 before 2026-10-05)
+- early: 150–275 (was 105–150 before 2026-10-06, and 50–100 before 2026-10-05)
+- standard: 150–330 (was 115–240, and 90–180)
+- late: 150–360 (was 180–360+, and 150–300+)
+- big levels: 200–650 (since 2026-10-06)
 - exceptional late levels may exceed this if animation/readability remains good
 
 ## 4. Density
@@ -53,7 +59,8 @@ Inside the picture's playable area:
 ## 5. Base picture (picture-first mosaic)
 
 Each level starts from a base picture:
-- a small image of a garden-world subject, drawn at board resolution (max ~14×16 cells);
+- a small image of a garden-world subject, drawn at board resolution (max ~14×16 cells until 2026-10-06; now 224–288
+  cells for regular levels and up to 22×28 for big levels);
 - made of abstract **color roles** (e.g. petal, leaf, stem, pot, background), not fixed variants;
 - an optional background region around the subject;
 - optionally stones and meaningful empty holes as neutral elements, as long as all mandatory content stays reachable.
@@ -211,10 +218,11 @@ Typical group counts:
 ## 13. Number of Source Pods
 
 Typical:
-- tutorial: 3–7
-- early: 6–12
-- standard: 10–20
-- advanced: 15–30+
+- tutorial: 3–8 (was 3–7 before 2026-10-05)
+- early: 10–22 (was 7–14 before 2026-10-06, and 6–12)
+- standard: 14–36 (was 11–22, and 10–20)
+- advanced: 16–40 (was 15–30+)
+- big levels: 24–56 (since 2026-10-06)
 
 ## 14. Variant distribution across pods
 
@@ -229,9 +237,10 @@ This creates ordering and partial-buffer behavior.
 
 ## 15. Level duration
 
-- tutorial: 20–45 sec
-- normal: 45–120 sec
-- hard: 2–4 min
+- tutorial: 45–90 sec (was 20–45 sec before 2026-10-05: bigger boards, halved clearing pace)
+- normal: 1.5–4 min (was 60–150 sec before 2026-10-06, and 45–120 sec)
+- hard: 2–6 min (was 2–5 min, and 2–4 min)
+- big levels: 4–10 min (since 2026-10-06; estimates until playtests calibrate them)
 
 ## 16. Buffer pressure
 
@@ -268,3 +277,24 @@ Reject if:
 - visible top layer not following the picture's role → variant mapping;
 - base picture reuse that breaks the limits in §5;
 - restored (open) cells hard to tell from active tiles.
+
+## Owner amendment · 2026-10-26 — level generation rules
+
+- **Cells N** = coloured coordinates of the picture (hidden cells, cells under shutters/buds and stack positions count
+  once; holes, key/well/bridge/canal areas do not). Work **W = N + E + D** (stack extra units, well deliveries).
+- **Stages (§2):** L1 fox cub 181 / 3 colours (128 / 48 / 5; replaced the crown, owner, 2026-10-26), L2 ladybug 2C 240 / 4, L3 bird 3B 281 / 6; L4–9 500–600 cells, 4–7 colours;
+  L10–24 550–1000, 4–8; L25–60 550–1200, 5–9; L61+ 550–1400, 5–9 (ranges updated by the owner on 2026-10-26: sizes
+  spread toward the middle of a range and at times near its top, never by default at its floor; picture quality first). After L25 compact pictures of 200–399 cells with 3–6
+  colours are allowed. Size does not grow with the level number; mix per 30 levels about 6 × 200–499, 15 × 500–999,
+  9 × 1000–1400, independent of class. Up to 9 colours; 10–11 colours at most twice in any 20 levels.
+- **Geometry:** real navigation from active entries, 4-neighbour; islands, holes and asymmetry are allowed if the
+  engine can open every cell.
+- **Pods (§3):** budget by W: 200–399 → 9–24 pods, 3 columns; 400–699 → 18–30, 3; 700–999 → 24–40, 3–4; 1000–1400 →
+  30–48, 4. Pod numbers 1–60; a colour of 20+ has at least 2 pods, max pod = min(60, ceil(volume/2)); near-even split
+  (±25 %). Columns 3 or 4 (first three levels 3); start heights differ by at most 2 pods.
+- **Slots:** 5; a level with Twig's repair starts with 4.
+- **Duration (§12, at ×1, first launch to last work):** L1 15–30 s; up to 399 cells 20–60 s; 400–699 40–100 s;
+  700–999 70–160 s; 1000–1400 100–210 s. Guides, not timers.
+
+The tutorial boards, regular and big board ranges of §2 and the pod counts of §12–§13 here describe the earlier
+catalog and do not apply to new rounds.

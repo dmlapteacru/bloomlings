@@ -101,7 +101,10 @@ ordered **event log**. The next command always applies to that settled state. An
 **Arithmetic and randomness rules:**
 
 - All logic is integer-only.
-- Collections are arrays or sorted lists; nothing depends on hash-map iteration order.
+- Collections are arrays or sorted lists; nothing depends on hash-map iteration order. *(Checked again on 2026-10-06,
+  when the board limit grew from 14×16 to 22×28: `CellPos.GetHashCode` uses `CellPos.MaxWidth`, but rules and solvers walk
+  cells by index, the Zobrist keys use the board's own row-major index, and no dictionary or set keyed by cells is
+  enumerated in hash order, so every golden replay stayed byte-identical.)*
 - There is no wall-clock time, no floating point and no `System.Random`.
 - The only randomness, Shuffle (R10), uses a specified PRNG: SplitMix64 seeding xoshiro256\*\*. Its seed comes from
   `(level seed, content version, shuffle-use index, state hash)`.
@@ -132,11 +135,76 @@ ordered **event log**. The next command always applies to that settled state. An
 - **Scheduling.** Each logical round becomes a visual *wave*. For each cleared tile a Bloomling walks from its entry
   along the BFS path (the positions come from the event data), then plays the family's restore animation.
 - **Speed.** 2× speed only scales the timeline (FR-069).
-- **Backlog compression.** If the pending visual time exceeds a threshold (default 1.5 s, remotely tunable), the
-  scheduler speeds playback up to 4× and merges walkers. One sprite may then represent several tiles; this is visual
-  only.
+- **Backlog compression.** If the pending visual time exceeds a threshold (default 12 s since 2026-10-05, 6 s from
+  2026-10-03, 1.5 s before; remotely tunable), the scheduler speeds playback up to 4× and merges walkers. One sprite may then represent several
+  tiles; this is visual only.
 - **Input.** Input is evaluated against the **logical** state and gets immediate feedback within 0.1 s, independent of
   the backlog (FR-070, SC-008). A pod tapped while its target slot is still animating an exit is queued visually.
+- **Amendment (2026-10-03, the owner's report: "two pods tapped one after another land in the same slot, and even in
+  two slots they do not seem to work at the same time").** The rules were right: a tap settles at once, so a pod whose
+  tiles are all reachable finishes and frees its slot at once (FR-022), and the next pod takes that slot (FR-014). The
+  presentation was not: it played every tap's waves in one queue, and showed a pod in its rules' slot even while that
+  slot still showed the finishing pod. Now:
+  - the waves of one tap play one after another, as its rounds do, and the waves of different taps play side by side
+    (FR-018 as the player sees it). A wave waits only as long as it must: each of its Bloomlings steps on a cell of its
+    route, or reaches its target, only after that cell's earlier change has shown (a tile an earlier tap clears, a layer
+    revealed under it), and a special's progress and a pod's leaving keep the rules' order. Wave ends, arrivals and
+    starts play in time order (in that order at one moment), also when a booster shows everything at once, and the
+    level's outcome (win, jam, stuck) shows after every wave an earlier tap still plays;
+  - a committed pod shows in its rules' slot when that slot shows no pod, else in the first usable slot that shows
+    none, else it waits in a queue until one frees. Where a pod shows never changes an outcome (the rules decide which
+    slot it holds, FR-024); Return aims at the shown pod's slot in the rules;
+  - the clearing pace is halved (the owner: "the initial board clearing speed must be halved"): 0.18 s a route step in
+    the playtest (was 0.09), 0.14 s in Unity (was 0.07), waves of 0.6–3.2 s and 0.6–2.8 s (were 0.3–1.6 s and 0.3–1.4 s).
+  `playtest/check` replays every golden case and showcase solution (with pauses and rapid taps) to the rules' state, and
+  checks two quick taps on every level: wherever both taps have work their waves play side by side, and never in one
+  slot.
+- **Amendment (2026-10-05, the owner: "the board clearing speed at 1x must be halved").** The pace is halved again: 0.36 s
+  a route step in the playtest (was 0.18), 0.28 s in Unity (was 0.14), waves of 1.2–6.4 s and 1.2–5.6 s (were
+  0.6–3.2 s and 0.6–2.8 s); the restore keeps its time. 2× still doubles the clock, so it now plays at the old 1× pace.
+  The backlog speed-up threshold doubles with it, to 12 s (Remote Config `fx.backlogThresholdMs` 12000, range
+  2000–20000), so quick taps do not speed the slower clearing up again sooner than before. Presentation only: no
+  outcome changes (FR-069).
+- **Amendment (2026-10-05, the owner: "on hard levels I can tap quickly and the pods stack one after another; they
+  must not pile up, the player must wait until a slot frees, or the jam is bypassed").** The rules settle a tap at once,
+  so a finished pod frees its slot in the rules while its Bloomlings still walk on screen, and quick taps could commit
+  pods the screen had no room for (they waited in the visual queue). Now a pod tap goes in only when a usable slot shows
+  no pod on screen (one per pod of a connected group; `LevelAnimator.FreeOnScreen`, `SlotRowView.FreeOnScreen`); before
+  that it gets the no-free-slot feedback and the rules never see it (FR-014 as amended). The input is still checked
+  against the logical state first and answered within 0.1 s; the rules stay deterministic for the taps they get (the same
+  definition and tap sequence give the same outcome), and the gate only decides when the player may make the next tap.
+  The visual queue stays as a safety net. The level tester (instant results) keeps no gate.
+- **Amendment (2026-10-04, the owner on L1: "if you pick all 3 at once, the first blue must finish before the green
+  starts, though the greens could start running in the middle of the first blue").** A wave's Bloomlings set off
+  together, so the leaf pod's whole wave waited for its farthest Bloomling, whose route crossed the last tiles the
+  second water pod clears (about 9.7 s), while its tile beside the entry was free after the first step. Now each
+  Bloomling (each walker, in Unity a merged walker) sets off on its own as soon as every cell of its route and its
+  target has shown its earlier change; the wave ends after its last arrival, its end events still in the rules' order
+  (both builds: `LevelAnimator`, `TimelinePlayer`). On L1 the leaf pod's first Bloomling now sets off at about 2 s, while
+  the first water pod still works (`playtest/check`, `EventTimelineTests`).
+- **Auto 2× (2026-10-04, the owner: "when all slots are picked, nothing more to choose from, 2× must turn on by
+  itself").** While no exposed pod can be tapped (every pod picked, or the level decided), the animation plays at 2×
+  (at least; the player's 2× stays 2×) and the speed pill shows 2×; the player's saved choice is unchanged. Re-checked
+  after every command (both builds: `LevelScreen.RefreshSpeed`, `GameplayController.RefreshSpeed`). Animation only
+  (FR-069).
+- **Amendment (2026-10-06, the owner: "it must be mesmerizing; in the reference game the ants carry slowly and
+  beautifully, you just sit and watch", then "not too fast, or a whole level lasts ten seconds; something in
+  between").** The clearing plays in one of seven styles (spec 005 FR-038). Every style takes the same time for a tile n
+  route cells from its entry: `ClearStyles.TripSeconds(n)` = 1.1 s × n / 10 + 1.4 s / 1.5, from the Bloomling leaving
+  the arch to the tile's clear (the slot's count going down). The walk is Colony Flow's ants' (the owner's video of
+  2026-10-08, Level 11 at 1×: about 330 px a second on 36 px cells, 9 cells a second, `ClearStyles.WalkSpeedUp` = 10);
+  the acts keep the owner's 1.5 times the calm pace of 2026-10-06 (`ActSpeedUp`; it was (1.1 s × n + 1.4 s) / 1.5). Each style splits that time into legs: out, an act at the tile, an
+  optional way back, and the tile's last leg into the slot (`ClearStyles.LegsOf`). The waves' length clamps at 1.2–40 s
+  (was 1.2–6.4 s and 1.2–5.6 s; 1.2–60 s since 2026-10-06, far above a straight route of 49 cells across the 22×28
+  board of a big level, about 6.3 s since 2026-10-08), so no trip is squeezed. A pod's Bloomlings leave each arch in a
+  line, at least `ClearStyles.LineGap` (0.30 s, Colony Flow's ants out of their slot since 2026-10-08; 0.28 s before) apart,
+  nearer tiles first, its later rounds and taps joining the line; different pods'
+  lines run side by side (FR-018; on L1 the leaf pod's line still sets off while the first water pod works). A tap's later rounds no longer wait for
+  its earlier rounds to end: each Bloomling waits only for its way, as before, and the rounds' end events keep the rules'
+  order. A later Bloomling may cross a cell once its tile is gone from it (eaten, picked up, in a bubble; the style's
+  out and act legs) unless a layer comes up under it. The backlog speed-up waits for 60 s of backlog
+  (`fx.backlogThresholdMs` 60000, range 2000–120000), so the calm pace is kept in normal play. 2× and auto 2× still
+  double the clock. Presentation only: no outcome changes (FR-069), both builds (`LevelAnimator`, `TimelinePlayer`).
 - **Worker cap.** Active Bloomling sprites come from a bounded pool of about 60 on low-end devices; extra work is shown
   aggregated.
 
@@ -164,7 +232,12 @@ picture. It stores:
 - sparse **overlays**: hidden layers, mystery flags, stone and hole deviations, keys and specials;
 - **Garden Entries**;
 - **slots**;
-- the **Source Tray**, with stacks and pods listed explicitly.
+- the **Source Tray**, with stacks and pods listed explicitly;
+- the **board look** (`boardLook`, since 2026-10-06, spec FR-036 as amended): `peek` (candy tiles with the next-layer
+  chip) for boards of up to 288 cells, `icons` (icons only, the next layer hidden) for boards over 288 cells. It is
+  presentation that the level data fixes, never the device. It is optional, so content written before it loads and
+  peeks; the generator always writes it from the cell count (`BoardLooks.For`), the writer keeps a stated `peek` (the one
+  field written although it equals its default), and validation fails a level whose look disagrees with the rule.
 
 **Runtime expansion.** The runtime expands the definition deterministically, in this order:
 
@@ -242,8 +315,11 @@ for JSON, and Addressables is the right tool for the art bundles.
 metadata ([`contracts/base-picture.schema.json`](contracts/base-picture.schema.json)). They are authored in any pixel
 editor, such as Aseprite or Pixelorama.
 
-**Import.** The pipeline imports each picture into a role grid (at most 14×16) and computes structure metrics: region
-count, nesting depth relative to a bottom entry, and background share.
+**Import.** The pipeline imports each picture into a role grid (at most 22×28 since 2026-10-06, the big levels' largest
+board; it was 14×16) and computes structure metrics: region count, nesting depth relative to a bottom entry, and
+background share. The format allows 7×8 to 22×28; which sizes a level may use is the level band's board rule (FR-008):
+11–12×12 for the curated Levels 1–10, 224–288 cells (14×16 to 16×18) for the regular levels from L11, and 289–616 cells
+for the big levels.
 
 **Review.** The review status is recorded in the metadata. Only `approved` pictures can be used (FR-084).
 
@@ -316,13 +392,105 @@ to keep this tractable. Levels fail if only hidden knowledge avoids a forced los
 - **Monte Carlo sampling**: cannot prove unsolvability.
 - **SAT or constraint solvers**: complex to model reachability dynamics and harder to extract metrics from.
 
+## R8b. Hidden-layer fairness on icons boards (2026-10-06)
+
+**Context.** The owner (2026-10-06): a board over 288 cells (a big level) shows icons only, and a layered tile no longer
+shows its next layer; the hidden layers are a surprise (spec FR-036 as amended). The player sees the top layers, the
+tray and every event, and can count from the pods how many hidden layers of each variant there are, but not where they
+lie. No level may force a blind guess (FR-080), so the hidden layers need the player-information check that mystery
+tiles have (FR-039). R8's AND-OR search enumerates every world and caps mystery at 3 tiles and 2 pods; a big board hides
+dozens of layers whose placements number in the billions, so it cannot be enumerated.
+
+**Decision**: a sampled check with a player that uses only visible information (`Bloomlings.Solver.HiddenLayerFairness`,
+which `FairnessChecker` runs for every `icons` board; the generator's acceptance and `CatalogValidator` call it, and the
+validation record stores the result as `playerInfoFair` with the `player-info-fair` check).
+
+1. **Worlds.** A world keeps the level's hidden layers, as the player counts them (each variant's pod total less its
+   visible tiles), so the exact per-variant totals the pods show hold and every hidden layer is an active variant, and
+   places them on random target cells, at most the level's layers per cell (FR-036: 1 before L125, 2 after). The level's
+   seed draws up to 24 worlds and keeps the first 12 that a full-information search (4000 nodes) can win: a world no one
+   could win is one the player rules out, since every shipped level is winnable (FR-046). If fewer than 6 of the
+   wanted 12 turn up winnable, the level is unfair: whether it can be won hangs on where the hidden layers lie.
+2. **The visible player.** It keeps its taps and what each one showed, and plans on a *model world*: the level with the
+   layers it has seen revealed where they were and the layers it has not seen drawn at random under the cells that may
+   still hold them, from a seed made of what it has seen (equal observations give equal choices in every world). It
+   follows the model's winning line (a 2000-node search) while the model foretells every event; when a revealed layer
+   surprises it, it draws a new model, replays its taps into it and plans again (up to 3 models, then the first tap of
+   the search's move order, which reads only visible state).
+3. **The verdict.** The level is fair when the visible player wins the real level and all 12 kept worlds. It is unfair
+   when it loses one, when too few worlds can be won, or with more than 72 hidden layers; a mystery tile or pod on an
+   icons board is "uncovered" and fails, because the check does not judge both kinds of hidden information together.
+4. **Budgets.** All fixed: 4000 nodes per world, 2000 per plan, 300 000 for the whole check (every applied command
+   counts), so the generator and the validator always agree, whatever their solve budgets.
+5. **Generator slack.** An icons board gets fewer hidden layers (4–9% of its tiles instead of 8–17%, at most 72), no
+   mystery tile or pod, and a big level a lower buffer pressure (peak 1–3 slots), which leaves room for a pod that
+   waits for a layer it could not foresee. *(Superseded on 2026-10-07, see the amendment below.)* Big levels are Normal: the difficulty schedule moves a Hard due on one to
+   the next level (`DifficultySchedule`), because the tray tuner's injections barely move a big board's score (a trial
+   on a 40-pod big level: 2124 to 2128 in 40 attempts, the peak buffer staying at 1), and their own class thresholds
+   (`difficulty-thresholds.json` `big`, 1500 over the band's) keep their scale from reading as Hard.
+
+**This is sampled, not a proof.** Its limits, stated plainly:
+
+- A placement that is never drawn may still defeat the visible player: 12 worlds sample a huge space. Passing shows
+  that one strategy without hidden knowledge wins the real level and 12 random placements, not all of them.
+- The visible player is one heuristic strategy (planning on one sampled model, replanning on surprise). A level it
+  loses may be fair for a smarter player (a false rejection costs a generator candidate); a level it wins on the sample
+  may still be unfair for an unlucky placement.
+- Dropping the worlds no one could win assumes that the player trusts every level to be winnable.
+- Peek boards are unchanged: a depth-3 tile's third layer shows only once the second is its top, as before, and no check
+  judges it.
+
+**Trial (2026-10-06).** Relabelling the 15 layered levels of the playtest's Levels 28–100 as icons boards: every
+Normal and most Hard levels pass, while a Super Hard (L56) and a Hard (L78) level fail; the tighter the buffer, the
+more an unforeseen layer hurts. On sketched big pictures (up to 22×28, 23–62 hidden layers) the generated big levels
+passed in about 1–30 s, and the check rejected one big candidate in about ten.
+
+**Amended 2026-10-07 (boards of every size from L11, spec FR-008 as amended; the owner).** From L11 a level's board is
+any of the 17 sizes from 14×16 to 22×28, drawn evenly: `PicturePicker.Pick` draws a size first, then a picture of that
+size, so the 9 regular sizes (about 160 pictures each) and the 8 big ones (about 48 each) come up equally often, and
+about 8 levels in 17 have an icons board. A big board is no longer a milestone level, and it may be of any class:
+
+- **Pods, work and durations** grow with the board: a band's row is scaled by cells / 288 above 288 cells
+  (`BandGuidelines.For(level, cells)`, `Work(level, class, cells)`), and the profiles' pod, work and duration maxima
+  are scaled the same way up to 616 cells (at most 56 pods).
+- **Pressure.** An icons board peaks at 1–3 slots when Normal and 3–4 when Hard or Super Hard
+  (`BandGuidelines.BigBoardPeakSlots`), as the Daily Challenge's entries do (R19). The tuner's injections do move the
+  score at that pressure: the Daily Challenge's trial reached 3500 and more on 22×28.
+- **Thresholds.** Every band from L11 has its own `big` thresholds for 616 cells, and a board between 288 and 616 cells
+  takes the band's and the big ones in proportion to its cells (`BandGuidelines.ThresholdsFor`). Trial (2026-10-07):
+  two 22×28 levels a band with the band's profile, 8 Normal levels and 60 Super Hard candidates whose tuner was given an
+  unreachable minimum, so each reports the best score it can reach. The Normal levels scored 1995–2303 in band 11–25
+  and 2070–3080 later. The tuned candidates reached 2317 at the median in band 11–25 (90th percentile 2701) and
+  2750–2900 later (90th percentile 3150–3840). Hard starts above nearly every Normal level, where about one tuned
+  candidate in three reaches it. Super Hard starts at least 350 higher, so a tuner step of about 150–300 still lands in
+  the Hard range, and one candidate in seven to ten reaches it:
+
+  | Band | 11–25 | 26–50 | 51–100 | 101–250 | 251–500 | 501–1000 | 1001–2000 | 2001–5000 |
+  |---|---|---|---|---|---|---|---|---|
+  | Hard / Super Hard at 616 cells | 2350 / 2700 | 2900 / 3300 | 3000 / 3400 | 2900 / 3300 | 2900 / 3250 | 2850 / 3200 | 2850 / 3250 | 2950 / 3350 |
+
+  The old milestone levels' big thresholds (3800–3900 and 4600–4700) are out of reach on these profiles. A run of band
+  11–25 on these settings gave boards from 14×16 to 20×25 that `validate` passed; its Super Hard level L21 found a
+  candidate on its third seed (3288), as it did on the regular boards before.
+
+**Alternatives considered**:
+
+- **R8's enumeration**: intractable at dozens of hidden layers.
+- **R8's AND-OR search over the sampled worlds**: after the first reveal that tells two worlds apart each world is alone,
+  and the search then backtracks knowing that world's later hidden layers. It checks that every placement can be won,
+  not that a player can find the way.
+- **A greedy visible player without planning**: much weaker; it would reject most levels.
+- **Showing that a tile is layered without its variant**: not what the owner chose ("icons only").
+
 ## R9. Generator (picture-first, solution-first)
 
 **Decision**: The generator runs doc 06 §1–13 and FR-079 as a seeded pipeline.
 
-1. **Pick a picture.** Choose an approved base picture that matches the profile: size, tags and structure targets. Skip
-   pictures blocked by the similarity window of FR-083: 100 unique pictures in levels 1–100, and a 50-level repeat
-   window.
+1. **Pick a picture.** Choose an approved base picture that matches the profile: size, tags and structure targets, and
+   the level's board rule (FR-008 as amended on 2026-10-06: 224–288 cells from L11, and 289–616 cells, at most 22×28,
+   only for a big level, every milestone level from L525). Skip pictures blocked by the similarity window of FR-083: 100
+   unique pictures in levels 1–100, and a 50-level repeat window. The level stores its board look from the cell count
+   (R5), and an icons board gets the slack and the fairness check of R8b.
 2. **Map roles to variants.** Enumerate the role→variant mappings allowed by the band's variant pool and color groups
    (FR-004, FR-060). Merge similar roles if there are too many. Enforce readability pairs (FR-005).
 3. **Place entries and derive the dependency graph.** Compute shielding regions from the Garden Entries. Choose the
@@ -362,6 +530,15 @@ is steered by the Source design, which is where doc 06 says it should come from,
 4. **Fall back if needed.** If verification fails or runs out of budget, try the next candidate from the seeded PRNG
    (R3). The last resort is the arrangement that maximizes the number of exposed pods that can progress at once.
 5. **Keep the rules.** Locked pods keep their locks, connected pods stay connected, and waiting pods are untouched.
+6. **Look shuffled** *(amendment 2026-10-06, the owner: "I press it and they don't shuffle")*. The first relaxed line
+   used to be the tray's own order, dealt back the same way: the same pods on top, the columns at most moved over.
+   Now the relaxed search tries each step's units in a seeded order (progressing units still first), each row of the
+   deal takes its stacks in a seeded order (which keeps the order realizable), up to four lines are dealt before the
+   seeded candidates, and a verified arrangement is taken only if it looks shuffled as the player sees the tray
+   (`ShufflePlanner.LooksShuffled`: each pod by its variant or "?", count and lock in the three shown rows; at most half
+   the columns show what a column showed before, and at most half the exposed pods look like the ones before). If none
+   does within the budget, the first verified arrangement is used, so the winnability rule never weakens. On the
+   playtest's Levels 1–100 the old plan left 76 of 98 trays looking alike, the new one none.
 
 **Rationale**:
 
@@ -569,6 +746,34 @@ one framework with Unity).
 
 **Alternatives considered**: Server-picked puzzles (needs a connection) or generating on device (would require shipping
 the generator).
+
+**Amended 2026-10-07 (the owner, FR-064 as amended).** The pool has 365 entries, each on a picture of its own at 22×28.
+Entries are Normal, Hard or Super Hard by the week.
+
+- **Pictures.** 128 subjects that the levels never draw, three pictures each (384), carry the theme `daily`. The picker
+  gives them only to a profile that asks for that theme, and the `daily` profile takes nothing else. So the 5000 levels
+  and the pool never share a picture, and `validate` refuses one in a level.
+- **Plan.** `DailyPlan` fixes each entry's picture before any level is generated, so the pool's segments can be built in
+  parallel without ever repeating a picture. In order, each entry draws a subject from those with the most pictures
+  left that it has not shown in the last 60 entries, then one of that subject's pictures (both seeded). The 19
+  pictures left over are spares: an entry whose picture makes no level takes the first spare that keeps the window.
+  A picker that chose freely within each segment would repeat pictures across the segments (about 150 pairs for 7
+  segments of 52 among 384 pictures). The seam repair would then have to redo them all.
+- **Classes.** Four Normal, two Hard and one Super Hard a week, by the weekday of the entry. Entry 1 is Thursday
+  2026-01-01: Hard on Wednesday and Saturday, Super Hard on Sunday, and Normal on the Monday after it. That gives 209
+  Normal, 104 Hard and 52 Super Hard entries. The weekdays move by one a year from 2027, as the pool starts over every
+  365 days. A 364-entry pool would keep them fixed, but the owner asked for a year.
+- **Rules level.** An entry's number is a day, not Level N, so every entry plays with the unlocks of L50, the
+  challenge's own unlock: its mechanics, one layer below a top, no advanced combination or Hard pressure. Both the
+  generator (`LevelGenerator.RulesLevel`) and the validator (`CatalogValidator.RulesLevel`) use it.
+- **Pressure.** The board is an icons board, so the buffer pressure is that of a big level (R8b): a Normal entry peaks
+  at 1–3 slots, and a Hard or Super Hard one at 3–4.
+- **Thresholds.** The pool has its own: Hard from 3150, Super Hard from 3500 (`difficulty-thresholds.json` `daily`). They
+  come from trial generation on the 24 big pictures of 22×28. Normal levels scored 2135–3576. The best score the tray
+  tuner reached on 718 Hard and Super Hard candidates was 2760 at the median, 3477 at the 90th percentile and 4544 at
+  most, so the big bands' Super Hard minimum of 4600 was out of reach. On a board this big the tuner's injections
+  barely move the score (R8b). A day's class therefore follows the level the generator draws: its pods, work, layers,
+  mechanics and peak pressure. About one candidate in eight reaches Hard and one in eleven Super Hard.
 
 ## R20. Economy configuration
 

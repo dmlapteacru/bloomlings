@@ -11,7 +11,8 @@
     "mystery_tile",
     "chest",
     "environment_2",
-    "connected_triple"
+    "connected_triple",
+    "counted_stack"
   ],
   "allowedVariants": [
     "acorn",
@@ -26,18 +27,18 @@
   "bandId": "band-1001-2000",
   "boardSize": {
     "height": [
-      10,
-      16
+      16,
+      36
     ],
     "width": [
-      9,
-      14
+      14,
+      36
     ]
   },
   "bufferPressureTarget": "normal",
   "durationTarget": [
-    45,
-    240
+    120,
+    770
   ],
   "entryLayouts": [
     "bottom_center",
@@ -61,18 +62,19 @@
     "allowRoleMerge": true
   },
   "maxLayerDepth": 2,
-  "note": "Long run: as band-0501-1000 with larger pods allowed.",
+  "note": "Long run: as band-0501-1000 with larger pods allowed. Since 2026-10-07 (the owner) every board size from 14\u00d716 to 22\u00d728 comes about evenly from L11: a board over 288 cells is a big board in the icons look, its pods, work and durations grow with its cells (these upper bounds are a 22\u00d728 board's, pods at most 56), and its class thresholds grow toward the band's big ones. Support extended boards up to 36x36. Count/work/duration ranges remain calibrated at 616 cells; ForBoard scales them only above that anchor. Story scenes use 22x28 or larger; small boards use simple silhouettes.",
   "picturePool": {
     "themes": []
   },
   "podCount": [
-    10,
-    32
+    12,
+    56
   ],
   "podSize": [
     5,
     120
   ],
+  "readableMechanics": true,
   "solver": {
     "maxCandidatesPerLevel": 60,
     "nodeBudget": 700000
@@ -96,7 +98,7 @@
     6
   ],
   "work": [
-    90,
-    320
+    150,
+    770
   ]
 }

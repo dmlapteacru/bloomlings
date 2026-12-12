@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Bloomlings.Client.App.Progression;
+using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.Meta.DailyChallenge;
 using Bloomlings.Client.Services.Clock;
 using Bloomlings.Client.Services.Config;
@@ -77,8 +78,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(grant.Cadence.Every, Is.EqualTo(100));
             Assert.That(_economy.Petals, Is.EqualTo(300), "not 50 + 100 + 300");
             Assert.That(grant.Boosters, Is.EqualTo(new BoosterGrant(1, 1, 1, 1)), "one charge of each booster");
-            Assert.That(grant.Item, Is.EqualTo("hat.straw_hat"));
-            Assert.That(_save.Cosmetics.Owned, Does.Contain("hat.straw_hat"));
+            Assert.That(grant.Item, Is.EqualTo("frame.ivy"));
+            Assert.That(_save.Cosmetics.Owned, Does.Contain("frame.ivy"));
             Assert.That(MilestoneTable.Default.CadenceFor(1000)!.Every, Is.EqualTo(1000));
             Assert.That(MilestoneTable.Default.CadenceFor(750)!.Every, Is.EqualTo(250));
             Assert.That(MilestoneTable.Default.CadenceFor(1500)!.Every, Is.EqualTo(500));
@@ -87,13 +88,28 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void Items_SkipWhatIsOwned_AndTheBundleBoosterGoesToTheFewestCharges()
         {
-            _save.Cosmetics.Owned.Add("hat.leaf_cap");
-            Assert.That(_milestones.OnLevelCompleted(50)!.Item, Is.EqualTo("trail.petal_sparkle"));
+            _save.Cosmetics.Owned.Add("frame.daisy");
+            Assert.That(_milestones.OnLevelCompleted(50)!.Item, Is.EqualTo("badge.sprout"));
 
             _save.Boosters.Add(BoosterKind.ExtraSlot, 3);
             _save.Boosters.Add(BoosterKind.Shuffle, 3);
             _save.Boosters.Add(BoosterKind.BloomBurst, 3);
             Assert.That(_milestones.OnLevelCompleted(75)!.Boosters, Is.EqualTo(new BoosterGrant(0, 0, 1, 0)));
+        }
+
+        [Test]
+        public void Rewards_NeverRunOut_ALevelBadgeOrMarkerFollowsTheLists()
+        {
+            foreach (MilestoneCadence cadence in MilestoneTable.Default.Cadences)
+            {
+                _save.Cosmetics.Owned.UnionWith(cadence.Items);
+            }
+
+            Assert.That(_milestones.OnLevelCompleted(50)!.Item, Is.EqualTo(CosmeticCatalog.LevelBadgeId(50)));
+            Assert.That(_milestones.OnLevelCompleted(4900)!.Item, Is.EqualTo(CosmeticCatalog.LevelBadgeId(4900)), "major");
+            Assert.That(_milestones.OnLevelCompleted(750)!.Item, Is.EqualTo(CosmeticCatalog.LevelMarkerId(750)), "prestige");
+            Assert.That(_milestones.OnLevelCompleted(125)!.Item, Is.Null, "a bundle has no item");
+            Assert.That(_save.Cosmetics.Owned, Does.Contain("badge.level_50").And.Contain("marker.level_750"));
         }
 
         [Test]
@@ -143,7 +159,7 @@ namespace Bloomlings.Client.Tests
             var daily = new DailyChallengeService(_save, clock, config, new CatalogService(WithDailyPool(3)), _economy, () => { });
             _save.Progression.HighestCompletedLevel = 60;
 
-            Assert.That(daily.IsAvailable, Is.False, "locked before L50");
+            Assert.That(daily.IsAvailable, Is.False, "locked before L48");
             _save.Unlocks.Flags[DailyChallengeService.UnlockId] = true;
             config.DailyChallenge = false;
             Assert.That(daily.IsAvailable, Is.False, "switched off by feature.dailyChallenge");
@@ -154,14 +170,34 @@ namespace Bloomlings.Client.Tests
             Assert.That(attempt.DailyUtcDate, Is.EqualTo("2026-09-29"));
             Assert.That(attempt.Definition.LevelNumber, Is.EqualTo(DailyChallengeService.PoolIndex(clock.UtcToday, 3) + 1));
 
-            Assert.That(daily.Complete(attempt), Is.EqualTo(DailyChallengeService.RewardPetals));
+            long before = _economy.Petals;
+            Assert.That(daily.Complete(attempt), Is.EqualTo(50));
+            Assert.That(_economy.Petals, Is.EqualTo(before + 50));
             Assert.That(daily.Complete(attempt), Is.Zero, "one reward per day");
+            Assert.That(_economy.Petals, Is.EqualTo(before + 50), "replaying does not pay again");
             Assert.That(daily.CompletedToday, Is.True);
             Assert.That(_save.Progression.HighestCompletedLevel, Is.EqualTo(60));
 
             clock.UtcNow = clock.UtcNow.AddDays(1);
             Assert.That(daily.CompletedToday, Is.False);
             Assert.That(daily.Complete(daily.BeginAttempt()!), Is.EqualTo(DailyChallengeService.RewardPetals));
+        }
+
+        [Test]
+        public void DailyChallenge_StaysOff_WithRoundLevels()
+        {
+            // Spec 006 FR-063: with round levels the challenge is off until it has round levels of its own, whatever the
+            // unlock, the remote flag and the legacy daily pool say.
+            var clock = new FakeClock { UtcNow = new DateTime(2026, 10, 28, 10, 0, 0, DateTimeKind.Utc) };
+            var config = new FlagConfig { DailyChallenge = true };
+            _save.Unlocks.Flags[DailyChallengeService.UnlockId] = true;
+            var off = new DailyChallengeService(_save, clock, config, new CatalogService(WithDailyPool(3)), _economy, () => { }, switchedOff: true);
+            var on = new DailyChallengeService(_save, clock, config, new CatalogService(WithDailyPool(3)), _economy, () => { });
+
+            Assert.That(on.IsAvailable, Is.True, "the same setup without round levels offers it");
+            Assert.That(off.SwitchedOff, Is.True);
+            Assert.That(off.IsAvailable, Is.False);
+            Assert.That(off.BeginAttempt(), Is.Null, "no attempt starts");
         }
 
         /// <summary>The curated levels, with the first <paramref name="count"/> of them also as the daily pool.</summary>

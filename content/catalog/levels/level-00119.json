@@ -1,0 +1,165 @@
+{
+  "boardLook": "peek",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2680
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "side": "bottom",
+      "x": 11,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.1",
+  "levelNumber": 119,
+  "mapping": {
+    "leaf": "moss",
+    "light": "vine",
+    "petal": "violet_bud",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["stone"],
+  "overlays": {
+    "cells": [
+      {
+        "stone": true,
+        "x": 13,
+        "y": 2
+      },
+      {
+        "stone": true,
+        "x": 14,
+        "y": 2
+      },
+      {
+        "stone": true,
+        "x": 7,
+        "y": 6
+      },
+      {
+        "stone": true,
+        "x": 14,
+        "y": 15
+      }
+    ]
+  },
+  "picture": {
+    "id": "basketball_hoop",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 10,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 18,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p10",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p11",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p12",
+      "variantId": "moss"
+    },
+    {
+      "count": 13,
+      "id": "p13",
+      "variantId": "moss"
+    },
+    {
+      "count": 16,
+      "id": "p14",
+      "variantId": "vine"
+    },
+    {
+      "count": 18,
+      "id": "p15",
+      "variantId": "vine"
+    },
+    {
+      "count": 8,
+      "id": "p16",
+      "variantId": "wood"
+    },
+    {
+      "count": 8,
+      "id": "p17",
+      "variantId": "moss"
+    },
+    {
+      "count": 5,
+      "id": "p18",
+      "variantId": "violet_bud"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "1195826305328486812",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p06", "p15"],
+      ["p10", "p11", "p12", "p13", "p14", "p16"],
+      ["p02", "p07", "p17"],
+      ["p03", "p08", "p18"],
+      ["p04", "p09"],
+      ["p05"]
+    ]
+  }
+}

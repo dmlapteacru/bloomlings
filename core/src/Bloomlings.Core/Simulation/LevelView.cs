@@ -10,12 +10,13 @@ namespace Bloomlings.Core.Simulation
     /// <summary>What the player can see of one cell. Hidden mystery variants are never exposed (FR-039).</summary>
     public readonly struct CellInfo
     {
-        public CellInfo(CellKind kind, VariantId? visible, VariantId? next, int remainingLayers, bool mysteryHidden, string? keyId, string? specialId, bool isEntry)
+        public CellInfo(CellKind kind, VariantId? visible, VariantId? next, int remainingLayers, bool mysteryHidden, string? keyId, string? specialId, bool isEntry, int stackRemaining = 0)
         {
             Kind = kind;
             Visible = visible;
             Next = next;
             RemainingLayers = remainingLayers;
+            StackRemaining = stackRemaining;
             MysteryHidden = mysteryHidden;
             KeyId = keyId;
             SpecialId = specialId;
@@ -27,10 +28,22 @@ namespace Bloomlings.Core.Simulation
         /// <summary>The visible top-layer variant; null for non-target cells and hidden mystery tiles.</summary>
         public VariantId? Visible { get; }
 
-        /// <summary>The next layer's variant for the peek indicator (FR-036); null when there is none or it is hidden.</summary>
+        /// <summary>
+        /// The next layer's variant for the peek indicator (FR-036); null when there is none, when the tile is a hidden
+        /// mystery tile, and on an <see cref="BoardLook.Icons"/> board, where the next layer is a surprise (FR-036 as
+        /// amended on 2026-10-06).
+        /// </summary>
         public VariantId? Next { get; }
 
+        /// <summary>
+        /// The layers still on the cell, the top one included. Not player information on an <see cref="BoardLook.Icons"/>
+        /// board, where a layered tile looks like any other: hosts use it only to decide whether to draw the peek, and
+        /// <see cref="Next"/> is null there.
+        /// </summary>
         public int RemainingLayers { get; }
+
+        /// <summary>Public remaining count for a same-variant stack; zero on ordinary and hidden-layer cells.</summary>
+        public int StackRemaining { get; }
 
         public bool MysteryHidden { get; }
 
@@ -127,6 +140,9 @@ namespace Bloomlings.Core.Simulation
 
         public LevelStatus Status => State.Status;
 
+        /// <summary>How the board is drawn (FR-036 as amended on 2026-10-06): the level's stored look, Peek when it stores none.</summary>
+        public BoardLook BoardLook => BoardLooks.Of(State.Definition);
+
         /// <summary>Remaining tile-layers on the whole board, visible and hidden.</summary>
         public int RemainingWork => State.Board.CountAllLayers();
 
@@ -138,8 +154,8 @@ namespace Bloomlings.Core.Simulation
             CellKind kind = board.KindAt(index);
             bool hidden = board.IsMysteryHidden(index);
             VariantId? visible = kind == CellKind.Target && !hidden ? board.TopLayer(index) : (VariantId?)null;
-            VariantId? next = kind == CellKind.Target && !hidden ? board.NextLayer(index) : null;
-            return new CellInfo(kind, visible, next, board.RemainingLayers(index), hidden, board.KeyAt(index), board.SpecialAt(index), board.IsEntryCell(index));
+            VariantId? next = kind == CellKind.Target && !hidden && BoardLook == BoardLook.Peek ? board.NextLayer(index) : null;
+            return new CellInfo(kind, visible, next, board.RemainingLayers(index), hidden, board.KeyAt(index), board.SpecialAt(index), board.IsEntryCell(index), board.StackRemaining(index));
         }
 
         public int SlotCapacity => WaitingSlots.Capacity;
@@ -234,5 +250,21 @@ namespace Bloomlings.Core.Simulation
 
         /// <summary>True when the pod is the exposed top of its stack.</summary>
         public bool IsExposed(string podId) => State.PodIndex.TryGetValue(podId, out int pod) && State.Tray.IsExposed(pod);
+
+        /// <summary>
+        /// The target cells Bloomlings can reach now (FR-010), nearest first by the FR-021 order. For hints and guided
+        /// demos only (which tiles block the way): the rules compute their own reachability every round.
+        /// </summary>
+        public IReadOnlyList<CellPos> ReachableTargets()
+        {
+            IReadOnlyList<ReachableTarget> targets = Reachability.Compute(State.Board).Targets;
+            var cells = new CellPos[targets.Count];
+            for (int i = 0; i < cells.Length; i++)
+            {
+                cells[i] = targets[i].Cell;
+            }
+
+            return cells;
+        }
     }
 }

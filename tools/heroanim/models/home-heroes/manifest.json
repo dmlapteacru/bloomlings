@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "description": "Actual game previews of the four V2 heroes facing the lotus; generated from their selected saved outfits.",
+  "validation": {
+    "targetedClientTests": 62,
+    "previewFixtures": [
+      155,
+      156,
+      157,
+      158,
+      160,
+      138,
+      149,
+      123,
+      40,
+      39,
+      100,
+      19,
+      32,
+      73
+    ],
+    "previewShape": "19.5x9",
+    "ownerArtCheck": "57 pictures / 13 adopted owner pictures OK",
+    "permanentAdoption": true,
+    "spacingUpdate": {
+      "targetedClientTests": 10,
+      "previewFixtures": [
+        155,
+        156,
+        157
+      ],
+      "previewShapes": [
+        "16x9",
+        "19.5x9",
+        "21x9"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "c674374ad2036f8b7c2769759855f1dfe6034cef2f52630fedde9386f4f0a898"
+    },
+    {
+      "path": "home-stock.jpg",
+      "sha256": "e7cea75075fda72c6bda52a652067cc22376e9b28a27ddc38da96113ed720c40"
+    },
+    {
+      "path": "home-winter.jpg",
+      "sha256": "f525bb6dbac3d29905095df1c73984ff71ab66345a4bc27eb97afe0f21b0dc7f"
+    },
+    {
+      "path": "home-summer.jpg",
+      "sha256": "f0e417cc1cd54c0622bcae6cad794f9f34d0b6b6e984b2dd66245933c9d0a052"
+    },
+    {
+      "path": "../../home-heroes.json",
+      "sha256": "c1ce0ec137b3b18396f67a73a34d5b6febc28b4f0bb56e3564d9f7c85fa3aef7"
+    },
+    {
+      "path": "../../home-heroes-look.json",
+      "sha256": "c67f145924fdfe16742d4892ba642ca99b7a42852fa08f06f71834209690e349"
+    }
+  ]
+}

@@ -1,0 +1,1108 @@
+{
+ "range": [
+  21,
+  50
+ ],
+ "created": "2026-10-31T10:39:59.777Z",
+ "positions": [
+  {
+   "level": 21,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1000
+    ],
+    "colours": [
+     4,
+     10
+    ]
+   },
+   "placed": true,
+   "picture": "P0004"
+  },
+  {
+   "level": 22,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1000
+    ],
+    "colours": [
+     4,
+     10
+    ]
+   },
+   "placed": true,
+   "picture": "P0015"
+  },
+  {
+   "level": 23,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1000
+    ],
+    "colours": [
+     4,
+     10
+    ]
+   },
+   "placed": true,
+   "picture": "P0155"
+  },
+  {
+   "level": 24,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1000
+    ],
+    "colours": [
+     4,
+     10
+    ]
+   },
+   "placed": true,
+   "picture": "P0098"
+  },
+  {
+   "level": 25,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0166"
+  },
+  {
+   "level": 26,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0057"
+  },
+  {
+   "level": 27,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0060"
+  },
+  {
+   "level": 28,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0082"
+  },
+  {
+   "level": 29,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0030"
+  },
+  {
+   "level": 30,
+   "cls": "Super Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0153"
+  },
+  {
+   "level": 31,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0008"
+  },
+  {
+   "level": 32,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0012"
+  },
+  {
+   "level": 33,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0156"
+  },
+  {
+   "level": 34,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0043"
+  },
+  {
+   "level": 35,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0157"
+  },
+  {
+   "level": 36,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0079"
+  },
+  {
+   "level": 37,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0061"
+  },
+  {
+   "level": 38,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0160"
+  },
+  {
+   "level": 39,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0163"
+  },
+  {
+   "level": 40,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0165"
+  },
+  {
+   "level": 41,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0161"
+  },
+  {
+   "level": 42,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0162"
+  },
+  {
+   "level": 43,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0158"
+  },
+  {
+   "level": 44,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0164"
+  },
+  {
+   "level": 45,
+   "cls": "Super Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0154"
+  },
+  {
+   "level": 46,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0022"
+  },
+  {
+   "level": 47,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0095"
+  },
+  {
+   "level": 48,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0019"
+  },
+  {
+   "level": 49,
+   "cls": "Normal",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0167"
+  },
+  {
+   "level": 50,
+   "cls": "Hard",
+   "intro": null,
+   "allowed": [
+    "hidden",
+    "links",
+    "bridge"
+   ],
+   "stage": {
+    "cells": [
+     550,
+     1200
+    ],
+    "colours": [
+     5,
+     10
+    ],
+    "compact": true
+   },
+   "placed": true,
+   "picture": "P0159"
+  }
+ ],
+ "open": [],
+ "blockers": [],
+ "mechanics": {
+  "levels": [
+   {
+    "level": 21,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 22,
+    "cls": "Normal",
+    "lead": null,
+    "add": [],
+    "recipe": "none",
+    "doses": "без допов"
+   },
+   {
+    "level": 23,
+    "cls": "Normal",
+    "lead": "bridge",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "bridge+hidden",
+    "doses": "мост: 1 выбор из 2 мест; скрытые доп. 5–10 % P (2 при P = 24)",
+    "bridgeSide": "right",
+    "strip": "gap"
+   },
+   {
+    "level": 24,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 25,
+    "cls": "Hard",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 20–45 % P (6–10 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 26,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 27,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 28,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 29,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 30,
+    "cls": "Super Hard",
+    "lead": "bridge",
+    "add": [
+     "links",
+     "hidden"
+    ],
+    "recipe": "bridge+links+hidden",
+    "doses": "мост: 1 выбор из 2 мест; связки 35–60 % P (10–14 при P = 24); скрытые доп. 5 % P (2 при P = 24)",
+    "bridgeSide": "two",
+    "strip": "gap"
+   },
+   {
+    "level": 31,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 32,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 33,
+    "cls": "Normal",
+    "lead": "bridge",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "bridge+hidden",
+    "doses": "мост: 1 выбор из 2 мест; скрытые доп. 5–10 % P (2 при P = 24)",
+    "bridgeSide": "left",
+    "strip": "gap"
+   },
+   {
+    "level": 34,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 35,
+    "cls": "Hard",
+    "lead": "bridge",
+    "add": [
+     "links",
+     "hidden"
+    ],
+    "recipe": "bridge+links+hidden",
+    "doses": "мост: 1 выбор из 2 мест; связки 20–45 % P (6–10 при P = 24); скрытые доп. 5 % P (2 при P = 24)",
+    "bridgeSide": "up",
+    "strip": "gap"
+   },
+   {
+    "level": 36,
+    "cls": "Normal",
+    "lead": null,
+    "add": [],
+    "recipe": "none",
+    "doses": "без допов"
+   },
+   {
+    "level": 37,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 38,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 39,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 40,
+    "cls": "Hard",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 20–45 % P (6–10 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 41,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 42,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 43,
+    "cls": "Normal",
+    "lead": "bridge",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "bridge+hidden",
+    "doses": "мост: 1 выбор из 2 мест; скрытые доп. 5–10 % P (2 при P = 24)",
+    "bridgeSide": "right",
+    "strip": "gap"
+   },
+   {
+    "level": 44,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 45,
+    "cls": "Super Hard",
+    "lead": "bridge",
+    "add": [
+     "links",
+     "hidden"
+    ],
+    "recipe": "bridge+links+hidden",
+    "doses": "мост: 1 выбор из 2 мест; связки 35–60 % P (10–14 при P = 24); скрытые доп. 5 % P (2 при P = 24)",
+    "bridgeSide": "two",
+    "strip": "gap"
+   },
+   {
+    "level": 46,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 47,
+    "cls": "Normal",
+    "lead": null,
+    "add": [],
+    "recipe": "none",
+    "doses": "без допов"
+   },
+   {
+    "level": 48,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 49,
+    "cls": "Normal",
+    "lead": "links",
+    "add": [
+     "hidden"
+    ],
+    "recipe": "links+hidden",
+    "doses": "связки 10–30 % P (4–6 при P = 24); скрытые доп. 5 % P (2 при P = 24)"
+   },
+   {
+    "level": 50,
+    "cls": "Hard",
+    "lead": "bridge",
+    "add": [
+     "links",
+     "hidden"
+    ],
+    "recipe": "bridge+links+hidden",
+    "doses": "мост: 1 выбор из 2 мест; связки 20–45 % P (6–10 при P = 24); скрытые доп. 5 % P (2 при P = 24)",
+    "bridgeSide": "up",
+    "strip": "gap"
+   }
+  ],
+  "shares": {
+   "bridge": {
+    "levels": 7,
+    "share": 0.23,
+    "lead": 7
+   },
+   "links": {
+    "levels": 24,
+    "share": 0.8,
+    "lead": 20
+   },
+   "hidden": {
+    "levels": 27,
+    "share": 0.9,
+    "lead": 0
+   },
+   "none": {
+    "levels": 3,
+    "share": 0.1
+   }
+  },
+  "normalWithMechanic": [
+   21,
+   24
+  ],
+  "types": {
+   "one": 0,
+   "two": 23,
+   "three": 4
+  },
+  "sides": {
+   "right": 2,
+   "two": 2,
+   "left": 1,
+   "up": 2
+  }
+ },
+ "need": {
+  "Normal": 0,
+  "Hard": 0,
+  "Super Hard": 0,
+  "intro": 0,
+  "bridge": 0
+ },
+ "supply": {
+  "pictures": 0,
+  "strong": 0,
+  "stream": 0,
+  "bank": {},
+  "overlay": {}
+ },
+ "order": {
+  "total": 0,
+  "strong": 0,
+  "streams": 0,
+  "byStage": {},
+  "sizeMix": {
+   "200–499": 0,
+   "500–999": 0,
+   "1000–1400": 0
+  },
+  "strips": [],
+  "scenes": [],
+  "sceneSources": 32,
+  "splits": [],
+  "avoidMotifs": [
+   "ретро-техника (8)",
+   "лампы и фонари (5)",
+   "инструменты музыки (3)",
+   "книги (3)",
+   "рыбы (5)",
+   "подводный мир (6)",
+   "космонавты и ракеты (4)",
+   "полив цветка (4)",
+   "роботы (4)",
+   "чашки и кружки (4)",
+   "динозавры (3)",
+   "домики-сказки (4)",
+   "корабли и лодки (4)",
+   "привидения и духи (3)"
+  ],
+  "suggestFamilies": [
+   "Герои и мир Bloomlings (0)",
+   "Домашние животные (1)",
+   "Блюда и напитки (1)",
+   "Магазины и витрины (1)",
+   "Водный транспорт (1)",
+   "Маски и костюмы (1)",
+   "Цветы и букеты (2)",
+   "Деревья, листья и плоды (2)",
+   "Грибы и лесные находки (2)",
+   "Камни, минералы и кристаллы (2)",
+   "Фрукты и ягоды (2)",
+   "Овощи и урожай (2)"
+  ]
+ }
+}

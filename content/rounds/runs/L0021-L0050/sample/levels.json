@@ -1,0 +1,1893 @@
+{
+ "version": "pilot-v12-rounds",
+ "baseVersion": "pilot v9 UI · round engine (tools/rounds/engine.mjs)",
+ "changedLevels": [],
+ "levels": [
+  {
+   "id": 25,
+   "title": "Камин с часами",
+   "subject": "P0166",
+   "w": 34,
+   "h": 34,
+   "rowsBottomFirst": [
+    "#################.################",
+    "#................................#",
+    "#.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.#",
+    "#.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.#",
+    "#.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.#",
+    "#.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.#",
+    "#.OAAARRKRREEEEEEEEEEEERRRKRAAAA.#",
+    "#.OAAAKKKKKEEEEEEEEEEEEKKKKKKAAA.#",
+    "#.OAAARRRRRNOOYYYYYYOONKRRRRAAAA.#",
+    "#.OAAARRRRRNNOOYYYYOONNKRRRRAAAA.#",
+    "#.OAAAKKKKKNNNOYYYYONNNKKKKKKAAA.#",
+    "#.OAAARRKRRNNNOOYYOONNNRRRKRAAAA.#",
+    "#.OAAARRKRRNNNNOYYONNNNRRRKRAAAA.#",
+    "#.OAAAKKKKKNNNNOOOONNNNKKKKKKAAA.#",
+    "#.OAAARRRRRNNNNNOONNNNNKRRRRAAAA.#",
+    "#.OAAARRRRRNNNNNOONNNNNKRRRRAAAA.#",
+    "#.OAAAKKKKKNNNNNNNNNNNNKKKKKKAAA.#",
+    "#.OAAARRKRRRRNNNNNNNNRRRRRKRAAAA.#",
+    "#.OAAARRKRRRRRKNNNNRKRRRRRKRAAAA.#",
+    "#.OAAAKKKKKKKKKKKKKKKKKKKKKKKAAA.#",
+    "#.OAAARRRRRKRRRRRKRRRRRKRRRRAAAA.#",
+    "#.OAAARRRRRKRRRRRKRRRRRKRRRRAAAA.#",
+    "#.OACCCCCCCCCCCCCCCCCCCCCCCCCCAA.#",
+    "#.OACCCCCCCCCCCCCCCCCCCCCCCCCCAA.#",
+    "#.OACCCCCCCCCCCCEECCCCCCCCCCCCAA.#",
+    "#.OAAAACCAAAAAOECCEAOAAAACCAAAAA.#",
+    "#.OAAAACCAAAAAECCCCEOAAAACCAAAAA.#",
+    "#.OAAAACCAAAAAECCNCEOAAAACCAAAAA.#",
+    "#.OAAAAAOAAAAAECCCCEOAAAAAOAAAAA.#",
+    "#.OAAAAYYAAAAAOEEEEAOAAAAYYAAAAA.#",
+    "#.OAAAAAOAAAAAOAAAAAOAAAAAOAAAAA.#",
+    "#.OAAAAAOAAAAAOAAAAAOAAAAAOAAAAA.#",
+    "#................................#",
+    "##################################"
+   ],
+   "entries": [
+    17
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "O",
+     "count": 23,
+     "group": "A"
+    },
+    {
+     "color": "O",
+     "count": 22
+    },
+    {
+     "color": "O",
+     "count": 22,
+     "group": "C"
+    },
+    {
+     "color": "A",
+     "count": 52
+    },
+    {
+     "color": "A",
+     "count": 52
+    },
+    {
+     "color": "A",
+     "count": 52
+    },
+    {
+     "color": "A",
+     "count": 52
+    },
+    {
+     "color": "A",
+     "count": 52
+    },
+    {
+     "color": "Y",
+     "count": 11
+    },
+    {
+     "color": "Y",
+     "count": 11
+    },
+    {
+     "color": "E",
+     "count": 53
+    },
+    {
+     "color": "E",
+     "count": 53,
+     "group": "B"
+    },
+    {
+     "color": "E",
+     "count": 52
+    },
+    {
+     "color": "C",
+     "count": 34,
+     "group": "C"
+    },
+    {
+     "color": "C",
+     "count": 34
+    },
+    {
+     "color": "C",
+     "count": 33,
+     "group": "B"
+    },
+    {
+     "color": "N",
+     "count": 27,
+     "group": "D"
+    },
+    {
+     "color": "N",
+     "count": 26,
+     "group": "A"
+    },
+    {
+     "color": "N",
+     "count": 26,
+     "group": "D"
+    },
+    {
+     "color": "R",
+     "count": 42
+    },
+    {
+     "color": "R",
+     "count": 41,
+     "mystery": "depth"
+    },
+    {
+     "color": "R",
+     "count": 41
+    },
+    {
+     "color": "K",
+     "count": 30
+    },
+    {
+     "color": "K",
+     "count": 30,
+     "mystery": "depth"
+    },
+    {
+     "color": "K",
+     "count": 29
+    }
+   ],
+   "tray": [
+    [
+     0,
+     21,
+     24,
+     8,
+     14,
+     20,
+     9
+    ],
+    [
+     17,
+     7,
+     2,
+     22,
+     5,
+     1
+    ],
+    [
+     16,
+     23,
+     13,
+     11,
+     3,
+     4
+    ],
+    [
+     18,
+     6,
+     10,
+     15,
+     12,
+     19
+    ]
+   ],
+   "difficulty": "Hard"
+  },
+  {
+   "id": 30,
+   "title": "Пагода на острове",
+   "subject": "P0153",
+   "w": 34,
+   "h": 36,
+   "rowsBottomFirst": [
+    "#################.################",
+    "#................................#",
+    "#.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.#",
+    "#.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.#",
+    "#.BBDDBBBBBBBB##########GGGGGBBB.#",
+    "#.BBDDBBBBB###LLLLLLLLLL####BBBB.#",
+    "#.BBDDBBBB#LLLLLLLLLLLLLLLLL#BBB.#",
+    "#.BBDDBBB#LLLLLLLLLLLLLLLLLLL#BB.#",
+    "#.BBDDBB#LLLLLLLLLLLLLLLLLLLLL#B.#",
+    "#.BBDDBB#LLMMMLLLLLLLLLLLLLLLL#B.#",
+    "#.BBDDBBB#LMMMMLLLLLLLLLLLLLL#BB.#",
+    "#.BBDDBB#MMMMMMLLLLLLLLLLLLL#BBB.#",
+    "#.BBDDBB#MMMMMRRRRRRRDRRRRR#BBBB.#",
+    "#.BBDDPB#MMMMMRRRRRRRDRRRRR#BBBB.#",
+    "#.BPPPPP#MMMMMRRRRRRRDRRRRR#BBBB.#",
+    "#.PPPPPP#MMMMMRRRRRRRDRRRRR#SSSS.#",
+    "#.PPPPPP#MMMMMRRRRRRRRRRRRR#SSSS.#",
+    "#.PPPPPP#MMMMMRRRYRYRRRYRYR#SSSS.#",
+    "#.SPPPPP#MMMMMRRRRRRRRRRRRR#SSSS.#",
+    "#.SPPPPP#MMMMDDDDDDDDDDDDDDD#SSS.#",
+    "#.PPPPPP#MMMMMMMRRRRRRRRR###SSSS.#",
+    "#.PPPPPSS#MMMMMMRRRRRRRRR#SSSSSS.#",
+    "#.PPPPPSS#MMMMM#RRRRRRRRR#SSSSSS.#",
+    "#.SPPPSSS#MMMM##RRYRRYRRY##SSSSS.#",
+    "#.SSSSSSSS####DDDDDDDDDDDDD#SSSS.#",
+    "#.SSSSSSSSSSSS####RRRRR####SSSSS.#",
+    "#.SSSSSSSSSSSSSSS#RRRRR#SSSSSSSS.#",
+    "#.SSSSSSSSSSSSSS##RYRRY##SSSSSSS.#",
+    "#.SSSSSSSSSSSSS#DDDDDDDDD#SSSSSS.#",
+    "#.SSSSSSSSSSSSSS####Y####SSSSSSS.#",
+    "#.SSSSSSSSSSSSSSSSS#Y#SSSSSSSSSS.#",
+    "#.SSSSSSSSSSSSSSSSS#Y#SSSSSSSSSS.#",
+    "#.SSSSSSSSSSSSSSSSSS#SSSSSSSSSSS.#",
+    "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
+    "#................................#",
+    "##################################"
+   ],
+   "entries": [
+    17
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "P",
+     "count": 27
+    },
+    {
+     "color": "P",
+     "count": 26,
+     "group": "A"
+    },
+    {
+     "color": "G",
+     "count": 33,
+     "group": "A"
+    },
+    {
+     "color": "G",
+     "count": 32
+    },
+    {
+     "color": "D",
+     "count": 15
+    },
+    {
+     "color": "D",
+     "count": 15,
+     "group": "B"
+    },
+    {
+     "color": "Y",
+     "count": 12,
+     "group": "B"
+    },
+    {
+     "color": "R",
+     "count": 21
+    },
+    {
+     "color": "R",
+     "count": 22
+    },
+    {
+     "color": "L",
+     "count": 19,
+     "group": "C"
+    },
+    {
+     "color": "L",
+     "count": 19,
+     "group": "C"
+    },
+    {
+     "color": "L",
+     "count": 19,
+     "mystery": "depth"
+    },
+    {
+     "color": "L",
+     "count": 19,
+     "group": "D"
+    },
+    {
+     "color": "L",
+     "count": 19,
+     "group": "D"
+    },
+    {
+     "color": "L",
+     "count": 18
+    },
+    {
+     "color": "D",
+     "count": 15
+    },
+    {
+     "color": "D",
+     "count": 16,
+     "group": "F"
+    },
+    {
+     "color": "R",
+     "count": 22,
+     "group": "F"
+    },
+    {
+     "color": "R",
+     "count": 22
+    },
+    {
+     "color": "R",
+     "count": 21
+    },
+    {
+     "color": "R",
+     "count": 21
+    },
+    {
+     "color": "M",
+     "count": 15,
+     "group": "E"
+    },
+    {
+     "color": "M",
+     "count": 15,
+     "group": "E"
+    },
+    {
+     "color": "M",
+     "count": 15
+    },
+    {
+     "color": "M",
+     "count": 15
+    },
+    {
+     "color": "M",
+     "count": 14
+    },
+    {
+     "color": "S",
+     "count": 34
+    },
+    {
+     "color": "S",
+     "count": 35,
+     "mystery": "depth"
+    },
+    {
+     "color": "S",
+     "count": 35
+    },
+    {
+     "color": "S",
+     "count": 35,
+     "group": "G"
+    },
+    {
+     "color": "S",
+     "count": 34,
+     "group": "G"
+    },
+    {
+     "color": "S",
+     "count": 34
+    },
+    {
+     "color": "B",
+     "count": 42
+    },
+    {
+     "color": "B",
+     "count": 42
+    },
+    {
+     "color": "S",
+     "count": 35
+    },
+    {
+     "color": "S",
+     "count": 34
+    }
+   ],
+   "tray": [
+    [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32
+    ],
+    [
+     1,
+     5,
+     9,
+     13,
+     17,
+     21,
+     25,
+     29,
+     33
+    ],
+    [
+     2,
+     6,
+     10,
+     14,
+     18,
+     22,
+     26,
+     30,
+     34
+    ],
+    [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31,
+     35
+    ]
+   ],
+   "difficulty": "Super Hard",
+   "hero": {
+    "id": "sprig-bridge",
+    "choices": [
+     {
+      "cell": 518,
+      "anchor": 517,
+      "label": "Мостик вправо в центре",
+      "dir": "right"
+     },
+     {
+      "cell": 196,
+      "anchor": 162,
+      "label": "Мостик вверх справа",
+      "dir": "up"
+     }
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "title": "Чайник со свистком",
+   "subject": "P0012",
+   "w": 36,
+   "h": 34,
+   "rowsBottomFirst": [
+    "##################.#################",
+    "#..................................#",
+    "#.........DDDDDDDDDDDDDDDDDDDDD....#",
+    "#.........DDDDDDDDDDDDDDDDDDDDD....#",
+    "#...........RRRRRRRRRRRRRRRR.......#",
+    "#.........RRRRRRRRRRRRRRRRRRRR.....#",
+    "#........RRRRRRRRRRRRRRRRRRRRRR....#",
+    "#.......RRRRRRRRRRRRRRRRRRRRRRRR...#",
+    "#.......RRRRRRRRRRRRRRRRRRRRRRRR...#",
+    "#......RRRRRRRRRRRRRRRCCCRRRRRRRR..#",
+    "#......RRRRRRRRRRRRRRRCCCRRRRRRRR..#",
+    "#......RKKRRRRRRRRRRRCCYCCRRRRRRRR.#",
+    "#.....RRKKRRRRRRRRRRRCCYYCCRRRRRRR.#",
+    "#.....RRKKRRRRRRRRRRRCCCCCRRRRRRRR.#",
+    "#....RRRKKKRRRRRRRRRRRCCCRRRRRRRRR.#",
+    "#....RRRKKKRRRRRRRRRRRRCCRRRRRRRR..#",
+    "#...RRRRRKKKRRRRRRRRRRRRRRRRRRRRR..#",
+    "#...RRRRRRKKKRRRRRRRRRRRRRRRRRRR...#",
+    "#..RRRRR.RRKKKKRRRRRRRRRRRRRRRRR...#",
+    "#..RRRR..RRRKKKKRRRRRRRRRRRRRRR....#",
+    "#.YYYY....DRRRKKRCCCCCCRRRRRRDD....#",
+    "#.YYYY....DDRRRCCCCCCCCCCRRRDDD....#",
+    "#.YYYY....DD..CCCCCCCCCCCC..DD.....#",
+    "#.........DD..CCCCCCCCCCCC..DD.....#",
+    "#..SSS....DD...CCCCDDCCCC...DD.....#",
+    "#.SSSS.....DD.....DDDD.....DD......#",
+    "#..SSSSS...DDD....DDDD....DDD......#",
+    "#..SSSSS....DDDD...DD....DDD.......#",
+    "#.SSSSSSSS...DDDDD....DDDDD........#",
+    "#.SSSSSSSS.....DDDDDDDDDD..........#",
+    "#.SSSSSSSS........DDDD.............#",
+    "#.......S..........................#",
+    "#..................................#",
+    "####################################"
+   ],
+   "entries": [
+    18
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "S",
+     "count": 21
+    },
+    {
+     "color": "S",
+     "count": 21,
+     "group": "A"
+    },
+    {
+     "color": "D",
+     "count": 39
+    },
+    {
+     "color": "D",
+     "count": 38
+    },
+    {
+     "color": "D",
+     "count": 38
+    },
+    {
+     "color": "C",
+     "count": 24
+    },
+    {
+     "color": "C",
+     "count": 24,
+     "group": "B"
+    },
+    {
+     "color": "C",
+     "count": 24
+    },
+    {
+     "color": "Y",
+     "count": 15
+    },
+    {
+     "color": "R",
+     "count": 54
+    },
+    {
+     "color": "R",
+     "count": 53,
+     "group": "A"
+    },
+    {
+     "color": "R",
+     "count": 53
+    },
+    {
+     "color": "R",
+     "count": 53,
+     "mystery": "depth"
+    },
+    {
+     "color": "R",
+     "count": 53,
+     "group": "B"
+    },
+    {
+     "color": "R",
+     "count": 53
+    },
+    {
+     "color": "R",
+     "count": 53
+    },
+    {
+     "color": "K",
+     "count": 14
+    },
+    {
+     "color": "K",
+     "count": 14
+    }
+   ],
+   "tray": [
+    [
+     14,
+     13,
+     12,
+     16,
+     10,
+     0
+    ],
+    [
+     15,
+     6,
+     5,
+     8,
+     1,
+     2
+    ],
+    [
+     7,
+     17,
+     11,
+     4,
+     3,
+     9
+    ]
+   ],
+   "difficulty": "Normal"
+  },
+  {
+   "id": 34,
+   "title": "Книга выращивает дерево",
+   "subject": "P0043",
+   "w": 45,
+   "h": 46,
+   "rowsBottomFirst": [
+    "######################.######################",
+    "#...........................................#",
+    "#...............NNNNNNNNNNNNN...............#",
+    "#.......NNNNNNNNNNNNNAAANNNNNNNNNNNNN.......#",
+    "#.NNNNNNNNNNNAAAAAAAAAAAAAAAAAAANNNNNNNNNNN.#",
+    "#.NNNAAAAAAAAACCCCCCCCACCCCCCCCAAAAAAAAANNN.#",
+    "#.NAACCCCCCCCCCCCCCCCCACCCCCCCCCCCCCCCCCAAN.#",
+    "#.NCCCCCCCCCCCCCCCCCCCACCCCCCCCCCCCCCCCCCCN.#",
+    "#.NCCCCCCCCCCCCCCCCCCCACCCCCCCCCCCCCCCCCCCN.#",
+    "#.NCCCCCCCCCCCCCCCCCCCACCCCCCCCCCCCCCCCCCCN.#",
+    "#.NCCCCCCCCCCCCCCCAAAAEEEEECCCCCCCCCCCCCCCN.#",
+    "#.NCCCCCCCCCCCCCCCCAAAEEEECCCCCCCCCCCCCCCCN.#",
+    "#.NCCCCCCCCCCCCCCCCAAAEEEECCCCCCCCCCCCCCCCN.#",
+    "#.NCCCCCCCCCCCCCCC..AAEEE..CCCCCCCCCCCCCCCN.#",
+    "#.NCCCCCCCCCCCCC....AAEEE....CCCCCCCCCCCCCN.#",
+    "#..CCCCCCCCCCC......AAEEE......CCCCCCCCCCC..#",
+    "#..CCCCCCCC.........AAEEE.........CCCCCCCC..#",
+    "#...................AAEEE...................#",
+    "#...................AAEEE...................#",
+    "#...................AAEEE...................#",
+    "#.................MMMMMMMMM.................#",
+    "#...............MMMMMMMMMMMMM...............#",
+    "#.............MMGGGGGRRGGGMMMMM.............#",
+    "#............GGGGGGGGRRGGGGGMMMM............#",
+    "#...........GGGGGGGGGGGGGGGGGMMMM...........#",
+    "#..........GGGGGGGGGGGGGGGGGGGGMMM..........#",
+    "#.........GGGRRGGGGGGGGGGGGGGGGGMMM.........#",
+    "#.........GGGRRGGGGGGGGGGGRRGGGGMMM.........#",
+    "#.........GGGGGGGGGGGGGGGGRRGGGGGMM.........#",
+    "#........GGGGGGGGGGGGGGGGGGGGGGGRRMM........#",
+    "#........GGGGGGGGGGGGGGGGGGGGGGGRRMM........#",
+    "#........GGGLLGGGGGGGGGGGGGGGGGGGGMM........#",
+    "#........GGLLLLGGGGGGGGGGGGGGGGGGGMM........#",
+    "#........GGLLLLGGGRRGGGGGGGGGGGGGGMM........#",
+    "#........GGGLLGGGGRRGGGGGGGGGGGGGGMM........#",
+    "#.........GGGGGGGGGGGGGGGGGGGGGGGGM.........#",
+    "#.........GGGGLLLLGGGGGGGGGGGRRGGGM.........#",
+    "#..........GGGLLLLGGGGGGGGGGGRRGGM..........#",
+    "#..........GGGLLLLGGGGGGGGGGGGGGGM..........#",
+    "#...........GGLLLLGGGGGGGGGGGGGGM...........#",
+    "#............GGLLGGGLLGGGGGGGGGG............#",
+    "#..............GGGGLLLLGGGGGGG..............#",
+    "#...............GGGGLLGGGGGGG...............#",
+    "#...................GGGGG...................#",
+    "#...........................................#",
+    "#############################################"
+   ],
+   "entries": [
+    22
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "G",
+     "count": 48
+    },
+    {
+     "color": "G",
+     "count": 48
+    },
+    {
+     "color": "G",
+     "count": 48
+    },
+    {
+     "color": "G",
+     "count": 48,
+     "group": "C"
+    },
+    {
+     "color": "G",
+     "count": 48
+    },
+    {
+     "color": "G",
+     "count": 47
+    },
+    {
+     "color": "G",
+     "count": 47
+    },
+    {
+     "color": "G",
+     "count": 47
+    },
+    {
+     "color": "L",
+     "count": 19
+    },
+    {
+     "color": "L",
+     "count": 19
+    },
+    {
+     "color": "M",
+     "count": 22
+    },
+    {
+     "color": "M",
+     "count": 22
+    },
+    {
+     "color": "M",
+     "count": 21
+    },
+    {
+     "color": "R",
+     "count": 12
+    },
+    {
+     "color": "R",
+     "count": 12
+    },
+    {
+     "color": "A",
+     "count": 25
+    },
+    {
+     "color": "A",
+     "count": 24
+    },
+    {
+     "color": "A",
+     "count": 24
+    },
+    {
+     "color": "E",
+     "count": 17,
+     "group": "A"
+    },
+    {
+     "color": "E",
+     "count": 17,
+     "group": "B"
+    },
+    {
+     "color": "C",
+     "count": 51,
+     "group": "A"
+    },
+    {
+     "color": "C",
+     "count": 51
+    },
+    {
+     "color": "C",
+     "count": 50,
+     "group": "B"
+    },
+    {
+     "color": "C",
+     "count": 50,
+     "mystery": "depth"
+    },
+    {
+     "color": "C",
+     "count": 50,
+     "group": "C"
+    },
+    {
+     "color": "C",
+     "count": 50
+    },
+    {
+     "color": "C",
+     "count": 50,
+     "mystery": "depth"
+    },
+    {
+     "color": "N",
+     "count": 29
+    },
+    {
+     "color": "N",
+     "count": 28
+    },
+    {
+     "color": "N",
+     "count": 28
+    }
+   ],
+   "tray": [
+    [
+     5,
+     9,
+     23,
+     2,
+     16,
+     15,
+     20
+    ],
+    [
+     14,
+     25,
+     13,
+     17,
+     8,
+     11,
+     18,
+     27
+    ],
+    [
+     6,
+     4,
+     24,
+     22,
+     12,
+     29,
+     0
+    ],
+    [
+     7,
+     26,
+     3,
+     19,
+     1,
+     21,
+     10,
+     28
+    ]
+   ],
+   "difficulty": "Normal"
+  },
+  {
+   "id": 45,
+   "title": "Ярмарка на пирсе",
+   "subject": "P0154",
+   "w": 36,
+   "h": 36,
+   "rowsBottomFirst": [
+    "##################.#################",
+    "#..................................#",
+    "#.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.#",
+    "#.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.#",
+    "#.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.#",
+    "#.BBBBAAAAABBBBAAAAAAABBAAAAABBBBA.#",
+    "#.BBBBBBBBBBBBBBBAAAAABBBBBBBBBBBB.#",
+    "#.BBBBBBBBBBBBBBBAAAAABBBBBBBBBBBB.#",
+    "#.BBBBBBBBBBBBBBBAAAAABBBBBBBBBBBB.#",
+    "#.BBB##########################BBB.#",
+    "#.BB#LLLLLLLLEEEEEEEEEEEEEEEEEE#BB.#",
+    "#.VV#LLLLLLLLEEEEEEEEEEEEEEEEEE#BB.#",
+    "#.VV#LLLLLLLLEEEEEEEEEEEEEEEEEE#BB.#",
+    "#.VV#LLLLLLLLEEEEEEEEEEEEEEEEEE#BB.#",
+    "#.BB#LLLLLLLLEEEEEEEEEEEEEEEEEE#BB.#",
+    "#.BBB##EEEEEEEEENNNCRRONNNNORRC#BB.#",
+    "#.BBBBB#EEOOOEENNNNCRRONNNNORRC#BB.#",
+    "#.NNNNN#NYYYYYNNNNNCRRCONNOCRRC#NN.#",
+    "#.NNNN#RYYECEYYRNNNCRRCCOOCCRRC#NN.#",
+    "#.NNN#RRNNNCNNNRRNNCRRCCRRCCRRC#NN.#",
+    "#.NNN#YCNNNCNNNCYNNCRRCCRRCCRRC#NN.#",
+    "#.NN#YNNCNNCNNCNNYNCRRCCRRCCRRC#NN.#",
+    "#.NN#YNNNCNCNCNNNYNCRRCCRRCCRRC#NN.#",
+    "#.NN#ONNNNYYYNNNNON#CRCCRRCCRC#NNN.#",
+    "#.NN#YCCCCYYYCCCCY#N#RRCRRCRR#NNNN.#",
+    "#.NN#YNNNNCCCNNNNY#NN#RCRRCR#NNNNN.#",
+    "#.NN#YNNNCNCNCNNNY#NN#CRCCRC#NNNNN.#",
+    "#.NN#YYNCNNCNNCNYY#NNN#CCCC#NNNNNN.#",
+    "#.NNN#RRNNNCNNNRR#NNNNN#RR#NNNNNNN.#",
+    "#.NNNN#YYNNCNNYY#NNNNNNN#E#NNNNNNN.#",
+    "#.NNNNN#YYOOYYY#NNNNNNNN#EO#NNNNNN.#",
+    "#.NNNNNN#######NNNNNNNNN#EOO#NNNNN.#",
+    "#.NNNNNNNNNNNNNNNNNNNNNNN###NNNNNN.#",
+    "#.NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.#",
+    "#..................................#",
+    "####################################"
+   ],
+   "entries": [
+    18
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "V",
+     "count": 6
+    },
+    {
+     "color": "A",
+     "count": 43,
+     "group": "A"
+    },
+    {
+     "color": "A",
+     "count": 43,
+     "group": "A"
+    },
+    {
+     "color": "A",
+     "count": 43
+    },
+    {
+     "color": "R",
+     "count": 22,
+     "group": "C"
+    },
+    {
+     "color": "C",
+     "count": 21,
+     "group": "C"
+    },
+    {
+     "color": "O",
+     "count": 18,
+     "group": "B"
+    },
+    {
+     "color": "R",
+     "count": 23,
+     "group": "B"
+    },
+    {
+     "color": "E",
+     "count": 18
+    },
+    {
+     "color": "E",
+     "count": 18
+    },
+    {
+     "color": "E",
+     "count": 18,
+     "mystery": "depth"
+    },
+    {
+     "color": "E",
+     "count": 18
+    },
+    {
+     "color": "E",
+     "count": 18,
+     "group": "D"
+    },
+    {
+     "color": "E",
+     "count": 18,
+     "group": "D"
+    },
+    {
+     "color": "C",
+     "count": 22
+    },
+    {
+     "color": "Y",
+     "count": 20
+    },
+    {
+     "color": "R",
+     "count": 23,
+     "group": "F"
+    },
+    {
+     "color": "C",
+     "count": 22,
+     "group": "F"
+    },
+    {
+     "color": "C",
+     "count": 21
+    },
+    {
+     "color": "Y",
+     "count": 20
+    },
+    {
+     "color": "L",
+     "count": 20
+    },
+    {
+     "color": "L",
+     "count": 20,
+     "group": "E"
+    },
+    {
+     "color": "N",
+     "count": 38,
+     "group": "E"
+    },
+    {
+     "color": "B",
+     "count": 31
+    },
+    {
+     "color": "N",
+     "count": 38
+    },
+    {
+     "color": "N",
+     "count": 38,
+     "group": "G"
+    },
+    {
+     "color": "N",
+     "count": 38,
+     "group": "G"
+    },
+    {
+     "color": "B",
+     "count": 32
+    },
+    {
+     "color": "N",
+     "count": 39
+    },
+    {
+     "color": "N",
+     "count": 38
+    },
+    {
+     "color": "N",
+     "count": 38
+    },
+    {
+     "color": "B",
+     "count": 32
+    },
+    {
+     "color": "N",
+     "count": 39
+    },
+    {
+     "color": "B",
+     "count": 32,
+     "mystery": "depth"
+    }
+   ],
+   "tray": [
+    [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32
+    ],
+    [
+     1,
+     5,
+     9,
+     13,
+     17,
+     21,
+     25,
+     29,
+     33
+    ],
+    [
+     2,
+     6,
+     10,
+     14,
+     18,
+     22,
+     26,
+     30
+    ],
+    [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31
+    ]
+   ],
+   "difficulty": "Super Hard",
+   "hero": {
+    "id": "sprig-bridge",
+    "choices": [
+     {
+      "cell": 436,
+      "anchor": 435,
+      "label": "Мостик вправо снизу",
+      "dir": "right"
+     },
+     {
+      "cell": 343,
+      "anchor": 307,
+      "label": "Мостик вверх в центре",
+      "dir": "up"
+     }
+    ]
+   }
+  },
+  {
+   "id": 47,
+   "title": "Карнавальная маска",
+   "subject": "P0095",
+   "w": 38,
+   "h": 39,
+   "rowsBottomFirst": [
+    "###################.##################",
+    "#....................................#",
+    "#.AA.................................#",
+    "#.AA.................................#",
+    "#..AA................................#",
+    "#..AA................................#",
+    "#..AA................................#",
+    "#...AA...............................#",
+    "#...AA...............................#",
+    "#....AA..............................#",
+    "#....AA..............................#",
+    "#....AA..............................#",
+    "#.....AYYYYYYYYYY.YYYYYYYYYY.........#",
+    "#....YYYVVVVVVVVY.YVVVVVVVVYYY.......#",
+    "#...YYVVVVVVVVVVVYVVVVVVVVVVVYY......#",
+    "#...YVVVVV...VVVVVVVVV...VVVVVY......#",
+    "#...YVVV......VVVVVVV......VVVY......#",
+    "#..YYVVV......VVVVVVV......VVVYY.....#",
+    "#..YVVVV.....VVVRRRVVV.....VVVVY.....#",
+    "#..YVVVVVVVVVVVVRRRVVVVVVVVVRRVY.....#",
+    "#..YVVVVVVVVVVVVVVVVVVVVVVVRRRRY.....#",
+    "#..YVVVVVVYYYYYYYYYYYYYYYVVVRRVY.....#",
+    "#..YVVVYYYY.............YYYYVVVY.....#",
+    "#.YYVYY....................PYYVYY....#",
+    "#.YVYY.....................PPYYVYP...#",
+    "#.YY.......................PPPKYYP...#",
+    "#.Y........................PPPKPYPP..#",
+    "#..........................PPPPKPPP..#",
+    "#..........................PPPPKPPP..#",
+    "#...........................PPPKKPPP.#",
+    "#...........................PPPPKPPP.#",
+    "#...........................PPPPKPPP.#",
+    "#............................PPPKKP..#",
+    "#............................PPPPKP..#",
+    "#.............................PPPKPP.#",
+    "#..............................PPKKP.#",
+    "#...............................PPKP.#",
+    "#....................................#",
+    "######################################"
+   ],
+   "entries": [
+    19
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "P",
+     "count": 23
+    },
+    {
+     "color": "P",
+     "count": 23
+    },
+    {
+     "color": "P",
+     "count": 22
+    },
+    {
+     "color": "K",
+     "count": 15
+    },
+    {
+     "color": "Y",
+     "count": 32
+    },
+    {
+     "color": "Y",
+     "count": 31
+    },
+    {
+     "color": "Y",
+     "count": 31
+    },
+    {
+     "color": "V",
+     "count": 54
+    },
+    {
+     "color": "V",
+     "count": 54
+    },
+    {
+     "color": "V",
+     "count": 54
+    },
+    {
+     "color": "R",
+     "count": 14
+    },
+    {
+     "color": "A",
+     "count": 11
+    },
+    {
+     "color": "A",
+     "count": 10
+    }
+   ],
+   "tray": [
+    [
+     3,
+     2,
+     6,
+     0,
+     12
+    ],
+    [
+     9,
+     8,
+     1,
+     4
+    ],
+    [
+     10,
+     7,
+     11,
+     5
+    ]
+   ],
+   "difficulty": "Normal"
+  },
+  {
+   "id": 48,
+   "title": "Скейтборд",
+   "subject": "P0019",
+   "w": 42,
+   "h": 38,
+   "rowsBottomFirst": [
+    "#####################.####################",
+    "#........................................#",
+    "#............O...........................#",
+    "#......DDDDOOOO..........................#",
+    "#....DDDDDOOOOOO.........................#",
+    "#...DNNNNNNOOOOO.........................#",
+    "#...NBBBBBBNNOOD.........................#",
+    "#..NBBBBBBBBNNDDD........................#",
+    "#.NNBBBBBBBBBBNNDDD......................#",
+    "#.NBBBBBBBBBBBBNNDDD.....................#",
+    "#.NBBBBBBBBYYBBBBNNDDD...................#",
+    "#.NBBBBBBBBBYYBBBBNNDDD..................#",
+    "#.NNBBBBBBBBYYYBBBBBNDDDD................#",
+    "#..NBBBBBBBBBYYYBBBBBNNDDD...............#",
+    "#...NBBBBBBBBYYYYBBBBBBNDDDD.............#",
+    "#..OONNBBBBBBBYYYYBBBBYBNNDDD............#",
+    "#.OOOONNBBBBBBBYYYYBBBYYBBNDDDD..........#",
+    "#.OOOOOONNBBBBBYYYYYBBYYBBBNNDDD.........#",
+    "#..OOOO..NNBBBBBYYYYYYYYYBBBNNDDD..OO....#",
+    "#...OO.....NNBBBYYYYYYYYYBBBBBNNDDOOOO...#",
+    "#...........NNBBBYYBBYYYYYBBBBBNNOOOOOO..#",
+    "#.............NBBYYBBBYYYYYBBBBBBNNOOOO..#",
+    "#..............NNBYBBBBYYYYBBBBBBBNNOOD..#",
+    "#................NBBBBBBYYYYBBBBBBBBNDD..#",
+    "#.................NNBBBBBYYYBBBBBBBBBNDD.#",
+    "#...................NBBBBBYYYBBBBBBBBNND.#",
+    "#....................NNBBBBYYBBBBBBBBBND.#",
+    "#.....................NNBBBBBYBBBBBBBBND.#",
+    "#.......................NNBBBBYBBBBBBBN..#",
+    "#........................NNBBBBBBBBBBNN..#",
+    "#..........................NNBBBBBBBBN...#",
+    "#.........................OONNBBBBBBN....#",
+    "#........................OOOOONNNNNN.....#",
+    "#........................OOOOOO..........#",
+    "#.........................OOOO...........#",
+    "#..........................O.............#",
+    "#........................................#",
+    "##########################################"
+   ],
+   "entries": [
+    21
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "O",
+     "count": 24,
+     "group": "A"
+    },
+    {
+     "color": "O",
+     "count": 24
+    },
+    {
+     "color": "O",
+     "count": 24,
+     "mystery": "depth"
+    },
+    {
+     "color": "N",
+     "count": 32,
+     "group": "A"
+    },
+    {
+     "color": "N",
+     "count": 32,
+     "group": "B"
+    },
+    {
+     "color": "N",
+     "count": 32
+    },
+    {
+     "color": "B",
+     "count": 48
+    },
+    {
+     "color": "B",
+     "count": 48
+    },
+    {
+     "color": "B",
+     "count": 48
+    },
+    {
+     "color": "B",
+     "count": 48
+    },
+    {
+     "color": "B",
+     "count": 48
+    },
+    {
+     "color": "B",
+     "count": 47
+    },
+    {
+     "color": "Y",
+     "count": 28
+    },
+    {
+     "color": "Y",
+     "count": 28
+    },
+    {
+     "color": "Y",
+     "count": 27
+    },
+    {
+     "color": "D",
+     "count": 20
+    },
+    {
+     "color": "D",
+     "count": 20
+    },
+    {
+     "color": "D",
+     "count": 20,
+     "group": "B"
+    }
+   ],
+   "tray": [
+    [
+     11,
+     10,
+     9,
+     16,
+     13,
+     1
+    ],
+    [
+     15,
+     12,
+     8,
+     17,
+     7,
+     3
+    ],
+    [
+     14,
+     5,
+     2,
+     4,
+     6,
+     0
+    ]
+   ],
+   "difficulty": "Normal"
+  },
+  {
+   "id": 50,
+   "title": "Роза собора",
+   "subject": "P0159",
+   "w": 34,
+   "h": 40,
+   "rowsBottomFirst": [
+    "#################.################",
+    "#................................#",
+    "#.CCCCCMCCCCCCEEEEEECCCCCCEEEECC.#",
+    "#.CCCMMCCCCCCCEEEEEECCCCCEECCECC.#",
+    "#.MMMMCCCCCCCCEEEEEECCCCCEEEEECC.#",
+    "#.MMMCCCCCCCCCEEEEEECCCCCECCEECC.#",
+    "#.CMMMCCCCCCCCEEEEEECCCCCEEEECCC.#",
+    "#.CCMMMCCCCCCCEEEEEECCCCECCCECCC.#",
+    "#.CCMMMCCCCCCCCEEEECCCCCEEEEECCC.#",
+    "#.CCMMMCCCCCCCCCEECCCCCCECCECCCC.#",
+    "#.CCCMMMCCCCCCC####CCCCEEEEECCCC.#",
+    "#.CCCCMMMMMM###VDDB###CECCCECCCC.#",
+    "#.CCCCMMM###VVVVDDBBBB###CCCCCCC.#",
+    "#.CCCCMMM#BDVVVVDDBBBBDV#CCCCCCC.#",
+    "#.CCCCMM#BBDDVVVDDBBBDDVV#CCCCCC.#",
+    "#.CCCCC#BBBBDVVDDDDBBDVVVV#CCCCC.#",
+    "#.CCCC#BBBBBBDDRRRRDDVVVVVV#CCCC.#",
+    "#.CCCC#DDBBDDRDRRRRDRDDVVDD#CCCC.#",
+    "#.CCC#VVDDBDRRRDRRDRRRDVDDBB#CCC.#",
+    "#.CCC#VVVVDRRRRDRRDRRRRDBBBB#CCC.#",
+    "#.CCC#VVVVDDRRRDYYDRRRDDBBBB#CCC.#",
+    "#.CC#VVVVDRRDDDYYYYDDDRRDBBBB#CC.#",
+    "#.CC#DDDDDRRRRYYYYYYRRRRDDDDD#CC.#",
+    "#.CC#DDDDDRRRRYYYYYYRRRRDDDDD#CC.#",
+    "#.CC#BBBBDRRDDDYYYYDDDRRDVVVV#CC.#",
+    "#.CCC#BBBBDDRRRDYYDRRRDDVVVV#CCC.#",
+    "#.CCC#BBBBDRRRRDRRDRRRRDVVVV#CCC.#",
+    "#.CCC#BBDDVDRRRDRRDRRRDBDDVV#CCC.#",
+    "#.CCCC#DDVVDDRDRRRRDRDDBBDD#CCCC.#",
+    "#.CCCC#VVVVVVDDRRRRDDBBBBBB#CCCC.#",
+    "#.CCCCC#VVVVDBBDDDDVVDBBBB#CCCCC.#",
+    "#.CCCCCC#VVDDBBBDDVVVDDBB#CCCCCC.#",
+    "#.SCCCCCC#VDBBBBDDVVVVDB#CCCCCCS.#",
+    "#.SSCCCCCC##BBBBDDVVVV##CCCCCCSS.#",
+    "#.SSSSCCCCCC###BDDV###CCCCCCSSSS.#",
+    "#.SSSSSCCCCCCCC####CCCCCCCCSSSSS.#",
+    "#.SSSSSSCCCCCCCCCCCCCCCCCCSSSSSS.#",
+    "#.SSSSSSSSCCCCCCCCCCCCCCSSSSSSSS.#",
+    "#................................#",
+    "##################################"
+   ],
+   "entries": [
+    17
+   ],
+   "capacity": 5,
+   "pods": [
+    {
+     "color": "M",
+     "count": 20,
+     "group": "A"
+    },
+    {
+     "color": "M",
+     "count": 19,
+     "group": "A"
+    },
+    {
+     "color": "C",
+     "count": 34,
+     "group": "B"
+    },
+    {
+     "color": "E",
+     "count": 39,
+     "group": "B"
+    },
+    {
+     "color": "E",
+     "count": 38
+    },
+    {
+     "color": "B",
+     "count": 30,
+     "group": "C"
+    },
+    {
+     "color": "B",
+     "count": 29,
+     "group": "C"
+    },
+    {
+     "color": "B",
+     "count": 29
+    },
+    {
+     "color": "D",
+     "count": 28
+    },
+    {
+     "color": "D",
+     "count": 28
+    },
+    {
+     "color": "R",
+     "count": 23
+    },
+    {
+     "color": "D",
+     "count": 28,
+     "mystery": "depth"
+    },
+    {
+     "color": "D",
+     "count": 28,
+     "group": "D"
+    },
+    {
+     "color": "D",
+     "count": 28,
+     "group": "D"
+    },
+    {
+     "color": "V",
+     "count": 29
+    },
+    {
+     "color": "R",
+     "count": 23
+    },
+    {
+     "color": "R",
+     "count": 23
+    },
+    {
+     "color": "R",
+     "count": 23
+    },
+    {
+     "color": "V",
+     "count": 29
+    },
+    {
+     "color": "V",
+     "count": 30
+    },
+    {
+     "color": "Y",
+     "count": 12
+    },
+    {
+     "color": "C",
+     "count": 34
+    },
+    {
+     "color": "Y",
+     "count": 12,
+     "mystery": "depth"
+    },
+    {
+     "color": "C",
+     "count": 35
+    },
+    {
+     "color": "C",
+     "count": 34
+    },
+    {
+     "color": "S",
+     "count": 26
+    },
+    {
+     "color": "C",
+     "count": 34,
+     "group": "E"
+    },
+    {
+     "color": "C",
+     "count": 34,
+     "group": "E"
+    },
+    {
+     "color": "C",
+     "count": 34
+    },
+    {
+     "color": "S",
+     "count": 26
+    },
+    {
+     "color": "C",
+     "count": 34
+    },
+    {
+     "color": "C",
+     "count": 34
+    },
+    {
+     "color": "C",
+     "count": 34
+    },
+    {
+     "color": "C",
+     "count": 35
+    },
+    {
+     "color": "C",
+     "count": 34
+    }
+   ],
+   "tray": [
+    [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32
+    ],
+    [
+     1,
+     5,
+     9,
+     13,
+     17,
+     21,
+     25,
+     29,
+     33
+    ],
+    [
+     2,
+     6,
+     10,
+     14,
+     18,
+     22,
+     26,
+     30,
+     34
+    ],
+    [
+     3,
+     7,
+     11,
+     15,
+     19,
+     23,
+     27,
+     31
+    ]
+   ],
+   "difficulty": "Hard",
+   "hero": {
+    "id": "sprig-bridge",
+    "choices": [
+     {
+      "cell": 418,
+      "anchor": 384,
+      "label": "Мостик вверх слева",
+      "dir": "up"
+     },
+     {
+      "cell": 431,
+      "anchor": 397,
+      "label": "Мостик вверх справа",
+      "dir": "up"
+     }
+    ]
+   }
+  }
+ ],
+ "lessons": {
+  "25": [
+   "Первая картинка",
+   "twig",
+   "O",
+   "Нажимай верхние капсулы. Команда выходит из ворот внизу, идёт по дорожке вокруг картинки и собирает доступные клетки своего точного цвета, снаружи внутрь. Число на капсуле — сколько клеток она соберёт. Пять мест ожидания: можно отправлять следующие команды, пока работают прежние. Материалы: Тыква — Twig, Янтарь — Twig, Солнце — Sprig, Кора — Twig, Жемчуг — Drop, Глубина — Drop, Ягода — Bloom, Румянец — Bloom. Этот уровень сложнее: подумай, какие команды отправить раньше и где оставить место. Ретрай бесплатный."
+  ],
+  "30": [
+   "Новые цвета",
+   "bloom",
+   "P",
+   "Лепесток собирает Bloom. Лист собирает Sprig. Земля собирает Twig. Лайм собирает Sprig. Мох собирает Sprig. Небо собирает Drop. Вода собирает Drop. Это отдельные материалы: команда собирает только свой точный цвет. Самый трудный тип уровня: очередь и места нужно планировать заранее. Ретрай бесплатный."
+  ],
+  "45": [
+   "Новый цвет: Слива",
+   "bloom",
+   "V",
+   "Слива собирает Bloom. Это отдельные материалы: команда собирает только свой точный цвет."
+  ]
+ },
+ "lessonTags": {
+  "25": "ПЕРВЫЙ HARD",
+  "30": "ПЕРВЫЙ SUPER HARD"
+ },
+ "cards": [
+  {
+   "level": 25,
+   "bridgeKind": null,
+   "bridgeSide": null,
+   "overlay": false,
+   "gap": false,
+   "cls": "Hard",
+   "intro": null,
+   "picture": "P0166",
+   "recipe": "links+hidden",
+   "N": 900,
+   "colours": 8,
+   "P": 25,
+   "columns": 4,
+   "linked": 8,
+   "hidden": 2,
+   "random": 0.33,
+   "runs": 100,
+   "borderline": false,
+   "seconds": 404,
+   "draft": false
+  },
+  {
+   "level": 30,
+   "bridgeKind": "single",
+   "bridgeSide": "two",
+   "overlay": false,
+   "gap": true,
+   "cls": "Super Hard",
+   "intro": null,
+   "picture": "P0153",
+   "recipe": "bridge+links+hidden",
+   "N": 867,
+   "colours": 9,
+   "P": 36,
+   "columns": 4,
+   "linked": 14,
+   "hidden": 2,
+   "random": 0.07,
+   "runs": 400,
+   "borderline": true,
+   "seconds": 575.6,
+   "draft": false
+  },
+  {
+   "level": 32,
+   "bridgeKind": null,
+   "bridgeSide": null,
+   "overlay": false,
+   "gap": false,
+   "cls": "Normal",
+   "intro": null,
+   "picture": "P0012",
+   "recipe": "links+hidden",
+   "N": 644,
+   "colours": 6,
+   "P": 18,
+   "columns": 3,
+   "linked": 4,
+   "hidden": 1,
+   "random": 0.77,
+   "runs": 100,
+   "borderline": false,
+   "seconds": 283.7,
+   "draft": false
+  },
+  {
+   "level": 34,
+   "bridgeKind": null,
+   "bridgeSide": null,
+   "overlay": false,
+   "gap": false,
+   "cls": "Normal",
+   "intro": null,
+   "picture": "P0043",
+   "recipe": "links+hidden",
+   "N": 1052,
+   "colours": 8,
+   "P": 30,
+   "columns": 4,
+   "linked": 6,
+   "hidden": 2,
+   "random": 0.85,
+   "runs": 100,
+   "borderline": false,
+   "seconds": 564.5,
+   "draft": false
+  },
+  {
+   "level": 45,
+   "bridgeKind": "single",
+   "bridgeSide": "two",
+   "overlay": false,
+   "gap": true,
+   "cls": "Super Hard",
+   "intro": null,
+   "picture": "P0154",
+   "recipe": "bridge+links+hidden",
+   "N": 928,
+   "colours": 10,
+   "P": 34,
+   "columns": 4,
+   "linked": 14,
+   "hidden": 2,
+   "random": 0.11,
+   "runs": 100,
+   "borderline": false,
+   "seconds": 482.7,
+   "draft": false
+  },
+  {
+   "level": 47,
+   "bridgeKind": null,
+   "bridgeSide": null,
+   "overlay": false,
+   "gap": false,
+   "cls": "Normal",
+   "intro": null,
+   "picture": "P0095",
+   "recipe": "none",
+   "N": 374,
+   "colours": 6,
+   "P": 13,
+   "columns": 3,
+   "linked": 0,
+   "hidden": 0,
+   "random": 0.61,
+   "runs": 100,
+   "borderline": false,
+   "seconds": 290.5,
+   "draft": false
+  },
+  {
+   "level": 48,
+   "bridgeKind": null,
+   "bridgeSide": null,
+   "overlay": false,
+   "gap": false,
+   "cls": "Normal",
+   "intro": null,
+   "picture": "P0019",
+   "recipe": "links+hidden",
+   "N": 598,
+   "colours": 5,
+   "P": 18,
+   "columns": 3,
+   "linked": 4,
+   "hidden": 1,
+   "random": 0.72,
+   "runs": 100,
+   "borderline": false,
+   "seconds": 221.3,
+   "draft": false
+  },
+  {
+   "level": 50,
+   "bridgeKind": "better",
+   "bridgeSide": "up",
+   "overlay": false,
+   "gap": true,
+   "cls": "Hard",
+   "intro": null,
+   "picture": "P0159",
+   "recipe": "bridge+links+hidden",
+   "N": 1010,
+   "colours": 9,
+   "P": 35,
+   "columns": 4,
+   "linked": 10,
+   "hidden": 2,
+   "random": 0.3,
+   "runs": 100,
+   "borderline": false,
+   "seconds": 664.7,
+   "draft": false
+  }
+ ],
+ "stone": {},
+ "gap": {
+  "30": true,
+  "45": true,
+  "50": true
+ },
+ "hash": "32088180cde633221e0519ffc72c35e2a1ace4cfd2d8d16cb43ffa715b7ef7dc",
+ "rulesHash": "ec33026e742e6efee1626ebea071d5582ff1cdc9bb8ca889ce35ee0935626598",
+ "timelineHash": "b423a3feccd70d027f0d9630796daa3f72f56363618170b503f6efad895d939d",
+ "paletteHash": "a6c30515cd923c00e05e74d066e7cc0201efb7cff12ddb0677f5281ebaf22cca",
+ "clockHash": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+}

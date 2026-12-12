@@ -1,0 +1,405 @@
+{
+ "tag": "2026-11-07",
+ "levels": [
+  {
+   "level": 152,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 12 из 26 (нужно около 13)"
+   ],
+   "reassign": false,
+   "at": "2026-11-14",
+   "takes": 1,
+   "from": {
+    "picture": "P0212",
+    "candidate": "P0212-Ncanal+links-g1107-a-1",
+    "share": 0.538,
+    "recipe": "canal+links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0212",
+    "candidate": "P0212-Ncanal+links-g1107-s2-27",
+    "share": 0.553,
+    "recipe": "canal+links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 154,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 12 из 26 (нужно около 13)"
+   ],
+   "reassign": false,
+   "at": "2026-11-14",
+   "takes": 1,
+   "from": {
+    "picture": "P0074",
+    "candidate": "P0074-Nlinks+hidden-g1107-a-16",
+    "share": 0.55,
+    "recipe": "links+hidden"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0413",
+    "candidate": "P0413-Nlinks+hidden-g1107-a-s4-58",
+    "share": 0.585,
+    "recipe": "links+hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 157,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 10 из 26 (нужно около 13)"
+   ],
+   "reassign": false,
+   "at": "2026-11-14",
+   "takes": 1,
+   "from": {
+    "picture": "P0982",
+    "candidate": "P0982-Nlatch+links+cells-g1107-a-16",
+    "share": 0.62,
+    "recipe": "latch+links+cells"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0982",
+    "candidate": "P0982-Nlatch+links+cells-g1107-a-s2-7",
+    "share": 0.573,
+    "recipe": "latch+links+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 159,
+   "tag": "2026-11-07",
+   "why": [
+    "передышка 97 % вне 75–90 % и на последнем запасном ходе (ближайшая раскладка): другая картинка"
+   ],
+   "reassign": true,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P1174",
+    "candidate": "P1174-Nlinks-g1107-br-1",
+    "share": 0.97,
+    "recipe": "links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P1144",
+    "candidate": "P1144-Ncells-g1107-br-s2-0",
+    "share": 0.86,
+    "recipe": "cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 164,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 8 из 24 (нужно около 12)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0359",
+    "candidate": "P0359-Nlatch+links+hidden-g1107-21",
+    "share": 0.65,
+    "recipe": "latch+links+hidden"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0359",
+    "candidate": "P0359-Nlatch+links+hidden-g1107-s2-14",
+    "share": 0.6,
+    "recipe": "latch+links+hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 167,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 9 из 24 (нужно около 12)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0368",
+    "candidate": "P0368-Ncanal+links-g1107-a-1",
+    "share": 0.63,
+    "recipe": "canal+links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0368",
+    "candidate": "P0368-Ncanal+links-g1107-s2-5",
+    "share": 0.57,
+    "recipe": "canal+links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 172,
+   "tag": "2026-11-07",
+   "why": [
+    "медиана L155–L174 61 % вне 50–60 % (бот 71 %)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0305",
+    "candidate": "P0305-Nshutters+cells-g1107-17",
+    "share": 0.71,
+    "recipe": "shutters+cells"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0305",
+    "candidate": "P0305-Nshutters+cells-g1107-s2-9",
+    "share": 0.563,
+    "recipe": "shutters+cells",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 173,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 10 из 25 (нужно около 13)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0331",
+    "candidate": "P0331-Nlatch+links+cells-g1107-6",
+    "share": 0.6,
+    "recipe": "latch+links+cells"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0331",
+    "candidate": "P0331-Nlatch+links+cells-g1107-s2-0",
+    "share": 0.515,
+    "recipe": "latch+links+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 174,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 12 из 26 (нужно около 13)"
+   ],
+   "reassign": false,
+   "at": "2026-11-14",
+   "takes": 3,
+   "from": {
+    "picture": "P0229",
+    "candidate": "P0229-Ncanal+links-g1107-5",
+    "share": 0.613,
+    "recipe": "canal+links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0229",
+    "candidate": "P0229-Ncanal+links-g1107-a-s4-28",
+    "share": 0.583,
+    "recipe": "canal+links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 182,
+   "tag": "2026-11-07",
+   "why": [
+    "передышка 94 % вне 75–90 % и на последнем запасном ходе (ближайшая раскладка): другая картинка"
+   ],
+   "reassign": true,
+   "at": "2026-11-14",
+   "takes": 3,
+   "from": {
+    "picture": "P0267",
+    "candidate": "P0267-Nlinks-g1105-br-s2-3",
+    "share": 1,
+    "recipe": "links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P1129",
+    "candidate": "P1129-Nlinks-g1107-br-1",
+    "share": 0.94,
+    "recipe": "links",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 183,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 11 из 25 (нужно около 13)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0947",
+    "candidate": "P0947-Nshutters+links-g1107-4",
+    "share": 0.593,
+    "recipe": "shutters+links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0947",
+    "candidate": "P0947-Nshutters+links-g1107-a-s2-16",
+    "share": 0.568,
+    "recipe": "shutters+links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 189,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 12 из 26 (нужно около 13)"
+   ],
+   "reassign": false,
+   "at": "2026-11-14",
+   "takes": 1,
+   "from": {
+    "picture": "P0299",
+    "candidate": "P0299-Nlinks+cells-g1107-3",
+    "share": 0.543,
+    "recipe": "links+cells"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0935",
+    "candidate": "P0935-Nlinks+cells-g1107-s4-17",
+    "share": 0.6,
+    "recipe": "links+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 192,
+   "tag": "2026-11-07",
+   "why": [
+    "медиана L174–L193 60 % вне 50–60 % (бот 64 %)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0990",
+    "candidate": "P0990-Nshutters+cells-g1107-9",
+    "share": 0.64,
+    "recipe": "shutters+cells"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0990",
+    "candidate": "P0990-Nshutters+cells-g1107-s2-2",
+    "share": 0.63,
+    "recipe": "shutters+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 193,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 10 из 24 (нужно около 12)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0042",
+    "candidate": "P0042-Ncanal+links+latch-g1107-21",
+    "share": 0.63,
+    "recipe": "canal+links+latch"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0042",
+    "candidate": "P0042-Ncanal+links+latch-g1107-s2-21",
+    "share": 0.568,
+    "recipe": "canal+links+latch",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 197,
+   "tag": "2026-11-07",
+   "why": [
+    "передышка 94 % вне 75–90 % и на последнем запасном ходе (ближайшая раскладка): другая картинка"
+   ],
+   "reassign": true,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P1129",
+    "candidate": "P1129-Nlinks-g1107-br-1",
+    "share": 0.94,
+    "recipe": "links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0370",
+    "candidate": "P0370-Nhidden-g1107-br-s2-1",
+    "share": 0.77,
+    "recipe": "hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
+  },
+  {
+   "level": 198,
+   "tag": "2026-11-07",
+   "why": [
+    "«по цветам» проигрывает 11 из 24 (нужно около 12)"
+   ],
+   "reassign": false,
+   "at": "2026-11-13",
+   "takes": 1,
+   "from": {
+    "picture": "P0335",
+    "candidate": "P0335-Nshutters+links-g1107-3",
+    "share": 0.5,
+    "recipe": "shutters+links"
+   },
+   "done": true,
+   "to": {
+    "picture": "P0335",
+    "candidate": "P0335-Nshutters+links-g1107-s2-12",
+    "share": 0.56,
+    "recipe": "shutters+links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "level": 62,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "gen": "2026-11-02c",
+ "picture": "P1090",
+ "candidate": "P1090-Ncells-g1102c-br-0",
+ "recipe": "cells",
+ "N": 541,
+ "W": 541,
+ "colours": 7,
+ "P": 18,
+ "columns": 3,
+ "linked": 0,
+ "hidden": 0,
+ "cells": 42,
+ "random": {
+  "runs": 100,
+  "wins": 75,
+  "share": 0.75,
+  "wilson95": [
+   0.657,
+   0.825
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 53
+  }
+ },
+ "fairness": {
+  "checked": 12,
+  "unfair": 0,
+  "unknown": 0,
+  "fair": true,
+  "note": "перестановки материалов двух скрытых клеток разного цвета"
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 3.85,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 4.12,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 3.36,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 3.43,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.47,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 3,
+  "lastLaunchAtW": 91,
+  "seconds": 293.2
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.12,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 0.72,
+   "tight": 0.84
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 62,
+  "title": "Весёлый росток в луковице",
+  "subject": "P1090",
+  "w": 29,
+  "h": 39,
+  "rowsBottomFirst": [
+   "##############.##############",
+   "#...........................#",
+   "#.............CCCC..........#",
+   "#...........CCCCCCCCC.......#",
+   "#.........CCCCACCCCC........#",
+   "#.......OOOOOAACCCCC........#",
+   "#.....OOOOOOOOOOOOOOOO......#",
+   "#....OOOOOOOOOOOOOOOOOOO....#",
+   "#...OOOOOOOOYOOYOOOOOOOO....#",
+   "#...OOOOOYYYYOYYYOYOOOOOOO..#",
+   "#..OOOOOOOOYYYYYYOYYOOOOOO..#",
+   "#..OOOOOOOOOYYYYAYYYYYYOOO..#",
+   "#..OOYYYYOOYYYYAAAAYYYOOOOA.#",
+   "#.OOOYYYYYDDDYYYYYAYYYOOOOA.#",
+   "#.OOYYYYYYDDDYYYYYYYDYOOOOA.#",
+   "#.OOYYYYYYDDDYYYYYYDDDYYOOA.#",
+   "#..OOYYYYYDDDYYYYYYDDDYYOOA.#",
+   "#..OOYYYYYYYYYYYYYYDCDYYOO..#",
+   "#..OOYYYCYYYYYYYYYYYDDYOOO..#",
+   "#...OOYYCCYYYYYYYYYYYYYOOO..#",
+   "#....OOYYCCYYYYYYYYYYYOOO...#",
+   "#....OOYYYCCYYYYYYYYYOOOO...#",
+   "#.....OOYYYYYYYYYYYYOOOO....#",
+   "#.......OOYYYYOYYOYOOOO.....#",
+   "#........OOYYOOOOOOOO.......#",
+   "#.........OOYOOOOOO.........#",
+   "#.........GOYYYOOO..........#",
+   "#.........GGMGGMOO..........#",
+   "#........GGGMGGMGG..........#",
+   "#........GGGMGGMGG..........#",
+   "#.......GGGMMGGMGGG.........#",
+   "#......GGGMMGGMMGGG.........#",
+   "#.....GGGG.MGGM.GGGG........#",
+   "#.....GGG.MMGG..GGGG........#",
+   "#....GGG..MGGC...GGGM.......#",
+   "#.........GGG......MM.......#",
+   "#.........GG................#",
+   "#...........................#",
+   "#############################"
+  ],
+  "entries": [
+   14
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "G",
+    "count": 23
+   },
+   {
+    "color": "G",
+    "count": 22
+   },
+   {
+    "color": "G",
+    "count": 22
+   },
+   {
+    "color": "M",
+    "count": 11
+   },
+   {
+    "color": "M",
+    "count": 10
+   },
+   {
+    "color": "C",
+    "count": 18
+   },
+   {
+    "color": "C",
+    "count": 18
+   },
+   {
+    "color": "O",
+    "count": 48
+   },
+   {
+    "color": "O",
+    "count": 48
+   },
+   {
+    "color": "O",
+    "count": 48
+   },
+   {
+    "color": "O",
+    "count": 47
+   },
+   {
+    "color": "Y",
+    "count": 48
+   },
+   {
+    "color": "Y",
+    "count": 47
+   },
+   {
+    "color": "Y",
+    "count": 47
+   },
+   {
+    "color": "Y",
+    "count": 47
+   },
+   {
+    "color": "D",
+    "count": 12
+   },
+   {
+    "color": "D",
+    "count": 11
+   },
+   {
+    "color": "A",
+    "count": 14
+   }
+  ],
+  "tray": [
+   [
+    13,
+    10,
+    6,
+    2,
+    8,
+    5
+   ],
+   [
+    14,
+    12,
+    17,
+    9,
+    1,
+    16
+   ],
+   [
+    0,
+    15,
+    11,
+    4,
+    3,
+    7
+   ]
+  ],
+  "recipe": "cells",
+  "hiddenCells": [
+   214,
+   215,
+   216,
+   217,
+   243,
+   244,
+   245,
+   246,
+   272,
+   273,
+   274,
+   275,
+   303,
+   304,
+   420,
+   421,
+   422,
+   423,
+   449,
+   450,
+   451,
+   452,
+   479,
+   480,
+   481,
+   508,
+   509,
+   510,
+   594,
+   595,
+   596,
+   597,
+   598,
+   623,
+   624,
+   625,
+   626,
+   627,
+   653,
+   654,
+   655,
+   656
+  ],
+  "difficulty": "Normal"
+ }
+}

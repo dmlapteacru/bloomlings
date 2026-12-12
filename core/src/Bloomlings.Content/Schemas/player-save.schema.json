@@ -5,12 +5,16 @@
   "description": "Local save document, mirrored to Cloud Save (spec FR-087, FR-088; research R15). Written atomically; never mid-level.",
   "type": "object",
   "additionalProperties": false,
+  "dependentRequired": { "cloudBaseHash": ["cloudOwnerId"], "serverEconomyOwnerId": ["cloudOwnerId"] },
   "required": ["schemaVersion", "localPlayerId", "updatedAt", "progression", "wallet", "purchases", "boosters", "unlocks", "milestones", "cosmetics", "daily", "collection", "settings"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "localPlayerId": { "type": "string" },
     "linkedIdentity": { "enum": ["apple", "google_play_games", null] },
     "deviceId": { "type": "string" },
+    "serverEconomyOwnerId": { "type": "string", "minLength": 1, "description": "Sticky authoritative economy owner; must equal cloudOwnerId." },
+    "cloudOwnerId": { "type": "string", "minLength": 1, "description": "Stable UGS owner, assigned once; unrelated to display name." },
+    "cloudBaseHash": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Local sync ancestor fingerprint; requires cloudOwnerId." },
     "updatedAt": { "type": "string", "format": "date-time" },
     "progression": {
       "type": "object",
@@ -85,13 +89,32 @@
       "properties": {
         "owned": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
         "equipped": {
+          "description": "Each family wears one skin, hat, trail and expression; the profile shows one frame, badge, marker and avatar (spec 005 FR-037: a free avatar or one in owned, avatar.<id>); the board plays one bought clearing style (spec 005 FR-038). A bare string per family (one item) is the early form and is still read.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "sprig": { "type": "string" },
-            "bloom": { "type": "string" },
-            "drop": { "type": "string" },
-            "twig": { "type": "string" }
+            "sprig": { "$ref": "#/$defs/worn" },
+            "bloom": { "$ref": "#/$defs/worn" },
+            "drop": { "$ref": "#/$defs/worn" },
+            "twig": { "$ref": "#/$defs/worn" },
+            "profile": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "frame": { "type": "string" },
+                "badge": { "type": "string" },
+                "marker": { "type": "string" },
+                "avatar": { "type": "string", "pattern": "^avatar\\." }
+              }
+            },
+            "board": {
+              "description": "The board's chosen bought clearing style (spec 005 FR-038: one in owned, clear.<name>); none plays the free pair by level.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "clearing": { "type": "string", "pattern": "^clear\\." }
+              }
+            }
           }
         }
       }
@@ -102,7 +125,10 @@
       "properties": {
         "rewardLastClaimUtcDate": { "type": ["string", "null"], "format": "date" },
         "rewardStreak": { "type": "integer", "minimum": 0 },
-        "challengeLastCompletedUtcDate": { "type": ["string", "null"], "format": "date" }
+        "rewardClaimed": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "rewardSeenUtcDate": { "type": ["string", "null"], "format": "date" },
+        "challengeLastCompletedUtcDate": { "type": ["string", "null"], "format": "date" },
+        "freeBoosterAdUtcDate": { "type": ["string", "null"], "format": "date" }
       }
     },
     "collection": {
@@ -128,12 +154,40 @@
         "sfx": { "type": "boolean" },
         "haptics": { "type": "boolean" },
         "speed2x": { "type": "boolean" },
+        "symbols": { "type": "boolean", "description": "The symbols mode (spec 006 FR-047): each round material's symbol on cubes, pods and places. Optional, off when missing; written only while on" },
+        "walkers": { "type": "string", "enum": ["classic", "creatures", "heroes"], "description": "The walkers (Settings, the owner's of 2026-11-04): today's flat walkers, the creatures with arms and legs, or the real V2 heroes (the owner's experiment). Optional, classic when missing; written only when not classic" },
+        "homePetals": { "type": "boolean", "description": "Read and ignored (written as on by saves before 2026-10-05; Home's falling petals were removed on 2026-10-06)" },
+        "homePetalsOn": { "type": "boolean", "description": "Read and ignored (Home's falling petals and their Settings switch were removed on 2026-10-06)" },
         "language": { "type": "string", "default": "en" }
       }
     },
     "stats": {
       "type": "object",
       "additionalProperties": { "type": ["integer", "object"] }
+    },
+    "profile": {
+      "description": "The profile page's fields (spec 005 FR-037): the chosen name (missing while the default one is kept) and the UTC day the player joined (set once).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "joinedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "album": {
+      "description": "The Scene Album's state (spec 007-scene-album): the section's own format version, the scenes whose one-time reward is claimed, per scene the objects seen opened (the colour's return plays for the others) and the scene viewed last. Open objects are not stored: they follow from progression.highestCompletedLevel through the published round levels' pictures. Missing in older saves and until the album is first opened.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "claimed", "seen"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1, "maximum": 1 },
+        "claimed": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "seen": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+        },
+        "lastViewed": { "type": "string", "minLength": 1 }
+      }
     }
   },
   "$defs": {
@@ -146,6 +200,21 @@
         "return": { "type": "integer", "minimum": 0 },
         "bloomBurst": { "type": "integer", "minimum": 0 }
       }
+    },
+    "worn": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "skin": { "type": "string" },
+            "hat": { "type": "string" },
+            "trail": { "type": "string" },
+            "expression": { "type": "string" }
+          }
+        },
+        { "type": "string", "pattern": "^(hat|trail|expression)\\." }
+      ]
     }
   }
 }

@@ -1,9 +1,10 @@
 # 14 — Launch / MVP Scope
 
 **Status:** LOCKED (2026-09-29)  
+**Owner amendment · 2026-10-26:** the mechanic set and calendar for new rounds are those of [`17_LEVEL_GENERATION_RULES.md`](17_LEVEL_GENERATION_RULES.md) (12 types, introduction calendar of §9).
 **Revision 2026-09-29:** picture-first levels and picture library (§4, §8, §9; spec `001` FR-006).
 
-> v0.4 changes the content requirement substantially: the launch build must support **5000+ levels**, even though only the early portion is heavily handcrafted.
+> Revision 2026-10-15 supersedes v0.4: the launch contains **2500 sequential levels**, generated and solver-validated locally on the owner's computer. Additional levels follow after launch. Picture quality and distinctive composed scenes take priority over catalog size; see `content/pictures/art-direction.md`.
 
 ## 1. Product goal
 
@@ -12,15 +13,15 @@ Launch a Colony Flow-like long-run puzzle product that can support:
 - Level 100 milestone;
 - Level 1000 players;
 - Level 2000 players;
-- Level 5000+ players;
+- Level 2500 players at launch, with later expansion;
 
 without changing the fundamental UX.
 
 ## 2. Launch level requirement
 
-**At least 5000 deterministic, solver-validated sequential levels.**
+**2500 deterministic, solver-validated sequential levels at launch.**
 
-This is a content-system requirement, not a requirement for 5000 handmade designs.
+The boundary is `content/launch.props`; the source catalog can retain later levels as reserve. A reviewed picture library supplies the compositions.
 
 ## 3. Curation tiers
 
@@ -35,7 +36,7 @@ This is a content-system requirement, not a requirement for 5000 handmade design
 - strong manual review;
 - advanced mechanics introduced.
 
-### 501–5000+
+### 501–2500 at launch; 2501+ in future updates
 - generator/profile driven;
 - solver validates every level;
 - milestone/Hard/Super Hard receive stronger review;
@@ -88,7 +89,7 @@ Required:
 - rewarded recovery;
 - interstitial infrastructure;
 - Remove Ads;
-- cosmetics/wardrobe if Level 40 roadmap remains locked.
+- cosmetics/wardrobe if the Level 44 roadmap entry remains locked (Level 40 before the owner's amendment of 2026-11-01).
 
 Daily Challenge is desired but can be cut if scope pressure requires; roadmap must then substitute Level 50 unlock.
 
@@ -114,7 +115,7 @@ Late launch progression candidates:
 - Statue/Bridge;
 - Connected Triple.
 
-Only mechanics validated before launch should appear in the 5000-level profiles.
+Only mechanics validated before launch should appear in the launch profiles.
 
 ## 8. Art/content
 
@@ -126,21 +127,22 @@ Required:
 - five-slot UI;
 - special-object assets;
 - quiet background themes;
-- picture library: 100 different base pictures for Levels 1–100, roughly 1000–1500 for the 5000-level catalog (`06_LEVEL_GENERATOR.md` §23);
+- picture library: 2500 unique compositions for 2500 launch levels, each used once; resize/mirror/recolor variants do not count (owner amendment, 2026-10-15) (`06_LEVEL_GENERATOR.md` §23);
 - automatic finished-picture rendering, with bespoke illustrations only where chosen (e.g. milestones).
 
-5000 levels do not require 5000 bespoke illustrations.
+The new 2500-level art library must use each composition once. The existing catalog still uses legacy reuse rules
+and is not evidence that 2500 unique compositions are already ready.
 
 ## 9. Generator/solver launch gate
 
 Before release:
-- all 5000 level definitions generated/materialized or reproducibly derivable;
+- all 2500 launch level definitions generated/materialized and solver-validated;
 - solver passes every level;
 - exact target accounting passes;
 - mechanic unlock constraints pass;
 - palette/readability constraints pass;
 - every base picture reviewed; subject recognizable at level start;
-- picture reuse limits pass (Levels 1–100 unique, no repeat within 50 levels);
+- 2500 visually reviewed, unique compositions cover L1–2500 exactly once; resize/mirror/recolor copies do not count;
 - no booster-required solutions;
 - no invalid hidden-information dependencies.
 
@@ -176,9 +178,32 @@ No level map.
 Do not start full implementation until:
 - all design docs locked;
 - unlock roadmap locked at least through Level 500;
-- long-run milestone policy locked through Level 5000;
-- generator profiles defined through Level 5000;
+- long-run milestone policy supports expansion beyond the 2500-level launch;
+- generator profiles cover the launch and remain extensible;
 - leaderboard semantics locked;
 - four booster semantics locked;
 - launch mechanic set frozen;
 - Technical Architecture then designed separately.
+
+## Extended board support (owner amendment, 2026-10-15)
+
+The supported ceiling is **36×36 (1296 cells)**, including 24×24, 30×32 and 36×36. This supersedes the older
+22×28 format ceiling in the earlier sections. Tutorial boards remain 11×12–12×12. From L11 the standard profiles
+accept large art without changing the existing catalog. Small grids use simple, recognizable subjects; unusual
+story compositions use 22×28 or large grids. The launch still requires 2500 unique compositions used once each.
+
+Runtime coordinates, JSON readers/schemas, generation, solver/validation, packs and the clients share this ceiling.
+Counts/work/duration scale only above the old 616-cell profile anchor; thresholds through 616 cells remain pinned
+to the previous calculation, then scale for larger areas. Five slots, variant limits, mechanic unlocks and hidden-layer
+fairness still apply. Existing definitions and production pictures are not regenerated.
+
+The three restored engineering fixtures and their exact local generation recipes are documented in
+`content/pictures/dev/README.md`. Their pictures are separate from the production library and explicitly included
+only in the tester/desktop preview. Dense-board completed images retain their gameplay tile style in win/Collection.
+
+## Owner amendment · 2026-10-26 — level generation rules
+
+The approved set has 12 types: hidden pods, links, latch + acorn key, wooden shutters, closed bud, well, hidden cells,
+stacks of one material, and the four hero mechanics (Sprig bridge, Drop canal, Twig repair of the fifth slot, Bloom
+seed). The round engine plays hidden pods, links and the bridge today; the others need engine and pilot work before
+the levels that introduce them (51 and later).

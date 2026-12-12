@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-17",
+  "items": [
+    {
+      "id": "base-full-front",
+      "prompt": "Edit this approved Bloom character into its BALD MODULAR MODELING BASE for Tripo. Preserve exactly the same adorable pink flower creature's face, broad rounded head shape, friendly brown eyes looking straight ahead, tiny closed curved smile, eyebrows, pale pink face, coral-pink short slim torso, pale heart-shaped belly marking, short arms and legs. Remove ALL five large flower petals and all three yellow stamens from around and above the head. Reveal a simple smooth rounded bald skull of the same pale pink skin. No hair, headwear, flower crown, ears, horns, accessories, clothing. Do not stretch the head sideways or make the body taller or chubbier. Full character centered head to feet, front orthographic-style view, arms slightly away from sides symmetrical relaxed A pose, cream studio background, soft even bright lighting, clean smooth toy-like mobile game 3D render. Geometry shapes broad and simple, no fuzz, no grain, no skin pores or cloth texture. This is the existing character with only the detachable petals removed, not a redesign. Single character, no text.",
+      "references": [
+        "../simple-heroes/bloom.png"
+      ]
+    },
+    {
+      "id": "heads-three-hairstyles",
+      "prompt": "Use the first image as the EXACT shared Bloom base head: pale blush pink skin, friendly glossy brown eyes looking directly forward, gentle thin brown eyebrows, tiny closed curved smile. Retain face proportions and skull width; do not elongate, widen, age, add lips or ears. Premium simple smooth rounded mobile-game 3D character modeling reference, evenly lit, clean cream studio background, large readable volumes without microdetail/grain/fuzz. Make a wide triptych of THREE SEPARATE front-facing HEAD ONLY portraits on the same baseline, same size, generous gaps, no body, no text. The second reference shows Bloom's original floral identity. Left: DEFAULT rounded flower halo hairstyle, five broad simple coral-pink petals around the back of the same head, small cluster of three yellow spheres above forehead, faithful to second reference, no green hair. Middle: a low soft petal bob, four or five broad blush/coral petals overlapping along crown and temples, asymmetric gently side-swept petal fringe and one tiny yellow bud pin; no human hair strands, cute and calm. Right: compact rosy petal crop with a single rounded curled petal forelock turned gently to one side, pale pink to coral color, one small green leaf tucked at side. All three are very cute, not punk, no spiky crest, no tall plumes, no hat. Every face is the SAME first-reference base. Three different detachable floral hairstyles fit the same bald skull.",
+      "references": [
+        "base-full-front.png",
+        "with-default-petals-front.png"
+      ]
+    },
+    {
+      "id": "head-panama",
+      "prompt": "Edit this EXACT existing Bloom headwear reference. Preserve the hat's exact shape, color, flower decoration, size, fitted position, face, eyes, smile, head shape, framing, ivory background and smooth simple mobile-game 3D render. The only design change: add a clearly visible compact coral-pink PETAL HAIRSTYLE emerging naturally from UNDER the headwear. A small softly side-swept fringe of three broad rounded pink petals rests along upper forehead below the hat edge, stopping above eyebrows. Two short overlapping rounded petal locks on EACH temple peek from under the sides, curve inward close to cheek edges and end around the upper cheeks. Petals slightly darker coral than the pale pink face so they read as floral hair. Broad soft shapes with rounded tips, no human hair strands, no spikes. These petals emerge from beneath hat and are softly compressed by it, not glued on hat exterior. Leave face and eye area open. Do not restore the large default flower halo, don't enlarge skull or lift hat. Single front-facing head-only portrait. Hat PLUS the visible small petal hair is one modular Head item; don't show a bald gap at sides. No text. Keep the bucket hat's whole brim intact; the short side petal locks remain clearly visible below brim ends.",
+      "references": [
+        "set/head-panama.png"
+      ],
+      "inputGitCommit": "0ad86d18af039018da31abdb199311a507325aaa",
+      "inputSha256": "b532d9aef66c6476519f468d05d4f5c284e3a1e1b8d8c630350840bb31e3546f",
+      "revision": "Visible petal hair under headwear; approved headwear shapes retained."
+    },
+    {
+      "id": "head-garden-cap",
+      "prompt": "Edit this EXACT existing Bloom headwear reference. Preserve the hat's exact shape, color, flower decoration, size, fitted position, face, eyes, smile, head shape, framing, ivory background and smooth simple mobile-game 3D render. The only design change: add a clearly visible compact coral-pink PETAL HAIRSTYLE emerging naturally from UNDER the headwear. A small softly side-swept fringe of three broad rounded pink petals rests along upper forehead below the hat edge, stopping above eyebrows. Two short overlapping rounded petal locks on EACH temple peek from under the sides, curve inward close to cheek edges and end around the upper cheeks. Petals slightly darker coral than the pale pink face so they read as floral hair. Broad soft shapes with rounded tips, no human hair strands, no spikes. These petals emerge from beneath hat and are softly compressed by it, not glued on hat exterior. Leave face and eye area open. Do not restore the large default flower halo, don't enlarge skull or lift hat. Single front-facing head-only portrait. Hat PLUS the visible small petal hair is one modular Head item; don't show a bald gap at sides. No text. Keep the short cream visor intact and visible; fringe peeks just below visor and side petal locks below crown.",
+      "references": [
+        "set/head-garden-cap.png"
+      ],
+      "inputGitCommit": "0ad86d18af039018da31abdb199311a507325aaa",
+      "inputSha256": "e4913d494d2932a79738875c142819faf4afd5b29db44951067feeabaa2ed41c",
+      "revision": "Visible petal hair under headwear; approved headwear shapes retained."
+    },
+    {
+      "id": "head-beret",
+      "prompt": "Edit this EXACT existing Bloom headwear reference. Preserve the hat's exact shape, color, flower decoration, size, fitted position, face, eyes, smile, head shape, framing, ivory background and smooth simple mobile-game 3D render. The only design change: add a clearly visible compact coral-pink PETAL HAIRSTYLE emerging naturally from UNDER the headwear. A small softly side-swept fringe of three broad rounded pink petals rests along upper forehead below the hat edge, stopping above eyebrows. Two short overlapping rounded petal locks on EACH temple peek from under the sides, curve inward close to cheek edges and end around the upper cheeks. Petals slightly darker coral than the pale pink face so they read as floral hair. Broad soft shapes with rounded tips, no human hair strands, no spikes. These petals emerge from beneath hat and are softly compressed by it, not glued on hat exterior. Leave face and eye area open. Do not restore the large default flower halo, don't enlarge skull or lift hat. Single front-facing head-only portrait. Hat PLUS the visible small petal hair is one modular Head item; don't show a bald gap at sides. No text. Keep beret's low side drape and fitted band. Visible short floral fringe is below band, short side petals frame temples.",
+      "references": [
+        "set/head-beret.png"
+      ],
+      "inputGitCommit": "0ad86d18af039018da31abdb199311a507325aaa",
+      "inputSha256": "ea7cb63a6edeee646506ea9b42d6b2fa62355d37973ae1d1e24059322e68fa1c",
+      "revision": "Visible petal hair under headwear; approved headwear shapes retained."
+    },
+    {
+      "id": "head-winter-earmuffs",
+      "prompt": "Use the first image as the EXACT shared Bloom base head: pale blush pink skin, friendly glossy brown eyes looking directly forward, gentle thin brown eyebrows, tiny closed curved smile. Retain face proportions and skull width; do not elongate, widen, age, add lips or ears. Premium simple smooth rounded mobile-game 3D character modeling reference, evenly lit, clean cream studio background, large readable volumes without microdetail/grain/fuzz. Single HEAD ONLY straight-on portrait. Make a winter EARMUFF HEADWEAR ASSET including minimal calm PETAL HAIR. Two broad rounded cream cushioned oval pads at the sides of the skull, connected by one smooth rose-pink arch band over crown. Pads have 4-5 large soft molded cushion lobes, not actual furry strands. Under band just three low overlapping pale rose petal shapes making a small smooth side-swept fringe hugging scalp; not the large default flower halo, no tall petals, no bows. One small pastel green leaf accent where band meets pad. Earmuffs snug against sides, symmetric pad height, face unobscured, entire band visible with margin. No body or scarf. Compact cute wearable, no actual animal ears.",
+      "references": [
+        "base-full-front.png"
+      ]
+    },
+    {
+      "id": "head-holiday-hat",
+      "prompt": "Edit this EXACT existing Bloom headwear reference. Preserve the hat's exact shape, color, flower decoration, size, fitted position, face, eyes, smile, head shape, framing, ivory background and smooth simple mobile-game 3D render. The only design change: add a clearly visible compact coral-pink PETAL HAIRSTYLE emerging naturally from UNDER the headwear. A small softly side-swept fringe of three broad rounded pink petals rests along upper forehead below the hat edge, stopping above eyebrows. Two short overlapping rounded petal locks on EACH temple peek from under the sides, curve inward close to cheek edges and end around the upper cheeks. Petals slightly darker coral than the pale pink face so they read as floral hair. Broad soft shapes with rounded tips, no human hair strands, no spikes. These petals emerge from beneath hat and are softly compressed by it, not glued on hat exterior. Leave face and eye area open. Do not restore the large default flower halo, don't enlarge skull or lift hat. Single front-facing head-only portrait. Hat PLUS the visible small petal hair is one modular Head item; don't show a bald gap at sides. No text. Keep Santa hat's red folded cone and cream cuff and pompom exactly. Visible short floral fringe is below cream cuff, short side petal locks around temples.",
+      "references": [
+        "set/head-holiday-hat.png"
+      ],
+      "inputGitCommit": "0ad86d18af039018da31abdb199311a507325aaa",
+      "inputSha256": "a7cec2e12d51756824ad6858b0f03bd055734a7322548c479cb6bcceca9dcca1",
+      "revision": "Visible petal hair under headwear; approved headwear shapes retained."
+    },
+    {
+      "id": "neck-scarf",
+      "prompt": "Use the first image as the EXACT shared Bloom base head: pale blush pink skin, friendly glossy brown eyes looking directly forward, gentle thin brown eyebrows, tiny closed curved smile. Retain face proportions and skull width; do not elongate, widen, age, add lips or ears. Premium simple smooth rounded mobile-game 3D character modeling reference, evenly lit, clean cream studio background, large readable volumes without microdetail/grain/fuzz.  FULL BODY front orthographic-style modeling portrait of exactly the short slender baby-proportioned bald Bloom base in the reference. Keep pale pink smooth bald skull and face, coral-pink short torso, pink hands and short feet, arms slightly separated relaxed symmetric A-pose. Do not make torso taller, fat or human adult. One character centered from head to feet with clear margin, gentle ground contact shadow. No hair, no flower halo, no headwear, no glasses, no accessories except the single requested wearable. Simple sculptable forms, no fine fabric weave, no individual fur strands. Dress ONLY the neck in a small snug rounded SAGE GREEN SCARF. One soft wrapped ring around neck below chin, two short flat rounded ends hanging over upper chest, one slightly longer than other, with broad cream and dusty rose accent stripes near ends, a few large blunt tassels. Smooth large knit-like sculpted bands, no real knitted yarn texture. Scarf should not cover mouth or hide face and should not reach legs, compact enough to combine with a short jacket later. Base body remains uncovered otherwise, heart-shaped belly marking visible.",
+      "references": [
+        "base-full-front.png"
+      ]
+    },
+    {
+      "id": "clothes-winter-jacket",
+      "prompt": "Use the first image as the EXACT shared Bloom base head: pale blush pink skin, friendly glossy brown eyes looking directly forward, gentle thin brown eyebrows, tiny closed curved smile. Retain face proportions and skull width; do not elongate, widen, age, add lips or ears. Premium simple smooth rounded mobile-game 3D character modeling reference, evenly lit, clean cream studio background, large readable volumes without microdetail/grain/fuzz.  FULL BODY front orthographic-style modeling portrait of exactly the short slender baby-proportioned bald Bloom base in the reference. Keep pale pink smooth bald skull and face, coral-pink short torso, pink hands and short feet, arms slightly separated relaxed symmetric A-pose. Do not make torso taller, fat or human adult. One character centered from head to feet with clear margin, gentle ground contact shadow. No hair, no flower halo, no headwear, no glasses, no accessories except the single requested wearable. Simple sculptable forms, no fine fabric weave, no individual fur strands. Add ONLY a compact WINTER PUFFER JACKET. Cream/off-white padded short body, two broad horizontal quilted baffles, rounded full sleeves, muted dusty-rose low collar and wide cuffs and bottom hem, two broad sage-green patch pockets and two large light honey wooden toggle fastenings on front. Jacket ends above short legs, leaves pink hands and feet uncovered. No hood, scarf, hat or boots. Narrow low collar leaves face and chin clear for independent neck scarf later. Gentle small simple flower-shaped seam emblem on one pocket, no all-over patterns. Cute snug garment, not bulky fat body.",
+      "references": [
+        "base-full-front.png"
+      ]
+    },
+    {
+      "id": "clothes-autumn-coat",
+      "prompt": "Use the first image as the EXACT shared Bloom base head: pale blush pink skin, friendly glossy brown eyes looking directly forward, gentle thin brown eyebrows, tiny closed curved smile. Retain face proportions and skull width; do not elongate, widen, age, add lips or ears. Premium simple smooth rounded mobile-game 3D character modeling reference, evenly lit, clean cream studio background, large readable volumes without microdetail/grain/fuzz.  FULL BODY front orthographic-style modeling portrait of exactly the short slender baby-proportioned bald Bloom base in the reference. Keep pale pink smooth bald skull and face, coral-pink short torso, pink hands and short feet, arms slightly separated relaxed symmetric A-pose. Do not make torso taller, fat or human adult. One character centered from head to feet with clear margin, gentle ground contact shadow. No hair, no flower halo, no headwear, no glasses, no accessories except the single requested wearable. Simple sculptable forms, no fine fabric weave, no individual fur strands. Add ONLY a neat short AUTUMN COAT in muted SAGE GREEN. Slightly A-line rounded hem ends above feet on this very short body, cream broad folded Peter-Pan-style rounded collar, three large warm honey wooden round buttons down center, two rounded dusty-rose patch pockets shaped like simple petals. Full sleeves with small turned cream cuffs. Tiny ivory daisy emblem on one pocket only, yellow center. Smooth matte toy cloth, a few broad seams. Pink hands and feet visible, no boots, no hat, no scarf, no hood. Slim compact silhouette; don't make character fat, don't change body proportions.",
+      "references": [
+        "base-full-front.png"
+      ]
+    },
+    {
+      "id": "clothes-garden-overalls",
+      "prompt": "Use the first image as the EXACT shared Bloom base head: pale blush pink skin, friendly glossy brown eyes looking directly forward, gentle thin brown eyebrows, tiny closed curved smile. Retain face proportions and skull width; do not elongate, widen, age, add lips or ears. Premium simple smooth rounded mobile-game 3D character modeling reference, evenly lit, clean cream studio background, large readable volumes without microdetail/grain/fuzz.  FULL BODY front orthographic-style modeling portrait of exactly the short slender baby-proportioned bald Bloom base in the reference. Keep pale pink smooth bald skull and face, coral-pink short torso, pink hands and short feet, arms slightly separated relaxed symmetric A-pose. Do not make torso taller, fat or human adult. One character centered from head to feet with clear margin, gentle ground contact shadow. No hair, no flower halo, no headwear, no glasses, no accessories except the single requested wearable. Simple sculptable forms, no fine fabric weave, no individual fur strands. Add ONLY a SPRING/SUMMER GARDEN OUTFIT: short sage-green dungarees/overalls over a cream short-sleeved T-shirt. Rounded squared bib, two wide straps with large light honey wooden buttons, one broad dusty-rose petal-shaped chest pocket carrying a simple cream daisy with small yellow center, two small side pockets, short wide trouser legs with neat rolled cream cuffs ending above pink bare feet. Large simple shapes, no tiny stitching, no patterns. Keep torso very short and lightly built. Pink hands and feet uncovered. No hat, scarf, bag, boots or additional wearables. Cheerful soft spring palette, low contrast clean material.",
+      "references": [
+        "base-full-front.png"
+      ]
+    },
+    {
+      "id": "head-rosebud",
+      "prompt": "Edit this approved bald Bloom modeling base to showcase ONE NEW UNUSUAL FLORAL HAIRSTYLE called ROSEBUD. HEAD ONLY portrait, front view, no body, same exact pale pink rounded skull and face, friendly brown eyes looking straight at camera, small thin curved closed smile, gentle brown eyebrows, same head proportions and eye placement. Add a compact botanical rosebud hairstyle: five or six LARGE BROAD SOFT ROUNDED coral and blush pink petals overlap as a low sculptural spiral cap hugging the crown and back of the head, curling inward toward a single small off-center rosebud whorl above forehead. The spiral must be legible from the FRONT with a few thick cupped petal rims; think adorable stylized partly closed rose wrapping the skull as hair, not a flower sitting on top like a hat. Asymmetric sweeping scalloped petal fringe above eyebrows, two short softly curled petal side locks tucked close to cheeks. One small sage-green leaf nestled near the side of the bud. Restrained low compact silhouette, no high topknot, no punk spikes, no long hair, no huge halo, no added little flowers or stamens, no bow, no accessories. Cute playful clean simple mobile-game 3D render, smooth satin toy material, no pores, no fuzz, no micro veins, no detailed fabric texture. Large readable shapes easy to generate as a fitted 3D Head part. Single head centered and complete with generous margin, warm white studio background, even bright soft light, no text.",
+      "references": [
+        "base-full-front.png"
+      ]
+    },
+    {
+      "id": "neck-scarf-chunky",
+      "prompt": "Edit this exact approved bald Bloom modeling base. Preserve her exact pale pink face/skull, friendly brown eyes looking straight ahead, little closed curved smile, coral pink short slender body, heart belly mark, short limbs and pink hands/feet. Add ONLY ONE NEW BIG CHUNKY WINTER SCARF as a detachable neck wearable. The scarf is deliberately generous and cozy: two thick softly rounded wrapped coils around the neck rest on shoulders, clearly bigger and more voluminous than a narrow little scarf, but wholly below chin and mouth. A broad substantial tail is tossed over viewer's right shoulder and hangs diagonally down the side of upper torso ending at hip height, with five or six large blunt rounded tassels; a second shorter broad end lies across upper chest. Warm cream main color with a few broad dusty-rose knitted bands at tail ends. Large sculpted cable-knit braids form thick soft interlocking loops, readable as simple broad rounded geometry, NOT photorealistic fine wool fibers. Smooth clean toy material, no fuzz, no pores, no noisy texture, no tiny stitches. Scarf has plausible continuous wrap and sits on shoulders, not floating. Keep hands, face and feet clear, don't make torso fat or taller. This is a SCARF only, not a sweater, poncho or coat. Front-facing full character modeling portrait, bald base for easy Tripo segmentation, no hairstyle, no headwear or other clothes. Bright soft even lighting, warm white studio background, gentle ground shadow. Same proportions and charming simple mobile-game 3D style. One complete character centered head to feet with margin, no text.",
+      "references": [
+        "base-full-front.png"
+      ]
+    }
+  ]
+}

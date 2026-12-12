@@ -36,8 +36,11 @@ owning a distinct identity.
   wildcard.
 - Work accounting is kept per variant, never per family.
 - Every gameplay cell MUST be exactly one thing at any moment and MUST never look partially occupied.
-- Every variant MUST be identifiable by at least hue and icon. Two variants of the same family MUST be as easy to tell
-  apart as two unrelated colors.
+- On board cubes a variant MUST be identifiable by hue. Every pair of the palette MUST pass the readability test under
+  normal vision (smallest CIEDE2000 at least 10). Two variants of the same family MUST be as easy to tell apart as two
+  unrelated colors.
+- For colour-vision deficiencies the game MUST offer a symbols mode, off by default, that shows each material's symbol
+  on cubes, pods and places. Icons on cubes are not required.
 - No pair of variants may share a level before it passes the readability tests.
 
 Rationale: Colony Flow-like depth comes from many exact colors. Readability is what keeps that depth fair.
@@ -46,6 +49,9 @@ Rationale: Colony Flow-like depth comes from many exact colors. Readability is w
 
 - The same level definition plus the same sequence of accepted commands MUST produce the same outcome and state hash
   on every device, platform, animation speed and frame rate.
+- Under the live timeline a command carries the model time at which it was accepted, as an integer (microseconds), and
+  "the same sequence of accepted commands" includes those times. Model time advances only by the rules' own steps and
+  by the times the client passes in. Device time MUST NOT enter the rules.
 - The rules live in **one** pure C# implementation with no engine dependencies. The client, solver, generator,
   pipeline and tests all share it.
 - Rules code MUST NOT use:
@@ -124,7 +130,20 @@ Rationale: A long-run, relaxing puzzle keeps players through trust, not pressure
 
 ### VII. Simplicity, Readability and Offline-First
 
-- The product MUST stay strictly flat 2D, calm, minimal and board-dominant.
+- The product MUST stay strictly flat 2D, calm, minimal and board-dominant. Flat 2D means that what the player plays
+  and navigates is drawn from flat 2D pictures at runtime: no 3D scene, camera, model or runtime perspective
+  projection, and no free camera, rotation or zoom-dependent perspective. Depth drawn in the plane (outlines, lips,
+  gloss, shadows) is flat 2D.
+- The board's cubes, the pods and the pieces in the Waiting Slots MAY be drawn as volumetric pictures seen from one
+  fixed tilted viewpoint, as in Colony Flow: foreshortened top faces, front faces where the cell in front is empty,
+  and side faces whose width follows the column's position (left of centre shows the left side, right of centre the
+  right side). The board stays a flat grid of cells for the rules, and hit areas follow the drawn top faces.
+  Navigation screens keep their flat layouts.
+- Pre-rendered 3D illustrations, shown as flat pictures, MAY appear on meta screens: Home, the win and milestone
+  screens, the Wardrobe and the profile. Inside a level they MUST NOT appear, with one exception: a hero's pre-rendered
+  flat frames MAY stand in a level as a figure of a mechanic, such as the hero of the held pod's colour holding the
+  latch's padlock in that pod's place (the product owner, 2026-11-02). They are flat pictures in the plane like the rest of the level,
+  never a 3D scene, model or camera, and they never cover the board.
 - Gameplay uses one-tap input: the player taps pods and never taps target cells.
 - States are shown visually, with minimal text.
 - The product MUST NOT add a level map, a level chooser, garden areas, a room builder or navigation overhead.
@@ -225,4 +244,4 @@ existing content migrates.
 
 Non-compliant changes MUST NOT be merged.
 
-**Version**: 1.0.1 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-09-29
+**Version**: 1.3.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-11-02

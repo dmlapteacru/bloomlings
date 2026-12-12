@@ -1,0 +1,33 @@
+{
+ "picture": "P0916",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|latch|intro|tune",
+   "tune": {
+    "slot": "intro",
+    "t": 0.35,
+    "attempts": 1,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 5
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|latch|intro": {
+   "t": 0.35,
+   "cols": 4,
+   "offset": -1.62,
+   "quick": 1,
+   "at": "2026-11-02"
+  }
+ },
+ "placed": [
+  "P0916-Nlatch-0-intro"
+ ]
+}

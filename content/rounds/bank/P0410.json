@@ -1,0 +1,33 @@
+{
+ "picture": "P0410",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|cells|intro|tune",
+   "tune": {
+    "slot": "intro",
+    "t": 0.6,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 3
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|cells|intro": {
+   "t": 0.6,
+   "cols": 3,
+   "offset": -0.91,
+   "quick": 1,
+   "at": "2026-11-02"
+  }
+ },
+ "placed": [
+  "P0410-Ncells-0-intro"
+ ]
+}

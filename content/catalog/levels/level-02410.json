@@ -1,0 +1,206 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 1460
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 5,
+      "y": 0
+    },
+    {
+      "side": "bottom",
+      "x": 15,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 2410,
+  "mapping": {
+    "leaf": "leaf",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["counted_stack"],
+  "overlays": {
+    "cells": [
+      {
+        "stackCount": 8,
+        "x": 17,
+        "y": 9
+      },
+      {
+        "stackCount": 2,
+        "x": 17,
+        "y": 14
+      },
+      {
+        "stackCount": 5,
+        "x": 6,
+        "y": 21
+      },
+      {
+        "stackCount": 3,
+        "x": 9,
+        "y": 22
+      }
+    ]
+  },
+  "picture": {
+    "id": "raincoat",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 15,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 28,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 27,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 28,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 27,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 28,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p12",
+      "variantId": "wood"
+    },
+    {
+      "count": 18,
+      "id": "p13",
+      "variantId": "wood"
+    },
+    {
+      "count": 16,
+      "id": "p14",
+      "variantId": "wood"
+    },
+    {
+      "count": 16,
+      "id": "p15",
+      "variantId": "wood"
+    },
+    {
+      "count": 15,
+      "id": "p16",
+      "variantId": "wood"
+    },
+    {
+      "count": 16,
+      "id": "p17",
+      "variantId": "wood"
+    },
+    {
+      "count": 16,
+      "id": "p18",
+      "variantId": "wood"
+    },
+    {
+      "count": 18,
+      "id": "p19",
+      "variantId": "wood"
+    },
+    {
+      "count": 15,
+      "id": "p20",
+      "variantId": "flower"
+    },
+    {
+      "count": 15,
+      "id": "p21",
+      "variantId": "flower"
+    },
+    {
+      "count": 8,
+      "id": "p22",
+      "variantId": "flower"
+    },
+    {
+      "count": 8,
+      "id": "p23",
+      "variantId": "flower"
+    },
+    {
+      "count": 16,
+      "id": "p24",
+      "variantId": "flower"
+    },
+    {
+      "count": 19,
+      "id": "p25",
+      "variantId": "leaf"
+    },
+    {
+      "count": 19,
+      "id": "p26",
+      "variantId": "leaf"
+    },
+    {
+      "count": 11,
+      "id": "p27",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "13174630684640098895",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p03", "p05", "p07", "p09", "p11", "p13", "p15", "p17", "p19", "p26"],
+      ["p20", "p21", "p22", "p23", "p24"],
+      ["p02", "p04", "p06", "p08", "p10", "p12", "p14", "p16", "p18", "p25", "p27"]
+    ]
+  }
+}

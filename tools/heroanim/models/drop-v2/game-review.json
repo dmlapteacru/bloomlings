@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "purpose": "Accepted permanent Drop V2 identity; prior trial proof retained for the same current geometry",
+  "baseCommit": "db4b7da98e5e67f350ce9e059422bdd384537417",
+  "runtimeDropPngBytes": 4599103,
+  "previousRuntimeDropPngBytes": 7077657,
+  "items": {
+    "Head": 9,
+    "Face": 1,
+    "Body": 3,
+    "Accessories": 2
+  },
+  "targetedClientTests": {
+    "passed": 22,
+    "failed": 0
+  },
+  "fullClientTests": {
+    "passed": 503,
+    "failed": 9,
+    "knownBaselineFailures": [
+      "ATapOnTheMemberOnTop_WaitsForItsPartner_AndSaysSo",
+      "Level54_HasAPairApart_EachUnderItsColumnsPlusN",
+      "TheGroups_TakeThePaletteInTheirOrder",
+      "TheFreeFrames_AreOwnedFromLevelOne_AndCanBePickedAndShown",
+      "TheWinScreen_StacksSignPictureHeroRewardAndNext",
+      "Replays_ShowEveryChangeInTheRulesOrder_AndEndOnTheRulesState",
+      "TwoQuickTaps_ShowOnTwoPlates_AndTheirWavesPlaySideBySide",
+      "PodGrid_InTheTrayArea_IsTheReferenceGrid",
+      "TheStoneBorder_RingsTheGrid_WithCornersAndRuns"
+    ]
+  },
+  "preview": {
+    "frames": [
+      142,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162
+    ],
+    "shape": "19.5x9",
+    "checks": "OK"
+  },
+  "files": [
+    {
+      "path": "GAME.md",
+      "sha256": "77553cd201027bb0d1b17c48814b5cfc1c43aa336d7050333f7e42eacdd4a807"
+    },
+    {
+      "path": "game-build.json",
+      "sha256": "88869c259aa53b080521afd7f3eec138a6973f1f9f5cb91caefc6fd92faabfc7"
+    },
+    {
+      "path": "game-preview/home-stock.jpg",
+      "sha256": "e7cea75075fda72c6bda52a652067cc22376e9b28a27ddc38da96113ed720c40"
+    },
+    {
+      "path": "game-preview/home-summer.jpg",
+      "sha256": "f0e417cc1cd54c0622bcae6cad794f9f34d0b6b6e984b2dd66245933c9d0a052"
+    },
+    {
+      "path": "game-preview/home-winter.jpg",
+      "sha256": "f525bb6dbac3d29905095df1c73984ff71ab66345a4bc27eb97afe0f21b0dc7f"
+    },
+    {
+      "path": "game-preview/wardrobe-body.jpg",
+      "sha256": "c6b7691a2e8a033f9d744c84db853c56a4b97856a9df9098603c4fc374f6c985"
+    },
+    {
+      "path": "game-preview/wardrobe-head.jpg",
+      "sha256": "33e7ce27323606fdc78f15e5674b5280cbd5092a3ae9df36aec8a8347c64f8f2"
+    },
+    {
+      "path": "../../drop-v2.json",
+      "sha256": "5277e1ce56d094aa6d84e5bfd0d89ce182745e2150bee165187a5c846904658e"
+    },
+    {
+      "path": "../../twig-v2-look.json",
+      "sha256": "aea360af53474712c3a1a4b67fe2f22a695829dd46d1dbcf0070880f1482ef89"
+    },
+    {
+      "path": "../../sprig-v2-look.json",
+      "sha256": "f84d9e2161b93109956b969010f928269a445a0cf7c532fe095e5309abcc732c"
+    },
+    {
+      "path": "../../bloom-v2-look.json",
+      "sha256": "716d77865f0a4d391322371f321c6e482f8ea2e36f5b73bdb38b55f2a38f6ff8"
+    },
+    {
+      "path": "../../drop-v2-look.json",
+      "sha256": "a39cce158d087633dba136fd3247509da5107a5de7fec6fe8e06159e83a3a291"
+    }
+  ]
+}

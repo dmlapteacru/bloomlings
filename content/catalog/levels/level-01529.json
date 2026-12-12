@@ -1,0 +1,252 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 1606
+  },
+  "entries": [
+    {
+      "side": "left",
+      "x": 0,
+      "y": 8
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 1529,
+  "mapping": {
+    "light": "vine",
+    "petal": "violet_bud",
+    "shadow": "moss",
+    "sky": "dew",
+    "wood": "acorn"
+  },
+  "mechanics": ["gate"],
+  "overlays": {
+    "cells": [
+      {
+        "hole": true,
+        "x": 16,
+        "y": 15
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 15
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 16
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 16
+      },
+      {
+        "stone": true,
+        "x": 15,
+        "y": 16
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 16
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 16
+      },
+      {
+        "stone": true,
+        "x": 18,
+        "y": 16
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 17
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 17
+      }
+    ]
+  },
+  "picture": {
+    "id": "pineapple_paper_flight",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 21,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 22,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 19,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 20,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p13",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 19,
+      "id": "p14",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 18,
+      "id": "p15",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 21,
+      "id": "p16",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 14,
+      "id": "p17",
+      "variantId": "acorn"
+    },
+    {
+      "count": 15,
+      "id": "p18",
+      "variantId": "acorn"
+    },
+    {
+      "count": 13,
+      "id": "p19",
+      "variantId": "acorn"
+    },
+    {
+      "count": 16,
+      "id": "p20",
+      "variantId": "acorn"
+    },
+    {
+      "count": 29,
+      "id": "p21",
+      "variantId": "acorn"
+    },
+    {
+      "count": 14,
+      "id": "p22",
+      "variantId": "acorn"
+    },
+    {
+      "count": 17,
+      "id": "p23",
+      "variantId": "acorn"
+    },
+    {
+      "count": 25,
+      "id": "p24",
+      "variantId": "vine"
+    },
+    {
+      "count": 6,
+      "id": "p25",
+      "variantId": "moss"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "7513874976442093059",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 16
+        },
+        {
+          "x": 12,
+          "y": 16
+        },
+        {
+          "x": 11,
+          "y": 17
+        },
+        {
+          "x": 12,
+          "y": 17
+        }
+      ],
+      "condition": {
+        "count": 2,
+        "kind": "clear_count_adjacent"
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "gate",
+      "type": "gate"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12", "p17", "p18", "p19", "p20", "p21", "p22", "p23", "p25"],
+      ["p13", "p14", "p15", "p16", "p24"]
+    ]
+  }
+}

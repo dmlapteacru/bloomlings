@@ -2,17 +2,16 @@
   "finishedLook": {
     "mode": "auto"
   },
-  "height": 10,
+  "height": 13,
   "id": "umbrella_02",
   "legend": {
     "g": "grass",
-    "h": "handle",
     "s": "sky",
     "u": "canopy",
     "v": "rib"
   },
   "review": {
-    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); needs a recognizability review (FR-084, SC-015).",
+    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); approved on import by the automated picture checks (FR-084 as amended).",
     "status": "draft"
   },
   "roles": [
@@ -31,11 +30,6 @@
       "colorGroup": "pink_purple",
       "name": "Ribs",
       "roleId": "rib"
-    },
-    {
-      "colorGroup": "brown_orange",
-      "name": "Handle",
-      "roleId": "handle"
     },
     {
       "colorGroup": "green",
@@ -57,6 +51,6 @@
       "cozy"
     ]
   },
-  "version": 1,
-  "width": 10
+  "version": 2,
+  "width": 12
 }

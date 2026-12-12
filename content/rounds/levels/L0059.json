@@ -1,0 +1,341 @@
+{
+ "level": 59,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "gen": "2026-11-02c",
+ "picture": "P1110",
+ "candidate": "P1110-Nhidden-g1102c-br-0",
+ "recipe": "hidden",
+ "N": 547,
+ "W": 547,
+ "colours": 6,
+ "P": 18,
+ "columns": 3,
+ "linked": 0,
+ "hidden": 2,
+ "random": {
+  "runs": 100,
+  "wins": 76,
+  "share": 0.76,
+  "wilson95": [
+   0.668,
+   0.833
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 17
+   },
+   {
+    "type": "tap",
+    "pod": 13
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 12
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 14
+   },
+   {
+    "type": "tap",
+    "pod": 16
+   },
+   {
+    "type": "tap",
+    "pod": 15
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 56.5
+  }
+ },
+ "fairness": {
+  "checked": 1,
+  "unfair": 0,
+  "unknown": 0,
+  "fair": true,
+  "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 2.78,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 3.3,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 3.8,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 3.94,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.37,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 2,
+  "lastLaunchAtW": 93,
+  "seconds": 237.2
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.11,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  },
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.55,
+   "tight": 0.86
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 59,
+  "title": "Солнечный значок с улыбкой",
+  "subject": "P1110",
+  "w": 35,
+  "h": 35,
+  "rowsBottomFirst": [
+   "#################.#################",
+   "#.................................#",
+   "#................OO...............#",
+   "#...............OOOO..............#",
+   "#..............OOOOO..............#",
+   "#..............OOOOOO.............#",
+   "#.....OOO.....OOOOOOO.....OOO.....#",
+   "#.....OOOOOO.OOYYYYYOO..OOOOO.....#",
+   "#.....OOOOOOOYYYYYYYYYYOOOOOO.....#",
+   "#......OOOOYYYYYYYYYYYYYOOOOO.....#",
+   "#......OOOYYYYYYYYYYYYYYYOOOO.....#",
+   "#......OOYYYYYYYRRRYYYYYYYOO......#",
+   "#......OOYYYYYYRRRRRYYYYYYYO......#",
+   "#......OYYPYYYYRRRRRRYYYPPYO......#",
+   "#....OOOYPPPYYYRRRRRRYYPPPYOOO....#",
+   "#...OOOOYPPPYYYYYYYYYYYPPPPYOOOO..#",
+   "#.OOOOOOYYPCCDDYYYYYYDCCPPYYOOOOO.#",
+   "#.OOOOOOYYYCDDDYYYYYDDDCCYYYOOOOO.#",
+   "#.OOOOOOYYYCDDDDYYYYDDDCCYYYOOOOO.#",
+   "#...OOOOYYYCDDDCYYYYDDDCCYYYOOO...#",
+   "#.....OOYYYCCDCYYYYYCDCCYYYOOO....#",
+   "#......OOYYYCCYYYYYYYCCYYYYO......#",
+   "#.......OYYYYYYYYYYYYYYYYYOO......#",
+   "#......OOOYYYYYYYYYYYYYYYYOO......#",
+   "#......OOOOYYYYYYYYYYYYYOOOO......#",
+   "#.....OOOOOOYYYYYYYYYYYOOOOOO.....#",
+   "#.....OOOOOOOOYYYYYYYOOOOOOOO.....#",
+   "#.....OOOOO...OOOOOOOO..OOOOO.....#",
+   "#.............OOOOOOO.............#",
+   "#..............OOOOO..............#",
+   "#..............OOOOO..............#",
+   "#...............OOOO..............#",
+   "#................OO...............#",
+   "#.................................#",
+   "###################################"
+  ],
+  "entries": [
+   17
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "O",
+    "count": 39
+   },
+   {
+    "color": "O",
+    "count": 39
+   },
+   {
+    "color": "O",
+    "count": 38
+   },
+   {
+    "color": "O",
+    "count": 38
+   },
+   {
+    "color": "O",
+    "count": 38,
+    "mystery": "depth"
+   },
+   {
+    "color": "O",
+    "count": 38
+   },
+   {
+    "color": "Y",
+    "count": 46
+   },
+   {
+    "color": "Y",
+    "count": 46
+   },
+   {
+    "color": "Y",
+    "count": 46
+   },
+   {
+    "color": "Y",
+    "count": 46,
+    "mystery": "depth"
+   },
+   {
+    "color": "Y",
+    "count": 46
+   },
+   {
+    "color": "C",
+    "count": 12
+   },
+   {
+    "color": "C",
+    "count": 12
+   },
+   {
+    "color": "D",
+    "count": 12
+   },
+   {
+    "color": "D",
+    "count": 12
+   },
+   {
+    "color": "P",
+    "count": 19
+   },
+   {
+    "color": "R",
+    "count": 10
+   },
+   {
+    "color": "R",
+    "count": 10
+   }
+  ],
+  "tray": [
+   [
+    17,
+    13,
+    9,
+    5,
+    3,
+    0
+   ],
+   [
+    10,
+    12,
+    11,
+    7,
+    4,
+    2
+   ],
+   [
+    14,
+    16,
+    15,
+    8,
+    6,
+    1
+   ]
+  ],
+  "recipe": "hidden",
+  "difficulty": "Normal"
+ }
+}

@@ -1,6 +1,9 @@
 # 03 — Tile & Target Variant System
 
 **Status:** LOCKED (2026-09-29)
+**Owner amendment · 2026-10-26:** tiles and board objects of new rounds follow [`17_LEVEL_GENERATION_RULES.md`](17_LEVEL_GENERATION_RULES.md) §2 and §8.
+**Revision 2026-10-06 (product owner):** on a big level's icons board a layered tile hides its next layer (§7; spec
+`001` FR-036 as amended).
 
 ## 1. Core rule
 
@@ -82,6 +85,10 @@ Guideline:
 
 Layering creates reveal/dependency, not HP.
 
+Since 2026-10-06 boards of up to 288 cells show the next layer as a small peek, while a big level's board (over 288
+cells, up to 22×28) shows icons only: its layered tiles keep the next layer a surprise until the top layer clears. The
+look is stored in each level, never chosen per device.
+
 ## 8. Stone
 
 Permanent blocker:
@@ -152,3 +159,23 @@ Do not rely on color alone, especially once 6 variants appear in one level.
 Leaf Sprig vs Moss Sprig must be as easy to distinguish as two unrelated colors.
 
 Shared family design must never reduce puzzle readability.
+
+## Owner amendment · 2026-10-26 — level generation rules
+
+- N counts coloured coordinates; hidden cells, cells under shutters or a bud and stack positions count once; holes and
+  the areas of keys, wells, bridges and canal exits do not.
+- Board objects of the approved set: acorn key (in an area without work), wooden shutters (exact-material counter),
+  closed bud (any-material counter), well (deliveries of one material), hidden cells (reveal on an open reachable
+  neighbour), stacks of one material (heights 2–4; grid not over 24×26). Object areas do not overlap.
+- Layered tiles, Stone, Gate, Chest and environmental objects of this document are not in the approved set of 12 types
+  for new rounds (`04_MECHANIC_CATALOG.md`).
+
+## Owner amendment · 2026-10-27 — round materials and cubes (spec 006)
+
+- **Materials.** Round levels use the 16 materials of the round palette, 4 per hero (Лист … Кора), each its own exact
+  target.
+- **Cubes.** Board cubes keep the game's soft cube drawing in the material colour and carry no variant icon.
+- **Readability.** Under normal vision every pair passes CIEDE2000 ≥ 10. Colour-blind players get a symbols mode,
+  off by default, that shows each material's symbol (constitution 1.1.0, principle II).
+- **Sprig bridge.** It crosses a stream: two sites, each buildable once its approach is open. The choice is permanent,
+  and building takes no pod or place.

@@ -1,0 +1,149 @@
+{
+  "boardLook": "peek",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "hard",
+    "score": 3683
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 14,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 30,
+  "mapping": {
+    "leaf": "leaf",
+    "petal": "violet_bud",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["connected_pair"],
+  "picture": {
+    "id": "hanging_flower_terrarium",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 10,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 8,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 9,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 18,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p13",
+      "variantId": "wood"
+    },
+    {
+      "count": 10,
+      "id": "p14",
+      "variantId": "wood"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 9,
+      "id": "p15",
+      "variantId": "wood"
+    },
+    {
+      "count": 15,
+      "id": "p16",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p17",
+      "variantId": "dew"
+    },
+    {
+      "count": 14,
+      "id": "p18",
+      "variantId": "leaf"
+    },
+    {
+      "count": 15,
+      "id": "p19",
+      "variantId": "leaf"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 11,
+      "id": "p20",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 12,
+      "id": "p21",
+      "variantId": "violet_bud"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "14158406582671426128",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p13", "p14", "p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p11", "p12", "p16", "p17", "p21"],
+      ["p15", "p18", "p19"],
+      ["p20"]
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "htmlSHA256": "a6f5cd43db6dc1b7dace13bdf87eb07b43202bb992ace9f9ba8eb15a2bfb9be5",
+  "domWinningPlaythroughs": 30,
+  "responsiveLayouts": 36,
+  "checkpointReloads": 2,
+  "noExternalRequests": true,
+  "noBrowserErrors": true,
+  "exportReplayed": true,
+  "dispatchCountsAndReleaseTimesVerified": true,
+  "releasesBeforeReturnObserved": true,
+  "depthRevealsVerified": 10,
+  "visibleRowsChecked": true,
+  "mysteryCardsSeen": 65,
+  "autoTailAtTailSpeed": 30,
+  "waitingPlacesPackedChecks": 559,
+  "noPortraitsOrSymbolsInNormalPalette": true,
+  "hiddenCheckpointReloads": 1,
+  "limits": [
+    "Browser clock accelerated for QA; these are not human playtest timings."
+  ]
+}

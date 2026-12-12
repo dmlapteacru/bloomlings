@@ -1,0 +1,306 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2607
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 1,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 2020,
+  "mapping": {
+    "leaf": "moss",
+    "petal": "flower",
+    "sky": "dew",
+    "wood": "acorn"
+  },
+  "mechanics": ["environment_2"],
+  "overlays": {
+    "cells": [
+      {
+        "hole": true,
+        "x": 16,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 16,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 17,
+        "y": 13
+      }
+    ]
+  },
+  "picture": {
+    "id": "bobble_hat",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 9,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 12,
+      "id": "p14",
+      "variantId": "dew"
+    },
+    {
+      "count": 10,
+      "id": "p15",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p16",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p17",
+      "variantId": "flower"
+    },
+    {
+      "count": 11,
+      "id": "p18",
+      "variantId": "flower"
+    },
+    {
+      "count": 13,
+      "id": "p19",
+      "variantId": "flower"
+    },
+    {
+      "count": 12,
+      "id": "p20",
+      "variantId": "flower"
+    },
+    {
+      "count": 12,
+      "id": "p21",
+      "variantId": "flower"
+    },
+    {
+      "count": 11,
+      "id": "p22",
+      "variantId": "flower"
+    },
+    {
+      "count": 11,
+      "id": "p23",
+      "variantId": "flower"
+    },
+    {
+      "count": 13,
+      "id": "p24",
+      "variantId": "flower"
+    },
+    {
+      "count": 10,
+      "id": "p25",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p26",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p27",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p28",
+      "variantId": "moss"
+    },
+    {
+      "count": 10,
+      "id": "p29",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p30",
+      "variantId": "moss"
+    },
+    {
+      "count": 13,
+      "id": "p31",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p32",
+      "variantId": "moss"
+    },
+    {
+      "count": 11,
+      "id": "p33",
+      "variantId": "acorn"
+    },
+    {
+      "count": 11,
+      "id": "p34",
+      "variantId": "acorn"
+    },
+    {
+      "count": 9,
+      "id": "p35",
+      "variantId": "flower"
+    },
+    {
+      "count": 9,
+      "id": "p36",
+      "variantId": "flower"
+    },
+    {
+      "count": 5,
+      "id": "p37",
+      "variantId": "moss"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "2721377359727075756",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 16,
+          "y": 12
+        },
+        {
+          "x": 17,
+          "y": 12
+        },
+        {
+          "x": 16,
+          "y": 13
+        },
+        {
+          "x": 17,
+          "y": 13
+        }
+      ],
+      "condition": {
+        "kind": "clear_region",
+        "regionCells": [
+          {
+            "x": 16,
+            "y": 11
+          },
+          {
+            "x": 15,
+            "y": 12
+          },
+          {
+            "x": 16,
+            "y": 10
+          },
+          {
+            "x": 15,
+            "y": 11
+          },
+          {
+            "x": 17,
+            "y": 11
+          }
+        ]
+      },
+      "effect": {
+        "kind": "open_cells"
+      },
+      "id": "statue",
+      "type": "statue"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p06", "p11", "p16", "p22", "p28", "p34"],
+      ["p17", "p18", "p19", "p20", "p21", "p23", "p29", "p35"],
+      ["p02", "p07", "p12", "p24", "p30", "p36"],
+      ["p03", "p08", "p13", "p25", "p31", "p37"],
+      ["p04", "p09", "p14", "p26", "p32"],
+      ["p05", "p10", "p15", "p27", "p33"]
+    ]
+  }
+}

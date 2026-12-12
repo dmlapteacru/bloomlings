@@ -1,0 +1,120 @@
+{
+  "boardLook": "peek",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2562
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 7,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 18,
+  "mapping": {
+    "leaf": "leaf",
+    "petal": "violet_bud",
+    "sky": "dew",
+    "wood": "wood"
+  },
+  "mechanics": ["connected_pair"],
+  "picture": {
+    "id": "quill_ink_bottle",
+    "version": 1
+  },
+  "pods": [
+    {
+      "connectedGroupId": "c1",
+      "count": 15,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "connectedGroupId": "c1",
+      "count": 16,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 16,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 7,
+      "id": "p09",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 7,
+      "id": "p10",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 8,
+      "id": "p11",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 9,
+      "id": "p12",
+      "variantId": "violet_bud"
+    },
+    {
+      "count": 16,
+      "id": "p13",
+      "variantId": "wood"
+    },
+    {
+      "count": 17,
+      "id": "p14",
+      "variantId": "wood"
+    },
+    {
+      "count": 10,
+      "id": "p15",
+      "variantId": "leaf"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "13541008386738242391",
+  "slots": {
+    "count": 5
+  },
+  "tray": {
+    "stacks": [
+      ["p01", "p02", "p04", "p07"],
+      ["p09", "p10", "p11", "p12", "p15"],
+      ["p08", "p05"],
+      ["p03", "p14", "p06", "p13"]
+    ]
+  }
+}

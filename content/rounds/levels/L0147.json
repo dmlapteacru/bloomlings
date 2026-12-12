@@ -1,0 +1,282 @@
+{
+ "level": 147,
+ "cls": "Normal",
+ "intro": null,
+ "breather": true,
+ "gen": "2026-11-05",
+ "picture": "P0037",
+ "candidate": "P0037-Nhidden-g1105-br-s3-2",
+ "recipe": "hidden",
+ "N": 330,
+ "W": 330,
+ "colours": 5,
+ "P": 12,
+ "columns": 3,
+ "linked": 0,
+ "hidden": 2,
+ "random": {
+  "runs": 100,
+  "wins": 78,
+  "share": 0.78,
+  "wilson95": [
+   0.689,
+   0.85
+  ],
+  "cls": "Normal",
+  "borderline": false,
+  "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+  "seedBase": 1
+ },
+ "solution": {
+  "route": [
+   {
+    "type": "tap",
+    "pod": 6
+   },
+   {
+    "type": "tap",
+    "pod": 11
+   },
+   {
+    "type": "tap",
+    "pod": 2
+   },
+   {
+    "type": "tap",
+    "pod": 0
+   },
+   {
+    "type": "tap",
+    "pod": 8
+   },
+   {
+    "type": "tap",
+    "pod": 4
+   },
+   {
+    "type": "tap",
+    "pod": 3
+   },
+   {
+    "type": "tap",
+    "pod": 10
+   },
+   {
+    "type": "tap",
+    "pod": 9
+   },
+   {
+    "type": "tap",
+    "pod": 5
+   },
+   {
+    "type": "tap",
+    "pod": 1
+   },
+   {
+    "type": "tap",
+    "pod": 7
+   }
+  ],
+  "forks": 0,
+  "singleSafe": 0,
+  "unknown": 0,
+  "fast": {
+   "status": "won",
+   "seconds": 35.2
+  }
+ },
+ "fairness": {
+  "checked": 1,
+  "unfair": 0,
+  "unknown": 0,
+  "fair": true,
+  "note": "перестановки материала и числа между скрытыми подами с тем же балансом"
+ },
+ "strategies": {},
+ "rhythm": {
+  "segments": [
+   {
+    "from": 0,
+    "to": 20,
+    "meanFree": 3.23,
+    "minFree": 3,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "meanFree": 2.85,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 2
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "meanFree": 4.16,
+    "minFree": 2,
+    "fullShare": 0,
+    "maxWaiting": 1
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "meanFree": 4.16,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   },
+   {
+    "from": 80,
+    "to": 100,
+    "meanFree": 4.4,
+    "minFree": 4,
+    "fullShare": 0,
+    "maxWaiting": 0
+   }
+  ],
+  "launchesAfter80": 2,
+  "lastLaunchAtW": 95,
+  "seconds": 133.9
+ },
+ "dosePos": null,
+ "checks": {
+  "breather": true,
+  "forced": 0.1,
+  "opening": null,
+  "hold": null,
+  "greedyLoses": null,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.08,
+   "tight": 0.73
+  },
+  "traps": {
+   "links": 0,
+   "traps": 0,
+   "top": 0
+  }
+ },
+ "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+ "definition": {
+  "id": 147,
+  "title": "Медальон",
+  "subject": "P0037",
+  "w": 24,
+  "h": 30,
+  "rowsBottomFirst": [
+   "############.###########",
+   "#......................#",
+   "#.NN.NN..........NN.NN.#",
+   "#.NN.NN..........NN.NN.#",
+   "#..NNNNN........NNNNN..#",
+   "#..NNNNN........NNNNN..#",
+   "#...NNNNN......NNNNN...#",
+   "#...NNNNNOOOOOONNNNN...#",
+   "#....NNOOOOOOOOOONN....#",
+   "#....NOOOYYYYYYOOON....#",
+   "#....OOOYYYYYYYYOOO....#",
+   "#...OOOYYYYYYYYYYOOO...#",
+   "#...OOYYYYYRRYYYYYOO...#",
+   "#..OOYYYYYRRRRYYYYYOO..#",
+   "#..OOYYYYRRRRRRYYYYOO..#",
+   "#..OOYYYRRRRRRRRYYYOO..#",
+   "#..OOYYYRRRRRRRRYYYOO..#",
+   "#..OOYYYYRCCRRRYYYYOO..#",
+   "#..OOYYYYYRCRRYYYYYOO..#",
+   "#...OOYYYYYRRYYYYYOO...#",
+   "#...OOOYYYYYYYYYYOOO...#",
+   "#....OOOYYYYYYYYOOO....#",
+   "#.....OOOYYYYYYOOO.....#",
+   "#......OOOOOOOOOO......#",
+   "#........OOOOOO........#",
+   "#........OO..OO........#",
+   "#........OO..OO........#",
+   "#.........OOOO.........#",
+   "#......................#",
+   "########################"
+  ],
+  "entries": [
+   12
+  ],
+  "capacity": 5,
+  "pods": [
+   {
+    "color": "O",
+    "count": 38,
+    "mystery": "depth"
+   },
+   {
+    "color": "O",
+    "count": 37
+   },
+   {
+    "color": "O",
+    "count": 37
+   },
+   {
+    "color": "Y",
+    "count": 39
+   },
+   {
+    "color": "Y",
+    "count": 39,
+    "mystery": "depth"
+   },
+   {
+    "color": "Y",
+    "count": 38
+   },
+   {
+    "color": "R",
+    "count": 19
+   },
+   {
+    "color": "R",
+    "count": 18
+   },
+   {
+    "color": "C",
+    "count": 3
+   },
+   {
+    "color": "N",
+    "count": 21
+   },
+   {
+    "color": "N",
+    "count": 21
+   },
+   {
+    "color": "N",
+    "count": 20
+   }
+  ],
+  "tray": [
+   [
+    6,
+    11,
+    2,
+    0
+   ],
+   [
+    8,
+    4,
+    3,
+    10
+   ],
+   [
+    9,
+    5,
+    1,
+    7
+   ]
+  ],
+  "recipe": "hidden",
+  "difficulty": "Normal"
+ }
+}

@@ -1,0 +1,440 @@
+{
+ "created": "2026-10-28T22:13:04.558Z",
+ "side": "right",
+ "kind": "any",
+ "cls": "Normal",
+ "recipes": [
+  "bridge"
+ ],
+ "level": 29,
+ "results": [
+  {
+   "source": "P0063",
+   "side": "right",
+   "kind": "any",
+   "cls": "Normal",
+   "recipe": "bridge",
+   "found": true,
+   "seconds": 14,
+   "tried": {
+    "scenes": 1,
+    "candidates": 1
+   },
+   "size": "32×31",
+   "N": 334,
+   "colours": 4,
+   "opts": {
+    "side": "right",
+    "x": "C",
+    "y": "M",
+    "w": "G",
+    "v": "R",
+    "z": ".",
+    "strip": 2,
+    "divider": 1,
+    "bedDepth": 1,
+    "bedBreadth": 3,
+    "bedDepthY": 2,
+    "bedBreadthY": 7,
+    "pad": 0,
+    "margin": 3,
+    "ground": null,
+    "shield": 0,
+    "fill": false
+   },
+   "random": {
+    "share": 0.85,
+    "runs": 100,
+    "wilson95": [
+     0.767,
+     0.907
+    ],
+    "cls": "Normal"
+   },
+   "bridge": {
+    "each": [
+     {
+      "label": "Мостик вправо сверху",
+      "win": true,
+      "share": 0.73
+     },
+     {
+      "label": "Мостик вправо в центре",
+      "win": true,
+      "share": 0.58
+     }
+    ],
+    "gap": 0.15,
+    "better": 0
+   },
+   "bridgeKind": "better",
+   "bridgeSingle": {
+    "each": [
+     true,
+     true
+    ],
+    "offered": [
+     37,
+     23
+    ],
+    "ok": false
+   },
+   "bridgeLoss": null,
+   "forced": 0.17,
+   "opening": null,
+   "pressure": {
+    "stuck": 0.75,
+    "tight": 0.58
+   },
+   "greedyLoses": false,
+   "pods": 10,
+   "columns": 3,
+   "linked": 0,
+   "hidden": 0,
+   "solution": 11,
+   "level": {
+    "id": 1,
+    "title": "Вишенки",
+    "subject": "P0063",
+    "w": 36,
+    "h": 35,
+    "rowsBottomFirst": [
+     "##################.#################",
+     "#..................................#",
+     "#..................................#",
+     "#..................................#",
+     "#..................................#",
+     "#..................................#",
+     "#.......############################",
+     "#.......#MM..............RRRRR...###",
+     "#.......#MM....RRRR....RRRRRRRR..###",
+     "#.......#MM..RRRRRRRR..RRRRRRRRR.###",
+     "#.......#MM.RRRRRRRRRRRRRRRRRRRRR###",
+     "#.......#MM.RRRRRRRRRRRRRRRRRRRRR###",
+     "#......C#MM.RRRRRRRRRRRRRRRRRRRRR###",
+     "#......C#MMRRRRRRRRRRRRRCCRRRRRRR###",
+     "#......C#MMRRRCCRRRRRRRRCCCRRRRRR###",
+     "#.......#MM.RRCCRRRRRRRRRCRRRRRR.###",
+     "#.......#MM.RRCCRRRRRR.RRRRRRRRR.###",
+     "#.......#MM..RRRRRRRRR..RRRRRR...###",
+     "#.......#MM...RRRRRRR.....MM.....###",
+     "#.......####....RRM......MM......###",
+     "#.......####......MM.....MM......###",
+     "#.......#RR.......MMM....MM......###",
+     "#.....GG#RR........MM...MM.......###",
+     "#.....GG#RR........MMM..MM.......###",
+     "#.....GG#RR.........MM..MM.......###",
+     "#.....GG#RR.........MMMMM........###",
+     "#.....GG#RR..........MMMM........###",
+     "#.....GG#RR..........MMMM........###",
+     "#.....GG#RR...........MMMMGGG....###",
+     "#.......#RR...........MMGGMMMG...###",
+     "#.......#RR..............GGGMMM..###",
+     "#.......#RR...............GGGGGG.###",
+     "#.......############################",
+     "#.......##########################.#",
+     "####################################"
+    ],
+    "entries": [
+     18
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "R",
+      "count": 54
+     },
+     {
+      "color": "R",
+      "count": 54
+     },
+     {
+      "color": "R",
+      "count": 53
+     },
+     {
+      "color": "R",
+      "count": 53
+     },
+     {
+      "color": "G",
+      "count": 15
+     },
+     {
+      "color": "G",
+      "count": 14
+     },
+     {
+      "color": "M",
+      "count": 26
+     },
+     {
+      "color": "M",
+      "count": 25
+     },
+     {
+      "color": "M",
+      "count": 25
+     },
+     {
+      "color": "C",
+      "count": 15
+     }
+    ],
+    "tray": [
+     [
+      4,
+      6,
+      3,
+      0
+     ],
+     [
+      8,
+      9,
+      2
+     ],
+     [
+      7,
+      5,
+      1
+     ]
+    ],
+    "recipe": "bridge",
+    "hero": {
+     "id": "sprig-bridge",
+     "choices": [
+      {
+       "cell": 908,
+       "anchor": 907,
+       "label": "Мостик вправо сверху",
+       "dir": "right"
+      },
+      {
+       "cell": 476,
+       "anchor": 475,
+       "label": "Мостик вправо в центре",
+       "dir": "right"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "source": "P0029",
+   "side": "right",
+   "kind": "any",
+   "cls": "Normal",
+   "recipe": "bridge",
+   "found": true,
+   "seconds": 15,
+   "tried": {
+    "scenes": 1,
+    "candidates": 1
+   },
+   "size": "28×29",
+   "N": 335,
+   "colours": 5,
+   "opts": {
+    "side": "right",
+    "x": "G",
+    "y": "A",
+    "z": ".",
+    "strip": 2,
+    "divider": 2,
+    "bedDepth": 2,
+    "bedBreadth": 3,
+    "bedDepthY": 2,
+    "bedBreadthY": 7,
+    "pad": 0,
+    "margin": 3,
+    "ground": null,
+    "shield": 0,
+    "fill": false
+   },
+   "random": {
+    "share": 0.58,
+    "runs": 400,
+    "wilson95": [
+     0.531,
+     0.627
+    ],
+    "cls": "Normal"
+   },
+   "bridge": {
+    "each": [
+     {
+      "label": "Мостик вправо сверху",
+      "win": true,
+      "share": 0.23
+     },
+     {
+      "label": "Мостик вправо в центре",
+      "win": true,
+      "share": 0.63
+     }
+    ],
+    "gap": 0.4,
+    "better": 1
+   },
+   "bridgeKind": "better",
+   "bridgeSingle": {
+    "each": [
+     true,
+     true
+    ],
+    "offered": [
+     10,
+     50
+    ],
+    "ok": false
+   },
+   "bridgeLoss": null,
+   "forced": 0.13,
+   "opening": null,
+   "pressure": {
+    "stuck": 1.22,
+    "tight": 0.84
+   },
+   "greedyLoses": false,
+   "pods": 12,
+   "columns": 3,
+   "linked": 0,
+   "hidden": 0,
+   "solution": 13,
+   "level": {
+    "id": 1,
+    "title": "Жёлудь",
+    "subject": "P0029",
+    "w": 32,
+    "h": 33,
+    "rowsBottomFirst": [
+     "################.###############",
+     "#..............................#",
+     "#..............................#",
+     "#..............................#",
+     "#..............................#",
+     "#..............................#",
+     "#.......########################",
+     "#.......#AA........EE........###",
+     "#.......#AA.......OOOAA......###",
+     "#.......#AA......OOOOOAA.....###",
+     "#.......#AA.....OOOOOOOAA....###",
+     "#.....GG#AA....OOOOOOOOAAA...###",
+     "#.....GG#AA...OOOOOOOOOOAA...###",
+     "#.....GG#AA..OOOOOOOOOOOAAA..###",
+     "#.......#AA..OOOOOOOOOOOAAA..###",
+     "#.......#AA..OOOOOOOOOOOAAA..###",
+     "#.......#AA..OOOOOOOOOOOAAA..###",
+     "#.......#AA..OOOOOOOOOOOAAA..###",
+     "#.......#####OOOOOOOOOOOAAA..###",
+     "#.......#####EEEEEEEEEEEEEEE.###",
+     "#.......#GGEEAAEEAAEEAAEEAAEE###",
+     "#.....AA#GGEEAAEEAAEEAAEEAAEE###",
+     "#.....AA#GGAAEEAAEEAAEEAAEEAA###",
+     "#.....AA#GG.AAEEAAEEAAEEAAEE.###",
+     "#.....AA#GG..EEAAEEAAEEAAEE..###",
+     "#.....AA#GG....AAEEEEAAEE....###",
+     "#.....AA#GG........EE.GGGGMMG###",
+     "#.....AA#GG........EEGGGMMGGG###",
+     "#.......#GG........EEGGMGGGG.###",
+     "#.......#GG.......EE..MGGG...###",
+     "#.......########################",
+     "#.......######################.#",
+     "################################"
+    ],
+    "entries": [
+     16
+    ],
+    "capacity": 5,
+    "pods": [
+     {
+      "color": "G",
+      "count": 23
+     },
+     {
+      "color": "G",
+      "count": 23
+     },
+     {
+      "color": "E",
+      "count": 25
+     },
+     {
+      "color": "E",
+      "count": 25
+     },
+     {
+      "color": "E",
+      "count": 25
+     },
+     {
+      "color": "M",
+      "count": 6
+     },
+     {
+      "color": "A",
+      "count": 37
+     },
+     {
+      "color": "A",
+      "count": 36
+     },
+     {
+      "color": "A",
+      "count": 36
+     },
+     {
+      "color": "O",
+      "count": 33
+     },
+     {
+      "color": "O",
+      "count": 33
+     },
+     {
+      "color": "O",
+      "count": 33
+     }
+    ],
+    "tray": [
+     [
+      6,
+      0,
+      3,
+      4
+     ],
+     [
+      9,
+      11,
+      8,
+      5
+     ],
+     [
+      10,
+      7,
+      2,
+      1
+     ]
+    ],
+    "recipe": "bridge",
+    "hero": {
+     "id": "sprig-bridge",
+     "choices": [
+      {
+       "cell": 776,
+       "anchor": 775,
+       "label": "Мостик вправо сверху",
+       "dir": "right"
+      },
+      {
+       "cell": 392,
+       "anchor": 391,
+       "label": "Мостик вправо в центре",
+       "dir": "right"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

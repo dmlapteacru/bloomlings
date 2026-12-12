@@ -46,10 +46,41 @@ client/*.slnx
 
 # .NET check of the Unity client scripts (client/DotnetCheck)
 client/DotnetCheck/artifacts/
+client/DotnetCheck/obj/
+client/DotnetCheck/bin/
 content/showcase/rejections.json
 client/Assets/StreamingAssets/golden/
 client/Assets/StreamingAssets/golden.meta
+# The build's copy of content/game/rounds/published (CiBuild, Tools/Bloomlings/Import Round Content).
+client/Assets/StreamingAssets/rounds/
+client/Assets/StreamingAssets/rounds.meta
 
 # Temporary .NET Android playtest client (playtest/android)
 playtest/android/bin/
 playtest/android/obj/
+playtest/check/bin/
+playtest/check/obj/
+playtest/tester/bin/
+playtest/tester/obj/
+playtest/preview/bin/
+playtest/preview/obj/
+playtest/preview/out/
+
+# Character art generator (spec 004): build outputs and the review sheet
+tools/artgen/bin/
+tools/artgen/obj/
+tools/artgen/out/
+tools/appicon/bin/
+tools/appicon/obj/
+tools/assetpack/bin/
+tools/assetpack/obj/
+tools/assetpack-check/bin/
+tools/assetpack-check/obj/
+
+# tools/heroanim (npm packages; `npm ci` restores them)
+tools/heroanim/node_modules/
+__pycache__/
+
+# Generated only by a complete local launch installation.
+/content/launch-art/installed-assets.props
+.claude/worktrees/

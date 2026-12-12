@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "path": "tools/heroanim/models/twig-v2/source/TwigHeroV2.zip",
+      "sha256": "1ba395e7ca80c5184ea995eeeeeaf60f9232b48625ddc9026fcb857ba11f9633"
+    },
+    {
+      "path": "tools/heroanim/models/twig-v2/source-manifest.json",
+      "sha256": "12e1d153700e5c0d358a062c6d40fe60673d6803ba9b0ac3112b3e393cf04d01"
+    },
+    {
+      "path": "tools/heroanim/prepare-twig-v2.py",
+      "sha256": "287293bb89a8422537ac8b56ecc776bff6885140a84784a37a7431f1a5361057"
+    },
+    {
+      "path": "tools/heroanim/bake-twig-v2.mjs",
+      "sha256": "e7a6164a1e955f56e93110ee32ffab6009621a434c37d85425c4de21a890e46c"
+    },
+    {
+      "path": "tools/heroanim/twig-v2-look.json",
+      "sha256": "aea360af53474712c3a1a4b67fe2f22a695829dd46d1dbcf0070880f1482ef89"
+    },
+    {
+      "path": "tools/heroanim/models/twig-v2/source/additions-2026-10-17/TwigHeroV2_Glasses.fbx",
+      "sha256": "63f1407770b78b6fb7db4f0d5266b2888d09897eb14e9eb4f0a3f8b98ffd40df"
+    },
+    {
+      "path": "tools/heroanim/models/twig-v2/source/additions-2026-10-17/TwigHeroV2_Jacket.fbx",
+      "sha256": "70aa8afee5ab1e11ce8b0feaa1afa56fc236e9afe5784208f831d3e713df2992"
+    },
+    {
+      "path": "tools/heroanim/models/twig-v2/source/additions-2026-10-17/TwigHeroV2_Coat.fbx",
+      "sha256": "2e02692d93391ff40023622e70c4f20c66bbe3b5d4741f4b20ea9900a73a2a0b"
+    },
+    {
+      "path": "tools/heroanim/models/twig-v2/source/additions-2026-10-17/TwigHeroV2_Overalls.fbx",
+      "sha256": "15e8c5f0b0c4f9727a521fa3c9b920a05c55f4570df1ec702d4d5a3874570f2f"
+    }
+  ],
+  "data": "client/Assets/Bloomlings/UI/Design/TwigV2Data.cs",
+  "dataSha256": "5ab97f35344cd2f06106233d1d08fa0b2c35346161f9e4868d4e494481d55707",
+  "cell": [
+    448,
+    504
+  ],
+  "paddingTop": 96,
+  "encoding": "RGBA8 lossless PNG",
+  "heads": [
+    "none",
+    "PumpkinHat",
+    "BucketHat",
+    "Hair",
+    "HatHair",
+    "Beret",
+    "EarmuffHair",
+    "XmasHat"
+  ],
+  "clothes": [
+    "none",
+    "Jacket",
+    "Coat",
+    "Overalls"
+  ],
+  "icons": [
+    "PumpkinHat",
+    "BucketHat",
+    "Hair",
+    "HatHair",
+    "Beret",
+    "EarmuffHair",
+    "XmasHat",
+    "Glasses",
+    "Scarf",
+    "Jacket",
+    "Coat",
+    "Overalls"
+  ],
+  "outputs": [
+    {
+      "key": "base-none",
+      "file": "twigv2-base-none.png",
+      "crop": [
+        78,
+        109,
+        292,
+        346
+      ],
+      "icon": false,
+      "bytes": 84540,
+      "sha256": "a76c95624e76476a59cf0b7a9196e40cf30ad46969dcdbd8e7c885d7dfb4e68f"
+    },
+    {
+      "key": "base-pumpkinhat",
+      "file": "twigv2-base-pumpkinhat.png",
+      "crop": [
+        78,
+        11,
+        292,
+        444
+      ],
+      "icon": false,
+      "bytes": 123133,
+      "sha256": "ab1aeea5cf32d682bfcafe6fb84e265b9252484cdfdc51eb60f85032d54c1617"
+    },
+    {
+      "key": "base-buckethat",
+      "file": "twigv2-base-buckethat.png",
+      "crop": [
+        61,
+        60,
+        321,
+        395
+      ],
+      "icon": false,
+      "bytes": 108523,
+      "sha256": "6fb1f7fc29784617a0045bededd9afbae16701efc6832cc90508dffbbe8b27b1"
+    },
+    {
+      "key": "base-hair",
+      "file": "twigv2-base-hair.png",
+      "crop": [
+        78,
+        60,
+        292,
+        395
+      ],
+      "icon": false,
+      "bytes": 110906,
+      "sha256": "4a32211a77f631d0170d93050979f812afd989974ea524dd2bfd12ce25bffc56"
+    },
+    {
+      "key": "base-hathair",
+      "file": "twigv2-base-hathair.png",
+      "crop": [
+        78,
+        24,
+        292,
+        431
+      ],
+      "icon": false,
+      "bytes": 115502,
+      "sha256": "9a7c4241264e04eacf24bd0f9cad76af3b1537301ef85425c1afe968af5732ac"
+    },
+    {
+      "key": "base-beret",
+      "file": "twigv2-base-beret.png",
+      "crop": [
+        29,
+        12,
+        375,
+        443
+      ],
+      "icon": false,
+      "bytes": 132887,
+      "sha256": "0e036b6f5a935f93af56002515388f3c060b547408ec67d0cd66e50fae6e326e"
+    },
+    {
+      "key": "base-earmuffhair",
+      "file": "twigv2-base-earmuffhair.png",
+      "crop": [
+        13,
+        38,
+        422,
+        417
+      ],
+      "icon": false,
+      "bytes": 154111,
+      "sha256": "3197f060c960f555ba9ecbe60620d3a35f59df1a8d81df2d35992b4526196652"
+    },
+    {
+      "key": "base-xmashat",
+      "file": "twigv2-base-xmashat.png",
+      "crop": [
+        63,
+        -21,
+        358,
+        476
+      ],
+      "icon": false,
+      "bytes": 144309,
+      "sha256": "4b96bdffb40ca2178b0047e9f89c4c877a720cf764dd0b8742fc5450e2992fcf"
+    },
+    {
+      "key": "clothes-jacket",
+      "file": "twigv2-clothes-jacket.png",
+      "crop": [
+        117,
+        309,
+        214,
+        98
+      ],
+      "icon": false,
+      "bytes": 26456,
+      "sha256": "a3a0f9f6a1746f4ac966f7bf36158409f2dd17871f8ab3f9ef82d42b38326421"
+    },
+    {
+      "key": "clothes-coat",
+      "file": "twigv2-clothes-coat.png",
+      "crop": [
+        124,
+        316,
+        198,
+        103
+      ],
+      "icon": false,
+      "bytes": 22592,
+      "sha256": "eee142482d545e44b52a22e67efdb13bf560b0e2ea88c50d270c7d055e7bca7e"
+    },
+    {
+      "key": "clothes-overalls",
+      "file": "twigv2-clothes-overalls.png",
+      "crop": [
+        136,
+        316,
+        175,
+        114
+      ],
+      "icon": false,
+      "bytes": 24505,
+      "sha256": "95f40cff9a3b574f014158979d75d08b430cfcfcd681fcc060ea8c93ca65eadc"
+    },
+    {
+      "key": "scarf-none",
+      "file": "twigv2-scarf-none.png",
+      "crop": [
+        85,
+        306,
+        232,
+        122
+      ],
+      "icon": false,
+      "bytes": 29362,
+      "sha256": "043694d51a6b4bfdf5847ff3cfb83d46c4606b6f4f68eea99ee4c349787e62fe"
+    },
+    {
+      "key": "scarf-jacket",
+      "file": "twigv2-scarf-jacket.png",
+      "crop": [
+        85,
+        306,
+        232,
+        122
+      ],
+      "icon": false,
+      "bytes": 29280,
+      "sha256": "01ed730ea5085f88a2356dd637c06e722ebf0bf4f433d5cd7ced0f3ca645ded6"
+    },
+    {
+      "key": "scarf-coat",
+      "file": "twigv2-scarf-coat.png",
+      "crop": [
+        85,
+        306,
+        232,
+        122
+      ],
+      "icon": false,
+      "bytes": 29599,
+      "sha256": "24254a9495de9e23b13fed143570cb3d4a13fc06b6e355f17764f6b6152d45c7"
+    },
+    {
+      "key": "scarf-overalls",
+      "file": "twigv2-scarf-overalls.png",
+      "crop": [
+        85,
+        306,
+        232,
+        122
+      ],
+      "icon": false,
+      "bytes": 29554,
+      "sha256": "c90f2025d975b89d6e2a05141f278db8634f9fb36b08b1ca6079053b8154c890"
+    },
+    {
+      "key": "glasses-none",
+      "file": "twigv2-glasses-none.png",
+      "crop": [
+        103,
+        201,
+        243,
+        90
+      ],
+      "icon": false,
+      "bytes": 8763,
+      "sha256": "1b9cb2eba9a03481fdc1bcfb337a24cf9c000f0ebb33c80641c12d0282d5ce97"
+    },
+    {
+      "key": "glasses-pumpkinhat",
+      "file": "twigv2-glasses-pumpkinhat.png",
+      "crop": [
+        103,
+        201,
+        243,
+        90
+      ],
+      "icon": false,
+      "bytes": 8763,
+      "sha256": "1b9cb2eba9a03481fdc1bcfb337a24cf9c000f0ebb33c80641c12d0282d5ce97"
+    },
+    {
+      "key": "glasses-buckethat",
+      "file": "twigv2-glasses-buckethat.png",
+      "crop": [
+        103,
+        201,
+        243,
+        90
+      ],
+      "icon": false,
+      "bytes": 8763,
+      "sha256": "1b9cb2eba9a03481fdc1bcfb337a24cf9c000f0ebb33c80641c12d0282d5ce97"
+    },
+    {
+      "key": "glasses-hair",
+      "file": "twigv2-glasses-hair.png",
+      "crop": [
+        103,
+        201,
+        242,
+        90
+      ],
+      "icon": false,
+      "bytes": 8709,
+      "sha256": "2e9a80566a3c3f7f76981acf7d82dc5c2a6e32cf8420d4f40d5efb22e793e71d"
+    },
+    {
+      "key": "glasses-hathair",
+      "file": "twigv2-glasses-hathair.png",
+      "crop": [
+        103,
+        201,
+        242,
+        90
+      ],
+      "icon": false,
+      "bytes": 8725,
+      "sha256": "92985f05c46d9ccd8ddd3ae0af81f80b551e5c5e3baa7e73ad0727315614dcfa"
+    },
+    {
+      "key": "glasses-beret",
+      "file": "twigv2-glasses-beret.png",
+      "crop": [
+        103,
+        201,
+        243,
+        90
+      ],
+      "icon": false,
+      "bytes": 8763,
+      "sha256": "1b9cb2eba9a03481fdc1bcfb337a24cf9c000f0ebb33c80641c12d0282d5ce97"
+    },
+    {
+      "key": "glasses-earmuffhair",
+      "file": "twigv2-glasses-earmuffhair.png",
+      "crop": [
+        105,
+        201,
+        240,
+        90
+      ],
+      "icon": false,
+      "bytes": 8603,
+      "sha256": "39649699b0aa25db12497cfc6ebdddc7b89cb90a34aff14e0bf4de4d2fd05d3a"
+    },
+    {
+      "key": "glasses-xmashat",
+      "file": "twigv2-glasses-xmashat.png",
+      "crop": [
+        103,
+        201,
+        242,
+        90
+      ],
+      "icon": false,
+      "bytes": 8748,
+      "sha256": "7962a9d301d8b52286144a25ee63758ef5972d980c2b8f6c1fd0b27cee0b17dd"
+    },
+    {
+      "key": "icon-pumpkinhat",
+      "file": "twigv2-icon-pumpkinhat.png",
+      "crop": [
+        44,
+        67,
+        230,
+        175
+      ],
+      "icon": true,
+      "bytes": 40589,
+      "sha256": "31470b213dda2fb51b828f323cc8cfb5b1a1de0de148ed4fb9d2bba66bf604f2"
+    },
+    {
+      "key": "icon-buckethat",
+      "file": "twigv2-icon-buckethat.png",
+      "crop": [
+        44,
+        96,
+        232,
+        117
+      ],
+      "icon": true,
+      "bytes": 21966,
+      "sha256": "d409c67d66a503109b717b216b0a03402ecec20694ca9dd4a61754748fbc8fee"
+    },
+    {
+      "key": "icon-hair",
+      "file": "twigv2-icon-hair.png",
+      "crop": [
+        49,
+        66,
+        226,
+        184
+      ],
+      "icon": true,
+      "bytes": 45055,
+      "sha256": "99e104667cf7611c8ed2f55dc8e2ad7cec6164c6b5bead4e6efcf9913a4316f9"
+    },
+    {
+      "key": "icon-hathair",
+      "file": "twigv2-icon-hathair.png",
+      "crop": [
+        44,
+        51,
+        227,
+        212
+      ],
+      "icon": true,
+      "bytes": 45526,
+      "sha256": "93c797d2afe54e3a230a9f99344dcc7d902f7ed28f779db5a8326643c95aee80"
+    },
+    {
+      "key": "icon-beret",
+      "file": "twigv2-icon-beret.png",
+      "crop": [
+        42,
+        82,
+        234,
+        151
+      ],
+      "icon": true,
+      "bytes": 33762,
+      "sha256": "337b5eddb8c8763689d7ec852566310217feeb62d97a3c852420d15b95519a66"
+    },
+    {
+      "key": "icon-earmuffhair",
+      "file": "twigv2-icon-earmuffhair.png",
+      "crop": [
+        45,
+        94,
+        228,
+        136
+      ],
+      "icon": true,
+      "bytes": 39111,
+      "sha256": "653eaadc11b8e7b4986568f599f70cb8ebe349171788e960266b07df1749cb1f"
+    },
+    {
+      "key": "icon-xmashat",
+      "file": "twigv2-icon-xmashat.png",
+      "crop": [
+        45,
+        57,
+        224,
+        200
+      ],
+      "icon": true,
+      "bytes": 47879,
+      "sha256": "6451e5fe0bc44dab4a5cb930c0e36d6dae33d9a722e9d46587fea946d4a3b84a"
+    },
+    {
+      "key": "icon-glasses",
+      "file": "twigv2-icon-glasses.png",
+      "crop": [
+        48,
+        121,
+        231,
+        86
+      ],
+      "icon": true,
+      "bytes": 8333,
+      "sha256": "416db9dbbb8a0a4943319474eb132a4e8205c91d4fe368c870ab4ae8f2a71a2b"
+    },
+    {
+      "key": "icon-scarf",
+      "file": "twigv2-icon-scarf.png",
+      "crop": [
+        34,
+        86,
+        243,
+        149
+      ],
+      "icon": true,
+      "bytes": 38832,
+      "sha256": "c2df07b763014633e3e3b024cce22f2f48d4f1fd2ce58f152669cdd4b781bd54"
+    },
+    {
+      "key": "icon-jacket",
+      "file": "twigv2-icon-jacket.png",
+      "crop": [
+        49,
+        89,
+        227,
+        131
+      ],
+      "icon": true,
+      "bytes": 37649,
+      "sha256": "0646584153a6ceaf94e45044beb4328295d05a7a3c03233359fd802a19a00901"
+    },
+    {
+      "key": "icon-coat",
+      "file": "twigv2-icon-coat.png",
+      "crop": [
+        48,
+        90,
+        229,
+        134
+      ],
+      "icon": true,
+      "bytes": 35963,
+      "sha256": "a046bb56202ff0e05c6aa2bbb07af340706f2fda481db30038d800672c7b4583"
+    },
+    {
+      "key": "icon-overalls",
+      "file": "twigv2-icon-overalls.png",
+      "crop": [
+        50,
+        80,
+        228,
+        158
+      ],
+      "icon": true,
+      "bytes": 44821,
+      "sha256": "04820b8e8278d51ee454809338caa0a50ac5e430860fd8ff0bed7bf319d8e298"
+    }
+  ]
+}

@@ -55,6 +55,14 @@ namespace Bloomlings.Client.Services.Save
     {
         private static readonly string[] BoosterNames = { "extraSlot", "shuffle", "return", "bloomBurst" };
 
+        /// <summary>
+        /// The heroes' family outfit slots of the removed 3D-hero Wardrobe (2026-12-09, no save migration): an older save
+        /// that still holds them reads without them, and they are never written.
+        /// </summary>
+        private static readonly string[] RemovedOutfitOwners = { "sprig", "bloom", "drop", "twig" };
+
+        private static readonly string[] CosmeticsOwners = { CosmeticsData.ProfileOwner, CosmeticsData.BoardOwner, "sprig", "bloom", "drop", "twig" };
+
         public static PlayerSave Read(string json, SaveMigrations? migrations = null) =>
             Read(JsonDoc.ParseObject(json, "save"), migrations);
 
@@ -62,7 +70,7 @@ namespace Bloomlings.Client.Services.Save
         {
             JObject root = (migrations ?? SaveMigrations.Default).Apply(document);
             const string p = "";
-            JsonDoc.AllowOnly(root, p, "schemaVersion", "localPlayerId", "linkedIdentity", "deviceId", "updatedAt", "progression", "wallet", "purchases", "boosters", "unlocks", "milestones", "cosmetics", "daily", "collection", "settings", "stats");
+            JsonDoc.AllowOnly(root, p, "schemaVersion", "localPlayerId", "linkedIdentity", "deviceId", "updatedAt", "progression", "wallet", "purchases", "boosters", "unlocks", "milestones", "cosmetics", "daily", "collection", "settings", "stats", "profile", "album", "cloudOwnerId", "cloudBaseHash", "serverEconomyOwnerId");
 
             var save = new PlayerSave
             {
@@ -70,6 +78,16 @@ namespace Bloomlings.Client.Services.Save
                 LocalPlayerId = JsonDoc.String(JsonDoc.Required(root, p, "localPlayerId"), "localPlayerId"),
                 UpdatedAt = JsonDoc.String(JsonDoc.Required(root, p, "updatedAt"), "updatedAt"),
             };
+
+            save.CloudOwnerId = OptionalString(root, p, "cloudOwnerId");
+            save.CloudBaseHash = OptionalString(root, p, "cloudBaseHash");
+            save.ServerEconomyOwnerId = OptionalString(root, p, "serverEconomyOwnerId");
+            if (save.ServerEconomyOwnerId != null && (string.IsNullOrWhiteSpace(save.ServerEconomyOwnerId) || save.ServerEconomyOwnerId != save.CloudOwnerId))
+                throw new ContentFormatException("serverEconomyOwnerId", "must match the bound cloud owner");
+            if (save.CloudOwnerId != null && string.IsNullOrWhiteSpace(save.CloudOwnerId))
+                throw new ContentFormatException("cloudOwnerId", "owner cannot be blank");
+            if (save.CloudBaseHash != null && (save.CloudOwnerId == null || !System.Text.RegularExpressions.Regex.IsMatch(save.CloudBaseHash, "^[a-f0-9]{64}$")))
+                throw new ContentFormatException("cloudBaseHash", "requires an owner and a SHA-256 fingerprint");
 
             JToken? linked = JsonDoc.Optional(root, "linkedIdentity");
             if (linked != null)
@@ -130,17 +148,35 @@ namespace Bloomlings.Client.Services.Save
             }
 
             JObject equipped = JsonDoc.Object(JsonDoc.Required(cosmetics, "cosmetics", "equipped"), "cosmetics.equipped");
-            JsonDoc.AllowOnly(equipped, "cosmetics.equipped", "sprig", "bloom", "drop", "twig");
-            foreach (JProperty family in equipped.Properties())
+            JsonDoc.AllowOnly(equipped, "cosmetics.equipped", CosmeticsOwners);
+            foreach (JProperty owner in equipped.Properties())
             {
-                save.Cosmetics.Equipped[family.Name] = JsonDoc.String(family.Value, "cosmetics.equipped." + family.Name);
+                string path = "cosmetics.equipped." + owner.Name;
+                if (Array.IndexOf(RemovedOutfitOwners, owner.Name) >= 0)
+                {
+                    continue;
+                }
+
+                JObject slots = JsonDoc.Object(owner.Value, path);
+                JsonDoc.AllowOnly(slots, path, CosmeticsData.KindsOf(owner.Name));
+                foreach (JProperty slot in slots.Properties())
+                {
+                    save.Cosmetics.Equipped[CosmeticsData.Slot(owner.Name, slot.Name)] = JsonDoc.String(slot.Value, JsonDoc.Join(path, slot.Name));
+                }
             }
 
-            JObject daily = Obj(root, "daily", "rewardLastClaimUtcDate", "rewardStreak", "challengeLastCompletedUtcDate");
+            JObject daily = Obj(root, "daily", "rewardLastClaimUtcDate", "rewardStreak", "rewardClaimed", "rewardSeenUtcDate", "challengeLastCompletedUtcDate", "freeBoosterAdUtcDate");
             save.Daily.RewardLastClaimUtcDate = OptionalString(daily, "daily", "rewardLastClaimUtcDate");
             JToken? streak = JsonDoc.Optional(daily, "rewardStreak");
             save.Daily.RewardStreak = streak == null ? 0 : JsonDoc.Int(streak, "daily.rewardStreak", min: 0);
+
+            // The Daily Reward's steps of its last claim's day (FR-055 as amended on 2026-10-09): a save from before the
+            // steps had one claim that day, step 1.
+            JToken? steps = JsonDoc.Optional(daily, "rewardClaimed");
+            save.Daily.RewardClaimed = steps != null ? JsonDoc.Int(steps, "daily.rewardClaimed", min: 0, max: 5) : save.Daily.RewardLastClaimUtcDate != null ? 1 : 0;
+            save.Daily.RewardSeenUtcDate = OptionalString(daily, "daily", "rewardSeenUtcDate");
             save.Daily.ChallengeLastCompletedUtcDate = OptionalString(daily, "daily", "challengeLastCompletedUtcDate");
+            save.Daily.FreeBoosterAdUtcDate = OptionalString(daily, "daily", "freeBoosterAdUtcDate");
 
             JArray collection = JsonDoc.Array(JsonDoc.Required(root, p, "collection"), "collection");
             for (int i = 0; i < collection.Count; i++)
@@ -155,12 +191,36 @@ namespace Bloomlings.Client.Services.Save
                     JsonDoc.Int(JsonDoc.Required(entry, path, "levelNumber"), JsonDoc.Join(path, "levelNumber"), min: 1)));
             }
 
-            JObject settings = Obj(root, "settings", "music", "sfx", "haptics", "speed2x", "language");
+            JObject settings = Obj(root, "settings", "music", "sfx", "haptics", "speed2x", "symbols", "walkers", "homePetals", "homePetalsOn", "language");
             save.Settings.Music = JsonDoc.Bool(JsonDoc.Required(settings, "settings", "music"), "settings.music");
             save.Settings.Sfx = JsonDoc.Bool(JsonDoc.Required(settings, "settings", "sfx"), "settings.sfx");
             save.Settings.Haptics = JsonDoc.Bool(JsonDoc.Required(settings, "settings", "haptics"), "settings.haptics");
             save.Settings.Speed2x = JsonDoc.Bool(JsonDoc.Required(settings, "settings", "speed2x"), "settings.speed2x");
+            // The symbols mode (spec 006 FR-047) is optional: older saves have none, and it is off by default.
+            JToken? symbols = JsonDoc.Optional(settings, "symbols");
+            save.Settings.Symbols = symbols != null && JsonDoc.Bool(symbols, "settings.symbols");
+            // The walkers (the owner, 2026-11-04) are optional: older saves have none, and an unknown value reads as classic.
+            string? walkers = OptionalString(settings, "settings", "walkers");
+            save.Settings.Walkers = walkers == "creatures" || walkers == "heroes" ? walkers : "classic";
+            // homePetals and homePetalsOn (Home's falling petals' switch, removed with the petals by the owner on
+            // 2026-10-06) are accepted in older saves and ignored.
             save.Settings.Language = OptionalString(settings, "settings", "language") ?? "en";
+
+            JToken? profile = JsonDoc.Optional(root, "profile");
+            if (profile != null)
+            {
+                JObject fields = JsonDoc.Object(profile, "profile");
+                JsonDoc.AllowOnly(fields, "profile", "name", "joinedAt");
+                save.Profile.Name = OptionalString(fields, "profile", "name");
+                save.Profile.JoinedAt = OptionalString(fields, "profile", "joinedAt");
+            }
+
+            // The Scene Album (spec 007) is optional: older saves have none, and a player who never opened it writes none.
+            JToken? album = JsonDoc.Optional(root, "album");
+            if (album != null)
+            {
+                ReadAlbum(MigrateAlbum(JsonDoc.Object(album, "album")), save.Album);
+            }
 
             JToken? stats = JsonDoc.Optional(root, "stats");
             if (stats != null)
@@ -230,7 +290,15 @@ namespace Bloomlings.Client.Services.Save
             var equipped = new JObject();
             foreach (KeyValuePair<string, string> pair in save.Cosmetics.Equipped)
             {
-                equipped[pair.Key] = pair.Value;
+                int dot = pair.Key.IndexOf('.');
+                string owner = pair.Key.Substring(0, dot);
+                if (!(equipped[owner] is JObject slots))
+                {
+                    slots = new JObject();
+                    equipped[owner] = slots;
+                }
+
+                slots[pair.Key.Substring(dot + 1)] = pair.Value;
             }
 
             var collection = new JArray();
@@ -249,7 +317,10 @@ namespace Bloomlings.Client.Services.Save
             {
                 ["rewardLastClaimUtcDate"] = save.Daily.RewardLastClaimUtcDate,
                 ["rewardStreak"] = save.Daily.RewardStreak,
+                ["rewardClaimed"] = save.Daily.RewardClaimed,
+                ["rewardSeenUtcDate"] = save.Daily.RewardSeenUtcDate,
                 ["challengeLastCompletedUtcDate"] = save.Daily.ChallengeLastCompletedUtcDate,
+                ["freeBoosterAdUtcDate"] = save.Daily.FreeBoosterAdUtcDate,
             };
 
             var root = new JObject
@@ -289,6 +360,22 @@ namespace Bloomlings.Client.Services.Save
                 },
             };
 
+            if (save.Settings.Symbols)
+            {
+                // Written only while on, so saves without the symbols mode stay as they were (spec 006 FR-047).
+                ((JObject)root["settings"]!)["symbols"] = true;
+            }
+
+            if (save.Settings.Walkers == "creatures" || save.Settings.Walkers == "heroes")
+            {
+                // Written only when not classic, so older saves and classic players' saves stay as they were.
+                ((JObject)root["settings"]!)["walkers"] = save.Settings.Walkers;
+            }
+
+            if (save.CloudOwnerId != null) root["cloudOwnerId"] = save.CloudOwnerId;
+            if (save.ServerEconomyOwnerId != null) root["serverEconomyOwnerId"] = save.ServerEconomyOwnerId;
+            if (save.CloudBaseHash != null) root["cloudBaseHash"] = save.CloudBaseHash;
+
             if (save.LinkedIdentity != null)
             {
                 root["linkedIdentity"] = save.LinkedIdentity;
@@ -297,6 +384,44 @@ namespace Bloomlings.Client.Services.Save
             if (save.DeviceId != null)
             {
                 root["deviceId"] = save.DeviceId;
+            }
+
+            if (save.Profile.Name != null || save.Profile.JoinedAt != null)
+            {
+                var profile = new JObject();
+                if (save.Profile.Name != null)
+                {
+                    profile["name"] = save.Profile.Name;
+                }
+
+                if (save.Profile.JoinedAt != null)
+                {
+                    profile["joinedAt"] = save.Profile.JoinedAt;
+                }
+
+                root["profile"] = profile;
+            }
+
+            if (!save.Album.IsEmpty)
+            {
+                var seen = new JObject();
+                foreach (KeyValuePair<string, SortedSet<string>> scene in save.Album.Seen)
+                {
+                    seen[scene.Key] = new JArray(ToObjects(scene.Value));
+                }
+
+                var album = new JObject
+                {
+                    ["version"] = AlbumData.CurrentVersion,
+                    ["claimed"] = new JArray(ToObjects(save.Album.Claimed)),
+                    ["seen"] = seen,
+                };
+                if (save.Album.LastViewed != null)
+                {
+                    album["lastViewed"] = save.Album.LastViewed;
+                }
+
+                root["album"] = album;
             }
 
             if (save.Stats.Counters.Count > 0 || save.Stats.Groups.Count > 0)
@@ -389,6 +514,42 @@ namespace Bloomlings.Client.Services.Save
             ["return"] = grant.Return,
             ["bloomBurst"] = grant.BloomBurst,
         };
+
+        /// <summary>
+        /// The <c>album</c> section's own forward migrations (spec 007): version n to n + 1 until
+        /// <see cref="AlbumData.CurrentVersion"/>. Version 1 is the first, so there is no step yet; a section newer than this
+        /// app is refused, as a newer save is.
+        /// </summary>
+        internal static JObject MigrateAlbum(JObject album)
+        {
+            int version = JsonDoc.Int(JsonDoc.Required(album, "album", "version"), "album.version", min: 1);
+            if (version > AlbumData.CurrentVersion)
+            {
+                throw new ContentFormatException("album.version", $"album version {version} is newer than this app ({AlbumData.CurrentVersion})");
+            }
+
+            return album;
+        }
+
+        private static void ReadAlbum(JObject album, AlbumData data)
+        {
+            JsonDoc.AllowOnly(album, "album", "version", "claimed", "seen", "lastViewed");
+            foreach (string scene in UniqueStrings(album, "album", "claimed"))
+            {
+                data.Claimed.Add(scene);
+            }
+
+            foreach (JProperty scene in JsonDoc.Object(JsonDoc.Required(album, "album", "seen"), "album.seen").Properties())
+            {
+                JArray items = JsonDoc.Array(scene.Value, "album.seen." + scene.Name);
+                for (int i = 0; i < items.Count; i++)
+                {
+                    data.MarkSeen(scene.Name, JsonDoc.String(items[i], JsonDoc.Index("album.seen." + scene.Name, i)));
+                }
+            }
+
+            data.LastViewed = OptionalString(album, "album", "lastViewed");
+        }
 
         private static JObject Obj(JObject root, string name, params string[] allowed)
         {

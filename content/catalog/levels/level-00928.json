@@ -1,0 +1,304 @@
+{
+  "boardLook": "icons",
+  "definitionVersion": 2,
+  "difficulty": {
+    "class": "normal",
+    "score": 2612
+  },
+  "entries": [
+    {
+      "side": "bottom",
+      "x": 11,
+      "y": 0
+    }
+  ],
+  "generatorVersion": "gen-1.6.0",
+  "levelNumber": 928,
+  "mapping": {
+    "light": "vine",
+    "petal": "flower",
+    "shadow": "moss",
+    "sky": "dew"
+  },
+  "mechanics": ["chest"],
+  "overlays": {
+    "cells": [
+      {
+        "stone": true,
+        "x": 9,
+        "y": 11
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 11
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 11
+      },
+      {
+        "hole": true,
+        "x": 13,
+        "y": 11
+      },
+      {
+        "stone": true,
+        "x": 10,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 13,
+        "y": 12
+      },
+      {
+        "hole": true,
+        "x": 11,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 12,
+        "y": 13
+      },
+      {
+        "hole": true,
+        "x": 13,
+        "y": 13
+      }
+    ]
+  },
+  "picture": {
+    "id": "binoculars_crystal_cave",
+    "version": 1
+  },
+  "pods": [
+    {
+      "count": 22,
+      "id": "p01",
+      "variantId": "dew"
+    },
+    {
+      "count": 11,
+      "id": "p02",
+      "variantId": "dew"
+    },
+    {
+      "count": 13,
+      "id": "p03",
+      "variantId": "dew"
+    },
+    {
+      "count": 22,
+      "id": "p04",
+      "variantId": "dew"
+    },
+    {
+      "count": 23,
+      "id": "p05",
+      "variantId": "dew"
+    },
+    {
+      "count": 23,
+      "id": "p06",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p07",
+      "variantId": "dew"
+    },
+    {
+      "count": 23,
+      "id": "p08",
+      "variantId": "dew"
+    },
+    {
+      "count": 24,
+      "id": "p09",
+      "variantId": "dew"
+    },
+    {
+      "count": 23,
+      "id": "p10",
+      "variantId": "dew"
+    },
+    {
+      "count": 21,
+      "id": "p11",
+      "variantId": "dew"
+    },
+    {
+      "count": 23,
+      "id": "p12",
+      "variantId": "dew"
+    },
+    {
+      "count": 23,
+      "id": "p13",
+      "variantId": "dew"
+    },
+    {
+      "count": 15,
+      "id": "p14",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p15",
+      "variantId": "moss"
+    },
+    {
+      "count": 15,
+      "id": "p16",
+      "variantId": "moss"
+    },
+    {
+      "count": 17,
+      "id": "p17",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p18",
+      "variantId": "moss"
+    },
+    {
+      "count": 17,
+      "id": "p19",
+      "variantId": "moss"
+    },
+    {
+      "count": 14,
+      "id": "p20",
+      "variantId": "moss"
+    },
+    {
+      "count": 16,
+      "id": "p21",
+      "variantId": "moss"
+    },
+    {
+      "count": 12,
+      "id": "p22",
+      "variantId": "vine"
+    },
+    {
+      "count": 13,
+      "id": "p23",
+      "variantId": "vine"
+    },
+    {
+      "count": 23,
+      "id": "p24",
+      "variantId": "vine"
+    },
+    {
+      "count": 13,
+      "id": "p25",
+      "variantId": "flower"
+    },
+    {
+      "count": 15,
+      "id": "p26",
+      "variantId": "flower"
+    },
+    {
+      "count": 18,
+      "id": "p27",
+      "variantId": "dew"
+    },
+    {
+      "count": 17,
+      "id": "p28",
+      "variantId": "dew"
+    }
+  ],
+  "rewardProfile": "standard",
+  "seed": "12365178650843805092",
+  "slots": {
+    "count": 5
+  },
+  "specials": [
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 11
+        },
+        {
+          "x": 12,
+          "y": 11
+        },
+        {
+          "x": 13,
+          "y": 11
+        },
+        {
+          "x": 11,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 12
+        },
+        {
+          "x": 13,
+          "y": 12
+        },
+        {
+          "x": 11,
+          "y": 13
+        },
+        {
+          "x": 12,
+          "y": 13
+        },
+        {
+          "x": 13,
+          "y": 13
+        }
+      ],
+      "condition": {
+        "count": 11,
+        "kind": "clear_count_adjacent"
+      },
+      "effect": {
+        "cells": [
+          {
+            "x": 9,
+            "y": 11
+          },
+          {
+            "x": 10,
+            "y": 12
+          }
+        ],
+        "kind": "remove_stones"
+      },
+      "id": "chest",
+      "type": "chest"
+    }
+  ],
+  "tray": {
+    "stacks": [
+      ["p01", "p05", "p09", "p13", "p17", "p21"],
+      ["p22", "p23", "p24", "p25", "p26"],
+      ["p02", "p06", "p10", "p14", "p18", "p27"],
+      ["p03", "p07", "p11", "p15", "p19", "p28"],
+      ["p04", "p08", "p12", "p16", "p20"]
+    ]
+  }
+}

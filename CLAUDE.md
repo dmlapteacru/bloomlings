@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 5 Waiting Slots. Bloomlings then automatically clear reachable board tiles of the pod's exact
 target variant. The level is lost when the slots jam. There are 4 character families (Sprig,
 Bloom, Drop, Twig) and 8 exact target variants at launch (Leaf/Moss, Flower/Violet Bud,
-Water/Dew, Wood/Acorn). Progression is a linear sequence of 5000+ levels, with no map.
+Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expansion and no map.
 
 ## Current stage: implementation of spec 001 (development gate open)
 
@@ -17,9 +17,9 @@ Water/Dew, Wood/Acorn). Progression is a linear sequence of 5000+ levels, with n
   how it paces new levels and mechanics, and how simple and convenient its screen and level
   layouts are.
 - **Design docs: `product/` v0.5** (LOCKED on 2026-09-29, see `specs/001-core-game-mvp/gate.md`). `LOCKED_CONCEPT_v0.5.md` is the summary,
-  and `01`–`15` are the detailed documents: rules, tray/buffer, tiles and variants, mechanics,
+  and `01`–`17` are the detailed documents: rules, tray/buffer, tiles and variants, mechanics,
   level structure, generator/solver, difficulty, meta, boosters, economy, UX, art, unlock
-  roadmap, MVP scope and technical architecture. `CONCEPT.md` is the original v0.1 vision. Treat
+  roadmap, MVP scope, technical architecture, mechanics readability (16) and the level generation rules (17). `CONCEPT.md` is the original v0.1 vision. Treat
   the docs as the current design direction, not as immutable rules, and flag any conflicts to
   the user.
 - **Consolidated requirements: `specs/001-core-game-mvp/spec.md`.** Do not implement gameplay
@@ -27,6 +27,73 @@ Water/Dew, Wood/Acorn). Progression is a linear sequence of 5000+ levels, with n
 - **Implementation plan: `specs/001-core-game-mvp/plan.md`** (+ `research.md`, `data-model.md`,
   `contracts/`, `quickstart.md`): monorepo `core/` (pure C# rules, solver, generator, pipeline CLI),
   `client/` (Unity 6.3 LTS), `content/`, `backend/`.
+- **Level generation rules (owner, 2026-10-26): `product/17_LEVEL_GENERATION_RULES.md`.** The single regulation for
+  generating new rounds (base version v8). Where older docs, spec 001 or the notes below on boards, difficulty schedule,
+  stacks and picture approval differ, 17 wins for new rounds. Its process §13 is split into two skills:
+  `bloomlings-round-pictures` draws pictures numbered in sequence (a new batch continues after the last number; a
+  rejected picture keeps its number). The owner approves them on a numbered contact sheet.
+  What to draw comes from the theme catalog `product/design/Bloomlings-picture-theme-catalog.md` (v0.2: 50 families, 24
+  directions, memes and trends, rights checks for franchises; pictures carry its tags `family`, `direction`, `device`,
+  `subject`, `source`, listed in `tools/rounds/themes.json`).
+  How a picture looks and is counted is the skill `bloomlings-board-picture` (the owner's brief: one object, flat
+  colour areas, empty space round the silhouette or, where it belongs, the subject's natural environment, a verified matrix
+  checked by `pictures.mjs verify`). Approved pictures
+  live in one place, `content/rounds/approved/` (generated): `locked/` for levels 1–3, `pool/` for all others, which are
+  interchangeable between rounds (a picture's number is no level). Each picture's code `P####` is free or in a round
+  (`usedBy`, read from `content/rounds/levels/`; `pictures.mjs status`).
+  Since 2026-10-27 levels come in waves of 50 led by the skill `bloomlings-round-wave` (`tools/rounds/rounds.mjs plan/run/review`;
+  17 §13: pictures ordered by the wave plan, mostly SVG drafts through `svg2cells.mjs` and `screen.mjs`, every picture
+  approved on a sheet; quality layers A mandatory, B `content/rounds/quality.json`, C the owner's sample of ~10; the owner's
+  notes log `content/rounds/owner-notes.md`).
+  `bloomlings-round-levels` builds approved pictures into solved levels, measures the class with the §5 random test
+  (100 runs, 400 when the Wilson interval crosses a border) and places them by the calendar: every 15th level Super
+  Hard, other multiples of 5 Hard, the rest Normal. Leftovers stay in `content/rounds/bank/`; empty positions go to
+  `content/rounds/needs.json` for new pictures. Tools: `tools/rounds/` (`pictures.mjs`, `levels.mjs`, `measure.mjs`,
+  `engine.mjs`: pilot v9 rules with the §8 link rule). The behaviour of the 12 types is in the full catalog `product/design/Bloomlings-gameplay-mechanics.md`. Only mechanics the round engine plays may be used. Today these
+  are hidden pods, links, the Sprig bridge, hidden cells (`cells`, introduced on L51/L53 without a popup; never with hidden
+  pods) and the latch with its key (`latch`, `latches` of `round-level.v1`, introduced on L61/L63 with an
+  explanation popup and a reminder; spec 006 FR-068; the owner's look of 2026-11-02: while closed the held pod is not
+  drawn and the hero of its colour (Sprig, Bloom, Drop or Twig, in its stock look; Twig for a hidden pod) stands in
+  its place holding a padlock in that colour (`RoundLook.LatchFamily`, `HeroFit`, `LatchHeroView`); the key in the same
+  colour stands upright on its tip, hovering over its cell and turning; on `latchOpen` it flies to the keyhole, the
+  padlock opens and the hero steps aside, `LatchOpenUs` 0.9 s), the Drop water channel (`canal`, `board.channel`, introduced on
+  L101/L103 with a popup and a reminder; spec 006 FR-069) and the Twig wooden shutters (`shutters`, `board.shutters`, on
+  L121/L123; FR-070). The owner's look of 2026-11-05 (the mock's channel A and shutters B, stills in
+  `product/previews/channel-shutters-game-2026-11-05/`, preview frames 277–283 on dev levels) lives in the kit's
+  `ChannelLook` / `ShutterLook` (pictures `ChannelRaster`, `ShutterRaster`; Unity's `ChannelView`, `ShutterView`): the channel
+  over the cubes, both routes dotted and the cream stone wells still until `channelReady`, then both exits breathing in the
+  glow ring and taking the tap that commits `channel exit=i` (no pause), the chosen route a stream in cream stone banks and
+  its riders bubbles of their colour (`RoundWalk.RideUs`, the walk between the rides); a shutter a crate lid of slats drawn
+  after the cubes of its bottom row with the pods' cube as a tag on a nail counting down (`RoundAnimator.ShutterLeft`), the
+  slats popping off with dust and leaves at `shutterOpen`; later types need engine and pilot work first.
+- **Round levels in the game (spec 006, `specs/006-round-levels-in-game/`).** The game's rules are the round engine's,
+  ported to `core/src/Bloomlings.Core/Rounds/` (`RoundTimeline` with integer µs model time, `RoundRules`,
+  `RoundBoosters` in live time, `RoundEvents`, `RoundRandomPolicy`, `RoundSolver`, `RoundLevelValidator`); the JS
+  engine in `tools/rounds/engine/` stays the reference and is fingerprinted in every level. A confirmed wave moves in
+  with the skill `bloomlings-round-transfer`: `rounds.mjs confirm`, `tools/rounds/export.mjs` (levels, pictures,
+  proofs and reference conformance fixtures), then `rounds import / validate / diff / publish` in the pipeline.
+  `rounds validate` replays every saved solution, random game and owner attempt in C# against the fixtures and refuses
+  any difference; never edit a fixture by hand. The game's round content is `content/game/rounds/` (`levels`,
+  `pictures`, `proofs`, `conformance`, `published` for the clients, `transfers.jsonl`). The playtest and Unity play
+  round levels only (`RoundPlay`, `RoundAnimator`, `RoundBoardLayout`, `LinkTube` in the kit; Daily off, "new levels
+  soon" after the last level). Cubes have no variant icon; Settings' symbols mode (off by default, `settings.symbols`)
+  shows each material's symbol for colour-blind players. A hidden cell (spec 006 FR-066, `board.hiddenCells`) is the
+  neutral «?» cube (`UiRaster.HiddenBoardCube`) until its `cellReveal` event, which the rules emit the moment it becomes
+  a target. The board is the owner's of 2026-10-28 (spec 006 FR-049,
+  `contracts/presentation.md`): one fixed box on every level (`ReferenceGameplayRegions.RoundBoard`) with a frame of
+  one thickness, a solid neutral surface (`board.surface`, no grass, no grid, no imprint of eaten cubes), and the cube
+  size fitted to the picture (`RoundBoardLayout.Cell`). The level screen is the owner's of 2026-10-28 (spec 006 FR-064): every size is a
+  constant of `RoundScreenLook` (the board constructor's values), laid out by `ScreenLayout.RoundGameplay`; the board's
+  cubes, pods and places are oblique cubes from one fixed viewpoint (`UiRaster.BoardCube`, `PodCube`, `SideFace`; rows
+  `BoardRowShare` of a column; since the owner's look E3 of 2026-11-03 every board cube shows a thin darker front band
+  under it, neighbours touch with only the cube's own darker edge between them (no grey gaps) and a small gloss dot, `BoardCubeLook.Default` from the `RoundScreenLook` constants; pods keep
+  their own look); three pods a column, no "+N", the number
+  in the middle of the cube. The owner's bridge batch of 2026-10-31 (spec 006 FR-065, 17 §8): the link tube is twice as
+  thick, the stream is deep water with cream stone banks (`RoundBoardLayout.Banks`), a bridge is a big wooden footbridge
+  (`UiRaster.FootBridge`) over the cubes, and each site's `shown` (level data; `rounds.mjs bridges` writes the round
+  level's `bridgeShown`: Normal both shown, Hard alternating in a wave, Super Hard hidden but a losing lure) decides
+  whether it is drawn faintly from the start or only once its approach opens. The legacy `Bloomlings.Core.Simulation` path still builds
+  for the generator, solver and their tests (`specs/006-round-levels-in-game/legacy-references.md`).
 - **Development gate** (from `LOCKED_CONCEPT_v0.5.md`): passed on 2026-09-29, all docs are locked. Changes to
   locked docs now go through the product owner.
 - **Technical direction** (doc 15, locked): Unity + C#, a deterministic data-driven
@@ -42,6 +109,35 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
 - `dotnet test client/DotnetCheck/Bloomlings.Client.DotnetCheck.csproj` compiles the Unity client scripts against
   API stubs and runs the engine-free EditMode tests under .NET (extend `client/DotnetCheck/UnityStubs.cs` when the
   client uses a new Unity API).
+- `node --test backend/tests/*.test.js` runs the Cloud Code script tests (in-memory stand-ins for the UGS modules).
+- `dotnet run --project playtest/check` checks the playtest client without Android: its animator replays every golden
+  case and showcase solution, and a 22×28 big level (the generator tests' fixture), and must end on the rules state, and
+  its meta layer runs progression and economy.
+- `dotnet run --project playtest/preview` renders the full playtest's designed screens (spec 002) for every design
+  board frame (1–17, plus extras 18–32: themes, Settings, Collection picture, 21 a booster's guided demo, boosters in
+  use, the Bloomlings sheet, 25 the reference-look kit, 27 the Wardrobe's coming-soon page, 28 Home's animated heroes
+  in their stock look, the bottom menu's locked places: 29 the locked Store page, 30 the Wardrobe page at L15, 31 the locked
+  Leaderboard page, and 32 the Remove Ads card of Home's No Ads scene; and the guided spotlights 33–38: the entry, the
+  first tap, the blocked entry, the kept charge, Return's slot, Bloom Burst's tiles; the profile 39–41: the page, the
+  edit card's avatars, its name and frames; and the Store's Animations 42–43: the clearing styles' live previews, then
+  their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
+  on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
+  ride, counting, opening, and their two introduction cards; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
+  last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
+  slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
+  from the asset slot registry. `DOTNET_TieredCompilation=0 dotnet run -c Release --project playtest/preview -- --perf`
+  runs only the frame-time harness (`Perf.cs`, `playtest/README.md`): a journey through the screens with the APK's
+  picture cache, printing per screen its slowest frame and what its pictures cost (`--perf-store <dir>` twice for a later
+  launch, `--perf-warm` with the APK's warming). The kit's pictures render big ones row band by row band on several cores
+  (`UiRaster.Rows`, byte-identical to one thread); the full playtest keeps them in a 64 MiB cache and on disk between
+  launches (`PictureStore`) and makes them ahead (`IPictureWarmer`: the splash warms the first screen while its ring
+  fills, an idle Home the level, Settings, the profile and the Store page, a level its Pause card). Both APKs carry the
+  pictures and the round levels as Android assets, once (`PlaytestFiles`, `AndroidAssetFiles`; embedded resources would
+  be packed once for each of the three processors). Since spec 006 the APKs carry round levels only: the published set
+  of `content/game/rounds/published/` (`playtest/Catalog.props`, read through `PlaytestContent.LoadRounds` /
+  `RoundContentSet`, each pack on first use); the build fails while it has no `manifest.json` (for a local build make
+  one with `dotnet run --project playtest/check -- --publish-dev content/work/rounds-published` and pass
+  `-p:RoundContentDir=<full path>/`). The legacy catalog stays only in the preview (`playtest/LegacyCatalog.props`).
 - `BLOOMLINGS_GOLDEN_REGEN=1 dotnet test core/Bloomlings.sln --filter GoldenReplayTests` regenerates golden replays
   after an intended, reviewed rules change (`core/tests/golden/README.md`).
 - `dotnet run --project core/src/Bloomlings.Pipeline -- <command>` runs the content pipeline CLI
@@ -50,22 +146,313 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   previews from drafts, `--history <batch>` chains preview batches, and `validate` still fails such levels on
   `picture-approved`. `content/readability/approved-pairs.json` is `provisional` until the readability sign-off.
   Mechanic showcase levels live in `content/showcase/` (generated with `generate --mechanics <m> --class normal`);
-  `generate` keeps them fixed (`--keep`).
+  `generate` keeps them fixed (`--keep`). `generate --segments N` fixes how the range is cut for `--jobs` threads, so
+  the levels never depend on the machine's cores. The Daily Challenge pool is `content/daily/` (T185; FR-064 as
+  amended on 2026-10-07: 365 entries, each on a picture of its own, 22×28, 4 Normal / 2 Hard / 1 Super Hard a week,
+  `daily generate --seed 1 --count 365 --segments 7`; `publish --daily content/daily` packs it). Its pictures are the
+  `daily` theme's (`sketch_pictures.py --daily`, 128 subjects the levels never draw, three each): only the daily profile
+  takes them, and `validate` refuses one in a level.
+- `tools/catalog/build-catalog.ps1` (Windows PowerShell 5.1 and PowerShell 7) and its twin `build-catalog.sh` build and
+  validate `content/catalog/` band by band (`tools/catalog/README.md`): each band's profile, seed and fixed segments, the
+  earlier bands as history, two more seeds for a level without an accepted candidate (else a recorded gap), every band
+  validated in context before it is copied in, `content/catalog/build-manifest.jsonl` per band; resumable, and
+  `-Check <band>` / `--check <band>` regenerates a band to compare it file by file. It never commits.
+- Unique-art launch (owner revision, 2026-10-15): `content/launch-art/plan.json` freezes all 2500 slots, up to 36×36;
+  tutorials keep their existing sizes, and L301+ has no compact 14×16–16×18 boards. Each level has a different
+  composition; no recolors/resizes count as new art. `build-launch.ps1` / `.sh` generate locally on the owner's
+  computer, with resume/checkpoints and checked installation. See `content/launch-art/README.md`. Do not use the legacy
+  builder for this replacement. Remaining art uses sparse coarse icons, not detailed scenes. Full generation is local;
+  small engineering samples may run here. Source atlases are authoring data and are never APK assets.
+- The following board/difficulty notes describe the legacy catalog; the frozen launch plan and gen-1.6.0 launch
+  thresholds take precedence for new art.
+- Boards (spec 001 FR-008 and FR-036 as amended on 2026-10-07, the owner): the curated Levels 1–10 keep 11–12×12; from
+  L11 every board size from 14×16 to 22×28 (`CellPos.MaxWidth`/`MaxHeight`) comes about as often as any other
+  (`BandGuidelines.AnyBoard`; `PicturePicker.Pick` draws a size first, then a picture of it), so about half the levels are
+  big. A board of 224–288 cells shows the layer peek; a big board of 289–616 cells is drawn in the icons look with the
+  next layer hidden. The look is level data, never chosen per device (`boardLook`, `BoardLooks.For`; absent means
+  peek): the generator writes it from the cell count, `validate` fails a mismatch, `LevelView` hides `CellInfo.Next` on
+  an icons board and both builds skip the chip. An icons board's hidden layers pass the sampled fairness check of
+  research R8b (`HiddenLayerFairness`, at most 72 layers, no mystery), and its buffer pressure is lower
+  (`BigBoardPeakSlots`). A band row's pods, work and durations are a regular board's; on a big board they grow with its
+  cells (`BandGuidelines.For(level, cells)`), and its class thresholds go from the band's own at 288 cells to the band's
+  `big` ones at 616 (`BandGuidelines.ThresholdsFor`, `difficulty-thresholds.json`), so any class may fall on any board.
+  Practice levels are never Super Hard (FR-059 as amended): with the roadmap, `DifficultySchedule` moves such a Super
+  Hard to the next level that is not a showcase, a practice or a milestone level, and `validate` refuses a Super Hard
+  practice level. A Hard or Super Hard level has at most 3 Source stacks (FR-011 as amended on 2026-10-08,
+  `BandGuidelines.Stacks`, `HardMaxStacks`); a Normal level keeps its band's 2–6.
+- `tools/heroanim` pre-renders the four permanently accepted modular V2 heroes (Sprig, Bloom, Drop, Twig) into 2D layers. See `tools/heroanim/README.md` for preparation and baking. `node tools/heroanim/bake.mjs` runs the current family bakes plus the gentle three-quarter Home views; `--only <family>` rebuilds one frontal family and Home. Old models, archived motion frames and the old Hero lab have been removed from the current tree. Keep the owner's Blender project as the only editable master. Current modeling references and source FBX/ZIPs remain outside Resources. `node tools/heroanim/check.mjs` must pass before committing hero art or backgrounds. Profile identity publication uses `pack-current-heroes.py`; stable avatar and cosmetic IDs retain saves / purchases. No APK or level generation is needed for art changes here.
+- `dotnet run --project tools/appicon` (not in the solution; `tools/appicon/README.md`) cuts the owner's app icon picture
+  (`tools/appicon/source/app-icon.png`) into the Unity client's icon textures (`Art/Brand/AppIcon/`, set by
+  `CiBuild.ApplyIcons`) and both playtest APKs' launcher mipmaps (`playtest/icon/`, adaptive, round and legacy).
 - Open `client/` with Unity 6.3 LTS for the game client; see `client/README.md` for the first-open steps.
-- CI: `.github/workflows/core-tests.yml` builds and tests `core/` and the client check on every push and pull request.
-  `android-apk.yml` builds the temporary playtest APK (`playtest/android`, .NET for Android on the shared core, no
-  secrets); `unity-apk.yml` builds the Unity client's APK and needs the `UNITY_EMAIL`, `UNITY_PASSWORD` and
-  `UNITY_LICENSE` secrets. Both are **manual only** (Actions → Run workflow), so commits spend no Actions minutes, and
-  both keep only the newest APK artifact (older ones are deleted, and each expires after 7 days). Keep new workflows
-  manual or cheap, and give every uploaded artifact a short `retention-days`.
-- `playtest/` is a temporary playtest client, not the product client (see `playtest/README.md`): keep it minimal and
-  never let gameplay logic live there; it only draws `LevelView` and sends commands to the core.
+- CI: **every workflow is manual only for now** (Actions → Run workflow), so pushes and pull requests spend no
+  Actions minutes (the owner's budget rule). Run the tests above locally before every push instead.
+  `core-tests.yml` builds and tests `core/` and the client check; `content-validate.yml` validates content and diffs
+  it against `main`; `catalog-nightly.yml` certifies the whole catalog. `android-apk.yml` builds the temporary
+  playtest APKs (.NET for Android on the shared core, no secrets): the full playtest (`playtest/android`) and the level
+  tester (`playtest/tester`), both or one of them; `unity-apk.yml` builds the Unity
+  client's APK and needs the `UNITY_EMAIL`, `UNITY_PASSWORD` and `UNITY_LICENSE` secrets. Both APK workflows keep only
+  the newest APK artifact (older ones are deleted, and each expires after 7 days). Do not add push, pull_request or
+  schedule triggers until the owner allows it, and give every uploaded artifact a short `retention-days`.
+- `playtest/` is a temporary playtest client, not the product client (see `playtest/README.md`), kept so an APK builds
+  without Unity secrets. It builds two APKs from the same sources: the full playtest and the level tester
+  (`PLAYTEST_TESTER`: ◀ ▶ between levels, free boosters, instant results). Never let gameplay or meta rules live there: it draws `LevelView`, plays the core's events
+  (`LevelAnimator`) and calls the Unity client's engine-free services, linked from `client/` (save, progression,
+  economy, milestones, sound). Keep those client files engine-free so the link keeps compiling.
+- The look comes from the design board (`specs/002-ux-design-board/`): its tokens, shapes, garden backdrop, layouts and
+  asset slot registry are one engine-free kit in `client/Assets/Bloomlings/UI/Design/`, linked into the playtest. Use
+  token names, never literal colors or sizes; every placeholder shape or procedural visual is a registered asset slot
+  (`AssetSlots`), which the asset inventory is generated from.
+- The cartoon "Garden" look (`specs/003-cartoon-ui-style/`) lives in the same kit: `DesignTokens.Garden` and the
+  `garden.*` colors, `GardenLook` (color sets, label looks, press/breath/count-up/glow curves, booster tile states,
+  decoration). Buttons are a raised face on a plate (`Kit.GardenButton` / `UiKit.Garden`; since spec 005 FR-045 every
+  button's face is raised on the wooden plate, `Kit.RaisedButton` / `UiKit.RaisedButton`, below), labels are sentence case in the bundled Nunito font
+  (`client/Assets/Bloomlings/UI/Fonts/Resources/`, SIL OFL; only `type.badge` stays uppercase), and the board, pods and
+  slots are volumetric 2D, never 3D. The level tester keeps its minimal look.
+- The characters are generated art (`specs/004-character-art/`, replacing spec 003's kawaii figures): each variant is a
+  2D character whose whole shape is its symbol, with a face (happy, asleep in the stack, worried when stuck, blank under
+  a worn expression), as the walking Bloomlings and on the Bloomlings sheet (since spec 005, pods, slots and board
+  tiles show candy tiles instead); the four families are 3D heroes on the meta screens only (splash, Home, win and
+  milestone cards, profile). `tools/artgen` (SkiaSharp
+  vector drawing and a CPU raymarcher, not in the solution) writes them as PNG files with a `manifest.json` into
+  `client/Assets/Bloomlings/Art/Characters/Resources/Characters/`: `dotnet run --project tools/artgen -- build`
+  (about 10 minutes for the 3D set; `--only 2d` takes a second), `-- check` (must pass before committing art changes),
+  `-- sheet` (review sheet in `tools/artgen/out/`), `-- adopt 3d/<file>.png` (records an owner picture as
+  `"source": "owner"` with its source record: `build` keeps it, `check` verifies its hash, size and margin instead of
+  re-rendering it). Names and placements come from the kit's `CharacterArt`; Unity loads them with `CharacterSprites`,
+  the playtest and preview embed them (`IPainter.Sprite`). A missing picture falls back
+  to the spec 002 family silhouette. The art is the project's own work (`tools/artgen/OWNERSHIP.md`). Over the owner's
+  layered Home picture, Home and the splash show the owner's animated heroes instead (below; `HomeStage.ShowsHeroes`);
+  the drawn stand-in keeps the still ones.
+- The reference look (`specs/005-reference-look/`, after the owner's `reference.jpg`; recipes in `contracts/look.md`)
+  restyles every element of the Unity client and the full playtest, presentation only: layouts, order, rules and tap
+  outcomes stay (FR-002). It adds the saturated variant palette (`VariantCatalog`, readability-checked) and the
+  material tokens (`wood.*`, `stone.*`, `parchment.*`, `cream.*`, `ink.*`, `lotus.*`, `lawn.*`, `ivy.*`). `UiRaster`
+  (kit) renders engine-free material pictures (planks, pod frames, stones, pedestal, candy tiles; deterministic,
+  straight alpha), drawn through `IPainter.Picture` (playtest) and `ProceduralSprites.Picture` (Unity), each cached by
+  key and size. `BoardLayout` places the grid and the stone border; each Garden Entry is a small stone arch set in the border beside its entry cell, turned to its side (`BoardLayout.Arch`, `UiRaster.EntryArch`; the owner's "B" of 2026-10-05, FR-034; the big arch under the board stays retired since 2026-10-03), and the Bloomlings set off from there. The board is candy tiles (soft cubes since FR-044, below) in a
+  stone border on a lawn (a big board, over 288 cells, in the icons look without the layer chip). Pods are wooden frames wider than tall (the owner's icon in the middle, a small count in the corner) that stand one
+  after another in a column per Source stack, never on each other: a gameplay rule (owner, 2026-10-03), whatever the
+  look; 3 rows, 4 from a safe aspect of 1.95 (`ReferenceGameplayRegions.Pod`, `PodChip`). A connected pod carries a chain badge
+  of its group's color wherever it stands, a column whose "+N" hides one shows a small one, and a tap that waits for a
+  partner says "Its linked pod isn't on top yet" and pulses it (FR-043, `PodLinks`, `UiRaster.LinkBadge`). Waiting Slots are cream
+  plates holding the tile with its count below; cards are parchment; Petals is a pink lotus. Components are `Kit.*`
+  with same-named `UiKit*` twins. The owner's backgrounds keep the colors they come with (FR-031 as changed by the owner on
+  2026-10-08; the 70% muting of 2026-10-04 is off: `saturation.mjs` `ladder.background` is null and only measures).
+  Home's two promo scenes (FR-032, `HomePromo`, the owner's layers `Decor/promo-*.png`): No Ads at the left (from L1
+  until Remove Ads is owned; a tap opens the Remove Ads card, FR-033) and Daily at the right (the Daily Reward), each
+  idling and playing its attention sequence every 12 s, never together; hosts draw `HomePromo.Layers` per frame.
+- The owner's Home tuning (spec 005 FR-036, research D29, 2026-10-05), chosen on a constructor page of the game's own
+  layers: Home has no logo (the splash keeps it); since 2026-10-31 `home.jpg` is the owner's sunlit stone terrace with no fountain
+  (`tools/heroanim/layers.json`), the heroes standing on its floor at their own depth and size (`HomeLayers.Placement`, far
+  to near `DrawOrder`; `Stage` = the cover box); the heroes' Home frames
+  are sharpened and at 110% contrast and saturation (`heroes.json` `home`, `tools/heroanim/post.mjs`, applied by the
+  bake); Play, the plaque, the promo scenes and the sun follow `ReferenceHomeRegions`' shares; since 2026-10-31 the floating
+  buttons (No Ads, the Daily Reward, the Daily Challenge) are the reference game's round badges: one colour
+  (`ui.promo.badge`) in a gentle white outline (`UiRaster.PromoBadge`, `HomePromo.BadgeDisc`), the scene's props on it a
+  little out over the outline (`HomePromo.BadgeLayers`), the label in white on a pill over its bottom (`BadgePill`); the
+  Remove Ads card keeps the stand. Since the owner's mockup of 2026-12-11 the full playtest's Home shows them as bubbles
+  (the kit's `HomeBubbles`): each its picture standing free (No Ads' sign, the Daily book, the challenge board, an event's
+  `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
+  plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
+  Challenge and the Daily Reward at the right's); Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
+  2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`) opens the offer's card, built from the owner's pictures
+  of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
+  (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
+  owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor, the purchases as tiles
+  or blue and lilac boxes (`UiRaster.OfferBox`, as Squeeze Pop's) without names, the owner's red seal with honest
+  discounts, each item only its big icon and count (no captions, the owner), the title arched along the sign's plank, "Maybe
+  later" as plain text under the card, all its lettering in the game's Lilita One (`OfferLook.*Type`, `type.shop.offer_*`;
+  the owner: "as on the mockup"); drawn stand-ins while a picture is missing; preview frames 360–362; the playtest has
+  no store. Every popup's close is the owner's red round close (`Decor/close-round.png`, `OwnerPictures.CloseRound`, slot
+  `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
+  `Kit.RoundButton` / `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls; the owner's
+  blue "i" (`info-round.png`) is kept for a later info place. Home has no falling
+  petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).
+- The guided spotlights (spec 005 FR-035, the owner, 2026-10-05): `GuideTour` (kit) decides the onboarding's steps
+  (Level 1's arch and forced first tap; the first level that starts with a pod's tiles out of reach, Level 2; each
+  booster's forced demo at its unlock, Return's once a pod waits) and `Spotlight` lays them out (a scrim with soft holes,
+  a ring, a parchment bubble, a hand); the playtest draws them with `GuidePainter`, Unity with `GuideOverlay` (a raycast
+  filter lets taps through only inside the holes). A booster's guided use is free (no charge, clean-clear kept, analytics
+  `source` `demo`; spec 001 FR-042 as amended). Mechanic and variant demos keep their cards.
+- The clearing styles (spec 005 FR-038, the owner, 2026-10-06; recipes in `contracts/look.md` §6.12): the board clears in
+  one of seven styles, presentation only. The kit's `ClearStyles` (the styles, the free pair by level, one trip time
+  `TripSeconds` split into each style's legs (Colony Flow's ants' walk, 0.11 s a cell, a pod's walkers 0.30 s apart, since the owner's video of 2026-10-08), the walkers' line from each arch) and `ClearLook` (each frame's walkers,
+  restores and flights as an `FxList` of items in cell units) are drawn by the playtest's `ClearPainter` and Unity's
+  `ClearFxView`, so both builds and the Store's previews (`ClearPreview`; `Kit.ClearingPreview`, `ClearPreviewView`)
+  show the same thing. Munchers is the free style and plays on every level (`ClearStyles.Default`, `ForLevel`; the owner,
+  2026-10-11); Blossom, Fireflies, Bubbles, Pushers, Fireworks, Head Bonk (2026-11-04) and Confetti Parade are board cosmetics bought once for Petals from L40 on the Store's
+  Animations tab (`ClearingService`; Remote Config `economy.price.clearing`, the save's `clear.<name>` and
+  `cosmetics.equipped.board.clearing`), and a chosen one plays on every level. The rules' clear stays at each trip's
+  end; `LevelAnimator` and `TimelinePlayer` keep the same schedule. Settings' «Walkers» (`settings.walkers`: classic, the
+  default; creatures with arms and legs; heroes — the owner's experiment of 2026-11-04, beyond constitution VII) picks the
+  walker figures (`WalkerLook`, `ClearHands`, `AsideSpots`): creatures and heroes keep one size (5 % of the board), walk two lanes
+  (`TrailLanes`, never over cubes), take the cube into their hands, carry it a little and, in Munchers, eat it in three slow
+  bites on the way home; heroes glow in the target cube's colour (the owner, 2026-11-04); the act after the clear is
+  `ClearStyles.Linger`.
+- The clearing sounds and haptics (spec 005 FR-042, 2026-10-07; recipe in `contracts/look.md` §6.16): each style plays
+  its act's soft textures at the moments its look draws them and its collect with each tile's clear, a pod's collects
+  climbing a ladder of ten C-major-pentatonic notes (`ClearSounds`, `ClearLadder`; all synthesized by `ToneSynth.Clear`,
+  no audio assets), and one micro haptic a tile (`HapticPattern`: transients where the phone renders them, a short pulse
+  with amplitude control, nothing on a phone that can only buzz). `FeedbackPolicy` (engine-free, shared by both builds)
+  spaces the sounds, keeps at most five starting within 0.2 s and a tile's tick 90 ms clear of the last pattern, in real
+  time. Unity plays them through `GameFeedback` / `Haptics` (iOS: `Assets/Plugins/iOS/BloomlingsHaptics.mm`), the
+  playtest through `PlaytestSound` (a SoundPool); the Store's previews stay silent. `dotnet run --project
+  playtest/preview -- --sounds` writes every clip as WAV with a listening schedule to `playtest/preview/out/sounds/`.
+- The lotus loader and the lotus iris (spec 005 FR-039, the owner's choice of 2026-10-06; recipe in
+  `contracts/look.md` §6.13): the splash is the logo and the lotus on the parchment with a ring of petals filling as the
+  game loads, then a round iris opens from the lotus on the first screen; the win's Next closes the iris, shows the lotus
+  with "Level N", starts the next level under the cover (an interstitial that is due shows there) and opens on it. The
+  kit's `LotusIris` holds the layout and the timing; the playtest's `LotusPainter` and Unity's `LotusIrisView` draw its
+  `LotusPose` (the cover is `UiRaster.IrisHole` scaled to the hole plus plain boxes round it, never rendered per
+  frame); Unity's `SplashScreen` takes its progress from `Boot`, and `LevelTransition` sits on the Boot object.
+  `tools/loading-gifs` (Python) renders the review GIFs of the concepts from the game's pictures.
+- Purchases and touches (spec 005 FR-040, FR-041, the owner, 2026-10-06; `contracts/look.md` §6.14, §6.15): every
+  purchase, for Petals or real money, asks the purchase confirmation first (the kit's `PurchaseConfirmation` and
+  `ScreenLayout.PurchaseConfirm`; the playtest's `DesignApp.ConfirmPurchase` / `Kit.PurchaseCard`, Unity's
+  `UiKit.PurchaseCard`); never spend Petals or start a store purchase without it. Pages that scroll register their lists
+  (the playtest's `IPainter.Scroll`, Unity's `UiKit.Scrolls`): there a drag past `touch.slop` (10 dp, `TouchGesture`)
+  never taps and a swipe turns the page. Preview frame 49 shows the confirmation over the Store's Animations tab.
+- Current hero sources (owner approval, 2026-10-17): TwigHeroV2 is the permanent Twig identity; source ZIP, rig,
+  aligned accessories and rebuild: `tools/heroanim/models/twig-v2/README.md`. Modeling / texture references including
+  the bald base: `tools/heroanim/references/twig-v2/README.md`. SprigHeroV2 is the new modular Sprig preview:
+  `tools/heroanim/models/sprig-v2/README.md` (13 fitted items; stock HairLeafy, never bald in game; scarf garment fits).
+  BloomHeroV2 is the accepted modular Bloom: `tools/heroanim/models/bloom-v2/README.md` (15 fitted items;
+  stock HairPetals, never bald; two interchangeable scarves, knitted scarf garment fits). DropHeroV2 is the accepted modular Drop; its final FBX handoff, fitted parts and source records are in `models/drop-v2/`.
+  **The 3D-hero Wardrobe is out of the game (the owner, 2026-12-09): "remove it all, keep it in the repo".** Its outfit
+  items, prices, shelves, equipping, saved outfit slots, outfit frames (1240 PNGs), kit data, screens, tests and add-on
+  bakes are in `archive/wardrobe-3d/` (its README says what bringing it back needs). Heroes always show their stock look:
+  the eight frames of `tools/heroanim/stock-heroes.json` (a front and a Home view per family; the kit's `StockHeroArt`),
+  stock Twig in the Acorn Hat; the bald base is for modeling only. The bottom menu keeps its Wardrobe place, a "New
+  looks are coming soon!" page in the locked page's look (`wardrobe.soon_message`); the profile's frames and badges stay
+  (`WardrobeService` / `CosmeticCatalog` now hold profile items only). `node tools/heroanim/bake.mjs` refuses; the
+  models, references and family bake records stay as provenance. Sprig modular-base generation reference:
+  `tools/heroanim/references/sprig-v2/README.md`. Warm brown eyewear / Panama materials: `tools/heroanim/twig-v2-look.json`.
+  Meta screens use static 2D renders plus breathing; skeletal actions / action selection remain separate future work.
+  Old model meshes, motion libraries, prototype helpers and the old Hero lab are removed from the current tree. The three Twig
+  avatar IDs, medal and solo / group fallback art use V2. L2000 mosaic is deliberately unchanged by owner request.
+  The owner's Blender project remains the sole editable master; no second maintained `.blend`.
+  Home layers and backgrounds remain recorded in `tools/heroanim/layers.json` / `backdrops.json`. Runtime remains
+  strictly 2D: PNGs / JPEGs only, no source ZIP, FBX, GLB, model, scene or camera in the game. Frames load on demand
+  into a bounded cache. Mandatory art verification: `node tools/heroanim/check.mjs`.
+- The profile page (spec 005 FR-037, the owner, 2026-10-05; after the reference game's): Home's avatar opens it (no
+  bottom menu), and its "Edit profile" card picks the avatar, frame, badge and name. The owner's 14 avatar pictures are
+  opaque 384 px JPEG in `client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/` (`AvatarCatalog`: four free, ten for
+  Petals at 300 / 600 / 1200, Remote Config `economy.price.avatar*`), shown in a rounded-square clip
+  (`IPainter.PushClipRound` with a radius, Unity a `Mask` on a `UiKit.RoundRect`) that fills the avatar's whole disc
+  inside a thin ring; the avatar has one border, the icon buttons' wooden plate or the shown frame in its place, never
+  both (the kit's `AvatarLook`; the owner, 2026-10-06). Every icon button
+  (Settings, Pause, close, back, the pencil, ‹ ›, the Daily Challenge) and the speed pill is a rounded square, a cream
+  face raised on that wooden plate (`Kit.RimmedIconFace`, `Kit.RaisedPlate` / `UiKit.IconFace(..., rim: true)`,
+  `UiKit.RaisedPlate`; `GardenLook.IconRadiusShare`, `IconRimShare`; FR-044, below); they were circles. Five drawn rounded-square frames (`ProfileFrames`,
+  `UiRaster.ProfileFrame`: Wooden Frame, Leaf Frame, Flower Wreath, Stone Frame, Golden Ribbon; their catalog ids keep
+  the `_ring` names) are the cosmetic catalog's `free` items: everyone's from Level 1 with no save entry
+  (`WardrobeService.Owns`), listed first in the Frame tab, never a default frame. The
+  data is engine-free in `client/Assets/Bloomlings/Meta/Profile/` (`ProfileService`,
+  `ProfileEditor`, linked into the playtest); the save keeps bought avatars in `cosmetics.owned`, the shown one in
+  `cosmetics.equipped.profile.avatar`, the name and joining day in the optional `profile` section. The name stays on
+  the device (the playtest asks with the system's text dialog through `ITextPrompt`, Unity uses a `TMP_InputField`);
+  the three achievements (`Achievements`: Green Thumb, Picture Keeper, Daily Gardener, bronze, silver and gold from the save's counters) are shown only. Layouts: `ScreenLayout.ReferenceProfile`, `ProfileEdit`.
+- The volume look (spec 005 FR-044, the owner, 2026-10-08: "cells like cubes, but not cubes", buttons "as if laid on a
+  volumetric plane"; recipe in `contracts/look.md` §6.18): the kit's `VolumeRaster.cs` (part of `UiRaster`, engine-free
+  pictures lit from the upper left) draws every board tile as a soft cube (`UiRaster.Cube` through `Tile`'s board style:
+  a rounded top over a front face, `CubeSide`; the icon on the top's middle, `TileLipShare`), the icon buttons', speed
+  pill's and avatar's wooden plate (`ButtonPlate`), the cream face raised on it (`ButtonFace` in `RaisedFaceBox`, sunk by
+  a press, `RaisedFaceSink`) and every brown glyph on a cream face raised (`RaisedGlyph`, `RaisedChevron`; its picture
+  `GlyphPictureScale` larger than the glyph box, which Unity's `UiKit.RaisedGlyph` sets as the image's scale). The
+  colors are the owner's pick (`PlateVivid`, `PlateDepth`, `FaceVivid`, `FaceWarmth`, half way between the review's 5a and
+  6a). The playtest draws them with `Kit.RimmedIconFace`, `Kit.RaisedPlate`, `Kit.RaisedGlyph`; Unity with
+  `UiKit.IconFace(..., rim: true)` (a picture face, `GardenButton.BuildPictureFace`), `UiKit.RaisedPlate`,
+  `UiKit.RaisedGlyph` and `ProceduralSprites.ButtonPlate`, `ButtonFace`, `RaisedGlyph`, `RaisedChevron`. Flat 2D
+  pictures only (constitution VII). Since FR-045 (below) every button stands on that plate, Play too.
+- The popups after the owner's mockup (spec 005 FR-045, 2026-10-08: "rectangular with rounded corners", rows "like the
+  buttons but without the rim", the sign "in the color we made", "every button the new ones, even Play"; recipe in
+  `contracts/look.md` §6.19): a popup card (`Kit.Card` / `UiKit.Card`, the jam card, Unity's modal) is the wooden frame of
+  the plate's laminate round a cream panel (`UiRaster.CardFrame`, `Kit.CardFrame` / `UiKit.CardFrame`; no sprig over
+  its corners or its main button since FR-049), its title on a wooden sign over the frame's top edge with the owner's
+  lotus rising behind it and the close over the top-right corner (the kit's `CardLook`); every wooden sign is the
+  laminate plank (`UiRaster.LaminateSign`, `Kit.WoodSign` / `UiKit.WoodSign`); every list row (Settings, Store,
+  Leaderboard, the player's own row kept green) and the dev row's pills are a raised cream slab (`Kit.RaisedRow` /
+  `UiKit.RaisedRow`), the Settings rows with their icons (`CardLook.SettingsIconOf`); every primary and secondary button,
+  the jam's choices and the clearing cards' buttons are raised on the plate (`Kit.RaisedButton` / `UiKit.RaisedButton`,
+  `UiRaster.ButtonPlate(w, h, share)`, `ButtonFace(w, h, set, share, gloss)`: 0.5 for the pills, 0.22 for the choices,
+  the colored faces glossy). The rows take the lighter `GardenLook.RowCream` (`UiRaster.RaisedRow`), the card's body keeps
+  clear of the frame (`ScreenLayout.Card`), and the finished picture on the win and in the Collection is drawn in the soft
+  cubes too (FR-046). Since FR-047 (below) the booster tiles, tabs, cost pills and the pages follow too.
+- Every row, rimmed button, page and frame in that look (spec 005 FR-047, the owner's audit request and page references
+  of 2026-10-08; recipe in `contracts/look.md` §6.20): the Store, Leaderboard, Collection and profile pages sit in the card
+  frame with the owner's flowers over its corners (`CardLook.PageFlowers`, `Kit.PageFlowers` / `UiKit.PageFlowers`, the
+  bottom ones above the bottom menu); every row, cost pill, toast and pill is the raised slab (`UiRaster.RaisedRow(w, h, r,
+  set)`, the own row `GardenLook.RowYou` in a green rim with flowers); the tabs (others in `GardenLook.Tan`), booster tiles
+  and every "+", the Store's tiles and prices, the Petals pill, the HARD badge, Home's promo plates, the win's rewards, the
+  guides' icons and the Daily Challenge's sun stand on the plate (`Kit.RaisedButton` / `UiKit.RaisedButton`, `square:` in
+  Unity); the profile's stats and achievements, the outfit cards and the Collection's frames are tiles in a thin wooden rim
+  (`Kit.FramedTile` / `UiKit.FramedTile`, `GardenLook.TileRimShare`, `CardLook.TileTop`) with `Kit.CornerFlowers` /
+  `UiKit.CornerFlowers` (none in the profile's content since FR-049); the Wooden Frame is the plate's laminate. The family tabs keep their folder look and the Wardrobe its lighter panel and tabbed name card, as
+  their references; wells and the guides' bubbles stay. The preview takes `--shape 19.5x9` for a quick look.
+- The switches are the Settings mockup's (spec 005 FR-048, 2026-10-08, "the toggles volumetric too ... and so on"; recipe
+  in `contracts/look.md` §6.21): the kit's `ToggleRaster.cs` (part of `UiRaster`) draws the track pressed into the row
+  (`ToggleTrack`: on, green with a faint check in its left end; off, `GardenLook.TanDeep` with a faint leaf in its right
+  end) and the knob as a round cream button (`ToggleKnob`, `KnobShare`), drawn by `Kit.Toggle` / `UiKit.Toggle` at
+  `CardLook.SettingsToggleBox`; the Leaderboard's portraits stand on the plate and its offline names and scores are
+  pressed-in grooves (`UiRaster.Groove`); the check badges are a glossy green ball (`UiRaster.Ball`) and the padlock badges
+  the switches' knob.
+- The owner's batch of 2026-10-08 (spec 005 FR-049; recipe in `contracts/look.md` §6.22): every price that buys (the
+  Store's Shop and outfits, the Wardrobe's outfit cards, the avatars) is the Animations tab's green button
+  (`Kit.CostPill(..., button: true)` / `UiKit.CostPill(..., button: true)`); the win's plaque is the laminate sign; the
+  locked Wardrobe sits in the pages' card frame with the corner flowers; the pedestal (`UiRaster.Pedestal`) is the soft
+  stone of the owner's fountain (slab, ring and side blocks, no moss); the profile's content has no flowers; no popup and
+  no popup's main button has the sprig (Home's Play, the win's Next and the milestone's Continue keep it); Edit profile's
+  grid takes three columns where they come out bigger (`ScreenLayout.ProfileEdit`, `ProfileEditRegions.Columns`,
+  `ContentUnits` for the host's card); the family names stay above the outfit panel (`Kit.FamilyTabParts`); and every
+  owner background is shown a little blurred and darker (`tools/heroanim/backdrops.mjs`, above).
+- The owner's Daily Reward of 2026-10-09 (spec 001 FR-055 as amended, spec 005 FR-050; recipe in `contracts/look.md`
+  §6.23): five steps every UTC day, claimed in order (20 claimed as it is, 30 and 40 after a rewarded ad, 50 claimed, 80
+  after an ad; Remote Config `daily.reward.step1`–`step5`), starting again from step 1 the next day
+  (`DailyRewardService`; the save's `daily.rewardClaimed`). Until the rewarded ads pay, an ad step whose ad cannot show
+  takes the ad's stand-in (`DailyRewardService.AdStub`; always in the playtest, which has no ads). The card
+  (`DailyRewardCard`; `MetaCards.DailyReward` / `DailyRewardPopup` with `UiKit.DailyStep`) shows every unclaimed
+  step's Claim, a later one greyed and not active, and stays open as steps are claimed. Home never opens it by itself: its Daily scene wears the "!" (`ui.badge.alert`, `Kit.AlertBadge` /
+  `UiKit.AlertBadge`) while a step waits and the card was not opened that day (`ShowsBadge`, the save's
+  `daily.rewardSeenUtcDate`).
+- Every rewarded ad is marked with the clapperboard and nothing else (spec 005 FR-051, the owner, 2026-10-10: "the
+  clapperboard, everywhere", then "C": blue, so it stands out; recipe in `contracts/look.md` §6.24): a blue sticker, the
+  same on every face (`GardenLook.AdMarkLayers`: the dark blue outline `ui.ad.outline`, the white under the stripes
+  `ui.ad.base`, the striped clapperboard `ui.ad` in `set.blue`), drawn only by `Kit.AdMark` / `UiKit.AdMark`: before
+  "Claim" on the Daily Reward's ad steps, on the win's ×2, before "Free" on the jam's free rescue and Home's free booster
+  (`GardenLook.AdMarkPillShare` of the pill), faded on a greyed button (`AdMarkDisabledAlpha`), in both builds. Never a
+  video camera, a ▶, or another color for an ad; a new rewarded placement uses `Kit.AdMark` / `UiKit.AdMark` too.
+- The Scene Album (spec 007-scene-album, the owner's UX of 2026-11-02): a bottom-menu page in the Collection's place
+  (`NavPlace.Album`, the owner's open-album icon `Icons/nav-album.png`), open from L27 (`system.album` in the roadmap, a
+  locked place before). Each scene is the owner's layered pack (`Art/Album/Resources/Album/<scene>-background.jpg` and
+  cropped object PNGs, catalog `Meta/Album/Resources/AlbumCatalog.json` from `tools/album/import_scene_pack.py`); an
+  object opens when the published round level holding its picture is won (`AlbumService`, engine-free: binding by picture
+  code, retroactive, scenes shown 30 levels ahead, opening on news / last viewed incomplete / nearest incomplete, the
+  one-time chest without a purchase confirmation, the save's optional `album` section with its own version). Since the
+  owner's change of 2026-11-02 the medallions sit over a progress bar ("1 / 4" on it, the fill growing with the reveals)
+  that runs into the scene chest (the owner's picture `Album/chest.png`, slot `ui.album.chest`): always in colour (the owner, 2026-11-02) while the scene
+  fills, glowing and hopping when complete, the check ball once claimed; a tap opens its tooltip (the guides' parchment
+  bubble) with the contents and, when ready, the green Claim; the chest is one grant of `AlbumService.Chest` (Remote Config
+  `economy.album.chest.petals` / `.return` / `.slot`, 200 + 1 + 1; the old `economy.album.sceneReward` is gone). Layout
+  and motion are the kit's `AlbumLook` (card contain-fitted, never cropped; locked layers greyscale at 82 %; alpha hit
+  test; the bottom sheet and its lift; colour return; snap; the bar, the chest's states and its tooltip); the playtest's
+  `AlbumScreen` and Unity's `AlbumScreen` / `AlbumArt` reuse the header, the raised ‹ ›, the card frame, the primary
+  button, the check ball, the groove, the green face and the alert badge (the menu's "!" while a reveal or reward is new).
+  Preview frames 271–276 (276 the chest's tooltip). The Collection is switched off,
+  not deleted (ballast, `product/OPEN_QUESTIONS.md`): its screens and data stay, wins still record its pictures.
+- The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
+  `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
+  `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with
+  `artgen -- adopt`). The drawn stand-in shows while a file is missing; every picture needs a source record for the
+  originality test.
 - Player-facing text lives in `client/Assets/Bloomlings/UI/Localization/Resources/Strings_en.csv` and is read with
-  `Loc.T("key")`; `LocalizationTests` fails on UI literals and unknown keys.
+  `Loc.T("key")` (the playtest: `PlaytestText.T`); `LocalizationTests` fails on UI literals and on unknown keys in
+  either build.
 - Analytics go through `GameAnalytics` (events of `contracts/analytics-events.md`, held until consent); a test keeps
   the event catalog equal to the contract.
 - Checklists for the human, Editor and device steps (accessibility, performance, originality, playtests, quickstart
-  run) are in `specs/001-core-game-mvp/checklists/`.
+  run, and the release steps of `release.md`, such as turning the Daily Challenge on) are in
+  `specs/001-core-game-mvp/checklists/`.
 
 ## Spec-Driven Development (GitHub Spec Kit)
 
@@ -74,7 +461,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v1.0.1**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v1.3.0**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -104,17 +491,28 @@ To upgrade Spec Kit templates/skills: install the CLI with
 
 ## Design invariants to respect in any spec or code
 
-Summary of the constitution (`.specify/memory/constitution.md` v1.0.1, principles I–VII). The
+Summary of the constitution (`.specify/memory/constitution.md` v1.3.0, principles I–VII). The
 constitution is authoritative; it adds the Colony Flow structure, fair monetization (no lives,
 no pay-to-win), simplicity/offline-first and the workflow gates.
 
 - Exact matching: a pod clears only its exact target variant. A family (Sprig, Bloom, Drop,
   Twig) is never a wildcard.
 - Deterministic rules: the same level definition plus the same tap sequence always gives the
-  same outcome, independent of animation, 2x speed or device.
+  same outcome, independent of animation, fast forward or device. Under the live timeline a command carries its model
+  time as an integer (microseconds); device time never enters the rules.
+- Readability: on board cubes a variant is told apart by hue (every palette pair passes CIEDE2000 ≥ 10 under normal
+  vision); a symbols mode (off by default) shows each material's symbol for colour-blind players. Icons on cubes are
+  not required.
 - Every gameplay cell is unambiguous: fully one thing, never partially occupied.
 - Difficulty comes from source ordering, dependencies, variants and mechanics, not from tile HP
   or repetitive tapping.
 - Every shipped level is solver-validated, winnable without boosters, and has an exact
   per-variant work accounting.
 - There are no gameplay power upgrades; progression rewards are cosmetic or convenience only.
+- Flat 2D: what the player plays and navigates is drawn from flat 2D pictures at runtime, with no 3D scene, camera,
+  model or runtime perspective projection. The board's cubes, pods and slot pieces may be drawn as seen from one fixed
+  tilted viewpoint, as in Colony Flow (foreshortened tops, front faces where the cell in front is empty, side faces by
+  the column's position; constitution 1.2.0, the owner, 2026-10-28); the rules keep a flat grid. Pre-rendered 3D
+  illustrations may appear as flat pictures on meta screens (Home, win and milestone, Wardrobe, profile); inside a level
+  only a hero's flat frames as a mechanic's figure, such as the hero of the held pod's colour holding the latch's padlock
+  (constitution 1.3.0, the owner, 2026-11-02), never over the board.

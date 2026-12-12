@@ -1,0 +1,251 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Bloomlings.Client.App.Progression;
+using Bloomlings.Client.Meta.Album;
+using Bloomlings.Client.Meta.Collection;
+using Bloomlings.Client.Meta.DailyReward;
+using Bloomlings.Client.Meta.Clearing;
+using Bloomlings.Client.Meta.Profile;
+using Bloomlings.Client.Meta.Wardrobe;
+using Bloomlings.Client.Services.Clock;
+using Bloomlings.Client.Services.Config;
+using Bloomlings.Client.Services.Economy;
+using Bloomlings.Client.Services.Economy.Online;
+using Bloomlings.Client.Services.Save;
+using Bloomlings.Core.Definitions;
+using Bloomlings.Core.Progression;
+
+namespace Bloomlings.Playtest
+{
+    /// <summary>What a win paid, for the win card.</summary>
+    public sealed record WinPayout(LevelReward? Reward, MilestoneGrant? Milestone, bool PendingVerification = false);
+
+    /// <summary>
+    /// The playtest's meta layer on the Unity client's engine-free services (linked, not copied):
+    /// <list type="bullet">
+    /// <item><description>the save file;</description></item>
+    /// <item><description>linear progression with the roadmap's unlocks;</description></item>
+    /// <item><description>Petals and booster charges;</description></item>
+    /// <item><description>milestone rewards;</description></item>
+    /// <item><description>the Daily Reward;</description></item>
+    /// <item><description>the Collection (switched off in the menu since spec 007, still recording wins);</description></item>
+    /// <item><description>the Scene Album (spec 007);</description></item>
+    /// <item><description>the profile decorations (frames and badges; the 3D Wardrobe was removed on 2026-12-09);</description></item>
+    /// <item><description>the profile (avatars, name, joining day).</description></item>
+    /// </list>
+    /// The playtest only calls them; their rules live in <c>client/</c>.
+    /// </summary>
+    public sealed class PlaytestMeta
+    {
+        private readonly SaveService _saves;
+        private readonly GuestWinArchive _guestWins;
+
+        public PlaytestMeta(string dataFolder)
+            : this(dataFolder, new SystemClock())
+        {
+        }
+
+        /// <param name="albumLevels">
+        /// The campaign level of a picture code for the Scene Album (<see cref="AlbumService.PictureLevels"/> on the build's
+        /// round levels); null: the album catalog's own level hints (no round levels, the preview's legacy frames).
+        /// </param>
+        /// <param name="albumCatalog">
+        /// The album's scenes; null: the game's (<see cref="AlbumCatalog"/>). The preview passes an event's scenes (frames
+        /// 320+) to show them in the album's look.
+        /// </param>
+        public PlaytestMeta(string dataFolder, IClock clock, IAuthoritativeEconomy? authority = null, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null)
+        {
+            _saves = new SaveService(Path.Combine(dataFolder, SaveService.FolderName), clock);
+            Save = _saves.Load();
+            _guestWins = new GuestWinArchive(Path.Combine(dataFolder, SaveService.FolderName, "guest-wins"));
+            FirstLaunch = _saves.IsFirstLaunch;
+            if (Save.ServerEconomyOwnerId != null && authority == null)
+                throw new InvalidOperationException("An authoritative profile requires its server economy adapter.");
+            Authority = authority;
+            authority?.Bind(Save, _saves.Save);
+            var config = new BundledRemoteConfigService();
+            Economy = new EconomyService(Save, EconomyConfig.Bundled, _saves.Save, authority);
+            Milestones = new MilestoneService(Save, MilestoneTable.Default, Economy, _saves.Save);
+            DailyReward = new DailyRewardService(Save, clock, config, Economy, _saves.Save);
+            Collection = new CollectionService(Save, _saves.Save);
+            Wardrobe = new WardrobeService(Save, Cosmetics, _saves.Save, Economy);
+            Profile = new ProfileService(Save, config, clock, _saves.Save, Economy);
+            Clearing = new ClearingService(Save, config, _saves.Save, Economy);
+            AlbumCatalog album = albumCatalog ?? AlbumCatalog;
+            Album = new AlbumService(Save, album, albumLevels ?? AlbumService.PictureLevels(album, null), config, Economy, _saves.Save);
+            Progression = new ProgressionService(Save, UnlockRoadmap.Default, _saves.Save);
+            Progression.UnlockReached += entry =>
+            {
+                Economy.OnUnlock(entry.UnlockId);
+                NewUnlocks.Add(entry);
+            };
+            Progression.LevelCompleted += level => Milestones.OnLevelCompleted(level);
+            Progression.Initialize();
+            NewUnlocks.Clear();
+        }
+
+        /// <summary>The cosmetic catalog the Unity client ships (embedded from <c>Meta/Wardrobe/Resources</c>).</summary>
+        public static CosmeticCatalog Cosmetics { get; } = LoadCosmetics();
+
+        /// <summary>The Scene Album's scenes (embedded from <c>Meta/Album/Resources/AlbumCatalog.json</c>, spec 007).</summary>
+        public static AlbumCatalog AlbumCatalog { get; } = LoadAlbum();
+
+        public PlayerSave Save { get; }
+
+        /// <summary>True on the very first launch: Level 1 starts directly, with no Home (US2).</summary>
+        public bool FirstLaunch { get; }
+
+        public ProgressionService Progression { get; }
+
+        public EconomyService Economy { get; }
+
+        public IAuthoritativeEconomy? Authority { get; }
+
+        public MilestoneService Milestones { get; }
+
+        public DailyRewardService DailyReward { get; }
+
+        public CollectionService Collection { get; }
+
+        public WardrobeService Wardrobe { get; }
+
+        public ProfileService Profile { get; }
+
+        /// <summary>The Scene Album (spec 007): scenes, open objects, the one-time rewards.</summary>
+        public AlbumService Album { get; }
+
+        /// <summary>The board's clearing styles: the free one (Munchers), the bought ones (spec 005 FR-038).</summary>
+        public ClearingService Clearing { get; }
+
+        /// <summary>Unlocks reached by the last win (the Home and win card mention them).</summary>
+        public List<UnlockEntry> NewUnlocks { get; } = new List<UnlockEntry>();
+
+        public int CurrentLevel => Progression.CurrentLevel;
+
+        /// <summary>Records a win of the current level and pays it; null when the level was not the current one.</summary>
+        /// <param name="definition">The level played: its finished picture joins the Collection (FR-065).</param>
+        public WinPayout? CompleteLevel(int level, DifficultyClass difficulty, int boostersUsed, LevelDefinition? definition = null,
+            BasePicture? picture = null, AchievementAttempt? achievements = null, string? evidenceJson = null)
+        {
+            NewUnlocks.Clear();
+            if (level != Progression.CurrentLevel) return null;
+            // Preserve the accepted replay BEFORE local progression commits. Evidence alone never authorizes currency.
+            if (Authority != null)
+            {
+                if (evidenceJson == null || WinEvidence.Read(evidenceJson).Level != level) throw new InvalidOperationException("Server-mode wins require durable replay evidence.");
+                Authority.RecordWin("level:" + level.ToString(System.Globalization.CultureInfo.InvariantCulture), level, evidenceJson);
+            }
+            else if (evidenceJson != null && level <= 2500) _guestWins.Store(WinEvidence.Read(evidenceJson));
+            using var saveBatch = _saves.Batch();
+            if (definition != null && picture != null && achievements != null)
+                achievements.RecordWin(Save, level, definition, picture, boostersUsed);
+            if (!Progression.CompleteLevel(level))
+            {
+                return null;
+            }
+
+            if (definition != null)
+            {
+                Collection.Add(definition, level);
+            }
+
+            LevelReward reward = Economy.GrantLevelReward(level, difficulty, boostersUsed);
+            MilestoneGrant? grant = Milestones.LastGrant != null && Milestones.LastGrant.Level == level ? Milestones.LastGrant : null;
+            Authority?.Synchronize();
+            return new WinPayout(Authority == null ? reward : null, grant, Authority != null);
+        }
+
+        public bool HasSeenDemo(string id) => Progression.HasSeenDemo(id);
+
+        public void MarkDemoSeen(string id) => Progression.MarkDemoSeen(id);
+
+        public void Persist() => _saves.Save();
+
+        /// <summary>Tester control: completes levels up to <paramref name="highestCompleted"/>, with their unlocks and rewards.</summary>
+        public void SkipTo(int highestCompleted)
+        {
+            if (Authority != null) return;
+            NewUnlocks.Clear();
+            Progression.FastForward(highestCompleted);
+        }
+
+        /// <summary>
+        /// Tester control (spec 006 FR-063, T029): the save's progress jumps to <paramref name="level"/>, so it is the current
+        /// level; forward with the levels' unlocks and rewards on the way (<see cref="SkipTo"/>), back as
+        /// <see cref="StepBack"/> does (unlocks and Petals stay). It may pass the last round level, so meta tied to later
+        /// levels (the Store's animations at L40, the milestone at L50) can be checked; the game then says "new levels soon".
+        /// </summary>
+        public void JumpTo(int level)
+        {
+            if (Authority != null) return;
+            int completed = Math.Max(0, level - 1);
+            if (completed >= Progression.HighestCompletedLevel)
+            {
+                SkipTo(completed);
+                return;
+            }
+
+            NewUnlocks.Clear();
+            Save.Progression.HighestCompletedLevel = completed;
+            _saves.Save();
+        }
+
+        /// <summary>
+        /// Whether <paramref name="level"/> lies past the last level the build carries (<paramref name="lastLevel"/>; spec 006
+        /// FR-060): no level follows until the next wave, and the game shows "new levels soon" instead of starting one.
+        /// </summary>
+        public static bool BeyondLastLevel(int level, int lastLevel) => level > lastLevel;
+
+        /// <summary>Tester control: one level back (unlocks and Petals stay).</summary>
+        public void StepBack()
+        {
+            if (Authority != null) return;
+            if (Save.Progression.HighestCompletedLevel > 0)
+            {
+                Save.Progression.HighestCompletedLevel--;
+                _saves.Save();
+            }
+        }
+
+        /// <summary>Tester control: deletes the save and starts a brand-new profile (Level 1, nothing unlocked).</summary>
+        public static PlaytestMeta ResetProfile(string dataFolder, Func<string, int?>? albumLevels = null, AlbumCatalog? albumCatalog = null)
+        {
+            string folder = Path.Combine(dataFolder, SaveService.FolderName);
+            if (File.Exists(Path.Combine(folder, SaveService.AuthoritySealName)))
+                throw new InvalidOperationException("Account profiles require an explicit account transition, not tester reset.");
+            if (Directory.Exists(folder))
+            {
+                var existing = new SaveService(folder, new SystemClock()).Load();
+                if (existing.ServerEconomyOwnerId != null) throw new InvalidOperationException("Cannot reset a server profile as a guest.");
+                Directory.Delete(folder, recursive: true);
+            }
+
+            return new PlaytestMeta(dataFolder, new SystemClock(), null, albumLevels, albumCatalog);
+        }
+
+        private static AlbumCatalog LoadAlbum()
+        {
+            using Stream? stream = typeof(PlaytestMeta).Assembly.GetManifestResourceStream("album/AlbumCatalog.json");
+            if (stream == null)
+            {
+                return AlbumCatalog.Empty;
+            }
+
+            using var reader = new StreamReader(stream);
+            return AlbumCatalog.Parse(reader.ReadToEnd());
+        }
+
+        private static CosmeticCatalog LoadCosmetics()
+        {
+            using Stream? stream = typeof(PlaytestMeta).Assembly.GetManifestResourceStream("cosmetics/CosmeticCatalog.json");
+            if (stream == null)
+            {
+                return new CosmeticCatalog(Array.Empty<CosmeticItem>());
+            }
+
+            using var reader = new StreamReader(stream);
+            return CosmeticCatalog.Parse(reader.ReadToEnd());
+        }
+    }
+}

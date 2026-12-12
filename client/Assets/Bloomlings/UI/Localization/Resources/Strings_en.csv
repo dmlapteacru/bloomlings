@@ -6,6 +6,8 @@ common.next,Next
 common.level,Level {0}
 common.petals,{0} Petals
 common.petals_plus,+{0} Petals
+common.free,Free
+common.charges,×{0}
 common.on,On
 common.off,Off
 booster.extra_slot,Extra Slot
@@ -13,62 +15,158 @@ booster.shuffle,Shuffle
 booster.return,Return
 booster.bloom_burst,Bloom Burst
 home.logo,Bloomlings
+splash.loading,Loading...
 home.continue,Continue
+home.more_levels_soon,More levels soon
 home.store,Store
-home.free_booster,Free booster ▶
+home.free_booster,Free booster
 home.milestone_teaser,Level {0} reward in {1}
 home.rank,Rank #{0}
 home.rank_offline,Rank #{0} (offline)
 home.rank_unknown,Rank: —
 home.rank_unknown_offline,Rank: offline
 home.daily,Daily
-home.daily_done,Daily ✓
+home.daily_done,Done today
 home.wardrobe,Wardrobe
 home.collection,Collection
+home.levels_to_reward,{0} levels to reward
+home.level_to_reward,1 level to reward
+home.daily_new,New today · +{0}
+home.daily_new_plain,New today
+home.promo_no_ads,No Ads
+home.promo_daily,Daily
+remove_ads.title,No Ads
+remove_ads.body,"Play without ad breaks between levels. Optional rewarded ads stay, only when you choose them."
+remove_ads.buy,Remove Ads
+remove_ads.price,Remove Ads · {0}
+remove_ads.restore,Restore Purchases
+remove_ads.owned,Ads are removed. Thank you!
+offer.bloom_pack,Bloom Pack
+offer.bloom_deals,Bloom Deals
+offer.bud_pack,Bud Pack
+offer.ends_in,Ends in {0}
+offer.percent,{0}%
+offer.off,OFF
+offer.minus,−{0}%
+offer.times,×{0}
+offer.later,Maybe later
+locked.message,Available from level {0}
+locked.hint,Keep playing to unlock it!
 settings.title,Settings
 settings.music,Music: {0}
 settings.sound,Sound: {0}
 settings.haptics,Haptics: {0}
-settings.speed,Speed: {0}
+settings.speed,Fast forward: {0}
 settings.link_apple,Link Apple
 settings.link_google,Link Google Play
 settings.restore,Restore Purchases
+settings.restoring,Restoring…
+settings.restore_done,Purchases restored
+settings.restore_failed,"Could not restore, try again online"
+settings.privacy,Privacy options
 account.linked_apple,Linked: Apple
 account.linked_google,Linked: Google Play Games
 account.signed_in,Signed in (anonymous)
 account.local,Local profile
-store.title,Store
+store.title,Shop
 store.offline,Purchases are unavailable offline
 store.remove_ads,Remove Ads
+store.remove_ads_bundle,Remove Ads + Garden Pack
 store.starter_pack,Starter pack
 store.booster_bundle,Booster bundle
+store.garden_bundle,Garden Bundle
+store.best_sale,BEST SALE
+store.shop_petals,Petals
+store.shop_boosters,Boosters
+store.shop_bundles,Bundles
+store.shop_no_ads_pack,No Ads Pack
+store.preview_status,Purchases coming soon
+store.preview_remove_ads,Stops forced ads
+store.preview_remove_ads_bundle,1 200 Petals + 1 of each booster
+store.preview_starter,2 000 Petals + 1 of each booster
+store.preview_garden_small,5 000 Petals + 3 each basic + 1 Bloom Burst
+store.preview_garden_medium,11 000 Petals + 6 each basic + 2 Bloom Bursts
+store.preview_garden_large,25 000 Petals + 12 each basic + 3 Bloom Bursts
+store.preview_petals_1200,1 200 Petals
+store.preview_petals_5500,5 500 Petals
+store.preview_petals_12000,12 000 Petals
+store.preview_petals_27500,27 500 Petals
+store.preview_petals_58000,58 000 Petals
+store.preview_petals_120000,120 000 Petals
+store.preview_base,Base value
+store.preview_value_13,13% better than previous
+store.preview_value_14,14% better than previous
+store.preview_value_15,15% better than previous
+store.preview_value_16,16% better than previous
 store.booster_owned,{0} (owned {1})
+store.booster_quantity,{0} ×{1}
+store.tab_shop,Packs
+store.tab_cosmetics,Cosmetics
+store.tab_animations,Animations
+store.animations_footer,Munchers is free. A chosen style plays on every level.
+store.animations_caption,Chosen style plays on every level.
+clearing.blossom,Blossom
+clearing.munchers,Munchers
+clearing.fireflies,Fireflies
+clearing.bubbles,Bubbles
+clearing.pushers,Pushers
+clearing.fireworks,Fireworks
+clearing.parade,Confetti Parade
+clearing.bonk,Head Bonk
+clearing.choose,Choose
+clearing.chosen,Chosen
+store.cosmetic,{0} ({1})
+store.all_owned,You own everything here
+store.unavailable,Unavailable
+purchase.title,Confirm purchase
+purchase.question_petals,Buy {0} for {1} Petals?
+purchase.question_money,Buy {0} for {1}?
+purchase.buy,Buy
+purchase.balance,You have {0} Petals
+purchase.store_next,Your app store confirms the payment next
+purchase.avatar,Avatar
+purchase.price_unknown,the store's price
 pause.title,Paused
 pause.resume,Resume
 pause.leave,Leave
-win.title,Restored!
-win.double,Double ▶
+pause.settings,Settings
+pause.home,Home
+win.title,Level complete!
+win.double,×2 reward
+win.no_ads,No ads in the playtest
 win.drop,+1 {0}
 win.milestone,Milestone! +{0} Petals
+win.milestone_title,Milestone reward!
 win.boosters_one,+1 booster
 win.boosters_many,+{0} boosters
 win.item,+ {0}
-jam.title,No room left!
+milestone.reached,Milestone reached!
+milestone.continue,Continue
+jam.title,No more space!
 jam.stuck,No pod can move!
-jam.free_rescue,Free {0} ▶
+jam.subtitle,All Waiting Slots are full. Choose a way to continue.
+jam.stuck_subtitle,Choose a way to continue.
 difficulty.hard,Hard
 difficulty.super_hard,Super Hard
 hud.pause,II
+daily.short,Challenge
+event.summer_fest,Summer Fest
+event.summer_fest_2,Summer Fest 2
+event.sweet_hearts,Sweet Hearts
+event.egg_trail_2,Egg Trail 2
+event.level,{0}: {1} / {2}
+daily.description,"A new puzzle every day, the same challenge for everyone."
+daily.reward,+{0} Petals
+daily.reward_collected,Collected
 daily.title,Daily Challenge
 daily.date,{0} (UTC)
 daily.done,Done for today! A new puzzle arrives at midnight UTC.
 daily.body,"One puzzle, the same for everyone today. Reward: {0} Petals."
 daily.play_again,Play again
-daily_reward.title,Daily reward
+daily_reward.title,Daily rewards
 daily_reward.claim,Claim
-daily_reward.watch,Watch for more
-daily_reward.day,Day {0}
-daily_reward.bonus,+{0} bonus
+daily_reward.next_in,New rewards in {0}
+daily_reward.all_claimed,All claimed! New rewards in {0}
 leaderboard.title,Leaderboard
 leaderboard.refresh,Refresh
 leaderboard.offline_empty,Offline: the leaderboard will update when you reconnect
@@ -78,23 +176,101 @@ leaderboard.you,You
 leaderboard.anonymous,Gardener
 leaderboard.rank,#{0}
 wardrobe.title,Wardrobe
-wardrobe.none,None
-wardrobe.more,Milestones unlock more items
-wardrobe.profile,Profile: {0}
+wardrobe.soon_message,New looks are coming soon!
+wardrobe.soon_hint,The heroes are getting ready for you
+wardrobe.tab_profile,Profile
+wardrobe.kind_skin,Skins
+wardrobe.kind_hat,Head
+wardrobe.kind_glasses,Face
+wardrobe.kind_backpack,Backpacks
+wardrobe.kind_trail,Trails
+wardrobe.kind_expression,Faces
+wardrobe.kind_frame,Frames
+wardrobe.kind_badge,Badges
+wardrobe.kind_marker,Markers
+family.sprig,Sprig
+family.bloom,Bloom
+family.drop,Drop
+family.twig,Twig
 collection.title,Collection
 collection.count_one,{0} picture
 collection.count_many,{0} pictures
+collection.completed,Completed at Level {0}
+album.title,Album
+album.heading,Scene Album
+album.count,{0} / {1}
+album.complete,Scene complete
+album.scene_index,Scene {0} / {1}
+album.unlocks_after,Unlocks after Level {0}
+album.coming_soon,Arrives with new levels
+album.next_level,Next level: {0}
+album.continue,Continue playing
+album.level_completed,Level {0} completed
+album.claim,Claim
+album.reward_claimed,Reward claimed
+album.chest.title,Scene chest
+album.chest.petals,{0} Petals
+album.chest.booster,{0} {1}
+album.chest.count,×{0}
+album.chest.locked,Open every object to get it
+album.scene.forest,Forest Glade
+album.scene.airmail,Air Mail Garden
+album.object.forest.owl,Owl
+album.object.forest.hive,Beehive
+album.object.forest.fox,Fox
+album.object.forest.butterfly,Butterfly
+album.object.airmail.mill,Windmill
+album.object.airmail.airship,Airship
+album.object.airmail.fox,Postman Fox
+album.object.airmail.bicycle,Flower Bicycle
+album.scene.cupid_post,Cupid Post
+album.object.cupid_post.balloon,Hot-Air Balloon
+album.object.cupid_post.mailbox,Mailbox
+album.object.cupid_post.letter,Valentine
+album.object.cupid_post.rose,Rose
+album.scene.romantic_celebration,Romantic Celebration
+album.object.romantic_celebration.tree,Love Tree
+album.object.romantic_celebration.swans,Swans
+album.object.romantic_celebration.glasses,Two Glasses
+album.object.romantic_celebration.cake,Party Cake
+album.scene.easter_bunny_garden,Easter Bunny Garden
+album.object.easter_bunny_garden.wreath,Easter Wreath
+album.object.easter_bunny_garden.bunny,Chocolate Bunny
+album.object.easter_bunny_garden.watering_can,Watering Can
+album.object.easter_bunny_garden.cookies,Easter Cookies
+album.scene.egg_trail_parade,Egg Trail Parade
+album.object.egg_trail_parade.sign,Egg Trail Sign
+album.object.egg_trail_parade.chick,Chick in a Basket
+album.object.egg_trail_parade.wheelbarrow,Egg Wheelbarrow
+album.object.egg_trail_parade.hen,Hen
+album.scene.sunny_beach_day,Sunny Beach Day
+album.object.sunny_beach_day.umbrella,Beach Umbrella
+album.object.sunny_beach_day.ring,Swim Ring
+album.object.sunny_beach_day.bucket,Bucket and Spade
+album.object.sunny_beach_day.cap,Summer Cap
+album.scene.festival_meadow,Festival Meadow
+album.object.festival_meadow.tent,Festival Tent
+album.object.festival_meadow.cotton,Cotton Candy
+album.object.festival_meadow.drum,Festival Drum
+album.object.festival_meadow.popcorn,Popcorn
 demo.skip,Skip
+demo.tap_continue,Tap to continue
 demo.first_tap,Tap a pod to send its Bloomlings
+demo.entry,Bloomlings come in through this arch
+demo.entry_blocked.1,These tiles are in the way
+demo.entry_blocked.2,Clear them first to reach the others
+demo.try_free,Tap it to try. This one is on us
+demo.booster_kept,Your free one is still here for later
+demo.bloom_burst_after,Get more Bloom Bursts from milestones or the shop
 demo.exact_symbol,Match the exact symbol
 demo.extra_slot.1,Extra Slot: one more slot for this level
-demo.extra_slot.2,Here is a free one
 demo.shuffle.1,Shuffle rearranges the pods in the tray
-demo.shuffle.2,It always leaves a way to win
 demo.return.1,Return sends a waiting pod back to the tray
 demo.return.2,Then tap the slot to send back
 demo.bloom_burst.1,Bloom Burst clears one symbol from the whole garden
 demo.bloom_burst.2,Then tap a tile with that symbol
+demo.counted_stack.1,This stack holds tiles of the same symbol
+demo.counted_stack.2,Its number falls as Bloomlings take the tiles
 demo.stone,Stones never move. Bloomlings walk around them
 demo.key.1,Clear the tile under the key to collect it
 demo.key.2,The key opens its lock
@@ -110,37 +286,269 @@ demo.fountain.2,Then it changes the garden
 demo.locked_slot,One slot is locked until you collect its key
 demo.mystery_tile,A ? tile shows its symbol when Bloomlings can reach it
 demo.mystery_pod,A ? pod shows its symbol when it goes to a slot
+demo.chest.1,Restore the outlined tiles to open the Chest
+demo.chest.2,It clears the stones around it
+demo.environment_2,Restore the outlined tiles to open this path
+demo.connected_triple.1,Three linked pods go to the slots together
+demo.connected_triple.2,They need three free slots
+demo.new_variant,A new symbol joins its family. Match the exact symbol
+demo.leaderboard,Your rank among all gardeners
+demo.store,The Store is open: Petals and boosters
+demo.milestones,Every 25 levels bring a reward
+demo.wardrobe,Dress up your Bloomlings in the Wardrobe
+demo.album,The Scene Album is open: win levels to color its scenes
+demo.daily_challenge,A new puzzle every day
+demo.themes,The garden changes its colors as you go
 gameplay.hint_return,Tap a waiting pod to send it back
+pod.count,x{0}
 gameplay.hint_burst,Tap a tile to clear its symbol everywhere
 gameplay.booster_useless,That booster can't help here
 gameplay.not_enough_petals,Not enough Petals
 refusal.no_free_slot,No free slot
 refusal.not_exposed,Take the top pod first
+refusal.partner_buried,Its linked pod isn't on top yet
 refusal.locked,Locked: collect its key
 refusal.group,Needs more free slots
-cosmetic.hat.sprout_cap,Sprout Cap
-cosmetic.hat.leaf_cap,Leaf Cap
-cosmetic.trail.petal_sparkle,Petal Sparkle
-cosmetic.expression.wink,Wink
 cosmetic.frame.daisy,Daisy Frame
-cosmetic.hat.acorn_cap,Acorn Cap
-cosmetic.trail.dew_sparkle,Dew Sparkle
-cosmetic.expression.smile,Big Smile
 cosmetic.badge.sprout,Sprout Badge
-cosmetic.hat.straw_hat,Straw Hat
-cosmetic.hat.flower_crown,Flower Crown
-cosmetic.expression.starry_eyes,Starry Eyes
-cosmetic.trail.leaf_swirl,Leaf Swirl
-cosmetic.hat.mushroom_cap,Mushroom Cap
 cosmetic.frame.ivy,Ivy Frame
-cosmetic.hat.night_cap,Night Cap
-cosmetic.trail.moon_dust,Moon Dust
 cosmetic.frame.silver_vine,Silver Vine Frame
 cosmetic.marker.silver_leaf,Silver Leaf Marker
 cosmetic.frame.silver_bloom,Silver Bloom Frame
 cosmetic.badge.golden_leaf,Golden Leaf Badge
-cosmetic.hat.golden_crown,Golden Crown
 cosmetic.badge.golden_bloom,Golden Bloom Badge
 cosmetic.marker.crown,Crown Marker
 cosmetic.frame.aurora,Aurora Frame
-cosmetic.hat.star_crown,Star Crown
+common.page,{0} / {1}
+cosmetic.level_badge,Level {0} Badge
+cosmetic.level_marker,Level {0} Marker
+cosmetic.frame.bramble,Bramble Frame
+cosmetic.badge.watering_can,Watering Can Badge
+cosmetic.frame.wood_ring,Wooden Frame
+cosmetic.frame.leaf_ring,Leaf Frame
+cosmetic.frame.flower_wreath,Flower Wreath
+cosmetic.frame.stone_ring,Stone Frame
+cosmetic.frame.golden_ribbon,Golden Ribbon
+common.ok,OK
+common.cancel,Cancel
+common.hours_minutes,{0} h {1} min
+common.minutes,{0} min
+profile.title,Profile
+profile.edit_title,Edit profile
+profile.default_name,Gardener {0}
+profile.id,ID: {0}
+profile.joined,Playing since {0}
+profile.stat_levels,Levels won
+profile.stat_pictures,Pictures
+profile.stat_milestones,Milestones
+profile.stat_daily,Daily wins
+profile.achievements,Achievements
+profile.achievement.first_bloom,First Sprout
+profile.achievement.natural_talent,Natural Talent
+profile.achievement.breathing_room,Breathing Room
+profile.achievement.tough_bloom,Tough Bloom
+profile.achievement.lotus_mind,Lotus Mind
+profile.achievement.chain_reaction,Chain Reaction
+profile.achievement.key_keeper,Key Keeper
+profile.achievement.deep_roots,Deep Roots
+profile.achievement.better_together,Better Together
+profile.achievement.spring_keeper,Spring Keeper
+profile.achievement.picture_explorer,Picture Explorer
+profile.achievement.daily_bloom,Daily Bloom
+profile.achievement.young_gardener,Young Gardener
+profile.achievement.seasoned_gardener,Seasoned Gardener
+profile.achievement.garden_master,Garden Master
+profile.achievement.grove_keeper,Grove Keeper
+profile.achievement.golden_gardener,Golden Gardener
+profile.achievement.bloom_legend,Bloom Legend
+profile.achievement.heart_of_bloomlings,Heart of Bloomlings
+profile.achievement.forest_friend,Forest Friend
+profile.achievement.sweet_life,Sweet Life
+profile.achievement.sea_stories,Sea Stories
+profile.achievement.space_garden,Space Garden
+profile.achievement_progress,{0}/{1}
+profile.achievements_page,{0}/{1} • Tap a badge to wear it
+profile.badge_equipped,Badge equipped
+profile.badge_page,{0}/{1} More ›
+profile.achievement_help.first_bloom,Win your first level
+profile.achievement_help.natural_talent,Win levels without using boosters from level 11
+profile.achievement_help.breathing_room,Win from level 11 with at most three occupied slots and no boosters
+profile.achievement_help.tough_bloom,Win Hard levels
+profile.achievement_help.lotus_mind,Win Super Hard levels
+profile.achievement_help.chain_reaction,Complete three pods with one tap on a winning level
+profile.achievement_help.key_keeper,Collect keys on winning levels
+profile.achievement_help.deep_roots,Win levels with three-layer cells
+profile.achievement_help.better_together,Win levels with connected pods
+profile.achievement_help.spring_keeper,Activate fountains on winning levels
+profile.achievement_help.picture_explorer,Collect different picture subjects
+profile.achievement_help.daily_bloom,Win Daily Challenges on different dates
+profile.achievement_help.young_gardener,Complete level 25
+profile.achievement_help.seasoned_gardener,Complete level 100
+profile.achievement_help.garden_master,Complete level 250
+profile.achievement_help.grove_keeper,Complete level 500
+profile.achievement_help.golden_gardener,Complete level 1000
+profile.achievement_help.bloom_legend,Complete level 2500
+profile.achievement_help.heart_of_bloomlings,Complete level 5000
+profile.achievement_help.forest_friend,Collect 10 different forest pictures
+profile.achievement_help.sweet_life,Collect 10 different sweets pictures
+profile.achievement_help.sea_stories,Collect 10 different sea pictures
+profile.achievement_help.space_garden,Collect 5 different space pictures
+profile.tab_avatar,Avatar
+profile.tab_frame,Frame
+profile.tab_badge,Badge
+profile.badge_none,No badge
+profile.tab_name,Name
+profile.save,Save
+profile.buy,Buy for {0}
+profile.name_change,Change name
+profile.name_hint,"Up to 16 letters, digits and spaces"
+profile.name_prompt,Your name
+profile.name_empty,Type a name with letters or digits
+profile.badges_locked,Badges open at level {0}
+profile.no_frames,Frames come from milestones and the Store
+profile.no_badges,Badges come from milestones and the Store
+profile.bought,New avatar!
+profile.owned,Owned
+
+wardrobe.milestone_every,Every {0} levels
+wardrobe.milestone_reward,Milestone reward
+
+settings.music_label,Music
+settings.sound_label,Sound
+settings.haptics_label,Haptics
+settings.speed_label,Fast forward
+settings.symbols,Symbols: {0}
+settings.symbols_label,Symbols
+settings.walkers_label,Walkers
+settings.walkers.classic,Classic
+settings.walkers.creatures,Creatures
+settings.walkers.heroes,Heroes
+daily_reward.watch_claim,Watch & claim
+purchase.price_pending,Price is not available yet.
+settings.privacy_policy,Privacy policy
+settings.privacy_mock,Privacy policy will be added here.
+
+profile.achievement.hero_sprig,Sprig · 100
+profile.achievement.hero_bloom,Bloom · 500
+profile.achievement.hero_drop,Drop · 1000
+profile.achievement.hero_twig,Twig · 2000
+
+wardrobe.kind_scarf,Accessories
+wardrobe.kind_clothes,Body
+
+
+settings.petals_label,Petals
+wardrobe.unlock_level,Level {0}
+account.other_active,Another game account is active. Progress has not been transferred.
+account.existing,This Google or Apple account already has a game profile. Your current progress is kept.
+account.link_failed,Could not link your account. Your progress is saved on this device.
+account.sync_conflict,Progress changed on another device. Both versions are kept for review.
+account.cloud_not_ready,Cloud saves are not connected yet. Progress is saved on this device.
+account.sync_retry,Cloud save failed. Your local progress will be retried.
+account.saved_local,Saved on this device
+account.saved_cloud,Saved to the cloud
+
+account.panel.title,Account & progress
+account.panel.guest,Guest profile
+account.panel.player,Garden friend
+account.panel.progress,Level {0} · {1} Petals
+account.panel.saved_device,Saved on this device
+account.panel.saved_cloud,Saved in the cloud
+account.panel.syncing,Saving your progress…
+account.panel.working,Please wait…
+account.panel.pending,Waiting to sync
+account.panel.conflict,Two saves need your attention
+account.panel.unavailable,Cloud saving is currently unavailable
+account.panel.device_detail,Your progress is kept on this device. Connect an account when cloud saving is available to restore it on another device.
+account.panel.cloud_detail,Your latest progress is backed up. You can restore it with the same account on another device.
+account.panel.pending_detail,You can keep playing. Your progress will sync when a connection is available.
+account.panel.conflict_detail,Your device and cloud saves differ. Review them before restoring. Petals and items are never combined.
+account.panel.sync,Save to cloud
+account.panel.review,Review cloud save
+account.panel.coming_soon,Cloud saving coming soon
+account.panel.restore_title,Restore cloud save?
+account.panel.restore_detail,The cloud profile will replace the profile on this device. The current device save will be kept as a backup.
+account.panel.on_device,On this device
+account.panel.in_cloud,In the cloud
+account.panel.restore,Use cloud save
+account.panel.keep_device,Keep device save
+account.panel.changed,Your profile changed. Please review the save again.
+account.panel.retry,We could not connect. Your device progress is safe. Please try again.
+account.panel.linked,Account connected. Your progress is ready to sync.
+account.panel.existing,This account already has a game profile. Your device progress has not been moved.
+account.panel.restored,Cloud profile restored. Your previous device save was kept as a backup.
+purchase.checking,Checking your purchase. Please wait…
+purchase.checking_action,Checking…
+purchase.offline,Connect to buy. Owned items and previews still work offline.
+purchase.pending,It may be complete. Check its status before buying again.
+purchase.price_changed,The price has been updated. Review it and confirm again to continue.
+purchase.account_changed,Your account changed. Reopen the item using the correct profile.
+purchase.failed,We could not complete this purchase. Check its status or try again later.
+purchase.check_action,Check purchase
+
+purchase.cancel_pending,Cancel request
+purchase.cancelled,Purchase request cancelled. No Petals spent.
+purchase.server_billing_unavailable,Store payments are not connected yet.
+purchase.server_reward_unavailable,This reward needs an online check or a verified ad.
+account.panel.pending_purchase,Pending purchase
+account.panel.server_account,Connected game account
+account.panel.economy_checked,Wallet checked. Gameplay progress remains saved on this device.
+leaderboard.rules,Ranking rules
+leaderboard.rules_title,Two ways to grow
+leaderboard.rules_progress,Progress board: your highest completed level. Replaying levels adds no progress.
+leaderboard.rules_week,Weekly competition proposal: the same daily puzzles for everyone. Best 5 days out of 7 count.
+leaderboard.rules_score,150 points without help; 125 with one assist; 100 with two. Everyone gets the same two free assists.
+leaderboard.rules_fair,No speed bonus or paid advantage. Equal scores share a place. Retry to improve your daily result.
+leaderboard.rules_pending,Weekly competition is not available yet. This preview does not affect your progress.
+win.reward_pending,Reward saved for online verification
+account.panel.check_wallet,Check wallet
+account.panel.server_pending,Purchases or rewards need an online check. Your progress is saved on this device.
+account.panel.server_detail,Your wallet and owned items are available offline. New purchases need a connection.
+account.panel.connect_to_check,Connect to check
+round.intro.got_it,Got it
+round.intro.hidden.title,Hidden pods
+round.intro.hidden.1,A ? pod keeps its color a secret
+round.intro.hidden.2,It shows its color and count as soon as it is on top of its column
+round.intro.hidden.3,Look ahead: keep a place ready for what it may be
+round.intro.hidden.reminder,"Remember: a ? pod shows its color on top of its column, even when no place is free"
+round.intro.links.title,Linked pods
+round.intro.links.1,A tube joins two linked pods
+round.intro.links.2,"Tap one, and both go out together, a place each"
+round.intro.links.3,Both places free together once the pair has finished
+round.intro.links.reminder,"Remember: linked pods go out together, and each needs a free place"
+round.intro.bridge.title,The bridge
+round.intro.bridge.1,The stream cuts the garden in two
+round.intro.bridge.2,"Clear the way to a bridge site, then tap it to build the bridge. It takes no pod and no place"
+round.intro.bridge.3,Only one bridge can be built. Choose its side well
+round.intro.bridge.reminder,Remember: only one bridge can be built. Choose its side well
+round.intro.latch.title,The lock
+round.intro.latch.1,A padlocked pod waits in its column
+round.intro.latch.2,It opens when the Bloomlings reach the key of its color on the board
+round.intro.latch.3,"Clear the way to the key, and the pod and the ones behind it are free"
+round.intro.latch.reminder,"Remember: a padlocked pod opens once the way to the key of its color is open"
+round.intro.canal.title,The water channel
+round.intro.canal.1,A spring waits on the board
+round.intro.canal.2,"Clear the way to the spring, then tap a gate: the Drops will ride the water from there"
+round.intro.canal.3,Only one gate opens. Choose it well
+round.intro.canal.reminder,"Remember: clear the way to the spring, then tap the gate you want"
+round.intro.shutters.title,The crate
+round.intro.shutters.1,A crate hides some cubes. Its tag shows a color and a count
+round.intro.shutters.2,Clear the shown cubes to break the crate open
+round.intro.shutters.3,"Every cube of that color counts, anywhere on the board"
+round.intro.shutters.reminder,Remember: clear cubes of the tag's color to break the crate open
+round.channel_not_ready,Clear the way to the spring first
+round.soon.title,New levels soon
+round.soon.body,"You have played all {0} levels. New levels are on the way, come back soon!"
+round.jump.dev,Go
+round.jump.title,Jump to level
+round.jump.invalid,Enter a level number from 1
+round.jump.done,Progress set to level {0}
+round.hint_burst,Tap a cube to clear its color everywhere
+round.bridge_not_ready,Clear the way to this bridge site first
+round.tester.board,"{0}×{1} board, {2} pods in {3} columns, {4} places"
+round.tester.picture,"Picture {0} v{1}, definition v{2}"
+round.tester.mechanics,Mechanics: {0}
+round.tester.exception,Exception: {0}
+home.hero.jump,Jump for joy
+home.hero.heart,Send a heart
+home.hero.idle,Stand

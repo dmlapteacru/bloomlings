@@ -1,0 +1,541 @@
+{
+  "catalog": {
+    "version": "economy-1-38656a0a1f2cf402",
+    "cosmetics": {
+      "frame.wood_ring": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "frame.leaf_ring": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "frame.flower_wreath": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "frame.stone_ring": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "frame.golden_ribbon": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "frame.daisy": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "badge.sprout": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "frame.ivy": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "frame.silver_vine": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "marker.silver_leaf": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "frame.silver_bloom": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "badge.golden_leaf": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "badge.golden_bloom": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "marker.crown": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "frame.aurora": {
+        "price": 0,
+        "free": false,
+        "minLevel": 44
+      },
+      "frame.bramble": {
+        "price": 350,
+        "free": false,
+        "minLevel": 44
+      },
+      "badge.watering_can": {
+        "price": 300,
+        "free": false,
+        "minLevel": 44
+      },
+      "avatar.sprig_default": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "avatar.bloom_default": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "avatar.drop_default": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "avatar.twig_default": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      },
+      "avatar.sprig_ladybug_watercolor": {
+        "price": 300,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.bloom_ribbon_plush": {
+        "price": 300,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.drop_sailor_sticker": {
+        "price": 300,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.twig_glasses_scarf_clay": {
+        "price": 300,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.sprig_dewdrop_papercut": {
+        "price": 600,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.sprig_flower_crown_3d": {
+        "price": 600,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.drop_bubble_shell_3d": {
+        "price": 600,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.twig_autumn_wreath_3d": {
+        "price": 600,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.bloom_pearl_tiara_3d": {
+        "price": 1200,
+        "free": false,
+        "minLevel": 1
+      },
+      "avatar.bloom_jeweled_crown_magic": {
+        "price": 1200,
+        "free": false,
+        "minLevel": 1
+      },
+      "clear.blossom": {
+        "price": 2500,
+        "free": false,
+        "minLevel": 40
+      },
+      "clear.fireflies": {
+        "price": 3500,
+        "free": false,
+        "minLevel": 40
+      },
+      "clear.bubbles": {
+        "price": 3500,
+        "free": false,
+        "minLevel": 40
+      },
+      "clear.pushers": {
+        "price": 3500,
+        "free": false,
+        "minLevel": 40
+      },
+      "clear.fireworks": {
+        "price": 5000,
+        "free": false,
+        "minLevel": 40
+      },
+      "clear.bonk": {
+        "price": 3500,
+        "free": false,
+        "minLevel": 40
+      },
+      "clear.parade": {
+        "price": 5000,
+        "free": false,
+        "minLevel": 40
+      },
+      "clear.munchers": {
+        "price": 0,
+        "free": true,
+        "minLevel": 1
+      }
+    },
+    "boosters": {
+      "extraSlot": {
+        "price": 1200,
+        "quantity": 3,
+        "minLevel": 3
+      },
+      "shuffle": {
+        "price": 1200,
+        "quantity": 3,
+        "minLevel": 4
+      },
+      "return": {
+        "price": 1500,
+        "quantity": 3,
+        "minLevel": 6
+      },
+      "bloomBurst": {
+        "price": 1000,
+        "quantity": 1,
+        "minLevel": 9
+      }
+    }
+  },
+  "initialState": {
+    "schemaVersion": 1,
+    "ownerId": "alice",
+    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "revision": 0,
+    "petals": 10000,
+    "highestCompletedLevel": 100,
+    "boosters": {
+      "extraSlot": 0,
+      "shuffle": 0,
+      "return": 0,
+      "bloomBurst": 0
+    },
+    "owned": [],
+    "milestones": [],
+    "daily": {
+      "date": null,
+      "step": 0
+    },
+    "challengeDate": null,
+    "boosterAdDate": null
+  },
+  "operation": {
+    "kind": "buy_cosmetic",
+    "installationId": "fixture-phone",
+    "sequence": 1,
+    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "itemId": "frame.bramble"
+  },
+  "read": {
+    "ok": true,
+    "code": "loaded",
+    "consumed": false,
+    "retryable": false,
+    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "catalog": {
+      "cosmetics": {
+        "frame.wood_ring": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "frame.leaf_ring": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "frame.flower_wreath": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "frame.stone_ring": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "frame.golden_ribbon": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "frame.daisy": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "badge.sprout": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "frame.ivy": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "frame.silver_vine": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "marker.silver_leaf": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "frame.silver_bloom": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "badge.golden_leaf": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "badge.golden_bloom": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "marker.crown": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "frame.aurora": {
+          "price": 0,
+          "free": false,
+          "minLevel": 44
+        },
+        "frame.bramble": {
+          "price": 350,
+          "free": false,
+          "minLevel": 44
+        },
+        "badge.watering_can": {
+          "price": 300,
+          "free": false,
+          "minLevel": 44
+        },
+        "avatar.sprig_default": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "avatar.bloom_default": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "avatar.drop_default": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "avatar.twig_default": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        },
+        "avatar.sprig_ladybug_watercolor": {
+          "price": 300,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.bloom_ribbon_plush": {
+          "price": 300,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.drop_sailor_sticker": {
+          "price": 300,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.twig_glasses_scarf_clay": {
+          "price": 300,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.sprig_dewdrop_papercut": {
+          "price": 600,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.sprig_flower_crown_3d": {
+          "price": 600,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.drop_bubble_shell_3d": {
+          "price": 600,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.twig_autumn_wreath_3d": {
+          "price": 600,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.bloom_pearl_tiara_3d": {
+          "price": 1200,
+          "free": false,
+          "minLevel": 1
+        },
+        "avatar.bloom_jeweled_crown_magic": {
+          "price": 1200,
+          "free": false,
+          "minLevel": 1
+        },
+        "clear.blossom": {
+          "price": 2500,
+          "free": false,
+          "minLevel": 40
+        },
+        "clear.fireflies": {
+          "price": 3500,
+          "free": false,
+          "minLevel": 40
+        },
+        "clear.bubbles": {
+          "price": 3500,
+          "free": false,
+          "minLevel": 40
+        },
+        "clear.pushers": {
+          "price": 3500,
+          "free": false,
+          "minLevel": 40
+        },
+        "clear.fireworks": {
+          "price": 5000,
+          "free": false,
+          "minLevel": 40
+        },
+        "clear.bonk": {
+          "price": 3500,
+          "free": false,
+          "minLevel": 40
+        },
+        "clear.parade": {
+          "price": 5000,
+          "free": false,
+          "minLevel": 40
+        },
+        "clear.munchers": {
+          "price": 0,
+          "free": true,
+          "minLevel": 1
+        }
+      },
+      "boosters": {
+        "extraSlot": {
+          "price": 1200,
+          "quantity": 3,
+          "minLevel": 3
+        },
+        "shuffle": {
+          "price": 1200,
+          "quantity": 3,
+          "minLevel": 4
+        },
+        "return": {
+          "price": 1500,
+          "quantity": 3,
+          "minLevel": 6
+        },
+        "bloomBurst": {
+          "price": 1000,
+          "quantity": 1,
+          "minLevel": 9
+        }
+      }
+    },
+    "state": {
+      "schemaVersion": 1,
+      "ownerId": "alice",
+      "catalogVersion": "economy-1-38656a0a1f2cf402",
+      "revision": 0,
+      "petals": 10000,
+      "highestCompletedLevel": 100,
+      "boosters": {
+        "extraSlot": 0,
+        "shuffle": 0,
+        "return": 0,
+        "bloomBurst": 0
+      },
+      "owned": [],
+      "milestones": [],
+      "daily": {
+        "date": null,
+        "step": 0
+      },
+      "challengeDate": null,
+      "boosterAdDate": null
+    },
+    "nextSequence": 1
+  },
+  "purchase": {
+    "ok": true,
+    "code": "purchased",
+    "effects": {
+      "petals": -350,
+      "itemId": "frame.bramble"
+    },
+    "consumed": true,
+    "retryable": false,
+    "replayed": false,
+    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "state": {
+      "schemaVersion": 1,
+      "ownerId": "alice",
+      "catalogVersion": "economy-1-38656a0a1f2cf402",
+      "revision": 1,
+      "petals": 9650,
+      "highestCompletedLevel": 100,
+      "boosters": {
+        "extraSlot": 0,
+        "shuffle": 0,
+        "return": 0,
+        "bloomBurst": 0
+      },
+      "owned": [
+        "frame.bramble"
+      ],
+      "milestones": [],
+      "daily": {
+        "date": null,
+        "step": 0
+      },
+      "challengeDate": null,
+      "boosterAdDate": null
+    },
+    "nextSequence": 2
+  }
+}

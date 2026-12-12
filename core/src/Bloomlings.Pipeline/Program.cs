@@ -17,6 +17,7 @@ namespace Bloomlings.Pipeline
             root.Subcommands.Add(PictureCommands.Create());
             root.Subcommands.Add(ReadabilityCli.Create());
             root.Subcommands.Add(GenerateCommand.Create());
+            root.Subcommands.Add(LaunchArtCommand.Create());
             root.Subcommands.Add(DailyGenerateCommand.Create());
             root.Subcommands.Add(CatalogCommands.Solve());
             root.Subcommands.Add(CatalogCommands.Validate());
@@ -25,6 +26,7 @@ namespace Bloomlings.Pipeline
             root.Subcommands.Add(CatalogCommands.Publish());
             root.Subcommands.Add(CatalogCommands.Replay());
             root.Subcommands.Add(CatalogCommands.Diff());
+            root.Subcommands.Add(RoundCommands.Create());
 
             ParseResult parse = root.Parse(args);
             if (parse.Errors.Count > 0)

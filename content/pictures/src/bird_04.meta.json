@@ -2,17 +2,18 @@
   "finishedLook": {
     "mode": "auto"
   },
-  "height": 12,
+  "height": 14,
   "id": "bird_04",
   "legend": {
     "b": "bird",
+    "k": "beak",
     "l": "leaves",
     "n": "wing",
     "r": "branch",
     "s": "sky"
   },
   "review": {
-    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); needs a recognizability review (FR-084, SC-015).",
+    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); approved on import by the automated picture checks (FR-084 as amended).",
     "status": "draft"
   },
   "roles": [
@@ -31,6 +32,11 @@
       "colorGroup": "pink_purple",
       "name": "Wing",
       "roleId": "wing"
+    },
+    {
+      "colorGroup": "brown_orange",
+      "name": "Beak",
+      "roleId": "beak"
     },
     {
       "colorGroup": "brown_orange",
@@ -58,6 +64,6 @@
       "garden"
     ]
   },
-  "version": 1,
-  "width": 12
+  "version": 2,
+  "width": 14
 }

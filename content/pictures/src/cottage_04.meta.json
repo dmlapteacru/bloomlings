@@ -2,7 +2,7 @@
   "finishedLook": {
     "mode": "auto"
   },
-  "height": 14,
+  "height": 16,
   "id": "cottage_04",
   "legend": {
     "d": "door",
@@ -13,7 +13,7 @@
     "s": "sky"
   },
   "review": {
-    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); needs a recognizability review (FR-084, SC-015).",
+    "notes": "Procedural sketch (content/pictures/tools/sketch_pictures.py); approved on import by the automated picture checks (FR-084 as amended).",
     "status": "draft"
   },
   "roles": [
@@ -64,6 +64,6 @@
       "garden"
     ]
   },
-  "version": 1,
+  "version": 2,
   "width": 13
 }

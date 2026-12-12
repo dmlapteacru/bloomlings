@@ -23,18 +23,18 @@
   "bandId": "band-0051-0100",
   "boardSize": {
     "height": [
-      12,
-      14
+      16,
+      36
     ],
     "width": [
-      10,
-      14
+      14,
+      36
     ]
   },
   "bufferPressureTarget": "normal",
   "durationTarget": [
-    45,
-    240
+    120,
+    642
   ],
   "entryLayouts": [
     "bottom_center",
@@ -56,18 +56,19 @@
     "allowRoleMerge": true
   },
   "maxLayerDepth": 1,
-  "note": "Core completion band: 10×12–14×14, 5 variants (6 only in Hard from L70), 10–24 pods, work 90–180 (Hard 150–300). Fountain from L60, locked slot from L80, mystery tile (optional) from L90.",
+  "note": "Core completion band: regular boards of 224\u2013288 cells (since 2026-10-06; 13\u00d714\u201314\u00d716 before), 5 variants (6 only in Hard and Super Hard from L70), 15\u201336 pods, work 150\u2013330. Fountain from L60, locked slot from L80, mystery tile (optional) from L90. The generator also applies the Level Band Guidelines (BandGuidelines.cs): boards, variants, work and pods per level and class. Since 2026-10-07 (the owner) every board size from 14\u00d716 to 22\u00d728 comes about evenly from L11: a board over 288 cells is a big board in the icons look, its pods, work and durations grow with its cells (these upper bounds are a 22\u00d728 board's, pods at most 56), and its class thresholds grow toward the band's big ones. Support extended boards up to 36x36. Count/work/duration ranges remain calibrated at 616 cells; ForBoard scales them only above that anchor. Story scenes use 22x28 or larger; small boards use simple silhouettes.",
   "picturePool": {
     "themes": []
   },
   "podCount": [
-    14,
-    24
+    16,
+    56
   ],
   "podSize": [
     5,
     60
   ],
+  "readableMechanics": true,
   "solver": {
     "maxCandidatesPerLevel": 60,
     "nodeBudget": 400000
@@ -83,15 +84,15 @@
     ],
     "nestingDepth": [
       2,
-      4
+      5
     ]
   },
   "variantCount": [
-    4,
-    5
+    5,
+    6
   ],
   "work": [
-    90,
-    300
+    150,
+    706
   ]
 }

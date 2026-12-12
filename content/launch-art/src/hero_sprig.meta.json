@@ -1,0 +1,62 @@
+{
+  "id": "hero_sprig",
+  "version": 1,
+  "subject": "Sprig",
+  "width": 36,
+  "height": 36,
+  "roles": [
+    {
+      "roleId": "sky",
+      "name": "sky",
+      "colorGroup": "blue_cyan",
+      "isBackground": true
+    },
+    {
+      "roleId": "leaf",
+      "name": "leaf",
+      "colorGroup": "green"
+    },
+    {
+      "roleId": "eyes",
+      "name": "eyes",
+      "colorGroup": "brown_orange"
+    },
+    {
+      "roleId": "face",
+      "name": "face",
+      "colorGroup": "lime"
+    },
+    {
+      "roleId": "cheeks",
+      "name": "cheeks",
+      "colorGroup": "pink_purple"
+    }
+  ],
+  "legend": {
+    "0": "sky",
+    "1": "leaf",
+    "2": "eyes",
+    "3": "face",
+    "4": "cheeks"
+  },
+  "finishedLook": {
+    "mode": "auto"
+  },
+  "tags": {
+    "themes": [
+      "launch-original",
+      "hero-milestone"
+    ],
+    "bands": [
+      "big"
+    ]
+  },
+  "review": {
+    "status": "draft"
+  },
+  "source": {
+    "kind": "generated_edited",
+    "licence": "owned",
+    "origin": "content/launch-art/references/hero-milestones.png panel 1; exact 36x36 grid"
+  }
+}

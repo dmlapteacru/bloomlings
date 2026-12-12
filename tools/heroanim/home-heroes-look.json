@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "note": "Home only: gentle three-quarter turns matching the former fountain composition, with both eyes visible; never a full side profile. Positive yaw turns toward screen right.",
+  "yawDegrees": {
+    "sprig": 30,
+    "bloom": 0,
+    "drop": -25,
+    "twig": -30
+  }
+}

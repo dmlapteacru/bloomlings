@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "status": "modular-modeling-reference",
+  "source": "OpenAI image generation from the approved simplified Bloom, 2026-10-17",
+  "files": [
+    {
+      "path": "base-full-front.png",
+      "sha256": "9e53d244ca9241357214218a535de004794de7614b7a37847cbab56651729952",
+      "note": "Offline modeling reference; fit wearable geometry onto the shared owner-maintained Bloom base."
+    },
+    {
+      "path": "with-default-petals-front.png",
+      "sha256": "2d8f021f07fb97b0fccd11e80a8eb820065afc39469c98330768de37d1d300db",
+      "note": "Unchanged copy of the approved simplified Bloom reference."
+    },
+    {
+      "path": "heads-three-hairstyles.png",
+      "sha256": "31672ed1d47b348ca657e2ac66c3b276190e9e388aa7dfda79ec6fde05033254",
+      "note": "Offline modeling reference; fit wearable geometry onto the shared owner-maintained Bloom base."
+    },
+    {
+      "path": "set/head-panama.png",
+      "sha256": "832f5cc6a07e17b993c78b1a46c746be1a400f335ce4e70284dea7d105ebdfb8",
+      "note": "Revised at owner request: visible coral petal fringe and short temple locks under headwear. Hat and fitted petal hair are one Head item."
+    },
+    {
+      "path": "set/head-garden-cap.png",
+      "sha256": "71b1cbb608b0717237b27640ecd9c0102ffc1bd5c36bebf6ffca70f535664f31",
+      "note": "Revised at owner request: visible coral petal fringe and short temple locks under headwear. Hat and fitted petal hair are one Head item."
+    },
+    {
+      "path": "set/head-beret.png",
+      "sha256": "5ac84d483b58cd3fff271622d3962ad870315cec63ce86fd06509140cfadb834",
+      "note": "Revised at owner request: visible coral petal fringe and short temple locks under headwear. Hat and fitted petal hair are one Head item."
+    },
+    {
+      "path": "set/head-winter-earmuffs.png",
+      "sha256": "d1db3b024c8e70ef51254305e056004aa6e3603d3972566896baae6e9c6f7f6e",
+      "note": "Offline modeling reference; fit wearable geometry onto the shared owner-maintained Bloom base."
+    },
+    {
+      "path": "set/head-holiday-hat.png",
+      "sha256": "86d5685a769aa1e4e408dacd3c579c07b2ff9cc24f232f069d203610f9131ac5",
+      "note": "Revised at owner request: visible coral petal fringe and short temple locks under headwear. Hat and fitted petal hair are one Head item."
+    },
+    {
+      "path": "set/neck-scarf.png",
+      "sha256": "b39402cbf63031d84ff707c1e86ffa75946462f72c8e8bfe8b9b1b91f76ab789",
+      "note": "Offline modeling reference; fit wearable geometry onto the shared owner-maintained Bloom base."
+    },
+    {
+      "path": "set/clothes-winter-jacket.png",
+      "sha256": "b09ea00831334112c9f8fa58b43ba751bd0cca05ce541722ba43b71518d7a75d",
+      "note": "Offline modeling reference; fit wearable geometry onto the shared owner-maintained Bloom base."
+    },
+    {
+      "path": "set/clothes-autumn-coat.png",
+      "sha256": "d4fa1cbb867d9f63e6daac9a7510f02fd3ebdd5276aa7181d68d0ec8bb93f2dd",
+      "note": "Offline modeling reference; fit wearable geometry onto the shared owner-maintained Bloom base."
+    },
+    {
+      "path": "set/clothes-garden-overalls.png",
+      "sha256": "314f8d8d1b659fc81951ebe0f59175e54371c2d823f904dd8e7077c38e18b017",
+      "note": "Offline modeling reference; fit wearable geometry onto the shared owner-maintained Bloom base."
+    },
+    {
+      "path": "set/head-rosebud.png",
+      "sha256": "bf32e292cfe53e3187420412d72d7c3a75765328a45b9e4b7e27fb29f0ec8442",
+      "note": "Fourth hairstyle: rosebud spiral of broad cupped coral petals, curled temple locks, one green leaf. Offline modeling reference."
+    },
+    {
+      "path": "set/neck-scarf-chunky.png",
+      "sha256": "a462f536141999a37fcf5abbc3f7cbae64af7ee72d76e06ad1dfcd6435dcfb32",
+      "note": "Second Neck choice: generous cream cable-knit scarf with rose accents, thick shoulder wrap and broad asymmetric tails. Offline modeling reference."
+    }
+  ]
+}
