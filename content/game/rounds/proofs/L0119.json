@@ -1,89 +1,114 @@
 {
  "format": "round-proof.v1",
  "number": 119,
- "definitionVersion": 1,
+ "definitionVersion": 2,
  "solution": {
   "commands": [
    {
     "type": "tap",
-    "pod": 12,
+    "pod": 3,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 11,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 0
+    "pod": 13,
+    "atUs": 11900000
    },
    {
     "type": "tap",
     "pod": 7,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 15925000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 23075000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 44775000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 53725000
+    "atUs": 18650000
    },
    {
     "type": "tap",
     "pod": 6,
-    "atUs": 69900000
+    "atUs": 31000000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 44300000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 47850000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 64950000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 83925000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 83925000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 93200000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 103350000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 114000000
    },
    {
     "type": "tap",
     "pod": 1,
-    "atUs": 81650000
+    "atUs": 122000000
    },
    {
     "type": "tap",
     "pod": 5,
-    "atUs": 104775000
+    "atUs": 135375000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 149025000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 159900000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 176000000
    }
   ],
   "outcome": "Won",
-  "endUs": 114775000
+  "endUs": 186325000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 100,
-  "wins": 84,
-  "share": 0.84,
+  "wins": 91,
+  "share": 0.91,
   "wilson95": [
-   0.756,
-   0.899
+   0.838,
+   0.952
   ],
   "classOfShare": "Normal",
   "borderline": false
  },
  "checks": {
   "breather": true,
-  "forced": 0.31,
+  "forced": 0.29,
   "opening": null,
   "hold": null,
   "greedyLoses": null,
@@ -91,8 +116,8 @@
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 0.45,
-   "tight": 0.69
+   "stuck": 0.74,
+   "tight": 0.88
   },
   "traps": {
    "links": 1,
@@ -104,12 +129,13 @@
   "result": "OK",
   "report": "content/rounds/audit-L0101-L0150.md",
   "notes": [
+   "передышка: случайный тест 91 % вне 75–90 % — ближайшая раскладка (§5)",
    "место дозы не записано (уровень собран до поправки)",
-   "последний запуск при 94 % W (ориентир 80–92 %, §10)"
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)"
   ]
  },
  "engine": {
-  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
   "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
   "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"

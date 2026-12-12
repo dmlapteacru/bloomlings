@@ -1,0 +1,43 @@
+{
+ "format": "round-picture.v1",
+ "id": "P1083",
+ "version": 1,
+ "title": "Щенок-бигль с большим ухом",
+ "family": "Домашние животные",
+ "direction": "Театр эмоций",
+ "subject": "Close-up adorable beagle puppy head, one enormous floppy brown ear on each side, cream muzzle, big dark eyes and wide orange collar. Face fills almost the whole square, no body or background.",
+ "source": "оригинальный",
+ "w": 27,
+ "h": 23,
+ "rows": [
+  "............EEEEE..........",
+  ".........AAAACAAAAA........",
+  ".......AAAAAACCAAAAA.......",
+  "......AAAAAAACCAAOAAA......",
+  ".....AAAAAOOACCAOOOOAA.....",
+  "....AAAAAOOOACCAOOOOAAA....",
+  "...AAAAAOOOOOCCOODDDAAAA...",
+  "...AAAAAODDOOCCCODDDAAAA...",
+  "...AAAAADDDDOOCCODDDDAAAA..",
+  "..AAAAAADDDDOCCCCDDDOAAAA..",
+  ".AAAAAAADDDDCCCDDCCCOAAEAA.",
+  ".AAEAAAAOCDDCCDDDDCCOAAEEE.",
+  "EAEEEAAAOOOCCCDDDDCCCAAEEEA",
+  "EAEEEEAAAOCCCCCDDCCCCAAEEEA",
+  "EAEEEEAAACCDCCCDDDDCCAAEEEA",
+  "EAEEEEAAACCCDDDDDDCCAAAEEEA",
+  ".AEEEEAAAACCDDPPPDCEAAAEEEA",
+  ".AAEEEAAAACCCDPPPCEEAAAEEE.",
+  ".AAAAAAAAOOOOCCCCEEOEAAAAA.",
+  "...AAAAAAOOOOYYYYOOOEEAAA..",
+  "....AAAA.OOOOYOOYOOO..AA...",
+  ".....AA...OOOYOOYOO........",
+  ".............YOOO.........."
+ ],
+ "approval": {
+  "status": "approved",
+  "by": "owner",
+  "decidedAt": "2026-11-01"
+ },
+ "rights": "own"
+}

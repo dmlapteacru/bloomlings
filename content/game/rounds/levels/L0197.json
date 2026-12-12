@@ -1,48 +1,50 @@
 {
  "format": "round-level.v1",
  "number": 197,
- "definitionVersion": 1,
+ "definitionVersion": 2,
  "class": "Normal",
  "picture": {
-  "id": "P0370",
+  "id": "P1100",
   "version": 1
  },
  "board": {
-  "w": 28,
-  "h": 32,
+  "w": 29,
+  "h": 34,
   "rowsBottomFirst": [
-   "##############.#############",
-   "#..........................#",
-   "#......EEEEEEEEEEEEEEE.....#",
-   "#.....EEEEEEEEEEEEEEEEE....#",
-   "#.EEEEEEEEEEEEEEEEEEEEEEEE.#",
-   "#.EAAAAAAAAAAAAAAAAAAAAAAE.#",
-   "#..AAAAAAAAAAAAAAAAAAAAAA..#",
-   "#..AAAAAAAAAAAAAAAAAAAAAA..#",
-   "#...AAARRRRRRRRRRRRRAAAA...#",
-   "#...AAARRRRRRRRRRRRRRAAA...#",
-   "#....AARRRRRRRRRRRRRRAA....#",
-   "#....AARNRCCCCCCCCRRAAA....#",
-   "#.....AANNCCCCCCCCNAAAA....#",
-   "#.....AANNCCCCCCCCNAAA.....#",
-   "#.....AAANCCCCCCCNNAAA.....#",
-   "#......AANNCCCCCCNAAA......#",
-   "#......AAANCCCCCNNAAA......#",
-   "#.......AANNCCCCNNAA.......#",
-   "#.......AAANCCCCNAAA.......#",
-   "#........AANCCCNNAA........#",
-   "#........AANNCCNAAA........#",
-   "#.........AANCCNAA.........#",
-   "#.........AANNNNAA.........#",
-   "#..........AANNAAA.........#",
-   "#..........YYYYYY..........#",
-   "#...........YYYYY..........#",
-   "#...........YYYY...........#",
-   "#...........YYYY...........#",
-   "#............EE............#",
-   "#............EE............#",
-   "#..........................#",
-   "############################"
+   "##############.##############",
+   "#...........................#",
+   "#........NNNNNNNNNNN........#",
+   "#.....NNNNNNNNNNNNNNNNN.....#",
+   "#....NNNNNNNNNNNNNNNNNNN....#",
+   "#...NNNNRRRRRRRRRRRRNNNNN...#",
+   "#..NNNNRRRRRRRRRRRRRRRNNNN..#",
+   "#..NNNRRRRRRRRRRRRRRRRRNNN..#",
+   "#.NNNRRRRRRRRRRRRRRRRRRRNNN.#",
+   "#.NNNRRRRRRRRRCRRRRRRRRRNNN.#",
+   "#.NNNRRRRRRRCCCCRRRRRRRRNNN.#",
+   "#.NNNRRRRRRCCCCCCCRRRRRRNNN.#",
+   "#.NNNRRRRRRCCCCCCCRRRRRRNNN.#",
+   "#.NNNRRRRRCCCCCCCCCRRRRRNNN.#",
+   "#..NNRRRRCCCCCCCCCCCRRRRNN..#",
+   "#..NNRRRRCCCCCCCCCCCRRRRNN..#",
+   "#..NNNRRRCCCCCCCCCCCRRRNNN..#",
+   "#..NNNRRRRCCCRRRCCCRRRRNNN..#",
+   "#...NNRRRRRRRRRRRRRRRRRNN...#",
+   "#...NNRRRRRRRRRRRRRRRRRNN...#",
+   "#...NNNRRRRRRRRRRRRRRRNNN...#",
+   "#....NNRRRRRRRRRRRRRRRNNN...#",
+   "#....NNNRRRRRRRRRRRRRNNN....#",
+   "#.....NNNNRNNNNNNNRNNNN.....#",
+   "#......NNNNNNNNNNNNNNNN.....#",
+   "#.......NNNNYYYYNNNNNN......#",
+   "#........NNAAAAAAAN.........#",
+   "#.........YOOYOOOOO.........#",
+   "#.........YOOYOOOOO.........#",
+   "#.........YYYYYYYYO.........#",
+   "#.........YYYYYYYOO.........#",
+   "#..........OOOOOOO..........#",
+   "#...........................#",
+   "#############################"
   ],
   "entries": [
    14
@@ -51,85 +53,111 @@
  "capacity": 5,
  "pods": [
   {
-   "code": "E",
-   "count": 21
+   "code": "O",
+   "count": 12
   },
   {
-   "code": "E",
-   "count": 21
-  },
-  {
-   "code": "E",
-   "count": 20
+   "code": "O",
+   "count": 12
   },
   {
    "code": "Y",
-   "count": 19
+   "count": 12
   },
   {
-   "code": "A",
-   "count": 50,
+   "code": "Y",
+   "count": 11
+  },
+  {
+   "code": "N",
+   "count": 39
+  },
+  {
+   "code": "N",
+   "count": 39
+  },
+  {
+   "code": "N",
+   "count": 39,
+   "mystery": "depth"
+  },
+  {
+   "code": "N",
+   "count": 39
+  },
+  {
+   "code": "N",
+   "count": 39,
    "mystery": "depth"
   },
   {
    "code": "A",
-   "count": 49
-  },
-  {
-   "code": "A",
-   "count": 49
-  },
-  {
-   "code": "N",
-   "count": 18
-  },
-  {
-   "code": "N",
-   "count": 18
-  },
-  {
-   "code": "C",
-   "count": 29
-  },
-  {
-   "code": "C",
-   "count": 28
+   "count": 7
   },
   {
    "code": "R",
+   "count": 49
+  },
+  {
+   "code": "R",
+   "count": 49
+  },
+  {
+   "code": "R",
+   "count": 48
+  },
+  {
+   "code": "R",
+   "count": 48
+  },
+  {
+   "code": "R",
+   "count": 48
+  },
+  {
+   "code": "C",
    "count": 23
   },
   {
-   "code": "R",
+   "code": "C",
+   "count": 22
+  },
+  {
+   "code": "C",
    "count": 22
   }
  ],
  "tray": [
   [
-   0,
-   6,
-   5,
-   3,
-   4
-  ],
-  [
-   10,
-   11,
-   2,
-   1
-  ],
-  [
-   9,
+   14,
+   12,
    8,
+   1,
    7,
-   12
+   5
+  ],
+  [
+   17,
+   13,
+   11,
+   9,
+   6,
+   16
+  ],
+  [
+   4,
+   15,
+   3,
+   10,
+   2,
+   0
   ]
  ],
  "mechanics": [
   "hidden"
  ],
  "engine": {
-  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
   "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
   "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
