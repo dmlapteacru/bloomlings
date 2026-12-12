@@ -2603,19 +2603,20 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "after-hard",
-   "picture": "P0035",
-   "title": "Остров в облаках",
-   "N": 1153,
+   "picture": "P0052",
+   "title": "Карусель",
+   "N": 1030,
    "band": "800–1200",
    "pack": "batch-0011",
-   "hidden": 2,
+   "hidden": 3,
    "P": 30,
    "tried": [
     "P1031",
-    "P0390"
+    "P0390",
+    "P0035"
    ],
-   "swappedFrom": "P0390",
-   "swaps": 1
+   "swappedFrom": "P0035",
+   "swaps": 2
   },
   {
    "level": 187,
