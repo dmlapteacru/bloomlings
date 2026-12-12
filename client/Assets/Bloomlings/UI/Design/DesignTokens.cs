@@ -227,6 +227,18 @@ namespace Bloomlings.Client.UI.Design
             /// <summary>Body text on parchment.</summary>
             public static readonly Rgba InkBrownSoft = Rgba.FromHex("#7B5A3A");
 
+            /// <summary>The round close's red face (after Squeeze Pop's round close; the owner, 2026-12-12).</summary>
+            public static readonly Rgba CloseFace = Rgba.FromHex("#F63456");
+
+            /// <summary>The round close's cream rim.</summary>
+            public static readonly Rgba CloseRim = Rgba.FromHex("#FFFBF5");
+
+            /// <summary>The round close's rim edge and lower wall.</summary>
+            public static readonly Rgba CloseRimEdge = Rgba.FromHex("#C8888E");
+
+            /// <summary>The bevel on the round close's cream cross.</summary>
+            public static readonly Rgba CloseMarkBevel = Rgba.FromHex("#D47C80");
+
             /// <summary>Lotus petals.</summary>
             public static readonly Rgba LotusFill = Rgba.FromHex("#F7739F");
 
@@ -417,6 +429,10 @@ namespace Bloomlings.Client.UI.Design
                 ["ink.brown"] = InkBrown,
                 ["ink.title"] = InkTitle,
                 ["ink.brown_soft"] = InkBrownSoft,
+                ["close.face"] = CloseFace,
+                ["close.rim"] = CloseRim,
+                ["close.rim_edge"] = CloseRimEdge,
+                ["close.mark_bevel"] = CloseMarkBevel,
                 ["lotus.fill"] = LotusFill,
                 ["lotus.tip"] = LotusTip,
                 ["lotus.line"] = LotusLine,

@@ -726,6 +726,20 @@ namespace Bloomlings.Client.UI
         /// </summary>
         public static Button RoundIconButton(string name, Transform parent, string shapeId, Action onClick, ColorSet? set = null)
         {
+            if (shapeId == "ui.close" && set == null)
+            {
+                // The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup").
+                Image close = UiFactory.CreateImage(name, parent, null, Color.white, raycast: true);
+                close.preserveAspect = true;
+                PictureFit.On(close, (w, h) => ProceduralSprites.Picture("ui.close.round", Mathf.Max(w, h), Mathf.Max(w, h), (pw, ph) => UiRaster.RoundClose(Mathf.Max(pw, ph))));
+                close.gameObject.AddComponent<PressMotion>();
+                Button button = close.gameObject.AddComponent<Button>();
+                button.transition = Selectable.Transition.None;
+                button.targetGraphic = close;
+                button.onClick.AddListener(() => { GameFeedback.Current?.Play(SoundCue.Click); onClick(); });
+                return button;
+            }
+
             string? asset=GameNavigationDesign.Control(shapeId);
             if(set==null&&asset!=null&&NavigationArt.Get(asset)!=null)return GameNavigationView.Button(name,parent,asset,onClick);
             ColorSet colors = set ?? GardenLook.White;

@@ -477,12 +477,28 @@ namespace Bloomlings.Playtest.Design
         /// <see cref="GardenLook.IconRadiusShare"/> of the size) in a light wood rim (<see cref="IconRim"/>) round one domed
         /// cream cushion with a lip and an outline, and a brown glyph at about 40% of the size. Close is cream with a brown ✕
         /// like every icon button. <paramref name="set"/> paints another face. (The owner, 2026-10-06: every round button
-        /// became a rounded square in a wood rim like Play's; they were circles, and only Pause a squircle.)
+        /// became a rounded square in a wood rim like Play's; they were circles, and only Pause a squircle.) The close is
+        /// the popups' round close instead (<see cref="UiRaster.RoundClose"/>; the owner, 2026-12-12).
         /// </summary>
         public static void RoundButton(IPainter p, float cx, float cy, float size, string shapeId, Action? action, Rgba? glyph = null, ColorSet? set = null)
         {
             p.Mark("ui.button.round");
             Box box = Box.FromCenter(cx, cy, size, size);
+            if (shapeId == "ui.close" && set == null && !glyph.HasValue)
+            {
+                // The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup").
+                p.Mark("ui.close.round");
+                Squash(p, box, Press(p, box, action != null));
+                p.Picture("ui.close.round", box, (w, h) => UiRaster.RoundClose(Math.Max(w, h)));
+                p.PopTransform();
+                if (action != null)
+                {
+                    p.Hit(Touch(p, box), action);
+                }
+
+                return;
+            }
+
             string? asset=GameNavigationDesign.Control(shapeId);
             if(set==null&&!glyph.HasValue&&asset!=null&&p.HasSprite(asset))
             {

@@ -261,7 +261,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`UiRaster.OfferBox`, as Squeeze Pop's offer boxes; its top corners rounder) round a cream panel, the title on the
   game's own wooden title sign (`Kit.WoodSign`), the game's close over its corner, the owner's picture (`Decor/offer-bloom-chest.png`) on rays and hills, the
   purchases as tiles or blue and lilac boxes with honest discount stickers, "Maybe later" as plain text under the card;
-  preview frames 360–362; the playtest has no store. Home has no falling
+  preview frames 360–362; the playtest has no store. Every popup's close is the round close after Squeeze Pop's (the owner,
+  2026-12-12; `UiRaster.RoundClose`, tokens `close.*`, slot `ui.close.round`), drawn by `Kit.RoundButton` /
+  `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls. Home has no falling
   petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).
 - The guided spotlights (spec 005 FR-035, the owner, 2026-10-05): `GuideTour` (kit) decides the onboarding's steps
   (Level 1's arch and forced first tap; the first level that starts with a pod's tiles out of reach, Level 2; each
