@@ -7908,10 +7908,10 @@
  "placed": [],
  "tune": {
   "Normal|canal+cells|regular": {
-   "offset": -0.86,
-   "t": 0.5,
-   "cols": 4,
-   "quick": 0.55,
+   "offset": -1.88,
+   "t": 0.23,
+   "cols": 5,
+   "quick": 0.65,
    "at": "2026-12-12"
   }
  }
