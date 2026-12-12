@@ -16,7 +16,15 @@
     "share": 0.85,
     "recipe": "links"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P1002",
+    "candidate": "P1002-Nlinks-g1107-a-s2-1",
+    "share": 0.81,
+    "recipe": "links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 152,
@@ -58,7 +66,15 @@
     "share": 0.585,
     "recipe": "links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0217",
+    "candidate": "P0217-Nlinks+hidden-g1107-s5-0",
+    "share": 0.54,
+    "recipe": "links+hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 155,
@@ -75,7 +91,15 @@
     "share": 0.4,
     "recipe": "links+canal+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0097",
+    "candidate": "P0097-Hlinks+canal+cells-g1107-a-s2-11",
+    "share": 0.3,
+    "recipe": "links+canal+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 156,
@@ -92,7 +116,15 @@
     "share": 0.82,
     "recipe": "links"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0336",
+    "candidate": "P0336-Nlinks-g1107-s4-0",
+    "share": 0.81,
+    "recipe": "links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 157,
@@ -176,7 +208,15 @@
     "share": 0.558,
     "recipe": "canal+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0046",
+    "candidate": "P0046-Ncanal+cells-g1107-a-s2-13",
+    "share": 0.6,
+    "recipe": "canal+cells",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 164,
@@ -218,7 +258,15 @@
     "share": 0.31,
     "recipe": "links+latch+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0395",
+    "candidate": "P0395-Hlinks+latch+cells-g1107-a-s2-28",
+    "share": 0.21,
+    "recipe": "links+latch+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 167,
@@ -277,7 +325,15 @@
     "share": 0.515,
     "recipe": "latch+links+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0902",
+    "candidate": "P0902-Nlatch+links+cells-g1107-s3-0",
+    "share": 0.568,
+    "recipe": "latch+links+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 174,
@@ -294,7 +350,15 @@
     "share": 0.583,
     "recipe": "canal+links"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0323",
+    "candidate": "P0323-Ncanal+links-g1107-s5-14",
+    "share": 0.51,
+    "recipe": "canal+links",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 179,
@@ -311,7 +375,15 @@
     "share": 0.62,
     "recipe": "canal+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0228",
+    "candidate": "P0228-Ncanal+cells-g1107-s2-14",
+    "share": 0.565,
+    "recipe": "canal+cells",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 182,
@@ -378,7 +450,15 @@
     "share": 0.61,
     "recipe": "canal+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0271",
+    "candidate": "P0271-Ncanal+hidden-g1107-a-s2-1",
+    "share": 0.535,
+    "recipe": "canal+hidden",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 185,
@@ -395,7 +475,15 @@
     "share": 0.32,
     "recipe": "links+shutters+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0230",
+    "candidate": "P0230-Hlinks+shutters+hidden-g1107-a-s2-4",
+    "share": 0.34,
+    "recipe": "links+shutters+hidden",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 186,
@@ -412,7 +500,15 @@
     "share": 0.83,
     "recipe": "links+cells"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0052",
+    "candidate": "P0052-Nlinks+cells-g1107-a-s4-1",
+    "share": 0.79,
+    "recipe": "links+cells",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 187,
@@ -429,7 +525,15 @@
     "share": 0.575,
     "recipe": "latch+links+hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0968",
+    "candidate": "P0968-Nlatch+links+hidden-g1107-a-s2-19",
+    "share": 0.65,
+    "recipe": "latch+links+hidden",
+    "lost": false,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 189,
@@ -513,7 +617,15 @@
     "share": 0.77,
     "recipe": "hidden"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P1129",
+    "candidate": "P1129-Nlinks-g1107-br-s4-0",
+    "share": 0.87,
+    "recipe": "links",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   },
   {
    "level": 198,
@@ -530,7 +642,15 @@
     "share": 0.56,
     "recipe": "shutters+links"
    },
-   "done": false
+   "done": true,
+   "to": {
+    "picture": "P0089",
+    "candidate": "P0089-Nshutters+links-g1107-s3-5",
+    "share": 0.64,
+    "recipe": "shutters+links",
+    "lost": true,
+    "gen": "2026-11-07"
+   }
   }
  ]
 }

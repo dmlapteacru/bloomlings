@@ -1,7 +1,7 @@
 {
  "code": "P0968",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0187",
  "version": 1,
  "title": "Сливовая крепость",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
