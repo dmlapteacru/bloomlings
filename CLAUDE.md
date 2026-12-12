@@ -253,8 +253,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   little out over the outline (`HomePromo.BadgeLayers`), the label in white on a pill over its bottom (`BadgePill`); the
   Remove Ads card keeps the stand. Since the owner's mockup of 2026-12-11 the full playtest's Home shows them as bubbles
   (the kit's `HomeBubbles`): each its picture standing free (No Ads' sign, the Daily book, the challenge board, an event's
-  `Decor/bubble-<event>.png`) over a wooden plank with leaves (`Decor/bubble-sign.png`, `tools/decor/home-bubble-sign.py`)
-  in the level plaque's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
+  `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
+  plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
   Challenge and the Daily Reward at the right's); Unity keeps the round badges until it is ported. Home has no falling
   petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).
 - The guided spotlights (spec 005 FR-035, the owner, 2026-10-05): `GuideTour` (kit) decides the onboarding's steps

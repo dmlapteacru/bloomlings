@@ -697,25 +697,8 @@ namespace Bloomlings.Playtest.Design
             return moving;
         }
 
-        /// <summary>A bubble's wooden plank with its leaves (<see cref="HomeBubbles.SignPicture"/>) and its label in the level plaque's letters.</summary>
-        private static void BubbleSign(IPainter p, Box plank, string label)
-        {
-            p.Mark("ui.home.bubble.sign");
-            string sign = PainterBase.DecorPrefix + HomeBubbles.SignPicture;
-            if (p.HasSprite(sign))
-            {
-                p.Sprite(sign, HomeBubbles.SignBox(plank));
-            }
-            else
-            {
-                p.Picture("ui.sign.wood/laminate", plank, (w, h) => UiRaster.LaminateSign(w, h, h * .28f));
-            }
-
-            Box text = HomeBubbles.Label(plank);
-            TextLook letters = NavigationSkin.TitleLetters;
-            p.Text(label, text.CenterX, text.CenterY, NavigationSkin.Title, letters.FillTop, text.Width,
-                plank.Height * HomeBubbles.LabelShare / p.U(NavigationSkin.Title.Size), letters);
-        }
+        /// <summary>A bubble's plank: the pages' title sign (<see cref="Kit.WoodSign"/>), its label in the title's letters.</summary>
+        private static void BubbleSign(IPainter p, Box plank, string label) => Kit.WoodSign(p, plank, label, T.Title);
 
         private static void PromoSeal(IPainter p, Box box, bool completed)
         {

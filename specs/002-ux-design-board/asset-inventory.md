@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 110 | 1 | 111 |
+| UI kit | 109 | 1 | 110 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **309** | **44** | **353** |
+| **All** | **308** | **44** | **352** |
 
 ## Brand
 
@@ -273,7 +273,6 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | Id | What | Frames | Where | States or variants | Size | Readable | Priority | Placeholder now |
 |---|---|---|---|---|---|---|---|---|
 | `ui.promo.badge` | Home's floating button: a one-colour round badge in a gentle white outline (the owner, 2026-10-31, as the reference game's) | 2, 3 | Home: No Ads, the Daily Reward, the Daily Challenge | idle; pressed | Medium | no | Launch | UiRaster.PromoBadge: `ui.promo.badge`, a touch lighter at the top, a white outline of HomePromo.BadgeRingShare, a soft shadow |
-| `ui.home.bubble.sign` | Home's bubble plank: a chunky rounded wooden plank with a sprig of three leaves on each top corner, the label in the level plaque's cream letters (the owner's mockup of 2026-12-11) | 2, 3 | Home: every bubble's label (the events, No Ads, the Daily Challenge, the Daily Reward) | idle; pressed | Medium | no | Launch | `Decor/bubble-sign.png` (tools/decor/home-bubble-sign.py, our own drawing); without it the laminate plank |
 | `ui.home.bubble.event` | Home's event bubble picture: the event's own prop standing free over its plank (umbrella, tent, winged heart, egg; the owner's mockup of 2026-12-11) | 2, 3 | Home: the event bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-<event>.png` (the owner's pictures); until then the round badge |
 | `ui.promo.badge_label` | Home's floating button's label pill over the badge's bottom edge | 2, 3 | Home: the floating buttons' labels | idle | Small | no | Launch | UiRaster.PromoBadgePill: `ui.promo.badge_label` in the badge's white outline, the label in white |
 | `ui.panel` | Rounded panel base (9-slice) | 4, 5, 6, 10, 11, 15, 16, 17 | Every card, button, pill and tile | any tint | Small | no | Launch | shape `ui.panel` |

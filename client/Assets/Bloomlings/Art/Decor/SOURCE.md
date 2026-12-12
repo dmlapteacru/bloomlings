@@ -34,10 +34,3 @@ with OpenAI ImageGen against the actual production model render. The old spiky-l
 pictures are replaced, not retained. Atlas extraction, alpha-safe resampling and hashes are
 recorded by `tools/heroanim/pack-current-heroes.py` and `current-identity.json`. Existing
 No Ads scene timing, sign movement and interactive action remain shared in `HomePromo`.
-
-## Home's bubble plank — 2026-12-11
-
-`bubble-sign.png` (1000×380): the plank of Home's bubbles after the owner's mockup of 2026-12-11 (a chunky rounded
-wooden plank with a sprig of three leaves over each top corner). Our own drawing, made by
-`tools/decor/home-bubble-sign.py` (Pillow, no inputs, deterministic); the label is live text. The events' pictures
-(`bubble-<event>.png`) are the owner's to come; until then the round badge stands in.
