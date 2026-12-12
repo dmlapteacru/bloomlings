@@ -2645,17 +2645,20 @@
    "intro": null,
    "recipe": "canal+cells",
    "slot": "regular",
-   "picture": "P0289",
-   "title": "Магнитная буря над пустыней",
-   "N": 898,
+   "picture": "P0221",
+   "title": "Безумный Шляпник",
+   "N": 896,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 6,
-   "P": 26,
+   "pack": "batch-0168-C",
+   "hidden": 7,
+   "P": 25,
    "tried": [
-    "P0398"
+    "P0398",
+    "P0289"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0289",
+   "swaps": 1
   },
   {
    "level": 145,

@@ -1,7 +1,7 @@
 {
  "code": "P1083",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0119",
  "version": 1,
  "title": "Щенок-бигль с большим ухом",
  "theme": "100 простых читаемых картинок — 2026-11-02",

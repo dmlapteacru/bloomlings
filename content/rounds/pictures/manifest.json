@@ -865,7 +865,8 @@
    "colours": 7,
    "status": "approved",
    "batch": "batch-0011",
-   "note": null
+   "note": null,
+   "usedBy": "L0103"
   },
   {
    "id": "P0050",
@@ -3826,7 +3827,7 @@
    "status": "approved",
    "batch": "batch-0168-C",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0127"
   },
   {
    "id": "P0217",
@@ -3916,7 +3917,7 @@
    "status": "approved",
    "batch": "batch-0168-C",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0144"
   },
   {
    "id": "P0222",
@@ -4240,7 +4241,7 @@
    "status": "approved",
    "batch": "batch-0168-D",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0148"
   },
   {
    "id": "P0240",
@@ -6468,7 +6469,8 @@
    "colours": 9,
    "status": "approved",
    "batch": "packs-0268-0467",
-   "note": null
+   "note": null,
+   "usedBy": "L0101"
   },
   {
    "id": "P0364",
@@ -6881,7 +6883,7 @@
    "status": "approved",
    "batch": "packs-0268-0467",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0121"
   },
   {
    "id": "P0387",
@@ -8936,7 +8938,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0122"
   },
   {
    "id": "P0863",
@@ -10754,7 +10756,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0129"
   },
   {
    "id": "P0964",
@@ -11725,7 +11727,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0114"
   },
   {
    "id": "P1018",
@@ -12913,7 +12915,7 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0119"
   },
   {
    "id": "P1084",
@@ -13003,7 +13005,7 @@
    "status": "approved",
    "batch": "packs-1083-1182",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0125"
   },
   {
    "id": "P1089",
@@ -14547,7 +14549,8 @@
    "colours": 6,
    "status": "approved",
    "batch": "packs-1083-1182",
-   "note": null
+   "note": null,
+   "usedBy": "L0109"
   },
   {
    "id": "P1175",

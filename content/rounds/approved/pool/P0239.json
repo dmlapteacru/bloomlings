@@ -1,7 +1,7 @@
 {
  "code": "P0239",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0148",
  "version": 1,
  "title": "Курица на роликах",
  "theme": "Смешные и абсурдные герои",
