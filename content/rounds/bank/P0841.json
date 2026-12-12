@@ -6,9 +6,9 @@
  "tune": {
   "Normal|links+latch+cells|regular": {
    "trap": true,
-   "t": 0.71,
+   "t": 0.59,
    "cols": 4,
-   "offset": -0.1,
+   "offset": -0.2,
    "quick": 0.6,
    "at": "2026-12-12"
   }
