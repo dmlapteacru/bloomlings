@@ -1,0 +1,258 @@
+{
+ "format": "round-proof.v1",
+ "number": 174,
+ "definitionVersion": 2,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 17500000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 25300000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 37475000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 50525000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 67600000
+   },
+   {
+    "type": "channel",
+    "exit": 0,
+    "atUs": 81950000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 81950000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 99970000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 99970000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 126170000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 126170000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 142670000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 159345000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 173420000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 186780000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 216750000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 231140000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 231140000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 246530000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 265405000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 374655000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 389455000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 415505000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 435405000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 448555000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 471255000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 489155000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 507530000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 527005000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 553505000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 204,
+  "share": 0.51,
+  "wilson95": [
+   0.461,
+   0.559
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.05,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.52,
+   "tight": 0.87
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 222,
+   "share": 0.555,
+   "wilson95": [
+    0.506,
+    0.603
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 0,
+   "top": 0
+  },
+  "channel": {
+   "each": [
+    {
+     "exit": 0,
+     "win": true,
+     "share": 0.6
+    },
+    {
+     "exit": 1,
+     "win": true,
+     "share": 0.47
+    }
+   ],
+   "gap": 0.13,
+   "decides": false,
+   "better": 0
+  },
+  "island": {
+   "island": {
+    "cells": 325,
+    "share": 0.312
+   },
+   "exitsOn": [
+    true,
+    true
+   ],
+   "ready": {
+    "atW": 0.218
+   },
+   "open": {
+    "exit": 0,
+    "atW": 0.23
+   },
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0151-L0200.md",
+  "notes": [
+   "канал: остров 31 % N, родник при 22 % W, выход 1 при 23 % W (§8)",
+   "канал: выходы 1 выигрывает, 2 выигрывает (§8)",
+   "класс на границе по Wilson 46 %–56 % — нужно решение владельца (§5)",
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

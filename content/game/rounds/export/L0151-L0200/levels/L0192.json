@@ -1,0 +1,362 @@
+{
+ "format": "round-level.v1",
+ "number": 192,
+ "definitionVersion": 2,
+ "class": "Normal",
+ "picture": {
+  "id": "P0897",
+  "version": 1
+ },
+ "board": {
+  "w": 43,
+  "h": 42,
+  "rowsBottomFirst": [
+   "#####################.#####################",
+   "#.........................................#",
+   "#...EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...#",
+   "#...PPPPPPCCCCCCPPPPPPCCCCCCPPPPPPPPPPP...#",
+   "#...PPPPPPCCCCCCPPPPPPCCCCCCPPPPPPPPPPP...#",
+   "#...PPPPPPCCCCCCPPPPPPCCCCCCPPPPPPPPPPP...#",
+   "#...PPPPPPCCCCCCPPPPPPCCCCCCPPPPPPPPPPP...#",
+   "#...PPPPPPCCCCCCPPPPPPCCCCCCPPPPPPPPPPP...#",
+   "#...RRRRRPCCCCCCRRRRPPPCCCCCPRRRPPRRRRP...#",
+   "#...RRRPPPPCCCCCPPPPPPPPPCCCPPPPPPPRRRP...#",
+   "#..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..#",
+   "#..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..#",
+   "#..CCCCCCEEEEECCCCEEAAACCAAACCDDCCCCCCCC..#",
+   "#...AAEEEERRRREEEEEYYYYYYEEENNNNNNNEEAAA..#",
+   "#...AAEERRRRRRRREYYYYYYYYYEBBBBBBBNDEAA...#",
+   "#...AAERRRRRRRRRRYYYYYYYYYYBBBBBBBBBEAA...#",
+   "#...AAERRRRRRRRRYYYYYYYYYYYBBBBBDBBBNAA...#",
+   "#...AAERRRRRRRRRYYYYYYYYYYYBBDDBDBBBNAA...#",
+   "#...AAERRRRRRRRRYYYYYYYYYYYBBBBBBBBBNAA...#",
+   "#...AAERRRRRRRRRYYYYYYYYYYYBBDBBDBBBNAA...#",
+   "#...AAERRRRRRRRRRYYYYYYYYYYBBDBBDBBBNAA...#",
+   "#...AAERRRRRRRRRRYYYYYYYYYYBBBBBBBBBEAA...#",
+   "#...AAEERRRRRRRR..YYYYYYY..BBBBBBBBDEAA...#",
+   "#...AAEEEERRRRR.....AAA.....BBBBBBAEEAA...#",
+   "#...AAEEEE.......................EAEEAA...#",
+   "#...EAEEEE.......................EAEEAA...#",
+   "#...EEEEEE.......................EEEEEE...#",
+   "#...EEEEEEEEE....EEE....EEE....EEEEEEEE...#",
+   "#..RRRREEECCCCC.RRRRRR.CCCCC.RRRRREEECCC..#",
+   "#.ERRRPPECCCCCCCPPPPPPCCCCCCCRRPPPPECCCCE.#",
+   "#.ERRPPPPCCCCCCCPPPPPPCCCCCCCRRPPPPCCCCCE.#",
+   "#.ERPPPPPCCCCCCCPPPPPPCCCCCCCRRPPPPCCCCCE.#",
+   "#.EPPPPPPCCCCCCCPPPPPPCCCCCCCPPPPPPCCCCCE.#",
+   "#..PPPPPPCCCCCCCPPPPPPCCCCCCCPPPPPPCCCCC..#",
+   "#...PPPPPPCCCCCCPPPPPPCCCCCCPPPPPPCCCCC...#",
+   "#....PPPPPCCCCCCPPPPPPCCCCCCPPPPPPCCCCC...#",
+   "#....PPPPPPCCCCCPPPPPPCCCCCCPPPPPCCCCC....#",
+   "#.....PPPPPCCCCCCPPPPPCCCCCCPPPPPCCCC.....#",
+   "#......PPPPPCCCCCPPPPPCCCCCPPPPPCCCCC.....#",
+   "#.......PPPPCCCCCPPPPPPCCCCPPPPPEEEE......#",
+   "#.........................................#",
+   "###########################################"
+  ],
+  "entries": [
+   21
+  ],
+  "hiddenCells": [
+   718,
+   719,
+   757,
+   758,
+   759,
+   760,
+   761,
+   762,
+   789,
+   790,
+   791,
+   792,
+   800,
+   801,
+   802,
+   803,
+   804,
+   805,
+   832,
+   833,
+   834,
+   835,
+   836,
+   843,
+   844,
+   845,
+   846,
+   847,
+   848,
+   875,
+   876,
+   877,
+   878,
+   879,
+   886,
+   887,
+   888,
+   889,
+   890,
+   891,
+   918,
+   919,
+   920,
+   921,
+   922,
+   929,
+   930,
+   931,
+   932,
+   933,
+   934,
+   964,
+   965,
+   973,
+   974,
+   975,
+   976,
+   977,
+   1017,
+   1018,
+   1019,
+   1020
+  ],
+  "shutters": [
+   {
+    "cells": [
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     310,
+     311,
+     312,
+     313,
+     314,
+     315,
+     316,
+     317,
+     353,
+     354,
+     355,
+     356,
+     357,
+     358,
+     359,
+     360,
+     396,
+     397,
+     398,
+     399,
+     400,
+     401,
+     402,
+     403,
+     439,
+     440,
+     441,
+     442,
+     443,
+     444,
+     445,
+     446,
+     482,
+     483,
+     484,
+     485,
+     486,
+     487,
+     488,
+     489
+    ],
+    "code": "R",
+    "count": 40
+   }
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "P",
+   "count": 53
+  },
+  {
+   "code": "P",
+   "count": 53
+  },
+  {
+   "code": "P",
+   "count": 53
+  },
+  {
+   "code": "P",
+   "count": 53
+  },
+  {
+   "code": "P",
+   "count": 53
+  },
+  {
+   "code": "P",
+   "count": 53
+  },
+  {
+   "code": "C",
+   "count": 56
+  },
+  {
+   "code": "C",
+   "count": 56
+  },
+  {
+   "code": "C",
+   "count": 56
+  },
+  {
+   "code": "C",
+   "count": 56
+  },
+  {
+   "code": "C",
+   "count": 56
+  },
+  {
+   "code": "C",
+   "count": 55
+  },
+  {
+   "code": "E",
+   "count": 47
+  },
+  {
+   "code": "E",
+   "count": 47
+  },
+  {
+   "code": "E",
+   "count": 46
+  },
+  {
+   "code": "E",
+   "count": 46
+  },
+  {
+   "code": "R",
+   "count": 47
+  },
+  {
+   "code": "R",
+   "count": 47
+  },
+  {
+   "code": "R",
+   "count": 46
+  },
+  {
+   "code": "A",
+   "count": 22
+  },
+  {
+   "code": "A",
+   "count": 21
+  },
+  {
+   "code": "A",
+   "count": 21
+  },
+  {
+   "code": "B",
+   "count": 26
+  },
+  {
+   "code": "B",
+   "count": 25
+  },
+  {
+   "code": "B",
+   "count": 25
+  },
+  {
+   "code": "Y",
+   "count": 32
+  },
+  {
+   "code": "Y",
+   "count": 32
+  },
+  {
+   "code": "Y",
+   "count": 32
+  },
+  {
+   "code": "D",
+   "count": 12
+  },
+  {
+   "code": "N",
+   "count": 13
+  }
+ ],
+ "tray": [
+  [
+   1,
+   8,
+   11,
+   27,
+   14,
+   17,
+   29,
+   3
+  ],
+  [
+   22,
+   5,
+   2,
+   16,
+   23,
+   12,
+   24,
+   15
+  ],
+  [
+   20,
+   18,
+   25,
+   13,
+   26,
+   10,
+   21
+  ],
+  [
+   19,
+   6,
+   9,
+   0,
+   4,
+   7,
+   28
+  ]
+ ],
+ "mechanics": [
+  "cells",
+  "shutters"
+ ],
+ "engine": {
+  "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
