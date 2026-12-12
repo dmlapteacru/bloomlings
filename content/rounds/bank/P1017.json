@@ -1369,6 +1369,23 @@
     "быстрая оценка вне зоны после поправок": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 9,
+    "evaluated": 0,
+    "seconds": 32
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
@@ -1381,7 +1398,7 @@
   },
   "Normal|links+cells|regular": {
    "trap": true,
-   "offset": -0.88
+   "offset": -0.42
   },
   "Normal|links+latch+cells|regular": {
    "trap": true,

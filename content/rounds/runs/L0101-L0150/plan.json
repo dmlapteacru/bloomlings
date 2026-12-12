@@ -2133,19 +2133,20 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P1027",
-   "title": "Сандалия из стручка и ленты",
-   "N": 1149,
+   "picture": "P1017",
+   "title": "Папоротник-гармошка из ткани",
+   "N": 1180,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
+   "hidden": 2,
    "P": 30,
    "tried": [
     "P0417",
-    "P0934"
+    "P0934",
+    "P1027"
    ],
-   "swappedFrom": "P0934",
-   "swaps": 1
+   "swappedFrom": "P1027",
+   "swaps": 2
   },
   {
    "level": 115,
@@ -2309,19 +2310,20 @@
    "intro": null,
    "recipe": "links+latch+cells",
    "slot": "regular",
-   "picture": "P0343",
-   "title": "Следы динозавра на куске Луны",
-   "N": 869,
+   "picture": "P0299",
+   "title": "Лес в спичечном коробке",
+   "N": 957,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Доисторические находки",
-   "hidden": 3,
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 2,
    "P": 24,
    "tried": [
     "P0415",
-    "P1017"
+    "P1017",
+    "P0343"
    ],
-   "swappedFrom": "P1017",
-   "swaps": 1
+   "swappedFrom": "P0343",
+   "swaps": 2
   },
   {
    "level": 125,

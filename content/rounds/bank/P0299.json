@@ -602,6 +602,9 @@
   "Normal|links+hidden|regular": {
    "trap": true,
    "offset": 0.7
+  },
+  "Normal|links+latch+cells|regular": {
+   "trap": true
   }
  },
  "placed": []

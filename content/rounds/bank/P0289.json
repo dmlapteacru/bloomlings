@@ -5,10 +5,10 @@
  "searched": [],
  "tune": {
   "Normal|canal+cells|regular": {
-   "t": 0.23,
-   "cols": 3,
-   "offset": -1.64,
-   "quick": 0.6,
+   "t": 0.02,
+   "cols": 4,
+   "offset": -4.74,
+   "quick": 0.525,
    "at": "2026-12-12"
   }
  }
