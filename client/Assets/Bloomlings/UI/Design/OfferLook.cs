@@ -4,12 +4,11 @@ using System.Collections.Generic;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
-    /// One purchase's box on an offer page: the box, its name on the ribbon across its top (a two-purchase offer; empty
-    /// for one, as the ribbon), the discount (the seal over the scene for one purchase, a pill at the ribbon's right end for
-    /// two), its contents (three tiles side by side for one purchase, three rows for two; each an icon and its count, no
+    /// One purchase's box on an offer page: the box, its name (empty: the owner, 2026-12-12, "remove the packs' captions
+    /// altogether"), the discount seal (over the scene for one purchase, on the box's top-right corner for two), its contents (three tiles side by side for one purchase, three rows for two; each an icon and its count, no
     /// name), the crossed-out "was" price and the price button.
     /// </summary>
-    public sealed record OfferBoxRegions(Box Box, Box Name, Box Sticker, IReadOnlyList<Box> Items, bool Tiles, Box Was, Box Buy, Box Ribbon);
+    public sealed record OfferBoxRegions(Box Box, Box Name, Box Sticker, IReadOnlyList<Box> Items, bool Tiles, Box Was, Box Buy);
 
     /// <summary>
     /// An offer page's regions: the close over the card's top-right corner, the card and its cream panel, the title's
@@ -70,6 +69,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The sign's plank: its middle as a share of the picture's height (it sits on the card's top edge) and the title's box on it.</summary>
         public const float SignPlankMiddle = 0.39f, SignTextLeft = 0.25f, SignTextRight = 0.75f, SignTextTop = 0.19f, SignTextBottom = 0.57f;
 
+        /// <summary>How far the title's arch drops at its ends, as a share of the sign's width (the plank's own curve).</summary>
+        public const float SignArch = 0.022f;
+
         /// <summary>How far the title's sign rises over the card's top edge (its plank's middle on the edge).</summary>
         public const float BannerOver = SignWidthShare * MaxWidth / SignAspect * SignPlankMiddle;
 
@@ -94,17 +96,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The one-purchase tiles: their height and gap.</summary>
         public const float TileHeight = 232f, TileGap = 20f;
 
-        /// <summary>The two-purchase boxes: the gap between them, the name's height, the rows' height and gap.</summary>
-        public const float BoxGap = 22f, NameHeight = 78f, RowHeight = 82f, RowGap = 12f;
+        /// <summary>The two-purchase boxes: the gap between them, the rows' height and gap (no name: the owner, 2026-12-12).</summary>
+        public const float BoxGap = 22f, RowHeight = 88f, RowGap = 14f;
 
         /// <summary>The "was" price line's height, the price buttons' heights (one purchase, two).</summary>
         public const float WasHeight = 52f, SingleBuyHeight = 140f, PairBuyHeight = 112f;
 
-        /// <summary>
-        /// The two-purchase name ribbon (the owner's mockup, 2026-12-12): its height, how far it reaches past its box at
-        /// each side and rises over its top; each tail's width and the band's height as shares of the ribbon's.
-        /// </summary>
-        public const float RibbonHeight = 126f, RibbonOut = 16f, RibbonRise = 10f, RibbonTail = 0.085f, RibbonBandShare = 0.6f;
+        /// <summary>The two-purchase discount seal's side; it sits on its box's top-right corner.</summary>
+        public const float PairStickerSize = 140f;
 
         /// <summary>"Maybe later": its gap under the card and its height.</summary>
         public const float LaterGap = 22f, LaterHeight = 72f;
@@ -119,7 +118,7 @@ namespace Bloomlings.Client.UI.Design
         public static float SingleBodyHeight => 16f + TileHeight + 14f + WasHeight + 6f + SingleBuyHeight + 34f;
 
         /// <summary>The two-purchase boxes' height in reference units.</summary>
-        public static float PairBoxHeight => BoxPad + NameHeight + 10f + (3f * RowHeight) + (2f * RowGap) + 10f + WasHeight + 4f + PairBuyHeight + BoxPad + 8f;
+        public static float PairBoxHeight => BoxPad + 30f + (3f * RowHeight) + (2f * RowGap) + 10f + WasHeight + 4f + PairBuyHeight + BoxPad + 8f;
 
         /// <summary>The two-purchase contents' height under the scene, in reference units.</summary>
         public static float PairBodyHeight => 10f + PairBoxHeight + 30f;
@@ -201,26 +200,25 @@ namespace Bloomlings.Client.UI.Design
             Box buy = Box.FromCenter(body.CenterX, was.Bottom + ((6f + (SingleBuyHeight / 2f)) * s), buyWidth, SingleBuyHeight * s);
             Box seal = Box.FromCenter(art.Left + (SealIn * s), art.Top + ((SealIn + 70f) * s), SealSize * s, SealSize * s);
             Box none = new Box(body.Left, body.Top, body.Left, body.Top);
-            return new OfferBoxRegions(body, none, seal, tiles, true, was, buy, none);
+            return new OfferBoxRegions(body, none, seal, tiles, true, was, buy);
         }
 
         /// <summary>A two-purchase box: its name, three rows, the "was" line and the price button; the sticker on its top-right corner.</summary>
         private static OfferBoxRegions PairBox(Box box, float s)
         {
             float pad = BoxPad * s;
-            Box name = new Box(box.Left + pad, box.Top + pad, box.Right - pad, box.Top + pad + (NameHeight * s));
+            Box name = new Box(box.Left + pad, box.Top + pad, box.Left + pad, box.Top + pad);
             var rows = new List<Box>(3);
             for (int r = 0; r < 3; r++)
             {
-                float t = name.Bottom + ((10f + (r * (RowHeight + RowGap))) * s);
+                float t = name.Bottom + ((30f + (r * (RowHeight + RowGap))) * s);
                 rows.Add(new Box(box.Left + (pad * 0.6f), t, box.Right - (pad * 0.6f), t + (RowHeight * s)));
             }
 
             Box was = new Box(box.Left + pad, rows[2].Bottom + (10f * s), box.Right - pad, rows[2].Bottom + ((10f + WasHeight) * s));
             Box buy = new Box(box.Left + (pad * 0.8f), was.Bottom + (4f * s), box.Right - (pad * 0.8f), was.Bottom + ((4f + PairBuyHeight) * s));
-            Box ribbon = new Box(box.Left - (RibbonOut * s), box.Top - (RibbonRise * s), box.Right + (RibbonOut * s), box.Top + ((RibbonHeight - RibbonRise) * s));
-            (Box label, Box pill) = RibbonBand(ribbon);
-            return new OfferBoxRegions(box, label, pill, rows, false, was, buy, ribbon);
+            Box sticker = Box.FromCenter(box.Right - (PairStickerSize * 0.22f * s), box.Top - (PairStickerSize * 0.12f * s), PairStickerSize * s, PairStickerSize * s);
+            return new OfferBoxRegions(box, name, sticker, rows, false, was, buy);
         }
         /// <summary>A tile's icon and its count under it (no name: the owner, 2026-12-12, "no captions, bigger icons and counts").</summary>
         public static (Box Icon, Box Count) Tile(Box tile)
@@ -237,16 +235,6 @@ namespace Bloomlings.Client.UI.Design
             float icon = row.Height * 1.02f;
             Box iconBox = Box.FromCenter(row.Left + (row.Height * 0.08f) + (icon / 2f), row.CenterY, icon, icon);
             return (iconBox, new Box(iconBox.Right + (row.Height * 0.08f), row.Top, row.Right - (row.Height * 0.2f), row.Bottom));
-        }
-
-        /// <summary>The ribbon's band: the name's box at its left and the discount pill at its right end.</summary>
-        public static (Box Name, Box Pill) RibbonBand(Box ribbon)
-        {
-            float band = ribbon.Height * RibbonBandShare;
-            float middle = ribbon.Top + (ribbon.Height * 0.035f) + (band / 2f);
-            Box name = new Box(ribbon.Left + (ribbon.Width * 0.1f), middle - (band * 0.42f), ribbon.Left + (ribbon.Width * 0.66f), middle + (band * 0.42f));
-            Box pill = new Box(ribbon.Left + (ribbon.Width * 0.67f), middle - (band * 0.5f), ribbon.Right - (ribbon.Width * 0.05f), middle + (band * 0.5f));
-            return (name, pill);
         }
 
         /// <summary>The Home bubble's timer pill: over its picture's lower part, clear of the plank.</summary>

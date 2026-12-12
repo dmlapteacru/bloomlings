@@ -113,13 +113,59 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.offer.banner");
             if (Kit.OwnerPicture(p, PainterBase.DecorPrefix + OfferLook.SignPicture, r.Banner))
             {
-                TextLook look = NavigationSkin.TitleLetters;
-                p.Text(title, r.Title.CenterX, r.Title.CenterY, NavigationSkin.Title, look.FillTop, r.Title.Width,
-                    r.Title.Height * 0.86f / p.U(NavigationSkin.Title.Size), look);
+                ArchedText(p, title, r.Title, r.Banner.Width * OfferLook.SignArch, NavigationSkin.TitleLetters);
                 return;
             }
 
             Kit.WoodSign(p, r.Title.Inset(-r.Title.Width * 0.08f, 0f), title, PopupDesign.Title, SignDecor.Ivy);
+        }
+
+        /// <summary>
+        /// The title along the sign's curved plank, as the owner's mockup: letter by letter on an arch whose middle stands
+        /// highest, each turned to the arch, the whole fitted to <paramref name="box"/>'s width; <paramref name="arch"/> is
+        /// how far the arch's ends drop at the box's edges.
+        /// </summary>
+        private static void ArchedText(IPainter p, string text, Box box, float arch, TextLook look)
+        {
+            TypeStyle style = NavigationSkin.Title;
+            float scale = box.Height * 0.86f / p.U(style.Size);
+            var widths = new float[text.Length];
+            float total = 0f;
+            for (int i = 0; i < text.Length; i++)
+            {
+                widths[i] = p.MeasureText(text[i].ToString(), style) * scale;
+                total += widths[i];
+            }
+
+            if (total > box.Width)
+            {
+                float fit = box.Width / total;
+                scale *= fit;
+                total = box.Width;
+                for (int i = 0; i < widths.Length; i++)
+                {
+                    widths[i] *= fit;
+                }
+            }
+
+            float half = Math.Max(1f, box.Width / 2f);
+            float bend = arch / (half * half);
+            float x = box.CenterX - (total / 2f);
+            for (int i = 0; i < text.Length; i++)
+            {
+                float mid = x + (widths[i] / 2f);
+                float dx = mid - box.CenterX;
+                float y = box.CenterY + (bend * dx * dx) - (arch * 0.25f);
+                float degrees = (float)(Math.Atan(2f * bend * dx) * 180.0 / Math.PI);
+                if (!char.IsWhiteSpace(text[i]))
+                {
+                    p.PushRotate(degrees, mid, y);
+                    p.Text(text[i].ToString(), mid, y, style, look.FillTop, widths[i] * 2f, scale, look);
+                    p.PopTransform();
+                }
+
+                x += widths[i];
+            }
         }
 
         private static string Share(float share) => share.ToString("0.###", CultureInfo.InvariantCulture);
@@ -193,9 +239,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// One purchase: alone, its tiles on the card's panel; one of two, its box (a shadow, a soft glow behind the bigger),
-        /// its name on a ribbon across its top and its rows on light inner panels; each item its icon and its count, no name
-        /// (the owner, 2026-12-12); then the crossed-out price, the green price button and the discount (the seal over the
-        /// scene, or a pill at the ribbon's right end).
+        /// and its rows on light inner panels, no name (the owner, 2026-12-12: "remove the packs' captions altogether"); each
+        /// item its icon and its count, no caption; then the crossed-out price, the green price button and the discount seal
+        /// (over the scene, or on the box's top-right corner).
         /// </summary>
         private static void Purchase(IPainter p, DesignApp app, OfferBoxRegions b, OfferPurchase buy, bool lit)
         {
@@ -214,17 +260,6 @@ namespace Bloomlings.Playtest.Design
 
                 p.FillRound(b.Box.Offset(0f, p.U(12f)).Inset(p.U(2f), 0f), radius, C.GardenShadow.WithAlpha(0.3f));
                 BoxOf(p, b.Box, radius, set);
-            }
-
-            if (b.Ribbon.Width > 0f)
-            {
-                // The name on the ribbon across the box's top, the discount in a pill at its right end (the owner's mockup).
-                p.Mark("ui.offer.ribbon");
-                Box ribbon = b.Ribbon;
-                p.Picture("ui.offer.ribbon/" + set.Name, ribbon, (w, h) => UiRaster.OfferRibbon(w, h, set));
-                TextLook onRibbon = TextLook.OnColor(set);
-                p.Text(PlaytestText.T(buy.NameKey), b.Name.CenterX, b.Name.CenterY, NavigationSkin.Title, onRibbon.FillTop, b.Name.Width,
-                    b.Name.Height * 0.86f / p.U(NavigationSkin.Title.Size), onRibbon);
             }
 
             TextLook count = NavigationSkin.TitleLetters;
@@ -252,32 +287,8 @@ namespace Bloomlings.Playtest.Design
             Kit.PrimaryButton(p, b.Buy, buy.Price, () => Tap(app, buy), style: b.Tiles ? T.ButtonLarge : T.Button, decorate: b.Tiles);
             if (buy.Discount > 0)
             {
-                if (b.Tiles)
-                {
-                    Sticker(p, b.Sticker, buy.Discount, true);
-                }
-                else
-                {
-                    Pill(p, b.Sticker, buy.Discount);
-                }
+                Sticker(p, b.Sticker, buy.Discount, b.Tiles);
             }
-        }
-
-        /// <summary>The discount pill at a ribbon's right end: "−40%" in the title's letters on the close's red in a gold rim, a gloss along its top.</summary>
-        private static void Pill(IPainter p, Box box, int percent)
-        {
-            p.Mark("ui.offer.seal");
-            float r = box.Height / 2f, rim = box.Height * 0.11f;
-            p.FillRound(box.Offset(0f, box.Height * 0.08f), r, C.GardenShadow.WithAlpha(0.3f));
-            p.FillRound(box, r, C.MedalGold.Darken(0.3f));
-            p.FillRoundGradient(box.Inset(box.Height * 0.03f), r, C.MedalGold.Lighten(0.25f), C.MedalGold);
-            Box face = box.Inset(rim);
-            p.FillRoundGradient(face, face.Height / 2f, C.CloseFace.Lighten(0.12f), C.CloseFace.Darken(0.14f));
-            Box gloss = new Box(face.Left + (face.Height * 0.4f), face.Top + (face.Height * 0.1f), face.Right - (face.Height * 0.4f), face.Top + (face.Height * 0.42f));
-            p.FillRound(gloss, gloss.Height / 2f, Rgba.White.WithAlpha(0.28f));
-            TextLook letters = NavigationSkin.TitleLetters;
-            p.Text(PlaytestText.F("offer.minus", percent), face.CenterX, face.CenterY, NavigationSkin.Title, letters.FillTop,
-                face.Width * 0.9f, face.Height * 0.78f / p.U(NavigationSkin.Title.Size), letters);
         }
 
         /// <summary>A light inner panel of a box (a tile or a row): a shade under it, a pale gradient of the box's colour, a light edge.</summary>
