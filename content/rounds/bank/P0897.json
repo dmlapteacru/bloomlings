@@ -1396,7 +1396,11 @@
  ],
  "tune": {
   "Normal|shutters+cells|regular": {
-   "offset": -2.84
+   "offset": -2.63,
+   "t": 0.54,
+   "cols": 5,
+   "quick": 0.525,
+   "at": "2026-12-12"
   }
  },
  "placed": [

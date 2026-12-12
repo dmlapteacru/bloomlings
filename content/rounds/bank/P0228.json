@@ -7443,10 +7443,10 @@
  ],
  "tune": {
   "Normal|canal+cells|regular": {
-   "t": 0.86,
+   "t": 0.45,
    "cols": 4,
-   "offset": 0.54,
-   "quick": 0.6,
+   "offset": -0.84,
+   "quick": 0.525,
    "at": "2026-12-12"
   }
  },
