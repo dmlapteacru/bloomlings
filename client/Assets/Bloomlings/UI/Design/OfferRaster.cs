@@ -195,9 +195,13 @@ namespace Bloomlings.Client.UI.Design
         /// down to its lip), the face inside it from the set's top over its face to its lip, a soft gloss along the face's
         /// top and a deeper shade over its lower part, a thin darker line round the face and a darker outline round the box.
         /// The shadow under it, the light inner panels and the lettering are drawn over it by the host.
+        /// <paramref name="topRadius"/> (when above 0) rounds the top corners more than the bottom ones (the offer card, the
+        /// owner's mockup); <paramref name="rimLight"/> is how much lighter than the set's top the rim's top is (less: more
+        /// saturated).
         /// </summary>
-        public static byte[] OfferBox(int width, int height, float radius, ColorSet set)
+        public static byte[] OfferBox(int width, int height, float radius, ColorSet set, float topRadius = 0f, float rimLight = 0.42f)
         {
+            float top = topRadius > 0f ? topRadius : radius;
             Check(width, height);
             var pixels = new byte[width * height * 4];
             float lip = Math.Max(2f, radius * 0.17f);
@@ -206,7 +210,7 @@ namespace Bloomlings.Client.UI.Design
             float faceTop = rim, faceBottom = rimBottom - (rim * 1.5f);
             float faceRadius = Math.Max(1f, radius - rim);
             float line = Math.Max(1f, radius * 0.03f);
-            Rgba rimTop = set.Top.Lighten(0.42f), rimMid = set.Top.Lighten(0.12f), rimLow = set.Lip;
+            Rgba rimTop = set.Top.Lighten(rimLight), rimMid = set.Top.Lighten(rimLight * 0.3f), rimLow = set.Lip;
             Rgba faceHigh = set.Top.Lighten(0.08f), faceLow = set.Lip.Lighten(0.06f);
             Rgba lipColor = set.Line.Darken(0.12f);
             Rgba gloss = Rgba.White.WithAlpha(0.6f);
@@ -216,7 +220,7 @@ namespace Bloomlings.Client.UI.Design
                 for (int px = 0; px < width; px++)
                 {
                     float x = px + 0.5f;
-                    float outer = RoundRect(x, y, 0f, 0f, width, height, radius);
+                    float outer = RoundRect2(x, y, 0f, 0f, width, height, top, radius);
                     float cover = Coverage(outer);
                     if (cover <= 0f)
                     {
@@ -224,8 +228,8 @@ namespace Bloomlings.Client.UI.Design
                     }
 
                     Color col;
-                    float upper = RoundRect(x, y, 0f, 0f, width, rimBottom, radius);
-                    float face = RoundRect(x, y, rim, faceTop, width - rim, faceBottom, faceRadius);
+                    float upper = RoundRect2(x, y, 0f, 0f, width, rimBottom, top, radius);
+                    float face = RoundRect2(x, y, rim, faceTop, width - rim, faceBottom, Math.Max(1f, top - rim), faceRadius);
                     if (upper > 0f)
                     {
                         col = new Color(lipColor);
@@ -258,6 +262,49 @@ namespace Bloomlings.Client.UI.Design
 
                     // The outline round the whole box.
                     col.Mix(set.Line, 0.85f * Clamp01(1f - (Math.Abs(outer) / line)));
+                    Put(pixels, width, px, py, col, cover);
+                }
+            }
+
+            return pixels;
+        }
+
+        /// <summary>
+        /// The signed distance to a rounded rectangle from (l, t) to (r, b) whose top corners are rounded by
+        /// <paramref name="top"/> and its bottom ones by <paramref name="bottom"/>.
+        /// </summary>
+        private static float RoundRect2(float x, float y, float l, float t, float r, float b, float top, float bottom) =>
+            RoundRect(x, y, l, t, r, b, y < (t + b) / 2f ? top : bottom);
+
+        /// <summary>
+        /// The offer card's cream panel, filling <paramref name="width"/> × <paramref name="height"/>: its top corners
+        /// rounded by <paramref name="topRadius"/>, its bottom ones by <paramref name="radius"/>, from
+        /// <paramref name="top"/> down to <paramref name="bottom"/>, sunk under the card's rim (a shade of
+        /// <paramref name="line"/> along its top and a thin <paramref name="line"/> edge).
+        /// </summary>
+        public static byte[] OfferPanel(int width, int height, float topRadius, float radius, Rgba top, Rgba bottom, Rgba line)
+        {
+            Check(width, height);
+            var pixels = new byte[width * height * 4];
+            float shade = Math.Max(2f, Math.Min(height * 0.05f, topRadius * 0.5f));
+            float edge = Math.Max(1f, Math.Min(width, height) * 0.004f);
+            for (int py = 0; py < height; py++)
+            {
+                float y = py + 0.5f;
+                for (int px = 0; px < width; px++)
+                {
+                    float x = px + 0.5f;
+                    float d = RoundRect2(x, y, 0f, 0f, width, height, topRadius, radius);
+                    float cover = Coverage(d);
+                    if (cover <= 0f)
+                    {
+                        continue;
+                    }
+
+                    var col = new Color(top);
+                    col.Mix(bottom, Clamp01(y / height));
+                    col.Mix(line, 0.22f * Clamp01(1f - (y / shade)));
+                    col.Mix(line, 0.5f * Clamp01(1f - (Math.Abs(d) / edge)));
                     Put(pixels, width, px, py, col, cover);
                 }
             }

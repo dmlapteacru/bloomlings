@@ -21,11 +21,14 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public static class OfferCards
     {
-        /// <summary>The card's colours: the buttons' warm orange.</summary>
-        private static ColorSet CardSet => GardenLook.Orange;
+        /// <summary>
+        /// The card's colours: the buttons' orange, saturated as the owner's mockup (the owner, 2026-12-12: "the outer card's
+        /// colours must be more saturated"): its top is the orange itself, its rim lightens only a little.
+        /// </summary>
+        private static readonly ColorSet CardSet = new ColorSet("set.offer.card", C.ButtonOrange.Mix(C.BadgeHard, 0.12f), C.ButtonOrange, C.ButtonOrange.Mix(C.BadgeHard, 0.3f).Darken(0.12f), C.ButtonOrange.Darken(0.45f));
 
-        /// <summary>The banner's pink ends: the lotus's colours.</summary>
-        private static readonly ColorSet RibbonSet = ColorSet.From("set.offer.ribbon", C.LotusFill.Mix(C.LotusLine, 0.45f));
+        /// <summary>How much lighter the card's rim is at its top (the purchase boxes take 0.42).</summary>
+        private const float CardRimLight = 0.22f;
 
         public static void Draw(IPainter p, DesignApp app, float since)
         {
@@ -69,53 +72,40 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The card: its shadow, the orange box (<see cref="UiRaster.OfferBox"/>) and the cream panel inside it, sunk a little
-        /// (a shade along its top), and the owner's flowers over its bottom corners.
+        /// The card: its shadow, the saturated orange box (<see cref="UiRaster.OfferBox"/>, its top corners rounder) and the
+        /// cream panel inside it (<see cref="UiRaster.OfferPanel"/>), and the owner's flowers over its bottom corners.
         /// </summary>
         private static void Card(IPainter p, OfferPageRegions r)
         {
             p.Mark("ui.offer.card");
-            float radius = p.U(OfferLook.CardRadius);
+            float scale = Math.Min(1f, r.Card.Width / p.U(OfferLook.MaxWidth));
+            float radius = p.U(OfferLook.CardRadius) * scale;
+            float top = p.U(OfferLook.CardTopRadius) * scale;
             p.FillRound(r.Card.Offset(0f, p.U(18f)).Inset(p.U(4f), 0f), radius, C.GardenShadow.WithAlpha(0.4f));
-            BoxOf(p, r.Card, radius, CardSet);
-            float pr = p.U(OfferLook.PanelRadius);
-            p.FillRoundGradient(r.Panel, pr, C.CreamTop, C.CreamFace);
-            p.PushClip(r.Panel);
-            p.FillRoundGradient(new Box(r.Panel.Left, r.Panel.Top, r.Panel.Right, r.Panel.Top + p.U(34f)), pr, CardSet.Line.WithAlpha(0.22f), CardSet.Line.WithAlpha(0f));
-            p.PopClip();
-            p.StrokeRound(r.Panel, pr, p.U(3f), CardSet.Line.WithAlpha(0.45f));
+            float share = radius / Math.Max(1f, r.Card.Width), topShare = top / Math.Max(1f, r.Card.Width);
+            p.Picture("ui.offer.card/" + Share(share) + "/" + Share(topShare), r.Card, (w, h) => UiRaster.OfferBox(w, h, share * w, CardSet, topShare * w, CardRimLight));
+            float pr = p.U(OfferLook.PanelRadius) * scale, pt = p.U(OfferLook.PanelTopRadius) * scale;
+            float ps = pr / Math.Max(1f, r.Panel.Width), pts = pt / Math.Max(1f, r.Panel.Width);
+            p.Picture("ui.offer.card.panel/" + Share(ps) + "/" + Share(pts), r.Panel, (w, h) => UiRaster.OfferPanel(w, h, pts * w, ps * w, C.CreamTop, C.CreamFace, CardSet.Line));
             float side = p.U(150f);
             Kit.CornerFlowers(p, CardLook.CornerBox(r.Card, Corner.BottomLeft, side), Corner.BottomLeft);
             Kit.CornerFlowers(p, CardLook.CornerBox(r.Card, Corner.BottomRight, side), Corner.BottomRight);
         }
 
         /// <summary>
-        /// The title's banner over the card's top edge: two pink ends turned down behind it, the banner a box of the card's
-        /// make, the owner's flowers over its top corners, the title in the title's letters.
+        /// The title over the card's top edge on the game's own wooden title sign (<c>Kit.WoodSign</c>, as every popup card's;
+        /// the owner, 2026-12-12: "use the wooden sign the game already has"), sized to the title as <c>Kit.Card</c> does.
         /// </summary>
         private static void Banner(IPainter p, OfferPageRegions r, string title)
         {
             p.Mark("ui.offer.banner");
-            Box b = r.Banner;
-            float endW = b.Height * 1.05f, endH = b.Height * 0.62f;
-            for (int side = -1; side <= 1; side += 2)
-            {
-                float cx = side < 0 ? b.Left - (endW * 0.12f) : b.Right + (endW * 0.12f);
-                Box end = Box.FromCenter(cx, b.CenterY + (b.Height * 0.42f), endW, endH);
-                p.PushRotate(side * 28f, end.CenterX, end.CenterY);
-                BoxOf(p, end, endH * 0.3f, RibbonSet);
-                p.PopTransform();
-            }
-
-            p.FillRound(b.Offset(0f, p.U(10f)), b.Height * 0.36f, C.GardenShadow.WithAlpha(0.3f));
-            BoxOf(p, b, b.Height * 0.36f, CardSet);
-            float side2 = b.Height * 0.95f;
-            Kit.CornerFlowers(p, CardLook.CornerBox(b, Corner.TopLeft, side2, 0.3f), Corner.TopLeft);
-            Kit.CornerFlowers(p, CardLook.CornerBox(b, Corner.TopRight, side2, 0.3f), Corner.TopRight);
-            TextLook letters = NavigationSkin.TitleLetters;
-            p.Text(title, r.Title.CenterX, r.Title.CenterY, NavigationSkin.Title, letters.FillTop, r.Title.Width,
-                r.Title.Height * 0.9f / p.U(NavigationSkin.Title.Size), letters);
+            TypeStyle style = PopupDesign.Title;
+            float unit = r.Banner.Height / CardLook.SignUnits;
+            Box board = CardLook.Sign(r.Card, r.Title, p.MeasureText(title, style) * unit / p.U(1f), unit);
+            Kit.WoodSign(p, board, title, style, SignDecor.Ivy);
         }
+
+        private static string Share(float share) => share.ToString("0.###", CultureInfo.InvariantCulture);
 
         /// <summary>A volumetric box (<see cref="UiRaster.OfferBox"/>) of <paramref name="set"/> filling <paramref name="box"/>.</summary>
         private static void BoxOf(IPainter p, Box box, float radius, ColorSet set)

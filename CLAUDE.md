@@ -257,9 +257,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
   Challenge and the Daily Reward at the right's); Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
   2026-12-12; kit `OfferCatalog`, `OfferLook`, `UiRaster.OfferBox`; playtest `OfferCards`) opens the offer's card, as the mockup
-  but not wooden (the owner: "of the same make as the popup's cards"): a volumetric box in `set.orange`
-  (`UiRaster.OfferBox`, as Squeeze Pop's offer boxes) round a cream panel, the title on a banner of the same make with
-  pink ends, the game's close over its corner, the owner's picture (`Decor/offer-bloom-chest.png`) on rays and hills, the
+  but not wooden (the owner: "of the same make as the popup's cards"): a volumetric box in a saturated orange
+  (`UiRaster.OfferBox`, as Squeeze Pop's offer boxes; its top corners rounder) round a cream panel, the title on the
+  game's own wooden title sign (`Kit.WoodSign`), the game's close over its corner, the owner's picture (`Decor/offer-bloom-chest.png`) on rays and hills, the
   purchases as tiles or blue and lilac boxes with honest discount stickers, "Maybe later" as plain text under the card;
   preview frames 360–362; the playtest has no store. Home has no falling
   petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).

@@ -12,7 +12,7 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// An offer page's regions: the close over the card's top-right corner, the card and its cream panel, the title's
-    /// banner over the card's top edge and the title on it, the time left, the scene (rays and hills) with the picture,
+    /// sign over the card's top edge and the title's box, the time left, the scene (rays and hills) with the picture,
     /// the purchases and "Maybe later" under the card.
     /// </summary>
     public sealed record OfferPageRegions(Box Close, Box Card, Box Panel, Box Banner, Box Title, Box Timer, Box Art, Box Picture, IReadOnlyList<OfferBoxRegions> Boxes, Box Later);
@@ -20,9 +20,10 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The offer popups after the owner's mockups of 2026-12-12 ("Bloom Pack", "Bloom Deals") and the owner's words of the
     /// same day ("the cards must not be wooden, rather like Squeeze Pop's"; then "the main card as on the mockup, just not
-    /// wooden, of the same make as the popup's cards"): the card is a volumetric box in the warm orange
-    /// (<see cref="UiRaster.OfferBox"/>, as the purchases' boxes) round a cream panel, the title on a banner of the same
-    /// make over its top edge with pink ends and the owner's flowers, the close over its top-right corner, the time left on
+    /// wooden, of the same make as the popup's cards"): the card is a volumetric box in a saturated orange
+    /// (<see cref="UiRaster.OfferBox"/>, as the purchases' boxes) round a cream panel, its top corners rounder, the title on
+    /// the game's own wooden title sign over its top edge (the owner: "use the sign the game already has"), the close over
+    /// its top-right corner, the time left on
     /// a dark pill, the offer's picture on the sun's rays over garden hills, then
     /// <list type="bullet">
     /// <item>one purchase: the "50% OFF" seal over the scene's top left, three tiles (Petals and two boosters, each its icon
@@ -41,14 +42,17 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The close button's side.</summary>
         public const float CloseSize = 104f;
 
-        /// <summary>The banner: its height, its width share of the card, and how far it rises over the card's top edge.</summary>
-        public const float BannerHeight = 132f, BannerShare = 0.74f, BannerOver = 66f;
+        /// <summary>How far the title's sign (the game's own, <c>CardLook.Sign</c>) rises over the card's top edge.</summary>
+        public const float BannerOver = 86f;
 
-        /// <summary>The card's corners, its rim (the panel's inset) and the panel's corners.</summary>
-        public const float CardRadius = 70f, CardRim = 24f, PanelRadius = 50f;
+        /// <summary>The title sign's size against a popup card's (the mockup's sign is bigger).</summary>
+        public const float SignScale = 1.4f;
+
+        /// <summary>The card's corners (the top ones rounder, as the owner's mockup), its rim (the panel's inset) and the panel's corners.</summary>
+        public const float CardTopRadius = 130f, CardRadius = 70f, CardRim = 30f, PanelTopRadius = 104f, PanelRadius = 46f;
 
         /// <summary>The timer pill: its top under the card's top, its width and height.</summary>
-        public const float TimerTop = 80f, TimerWidth = 420f, TimerHeight = 64f;
+        public const float TimerTop = 96f, TimerWidth = 420f, TimerHeight = 64f;
 
         /// <summary>The scene's height (one purchase, two).</summary>
         public const float SingleArtHeight = 660f, PairArtHeight = 540f;
@@ -115,8 +119,10 @@ namespace Bloomlings.Client.UI.Design
             Box panel = new Box(left + rim, cardTop + rim, right - rim, cardTop + rim + artHeight + bodyHeight);
             Box card = new Box(left, cardTop, right, panel.Bottom + rim + (12f * s));
 
-            Box banner = Box.FromCenter(card.CenterX, cardTop, width * BannerShare, BannerHeight * s);
-            Box title = Box.FromCenter(banner.CenterX, banner.CenterY - (banner.Height * 0.06f), banner.Width * 0.82f, banner.Height * 0.62f);
+            // The game's title sign over the card's top edge (CardLook.Sign stands it 30 units over the title's middle).
+            float sign = s * SignScale;
+            Box title = Box.FromCenter(card.CenterX, cardTop + (30f * sign), width * 0.6f, CardLook.SignUnits * sign * 0.6f);
+            Box banner = CardLook.Sign(card, title, width * 0.5f, sign);
             float closeSize = CloseSize * Math.Max(s, u * 0.85f);
             Box close = Box.FromCenter(card.Right - (closeSize * 0.18f), cardTop + (closeSize * 0.18f), closeSize, closeSize);
             Box timer = Box.FromCenter(card.CenterX, cardTop + ((TimerTop + (TimerHeight / 2f)) * s), TimerWidth * s, TimerHeight * s);
