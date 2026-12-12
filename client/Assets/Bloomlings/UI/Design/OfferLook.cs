@@ -4,11 +4,12 @@ using System.Collections.Generic;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
-    /// One purchase's box on an offer page: the box, its name over its top (a two-purchase offer; empty for one), the
-    /// discount sticker on its top-right corner, its contents (three tiles side by side for one purchase, three rows for
-    /// two), the crossed-out "was" price and the price button.
+    /// One purchase's box on an offer page: the box, its name on the ribbon across its top (a two-purchase offer; empty
+    /// for one, as the ribbon), the discount (the seal over the scene for one purchase, a pill at the ribbon's right end for
+    /// two), its contents (three tiles side by side for one purchase, three rows for two; each an icon and its count, no
+    /// name), the crossed-out "was" price and the price button.
     /// </summary>
-    public sealed record OfferBoxRegions(Box Box, Box Name, Box Sticker, IReadOnlyList<Box> Items, bool Tiles, Box Was, Box Buy);
+    public sealed record OfferBoxRegions(Box Box, Box Name, Box Sticker, IReadOnlyList<Box> Items, bool Tiles, Box Was, Box Buy, Box Ribbon);
 
     /// <summary>
     /// An offer page's regions: the close over the card's top-right corner, the card and its cream panel, the title's
@@ -40,10 +41,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The popup's lettering, all in the game's chunky Lilita One (<c>type.shop.*</c>, as the title and the prices; the
         /// owner, 2026-12-12: "the font in the popup must change, as on the mockup, so it looks more attractive"): a tile's
-        /// count, a tile's name, a box's row, the timer, the crossed-out price and "Maybe later".
+        /// count, a box's row's count, the timer, the crossed-out price and "Maybe later".
         /// </summary>
         public static readonly TypeStyle CountType = new TypeStyle("type.shop.offer_count", 64, true, false, 0, 24),
-            LabelType = new TypeStyle("type.shop.offer_label", 40, true, false, 0, 16),
             RowType = new TypeStyle("type.shop.offer_row", 44, true, false, 0, 16),
             TimerType = new TypeStyle("type.shop.offer_timer", 38, true, false, 0, 14),
             WasType = new TypeStyle("type.shop.offer_was", 44, true, false, 0, 16),
@@ -100,8 +100,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The "was" price line's height, the price buttons' heights (one purchase, two).</summary>
         public const float WasHeight = 52f, SingleBuyHeight = 140f, PairBuyHeight = 112f;
 
-        /// <summary>The two-purchase discount sticker's side; it sits on its box's top-right corner.</summary>
-        public const float PairStickerSize = 140f;
+        /// <summary>
+        /// The two-purchase name ribbon (the owner's mockup, 2026-12-12): its height, how far it reaches past its box at
+        /// each side and rises over its top; each tail's width and the band's height as shares of the ribbon's.
+        /// </summary>
+        public const float RibbonHeight = 126f, RibbonOut = 16f, RibbonRise = 10f, RibbonTail = 0.085f, RibbonBandShare = 0.6f;
 
         /// <summary>"Maybe later": its gap under the card and its height.</summary>
         public const float LaterGap = 22f, LaterHeight = 72f;
@@ -110,7 +113,7 @@ namespace Bloomlings.Client.UI.Design
         public const float TileRadiusShare = 0.16f, RowRadiusShare = 0.3f;
 
         /// <summary>A tile's icon, as a share of its height.</summary>
-        public const float TileIconShare = 0.46f;
+        public const float TileIconShare = 0.56f;
 
         /// <summary>The one-purchase contents' height under the scene, in reference units.</summary>
         public static float SingleBodyHeight => 16f + TileHeight + 14f + WasHeight + 6f + SingleBuyHeight + 34f;
@@ -197,7 +200,8 @@ namespace Bloomlings.Client.UI.Design
             float buyWidth = Math.Min(inner * 0.82f, DesignTokens.Size.CardPrimaryWidth * s);
             Box buy = Box.FromCenter(body.CenterX, was.Bottom + ((6f + (SingleBuyHeight / 2f)) * s), buyWidth, SingleBuyHeight * s);
             Box seal = Box.FromCenter(art.Left + (SealIn * s), art.Top + ((SealIn + 70f) * s), SealSize * s, SealSize * s);
-            return new OfferBoxRegions(body, new Box(body.Left, body.Top, body.Left, body.Top), seal, tiles, true, was, buy);
+            Box none = new Box(body.Left, body.Top, body.Left, body.Top);
+            return new OfferBoxRegions(body, none, seal, tiles, true, was, buy, none);
         }
 
         /// <summary>A two-purchase box: its name, three rows, the "was" line and the price button; the sticker on its top-right corner.</summary>
@@ -214,25 +218,35 @@ namespace Bloomlings.Client.UI.Design
 
             Box was = new Box(box.Left + pad, rows[2].Bottom + (10f * s), box.Right - pad, rows[2].Bottom + ((10f + WasHeight) * s));
             Box buy = new Box(box.Left + (pad * 0.8f), was.Bottom + (4f * s), box.Right - (pad * 0.8f), was.Bottom + ((4f + PairBuyHeight) * s));
-            Box sticker = Box.FromCenter(box.Right - (PairStickerSize * 0.22f * s), box.Top - (PairStickerSize * 0.12f * s), PairStickerSize * s, PairStickerSize * s);
-            return new OfferBoxRegions(box, name, sticker, rows, false, was, buy);
+            Box ribbon = new Box(box.Left - (RibbonOut * s), box.Top - (RibbonRise * s), box.Right + (RibbonOut * s), box.Top + ((RibbonHeight - RibbonRise) * s));
+            (Box label, Box pill) = RibbonBand(ribbon);
+            return new OfferBoxRegions(box, label, pill, rows, false, was, buy, ribbon);
         }
-        /// <summary>A tile's icon and its two lines (the count, the name).</summary>
-        public static (Box Icon, Box Count, Box Name) Tile(Box tile)
+        /// <summary>A tile's icon and its count under it (no name: the owner, 2026-12-12, "no captions, bigger icons and counts").</summary>
+        public static (Box Icon, Box Count) Tile(Box tile)
         {
             float icon = tile.Height * TileIconShare;
-            Box iconBox = Box.FromCenter(tile.CenterX, tile.Top + (tile.Height * 0.08f) + (icon / 2f), icon, icon);
-            Box count = new Box(tile.Left + (tile.Width * 0.06f), iconBox.Bottom, tile.Right - (tile.Width * 0.06f), iconBox.Bottom + (tile.Height * 0.25f));
-            Box name = new Box(count.Left, count.Bottom - (tile.Height * 0.02f), count.Right, tile.Bottom - (tile.Height * 0.06f));
-            return (iconBox, count, name);
+            Box iconBox = Box.FromCenter(tile.CenterX, tile.Top + (tile.Height * 0.07f) + (icon / 2f), icon, icon);
+            Box count = new Box(tile.Left + (tile.Width * 0.05f), iconBox.Bottom - (tile.Height * 0.01f), tile.Right - (tile.Width * 0.05f), tile.Bottom - (tile.Height * 0.06f));
+            return (iconBox, count);
         }
 
-        /// <summary>A row's icon (a square at its left) and its line.</summary>
+        /// <summary>A row's icon (a big square at its left) and its count in the rest.</summary>
         public static (Box Icon, Box Line) Row(Box row)
         {
-            float icon = row.Height * 0.86f;
-            Box iconBox = Box.FromCenter(row.Left + (row.Height * 0.12f) + (icon / 2f), row.CenterY, icon, icon);
-            return (iconBox, new Box(iconBox.Right + (row.Height * 0.12f), row.Top, row.Right - (row.Height * 0.12f), row.Bottom));
+            float icon = row.Height * 1.02f;
+            Box iconBox = Box.FromCenter(row.Left + (row.Height * 0.08f) + (icon / 2f), row.CenterY, icon, icon);
+            return (iconBox, new Box(iconBox.Right + (row.Height * 0.08f), row.Top, row.Right - (row.Height * 0.2f), row.Bottom));
+        }
+
+        /// <summary>The ribbon's band: the name's box at its left and the discount pill at its right end.</summary>
+        public static (Box Name, Box Pill) RibbonBand(Box ribbon)
+        {
+            float band = ribbon.Height * RibbonBandShare;
+            float middle = ribbon.Top + (ribbon.Height * 0.035f) + (band / 2f);
+            Box name = new Box(ribbon.Left + (ribbon.Width * 0.1f), middle - (band * 0.42f), ribbon.Left + (ribbon.Width * 0.66f), middle + (band * 0.42f));
+            Box pill = new Box(ribbon.Left + (ribbon.Width * 0.67f), middle - (band * 0.5f), ribbon.Right - (ribbon.Width * 0.05f), middle + (band * 0.5f));
+            return (name, pill);
         }
 
         /// <summary>The Home bubble's timer pill: over its picture's lower part, clear of the plank.</summary>

@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 122 | 1 | 123 |
+| UI kit | 123 | 1 | 124 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **321** | **44** | **365** |
+| **All** | **322** | **44** | **366** |
 
 ## Brand
 
@@ -282,11 +282,12 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.offer.banner` | Offer: the title on the owner's sign over the card's top edge (`Decor/offer-sign.png`, 2026-12-12: a curved wooden plank with pink ribbons hanging at its ends, leaves and white flowers), in the popups' title letters | 361, 362 | The offer card's top edge | still | Medium | yes | Launch | without the owner's sign `Kit.WoodSign` with `SignDecor.Ivy` (`navigation/page-sign-v1`) |
 | `ui.offer.ground` | Offer: the scene the offer's picture stands on, the owner's sun's rays with sparkles over bushes with flowers and a cream floor (`Decor/offer-rays.png`, 2026-12-12), covering the panel's top and fading into it | 361, 362 | The offer card's scene, at the top of its panel | still | Large | no | Launch | without the owner's scene `UiRaster.OfferGround`: `garden.glow` and `ray.light` rays fading out to the cream panel, `lawn.light` and `lawn.dark` hills along the bottom |
 | `ui.offer.picture` | Offer: the offer's own picture (the owner's: Drop in an open chest of coins with the lotus, 2026-12-12) | 361, 362 | The offer popup's picture strip, standing on its garden | still | Large | no | Launch | `Decor/offer-<art>.png` (the owner's `offer-bloom-chest.png`); without it the lotus |
-| `ui.offer.seal` | Offer: a purchase's discount seal, the owner's red scalloped seal in a yellow rim (`Decor/offer-seal.png`, 2026-12-12) with "50%" over "OFF" alone, "−40%" for two, worked out from the numbers | 361, 362 | The offer card: over the scene's top left (one purchase), on each box's top-right corner (two) | still (turned a little) | Medium | yes | Launch | without the owner's seal `UiRaster.OfferSeal`: a scalloped `badge.hard` badge with a darker rim, a gloss and a thin light ring; the text in the title's letters |
+| `ui.offer.seal` | Offer: a purchase's discount: alone, the owner's red scalloped seal in a yellow rim (`Decor/offer-seal.png`, 2026-12-12) with "50%" over "OFF"; one of two, a red pill in a gold rim at its ribbon's right end with "−40%" (the owner's mockup); worked out from the numbers | 361, 362 | The offer card: over the scene's top left (one purchase), at each ribbon's right end (two) | still (the seal turned a little) | Medium | yes | Launch | without the owner's seal `UiRaster.OfferSeal`: a scalloped `badge.hard` badge with a darker rim, a gloss and a thin light ring; the pill drawn in `close.face` and `medal.gold`; the text in the title's letters |
+| `ui.offer.ribbon` | Offer: a purchase box's name ribbon (the owner, 2026-12-12: "the names on a ribbon as on the mockup"): a band arched gently upward across the box's top, its tails folded back behind its ends, in the box's colour, the name in its letters | 362 | The offer card: across the top of each of the two boxes | still | Medium | yes | Launch | `UiRaster.OfferRibbon` in the box's set (`set.blue`, `set.purple`) |
 | `ui.offer.box` | Offer: a purchase's volumetric box in its own colours (after Squeeze Pop's offer boxes; the smaller blue, the bigger lilac with a soft glow behind it) | 361, 362 | The offer card, two side by side under the scene (the card and its banner are of the same make) | still | Large | no | Launch | `UiRaster.OfferBox` from `set.blue` or `set.purple`: a dark lip, a rim lit from above, a glossy face shading down, a darker outline; the name in the set's label letters |
 | `ui.offer.panel` | Offer: a light inner panel in a box (a tile of one purchase, a row of two) holding an item's icon and count | 361, 362 | On the offer card's panel (one purchase's tiles) and inside each box (rows) | still | Medium | no | Launch | a `cream.face` gradient tinted by the box's set, a shade under it, a light edge |
 | `ui.offer.was` | Offer: the crossed-out "was" price (the dearest store price step the contents are worth) | 361, 362 | The offer card, over each price button | still | Small | yes | Launch | the price in `ink.brown.soft` sign letters on the panel, the box set's label letters on a box, struck through in `badge.hard` |
-| `ui.offer.later` | Offer: "Maybe later", a plain label under the boxes (not a button, as Squeeze Pop's), closing the page | 361, 362 | The offer page's foot | still | Small | yes | Launch | `type.button` in the headline letters (cream outlined in dark brown), no face |
+| `ui.offer.later` | Offer: "Maybe later", a plain label under the boxes (not a button, as Squeeze Pop's), closing the page | 361, 362 | The offer page's foot | still | Small | yes | Launch | `type.shop.offer_later` (Lilita One) in the title's letters (cream outlined in dark brown), no face |
 | `ui.promo.badge_label` | Home's floating button's label pill over the badge's bottom edge | 2, 3 | Home: the floating buttons' labels | idle | Small | no | Launch | UiRaster.PromoBadgePill: `ui.promo.badge_label` in the badge's white outline, the label in white |
 | `ui.panel` | Rounded panel base (9-slice) | 4, 5, 6, 10, 11, 15, 16, 17 | Every card, button, pill and tile | any tint | Small | no | Launch | shape `ui.panel` |
 | `ui.circle` | Disc (round buttons, badges, avatars) | 2, 3, 5, 7, 14 | Round buttons; badges; medals; avatars | any tint | Icon | no | Launch | shape `ui.circle` |

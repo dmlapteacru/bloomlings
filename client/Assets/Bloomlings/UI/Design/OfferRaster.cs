@@ -270,6 +270,79 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
+        /// A purchase box's name ribbon (the owner's mockup of 2026-12-12, "the names on a ribbon as on the mockup"),
+        /// filling <paramref name="width"/> × <paramref name="height"/>: a band gently arched upward across the top, in the
+        /// set's face lit from above (<see cref="ColorSet.Top"/>) to its lip at the foot, a light line along its top, and
+        /// its two tails folded back behind its ends, hanging lower, darker, each cut with a notch; outlined in the set's
+        /// line. The name and the discount are live, drawn over the band (<see cref="OfferLook.RibbonBand"/>).
+        /// </summary>
+        public static byte[] OfferRibbon(int width, int height, ColorSet set)
+        {
+            Check(width, height);
+            var pixels = new byte[width * height * 4];
+            float cx = width / 2f;
+            float bandHalfWidth = width * (0.5f - OfferLook.RibbonTail * 0.55f);
+            float half = height * OfferLook.RibbonBandShare / 2f;
+            float arch = height * 0.07f;
+            float line = Math.Max(1f, height * 0.035f);
+            float tail = width * OfferLook.RibbonTail;
+            float tailTop = height * 0.28f, tailBottom = height * 0.98f;
+            float notch = tail * 0.42f;
+            Rgba tailFace = set.Lip.Darken(0.14f), fold = set.Line;
+            for (int py = 0; py < height; py++)
+            {
+                float y = py + 0.5f;
+                for (int px = 0; px < width; px++)
+                {
+                    float x = px + 0.5f;
+                    float u = (x - cx) / bandHalfWidth;
+                    float middle = half + arch + line + (arch * u * u) - arch;
+                    float band = Math.Max(Math.Abs(y - middle) - half, Math.Abs(x - cx) - bandHalfWidth);
+
+                    // The tails: behind the band's ends, from the outer edge (a notch cut into it) to under the band.
+                    float edge = Math.Min(x, width - x);
+                    float tailMiddle = (tailTop + tailBottom) / 2f, tailHalf = (tailBottom - tailTop) / 2f;
+                    float cut = notch * (1f - Clamp01(Math.Abs(y - tailMiddle) / tailHalf));
+                    float tailD = Math.Max(Math.Abs(y - tailMiddle) - tailHalf, Math.Max(cut - edge, edge - (tail * 1.9f)));
+                    float d = Math.Min(band, tailD);
+                    float cover = Coverage(d);
+                    if (cover <= 0f)
+                    {
+                        continue;
+                    }
+
+                    Color col;
+                    if (band <= 0.5f)
+                    {
+                        float t = Clamp01((y - (middle - half)) / (2f * half));
+                        // A deeper shade than its box (the mockup's ribbons stand out from their boxes).
+                        col = new Color(set.Face);
+                        col.Mix(set.Lip, 0.35f * Clamp01(t / 0.5f));
+                        col.Mix(set.Lip, Clamp01((t - 0.5f) / 0.5f));
+                        col.Mix(Rgba.White, 0.45f * Clamp01(1f - (Math.Abs(y - (middle - half + (line * 2.2f))) / line)));
+                        col.Mix(set.Line, 0.85f * Clamp01(1f - (Math.Abs(band) / line)));
+                        if (band > -0.5f && tailD < 0f)
+                        {
+                            col.Mix(fold, 0.3f);
+                        }
+                    }
+                    else
+                    {
+                        // A tail: darker, darkest in the fold under the band's end.
+                        col = new Color(tailFace);
+                        float under = Clamp01(1f - ((edge - (tail * 1.1f)) / (tail * 0.8f)));
+                        col.Mix(fold, 0.55f * Clamp01((edge - tail * 0.9f) / (tail * 0.9f)) * under);
+                        col.Mix(set.Line, 0.85f * Clamp01(1f - (Math.Abs(tailD) / line)));
+                    }
+
+                    Put(pixels, width, px, py, col, cover);
+                }
+            }
+
+            return pixels;
+        }
+
+        /// <summary>
         /// The signed distance to a rounded rectangle from (l, t) to (r, b) whose top corners are rounded by
         /// <paramref name="top"/> and its bottom ones by <paramref name="bottom"/>.
         /// </summary>

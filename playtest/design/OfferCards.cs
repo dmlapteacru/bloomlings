@@ -193,8 +193,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// One purchase: alone, its tiles on the card's panel; one of two, its box (a shadow, a soft glow behind the bigger),
-        /// its name over its top and its rows on light inner panels; then the crossed-out price, the green price button and
-        /// the discount sticker (the seal over the scene, or on the box's corner).
+        /// its name on a ribbon across its top and its rows on light inner panels; each item its icon and its count, no name
+        /// (the owner, 2026-12-12); then the crossed-out price, the green price button and the discount (the seal over the
+        /// scene, or a pill at the ribbon's right end).
         /// </summary>
         private static void Purchase(IPainter p, DesignApp app, OfferBoxRegions b, OfferPurchase buy, bool lit)
         {
@@ -215,14 +216,17 @@ namespace Bloomlings.Playtest.Design
                 BoxOf(p, b.Box, radius, set);
             }
 
-            if (b.Name.Width > 0f)
+            if (b.Ribbon.Width > 0f)
             {
-                TextLook onBox = TextLook.OnColor(set);
-                p.Text(PlaytestText.T(buy.NameKey), b.Name.CenterX, b.Name.CenterY, NavigationSkin.Title, onBox.FillTop, b.Name.Width,
-                    b.Name.Height * 0.66f / p.U(NavigationSkin.Title.Size), onBox);
+                // The name on the ribbon across the box's top, the discount in a pill at its right end (the owner's mockup).
+                p.Mark("ui.offer.ribbon");
+                Box ribbon = b.Ribbon;
+                p.Picture("ui.offer.ribbon/" + set.Name, ribbon, (w, h) => UiRaster.OfferRibbon(w, h, set));
+                TextLook onRibbon = TextLook.OnColor(set);
+                p.Text(PlaytestText.T(buy.NameKey), b.Name.CenterX, b.Name.CenterY, NavigationSkin.Title, onRibbon.FillTop, b.Name.Width,
+                    b.Name.Height * 0.86f / p.U(NavigationSkin.Title.Size), onRibbon);
             }
 
-            Rgba ink = C.InkBrown;
             TextLook count = NavigationSkin.TitleLetters;
             List<(string Count, string Name, Action<Box> Icon)> items = Items(p, buy);
             for (int i = 0; i < b.Items.Count && i < items.Count; i++)
@@ -231,17 +235,16 @@ namespace Bloomlings.Playtest.Design
                 Panel(p, item, item.Height * (b.Tiles ? OfferLook.TileRadiusShare : OfferLook.RowRadiusShare), set);
                 if (b.Tiles)
                 {
-                    (Box icon, Box amount, Box name) = OfferLook.Tile(item);
+                    (Box icon, Box amount) = OfferLook.Tile(item);
                     items[i].Icon(icon);
-                    p.Text(items[i].Count, amount.CenterX, amount.CenterY, OfferLook.CountType, count.FillTop, amount.Width, amount.Height * 0.92f / p.U(OfferLook.CountType.Size), count);
-                    p.Text(items[i].Name, name.CenterX, name.CenterY, OfferLook.LabelType, ink, name.Width, name.Height * 0.9f / p.U(OfferLook.LabelType.Size), TextLook.Plain(ink));
+                    p.Text(items[i].Count, amount.CenterX, amount.CenterY, OfferLook.CountType, count.FillTop, amount.Width, amount.Height * 0.86f / p.U(OfferLook.CountType.Size), count);
                 }
                 else
                 {
                     (Box icon, Box line) = OfferLook.Row(item);
                     items[i].Icon(icon);
-                    p.Text(items[i].Count + " " + items[i].Name, line.CenterX, line.CenterY, OfferLook.RowType, ink, line.Width,
-                        item.Height * 0.46f / p.U(OfferLook.RowType.Size), TextLook.Plain(ink));
+                    p.Text(items[i].Count, line.CenterX, line.CenterY, OfferLook.RowType, count.FillTop, line.Width,
+                        item.Height * 0.66f / p.U(OfferLook.RowType.Size), count);
                 }
             }
 
@@ -249,8 +252,32 @@ namespace Bloomlings.Playtest.Design
             Kit.PrimaryButton(p, b.Buy, buy.Price, () => Tap(app, buy), style: b.Tiles ? T.ButtonLarge : T.Button, decorate: b.Tiles);
             if (buy.Discount > 0)
             {
-                Sticker(p, b.Sticker, buy.Discount, b.Tiles);
+                if (b.Tiles)
+                {
+                    Sticker(p, b.Sticker, buy.Discount, true);
+                }
+                else
+                {
+                    Pill(p, b.Sticker, buy.Discount);
+                }
             }
+        }
+
+        /// <summary>The discount pill at a ribbon's right end: "−40%" in the title's letters on the close's red in a gold rim, a gloss along its top.</summary>
+        private static void Pill(IPainter p, Box box, int percent)
+        {
+            p.Mark("ui.offer.seal");
+            float r = box.Height / 2f, rim = box.Height * 0.11f;
+            p.FillRound(box.Offset(0f, box.Height * 0.08f), r, C.GardenShadow.WithAlpha(0.3f));
+            p.FillRound(box, r, C.MedalGold.Darken(0.3f));
+            p.FillRoundGradient(box.Inset(box.Height * 0.03f), r, C.MedalGold.Lighten(0.25f), C.MedalGold);
+            Box face = box.Inset(rim);
+            p.FillRoundGradient(face, face.Height / 2f, C.CloseFace.Lighten(0.12f), C.CloseFace.Darken(0.14f));
+            Box gloss = new Box(face.Left + (face.Height * 0.4f), face.Top + (face.Height * 0.1f), face.Right - (face.Height * 0.4f), face.Top + (face.Height * 0.42f));
+            p.FillRound(gloss, gloss.Height / 2f, Rgba.White.WithAlpha(0.28f));
+            TextLook letters = NavigationSkin.TitleLetters;
+            p.Text(PlaytestText.F("offer.minus", percent), face.CenterX, face.CenterY, NavigationSkin.Title, letters.FillTop,
+                face.Width * 0.9f, face.Height * 0.78f / p.U(NavigationSkin.Title.Size), letters);
         }
 
         /// <summary>A light inner panel of a box (a tile or a row): a shade under it, a pale gradient of the box's colour, a light edge.</summary>
