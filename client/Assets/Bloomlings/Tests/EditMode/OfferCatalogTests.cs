@@ -96,10 +96,13 @@ namespace Bloomlings.Client.Tests
                 Assert.AreEqual(1, single.Boxes.Count);
                 Assert.IsTrue(single.Boxes[0].Tiles);
                 Assert.LessOrEqual(single.Later.Bottom, safe.Bottom + 0.5f, width + "x" + height + ": \"Maybe later\" stays on the screen");
-                Assert.LessOrEqual(single.Boxes[0].Buy.Bottom, single.Boxes[0].Box.Bottom, "the button stays in its box");
+                Assert.LessOrEqual(single.Boxes[0].Buy.Bottom, single.Panel.Bottom, "the button stays on the card's panel");
+                Assert.LessOrEqual(single.Panel.Bottom, single.Card.Bottom);
+                Assert.GreaterOrEqual(single.Banner.Top, safe.Top - 0.5f, width + "x" + height + ": the banner stays on the screen");
                 Assert.GreaterOrEqual(single.Boxes[0].Items[0].Left, single.Boxes[0].Box.Left);
                 Assert.LessOrEqual(single.Boxes[0].Items[2].Right, single.Boxes[0].Box.Right);
                 Assert.LessOrEqual(single.Title.Right, single.Close.Left, width + "x" + height + ": the title keeps clear of the close");
+                Assert.LessOrEqual(single.Close.Right, safe.Right + 0.5f, width + "x" + height + ": the close stays on the screen");
 
                 OfferPageRegions pair = OfferLook.Page(safe, u, 2);
                 Assert.AreEqual(2, pair.Boxes.Count);
@@ -109,6 +112,9 @@ namespace Bloomlings.Client.Tests
                 {
                     Assert.IsFalse(b.Tiles);
                     Assert.LessOrEqual(b.Buy.Bottom, b.Box.Bottom, width + "x" + height + ": each button stays in its box");
+                    Assert.LessOrEqual(b.Box.Bottom, pair.Panel.Bottom, width + "x" + height + ": each box stays on the card's panel");
+                    Assert.GreaterOrEqual(b.Box.Left, pair.Panel.Left);
+                    Assert.LessOrEqual(b.Box.Right, pair.Panel.Right);
                     Assert.LessOrEqual(b.Items[2].Bottom, b.Was.Top, "the rows end above the crossed-out price");
                     Assert.LessOrEqual(b.Name.Bottom, b.Items[0].Top, "the name stands over the rows");
                 }

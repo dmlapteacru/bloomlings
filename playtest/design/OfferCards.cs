@@ -10,17 +10,22 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// The offer popups (<see cref="OfferCatalog"/>, <see cref="OfferLook"/>; the owner's mockups of 2026-12-12, the program
-    /// after Squeeze Pop's Offer, and the owner's word of the same day: "the cards must not be wooden, rather like Squeeze
-    /// Pop's"): the whole page over an even scrim with no card frame, the close at the top right, the title, the time left,
-    /// the owner's picture on the sun's rays standing on the purchases, each purchase a volumetric box in its own colours
-    /// (<see cref="UiRaster.OfferBox"/>) with its discount sticker, and "Maybe later" as a plain label. The playtest has no
-    /// store: a price tap says purchases are coming soon, as the Store's real-money tiles do (the game's port asks the
-    /// purchase confirmation first, spec 005 FR-040, then the store).
+    /// after Squeeze Pop's Offer, and the owner's words of the same day: "the cards must not be wooden, rather like Squeeze
+    /// Pop's", then "the main card as on the mockup, just not wooden, of the same make as the popup's cards"): the card is a
+    /// volumetric box in the warm orange (<see cref="UiRaster.OfferBox"/>, as the purchases' boxes) round a cream panel, its
+    /// title on a banner of the same make with pink ends and the owner's flowers, the game's close over its corner, the time
+    /// left, the owner's picture on the sun's rays over garden hills, the purchases (three tiles, or two coloured boxes) and
+    /// "Maybe later" as a plain label under the card. The playtest has no store: a price tap says purchases are coming soon,
+    /// as the Store's real-money tiles do (the game's port asks the purchase confirmation first, spec 005 FR-040, then the
+    /// store).
     /// </summary>
     public static class OfferCards
     {
-        /// <summary>The page's scrim, as a multiple of a card's: darker, as the page has no frame of its own.</summary>
-        public const float ScrimAlpha = 1.8f;
+        /// <summary>The card's colours: the buttons' warm orange.</summary>
+        private static ColorSet CardSet => GardenLook.Orange;
+
+        /// <summary>The banner's pink ends: the lotus's colours.</summary>
+        private static readonly ColorSet RibbonSet = ColorSet.From("set.offer.ribbon", C.LotusFill.Mix(C.LotusLine, 0.45f));
 
         public static void Draw(IPainter p, DesignApp app, float since)
         {
@@ -31,36 +36,92 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.Mark("ui.offer.page");
-            Kit.Scrim(p, ScrimAlpha);
+            Kit.Scrim(p, 1.5f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             OfferPageRegions r = OfferLook.Page(safe, p.U(1f), pack.Purchases.Count);
-            p.PushTransform(0f, 0f, Kit.Pop(since), safe.CenterX, r.Art.CenterY);
+            p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
+            p.Hit(r.Card, () => { });
+            Card(p, r);
             Ground(p, r.Art);
             Picture(p, pack, r.Picture);
-            TextLook letters = NavigationSkin.TitleLetters;
-            p.Text(PlaytestText.T(pack.TitleKey), r.Title.CenterX, r.Title.CenterY, NavigationSkin.Title, letters.FillTop, r.Title.Width,
-                r.Title.Height * 0.72f / p.U(NavigationSkin.Title.Size), letters);
             Timer(p, r.Timer, OfferCatalog.TimeLeft(app.OfferEnds - app.LocalNow));
             for (int i = 0; i < r.Boxes.Count && i < pack.Purchases.Count; i++)
             {
                 Purchase(p, app, r.Boxes[i], pack.Purchases[i], lit: r.Boxes.Count > 1 && i == r.Boxes.Count - 1);
             }
 
+            Banner(p, r, PlaytestText.T(pack.TitleKey));
+            Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             p.PopTransform();
 
             // "Maybe later": a plain label, not a button (as Squeeze Pop's); it closes the page, as the close and Back do.
             p.Mark("ui.offer.later");
             p.Text(PlaytestText.T("offer.later"), r.Later.CenterX, r.Later.CenterY, T.Button, C.CreamFace, r.Later.Width,
-                r.Later.Height * 0.5f / p.U(T.Button.Size), TextLook.Plain(C.CreamFace));
+                r.Later.Height * 0.5f / p.U(T.Button.Size), TextLook.Headline);
             p.Hit(r.Later.Inset(-p.U(24f), -p.U(40f)), app.CardClose);
-            Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
 
-            // Home's toast lies under the scrim while this page is open: it shows over the page's foot instead.
+            // Home's toast lies under the scrim while this page is open: it shows over the card's foot instead.
             string? toast = app.HomeToastText;
             if (toast != null && !app.DrawingCovered)
             {
-                Kit.Toast(p, new Box(safe.Left, r.Later.Bottom, safe.Right, Math.Min(safe.Bottom, r.Later.Bottom + p.U(150f))), toast);
+                Kit.Toast(p, new Box(safe.Left, r.Card.Bottom - p.U(140f), safe.Right, r.Card.Bottom + p.U(10f)), toast);
             }
+        }
+
+        /// <summary>
+        /// The card: its shadow, the orange box (<see cref="UiRaster.OfferBox"/>) and the cream panel inside it, sunk a little
+        /// (a shade along its top), and the owner's flowers over its bottom corners.
+        /// </summary>
+        private static void Card(IPainter p, OfferPageRegions r)
+        {
+            p.Mark("ui.offer.card");
+            float radius = p.U(OfferLook.CardRadius);
+            p.FillRound(r.Card.Offset(0f, p.U(18f)).Inset(p.U(4f), 0f), radius, C.GardenShadow.WithAlpha(0.4f));
+            BoxOf(p, r.Card, radius, CardSet);
+            float pr = p.U(OfferLook.PanelRadius);
+            p.FillRoundGradient(r.Panel, pr, C.CreamTop, C.CreamFace);
+            p.PushClip(r.Panel);
+            p.FillRoundGradient(new Box(r.Panel.Left, r.Panel.Top, r.Panel.Right, r.Panel.Top + p.U(34f)), pr, CardSet.Line.WithAlpha(0.22f), CardSet.Line.WithAlpha(0f));
+            p.PopClip();
+            p.StrokeRound(r.Panel, pr, p.U(3f), CardSet.Line.WithAlpha(0.45f));
+            float side = p.U(150f);
+            Kit.CornerFlowers(p, CardLook.CornerBox(r.Card, Corner.BottomLeft, side), Corner.BottomLeft);
+            Kit.CornerFlowers(p, CardLook.CornerBox(r.Card, Corner.BottomRight, side), Corner.BottomRight);
+        }
+
+        /// <summary>
+        /// The title's banner over the card's top edge: two pink ends turned down behind it, the banner a box of the card's
+        /// make, the owner's flowers over its top corners, the title in the title's letters.
+        /// </summary>
+        private static void Banner(IPainter p, OfferPageRegions r, string title)
+        {
+            p.Mark("ui.offer.banner");
+            Box b = r.Banner;
+            float endW = b.Height * 1.05f, endH = b.Height * 0.62f;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float cx = side < 0 ? b.Left - (endW * 0.12f) : b.Right + (endW * 0.12f);
+                Box end = Box.FromCenter(cx, b.CenterY + (b.Height * 0.42f), endW, endH);
+                p.PushRotate(side * 28f, end.CenterX, end.CenterY);
+                BoxOf(p, end, endH * 0.3f, RibbonSet);
+                p.PopTransform();
+            }
+
+            p.FillRound(b.Offset(0f, p.U(10f)), b.Height * 0.36f, C.GardenShadow.WithAlpha(0.3f));
+            BoxOf(p, b, b.Height * 0.36f, CardSet);
+            float side2 = b.Height * 0.95f;
+            Kit.CornerFlowers(p, CardLook.CornerBox(b, Corner.TopLeft, side2, 0.3f), Corner.TopLeft);
+            Kit.CornerFlowers(p, CardLook.CornerBox(b, Corner.TopRight, side2, 0.3f), Corner.TopRight);
+            TextLook letters = NavigationSkin.TitleLetters;
+            p.Text(title, r.Title.CenterX, r.Title.CenterY, NavigationSkin.Title, letters.FillTop, r.Title.Width,
+                r.Title.Height * 0.9f / p.U(NavigationSkin.Title.Size), letters);
+        }
+
+        /// <summary>A volumetric box (<see cref="UiRaster.OfferBox"/>) of <paramref name="set"/> filling <paramref name="box"/>.</summary>
+        private static void BoxOf(IPainter p, Box box, float radius, ColorSet set)
+        {
+            float share = radius / Math.Max(1f, box.Width);
+            p.Picture("ui.offer.box/" + set.Name + "/" + share.ToString("0.###", CultureInfo.InvariantCulture), box, (w, h) => UiRaster.OfferBox(w, h, share * w, set));
         }
 
         /// <summary>A price tap: the playtest has no store (purchases coming soon).</summary>
@@ -79,11 +140,11 @@ namespace Bloomlings.Playtest.Design
             p.Text(prefix ? PlaytestText.F("offer.ends_in", left) : left, text.CenterX, text.CenterY, T.Count, C.CreamFace, text.Width, box.Height * 0.5f / p.U(T.Count.Size), TextLook.Plain(C.CreamFace));
         }
 
-        /// <summary>The sun's rays behind the picture (no garden: the picture stands on its purchases).</summary>
+        /// <summary>The sun's rays and the garden hills the picture stands on.</summary>
         private static void Ground(IPainter p, Box art)
         {
             p.Mark("ui.offer.ground");
-            p.Picture("ui.offer.ground/rays", art, (w, h) => UiRaster.OfferGround(w, h, C.GardenGlow, C.RayLight, C.LawnLight, C.LawnDark, hills: false));
+            p.Picture("ui.offer.ground", art, (w, h) => UiRaster.OfferGround(w, h, C.GardenGlow, C.RayLight, C.LawnLight, C.LawnDark));
         }
 
         /// <summary>The offer's picture (the owner's art), its aspect kept, standing on the glow's bottom; else the lotus.</summary>
@@ -105,25 +166,28 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// One purchase's box: its shadow (and, for the bigger of two, a soft glow behind it), the box, its name over its
-        /// top, its tiles or rows on light inner panels, the crossed-out price, the green price button and the discount
-        /// sticker on its corner.
+        /// One purchase: alone, its tiles on the card's panel; one of two, its box (a shadow, a soft glow behind the bigger),
+        /// its name over its top and its rows on light inner panels; then the crossed-out price, the green price button and
+        /// the discount sticker (the seal over the scene, or on the box's corner).
         /// </summary>
         private static void Purchase(IPainter p, DesignApp app, OfferBoxRegions b, OfferPurchase buy, bool lit)
         {
-            p.Mark("ui.offer.box");
-            ColorSet set = buy.Tint == OfferTint.Blue ? GardenLook.Blue : GardenLook.Purple;
+            // One purchase lies on the card's own panel (its tiles in the card's colours); two each have their box.
+            ColorSet set = b.Tiles ? CardSet : buy.Tint == OfferTint.Blue ? GardenLook.Blue : GardenLook.Purple;
             float radius = p.U(OfferLook.BoxRadius);
-            if (lit)
+            if (!b.Tiles)
             {
-                Rgba glow = set.Top.Lighten(0.5f);
-                p.FillRound(b.Box.Inset(-p.U(26f)), radius + p.U(26f), glow.WithAlpha(0.16f));
-                p.FillRound(b.Box.Inset(-p.U(12f)), radius + p.U(12f), glow.WithAlpha(0.22f));
-            }
+                p.Mark("ui.offer.box");
+                if (lit)
+                {
+                    Rgba glow = set.Top.Lighten(0.3f);
+                    p.FillRound(b.Box.Inset(-p.U(16f)), radius + p.U(16f), glow.WithAlpha(0.2f));
+                    p.FillRound(b.Box.Inset(-p.U(8f)), radius + p.U(8f), glow.WithAlpha(0.28f));
+                }
 
-            p.FillRound(b.Box.Offset(0f, p.U(14f)).Inset(p.U(2f), 0f), radius, C.GardenShadow.WithAlpha(0.35f));
-            float share = radius / Math.Max(1f, b.Box.Width);
-            p.Picture("ui.offer.box/" + set.Name + "/" + share.ToString("0.###", CultureInfo.InvariantCulture), b.Box, (w, h) => UiRaster.OfferBox(w, h, share * w, set));
+                p.FillRound(b.Box.Offset(0f, p.U(12f)).Inset(p.U(2f), 0f), radius, C.GardenShadow.WithAlpha(0.3f));
+                BoxOf(p, b.Box, radius, set);
+            }
 
             if (b.Name.Width > 0f)
             {
@@ -132,7 +196,7 @@ namespace Bloomlings.Playtest.Design
                     b.Name.Height * 0.66f / p.U(NavigationSkin.Title.Size), onBox);
             }
 
-            Rgba ink = set.Line;
+            Rgba ink = b.Tiles ? C.InkBrown : set.Line;
             List<(string Count, string Name, Action<Box> Icon)> items = Items(p, buy);
             for (int i = 0; i < b.Items.Count && i < items.Count; i++)
             {
@@ -154,7 +218,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            Was(p, b.Was, buy, set);
+            Was(p, b.Was, buy, set, b.Tiles);
             Kit.PrimaryButton(p, b.Buy, buy.Price, () => Tap(app, buy), style: b.Tiles ? T.ButtonLarge : T.Button, decorate: b.Tiles);
             if (buy.Discount > 0)
             {
@@ -195,7 +259,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The crossed-out "was" price on the box's face, when it is worth more.</summary>
-        private static void Was(IPainter p, Box box, OfferPurchase buy, ColorSet set)
+        private static void Was(IPainter p, Box box, OfferPurchase buy, ColorSet set, bool onPanel)
         {
             if (buy.WasCents <= 0)
             {
@@ -205,7 +269,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.offer.was");
             string was = OfferCatalog.PriceText(buy.WasCents);
             float scale = box.Height * 0.8f / p.U(T.Count.Size);
-            p.Text(was, box.CenterX, box.CenterY, T.Count, C.CreamFace, box.Width, scale, TextLook.OnColor(set));
+            p.Text(was, box.CenterX, box.CenterY, T.Count, C.CreamFace, box.Width, scale, onPanel ? GardenLook.SignLetters(C.InkBrownSoft) : TextLook.OnColor(set));
             float half = (p.MeasureText(was, T.Count) * scale / 2f) + (box.Height * 0.12f);
             p.Line(box.CenterX - half, box.CenterY + (box.Height * 0.08f), box.CenterX + half, box.CenterY - (box.Height * 0.08f), box.Height * 0.1f, C.BadgeHard);
         }

@@ -256,10 +256,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
   plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
   Challenge and the Daily Reward at the right's); Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
-  2026-12-12; kit `OfferCatalog`, `OfferLook`, `UiRaster.OfferBox`; playtest `OfferCards`) opens the offer's page as
-  Squeeze Pop's (the owner: "the cards must not be wooden"): an even scrim, no card frame, the close at the top right,
-  the owner's picture (`Decor/offer-bloom-chest.png`) on the rays standing on volumetric purchase boxes in their own
-  colours, honest discount stickers, "Maybe later" as plain text; preview frames 360–362; the playtest has no store. Home has no falling
+  2026-12-12; kit `OfferCatalog`, `OfferLook`, `UiRaster.OfferBox`; playtest `OfferCards`) opens the offer's card, as the mockup
+  but not wooden (the owner: "of the same make as the popup's cards"): a volumetric box in `set.orange`
+  (`UiRaster.OfferBox`, as Squeeze Pop's offer boxes) round a cream panel, the title on a banner of the same make with
+  pink ends, the game's close over its corner, the owner's picture (`Decor/offer-bloom-chest.png`) on rays and hills, the
+  purchases as tiles or blue and lilac boxes with honest discount stickers, "Maybe later" as plain text under the card;
+  preview frames 360–362; the playtest has no store. Home has no falling
   petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).
 - The guided spotlights (spec 005 FR-035, the owner, 2026-10-05): `GuideTour` (kit) decides the onboarding's steps
   (Level 1's arch and forced first tap; the first level that starts with a pod's tiles out of reach, Level 2; each
