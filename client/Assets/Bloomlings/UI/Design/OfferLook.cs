@@ -18,21 +18,22 @@ namespace Bloomlings.Client.UI.Design
     public sealed record OfferPageRegions(Box Close, Box Card, Box Panel, Box Banner, Box Title, Box Timer, Box Art, Box Picture, IReadOnlyList<OfferBoxRegions> Boxes, Box Later);
 
     /// <summary>
-    /// The offer popups after the owner's mockups of 2026-12-12 ("Bloom Pack", "Bloom Deals") and the owner's words of the
-    /// same day ("the cards must not be wooden, rather like Squeeze Pop's"; then "the main card as on the mockup, just not
-    /// wooden, of the same make as the popup's cards"): the card is a volumetric box in a saturated orange
-    /// (<see cref="UiRaster.OfferBox"/>, as the purchases' boxes) round a cream panel, its top corners rounder, the title on
-    /// the game's own wooden title sign over its top edge (the owner: "use the sign the game already has"), the close over
-    /// its top-right corner, the time left on
-    /// a dark pill, the offer's picture on the sun's rays over garden hills, then
+    /// The offer popups after the owner's mockups of 2026-12-12 ("Bloom Pack", "Bloom Deals") and the owner's pictures of
+    /// the same day ("use this"): the card is the owner's orange frame with its flowers at the bottom corners
+    /// (<see cref="FramePicture"/>, stretched by its middle) round a cream panel, its title on the owner's wooden sign with
+    /// pink ribbons over its top edge (<see cref="SignPicture"/>), the round close over its top-right corner, the time left
+    /// on a dark pill, the offer's picture on the owner's scene of the sun's rays over bushes and a cream floor
+    /// (<see cref="ScenePicture"/>), then
     /// <list type="bullet">
-    /// <item>one purchase: the "50% OFF" seal over the scene's top left, three tiles (Petals and two boosters, each its icon
-    /// over its count and name), the crossed-out price and the green price button with its leaves;</item>
+    /// <item>one purchase: the "50% OFF" seal (the owner's red seal, <see cref="SealPicture"/>) over the scene's top left,
+    /// three tiles (Petals and two boosters, each its icon over its count and name), the crossed-out price and the green
+    /// price button with its leaves;</item>
     /// <item>two purchases: two boxes side by side, the smaller at the left (blue), the bigger at the right (lilac, a glow
-    /// behind it), each its name, three rows, the crossed-out price, the price button and its discount sticker.</item>
+    /// behind it), each its name, three rows, the crossed-out price, the price button and its discount seal.</item>
     /// </list>
-    /// "Maybe later" is a plain label under the card (as Squeeze Pop's). Sizes are reference units; the page is laid out in
-    /// the safe area and shrinks to fit a short one. Engine-free.
+    /// "Maybe later" is a plain label under the card (as Squeeze Pop's). Without the owner's pictures the drawn stand-ins
+    /// show (the orange box, the game's wooden sign, the rays and hills, the drawn seal). Sizes are reference units; the
+    /// page is laid out in the safe area and shrinks to fit a short one. Engine-free.
     /// </summary>
     public static class OfferLook
     {
@@ -42,14 +43,29 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The close button's side.</summary>
         public const float CloseSize = 104f;
 
-        /// <summary>How far the title's sign (the game's own, <c>CardLook.Sign</c>) rises over the card's top edge.</summary>
-        public const float BannerOver = 86f;
+        /// <summary>The owner's pictures (2026-12-12) in the Decor folder: the card's frame, the title's sign, the scene and the seal.</summary>
+        public const string FramePicture = "offer-frame", SignPicture = "offer-sign", ScenePicture = "offer-rays", SealPicture = "offer-seal";
 
-        /// <summary>The title sign's size against a popup card's (the mockup's sign is bigger).</summary>
-        public const float SignScale = 1.4f;
+        /// <summary>The frame picture's corners, kept whole when it stretches, as shares of its width and height (the bottom ones hold its flowers).</summary>
+        public const float FrameSliceX = 0.18f, FrameSliceY = 0.15f;
 
-        /// <summary>The card's corners (the top ones rounder, as the owner's mockup), its rim (the panel's inset) and the panel's corners.</summary>
-        public const float CardTopRadius = 130f, CardRadius = 70f, CardRim = 30f, PanelTopRadius = 104f, PanelRadius = 46f;
+        /// <summary>The frame picture's width over its height (900 × 1117), its corners scaled with the card's width.</summary>
+        public const float FrameAspect = 900f / 1117f;
+
+        /// <summary>The sign picture's width over its height (1200 × 394) and its width as a share of the card's.</summary>
+        public const float SignAspect = 1200f / 394f, SignWidthShare = 0.8f;
+
+        /// <summary>The sign's plank: its middle as a share of the picture's height (it sits on the card's top edge) and the title's box on it.</summary>
+        public const float SignPlankMiddle = 0.39f, SignTextLeft = 0.25f, SignTextRight = 0.75f, SignTextTop = 0.19f, SignTextBottom = 0.57f;
+
+        /// <summary>How far the title's sign rises over the card's top edge (its plank's middle on the edge).</summary>
+        public const float BannerOver = SignWidthShare * MaxWidth / SignAspect * SignPlankMiddle;
+
+        /// <summary>
+        /// The drawn stand-in card's corners (the top ones rounder, as the owner's mockup), the rim (the panel's inset, the
+        /// owner's frame's own) and the panel's corners (the frame's inner corners).
+        /// </summary>
+        public const float CardTopRadius = 130f, CardRadius = 70f, CardRim = 40f, PanelTopRadius = 56f, PanelRadius = 56f;
 
         /// <summary>The timer pill: its top under the card's top, its width and height.</summary>
         public const float TimerTop = 96f, TimerWidth = 420f, TimerHeight = 64f;
@@ -119,10 +135,10 @@ namespace Bloomlings.Client.UI.Design
             Box panel = new Box(left + rim, cardTop + rim, right - rim, cardTop + rim + artHeight + bodyHeight);
             Box card = new Box(left, cardTop, right, panel.Bottom + rim + (12f * s));
 
-            // The game's title sign over the card's top edge (CardLook.Sign stands it 30 units over the title's middle).
-            float sign = s * SignScale;
-            Box title = Box.FromCenter(card.CenterX, cardTop + (30f * sign), width * 0.6f, CardLook.SignUnits * sign * 0.6f);
-            Box banner = CardLook.Sign(card, title, width * 0.5f, sign);
+            // The owner's sign over the card's top edge, its plank's middle on the edge, the title on its plank.
+            float signWidth = width * SignWidthShare, signHeight = signWidth / SignAspect;
+            Box banner = new Box(card.CenterX - (signWidth / 2f), cardTop - (signHeight * SignPlankMiddle), card.CenterX + (signWidth / 2f), cardTop + (signHeight * (1f - SignPlankMiddle)));
+            Box title = new Box(banner.Left + (signWidth * SignTextLeft), banner.Top + (signHeight * SignTextTop), banner.Left + (signWidth * SignTextRight), banner.Top + (signHeight * SignTextBottom));
             float closeSize = CloseSize * Math.Max(s, u * 0.85f);
             Box close = Box.FromCenter(card.Right - (closeSize * 0.18f), cardTop + (closeSize * 0.18f), closeSize, closeSize);
             Box timer = Box.FromCenter(card.CenterX, cardTop + ((TimerTop + (TimerHeight / 2f)) * s), TimerWidth * s, TimerHeight * s);

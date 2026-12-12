@@ -256,14 +256,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
   plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
   Challenge and the Daily Reward at the right's); Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
-  2026-12-12; kit `OfferCatalog`, `OfferLook`, `UiRaster.OfferBox`; playtest `OfferCards`) opens the offer's card, as the mockup
-  but not wooden (the owner: "of the same make as the popup's cards"): a volumetric box in a saturated orange
-  (`UiRaster.OfferBox`, as Squeeze Pop's offer boxes; its top corners rounder) round a cream panel, the title on the
-  game's own wooden title sign (`Kit.WoodSign`), the game's close over its corner, the owner's picture (`Decor/offer-bloom-chest.png`) on rays and hills, the
-  purchases as tiles or blue and lilac boxes with honest discount stickers, "Maybe later" as plain text under the card;
-  preview frames 360–362; the playtest has no store. Every popup's close is the round close after Squeeze Pop's (the owner,
-  2026-12-12; `UiRaster.RoundClose`, tokens `close.*`, slot `ui.close.round`), drawn by `Kit.RoundButton` /
-  `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls. Home has no falling
+  2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`) opens the offer's card, built from the owner's pictures
+  of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
+  (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
+  owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor, the purchases as tiles
+  or blue and lilac boxes (`UiRaster.OfferBox`, as Squeeze Pop's) with the owner's red seal and honest discounts, "Maybe
+  later" as plain text under the card; drawn stand-ins while a picture is missing; preview frames 360–362; the playtest has
+  no store. Every popup's close is the owner's red round close (`Decor/close-round.png`, `OwnerPictures.CloseRound`, slot
+  `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
+  `Kit.RoundButton` / `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls; the owner's
+  blue "i" (`info-round.png`) is kept for a later info place. Home has no falling
   petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).
 - The guided spotlights (spec 005 FR-035, the owner, 2026-10-05): `GuideTour` (kit) decides the onboarding's steps
   (Level 1's arch and forced first tap; the first level that starts with a pod's tiles out of reach, Level 2; each

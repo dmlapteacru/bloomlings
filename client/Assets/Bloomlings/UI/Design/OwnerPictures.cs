@@ -76,6 +76,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>D8: the leaf cluster at the left end of the drawn wordmark (mirrored for the right).</summary>
         public const string LogoLeaves = "logo-leaves";
 
+        /// <summary>The owner's red round close of every popup (2026-12-12), in the Decor folder; the drawn one stands in.</summary>
+        public const string CloseRound = "close-round";
+
+        /// <summary>The owner's blue round info button (2026-12-12), in the Decor folder: kept for a later info place, drawn nowhere yet.</summary>
+        public const string InfoRound = "info-round";
+
         /// <summary>The booster ids with an icon picture (D1 to D4).</summary>
         public static readonly string[] Boosters = { "extra_slot", "shuffle", "return", "bloom_burst" };
 
@@ -135,6 +141,11 @@ namespace Bloomlings.Client.UI.Design
             Flowers => "ui.sign.flowers",
             ButtonLeaves => "ui.deco.garden",
             LogoLeaves => "ui.logo.wood",
+            CloseRound => "ui.close.round",
+            OfferLook.FramePicture => "ui.offer.card",
+            OfferLook.SignPicture => "ui.offer.banner",
+            OfferLook.ScenePicture => "ui.offer.ground",
+            OfferLook.SealPicture => "ui.offer.seal",
             CurrencyLotus => "currency.petal",
             "gameplay-daylight" => "bg.theme.daylight_garden",
             "gameplay-moonlit" => "bg.theme.moonlit_garden",

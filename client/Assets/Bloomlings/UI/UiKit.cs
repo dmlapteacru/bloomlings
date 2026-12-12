@@ -728,10 +728,21 @@ namespace Bloomlings.Client.UI
         {
             if (shapeId == "ui.close" && set == null)
             {
-                // The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup").
+                // The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup", then
+                // the owner's own picture of it).
                 Image close = UiFactory.CreateImage(name, parent, null, Color.white, raycast: true);
                 close.preserveAspect = true;
-                PictureFit.On(close, (w, h) => ProceduralSprites.Picture("ui.close.round", Mathf.Max(w, h), Mathf.Max(w, h), (pw, ph) => UiRaster.RoundClose(Mathf.Max(pw, ph))));
+                // The owner's red round close (Decor/close-round.png, 2026-12-12); else the drawn one after Squeeze Pop's.
+                Sprite? owner = OwnerArt.Decor(OwnerPictures.CloseRound);
+                if (owner != null)
+                {
+                    close.sprite = owner;
+                }
+                else
+                {
+                    PictureFit.On(close, (w, h) => ProceduralSprites.Picture("ui.close.round", Mathf.Max(w, h), Mathf.Max(w, h), (pw, ph) => UiRaster.RoundClose(Mathf.Max(pw, ph))));
+                }
+
                 close.gameObject.AddComponent<PressMotion>();
                 Button button = close.gameObject.AddComponent<Button>();
                 button.transition = Selectable.Transition.None;

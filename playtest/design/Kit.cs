@@ -489,7 +489,7 @@ namespace Bloomlings.Playtest.Design
                 // The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup").
                 p.Mark("ui.close.round");
                 Squash(p, box, Press(p, box, action != null));
-                p.Picture("ui.close.round", box, (w, h) => UiRaster.RoundClose(Math.Max(w, h)));
+                if (!OwnerPicture(p, PainterBase.DecorPrefix + OwnerPictures.CloseRound, box)) p.Picture("ui.close.round", box, (w, h) => UiRaster.RoundClose(Math.Max(w, h)));
                 p.PopTransform();
                 if (action != null)
                 {
