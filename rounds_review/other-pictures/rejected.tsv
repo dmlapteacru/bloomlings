@@ -1,0 +1,36 @@
+code	version	title	batch	cells	colours	note
+P0036	1	Ретро-радио	batch-0011	706	6	владелец 01.11.2026: заменена похожей картинкой из паков — P0361
+P0040	1	Поезд из суши	batch-0011	1038	7	Владелец: не принято, регенерировать не надо (2026-10-26)
+P0072	1	Ветряная мельница	batch-0061	1296	8	владелец 01.11.2026: заменена похожей картинкой из паков — P0394
+P0081	1	Барабан	batch-0061	734	6	владелец 01.11.2026: заменена похожей картинкой из паков — P0330
+P0102	1	Билл Шифр	batch-0061	754	5	владелец 01.11.2026: заменена похожей картинкой из паков — P0422
+P0103	1	БиМО	batch-0061	733	7	владелец 01.11.2026: заменена похожей картинкой из паков — P0421
+P0107	1	Тоторо под дождём	batch-0061	1258	7	владелец 01.11.2026: заменена похожей картинкой из паков — P0424
+P0108	1	ВАЛЛ-И	batch-0061	914	8	владелец 01.11.2026: заменена похожей картинкой из паков — P0425
+P0111	2	Олень у ручья	batch-0111	796	7	владелец 2026-10-27: берём варианты с ручьём P0114/P0115, оленя и бобра не надо
+P0112	2	Бобр строит плотину	batch-0111	878	7	владелец 2026-10-27: берём варианты с ручьём P0114/P0115, оленя и бобра не надо
+P0120	1	Грибная поляна за ручьём	batch-0120-bridges	712	8	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0121	3	Вишенки за мостом	batch-0120-bridges	680	5	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0122	3	Жёлудь за мостом	batch-0120-bridges	335	5	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0123	1	Медальон за мостом	batch-0120-bridges	634	6	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0124	1	Печенье с шоколадом за мостом	batch-0120-bridges	571	5	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0125	3	Вишенки за мостом	batch-0120-bridges	337	4	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0126	3	Жёлудь за мостом	batch-0120-bridges	550	6	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0127	1	Компас за мостом	batch-0120-bridges	762	6	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0128	1	Клубок с вязанием за мостом	batch-0120-bridges	907	6	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0129	1	Медальон за мостом	batch-0129-bridges	1034	6	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0130	1	Клубок с вязанием за мостом	batch-0129-bridges	1038	6	superseded by the owner's bridge design of 2026-10-29: one whole picture split by a neutral strip, not a small picture behind a bridge
+P0169	1	Джейк-пёс	batch-0168-A	840	6	владелец 01.11.2026: заменена похожей картинкой из паков — P0420
+P0179	1	Перри-утконос	batch-0168-A	1292	8	владелец 01.11.2026: заменена похожей картинкой из паков — P0423
+P0181	1	Патрик Стар	batch-0168-A	960	8	владелец 01.11.2026: заменена похожей картинкой из паков — P0419
+P0189	1	Микки Маус	batch-0168-B	1216	6	владелец 01.11.2026: заменена похожей картинкой из паков — P0429
+P0190	1	Пикачу	batch-0168-B	896	6	владелец 01.11.2026: заменена похожей картинкой из паков — P0427
+P0192	1	Марио	batch-0168-B	1216	9	владелец 01.11.2026: заменена похожей картинкой из паков — P0428
+P0194	1	Стич	batch-0168-B	900	8	владелец 01.11.2026: заменена похожей картинкой из паков — P0426
+P0196	1	Олаф	batch-0168-B	378	5	владелец 01.11.2026: заменена похожей картинкой из паков — P0430
+P0202	1	Салли	batch-0168-B	1224	7	владелец 01.11.2026: заменена похожей картинкой из паков — P0431
+P0207	1	Кунг-фу Панда По	batch-0168-B	1216	6	владелец 01.11.2026: заменена похожей картинкой из паков — P0432
+P0232	1	Пельмень в шапке-ушанке	batch-0168-D	384	6	владелец 01.11.2026: «232 можем исключить. Переделывать не надо»
+P0418	1	Губка Боб — охота на медуз	packs-0268-0467	1230	9	владелец 01.11.2026: из нового пака не включать (Губка Боб, Розовая Пантера, Донки Конг)
+P0439	1	Розовая Пантера — у рояля	packs-0268-0467	878	8	владелец 01.11.2026: из нового пака не включать (Губка Боб, Розовая Пантера, Донки Конг)
+P0467	1	Донки Конг — связка бананов	packs-0268-0467	1251	7	владелец 01.11.2026: из нового пака не включать (Губка Боб, Розовая Пантера, Донки Конг)
