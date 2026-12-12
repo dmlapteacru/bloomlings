@@ -2361,9 +2361,8 @@
       "intro": null,
       "recipe": "shutters+cells",
       "slot": "regular",
-      "picture": "P0326",
-      "title": "Мягкий дорожный конус",
-      "N": 873,
+      "picture": "P0324",
+      "title": "Замок из стопки чемоданов",
       "band": "800–1200",
       "pack": "packs-0268-0467 · Обмен свойствами предметов",
       "hidden": 2,
@@ -2371,9 +2370,10 @@
       "tried": [
         "P0305",
         "P0382",
-        "P0302"
+        "P0302",
+        "P0326"
       ],
-      "swappedFrom": "P0302",
+      "swappedFrom": "P0326",
       "swaps": 2
     },
     {
@@ -2703,9 +2703,8 @@
       "intro": null,
       "recipe": "shutters+cells",
       "slot": "regular",
-      "picture": "P1009",
-      "title": "Витрина трёх больших росинок",
-      "N": 974,
+      "picture": "P0897",
+      "title": "Рынок больших пуговиц",
       "band": "800–1200",
       "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
       "hidden": 3,
@@ -2713,9 +2712,10 @@
       "tried": [
         "P0990",
         "P0336",
-        "P0994"
+        "P0994",
+        "P1009"
       ],
-      "swappedFrom": "P0994",
+      "swappedFrom": "P1009",
       "swaps": 2
     },
     {
