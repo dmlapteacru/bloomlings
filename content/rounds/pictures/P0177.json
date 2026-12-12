@@ -60,10 +60,10 @@
   "R": 12,
   "M": 114
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0168-A",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01"
+ "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+ "decidedAt": "2026-12-12"
 }

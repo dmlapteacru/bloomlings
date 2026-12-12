@@ -408,9 +408,10 @@
    "h": 28,
    "N": 896,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0011-env",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0024",
@@ -565,9 +566,10 @@
    "h": 38,
    "N": 874,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0011",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0033",
@@ -1281,9 +1283,10 @@
    "h": 37,
    "N": 1210,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0061",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0074",
@@ -1298,9 +1301,10 @@
    "h": 30,
    "N": 900,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0061",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0075",
@@ -1315,9 +1319,10 @@
    "h": 39,
    "N": 744,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0061",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0076",
@@ -1613,9 +1618,10 @@
    "h": 30,
    "N": 960,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0061",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0093",
@@ -2301,9 +2307,9 @@
    "h": 31,
    "N": 900,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "split-L0023",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2319,9 +2325,9 @@
    "h": 43,
    "N": 772,
    "colours": 8,
-   "status": "draft",
+   "status": "rejected",
    "batch": "split-L0033",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2337,9 +2343,9 @@
    "h": 28,
    "N": 896,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "split-L0043",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2355,9 +2361,9 @@
    "h": 44,
    "N": 1030,
    "colours": 9,
-   "status": "draft",
+   "status": "rejected",
    "batch": "split-L0035",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2373,9 +2379,9 @@
    "h": 41,
    "N": 750,
    "colours": 7,
-   "status": "draft",
+   "status": "rejected",
    "batch": "split-L0050",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2391,9 +2397,9 @@
    "h": 36,
    "N": 945,
    "colours": 8,
-   "status": "draft",
+   "status": "rejected",
    "batch": "split-L0030",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2409,9 +2415,9 @@
    "h": 32,
    "N": 1088,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2427,9 +2433,9 @@
    "h": 30,
    "N": 900,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2445,9 +2451,9 @@
    "h": 32,
    "N": 1056,
    "colours": 7,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2463,9 +2469,9 @@
    "h": 34,
    "N": 1088,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2481,9 +2487,9 @@
    "h": 28,
    "N": 840,
    "colours": 5,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2499,9 +2505,9 @@
    "h": 27,
    "N": 810,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2517,9 +2523,9 @@
    "h": 32,
    "N": 832,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2535,9 +2541,9 @@
    "h": 34,
    "N": 1088,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2553,9 +2559,9 @@
    "h": 32,
    "N": 1024,
    "colours": 7,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2571,9 +2577,9 @@
    "h": 30,
    "N": 900,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2589,9 +2595,9 @@
    "h": 32,
    "N": 1024,
    "colours": 7,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2607,9 +2613,9 @@
    "h": 30,
    "N": 900,
    "colours": 5,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2625,9 +2631,9 @@
    "h": 26,
    "N": 936,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2643,9 +2649,9 @@
    "h": 27,
    "N": 806,
    "colours": 6,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0138",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -2661,9 +2667,9 @@
    "h": 31,
    "N": 876,
    "colours": 9,
-   "status": "draft",
+   "status": "rejected",
    "batch": "batch-0152-castle",
-   "note": null,
+   "note": "владелец 12.12.2026: черновики отклонить",
    "usedBy": null
   },
   {
@@ -3003,9 +3009,9 @@
    "h": 34,
    "N": 952,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-A",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -3111,9 +3117,9 @@
    "h": 36,
    "N": 936,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-A",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -3237,9 +3243,9 @@
    "h": 32,
    "N": 896,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-A",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -3273,9 +3279,9 @@
    "h": 26,
    "N": 346,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-A",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -3758,9 +3764,9 @@
    "h": 32,
    "N": 1216,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-C",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -3974,9 +3980,9 @@
    "h": 24,
    "N": 384,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-C",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4010,9 +4016,9 @@
    "h": 38,
    "N": 1216,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-C",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4172,9 +4178,9 @@
    "h": 32,
    "N": 896,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-D",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4190,9 +4196,9 @@
    "h": 28,
    "N": 896,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-D",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4244,9 +4250,9 @@
    "h": 36,
    "N": 1224,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-D",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4262,9 +4268,9 @@
    "h": 38,
    "N": 1292,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-D",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4280,9 +4286,9 @@
    "h": 32,
    "N": 960,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-D",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4729,9 +4735,10 @@
    "h": 22,
    "N": 314,
    "colours": 4,
-   "status": "approved",
+   "status": "rejected",
    "batch": "batch-0168-E",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0268",
@@ -4782,9 +4789,9 @@
    "h": 24,
    "N": 362,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4836,9 +4843,9 @@
    "h": 26,
    "N": 391,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4854,9 +4861,9 @@
    "h": 30,
    "N": 342,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4890,9 +4897,9 @@
    "h": 23,
    "N": 389,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4908,9 +4915,9 @@
    "h": 30,
    "N": 896,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4944,9 +4951,9 @@
    "h": 28,
    "N": 356,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -4980,9 +4987,10 @@
    "h": 31,
    "N": 899,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0282",
@@ -5087,9 +5095,9 @@
    "h": 42,
    "N": 1261,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5105,9 +5113,9 @@
    "h": 23,
    "N": 360,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5177,9 +5185,10 @@
    "h": 41,
    "N": 895,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0293",
@@ -5194,9 +5203,9 @@
    "h": 23,
    "N": 354,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5248,9 +5257,9 @@
    "h": 40,
    "N": 857,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5266,9 +5275,9 @@
    "h": 31,
    "N": 904,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5319,9 +5328,9 @@
    "h": 38,
    "N": 660,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5463,9 +5472,9 @@
    "h": 21,
    "N": 354,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5499,9 +5508,9 @@
    "h": 33,
    "N": 905,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5517,9 +5526,9 @@
    "h": 42,
    "N": 882,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5535,9 +5544,9 @@
    "h": 40,
    "N": 901,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5571,9 +5580,9 @@
    "h": 25,
    "N": 397,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5823,9 +5832,9 @@
    "h": 42,
    "N": 1159,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5859,9 +5868,9 @@
    "h": 39,
    "N": 903,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -5895,9 +5904,9 @@
    "h": 28,
    "N": 371,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6003,9 +6012,9 @@
    "h": 40,
    "N": 890,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6128,9 +6137,9 @@
    "h": 30,
    "N": 898,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6146,9 +6155,9 @@
    "h": 19,
    "N": 377,
    "colours": 4,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6164,9 +6173,9 @@
    "h": 29,
    "N": 368,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6182,9 +6191,9 @@
    "h": 44,
    "N": 1101,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6272,9 +6281,9 @@
    "h": 30,
    "N": 879,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6290,9 +6299,9 @@
    "h": 40,
    "N": 880,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6308,9 +6317,9 @@
    "h": 35,
    "N": 1219,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6326,9 +6335,9 @@
    "h": 33,
    "N": 857,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6344,9 +6353,9 @@
    "h": 30,
    "N": 898,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6362,9 +6371,10 @@
    "h": 27,
    "N": 377,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0359",
@@ -6397,9 +6407,9 @@
    "h": 44,
    "N": 1041,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6522,9 +6532,9 @@
    "h": 39,
    "N": 1267,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6648,9 +6658,9 @@
    "h": 35,
    "N": 1218,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6684,9 +6694,9 @@
    "h": 27,
    "N": 371,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6702,9 +6712,9 @@
    "h": 35,
    "N": 867,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6738,9 +6748,9 @@
    "h": 20,
    "N": 376,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6756,9 +6766,9 @@
    "h": 38,
    "N": 905,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6809,9 +6819,9 @@
    "h": 35,
    "N": 1221,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6827,9 +6837,10 @@
    "h": 28,
    "N": 385,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0385",
@@ -6898,9 +6909,9 @@
    "h": 33,
    "N": 861,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6916,9 +6927,9 @@
    "h": 21,
    "N": 390,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -6987,9 +6998,9 @@
    "h": 21,
    "N": 365,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7058,9 +7069,9 @@
    "h": 28,
    "N": 387,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7130,9 +7141,9 @@
    "h": 36,
    "N": 874,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7256,9 +7267,10 @@
    "h": 25,
    "N": 376,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+   "usedBy": null
   },
   {
    "id": "P0409",
@@ -7273,9 +7285,9 @@
    "h": 38,
    "N": 1269,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7309,9 +7321,9 @@
    "h": 26,
    "N": 373,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7363,9 +7375,9 @@
    "h": 21,
    "N": 392,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7489,9 +7501,9 @@
    "h": 25,
    "N": 377,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7744,9 +7756,9 @@
    "h": 38,
    "N": 875,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7780,9 +7792,9 @@
    "h": 23,
    "N": 382,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7852,9 +7864,9 @@
    "h": 27,
    "N": 383,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7888,9 +7900,9 @@
    "h": 32,
    "N": 896,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7906,9 +7918,9 @@
    "h": 31,
    "N": 883,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7978,9 +7990,9 @@
    "h": 31,
    "N": 909,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -7996,9 +8008,9 @@
    "h": 24,
    "N": 390,
    "colours": 4,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8104,9 +8116,9 @@
    "h": 28,
    "N": 389,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0268-0467",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8394,9 +8406,9 @@
    "h": 35,
    "N": 1225,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8412,9 +8424,9 @@
    "h": 42,
    "N": 1298,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8430,9 +8442,9 @@
    "h": 37,
    "N": 1369,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8466,9 +8478,9 @@
    "h": 35,
    "N": 1225,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8610,9 +8622,9 @@
    "h": 35,
    "N": 1225,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8790,9 +8802,9 @@
    "h": 37,
    "N": 1369,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8844,9 +8856,9 @@
    "h": 40,
    "N": 1328,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8880,9 +8892,9 @@
    "h": 37,
    "N": 1367,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8898,9 +8910,9 @@
    "h": 35,
    "N": 1225,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8970,9 +8982,9 @@
    "h": 36,
    "N": 1224,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -8988,9 +9000,9 @@
    "h": 36,
    "N": 1296,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9006,9 +9018,9 @@
    "h": 38,
    "N": 1366,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9024,9 +9036,9 @@
    "h": 40,
    "N": 1380,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9060,9 +9072,9 @@
    "h": 36,
    "N": 1296,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9168,9 +9180,9 @@
    "h": 38,
    "N": 1366,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9204,9 +9216,9 @@
    "h": 37,
    "N": 1330,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9258,9 +9270,9 @@
    "h": 35,
    "N": 1259,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9294,9 +9306,9 @@
    "h": 38,
    "N": 1367,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9384,9 +9396,9 @@
    "h": 41,
    "N": 1263,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9420,9 +9432,9 @@
    "h": 36,
    "N": 1331,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9474,9 +9486,9 @@
    "h": 36,
    "N": 1224,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9492,9 +9504,9 @@
    "h": 36,
    "N": 1296,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9510,9 +9522,9 @@
    "h": 37,
    "N": 1369,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9690,9 +9702,9 @@
    "h": 42,
    "N": 1263,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9726,9 +9738,9 @@
    "h": 42,
    "N": 1384,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9762,9 +9774,9 @@
    "h": 35,
    "N": 1225,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9852,9 +9864,9 @@
    "h": 38,
    "N": 1292,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9870,9 +9882,9 @@
    "h": 37,
    "N": 1369,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9924,9 +9936,9 @@
    "h": 41,
    "N": 1308,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9942,9 +9954,9 @@
    "h": 37,
    "N": 1351,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9960,9 +9972,9 @@
    "h": 44,
    "N": 1200,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9978,9 +9990,9 @@
    "h": 37,
    "N": 1274,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -9996,9 +10008,9 @@
    "h": 37,
    "N": 1271,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10014,9 +10026,9 @@
    "h": 37,
    "N": 1369,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10050,9 +10062,9 @@
    "h": 35,
    "N": 1225,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10104,9 +10116,9 @@
    "h": 40,
    "N": 1399,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10122,9 +10134,9 @@
    "h": 35,
    "N": 1225,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10140,9 +10152,9 @@
    "h": 40,
    "N": 1304,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10176,9 +10188,9 @@
    "h": 43,
    "N": 1400,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10392,9 +10404,9 @@
    "h": 37,
    "N": 990,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -10608,9 +10620,9 @@
    "h": 41,
    "N": 1146,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -11129,9 +11141,9 @@
    "h": 38,
    "N": 1066,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -11381,9 +11393,9 @@
    "h": 39,
    "N": 909,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -11993,9 +12005,9 @@
    "h": 32,
    "N": 827,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -12047,9 +12059,9 @@
    "h": 32,
    "N": 1022,
    "colours": 9,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -12119,9 +12131,9 @@
    "h": 33,
    "N": 970,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -12137,9 +12149,9 @@
    "h": 33,
    "N": 1025,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -12263,9 +12275,9 @@
    "h": 29,
    "N": 841,
    "colours": 8,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -12389,9 +12401,9 @@
    "h": 35,
    "N": 967,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -12407,9 +12419,9 @@
    "h": 37,
    "N": 1010,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-0833-1082",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -13145,9 +13157,9 @@
    "h": 30,
    "N": 676,
    "colours": 6,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-1083-1182",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -13521,9 +13533,9 @@
    "h": 24,
    "N": 430,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-1083-1182",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -13593,9 +13605,9 @@
    "h": 31,
    "N": 694,
    "colours": 7,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-1083-1182",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {
@@ -14617,9 +14629,9 @@
    "h": 26,
    "N": 487,
    "colours": 5,
-   "status": "approved",
+   "status": "rejected",
    "batch": "packs-1083-1182",
-   "note": null,
+   "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
    "usedBy": null
   },
   {

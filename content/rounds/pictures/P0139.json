@@ -54,8 +54,10 @@
   "K": 90,
   "S": 106
  },
- "status": "draft",
+ "status": "rejected",
  "batch": "batch-0138",
  "createdAt": "2026-10-30",
- "history": []
+ "history": [],
+ "note": "владелец 12.12.2026: черновики отклонить",
+ "decidedAt": "2026-12-12"
 }
