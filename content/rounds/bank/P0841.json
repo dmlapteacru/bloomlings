@@ -4,6 +4,13 @@
  "rejected": [],
  "searched": [],
  "tune": {
-  "Normal|links+latch+cells|regular": {}
+  "Normal|links+latch+cells|regular": {
+   "trap": true,
+   "t": 0.71,
+   "cols": 4,
+   "offset": -0.1,
+   "quick": 0.6,
+   "at": "2026-12-12"
+  }
  }
 }
