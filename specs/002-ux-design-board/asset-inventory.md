@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 109 | 0 | 109 |
+| UI kit | 110 | 1 | 111 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **308** | **43** | **351** |
+| **All** | **309** | **44** | **353** |
 
 ## Brand
 
@@ -273,6 +273,8 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | Id | What | Frames | Where | States or variants | Size | Readable | Priority | Placeholder now |
 |---|---|---|---|---|---|---|---|---|
 | `ui.promo.badge` | Home's floating button: a one-colour round badge in a gentle white outline (the owner, 2026-10-31, as the reference game's) | 2, 3 | Home: No Ads, the Daily Reward, the Daily Challenge | idle; pressed | Medium | no | Launch | UiRaster.PromoBadge: `ui.promo.badge`, a touch lighter at the top, a white outline of HomePromo.BadgeRingShare, a soft shadow |
+| `ui.home.bubble.sign` | Home's bubble plank: a chunky rounded wooden plank with a sprig of three leaves on each top corner, the label in the level plaque's cream letters (the owner's mockup of 2026-12-11) | 2, 3 | Home: every bubble's label (the events, No Ads, the Daily Challenge, the Daily Reward) | idle; pressed | Medium | no | Launch | `Decor/bubble-sign.png` (tools/decor/home-bubble-sign.py, our own drawing); without it the laminate plank |
+| `ui.home.bubble.event` | Home's event bubble picture: the event's own prop standing free over its plank (umbrella, tent, winged heart, egg; the owner's mockup of 2026-12-11) | 2, 3 | Home: the event bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-<event>.png` (the owner's pictures); until then the round badge |
 | `ui.promo.badge_label` | Home's floating button's label pill over the badge's bottom edge | 2, 3 | Home: the floating buttons' labels | idle | Small | no | Launch | UiRaster.PromoBadgePill: `ui.promo.badge_label` in the badge's white outline, the label in white |
 | `ui.panel` | Rounded panel base (9-slice) | 4, 5, 6, 10, 11, 15, 16, 17 | Every card, button, pill and tile | any tint | Small | no | Launch | shape `ui.panel` |
 | `ui.circle` | Disc (round buttons, badges, avatars) | 2, 3, 5, 7, 14 | Round buttons; badges; medals; avatars | any tint | Icon | no | Launch | shape `ui.circle` |
@@ -367,7 +369,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.album.progress` | Scene Album: the progress bar under the medallions (the owner's change of 2026-11-02) | 271, 273, 274, 276 | Scene Album page's progress strip ("1 / 4" on it; its fill grows with the colour's return of new reveals) | empty; filling (the reveals); full | Medium | no | Launch | a light wood track pressed into the strip (`UiRaster.Groove`) and the glossy green fill raised in it (the green button's face, `UiRaster.ButtonFace(w, h, set.green, 0.5, gloss)`), the count in white letters on it |
 | `ui.album.chest` | Scene Album: the scene chest at the progress bar's end (the owner's picture `Album/chest.png`, a purple chest with gold bands, open, Petals and boosters inside; 2026-11-02) | 271, 273, 274, 276 | Scene Album page's progress strip, over the bar's right end (a tap opens its tooltip) | filling (its grey copy under its colour at 40 %); ready (colour, a soft glow, the waiting button's breath and a gentle hop every 2.4 s); claimed (colour with the green check ball) | Medium | no | Launch | the owner's picture; while it is missing, a wooden rounded square |
 | `ui.album.chest.tip` | Scene Album: the chest's tooltip with its contents | 276 | Scene Album page, above the chest (a tap on the chest; a tap outside or a second tap closes it; a swipe still turns the card) | filling ("Open every object to get it"); ready (the green Claim, no purchase confirmation); claimed (the check and "Reward claimed") | Medium | no | Launch | the guides' parchment bubble (the popups' card frame with a turned-square tail on the chest): the title, the Petals lotus with "200 Petals", the Return and Extra Slot booster icons with "1 Return", "1 Extra Slot" (Remote Config `economy.album.chest.*`), and the footer |
-| `ui.home.hero.menu` | Home: the video hero's choice bubble (the hero video pilot of 2026-12-09; preview frame 285) | — | Home, over the hero with a video look (a tap on the hero; a tap outside closes it) | open (one green button per action of the look) | Medium | no | Launch | the guides' parchment bubble (the popups' card frame with a turned-square tail toward the hero's head) holding the look's actions as primary buttons: "Jump for joy", "Send a heart" |
+| `ui.home.hero.menu` | Home: the video hero's choice bubble (the hero video pilot of 2026-12-09; its look was removed on 2026-12-11) | — | Home, over the hero with a video look (a tap on the hero; a tap outside closes it) | open (one green button per action of the look) | Medium | no | Launch | none while no hero has a video look (the pilot's Valentine Sprig was removed on 2026-12-11); then the guides' parchment bubble (the popups' card frame with a turned-square tail toward the hero's head) holding the look's actions as primary buttons: "Jump for joy", "Send a heart" (not in the game yet) |
 | `ui.avatar` | Profile avatar picture (the owner's `Avatars/*.jpg`, pictures.md I; spec 005 FR-037): it fills the avatar's whole disc inside a thin `cream.line` ring, on the cream lip (`AvatarLook`; the owner, 2026-10-06) | 2, 3, 5 | Home's avatar button; the profile page; its edit card; the player's own leaderboard row | each of the 14 avatars; owned; for sale (price pill); picked (check) | Small | no | Launch | the profile hero (`char.hero3d.bloom`) on the soft green middle while the picture is missing |
 | `ui.achievement` | Achievement tile (spec 005 FR-037) | 2 | The profile page's 3 × 3 Achievements grid | before bronze (padlock); bronze; silver; gold (check) | Small | no | Launch | a cream tile in a thin wooden rim (`ui.tile.framed`, spec 005 FR-047; no flowers since FR-049) filled by the achievement's illustrated badge (faded before bronze), with the count toward the next tier over its foot and the name under it |
 | `ui.promo.no_ads` | Home promo scene: No Ads (the owner's layers `Decor/promo-noads-*.png`: the short stand, Sprig, the crossed AD sign) | 2, 3 | Home (left, under the logo, until Remove Ads is owned); the Remove Ads card | idle; attention (Sprig shoves and tumbles the sign off the stand, hops, then resets); pressed | Medium | no | Launch | the label "No Ads" on a wooden sign (`ui.sign.wood`) until the pictures exist |

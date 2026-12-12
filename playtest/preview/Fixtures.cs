@@ -1099,7 +1099,7 @@ namespace Bloomlings.Playtest.Preview
             });
             yield return new Fixture(32, "remove-ads", "Extra: Remove Ads card (spec 005 FR-033)", (p, data) =>
             {
-                // Level 15, past the Store's unlock: a tap on Home's No Ads scene still opens the Remove Ads card, not the
+                // Level 15, past the Store's unlock: a tap on Home's No Ads bubble still opens the Remove Ads card, not the
                 // Store page (the owner: "a separate Remove Ads popup; it is always there"). Purchases are off in the
                 // playtest: its button reads "Unavailable" over the offline line, and Restore says purchases are offline
                 // under the card. The system back closes it; the frame shows it open again.
@@ -1107,7 +1107,7 @@ namespace Bloomlings.Playtest.Preview
                 CloseAll(app);
                 Run(app, p, 0.1f);
                 Expect(app.PlaceOpen(NavPlace.Shop), "the Store is open at Level 15");
-                Box noAds = ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).NoAds;
+                Box noAds = HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, "noads");
                 Tap(p, noAds);
                 Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 1 && app.IsOpen(Overlay.RemoveAds), "a tap on the No Ads scene opens the Remove Ads card");
                 Run(app, p, 0.5f);
