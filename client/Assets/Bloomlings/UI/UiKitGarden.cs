@@ -478,13 +478,15 @@ namespace Bloomlings.Client.UI
 
         /// <summary>
         /// Changes an <see cref="IconParts"/> image's parts or greyness. A booster's icon is the owner's picture when it
-        /// exists (pictures.md D1–D4), and so is the lotus (<see cref="GardenLook.Lotus"/>, <see cref="OwnerPictures.CurrencyLotus"/>),
+        /// exists (pictures.md D1–D4), and so are the coin (<see cref="GardenLook.Coin"/>, <see cref="OwnerPictures.CurrencyCoin"/>) and
+        /// the lotus (<see cref="GardenLook.Lotus"/>, <see cref="OwnerPictures.CurrencyLotus"/>),
         /// faded to <see cref="GardenLook.PictureDisabledAlpha"/> when grey.
         /// </summary>
         public static void SetIconParts(Image image, IReadOnlyList<IconPart> parts, bool grey)
         {
             string? booster = GardenLook.BoosterOf(parts);
             Sprite? picture = booster != null ? ShopArt.Get("shop/boost-" + booster) ?? OwnerArt.Icon(OwnerPictures.BoosterIcon(booster))
+                : ReferenceEquals(parts, GardenLook.Coin) ? OwnerArt.Icon(OwnerPictures.CurrencyCoin)
                 : ReferenceEquals(parts, GardenLook.Lotus) ? OwnerArt.Icon(OwnerPictures.CurrencyLotus) : null;
             if (picture != null)
             {

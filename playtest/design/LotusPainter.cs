@@ -51,7 +51,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushAlpha(pose.LotusAlpha);
                 p.PushRotate(pose.LotusTurn, l.CenterX, l.CenterY);
                 p.PushTransform(0f, 0f, pose.LotusScale, l.CenterX, l.CenterY);
-                Kit.Petal(p, l.Lotus);
+                Kit.Lotus(p, l.Lotus);
                 p.PopTransform();
                 p.PopTransform();
                 p.PopAlpha();

@@ -109,8 +109,18 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static string FieldIcon(string iconId) => "field-" + iconId;
 
-        /// <summary>The Petals currency's lotus, in the Icons folder: wherever the lotus shows (the stand-in is <c>GardenLook.Lotus</c>).</summary>
+        /// <summary>
+        /// The game's lotus, in the Icons folder: the loader and the lotus behind a card's title (the stand-in is
+        /// <c>GardenLook.Lotus</c>). Until 2026-12-13 it was the Petals currency's symbol too.
+        /// </summary>
         public const string CurrencyLotus = "currency-lotus";
+
+        /// <summary>
+        /// The currency's symbol since the owner's switch to Coins (2026-12-13, liveops plan §2.1): the owner's gold coin with
+        /// three leaves, in the Icons folder, wherever the currency shows (the pill, rewards, costs, prices; the stand-in is
+        /// <c>GardenLook.Coin</c>). The code and the save still name the currency Petals.
+        /// </summary>
+        public const string CurrencyCoin = "currency-coin";
 
         /// <summary>
         /// D9–D13: the bottom menu's icon of a place (<c>nav-shop</c>, <c>nav-wardrobe</c>, <c>nav-home</c>,
@@ -146,7 +156,8 @@ namespace Bloomlings.Client.UI.Design
             OfferLook.SignPicture => "ui.offer.banner",
             OfferLook.ScenePicture => "ui.offer.ground",
             OfferLook.SealPicture => "ui.offer.seal",
-            CurrencyLotus => "currency.petal",
+            CurrencyLotus => "ui.card.lotus",
+            CurrencyCoin => "currency.petal",
             "gameplay-daylight" => "bg.theme.daylight_garden",
             "gameplay-moonlit" => "bg.theme.moonlit_garden",
             _ when picture.StartsWith("gameplay-", System.StringComparison.Ordinal) => "bg.theme." + picture.Substring("gameplay-".Length),

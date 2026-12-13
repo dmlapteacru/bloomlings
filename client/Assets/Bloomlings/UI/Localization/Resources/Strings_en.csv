@@ -4,8 +4,8 @@ common.play,Play
 common.restart,Restart
 common.next,Next
 common.level,Level {0}
-common.petals,{0} Petals
-common.petals_plus,+{0} Petals
+common.petals,{0} Coins
+common.petals_plus,+{0} Coins
 common.free,Free
 common.charges,×{0}
 common.on,On
@@ -76,23 +76,23 @@ store.starter_pack,Starter pack
 store.booster_bundle,Booster bundle
 store.garden_bundle,Garden Bundle
 store.best_sale,BEST SALE
-store.shop_petals,Petals
+store.shop_petals,Coins
 store.shop_boosters,Boosters
 store.shop_bundles,Bundles
 store.shop_no_ads_pack,No Ads Pack
 store.preview_status,Purchases coming soon
 store.preview_remove_ads,Stops forced ads
-store.preview_remove_ads_bundle,1 200 Petals + 1 of each booster
-store.preview_starter,2 000 Petals + 1 of each booster
-store.preview_garden_small,5 000 Petals + 3 each basic + 1 Bloom Burst
-store.preview_garden_medium,11 000 Petals + 6 each basic + 2 Bloom Bursts
-store.preview_garden_large,25 000 Petals + 12 each basic + 3 Bloom Bursts
-store.preview_petals_1200,1 200 Petals
-store.preview_petals_5500,5 500 Petals
-store.preview_petals_12000,12 000 Petals
-store.preview_petals_27500,27 500 Petals
-store.preview_petals_58000,58 000 Petals
-store.preview_petals_120000,120 000 Petals
+store.preview_remove_ads_bundle,1 200 Coins + 1 of each booster
+store.preview_starter,2 000 Coins + 1 of each booster
+store.preview_garden_small,5 000 Coins + 3 each basic + 1 Bloom Burst
+store.preview_garden_medium,11 000 Coins + 6 each basic + 2 Bloom Bursts
+store.preview_garden_large,25 000 Coins + 12 each basic + 3 Bloom Bursts
+store.preview_petals_1200,1 200 Coins
+store.preview_petals_5500,5 500 Coins
+store.preview_petals_12000,12 000 Coins
+store.preview_petals_27500,27 500 Coins
+store.preview_petals_58000,58 000 Coins
+store.preview_petals_120000,120 000 Coins
 store.preview_base,Base value
 store.preview_value_13,13% better than previous
 store.preview_value_14,14% better than previous
@@ -119,10 +119,10 @@ store.cosmetic,{0} ({1})
 store.all_owned,You own everything here
 store.unavailable,Unavailable
 purchase.title,Confirm purchase
-purchase.question_petals,Buy {0} for {1} Petals?
+purchase.question_petals,Buy {0} for {1} Coins?
 purchase.question_money,Buy {0} for {1}?
 purchase.buy,Buy
-purchase.balance,You have {0} Petals
+purchase.balance,You have {0} Coins
 purchase.store_next,Your app store confirms the payment next
 purchase.avatar,Avatar
 purchase.price_unknown,the store's price
@@ -135,7 +135,7 @@ win.title,Level complete!
 win.double,×2 reward
 win.no_ads,No ads in the playtest
 win.drop,+1 {0}
-win.milestone,Milestone! +{0} Petals
+win.milestone,Milestone! +{0} Coins
 win.milestone_title,Milestone reward!
 win.boosters_one,+1 booster
 win.boosters_many,+{0} boosters
@@ -156,12 +156,12 @@ event.sweet_hearts,Sweet Hearts
 event.egg_trail_2,Egg Trail 2
 event.level,{0}: {1} / {2}
 daily.description,"A new puzzle every day, the same challenge for everyone."
-daily.reward,+{0} Petals
+daily.reward,+{0} Coins
 daily.reward_collected,Collected
 daily.title,Daily Challenge
 daily.date,{0} (UTC)
 daily.done,Done for today! A new puzzle arrives at midnight UTC.
-daily.body,"One puzzle, the same for everyone today. Reward: {0} Petals."
+daily.body,"One puzzle, the same for everyone today. Reward: {0} Coins."
 daily.play_again,Play again
 daily_reward.title,Daily rewards
 daily_reward.claim,Claim
@@ -209,7 +209,7 @@ album.level_completed,Level {0} completed
 album.claim,Claim
 album.reward_claimed,Reward claimed
 album.chest.title,Scene chest
-album.chest.petals,{0} Petals
+album.chest.petals,{0} Coins
 album.chest.booster,{0} {1}
 album.chest.count,×{0}
 album.chest.locked,Open every object to get it
@@ -293,7 +293,7 @@ demo.connected_triple.1,Three linked pods go to the slots together
 demo.connected_triple.2,They need three free slots
 demo.new_variant,A new symbol joins its family. Match the exact symbol
 demo.leaderboard,Your rank among all gardeners
-demo.store,The Store is open: Petals and boosters
+demo.store,The Store is open: Coins and boosters
 demo.milestones,Every 25 levels bring a reward
 demo.wardrobe,Dress up your Bloomlings in the Wardrobe
 demo.album,The Scene Album is open: win levels to color its scenes
@@ -303,7 +303,7 @@ gameplay.hint_return,Tap a waiting pod to send it back
 pod.count,x{0}
 gameplay.hint_burst,Tap a tile to clear its symbol everywhere
 gameplay.booster_useless,That booster can't help here
-gameplay.not_enough_petals,Not enough Petals
+gameplay.not_enough_petals,Not enough Coins
 refusal.no_free_slot,No free slot
 refusal.not_exposed,Take the top pod first
 refusal.partner_buried,Its linked pod isn't on top yet
@@ -437,7 +437,7 @@ wardrobe.kind_scarf,Accessories
 wardrobe.kind_clothes,Body
 
 
-settings.petals_label,Petals
+settings.petals_label,Coins
 wardrobe.unlock_level,Level {0}
 account.other_active,Another game account is active. Progress has not been transferred.
 account.existing,This Google or Apple account already has a game profile. Your current progress is kept.
@@ -451,7 +451,7 @@ account.saved_cloud,Saved to the cloud
 account.panel.title,Account & progress
 account.panel.guest,Guest profile
 account.panel.player,Garden friend
-account.panel.progress,Level {0} · {1} Petals
+account.panel.progress,Level {0} · {1} Coins
 account.panel.saved_device,Saved on this device
 account.panel.saved_cloud,Saved in the cloud
 account.panel.syncing,Saving your progress…
@@ -462,7 +462,7 @@ account.panel.unavailable,Cloud saving is currently unavailable
 account.panel.device_detail,Your progress is kept on this device. Connect an account when cloud saving is available to restore it on another device.
 account.panel.cloud_detail,Your latest progress is backed up. You can restore it with the same account on another device.
 account.panel.pending_detail,You can keep playing. Your progress will sync when a connection is available.
-account.panel.conflict_detail,Your device and cloud saves differ. Review them before restoring. Petals and items are never combined.
+account.panel.conflict_detail,Your device and cloud saves differ. Review them before restoring. Coins and items are never combined.
 account.panel.sync,Save to cloud
 account.panel.review,Review cloud save
 account.panel.coming_soon,Cloud saving coming soon
@@ -487,7 +487,7 @@ purchase.failed,We could not complete this purchase. Check its status or try aga
 purchase.check_action,Check purchase
 
 purchase.cancel_pending,Cancel request
-purchase.cancelled,Purchase request cancelled. No Petals spent.
+purchase.cancelled,Purchase request cancelled. No Coins spent.
 purchase.server_billing_unavailable,Store payments are not connected yet.
 purchase.server_reward_unavailable,This reward needs an online check or a verified ad.
 account.panel.pending_purchase,Pending purchase

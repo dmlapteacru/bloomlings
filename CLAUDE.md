@@ -236,7 +236,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   look; 3 rows, 4 from a safe aspect of 1.95 (`ReferenceGameplayRegions.Pod`, `PodChip`). A connected pod carries a chain badge
   of its group's color wherever it stands, a column whose "+N" hides one shows a small one, and a tap that waits for a
   partner says "Its linked pod isn't on top yet" and pulses it (FR-043, `PodLinks`, `UiRaster.LinkBadge`). Waiting Slots are cream
-  plates holding the tile with its count below; cards are parchment; Petals is a pink lotus. Components are `Kit.*`
+  plates holding the tile with its count below; cards are parchment; the currency is the Coins since the owner's switch of
+  2026-12-13 (player texts say Coins; the symbol is the owner's coin `Icons/currency-coin.png`, `OwnerPictures.CurrencyCoin`,
+  `GardenLook.Coin`, drawn by `Kit.Petal` / `UiKit.PetalIcon`; the six coin packs show `Decor/shop-coins-1…6.png`; code
+  names, save keys, Remote Config, analytics and the server still say Petals), and the pink lotus stays the game's mark
+  (the loader, `Kit.Lotus`, and the lotus behind a card's title). Components are `Kit.*`
   with same-named `UiKit*` twins. The owner's backgrounds keep the colors they come with (FR-031 as changed by the owner on
   2026-10-08; the 70% muting of 2026-10-04 is off: `saturation.mjs` `ladder.background` is null and only measures).
   Home's two promo scenes (FR-032, `HomePromo`, the owner's layers `Decor/promo-*.png`): No Ads at the left (from L1

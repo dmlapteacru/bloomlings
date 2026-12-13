@@ -18,7 +18,8 @@ namespace Bloomlings.Client.UI.Screens
                 if (n.Kind == ShopVisualKind.Text) { Text(parent, parentBox, n); continue; }
                 if (n.Kind == ShopVisualKind.Sprite)
                 {
-                    Sprite? sprite = n.Value.StartsWith("icon/", StringComparison.Ordinal) ? OwnerArt.Icon(n.Value.Substring(5)) : ShopArt.Get(n.Value);
+                    Sprite? sprite = n.Value.StartsWith("icon/", StringComparison.Ordinal) ? OwnerArt.Icon(n.Value.Substring(5))
+                        : n.Value.StartsWith("decor/", StringComparison.Ordinal) ? OwnerArt.Decor(n.Value.Substring(6)) : ShopArt.Get(n.Value);
                     if (sprite == null) continue;
                     Image art = UiFactory.CreateImage("ShopArt", parent, sprite, n.Tint.HasValue ? UiTheme.Of(n.Tint.Value) : Color.white);
                     art.preserveAspect = true;

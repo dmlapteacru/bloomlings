@@ -30,7 +30,9 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(OwnerPictures.CurrencyLotus, Is.EqualTo("currency-lotus"));
-            Assert.That(OwnerPictures.SlotOf(OwnerPictures.CurrencyLotus), Is.EqualTo("currency.petal"));
+            Assert.That(OwnerPictures.SlotOf(OwnerPictures.CurrencyLotus), Is.EqualTo("ui.card.lotus"));
+            Assert.That(OwnerPictures.CurrencyCoin, Is.EqualTo("currency-coin"));
+            Assert.That(OwnerPictures.SlotOf(OwnerPictures.CurrencyCoin), Is.EqualTo("currency.petal"));
         }
 
         [Test]

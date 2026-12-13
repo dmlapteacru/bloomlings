@@ -1085,10 +1085,11 @@ namespace Bloomlings.Client.UI
         }
 
         /// <summary>
-        /// The Petals symbol: the owner's lotus picture (<see cref="OwnerPictures.CurrencyLotus"/>) when it exists, else the
-        /// drawn pink lotus with its outline and light tips (FR-006; spec 005 contracts/look.md §3.4; <see cref="SetIconParts"/>).
+        /// The currency's symbol (the Coins since the owner's switch of 2026-12-13; the code keeps the Petals name): the owner's
+        /// coin picture (<see cref="OwnerPictures.CurrencyCoin"/>) when it exists, else the drawn pink lotus with its outline
+        /// and light tips (FR-006; spec 005 contracts/look.md §3.4; <see cref="SetIconParts"/>).
         /// </summary>
-        public static Image PetalIcon(string name, Transform parent) => IconParts(name, parent, GardenLook.Lotus);
+        public static Image PetalIcon(string name, Transform parent) => IconParts(name, parent, GardenLook.Coin);
 
         /// <summary>
         /// A multi-part icon (spec 005 contracts/look.md §3.4, §3.8: the lotus, the colored booster icons) baked into one

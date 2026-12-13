@@ -739,7 +739,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.CollectionDetail >= 0 && p.Slots.Contains("tile.picture"), "the earned large mosaic opens in collection");
             });
 
-            yield return new Fixture(53, "store-packs", "Extra: vertically scrolled Petals packs and boosters", (p, data) =>
+            yield return new Fixture(53, "store-packs", "Extra: vertically scrolled coin packs and boosters", (p, data) =>
             {
                 DesignApp app = Progressed(App(data), content, 49);
                 CloseAll(app);

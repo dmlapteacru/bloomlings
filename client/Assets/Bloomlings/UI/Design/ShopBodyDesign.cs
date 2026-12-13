@@ -63,12 +63,12 @@ namespace Bloomlings.Client.UI.Design
             new ShopOffer("starter_garden", "store.starter_pack", 2000, "$4.99", "pouch", new BoosterGrant(1,1,1,1)),
             new ShopOffer("garden_medium", "store.garden_bundle", 11000, "$19.99", "basket", new BoosterGrant(6,6,6,2)),
             new ShopOffer("garden_large", "store.garden_bundle", 25000, "$39.99", "chest", new BoosterGrant(12,12,12,3)),
-            new ShopOffer("petals_1200", "store.preview_petals_1200", 1200, "$1.99", "pouch"),
-            new ShopOffer("petals_5500", "store.preview_petals_5500", 5500, "$7.99", "basket",ValuePercent:14),
-            new ShopOffer("petals_12000", "store.preview_petals_12000", 12000, "$14.99", "chest",ValuePercent:16),
-            new ShopOffer("petals_27500", "store.preview_petals_27500", 27500, "$29.99", "pouch",ValuePercent:14),
-            new ShopOffer("petals_58000", "store.preview_petals_58000", 58000, "$54.99", "basket",ValuePercent:15),
-            new ShopOffer("petals_120000", "store.preview_petals_120000", 120000, "$99.99", "chest",ValuePercent:13),
+            new ShopOffer("petals_1200", "store.preview_petals_1200", 1200, "$1.99", CoinPack(1)),
+            new ShopOffer("petals_5500", "store.preview_petals_5500", 5500, "$7.99", CoinPack(2),ValuePercent:14),
+            new ShopOffer("petals_12000", "store.preview_petals_12000", 12000, "$14.99", CoinPack(3),ValuePercent:16),
+            new ShopOffer("petals_27500", "store.preview_petals_27500", 27500, "$29.99", CoinPack(4),ValuePercent:14),
+            new ShopOffer("petals_58000", "store.preview_petals_58000", 58000, "$54.99", CoinPack(5),ValuePercent:15),
+            new ShopOffer("petals_120000", "store.preview_petals_120000", 120000, "$99.99", CoinPack(6),ValuePercent:13),
         };
 
         public static bool IsShopFont(TypeStyle style) => style.Name.StartsWith("type.shop.", StringComparison.Ordinal);
@@ -165,7 +165,14 @@ namespace Bloomlings.Client.UI.Design
 
         private static Box In(Box b, float l, float t, float r, float bottom) => new Box(b.Left + b.Width * l, b.Top + b.Height * t, b.Left + b.Width * r, b.Top + b.Height * bottom);
         private static void Label(List<ShopVisual> n, Box b, string text, TypeStyle type, bool dark = false) => n.Add(new ShopVisual(ShopVisualKind.Text, b, text, Type: type, Dark: dark));
-        private static void Art(List<ShopVisual> n, Box b, string art) => n.Add(new ShopVisual(ShopVisualKind.Sprite, b, "shop/" + art));
+        /// <summary>
+        /// The owner's coin pack picture <paramref name="size"/> (1 the smallest, 6 the biggest; 2026-12-13) in the Decor
+        /// folder, for the six coin packs since the switch to Coins.
+        /// </summary>
+        public static string CoinPack(int size) => "decor/shop-coins-" + size;
+
+        /// <summary>A shop picture: the shop's atlas art by its name, or a Decor picture when the name is a <c>decor/</c> path.</summary>
+        private static void Art(List<ShopVisual> n, Box b, string art) => n.Add(new ShopVisual(ShopVisualKind.Sprite, b, art.StartsWith("decor/", StringComparison.Ordinal) ? art : "shop/" + art));
         private static void Buy(List<ShopVisual> n, Box b, string price, string id) => n.Add(new ShopVisual(ShopVisualKind.Button, b, price, id, Price));
         private static void Hero(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text, Func<string, bool> visible)
         {

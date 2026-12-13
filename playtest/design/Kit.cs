@@ -789,19 +789,31 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The Petals symbol: the owner's lotus picture (<see cref="OwnerPictures.CurrencyLotus"/>) when it is embedded, else
-        /// the drawn pink lotus with its outline and light tips (FR-006; spec 005 contracts/look.md §3.4).
+        /// The currency's symbol (the Coins since the owner's switch of 2026-12-13; the code keeps the Petals name): the owner's
+        /// coin picture (<see cref="OwnerPictures.CurrencyCoin"/>) when it is embedded, else the drawn pink lotus with its
+        /// outline and light tips (FR-006; spec 005 contracts/look.md §3.4).
         /// </summary>
         public static void Petal(IPainter p, Box box)
         {
-            if (OwnerPicture(p, LotusPicture, box))
+            if (OwnerPicture(p, CoinPicture, box))
             {
                 p.Mark("currency.petal");
                 return;
             }
 
-            IconParts(p, box, GardenLook.Lotus);
+            IconParts(p, box, GardenLook.Coin);
         }
+
+        /// <summary>The game's lotus (the loader's): the owner's lotus picture, else the drawn lotus. Never the currency.</summary>
+        public static void Lotus(IPainter p, Box box)
+        {
+            if (!OwnerPicture(p, LotusPicture, box))
+            {
+                IconParts(p, box, GardenLook.Lotus);
+            }
+        }
+
+        private const string CoinPicture = PainterBase.IconPrefix + OwnerPictures.CurrencyCoin;
 
         private const string LotusPicture = PainterBase.IconPrefix + OwnerPictures.CurrencyLotus;
 

@@ -115,7 +115,7 @@ namespace Bloomlings.Client.UI
                 pads[(i * 3) + 2] = Ellipse("PadLight" + i, root, UiTheme.Of(C.IvyLeaf.Lighten(0.2f)));
             }
 
-            Image lotus = PetalIcon("Lotus", root);
+            Image lotus = IconParts("Lotus", root, GardenLook.Lotus);
             layout.Then(b =>
             {
                 // The playtest squashes circles by ry/rx about the water's middle: these are the resulting ellipses.

@@ -435,6 +435,13 @@ namespace Bloomlings.Client.UI.Design
         };
 
         /// <summary>
+        /// The currency's symbol since the switch to Coins (the owner, 2026-12-13): the owner's coin picture
+        /// (<c>OwnerPictures.CurrencyCoin</c>) wherever it exists; while it is missing these parts draw the lotus as before.
+        /// A list of its own, so the hosts tell the currency from the game's lotus (the loader, a card's title).
+        /// </summary>
+        public static IReadOnlyList<IconPart> Coin { get; } = new[] { Lotus[0], Lotus[1], Lotus[2] };
+
+        /// <summary>
         /// A booster's colored icon (§3.8), back to front: Extra Slot a white "+" on a blue disc; Shuffle two arrows chasing
         /// each other, orange and green with a white outline; Return a fat yellow arrow pointing left with an orange
         /// outline; Bloom Burst a pink five-petal flower with a yellow center. One-color contexts draw the main silhouette
