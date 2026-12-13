@@ -65,9 +65,10 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         internal Body Body { get; }
 
-        internal float LastDamage { get; set; } = -1f;
+        /// <summary>The shot step of its last hit and its last thud (−1: none this shot): the rules count steps, never the float clock.</summary>
+        internal int LastDamage { get; set; } = -1;
 
-        internal float LastThud { get; set; } = -1f;
+        internal int LastThud { get; set; } = -1;
     }
 
     /// <summary>
@@ -238,7 +239,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         private World _world = new World();
         private bool _striking;
         private float _accumulator;
-        private float _calmFor;
+        private int _calmSteps;
+        private int _shotSteps;
         private bool _damage;
         private int _nextId;
 
@@ -363,8 +365,15 @@ namespace Bloomlings.Client.Meta.MiniGames
             _hits.Clear();
             _thuds.Clear();
             _accumulator = 0f;
-            _calmFor = 0f;
+            _calmSteps = 0;
+            _shotSteps = 0;
             StruckId = -1;
+            foreach (PhysicsItem item in _items)
+            {
+                item.LastDamage = -1;
+                item.LastThud = -1;
+            }
+
             Strike = (x, y, Time, Time + FlightSeconds, false);
             _striking = true;
             _damage = true;
@@ -484,15 +493,21 @@ namespace Bloomlings.Client.Meta.MiniGames
             return (v.X * v.X) + (v.Y * v.Y) > speed * speed || rim > speed;
         }
 
+        /// <summary>A length of time in whole fixed steps: the rules time a shot by its steps, so the float clock's size never matters.</summary>
+        private static int StepsOf(float seconds) => (int)Math.Round(seconds / Step);
+
         /// <summary>One fixed step: the acorn strikes when its flight is over; the world moves, impacts are counted, broken items go, and the shot's end is checked.</summary>
         private void StepOnce()
         {
             Steps++;
+            _shotSteps++;
             Time += Step;
             if (_striking)
             {
-                if (Strike is { } strike && Time + 1e-4f >= strike.StrikeAt)
+                if (Strike is { } strike && _shotSteps >= StepsOf(FlightSeconds))
                 {
+                    // The page's clock for the flash: the strike happens now, whatever rounding the clock carries.
+                    strike = (strike.X, strike.Y, strike.FiredAt, Time, false);
                     StrikeNow(strike.X, strike.Y);
                     Strike = (strike.X, strike.Y, strike.FiredAt, strike.StrikeAt, true);
                     _striking = false;
@@ -568,11 +583,12 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             ApplyPending();
-            float shot = Strike is { } strike ? Time - strike.StrikeAt : 0f;
-            _calmFor = Calm() ? _calmFor + Step : 0f;
-            bool end = (shot >= MinShotSeconds && _calmFor >= CalmSeconds)
-                || (shot >= CapSeconds && !AnyFaster(FreezeSpeed))
-                || shot >= HardCapSeconds;
+            // Counted in whole steps from the strike (see StepsOf).
+            int shot = _shotSteps - StepsOf(FlightSeconds);
+            _calmSteps = Calm() ? _calmSteps + 1 : 0;
+            bool end = (shot >= StepsOf(MinShotSeconds) && _calmSteps >= StepsOf(CalmSeconds))
+                || (shot >= StepsOf(CapSeconds) && !AnyFaster(FreezeSpeed))
+                || shot >= StepsOf(HardCapSeconds);
             if (end)
             {
                 EndShot();
@@ -596,7 +612,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             Freeze();
             Busy = false;
-            _calmFor = 0f;
+            _calmSteps = 0;
             StageCleared = TargetsLeft == 0;
         }
 
@@ -722,14 +738,15 @@ namespace Bloomlings.Client.Meta.MiniGames
             float ma = a.BodyType == BodyType.Dynamic ? a.Mass : float.PositiveInfinity;
             float mb = b.BodyType == BodyType.Dynamic ? b.Mass : float.PositiveInfinity;
             bool broke = false;
+            // A break bursts away from where the knock landed (the contact point), never from the table's middle.
             if (ia != null)
             {
-                broke |= Impact(ia, approach * Share(mb, ma), b.Position, point, mb);
+                broke |= Impact(ia, approach * Share(mb, ma), point, point, mb);
             }
 
             if (ib != null)
             {
-                broke |= Impact(ib, approach * Share(ma, mb), a.Position, point, ma);
+                broke |= Impact(ib, approach * Share(ma, mb), point, point, ma);
             }
 
             if (broke)
@@ -772,10 +789,10 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return Damage(item, PhysicsBreakCause.Impact, speed, from) && item.Hp <= 0;
             }
 
-            if (speed >= ThudSpeed && (item.LastThud < 0f || Time - item.LastThud >= HitCooldown))
+            if (speed >= ThudSpeed && (item.LastThud < 0 || _shotSteps - item.LastThud >= StepsOf(HitCooldown)))
             {
                 // The heavier of the two shakes the page: a stone's landing more than a cup's.
-                item.LastThud = Time;
+                item.LastThud = _shotSteps;
                 _thuds.Add(new PhysicsThud(point.X, point.Y, speed, float.IsPositiveInfinity(other) ? item.Body.Mass : Math.Max(item.Body.Mass, other), Time));
             }
 
@@ -785,12 +802,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>One hit off <paramref name="item"/> (none within its cooldown); a broken one leaves at the step's end. True when it took the hit.</summary>
         private bool Damage(PhysicsItem item, PhysicsBreakCause cause, float strength, Vector2 from)
         {
-            if (item.Hp <= 0 || !item.Spec.Target || (item.LastDamage >= 0f && Time - item.LastDamage < HitCooldown))
+            if (item.Hp <= 0 || !item.Spec.Target || (item.LastDamage >= 0 && _shotSteps - item.LastDamage < StepsOf(HitCooldown)))
             {
                 return false;
             }
 
-            item.LastDamage = Time;
+            item.LastDamage = _shotSteps;
             item.HitAt = Time;
             item.Hp--;
             Vector2 v = item.Body.LinearVelocity;

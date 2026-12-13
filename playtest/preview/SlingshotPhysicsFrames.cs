@@ -103,7 +103,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.title")), "the title sign");
-                Expect(Shows(p, PlaytestText.F("minigame.slingshot.shelf", 1, game.StageCount)), "the progress says 1 / 6");
+                Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", 1, game.StageCount)), "the progress says 1 / 6");
                 Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotGame.StartAcorns)), "the acorns left");
                 Expect(game.Items.Count == PhysicsItems.Place(PhysicsItems.Stages[0].Rows).Count && !game.Busy, "the first table's items stand at rest");
                 Expect(game.Items.Any(i => !i.Spec.Target), "the scaffolding holds the targets up");
@@ -122,6 +122,9 @@ namespace Bloomlings.Playtest.Preview
                 PhysicsItem target = Foot(game);
                 Expect(game.ItemAt(target.X, target.Y) == target, "the aim's point is on the stack's foot");
                 (float rx, float ry) = SlingshotLook.Pouch(r.Sling, 0f);
+                Tap(p, Box.FromCenter(rx, ry + (r.Cell * 0.8f), 2f, 2f));
+                Run(app, p, 0.1f);
+                Expect(!game.Busy && game.Acorns == SlingshotGame.StartAcorns, "a tap round the slingshot never shoots");
                 (float fx, float fy) = SlingshotPhysicsLook.FingerFor(r, target.X, target.Y);
                 p.TouchDown(rx, ry);
                 for (int i = 1; i <= 6; i++)
@@ -162,7 +165,7 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Run(app, p, 0.1f);
-                Expect(Shows(p, PlaytestText.F("minigame.slingshot.shelf", game.Stage + 1, game.StageCount)), "the progress names the table");
+                Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", game.Stage + 1, game.StageCount)), "the progress names the table");
             });
 
             yield return new Fixture(372, "slingshot-physics-cleared", "Twig's Slingshot+: the first table cleared, its reward on the card", (p, data) =>
@@ -194,8 +197,8 @@ namespace Bloomlings.Playtest.Preview
                     Run(app, p, SlingshotPhysicsLook.ClearedDelay + 0.1f);
                 }
 
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot.cleared")), "the cleared card");
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot.next")), "its Next shelf button");
+                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")), "the cleared card");
+                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.next")), "its Next table button");
                 Run(app, p, 0.4f);
             });
 
@@ -203,7 +206,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, PhysicsItems.Stages.Count - 1);
-                Expect(Shows(p, PlaytestText.F("minigame.slingshot.shelf", PhysicsItems.Stages.Count, PhysicsItems.Stages.Count)), "the progress says 6 / 6");
+                Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", PhysicsItems.Stages.Count, PhysicsItems.Stages.Count)), "the progress says 6 / 6");
             });
 
             yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: the last table's best first shot, half a second after the hit", (p, data) =>

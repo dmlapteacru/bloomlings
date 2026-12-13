@@ -574,3 +574,8 @@ minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.bubble,Slingshot+
 minigame.slingshot_physics.hint,"Pull the band back and let go, or tap anything on the table"
 minigame.slingshot_physics.combo,Combo ×{0}!
+minigame.slingshot_physics.table,Table {0} / {1}
+minigame.slingshot_physics.reward,Table reward
+minigame.slingshot_physics.cleared,Table cleared!
+minigame.slingshot_physics.all_done,All tables cleared!
+minigame.slingshot_physics.next,Next table

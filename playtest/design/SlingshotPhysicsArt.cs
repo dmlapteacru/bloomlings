@@ -20,7 +20,7 @@ namespace Bloomlings.Playtest.Design
         /// it): <see cref="PhysicsItemSpec.Width"/> × <see cref="PhysicsItemSpec.Height"/> cells, a plank as wide as its row
         /// makes it. <paramref name="hp"/> is its hits left, <paramref name="flash"/> (0–1) whitens it after a hit.
         /// </summary>
-        public static void Item(IPainter p, PhysicsItemKind kind, int hp, Box box, float flash)
+        public static void Item(IPainter p, PhysicsItemKind kind, int hp, Box box, float flash, float turn = 0f)
         {
             PhysicsItemSpec spec = PhysicsItems.Of(kind);
             float cell = box.Height / spec.Height;
@@ -85,7 +85,7 @@ namespace Bloomlings.Playtest.Design
 
             if (spec.Hp > 1)
             {
-                Hits(p, spec, box, cell, hp);
+                Hits(p, spec, box, cell, hp, turn);
             }
 
             if (flash > 0f)
@@ -634,7 +634,7 @@ namespace Bloomlings.Playtest.Design
         // ---- Hits, damage and the flash ----
 
         /// <summary>The hits left on a cream dot, as the precomputed version's pots and crates show them, where the item has room.</summary>
-        private static void Hits(IPainter p, PhysicsItemSpec spec, Box box, float cell, int hp)
+        private static void Hits(IPainter p, PhysicsItemSpec spec, Box box, float cell, int hp, float turn)
         {
             float d = cell * 0.3f;
             float x, y;
@@ -665,9 +665,12 @@ namespace Bloomlings.Playtest.Design
                     break;
             }
 
+            // The dot rides on the item; its digit stays upright however the item is turned (the caller's turn, undone).
             p.FillCircle(x, y, d / 2f, C.CreamTop);
             p.StrokeCircle(x, y, d / 2f, Math.Max(1.5f, d * 0.08f), C.InkBrown);
+            p.PushRotate(-turn, x, y);
             p.Text(hp.ToString(System.Globalization.CultureInfo.InvariantCulture), x, y, T.Count, C.InkBrown, d, d * 0.7f / p.U(T.Count.Size), TextLook.Plain(C.InkBrown));
+            p.PopTransform();
         }
 
         /// <summary>The marks of <paramref name="taken"/> hits: cracks in clay and stone, splits in wood, a dent in tin.</summary>

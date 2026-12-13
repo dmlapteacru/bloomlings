@@ -21,6 +21,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The finger pulling the band, in screen pixels (null when none).</summary>
         public (float X, float Y)? Aim { get; set; }
 
+        /// <summary>Where the finger went down on the band, and whether it has since moved past the touch slop: a tap there never shoots.</summary>
+        public (float X, float Y) AimFrom { get; set; }
+
+        public bool AimMoved { get; set; }
+
         /// <summary>The hits of the shot whose sound has played, and whether the table's tune has.</summary>
         public int Sounded { get; set; }
 
@@ -115,7 +120,7 @@ namespace Bloomlings.Playtest.Design
             bool open = !game.Busy && !game.StageCleared;
 
             SlingshotScreen.Header(p, app, r, "minigame.slingshot_physics.title");
-            SlingshotScreen.Bar(p, r, game.Stage, game.StageCleared, game.StageCount);
+            SlingshotScreen.Bar(p, r, game.Stage, game.StageCleared, game.StageCount, table: true);
 
             // The world shakes on a hard knock; the page's controls stand still.
             (float dx, float dy) = SlingshotPhysicsLook.Shake(Knocks(game), game.Time);
@@ -128,7 +133,7 @@ namespace Bloomlings.Playtest.Design
             Sling(p, app, r, s, open);
             Combo(p, r, game);
             SlingshotScreen.Acorns(p, r, game.Acorns);
-            SlingshotScreen.Reward(p, r, game.Current.Reward);
+            SlingshotScreen.Reward(p, r, game.Current.Reward, table: true);
             Kit.SecondaryButton(p, r.Test, PlaytestText.F("minigame.slingshot.test", SlingshotGame.TestAcorns), () => game.AddAcorns(SlingshotGame.TestAcorns));
             if (s.Aim == null)
             {
@@ -151,7 +156,7 @@ namespace Bloomlings.Playtest.Design
                     {
                         s.Next();
                     }
-                });
+                }, table: true);
             }
         }
 
@@ -182,8 +187,9 @@ namespace Bloomlings.Playtest.Design
             {
                 Box box = SlingshotPhysicsLook.ItemBox(r, item.X, item.Y, item.Width, item.Height);
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
-                p.PushRotate(SlingshotPhysicsLook.Degrees(item.Angle), box.CenterX, box.CenterY);
-                SlingshotPhysicsArt.Item(p, item.Kind, item.Hp, box, flash);
+                float turn = SlingshotPhysicsLook.Degrees(item.Angle);
+                p.PushRotate(turn, box.CenterX, box.CenterY);
+                SlingshotPhysicsArt.Item(p, item.Kind, item.Hp, box, flash, turn);
                 p.PopTransform();
             }
 
@@ -380,12 +386,17 @@ namespace Bloomlings.Playtest.Design
 
             if (open)
             {
-                p.Drag(SlingshotPhysicsLook.PullArea(r), (phase, x, y) => Pull(app, r, phase, x, y));
+                // A finger that moves less than the touch slop (touch.slop) only taps.
+                float slop = TouchGesture.SlopPixels(p is PainterBase b ? b.Dpi : 0f, p.Width);
+                p.Drag(SlingshotPhysicsLook.PullArea(r), (phase, x, y) => Pull(app, r, slop, phase, x, y));
             }
         }
 
-        /// <summary>The finger on the band: it follows while down, and lets go to shoot (a pull too short to shoot lets go quietly).</summary>
-        private static void Pull(DesignApp app, SlingshotRegions r, DragPhase phase, float x, float y)
+        /// <summary>
+        /// The finger on the band: it follows while down, and lets go to shoot. A pull too short to shoot, or a touch that never
+        /// moved past the slop (a tap round the slingshot), lets go quietly.
+        /// </summary>
+        private static void Pull(DesignApp app, SlingshotRegions r, float slop, DragPhase phase, float x, float y)
         {
             SlingshotPhysicsSession s = app.SlingshotPhysics;
             switch (phase)
@@ -398,11 +409,15 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     s.Aim = (x, y);
+                    s.AimFrom = (x, y);
+                    s.AimMoved = false;
                     break;
                 case DragPhase.Move:
                     if (s.Aim != null)
                     {
                         s.Aim = (x, y);
+                        float dx = x - s.AimFrom.X, dy = y - s.AimFrom.Y;
+                        s.AimMoved |= (dx * dx) + (dy * dy) > slop * slop;
                     }
 
                     break;
@@ -414,7 +429,7 @@ namespace Bloomlings.Playtest.Design
 
                     (_, _, float tx, float ty, _, bool shoots) = SlingshotPhysicsLook.Pull(r, x, y);
                     s.Aim = null;
-                    if (shoots)
+                    if (shoots && s.AimMoved)
                     {
                         Shoot(app, tx, ty);
                     }

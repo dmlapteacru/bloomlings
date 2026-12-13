@@ -100,8 +100,8 @@ namespace Bloomlings.Playtest.Design
             return end - local;
         }
 
-        /// <summary>The shelf bar: a groove filling green with the shelves done, "Shelf n / N" on it.</summary>
-        internal static void Bar(IPainter p, SlingshotRegions r, int stage, bool cleared, int count)
+        /// <summary>The shelf bar: a groove filling green with the shelves done, "Shelf n / N" on it ("Table n / N" on the physics page's one table).</summary>
+        internal static void Bar(IPainter p, SlingshotRegions r, int stage, bool cleared, int count, bool table = false)
         {
             p.Mark("ui.minigame.bar");
             p.Picture("ui.groove", r.Bar, UiRaster.Groove);
@@ -113,7 +113,7 @@ namespace Bloomlings.Playtest.Design
                 p.Picture("ui.minigame.bar.fill", fill, (w, h) => UiRaster.ButtonFace(w, h, GardenLook.Green, .5f, true));
             }
 
-            p.Text(PlaytestText.F("minigame.slingshot.shelf", Math.Min(stage + 1, count), count),
+            p.Text(PlaytestText.F(table ? "minigame.slingshot_physics.table" : "minigame.slingshot.shelf", Math.Min(stage + 1, count), count),
                 r.Bar.CenterX, r.Bar.CenterY, T.Count, C.CreamTop, r.Bar.Width, r.Bar.Height * 0.62f / p.U(T.Count.Size), NavigationSkin.TitleLetters);
         }
 
@@ -427,8 +427,8 @@ namespace Bloomlings.Playtest.Design
             p.Text(PlaytestText.F("minigame.count", acorns), text.CenterX, text.CenterY, T.Count, C.InkBrown, text.Width, r.Acorns.Height * 0.5f / p.U(T.Count.Size), TextLook.Plain(C.InkBrown));
         }
 
-        /// <summary>The shelf's reward on a raised cream slab: its icon over its amount, "shelf reward" under.</summary>
-        internal static void Reward(IPainter p, SlingshotRegions r, SlingshotStage stage)
+        /// <summary>The shelf's reward on a raised cream slab: its icon over its amount, "shelf reward" (or "table reward") under.</summary>
+        internal static void Reward(IPainter p, SlingshotRegions r, SlingshotStage stage, bool table = false)
         {
             p.Mark("ui.minigame.reward");
             Kit.RaisedRow(p, r.Reward, r.Reward.Width * 0.18f);
@@ -446,7 +446,7 @@ namespace Bloomlings.Playtest.Design
 
             p.Text(amount, r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.66f), T.Count, C.InkBrown, r.Reward.Width * 0.9f,
                 scale, TextLook.Plain(C.InkBrown));
-            p.Text(PlaytestText.T("minigame.slingshot.reward"), r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.85f), T.Caption, C.InkBrownSoft, r.Reward.Width * 0.92f,
+            p.Text(PlaytestText.T(table ? "minigame.slingshot_physics.reward" : "minigame.slingshot.reward"), r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.85f), T.Caption, C.InkBrownSoft, r.Reward.Width * 0.92f,
                 r.Reward.Height * 0.12f / p.U(T.Caption.Size));
         }
 
@@ -497,17 +497,23 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The popup card of a cleared shelf: its reward (shown, not credited) and Next shelf, or after the last one Play again.</summary>
-        internal static void ClearedCard(IPainter p, SlingshotStage stage, bool last, Action next)
+        internal static void ClearedCard(IPainter p, SlingshotStage stage, bool last, Action next, bool table = false)
         {
-            CardRegions card = Kit.Card(p, 560f, PlaytestText.T(last ? "minigame.slingshot.all_done" : "minigame.slingshot.cleared"), null);
+            string title = table
+                ? PlaytestText.T(last ? "minigame.slingshot_physics.all_done" : "minigame.slingshot_physics.cleared")
+                : PlaytestText.T(last ? "minigame.slingshot.all_done" : "minigame.slingshot.cleared");
+            string button = table
+                ? PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot_physics.next")
+                : PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot.next");
+            CardRegions card = Kit.Card(p, 560f, title, null);
             Box body = card.Body;
             float icon = p.U(190f);
             Box iconBox = Box.FromCenter(body.CenterX, body.Top + p.U(40f) + (icon / 2f), icon, icon);
             RewardIcon(p, stage, iconBox);
             p.Text(RewardText(stage), body.CenterX, iconBox.Bottom + p.U(50f), T.Reward, C.InkBrown, body.Width * 0.9f, 0.8f, TextLook.Plain(C.InkBrown));
             p.Text(PlaytestText.T("minigame.prototype_note"), body.CenterX, iconBox.Bottom + p.U(120f), T.Caption, C.InkBrownSoft, body.Width * 0.9f);
-            Box button = ScreenLayout.CardButton(body, body.Bottom - p.U(30f) - p.U(DesignTokens.Size.CardPrimaryHeight), true, p.U(1f));
-            Kit.PrimaryButton(p, button, PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot.next"), next);
+            Box buttonBox = ScreenLayout.CardButton(body, body.Bottom - p.U(30f) - p.U(DesignTokens.Size.CardPrimaryHeight), true, p.U(1f));
+            Kit.PrimaryButton(p, buttonBox, button, next);
             Kit.EndCard(p);
         }
     }

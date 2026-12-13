@@ -90,6 +90,34 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheWait_BeforeAShot_NeverChangesTheResult()
+        {
+            // The rules count whole steps, never the float clock: a player who waits 10 s, or between shots, gets the same table
+            // (the review of 2026-12-13 found a cooldown and the shot's end flipping with the clock's size).
+            var now = new SlingshotPhysicsGame();
+            var later = new SlingshotPhysicsGame();
+            later.Advance(10.37f);
+            for (int shot = 0; shot < 6 && !now.StageCleared; shot++)
+            {
+                (float x, float y) = SlingshotPhysicsBot.Simple(now);
+                Assert.That(now.FireAt(x, y), Is.True);
+                Assert.That(later.FireAt(x, y), Is.True);
+                while (now.Busy)
+                {
+                    now.Advance(1f / 60f);
+                }
+
+                while (later.Busy)
+                {
+                    later.Advance(1f / 30f);
+                }
+
+                later.Advance(2.9f + shot);
+                Assert.That(State(later), Is.EqualTo(State(now)), "after shot " + shot);
+            }
+        }
+
+        [Test]
         public void BetweenShots_TheTableStandsStill()
         {
             var game = new SlingshotPhysicsGame();
