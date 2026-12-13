@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -18,6 +19,12 @@ namespace Bloomlings.Client.Services.Economy.Online
         // Evidence is at most 1 MiB. Its canonical JSON is escaped once more inside this checksum envelope.
         private const int MaxArchiveBytes = (2 * WinEvidence.MaxBytes) + 1024;
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
+
+        // One lock per archive folder for this process: File.Move's "no overwrite" is a check then a rename on some platforms
+        // (.NET on Unix), so two first writers could both pass the check and the second rename would replace the first
+        // record. Holding the folder's lock across the check and the commit makes them one step. Paths compare ignoring case,
+        // so one folder spelt two ways on a case-insensitive disk still shares its lock (a shared lock is only slower).
+        private static readonly ConcurrentDictionary<string, object> FolderLocks = new ConcurrentDictionary<string, object>(StringComparer.OrdinalIgnoreCase);
         private readonly string _folder;
 
         public GuestWinArchive(string folder)
@@ -31,6 +38,14 @@ namespace Bloomlings.Client.Services.Economy.Online
         public bool Store(WinEvidence evidence)
         {
             if (evidence == null) throw new ArgumentNullException(nameof(evidence));
+            lock (FolderLocks.GetOrAdd(_folder, _ => new object()))
+            {
+                return StoreLocked(evidence);
+            }
+        }
+
+        private bool StoreLocked(WinEvidence evidence)
+        {
             string path = LevelPath(evidence.Level);
             if (Read(evidence.Level) != null) return false; // also refuses to write over corrupt evidence
             string json = CanonicalJson.Write(new JObject { ["hash"] = evidence.Hash, ["evidence"] = evidence.Write() }, false);
@@ -44,7 +59,7 @@ namespace Bloomlings.Client.Services.Economy.Online
                     stream.Write(bytes, 0, bytes.Length);
                     stream.Flush(true);
                 }
-                try { File.Move(temp, path); } // no overwrite, including a concurrent first writer
+                try { File.Move(temp, path); } // no overwrite; the folder lock keeps a concurrent first writer of this process out
                 catch (IOException)
                 {
                     if (Read(evidence.Level) != null) return false;
