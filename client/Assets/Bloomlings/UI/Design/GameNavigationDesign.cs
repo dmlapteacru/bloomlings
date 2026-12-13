@@ -22,14 +22,14 @@ namespace Bloomlings.Client.UI.Design
         public static string Nav(NavPlace place,bool selected)=>"navigation/game-nav-"+(BottomNav.Order.IndexOfPlace(place)+(selected ? 5 : 0));
         public static string NameKey(NavPlace place)=>place switch {NavPlace.Shop=>"store.title",NavPlace.Home=>"pause.home",_=>BottomNav.Key(place)+".title"};
         public static string? Frame(string? id)=>id switch {null or "frame.wood_ring"=>"navigation/game-frame-0","frame.leaf_ring"=>"navigation/game-frame-1","frame.golden_ribbon"=>"navigation/game-frame-2",_=>null};
-        public static string Resource(string name)=>"navigation/"+(name==Console ? "red-console-v2" : name==Selected ? "wood-selected-v1" : name==PrimaryActionDesign.Play ? "play-reference-v3" : name==PrimaryActionDesign.Reward ? "reward-progress-v2" : name.StartsWith("navigation/game-primary",StringComparison.Ordinal) ? "primary-buttons-v1" : name==StoneWall ? "stone-wall-v1" : name.StartsWith("navigation/game-control-",StringComparison.Ordinal) ? "controls-v3" : name.StartsWith("navigation/game-nav-",StringComparison.Ordinal) ? "primary-nav-v3" : name.StartsWith("navigation/game-frame-",StringComparison.Ordinal) ? "profile-rims-v3" : "header-parts-v3")+".png";
+        public static string Resource(string name)=>"navigation/"+(name==Console ? "red-console-v2" : name==Selected ? "wood-selected-v1" : name==PrimaryActionDesign.Play ? "play-reference-v3" : name==PrimaryActionDesign.PlayHard ? "play-reference-v3-hard" : name==PrimaryActionDesign.PlaySuperHard ? "play-reference-v3-superhard" : name==PrimaryActionDesign.Reward ? "reward-progress-v2" : name.StartsWith("navigation/game-primary",StringComparison.Ordinal) ? "primary-buttons-v1" : name==StoneWall ? "stone-wall-v1" : name.StartsWith("navigation/game-control-",StringComparison.Ordinal) ? "controls-v3" : name.StartsWith("navigation/game-nav-",StringComparison.Ordinal) ? "primary-nav-v3" : name.StartsWith("navigation/game-frame-",StringComparison.Ordinal) ? "profile-rims-v3" : "header-parts-v3")+".png";
         public static (float X,float Y) NavBorders(string name)=>name==Console||name==Selected ? (.25f,.25f) : (0,0);
         public static (int Left,int Top,int Width,int Height) Crop(string name,int w,int h)
         {
             Box b;float sw,sh;
             // The menu's plate is the selected tile's picture recoloured red (the owner, 2026-12-13): the same crop.
             if(name==Console||name==Selected)return ((int)(97f*w/1159),(int)(107f*h/1356),(int)(959f*w/1159),(int)(1100f*h/1356));
-            if(name==PrimaryActionDesign.Play){b=new Box(18,79,1942,715);sw=1961;sh=802;}
+            if(PrimaryActionDesign.IsPlay(name)){b=new Box(18,79,1942,715);sw=1961;sh=802;}
             else if(name==PrimaryActionDesign.Reward){b=new Box(65,175,1959,609);sw=2030;sh=775;}
             else if(name==PrimaryActionDesign.Decorated){b=new Box(74,14,1701,444);sw=1774;sh=887;}
             else if(name==PrimaryActionDesign.Plain){b=new Box(223,481,1551,865);sw=1774;sh=887;}

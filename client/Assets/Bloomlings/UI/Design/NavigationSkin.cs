@@ -4,6 +4,10 @@ using Bloomlings.Core.Variants;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>Shared illustrated headers and icon-bearing secondary navigation.</summary>
+    /// <summary>The colour a level's plaque and Home's Play take: green for a Normal level, red for Hard, purple for Super Hard
+    /// (the owner, 2026-12-13).</summary>
+    public enum LevelTone { Normal, Hard, SuperHard }
+
     public static class NavigationSkin
     {
         public const float SignBorderX = 0.28f;
@@ -77,6 +81,9 @@ namespace Bloomlings.Client.UI.Design
         public static ColorSet Color(int index, bool selected) => selected ? Green : Colors[Math.Abs(index) % Colors.Length];
         public static byte[] Button(int w, int h, int index, bool selected) => ShopBodyRaster.Framed(w, h, 0.48f, selected ? ActiveRim : IdleRim, Color(index, selected), 0.05f, true, 0.22f, 0.006f, 0.7f);
         public static string Sign(TypeStyle style) => style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? "navigation/level-sign-v2" : "navigation/page-sign-v1";
+        /// <summary>The Level plaque in its level's colour (the owner, 2026-12-13: no HARD / SUPER HARD label, the plaque red or
+        /// purple instead; tools/navigation/hard_level_sign.py).</summary>
+        public static string LevelSign(LevelTone tone) => tone switch { LevelTone.Hard => "navigation/level-sign-v2-hard", LevelTone.SuperHard => "navigation/level-sign-v2-superhard", _ => "navigation/level-sign-v2" };
         public static float SignTextShare(TypeStyle style) => style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? 0.62f : 0.46f;
         public static float SignRoom(Box box) => Math.Max(box.Width * 0.40f, box.Width - box.Height * 1.30f);
         public static Box TabIcon(Box box) { float s = Math.Min(box.Height * 0.72f, box.Width * 0.24f); return Box.FromCenter(box.Left + box.Height * 0.14f + s * 0.5f, box.CenterY - box.Height * 0.025f, s, s); }

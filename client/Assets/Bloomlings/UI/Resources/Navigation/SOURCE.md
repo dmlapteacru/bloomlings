@@ -163,3 +163,13 @@ to crimson, the green face 20% darker, the gold rim a lighter red with its highl
 `play-reference-v2.png`, which stays) is v2 with its green (the face and the leaves) 14% darker and 4% richer, the white
 flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is upright and more volumetric (the looks tried in
 `PrimaryActionDesign.PlayVolumes`; a back lean was tried and dropped: "straight vertically"). SHA-256 `e301a5172eb47fc16a2ab6437106786a6dbf4ea6bab17f347314ade9bb3af468`.
+
+## Hard and Super Hard colours (the owner, 2026-12-13)
+
+"During Hard and Super Hard levels the Play button turns red and purple", and in the level "remove the hard / super hard
+labels and recolour the level plaque at the top in the same colours". All on their sources' canvases, crops and nine-slices:
+
+- `play-reference-v3-hard.png` / `-superhard.png` (1961×802): only the button's green (face, outline, lip) turned red / purple,
+  the leaves, flowers and gloss kept (`tools/navigation/hard_play.py`). SHA-256 `c852a60efef5dbbf9deca36cde2ef07b5414d910fdd9bc60c1db271278216695` / `19ed7f13ad080d8866c37bbbd19dc0507d46dc8e9a886b091c54ccc1fd67ae48`.
+- `level-sign-v2-hard.png` / `-superhard.png` (2172×724): only the wood turned red / purple, the leaves and flowers kept
+  (`tools/navigation/hard_level_sign.py`). SHA-256 `87d9ca56765cfd1fd5546b30befd35b3f9182db0c6bece9c47cfb6e3a5a68c07` / `06a410a6ce9ef38dc26e24c3e306a0b6b03d989244ad4094d05b9194d912eaa1`.

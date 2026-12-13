@@ -128,7 +128,7 @@ namespace Bloomlings.Playtest.Design
             Kit.WoodSign(p, r.Plaque, PlaytestText.F("common.level", NumberText.Group(level)), T.LevelHome);
             bool available = app.CanStartLevel;
             TypeStyle play = T.ButtonLarge with { Size = Math.Max(T.ButtonLarge.Size, r.Play.Height * ReferenceHomeRegions.PlayLabelShare / p.Scale) };
-            Kit.PrimaryButton(p, r.Play, PlaytestText.T("common.play"), available ? app.StartLevel : (Action?)null, play, decorate: true, playArrow: false, breathe: app.Overlays.Count == 0,hero:true);
+            Kit.PrimaryButton(p, r.Play, PlaytestText.T("common.play"), available ? app.StartLevel : (Action?)null, play, decorate: true, playArrow: false, breathe: app.Overlays.Count == 0,hero:true,heroArt:PrimaryActionDesign.PlayFor(app.ToneOf(level)));
             if (look.Teaser && next.HasValue)
             {
                 string teaser = next.Value.WinsToGo == 1 ? PlaytestText.T("home.level_to_reward") : PlaytestText.F("home.levels_to_reward", next.Value.WinsToGo);
@@ -743,11 +743,8 @@ namespace Bloomlings.Playtest.Design
                     BadgeDisc(p, prop.Inset(prop.Width * 0.14f));
                 }
 
-                BubbleSign(p, plank, b.Label);
-                if (b.Timer != null)
-                {
-                    OfferCards.Timer(p, OfferLook.BubbleTimer(prop), b.Timer, prefix: false);
-                }
+                // The owner, 2026-12-13: a bubble with a timer shows only the timer on its plank, the others their title.
+                BubbleSign(p, plank, b.Timer ?? b.Label, b.Timer != null);
 
                 if (b.Key == "daily" && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
                 {
@@ -761,20 +758,45 @@ namespace Bloomlings.Playtest.Design
             return moving;
         }
 
-        /// <summary>A bubble's plank: the pages' title sign (<see cref="Kit.WoodSign"/>), its label in the title's letters.</summary>
-        private static void BubbleSign(IPainter p, Box plank, string label)
+        /// <summary>
+        /// A bubble's plank: the pages' title sign (<see cref="Kit.WoodSign"/>), its label in the title's letters; a timer's
+        /// time left after a small stopwatch (<paramref name="timer"/>).
+        /// </summary>
+        private static void BubbleSign(IPainter p, Box plank, string label, bool timer = false)
         {
-            if (!Kit.HasSkin(p, SkinSlices.Plank))
+            Box content;
+            if (Kit.HasSkin(p, SkinSlices.Plank))
+            {
+                // The owner's smooth plank (the 9-slice experiment of 2026-12-13), a little taller than the sign's box.
+                p.Mark("ui.skin.plank");
+                Box board = Box.FromCenter(plank.CenterX, plank.CenterY - (plank.Height * 0.08f), plank.Width * 0.95f, plank.Height * 1.15f);
+                content = Kit.Skin(p, SkinSlices.Plank, board);
+            }
+            else if (!timer)
             {
                 Kit.WoodSign(p, plank, label, T.Title);
                 return;
             }
+            else
+            {
+                Kit.WoodSign(p, plank, string.Empty, T.Title);
+                content = plank.Inset(plank.Height * 0.2f);
+            }
 
-            // The owner's smooth plank (the 9-slice experiment of 2026-12-13), a little taller than the sign's box.
-            p.Mark("ui.skin.plank");
-            Box board = Box.FromCenter(plank.CenterX, plank.CenterY - (plank.Height * 0.08f), plank.Width * 0.95f, plank.Height * 1.15f);
-            Box content = Kit.Skin(p, SkinSlices.Plank, board);
             TextLook look = NavigationSkin.TitleLetters;
+            if (timer)
+            {
+                float icon = content.Height * 0.86f;
+                float width = p.MeasureText(label, NavigationSkin.Title) * (content.Height * .74f / p.U(NavigationSkin.Title.Size));
+                float total = Math.Min(content.Width, icon + (icon * 0.15f) + width);
+                Box watch = Box.FromCenter(content.CenterX - (total / 2f) + (icon / 2f), content.CenterY, icon, icon);
+                p.Mark("ui.offer.timer");
+                p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
+                Box text = new Box(watch.Right + (icon * 0.15f), content.Top, content.CenterX + (total / 2f), content.Bottom);
+                p.Text(label, text.CenterX, text.CenterY, NavigationSkin.Title, look.FillTop, text.Width, content.Height * .74f / p.U(NavigationSkin.Title.Size), look);
+                return;
+            }
+
             p.Text(label, content.CenterX, content.CenterY, NavigationSkin.Title, look.FillTop, content.Width, content.Height * .78f / p.U(NavigationSkin.Title.Size), look);
         }
 

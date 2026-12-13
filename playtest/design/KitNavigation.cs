@@ -74,10 +74,10 @@ namespace Bloomlings.Playtest.Design
             return slice.Content(box);
         }
 
-        public static void NavigationSignArt(IPainter p, Box box, TypeStyle original)
+        public static void NavigationSignArt(IPainter p, Box box, TypeStyle original, string? signAsset = null)
         {
             p.Mark("ui.sign.wood"); p.Mark("font.shop");
-            string asset = NavigationSkin.Sign(original);
+            string asset = signAsset != null && p.HasSprite(signAsset) ? signAsset : NavigationSkin.Sign(original);
             if (p.HasSprite(asset)) SlicedSprite(p, asset, box, NavigationSkin.SignBorderX, NavigationSkin.SignBorderY);
             else p.Picture("ui.sign.wood/laminate", box, (w, h) => UiRaster.LaminateSign(w, h, h * .28f));
         }

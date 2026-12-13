@@ -179,6 +179,18 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static string CoinPack(int size) => "decor/shop-coins-" + size;
 
+        /// <summary>
+        /// A coin pack's picture box, growing with the pack (the owner, 2026-12-13: "the coins are too big when there are few,
+        /// make them grow"): pack 1 at 55% of the card's art box, pack 6 at all of it, standing on the box's bottom.
+        /// </summary>
+        public static Box CoinArt(Box box, string art)
+        {
+            const string prefix = "decor/shop-coins-";
+            if (!art.StartsWith(prefix, StringComparison.Ordinal) || !int.TryParse(art.Substring(prefix.Length), out int size)) return box;
+            float k = 0.55f + (0.09f * (Math.Max(1, Math.Min(6, size)) - 1));
+            return new Box(box.CenterX - (box.Width * k / 2f), box.Bottom - (box.Height * k), box.CenterX + (box.Width * k / 2f), box.Bottom);
+        }
+
         /// <summary>A shop picture: the shop's atlas art by its name, or a Decor picture when the name is a <c>decor/</c> path.</summary>
         private static void Art(List<ShopVisual> n, Box b, string art) => n.Add(new ShopVisual(ShopVisualKind.Sprite, b, art.StartsWith("decor/", StringComparison.Ordinal) ? art : "shop/" + art));
         private static void Buy(List<ShopVisual> n, Box b, string price, string id) => n.Add(new ShopVisual(ShopVisualKind.Button, b, price, id, Price));
@@ -240,7 +252,7 @@ namespace Bloomlings.Client.UI.Design
         {
             if (!visible(o.Id)) return;
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: ShopGroup.Petals));
-            Art(n, In(b, 0.04f, 0.045f, 0.96f, 0.66f), o.Art);
+            Art(n, CoinArt(In(b, 0.04f, 0.045f, 0.96f, 0.66f), o.Art), o.Art);
             if (o.ValuePercent > 0) Label(n, In(b, 0.62f, 0.015f, 0.96f, 0.125f), "+" + o.ValuePercent + "%", Small);
             Label(n, In(b, 0.025f, 0.54f, 0.975f, 0.70f), NumberText.Group(o.Petals), Amount);
             Buy(n, In(b, 0.08f, 0.72f, 0.92f, 0.97f), o.Price, o.Id);

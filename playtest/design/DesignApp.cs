@@ -263,6 +263,27 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool DailyChallengeAvailable => Rounds == null;
 
+        /// <summary>
+        /// The colour of Home's Play for <paramref name="level"/> (the owner, 2026-12-13: red before a Hard level, purple before a
+        /// Super Hard one): the round manifest's class, once the game shows that class's colour (the roadmap's
+        /// <c>profile.hard</c> / <c>profile.super_hard</c>, as the level's plaque).
+        /// </summary>
+        public LevelTone ToneOf(int level)
+        {
+            if (Rounds == null || !Rounds.Has(level))
+            {
+                return LevelTone.Normal;
+            }
+
+            Bloomlings.Core.Rounds.RoundClass c = Rounds.Listed(level).Class;
+            if (c == Bloomlings.Core.Rounds.RoundClass.SuperHard && Meta.Progression.IsUnlocked("profile.super_hard"))
+            {
+                return LevelTone.SuperHard;
+            }
+
+            return c == Bloomlings.Core.Rounds.RoundClass.Hard && Meta.Progression.IsUnlocked("profile.hard") ? LevelTone.Hard : LevelTone.Normal;
+        }
+
         /// <summary>Whether <paramref name="level"/> is past the last round level, so "new levels soon" shows instead (spec 006 T028).</summary>
         public bool NewLevelsSoon(int level) => Rounds != null && PlaytestMeta.BeyondLastLevel(level, Rounds.LevelCount);
 

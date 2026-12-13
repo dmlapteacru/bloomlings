@@ -476,9 +476,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Home's Play is a little darker (`Navigation/play-reference-v3.png`, `tools/navigation/darker_play.py`) with an upright,
   more volumetric label: four looks tried (`PrimaryActionDesign.PlayVolumes`: deep, candy, chunky, green inner line), the
   shown one `PlayVolume`, the owner chose 0, deep (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
-  `PlaySingle`); the Store's purchase buttons are capsules in the bottom menu's selected tile's gold rim and green face
-  (`ShopBodyDesign.GoldPrice`, `Shop/price-button-tile.png`, `tools/navigation/tile_price_button.py`; the rim-only try
-  `price-button-gold.png` kept for the owner's comparison); the owner's words of 2026-12-13.
+  `PlaySingle`); the Store's purchase buttons are rounded rectangles (radius 0.30 of the height) in the bottom menu's selected
+  tile's gold rim, twice as thick, and green face (`ShopBodyDesign.GoldPrice`, `Shop/price-button-tile.png`,
+  `tools/navigation/tile_price_button.py`; the rim-only try `price-button-gold.png` kept for the owner's comparison); the coin
+  packs' pictures grow with the pack (`ShopBodyDesign.CoinArt`, 55% to 100%); a Home bubble with a timer shows only the
+  timer on its plank, the others their title; there is no HARD / SUPER HARD label in a level: the Level plaque is red on
+  a Hard level and purple on a Super Hard one (`NavigationSkin.LevelSign`, `LevelTone`, `level-sign-v2-hard/-superhard.png`,
+  `tools/navigation/hard_level_sign.py`) and Home's Play before such a level too (`PrimaryActionDesign.PlayFor`,
+  `DesignApp.ToneOf`, `play-reference-v3-hard/-superhard.png`, `tools/navigation/hard_play.py`), once the roadmap's
+  `profile.hard` / `profile.super_hard` is open, as the badge was (playtest; Unity keeps the badge); the owner's words of
+  2026-12-13.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with

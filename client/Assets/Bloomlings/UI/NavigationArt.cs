@@ -37,7 +37,7 @@ namespace Bloomlings.Client.UI
                 if(name==GameNavigationDesign.Wallet||name==GameNavigationDesign.NameRibbon)border=new Vector4(c.Width*.17f,c.Height*.42f,c.Width*.17f,c.Height*.42f);
                 var navBorder=GameNavigationDesign.NavBorders(name);
                 if(navBorder.X>0)border=new Vector4(c.Width*navBorder.X,c.Height*navBorder.Y,c.Width*navBorder.X,c.Height*navBorder.Y);
-                if(name==PrimaryActionDesign.Plain||name==PrimaryActionDesign.Decorated||name==PrimaryActionDesign.Play)border=new Vector4(c.Width*PrimaryActionDesign.BorderX(name!=PrimaryActionDesign.Plain),c.Height*PrimaryActionDesign.BorderY,c.Width*PrimaryActionDesign.BorderX(name!=PrimaryActionDesign.Plain),c.Height*PrimaryActionDesign.BorderY);
+                if(name==PrimaryActionDesign.Plain||name==PrimaryActionDesign.Decorated||PrimaryActionDesign.IsPlay(name))border=new Vector4(c.Width*PrimaryActionDesign.BorderX(name!=PrimaryActionDesign.Plain),c.Height*PrimaryActionDesign.BorderY,c.Width*PrimaryActionDesign.BorderX(name!=PrimaryActionDesign.Plain),c.Height*PrimaryActionDesign.BorderY);
                 if(name==PrimaryActionDesign.Reward)border=new Vector4(c.Width*.28f,c.Height*.30f,c.Width*.28f,c.Height*.30f);
             }
             else if (name.StartsWith("navigation/icon-", StringComparison.Ordinal))
