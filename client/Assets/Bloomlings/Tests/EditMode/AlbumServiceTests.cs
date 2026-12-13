@@ -116,7 +116,7 @@ namespace Bloomlings.Client.Tests
         {
             Func<string, int?> levels = AlbumService.PictureLevels(Catalog, Published);
             // The owner's pack: forest L7 / L4 / L1 / L17, airmail L54 / L76 / L71 / L96 (scene.json), found by picture code.
-            Assert.That(new[] { "P0113", "P0116", "P0001", "P0065" }.Select(levels), Is.EqualTo(new int?[] { 7, 4, 1, 17 }));
+            Assert.That(new[] { "P0113", "P1185", "P0001", "P0065" }.Select(levels), Is.EqualTo(new int?[] { 7, 4, 1, 17 }));
             Assert.That(new[] { "P0394", "P1092", "P0013", "P0031" }.Select(levels), Is.EqualTo(new int?[] { 54, 76, 71, 96 }));
             Assert.That(levels("P9999"), Is.Null, "a picture no published level holds opens nothing yet");
         }

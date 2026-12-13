@@ -30,7 +30,7 @@
   "P0001",
   "P0002",
   "P0003",
-  "P1120",
+  "P1185",
   "P0118",
   "P0005",
   "P0113",
@@ -66,6 +66,18 @@
     "L7 и L14: семейство тем «Птицы» ближе 10 уровней (§11, 02.11)",
     "L14 и L19: семейство тем «Птицы» ближе 10 уровней (§11, 02.11)"
    ]
+  },
+  {
+   "sequence": true,
+   "rule": "theme family «Насекомые и маленькие существа» 3 times on L2, L4, L17 (17 §11, amendment of 2026-11-02)",
+   "reason": "the hive P1185 that replaced P0116 on L4 is the album forest scene's hive (with L1, L7, L17); levels.mjs REPEAT_EXCEPTIONS",
+   "decidedBy": "owner",
+   "decidedAt": "2026-12-13",
+   "word": "Принимаю как исключение, ставь улей на L4",
+   "notes": [
+    "семейство тем «Насекомые и маленькие существа» 3 раза в волне: L2, L4, L17 (§11, 02.11: не больше 2)",
+    "L2 и L4: семейство тем «Насекомые и маленькие существа» ближе 10 уровней (§11, 02.11)"
+   ]
   }
  ],
  "engine": {
@@ -85,6 +97,6 @@
  "confirmed": "content/rounds/runs/L0001-L0020/confirmed.json",
  "audit": "content/rounds/audit-L0001-L0020.md",
  "ownerResults": [],
- "exportedAt": "2026-12-13T00:47:45.788Z",
+ "exportedAt": "2026-12-13T19:49:46.249Z",
  "fixtureErrors": []
 }

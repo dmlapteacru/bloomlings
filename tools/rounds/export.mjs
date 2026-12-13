@@ -40,7 +40,9 @@ export const RULE_PATTERNS={'one deciding bridge from the second introduction':/
 // notes come from rules that postdate the waves' first transfer and stand on levels the rebuild did not change.
 export const SEQUENCE_EXCEPTIONS={
  '1-20':[{rule:'theme family «Птицы» 4 times on L3, L7, L14, L19 (17 §11, amendment of 2026-11-02)',pattern:/^(семейство тем «Птицы» 4 раза в волне: L3, L7, L14, L19 |L(3|7|14) и L(7|14|19): семейство тем «Птицы» ближе 10 уровней )/,
-  reason:'the four bird levels were transferred on 2026-10-27, before the family rule; the rebuild changed only L4',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'}],
+  reason:'the four bird levels were transferred on 2026-10-27, before the family rule; the rebuild changed only L4',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'},
+  {rule:'theme family «Насекомые и маленькие существа» 3 times on L2, L4, L17 (17 §11, amendment of 2026-11-02)',pattern:/^(семейство тем «Насекомые и маленькие существа» 3 раза в волне: L2, L4, L17 |L2 и L4: семейство тем «Насекомые и маленькие существа» ближе 10 уровней )/,
+  reason:'the hive P1185 that replaced P0116 on L4 is the album forest scene\'s hive (with L1, L7, L17); levels.mjs REPEAT_EXCEPTIONS',decidedBy:'owner',decidedAt:'2026-12-13',word:'Принимаю как исключение, ставь улей на L4'}],
  '21-50':[{rule:'Normal median of L28–L50 above 60 % (17 §5)',pattern:/^медиана обычных Normal вне 50–60 % в окнах по 20 уровней: L28–L50 /,
   reason:'the median comes from levels the rebuild did not change; the rebuilt L38, L39, L49 are below it and the old pictures gave the same median',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'}]};
 // notes the audit already turned into an owner's exception (it reads the level's exception object itself)
