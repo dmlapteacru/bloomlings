@@ -44,6 +44,9 @@
   "Normal|links+cells|after-hard": {
    "trap": true,
    "offset": 0.17
+  },
+  "Normal|links|after-hard": {
+   "trap": true
   }
  }
 }
