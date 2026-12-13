@@ -2067,17 +2067,18 @@
    "intro": null,
    "recipe": "links",
    "slot": "regular",
-   "picture": "P0959",
-   "title": "Жёлудевый футляр для семечка",
-   "N": 995,
+   "picture": "P0948",
+   "title": "Колпак с садовым вихрем",
+   "N": 886,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 25,
-   "swappedFrom": "P1027",
-   "swaps": 1,
+   "hidden": 2,
+   "P": 24,
+   "swappedFrom": "P0959",
+   "swaps": 2,
    "tried": [
-    "P1027"
+    "P1027",
+    "P0959"
    ]
   },
   {
@@ -2162,18 +2163,19 @@
    "intro": null,
    "recipe": "repair+cells",
    "slot": "regular",
-   "picture": "P0062",
-   "title": "Букет тюльпанов в вазе",
-   "N": 772,
+   "picture": "P0010",
+   "title": "Дракончик на книге",
+   "N": 778,
    "band": "700–900",
-   "pack": "batch-0061",
+   "pack": "owner-0010",
    "hidden": 0,
    "P": 24,
    "wantLoss": true,
-   "swappedFrom": "P0327",
-   "swaps": 1,
+   "swappedFrom": "P0062",
+   "swaps": 2,
    "tried": [
-    "P0327"
+    "P0327",
+    "P0062"
    ]
   },
   {
@@ -2210,13 +2212,19 @@
    "intro": null,
    "recipe": "links",
    "slot": "after-hard",
-   "picture": "P0390",
-   "title": "Арфа из колосьев",
-   "N": 855,
+   "picture": "P0977",
+   "title": "Носорог на мягком коврике-пазле",
+   "N": 1156,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Музыка",
-   "hidden": 0,
-   "P": 24
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
+   "P": 30,
+   "swappedFrom": "P0035",
+   "swaps": 2,
+   "tried": [
+    "P0390",
+    "P0035"
+   ]
   },
   {
    "level": 212,
@@ -2224,13 +2232,19 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0343",
-   "title": "Следы динозавра на куске Луны",
-   "N": 869,
+   "picture": "P0062",
+   "title": "Букет тюльпанов в вазе",
+   "N": 772,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Доисторические находки",
-   "hidden": 3,
-   "P": 24
+   "pack": "batch-0061",
+   "hidden": 0,
+   "P": 24,
+   "swappedFrom": "P0327",
+   "swaps": 2,
+   "tried": [
+    "P0343",
+    "P0327"
+   ]
   },
   {
    "level": 213,
@@ -2253,13 +2267,18 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "regular",
-   "picture": "P0302",
-   "title": "Вулкан попкорна в красном ведёрке",
-   "N": 1044,
+   "picture": "P0343",
+   "title": "Следы динозавра на куске Луны",
+   "N": 869,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 2,
-   "P": 30
+   "pack": "packs-0268-0467 · Доисторические находки",
+   "hidden": 3,
+   "P": 24,
+   "swappedFrom": "P0302",
+   "swaps": 1,
+   "tried": [
+    "P0302"
+   ]
   },
   {
    "level": 215,
@@ -2281,13 +2300,19 @@
    "intro": null,
    "recipe": "links",
    "slot": "after-hard",
-   "picture": "P0038",
-   "title": "Котёл с зельем",
-   "N": 873,
+   "picture": "P0035",
+   "title": "Остров в облаках",
+   "N": 1153,
    "band": "800–1200",
    "pack": "batch-0011",
-   "hidden": 1,
-   "P": 24
+   "hidden": 2,
+   "P": 30,
+   "swappedFrom": "P0302",
+   "swaps": 2,
+   "tried": [
+    "P0038",
+    "P0302"
+   ]
   },
   {
    "level": 217,
@@ -2295,14 +2320,20 @@
    "intro": null,
    "recipe": "repair+links",
    "slot": "regular",
-   "picture": "P1017",
-   "title": "Папоротник-гармошка из ткани",
-   "N": 1180,
+   "picture": "P0302",
+   "title": "Вулкан попкорна в красном ведёрке",
+   "N": 1044,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
    "hidden": 2,
    "P": 30,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0984",
+   "swaps": 2,
+   "tried": [
+    "P1017",
+    "P0984"
+   ]
   },
   {
    "level": 218,
@@ -2310,13 +2341,19 @@
    "intro": null,
    "recipe": "shutters+links",
    "slot": "regular",
-   "picture": "P0096",
-   "title": "Старый телефон",
-   "N": 773,
+   "picture": "P0327",
+   "title": "Журавлик из ночного неба",
+   "N": 763,
    "band": "700–900",
-   "pack": "batch-0061",
+   "pack": "packs-0268-0467 · Уютная мистика",
    "hidden": 2,
-   "P": 24
+   "P": 24,
+   "swappedFrom": "P0038",
+   "swaps": 2,
+   "tried": [
+    "P0096",
+    "P0038"
+   ]
   },
   {
    "level": 219,
@@ -2352,13 +2389,22 @@
    "intro": null,
    "recipe": "links+cells",
    "slot": "after-hard",
-   "picture": "P0396",
-   "title": "Деревянный кубик льда",
-   "N": 863,
+   "picture": "P0970",
+   "title": "Скамейка из двух абрикосов",
+   "N": 1014,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Обмен свойствами предметов",
-   "hidden": 1,
-   "P": 24
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
+   "P": 30,
+   "swappedFrom": "P0326",
+   "swaps": 2,
+   "tried": [
+    "P0396",
+    "P0326"
+   ],
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 222,
@@ -2381,13 +2427,19 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P0948",
-   "title": "Колпак с садовым вихрем",
-   "N": 886,
+   "picture": "P1009",
+   "title": "Витрина трёх больших росинок",
+   "N": 974,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 2,
-   "P": 24
+   "hidden": 3,
+   "P": 28,
+   "swappedFrom": "P0953",
+   "swaps": 2,
+   "tried": [
+    "P0948",
+    "P0953"
+   ]
   },
   {
    "level": 224,
@@ -2395,14 +2447,20 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1087",
-   "title": "Пион с крупными лепестками",
-   "N": 686,
+   "picture": "P1125",
+   "title": "Толстый воздушный змей",
+   "N": 570,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 2,
-   "P": 18,
-   "wantLoss": true
+   "P": 19,
+   "wantLoss": true,
+   "swappedFrom": "P1127",
+   "swaps": 2,
+   "tried": [
+    "P1087",
+    "P1127"
+   ]
   },
   {
    "level": 225,
@@ -2424,13 +2482,18 @@
    "intro": null,
    "recipe": "links",
    "slot": "after-hard",
-   "picture": "P0076",
-   "title": "Паровозик",
-   "N": 906,
+   "picture": "P0969",
+   "title": "Оригами-жук из осеннего листа",
+   "N": 982,
    "band": "800–1200",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
+   "P": 26,
+   "swappedFrom": "P0076",
+   "swaps": 1,
+   "tried": [
+    "P0076"
+   ]
   },
   {
    "level": 227,
@@ -2438,13 +2501,19 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P0299",
-   "title": "Лес в спичечном коробке",
-   "N": 957,
+   "picture": "P0326",
+   "title": "Мягкий дорожный конус",
+   "N": 873,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "pack": "packs-0268-0467 · Обмен свойствами предметов",
    "hidden": 2,
-   "P": 24
+   "P": 24,
+   "swappedFrom": "P0390",
+   "swaps": 2,
+   "tried": [
+    "P0299",
+    "P0390"
+   ]
   },
   {
    "level": 228,
@@ -2509,13 +2578,18 @@
    "intro": null,
    "recipe": "repair+cells",
    "slot": "regular",
-   "picture": "P0351",
-   "title": "Магнитофон с водяными колёсами",
-   "N": 1271,
+   "picture": "P0306",
+   "title": "Стиральная машина выпускает облачную пену",
+   "N": 1217,
    "band": "1200–1500",
-   "pack": "packs-0268-0467 · Ретрофутуризм",
-   "hidden": 4,
-   "P": 30
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 2,
+   "P": 30,
+   "swappedFrom": "P0351",
+   "swaps": 1,
+   "tried": [
+    "P0351"
+   ]
   },
   {
    "level": 233,
@@ -2523,14 +2597,20 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P1009",
-   "title": "Витрина трёх больших росинок",
-   "N": 974,
+   "picture": "P0960",
+   "title": "Призма, выпускающая лепестки",
+   "N": 992,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 28,
-   "wantLoss": true
+   "hidden": 2,
+   "P": 24,
+   "wantLoss": true,
+   "swappedFrom": "P0994",
+   "swaps": 2,
+   "tried": [
+    "P1009",
+    "P0994"
+   ]
   },
   {
    "level": 234,
@@ -2584,17 +2664,20 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0934",
-   "title": "Клубничный экскаватор",
-   "N": 982,
+   "picture": "P0390",
+   "title": "Арфа из колосьев",
+   "N": 855,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 2,
-   "P": 26,
-   "relaxed": [
-    "pack"
-   ],
-   "wantLoss": true
+   "pack": "packs-0268-0467 · Музыка",
+   "hidden": 0,
+   "P": 24,
+   "wantLoss": true,
+   "swappedFrom": "P0076",
+   "swaps": 2,
+   "tried": [
+    "P0934",
+    "P0076"
+   ]
   },
   {
    "level": 238,
@@ -2602,13 +2685,19 @@
    "intro": null,
    "recipe": "repair+links",
    "slot": "regular",
-   "picture": "P0010",
-   "title": "Дракончик на книге",
-   "N": 778,
+   "picture": "P0096",
+   "title": "Старый телефон",
+   "N": 773,
    "band": "700–900",
-   "pack": "owner-0010",
-   "hidden": 0,
-   "P": 24
+   "pack": "batch-0061",
+   "hidden": 2,
+   "P": 24,
+   "swappedFrom": "P0028",
+   "swaps": 2,
+   "tried": [
+    "P0010",
+    "P0028"
+   ]
   },
   {
    "level": 239,
@@ -2737,14 +2826,23 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P0960",
-   "title": "Призма, выпускающая лепестки",
-   "N": 992,
+   "picture": "P0994",
+   "title": "Пень с карамельной сердцевиной",
+   "N": 978,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
-   "P": 24,
-   "wantLoss": true
+   "P": 26,
+   "wantLoss": true,
+   "swappedFrom": "P0299",
+   "swaps": 2,
+   "tried": [
+    "P0960",
+    "P0299"
+   ],
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 249,
@@ -2752,17 +2850,20 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0977",
-   "title": "Носорог на мягком коврике-пазле",
-   "N": 1156,
+   "picture": "P0038",
+   "title": "Котёл с зельем",
+   "N": 873,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 2,
-   "P": 30,
-   "relaxed": [
-    "pack"
-   ],
-   "wantLoss": true
+   "pack": "batch-0011",
+   "hidden": 1,
+   "P": 24,
+   "wantLoss": true,
+   "swappedFrom": "P0934",
+   "swaps": 2,
+   "tried": [
+    "P0977",
+    "P0934"
+   ]
   }
  ],
  "assignMissing": [],

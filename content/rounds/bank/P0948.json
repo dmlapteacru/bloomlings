@@ -54,6 +54,41 @@
     "быстрая оценка вне зоны после поправок": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|repair+latch||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 6,
+    "evaluated": 0,
+    "seconds": 2
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 4,
+    "quick": 8,
+    "evaluated": 0,
+    "seconds": 14
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
@@ -66,6 +101,13 @@
   "Normal|links+cells|regular": {
    "trap": true,
    "offset": -3.5
+  },
+  "Normal|repair+latch|regular": {
+   "offset": -3.98
+  },
+  "Normal|links|regular": {
+   "trap": true,
+   "offset": -3.16
   }
  }
 }

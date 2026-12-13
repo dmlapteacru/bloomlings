@@ -63,6 +63,23 @@
     "evaluate: канал: выходы различаются на 8 пунктов, нужно 10+ (better)": 1,
     "evaluate: вынужденных решений больше 35 % (§5)": 1
    }
+  },
+  {
+   "combo": "Hard|links+shutters+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.3,
+    "attempts": 3,
+    "quick": 9,
+    "evaluated": 2,
+    "seconds": 72
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 58 % (не больше 25 %, §5)": 1
+   }
   }
  ],
  "tune": {
@@ -72,6 +89,16 @@
    "offset": -4.91,
    "quick": 0.125,
    "at": "2026-12-12"
+  },
+  "Hard|links+shutters+hidden|Hard": {
+   "t": 0.3,
+   "cols": 4,
+   "offset": -5.99,
+   "quick": 0.325,
+   "at": "2026-12-13"
   }
- }
+ },
+ "placed": [
+  "P0407-Hlinks+shutters+hidden-g1213-a-2"
+ ]
 }

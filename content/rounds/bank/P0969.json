@@ -1,0 +1,33 @@
+{
+ "picture": "P0969",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links||tune|after-hard|2026-12-13",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.54,
+    "attempts": 1,
+    "quick": 5,
+    "evaluated": 1,
+    "seconds": 5
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|links|after-hard": {
+   "t": 0.54,
+   "cols": 3,
+   "offset": -2.45,
+   "quick": 0.775,
+   "at": "2026-12-13"
+  }
+ },
+ "placed": [
+  "P0969-Nlinks-g1213-0"
+ ]
+}

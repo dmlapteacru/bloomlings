@@ -18,9 +18,38 @@
    "reasons": {
     "канал: нет острова за водой с двумя выходами и родником (17 §8)": 1
    }
+  },
+  {
+   "combo": "Hard|links+shutters+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.44,
+    "attempts": 5,
+    "quick": 12,
+    "evaluated": 5,
+    "seconds": 138
+   },
+   "tried": 5,
+   "found": 1,
+   "reasons": {
+    "evaluate: спокойная игра: Super Hard выигрывается в 55 % (не больше 25 %, §5)": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 83 % (не больше 25 %, §5)": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 4–6 для Normal": 1
+   }
   }
  ],
  "tune": {
-  "Super Hard|links+canal+shutters|Super Hard": {}
- }
+  "Super Hard|links+canal+shutters|Super Hard": {},
+  "Hard|links+shutters+cells|Hard": {
+   "t": 0.44,
+   "cols": 5,
+   "offset": -1.03,
+   "quick": 0.4,
+   "at": "2026-12-13"
+  }
+ },
+ "placed": [
+  "P0342-Hlinks+shutters+cells-g1213-a-4"
+ ]
 }

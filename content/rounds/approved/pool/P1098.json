@@ -1,7 +1,7 @@
 {
  "code": "P1098",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0219",
  "version": 1,
  "title": "Ракушка-веер с жемчужиной",
  "theme": "100 простых читаемых картинок — 2026-11-02",
