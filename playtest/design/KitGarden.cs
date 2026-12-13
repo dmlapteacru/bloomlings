@@ -209,9 +209,10 @@ namespace Bloomlings.Playtest.Design
         public static void WoodSign(IPainter p, Box box, string text, TypeStyle style, SignDecor decor = SignDecor.None, Rgba? letters = null, float ivyScale = 1f)
         {
             TextLook look = NavigationSkin.TitleLetters;
-            SkinSlice? skin = style == PopupDesign.Title ? SkinSlices.SignFlower
-                : style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? SkinSlices.SignLogs : SkinSlices.SignFlowers;
-            if (HasSkin(p, skin))
+            // The Level plaque keeps its own sign (the owner, 2026-12-13: "return it as it was", warmed: level-sign-v2).
+            bool level = style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome;
+            SkinSlice skin = style == PopupDesign.Title ? SkinSlices.SignFlower : SkinSlices.SignFlowers;
+            if (!level && HasSkin(p, skin))
             {
                 // The owner's signs (the 9-slice experiment of 2026-12-13): the popups' with the pink flower on top, the pages'
                 // with white flowers at both ends, the level's rough plank.

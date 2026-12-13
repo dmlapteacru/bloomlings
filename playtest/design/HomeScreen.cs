@@ -770,7 +770,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            // The owner's pointed plank with a flower (the 9-slice experiment of 2026-12-13), a little taller than the sign's box.
+            // The owner's smooth plank (the 9-slice experiment of 2026-12-13), a little taller than the sign's box.
             p.Mark("ui.skin.plank");
             Box board = Box.FromCenter(plank.CenterX, plank.CenterY - (plank.Height * 0.08f), plank.Width * 0.95f, plank.Height * 1.15f);
             Box content = Kit.Skin(p, SkinSlices.Plank, board);

@@ -76,7 +76,7 @@ namespace Bloomlings.Client.UI.Design
         private static readonly ColorSet IdleRim = new ColorSet("nav.rim.idle", Rgba.FromHex("#AAA0E9"), Rgba.FromHex("#E4DFFF"), Rgba.FromHex("#504084"), Rgba.FromHex("#46376F"));
         public static ColorSet Color(int index, bool selected) => selected ? Green : Colors[Math.Abs(index) % Colors.Length];
         public static byte[] Button(int w, int h, int index, bool selected) => ShopBodyRaster.Framed(w, h, 0.48f, selected ? ActiveRim : IdleRim, Color(index, selected), 0.05f, true, 0.22f, 0.006f, 0.7f);
-        public static string Sign(TypeStyle style) => style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? "navigation/level-sign-v1" : "navigation/page-sign-v1";
+        public static string Sign(TypeStyle style) => style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? "navigation/level-sign-v2" : "navigation/page-sign-v1";
         public static float SignTextShare(TypeStyle style) => style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? 0.62f : 0.46f;
         public static float SignRoom(Box box) => Math.Max(box.Width * 0.40f, box.Width - box.Height * 1.30f);
         public static Box TabIcon(Box box) { float s = Math.Min(box.Height * 0.72f, box.Width * 0.24f); return Box.FromCenter(box.Left + box.Height * 0.14f + s * 0.5f, box.CenterY - box.Height * 0.025f, s, s); }

@@ -148,3 +148,11 @@ button, only red". `red-console-v2.png` (1159×1356 RGBA) is `wood-selected-v1.p
 to crimson, the green face 20% darker, the gold rim a lighter red with its highlights kept. The same runtime crop (97,107)
 959×1100 and nine-slice X=25%, Y=25% as the selected tile, stretched over the whole menu; no dividers between the places.
 `wood-console-v1.png` stays. SHA-256 `b1c38e53361256e8c0d186e8abba639d3826e4a3fdd1d8bcd039e7de2e24161c`.
+
+## The warmed Level sign (the owner, 2026-12-13)
+
+"Return the level plaque as it was (before the dark one), but bring it a little to the colour of the current ones."
+`level-sign-v2.png` (2172×724 RGBA, the same canvas, crop and nine-slice as `level-sign-v1.png`, which stays) is
+`level-sign-v1.png` with its wood moved 70% of the way to the median hue, saturation and value of the owner's lighter sign
+`Decor/ui9-sign-flowers.png` (hue −7°, saturation ×1.24, value ×0.93; the leaves and the flowers kept) by
+`tools/navigation/warm_level_sign.py`. SHA-256 `a661ff9460737c7d79ef613903ec00f6aa36e4973c8f0d86527e988a1ee22021`.
