@@ -301,6 +301,7 @@ namespace Bloomlings.Client.UI.Design
                     RoundedBox(x, y, 0f, -0.3f, 0.62f, 0.5f, 0.12f),
                     MathF.Abs(Length(x, y - 0.25f) - 0.36f) - 0.1f + Step(y < 0.2f)),
                 ["ui.star"] = (x, y) => StarShape(x, y, 0.9f),
+                ["ui.star.full"] = (x, y) => FullStar(x, y + 0.05f, 0.95f, 0.48f) - 0.06f,
                 ["ui.star2"] = (x, y) => Min(StarShape((x + 0.42f) * 1.7f, y * 1.7f, 0.9f) / 1.7f, StarShape((x - 0.42f) * 1.7f, y * 1.7f, 0.9f) / 1.7f),
                 ["ui.cross"] = Cross,
                 ["ui.close"] = (x, y) => Cross(x * 1.25f, y * 1.25f) / 1.25f,
@@ -971,6 +972,26 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The offset of a coordinate from its nearest multiple of a period (in −period/2..period/2).</summary>
         private static float Repeat(float v, float period) => v - (period * MathF.Floor((v / period) + 0.5f));
+
+        /// <summary>A plump five-pointed star, a point up (the Daily Reward track's next stop): the exact star's distance.</summary>
+        private static float FullStar(float x, float y, float r, float inner)
+        {
+            const float k1x = 0.809016994f, k1y = -0.587785252f;
+            const float k2x = -k1x, k2y = k1y;
+            x = MathF.Abs(x);
+            float d1 = 2f * MathF.Max((k1x * x) + (k1y * y), 0f);
+            x -= d1 * k1x;
+            y -= d1 * k1y;
+            float d2 = 2f * MathF.Max((k2x * x) + (k2y * y), 0f);
+            x -= d2 * k2x;
+            y -= d2 * k2y;
+            x = MathF.Abs(x);
+            y -= r;
+            float bax = inner * -k1y, bay = (inner * k1x) - 1f;
+            float h = Math.Clamp(((x * bax) + (y * bay)) / ((bax * bax) + (bay * bay)), 0f, r);
+            float dx = x - (bax * h), dy = y - (bay * h);
+            return Length(dx, dy) * MathF.Sign((y * bax) - (x * bay));
+        }
 
         private static float StarShape(float x, float y, float r)
         {

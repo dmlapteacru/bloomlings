@@ -39,7 +39,7 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void FiveStationsStayOnOneShelf_WithASeparateClaimAction()
+        public void TheStepsAreRowsFromTopToBottom_EachWithItsOwnButton_TheLaterOnesAlongTheTrack()
         {
             foreach((float width,float height) in new[]{(320f,568f),(360f,780f),(414f,966f)})
             {
@@ -47,15 +47,22 @@ namespace Bloomlings.Client.Tests
                 var card=Bloomlings.Client.UI.Design.ScreenLayout.Card(width,height,insets,Bloomlings.Client.UI.Design.DailyRewardCard.ContentUnits(5));
                 var layout=Bloomlings.Client.UI.Design.DailyRewardCard.Layout(card.Body,Bloomlings.Client.UI.Design.DesignTokens.ScaleFor(width,height),5);
                 Assert.That(layout.Rows.Length,Is.EqualTo(5));
+                Assert.That(layout.First.Within(card.Body) && layout.Well.Within(card.Body) && layout.Caption.Within(card.Body),Is.True);
+                Assert.That(layout.First.Overlaps(layout.Well),Is.False,"step 1 stands on its own row above the well");
                 for(int i=0;i<5;i++)
                 {
-                    Assert.That(layout.Rows[i].Within(layout.Shelf),Is.True);
-                    if(i>0)Assert.That(layout.Rows[i].Overlaps(layout.Rows[i-1]),Is.False);
+                    var parts=Bloomlings.Client.UI.Design.DailyRewardCard.Row(layout.Rows[i],!DailyRewardService.IsAdStep(i+1));
+                    Assert.That(parts.Button.Within(parts.Row) && parts.Coin.Within(parts.Row) && parts.Amount.Within(parts.Row),Is.True);
+                    Assert.That(parts.Amount.Overlaps(parts.Button) || parts.Coin.Overlaps(parts.Amount),Is.False);
+                    Assert.That(parts.HasTag,Is.EqualTo(!DailyRewardService.IsAdStep(i+1)),"a free step wears the tag");
+                    if(i==0)continue;
+                    Assert.That(layout.Rows[i].Within(layout.Well),Is.True);
+                    Assert.That(layout.Rows[i].Top,Is.GreaterThan(layout.Rows[i-1].Bottom),"rows go from top to bottom");
+                    Assert.That(layout.Stops[i].Within(layout.Well) && !layout.Stops[i].Overlaps(layout.Rows[i]),Is.True,"each later row's stop on the track at its left");
                 }
-                Assert.That(layout.Claim.Within(card.Body),Is.True);
-                Assert.That(layout.Claim.Overlaps(layout.Shelf),Is.False);
-                Assert.That(layout.Caption.Within(card.Body),Is.True);
-                Assert.That(layout.Claim.Overlaps(layout.Caption),Is.False);
+                Assert.That(layout.Caption.Top,Is.GreaterThanOrEqualTo(layout.Well.Bottom));
+                Assert.That(Bloomlings.Client.UI.Design.DailyRewardCard.TrackFill(layout,1),Is.Null);
+                Assert.That(Bloomlings.Client.UI.Design.DailyRewardCard.TrackFill(layout,3)!.Value.Bottom,Is.EqualTo(layout.Stops[3].CenterY).Within(.01f),"green down to the next step");
             }
         }
 

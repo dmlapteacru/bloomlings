@@ -397,11 +397,13 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app=Progressed(App(data),content,87);CloseAll(app);app.OpenDailyReward();Run(app,p,.5f);
                 Box body=ScreenLayout.Card(p.Width,p.Height,p.Insets,DailyRewardCard.ContentUnits(5)).Body;
-                Box claim=DailyRewardCard.Layout(body,p.Scale,5).Claim;
+                DailyRewardRegions d=DailyRewardCard.Layout(body,p.Scale,5);
+                var steps=app.Meta.DailyReward.Steps;
+                Box Button(int i)=>DailyRewardCard.Row(d.Rows[i],!steps[i].Ad).Button;
                 long before=app.Meta.Economy.Petals;
-                for(int i=0;i<5;i++){Tap(p,claim);Run(app,p,.15f);}
-                Expect(app.Meta.DailyReward.ClaimedToday==5 && app.Meta.Economy.Petals==before+220,"all five steps pay once in order");
-                Tap(p,claim);Run(app,p,.15f);Expect(app.Meta.Economy.Petals==before+220,"completed reward cannot pay again");
+                for(int i=0;i<5;i++){Tap(p,Button(i));Run(app,p,.15f);}
+                Expect(app.Meta.DailyReward.ClaimedToday==5 && app.Meta.Economy.Petals==before+220,"all five steps pay once in order, each from its own row");
+                for(int i=0;i<5;i++)Tap(p,Button(i));Run(app,p,.15f);Expect(app.Meta.Economy.Petals==before+220,"completed reward cannot pay again");
                 Expect(!Shows(p,PlaytestText.T("daily_reward.claim")) && !Shows(p,PlaytestText.T("daily_reward.watch_claim")),"completed day hides the claim action");
             });
             yield return new Fixture(1, "splash", "Splash", (p, data) =>
@@ -481,12 +483,13 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.daily.step"), "the card shows the steps' rows");
                 DailyRewardRegions d = DailyRewardCard.Layout(ScreenLayout.Card(p.Width, p.Height, p.Insets, DailyRewardCard.ContentUnits(DailyRewardService.StepCount)).Body, p.U(1f), DailyRewardService.StepCount);
                 long petals = app.Meta.Economy.Petals;
-                Tap(p, DailyRewardCard.Row(d.Rows[1]).Button);
+                Expect(p.Slots.Contains("ui.daily.free") && p.Slots.Contains("ui.daily.track"), "the free steps wear the tag and the well its track");
+                Tap(p, DailyRewardCard.Row(d.Rows[1], false).Button);
                 Expect(app.Meta.DailyReward.ClaimedToday == 0, "step 2's greyed Claim waits for step 1");
-                Tap(p, d.Claim);
+                Tap(p, DailyRewardCard.Row(d.Rows[0], true).Button);
                 Expect(app.Meta.DailyReward.ClaimedToday == 1 && app.Meta.Economy.Petals == petals + 20 && app.IsOpen(Overlay.DailyReward), "step 1's Claim pays 20 Petals and the card stays open");
                 Run(app, p, 0.2f);
-                Tap(p, d.Claim);
+                Tap(p, DailyRewardCard.Row(d.Rows[1], false).Button);
                 Expect(app.Meta.DailyReward.ClaimedToday == 2 && app.Meta.Economy.Petals == petals + 50, "step 2 pays 30 Petals after its ad's stand-in");
                 Run(app, p, 0.3f);
                 Expect(app.Meta.DailyReward.StateOf(3) == DailyStepState.Ready && app.Meta.DailyReward.StateOf(4) == DailyStepState.Locked, "step 3 is next, 4 and 5 wait");

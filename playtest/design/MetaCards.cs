@@ -20,34 +20,104 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public static class MetaCards
     {
-        /// <summary>Five display stations and one next-step action; state and UTC reset come from the reward service.</summary>
+        /// <summary>
+        /// The Daily Reward card (spec 005 FR-050 as changed by the owner on 2026-12-13, <see cref="DailyRewardCard"/>): the
+        /// steps as rows from top to bottom, step 1 on its own row and the others in a well along the progress track, each
+        /// with its coin, its amount and its own button; state and the UTC reset come from the reward service.
+        /// </summary>
         public static void DailyReward(IPainter p, DesignApp app, float since)
         {
             DailyRewardService daily = app.Meta.DailyReward;
             IReadOnlyList<DailyRewardStep> steps = daily.Steps;
             CardRegions r = Kit.Card(p, DailyRewardCard.ContentUnits(steps.Count), PlaytestText.T("daily_reward.title"), app.CardClose, Kit.Pop(since), sign: SignDecor.None);
             DailyRewardRegions d = DailyRewardCard.Layout(r.Body, p.U(1f), steps.Count);
+            int claimed = daily.ClaimedToday;
+            (int claimedStep, float claimedSince) = app.DailyClaim;
 
-            Kit.NavigationBar(p,d.Shelf,0);
-            (int claimedStep,float claimedSince)=app.DailyClaim;
-            for(int i=0;i<steps.Count;i++)
+            Kit.Well(p, d.Well, p.U(36f));
+            DailyTrack(p, d, steps, daily, claimed, claimedStep, claimedSince);
+            for (int i = 0; i < steps.Count; i++)
             {
-                DailyRewardStep step=steps[i];DailyStepState state=daily.StateOf(step.Number);DailyRowParts parts=DailyRewardCard.Row(d.Rows[i]);
-                p.Mark("ui.daily.step");Kit.RaisedRow(p,parts.Row,parts.Row.Width*.2f);
-                if(state==DailyStepState.Ready) p.StrokeRound(parts.Row.Inset(p.U(2f)),parts.Row.Width*.2f,p.U(5f),GardenLook.Green.Top);
-                p.Text(step.Number.ToString(CultureInfo.InvariantCulture),parts.Number.CenterX,parts.Number.CenterY,PopupDesign.Label,C.InkBrownSoft,parts.Number.Width,sizeScale:.7f,look:TextLook.Plain(C.InkBrownSoft));
-                Kit.Petal(p,parts.Lotus);p.Text(NumberText.Plus(step.Petals),parts.Amount.CenterX,parts.Amount.CenterY,PopupDesign.Label,C.InkBrown,parts.Amount.Width,sizeScale:.85f,look:TextLook.Plain(C.InkBrown));
-                Box status=parts.Button;
-                if(state==DailyStepState.Claimed) Kit.CheckBadge(p,status.CenterX,status.CenterY,Math.Min(status.Width,status.Height)*DailyRewardCard.CheckPop(step.Number==claimedStep?claimedSince:10));
-                else if(state==DailyStepState.Locked) Kit.RaisedGlyph(p,"ui.lock",status.Inset(status.Width*.12f),C.InkBrownSoft);
-                else if(step.Ad) Kit.AdMark(p,status);
-                if(step.Ad && state!=DailyStepState.Ready) Kit.AdMark(p,Box.FromCenter(parts.Row.Right-parts.Row.Width*.16f,parts.Row.Top+parts.Row.Height*.12f,parts.Row.Width*.26f,parts.Row.Width*.26f));
+                DailyRewardStep step = steps[i];
+                DailyRowParts parts = DailyRewardCard.Row(d.Rows[i], !step.Ad);
+                DailyRow(p, app, daily, step, parts, step.Number == claimedStep ? claimedSince : 10f);
             }
-            if(daily.CanClaim && daily.NextStep is DailyRewardStep next)
-                Kit.PrimaryButton(p,d.Claim,PlaytestText.T(next.Ad?"daily_reward.watch_claim":"daily_reward.claim"),!next.Ad||DailyRewardService.AdStub ? ()=>app.ClaimDailyStep(next) : (Action?)null,iconId:next.Ad?"ui.ad":null);
-            (string key,object[] args)=DailyRewardCard.Duration(daily.MinutesToNextDay);
-            p.Text(PlaytestText.F(DailyRewardCard.CaptionKey(daily.CanClaim),PlaytestText.F(key,args)),d.Caption.CenterX,d.Caption.CenterY,T.Caption,C.InkBrownSoft,d.Caption.Width);
+
+            (string key, object[] args) = DailyRewardCard.Duration(daily.MinutesToNextDay);
+            p.Text(PlaytestText.F(DailyRewardCard.CaptionKey(daily.CanClaim), PlaytestText.F(key, args)), d.Caption.CenterX, d.Caption.CenterY, T.Caption, C.InkBrownSoft, d.Caption.Width);
             Kit.EndCard(p);
+        }
+
+        /// <summary>A step's row: the cream slab, a free step's "Free" tag, the coin and amount, and its button or check.</summary>
+        private static void DailyRow(IPainter p, DesignApp app, DailyRewardService daily, DailyRewardStep step, DailyRowParts parts, float claimedSince)
+        {
+            DailyStepState state = daily.StateOf(step.Number);
+            p.Mark("ui.daily.step");
+            Kit.RaisedRow(p, parts.Row, parts.Row.Height * 0.3f);
+            if (parts.HasTag)
+            {
+                p.Mark("ui.daily.free");
+                Box face = Kit.RaisedButton(p, parts.Tag, GardenLook.Green, 0.5f, 0f, gloss: true);
+                p.Text(PlaytestText.T("common.free"), face.CenterX, face.CenterY, PopupDesign.Label, C.TextOnColor, face.Width * 0.84f, sizeScale: 0.8f, look: TextLook.OnGloss(GardenLook.Green));
+            }
+
+            p.PushAlpha(state == DailyStepState.Claimed ? 0.6f : 1f);
+            Kit.Petal(p, parts.Coin);
+            string amount = NumberText.Group(step.Petals);
+            p.TextLeft(amount, parts.Amount.Left, parts.Amount.CenterY, PopupDesign.Label, C.InkBrown, parts.Amount.Width, look: TextLook.Plain(C.InkBrown));
+            p.PopAlpha();
+
+            Box button = parts.Button;
+            string label = PlaytestText.T("daily_reward.claim");
+            string? icon = step.Ad ? "ui.ad" : null;
+            if (state == DailyStepState.Claimed)
+            {
+                Box badge = DailyRewardCard.Badge(button);
+                Kit.CheckBadge(p, badge.CenterX, badge.CenterY, badge.Width * DailyRewardCard.CheckPop(claimedSince));
+            }
+            else if (state == DailyStepState.Ready)
+            {
+                Kit.PrimaryButton(p, button, label, !step.Ad || DailyRewardService.AdStub ? () => app.ClaimDailyStep(step) : (Action?)null, style: PopupDesign.Label, iconId: icon);
+            }
+            else
+            {
+                Kit.SecondaryButton(p, button, label, null, iconId: icon);
+                Box lockBox = DailyRewardCard.LockBox(button);
+                Kit.LockBadge(p, lockBox.CenterX, lockBox.CenterY, lockBox.Width);
+            }
+        }
+
+        /// <summary>The track down the well's left: a sunk groove, green down to the next step, and a stop by every row.</summary>
+        private static void DailyTrack(IPainter p, DailyRewardRegions d, IReadOnlyList<DailyRewardStep> steps, DailyRewardService daily, int claimed, int claimedStep, float claimedSince)
+        {
+            if (d.Track.Height <= 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.daily.track");
+            Kit.Well(p, d.Track.Inset(-p.U(3f), 0f), d.Track.Width, C.ParchmentEdge);
+            if (DailyRewardCard.TrackFill(d, claimed) is Box fill)
+            {
+                p.FillRound(fill, fill.Width / 2f, GardenLook.Green.Face);
+            }
+
+            for (int i = 1; i < steps.Count; i++)
+            {
+                Box stop = d.Stops[i];
+                switch (daily.StateOf(steps[i].Number))
+                {
+                    case DailyStepState.Claimed:
+                        Kit.CheckBadge(p, stop.CenterX, stop.CenterY, stop.Width * (steps[i].Number == claimedStep ? DailyRewardCard.CheckPop(claimedSince) : 1f));
+                        break;
+                    case DailyStepState.Ready:
+                        Kit.StarBadge(p, stop.CenterX, stop.CenterY, stop.Width);
+                        break;
+                    default:
+                        Kit.KnobBadge(p, stop.CenterX, stop.CenterY, stop.Width * 0.86f);
+                        break;
+                }
+            }
         }
 
         /// <summary>The separate Daily Challenge window. Puzzle content remains native-client only.</summary>

@@ -456,7 +456,8 @@ namespace Bloomlings.Playtest.Design
                 float icon = f.Height * 0.7f;
                 float textWidth = Math.Min(p.MeasureText(label, s), f.Width - (f.Height * 1.6f));
                 float start = f.CenterX - ((icon + p.U(16f) + textWidth) / 2f);
-                Glyph(p, iconId, Box.FromCenter(start + (icon / 2f), f.CenterY, icon, icon), GardenLook.Cream);
+                Box iconBox = Box.FromCenter(start + (icon / 2f), f.CenterY, icon, icon);
+                if (iconId == "ui.ad") AdMark(p, iconBox, enabled); else Glyph(p, iconId, iconBox, GardenLook.Cream);
                 p.Text(label, start + icon + p.U(16f) + (textWidth / 2f), f.CenterY, s, C.InkBrown, textWidth, look: look);
             }
             else

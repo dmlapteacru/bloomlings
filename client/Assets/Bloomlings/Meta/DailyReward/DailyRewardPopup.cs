@@ -1,6 +1,6 @@
 using System;
-using Bloomlings.Client.Art;
 using System.Globalization;
+using Bloomlings.Client.Art;
 using Bloomlings.Client.UI;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Client.UI.Localization;
@@ -8,21 +8,33 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using C=Bloomlings.Client.UI.Design.DesignTokens.Colors;
-using T=Bloomlings.Client.UI.Design.DesignTokens.Type;
 namespace Bloomlings.Client.Meta.DailyReward
 {
-    /// <summary>Today's five steps on one calm shelf; one CTA claims only the next eligible step.</summary>
+    /// <summary>
+    /// The Daily Reward card (spec 005 FR-050 as changed by the owner on 2026-12-13; the playtest's <c>MetaCards.DailyReward</c>,
+    /// laid out by <see cref="DailyRewardCard"/>): the steps as rows from top to bottom, step 1 on its own row and the others
+    /// in a well along the progress track; each row has its coin, its amount and its own button: the green Claim on the next
+    /// step (an ad step's with the clapperboard), the cream Claim greyed with the padlock badge after it, the check once claimed.
+    /// A free step wears the green "Free" tag.
+    /// </summary>
     public sealed class DailyRewardPopup:MonoBehaviour
     {
+        private sealed class RowView
+        {
+            public Image Slab=null!;
+            public CanvasGroup Reward=null!;
+            public TextMeshProUGUI Amount=null!;
+            public Button Claim=null!,Later=null!;
+            public RectTransform Check=null!,Lock=null!;
+            public RectTransform? StopCheck,StopStar,StopKnob;
+        }
+
         private CardView _card=null!;
-        private TextMeshProUGUI _caption=null!,_claimLabel=null!;
-        private Button _claimButton=null!;
-        private RectTransform _ad=null!;
-        private readonly Image[] _ready=new Image[DailyRewardService.StepCount];
-        private readonly RectTransform[] _checks=new RectTransform[DailyRewardService.StepCount];
-        private readonly Image[] _locks=new Image[DailyRewardService.StepCount];
-        private readonly RectTransform[] _ads=new RectTransform[DailyRewardService.StepCount];
-        private readonly TextMeshProUGUI[] _amounts=new TextMeshProUGUI[DailyRewardService.StepCount];
+        private TextMeshProUGUI _caption=null!;
+        private Image _fill=null!;
+        private DailyRewardRegions _regions=null!;
+        private Box _body;
+        private readonly RowView[] _rows=new RowView[DailyRewardService.StepCount];
         private DailyRewardService? _daily;
         private Func<bool>? _adReady;
         private Action<DailyRewardStep,Action<bool>>? _claim;
@@ -30,72 +42,144 @@ namespace Bloomlings.Client.Meta.DailyReward
         private float _nextRefresh;
         private int _claimedStep;
         private float _claimedAt;
+
         public static DailyRewardPopup Create(Transform parent)
         {
             DailyRewardPopup popup=null!;
-            CardView card=UiKit.Card("DailyReward",parent,Loc.T("daily_reward.title"),DailyRewardCard.ContentUnits(5),()=>popup.Hide(),sign:SignDecor.None);
+            const int steps=DailyRewardService.StepCount;
+            CardView card=UiKit.Card("DailyReward",parent,Loc.T("daily_reward.title"),DailyRewardCard.ContentUnits(steps),()=>popup.Hide(),sign:SignDecor.None);
             popup=card.Root.AddComponent<DailyRewardPopup>();popup._card=card;
             Box body=card.Regions.Body;float u=DesignTokens.ScaleFor(UiKit.ScreenBox().Width,UiKit.ScreenBox().Height);
-            DailyRewardRegions d=DailyRewardCard.Layout(body,u,5);
-            RectTransform shelf=UiKit.PopupTray("Shelf",card.Body);UiKit.PlaceBox(shelf,d.Shelf,body);
-            for(int i=0;i<5;i++)
+            DailyRewardRegions d=DailyRewardCard.Layout(body,u,steps);popup._regions=d;popup._body=body;
+            Image well=UiKit.Well("Well",card.Body,36f);UiKit.PlaceBox(well.rectTransform,d.Well,body);
+            if(d.Track.Height>0f)
             {
-                DailyRowParts parts=DailyRewardCard.Row(d.Rows[i]);
-                Image station=UiKit.Row("Step"+(i+1),card.Body,false);UiKit.PlaceBox(station.rectTransform,parts.Row,body);
-                popup._ready[i]=UiKit.RoundRing("Ready",station.transform,UiTheme.Of(GardenLook.Green.Top),b=>b.Width*.2f,_=>UiKit.Units(5));UiFactory.Stretch(popup._ready[i].rectTransform);
-                TextMeshProUGUI number=UiKit.Label("Number",station.transform,(i+1).ToString(CultureInfo.InvariantCulture),PopupDesign.Label,UiTheme.Of(C.InkBrownSoft));UiKit.PlaceBox(number.rectTransform,parts.Number,parts.Row);
-                Image lotus=UiKit.PetalIcon("Petals",station.transform);UiKit.PlaceBox(lotus.rectTransform,parts.Lotus,parts.Row);
-                popup._amounts[i]=UiKit.Label("Amount",station.transform,string.Empty,PopupDesign.Label,UiTheme.Of(C.InkBrown),look:TextLook.Plain(C.InkBrown));UiKit.PlaceBox(popup._amounts[i].rectTransform,parts.Amount,parts.Row);
-                RectTransform check=UiFactory.CreateRect("Check",station.transform);BoxLayout checkLayout=BoxLayout.On(check);UiKit.CheckBadge(checkLayout,b=>Box.FromCenter(b.CenterX,b.CenterY,Math.Min(b.Width,b.Height),Math.Min(b.Width,b.Height)));UiKit.PlaceBox(check,parts.Button,parts.Row);popup._checks[i]=check;
-                popup._locks[i]=UiKit.RaisedGlyph(station.transform,ProceduralSprites.RaisedGlyph("ui.lock",C.InkBrownSoft));UiKit.PlaceBox(popup._locks[i].rectTransform,parts.Button.Inset(parts.Button.Width*.12f),parts.Row);
-                popup._ads[i]=UiKit.AdMark("Ad",station.transform);UiKit.PlaceBox(popup._ads[i],Box.FromCenter(parts.Row.Right-parts.Row.Width*.16f,parts.Row.Top+parts.Row.Height*.12f,parts.Row.Width*.26f,parts.Row.Width*.26f),parts.Row);
+                Image groove=UiKit.Well("Track",card.Body,UiTheme.Of(C.ParchmentEdge));UiKit.PlaceBox(groove.rectTransform,d.Track.Inset(-3f*u,0f),body);
+                popup._fill=UiKit.RoundRect("TrackFill",card.Body,UiTheme.Of(GardenLook.Green.Face),b=>b.Width/2f);UiKit.PlaceBox(popup._fill.rectTransform,d.Track,body);
             }
-            popup._claimButton=UiKit.PrimaryButton("Claim",card.Body,Loc.T("daily_reward.claim"),popup.ClaimNext);
-            UiKit.PlaceBox((RectTransform)popup._claimButton.transform,d.Claim,body);popup._claimLabel=popup._claimButton.GetComponentInChildren<TextMeshProUGUI>();
-            GardenButton claimView=popup._claimButton.GetComponent<GardenButton>();
-            popup._ad=UiKit.AdMark("Ad",claimView.Content);
-            BoxLayout.On(claimView.Content).Watch(popup._claimLabel).Then(b=>
+            for(int i=0;i<steps;i++)
             {
-                Box f=PrimaryActionDesign.Content(b,false);TypeStyle type=PrimaryActionDesign.Type(T.Button);
-                if(popup._ad.gameObject.activeSelf)UiKit.PriceButtonContent(popup._ad,popup._claimLabel,type,f);
-                else KitText.Place(popup._claimLabel,type,f.CenterX,f.CenterY,UiKit.Units(type.Size),f.Width-f.Height*.3f);
-            });
-            popup._caption=UiKit.Label("Caption",card.Body,string.Empty,T.Caption,UiTheme.Of(C.InkBrownSoft));UiKit.PlaceBox(popup._caption.rectTransform,d.Caption,body);
+                // The steps' kinds are fixed (DailyRewardService.IsAdStep); the amounts come with Show.
+                bool ad=DailyRewardService.IsAdStep(i+1);
+                DailyRowParts parts=DailyRewardCard.Row(d.Rows[i],!ad);
+                var view=new RowView();popup._rows[i]=view;
+                view.Slab=UiKit.Row("Step"+(i+1),card.Body,false);UiKit.PlaceBox(view.Slab.rectTransform,parts.Row,body);
+                Transform row=view.Slab.transform;
+                if(parts.HasTag)
+                {
+                    GardenButton tag=UiKit.RaisedButton("Free",row,GardenLook.Green,.5f,gloss:true,raycast:false);UiKit.PlaceBox((RectTransform)tag.transform,parts.Tag,parts.Row);
+                    TextMeshProUGUI free=UiKit.Label("Label",tag.Content,Loc.T("common.free"),PopupDesign.Label,UiTheme.Of(C.TextOnColor),look:TextLook.OnGloss(GardenLook.Green));UiFactory.Stretch(free.rectTransform);
+                }
+                RectTransform reward=UiFactory.CreateRect("Reward",row);UiFactory.Stretch(reward);view.Reward=reward.gameObject.AddComponent<CanvasGroup>();view.Reward.blocksRaycasts=false;
+                Image coin=UiKit.PetalIcon("Coin",reward);UiKit.PlaceBox(coin.rectTransform,parts.Coin,parts.Row);
+                TextMeshProUGUI amount=UiKit.Label("Amount",reward,string.Empty,PopupDesign.Label,UiTheme.Of(C.InkBrown),TextAlignmentOptions.Left,look:TextLook.Plain(C.InkBrown));UiKit.PlaceBox(amount.rectTransform,parts.Amount,parts.Row);
+                view.Amount=amount;
+                int index=i;
+                view.Claim=UiKit.PrimaryButton("Claim",row,Loc.T("daily_reward.claim"),()=>popup.ClaimStep(index),style:PopupDesign.Label);UiKit.PlaceBox((RectTransform)view.Claim.transform,parts.Button,parts.Row);
+                view.Later=UiKit.SecondaryButton("Later",row,Loc.T("daily_reward.claim"),()=>{});view.Later.interactable=false;UiKit.PlaceBox((RectTransform)view.Later.transform,parts.Button,parts.Row);
+                if(ad){AdOn(view.Claim,true);AdOn(view.Later,false);}
+                view.Lock=UiKit.LockBadge("Lock",row);Box lockBox=DailyRewardCard.LockBox(parts.Button);UiKit.PlaceBox(view.Lock,lockBox.Inset(-lockBox.Width*.08f),parts.Row);
+                view.Check=UiFactory.CreateRect("Check",row);UiKit.CheckBadge(BoxLayout.On(view.Check),b=>b);UiKit.PlaceBox(view.Check,DailyRewardCard.Badge(parts.Button),parts.Row);
+                if(i>0)
+                {
+                    Box stop=d.Stops[i];
+                    view.StopKnob=KnobBadge(card.Body);UiKit.PlaceBox(view.StopKnob,Box.FromCenter(stop.CenterX,stop.CenterY,stop.Width*.86f,stop.Width*.86f),body);
+                    view.StopStar=StarBadge(card.Body);UiKit.PlaceBox(view.StopStar,stop,body);
+                    view.StopCheck=UiFactory.CreateRect("StopCheck",card.Body);UiKit.CheckBadge(BoxLayout.On(view.StopCheck),b=>b);UiKit.PlaceBox(view.StopCheck,stop,body);
+                }
+            }
+            popup._caption=UiKit.Label("Caption",card.Body,string.Empty,DesignTokens.Type.Caption,UiTheme.Of(C.InkBrownSoft));UiKit.PlaceBox(popup._caption.rectTransform,d.Caption,body);
             card.Root.SetActive(false);return popup;
         }
+
+        /// <summary>The clapperboard before a button's label (FR-051), laid out as the price buttons' icon.</summary>
+        private static void AdOn(Button button,bool primary)
+        {
+            GardenButton view=button.GetComponent<GardenButton>();
+            TextMeshProUGUI label=button.GetComponentInChildren<TextMeshProUGUI>();
+            RectTransform mark=UiKit.AdMark("Ad",view.Content);
+            BoxLayout.On(view.Content).Watch(label).Then(b=>
+            {
+                Box f=primary?PrimaryActionDesign.Content(b,false):b;
+                TypeStyle type=primary?PrimaryActionDesign.Type(PopupDesign.Label):PopupDesign.Label;
+                UiKit.PriceButtonContent(mark,label,type,f);
+            });
+        }
+
+        /// <summary>The track's stop of the next step: the check badge's green ball with a white star (the playtest's <c>Kit.StarBadge</c>).</summary>
+        private static RectTransform StarBadge(Transform parent)
+        {
+            RectTransform root=UiFactory.CreateRect("StopStar",parent);BoxLayout layout=BoxLayout.On(root);
+            Box Outer(Box b)=>b.Inset(-b.Width*.1f);
+            UiKit.SoftShadow(layout,Outer,b=>b.Width/2f,.25f,.06f);
+            Image ring=UiKit.RoundRect("Ring",root,Color.white);
+            Image ball=UiFactory.CreateImage("Ball",root,null,Color.white);ball.raycastTarget=false;
+            PictureFit.On(ball,(w,h)=>ProceduralSprites.Ball(GardenLook.Green,Mathf.Min(w,h)),square:true);
+            Image shade=UiKit.ShapeImage("StarShade",root,"ui.star.full",GardenLook.Green.Line);
+            Image star=UiKit.ShapeImage("Star",root,"ui.star.full",Rgba.White);
+            layout.Add(ring.rectTransform,Outer);layout.Add(ball.rectTransform,b=>b);
+            layout.Add(shade.rectTransform,b=>Box.FromCenter(b.CenterX,b.CenterY+(b.Width*.04f),b.Width*.62f,b.Width*.62f));
+            layout.Add(star.rectTransform,b=>Box.FromCenter(b.CenterX,b.CenterY,b.Width*.62f,b.Width*.62f));
+            return root;
+        }
+
+        /// <summary>A later step's stop: the switches' cream knob in a <c>cream.line</c> ring (the playtest's <c>Kit.KnobBadge</c>).</summary>
+        private static RectTransform KnobBadge(Transform parent)
+        {
+            RectTransform root=UiFactory.CreateRect("StopKnob",parent);BoxLayout layout=BoxLayout.On(root);
+            Box Outer(Box b)=>b.Inset(-b.Width*.08f);
+            UiKit.SoftShadow(layout,Outer,b=>b.Width/2f,.25f,.06f);
+            Image ring=UiKit.RoundRect("Ring",root,UiTheme.Of(C.CreamLine));
+            Image knob=UiFactory.CreateImage("Knob",root,null,Color.white);knob.raycastTarget=false;
+            PictureFit.On(knob,(w,h)=>ProceduralSprites.ToggleKnob(Mathf.Min(w,h)),square:true);
+            layout.Add(ring.rectTransform,Outer);layout.Add(knob.rectTransform,b=>b);
+            return root;
+        }
+
         public void Show(DailyRewardService daily,Func<bool> adReady,Action<DailyRewardStep,Action<bool>> claim)
         { _daily=daily;_adReady=adReady;_claim=claim;_pending=false;_claimedStep=0;Refresh();_card.Root.SetActive(true); }
         public void Hide()=>_card.Root.SetActive(false);
         private void Refresh()
         {
             if(_daily==null)return;
-            for(int i=0;i<5;i++)
+            for(int i=0;i<_rows.Length;i++)
             {
-                DailyRewardStep step=_daily.Steps[i];DailyStepState state=_daily.StateOf(step.Number);
-                _amounts[i].text=NumberText.Plus(step.Petals);_ready[i].gameObject.SetActive(state==DailyStepState.Ready);
-                _checks[i].gameObject.SetActive(state==DailyStepState.Claimed);_locks[i].gameObject.SetActive(state==DailyStepState.Locked);_ads[i].gameObject.SetActive(step.Ad);
+                RowView view=_rows[i];DailyRewardStep step=_daily.Steps[i];DailyStepState state=_daily.StateOf(step.Number);
+                view.Amount.text=NumberText.Group(step.Petals);
+                view.Reward.alpha=state==DailyStepState.Claimed?.6f:1f;
+                view.Claim.gameObject.SetActive(state==DailyStepState.Ready);
+                view.Claim.interactable=!_pending && (!step.Ad || DailyRewardService.AdStub || (_adReady?.Invoke() ?? false));
+                view.Later.gameObject.SetActive(state==DailyStepState.Locked);view.Lock.gameObject.SetActive(state==DailyStepState.Locked);
+                view.Check.gameObject.SetActive(state==DailyStepState.Claimed);
+                view.StopCheck?.gameObject.SetActive(state==DailyStepState.Claimed);
+                view.StopStar?.gameObject.SetActive(state==DailyStepState.Ready);
+                view.StopKnob?.gameObject.SetActive(state==DailyStepState.Locked);
             }
-            bool available=_daily.CanClaim && _daily.NextStep.HasValue;
-            _claimButton.gameObject.SetActive(available);
-            if(available)
+            if(_fill!=null)
             {
-                bool ad=_daily.NextStep!.Value.Ad;_ad.gameObject.SetActive(ad);
-                _claimLabel.text=Loc.T(ad?"daily_reward.watch_claim":"daily_reward.claim");
-                _claimButton.interactable=!_pending && (!ad || DailyRewardService.AdStub || (_adReady?.Invoke() ?? false));
+                Box? fill=DailyRewardCard.TrackFill(_regions,_daily.ClaimedToday);
+                _fill.gameObject.SetActive(fill.HasValue);
+                if(fill is Box f)UiKit.PlaceBox(_fill.rectTransform,f,_body);
             }
             (string key,object[] args)=DailyRewardCard.Duration(_daily.MinutesToNextDay);
             _caption.text=Loc.F(DailyRewardCard.CaptionKey(_daily.CanClaim),Loc.F(key,args));_nextRefresh=Time.unscaledTime+1;
         }
-        private void ClaimNext()
+        private void ClaimStep(int index)
         {
             if(_pending || _daily==null || !_daily.CanClaim || !_daily.NextStep.HasValue || _claim==null)return;
-            DailyRewardStep step=_daily.NextStep.Value;_pending=true;Refresh();
+            DailyRewardStep step=_daily.NextStep.Value;if(step.Number!=index+1)return;
+            _pending=true;Refresh();
             _claim(step,paid=>{_pending=false;if(!this)return;if(paid){_claimedStep=step.Number;_claimedAt=Time.unscaledTime;}Refresh();});
         }
         private void Update()
         {
             if(Time.unscaledTime>=_nextRefresh)Refresh();
-            if(_claimedStep>0)_checks[_claimedStep-1].localScale=Vector3.one*DailyRewardCard.CheckPop(Time.unscaledTime-_claimedAt);
+            if(_claimedStep>0)
+            {
+                float pop=DailyRewardCard.CheckPop(Time.unscaledTime-_claimedAt);
+                RowView view=_rows[_claimedStep-1];view.Check.localScale=Vector3.one*pop;
+                if(view.StopCheck!=null)view.StopCheck.localScale=Vector3.one*pop;
+            }
         }
     }
 }

@@ -5,59 +5,132 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>A Daily Reward row's parts (<see cref="DailyRewardCard.Row"/>).</summary>
     public readonly struct DailyRowParts
     {
-        public DailyRowParts(Box row, Box number, Box lotus, Box amount, Box button)
+        public DailyRowParts(Box row, Box tag, Box coin, Box amount, Box button)
         {
             Row = row;
-            Number = number;
-            Lotus = lotus;
+            Tag = tag;
+            Coin = coin;
             Amount = amount;
             Button = button;
         }
 
         public Box Row { get; }
 
-        /// <summary>The step's number, at the row's left.</summary>
-        public Box Number { get; }
+        /// <summary>A free step's green "Free" tag at the row's left; empty (zero width) on an ad step.</summary>
+        public Box Tag { get; }
 
-        /// <summary>The lotus before the amount.</summary>
-        public Box Lotus { get; }
+        /// <summary>The coin, after the tag.</summary>
+        public Box Coin { get; }
 
-        /// <summary>The "+N", left-aligned after the lotus.</summary>
+        /// <summary>The amount, left-aligned after the coin.</summary>
         public Box Amount { get; }
 
-        /// <summary>At the row's right: the step's Claim, or the check or padlock badge in its middle.</summary>
+        /// <summary>At the row's right: the step's Claim (green while it is next, cream and padlocked after it), or the check.</summary>
         public Box Button { get; }
+
+        public bool HasTag => Tag.Width > 0f;
     }
 
-    /// <summary>The shared calm shelf, five stations, one claim action and UTC reset caption.</summary>
-    public sealed record DailyRewardRegions(Box Shelf,Box[] Rows,Box Claim,Box Caption);
+    /// <summary>
+    /// The Daily Reward card's regions (the owner, 2026-12-13: "rows from top to bottom, as in Squeeze Pop, in our design"):
+    /// step 1 on its own row at the top, the other steps in a sunk well under it, linked by a progress track down their left
+    /// (<see cref="Stops"/>, one stop a row; <c>Stops[0]</c> is empty), and the reset caption under the well.
+    /// </summary>
+    public sealed record DailyRewardRegions(Box First, Box Well, Box[] Rows, Box[] Stops, Box Track, Box Caption);
 
+    /// <summary>
+    /// The Daily Reward card's layout (spec 005 FR-050 as changed by the owner on 2026-12-13, after the Daily Rewards of the
+    /// owner's other game): the steps as rows from top to bottom, each with its coin, its amount and its own button at the
+    /// right; a free step wears the green "Free" tag, an ad step's button the clapperboard (FR-051). The next step's button
+    /// is the green Claim; a later step's is the cream Claim, greyed, with the padlock badge; a claimed step shows the
+    /// check. The track's stops: a claimed step's check, the next step's green ball with a star, a later step's cream knob.
+    /// </summary>
     public static class DailyRewardCard
     {
-        public const float TopUnits=30f, RowUnits=290f, RowGapUnits=10f, CaptionGapUnits=26f, CaptionUnits=70f;
-        public const float RiseSeconds=.9f;
-        public static float ContentUnits(int steps)=>TopUnits+RowUnits+40f+DesignTokens.Size.CardPrimaryHeight+CaptionGapUnits+CaptionUnits+20f;
-        public static DailyRewardRegions Layout(Box body,float unit,int steps)
+        public const float TopUnits = 22f, FirstRowUnits = 136f, WellGapUnits = 24f, WellPadUnits = 18f;
+        public const float RowUnits = 124f, RowGapUnits = 16f, TrackUnits = 92f, StopUnits = 58f;
+        public const float CaptionGapUnits = 18f, CaptionUnits = 62f, BottomUnits = 10f;
+        public const float RiseSeconds = .9f;
+
+        /// <summary>The card's content height in reference units for <paramref name="steps"/> steps.</summary>
+        public static float ContentUnits(int steps) =>
+            TopUnits + FirstRowUnits + WellGapUnits + WellUnits(steps) + CaptionGapUnits + CaptionUnits + BottomUnits;
+
+        private static float WellUnits(int steps)
         {
-            Box shelf=new Box(body.Left,body.Top+TopUnits*unit,body.Right,body.Top+(TopUnits+RowUnits)*unit);
-            Box[] rows=ScreenLayout.Row(shelf,steps,RowGapUnits*unit,float.MaxValue,false);
-            Box claim=ScreenLayout.CardButton(body,shelf.Bottom+40*unit,true,unit);
-            Box caption=new Box(body.Left,claim.Bottom+CaptionGapUnits*unit,body.Right,claim.Bottom+(CaptionGapUnits+CaptionUnits)*unit);
-            return new DailyRewardRegions(shelf,rows,claim,caption);
+            int rows = Math.Max(1, steps - 1);
+            return (2f * WellPadUnits) + (rows * RowUnits) + ((rows - 1) * RowGapUnits);
         }
-        public static DailyRowParts Row(Box row)
+
+        public static DailyRewardRegions Layout(Box body, float unit, int steps)
         {
-            float w=row.Width,h=row.Height;
-            return new DailyRowParts(row,
-                Box.FromCenter(row.CenterX,row.Top+h*.10f,w*.45f,h*.18f),
-                Box.FromCenter(row.CenterX,row.Top+h*.35f,w*.64f,w*.64f),
-                new Box(row.Left,row.Top+h*.48f,row.Right,row.Top+h*.68f),
-                Box.FromCenter(row.CenterX,row.Top+h*.81f,w*.58f,h*.25f));
+            float side = 8f * unit;
+            float top = body.Top + (TopUnits * unit);
+            var first = new Box(body.Left + side, top, body.Right - side, top + (FirstRowUnits * unit));
+            float wellTop = first.Bottom + (WellGapUnits * unit);
+            var well = new Box(body.Left, wellTop, body.Right, wellTop + (WellUnits(steps) * unit));
+            var rows = new Box[steps];
+            var stops = new Box[steps];
+            rows[0] = first;
+            float trackX = well.Left + (TrackUnits * unit / 2f) + (4f * unit);
+            float stop = StopUnits * unit;
+            for (int i = 1; i < steps; i++)
+            {
+                float rowTop = well.Top + (WellPadUnits * unit) + ((i - 1) * (RowUnits + RowGapUnits) * unit);
+                rows[i] = new Box(well.Left + (TrackUnits * unit), rowTop, well.Right - (WellPadUnits * unit), rowTop + (RowUnits * unit));
+                stops[i] = Box.FromCenter(trackX, rows[i].CenterY, stop, stop);
+            }
+
+            float trackWidth = 14f * unit;
+            Box track = steps > 2
+                ? new Box(trackX - (trackWidth / 2f), stops[1].CenterY, trackX + (trackWidth / 2f), stops[steps - 1].CenterY)
+                : Box.FromCenter(trackX, well.CenterY, 0f, 0f);
+            float captionTop = well.Bottom + (CaptionGapUnits * unit);
+            var caption = new Box(body.Left, captionTop, body.Right, captionTop + (CaptionUnits * unit));
+            return new DailyRewardRegions(first, well, rows, stops, track, caption);
         }
-        /// <summary>A claimed step's check in the middle of its row's claim box: 0.72 of its height.</summary>
+
+        /// <summary>A row's parts; <paramref name="free"/> gives it the "Free" tag at its left.</summary>
+        public static DailyRowParts Row(Box row, bool free)
+        {
+            float h = row.Height;
+            Box button = new Box(row.Right - (h * 0.12f) - (h * 1.78f), row.CenterY - (h * 0.35f), row.Right - (h * 0.12f), row.CenterY + (h * 0.35f));
+            Box tag = free
+                ? new Box(row.Left + (h * 0.12f), row.CenterY - (h * 0.27f), row.Left + (h * 0.12f) + (h * 1.12f), row.CenterY + (h * 0.27f))
+                : new Box(row.Left, row.CenterY, row.Left, row.CenterY);
+            float coinSize = h * 0.66f;
+            float coinLeft = free ? tag.Right + (h * 0.14f) : row.Left + (h * 0.18f);
+            Box coin = new Box(coinLeft, row.CenterY - (coinSize / 2f), coinLeft + coinSize, row.CenterY + (coinSize / 2f));
+            Box amount = new Box(coin.Right + (h * 0.1f), row.CenterY - (h * 0.26f), button.Left - (h * 0.1f), row.CenterY + (h * 0.26f));
+            return new DailyRowParts(row, tag, coin, amount, button);
+        }
+
+        /// <summary>
+        /// The track's green part: from the first stop down to the next step's stop (or the last one), or null while step 2
+        /// is not reached. <paramref name="claimed"/> is the steps claimed today.
+        /// </summary>
+        public static Box? TrackFill(DailyRewardRegions d, int claimed)
+        {
+            int last = Math.Min(claimed, d.Stops.Length - 1);
+            if (last < 2)
+            {
+                return null;
+            }
+
+            return new Box(d.Track.Left, d.Track.Top, d.Track.Right, d.Stops[last].CenterY);
+        }
+
+        /// <summary>The padlock badge over a later step's button's top-right corner: half its height.</summary>
+        public static Box LockBox(Box button)
+        {
+            float s = button.Height * 0.56f;
+            return Box.FromCenter(button.Right - (s * 0.2f), button.Top + (s * 0.12f), s, s);
+        }
+
+        /// <summary>A claimed step's check in the middle of its row's button box: 0.86 of its height.</summary>
         public static Box Badge(Box button)
         {
-            float s = button.Height * 0.72f;
+            float s = button.Height * 0.86f;
             return Box.FromCenter(button.CenterX, button.CenterY, s, s);
         }
 
@@ -109,7 +182,7 @@ namespace Bloomlings.Client.UI.Design
         public static (string Key, object[] Args) Duration(int minutes) =>
             minutes >= 60 ? ("common.hours_minutes", new object[] { minutes / 60, minutes % 60 }) : ("common.minutes", new object[] { Math.Max(1, minutes) });
 
-        /// <summary>The caption's string under the rows: <c>daily_reward.next_in</c> while a step waits, else <c>daily_reward.all_claimed</c>.</summary>
+        /// <summary>The caption's string under the well: <c>daily_reward.next_in</c> while a step waits, else <c>daily_reward.all_claimed</c>.</summary>
         public static string CaptionKey(bool stepsLeft) => stepsLeft ? "daily_reward.next_in" : "daily_reward.all_claimed";
     }
 }

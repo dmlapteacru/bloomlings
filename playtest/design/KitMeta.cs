@@ -68,6 +68,33 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// The Daily Reward track's stop of the next step (the owner, 2026-12-13): the check badge's recipe with a white star
+        /// (<c>ui.star.full</c>) instead of the check.
+        /// </summary>
+        public static void StarBadge(IPainter p, float cx, float cy, float size)
+        {
+            float ring = size * 0.1f;
+            Box outer = Box.FromCenter(cx, cy, size + (2f * ring), size + (2f * ring));
+            SoftShadow(p, outer, outer.Width / 2f, 0.25f, 0.06f);
+            p.FillCircle(cx, cy, outer.Width / 2f, Rgba.White);
+            ColorSet green = GardenLook.Green;
+            p.Picture("ui.badge.ball/green", Box.FromCenter(cx, cy, size, size), (w, h) => UiRaster.Ball(Math.Min(w, h), green.Face, green.Top, green.Lip, green.Line));
+            Box star = Box.FromCenter(cx, cy, size * 0.62f, size * 0.62f);
+            p.Shape("ui.star.full", star.Offset(0f, size * 0.04f), green.Line);
+            p.Shape("ui.star.full", star, Rgba.White);
+        }
+
+        /// <summary>A later step's stop on the Daily Reward track: the switches' cream knob in a <c>cream.line</c> ring, empty.</summary>
+        public static void KnobBadge(IPainter p, float cx, float cy, float size)
+        {
+            float ring = size * 0.08f;
+            Box outer = Box.FromCenter(cx, cy, size + (2f * ring), size + (2f * ring));
+            SoftShadow(p, outer, outer.Width / 2f, 0.25f, 0.06f);
+            p.FillCircle(cx, cy, outer.Width / 2f, C.CreamLine);
+            p.Picture("ui.toggle/knob", Box.FromCenter(cx, cy, size, size), (w, h) => UiRaster.ToggleKnob(Math.Min(w, h)));
+        }
+
+        /// <summary>
         /// The "!" notification badge (<c>ui.badge.alert</c>; spec 005 FR-050, Home's Daily scene while a Daily Reward step
         /// waits and its card was not opened today): the check badge's recipe in red, a glossy <c>set.red</c> ball
         /// (<see cref="UiRaster.Ball"/>) in a white ring with a white "!" over its darker line, over a soft shadow, pulsing

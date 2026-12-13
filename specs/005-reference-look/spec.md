@@ -843,6 +843,17 @@ question:
 - Q: The slowdown? → A: Investigated separately (the owner: "after the design change it started to lag badly; it did not
   before").
 
+### Session 2026-12-13 (the owner: the Daily Reward as rows)
+
+The owner: "The Daily Reward has to be redone as in Squeeze Pop: rows from top to bottom with the free, watch and so on
+variants; on the whole exactly as there, only in our design" (FR-050 as changed). The card now lists the steps as rows
+from top to bottom, step 1 on its own row and steps 2–5 in a well along a progress track, each row with its coin, its
+amount and its own button; a free step wears the green "Free" tag, an ad step's button the clapperboard (FR-051); the
+separate Claim under the rows is gone. Decided without a further question:
+- Q: The five steps and amounts? → A: Unchanged (20 free, 30 ad, 40 ad, 50 free, 80 ad, FR-050 of 2026-10-09); step 4
+  is free, so it wears the tag in the well too.
+- Q: The reference's mascot over the card? → A: Not taken: the popups' title sign with the lotus behind it stays (§6.19).
+
 ### Session 2026-10-09 (the owner's Daily Reward: five claims a day and Home's "!")
 
 The owner, in one message (FR-050; spec 001 FR-055 as amended): the Daily Reward always holds five claims, every day: 1

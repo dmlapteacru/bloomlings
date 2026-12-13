@@ -61,6 +61,9 @@ namespace Bloomlings.Client.Meta.DailyReward
         /// <summary>The steps a rewarded ad pays: 2, 3 and 5 (the owner, 2026-10-09).</summary>
         private static readonly bool[] AdSteps = { false, true, true, false, true };
 
+        /// <summary>Whether step <paramref name="number"/> (from 1) is paid after a rewarded ad.</summary>
+        public static bool IsAdStep(int number) => number >= 1 && number <= StepCount && AdSteps[number - 1];
+
         private readonly PlayerSave _save;
         private readonly IClock _clock;
         private readonly IRemoteConfigService _config;
