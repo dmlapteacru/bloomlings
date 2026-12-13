@@ -13,11 +13,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         Tin,
         Stone,
         Fruit,
+
+        /// <summary>The garden wall's mossy stone: the table's scaffolding, which nothing breaks.</summary>
+        Masonry,
     }
 
     /// <summary>
     /// How much an item takes: fragile breaks at the first knock, brittle cracks first, sturdy holds all but hard knocks, tough
-    /// never breaks from knocks (only the acorn dents it, or it falls off), heavy is hard to break and crushes what it lands on.
+    /// never breaks from knocks (only the acorn dents it, or it falls off), heavy is hard to break and crushes what it lands on,
+    /// unbreakable is the scaffolding (it holds the targets up; the stage is clear without it).
     /// </summary>
     public enum PhysicsStrength
     {
@@ -26,6 +30,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         Sturdy,
         Tough,
         Heavy,
+        Unbreakable,
     }
 
     /// <summary>How an item falls: stands firm, tips over (tall and narrow), rolls (round), slides (flat), or bridges two towers (a plank).</summary>
@@ -78,6 +83,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         Can,
         Stone,
         Apple,
+
+        /// <summary>A mossy stone slab over its run of columns (scaffolding).</summary>
+        Slab,
+
+        /// <summary>A mossy stone post, tall and narrow (scaffolding).</summary>
+        Post,
     }
 
     /// <summary>
@@ -142,6 +153,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float AngularDamping { get; }
 
         public PhysicsStrength Strength => PhysicsItems.StrengthOf(Material);
+
+        /// <summary>Whether the stage needs it gone: every item but the scaffolding, which holds the targets up and never breaks.</summary>
+        public bool Target => Strength != PhysicsStrength.Unbreakable;
+
+        /// <summary>Whether a run of its code in a row is one item over those columns (a plank, a slab).</summary>
+        public bool Spans => Kind == PhysicsItemKind.Plank || Kind == PhysicsItemKind.Slab;
 
         public PhysicsBreak Break => PhysicsItems.BreakOf(Material);
 
@@ -209,8 +226,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>A bottle's neck, as a share of its height.</summary>
         public const float NeckShare = 0.38f;
 
-        /// <summary>A plank's height, and the gap at each end of its run (so planks side by side do not touch).</summary>
-        public const float PlankHeight = 0.18f, PlankInset = 0.04f;
+        /// <summary>A plank's and a slab's height, and the gap at each end of a run (so runs side by side do not touch).</summary>
+        public const float PlankHeight = 0.18f, SlabHeight = 0.42f, PlankInset = 0.04f;
 
         /// <summary>The gap left between stacked items when a stage is placed (they settle onto each other before the first shot).</summary>
         public const float StackGap = 0.004f;
@@ -231,6 +248,8 @@ namespace Bloomlings.Client.Meta.MiniGames
             new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Box, PhysicsFall.Tippy, 0.46f, 0.62f, 0f, 2, 0.7f, 0.3f, 0.35f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Stone, 's', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.86f, 0.56f, 0.12f, 3, 4f, 0.8f, 0f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1, 0.9f, 0.5f, 0.25f, 2f),
+            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, SlabHeight, 0.06f, 1, 2.6f, 0.8f, 0f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 1, 2.6f, 0.8f, 0f, 0.3f),
         };
 
         /// <summary>Every kind, in the enum's order.</summary>
@@ -265,7 +284,8 @@ namespace Bloomlings.Client.Meta.MiniGames
             PhysicsMaterial.Clay => PhysicsStrength.Brittle,
             PhysicsMaterial.Wood => PhysicsStrength.Sturdy,
             PhysicsMaterial.Tin => PhysicsStrength.Tough,
-            _ => PhysicsStrength.Heavy,
+            PhysicsMaterial.Stone => PhysicsStrength.Heavy,
+            _ => PhysicsStrength.Unbreakable,
         };
 
         public static PhysicsBreak BreakOf(PhysicsMaterial material) => material switch
@@ -274,6 +294,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             PhysicsMaterial.Porcelain => PhysicsBreak.Shatter,
             PhysicsMaterial.Clay => PhysicsBreak.Crumble,
             PhysicsMaterial.Stone => PhysicsBreak.Crumble,
+            PhysicsMaterial.Masonry => PhysicsBreak.Crumble,
             PhysicsMaterial.Wood => PhysicsBreak.Splinter,
             PhysicsMaterial.Tin => PhysicsBreak.Dent,
             _ => PhysicsBreak.Splat,
@@ -305,7 +326,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Where a stage puts its items: the rows read bottom first, each item in the middle of its column (a run of <c>=</c>
-        /// one plank over its columns), standing on the highest thing already placed under it, or on the table (y = 0).
+        /// one plank, of <c>#</c> one slab, over its columns), standing on the highest thing already placed under it, or on the
+        /// table (y = 0).
         /// </summary>
         public static List<PhysicsPlacement> Place(string[] rows)
         {
@@ -329,10 +351,10 @@ namespace Bloomlings.Client.Meta.MiniGames
                     }
 
                     float left, right;
-                    if (spec.Kind == PhysicsItemKind.Plank)
+                    if (spec.Spans)
                     {
                         int end = c;
-                        while (end + 1 < row.Length && row[end + 1] == '=')
+                        while (end + 1 < row.Length && row[end + 1] == spec.Code)
                         {
                             end++;
                         }

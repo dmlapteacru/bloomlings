@@ -9,16 +9,17 @@ namespace Bloomlings.Client.UI.Design
     /// same day), engine-free: the precomputed version's header, bar, acorns, test button and hint (<see cref="SlingshotLook.Page"/>)
     /// over one table across the page, its top at the world's y = 0 and its left end at x = 0, the floor under it, and under
     /// the table Twig at the left, the slingshot in the middle (its pouch on the world's pouch) and the stage's reward at the
-    /// right; the pull from the pouch and its launch; the page's shake and the combo's pop. It knows nothing of the physics
-    /// library (the game, <c>SlingshotPhysicsGame</c>, does).
+    /// right; the pull from the pouch and the point it aims at, the acorn's flight into the scene and its drop after the strike;
+    /// the page's shake and the combo's pop. It knows nothing of the physics library (the game, <c>SlingshotPhysicsGame</c>,
+    /// does).
     /// </summary>
     public static class SlingshotPhysicsLook
     {
         /// <summary>The longest pull (cells; a longer drag holds there) and the shortest that shoots (a shorter one lets go).</summary>
         public const float MaxPull = 1.7f, MinPull = 0.3f;
 
-        /// <summary>The aim's dotted arc: its longest flight in seconds (it ends earlier where the acorn would hit) and the time between two dots.</summary>
-        public const float TrajectorySeconds = 0.6f, DotEvery = 0.05f;
+        /// <summary>The aim's dotted arc: its dots from the pouch to the point it aims at.</summary>
+        public const int AimDots = 9;
 
         /// <summary>The acorn's pop where it hit, and the wait after the last break before the cleared card.</summary>
         public const float PopSeconds = 0.35f, ClearedDelay = 0.7f;
@@ -88,11 +89,17 @@ namespace Bloomlings.Client.UI.Design
         public static (float X, float Y) Pouch(SlingshotRegions r) => (PouchX, PouchY);
 
         /// <summary>
-        /// The pull of a finger at (<paramref name="fingerX"/>, <paramref name="fingerY"/>) on the page: the pouch pulled there
-        /// (held at <see cref="MaxPull"/>), the launch velocity it gives (the opposite way, a full pull at
-        /// <paramref name="maxSpeed"/>), its strength (0–1) and whether it is long enough to shoot.
+        /// How far into the scene a full pull aims: the pull's length times this, the opposite way (cells of the world for a
+        /// cell of pull), so the longest pull reaches over the tallest stage.
         /// </summary>
-        public static (float PouchX, float PouchY, float Vx, float Vy, float Strength, bool Shoots) Pull(SlingshotRegions r, float fingerX, float fingerY, float maxSpeed)
+        public const float AimReach = (SkyTop - PouchY) / MaxPull;
+
+        /// <summary>
+        /// The pull of a finger at (<paramref name="fingerX"/>, <paramref name="fingerY"/>) on the page: the pouch pulled there
+        /// (held at <see cref="MaxPull"/>), the world point it aims at (the opposite way, <see cref="AimReach"/> times as far,
+        /// held over the table and under the sky), its strength (0–1) and whether it is long enough to shoot.
+        /// </summary>
+        public static (float PouchX, float PouchY, float TargetX, float TargetY, float Strength, bool Shoots) Pull(SlingshotRegions r, float fingerX, float fingerY)
         {
             (float ox, float oy) = Pouch(r);
             (float fx, float fy) = ToWorld(r, fingerX, fingerY);
@@ -105,11 +112,51 @@ namespace Bloomlings.Client.UI.Design
                 length = MaxPull;
             }
 
-            float strength = length / MaxPull;
-            float speed = strength * maxSpeed;
-            float vx = length > 1e-4f ? -dx / length * speed : 0f, vy = length > 1e-4f ? -dy / length * speed : 0f;
+            float tx = Math.Max(-TableOverhang - 0.5f, Math.Min(TableWidth + TableOverhang + 0.5f, ox - (dx * AimReach)));
+            float ty = Math.Max(0f, Math.Min(SkyTop, oy - (dy * AimReach)));
             (float px, float py) = ToScreen(r, ox + dx, oy + dy);
-            return (px, py, vx, vy, strength, length >= MinPull);
+            return (px, py, tx, ty, length / MaxPull, length >= MinPull);
+        }
+
+        /// <summary>The finger point whose pull aims at the world point (tx, ty): the opposite way from the pouch (tests and the preview).</summary>
+        public static (float X, float Y) FingerFor(SlingshotRegions r, float tx, float ty)
+        {
+            (float ox, float oy) = Pouch(r);
+            return ToScreen(r, ox - ((tx - ox) / AimReach), oy - ((ty - oy) / AimReach));
+        }
+
+        /// <summary>
+        /// The acorn's flight into the scene at <paramref name="t"/> (0–1) from the pouch on the page (x0, y0) to the point it
+        /// strikes (x1, y1): a gentle arc rising over the straight line, the acorn shrinking as it goes in (its scale).
+        /// </summary>
+        public static (float X, float Y, float Scale) Flight(float x0, float y0, float x1, float y1, float t, float cell)
+        {
+            t = Math.Max(0f, Math.Min(1f, t));
+            (float x, float y) = SlingshotLook.Arc(x0, y0, x1, y1, t);
+            float rise = Math.Max(cell * 0.6f, Math.Abs(y1 - y0) * 0.12f);
+            return (x, y - (rise * 4f * t * (1f - t)), 1f - (0.45f * t));
+        }
+
+        /// <summary>The spent acorn after the strike: how long it drops to the floor in front of the table, bouncing once, fading.</summary>
+        public const float DropSeconds = 0.6f;
+
+        /// <summary>
+        /// The spent acorn <paramref name="since"/> seconds after it struck at (x, y) on the page: it drops to the floor's line
+        /// (<paramref name="floor"/>) in front of the table, bounces once and fades; its alpha 0 when it is gone.
+        /// </summary>
+        public static (float X, float Y, float Alpha) Drop(float x, float y, float floor, float since, float cell)
+        {
+            if (since < 0f || since > DropSeconds)
+            {
+                return (x, y, 0f);
+            }
+
+            float fall = Math.Max(0f, floor - y);
+            float t = since / DropSeconds;
+            float landing = 0.7f;
+            float dy = t < landing ? fall * (t / landing) * (t / landing) : fall - (cell * 0.5f * (float)Math.Sin(Math.PI * (t - landing) / (1f - landing)));
+            float alpha = t < 0.75f ? 1f : 1f - ((t - 0.75f) / 0.25f);
+            return (x + (cell * 0.6f * t), y + dy, alpha);
         }
 
         /// <summary>The item box (unturned) <paramref name="width"/> × <paramref name="height"/> cells whose middle is the world point (x, y).</summary>

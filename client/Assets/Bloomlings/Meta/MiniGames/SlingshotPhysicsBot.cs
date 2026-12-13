@@ -21,12 +21,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The acorns it took (its shots).</summary>
         public int Shots => Broken.Count;
 
-        /// <summary>Each shot's items gone (broken, or fallen off), the ones knocked off the table, and the steps the shot took.</summary>
+        /// <summary>Each shot's targets gone (broken, or fallen off), the items knocked off the table, and the steps the shot took.</summary>
         public List<int> Broken { get; } = new List<int>();
 
         public List<int> Fallen { get; } = new List<int>();
 
         public List<int> Steps { get; } = new List<int>();
+
+        /// <summary>Each shot's items set moving: gone, or moved more than a third of a cell, or turned more than 20 degrees.</summary>
+        public List<int> Moved { get; } = new List<int>();
 
         /// <summary>The shots that broke the most at once.</summary>
         public int MostAtOnce
@@ -46,82 +49,71 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// The physics slingshot's bots, for its balance (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4): a simple
-    /// one that shoots the lowest item it can reach (the old bot), a casual one that shoots any item it can reach with a slightly
-    /// shaky aim (a new player), and a greedy one that tries every target on a replay of the stage and takes the shot that
-    /// clears the most (a good player). All deterministic for a seed.
+    /// one that strikes the lowest target in its middle, a casual one that strikes any target a little off its middle (a new
+    /// player), and a greedy one that tries every target's middle, sides and foot on a replay of the stage and takes the strike
+    /// that clears the most (a good player). All deterministic for a seed.
     /// </summary>
     public static class SlingshotPhysicsBot
     {
-        public const float X = SlingshotPhysicsGame.PouchX, Y = SlingshotPhysicsGame.PouchY;
+        /// <summary>The casual bot's shake: its point off the target's middle by up to this share of the target's size.</summary>
+        public const float Shake = 0.3f;
 
-        /// <summary>The casual bot's shake: its speed off by up to this share, its direction by up to this many radians.</summary>
-        public const float SpeedShake = 0.05f, AngleShake = 0.05f;
-
-        /// <summary>The targets an arc reaches before any other item.</summary>
-        public static List<PhysicsItem> Reachable(SlingshotPhysicsGame game)
+        /// <summary>The targets standing (the scaffolding is not one).</summary>
+        public static List<PhysicsItem> Targets(SlingshotPhysicsGame game)
         {
-            var reachable = new List<PhysicsItem>();
+            var targets = new List<PhysicsItem>();
             foreach (PhysicsItem item in game.Items)
             {
-                if (game.Reachable(item, X, Y))
+                if (item.Spec.Target)
                 {
-                    reachable.Add(item);
+                    targets.Add(item);
                 }
             }
 
-            return reachable;
+            return targets;
         }
 
-        /// <summary>The simple bot: at the lowest item it can reach first (falls then do the most), else the first item.</summary>
-        public static (float Vx, float Vy) Simple(SlingshotPhysicsGame game)
+        /// <summary>The simple bot: the lowest target's middle (what stands on it then falls), the one nearer the middle first.</summary>
+        public static (float X, float Y) Simple(SlingshotPhysicsGame game)
         {
             PhysicsItem? pick = null;
-            foreach (PhysicsItem item in Reachable(game))
+            foreach (PhysicsItem item in Targets(game))
             {
-                if (pick == null || item.Y < pick.Y - 1e-3f)
+                if (pick == null || item.Y < pick.Y - 0.05f || (Math.Abs(item.Y - pick.Y) <= 0.05f && Math.Abs(item.X - SlingshotPhysicsGame.PouchX) < Math.Abs(pick.X - SlingshotPhysicsGame.PouchX)))
                 {
                     pick = item;
                 }
             }
 
-            return game.AimAtItem(pick ?? game.Items[0], X, Y);
+            pick ??= game.Items[0];
+            return (pick.X, pick.Y);
         }
 
-        /// <summary>The casual bot: at any item it can reach, its aim shaken a little.</summary>
-        public static (float Vx, float Vy) Casual(SlingshotPhysicsGame game, Random random)
+        /// <summary>The casual bot: any target, struck a little off its middle.</summary>
+        public static (float X, float Y) Casual(SlingshotPhysicsGame game, Random random)
         {
-            List<PhysicsItem> reachable = Reachable(game);
-            PhysicsItem pick = reachable.Count > 0 ? reachable[random.Next(reachable.Count)] : game.Items[random.Next(game.Items.Count)];
-            (float vx, float vy) = game.AimAtItem(pick, X, Y);
-            return Shake(vx, vy, random);
-        }
-
-        /// <summary>An aim shaken as a finger shakes it: its speed and direction a little off.</summary>
-        public static (float Vx, float Vy) Shake(float vx, float vy, Random random)
-        {
-            double speed = Math.Sqrt((vx * vx) + (vy * vy)) * (1.0 + ((random.NextDouble() * 2.0) - 1.0) * SpeedShake);
-            double angle = Math.Atan2(vy, vx) + (((random.NextDouble() * 2.0) - 1.0) * AngleShake);
-            return ((float)(Math.Cos(angle) * speed), (float)(Math.Sin(angle) * speed));
+            List<PhysicsItem> targets = Targets(game);
+            PhysicsItem pick = targets.Count > 0 ? targets[random.Next(targets.Count)] : game.Items[random.Next(game.Items.Count)];
+            float dx = (float)((random.NextDouble() * 2.0) - 1.0) * Shake * pick.Width;
+            float dy = (float)((random.NextDouble() * 2.0) - 1.0) * Shake * pick.Height;
+            float c = (float)Math.Cos(pick.Angle), s = (float)Math.Sin(pick.Angle);
+            return (pick.X + (dx * c) - (dy * s), pick.Y + (dx * s) + (dy * c));
         }
 
         /// <summary>
-        /// The greedy bot: every target it can reach (and each a little high and a little low) tried on a replay of the stage's
-        /// shots so far; the shot that leaves the fewest items, then the most broken, then the lowest target.
+        /// The greedy bot: every target's middle, its sides and its foot tried on a replay of the stage's shots so far; the strike
+        /// that leaves the fewest targets, then breaks the most, then is the lowest.
         /// </summary>
-        public static (float Vx, float Vy) Greedy(SlingshotPhysicsGame game, IReadOnlyList<(float Vx, float Vy)> history)
+        public static (float X, float Y) Greedy(SlingshotPhysicsGame game, IReadOnlyList<(float X, float Y)> history)
         {
-            var tries = new List<(float Vx, float Vy, float Y)>();
-            foreach (PhysicsItem item in Reachable(game))
+            var tries = new List<(float X, float Y)>();
+            foreach (PhysicsItem item in Targets(game))
             {
-                // Its best straight shot and its best lob, and the first shot at a side or its top.
-                int taken = 0;
-                foreach ((float vx, float vy) in game.AimsAt(item, X, Y))
+                float c = (float)Math.Cos(item.Angle), s = (float)Math.Sin(item.Angle);
+                foreach ((float lx, float ly) in new[] { (0f, 0f), (-0.35f, 0f), (0.35f, 0f), (0f, -0.35f) })
                 {
-                    tries.Add((vx, vy, item.Y));
-                    if (++taken == 3)
-                    {
-                        break;
-                    }
+                    float dx = lx * item.Width, dy = ly * item.Height;
+                    tries.Add((item.X + (dx * c) - (dy * s), item.Y + (dx * s) + (dy * c)));
                 }
             }
 
@@ -130,19 +122,19 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return Simple(game);
             }
 
-            (float Vx, float Vy) best = (tries[0].Vx, tries[0].Vy);
+            (float X, float Y) best = tries[0];
             int bestLeft = int.MaxValue, bestBroken = -1;
             float bestY = float.MaxValue;
-            foreach ((float vx, float vy, float y) in tries)
+            foreach ((float x, float y) in tries)
             {
                 SlingshotPhysicsGame copy = Replay(game.Stages, game.Stage, history);
                 copy.AddAcorns(1);
-                copy.Fire(X, Y, vx, vy);
+                copy.FireAt(x, y);
                 copy.RunShot();
-                int left = copy.Items.Count, broken = copy.Broken;
+                int left = copy.TargetsLeft, broken = copy.Broken;
                 if (left < bestLeft || (left == bestLeft && (broken > bestBroken || (broken == bestBroken && y < bestY))))
                 {
-                    best = (vx, vy);
+                    best = (x, y);
                     bestLeft = left;
                     bestBroken = broken;
                     bestY = y;
@@ -153,13 +145,13 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>A fresh game on <paramref name="stage"/> with <paramref name="shots"/> played (the same build gives the same table).</summary>
-        public static SlingshotPhysicsGame Replay(IReadOnlyList<PhysicsStage> stages, int stage, IReadOnlyList<(float Vx, float Vy)> shots)
+        public static SlingshotPhysicsGame Replay(IReadOnlyList<PhysicsStage> stages, int stage, IReadOnlyList<(float X, float Y)> shots)
         {
             var game = new SlingshotPhysicsGame(stages, stage);
             game.AddAcorns(shots.Count);
-            foreach ((float vx, float vy) in shots)
+            foreach ((float x, float y) in shots)
             {
-                game.Fire(X, Y, vx, vy);
+                game.FireAt(x, y);
                 game.RunShot();
             }
 
@@ -168,28 +160,43 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Plays <paramref name="stage"/> from its start with a bot (<paramref name="pick"/> gets the game and the stage's shots
-        /// so far) until the table is clear or <paramref name="maxShots"/> are spent.
+        /// so far) until no target is left or <paramref name="maxShots"/> are spent.
         /// </summary>
-        public static PhysicsStageRun Play(IReadOnlyList<PhysicsStage> stages, int stage, Func<SlingshotPhysicsGame, IReadOnlyList<(float Vx, float Vy)>, (float Vx, float Vy)> pick, int maxShots = 60)
+        public static PhysicsStageRun Play(IReadOnlyList<PhysicsStage> stages, int stage, Func<SlingshotPhysicsGame, IReadOnlyList<(float X, float Y)>, (float X, float Y)> pick, int maxShots = 60)
         {
             var game = new SlingshotPhysicsGame(stages, stage);
             var run = new PhysicsStageRun(stage);
-            var shots = new List<(float Vx, float Vy)>();
+            var shots = new List<(float X, float Y)>();
             while (!game.StageCleared && run.Shots < maxShots)
             {
-                (float vx, float vy) = pick(game, shots);
+                (float x, float y) = pick(game, shots);
                 game.AddAcorns(1);
-                int before = game.Items.Count, steps = game.Steps;
-                game.Fire(X, Y, vx, vy);
+                int before = game.TargetsLeft, steps = game.Steps;
+                var was = new Dictionary<int, (float X, float Y, float Angle)>();
+                foreach (PhysicsItem item in game.Items)
+                {
+                    was[item.Id] = (item.X, item.Y, item.Angle);
+                }
+
+                game.FireAt(x, y);
                 game.RunShot();
-                shots.Add((vx, vy));
+                int still = 0;
+                foreach (PhysicsItem item in game.Items)
+                {
+                    (float wx, float wy, float wa) = was[item.Id];
+                    float dx = item.X - wx, dy = item.Y - wy;
+                    still += (dx * dx) + (dy * dy) < 0.33f * 0.33f && Math.Abs(item.Angle - wa) < 0.35f ? 1 : 0;
+                }
+
+                run.Moved.Add(was.Count - still);
+                shots.Add((x, y));
                 int fallen = 0;
                 foreach (PhysicsHit hit in game.Hits)
                 {
                     fallen += hit.Cause == PhysicsBreakCause.Fall ? 1 : 0;
                 }
 
-                run.Broken.Add(before - game.Items.Count);
+                run.Broken.Add(before - game.TargetsLeft);
                 run.Fallen.Add(fallen);
                 run.Steps.Add(game.Steps - steps);
             }

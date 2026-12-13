@@ -145,20 +145,24 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// Twig's Slingshot with real 2D rigid bodies (Aether.Physics2D, a Box2D port in pure C#), the owner's comparison prototype
-    /// of 2026-12-13, reworked the same day to the owner's word: one table with all kinds of things stacked on it
-    /// (<see cref="PhysicsItems"/>), bigger collapses, no nudging of stuck items, and a new balance.
+    /// of 2026-12-13, reworked the same day to the owner's word and the owner's videos of how the physics should work: one
+    /// table with all kinds of things stacked on it (<see cref="PhysicsItems"/>) and mossy stone scaffolding that holds them up,
+    /// the acorn striking where it is aimed, slow heavy collapses, nothing ever nudged.
     /// <list type="bullet">
     /// <item><description>World units are cells, y up: the table's top is y = 0 from x = 0 to <see cref="PhysicsItems.TableColumns"/>,
-    /// the floor at <see cref="FloorY"/>; the slingshot's pouch is under the table's middle, the acorn flies in front of the
-    /// table (it never hits it) and strikes what stands on it.</description></item>
-    /// <item><description>The acorn's knock (an approach of <see cref="AcornHitSpeed"/> or more) takes one hit; what it breaks
-    /// it goes through, a little slower (<see cref="PassThroughKeep"/>), so it can smash a column of glass; what it does not
-    /// break it throws with its weight. It lives until it falls off the page.</description></item>
+    /// the floor at <see cref="FloorY"/>. The slingshot stands in front of the table: its acorn flies into the scene for
+    /// <see cref="FlightSeconds"/> and strikes the point it was aimed at (<see cref="FireAt"/>), whatever stands in front of it
+    /// on the page; it never hits the table.</description></item>
+    /// <item><description>The strike takes one hit off the item at the point (none off the scaffolding) and throws it away from
+    /// the point (<see cref="StrikeImpulse"/>, at the point, so a hit on a side spins it), and everything within
+    /// <see cref="BlastRadius"/> a little (<see cref="BlastImpulse"/>, fading with distance): light things fly, heavy ones
+    /// tip.</description></item>
     /// <item><description>Knocks between items, and against the table, cost hits by the item's material
-    /// (<see cref="PhysicsItemSpec.Threshold"/>: glass at any solid knock, wood only at hard ones, tin never); what an impact
-    /// breaks lets the other body through (a falling stone crushes a stack of cups). A broken item throws its neighbours
-    /// away from it (<see cref="PhysicsItemSpec.Burst"/>), so a tower over it topples rather than only sinking. An item that
-    /// falls to the floor or off the page is gone (it broke, or rolled away).</description></item>
+    /// (<see cref="PhysicsItemSpec.Threshold"/>: glass at any solid knock, wood only at hard ones, tin and the scaffolding
+    /// never); what an impact breaks lets the other body through (a falling stone crushes a stack of cups). A broken item throws
+    /// its neighbours away from it (<see cref="PhysicsItemSpec.Burst"/>). An item that falls to the floor or off the page is
+    /// gone: it broke there, or rolled away. The stage is clear when no target is left (<see cref="PhysicsItemSpec.Target"/>);
+    /// the scaffolding may stay.</description></item>
     /// <item><description>The world steps only during a shot, in fixed steps of <see cref="Step"/> seconds (an accumulator), so
     /// the result depends on the shots alone, never on the frame rate. A shot ends when everything has been calm for
     /// <see cref="CalmSeconds"/>; past <see cref="CapSeconds"/> it ends once nothing moves faster than <see cref="FreezeSpeed"/>,
@@ -174,8 +178,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public const int MaxStepsPerAdvance = 15;
 
-        /// <summary>Gravity, in cells a second squared: a little stronger than life, so falls read quickly on a phone.</summary>
-        public const float Gravity = 20f;
+        /// <summary>Gravity, in cells a second squared: gentler than life on this scale, so a collapse unfolds slowly enough to watch.</summary>
+        public const float Gravity = 13f;
 
         /// <summary>The table: its columns (its top runs from x = 0 to here), its thickness and its overhang past the end columns.</summary>
         public const float TableWidth = PhysicsItems.TableColumns, TableThickness = 0.24f, TableOverhang = 0.12f;
@@ -183,46 +187,46 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The floor under the table, and the sides past which an item has left the page.</summary>
         public const float FloorY = -2.4f, LeftBound = -1.4f, RightBound = TableWidth + 1.4f;
 
-        /// <summary>The acorn: its radius, and the slowest and fastest launch (a full pull).</summary>
-        public const float AcornRadius = 0.16f, MaxSpeed = 22f, MinSpeed = 4f;
+        /// <summary>The acorn's flight from the pouch into the scene, to the point it was aimed at.</summary>
+        public const float FlightSeconds = 0.42f;
 
-        /// <summary>The acorn's density: heavy for its size, so its push throws what one hit does not break.</summary>
-        public const float AcornDensity = 14f;
+        /// <summary>How far from an item's outline (cells) a strike still finds it.</summary>
+        public const float StrikeReach = 0.12f;
 
-        /// <summary>The acorn's slowest approach that still takes a hit off an item (a tumbling, spent acorn does not).</summary>
-        public const float AcornHitSpeed = 4f;
+        /// <summary>The impulse the struck item takes (cell × mass a second): a jar flies, a crate jumps, a slab rocks.</summary>
+        public const float StrikeImpulse = 3.2f;
 
-        /// <summary>The share of its speed the acorn keeps as it breaks through an item.</summary>
-        public const float PassThroughKeep = 0.72f;
+        /// <summary>The blast round the strike: how far it reaches (cells) and its impulse at the point, fading to nothing at its edge.</summary>
+        public const float BlastRadius = 1.4f, BlastImpulse = 1.6f;
+
+        /// <summary>How much the strike and the blast throw upwards: the acorn comes from below, into the scene.</summary>
+        public const float Lift = 0.55f;
 
         /// <summary>
         /// A shot ends once everything has been calm (slower than <see cref="CalmSpeed"/>) this long and at least
-        /// <see cref="MinShotSeconds"/> passed; past <see cref="CapSeconds"/> once nothing is faster than <see cref="FreezeSpeed"/>;
-        /// at <see cref="HardCapSeconds"/> whatever moves.
+        /// <see cref="MinShotSeconds"/> passed after the strike; past <see cref="CapSeconds"/> once nothing is faster than
+        /// <see cref="FreezeSpeed"/>; at <see cref="HardCapSeconds"/> whatever moves.
         /// </summary>
-        public const float CalmSeconds = 0.25f, MinShotSeconds = 0.3f, CapSeconds = 4f, HardCapSeconds = 6f;
+        public const float CalmSeconds = 0.3f, MinShotSeconds = 0.4f, CapSeconds = 5f, HardCapSeconds = 7f;
 
-        public const float CalmSpeed = 0.08f, FreezeSpeed = 0.6f;
-
-        /// <summary>The acorn is gone this long after its launch even if it is still on the page, or once it has struck something and slowed under <see cref="SpentSpeed"/>.</summary>
-        public const float AcornLifeSeconds = 3f, SpentSpeed = 1.5f;
+        public const float CalmSpeed = 0.06f, FreezeSpeed = 0.5f;
 
         /// <summary>The time between two hits (or two thuds) on one item: one impact is one hit, however many steps its contact lasts.</summary>
         public const float HitCooldown = 0.15f;
 
         /// <summary>A knock this hard (cells a second) that does no harm is a thud: the page's dust and shake.</summary>
-        public const float ThudSpeed = 2.5f;
+        public const float ThudSpeed = 2.2f;
 
         /// <summary>How far past a broken item's box its burst still reaches a neighbour (cells).</summary>
         public const float BurstReach = 0.45f;
 
         /// <summary>Every body slows a little in the air: falls stay lively, but nothing slides for ever.</summary>
-        public const float LinearDamping = 0.05f;
+        public const float LinearDamping = 0.08f;
 
-        /// <summary>The pouch, under the table's middle: the page draws the slingshot there on every phone.</summary>
+        /// <summary>The pouch, under the table's middle in front of it: the page draws the slingshot there on every phone.</summary>
         public const float PouchX = TableWidth / 2f, PouchY = -1.3f;
 
-        private const Category TableCategory = Category.Cat1, ItemCategory = Category.Cat2, AcornCategory = Category.Cat3;
+        private const Category TableCategory = Category.Cat1, ItemCategory = Category.Cat2;
 
         private readonly IReadOnlyList<PhysicsStage> _stages;
         private readonly List<PhysicsItem> _items = new List<PhysicsItem>();
@@ -232,10 +236,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         private readonly List<(PhysicsItem Item, PhysicsBreakCause Cause, Vector2 From)> _pending = new List<(PhysicsItem, PhysicsBreakCause, Vector2)>();
         private SolverIterations _iterations = new SolverIterations { VelocityIterations = 10, PositionIterations = 8, TOIVelocityIterations = 8, TOIPositionIterations = 20, AutoClearForces = true };
         private World _world = new World();
-        private Body? _acorn;
-        private bool _acornTouched;
+        private bool _striking;
         private float _accumulator;
-        private float _shotStart;
         private float _calmFor;
         private bool _damage;
         private int _nextId;
@@ -264,7 +266,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public IReadOnlyList<PhysicsStage> Stages => _stages;
 
-        /// <summary>Whether the table is empty after the last shot and the next stage waits for <see cref="NextStage"/>.</summary>
+        /// <summary>Whether no target is left after the last shot, and the next stage waits for <see cref="NextStage"/>.</summary>
         public bool StageCleared { get; private set; }
 
         public PhysicsStage Current => _stages[Stage];
@@ -275,17 +277,26 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The fixed steps the world has taken since the game began (the determinism tests compare them).</summary>
         public int Steps { get; private set; }
 
-        /// <summary>Whether a shot is playing (the world steps; no new shot until it ends).</summary>
+        /// <summary>Whether a shot is playing (the acorn flies, the world steps; no new shot until it ends).</summary>
         public bool Busy { get; private set; }
 
-        /// <summary>The seconds since the shot was fired.</summary>
-        public float ShotSeconds => Busy ? Time - _shotStart : 0f;
-
-        /// <summary>When the last shot was fired, in the game's clock (−1 before the first).</summary>
-        public float ShotAt { get; private set; } = -1f;
-
-        /// <summary>The items standing, in their order on the table at the stage's start.</summary>
+        /// <summary>The items standing (targets and scaffolding), in their order on the table at the stage's start.</summary>
         public IReadOnlyList<PhysicsItem> Items => _items;
+
+        /// <summary>The targets left (the scaffolding is not one).</summary>
+        public int TargetsLeft
+        {
+            get
+            {
+                int n = 0;
+                foreach (PhysicsItem item in _items)
+                {
+                    n += item.Spec.Target ? 1 : 0;
+                }
+
+                return n;
+            }
+        }
 
         /// <summary>The hits of the current or last shot, in time order (the screen's sounds, flashes and debris).</summary>
         public IReadOnlyList<PhysicsHit> Hits => _hits;
@@ -308,11 +319,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
         }
 
-        /// <summary>The acorn in flight (null when none): its middle and turn.</summary>
-        public (float X, float Y, float Angle)? Acorn => _acorn == null ? ((float, float, float)?)null : (_acorn.Position.X, _acorn.Position.Y, _acorn.Rotation);
+        /// <summary>
+        /// The current or last shot's strike: the point it was aimed at (world cells), when it was fired and when it strikes
+        /// (the game's clock), and whether it has struck (null before the first shot). The page flies the acorn along it.
+        /// </summary>
+        public (float X, float Y, float FiredAt, float StrikeAt, bool Struck)? Strike { get; private set; }
 
-        /// <summary>Where and when the acorn first hit an item (null before it hit), for the screen's little pop.</summary>
-        public (float X, float Y, float At)? AcornPop { get; private set; }
+        /// <summary>The item the last strike hit (its id), or −1: a miss, or not yet.</summary>
+        public int StruckId { get; private set; } = -1;
 
         public void AddAcorns(int count) => Acorns += Math.Max(0, count);
 
@@ -334,38 +348,25 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Launches an acorn from (<paramref name="x"/>, <paramref name="y"/>) at (<paramref name="vx"/>, <paramref name="vy"/>)
-        /// cells a second (its speed is held between <see cref="MinSpeed"/> and <see cref="MaxSpeed"/>). False when no acorn
-        /// is left, a shot plays, or the stage is cleared. The world steps on through <see cref="Advance"/>.
+        /// Shoots an acorn at the world point (<paramref name="x"/>, <paramref name="y"/>): it strikes there after
+        /// <see cref="FlightSeconds"/>. False when no acorn is left, a shot plays, or the stage is cleared. The world steps on
+        /// through <see cref="Advance"/>.
         /// </summary>
-        public bool Fire(float x, float y, float vx, float vy)
+        public bool FireAt(float x, float y)
         {
-            if (Acorns <= 0 || Busy || StageCleared || Finished)
+            if (Acorns <= 0 || Busy || StageCleared || Finished || float.IsNaN(x) || float.IsNaN(y))
             {
                 return false;
             }
 
-            (vx, vy) = ClampSpeed(vx, vy);
             Acorns--;
             _hits.Clear();
             _thuds.Clear();
-            AcornPop = null;
-            _acornTouched = false;
             _accumulator = 0f;
             _calmFor = 0f;
-            _shotStart = Time;
-            ShotAt = Time;
-            _acorn = _world.CreateCircle(AcornRadius, AcornDensity, new Vector2(x, y), BodyType.Dynamic);
-            _acorn.IsBullet = true;
-            _acorn.LinearVelocity = new Vector2(vx, vy);
-            foreach (Fixture f in _acorn.FixtureList)
-            {
-                f.CollisionCategories = AcornCategory;
-                f.CollidesWith = ItemCategory;
-                f.Restitution = 0.3f;
-                f.Friction = 0.4f;
-            }
-
+            StruckId = -1;
+            Strike = (x, y, Time, Time + FlightSeconds, false);
+            _striking = true;
             _damage = true;
             Busy = true;
             return true;
@@ -419,211 +420,46 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// The launch velocity that carries an acorn from (<paramref name="x"/>, <paramref name="y"/>) to the target in
-        /// <paramref name="seconds"/> (the ballistic arc under <see cref="Gravity"/>), its speed held under <see cref="MaxSpeed"/>.
+        /// The item a strike at the world point (x, y) would hit: the one the point is inside, else the nearest within
+        /// <see cref="StrikeReach"/> of its outline; null: a miss.
         /// </summary>
-        public static (float Vx, float Vy) AimAt(float x, float y, float tx, float ty, float seconds = 0.42f)
+        public PhysicsItem? ItemAt(float x, float y)
         {
-            float t = Math.Max(0.15f, seconds);
-            float vx = (tx - x) / t;
-            float vy = ((ty - y) / t) + (0.5f * Gravity * t);
-            return ClampSpeed(vx, vy);
-        }
-
-        /// <summary>
-        /// The launch speeds a tap tries, as shares of <see cref="MaxSpeed"/>: straight shots from the strongest down, then lobs
-        /// from the shortest up (<see cref="Candidates"/>).
-        /// </summary>
-        public static readonly float[] AimShares = { 1f, 0.86f, 0.72f, 0.6f, 0.5f };
-
-        /// <summary>
-        /// The launch velocities at <paramref name="speed"/> whose arc passes through (<paramref name="tx"/>, <paramref name="ty"/>):
-        /// the low (straight) one, then the high one (the lob); none when the point is out of its reach.
-        /// </summary>
-        public static IEnumerable<(float Vx, float Vy)> Launches(float x, float y, float tx, float ty, float speed)
-        {
-            float dx = tx - x, dy = ty - y;
-            if (Math.Abs(dx) < 0.02f)
+            PhysicsItem? best = null;
+            float bestDistance = StrikeReach;
+            for (int i = _items.Count - 1; i >= 0; i--)
             {
-                dx = dx < 0f ? -0.02f : 0.02f;
-            }
-
-            float v2 = speed * speed, adx = Math.Abs(dx);
-            float disc = (v2 * v2) - (Gravity * ((Gravity * dx * dx) + (2f * dy * v2)));
-            if (disc < 0f)
-            {
-                yield break;
-            }
-
-            float root = (float)Math.Sqrt(disc);
-            foreach (float sign in new[] { -1f, 1f })
-            {
-                double angle = Math.Atan((v2 + (sign * root)) / (Gravity * adx));
-                yield return ((float)(Math.Sign(dx) * speed * Math.Cos(angle)), (float)(speed * Math.Sin(angle)));
-            }
-        }
-
-        /// <summary>
-        /// The launches a tap on <paramref name="item"/> tries, in order: at its middle, then a little to either side and over its
-        /// top (an item peeking out from behind another); for each point straight shots from the strongest down, then lobs
-        /// from the shortest up.
-        /// </summary>
-        public static IEnumerable<(float Vx, float Vy)> Candidates(PhysicsItem item, float x, float y)
-        {
-            float c = (float)Math.Cos(item.Angle), s = (float)Math.Sin(item.Angle);
-            float ox = item.Width * 0.3f, oy = item.Height * 0.3f;
-            var points = new[] { (0f, 0f), (-ox, 0f), (ox, 0f), (0f, oy) };
-            foreach ((float lx, float ly) in points)
-            {
-                float tx = item.X + (lx * c) - (ly * s), ty = item.Y + (lx * s) + (ly * c);
-                foreach (float share in AimShares)
+                // Later items stand in front: the first inside wins from the back of the list.
+                PhysicsItem item = _items[i];
+                float d = Distance(item, x, y);
+                if (d < bestDistance || (d <= 0f && bestDistance > 0f))
                 {
-                    foreach ((float vx, float vy) in Launches(x, y, tx, ty, MaxSpeed * share))
-                    {
-                        yield return (vx, vy);
-                        break;
-                    }
-                }
-
-                for (int i = AimShares.Length - 1; i >= 0; i--)
-                {
-                    int n = 0;
-                    foreach ((float vx, float vy) in Launches(x, y, tx, ty, MaxSpeed * AimShares[i]))
-                    {
-                        if (n++ == 1)
-                        {
-                            yield return (vx, vy);
-                        }
-                    }
-                }
-            }
-        }
-
-        /// <summary>The launches of <see cref="Candidates"/> whose arc reaches <paramref name="item"/> before any other item, in the same order.</summary>
-        public IEnumerable<(float Vx, float Vy)> AimsAt(PhysicsItem item, float x, float y)
-        {
-            foreach ((float vx, float vy) in Candidates(item, x, y))
-            {
-                if (FirstOnPath(x, y, vx, vy) == item)
-                {
-                    yield return (vx, vy);
-                }
-            }
-        }
-
-        /// <summary>
-        /// The velocity a tap on <paramref name="item"/> fires with: the first of <see cref="Candidates"/> whose arc reaches it
-        /// before any other item (a full-strength straight shot when it can), else the full-strength shot at its middle (it then
-        /// hits what is in the way, as a real shot would).
-        /// </summary>
-        public (float Vx, float Vy) AimAtItem(PhysicsItem item, float x, float y)
-        {
-            foreach ((float vx, float vy) in AimsAt(item, x, y))
-            {
-                return (vx, vy);
-            }
-
-            foreach ((float vx, float vy) in Launches(x, y, item.X, item.Y, MaxSpeed))
-            {
-                return (vx, vy);
-            }
-
-            return AimAt(x, y, item.X, item.Y);
-        }
-
-        /// <summary>Whether some arc a tap tries reaches <paramref name="item"/> before any other item.</summary>
-        public bool Reachable(PhysicsItem item, float x, float y)
-        {
-            foreach ((float _, float _) in AimsAt(item, x, y))
-            {
-                return true;
-            }
-
-            return false;
-        }
-
-        /// <summary>The item the acorn would hit first along its arc (null: none), the items standing as they are now.</summary>
-        public PhysicsItem? FirstOnPath(float x, float y, float vx, float vy) => PathHit(x, y, vx, vy)?.Item;
-
-        /// <summary>
-        /// The item the acorn would hit first along its arc, where it would touch it and after how long (null: none), the items
-        /// standing as they are now (the aim's dots end there).
-        /// </summary>
-        public (PhysicsItem Item, float X, float Y, float T)? PathHit(float x, float y, float vx, float vy)
-        {
-            (vx, vy) = ClampSpeed(vx, vy);
-            float px = x, py = y;
-            for (int i = 1; i <= 240; i++)
-            {
-                vy -= Gravity * Step;
-                float nx = px + (vx * Step), ny = py + (vy * Step);
-                PhysicsItem? hit = null;
-                float best = float.MaxValue;
-                foreach (PhysicsItem item in _items)
-                {
-                    float d = SegmentDistance(item, px, py, nx, ny, out float along);
-                    if (d <= AcornRadius && along < best)
-                    {
-                        best = along;
-                        hit = item;
-                    }
-                }
-
-                if (hit != null)
-                {
-                    return (hit, px + ((nx - px) * best), py + ((ny - py) * best), (i - 1 + best) * Step);
-                }
-
-                px = nx;
-                py = ny;
-                if (py < FloorY - 2f || px < LeftBound - 1f || px > RightBound + 1f)
-                {
-                    return null;
+                    bestDistance = d;
+                    best = item;
                 }
             }
 
-            return null;
+            return best;
         }
 
-        /// <summary>The acorn's arc from (x, y) at (vx, vy): <paramref name="count"/> points <paramref name="every"/> seconds apart, as the world's steps move it.</summary>
-        public static IEnumerable<(float X, float Y, float T)> Trajectory(float x, float y, float vx, float vy, int count, float every)
+        /// <summary>How far (cells) the world point (x, y) is from an item's outline (its box turned, a circle round): 0 inside it.</summary>
+        public static float Distance(PhysicsItem item, float x, float y)
         {
-            (vx, vy) = ClampSpeed(vx, vy);
-            int stepsEach = Math.Max(1, (int)Math.Round(every / Step));
-            float px = x, py = y;
-            for (int i = 1; i <= count * stepsEach; i++)
+            float wx = x - item.X, wy = y - item.Y;
+            if (item.Spec.Shape == PhysicsShape.Circle)
             {
-                vy -= Gravity * Step;
-                px += vx * Step;
-                py += vy * Step;
-                if (i % stepsEach == 0)
-                {
-                    yield return (px, py, i * Step);
-                }
-            }
-        }
-
-        /// <summary>A launch's speed held between the slowest and the fastest.</summary>
-        public static (float Vx, float Vy) ClampSpeed(float vx, float vy)
-        {
-            float speed = (float)Math.Sqrt((vx * vx) + (vy * vy));
-            if (speed < 1e-4f)
-            {
-                return (0f, MinSpeed);
+                return Math.Max(0f, (float)Math.Sqrt((wx * wx) + (wy * wy)) - (item.Width / 2f));
             }
 
-            float s = Math.Max(MinSpeed, Math.Min(MaxSpeed, speed)) / speed;
-            return (vx * s, vy * s);
+            float c = (float)Math.Cos(-item.Angle), s = (float)Math.Sin(-item.Angle);
+            float lx = (wx * c) - (wy * s), ly = (wx * s) + (wy * c);
+            float dx = Math.Max(0f, Math.Abs(lx) - (item.Width / 2f)), dy = Math.Max(0f, Math.Abs(ly) - (item.Height / 2f));
+            return (float)Math.Sqrt((dx * dx) + (dy * dy));
         }
 
-        /// <summary>Whether everything stands still: no acorn, and every item slower than <see cref="CalmSpeed"/> (or asleep).</summary>
+        /// <summary>Whether everything stands still: every item slower than <see cref="CalmSpeed"/> (or asleep).</summary>
         public bool Calm()
         {
-            if (_acorn != null)
-            {
-                return false;
-            }
-
             foreach (PhysicsItem item in _items)
             {
                 if (Faster(item, CalmSpeed))
@@ -648,35 +484,81 @@ namespace Bloomlings.Client.Meta.MiniGames
             return (v.X * v.X) + (v.Y * v.Y) > speed * speed || rim > speed;
         }
 
-        /// <summary>One fixed step: the world moves, impacts are counted, broken items go, and the shot's end is checked.</summary>
+        /// <summary>One fixed step: the acorn strikes when its flight is over; the world moves, impacts are counted, broken items go, and the shot's end is checked.</summary>
         private void StepOnce()
         {
-            _world.Step(Step, ref _iterations);
             Steps++;
             Time += Step;
+            if (_striking)
+            {
+                if (Strike is { } strike && Time + 1e-4f >= strike.StrikeAt)
+                {
+                    StrikeNow(strike.X, strike.Y);
+                    Strike = (strike.X, strike.Y, strike.FiredAt, strike.StrikeAt, true);
+                    _striking = false;
+                }
+
+                // The acorn is still in the air: the table waits for it.
+                return;
+            }
+
+            _world.Step(Step, ref _iterations);
             if (_damage)
             {
                 AfterStep();
             }
         }
 
-        private void AfterStep()
+        /// <summary>
+        /// The acorn strikes the point: one hit off the item there (none off the scaffolding), which is thrown away from the
+        /// point at the point; everything within <see cref="BlastRadius"/> is thrown a little, away and up, the nearer the more.
+        /// </summary>
+        private void StrikeNow(float x, float y)
         {
-            // The acorn is spent once it left the page, lived its time, or came to rest on what it struck.
-            if (_acorn != null)
-            {
-                Vector2 a = _acorn.Position;
-                bool resting = _acornTouched && _acorn.LinearVelocity.LengthSquared() < SpentSpeed * SpentSpeed;
-                if (resting || a.Y < FloorY - 1f || a.X < LeftBound - 1f || a.X > RightBound + 1f || Time - _shotStart > AcornLifeSeconds)
-                {
-                    _world.Remove(_acorn);
-                    _acorn = null;
-                }
-            }
-
+            Vector2 point = new Vector2(x, y);
+            PhysicsItem? struck = ItemAt(x, y);
+            StruckId = struck?.Id ?? -1;
             foreach (PhysicsItem item in _items)
             {
-                if (item.Hp > 0 && item.Y - (item.Height / 2f) < FloorY || item.X < LeftBound || item.X > RightBound)
+                Body body = item.Body;
+                Vector2 away = body.WorldCenter - point;
+                float d = away.Length();
+                float impulse;
+                if (item == struck)
+                {
+                    impulse = StrikeImpulse;
+                }
+                else
+                {
+                    float gap = Math.Max(0f, d - (Math.Min(item.Width, item.Height) / 2f));
+                    if (gap >= BlastRadius)
+                    {
+                        continue;
+                    }
+
+                    impulse = BlastImpulse * (1f - (gap / BlastRadius));
+                }
+
+                away = d > 1e-4f ? away / d : Vector2.Zero;
+                Vector2 dir = (away * (1f - Lift)) + new Vector2(0f, Lift);
+                float length = dir.Length();
+                dir = length > 1e-4f ? dir / length : new Vector2(0f, 1f);
+                body.Awake = true;
+                body.ApplyLinearImpulse(dir * impulse, item == struck ? point : body.WorldCenter);
+            }
+
+            if (struck != null && struck.Spec.Target)
+            {
+                Damage(struck, PhysicsBreakCause.Acorn, StrikeImpulse / struck.Body.Mass, point - new Vector2(0f, 1f));
+                ApplyPending();
+            }
+        }
+
+        private void AfterStep()
+        {
+            foreach (PhysicsItem item in _items)
+            {
+                if (item.Hp > 0 && (item.Y - (item.Height / 2f) < FloorY || item.X < LeftBound || item.X > RightBound))
                 {
                     Vector2 v = item.Body.LinearVelocity;
                     item.Hp = 0;
@@ -686,10 +568,10 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             ApplyPending();
-            float shot = Time - _shotStart;
+            float shot = Strike is { } strike ? Time - strike.StrikeAt : 0f;
             _calmFor = Calm() ? _calmFor + Step : 0f;
             bool end = (shot >= MinShotSeconds && _calmFor >= CalmSeconds)
-                || (shot >= CapSeconds && _acorn == null && !AnyFaster(FreezeSpeed))
+                || (shot >= CapSeconds && !AnyFaster(FreezeSpeed))
                 || shot >= HardCapSeconds;
             if (end)
             {
@@ -712,16 +594,10 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private void EndShot()
         {
-            if (_acorn != null)
-            {
-                _world.Remove(_acorn);
-                _acorn = null;
-            }
-
             Freeze();
             Busy = false;
             _calmFor = 0f;
-            StageCleared = _items.Count == 0;
+            StageCleared = TargetsLeft == 0;
         }
 
         /// <summary>The table stands still between shots: every body stops and sleeps, so waiting changes nothing.</summary>
@@ -769,7 +645,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>
         /// A broken item's burst: every item whose box comes within <see cref="BurstReach"/> of its box is thrown away from it at
         /// its material's <see cref="PhysicsItemSpec.Burst"/>, along the blow's way (<paramref name="from"/> is where the blow
-        /// came from: the acorn, or the body that knocked it), at the point nearest the break, so a tower over it tips.
+        /// came from: the strike, or the body that knocked it), at the point nearest the break, so a tower over it tips.
         /// </summary>
         private void Burst(PhysicsItem broken, Vector2 from)
         {
@@ -792,13 +668,13 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
 
                 Vector2 d = other.Body.Position - centre;
-                float gap = d.Length() - (Math.Max(other.Width, other.Height) / 2f);
+                float length = d.Length();
+                float gap = length - (Math.Max(other.Width, other.Height) / 2f);
                 if (gap > reach)
                 {
                     continue;
                 }
 
-                float length = d.Length();
                 Vector2 away = length > 1e-4f ? d / length : new Vector2(0f, 1f);
                 Vector2 dir = away + (blow * 0.6f);
                 float dirLength = dir.Length();
@@ -807,14 +683,13 @@ namespace Bloomlings.Client.Meta.MiniGames
                 // Nearer neighbours get more of it; the push lands between the two middles, off the neighbour's centre.
                 float share = 1f - (0.5f * Math.Max(0f, gap) / reach);
                 Vector2 at = other.Body.WorldCenter - (away * Math.Min(other.Width, other.Height) * 0.35f);
-                other.Body.ApplyLinearImpulse(dir * other.Body.Mass * speed * share, at);
+                other.Body.ApplyLinearImpulse(dir * Math.Min(other.Body.Mass, broken.Body.Mass * 2f) * speed * share, at);
             }
         }
 
         /// <summary>
-        /// Before each contact is solved: the acorn's knock on an item takes a hit (and lets it through what it breaks); any
-        /// other knock costs an item a hit when the speed it takes away from that item passes its material's threshold (and lets
-        /// the other body through what it breaks); a harmless hard knock is a thud.
+        /// Before each contact is solved: a knock costs an item a hit when the speed it takes away from that item passes its
+        /// material's threshold (and lets the other body through what it breaks); a harmless hard knock is a thud.
         /// </summary>
         private void PreSolve(Contact contact, ref Manifold oldManifold)
         {
@@ -831,32 +706,6 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            float approach = Approach(contact, a, b, out Vector2 point);
-            if (a == _acorn || b == _acorn)
-            {
-                _acornTouched = true;
-                PhysicsItem? target = a == _acorn ? ib : ia;
-                if (target == null || target.Hp <= 0)
-                {
-                    // What broke this step is gone at its end: the acorn flies on through it.
-                    contact.Enabled = false;
-                    return;
-                }
-
-                if (approach >= AcornHitSpeed && Damage(target, PhysicsBreakCause.Acorn, approach, _acorn!.Position))
-                {
-                    AcornPop ??= (point.X, point.Y, Time);
-                    if (target.Hp <= 0)
-                    {
-                        // Through what it breaks, a little slower.
-                        contact.Enabled = false;
-                        _acorn.LinearVelocity *= PassThroughKeep;
-                    }
-                }
-
-                return;
-            }
-
             if ((ia != null && ia.Hp <= 0) || (ib != null && ib.Hp <= 0))
             {
                 // What broke this step is gone at its end: nothing rests on it meanwhile.
@@ -864,6 +713,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
+            float approach = Approach(contact, a, b, out Vector2 point);
             if (approach <= 0f)
             {
                 return;
@@ -874,12 +724,12 @@ namespace Bloomlings.Client.Meta.MiniGames
             bool broke = false;
             if (ia != null)
             {
-                broke |= Impact(ia, approach * Share(mb, ma), b.Position, point, Math.Min(ma, mb));
+                broke |= Impact(ia, approach * Share(mb, ma), b.Position, point, mb);
             }
 
             if (ib != null)
             {
-                broke |= Impact(ib, approach * Share(ma, mb), a.Position, point, Math.Min(ma, mb));
+                broke |= Impact(ib, approach * Share(ma, mb), a.Position, point, ma);
             }
 
             if (broke)
@@ -915,7 +765,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             float.IsPositiveInfinity(other) ? 1f : float.IsPositiveInfinity(mine) ? 0f : other / (other + mine);
 
         /// <summary>A knock on <paramref name="item"/>: a hit over its threshold, else a thud when hard enough. True when it broke.</summary>
-        private bool Impact(PhysicsItem item, float speed, Vector2 from, Vector2 point, float lighter)
+        private bool Impact(PhysicsItem item, float speed, Vector2 from, Vector2 point, float other)
         {
             if (speed >= item.Spec.Threshold)
             {
@@ -924,8 +774,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             if (speed >= ThudSpeed && (item.LastThud < 0f || Time - item.LastThud >= HitCooldown))
             {
+                // The heavier of the two shakes the page: a stone's landing more than a cup's.
                 item.LastThud = Time;
-                _thuds.Add(new PhysicsThud(point.X, point.Y, speed, Math.Max(item.Body.Mass, float.IsPositiveInfinity(lighter) ? 0f : lighter), Time));
+                _thuds.Add(new PhysicsThud(point.X, point.Y, speed, float.IsPositiveInfinity(other) ? item.Body.Mass : Math.Max(item.Body.Mass, other), Time));
             }
 
             return false;
@@ -934,7 +785,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>One hit off <paramref name="item"/> (none within its cooldown); a broken one leaves at the step's end. True when it took the hit.</summary>
         private bool Damage(PhysicsItem item, PhysicsBreakCause cause, float strength, Vector2 from)
         {
-            if (item.Hp <= 0 || (item.LastDamage >= 0f && Time - item.LastDamage < HitCooldown))
+            if (item.Hp <= 0 || !item.Spec.Target || (item.LastDamage >= 0f && Time - item.LastDamage < HitCooldown))
             {
                 return false;
             }
@@ -952,54 +803,19 @@ namespace Bloomlings.Client.Meta.MiniGames
             return true;
         }
 
-        /// <summary>The distance from a segment to an item's outline (its box turned, a circle round), and how far along the segment (0–1) it comes closest.</summary>
-        private static float SegmentDistance(PhysicsItem item, float x0, float y0, float x1, float y1, out float along)
-        {
-            // Into the item's own frame, where its box is axis-aligned; a few samples along the short step are enough.
-            float c = (float)Math.Cos(-item.Angle), s = (float)Math.Sin(-item.Angle);
-            float hw = item.Width / 2f, hh = item.Height / 2f;
-            bool round = item.Spec.Shape == PhysicsShape.Circle;
-            float best = float.MaxValue;
-            along = 1f;
-            const int samples = 4;
-            for (int i = 0; i <= samples; i++)
-            {
-                float t = i / (float)samples;
-                float wx = x0 + ((x1 - x0) * t) - item.X, wy = y0 + ((y1 - y0) * t) - item.Y;
-                float d;
-                if (round)
-                {
-                    d = Math.Max(0f, (float)Math.Sqrt((wx * wx) + (wy * wy)) - hw);
-                }
-                else
-                {
-                    float lx = (wx * c) - (wy * s), ly = (wx * s) + (wy * c);
-                    float dx = Math.Max(0f, Math.Abs(lx) - (hw * 0.96f)), dy = Math.Max(0f, Math.Abs(ly) - (hh * 0.98f));
-                    d = (float)Math.Sqrt((dx * dx) + (dy * dy));
-                }
-
-                if (d < best)
-                {
-                    best = d;
-                    along = t;
-                }
-            }
-
-            return best;
-        }
-
         private void Load(int stage)
         {
             Stage = stage;
             StageCleared = false;
             Busy = false;
+            _striking = false;
             _items.Clear();
             _byBody.Clear();
             _hits.Clear();
             _thuds.Clear();
             _pending.Clear();
-            AcornPop = null;
-            _acorn = null;
+            Strike = null;
+            StruckId = -1;
             _world = new World(new Vector2(0f, -Gravity));
 
             // One thread: the contact solver's order, and so the result, never depends on the phone's cores.

@@ -69,6 +69,10 @@ namespace Bloomlings.Playtest.Design
                 case PhysicsItemKind.Stone:
                     Stone(p, spec, box, cell, line);
                     break;
+                case PhysicsItemKind.Slab:
+                case PhysicsItemKind.Post:
+                    Masonry(p, spec, box, cell, line);
+                    break;
                 default:
                     Apple(p, box, line);
                     break;
@@ -105,6 +109,8 @@ namespace Bloomlings.Playtest.Design
             PhysicsItemKind.Barrel => "ui.minigame.barrel",
             PhysicsItemKind.Can => "ui.minigame.can",
             PhysicsItemKind.Stone => "ui.minigame.stone",
+            PhysicsItemKind.Slab => "ui.minigame.slab",
+            PhysicsItemKind.Post => "ui.minigame.post",
             _ => "ui.minigame.apple",
         };
 
@@ -543,6 +549,51 @@ namespace Bloomlings.Playtest.Design
             foreach ((float sx, float sy, float sr, bool dark) in Speckles)
             {
                 p.FillCircle(box.Left + (w * sx), box.Top + (h * sy), Math.Max(1f, h * sr), dark ? C.TileStoneEdge.WithAlpha(0.7f) : Rgba.White.WithAlpha(0.45f));
+            }
+        }
+
+        /// <summary>
+        /// The scaffolding: a block of the garden wall's warm sandstone (the pedestal's stone), lit from above, its joints every
+        /// cell along a slab and across a post, moss over its top; no hits dot, for nothing breaks it.
+        /// </summary>
+        private static void Masonry(IPainter p, PhysicsItemSpec spec, Box box, float cell, float line)
+        {
+            float w = box.Width, h = box.Height;
+            float r = Math.Min(spec.Detail * cell * 1.6f, Math.Min(w, h) * 0.3f);
+            p.FillRoundGradient(box, r, C.StoneTop, C.StoneFace);
+            p.FillRound(new Box(box.Left, box.Bottom - Math.Min(h * 0.24f, cell * 0.12f), box.Right, box.Bottom), r * 0.8f, C.StoneLip);
+            float joint = Math.Max(1f, line * 0.8f);
+            if (w > h)
+            {
+                for (float x = box.Left + cell; x < box.Right - (cell * 0.4f); x += cell)
+                {
+                    p.Line(x, box.Top + (h * 0.18f), x, box.Bottom - (h * 0.12f), joint, C.StoneLine.WithAlpha(0.45f));
+                }
+            }
+            else
+            {
+                for (float y = box.Top + (w * 1.1f); y < box.Bottom - (w * 0.5f); y += w * 1.1f)
+                {
+                    p.Line(box.Left + (w * 0.12f), y, box.Right - (w * 0.12f), y, joint, C.StoneLine.WithAlpha(0.45f));
+                }
+            }
+
+            p.StrokeRound(box, r, line * 1.2f, C.StoneLine);
+            p.Line(box.Left + r, box.Top + Math.Max(1.5f, line), box.Right - r, box.Top + Math.Max(1.5f, line), Math.Max(1.5f, line), Rgba.White.WithAlpha(0.55f));
+
+            // Moss along the top: a few soft tufts, the same on every block of a size.
+            float tuft = Math.Min(cell * 0.16f, Math.Min(w, h) * 0.3f);
+            int tufts = Math.Max(1, (int)(w / (cell * 0.45f)));
+            for (int i = 0; i < tufts; i++)
+            {
+                if ((i * 7) % 3 == 2)
+                {
+                    continue;
+                }
+
+                float x = box.Left + (w * (i + 0.5f) / tufts);
+                p.FillRound(Box.FromCenter(x, box.Top + (tuft * 0.25f), tuft * 2.2f, tuft * 0.9f), tuft * 0.45f, C.StoneMoss);
+                p.FillCircle(x - (tuft * 0.4f), box.Top + (tuft * 0.05f), tuft * 0.32f, C.StoneMoss.Lighten(0.15f));
             }
         }
 
