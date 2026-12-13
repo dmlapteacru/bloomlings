@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 126 | 1 | 127 |
+| UI kit | 126 | 13 | 139 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **325** | **44** | **369** |
+| **All** | **325** | **56** | **381** |
 
 ## Brand
 
@@ -275,6 +275,18 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.promo.badge` | Home's floating button: a one-colour round badge in a gentle white outline (the owner, 2026-10-31, as the reference game's) | 2, 3 | Home: No Ads, the Daily Reward, the Daily Challenge | idle; pressed | Medium | no | Launch | UiRaster.PromoBadge: `ui.promo.badge`, a touch lighter at the top, a white outline of HomePromo.BadgeRingShare, a soft shadow |
 | `ui.home.bubble.event` | Home's event bubble picture: the event's own prop standing free over its plank (umbrella, tent, winged heart, egg; the owner's mockup of 2026-12-11) | 2, 3 | Home: the event bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-<event>.png` (the owner's pictures); until then the round badge |
 | `ui.home.bubble.offer` | Home's offer bubble (liveops plan §4.6; the owner's mockups of 2026-12-12): the offer's picture standing over its plank with the offer's name, its time left on a dark pill over the picture's foot, a tap opens its popup | 360 | Home: the column with fewer bubbles, while an offer's window is open (the playtest's stand-in window before the calendar starts) | idle; calling (a hop every few seconds); pressed | Medium | no | Launch | `Decor/bubble-offer-<art>.png` when the owner gives one, else the popup's own picture (`Decor/offer-<art>.png`, the owner's chest with Drop) |
+| `ui.home.bubble.minigame` | Home's mini-game bubble: the week's mini-game (Twig's Slingshot in the prototype) over its plank, a tap opens its page | 2, 3 | Home: the left column, Tuesday to Friday (always on in the prototype) | idle; pressed | Medium | no | Later | `Decor/bubble-slingshot.png` (the owner's picture); until then Twig drawn with an acorn |
+| `ui.minigame.slingshot` | Twig's Slingshot's page: its backdrop, header, title sign and time left | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | normal | Large | no | Later | the owner's backdrop of a garden shed's wall; until then a drawn gradient |
+| `ui.minigame.bar` | The mini-game's progress: a groove filling green, "Shelf n / 6" on it | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | normal | Medium | no | Later | drawn |
+| `ui.minigame.shelf` | A wooden shelf plank on its brackets | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | normal | Medium | no | Later | the owner's plank picture; until then drawn wood |
+| `ui.minigame.glass` | A glass jar on the shelf (one hit; breaks when it falls) | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | whole; flash on a hit; falling | Small | no | Later | the owner's jar picture (whole); until then drawn |
+| `ui.minigame.clay` | A clay pot on the shelf (two hits; a fall takes one) | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | whole; cracked; falling | Small | no | Later | the owner's pot pictures (whole, cracked); until then drawn |
+| `ui.minigame.crate` | A wooden crate on the shelf (three hits; a fall does not hurt it) | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | whole; cracked; split; falling | Small | no | Later | the owner's crate pictures (whole, cracked, split); until then drawn |
+| `ui.minigame.shards` | The shards of a broken jar, pot or crate flying apart | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | animated | Small | no | Later | drawn shards in the material's colour |
+| `ui.minigame.twig` | Twig standing at the slingshot | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | idle; pulling | Medium | no | Later | the owner's Twig with the slingshot; until then Twig's stock front frame |
+| `ui.minigame.sling` | The slingshot: a Y fork, its band and the acorn flying to its target | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | idle; pulled; released | Medium | no | Later | the owner's slingshot picture; until then drawn lines |
+| `ui.minigame.acorns` | The acorns left: the acorn icon with its count on a cream pill | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | normal; empty | Small | no | Later | the game's acorn icon |
+| `ui.minigame.reward` | The shelf's reward: its icon and amount on a raised chip, and the cleared card | 363, 364, 365 | Twig's Slingshot (the owner's prototype of 2026-12-13) | normal | Small | no | Later | the game's coin, booster and chest icons |
 | `ui.close.round` | The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup", then the owner's picture `Decor/close-round.png`): a red domed button in a cream and gold rim with a cream cross | 361, 362 | Every popup card's close over its top-right corner, the offer card's, the Album's sheet and the Collection's picture | idle; pressed (squash) | Small | yes | Launch | `UiRaster.RoundClose` (after Squeeze Pop's) in `close.face`, `close.rim`, `close.rim_edge`, `close.mark_bevel`, while the owner's picture is missing |
 | `ui.offer.timer` | Offer: the time left ("Ends in 08:24:16", from a day on "2d 08h") on a dark pill with a gold stopwatch | 360, 361, 362 | The offer popup under its title; the offer bubble on Home (the time alone) | counting down | Small | yes | Launch | a rounded `ink.brown` pill, `UiRaster.Stopwatch` in `medal.gold` and `cream.face`, the time in cream letters |
 | `ui.offer.page` | Offer: the offer's page (the owner, 2026-12-12: not wooden, of the same make as the purchases' boxes): the screen dimmed, the card, the game's close over its corner, "Maybe later" under it | 361, 362 | Over Home, opened by the offer bubble | opening (the pop); closing on the close, "Maybe later" or Back | Large | no | Launch | `ui.surface.scrim` at 1.5 times a card's, the card and banner below, the game's close |

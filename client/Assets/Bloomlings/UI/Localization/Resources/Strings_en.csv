@@ -553,3 +553,20 @@ round.tester.exception,Exception: {0}
 home.hero.jump,Jump for joy
 home.hero.heart,Send a heart
 home.hero.idle,Stand
+minigame.slingshot.title,Twig's Slingshot
+minigame.slingshot.bubble,Slingshot
+minigame.slingshot.shelf,Shelf {0} / {1}
+minigame.slingshot.test,+{0} acorns (test)
+minigame.slingshot.hint,"Tap a jar, a pot or a crate to shoot an acorn"
+minigame.slingshot.empty,"No acorns left: win levels to get more"
+minigame.slingshot.reward,Shelf reward
+minigame.slingshot.cleared,Shelf cleared!
+minigame.slingshot.all_done,All shelves cleared!
+minigame.slingshot.next,Next shelf
+minigame.slingshot.again,Play again
+minigame.count,× {0}
+minigame.reward.coins,{0}
+minigame.reward.booster,× {0}
+minigame.reward.coin_rush,Coin Rush {0} min
+minigame.reward.chest,{0} + boosters
+minigame.prototype_note,"Prototype: rewards are shown, not credited"

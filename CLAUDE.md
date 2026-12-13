@@ -454,6 +454,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   button, the check ball, the groove, the green face and the alert badge (the menu's "!" while a reveal or reward is new).
   Preview frames 271–276 (276 the chest's tooltip). The Collection is switched off,
   not deleted (ballast, `product/OPEN_QUESTIONS.md`): its screens and data stay, wins still record its pictures.
+- The weekly mini-games (the owner, 2026-12-13; `product/plans/minigames-and-hero-rewards-2026-12-13.md`): four in turn,
+  Tuesday to Friday. Twig's Slingshot is a playable prototype in the full playtest: its Home bubble (`ui.home.bubble.minigame`)
+  opens `SlingshotScreen`; the rules are the engine-free `Meta/MiniGames/SlingshotGame.cs` (precomputed falls, no physics:
+  glass 1 hit, clay 2, crates 3; what stood over a broken item falls, glass breaks, clay cracks, crates hold; deterministic,
+  `SlingshotGameTests`), the look the kit's `SlingshotLook`; rewards are shown, not credited; preview frames 363–366.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with

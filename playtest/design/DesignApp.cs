@@ -71,6 +71,9 @@ namespace Bloomlings.Playtest.Design
         /// level follows until the next wave is transferred.
         /// </summary>
         NewLevelsSoon,
+
+        /// <summary>Twig's Slingshot's page (<see cref="SlingshotScreen"/>; the owner's prototype of 2026-12-13), opened from its Home bubble.</summary>
+        MiniGame,
     }
 
     /// <summary>
@@ -385,6 +388,7 @@ namespace Bloomlings.Playtest.Design
             || (Screen == Screen.Store && StoreMoving)
             || (Screen == Screen.Album && AlbumMoving)
             || IsOpen(Overlay.DailyReward)
+            || IsOpen(Overlay.MiniGame)
             || OnlineRoutines.HasWork
             || IsOpen(Overlay.Purchase)
             || (IsOpen(Overlay.Account) && Account.Busy);
@@ -400,7 +404,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
 
         private string? _homeToast;
@@ -1170,6 +1174,12 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public OfferEntry OfferNow => OfferCatalog.Active(LocalNow) ?? OfferCatalog.Demo(LocalNow);
 
+        /// <summary>Twig's Slingshot (the owner's prototype of 2026-12-13): its game in memory, played on its page.</summary>
+        public SlingshotSession Slingshot { get; } = new SlingshotSession();
+
+        /// <summary>Opens Twig's Slingshot's page from its Home bubble.</summary>
+        public void OpenSlingshot() => OpenOverlay(Overlay.MiniGame);
+
         /// <summary>The offer the open popup shows, and when its window closes.</summary>
         public OfferPack? OfferShown { get; private set; }
 
@@ -1543,6 +1553,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.NewLevelsSoon:
                         EndCards.NewLevelsSoon(p, this, since);
+                        break;
+                    case Overlay.MiniGame:
+                        SlingshotScreen.Draw(p, this, since);
                         break;
                 }
             }

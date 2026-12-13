@@ -582,7 +582,7 @@ namespace Bloomlings.Playtest.Design
         /// <c>daily</c>), its label, its prop picture in the Decor folder (null for none yet), its asset slot, what a tap does,
         /// whether it calls for attention, and its column and row.
         /// </summary>
-        public sealed record Bubble(string Key, string Label, string? Picture, string Slot, Action Open, bool Calling, bool Right, int Row, string? Timer = null, string? Alternate = null);
+        public sealed record Bubble(string Key, string Label, string? Picture, string Slot, Action Open, bool Calling, bool Right, int Row, string? Timer = null, string? Alternate = null, Action<IPainter, Box>? Prop = null);
 
         /// <summary>
         /// Home's bubbles in their columns (the owner's mockup of 2026-12-11): the events split between the columns, the
@@ -601,6 +601,11 @@ namespace Bloomlings.Playtest.Design
                 list.Add(new Bubble("event:" + pack.Id, PlaytestText.T(pack.TitleKey), "bubble-" + pack.Id, "ui.home.bubble.event",
                     () => app.OpenEvent(pack, 1), false, onRight, onRight ? right++ : left++));
             }
+
+            // Twig's Slingshot, the mini-game prototype (the owner, 2026-12-13: "a bubble, I'll go in and try the slingshot"):
+            // always on in the playtest, at the left; Twig with an acorn until the owner's bubble picture is in.
+            list.Add(new Bubble("minigame:slingshot", PlaytestText.T("minigame.slingshot.bubble"), "bubble-slingshot", "ui.home.bubble.minigame",
+                app.OpenSlingshot, false, false, left++, Prop: SlingshotBubble));
 
             if (ShowsPromo(app, PromoScene.NoAds))
             {
@@ -634,6 +639,18 @@ namespace Bloomlings.Playtest.Design
             }
 
             return list;
+        }
+
+        /// <summary>The slingshot bubble's drawn prop: Twig with an acorn at his feet.</summary>
+        private static void SlingshotBubble(IPainter p, Box prop)
+        {
+            Visuals.Hero(p, prop.Inset(-prop.Width * 0.08f), Bloomlings.Core.Variants.Family.Twig);
+            float a = prop.Width * 0.36f;
+            string acorn = PainterBase.IconPrefix + "field-acorn";
+            if (p.HasSprite(acorn))
+            {
+                p.Sprite(acorn, Box.FromCenter(prop.Right - (a * 0.35f), prop.Bottom - (a * 0.5f), a, a));
+            }
         }
 
         /// <summary>The rows of the longer column.</summary>
@@ -691,6 +708,16 @@ namespace Bloomlings.Playtest.Design
                     p.PushRotate(turn, prop.CenterX, prop.Bottom);
                     p.PushSquash(sx, sy, prop.CenterX, prop.Bottom);
                     p.Sprite(picture, HomeBubbles.Picture(box, size.Width / (float)Math.Max(1, size.Height)).Offset(0f, -lift * prop.Height));
+                    p.PopTransform();
+                    p.PopTransform();
+                    moving = true;
+                }
+                else if (b.Prop != null)
+                {
+                    (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
+                    p.PushRotate(turn, prop.CenterX, prop.Bottom);
+                    p.PushSquash(sx, sy, prop.CenterX, prop.Bottom);
+                    b.Prop(p, prop.Offset(0f, -lift * prop.Height));
                     p.PopTransform();
                     p.PopTransform();
                     moving = true;
