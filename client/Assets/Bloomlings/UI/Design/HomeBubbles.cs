@@ -24,7 +24,7 @@ namespace Bloomlings.Client.UI.Design
         public const string StarterPicture = "bubble-starter";
 
         /// <summary>One bubble's height (its prop over its plank, and the gap to the next), as a share of W.</summary>
-        public const float PitchShare = 0.255f;
+        public const float PitchShare = 0.30f;
 
         /// <summary>The plank's width and height, as shares of W.</summary>
         public const float PlankWidthShare = 0.30f;
@@ -32,9 +32,13 @@ namespace Bloomlings.Client.UI.Design
         public const float PlankHeightShare = 0.082f;
 
         /// <summary>The prop's square box, as a share of W, and how far the plank covers its bottom (share of the prop).</summary>
-        public const float PropShare = 0.20f;
+        public const float PropShare = 0.22f;
 
-        public const float PropOverlap = 0.18f;
+        /// <summary>The owner, 2026-12-13: the plank sat too high over the pictures; now it only tucks under their feet.</summary>
+        public const float PropOverlap = 0.02f;
+
+        /// <summary>How much wider than the plank a wide picture may stand (a share of the plank's width).</summary>
+        public const float PictureWideShare = 1.15f;
 
         /// <summary>The columns' middles, from the safe area's nearest edge, as a share of W.</summary>
         public const float ColumnCenterShare = 0.18f;
@@ -42,7 +46,28 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The first bubble's top under the header row, and the lowest the columns reach, as shares of W and of the safe height.</summary>
         public const float TopGapShare = 0.015f;
 
-        public const float FloorShare = 0.47f;
+        public const float FloorShare = 0.50f;
+
+        /// <summary>
+        /// The live values (the playtest's bubble constructor, the owner's ask of 2026-12-13: "give me a constructor to
+        /// play with the sizes"): every layout below reads them; they start at the constants above.
+        /// </summary>
+        public sealed class Tuning
+        {
+            public float Size = 1f;
+            public float Picture = PropShare;
+            public float Overlap = PropOverlap;
+            public float Wide = PictureWideShare;
+            public float Pitch = PitchShare;
+            public float Plank = PlankWidthShare;
+            public float PlankHigh = PlankHeightShare;
+            public float Column = ColumnCenterShare;
+            public float Top = TopGapShare;
+            public float Floor = FloorShare;
+        }
+
+        /// <summary>The values the layout uses now (<see cref="Tuning"/>).</summary>
+        public static Tuning Tune = new Tuning();
 
         /// <summary>
         /// How much the bubbles shrink so the longer column (<paramref name="rows"/> bubbles) ends above
@@ -55,9 +80,9 @@ namespace Bloomlings.Client.UI.Design
                 return 1f;
             }
 
-            float top = r.Header.Bottom + (r.W * TopGapShare);
-            float floor = r.Safe.Top + (r.Safe.Height * FloorShare);
-            float need = rows * r.W * PitchShare;
+            float top = r.Header.Bottom + (r.W * Tune.Top);
+            float floor = r.Safe.Top + (r.Safe.Height * Tune.Floor);
+            float need = rows * r.W * Tune.Pitch;
             return Math.Max(0.6f, Math.Min(1f, (floor - top) / need));
         }
 
@@ -67,11 +92,11 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static Box Bubble(ReferenceHomeRegions r, bool right, int index, int rows)
         {
-            float s = Scale(r, rows);
-            float pitch = r.W * PitchShare * s;
-            float width = r.W * PlankWidthShare * s * 1.06f;
-            float cx = right ? r.Safe.Right - (r.W * ColumnCenterShare) : r.Safe.Left + (r.W * ColumnCenterShare);
-            float top = r.Header.Bottom + (r.W * TopGapShare) + (index * pitch);
+            float s = Scale(r, rows) * Tune.Size;
+            float pitch = r.W * Tune.Pitch * s;
+            float width = r.W * Tune.Plank * s * 1.06f;
+            float cx = right ? r.Safe.Right - (r.W * Tune.Column) : r.Safe.Left + (r.W * Tune.Column);
+            float top = r.Header.Bottom + (r.W * Tune.Top) + (index * pitch);
             return new Box(cx - (width / 2f), top, cx + (width / 2f), top + (pitch * 0.94f));
         }
 
@@ -79,7 +104,7 @@ namespace Bloomlings.Client.UI.Design
         public static Box Plank(Box bubble)
         {
             float w = bubble.Width / 1.06f;
-            float h = w * PlankHeightShare / PlankWidthShare;
+            float h = w * Tune.PlankHigh / Tune.Plank;
             return new Box(bubble.CenterX - (w / 2f), bubble.Bottom - h, bubble.CenterX + (w / 2f), bubble.Bottom);
         }
 
@@ -87,8 +112,8 @@ namespace Bloomlings.Client.UI.Design
         public static Box Prop(Box bubble)
         {
             Box plank = Plank(bubble);
-            float size = plank.Width * PropShare / PlankWidthShare;
-            float bottom = plank.Top + (size * PropOverlap);
+            float size = plank.Width * Tune.Picture / Tune.Plank;
+            float bottom = plank.Top + (size * Tune.Overlap);
             return new Box(bubble.CenterX - (size / 2f), bottom - size, bubble.CenterX + (size / 2f), bottom);
         }
 
@@ -101,9 +126,9 @@ namespace Bloomlings.Client.UI.Design
         {
             Box prop = Prop(bubble), plank = Plank(bubble);
             float h = prop.Height, w = h * Math.Max(0.1f, aspect);
-            if (w > plank.Width)
+            if (w > plank.Width * Tune.Wide)
             {
-                w = plank.Width;
+                w = plank.Width * Tune.Wide;
                 h = w / Math.Max(0.1f, aspect);
             }
 

@@ -573,3 +573,17 @@ minigame.prototype_note,"Prototype: rewards are shown, not credited"
 minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.bubble,Slingshot+
 minigame.slingshot_physics.hint,"Pull the band back and let go, or tap a jar"
+dev.bubbles,Bubbles
+dev.bubbles.reset,Reset
+dev.bubbles.fold,Hide
+dev.bubbles.done,Done
+dev.bubbles.size,Size
+dev.bubbles.picture,Picture
+dev.bubbles.wide,Picture width
+dev.bubbles.overlap,Plank over picture
+dev.bubbles.plank,Plank width
+dev.bubbles.plank_high,Plank height
+dev.bubbles.pitch,Row spacing
+dev.bubbles.column,Column from edge
+dev.bubbles.top,Top gap
+dev.bubbles.floor,Lowest edge

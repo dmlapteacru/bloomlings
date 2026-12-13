@@ -149,6 +149,12 @@ namespace Bloomlings.Playtest.Design
             {
                 HeroMenu(p, r, app, menu);
             }
+
+            // The playtest's bubble constructor (the owner, 2026-12-13), over everything but the cards.
+            if (app.BubbleTuner && app.Overlays.Count == 0)
+            {
+                BubbleTuner.Draw(p, r, app);
+            }
         }
 
         /// <summary>

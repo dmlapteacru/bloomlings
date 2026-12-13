@@ -152,7 +152,7 @@ namespace Bloomlings.Playtest.Design
         }
         private static void DevRow(IPainter p, DesignApp app, Box row)
         {
-            string[] labels = { "−1", "+1", "+10", PlaytestText.T("round.jump.dev"), "Reset" };
+            string[] labels = { "−1", "+1", "+10", PlaytestText.T("round.jump.dev"), "Reset", PlaytestText.T("dev.bubbles") };
             Action[] actions =
             {
                 () => app.Meta.StepBack(),
@@ -160,6 +160,7 @@ namespace Bloomlings.Playtest.Design
                 () => app.Meta.SkipTo(app.Meta.Progression.HighestCompletedLevel + 10),
                 app.AskJumpToLevel,
                 app.ResetProfile,
+                () => { app.BubbleTuner = true; BubbleTuner.Folded = false; app.GoHome(); },
             };
             string caption = "Level " + app.Meta.CurrentLevel.ToString(System.Globalization.CultureInfo.InvariantCulture);
             float label = p.MeasureText(caption, T.Caption) + (row.Height * 0.2f);

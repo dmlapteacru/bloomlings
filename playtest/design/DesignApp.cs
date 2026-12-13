@@ -326,6 +326,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool HomeMoving { get; set; }
 
+        /// <summary>Whether Home shows the playtest's bubble constructor (<see cref="BubbleTuner"/>; the owner, 2026-12-13).</summary>
+        public bool BubbleTuner { get; set; }
+
         /// <summary>
         /// Seconds since Home was last shown (the clock of its promo scenes, spec 005 FR-032, <see cref="HomePromo.Layers"/>):
         /// from Home's first frame, also after the splash.
