@@ -179,8 +179,12 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public const int MaxStepsPerAdvance = 15;
 
-        /// <summary>Gravity, in cells a second squared: gentler than life on this scale, so a collapse unfolds slowly enough to watch.</summary>
-        public const float Gravity = 13f;
+        /// <summary>
+        /// Gravity, in cells a second squared: much gentler than life on this scale, so a collapse unfolds over two to four
+        /// seconds, as in the owner's videos: a frame that loses a post sags and racks over, and what stood on it slides and rolls
+        /// off before it drops.
+        /// </summary>
+        public const float Gravity = 6f;
 
         /// <summary>The table: its columns (its top runs from x = 0 to here), its thickness and its overhang past the end columns.</summary>
         public const float TableWidth = PhysicsItems.TableColumns, TableThickness = 0.24f, TableOverhang = 0.12f;
@@ -194,23 +198,37 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>How far from an item's outline (cells) a strike still finds it.</summary>
         public const float StrikeReach = 0.12f;
 
-        /// <summary>The impulse the struck item takes (cell × mass a second): a jar flies, a crate jumps, a slab rocks.</summary>
-        public const float StrikeImpulse = 3.2f;
+        /// <summary>
+        /// The impulse the struck item takes (cell × mass a second): a crate struck off its middle is shoved a few cells along
+        /// the table (struck in its middle it jumps two cells and lands with a thud), a post is shoved along under its slab, a
+        /// slab rocks.
+        /// </summary>
+        public const float StrikeImpulse = 4.5f;
 
-        /// <summary>The blast round the strike: how far it reaches (cells) and its impulse at the point, fading to nothing at its edge.</summary>
-        public const float BlastRadius = 1.4f, BlastImpulse = 1.6f;
+        /// <summary>
+        /// The blast round the strike: how far it reaches (cells) and its impulse at the point, fading to nothing at its edge. It
+        /// shoves a frame's posts apart and its slab up when a target inside it is struck, so the frame racks and spills.
+        /// </summary>
+        public const float BlastRadius = 2.6f, BlastImpulse = 4.5f;
 
-        /// <summary>How much the strike and the blast throw upwards: the acorn comes from below, into the scene.</summary>
-        public const float Lift = 0.55f;
+        /// <summary>How much the strike and the blast throw upwards (the acorn comes from below, into the scene); the rest shoves sideways.</summary>
+        public const float Lift = 0.35f;
+
+        /// <summary>
+        /// How much of the strike and the blast goes the way the acorn flew, from the pouch to the point (the rest away from
+        /// the point): a hit right in an item's middle still shoves it, to the left on the left of the table, to the right on
+        /// the right.
+        /// </summary>
+        public const float Travel = 0.3f;
 
         /// <summary>
         /// A shot ends once everything has been calm (slower than <see cref="CalmSpeed"/>) this long and at least
         /// <see cref="MinShotSeconds"/> passed after the strike; past <see cref="CapSeconds"/> once nothing is faster than
         /// <see cref="FreezeSpeed"/>; at <see cref="HardCapSeconds"/> whatever moves.
         /// </summary>
-        public const float CalmSeconds = 0.3f, MinShotSeconds = 0.4f, CapSeconds = 5f, HardCapSeconds = 7f;
+        public const float CalmSeconds = 0.3f, MinShotSeconds = 0.4f, CapSeconds = 4f, HardCapSeconds = 5.5f;
 
-        public const float CalmSpeed = 0.06f, FreezeSpeed = 0.5f;
+        public const float CalmSpeed = 0.06f, FreezeSpeed = 0.8f;
 
         /// <summary>The time between two hits (or two thuds) on one item: one impact is one hit, however many steps its contact lasts.</summary>
         public const float HitCooldown = 0.15f;
@@ -533,6 +551,10 @@ namespace Bloomlings.Client.Meta.MiniGames
             Vector2 point = new Vector2(x, y);
             PhysicsItem? struck = ItemAt(x, y);
             StruckId = struck?.Id ?? -1;
+
+            // The way the acorn flew, flattened to the table: sideways as far as the point is from the pouch.
+            Vector2 travel = new Vector2(x - PouchX, Math.Max(0.5f, y - PouchY));
+            travel /= travel.Length();
             foreach (PhysicsItem item in _items)
             {
                 Body body = item.Body;
@@ -555,7 +577,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
 
                 away = d > 1e-4f ? away / d : Vector2.Zero;
-                Vector2 dir = (away * (1f - Lift)) + new Vector2(0f, Lift);
+                Vector2 dir = (away * (1f - Lift - Travel)) + (travel * Travel) + new Vector2(0f, Lift);
                 float length = dir.Length();
                 dir = length > 1e-4f ? dir / length : new Vector2(0f, 1f);
                 body.Awake = true;

@@ -234,22 +234,25 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private static readonly PhysicsItemSpec[] Specs =
         {
-            // kind, code, material, shape, fall, width, height, detail, hp, density, friction, restitution, angular damping
-            new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.66f, 0.84f, 0.1f, 1, 1f, 0.4f, 0.05f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.4f, 1.16f, 0.18f, 1, 1f, 0.35f, 0.05f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.46f, 0.38f, 1, 0.9f, 0.4f, 0.05f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Plate, 'p', PhysicsMaterial.Porcelain, PhysicsShape.Box, PhysicsFall.Slider, 0.96f, 0.14f, 0f, 1, 0.9f, 0.3f, 0.05f, 0.2f),
+            // kind, code, material, shape, fall, width, height, detail, hp, density, friction, restitution, angular damping.
+            // The densities bring the masses closer together (the small things heavier than they look; the crates, the barrel,
+            // the stone and the scaffolding lighter), so a blast shoves its neighbours instead of firing the light ones off the
+            // page; the stone stays the densest.
+            new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.66f, 0.84f, 0.1f, 1, 1.2f, 0.4f, 0.05f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.4f, 1.16f, 0.18f, 1, 1.5f, 0.35f, 0.05f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.46f, 0.38f, 1, 1.8f, 0.4f, 0.05f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Plate, 'p', PhysicsMaterial.Porcelain, PhysicsShape.Box, PhysicsFall.Slider, 0.96f, 0.14f, 0f, 1, 1.8f, 0.3f, 0.05f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Pot, 'c', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.74f, 0.84f, 0.46f, 2, 1.6f, 0.65f, 0.02f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Jug, 'o', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Roller, 0.74f, 0.74f, 0f, 2, 1.6f, 0.6f, 0.04f, 2.5f),
-            new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.84f, 0f, 3, 1.6f, 0.7f, 0.06f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.84f, 0f, 3, 1.2f, 0.7f, 0.06f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Plank, '=', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Beam, 1f, PlankHeight, 0f, 2, 1.2f, 0.6f, 0.06f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Wedge, '^', PhysicsMaterial.Wood, PhysicsShape.Triangle, PhysicsFall.Tippy, 0.9f, 0.6f, 0f, 2, 1.2f, 0.7f, 0.06f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Barrel, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 3, 1.6f, 0.6f, 0.06f, 2.5f),
-            new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Box, PhysicsFall.Tippy, 0.46f, 0.62f, 0f, 2, 0.7f, 0.3f, 0.35f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Stone, 's', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.86f, 0.56f, 0.12f, 3, 4f, 0.8f, 0f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1, 0.9f, 0.5f, 0.25f, 2f),
-            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, SlabHeight, 0.06f, 1, 2.6f, 0.8f, 0f, 0.3f),
-            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 1, 2.6f, 0.8f, 0f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Wedge, '^', PhysicsMaterial.Wood, PhysicsShape.Triangle, PhysicsFall.Tippy, 0.9f, 0.6f, 0f, 2, 2.2f, 0.7f, 0.06f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Barrel, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 3, 1.4f, 0.6f, 0.06f, 2.5f),
+            new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Box, PhysicsFall.Tippy, 0.46f, 0.62f, 0f, 2, 2.2f, 0.3f, 0.35f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Stone, 's', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.86f, 0.56f, 0.12f, 3, 2.4f, 0.8f, 0f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1, 2f, 0.5f, 0.25f, 2f),
+            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, SlabHeight, 0.06f, 1, 2.2f, 0.8f, 0f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 1, 2.2f, 0.8f, 0f, 0.3f),
         };
 
         /// <summary>Every kind, in the enum's order.</summary>
@@ -389,75 +392,85 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// The six stages, one new thing on each (the owner's pacing): glass, then clay and porcelain, then planks and crates,
-        /// then rollers and tin, then stone and wedges, then everything. Each is a little building that one good hit at a key
-        /// support brings down, growing from 10 items to 16 (the "structures" design of 2026-12-13, chosen over a cluttered
-        /// table for its chains and its steadier numbers). A dot is an empty cell. The middle column, right over the pouch, is
-        /// the lobs' lane: an item there blocks every lob. Balance (tools/slingshot-physics): a new player's bot takes about
-        /// 5, 5, 6, 7, 7 and 7.5 acorns, 37 in all. Rewards are the precomputed version's.
+        /// The six stages, "garden wall frames" (2026-12-13, after the owner's videos of how the physics should work): each is
+        /// a frame of mossy posts and slabs (a gate, a box, a rack, a stall, a keystone, a castle) with targets inside it and
+        /// on top of it. A strike next to a post shoves it out and the frame racks over and spills what it holds; a strike
+        /// inside throws the targets out and the slab over them up; rollers on a slab roll off when it tilts. One new thing a
+        /// stage (the owner's pacing): glass, then clay and porcelain, then planks and crates, then rollers and tin, then stone
+        /// and wedges, then everything. What takes more than one hit stands on top or at an end, where a collapse sends it off
+        /// the table, never right under a slab that would catch it when it is struck. A dot is an empty cell. Balance
+        /// (tools/slingshot-physics, 40 seeds): a new player's bot takes about 3.2, 4, 5, 5.1, 5.6 and 6.2 acorns, 29 in all;
+        /// the simple bot 30, the greedy one 19. Rewards are the precomputed version's.
         /// </summary>
         public static readonly IReadOnlyList<PhysicsStage> Stages = new[]
         {
-            // Twin glass towers, bottles on top, an empty street between them: a shot at a foot drops the tower, a lob
-            // comes down on a top.
+            // The garden gate (glass): two posts under a long lintel, bottles and jars along it, three jars between the posts and a
+            // bottle under each end. A strike on a jar inside shoves the posts apart: the lintel drops at one end and what stands on
+            // it tips and slides off.
             new PhysicsStage(new[]
             {
-                ".b...b.",
-                ".gb.bg.",
-                ".gg.gg.",
+                "b.gbg.b",
+                "#######",
+                "b|ggg|b",
             }, SlingshotGame.Stages[0]),
 
-            // Two pottery towers (pot, plate, pot, cup) with glass-and-cup steps: the foot pot cracks, the plate
-            // shatters, the pot over it topples.
+            // The box (clay and porcelain): a floor slab, posts at the table's ends and a lid, cups and pots on the lid, plates on
+            // three cups between two jars inside. A strike inside throws the lid up and the posts out: the box falls open and the
+            // pots come down off the lid.
             new PhysicsStage(new[]
             {
-                ".u...u.",
-                ".c...c.",
-                ".pu.up.",
-                ".cg.gc.",
+                "u.c.c.u",
+                "#######",
+                ".p.p.p.",
+                "|ugugu|",
+                "#######",
             }, SlingshotGame.Stages[1]),
 
-            // A gate: crate pillars on glass under a plank lintel with bottles and a cup on it, a crate hut with a cup at
-            // each side; break a pillar's jar and the lintel comes down.
+            // The rack (wood): two storeys, the lower one under a plank lintel, crates at the ends of the top slab with cups between
+            // them, bottles upstairs, jars under the plank. Strike a jar or the plank and the upper storey sags onto it and racks
+            // over; the crates slide off the ends.
             new PhysicsStage(new[]
             {
-                "..bub..",
+                "w.u.u.w",
+                "#######",
+                ".|b.b|.",
                 ".=====.",
-                "uw...wu",
-                "wg.b.gw",
+                ".|g.g|.",
             }, SlingshotGame.Stages[2]),
 
-            // A fairground stall: a pyramid of tin cans and two planks over a cup, a plate and a cup, a barrel on top, a
-            // jug and an apple at its sides; a can goes after two acorn hits, or when it is knocked off the table.
+            // The stall (rollers and tin): a counter on posts at the table's ends with a shelf on it, jugs and a barrel on the shelf,
+            // apples on the counter between its posts and cans at its ends, jars and a bottle under it. A strike that tilts the
+            // counter or the shelf rolls the rollers off and topples the cans off the ends.
             new PhysicsStage(new[]
             {
-                "...r...",
-                "..===..",
-                "o.t.t.a",
-                ".=====.",
-                "gtuputc",
+                ".o.r.o.",
+                ".#####.",
+                "t|a.a|t",
+                "#######",
+                "|g.b.g|",
             }, SlingshotGame.Stages[3]),
 
-            // A keystone: a stone with a wedge roof between two cups on a lintel resting on three cups; break a pillar and
-            // the stone crashes down through them.
+            // The keystone (stone and wedges): two narrow storeys, a stone between two wedges on top, jars and an apple upstairs,
+            // bottles below, a pot and a can at its feet. Bring a storey down and the stone drops onto what is under it.
             new PhysicsStage(new[]
             {
-                "...^...",
-                "..usu..",
-                ".=====.",
-                "^u.u.ut",
-                "ww.g.gw",
+                "..^s^..",
+                ".#####.",
+                ".|gag|.",
+                ".#####.",
+                "c|b.b|t",
             }, SlingshotGame.Stages[4]),
 
-            // A castle gate with everything: a stone and a wedge on a lintel between a barrel and a jug, held by two glass
-            // towers; a plate, a bottle and a cup under the arch, a stone and a crate at the sides.
+            // The castle (everything): a long roof crowded with its stores (a jug, a barrel, a wedge, a can, a pot, a crate and a
+            // stone) over a cup, an apple and a bottle, on a plank floor over a bottle, a plate and a jar. Break the floor or shove a
+            // post and the roof tilts: what is on it slides and rolls off one end.
             new PhysicsStage(new[]
             {
-                "...^...",
-                "a.rso.t",
+                "or^tcws",
+                "#######",
+                ".|uab|.",
                 ".=====.",
-                ".g...g.",
-                "scpbugw",
+                ".|bpg|.",
             }, SlingshotGame.Stages[5]),
         };
     }
