@@ -13585,8 +13585,7 @@
    "colours": 6,
    "status": "approved",
    "batch": "packs-1083-1182",
-   "note": null,
-   "usedBy": "L0004"
+   "note": null
   },
   {
    "id": "P1121",
@@ -14754,7 +14753,7 @@
    "status": "approved",
    "batch": "batch-1185-v2",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0004"
   }
  ]
 }

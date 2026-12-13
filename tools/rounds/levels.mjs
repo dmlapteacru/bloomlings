@@ -970,6 +970,13 @@ export function reservedFamily(id,n){const w=mechanicsPlans().find(p=>n>=p.wave[
 const infoCache=new Map();export const picInfo=id=>{if(!infoCache.has(id)){const p=picture(id);infoCache.set(id,{family:(p&&p.family)||null,motifs:p?motifsOf(p):[],colours:p?measure(p).colours:0});}return infoCache.get(id);};
 // picture repeats (17 §11 as amended by the owner on 2026-11-02): a family or a motif at most twice in the wave and not
 // within 10 levels of another appearance (wave.mjs repeatClash); the rule broken, else null
+// owner exceptions to the repeat rule, by level and picture (the audit's matching sequence note is excused in export.mjs
+// SEQUENCE_EXCEPTIONS); never add one without the owner's word
+export const REPEAT_EXCEPTIONS={
+ 4:{picture:'P1185',rule:'theme family «Насекомые и маленькие существа» a third time in L1–L20 (L2, L4, L17; 17 §11)',
+  reason:'the hive that replaced P0116 on L4 is the album forest scene\'s hive (with L1, L7, L17)',decidedBy:'owner',decidedAt:'2026-12-13',
+  word:'Принимаю как исключение, ставь улей на L4'}};
+export const repeatExcused=(id,n)=>!!(REPEAT_EXCEPTIONS[n]&&REPEAT_EXCEPTIONS[n].picture===id);
 export function repeats(id,n,placed){return repeatClash(picInfo(id),n,Object.values(placed).filter(L=>L.level!==n&&L.picture!==id).map(L=>({level:L.level,...picInfo(L.picture)})),waveRange(n));}
 // the pack rule of place (17 §11, 2026-11-01): candidates whose pack is a neighbour's are dropped while another candidate
 // (or a pinned one) is left; a pinned candidate always stays
@@ -1024,7 +1031,7 @@ async function place(from,to){const placed={};for(const f of fs.existsSync(LEVEL
    &&!(prev.length===2&&!slot.intro&&lead(c)!=='none'&&lead(c)!=='links'&&prev.every(L=>!L.intro&&lead(L)===lead(c)))
    &&!(prev.length===2&&!slot.intro&&c.recipe!=='links+hidden'&&prev.every(L=>!L.intro&&L.recipe===c.recipe&&c.recipe!=='none'))
    // picture repeats (17 §11 as amended on 2026-11-02): a family or a motif at most twice in the wave, 10 levels apart
-   &&!repeats(c.picture,n,placed)
+   &&(!repeats(c.picture,n,placed)||repeatExcused(c.picture,n))
    // the wave plan keeps some families for its bridge levels (bridgeFamilies): other positions leave them
    &&!(plan&&!plan.bridgeSide&&reservedFamily(c.picture,n))
    // §2: at most two pictures of 10+ colours in any 20 levels, the picture's own colours (an accent colour does not count,
