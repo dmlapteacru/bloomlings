@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The physics slingshot's balance and spectacle numbers (not in the solution; README.md). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>$(DefineConstants);BLOOMLINGS_PHYSICS2D</DefineConstants>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotGame.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsItems.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsGame.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsBot.cs" />
+  </ItemGroup>
+</Project>

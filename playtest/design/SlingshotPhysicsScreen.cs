@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
@@ -20,7 +21,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The finger pulling the band, in screen pixels (null when none).</summary>
         public (float X, float Y)? Aim { get; set; }
 
-        /// <summary>The hits of the shot whose sound has played, and whether the shelf's tune has.</summary>
+        /// <summary>The hits of the shot whose sound has played, and whether the table's tune has.</summary>
         public int Sounded { get; set; }
 
         public bool Tuned { get; set; }
@@ -89,10 +90,13 @@ namespace Bloomlings.Playtest.Design
 
     /// <summary>
     /// The physics slingshot's page (<see cref="SlingshotPhysicsLook"/>, <see cref="SlingshotPhysicsGame"/>; the owner's ask
-    /// of 2026-12-13 to play the same mini-game with physics beside the precomputed one): the same header, bar, acorns, reward,
-    /// shelves, items and cleared card as <see cref="SlingshotScreen"/>, but the jars, pots and crates are rigid bodies that
-    /// topple, slide and knock each other off. Pull the band back from the pouch and let go (the dotted arc shows the first
-    /// 0.6 s of the flight), or tap an item to shoot at it. Rewards are shown, not credited.
+    /// of 2026-12-13 to play the same mini-game with physics beside the precomputed one, one table since the owner's word of
+    /// the same day): the same header, bar, acorns, reward and cleared card as <see cref="SlingshotScreen"/>, one table with
+    /// jars, bottles, cups, plates, pots, jugs, crates, planks, wedges, barrels, cans, stones and apples stacked on it as rigid
+    /// bodies that topple, roll, slide and knock each other off, and under the table Twig, his slingshot and the reward. Pull
+    /// the band back from the pouch and let go (the dotted arc shows the flight up to where the acorn would hit), or tap an
+    /// item to shoot at it. Breaks throw their debris, hard knocks raise dust and shake the page, and three or more breaks in
+    /// one shot pop a combo. Rewards are shown, not credited.
     /// </summary>
     public static class SlingshotPhysicsScreen
     {
@@ -111,12 +115,19 @@ namespace Bloomlings.Playtest.Design
 
             SlingshotScreen.Header(p, app, r, "minigame.slingshot_physics.title");
             SlingshotScreen.Bar(p, r, game.Stage, game.StageCleared, game.StageCount);
-            SlingshotScreen.Planks(p, r);
+
+            // The world shakes on a hard knock; the page's controls stand still.
+            (float dx, float dy) = SlingshotPhysicsLook.Shake(Knocks(game), game.Time);
+            p.PushTransform(dx * r.Cell, dy * r.Cell, 1f, 0f, 0f);
+            SlingshotPhysicsArt.Table(p, r.Planks[0], SlingshotPhysicsLook.Floor(r), r.Cell);
             Items(p, app, r, s, open);
-            Breaks(p, r, game);
+            Puffs(p, r, game);
+            Debris(p, r, game);
+            p.PopTransform();
             Sling(p, app, r, s, open);
+            Combo(p, r, game);
             SlingshotScreen.Acorns(p, r, game.Acorns);
-            SlingshotScreen.Reward(p, r, game.Current);
+            SlingshotScreen.Reward(p, r, game.Current.Reward);
             Kit.SecondaryButton(p, r.Test, PlaytestText.F("minigame.slingshot.test", SlingshotGame.TestAcorns), () => game.AddAcorns(SlingshotGame.TestAcorns));
             p.Text(PlaytestText.T(game.Acorns > 0 ? "minigame.slingshot_physics.hint" : "minigame.slingshot.empty"), r.Hint.CenterX, r.Hint.CenterY, T.Caption, C.InkBrown, r.Hint.Width * 0.92f);
             Sounds(app, s);
@@ -124,7 +135,7 @@ namespace Bloomlings.Playtest.Design
             if (game.StageCleared && !game.Busy && game.Time - s.LastBreakAt >= SlingshotPhysicsLook.ClearedDelay)
             {
                 bool last = game.Stage + 1 >= game.StageCount;
-                SlingshotScreen.ClearedCard(p, game.Current, last, () =>
+                SlingshotScreen.ClearedCard(p, game.Current.Reward, last, () =>
                 {
                     if (last)
                     {
@@ -138,19 +149,35 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>The shot's knocks that may shake the page: its hits on heavy things and its thuds, each weighed by the mass behind it.</summary>
+        private static IEnumerable<(float At, float Strength, float Weight)> Knocks(SlingshotPhysicsGame game)
+        {
+            foreach (PhysicsHit hit in game.Hits)
+            {
+                PhysicsItemSpec spec = PhysicsItems.Of(hit.Kind);
+                float mass = spec.Density * spec.Width * spec.Height;
+                yield return (hit.At, hit.Strength, mass / 2.5f);
+            }
+
+            foreach (PhysicsThud thud in game.Thuds)
+            {
+                yield return (thud.At, thud.Strength, thud.Mass / 2.5f);
+            }
+        }
+
         /// <summary>
-        /// Each item turned as its body is, flashing white after a hit. Between shots the shelves are one touch target: a tap
-        /// shoots at the item nearest the finger (bodies move and turn, so they have no grid of cells to tap).
+        /// Each item turned as its body is, flashing white after a hit. Between shots the table is one touch target: a tap
+        /// shoots at the item under the finger, or the nearest within <see cref="SlingshotPhysicsLook.TapReach"/> of it.
         /// </summary>
         private static void Items(IPainter p, DesignApp app, SlingshotRegions r, SlingshotPhysicsSession s, bool open)
         {
             SlingshotPhysicsGame game = s.Game;
             foreach (PhysicsItem item in game.Items)
             {
-                Box box = SlingshotPhysicsLook.ItemBox(r, item.X, item.Y);
+                Box box = SlingshotPhysicsLook.ItemBox(r, item.X, item.Y, item.Width, item.Height);
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
                 p.PushRotate(SlingshotPhysicsLook.Degrees(item.Angle), box.CenterX, box.CenterY);
-                SlingshotScreen.Item(p, item.Kind, item.Hp, box, flash);
+                SlingshotPhysicsArt.Item(p, item.Kind, item.Hp, box, flash);
                 p.PopTransform();
             }
 
@@ -167,14 +194,14 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The item nearest a world point, within <see cref="SlingshotPhysicsLook.TapReach"/> cells of its middle (null: none).</summary>
-        private static PhysicsItem? Nearest(SlingshotPhysicsGame game, float x, float y)
+        /// <summary>The item under a world point, else the nearest within <see cref="SlingshotPhysicsLook.TapReach"/> cells of its outline (null: none).</summary>
+        internal static PhysicsItem? Nearest(SlingshotPhysicsGame game, float x, float y)
         {
             PhysicsItem? best = null;
-            float bestDistance = SlingshotPhysicsLook.TapReach * SlingshotPhysicsLook.TapReach;
+            float bestDistance = SlingshotPhysicsLook.TapReach;
             foreach (PhysicsItem item in game.Items)
             {
-                float dx = item.X - x, dy = item.Y - y, d = (dx * dx) + (dy * dy);
+                float d = SlingshotPhysicsLook.DistanceToItem(x, y, item.X, item.Y, item.Width, item.Height, item.Angle);
                 if (d <= bestDistance)
                 {
                     bestDistance = d;
@@ -185,7 +212,7 @@ namespace Bloomlings.Playtest.Design
             return best;
         }
 
-        /// <summary>A tap on an item: the acorn flies at it along the quickest arc that reaches it first.</summary>
+        /// <summary>A tap on an item: the acorn flies at it along the strongest arc that reaches it first.</summary>
         private static void Shoot(DesignApp app, SlingshotRegions r, PhysicsItem item)
         {
             SlingshotPhysicsSession s = app.SlingshotPhysics;
@@ -203,31 +230,83 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The shards of what broke in this shot, where it broke (an item that left the screen breaks out of sight).</summary>
-        private static void Breaks(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
+        /// <summary>The debris of what broke in this shot, where it broke, flying on the way the item moved; a fall breaks on the floor.</summary>
+        private static void Debris(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
         {
             foreach (PhysicsHit hit in game.Hits)
             {
-                if (!hit.Broke)
+                float since = game.Time - hit.At;
+                if (!hit.Broke && hit.Kind != PhysicsItemKind.Can)
                 {
                     continue;
                 }
 
-                float since = game.Time - hit.At;
-                if (since < 0f || since > SlingshotLook.ShardSeconds)
+                if (since < 0f || since > SlingshotPhysicsDebris.DebrisSeconds)
                 {
                     continue;
                 }
 
                 (float x, float y) = SlingshotPhysicsLook.ToScreen(r, hit.X, hit.Y);
-                SlingshotScreen.Shards(p, new ShelfBreak(hit.Id, hit.Kind, 0, since), Box.FromCenter(x, y, r.Cell, r.Cell), r.Cell);
+                if (hit.Broke || hit.Cause == PhysicsBreakCause.Acorn)
+                {
+                    // Cells a second as the page's y runs down.
+                    SlingshotPhysicsArt.Debris(p, hit.Kind, x, y, hit.Vx, -hit.Vy, since, r.Cell, hit.Id);
+                }
             }
+        }
+
+        /// <summary>A little dust where something landed hard without breaking.</summary>
+        private static void Puffs(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
+        {
+            foreach (PhysicsThud thud in game.Thuds)
+            {
+                float since = game.Time - thud.At;
+                if (since < 0f || since > SlingshotPhysicsDebris.PuffSeconds)
+                {
+                    continue;
+                }
+
+                (float x, float y) = SlingshotPhysicsLook.ToScreen(r, thud.X, thud.Y);
+                SlingshotPhysicsArt.Puff(p, x, y, Math.Min(1f, (thud.Strength - SlingshotPhysicsGame.ThudSpeed) / 6f), since, r.Cell);
+            }
+        }
+
+        /// <summary>Three or more breaks in one shot: "Combo ×N" pops over the table where the last one broke, growing with each.</summary>
+        private static void Combo(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
+        {
+            int broken = 0;
+            PhysicsHit last = default;
+            foreach (PhysicsHit hit in game.Hits)
+            {
+                if (hit.Broke)
+                {
+                    broken++;
+                    last = hit;
+                }
+            }
+
+            if (broken < SlingshotPhysicsLook.ComboFrom)
+            {
+                return;
+            }
+
+            (float scale, float alpha, float rise) = SlingshotPhysicsLook.Combo(game.Time - last.At);
+            if (alpha <= 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.combo");
+            (float x, float y) = SlingshotPhysicsLook.ToScreen(r, Math.Max(1.4f, Math.Min(SlingshotPhysicsLook.TableWidth - 1.4f, last.X)), Math.Max(last.Y + 1.2f, 1.6f) + rise);
+            p.PushAlpha(alpha);
+            p.Text(PlaytestText.F("minigame.slingshot_physics.combo", broken), x, y, T.Reward, C.InkBrown, r.Shelves.Width * 0.8f, scale * (1f + (0.06f * Math.Min(6, broken - SlingshotPhysicsLook.ComboFrom))), TextLook.Headline);
+            p.PopAlpha();
         }
 
         /// <summary>
         /// Twig and his slingshot: the band follows the finger (held at the longest pull) with the acorn in the pouch and, once
-        /// the pull is long enough to shoot, the dotted arc of its first 0.6 s; the acorn in flight, and its pop where it hit.
-        /// A finger that goes down round the slingshot pulls it.
+        /// the pull is long enough to shoot, the dotted arc up to where the acorn would hit; the acorn in flight, and its pop
+        /// where it first hit. A finger that goes down round the slingshot pulls it.
         /// </summary>
         private static void Sling(IPainter p, DesignApp app, SlingshotRegions r, SlingshotPhysicsSession s, bool open)
         {
@@ -252,7 +331,7 @@ namespace Bloomlings.Playtest.Design
             SlingshotScreen.PouchLeather(p, r, px, py);
             if (pull is { Shoots: true } aim)
             {
-                Trajectory(p, r, aim.Vx, aim.Vy, aim.Strength);
+                Trajectory(p, r, game, aim.Vx, aim.Vy, aim.Strength);
             }
 
             if (game.Acorn is (float ax, float ay, float turn))
@@ -265,16 +344,12 @@ namespace Bloomlings.Playtest.Design
 
             if (game.AcornPop is (float hx, float hy, float at) && game.Time - at < SlingshotPhysicsLook.PopSeconds)
             {
-                // The acorn bounces off what it hit, spinning and fading, with a little puff.
+                // A cream flash where the acorn first struck.
                 float t = (game.Time - at) / SlingshotPhysicsLook.PopSeconds;
                 (float sx, float sy) = SlingshotPhysicsLook.ToScreen(r, hx, hy);
                 p.Mark("ui.minigame.acorn_pop");
-                p.FillCircle(sx, sy, acorn * (0.4f + (0.8f * t)), C.CreamTop.WithAlpha(0.6f * (1f - t)));
-                p.PushAlpha(1f - t);
-                p.PushRotate(t * 400f, sx, sy + (acorn * 1.5f * t * t));
-                SlingshotScreen.Acorn(p, Box.FromCenter(sx, sy + (acorn * 1.5f * t * t), acorn * (1f - (0.3f * t)), acorn * (1f - (0.3f * t))));
-                p.PopTransform();
-                p.PopAlpha();
+                p.FillCircle(sx, sy, acorn * (0.5f + (1.1f * t)), C.CreamTop.WithAlpha(0.7f * (1f - t)));
+                p.StrokeCircle(sx, sy, acorn * (0.7f + (1.4f * t)), Math.Max(1.5f, acorn * 0.12f * (1f - t)), Rgba.White.WithAlpha(0.8f * (1f - t)));
             }
 
             if (open)
@@ -329,16 +404,26 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The aim's dotted arc: the acorn's first 0.6 s, dots shrinking and fading along it, stronger with a longer pull.</summary>
-        private static void Trajectory(IPainter p, SlingshotRegions r, float vx, float vy, float strength)
+        /// <summary>
+        /// The aim's dotted arc: the acorn's flight up to where it would first hit (at most <see cref="SlingshotPhysicsLook.TrajectorySeconds"/>),
+        /// dots shrinking and fading along it, stronger with a longer pull, and a ring on the item it would hit.
+        /// </summary>
+        private static void Trajectory(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game, float vx, float vy, float strength)
         {
             p.Mark("ui.minigame.aim");
             (float ox, float oy) = SlingshotPhysicsLook.Pouch(r);
+            var hit = game.PathHit(ox, oy, vx, vy);
+            float until = hit is { } h ? Math.Min(h.T, SlingshotPhysicsLook.TrajectorySeconds) : SlingshotPhysicsLook.TrajectorySeconds;
             int count = (int)Math.Round(SlingshotPhysicsLook.TrajectorySeconds / SlingshotPhysicsLook.DotEvery);
             int i = 0;
             float dot = r.Cell * 0.09f;
-            foreach ((float x, float y, _) in SlingshotPhysicsGame.Trajectory(ox, oy, vx, vy, count, SlingshotPhysicsLook.DotEvery))
+            foreach ((float x, float y, float t) in SlingshotPhysicsGame.Trajectory(ox, oy, vx, vy, count, SlingshotPhysicsLook.DotEvery))
             {
+                if (t > until)
+                {
+                    break;
+                }
+
                 float fade = 1f - (i / (float)count);
                 (float sx, float sy) = SlingshotPhysicsLook.ToScreen(r, x, y);
                 float size = dot * (0.6f + (0.4f * fade));
@@ -346,9 +431,16 @@ namespace Bloomlings.Playtest.Design
                 p.FillCircle(sx, sy, size, C.CreamTop.WithAlpha(0.95f * fade));
                 i++;
             }
+
+            if (hit is { } target && target.T <= SlingshotPhysicsLook.TrajectorySeconds)
+            {
+                (float sx, float sy) = SlingshotPhysicsLook.ToScreen(r, target.X, target.Y);
+                p.StrokeCircle(sx, sy, dot * 2.2f, Math.Max(1.5f, dot * 0.45f), C.CreamTop.WithAlpha(0.95f));
+                p.StrokeCircle(sx, sy, dot * 2.2f + Math.Max(1.5f, dot * 0.45f), Math.Max(1f, dot * 0.2f), C.InkBrown.WithAlpha(0.4f));
+            }
         }
 
-        /// <summary>The shot's hits as they happen: a break's clink, a crack's knock (one of each a frame), the shelf's tune when it empties.</summary>
+        /// <summary>The shot's hits as they happen: a break's clink, a knock's thud (one of each a frame), the table's tune when it empties.</summary>
         private static void Sounds(DesignApp app, SlingshotPhysicsSession s)
         {
             SlingshotPhysicsGame game = s.Game;

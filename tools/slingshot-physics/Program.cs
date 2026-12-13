@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Bloomlings.Client.Meta.MiniGames;
+
+// The physics slingshot's numbers for each stage: the acorns the simple, greedy and casual bots take, what a shot breaks,
+// and whether the stage stands still when it is placed. `dotnet run -c Release -- [--casual N] [--stage S]`.
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+int casualRuns = 12;
+int only = -1;
+for (int i = 0; i < args.Length; i++)
+{
+    if (args[i] == "--casual") casualRuns = int.Parse(args[++i]);
+    if (args[i] == "--stage") only = int.Parse(args[++i]) - 1;
+}
+
+IReadOnlyList<PhysicsStage> stages = PhysicsItems.Stages;
+int trace = Array.IndexOf(args, "--trace");
+if (trace >= 0)
+{
+    // One stage shot by a bot ("simple" or "greedy"), the table after each shot.
+    int ts = int.Parse(args[trace + 1]) - 1;
+    string bot = args.Length > trace + 2 ? args[trace + 2] : "simple";
+    var g = new SlingshotPhysicsGame(stages, ts);
+    var hist = new List<(float, float)>();
+    void Dump()
+    {
+        foreach (PhysicsItem it in g.Items)
+            Console.WriteLine($"    #{it.Id} {it.Kind,-6} hp{it.Hp} at ({it.X:0.00},{it.Y:0.00}) turn {it.Angle * 57.3f:0} reach {g.Reachable(it, SlingshotPhysicsBot.X, SlingshotPhysicsBot.Y)}");
+    }
+    Dump();
+    for (int n = 0; n < 30 && !g.StageCleared; n++)
+    {
+        var aim = bot == "greedy" ? SlingshotPhysicsBot.Greedy(g, hist) : SlingshotPhysicsBot.Simple(g);
+        var target = g.FirstOnPath(SlingshotPhysicsBot.X, SlingshotPhysicsBot.Y, aim.Vx, aim.Vy);
+        g.AddAcorns(1);
+        int st = g.Steps;
+        g.Fire(SlingshotPhysicsBot.X, SlingshotPhysicsBot.Y, aim.Vx, aim.Vy);
+        g.RunShot();
+        hist.Add(aim);
+        Console.WriteLine($"shot {n + 1}: aim ({aim.Vx:0.0},{aim.Vy:0.0}) at #{target?.Id} {target?.Kind} -> {g.Steps - st} steps, hits: {string.Join(", ", g.Hits.Select(h => $"#{h.Id} {h.Kind} {h.Cause} {h.Strength:0.0} hp{h.HpAfter}"))}; thuds {g.Thuds.Count}");
+        Dump();
+    }
+    return;
+}
+Console.WriteLine("stage | items | settle | simple | greedy | casual mean/p90/max (n) | broken/shot | >=3 | max | fallen | slowest shot");
+int totalSimple = 0, totalGreedy = 0;
+double totalCasual = 0;
+for (int s = 0; s < stages.Count; s++)
+{
+    if (only >= 0 && s != only) continue;
+    var placed = PhysicsItems.Place(stages[s].Rows);
+    var game = new SlingshotPhysicsGame(stages, s);
+    float moved = 0f;
+    int broke = placed.Count - game.Items.Count;
+    for (int i = 0; i < game.Items.Count; i++)
+    {
+        PhysicsItem it = game.Items[i];
+        moved = Math.Max(moved, (float)Math.Sqrt(Math.Pow(it.X - placed[i].X, 2) + Math.Pow(it.Y - placed[i].Y, 2)) + Math.Abs(it.Angle));
+    }
+
+    PhysicsStageRun simple = SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Simple(g));
+    PhysicsStageRun greedy = SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Greedy(g, h));
+    var casual = new List<PhysicsStageRun>();
+    for (int seed = 1; seed <= casualRuns; seed++)
+    {
+        var random = new Random(seed * 7919 + s);
+        casual.Add(SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Casual(g, random)));
+    }
+
+    var all = casual.Append(simple).Append(greedy).ToList();
+    var shots = all.SelectMany(r => r.Broken).ToList();
+    var cs = casual.Select(r => r.Cleared ? r.Shots : 99).OrderBy(n => n).ToList();
+    double mean = cs.Average();
+    int p90 = cs[(int)Math.Min(cs.Count - 1, Math.Ceiling(cs.Count * 0.9) - 1)];
+    totalSimple += simple.Shots; totalGreedy += greedy.Shots; totalCasual += mean;
+    Console.WriteLine($"{s + 1,5} | {placed.Count,5} | {(broke > 0 ? "BROKE " + broke : moved.ToString("0.00")),6} | {simple.Shots,2}{(simple.Cleared ? "" : "!"),-4} | {greedy.Shots,2}{(greedy.Cleared ? "" : "!"),-4} | {mean,5:0.0} / {p90,2} / {cs.Max(),2} ({casualRuns}) | {shots.Average(),11:0.00} | {shots.Count(n => n >= 3) * 100.0 / shots.Count,3:0}% | {shots.Max(),3} | {all.Sum(r => r.Fallen.Sum()) / (double)all.Count,6:0.0} | {all.SelectMany(r => r.Steps).Max(),4}");
+    Console.WriteLine($"        simple per shot: {string.Join(" ", simple.Broken)}   greedy: {string.Join(" ", greedy.Broken)}");
+}
+
+Console.WriteLine($"total | simple {totalSimple} | greedy {totalGreedy} | casual mean {totalCasual:0.0}");
