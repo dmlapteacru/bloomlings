@@ -74,5 +74,5 @@ side, PNG32; no other change.
 
 `Icons/currency-coin.png` (209 × 214, SHA-256 `aabf2c451e5c5034c5acd566ec702f43166b43f3735ecc1455492b3d0c4d318c`) is a
 byte-for-byte copy of the coin icon of the owner's own Squeeze Pop project (`client/Assets/Art/UI/Icons/coin_star.png`,
-the owner: "иконка монеты - возьми из squeeze pop", 2026-12-12): a gold coin with a star. It is kept for the switch from
-Petals to Coins (liveops plan §2.1) and drawn nowhere yet.
+the owner: "иконка монеты - возьми из squeeze pop", 2026-12-12): a gold coin with a star. It is a stand-in until the owner
+draws the game's own coin and coin packs (the owner, 2026-12-13), drawn nowhere yet.
