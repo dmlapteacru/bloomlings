@@ -40,7 +40,7 @@ namespace Bloomlings.Client.UI
                 rect=new Rect(crop.Left,texture.height-crop.Top-crop.Height,crop.Width,crop.Height);
             }
             else if (key == "background" || key == "hero-card-v2" || key == "noads-basket-v2" || key == "profile-showcase-v1" || key == "profile-leaf-v1") rect = new Rect(0, 0, texture.width, texture.height);
-            else if (key == "price-button") rect = new Rect(109, texture.height - 605, 1985, 505);
+            else if (key.StartsWith("price-button", StringComparison.Ordinal)) rect = new Rect(109, texture.height - 605, 1985, 505);
             else if (key.StartsWith("boost-", StringComparison.Ordinal))
             {
                 var cell = ShopBodyDesign.BoosterCell(key);
@@ -57,7 +57,7 @@ namespace Bloomlings.Client.UI
                 var crop = ShopBodyDesign.AtlasCrop(key, w, h);
                 rect = new Rect(cell.Value.Column * w + crop.Left, texture.height - (cell.Value.Row * h + crop.Top + crop.Height), crop.Width, crop.Height);
             }
-            Vector4 border = key == "price-button" ? new Vector4(350, 190, 350, 190) : Vector4.zero;
+            Vector4 border = key.StartsWith("price-button", StringComparison.Ordinal) ? new Vector4(350, 190, 350, 190) : Vector4.zero;
             if(MetaScreenArt.Is("shop/"+key)){var b=MetaScreenArt.Borders("shop/"+key);border=new Vector4(rect.width*b.X,rect.height*b.Y,rect.width*b.X,rect.height*b.Y);}
             if(key.StartsWith("catalog-",StringComparison.Ordinal))
             {

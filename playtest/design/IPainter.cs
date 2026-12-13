@@ -146,6 +146,13 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         void PushRotate(float degrees, float cx, float cy);
 
+        /// <summary>
+        /// Slants what follows horizontally about (cx, cy) until <see cref="PopTransform"/>: x moves by
+        /// <paramref name="kx"/> × (y − cy), so a positive factor leans the tops to the left (Home's Play label leaning
+        /// back, the owner's word of 2026-12-13). Drawing only: touch targets drawn under it keep their unslanted boxes.
+        /// </summary>
+        void PushSkew(float kx, float cx, float cy);
+
         void PopTransform();
 
         /// <summary>A touch target; the topmost target under the finger gets the tap (FR-027: at least <c>size.touch_min</c>).</summary>

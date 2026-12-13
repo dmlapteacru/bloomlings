@@ -105,7 +105,7 @@ namespace Bloomlings.Playtest.Design
                 float cy = dy[y] + (505f * 0.5f - sy[y]) * scaleY;
                 p.PushClip(new Box(dx[x], dy[y], dx[x + 1], dy[y + 1]));
                 p.PushSquash(1f, scaleY / scaleX, cx, cy);
-                p.Sprite("shop/price-button", Box.FromCenter(cx, cy, 1985f * scaleX, 505f * scaleX));
+                p.Sprite(ShopBodyDesign.GoldPrice, Box.FromCenter(cx, cy, 1985f * scaleX, 505f * scaleX));
                 p.PopTransform();
                 p.PopClip();
             }

@@ -27,7 +27,7 @@ namespace Bloomlings.Client.UI.Screens
                     continue;
                 }
                 bool painted = n.Kind == ShopVisualKind.Button && !n.Dark;
-                Image surface = UiFactory.CreateImage("Shop" + n.Kind, parent, painted ? ShopArt.Get("shop/price-button") : null, Color.white, n.Kind == ShopVisualKind.Button);
+                Image surface = UiFactory.CreateImage("Shop" + n.Kind, parent, painted ? ShopArt.Get(ShopBodyDesign.GoldPrice) : null, Color.white, n.Kind == ShopVisualKind.Button);
                 if (painted) surface.pixelsPerUnitMultiplier = 190f / (n.Box.Height / UiKit.PixelsPerUnit * 0.4f);
                 ShopVisualKind surfaceKind = n.Kind == ShopVisualKind.Button && n.Dark ? ShopVisualKind.Well : n.Kind;
                 if (!painted) PictureFit.On(surface, (w, h) => ProceduralSprites.Picture("shop.surface/" + surfaceKind + "/" + n.Group, w, h, (rw, rh) => ShopBodyDesign.Surface(surfaceKind, rw, rh, n.Group)));

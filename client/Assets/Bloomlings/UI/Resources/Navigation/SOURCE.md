@@ -156,3 +156,11 @@ to crimson, the green face 20% darker, the gold rim a lighter red with its highl
 `level-sign-v1.png` with its wood moved 70% of the way to the median hue, saturation and value of the owner's lighter sign
 `Decor/ui9-sign-flowers.png` (hue −7°, saturation ×1.24, value ×0.93; the leaves and the flowers kept) by
 `tools/navigation/warm_level_sign.py`. SHA-256 `a661ff9460737c7d79ef613903ec00f6aa36e4973c8f0d86527e988a1ee22021`.
+
+## The darker Play (the owner, 2026-12-13)
+
+"The Play button needs to be a bit darker." `play-reference-v3.png` (1961×802 RGBA, the same canvas, crop and nine-slice as
+`play-reference-v2.png`, which stays) is v2 with its green (the face and the leaves) 14% darker and 4% richer, the white
+flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is more volumetric (a deeper brown extrusion,
+a golden foot to the cream, `PrimaryActionDesign.PlayLetters`) and, in the playtest, leans back (`PlaySkew`,
+`IPainter.PushSkew`). SHA-256 `e301a5172eb47fc16a2ab6437106786a6dbf4ea6bab17f347314ade9bb3af468`.

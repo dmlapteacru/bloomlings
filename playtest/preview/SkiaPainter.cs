@@ -224,6 +224,14 @@ namespace Bloomlings.Playtest.Preview
             Canvas.RotateDegrees(degrees, cx, cy);
         }
 
+        protected override void ApplySkew(float kx, float cx, float cy)
+        {
+            Canvas.Save();
+            Canvas.Translate(cx, cy);
+            Canvas.Skew(kx, 0f);
+            Canvas.Translate(-cx, -cy);
+        }
+
         private SKPaint Fill(Rgba color)
         {
             // Every draw sets up its paint once (the APK's AndroidPainter too: a handful of JNI calls each).
@@ -885,7 +893,7 @@ namespace Bloomlings.Playtest.Preview
                                 SKImage? cropped=image.Subset(new SKRectI(c.Left,c.Top,c.Left+c.Width,c.Top+c.Height));
                                 image.Dispose();image=cropped;
                             }
-                            if (name == "shop/price-button")
+                            if (ShopBodyDesign.IsPrice(name))
                             {
                                 var c=ShopBodyDesign.PriceCrop(image.Width,image.Height);
                                 SKImage? cropped = image.Subset(new SKRectI(c.Left,c.Top,c.Left+c.Width,c.Top+c.Height));

@@ -127,6 +127,24 @@
       "slot": "ui.leaderboard.illustrations",
       "source": "imagegen",
       "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "price-button-tile.png",
+      "width": 2204,
+      "height": 713,
+      "sha256": "2a6afe07adc5f89a2b581eee7e3fbd30eed03887654b11aa943c28bf8369ac19",
+      "slot": "ui.shop.button",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
+    },
+    {
+      "path": "price-button-gold.png",
+      "width": 2204,
+      "height": 713,
+      "sha256": "540155041b85659fdb6c7ef20311d1201dbf77213301b84bb2947140fa2585ea",
+      "slot": "ui.shop.button",
+      "source": "owner",
+      "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
     }
   ]
 }

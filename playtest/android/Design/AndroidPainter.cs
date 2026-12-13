@@ -155,6 +155,14 @@ namespace Bloomlings.Playtest.Droid
             _canvas.Rotate(degrees, cx, cy);
         }
 
+        protected override void ApplySkew(float kx, float cx, float cy)
+        {
+            _canvas.Save();
+            _canvas.Translate(cx, cy);
+            _canvas.Skew(kx, 0f);
+            _canvas.Translate(-cx, -cy);
+        }
+
         /// <summary>
         /// A bundled Nunito face: the embedded file is written to the cache folder once, then loaded from there. Null
         /// (logged once) keeps the system typeface, so text never disappears.
@@ -947,7 +955,7 @@ namespace Bloomlings.Playtest.Droid
                             Bitmap? cropped=Bitmap.CreateBitmap(bitmap,c.Left,c.Top,c.Width,c.Height);
                             if(!ReferenceEquals(cropped,bitmap))bitmap.Dispose();bitmap=cropped;
                         }
-                        if(name=="shop/price-button")
+                        if(ShopBodyDesign.IsPrice(name))
                         {
                             var c=ShopBodyDesign.PriceCrop(bitmap.Width,bitmap.Height);
                             Bitmap? cropped=Bitmap.CreateBitmap(bitmap,c.Left,c.Top,c.Width,c.Height);

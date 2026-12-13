@@ -24,7 +24,7 @@ namespace Bloomlings.Client.UI.Screens
             preview(picture);
             TextMeshProUGUI title=UiKit.KitLabel("Name",root,name,ShopCatalogDesign.Name,ShopCatalogDesign.NameLook(cosmetics));
             bool money=state==ClearingAction.Buy||state==ClearingAction.Locked;
-            Image button=UiFactory.CreateImage("Action",root,money ? ShopArt.Get("shop/price-button") : null,Color.white);
+            Image button=UiFactory.CreateImage("Action",root,money ? ShopArt.Get(ShopBodyDesign.GoldPrice) : null,Color.white);
             if(!money)PictureFit.On(button,(w,h)=>ProceduralSprites.Picture("shop.catalog.action/"+(state==ClearingAction.Chosen&&status==null),w,h,(pw,ph)=>ShopCatalogDesign.ActionSurface(pw,ph,state==ClearingAction.Chosen&&status==null)));
             if(state==ClearingAction.Locked)button.gameObject.AddComponent<CanvasGroup>().alpha=.62f;
             TextLook actionLook=money ? ShopBodyDesign.MoneyLetters : TextLook.Plain(state==ClearingAction.Chosen&&status==null ? ShopCatalogDesign.ChosenRim.Line : ShopBodyDesign.Ink);

@@ -37,7 +37,7 @@ namespace Bloomlings.Client.UI
 
         public static Image Price(Transform parent, string text)
         {
-            Image skin = UiFactory.CreateImage("Price", parent, ShopArt.Get("shop/price-button"), Color.white);
+            Image skin = UiFactory.CreateImage("Price", parent, ShopArt.Get(ShopBodyDesign.GoldPrice), Color.white);
             skin.type = Image.Type.Sliced;
             Image petal = UiKit.PetalIcon("Petals", skin.transform);
             TextMeshProUGUI label = Label("PriceValue", skin.transform, text, ShopBodyDesign.Price, ShopBodyDesign.MoneyLetters);

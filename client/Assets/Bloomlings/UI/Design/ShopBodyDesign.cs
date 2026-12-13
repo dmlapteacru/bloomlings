@@ -15,6 +15,14 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>Presentation of the approved offers; prices remain previews until platform products are connected.</summary>
     public static class ShopBodyDesign
     {
+        /// <summary>The Store's purchase buttons, the owner's word of 2026-12-13 ("the same rim with the same background as
+        /// the active menu"): the bottom menu's selected tile, nine-sliced onto the price button's canvas
+        /// (tools/navigation/tile_price_button.py). Same canvas, crop and nine-slice as price-button.png.</summary>
+        public const string GoldPrice = "shop/price-button-tile";
+        /// <summary>The first try of the same day: the price button's own face in the selected tile's gold rim
+        /// (tools/navigation/gold_price_button.py), kept for the owner's comparison.</summary>
+        public const string GoldRimPrice = "shop/price-button-gold";
+        public static bool IsPrice(string name) => name.StartsWith("shop/price-button", StringComparison.Ordinal);
         public static (int Left, int Top, int Width, int Height) PriceCrop(int width, int height) =>
             ((int)(109f * width / 2204), (int)(100f * height / 713), (int)(1985f * width / 2204), (int)(505f * height / 713));
         public const float ReferenceWidth = 1080f;
@@ -96,7 +104,7 @@ namespace Bloomlings.Client.UI.Design
             "boost-bloom_burst" => (1, 1),
             _ => null,
         };
-        public static string ResourceName(string name) => name.StartsWith("meta-",StringComparison.Ordinal) ? MetaScreenArt.Resource("shop/"+name) : name.StartsWith("profile-frame-",StringComparison.Ordinal) ? "profile-frames-v1" : name.StartsWith("accessory-", StringComparison.Ordinal) ? "catalog-accessories-v1" : name.StartsWith("catalog-", StringComparison.Ordinal) ? "catalog-frames-v1" : name.StartsWith("boost-", StringComparison.Ordinal) ? "booster-atlas-v2" : name == "background" || name == "price-button" || name == "hero-card-v2" || name == "noads-basket-v2" || name == "profile-gold-v1" || name == "profile-showcase-v1" || name == "profile-leaf-v1" ? name : "offer-atlas";
+        public static string ResourceName(string name) => name.StartsWith("meta-",StringComparison.Ordinal) ? MetaScreenArt.Resource("shop/"+name) : name.StartsWith("profile-frame-",StringComparison.Ordinal) ? "profile-frames-v1" : name.StartsWith("accessory-", StringComparison.Ordinal) ? "catalog-accessories-v1" : name.StartsWith("catalog-", StringComparison.Ordinal) ? "catalog-frames-v1" : name.StartsWith("boost-", StringComparison.Ordinal) ? "booster-atlas-v2" : name == "background" || name.StartsWith("price-button",StringComparison.Ordinal) || name == "hero-card-v2" || name == "noads-basket-v2" || name == "profile-gold-v1" || name == "profile-showcase-v1" || name == "profile-leaf-v1" ? name : "offer-atlas";
         public static (int Left, int Top, int Width, int Height) BoosterCrop(string name, int width, int height)
         {
             // Opaque subject bounds (alpha >= 160) plus 3 pixels; all icons center their artwork, not the atlas cell.
