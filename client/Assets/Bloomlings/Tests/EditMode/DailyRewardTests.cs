@@ -51,10 +51,9 @@ namespace Bloomlings.Client.Tests
                 Assert.That(layout.First.Overlaps(layout.Well),Is.False,"step 1 stands on its own row above the well");
                 for(int i=0;i<5;i++)
                 {
-                    var parts=Bloomlings.Client.UI.Design.DailyRewardCard.Row(layout.Rows[i],!DailyRewardService.IsAdStep(i+1));
+                    var parts=Bloomlings.Client.UI.Design.DailyRewardCard.Row(layout.Rows[i]);
                     Assert.That(parts.Button.Within(parts.Row) && parts.Coin.Within(parts.Row) && parts.Amount.Within(parts.Row),Is.True);
                     Assert.That(parts.Amount.Overlaps(parts.Button) || parts.Coin.Overlaps(parts.Amount),Is.False);
-                    Assert.That(parts.HasTag,Is.EqualTo(!DailyRewardService.IsAdStep(i+1)),"a free step wears the tag");
                     if(i==0)continue;
                     Assert.That(layout.Rows[i].Within(layout.Well),Is.True);
                     Assert.That(layout.Rows[i].Top,Is.GreaterThan(layout.Rows[i-1].Bottom),"rows go from top to bottom");
@@ -62,6 +61,9 @@ namespace Bloomlings.Client.Tests
                 }
                 Assert.That(layout.Caption.Top,Is.GreaterThanOrEqualTo(layout.Well.Bottom));
                 Assert.That(Bloomlings.Client.UI.Design.DailyRewardCard.TrackFill(layout,1),Is.Null);
+                Assert.That(Bloomlings.Client.UI.Design.DailyRewardCard.ButtonLabelKey(ad:false,next:false),Is.EqualTo("common.free"),"a later free step's greyed button says Free");
+                Assert.That(Bloomlings.Client.UI.Design.DailyRewardCard.ButtonLabelKey(ad:false,next:true),Is.EqualTo("daily_reward.claim"));
+                Assert.That(Bloomlings.Client.UI.Design.DailyRewardCard.ButtonLabelKey(ad:true,next:false),Is.EqualTo("daily_reward.claim"));
                 Assert.That(Bloomlings.Client.UI.Design.DailyRewardCard.TrackFill(layout,3)!.Value.Bottom,Is.EqualTo(layout.Stops[3].CenterY).Within(.01f),"green down to the next step");
             }
         }

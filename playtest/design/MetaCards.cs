@@ -39,7 +39,7 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < steps.Count; i++)
             {
                 DailyRewardStep step = steps[i];
-                DailyRowParts parts = DailyRewardCard.Row(d.Rows[i], !step.Ad);
+                DailyRowParts parts = DailyRewardCard.Row(d.Rows[i]);
                 DailyRow(p, app, daily, step, parts, step.Number == claimedStep ? claimedSince : 10f);
             }
 
@@ -48,19 +48,12 @@ namespace Bloomlings.Playtest.Design
             Kit.EndCard(p);
         }
 
-        /// <summary>A step's row: the cream slab, a free step's "Free" tag, the coin and amount, and its button or check.</summary>
+        /// <summary>A step's row: the cream slab, the coin and amount, and its button or the check.</summary>
         private static void DailyRow(IPainter p, DesignApp app, DailyRewardService daily, DailyRewardStep step, DailyRowParts parts, float claimedSince)
         {
             DailyStepState state = daily.StateOf(step.Number);
             p.Mark("ui.daily.step");
             Kit.RaisedRow(p, parts.Row, parts.Row.Height * 0.3f);
-            if (parts.HasTag)
-            {
-                p.Mark("ui.daily.free");
-                Box face = Kit.RaisedButton(p, parts.Tag, GardenLook.Green, 0.5f, 0f, gloss: true);
-                p.Text(PlaytestText.T("common.free"), face.CenterX, face.CenterY, PopupDesign.Label, C.TextOnColor, face.Width * 0.84f, sizeScale: 0.8f, look: TextLook.OnGloss(GardenLook.Green));
-            }
-
             p.PushAlpha(state == DailyStepState.Claimed ? 0.6f : 1f);
             Kit.Petal(p, parts.Coin);
             string amount = NumberText.Group(step.Petals);
@@ -68,7 +61,7 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
 
             Box button = parts.Button;
-            string label = PlaytestText.T("daily_reward.claim");
+            string label = PlaytestText.T(DailyRewardCard.ButtonLabelKey(step.Ad, state == DailyStepState.Ready));
             string? icon = step.Ad ? "ui.ad" : null;
             if (state == DailyStepState.Claimed)
             {

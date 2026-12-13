@@ -853,6 +853,9 @@ separate Claim under the rows is gone. Decided without a further question:
 - Q: The five steps and amounts? → A: Unchanged (20 free, 30 ad, 40 ad, 50 free, 80 ad, FR-050 of 2026-10-09); step 4
   is free, so it wears the tag in the well too.
 - Q: The reference's mascot over the card? → A: Not taken: the popups' title sign with the lotus behind it stays (§6.19).
+- The owner, later the same day: no tag at a row's left; a claimed step shows no "Free"; a later free step's greyed button
+  says "Free" instead of "Claim", and the next step's says "Claim" (`DailyRewardCard.ButtonLabelKey`). Boosters in the
+  Daily Reward were asked for as a proposal (`product/plans/feature-decisions-2026-12-12.md` §4.3.1), not built yet.
 
 ### Session 2026-10-09 (the owner's Daily Reward: five claims a day and Home's "!")
 

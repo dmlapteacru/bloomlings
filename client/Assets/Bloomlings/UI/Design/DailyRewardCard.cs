@@ -5,10 +5,9 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>A Daily Reward row's parts (<see cref="DailyRewardCard.Row"/>).</summary>
     public readonly struct DailyRowParts
     {
-        public DailyRowParts(Box row, Box tag, Box coin, Box amount, Box button)
+        public DailyRowParts(Box row, Box coin, Box amount, Box button)
         {
             Row = row;
-            Tag = tag;
             Coin = coin;
             Amount = amount;
             Button = button;
@@ -16,19 +15,14 @@ namespace Bloomlings.Client.UI.Design
 
         public Box Row { get; }
 
-        /// <summary>A free step's green "Free" tag at the row's left; empty (zero width) on an ad step.</summary>
-        public Box Tag { get; }
-
-        /// <summary>The coin, after the tag.</summary>
+        /// <summary>The coin, at the row's left.</summary>
         public Box Coin { get; }
 
         /// <summary>The amount, left-aligned after the coin.</summary>
         public Box Amount { get; }
 
-        /// <summary>At the row's right: the step's Claim (green while it is next, cream and padlocked after it), or the check.</summary>
+        /// <summary>At the row's right: the step's button (see <see cref="DailyRewardCard.ButtonLabelKey"/>), or the check.</summary>
         public Box Button { get; }
-
-        public bool HasTag => Tag.Width > 0f;
     }
 
     /// <summary>
@@ -41,9 +35,10 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The Daily Reward card's layout (spec 005 FR-050 as changed by the owner on 2026-12-13, after the Daily Rewards of the
     /// owner's other game): the steps as rows from top to bottom, each with its coin, its amount and its own button at the
-    /// right; a free step wears the green "Free" tag, an ad step's button the clapperboard (FR-051). The next step's button
-    /// is the green Claim; a later step's is the cream Claim, greyed, with the padlock badge; a claimed step shows the
-    /// check. The track's stops: a claimed step's check, the next step's green ball with a star, a later step's cream knob.
+    /// right. The next step's button is the green "Claim" (an ad step's with the clapperboard, FR-051); a later step's is
+    /// the cream button, greyed, with the padlock badge, saying "Free" on a free step and the clapperboard with "Claim" on
+    /// an ad step; a claimed step shows the check and no label. The track's stops: a claimed step's check, the next step's
+    /// green ball with a star, a later step's cream knob.
     /// </summary>
     public static class DailyRewardCard
     {
@@ -90,20 +85,24 @@ namespace Bloomlings.Client.UI.Design
             return new DailyRewardRegions(first, well, rows, stops, track, caption);
         }
 
-        /// <summary>A row's parts; <paramref name="free"/> gives it the "Free" tag at its left.</summary>
-        public static DailyRowParts Row(Box row, bool free)
+        /// <summary>A row's parts: the coin and amount from its left, the button at its right.</summary>
+        public static DailyRowParts Row(Box row)
         {
             float h = row.Height;
             Box button = new Box(row.Right - (h * 0.12f) - (h * 1.78f), row.CenterY - (h * 0.35f), row.Right - (h * 0.12f), row.CenterY + (h * 0.35f));
-            Box tag = free
-                ? new Box(row.Left + (h * 0.12f), row.CenterY - (h * 0.27f), row.Left + (h * 0.12f) + (h * 1.12f), row.CenterY + (h * 0.27f))
-                : new Box(row.Left, row.CenterY, row.Left, row.CenterY);
             float coinSize = h * 0.66f;
-            float coinLeft = free ? tag.Right + (h * 0.14f) : row.Left + (h * 0.18f);
+            float coinLeft = row.Left + (h * 0.18f);
             Box coin = new Box(coinLeft, row.CenterY - (coinSize / 2f), coinLeft + coinSize, row.CenterY + (coinSize / 2f));
             Box amount = new Box(coin.Right + (h * 0.1f), row.CenterY - (h * 0.26f), button.Left - (h * 0.1f), row.CenterY + (h * 0.26f));
-            return new DailyRowParts(row, tag, coin, amount, button);
+            return new DailyRowParts(row, coin, amount, button);
         }
+
+        /// <summary>
+        /// The string of a step's button (the owner, 2026-12-13): <c>daily_reward.claim</c> on the next step and on a later
+        /// ad step (which wears the clapperboard), <c>common.free</c> on a later free step (greyed: it says what the step will
+        /// be); a claimed step has no button.
+        /// </summary>
+        public static string ButtonLabelKey(bool ad, bool next) => next || ad ? "daily_reward.claim" : "common.free";
 
         /// <summary>
         /// The track's green part: from the first stop down to the next step's stop (or the last one), or null while step 2

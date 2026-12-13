@@ -14,8 +14,8 @@ namespace Bloomlings.Client.Meta.DailyReward
     /// The Daily Reward card (spec 005 FR-050 as changed by the owner on 2026-12-13; the playtest's <c>MetaCards.DailyReward</c>,
     /// laid out by <see cref="DailyRewardCard"/>): the steps as rows from top to bottom, step 1 on its own row and the others
     /// in a well along the progress track; each row has its coin, its amount and its own button: the green Claim on the next
-    /// step (an ad step's with the clapperboard), the cream Claim greyed with the padlock badge after it, the check once claimed.
-    /// A free step wears the green "Free" tag.
+    /// step (an ad step's with the clapperboard), the cream button greyed with the padlock badge after it ("Free" on a free
+    /// step, the clapperboard and "Claim" on an ad step), the check once claimed.
     /// </summary>
     public sealed class DailyRewardPopup:MonoBehaviour
     {
@@ -61,22 +61,17 @@ namespace Bloomlings.Client.Meta.DailyReward
             {
                 // The steps' kinds are fixed (DailyRewardService.IsAdStep); the amounts come with Show.
                 bool ad=DailyRewardService.IsAdStep(i+1);
-                DailyRowParts parts=DailyRewardCard.Row(d.Rows[i],!ad);
+                DailyRowParts parts=DailyRewardCard.Row(d.Rows[i]);
                 var view=new RowView();popup._rows[i]=view;
                 view.Slab=UiKit.Row("Step"+(i+1),card.Body,false);UiKit.PlaceBox(view.Slab.rectTransform,parts.Row,body);
                 Transform row=view.Slab.transform;
-                if(parts.HasTag)
-                {
-                    GardenButton tag=UiKit.RaisedButton("Free",row,GardenLook.Green,.5f,gloss:true,raycast:false);UiKit.PlaceBox((RectTransform)tag.transform,parts.Tag,parts.Row);
-                    TextMeshProUGUI free=UiKit.Label("Label",tag.Content,Loc.T("common.free"),PopupDesign.Label,UiTheme.Of(C.TextOnColor),look:TextLook.OnGloss(GardenLook.Green));UiFactory.Stretch(free.rectTransform);
-                }
                 RectTransform reward=UiFactory.CreateRect("Reward",row);UiFactory.Stretch(reward);view.Reward=reward.gameObject.AddComponent<CanvasGroup>();view.Reward.blocksRaycasts=false;
                 Image coin=UiKit.PetalIcon("Coin",reward);UiKit.PlaceBox(coin.rectTransform,parts.Coin,parts.Row);
                 TextMeshProUGUI amount=UiKit.Label("Amount",reward,string.Empty,PopupDesign.Label,UiTheme.Of(C.InkBrown),TextAlignmentOptions.Left,look:TextLook.Plain(C.InkBrown));UiKit.PlaceBox(amount.rectTransform,parts.Amount,parts.Row);
                 view.Amount=amount;
                 int index=i;
                 view.Claim=UiKit.PrimaryButton("Claim",row,Loc.T("daily_reward.claim"),()=>popup.ClaimStep(index),style:PopupDesign.Label);UiKit.PlaceBox((RectTransform)view.Claim.transform,parts.Button,parts.Row);
-                view.Later=UiKit.SecondaryButton("Later",row,Loc.T("daily_reward.claim"),()=>{});view.Later.interactable=false;UiKit.PlaceBox((RectTransform)view.Later.transform,parts.Button,parts.Row);
+                view.Later=UiKit.SecondaryButton("Later",row,Loc.T(DailyRewardCard.ButtonLabelKey(ad,false)),()=>{});view.Later.interactable=false;UiKit.PlaceBox((RectTransform)view.Later.transform,parts.Button,parts.Row);
                 if(ad){AdOn(view.Claim,true);AdOn(view.Later,false);}
                 view.Lock=UiKit.LockBadge("Lock",row);Box lockBox=DailyRewardCard.LockBox(parts.Button);UiKit.PlaceBox(view.Lock,lockBox.Inset(-lockBox.Width*.08f),parts.Row);
                 view.Check=UiFactory.CreateRect("Check",row);UiKit.CheckBadge(BoxLayout.On(view.Check),b=>b);UiKit.PlaceBox(view.Check,DailyRewardCard.Badge(parts.Button),parts.Row);

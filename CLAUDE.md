@@ -419,8 +419,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`DailyRewardCard`; `MetaCards.DailyReward` / `DailyRewardPopup`) lists the steps as rows from top to bottom since the
   owner's change of 2026-12-13 ("as in Squeeze Pop, in our design"): step 1 on its own row, steps 2–5 in a well along a
   progress track (check, the next one's star, knobs), each row its coin, amount and own button (the next one's green Claim,
-  later ones the cream Claim greyed with a padlock, the check once claimed), free steps with the green "Free" tag and ad
-  steps' buttons with the clapperboard; it stays open as steps are claimed. Home never opens it by itself: its Daily scene wears the "!" (`ui.badge.alert`, `Kit.AlertBadge` /
+  later ones the cream button greyed with a padlock, saying "Free" on a free step and Claim with the clapperboard on an ad
+  step, the check alone once claimed; no tags); boosters in it are a proposal (`product/plans/feature-decisions-2026-12-12.md`
+  §4.3.1); it stays open as steps are claimed. Home never opens it by itself: its Daily scene wears the "!" (`ui.badge.alert`, `Kit.AlertBadge` /
   `UiKit.AlertBadge`) while a step waits and the card was not opened that day (`ShowsBadge`, the save's
   `daily.rewardSeenUtcDate`).
 - Every rewarded ad is marked with the clapperboard and nothing else (spec 005 FR-051, the owner, 2026-10-10: "the
