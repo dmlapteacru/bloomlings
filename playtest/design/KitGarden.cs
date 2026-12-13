@@ -210,12 +210,19 @@ namespace Bloomlings.Playtest.Design
         {
             TextLook look = NavigationSkin.TitleLetters;
             SkinSlice? skin = style == PopupDesign.Title ? SkinSlices.SignFlower
-                : style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? SkinSlices.SignRough : SkinSlices.SignFlowers;
+                : style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? SkinSlices.SignLogs : SkinSlices.SignFlowers;
             if (HasSkin(p, skin))
             {
                 // The owner's signs (the 9-slice experiment of 2026-12-13): the popups' with the pink flower on top, the pages'
                 // with white flowers at both ends, the level's rough plank.
                 p.Mark("ui.skin.sign"); p.Mark("font.shop");
+                if (ReferenceEquals(skin, SkinSlices.SignFlower))
+                {
+                    // The cloud keeps its shape: taller than the title's band, a little up, and not too wide.
+                    float tall = box.Height * 1.7f;
+                    box = Box.FromCenter(box.CenterX, box.CenterY - (box.Height * 0.2f), Math.Min(box.Width * 0.95f, tall * 3.4f), tall);
+                }
+
                 Box content = Skin(p, skin, box);
                 p.Text(text, content.CenterX, content.CenterY - content.Height * .03f, NavigationSkin.Title, look.FillTop, content.Width, content.Height * .82f / p.U(NavigationSkin.Title.Size), look);
                 return;

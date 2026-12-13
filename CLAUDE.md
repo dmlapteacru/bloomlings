@@ -464,10 +464,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   check, Android playtest; Unity would use its own Physics2D), drag-to-aim from the kit's `SlingshotPhysicsLook`
   (`IPainter.Drag`) or a tap on an item; `SlingshotPhysicsGameTests`; preview frames 367–372; plan §4.4.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
-  seven owner pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
+  eight owner pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
-  aspect; `PrimaryButton` and wide green `RaisedButton`), the popups' title sign (pink flower), the pages' (white flowers),
-  the Level plaque and the win's sign (rough plank), Home's bubble planks. Slots `ui.skin.*`; Unity keeps the old look.
+  aspect; `PrimaryButton` and wide green `RaisedButton`), the popups' title sign (a cloud with a white flower), the pages'
+  (white flowers at both ends), the Level plaque (a plank between vined logs), the win's sign (a rough plank with leaves),
+  Home's bubble planks (a pointed plank with a flower); the owner's lighter second set (the first, darker one was "too much"). Slots `ui.skin.*`; Unity keeps the old look.
   The bottom menu's plate is red since the owner's word of 2026-12-13: the selected tile's rim and face, only red
   (`Navigation/red-console-v2.png`, `tools/navigation/red_console.py`; nine-slice 25%, no dividers; the green selected tile
   stays), in both builds; it hugs the places (`NavSurface`: no longer down to the screen's bottom) with nothing filled behind it.

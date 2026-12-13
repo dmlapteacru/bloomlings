@@ -770,12 +770,12 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            // The owner's long plank (the 9-slice experiment of 2026-12-13), a little lower than the sign's box.
+            // The owner's pointed plank with a flower (the 9-slice experiment of 2026-12-13), a little taller than the sign's box.
             p.Mark("ui.skin.plank");
-            Box board = Box.FromCenter(plank.CenterX, plank.CenterY, plank.Width * 0.9f, plank.Height * 0.62f);
+            Box board = Box.FromCenter(plank.CenterX, plank.CenterY - (plank.Height * 0.08f), plank.Width * 0.95f, plank.Height * 1.15f);
             Box content = Kit.Skin(p, SkinSlices.Plank, board);
             TextLook look = NavigationSkin.TitleLetters;
-            p.Text(label, content.CenterX, content.CenterY, NavigationSkin.Title, look.FillTop, content.Width, content.Height * .8f / p.U(NavigationSkin.Title.Size), look);
+            p.Text(label, content.CenterX, content.CenterY, NavigationSkin.Title, look.FillTop, content.Width, content.Height * .78f / p.U(NavigationSkin.Title.Size), look);
         }
 
         private static void PromoSeal(IPainter p, Box box, bool completed)

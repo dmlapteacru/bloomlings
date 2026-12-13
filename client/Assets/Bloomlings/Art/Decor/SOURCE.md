@@ -98,14 +98,18 @@ Drawn nowhere yet: they go in with the switch from Petals to Coins (liveops plan
 
 ## The 9-slice buttons and signs (the owner's experiment of 2026-12-13)
 
-The owner sent seven pictures with "make all of these 9-slice and replace the buttons and plaques in the game". Each was cut to its alpha box after its pale halo was cleared; `SkinSlices` (kit) holds the slice borders and content boxes, `Kit.Skin` draws them (the playtest only).
+The owner sent seven darker pictures with "make all of these 9-slice and replace the buttons and plaques in the game", then,
+after a look ("the dark ones are too much"), eight lighter ones ("these"), which replaced them. Each was cut to its alpha box
+after its pale halo was cleared and its near-opaque alpha (248+) made opaque; `SkinSlices` (kit) holds the slice borders
+and content boxes, `Kit.Skin` draws them (the playtest only).
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
-| `ui9-plank-long.png` | the long wooden plank under Home's bubbles (the original carried a baked grey checkerboard, keyed out) | 2000 × 667 `7cbefeb5ea82148cc6ec3f44abb02336a7059a03ae8fb56f6080d3d884519838` | 1772 × 410 | `68e475636cd2ab16861e3a9339d529a913b6ce9ffa432abc686656f1175db367` |
-| `ui9-green.png` | the green button, middle aspect | 522 × 278 `4790ddbc047a0e890e8d918cf25a723754bd0525384dabd3f3fb410f85b47650` | 510 × 253 | `0987dbea7a19b46433b1d041b47c195a1756b3cc0f590c7d532d23992c722422` |
-| `ui9-green-long.png` | the green button, long | 613 × 153 `d6496618d2f29c12084d90466fb322e7acad4908e761598fe232e2addb8eafba` | 593 × 128 | `d8b33c5be5a2ddbef8e421fc93c81286a50b4f3eb6ec08ddb0af457ab0e638ef` |
-| `ui9-green-short.png` | the green button, short | 310 × 186 `800df67cd95e35c1a95d8c2e3f2d1a2239f4181a39afbb64c92ec37cb3214513` | 285 × 160 | `156a554708ab27bc802af47616bb8f2e34e3a96593fcde51ce17c810a9fec700` |
-| `ui9-sign-flower.png` | the popups' title sign with a pink flower on top | 505 × 245 `e8b1fba3bbc52432685537917b59a80c197a182b38e2f068623626a5af4e6396` | 480 × 232 | `f39a071ccbfb073655ee5e3ee49665606fbda1267d59d0f2df483f4cb435a6f2` |
-| `ui9-sign-flowers.png` | the pages' title sign with white flowers at both ends | 503 × 204 `2d817ccbf40e9428679c5dfcbf0ea26352e2cf7fe5e547f2119e7ebb88d4cf8b` | 490 × 178 | `dd78c693b9b7f464476a49a00f6705957d6cbf1b4e0305a72b771e3359ed39ab` |
-| `ui9-sign-rough.png` | the Level plaque's rough plank | 487 × 243 `03c9260725f1ac069967fdfc53e2f06e4bfe43f23b6b6faf5d793911e5af85b4` | 461 × 217 | `4171aa20a6a31c8da0c81a9467947170b77299e12274961bd6fd77ac4f0eacfa` |
+| `ui9-green.png` | the green button, middle aspect | 1128 × 473 `68e9272ec7c63dc54711714b13facaa3575baeeb221ca22545970985e4627035` | 1044 × 389 | `f8dad8547cd8eb798950a514198b85bec79bbac026c1792e000de04b02ab75a1` |
+| `ui9-green-long.png` | the green button, long | 1172 × 240 `4be61a715f144eeb109a40f43c51fbcb31e7c293af8de78d2d0fa8edbace17a6` | 1087 × 156 | `87515db56e561b2c71aacee364149eb18945fe73e71775cb3ec719552a29af12` |
+| `ui9-green-short.png` | the green button, short | 597 × 332 `f56cfa5acbfe13b286080478cd1bc9e47636d11bcf21a04e60cd6dd7ca54912f` | 513 × 247 | `76ea3cd83e2980428dbf072cf37595b4211373569db61d787a987bfb5ea5fab8` |
+| `ui9-sign-flower.png` | the popups' title: a cloud-shaped sign with a white flower on top | 769 × 426 `648b327e74793c09e255f9aa1e740ccc0fde051cfb9c203e8805e86a9cadf33c` | 684 × 340 | `a9569cdcc0785a7eed22d9b01533f3471ed2fdb81f1b548a13552cd2b494654f` |
+| `ui9-sign-flowers.png` | the pages' title: white flowers at both ends | 1145 × 339 `81ea6d1db81c6cef3a991858099cb41391e0240e358214a16d53663e18eba648` | 1061 × 255 | `53e11d24de4a7e31b8615df66dbf2051d4fee9a63bff3ce906d00bef1e1fc1c0` |
+| `ui9-sign-logs.png` | the Level plaque: a plank between two vined logs | 774 × 364 `896f94b8d960b7c5f20820373131a14db9e35f857e8c137a1dcd349847398904` | 690 × 279 | `446bd96207cb2295481f1776216981e7a915ccd92293546571e94c529e4a03bf` |
+| `ui9-sign-leaves.png` | the win's sign: a rough plank with leaves at two corners | 786 × 404 `c11c43372dd9d39a2bc997838796359f1e0fb8a6967d59b57e59b00e4b886208` | 701 × 319 | `1a464fbc1cd883d0c11e1aa66828e58f03aa48bbc467368c36fe0d22eda4921c` |
+| `ui9-plank.png` | Home's bubble labels: a pointed plank with a flower at its top left | 766 × 370 `85cb409d8a2e1017860be0877614c1344b1d93f94cbf7cc517827f736f6d1ace` | 682 × 285 | `ea9ef23d9322c6012950b5f78b129390611bfb4316ef31ec61696d995781e843` |

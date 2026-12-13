@@ -675,7 +675,7 @@ namespace Bloomlings.Playtest.Design
             float drop = 1f - Kit.Ease(since / 0.45f);
             p.PushTransform(0f, -drop * sign.Bottom, 1f, 0f, 0f);
 
-            if (Kit.HasSkin(p, SkinSlices.SignRough)) { p.Mark("ui.skin.sign"); Kit.Skin(p, SkinSlices.SignRough, sign); }
+            if (Kit.HasSkin(p, SkinSlices.SignLeaves)) { p.Mark("ui.skin.sign"); Kit.Skin(p, SkinSlices.SignLeaves, sign); }
             else Kit.NavigationSignArt(p, sign, T.LevelHome);
             TypeStyle style = NavigationSkin.Title;
             TextLook look = NavigationSkin.TitleLetters;
