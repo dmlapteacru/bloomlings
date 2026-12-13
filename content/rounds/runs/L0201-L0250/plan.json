@@ -2307,23 +2307,24 @@
    "intro": null,
    "recipe": "repair+links",
    "slot": "regular",
-   "picture": "P1009",
-   "title": "Витрина трёх больших росинок",
-   "N": 974,
+   "picture": "P0943",
+   "title": "Хомяк дирижирует колосьями",
+   "N": 919,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 28,
+   "hidden": 1,
+   "P": 24,
    "tried": [
     "P1017",
     "P0984",
     "P0302",
     "P0035",
-    "P0299"
+    "P0299",
+    "P1009"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0299",
-   "swaps": 3,
+   "swappedFrom": "P1009",
+   "swaps": 4,
    "relaxed": [
     "pack"
    ]
