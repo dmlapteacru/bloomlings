@@ -628,7 +628,7 @@ namespace Bloomlings.Client.UI
             if(illustrated)s=PrimaryActionDesign.Type(s);
             GardenButton view = illustrated ? IllustratedPrimary(name,parent,decorate,hero) : RaisedButton(name, parent, colors, 0.5f, gloss: true);
 
-            TextLook Look(ColorSet shown) => illustrated ? hero ? PrimaryActionDesign.PlayLetters : PrimaryActionDesign.Letters : TextLook.OnGloss(shown);
+            TextLook Look(ColorSet shown) => illustrated ? hero ? PrimaryActionDesign.PlaySingle : PrimaryActionDesign.Letters : TextLook.OnGloss(shown);
             TextMeshProUGUI text = KitLabel("Label", view.Content, label, s, Look(colors));
             view.Track(text, s, Look);
             BoxLayout content = BoxLayout.On(view.Content).Watch(text);

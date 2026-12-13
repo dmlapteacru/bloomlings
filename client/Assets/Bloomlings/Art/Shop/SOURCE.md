@@ -153,8 +153,10 @@ background as on the active menu". Both are made from `Navigation/wood-selected-
 on `price-button.png`'s canvas, so the runtime crop (109,108) 1985×505 and the nine-slice (350, 190) stay; the Store's
 purchase buttons draw `ShopBodyDesign.GoldPrice`, the profile keeps `price-button.png`.
 
-- `price-button-tile.png` (shown; 2204×713 RGBA): the selected tile, its rim and its green face, nine-sliced onto the
-  button's place over a fresh soft shadow (`tools/navigation/tile_price_button.py`). SHA-256 `2a6afe07adc5f89a2b581eee7e3fbd30eed03887654b11aa943c28bf8369ac19`.
+- `price-button-tile.png` (shown; 2204×713 RGBA): a capsule ("make them oval / rounded") where the old button stands, its
+  edge band from the selected tile's top, bottom and side cross-sections (gold rim, dark green line, the face's edge light),
+  its face from the tile's middle column, a soft gloss round the upper left, over a soft shadow
+  (`tools/navigation/tile_price_button.py`). SHA-256 `dbb3c9528027486b53f653bce9fa58fee0c8b57c0240d47ded56b3fea2b041a6`.
 - `price-button-gold.png` (the first try, kept for the comparison; 2204×713 RGBA): the button's own lime face with the tile's
   rim cross-section (brown edge, gold, highlight, dark green line) laid over its outer 46 px
   (`tools/navigation/gold_price_button.py`). SHA-256 `540155041b85659fdb6c7ef20311d1201dbf77213301b84bb2947140fa2585ea`.

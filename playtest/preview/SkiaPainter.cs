@@ -224,14 +224,6 @@ namespace Bloomlings.Playtest.Preview
             Canvas.RotateDegrees(degrees, cx, cy);
         }
 
-        protected override void ApplySkew(float kx, float cx, float cy)
-        {
-            Canvas.Save();
-            Canvas.Translate(cx, cy);
-            Canvas.Skew(kx, 0f);
-            Canvas.Translate(-cx, -cy);
-        }
-
         private SKPaint Fill(Rgba color)
         {
             // Every draw sets up its paint once (the APK's AndroidPainter too: a handful of JNI calls each).

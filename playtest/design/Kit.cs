@@ -427,9 +427,8 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                if(hero&&illustrated)p.PushSkew(PrimaryActionDesign.PlaySkew,f.CenterX,f.CenterY);
+                if(hero&&illustrated&&PrimaryActionDesign.PlayUnder!=null)p.Text(label, f.CenterX, f.CenterY, s, C.TextOnColor, f.Width - (side * 2f), look: PrimaryActionDesign.PlayUnder);
                 p.Text(label, f.CenterX, f.CenterY, s, C.TextOnColor, f.Width - (side * 2f), look: look);
-                if(hero&&illustrated)p.PopTransform();
             }
 
             if (decorate&&!illustrated)

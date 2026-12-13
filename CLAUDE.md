@@ -473,11 +473,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   The bottom menu's plate is red since the owner's word of 2026-12-13: the selected tile's rim and face, only red
   (`Navigation/red-console-v2.png`, `tools/navigation/red_console.py`; nine-slice 25%, no dividers; the green selected tile
   stays), in both builds; it hugs the places (`NavSurface`: no longer down to the screen's bottom) with nothing filled behind it.
-  Home's Play is a little darker (`Navigation/play-reference-v3.png`, `tools/navigation/darker_play.py`) with a more volumetric
-  label (`PrimaryActionDesign.PlayLetters`) leaning back in the playtest (`PlaySkew`, `IPainter.PushSkew`); the Store's
-  purchase buttons are the bottom menu's selected tile, gold rim and green face (`ShopBodyDesign.GoldPrice`,
-  `Shop/price-button-tile.png`, `tools/navigation/tile_price_button.py`; the rim-only try `price-button-gold.png` kept for
-  the owner's comparison); the owner's word of 2026-12-13.
+  Home's Play is a little darker (`Navigation/play-reference-v3.png`, `tools/navigation/darker_play.py`) with an upright,
+  more volumetric label: four looks tried (`PrimaryActionDesign.PlayVolumes`: deep, candy, chunky, green inner line), the
+  shown one `PlayVolume` (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
+  `PlaySingle`); the Store's purchase buttons are capsules in the bottom menu's selected tile's gold rim and green face
+  (`ShopBodyDesign.GoldPrice`, `Shop/price-button-tile.png`, `tools/navigation/tile_price_button.py`; the rim-only try
+  `price-button-gold.png` kept for the owner's comparison); the owner's words of 2026-12-13.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with

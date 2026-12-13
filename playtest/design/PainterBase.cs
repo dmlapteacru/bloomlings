@@ -357,12 +357,6 @@ namespace Bloomlings.Playtest.Design
             ApplyRotation(degrees, cx, cy);
         }
 
-        public void PushSkew(float kx, float cx, float cy)
-        {
-            _transforms.Add((0f, 0f, 1f, 1f, cx, cy, 0f));
-            ApplySkew(kx, cx, cy);
-        }
-
         public void PopTransform()
         {
             if (_transforms.Count > 0)
@@ -556,9 +550,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Turns the canvas by <paramref name="degrees"/> clockwise about (cx, cy) after saving it (<see cref="RestoreTransform"/> undoes it).</summary>
         protected abstract void ApplyRotation(float degrees, float cx, float cy);
-
-        /// <summary>Slants the canvas by <paramref name="kx"/> about (cx, cy) after saving it (<see cref="RestoreTransform"/> undoes it).</summary>
-        protected abstract void ApplySkew(float kx, float cx, float cy);
 
         protected abstract void RestoreTransform();
 

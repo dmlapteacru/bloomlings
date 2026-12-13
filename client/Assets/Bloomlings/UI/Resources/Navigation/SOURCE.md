@@ -161,6 +161,5 @@ to crimson, the green face 20% darker, the gold rim a lighter red with its highl
 
 "The Play button needs to be a bit darker." `play-reference-v3.png` (1961×802 RGBA, the same canvas, crop and nine-slice as
 `play-reference-v2.png`, which stays) is v2 with its green (the face and the leaves) 14% darker and 4% richer, the white
-flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is more volumetric (a deeper brown extrusion,
-a golden foot to the cream, `PrimaryActionDesign.PlayLetters`) and, in the playtest, leans back (`PlaySkew`,
-`IPainter.PushSkew`). SHA-256 `e301a5172eb47fc16a2ab6437106786a6dbf4ea6bab17f347314ade9bb3af468`.
+flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is upright and more volumetric (the looks tried in
+`PrimaryActionDesign.PlayVolumes`; a back lean was tried and dropped: "straight vertically"). SHA-256 `e301a5172eb47fc16a2ab6437106786a6dbf4ea6bab17f347314ade9bb3af468`.

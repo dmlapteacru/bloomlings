@@ -132,7 +132,7 @@
       "path": "price-button-tile.png",
       "width": 2204,
       "height": 713,
-      "sha256": "2a6afe07adc5f89a2b581eee7e3fbd30eed03887654b11aa943c28bf8369ac19",
+      "sha256": "dbb3c9528027486b53f653bce9fa58fee0c8b57c0240d47ded56b3fea2b041a6",
       "slot": "ui.shop.button",
       "source": "owner",
       "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"

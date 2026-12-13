@@ -12,11 +12,30 @@ namespace Bloomlings.Client.UI.Design
         public static float BorderX(bool decorate)=>decorate ? .25f : .20f;
         public static TypeStyle Type(TypeStyle original)=>original with {Name="type.shop.primary",Bold=true,Outline=0};
         public static readonly TextLook Letters=new TextLook(Rgba.FromHex("#FFF9E8"),Rgba.FromHex("#FFF4DA"),Rgba.FromHex("#592C16"),.055f,.015f,.04f);
-        /// <summary>Home's Play label, more volumetric since the owner's word of 2026-12-13: a deeper brown extrusion, a warm
-        /// golden foot to the cream and a stronger shadow; the playtest leans it back by <see cref="PlaySkew"/>.</summary>
-        public static readonly TextLook PlayLetters=new TextLook(Rgba.FromHex("#FFFDF0"),Rgba.FromHex("#FFD27A"),Rgba.FromHex("#4E2410"),.052f,.085f,.32f);
-        /// <summary>The Play label's backward lean (the tops to the left), a horizontal slant factor.</summary>
-        public const float PlaySkew=.16f;
+        /// <summary>
+        /// Home's Play label, more volumetric since the owner's word of 2026-12-13 ("play with the volume"): the looks tried,
+        /// each an optional under pass (a thick dark outline with the extrusion, drawn first by the playtest) and the
+        /// letters over it; <see cref="PlayVolume"/> picks the one shown. Unity draws <see cref="PlayLetters"/> alone.
+        /// </summary>
+        public static readonly (TextLook? Under, TextLook Over)[] PlayVolumes=
+        {
+            // 0 deep: one pass, a deep brown extrusion and a golden foot to the cream
+            (null,new TextLook(Rgba.FromHex("#FFFDF0"),Rgba.FromHex("#FFD27A"),Rgba.FromHex("#4E2410"),.052f,.085f,.32f)),
+            // 1 candy: a thick dark brown outline and extrusion, an orange inner line, white to gold
+            (new TextLook(Rgba.FromHex("#4E2410"),Rgba.FromHex("#4E2410"),Rgba.FromHex("#4E2410"),.085f,.10f,.35f),
+             new TextLook(Rgba.FromHex("#FFFFFF"),Rgba.FromHex("#FFDF85"),Rgba.FromHex("#C9681E"),.036f,0f,0f)),
+            // 2 chunky: one pass, a heavy outline and a tall extrusion
+            (null,new TextLook(Rgba.FromHex("#FFFFFF"),Rgba.FromHex("#FFE6A3"),Rgba.FromHex("#3E1C0A"),.075f,.13f,.42f)),
+            // 3 green inner line: the button's dark green just inside the brown, white to pale lime
+            (new TextLook(Rgba.FromHex("#4E2410"),Rgba.FromHex("#4E2410"),Rgba.FromHex("#4E2410"),.085f,.10f,.35f),
+             new TextLook(Rgba.FromHex("#FFFFFF"),Rgba.FromHex("#F1FFC8"),Rgba.FromHex("#2C7A10"),.036f,0f,0f)),
+        };
+        public const int PlayVolume=1;
+        public static TextLook? PlayUnder=>PlayVolumes[PlayVolume].Under;
+        public static TextLook PlayLetters=>PlayVolumes[PlayVolume].Over;
+        /// <summary>The chosen look in one pass (Unity's single label): the under pass's outline, extrusion and shadow round
+        /// the letters' fill.</summary>
+        public static TextLook PlaySingle=>PlayUnder is TextLook u ? PlayLetters with {Outline=u.Outline,OutlineEm=u.OutlineEm,ExtrudeEm=u.ExtrudeEm,ShadowAlpha=u.ShadowAlpha} : PlayLetters;
         public static readonly TypeStyle Status=new TypeStyle("type.shop.reward_progress",30,true,false,0,10);
         public static Box Content(Box b,bool decorate,bool hero=false)=>hero ? ProfileGameDesign.In(PlayArt(b),.17f,.18f,.83f,.82f) : ProfileGameDesign.In(b,decorate ? .17f : .08f,.13f,decorate ? .83f : .92f,.83f);
         public static Box RewardLabel(Box b)=>ProfileGameDesign.In(b,.18f,.25f,.71f,.51f);

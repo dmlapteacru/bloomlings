@@ -1,34 +1,54 @@
-"""The shop's purchase button made of the bottom menu's selected tile (the owner's word of 2026-12-13: "the same
-rim with the same background as the active menu"): wood-selected-v1.png's tile (crop 97,107 959×1100, the gold rim
-and the green face) nine-sliced onto price-button.png's canvas where its button stands, over its soft drop shadow,
-so the runtime crop (109,108 1985×505) and nine-slice stay the same.
+"""The shop's purchase button made of the bottom menu's selected tile (the owner's words of 2026-12-13: "the same
+rim with the same background as the active menu", then "make them oval / rounded"): a capsule drawn on
+price-button.png's canvas where its button stands, its edge band read from wood-selected-v1.png's tile (the top,
+bottom and side cross-sections of the gold rim, the dark green line and the face's edge light, blended by the
+edge's direction) and its face from the tile's middle column, over a soft drop shadow. The runtime crop
+(109,108 1985×505) and nine-slice stay price-button.png's.
 Usage: python3 -I tools/navigation/tile_price_button.py <wood-selected-v1.png> <price-button.png> <out.png> [preview.png]"""
 import sys, numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 sel, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
-tile = Image.open(sel).convert('RGBA').crop((97, 107, 97 + 959, 107 + 1100))
+t = np.asarray(Image.open(sel).convert('RGBA')).astype(np.float32)[..., :3]
+P = 96                                                     # the edge band read from the tile, in its pixels
+top = t[112:112 + P, 578]                                  # from the top edge down (the middle column)
+bottom = t[1200:1200 - P:-1, 578]                          # from the bottom lip up
+side = t[678, 103:103 + P]                                 # from the left edge right (the middle row)
+column = t[107:1207, 578]                                  # the face, top to bottom
 base = Image.open(src).convert('RGBA')
 a = np.asarray(base)
 body = a[..., 3] >= 240
 ys, xs = np.nonzero(body)
-L, T, R, B = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1      # where the old button's body stands
-H, W = B - T, R - L
-k = H / tile.height
-side = int(round(tile.width * k / 2))                               # each half of the tile keeps its proportions
-half = tile.width // 2
-scaled = lambda im, w, h: im.resize((max(1, w), h), Image.LANCZOS)
-left = scaled(tile.crop((0, 0, half, tile.height)), side, H)
-right = scaled(tile.crop((tile.width - half, 0, tile.width, tile.height)), side, H)
-mid = scaled(tile.crop((half - 4, 0, half + 4, tile.height)), W - 2 * side, H)
-face = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-face.paste(left, (0, 0)); face.paste(mid, (side, 0)); face.paste(right, (W - side, 0))
-# a soft drop shadow like the old button's, then the tile over it
-from PIL import ImageFilter
-mask = Image.new('L', base.size, 0)
-mask.paste(face.getchannel('A').point(lambda v: v * 0.42), (int(L), int(T) + H // 22))
-mask = mask.filter(ImageFilter.GaussianBlur(H / 40))
-res = Image.new('RGBA', base.size, (40, 30, 10, 0)); res.putalpha(mask)
-res.alpha_composite(face, (int(L), int(T)))
+L, T, R, B = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1   # where the old button's body stands
+H = B - T
+k = H / 1100                                               # tile pixels -> button pixels (the tile is 1100 tall)
+r = H / 2
+yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32) + 0.5
+cy = T + r
+px = np.clip(xx, L + r, R - r)                             # the capsule's spine
+dx, dy = xx - px, yy - cy
+dist = np.sqrt(dx * dx + dy * dy)
+d = r - dist                                               # depth inside the edge, in button pixels
+nx, ny = dx / np.maximum(dist, 1e-3), dy / np.maximum(dist, 1e-3)
+wt, wb, ws = np.maximum(0, -ny) ** 2, np.maximum(0, ny) ** 2, np.where(dist < 1e-3, 1.0, nx ** 2)
+def sample(prof, depth):
+    i = np.clip(depth / k, 0, len(prof) - 1.001); i0 = np.floor(i).astype(int); f = (i - i0)[..., None]
+    return prof[i0] * (1 - f) + prof[i0 + 1] * f
+edge = (sample(top, d) * wt[..., None] + sample(bottom, d) * wb[..., None] + sample(side, d) * ws[..., None]) / (wt + wb + ws)[..., None]
+fy = np.clip((yy - T) / H * len(column), 0, len(column) - 1.001)
+face = column[np.floor(fy).astype(int)]
+blend = np.clip((d / k - (P - 24)) / 20, 0, 1)[..., None]  # the band's last pixels ease into the face
+rgb = edge * (1 - blend) + face * blend
+# the tile's gloss: a soft white streak just inside the rim, round the upper left
+W = R - L
+gloss = np.exp(-(((d / k) - 74) / 11) ** 2) * np.clip(-ny * 1.4 - nx * 0.6, 0, 1) * np.clip(1.25 - (xx - L) / (0.3 * W), 0, 1)
+rgb = rgb + (255 - rgb) * (gloss * 0.6)[..., None]
+alpha = np.clip(d + 0.5, 0, 1)
+shape = Image.fromarray((alpha * 255).astype(np.uint8), 'L')
+shadow = Image.new('L', base.size, 0)
+shadow.paste(shape.point(lambda v: v * 0.42), (0, H // 22))
+shadow = shadow.filter(ImageFilter.GaussianBlur(H / 40))
+res = Image.new('RGBA', base.size, (40, 30, 10, 0)); res.putalpha(shadow)
+res.alpha_composite(Image.fromarray(np.dstack([np.clip(rgb, 0, 255), alpha * 255]).astype(np.uint8), 'RGBA'))
 res.save(out, optimize=True)
 if len(sys.argv) > 4:
     p = res.copy(); p.thumbnail((900, 300)); bg = Image.new('RGB', p.size, (235, 222, 200)); bg.paste(p, (0, 0), p); bg.save(sys.argv[4])
