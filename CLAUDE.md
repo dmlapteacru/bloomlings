@@ -475,7 +475,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   stays), in both builds; it hugs the places (`NavSurface`: no longer down to the screen's bottom) with nothing filled behind it.
   Home's Play is a little darker (`Navigation/play-reference-v3.png`, `tools/navigation/darker_play.py`) with an upright,
   more volumetric label: four looks tried (`PrimaryActionDesign.PlayVolumes`: deep, candy, chunky, green inner line), the
-  shown one `PlayVolume` (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
+  shown one `PlayVolume`, the owner chose 0, deep (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
   `PlaySingle`); the Store's purchase buttons are capsules in the bottom menu's selected tile's gold rim and green face
   (`ShopBodyDesign.GoldPrice`, `Shop/price-button-tile.png`, `tools/navigation/tile_price_button.py`; the rim-only try
   `price-button-gold.png` kept for the owner's comparison); the owner's words of 2026-12-13.

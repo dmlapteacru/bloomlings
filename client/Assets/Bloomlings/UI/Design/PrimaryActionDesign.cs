@@ -30,7 +30,7 @@ namespace Bloomlings.Client.UI.Design
             (new TextLook(Rgba.FromHex("#4E2410"),Rgba.FromHex("#4E2410"),Rgba.FromHex("#4E2410"),.085f,.10f,.35f),
              new TextLook(Rgba.FromHex("#FFFFFF"),Rgba.FromHex("#F1FFC8"),Rgba.FromHex("#2C7A10"),.036f,0f,0f)),
         };
-        public const int PlayVolume=1;
+        public const int PlayVolume=0;
         public static TextLook? PlayUnder=>PlayVolumes[PlayVolume].Under;
         public static TextLook PlayLetters=>PlayVolumes[PlayVolume].Over;
         /// <summary>The chosen look in one pass (Unity's single label): the under pass's outline, extrusion and shadow round
