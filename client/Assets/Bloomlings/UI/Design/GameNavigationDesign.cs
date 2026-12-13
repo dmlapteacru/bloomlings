@@ -8,7 +8,7 @@ namespace Bloomlings.Client.UI.Design
         public const string Wallet="navigation/game-wallet",NameRibbon="navigation/game-name",Plus="navigation/game-plus";
         public const string StoneWall="navigation/game-wall";
         public const string Console="navigation/game-console",Selected="navigation/game-nav-selected";
-        public static readonly Rgba ConsoleFill=Rgba.FromHex("#D89240");
+        public static readonly Rgba ConsoleFill=Rgba.FromHex("#86102B");
         public static readonly TypeStyle Caption=new TypeStyle("type.shop.nav_caption",34,true,false,0,12);
         public static readonly TypeStyle ProfileName=new TypeStyle("type.shop.home_name",32,true,false,0,9);
         public static readonly Box[] Controls={new Box(48,109,460,516),new Box(561,109,974,516),new Box(1074,109,1487,516),new Box(36,565,431,946),new Box(466,611,999,914),new Box(1012,611,1515,915)};
@@ -21,7 +21,7 @@ namespace Bloomlings.Client.UI.Design
         public static string Nav(NavPlace place,bool selected)=>"navigation/game-nav-"+(BottomNav.Order.IndexOfPlace(place)+(selected ? 5 : 0));
         public static string NameKey(NavPlace place)=>place switch {NavPlace.Shop=>"store.title",NavPlace.Home=>"pause.home",_=>BottomNav.Key(place)+".title"};
         public static string? Frame(string? id)=>id switch {null or "frame.wood_ring"=>"navigation/game-frame-0","frame.leaf_ring"=>"navigation/game-frame-1","frame.golden_ribbon"=>"navigation/game-frame-2",_=>null};
-        public static string Resource(string name)=>"navigation/"+(name==Console ? "wood-console-v1" : name==Selected ? "wood-selected-v1" : name==PrimaryActionDesign.Play ? "play-reference-v2" : name==PrimaryActionDesign.Reward ? "reward-progress-v2" : name.StartsWith("navigation/game-primary",StringComparison.Ordinal) ? "primary-buttons-v1" : name==StoneWall ? "stone-wall-v1" : name.StartsWith("navigation/game-control-",StringComparison.Ordinal) ? "controls-v3" : name.StartsWith("navigation/game-nav-",StringComparison.Ordinal) ? "primary-nav-v3" : name.StartsWith("navigation/game-frame-",StringComparison.Ordinal) ? "profile-rims-v3" : "header-parts-v3")+".png";
+        public static string Resource(string name)=>"navigation/"+(name==Console ? "crimson-console-v1" : name==Selected ? "wood-selected-v1" : name==PrimaryActionDesign.Play ? "play-reference-v2" : name==PrimaryActionDesign.Reward ? "reward-progress-v2" : name.StartsWith("navigation/game-primary",StringComparison.Ordinal) ? "primary-buttons-v1" : name==StoneWall ? "stone-wall-v1" : name.StartsWith("navigation/game-control-",StringComparison.Ordinal) ? "controls-v3" : name.StartsWith("navigation/game-nav-",StringComparison.Ordinal) ? "primary-nav-v3" : name.StartsWith("navigation/game-frame-",StringComparison.Ordinal) ? "profile-rims-v3" : "header-parts-v3")+".png";
         public static (float X,float Y) NavBorders(string name)=>name==Console ? (.10f,.20f) : name==Selected ? (.25f,.25f) : (0,0);
         public static (int Left,int Top,int Width,int Height) Crop(string name,int w,int h)
         {

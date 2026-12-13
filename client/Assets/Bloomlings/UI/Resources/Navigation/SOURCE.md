@@ -139,3 +139,13 @@ Header request: “Production game UI asset for Bloomlings matching attached app
 `settings-controls-v1.png`: original RGBA ImageGen output `exec-bd87fbcb-83b9-4cf2-b9a4-1baace890d11.png`, copied unchanged. Reference: `product/previews/popups-implemented-v1/19-settings-19.5x9.png`, transparent background. Two runtime crops in `PopupDesign.SettingsCrop` show a speaker with sound waves and a phone with vibration marks. No floral metaphors. Dimensions and checksum in manifest v9.
 
 Prompt: “Create one production-ready transparent game UI ICON ATLAS for Bloomlings matching the attached warm polished game screenshot style. Exactly TWO equally sized square cells arranged horizontally, wide canvas aspect 2:1. LEFT CELL: an unmistakable speaker/sound icon, cream and golden honey body, three simple dark brown sound waves on its right, beveled rounded chunky toy material, restrained shine. RIGHT CELL: an unmistakable haptics vibration icon: upright little rounded smartphone, pale cream face and honey-gold rim, simple screen with one tiny green dot and TWO dark brown zigzag vibration strokes outside its sides. Each symbol centered in its cell occupying about 78% of cell, with generous transparent gutters and no element crossing cell boundary. Consistent glossy 3D cartoon material, warm wooden-game palette, clear silhouette readable at small 40px sizes. NO flowers, NO leaves, NO music notes, NO labels, NO text, NO letters, NO numbers, NO tile backgrounds or enclosing panels. ONLY two standalone symbols on transparent background. Not a full screen.”
+
+## The crimson console (the owner's mockup of 2026-12-13)
+
+The owner sent a mockup of the bottom menu in crimson ("recolour it red, burgundy, the back and the stripe, and make it the
+whole menu's plate instead of the wooden one"). `crimson-console-v1.png` (1997×787 RGBA, the same canvas and runtime crop
+(12,155) 1974×456 and nine-slice X=10%, Y=20% as `wood-console-v1.png`, which stays) is drawn by
+`tools/navigation/crimson_console.py` (`python3 -I tools/navigation/crimson_console.py <wood-console-v1.png> <out.png>`):
+a dark crimson outline, a front lip, the face's gradient, a soft upper gloss, the lighter inner stripe and the wooden
+console's grain as a faint texture; no corner flowers, as on the mockup, and no dividers between the places.
+SHA-256 `a32a71000f80010c692a96b3f4151774998f4716d177a3b44293de27eb27455b`.

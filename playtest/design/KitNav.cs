@@ -27,11 +27,7 @@ namespace Bloomlings.Playtest.Design
             var panelBorder=GameNavigationDesign.NavBorders(GameNavigationDesign.Console);
             SlicedSprite(p,GameNavigationDesign.Console,GameNavigationDesign.NavSurface(r,p.Width),panelBorder.X,panelBorder.Y);
             p.BlockInput(backing);
-            for(int i=1;i<r.Places.Count;i++)
-            {
-                Box divider=GameNavigationDesign.NavDivider(r,i);
-                p.FillRound(divider,divider.Width*.5f,NavigationSkin.DividerInk);
-            }
+            // The owner's crimson menu of 2026-12-13 has no dividers between its places.
             for(int i=0;i<r.Places.Count;i++)
             {
                 NavPlace place=r.Places[i];bool chosen=i==r.ActiveIndex;Box face=GameNavigationDesign.NavButton(r,i),touch=GameNavigationDesign.NavTouch(r,i);
