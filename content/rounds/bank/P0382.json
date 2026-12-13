@@ -505,6 +505,14 @@
   },
   "Normal|shutters+cells|regular": {
    "offset": -0.35
+  },
+  "Normal|links+hidden|regular": {
+   "trap": true,
+   "t": 1,
+   "cols": 4,
+   "offset": -0.74,
+   "quick": 0.625,
+   "at": "2026-12-13"
   }
  },
  "placed": []

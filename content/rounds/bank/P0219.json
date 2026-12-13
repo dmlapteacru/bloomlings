@@ -1477,6 +1477,13 @@
    "offset": -2.58,
    "quick": 0.625,
    "at": "2026-12-12"
+  },
+  "Normal|canal+links|regular": {
+   "t": 0.51,
+   "cols": 3,
+   "offset": -3.85,
+   "quick": 0.6,
+   "at": "2026-12-13"
   }
  }
 }

@@ -21,6 +21,13 @@
   }
  ],
  "tune": {
-  "Super Hard|links+canal+shutters|Super Hard": {}
+  "Super Hard|links+canal+shutters|Super Hard": {},
+  "Hard|links+repair|Hard": {
+   "t": 0.32,
+   "cols": 4,
+   "offset": -2.28,
+   "quick": 0.5,
+   "at": "2026-12-13"
+  }
  }
 }
