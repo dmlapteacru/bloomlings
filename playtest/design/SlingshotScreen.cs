@@ -68,8 +68,8 @@ namespace Bloomlings.Playtest.Design
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             SlingshotRegions r = SlingshotLook.Page(safe, p.U(1f));
 
-            Header(p, app, r);
-            Bar(p, r, game);
+            Header(p, app, r, "minigame.slingshot.title");
+            Bar(p, r, game.Stage, game.StageCleared, SlingshotGame.Stages.Count);
             Shelves(p, app, r, s, now, busy);
             Sling(p, r, s, now, busy);
             Acorns(p, r, game.Acorns);
@@ -84,10 +84,11 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static void Header(IPainter p, DesignApp app, SlingshotRegions r)
+        /// <summary>The page's header: back, the title (<paramref name="titleKey"/>) on the wooden sign, the time left to Friday's end.</summary>
+        internal static void Header(IPainter p, DesignApp app, SlingshotRegions r, string titleKey)
         {
             Kit.RoundButton(p, r.Back.CenterX, r.Back.CenterY, r.Back.Width, "ui.back", app.CardClose);
-            Kit.WoodSign(p, r.Title, PlaytestText.T("minigame.slingshot.title"), T.Title, SignDecor.Ivy);
+            Kit.WoodSign(p, r.Title, PlaytestText.T(titleKey), T.Title, SignDecor.Ivy);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(UntilFriday(app.LocalNow)), prefix: false);
         }
 
@@ -99,36 +100,26 @@ namespace Bloomlings.Playtest.Design
             return end - local;
         }
 
-        private static void Bar(IPainter p, SlingshotRegions r, SlingshotGame game)
+        /// <summary>The shelf bar: a groove filling green with the shelves done, "Shelf n / N" on it.</summary>
+        internal static void Bar(IPainter p, SlingshotRegions r, int stage, bool cleared, int count)
         {
             p.Mark("ui.minigame.bar");
             p.Picture("ui.groove", r.Bar, UiRaster.Groove);
-            int done = game.Stage + (game.StageCleared ? 1 : 0);
-            float share = done / (float)SlingshotGame.Stages.Count;
+            int done = stage + (cleared ? 1 : 0);
+            float share = done / (float)count;
             if (share > 0f)
             {
                 Box fill = new Box(r.Bar.Left, r.Bar.Top, r.Bar.Left + Math.Max(r.Bar.Height, r.Bar.Width * share), r.Bar.Bottom);
                 p.Picture("ui.minigame.bar.fill", fill, (w, h) => UiRaster.ButtonFace(w, h, GardenLook.Green, .5f, true));
             }
 
-            p.Text(PlaytestText.F("minigame.slingshot.shelf", Math.Min(game.Stage + 1, SlingshotGame.Stages.Count), SlingshotGame.Stages.Count),
+            p.Text(PlaytestText.F("minigame.slingshot.shelf", Math.Min(stage + 1, count), count),
                 r.Bar.CenterX, r.Bar.CenterY, T.Count, C.CreamTop, r.Bar.Width, r.Bar.Height * 0.62f / p.U(T.Count.Size), NavigationSkin.TitleLetters);
         }
 
         private static void Shelves(IPainter p, DesignApp app, SlingshotRegions r, SlingshotSession s, float now, bool busy)
         {
-            p.Mark("ui.minigame.shelf");
-            foreach (Box plank in r.Planks)
-            {
-                // The shelf's brackets under its ends, then the plank lit from above.
-                float bw = r.Cell * 0.16f;
-                p.FillRound(new Box(plank.Left + (r.Cell * 0.3f), plank.Bottom - 1f, plank.Left + (r.Cell * 0.3f) + bw, plank.Bottom + (r.Cell * 0.42f)), bw * 0.3f, C.WoodDark);
-                p.FillRound(new Box(plank.Right - (r.Cell * 0.3f) - bw, plank.Bottom - 1f, plank.Right - (r.Cell * 0.3f), plank.Bottom + (r.Cell * 0.42f)), bw * 0.3f, C.WoodDark);
-                p.FillRound(plank.Offset(0f, plank.Height * 0.35f), plank.Height * 0.3f, C.GardenShadow.WithAlpha(0.25f));
-                p.FillRoundGradient(plank, plank.Height * 0.3f, C.WoodLight, C.WoodMid);
-                p.Line(plank.Left + (plank.Height * 0.3f), plank.Bottom - 1.5f, plank.Right - (plank.Height * 0.3f), plank.Bottom - 1.5f, Math.Max(1.5f, plank.Height * 0.12f), C.WoodEdge);
-            }
-
+            Planks(p, r);
             SlingshotGame game = s.Game;
             SlingshotShot? shot = busy ? s.Shot : null;
             bool open = !busy && !game.StageCleared;
@@ -168,6 +159,22 @@ namespace Bloomlings.Playtest.Design
                         }
                     }
                 }
+            }
+        }
+
+        /// <summary>The two shelf planks on their brackets, lit from above.</summary>
+        internal static void Planks(IPainter p, SlingshotRegions r)
+        {
+            p.Mark("ui.minigame.shelf");
+            foreach (Box plank in r.Planks)
+            {
+                // The shelf's brackets under its ends, then the plank lit from above.
+                float bw = r.Cell * 0.16f;
+                p.FillRound(new Box(plank.Left + (r.Cell * 0.3f), plank.Bottom - 1f, plank.Left + (r.Cell * 0.3f) + bw, plank.Bottom + (r.Cell * 0.42f)), bw * 0.3f, C.WoodDark);
+                p.FillRound(new Box(plank.Right - (r.Cell * 0.3f) - bw, plank.Bottom - 1f, plank.Right - (r.Cell * 0.3f), plank.Bottom + (r.Cell * 0.42f)), bw * 0.3f, C.WoodDark);
+                p.FillRound(plank.Offset(0f, plank.Height * 0.35f), plank.Height * 0.3f, C.GardenShadow.WithAlpha(0.25f));
+                p.FillRoundGradient(plank, plank.Height * 0.3f, C.WoodLight, C.WoodMid);
+                p.Line(plank.Left + (plank.Height * 0.3f), plank.Bottom - 1.5f, plank.Right - (plank.Height * 0.3f), plank.Bottom - 1.5f, Math.Max(1.5f, plank.Height * 0.12f), C.WoodEdge);
             }
         }
 
@@ -305,7 +312,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>A break: the item's shards flung up and out and falling, fading, and a puff of dust.</summary>
-        private static void Shards(IPainter p, ShelfBreak b, Box cell, float size)
+        internal static void Shards(IPainter p, ShelfBreak b, Box cell, float size)
         {
             if (b.Since > SlingshotLook.ShardSeconds)
             {
@@ -336,24 +343,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Twig beside his slingshot: the band pulled back before a shot, the acorn flying along its arc to the item.</summary>
         private static void Sling(IPainter p, SlingshotRegions r, SlingshotSession s, float now, bool busy)
         {
-            p.Mark("ui.minigame.twig");
-            Visuals.Hero(p, r.Hero, Family.Twig);
-            p.Mark("ui.minigame.sling");
-            Box sling = r.Sling;
-            (float lx, float rx, float tipY, _, float restY) = SlingshotLook.Fork(sling);
             float since = busy && s.Shot != null ? now - s.ShotAt : 99f;
             float pull = since < SlingshotLook.PullSeconds ? since / SlingshotLook.PullSeconds : since < SlingshotLook.HitAt ? 0f : 0f;
-            (float px, float py) = SlingshotLook.Pouch(sling, pull);
-            float wood = sling.Width * 0.16f;
-            float forkY = sling.Top + (sling.Height * 0.55f);
-            p.Line(sling.CenterX, sling.Bottom, sling.CenterX, forkY, wood * 1.2f, C.WoodDark);
-            p.Line(sling.CenterX, forkY, lx, tipY, wood, C.WoodDark);
-            p.Line(sling.CenterX, forkY, rx, tipY, wood, C.WoodDark);
-            p.Line(sling.CenterX - (wood * 0.2f), sling.Bottom, sling.CenterX - (wood * 0.2f), forkY, wood * 0.35f, C.WoodMid);
-            Rgba band = C.BadgeHard.Darken(0.15f);
-            p.Line(lx, tipY, px, py, wood * 0.35f, band);
-            p.Line(rx, tipY, px, py, wood * 0.35f, band);
-            float acorn = r.Cell * 0.42f;
+            (float px, float py) = SlingshotLook.Pouch(r.Sling, pull);
+            SlingFrame(p, r, px, py);
+            float acorn = AcornSize(r);
             bool flying = busy && since >= SlingshotLook.PullSeconds && since < SlingshotLook.HitAt && s.Shot != null;
             if (flying && s.Shot != null)
             {
@@ -376,10 +370,40 @@ namespace Bloomlings.Playtest.Design
                 Acorn(p, Box.FromCenter(px, py, acorn, acorn));
             }
 
-            p.FillRound(Box.FromCenter(px, py + (acorn * 0.1f), acorn * 0.9f, acorn * 0.4f), acorn * 0.15f, band.Darken(0.2f));
+            PouchLeather(p, r, px, py);
         }
 
-        private static void Acorn(IPainter p, Box box)
+        /// <summary>The acorn's size on the page.</summary>
+        internal static float AcornSize(SlingshotRegions r) => r.Cell * 0.42f;
+
+        private static Rgba Band => C.BadgeHard.Darken(0.15f);
+
+        /// <summary>Twig, the slingshot's Y fork and its band running from the two tips to the pouch at (px, py).</summary>
+        internal static void SlingFrame(IPainter p, SlingshotRegions r, float px, float py)
+        {
+            p.Mark("ui.minigame.twig");
+            Visuals.Hero(p, r.Hero, Family.Twig);
+            p.Mark("ui.minigame.sling");
+            Box sling = r.Sling;
+            (float lx, float rx, float tipY, _, _) = SlingshotLook.Fork(sling);
+            float wood = sling.Width * 0.16f;
+            float forkY = sling.Top + (sling.Height * 0.55f);
+            p.Line(sling.CenterX, sling.Bottom, sling.CenterX, forkY, wood * 1.2f, C.WoodDark);
+            p.Line(sling.CenterX, forkY, lx, tipY, wood, C.WoodDark);
+            p.Line(sling.CenterX, forkY, rx, tipY, wood, C.WoodDark);
+            p.Line(sling.CenterX - (wood * 0.2f), sling.Bottom, sling.CenterX - (wood * 0.2f), forkY, wood * 0.35f, C.WoodMid);
+            p.Line(lx, tipY, px, py, wood * 0.35f, Band);
+            p.Line(rx, tipY, px, py, wood * 0.35f, Band);
+        }
+
+        /// <summary>The pouch's leather at (px, py), over the acorn it holds.</summary>
+        internal static void PouchLeather(IPainter p, SlingshotRegions r, float px, float py)
+        {
+            float acorn = AcornSize(r);
+            p.FillRound(Box.FromCenter(px, py + (acorn * 0.1f), acorn * 0.9f, acorn * 0.4f), acorn * 0.15f, Band.Darken(0.2f));
+        }
+
+        internal static void Acorn(IPainter p, Box box)
         {
             string name = PainterBase.IconPrefix + "field-acorn";
             if (p.HasSprite(name))
@@ -393,7 +417,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The acorns left, on a raised cream slab: the acorn and "× n".</summary>
-        private static void Acorns(IPainter p, SlingshotRegions r, int acorns)
+        internal static void Acorns(IPainter p, SlingshotRegions r, int acorns)
         {
             p.Mark("ui.minigame.acorns");
             Kit.RaisedRow(p, r.Acorns, r.Acorns.Height / 2f);
@@ -404,15 +428,24 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The shelf's reward on a raised cream slab: its icon over its amount, "shelf reward" under.</summary>
-        private static void Reward(IPainter p, SlingshotRegions r, SlingshotStage stage)
+        internal static void Reward(IPainter p, SlingshotRegions r, SlingshotStage stage)
         {
             p.Mark("ui.minigame.reward");
             Kit.RaisedRow(p, r.Reward, r.Reward.Width * 0.18f);
             float icon = Math.Min(r.Reward.Width * 0.5f, r.Reward.Height * 0.45f);
             Box iconBox = Box.FromCenter(r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.32f), icon, icon);
             RewardIcon(p, stage, iconBox);
-            p.Text(RewardText(stage), r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.66f), T.Count, C.InkBrown, r.Reward.Width * 0.9f,
-                r.Reward.Height * 0.17f / p.U(T.Count.Size), TextLook.Plain(C.InkBrown));
+            // The amount fits the chip: its height's size, smaller for a long one ("300 + boosters" on the last shelf).
+            string amount = RewardText(stage);
+            float scale = r.Reward.Height * 0.17f / p.U(T.Count.Size);
+            float wide = p.MeasureText(amount, T.Count, scale);
+            if (wide > r.Reward.Width * 0.86f)
+            {
+                scale *= r.Reward.Width * 0.86f / wide;
+            }
+
+            p.Text(amount, r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.66f), T.Count, C.InkBrown, r.Reward.Width * 0.9f,
+                scale, TextLook.Plain(C.InkBrown));
             p.Text(PlaytestText.T("minigame.slingshot.reward"), r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.85f), T.Caption, C.InkBrownSoft, r.Reward.Width * 0.92f,
                 r.Reward.Height * 0.12f / p.U(T.Caption.Size));
         }
@@ -450,15 +483,7 @@ namespace Bloomlings.Playtest.Design
         {
             SlingshotGame game = s.Game;
             bool last = game.Stage + 1 >= SlingshotGame.Stages.Count;
-            CardRegions card = Kit.Card(p, 560f, PlaytestText.T(last ? "minigame.slingshot.all_done" : "minigame.slingshot.cleared"), null);
-            Box body = card.Body;
-            float icon = p.U(190f);
-            Box iconBox = Box.FromCenter(body.CenterX, body.Top + p.U(40f) + (icon / 2f), icon, icon);
-            RewardIcon(p, game.Current, iconBox);
-            p.Text(RewardText(game.Current), body.CenterX, iconBox.Bottom + p.U(50f), T.Reward, C.InkBrown, body.Width * 0.9f, 0.8f, TextLook.Plain(C.InkBrown));
-            p.Text(PlaytestText.T("minigame.prototype_note"), body.CenterX, iconBox.Bottom + p.U(120f), T.Caption, C.InkBrownSoft, body.Width * 0.9f);
-            Box button = ScreenLayout.CardButton(body, body.Bottom - p.U(30f) - p.U(DesignTokens.Size.CardPrimaryHeight), true, p.U(1f));
-            Kit.PrimaryButton(p, button, PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot.next"), () =>
+            ClearedCard(p, game.Current, last, () =>
             {
                 if (last)
                 {
@@ -469,6 +494,20 @@ namespace Bloomlings.Playtest.Design
                     s.Next();
                 }
             });
+        }
+
+        /// <summary>The popup card of a cleared shelf: its reward (shown, not credited) and Next shelf, or after the last one Play again.</summary>
+        internal static void ClearedCard(IPainter p, SlingshotStage stage, bool last, Action next)
+        {
+            CardRegions card = Kit.Card(p, 560f, PlaytestText.T(last ? "minigame.slingshot.all_done" : "minigame.slingshot.cleared"), null);
+            Box body = card.Body;
+            float icon = p.U(190f);
+            Box iconBox = Box.FromCenter(body.CenterX, body.Top + p.U(40f) + (icon / 2f), icon, icon);
+            RewardIcon(p, stage, iconBox);
+            p.Text(RewardText(stage), body.CenterX, iconBox.Bottom + p.U(50f), T.Reward, C.InkBrown, body.Width * 0.9f, 0.8f, TextLook.Plain(C.InkBrown));
+            p.Text(PlaytestText.T("minigame.prototype_note"), body.CenterX, iconBox.Bottom + p.U(120f), T.Caption, C.InkBrownSoft, body.Width * 0.9f);
+            Box button = ScreenLayout.CardButton(body, body.Bottom - p.U(30f) - p.U(DesignTokens.Size.CardPrimaryHeight), true, p.U(1f));
+            Kit.PrimaryButton(p, button, PlaytestText.T(last ? "minigame.slingshot.again" : "minigame.slingshot.next"), next);
             Kit.EndCard(p);
         }
     }

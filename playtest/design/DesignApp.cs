@@ -74,6 +74,12 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Twig's Slingshot's page (<see cref="SlingshotScreen"/>; the owner's prototype of 2026-12-13), opened from its Home bubble.</summary>
         MiniGame,
+
+        /// <summary>
+        /// The same mini-game with physics (<see cref="SlingshotPhysicsScreen"/>; the owner's comparison prototype of
+        /// 2026-12-13), opened from its own Home bubble.
+        /// </summary>
+        MiniGamePhysics,
     }
 
     /// <summary>
@@ -389,6 +395,7 @@ namespace Bloomlings.Playtest.Design
             || (Screen == Screen.Album && AlbumMoving)
             || IsOpen(Overlay.DailyReward)
             || IsOpen(Overlay.MiniGame)
+            || IsOpen(Overlay.MiniGamePhysics)
             || OnlineRoutines.HasWork
             || IsOpen(Overlay.Purchase)
             || (IsOpen(Overlay.Account) && Account.Busy);
@@ -404,7 +411,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
 
         private string? _homeToast;
@@ -1180,6 +1187,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Opens Twig's Slingshot's page from its Home bubble.</summary>
         public void OpenSlingshot() => OpenOverlay(Overlay.MiniGame);
 
+        /// <summary>The physics slingshot (the owner's comparison prototype of 2026-12-13): its game in memory, played on its page.</summary>
+        public SlingshotPhysicsSession SlingshotPhysics { get; } = new SlingshotPhysicsSession();
+
+        /// <summary>Opens the physics slingshot's page from its Home bubble.</summary>
+        public void OpenSlingshotPhysics() => OpenOverlay(Overlay.MiniGamePhysics);
+
         /// <summary>The offer the open popup shows, and when its window closes.</summary>
         public OfferPack? OfferShown { get; private set; }
 
@@ -1556,6 +1569,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGame:
                         SlingshotScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.MiniGamePhysics:
+                        SlingshotPhysicsScreen.Draw(p, this, since);
                         break;
                 }
             }

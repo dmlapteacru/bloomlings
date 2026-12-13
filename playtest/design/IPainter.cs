@@ -159,6 +159,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Continuous vertical content drag, in screen pixels (positive when the finger moves down).</summary>
         void VerticalScroll(Box area, Action<float> delta);
 
+        /// <summary>
+        /// A free drag (the physics slingshot's pull): a finger that goes down inside <paramref name="area"/>, uncovered as a
+        /// <see cref="Scroll"/> area is, gives <paramref name="drag"/> its every point in screen pixels with the phase (down,
+        /// move, up, or cancel when the system takes the touch) wherever it then moves; it never taps.
+        /// </summary>
+        void Drag(Box area, Action<DragPhase, float, float> drag);
+
         /// <summary>Where the tap being dispatched now is, in screen pixels (a target spanning a grid of cells picks one).</summary>
         (float X, float Y) TapPoint { get; }
 
@@ -173,6 +180,15 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Records that an asset slot is drawn procedurally here (the preview's inventory check; a no-op on a device).</summary>
         void Mark(string slotId);
+    }
+
+    /// <summary>A free drag's moments (<see cref="IPainter.Drag"/>).</summary>
+    public enum DragPhase
+    {
+        Down,
+        Move,
+        Up,
+        Cancel,
     }
 
     /// <summary>The sounds and haptics the designed screens trigger (the APK plays <c>PlaytestSound</c>; the preview is silent).</summary>

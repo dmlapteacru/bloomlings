@@ -459,6 +459,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   opens `SlingshotScreen`; the rules are the engine-free `Meta/MiniGames/SlingshotGame.cs` (precomputed falls, no physics:
   glass 1 hit, clay 2, crates 3; what stood over a broken item falls, glass breaks, clay cracks, crates hold; deterministic,
   `SlingshotGameTests`), the look the kit's `SlingshotLook`; rewards are shown, not credited; preview frames 363–366.
+  Its physics twin «Slingshot+» (`ui.home.bubble.minigame_physics`, `SlingshotPhysicsScreen`) runs real 2D physics:
+  `Meta/MiniGames/SlingshotPhysicsGame.cs` on Aether.Physics2D (MS-PL), only under `BLOOMLINGS_PHYSICS2D` (preview, client
+  check, Android playtest; Unity would use its own Physics2D), drag-to-aim from the kit's `SlingshotPhysicsLook`
+  (`IPainter.Drag`) or a tap on an item; `SlingshotPhysicsGameTests`; preview frames 367–372; plan §4.4.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with
