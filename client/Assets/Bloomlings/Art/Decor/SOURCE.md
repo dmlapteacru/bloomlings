@@ -92,6 +92,6 @@ black, then cropped the same way and resized to 256 px on its long side.
 | `shop-coins-3.png` | pack 3: a heap | 1536 × 1024 `37e429fe17e77f12921b33c5f1aafd4f3e754b7a5c9edc64e43cb715373bd63e` | (84, 23)–(1473, 998) | 512 × 359 | `32e5fe207f8319fc5dfe6775ed7341391b7e18a3b31b4411b14c20fbac1f0d40` |
 | `shop-coins-4.png` | pack 4: Sprig and Drop on a heap with a purple ribbon | 1536 × 1024 `026f6598523a2b9ad5297e4648636116b1398a8ffd375ee041cd45e272722be6` | (143, 24)–(1380, 1004) | 512 × 406 | `a80f0d6e9247cb1e26fbe4748e567057f0ac82c2ae51d92a8555bc2d9e10fcdf` |
 | `shop-coins-5.png` | pack 5: Twig in a purple sack of coins | 1254² `e037a9f136f0673a4107416f6ee3fe1c2c77b7ed16af3dbbf673057506afb945` | (107, 5)–(1134, 1248) | 423 × 512 | `d00d2dfc82fb8270eef2afc0f9a36607df052f32f4689760ed3135d09850e1d8` |
-| `shop-coins-6.png` | pack 6: Drop in a top hat and monocle in an open chest of coins | 1254² `838f07b37daa4f237fcb06344a48ace5b12fd5a60c39c982ab8c687c72e890b2` | (58, 27)–(1205, 1236) | 486 × 512 | `c43f08ee7903b45c0fdbbeebdefd07fbed0958e879e37b2628f4166d2f48479f` |
+| `shop-coins-6.png` | pack 6: Drop in a top hat and a red coat in an open chest of coins (the owner's second version of 2026-12-13, without the monocle and moustache of the first, which resembled a toy brand's mascot) | 1254² `8e80d3d9fb02895e508fa42b86f50b4bfea9558c3d903c3222a17636fa70d819` | (57, 25)–(1207, 1237) | 486 × 512 | `3d0575ae06a6725557417340c5b45faf67766286933aa3087a983a15e7457368` |
 
 Drawn nowhere yet: they go in with the switch from Petals to Coins (liveops plan §9 п.1).
