@@ -214,7 +214,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float ThudSpeed = 2.5f;
 
         /// <summary>How far past a broken item's box its burst still reaches a neighbour (cells).</summary>
-        public const float BurstReach = 0.12f;
+        public const float BurstReach = 0.45f;
 
         /// <summary>Every body slows a little in the air: falls stay lively, but nothing slides for ever.</summary>
         public const float LinearDamping = 0.05f;

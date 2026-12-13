@@ -16,6 +16,13 @@ for (int i = 0; i < args.Length; i++)
 }
 
 IReadOnlyList<PhysicsStage> stages = PhysicsItems.Stages;
+int set = Array.IndexOf(args, "--set");
+if (set >= 0)
+{
+    // Stages from a text file: rows top first, a blank line between stages (the rewards stay the game's).
+    var blocks = System.IO.File.ReadAllText(args[set + 1]).Replace("\r", "").Split("\n\n", StringSplitOptions.RemoveEmptyEntries);
+    stages = blocks.Select((b, i) => new PhysicsStage(b.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(r => r.PadRight(PhysicsItems.TableColumns)).ToArray(), SlingshotGame.Stages[Math.Min(i, SlingshotGame.Stages.Count - 1)])).ToList();
+}
 int slow = Array.IndexOf(args, "--slow");
 if (slow >= 0)
 {

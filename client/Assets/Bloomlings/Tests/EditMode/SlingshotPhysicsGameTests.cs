@@ -341,12 +341,17 @@ namespace Bloomlings.Client.Tests
             Assert.That(simple.Max(), Is.LessThanOrEqualTo(BudgetStage), numbers);
         }
 
-        /// <summary>The balance's bounds: the simple bot's total, the casual bot's mean total, one stage's most for the simple bot.</summary>
-        private static readonly (int Min, int Max) BudgetSimple = (24, 48);
+        /// <summary>
+        /// The balance's bounds (tools/slingshot-physics, 2026-12-13: simple 29, greedy 24, a new player's bot about 37 over 40
+        /// seeds, 4.9 to 7.5 a stage): the simple bot's total, the casual bot's mean total over the test's four seeds, one
+        /// stage's most for the simple bot. Physics is chaotic, so the bounds leave room; the starting 25 acorns and the test
+        /// button's 10 carry a new player through about four of the six tables.
+        /// </summary>
+        private static readonly (int Min, int Max) BudgetSimple = (22, 42);
 
-        private const double BudgetCasual = 60;
+        private const double BudgetCasual = 46;
 
-        private const int BudgetStage = 11;
+        private const int BudgetStage = 10;
 
         [Test]
         public void TheDots_AreWhereTheAcornFlies()

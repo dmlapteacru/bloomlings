@@ -120,10 +120,10 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
                 (float ox, float oy) = SlingshotPhysicsLook.Pouch(r);
 
-                // The foot of the tallest tower, at three quarters of a full pull.
+                // The foot of the tallest tower, as a tap would aim at it.
                 PhysicsItem top = game.Items.OrderByDescending(i => i.Y).First();
                 PhysicsItem target = game.Items.Where(i => Math.Abs(i.X - top.X) < 0.3f).OrderBy(i => i.Y).First();
-                (float vx, float vy) = SlingshotPhysicsGame.Launches(ox, oy, target.X, target.Y, SlingshotPhysicsGame.MaxSpeed * 0.75f).First();
+                (float vx, float vy) = game.AimAtItem(target, ox, oy);
                 Expect(game.FirstOnPath(ox, oy, vx, vy) == target, "the arc reaches the tower's foot first");
                 (float rx, float ry) = SlingshotLook.Pouch(r.Sling, 0f);
                 (float fx, float fy) = FingerFor(r, vx, vy);

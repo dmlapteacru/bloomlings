@@ -179,7 +179,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// One stage of the physics slingshot: its rows on the table, top row first, one character a column
-    /// (<see cref="PhysicsItems.ByCode"/>; a space is empty, a run of <c>=</c> one plank over its columns), and its reward, the
+    /// (<see cref="PhysicsItems.ByCode"/>; a dot or a space is empty, a run of <c>=</c> one plank over its columns), and its reward, the
     /// same as the precomputed version's stage of the same number.
     /// </summary>
     public sealed class PhysicsStage
@@ -368,54 +368,74 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The six stages, one new thing on each (the owner's pacing): glass, then clay and porcelain, then planks and crates,
-        /// then rollers and tin, then stone and wedges, then everything. Rewards are the precomputed version's.
+        /// then rollers and tin, then stone and wedges, then everything. Each is a little building that one good hit at a key
+        /// support brings down, growing from 10 items to 16 (the "structures" design of 2026-12-13, chosen over a cluttered
+        /// table for its chains and its steadier numbers). A dot is an empty cell. The middle column, right over the pouch, is
+        /// the lobs' lane: an item there blocks every lob. Balance (tools/slingshot-physics): a new player's bot takes about
+        /// 5, 5, 6, 7, 7 and 7.5 acorns, 37 in all. Rewards are the precomputed version's.
         /// </summary>
         public static readonly IReadOnlyList<PhysicsStage> Stages = new[]
         {
+            // Twin glass towers, bottles on top, an empty street between them: a shot at a foot drops the tower, a lob
+            // comes down on a top.
             new PhysicsStage(new[]
             {
-                "   g   ",
-                "  bgb  ",
-                " g g g ",
+                ".b...b.",
+                ".gb.bg.",
+                ".gg.gg.",
             }, SlingshotGame.Stages[0]),
+
+            // Two pottery towers (pot, plate, pot, cup) with glass-and-cup steps: the foot pot cracks, the plate
+            // shatters, the pot over it topples.
             new PhysicsStage(new[]
             {
-                "  u u  ",
-                "  ===  ",
-                " cg gc ",
-                " gc cg ",
+                ".u...u.",
+                ".c...c.",
+                ".pu.up.",
+                ".cg.gc.",
             }, SlingshotGame.Stages[1]),
+
+            // A gate: crate pillars on glass under a plank lintel with bottles and a cup on it, a crate hut with a cup at
+            // each side; break a pillar's jar and the lintel comes down.
             new PhysicsStage(new[]
             {
-                "   b   ",
-                " ===== ",
-                " w g w ",
-                " c u c ",
-                " w g w ",
+                "..bub..",
+                ".=====.",
+                "uw...wu",
+                "wg.b.gw",
             }, SlingshotGame.Stages[2]),
+
+            // A fairground stall: a pyramid of tin cans and two planks over a cup, a plate and a cup, a barrel on top, a
+            // jug and an apple at its sides; a can goes after two acorn hits, or when it is knocked off the table.
             new PhysicsStage(new[]
             {
-                " a   a ",
-                " ==  ==",
-                " gt  tg",
-                " cw ow ",
+                "...r...",
+                "..===..",
+                "o.t.t.a",
+                ".=====.",
+                "gtuputc",
             }, SlingshotGame.Stages[3]),
+
+            // A keystone: a stone with a wedge roof between two cups on a lintel resting on three cups; break a pillar and
+            // the stone crashes down through them.
             new PhysicsStage(new[]
             {
-                "   ^   ",
-                "  ===  ",
-                "  gsg  ",
-                "  w w  ",
-                "r  c  t",
+                "...^...",
+                "..usu..",
+                ".=====.",
+                "^u.u.ut",
+                "ww.g.gw",
             }, SlingshotGame.Stages[4]),
+
+            // A castle gate with everything: a stone and a wedge on a lintel between a barrel and a jug, held by two glass
+            // towers; a plate, a bottle and a cup under the arch, a stone and a crate at the sides.
             new PhysicsStage(new[]
             {
-                "   ^   ",
-                "  ===  ",
-                " b g b ",
-                "=======",
-                "a w s u",
-                "g c w g",
+                "...^...",
+                "a.rso.t",
+                ".=====.",
+                ".g...g.",
+                "scpbugw",
             }, SlingshotGame.Stages[5]),
         };
     }
