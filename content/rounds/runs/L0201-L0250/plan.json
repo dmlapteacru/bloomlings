@@ -2162,14 +2162,19 @@
    "intro": null,
    "recipe": "repair+cells",
    "slot": "regular",
-   "picture": "P0327",
-   "title": "Журавлик из ночного неба",
-   "N": 763,
+   "picture": "P0062",
+   "title": "Букет тюльпанов в вазе",
+   "N": 772,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Уютная мистика",
-   "hidden": 2,
+   "pack": "batch-0061",
+   "hidden": 0,
    "P": 24,
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0327",
+   "swaps": 1,
+   "tried": [
+    "P0327"
+   ]
   },
   {
    "level": 209,

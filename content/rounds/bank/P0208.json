@@ -5,11 +5,11 @@
  "searched": [],
  "tune": {
   "Super Hard|links+canal+shutters|Super Hard": {
-   "t": 0,
+   "t": 0.13,
    "cols": 4,
-   "offset": -5.21,
-   "quick": 0.15,
-   "at": "2026-12-12"
+   "offset": -5.11,
+   "quick": 0.175,
+   "at": "2026-12-13"
   }
  }
 }
