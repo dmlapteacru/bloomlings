@@ -27,21 +27,21 @@ namespace Bloomlings.Client.UI.Design
         public const float PitchShare = 0.30f;
 
         /// <summary>The plank's width and height, as shares of W.</summary>
-        public const float PlankWidthShare = 0.30f;
+        public const float PlankWidthShare = 0.27f;
 
-        public const float PlankHeightShare = 0.082f;
+        public const float PlankHeightShare = 0.067f;
 
         /// <summary>The prop's square box, as a share of W, and how far the plank covers its bottom (share of the prop).</summary>
         public const float PropShare = 0.22f;
 
-        /// <summary>The owner, 2026-12-13: the plank sat too high over the pictures; now it only tucks under their feet.</summary>
-        public const float PropOverlap = 0.02f;
+        /// <summary>The owner, 2026-12-13: the plank sat too high over the pictures; now the picture stands on it.</summary>
+        public const float PropOverlap = 0f;
 
         /// <summary>How much wider than the plank a wide picture may stand (a share of the plank's width).</summary>
-        public const float PictureWideShare = 1.15f;
+        public const float PictureWideShare = 1.25f;
 
         /// <summary>The columns' middles, from the safe area's nearest edge, as a share of W.</summary>
-        public const float ColumnCenterShare = 0.18f;
+        public const float ColumnCenterShare = 0.14f;
 
         /// <summary>The first bubble's top under the header row, and the lowest the columns reach, as shares of W and of the safe height.</summary>
         public const float TopGapShare = 0.015f;
@@ -49,12 +49,19 @@ namespace Bloomlings.Client.UI.Design
         public const float FloorShare = 0.50f;
 
         /// <summary>
+        /// How much bigger than the fitted size the bubbles are drawn (<see cref="Scale"/> fits the longer column; the owner's
+        /// constructor values of 2026-12-13: size 1.35, picture 0.22, picture width 1.25, plank over picture 0, plank 0.27 by
+        /// 0.067, row spacing 0.30, column 0.14 from the edge, top gap 0.015, lowest edge 0.50).
+        /// </summary>
+        public const float SizeShare = 1.35f;
+
+        /// <summary>
         /// The live values (the playtest's bubble constructor, the owner's ask of 2026-12-13: "give me a constructor to
         /// play with the sizes"): every layout below reads them; they start at the constants above.
         /// </summary>
         public sealed class Tuning
         {
-            public float Size = 1f;
+            public float Size = SizeShare;
             public float Picture = PropShare;
             public float Overlap = PropOverlap;
             public float Wide = PictureWideShare;
@@ -92,7 +99,15 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static Box Bubble(ReferenceHomeRegions r, bool right, int index, int rows)
         {
-            float s = Scale(r, rows) * Tune.Size;
+            // The owner's size over the fitted one, but never so wide that a plank leaves the safe area, nor so tall that the
+            // longer column reaches Play.
+            float s = Math.Min(Scale(r, rows) * Tune.Size, 2f * Tune.Column / (Tune.Plank * 1.06f));
+            float first = r.Header.Bottom + (r.W * Tune.Top);
+            if (rows > 0 && r.Play.Top > first)
+            {
+                s = Math.Min(s, (r.Play.Top - first) / (rows * r.W * Tune.Pitch));
+            }
+
             float pitch = r.W * Tune.Pitch * s;
             float width = r.W * Tune.Plank * s * 1.06f;
             float cx = right ? r.Safe.Right - (r.W * Tune.Column) : r.Safe.Left + (r.W * Tune.Column);

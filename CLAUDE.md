@@ -261,7 +261,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
   plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
   Challenge and the Daily Reward at the right's; the plank tucks under the picture's feet, the owner's word of 2026-12-13;
-  the playtest's bubble constructor, Settings' dev row «Bubbles», tunes `HomeBubbles.Tune` live over Home, `BubbleTuner`);
+  the playtest's bubble constructor, Settings' dev row «Bubbles», tunes `HomeBubbles.Tune` live over Home, `BubbleTuner`; the owner's values of 2026-12-13 are the constants, `SizeShare`
+  1.35 over the fitted size, capped so a plank stays in the safe area and the longer column ends above Play);
   Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
   2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`) opens the offer's card, built from the owner's pictures
   of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
