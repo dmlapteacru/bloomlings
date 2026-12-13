@@ -473,7 +473,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   The bottom menu's plate is red since the owner's word of 2026-12-13: the selected tile's rim and face, only red
   (`Navigation/red-console-v2.png`, `tools/navigation/red_console.py`; nine-slice 25%, no dividers; the green selected tile
   stays), in both builds; it hugs the places (`NavSurface`: no longer down to the screen's bottom) with nothing filled behind it.
-  Home's Play is a little darker (`Navigation/play-reference-v3.png`, `tools/navigation/darker_play.py`) with an upright,
+  Home's Play is composed from the owner's separate button, leaves and daisies (`tools/navigation/play-parts/`,
+  `compose_play.py`, `Navigation/play-reference-v4.png`; the button 14% darker) with an upright,
   more volumetric label: four looks tried (`PrimaryActionDesign.PlayVolumes`: deep, candy, chunky, green inner line), the
   shown one `PlayVolume`, the owner chose 0, deep (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
   `PlaySingle`); the Store's purchase buttons are rounded rectangles (radius 0.30 of the height) in the bottom menu's selected
@@ -483,7 +484,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   timer on its plank, the others their title; there is no HARD / SUPER HARD label in a level: the Level plaque is red on
   a Hard level and purple on a Super Hard one (`NavigationSkin.LevelSign`, `LevelTone`, `level-sign-v2-hard/-superhard.png`,
   `tools/navigation/hard_level_sign.py`) and Home's Play before such a level too (`PrimaryActionDesign.PlayFor`,
-  `DesignApp.ToneOf`, `play-reference-v3-hard/-superhard.png`, `tools/navigation/hard_play.py`), once the roadmap's
+  `DesignApp.ToneOf`, `play-reference-v4-hard/-superhard.png`: only the button recoloured), once the roadmap's
   `profile.hard` / `profile.super_hard` is open, as the badge was (playtest; Unity keeps the badge); the owner's words of
   2026-12-13.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
