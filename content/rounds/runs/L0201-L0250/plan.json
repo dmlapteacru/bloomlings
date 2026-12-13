@@ -2210,21 +2210,22 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0055",
-   "title": "Бонсай",
-   "N": 775,
+   "picture": "P0010",
+   "title": "Дракончик на книге",
+   "N": 778,
    "band": "700–900",
-   "pack": "batch-0011",
+   "pack": "owner-0010",
    "hidden": 0,
    "P": 24,
    "tried": [
     "P0343",
     "P0327",
-    "P0062"
+    "P0062",
+    "P0055"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0062",
-   "swaps": 1
+   "swappedFrom": "P0055",
+   "swaps": 2
   },
   {
    "level": 213,

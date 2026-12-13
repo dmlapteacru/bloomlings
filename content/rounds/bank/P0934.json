@@ -92,6 +92,8 @@
    "trap": true,
    "offset": 0.95
   },
-  "Normal|links|regular": {}
+  "Normal|links|regular": {
+   "trap": true
+  }
  }
 }
