@@ -95,3 +95,17 @@ black, then cropped the same way and resized to 256 px on its long side.
 | `shop-coins-6.png` | pack 6: Drop in a top hat and a red coat in an open chest of coins (the owner's second version of 2026-12-13, without the monocle and moustache of the first, which resembled a toy brand's mascot) | 1254² `8e80d3d9fb02895e508fa42b86f50b4bfea9558c3d903c3222a17636fa70d819` | (57, 25)–(1207, 1237) | 486 × 512 | `3d0575ae06a6725557417340c5b45faf67766286933aa3087a983a15e7457368` |
 
 Drawn nowhere yet: they go in with the switch from Petals to Coins (liveops plan §9 п.1).
+
+## The 9-slice buttons and signs (the owner's experiment of 2026-12-13)
+
+The owner sent seven pictures with "make all of these 9-slice and replace the buttons and plaques in the game". Each was cut to its alpha box after its pale halo was cleared; `SkinSlices` (kit) holds the slice borders and content boxes, `Kit.Skin` draws them (the playtest only).
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `ui9-plank-long.png` | the long wooden plank under Home's bubbles (the original carried a baked grey checkerboard, keyed out) | 2000 × 667 `7cbefeb5ea82148cc6ec3f44abb02336a7059a03ae8fb56f6080d3d884519838` | 1772 × 410 | `68e475636cd2ab16861e3a9339d529a913b6ce9ffa432abc686656f1175db367` |
+| `ui9-green.png` | the green button, middle aspect | 522 × 278 `4790ddbc047a0e890e8d918cf25a723754bd0525384dabd3f3fb410f85b47650` | 510 × 253 | `0987dbea7a19b46433b1d041b47c195a1756b3cc0f590c7d532d23992c722422` |
+| `ui9-green-long.png` | the green button, long | 613 × 153 `d6496618d2f29c12084d90466fb322e7acad4908e761598fe232e2addb8eafba` | 593 × 128 | `d8b33c5be5a2ddbef8e421fc93c81286a50b4f3eb6ec08ddb0af457ab0e638ef` |
+| `ui9-green-short.png` | the green button, short | 310 × 186 `800df67cd95e35c1a95d8c2e3f2d1a2239f4181a39afbb64c92ec37cb3214513` | 285 × 160 | `156a554708ab27bc802af47616bb8f2e34e3a96593fcde51ce17c810a9fec700` |
+| `ui9-sign-flower.png` | the popups' title sign with a pink flower on top | 505 × 245 `e8b1fba3bbc52432685537917b59a80c197a182b38e2f068623626a5af4e6396` | 480 × 232 | `f39a071ccbfb073655ee5e3ee49665606fbda1267d59d0f2df483f4cb435a6f2` |
+| `ui9-sign-flowers.png` | the pages' title sign with white flowers at both ends | 503 × 204 `2d817ccbf40e9428679c5dfcbf0ea26352e2cf7fe5e547f2119e7ebb88d4cf8b` | 490 × 178 | `dd78c693b9b7f464476a49a00f6705957d6cbf1b4e0305a72b771e3359ed39ab` |
+| `ui9-sign-rough.png` | the Level plaque's rough plank | 487 × 243 `03c9260725f1ac069967fdfc53e2f06e4bfe43f23b6b6faf5d793911e5af85b4` | 461 × 217 | `4171aa20a6a31c8da0c81a9467947170b77299e12274961bd6fd77ac4f0eacfa` |

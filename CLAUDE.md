@@ -463,6 +463,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Meta/MiniGames/SlingshotPhysicsGame.cs` on Aether.Physics2D (MS-PL), only under `BLOOMLINGS_PHYSICS2D` (preview, client
   check, Android playtest; Unity would use its own Physics2D), drag-to-aim from the kit's `SlingshotPhysicsLook`
   (`IPainter.Drag`) or a tap on an item; `SlingshotPhysicsGameTests`; preview frames 367–372; plan §4.4.
+- The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
+  seven owner pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
+  by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
+  aspect; `PrimaryButton` and wide green `RaisedButton`), the popups' title sign (pink flower), the pages' (white flowers),
+  the Level plaque and the win's sign (rough plank), Home's bubble planks. Slots `ui.skin.*`; Unity keeps the old look.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with

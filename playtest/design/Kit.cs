@@ -143,6 +143,13 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static Box RaisedButton(IPainter p, Box box, ColorSet set, float radiusShare, float depth, bool gloss = false)
         {
+            if (ReferenceEquals(set, GardenLook.Green) && SkinSlices.TakesGreen(box) && HasSkin(p, SkinSlices.Green))
+            {
+                // The owner's green button (the 9-slice experiment of 2026-12-13) in place of the plate and the raised face.
+                p.Mark("ui.skin.button.green");
+                return Skin(p, SkinSlices.GreenFor(box), box).Offset(0f, UiRaster.RaisedFaceSink(Math.Min(box.Width, box.Height), depth));
+            }
+
             RaisedPlate(p, box, radiusShare);
             float side = Math.Min(box.Width, box.Height);
             Box face = UiRaster.RaisedFaceBox(box).Offset(0f, UiRaster.RaisedFaceSink(side, depth));
@@ -384,8 +391,13 @@ namespace Bloomlings.Playtest.Design
             Box f;
             if(illustrated)
             {
-                if(hero)SlicedSprite(p,PrimaryActionDesign.Play,box,.25f,.30f);else SlicedSprite(p,decorate ? PrimaryActionDesign.Decorated : PrimaryActionDesign.Plain,box,PrimaryActionDesign.BorderX(decorate),PrimaryActionDesign.BorderY);
-                f=PrimaryActionDesign.Content(box,decorate,hero);p.Mark("font.shop");
+                if(!hero&&HasSkin(p,SkinSlices.Green)){p.Mark("ui.skin.button.green");f=Skin(p,SkinSlices.GreenFor(box),box);}
+                else
+                {
+                    if(hero)SlicedSprite(p,PrimaryActionDesign.Play,box,.25f,.30f);else SlicedSprite(p,decorate ? PrimaryActionDesign.Decorated : PrimaryActionDesign.Plain,box,PrimaryActionDesign.BorderX(decorate),PrimaryActionDesign.BorderY);
+                    f=PrimaryActionDesign.Content(box,decorate,hero);
+                }
+                p.Mark("font.shop");
             }
             else f=RaisedButton(p, box, colors, 0.5f, depth, gloss: enabled);
             TypeStyle s = style ?? T.Button;

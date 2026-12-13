@@ -208,9 +208,21 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static void WoodSign(IPainter p, Box box, string text, TypeStyle style, SignDecor decor = SignDecor.None, Rgba? letters = null, float ivyScale = 1f)
         {
+            TextLook look = NavigationSkin.TitleLetters;
+            SkinSlice? skin = style == PopupDesign.Title ? SkinSlices.SignFlower
+                : style == DesignTokens.Type.LevelPill || style == DesignTokens.Type.LevelHome ? SkinSlices.SignRough : SkinSlices.SignFlowers;
+            if (HasSkin(p, skin))
+            {
+                // The owner's signs (the 9-slice experiment of 2026-12-13): the popups' with the pink flower on top, the pages'
+                // with white flowers at both ends, the level's rough plank.
+                p.Mark("ui.skin.sign"); p.Mark("font.shop");
+                Box content = Skin(p, skin, box);
+                p.Text(text, content.CenterX, content.CenterY - content.Height * .03f, NavigationSkin.Title, look.FillTop, content.Width, content.Height * .82f / p.U(NavigationSkin.Title.Size), look);
+                return;
+            }
+
             bool quiet=style==PopupDesign.Title && decor==SignDecor.None;
             if(quiet && p.HasSprite(PopupDesign.Header))SlicedSprite(p,PopupDesign.Header,box,.12f,.3f);else NavigationSignArt(p, box, style);
-            TextLook look = NavigationSkin.TitleLetters;
             p.Text(text, box.CenterX, box.CenterY - box.Height * .025f, NavigationSkin.Title, look.FillTop, quiet?box.Width*.88f:NavigationSkin.SignRoom(box), box.Height * (quiet?.62f:NavigationSkin.SignTextShare(style)) / p.U(NavigationSkin.Title.Size), look);
         }
 

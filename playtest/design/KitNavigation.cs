@@ -32,6 +32,48 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>Whether the owner's 9-slice picture of <paramref name="slice"/> is in this build.</summary>
+        public static bool HasSkin(IPainter p, SkinSlice slice) => p.HasSprite(PainterBase.DecorPrefix + slice.Picture);
+
+        /// <summary>
+        /// Draws one of the owner's 9-slice pictures (<see cref="SkinSlices"/>) over <paramref name="box"/>: its corners
+        /// scaled with the box's height and kept whole, a middle of <see cref="SkinSlice.CenterShare"/> kept whole too, the
+        /// rest stretched; each piece straight from its own pixels. Returns the label's box.
+        /// </summary>
+        public static Box Skin(IPainter p, SkinSlice slice, Box box)
+        {
+            string name = PainterBase.DecorPrefix + slice.Picture;
+            var size = p.SpriteSize(name);
+            if (!size.HasValue) return slice.Content(box);
+            if (slice.CenterShare <= 0f)
+            {
+                SlicedSprite(p, name, box, slice.SourceX, slice.SourceY);
+                return slice.Content(box);
+            }
+
+            float w = size.Value.Width, h = size.Value.Height;
+            float k = box.Height / h;
+            float corner = Math.Min(box.Width * 0.3f, w * slice.SourceX * k);
+            float center = Math.Min(box.Width - (corner * 2f), w * slice.CenterShare * k);
+            float stretch = Math.Max(0f, (box.Width - (corner * 2f) - center) / 2f);
+            float c0 = (0.5f - (slice.CenterShare / 2f)) * w, c1 = (0.5f + (slice.CenterShare / 2f)) * w;
+            float[] sx = { 0f, (float)Math.Round(w * slice.SourceX), (float)Math.Round(c0), (float)Math.Round(c1), (float)Math.Round(w * (1f - slice.SourceX)), w };
+            float[] dx = { box.Left, 0f, 0f, 0f, 0f, box.Right };
+            dx[1] = (float)Math.Round(box.Left + corner);
+            dx[2] = (float)Math.Round(dx[1] + stretch);
+            dx[3] = (float)Math.Round(dx[2] + center);
+            dx[4] = (float)Math.Round(box.Right - corner);
+            for (int x = 0; x < 5; x++)
+            {
+                if (dx[x + 1] > dx[x] && sx[x + 1] > sx[x])
+                {
+                    p.SpritePart(name, new Box(sx[x], 0f, sx[x + 1], h), new Box(dx[x], box.Top, dx[x + 1], box.Bottom));
+                }
+            }
+
+            return slice.Content(box);
+        }
+
         public static void NavigationSignArt(IPainter p, Box box, TypeStyle original)
         {
             p.Mark("ui.sign.wood"); p.Mark("font.shop");

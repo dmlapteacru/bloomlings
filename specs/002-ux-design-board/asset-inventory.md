@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 126 | 17 | 143 |
+| UI kit | 129 | 17 | 146 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **325** | **60** | **385** |
+| **All** | **328** | **60** | **388** |
 
 ## Brand
 
@@ -292,6 +292,9 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.aim` | The physics slingshot's aim: the band pulled to the finger and the dotted arc of the acorn's first 0.6 s | 369 | Twig's Slingshot+ while a finger pulls the band | pulling (dots fading along the arc, darker with a longer pull) | Small | no | Later | cream dots with a soft ink-brown rim |
 | `ui.minigame.acorn_pop` | The physics slingshot's acorn bouncing off what it hit, spinning and fading, with a cream puff | 370 | Twig's Slingshot+ the moment an acorn hits | animated (0.35 s) | Small | no | Later | the acorn icon and a cream circle |
 | `ui.close.round` | The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup", then the owner's picture `Decor/close-round.png`): a red domed button in a cream and gold rim with a cream cross | 361, 362 | Every popup card's close over its top-right corner, the offer card's, the Album's sheet and the Collection's picture | idle; pressed (squash) | Small | yes | Launch | `UiRaster.RoundClose` (after Squeeze Pop's) in `close.face`, `close.rim`, `close.rim_edge`, `close.mark_bevel`, while the owner's picture is missing |
+| `ui.skin.button.green` | The owner's green buttons (the 9-slice experiment of 2026-12-13, `Decor/ui9-green*.png`): a short, a middle and a long pill, picked by the button's aspect (`SkinSlices.GreenFor`) | 4, 10, 49 | Every green primary button but Play, and every wide green raised button (Claim, the prices that buy) | idle; pressed | Medium | yes | Launch | The illustrated primary button or `UiRaster.ButtonPlate` + `ButtonFace` while the owner's picture is missing |
+| `ui.skin.sign` | The owner's wooden signs (the 9-slice experiment of 2026-12-13): the popups' title with a pink flower on top (`Decor/ui9-sign-flower.png`), the pages' with white flowers at both ends (`ui9-sign-flowers.png`), the level's rough plank (`ui9-sign-rough.png`) | 4, 10, 49 | Every popup's title, every page's title, the Level plaque and the win's sign | static | Medium | yes | Launch | The navigation sign pictures or `UiRaster.LaminateSign` while the owner's picture is missing |
+| `ui.skin.plank` | The owner's long wooden plank (the 9-slice experiment of 2026-12-13, `Decor/ui9-plank-long.png`) under Home's bubbles | 2, 3 | Home: the name under each bubble | static | Medium | yes | Launch | The pages' title sign while the owner's picture is missing |
 | `ui.offer.timer` | Offer: the time left ("Ends in 08:24:16", from a day on "2d 08h") on a dark pill with a gold stopwatch | 360, 361, 362 | The offer popup under its title; the offer bubble on Home (the time alone) | counting down | Small | yes | Launch | a rounded `ink.brown` pill, `UiRaster.Stopwatch` in `medal.gold` and `cream.face`, the time in cream letters |
 | `ui.offer.page` | Offer: the offer's page (the owner, 2026-12-12: not wooden, of the same make as the purchases' boxes): the screen dimmed, the card, the game's close over its corner, "Maybe later" under it | 361, 362 | Over Home, opened by the offer bubble | opening (the pop); closing on the close, "Maybe later" or Back | Large | no | Launch | `ui.surface.scrim` at 1.5 times a card's, the card and banner below, the game's close |
 | `ui.offer.card` | Offer: the main card, the owner's orange frame with a thin gold inner line and flowers at its bottom corners (`Decor/offer-frame.png`, 2026-12-12), stretched by its middle round a cream panel | 361, 362 | The offer page, holding the timer, the scene and the purchases | still | Large | no | Launch | without the owner's frame `UiRaster.OfferBox` in `button.orange` toward `badge.hard`, its top corners rounder, `UiRaster.OfferPanel` (`cream.top` to `cream.face`), `Kit.CornerFlowers` |
