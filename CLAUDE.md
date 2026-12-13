@@ -474,7 +474,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`Navigation/red-console-v2.png`, `tools/navigation/red_console.py`; nine-slice 25%, no dividers; the green selected tile
   stays), in both builds; it hugs the places (`NavSurface`: no longer down to the screen's bottom) with nothing filled behind it.
   Home's Play is composed from the owner's separate button, leaves and daisies (`tools/navigation/play-parts/`,
-  `compose_play.py`, `Navigation/play-reference-v4.png`; the button 14% darker) with an upright,
+  `compose_play.py`, `Navigation/play-reference-v4.png`; the button 9% darker) with an upright, raised (`PlayTextLift`),
   more volumetric label: four looks tried (`PrimaryActionDesign.PlayVolumes`: deep, candy, chunky, green inner line), the
   shown one `PlayVolume`, the owner chose 0, deep (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
   `PlaySingle`); the Store's purchase buttons are rounded rectangles (radius 0.30 of the height) in the bottom menu's selected

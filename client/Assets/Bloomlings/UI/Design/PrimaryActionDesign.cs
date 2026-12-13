@@ -32,6 +32,8 @@ namespace Bloomlings.Client.UI.Design
              new TextLook(Rgba.FromHex("#FFFFFF"),Rgba.FromHex("#F1FFC8"),Rgba.FromHex("#2C7A10"),.036f,0f,0f)),
         };
         public const int PlayVolume=0;
+        /// <summary>How far Play's label is raised, a share of its content box's height (the owner, 2026-12-13: "a little higher").</summary>
+        public const float PlayTextLift=.06f;
         public static TextLook? PlayUnder=>PlayVolumes[PlayVolume].Under;
         public static TextLook PlayLetters=>PlayVolumes[PlayVolume].Over;
         /// <summary>The chosen look in one pass (Unity's single label): the under pass's outline, extrusion and shadow round

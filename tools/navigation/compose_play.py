@@ -1,6 +1,6 @@
 """Home's Play from the owner's separate parts of 2026-12-13 ("the button on its own, so it is easier to recolour, and
 the flowers with the leaves"): tools/navigation/play-parts/button.png, leaves.png and flowers.png (the big and the small
-daisy). The button is darkened a little (as play-reference-v3, the owner's "a bit darker"); Play stays green on every
+daisy). The button is darkened a little, 9% (the owner's "a bit darker", then "a tiny bit lighter" than 14%); Play stays green on every
 level (the owner, 2026-12-13: Home's Level plaque takes the class's colour instead). The leaves stand behind its ends
 and the daisies in front, on play-reference-v2's canvas
 (1961×802), so the runtime crop (18,79)-(1942,715) and nine-slice (25%, 30%) stay.
@@ -20,7 +20,7 @@ def trim(im):
 big, small = trim(flowers.crop((0, 0, gap + 1, flowers.height))), trim(flowers.crop((gap + 1, 0, flowers.width, flowers.height)))
 W, H = 1961, 802
 
-def tone(im, darker=0.14):
+def tone(im, darker=0.09):
     a = np.asarray(im)
     hsv = np.asarray(im.convert('RGB').convert('HSV')).astype(np.float32)
     h, s, v = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
@@ -45,12 +45,12 @@ def compose(face):
     place(c, leaves, 255, 255, 340, flip_x=True, turn=14)
     place(c, leaves, 250, 555, 270, flip_x=True, flip_y=True, turn=-12)
     place(c, leaves, 1712, 255, 340, turn=-14)
-    place(c, leaves, 1650, 575, 280, flip_y=True, turn=22)
+    place(c, leaves, 1665, 525, 290, flip_y=True, turn=22)
     bw = 1400; bh = round(button.height * bw / button.width)
     c.alpha_composite(face.resize((bw, bh), Image.LANCZOS), ((W - bw) // 2, 395 - bh // 2))
     # the daisies over the ends: the big one at the left, the small one low at the right
     place(c, big, 290, 440, 250)
-    place(c, small, 1690, 560, 180)
+    place(c, small, 1700, 490, 180)
     return c
 
 compose(tone(button)).save(sys.argv[2], optimize=True)

@@ -161,7 +161,7 @@ to crimson, the green face 20% darker, the gold rim a lighter red with its highl
 
 "The Play button needs to be a bit darker." `play-reference-v3.png` (1961×802 RGBA, the same canvas, crop and nine-slice as
 `play-reference-v2.png`, which stays) is v2 with its green (the face and the leaves) 14% darker and 4% richer, the white
-flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is upright and more volumetric (the looks tried in
+flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is upright, raised a little (`PlayTextLift`), and more volumetric (the looks tried in
 `PrimaryActionDesign.PlayVolumes`; a back lean was tried and dropped: "straight vertically"). SHA-256 `e301a5172eb47fc16a2ab6437106786a6dbf4ea6bab17f347314ade9bb3af468`.
 
 ## Hard and Super Hard colours (the owner, 2026-12-13)
@@ -179,5 +179,5 @@ labels and recolour the level plaque at the top in the same colours". All on the
 (transparent WebP, trimmed to PNG in `tools/navigation/play-parts/`: `button.png`, `leaves.png`, `flowers.png` with the big
 and the small daisy) composed by `tools/navigation/compose_play.py` on play-reference-v2's canvas (1961×802; the same runtime
 crop (18,79)-(1942,715) and nine-slice 25% / 30%): the leaves behind the button's ends, the button 1400 px wide, the big
-daisy over its left end and the small one low at its right. Only the button is toned, 14% darker (`play-reference-v4.png`); Play stays green on every level (the owner: "the button
-always green, the Level plaque on Home recoloured as in the level"), so its red and purple tries are removed. SHA-256 `548b3eff7be8081aca95a0397e6beee07df4d5651dbfc5d11d23e80139c9e20f`. The earlier whole-picture recolours (`play-reference-v3-hard/-superhard`) are removed.
+daisy over its left end and the small one low at its right. Only the button is toned, 9% darker (`play-reference-v4.png`; 14% first, then "a tiny bit lighter"); Play stays green on every level (the owner: "the button
+always green, the Level plaque on Home recoloured as in the level"), so its red and purple tries are removed. SHA-256 `40c89e02a600a6c36f44e52cc8b834448a97cd99eafbc4a904078d3bf8361261`. The earlier whole-picture recolours (`play-reference-v3-hard/-superhard`) are removed.
