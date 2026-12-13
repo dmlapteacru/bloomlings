@@ -324,7 +324,7 @@ async function channelCases() {
     objectCase('both', t.both, [tap(0), ch(0), tap(1), tap(2)], true),
   ];
   // (a fresh object: the engine prepares a level object once, so a channel added to one it has seen would be missed)
-  for (const n of [14, 17, 29]) { const base = definitionOf(placedDefinition(n)), d = { ...base, channel: pickChannel(base) }; cases.push(objectCase(`L${String(n).padStart(4, '0')}+channel`, d, chooseEarly(d, n % 2), false)); }
+  for (const n of [14, 17, 47]) { const base = definitionOf(placedDefinition(n)), d = { ...base, channel: pickChannel(base) }; cases.push(objectCase(`L${String(n).padStart(4, '0')}+channel`, d, chooseEarly(d, n % 2), false)); }
   return cases;
 }
 async function shutterCases() {

@@ -1,7 +1,7 @@
 {
  "format": "round-level.v1",
  "number": 4,
- "definitionVersion": 2,
+ "definitionVersion": 3,
  "class": "Normal",
  "picture": {
   "id": "P1120",
@@ -26,9 +26,9 @@
    "#...RRCCCCCCRRRRRRRCCCCCCRRR..#",
    "#..RRCCNNNNNCRRRRRCCNNNNDCRR..#",
    "#..RCCNNNNNNNCRRRCCNNNNNNCCR..#",
-   "#..RCCNNNNNNNCRRRCCNNNWNNNCR..#",
-   "#.RRCCNNNNWWNCCRRCCNNNWWNNCRR.#",
-   "#.RCCCNNNNWNNCCCCCC.NNNNNNCCR.#",
+   "#..RCCNNNNNNNCRRRCCNNNNNNNCR..#",
+   "#.RRCCNNNNNNNCCRRCCNNNNNNNCRR.#",
+   "#.RCCCNNNNNNNCCCCCC.NNNNNNCCR.#",
    "#.RCCCNNNNNNNCCCCCCCNNNNNDCCR.#",
    "#.RRCCCDDDDDCCRRRRCCDDDDCCCRR.#",
    "#..RRCCCCCCCCRRRRRRCCCCCCCRR..#",
@@ -49,38 +49,6 @@
   ],
   "entries": [
    15
-  ],
-  "recolor": [
-   [
-    8,
-    15,
-    "W"
-   ],
-   [
-    8,
-    16,
-    "W"
-   ],
-   [
-    9,
-    16,
-    "W"
-   ],
-   [
-    20,
-    16,
-    "W"
-   ],
-   [
-    21,
-    16,
-    "W"
-   ],
-   [
-    20,
-    17,
-    "W"
-   ]
   ]
  },
  "capacity": 5,
@@ -99,31 +67,35 @@
   },
   {
    "code": "R",
-   "count": 50
+   "count": 44
   },
   {
    "code": "R",
-   "count": 50
+   "count": 44
   },
   {
    "code": "R",
-   "count": 50
+   "count": 44
   },
   {
    "code": "R",
-   "count": 50
+   "count": 44
   },
   {
    "code": "R",
-   "count": 50
+   "count": 44
   },
   {
    "code": "R",
-   "count": 50
+   "count": 44
   },
   {
    "code": "R",
-   "count": 50
+   "count": 43
+  },
+  {
+   "code": "R",
+   "count": 43
   },
   {
    "code": "C",
@@ -143,50 +115,41 @@
   },
   {
    "code": "N",
-   "count": 23
+   "count": 25
   },
   {
    "code": "N",
-   "count": 23
+   "count": 25
   },
   {
    "code": "N",
-   "count": 23
-  },
-  {
-   "code": "W",
-   "count": 3
-  },
-  {
-   "code": "W",
-   "count": 3
+   "count": 25
   }
  ],
  "tray": [
   [
-   10,
-   11,
-   12,
-   1,
-   15,
-   16
-  ],
-  [
-   8,
-   18,
-   3,
-   14,
    5,
-   7
+   9,
+   17,
+   0,
+   2,
+   1
   ],
   [
-   2,
-   4,
-   17,
+   15,
+   3,
+   16,
+   12,
+   14,
+   4
+  ],
+  [
+   11,
    13,
    6,
-   0,
-   9
+   10,
+   7,
+   8
   ]
  ],
  "mechanics": [],
