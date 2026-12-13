@@ -110,7 +110,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The one wooden table: its top board <paramref name="top"/> (its top edge the world's y = 0, where the items stand),
-        /// an apron under it, two sturdy legs (three under a long top) down to <paramref name="floorY"/> and a soft shadow on the
+        /// an apron under it, two sturdy legs at its ends (the slingshot stands under its middle) down to <paramref name="floorY"/> and a soft shadow on the
         /// floor; lit from above as the shelves' planks are.
         /// </summary>
         public static void Table(IPainter p, Box top, float floorY, float cell)
@@ -122,9 +122,8 @@ namespace Bloomlings.Playtest.Design
 
             // The floor: a soft shadow strip under the whole table, darker under each foot.
             p.FillRound(new Box(top.Left - (cell * 0.15f), floorY - (cell * 0.06f), top.Right + (cell * 0.15f), floorY + (cell * 0.12f)), cell * 0.09f, C.GardenShadow.WithAlpha(0.14f));
-            var legs = top.Width > cell * 5.5f
-                ? new[] { top.Left + inset + (legW / 2f), top.CenterX, top.Right - inset - (legW / 2f) }
-                : new[] { top.Left + inset + (legW / 2f), top.Right - inset - (legW / 2f) };
+            // Two legs at its ends: the slingshot stands under the middle, in front of nothing.
+            var legs = new[] { top.Left + inset + (legW / 2f), top.Right - inset - (legW / 2f) };
             foreach (float x in legs)
             {
                 p.FillRound(new Box(x - (legW * 0.95f), floorY - (legW * 0.14f), x + (legW * 0.95f), floorY + (legW * 0.16f)), legW * 0.15f, C.GardenShadow.WithAlpha(0.22f));

@@ -129,7 +129,12 @@ namespace Bloomlings.Playtest.Design
             SlingshotScreen.Acorns(p, r, game.Acorns);
             SlingshotScreen.Reward(p, r, game.Current.Reward);
             Kit.SecondaryButton(p, r.Test, PlaytestText.F("minigame.slingshot.test", SlingshotGame.TestAcorns), () => game.AddAcorns(SlingshotGame.TestAcorns));
-            p.Text(PlaytestText.T(game.Acorns > 0 ? "minigame.slingshot_physics.hint" : "minigame.slingshot.empty"), r.Hint.CenterX, r.Hint.CenterY, T.Caption, C.InkBrown, r.Hint.Width * 0.92f);
+            if (s.Aim == null)
+            {
+                // The hint steps aside while a finger pulls the band down over it.
+                p.Text(PlaytestText.T(game.Acorns > 0 ? "minigame.slingshot_physics.hint" : "minigame.slingshot.empty"), r.Hint.CenterX, r.Hint.CenterY, T.Caption, C.InkBrown, r.Hint.Width * 0.92f);
+            }
+
             Sounds(app, s);
 
             if (game.StageCleared && !game.Busy && game.Time - s.LastBreakAt >= SlingshotPhysicsLook.ClearedDelay)
