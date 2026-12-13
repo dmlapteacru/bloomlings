@@ -40,11 +40,16 @@ namespace Bloomlings.Client.UI.Design
             else {b=Header[name==Wallet ? 0 : name==NameRibbon ? 1 : 2];sw=2172;sh=724;}
             return ((int)(b.Left*w/sw),(int)(b.Top*h/sh),(int)(b.Width*w/sw),(int)(b.Height*h/sh));
         }
+        /// <summary>
+        /// How far the menu sits below its reserved band (the owner, 2026-12-13: "lower it and attach it to the phone's bottom,
+        /// so there is no gap"): the plate's bottom on the screen's bottom, the places moved down with it into the bottom inset.
+        /// </summary>
+        public static float Drop(BottomNavRegions r)=>Math.Max(0f,r.Bar.Bottom-(r.Safe.Bottom+r.W*.012f));
         public static Box NavButton(BottomNavRegions r,int index)
         {
-            Box slot=r.PlaceBoxes[index];
-            if(index==r.ActiveIndex)return new Box(slot.Left+slot.Width*.01f,r.Top-r.W*.022f,slot.Right-slot.Width*.01f,r.Safe.Bottom-r.W*.014f);
-            return new Box(slot.Left+slot.Width*.035f,r.Top+r.W*.018f,slot.Right-slot.Width*.035f,r.Safe.Bottom-r.W*.014f);
+            Box slot=r.PlaceBoxes[index];float d=Drop(r);
+            if(index==r.ActiveIndex)return new Box(slot.Left+slot.Width*.01f,r.Top-r.W*.022f+d,slot.Right-slot.Width*.01f,r.Safe.Bottom-r.W*.014f+d);
+            return new Box(slot.Left+slot.Width*.035f,r.Top+r.W*.018f+d,slot.Right-slot.Width*.035f,r.Safe.Bottom-r.W*.014f+d);
         }
         public static Box NavIcon(Box button,bool selected)
         {
@@ -56,13 +61,13 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The entire console is opaque, including gaps, side edges and the bottom safe-area inset.</summary>
         public static Box NavBacking(BottomNavRegions r,float width)=>new Box(0,r.Top,width,r.Bar.Bottom);
         // The red plate (the owner, 2026-12-13: "don't make it so tall") hugs the places: a little above their top and a little
-        // below the safe bottom; under it the screen shows.
-        public static Box NavSurface(BottomNavRegions r,float width)=>new Box(r.W*.008f,r.Top-r.W*.03f,width-r.W*.008f,r.Safe.Bottom+r.W*.012f);
+        // below the safe bottom, then dropped onto the screen's bottom (Drop).
+        public static Box NavSurface(BottomNavRegions r,float width)=>new Box(r.W*.008f,r.Top-r.W*.03f+Drop(r),width-r.W*.008f,r.Safe.Bottom+r.W*.012f+Drop(r));
         public static Box NavDivider(BottomNavRegions r,int index)
         {
-            return new Box(r.PlaceBoxes[index].Left-r.W*.001f,r.Top+r.W*.035f,r.PlaceBoxes[index].Left+r.W*.001f,r.Safe.Bottom-r.W*.025f);
+            return new Box(r.PlaceBoxes[index].Left-r.W*.001f,r.Top+r.W*.035f,r.PlaceBoxes[index].Left+r.W*.001f,r.Safe.Bottom-r.W*.025f).Offset(0f,Drop(r));
         }
-        public static Box NavTouch(BottomNavRegions r,int index){Box slot=r.PlaceBoxes[index];return new Box(slot.Left,index==r.ActiveIndex?NavButton(r,index).Top:r.Top+r.W*.012f,slot.Right,r.Safe.Bottom);}
+        public static Box NavTouch(BottomNavRegions r,int index){Box slot=r.PlaceBoxes[index];return new Box(slot.Left,index==r.ActiveIndex?NavButton(r,index).Top:r.Top+r.W*.012f+Drop(r),slot.Right,r.Safe.Bottom);}
         public static Box ProfileRibbon(Box avatar)=>Box.FromCenter(avatar.CenterX,avatar.Bottom+avatar.Width*.042f,avatar.Width,avatar.Width*.264f);
         public static Box ProfileNameBox(Box ribbon,bool badge)=>ProfileGameDesign.In(ribbon,badge ? .30f : .13f,.14f,.87f,.86f);
         public static string FitName(string value,float width,Func<string,float> measure)
