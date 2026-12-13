@@ -2034,20 +2034,21 @@
    "intro": null,
    "recipe": "links",
    "slot": "regular",
-   "picture": "P0934",
-   "title": "Клубничный экскаватор",
-   "N": 982,
+   "picture": "P0960",
+   "title": "Призма, выпускающая лепестки",
+   "N": 992,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
-   "P": 26,
+   "P": 24,
    "tried": [
     "P1027",
     "P0959",
-    "P0948"
+    "P0948",
+    "P0934"
    ],
-   "swappedFrom": "P0948",
-   "swaps": 1
+   "swappedFrom": "P0934",
+   "swaps": 2
   },
   {
    "level": 203,
@@ -2305,21 +2306,25 @@
    "intro": null,
    "recipe": "repair+links",
    "slot": "regular",
-   "picture": "P0035",
-   "title": "Остров в облаках",
-   "N": 1153,
+   "picture": "P0299",
+   "title": "Лес в спичечном коробке",
+   "N": 957,
    "band": "800–1200",
-   "pack": "batch-0011",
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
    "hidden": 2,
-   "P": 30,
+   "P": 24,
    "tried": [
     "P1017",
     "P0984",
-    "P0302"
+    "P0302",
+    "P0035"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0302",
-   "swaps": 1
+   "swappedFrom": "P0035",
+   "swaps": 2,
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 218,
