@@ -264,8 +264,8 @@ namespace Bloomlings.Playtest.Design
         public bool DailyChallengeAvailable => Rounds == null;
 
         /// <summary>
-        /// The colour of Home's Play for <paramref name="level"/> (the owner, 2026-12-13: red before a Hard level, purple before a
-        /// Super Hard one): the round manifest's class, once the game shows that class's colour (the roadmap's
+        /// The colour of Home's Level plaque for <paramref name="level"/> (the owner, 2026-12-13: red before a Hard level, purple
+        /// before a Super Hard one, as the plaque in the level; Play stays green): the round manifest's class, once the game shows that class's colour (the roadmap's
         /// <c>profile.hard</c> / <c>profile.super_hard</c>, as the level's plaque).
         /// </summary>
         public LevelTone ToneOf(int level)

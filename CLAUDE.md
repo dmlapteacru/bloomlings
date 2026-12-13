@@ -483,8 +483,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   packs' pictures grow with the pack (`ShopBodyDesign.CoinArt`, 55% to 100%); a Home bubble with a timer shows only the
   timer on its plank, the others their title; there is no HARD / SUPER HARD label in a level: the Level plaque is red on
   a Hard level and purple on a Super Hard one (`NavigationSkin.LevelSign`, `LevelTone`, `level-sign-v2-hard/-superhard.png`,
-  `tools/navigation/hard_level_sign.py`) and Home's Play before such a level too (`PrimaryActionDesign.PlayFor`,
-  `DesignApp.ToneOf`, `play-reference-v4-hard/-superhard.png`: only the button recoloured), once the roadmap's
+  `tools/navigation/hard_level_sign.py`) and Home's Level plaque before such a level too (`DesignApp.ToneOf`; Play stays
+  green), once the roadmap's
   `profile.hard` / `profile.super_hard` is open, as the badge was (playtest; Unity keeps the badge); the owner's words of
   2026-12-13.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in

@@ -166,7 +166,8 @@ flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label i
 
 ## Hard and Super Hard colours (the owner, 2026-12-13)
 
-"During Hard and Super Hard levels the Play button turns red and purple", and in the level "remove the hard / super hard
+"During Hard and Super Hard levels the Play button turns red and purple" (later: "the button always green, the Level
+plaque on Home recoloured as in the level"), and in the level "remove the hard / super hard
 labels and recolour the level plaque at the top in the same colours". All on their sources' canvases, crops and nine-slices:
 
 - `level-sign-v2-hard.png` / `-superhard.png` (2172×724): only the wood turned red / purple, the leaves and flowers kept
@@ -178,6 +179,5 @@ labels and recolour the level plaque at the top in the same colours". All on the
 (transparent WebP, trimmed to PNG in `tools/navigation/play-parts/`: `button.png`, `leaves.png`, `flowers.png` with the big
 and the small daisy) composed by `tools/navigation/compose_play.py` on play-reference-v2's canvas (1961×802; the same runtime
 crop (18,79)-(1942,715) and nine-slice 25% / 30%): the leaves behind the button's ends, the button 1400 px wide, the big
-daisy over its left end and the small one low at its right. Only the button is toned: 14% darker for a Normal level
-(`play-reference-v4.png`), red for Hard (`-hard`), purple for Super Hard (`-superhard`); the leaves and daisies keep their
-colours. SHA-256 `6dbb1122a236fd1dedc372d08427f3625dad079f952f4b2689ecefe46f11f33b` / `5ab3f5e9eacfa51e50814a7ecae592d7df4d9ef4ab808be7831320a1f706e1d7` / `dd68685667a40dcd914a72ae993afb6a218ea2748acaa80ac1318bf841d17f8a`. The earlier whole-picture recolours (`play-reference-v3-hard/-superhard`) are removed.
+daisy over its left end and the small one low at its right. Only the button is toned, 14% darker (`play-reference-v4.png`); Play stays green on every level (the owner: "the button
+always green, the Level plaque on Home recoloured as in the level"), so its red and purple tries are removed. SHA-256 `548b3eff7be8081aca95a0397e6beee07df4d5651dbfc5d11d23e80139c9e20f`. The earlier whole-picture recolours (`play-reference-v3-hard/-superhard`) are removed.

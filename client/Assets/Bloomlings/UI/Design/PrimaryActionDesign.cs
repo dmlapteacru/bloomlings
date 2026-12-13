@@ -7,11 +7,7 @@ namespace Bloomlings.Client.UI.Design
     {
         public const string Plain="navigation/game-primary",Decorated="navigation/game-primary-floral",Reward="navigation/game-reward";
         public const string Play="navigation/game-play";
-        /// <summary>Home's Play for a Hard and a Super Hard next level, red and purple (the owner, 2026-12-13;
-        /// tools/navigation/compose_play.py): the same canvas, crop and nine-slice as <see cref="Play"/>.</summary>
-        public const string PlayHard="navigation/game-play-hard",PlaySuperHard="navigation/game-play-superhard";
-        public static string PlayFor(LevelTone tone)=>tone switch {LevelTone.Hard=>PlayHard,LevelTone.SuperHard=>PlaySuperHard,_=>Play};
-        public static bool IsPlay(string name)=>name==Play||name==PlayHard||name==PlaySuperHard;
+        public static bool IsPlay(string name)=>name==Play;
         public static Box PlayArt(Box b)=>b;
         public const float BorderY=.30f;
         public static float BorderX(bool decorate)=>decorate ? .25f : .20f;

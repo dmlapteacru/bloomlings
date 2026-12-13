@@ -4,8 +4,8 @@ using Bloomlings.Core.Variants;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>Shared illustrated headers and icon-bearing secondary navigation.</summary>
-    /// <summary>The colour a level's plaque and Home's Play take: green for a Normal level, red for Hard, purple for Super Hard
-    /// (the owner, 2026-12-13).</summary>
+    /// <summary>The colour of the Level plaque, in a level and on Home: its wood for a Normal level, red for Hard, purple for
+    /// Super Hard (the owner, 2026-12-13).</summary>
     public enum LevelTone { Normal, Hard, SuperHard }
 
     public static class NavigationSkin
