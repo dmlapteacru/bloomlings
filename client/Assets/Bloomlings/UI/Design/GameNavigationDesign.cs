@@ -8,7 +8,8 @@ namespace Bloomlings.Client.UI.Design
         public const string Wallet="navigation/game-wallet",NameRibbon="navigation/game-name",Plus="navigation/game-plus";
         public const string StoneWall="navigation/game-wall";
         public const string Console="navigation/game-console",Selected="navigation/game-nav-selected";
-        public static readonly Rgba ConsoleFill=Rgba.FromHex("#6E0B22");
+        // No colour behind the red plate (the owner, 2026-12-13): the backing only shields taps and drags.
+        public static readonly Rgba ConsoleFill=Rgba.Transparent;
         public static readonly TypeStyle Caption=new TypeStyle("type.shop.nav_caption",34,true,false,0,12);
         public static readonly TypeStyle ProfileName=new TypeStyle("type.shop.home_name",32,true,false,0,9);
         public static readonly Box[] Controls={new Box(48,109,460,516),new Box(561,109,974,516),new Box(1074,109,1487,516),new Box(36,565,431,946),new Box(466,611,999,914),new Box(1012,611,1515,915)};
@@ -54,8 +55,9 @@ namespace Bloomlings.Client.UI.Design
         public static Box NavCaption(Box button)=>ProfileGameDesign.In(button,.015f,.79f,.985f,.975f);
         /// <summary>The entire console is opaque, including gaps, side edges and the bottom safe-area inset.</summary>
         public static Box NavBacking(BottomNavRegions r,float width)=>new Box(0,r.Top,width,r.Bar.Bottom);
-        // Corner flowers overhang the lip; the wood face meets the opaque backing at the reserved menu top.
-        public static Box NavSurface(BottomNavRegions r,float width)=>new Box(0,r.Top-(r.Bar.Bottom-r.Top)*.09f,width,r.Bar.Bottom+r.W*.01f);
+        // The red plate (the owner, 2026-12-13: "don't make it so tall") hugs the places: a little above their top and a little
+        // below the safe bottom; under it the screen shows.
+        public static Box NavSurface(BottomNavRegions r,float width)=>new Box(r.W*.008f,r.Top-r.W*.03f,width-r.W*.008f,r.Safe.Bottom+r.W*.012f);
         public static Box NavDivider(BottomNavRegions r,int index)
         {
             return new Box(r.PlaceBoxes[index].Left-r.W*.001f,r.Top+r.W*.035f,r.PlaceBoxes[index].Left+r.W*.001f,r.Safe.Bottom-r.W*.025f);

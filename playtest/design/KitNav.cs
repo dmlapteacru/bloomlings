@@ -23,9 +23,10 @@ namespace Bloomlings.Playtest.Design
         {
             p.Mark("ui.nav.bar");p.Mark("ui.nav.medallion");p.Mark("ui.nav.illustrations");
             Box backing=GameNavigationDesign.NavBacking(r,p.Width);
-            p.FillRound(backing,0,GameNavigationDesign.ConsoleFill);
+            Box surface=GameNavigationDesign.NavSurface(r,p.Width);
+            // Nothing is filled behind the plate (the owner, 2026-12-13): round it and under it the screen shows.
             var panelBorder=GameNavigationDesign.NavBorders(GameNavigationDesign.Console);
-            SlicedSprite(p,GameNavigationDesign.Console,GameNavigationDesign.NavSurface(r,p.Width),panelBorder.X,panelBorder.Y);
+            SlicedSprite(p,GameNavigationDesign.Console,surface,panelBorder.X,panelBorder.Y);
             p.BlockInput(backing);
             // The owner's red menu of 2026-12-13 has no dividers between its places.
             for(int i=0;i<r.Places.Count;i++)

@@ -470,7 +470,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the Level plaque and the win's sign (rough plank), Home's bubble planks. Slots `ui.skin.*`; Unity keeps the old look.
   The bottom menu's plate is red since the owner's word of 2026-12-13: the selected tile's rim and face, only red
   (`Navigation/red-console-v2.png`, `tools/navigation/red_console.py`; nine-slice 25%, no dividers; the green selected tile
-  stays), in both builds.
+  stays), in both builds; it hugs the places (`NavSurface`: no longer down to the screen's bottom) with nothing filled behind it.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with
