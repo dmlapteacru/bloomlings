@@ -2431,24 +2431,26 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P0994",
-   "title": "Пень с карамельной сердцевиной",
-   "N": 978,
+   "picture": "P0933",
+   "title": "Тюленёнок в шарфе из водоросли",
+   "N": 921,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 2,
-   "P": 26,
+   "hidden": 1,
+   "P": 24,
    "tried": [
     "P0948",
     "P0953",
     "P1009",
     "P1011",
     "P0965",
-    "P0299"
+    "P0299",
+    "P0994",
+    "P0934"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0299",
-   "swaps": 4
+   "swappedFrom": "P0934",
+   "swaps": 6
   },
   {
    "level": 224,
@@ -2456,23 +2458,26 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1086",
-   "title": "Жёлтая бетономешалка",
-   "N": 606,
+   "picture": "P1095",
+   "title": "Керамический колокольчик с бантом",
+   "N": 580,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
-   "hidden": 2,
+   "hidden": 1,
    "P": 18,
    "tried": [
     "P1087",
     "P1127",
     "P1125",
     "P1096",
-    "P1156"
+    "P1156",
+    "P1086",
+    "P0007",
+    "P1117"
    ],
    "wantLoss": true,
-   "swappedFrom": "P1156",
-   "swaps": 3
+   "swappedFrom": "P1117",
+   "swaps": 6
   },
   {
    "level": 225,
@@ -2514,23 +2519,25 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P1019",
-   "title": "Заводная пробка на пружинах",
-   "N": 959,
+   "picture": "P0988",
+   "title": "Обруч с садовым рассветом",
+   "N": 905,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 1,
-   "P": 25,
+   "P": 24,
    "tried": [
     "P0299",
     "P0390",
     "P0326",
     "P0396",
-    "P0948"
+    "P0948",
+    "P1019",
+    "P1009"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0948",
-   "swaps": 3,
+   "swappedFrom": "P1009",
+   "swaps": 5,
    "relaxed": [
     "pack"
    ]
@@ -2693,23 +2700,26 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0396",
-   "title": "Деревянный кубик льда",
-   "N": 863,
+   "picture": "P0299",
+   "title": "Лес в спичечном коробке",
+   "N": 957,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Обмен свойствами предметов",
-   "hidden": 1,
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 2,
    "P": 24,
    "tried": [
     "P0934",
     "P0076",
     "P0390",
     "P1009",
-    "P0326"
+    "P0326",
+    "P0396",
+    "P0960",
+    "P1011"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0326",
-   "swaps": 3
+   "swappedFrom": "P1011",
+   "swaps": 6
   },
   {
    "level": 238,
@@ -2868,23 +2878,29 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P0076",
-   "title": "Паровозик",
-   "N": 906,
+   "picture": "P1009",
+   "title": "Витрина трёх больших росинок",
+   "N": 974,
    "band": "800–1200",
-   "pack": "batch-0061",
-   "hidden": 0,
-   "P": 24,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 28,
    "tried": [
     "P0960",
     "P0299",
     "P0994",
     "P1017",
-    "P0035"
+    "P0035",
+    "P0076",
+    "P0326",
+    "P0396"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0035",
-   "swaps": 3
+   "swappedFrom": "P0396",
+   "swaps": 6,
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 249,

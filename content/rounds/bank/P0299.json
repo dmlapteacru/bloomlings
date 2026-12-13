@@ -2267,7 +2267,11 @@
   },
   "Normal|links+hidden|regular": {
    "trap": true,
-   "offset": 0.69
+   "offset": 0.03,
+   "t": 0.62,
+   "cols": 4,
+   "quick": 0.55,
+   "at": "2026-12-13"
   },
   "Normal|links+latch+cells|regular": {
    "trap": true,
