@@ -16,6 +16,35 @@ for (int i = 0; i < args.Length; i++)
 }
 
 IReadOnlyList<PhysicsStage> stages = PhysicsItems.Stages;
+int slow = Array.IndexOf(args, "--slow");
+if (slow >= 0)
+{
+    // The casual bot's shots on every stage: what still moves 3.5 s into a shot.
+    for (int ss = 0; ss < stages.Count; ss++)
+    for (int seed = 1; seed <= 12; seed++)
+    {
+        var random = new Random(seed * 7919 + ss);
+        var g = new SlingshotPhysicsGame(stages, ss);
+        for (int n = 0; n < 40 && !g.StageCleared; n++)
+        {
+            var aim = SlingshotPhysicsBot.Casual(g, random);
+            g.AddAcorns(1);
+            g.Fire(SlingshotPhysicsBot.X, SlingshotPhysicsBot.Y, aim.Vx, aim.Vy);
+            int st = g.Steps;
+            while (g.Busy)
+            {
+                g.Advance(SlingshotPhysicsGame.Step);
+                if (g.Steps - st == 210)
+                {
+                    var moving = g.Items.Where(i => i.Moving && Math.Sqrt(i.Vx * i.Vx + i.Vy * i.Vy) > 0.08).ToList();
+                    if (moving.Count > 0 || g.Acorn != null)
+                        Console.WriteLine($"stage {ss + 1} seed {seed} shot {n + 1}: acorn {(g.Acorn != null ? "flying" : "gone")}; " + string.Join("; ", moving.Select(i => $"{i.Kind} at ({i.X:0.00},{i.Y:0.00}) v=({i.Vx:0.00},{i.Vy:0.00}) turn {i.Angle * 57.3:0}")));
+                }
+            }
+        }
+    }
+    return;
+}
 int trace = Array.IndexOf(args, "--trace");
 if (trace >= 0)
 {

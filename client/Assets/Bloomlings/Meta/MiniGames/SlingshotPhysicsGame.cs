@@ -204,8 +204,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public const float CalmSpeed = 0.08f, FreezeSpeed = 0.6f;
 
-        /// <summary>The acorn is gone this long after its launch even if it is still on the page.</summary>
-        public const float AcornLifeSeconds = 3f;
+        /// <summary>The acorn is gone this long after its launch even if it is still on the page, or once it has struck something and slowed under <see cref="SpentSpeed"/>.</summary>
+        public const float AcornLifeSeconds = 3f, SpentSpeed = 1.5f;
 
         /// <summary>The time between two hits (or two thuds) on one item: one impact is one hit, however many steps its contact lasts.</summary>
         public const float HitCooldown = 0.15f;
@@ -233,6 +233,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private SolverIterations _iterations = new SolverIterations { VelocityIterations = 10, PositionIterations = 8, TOIVelocityIterations = 8, TOIPositionIterations = 20, AutoClearForces = true };
         private World _world = new World();
         private Body? _acorn;
+        private bool _acornTouched;
         private float _accumulator;
         private float _shotStart;
         private float _calmFor;
@@ -349,6 +350,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _hits.Clear();
             _thuds.Clear();
             AcornPop = null;
+            _acornTouched = false;
             _accumulator = 0f;
             _calmFor = 0f;
             _shotStart = Time;
@@ -640,8 +642,10 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return false;
             }
 
+            // Its middle's speed, or its rim's as it turns.
             Vector2 v = item.Body.LinearVelocity;
-            return (v.X * v.X) + (v.Y * v.Y) > speed * speed || Math.Abs(item.Body.AngularVelocity) > speed * 2f;
+            float rim = Math.Abs(item.Body.AngularVelocity) * Math.Max(item.Width, item.Height) / 2f;
+            return (v.X * v.X) + (v.Y * v.Y) > speed * speed || rim > speed;
         }
 
         /// <summary>One fixed step: the world moves, impacts are counted, broken items go, and the shot's end is checked.</summary>
@@ -658,11 +662,12 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private void AfterStep()
         {
-            // The acorn is spent once it left the page or lived its time.
+            // The acorn is spent once it left the page, lived its time, or came to rest on what it struck.
             if (_acorn != null)
             {
                 Vector2 a = _acorn.Position;
-                if (a.Y < FloorY - 1f || a.X < LeftBound - 1f || a.X > RightBound + 1f || Time - _shotStart > AcornLifeSeconds)
+                bool resting = _acornTouched && _acorn.LinearVelocity.LengthSquared() < SpentSpeed * SpentSpeed;
+                if (resting || a.Y < FloorY - 1f || a.X < LeftBound - 1f || a.X > RightBound + 1f || Time - _shotStart > AcornLifeSeconds)
                 {
                     _world.Remove(_acorn);
                     _acorn = null;
@@ -829,6 +834,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             float approach = Approach(contact, a, b, out Vector2 point);
             if (a == _acorn || b == _acorn)
             {
+                _acornTouched = true;
                 PhysicsItem? target = a == _acorn ? ib : ia;
                 if (target == null || target.Hp <= 0)
                 {

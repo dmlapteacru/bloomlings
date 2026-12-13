@@ -135,7 +135,10 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public float Restitution { get; }
 
-        /// <summary>How fast its spin dies away: round items roll to a stop instead of rolling forever.</summary>
+        /// <summary>
+        /// How fast its spin dies away: a round item's speed halves in about 2 / this seconds as it rolls (its spin's damping
+        /// reaches its roll through friction), so it rolls off an end or stops within a second or two, never for ever.
+        /// </summary>
         public float AngularDamping { get; }
 
         public PhysicsStrength Strength => PhysicsItems.StrengthOf(Material);
@@ -220,14 +223,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.46f, 0.38f, 1, 0.9f, 0.4f, 0.05f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Plate, 'p', PhysicsMaterial.Porcelain, PhysicsShape.Box, PhysicsFall.Slider, 0.96f, 0.14f, 0f, 1, 0.9f, 0.3f, 0.05f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Pot, 'c', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.74f, 0.84f, 0.46f, 2, 1.6f, 0.65f, 0.02f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Jug, 'o', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Roller, 0.74f, 0.74f, 0f, 2, 1.6f, 0.6f, 0.04f, 0.8f),
+            new PhysicsItemSpec(PhysicsItemKind.Jug, 'o', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Roller, 0.74f, 0.74f, 0f, 2, 1.6f, 0.6f, 0.04f, 2.5f),
             new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.84f, 0f, 3, 1.6f, 0.7f, 0.06f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Plank, '=', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Beam, 1f, PlankHeight, 0f, 2, 1.2f, 0.6f, 0.06f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Wedge, '^', PhysicsMaterial.Wood, PhysicsShape.Triangle, PhysicsFall.Tippy, 0.9f, 0.6f, 0f, 2, 1.2f, 0.7f, 0.06f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Barrel, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 3, 1.6f, 0.6f, 0.06f, 0.8f),
+            new PhysicsItemSpec(PhysicsItemKind.Barrel, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 3, 1.6f, 0.6f, 0.06f, 2.5f),
             new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Box, PhysicsFall.Tippy, 0.46f, 0.62f, 0f, 2, 0.7f, 0.3f, 0.35f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Stone, 's', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.86f, 0.56f, 0.12f, 3, 4f, 0.8f, 0f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1, 0.9f, 0.5f, 0.25f, 0.4f),
+            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1, 0.9f, 0.5f, 0.25f, 2f),
         };
 
         /// <summary>Every kind, in the enum's order.</summary>
