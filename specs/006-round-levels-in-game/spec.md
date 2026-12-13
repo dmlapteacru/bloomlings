@@ -319,7 +319,7 @@ owner sees the same behaviour as in the playtest app.
 - **FR-044**: When Auto starts, the whole HUD MUST disappear and leave the board. The normal speed-up control stays
   available until then.
 - **FR-045**: The first introduction of each mechanic with a card (hidden pods, links, bridge, the latch since FR-068, the
-  channel since FR-069 and the shutters since FR-070) MUST show
+  channel since FR-069, the shutters since FR-070 and the repair since FR-071) MUST show
   its explanation popup. The second introduction shows a short reminder. Hidden cells (FR-066) have no popup at all (the
   owner, 2026-11-01: the player sees the «?» and the cells reveal by themselves). A hidden pod that has just revealed glows
   briefly.
@@ -555,6 +555,31 @@ owner sees the same behaviour as in the playtest app.
     color and a count", "Clear the shown cubes to break the crate open", "Every cube of that color counts, anywhere on the
     board"; `RoundIntroPicture.Shutters`, a small board looping the count and the opening); its second (L123) a short
     reminder.
+- **FR-071** (Twig's repair of the fifth place, rules 17 §8 «Twig Ремонт пятого места», §9: introduced on L201 and L203;
+  the owner's wave plan of 2026-12-13, look B «место заколочено досками крест-накрест»; the reference contract is
+  `tools/rounds/README.md` "Repair"):
+  - Data: a round level MAY carry `repair` = `{code, count}` (`mechanics` then includes `"repair"`; `capacity` stays 5,
+    the full row): `code` the exact material whose work counts, `count` ≥ 1 units of it. Validation MUST refuse a code
+    with no cells on the board, a count above its cells, and a count the flood of `ObjectsBlocked` can never reach. Doses
+    (17 §8: Normal 10–20 %, Hard 20–35 %, Super Hard 30–45 % of the material's work, multiples of 5, at least 5; repaired
+    by 60 % W on the saved solution) are the generator's. Absent means none.
+  - Rules: the level starts with four places; the fifth is broken. Work done of the material = its start cells − its
+    cells now (a courier's clear or a Bloom Burst cell), so the repair follows from the board. At the first moment that
+    reaches `count` a place is added at the right end of the row: event `repair` (`<µs> repair slot=<s>`, `s` = 4 without
+    boosters) at the time of that clear, right after its clear line and the shutters it opens, before its cell reveals. No
+    tap and no free place are needed: it may come with all four places full, and no pod moves. Five places to the end. A
+    full four with no work that can reach the count is a jam, as any full row. The count still shown is `count − done`, 0
+    once repaired (`RoundState.RepairLeft`, the reference's `repairLeft`/`view`); `RoundState.Broken` says whether the
+    fifth is still broken. The signature tells four places from five by `slots`; a restored snapshot keeps its places and
+    is refused when they disagree with the board. A level without a repair plays byte-identically.
+  - Boosters: no booster repairs the place. Bloom Burst's cells of the material count, so the burst may repair it (right
+    after its shutter openings, before its cell reveals). Extra Slot while the fifth is still broken adds its place at
+    the right end of the four (five places, the broken one still drawn after them), and the repair then adds the sixth.
+  - Look (the owner's choice B of 2026-12-13, `product/previews/repair-place-2026-12-13/`): the fifth place boarded up
+    with two crossed planks, a tag of the counted material with the count still to go, sparks of the material flying to
+    it at each counted cube; at `repair` Twig comes, hammers and the planks fall off. Presentation only; the duration of
+    the repair animation is still the owner's to confirm (1.9 s on the mock).
+  - Popup: its first meeting (L201) shows an explanation card, its second (L203) a short reminder.
 
 **Transfer path**
 

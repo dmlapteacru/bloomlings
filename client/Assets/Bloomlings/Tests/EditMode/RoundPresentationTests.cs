@@ -787,7 +787,7 @@ namespace Bloomlings.Client.Tests
             RoundIntroCard? latchAgain = RoundIntroCards.For(new RoundIntroduction("latch", true));
             Assert.That(latchAgain!.Kind, Is.EqualTo(RoundIntroKind.Reminder));
             Assert.That(latchAgain.Id, Is.EqualTo("round.intro.latch.reminder"));
-            Assert.That(RoundIntroCards.Mechanics, Is.EqualTo(new[] { "hidden", "links", "bridge", "latch", "canal", "shutters" }));
+            Assert.That(RoundIntroCards.Mechanics, Is.EqualTo(new[] { "hidden", "links", "bridge", "latch", "canal", "shutters", "repair" }));
 
             // the water channel (L101, L103) and the wooden shutters (L121, L123), 17 §9
             RoundIntroCard? canal = RoundIntroCards.For(new RoundIntroduction("canal", false));
@@ -798,6 +798,12 @@ namespace Bloomlings.Client.Tests
             Assert.That(shutters!.Picture, Is.EqualTo(RoundIntroPicture.Shutters));
             Assert.That(shutters.LineKeys.Count, Is.EqualTo(3));
             Assert.That(RoundIntroCards.For("shutters", true)!.LineKeys.Count, Is.EqualTo(1));
+
+            // Twig's repair of the fifth place (L201, L203; FR-071)
+            RoundIntroCard? repair = RoundIntroCards.For(new RoundIntroduction("repair", false));
+            Assert.That(repair!.Picture, Is.EqualTo(RoundIntroPicture.Repair));
+            Assert.That(repair.LineKeys.Count, Is.EqualTo(3));
+            Assert.That(RoundIntroCards.For("repair", true)!.Id, Is.EqualTo("round.intro.repair.reminder"));
             Assert.That(RoundIntroCards.For((RoundIntroduction?)null), Is.Null);
 
             // hidden cells (L51, L53) open with no card at all (the owner, 2026-11-01)

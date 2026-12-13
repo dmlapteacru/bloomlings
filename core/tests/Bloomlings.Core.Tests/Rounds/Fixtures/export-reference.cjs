@@ -36,6 +36,11 @@
 // middle, counting the material with the most cells outside it, a quarter of them) with the solver's route. Each case has
 // the same solution, timed, random (40 games) and solver entries as the latch cases, and the solution's channel and
 // shutter lines with the line before each (the small levels: the whole canonical log).
+// Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», 2026-12-13), under `repairs`: the small level of
+// tools/rounds/test/repair.test.mjs (four places at the start; the count reached with all four full, on A, on D) with
+// hand routes, and placed levels L5, L13 and L28 given a repair by a fixed rule (the material with the most cells, a
+// sixth of them rounded down to a multiple of 5, at least 5; the level then has no capacity) with the solver's route.
+// Each case has the same entries as the shutter cases; its marks are the repair lines with the line before each.
 // Times are the reference's milliseconds × 1000, rounded (all of them are whole milliseconds here).
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -83,6 +88,8 @@ class Log {
       // water channel and shutters (17 §8, 2026-11-05)
       else if (e.type === 'channelReady') this.lines.push(`${at} channelReady`);
       else if (e.type === 'shutterOpen') this.lines.push(`${at} shutterOpen shutter=${e.shutter}`);
+      // Twig's repair (17 §8, 2026-12-13)
+      else if (e.type === 'repair') this.lines.push(`${at} repair slot=${e.slot}`);
       else throw Error('unknown event ' + e.type);
     }
   }
@@ -159,7 +166,7 @@ function solverRoute(level, budget) {
   catch (e) { if (e !== 0) throw e; return { win: null, route: null, nodes: n }; }
 }
 
-const definitionOf = d => ({ w: d.w, h: d.h, rowsBottomFirst: d.rowsBottomFirst, entries: d.entries, capacity: d.capacity, pods: d.pods, tray: d.tray,
+const definitionOf = d => ({ w: d.w, h: d.h, rowsBottomFirst: d.rowsBottomFirst, entries: d.entries, ...(d.repair ? { repair: { material: d.repair.material, count: d.repair.count } } : { capacity: d.capacity }), pods: d.pods, tray: d.tray,
   ...(d.hero ? { hero: d.hero } : {}), ...(d.hiddenCells ? { hiddenCells: d.hiddenCells } : {}),
   ...(d.latches ? { latches: d.latches.map(l => ({ column: l.column, depth: l.depth, key: l.key })) } : {}),
   ...(d.channel ? { channel: { spring: d.channel.spring, exits: d.channel.exits.map(e => ({ cell: e.cell, route: e.route.slice(), rideUs: e.rideUs })) } } : {}),
@@ -293,7 +300,7 @@ function objectCase(name, d, route, full) {
   route = route || sv.route;
   const sol = solution(d, route), games = [];
   for (let i = 0; i < 40; i++) games.push(randomGame(d, 1 * 7919 + i * 104729 + 1));
-  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
+  const marks = []; sol.lines.forEach((l, i) => { if (/ (channelReady|channelOpen|shutterOpen|repair)( |$)/.test(l)) marks.push(sol.lines[i - 1] || '', l); });
   return { name, definition: d, route, marks, ...(full ? { lines: sol.lines } : {}),
     solution: { windows: sol.windows, outcome: sol.outcome, endUs: sol.endUs, finalSignature: sol.finalSignature },
     timed: timed(d, route), random: { seedBase: 1, runs: games.length, wins: games.reduce((a, g) => a + g[1], 0), games },
@@ -333,6 +340,26 @@ async function shutterCases() {
   for (const n of [5, 13, 28]) { const base = definitionOf(placedDefinition(n)); cases.push(objectCase(`L${String(n).padStart(4, '0')}+shutter`, { ...base, shutters: pickShutter(base) }, null, false)); }
   return cases;
 }
+// a repair by a fixed rule: the material with the most cells, a sixth of them rounded down to a multiple of 5 (at least 5)
+function pickRepair(d) {
+  const grid = d.rowsBottomFirst.join(''), n = {};
+  for (const c of grid) if (R.CHANNELS.includes(c)) n[c] = (n[c] || 0) + 1;
+  const material = Object.keys(n).sort((a, b) => n[b] - n[a] || (a < b ? -1 : 1))[0];
+  return { material, count: Math.max(5, Math.floor(n[material] / 6 / 5) * 5) };
+}
+async function repairCases() {
+  const L = await import(path.join(repo, 'tools/rounds/lib.mjs')), tap = pod => ({ type: 'tap', pod });
+  const b = L.boardOf({ id: 'T', title: 't', rows: ['#######', '#CCCCC#', '#CDDDC#', '#CCCCC#', 'AAAAAAA', 'AAAAAAA'] });
+  const toy = (count, material) => ({ w: b.w, h: b.h, rowsBottomFirst: b.rowsBottomFirst, entries: b.entries, repair: { material, count },
+    pods: [{ color: 'A', count: 14 }, { color: 'D', count: 2 }, { color: 'D', count: 1 }, { color: 'C', count: 6 }, { color: 'C', count: 6 }], tray: [[0], [1, 2], [3], [4]] });
+  const cases = [
+    objectCase('small', toy(10, 'A'), [tap(1), tap(2), tap(3), tap(0), tap(4)], true),
+    objectCase('small-early', toy(5, 'A'), [tap(0), tap(3), tap(4), tap(1), tap(2)], true),
+    objectCase('small-D', toy(3, 'D'), [tap(0), tap(3), tap(4), tap(1), tap(2)], true),
+  ];
+  for (const n of [5, 13, 28]) { const base = definitionOf(placedDefinition(n)); delete base.capacity; cases.push(objectCase(`L${String(n).padStart(4, '0')}+repair`, { ...base, repair: pickRepair(base) }, null, false)); }
+  return cases;
+}
 
 const out = {
   format: 'bloomlings-round-reference-1',
@@ -363,6 +390,7 @@ cellCases().then(async cases => {
   for (const c of out.latches) console.error(`${c.name}: ${c.latchedAtStart.length} closed at the start, ${c.opens.length / 2} opened, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.nodes} nodes`);
   out.channels = await channelCases();
   out.shutters = await shutterCases();
-  for (const c of [...out.channels, ...out.shutters]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
+  out.repairs = await repairCases();
+  for (const c of [...out.channels, ...out.shutters, ...out.repairs]) console.error(`${c.name}: ${c.marks.length / 2} channel/shutter lines, ${c.solution.outcome}, random ${c.random.wins}/${c.random.runs}, solver ${c.solver.win} ${c.solver.nodes} nodes`);
   fs.writeFileSync(path.join(__dirname, 'reference-rounds.json'), JSON.stringify(out) + '\n');
 });

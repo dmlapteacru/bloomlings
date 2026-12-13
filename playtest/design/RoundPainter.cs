@@ -100,10 +100,10 @@ namespace Bloomlings.Playtest.Design
         public static LayoutCache Layout(IPainter p, RoundLevelScreen s, bool hasBoosters, bool hasBadge)
         {
             LayoutCache cache = Caches.GetValue(s, _ => new LayoutCache());
-            var key = (p.Width, p.Height, p.Insets, s.Animator.PlaceCount, hasBoosters, hasBadge);
+            var key = (p.Width, p.Height, p.Insets, s.Animator.RowPlaces, hasBoosters, hasBadge);
             if (cache.Regions == null || !cache.Key.Equals(key))
             {
-                ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(p.Width, p.Height, p.Insets, Math.Max(1, s.Round.Tray.Count), s.Animator.PlaceCount, hasBoosters, hasBadge);
+                ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(p.Width, p.Height, p.Insets, Math.Max(1, s.Round.Tray.Count), s.Animator.RowPlaces, hasBoosters, hasBadge);
                 RoundBoardLayout board = RoundBoardLayout.In(r, s.Round);
                 cache.Key = key;
                 cache.Regions = ScreenLayout.AlignRound(r, board.Outer);
@@ -197,6 +197,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushAlpha(hud);
                 LevelScreen.TrayPanel(p, r);
                 Places(p, s, cache);
+                RepairOver(p, s, cache);
                 MockOverPlaces?.Invoke(p, s, cache.Regions.Slots);
                 if (boosters)
                 {
@@ -757,12 +758,30 @@ namespace Bloomlings.Playtest.Design
             }
 
             long now = s.Play.ClockUs;
+            int repair = a.RepairPlace;
+            if (repair >= count && repair < r.Slots.Count)
+            {
+                // The broken fifth place the rules do not hold yet (17 §8, FR-071), at the row's right.
+                Kit.RepairPlace(p, r.Slots[repair], -1f);
+            }
+
             for (int k = 0; k < count; k++)
             {
                 Box plate = r.Slots[k];
                 if (MockPlace != null && MockPlace(p, s, k, plate))
                 {
                     continue;
+                }
+
+                if (k == repair)
+                {
+                    // Repaired by the rules, its repair still playing: the planks pop off before it takes a pod.
+                    float q = RepairLook.Progress(a.RepairSince());
+                    if (q >= 0f && a.PodIn(k) < 0)
+                    {
+                        Kit.RepairPlace(p, plate, q);
+                        continue;
+                    }
                 }
 
                 bool extra = k >= RoundRules.Capacity;
@@ -819,6 +838,25 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The side face's step of a pod or place at <paramref name="box"/>, by its distance from the screen's middle (constitution 1.2.0 VII).</summary>
+
+        private static readonly List<Box> RepairSparkBoxes = new List<Box>();
+
+        /// <summary>Twig's repair over the places (17 §8, FR-071): the tag, the counted cubes' sparks, and Twig with his hammer while it plays.</summary>
+        private static void RepairOver(IPainter p, RoundLevelScreen s, LayoutCache cache)
+        {
+            RoundAnimator a = s.Animator;
+            int place = a.RepairPlace;
+            if (place < 0 || place >= cache.Regions.Slots.Count)
+            {
+                return;
+            }
+
+            Box plate = cache.Regions.Slots[place];
+            RoundMaterial material = RoundMaterial.Of(a.Level.Repair!.Code);
+            RepairLook.Sparks(a, plate, cache.Board, RepairSparkBoxes);
+            Kit.RepairSparks(p, material, RepairSparkBoxes);
+            Kit.RepairOver(p, plate, material, a.RepairLeft, RepairLook.SinceCount(a), RepairLook.Progress(a.RepairSince()), s.Symbols);
+        }
 
         /// <summary>The materials with a cube in reach now (a place whose material has none waits, greyed).</summary>
         private static void ReachableMaterials(RoundTimeline t, bool[] into)
@@ -1336,6 +1374,32 @@ namespace Bloomlings.Playtest.Design
                     float open = RoundIntroShutters.Open(since);
                     IntroCubes(p, look.Board, cell => Gone(look.Counted, cell, gone), look.Look, open);
                     Kit.ShutterOver(p, look.Look, look.Board, null, RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(since), open, since, false);
+                    break;
+                }
+
+                case RoundIntroPicture.Repair:
+                {
+                    // Twig's repair of the fifth place (17 §8, FR-071; the owner's look B of 2026-12-13): the tag counts the amber
+                    // cubes as they go, then Twig hammers and the planks pop off, in a loop.
+                    RoundIntroRepair look = RoundIntroRepair.In(area);
+                    int gone = RoundIntroRepair.Gone(since);
+                    float q = RoundIntroRepair.Progress(since);
+                    IntroCubes(p, look.Board, cell => Gone(look.Counted, cell, gone));
+                    for (int k = 0; k < look.Plates.Count - 1; k++)
+                    {
+                        Kit.SlotPlate(p, look.Plates[k], SlotPlateState.Empty);
+                    }
+
+                    if (q >= 1f)
+                    {
+                        Kit.SlotPlate(p, look.Broken, SlotPlateState.Empty);
+                        break;
+                    }
+
+                    Kit.RepairPlace(p, look.Broken, q);
+                    look.Sparks(since, RepairSparkBoxes);
+                    Kit.RepairSparks(p, RoundIntroRepair.Material, RepairSparkBoxes);
+                    Kit.RepairOver(p, look.Broken, RoundIntroRepair.Material, RoundIntroRepair.Count - gone, RoundIntroRepair.SinceCount(since), q, false);
                     break;
                 }
 

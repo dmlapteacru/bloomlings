@@ -47,6 +47,7 @@ next command, or to the end) are hashed together with SHA-256.
 | channelReady | `t channelReady` (the Drop water channel, rules 17 §8, 2026-11-05, spec 006 FR-069: its spring was reached by an open path from an active entry for the first time; at the time of the clear or bridge that reached it, after that change's cellReveal and latchOpen lines; never at the start) |
 | channelOpen | `t channelOpen exit=<i>` (the command `channel exit=<i>`'s own line at the commit's time; `i` indexes `board.channel.exits`; the cellReveal and latchOpen lines the new entry causes follow at that time) |
 | shutterOpen | `t shutterOpen shutter=<i>` (the wooden shutters, rules 17 §8, 2026-11-05, spec 006 FR-070: `i` indexes `board.shutters`; at the time of the clear that made the work of its material reach its count, right after that clear's line and before its cellReveal lines; several in increasing order) |
+| repair | `t repair slot=<s>` (Twig's repair of the fifth place, rules 17 §8, 2026-12-13, spec 006 FR-071: the clear that made the work of its material reach its count, at its time, right after that clear's line and its shutterOpen lines, before its cellReveal lines; `s` the added place, 4) |
 | depart | `t depart id=<j> pod=<p> cell=<c> arrive=<µs> clear=<µs> done=<µs> route=<len>` (a route that starts at the chosen channel exit includes its ride twice: `arrive` = start + ride + walk, `done` = clear + walk back + ride) |
 | arrive | `t arrive id=<j>` |
 | clear | `t clear id=<j> cell=<c>` |
@@ -71,6 +72,7 @@ The reference's `signature(state)` string, extended with the timeline:
   `…|revealed|bridge|channel|status|now|steps`; whether its spring is reached follows from the board and the choice.
 - shutters add nothing: a shutter is open exactly when the work done of its material (its start cells minus its cells on
   the board) is at least its count, so it follows from `board`.
+- the repair adds nothing: a repair level has four `slots` until the repair and five after it, so the places tell it.
 
 The signature is hashed with SHA-256.
 

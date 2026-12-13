@@ -501,7 +501,14 @@ C# port follows:
   `core/src/Bloomlings.Content/Schemas/`); `conformance.mjs engineLevel` turns it back into the engine's `repair` without a
   capacity. The pilot (`tools/gameplay-pilot-v12`) plays neither the channel nor the shutters nor the repair: the owner
   samples such levels on the playtest APK.
-- *Not yet*: the C# port and the reference fixture's repair cases.
+- *C#* (spec 006 FR-071): `RoundRepair` on `RoundLevel`, `RoundState.Broken` / `RepairLeft`, `RoundRules.RepairPlace` after the
+  shutters in the clear and in Bloom Burst, the event line `repair slot=<s>`, `RoundTimeline.Restore` refusing places that
+  disagree with the board, `RoundLevelValidator` (counts, introduction 201/203, the material reachable), `RoundJson`. While
+  broken, Extra Slot appends its own place (still broken) and the repair adds the sixth. The reference fixture's `repairs`
+  (a toy board three ways, and L5, L13, L28 with a repair) are replayed by `RoundRepairTests`.
+- *Look* (the owner's B of 2026-12-13, boarded up with crossed planks): the kit's `RepairLook`, the playtest's `Kit.RepairPlace` /
+  `Kit.RepairOver`, Unity's `RepairView`; the introduction card on L201/L203 (`RoundIntroCards.Repair`, its picture
+  `RoundIntroRepair`); preview frames 284–288 on a dev level (Level 7's owl shown as Level 201).
 
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,
@@ -660,7 +667,7 @@ level (`objectsOf`) and refuses a recipe that does not match them.
 
 The engine plays hidden pods, linked pairs, the bridge, hidden cells, the latch with its acorn key, the water channel and
 the wooden shutters (the last two since 2026-11-05, rules and game port only: the builder, the pilot and the look come
-next). Repair, bud, seed, well and stacks need engine and pilot work first (`SUPPORTED` in `lib.mjs` lists what the
+next). Bud, seed, well and stacks need engine and pilot work first (`SUPPORTED` in `lib.mjs` lists what the
 builder builds). The search behind the saved
 solution assumes each action's work settles before the next. A search that runs out of budget means "not checked",
 never "impossible".

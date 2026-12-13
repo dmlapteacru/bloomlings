@@ -536,6 +536,11 @@ round.intro.shutters.1,A crate hides some cubes. Its tag shows a color and a cou
 round.intro.shutters.2,Clear the shown cubes to break the crate open
 round.intro.shutters.3,"Every cube of that color counts, anywhere on the board"
 round.intro.shutters.reminder,Remember: clear cubes of the tag's color to break the crate open
+round.intro.repair.title,The fifth place
+round.intro.repair.1,"This level starts with four places, the fifth is boarded up"
+round.intro.repair.2,Its tag shows a color and a count. Clear that many cubes of that color
+round.intro.repair.3,"Then Twig repairs the place, and you have five places to the end"
+round.intro.repair.reminder,Remember: clear cubes of the tag's color and Twig repairs the fifth place
 round.channel_not_ready,Clear the way to the spring first
 round.soon.title,New levels soon
 round.soon.body,"You have played all {0} levels. New levels are on the way, come back soon!"
