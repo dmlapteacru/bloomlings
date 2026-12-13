@@ -2034,21 +2034,22 @@
    "intro": null,
    "recipe": "links",
    "slot": "regular",
-   "picture": "P0960",
-   "title": "Призма, выпускающая лепестки",
-   "N": 992,
+   "picture": "P1017",
+   "title": "Папоротник-гармошка из ткани",
+   "N": 1180,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
-   "P": 24,
+   "P": 30,
    "tried": [
     "P1027",
     "P0959",
     "P0948",
-    "P0934"
+    "P0934",
+    "P0960"
    ],
-   "swappedFrom": "P0934",
-   "swaps": 2
+   "swappedFrom": "P0960",
+   "swaps": 3
   },
   {
    "level": 203,
@@ -2306,22 +2307,23 @@
    "intro": null,
    "recipe": "repair+links",
    "slot": "regular",
-   "picture": "P0299",
-   "title": "Лес в спичечном коробке",
-   "N": 957,
+   "picture": "P1009",
+   "title": "Витрина трёх больших росинок",
+   "N": 974,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 2,
-   "P": 24,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 28,
    "tried": [
     "P1017",
     "P0984",
     "P0302",
-    "P0035"
+    "P0035",
+    "P0299"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0035",
-   "swaps": 2,
+   "swappedFrom": "P0299",
+   "swaps": 3,
    "relaxed": [
     "pack"
    ]
@@ -2332,21 +2334,26 @@
    "intro": null,
    "recipe": "shutters+links",
    "slot": "regular",
-   "picture": "P0294",
-   "title": "Айсберг в вафельном рожке",
-   "N": 828,
+   "picture": "P0948",
+   "title": "Колпак с садовым вихрем",
+   "N": 886,
    "band": "700–900",
-   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
-   "hidden": 1,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 2,
    "P": 24,
    "tried": [
     "P0096",
     "P0038",
-    "P0327"
+    "P0327",
+    "P0294",
+    "P0062"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0327",
-   "swaps": 1
+   "swappedFrom": "P0062",
+   "swaps": 3,
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 219,
@@ -2423,21 +2430,23 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P1011",
-   "title": "Зубик в плаще из лепестка",
-   "N": 1125,
+   "picture": "P0299",
+   "title": "Лес в спичечном коробке",
+   "N": 957,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 1,
-   "P": 30,
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
+   "hidden": 2,
+   "P": 24,
    "tried": [
     "P0948",
     "P0953",
-    "P1009"
+    "P1009",
+    "P1011",
+    "P0965"
    ],
    "wantLoss": true,
-   "swappedFrom": "P1009",
-   "swaps": 1
+   "swappedFrom": "P0965",
+   "swaps": 3
   },
   {
    "level": 224,
@@ -2445,21 +2454,23 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1096",
-   "title": "Оранжевый дорожный каток",
-   "N": 628,
+   "picture": "P1086",
+   "title": "Жёлтая бетономешалка",
+   "N": 606,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 2,
-   "P": 19,
+   "P": 18,
    "tried": [
     "P1087",
     "P1127",
-    "P1125"
+    "P1125",
+    "P1096",
+    "P1156"
    ],
    "wantLoss": true,
-   "swappedFrom": "P1125",
-   "swaps": 1
+   "swappedFrom": "P1156",
+   "swaps": 3
   },
   {
    "level": 225,
@@ -2501,21 +2512,26 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P0396",
-   "title": "Деревянный кубик льда",
-   "N": 863,
+   "picture": "P1019",
+   "title": "Заводная пробка на пружинах",
+   "N": 959,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Обмен свойствами предметов",
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 1,
-   "P": 24,
+   "P": 25,
    "tried": [
     "P0299",
     "P0390",
-    "P0326"
+    "P0326",
+    "P0396",
+    "P0948"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0326",
-   "swaps": 1
+   "swappedFrom": "P0948",
+   "swaps": 3,
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 228,
@@ -2675,24 +2691,23 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1009",
-   "title": "Витрина трёх больших росинок",
-   "N": 974,
+   "picture": "P0396",
+   "title": "Деревянный кубик льда",
+   "N": 863,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 28,
+   "pack": "packs-0268-0467 · Обмен свойствами предметов",
+   "hidden": 1,
+   "P": 24,
    "tried": [
     "P0934",
     "P0076",
-    "P0390"
+    "P0390",
+    "P1009",
+    "P0326"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0390",
-   "swaps": 1,
-   "relaxed": [
-    "pack"
-   ]
+   "swappedFrom": "P0326",
+   "swaps": 3
   },
   {
    "level": 238,
@@ -2851,21 +2866,23 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P1017",
-   "title": "Папоротник-гармошка из ткани",
-   "N": 1180,
+   "picture": "P0076",
+   "title": "Паровозик",
+   "N": 906,
    "band": "800–1200",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 2,
-   "P": 30,
+   "pack": "batch-0061",
+   "hidden": 0,
+   "P": 24,
    "tried": [
     "P0960",
     "P0299",
-    "P0994"
+    "P0994",
+    "P1017",
+    "P0035"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0994",
-   "swaps": 1
+   "swappedFrom": "P0035",
+   "swaps": 3
   },
   {
    "level": 249,
@@ -2873,24 +2890,22 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0984",
-   "title": "Жёлтый патиссон-подушка",
-   "N": 961,
+   "picture": "P0996",
+   "title": "Пирожное-парашют для ягоды",
+   "N": 1027,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
-   "P": 25,
+   "P": 30,
    "tried": [
     "P0977",
     "P0934",
-    "P0038"
+    "P0038",
+    "P0984"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0038",
-   "swaps": 1,
-   "relaxed": [
-    "pack"
-   ]
+   "swappedFrom": "P0984",
+   "swaps": 2
   }
  ],
  "assignMissing": [],
