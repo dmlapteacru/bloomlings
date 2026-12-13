@@ -1,6 +1,6 @@
 {
   "catalog": {
-    "version": "economy-1-38656a0a1f2cf402",
+    "version": "economy-1-670463a686d8a45f",
     "cosmetics": {
       "frame.wood_ring": {
         "price": 0,
@@ -224,7 +224,7 @@
   "initialState": {
     "schemaVersion": 1,
     "ownerId": "alice",
-    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "catalogVersion": "economy-1-670463a686d8a45f",
     "revision": 0,
     "petals": 10000,
     "highestCompletedLevel": 100,
@@ -247,7 +247,7 @@
     "kind": "buy_cosmetic",
     "installationId": "fixture-phone",
     "sequence": 1,
-    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "catalogVersion": "economy-1-670463a686d8a45f",
     "itemId": "frame.bramble"
   },
   "read": {
@@ -255,7 +255,7 @@
     "code": "loaded",
     "consumed": false,
     "retryable": false,
-    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "catalogVersion": "economy-1-670463a686d8a45f",
     "catalog": {
       "cosmetics": {
         "frame.wood_ring": {
@@ -480,7 +480,7 @@
     "state": {
       "schemaVersion": 1,
       "ownerId": "alice",
-      "catalogVersion": "economy-1-38656a0a1f2cf402",
+      "catalogVersion": "economy-1-670463a686d8a45f",
       "revision": 0,
       "petals": 10000,
       "highestCompletedLevel": 100,
@@ -511,11 +511,11 @@
     "consumed": true,
     "retryable": false,
     "replayed": false,
-    "catalogVersion": "economy-1-38656a0a1f2cf402",
+    "catalogVersion": "economy-1-670463a686d8a45f",
     "state": {
       "schemaVersion": 1,
       "ownerId": "alice",
-      "catalogVersion": "economy-1-38656a0a1f2cf402",
+      "catalogVersion": "economy-1-670463a686d8a45f",
       "revision": 1,
       "petals": 9650,
       "highestCompletedLevel": 100,

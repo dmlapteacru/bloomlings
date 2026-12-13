@@ -41,9 +41,9 @@
       "type": "int"
     },
     "daily.reward.step3": {
-      "default": 40,
+      "default": 0,
       "max": 500,
-      "min": 5,
+      "min": 0,
       "type": "int"
     },
     "daily.reward.step4": {

@@ -328,8 +328,8 @@ namespace Bloomlings.Client.App.Home
                 {
                     void Pay(bool watched, bool realAd)
                     {
-                        int paid = daily.Claim(step.Number, adWatched: watched);
-                        if (paid > 0)
+                        bool paid = daily.Claim(step.Number, adWatched: watched);
+                        if (paid)
                         {
                             analytics?.DailyRewardClaim(step.Number, step.Ad, daily.Streak);
                             if (realAd)
@@ -338,7 +338,7 @@ namespace Bloomlings.Client.App.Home
                             }
                         }
 
-                        done(paid > 0);
+                        done(paid);
                         Refresh();
                     }
 

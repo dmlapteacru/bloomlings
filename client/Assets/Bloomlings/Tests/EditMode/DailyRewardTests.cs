@@ -69,11 +69,51 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheDaysBoosters_AreTheCheapestTwoInTurn_UntilThePlayerHasUsedFive()
+        {
+            DayBoosters today = BoosterUsage.For(_save, _clock.UtcToday);
+            DayBoosters tomorrow = BoosterUsage.For(_save, _clock.UtcToday.AddDays(1));
+            var cheapest = new[] { BoosterKind.ExtraSlot, BoosterKind.Shuffle };
+            Assert.That(new[] { today.Trial, today.Favourite }, Is.EquivalentTo(cheapest));
+            Assert.That(tomorrow.Favourite, Is.EqualTo(today.Trial), "they take turns by the day");
+            for (int i = 0; i < 4; i++) BoosterUsage.Record(_save, BoosterKind.Return, _clock.UtcToday.AddDays(-1));
+            Assert.That(BoosterUsage.For(_save, _clock.UtcToday).Favourite, Is.Not.EqualTo(BoosterKind.Return), "four uses are not yet enough");
+        }
+
+        [Test]
+        public void StepFive_GivesTheMostUsedBooster_StepThreeAnotherOne_NeverBloomBurst()
+        {
+            DateTime yesterday = _clock.UtcToday.AddDays(-1);
+            for (int i = 0; i < 6; i++) BoosterUsage.Record(_save, BoosterKind.Return, yesterday);
+            BoosterUsage.Record(_save, BoosterKind.Shuffle, yesterday);
+            for (int i = 0; i < 9; i++) BoosterUsage.Record(_save, BoosterKind.BloomBurst, yesterday);
+            var daily = new DailyRewardService(_save, _clock, new BundledRemoteConfigService(), _economy, () => { });
+            Assert.That(daily.Steps[4].Booster, Is.EqualTo(BoosterKind.Return), "the most used of the three");
+            Assert.That(daily.Steps[2].Booster, Is.EqualTo(BoosterKind.ExtraSlot), "the less used of the others, to try");
+            Assert.That(daily.Steps.All(s => s.Booster != BoosterKind.BloomBurst), Is.True);
+        }
+
+        [Test]
+        public void TodaysUses_DoNotMoveTodaysBoosters_AndOldDaysLeaveTheWindow()
+        {
+            DayBoosters before = _daily.TodaysBoosters;
+            _economy.Grant(0, new BoosterGrant(0, 0, 10, 0));
+            _save.Unlocks.Flags["booster.return"] = true;
+            for (int i = 0; i < 8; i++) Assert.That(_economy.TryTakeCharge(BoosterKind.Return), Is.True);
+            Assert.That(_save.Stats.Groups[BoosterUsage.LifetimeGroup]["return"], Is.EqualTo(8), "each charge taken counts");
+            Assert.That(_daily.TodaysBoosters.Favourite, Is.EqualTo(before.Favourite), "worked out from the days before today");
+            Assert.That(BoosterUsage.For(_save, _clock.UtcToday.AddDays(1)).Favourite, Is.EqualTo(BoosterKind.Return), "tomorrow it is the most used");
+            Assert.That(BoosterUsage.UsesBefore(_save, BoosterKind.Return, _clock.UtcToday.AddDays(BoosterUsage.WindowDays + 1)), Is.Zero, "out of the window");
+            _economy.Refund(BoosterKind.Return);
+            Assert.That(_save.Stats.Groups[BoosterUsage.LifetimeGroup]["return"], Is.EqualTo(7), "a refused use is not counted");
+        }
+
+        [Test]
         public void LockedBeforeLevel7()
         {
             Assert.That(_daily.CanClaim, Is.False);
             Assert.That(_daily.ShowsBadge, Is.False, "no \"!\" before the unlock");
-            Assert.That(_daily.Claim(1), Is.Zero);
+            Assert.That(_daily.Claim(1), Is.False);
             Assert.That(_daily.StateOf(1), Is.EqualTo(DailyStepState.Locked));
         }
 
@@ -81,7 +121,8 @@ namespace Bloomlings.Client.Tests
         public void FiveStepsADay_TheOwnersAmounts_TwoFreeAndThreeAds()
         {
             IReadOnlyList<DailyRewardStep> steps = _daily.Steps;
-            Assert.That(steps.Select(s => s.Petals), Is.EqualTo(new[] { 20, 30, 40, 50, 80 }));
+            Assert.That(steps.Select(s => s.Petals), Is.EqualTo(new[] { 20, 30, 0, 50, 80 }));
+            Assert.That(steps.Select(s => s.Boosters), Is.EqualTo(new[] { 0, 0, 1, 0, 1 }), "a booster on step 3, coins and a booster on step 5");
             Assert.That(steps.Select(s => s.Ad), Is.EqualTo(new[] { false, true, true, false, true }));
             Assert.That(steps.Select(s => s.Number), Is.EqualTo(new[] { 1, 2, 3, 4, 5 }));
         }
@@ -92,24 +133,25 @@ namespace Bloomlings.Client.Tests
             _save.Unlocks.Flags[DailyRewardService.UnlockId] = true;
             Assert.That(_daily.StateOf(1), Is.EqualTo(DailyStepState.Ready));
             Assert.That(_daily.StateOf(2), Is.EqualTo(DailyStepState.Locked));
-            Assert.That(_daily.Claim(2, adWatched: true), Is.Zero, "step 2 waits for step 1");
+            Assert.That(_daily.Claim(2, adWatched: true), Is.False, "step 2 waits for step 1");
 
-            Assert.That(_daily.Claim(1), Is.EqualTo(20));
-            Assert.That(_daily.Claim(1), Is.Zero, "a double tap pays once");
+            Assert.That(_daily.Claim(1), Is.True);
+            Assert.That(_daily.Claim(1), Is.False, "a double tap pays once");
             Assert.That(_daily.StateOf(1), Is.EqualTo(DailyStepState.Claimed));
             Assert.That(_daily.StateOf(2), Is.EqualTo(DailyStepState.Ready));
 
-            Assert.That(_daily.Claim(2), Is.Zero, "an ad step without its ad");
-            Assert.That(_daily.Claim(2, adWatched: true), Is.EqualTo(30));
-            Assert.That(_daily.Claim(3, adWatched: true), Is.EqualTo(40));
-            Assert.That(_daily.Claim(4), Is.EqualTo(50), "step 4 is claimed as it is");
+            Assert.That(_daily.Claim(2), Is.False, "an ad step without its ad");
+            Assert.That(_daily.Claim(2, adWatched: true), Is.True);
+            Assert.That(_daily.Claim(3, adWatched: true), Is.True);
+            Assert.That(_daily.Claim(4), Is.True, "step 4 is claimed as it is");
             Assert.That(_daily.CanClaim, Is.True);
-            Assert.That(_daily.Claim(5, adWatched: true), Is.EqualTo(80));
+            Assert.That(_daily.Claim(5, adWatched: true), Is.True);
 
             Assert.That(_daily.CanClaim, Is.False, "all five claimed today");
             Assert.That(_daily.NextStep, Is.Null);
             Assert.That(_daily.ClaimedToday, Is.EqualTo(5));
-            Assert.That(_economy.Petals, Is.EqualTo(220));
+            Assert.That(_economy.Petals, Is.EqualTo(180));
+            Assert.That(_economy.Charges(BoosterKind.ExtraSlot) + _economy.Charges(BoosterKind.Shuffle), Is.EqualTo(2), "the two boosters of a fresh player: the cheapest two");
         }
 
         [Test]
@@ -124,8 +166,8 @@ namespace Bloomlings.Client.Tests
             _clock.UtcNow = _clock.UtcNow.AddMinutes(31); // 00:01 UTC the next day
             Assert.That(_daily.ClaimedToday, Is.Zero, "the progress resets");
             Assert.That(_daily.StateOf(1), Is.EqualTo(DailyStepState.Ready));
-            Assert.That(_daily.Claim(3, adWatched: true), Is.Zero, "yesterday's step 3 is gone");
-            Assert.That(_daily.Claim(1), Is.EqualTo(20));
+            Assert.That(_daily.Claim(3, adWatched: true), Is.False, "yesterday's step 3 is gone");
+            Assert.That(_daily.Claim(1), Is.True);
             Assert.That(_daily.Streak, Is.EqualTo(2), "two days in a row");
 
             _clock.UtcNow = _clock.UtcNow.AddDays(2);
@@ -138,10 +180,10 @@ namespace Bloomlings.Client.Tests
         {
             _save.Unlocks.Flags[DailyRewardService.UnlockId] = true;
             DateTime today = _clock.UtcNow;
-            Assert.That(_daily.Claim(1), Is.EqualTo(20));
+            Assert.That(_daily.Claim(1), Is.True);
 
             _clock.UtcNow = today.AddDays(1);
-            Assert.That(_daily.Claim(1), Is.EqualTo(20), "the clock moved to tomorrow: that day's steps");
+            Assert.That(_daily.Claim(1), Is.True, "the clock moved to tomorrow: that day's steps");
 
             _clock.UtcNow = today;
             Assert.That(_daily.CanClaim, Is.False, "back to today: a later day was claimed");
@@ -150,7 +192,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(_daily.CanClaim, Is.False);
             _clock.UtcNow = today.AddDays(1);
             Assert.That(_daily.ClaimedToday, Is.EqualTo(1), "and forward again: that day's step 1 was claimed");
-            Assert.That(_daily.Claim(1), Is.Zero);
+            Assert.That(_daily.Claim(1), Is.False);
             Assert.That(_economy.Petals, Is.EqualTo(40));
         }
 

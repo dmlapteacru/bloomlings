@@ -167,6 +167,7 @@ daily_reward.title,Daily rewards
 daily_reward.claim,Claim
 daily_reward.next_in,New rewards in {0}
 daily_reward.all_claimed,All claimed! New rewards in {0}
+daily_reward.booster_count,×{0}
 leaderboard.title,Leaderboard
 leaderboard.refresh,Refresh
 leaderboard.offline_empty,Offline: the leaderboard will update when you reconnect

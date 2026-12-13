@@ -401,9 +401,12 @@ namespace Bloomlings.Playtest.Preview
                 var steps=app.Meta.DailyReward.Steps;
                 Box Button(int i)=>DailyRewardCard.Row(d.Rows[i]).Button;
                 long before=app.Meta.Economy.Petals;
+                int boostersBefore=app.Meta.Economy.Charges(BoosterKind.ExtraSlot)+app.Meta.Economy.Charges(BoosterKind.Shuffle)+app.Meta.Economy.Charges(BoosterKind.Return);
+                Expect(p.Slots.Contains("ui.daily.booster"),"step 3 and step 5 show their boosters");
                 for(int i=0;i<5;i++){Tap(p,Button(i));Run(app,p,.15f);}
-                Expect(app.Meta.DailyReward.ClaimedToday==5 && app.Meta.Economy.Petals==before+220,"all five steps pay once in order, each from its own row");
-                for(int i=0;i<5;i++)Tap(p,Button(i));Run(app,p,.15f);Expect(app.Meta.Economy.Petals==before+220,"completed reward cannot pay again");
+                Expect(app.Meta.Economy.Charges(BoosterKind.ExtraSlot)+app.Meta.Economy.Charges(BoosterKind.Shuffle)+app.Meta.Economy.Charges(BoosterKind.Return)==boostersBefore+2,"steps 3 and 5 each give a booster charge");
+                Expect(app.Meta.DailyReward.ClaimedToday==5 && app.Meta.Economy.Petals==before+180,"all five steps pay once in order, each from its own row");
+                for(int i=0;i<5;i++)Tap(p,Button(i));Run(app,p,.15f);Expect(app.Meta.Economy.Petals==before+180,"completed reward cannot pay again");
                 Expect(!Shows(p,PlaytestText.T("daily_reward.claim")) && !Shows(p,PlaytestText.T("daily_reward.watch_claim")),"completed day hides the claim action");
             });
             yield return new Fixture(1, "splash", "Splash", (p, data) =>

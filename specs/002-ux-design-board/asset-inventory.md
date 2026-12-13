@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 124 | 1 | 125 |
+| UI kit | 125 | 1 | 126 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **323** | **44** | **367** |
+| **All** | **324** | **44** | **368** |
 
 ## Brand
 
@@ -303,6 +303,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.badge.alert` | Notification badge ("!") | 3 | Home: over the top-right corner of the Daily Reward's scene while a step waits and the card was not opened today (spec 005 FR-050) | pulsing | Icon | no | Launch | a glossy red ball (`set.red`, as the check badges' green one) in a white ring with a white "!" over a soft shadow |
 | `ui.promo.daily.seal` | Daily reward seal | 3 | Home reward album | unseen: gold leaf; all five claimed: check; seen and pending: hidden | Icon | no | Launch | small green seal in a honey-wood rim |
 | `ui.daily.step` | Daily Reward step row | 4 | Daily Reward card (spec 005 FR-050; rows top to bottom since the owner's change of 2026-12-13) | claimed (the green check); next (the green Claim, an ad step's with the clapperboard); later (the cream button greyed with the padlock badge: Free on a free step, the clapperboard and Claim on an ad step) | Medium | no | Launch | a raised cream row (`ui.row.raised`) with the coin and its amount, and at its right the step's own button (Claim; a later free step's greyed Free) or the check |
+| `ui.daily.booster` | Daily Reward booster | 4 | Daily Reward card: step 3's booster to try and step 5's most used one after its coins (the owner, 2026-12-13) | the day's booster (Extra Slot, Shuffle or Return, never Bloom Burst); faded once claimed | Small | no | Launch | the booster's icon (the owner's D1–D3 pictures, `Kit.BoosterIcon` / `UiKit.BoosterIcon`) with "×N" |
 | `ui.daily.track` | Daily Reward progress track | 4 | Daily Reward card: the well's left, one stop a row from step 2 (the owner, 2026-12-13) | claimed stop (the check ball); next (the green ball with a white star); later (the cream knob); the groove green down to the next step | Medium | no | Launch | a sunk groove (`parchment.edge`) with its green part and the stops |
 | `ui.card` | Popup card | 4, 11, 16 | Daily Reward; Pause; Milestone; Settings; Daily Challenge; No Ads; the purchase confirmation; Edit profile | with close; without close | Large | no | Launch | the wooden frame round the cream panel (`ui.card.frame`), the title on a wooden sign over its top edge (`ui.sign.wood`) with the pink lotus behind it (`ui.card.lotus`) and the close button over the top-right corner, over a scrim (spec 005 FR-045; no sprigs over its corners or its main button since FR-049) |
 | `ui.card.frame` | Popup card's wooden frame and cream panel | 4, 10, 11, 16 | every popup card; the jam card | normal | Large | no | Launch | UiRaster.CardFrame (spec 005 FR-045): a frame of the buttons' plate laminate, 26 units on a 920-unit card, its grain along each member, rounding over at both edges, lit from the upper left, over a front side along the bottom, round a cream panel with a soft shadow under the frame's inner edge |

@@ -855,7 +855,14 @@ separate Claim under the rows is gone. Decided without a further question:
 - Q: The reference's mascot over the card? → A: Not taken: the popups' title sign with the lotus behind it stays (§6.19).
 - The owner, later the same day: no tag at a row's left; a claimed step shows no "Free"; a later free step's greyed button
   says "Free" instead of "Claim", and the next step's says "Claim" (`DailyRewardCard.ButtonLabelKey`). Boosters in the
-  Daily Reward were asked for as a proposal (`product/plans/feature-decisions-2026-12-12.md` §4.3.1), not built yet.
+  Daily Reward were asked for as a proposal (`product/plans/feature-decisions-2026-12-12.md` §4.3.1).
+- The owner's answer to it, the same day ("combined"): step 3 gives a booster charge instead of 40 Coins, step 5 its 80
+  Coins and a booster charge; step 5's is the booster the player used most, step 3's another one to try; never Bloom Burst
+  (the reference's Color Burst); the server later. Decided without a further question, after the proposal: the uses of
+  the 14 days before today count (`BoosterUsage`, the save's `stats.boostersUsed` and `stats.boostersByDay`); below 5 uses
+  the two cheapest (Extra Slot, Shuffle) take turns by the day; step 3's is the less used of the other two; the day's pair
+  is worked out once a day (at the app's load) and today's uses never move it. The rows show the booster's icon with
+  "×1" (`ui.daily.booster`; step 5 after its coins).
 
 ### Session 2026-10-09 (the owner's Daily Reward: five claims a day and Home's "!")
 

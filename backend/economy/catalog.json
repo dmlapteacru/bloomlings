@@ -1,5 +1,5 @@
 {
-  "version": "economy-1-38656a0a1f2cf402",
+  "version": "economy-1-670463a686d8a45f",
   "maxLevel": 2500,
   "cosmetics": {
     "frame.wood_ring": {
@@ -237,7 +237,7 @@
     "petals": [
       20,
       30,
-      40,
+      0,
       50,
       80
     ],

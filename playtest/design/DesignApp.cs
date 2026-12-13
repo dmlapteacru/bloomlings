@@ -1207,7 +1207,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
             long before = Meta.Economy.Petals;
-            if (Meta.DailyReward.Claim(step.Number, adWatched: step.Ad && DailyRewardService.AdStub) > 0)
+            if (Meta.DailyReward.Claim(step.Number, adWatched: step.Ad && DailyRewardService.AdStub))
             {
                 Sound.Play(SoundCue.Click);
                 RewardBurst(before);

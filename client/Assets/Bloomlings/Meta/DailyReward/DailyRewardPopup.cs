@@ -23,7 +23,9 @@ namespace Bloomlings.Client.Meta.DailyReward
         {
             public Image Slab=null!;
             public CanvasGroup Reward=null!;
-            public TextMeshProUGUI Amount=null!;
+            public TextMeshProUGUI Amount=null!,BoosterCount=null!;
+            public Image Coin=null!,Booster=null!;
+            public Box Box;
             public Button Claim=null!,Later=null!;
             public RectTransform Check=null!,Lock=null!;
             public RectTransform? StopCheck,StopStar,StopKnob;
@@ -66,9 +68,12 @@ namespace Bloomlings.Client.Meta.DailyReward
                 view.Slab=UiKit.Row("Step"+(i+1),card.Body,false);UiKit.PlaceBox(view.Slab.rectTransform,parts.Row,body);
                 Transform row=view.Slab.transform;
                 RectTransform reward=UiFactory.CreateRect("Reward",row);UiFactory.Stretch(reward);view.Reward=reward.gameObject.AddComponent<CanvasGroup>();view.Reward.blocksRaycasts=false;
-                Image coin=UiKit.PetalIcon("Coin",reward);UiKit.PlaceBox(coin.rectTransform,parts.Coin,parts.Row);
-                TextMeshProUGUI amount=UiKit.Label("Amount",reward,string.Empty,PopupDesign.Label,UiTheme.Of(C.InkBrown),TextAlignmentOptions.Left,look:TextLook.Plain(C.InkBrown));UiKit.PlaceBox(amount.rectTransform,parts.Amount,parts.Row);
-                view.Amount=amount;
+                // The rewards are placed by Refresh: step 3's booster alone, step 5's coins and booster (the owner, 2026-12-13).
+                view.Box=parts.Row;
+                view.Coin=UiKit.PetalIcon("Coin",reward);
+                view.Amount=UiKit.Label("Amount",reward,string.Empty,PopupDesign.Label,UiTheme.Of(C.InkBrown),TextAlignmentOptions.Left,look:TextLook.Plain(C.InkBrown));
+                view.Booster=UiKit.BoosterIcon("Booster",reward,"shuffle");
+                view.BoosterCount=UiKit.Label("BoosterCount",reward,string.Empty,PopupDesign.Label,UiTheme.Of(C.InkBrown),TextAlignmentOptions.Left,look:TextLook.Plain(C.InkBrown));
                 int index=i;
                 view.Claim=UiKit.PrimaryButton("Claim",row,Loc.T("daily_reward.claim"),()=>popup.ClaimStep(index),style:PopupDesign.Label);UiKit.PlaceBox((RectTransform)view.Claim.transform,parts.Button,parts.Row);
                 view.Later=UiKit.SecondaryButton("Later",row,Loc.T(DailyRewardCard.ButtonLabelKey(ad,false)),()=>{});view.Later.interactable=false;UiKit.PlaceBox((RectTransform)view.Later.transform,parts.Button,parts.Row);
@@ -140,7 +145,7 @@ namespace Bloomlings.Client.Meta.DailyReward
             for(int i=0;i<_rows.Length;i++)
             {
                 RowView view=_rows[i];DailyRewardStep step=_daily.Steps[i];DailyStepState state=_daily.StateOf(step.Number);
-                view.Amount.text=NumberText.Group(step.Petals);
+                PlaceRewards(view,step);
                 view.Reward.alpha=state==DailyStepState.Claimed?.6f:1f;
                 view.Claim.gameObject.SetActive(state==DailyStepState.Ready);
                 view.Claim.interactable=!_pending && (!step.Ad || DailyRewardService.AdStub || (_adReady?.Invoke() ?? false));
@@ -159,6 +164,28 @@ namespace Bloomlings.Client.Meta.DailyReward
             (string key,object[] args)=DailyRewardCard.Duration(_daily.MinutesToNextDay);
             _caption.text=Loc.F(DailyRewardCard.CaptionKey(_daily.CanClaim),Loc.F(key,args));_nextRefresh=Time.unscaledTime+1;
         }
+        /// <summary>A row's rewards: the coins and amount, the booster and "×N" (step 5 both, step 3 the booster alone).</summary>
+        private static void PlaceRewards(RowView view,DailyRewardStep step)
+        {
+            bool coins=step.Petals>0;
+            DailyRowParts parts=DailyRewardCard.Row(view.Box,coins && step.Booster.HasValue);
+            view.Coin.gameObject.SetActive(coins);view.Amount.gameObject.SetActive(coins);
+            if(coins)
+            {
+                UiKit.PlaceBox(view.Coin.rectTransform,parts.Coin,parts.Row);UiKit.PlaceBox(view.Amount.rectTransform,parts.Amount,parts.Row);
+                view.Amount.text=NumberText.Group(step.Petals);
+            }
+            bool booster=step.Booster.HasValue;
+            view.Booster.gameObject.SetActive(booster);view.BoosterCount.gameObject.SetActive(booster);
+            if(booster)
+            {
+                UiKit.SetBoosterIcon(view.Booster,BoosterUsage.IdOf(step.Booster!.Value),false);
+                UiKit.PlaceBox(view.Booster.rectTransform,coins?parts.Icon2:parts.Coin,parts.Row);
+                UiKit.PlaceBox(view.BoosterCount.rectTransform,coins?parts.Amount2:parts.Amount,parts.Row);
+                view.BoosterCount.text=Loc.F("daily_reward.booster_count",step.Boosters);
+            }
+        }
+
         private void ClaimStep(int index)
         {
             if(_pending || _daily==null || !_daily.CanClaim || !_daily.NextStep.HasValue || _claim==null)return;

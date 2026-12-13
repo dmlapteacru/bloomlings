@@ -304,13 +304,18 @@ WinPayout? payout = meta.CompleteLevel(25, DifficultyClass.Normal, 0);
 Check(payout?.Milestone != null && payout.Milestone.Level == 25, "L25 pays its milestone");
 Check(meta.DailyReward.IsUnlocked && meta.DailyReward.CanClaim && meta.DailyReward.ShowsBadge, "the Daily Reward opens at L7 with its steps and Home's \"!\"");
 int petalsBefore = meta.Economy.Petals;
-int claimed = 0;
+int claimedSteps = 0;
+int boostersGiven = 0;
 foreach (DailyRewardStep step in meta.DailyReward.Steps)
 {
-    claimed += meta.DailyReward.Claim(step.Number, adWatched: step.Ad);
+    if (meta.DailyReward.Claim(step.Number, adWatched: step.Ad))
+    {
+        claimedSteps++;
+        boostersGiven += step.Boosters;
+    }
 }
 
-Check(claimed == 220 && meta.Economy.Petals == petalsBefore + claimed && !meta.DailyReward.CanClaim, "the five steps pay 20 + 30 + 40 + 50 + 80 Petals once a day");
+Check(claimedSteps == 5 && boostersGiven == 2 && meta.Economy.Petals == petalsBefore + 180 && !meta.DailyReward.CanClaim, "the five steps pay 20 + 30 + a booster + 50 + 80 and a booster once a day");
 LevelDefinition level26 = runs.First(r => r.Level.LevelNumber > 0).Level;
 var evidence = new AchievementAttempt();
 evidence.Observe(new GameEvent[]

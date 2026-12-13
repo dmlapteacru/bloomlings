@@ -100,7 +100,7 @@ namespace Bloomlings.Client.Services.Config
         // after a rewarded ad; they were one claim of daily.reward.petals 20 with a streak bonus of 5 a day for up to 7 days).
         public static readonly IntKey DailyRewardStep1 = new IntKey("daily.reward.step1", 20, 5, 500);
         public static readonly IntKey DailyRewardStep2 = new IntKey("daily.reward.step2", 30, 5, 500);
-        public static readonly IntKey DailyRewardStep3 = new IntKey("daily.reward.step3", 40, 5, 500);
+        public static readonly IntKey DailyRewardStep3 = new IntKey("daily.reward.step3", 0, 0, 500); // a booster to try since 2026-12-13
         public static readonly IntKey DailyRewardStep4 = new IntKey("daily.reward.step4", 50, 5, 500);
         public static readonly IntKey DailyRewardStep5 = new IntKey("daily.reward.step5", 80, 5, 500);
 

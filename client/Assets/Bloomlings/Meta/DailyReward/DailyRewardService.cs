@@ -21,19 +21,30 @@ namespace Bloomlings.Client.Meta.DailyReward
         Locked,
     }
 
-    /// <summary>One of the Daily Reward's steps (FR-055 as amended on 2026-10-09): its number from 1, its Petals and whether a rewarded ad pays it.</summary>
+    /// <summary>
+    /// One of the Daily Reward's steps (FR-055 as amended on 2026-10-09 and by the owner on 2026-12-13): its number from 1,
+    /// its Petals (Coins to the player), its booster charge if it has one, and whether a rewarded ad pays it.
+    /// </summary>
     public readonly struct DailyRewardStep
     {
-        public DailyRewardStep(int number, int petals, bool ad)
+        public DailyRewardStep(int number, int petals, bool ad, BoosterKind? booster = null, int boosters = 0)
         {
             Number = number;
             Petals = petals;
             Ad = ad;
+            Booster = boosters > 0 ? booster : null;
+            Boosters = booster.HasValue ? boosters : 0;
         }
 
         public int Number { get; }
 
         public int Petals { get; }
+
+        /// <summary>The booster the step gives charges of (step 3 the day's one to try, step 5 the most used), or null.</summary>
+        public BoosterKind? Booster { get; }
+
+        /// <summary>The charges of <see cref="Booster"/> it gives (0 without one).</summary>
+        public int Boosters { get; }
 
         /// <summary>Paid after a rewarded ad the player starts (FR-052); else claimed as it is.</summary>
         public bool Ad { get; }
@@ -42,8 +53,9 @@ namespace Bloomlings.Client.Meta.DailyReward
     /// <summary>
     /// The Daily Reward (FR-055 as amended on 2026-10-09 by the product owner, T134): unlocked at L7
     /// (<c>system.daily_reward</c>), five steps every UTC calendar day, claimed in order: 1 claimed as it is for
-    /// <c>daily.reward.step1</c> Petals (20), 2 and 3 after a rewarded ad for <c>step2</c> and <c>step3</c> (30, 40), 4 claimed
-    /// as it is for <c>step4</c> (50) and 5 after an ad for <c>step5</c> (80). The next day the card starts again from step 1,
+    /// <c>daily.reward.step1</c> Petals (20), 2 after a rewarded ad for <c>step2</c> (30), 3 after an ad for a booster charge
+    /// to try (<c>step3</c> Petals, 0 since the owner's change of 2026-12-13), 4 claimed as it is for <c>step4</c> (50) and 5
+    /// after an ad for <c>step5</c> (80) and a charge of the booster used most (<see cref="TodaysBoosters"/>). The next day the card starts again from step 1,
     /// whatever was left. Persisted in the save's <c>daily</c> section: the day of the last claim, the steps claimed on it
     /// and the day the card was last opened, which hides Home's "!" until the next day (spec 005 FR-050). Engine-free,
     /// driven by <see cref="IClock"/>. The claim date only moves forward (<see cref="DailyDates.IsLater"/>): with the device
@@ -61,6 +73,18 @@ namespace Bloomlings.Client.Meta.DailyReward
         /// <summary>The steps a rewarded ad pays: 2, 3 and 5 (the owner, 2026-10-09).</summary>
         private static readonly bool[] AdSteps = { false, true, true, false, true };
 
+        /// <summary>The step that gives the day's booster to try (the owner, 2026-12-13: "a booster on step 3").</summary>
+        public const int TrialStep = 3;
+
+        /// <summary>The step that gives the most used booster with its coins ("coins plus a booster on step 5").</summary>
+        public const int FavouriteStep = 5;
+
+        /// <summary>The charges a booster step gives (REMOTE-CONFIG-DEFERRED, see <see cref="BoosterUsage"/>).</summary>
+        public const int BoostersPerStep = 1;
+
+        private string? _boostersDay;
+        private DayBoosters _boosters;
+
         /// <summary>Whether step <paramref name="number"/> (from 1) is paid after a rewarded ad.</summary>
         public static bool IsAdStep(int number) => number >= 1 && number <= StepCount && AdSteps[number - 1];
 
@@ -77,6 +101,27 @@ namespace Bloomlings.Client.Meta.DailyReward
             _config = config;
             _economy = economy;
             _persist = persist;
+            economy.ChargeTaken += kind => BoosterUsage.Record(_save, kind, _clock.UtcToday);
+            economy.ChargeRefunded += kind => BoosterUsage.Unrecord(_save, kind, _clock.UtcToday);
+        }
+
+        /// <summary>
+        /// Today's boosters (step 3's to try, step 5's most used), worked out once a day from the uses before today
+        /// (<see cref="BoosterUsage.For"/>): at the app's load, and again when the UTC day turns while it runs.
+        /// </summary>
+        public DayBoosters TodaysBoosters
+        {
+            get
+            {
+                string today = DailyDates.Format(_clock.UtcToday);
+                if (_boostersDay != today)
+                {
+                    _boosters = BoosterUsage.For(_save, _clock.UtcToday);
+                    _boostersDay = today;
+                }
+
+                return _boosters;
+            }
         }
 
         /// <summary>
@@ -94,9 +139,12 @@ namespace Bloomlings.Client.Meta.DailyReward
             get
             {
                 var steps = new DailyRewardStep[StepCount];
+                DayBoosters boosters = TodaysBoosters;
                 for (int i = 0; i < StepCount; i++)
                 {
-                    steps[i] = new DailyRewardStep(i + 1, _config.Get(RemoteConfigKeys.DailyRewardSteps[i]), AdSteps[i]);
+                    int number = i + 1;
+                    BoosterKind? booster = number == TrialStep ? boosters.Trial : number == FavouriteStep ? boosters.Favourite : (BoosterKind?)null;
+                    steps[i] = new DailyRewardStep(number, _config.Get(RemoteConfigKeys.DailyRewardSteps[i]), AdSteps[i], booster, booster.HasValue ? BoostersPerStep : 0);
                 }
 
                 return steps;
@@ -158,17 +206,18 @@ namespace Bloomlings.Client.Meta.DailyReward
 
         /// <summary>
         /// Claims step <paramref name="number"/> (from 1) when it is the next one; an ad step only with
-        /// <paramref name="adWatched"/> (its rewarded ad paid, or <see cref="AdStub"/>). Returns the Petals paid, or 0 when
-        /// nothing was claimed (another step is next, the unlock is not reached, or an ad step without its ad), so a late
-        /// ad callback or a double tap never pays twice.
+        /// <paramref name="adWatched"/> (its rewarded ad paid, or <see cref="AdStub"/>). Pays its Petals and its booster
+        /// charges and returns true, or false when nothing was claimed (another step is next, the unlock is not reached, or an
+        /// ad step without its ad), so a late ad callback or a double tap never pays twice. The server economy pays the free
+        /// steps' Petals only for now (the owner, 2026-12-13: "the server we sort out later").
         /// </summary>
-        public int Claim(int number, bool adWatched = false)
+        public bool Claim(int number, bool adWatched = false)
         {
-            if (_economy.IsAuthoritative) { _economy.Authority!.RequestDaily(number); return 0; }
+            if (_economy.IsAuthoritative) { _economy.Authority!.RequestDaily(number); return false; }
             DailyRewardStep? next = NextStep;
             if (!IsUnlocked || next == null || next.Value.Number != number || (next.Value.Ad && !adWatched))
             {
-                return 0;
+                return false;
             }
 
             string? last = _save.Daily.RewardLastClaimUtcDate;
@@ -182,10 +231,18 @@ namespace Bloomlings.Client.Meta.DailyReward
             }
 
             _save.Daily.RewardClaimed = number;
-            _economy.Grant(next.Value.Petals, null);
+            _economy.Grant(next.Value.Petals, GrantOf(next.Value));
             _persist();
-            return next.Value.Petals;
+            return true;
         }
+
+        private static BoosterGrant? GrantOf(DailyRewardStep step) => step.Booster switch
+        {
+            BoosterKind.ExtraSlot => new BoosterGrant(step.Boosters, 0, 0, 0),
+            BoosterKind.Shuffle => new BoosterGrant(0, step.Boosters, 0, 0),
+            BoosterKind.Return => new BoosterGrant(0, 0, step.Boosters, 0),
+            _ => null,
+        };
 
         /// <summary>The whole minutes until today's steps give way to the next day's (the card's caption).</summary>
         public int MinutesToNextDay => DailyDates.MinutesToNextDay(_clock.UtcNow);

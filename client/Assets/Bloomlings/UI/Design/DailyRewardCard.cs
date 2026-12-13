@@ -5,21 +5,29 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>A Daily Reward row's parts (<see cref="DailyRewardCard.Row"/>).</summary>
     public readonly struct DailyRowParts
     {
-        public DailyRowParts(Box row, Box coin, Box amount, Box button)
+        public DailyRowParts(Box row, Box coin, Box amount, Box icon2, Box amount2, Box button)
         {
             Row = row;
             Coin = coin;
             Amount = amount;
+            Icon2 = icon2;
+            Amount2 = amount2;
             Button = button;
         }
 
         public Box Row { get; }
 
-        /// <summary>The coin, at the row's left.</summary>
+        /// <summary>The first reward's icon at the row's left: the coin, or a booster step's booster.</summary>
         public Box Coin { get; }
 
-        /// <summary>The amount, left-aligned after the coin.</summary>
+        /// <summary>The first reward's amount, left-aligned after its icon ("80", or "×1" for a booster).</summary>
         public Box Amount { get; }
+
+        /// <summary>A second reward's icon (step 5's booster after its coins); empty on a row of one reward.</summary>
+        public Box Icon2 { get; }
+
+        /// <summary>A second reward's amount ("×1"), left-aligned after <see cref="Icon2"/>.</summary>
+        public Box Amount2 { get; }
 
         /// <summary>At the row's right: the step's button (see <see cref="DailyRewardCard.ButtonLabelKey"/>), or the check.</summary>
         public Box Button { get; }
@@ -85,16 +93,28 @@ namespace Bloomlings.Client.UI.Design
             return new DailyRewardRegions(first, well, rows, stops, track, caption);
         }
 
-        /// <summary>A row's parts: the coin and amount from its left, the button at its right.</summary>
-        public static DailyRowParts Row(Box row)
+        /// <summary>
+        /// A row's parts: its reward's icon and amount from its left, the button at its right; with <paramref name="two"/>
+        /// rewards (step 5: coins and a booster) the first amount takes 0.9 of the row's height and the second reward follows.
+        /// </summary>
+        public static DailyRowParts Row(Box row, bool two = false)
         {
             float h = row.Height;
             Box button = new Box(row.Right - (h * 0.12f) - (h * 1.78f), row.CenterY - (h * 0.35f), row.Right - (h * 0.12f), row.CenterY + (h * 0.35f));
-            float coinSize = h * 0.66f;
-            float coinLeft = row.Left + (h * 0.18f);
-            Box coin = new Box(coinLeft, row.CenterY - (coinSize / 2f), coinLeft + coinSize, row.CenterY + (coinSize / 2f));
-            Box amount = new Box(coin.Right + (h * 0.1f), row.CenterY - (h * 0.26f), button.Left - (h * 0.1f), row.CenterY + (h * 0.26f));
-            return new DailyRowParts(row, coin, amount, button);
+            float iconSize = h * (two ? 0.6f : 0.66f);
+            Box Icon(float left) => new Box(left, row.CenterY - (iconSize / 2f), left + iconSize, row.CenterY + (iconSize / 2f));
+            Box Text(float left, float right) => new Box(left, row.CenterY - (h * 0.26f), right, row.CenterY + (h * 0.26f));
+            Box coin = Icon(row.Left + (h * 0.18f));
+            float end = button.Left - (h * 0.1f);
+            if (!two)
+            {
+                Box none = new Box(end, row.CenterY, end, row.CenterY);
+                return new DailyRowParts(row, coin, Text(coin.Right + (h * 0.1f), end), none, none, button);
+            }
+
+            Box amount = Text(coin.Right + (h * 0.08f), coin.Right + (h * 0.86f));
+            Box icon2 = Icon(amount.Right + (h * 0.06f));
+            return new DailyRowParts(row, coin, amount, icon2, Text(icon2.Right + (h * 0.06f), end), button);
         }
 
         /// <summary>

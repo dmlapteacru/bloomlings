@@ -52,6 +52,13 @@ namespace Bloomlings.Client.Services.Economy
         /// <summary>Raised after Petals or charges change (the booster bar and the Home header listen).</summary>
         public event Action? Changed;
 
+        /// <summary>A charge taken for a use in a level (never a free guided demo, which takes none), before the save is
+        /// written: the Daily Reward counts it (<c>BoosterUsage</c>).</summary>
+        public event Action<BoosterKind>? ChargeTaken;
+
+        /// <summary>A taken charge given back (<see cref="Refund"/>): its use is not counted.</summary>
+        public event Action<BoosterKind>? ChargeRefunded;
+
         public EconomyConfig Config { get; set; }
 
         public int Petals => _authority?.Petals ?? _save.Wallet.Petals;
@@ -210,7 +217,18 @@ namespace Bloomlings.Client.Services.Economy
         /// <summary>Takes a charge for one use, buying it first if needed; false when neither is possible.</summary>
         public bool TryTakeCharge(BoosterKind kind)
         {
-            if (_authority != null) return IsUnlocked(kind) && _authority.TryTakeCharge(kind);
+            if (_authority != null)
+            {
+                bool taken = IsUnlocked(kind) && _authority.TryTakeCharge(kind);
+                if (taken && ChargeTaken != null)
+                {
+                    ChargeTaken(kind);
+                    _persist();
+                }
+
+                return taken;
+            }
+
             if (!IsUnlocked(kind))
             {
                 return false;
@@ -222,6 +240,11 @@ namespace Bloomlings.Client.Services.Economy
             }
 
             bool used = _save.Boosters.TryUse(kind);
+            if (used)
+            {
+                ChargeTaken?.Invoke(kind);
+            }
+
             Save();
             return used;
         }
@@ -229,7 +252,13 @@ namespace Bloomlings.Client.Services.Economy
         /// <summary>Gives back a charge whose use the level refused (the charge was taken optimistically).</summary>
         public void Refund(BoosterKind kind)
         {
-            if (IsAuthoritative) return;
+            ChargeRefunded?.Invoke(kind);
+            if (IsAuthoritative)
+            {
+                _persist();
+                return;
+            }
+
             _save.Boosters.Add(kind, 1);
             Save();
         }

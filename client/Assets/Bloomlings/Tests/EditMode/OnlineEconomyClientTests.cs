@@ -262,7 +262,7 @@ namespace Bloomlings.Client.Tests
             var milestones=new Bloomlings.Client.App.Progression.MilestoneService(save,Bloomlings.Client.App.Progression.MilestoneTable.Default,economy,()=>{});
             Assert.That(milestones.OnLevelCompleted(100),Is.Null);Assert.That(save.Milestones.IsClaimed(100),Is.False);
             var daily=new Bloomlings.Client.Meta.DailyReward.DailyRewardService(save,new SystemClock(),new BundledRemoteConfigService(),economy,()=>{});
-            Assert.That(daily.Claim(2,adWatched:true),Is.Zero);Assert.That(_client!.PendingCount,Is.Zero,"ad stub must not queue an authorized reward");
+            Assert.That(daily.Claim(2,adWatched:true),Is.False);Assert.That(_client!.PendingCount,Is.Zero,"ad stub must not queue an authorized reward");
             var products=new Bloomlings.Client.Services.Purchases.ProductCatalog(new[]{new Bloomlings.Client.Services.Purchases.StoreProduct("remove_ads",Bloomlings.Client.Services.Purchases.ProductKind.NonConsumable,1000,null,true,false)});
             var ledger=new Bloomlings.Client.Services.Purchases.PurchaseLedger(save,products,economy,new SystemClock(),()=>{});
             Assert.That(ledger.Grant(new Bloomlings.Client.Services.Purchases.ValidatedPurchase("receipt","remove_ads")),Is.False);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Bloomlings.Client.Meta.DailyReward;
+using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.Meta.DailyChallenge;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.UI.Design;
@@ -39,7 +40,7 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < steps.Count; i++)
             {
                 DailyRewardStep step = steps[i];
-                DailyRowParts parts = DailyRewardCard.Row(d.Rows[i]);
+                DailyRowParts parts = DailyRewardCard.Row(d.Rows[i], step.Petals > 0 && step.Booster.HasValue);
                 DailyRow(p, app, daily, step, parts, step.Number == claimedStep ? claimedSince : 10f);
             }
 
@@ -55,9 +56,22 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.daily.step");
             Kit.RaisedRow(p, parts.Row, parts.Row.Height * 0.3f);
             p.PushAlpha(state == DailyStepState.Claimed ? 0.6f : 1f);
-            Kit.Petal(p, parts.Coin);
-            string amount = NumberText.Group(step.Petals);
-            p.TextLeft(amount, parts.Amount.Left, parts.Amount.CenterY, PopupDesign.Label, C.InkBrown, parts.Amount.Width, look: TextLook.Plain(C.InkBrown));
+            if (step.Petals > 0)
+            {
+                Kit.Petal(p, parts.Coin);
+                p.TextLeft(NumberText.Group(step.Petals), parts.Amount.Left, parts.Amount.CenterY, PopupDesign.Label, C.InkBrown, parts.Amount.Width, look: TextLook.Plain(C.InkBrown));
+            }
+
+            if (step.Booster is BoosterKind booster)
+            {
+                // Step 3's booster to try alone, step 5's most used one after its coins (the owner, 2026-12-13).
+                p.Mark("ui.daily.booster");
+                Box boosterBox = step.Petals > 0 ? parts.Icon2 : parts.Coin;
+                Box count = step.Petals > 0 ? parts.Amount2 : parts.Amount;
+                Kit.BoosterIcon(p, BoosterUsage.IdOf(booster), boosterBox);
+                p.TextLeft(PlaytestText.F("daily_reward.booster_count", step.Boosters), count.Left, count.CenterY, PopupDesign.Label, C.InkBrown, count.Width, look: TextLook.Plain(C.InkBrown));
+            }
+
             p.PopAlpha();
 
             Box button = parts.Button;
