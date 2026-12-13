@@ -67,6 +67,12 @@ namespace Bloomlings.Playtest.Design
         /// and transform stacks. Pictures are decoded once and cached.
         /// </summary>
         void Sprite(string name, Box box);
+
+        /// <summary>
+        /// A part of a picture (<paramref name="source"/> in the picture's pixels) stretched into <paramref name="box"/>, its
+        /// aspect not kept: one piece of a 9-slice, drawn straight from its own pixels (no clip, no second scaling).
+        /// </summary>
+        void SpritePart(string name, Box source, Box box);
         /// <summary>A flat tint clipped to the sprite's alpha silhouette, for glows behind illustrated UI.</summary>
         void SpriteTint(string name, Box box, Rgba tint);
 

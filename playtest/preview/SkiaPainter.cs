@@ -701,6 +701,19 @@ namespace Bloomlings.Playtest.Preview
             }
         }
 
+        public override void SpritePart(string name, Box source, Box box)
+        {
+            DrawnSprites.Add(name);
+            SKImage? image = LoadSprite(name);
+            if (image == null)
+            {
+                MissingSprites.Add(name);
+                return;
+            }
+
+            Canvas.DrawImage(image, Rect(source), Rect(box), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), Fill(Rgba.White));
+        }
+
         public override void Sprite(string name, Box box)
         {
             DrawnSprites.Add(name);

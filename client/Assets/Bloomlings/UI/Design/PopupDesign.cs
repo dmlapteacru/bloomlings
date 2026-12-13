@@ -19,7 +19,7 @@ namespace Bloomlings.Client.UI.Design
         public static (int Left,int Top,int Width,int Height) HeaderCrop(int w,int h)=>((int)(14f*w/2172),(int)(136f*h/724),(int)(2144f*w/2172),(int)(431f*h/724));
         /// <summary>
         /// Every popup's frame since the owner's word of 2026-12-13 ("use it for this popup and for all the others"): the
-        /// owner's orange frame made for the offers (<see cref="OfferLook.FramePicture"/>, 900 × 1117, a thin gold inner
+        /// owner's orange frame made for the offers (<see cref="OfferLook.FramePicture"/>, 1093 × 1356, the owner's file at its own size, a thin gold inner
         /// line, flowers at its bottom corners), stretched by its middle round a cream panel drawn under it. Its corners
         /// keep <see cref="OfferLook.FrameSliceX"/> / <see cref="OfferLook.FrameSliceY"/> of the picture and scale with the
         /// card's width (at most half its height); the rim (the picture's inner edge, 43 px of a 162 px corner) and the
@@ -27,7 +27,7 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static PopupFrameParts OrangeFrame(Box card)
         {
-            const float PictureWidth = 900f, PictureHeight = 1117f, RimPixels = 43f, InnerRadiusPixels = 60f;
+            const float PictureWidth = 1093f, PictureHeight = 1356f, RimPixels = 52f, InnerRadiusPixels = 73f;
             float cornerX = OfferLook.FrameSliceX * PictureWidth, cornerY = OfferLook.FrameSliceY * PictureHeight;
             float scale = Math.Min(card.Width / PictureWidth, card.Height * 0.49f / cornerY);
             scale = Math.Min(scale, card.Width * 0.49f / cornerX);

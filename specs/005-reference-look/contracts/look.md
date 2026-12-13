@@ -1779,7 +1779,7 @@ The laminate, the light and the plate's colors are §6.18's.
 
 Since the owner's word of 2026-12-13 a popup card's surface is no longer the laminate frame: `Kit.PopupFrame` /
 `UiKit.PopupFrame` draw a soft shadow, the cream panel (`cream.top` to `cream.face`, inset 0.7 of the rim, its corner the
-frame's inner corner) and over it the owner's orange frame of the offers (`Decor/offer-frame.png`, 900 × 1117, sliced at
+frame's inner corner) and over it the owner's orange frame of the offers (`Decor/offer-frame.png`, 1093 × 1356, the owner's file only cropped to its drawn content, never scaled down, sliced at
 `OfferLook.FrameSliceX` / `FrameSliceY`, its corners scaled with the card's width and at most half its height:
 `PopupDesign.OrangeFrame`; rim 43 px and inner corner 60 px of the picture). `Kit.Card`, the jam card, the offers and
 Unity's `UiKit.Card`, `UiFactory.CreateModal` and `JamScreen` use it; pages, toasts and the guides' bubbles keep

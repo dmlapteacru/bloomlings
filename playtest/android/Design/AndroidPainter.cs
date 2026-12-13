@@ -754,6 +754,18 @@ namespace Bloomlings.Playtest.Droid
             return alpha;
         }
 
+        public override void SpritePart(string name, Box source, Box box)
+        {
+            (Bitmap Bitmap, int Width, int Height)? picture = Drawable(name);
+            if (picture == null)
+            {
+                return;
+            }
+
+            _source.Set((int)Math.Round(source.Left), (int)Math.Round(source.Top), (int)Math.Round(source.Right), (int)Math.Round(source.Bottom));
+            _canvas.DrawBitmap(picture.Value.Bitmap, _source, R(box), Fill(Rgba.White));
+        }
+
         public override void Sprite(string name, Box box)
         {
             (Bitmap Bitmap, int Width, int Height)? picture = Drawable(name);

@@ -60,8 +60,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The frame picture's corners, kept whole when it stretches, as shares of its width and height (the bottom ones hold its flowers).</summary>
         public const float FrameSliceX = 0.18f, FrameSliceY = 0.15f;
 
-        /// <summary>The frame picture's width over its height (900 × 1117), its corners scaled with the card's width.</summary>
-        public const float FrameAspect = 900f / 1117f;
+        /// <summary>The frame picture's width over its height (1093 × 1356), its corners scaled with the card's width.</summary>
+        public const float FrameAspect = 1093f / 1356f;
 
         /// <summary>The sign picture's width over its height (1200 × 394) and its width as a share of the card's.</summary>
         public const float SignAspect = 1200f / 394f, SignWidthShare = 0.8f;
