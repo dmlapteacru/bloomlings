@@ -461,8 +461,13 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `SlingshotGameTests`), the look the kit's `SlingshotLook`; rewards are shown, not credited; preview frames 363–366.
   Its physics twin «Slingshot+» (`ui.home.bubble.minigame_physics`, `SlingshotPhysicsScreen`) runs real 2D physics:
   `Meta/MiniGames/SlingshotPhysicsGame.cs` on Aether.Physics2D (MS-PL), only under `BLOOMLINGS_PHYSICS2D` (preview, client
-  check, Android playtest; Unity would use its own Physics2D), drag-to-aim from the kit's `SlingshotPhysicsLook`
-  (`IPainter.Drag`) or a tap on an item; `SlingshotPhysicsGameTests`; preview frames 367–372; plan §4.4.
+  check, Android playtest; Unity would use its own Physics2D). Since the owner's rework of 2026-12-13 (plan §4.5, after the
+  owner's videos) it is one table with 15 classed kinds (`SlingshotPhysicsItems`: strength, fall and break classes; rows
+  of codes, `#` slab and `|` post the unbreakable mossy scaffolding, no target), the acorn flying into the scene and
+  striking the point aimed at (strike, blast, `Travel`), slow heavy collapses, nothing ever nudged, the rules counting whole
+  steps; tap a point or pull to aim (the kit's `SlingshotPhysicsLook`, `IPainter.Drag`); the art `SlingshotPhysicsArt`
+  (playtest) and `SlingshotPhysicsDebris` (kit); bots `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`;
+  `SlingshotPhysicsGameTests`; preview frames 367–375 (373 the items' sheet).
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
