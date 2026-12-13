@@ -229,7 +229,8 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float t = Clamp01((q - HammerFrom) / (HammerTo - HammerFrom));
-            float swing = (float)Math.Abs(Math.Sin(t * HammerTaps * Math.PI));
+            // 1 raised (25°), 0 on the plank (120°): raised at the start and the end, down HammerTaps times between.
+            float swing = (float)Math.Abs(Math.Cos(t * HammerTaps * Math.PI));
             float degrees = 25f + (95f * (1f - swing));
             float alpha = Clamp01(1f - ((Math.Abs(q - ((HammerFrom + HammerTo) / 2f)) - ((HammerTo - HammerFrom) / 2f)) / 0.06f));
             float strike = swing < 0.15f && t > 0.02f && t < 0.98f ? 1f - (swing / 0.15f) : 0f;
