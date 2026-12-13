@@ -14,6 +14,7 @@
 // [--board-cubes <published dir> <level> <out dir>] (only the board cube look-dev sheet of 2026-11-03: the level in each
 // look of BoardCubeLook.Variants; BoardCubeSheet.cs)
 // [--channel-shutters <out dir>] (only the look mock of the water channel and the wooden shutters; ChannelShutterMock.cs)
+// [--repair <out dir>] (only the look mock of Twig's repair of the fifth place; RepairMock.cs)
 // [--board-after <published dir> <out dir> <level>...] (only those levels in the game's cube look, after-*.png)
 // [--board-compare <published dir> <level> <out dir> <ref close-up> <its cell px> <ref screen> <x,y,w,h>] (E, E2, reference)
 using System;
@@ -48,6 +49,7 @@ bool roundsPreview = false;
 (string Rounds, string Out)? latchStills = null;
 (string Levels, string Out)? islandStills = null;
 string? channelShutters = null;
+string? repair = null;
 (string Rounds, string Out, int Level, string Tag)? linkStills = null;
 (int Level, float Seconds, string Out, string? Style)? clearVideo = null;
 (int Level, float Seconds, string Out, string Look, float From, string? Style)? walkerVideo = null;
@@ -122,6 +124,11 @@ for (int i = 0; i < args.Length; i++)
     {
         // --channel-shutters <out dir>: the look mock of the water channel and the wooden shutters (ChannelShutterMock)
         channelShutters = Path.GetFullPath(args[++i]);
+    }
+    else if (args[i] == "--repair" && i + 1 < args.Length)
+    {
+        // --repair <out dir>: the look mock of Twig's repair of the fifth place (RepairMock)
+        repair = Path.GetFullPath(args[++i]);
     }
     else if (args[i] == "--island-stills" && i + 2 < args.Length)
     {
@@ -327,6 +334,11 @@ if (boardCubes != null)
 if (channelShutters != null)
 {
     return ChannelShutterMock.Write(root, channelShutters);
+}
+
+if (repair != null)
+{
+    return ChannelShutterMock.WriteRepair(root, repair);
 }
 
 if (islandStills != null)

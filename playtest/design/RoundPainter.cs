@@ -85,6 +85,14 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Look mocks only: drawn on the board over the cubes, keys and bridges, under the entry arches and the walkers. Null in the game.</summary>
         public static Action<IPainter, RoundLevelScreen, RoundBoardLayout>? MockOverCubes { get; set; }
 
+        /// <summary>
+        /// Look mocks only: draws pod place <c>k</c> (its plate box) instead of the game when it returns true. Null in the game.
+        /// </summary>
+        public static Func<IPainter, RoundLevelScreen, int, Box, bool>? MockPlace { get; set; }
+
+        /// <summary>Look mocks only: drawn over the pod places (their plate boxes), under the columns. Null in the game.</summary>
+        public static Action<IPainter, RoundLevelScreen, IReadOnlyList<Box>>? MockOverPlaces { get; set; }
+
         /// <summary>The variant a round material's family is drawn with by hosts that know only variants.</summary>
         public static VariantId FamilyVariant(int material) => RoundLook.WalkerVariant(RoundMaterial.All[material].Family);
 
@@ -189,6 +197,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushAlpha(hud);
                 LevelScreen.TrayPanel(p, r);
                 Places(p, s, cache);
+                MockOverPlaces?.Invoke(p, s, cache.Regions.Slots);
                 if (boosters)
                 {
                     BoosterBar(p, s, r.Boosters);
@@ -751,6 +760,11 @@ namespace Bloomlings.Playtest.Design
             for (int k = 0; k < count; k++)
             {
                 Box plate = r.Slots[k];
+                if (MockPlace != null && MockPlace(p, s, k, plate))
+                {
+                    continue;
+                }
+
                 bool extra = k >= RoundRules.Capacity;
                 int pod = a.PodIn(k);
                 if (pod < 0)
