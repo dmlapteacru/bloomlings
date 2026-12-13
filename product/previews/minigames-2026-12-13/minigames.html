@@ -1,0 +1,224 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#efe6d6;font-family:"DejaVu Sans",Arial,sans-serif;color:#4a3320}
+.row{display:flex;gap:28px;padding:28px;align-items:flex-start}
+.col{width:360px}
+h2{font-size:20px;margin:0 0 4px} .sub{font-size:13px;color:#7a5a3a;margin-bottom:10px;height:34px}
+.phone{box-sizing:border-box;width:360px;height:740px;border-radius:34px;background:#fff8ec;border:6px solid #3d2c1e;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.notes{font-size:13px;line-height:1.35;margin-top:10px}
+.notes b{color:#c0392b}
+svg text{font-family:"DejaVu Sans",Arial,sans-serif}
+</style></head><body>
+<div class="row">
+
+<!-- 1 DIG -->
+<div class="col"><h2>1. Грядка Сприга</h2><div class="sub">копать клетки совком, найти все закопанные клады целиком</div>
+<div class="phone"><svg width="348" height="728" viewBox="0 0 348 728" style="display:block">
+<rect width="348" height="728" fill="#cfe7b0"/>
+<rect x="10" y="12" width="44" height="44" rx="10" fill="#e9d3a6" stroke="#8a5a2b" stroke-width="3"/><text x="32" y="42" font-size="22" text-anchor="middle">‹</text>
+<rect x="74" y="10" width="200" height="48" rx="12" fill="#c98a4a" stroke="#7a4a20" stroke-width="3"/><text x="174" y="41" font-size="19" fill="#fff" text-anchor="middle" font-weight="bold">Грядка Сприга</text>
+<rect x="284" y="16" width="56" height="36" rx="18" fill="#3d2c1e"/><text x="312" y="39" font-size="12" fill="#fff" text-anchor="middle">2д 5ч</text>
+<!-- stage bar -->
+<rect x="20" y="72" width="308" height="22" rx="11" fill="#fff" stroke="#8a5a2b" stroke-width="2"/><rect x="22" y="74" width="120" height="18" rx="9" fill="#7cc04b"/>
+<text x="174" y="88" font-size="12" text-anchor="middle">Поле 2 / 5</text>
+<!-- targets -->
+<rect x="20" y="104" width="308" height="62" rx="12" fill="#fff8ec" stroke="#c8a878" stroke-width="2"/>
+<text x="30" y="124" font-size="12">Найди:</text>
+<g transform="translate(36,130)"><rect width="16" height="16" fill="#e35d8a"/><rect x="16" width="16" height="16" fill="#e35d8a"/><rect y="16" width="16" height="16" fill="#e35d8a"/></g>
+<text x="78" y="152" font-size="13">✓</text>
+<g transform="translate(110,134)"><rect width="16" height="16" fill="#f2b233"/><rect x="16" width="16" height="16" fill="#f2b233"/><rect x="32" width="16" height="16" fill="#f2b233"/></g>
+<g transform="translate(190,130)"><rect width="16" height="16" fill="#9b6bd6"/><rect x="16" width="16" height="16" fill="#9b6bd6"/><rect y="16" width="16" height="16" fill="#9b6bd6"/><rect x="16" y="16" width="16" height="16" fill="#9b6bd6"/></g>
+<text x="250" y="152" font-size="12">луковицы</text>
+<!-- field 6x7 -->
+<g transform="translate(34,182)">
+<rect x="-10" y="-10" width="300" height="350" rx="16" fill="#8a5a2b"/>
+<g id="cells"></g>
+</g>
+<!-- reward chest -->
+<rect x="250" y="540" width="80" height="60" rx="10" fill="#fff" stroke="#c8a878" stroke-width="2"/><text x="290" y="566" font-size="22" text-anchor="middle">🎁</text><text x="290" y="590" font-size="11" text-anchor="middle">за поле</text>
+<!-- token -->
+<rect x="20" y="545" width="150" height="52" rx="26" fill="#fff" stroke="#8a5a2b" stroke-width="3"/>
+<text x="52" y="579" font-size="26" text-anchor="middle">🪏</text><text x="118" y="580" font-size="22" text-anchor="middle" font-weight="bold">× 14</text>
+<text x="174" y="640" font-size="13" text-anchor="middle">Тап по клетке = 1 совок.</text>
+<text x="174" y="660" font-size="13" text-anchor="middle">Совки дают победы в уровнях:</text>
+<text x="174" y="680" font-size="13" text-anchor="middle">Normal +1 · Hard +2 · Super Hard +3</text>
+</svg></div>
+<div class="notes"><b>1</b> Сверху — что закопано (формы и цвета клада). <b>2</b> Тап по клетке земли — совок копает её: пусто, или кусочек клада. <b>3</b> Откопал все клады поля — награда за поле и следующее поле (5 полей, каждое больше). <b>4</b> Думать есть над чем: форма клада подсказывает, где его продолжение.</div></div>
+
+<!-- 2 SLINGSHOT -->
+<div class="col"><h2>2. Рогатка Твига</h2><div class="sub">стрелять желудями по горшкам, ящикам и банкам на полке</div>
+<div class="phone"><svg width="348" height="728" viewBox="0 0 348 728" style="display:block">
+<rect width="348" height="728" fill="#d9ecf5"/>
+<rect x="10" y="12" width="44" height="44" rx="10" fill="#e9d3a6" stroke="#8a5a2b" stroke-width="3"/><text x="32" y="42" font-size="22" text-anchor="middle">‹</text>
+<rect x="74" y="10" width="200" height="48" rx="12" fill="#c98a4a" stroke="#7a4a20" stroke-width="3"/><text x="174" y="41" font-size="19" fill="#fff" text-anchor="middle" font-weight="bold">Рогатка Твига</text>
+<rect x="284" y="16" width="56" height="36" rx="18" fill="#3d2c1e"/><text x="312" y="39" font-size="12" fill="#fff" text-anchor="middle">3д 1ч</text>
+<rect x="20" y="72" width="308" height="22" rx="11" fill="#fff" stroke="#8a5a2b" stroke-width="2"/><rect x="22" y="74" width="80" height="18" rx="9" fill="#7cc04b"/>
+<text x="174" y="88" font-size="12" text-anchor="middle">Полка 3 / 10</text>
+<!-- shelf -->
+<rect x="24" y="330" width="300" height="16" fill="#8a5a2b"/><rect x="24" y="210" width="300" height="12" fill="#8a5a2b"/>
+<!-- items upper shelf -->
+<g><rect x="50" y="160" width="40" height="50" rx="6" fill="#b5d9e8" stroke="#5a8aa0" stroke-width="2"/><text x="70" y="192" font-size="10" text-anchor="middle">стекло</text></g>
+<g><path d="M120 170 h44 l-6 40 h-32z" fill="#d9774a" stroke="#8a3a1a" stroke-width="2"/><text x="142" y="196" font-size="10" fill="#fff" text-anchor="middle">глина</text></g>
+<g><rect x="200" y="166" width="48" height="44" fill="#c99a5a" stroke="#6a4a20" stroke-width="2"/><line x1="200" y1="188" x2="248" y2="188" stroke="#6a4a20"/><text x="224" y="182" font-size="10" text-anchor="middle">ящик</text></g>
+<g><rect x="270" y="172" width="34" height="38" rx="6" fill="#b5d9e8" stroke="#5a8aa0" stroke-width="2"/></g>
+<!-- lower shelf stacks -->
+<g><path d="M44 290 h40 l-5 40 h-30z" fill="#d9774a" stroke="#8a3a1a" stroke-width="2"/><path d="M48 250 h32 l-4 40 h-24z" fill="#d9774a" stroke="#8a3a1a" stroke-width="2"/></g>
+<g><rect x="110" y="282" width="52" height="48" fill="#c99a5a" stroke="#6a4a20" stroke-width="2"/><rect x="116" y="238" width="40" height="44" fill="#c99a5a" stroke="#6a4a20" stroke-width="2"/><text x="136" y="264" font-size="11" text-anchor="middle">2</text></g>
+<g><rect x="196" y="290" width="40" height="40" rx="6" fill="#b5d9e8" stroke="#5a8aa0" stroke-width="2"/><rect x="198" y="250" width="36" height="40" rx="6" fill="#b5d9e8" stroke="#5a8aa0" stroke-width="2"/><rect x="200" y="214" width="32" height="36" rx="6" fill="#b5d9e8" stroke="#5a8aa0" stroke-width="2" opacity=".6"/></g>
+<g><path d="M260 290 h44 l-6 40 h-32z" fill="#d9774a" stroke="#8a3a1a" stroke-width="2"/></g>
+<!-- aim -->
+<path d="M174 610 Q 210 420 216 270" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 7"/>
+<circle cx="216" cy="268" r="14" fill="none" stroke="#c0392b" stroke-width="3"/>
+<!-- slingshot -->
+<path d="M150 640 L174 600 L198 640" fill="none" stroke="#6a4a20" stroke-width="10" stroke-linecap="round"/><line x1="174" y1="600" x2="174" y2="690" stroke="#6a4a20" stroke-width="10"/>
+<ellipse cx="174" cy="604" rx="11" ry="13" fill="#9a6a30"/>
+<rect x="20" y="640" width="110" height="46" rx="23" fill="#fff" stroke="#8a5a2b" stroke-width="3"/><text x="48" y="672" font-size="22" text-anchor="middle">🌰</text><text x="96" y="671" font-size="20" text-anchor="middle" font-weight="bold">× 9</text>
+<rect x="250" y="630" width="80" height="60" rx="10" fill="#fff" stroke="#c8a878" stroke-width="2"/><text x="290" y="656" font-size="22" text-anchor="middle">🎁</text><text x="290" y="680" font-size="11" text-anchor="middle">за полку</text>
+<text x="174" y="716" font-size="12" text-anchor="middle">Тап по предмету = 1 жёлудь</text>
+</svg></div>
+<div class="notes"><b>1</b> На полке стопки: стекло бьётся с 1 попадания, глина с 2, ящик с 3 (цифра — сколько осталось). <b>2</b> Тап по предмету — Твиг стреляет, жёлудь летит по дуге. <b>3</b> Разбитый предмет роняет те, что стояли на нём, — они тоже бьются (цепочка, «вау»-момент). <b>4</b> Полка пустая — награда и следующая полка (10 полок: сарай, теплица, веранда…). Без настоящей физики — заранее рассчитанные падения, дёшево и честно.</div></div>
+
+</div><div class="row">
+
+<!-- 3 NECTAR -->
+<div class="col"><h2>3. Нектар Блум</h2><div class="sub">угадать рецепт нектара из цветов по подсказкам (как Wordle)</div>
+<div class="phone"><svg width="348" height="728" viewBox="0 0 348 728" style="display:block">
+<rect width="348" height="728" fill="#f5e1ef"/>
+<rect x="10" y="12" width="44" height="44" rx="10" fill="#e9d3a6" stroke="#8a5a2b" stroke-width="3"/><text x="32" y="42" font-size="22" text-anchor="middle">‹</text>
+<rect x="74" y="10" width="200" height="48" rx="12" fill="#c98a4a" stroke="#7a4a20" stroke-width="3"/><text x="174" y="41" font-size="19" fill="#fff" text-anchor="middle" font-weight="bold">Нектар Блум</text>
+<rect x="284" y="16" width="56" height="36" rx="18" fill="#3d2c1e"/><text x="312" y="39" font-size="12" fill="#fff" text-anchor="middle">1д 9ч</text>
+<rect x="20" y="72" width="308" height="22" rx="11" fill="#fff" stroke="#8a5a2b" stroke-width="2"/><rect x="22" y="74" width="140" height="18" rx="9" fill="#7cc04b"/>
+<text x="174" y="88" font-size="12" text-anchor="middle">Рецепт 5 / 10</text>
+<!-- jar -->
+<path d="M134 104 h80 v14 l12 12 v56 a14 14 0 0 1 -14 14 h-76 a14 14 0 0 1 -14 -14 v-56 l12 -12z" fill="#fff" stroke="#c070a0" stroke-width="3"/>
+<text x="174" y="168" font-size="30" text-anchor="middle">?</text>
+<!-- guess rows -->
+<g font-size="22" text-anchor="middle">
+<g transform="translate(54,218)">
+ <rect x="0" width="52" height="52" rx="10" fill="#7cc04b"/><text x="26" y="35">🌷</text>
+ <rect x="62" width="52" height="52" rx="10" fill="#bbb"/><text x="88" y="35">🌼</text>
+ <rect x="124" width="52" height="52" rx="10" fill="#f2b233"/><text x="150" y="35">🌸</text>
+ <rect x="186" width="52" height="52" rx="10" fill="#bbb"/><text x="212" y="35">🌻</text>
+</g>
+<g transform="translate(54,280)">
+ <rect x="0" width="52" height="52" rx="10" fill="#7cc04b"/><text x="26" y="35">🌷</text>
+ <rect x="62" width="52" height="52" rx="10" fill="#f2b233"/><text x="88" y="35">🌸</text>
+ <rect x="124" width="52" height="52" rx="10" fill="#7cc04b"/><text x="150" y="35">🪻</text>
+ <rect x="186" width="52" height="52" rx="10" fill="#bbb"/><text x="212" y="35">🌹</text>
+</g>
+<g transform="translate(54,342)">
+ <rect x="0" width="52" height="52" rx="10" fill="#fff" stroke="#c070a0" stroke-width="3"/><text x="26" y="35">🌷</text>
+ <rect x="62" width="52" height="52" rx="10" fill="#fff" stroke="#c070a0" stroke-width="3"/>
+ <rect x="124" width="52" height="52" rx="10" fill="#fff" stroke="#c070a0" stroke-width="3" stroke-dasharray="5 4"/>
+ <rect x="186" width="52" height="52" rx="10" fill="#fff" stroke="#c070a0" stroke-width="3" stroke-dasharray="5 4"/>
+</g>
+</g>
+<!-- legend -->
+<rect x="20" y="406" width="308" height="44" rx="10" fill="#fff8ec"/>
+<rect x="30" y="418" width="18" height="18" rx="4" fill="#7cc04b"/><text x="54" y="432" font-size="11">на месте</text>
+<rect x="120" y="418" width="18" height="18" rx="4" fill="#f2b233"/><text x="144" y="432" font-size="11">есть, не тут</text>
+<rect x="232" y="418" width="18" height="18" rx="4" fill="#bbb"/><text x="256" y="432" font-size="11">нет</text>
+<!-- palette -->
+<g font-size="26" text-anchor="middle">
+<g transform="translate(24,466)">
+<rect width="300" height="64" rx="14" fill="#fff" stroke="#c8a878" stroke-width="2"/>
+<text x="27" y="42">🌷</text><text x="77" y="42">🌼</text><text x="127" y="42">🌸</text><text x="177" y="42">🪻</text><text x="227" y="42">🌻</text><text x="275" y="42">🌹</text>
+</g></g>
+<rect x="94" y="550" width="160" height="56" rx="28" fill="#7cc04b" stroke="#4a8a2a" stroke-width="3"/><text x="174" y="584" font-size="18" fill="#fff" text-anchor="middle" font-weight="bold">Сварить 💧1</text>
+<rect x="20" y="624" width="120" height="46" rx="23" fill="#fff" stroke="#8a5a2b" stroke-width="3"/><text x="48" y="656" font-size="22" text-anchor="middle">💧</text><text x="100" y="655" font-size="20" text-anchor="middle" font-weight="bold">× 11</text>
+<rect x="250" y="616" width="80" height="60" rx="10" fill="#fff" stroke="#c8a878" stroke-width="2"/><text x="290" y="642" font-size="22" text-anchor="middle">🎁</text><text x="290" y="666" font-size="11" text-anchor="middle">за рецепт</text>
+</svg></div>
+<div class="notes"><b>1</b> В банке спрятан рецепт: 4 цветка в порядке (первые рецепты — 3 цветка из 4 видов). <b>2</b> Игрок ставит цветы снизу в пустые ячейки и жмёт «Сварить» = 1 капля нектара. <b>3</b> Каждая ячейка подсвечивается: зелёная — верно, жёлтая — такой цветок есть, но в другом месте, серая — нет. <b>4</b> Угадал — банка наливается, награда, следующий рецепт (10 рецептов). Чистая логика — для нашей «пазловой» аудитории.</div></div>
+
+<!-- 4 DEW -->
+<div class="col"><h2>4. Капель Дропа</h2><div class="sub">капля катится по листьям в горшки с очками; очки — к вехам</div>
+<div class="phone"><svg width="348" height="728" viewBox="0 0 348 728" style="display:block">
+<rect width="348" height="728" fill="#dcefe6"/>
+<rect x="10" y="12" width="44" height="44" rx="10" fill="#e9d3a6" stroke="#8a5a2b" stroke-width="3"/><text x="32" y="42" font-size="22" text-anchor="middle">‹</text>
+<rect x="74" y="10" width="200" height="48" rx="12" fill="#c98a4a" stroke="#7a4a20" stroke-width="3"/><text x="174" y="41" font-size="19" fill="#fff" text-anchor="middle" font-weight="bold">Капель Дропа</text>
+<rect x="284" y="16" width="56" height="36" rx="18" fill="#3d2c1e"/><text x="312" y="39" font-size="12" fill="#fff" text-anchor="middle">2д 2ч</text>
+<!-- milestone bar -->
+<rect x="20" y="72" width="308" height="22" rx="11" fill="#fff" stroke="#8a5a2b" stroke-width="2"/><rect x="22" y="74" width="170" height="18" rx="9" fill="#4aa8d8"/>
+<text x="174" y="88" font-size="12" text-anchor="middle">132 / 200 очков → 🎁</text>
+<!-- drop start rail -->
+<line x1="40" y1="122" x2="308" y2="122" stroke="#8a5a2b" stroke-width="4"/>
+<g fill="#fff" stroke="#8a5a2b" stroke-width="2"><circle cx="60" cy="122" r="7"/><circle cx="117" cy="122" r="7"/><circle cx="174" cy="122" r="7"/><circle cx="231" cy="122" r="7"/><circle cx="288" cy="122" r="7"/></g>
+<path d="M231 104 q -10 14 0 22 q 10 -8 0 -22z" fill="#4aa8d8" transform="translate(0,-4) scale(1)"/>
+<text x="231" y="98" font-size="11" text-anchor="middle">старт</text>
+<!-- pegs (leaves) -->
+<g id="pegs" fill="#7cc04b"></g>
+<!-- path -->
+<path d="M231 132 L216 178 L240 226 L222 272 L202 318 L222 366 L200 414 L184 470" fill="none" stroke="#4aa8d8" stroke-width="3" stroke-dasharray="5 5"/>
+<!-- pots -->
+<g font-size="13" text-anchor="middle" font-weight="bold">
+<g transform="translate(20,486)">
+<path d="M0 0 h44 l-6 46 h-32z" fill="#d9774a"/><text x="22" y="30" fill="#fff">5</text>
+<path d="M48 0 h44 l-6 46 h-32z" fill="#d9774a"/><text x="70" y="30" fill="#fff">10</text>
+<path d="M96 0 h44 l-6 46 h-32z" fill="#d9774a"/><text x="118" y="30" fill="#fff">20</text>
+<path d="M144 0 h44 l-6 46 h-32z" fill="#e8b830" stroke="#a07010" stroke-width="2"/><text x="166" y="30" fill="#fff">50</text>
+<path d="M192 0 h44 l-6 46 h-32z" fill="#d9774a"/><text x="214" y="30" fill="#fff">20</text>
+<path d="M240 0 h44 l-6 46 h-32z" fill="#d9774a"/><text x="262" y="30" fill="#fff">10</text>
+</g></g>
+<rect x="94" y="560" width="160" height="56" rx="28" fill="#4aa8d8" stroke="#2a6a98" stroke-width="3"/><text x="174" y="594" font-size="18" fill="#fff" text-anchor="middle" font-weight="bold">Капнуть 💧1</text>
+<rect x="20" y="630" width="120" height="46" rx="23" fill="#fff" stroke="#8a5a2b" stroke-width="3"/><text x="48" y="662" font-size="22" text-anchor="middle">💧</text><text x="100" y="661" font-size="20" text-anchor="middle" font-weight="bold">× 7</text>
+<rect x="250" y="622" width="80" height="60" rx="10" fill="#fff" stroke="#c8a878" stroke-width="2"/><text x="290" y="648" font-size="22" text-anchor="middle">🎁</text><text x="290" y="672" font-size="11" text-anchor="middle">200 очков</text>
+</svg></div>
+<div class="notes"><b>1</b> Сверху 5 точек старта — игрок выбирает, откуда капнуть. <b>2</b> «Капнуть» = 1 капля: она скачет по листьям вниз и падает в горшок с очками. <b>3</b> Очки копятся к вехам (10 вех, на каждой награда, в конце сундук). <b>4</b> Самая простая и «расслабляющая»; капли никогда не продаются (иначе это азарт).</div></div>
+
+<!-- 5 TRAIL -->
+<div class="col"><h2>Тропинка ивента</h2><div class="sub">50–80 побед за ивент, награды на шагах, в конце — суперприз</div>
+<div class="phone"><svg width="348" height="728" viewBox="0 0 348 728" style="display:block">
+<rect width="348" height="728" fill="#fbe3ea"/>
+<rect x="10" y="12" width="44" height="44" rx="10" fill="#e9d3a6" stroke="#8a5a2b" stroke-width="3"/><text x="32" y="42" font-size="22" text-anchor="middle">‹</text>
+<rect x="74" y="10" width="200" height="48" rx="12" fill="#c98a4a" stroke="#7a4a20" stroke-width="3"/><text x="174" y="41" font-size="17" fill="#fff" text-anchor="middle" font-weight="bold">Неделя сердечек</text>
+<rect x="284" y="16" width="56" height="36" rx="18" fill="#3d2c1e"/><text x="312" y="39" font-size="12" fill="#fff" text-anchor="middle">6д 3ч</text>
+<!-- grand prize -->
+<rect x="44" y="72" width="260" height="128" rx="18" fill="#fff" stroke="#e35d8a" stroke-width="4"/>
+<text x="174" y="94" font-size="13" text-anchor="middle" font-weight="bold">Финал · 50 побед</text>
+<g transform="translate(66,104)">
+<circle cx="24" cy="24" r="22" fill="#cfe7b0" stroke="#e35d8a" stroke-width="4"/><text x="24" y="32" font-size="20" text-anchor="middle">🌱</text>
+<circle cx="78" cy="24" r="22" fill="#f8c8dc" stroke="#e35d8a" stroke-width="4"/><text x="78" y="32" font-size="20" text-anchor="middle">🌸</text>
+<circle cx="132" cy="24" r="22" fill="#cfe6f5" stroke="#e35d8a" stroke-width="4"/><text x="132" y="32" font-size="20" text-anchor="middle">💧</text>
+<circle cx="186" cy="24" r="22" fill="#ead2b0" stroke="#e35d8a" stroke-width="4"/><text x="186" y="32" font-size="20" text-anchor="middle">🌰</text>
+</g>
+<text x="174" y="174" font-size="11" text-anchor="middle">рамка сезона + аватар на выбор (1 из 4 героев)</text>
+<text x="174" y="190" font-size="11" text-anchor="middle">+ 1000 монет + по бустеру</text>
+<!-- path -->
+<path d="M174 210 C 80 250, 270 300, 174 340 S 80 430, 174 470 S 270 560, 174 600" fill="none" stroke="#f3a6c0" stroke-width="22" stroke-linecap="round"/>
+<g font-size="11" text-anchor="middle">
+<g transform="translate(118,252)"><path d="M0 8 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 q0 12 -16 22 q-16 -10 -16 -22z" fill="#e35d8a"/></g>
+<text x="210" y="262">45 · 500</text>
+<g transform="translate(158,326)"><path d="M0 8 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 q0 12 -16 22 q-16 -10 -16 -22z" fill="#e35d8a"/></g>
+<text x="246" y="338">37 · 🎁</text>
+<g transform="translate(100,402)"><rect width="36" height="36" rx="8" fill="#fff" stroke="#e35d8a" stroke-width="3"/><text x="18" y="24" font-size="14">🎁</text></g>
+<text x="214" y="418" font-weight="bold">25 · большой сундук</text>
+<g transform="translate(160,454)"><circle cx="14" cy="14" r="16" fill="#7cc04b" stroke="#fff" stroke-width="3"/><text x="14" y="19" fill="#fff" font-size="13">✓</text></g>
+<text x="250" y="474">12 · бустер</text>
+<g transform="translate(214,520)"><circle cx="14" cy="14" r="16" fill="#7cc04b" stroke="#fff" stroke-width="3"/><text x="14" y="19" fill="#fff" font-size="13">✓</text></g>
+<text x="120" y="540">6 · 150</text>
+</g>
+<!-- player marker -->
+<circle cx="150" cy="380" r="18" fill="#fff" stroke="#3d2c1e" stroke-width="3"/><text x="150" y="386" font-size="16" text-anchor="middle">🙂</text>
+<text x="88" y="384" font-size="11" text-anchor="middle">ты: 29</text>
+<rect x="20" y="636" width="308" height="62" rx="14" fill="#fff8ec" stroke="#c8a878" stroke-width="2"/>
+<text x="174" y="660" font-size="12" text-anchor="middle">Шаг = победа (Normal 1 · Hard 2 · Super Hard 3)</text>
+<text x="174" y="682" font-size="12" text-anchor="middle">Наверху страницы — ссылка на сезонный пак</text>
+</svg></div>
+<div class="notes"><b>1</b> Тропинка снизу вверх, на шагах — сами награды. <b>2</b> На середине (≈25) — большой сундук (стиль очистки сезона + монеты), чтобы не бросали. <b>3</b> Наверху — суперприз: рамка сезона + аватар на выбор из 4 (герои в образах этого ивента). <b>4</b> Длина: 11 дней — 50, 18 дней — 70–80 побед.</div></div>
+
+</div>
+<script>
+// dig cells
+const g=document.getElementById('cells');let h='';
+const dug={ '0,1':'#e35d8a','1,1':'#e35d8a','0,2':'#e35d8a','3,3':'#f2b233','2,0':'e','4,5':'e','1,4':'e','5,2':'e','3,6':'#9b6bd6'};
+for(let r=0;r<7;r++)for(let c=0;c<6;c++){const k=c+','+r;const x=c*48,y=r*48;const d=dug[k];
+ if(!d)h+=`<rect x="${x}" y="${y}" width="44" height="44" rx="8" fill="#b07a45" stroke="#7a4a20" stroke-width="2"/><circle cx="${x+14}" cy="${y+16}" r="3" fill="#8a5a2b"/><circle cx="${x+30}" cy="${y+28}" r="2.5" fill="#8a5a2b"/>`;
+ else if(d==='e')h+=`<rect x="${x}" y="${y}" width="44" height="44" rx="8" fill="#5a3a1a"/>`;
+ else h+=`<rect x="${x}" y="${y}" width="44" height="44" rx="8" fill="#5a3a1a"/><rect x="${x+4}" y="${y+4}" width="36" height="36" rx="6" fill="${d}"/>`;}
+h+=`<g transform="translate(96,192)"><circle cx="22" cy="0" r="0"/></g><text x="190" y="214" font-size="28">👆</text>`;
+g.innerHTML=h;
+// pegs
+const p=document.getElementById('pegs');let s='';
+for(let r=0;r<8;r++){const n=r%2?5:6;const off=r%2?62:36;for(let i=0;i<n;i++){const x=off+i*54,y=156+r*46;s+=`<ellipse cx="${x}" cy="${y}" rx="11" ry="6" transform="rotate(${r%2?-20:20} ${x} ${y})"/>`;}}
+p.innerHTML=s;
+</script>
+</body></html>
