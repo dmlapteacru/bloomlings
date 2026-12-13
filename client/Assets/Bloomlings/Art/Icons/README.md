@@ -9,8 +9,8 @@ The owner's icon pictures of `specs/005-reference-look/pictures.md`, in `Resourc
   `OwnerPictures.VariantIcon`) for the sticker tiles of pods, slots, the jam row and flights, and the simplified
   `field-{…}.png` (256 × 256, G17–G24; `OwnerPictures.FieldIcon`) for the board tiles and the finished picture.
 - The Petals lotus: `currency-lotus.png` (256 × 256; `OwnerPictures.CurrencyLotus`).
-- The Coins coin: `currency-coin.png` (209 × 214), the owner's coin from the owner's Squeeze Pop project, a stand-in until the
-  owner draws the game's own coin (the owner, 2026-12-13), drawn nowhere yet (record in `../Decor/SOURCE.md`).
+- The Coins coin: `currency-coin.png` (252 × 256), the owner's coin of 2026-12-13, for the switch from Petals to
+  Coins and drawn nowhere yet; the six coin packs for the shop are `Decor/shop-coins-1…6.png` (record in `../Decor/SOURCE.md`).
 
 How the builds use them:
 

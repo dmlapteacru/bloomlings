@@ -59,7 +59,9 @@ with Lanczos to the width given, saved as PNG32; no other change.
 | `offer-rays.png` | the offer's scene: the sun's rays with sparkles over bushes with flowers and a cream floor (opaque) | 1536 × 1024 WebP `0fea77da021b900e8b1b5f649c217ba2ffa92373f6c4f6f4506b54a2efbb897d` | 1024 × 683 | `92d6a5b743d57c5c5c29c27e0a17a6395f6680b28e02d38dd87dd23f15d17f1c` |
 | `offer-seal.png` | the discount seal: a red scalloped badge in a yellow rim, no text | 1254² WebP `7c56bb9489fd8bbdafb3d44e8338859680cdc385adf6b9e20a9768b83c1902d0` | 384 × 384 | `2fe476aee3b4e61b6af0633e4204c334dbbe403b75d6924d51763850d29b3275` |
 
-## Home bubble pictures and the coin — 2026-12-12
+## Home bubble pictures — 2026-12-12
+
+(The stand-in coin copied from Squeeze Pop that day was replaced by the owner's own coin on 2026-12-13, below.)
 
 Three bubble pictures the owner sent in the chat on 2026-12-12 ("Картинки пузырей No Ads, Starter Pack, Daily"; for the
 Starter Pack only the bubble picture). Each production derivative is the owner's 1536 × 1024 WebP cropped to its drawn
@@ -72,7 +74,24 @@ side, PNG32; no other change.
 | `bubble-noads.png` | No Ads: Sprig in a pink heart scarf pushing the red crossed "AD" sign | `e5c6cbd9006b9e5c85e203caec6bbd61f9364add9dcc526426b4347c39566ca9` | (25, 45)–(1478, 987) | 512 × 332 | `aac164e3ba356ed7b097b75b3bc4f5d4e56ef452d79d42a12cf732e2a3e0b00d` |
 | `bubble-starter.png` | the Starter Pack: Twig in the acorn hat with a purple backpack holding the lotus and a gift; kept for the Starter offer, drawn nowhere yet | `958803ac4e9a5a9af515d754ed13064bec4463657a12d8e1e45e039e9586eaf3` | (134, 13)–(1357, 1007) | 512 × 416 | `a97632cd4296831015d3ace9385064cb60e9fe2762fd69c06aec532bc4d41e5a` |
 
-`Icons/currency-coin.png` (209 × 214, SHA-256 `aabf2c451e5c5034c5acd566ec702f43166b43f3735ecc1455492b3d0c4d318c`) is a
-byte-for-byte copy of the coin icon of the owner's own Squeeze Pop project (`client/Assets/Art/UI/Icons/coin_star.png`,
-the owner: "иконка монеты - возьми из squeeze pop", 2026-12-12): a gold coin with a star. It is a stand-in until the owner
-draws the game's own coin and coin packs (the owner, 2026-12-13), drawn nowhere yet.
+## The coin and the shop's coin packs — 2026-12-13
+
+The owner's own pictures, sent in the chat on 2026-12-13 ("Главная монетка и 6 картинок для магазина. По нарастающей."):
+the game's coin (a gold coin with three leaves) and six coin-pack pictures for the shop, smallest to biggest. They replace
+the stand-in coin copied from Squeeze Pop on 2026-12-12. The six packs came with transparent backgrounds (their glow is
+in the colour channels at alpha 0, cleared here); each is cropped to its alpha box (alpha above 20, a 6 px margin) and
+resized with Lanczos to 512 px on its long side, PNG32. The coin came opaque on black: the coin's silhouette (brightness
+above 60, holes filled) is kept opaque, its antialiased rim takes alpha from its brightness and is un-blended from the
+black, then cropped the same way and resized to 256 px on its long side.
+
+| File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|---|
+| `../Icons/Resources/Icons/currency-coin.png` | the Coins currency icon | 1536 × 1024 PNG `9c8c92668c152c4938a7758b9212a17fa3972068e239b099e1475a2ed843851d` | (293, 38)–(1212, 973) | 252 × 256 | `682177b24af6b0644b51dc778f5d18f743cc3e8153f031b4c6fdde372882f2a8` |
+| `shop-coins-1.png` | pack 1: three small stacks | 1536 × 1024 `33568a1b3f10afee6b1566eed834038463d063b436927fef2651349a7f9f4634` | (162, 47)–(1362, 981) | 512 × 399 | `c61fbb8df59bcdc56fbe65827de0e2acf2c43f792663147757bb185748d524d2` |
+| `shop-coins-2.png` | pack 2: more stacks | 1536 × 1024 `1ebf06949e80c076b28b923e490496db682caf295e5f2e1acd0ec94ca60bf9cb` | (155, 69)–(1379, 954) | 512 × 370 | `95399f7131d1e7617041970145dc3c139323b6aa36ad1594fb3afdb617c62bf4` |
+| `shop-coins-3.png` | pack 3: a heap | 1536 × 1024 `37e429fe17e77f12921b33c5f1aafd4f3e754b7a5c9edc64e43cb715373bd63e` | (84, 23)–(1473, 998) | 512 × 359 | `32e5fe207f8319fc5dfe6775ed7341391b7e18a3b31b4411b14c20fbac1f0d40` |
+| `shop-coins-4.png` | pack 4: Sprig and Drop on a heap with a purple ribbon | 1536 × 1024 `026f6598523a2b9ad5297e4648636116b1398a8ffd375ee041cd45e272722be6` | (143, 24)–(1380, 1004) | 512 × 406 | `a80f0d6e9247cb1e26fbe4748e567057f0ac82c2ae51d92a8555bc2d9e10fcdf` |
+| `shop-coins-5.png` | pack 5: Twig in a purple sack of coins | 1254² `e037a9f136f0673a4107416f6ee3fe1c2c77b7ed16af3dbbf673057506afb945` | (107, 5)–(1134, 1248) | 423 × 512 | `d00d2dfc82fb8270eef2afc0f9a36607df052f32f4689760ed3135d09850e1d8` |
+| `shop-coins-6.png` | pack 6: Drop in a top hat and monocle in an open chest of coins | 1254² `838f07b37daa4f237fcb06344a48ace5b12fd5a60c39c982ab8c687c72e890b2` | (58, 27)–(1205, 1236) | 486 × 512 | `c43f08ee7903b45c0fdbbeebdefd07fbed0958e879e37b2628f4166d2f48479f` |
+
+Drawn nowhere yet: they go in with the switch from Petals to Coins (liveops plan §9 п.1).
