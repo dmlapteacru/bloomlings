@@ -25,7 +25,7 @@ import {validate} from './schema.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const POLICY='17§5 extended: uniform over legal actions + wait before a state event';
 export const FIXTURE_POLICY='17§5 extended';
-const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters'];
+const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters','repair'];
 // owner decisions behind a level's exception string (content/rounds/levels keeps them as a note); the rule names the
 // audit failure it excuses, matched on the audit's own wording
 export const OWNER_EXCEPTIONS={
@@ -83,6 +83,8 @@ export function levelV1(L,engine,definitionVersion=1){const d=L.definition,n=L.l
   tray:d.tray,
   // latch + acorn key (17 §8, 2026-11-01): {column, depth, key} each, key a cell index of the rows (bottom first, y*w+x)
   ...(d.latches&&d.latches.length?{latches:d.latches.map(l=>({column:l.column,depth:l.depth,key:l.key}))}:{}),
+  // Twig's repair of the fifth place (17 §8, 2026-12-13): four places at the start, capacity the full row
+  ...(d.repair?{repair:{code:d.repair.material,count:d.repair.count}}:{}),
   mechanics:MECHANICS.filter(m=>recipe.includes(m)),...(ex?{exception:ex}:{}),engine};}
 export function pictureV1(pic){const tag=k=>typeof pic[k]==='string'&&pic[k]?{[k]:pic[k]}:{};
  return {format:'round-picture.v1',id:pic.id,version:pic.version,title:pic.title,...tag('family'),...tag('direction'),...tag('subject'),...tag('source'),
@@ -134,7 +136,7 @@ export function auditCheck(from,to,levels){const report=path.join(ROUNDS,`audit-
 
 // ---- the pilot's catalog hash (tools/gameplay-pilot-v12/build.mjs): did the owner play these very definitions? ----
 function pilotCatalogHash(levelsInOrder){return sha256(JSON.stringify(levelsInOrder.map(L=>{const d=L.definition;
- return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{})};})));}
+ return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{}),...(d.repair?{repair:d.repair}:{})};})));}
 
 // ---- export ----
 // --repack (the owner, 2026-11-02: «не перегенерировать… записать какое-то исключение»): an already transferred wave,

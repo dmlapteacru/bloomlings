@@ -44,7 +44,8 @@ export function fingerprints(){return Object.fromEntries(Object.entries(ENGINE_F
 export function us(ms){const v=ms*1000,r=Math.round(v);if(!Number.isFinite(v)||Math.abs(v-r)>1e-3)throw Error(`time ${ms} ms is not a whole µs`);return r;}
 
 // the engine's level object from a round-level.v1 definition (pods carry `code` on the wire, `color` in the engine)
-export function engineLevel(def){return {id:def.number,w:def.board.w,h:def.board.h,rowsBottomFirst:def.board.rowsBottomFirst,entries:def.board.entries,capacity:def.capacity,
+// (a repair level, 17 §8, 2026-12-13: round-level.v1's capacity is the full row; the engine's level has the repair instead)
+export function engineLevel(def){return {id:def.number,w:def.board.w,h:def.board.h,rowsBottomFirst:def.board.rowsBottomFirst,entries:def.board.entries,...(def.repair?{repair:{material:def.repair.code,count:def.repair.count}}:{capacity:def.capacity}),
  pods:def.pods.map(p=>({color:p.code,count:p.count,...(p.mystery?{mystery:p.mystery}:{}),...(p.group?{group:p.group}:{})})),tray:def.tray,...(def.board.hero?{hero:def.board.hero}:{}),...(def.board.hiddenCells?{hiddenCells:def.board.hiddenCells}:{}),...(def.latches?{latches:def.latches.map(l=>({column:l.column,depth:l.depth,key:l.key}))}:{}),
  // water channel and shutters (17 §8, 2026-11-05): board.channel, board.shutters of round-level.v1
  ...(def.board.channel?{channel:{spring:def.board.channel.spring,exits:def.board.channel.exits.map(e=>({cell:e.cell,route:e.route.slice(),rideUs:e.rideUs}))}}:{}),

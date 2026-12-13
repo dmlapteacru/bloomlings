@@ -496,7 +496,12 @@ C# port follows:
   (`before` / `after`: places, mean free, share full, most taken; `fastMost` the most taken after it when the solution is
   tapped as soon as accepted; never 5 is a note, «полезный запас»), recorded as `checks.repair`; the card's line
   `repair: {material, count}`.
-- *Not yet*: the pilot, the export and the C# port.
+- *Export* (2026-12-13): `round-level.v1` carries `repair: {code, count}` beside `capacity` 5 (the full row) and
+  `mechanics` `"repair"` (the schema in `specs/006-round-levels-in-game/contracts/` and its copy in
+  `core/src/Bloomlings.Content/Schemas/`); `conformance.mjs engineLevel` turns it back into the engine's `repair` without a
+  capacity. The pilot (`tools/gameplay-pilot-v12`) plays neither the channel nor the shutters nor the repair: the owner
+  samples such levels on the playtest APK.
+- *Not yet*: the C# port and the reference fixture's repair cases.
 
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,
