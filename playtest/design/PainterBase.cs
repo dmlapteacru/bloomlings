@@ -21,6 +21,9 @@ namespace Bloomlings.Playtest.Design
     {
         private readonly List<(Box Box, Action Action)> _hits = new List<(Box, Action)>();
         private readonly List<(Box Box, Action? Previous, Action? Next, int After, Action<float>? Delta)> _scrolls = new List<(Box, Action?, Action?, int, Action<float>?)>();
+        private readonly List<(Box Box, int After, Action<DragPhase, float, float> Action)> _drags = new List<(Box, int, Action<DragPhase, float, float>)>();
+        private Action<DragPhase, float, float>? _freeDrag;
+        private int _dragsAtMark;
         private readonly List<float> _alpha = new List<float>();
         private readonly List<(float Dx, float Dy, float Sx, float Sy, float Cx, float Cy, float Degrees)> _transforms = new List<(float, float, float, float, float, float, float)>();
         private (float X, float Y, float At)? _release;
@@ -79,14 +82,18 @@ namespace Bloomlings.Playtest.Design
             }
             _hits.Clear();
             _scrolls.Clear();
+            _drags.Clear();
             _coverAt = -1;
             _alpha.Clear();
             _transforms.Clear();
         }
 
         /// <summary>Where this frame's touch areas, alphas and transforms stand now (<see cref="ForgetSince"/>).</summary>
-        protected (int Hits, int Scrolls, int CoverAt, int Alphas, int Transforms) FrameMarks() =>
-            (_hits.Count, _scrolls.Count, _coverAt, _alpha.Count, _transforms.Count);
+        protected (int Hits, int Scrolls, int CoverAt, int Alphas, int Transforms) FrameMarks()
+        {
+            _dragsAtMark = _drags.Count;
+            return (_hits.Count, _scrolls.Count, _coverAt, _alpha.Count, _transforms.Count);
+        }
 
         /// <summary>
         /// Forgets what was registered since <paramref name="marks"/> (a draw made only for its pictures, <see cref="IPictureWarmer"/>):
@@ -96,6 +103,7 @@ namespace Bloomlings.Playtest.Design
         {
             Trim(_hits, marks.Hits);
             Trim(_scrolls, marks.Scrolls);
+            Trim(_drags, Math.Min(_dragsAtMark, _drags.Count));
             _coverAt = marks.CoverAt;
             Trim(_alpha, marks.Alphas);
             Trim(_transforms, marks.Transforms);
@@ -115,6 +123,19 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public void TouchDown(float x, float y)
         {
+            _freeDrag = null;
+            int drag = DragAt(x, y);
+            if (drag >= 0)
+            {
+                // A free drag takes the whole touch: no tap, no scroll.
+                _coast = null;
+                _gesture = null;
+                _freeDrag = _drags[drag].Action;
+                Finger = (x, y);
+                _freeDrag(DragPhase.Down, x, y);
+                return;
+            }
+
             _coast = null;
             _scrollMotion.Press(y, InputTime ?? Now);
             _gesture = TouchGesture.For(Dpi, Width);
@@ -130,6 +151,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The finger moves: once it drags a page, nothing looks pressed any more.</summary>
         public void TouchMove(float x, float y)
         {
+            if (_freeDrag != null)
+            {
+                Finger = (x, y);
+                _freeDrag(DragPhase.Move, x, y);
+                return;
+            }
+
             if (_gesture == null || !_gesture.Down)
             {
                 return;
@@ -152,6 +180,14 @@ namespace Bloomlings.Playtest.Design
         public bool TouchUp(float x, float y)
         {
             Finger = null;
+            if (_freeDrag != null)
+            {
+                Action<DragPhase, float, float> drag = _freeDrag;
+                _freeDrag = null;
+                drag(DragPhase.Up, x, y);
+                return true;
+            }
+
             if (_gesture == null)
             {
                 return false;
@@ -191,6 +227,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The system took the touch: nothing taps.</summary>
         public void TouchCancel()
         {
+            if (_freeDrag != null)
+            {
+                Action<DragPhase, float, float> drag = _freeDrag;
+                _freeDrag = null;
+                drag(DragPhase.Cancel, 0f, 0f);
+            }
+
             _coast = null;
             _scrollMotion.Stop();
             _gesture?.Cancel();
@@ -199,6 +242,31 @@ namespace Bloomlings.Playtest.Design
 
         public void Scroll(Box area, Action? previous = null, Action? next = null) => _scrolls.Add((ToScreen(area), previous, next, _hits.Count, null));
         public void VerticalScroll(Box area, Action<float> delta) => _scrolls.Add((ToScreen(area), null, null, _hits.Count, delta));
+
+        public void Drag(Box area, Action<DragPhase, float, float> drag) => _drags.Add((ToScreen(area), _hits.Count, drag));
+
+        /// <summary>The topmost free-drag area of the last frame under (x, y) that no later target covers, or −1.</summary>
+        private int DragAt(float x, float y)
+        {
+            for (int i = _drags.Count - 1; i >= 0; i--)
+            {
+                if (_drags[i].After > _coverAt && _drags[i].Box.Contains(x, y))
+                {
+                    bool covered = false;
+                    for (int j = _drags[i].After; j < _hits.Count && !covered; j++)
+                    {
+                        covered = _hits[j].Box.Contains(x, y);
+                    }
+
+                    if (!covered)
+                    {
+                        return i;
+                    }
+                }
+            }
+
+            return -1;
+        }
 
         /// <summary>The topmost scroll area of the last frame under (x, y) that no later full-screen target covers, or −1.</summary>
         public int ScrollAt(float x, float y)

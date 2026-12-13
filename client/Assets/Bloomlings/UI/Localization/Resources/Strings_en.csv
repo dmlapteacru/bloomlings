@@ -570,3 +570,6 @@ minigame.reward.booster,× {0}
 minigame.reward.coin_rush,Coin Rush {0} min
 minigame.reward.chest,{0} + boosters
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
+minigame.slingshot_physics.title,Twig's Slingshot+
+minigame.slingshot_physics.bubble,Slingshot+
+minigame.slingshot_physics.hint,"Pull the band back and let go, or tap a jar"

@@ -607,6 +607,10 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:slingshot", PlaytestText.T("minigame.slingshot.bubble"), "bubble-slingshot", "ui.home.bubble.minigame",
                 app.OpenSlingshot, false, false, left++, Prop: SlingshotBubble));
 
+            // The same mini-game with physics, beside it for the owner to compare (2026-12-13).
+            list.Add(new Bubble("minigame:slingshot_physics", PlaytestText.T("minigame.slingshot_physics.bubble"), "bubble-slingshot-physics", "ui.home.bubble.minigame_physics",
+                app.OpenSlingshotPhysics, false, false, left++, Prop: SlingshotPhysicsBubble));
+
             if (ShowsPromo(app, PromoScene.NoAds))
             {
                 list.Add(new Bubble("noads", PlaytestText.T(HomePromo.LabelKey(PromoScene.NoAds)), HomeBubbles.NoAdsPicture, HomePromo.Slot(PromoScene.NoAds),
@@ -651,6 +655,17 @@ namespace Bloomlings.Playtest.Design
             {
                 p.Sprite(acorn, Box.FromCenter(prop.Right - (a * 0.35f), prop.Bottom - (a * 0.5f), a, a));
             }
+        }
+
+        /// <summary>The physics slingshot bubble's drawn prop: Twig with a jar tipping over beside him.</summary>
+        private static void SlingshotPhysicsBubble(IPainter p, Box prop)
+        {
+            Visuals.Hero(p, prop.Inset(-prop.Width * 0.08f).Offset(-prop.Width * 0.12f, 0f), Bloomlings.Core.Variants.Family.Twig);
+            float w = prop.Width * 0.34f;
+            Box jar = Box.FromCenter(prop.Right - (w * 0.45f), prop.Bottom - (w * 0.62f), w, w * 1.15f);
+            p.PushRotate(28f, jar.CenterX, jar.CenterY);
+            SlingshotScreen.Item(p, Bloomlings.Client.Meta.MiniGames.ShelfItemKind.Glass, 1, jar, 0f);
+            p.PopTransform();
         }
 
         /// <summary>The rows of the longer column.</summary>

@@ -15,10 +15,14 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>Bloomlings.Playtest.Preview</RootNamespace>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- The physics slingshot (client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsGame.cs) compiles where Aether.Physics2D is referenced. -->
+    <DefineConstants>$(DefineConstants);BLOOMLINGS_PHYSICS2D</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="SkiaSharp" Version="3.119.1" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.1" />
+    <!-- A Box2D port in pure C# (MS-PL) for the physics slingshot prototype (the owner, 2026-12-13). -->
+    <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="../design/*.cs" />
