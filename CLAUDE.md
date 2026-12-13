@@ -468,8 +468,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
   aspect; `PrimaryButton` and wide green `RaisedButton`), the popups' title sign (pink flower), the pages' (white flowers),
   the Level plaque and the win's sign (rough plank), Home's bubble planks. Slots `ui.skin.*`; Unity keeps the old look.
-  The bottom menu's plate is crimson since the owner's mockup of 2026-12-13 (`Navigation/crimson-console-v1.png`, drawn by
-  `tools/navigation/crimson_console.py`; no corner flowers, no dividers; the green selected tile stays), in both builds.
+  The bottom menu's plate is red since the owner's word of 2026-12-13: the selected tile's rim and face, only red
+  (`Navigation/red-console-v2.png`, `tools/navigation/red_console.py`; nine-slice 25%, no dividers; the green selected tile
+  stays), in both builds.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with
