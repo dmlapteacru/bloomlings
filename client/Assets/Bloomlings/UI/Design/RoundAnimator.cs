@@ -221,8 +221,8 @@ namespace Bloomlings.Client.UI.Design
         public const long ShutterOpenUs = 950_000;
 
         /// <summary>
-        /// How long Twig's repair of the fifth place plays (display µs; the owner's look B of 2026-12-13, the mock's 1.9 s, its
-        /// length still the owner's to confirm): Twig comes, hammers and the crossed planks fall off. The place takes pods from
+        /// How long Twig's repair of the fifth place plays (display µs; the owner's look B of 2026-12-13,
+        /// 1.9 s by the owner's «1,9 с ок, искры оставляем»): Twig comes, hammers and the crossed planks fall off. The place takes pods from
         /// the event on.
         /// </summary>
         public const long RepairUs = 1_900_000;

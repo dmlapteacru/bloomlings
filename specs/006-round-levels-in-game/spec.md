@@ -578,7 +578,7 @@ owner sees the same behaviour as in the playtest app.
   - Look (the owner's choice B of 2026-12-13, `product/previews/repair-place-2026-12-13/`): the fifth place boarded up
     with two crossed planks, a tag of the counted material with the count still to go, sparks of the material flying to
     it at each counted cube; at `repair` Twig comes, hammers and the planks fall off. Presentation only; the duration of
-    the repair animation is still the owner's to confirm (1.9 s on the mock).
+    the repair animation is 1.9 s and the sparks stay (the owner, 2026-12-13: «1,9 с ок, искры оставляем»).
   - Popup: its first meeting (L201) shows an explanation card, its second (L203) a short reminder.
 
 **Transfer path**
