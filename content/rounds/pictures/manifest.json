@@ -14741,18 +14741,18 @@
   {
    "id": "P1185",
    "seq": 1185,
-   "version": 1,
+   "version": 2,
    "title": "Улей с пчёлами",
    "theme": "batch-1185",
    "family": "Насекомые и маленькие существа",
    "direction": null,
    "forLevel": 4,
    "w": 40,
-   "h": 36,
-   "N": 600,
+   "h": 31,
+   "N": 548,
    "colours": 6,
    "status": "approved",
-   "batch": "batch-1185",
+   "batch": "batch-1185-v2",
    "note": null,
    "usedBy": null
   }
