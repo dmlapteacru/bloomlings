@@ -864,6 +864,20 @@ separate Claim under the rows is gone. Decided without a further question:
   is worked out once a day (at the app's load) and today's uses never move it. The rows show the booster's icon with
   "×1" (`ui.daily.booster`; step 5 after its coins).
 
+### Session 2026-12-13 (the owner: the offers' frame round every popup)
+
+The owner: "For the popups use the frame we made recently for the offer packs, the new one made separately; use it for
+this popup and for all the others, everywhere." Every popup card (`Kit.Card` / `UiKit.Card`: the Daily Reward, Pause,
+Settings, the purchase confirmation, the Daily Challenge, No Ads, Edit profile, the mechanics' cards), the jam card and
+Unity's modal now stand in the owner's orange frame of the offers (`Decor/offer-frame.png`, the flowers at its bottom
+corners) round a cream panel: `Kit.PopupFrame` / `UiKit.PopupFrame`, sized by the kit's `PopupDesign.OrangeFrame` (its
+corners scale with the card's width, as on the offer); slot `ui.popup.frame`. Decided without a further question:
+- Q: The pages (Store, Leaderboard, Album, Wardrobe, profile), toasts, the guides' bubbles and the win's reward panel? →
+  A: Not popups: they keep the wooden frame (`Kit.CardFrame`, `ui.card.frame`), which also stands in while the owner's
+  frame is missing.
+- Q: The title sign? → A: Unchanged: the popups keep their wooden sign with the lotus (§6.19); the offers keep the
+  owner's sign with the pink ribbons.
+
 ### Session 2026-10-09 (the owner's Daily Reward: five claims a day and Home's "!")
 
 The owner, in one message (FR-050; spec 001 FR-055 as amended): the Daily Reward always holds five claims, every day: 1

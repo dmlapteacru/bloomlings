@@ -281,6 +281,28 @@ namespace Bloomlings.Client.UI
             image.uvRect = new Rect((1f - w) / 2f, 1f - h, w, h);
         }
 
+        /// <summary>
+        /// An owner Decor picture as a sliced sprite: its corners (<paramref name="shareX"/> of its width,
+        /// <paramref name="shareY"/> of its height) kept whole when it stretches, as the playtest's <c>Kit.SlicedSprite</c>;
+        /// null while it is missing.
+        /// </summary>
+        public static Sprite? SlicedDecor(string name, float shareX, float shareY)
+        {
+            string path = OwnerPictures.DecorFolder + "/" + name;
+            string key = path + "#sliced";
+            if (!Sprites.TryGetValue(key, out Sprite? sprite))
+            {
+                Texture2D? texture = Load(path);
+                sprite = texture == null
+                    ? null
+                    : Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
+                        new Vector4(texture.width * shareX, texture.height * shareY, texture.width * shareX, texture.height * shareY));
+                Sprites[key] = sprite;
+            }
+
+            return sprite;
+        }
+
         private static Sprite? SpriteOf(string path)
         {
             if (!Sprites.TryGetValue(path, out Sprite? sprite))

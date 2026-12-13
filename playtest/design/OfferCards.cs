@@ -81,13 +81,10 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.offer.card");
             float scale = Math.Min(1f, r.Card.Width / p.U(OfferLook.MaxWidth));
             string frame = PainterBase.DecorPrefix + OfferLook.FramePicture;
-            if (p.SpriteSize(frame) is (int Width, int Height) size)
+            if (p.HasSprite(frame))
             {
-                float inner = p.U(OfferLook.PanelRadius) * scale;
-                p.FillRound(r.Card.Offset(0f, p.U(16f)).Inset(p.U(12f), p.U(4f)), inner * 1.6f, C.GardenShadow.WithAlpha(0.35f));
-                p.FillRoundGradient(r.Panel.Inset(-p.U(6f) * scale), inner, C.CreamTop, C.CreamFace);
-                float border = OfferLook.FrameSliceY * size.Height * (r.Card.Width / size.Width);
-                Kit.SlicedSprite(p, frame, r.Card, OfferLook.FrameSliceX, OfferLook.FrameSliceY, border / Math.Max(1f, r.Card.Height));
+                // The same frame as every popup's (Kit.PopupFrame).
+                Kit.PopupFrame(p, r.Card);
                 return;
             }
 

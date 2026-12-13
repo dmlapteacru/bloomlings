@@ -1777,6 +1777,14 @@ The kit's `LaminateRaster.cs` and `CardLook` (engine-free), drawn by the playtes
 (`ProceduralSprites.CardFrame`, `LaminateSign`, `RaisedRow`, `ButtonPlate(w, h, share)`, `ButtonFace(set, w, h, share, gloss)`).
 The laminate, the light and the plate's colors are §6.18's.
 
+Since the owner's word of 2026-12-13 a popup card's surface is no longer the laminate frame: `Kit.PopupFrame` /
+`UiKit.PopupFrame` draw a soft shadow, the cream panel (`cream.top` to `cream.face`, inset 0.7 of the rim, its corner the
+frame's inner corner) and over it the owner's orange frame of the offers (`Decor/offer-frame.png`, 900 × 1117, sliced at
+`OfferLook.FrameSliceX` / `FrameSliceY`, its corners scaled with the card's width and at most half its height:
+`PopupDesign.OrangeFrame`; rim 43 px and inner corner 60 px of the picture). `Kit.Card`, the jam card, the offers and
+Unity's `UiKit.Card`, `UiFactory.CreateModal` and `JamScreen` use it; pages, toasts and the guides' bubbles keep
+`Kit.CardFrame` (the laminate frame below), which also stands in while the picture is missing.
+
 | Piece | Recipe |
 |---|---|
 | Card frame (`UiRaster.CardFrame`; slot `ui.card.frame`) | the card's rounded rectangle (`CardLook.Radius`: `radius.card` of its width, at least `radius.card_min`) under two soft shadows (0.18 16 units lower and 3 wider, 0.14 7 lower); a frame `CardFrameBorder` wide (26 units on a 920-unit card) of the plate laminate, its grain along each member (across on the top and bottom, down on the sides), rounding over at its outer 40% and down into the panel over its inner 30% (lighten 0.45, darken 0.45, gloss 0.18), a front side of 0.3 of its width along the bottom, a thin `wood.line` where it meets the panel, the plate's finish (`PlateDepth`, the outline, `PlateVivid`); inside it the panel (`CardLook.Panel`) from `cream.top` to `cream.face` mixed 45% toward `cream.top`, with a soft `wood.line` darkened 20% shadow under the frame's inner edge (0.08, 0.22 at the top) |

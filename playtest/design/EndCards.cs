@@ -285,8 +285,8 @@ namespace Bloomlings.Playtest.Design
             // The card pops in (motion.pop).
             p.Mark("ui.sheet");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
-            // The popups' wooden frame (spec 005 FR-045; no corner sprigs since FR-049, the owner, 2026-10-08).
-            Kit.CardFrame(p, r.Card);
+            // The popups' frame: the owner's orange frame since 2026-12-13 (Kit.PopupFrame).
+            Kit.PopupFrame(p, r.Card);
             p.Hit(r.Card, () => { });
 
             Kit.WoodSign(p,r.Title.Inset(-r.W*.025f,0),PlaytestText.T(stuck?"jam.stuck":"jam.title"),PopupDesign.Title,SignDecor.None);

@@ -17,6 +17,29 @@ namespace Bloomlings.Client.UI.Design
         public const float SettingsContent=12+SettingsRowsHeight+20+DesignTokens.Size.TouchMin+12+DesignTokens.Size.TouchMin+24+2*DesignTokens.Size.CardSecondaryHeight+18+30;
         public const string Header="navigation/popup-title-v1";
         public static (int Left,int Top,int Width,int Height) HeaderCrop(int w,int h)=>((int)(14f*w/2172),(int)(136f*h/724),(int)(2144f*w/2172),(int)(431f*h/724));
+        /// <summary>
+        /// Every popup's frame since the owner's word of 2026-12-13 ("use it for this popup and for all the others"): the
+        /// owner's orange frame made for the offers (<see cref="OfferLook.FramePicture"/>, 900 × 1117, a thin gold inner
+        /// line, flowers at its bottom corners), stretched by its middle round a cream panel drawn under it. Its corners
+        /// keep <see cref="OfferLook.FrameSliceX"/> / <see cref="OfferLook.FrameSliceY"/> of the picture and scale with the
+        /// card's width (at most half its height); the rim (the picture's inner edge, 43 px of a 162 px corner) and the
+        /// inner corner (60 px) scale with them.
+        /// </summary>
+        public static PopupFrameParts OrangeFrame(Box card)
+        {
+            const float PictureWidth = 900f, PictureHeight = 1117f, RimPixels = 43f, InnerRadiusPixels = 60f;
+            float cornerX = OfferLook.FrameSliceX * PictureWidth, cornerY = OfferLook.FrameSliceY * PictureHeight;
+            float scale = Math.Min(card.Width / PictureWidth, card.Height * 0.49f / cornerY);
+            scale = Math.Min(scale, card.Width * 0.49f / cornerX);
+            return new PopupFrameParts(cornerX * scale, cornerY * scale, RimPixels * scale, InnerRadiusPixels * scale);
+        }
+
+        /// <summary>The cream panel under the orange frame: a little under its rim, so no gap shows at the inner corners.</summary>
+        public static Box OrangePanel(Box card, PopupFrameParts parts) => card.Inset(parts.Rim * 0.7f);
+
+        /// <summary>The cream panel's corner radius (the frame's inner corner, grown by the part of the rim it runs under).</summary>
+        public static float OrangePanelRadius(PopupFrameParts parts) => parts.InnerRadius + (parts.Rim * 0.3f);
+
         public const string Frame = "navigation/popup-frame-v1";
         public const float BorderX = .09f, BorderY = .13f;
         public static TypeStyle Title => PrimaryActionDesign.Type(DesignTokens.Type.Title) with { Size = 62 };
@@ -31,4 +54,10 @@ namespace Bloomlings.Client.UI.Design
         public static Box RecoveryTray(JamCardRegions r) => r.Choices.Count == 0 ? new Box(r.Well.Left,r.Well.Bottom,r.Well.Right,r.Well.Bottom) : new Box(r.Well.Left,r.Choices[0].Top-r.W*.025f,r.Well.Right,r.Choices[r.Choices.Count-1].Bottom+r.W*.025f);
         public static (int Left,int Top,int Width,int Height) Crop(int width,int height) => ((int)(45f*width/1489),(int)(68f*height/1056),(int)(1400f*width/1489),(int)(922f*height/1056));
     }
+
+    /// <summary>
+    /// The orange popup frame's sizes on one card (<see cref="PopupDesign.OrangeFrame"/>): its corners' width and height
+    /// (kept whole when it stretches), its rim and its inner corner's radius.
+    /// </summary>
+    public sealed record PopupFrameParts(float CornerX, float CornerY, float Rim, float InnerRadius);
 }

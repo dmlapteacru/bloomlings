@@ -372,9 +372,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   pictures only (constitution VII). Since FR-045 (below) every button stands on that plate, Play too.
 - The popups after the owner's mockup (spec 005 FR-045, 2026-10-08: "rectangular with rounded corners", rows "like the
   buttons but without the rim", the sign "in the color we made", "every button the new ones, even Play"; recipe in
-  `contracts/look.md` §6.19): a popup card (`Kit.Card` / `UiKit.Card`, the jam card, Unity's modal) is the wooden frame of
+  `contracts/look.md` §6.19): a popup card (`Kit.Card` / `UiKit.Card`, the jam card, Unity's modal) is, since the owner's
+  word of 2026-12-13, the owner's orange frame of the offers round a cream panel (`Decor/offer-frame.png`,
+  `Kit.PopupFrame` / `UiKit.PopupFrame`, `PopupDesign.OrangeFrame`; pages, toasts and bubbles keep the wooden frame of
   the plate's laminate round a cream panel (`UiRaster.CardFrame`, `Kit.CardFrame` / `UiKit.CardFrame`; no sprig over
-  its corners or its main button since FR-049), its title on a wooden sign over the frame's top edge with the owner's
+  its corners or its main button since FR-049)), its title on a wooden sign over the frame's top edge with the owner's
   lotus rising behind it and the close over the top-right corner (the kit's `CardLook`); every wooden sign is the
   laminate plank (`UiRaster.LaminateSign`, `Kit.WoodSign` / `UiKit.WoodSign`); every list row (Settings, Store,
   Leaderboard, the player's own row kept green) and the dev row's pills are a raised cream slab (`Kit.RaisedRow` /

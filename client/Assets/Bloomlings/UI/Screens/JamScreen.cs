@@ -153,9 +153,9 @@ namespace Bloomlings.Client.UI.Screens
             float k = Mathf.Min(1f, r.Scale);
             Box cardBox = r.Card;
 
-            // The popups' wooden frame (spec 005 FR-045; no corner sprigs since FR-049) that pops in (motion.pop); everything
-            // on it pops with it.
-            Image card = UiKit.CardFrame("Card", _host);
+            // The popups' frame (the owner's orange frame since 2026-12-13, UiKit.PopupFrame) that pops in (motion.pop);
+            // everything on it pops with it.
+            Image card = UiKit.PopupFrame("Card", _host);
             UiKit.PlaceScreen(card.rectTransform, cardBox);
             card.gameObject.AddComponent<PopMotion>();
             _card = card.gameObject;

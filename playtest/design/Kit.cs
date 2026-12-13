@@ -945,7 +945,7 @@ namespace Bloomlings.Playtest.Design
             Scrim(p);
             CardRegions r = ScreenLayout.Card(p.Width, p.Height, p.Insets, contentHeight);
             p.PushTransform(0f, 0f, pop, r.Card.CenterX, r.Card.CenterY);
-            CardFrame(p, r.Card);
+            PopupFrame(p, r.Card);
             p.Hit(r.Card, () => { });
             if (title.Length > 0)
             {
@@ -978,6 +978,28 @@ namespace Bloomlings.Playtest.Design
             p.FillRound(box.Offset(0f, p.U(7f)), radius, C.GardenShadow.WithAlpha(0.14f));
             float share = radius / Math.Max(1f, box.Width);
             p.Picture("ui.card.frame/" + Share(share), box, (w, h) => UiRaster.CardFrame(w, h, share * w));
+        }
+
+        /// <summary>
+        /// Every popup's surface since the owner's word of 2026-12-13: a soft shadow, the cream panel and over it the owner's
+        /// orange frame made for the offers (<see cref="OfferLook.FramePicture"/>, its flowers at the bottom corners), stretched
+        /// by its middle (<see cref="PopupDesign.OrangeFrame"/>); without that picture the wooden <see cref="CardFrame"/>.
+        /// Pages, toasts and the guides' bubbles keep <see cref="CardFrame"/>.
+        /// </summary>
+        public static void PopupFrame(IPainter p, Box box)
+        {
+            string frame = PainterBase.DecorPrefix + OfferLook.FramePicture;
+            if (!p.HasSprite(frame))
+            {
+                CardFrame(p, box);
+                return;
+            }
+
+            p.Mark("ui.popup.frame");
+            PopupFrameParts parts = PopupDesign.OrangeFrame(box);
+            p.FillRound(box.Offset(0f, p.U(16f)).Inset(p.U(12f), p.U(4f)), parts.InnerRadius * 1.6f, C.GardenShadow.WithAlpha(0.35f));
+            p.FillRoundGradient(PopupDesign.OrangePanel(box, parts), PopupDesign.OrangePanelRadius(parts), C.CreamTop, C.CreamFace);
+            SlicedSprite(p, frame, box, OfferLook.FrameSliceX, OfferLook.FrameSliceY, parts.CornerY / Math.Max(1f, box.Height));
         }
 
         /// <summary>The pink lotus behind a card's title sign (spec 005 FR-045; the owner's lotus picture, or its drawn stand-in).</summary>
