@@ -3,7 +3,7 @@
   201,
   250
  ],
- "created": "2026-12-13T23:34:29.443Z",
+ "created": "2026-12-13T23:58:17.765Z",
  "positions": [
   {
    "level": 201,
@@ -50,8 +50,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1017"
   },
   {
    "level": 203,
@@ -435,8 +435,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0959"
   },
   {
    "level": 217,
@@ -463,8 +463,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0943"
   },
   {
    "level": 218,
@@ -631,8 +631,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0933"
   },
   {
    "level": 224,
@@ -659,8 +659,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P1175"
   },
   {
    "level": 225,
@@ -743,8 +743,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0988"
   },
   {
    "level": 228,
@@ -911,8 +911,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0953"
   },
   {
    "level": 234,
@@ -1023,8 +1023,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0299"
   },
   {
    "level": 238,
@@ -1331,8 +1331,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0949"
   },
   {
    "level": 249,
@@ -1359,8 +1359,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0996"
   },
   {
    "level": 250,
@@ -1392,23 +1392,13 @@
   }
  ],
  "open": [
-  202,
   208,
   212,
-  216,
-  217,
   218,
   220,
-  223,
-  224,
   225,
-  227,
-  233,
-  237,
   238,
   240,
-  248,
-  249,
   250
  ],
  "blockers": [],
@@ -1961,19 +1951,19 @@
   "sides": {}
  },
  "need": {
-  "Normal": 14,
+  "Normal": 4,
   "Hard": 1,
   "Super Hard": 3,
   "intro": 0,
   "bridge": 0
  },
  "supply": {
-  "pictures": 225,
+  "pictures": 215,
   "strong": 29,
   "stream": 0,
   "bank": {
    "знакомство: hidden": 16,
-   "Normal": 102,
+   "Normal": 99,
    "знакомство: cells": 11,
    "знакомство: links": 12,
    "знакомство: latch": 2,
@@ -1986,7 +1976,7 @@
    "batch-0061": 11,
    "batch-0168-C": 3,
    "batch-0168-D": 1,
-   "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01": 5,
+   "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01": 4,
    "packs-0268-0467 · Праздники и карнавал": 2,
    "packs-0268-0467 · Обмен свойствами предметов": 2,
    "packs-0268-0467 · Уютная мистика": 1,
@@ -1994,21 +1984,17 @@
    "packs-0268-0467 · Ретрофутуризм": 3,
    "packs-0268-0467 · Путешествия и походы": 2,
    "packs-0268-0467 · Новые герои игр": 1,
-   "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01": 99,
-   "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02": 78
+   "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01": 91,
+   "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02": 77
   },
   "latch": {
    "positions": [
     212,
     220,
-    223,
     225,
-    233,
-    248,
-    249,
     250
    ],
-   "pictures": 206
+   "pictures": 196
   },
   "overlay": {}
  },
@@ -2049,7 +2035,8 @@
     "P0960"
    ],
    "swappedFrom": "P0960",
-   "swaps": 3
+   "swaps": 3,
+   "placed": true
   },
   {
    "level": 203,
@@ -2151,9 +2138,7 @@
     "P0010",
     "P0948"
    ],
-   "wantLoss": true,
-   "swappedFrom": "P0948",
-   "swaps": 2
+   "wantLoss": true
   },
   {
    "level": 209,
@@ -2225,9 +2210,7 @@
     "P0062",
     "P0055"
    ],
-   "wantLoss": true,
-   "swappedFrom": "P0055",
-   "swaps": 2
+   "wantLoss": true
   },
   {
    "level": 213,
@@ -2299,7 +2282,8 @@
     "P0035"
    ],
    "swappedFrom": "P0035",
-   "swaps": 1
+   "swaps": 1,
+   "placed": true
   },
   {
    "level": 217,
@@ -2325,6 +2309,7 @@
    "wantLoss": true,
    "swappedFrom": "P1009",
    "swaps": 4,
+   "placed": true,
    "relaxed": [
     "pack"
    ]
@@ -2342,6 +2327,9 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
    "P": 24,
+   "relaxed": [
+    "pack"
+   ],
    "tried": [
     "P0096",
     "P0038",
@@ -2349,12 +2337,7 @@
     "P0294",
     "P0062"
    ],
-   "wantLoss": true,
-   "swappedFrom": "P0062",
-   "swaps": 3,
-   "relaxed": [
-    "pack"
-   ]
+   "wantLoss": true
   },
   {
    "level": 219,
@@ -2404,10 +2387,10 @@
     "P0396",
     "P0326"
    ],
+   "placed": true,
    "relaxed": [
     "pack"
-   ],
-   "placed": true
+   ]
   },
   {
    "level": 222,
@@ -2450,7 +2433,8 @@
    ],
    "wantLoss": true,
    "swappedFrom": "P0934",
-   "swaps": 6
+   "swaps": 6,
+   "placed": true
   },
   {
    "level": 224,
@@ -2458,13 +2442,13 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P1095",
-   "title": "Керамический колокольчик с бантом",
-   "N": 580,
+   "picture": "P1175",
+   "title": "Игрушечный крокодил-гармошка",
+   "N": 567,
    "band": "400–700",
    "pack": "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02",
    "hidden": 1,
-   "P": 18,
+   "P": 19,
    "tried": [
     "P1087",
     "P1127",
@@ -2473,11 +2457,13 @@
     "P1156",
     "P1086",
     "P0007",
-    "P1117"
+    "P1117",
+    "P1095"
    ],
    "wantLoss": true,
-   "swappedFrom": "P1117",
-   "swaps": 6
+   "swappedFrom": "P1095",
+   "swaps": 1,
+   "placed": true
   },
   {
    "level": 225,
@@ -2538,6 +2524,7 @@
    "wantLoss": true,
    "swappedFrom": "P1009",
    "swaps": 5,
+   "placed": true,
    "relaxed": [
     "pack"
    ]
@@ -2643,7 +2630,8 @@
    ],
    "wantLoss": true,
    "swappedFrom": "P0960",
-   "swaps": 1
+   "swaps": 1,
+   "placed": true
   },
   {
    "level": 234,
@@ -2673,11 +2661,11 @@
    "pack": "packs-0268-0467 · Уютная мистика",
    "hidden": 6,
    "P": 30,
+   "placed": true,
    "relaxed": [
     "band",
     "pack"
-   ],
-   "placed": true
+   ]
   },
   {
    "level": 236,
@@ -2719,7 +2707,8 @@
    ],
    "wantLoss": true,
    "swappedFrom": "P1011",
-   "swaps": 6
+   "swaps": 6,
+   "placed": true
   },
   {
    "level": 238,
@@ -2727,21 +2716,28 @@
    "intro": null,
    "recipe": "repair+links",
    "slot": "regular",
-   "picture": "P0390",
-   "title": "Арфа из колосьев",
-   "N": 855,
+   "picture": "P0309",
+   "title": "Росток со штекером вместо корней",
+   "N": 779,
    "band": "700–900",
-   "pack": "packs-0268-0467 · Музыка",
+   "pack": "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01",
    "hidden": 0,
    "P": 24,
+   "relaxed": [
+    "pack"
+   ],
    "tried": [
     "P0010",
     "P0028",
-    "P0096"
+    "P0096",
+    "P0390",
+    "P0326",
+    "P0396",
+    "P0062",
+    "P0085",
+    "P0940"
    ],
-   "wantLoss": true,
-   "swappedFrom": "P0096",
-   "swaps": 1
+   "wantLoss": true
   },
   {
    "level": 239,
@@ -2818,10 +2814,10 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
    "P": 24,
+   "placed": true,
    "relaxed": [
     "pack"
-   ],
-   "placed": true
+   ]
   },
   {
    "level": 245,
@@ -2836,11 +2832,11 @@
    "pack": "packs-0268-0467 · Праздники и карнавал",
    "hidden": 6,
    "P": 31,
+   "placed": true,
    "relaxed": [
     "band",
     "pack"
-   ],
-   "placed": true
+   ]
   },
   {
    "level": 246,
@@ -2878,13 +2874,13 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P1009",
-   "title": "Витрина трёх больших росинок",
-   "N": 974,
+   "picture": "P0949",
+   "title": "Зелёный горошек на качелях",
+   "N": 954,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 3,
-   "P": 28,
+   "hidden": 1,
+   "P": 26,
    "tried": [
     "P0960",
     "P0299",
@@ -2893,14 +2889,23 @@
     "P0035",
     "P0076",
     "P0326",
-    "P0396"
+    "P0396",
+    "P1009",
+    "P0390",
+    "P0934",
+    "P0984",
+    "P0965",
+    "P0950",
+    "P1007",
+    "P1011"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0396",
-   "swaps": 6,
+   "swappedFrom": "P1011",
+   "swaps": 8,
    "relaxed": [
     "pack"
-   ]
+   ],
+   "placed": true
   },
   {
    "level": 249,
@@ -2923,15 +2928,16 @@
    ],
    "wantLoss": true,
    "swappedFrom": "P0984",
-   "swaps": 2
+   "swaps": 2,
+   "placed": true
   }
  ],
  "assignMissing": [],
  "assignQuota": {
-  "800–1200": 9,
-  "700–900": 3,
-  "400–700": 2,
-  "1200–1500": 2
+  "800–1200": 4,
+  "700–900": 1,
+  "400–700": 1,
+  "1200–1500": 0
  },
  "hand": [
   240,
@@ -2950,7 +2956,7 @@
   },
   "strips": [],
   "scenes": [],
-  "sceneSources": 110,
+  "sceneSources": 109,
   "splits": [],
   "avoidMotifs": [
    "ретро-техника (8)",

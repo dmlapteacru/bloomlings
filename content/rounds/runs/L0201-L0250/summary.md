@@ -1,8 +1,8 @@
 # Волна L201–L250
 
-Прогон 17 мин. Итог: нарушений обязательных правил — 10 уровней, последовательность — 2.
+Прогон 6 мин. Итог: нарушений обязательных правил — 8 уровней, последовательность — 2.
 
-**Не заполнено 8:** L208 Normal, L212 Normal, L218 Normal, L220 Super Hard, L224 Normal, L225 Hard, L238 Normal, L248 Normal → заказ картинок (`rounds.mjs plan 201 250`).
+**Не заполнено 6:** L208 Normal, L212 Normal, L218 Normal, L220 Super Hard, L225 Hard, L238 Normal → заказ картинок (`rounds.mjs plan 201 250`).
 
 | Ур. | Класс | Картинка | Механики | Бот | Стоят без работы | Вынужденных | Дебют + цвета | «По цветам» |
 |---|---|---|---|---|---|---|---|---|
@@ -25,6 +25,7 @@
 | 221 | Normal | P0970 «Скамейка из двух абрикосов» | links+cells (связанных 6) (скрытых клеток 51) | 94 % | 0.33 | 20 % | — | выигрывает |
 | 222 | Normal | P0365 «Карта складывается в настоящий каньон» | canal+hidden (скрытых 2) | 56 % | 1.1 | 6 % | — | выигрывает |
 | 223 | Normal | P0933 «Тюленёнок в шарфе из водоросли» | repair+latch (засовов 1) | 65 % | 1.56 | 12 % | — | выигрывает |
+| 224 | Normal | P1175 «Игрушечный крокодил-гармошка» | links+hidden (связанных 4) (скрытых 1) | 60 % | 0.71 | 30 % | — | проигрывает |
 | 226 | Normal | P0969 «Оригами-жук из осеннего листа» | links (связанных 6) | 75 % | 1.31 | 33 % | — | выигрывает |
 | 227 | Normal | P0988 «Обруч с садовым рассветом» | shutters+cells (скрытых клеток 46) | 61 % | 1.6 | 8 % | — | проигрывает |
 | 228 | Normal | P0978 «Сердечная печать из свёклы» | canal+links (связанных 2) | 56 % | 1.63 | 10 % | — | выигрывает |
@@ -45,21 +46,22 @@
 | 245 | Hard | P0342 «Снежный парад музыкальных саней» | links+shutters+cells (связанных 10) (скрытых клеток 61) | 41 % | 1.63 | 25 % | 0/3 · 30 % | проигрывает |
 | 246 | Normal | P0993 «Крокодильчик на скейтборде-листе» | links (связанных 8) | 87 % | 1.02 | 31 % | — | выигрывает |
 | 247 | Normal · передышка | P0247 «Облако бегает в кроссовках» | cells (скрытых клеток 30) | 78 % | 0.84 | 15 % | — | проигрывает |
+| 248 | Normal | P0949 «Зелёный горошек на качелях» | repair+latch (засовов 1) | 60 % | 1.2 | 7 % | — | выигрывает |
 | 249 | Normal | P0996 «Пирожное-парашют для ягоды» | latch+links+hidden (связанных 2) (скрытых 2) (засовов 1) | 54 % | 2.03 | 16 % | — | проигрывает |
 
 ## Распределения
 
-- Классы: Normal — 34; Hard — 4; Super Hard — 2.
-- Рецепты: repair — 2; links — 9; links+hidden — 3; links+repair — 1; links+cells — 4; canal+links — 3; links+shutters+cells — 2; repair+shutters — 1; links+canal+cells — 1; repair+links — 1; canal+hidden — 2; repair+latch — 1; shutters+cells — 1; links+repair+hidden — 1; repair+cells — 1; latch+links+cells — 1; canal+cells — 1; links+shutters+hidden — 1; repair+hidden — 1; shutters+links — 1; cells — 1; latch+links+hidden — 1.
-- Размеры: 500–999 — 20; 1000–1400 — 17; 200–499 — 3.
+- Классы: Normal — 36; Hard — 4; Super Hard — 2.
+- Рецепты: repair — 2; links — 9; links+hidden — 4; links+repair — 1; links+cells — 4; canal+links — 3; links+shutters+cells — 2; repair+shutters — 1; links+canal+cells — 1; repair+links — 1; canal+hidden — 2; repair+latch — 2; shutters+cells — 1; links+repair+hidden — 1; repair+cells — 1; latch+links+cells — 1; canal+cells — 1; links+shutters+hidden — 1; repair+hidden — 1; shutters+links — 1; cells — 1; latch+links+hidden — 1.
+- Размеры: 500–999 — 22; 1000–1400 — 17; 200–499 — 3.
 - Медиана бота обычных Normal: 57 % по волне; в окнах по 20 уровней 56 %–61 %, вне 50–60 % — 1 из 31 окон (L223–L242 61 %…) (§5).
-- «По цветам» проигрывает: L201–L250 — 5 из 19 (нужно около 10, не меньше 9).
+- «По цветам» проигрывает: L201–L250 — 6 из 21 (нужно около 11, не меньше 10).
 - Передышки (75–90 %): L209 97 % links (ближайшая раскладка вне зоны), L219 97 % links (ближайшая раскладка вне зоны), L229 94 % links (ближайшая раскладка вне зоны), L247 78 % cells.
-- Семьи тем: 29 разных, дважды — «Деревья, листья и плоды» L202, L237; «Ярмарки и праздники» L204, L245; «Рисование и ремёсла» L206, L226; «Фрукты и ягоды» L209, L241; «Саванна и джунгли» L211, L233; «Одежда и аксессуары» L213, L229; «Герои приключений» L215, L242; «Мебель и уютные уголки» L221, L234; «Морские и пресноводные обитатели» L223, L246; «Лесные и горные животные» L230, L244; «Десерты и сладости» L231, L249 (не больше двух раз в волне и не ближе 10 уровней, §11).
+- Семьи тем: 30 разных, дважды — «Деревья, листья и плоды» L202, L237; «Ярмарки и праздники» L204, L245; «Рисование и ремёсла» L206, L226; «Фрукты и ягоды» L209, L241; «Саванна и джунгли» L211, L233; «Одежда и аксессуары» L213, L229; «Герои приключений» L215, L242; «Мебель и уютные уголки» L221, L234; «Морские и пресноводные обитатели» L223, L246; «Овощи и урожай» L228, L248; «Лесные и горные животные» L230, L244; «Десерты и сладости» L231, L249 (не больше двух раз в волне и не ближе 10 уровней, §11).
 
 ## Выборка для владельца
 
-L201, L203, L205, L210, L213, L215, L228, L230, L235, L245 — пилот `content/rounds/runs/L0201-L0250/sample/index.html`. После игры: `node tools/rounds/rounds.mjs review <results.json>`.
+L201, L203, L210, L215, L224, L230, L235, L237, L239, L245 — пилот `content/rounds/runs/L0201-L0250/sample/index.html`. После игры: `node tools/rounds/rounds.mjs review <results.json>`.
 
 ## Сборка по позициям (сначала картинка)
 
@@ -67,69 +69,28 @@ L201, L203, L205, L210, L213, L215, L228, L230, L235, L245 — пилот `conte
 
 | Ур. | Класс · позиция | Рецепт | Картинка | Секунд | Попыток | Быстрых замеров | Полных | Принято | Первый, с | Доля |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 202 | Normal · regular | links | P0948 | 0 | — | — | — | 0 (из банка) | — | — |
-| 202 | Normal · regular | links | P0934 (замена P0948) | 25 | 4 | 12 | 0 | 0 | — | — |
-| 202 | Normal · regular | links | P0960 (замена P0934) | 20 | 4 | 12 | 0 | 0 | — | — |
-| 202 | Normal · regular | links | P1017 (замена P0960) | 31 | 4 | 10 | 1 | 1 | 31 | 54 % |
-| 208 | Normal · regular | repair+cells | P0010 | 0 | — | — | — | 0 (из банка) | — | — |
-| 208 | Normal · regular | repair+cells | P0948 (замена P0010) | 1 | 3 | 6 | 0 | 0 | — | — |
-| 208 | Normal · regular | repair+cells | P0038 (замена P0948) | 1 | 3 | 3 | 0 | 0 | — | — |
-| 212 | Normal · regular | latch+links+hidden | P0062 | 0 | — | — | — | 0 (из банка) | — | — |
-| 212 | Normal · regular | latch+links+hidden | P0055 (замена P0062) | 3 | 4 | 4 | 0 | 0 | — | — |
-| 212 | Normal · regular | latch+links+hidden | P0010 (замена P0055) | 8 | 5 | 10 | 1 | 0 | — | — |
-| 216 | Normal · after-hard | links | P0035 | 0 | — | — | — | 0 (из банка) | — | — |
-| 216 | Normal · after-hard | links | P0959 (замена P0035) | 6 | 2 | 4 | 2 | 1 | 6 | 82 % |
-| 217 | Normal · regular | repair+links | P0302 | 0 | — | — | — | 0 (из банка) | — | — |
-| 217 | Normal · regular | repair+links | P0035 (замена P0302) | 9 | 4 | 8 | 0 | 0 | — | — |
-| 217 | Normal · regular | repair+links | P0299 (замена P0035) | 12 | 4 | 12 | 2 | 0 | — | — |
-| 217 | Normal · regular | repair+links | P1009 (замена P0299) | 7 | 4 | 8 | 0 | 0 | — | — |
-| 217 | Normal · regular | repair+links | P0943 (замена P1009) | 152 | 58 | 179 | 8 | 6 | 8 | 63 % |
-| 218 | Normal · regular | shutters+links | P0327 | 0 | — | — | — | 0 (из банка) | — | — |
-| 218 | Normal · regular | shutters+links | P0294 (замена P0327) | 21 | 4 | 8 | 0 | 0 | — | — |
-| 218 | Normal · regular | shutters+links | P0062 (замена P0294) | 19 | 4 | 8 | 0 | 0 | — | — |
-| 218 | Normal · regular | shutters+links | P0948 (замена P0062) | 21 | 4 | 8 | 0 | 0 | — | — |
+| 208 | Normal · regular | repair+cells | P0038 | 1 | — | — | — | 0 (из банка) | — | — |
+| 212 | Normal · regular | latch+links+hidden | P0010 | 0 | — | — | — | 0 (из банка) | — | — |
+| 218 | Normal · regular | shutters+links | P0948 | 0 | — | — | — | 0 (из банка) | — | — |
 | 220 | Super Hard · Super Hard | links+latch+hidden | P0938 | 0 | — | — | — | 0 (из банка) | — | — |
-| 223 | Normal · regular | repair+latch | P1009 | 0 | — | — | — | 0 (из банка) | — | — |
-| 223 | Normal · regular | repair+latch | P1011 (замена P1009) | 4 | 3 | 11 | 0 | 0 | — | — |
-| 223 | Normal · regular | repair+latch | P0965 (замена P1011) | 3 | 3 | 11 | 0 | 0 | — | — |
-| 223 | Normal · regular | repair+latch | P0299 (замена P0965) | 0 | — | — | — | 0 (из банка) | — | — |
-| 223 | Normal · regular | repair+latch | P0994 (замена P0299) | 0 | — | — | — | 0 (из банка) | — | — |
-| 223 | Normal · regular | repair+latch | P0934 (замена P0994) | 3 | 3 | 9 | 0 | 0 | — | — |
-| 223 | Normal · regular | repair+latch | P0933 (замена P0934) | 56 | 64 | 205 | 7 | 2 | 17 | 54 % |
-| 224 | Normal · regular | links+hidden | P1125 | 0 | — | — | — | 0 (из банка) | — | — |
-| 224 | Normal · regular | links+hidden | P1096 (замена P1125) | 5 | 3 | 6 | 0 | 0 | — | — |
-| 224 | Normal · regular | links+hidden | P1156 (замена P1096) | 6 | 4 | 8 | 0 | 0 | — | — |
-| 224 | Normal · regular | links+hidden | P1086 (замена P1156) | 5 | 3 | 6 | 0 | 0 | — | — |
-| 224 | Normal · regular | links+hidden | P0007 (замена P1086) | 2 | 4 | 4 | 0 | 0 | — | — |
-| 224 | Normal · regular | links+hidden | P1117 (замена P0007) | 4 | 4 | 4 | 0 | 0 | — | — |
-| 224 | Normal · regular | links+hidden | P1095 (замена P1117) | 4 | 4 | 8 | 0 | 0 | — | — |
+| 224 | Normal · regular | links+hidden | P1095 | 0 | — | — | — | 0 (из банка) | — | — |
+| 224 | Normal · regular | links+hidden | P1175 (замена P1095) | 92 | 37 | 73 | 10 | 4 | 15 | 54 % |
 | 225 | Hard · Hard | repair+latch+cells | P0048 | 0 | — | — | — | 0 (из банка) | — | — |
-| 227 | Normal · regular | shutters+cells | P0326 | 0 | — | — | — | 0 (из банка) | — | — |
-| 227 | Normal · regular | shutters+cells | P0396 (замена P0326) | 7 | 3 | 8 | 0 | 0 | — | — |
-| 227 | Normal · regular | shutters+cells | P0948 (замена P0396) | 7 | 3 | 6 | 0 | 0 | — | — |
-| 227 | Normal · regular | shutters+cells | P1019 (замена P0948) | 13 | 3 | 12 | 0 | 0 | — | — |
-| 227 | Normal · regular | shutters+cells | P1009 (замена P1019) | 7 | 3 | 6 | 0 | 0 | — | — |
-| 227 | Normal · regular | shutters+cells | P0988 (замена P1009) | 246 | 15 | 36 | 15 | 5 | 46 | 60 % |
-| 233 | Normal · regular | latch+links+cells | P0960 | 0 | — | — | — | 0 (из банка) | — | — |
-| 233 | Normal · regular | latch+links+cells | P0953 (замена P0960) | 134 | 44 | 131 | 12 | 1 | 134 | 57 % |
-| 237 | Normal · regular | links+hidden | P0390 | 0 | — | — | — | 0 (из банка) | — | — |
-| 237 | Normal · regular | links+hidden | P1009 (замена P0390) | 16 | 3 | 6 | 0 | 0 | — | — |
-| 237 | Normal · regular | links+hidden | P0326 (замена P1009) | 5 | 3 | 3 | 0 | 0 | — | — |
-| 237 | Normal · regular | links+hidden | P0396 (замена P0326) | 11 | 4 | 8 | 0 | 0 | — | — |
-| 237 | Normal · regular | links+hidden | P0960 (замена P0396) | 19 | 4 | 12 | 0 | 0 | — | — |
-| 237 | Normal · regular | links+hidden | P1011 (замена P0960) | 65 | 6 | 26 | 1 | 0 | — | — |
-| 237 | Normal · regular | links+hidden | P0299 (замена P1011) | 327 | 57 | 167 | 8 | 3 | 3 | 60 % |
-| 238 | Normal · regular | repair+links | P0096 | 0 | — | — | — | 0 (из банка) | — | — |
-| 238 | Normal · regular | repair+links | P0390 (замена P0096) | 6 | 4 | 8 | 0 | 0 | — | — |
-| 248 | Normal · regular | repair+latch | P0994 | 0 | — | — | — | 0 (из банка) | — | — |
-| 248 | Normal · regular | repair+latch | P1017 (замена P0994) | 3 | 3 | 9 | 0 | 0 | — | — |
-| 248 | Normal · regular | repair+latch | P0035 (замена P1017) | 2 | 3 | 6 | 0 | 0 | — | — |
-| 248 | Normal · regular | repair+latch | P0076 (замена P0035) | 2 | 3 | 9 | 0 | 0 | — | — |
-| 248 | Normal · regular | repair+latch | P0326 (замена P0076) | 1 | 3 | 3 | 0 | 0 | — | — |
-| 248 | Normal · regular | repair+latch | P0396 (замена P0326) | 2 | 3 | 8 | 0 | 0 | — | — |
-| 248 | Normal · regular | repair+latch | P1009 (замена P0396) | 0 | — | — | — | 0 (из банка) | — | — |
-| 249 | Normal · regular | latch+links+hidden | P0038 | 0 | — | — | — | 0 (из банка) | — | — |
-| 249 | Normal · regular | latch+links+hidden | P0984 (замена P0038) | 4 | 4 | 4 | 0 | 0 | — | — |
-| 249 | Normal · regular | latch+links+hidden | P0996 (замена P0984) | 132 | 26 | 116 | 18 | 6 | 23 | 54 % |
+| 238 | Normal · regular | repair+links | P0390 | 1 | — | — | — | 0 (из банка) | — | — |
+| 238 | Normal · regular | repair+links | P0326 (замена P0390) | 5 | 4 | 4 | 0 | 0 | — | — |
+| 238 | Normal · regular | repair+links | P0396 (замена P0326) | 7 | 4 | 8 | 0 | 0 | — | — |
+| 238 | Normal · regular | repair+links | P0062 (замена P0396) | 7 | 4 | 8 | 0 | 0 | — | — |
+| 238 | Normal · regular | repair+links | P0085 (замена P0062) | 4 | 4 | 4 | 0 | 0 | — | — |
+| 238 | Normal · regular | repair+links | P0940 (замена P0085) | 11 | 4 | 11 | 0 | 0 | — | — |
+| 238 | Normal · regular | repair+links | P0309 (замена P0940) | 4 | 4 | 4 | 0 | 0 | — | — |
+| 248 | Normal · regular | repair+latch | P1009 | 0 | — | — | — | 0 (из банка) | — | — |
+| 248 | Normal · regular | repair+latch | P0390 (замена P1009) | 2 | 3 | 6 | 0 | 0 | — | — |
+| 248 | Normal · regular | repair+latch | P0934 (замена P0390) | 0 | — | — | — | 0 (из банка) | — | — |
+| 248 | Normal · regular | repair+latch | P0984 (замена P0934) | 2 | 3 | 5 | 0 | 0 | — | — |
+| 248 | Normal · regular | repair+latch | P0965 (замена P0984) | 0 | — | — | — | 0 (из банка) | — | — |
+| 248 | Normal · regular | repair+latch | P0950 (замена P0965) | 4 | 3 | 11 | 0 | 0 | — | — |
+| 248 | Normal · regular | repair+latch | P1007 (замена P0950) | 5 | 3 | 12 | 0 | 0 | — | — |
+| 248 | Normal · regular | repair+latch | P1011 (замена P1007) | 0 | — | — | — | 0 (из банка) | — | — |
+| 248 | Normal · regular | repair+latch | P0949 (замена P1011) | 106 | 64 | 116 | 39 | 5 | 16 | 56 % |
 
 Проверка правил: [audit.md](audit.md). Лог расстановки: place.log, сборки: build/.

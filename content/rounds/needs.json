@@ -129,33 +129,6 @@
    "recipe": "links+latch+hidden"
   },
   {
-   "level": 224,
-   "cls": "Normal",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch",
-    "canal",
-    "shutters",
-    "repair"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "recipe": "links+hidden"
-  },
-  {
    "level": 225,
    "cls": "Hard",
    "intro": null,
@@ -208,33 +181,6 @@
     "compact": true
    },
    "recipe": "repair+links"
-  },
-  {
-   "level": 248,
-   "cls": "Normal",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch",
-    "canal",
-    "shutters",
-    "repair"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "recipe": "repair+latch"
   }
  ]
 }
