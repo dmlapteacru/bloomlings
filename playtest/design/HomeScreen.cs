@@ -504,7 +504,6 @@ namespace Bloomlings.Playtest.Design
                 Kit.Touch(p, r.Avatar),
                 Kit.Touch(p, r.Plaque),
                 Kit.Touch(p, r.Play),
-                Kit.Touch(p, r.Teaser),
                 new Box(r.Safe.Left, r.NavTop, r.Safe.Right, r.Safe.Bottom),
             };
             IReadOnlyList<Bubble> bubbles = Bubbles(app, look);

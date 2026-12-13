@@ -613,7 +613,14 @@ namespace Bloomlings.Client.Tests
                     Assert.That(r.Teaser.Bottom, Is.LessThanOrEqualTo(limit + 0.5f), at + ": the teaser above the bottom menu and the reserve");
                     Assert.That(TouchBox(r.FreeBooster, touch).Bottom, Is.LessThanOrEqualTo(limit + 0.5f), at + ": the free booster's touch box above them");
                     Assert.That(r.Play.Bottom, Is.LessThan(limit - (touch / 2f)), at + ": Play ends above the medallion's top with a gap");
-                    Assert.That(r.Play.Bottom, Is.LessThanOrEqualTo(TouchBox(r.FreeBooster, touch).Top + 0.5f), at + ": Play clear of the free booster's touch box");
+                    if (HomeLook.ShowsTeaser)
+                    {
+                        Assert.That(r.Play.Bottom, Is.LessThanOrEqualTo(TouchBox(r.FreeBooster, touch).Top + 0.5f), at + ": Play clear of the free booster's touch box");
+                    }
+                    else
+                    {
+                        Assert.That(TouchBox(r.FreeBooster, touch).Bottom, Is.LessThanOrEqualTo(r.Play.Top + 0.5f), at + ": the free booster beside the plaque, clear of Play");
+                    }
                     Assert.That(r.Diorama.Top, Is.GreaterThanOrEqualTo(r.Logo.Bottom), at);
                     Assert.That(r.Plaque.Top, Is.LessThan(r.Diorama.Bottom), at + ": the plaque stands at the diorama's foot");
                     Assert.That(r.Play.Width, Is.EqualTo(ReferenceHomeRegions.PlayWidthShare * r.W).Within(0.5f), at);

@@ -46,7 +46,7 @@ namespace Bloomlings.Client.UI.Design
         /// Whether Home shows the milestone teaser ("N levels to reward") under Play: no since the owner's word of
         /// 2026-12-13 ("remove it from the game altogether"); the milestones themselves stay.
         /// </summary>
-        public const bool ShowsTeaser = false;
+        public static readonly bool ShowsTeaser = false;
 
         /// <param name="isUnlocked">Whether a roadmap unlock id is reached.</param>
         /// <param name="collectionCount">Pictures in the Collection.</param>

@@ -276,7 +276,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
   `Kit.RoundButton` / `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls; the owner's
   blue "i" (`info-round.png`) is kept for a later info place. Home has no milestone teaser
-  under Play ("N levels to reward"; `HomeLook.ShowsTeaser`, the owner removed it on 2026-12-13; milestones stay). Home has no falling
+  under Play ("N levels to reward"; `HomeLook.ShowsTeaser`, the owner removed it on 2026-12-13; milestones stay; Play and the plaque
+  came down into its row, Unity's free booster right of the plaque). Home has no falling
   petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).
 - The guided spotlights (spec 005 FR-035, the owner, 2026-10-05): `GuideTour` (kit) decides the onboarding's steps
   (Level 1's arch and forced first tap; the first level that starts with a pod's tiles out of reach, Level 2; each
