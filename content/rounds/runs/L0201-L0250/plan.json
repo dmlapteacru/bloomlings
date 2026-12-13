@@ -2136,21 +2136,22 @@
    "intro": null,
    "recipe": "repair+cells",
    "slot": "regular",
-   "picture": "P0948",
-   "title": "Колпак с садовым вихрем",
-   "N": 886,
+   "picture": "P0038",
+   "title": "Котёл с зельем",
+   "N": 873,
    "band": "700–900",
-   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 2,
+   "pack": "batch-0011",
+   "hidden": 1,
    "P": 24,
    "tried": [
     "P0327",
     "P0062",
-    "P0010"
+    "P0010",
+    "P0948"
    ],
    "wantLoss": true,
-   "swappedFrom": "P0010",
-   "swaps": 1
+   "swappedFrom": "P0948",
+   "swaps": 2
   },
   {
    "level": 209,
@@ -2494,18 +2495,21 @@
    "intro": null,
    "recipe": "shutters+cells",
    "slot": "regular",
-   "picture": "P0326",
-   "title": "Мягкий дорожный конус",
-   "N": 873,
+   "picture": "P0396",
+   "title": "Деревянный кубик льда",
+   "N": 863,
    "band": "800–1200",
    "pack": "packs-0268-0467 · Обмен свойствами предметов",
-   "hidden": 2,
+   "hidden": 1,
    "P": 24,
    "tried": [
     "P0299",
-    "P0390"
+    "P0390",
+    "P0326"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0326",
+   "swaps": 1
   },
   {
    "level": 228,
@@ -2594,18 +2598,21 @@
    "intro": null,
    "recipe": "latch+links+cells",
    "slot": "regular",
-   "picture": "P0960",
-   "title": "Призма, выпускающая лепестки",
-   "N": 992,
+   "picture": "P0953",
+   "title": "Альпака в шапке-землянике",
+   "N": 928,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
-   "P": 24,
+   "P": 25,
    "tried": [
     "P1009",
-    "P0994"
+    "P0994",
+    "P0960"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0960",
+   "swaps": 1
   },
   {
    "level": 234,
@@ -2662,18 +2669,24 @@
    "intro": null,
    "recipe": "links+hidden",
    "slot": "regular",
-   "picture": "P0390",
-   "title": "Арфа из колосьев",
-   "N": 855,
+   "picture": "P1009",
+   "title": "Витрина трёх больших росинок",
+   "N": 974,
    "band": "800–1200",
-   "pack": "packs-0268-0467 · Музыка",
-   "hidden": 0,
-   "P": 24,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 28,
    "tried": [
     "P0934",
-    "P0076"
+    "P0076",
+    "P0390"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0390",
+   "swaps": 1,
+   "relaxed": [
+    "pack"
+   ]
   },
   {
    "level": 238,
@@ -2681,18 +2694,21 @@
    "intro": null,
    "recipe": "repair+links",
    "slot": "regular",
-   "picture": "P0096",
-   "title": "Старый телефон",
-   "N": 773,
+   "picture": "P0390",
+   "title": "Арфа из колосьев",
+   "N": 855,
    "band": "700–900",
-   "pack": "batch-0061",
-   "hidden": 2,
+   "pack": "packs-0268-0467 · Музыка",
+   "hidden": 0,
    "P": 24,
    "tried": [
     "P0010",
-    "P0028"
+    "P0028",
+    "P0096"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0096",
+   "swaps": 1
   },
   {
    "level": 239,
@@ -2829,21 +2845,21 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P0994",
-   "title": "Пень с карамельной сердцевиной",
-   "N": 978,
+   "picture": "P1017",
+   "title": "Папоротник-гармошка из ткани",
+   "N": 1180,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
-   "P": 26,
-   "relaxed": [
-    "pack"
-   ],
+   "P": 30,
    "tried": [
     "P0960",
-    "P0299"
+    "P0299",
+    "P0994"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0994",
+   "swaps": 1
   },
   {
    "level": 249,
@@ -2851,18 +2867,24 @@
    "intro": null,
    "recipe": "latch+links+hidden",
    "slot": "regular",
-   "picture": "P0038",
-   "title": "Котёл с зельем",
-   "N": 873,
+   "picture": "P0984",
+   "title": "Жёлтый патиссон-подушка",
+   "N": 961,
    "band": "800–1200",
-   "pack": "batch-0011",
-   "hidden": 1,
-   "P": 24,
+   "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
+   "hidden": 3,
+   "P": 25,
    "tried": [
     "P0977",
-    "P0934"
+    "P0934",
+    "P0038"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "swappedFrom": "P0038",
+   "swaps": 1,
+   "relaxed": [
+    "pack"
+   ]
   }
  ],
  "assignMissing": [],

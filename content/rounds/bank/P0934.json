@@ -91,6 +91,7 @@
   "Normal|latch+links+hidden|regular": {
    "trap": true,
    "offset": 0.95
-  }
+  },
+  "Normal|links|regular": {}
  }
 }
