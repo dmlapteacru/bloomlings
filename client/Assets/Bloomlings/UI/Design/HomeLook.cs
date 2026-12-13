@@ -42,6 +42,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A long-run player's look: everything unlocked (the bottom menu's look on a screen not told its own).</summary>
         public static HomeLook All { get; } = new HomeLook(true, true, true, true, true, true) { Album = true };
 
+        /// <summary>
+        /// Whether Home shows the milestone teaser ("N levels to reward") under Play: no since the owner's word of
+        /// 2026-12-13 ("remove it from the game altogether"); the milestones themselves stay.
+        /// </summary>
+        public const bool ShowsTeaser = false;
+
         /// <param name="isUnlocked">Whether a roadmap unlock id is reached.</param>
         /// <param name="collectionCount">Pictures in the Collection.</param>
         /// <param name="hasNextMilestone">A next milestone exists (the teaser "N levels to reward").</param>
@@ -51,7 +57,7 @@ namespace Bloomlings.Client.UI.Design
         {
             return new HomeLook(
                 Store: isUnlocked(StoreUnlock),
-                Teaser: hasNextMilestone,
+                Teaser: ShowsTeaser && hasNextMilestone,
                 Collection: collectionCount > 0,
                 Rank: isUnlocked(LeaderboardUnlock),
                 DailyChallenge: isUnlocked(DailyChallengeUnlock) && dailyChallengeAvailable,

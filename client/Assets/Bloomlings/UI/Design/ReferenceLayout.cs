@@ -525,14 +525,15 @@ namespace Bloomlings.Client.UI.Design
         public const float PlayLabelShare = 0.5f;
 
         /// <summary>
-        /// Play's height, as a share of the safe height, and the least it shrinks to: the reference's 0.15 and 0.11
+        /// Play's height, as a share of the safe height, and the least it shrinks to: the reference's 0.15 and 0.11, a tenth less
+        /// since the owner's word of 2026-12-13 ("a little smaller"),
         /// with the larger owner-approved floral face, as its width (<see cref="PlayWidthShare"/>, of W).
         /// </summary>
-        public const float PlayShare = 0.15f;
+        public const float PlayShare = 0.135f;
 
-        public const float PlayMinShare = 0.11f;
+        public const float PlayMinShare = 0.10f;
 
-        public const float PlayWidthShare = 0.78f;
+        public const float PlayWidthShare = 0.70f;
 
         /// <summary>
         /// The level plaque's height and the gap between it and Play, as shares of the safe height, and its width as a share

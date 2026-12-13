@@ -248,7 +248,7 @@ namespace Bloomlings.Client.UI.Screens
 
         private HomeLook LookOf(HomeModel model) => new HomeLook(
             Store: model.StoreUnlocked,
-            Teaser: model.NextMilestoneLevel.HasValue,
+            Teaser: HomeLook.ShowsTeaser && model.NextMilestoneLevel.HasValue,
             Collection: model.CollectionAvailable,
             Rank: model.LeaderboardUnlocked,
             DailyChallenge: model.DailyChallengeAvailable,
@@ -327,7 +327,7 @@ namespace Bloomlings.Client.UI.Screens
             _dailyReward.Completed = model.DailyRewardCompleted;
             _dailyReward.ShowBadge(model.DailyRewardBadge);
             _backdrop.Show(model.Theme);
-            _teaser.gameObject.SetActive(model.NextMilestoneLevel.HasValue);
+            _teaser.gameObject.SetActive(HomeLook.ShowsTeaser && model.NextMilestoneLevel.HasValue);
             if (model.NextMilestoneLevel.HasValue)
             {
                 int toGo = model.LevelsToMilestone.GetValueOrDefault();
