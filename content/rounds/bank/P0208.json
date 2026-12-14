@@ -44,6 +44,13 @@
    "offset": -4.63,
    "quick": 0.175,
    "at": "2026-12-13"
+  },
+  "Hard|repair+latch+cells|Hard": {
+   "t": 0.43,
+   "cols": 4,
+   "offset": -0.7,
+   "quick": 0.25,
+   "at": "2026-12-14"
   }
  }
 }
