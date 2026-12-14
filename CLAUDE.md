@@ -468,23 +468,35 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   z away from the viewer), the one fixed view (`PhysicsView`: 16° from above, no perspective, the view plane U, V), each
   kind's size and solids (`PhysicsVolumes.Parts`: box, cylinder, frustum, sphere, ellipsoid, roof; the physics' colliders
   and the drawing are the same solids) and the stage poses (upright, lying along, lying end on with the top to the
-  viewer, turned). 20 kinds in four classes (`SlingshotPhysicsItems`: glass, porcelain and fruit pop at one hit, clay and
-  wood crack at two, tin, rubber and wool never break, mossy slab, post and boulder neither), no number on an item, the
-  table done once it is empty; stages are piece lists round the table's middle (`PhysicsItems.Place`: dropped in order,
-  round things nesting in grooves): six dense structures nearly as wide as the table, a mossy slab on jars with pyramids
-  of things lying end on. A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
+  viewer, turned). 22 kinds in four classes (`SlingshotPhysicsItems`: glass, porcelain and fruit pop at one hit, clay (pots
+  and bricks) and wood crack at two, tin, rubber and wool never break, stone (mossy slab, post, boulder and grey stones)
+  neither; the owner's word of 2026-12-14 "round; jars of different sizes, stones, bricks": jars in three sizes and stones
+  from a pebble to a big one, a piece's span being a plank's or slab's length or a jar's or stone's size, the boot with a
+  round toe), no number on an item, the table done once it is empty; stages are piece lists round the table's middle
+  (`PhysicsItems.Place`: dropped in order, round things nesting in grooves): six dense structures nearly as wide as the
+  table, a mossy slab on jars of mixed sizes with pyramids of things lying end on, stones as wedges, bricks as shelves
+  and courses. A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
   winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`,
   else his stock frame and a drawn band going back for `WindUpSeconds`), taps do nothing meanwhile, and at the release the
   acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,
   so mostly into the scene (a pop bursts in place, no blast; the push lands at most 0.6 of the item's height up, so a
   tall thing tips back rather than hops). Something is gone once it
   touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) puts the table across
-  the page's width over a lawn and an earth patch, Twig, the slingshot and the reward under it; the kit's
-  `SlingshotPhysicsVolume` turns, projects, culls, shades and orders the solids far to near into flat polygons
-  (`IPainter.FillPolygon` / `StrokePolygon`), the playtest's `SlingshotPhysicsVolumeArt` paints each kind's recipe, the
-  table and the acorn; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt` (playtest); bots
+  the page's width, Twig, the slingshot and the reward under it, over the owner's spring-fair background with the owner's
+  logo in the header and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's pictures of 2026-12-14,
+  `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
+  and legs squeezed to the floor, drawn in slices at the physics pieces' turns; the kit's `SlingshotScenePictures`; the
+  drawn garden and table stand in); the kit's `SlingshotPhysicsVolume` turns, projects, culls, shades and orders the
+  solids far to near into flat polygons (`IPainter.FillPolygon` / `StrokePolygon`) and, for a part with the owner's
+  pictures, textured meshes (`IPainter.Triangles`; Skia's vertices, Android's `drawVertices`, so the playtest needs
+  Android 10): the skins plan's pilot (product/plans/slingshot-skins-2026-12-14.md) puts the owner's jar labels (a front
+  banner round the body's front) and lids (`Art/MiniGames/Resources/Slingshot/`, themes Spring and Valentine,
+  `SlingshotPhysicsSkins`) on the jars in the toon light, and a popped jar's pieces are cut from it as drawn
+  (`SlingshotPhysicsShards`, `SlingshotPhysicsBreaks`); the playtest's `SlingshotPhysicsVolumeArt` paints each kind's
+  recipe, the table and the acorn; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt` (playtest); bots
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
-  `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`; preview frames 367–375 (373 the volumes sheet).
+  `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`;
+  preview frames 367–376 (373 the volumes sheet, 376 the jars' pictures).
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
