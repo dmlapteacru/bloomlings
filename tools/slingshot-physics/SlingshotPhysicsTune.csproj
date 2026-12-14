@@ -5,12 +5,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
-    <DefineConstants>$(DefineConstants);BLOOMLINGS_PHYSICS2D</DefineConstants>
+    <DefineConstants>$(DefineConstants);BLOOMLINGS_PHYSICS3D</DefineConstants>
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
+    <PackageReference Include="Jitter2" Version="2.15.1" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotGame.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsVolumes.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsItems.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsGame.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsBot.cs" />

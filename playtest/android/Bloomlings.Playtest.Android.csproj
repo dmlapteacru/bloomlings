@@ -14,13 +14,13 @@
     <ApplicationTitle>Bloomlings Playtest</ApplicationTitle>
     <!-- Opt-in integration check: compiled out of normal APKs. Reads the actual installed Android assets. -->
     <DefineConstants Condition="'$(VerifyGameAssets)' == 'true'">$(DefineConstants);ASSET_VERIFY</DefineConstants>
-    <!-- The physics slingshot (client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsGame.cs) compiles where Aether.Physics2D is referenced. -->
-    <DefineConstants>$(DefineConstants);BLOOMLINGS_PHYSICS2D</DefineConstants>
+    <!-- The physics slingshot (client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsGame.cs) compiles where Jitter2 is referenced. -->
+    <DefineConstants>$(DefineConstants);BLOOMLINGS_PHYSICS3D</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- A Box2D port in pure C# (MS-PL, netstandard2.0 / net8.0, no native code) for the physics slingshot prototype (the owner, 2026-12-13). -->
-    <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
+    <!-- 3D rigid bodies in pure C# (MIT, net8.0 / net9.0 / net10.0, no native code) for the physics slingshot prototype (the owner, 2026-12-13; 3D since 2026-12-14). -->
+    <PackageReference Include="Jitter2" Version="2.15.1" />
   </ItemGroup>
 
   <ItemGroup>

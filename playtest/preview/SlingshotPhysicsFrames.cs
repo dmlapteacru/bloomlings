@@ -61,11 +61,18 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, after);
             }
 
-            // The foot of the tallest stack of breakable things: what a first shot goes for.
-            PhysicsItem Foot(SlingshotPhysicsGame game)
+            // The lowest breakable thing in sight, and the view-plane point on it: what a first shot goes for.
+            (PhysicsItem Item, float U, float V) Foot(SlingshotPhysicsGame game)
             {
-                PhysicsItem top = game.Items.Where(i => i.Spec.Breakable).OrderByDescending(i => i.Y).First();
-                return game.Items.Where(i => i.Spec.Breakable && Math.Abs(i.X - top.X) < 0.3f).OrderBy(i => i.Y).First();
+                foreach (PhysicsItem item in game.Items.Where(i => i.Spec.Breakable).OrderBy(i => i.Y))
+                {
+                    if (SlingshotPhysicsBot.Visible(game, item, 0f, 0f) is { } aim)
+                    {
+                        return (item, aim.U, aim.V);
+                    }
+                }
+
+                throw new InvalidOperationException("no breakable thing in sight");
             }
 
             // The page's game moved on to a stage by the simple bot, the table at rest.
@@ -106,7 +113,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.title")), "the title sign");
                 Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", 1, game.StageCount)), "the progress says 1 / 6");
                 Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotGame.StartAcorns)), "the acorns left");
-                Expect(game.Items.Count == PhysicsItems.Place(PhysicsItems.Stages[0].Rows).Count && !game.Busy, "the first table's items stand at rest");
+                Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
                 Expect(game.Items.Any(i => i.Spec.Class == PhysicsClass.Moss), "the mossy stone holds the rest up");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
@@ -115,18 +122,18 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGame), "it opens again, and not the other one");
             });
 
-            yield return new Fixture(369, "slingshot-physics-aim", "Twig's Slingshot+: the band pulled back, the dotted arc flying into the scene to a ring on the tallest stack's foot", (p, data) =>
+            yield return new Fixture(369, "slingshot-physics-aim", "Twig's Slingshot+: the band pulled back, the dotted arc flying into the scene to a ring on the lowest jar in sight", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
-                PhysicsItem target = Foot(game);
-                Expect(game.ItemAt(target.X, target.Y) == target, "the aim's point is on the stack's foot");
+                (PhysicsItem target, float tu, float tv) = Foot(game);
+                Expect(game.ItemAt(tu, tv)?.Item == target, "the aim's point is on the stack's foot");
                 (float rx, float ry) = SlingshotLook.Pouch(r.Sling, 0f);
                 Tap(p, Box.FromCenter(rx, ry + (r.Cell * 0.8f), 2f, 2f));
                 Run(app, p, 0.1f);
                 Expect(!game.Busy && game.Acorns == SlingshotGame.StartAcorns, "a tap round the slingshot never shoots");
-                (float fx, float fy) = SlingshotPhysicsLook.FingerFor(r, target.X, target.Y);
+                (float fx, float fy) = SlingshotPhysicsLook.FingerFor(r, tu, tv);
                 p.TouchDown(rx, ry);
                 for (int i = 1; i <= 6; i++)
                 {
@@ -138,13 +145,13 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!game.Busy && game.Acorns == SlingshotGame.StartAcorns, "nothing is shot while the band is held");
             });
 
-            yield return new Fixture(370, "slingshot-physics-hit", "Twig's Slingshot+: a tap on the stack's foot, the acorn strikes it and the stack over it is thrown up and over", (p, data) =>
+            yield return new Fixture(370, "slingshot-physics-hit", "Twig's Slingshot+: a tap on the lowest jar in sight, the acorn strikes it and what it held comes down", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
-                PhysicsItem target = Foot(game);
-                Tap(p, SlingshotPhysicsLook.ItemBox(r, target.X, target.Y, target.Width, target.Height));
+                (PhysicsItem target, float tu, float tv) = Foot(game);
+                Tap(p, SlingshotPhysicsLook.ItemBox(r, tu, tv, 0.1f, 0.1f));
                 Expect(game.Busy && game.Acorns == SlingshotGame.StartAcorns - 1, "the tap shoots one acorn");
                 RunPastHit(app, p, 0.22f);
                 Expect(game.StruckId == target.Id && game.Hits.Count > 0 && game.Hits[0].Id == target.Id, "the acorn strikes the item it was aimed at");
@@ -189,7 +196,8 @@ namespace Bloomlings.Playtest.Preview
                 for (int i = 0; i < 10 && !game.StageCleared; i++)
                 {
                     PhysicsItem last = game.Items[0];
-                    Tap(p, SlingshotPhysicsLook.ItemBox(r, last.X, last.Y, last.Width, last.Height));
+                    (float lu, float lv) = SlingshotPhysicsBot.Visible(game, last, 0f, 0f) ?? SlingshotPhysicsBot.Simple(game);
+                    Tap(p, SlingshotPhysicsLook.ItemBox(r, lu, lv, 0.1f, 0.1f));
                     Expect(game.Busy, "a tap on the item shoots at it");
                     for (int f = 0; f < 500 && game.Busy; f++)
                     {

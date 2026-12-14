@@ -1,108 +1,168 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Text;
 using Bloomlings.Client.Meta.MiniGames;
 
 // The physics slingshot's numbers for each stage: the acorns the simple, greedy and casual bots take, what a shot breaks,
-// and whether the stage stands still when it is placed. `dotnet run -c Release -- [--casual N] [--stage S]`.
+// and whether the stage stands still when it is placed. `dotnet run -c Release -- [--casual N] [--stage S]`; README.md.
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 int casualRuns = 12;
 int only = -1;
+bool noGreedy = false;
 for (int i = 0; i < args.Length; i++)
 {
     if (args[i] == "--casual") casualRuns = int.Parse(args[++i]);
     if (args[i] == "--stage") only = int.Parse(args[++i]) - 1;
+    if (args[i] == "--no-greedy") noGreedy = true;
 }
 
 IReadOnlyList<PhysicsStage> stages = PhysicsItems.Stages;
-int set = Array.IndexOf(args, "--set");
-if (set >= 0)
+
+int perf = Array.IndexOf(args, "--perf");
+if (perf >= 0)
 {
-    // Stages from a text file: rows top first, a blank line between stages (the rewards stay the game's).
-    var blocks = System.IO.File.ReadAllText(args[set + 1]).Replace("\r", "").Split("\n\n", StringSplitOptions.RemoveEmptyEntries);
-    stages = blocks.Select((b, i) => new PhysicsStage(b.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(r => r.PadRight(PhysicsItems.TableColumns)).ToArray(), SlingshotGame.Stages[Math.Min(i, SlingshotGame.Stages.Count - 1)])).ToList();
-}
-int slow = Array.IndexOf(args, "--slow");
-if (slow >= 0)
-{
-    // The casual bot's shots on every stage: what still moves 3.5 s into a shot.
-    for (int ss = 0; ss < stages.Count; ss++)
-    for (int seed = 1; seed <= 12; seed++)
+    // The milliseconds a fixed step of the world takes on each stage over the casual bot's shots (the acorn's flight, when
+    // the world waits, left out), its mean and its slowest, after a warm-up pass.
+    for (int pass = 0; pass < 2; pass++)
     {
-        var random = new Random(seed * 7919 + ss);
-        var g = new SlingshotPhysicsGame(stages, ss);
-        for (int n = 0; n < 40 && !g.StageCleared; n++)
+        for (int s = 0; s < stages.Count; s++)
         {
-            var aim = SlingshotPhysicsBot.Casual(g, random);
-            g.AddAcorns(1);
-            g.FireAt(aim.X, aim.Y);
-            int st = g.Steps;
-            while (g.Busy)
+            var random = new Random(7 + s);
+            using var g = new SlingshotPhysicsGame(stages, s);
+            double total = 0, slowest = 0;
+            int steps = 0;
+            for (int n = 0; n < 12 && !g.StageCleared; n++)
             {
-                g.Advance(SlingshotPhysicsGame.Step);
-                if (g.Steps - st == 210)
+                var aim = SlingshotPhysicsBot.Casual(g, random);
+                g.AddAcorns(1);
+                g.FireAt(aim.U, aim.V);
+                while (g.Busy)
                 {
-                    var moving = g.Items.Where(i => i.Moving && Math.Sqrt(i.Vx * i.Vx + i.Vy * i.Vy) > 0.08).ToList();
-                    if (moving.Count > 0)
-                        Console.WriteLine($"stage {ss + 1} seed {seed} shot {n + 1}: " + string.Join("; ", moving.Select(i => $"{i.Kind} at ({i.X:0.00},{i.Y:0.00}) v=({i.Vx:0.00},{i.Vy:0.00}) turn {i.Angle * 57.3:0}")));
+                    bool flying = g.Strike is { Struck: false };
+                    long t0 = Stopwatch.GetTimestamp();
+                    g.Advance(SlingshotPhysicsGame.Step);
+                    double ms = (Stopwatch.GetTimestamp() - t0) * 1000.0 / Stopwatch.Frequency;
+                    if (!flying)
+                    {
+                        total += ms;
+                        slowest = Math.Max(slowest, ms);
+                        steps++;
+                    }
                 }
+            }
+
+            if (pass == 1)
+            {
+                var sw = Stopwatch.StartNew();
+                using (new SlingshotPhysicsGame(stages, s)) { }
+                Console.WriteLine($"stage {s + 1} ({stages[s].Pieces.Count} items): {steps} world steps, {total / steps:0.000} ms a step, slowest {slowest:0.000} ms; loading and settling {sw.Elapsed.TotalMilliseconds:0.0} ms");
             }
         }
     }
+
     return;
 }
+
+int dump = Array.IndexOf(args, "--dump");
+if (dump >= 0)
+{
+    // The stage after a bot's shots as JSON for tools/slingshot-physics/render.py: `--dump S [bot] [shots] [file]`.
+    int ds = int.Parse(args[dump + 1]) - 1;
+    string bot = args.Length > dump + 2 ? args[dump + 2] : "none";
+    int shotsWanted = args.Length > dump + 3 ? int.Parse(args[dump + 3]) : 0;
+    string file = args.Length > dump + 4 ? args[dump + 4] : "stage.json";
+    using var g = new SlingshotPhysicsGame(stages, ds);
+    var hist = new List<(float U, float V)>();
+    var random = new Random(3);
+    var frames = new List<string> { Frame(g, "placed") };
+    for (int n = 0; n < shotsWanted && !g.StageCleared && bot != "none"; n++)
+    {
+        var aim = bot == "greedy" ? SlingshotPhysicsBot.Greedy(g, hist) : bot == "casual" ? SlingshotPhysicsBot.Casual(g, random) : SlingshotPhysicsBot.Simple(g, hist);
+        g.AddAcorns(1);
+        g.FireAt(aim.U, aim.V);
+        int k = 0;
+        while (g.Busy)
+        {
+            g.Advance(SlingshotPhysicsGame.Step);
+            if (++k % 30 == 0) frames.Add(Frame(g, $"shot {n + 1} +{k / 60f:0.0}s"));
+        }
+
+        hist.Add(aim);
+        frames.Add(Frame(g, $"after shot {n + 1} at ({aim.U:0.00},{aim.V:0.00})"));
+    }
+
+    File.WriteAllText(file, "[" + string.Join(",\n", frames) + "]");
+    Console.WriteLine($"{frames.Count} frames to {file}");
+    return;
+}
+
 int trace = Array.IndexOf(args, "--trace");
 if (trace >= 0)
 {
-    // One stage shot by a bot ("simple" or "greedy"), the table after each shot.
+    // One stage shot by a bot ("simple", "greedy" or "casual"), the table after each shot.
     int ts = int.Parse(args[trace + 1]) - 1;
     string bot = args.Length > trace + 2 ? args[trace + 2] : "simple";
-    var g = new SlingshotPhysicsGame(stages, ts);
-    var hist = new List<(float X, float Y)>();
+    using var g = new SlingshotPhysicsGame(stages, ts);
+    var hist = new List<(float U, float V)>();
+    var random = new Random(3);
     void Dump()
     {
         foreach (PhysicsItem it in g.Items)
-            Console.WriteLine($"    #{it.Id} {it.Kind,-6} hp{it.Hp} at ({it.X:0.00},{it.Y:0.00}) turn {it.Angle * 57.3f:0}{(it.Spec.Breakable ? "" : " (" + it.Spec.Class + ")")}");
+        {
+            Console.WriteLine($"    #{it.Id} {it.Kind,-11} hp{it.Hp} at ({it.X:0.00},{it.Y:0.00},{it.Z:0.00}) tilt {Tilt(it):0}{(it.Spec.Breakable ? "" : " (" + it.Spec.Class + ")")}");
+        }
     }
+
     Dump();
     for (int n = 0; n < 30 && !g.StageCleared; n++)
     {
-        var aim = bot == "greedy" ? SlingshotPhysicsBot.Greedy(g, hist) : SlingshotPhysicsBot.Simple(g);
-        var target = g.ItemAt(aim.X, aim.Y);
+        var aim = bot == "greedy" ? SlingshotPhysicsBot.Greedy(g, hist) : bot == "casual" ? SlingshotPhysicsBot.Casual(g, random) : SlingshotPhysicsBot.Simple(g, hist);
+        var target = g.ItemAt(aim.U, aim.V);
         g.AddAcorns(1);
         int st = g.Steps;
-        g.FireAt(aim.X, aim.Y);
+        g.FireAt(aim.U, aim.V);
         g.RunShot();
         hist.Add(aim);
-        Console.WriteLine($"shot {n + 1}: at ({aim.X:0.00},{aim.Y:0.00}) on #{target?.Id} {target?.Kind} -> {g.Steps - st} steps, hits: {string.Join(", ", g.Hits.Select(h => $"#{h.Id} {h.Kind} {h.Cause} {h.Strength:0.0} hp{h.HpAfter}"))}; thuds {g.Thuds.Count}");
+        Console.WriteLine($"shot {n + 1}: at ({aim.U:0.00},{aim.V:0.00}) on #{target?.Item.Id} {target?.Item.Kind} at ({target?.X:0.00},{target?.Y:0.00},{target?.Z:0.00}) -> {g.Steps - st} steps, hits: {string.Join(", ", g.Hits.Select(h => $"#{h.Id} {h.Kind} {h.Cause} {h.Strength:0.0} hp{h.HpAfter} z{h.Z:0.0}"))}; thuds {g.Thuds.Count}");
         Dump();
     }
+
     return;
 }
+
 Console.WriteLine("stage | items | settle | simple | greedy | casual mean/p90/max (n) | broken/shot | >=3 | max | fallen | moved/shot | steps median/slowest");
 int totalSimple = 0, totalGreedy = 0;
 double totalCasual = 0;
 for (int s = 0; s < stages.Count; s++)
 {
     if (only >= 0 && s != only) continue;
-    var placed = PhysicsItems.Place(stages[s].Rows);
-    var game = new SlingshotPhysicsGame(stages, s);
-    float moved = 0f;
-    int broke = placed.Count - game.Items.Count;
+    var placed = PhysicsItems.Place(stages[s].Pieces);
+    float moved = 0f, height = 0f;
+    int broke;
     int targets = placed.Count(pl => PhysicsItems.Of(pl.Kind).Class != PhysicsClass.Moss);
-    for (int i = 0; i < game.Items.Count; i++)
+    using (var game = new SlingshotPhysicsGame(stages, s))
     {
-        PhysicsItem it = game.Items[i];
-        moved = Math.Max(moved, (float)Math.Sqrt(Math.Pow(it.X - placed[i].X, 2) + Math.Pow(it.Y - placed[i].Y, 2)) + Math.Abs(it.Angle));
+        broke = placed.Count - game.Items.Count;
+        foreach (PhysicsItem it in game.Items)
+        {
+            PhysicsPlacement at = it.Placed;
+            moved = Math.Max(moved, (float)Math.Sqrt(Math.Pow(it.X - at.X, 2) + Math.Pow(it.Y - at.Y, 2) + Math.Pow(it.Z - at.Z, 2)) + SlingshotPhysicsBot.Turned(at.Rotation, it.Rotation));
+        }
+
+        height = placed.Max(p => p.Top);
     }
 
-    PhysicsStageRun simple = SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Simple(g));
-    PhysicsStageRun greedy = SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Greedy(g, h));
+    PhysicsStageRun simple = SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Simple(g, h));
+    PhysicsStageRun greedy = noGreedy ? simple : SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Greedy(g, h));
     var casual = new List<PhysicsStageRun>();
     for (int seed = 1; seed <= casualRuns; seed++)
     {
-        var random = new Random(seed * 7919 + s);
+        var random = new Random((seed * 7919) + s);
         casual.Add(SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Casual(g, random)));
     }
 
@@ -111,9 +171,11 @@ for (int s = 0; s < stages.Count; s++)
     var cs = casual.Select(r => r.Cleared ? r.Shots : 99).OrderBy(n => n).ToList();
     double mean = cs.Average();
     int p90 = cs[(int)Math.Min(cs.Count - 1, Math.Ceiling(cs.Count * 0.9) - 1)];
-    totalSimple += simple.Shots; totalGreedy += greedy.Shots; totalCasual += mean;
-    Console.WriteLine($"{s + 1,5} | {targets,2}+{placed.Count - targets,-2} | {(broke > 0 ? "BROKE " + broke : moved.ToString("0.00")),6} | {simple.Shots,2}{(simple.Cleared ? "" : "!"),-4} | {greedy.Shots,2}{(greedy.Cleared ? "" : "!"),-4} | {mean,5:0.0} / {p90,2} / {cs.Max(),2} ({casualRuns}) | {shots.Average(),11:0.00} | {shots.Count(n => n >= 3) * 100.0 / shots.Count,3:0}% | {shots.Max(),3} | {all.Sum(r => r.Fallen.Sum()) / (double)all.Count,6:0.0} | {all.SelectMany(r => r.Moved).Average(),10:0.0} | {Median(all.SelectMany(r => r.Steps)),6} / {all.SelectMany(r => r.Steps).Max(),4}");
-    Console.WriteLine($"        simple per shot: {string.Join(" ", simple.Broken)}   greedy: {string.Join(" ", greedy.Broken)}");
+    totalSimple += simple.Shots;
+    totalGreedy += greedy.Shots;
+    totalCasual += mean;
+    Console.WriteLine($"{s + 1,5} | {targets,2}+{placed.Count - targets,-2} | {(broke > 0 ? "BROKE " + broke : moved.ToString("0.000")),6} | {simple.Shots,2}{(simple.Cleared ? "" : "!"),-4} | {greedy.Shots,2}{(greedy.Cleared ? "" : "!"),-4} | {mean,5:0.0} / {p90,2} / {cs.Max(),2} ({casualRuns}) | {shots.Average(),11:0.00} | {shots.Count(n => n >= 3) * 100.0 / shots.Count,3:0}% | {shots.Max(),3} | {all.Sum(r => r.Fallen.Sum()) / (double)all.Count,6:0.0} | {all.SelectMany(r => r.Moved).Average(),10:0.0} | {Median(all.SelectMany(r => r.Steps)),6} / {all.SelectMany(r => r.Steps).Max(),4}");
+    Console.WriteLine($"        height {height:0.00}; simple per shot: {string.Join(" ", simple.Broken)}   greedy: {string.Join(" ", greedy.Broken)}");
 }
 
 Console.WriteLine($"total | simple {totalSimple} | greedy {totalGreedy} | casual mean {totalCasual:0.0}");
@@ -122,4 +184,93 @@ static int Median(IEnumerable<int> values)
 {
     var sorted = values.OrderBy(v => v).ToList();
     return sorted.Count == 0 ? 0 : sorted[sorted.Count / 2];
+}
+
+// How far an item leans from upright (degrees): its own up axis against the world's.
+static float Tilt(PhysicsItem item)
+{
+    (_, float y, _) = item.Rotation.Rotate(0f, 1f, 0f);
+    return (float)(Math.Acos(Math.Clamp(y, -1f, 1f)) * 180.0 / Math.PI);
+}
+
+// The table as JSON: each item's solids as points on their surfaces (world cells), for render.py.
+static string Frame(SlingshotPhysicsGame g, string label)
+{
+    var sb = new StringBuilder();
+    sb.Append("{\"label\":\"").Append(label).Append("\",\"items\":[");
+    bool firstItem = true;
+    foreach (PhysicsItem it in g.Items)
+    {
+        if (!firstItem) sb.Append(',');
+        firstItem = false;
+        sb.Append("{\"kind\":\"").Append(it.Kind).Append("\",\"material\":\"").Append(it.Spec.Material).Append("\",\"hp\":").Append(it.Hp).Append(",\"parts\":[");
+        bool firstPart = true;
+        foreach (PhysicsPart part in PhysicsVolumes.Parts(it.Kind, it.Span))
+        {
+            if (!firstPart) sb.Append(',');
+            firstPart = false;
+            sb.Append('[');
+            bool firstPoint = true;
+            foreach ((float px, float py, float pz) in Samples(part))
+            {
+                // The part's tilt about z, then its place in the item, then the item's turn and middle.
+                float c = (float)Math.Cos(part.Tilt), sn = (float)Math.Sin(part.Tilt);
+                float lx = (px * c) - (py * sn) + part.X, ly = (px * sn) + (py * c) + part.Y, lz = pz + part.Z;
+                (float wx, float wy, float wz) = it.Rotation.Rotate(lx, ly, lz);
+                if (!firstPoint) sb.Append(',');
+                firstPoint = false;
+                sb.Append(FormattableString.Invariant($"[{it.X + wx:0.###},{it.Y + wy:0.###},{it.Z + wz:0.###}]"));
+            }
+
+            sb.Append(']');
+        }
+
+        sb.Append("]}");
+    }
+
+    sb.Append("]}");
+    return sb.ToString();
+}
+
+static IEnumerable<(float, float, float)> Samples(PhysicsPart part)
+{
+    float w = part.Width / 2f, h = part.Height / 2f, d = part.Depth / 2f;
+    switch (part.Shape)
+    {
+        case PhysicsPartShape.Box:
+            for (int i = 0; i < 8; i++) yield return ((i & 1) == 0 ? -w : w, (i & 2) == 0 ? -h : h, (i & 4) == 0 ? -d : d);
+            break;
+        case PhysicsPartShape.Roof:
+            foreach (float z in new[] { -d, d })
+            {
+                yield return (-w, -h, z);
+                yield return (w, -h, z);
+                yield return (0f, h, z);
+            }
+
+            break;
+        case PhysicsPartShape.Sphere:
+        case PhysicsPartShape.Ellipsoid:
+            for (int a = 0; a < 12; a++)
+            for (int b = 1; b < 6; b++)
+            {
+                double t = a * Math.PI / 6, p = b * Math.PI / 6;
+                yield return ((float)(Math.Sin(p) * Math.Cos(t)) * w, (float)Math.Cos(p) * h, (float)(Math.Sin(p) * Math.Sin(t)) * d);
+            }
+
+            yield return (0f, h, 0f);
+            yield return (0f, -h, 0f);
+            break;
+        default:
+            // Cylinder and frustum: two rings.
+            float foot = part.Shape == PhysicsPartShape.Frustum ? part.Foot : 1f;
+            for (int a = 0; a < 16; a++)
+            {
+                double t = a * Math.PI / 8;
+                yield return ((float)Math.Cos(t) * w, h, (float)Math.Sin(t) * d);
+                yield return ((float)Math.Cos(t) * w * foot, -h, (float)Math.Sin(t) * d * foot);
+            }
+
+            break;
+    }
 }

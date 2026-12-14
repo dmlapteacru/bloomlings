@@ -166,7 +166,8 @@ namespace Bloomlings.Playtest.Design
             foreach (PhysicsHit hit in game.Hits)
             {
                 PhysicsItemSpec spec = PhysicsItems.Of(hit.Kind);
-                float mass = spec.Density * spec.Width * spec.Height;
+                (float w, float h, float d) = spec.Size;
+                float mass = spec.Density * w * h * d * 0.6f;
                 yield return (hit.At, hit.Strength, mass / 2.5f);
             }
 
@@ -177,17 +178,22 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Each item turned as its body is, flashing white after a hit. Between shots the scene is one touch target: a tap strikes
-        /// the point under the finger on an item, or the middle of the nearest within <see cref="SlingshotPhysicsLook.TapReach"/>.
+        /// Each item flashing white after a hit. Interim, until the volumetric drawing lands: the flat 2D art of each item at its
+        /// box's middle projected onto the view plane (<see cref="PhysicsView.Project"/>), the farthest first, turned by its roll
+        /// as the viewer sees it. Between shots the scene is one touch target: a tap strikes the first item on the viewer's line
+        /// through the finger, or the middle of the nearest within <see cref="SlingshotPhysicsLook.TapReach"/>.
         /// </summary>
         private static void Items(IPainter p, DesignApp app, SlingshotRegions r, SlingshotPhysicsSession s, bool open)
         {
             SlingshotPhysicsGame game = s.Game;
-            foreach (PhysicsItem item in game.Items)
+            var order = new List<PhysicsItem>(game.Items);
+            order.Sort((a, b) => Depth(b).CompareTo(Depth(a)));
+            foreach (PhysicsItem item in order)
             {
-                Box box = SlingshotPhysicsLook.ItemBox(r, item.X, item.Y, item.Width, item.Height);
+                (float u, float v, _) = PhysicsView.Project(item.X, item.Y, item.Z);
+                Box box = SlingshotPhysicsLook.ItemBox(r, u, v, item.Width, item.Height);
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
-                float turn = SlingshotPhysicsLook.Degrees(item.Angle);
+                float turn = SlingshotPhysicsLook.Degrees(Roll(item));
                 p.PushRotate(turn, box.CenterX, box.CenterY);
                 SlingshotPhysicsArt.Item(p, item.Kind, item.Hp, box, flash, turn, item.Struck);
                 p.PopTransform();
@@ -197,24 +203,40 @@ namespace Bloomlings.Playtest.Design
             {
                 p.Hit(SlingshotPhysicsLook.ShelvesArea(r), () =>
                 {
-                    (float x, float y) = SlingshotPhysicsLook.ToWorld(r, p.TapPoint.X, p.TapPoint.Y);
-                    if (Nearest(s.Game, x, y) is PhysicsItem target)
+                    (float u, float v) = SlingshotPhysicsLook.ToWorld(r, p.TapPoint.X, p.TapPoint.Y);
+                    if (s.Game.ItemAt(u, v) != null)
                     {
-                        bool on = SlingshotPhysicsGame.Distance(target, x, y) <= 0f;
-                        Shoot(app, on ? x : target.X, on ? y : target.Y);
+                        Shoot(app, u, v);
+                    }
+                    else if (Nearest(s.Game, u, v) is PhysicsItem target)
+                    {
+                        (float tu, float tv, _) = PhysicsView.Project(target.X, target.Y, target.Z);
+                        Shoot(app, tu, tv);
                     }
                 });
             }
         }
 
-        /// <summary>The item under a world point, else the nearest within <see cref="SlingshotPhysicsLook.TapReach"/> cells of its outline (null: none).</summary>
-        internal static PhysicsItem? Nearest(SlingshotPhysicsGame game, float x, float y)
+        /// <summary>How far into the scene an item's middle lies (the interim drawing paints the farthest first).</summary>
+        private static float Depth(PhysicsItem item) => PhysicsView.Project(item.X, item.Y, item.Z).Depth;
+
+        /// <summary>An item's turn about the viewer's line (radians, counter-clockwise as seen): where its up axis points on the page.</summary>
+        internal static float Roll(PhysicsItem item)
+        {
+            (float x, float y, float z) = item.Rotation.Rotate(0f, 1f, 0f);
+            (float u, float v, _) = PhysicsView.Project(x, y, z);
+            return (u * u) + (v * v) < 1e-6f ? 0f : (float)Math.Atan2(-u, v);
+        }
+
+        /// <summary>The item whose projected box is nearest a view-plane point, within <see cref="SlingshotPhysicsLook.TapReach"/> cells of its outline (null: none).</summary>
+        internal static PhysicsItem? Nearest(SlingshotPhysicsGame game, float u, float v)
         {
             PhysicsItem? best = null;
             float bestDistance = SlingshotPhysicsLook.TapReach;
             foreach (PhysicsItem item in game.Items)
             {
-                float d = SlingshotPhysicsLook.DistanceToItem(x, y, item.X, item.Y, item.Width, item.Height, item.Angle);
+                (float cu, float cv, _) = PhysicsView.Project(item.X, item.Y, item.Z);
+                float d = SlingshotPhysicsLook.DistanceToItem(u, v, cu, cv, item.Width, item.Height, Roll(item));
                 if (d <= bestDistance)
                 {
                     bestDistance = d;
@@ -225,7 +247,7 @@ namespace Bloomlings.Playtest.Design
             return best;
         }
 
-        /// <summary>A shot at the world point (x, y): the acorn flies into the scene and strikes there.</summary>
+        /// <summary>A shot at the view-plane point (x, y): the acorn flies into the scene and strikes the first item on its line.</summary>
         private static void Shoot(DesignApp app, float x, float y)
         {
             SlingshotPhysicsSession s = app.SlingshotPhysics;
@@ -260,7 +282,8 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                (float x, float y) = SlingshotPhysicsLook.ToScreen(r, hit.X, hit.Y);
+                (float hu, float hv, _) = PhysicsView.Project(hit.X, hit.Y, hit.Z);
+                (float x, float y) = SlingshotPhysicsLook.ToScreen(r, hu, hv);
                 if (hit.Broke || hit.Cause == PhysicsBreakCause.Acorn)
                 {
                     // Cells a second as the page's y runs down.
@@ -280,7 +303,8 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                (float x, float y) = SlingshotPhysicsLook.ToScreen(r, thud.X, thud.Y);
+                (float tu, float tv, _) = PhysicsView.Project(thud.X, thud.Y, thud.Z);
+                (float x, float y) = SlingshotPhysicsLook.ToScreen(r, tu, tv);
                 SlingshotPhysicsArt.Puff(p, x, y, Math.Min(1f, (thud.Strength - SlingshotPhysicsGame.ThudSpeed) / 6f), since, r.Cell);
             }
         }
@@ -311,7 +335,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.Mark("ui.minigame.combo");
-            (float x, float y) = SlingshotPhysicsLook.ToScreen(r, Math.Max(1.4f, Math.Min(SlingshotPhysicsLook.TableWidth - 1.4f, last.X)), Math.Max(last.Y + 1.2f, 1.6f) + rise);
+            (float lu, float lv, _) = PhysicsView.Project(last.X, last.Y, last.Z);
+            (float x, float y) = SlingshotPhysicsLook.ToScreen(r, Math.Max(1.4f, Math.Min(SlingshotPhysicsLook.TableWidth - 1.4f, lu)), Math.Max(lv + 1.2f, 1.6f) + rise);
             p.PushAlpha(alpha);
             p.Text(PlaytestText.F("minigame.slingshot_physics.combo", broken), x, y, T.Reward, C.InkBrown, r.Shelves.Width * 0.8f, scale * (1f + (0.06f * Math.Min(6, broken - SlingshotPhysicsLook.ComboFrom))), TextLook.Headline);
             p.PopAlpha();
@@ -352,7 +377,7 @@ namespace Bloomlings.Playtest.Design
 
             if (game.Strike is { } strike)
             {
-                (float tx, float ty) = SlingshotPhysicsLook.ToScreen(r, strike.X, strike.Y);
+                (float tx, float ty) = SlingshotPhysicsLook.ToScreen(r, strike.U, strike.V);
                 float flight = SlingshotPhysicsGame.FlightSeconds;
                 float since = game.Time - strike.FiredAt;
                 if (!strike.Struck)

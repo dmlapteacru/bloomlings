@@ -1,5 +1,5 @@
-// The physics slingshot's bots: like the game, they need Aether.Physics2D (BLOOMLINGS_PHYSICS2D); Unity compiles them to nothing.
-#if BLOOMLINGS_PHYSICS2D
+// The physics slingshot's bots: like the game, they need Jitter2 (BLOOMLINGS_PHYSICS3D); Unity compiles them to nothing.
+#if BLOOMLINGS_PHYSICS3D
 using System;
 using System.Collections.Generic;
 
@@ -48,100 +48,257 @@ namespace Bloomlings.Client.Meta.MiniGames
     }
 
     /// <summary>
-    /// The physics slingshot's bots, for its balance (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4–4.6): a
-    /// simple one that strikes the lowest item on its inner side (shoving it to the nearer end), a casual one that strikes any item a little off its middle (a
-    /// new player), and a greedy one that tries every item's middle, sides and foot on a replay of the stage and takes the
-    /// strike that leaves the fewest on the table (a good player). Every item counts: the goal is an empty table. All
-    /// deterministic for a seed.
+    /// The physics slingshot's bots, for its balance (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4–4.6), all
+    /// aiming at points of the view plane (<see cref="PhysicsView"/>) as a player's finger does: a simple one that strikes the
+    /// item holding the most up (high on its face, so it goes over backwards), a casual one that strikes any item it sees with a
+    /// shaky aim (a new player), and a greedy one that tries points on every item on a replay of the stage and takes the strike
+    /// that leaves the fewest on the table (a good player). Every item counts: the goal is an empty table. All deterministic for a seed.
     /// </summary>
     public static class SlingshotPhysicsBot
     {
-        /// <summary>The casual bot's shake: its point off the item's middle by up to this share of its size.</summary>
+        /// <summary>The casual bot's shake: its point off the item's middle by up to this share of its size on the page.</summary>
         public const float Shake = 0.3f;
 
         /// <summary>
-        /// The simple bot, a player who has got the idea: the lowest item (what stands on it then falls; ties: the one nearer an
-        /// end of the table), struck on its side towards the table's middle, so it is shoved off the nearer end.
+        /// The simple bot, a player who has got the idea: the item it sees that holds the most up (what stands on it then falls;
+        /// ties: the higher one, then the one nearer an end of the table), struck high on its face so it goes over backwards (a
+        /// thing that pops at one hit, in its middle); never a thing pinned under a heavier one, nor where its last two shots went.
         /// </summary>
-        public static (float X, float Y) Simple(SlingshotPhysicsGame game)
+        public static (float U, float V) Simple(SlingshotPhysicsGame game, IReadOnlyList<(float U, float V)>? history = null)
         {
-            PhysicsItem? pick = null;
-            const float middle = SlingshotPhysicsGame.TableWidth / 2f;
+            (float U, float V)? pick = null;
+            float bestHeld = float.MinValue;
+            float bestFoot = float.MinValue, bestEnd = -1f;
             foreach (PhysicsItem item in game.Items)
             {
-                if (pick == null || item.Y < pick.Y - 0.05f || (Math.Abs(item.Y - pick.Y) <= 0.05f && Math.Abs(item.X - middle) > Math.Abs(pick.X - middle)))
+                // High on its face (in its middle for what pops at one hit), else wherever it shows; never where the last two
+                // shots went (they changed little there).
+                bool pops = item.Spec.Breakable && item.Hp <= 1;
+                (float U, float V)? aim = null;
+                foreach ((float fu, float fv) in new[] { (0f, pops ? 0f : 0.3f), (0f, 0f), (0f, -0.3f), (-0.3f, 0f), (0.3f, 0f) })
                 {
-                    pick = item;
+                    if (Visible(game, item, fu, fv) is { } at && !Again(history, at))
+                    {
+                        aim = at;
+                        break;
+                    }
+                }
+
+                if (aim == null)
+                {
+                    continue;
+                }
+
+                // A thing a heavier one rests on hardly moves when struck: the player strikes what it holds up instead.
+                float held = Held(game, item) - (!pops && Pinned(game, item) ? 100f : 0f);
+                float foot = Bounds(item).Bottom;
+                float end = Math.Abs(item.X - (PhysicsView.TableWidth / 2f));
+                if (held > bestHeld + 0.01f || (Math.Abs(held - bestHeld) <= 0.01f && (foot > bestFoot + 0.05f || (Math.Abs(foot - bestFoot) <= 0.05f && end > bestEnd))))
+                {
+                    pick = aim;
+                    bestHeld = held;
+                    bestFoot = foot;
+                    bestEnd = end;
                 }
             }
 
-            pick ??= game.Items[0];
-            float inner = pick.X < middle ? 1f : -1f;
-            return (pick.X + (inner * pick.Width * 0.35f), pick.Y);
+            if (pick is { } p)
+            {
+                return p;
+            }
+
+            PhysicsItem first = game.Items[0];
+            (float u, float v, _) = PhysicsView.Project(first.X, first.Y, first.Z);
+            return (u, v);
         }
 
-        /// <summary>The casual bot: any item, struck a little off its middle.</summary>
-        public static (float X, float Y) Casual(SlingshotPhysicsGame game, Random random)
+        /// <summary>Whether <paramref name="aim"/> is where one of the last two shots went (it changed little there).</summary>
+        private static bool Again(IReadOnlyList<(float U, float V)>? history, (float U, float V) aim)
         {
-            PhysicsItem pick = game.Items[random.Next(game.Items.Count)];
-            float dx = (float)((random.NextDouble() * 2.0) - 1.0) * Shake * pick.Width;
-            float dy = (float)((random.NextDouble() * 2.0) - 1.0) * Shake * pick.Height;
-            float c = (float)Math.Cos(pick.Angle), s = (float)Math.Sin(pick.Angle);
-            return (pick.X + (dx * c) - (dy * s), pick.Y + (dx * s) + (dy * c));
+            if (history == null)
+            {
+                return false;
+            }
+
+            for (int i = Math.Max(0, history.Count - 2); i < history.Count; i++)
+            {
+                float du = history[i].U - aim.U, dv = history[i].V - aim.V;
+                if ((du * du) + (dv * dv) < 0.15f * 0.15f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The casual bot: any item it sees, struck a little off its middle (the shake may miss it).</summary>
+        public static (float U, float V) Casual(SlingshotPhysicsGame game, Random random)
+        {
+            var seen = new List<(PhysicsItem Item, float U, float V)>();
+            foreach (PhysicsItem item in game.Items)
+            {
+                if (Visible(game, item, 0f, 0f) is { } aim)
+                {
+                    seen.Add((item, aim.U, aim.V));
+                }
+            }
+
+            if (seen.Count == 0)
+            {
+                PhysicsItem any = game.Items[random.Next(game.Items.Count)];
+                (float u0, float v0, _) = PhysicsView.Project(any.X, any.Y, any.Z);
+                return (u0, v0);
+            }
+
+            (PhysicsItem pick, float u, float v) = seen[random.Next(seen.Count)];
+            (float left, float right, float bottom, float top) = Bounds(pick);
+            float du = (float)((random.NextDouble() * 2.0) - 1.0) * Shake * (right - left);
+            float dv = (float)((random.NextDouble() * 2.0) - 1.0) * Shake * (top - bottom);
+            return (u + du, v + dv);
         }
 
         /// <summary>
-        /// The greedy bot: every item's middle, its sides and its foot tried on a replay of the stage's shots so far; the strike
-        /// that leaves the fewest items, then takes the most, then is the lowest.
+        /// The greedy bot: every item's middle, its top and its foot, and its sides, tried on a replay of the stage's shots so
+        /// far; the strike that leaves the fewest items, then takes the most, then is the lowest.
         /// </summary>
-        public static (float X, float Y) Greedy(SlingshotPhysicsGame game, IReadOnlyList<(float X, float Y)> history)
+        public static (float U, float V) Greedy(SlingshotPhysicsGame game, IReadOnlyList<(float U, float V)> history)
         {
-            var tries = new List<(float X, float Y)>();
+            var tries = new List<(float U, float V)>();
             foreach (PhysicsItem item in game.Items)
             {
-                float c = (float)Math.Cos(item.Angle), s = (float)Math.Sin(item.Angle);
-                foreach ((float lx, float ly) in new[] { (0f, 0f), (-0.35f, 0f), (0.35f, 0f), (0f, -0.35f) })
+                foreach ((float fu, float fv) in new[] { (0f, 0f), (0f, 0.35f), (0f, -0.35f), (-0.3f, 0f), (0.3f, 0f) })
                 {
-                    float dx = lx * item.Width, dy = ly * item.Height;
-                    tries.Add((item.X + (dx * c) - (dy * s), item.Y + (dx * s) + (dy * c)));
+                    if (Visible(game, item, fu, fv) is { } aim)
+                    {
+                        tries.Add(aim);
+                    }
                 }
             }
 
             if (tries.Count == 0)
             {
-                return Simple(game);
+                return Simple(game, history);
             }
 
-            (float X, float Y) best = tries[0];
+            (float U, float V) best = tries[0];
             int bestLeft = int.MaxValue, bestBroken = -1;
-            float bestY = float.MaxValue;
-            foreach ((float x, float y) in tries)
+            float bestV = float.MaxValue;
+            foreach ((float u, float v) in tries)
             {
-                SlingshotPhysicsGame copy = Replay(game.Stages, game.Stage, history);
+                using SlingshotPhysicsGame copy = Replay(game.Stages, game.Stage, history);
                 copy.AddAcorns(1);
-                copy.FireAt(x, y);
+                copy.FireAt(u, v);
                 copy.RunShot();
                 int left = copy.Items.Count, broken = copy.Broken;
-                if (left < bestLeft || (left == bestLeft && (broken > bestBroken || (broken == bestBroken && y < bestY))))
+                if (left < bestLeft || (left == bestLeft && (broken > bestBroken || (broken == bestBroken && v < bestV))))
                 {
-                    best = (x, y);
+                    best = (u, v);
                     bestLeft = left;
                     bestBroken = broken;
-                    bestY = y;
+                    bestV = v;
                 }
             }
 
             return best;
         }
 
+        /// <summary>
+        /// The view-plane point on <paramref name="item"/> at the shares (<paramref name="fu"/>, <paramref name="fv"/>) of its
+        /// outline on the page from its middle (−0.5 to 0.5), when a strike there meets the item first; null: something else
+        /// stands in front of it there.
+        /// </summary>
+        public static (float U, float V)? Visible(SlingshotPhysicsGame game, PhysicsItem item, float fu, float fv)
+        {
+            (float left, float right, float bottom, float top) = Bounds(item);
+            float u = ((left + right) / 2f) + (fu * (right - left));
+            float v = ((bottom + top) / 2f) + (fv * (top - bottom));
+            return game.ItemAt(u, v) is { } hit && hit.Item == item ? (u, v) : null;
+        }
+
+        /// <summary>The outline of an item's turned box on the view plane: its left and right (u), its bottom and top (v).</summary>
+        public static (float Left, float Right, float Bottom, float Top) Bounds(PhysicsItem item)
+        {
+            float left = float.MaxValue, right = float.MinValue, bottom = float.MaxValue, top = float.MinValue;
+            PhysicsRotation turn = item.Rotation;
+            for (int corner = 0; corner < 8; corner++)
+            {
+                float lx = (corner & 1) == 0 ? -item.Width / 2f : item.Width / 2f;
+                float ly = (corner & 2) == 0 ? -item.Height / 2f : item.Height / 2f;
+                float lz = (corner & 4) == 0 ? -item.Depth / 2f : item.Depth / 2f;
+                (float wx, float wy, float wz) = turn.Rotate(lx, ly, lz);
+                (float u, float v, _) = PhysicsView.Project(item.X + wx, item.Y + wy, item.Z + wz);
+                left = Math.Min(left, u);
+                right = Math.Max(right, u);
+                bottom = Math.Min(bottom, v);
+                top = Math.Max(top, v);
+            }
+
+            return (left, right, bottom, top);
+        }
+
+        /// <summary>
+        /// How much stands on <paramref name="item"/>: everything resting on it, and on that, each shared among what it rests
+        /// on (a slab on two posts is half each post's), so the item whose fall takes the most with it scores highest. By count,
+        /// or by mass (<paramref name="byMass"/>).
+        /// </summary>
+        private static float Held(SlingshotPhysicsGame game, PhysicsItem item, bool byMass = false)
+        {
+            var load = new Dictionary<PhysicsItem, float>();
+            var order = new List<PhysicsItem>(game.Items);
+            order.Sort((a, b) => b.Y.CompareTo(a.Y) != 0 ? b.Y.CompareTo(a.Y) : a.Id.CompareTo(b.Id));
+            foreach (PhysicsItem upper in order)
+            {
+                // From the top down: its load (itself and its share of what is on it) goes to what it rests on.
+                float carried = (byMass ? upper.Mass : 1f) + (load.TryGetValue(upper, out float l) ? l : 0f);
+                var under = new List<PhysicsItem>();
+                foreach (PhysicsItem lower in game.Items)
+                {
+                    if (lower != upper && RestsOn(upper, lower))
+                    {
+                        under.Add(lower);
+                    }
+                }
+
+                foreach (PhysicsItem lower in under)
+                {
+                    load[lower] = (load.TryGetValue(lower, out float had) ? had : 0f) + (carried / under.Count);
+                }
+            }
+
+            return load.TryGetValue(item, out float held) ? held : 0f;
+        }
+
+        /// <summary>Whether more weight stands on <paramref name="item"/> than it weighs itself (a post under a slab): a strike hardly moves it.</summary>
+        private static bool Pinned(SlingshotPhysicsGame game, PhysicsItem item) => Held(game, item, byMass: true) > item.Mass;
+
+        /// <summary>Whether <paramref name="upper"/>'s foot lies on <paramref name="lower"/>'s top, their outlines over each other.</summary>
+        private static bool RestsOn(PhysicsItem upper, PhysicsItem lower)
+        {
+            (float uw, float uh, float ud) = Extents(upper);
+            (float lw, float lh, float ld) = Extents(lower);
+            float foot = upper.Y - (uh / 2f), top = lower.Y + (lh / 2f);
+            return Math.Abs(foot - top) < 0.15f && Math.Abs(upper.X - lower.X) < (uw + lw) / 2f - 0.05f && Math.Abs(upper.Z - lower.Z) < (ud + ld) / 2f - 0.05f;
+        }
+
+        /// <summary>An item's turned box's extents along x, y and z.</summary>
+        private static (float W, float H, float D) Extents(PhysicsItem item)
+        {
+            PhysicsRotation turn = item.Rotation;
+            (float ax, float ay, float az) = turn.Rotate(item.Width, 0f, 0f);
+            (float bx, float by, float bz) = turn.Rotate(0f, item.Height, 0f);
+            (float cx, float cy, float cz) = turn.Rotate(0f, 0f, item.Depth);
+            return (Math.Abs(ax) + Math.Abs(bx) + Math.Abs(cx), Math.Abs(ay) + Math.Abs(by) + Math.Abs(cy), Math.Abs(az) + Math.Abs(bz) + Math.Abs(cz));
+        }
+
         /// <summary>A fresh game on <paramref name="stage"/> with <paramref name="shots"/> played (the same build gives the same table).</summary>
-        public static SlingshotPhysicsGame Replay(IReadOnlyList<PhysicsStage> stages, int stage, IReadOnlyList<(float X, float Y)> shots)
+        public static SlingshotPhysicsGame Replay(IReadOnlyList<PhysicsStage> stages, int stage, IReadOnlyList<(float U, float V)> shots)
         {
             var game = new SlingshotPhysicsGame(stages, stage);
             game.AddAcorns(shots.Count);
-            foreach ((float x, float y) in shots)
+            foreach ((float u, float v) in shots)
             {
-                game.FireAt(x, y);
+                game.FireAt(u, v);
                 game.RunShot();
             }
 
@@ -152,34 +309,34 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// Plays <paramref name="stage"/> from its start with a bot (<paramref name="pick"/> gets the game and the stage's shots
         /// so far) until the table is empty or <paramref name="maxShots"/> are spent.
         /// </summary>
-        public static PhysicsStageRun Play(IReadOnlyList<PhysicsStage> stages, int stage, Func<SlingshotPhysicsGame, IReadOnlyList<(float X, float Y)>, (float X, float Y)> pick, int maxShots = 60)
+        public static PhysicsStageRun Play(IReadOnlyList<PhysicsStage> stages, int stage, Func<SlingshotPhysicsGame, IReadOnlyList<(float U, float V)>, (float U, float V)> pick, int maxShots = 60)
         {
-            var game = new SlingshotPhysicsGame(stages, stage);
+            using var game = new SlingshotPhysicsGame(stages, stage);
             var run = new PhysicsStageRun(stage);
-            var shots = new List<(float X, float Y)>();
+            var shots = new List<(float U, float V)>();
             while (!game.StageCleared && run.Shots < maxShots)
             {
-                (float x, float y) = pick(game, shots);
+                (float u, float v) = pick(game, shots);
                 game.AddAcorns(1);
                 int before = game.Items.Count, steps = game.Steps;
-                var was = new Dictionary<int, (float X, float Y, float Angle)>();
+                var was = new Dictionary<int, (float X, float Y, float Z, PhysicsRotation Turn)>();
                 foreach (PhysicsItem item in game.Items)
                 {
-                    was[item.Id] = (item.X, item.Y, item.Angle);
+                    was[item.Id] = (item.X, item.Y, item.Z, item.Rotation);
                 }
 
-                game.FireAt(x, y);
+                game.FireAt(u, v);
                 game.RunShot();
                 int still = 0;
                 foreach (PhysicsItem item in game.Items)
                 {
-                    (float wx, float wy, float wa) = was[item.Id];
-                    float dx = item.X - wx, dy = item.Y - wy;
-                    still += (dx * dx) + (dy * dy) < 0.33f * 0.33f && Math.Abs(item.Angle - wa) < 0.35f ? 1 : 0;
+                    (float wx, float wy, float wz, PhysicsRotation wt) = was[item.Id];
+                    float dx = item.X - wx, dy = item.Y - wy, dz = item.Z - wz;
+                    still += (dx * dx) + (dy * dy) + (dz * dz) < 0.33f * 0.33f && Turned(wt, item.Rotation) < 0.35f ? 1 : 0;
                 }
 
                 run.Moved.Add(was.Count - still);
-                shots.Add((x, y));
+                shots.Add((u, v));
                 int fallen = 0;
                 foreach (PhysicsHit hit in game.Hits)
                 {
@@ -193,6 +350,13 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             run.Cleared = game.StageCleared;
             return run;
+        }
+
+        /// <summary>The angle (radians) between two rotations.</summary>
+        public static float Turned(PhysicsRotation a, PhysicsRotation b)
+        {
+            float dot = Math.Abs((a.X * b.X) + (a.Y * b.Y) + (a.Z * b.Z) + (a.W * b.W));
+            return 2f * (float)Math.Acos(Math.Min(1f, dot));
         }
     }
 }

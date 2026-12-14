@@ -11,7 +11,8 @@ namespace Bloomlings.Client.UI.Design
     /// the table Twig at the left, the slingshot in the middle (its pouch on the world's pouch) and the stage's reward at the
     /// right; the pull from the pouch and the point it aims at, the acorn's flight into the scene and its drop after the strike;
     /// the page's shake and the combo's pop. It knows nothing of the physics library (the game, <c>SlingshotPhysicsGame</c>,
-    /// does).
+    /// does). Since the 3D rework of 2026-12-14 its "world" is the view plane of <see cref="PhysicsView"/> (U along the table,
+    /// V up the page): the game's points are projected onto it, and a tap or a pull aims at a point of it.
     /// </summary>
     public static class SlingshotPhysicsLook
     {
@@ -25,10 +26,11 @@ namespace Bloomlings.Client.UI.Design
         public const float PopSeconds = 0.35f, ClearedDelay = 0.7f;
 
         /// <summary>
-        /// The world the page shows, in cells: the table's columns (<see cref="PhysicsItems.TableColumns"/>) and its overhang,
-        /// its thickness, the floor under it and the sky over it (the tallest stage and its lobs), the same on every phone.
+        /// The view plane the page shows, in cells: the table's length (<see cref="PhysicsView.TableWidth"/>) and its overhang,
+        /// its thickness, the floor under it and the sky over it (the tallest stage, about 4.6 high, and its lobs), the same on
+        /// every phone.
         /// </summary>
-        public const float TableWidth = PhysicsItems.TableColumns, TableOverhang = 0.12f, TableThickness = 0.24f, FloorY = -2.4f, SkyTop = 6.2f;
+        public const float TableWidth = PhysicsView.TableWidth, TableOverhang = 0.12f, TableThickness = PhysicsView.TableThickness, FloorY = PhysicsView.FloorY, SkyTop = 5.4f;
 
         /// <summary>
         /// The pouch at rest in the world, the same on every phone (the game's <c>PouchX</c>, <c>PouchY</c>): the slingshot is
@@ -113,7 +115,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float tx = Math.Max(-TableOverhang - 0.5f, Math.Min(TableWidth + TableOverhang + 0.5f, ox - (dx * AimReach)));
-            float ty = Math.Max(0f, Math.Min(SkyTop, oy - (dy * AimReach)));
+            float ty = Math.Max(-1f, Math.Min(SkyTop, oy - (dy * AimReach)));
             (float px, float py) = ToScreen(r, ox + dx, oy + dy);
             return (px, py, tx, ty, length / MaxPull, length >= MinPull);
         }

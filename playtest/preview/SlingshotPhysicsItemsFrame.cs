@@ -62,7 +62,7 @@ namespace Bloomlings.Playtest.Preview
                 float floor = rowTop + rowH - (cell * 0.08f);
                 p.Line(safe.Left + (labelW * 0.9f), floor + 1f, safe.Right - p.U(8f), floor + 1f, Math.Max(1f, cell * 0.02f), C.WoodEdge.WithAlpha(0.5f));
                 p.TextLeft(spec.Kind.ToString(), safe.Left + p.U(10f), rowTop + (rowH / 2f), T.Caption, C.InkBrown, labelW - p.U(26f));
-                float width = spec.Spans ? 1f - (2f * PhysicsItems.PlankInset) : spec.Width;
+                float width = spec.Spans ? 0.92f : spec.Width;
                 Box At(int column)
                 {
                     float cx = columns[column] + (itemW / 2f);
@@ -87,15 +87,23 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            // The one table with a few things on it, a hard landing's puff beside it.
-            string[] rows = { "su.n.ly", "#######", "a|crh|m" };
-            float tableCell = Math.Min(cell * 1.05f, (safe.Width * 0.86f) / PhysicsItems.TableColumns);
-            float left = safe.CenterX - (tableCell * PhysicsItems.TableColumns / 2f);
+            // The one table with a few things on it (at their 3D sizes, seen from the front), a hard landing's puff beside it.
+            PhysicsPiece[] pieces =
+            {
+                new PhysicsPiece(PhysicsItemKind.Apple, 0.45f, 0f), new PhysicsPiece(PhysicsItemKind.Post, 1.2f, 0f), new PhysicsPiece(PhysicsItemKind.Pot, 2.2f, 0f),
+                new PhysicsPiece(PhysicsItemKind.Keg, 3.4f, 0f, PhysicsPose.LyingZ), new PhysicsPiece(PhysicsItemKind.HoneyPot, 4.6f, 0f),
+                new PhysicsPiece(PhysicsItemKind.Post, 5.7f, 0f), new PhysicsPiece(PhysicsItemKind.Ball, 7.3f, 0f),
+                new PhysicsPiece(PhysicsItemKind.Slab, 3.45f, 0f, span: 5.2f),
+                new PhysicsPiece(PhysicsItemKind.Boot, 1.6f, 0f), new PhysicsPiece(PhysicsItemKind.Cup, 2.5f, 0f), new PhysicsPiece(PhysicsItemKind.Birdhouse, 3.5f, 0f),
+                new PhysicsPiece(PhysicsItemKind.WateringCan, 4.75f, 0f), new PhysicsPiece(PhysicsItemKind.Yarn, 5.7f, 0f),
+            };
+            float tableCell = Math.Min(cell * 0.95f, (safe.Width * 0.86f) / PhysicsView.TableWidth);
+            float left = safe.CenterX - (tableCell * PhysicsView.TableWidth / 2f);
             float floorY = safe.Bottom - (cell * 0.2f);
             float tableTop = floorY - (tableCell * 1.25f);
-            Box board = new Box(left - (tableCell * 0.18f), tableTop, left + (tableCell * PhysicsItems.TableColumns) + (tableCell * 0.18f), tableTop + (tableCell * 0.25f));
+            Box board = new Box(left - (tableCell * 0.18f), tableTop, left + (tableCell * PhysicsView.TableWidth) + (tableCell * 0.18f), tableTop + (tableCell * 0.25f));
             SlingshotPhysicsArt.Table(p, board, floorY, tableCell);
-            foreach (PhysicsPlacement placed in PhysicsItems.Place(rows))
+            foreach (PhysicsPlacement placed in PhysicsItems.Place(pieces))
             {
                 float cx = left + (placed.X * tableCell), cy = tableTop - (placed.Y * tableCell);
                 SlingshotPhysicsArt.Item(p, placed.Kind, Math.Max(1, PhysicsItems.Of(placed.Kind).Hits), Box.FromCenter(cx, cy, placed.Width * tableCell, placed.Height * tableCell), 0f);

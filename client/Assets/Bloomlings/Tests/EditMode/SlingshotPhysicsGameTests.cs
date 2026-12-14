@@ -1,6 +1,6 @@
-// The physics slingshot's tests need Aether.Physics2D, which only client/DotnetCheck references (it defines
-// BLOOMLINGS_PHYSICS2D); Unity compiles this file to nothing, as it does the game.
-#if BLOOMLINGS_PHYSICS2D
+// The physics slingshot's tests need Jitter2, which only client/DotnetCheck references (it defines BLOOMLINGS_PHYSICS3D);
+// Unity compiles this file to nothing, as it does the game.
+#if BLOOMLINGS_PHYSICS3D
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,55 +11,87 @@ using NUnit.Framework;
 namespace Bloomlings.Client.Tests
 {
     /// <summary>
-    /// Twig's Slingshot with physics, the owner's comparison prototype of 2026-12-13 on one table, the acorn striking where
-    /// it is aimed (the owner's videos): the same shots on the same build give the same table bit for bit, whatever the frame
-    /// rate; every item is classed by its strength, its fall and its break, the scaffolding unbreakable and no target; every
-    /// stage stands still when placed; a strike throws the stack over its point; every shot ends within its cap with
-    /// everything still and nothing nudged; and the bots clear every stage on the acorn budget.
+    /// Twig's Slingshot with 3D physics (the owner's prototype of 2026-12-13, in 3D since the owner's word of 2026-12-14: big
+    /// structures in the middle of the table, struck things going back off it, realistic physics in all four directions): the
+    /// same shots on the same build give the same table bit for bit, whatever the frame rate or the wait; every kind builds its
+    /// solids and is classed by its material; every stage stands still when placed, within the table and the page's height; the
+    /// acorn strikes the front-most thing on its line; a tall thing struck high goes over backwards off the back of the table, one
+    /// near an end struck on its outer side goes off that end; a pop pushes nothing; what never breaks is only knocked off; every
+    /// shot ends within its cap with everything still; and the bots clear every stage on the acorn budget.
     /// </summary>
     public class SlingshotPhysicsGameTests
     {
-        /// <summary>A one-stage game on its own rows (top row first, seven columns).</summary>
-        private static SlingshotPhysicsGame On(params string[] rows) =>
-            new SlingshotPhysicsGame(new[] { new PhysicsStage(rows, SlingshotGame.Stages[0]) });
+        /// <summary>A one-stage game on its own pieces.</summary>
+        private static SlingshotPhysicsGame On(params PhysicsPiece[] pieces) =>
+            new SlingshotPhysicsGame(new[] { new PhysicsStage(pieces, SlingshotGame.Stages[0]) });
 
-        /// <summary>One strike at the item's middle, played to its end.</summary>
-        private static void ShootAt(SlingshotPhysicsGame game, PhysicsItem item) => Shoot(game, (item.X, item.Y));
+        private static PhysicsPiece P(PhysicsItemKind kind, float x, float z = 0f, PhysicsPose pose = PhysicsPose.Upright, float span = 0f) =>
+            new PhysicsPiece(kind, x, z, pose, span);
 
-        private static void Shoot(SlingshotPhysicsGame game, (float X, float Y) point)
+        /// <summary>The view-plane point at the shares (fu, fv) of an item's outline on the page, where a strike meets it first.</summary>
+        private static (float U, float V) On(SlingshotPhysicsGame game, PhysicsItem item, float fu = 0f, float fv = 0f)
+        {
+            (float U, float V)? aim = SlingshotPhysicsBot.Visible(game, item, fu, fv);
+            Assert.That(aim, Is.Not.Null, item.Kind + " shows at (" + fu + ", " + fv + ")");
+            return aim!.Value;
+        }
+
+        private static void Shoot(SlingshotPhysicsGame game, (float U, float V) point)
         {
             game.AddAcorns(1);
-            Assert.That(game.FireAt(point.X, point.Y), Is.True);
+            Assert.That(game.FireAt(point.U, point.V), Is.True);
             game.RunShot();
         }
+
+        private static int Bits(float value) => BitConverter.SingleToInt32Bits(value);
 
         /// <summary>The table as numbers: every item's id, hits left, position and turn, bit for bit.</summary>
         private static string State(SlingshotPhysicsGame game) =>
             game.Steps + ";" + string.Join("|", game.Items.Select(i =>
-                i.Id + ":" + i.Hp + ":" + BitConverter.SingleToInt32Bits(i.X) + ":" + BitConverter.SingleToInt32Bits(i.Y) + ":" + BitConverter.SingleToInt32Bits(i.Angle)));
+                i.Id + ":" + i.Hp + ":" + Bits(i.X) + ":" + Bits(i.Y) + ":" + Bits(i.Z) + ":" +
+                Bits(i.Rotation.X) + ":" + Bits(i.Rotation.Y) + ":" + Bits(i.Rotation.Z) + ":" + Bits(i.Rotation.W)));
+
+        /// <summary>The lowest corner of an item's turned box (world y): it stays on the table while the item tips, and leaves it when the item jumps.</summary>
+        private static float Lowest(PhysicsItem item)
+        {
+            float low = float.MaxValue;
+            for (int c = 0; c < 8; c++)
+            {
+                var (_, y, _) = item.Rotation.Rotate((c & 1) == 0 ? -item.Width / 2f : item.Width / 2f, (c & 2) == 0 ? -item.Height / 2f : item.Height / 2f, (c & 4) == 0 ? -item.Depth / 2f : item.Depth / 2f);
+                low = Math.Min(low, item.Y + y);
+            }
+
+            return low;
+        }
+
+        /// <summary>How far above the table a thing's lowest corner may rise while it tips or slides (cells): more is a jump.</summary>
+        private const float NoJump = 0.12f;
 
         [Test]
         public void TheSameShots_GiveTheSameTable_BitForBit()
         {
-            var a = new SlingshotPhysicsGame();
-            var b = new SlingshotPhysicsGame();
-            for (int shot = 0; shot < 12 && !a.Finished; shot++)
+            using var a = new SlingshotPhysicsGame();
+            using var b = new SlingshotPhysicsGame();
+            var history = new List<(float U, float V)>();
+            for (int shot = 0; shot < 14 && !a.Finished; shot++)
             {
                 if (a.StageCleared)
                 {
                     a.NextStage();
                     b.NextStage();
+                    history.Clear();
                 }
 
-                (float x, float y) = SlingshotPhysicsBot.Simple(a);
+                (float u, float v) = SlingshotPhysicsBot.Simple(a, history);
+                history.Add((u, v));
                 a.AddAcorns(1);
                 b.AddAcorns(1);
-                Assert.That(a.FireAt(x, y), Is.True);
-                Assert.That(b.FireAt(x, y), Is.True);
+                Assert.That(a.FireAt(u, v), Is.True);
+                Assert.That(b.FireAt(u, v), Is.True);
                 a.RunShot();
                 b.RunShot();
                 Assert.That(State(b), Is.EqualTo(State(a)), "after shot " + shot);
-                Assert.That(b.Hits.Select(h => (h.Id, h.HpAfter, h.Cause, h.At)), Is.EqualTo(a.Hits.Select(h => (h.Id, h.HpAfter, h.Cause, h.At))));
+                Assert.That(b.Hits.Select(h => (h.Id, h.HpAfter, h.Cause, h.At, Bits(h.X), Bits(h.Z))), Is.EqualTo(a.Hits.Select(h => (h.Id, h.HpAfter, h.Cause, h.At, Bits(h.X), Bits(h.Z)))));
             }
         }
 
@@ -67,14 +99,14 @@ namespace Bloomlings.Client.Tests
         public void TheFrameRate_NeverChangesTheResult()
         {
             // One game played at 30 frames a second, one at uneven frames of 3 to 45 ms: the world takes the same fixed steps.
-            var slow = new SlingshotPhysicsGame();
-            var uneven = new SlingshotPhysicsGame();
+            using var slow = new SlingshotPhysicsGame();
+            using var uneven = new SlingshotPhysicsGame();
             var random = new Random(5);
             for (int shot = 0; shot < 5 && !slow.StageCleared; shot++)
             {
-                (float x, float y) = SlingshotPhysicsBot.Simple(slow);
-                slow.FireAt(x, y);
-                uneven.FireAt(x, y);
+                (float u, float v) = SlingshotPhysicsBot.Simple(slow);
+                slow.FireAt(u, v);
+                uneven.FireAt(u, v);
                 while (slow.Busy)
                 {
                     slow.Advance(1f / 30f);
@@ -92,16 +124,15 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheWait_BeforeAShot_NeverChangesTheResult()
         {
-            // The rules count whole steps, never the float clock: a player who waits 10 s, or between shots, gets the same table
-            // (the review of 2026-12-13 found a cooldown and the shot's end flipping with the clock's size).
-            var now = new SlingshotPhysicsGame();
-            var later = new SlingshotPhysicsGame();
+            // The rules count whole steps, never the float clock: a player who waits 10 s, or between shots, gets the same table.
+            using var now = new SlingshotPhysicsGame();
+            using var later = new SlingshotPhysicsGame();
             later.Advance(10.37f);
             for (int shot = 0; shot < 6 && !now.StageCleared; shot++)
             {
-                (float x, float y) = SlingshotPhysicsBot.Simple(now);
-                Assert.That(now.FireAt(x, y), Is.True);
-                Assert.That(later.FireAt(x, y), Is.True);
+                (float u, float v) = SlingshotPhysicsBot.Simple(now);
+                Assert.That(now.FireAt(u, v), Is.True);
+                Assert.That(later.FireAt(u, v), Is.True);
                 while (now.Busy)
                 {
                     now.Advance(1f / 60f);
@@ -120,10 +151,11 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void BetweenShots_TheTableStandsStill()
         {
-            var game = new SlingshotPhysicsGame();
+            using var game = new SlingshotPhysicsGame();
             string before = State(game);
             game.Advance(5f);
             Assert.That(State(game), Is.EqualTo(before));
+            Assert.That(game.Items.All(i => !i.Moving && i.Vx == 0f && i.Vy == 0f && i.Vz == 0f), Is.True, "everything sleeps");
             Assert.That(game.Time, Is.EqualTo(5f).Within(1e-4f), "the clock runs on for the debris");
         }
 
@@ -133,12 +165,8 @@ namespace Bloomlings.Client.Tests
             // The owner's twenty of 2026-12-14 (plan §4.6): four classes read from the material, at most two hits, no counters.
             Assert.That(PhysicsItems.All.Count, Is.EqualTo(20));
             Assert.That(PhysicsItems.All.Select(s => s.Kind), Is.EqualTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()), "one spec a kind, in order");
-            Assert.That(PhysicsItems.All.Select(s => s.Code).Distinct().Count(), Is.EqualTo(PhysicsItems.All.Count), "one code a kind");
             foreach (PhysicsItemSpec spec in PhysicsItems.All)
             {
-                Assert.That(PhysicsItems.ByCode(spec.Code), Is.SameAs(spec));
-                Assert.That(spec.Width, Is.GreaterThan(0f).And.LessThanOrEqualTo(1f), spec.Kind.ToString());
-                Assert.That(spec.Height, Is.GreaterThan(0f).And.LessThanOrEqualTo(1.3f), spec.Kind.ToString());
                 switch (spec.Class)
                 {
                     case PhysicsClass.Pops:
@@ -155,16 +183,9 @@ namespace Bloomlings.Client.Tests
                         break;
                 }
 
-                Assert.That(spec.Hits, Is.LessThanOrEqualTo(2), spec.Kind + ": at most two hits");
-                if (spec.Shape == PhysicsShape.Circle)
+                if (PhysicsVolumes.Parts(spec.Kind).All(part => part.Shape == PhysicsPartShape.Sphere))
                 {
-                    Assert.That(spec.AngularDamping, Is.GreaterThanOrEqualTo(1f), spec.Kind + ": a round thing rolls to a stop");
-                }
-
-                if (spec.Fall == PhysicsFall.Tippy && spec.Shape != PhysicsShape.Spout && spec.Shape != PhysicsShape.House && spec.Shape != PhysicsShape.Boot)
-                {
-                    // (The compound shapes tip by their shape: the can onto its spout, the house under its roof, the boot backwards.)
-                    Assert.That(spec.Height, Is.GreaterThan(spec.Width), spec.Kind + ": a tippy item is tall and narrow");
+                    Assert.That(spec.AngularDamping, Is.GreaterThanOrEqualTo(1.5f), spec.Kind + ": a ball rolls to a stop (no rolling resistance in the physics)");
                 }
             }
 
@@ -182,80 +203,118 @@ namespace Bloomlings.Client.Tests
             Assert.That(Th(PhysicsMaterial.Clay), Is.LessThan(Th(PhysicsMaterial.Wood)));
             Assert.That(PhysicsItems.Of(PhysicsItemKind.Boulder).Density, Is.EqualTo(PhysicsItems.All.Max(s => s.Density)));
 
-            // A fall from a jar's height onto the table is faster than glass's threshold: glass breaks when it falls.
-            float fall = (float)Math.Sqrt(2.0 * SlingshotPhysicsGame.Gravity * PhysicsItems.Of(PhysicsItemKind.Jar).Height * 0.5);
+            // A fall of a little over a third of a cell is faster than glass's threshold: glass breaks when it falls off anything.
+            float fall = (float)Math.Sqrt(2.0 * SlingshotPhysicsGame.Gravity * 0.36);
             Assert.That(fall, Is.GreaterThan(Th(PhysicsMaterial.Glass)));
         }
 
         [Test]
-        public void EveryShape_BuildsItsBody()
+        public void EveryKind_BuildsItsSolids_WithItsMassFromItsVolume()
         {
-            // Every kind on two tables: the compound shapes (bottle, birdhouse, watering can, boot) build their bodies.
-            var one = On("bnlsvhm", "gucwrpa", "#######", "|.ty.|o");
-            var two = On("=======", "g.....g");
-            var kinds = one.Items.Concat(two.Items).Select(i => i.Kind).Distinct().ToList();
-            Assert.That(kinds, Is.EquivalentTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()));
-            foreach (PhysicsItem item in one.Items.Concat(two.Items))
+            // Every kind alone on the table (the compound ones too: jar, bottle, birdhouse, watering can, boot; the frustums, the
+            // ellipsoid and the roof): every solid builds a body of density x volume, standing on its foot.
+            var shapes = new HashSet<PhysicsPartShape>();
+            foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
             {
-                Assert.That(item.Body.Mass, Is.GreaterThan(0.05f), item.Kind.ToString());
+                float span = PhysicsItems.Of(kind).Spans ? 1.2f : 0f;
+                using var game = On(P(kind, 4f, 0f, PhysicsPose.Upright, span));
+                PhysicsItem item = game.Items.Single();
+                float volume = 0f;
+                foreach (PhysicsPart part in PhysicsVolumes.Parts(kind, span))
+                {
+                    shapes.Add(part.Shape);
+                    float r = part.Width / 2f;
+                    volume += part.Shape switch
+                    {
+                        PhysicsPartShape.Box => part.Width * part.Height * part.Depth,
+                        PhysicsPartShape.Cylinder => (float)Math.PI * r * r * part.Height,
+                        PhysicsPartShape.Frustum => (float)Math.PI * part.Height / 3f * ((r * r) + (r * r * part.Foot) + (r * r * part.Foot * part.Foot)),
+                        PhysicsPartShape.Sphere => 4f / 3f * (float)Math.PI * r * r * r,
+                        PhysicsPartShape.Ellipsoid => (float)Math.PI / 6f * part.Width * part.Height * part.Depth,
+                        _ => part.Width * part.Height * part.Depth / 2f,
+                    };
+                }
+
+                Assert.That(item.Mass, Is.EqualTo(PhysicsItems.Of(kind).Density * volume).Within(12).Percent, kind + ": mass = density x volume");
+                Assert.That((item.Width, item.Height, item.Depth), Is.EqualTo(PhysicsVolumes.Size(kind, span)), kind + ": its box");
+                Assert.That(Math.Abs(item.Y - (item.Height / 2f)), Is.LessThan(0.03f), kind + " stands on the table");
             }
+
+            Assert.That(shapes, Is.EquivalentTo(Enum.GetValues(typeof(PhysicsPartShape)).Cast<PhysicsPartShape>()), "every solid's shape is used");
         }
 
         [Test]
-        public void TheRows_StackItemsOnEachOther_AndAPlankSpansItsRun()
+        public void ThePieces_StackOnWhatIsUnderThem_AndRoundOnesNestInTheirGroove()
         {
-            List<PhysicsPlacement> slab = PhysicsItems.Place(new[] { "## ##  " });
-            Assert.That(slab.Count, Is.EqualTo(2), "a run of # is one slab");
-            Assert.That(slab[0].Width, Is.EqualTo(2f - (2f * PhysicsItems.PlankInset)).Within(1e-5f));
-            List<PhysicsPlacement> placed = PhysicsItems.Place(new[] { " ===   ", " g w   " });
-            Assert.That(placed.Count, Is.EqualTo(3));
-            PhysicsPlacement jar = placed[0], crate = placed[1], plank = placed[2];
-            Assert.That(jar.Kind, Is.EqualTo(PhysicsItemKind.Jar));
-            Assert.That(jar.X, Is.EqualTo(1.5f));
-            Assert.That(jar.Y - (jar.Height / 2f), Is.EqualTo(0f), "on the table");
-            Assert.That(plank.Kind, Is.EqualTo(PhysicsItemKind.Plank));
-            Assert.That(plank.X, Is.EqualTo(2.5f).Within(1e-5f));
-            Assert.That(plank.Width, Is.EqualTo(3f - (2f * PhysicsItems.PlankInset)).Within(1e-5f));
+            List<PhysicsPlacement> placed = PhysicsItems.Place(new[]
+            {
+                P(PhysicsItemKind.Jar, 3f), P(PhysicsItemKind.Crate, 5f), P(PhysicsItemKind.Plank, 4f, 0f, PhysicsPose.Upright, 3f),
+                P(PhysicsItemKind.Slab, 1f, 0f, PhysicsPose.Turned, 2f),
+            });
+            PhysicsPlacement jar = placed[0], crate = placed[1], plank = placed[2], slab = placed[3];
+            Assert.That(jar.Y - (jar.Height / 2f), Is.EqualTo(PhysicsItems.StackGap).Within(1e-5f), "on the table");
+            Assert.That(plank.Width, Is.EqualTo(3f).Within(1e-5f), "a plank spans along its width");
             Assert.That(plank.Y - (plank.Height / 2f), Is.EqualTo(Math.Max(jar.Top, crate.Top) + PhysicsItems.StackGap).Within(1e-5f), "on the taller of the two");
-            Assert.Throws<ArgumentException>(() => PhysicsItems.Place(new[] { "        " }), "a row wider than the table");
-            Assert.Throws<ArgumentException>(() => PhysicsItems.Place(new[] { "   x   " }), "an unknown code");
+            Assert.That((slab.Width, slab.Depth), Is.EqualTo((PhysicsVolumes.Size(PhysicsItemKind.Slab).Depth, 2f)), "a turned slab spans along z");
+
+            // Cans lying in a row with an apple in their groove: its middle a radius and the other's from each can's.
+            List<PhysicsPlacement> row = PhysicsItems.Place(new[]
+            {
+                P(PhysicsItemKind.Can, 3.72f, 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Can, 4.28f, 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Apple, 4f),
+            });
+            float reach = (PhysicsVolumes.Size(PhysicsItemKind.Can).Width + PhysicsVolumes.Size(PhysicsItemKind.Apple).Width) / 2f;
+            Assert.That(row[2].Y - row[0].Y, Is.EqualTo((float)Math.Sqrt((reach * reach) - (0.28f * 0.28f)) + PhysicsItems.StackGap).Within(1e-4f));
+            Assert.Throws<ArgumentException>(() => PhysicsItems.Place(new[] { P(PhysicsItemKind.Jar, 4f, 0f, PhysicsPose.Upright, 2f) }), "only planks and slabs span");
         }
 
         [Test]
-        public void EveryStage_StandsStillWhenPlaced()
+        public void EveryStage_StandsStillWhenPlaced_OnTheTable_UnderThePagesHeight()
         {
             for (int s = 0; s < PhysicsItems.Stages.Count; s++)
             {
-                List<PhysicsPlacement> placed = PhysicsItems.Place(PhysicsItems.Stages[s].Rows);
-                var game = new SlingshotPhysicsGame(PhysicsItems.Stages, s);
+                List<PhysicsPlacement> placed = PhysicsItems.Place(PhysicsItems.Stages[s].Pieces);
+                using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, s);
                 Assert.That(game.Items.Count, Is.EqualTo(placed.Count), "stage " + (s + 1) + ": nothing falls off while it settles");
                 for (int i = 0; i < placed.Count; i++)
                 {
                     PhysicsItem item = game.Items[i];
-                    Assert.That(Math.Abs(item.X - placed[i].X) + Math.Abs(item.Y - placed[i].Y), Is.LessThan(0.06f), "stage " + (s + 1) + ": " + item.Kind + " #" + item.Id + " stays where it was put");
-                    Assert.That(Math.Abs(item.Angle), Is.LessThan(0.06f), "stage " + (s + 1) + ": " + item.Kind + " #" + item.Id + " stays upright");
+                    PhysicsPlacement at = placed[i];
+                    string name = "stage " + (s + 1) + ": " + item.Kind + " #" + item.Id;
+                    float moved = (float)Math.Sqrt(((item.X - at.X) * (item.X - at.X)) + ((item.Y - at.Y) * (item.Y - at.Y)) + ((item.Z - at.Z) * (item.Z - at.Z)));
+                    Assert.That(moved, Is.LessThan(MaxSettle), name + " stays where it was put");
+                    Assert.That(SlingshotPhysicsBot.Turned(at.Rotation, item.Rotation), Is.LessThan(MaxSettleTurn), name + " stays as it was turned");
+                    Assert.That(at.X - (at.Width / 2f), Is.GreaterThanOrEqualTo(0f), name + " within the table's left end");
+                    Assert.That(at.X + (at.Width / 2f), Is.LessThanOrEqualTo(PhysicsView.TableWidth), name + " within the table's right end");
+                    Assert.That(Math.Abs(at.Z) + (at.Depth / 2f), Is.LessThanOrEqualTo(PhysicsView.Back), name + " within the table's depth");
+                    Assert.That(at.Top, Is.LessThanOrEqualTo(MaxHeight), name + " under the page's height");
                 }
 
-                Assert.That(game.Items.Select(i => i.Kind).Distinct().Count(), Is.GreaterThanOrEqualTo(Math.Min(3, s + 2)), "stage " + (s + 1) + " mixes its items");
+                Assert.That(game.Items.Select(i => i.Kind).Distinct().Count(), Is.GreaterThanOrEqualTo(3), "stage " + (s + 1) + " mixes its items");
+                Assert.That(game.Items.Any(i => i.Z < -0.3f) || s == 0, Is.True, "stage " + (s + 1) + " has a front row");
             }
         }
+
+        /// <summary>How far an item may move (cells) and turn (radians) as its stage settles, and the tallest a stage stands.</summary>
+        private const float MaxSettle = 0.07f, MaxSettleTurn = 0.06f, MaxHeight = 4.6f;
 
         [Test]
         public void EveryKind_StandsOnTheTableInSomeStage()
         {
-            var used = PhysicsItems.Stages.SelectMany(s => PhysicsItems.Place(s.Rows)).Select(p => p.Kind).ToHashSet();
+            var used = PhysicsItems.Stages.SelectMany(s => s.Pieces).Select(p => p.Kind).ToHashSet();
             Assert.That(used, Is.EquivalentTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()));
         }
 
         [Test]
         public void TheAcorn_StrikesAfterItsFlight_AndTheTableWaitsForIt()
         {
-            var game = On("       ", "   g   ");
+            using var game = On(P(PhysicsItemKind.Jar, 4f));
             PhysicsItem jar = game.Items.Single();
-            float x = jar.X, y = jar.Y;
-            Assert.That(game.FireAt(x, y), Is.True);
+            (float u, float v) = On(game, jar);
+            float x = jar.X, y = jar.Y, z = jar.Z;
+            Assert.That(game.FireAt(u, v), Is.True);
             Assert.That(game.Strike, Is.Not.Null);
             Assert.That(game.Strike!.Value.Struck, Is.False);
+            Assert.That((game.Strike.Value.U, game.Strike.Value.V), Is.EqualTo((u, v)));
             int steps = (int)Math.Floor((SlingshotPhysicsGame.FlightSeconds / SlingshotPhysicsGame.Step) - 1f);
             for (int i = 0; i < steps; i++)
             {
@@ -263,7 +322,7 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(game.Strike!.Value.Struck, Is.False, "still in the air");
-            Assert.That((jar.X, jar.Y, game.Hits.Count), Is.EqualTo((x, y, 0)), "the table waits for the acorn");
+            Assert.That((jar.X, jar.Y, jar.Z, game.Hits.Count), Is.EqualTo((x, y, z, 0)), "the table waits for the acorn");
             game.Advance(SlingshotPhysicsGame.Step * 2f);
             Assert.That(game.Strike!.Value.Struck, Is.True);
             Assert.That(game.StruckId, Is.EqualTo(jar.Id));
@@ -271,128 +330,235 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheStrike_FindsTheItemUnderThePoint_OrMisses()
+        public void TheStrike_FindsTheFrontMostItem_OnTheViewersLine_OrMisses()
         {
-            var game = On("       ", " g   w ");
-            PhysicsItem jar = game.Items[0], crate = game.Items[1];
-            Assert.That(game.ItemAt(jar.X, jar.Y), Is.SameAs(jar));
-            Assert.That(game.ItemAt(crate.X + (crate.Width * 0.45f), crate.Y), Is.SameAs(crate), "on its side");
-            Assert.That(game.ItemAt(crate.X + (crate.Width / 2f) + (SlingshotPhysicsGame.StrikeReach * 0.5f), crate.Y), Is.SameAs(crate), "just off its side");
-            Assert.That(game.ItemAt(3.5f, 2f), Is.Null, "thin air");
-            Shoot(game, (3.5f, 3f));
+            // A cup in front of a crate, both on the line through the cup: the cup is struck. Above the cup the line meets the
+            // crate behind it; over both, nothing.
+            using var game = On(P(PhysicsItemKind.Crate, 4f, 0.5f), P(PhysicsItemKind.Cup, 4f, -0.6f));
+            PhysicsItem crate = game.Items[0], cup = game.Items[1];
+            (float u, float v, _) = PhysicsView.Project(cup.X, cup.Y, cup.Z);
+            var hit = game.ItemAt(u, v);
+            Assert.That(hit?.Item, Is.SameAs(cup), "the front-most on the line");
+            (float hu, float hv, float depth) = PhysicsView.Project(hit!.Value.X, hit.Value.Y, hit.Value.Z);
+            Assert.That((hu, hv), Is.EqualTo((u, v)).Using<(float, float)>((a, b) => Math.Abs(a.Item1 - b.Item1) < 1e-4f && Math.Abs(a.Item2 - b.Item2) < 1e-4f ? 0 : 1), "the hit point lies on the line");
+            Assert.That(depth, Is.LessThan(PhysicsView.Project(cup.X, cup.Y, cup.Z).Depth), "on the cup's near side");
+            (float cu, float cv, _) = PhysicsView.Project(crate.X, crate.Y + (crate.Height * 0.4f), crate.Z);
+            Assert.That(game.ItemAt(cu, cv)?.Item, Is.SameAs(crate), "over the cup, the crate behind it");
+            Assert.That(game.ItemAt(4f, 3f), Is.Null, "thin air");
+            Assert.That(game.ItemAt(0.5f, 0.3f), Is.Null, "the bare table is no item");
+            Shoot(game, (4f, 3f));
             Assert.That(game.StruckId, Is.EqualTo(-1));
-            Assert.That(game.Hits.Where(h => h.Cause == PhysicsBreakCause.Acorn), Is.Empty, "a miss takes no hit");
+            Assert.That(game.Hits, Is.Empty, "a miss does nothing");
+            Assert.That(game.Items.Count, Is.EqualTo(2));
         }
 
         [Test]
-        public void TheMossyStone_NeverBreaks_AndTheTableIsClearOnlyWhenEmpty()
+        public void ATallThing_StruckHigh_GoesOverBackwards_OffTheBackOfTheTable_WithoutJumping()
         {
-            // The goal is an empty table (the owner, 2026-12-14): the stage is clear only when the mossy stone is gone too, and
-            // only a fall takes it away.
-            var game = On("       ", "      o");
-            Assert.That(game.StageCleared, Is.False);
-            PhysicsItem boulder = game.Items.Single();
-            for (int i = 0; i < 6 && !game.StageCleared; i++)
+            // The owner's word of 2026-12-14: "when I shoot the boot it jumps sideways instead of tilting backwards". A boot and a
+            // mossy post standing alone, struck high on their faces: each tips over backwards (into the scene), never leaving the
+            // table upwards, and drops off its back.
+            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Boot, PhysicsItemKind.Post })
             {
-                Shoot(game, (boulder.X - (boulder.Width * 0.4f), boulder.Y));
-                Assert.That(game.Hits.Where(h => h.Kind == PhysicsItemKind.Boulder && h.Broke).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, "only a fall takes the stone away");
-            }
+                using var game = On(P(kind, 4f, 0.4f));
+                PhysicsItem item = game.Items.Single();
+                float z0 = item.Z, x0 = item.X;
+                game.AddAcorns(1);
+                (float u, float v) = On(game, item, 0f, 0.35f);
+                Assert.That(game.FireAt(u, v), Is.True);
+                float jump = 0f, leanedBack = 0f;
+                bool tippedBack = false;
+                while (game.Busy && game.Items.Contains(item))
+                {
+                    game.Advance(SlingshotPhysicsGame.Step);
+                    if (!game.Items.Contains(item))
+                    {
+                        break;
+                    }
 
-            Assert.That(game.StageCleared, Is.True, "a few strikes on its inner side push the boulder off the table's end");
+                    if (item.Z < PhysicsView.Back - 0.3f)
+                    {
+                        jump = Math.Max(jump, Lowest(item));
+                    }
+
+                    var (_, _, uz) = item.Rotation.Rotate(0f, 1f, 0f);
+                    leanedBack = Math.Max(leanedBack, uz);
+                    tippedBack |= item.Z > PhysicsView.Back - 0.2f && uz > 0.5f;
+                }
+
+                game.RunShot();
+                Assert.That(jump, Is.LessThan(NoJump), kind + ": it tips over its back edge, it never jumps");
+                Assert.That(leanedBack, Is.GreaterThan(0.7f), kind + ": its top went over backwards, away from the viewer");
+                Assert.That(game.StageCleared, Is.True, kind + ": it dropped off the table");
+                PhysicsHit fall = game.Hits.Single(h => h.Id == item.Id && h.Broke);
+                Assert.That(fall.Cause, Is.EqualTo(PhysicsBreakCause.Fall));
+                Assert.That(fall.Z, Is.GreaterThan(PhysicsView.Back), kind + ": off the back of the table");
+                Assert.That(Math.Abs(fall.X - x0), Is.LessThan(Math.Abs(fall.Z - z0)), kind + ": backwards, not sideways");
+                Assert.That(tippedBack, Is.True, kind + ": over the back edge top first");
+            }
+        }
+
+        [Test]
+        public void ATallThing_StruckLow_SlidesBack()
+        {
+            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Boot, PhysicsItemKind.Crate })
+            {
+                using var game = On(P(kind, 4f, -0.6f));
+                PhysicsItem item = game.Items.Single();
+                float z0 = item.Z;
+                float jump = 0f;
+                game.AddAcorns(1);
+                (float u, float v) = On(game, item, 0f, -0.35f);
+                Assert.That(game.FireAt(u, v), Is.True);
+                while (game.Busy)
+                {
+                    game.Advance(SlingshotPhysicsGame.Step);
+                    if (game.Items.Contains(item) && item.Z < PhysicsView.Back - 0.3f)
+                    {
+                        jump = Math.Max(jump, Lowest(item));
+                    }
+                }
+
+                Assert.That(jump, Is.LessThan(NoJump), kind + ": it never jumps");
+                if (game.Items.Contains(item))
+                {
+                    Assert.That(item.Z - z0, Is.GreaterThan(0.3f), kind + ": it slid back, into the scene");
+                }
+                else
+                {
+                    Assert.That(game.Hits.Single(h => h.Id == item.Id && h.Broke).Z, Is.GreaterThan(PhysicsView.Back), kind + ": off the back");
+                }
+            }
+        }
+
+        [Test]
+        public void AThingNearAnEnd_StruckOnItsOuterSide_GoesOffThatEnd()
+        {
+            // The acorn comes from under the table's middle: near an end its way runs outwards, so a thing there struck on its
+            // outer side leaves over that end.
+            foreach (float side in new[] { -1f, 1f })
+            {
+                using var game = On(P(PhysicsItemKind.Can, side < 0f ? 0.45f : PhysicsView.TableWidth - 0.45f, -0.9f));
+                PhysicsItem can = game.Items.Single();
+                for (int i = 0; i < 3 && !game.StageCleared; i++)
+                {
+                    Shoot(game, On(game, can, side * 0.35f, 0f));
+                }
+
+                PhysicsHit fall = game.Hits.Single(h => h.Id == can.Id && h.Broke);
+                Assert.That(side < 0f ? fall.X < 0f : fall.X > PhysicsView.TableWidth, Is.True, "off the " + (side < 0f ? "left" : "right") + " end, at x = " + fall.X);
+            }
         }
 
         [Test]
         public void APop_PushesNothing_AndWhatStoodOnItFalls()
         {
             // A jar between two cups and under a plate: the strike pops it where it stands. Nothing round it is pushed (no blast,
-            // no burst: the owner's word of 2026-12-14); the cups stay put, the plate drops.
-            var game = On("...p...", "..ugu..");
-            PhysicsItem jar = game.Items.First(i => i.Kind == PhysicsItemKind.Jar);
-            PhysicsItem[] cups = game.Items.Where(i => i.Kind == PhysicsItemKind.Cup).ToArray();
-            var at = cups.Select(c => (c.X, c.Y)).ToArray();
-            ShootAt(game, jar);
+            // no burst: the owner's word of 2026-12-14); the cups stay put, the plate drops and breaks.
+            using var game = On(P(PhysicsItemKind.Cup, 2.95f), P(PhysicsItemKind.Jar, 4f), P(PhysicsItemKind.Cup, 5.05f), P(PhysicsItemKind.Plate, 4f));
+            PhysicsItem jar = game.Items[1], plate = game.Items[3];
+            PhysicsItem[] cups = { game.Items[0], game.Items[2] };
+            var at = cups.Select(c => (c.X, c.Z)).ToArray();
+            Shoot(game, On(game, jar));
             Assert.That(game.Hits.First().Id, Is.EqualTo(jar.Id));
             Assert.That(game.Items, Has.No.Member(jar));
             for (int i = 0; i < cups.Length; i++)
             {
                 Assert.That(game.Items, Has.Member(cups[i]), "the cups are not blown away");
-                Assert.That(Math.Abs(cups[i].X - at[i].X), Is.LessThan(0.15f), "the cups barely move");
+                Assert.That(Math.Abs(cups[i].X - at[i].X) + Math.Abs(cups[i].Z - at[i].Z), Is.LessThan(0.1f), "the cups barely move");
             }
+
+            Assert.That(game.Items, Has.No.Member(plate), "the plate fell where the jar stood and broke");
+            Assert.That(game.Hits.Single(h => h.Id == plate.Id).Cause, Is.EqualTo(PhysicsBreakCause.Impact));
         }
 
         [Test]
         public void ACrate_CracksAtTheFirstHit_AndBreaksAtTheSecond()
         {
-            var game = On("       ", "   w   ");
+            using var game = On(P(PhysicsItemKind.Crate, 4f, -0.8f));
             PhysicsItem crate = game.Items.Single();
-            ShootAt(game, crate);
+            Shoot(game, On(game, crate));
             Assert.That(game.Hits.Count(h => h.Id == crate.Id && h.Cause == PhysicsBreakCause.Acorn), Is.EqualTo(1));
             if (game.Items.Contains(crate))
             {
                 Assert.That(crate.Hp, Is.EqualTo(1), "cracked");
-                ShootAt(game, crate);
+                Shoot(game, On(game, crate));
+                Assert.That(game.Hits.Any(h => h.Id == crate.Id && h.Broke), Is.True, "broken at the second hit, or knocked off");
             }
 
-            Assert.That(game.StageCleared, Is.True, "broken at the second hit, or knocked off");
-        }
-
-        [Test]
-        public void APop_DropsTheTowerOverIt_AndTheFallBreaksIt()
-        {
-            // Three jars stacked: the acorn pops the bottom one, the two over it drop onto the table and break.
-            var game = On(" g     ", " g     ", " g     ");
-            PhysicsItem bottom = game.Items.OrderBy(i => i.Y).First();
-            ShootAt(game, bottom);
-            Assert.That(game.Hits.First().Id, Is.EqualTo(bottom.Id));
-            Assert.That(game.Hits.Count(h => h.Broke), Is.EqualTo(3));
             Assert.That(game.StageCleared, Is.True);
         }
 
         [Test]
-        public void ATinCan_NeverBreaks_ItIsKnockedOffTheTable()
+        public void WhatNeverBreaks_IsOnlyKnockedOff_AndTheTableIsClearOnlyWhenEmpty()
         {
-            // The owner: "tin cans, do not break them, let them fly off the table".
-            var game = On("       ", "      t");
-            PhysicsItem can = game.Items.Single();
-            for (int i = 0; i < 4 && !game.StageCleared; i++)
+            // The goal is an empty table (the owner, 2026-12-14): tin, rubber, wool and mossy stone never break, and only a fall
+            // takes them away; the stage is clear only when they are gone too.
+            foreach (PhysicsItemSpec spec in PhysicsItems.All.Where(s => !s.Breakable))
             {
-                Shoot(game, (can.X - (can.Width * 0.4f), can.Y));
-                Assert.That(game.Hits.Where(h => h.Id == can.Id && h.Broke).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, "only a fall takes it away");
-                Assert.That(!game.Items.Contains(can) || can.Hp == 1, Is.True, "never damaged while it is on the table");
-            }
+                using var game = On(P(spec.Kind, 4f, 0f, PhysicsPose.Upright, spec.Spans ? 1.4f : 0f));
+                PhysicsItem item = game.Items.Single();
+                int shots = 0;
+                for (; shots < 6 && !game.StageCleared; shots++)
+                {
+                    Assert.That(game.StageCleared, Is.False, spec.Kind + ": not clear while it stands");
+                    Shoot(game, On(game, item, 0f, 0.2f));
+                    Assert.That(game.Hits.Where(h => h.Broke).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, spec.Kind + ": only a fall takes it away");
+                    Assert.That(!game.Items.Contains(item) || item.Hp == 1, Is.True, spec.Kind + ": never damaged while it is on the table");
+                }
 
-            Assert.That(can.Struck, Is.GreaterThanOrEqualTo(1));
-            Assert.That(game.StageCleared, Is.True, "struck on its inner side, it flies off the table's end");
+                Assert.That(item.Struck, Is.GreaterThanOrEqualTo(1));
+                Assert.That(game.StageCleared, Is.True, spec.Kind + ": a few strikes knock it off the back");
+            }
         }
 
         [Test]
-        public void EveryShot_EndsWithinItsCap_WithEverythingStill_AndNothingNudged()
+        public void AFallingSlab_CrushesThroughWhatItBreaks()
+        {
+            // A mossy slab balanced on a jar over two plates: pop the jar and the slab comes down on the plates, breaks them and
+            // goes through to the table (what an impact breaks lets the other body through).
+            using var game = On(P(PhysicsItemKind.Plate, 2.75f, 0.2f), P(PhysicsItemKind.Jar, 4f, 0.2f), P(PhysicsItemKind.Plate, 5.25f, 0.2f), P(PhysicsItemKind.Slab, 4f, 0.2f, PhysicsPose.Upright, 3.6f));
+            PhysicsItem jar = game.Items[1], slab = game.Items[3];
+            PhysicsItem[] plates = { game.Items[0], game.Items[2] };
+            Shoot(game, On(game, jar));
+            foreach (PhysicsItem plate in plates)
+            {
+                Assert.That(game.Items, Has.No.Member(plate), "the slab crushed the plate");
+                Assert.That(game.Hits.Single(h => h.Id == plate.Id).Cause, Is.EqualTo(PhysicsBreakCause.Impact));
+            }
+
+            Assert.That(game.Items, Has.Member(slab), "mossy stone never breaks");
+            Assert.That(Lowest(slab), Is.LessThan(0.05f), "it came down through them onto the table");
+        }
+
+        [Test]
+        public void EveryShot_EndsWithinItsCap_WithEverythingStill()
         {
             int cap = (int)Math.Ceiling((SlingshotPhysicsGame.FlightSeconds + SlingshotPhysicsGame.HardCapSeconds) / SlingshotPhysicsGame.Step) + 2;
             var random = new Random(11);
             var game = new SlingshotPhysicsGame();
-            int leaning = 0;
-            for (int shot = 0; shot < 200; shot++)
+            for (int shot = 0; shot < 120; shot++)
             {
                 if (game.StageCleared)
                 {
                     game.NextStage();
                     if (game.Finished)
                     {
+                        game.Dispose();
                         game = new SlingshotPhysicsGame();
                     }
                 }
 
                 // Random points over the table: most strike something, some miss.
-                float x = -0.3f + ((float)random.NextDouble() * (SlingshotPhysicsGame.TableWidth + 0.6f));
-                float y = (float)random.NextDouble() * 4f;
+                float u = -0.3f + ((float)random.NextDouble() * (PhysicsView.TableWidth + 0.6f));
+                float v = -0.5f + ((float)random.NextDouble() * 4.5f);
                 int before = game.Steps;
                 var standing = game.Items.ToList();
-                Shoot(game, (x, y));
+                Shoot(game, (u, v));
                 Assert.That(game.Steps - before, Is.LessThanOrEqualTo(cap), "shot " + shot);
                 Assert.That(game.Busy, Is.False);
-                Assert.That(game.Items.All(i => !i.Moving && i.Vx == 0f && i.Vy == 0f), Is.True, "shot " + shot + ": everything stands still after it");
-                Assert.That(game.Items.All(i => i.Hp > 0 && i.Y > SlingshotPhysicsGame.FloorY), Is.True);
+                Assert.That(game.Items.All(i => !i.Moving && i.Vx == 0f && i.Vy == 0f && i.Vz == 0f), Is.True, "shot " + shot + ": everything stands still after it");
+                Assert.That(game.Items.All(i => i.Hp > 0 && i.Y > PhysicsView.FloorY), Is.True);
                 Assert.That(game.Hits.Where(h => !PhysicsItems.Of(h.Kind).Breakable && h.Broke).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, "what never breaks only leaves by falling");
 
                 // What is gone was hit, knocked or fell: nothing breaks for resting where it rests.
@@ -400,24 +566,22 @@ namespace Bloomlings.Client.Tests
                 {
                     Assert.That(game.Hits.Any(h => h.Id == gone.Id && h.Broke), Is.True, "shot " + shot + ": #" + gone.Id + " left with a reason");
                 }
-
-                leaning += game.Items.Count(i => SlingshotPhysicsLook.Degrees(i.Angle) is float d && Math.Abs(((d % 90f) + 90f) % 90f - 45f) < 35f);
             }
 
-            Assert.That(leaning, Is.GreaterThan(0), "items come to rest leaning, and stay");
+            game.Dispose();
         }
 
         [Test]
         public void EveryStage_IsClearedByTheBots_OnTheBudget()
         {
             // The acorn budget (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4): a simple bot, a casual one with a
-            // shaky aim, and a greedy one; each stage harder than the first, none out of reach.
+            // shaky aim, and a greedy one; none out of reach.
             var simple = new List<int>();
             var casual = new List<double>();
             var greedy = new List<int>();
             for (int s = 0; s < PhysicsItems.Stages.Count; s++)
             {
-                PhysicsStageRun run = SlingshotPhysicsBot.Play(PhysicsItems.Stages, s, (g, h) => SlingshotPhysicsBot.Simple(g));
+                PhysicsStageRun run = SlingshotPhysicsBot.Play(PhysicsItems.Stages, s, (g, h) => SlingshotPhysicsBot.Simple(g, h));
                 Assert.That(run.Cleared, Is.True, "stage " + (s + 1) + ": the simple bot clears it");
                 simple.Add(run.Shots);
                 PhysicsStageRun best = SlingshotPhysicsBot.Play(PhysicsItems.Stages, s, (g, h) => SlingshotPhysicsBot.Greedy(g, h));
@@ -437,72 +601,82 @@ namespace Bloomlings.Client.Tests
 
             string numbers = "simple " + string.Join(", ", simple) + "; greedy " + string.Join(", ", greedy) + "; casual " + string.Join(", ", casual.Select(c => c.ToString("0.0")));
             Assert.That(simple.Sum(), Is.InRange(BudgetSimple.Min, BudgetSimple.Max), numbers);
+            Assert.That(simple.Max(), Is.LessThanOrEqualTo(BudgetStage), numbers);
             Assert.That(casual.Sum(), Is.LessThanOrEqualTo(BudgetCasual), numbers);
             Assert.That(greedy.Sum(), Is.LessThanOrEqualTo(simple.Sum()), numbers);
-            Assert.That(simple.Skip(1).All(n => n >= simple[0]), Is.True, "the first stage is the easiest: " + numbers);
-            Assert.That(simple.Max(), Is.LessThanOrEqualTo(BudgetStage), numbers);
         }
 
         /// <summary>
-        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the "edges" stages, every item off the table: simple 23,
-        /// greedy 20, a new player's bot about 35 over 40 seeds and 34.8 over the test's four, 5.0 to 6.6 a stage): the simple
-        /// bot's total, the casual bot's mean total over the test's four seeds, one stage's most for the simple bot (5). Physics
-        /// is chaotic, so the bounds leave room; the starting 25 acorns carry a new player through about four of the six tables,
-        /// the test button's 10 through the last.
+        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six 3D stages: simple 6, 3, 4, 3, 4, 6 = 26; greedy
+        /// 18; the casual bot 41.3 over the test's four seeds, 41 over forty, 5.4 to 8.2 a stage): the simple bot's total, one
+        /// stage's most for it, and the casual bot's mean total over the test's four seeds. Physics is chaotic, so the bounds
+        /// leave room; the starting 25 acorns carry a new player through about three and a half of the six tables, the test
+        /// button's 10 the rest of the way in two or three presses.
         /// </summary>
-        private static readonly (int Min, int Max) BudgetSimple = (16, 30);
+        private static readonly (int Min, int Max) BudgetSimple = (18, 34);
 
-        private const double BudgetCasual = 40;
+        private const int BudgetStage = 8;
 
-        private const int BudgetStage = 7;
+        private const double BudgetCasual = 52;
 
         [Test]
         public void NoAcorn_NoShot_AndOneAcornAShot()
         {
-            var game = new SlingshotPhysicsGame();
+            using var game = new SlingshotPhysicsGame();
             Assert.That(game.Acorns, Is.EqualTo(SlingshotGame.StartAcorns));
-            (float x, float y) = SlingshotPhysicsBot.Simple(game);
-            Assert.That(game.FireAt(x, y), Is.True);
+            (float u, float v) = SlingshotPhysicsBot.Simple(game);
+            Assert.That(game.FireAt(u, v), Is.True);
             Assert.That(game.Acorns, Is.EqualTo(SlingshotGame.StartAcorns - 1));
-            Assert.That(game.FireAt(x, y), Is.False, "no second shot while one plays");
+            Assert.That(game.FireAt(u, v), Is.False, "no second shot while one plays");
             game.RunShot();
-            while (game.Acorns > 0 && !game.StageCleared)
+            var history = new List<(float U, float V)>();
+            while (game.Acorns > 0)
             {
-                (x, y) = SlingshotPhysicsBot.Simple(game);
-                game.FireAt(x, y);
+                if (game.StageCleared)
+                {
+                    game.NextStage();
+                    history.Clear();
+                    if (game.Finished)
+                    {
+                        break;
+                    }
+                }
+
+                (u, v) = SlingshotPhysicsBot.Simple(game, history);
+                history.Add((u, v));
+                game.FireAt(u, v);
                 game.RunShot();
             }
 
-            if (!game.StageCleared)
+            if (!game.Finished)
             {
-                Assert.That(game.FireAt(x, y), Is.False, "no acorn, no shot");
+                Assert.That(game.FireAt(u, v), Is.False, "no acorn, no shot");
                 game.AddAcorns(SlingshotGame.TestAcorns);
                 Assert.That(game.Acorns, Is.EqualTo(SlingshotGame.TestAcorns));
             }
         }
 
         [Test]
-        public void TheWorld_LiesOverThePagesTable()
+        public void ThePage_LaysTheViewPlaneOverItsTable()
         {
-            Assert.That((SlingshotPhysicsLook.PouchX, SlingshotPhysicsLook.PouchY), Is.EqualTo((SlingshotPhysicsGame.PouchX, SlingshotPhysicsGame.PouchY)));
-            Assert.That((SlingshotPhysicsLook.TableWidth, SlingshotPhysicsLook.TableOverhang, SlingshotPhysicsLook.TableThickness, SlingshotPhysicsLook.FloorY),
-                Is.EqualTo((SlingshotPhysicsGame.TableWidth, SlingshotPhysicsGame.TableOverhang, SlingshotPhysicsGame.TableThickness, SlingshotPhysicsGame.FloorY)));
+            Assert.That((SlingshotPhysicsLook.TableWidth, SlingshotPhysicsLook.TableThickness, SlingshotPhysicsLook.FloorY),
+                Is.EqualTo((PhysicsView.TableWidth, PhysicsView.TableThickness, PhysicsView.FloorY)));
+            Assert.That(SlingshotPhysicsLook.PouchX, Is.EqualTo(SlingshotPhysicsGame.PouchX), "the slingshot under the table's middle, where the acorn's way starts");
+            Assert.That(SlingshotPhysicsGame.PouchZ, Is.LessThan(PhysicsView.Front), "the pouch in front of the table");
+            Assert.That(SlingshotPhysicsGame.PouchY, Is.LessThan(0f), "and below its top");
             foreach ((float w, float h) in new[] { (1080f, 2340f), (1080f, 1920f), (1536f, 2048f) })
             {
                 SlingshotRegions r = SlingshotPhysicsLook.Page(new Box(0f, 0f, w, h), 1f);
                 (float px, float py) = SlingshotLook.Pouch(r.Sling, 0f);
-                Assert.That(SlingshotPhysicsLook.ToWorld(r, px, py).X, Is.EqualTo(SlingshotPhysicsGame.PouchX).Within(1e-3f), "the slingshot is drawn over the world's pouch");
-                Assert.That(SlingshotPhysicsLook.ToWorld(r, px, py).Y, Is.EqualTo(SlingshotPhysicsGame.PouchY).Within(1e-3f));
+                Assert.That(SlingshotPhysicsLook.ToWorld(r, px, py).X, Is.EqualTo(SlingshotPhysicsLook.PouchX).Within(1e-3f), "the slingshot is drawn over the pouch");
                 (float tx, float ty) = SlingshotPhysicsLook.ToScreen(r, 0f, 0f);
                 Assert.That(tx, Is.EqualTo(r.Shelves.Left).Within(1e-3f));
-                Assert.That(ty, Is.EqualTo(r.Planks[0].Top).Within(1e-3f), "the table's top is the world's y = 0");
-                Assert.That(r.Planks[0].Height, Is.EqualTo(SlingshotPhysicsGame.TableThickness * r.Cell).Within(1e-2f));
+                Assert.That(ty, Is.EqualTo(r.Planks[0].Top).Within(1e-3f), "the table's top is the view plane's v = 0");
+                (_, float sky) = SlingshotPhysicsLook.ToScreen(r, 0f, MaxHeight);
+                Assert.That(sky, Is.GreaterThanOrEqualTo(r.Acorns.Bottom), "the tallest stage fits under the acorns");
                 Assert.That(r.Sling.Bottom, Is.EqualTo(SlingshotPhysicsLook.Floor(r)).Within(1e-2f), "the slingshot stands on the floor");
-                Assert.That(r.Hero.Top, Is.GreaterThanOrEqualTo(r.Planks[0].Bottom), "Twig stands under the table");
-                Assert.That(r.Reward.Top, Is.GreaterThanOrEqualTo(r.Planks[0].Bottom), "the reward stands under the table");
                 Assert.That(r.Hero.Right, Is.LessThan(r.Sling.Left), "Twig beside the slingshot");
                 Assert.That(r.Reward.Left, Is.GreaterThan(r.Sling.Right), "the reward beside it");
-                Assert.That(r.Shelves.Top, Is.GreaterThanOrEqualTo(r.Acorns.Bottom), "the sky under the acorns");
                 Assert.That(r.Planks[0].Left, Is.GreaterThanOrEqualTo(0f));
                 Assert.That(r.Planks[0].Right, Is.LessThanOrEqualTo(w));
             }

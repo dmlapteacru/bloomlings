@@ -158,7 +158,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float Pitch = 0.28f;
 
         /// <summary>The table: its length along x, its depth along z, the thickness of its top.</summary>
-        public const float TableWidth = 8f, TableDepth = 2.6f, TableThickness = 0.3f;
+        public const float TableWidth = 8f, TableDepth = 2.2f, TableThickness = 0.3f;
 
         /// <summary>The ground under the table (y), where what falls off lands and is gone.</summary>
         public const float FloorY = -2.6f;
@@ -220,7 +220,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             (0.66f, 0.66f, 0.66f), // Yarn
             (0.84f, 1.04f, 0.42f), // Boot
             (1f, 0.52f, 0.86f), // Slab
-            (0.52f, 1.56f, 0.6f), // Post
+            (0.52f, 1.48f, 0.6f), // Post: as tall as a jar (or a keg lying) on a slab, so a slab can rest on posts and jars together
             (1.06f, 0.76f, 0.96f), // Boulder
         };
 

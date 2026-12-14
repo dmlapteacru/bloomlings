@@ -9,8 +9,8 @@
     <LangVersion>9.0</LangVersion>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <!-- BLOOMLINGS_PHYSICS2D: the physics slingshot prototype and its tests, which need Aether.Physics2D (Unity compiles them to nothing). -->
-    <DefineConstants>UNITY_EDITOR;UNITY_INCLUDE_TESTS;BLOOMLINGS_PHYSICS2D</DefineConstants>
+    <!-- BLOOMLINGS_PHYSICS3D: the physics slingshot prototype and its tests, which need Jitter2 (Unity compiles them to nothing). -->
+    <DefineConstants>UNITY_EDITOR;UNITY_INCLUDE_TESTS;BLOOMLINGS_PHYSICS3D</DefineConstants>
     <!-- CS0649: Unity suppresses it for [SerializeField] fields. -->
     <NoWarn>CS0649;NU1701</NoWarn>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -25,7 +25,7 @@
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
-    <PackageReference Include="Aether.Physics2D" Version="2.2.0" />
+    <PackageReference Include="Jitter2" Version="2.15.1" />
     <ProjectReference Include="../../core/src/Bloomlings.Content/Bloomlings.Content.csproj" />
   </ItemGroup>
 </Project>
