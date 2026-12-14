@@ -12,11 +12,11 @@
    "at": "2026-12-12"
   },
   "Super Hard|links+canal+latch|Super Hard": {
-   "t": 0.1,
+   "t": 0.25,
    "cols": 5,
-   "offset": -1.7,
-   "quick": 0.2,
-   "at": "2026-12-13"
+   "offset": -1.2,
+   "quick": 0.075,
+   "at": "2026-12-14"
   }
  }
 }

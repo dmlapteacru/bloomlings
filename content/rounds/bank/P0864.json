@@ -1,0 +1,16 @@
+{
+ "picture": "P0864",
+ "candidates": [],
+ "rejected": [],
+ "searched": [],
+ "tune": {
+  "Normal|shutters+links|regular": {
+   "trap": true,
+   "t": 1,
+   "cols": 5,
+   "offset": -2.49,
+   "quick": 0.6,
+   "at": "2026-12-13"
+  }
+ }
+}
