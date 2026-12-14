@@ -326,7 +326,7 @@ namespace Bloomlings.Playtest.Design
         private sealed class Recipes : IVolumeLook
         {
             // Scratch for shapes built per draw (a moss fringe, a chord, a 3D path): the page draws on one thread.
-            private readonly float[] _shape = new float[96];
+            private readonly float[] _shape = new float[2 * (MossScallops * 2 + 3)];
             private readonly float[] _path = new float[96];
 
             public Rgba Shadow => C.GardenShadow;
@@ -1279,14 +1279,17 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            /// <summary>Moss hanging over a face's top edge in soft scallops.</summary>
+            /// <summary>The most scallops a moss fringe takes (a longer face takes wider ones): the shape's buffer holds them all.</summary>
+            private const int MossScallops = 40;
+
+            /// <summary>Moss hanging over a face's top edge in soft scallops, about 0.22 cells each, all the way along it.</summary>
             private void MossFringe(VolumeBrush b, int face, float hu, float hv)
             {
-                int scallops = Math.Max(2, (int)Math.Round(hu * 2f / 0.22f));
+                int scallops = Math.Min(MossScallops, Math.Max(2, (int)Math.Round(hu * 2f / 0.22f)));
                 int n = 0;
                 Set(_shape, n++, -hu, hv);
                 Set(_shape, n++, hu, hv);
-                for (int i = scallops * 2; i >= 0 && n < (_shape.Length / 2) - 1; i--)
+                for (int i = scallops * 2; i >= 0; i--)
                 {
                     float u = -hu + (hu * i / scallops);
                     float drop = (i & 1) == 0 ? 0.05f : 0.1f + (0.03f * ((i * 5) % 3));

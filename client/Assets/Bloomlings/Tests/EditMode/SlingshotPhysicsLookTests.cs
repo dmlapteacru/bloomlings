@@ -217,18 +217,75 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void WhatFellBehindTheTable_FadesOutOfSight_AndShowsNoDebris()
+        public void WhatFellBehindTheTable_FadesOutOfSight_OnlyOnceTheTableHidesIt_AndShowsNoDebris()
         {
-            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, 0.5f, 0.3f), Is.EqualTo(1f), "on the table");
-            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, 0.6f, 1.6f), Is.EqualTo(1f), "going over the back edge, still over the top");
-            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, -0.3f, 1.6f), Is.InRange(0.01f, 0.99f), "sinking behind it");
-            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, -0.8f, 1.6f), Is.EqualTo(0f), "out of sight under its top");
-            Assert.That(SlingshotPhysicsLook.Shown(-0.6f, -1.5f, 1.6f), Is.EqualTo(1f), "beside the table it shows");
-            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, -1.5f, -1.6f), Is.EqualTo(1f), "in front of it too");
-            Assert.That(SlingshotPhysicsLook.BehindTable(3f, -2.3f, 1.8f), Is.True);
+            IReadOnlyList<PhysicsPart> jar = PhysicsVolumes.Parts(PhysicsItemKind.Jar);
+            PhysicsRotation upright = PhysicsRotation.Identity;
+            float Shown(float x, float y, float z) => SlingshotPhysicsLook.Shown(jar, x, y, z, upright);
+            Assert.That(Shown(PhysicsView.Mid, 0.5f, 0.3f), Is.EqualTo(1f), "on the table");
+            Assert.That(Shown(PhysicsView.Mid, 0.3f, 1.3f), Is.EqualTo(1f), "going over the back edge, still over the top");
+            Assert.That(Shown(PhysicsView.Mid, -0.8f, 1.6f), Is.InRange(0.01f, 0.99f), "sinking behind it");
+            Assert.That(Shown(PhysicsView.Mid, -1.2f, 1.6f), Is.EqualTo(0f), "out of sight under its back edge");
+            Assert.That(Shown(-0.6f, -1.5f, 1.6f), Is.EqualTo(1f), "beside the table it shows");
+            Assert.That(Shown(0.2f, -1.5f, 1.6f), Is.EqualTo(1f), "and so does what sticks out past its end");
+            Assert.That(Shown(PhysicsView.Mid, -1.5f, -1.6f), Is.EqualTo(1f), "in front of it too");
+
+            // The review of 2026-12-14: what went over the back and lies a few cells behind the table still shows over its back
+            // edge on the page (the view looks down a little), however far under the top's plane it has sunk.
+            Assert.That(Shown(PhysicsView.Mid, -0.8f, 3.1f), Is.EqualTo(1f), "two cells behind the table, in plain view over it");
+
+            // Down every fall behind the table, turned or not: never see-through while any of it shows over the back edge, and
+            // gone once the table's top has hidden it by the fade's length.
+            foreach (PhysicsRotation turn in new[] { upright, PhysicsRotation.Of(PhysicsPose.LyingX), PhysicsRotation.Of(PhysicsPose.LyingZ), PhysicsRotation.About(1f, 0.3f, 0.2f, 0.9f) })
+            {
+                foreach (float z in new[] { 1.4f, 2f, 3f, 4.2f })
+                {
+                    for (float y = 0.6f; y > PhysicsView.FloorY; y -= 0.02f)
+                    {
+                        float alpha = SlingshotPhysicsLook.Shown(jar, PhysicsView.Mid, y, z, turn);
+                        VolumeRenderer.Extent(jar, PhysicsView.Mid, y, z, turn, 0f, (float)Math.Cos(PhysicsView.Pitch), (float)Math.Sin(PhysicsView.Pitch), out _, out float top);
+                        string at = "(" + y + ", " + z + ") alpha " + alpha + ", top on the page " + top;
+                        if (top >= SlingshotPhysicsLook.BackV)
+                        {
+                            Assert.That(alpha, Is.EqualTo(1f), at + ": it shows over the back edge");
+                        }
+                        else if (top <= SlingshotPhysicsLook.BackV - SlingshotPhysicsLook.BehindFade)
+                        {
+                            Assert.That(alpha, Is.EqualTo(0f), at + ": the table hides it");
+                        }
+                    }
+                }
+            }
+
+            Assert.That(SlingshotPhysicsLook.BehindTable(3f, -2.3f, 1.8f), Is.True, "on the ground behind it");
             Assert.That(SlingshotPhysicsLook.BehindTable(3f, -2.3f, -1.8f), Is.False);
             Assert.That(SlingshotPhysicsLook.BehindTable(SlingshotPhysicsLook.TableWidth + 0.6f, -2.3f, 1.8f), Is.False);
             Assert.That(SlingshotPhysicsLook.BehindTable(3f, 0.4f, 1.8f), Is.False, "still over the top");
+            Assert.That(SlingshotPhysicsLook.BehindTable(3f, -0.3f, 3.5f), Is.False, "far behind it, in plain view over its back edge");
+        }
+
+        [Test]
+        public void AMissedAcorn_FliesOnIntoTheScene_AndFadesAway_NeverBouncingOffThinAir()
+        {
+            const float U0 = SlingshotPhysicsLook.PouchX, V0 = -8f, Depth0 = -6.4f;
+            (float sx, float sy, float sz) = (4.1f, 4.4f, 1.5f);
+            (float x1, float y1, float z1, _, float alpha1) = SlingshotPhysicsLook.FlightOn(U0, V0, Depth0, sx, sy, sz, 1f);
+            Assert.That((x1, y1, z1), Is.EqualTo((sx, sy, sz)).Using<(float, float, float)>(Near3), "it carries on from the point it was aimed at");
+            Assert.That(alpha1, Is.EqualTo(1f));
+            (float pu, _, float pd) = PhysicsView.Project(sx, sy, sz);
+            float lastDepth = pd, lastU = pu, lastAlpha = 1f;
+            for (float t = 1.05f; t < 1f + SlingshotPhysicsLook.MissCarry; t += 0.05f)
+            {
+                (float x, float y, float z, float scale, float alpha) = SlingshotPhysicsLook.FlightOn(U0, V0, Depth0, sx, sy, sz, t);
+                (float u, _, float depth) = PhysicsView.Project(x, y, z);
+                Assert.That(depth, Is.GreaterThan(lastDepth), "on into the scene, never back toward the viewer (" + t + ")");
+                Assert.That(u, Is.GreaterThan(lastU), "on along its way across (" + t + ")");
+                Assert.That(alpha, Is.LessThan(lastAlpha), "fading");
+                Assert.That(scale, Is.LessThan(SlingshotPhysicsLook.AcornFar), "smaller still, farther in");
+                (lastDepth, lastU, lastAlpha) = (depth, u, alpha);
+            }
+
+            Assert.That(SlingshotPhysicsLook.FlightOn(U0, V0, Depth0, sx, sy, sz, 1f + SlingshotPhysicsLook.MissCarry).Alpha, Is.EqualTo(0f), "then it is gone");
         }
 
         [Test]

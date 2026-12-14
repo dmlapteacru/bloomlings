@@ -262,6 +262,42 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ASlabRestingOnTheTableAtOneEnd_IsDrawnAfterTheTable_AsIsWhatStandsBesideIt()
+        {
+            // The review of 2026-12-14: a long slab propped up at one end, its other end sunk into the table's top a little
+            // deeper than the touch (the physics' slop) with nothing separating them, went by its middle's depth and was drawn
+            // under the table, pulling the things round it under the table's top too.
+            const float Span = 5.7f, Tilt = 0.205f;
+            (float w, float h, _) = PhysicsVolumes.Size(PhysicsItemKind.Slab, Span);
+            PhysicsRotation turn = PhysicsRotation.About(0f, 0f, 1f, Tilt);
+            float lowest = -((w / 2f) * (float)Math.Sin(Tilt)) - ((h / 2f) * (float)Math.Cos(Tilt));
+            var slab = new VolumeItem(PhysicsItemKind.Slab, Mid, -0.045f - lowest, 0.54f, turn, Span);
+            var jar = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, Mid + 2.5f, 0.54f);
+            var bottle = VolumeItem.Resting(PhysicsItemKind.Bottle, PhysicsPose.LyingX, Mid + 0.5f, 0.54f);
+            VolumeDrawList list = Draw(new[] { slab, jar, bottle }, table: true);
+            var commands = Commands(list).ToList();
+            int table = commands.FindIndex(c => c.Item < 0 && c.Role != VolumeRole.Shadow);
+            Assert.That(FirstOf(list, 0), Is.GreaterThan(table), "the slab on the table");
+            Assert.That(FirstOf(list, 1), Is.GreaterThan(table), "the jar standing on it");
+            Assert.That(FirstOf(list, 2), Is.GreaterThan(table), "the bottle lying on it");
+        }
+
+        [Test]
+        public void ACycle_IsBrokenOnTheCycle_NeverAtWhatWaitsBehindIt()
+        {
+            // Three solids in a ring (0 before 1 before 2 before 0) and a farther one (3) that the ring's first must be drawn
+            // before: the ring is broken at its own farthest solid, and 3 still comes after 0.
+            var renderer = new VolumeRenderer(new PlainLook());
+            int[] order = renderer.Sorted(new[] { 0.5f, 0.3f, 0.4f, 2f }, new[] { (0, 1), (1, 2), (2, 0), (0, 3) });
+            Assert.That(order, Is.EquivalentTo(new[] { 0, 1, 2, 3 }));
+            Assert.That(Array.IndexOf(order, 3), Is.GreaterThan(Array.IndexOf(order, 0)), string.Join(", ", order));
+            Assert.That(order[0], Is.EqualTo(0), "the ring's farthest first");
+
+            // Without a cycle it is Kahn's order, the farthest ready first.
+            Assert.That(renderer.Sorted(new[] { 0.1f, 0.9f, 0.5f }, new[] { (2, 0) }), Is.EqualTo(new[] { 1, 2, 0 }));
+        }
+
+        [Test]
         public void TheDrawList_IsTheSameEveryTime()
         {
             VolumeItem[] stage = Sample().ToArray();

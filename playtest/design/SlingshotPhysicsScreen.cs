@@ -193,7 +193,7 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < items.Count; i++)
             {
                 PhysicsItem item = items[i];
-                float alpha = SlingshotPhysicsLook.Shown(item.X, item.Y, item.Z);
+                float alpha = SlingshotPhysicsLook.Shown(item.Parts, item.X, item.Y, item.Z, item.Rotation);
                 if (alpha <= 0.01f)
                 {
                     continue;
@@ -210,7 +210,10 @@ namespace Bloomlings.Playtest.Design
             return list;
         }
 
-        /// <summary>The acorn of the current shot as a volume: in flight from the pouch to the strike, then spent, dropping to the ground.</summary>
+        /// <summary>
+        /// The acorn of the current shot as a volume: in flight from the pouch to the strike, then spent, dropping to the ground;
+        /// a miss flies on past the point it was aimed at into the scene and fades away.
+        /// </summary>
         private static void AddAcorn(VolumeRenderer renderer, SlingshotRegions r, SlingshotPhysicsGame game)
         {
             if (game.Strike is not { } strike)
@@ -219,13 +222,26 @@ namespace Bloomlings.Playtest.Design
             }
 
             const float Size = SlingshotPhysicsLook.AcornCells;
+            float since = game.Time - strike.FiredAt;
+            (float u0, float v0) = SlingshotPhysicsLook.Pouch(r);
+            float depth0 = PhysicsView.Project(SlingshotPhysicsGame.PouchX, SlingshotPhysicsGame.PouchY, SlingshotPhysicsGame.PouchZ).Depth;
             if (!strike.Struck)
             {
-                float since = game.Time - strike.FiredAt;
-                (float u0, float v0) = SlingshotPhysicsLook.Pouch(r);
-                float depth0 = PhysicsView.Project(SlingshotPhysicsGame.PouchX, SlingshotPhysicsGame.PouchY, SlingshotPhysicsGame.PouchZ).Depth;
                 (float x, float y, float z, float scale) = SlingshotPhysicsLook.Flight(u0, v0, depth0, strike.X, strike.Y, strike.Z, since / SlingshotPhysicsGame.FlightSeconds);
                 SlingshotPhysicsVolumeArt.AddAcorn(renderer, x, y, z, Size * scale, Tumble(since * 14f));
+                return;
+            }
+
+            if (game.StruckId < 0)
+            {
+                // Nothing stood where it was aimed: it carries on into the scene, never bouncing off thin air.
+                float flights = 1f + ((game.Time - strike.StrikeAt) / SlingshotPhysicsGame.FlightSeconds);
+                (float mx, float my, float mz, float mscale, float malpha) = SlingshotPhysicsLook.FlightOn(u0, v0, depth0, strike.X, strike.Y, strike.Z, flights);
+                if (malpha > 0f)
+                {
+                    SlingshotPhysicsVolumeArt.AddAcorn(renderer, mx, my, mz, Size * mscale, Tumble(since * 14f), malpha);
+                }
+
                 return;
             }
 
@@ -404,10 +420,10 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A cream flash and a white ring where the acorn struck (the view-plane point it was aimed at, on the struck surface).</summary>
+        /// <summary>A cream flash and a white ring where the acorn struck (the view-plane point it was aimed at, on the struck surface); none for a miss.</summary>
         private static void Pop(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
         {
-            if (game.Strike is not { Struck: true } strike)
+            if (game.Strike is not { Struck: true } strike || game.StruckId < 0)
             {
                 return;
             }

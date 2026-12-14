@@ -467,9 +467,10 @@ namespace Bloomlings.Client.UI.Design
     /// a parallel projection): each item's solids (<see cref="PhysicsVolumes.Parts"/>, the physics' colliders) turned and placed,
     /// their faces culled and flat shaded in toon steps, a darker outline round each solid's silhouette and thin creases
     /// between its faces, gloss, the look's decorations, a flash; ordered far to near between solids (a separating plane
-    /// between two solids that overlap on the page decides which is in front; solids sunk into each other go by depth), and the
-    /// items' blob shadows on the table's top. Reuse one renderer: <see cref="Begin"/>, add the items and solids, then
-    /// <see cref="Build"/> gives the <see cref="VolumeDrawList"/>, which the page paints. Engine-free.
+    /// between two solids that overlap on the page decides which is in front; solids sunk into each other go by the way they
+    /// sink least into each other; a cycle is broken on the cycle), and the items' blob shadows on the table's top. Reuse one
+    /// renderer: <see cref="Begin"/>, add the items and solids, then <see cref="Build"/> gives the <see cref="VolumeDrawList"/>,
+    /// which the page paints. Engine-free.
     /// </summary>
     public sealed class VolumeRenderer
     {
@@ -483,6 +484,11 @@ namespace Bloomlings.Client.UI.Design
         private int[] _edgeFrom = new int[256], _edgeTo = new int[256];
         private int[] _indegree = new int[64], _order = new int[64];
         private bool[] _done = new bool[64];
+
+        // A cycle's break: the solids left in strongly connected groups (Tarjan's), and which groups something else points into.
+        private int[] _sccIndex = new int[64], _sccLow = new int[64], _sccOf = new int[64], _sccStack = new int[64];
+        private bool[] _sccOn = new bool[64], _sccFed = new bool[64];
+        private int _sccNext, _sccTop, _sccCount;
         private float[] _itemBounds = new float[32 * 6];
         private int _edges;
 
@@ -522,11 +528,8 @@ namespace Bloomlings.Client.UI.Design
             IReadOnlyList<PhysicsPart> parts = Parts(item.Kind, item.Span);
             for (int p = 0; p < parts.Count; p++)
             {
-                PhysicsPart part = parts[p];
-                PhysicsRotation turn = part.Tilt != 0f ? item.Rotation.After(PhysicsRotation.About(0f, 0f, 1f, part.Tilt)) : item.Rotation;
-                (float ox, float oy, float oz) = item.Rotation.Rotate(part.X, part.Y, part.Z);
                 ref Node node = ref NewNode();
-                node.Set(part.Shape, item.X + ox, item.Y + oy, item.Z + oz, part.Width, part.Height, part.Depth, part.Foot, turn);
+                Place(ref node, parts[p], item.X, item.Y, item.Z, item.Rotation);
                 node.Item = ItemCount;
                 node.Part = p;
                 node.Tag = -1;
@@ -537,6 +540,33 @@ namespace Bloomlings.Client.UI.Design
             }
 
             ItemCount++;
+        }
+
+        /// <summary>
+        /// The extent along the unit axis (nx, ny, nz) of an item's solids (<paramref name="parts"/>, <see cref="PhysicsVolumes.Parts"/>)
+        /// turned by <paramref name="rotation"/> round its box's middle (x, y, z), as the page draws them: their lowest and highest n·p
+        /// (along the view plane's up, (0, cos p, sin p), their lowest and highest V on the page).
+        /// </summary>
+        public static void Extent(IReadOnlyList<PhysicsPart> parts, float x, float y, float z, PhysicsRotation rotation, float nx, float ny, float nz, out float low, out float high)
+        {
+            low = float.MaxValue;
+            high = float.MinValue;
+            Node node = default;
+            for (int p = 0; p < parts.Count; p++)
+            {
+                Place(ref node, parts[p], x, y, z, rotation);
+                node.Extent(nx, ny, nz, out float l, out float h);
+                low = Math.Min(low, l);
+                high = Math.Max(high, h);
+            }
+        }
+
+        /// <summary>One of an item's solids where it stands: its part turned by the item's turn (and its own tilt) round the item's middle (x, y, z).</summary>
+        private static void Place(ref Node node, in PhysicsPart part, float x, float y, float z, PhysicsRotation rotation)
+        {
+            PhysicsRotation turn = part.Tilt != 0f ? rotation.After(PhysicsRotation.About(0f, 0f, 1f, part.Tilt)) : rotation;
+            (float ox, float oy, float oz) = rotation.Rotate(part.X, part.Y, part.Z);
+            node.Set(part.Shape, x + ox, y + oy, z + oz, part.Width, part.Height, part.Depth, part.Foot, turn);
         }
 
         /// <summary>Adds a free solid (the table's parts, the acorn's).</summary>
@@ -565,12 +595,7 @@ namespace Bloomlings.Client.UI.Design
         {
             _list.Clear();
             int n = NodeCount;
-            if (_indegree.Length < n)
-            {
-                Array.Resize(ref _indegree, n * 2);
-                Array.Resize(ref _order, n * 2);
-                Array.Resize(ref _done, n * 2);
-            }
+            SortRoom(n);
 
             ItemBounds();
             _edges = 0;
@@ -665,9 +690,27 @@ namespace Bloomlings.Client.UI.Design
             _edges++;
         }
 
+        /// <summary>The sort's lists, long enough for <paramref name="n"/> solids.</summary>
+        private void SortRoom(int n)
+        {
+            if (_indegree.Length < n)
+            {
+                Array.Resize(ref _indegree, n * 2);
+                Array.Resize(ref _order, n * 2);
+                Array.Resize(ref _done, n * 2);
+                Array.Resize(ref _sccIndex, n * 2);
+                Array.Resize(ref _sccLow, n * 2);
+                Array.Resize(ref _sccOf, n * 2);
+                Array.Resize(ref _sccStack, n * 2);
+                Array.Resize(ref _sccOn, n * 2);
+                Array.Resize(ref _sccFed, n * 2);
+            }
+        }
+
         /// <summary>
-        /// Kahn's order over the edges, the farthest ready solid first; a cycle (only possible among solids sunk into each other)
-        /// is broken at its farthest solid.
+        /// Kahn's order over the edges, the farthest ready solid first. A cycle (solids sunk into each other, or three that
+        /// overlap round in a ring) is broken at its farthest solid (<see cref="CycleBreak"/>): never at one that merely waits
+        /// behind a cycle, which would be pulled ahead of what it stands in front of.
         /// </summary>
         private void Sort(int n)
         {
@@ -685,20 +728,17 @@ namespace Bloomlings.Client.UI.Design
             for (int k = 0; k < n; k++)
             {
                 int best = -1;
-                for (int pass = 0; pass < 2 && best < 0; pass++)
+                for (int i = 0; i < n; i++)
                 {
-                    for (int i = 0; i < n; i++)
+                    if (!_done[i] && _indegree[i] <= 0 && (best < 0 || _nodes[i].Depth > _nodes[best].Depth + 1e-5f))
                     {
-                        if (_done[i] || (pass == 0 && _indegree[i] > 0))
-                        {
-                            continue;
-                        }
-
-                        if (best < 0 || _nodes[i].Depth > _nodes[best].Depth + 1e-5f)
-                        {
-                            best = i;
-                        }
+                        best = i;
                     }
+                }
+
+                if (best < 0)
+                {
+                    best = CycleBreak(n);
                 }
 
                 _order[k] = best;
@@ -714,15 +754,135 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
+        /// Where to break a cycle once no solid left is ready: the farthest solid of a cycle that waits on nothing outside it (a
+        /// strongly connected group of the solids left that no other solid left points into; one always exists).
+        /// </summary>
+        private int CycleBreak(int n)
+        {
+            for (int i = 0; i < n; i++)
+            {
+                _sccIndex[i] = -1;
+                _sccOn[i] = false;
+            }
+
+            _sccNext = 0;
+            _sccTop = 0;
+            _sccCount = 0;
+            for (int i = 0; i < n; i++)
+            {
+                if (!_done[i] && _sccIndex[i] < 0)
+                {
+                    Strong(i);
+                }
+            }
+
+            for (int c = 0; c < _sccCount; c++)
+            {
+                _sccFed[c] = false;
+            }
+
+            for (int e = 0; e < _edges; e++)
+            {
+                int from = _edgeFrom[e], to = _edgeTo[e];
+                if (!_done[from] && !_done[to] && _sccOf[from] != _sccOf[to])
+                {
+                    _sccFed[_sccOf[to]] = true;
+                }
+            }
+
+            int best = -1;
+            for (int pass = 0; pass < 2 && best < 0; pass++)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    if (_done[i] || (pass == 0 && _sccFed[_sccOf[i]]))
+                    {
+                        continue;
+                    }
+
+                    if (best < 0 || _nodes[i].Depth > _nodes[best].Depth + 1e-5f)
+                    {
+                        best = i;
+                    }
+                }
+            }
+
+            return best;
+        }
+
+        /// <summary>Tarjan's step from the solid <paramref name="v"/> over the solids left: their strongly connected groups.</summary>
+        private void Strong(int v)
+        {
+            _sccIndex[v] = _sccLow[v] = _sccNext++;
+            _sccStack[_sccTop++] = v;
+            _sccOn[v] = true;
+            for (int e = 0; e < _edges; e++)
+            {
+                if (_edgeFrom[e] != v || _done[_edgeTo[e]])
+                {
+                    continue;
+                }
+
+                int w = _edgeTo[e];
+                if (_sccIndex[w] < 0)
+                {
+                    Strong(w);
+                    _sccLow[v] = Math.Min(_sccLow[v], _sccLow[w]);
+                }
+                else if (_sccOn[w])
+                {
+                    _sccLow[v] = Math.Min(_sccLow[v], _sccIndex[w]);
+                }
+            }
+
+            if (_sccLow[v] == _sccIndex[v])
+            {
+                int w;
+                do
+                {
+                    w = _sccStack[--_sccTop];
+                    _sccOn[w] = false;
+                    _sccOf[w] = _sccCount;
+                }
+                while (w != v);
+                _sccCount++;
+            }
+        }
+
+        /// <summary>The order the sort gives solids of these depths (farther is larger) under these edges (each drawn before its other end): the tests' way in.</summary>
+        internal int[] Sorted(float[] depths, (int From, int To)[] edges)
+        {
+            Begin();
+            for (int i = 0; i < depths.Length; i++)
+            {
+                NewNode().Depth = depths[i];
+            }
+
+            SortRoom(depths.Length);
+            _edges = 0;
+            foreach ((int from, int to) in edges)
+            {
+                Edge(from, to);
+            }
+
+            Sort(depths.Length);
+            var order = new int[depths.Length];
+            Array.Copy(_order, order, depths.Length);
+            return order;
+        }
+
+        /// <summary>
         /// Which of two solids that overlap on the page is drawn first: +1 the first, −1 the second, 0 either (they meet only
         /// edge on). A plane between them (from the candidate axes: their own axes, the world's up and depth, the line between
-        /// their middles and their axes' cross products) puts the one on the viewer's side in front; solids sunk into each other
-        /// go by the depth of their middles.
+        /// their middles and their axes' cross products) puts the one on the viewer's side in front. Solids sunk into each other
+        /// (a thing resting on the table or on another, a little deeper than <see cref="SlingshotPhysicsVolume.Touch"/>) go by
+        /// the candidate they sink least into each other along (the one higher up in front when that is the world's up), and by
+        /// the depth of their middles only when no candidate faces the viewer.
         /// </summary>
-        private static int Order(ref Node a, ref Node b)
+        internal static int Order(ref Node a, ref Node b)
         {
-            float best = float.MaxValue;
-            int result = 0;
+            float best = float.MaxValue, sunk = float.MaxValue;
+            int result = 0, sunkResult = 0;
             bool sideways = false;
             for (int k = 0; k < 19; k++)
             {
@@ -762,12 +922,20 @@ namespace Bloomlings.Client.UI.Design
                 a.Extent(nx, ny, nz, out float la, out float ha);
                 b.Extent(nx, ny, nz, out float lb, out float hb);
                 float overlap = Math.Min(ha, hb) - Math.Max(la, lb);
+                float toward = (ny * -SlingshotPhysicsVolume.Sin) + (nz * SlingshotPhysicsVolume.Cos);
+                bool aNear = ((la + ha) < (lb + hb)) == (toward > 0f);
                 if (overlap >= SlingshotPhysicsVolume.Touch)
                 {
+                    // Sunk into each other along it: kept in case nothing separates them.
+                    if (Math.Abs(toward) >= 0.05f && overlap < sunk)
+                    {
+                        sunk = overlap;
+                        sunkResult = aNear ? -1 : 1;
+                    }
+
                     continue;
                 }
 
-                float toward = (ny * -SlingshotPhysicsVolume.Sin) + (nz * SlingshotPhysicsVolume.Cos);
                 if (Math.Abs(toward) < 0.05f)
                 {
                     sideways = true;
@@ -777,7 +945,6 @@ namespace Bloomlings.Client.UI.Design
                 if (overlap < best)
                 {
                     best = overlap;
-                    bool aNear = ((la + ha) < (lb + hb)) == (toward > 0f);
                     result = aNear ? -1 : 1;
                 }
             }
@@ -785,6 +952,11 @@ namespace Bloomlings.Client.UI.Design
             if (result != 0 || sideways)
             {
                 return result;
+            }
+
+            if (sunkResult != 0)
+            {
+                return sunkResult;
             }
 
             return a.Depth > b.Depth + 1e-5f ? 1 : b.Depth > a.Depth + 1e-5f ? -1 : 0;

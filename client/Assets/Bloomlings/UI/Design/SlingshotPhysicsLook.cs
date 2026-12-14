@@ -183,12 +183,42 @@ namespace Bloomlings.Client.UI.Design
         {
             t = Math.Max(0f, Math.Min(1f, t));
             (float u1, float v1, float depth1) = PhysicsView.Project(x1, y1, z1);
-            float rise = Math.Max(0.5f, Math.Abs(v1 - v0) * 0.1f);
+            float rise = Rise(v0, v1);
             float u = u0 + ((u1 - u0) * t);
             float v = v0 + ((v1 - v0) * t) + (rise * 4f * t * (1f - t));
             float depth = depth0 + ((depth1 - depth0) * t);
             (float x, float y, float z) = PhysicsView.Unproject(u, v, depth);
             return (x, y, z, 1f - ((1f - AcornFar) * t));
+        }
+
+        /// <summary>How far the flight's arc rises over its straight line on the page, from the pouch's height to the point's.</summary>
+        private static float Rise(float v0, float v1) => Math.Max(0.5f, Math.Abs(v1 - v0) * 0.1f);
+
+        /// <summary>How far a missed acorn carries on past the point it was aimed at, in flights (its flight's length and time), fading out as it goes.</summary>
+        public const float MissCarry = 0.6f;
+
+        /// <summary>
+        /// A missed acorn <paramref name="t"/> flights after it left the pouch (as <see cref="Flight"/>; past 1 it is past the
+        /// point it was aimed at, where nothing stood): it carries on along its flight's way into the scene, slowing, shrinking
+        /// and fading out over <see cref="MissCarry"/> flights, never bouncing off thin air; its alpha 0 when it is gone.
+        /// </summary>
+        public static (float X, float Y, float Z, float Scale, float Alpha) FlightOn(float u0, float v0, float depth0, float x1, float y1, float z1, float t)
+        {
+            float s = Math.Max(0f, t - 1f);
+            if (s >= MissCarry)
+            {
+                return (x1, y1, z1, AcornFar, 0f);
+            }
+
+            // On along the flight's way as it ends (its tangent per flight), slowing to a stop as it fades.
+            (float u1, float v1, float depth1) = PhysicsView.Project(x1, y1, z1);
+            float go = s * (1f - (s / (2f * MissCarry)));
+            float u = u1 + ((u1 - u0) * go);
+            float v = v1 + (((v1 - v0) - (4f * Rise(v0, v1))) * go);
+            float depth = depth1 + ((depth1 - depth0) * go);
+            (float x, float y, float z) = PhysicsView.Unproject(u, v, depth);
+            float k = s / MissCarry;
+            return (x, y, z, AcornFar * (1f - (0.35f * k)), 1f - k);
         }
 
         /// <summary>The spent acorn's fall (cells a second squared), the ground it lands on in front of the table (z), and its radius.</summary>
@@ -256,26 +286,53 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// How much of an item shows (its alpha): what has fallen behind the table (its middle past the table's back edge, in its
-        /// length, under its top) fades out of sight as it sinks under the top, gone before it could show under the table's
-        /// apron; everything else shows whole.
+        /// How much of an item shows (its alpha), decided on the page: what has gone behind the table (its middle past the table's
+        /// back edge, nothing of it over the top's plane, all of it within the table's length) shows whole while any of it still
+        /// shows over the table's back edge on the page (<see cref="BackV"/>), however low it has sunk, and fades out once the
+        /// table's top hides all of it, over <see cref="BehindFade"/> cells more of its fall, gone before it could show under the
+        /// table between its legs; everything else shows whole. Its solids are <paramref name="parts"/>
+        /// (<see cref="PhysicsVolumes.Parts"/>) turned by <paramref name="rotation"/> round its box's middle (x, y, z).
         /// </summary>
-        public static float Shown(float x, float y, float z)
+        public static float Shown(IReadOnlyList<PhysicsPart> parts, float x, float y, float z, PhysicsRotation rotation)
         {
-            if (z <= PhysicsView.Back || x < -0.05f || x > TableWidth + 0.05f || y >= -BehindFrom)
+            if (z <= PhysicsView.Back)
             {
                 return 1f;
             }
 
-            return Math.Max(0f, Math.Min(1f, 1f - ((-BehindFrom - y) / BehindFade)));
+            // Some of it at or over the top's plane stands on the table (or goes over its edge): it shows.
+            VolumeRenderer.Extent(parts, x, y, z, rotation, 0f, 1f, 0f, out _, out float top);
+            if (top >= 0f)
+            {
+                return 1f;
+            }
+
+            // Past either end of the table it shows beside it.
+            VolumeRenderer.Extent(parts, x, y, z, rotation, 1f, 0f, 0f, out float left, out float right);
+            if (left < 0f || right > TableWidth)
+            {
+                return 1f;
+            }
+
+            // Its highest point on the page: over the table's back edge it shows; under it, the table's top hides it all.
+            VolumeRenderer.Extent(parts, x, y, z, rotation, 0f, PitchCos, PitchSin, out _, out float topV);
+            return Math.Max(0f, Math.Min(1f, 1f - ((BackV - topV) / BehindFade)));
         }
 
-        /// <summary>The depth under the table's top at which what fell behind it starts fading, and how far it sinks before it is gone (cells).</summary>
-        public const float BehindFrom = 0.12f, BehindFade = 0.5f;
+        /// <summary>
+        /// The table's back edge on the page (the view plane's V of its top's back edge): what lies behind the table under it is
+        /// hidden by the table's top. And how far (cells of the page) what is hidden sinks under it while it fades out.
+        /// </summary>
+        public static readonly float BackV = PhysicsView.Back * PitchSin;
 
-        /// <summary>Whether a world point is hidden behind the table (past its back edge, in its length, under its top): a fall there shows no debris.</summary>
+        public const float BehindFade = 0.25f;
+
+        /// <summary>
+        /// Whether a world point is hidden behind the table on the page (past its back edge, under its top's plane, in its length,
+        /// and under the table's back edge on the page): a break or a fall there shows no debris.
+        /// </summary>
         public static bool BehindTable(float x, float y, float z) =>
-            z > PhysicsView.Back && x >= -0.05f && x <= TableWidth + 0.05f && y < 0f;
+            z > PhysicsView.Back && y < 0f && x >= -0.05f && x <= TableWidth + 0.05f && (y * PitchCos) + (z * PitchSin) < BackV;
 
         /// <summary>How far from an item's outline (cells) a tap still aims at it.</summary>
         public const float TapReach = 0.3f;
