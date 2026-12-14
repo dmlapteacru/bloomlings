@@ -1,7 +1,7 @@
 # Slingshot+ balance tool
 
 The physics slingshot's numbers for each stage (the owner's prototype of 2026-12-13, in 3D since 2026-12-14;
-`product/plans/minigames-and-hero-rewards-2026-12-13.md` §4.4–4.6). Not in the solution: it compiles the game's own files
+`product/plans/minigames-and-hero-rewards-2026-12-13.md` §4.4–4.7). Not in the solution: it compiles the game's own files
 (`client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysics*.cs`) with `BLOOMLINGS_PHYSICS3D` and Jitter2.
 
 ```
@@ -10,11 +10,15 @@ dotnet run -c Release --project tools/slingshot-physics -- --stage 4 # one stage
 dotnet run -c Release --project tools/slingshot-physics -- --casual 40 --no-greedy
 dotnet run -c Release --project tools/slingshot-physics -- --trace 5 greedy   # the table after each shot (simple, greedy, casual)
 dotnet run -c Release --project tools/slingshot-physics -- --dump 1 simple 3 stage.json  # frames as JSON (each item's solids as points)
+dotnet run -c Release --project tools/slingshot-physics -- --first 2       # each item's strike as the first shot: items taken (high, middle, low)
+dotnet run -c Release --project tools/slingshot-physics -- --first 2 7     # one item's strike: its hits and what is left where
+dotnet run -c Release --project tools/slingshot-physics -- --freeze        # the freeze test's check on every stage (must stay under 1)
 dotnet run -c Release --project tools/slingshot-physics -- --perf    # milliseconds a world step on each stage
 ```
 
-Columns: `items` everything but mossy stone + mossy stone (the goal is an empty table: every item counts); `settle` how far
-the items moved (cells, plus their turn in radians) while the stage settled before the first shot (must stay under 0.07;
+Columns: `items` everything but the mossy stone + the mossy stone (slabs, posts, the boulder; the goal is an empty table:
+every item counts); `settle` how far the items moved (cells, plus their turn in radians) while the stage settled before the
+first shot (the test holds it under 0.07, the stages keep under 0.03;
 `BROKE` means something fell off); `simple` the acorns the simple bot (strikes what holds the most up, high on its face)
 took, `greedy` the greedy bot (points on every item tried on a replay, the strike that clears the most), `!` not cleared;
 `casual` a new player's bot (any item it sees, struck with a shaky aim): mean, 90th percentile and most over the seeds
@@ -32,3 +36,11 @@ the slab and what stands on it almost nothing (they leave with the slab or break
 its things up on the slab, at most one in the front row, and what never breaks up high, where it falls off the back. A
 pyramid of things lying end on stands still only with its rows touching and a stop touching each end of its bottom row
 (kegs also stand on stone without stops).
+
+The stones and bricks (the owner's word of 2026-12-14: "round; jars of different sizes, stones, bricks"): a new player's
+acorns grow by about half an acorn for every thing on a stage, so the stages keep to about fifteen. A struck big stone is a
+good wedge for a pyramid (it is pushed back and the pyramid rolls apart, as a popped bottle lets it); a stone on a flat top
+(a cup, a brick) crowns a stack. A brick takes two hits and never rolls, so a brick left on the table costs more than most:
+bricks stand where a collapse takes them along (shelves between cups, a course under a plank, a brick on end at a slab's
+end or beside the boulder), never as a slab's support (a brick pier under a slab or a plank holds on when its neighbours
+go, and costs an acorn a brick). `--first` shows which strikes take the most at once.

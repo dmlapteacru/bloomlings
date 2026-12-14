@@ -101,6 +101,89 @@ if (dump >= 0)
     return;
 }
 
+int first = Array.IndexOf(args, "--first");
+if (first >= 0)
+{
+    // What a first shot at each item does on a stage as placed (its middle, high and low on its face): the items it takes.
+    int fs = int.Parse(args[first + 1]) - 1;
+    int one = args.Length > first + 2 && int.TryParse(args[first + 2], out int id) ? id : -1;
+    using var placed = new SlingshotPhysicsGame(stages, fs);
+    foreach (PhysicsItem it in placed.Items)
+    {
+        if (one >= 0)
+        {
+            if (it.Id != one || SlingshotPhysicsBot.Visible(placed, it, 0f, 0f) is not { } mid)
+            {
+                continue;
+            }
+
+            // One item's strike in its middle: the hits, and what is left where.
+            using var g1 = new SlingshotPhysicsGame(stages, fs);
+            g1.FireAt(mid.U, mid.V);
+            g1.RunShot();
+            Console.WriteLine($"#{it.Id} {it.Kind}: {string.Join(", ", g1.Hits.Select(h => $"#{h.Id} {h.Kind} {h.Cause} {h.Strength:0.0} hp{h.HpAfter}"))}");
+            foreach (PhysicsItem left in g1.Items)
+            {
+                Console.WriteLine($"    #{left.Id} {left.Kind,-11} hp{left.Hp} at ({left.X:0.00},{left.Y:0.00},{left.Z:0.00}) tilt {Tilt(left):0}");
+            }
+
+            continue;
+        }
+
+        PhysicsPlacement put = it.Placed;
+        float settled = (float)Math.Sqrt(Math.Pow(it.X - put.X, 2) + Math.Pow(it.Y - put.Y, 2) + Math.Pow(it.Z - put.Z, 2)) + SlingshotPhysicsBot.Turned(put.Rotation, it.Rotation);
+        var line = new StringBuilder($"#{it.Id} {it.Kind,-11} {it.Span,4:0.00} at ({it.X:0.00},{it.Y:0.00},{it.Z:0.00}) settled {settled:0.000}:");
+        foreach (float fv in new[] { 0.3f, 0f, -0.3f })
+        {
+            if (SlingshotPhysicsBot.Visible(placed, it, 0f, fv) is not { } aim)
+            {
+                line.Append("   -");
+                continue;
+            }
+
+            using var g = new SlingshotPhysicsGame(stages, fs);
+            g.FireAt(aim.U, aim.V);
+            g.RunShot();
+            line.Append($" {g.Broken,3}");
+        }
+
+        Console.WriteLine(line);
+    }
+
+    return;
+}
+
+int freeze = Array.IndexOf(args, "--freeze");
+if (freeze >= 0)
+{
+    // The freeze test's check (SlingshotPhysicsGameTests.NoShot_FreezesAThing_OnItsWayOffTheTable): after one, two or three
+    // shots of the casual bot on every stage, everything is woken and run on; how far the farthest thing drops (under 1).
+    for (int fz = 0; fz < stages.Count; fz++)
+    {
+        if (only >= 0 && fz != only) continue;
+        var line = new StringBuilder($"stage {fz + 1}:");
+        for (int seed = 0; seed < 3; seed++)
+        {
+            var random = new Random((7 * 31) + seed);
+            using var g = new SlingshotPhysicsGame(stages, fz);
+            for (int shot = 0; shot <= seed && !g.StageCleared; shot++)
+            {
+                var aim = SlingshotPhysicsBot.Casual(g, random);
+                g.AddAcorns(1);
+                g.FireAt(aim.U, aim.V);
+                g.RunShot();
+            }
+
+            float drop = g.DropWhenWoken(1.5f);
+            line.Append($" {drop:0.00}{(drop >= 1f ? "!" : "")}");
+        }
+
+        Console.WriteLine(line);
+    }
+
+    return;
+}
+
 int trace = Array.IndexOf(args, "--trace");
 if (trace >= 0)
 {
@@ -144,7 +227,7 @@ for (int s = 0; s < stages.Count; s++)
     var placed = PhysicsItems.Place(stages[s].Pieces);
     float moved = 0f, height = 0f;
     int broke;
-    int targets = placed.Count(pl => PhysicsItems.Of(pl.Kind).Class != PhysicsClass.Moss);
+    int targets = placed.Count(pl => PhysicsItems.Of(pl.Kind).Material != PhysicsMaterial.Moss);
     using (var game = new SlingshotPhysicsGame(stages, s))
     {
         broke = placed.Count - game.Items.Count;

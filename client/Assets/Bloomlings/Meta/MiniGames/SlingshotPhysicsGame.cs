@@ -201,7 +201,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// <summary>
     /// Twig's Slingshot with real 3D rigid bodies (Jitter2, pure C#), the owner's comparison prototype of 2026-12-13, reworked
     /// to the owner's words and videos (plan §4.5–4.6, the owner's word of 2026-12-14: "realistic physics, in all four
-    /// directions"): one table with big structures of twenty kinds of things on it (<see cref="PhysicsItems"/>), the acorn flying
+    /// directions"): one table with big structures of twenty-two kinds of things on it (<see cref="PhysicsItems"/>), the acorn flying
     /// into the scene and striking the first thing on its line, struck things tipping back off the table, toppling forward off
     /// its front or sliding off its ends, slow heavy collapses, and the goal an empty table.
     /// <list type="bullet">
