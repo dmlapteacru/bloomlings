@@ -38,7 +38,7 @@ namespace Bloomlings.Core.Tests.Rounds
         [Test]
         public void TheFixtureHoldsTheSmallLevelsAndThreePlacedLevelsEach()
         {
-            Assert.That(ChannelCases(), Is.EqualTo(new[] { "small", "small-exit1", "need", "both", "L0014+channel", "L0017+channel", "L0029+channel" }));
+            Assert.That(ChannelCases(), Is.EqualTo(new[] { "small", "small-exit1", "need", "both", "L0014+channel", "L0017+channel", "L0047+channel" }));
             Assert.That(ShutterCases(), Is.EqualTo(new[] { "small", "small-early", "L0005+shutter", "L0013+shutter", "L0028+shutter" }));
         }
 

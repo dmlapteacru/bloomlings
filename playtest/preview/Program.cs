@@ -14,6 +14,7 @@
 // [--board-cubes <published dir> <level> <out dir>] (only the board cube look-dev sheet of 2026-11-03: the level in each
 // look of BoardCubeLook.Variants; BoardCubeSheet.cs)
 // [--channel-shutters <out dir>] (only the look mock of the water channel and the wooden shutters; ChannelShutterMock.cs)
+// [--repair <out dir>] (only the look mock of Twig's repair of the fifth place; RepairMock.cs)
 // [--board-after <published dir> <out dir> <level>...] (only those levels in the game's cube look, after-*.png)
 // [--board-compare <published dir> <level> <out dir> <ref close-up> <its cell px> <ref screen> <x,y,w,h>] (E, E2, reference)
 using System;
@@ -48,6 +49,7 @@ bool roundsPreview = false;
 (string Rounds, string Out)? latchStills = null;
 (string Levels, string Out)? islandStills = null;
 string? channelShutters = null;
+string? repair = null;
 (string Rounds, string Out, int Level, string Tag)? linkStills = null;
 (int Level, float Seconds, string Out, string? Style)? clearVideo = null;
 (int Level, float Seconds, string Out, string Look, float From, string? Style)? walkerVideo = null;
@@ -128,6 +130,11 @@ for (int i = 0; i < args.Length; i++)
     {
         // --channel-shutters <out dir>: the look mock of the water channel and the wooden shutters (ChannelShutterMock)
         channelShutters = Path.GetFullPath(args[++i]);
+    }
+    else if (args[i] == "--repair" && i + 1 < args.Length)
+    {
+        // --repair <out dir>: the look mock of Twig's repair of the fifth place (RepairMock)
+        repair = Path.GetFullPath(args[++i]);
     }
     else if (args[i] == "--island-stills" && i + 2 < args.Length)
     {
@@ -335,6 +342,11 @@ if (channelShutters != null)
     return ChannelShutterMock.Write(root, channelShutters);
 }
 
+if (repair != null)
+{
+    return ChannelShutterMock.WriteRepair(root, repair);
+}
+
 if (islandStills != null)
 {
     return IslandStills.Write(islandStills.Value.Levels, islandStills.Value.Out);
@@ -378,7 +390,7 @@ if (perf)
 var usedSlots = new HashSet<string>(StringComparer.Ordinal);
 var problems = new List<string>();
 var sheetImages = new List<(int Number, string Title, SKImage Image)>();
-foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)))
+foreach (Fixture frame in Fixtures.All(content, root).Concat(Fixtures.Extras(content)).Concat(Fixtures.Guides(content)).Concat(Fixtures.Profile(content).Concat(Fixtures.ProfileGame(content))).Concat(Fixtures.NavigationControls(content)).Concat(Fixtures.Clearing(content)).Concat(Fixtures.Purchases(content)).Concat(Fixtures.PurchaseStates(content)).Concat(Fixtures.Loading(content)).Concat(Fixtures.Accounts(content)).Concat(Fixtures.Competition(content)).Concat(Fixtures.ServerEconomyStates(content,root)).Concat(Fixtures.Album(root)).Concat(Fixtures.EventScenes(root)).Concat(Fixtures.ChannelShutters(root)).Concat(Fixtures.Repairs(root)).Concat(Fixtures.Events(root)).Concat(Fixtures.Offers(content)).Concat(Fixtures.Slingshot(content)).Concat(Fixtures.SlingshotPhysics(content)).Concat(Fixtures.Lab(content)))
 {
     if (only != null && !only.Contains(frame.Number))
     {

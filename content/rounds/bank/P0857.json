@@ -1,0 +1,29 @@
+{
+ "picture": "P0857",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|repair+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 1,
+    "quick": 6,
+    "evaluated": 1,
+    "seconds": 7
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|repair+cells|regular": {
+   "offset": -2.43
+  }
+ },
+ "placed": [
+  "P0857-Nrepair+cells-g1213-0"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "picture": "P0218",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+canal+shutters||tune|2026-11-07",
+   "tune": {
+    "slot": "Super Hard",
+    "t": null,
+    "attempts": 0,
+    "quick": 0,
+    "evaluated": 0,
+    "seconds": null
+   },
+   "tried": 0,
+   "found": 0,
+   "reasons": {
+    "канал: нет острова за водой с двумя выходами и родником (17 §8)": 1
+   }
+  },
+  {
+   "combo": "Super Hard|links+latch+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.35,
+    "attempts": 13,
+    "quick": 34,
+    "evaluated": 5,
+    "seconds": 350
+   },
+   "tried": 13,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 11,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 6,
+    "evaluate: спокойная игра: Hard выигрывается в 66 % (не больше 50 %, §5)": 1,
+    "evaluate: ниже 5 %": 1,
+    "быстрая оценка вне зоны после поправок": 2,
+    "evaluate: дозы не подходят фактическому классу: связанных 12 вне 8–10 для Hard": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+canal+shutters|Super Hard": {},
+  "Super Hard|links+latch+hidden|Super Hard": {
+   "t": 0.35,
+   "cols": 5,
+   "offset": 0.94,
+   "quick": 0.15,
+   "at": "2026-12-14"
+  }
+ },
+ "placed": [
+  "P0218-Slinks+latch+hidden-g1213-a-12"
+ ]
+}

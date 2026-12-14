@@ -1,0 +1,88 @@
+{
+ "code": "P1185",
+ "state": "used",
+ "usedBy": "L0004",
+ "version": 3,
+ "title": "Улей с пчёлами",
+ "theme": "batch-1185",
+ "family": "Насекомые и маленькие существа",
+ "subject": "золотой плетёный улей кольцами на ножке, к нему летят две пчёлы",
+ "source": "оригинальный",
+ "locked": null,
+ "stages": [
+  "4–9",
+  "10–24",
+  "25–60",
+  "61+"
+ ],
+ "w": 40,
+ "h": 31,
+ "N": 569,
+ "colours": 6,
+ "volumes": {
+  "Y": {
+   "cells": 250,
+   "name": "Солнце",
+   "hex": "#F6CB3E"
+  },
+  "O": {
+   "cells": 201,
+   "name": "Тыква",
+   "hex": "#EF8A32"
+  },
+  "J": {
+   "cells": 58,
+   "name": "Уголь",
+   "hex": "#1F1F26"
+  },
+  "A": {
+   "cells": 24,
+   "name": "Янтарь",
+   "hex": "#A45F28"
+  },
+  "S": {
+   "cells": 22,
+   "name": "Небо",
+   "hex": "#A8E2F5"
+  },
+  "D": {
+   "cells": 14,
+   "name": "Земля",
+   "hex": "#334B48"
+  }
+ },
+ "approvedAt": "2026-12-13",
+ "rows": [
+  "...................AA...................",
+  ".................OOOOOO.................",
+  "...................OO...................",
+  "....SS.SS......OOOOYYOOOO...............",
+  "...SSSSSSJJ......OOOOOO.................",
+  "..JYJYYJYJJJ.OOOOYYYYYYOOOO.............",
+  "JJYYJYYJYJSJ.OOYYYYYYYYYYOO.............",
+  ".JYYJYYJYJJJ...OOOOOOOOOO...............",
+  "..JJJJJJJJJ.OOOYYYYYYYYYYOOO............",
+  "............OOYYYYYYYYYYYYOO............",
+  "..............OOOOOOOOOOOO..............",
+  "..........OOOOYYYYYYYYYYYYOOOO..........",
+  "..........OYYYYYYYYYYYYYYYYYYO..........",
+  "..........OOYYYYYYYYYYYYYYYYOO..........",
+  "............OOOOOOOOOOOOOOOO............",
+  ".........OOOYYYYYYYYYYYYYYYYOOO.........",
+  ".........OYYYYYYYYYYYYYYYYYYYYO.........",
+  ".........OOYYYYYYYYYYYYYYYYYYOO.........",
+  "...........OOOOOOOOOOOOOOOOOO...........",
+  ".........OOYYYYYYYYYYYYYYYYYYOO.........",
+  ".........OYYYYYYYYYYYYYYYYYYYYO.........",
+  ".........OOOYYYYYAAAAAAYYYYYOOO.........",
+  "............OOOOAADDDDAAOOOO............",
+  "..........OOYYYYADDDDDDAYYYYOO..........",
+  "..........OYYYYYAADDDDAAYYYYYO..........",
+  "..........OOOYYYYAAAAAAYYYYOOO.SS.SS....",
+  ".............OOOOOOOOOOOOOO..JJSSSSSS...",
+  "...........OOOOOYYYYYYYYOOOOJJJYJYYJYJ..",
+  "................OOOOOOOO....JSJYJYYJYYJJ",
+  "..............OOOOOOOOOOOO..JJJYJYYJYYJ.",
+  ".............................JJJJJJJJJ.."
+ ]
+}

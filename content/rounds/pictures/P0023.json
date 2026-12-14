@@ -52,7 +52,7 @@
   "M": 191,
   "Y": 8
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0011-env",
  "createdAt": "2026-10-26",
  "history": [
@@ -99,6 +99,6 @@
    ]
   }
  ],
- "note": null,
- "decidedAt": "2026-10-26"
+ "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+ "decidedAt": "2026-12-12"
 }

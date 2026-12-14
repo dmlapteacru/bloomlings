@@ -209,6 +209,28 @@ namespace Bloomlings.Core.Rounds
         public int Count { get; }
     }
 
+    /// <summary>
+    /// Twig's repair of the fifth place (rules 17 §8 «Twig Ремонт пятого места», the owner's wave plan of 2026-12-13;
+    /// <c>repair</c> of <c>round-level.v1</c>; spec 006 FR-071; <c>tools/rounds/README.md</c> «Repair»): the level starts
+    /// with four places, the fifth shown broken at the right; it counts the work of material <see cref="Code"/> actually
+    /// done anywhere since the start, and when that reaches <see cref="Count"/> Twig repairs the fifth place
+    /// (<see cref="RoundEventType.Repair"/>): no tap, no free place needed, nothing moves, five places to the end.
+    /// </summary>
+    public sealed class RoundRepair
+    {
+        public RoundRepair(char code, int count)
+        {
+            Code = code;
+            Count = count;
+        }
+
+        /// <summary>The exact material whose work counts.</summary>
+        public char Code { get; }
+
+        /// <summary>How many units of that material must be done before the fifth place is repaired (at least 1).</summary>
+        public int Count { get; }
+    }
+
     /// <summary>The mechanic a level introduces, and whether it is its second meeting (spec 006 FR-045).</summary>
     public sealed class RoundIntroduction
     {
@@ -304,7 +326,8 @@ namespace Bloomlings.Core.Rounds
             IReadOnlyList<(int X, int Y, char Code)>? recolor = null,
             IReadOnlyList<RoundLatch>? latches = null,
             RoundChannel? channel = null,
-            IReadOnlyList<RoundShutter>? shutters = null)
+            IReadOnlyList<RoundShutter>? shutters = null,
+            RoundRepair? repair = null)
         {
             Number = number;
             Width = width;
@@ -329,6 +352,7 @@ namespace Bloomlings.Core.Rounds
             Latches = latches ?? Array.Empty<RoundLatch>();
             Channel = channel;
             Shutters = shutters ?? Array.Empty<RoundShutter>();
+            Repair = repair;
         }
 
         public int Number { get; }
@@ -402,6 +426,12 @@ namespace Bloomlings.Core.Rounds
         /// events. Empty on a level without shutters.
         /// </summary>
         public IReadOnlyList<RoundShutter> Shutters { get; }
+
+        /// <summary>
+        /// Twig's repair of the fifth place (rules 17 §8, 2026-12-13; <c>repair</c>), or null. With it the level starts with
+        /// four places (<see cref="RoundRules.Create"/>) whatever <see cref="Capacity"/> says (the full row, 5).
+        /// </summary>
+        public RoundRepair? Repair { get; }
 
         /// <summary>
         /// The board cell of a picture cell (x from the left, y from the top): the picture sits inside a wall frame and an
@@ -610,6 +640,18 @@ namespace Bloomlings.Core.Rounds
                     }
                 }
             }
+
+            if (level.Repair != null)
+            {
+                RepairMaterial = RoundMaterial.IndexOf(level.Repair.Code);
+                foreach (sbyte c in Board)
+                {
+                    if (c >= 0 && c == RepairMaterial)
+                    {
+                        RepairStart++;
+                    }
+                }
+            }
         }
 
         public int[] Neighbours { get; }
@@ -641,5 +683,11 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>Per material index, its cells on the start board (reference <c>shutStart</c>); null without shutters.</summary>
         public int[]? ShutStart { get; }
+
+        /// <summary>The material index the repair counts (reference <c>prepare</c>'s <c>repair.material</c>); -1 without a repair.</summary>
+        public int RepairMaterial { get; } = -1;
+
+        /// <summary>The repair material's cells on the start board (reference <c>repairStart</c>); 0 without a repair.</summary>
+        public int RepairStart { get; }
     }
 }

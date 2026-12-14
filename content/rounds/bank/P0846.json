@@ -1,0 +1,37 @@
+{
+ "picture": "P0846",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|shutters+links||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": 0.75,
+    "attempts": 3,
+    "quick": 8,
+    "evaluated": 1,
+    "seconds": 64
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 2
+   }
+  }
+ ],
+ "tune": {
+  "Normal|shutters+links|regular": {
+   "trap": true,
+   "t": 0.75,
+   "cols": 4,
+   "offset": -4.45,
+   "quick": 0.5,
+   "at": "2026-12-13"
+  }
+ },
+ "placed": [
+  "P0846-Nshutters+links-g1213-2"
+ ]
+}

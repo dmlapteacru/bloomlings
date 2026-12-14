@@ -37,6 +37,11 @@ namespace Bloomlings.Core.Rounds
     /// that many unsent), but the cells it clears are work done: a shutter counting that material may open right after the
     /// burst (before its cell reveals), and a burst that opens the way to the spring readies the channel (after its cell
     /// reveals and latches). Return and Shuffle change neither.
+    ///
+    /// Twig's repair of the fifth place (rules 17 §8, 2026-12-13; spec 006 FR-071): no booster repairs it. Bloom Burst's
+    /// cells of the repair's material are work done, so the burst may repair it (right after its shutter openings, before
+    /// its cell reveals). Extra Slot on a level whose fifth place is still broken adds its place at the right end of the
+    /// four (five places, the broken one still drawn after them); the repair then adds the sixth.
     /// </summary>
     public static class RoundBoosters
     {
@@ -361,6 +366,9 @@ namespace Bloomlings.Core.Rounds
 
             // Shutters (17 §8): the burst's cells are work done; a shutter whose count it reached opens first.
             RoundRules.OpenShutters(s, t.EventLog, t.Now);
+
+            // Twig's repair (17 §8): the burst's cells of its material count; the fifth place it reached comes next.
+            RoundRules.RepairPlace(s, t.EventLog, t.Now);
 
             // Hidden cells (17 §8): the cells the burst opens the way to reveal right after it.
             RoundRules.RevealCells(s, t.EventLog, t.Now);

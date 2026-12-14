@@ -3,8 +3,8 @@
  "number":17,
  "definitionVersion":1,
  "engine":{
-  "rules":"3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
-  "timeline":"e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "rules":"324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline":"601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
   "palette":"0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock":"6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  },
@@ -447,39 +447,5 @@
   ],
   "wins":233
  },
- "owner":[
-  {
-   "source":"product/playtests/pilot-v12-owner-2026-10-27/results.json",
-   "attempt":"19",
-   "commands":[
-    {"type":"tap","pod":18,"atUs":0},
-    {"type":"tap","pod":14,"atUs":0},
-    {"type":"tap","pod":10,"atUs":0},
-    {"type":"tap","pod":12,"atUs":448900},
-    {"type":"tap","pod":7,"atUs":2516500},
-    {"type":"tap","pod":0,"atUs":18138300},
-    {"type":"tap","pod":21,"atUs":18714100},
-    {"type":"tap","pod":20,"atUs":30390500},
-    {"type":"tap","pod":19,"atUs":32343000},
-    {"type":"tap","pod":2,"atUs":34010200},
-    {"type":"tap","pod":13,"atUs":34781000},
-    {"type":"tap","pod":17,"atUs":36513500},
-    {"type":"tap","pod":1,"atUs":40331800},
-    {"type":"tap","pod":23,"atUs":41148800},
-    {"type":"tap","pod":16,"atUs":43397700},
-    {"type":"tap","pod":11,"atUs":46712500},
-    {"type":"tap","pod":15,"atUs":48545600},
-    {"type":"tap","pod":5,"atUs":52363600},
-    {"type":"tap","pod":22,"atUs":52909300},
-    {"type":"tap","pod":6,"atUs":59727800},
-    {"type":"tap","pod":3,"atUs":60624500},
-    {"type":"tap","pod":9,"atUs":60830600},
-    {"type":"tap","pod":8,"atUs":61332400},
-    {"type":"tap","pod":4,"atUs":74052900}
-   ],
-   "outcome":"won",
-   "endUs":90552900,
-   "finalSignature":"sha256:8f4167342b2408ed85da966071c81ee4b601bd576054ff86f33886a0ebdd3eb8"
-  }
- ]
+ "owner":[]
 }

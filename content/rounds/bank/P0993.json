@@ -1,0 +1,38 @@
+{
+ "picture": "P0993",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links||tune|after-hard|2026-12-13",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.28,
+    "attempts": 5,
+    "quick": 14,
+    "evaluated": 5,
+    "seconds": 26
+   },
+   "tried": 5,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 4,
+    "связки: доза снижена до минимума (вынужденные решения)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links|after-hard": {
+   "trap": true,
+   "t": 0.28,
+   "cols": 4,
+   "offset": -2.08,
+   "quick": 0.95,
+   "at": "2026-12-13"
+  }
+ },
+ "placed": [
+  "P0993-Nlinks-g1213-a-4"
+ ]
+}

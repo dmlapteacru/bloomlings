@@ -30,6 +30,10 @@ import sys
 from PIL import Image
 
 # The scenes' and objects' localization keys and English names (Strings_en.csv carries the same names).
+# objects whose round picture the owner replaced after the pack was made: (scene, object) -> picture code
+# (2026-12-13: the hive P0116 was rejected as unclear and replaced on L4 by P1185, «Утверждаю C3.1, собирай L4»)
+REBOUND = {("forest", "hive"): "P1185"}
+
 TITLES = {
     "forest": ("Forest Glade", {"owl": "Owl", "hive": "Beehive", "fox": "Fox", "butterfly": "Butterfly"}),
     "airmail": ("Air Mail Garden", {"mill": "Windmill", "airship": "Airship", "fox": "Postman Fox", "bicycle": "Flower Bicycle"}),
@@ -61,7 +65,7 @@ def main(pack, icon=None):
             entries.append({
                 "id": oid,
                 "title": "album.object." + sid + "." + oid,
-                "picture": o["picture"],
+                "picture": REBOUND.get((sid, oid), o["picture"]),
                 "levelHint": o["level"],
                 "layer": sid + "-" + oid,
                 "rect": [box[0], box[1], box[2] - box[0], box[3] - box[1]],

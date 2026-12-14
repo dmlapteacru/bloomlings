@@ -220,6 +220,13 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const long ShutterOpenUs = 950_000;
 
+        /// <summary>
+        /// How long Twig's repair of the fifth place plays (display µs; the owner's look B of 2026-12-13,
+        /// 1.9 s by the owner's «1,9 с ок, искры оставляем»): Twig comes, hammers and the crossed planks fall off. The place takes pods from
+        /// the event on.
+        /// </summary>
+        public const long RepairUs = 1_900_000;
+
         private readonly RoundPrepared _prepared;
         private readonly sbyte[] _shown;
         private readonly long[] _clearedAt;
@@ -243,6 +250,11 @@ namespace Bloomlings.Client.UI.Design
         // Wooden shutters (17 §8 «Twig Деревянные створки»): when each opened, and each one's material cells (its count).
         private readonly long[] _shutterOpenedAt;
         private readonly int[][] _shutterCells;
+
+        // Twig's repair of the fifth place (17 §8, FR-071): when it was repaired and which place it added; the repair's cells.
+        private long _repairedAt = NotYet;
+        private int _repairSlot = -1;
+        private readonly int[] _repairCells;
         private readonly List<RoundWalk> _walkers = new List<RoundWalk>();
 
         // Walkers the rules have home already whose look still walks back (ClearStyles.LiveLinger), and the list to draw.
@@ -307,6 +319,20 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 _shutterCells[i] = cellsOf.ToArray();
+            }
+
+            {
+                int material = level.Repair == null ? -1 : RoundMaterial.IndexOf(level.Repair.Code);
+                var cellsOf = new List<int>();
+                for (int c = 0; c < cells && material >= 0; c++)
+                {
+                    if (_prepared.Board[c] == material)
+                    {
+                        cellsOf.Add(c);
+                    }
+                }
+
+                _repairCells = cellsOf.ToArray();
             }
             _revealedAt = new long[pods];
             _committedAt = new long[pods];
@@ -413,6 +439,9 @@ namespace Bloomlings.Client.UI.Design
                 _shutterOpenedAt[i] = rs.Shut != null && rs.Shut[i] ? NotYet : Before;
             }
 
+            _repairedAt = Level.Repair != null && rs.Broken ? NotYet : Before;
+            _repairSlot = Level.Repair != null && !rs.Broken ? RoundRules.Capacity - 1 : -1;
+
             Bridge = timeline.State.Bridge;
             BridgeAt = Before;
             _walkers.Clear();
@@ -504,6 +533,10 @@ namespace Bloomlings.Client.UI.Design
                         break;
                     case RoundEventType.ShutterOpen:
                         _shutterOpenedAt[e.Shutter] = at;
+                        break;
+                    case RoundEventType.Repair:
+                        _repairedAt = at;
+                        _repairSlot = e.Slot;
                         break;
                     case RoundEventType.Return:
                         for (int w = 0; w < _walkers.Count; w++)
@@ -699,6 +732,87 @@ namespace Bloomlings.Client.UI.Design
             }
 
             return Math.Max(0, Level.Shutters[shutter].Count - done);
+        }
+
+        // ---- Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», FR-071; the owner's look B of 2026-12-13) ----
+
+        /// <summary>Whether the level has Twig's repair of the fifth place.</summary>
+        public bool HasRepair => Level.Repair != null;
+
+        /// <summary>Whether the fifth place is drawn broken now (boarded up): its <c>repair</c> not seen, or still ahead of <see cref="Now"/>.</summary>
+        public bool RepairBroken => HasRepair && _repairedAt > Now;
+
+        /// <summary>When the fifth place was repaired (display µs), <see cref="Before"/> or <see cref="NotYet"/>.</summary>
+        public long RepairedAt => _repairedAt;
+
+        /// <summary>Seconds since the repair while it plays (<see cref="RepairUs"/>), else -1.</summary>
+        public float RepairSince()
+        {
+            if (_repairedAt == Before || _repairedAt > Now || Now - _repairedAt >= RepairUs)
+            {
+                return -1f;
+            }
+
+            return (Now - _repairedAt) / 1_000_000f;
+        }
+
+        /// <summary>
+        /// The place the broken or repairing fifth place is drawn at: the rules' added place once repaired (4 without
+        /// boosters), else the one after the places the rules hold (<see cref="PlaceCount"/>); -1 without a repair or once the
+        /// repair has played.
+        /// </summary>
+        public int RepairPlace => !HasRepair ? -1 : _repairedAt == NotYet ? PlaceCount : _repairedAt > Now || RepairSince() >= 0f ? _repairSlot : -1;
+
+        /// <summary>The places the row is laid out for: the rules' places and, while the fifth is broken, that one too.</summary>
+        public int RowPlaces => HasRepair && _repairedAt == NotYet ? PlaceCount + 1 : PlaceCount;
+
+        /// <summary>The cells of the repair's material on the level's board (its count counts their clears anywhere).</summary>
+        public IReadOnlyList<int> RepairCells => _repairCells;
+
+        /// <summary>
+        /// The count shown on the broken place's tag now (the rules' <see cref="RoundState.RepairLeft"/> at the display clock):
+        /// its count less its material's cubes cleared by <see cref="Now"/>, never under 0; 0 without a repair.
+        /// </summary>
+        public int RepairLeft
+        {
+            get
+            {
+                if (!HasRepair)
+                {
+                    return 0;
+                }
+
+                int done = 0;
+                foreach (int c in _repairCells)
+                {
+                    long at = _clearedAt[c];
+                    if (at != -1 && at <= Now)
+                    {
+                        done++;
+                    }
+                }
+
+                return Math.Max(0, Level.Repair!.Count - done);
+            }
+        }
+
+        /// <summary>When the repair last counted a cube (display µs, at or before <see cref="Now"/>; <see cref="Before"/> for none since the start).</summary>
+        public long RepairCountedAt
+        {
+            get
+            {
+                long last = Before;
+                foreach (int c in _repairCells)
+                {
+                    long at = _clearedAt[c];
+                    if (at != -1 && at <= Now && at > last)
+                    {
+                        last = at;
+                    }
+                }
+
+                return last;
+            }
         }
 
         /// <summary>When the shutter last counted a cube (display µs, at or before <see cref="Now"/>; <see cref="Before"/> for none since the start).</summary>
@@ -1147,6 +1261,12 @@ namespace Bloomlings.Client.UI.Design
                     difference = Diagnostic("shutter {0}: closed {1}, the rules differ", i, _shutterOpenedAt[i] == NotYet);
                     return false;
                 }
+            }
+
+            if (HasRepair && (_repairedAt == NotYet) != s.Broken)
+            {
+                difference = Diagnostic("repair: broken {0} shown, the rules differ", _repairedAt == NotYet);
+                return false;
             }
 
             if (_walkers.Count != timeline.Couriers.Count)

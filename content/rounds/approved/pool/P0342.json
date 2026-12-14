@@ -1,7 +1,7 @@
 {
  "code": "P0342",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0245",
  "version": 1,
  "title": "Снежный парад музыкальных саней",
  "theme": "Праздники и карнавал",

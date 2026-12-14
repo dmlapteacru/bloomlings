@@ -63,11 +63,10 @@
   "B": 128,
   "N": 57
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "packs-0268-0467",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01",
- "usedBy": "L0198"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

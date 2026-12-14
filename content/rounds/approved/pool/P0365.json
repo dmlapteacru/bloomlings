@@ -1,7 +1,7 @@
 {
  "code": "P0365",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0222",
  "version": 1,
  "title": "Карта складывается в настоящий каньон",
  "theme": "Путешествия и походы",

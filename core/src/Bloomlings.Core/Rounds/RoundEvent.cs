@@ -81,6 +81,14 @@ namespace Bloomlings.Core.Rounds
         /// change's cell reveals; several in increasing order. Its cells are ordinary targets from now on.
         /// </summary>
         ShutterOpen,
+
+        /// <summary>
+        /// Twig repaired the fifth place (rules 17 §8 «Twig Ремонт пятого места», 2026-12-13): the work of the repair's
+        /// material done anywhere reached its count, at the time of the clear or burst that reached it, right after that
+        /// change's shutter openings and before its cell reveals. <see cref="RoundEvent.Slot"/> is the new place, added at
+        /// the right end of the row (4 without boosters); no pod moves.
+        /// </summary>
+        Repair,
     }
 
     /// <summary>
@@ -198,6 +206,8 @@ namespace Bloomlings.Core.Rounds
         internal static RoundEvent ChannelOpened(long at, int exit, int cell) => new RoundEvent(RoundEventType.ChannelOpen, at, cell: cell, exit: exit);
 
         internal static RoundEvent ShutterOpened(long at, int shutter) => new RoundEvent(RoundEventType.ShutterOpen, at, shutter: shutter);
+
+        internal static RoundEvent RepairDone(long at, int slot) => new RoundEvent(RoundEventType.Repair, at, slot: slot);
 
         /// <summary>The canonical line of this event (<see cref="RoundEvents.Line"/>).</summary>
         public override string ToString() => RoundEvents.Line(this);

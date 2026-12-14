@@ -1,0 +1,37 @@
+{
+ "picture": "P0210",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 0.61,
+    "attempts": 2,
+    "quick": 4,
+    "evaluated": 1,
+    "seconds": 6
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links+cells|regular": {
+   "trap": true,
+   "t": 0.61,
+   "cols": 4,
+   "offset": 0.51,
+   "quick": 0.6,
+   "at": "2026-12-12"
+  }
+ },
+ "placed": [
+  "P0210-Nlinks+cells-g1107-a-s2-1"
+ ]
+}

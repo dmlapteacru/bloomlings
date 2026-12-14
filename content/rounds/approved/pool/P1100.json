@@ -1,7 +1,7 @@
 {
  "code": "P1100",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0197",
  "version": 1,
  "title": "Тёплая грелка с сердцем",
  "theme": "100 простых читаемых картинок — 2026-11-02",

@@ -154,6 +154,7 @@ namespace Bloomlings.Client.UI.Tutorial
 
                 case RoundIntroPicture.Channel:
                 case RoundIntroPicture.Shutters:
+                case RoundIntroPicture.Repair:
                 {
                     // The water channel (the exits call, one is chosen, the water runs to it and a bubble rides it) or the wooden
                     // shutters (the tag counts the green cubes, then the slats pop off), in a loop on a small board of their own
@@ -324,6 +325,11 @@ namespace Bloomlings.Client.UI.Tutorial
         private static readonly IReadOnlyList<int> NoChoices = Array.Empty<int>();
         private RoundIntroChannel? _channel;
         private RoundIntroShutters? _shutters;
+        private RoundIntroRepair? _repair;
+        private global::Bloomlings.Client.Gameplay.Slots.RepairView? _repairView;
+        private SlotPlateView? _repaired;
+        private Box _area;
+        private readonly List<Box> _sparks = new List<Box>();
         private global::Bloomlings.Client.Gameplay.Board.ChannelView? _channelView;
         private global::Bloomlings.Client.Gameplay.Board.ShutterView? _shutterView;
         private readonly Dictionary<int, Image> _cubes = new Dictionary<int, Image>();
@@ -335,11 +341,17 @@ namespace Bloomlings.Client.UI.Tutorial
         public void Build(RectTransform holder, Box area, RoundIntroPicture picture)
         {
             _start = Time.unscaledTime;
+            _area = area;
             RoundBoardLayout board;
             if (picture == RoundIntroPicture.Channel)
             {
                 _channel = RoundIntroChannel.In(area);
                 board = _channel.Board;
+            }
+            else if (picture == RoundIntroPicture.Repair)
+            {
+                _repair = RoundIntroRepair.In(area);
+                board = _repair.Board;
             }
             else
             {
@@ -377,6 +389,24 @@ namespace Bloomlings.Client.UI.Tutorial
                 {
                     _shutterView = global::Bloomlings.Client.Gameplay.Board.ShutterView.Create(grid, over, _shutters.Look, board.Grid);
                 }
+            }
+
+            if (_repair != null)
+            {
+                // The four places and the repaired fifth's plate (shown once the repair has played), then the repair over them.
+                for (int k = 0; k < _repair.Plates.Count; k++)
+                {
+                    SlotPlateView plate = UiKit.SlotPlate("Place", holder);
+                    UiKit.PlaceBox((RectTransform)plate.transform, _repair.Plates[k], area);
+                    plate.Show(SlotPlateState.Empty);
+                    if (k == _repair.Plates.Count - 1)
+                    {
+                        _repaired = plate;
+                        plate.gameObject.SetActive(false);
+                    }
+                }
+
+                _repairView = global::Bloomlings.Client.Gameplay.Slots.RepairView.Create(holder);
             }
 
             if (_channel != null)
@@ -424,6 +454,33 @@ namespace Bloomlings.Client.UI.Tutorial
                 }
 
                 _shutterView.Show(RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(seconds), RoundIntroShutters.Open(seconds), seconds, false, null, null);
+            }
+
+            if (_repair != null && _repairView != null)
+            {
+                int gone = RoundIntroRepair.Gone(seconds);
+                for (int k = 0; k < _repair.Counted.Count; k++)
+                {
+                    if (_cubes.TryGetValue(_repair.Counted[k], out Image? cube))
+                    {
+                        cube.gameObject.SetActive(k >= gone);
+                    }
+                }
+
+                float q = RoundIntroRepair.Progress(seconds);
+                if (_repaired != null)
+                {
+                    _repaired.gameObject.SetActive(q >= 1f);
+                }
+
+                if (q >= 1f)
+                {
+                    _repairView.Hide();
+                    return;
+                }
+
+                _repair.Sparks(seconds, _sparks);
+                _repairView.Show(_repair.Broken, _area, RoundIntroRepair.Material, RoundIntroRepair.Count - gone, RoundIntroRepair.SinceCount(seconds), q, seconds, false, true, _sparks);
             }
         }
     }

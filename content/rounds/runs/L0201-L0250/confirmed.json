@@ -1,0 +1,23 @@
+{
+ "format": "round-confirmation.v1",
+ "wave": [
+  201,
+  250
+ ],
+ "sample": [],
+ "results": null,
+ "pilot": null,
+ "resultsExportedAt": null,
+ "attempts": 0,
+ "won": [],
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ },
+ "confirmedBy": "owner",
+ "date": "2026-12-14",
+ "ownerWord": "Переноси",
+ "note": "the owner asked to move the wave into the game before playing its sample; the phone check after publishing is the first play"
+}

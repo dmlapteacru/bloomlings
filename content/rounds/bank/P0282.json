@@ -1,0 +1,33 @@
+{
+ "picture": "P0282",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|repair|intro|tune|2026-12-13",
+   "tune": {
+    "slot": "intro",
+    "t": 0.78,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|repair|intro": {
+   "t": 0.78,
+   "cols": 3,
+   "offset": -0.89,
+   "quick": 1,
+   "at": "2026-12-13"
+  }
+ },
+ "placed": [
+  "P0282-Nrepair-g1213-0-intro"
+ ]
+}

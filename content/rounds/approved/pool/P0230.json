@@ -1,7 +1,7 @@
 {
  "code": "P0230",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0185",
  "version": 1,
  "title": "Тостер загорает на пляже",
  "theme": "Смешные и абсурдные герои",

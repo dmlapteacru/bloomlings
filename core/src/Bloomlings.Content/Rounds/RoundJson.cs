@@ -43,7 +43,7 @@ namespace Bloomlings.Content.Rounds
 
         private static readonly Regex Date = new Regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", RegexOptions.CultureInvariant);
 
-        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters" };
+        private static readonly string[] Mechanics = { "hidden", "links", "bridge", "cells", "latch", "canal", "shutters", "repair" };
 
         // ---------------------------------------------------------------- round-level.v1
 
@@ -51,7 +51,7 @@ namespace Bloomlings.Content.Rounds
 
         public static RoundLevel ReadLevel(JObject root, string path)
         {
-            JsonDoc.AllowOnly(root, path, "format", "number", "definitionVersion", "class", "introduction", "picture", "board", "capacity", "pods", "tray", "latches", "mechanics", "exception", "engine");
+            JsonDoc.AllowOnly(root, path, "format", "number", "definitionVersion", "class", "introduction", "picture", "board", "capacity", "pods", "tray", "latches", "repair", "mechanics", "exception", "engine");
             Const(JsonDoc.Required(root, path, "format"), JsonDoc.Join(path, "format"), LevelFormat);
             int number = JsonDoc.Int(JsonDoc.Required(root, path, "number"), JsonDoc.Join(path, "number"), min: 1);
             int definitionVersion = JsonDoc.Int(JsonDoc.Required(root, path, "definitionVersion"), JsonDoc.Join(path, "definitionVersion"), min: 1);
@@ -257,6 +257,19 @@ namespace Bloomlings.Content.Rounds
                 }
             }
 
+            // Twig's repair of the fifth place (rules 17 §8, 2026-12-13): {code, count}; absent means none. That the material is
+            // on the board and the count reachable is the validator's.
+            RoundRepair? repair = null;
+            JToken? repairToken = JsonDoc.Optional(root, "repair");
+            if (repairToken != null)
+            {
+                string at = JsonDoc.Join(path, "repair");
+                JObject r = JsonDoc.Object(repairToken, at);
+                JsonDoc.AllowOnly(r, at, "code", "count");
+                string code = Match(JsonDoc.Required(r, at, "code"), JsonDoc.Join(at, "code"), PodCode);
+                repair = new RoundRepair(code[0], JsonDoc.Int(JsonDoc.Required(r, at, "count"), JsonDoc.Join(at, "count"), min: 1));
+            }
+
             int capacity = JsonDoc.Int(JsonDoc.Required(root, path, "capacity"), JsonDoc.Join(path, "capacity"));
             if (capacity != 5)
             {
@@ -376,7 +389,8 @@ namespace Bloomlings.Content.Rounds
                 recolor,
                 latches,
                 channel,
-                shutters);
+                shutters,
+                repair);
         }
 
         public static string WriteLevel(RoundLevel level, bool indented = true) => CanonicalJson.Write(ToJObject(level), indented);
@@ -526,6 +540,11 @@ namespace Bloomlings.Content.Rounds
                 }
 
                 root["latches"] = latches;
+            }
+
+            if (level.Repair != null)
+            {
+                root["repair"] = new JObject { ["code"] = level.Repair.Code.ToString(), ["count"] = level.Repair.Count };
             }
 
             if (level.Introduction != null)

@@ -107,6 +107,20 @@
     "evaluate: не тот класс по быстрой оценке": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|repair|intro|tune|2026-12-13",
+   "tune": {
+    "slot": "intro",
+    "t": 0.62,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 2
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
@@ -117,6 +131,16 @@
   "Normal|links+hidden|after-hard": {
    "trap": true,
    "offset": -1.24
+  },
+  "Normal|repair|intro": {
+   "t": 0.62,
+   "cols": 3,
+   "offset": -2.17,
+   "quick": 1,
+   "at": "2026-12-13"
   }
- }
+ },
+ "placed": [
+  "P0084-Nrepair-g1213-0-intro"
+ ]
 }

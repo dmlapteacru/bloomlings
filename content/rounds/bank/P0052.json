@@ -5025,6 +5025,36 @@
     "жадная стратегия выигрывает (§5)": 1,
     "не тот класс по быстрой оценке": 62
    }
+  },
+  {
+   "combo": "Normal|links+cells||tune|after-hard|2026-11-07",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.94,
+    "attempts": 2,
+    "quick": 2,
+    "evaluated": 2,
+    "seconds": 7
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 1
+   }
   }
+ ],
+ "tune": {
+  "Normal|links+cells|after-hard": {
+   "trap": true,
+   "t": 0.94,
+   "cols": 5,
+   "offset": 0.51,
+   "quick": 0.75,
+   "at": "2026-12-12"
+  }
+ },
+ "placed": [
+  "P0052-Nlinks+cells-g1107-a-s4-1"
  ]
 }

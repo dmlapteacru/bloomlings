@@ -24,7 +24,7 @@ namespace Bloomlings.Playtest.Preview
     /// 2160 wide) and MP4 clips. Review material only: the hooks it sets (<see cref="RoundPainter.MockUnderCubes"/>,
     /// <see cref="RoundPainter.MockOverCubes"/>) stay null in the game.
     /// </summary>
-    public static class ChannelShutterMock
+    public static partial class ChannelShutterMock
     {
         private const float Fps = 25f;
 

@@ -20,11 +20,35 @@
     "связки: доза снижена до минимума (вынужденные решения)": 9,
     "засов: ключ недоступен (материал пути заперт за засовом) или не хватило колонок нужной глубины": 4
    }
+  },
+  {
+   "combo": "Normal|links||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 1,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 3
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
   "Super Hard|links+latch+hidden|Super Hard": {
    "offset": -1.81
+  },
+  "Normal|links|regular": {
+   "t": 1,
+   "cols": 3,
+   "offset": -1.67,
+   "quick": 0.575,
+   "at": "2026-12-12"
   }
- }
+ },
+ "placed": [
+  "P0222-Nlinks-g1107-0"
+ ]
 }

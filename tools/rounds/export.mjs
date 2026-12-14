@@ -25,7 +25,7 @@ import {validate} from './schema.mjs';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 export const POLICY='17§5 extended: uniform over legal actions + wait before a state event';
 export const FIXTURE_POLICY='17§5 extended';
-const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters'];
+const MECHANICS=['hidden','links','bridge','cells','latch','canal','shutters','repair'];
 // owner decisions behind a level's exception string (content/rounds/levels keeps them as a note); the rule names the
 // audit failure it excuses, matched on the audit's own wording
 export const OWNER_EXCEPTIONS={
@@ -34,6 +34,19 @@ export const RULE_PATTERNS={'one deciding bridge from the second introduction':/
  // the calm rule (17 §5, the owner's amendment of 2026-10-31): audit.mjs itself turns an owner's calm exception into a note
  // «исключение владельца от <date>: спокойная игра: …»
  'calm test (17 §5, amendment of 2026-10-31)':/^(исключение владельца от [0-9-]+: )?спокойная игра: /};
+// owner decisions on a wave's sequence notes (the audit's «Последовательность», 17 §5, §11), keyed by the wave: each names the
+// note it waives (its pattern on the audit's own wording), why and who decided; a wave whose audit no longer gives that
+// note fails, as a level exception that is not needed does. The rebuild of 2026-12-12 (new pictures for 46 levels): both
+// notes come from rules that postdate the waves' first transfer and stand on levels the rebuild did not change.
+export const SEQUENCE_EXCEPTIONS={
+ '1-20':[{rule:'theme family «Птицы» 4 times on L3, L7, L14, L19 (17 §11, amendment of 2026-11-02)',pattern:/^(семейство тем «Птицы» 4 раза в волне: L3, L7, L14, L19 |L(3|7|14) и L(7|14|19): семейство тем «Птицы» ближе 10 уровней )/,
+  reason:'the four bird levels were transferred on 2026-10-27, before the family rule; the rebuild changed only L4',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'},
+  {rule:'theme family «Насекомые и маленькие существа» 3 times on L2, L4, L17 (17 §11, amendment of 2026-11-02)',pattern:/^(семейство тем «Насекомые и маленькие существа» 3 раза в волне: L2, L4, L17 |L2 и L4: семейство тем «Насекомые и маленькие существа» ближе 10 уровней )/,
+  reason:'the hive P1185 that replaced P0116 on L4 is the album forest scene\'s hive (with L1, L7, L17); levels.mjs REPEAT_EXCEPTIONS',decidedBy:'owner',decidedAt:'2026-12-13',word:'Принимаю как исключение, ставь улей на L4'}],
+ '21-50':[{rule:'Normal median of L28–L50 above 60 % (17 §5)',pattern:/^медиана обычных Normal вне 50–60 % в окнах по 20 уровней: L28–L50 /,
+  reason:'the median comes from levels the rebuild did not change; the rebuilt L38, L39, L49 are below it and the old pictures gave the same median',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'}],
+ '201-250':[{rule:'«most work now» loses 8 of 25 regular Normals, at least 12 (17 §5)',pattern:/^«больше работы сейчас» проигрывает 8 из 25 обычных Normal L201–250, /,
+  reason:'the eight repair recipes of the owner\'s plan give the greedy strategy no trap (it loses 0 of 8 of them, 9 of 17 of the others); a rebuild pushed the Normal median out of 50–60 %; accepted for this wave only',decidedBy:'owner',decidedAt:'2026-12-14',word:'Вопрос 2 - 1'}]};
 // notes the audit already turned into an owner's exception (it reads the level's exception object itself)
 const OWNER_NOTE=/^исключение владельца от /;
 const rel=f=>path.relative(root,f).split(path.sep).join('/');
@@ -72,6 +85,8 @@ export function levelV1(L,engine,definitionVersion=1){const d=L.definition,n=L.l
   tray:d.tray,
   // latch + acorn key (17 §8, 2026-11-01): {column, depth, key} each, key a cell index of the rows (bottom first, y*w+x)
   ...(d.latches&&d.latches.length?{latches:d.latches.map(l=>({column:l.column,depth:l.depth,key:l.key}))}:{}),
+  // Twig's repair of the fifth place (17 §8, 2026-12-13): four places at the start, capacity the full row
+  ...(d.repair?{repair:{code:d.repair.material,count:d.repair.count}}:{}),
   mechanics:MECHANICS.filter(m=>recipe.includes(m)),...(ex?{exception:ex}:{}),engine};}
 export function pictureV1(pic){const tag=k=>typeof pic[k]==='string'&&pic[k]?{[k]:pic[k]}:{};
  return {format:'round-picture.v1',id:pic.id,version:pic.version,title:pic.title,...tag('family'),...tag('direction'),...tag('subject'),...tag('source'),
@@ -115,12 +130,15 @@ export function auditCheck(from,to,levels){const report=path.join(ROUNDS,`audit-
   for(const b of left)failures.push(`audit НЕТ: ${lid(row.level)}: ${b}`);
   if(ex&&!excused.length)failures.push(`exception not needed: ${lid(row.level)} names «${ex.rule}», which the audit does not fail`);
   results[row.level]={result:excused.length?'OK with exception':'OK',report:rel(report),notes:[...excused.map(b=>`exception (${ex.rule}): ${b}`),...row.soft.filter(b=>!excused.includes(b))]};}
- for(const s of a.sequence)failures.push(`audit sequence: ${s}`);
- return {failures,results,report:rel(report)};}
+ const seqEx=SEQUENCE_EXCEPTIONS[`${from}-${to}`]||[],sequence=[];
+ for(const s of a.sequence){const ex=seqEx.find(e=>e.pattern.test(s));if(ex){sequence.push({rule:ex.rule,note:s});continue;}failures.push(`audit sequence: ${s}`);}
+ for(const ex of seqEx)if(!a.sequence.some(s=>ex.pattern.test(s)))failures.push(`sequence exception not needed: L${from}–L${to} names «${ex.rule}», which the audit does not give`);
+ const sequenceExceptions=seqEx.filter(ex=>a.sequence.some(s=>ex.pattern.test(s))).map(({rule,reason,decidedBy,decidedAt,word})=>({sequence:true,rule,reason,decidedBy,decidedAt,word,notes:sequence.filter(x=>x.rule===rule).map(x=>x.note)}));
+ return {failures,results,report:rel(report),sequenceExceptions};}
 
 // ---- the pilot's catalog hash (tools/gameplay-pilot-v12/build.mjs): did the owner play these very definitions? ----
 function pilotCatalogHash(levelsInOrder){return sha256(JSON.stringify(levelsInOrder.map(L=>{const d=L.definition;
- return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{})};})));}
+ return {id:L.level,title:d.title,subject:L.picture,w:d.w,h:d.h,rowsBottomFirst:d.rowsBottomFirst,entries:d.entries,capacity:d.capacity,pods:d.pods,tray:d.tray,difficulty:L.cls,...(d.hero?{hero:d.hero}:{}),...(d.hiddenCells?{hiddenCells:d.hiddenCells}:{}),...(d.latches?{latches:d.latches}:{}),...(d.channel?{channel:d.channel}:{}),...(d.shutters?{shutters:d.shutters}:{}),...(d.repair?{repair:d.repair}:{})};})));}
 
 // ---- export ----
 // --repack (the owner, 2026-11-02: «не перегенерировать… записать какое-то исключение»): an already transferred wave,
@@ -132,7 +150,9 @@ function pilotCatalogHash(levelsInOrder){return sha256(JSON.stringify(levelsInOr
 function repackAudit(from,to,game){const failures=[],results={},t=(fs.existsSync(path.join(game,'transfers.jsonl'))?fs.readFileSync(path.join(game,'transfers.jsonl'),'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)):[]).find(x=>x.wave&&x.wave[0]===from&&x.wave[1]===to);
  if(!t||!t.exportedAt||!t.validatedAt)return {failures:[`repack: L${from}–L${to} was never transferred (no exported + validated record in transfers.jsonl)`]};
  let report=null;for(let n=from;n<=to;n++){const pr=readJSON(path.join(game,'proofs',`${lid(n)}.json`));if(!pr||!pr.audit){failures.push(`repack: no proof with an audit for ${lid(n)} in ${rel(game)}`);continue;}results[n]=pr.audit;report=report||pr.audit.report;}
- return {failures,results,report};}
+ // the owner's sequence exceptions of the previous export are carried over with the audit
+ const prev=readJSON(path.join(game,'export',`${lid(from)}-${lid(to)}`,'export.json')),sequenceExceptions=((prev&&prev.exceptions)||[]).filter(x=>x.sequence);
+ return {failures,results,report,sequenceExceptions};}
 function stripEngine(o){if(Array.isArray(o))return o.map(stripEngine);if(o&&typeof o==='object'){const r={};for(const k of Object.keys(o))if(k!=='engine')r[k]=stripEngine(o[k]);return r;}return o;}
 function repackSame(from,to,out,game){const prev=path.join(game,'export',`${lid(from)}-${lid(to)}`),diffs=[];
  for(const d of ['levels','pictures']){const a=path.join(prev,d),b=path.join(out,d);if(!fs.existsSync(a)){diffs.push(`repack: no previous export ${rel(a)}`);continue;}
@@ -200,7 +220,7 @@ export async function exportWave(from,to,{out,ownerResults=[],game=path.join(roo
   compactWrite(path.join(out,'conformance',lid(n)+'.json'),fixture);
   written.levels.push(n);written.pictures.push(pv.id);written.proofs.push(n);written.conformance.push(n);
   log(`${lid(n)}: ${sol.commands.length} commands, ${sol.endUs/1e6} s; random ${rnd.wins}/${rt.runs} (record ${rt.wins}); owner ${own.length} (${own.map(x=>x.outcome).join(', ')||'—'}); ${((Date.now()-t0)/1000).toFixed(1)} s`);}
- const manifest={format:'round-export.v1',wave:[from,to],levels:written.levels,pictures:written.pictures,exceptions,engine,
+ const manifest={format:'round-export.v1',wave:[from,to],levels:written.levels,pictures:written.pictures,exceptions:[...exceptions,...(audit.sequenceExceptions||[])],engine,
   counts:{levels:written.levels.length,pictures:written.pictures.length,proofs:written.proofs.length,conformance:written.conformance.length,randomGames,ownerAttempts},
   confirmed:entry.confirmed,audit:audit.report,ownerResults:owner.map(o=>({source:rel(o.file),attempts:o.res.attempts.filter(a=>a.level>=from&&a.level<=to).length,catalogMatches:o.catalogMatches})),
   exportedAt:new Date().toISOString(),fixtureErrors:errors};

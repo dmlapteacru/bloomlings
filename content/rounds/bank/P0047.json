@@ -6472,7 +6472,31 @@
     "жадная стратегия выигрывает (§5)": 3,
     "честность скрытых не подтверждена": 1
    }
+  },
+  {
+   "combo": "Normal|links+hidden||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 4,
+    "quick": 22,
+    "evaluated": 2,
+    "seconds": 17
+   },
+   "tried": 4,
+   "found": 1,
+   "reasons": {
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "быстрая оценка вне зоны после поправок": 2
+   }
   }
  ],
- "placed": []
+ "placed": [
+  "P0047-Nlinks+hidden-g1107-3"
+ ],
+ "tune": {
+  "Normal|links+hidden|regular": {
+   "offset": -1.45
+  }
+ }
 }

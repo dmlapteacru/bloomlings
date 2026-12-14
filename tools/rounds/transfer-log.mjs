@@ -40,7 +40,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
  const a=process.argv.slice(2),opt=k=>{const i=a.indexOf(k);return i>=0?a[i+1]:undefined;},stage=a[0],file=opt('--log')?path.resolve(opt('--log')):LOG;
  try{
   if(stage==='show'||!stage){const all=read(file),f=+a[1],t=+a[2],list=f?all.filter(e=>e.wave[0]===f&&e.wave[1]===t):all;
-   for(const e of list)console.log(`L${e.wave[0]}–L${e.wave[1]}: ${stateOf(e)} · exported ${e.exportedAt} · validated ${e.validatedAt??'—'} · content ${e.contentVersion??'—'} · apk ${e.apk??'—'} · owner ${e.ownerConfirmedAt??'—'}${e.exceptions.length?` · exceptions ${e.exceptions.map(x=>'L'+x.level).join(', ')}`:''}${e.note?` · ${e.note}`:''}`);
+   for(const e of list)console.log(`L${e.wave[0]}–L${e.wave[1]}: ${stateOf(e)} · exported ${e.exportedAt} · validated ${e.validatedAt??'—'} · content ${e.contentVersion??'—'} · apk ${e.apk??'—'} · owner ${e.ownerConfirmedAt??'—'}${e.exceptions.length?` · exceptions ${e.exceptions.map(x=>x.sequence?'sequence':'L'+x.level).join(', ')}`:''}${e.note?` · ${e.note}`:''}`);
    if(!list.length)console.log('no transfers');}
   else{const e=stage==='exported'?record(stage,{exportDir:path.resolve(a[1]),note:opt('--note'),file}):record(stage,{from:+a[1],to:+a[2],at:opt('--at'),contentVersion:opt('--content-version'),apk:opt('--apk'),note:opt('--note'),file});
    console.log(`${path.relative(root,file)}: L${e.wave[0]}–L${e.wave[1]} ${stateOf(e)}`);}}

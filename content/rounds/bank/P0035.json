@@ -86,6 +86,93 @@
     "акценты: под створками (строим без них)": 1,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links+cells||tune|after-hard|2026-11-07",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 3,
+    "quick": 6,
+    "evaluated": 2,
+    "seconds": 26
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links+cells||tune|after-hard|2026-12-13",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 3,
+    "quick": 6,
+    "evaluated": 2,
+    "seconds": 19
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links||tune|after-hard|2026-12-13",
+   "tune": {
+    "slot": "after-hard",
+    "t": null,
+    "attempts": 4,
+    "quick": 8,
+    "evaluated": 3,
+    "seconds": 22
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: не тот класс по быстрой оценке": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|repair+links||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 4,
+    "quick": 8,
+    "evaluated": 0,
+    "seconds": 9
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|repair+latch||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 6,
+    "evaluated": 0,
+    "seconds": 2
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
@@ -99,10 +186,21 @@
   },
   "Normal|links+cells|after-hard": {
    "trap": true,
-   "offset": 1.28
+   "offset": 1.32
   },
   "Normal|shutters+cells|regular": {
    "offset": 0.19
+  },
+  "Normal|links|after-hard": {
+   "trap": true,
+   "offset": 1.28
+  },
+  "Normal|repair+links|regular": {
+   "trap": true,
+   "offset": 0.66
+  },
+  "Normal|repair+latch|regular": {
+   "offset": 0.95
   }
  }
 }
