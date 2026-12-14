@@ -14,9 +14,22 @@ gives two positions to hand building (17 §13 «Кто строит уровни
 
 ## L250 Super Hard: links + water channel (exactly one exit wins) + latch
 
-Open while this README was written: on P0224, P0091, P0877 and P0086, 29–34 of the evaluated candidates of each were
-refused by «канал: решает не ровно один выход (single)»; P0882 has no island with two exits and a spring. Further
-pictures are being tried (P0391, P0864, P0901, P0910).
+Still open. Eight pictures tried with `levels.mjs build <P> --classes "Super Hard" --recipes links+canal+latch
+--pairs "Super Hard:links+canal+latch" --channel-kind single --accents on --want 1 --minutes 35–50`, none accepted:
+
+| Picture | Attempts | Main refusal |
+|---|---|---|
+| P0224 «Гадкий утёнок» | 64 | «канал: решает не ровно один выход (single)» 34 |
+| P0091 «Пиратский корабль» | 64 | the same, 29 |
+| P0877 «Пуховая гора в корзине» | 64 | the same, 34 |
+| P0086 «Вулкан и динозавр» | 64 | the same, 27 |
+| P0391 «Кассета — американские горки» | 64 | the same |
+| P0901 «Мастерская шариковых лабиринтов» | 64 | the same |
+| P0910 «Корзинка с лестницей в небо» | 38 | the same |
+| P0864 «Половник с японским садом» | 8 | stopped early (zone) |
+| P0882 «Фламинго на одной пружине» | 0 | no island with two exits and a spring |
+
+The owner chooses: the same recipe with one exit better (as L240), another recipe, or a picture drawn for it.
 
 ## Positions the generator left open, filled on hand-picked pictures
 
