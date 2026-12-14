@@ -24,3 +24,11 @@ third of a cell or turned 20 degrees), and the median and slowest shot in fixed 
 included). The second line gives each stage's height and the simple and greedy bots' items gone per shot. The same
 numbers are held by `SlingshotPhysicsGameTests` (`EveryStage_IsClearedByTheBots_OnTheBudget`,
 `EveryStage_StandsStillWhenPlaced_OnTheTable_UnderThePagesHeight`).
+
+Designing a stage (2026-12-14, the big central structures): a new player's acorns are about two shots before something
+big comes down plus one for every thing that is left alone on the table afterwards. A thing in the front row costs almost
+a whole acorn, a thing lying under a slab or a mossy stone left on the table about half of one, the things of a pyramid on
+the slab and what stands on it almost nothing (they leave with the slab or break as they land). So a stage puts most of
+its things up on the slab, at most one in the front row, and what never breaks up high, where it falls off the back. A
+pyramid of things lying end on stands still only with its rows touching and a stop touching each end of its bottom row
+(kegs also stand on stone without stops).

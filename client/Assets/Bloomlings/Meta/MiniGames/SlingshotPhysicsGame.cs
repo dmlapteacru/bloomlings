@@ -212,8 +212,9 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// <see cref="MaxStrikeSpeed"/>, so a tall thing struck high goes over backwards and one struck low slides back.</description></item>
     /// <item><description>Knocks between items, and against the table, cost hits by the item's material
     /// (<see cref="PhysicsItemSpec.Threshold"/>); what an impact breaks lets the other body through (a falling boulder crushes
-    /// a stack of cups). An item that touches the floor, or flies far off, is gone (a fall). The stage is clear when nothing at
-    /// all is left on the table.</description></item>
+    /// a stack of cups). An item that touches the floor, or flies far off, is gone (a fall), and so is one the shot's end finds
+    /// with its middle under the table's top (on its way over an edge). The stage is clear when nothing at all is left on the
+    /// table.</description></item>
     /// <item><description>The world steps only during a shot, in fixed steps of <see cref="Step"/> seconds, single-threaded, in
     /// Jitter2's deterministic mode; the rules count whole steps. A shot ends when everything has been calm for
     /// <see cref="CalmSeconds"/>; past <see cref="CapSeconds"/> once nothing is faster than <see cref="FreezeSpeed"/>, at
@@ -720,6 +721,19 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private void EndShot()
         {
+            // What the cap caught on its way off the table (its middle under the table's top: sliding over an edge, or in
+            // the air) has fallen: the floor takes it, so nothing is left hanging under the table's top.
+            foreach (PhysicsItem item in _items)
+            {
+                if (item.Hp > 0 && item.Y < 0f)
+                {
+                    item.Hp = 0;
+                    _hits.Add(HitOf(item, item.Body.Velocity.Length(), PhysicsBreakCause.Fall));
+                    _pending.Add(item);
+                }
+            }
+
+            ApplyPending();
             Freeze();
             Busy = false;
             _calmSteps = 0;
