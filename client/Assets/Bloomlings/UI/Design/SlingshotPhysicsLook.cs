@@ -5,18 +5,20 @@ using Bloomlings.Client.Meta.MiniGames;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
-    /// The physics slingshot's page (the owner's comparison prototype of 2026-12-13, one table since the owner's word of the
-    /// same day), engine-free: the precomputed version's header, bar, acorns, test button and hint (<see cref="SlingshotLook.Page"/>)
-    /// over one table across the page, its top at the world's y = 0 and its left end at x = 0, the floor under it, and under
-    /// the table Twig at the left, the slingshot in the middle (its pouch on the world's pouch) and the stage's reward at the
-    /// right; the pull from the pouch and the point it aims at, the acorn's flight into the scene and its drop after the strike;
-    /// the page's shake and the combo's pop. It knows nothing of the physics library (the game, <c>SlingshotPhysicsGame</c>,
-    /// does). Since the 3D rework of 2026-12-14 its "world" is the view plane of <see cref="PhysicsView"/> (U along the table,
-    /// V up the page): the game's points are projected onto it, and a tap or a pull aims at a point of it.
+    /// The physics slingshot's page (the owner's comparison prototype of 2026-12-13; laid out like the owner's storyboard since
+    /// the 3D rework of 2026-12-14), engine-free: the precomputed version's header, bar, acorns, test button and hint
+    /// (<see cref="SlingshotLook.Page"/>) over one scene seen from the one fixed viewpoint of <see cref="PhysicsView"/> (no
+    /// perspective): the table across the page's width in its upper middle with room over it for the tallest stage and a
+    /// little sky, the garden's ground in front of and under it where what falls lands, and on the page's bottom Twig at the
+    /// left, the slingshot in the middle and the stage's reward at the right. One <see cref="VolumeViewport"/> (<see cref="View"/>)
+    /// maps the view plane (U along the table, V up; cells) to the page; a tap or a pull aims at a point of it. It also holds
+    /// the pull and the point it aims at, the acorn's flight into the scene and its drop after the strike, what falls behind
+    /// the table fading out of sight, the page's shake and the combo's pop. It knows nothing of the physics library (the game,
+    /// <c>SlingshotPhysicsGame</c>, does).
     /// </summary>
     public static class SlingshotPhysicsLook
     {
-        /// <summary>The longest pull (cells; a longer drag holds there) and the shortest that shoots (a shorter one lets go).</summary>
+        /// <summary>The longest pull across and down (cells; a longer drag holds there) and the shortest that shoots (a shorter one lets go).</summary>
         public const float MaxPull = 1.7f, MinPull = 0.3f;
 
         /// <summary>The aim's dotted arc: its dots from the pouch to the point it aims at.</summary>
@@ -25,18 +27,46 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The acorn's pop where it hit, and the wait after the last break before the cleared card.</summary>
         public const float PopSeconds = 0.35f, ClearedDelay = 0.7f;
 
-        /// <summary>
-        /// The view plane the page shows, in cells: the table's length (<see cref="PhysicsView.TableWidth"/>) and its overhang,
-        /// its thickness, the floor under it and the sky over it (the tallest stage, about 4.6 high, and its lobs), the same on
-        /// every phone.
-        /// </summary>
-        public const float TableWidth = PhysicsView.TableWidth, TableOverhang = 0.12f, TableThickness = PhysicsView.TableThickness, FloorY = PhysicsView.FloorY, SkyTop = 5.4f;
+        /// <summary>The world's table and floor (<see cref="PhysicsView"/>): the table's length and thickness, the floor's height.</summary>
+        public const float TableWidth = PhysicsView.TableWidth, TableThickness = PhysicsView.TableThickness, FloorY = PhysicsView.FloorY;
+
+        /// <summary>The table's share of the page's width: the whole table (x from 0 to <see cref="TableWidth"/>) shows, as wide as it fits.</summary>
+        public const float TableShare = 0.94f;
 
         /// <summary>
-        /// The pouch at rest in the world, the same on every phone (the game's <c>PouchX</c>, <c>PouchY</c>): the slingshot is
-        /// placed on the page from it, so a pull launches the same acorn whatever the screen's shape.
+        /// The view plane's top kept clear over the table, in cells: the tallest stage (about 4.6 high; its back row shows a
+        /// little higher, <see cref="PhysicsView.Back"/> · sin of the pitch) and a breath of sky under the acorns.
         /// </summary>
-        public const float PouchX = TableWidth / 2f, PouchY = -1.3f;
+        public const float SkyTop = 5.2f;
+
+        /// <summary>
+        /// The least of the page under the table's top line, in cells: the table's legs down to the ground in front of it (about
+        /// 2.8), the near edge of the ground where things land, and the slingshot standing in front of it.
+        /// </summary>
+        public const float MinBelow = 5f;
+
+        /// <summary>The share of the page's spare height (on a taller phone) the sky takes, and at most how much (cells); the ground takes the rest.</summary>
+        public const float SkyShare = 0.3f, MaxExtraSky = 1.4f;
+
+        /// <summary>The slingshot's height and Twig's, in cells, standing on the page's bottom.</summary>
+        public const float SlingCells = 1.9f, HeroCells = 2.3f;
+
+        /// <summary>The garden's horizon behind the table (the far edge of its lawn), as a height of the view plane.</summary>
+        public const float HorizonV = 1.5f;
+
+        /// <summary>The pouch under the table's middle (the game's <c>PouchX</c>): the slingshot stands under the table's middle on every phone.</summary>
+        public const float PouchX = TableWidth / 2f;
+
+        /// <summary>
+        /// Where the aim starts (a height of the view plane under the table's front edge, over the table's middle) and how far
+        /// into the scene a pull aims: the opposite way from there, <see cref="AimReach"/> cells of the view plane up for a cell of pull down and
+        /// <see cref="AimReachU"/> cells across for a cell of pull across (the pull held in a square of <see cref="MaxPull"/>),
+        /// so the shortest pull that shoots reaches the table's front edge, the longest over the tallest stage, and a pull across
+        /// both ends of the table.
+        /// </summary>
+        public const float AimBaseV = -1.6f;
+
+        public const float AimReach = (SkyTop - AimBaseV) / MaxPull, AimReachU = ((TableWidth / 2f) + 0.5f) / MaxPull;
 
         /// <summary>The page's shake: the knocks that move it, how long one shakes, how far a hard one moves it (cells), how fast it trembles.</summary>
         public const float ShakeFrom = 4f, ShakeSeconds = 0.32f, ShakeCells = 0.09f, ShakeHertz = 26f;
@@ -46,170 +76,243 @@ namespace Bloomlings.Client.UI.Design
 
         public const float ComboSeconds = 1.1f;
 
+        /// <summary>The acorn's size in the pouch (cells, as <c>SlingshotScreen.AcornSize</c>) and its size where it strikes, as a share of it.</summary>
+        public const float AcornCells = 0.42f, AcornFar = 0.72f;
+
+        private static readonly float PitchCos = (float)Math.Cos(PhysicsView.Pitch), PitchSin = (float)Math.Sin(PhysicsView.Pitch);
+
         /// <summary>
-        /// The page's regions: the precomputed version's header, bar, acorns, test button and hint, with the world laid over
-        /// the rest (<see cref="SlingshotRegions.Shelves"/> the table's columns from the sky down to the table's top,
-        /// <see cref="SlingshotRegions.Planks"/> the table's top board alone), the floor at the band's bottom, and Twig, the
-        /// slingshot and the reward under the table.
+        /// The page's regions: the precomputed version's header, bar, acorns, test button and hint;
+        /// <see cref="SlingshotRegions.Shelves"/> the view plane over the table (its left and right the table's ends, its bottom
+        /// the view plane's V = 0, its top the sky kept clear), <see cref="SlingshotRegions.Planks"/> the table's front band (its
+        /// top on V = 0), <see cref="SlingshotRegions.Cell"/> the pixels a cell; and on the page's bottom line
+        /// (<see cref="Floor"/>) Twig at the left, the slingshot in the middle under the table's middle and the reward at the
+        /// right. The table fills <see cref="TableShare"/> of the width (fit by width) unless the page is too short for the scene
+        /// (clamped by height); a taller phone's spare height goes to the sky (<see cref="SkyShare"/>, at most
+        /// <see cref="MaxExtraSky"/> cells) and the ground.
         /// </summary>
         public static SlingshotRegions Page(Box safe, float u)
         {
             SlingshotRegions r = SlingshotLook.Page(safe, u);
-            float areaTop = r.Acorns.Bottom + (20f * u);
-            float floor = r.Hint.Top - (8f * u);
-            float span = TableWidth + (2f * TableOverhang);
-            float cell = Math.Min(safe.Width * 0.94f / span, (floor - areaTop) / (SkyTop - FloorY));
-            float tableTop = floor + (FloorY * cell);
+            float areaTop = r.Acorns.Bottom + (12f * u);
+            float stand = r.Hint.Top - (4f * u);
+            float room = Math.Max(1f, stand - areaTop);
+            float cell = Math.Min(safe.Width * TableShare / TableWidth, room / (SkyTop + MinBelow));
+            float spare = Math.Max(0f, room - (cell * (SkyTop + MinBelow)));
+            float sky = Math.Min(spare * SkyShare, MaxExtraSky * cell);
+            float zero = areaTop + (SkyTop * cell) + sky;
             float left = safe.CenterX - (TableWidth * cell / 2f);
-            Box top = new Box(left - (TableOverhang * cell), tableTop, left + ((TableWidth + TableOverhang) * cell), tableTop + (TableThickness * cell));
-            Box shelves = new Box(left, Math.Max(areaTop, tableTop - (SkyTop * cell)), left + (TableWidth * cell), tableTop);
+            float right = left + (TableWidth * cell);
+            Box shelves = new Box(left, zero - (SkyTop * cell), right, zero);
 
-            // Under the table: Twig at the left, the reward at the right, both standing on the floor; the slingshot from the pouch.
-            float under = floor - top.Bottom;
-            float heroH = Math.Min(r.Hero.Height, under * 0.92f);
-            Box hero = new Box(r.Hero.Left, floor - heroH, r.Hero.Left + (heroH * 0.8f), floor);
-            float rewardH = Math.Min(r.Reward.Height, under * 0.86f), rewardW = Math.Min(r.Reward.Width, rewardH * 0.95f);
-            Box reward = new Box(r.Reward.Right - rewardW, floor - rewardH, r.Reward.Right, floor);
-            (float px, float py) = (left + (PouchX * cell), tableTop - (PouchY * cell));
-            float slingH = (floor - py) / 0.8f, slingW = Math.Min(slingH * 0.62f, cell * 1.3f);
-            Box sling = new Box(px - (slingW / 2f), floor - slingH, px + (slingW / 2f), floor);
-            return r with { Shelves = shelves, Planks = new[] { top }, Cell = cell, Hero = hero, Reward = reward, Sling = sling };
+            // The table's front band on the page: from the view plane's V = 0 down past its top's front face.
+            float front = -(PhysicsView.Front * PitchSin) + TableThickness;
+            Box planks = new Box(left, zero, right, zero + (front * cell));
+
+            // On the page's bottom line: Twig at the left, the reward at the right, the slingshot under the table's middle.
+            float heroH = HeroCells * cell;
+            Box hero = new Box(safe.Left + (24f * u), stand - heroH, safe.Left + (24f * u) + (heroH * 0.8f), stand);
+            float rewardW = Math.Min(safe.Width * 0.2f, 1.7f * cell), rewardH = rewardW * 1.08f;
+            Box reward = new Box(safe.Right - (24f * u) - rewardW, stand - rewardH, safe.Right - (24f * u), stand);
+            float slingH = SlingCells * cell, slingW = slingH * 0.62f;
+            float pouch = left + (PouchX * cell);
+            Box sling = new Box(pouch - (slingW / 2f), stand - slingH, pouch + (slingW / 2f), stand);
+            return r with { Shelves = shelves, Planks = new[] { planks }, Cell = cell, Hero = hero, Reward = reward, Sling = sling };
         }
 
-        /// <summary>The floor's line on the page (the world's <see cref="FloorY"/>).</summary>
-        public static float Floor(SlingshotRegions r) => ToScreen(r, 0f, FloorY).Y;
+        /// <summary>The viewport of the scene: the view plane's origin (the table's left end on V = 0) and the pixels a cell.</summary>
+        public static VolumeViewport View(SlingshotRegions r) => new VolumeViewport(r.Shelves.Left, r.Shelves.Bottom, r.Cell);
 
-        /// <summary>A world point on the page.</summary>
-        public static (float X, float Y) ToScreen(SlingshotRegions r, float x, float y) =>
-            (r.Shelves.Left + (x * r.Cell), r.Planks[r.Planks.Length - 1].Top - (y * r.Cell));
+        /// <summary>The page's bottom line, where Twig, the slingshot and the reward stand.</summary>
+        public static float Floor(SlingshotRegions r) => r.Sling.Bottom;
 
-        /// <summary>A page point in the world.</summary>
+        /// <summary>A view-plane point (cells) on the page.</summary>
+        public static (float X, float Y) ToScreen(SlingshotRegions r, float u, float v) =>
+            (r.Shelves.Left + (u * r.Cell), r.Shelves.Bottom - (v * r.Cell));
+
+        /// <summary>The view-plane point (cells) under a page point.</summary>
         public static (float X, float Y) ToWorld(SlingshotRegions r, float sx, float sy) =>
-            ((sx - r.Shelves.Left) / r.Cell, (r.Planks[r.Planks.Length - 1].Top - sy) / r.Cell);
+            ((sx - r.Shelves.Left) / r.Cell, (r.Shelves.Bottom - sy) / r.Cell);
 
-        /// <summary>The pouch at rest, in the world: where every acorn starts.</summary>
-        public static (float X, float Y) Pouch(SlingshotRegions r) => (PouchX, PouchY);
+        /// <summary>A world point (<see cref="PhysicsView"/>) on the page.</summary>
+        public static (float X, float Y) Project(SlingshotRegions r, float x, float y, float z)
+        {
+            (float pu, float pv, _) = PhysicsView.Project(x, y, z);
+            return ToScreen(r, pu, pv);
+        }
 
-        /// <summary>
-        /// How far into the scene a full pull aims: the pull's length times this, the opposite way (cells of the world for a
-        /// cell of pull), so the longest pull reaches over the tallest stage.
-        /// </summary>
-        public const float AimReach = (SkyTop - PouchY) / MaxPull;
+        /// <summary>The pouch at rest on the page, as a view-plane point: where every acorn starts and every pull is measured from.</summary>
+        public static (float X, float Y) Pouch(SlingshotRegions r)
+        {
+            (float px, float py) = SlingshotLook.Pouch(r.Sling, 0f);
+            return ToWorld(r, px, py);
+        }
 
         /// <summary>
         /// The pull of a finger at (<paramref name="fingerX"/>, <paramref name="fingerY"/>) on the page: the pouch pulled there
-        /// (held at <see cref="MaxPull"/>), the world point it aims at (the opposite way, <see cref="AimReach"/> times as far,
+        /// (held within <see cref="MaxPull"/> across and down, on the page), the view-plane point it aims at (the opposite way
+        /// from the table's middle at <see cref="AimBaseV"/>, <see cref="AimReachU"/> and <see cref="AimReach"/> times as far,
         /// held over the table and under the sky), its strength (0–1) and whether it is long enough to shoot.
         /// </summary>
         public static (float PouchX, float PouchY, float TargetX, float TargetY, float Strength, bool Shoots) Pull(SlingshotRegions r, float fingerX, float fingerY)
         {
             (float ox, float oy) = Pouch(r);
             (float fx, float fy) = ToWorld(r, fingerX, fingerY);
-            float dx = fx - ox, dy = fy - oy;
+            float dx = Math.Max(-MaxPull, Math.Min(MaxPull, fx - ox)), dy = Math.Max(-MaxPull, Math.Min(MaxPull, fy - oy));
             float length = (float)Math.Sqrt((dx * dx) + (dy * dy));
-            if (length > MaxPull)
-            {
-                dx *= MaxPull / length;
-                dy *= MaxPull / length;
-                length = MaxPull;
-            }
-
-            float tx = Math.Max(-TableOverhang - 0.5f, Math.Min(TableWidth + TableOverhang + 0.5f, ox - (dx * AimReach)));
-            float ty = Math.Max(-1f, Math.Min(SkyTop, oy - (dy * AimReach)));
+            float tx = Math.Max(-0.5f, Math.Min(TableWidth + 0.5f, PouchX - (dx * AimReachU)));
+            float ty = Math.Max(AimBaseV - 0.1f, Math.Min(SkyTop, AimBaseV - (dy * AimReach)));
             (float px, float py) = ToScreen(r, ox + dx, oy + dy);
-            return (px, py, tx, ty, length / MaxPull, length >= MinPull);
+            return (px, py, tx, ty, Math.Max(Math.Abs(dx), Math.Abs(dy)) / MaxPull, length >= MinPull);
         }
 
-        /// <summary>The finger point whose pull aims at the world point (tx, ty): the opposite way from the pouch (tests and the preview).</summary>
+        /// <summary>The finger point whose pull aims at the view-plane point (tx, ty) (tests and the preview).</summary>
         public static (float X, float Y) FingerFor(SlingshotRegions r, float tx, float ty)
         {
             (float ox, float oy) = Pouch(r);
-            return ToScreen(r, ox - ((tx - ox) / AimReach), oy - ((ty - oy) / AimReach));
+            return ToScreen(r, ox + ((PouchX - tx) / AimReachU), oy + ((AimBaseV - ty) / AimReach));
         }
 
         /// <summary>
-        /// The acorn's flight into the scene at <paramref name="t"/> (0–1) from the pouch on the page (x0, y0) to the point it
-        /// strikes (x1, y1): a gentle arc rising over the straight line, the acorn shrinking as it goes in (its scale).
+        /// The acorn's flight into the scene at <paramref name="t"/> (0–1), as a world point: on the page it runs from the pouch
+        /// (the view-plane point (u0, v0)) to the point it strikes (x1, y1, z1) in a gentle arc rising over the straight line,
+        /// while it goes into the scene from <paramref name="depth0"/> (the game's pouch's depth, in front of everything) to the
+        /// strike's depth; and its size as a share of its size in the pouch (shrinking a little as it goes in).
         /// </summary>
-        public static (float X, float Y, float Scale) Flight(float x0, float y0, float x1, float y1, float t, float cell)
+        public static (float X, float Y, float Z, float Scale) Flight(float u0, float v0, float depth0, float x1, float y1, float z1, float t)
         {
             t = Math.Max(0f, Math.Min(1f, t));
-            (float x, float y) = SlingshotLook.Arc(x0, y0, x1, y1, t);
-            float rise = Math.Max(cell * 0.6f, Math.Abs(y1 - y0) * 0.12f);
-            return (x, y - (rise * 4f * t * (1f - t)), 1f - (0.45f * t));
+            (float u1, float v1, float depth1) = PhysicsView.Project(x1, y1, z1);
+            float rise = Math.Max(0.5f, Math.Abs(v1 - v0) * 0.1f);
+            float u = u0 + ((u1 - u0) * t);
+            float v = v0 + ((v1 - v0) * t) + (rise * 4f * t * (1f - t));
+            float depth = depth0 + ((depth1 - depth0) * t);
+            (float x, float y, float z) = PhysicsView.Unproject(u, v, depth);
+            return (x, y, z, 1f - ((1f - AcornFar) * t));
         }
 
-        /// <summary>The spent acorn after the strike: how long it drops to the floor in front of the table, bouncing once, fading.</summary>
-        public const float DropSeconds = 0.6f;
+        /// <summary>The spent acorn's fall (cells a second squared), the ground it lands on in front of the table (z), and its radius.</summary>
+        public const float DropGravity = 9f, DropFront = 0.75f, DropRadius = 0.12f;
+
+        /// <summary>The spent acorn's bounce off what it struck, its hop where it lands, and how long it lies there fading.</summary>
+        public const float DropBounce = 0.2f, DropHop = 0.24f, DropLinger = 0.32f;
+
+        /// <summary>How long the spent acorn shows after a strike at the height <paramref name="y"/>: its bounce, its fall, its hop and its fade.</summary>
+        public static float SpentSeconds(float y) => DropBounce + DropFall(y) + DropHop + DropLinger;
+
+        /// <summary>The top of the spent acorn's bounce over a strike at the height <paramref name="y"/>.</summary>
+        private static float DropPeak(float y) => Math.Max(y, 0.35f) + 0.28f;
+
+        /// <summary>How long it falls from the top of its bounce to the ground.</summary>
+        private static float DropFall(float y) => (float)Math.Sqrt(2f * Math.Max(0.01f, DropPeak(y) - (FloorY + DropRadius)) / DropGravity);
 
         /// <summary>
-        /// The spent acorn <paramref name="since"/> seconds after it struck at (x, y) on the page: it drops to the floor's line
-        /// (<paramref name="floor"/>) in front of the table, bounces once and fades; its alpha 0 when it is gone.
+        /// The spent acorn <paramref name="since"/> seconds after it struck at the world point (x, y, z): it bounces off toward
+        /// the viewer and up a little, past the table's front edge (so it never sinks into the table), drops to the ground
+        /// (<see cref="FloorY"/>) in front of the table, hops once and fades; its alpha 0 when it is gone
+        /// (<see cref="SpentSeconds"/>), and its spin (radians).
         /// </summary>
-        public static (float X, float Y, float Alpha) Drop(float x, float y, float floor, float since, float cell)
+        public static (float X, float Y, float Z, float Alpha, float Spin) Spent(float x, float y, float z, float since)
         {
-            if (since < 0f || since > DropSeconds)
+            float total = SpentSeconds(y);
+            if (since < 0f || since > total)
             {
-                return (x, y, 0f);
+                return (x, y, z, 0f, 0f);
             }
 
-            float fall = Math.Max(0f, floor - y);
-            float t = since / DropSeconds;
-            float landing = 0.7f;
-            float dy = t < landing ? fall * (t / landing) * (t / landing) : fall - (cell * 0.5f * (float)Math.Sin(Math.PI * (t - landing) / (1f - landing)));
-            float alpha = t < 0.75f ? 1f : 1f - ((t - 0.75f) / 0.25f);
-            return (x + (cell * 0.6f * t), y + dy, alpha);
+            float frontZ = PhysicsView.Front - 0.35f, groundZ = PhysicsView.Front - DropFront;
+            float peakY = DropPeak(y), fall = DropFall(y);
+            float drift = (x < PouchX ? -1f : 1f) * 0.3f;
+            float px, py, pz;
+            if (since < DropBounce)
+            {
+                // Off the struck surface toward the viewer and up, past the table's front edge.
+                float t = since / DropBounce;
+                float ease = 1f - ((1f - t) * (1f - t));
+                px = x + (drift * 0.4f * t);
+                pz = z + ((frontZ - z) * ease);
+                py = y + ((peakY - y) * (float)Math.Sin(t * Math.PI / 2.0));
+            }
+            else
+            {
+                float t = since - DropBounce;
+                float ground = FloorY + DropRadius;
+                px = x + (drift * 0.4f) + (drift * Math.Min(t, fall + DropHop));
+                pz = frontZ + ((groundZ - frontZ) * Math.Min(1f, t / Math.Max(0.01f, fall)));
+                if (t < fall)
+                {
+                    py = peakY - (0.5f * DropGravity * t * t);
+                }
+                else
+                {
+                    // One small hop where it lands.
+                    float h = (t - fall) / DropHop;
+                    py = h < 1f ? ground + (0.22f * 4f * h * (1f - h)) : ground;
+                }
+            }
+
+            float alpha = since < total - DropLinger ? 1f : (total - since) / DropLinger;
+            return (px, py, pz, alpha, since * 11f * (x < PouchX ? 1f : -1f));
         }
 
-        /// <summary>The item box (unturned) <paramref name="width"/> × <paramref name="height"/> cells whose middle is the world point (x, y).</summary>
-        public static Box ItemBox(SlingshotRegions r, float x, float y, float width, float height)
+        /// <summary>
+        /// How much of an item shows (its alpha): what has fallen behind the table (its middle past the table's back edge, in its
+        /// length, under its top) fades out of sight as it sinks under the top, gone before it could show under the table's
+        /// apron; everything else shows whole.
+        /// </summary>
+        public static float Shown(float x, float y, float z)
         {
-            (float sx, float sy) = ToScreen(r, x, y);
-            return Box.FromCenter(sx, sy, width * r.Cell, height * r.Cell);
+            if (z <= PhysicsView.Back || x < -0.05f || x > TableWidth + 0.05f || y >= -BehindFrom)
+            {
+                return 1f;
+            }
+
+            return Math.Max(0f, Math.Min(1f, 1f - ((-BehindFrom - y) / BehindFade)));
         }
+
+        /// <summary>The depth under the table's top at which what fell behind it starts fading, and how far it sinks before it is gone (cells).</summary>
+        public const float BehindFrom = 0.12f, BehindFade = 0.5f;
+
+        /// <summary>Whether a world point is hidden behind the table (past its back edge, in its length, under its top): a fall there shows no debris.</summary>
+        public static bool BehindTable(float x, float y, float z) =>
+            z > PhysicsView.Back && x >= -0.05f && x <= TableWidth + 0.05f && y < 0f;
 
         /// <summary>How far from an item's outline (cells) a tap still aims at it.</summary>
         public const float TapReach = 0.3f;
 
-        /// <summary>The table's touch target: the world over the table, with a little room past its ends.</summary>
+        /// <summary>The scene's touch target: the view plane over the table and a little past its ends, down to under its front edge.</summary>
         public static Box ShelvesArea(SlingshotRegions r)
         {
             Box s = r.Shelves;
-            return new Box(s.Left - (r.Cell * 0.3f), s.Top, s.Right + (r.Cell * 0.3f), r.Planks[0].Bottom);
-        }
-
-        /// <summary>The bounds of an item box turned by <paramref name="angle"/> radians (its touch target).</summary>
-        public static Box TurnedBounds(Box box, float angle)
-        {
-            float c = Math.Abs((float)Math.Cos(angle)), s = Math.Abs((float)Math.Sin(angle));
-            return Box.FromCenter(box.CenterX, box.CenterY, (box.Width * c) + (box.Height * s), (box.Width * s) + (box.Height * c));
+            return new Box(s.Left - (r.Cell * 0.4f), s.Top, s.Right + (r.Cell * 0.4f), s.Bottom + (r.Cell * 1.1f));
         }
 
         /// <summary>
-        /// How far (cells) a world point is from an item's box of <paramref name="width"/> × <paramref name="height"/> turned by
-        /// <paramref name="angle"/> about its middle (x, y): 0 inside it.
-        /// </summary>
-        public static float DistanceToItem(float px, float py, float x, float y, float width, float height, float angle)
-        {
-            float c = (float)Math.Cos(-angle), s = (float)Math.Sin(-angle);
-            float wx = px - x, wy = py - y;
-            float lx = (wx * c) - (wy * s), ly = (wx * s) + (wy * c);
-            float dx = Math.Max(0f, Math.Abs(lx) - (width / 2f)), dy = Math.Max(0f, Math.Abs(ly) - (height / 2f));
-            return (float)Math.Sqrt((dx * dx) + (dy * dy));
-        }
-
-        /// <summary>A world turn (radians, counter-clockwise with y up) as the painter's clockwise degrees on the page.</summary>
-        public static float Degrees(float angle) => -angle * 180f / (float)Math.PI;
-
-        /// <summary>
-        /// Where a finger takes the band: round the slingshot under the table, between Twig and the reward, from the table's
-        /// bottom to the page's bottom. A drag that starts here aims; one that starts over the table is a tap.
+        /// Where a finger takes the band: round the slingshot on the page's bottom, between Twig and the reward, from a little
+        /// over the slingshot to the page's bottom. A drag that starts here aims; one that starts over the table is a tap.
         /// </summary>
         public static Box PullArea(SlingshotRegions r)
         {
-            float half = Math.Max(r.Sling.Width * 1.1f, r.Cell * 1.2f);
+            float half = Math.Max(r.Sling.Width * 1.2f, r.Cell * 1.4f);
             float left = Math.Max(r.Hero.Right, r.Sling.CenterX - half), right = Math.Min(r.Reward.Left, r.Sling.CenterX + half);
-            return new Box(left, r.Planks[0].Bottom + (r.Cell * 0.1f), right, r.Hint.Bottom);
+            float top = Math.Max(ShelvesArea(r).Bottom + (r.Cell * 0.1f), r.Sling.Top - (r.Cell * 0.8f));
+            return new Box(left, top, right, r.Hint.Bottom);
+        }
+
+        /// <summary>
+        /// The garden's ground on the page (the owner's storyboard's patch of earth in front of the table): its lawn's top (the
+        /// horizon behind the table, <see cref="HorizonV"/>), and the patch of soil round the table's feet where what falls
+        /// lands, an ellipse (its middle and half axes) from under the table to well in front of it, a little wider than the
+        /// table, reaching most of the way to the slingshot's fork.
+        /// </summary>
+        public static (float Horizon, float Cx, float Cy, float Rx, float Ry) Ground(SlingshotRegions r)
+        {
+            (_, float horizon) = ToScreen(r, 0f, HorizonV);
+            (_, float back) = ToScreen(r, 0f, -1.6f);
+            (_, float feet) = Project(r, 0f, FloorY, PhysicsView.Front);
+            float near = feet + Math.Max(r.Cell * 0.9f, (Floor(r) - (SlingCells * r.Cell * 0.5f) - feet) * 0.6f);
+            float rx = (TableWidth + 1.2f) * r.Cell / 2f;
+            return (horizon, r.Shelves.CenterX, (back + near) / 2f, rx, (near - back) / 2f);
         }
 
         /// <summary>
@@ -222,22 +325,34 @@ namespace Bloomlings.Client.UI.Design
             float amount = 0f, phase = 0f;
             foreach ((float at, float strength, float weight) in knocks)
             {
-                float since = now - at;
-                if (since < 0f || since > ShakeSeconds || strength < ShakeFrom)
-                {
-                    continue;
-                }
-
-                float power = Math.Min(1f, (strength - ShakeFrom) / 10f) * Math.Max(0f, Math.Min(1f, weight));
-                float fade = 1f - (since / ShakeSeconds);
-                float a = power * fade * fade;
-                if (a > amount)
-                {
-                    amount = a;
-                    phase = since;
-                }
+                Knock(ref amount, ref phase, at, strength, weight, now);
             }
 
+            return Tremble(amount, phase);
+        }
+
+        /// <summary>One knock of the shake (the page adds every knock without building a list): the strongest so far and its age.</summary>
+        public static void Knock(ref float amount, ref float phase, float at, float strength, float weight, float now)
+        {
+            float since = now - at;
+            if (since < 0f || since > ShakeSeconds || strength < ShakeFrom)
+            {
+                return;
+            }
+
+            float power = Math.Min(1f, (strength - ShakeFrom) / 10f) * Math.Max(0f, Math.Min(1f, weight));
+            float fade = 1f - (since / ShakeSeconds);
+            float a = power * fade * fade;
+            if (a > amount)
+            {
+                amount = a;
+                phase = since;
+            }
+        }
+
+        /// <summary>The page's offset (cells) for the strongest knock's amount and age.</summary>
+        public static (float Dx, float Dy) Tremble(float amount, float phase)
+        {
             if (amount <= 0f)
             {
                 return (0f, 0f);

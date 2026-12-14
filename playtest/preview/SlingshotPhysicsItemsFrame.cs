@@ -10,107 +10,148 @@ using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// The review sheet of Twig's Slingshot+'s twenty drawn items (frame 373; the owner's objects of 2026-12-14, plan §4.6):
-    /// one row a kind, each whole, damaged (a cracking item at its last hit, tin struck twice, anything else whole again),
-    /// turned 35°, flashing, and its break popping in place or its landing at 0.15 s and 0.4 s; the one table with a few
-    /// things on it at the bottom.
+    /// The review sheet of Twig's Slingshot+'s volumes (frame 373; the owner's twenty objects and "volumetric shapes" of
+    /// 2026-12-14): the twenty kinds each on a small table upright, lying along the table, lying toward the viewer and turned a
+    /// quarter with its damage (a cracking item at its last hit, tin struck twice), the acorn in four turns; then a big central
+    /// structure on the full table built straight from the kit's solids (mossy posts and slabs framing jars, a pyramid of kegs
+    /// lying end on over it, a crate, a can and a boot in front, the acorn on its way), a jar popping on it, a can's clank and a
+    /// boot's landing on the ground in front, and a hard knock's dust.
     /// </summary>
     public static partial class Fixtures
     {
         public static IEnumerable<Fixture> SlingshotPhysicsItems(ContentSet content)
         {
-            yield return new Fixture(373, "slingshot-physics-items", "Twig's Slingshot+'s twenty items: whole, damaged, turned 35°, flashing, and their break or landing at 0.15 s and 0.4 s; the table with things on it", (p, data) =>
+            yield return new Fixture(373, "slingshot-physics-items", "Twig's Slingshot+'s volumes: the twenty kinds upright, lying along, lying toward the viewer and turned with their damage, each on a small table; a big central structure on the full table with a break, two landings and a puff", (p, data) =>
             {
                 p.BeginFrame();
-                ItemsSheet(p);
+                VolumeSheet(p);
             });
         }
 
-        private static void ItemsSheet(IPainter p)
+        private static readonly PhysicsPose[] SheetPoses = { PhysicsPose.Upright, PhysicsPose.LyingX, PhysicsPose.LyingZ, PhysicsPose.Turned };
+
+        private static void VolumeSheet(IPainter p)
         {
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             p.FillRoundGradient(screen, 0f, C.RayLight.Mix(C.CreamTop, 0.5f), C.WoodLight.Mix(C.CreamFace, 0.45f));
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            IReadOnlyList<PhysicsItemSpec> kinds = PhysicsItems.All;
+            VolumeRenderer renderer = SlingshotPhysicsVolumeArt.NewRenderer();
 
-            // The table takes the bottom cells; the rows share the rest under a header line.
-            float header = p.U(40f);
-            const float RowCells = 1.32f, TableCells = 4.4f;
-            float cell = (safe.Height - header) / ((kinds.Count * RowCells) + TableCells);
-            float rowH = cell * RowCells;
-            float labelW = Math.Min(safe.Width * 0.2f, cell * 3f);
-            float itemW = cell * 1.45f;
-            float debrisW = (safe.Width - labelW - (4f * itemW) - p.U(8f)) / 2f;
-            float[] columns = { safe.Left + labelW, 0f, 0f, 0f, 0f, 0f };
-            for (int i = 1; i < 6; i++)
+            // The sheet: three columns of small tables, one a kind and the acorn last; the structure under it.
+            float header = p.U(34f), label = p.U(30f);
+            const int columns = 3, rows = 7;
+            const float TableWidth = 6.4f, TableDepth = 1.8f, Floor = -0.85f;
+            const float MinU = -0.25f, MaxU = TableWidth + 0.25f, MinV = -1.0f, MaxV = 1.95f;
+            float cellW = safe.Width / columns;
+            float cellH = Math.Min((cellW * (MaxV - MinV) / (MaxU - MinU)) + label, (safe.Height - header) * 0.55f / rows);
+            p.Text("upright · lying along · lying toward · turned and hit", safe.CenterX, safe.Top + (header / 2f), T.Caption, C.InkBrownSoft, safe.Width * 0.95f);
+            int kinds = Enum.GetValues(typeof(PhysicsItemKind)).Length;
+            for (int k = 0; k <= kinds; k++)
             {
-                columns[i] = columns[i - 1] + (i <= 4 ? itemW : debrisW);
-            }
-
-            string[] heads = { "whole", "hit", "35°", "flash", "0.15 s", "0.4 s" };
-            for (int i = 0; i < heads.Length; i++)
-            {
-                float width = i < 4 ? itemW : debrisW;
-                p.Text(heads[i], columns[i] + (width / 2f), safe.Top + (header / 2f), T.Caption, C.InkBrownSoft, width * 0.95f);
-            }
-
-            float top = safe.Top + header;
-            for (int k = 0; k < kinds.Count; k++)
-            {
-                PhysicsItemSpec spec = kinds[k];
-                float rowTop = top + (k * rowH);
-                float floor = rowTop + rowH - (cell * 0.08f);
-                p.Line(safe.Left + (labelW * 0.9f), floor + 1f, safe.Right - p.U(8f), floor + 1f, Math.Max(1f, cell * 0.02f), C.WoodEdge.WithAlpha(0.5f));
-                p.TextLeft(spec.Kind.ToString(), safe.Left + p.U(10f), rowTop + (rowH / 2f), T.Caption, C.InkBrown, labelW - p.U(26f));
-                float width = spec.Spans ? 0.92f : spec.Width;
-                Box At(int column)
+                int column = k % columns, row = k / columns;
+                Box cell = new Box(safe.Left + (column * cellW), safe.Top + header + (row * cellH), safe.Left + ((column + 1) * cellW), safe.Top + header + ((row + 1) * cellH));
+                Box art = new Box(cell.Left + p.U(4f), cell.Top, cell.Right - p.U(4f), cell.Bottom - label);
+                VolumeViewport view = VolumeViewport.Fit(art, MinU, MinV, MaxU, MaxV);
+                renderer.Begin();
+                SlingshotPhysicsVolumeArt.AddTable(renderer, 0f, TableWidth, TableDepth, Floor);
+                for (int pose = 0; pose < SheetPoses.Length; pose++)
                 {
-                    float cx = columns[column] + (itemW / 2f);
-                    return new Box(cx - (width * cell / 2f), floor - (spec.Height * cell), cx + (width * cell / 2f), floor);
+                    float x = (TableWidth / 8f) * ((2 * pose) + 1);
+                    if (k < kinds)
+                    {
+                        var kind = (PhysicsItemKind)k;
+                        VolumeItem item = VolumeItem.Resting(kind, SheetPoses[pose], x, 0f, 0f, 1.4f);
+                        if (SheetPoses[pose] == PhysicsPose.Turned)
+                        {
+                            PhysicsItemSpec spec = PhysicsItems.Of(kind);
+                            item = item.With(spec.Class == PhysicsClass.Cracks ? 1 : 0, 2, 0f);
+                        }
+
+                        renderer.Add(item);
+                    }
+                    else
+                    {
+                        PhysicsRotation turn = PhysicsRotation.About(0f, 0f, 1f, pose * 0.9f).After(PhysicsRotation.About(1f, 0f, 0f, pose * 0.35f));
+                        SlingshotPhysicsVolumeArt.AddAcorn(renderer, x, 0.42f, 0f, 0.62f, turn);
+                    }
                 }
 
-                int whole = Math.Max(1, spec.Hits);
-                bool tin = spec.Material == PhysicsMaterial.Tin;
-                SlingshotPhysicsArt.Item(p, spec.Kind, whole, At(0), 0f);
-                SlingshotPhysicsArt.Item(p, spec.Kind, spec.Class == PhysicsClass.Cracks ? 1 : whole, At(1), 0f, 0f, tin ? 2 : 0);
-                Box turned = At(2);
-                p.PushRotate(35f, turned.CenterX, turned.CenterY);
-                SlingshotPhysicsArt.Item(p, spec.Kind, whole, turned, 0f, 35f);
-                p.PopTransform();
-                SlingshotPhysicsArt.Item(p, spec.Kind, whole, At(3), 0.6f);
-                for (int d = 0; d < 2; d++)
+                SlingshotPhysicsVolumeArt.Paint(p, renderer.Build(), view);
+                string name = k < kinds ? ((PhysicsItemKind)k).ToString() : "Acorn";
+                p.Text(name, cell.CenterX, cell.Bottom - (label / 2f), T.Caption, C.InkBrown, cell.Width * 0.9f);
+            }
+
+            // The big central structure on the full table.
+            float top = safe.Top + header + (rows * cellH) + p.U(8f);
+            Box stage = new Box(safe.Left, top, safe.Right, safe.Bottom);
+            float floorV = (PhysicsView.FloorY * SheetPitchCos) + (PhysicsView.Front * SheetPitchSin);
+            VolumeViewport full = VolumeViewport.Fit(stage, -0.45f, floorV - 0.5f, PhysicsView.TableWidth + 0.45f, 5.1f);
+            renderer.Begin();
+            SlingshotPhysicsVolumeArt.AddTable(renderer);
+            foreach (VolumeItem item in Structure())
+            {
+                renderer.Add(item);
+            }
+
+            SlingshotPhysicsVolumeArt.AddAcorn(renderer, 2.1f, 3.6f, -0.9f, 0.34f, PhysicsRotation.About(0f, 0f, 1f, 0.4f));
+            VolumeDrawList list = renderer.Build();
+            SlingshotPhysicsVolumeArt.Paint(p, list, full);
+            Expect(list.Count <= 1000, "the structure's seventeen items stay within the volumes' drawing budget (" + list.Count + " commands)");
+
+            // A jar popping on the structure, a can's clank and a boot's landing on the ground in front, a hard knock's dust.
+            float cell1 = full.Scale;
+            (float ju, float jv, _) = PhysicsView.Project(PhysicsView.TableWidth / 2f + 1.27f, 0.52f + 0.48f, 0f);
+            SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Jar, full.X(ju), full.Y(jv), 0.4f, 0.6f, 0.15f, cell1, 11);
+            (float cu, float cv, _) = PhysicsView.Project(0.9f, PhysicsView.FloorY, PhysicsView.Front - 0.6f);
+            SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Can, full.X(cu), full.Y(cv), 0f, 0f, 0.12f, cell1, 12);
+            (float bu, float bv, _) = PhysicsView.Project(7.2f, PhysicsView.FloorY, PhysicsView.Front - 0.5f);
+            SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Boot, full.X(bu), full.Y(bv), 0f, 0f, 0.14f, cell1, 13);
+            (float pu, float pv, _) = PhysicsView.Project(5.95f, 0f, -0.3f);
+            SlingshotPhysicsArt.Puff(p, full.X(pu), full.Y(pv), 0.8f, 0.12f, cell1);
+        }
+
+        private static readonly float SheetPitchCos = (float)Math.Cos(PhysicsView.Pitch), SheetPitchSin = (float)Math.Sin(PhysicsView.Pitch);
+
+        /// <summary>
+        /// A sample big structure in the middle of the table: two mossy posts with a slab between their feet and a long slab over
+        /// their tops, three jars and a honey pot framed inside, a pyramid of six kegs lying end on over the top slab; a cracked crate,
+        /// a twice struck can and a boot in front, a flashing jar.
+        /// </summary>
+        private static IEnumerable<VolumeItem> Structure()
+        {
+            const float middle = PhysicsView.TableWidth / 2f;
+            (float postW, float postH, _) = PhysicsVolumes.Size(PhysicsItemKind.Post);
+            (_, float slabH, _) = PhysicsVolumes.Size(PhysicsItemKind.Slab, 1f);
+            float left = middle - 1.95f, right = middle + 1.95f;
+            yield return VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, left, 0f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, right, 0f);
+            float inner = (right - left) - postW - 0.04f;
+            yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, middle, 0f, 0f, inner);
+            float shelf = slabH;
+            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle - 1.27f, 0f, shelf);
+            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle - 0.45f, 0f, shelf).With(0, 0, 0.55f);
+            yield return VolumeItem.Resting(PhysicsItemKind.HoneyPot, PhysicsPose.Upright, middle + 0.41f, 0.05f, shelf);
+            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle + 1.27f, 0f, shelf);
+            float lintel = postH;
+            yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, middle, 0f, lintel, (right - left) + postW + 0.3f);
+
+            // The pyramid of kegs lying end on (rolling left and right), as the candies of the owner's video.
+            (float kegW, float kegH, _) = PhysicsVolumes.Posed(PhysicsItemKind.Keg, PhysicsPose.LyingZ);
+            float floor = lintel + slabH;
+            for (int row = 0; row < 3; row++)
+            {
+                int count = 3 - row;
+                for (int i = 0; i < count; i++)
                 {
-                    Box slot = new Box(columns[4 + d], rowTop - (cell * 0.2f), columns[4 + d] + debrisW, rowTop + rowH);
-                    p.PushClip(slot);
-                    SlingshotPhysicsArt.Debris(p, spec.Kind, slot.CenterX, floor - (spec.Height * cell / 2f), 0.5f, 0.8f, d == 0 ? 0.15f : 0.4f, cell, 7 + k);
-                    p.PopClip();
+                    float x = middle + ((i - ((count - 1) / 2f)) * kegW);
+                    float y = floor + (kegH / 2f) + (row * kegH * 0.866f);
+                    yield return new VolumeItem(PhysicsItemKind.Keg, x, y, 0f, PhysicsRotation.Of(PhysicsPose.LyingZ));
                 }
             }
 
-            // The one table with a few things on it (at their 3D sizes, seen from the front), a hard landing's puff beside it.
-            PhysicsPiece[] pieces =
-            {
-                new PhysicsPiece(PhysicsItemKind.Apple, 0.45f, 0f), new PhysicsPiece(PhysicsItemKind.Post, 1.2f, 0f), new PhysicsPiece(PhysicsItemKind.Pot, 2.2f, 0f),
-                new PhysicsPiece(PhysicsItemKind.Keg, 3.4f, 0f, PhysicsPose.LyingZ), new PhysicsPiece(PhysicsItemKind.HoneyPot, 4.6f, 0f),
-                new PhysicsPiece(PhysicsItemKind.Post, 5.7f, 0f), new PhysicsPiece(PhysicsItemKind.Ball, 7.3f, 0f),
-                new PhysicsPiece(PhysicsItemKind.Slab, 3.45f, 0f, span: 5.2f),
-                new PhysicsPiece(PhysicsItemKind.Boot, 1.6f, 0f), new PhysicsPiece(PhysicsItemKind.Cup, 2.5f, 0f), new PhysicsPiece(PhysicsItemKind.Birdhouse, 3.5f, 0f),
-                new PhysicsPiece(PhysicsItemKind.WateringCan, 4.75f, 0f), new PhysicsPiece(PhysicsItemKind.Yarn, 5.7f, 0f),
-            };
-            float tableCell = Math.Min(cell * 0.95f, (safe.Width * 0.86f) / PhysicsView.TableWidth);
-            float left = safe.CenterX - (tableCell * PhysicsView.TableWidth / 2f);
-            float floorY = safe.Bottom - (cell * 0.2f);
-            float tableTop = floorY - (tableCell * 1.25f);
-            Box board = new Box(left - (tableCell * 0.18f), tableTop, left + (tableCell * PhysicsView.TableWidth) + (tableCell * 0.18f), tableTop + (tableCell * 0.25f));
-            SlingshotPhysicsArt.Table(p, board, floorY, tableCell);
-            foreach (PhysicsPlacement placed in PhysicsItems.Place(pieces))
-            {
-                float cx = left + (placed.X * tableCell), cy = tableTop - (placed.Y * tableCell);
-                SlingshotPhysicsArt.Item(p, placed.Kind, Math.Max(1, PhysicsItems.Of(placed.Kind).Hits), Box.FromCenter(cx, cy, placed.Width * tableCell, placed.Height * tableCell), 0f);
-            }
-
-            SlingshotPhysicsArt.Puff(p, board.Right + (tableCell * 0.1f), floorY, 1f, 0.12f, tableCell);
-            SlingshotPhysicsArt.Puff(p, board.Left - (tableCell * 0.1f), floorY, 0.5f, 0.22f, tableCell);
+            yield return VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, 0.95f, -0.55f).With(1, 0, 0f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, 6.75f, -0.75f).With(0, 2, 0f);
+            yield return new VolumeItem(PhysicsItemKind.Boot, 7.3f, PhysicsVolumes.Size(PhysicsItemKind.Boot).Height / 2f, 0.35f, PhysicsRotation.About(0f, 1f, 0f, -0.5f));
         }
     }
 }

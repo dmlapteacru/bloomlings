@@ -117,9 +117,20 @@ namespace Bloomlings.Client.UI.Design
         public static IEnumerable<DebrisPiece> Pieces(PhysicsBreak style, int seed, float since, float vx, float vy, float width = 0.6f, float height = 0.6f)
         {
             var pieces = new List<DebrisPiece>();
+            Fill(pieces, style, seed, since, vx, vy, width, height);
+            return pieces;
+        }
+
+        /// <summary>
+        /// <see cref="Pieces"/> into a list the page keeps (cleared first), so a frame's debris builds nothing new: the same
+        /// pieces in the same order.
+        /// </summary>
+        public static void Fill(List<DebrisPiece> pieces, PhysicsBreak style, int seed, float since, float vx, float vy, float width = 0.6f, float height = 0.6f)
+        {
+            pieces.Clear();
             if (since < 0f || since > DebrisSeconds || float.IsNaN(since))
             {
-                return pieces;
+                return;
             }
 
             float ix = vx * Inherit, iy = vy * Inherit;
@@ -151,8 +162,6 @@ namespace Bloomlings.Client.UI.Design
                     Thud(pieces, seed, since, w);
                     break;
             }
-
-            return pieces;
         }
 
         /// <summary>Small sharp shards over the place it stood, dropping and glinting as they turn, and a sparkle or two.</summary>
