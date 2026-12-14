@@ -32,15 +32,24 @@ numbers are held by `SlingshotPhysicsGameTests` (`EveryStage_IsClearedByTheBots_
 Designing a stage (2026-12-14, the big central structures): a new player's acorns are about two shots before something
 big comes down plus one for every thing that is left alone on the table afterwards. A thing in the front row costs almost
 a whole acorn, a thing lying under a slab or a mossy stone left on the table about half of one, the things of a pyramid on
-the slab and what stands on it almost nothing (they leave with the slab or break as they land). So a stage puts most of
-its things up on the slab, at most one in the front row, and what never breaks up high, where it falls off the back. A
+the slab and what stands on it almost nothing (they leave with the slab or break as they land). So the morning's stages
+put most of their things up on the slab, at most one in the front row (the dense tables below add a lower storey), and what
+never breaks up high, where it falls off the back. A
 pyramid of things lying end on stands still only with its rows touching and a stop touching each end of its bottom row
 (kegs also stand on stone without stops).
 
-The stones and bricks (the owner's word of 2026-12-14: "round; jars of different sizes, stones, bricks"): a new player's
-acorns grow by about half an acorn for every thing on a stage, so the stages keep to about fifteen. A struck big stone is a
-good wedge for a pyramid (it is pushed back and the pyramid rolls apart, as a popped bottle lets it); a stone on a flat top
-(a cup, a brick) crowns a stack. A brick takes two hits and never rolls, so a brick left on the table costs more than most:
-bricks stand where a collapse takes them along (shelves between cups, a course under a plank, a brick on end at a slab's
-end or beside the boulder), never as a slab's support (a brick pier under a slab or a plank holds on when its neighbours
-go, and costs an acorn a brick). `--first` shows which strikes take the most at once.
+The stones and bricks (the owner's word of 2026-12-14: "round; jars of different sizes, stones, bricks"): a struck big stone
+is a good wedge for a pyramid (it is pushed back and the pyramid rolls apart, as a popped bottle lets it); a stone on a flat
+top (a cup, a brick) crowns a stack. A brick takes two hits and never rolls, so a brick left alone on the table costs two
+acorns: bricks stand where a collapse takes them along (shelves between cups, a brick on end at a slab's end).
+
+The dense tables (the owner's word of 2026-12-14, evening: every kind on some table, the things packed tighter table by
+table so that three acorns never clear one, about ten at most): the big structure on the slab stays (one good shot still
+brings it down), and a lower storey under and in front of the slab holds the rest, each thing of it about an acorn for every
+bot: small jars lying end on under the slab, a front row of one thing on the first table to five packed side by side on the
+fifth. Only what breaks stands under a slab: a slab that comes down on tin or rubber pins it for good (cans under the slab
+once cost the casual bot 33 acorns). A thing on top of the structure costs the casual bot about a third of an acorn and the
+simple bot nothing, a thing in the lower storey an acorn each, so the casual bot stays about two to three acorns over the
+simple one; a front row packed tight costs more than the same things spread (a shoved thing drags its neighbours). The
+numbers of 2026-12-14: simple 4, 5, 6, 7, 8, 9; greedy at least 4 on every table; casual 8.7 to 11.7 a table, 61.8 in all,
+which the physics game's 75 starting acorns cover with a fifth to spare. `--first` shows which strikes take the most at once.
