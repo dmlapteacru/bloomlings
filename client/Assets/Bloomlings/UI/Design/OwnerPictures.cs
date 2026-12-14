@@ -82,6 +82,20 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's blue round info button (2026-12-12), in the Decor folder: kept for a later info place, drawn nowhere yet.</summary>
         public const string InfoRound = "info-round";
 
+        /// <summary>
+        /// The owner's animation of Twig shooting his slingshot on Slingshot+'s page (the owner's word of 2026-12-14;
+        /// <see cref="TwigSlingAnimation"/>), in the Decor folder: the frames <see cref="TwigSlingFrame"/> (PNG, frame 0 Twig at
+        /// rest) and <see cref="TwigSlingData"/> beside them. The drawn stand-in (Twig's stock frame and a drawn band) shows
+        /// while the data or any frame is missing.
+        /// </summary>
+        public const string TwigSling = "twig-sling";
+
+        /// <summary>The animation's numbers beside its frames (<c>twig-sling.json</c>, <see cref="TwigSlingAnimation.Parse"/>).</summary>
+        public const string TwigSlingData = TwigSling + ".json";
+
+        /// <summary>A frame of Twig's slingshot animation: <c>twig-sling.00</c>, <c>twig-sling.01</c>, … (two digits, from 0).</summary>
+        public static string TwigSlingFrame(int index) => TwigSling + "." + index.ToString("00", System.Globalization.CultureInfo.InvariantCulture);
+
         /// <summary>The booster ids with an icon picture (D1 to D4).</summary>
         public static readonly string[] Boosters = { "extra_slot", "shuffle", "return", "bloom_burst" };
 
@@ -167,6 +181,7 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith("nav-", System.StringComparison.Ordinal) => "icon.nav." + picture.Substring("nav-".Length),
             _ when picture.StartsWith("promo-noads-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.NoAds),
             _ when picture.StartsWith("promo-daily-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.Daily),
+            _ when picture.StartsWith(TwigSling + ".", System.StringComparison.Ordinal) => "ui.minigame.twig",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };
 

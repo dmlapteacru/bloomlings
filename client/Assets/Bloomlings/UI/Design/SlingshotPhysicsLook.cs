@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using Bloomlings.Client.Meta.MiniGames;
 
 namespace Bloomlings.Client.UI.Design
@@ -11,18 +13,34 @@ namespace Bloomlings.Client.UI.Design
     /// perspective): the table across the page's width in its upper middle with room over it for the tallest stage and a
     /// little sky, the garden's ground in front of and under it where what falls lands, and on the page's bottom Twig at the
     /// left, the slingshot in the middle and the stage's reward at the right. One <see cref="VolumeViewport"/> (<see cref="View"/>)
-    /// maps the view plane (U along the table, V up; cells) to the page; a tap or a pull aims at a point of it. It also holds
-    /// the pull and the point it aims at, the acorn's flight into the scene and its drop after the strike, what falls behind
-    /// the table fading out of sight, the page's shake and the combo's pop. It knows nothing of the physics library (the game,
-    /// <c>SlingshotPhysicsGame</c>, does).
+    /// maps the view plane (U along the table, V up; cells) to the page; a tap on a thing aims at a point of it, and Twig's
+    /// wind-up shoots there (the owner's word of 2026-12-14: no pull, only a tap; <see cref="SlingshotWindUp"/>). It also
+    /// holds the wind-up's band (<see cref="Draw"/>) and where the owner's frames of Twig with his slingshot stand
+    /// (<see cref="TwigFrameBox"/>, <see cref="TwigSlingAnimation"/>), the acorn's flight into the scene and its drop after
+    /// the strike, what falls behind the table fading out of sight, the page's shake and the combo's pop. It knows nothing of
+    /// the physics library (the game, <c>SlingshotPhysicsGame</c>, does).
     /// </summary>
     public static class SlingshotPhysicsLook
     {
-        /// <summary>The longest pull across and down (cells; a longer drag holds there) and the shortest that shoots (a shorter one lets go).</summary>
-        public const float MaxPull = 1.7f, MinPull = 0.3f;
+        /// <summary>
+        /// The wind-up of a shot while the owner's frames of Twig are missing (the owner's word of 2026-12-14: the player only
+        /// taps a thing, Twig pulls the slingshot and the acorn flies out): the seconds from the tap to the release, when the
+        /// acorn leaves the pouch, and the band's snap forward after it, past the fork and back to rest. With the owner's frames
+        /// their own times rule (<see cref="TwigSlingAnimation"/>).
+        /// </summary>
+        public const float WindUpSeconds = 0.4f, SnapSeconds = 0.18f;
 
-        /// <summary>The aim's dotted arc: its dots from the pouch to the point it aims at.</summary>
-        public const int AimDots = 9;
+        /// <summary>
+        /// How far the drawn pouch goes back by the release (cells on the page): down toward the viewer and a little across
+        /// toward Twig at the left, as the owner's template pulls it (product/previews/slingshot-skins-2026-12-14/templates).
+        /// </summary>
+        public const float DrawDown = 1.05f, DrawAcross = 0.15f;
+
+        /// <summary>The share of the wind-up the band takes to reach its full draw; it holds still there until the release.</summary>
+        public const float DrawShare = 0.85f;
+
+        /// <summary>The ring on the tapped point while Twig winds up: its radius at the tap and at the release (cells), and how fast it fades in (seconds).</summary>
+        public const float AimRingFrom = 0.34f, AimRingTo = 0.22f, AimRingFadeIn = 0.08f;
 
         /// <summary>The acorn's pop where it hit, and the wait after the last break before the cleared card.</summary>
         public const float PopSeconds = 0.35f, ClearedDelay = 0.7f;
@@ -56,17 +74,6 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The pouch under the table's middle (the game's <c>PouchX</c>): the slingshot stands under the table's middle on every phone.</summary>
         public const float PouchX = PhysicsView.Mid;
-
-        /// <summary>
-        /// Where the aim starts (a height of the view plane under the table's front edge, over the table's middle) and how far
-        /// into the scene a pull aims: the opposite way from there, <see cref="AimReach"/> cells of the view plane up for a cell of pull down and
-        /// <see cref="AimReachU"/> cells across for a cell of pull across (the pull held in a square of <see cref="MaxPull"/>),
-        /// so the shortest pull that shoots reaches the table's front edge, the longest over the tallest stage, and a pull across
-        /// both ends of the table.
-        /// </summary>
-        public const float AimBaseV = -1.6f;
-
-        public const float AimReach = (SkyTop - AimBaseV) / MaxPull, AimReachU = ((TableWidth / 2f) + 0.5f) / MaxPull;
 
         /// <summary>The page's shake: the knocks that move it, how long one shakes, how far a hard one moves it (cells), how fast it trembles.</summary>
         public const float ShakeFrom = 4f, ShakeSeconds = 0.32f, ShakeCells = 0.09f, ShakeHertz = 26f;
@@ -141,7 +148,7 @@ namespace Bloomlings.Client.UI.Design
             return ToScreen(r, pu, pv);
         }
 
-        /// <summary>The pouch at rest on the page, as a view-plane point: where every acorn starts and every pull is measured from.</summary>
+        /// <summary>The pouch at rest on the page, as a view-plane point (the drawn stand-in's band is drawn back from it).</summary>
         public static (float X, float Y) Pouch(SlingshotRegions r)
         {
             (float px, float py) = SlingshotLook.Pouch(r.Sling, 0f);
@@ -149,28 +156,70 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// The pull of a finger at (<paramref name="fingerX"/>, <paramref name="fingerY"/>) on the page: the pouch pulled there
-        /// (held within <see cref="MaxPull"/> across and down, on the page), the view-plane point it aims at (the opposite way
-        /// from the table's middle at <see cref="AimBaseV"/>, <see cref="AimReachU"/> and <see cref="AimReach"/> times as far,
-        /// held over the table and under the sky), its strength (0–1) and whether it is long enough to shoot.
+        /// The drawn stand-in's band <paramref name="since"/> seconds after the tap, as its draw: 0 at rest, easing in to 1 by
+        /// <see cref="DrawShare"/> of <see cref="WindUpSeconds"/> and held there until the release; then it snaps forward past
+        /// the fork (below 0, a damped swing) and settles back to rest by <see cref="SnapSeconds"/> after the release. 0 before a
+        /// tap (a negative time) and after the snap.
         /// </summary>
-        public static (float PouchX, float PouchY, float TargetX, float TargetY, float Strength, bool Shoots) Pull(SlingshotRegions r, float fingerX, float fingerY)
+        public static float Draw(float since)
         {
-            (float ox, float oy) = Pouch(r);
-            (float fx, float fy) = ToWorld(r, fingerX, fingerY);
-            float dx = Math.Max(-MaxPull, Math.Min(MaxPull, fx - ox)), dy = Math.Max(-MaxPull, Math.Min(MaxPull, fy - oy));
-            float length = (float)Math.Sqrt((dx * dx) + (dy * dy));
-            float tx = Math.Max(-0.5f, Math.Min(TableWidth + 0.5f, PouchX - (dx * AimReachU)));
-            float ty = Math.Max(AimBaseV - 0.1f, Math.Min(SkyTop, AimBaseV - (dy * AimReach)));
-            (float px, float py) = ToScreen(r, ox + dx, oy + dy);
-            return (px, py, tx, ty, Math.Max(Math.Abs(dx), Math.Abs(dy)) / MaxPull, length >= MinPull);
+            if (!(since > 0f) || since >= WindUpSeconds + SnapSeconds)
+            {
+                return 0f;
+            }
+
+            if (since < WindUpSeconds)
+            {
+                float t = Math.Min(1f, since / (WindUpSeconds * DrawShare));
+                return t * t * (3f - (2f * t));
+            }
+
+            float s = (since - WindUpSeconds) / SnapSeconds;
+            float k = 1f - s;
+            return k * k * k * (float)Math.Cos(2.5 * Math.PI * s);
         }
 
-        /// <summary>The finger point whose pull aims at the view-plane point (tx, ty) (tests and the preview).</summary>
-        public static (float X, float Y) FingerFor(SlingshotRegions r, float tx, float ty)
+        /// <summary>The drawn pouch at a draw (<see cref="Draw"/>) on the page, in pixels: from rest, down and a little toward Twig.</summary>
+        public static (float X, float Y) DrawnPouch(SlingshotRegions r, float draw)
         {
-            (float ox, float oy) = Pouch(r);
-            return ToScreen(r, ox + ((PouchX - tx) / AimReachU), oy + ((AimBaseV - ty) / AimReach));
+            (float x, float y) = SlingshotLook.Pouch(r.Sling, 0f);
+            return (x - (DrawAcross * draw * r.Cell), y + (DrawDown * draw * r.Cell));
+        }
+
+        /// <summary>
+        /// Where the owner's frames of Twig with his slingshot stand on the page (<see cref="TwigSlingAnimation"/>): their whole
+        /// canvas at the template's scale (<see cref="TwigSlingAnimation.CanvasCell"/> px a cell), its feet line on the page's
+        /// bottom line (<see cref="Floor"/>) and the release frame's pouch over the slingshot's place, under the table's middle
+        /// (where the game's acorn way starts).
+        /// </summary>
+        public static Box TwigFrameBox(SlingshotRegions r, TwigSlingAnimation twig)
+        {
+            float k = r.Cell / TwigSlingAnimation.CanvasCell;
+            float left = r.Sling.CenterX - (twig.PouchX * k), top = Floor(r) - (twig.FeetY * k);
+            return new Box(left, top, left + (TwigSlingAnimation.CanvasWidth * k), top + (TwigSlingAnimation.CanvasHeight * k));
+        }
+
+        /// <summary>
+        /// Where the acorn leaves the pouch at the release, on the page (pixels): the pouch point of the owner's release frame
+        /// when there are frames, else the drawn stand-in's pouch at its full draw.
+        /// </summary>
+        public static (float X, float Y) ReleasePouch(SlingshotRegions r, TwigSlingAnimation? twig)
+        {
+            if (twig == null)
+            {
+                return DrawnPouch(r, 1f);
+            }
+
+            Box box = TwigFrameBox(r, twig);
+            float k = r.Cell / TwigSlingAnimation.CanvasCell;
+            return (box.Left + (twig.PouchX * k), box.Top + (twig.PouchY * k));
+        }
+
+        /// <summary>The ring on the tapped point at a share (0–1) of the wind-up, <paramref name="since"/> seconds after the tap: its radius (cells) and alpha.</summary>
+        public static (float Radius, float Alpha) AimRing(float share, float since)
+        {
+            share = Math.Max(0f, Math.Min(1f, share));
+            return (AimRingFrom + ((AimRingTo - AimRingFrom) * share), Math.Max(0f, Math.Min(1f, since / AimRingFadeIn)));
         }
 
         /// <summary>
@@ -345,18 +394,6 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// Where a finger takes the band: round the slingshot on the page's bottom, between Twig and the reward, from a little
-        /// over the slingshot to the page's bottom. A drag that starts here aims; one that starts over the table is a tap.
-        /// </summary>
-        public static Box PullArea(SlingshotRegions r)
-        {
-            float half = Math.Max(r.Sling.Width * 1.2f, r.Cell * 1.4f);
-            float left = Math.Max(r.Hero.Right, r.Sling.CenterX - half), right = Math.Min(r.Reward.Left, r.Sling.CenterX + half);
-            float top = Math.Max(ShelvesArea(r).Bottom + (r.Cell * 0.1f), r.Sling.Top - (r.Cell * 0.8f));
-            return new Box(left, top, right, r.Hint.Bottom);
-        }
-
-        /// <summary>
         /// The garden's ground on the page (the owner's storyboard's patch of earth in front of the table): its lawn's top (the
         /// horizon behind the table, <see cref="HorizonV"/>), and the patch of soil round the table's feet where what falls
         /// lands, an ellipse (its middle and half axes) from under the table to well in front of it, a little wider than the
@@ -435,6 +472,217 @@ namespace Bloomlings.Client.UI.Design
             float scale = grow < 1f ? 0.4f + (0.8f * grow) : 1f + (0.2f * (float)Math.Exp(-(since - 0.16f) * 14f));
             float alpha = t < 0.7f ? 1f : 1f - ((t - 0.7f) / 0.3f);
             return (scale, alpha, 0.5f * t);
+        }
+    }
+
+    /// <summary>
+    /// A shot's wind-up on the page's clock (Slingshot+ since the owner's word of 2026-12-14: the player taps a thing on the
+    /// table, Twig winds up and the acorn flies to it; nobody pulls the band): a tap picks the view-plane point and starts the
+    /// wind-up, and the shot is due at the release (<see cref="ReleaseSeconds"/> after the tap: the owner's release frame,
+    /// else <see cref="SlingshotPhysicsLook.WindUpSeconds"/>), when the host fires it at that same point. A tap does nothing
+    /// while the world is busy with a shot, or while a wind-up or Twig's motion after it (<see cref="Seconds"/>) plays.
+    /// Twig's frame and the drawn band at a moment come from here too (<see cref="Frame"/>, <see cref="Draw"/>). Engine-free.
+    /// </summary>
+    public sealed class SlingshotWindUp
+    {
+        private float _tappedAt = float.NaN;
+
+        /// <param name="animation">The owner's frames of Twig with his slingshot, or null for the drawn stand-in.</param>
+        public SlingshotWindUp(TwigSlingAnimation? animation = null)
+        {
+            Animation = animation;
+        }
+
+        /// <summary>The owner's frames of Twig with his slingshot (null: the drawn stand-in, Twig's stock frame and a drawn band).</summary>
+        public TwigSlingAnimation? Animation { get; }
+
+        /// <summary>From the tap to the release, when the acorn leaves the pouch (seconds).</summary>
+        public float ReleaseSeconds => Animation?.ReleaseSeconds ?? SlingshotPhysicsLook.WindUpSeconds;
+
+        /// <summary>From the tap to the end of Twig's motion: the owner's last frame, or the drawn band's snap back to rest.</summary>
+        public float Seconds => Animation?.Seconds ?? (SlingshotPhysicsLook.WindUpSeconds + SlingshotPhysicsLook.SnapSeconds);
+
+        /// <summary>The tapped view-plane point while the wind-up runs (null: none, or it has been released).</summary>
+        public (float U, float V)? Target { get; private set; }
+
+        /// <summary>Whether a wind-up runs: tapped, not yet released.</summary>
+        public bool Winding => Target != null;
+
+        /// <summary>The page's clock at the release of the wind-up that runs or ran last (NaN before the first tap).</summary>
+        public float ReleaseAt => _tappedAt + ReleaseSeconds;
+
+        /// <summary>Seconds since the last tap that started a wind-up, at the page's clock <paramref name="now"/> (−1 before the first).</summary>
+        public float Since(float now) => float.IsNaN(_tappedAt) ? -1f : now - _tappedAt;
+
+        /// <summary>Whether a wind-up or Twig's motion after its release still plays at <paramref name="now"/>.</summary>
+        public bool Playing(float now)
+        {
+            float since = Since(now);
+            return Winding || (since >= 0f && !TwigSlingAnimation.Reached(since, Seconds));
+        }
+
+        /// <summary>
+        /// A tap on the view-plane point (<paramref name="u"/>, <paramref name="v"/>) at the page's clock
+        /// <paramref name="now"/>: starts the wind-up and keeps the point, unless the world is <paramref name="busy"/> (a shot
+        /// running, the table cleared) or a wind-up still plays; then it does nothing. Whether it started one.
+        /// </summary>
+        public bool Tap(float u, float v, float now, bool busy)
+        {
+            if (busy || Playing(now) || !float.IsFinite(u) || !float.IsFinite(v) || !float.IsFinite(now))
+            {
+                return false;
+            }
+
+            _tappedAt = now;
+            Target = (u, v);
+            return true;
+        }
+
+        /// <summary>Whether the wind-up's release has come at <paramref name="now"/>: the shot is due.</summary>
+        public bool Due(float now) => Winding && TwigSlingAnimation.Reached(Since(now), ReleaseSeconds);
+
+        /// <summary>The release: the tapped point, which the host fires at, once the shot is due (else null); the wind-up then ends and Twig's motion plays on.</summary>
+        public (float U, float V)? Release(float now)
+        {
+            if (!Due(now))
+            {
+                return null;
+            }
+
+            (float U, float V)? target = Target;
+            Target = null;
+            return target;
+        }
+
+        /// <summary>Forgets the wind-up (a new table, a restart): no point, Twig at rest.</summary>
+        public void Reset()
+        {
+            _tappedAt = float.NaN;
+            Target = null;
+        }
+
+        /// <summary>The owner's frame to show at <paramref name="now"/>: the frames from the first after a tap, frame 0 at rest (always 0 without the owner's frames).</summary>
+        public int Frame(float now) => Animation?.FrameAt(Since(now)) ?? 0;
+
+        /// <summary>The drawn stand-in's band at <paramref name="now"/> (<see cref="SlingshotPhysicsLook.Draw"/>).</summary>
+        public float Draw(float now) => SlingshotPhysicsLook.Draw(Since(now));
+    }
+
+    /// <summary>
+    /// The owner's animation of Twig shooting his slingshot (the owner's word of 2026-12-14: "later I can make a separate
+    /// animation of Twig pulling the slingshot"), a drop-in for the page's drawn stand-in: PNG frames
+    /// <c>twig-sling.00.png</c>, <c>twig-sling.01.png</c>, … (<see cref="OwnerPictures.TwigSlingFrame"/>, in the Decor folder)
+    /// on one canvas of <see cref="CanvasWidth"/> × <see cref="CanvasHeight"/> px (the template's, <see cref="CanvasCell"/> px a
+    /// cell of the page) with Twig's feet on one line, and beside them <c>twig-sling.json</c>
+    /// (<see cref="OwnerPictures.TwigSlingData"/>, read by <see cref="Parse"/>): the frame count, the frames a second, the
+    /// release frame and its pouch point, and the feet line. Frame 0 is Twig at rest, shown between shots; a tap plays the
+    /// frames from the first, and at the release frame the game's own acorn leaves its pouch point for the tapped thing (the
+    /// later frames show an empty pouch). The frames may draw the band, the pouch and the acorn themselves: the game draws
+    /// none of them over the frames. product/previews/slingshot-skins-2026-12-14/templates/README.md. Engine-free.
+    /// </summary>
+    public sealed class TwigSlingAnimation
+    {
+        /// <summary>The frames' canvas (px) and its scale: <see cref="CanvasCell"/> px of it are one cell of the page.</summary>
+        public const float CanvasWidth = 1120f, CanvasHeight = 1200f, CanvasCell = 359f;
+
+        /// <summary>The most frames an animation has (two digits in their names), and the most frames a second.</summary>
+        public const int MaxFrames = 100, MaxFps = 60;
+
+        /// <summary>The slack of a moment on the page's clock (seconds): a time read back from a later clock reading counts as reached within it.</summary>
+        public const float Slack = 1e-4f;
+
+        private static readonly Regex Field = new Regex("\"(\\w+)\"\\s*:\\s*(-?[0-9]+(?:\\.[0-9]+)?)", RegexOptions.CultureInvariant);
+
+        /// <exception cref="ArgumentException">A value out of its range (<see cref="Parse"/> gives null instead).</exception>
+        public TwigSlingAnimation(int frames, float fps, int releaseFrame, float pouchX, float pouchY, float feetY)
+        {
+            if (frames < 1 || frames > MaxFrames || !(fps > 0f) || fps > MaxFps || releaseFrame < 0 || releaseFrame >= frames
+                || !(pouchX >= 0f) || pouchX > CanvasWidth || !(pouchY >= 0f) || pouchY > CanvasHeight
+                || !(feetY > 0f) || feetY > CanvasHeight || pouchY > feetY)
+            {
+                throw new ArgumentException("Not an animation of Twig with his slingshot: " + frames + " frames at " + fps + " fps, release " + releaseFrame + ", pouch (" + pouchX + ", " + pouchY + "), feet " + feetY + ".");
+            }
+
+            Frames = frames;
+            Fps = fps;
+            ReleaseFrame = releaseFrame;
+            PouchX = pouchX;
+            PouchY = pouchY;
+            FeetY = feetY;
+        }
+
+        /// <summary>How many frames, from <c>twig-sling.00</c>.</summary>
+        public int Frames { get; }
+
+        /// <summary>The frames a second.</summary>
+        public float Fps { get; }
+
+        /// <summary>The frame at which the acorn leaves the pouch (from 0).</summary>
+        public int ReleaseFrame { get; }
+
+        /// <summary>The pouch's middle on the release frame, in the canvas's px from its top-left: where the game's acorn starts.</summary>
+        public float PouchX { get; }
+
+        public float PouchY { get; }
+
+        /// <summary>The feet line on the canvas (px from its top), the same on every frame: it stands on the page's bottom line.</summary>
+        public float FeetY { get; }
+
+        /// <summary>From the first frame to the release frame's start (seconds): the wind-up.</summary>
+        public float ReleaseSeconds => ReleaseFrame / Fps;
+
+        /// <summary>The whole animation (seconds); after it Twig rests on frame 0.</summary>
+        public float Seconds => Frames / Fps;
+
+        /// <summary>The frame <paramref name="since"/> seconds after the tap: each for 1 / <see cref="Fps"/> from the first, frame 0 before the tap and after the last.</summary>
+        public int FrameAt(float since)
+        {
+            if (!(since >= 0f) || Reached(since, Seconds))
+            {
+                return 0;
+            }
+
+            // With the clock's slack, so the release frame's own time shows the release frame.
+            return Math.Min(Frames - 1, (int)Math.Floor((since + Slack) * Fps));
+        }
+
+        /// <summary>Whether <paramref name="since"/> has reached the moment <paramref name="at"/>, within <see cref="Slack"/>.</summary>
+        public static bool Reached(float since, float at) => since + Slack >= at;
+
+        /// <summary>
+        /// The animation from its <c>twig-sling.json</c>: one object with the numbers <c>frames</c>, <c>fps</c>,
+        /// <c>releaseFrame</c>, <c>pouchX</c>, <c>pouchY</c> and <c>feetY</c> (px on the canvas); other fields are ignored.
+        /// Null when the text is missing, a field is missing or out of range: the page then keeps its drawn stand-in.
+        /// </summary>
+        public static TwigSlingAnimation? Parse(string? json)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return null;
+            }
+
+            var values = new Dictionary<string, float>(StringComparer.Ordinal);
+            foreach (Match m in Field.Matches(json))
+            {
+                values[m.Groups[1].Value] = float.Parse(m.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture);
+            }
+
+            if (!values.TryGetValue("frames", out float frames) || !values.TryGetValue("fps", out float fps)
+                || !values.TryGetValue("releaseFrame", out float release) || !values.TryGetValue("pouchX", out float pouchX)
+                || !values.TryGetValue("pouchY", out float pouchY) || !values.TryGetValue("feetY", out float feetY)
+                || frames != Math.Floor(frames) || release != Math.Floor(release))
+            {
+                return null;
+            }
+
+            try
+            {
+                return new TwigSlingAnimation((int)frames, fps, (int)release, pouchX, pouchY, feetY);
+            }
+            catch (ArgumentException)
+            {
+                return null;
+            }
         }
     }
 }

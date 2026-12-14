@@ -11,8 +11,9 @@ namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
     /// Twig's Slingshot+ (the owner's comparison prototype of 2026-12-13, in 3D volumes laid out like the owner's storyboard
-    /// since 2026-12-14; frames 367–372, 374–375): Home with both slingshot bubbles, the first table as placed, a pull with its
-    /// dotted arc into the scene and the cross on an item, the acorn striking a jar (its flash and shards), the third table
+    /// since 2026-12-14; frames 367–372, 374–375): Home with both slingshot bubbles, the first table as placed, a tap's wind-up
+    /// (the band drawn back, the ring on the tapped jar; the owner's word of 2026-12-14: no pull), the acorn striking a jar
+    /// after the release (its flash and shards), the third table
     /// caving in mid-shot with something going off the table's back, the first table cleared, the last table as placed, and
     /// a big collapse on it mid-shot with its combo. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs). The mid-shot frames
     /// pick their shot on a fresh copy of the stage (every item's visible middle tried, the best show kept), then play it on
@@ -122,29 +123,30 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGame), "it opens again, and not the other one");
             });
 
-            yield return new Fixture(369, "slingshot-physics-aim", "Twig's Slingshot+: the band pulled back, the dotted arc flying into the scene to the cross on the lowest jar in sight", (p, data) =>
+            yield return new Fixture(369, "slingshot-physics-windup", "Twig's Slingshot+: a tap on the lowest jar in sight, Twig winding up mid-pull (the band drawn back toward him) and the ring closing in on the jar", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
-                SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
+                SlingshotPhysicsSession s = app.SlingshotPhysics;
+                SlingshotPhysicsGame game = s.Game;
                 (PhysicsItem target, float tu, float tv) = Foot(game);
-                Expect(game.ItemAt(tu, tv)?.Item == target, "the aim's point is on the stack's foot");
+                Expect(game.ItemAt(tu, tv)?.Item == target, "the tapped point is on the stack's foot");
                 (float rx, float ry) = SlingshotLook.Pouch(r.Sling, 0f);
                 Tap(p, Box.FromCenter(rx, ry + (r.Cell * 0.8f), 2f, 2f));
                 Run(app, p, 0.1f);
-                Expect(!game.Busy && game.Acorns == SlingshotGame.StartAcorns, "a tap round the slingshot never shoots");
-                (float fx, float fy) = SlingshotPhysicsLook.FingerFor(r, tu, tv);
-                var aim = SlingshotPhysicsLook.Pull(r, fx, fy);
-                Expect(aim.Shoots && Math.Abs(aim.TargetX - tu) < 1e-3f && Math.Abs(aim.TargetY - tv) < 1e-3f, "the finger's pull aims at the point");
-                p.TouchDown(rx, ry);
-                for (int i = 1; i <= 6; i++)
-                {
-                    p.TouchMove(rx + ((fx - rx) * i / 6f), ry + ((fy - ry) * i / 6f));
-                    Run(app, p, 0.04f);
-                }
-
-                Expect(app.SlingshotPhysics.Aim != null, "the finger holds the band");
-                Expect(!game.Busy && game.Acorns == SlingshotGame.StartAcorns, "nothing is shot while the band is held");
+                Expect(!s.WindUp.Winding && !game.Busy && game.Acorns == SlingshotGame.StartAcorns, "a tap on the slingshot, on nothing, does nothing");
+                (float x, float y) = SlingshotPhysicsLook.ToScreen(r, tu, tv);
+                Tap(p, Box.FromCenter(x, y, 2f, 2f));
+                Expect(s.WindUp.Winding && !game.Busy && game.Acorns == SlingshotGame.StartAcorns, "the tap starts Twig's wind-up; nothing flies yet");
+                Run(app, p, s.WindUp.ReleaseSeconds * 0.3f);
+                (float ox, float oy) = SlingshotPhysicsLook.ToScreen(r, PhysicsView.Mid + 1.5f, 1f);
+                Tap(p, Box.FromCenter(x, y, 2f, 2f));
+                Tap(p, Box.FromCenter(ox, oy, 2f, 2f));
+                Expect(s.WindUp.Target is (float wu, float wv) && Math.Abs(wu - tu) < 1e-4f && Math.Abs(wv - tv) < 1e-4f, "taps during the wind-up do nothing");
+                Run(app, p, s.WindUp.ReleaseSeconds * 0.35f);
+                float draw = s.WindUp.Draw(app.Now);
+                Expect(s.WindUp.Winding && !game.Busy && game.Acorns == SlingshotGame.StartAcorns, "still winding up, nothing shot");
+                Expect(s.WindUp.Animation != null || (draw > 0.3f && draw < 0.95f), "the band mid-pull (" + draw + ")");
             });
 
             yield return new Fixture(370, "slingshot-physics-hit", "Twig's Slingshot+: a tap on the lowest jar in sight, the acorn strikes it, its flash and its shards popping in place", (p, data) =>
@@ -155,8 +157,10 @@ namespace Bloomlings.Playtest.Preview
                 (PhysicsItem target, float tu, float tv) = Foot(game);
                 (float x, float y) = SlingshotPhysicsLook.ToScreen(r, tu, tv);
                 Tap(p, Box.FromCenter(x, y, 2f, 2f));
-                Expect(game.Busy && game.Acorns == SlingshotGame.StartAcorns - 1, "the tap shoots one acorn");
-                Run(app, p, SlingshotPhysicsGame.FlightSeconds * 0.55f);
+                SlingshotWindUp windUp = app.SlingshotPhysics.WindUp;
+                Expect(windUp.Winding && !game.Busy && game.Acorns == SlingshotGame.StartAcorns, "the tap starts Twig's wind-up");
+                Run(app, p, windUp.ReleaseSeconds + (SlingshotPhysicsGame.FlightSeconds * 0.4f));
+                Expect(!windUp.Winding && game.Busy && game.Acorns == SlingshotGame.StartAcorns - 1, "at the release one acorn flies");
                 Expect(game.Strike is { Struck: false }, "the acorn is on its way into the scene");
                 RunPastHit(app, p, 0.16f);
                 Expect(game.StruckId == target.Id && game.Hits.Count > 0 && game.Hits[0].Id == target.Id, "the acorn strikes the item it was aimed at");
@@ -197,8 +201,8 @@ namespace Bloomlings.Playtest.Preview
                     (float lu, float lv) = SlingshotPhysicsBot.Visible(game, last, 0f, 0f) ?? SlingshotPhysicsBot.Simple(game);
                     (float lx, float ly) = SlingshotPhysicsLook.ToScreen(r, lu, lv);
                     Tap(p, Box.FromCenter(lx, ly, 2f, 2f));
-                    Expect(game.Busy, "a tap on the item shoots at it");
-                    for (int f = 0; f < 500 && game.Busy; f++)
+                    Expect(app.SlingshotPhysics.WindUp.Winding, "a tap on the item winds up a shot at it");
+                    for (int f = 0; f < 500 && (game.Busy || app.SlingshotPhysics.WindUp.Winding); f++)
                     {
                         Run(app, p, 1f / 30f);
                     }

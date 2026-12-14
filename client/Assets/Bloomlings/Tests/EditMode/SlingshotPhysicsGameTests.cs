@@ -843,21 +843,6 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Planks[0].Left, Is.GreaterThanOrEqualTo(0f));
                 Assert.That(r.Planks[0].Right, Is.LessThanOrEqualTo(w));
             }
-
-            // A pull aims the opposite way into the scene, a full one over the tallest stage; the finger point for a target
-            // aims at it.
-            SlingshotRegions page = SlingshotPhysicsLook.Page(new Box(0f, 0f, 1080f, 2340f), 1f);
-            (float ox, float oy) = SlingshotPhysicsLook.Pouch(page);
-            (float fx, float fy) = SlingshotPhysicsLook.ToScreen(page, ox + 3f, oy - 3f);
-            var pull = SlingshotPhysicsLook.Pull(page, fx, fy);
-            Assert.That(pull.Shoots, Is.True);
-            Assert.That(pull.Strength, Is.EqualTo(1f).Within(1e-4f));
-            Assert.That(pull.TargetX, Is.LessThan(ox));
-            Assert.That(pull.TargetY, Is.GreaterThan(0f));
-            (float gx, float gy) = SlingshotPhysicsLook.FingerFor(page, 1.5f, 2f);
-            var aimed = SlingshotPhysicsLook.Pull(page, gx, gy);
-            Assert.That((aimed.TargetX, aimed.TargetY), Is.EqualTo((1.5f, 2f)).Using<(float, float)>((a, b) => Math.Abs(a.Item1 - b.Item1) < 1e-3f && Math.Abs(a.Item2 - b.Item2) < 1e-3f ? 0 : 1));
-            Assert.That(aimed.Shoots, Is.True);
         }
 
         [Test]

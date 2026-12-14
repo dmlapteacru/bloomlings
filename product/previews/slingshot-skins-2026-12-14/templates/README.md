@@ -14,7 +14,7 @@ The demo of the whole idea is `../demo-sheet.png`. The plan (in Russian) is `pro
 | `label-template.png` | One jar explained: the label strip (FRONT, sides, seam, the half one view shows, the middle third for words), the lid disc (BACK at the top), and the jar wearing the guides. |
 | `jar.wrap.template.png` | The jar's strip guide at its exact size (644 x 212), to paint over. |
 | `jar.lid-top.template.png` | The jar's lid guide at its exact size (193 x 193: a 185 px disc + 4 px bleed). |
-| `twig-slingshot-template.png` | Twig with the slingshot: the 1120 x 1200 canvas, the feet line, the anchors (forkLeft, forkRight, pouchRest, grip, feet), the pull direction and positions, the draw order. |
+| `twig-slingshot-template.png` | Twig with the slingshot: the 1120 x 1200 canvas, the feet line and the scale (1 cell = 359 px). Its anchors (forkLeft, forkRight, pouchRest, grip), pull positions and draw order are from the earlier finger-pull design and no longer apply: the frames now animate the whole shot ([Twig with the slingshot](#twig-with-the-slingshot)). |
 
 The tool `tools/slingshot-skins templates` (phase P3) will write the same kind of exact-size guide for every picture
 below, generated from the physics shapes, so a guide can never disagree with the game.
@@ -158,14 +158,49 @@ is N + 8 (4 px bleed). Optional pictures are marked (opt.); without them the bas
 |---|---|---|
 | `background.jpg` | 1440 x 3360 or taller, portrait, opaque | No table, no characters. The game scales it to the page's width and puts its ground row on the floor under the table's middle. Ground row at y = 2316 or lower, with at least 1044 px under it: that covers 16:9 to 21:9 phones and 4:3 tablets. A flat, clear ground band round the ground row (about 120 px over it to 150 px under it) where things land; sky up to the top. Put the horizon about 820 px over the ground row (4 cells, where today's garden has it). It stays still (not shaken). Give the two rows in `background.json` (`groundRow`, `horizonRow`, px). No guide PNG yet (P3). |
 | `table.png` | 2108 x 976 RGBA (2x the 1080-px page at 19.5:9: 1 cell = 307.6 px) | Painted over `table.canvas-guide.png`: flat light, wood or cloth as you like. Fixed: the top's front and back edges, the front face 0.3 cell, the legs inside their guides. Overhang at most 0.12 cell (37 px) past the ends (the canvas edge) and 0.2 cell (62 px) under the front face. We cut it along the physics table: the top with its front face, the apron and the legs. The back legs are hidden behind the front ones in this view, so 4 slices show (top, apron, 2 front legs) and the back legs need no paint. |
-| `twig-sling.idle / .pull1 / .pull2 / .pull3 / .release` | 1120 x 1200 RGBA each, one canvas, feet on one line; 1 cell = 359 px | Twig in his stock look with the slingshot. Do NOT draw the band, the pouch or the acorn. `twig-sling.json` gives per frame `forkLeft`, `forkRight`, `pouchRest`, `grip`, `feet` in px. The game places a frame so `pouchRest` is on the game's pouch point and `feet` on the page's bottom line, so `pouchRest` must be 1.52 cells (546 px) over the feet line. The pouch follows the finger up to 1.7 cells (610 px here) left, right and down from `pouchRest`: whatever you draw there ends up under the band and the pouch, so keep Twig's face out of it. Draw order: frame, back strand, the optional `.front` layer (only the near prong where the back strand passes behind it), pouch and acorn, front strand. The pouch is pulled toward the viewer, so nothing goes over it. Best rendered from the Blender project with the game's light, or made with an AI tool from the stock Twig frame. |
-| `pouch.png` | 128 x 96 RGBA | Leather. The band colour as hex in `twig-sling.json`. |
+| `twig-sling.00.png`, `twig-sling.01.png`, … | 1120 x 1200 RGBA each, one canvas, feet on one line; 1 cell = 359 px | Twig in his stock look shooting the slingshot, frame by frame, with the band, the pouch and the acorn drawn in. See [Twig with the slingshot](#twig-with-the-slingshot). Best rendered from the Blender project with the game's light, or made with an AI tool from the stock Twig frame. |
+| `twig-sling.json` | six numbers | The frame count, the frames a second, the release frame, the pouch point on it and the feet line. See [Twig with the slingshot](#twig-with-the-slingshot). |
+
+## Twig with the slingshot
+
+The player only taps a thing on the table; nobody pulls the band (the owner, 2026-12-14). The game then plays your
+animation of Twig shooting the slingshot from its first frame. At the release frame the game's own acorn leaves the pouch
+and flies to the tapped thing. Taps do nothing until the animation is over.
+
+- **Where**: `client/Assets/Bloomlings/Art/Decor/Resources/Decor/`, the folder of the owner's pictures that the preview and
+  the APK already carry. Name the frames `twig-sling.00.png`, `twig-sling.01.png`, … (two digits, from 00, no gap) and
+  put `twig-sling.json` beside them. Until the JSON and every frame it counts are there, the game shows its drawn
+  stand-in: the stock Twig beside a drawn fork whose band goes back for 0.4 s and snaps forward.
+- **Canvas**: every frame is 1120 x 1200 px RGBA on the same canvas, transparent round Twig and the slingshot, with the
+  feet on one line; 1 cell = 359 px. The game draws the whole canvas at that scale, with the feet line on the page's
+  bottom line and the release frame's pouch over the slingshot's place under the table's middle (Twig stands left of it,
+  as in the template). Keep the JSON in the canvas's px even though the APK stores pictures smaller.
+- **Frames**: frame 00 is Twig at rest, shown between shots. Then come the pull, the release and the follow-through, back
+  to rest. Draw the slingshot, its band, the pouch and the acorn in the frames: the game draws nothing over them. From
+  the release frame on, the pouch is empty, because the game's acorn is in flight. Keep it short: about 0.3 to 0.5 s to
+  the release and about a second in all, for example 12 to 24 frames at 24 fps. A frame takes about 5 MB of memory on
+  the phone, so fewer frames are better.
+- **`twig-sling.json`**: one object of numbers; other fields, such as a note, are ignored.
+
+```json
+{ "frames": 16, "fps": 24, "releaseFrame": 8, "pouchX": 830, "pouchY": 1010, "feetY": 1180 }
+```
+
+| Field | Meaning |
+|---|---|
+| `frames` | How many frames (1 to 100): `twig-sling.00` to the last one. |
+| `fps` | Frames a second (up to 60). |
+| `releaseFrame` | The frame, from 0, at which the acorn leaves the pouch. The release comes `releaseFrame / fps` seconds after the tap. |
+| `pouchX`, `pouchY` | The pouch's middle on the release frame, in px from the canvas's top-left. The game's acorn starts there. |
+| `feetY` | The feet line, in px from the canvas's top, the same on every frame. The pouch is above it. |
+
+- **Source**: add a note for the frames (tool and prompt, or author) to `client/Assets/Bloomlings/Art/Decor/SOURCE.md`.
 
 ## How many
 
 - To light up every kind: 33 item pictures, 6 tiles (wood, end grain, shingle, stone, moss, boot rubber), 2 cracks and
-  8 scene pictures (background, table, 5 Twig frames, pouch): 49 files. With every optional one (12 item pictures, 5
-  Twig front layers): 66.
+  2 scene pictures (background, table): 43 files, plus Twig's frames and `twig-sling.json`. With every optional one (12
+  item pictures): 55, plus Twig's.
 - First pilot (stage 1): `jar.wrap`, `jar.lid-top`, `bottle.wrap`, `bottle.cork-top`, `tile.stone`, `tile.moss`,
   `table.png`, `background.jpg`, the Twig frames. Judge them on the phone, then the other kinds in stage order.
 

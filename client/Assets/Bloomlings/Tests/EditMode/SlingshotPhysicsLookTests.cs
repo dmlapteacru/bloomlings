@@ -11,8 +11,10 @@ namespace Bloomlings.Client.Tests
     /// Slingshot+'s page laid out like the owner's storyboard of 2026-12-14, engine-free: on every phone shape the whole table
     /// spans about the page's width with the tallest stage fitting under the header, the garden's ground in front of it, Twig,
     /// the slingshot and the reward standing on the page's bottom; one viewport maps the view plane to the page and back; a
-    /// pull aims at a view-plane point and the finger for a point aims at it; the acorn's flight runs from the pouch to the
-    /// strike, its drop never sinks into the table; what falls behind the table fades out of sight.
+    /// tap winds up a shot that is released at its time (the drawn band's, or the owner's release frame) while other taps do
+    /// nothing, and the owner's frames of Twig stand on the page's bottom with their release pouch over the slingshot; the
+    /// acorn's flight runs from the pouch to the strike, its drop never sinks into the table; what falls behind the table
+    /// fades out of sight.
     /// </summary>
     public class SlingshotPhysicsLookTests
     {
@@ -130,45 +132,176 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void APull_AimsAtAViewPlanePoint_AndTheFingerForAPointAimsAtIt()
+        public void TheDrawnBand_EasesBackOverTheWindUp_ReleasesAtItsTime_AndSnapsBackToRest()
         {
+            const float Wind = SlingshotPhysicsLook.WindUpSeconds, Snap = SlingshotPhysicsLook.SnapSeconds;
+            Assert.That(Wind, Is.InRange(0.35f, 0.45f), "the placeholder's wind-up");
+            Assert.That(SlingshotPhysicsLook.Draw(-1f), Is.EqualTo(0f), "at rest before a tap");
+            Assert.That(SlingshotPhysicsLook.Draw(0f), Is.EqualTo(0f), "the band starts at rest");
+            float last = 0f;
+            for (float t = 0.005f; t < Wind; t += 0.005f)
+            {
+                float draw = SlingshotPhysicsLook.Draw(t);
+                Assert.That(draw, Is.GreaterThanOrEqualTo(last), "it only goes back during the wind-up (" + t + ")");
+                Assert.That(draw, Is.InRange(0f, 1f));
+                Assert.That(draw - last, Is.LessThan(0.08f), "smoothly, no jump (" + t + ")");
+                last = draw;
+            }
+
+            Assert.That(SlingshotPhysicsLook.Draw(Wind * 0.05f), Is.LessThan(0.05f), "it eases in");
+            Assert.That(SlingshotPhysicsLook.Draw(Wind * SlingshotPhysicsLook.DrawShare), Is.EqualTo(1f).Within(1e-4f), "fully drawn before the release");
+            Assert.That(SlingshotPhysicsLook.Draw(Wind), Is.EqualTo(1f).Within(1e-4f), "and held to the release");
+
+            // The snap: forward past the fork within a few frames, a small swing, then rest.
+            Assert.That(SlingshotPhysicsLook.Draw(Wind + (Snap * 0.2f)), Is.LessThan(0.05f), "it snaps forward at once");
+            float least = 1f;
+            for (float t = Wind; t <= Wind + Snap; t += 0.002f)
+            {
+                least = Math.Min(least, SlingshotPhysicsLook.Draw(t));
+                Assert.That(Math.Abs(SlingshotPhysicsLook.Draw(t)), Is.LessThanOrEqualTo(1f));
+            }
+
+            Assert.That(least, Is.InRange(-0.4f, -0.05f), "a little past the fork");
+            Assert.That(SlingshotPhysicsLook.Draw(Wind + Snap), Is.EqualTo(0f), "then at rest");
+            Assert.That(SlingshotPhysicsLook.Draw(Wind + Snap - 0.005f), Is.EqualTo(0f).Within(0.01f), "settling there without a jump");
+
+            // The drawn pouch goes back down and a little toward Twig, and stays over the page's bottom line.
             foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
-                (float ox, float oy) = SlingshotPhysicsLook.Pouch(r);
-                (float sx, float sy) = SlingshotLook.Pouch(r.Sling, 0f);
-                Assert.That(SlingshotPhysicsLook.ToScreen(r, ox, oy), Is.EqualTo((sx, sy)).Using<(float, float)>(Near), "the pull is measured from the pouch on the page");
+                (float rx, float ry) = SlingshotLook.Pouch(r.Sling, 0f);
+                Assert.That(SlingshotPhysicsLook.DrawnPouch(r, 0f), Is.EqualTo((rx, ry)).Using<(float, float)>(Near), "at rest on the fork's pouch");
+                (float fx, float fy) = SlingshotPhysicsLook.DrawnPouch(r, 1f);
+                Assert.That(fy - ry, Is.EqualTo(SlingshotPhysicsLook.DrawDown * r.Cell).Within(Close), safe + ": down");
+                Assert.That(fx, Is.LessThan(rx).And.GreaterThan(r.Hero.Right), safe + ": a little toward Twig");
+                Assert.That(fy, Is.LessThan(SlingshotPhysicsLook.Floor(r)), safe + ": over the page's bottom line");
+                Assert.That(SlingshotPhysicsLook.ReleasePouch(r, null), Is.EqualTo((fx, fy)).Using<(float, float)>(Near), safe + ": the acorn leaves the drawn pouch at its full draw");
+            }
+        }
 
-                // Every point over the table and up to the tallest stage: the finger for it aims back at it, and shoots.
-                for (float tu = 0.2f; tu <= SlingshotPhysicsLook.TableWidth - 0.2f; tu += 0.8f)
-                {
-                    for (float tv = 0f; tv <= TallestStage; tv += 0.5f)
-                    {
-                        (float fx, float fy) = SlingshotPhysicsLook.FingerFor(r, tu, tv);
-                        var pull = SlingshotPhysicsLook.Pull(r, fx, fy);
-                        Assert.That((pull.TargetX, pull.TargetY), Is.EqualTo((tu, tv)).Using<(float, float)>(Near), safe + " at " + tu + ", " + tv);
-                        Assert.That(pull.Shoots, Is.True);
-                        Assert.That(pull.Strength, Is.InRange(0f, 1f));
-                        (float pu, float pv) = SlingshotPhysicsLook.ToWorld(r, pull.PouchX, pull.PouchY);
-                        Assert.That((pu, pv), Is.EqualTo(SlingshotPhysicsLook.ToWorld(r, fx, fy)).Using<(float, float)>(Near), "the pouch follows the finger");
-                    }
-                }
+        [Test]
+        public void ATap_WindsUpAShot_DueAtTheRelease_AndTapsMeanwhileDoNothing()
+        {
+            var windUp = new SlingshotWindUp();
+            Assert.That(windUp.ReleaseSeconds, Is.EqualTo(SlingshotPhysicsLook.WindUpSeconds));
+            Assert.That((windUp.Winding, windUp.Playing(5f), windUp.Since(5f), windUp.Frame(5f)), Is.EqualTo((false, false, -1f, 0)), "at rest");
+            Assert.That(windUp.Tap(1f, 2f, 10f, busy: true), Is.False, "a tap during a shot does nothing");
+            Assert.That(windUp.Winding, Is.False);
 
-                // Down and to the right aims up and to the left; a full pull reaches over the tallest stage; a short one does not shoot.
-                (float dx, float dy) = SlingshotPhysicsLook.ToScreen(r, ox + 3f, oy - 3f);
-                var full = SlingshotPhysicsLook.Pull(r, dx, dy);
-                Assert.That(full.Strength, Is.EqualTo(1f).Within(1e-4f));
-                Assert.That(full.TargetX, Is.LessThan(SlingshotPhysicsLook.PouchX));
-                Assert.That(full.TargetY, Is.GreaterThan(0f));
-                (float ux, float uy) = SlingshotPhysicsLook.ToScreen(r, ox, oy - 5f);
-                Assert.That(SlingshotPhysicsLook.Pull(r, ux, uy).TargetY, Is.EqualTo(SlingshotPhysicsLook.SkyTop).Within(Close), "straight down, as far as it goes, aims at the sky's top");
-                (float qx, float qy) = SlingshotPhysicsLook.ToScreen(r, ox, oy - (SlingshotPhysicsLook.MinPull * 0.5f));
-                Assert.That(SlingshotPhysicsLook.Pull(r, qx, qy).Shoots, Is.False);
+            Assert.That(windUp.Tap(1f, 2f, 10f, busy: false), Is.True, "a tap winds up");
+            Assert.That(windUp.Target, Is.EqualTo(((float, float)?)(1f, 2f)));
+            Assert.That(windUp.Tap(3f, 4f, 10.1f, busy: false), Is.False, "a tap during the wind-up does nothing");
+            Assert.That(windUp.Target, Is.EqualTo(((float, float)?)(1f, 2f)), "it keeps its point");
+            float release = 10f + SlingshotPhysicsLook.WindUpSeconds;
+            Assert.That(windUp.ReleaseAt, Is.EqualTo(release).Within(1e-5f));
+            Assert.That(windUp.Due(release - 0.001f), Is.False, "not before the release");
+            Assert.That(windUp.Release(release - 0.001f), Is.Null);
+            Assert.That(windUp.Draw(release - 0.001f), Is.EqualTo(1f).Within(1e-3f), "the band fully drawn");
+            Assert.That(windUp.Due(release), Is.True, "the shot is due at the release");
+            Assert.That(windUp.Release(release), Is.EqualTo(((float, float)?)(1f, 2f)), "at the tapped point");
+            Assert.That((windUp.Winding, windUp.Release(release)), Is.EqualTo((false, ((float, float)?)null)), "once");
 
-                // Where the band is taken: round the slingshot, clear of the scene's own touch target.
-                Box pullArea = SlingshotPhysicsLook.PullArea(r);
-                Assert.That(pullArea.Contains(sx, sy), Is.True);
-                Assert.That(pullArea.Top, Is.GreaterThan(SlingshotPhysicsLook.ShelvesArea(r).Bottom));
-                Assert.That(pullArea.Within(safe), Is.True, safe.ToString());
+            // The band's snap still plays, and then the shot runs: taps do nothing until both are over.
+            Assert.That(windUp.Playing(release + 0.05f), Is.True);
+            Assert.That(windUp.Tap(5f, 6f, release + 0.05f, busy: true), Is.False, "a tap during the snap and the shot");
+            float rest = 10f + windUp.Seconds;
+            Assert.That(windUp.Tap(5f, 6f, rest + 0.5f, busy: true), Is.False, "a tap while the shot still runs");
+            Assert.That(windUp.Draw(rest + 0.5f), Is.EqualTo(0f));
+            Assert.That(windUp.Tap(5f, 6f, rest + 1f, busy: false), Is.True, "the next tap once all is calm");
+            windUp.Reset();
+            Assert.That((windUp.Winding, windUp.Since(20f)), Is.EqualTo((false, -1f)), "a new table forgets it");
+            Assert.That(windUp.Tap(float.NaN, 1f, 21f, busy: false), Is.False);
+        }
+
+        [Test]
+        public void TheOwnersAnimation_PlaysFromTheFirstFrame_AndReleasesAtItsReleaseFrame()
+        {
+            TwigSlingAnimation twig = TwigSlingAnimation.Parse("{ \"frames\": 24, \"fps\": 30, \"releaseFrame\": 11, \"pouchX\": 830, \"pouchY\": 1010.5, \"feetY\": 1180, \"note\": \"Blender\" }")!;
+            Assert.That(twig, Is.Not.Null);
+            Assert.That((twig.Frames, twig.Fps, twig.ReleaseFrame, twig.PouchX, twig.PouchY, twig.FeetY), Is.EqualTo((24, 30f, 11, 830f, 1010.5f, 1180f)));
+            Assert.That(twig.ReleaseSeconds, Is.EqualTo(11f / 30f).Within(1e-6f));
+            Assert.That(twig.Seconds, Is.EqualTo(24f / 30f).Within(1e-6f));
+            Assert.That(twig.FrameAt(-1f), Is.EqualTo(0), "frame 0 at rest");
+            Assert.That(twig.FrameAt(0f), Is.EqualTo(0), "a tap plays from the first frame");
+            int last = 0;
+            for (float t = 0f; t < twig.Seconds; t += 0.004f)
+            {
+                int frame = twig.FrameAt(t);
+                Assert.That(frame, Is.InRange(last, last + 1), "frame by frame, in order (" + t + ")");
+                last = frame;
+            }
+
+            Assert.That(last, Is.EqualTo(twig.Frames - 1), "to the last frame");
+            Assert.That(twig.FrameAt(twig.Seconds), Is.EqualTo(0), "then at rest again");
+            for (int i = 0; i < twig.Frames; i++)
+            {
+                Assert.That(twig.FrameAt(i / twig.Fps), Is.EqualTo(i), "frame " + i + " at its own time");
+            }
+
+            // The wind-up's release is the release frame's time: the frame shown as the shot is due is the release frame.
+            var windUp = new SlingshotWindUp(twig);
+            Assert.That(windUp.ReleaseSeconds, Is.EqualTo(twig.ReleaseSeconds));
+            Assert.That(windUp.Seconds, Is.EqualTo(twig.Seconds));
+            Assert.That(windUp.Tap(2f, 3f, 4f, busy: false), Is.True);
+            float release = 4f + (11f / 30f);
+            Assert.That(windUp.Due(release - 0.002f), Is.False);
+            Assert.That(windUp.Frame(release - 0.002f), Is.EqualTo(twig.ReleaseFrame - 1), "the frame before the release");
+            Assert.That(windUp.Due(release), Is.True, "due at the release frame's time");
+            Assert.That(windUp.Frame(release), Is.EqualTo(twig.ReleaseFrame), "showing the release frame");
+            Assert.That(windUp.Release(release), Is.EqualTo(((float, float)?)(2f, 3f)));
+            Assert.That(windUp.Frame(release + 0.1f), Is.GreaterThan(twig.ReleaseFrame), "the frames after it play on");
+            Assert.That(windUp.Tap(5f, 6f, 4.7f, busy: false), Is.False, "no tap until they are over");
+            Assert.That(windUp.Frame(4f + twig.Seconds), Is.EqualTo(0), "then Twig rests");
+            Assert.That(windUp.Tap(5f, 6f, 4f + twig.Seconds, busy: false), Is.True);
+        }
+
+        [Test]
+        public void TheOwnersAnimation_NeedsEveryNumberInRange_ElseTheDrawnStandInShows()
+        {
+            const string Good = "{\"frames\":12,\"fps\":24,\"releaseFrame\":7,\"pouchX\":830,\"pouchY\":1000,\"feetY\":1180}";
+            Assert.That(TwigSlingAnimation.Parse(Good), Is.Not.Null);
+            foreach (string bad in new[]
+            {
+                null!, string.Empty, "{}", "not json",
+                Good.Replace("\"fps\":24,", string.Empty),
+                Good.Replace("\"releaseFrame\":7", "\"releaseFrame\":12"),
+                Good.Replace("\"releaseFrame\":7", "\"releaseFrame\":-1"),
+                Good.Replace("\"frames\":12", "\"frames\":0"),
+                Good.Replace("\"frames\":12", "\"frames\":101"),
+                Good.Replace("\"frames\":12", "\"frames\":12.5"),
+                Good.Replace("\"fps\":24", "\"fps\":0"),
+                Good.Replace("\"pouchX\":830", "\"pouchX\":1500"),
+                Good.Replace("\"feetY\":1180", "\"feetY\":1300"),
+                Good.Replace("\"pouchY\":1000", "\"pouchY\":1190"),
+            })
+            {
+                Assert.That(TwigSlingAnimation.Parse(bad), Is.Null, bad ?? "null");
+            }
+
+            Assert.That(OwnerPictures.TwigSlingFrame(0), Is.EqualTo("twig-sling.00"));
+            Assert.That(OwnerPictures.TwigSlingFrame(12), Is.EqualTo("twig-sling.12"));
+            Assert.That(OwnerPictures.TwigSlingData, Is.EqualTo("twig-sling.json"));
+            Assert.That(OwnerPictures.SlotOf(OwnerPictures.TwigSlingFrame(3)), Is.EqualTo("ui.minigame.twig"));
+            Assert.That(AssetSlots.Has(OwnerPictures.SlotOf(OwnerPictures.TwigSlingFrame(3))), Is.True);
+        }
+
+        [Test]
+        public void TheOwnersFrames_StandOnThePagesBottom_WithTheReleasePouchOverTheSlingshot()
+        {
+            TwigSlingAnimation twig = new TwigSlingAnimation(20, 24f, 9, 830f, 1020f, 1180f);
+            foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
+            {
+                string shape = safe.ToString();
+                Box box = SlingshotPhysicsLook.TwigFrameBox(r, twig);
+                float k = box.Width / TwigSlingAnimation.CanvasWidth;
+                Assert.That(k, Is.EqualTo(r.Cell / TwigSlingAnimation.CanvasCell).Within(1e-5f), shape + ": the template's scale");
+                Assert.That(box.Height / box.Width, Is.EqualTo(TwigSlingAnimation.CanvasHeight / TwigSlingAnimation.CanvasWidth).Within(1e-4f), shape + ": the whole canvas");
+                Assert.That(box.Top + (twig.FeetY * k), Is.EqualTo(SlingshotPhysicsLook.Floor(r)).Within(Close), shape + ": the feet on the page's bottom line");
+                (float px, float py) = SlingshotPhysicsLook.ReleasePouch(r, twig);
+                Assert.That(px, Is.EqualTo(r.Sling.CenterX).Within(Close), shape + ": the acorn leaves from over the slingshot's place, under the table's middle");
+                Assert.That(SlingshotPhysicsLook.Floor(r) - py, Is.EqualTo((twig.FeetY - twig.PouchY) * k).Within(Close), shape + ": as high over the feet as on the frame");
+                Assert.That(box.Left, Is.GreaterThanOrEqualTo(safe.Left), shape + ": Twig on the page");
+                Assert.That(box.Right, Is.LessThanOrEqualTo(safe.Right), shape);
+                Assert.That(box.Top, Is.GreaterThan(r.Shelves.Bottom), shape + ": under the table's top");
             }
         }
 
