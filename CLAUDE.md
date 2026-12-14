@@ -472,9 +472,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   wood crack at two, tin, rubber and wool never break, mossy slab, post and boulder neither), no number on an item, the
   table done once it is empty; stages are piece lists round the table's middle (`PhysicsItems.Place`: dropped in order,
   round things nesting in grooves): six dense structures nearly as wide as the table, a mossy slab on jars with pyramids
-  of things lying end on. A tap or a pull aims at a view-plane point; the acorn strikes the front-most item on the view's
-  line and pushes it along its way from the pouch, so mostly into the scene (a pop bursts in place, no blast; the push
-  lands at most 0.6 of the item's height up, so a tall thing tips back rather than hops). Something is gone once it
+  of things lying end on. A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
+  winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`,
+  else his stock frame and a drawn band going back for `WindUpSeconds`), taps do nothing meanwhile, and at the release the
+  acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,
+  so mostly into the scene (a pop bursts in place, no blast; the push lands at most 0.6 of the item's height up, so a
+  tall thing tips back rather than hops). Something is gone once it
   touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) puts the table across
   the page's width over a lawn and an earth patch, Twig, the slingshot and the reward under it; the kit's
   `SlingshotPhysicsVolume` turns, projects, culls, shades and orders the solids far to near into flat polygons
@@ -519,7 +522,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v1.4.0**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v1.5.0**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -549,7 +552,7 @@ To upgrade Spec Kit templates/skills: install the CLI with
 
 ## Design invariants to respect in any spec or code
 
-Summary of the constitution (`.specify/memory/constitution.md` v1.4.0, principles I–VII). The
+Summary of the constitution (`.specify/memory/constitution.md` v1.5.0, principles I–VII). The
 constitution is authoritative; it adds the Colony Flow structure, fair monetization (no lives,
 no pay-to-win), simplicity/offline-first and the workflow gates.
 
@@ -575,4 +578,6 @@ no pay-to-win), simplicity/offline-first and the workflow gates.
   only a hero's flat frames as a mechanic's figure, such as the hero of the held pod's colour holding the latch's padlock
   (constitution 1.3.0, the owner, 2026-11-02), never over the board. The weekly mini-games off the level (Twig's Slingshot+) may simulate
   rigid bodies in 3D and draw them as shaded volumes, flat polygons from one fixed tilted viewpoint without perspective
-  (constitution 1.4.0, the owner, 2026-12-14).
+  (constitution 1.4.0, the owner, 2026-12-14); the volumes' faces may carry the owner's flat pictures, mapped from that
+  viewpoint and lit in the same toon steps, a broken piece may be cut from its item's picture, and the page may show the
+  owner's flat background, table and frames of Twig with his slingshot, which animate the tapped shot (constitution 1.5.0).

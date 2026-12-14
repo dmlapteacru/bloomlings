@@ -1,14 +1,16 @@
 <!--
-Sync Impact Report (1.3.0 -> 1.4.0, 2026-12-14)
-- Changed: VII. Simplicity, Readability and Offline-First gains one bullet: the weekly mini-games (Twig's Slingshot+) may
-  simulate rigid bodies in 3D and draw them as shaded volumes (flat polygons per frame) from one fixed tilted viewpoint
-  without perspective. MINOR: an exception added; levels, Home and navigation unchanged.
-- Why: the product owner's request of 2026-12-14 ("realistic physics, in all 4 directions", items falling off the back
-  of the table as in the reference video) and choice "volumetric shapes" over pre-rendered frames or tilted flat pictures.
-- Not affected: III (Deterministic Simulation) covers the level rules; the mini-game is no level, its physics is
-  deterministic per build (the same shots give the same table) and its rewards are shown, not credited.
-- Templates and docs: CLAUDE.md (version, the "Flat 2D" invariant, the mini-games paragraph) and
-  product/plans/minigames-and-hero-rewards-2026-12-13.md §4.7 updated; no spec template change.
+Sync Impact Report (1.4.0 -> 1.5.0, 2026-12-14)
+- Changed: VII. Simplicity, Readability and Offline-First, the weekly mini-games' bullet (added in 1.4.0): their volumes'
+  faces may carry the product owner's flat pictures, mapped from the same viewpoint by a 2D affine map and lit in the
+  same toon steps; a broken piece may be cut from its item's drawn picture; the mini-game's page may show the product
+  owner's flat background, table and pre-rendered frames of Twig with his slingshot; the player shoots by tapping a
+  thing, and Twig's frames animate the shot. MINOR: an existing exception expanded; levels, Home and navigation unchanged.
+- Why: the product owner's approval of 2026-12-14 of product/plans/slingshot-skins-2026-12-14.md §5 (the owner's
+  pictures on the items, the table, the background and Twig), and the owner's word of the same day: no pull of the band,
+  the player taps the things and Twig's animation fires the acorn.
+- Not affected: III (Deterministic Simulation) and the rest of VII; still no 3D engine, model file, scene or free camera.
+- Templates and docs: CLAUDE.md (version, the "Flat 2D" invariant, the mini-games paragraph) updated; no spec template
+  change.
 -->
 # Bloomlings Constitution
 
@@ -158,8 +160,12 @@ Rationale: A long-run, relaxing puzzle keeps players through trust, not pressure
   never a 3D scene, model or camera, and they never cover the board.
 - The weekly mini-games, played off the level from Home (Twig's Slingshot+), MAY simulate their pieces as rigid bodies in
   three dimensions and draw them as simple shaded volumes: flat polygons worked out each frame from one fixed tilted
-  viewpoint with no perspective, with no free camera, rotation or zoom, and no 3D engine, model file or scene. The levels,
-  Home and the navigation screens keep the rules above (the product owner, 2026-12-14).
+  viewpoint with no perspective, with no free camera, rotation or zoom, and no 3D engine, model file or scene. Their
+  volumes' faces MAY carry the product owner's flat pictures, mapped onto each face or facet from the same viewpoint by a
+  2D affine map and lit in the same toon steps; a broken piece MAY be cut from the drawn picture of its item; the
+  mini-game's page MAY show the product owner's flat background, table and pre-rendered hero frames (Twig with his
+  slingshot). The player shoots by tapping a thing, never by pulling the band, and Twig's frames animate the shot. The
+  levels, Home and the navigation screens keep the rules above (the product owner, 2026-12-14).
 - Gameplay uses one-tap input: the player taps pods and never taps target cells.
 - States are shown visually, with minimal text.
 - The product MUST NOT add a level map, a level chooser, garden areas, a room builder or navigation overhead.
@@ -260,4 +266,4 @@ existing content migrates.
 
 Non-compliant changes MUST NOT be merged.
 
-**Version**: 1.4.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-14
+**Version**: 1.5.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-14
