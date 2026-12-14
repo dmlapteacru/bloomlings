@@ -459,17 +459,29 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   opens `SlingshotScreen`; the rules are the engine-free `Meta/MiniGames/SlingshotGame.cs` (precomputed falls, no physics:
   glass 1 hit, clay 2, crates 3; what stood over a broken item falls, glass breaks, clay cracks, crates hold; deterministic,
   `SlingshotGameTests`), the look the kit's `SlingshotLook`; rewards are shown, not credited; preview frames 363–366.
-  Its physics twin «Slingshot+» (`ui.home.bubble.minigame_physics`, `SlingshotPhysicsScreen`) runs real 2D physics:
-  `Meta/MiniGames/SlingshotPhysicsGame.cs` on Aether.Physics2D (MS-PL), only under `BLOOMLINGS_PHYSICS2D` (preview, client
-  check, Android playtest; Unity would use its own Physics2D). Since the owner's rework of 2026-12-13 (plan §4.5, after the
-  owner's videos) it is one table to clear, and since the owner's word of 2026-12-14 (plan §4.6: "the list suits, no
-  counter, the goal is to knock everything off the table") 20 kinds in four classes (`SlingshotPhysicsItems`: glass,
-  porcelain and fruit pop at one hit, clay and wood crack at two, tin, rubber and wool never break, mossy slab `#`, post
-  `|` and boulder `o` neither; rows of codes), no number on an item (its damage shows), the table done once it is empty;
-  the acorn flies into the scene and strikes only the item at the point aimed at (no blast; a pop bursts in place and
-  pushes nothing; `StrikeImpulse`, `Travel`), slow heavy collapses, nothing ever nudged, the rules counting whole steps; tap a point or pull to aim (the kit's `SlingshotPhysicsLook`, `IPainter.Drag`); the art `SlingshotPhysicsArt`
-  (playtest) and `SlingshotPhysicsDebris` (kit); bots `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`;
-  `SlingshotPhysicsGameTests`; preview frames 367–375 (373 the items' sheet).
+  Its physics twin «Slingshot+» (`ui.home.bubble.minigame_physics`, `SlingshotPhysicsScreen`) runs real 3D rigid bodies
+  since the owner's word of 2026-12-14 (plan §4.7: struck things must tip back off the table and fall "in all 4
+  directions", big dense stacks in the middle, bigger elements; the owner chose "volumetric shapes", constitution 1.4.0):
+  `Meta/MiniGames/SlingshotPhysicsGame.cs` on Jitter2 2.15.1 (MIT, `SolveMode.Deterministic`, single-threaded fixed
+  steps), only under `BLOOMLINGS_PHYSICS3D` (preview, client check, Android playtest, the balance tool; Unity would use
+  its own 3D physics). The contract `SlingshotPhysicsVolumes.cs` holds the axes (cells; x along the 6.6-cell table, y up,
+  z away from the viewer), the one fixed view (`PhysicsView`: 16° from above, no perspective, the view plane U, V), each
+  kind's size and solids (`PhysicsVolumes.Parts`: box, cylinder, frustum, sphere, ellipsoid, roof; the physics' colliders
+  and the drawing are the same solids) and the stage poses (upright, lying along, lying end on with the top to the
+  viewer, turned). 20 kinds in four classes (`SlingshotPhysicsItems`: glass, porcelain and fruit pop at one hit, clay and
+  wood crack at two, tin, rubber and wool never break, mossy slab, post and boulder neither), no number on an item, the
+  table done once it is empty; stages are piece lists round the table's middle (`PhysicsItems.Place`: dropped in order,
+  round things nesting in grooves): six dense structures nearly as wide as the table, a mossy slab on jars with pyramids
+  of things lying end on. A tap or a pull aims at a view-plane point; the acorn strikes the front-most item on the view's
+  line and pushes it along its way from the pouch, so mostly into the scene (a pop bursts in place, no blast; the push
+  lands at most 0.6 of the item's height up, so a tall thing tips back rather than hops). Something is gone once it
+  touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) puts the table across
+  the page's width over a lawn and an earth patch, Twig, the slingshot and the reward under it; the kit's
+  `SlingshotPhysicsVolume` turns, projects, culls, shades and orders the solids far to near into flat polygons
+  (`IPainter.FillPolygon` / `StrokePolygon`), the playtest's `SlingshotPhysicsVolumeArt` paints each kind's recipe, the
+  table and the acorn; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt` (playtest); bots
+  `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
+  `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`; preview frames 367–375 (373 the volumes sheet).
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
