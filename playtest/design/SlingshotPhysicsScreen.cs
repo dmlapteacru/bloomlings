@@ -96,13 +96,13 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// The physics slingshot's page (<see cref="SlingshotPhysicsLook"/>, <see cref="SlingshotPhysicsGame"/>; the owner's ask
     /// of 2026-12-13 to play the same mini-game with physics beside the precomputed one, one table since the owner's word of
-    /// the same day): the same header, bar, acorns, reward and cleared card as <see cref="SlingshotScreen"/>, one table with
-    /// jars, bottles, cups, plates, pots, jugs, crates, planks, wedges, barrels, cans, stones and apples stacked on it as rigid
-    /// bodies that topple, roll, slide and knock each other off, held up by mossy stone scaffolding, and under the table Twig,
-    /// his slingshot and the reward. The acorn flies into the scene and strikes where it is aimed (the owner's videos of
-    /// 2026-12-13): tap a point on an item, or pull the band back and let go (the dotted arc ends in a ring on the point).
-    /// Breaks throw their debris, hard knocks raise dust and shake the page, and three or more breaks in one shot pop a combo.
-    /// Rewards are shown, not credited.
+    /// the same day): the same header, bar, acorns, reward and cleared card as <see cref="SlingshotScreen"/>, one table with the
+    /// owner's twenty kinds of things on it (plan §4.6: what pops, what cracks, what never breaks, mossy stone) as rigid bodies
+    /// that topple, roll, slide and knock each other off, and under the table Twig, his slingshot and the reward. The acorn
+    /// flies into the scene and strikes where it is aimed (the owner's videos of 2026-12-13): tap a point on an item, or pull
+    /// the band back and let go (the dotted arc ends in a ring on the point). The goal is an empty table. A break pops in place,
+    /// what never breaks rings when struck and lands with its material's sound, hard knocks raise dust and shake the page, and
+    /// three or more gone in one shot pop a combo. Damage shows on the items, never as a number. Rewards are shown, not credited.
     /// </summary>
     public static class SlingshotPhysicsScreen
     {
@@ -241,13 +241,16 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The debris of what broke in this shot, where it broke, flying on the way the item moved; a fall breaks on the floor.</summary>
+        /// <summary>
+        /// The debris of what broke in this shot, popping where it broke; what fell lands on the floor with its material's end
+        /// (glass shatters, tin clanks, rubber bounces); a strike on tin rings.
+        /// </summary>
         private static void Debris(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
         {
             foreach (PhysicsHit hit in game.Hits)
             {
                 float since = game.Time - hit.At;
-                if (!hit.Broke && hit.Kind != PhysicsItemKind.Can)
+                if (!hit.Broke && PhysicsItems.Of(hit.Kind).Material != PhysicsMaterial.Tin)
                 {
                     continue;
                 }
