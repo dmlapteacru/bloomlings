@@ -367,6 +367,48 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void AJarAndAStone_AreDrawnAtTheirSize_TheSameSolidsScaled()
+        {
+            // The owner's word of 2026-12-14: "jars of different sizes, stones". Each size is drawn from its own solids (the
+            // renderer keeps them by kind and size), its outline as big as its box on the page, in proportion to the size.
+            foreach ((PhysicsItemKind kind, float small, float large) in new[]
+            {
+                (PhysicsItemKind.Jar, PhysicsVolumes.SmallJar, PhysicsVolumes.LargeJar),
+                (PhysicsItemKind.Stone, PhysicsVolumes.Pebble, PhysicsVolumes.BigStone),
+            })
+            {
+                var a = VolumeItem.Resting(kind, PhysicsPose.Upright, Mid - 1.5f, 0f, 0f, small);
+                var b = VolumeItem.Resting(kind, PhysicsPose.Upright, Mid + 1.5f, 0f, 0f, large);
+                VolumeDrawList list = Draw(new[] { a, b });
+                float Extent(int item, bool across)
+                {
+                    float low = float.MaxValue, high = float.MinValue;
+                    foreach (VolumeCommand outline in Commands(list).Where(c => c.Role == VolumeRole.Outline && c.Item == item))
+                    {
+                        for (int i = outline.First; i < outline.First + outline.Count; i++)
+                        {
+                            (float u, float v) = Point(list, i);
+                            low = Math.Min(low, across ? u : v);
+                            high = Math.Max(high, across ? u : v);
+                        }
+                    }
+
+                    return high - low;
+                }
+
+                Assert.That(Commands(list).Count(c => c.Role == VolumeRole.Outline && c.Item == 0), Is.EqualTo(PhysicsVolumes.Parts(kind, small).Count), kind + ": the same solids at every size");
+                Assert.That(Extent(1, true) / Extent(0, true), Is.EqualTo(large / small).Within(6).Percent, kind + ": its width in proportion to its size");
+                Assert.That(Extent(1, false) / Extent(0, false), Is.EqualTo(large / small).Within(6).Percent, kind + ": its height too");
+                foreach (VolumeItem item in new[] { a, b })
+                {
+                    // A stone's facets are jittered inward by up to a tenth: it is a little narrower than its box.
+                    (float minU, _, float maxU, _) = BoxBounds(item);
+                    Assert.That(Extent(item.X < Mid ? 0 : 1, true), Is.InRange(0.88f * (maxU - minU), maxU - minU + Close), kind + " " + item.Span + ": as wide as its box on the page");
+                }
+            }
+        }
+
+        [Test]
         public void AHalfBall_IsTheHalfItNames_WhereverItsRimTurnsAway()
         {
             // The lower half of an upright ball: its rim's back half faces away, and the region must follow the bottom of the
@@ -413,7 +455,7 @@ namespace Bloomlings.Client.Tests
             var items = Sample().ToList();
             for (int i = 0; items.Count < 30; i++)
             {
-                var kind = (PhysicsItemKind)(i % 20);
+                var kind = (PhysicsItemKind)(i % Enum.GetValues(typeof(PhysicsItemKind)).Length);
                 items.Add(VolumeItem.Resting(kind, (PhysicsPose)(i % 4), 0.6f + ((i % 8) * (PhysicsView.TableWidth - 1.2f) / 7f), (i % 3) - 1f, 0f, 1.2f));
             }
 

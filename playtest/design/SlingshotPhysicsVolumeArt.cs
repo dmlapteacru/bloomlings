@@ -8,7 +8,7 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// Twig's Slingshot+'s world as simple shaded volumes (the owner's choice of 2026-12-14: real 3D bodies drawn from one fixed
-    /// viewpoint, flat polygons only): the twenty items in the cartoon garden look of the 2D sheet (<c>SlingshotPhysicsArt</c>)
+    /// viewpoint, flat polygons only): the twenty-two kinds in the cartoon garden look of the 2D sheet (<c>SlingshotPhysicsArt</c>)
     /// with their identity painted on their surfaces, the one wooden table as a volume, the acorn as a small one. The kit's
     /// <see cref="VolumeRenderer"/> turns, culls, shades, outlines and orders the solids; this class gives it each kind's
     /// colours and decorations (<see cref="IVolumeLook"/>), then paints its draw list through the painter.
@@ -171,7 +171,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            for (int k = 0; k < 20; k++)
+            for (int k = 0; k < KindCount; k++)
             {
                 if ((list.Kinds & (1 << k)) != 0)
                 {
@@ -189,6 +189,9 @@ namespace Bloomlings.Playtest.Design
                 p.Mark("ui.minigame.sling");
             }
         }
+
+        /// <summary>How many kinds there are (the draw list's bits).</summary>
+        private static readonly int KindCount = Enum.GetValues(typeof(PhysicsItemKind)).Length;
 
         /// <summary>The asset slot an item's volume stands in for (the 2D sheet's, <c>SlingshotPhysicsArt</c>).</summary>
         public static string Slot(PhysicsItemKind kind) => kind switch
@@ -212,6 +215,8 @@ namespace Bloomlings.Playtest.Design
             PhysicsItemKind.Boot => "ui.minigame.boot",
             PhysicsItemKind.Slab => "ui.minigame.slab",
             PhysicsItemKind.Post => "ui.minigame.post",
+            PhysicsItemKind.Stone => "ui.minigame.stone",
+            PhysicsItemKind.Brick => "ui.minigame.brick",
             _ => "ui.minigame.boulder",
         };
 
@@ -246,6 +251,12 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba BoulderStone = C.TileStone.Mix(C.StoneMoss, 0.2f);
         private static readonly Rgba BoulderEdge = C.TileStoneEdge.Darken(0.4f);
         private static readonly Rgba Moss = C.StoneMoss;
+        private static readonly Rgba RiverStone = C.TileStone.Mix(C.StoneLine, 0.12f);
+        private static readonly Rgba RiverStoneTop = C.TileStone.Mix(C.CreamTop, 0.42f);
+        private static readonly Rgba RiverStoneEdge = C.TileStoneEdge.Darken(0.45f);
+        private static readonly Rgba BrickRed = C.BadgeHard.Mix(C.WoodDark, 0.42f);
+        private static readonly Rgba BrickEdge = BrickRed.Darken(0.55f);
+        private static readonly Rgba Mortar = C.CreamLip.Mix(C.StoneTop, 0.5f);
         private static readonly Rgba WoodFront = C.WoodEdge;
         private static readonly Rgba WoodOutline = C.WoodLine;
         private static readonly Rgba AcornBrown = C.ButtonOrange.Mix(C.WoodDarkTop, 0.45f);
@@ -425,6 +436,11 @@ namespace Bloomlings.Playtest.Design
                             : new VolumeSkin(BootYellow, BootYellow, C.WoodDark, BootEdge, 0.6f);
                     case PhysicsItemKind.Boulder:
                         return new VolumeSkin(BoulderStone, BoulderStone, BoulderStone, BoulderEdge, 0f, Moss, 0.55f);
+                    case PhysicsItemKind.Stone:
+                        // Grey river stone, its upper facets lighter (worn and sunlit), whatever way up it has come to rest.
+                        return new VolumeSkin(RiverStone, RiverStone, RiverStone, RiverStoneEdge, 0f, RiverStoneTop, 0.5f);
+                    case PhysicsItemKind.Brick:
+                        return new VolumeSkin(BrickRed, BrickRed.Lighten(0.1f), BrickRed.Darken(0.12f), BrickEdge);
                     default:
                         // The slab and the post: the garden wall's warm sandstone with moss over its top.
                         return new VolumeSkin(C.StoneFace, Moss, C.StoneLip, C.StoneLine);
@@ -536,6 +552,20 @@ namespace Bloomlings.Playtest.Design
                         if (front)
                         {
                             Masonry(b, item.Kind == PhysicsItemKind.Post);
+                        }
+
+                        break;
+                    case PhysicsItemKind.Stone:
+                        if (front)
+                        {
+                            Stone(b);
+                        }
+
+                        break;
+                    case PhysicsItemKind.Brick:
+                        if (front)
+                        {
+                            Brick(b, cracked);
                         }
 
                         break;
@@ -1261,9 +1291,15 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            /// <summary>A yellow rubber boot (Drop): a cuff and the dark opening at its top, a dark sole, a blue drop; a squash line once struck.</summary>
+            /// <summary>A yellow rubber boot (Drop): a cuff and the dark opening at its top, a dark sole, a blue drop, a round toe cap; a squash line once struck.</summary>
             private static void Boot(VolumeBrush b, int part, int struck)
             {
+                if (part == 2)
+                {
+                    BootToe(b);
+                    return;
+                }
+
                 for (int f = 0; f < 6; f++)
                 {
                     if (f == 2 || f == 3 || !b.Visible(f))
@@ -1292,10 +1328,105 @@ namespace Bloomlings.Playtest.Design
                         b.FaceLine(4, -fu * 0.6f, -fv * 0.3f, fu * 0.5f, -fv * 0.36f, 0.025f, BootEdge.WithAlpha(0.55f));
                     }
                 }
-                else
+            }
+
+            /// <summary>The boot's round rubber toe cap: the dark sole running on under it, a thin edge over the sole, its gloss.</summary>
+            private static void BootToe(VolumeBrush b)
+            {
+                // The sole is 0.08 cells deep on the foot's faces: the cap's part below that line is the sole.
+                float r = b.Radius(0f), sole = Math.Max(0f, Math.Min(0.95f, (r - 0.08f) / r));
+                b.SphereCap(0f, -1f, 0f, sole, C.WoodDark);
+                b.SphereCircle(0f, -1f, 0f, sole, 0.015f, BootEdge);
+            }
+
+            // ---- Stone and brick ----
+
+            /// <summary>
+            /// The flecks on a stone, as directions from its middle in its frame and a size (a share of its width): darker grains
+            /// and pale specks scattered over it; and the moss tufts on a big one's top.
+            /// </summary>
+            private static readonly (float X, float Y, float Z, float Size, bool Light)[] Flecks =
+            {
+                (-0.35f, 0.25f, -0.9f, 0.05f, false), (0.42f, -0.1f, -0.85f, 0.04f, false), (0.05f, -0.45f, -0.88f, 0.035f, true),
+                (-0.7f, -0.2f, -0.6f, 0.035f, false), (0.75f, 0.3f, -0.55f, 0.04f, true), (0.2f, 0.75f, -0.5f, 0.03f, false),
+                (-0.25f, 0.9f, 0.3f, 0.04f, true), (0.6f, 0.1f, 0.75f, 0.04f, false), (-0.6f, -0.3f, 0.7f, 0.035f, true),
+                (0.1f, -0.95f, 0.2f, 0.04f, false),
+            };
+
+            private static readonly (float X, float Y, float Z, float Size)[] MossTufts =
+            {
+                (-0.15f, 1f, 0.1f, 0.16f), (0.25f, 0.95f, -0.25f, 0.11f), (-0.4f, 0.85f, -0.3f, 0.09f), (0.35f, 0.9f, 0.35f, 0.1f),
+            };
+
+            /// <summary>
+            /// A grey river stone: darker grains and pale specks over it, a big one with tufts of moss over its top. Each mark sits
+            /// a little inside the rock's facets (they are jittered inward up to a tenth) and shows only where it faces the viewer.
+            /// </summary>
+            private static void Stone(VolumeBrush b)
+            {
+                float hx = b.Width / 2f, hy = b.Height / 2f, hz = b.Depth / 2f;
+                foreach ((float x, float y, float z, float size, bool light) in Flecks)
                 {
-                    (float fu, float fv) = b.FaceSize(4);
-                    b.FaceDisc(4, fu * 0.3f, fv * 0.2f, 0.05f, Rgba.White.WithAlpha(0.5f));
+                    StoneMark(b, hx, hy, hz, x, y, z, size * b.Width, light ? RiverStoneTop.Lighten(0.25f) : RiverStoneEdge.WithAlpha(0.55f));
+                }
+
+                if (b.Width >= PhysicsVolumes.BigStone - 0.01f)
+                {
+                    foreach ((float x, float y, float z, float size) in MossTufts)
+                    {
+                        StoneMark(b, hx, hy, hz, x, y, z, size * b.Width, Moss);
+                    }
+                }
+            }
+
+            /// <summary>A round mark on a rock's surface in the direction (x, y, z) of its frame, lying flat on it.</summary>
+            private static void StoneMark(VolumeBrush b, float hx, float hy, float hz, float x, float y, float z, float radius, Rgba color)
+            {
+                float length = (float)Math.Sqrt((x * x) + (y * y) + (z * z));
+                float dx = x / length, dy = y / length, dz = z / length;
+                float nx = dx / hx, ny = dy / hy, nz = dz / hz;
+                if (!b.Facing(nx, ny, nz))
+                {
+                    return;
+                }
+
+                const float Inside = 0.88f;
+                b.Disc(dx * hx * Inside, dy * hy * Inside, dz * hz * Inside, nx, ny, nz, radius, color);
+            }
+
+            /// <summary>
+            /// A brick (of the pot's clay): a mortar-coloured bevel round each face just inside its edges, a few pits; after its
+            /// first hit a crack round its middle, across its faces.
+            /// </summary>
+            private static void Brick(VolumeBrush b, bool cracked)
+            {
+                Rgba pit = BrickRed.Darken(0.35f);
+                for (int f = 0; f < 6; f++)
+                {
+                    if (!b.Visible(f))
+                    {
+                        continue;
+                    }
+
+                    (float hu, float hv) = b.FaceSize(f);
+                    float inset = Math.Min(0.03f, Math.Min(hu, hv) * 0.25f), line = 0.026f;
+                    float u0 = -hu + inset, u1 = hu - inset, v0 = -hv + inset, v1 = hv - inset;
+                    b.FaceLine(f, u0, v1, u1, v1, line, Mortar);
+                    b.FaceLine(f, u0, v0, u1, v0, line, Mortar.Darken(0.12f));
+                    b.FaceLine(f, u0, v0, u0, v1, line, Mortar);
+                    b.FaceLine(f, u1, v0, u1, v1, line, Mortar.Darken(0.12f));
+                    b.FaceDisc(f, -hu * 0.55f, hv * 0.25f, 0.016f, pit);
+                    b.FaceDisc(f, hu * 0.3f, -hv * 0.3f, 0.014f, pit);
+                    b.FaceDisc(f, hu * 0.62f, hv * 0.35f, 0.012f, pit);
+                    if (cracked && f >= 2)
+                    {
+                        // A zig-zag across the face near the brick's middle: its long faces and its top and foot run along x
+                        // (u), so the crack rings the brick.
+                        float u = hu * 0.08f;
+                        b.FaceLine(f, u - 0.03f, -hv, u + 0.03f, -hv * 0.3f, 0.032f, BrickEdge);
+                        b.FaceLine(f, u + 0.03f, -hv * 0.3f, u - 0.025f, hv * 0.35f, 0.032f, BrickEdge);
+                        b.FaceLine(f, u - 0.025f, hv * 0.35f, u + 0.02f, hv, 0.032f, BrickEdge);
+                    }
                 }
             }
 

@@ -120,7 +120,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public readonly struct PhysicsHit
     {
-        public PhysicsHit(int id, PhysicsItemKind kind, int hpAfter, float x, float y, float z, PhysicsRotation rotation, float vx, float vy, float vz, float strength, float at, PhysicsBreakCause cause)
+        public PhysicsHit(int id, PhysicsItemKind kind, int hpAfter, float x, float y, float z, PhysicsRotation rotation, float vx, float vy, float vz, float strength, float at, PhysicsBreakCause cause, float span = 0f)
         {
             Id = id;
             Kind = kind;
@@ -135,6 +135,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             Strength = strength;
             At = at;
             Cause = cause;
+            Span = span;
         }
 
         public int Id { get; }
@@ -165,6 +166,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float At { get; }
 
         public PhysicsBreakCause Cause { get; }
+
+        /// <summary>The item's span (a plank's or slab's length, a jar's or stone's size; 0 for its kind's own), so its pieces are cut at its size.</summary>
+        public float Span { get; }
 
         public bool Broke => HpAfter <= 0;
     }
@@ -201,7 +205,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// <summary>
     /// Twig's Slingshot with real 3D rigid bodies (Jitter2, pure C#), the owner's comparison prototype of 2026-12-13, reworked
     /// to the owner's words and videos (plan §4.5–4.6, the owner's word of 2026-12-14: "realistic physics, in all four
-    /// directions"): one table with big structures of twenty kinds of things on it (<see cref="PhysicsItems"/>), the acorn flying
+    /// directions"): one table with big structures of twenty-two kinds of things on it (<see cref="PhysicsItems"/>), the acorn flying
     /// into the scene and striking the first thing on its line, struck things tipping back off the table, toppling forward off
     /// its front or sliding off its ends, slow heavy collapses, and the goal an empty table.
     /// <list type="bullet">
@@ -786,7 +790,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private PhysicsHit HitOf(PhysicsItem item, float strength, PhysicsBreakCause cause)
         {
             JVector v = item.Body.Velocity;
-            return new PhysicsHit(item.Id, item.Kind, item.Hp, item.X, item.Y, item.Z, item.Rotation, v.X, v.Y, v.Z, strength, Time, cause);
+            return new PhysicsHit(item.Id, item.Kind, item.Hp, item.X, item.Y, item.Z, item.Rotation, v.X, v.Y, v.Z, strength, Time, cause, item.Span);
         }
 
         private bool AnyFaster(float speed)

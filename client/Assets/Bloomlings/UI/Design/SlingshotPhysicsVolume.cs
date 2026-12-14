@@ -833,7 +833,7 @@ namespace Bloomlings.Client.UI.Design
 
         private IReadOnlyList<PhysicsPart> Parts(PhysicsItemKind kind, float span)
         {
-            bool spans = kind == PhysicsItemKind.Plank || kind == PhysicsItemKind.Slab;
+            bool spans = PhysicsVolumes.TakesSpan(kind);
             long key = ((long)kind << 32) | (spans ? (uint)Math.Round(span * 1000f) : 0u);
             if (!_parts.TryGetValue(key, out IReadOnlyList<PhysicsPart>? parts))
             {

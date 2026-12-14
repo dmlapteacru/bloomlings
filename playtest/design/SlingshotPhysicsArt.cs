@@ -294,6 +294,8 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba BootYellow = C.MedalGold;
         private static readonly Rgba BoulderStone = C.TileStone.Mix(C.StoneMoss, 0.2f);
         private static readonly Rgba BoulderEdge = C.TileStoneEdge.Darken(0.32f);
+        private static readonly Rgba RiverStone = C.TileStone.Mix(C.StoneLine, 0.12f);
+        private static readonly Rgba BrickRed = C.BadgeHard.Mix(C.WoodDark, 0.42f);
 
         // ---- Debris ----
 
@@ -315,6 +317,8 @@ namespace Bloomlings.Playtest.Design
             PhysicsItemKind.Yarn => (YarnPink, C.LotusLine, C.LotusTip),
             PhysicsItemKind.Boot => (BootYellow, C.WoodDark, C.CreamTop),
             PhysicsItemKind.Boulder => (BoulderStone, BoulderEdge, C.CreamFace.Mix(C.TileStone, 0.35f)),
+            PhysicsItemKind.Stone => (RiverStone, C.TileStoneEdge, C.CreamFace.Mix(C.TileStone, 0.35f)),
+            PhysicsItemKind.Brick => (BrickRed, C.CreamLip.Mix(C.StoneTop, 0.5f), C.CreamFace.Mix(BrickRed, 0.3f)),
             _ => (C.StoneFace, C.StoneLip, C.CreamFace),
         };
 

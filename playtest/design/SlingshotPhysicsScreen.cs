@@ -153,7 +153,7 @@ namespace Bloomlings.Playtest.Design
     /// of 2026-12-13 to play the same mini-game with physics beside the precomputed one, in 3D since the owner's word of
     /// 2026-12-14): the same header, bar, acorns, reward and cleared card as <see cref="SlingshotScreen"/>, and under them the
     /// scene as the owner's storyboard lays it out: one table across the page's width with a big structure of the owner's
-    /// twenty kinds of things on it (plan §4.6: what pops, what cracks, what never breaks, mossy stone), real 3D rigid bodies
+    /// twenty-two kinds of things on it (plan §4.6: what pops, what cracks, what never breaks, mossy stone), real 3D rigid bodies
     /// drawn as shaded volumes from the one fixed viewpoint (<see cref="SlingshotPhysicsVolumeArt"/>: no perspective), the
     /// garden's ground in front of and under the table where what falls lands, and on the page's bottom Twig, his slingshot
     /// and the reward. A tap on a thing (or near one) aims there, the owner's word of 2026-12-14 (no pull): a ring closes in on

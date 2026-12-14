@@ -21,7 +21,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>A ball: the width is its diameter.</summary>
         Sphere,
 
-        /// <summary>A squashed ball (the boulder): its width, height and depth are its three diameters.</summary>
+        /// <summary>A squashed ball (the boulder, a stone): its width, height and depth are its three diameters.</summary>
         Ellipsoid,
 
         /// <summary>A gable roof: a triangle of the part's width at its foot rising to the part's height, run back the part's depth.</summary>
@@ -191,19 +191,41 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// The items' solids and sizes (cells): each kind's box (width × height × depth, upright) and the parts it is built of. The
-    /// physics makes its colliders from <see cref="Parts"/>, the page draws the same parts, so the two always agree. A plank's and
-    /// a slab's width is their span (from the stage); every other kind has its own.
+    /// physics makes its colliders from <see cref="Parts"/>, the page draws the same parts, so the two always agree. A stage
+    /// gives four kinds their width (a piece's span, <see cref="TakesSpan"/>): a plank's and a slab's length
+    /// (<see cref="Spans"/>), and the size of a jar and a stone, whose height and depth grow with it (<see cref="Scales"/>; the
+    /// owner's word of 2026-12-14: "jars of different sizes, stones"); every other kind has its own.
     /// </summary>
     public static class PhysicsVolumes
     {
         /// <summary>A bottle's neck, a birdhouse's roof and a boot's sole, as shares of their height; a jar's lid.</summary>
         public const float NeckShare = 0.38f, RoofShare = 0.38f, SoleShare = 0.31f, LidShare = 0.14f;
 
+        /// <summary>
+        /// A brick's height, a course (the stages lay bricks as shelves, courses and bricks on end). A small, a medium and a
+        /// large jar stand about as tall as two, three and four courses (<see cref="SmallJar"/>), so a shelf or a slab lies
+        /// level on jars and bricks together.
+        /// </summary>
+        public const float Course = 0.32f;
+
+        /// <summary>
+        /// The jar's three sizes, its width (cells; its height is 1.2 times it, its lid and its label follow): a small one as
+        /// tall as two courses of bricks, the medium one (the jar's own) as three, a large one as four. Glass pops at one hit
+        /// whatever its size; its mass grows with its volume.
+        /// </summary>
+        public const float SmallJar = 0.54f, MediumJar = 0.8f, LargeJar = 1.06f;
+
+        /// <summary>
+        /// The stones' sizes, their width (cells; height and depth follow, a river stone's flattened round): a pebble, a cobble
+        /// (the stone's own) and a big stone; the mossy boulder is the biggest stone of all. Stone never breaks: it is knocked off.
+        /// </summary>
+        public const float Pebble = 0.46f, Cobble = 0.64f, BigStone = 0.86f;
+
         /// <summary>A watering can's body (diameter as a share of its width, height as a share of its height).</summary>
         public const float CanBodyWidthShare = 0.6f, CanBodyHeightShare = 0.74f;
 
-        /// <summary>A boot's shaft, as a share of its width (at the back, the left as drawn upright).</summary>
-        public const float ShaftShare = 0.58f;
+        /// <summary>A boot's shaft, as a share of its width (at the back, the left as drawn upright); its round toe cap's diameter, as a share of its depth.</summary>
+        public const float ShaftShare = 0.58f, ToeShare = 1f;
 
         /// <summary>The foot of a cup, a vase and a flower pot, as a share of their top's diameter.</summary>
         public const float CupFoot = 0.64f, VaseFoot = 0.56f, PotFoot = 0.62f;
@@ -231,16 +253,41 @@ namespace Bloomlings.Client.Meta.MiniGames
             (1f, 0.52f, 0.86f), // Slab
             (0.52f, 1.48f, 0.6f), // Post: as tall as a jar (or a keg lying) on a slab, so a slab can rest on posts and jars together
             (1.06f, 0.76f, 0.96f), // Boulder
+            (Cobble, Cobble * 0.72f, Cobble * 0.88f), // Stone: a flattened round river stone (its size from the stage)
+            (0.9f, Course, 0.45f), // Brick: twice as long as deep, a course tall
         };
 
-        /// <summary>The kind's upright box: width, height and depth in cells (a plank's or a slab's width is <paramref name="span"/> when it is over 0).</summary>
+        /// <summary>Whether a stage gives the kind its length along its width (a plank, a slab).</summary>
+        public static bool Spans(PhysicsItemKind kind) => kind == PhysicsItemKind.Plank || kind == PhysicsItemKind.Slab;
+
+        /// <summary>Whether a stage gives the kind a size, its height and depth growing with its width (a jar, a stone).</summary>
+        public static bool Scales(PhysicsItemKind kind) => kind == PhysicsItemKind.Jar || kind == PhysicsItemKind.Stone;
+
+        /// <summary>Whether a stage may give the kind its width (<see cref="Spans"/> or <see cref="Scales"/>); every other kind ignores a span.</summary>
+        public static bool TakesSpan(PhysicsItemKind kind) => Spans(kind) || Scales(kind);
+
+        /// <summary>
+        /// The kind's upright box: width, height and depth in cells. When <paramref name="span"/> is over 0, a plank's or a
+        /// slab's width is it, and a jar or a stone is scaled to it (its height and depth in proportion).
+        /// </summary>
         public static (float Width, float Height, float Depth) Size(PhysicsItemKind kind, float span = 0f)
         {
             (float w, float h, float d) = Sizes[(int)kind];
-            return ((kind == PhysicsItemKind.Plank || kind == PhysicsItemKind.Slab) && span > 0f ? span : w, h, d);
+            if (span > 0f && Spans(kind))
+            {
+                return (span, h, d);
+            }
+
+            if (span > 0f && Scales(kind))
+            {
+                float scale = span / w;
+                return (span, h * scale, d * scale);
+            }
+
+            return (w, h, d);
         }
 
-        /// <summary>The solids of an item of <paramref name="kind"/> (span: a plank's or a slab's width), in its frame round its box's middle.</summary>
+        /// <summary>The solids of an item of <paramref name="kind"/> (span: a plank's or a slab's width, a jar's or a stone's size), in its frame round its box's middle.</summary>
         public static IReadOnlyList<PhysicsPart> Parts(PhysicsItemKind kind, float span = 0f)
         {
             (float w, float h, float d) = Size(kind, span);
@@ -288,6 +335,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     return new[] { new PhysicsPart(PhysicsPartShape.Sphere, 0f, 0f, 0f, w, w, w) };
 
                 case PhysicsItemKind.Boulder:
+                case PhysicsItemKind.Stone:
                     return new[] { new PhysicsPart(PhysicsPartShape.Ellipsoid, 0f, 0f, 0f, w, h, d) };
 
                 case PhysicsItemKind.Birdhouse:
@@ -316,16 +364,20 @@ namespace Bloomlings.Client.Meta.MiniGames
 
                 case PhysicsItemKind.Boot:
                 {
-                    float shaft = w * ShaftShare, sole = h * SoleShare;
+                    // The shaft at the back, the foot running forward from it to a round rubber toe cap (a ball as wide as the
+                    // boot is deep, its foot on the ground and its front at the box's end: the owner's word of 2026-12-14, "round").
+                    float shaft = w * ShaftShare, sole = h * SoleShare, toe = d * ToeShare;
+                    float toeX = (w / 2f) - (toe / 2f), footFrom = (-w / 2f) + shaft - 0.01f;
                     return new[]
                     {
                         new PhysicsPart(PhysicsPartShape.Box, (-w / 2f) + (shaft / 2f), 0f, 0f, shaft, h, d),
-                        new PhysicsPart(PhysicsPartShape.Box, (-w / 2f) + shaft + ((w - shaft) / 2f) - 0.01f, bottom + (sole / 2f), 0f, w - shaft + 0.02f, sole, d),
+                        new PhysicsPart(PhysicsPartShape.Box, (footFrom + toeX) / 2f, bottom + (sole / 2f), 0f, toeX - footFrom, sole, d),
+                        new PhysicsPart(PhysicsPartShape.Sphere, toeX, bottom + (toe / 2f), 0f, toe, toe, toe),
                     };
                 }
 
                 default:
-                    // Crate, plank, slab, post.
+                    // Crate, plank, slab, post, brick.
                     return new[] { new PhysicsPart(PhysicsPartShape.Box, 0f, 0f, 0f, w, h, d) };
             }
         }

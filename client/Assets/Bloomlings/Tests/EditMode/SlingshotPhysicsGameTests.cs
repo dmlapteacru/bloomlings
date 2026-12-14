@@ -176,10 +176,11 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheTwentyItems_AreClassedByTheirMaterial_TheirFall_AndTheirEnd()
+        public void TheItems_AreClassedByTheirMaterial_TheirFall_AndTheirEnd()
         {
-            // The owner's twenty of 2026-12-14 (plan §4.6): four classes read from the material, at most two hits, no counters.
-            Assert.That(PhysicsItems.All.Count, Is.EqualTo(20));
+            // The owner's twenty of 2026-12-14 (plan §4.6) and the stone and the brick of the owner's word later that day ("round;
+            // jars of different sizes, stones, bricks"): four classes read from the material, at most two hits, no counters.
+            Assert.That(PhysicsItems.All.Count, Is.EqualTo(22));
             Assert.That(PhysicsItems.All.Select(s => s.Kind), Is.EqualTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()), "one spec a kind, in order");
             foreach (PhysicsItemSpec spec in PhysicsItems.All)
             {
@@ -206,9 +207,9 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Pops), Is.EqualTo(6));
-            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Cracks), Is.EqualTo(6));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Cracks), Is.EqualTo(7));
             Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Shoves), Is.EqualTo(5));
-            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Moss), Is.EqualTo(3));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Stone), Is.EqualTo(4));
             Assert.That(PhysicsItems.Of(PhysicsItemKind.Can).Breakable, Is.False, "tin cans are knocked off, never broken (the owner)");
 
             // Thresholds rise from glass to wood; the mossy stone is the densest.
@@ -288,7 +289,19 @@ namespace Bloomlings.Client.Tests
                 P(PhysicsItemKind.Jar, Mid - (across / 2f), 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Jar, Mid + (across / 2f), 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Jar, Mid, 0f, PhysicsPose.LyingZ),
             });
             Assert.That(jars[2].Y - jars[0].Y, Is.EqualTo((across * (float)Math.Sqrt(0.75)) + PhysicsItems.StackGap).Within(1e-4f), "nested, not on the lying jars' boxes");
-            Assert.Throws<ArgumentException>(() => PhysicsItems.Place(new[] { P(PhysicsItemKind.Jar, Mid, 0f, PhysicsPose.Upright, 2f) }), "only planks and slabs span");
+            Assert.Throws<ArgumentException>(() => PhysicsItems.Place(new[] { P(PhysicsItemKind.Crate, Mid, 0f, PhysicsPose.Upright, 2f) }), "only planks, slabs, jars and stones take a span");
+
+            // Jars of a size: a large one stands four courses of bricks tall, a small one lying end on nests in the groove of two
+            // more of its size.
+            List<PhysicsPlacement> sized = PhysicsItems.Place(new[]
+            {
+                P(PhysicsItemKind.Jar, Mid - 1.5f, 0f, PhysicsPose.Upright, PhysicsVolumes.LargeJar),
+                P(PhysicsItemKind.Jar, Mid - (PhysicsVolumes.SmallJar / 2f), 0f, PhysicsPose.LyingZ, PhysicsVolumes.SmallJar),
+                P(PhysicsItemKind.Jar, Mid + (PhysicsVolumes.SmallJar / 2f), 0f, PhysicsPose.LyingZ, PhysicsVolumes.SmallJar),
+                P(PhysicsItemKind.Jar, Mid, 0f, PhysicsPose.LyingZ, PhysicsVolumes.SmallJar),
+            });
+            Assert.That(sized[0].Height, Is.EqualTo(4f * PhysicsVolumes.Course).Within(0.02f), "a large jar, four courses tall");
+            Assert.That(sized[3].Y - sized[1].Y, Is.EqualTo(PhysicsVolumes.SmallJar * (float)Math.Sqrt(0.75)).Within(1e-4f), "small jars nest by their own size");
         }
 
         [Test]
@@ -329,6 +342,26 @@ namespace Bloomlings.Client.Tests
 
             // The pyramids of things lying end on (jars, tin cans, kegs; the candies of the owner's video) stand nested as placed.
             Assert.That(nested, Is.GreaterThanOrEqualTo(8), "the stages' pyramids nest their upper rows in the grooves");
+
+            // The owner's word of 2026-12-14 ("round; jars of different sizes, stones, bricks"): jars of all three sizes and on
+            // every stage, stones of several sizes, a stone or the boulder on nearly every stage, bricks on nearly every stage
+            // from the clay's (the second) on (the rollers' stage keeps to what rolls).
+            List<PhysicsPiece> pieces = PhysicsItems.Stages.SelectMany(st => st.Pieces).ToList();
+            float SizeOf(PhysicsPiece piece) => PhysicsVolumes.Size(piece.Kind, piece.Span).Width;
+            Assert.That(pieces.Where(p => p.Kind == PhysicsItemKind.Jar).Select(SizeOf).Distinct(), Is.EquivalentTo(new[] { PhysicsVolumes.SmallJar, PhysicsVolumes.MediumJar, PhysicsVolumes.LargeJar }));
+            Assert.That(pieces.Where(p => p.Kind == PhysicsItemKind.Stone).Select(SizeOf).Distinct().Count(), Is.GreaterThanOrEqualTo(3), "stones from a pebble to a big one");
+            int stony = 0, bricky = 0;
+            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                IReadOnlyList<PhysicsPiece> stage = PhysicsItems.Stages[s].Pieces;
+                Assert.That(stage.Any(p => p.Kind == PhysicsItemKind.Jar), Is.True, "stage " + (s + 1) + " has jars");
+                Assert.That(stage.Any(p => p.Kind == PhysicsItemKind.Brick) && s == 0, Is.False, "the first stage is glass and stone, the bricks' clay comes second");
+                stony += stage.Any(p => p.Kind == PhysicsItemKind.Stone || p.Kind == PhysicsItemKind.Boulder) ? 1 : 0;
+                bricky += stage.Any(p => p.Kind == PhysicsItemKind.Brick) ? 1 : 0;
+            }
+
+            Assert.That(stony, Is.GreaterThanOrEqualTo(5), "a stone or the boulder on nearly every stage");
+            Assert.That(bricky, Is.GreaterThanOrEqualTo(4), "bricks on nearly every stage after the first");
         }
 
         /// <summary>How far an item may move (cells) and turn (radians) as its stage settles, and the tallest a stage stands.</summary>
@@ -625,13 +658,131 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void AJar_ComesInThreeSizes_ItsSolidsAndMassGrowingWithIt_AndPopsAtOneHitWhateverItsSize()
+        {
+            // The owner's word of 2026-12-14: "jars of different sizes". A jar's size is its width; its height (1.2 times it), its
+            // lid and its mass grow with it, density x volume; glass pops at one hit whatever its size.
+            Assert.That(PhysicsVolumes.Size(PhysicsItemKind.Jar), Is.EqualTo(PhysicsVolumes.Size(PhysicsItemKind.Jar, PhysicsVolumes.MediumJar)), "the jar's own size is the medium one");
+            Assert.That(PhysicsVolumes.SmallJar, Is.LessThan(PhysicsVolumes.MediumJar));
+            Assert.That(PhysicsVolumes.MediumJar, Is.LessThan(PhysicsVolumes.LargeJar));
+            float medium = 0f;
+            foreach (float size in new[] { PhysicsVolumes.MediumJar, PhysicsVolumes.SmallJar, PhysicsVolumes.LargeJar })
+            {
+                (float w, float h, float d) = PhysicsVolumes.Size(PhysicsItemKind.Jar, size);
+                Assert.That((w, d), Is.EqualTo((size, size)), size + ": as wide and deep as its size");
+                Assert.That(h, Is.EqualTo(size * 1.2f).Within(1e-4f), size + ": 1.2 times as tall");
+                IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(PhysicsItemKind.Jar, size);
+                IReadOnlyList<PhysicsPart> own = PhysicsVolumes.Parts(PhysicsItemKind.Jar);
+                float scale = size / PhysicsVolumes.MediumJar;
+                Assert.That(parts.Count, Is.EqualTo(own.Count), "the same body and lid");
+                for (int i = 0; i < parts.Count; i++)
+                {
+                    Assert.That(parts[i].Shape, Is.EqualTo(own[i].Shape));
+                    Assert.That((parts[i].Width, parts[i].Height, parts[i].Y), Is.EqualTo((own[i].Width * scale, own[i].Height * scale, own[i].Y * scale)).Using<(float, float, float)>((a, b) =>
+                        Math.Abs(a.Item1 - b.Item1) < 1e-4f && Math.Abs(a.Item2 - b.Item2) < 1e-4f && Math.Abs(a.Item3 - b.Item3) < 1e-4f ? 0 : 1), "its parts scaled");
+                }
+
+                using var game = On(P(PhysicsItemKind.Jar, Mid, -0.2f, PhysicsPose.Upright, size));
+                PhysicsItem jar = game.Items.Single();
+                Assert.That((jar.Width, jar.Height, jar.Depth), Is.EqualTo((w, h, d)));
+                Assert.That(Math.Abs(jar.Y - (h / 2f)), Is.LessThan(0.03f), size + ": it stands on the table");
+                medium = size == PhysicsVolumes.MediumJar ? jar.Mass : medium;
+                Assert.That(jar.Mass, Is.EqualTo(medium * scale * scale * scale).Within(1).Percent, size + ": its mass grows with its volume");
+                Assert.That(jar.Spec.Class, Is.EqualTo(PhysicsClass.Pops));
+                Shoot(game, On(game, jar));
+                Assert.That(game.Items, Has.No.Member(jar), size + ": popped at one hit");
+                Assert.That(game.Hits.Single(hit => hit.Id == jar.Id).Cause, Is.EqualTo(PhysicsBreakCause.Acorn));
+            }
+        }
+
+        [Test]
+        public void AStone_NeverBreaks_IsHeavy_AndComesInSizes()
+        {
+            // The owner's word of 2026-12-14: "stones". Grey river stone, the stone class with the mossy scaffolding and the
+            // boulder: nothing breaks it, it is as dense as the mossy stone, and from a pebble to a big stone it grows in size and
+            // mass; the boulder is the biggest stone of all.
+            PhysicsItemSpec stone = PhysicsItems.Of(PhysicsItemKind.Stone);
+            Assert.That(stone.Material, Is.EqualTo(PhysicsMaterial.Stone));
+            Assert.That(stone.Class, Is.EqualTo(PhysicsClass.Stone));
+            Assert.That(PhysicsItems.Of(PhysicsItemKind.Boulder).Class, Is.EqualTo(PhysicsClass.Stone));
+            Assert.That(stone.Breakable, Is.False);
+            Assert.That(float.IsPositiveInfinity(stone.Threshold), Is.True, "knocks never hurt it");
+            Assert.That(stone.Break, Is.EqualTo(PhysicsBreak.Thud));
+            Assert.That(stone.Density, Is.EqualTo(PhysicsItems.Of(PhysicsItemKind.Slab).Density), "as heavy as the mossy stone");
+            Assert.That(stone.Density, Is.GreaterThan(PhysicsItems.All.Where(s => s.Class != PhysicsClass.Stone).Max(s => s.Density)), "heavier than anything that is not stone");
+            Assert.That(PhysicsVolumes.Parts(PhysicsItemKind.Stone, PhysicsVolumes.BigStone).Single().Shape, Is.EqualTo(PhysicsPartShape.Ellipsoid), "a flattened round");
+
+            float last = 0f;
+            foreach (float size in new[] { PhysicsVolumes.Pebble, PhysicsVolumes.Cobble, PhysicsVolumes.BigStone })
+            {
+                using var game = On(P(PhysicsItemKind.Stone, Mid, 0.2f, PhysicsPose.Upright, size));
+                PhysicsItem item = game.Items.Single();
+                Assert.That(item.Width, Is.EqualTo(size).Within(1e-5f));
+                Assert.That(item.Mass, Is.GreaterThan(last), size + ": a bigger stone is heavier");
+                last = item.Mass;
+                Assert.That(Math.Abs(item.Y - (item.Height / 2f)), Is.LessThan(0.03f), size + ": it rests on the table");
+            }
+
+            Assert.That(PhysicsVolumes.Size(PhysicsItemKind.Boulder).Width, Is.GreaterThan(PhysicsVolumes.BigStone), "the boulder is the biggest stone");
+        }
+
+        [Test]
+        public void ABrick_IsClay_CracksAtTheFirstHit_AndBreaksAtTheSecond()
+        {
+            // The owner's word of 2026-12-14: "bricks", the stages' building block: the flower pot's clay, two hits, a crack after
+            // the first; a brick's course is a third of its length, a small, a medium and a large jar two, three and four courses.
+            PhysicsItemSpec brick = PhysicsItems.Of(PhysicsItemKind.Brick);
+            Assert.That(brick.Material, Is.EqualTo(PhysicsItems.Of(PhysicsItemKind.Pot).Material));
+            Assert.That((brick.Class, brick.Hits, brick.Break), Is.EqualTo((PhysicsClass.Cracks, 2, PhysicsBreak.Crumble)));
+            (float w, float h, float d) = PhysicsVolumes.Size(PhysicsItemKind.Brick);
+            Assert.That(h, Is.EqualTo(PhysicsVolumes.Course));
+            Assert.That(w, Is.EqualTo(2f * d).Within(1e-5f), "twice as long as deep");
+            Assert.That(PhysicsVolumes.Size(PhysicsItemKind.Brick, 2f), Is.EqualTo((w, h, d)), "a brick keeps its size");
+            Assert.That(PhysicsVolumes.Size(PhysicsItemKind.Jar).Height, Is.EqualTo(3f * PhysicsVolumes.Course).Within(0.01f));
+
+            // A fall of a course does not crack it; a fall off a slab does.
+            float course = (float)Math.Sqrt(2.0 * SlingshotPhysicsGame.Gravity * PhysicsVolumes.Course);
+            float slab = (float)Math.Sqrt(2.0 * SlingshotPhysicsGame.Gravity * 1.0);
+            Assert.That(course, Is.LessThan(brick.Threshold));
+            Assert.That(slab, Is.GreaterThan(brick.Threshold));
+
+            using var game = On(P(PhysicsItemKind.Brick, Mid, -0.8f));
+            PhysicsItem item = game.Items.Single();
+            Shoot(game, On(game, item));
+            Assert.That(game.Hits.Count(hit => hit.Id == item.Id && hit.Cause == PhysicsBreakCause.Acorn), Is.EqualTo(1));
+            if (game.Items.Contains(item))
+            {
+                Assert.That(item.Hp, Is.EqualTo(1), "cracked");
+                Shoot(game, On(game, item));
+                Assert.That(game.Hits.Any(hit => hit.Id == item.Id && hit.Broke), Is.True, "broken at the second hit, or knocked off");
+            }
+
+            Assert.That(game.StageCleared, Is.True);
+        }
+
+        [Test]
+        public void TheBoot_HasARoundToe()
+        {
+            // The owner's word of 2026-12-14, "round": the boot's foot ends in a ball, its front at the box's end and its foot on
+            // the ground, so it still stands on its sole and the shaft's foot.
+            IReadOnlyList<PhysicsPart> boot = PhysicsVolumes.Parts(PhysicsItemKind.Boot);
+            (float w, float h, float d) = PhysicsVolumes.Size(PhysicsItemKind.Boot);
+            PhysicsPart toe = boot.Single(part => part.Shape == PhysicsPartShape.Sphere);
+            Assert.That(toe.X + (toe.Width / 2f), Is.EqualTo(w / 2f).Within(1e-5f), "the toe at the front");
+            Assert.That(toe.Y - (toe.Width / 2f), Is.EqualTo(-h / 2f).Within(1e-5f), "on the ground");
+            Assert.That(toe.Width, Is.LessThanOrEqualTo(d + 1e-5f), "no wider than the boot is deep");
+            using var game = On(P(PhysicsItemKind.Boot, Mid, 0f));
+            Assert.That(SlingshotPhysicsBot.Turned(game.Items.Single().Placed.Rotation, game.Items.Single().Rotation), Is.LessThan(0.02f), "it stands still on its sole");
+        }
+
+        [Test]
         public void WhatNeverBreaks_IsOnlyKnockedOff_AndTheTableIsClearOnlyWhenEmpty()
         {
-            // The goal is an empty table (the owner, 2026-12-14): tin, rubber, wool and mossy stone never break, and only a fall
-            // takes them away; the stage is clear only when they are gone too.
+            // The goal is an empty table (the owner, 2026-12-14): tin, rubber, wool and stone (mossy or grey) never break, and only
+            // a fall takes them away; the stage is clear only when they are gone too.
             foreach (PhysicsItemSpec spec in PhysicsItems.All.Where(s => !s.Breakable))
             {
-                using var game = On(P(spec.Kind, Mid, 0f, PhysicsPose.Upright, spec.Spans ? 1.4f : 0f));
+                using var game = On(P(spec.Kind, Mid, 0f, PhysicsPose.Upright, PhysicsVolumes.Spans(spec.Kind) ? 1.4f : 0f));
                 PhysicsItem item = game.Items.Single();
                 int shots = 0;
                 for (; shots < 6 && !game.StageCleared; shots++)
@@ -769,9 +920,9 @@ namespace Bloomlings.Client.Tests
         }
 
         /// <summary>
-        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six big central structures of 13 to 15 things nearly as
-        /// wide as the table of 6.6 cells, with no shot freezing a thing on its way off: simple 3, 3, 3, 4, 4, 5 = 22; greedy 16;
-        /// the casual bot 44.0 over the test's four seeds, 41.5 over forty, 6.2 to 7.4 a stage): the simple bot's total, one
+        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six big central structures of 13 to 18 things nearly as
+        /// wide as the table of 6.6 cells, of jars in three sizes, stones and bricks: simple 3, 3, 5, 5, 3, 5 = 24; greedy 17;
+        /// the casual bot 43.0 over the test's four seeds, 42.9 over forty, 6.2 to 7.5 a stage): the simple bot's total, one
         /// stage's most for it, and the casual bot's mean total over the test's four seeds.
         /// Physics is chaotic, so the bounds leave room; the starting 25 acorns carry a new player through about three and a half
         /// of the six tables, the test button's 10 the rest of the way in two or three presses.
