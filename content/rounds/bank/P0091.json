@@ -2,13 +2,33 @@
  "picture": "P0091",
  "candidates": [],
  "rejected": [],
- "searched": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+canal+latch||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.09,
+    "attempts": 64,
+    "quick": 170,
+    "evaluated": 29,
+    "seconds": 2210
+   },
+   "tried": 64,
+   "found": 0,
+   "reasons": {
+    "evaluate: канал: решает не ровно один выход (single)": 29,
+    "быстрая оценка вне зоны после поправок": 8,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 27,
+    "связки: доза снижена до минимума (вынужденные решения)": 24
+   }
+  }
+ ],
  "tune": {
   "Super Hard|links+canal+latch|Super Hard": {
-   "t": 0.45,
+   "t": 0.09,
    "cols": 5,
-   "offset": -1.71,
-   "quick": 0.05,
+   "offset": -2.32,
+   "quick": 0.125,
    "at": "2026-12-14"
   }
  }

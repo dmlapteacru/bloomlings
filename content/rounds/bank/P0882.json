@@ -665,12 +665,29 @@
     "вне зоны позиции (проходит фильтры)": 1,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Super Hard|links+canal+latch||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": null,
+    "attempts": 0,
+    "quick": 0,
+    "evaluated": 0,
+    "seconds": null
+   },
+   "tried": 0,
+   "found": 0,
+   "reasons": {
+    "канал: нет острова за водой с двумя выходами и родником (17 §8)": 1
+   }
   }
  ],
  "tune": {
   "Normal|latch+links+hidden|regular": {
    "trap": true,
    "offset": 2.21
-  }
+  },
+  "Super Hard|links+canal+latch|Super Hard": {}
  }
 }

@@ -601,6 +601,24 @@
     "evaluate: нет решения": 1,
     "evaluate: ниже 5 %": 1
    }
+  },
+  {
+   "combo": "Hard|repair+latch+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.22,
+    "attempts": 8,
+    "quick": 18,
+    "evaluated": 6,
+    "seconds": 8
+   },
+   "tried": 8,
+   "found": 1,
+   "reasons": {
+    "засов: ключ недоступен (материал пути заперт за засовом) или не хватило колонок нужной глубины": 2,
+    "evaluate: засов: засов 1 (колонка 1): открылся при 80 % W на сохранённом решении, нужно до 80 % (§8)": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 4
+   }
   }
  ],
  "tune": {
@@ -613,6 +631,16 @@
   },
   "Super Hard|links+latch+hidden|Super Hard": {
    "offset": -5.73
+  },
+  "Hard|repair+latch+cells|Hard": {
+   "t": 0.22,
+   "cols": 4,
+   "offset": -5.12,
+   "quick": 0.225,
+   "at": "2026-12-14"
   }
- }
+ },
+ "placed": [
+  "P0938-Hrepair+latch+cells-g1213-a-7"
+ ]
 }
