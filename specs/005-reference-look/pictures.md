@@ -133,10 +133,10 @@ Folder `client/Assets/Bloomlings/Art/Icons/Resources/Icons/` (both builds embed 
 
 | # | File | Size | What | Slot |
 |---|---|---|---|---|
-| D1 | `booster-extra_slot.png` | 512 × 512 | Extra Slot: a cream planter tray with a green plus (the owner's icons of 2026-12-14, `Art/Icons/README.md`); the icon only, no box (the game draws the cream box, the badge and the price); about 2% margin | `booster.extra_slot` |
-| D2 | `booster-shuffle.png` | 512 × 512 | Shuffle: two yellow arrows round a leaf, a flower and an acorn | `booster.shuffle` |
-| D3 | `booster-return.png` | 512 × 512 | Return: a yellow arrow turning back with a smiling acorn | `booster.return` |
-| D4 | `booster-bloom_burst.png` | 512 × 512 | Bloom Burst: a pink lotus in a glowing burst | `booster.bloom_burst` |
+| D1 | `booster-extra_slot.png` | 512 × 512 | Extra Slot: two cream slots behind a green tile with a plus (the owner's icons of 2026-12-14, `Art/Icons/README.md`); the icon only, no box (the game draws the cream box, the badge and the price); about 2% margin | `booster.extra_slot` |
+| D2 | `booster-shuffle.png` | 512 × 512 | Shuffle: two yellow arrows round a flower tile and a leaf tile | `booster.shuffle` |
+| D3 | `booster-return.png` | 512 × 512 | Return: a yellow arrow turning back over a leaf tile | `booster.return` |
+| D4 | `booster-bloom_burst.png` | 512 × 512 | Bloom Burst: a pink flower in a yellow burst | `booster.bloom_burst` |
 
 Folder `client/Assets/Bloomlings/Art/Decor/Resources/Decor/`:
 

@@ -1,8 +1,10 @@
 """The owner's booster icons of 2026-12-14 ("use these booster icons everywhere").
 
-Usage: python3 -I boosters_2026_12_14.py <inputs> <out>
-<inputs> holds one folder per picture as sent, each with in.png: 1 Return (the arrow with the acorn), 2 Shuffle, 3 Extra
-Slot, 4 Bloom Burst. Each 1254 px picture's body sits at alpha 253, so alpha is scaled by 255/250 (capped), alpha of 24 or
+Usage: python3 -I boosters_2026_12_14.py <inputs> <out> [order]
+<inputs> holds one folder per picture as sent, each with in.png; [order] names the boosters of folders 1-4. The owner's
+second set of that day ("use these", the one in the game) came as extra_slot,bloom_burst,return,shuffle (a cream slot
+pair behind a green plus tile, a pink flower in a yellow burst, a yellow arrow over a green leaf tile, two arrows round a
+pink flower tile and a green leaf tile); the first set (return,shuffle,extra_slot,bloom_burst, the default) is replaced. Each 1254 px picture's body sits at alpha 253, so alpha is scaled by 255/250 (capped), alpha of 24 or
 less is cleared with its colour, and specks apart from the picture (8-connected pieces under 400 px) are removed. Each is
 cut to its alpha box, padded to a square with a 2% margin and resized with Lanczos to 512 px, PNG32
 (Icons/booster-{id}.png), and the four make the Store's 2-by-2 sheet (Shop/booster-atlas-v3.png, 1024 px: Extra Slot,
@@ -14,6 +16,7 @@ import numpy as np
 from PIL import Image
 
 src_root, out_root = sys.argv[1], sys.argv[2]
+order = (sys.argv[3] if len(sys.argv) > 3 else 'return,shuffle,extra_slot,bloom_burst').split(',')
 os.makedirs(out_root, exist_ok=True)
 
 def components(mask):
@@ -54,7 +57,7 @@ def square(im, side=512, margin=0.02):
     return c.resize((side, side), Image.LANCZOS)
 
 icons = {}
-for i, name in ((1, 'return'), (2, 'shuffle'), (3, 'extra_slot'), (4, 'bloom_burst')):
+for i, name in enumerate(order, 1):
     icons[name] = square(load(i))
     icons[name].save(os.path.join(out_root, 'booster-%s.png' % name), optimize=True)
     print('booster-%s.png' % name, icons[name].size)

@@ -42,16 +42,18 @@ The owner's new menu icons, sent with the Home mockup, replaced `nav-shop.png`, 
 
 ## The booster icons of 2026-12-14
 
-The owner's four booster icons, sent in the chat on 2026-12-14 with "use these booster icons everywhere", replaced the
-earlier `booster-*.png`. `tools/navigation/boosters_2026_12_14.py` cuts them: alpha scaled by 255/250 (the bodies sit at
-253), alpha of 24 or less cleared with its colour, specks under 400 px apart from the picture removed, cut to the alpha
-box, squared with a 2% margin, 512 × 512. The same four make the Store's sheet `Shop/booster-atlas-v3.png` (1024 × 1024,
-`eb1c3a8ada529fa99078907af5cefd76909e2d4d48cfc541407a189d109b8367`), which the booster bar, the bundles and every
+The owner's booster icons, sent in the chat on 2026-12-14: a first set with "use these booster icons everywhere" (an
+acorn on a turning arrow, arrows round a leaf, a flower and an acorn, a planter tray with a plus, a lotus in a burst), then,
+the same day, the set in the game with "use these". `tools/navigation/boosters_2026_12_14.py` cuts them (inputs in the
+order `extra_slot,bloom_burst,return,shuffle`): alpha scaled by 255/250 (the bodies sit at 253), alpha of 24 or less
+cleared with its colour, specks under 400 px apart from the picture removed, cut to the alpha box, squared with a 2%
+margin, 512 × 512. The same four make the Store's sheet `Shop/booster-atlas-v3.png` (1024 × 1024,
+`1755a98e197cf294d42044d1ba81b943df4866213dadaa08556eb78105596ab5`), which the booster bar, the bundles and every
 other booster icon draw.
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
-| `booster-extra_slot.png` | Extra Slot: a cream planter tray with a green plus, leaves and a daisy | 1254 × 1254 PNG `35a8a99761967e43275b8a5f8ce98de34cc84b6d4409acf631d89258f59bd3bd` | 512 × 512 | `1f89fbb5434f035ea52642b6d85ef354d3d3f647fe0285c7f685850b9cb9a2fc` |
-| `booster-shuffle.png` | Shuffle: two yellow arrows round a leaf, a pink flower and an acorn | 1254 × 1254 PNG `c86ae5095ec5b0c84013d10ba71d4e8c31e0f5c862744926b8db8b3c95891ada` | 512 × 512 | `5deeb2e138757dd0df8d878954d4a799ee16f212bbfaab1978dbde488374cf8c` |
-| `booster-return.png` | Return: a yellow arrow turning back with a smiling acorn | 1254 × 1254 PNG `090bb3b1adcb27e2d3f4504f8ed0f548c6b1913308b5027b6d082e870cbf4f7a` | 512 × 512 | `4854eff8f58d3d6203bdc4cf90d70d9933ce5d53b6fceff636ab8ed853860eef` |
-| `booster-bloom_burst.png` | Bloom Burst: a pink lotus in a glowing burst with sparkles and petals | 1254 × 1254 PNG `8355893eedd9364b2a902cfb002efa341e0aa39e4a38860367712e74478f37f1` | 512 × 512 | `aebc39c06a46ff8a21c6164f60281a153fb63ec4f97340666e3744bee0241433` |
+| `booster-extra_slot.png` | Extra Slot: two cream slots behind a green tile with a cream plus | 1254 × 1254 PNG `2dd166a13f858cce6fe479f4089e5382e9c149b3512ee35c45bb18814c9dfee0` | 512 × 512 | `5e9b5c3df9ea3486d9b765d1f81b543d819e2d8839504dcf73853a56c1e5be1f` |
+| `booster-shuffle.png` | Shuffle: two yellow arrows round a pink flower tile and a green leaf tile | 1254 × 1254 PNG `d36bd1ec7e0a1dd2a1f3c515234bf8bdc99834fb32571a1961274b7f140e42b7` | 512 × 512 | `67448b1baae9d641fd3b357f89b014e80591c0672289b3b11618eb3220fcf2c3` |
+| `booster-return.png` | Return: a yellow arrow turning back over a green leaf tile | 1254 × 1254 PNG `f7cf99f2761d5c6f66c537b632e09b105a0b256629be28d664e7dce1d9dec413` | 512 × 512 | `2ab9e3c71d37b07654dd47dcc6aab94c7ad245cabd3f799fa6cf1f18da7a202a` |
+| `booster-bloom_burst.png` | Bloom Burst: a pink flower in a yellow burst | 1254 × 1254 PNG `2f730cc57d96bac457ef54cd27394a08503295ce71138eb3f2213c3f356c8ac8` | 512 × 512 | `541c8631bedd30d1a67755b67841f3842fddd518605f449b4d8c3d862bdb33ed` |
