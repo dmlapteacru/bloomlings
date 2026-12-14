@@ -296,7 +296,7 @@ namespace Bloomlings.Client.UI.Design
 
         public const float MockTimerHeightShare = 0.044f;
 
-        /// <summary>The progress bar under the header (the mockup's wooden pill): its width and height, and its gap under the header, as shares of W.</summary>
+        /// <summary>The progress bar under the header (since the owner's word of 2026-12-14 a channel, no longer the wooden pill): its width and height, and its gap under the header, as shares of W.</summary>
         public const float BarWidthShare = 0.84f;
 
         public const float BarHeightShare = 0.105f;
@@ -312,6 +312,36 @@ namespace Bloomlings.Client.UI.Design
             float h = r.W * BarHeightShare;
             float top = r.Header.Bottom + (r.W * BarGapShare);
             return new Box(r.Safe.CenterX - (r.W * BarWidthShare / 2f), top, r.Safe.CenterX + (r.W * BarWidthShare / 2f), top + h);
+        }
+
+        /// <summary>
+        /// The pictures at the progress bar's two ends (the owner's word of 2026-12-14: "booster icons for now, placeholders we
+        /// can change for each bar"): booster ids drawn by the hosts' booster icon. Change them when a bar gets its own.
+        /// </summary>
+        public static string ProgressLeftIcon { get; set; } = "extra_slot";
+
+        /// <summary>The picture at the progress bar's right end (a placeholder, as <see cref="ProgressLeftIcon"/>).</summary>
+        public static string ProgressRightIcon { get; set; } = "bloom_burst";
+
+        /// <summary>The channel's height, a share of the bar's.</summary>
+        public const float ChannelHeightShare = 0.82f;
+
+        /// <summary>The end pictures' size, a share of the bar's height.</summary>
+        public const float EndIconShare = 1.25f;
+
+        /// <summary>The progress bar's channel (the owner's word of 2026-12-14): between its two end pictures, which overlap its ends.</summary>
+        public static Box Channel(Box bar)
+        {
+            float h = bar.Height * ChannelHeightShare, icon = bar.Height * EndIconShare;
+            return new Box(bar.Left + (icon * 0.42f), bar.CenterY - (h / 2f), bar.Right - (icon * 0.42f), bar.CenterY + (h / 2f));
+        }
+
+        /// <summary>The picture at the bar's left (<paramref name="right"/> false) or right end, centered on the channel's end.</summary>
+        public static Box BarEnd(Box bar, bool right)
+        {
+            float icon = bar.Height * EndIconShare;
+            float cx = right ? bar.Right - (icon / 2f) : bar.Left + (icon / 2f);
+            return Box.FromCenter(cx, bar.CenterY, icon, icon);
         }
 
         /// <summary>The first mockup bubble's top: under the progress bar.</summary>

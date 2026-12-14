@@ -133,6 +133,18 @@ namespace Bloomlings.Client.UI.Design
             /// <summary>Home's dark header pill behind the Coins (the owner's Home mockup of 2026-12-14), drawn at 85% opacity.</summary>
             public static readonly Rgba HeaderPill = Rgba.FromHex("#1F3A6A");
 
+            /// <summary>Home's progress bar (the owner's word of 2026-12-14, "like a channel"): the channel pressed in, dark.</summary>
+            public static readonly Rgba ProgressChannel = Rgba.FromHex("#4A3020");
+
+            /// <summary>Home's progress bar: the volumetric fill's middle green.</summary>
+            public static readonly Rgba ProgressFill = Rgba.FromHex("#6CD020");
+
+            /// <summary>Home's progress bar: the fill's lime top.</summary>
+            public static readonly Rgba ProgressFillTop = Rgba.FromHex("#C2F23C");
+
+            /// <summary>Home's progress bar: the fill's deep bottom.</summary>
+            public static readonly Rgba ProgressFillDeep = Rgba.FromHex("#2E9412");
+
             /// <summary>The floating buttons' label pill under the badge, a deeper sage that keeps its white letters legible.</summary>
             public static readonly Rgba PromoBadgeLabel = Rgba.FromHex("#6C8A62");
             public static readonly Rgba GardenLabelFillTop = Rgba.FromHex("#FFFFFF");
@@ -388,6 +400,10 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.bubble.green"] = BubbleGreen,
                 ["ui.bubble.pink"] = BubblePink,
                 ["ui.header.pill"] = HeaderPill,
+                ["ui.progress.channel"] = ProgressChannel,
+                ["ui.progress.fill"] = ProgressFill,
+                ["ui.progress.fill_top"] = ProgressFillTop,
+                ["ui.progress.fill_deep"] = ProgressFillDeep,
                 ["pod.mystery"] = PodMystery,
                 ["pod.mystery_mark"] = PodMysteryMark,
                 ["special.gate"] = SpecialGate,

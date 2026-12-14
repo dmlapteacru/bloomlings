@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 129 | 24 | 153 |
+| UI kit | 130 | 25 | 155 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **328** | **67** | **395** |
+| **All** | **329** | **68** | **397** |
 
 ## Brand
 
@@ -277,7 +277,8 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.home.bubble.label` | Home's round bubble's label: a capsule of the bubble's colour in a dark outline or the gold rim, the title or the timer on it | 2, 3 | Home: the bubbles | idle | Small | no | Later | UiRaster.BubbleLabel |
 | `ui.home.bubble.mock` | Home's bubble of the owner's mockup of 2026-12-14: the owner's blue disc in its cream rim with the picture standing in it | 2, 3 | Home: the bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-disc.png` (the owner's) |
 | `ui.skin.pill` | The owner's pills of the Home mockup of 2026-12-14 (green, purple, cream, wooden, the green with leaves and daisies), round ends kept whole | 2, 3 | Home: Play, the bubbles' labels and timers, the progress bar; every green button | idle; pressed | Medium | no | Later | `Decor/ui9-pill-*.png`, `Decor/ui9-play-flowers.png` (the owner's) |
-| `ui.home.progress` | Home's progress bar under the header (the owner's mockup of 2026-12-14): the wooden pill, the green fill of the wins toward the next milestone, the lotus and the chest at its ends | 2, 3 | Home | idle | Medium | no | Later | `Decor/ui9-pill-wood.png`, `Decor/offer-bloom-chest.png`; the fill drawn |
+| `ui.home.progress` | Home's progress bar under the header (the owner's word of 2026-12-14): a channel in a thick outline with a cream rim, the fill a volumetric green tube growing with the wins toward the next milestone, the count over it | 2, 3 | Home | idle | Medium | no | Later | drawn: `UiRaster.ProgressChannel`, `ProgressFill` |
+| `ui.home.progress.end` | The pictures at the progress bar's two ends: placeholders until each bar has its own (booster icons for now, `HomeBubbles.ProgressLeftIcon`, `ProgressRightIcon`) | 2, 3 | Home | idle | Small | no | Later | the boosters' icons |
 | `ui.home.heroes` | Home's four heroes together (the owner's picture of 2026-12-14), breathing gently | 2, 3 | Home | idle | Large | no | Later | `Decor/home-heroes.png` (the owner's); without it the heroes on the terrace |
 | `ui.home.coins` | Home's dark header pill behind the Coins (the owner's mockup of 2026-12-14) | 2, 3 | Home: the header | idle | Small | no | Later | UiRaster.HeaderPill |
 | `ui.home.bubble.event` | Home's event bubble picture: the event's own prop standing free over its plank (umbrella, tent, winged heart, egg; the owner's mockup of 2026-12-11) | 2, 3 | Home: the event bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-<event>.png` (the owner's pictures); until then the round badge |
@@ -299,6 +300,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.aim` | The physics slingshot's aim: the band pulled to the finger and the dotted arc of the acorn's first 0.6 s | 369 | Twig's Slingshot+ while a finger pulls the band | pulling (dots fading along the arc, darker with a longer pull) | Small | no | Later | cream dots with a soft ink-brown rim |
 | `ui.minigame.acorn_pop` | The physics slingshot's acorn bouncing off what it hit, spinning and fading, with a cream puff | 370 | Twig's Slingshot+ the moment an acorn hits | animated (0.35 s) | Small | no | Later | the acorn icon and a cream circle |
 | `ui.close.round` | The popups' round close (the owner, 2026-12-12: "a round close as in Squeeze Pop, for every popup", then the owner's picture `Decor/close-round.png`): a red domed button in a cream and gold rim with a cream cross | 361, 362 | Every popup card's close over its top-right corner, the offer card's, the Album's sheet and the Collection's picture | idle; pressed (squash) | Small | yes | Launch | `UiRaster.RoundClose` (after Squeeze Pop's) in `close.face`, `close.rim`, `close.rim_edge`, `close.mark_bevel`, while the owner's picture is missing |
+| `ui.check.round` | Every check badge (the owner's picture of 2026-12-14, `Decor/check-round.png`): a glossy green round button in a cream rim with a cream check | 274 | The claimed Album chest, the Daily Reward's claimed steps, the worn item | normal | Small | yes | Launch | `UiRaster.Ball` in `set.green` with a white ring and a white check while the owner's picture is missing |
 | `ui.skin.button.green` | The owner's green buttons (the 9-slice experiment of 2026-12-13, `Decor/ui9-green*.png`): a short, a middle and a long pill, picked by the button's aspect (`SkinSlices.GreenFor`) | 4, 10, 49 | Every green primary button but Play, and every wide green raised button (Claim, the prices that buy) | idle; pressed | Medium | yes | Launch | The illustrated primary button or `UiRaster.ButtonPlate` + `ButtonFace` while the owner's picture is missing |
 | `ui.skin.sign` | The owner's wooden signs (the 9-slice experiment of 2026-12-13): the owner's lighter set: the popups' cloud with a white flower on top (`Decor/ui9-sign-flower.png`), the pages' with white flowers at both ends (`ui9-sign-flowers.png`) | 4, 10, 49 | Every popup's title, every page's title | static | Medium | yes | Launch | The navigation sign pictures or `UiRaster.LaminateSign` while the owner's picture is missing |
 | `ui.skin.plank` | The owner's smooth rounded plank (the 9-slice experiment of 2026-12-13, `Decor/ui9-plank.png`) under Home's bubbles | 2, 3 | Home: the name under each bubble | static | Medium | yes | Launch | The pages' title sign while the owner's picture is missing |
@@ -424,7 +426,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.leaderboard.rules` | Ranking rules card | 260 | Leaderboard | progress and weekly proposal | Large | no | Launch | Existing cream popup and green button; weekly competition remains disabled |
 | `ui.leaderboard.illustrations` | Leaderboard podium and ranking planks | 5 | Leaderboard | online; cached | Large | no | Launch | Shop/meta-leaderboard-podium-v1.png; meta-shelf-atlas-v1.png |
 | `ui.shop.illustrations` | Garden offer illustrations and booster coins | 17, 53, 54 | Store body | offer | Large | no | Launch | Shop/offer-atlas.png; hero-card-v2.png; noads-basket-v2.png; booster-atlas-v2.png |
-| `ui.nav.illustrations` | Illustrated game navigation kit | 2, 3, 7, 8, 9, 17, 27, 39, 54, 60 | Shared controls, bottom navigation, wallet and Home profile | normal; selected; locked | Medium | no | Launch | Navigation/controls-v3.png; wood-bar-v2.png; green-tile-v1.png; header-parts-v3.png; profile-rims-v3.png; Icons/nav-*.png |
+| `ui.nav.illustrations` | Illustrated game navigation kit | 2, 3, 7, 8, 9, 17, 27, 39, 54, 60 | Shared controls, bottom navigation, wallet and Home profile | normal; selected; locked | Medium | no | Launch | Navigation/controls-v3.png; control-back-v4.png; control-settings-v4.png; plus-v3.png (the owner's buttons of 2026-12-14); wood-bar-v2.png; green-tile-v1.png; header-parts-v3.png; profile-rims-v3.png; Icons/nav-*.png |
 
 ## Materials
 

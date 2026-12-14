@@ -192,3 +192,17 @@ They replace `red-console-v2.png` and `wood-selected-v1.png` in both builds (tho
 |---|---|---|---|---|
 | `wood-bar-v2.png` | the bottom menu's plate: the wooden pill (as `Decor/ui9-pill-wood.png`; the owner's sharper picture of 2026-12-14, "to improve the quality") | 2048 × 768 `486e2624192c627372254c00bae9afc58f8dfeff7f08f2f5fefb31893aa4ea77` | (22, 194)–(2024, 533), not resized | 2002 × 339 | `05919dbe5ab4fac4a9b37311d42f1d6d9838a035c06101aee719f9b9e6c23762` |
 | `green-tile-v1.png` | the bottom menu's selected tile: green with two leaves in a cream rim | 1254 × 1254 `332becc5ae8b6e1ef7a3c9aa30c9e36b3984b24cfcfb760a400e24ef9dd557cb` | 512 × 392 | `a370808b541e351b19c96da0266e377063755ab63b996a522e4c5104a4b3388e` |
+
+## The owner's buttons — 2026-12-14
+
+Five pictures the owner sent in the chat on 2026-12-14 with "change the buttons" (the owner's own art). Each derivative is
+cut by `tools/navigation/buttons_2026_12_14.py`: alpha of 20 or less cleared, cut to its alpha box, padded to a square with a
+2% margin and resized with Lanczos to 512 px, PNG32; no other change.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `plus-v3.png` | the Coins' plus (`GameNavigationDesign.Plus`): a green round button with a white plus | 1254² PNG `60222e9e607c46f415fcd7cc6a63c70c5a3a931d02ad195d92338df72e6c8461` | 512 × 512 | `7f2afa3123dfc2d4b784c04dfe276595d9cfe492fb30373b1079ce0bfacbfb65` |
+| `control-settings-v4.png` | Settings (`ui.settings`): a blue rounded square with a white gear | 1254² PNG `9ee01766a3d4f285f0c1606a7756df3dde15ec0bc8368f5230b6d4dcb87231d2` | 512 × 512 | `5d6943813dcc5003fce21a96be757eacc95c6f4cf68eef437eee60970aa6fa2a` |
+| `control-back-v4.png` | back (`ui.back`): a blue rounded square with a cream arrow | 1254² PNG `b9bcbe5e6b5d2bba06413490f2c3487427486402d2640ac29a0a9226faba0a79` | 512 × 512 | `990a64a05baba53251cd6863a16af68de2921a02f247732d38d36e2d95a19b92` |
+
+The close and the check are in `client/Assets/Bloomlings/Art/Decor/SOURCE.md`. Pause keeps its atlas crop.

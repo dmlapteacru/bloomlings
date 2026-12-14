@@ -272,8 +272,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Since the owner's Home mockup of 2026-12-14 ("bring Home to the mockup, use all these elements"; pictures in
   `Decor/SOURCE.md`, cut by `tools/navigation/mock_home_2026_12_14.py`) the playtest's Home (`HomeScreen.Mock`,
   `BubbleStyle.Mock` the default) has the avatar at the left, the Coins on a dark pill (`UiRaster.HeaderPill`,
-  `ui.header.pill`) and Settings at the right; under them a progress bar on the owner's wooden pill (the wins toward the
-  next milestone, the lotus and the chest at its ends, `HomeBubbles.Bar`); the bubbles on the owner's blue disc
+  `ui.header.pill`) and Settings at the right; under them a progress bar (the wins toward the
+  next milestone, `HomeBubbles.Bar`; since the owner's word of 2026-12-14 no wooden plank: a channel in a thick outline with
+  a cream rim and a volumetric green tube filling it, `UiRaster.ProgressChannel`, `ProgressFill`, the `ui.progress.*` tokens,
+  and a picture at each end, booster icons as placeholders, `HomeBubbles.ProgressLeftIcon` / `ProgressRightIcon`, to be
+  swapped per bar); the bubbles on the owner's blue disc
   (`Decor/bubble-disc.png`) with cream labels at the left and purple ones at the right, a timer on a cream pill under its
   label (`HomeBubbles.Mock*`, `SkinSlices.PillPurple`, `PillCream`): at the left the slingshots and the Daily Challenge,
   at the right No Ads, the Daily Reward and the offer; an event's bubble only once its own picture is in (the owner: "remove
@@ -292,7 +295,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   discounts, each item only its big icon and count (no captions, the owner), the title arched along the sign's plank, "Maybe
   later" as plain text under the card, all its lettering in the game's Lilita One (`OfferLook.*Type`, `type.shop.offer_*`;
   the owner: "as on the mockup"); drawn stand-ins while a picture is missing; preview frames 360–362; the playtest has
-  no store. Every popup's close is the owner's red round close (`Decor/close-round.png`, `OwnerPictures.CloseRound`, slot
+  no store. The owner's buttons of 2026-12-14 ("change the buttons", `tools/navigation/buttons_2026_12_14.py`): back and Settings
+  are blue rounded squares (`Navigation/control-back-v4.png`, `control-settings-v4.png`), the Coins' plus a green round
+  one (`plus-v3.png`), the check badge a green round check (`Decor/check-round.png`, `OwnerPictures.CheckRound`, slot
+  `ui.check.round`; the glossy ball stays the stand-in); Pause keeps its atlas crop. Every popup's close is the owner's red round close (`Decor/close-round.png`, the picture of 2026-12-14, `OwnerPictures.CloseRound`, slot
   `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
   `Kit.RoundButton` / `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls; the owner's
   blue "i" (`info-round.png`) is kept for a later info place. Home has no milestone teaser

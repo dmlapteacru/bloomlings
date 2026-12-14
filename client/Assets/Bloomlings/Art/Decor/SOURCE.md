@@ -52,7 +52,7 @@ with Lanczos to the width given, saved as PNG32; no other change.
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
-| `close-round.png` | every popup's close: a red domed button in a cream and gold rim with a cream cross | 1254² WebP `7637c1409263d5d6f8b933edc76ee044b2cb773f8a06909ebbc5b1457352acd5` | 384 × 383 | `9b73e4c47a904cf2fc023467e7c544b5abcf02c8fd98c7ccd9f19a10f223d5f8` |
+| `close-round.png` (replaced on 2026-12-14, below) | every popup's close: a red domed button in a cream and gold rim with a cream cross | 1254² WebP `7637c1409263d5d6f8b933edc76ee044b2cb773f8a06909ebbc5b1457352acd5` | 384 × 383 | `9b73e4c47a904cf2fc023467e7c544b5abcf02c8fd98c7ccd9f19a10f223d5f8` |
 | `info-round.png` | a blue round "i" button in the same rim; kept for a later info place, drawn nowhere yet | 1254² WebP `684b4765414669770006eab1ecef157a727ccf0d869e25116f92bf09043da93b` | 384 × 388 | `0ab5c2818941a2a1438fd8460dd7eb093e9e62fe3d9939b5c1e3dcfaf452fa0f` |
 | `offer-sign.png` | the offer's title sign: a curved wooden plank with pink ribbons, leaves and white flowers | 2000 × 667 WebP `e9beeb616826789a791a7643d81b98d82c171b2561b3dcaa71022aa65a10e3a3` | 1200 × 394 | `a30cc538018ed27479ee9847f3761d61219f978004a858f899102337d18b5def` |
 | `offer-frame.png` | the offer card's frame: orange with a thin gold inner line, flowers at the bottom corners, open inside | 1122 × 1402 PNG `57150712a26710e93029f677e09098c9ed01feb23c99c05e116849daeca62c38` | 1093 × 1356 (cropped only, not resized; the owner, 2026-12-13: the 900 px copy looked soft) | `7e5fe1db0bde3f5cd6b904977125b73afd3c1705ec56bd1d23d9d7c9e334bb18` |
@@ -162,3 +162,17 @@ fringe round pack 4), each is cut to its alpha box with a 6 px margin and resize
 | `shop-coins-5.png` | pack 5: Twig in a purple sack of coins | 1254 × 1254 `cd2b1f096e5d68242604ed1ebaa4f2c723c31bd6693cceedf5f4ab95ee17df45` | (101, 14)–(1153, 1250) | 436 × 512 | `ae49c6191a924316160909ea95eb348fbb547d11e9ba554f31d1de03d9fa9c6d` |
 | `shop-coins-6.png` | pack 6: Drop in a top hat and a red coat in an open chest of coins | 1254 × 1254 `2f02ce3cf3c3be2e2eb3d1c33b3372d763c3dd0440808669cccbc8d1baba9c09` | (21, 8)–(1204, 1249) | 488 × 512 | `d24a177a016399ca86f07c1d8b8321464d4e540e58e048d88e91bd760ab98b8a` |
 | `bubble-offer-bloom-chest.png` | Home's Bloom Deals bubble: Drop in an open chest of coins with a lotus | 1254 × 1254 `5216fe270d4e1d0d21169a28caa5808e3e9d5b3a1d65ecd012cbb064af080a95` | (61, 57)–(1187, 1223) | 494 × 512 | `574e76d792c508ee450c1cefda62d1dabdb5a3f7006bd74edaf203c314ca04db` |
+
+## Round buttons — 2026-12-14
+
+Five pictures the owner sent in the chat on 2026-12-14 with "change the buttons" (the owner's own art). Each derivative is
+cut by `tools/navigation/buttons_2026_12_14.py`: alpha of 20 or less cleared, cut to its alpha box, padded to a square with a
+2% margin and resized with Lanczos to 512 px, PNG32; no other change.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `close-round.png` | every popup's close (`ui.close.round`): a red round button with a white cross | 1254² PNG `0c4488fe132706f4658a411724ae238a7eece44bf3ebf3803ae3c3265d98e653` | 512 × 512 | `80164b277a55324a055c42b909b62f983e81d40bb9b00cf1c52d2cbc26694927` |
+| `check-round.png` | the check badge (`ui.check.round`): a green round button with a white check | 1254² PNG `9e851ea3337164e9f852c51eb71ed356f20acb774272e8a1508c972f7d68169a` | 512 × 512 | `3574c5c47306fd8d111cb9ee68e08423b0bd27c6a4d391c83201e3a1e24d4a4d` |
+
+The other three of the five are in `client/Assets/Bloomlings/UI/Resources/Navigation/SOURCE.md` (the Coins' plus, Settings
+and back).

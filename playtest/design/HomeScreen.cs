@@ -923,31 +923,26 @@ namespace Bloomlings.Playtest.Design
             int span = Math.Max(1, nextLevel - previous), done = Math.Max(0, Math.Min(span, span - winsToGo));
             Box bar = HomeBubbles.Bar(r);
             p.Mark("ui.home.progress");
-            p.Mark("ui.skin.pill");
-            Box inner = Kit.Skin(p, SkinSlices.PillWood, bar);
-            Box well = new Box(bar.Left + (bar.Height * 0.62f), bar.Top + (bar.Height * 0.2f), bar.Right - (bar.Height * 0.62f), bar.Bottom - (bar.Height * 0.2f));
+            // The owner's word of 2026-12-14: a channel in a thick outline (no wooden plank), the fill a volumetric tube, and
+            // a picture at each end (booster icons as placeholders, HomeBubbles.ProgressLeftIcon / ProgressRightIcon).
+            Box channel = HomeBubbles.Channel(bar);
+            p.Picture("ui.home.progress.channel", channel, (w, hh) => UiRaster.ProgressChannel(w, hh));
+            Box well = UiRaster.ProgressWell(channel);
             if (done > 0)
             {
                 float fw = Math.Max(well.Height, well.Width * done / span);
                 Box fill = new Box(well.Left, well.Top, well.Left + fw, well.Bottom);
-                p.Picture("ui.home.progress.fill", fill, (w, hh) => UiRaster.ButtonFace(w, hh, GardenLook.Green, 0.5f, true));
+                p.Picture("ui.home.progress.fill", fill, (w, hh) => UiRaster.ProgressFill(w, hh));
             }
 
-            float icon = bar.Height * 1.35f;
-            Kit.Lotus(p, Box.FromCenter(bar.Left + (bar.Height * 0.3f), bar.CenterY, icon, icon));
-            string chest = PainterBase.DecorPrefix + "offer-bloom-chest";
-            if (p.SpriteSize(chest) is (int Width, int Height) size)
-            {
-                float a = size.Width / (float)Math.Max(1, size.Height);
-                float ch = icon * 1.05f;
-                p.Sprite(chest, Box.FromCenter(bar.Right - (bar.Height * 0.3f), bar.CenterY - (bar.Height * 0.08f), ch * a, ch));
-            }
+            p.Mark("ui.home.progress.end");
+            Kit.BoosterIcon(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(bar, false));
+            Kit.BoosterIcon(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(bar, true));
 
             p.Mark("font.shop");
             var look = new TextLook(C.TextOnColor, C.CreamFace, C.InkBrown, 0.07f, 0.03f, 0.15f);
-            float scale = bar.Height * 0.52f / p.U(NavigationSkin.Balance.Size);
-            p.Text(done + "/" + span, well.CenterX, well.CenterY, NavigationSkin.Balance, look.FillTop, well.Width, scale, look);
-            _ = inner;
+            float scale = channel.Height * 0.6f / p.U(NavigationSkin.Balance.Size);
+            p.Text(done + "/" + span, channel.CenterX, channel.CenterY, NavigationSkin.Balance, look.FillTop, well.Width, scale, look);
         }
 
         /// <summary>

@@ -85,6 +85,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's red round close of every popup (2026-12-12), in the Decor folder; the drawn one stands in.</summary>
         public const string CloseRound = "close-round";
 
+        /// <summary>The owner's green round check of 2026-12-14 (every check badge), in the Decor folder; the drawn ball stands in.</summary>
+        public const string CheckRound = "check-round";
+
         /// <summary>The owner's blue round info button (2026-12-12), in the Decor folder: kept for a later info place, drawn nowhere yet.</summary>
         public const string InfoRound = "info-round";
 
@@ -159,6 +162,7 @@ namespace Bloomlings.Client.UI.Design
             ButtonLeaves => "ui.deco.garden",
             LogoLeaves => "ui.logo.wood",
             CloseRound => "ui.close.round",
+            CheckRound => "ui.check.round",
             OfferLook.FramePicture => "ui.offer.card",
             OfferLook.SignPicture => "ui.offer.banner",
             OfferLook.ScenePicture => "ui.offer.ground",
