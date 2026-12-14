@@ -1,0 +1,33 @@
+{
+ "picture": "P0973",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|canal+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": 0.49,
+    "attempts": 1,
+    "quick": 3,
+    "evaluated": 1,
+    "seconds": 25
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|canal+hidden|regular": {
+   "t": 0.49,
+   "cols": 3,
+   "offset": -6.34,
+   "quick": 0.5,
+   "at": "2026-12-13"
+  }
+ },
+ "placed": [
+  "P0973-Ncanal+hidden-g1213-0"
+ ]
+}

@@ -44,11 +44,10 @@
   "K": 37,
   "C": 39
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0168-C",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01",
- "usedBy": "L0119"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

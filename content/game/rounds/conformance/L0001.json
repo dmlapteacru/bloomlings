@@ -3,8 +3,8 @@
  "number":1,
  "definitionVersion":1,
  "engine":{
-  "rules":"3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
-  "timeline":"e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "rules":"324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline":"601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
   "palette":"0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock":"6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  },
@@ -132,24 +132,5 @@
   ],
   "wins":100
  },
- "owner":[
-  {
-   "source":"product/playtests/pilot-v12-owner-2026-10-27/results.json",
-   "attempt":"1",
-   "commands":[
-    {"type":"tap","pod":1,"atUs":0},
-    {"type":"tap","pod":5,"atUs":787200},
-    {"type":"tap","pod":0,"atUs":2102000},
-    {"type":"tap","pod":2,"atUs":3995100},
-    {"type":"tap","pod":4,"atUs":4099700},
-    {"type":"tap","pod":3,"atUs":6034300},
-    {"type":"tap","pod":6,"atUs":7666100},
-    {"type":"tap","pod":7,"atUs":9647900},
-    {"type":"tap","pod":8,"atUs":12013000}
-   ],
-   "outcome":"won",
-   "endUs":20122900,
-   "finalSignature":"sha256:4b01b4ff35d77266d798e6008bcc6b7a24dcd2b0f6a3c5d646578b0ca4783adb"
-  }
- ]
+ "owner":[]
 }

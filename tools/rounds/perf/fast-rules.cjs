@@ -7,7 +7,7 @@
  * the reference). tools/rounds/perf/verify.mjs proves the identity. Never edit the rules here: change the reference, then
  * port the change and verify again.
  */
-/* The round engine rules (tools/rounds/engine.mjs, product/17_LEVEL_GENERATION_RULES.md): grown from the pilot rules below, changed for 17 §1/§2/§8; a bridge anchor is any orthogonal neighbour of its site (§8, 2026-10-28); hidden cells and the latch with its acorn key (§8, 2026-11-01); the Drop water channel and the Twig wooden shutters (§8, 2026-11-05). */
+/* The round engine rules (tools/rounds/engine.mjs, product/17_LEVEL_GENERATION_RULES.md): grown from the pilot rules below, changed for 17 §1/§2/§8; a bridge anchor is any orthogonal neighbour of its site (§8, 2026-10-28); hidden cells and the latch with its acorn key (§8, 2026-11-01); the Drop water channel and the Twig wooden shutters (§8, 2026-11-05); Twig's repair of the fifth place (§8, 2026-12-13). */
 /* Pilot v9 (v8 rules; v8D widened the depth-mystery domain in validate, v9 has 16 colours, 4 per hero). Grid helpers and v5 settled reference rules (not the live v6 engine). Native exact-colour work and atomic admission, with explicit test
  * adapters: 3/4/5 places, pair co-reservation, reveal on reaching the top, bridge.
  * No DOM, timing or runtime randomness. Presentation is in timeline.cjs.
@@ -73,11 +73,15 @@
       shutCell = new Int16Array(n).fill(-1); shutters.forEach((s, i) => { for (const c of s.cells) if (c >= 0 && c < n) shutCell[c] = i; });
       shutStart = new Int32Array(CHANNELS.length); for (const c of board) if (c >= 0) shutStart[c]++;
     }
+    // Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», the owner, 2026-12-13): level.repair = {material,
+    // count}; repairStart the cells of that material on the start board; null without
+    let repair = null, repairStart = 0;
+    if (level.repair) { repair = { material: CHANNELS.indexOf(level.repair.material), count: level.repair.count }; for (const c of board) if (c === repair.material) repairStart++; }
     // fast twin: the entry test as a byte mask, every place of each pod in the tray ([column, index] pairs; one for a valid
     // tray), the board's byte codes for signature()
     const places = level.pods.map(() => []);
     level.tray.forEach((stack, c) => stack.forEach((p, k) => { if (Number.isInteger(p) && p >= 0 && p < places.length) places[p].push(c, k); }));
-    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, entryMask, places, shared };
+    const result = { board, neighbours, colours, entries, entrySet, groups, hidden, latches, latchCols, channel, shutters, shutCell, shutStart, repair, repairStart, entryMask, places, shared };
     prepared.set(level, result);
     return result;
   }
@@ -167,6 +171,30 @@
     state.shutLeft = state.shut.reduce((a, b) => a + b, 0);
     state._reach = null;
   }
+  // Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», the owner, 2026-12-13). A level with
+  // level.repair = {material, count} starts with four places (state.slots has 4 entries); the work of that exact material
+  // actually done anywhere since the start (its start cells − its cells on the board now: a clear, a burst of the game's
+  // booster) counts, and the moment it reaches count the fifth place is added at the right (state.slots grows to 5, every
+  // pod keeps its place, nothing compacts) with {type:'repair'} (`at` on the timeline). No tap, no free place needed: it
+  // may happen with all four places full. Five places to the end. A function of the board, like the shutters: the length
+  // of state.slots is in the signature. repairLeft(state) is the count still shown on the broken place (0 once repaired).
+  function repairDone(state) { const r = state.meta.repair; let left = 0; for (const c of state.board) if (c === r.material) left++; return state.meta.repairStart - left; }
+  function repairLeft(state) { const r = state.meta.repair; if (!r || state.slots.length >= CAPACITY) return 0; return Math.max(0, r.count - repairDone(state)); }
+  function grow(state) { const slots = new Int16Array(CAPACITY).fill(-1); slots.set(state.slots); state.slots = slots; }
+  // after every change of the board's colour cells, right after the shutters (17 §8 «Ремонт»: completions, counters,
+  // openings, the repair, then reach and reveals): adds the fifth place when the count is reached; returns whether it did
+  function repairPlace(state,events,at) {
+    const r = state.meta.repair; if (!r || state.slots.length >= CAPACITY || repairDone(state) < r.count) return false;
+    grow(state);
+    if (events) events.push(at === undefined ? { type: 'repair', slot: CAPACITY - 1 } : { type: 'repair', at, slot: CAPACITY - 1 });
+    return true;
+  }
+  // the places recomputed from the board (create, a restored checkpoint), silently: 5 once the count is reached, else 4
+  function syncRepair(state) { const r = state.meta.repair; if (r && state.slots.length < CAPACITY && repairDone(state) >= r.count) grow(state); }
+  // whether the board says the fifth place is repaired (its count reached), whatever the places are
+  function repairDue(state) { const r = state.meta.repair; return !!r && repairDone(state) >= r.count; }
+  // whether the level's fifth place is still broken
+  function broken(state) { return !!state.meta.repair && state.slots.length < CAPACITY; }
   // whether cell i is under a closed shutter
   function shutAt(state,i) { return !!(state.shut && state.meta.shutCell[i] >= 0 && state.shut[state.meta.shutCell[i]]); }
 
@@ -237,6 +265,8 @@
   function known(state,i) { return !state.veiled || !state.veiled[i]; }
 
   function create(level,capacity=level.capacity||CAPACITY) {
+    // a repair level always starts with four places, whatever the caller passes (17 §8 «Twig Ремонт пятого места»)
+    if (level.repair) capacity = CAPACITY - 1;
     if(!Number.isInteger(capacity)||capacity<3||capacity>5)throw new Error('Capacity must be 3, 4 or 5');
     const meta = prepare(level);
     const state = { level, meta, board: meta.board.slice(),
@@ -246,6 +276,7 @@
     // water channel and shutters (17 §8, 2026-11-05): no exit chosen; every shutter closed (each counts at least 1)
     if (meta.channel) { state.channel = -1; state.springReached = 0; }
     syncShutters(state);
+    syncRepair(state);
     // fast twin: the start board's reach is the board's, made once (lent: never changed in place); a level with shutters
     // has its own targets (the cells under them are none), so it makes its own
     if (!meta.shutters) state._reach = meta.shared.start || (meta.shared.start = lend(reach(state), 3));
@@ -515,6 +546,8 @@
       state._reach = null;
       // shutters whose count this round's clears reached (17 §8), before the cell reveals
       openShutters(state, events);
+      // the fifth place, when this round's clears reached its count (17 §8 «Twig Ремонт пятого места»)
+      repairPlace(state, events);
       revealCells(state, events);
       // latches whose key this round's clears reached (their pods behind then reveal by the depth rule)
       if (openLatches(state, events)) revealTops(state, events);
@@ -580,7 +613,7 @@
     return {board:state.veiled?Array.from(state.board,(c,i)=>state.veiled[i]?HIDDEN:c):Array.from(state.board),heads:Array.from(state.heads),slots:Array.from(state.slots),remaining:Array.from(state.remaining),
       colours:state.level.pods.map((p,i)=>state.revealed[i]?p.color:null),groups:state.level.pods.map(p=>p.group||null),
       bridge:state.bridge,status:state.status,...(state.latched?{latched:Array.from(state.latched)}:{}),
-      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{})};
+      ...(state.meta.channel?{channel:state.channel,channelReady:channelChoices(state).length>0}:{}),...(state.shut?{shutters:state.meta.shutters.map((_,i)=>shutterLeft(state,i))}:{}),...(state.meta.repair?{repair:repairLeft(state)}:{})};
   }
   function observation(state){return JSON.stringify(view(state));}
   function queueEmpty(state){return state.level.tray.every((s,c)=>state.heads[c]===s.length);}
@@ -591,6 +624,12 @@
     if (level.rowsBottomFirst.length !== level.h || level.rowsBottomFirst.some(r => r.length !== level.w || new RegExp('[^'+CHANNELS+'.#]').test(r))) errors.push('grid');
     if (level.tray.length < 2 || level.tray.length > 6) errors.push('columns');
     if(level.capacity!==undefined&&![4,5].includes(level.capacity))errors.push('capacity');
+    // Twig's repair of the fifth place (17 §8, 2026-12-13): one material code with cells on the board, a count from 1 to
+    // its cells; never with a fixed capacity
+    if (level.repair !== undefined) {
+      const r = level.repair, have = typeof (r && r.material) === 'string' && r.material.length === 1 && CHANNELS.includes(r.material) ? level.rowsBottomFirst.join('').split(r.material).length - 1 : 0;
+      if (!r || !have || !Number.isInteger(r.count) || r.count < 1 || r.count > have || level.capacity !== undefined) errors.push('repair');
+    }
     const seen = level.tray.flat();
     if (seen.length !== level.pods.length || new Set(seen).size !== seen.length || seen.some(p => !Number.isInteger(p) || p < 0 || p >= level.pods.length)) errors.push('tray partition');
     const cells = new Array(CHANNELS.length).fill(0), counts = cells.slice();
@@ -685,10 +724,11 @@
         if (typeof sh.material !== 'string' || sh.material.length !== 1 || !CHANNELS.includes(sh.material) || !Number.isInteger(sh.count) || sh.count < 1) { errors.push('shutter'); objectsOk = false; }
       }
     }
-    if (objectsOk && (level.channel !== undefined || level.shutters !== undefined)) {
+    if (objectsOk && (level.channel !== undefined || level.shutters !== undefined || (level.repair !== undefined && !errors.includes('repair')))) {
       const blocked = objectsBlocked(level);
       if (level.channel !== undefined && !blocked.spring) errors.push('channel spring unreachable');
       if (blocked.shutters.length) errors.push('shutter count unreachable');
+      if (level.repair !== undefined && !blocked.repair) errors.push('repair count unreachable');
     }
     if (level.hero) for (const choice of level.hero.choices) {
       const grid = level.rowsBottomFirst.join('');
@@ -713,7 +753,7 @@
     const sites = new Set(level.hero ? level.hero.choices.map(c => c.cell) : []), entries = level.entries || [Math.floor(level.w / 2)];
     const open = new Uint8Array(ls.length), opened = new Uint8Array(ss.length), cover = new Int32Array(n).fill(-1);
     ss.forEach((s, k) => { for (const c of s.cells) if (c >= 0 && c < n) cover[c] = k; });
-    let spring = false;
+    let spring = false, last = null;
     for (;;) {
       const first = level.tray.map((_, c) => Math.min(Infinity, ...ls.filter((l, i) => !open[i] && l.column === c).map(l => l.depth)));
       const free = new Set();level.tray.forEach((stack, c) => stack.forEach((p, k) => { if (k < first[c]) free.add(level.pods[p].color); }));
@@ -723,7 +763,7 @@
       for (const e of sources) if (e >= 0 && e < n && pass(e) && !seen[e]) { seen[e] = 1; q.push(e); }
       while (q.length) { const i = q.pop(), x = i % w;
         for (const j of [i - w, i + w, x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1]) if (j >= 0 && j < n && !seen[j] && pass(j)) { seen[j] = 1; q.push(j); } }
-      let changed = false;
+      let changed = false; last = seen;
       ls.forEach((l, i) => { if (!open[i] && seen[l.key]) { open[i] = 1; changed = true; } });
       if (ch && !spring && seen[ch.spring]) { spring = true; changed = true; }
       // a flooded cell is never under a closed shutter, so it counts as clearable work of its material
@@ -731,7 +771,10 @@
         if (got >= s.count) { opened[k] = 1; changed = true; } });
       if (!changed) break;
     }
-    return { latches: ls.map((_, i) => i).filter(i => !open[i]), shutters: ss.map((_, k) => k).filter(k => !opened[k]), spring };
+    // the repair's count (17 §8): the flooded cells of its material at the fixed point
+    let repair = true;
+    if (level.repair) { let got = 0; for (let i = 0; i < n; i++) if (last[i] && grid[i] === level.repair.material) got++; repair = got >= level.repair.count; }
+    return { latches: ls.map((_, i) => i).filter(i => !open[i]), shutters: ss.map((_, k) => k).filter(k => !opened[k]), spring, repair };
   }
   // the columns blocked at the start: a latch at depth 0 whose key the start board does not reach
   function startBlocked(level) {
@@ -752,6 +795,6 @@
   }
 
   return { CHANNELS, CAPACITY, OPEN, WALL, HIDDEN, openCell, routeLength, lend, targetsByColour, revealCells, syncCells, known, blockAt, openLatches, syncLatches, blockedColumns, latchKeysBlocked, objectsBlocked,
-    openShutters, syncShutters, shutterLeft, shutAt, channelChoices, readyChannel, syncChannel, rideOf, create, clone, reach, routeTo, bridgeChoices, topPods,
+    openShutters, syncShutters, shutterLeft, shutAt, repairPlace, syncRepair, repairLeft, repairDue, broken, channelChoices, readyChannel, syncChannel, rideOf, create, clone, reach, routeTo, bridgeChoices, topPods,
     legal, check, canTap, compactSlots, step, signature, observation, view, queueEmpty, validate, assertAccounting, settle };
 });

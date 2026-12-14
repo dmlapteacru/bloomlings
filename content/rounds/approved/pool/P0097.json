@@ -1,7 +1,7 @@
 {
  "code": "P0097",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0155",
  "version": 1,
  "title": "Летающий ретроавтобус",
  "theme": "batch-0061",

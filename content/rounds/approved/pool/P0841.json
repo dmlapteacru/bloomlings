@@ -1,7 +1,7 @@
 {
  "code": "P0841",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0124",
  "version": 1,
  "title": "Горный хребет из мыла",
  "theme": "100 новых картинок основной кампании — 2026-11-01",

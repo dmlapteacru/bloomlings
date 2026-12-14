@@ -1,7 +1,7 @@
 {
  "code": "P1112",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0109",
  "version": 1,
  "title": "Веер из павлиньих перьев",
  "theme": "100 простых читаемых картинок — 2026-11-02",

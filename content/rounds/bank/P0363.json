@@ -533,6 +533,20 @@
     "evaluate: не тот класс по быстрой оценке": 3,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|canal|intro|tune|2026-11-07",
+   "tune": {
+    "slot": "intro",
+    "t": 0.17,
+    "attempts": 1,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 21
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
@@ -551,7 +565,16 @@
   "Normal|links+cells|after-hard": {
    "trap": true,
    "offset": -2.66
+  },
+  "Normal|canal|intro": {
+   "t": 0.17,
+   "cols": 3,
+   "offset": -7.32,
+   "quick": 0.9,
+   "at": "2026-12-12"
   }
  },
- "placed": []
+ "placed": [
+  "P0363-Ncanal-g1107-s3-0-intro"
+ ]
 }

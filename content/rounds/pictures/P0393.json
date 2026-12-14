@@ -45,10 +45,10 @@
   "N": 6,
   "O": 5
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "packs-0268-0467",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01"
+ "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+ "decidedAt": "2026-12-12"
 }

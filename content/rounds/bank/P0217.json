@@ -1,0 +1,33 @@
+{
+ "picture": "P0217",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links+hidden||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 1,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 3
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|links+hidden|regular": {
+   "t": 1,
+   "cols": 3,
+   "offset": -1.59,
+   "quick": 0.525,
+   "at": "2026-12-12"
+  }
+ },
+ "placed": [
+  "P0217-Nlinks+hidden-g1107-s5-0"
+ ]
+}

@@ -30,7 +30,7 @@
   "P0001",
   "P0002",
   "P0003",
-  "P0116",
+  "P1185",
   "P0118",
   "P0005",
   "P0113",
@@ -52,11 +52,37 @@
   {
    "level": 18,
    "rule": "one deciding bridge from the second introduction"
+  },
+  {
+   "sequence": true,
+   "rule": "theme family «Птицы» 4 times on L3, L7, L14, L19 (17 §11, amendment of 2026-11-02)",
+   "reason": "the four bird levels were transferred on 2026-10-27, before the family rule; the rebuild changed only L4",
+   "decidedBy": "owner",
+   "decidedAt": "2026-12-12",
+   "word": "Принять как исключение",
+   "notes": [
+    "семейство тем «Птицы» 4 раза в волне: L3, L7, L14, L19 (§11, 02.11: не больше 2)",
+    "L3 и L7: семейство тем «Птицы» ближе 10 уровней (§11, 02.11)",
+    "L7 и L14: семейство тем «Птицы» ближе 10 уровней (§11, 02.11)",
+    "L14 и L19: семейство тем «Птицы» ближе 10 уровней (§11, 02.11)"
+   ]
+  },
+  {
+   "sequence": true,
+   "rule": "theme family «Насекомые и маленькие существа» 3 times on L2, L4, L17 (17 §11, amendment of 2026-11-02)",
+   "reason": "the hive P1185 that replaced P0116 on L4 is the album forest scene's hive (with L1, L7, L17); levels.mjs REPEAT_EXCEPTIONS",
+   "decidedBy": "owner",
+   "decidedAt": "2026-12-13",
+   "word": "Принимаю как исключение, ставь улей на L4",
+   "notes": [
+    "семейство тем «Насекомые и маленькие существа» 3 раза в волне: L2, L4, L17 (§11, 02.11: не больше 2)",
+    "L2 и L4: семейство тем «Насекомые и маленькие существа» ближе 10 уровней (§11, 02.11)"
+   ]
   }
  ],
  "engine": {
-  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
-  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
   "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  },
@@ -66,17 +92,11 @@
   "proofs": 20,
   "conformance": 20,
   "randomGames": 4100,
-  "ownerAttempts": 23
+  "ownerAttempts": 0
  },
  "confirmed": "content/rounds/runs/L0001-L0020/confirmed.json",
  "audit": "content/rounds/audit-L0001-L0020.md",
- "ownerResults": [
-  {
-   "source": "product/playtests/pilot-v12-owner-2026-10-27/results.json",
-   "attempts": 23,
-   "catalogMatches": true
-  }
- ],
- "exportedAt": "2026-11-05T12:03:20.270Z",
+ "ownerResults": [],
+ "exportedAt": "2026-12-14T10:45:51.010Z",
  "fixtureErrors": []
 }

@@ -459,6 +459,57 @@ recipe and mechanic name `latch`, «засов и ключ»). The exact contrac
   keep that work) but the cells it clears count, so a shutter may open right after the burst, before its cell reveals.
 - *Builder*: «Channel and shutters in the builder» below. *Not yet*: the pilot.
 
+**Repair** (17 §8 «Twig Ремонт пятого места», §9: introductions on 201 and 203; the owner's wave plan and words of
+2026-12-13; mechanic name `repair`, «ремонт пятого места Twig»; look B, the boarded-up place). The contract, which the
+C# port follows:
+
+- *Level data.* `definition.repair = {material, count}` (exported as `repair: {code, count}` of `round-level.v1`;
+  `mechanics` then includes `"repair"`): the exact material whose work counts and the count to reach. Never with a fixed
+  `capacity`. A level without a repair has no `repair` key.
+- *Validation* (`R.validate`): `repair` (a material code with no cells on the board, a count below 1 or above its cells,
+  or a `capacity` beside it); then, when the rest is sound, `repair count unreachable` when the cheap fixed point
+  (`R.objectsBlocked(level).repair`) floods fewer cells of the material than the count. Doses (17 §8: Normal 10–20 %,
+  Hard 20–35 %, Super Hard 30–45 % of the material's work, multiple of 5, at least 5, the material at least 40 units;
+  repaired by 60 % W on the saved solution; checked with four places before it) are the builder's.
+- *Places.* `R.create` starts a repair level with **four** places (`state.slots` has 4 entries) whatever capacity the
+  caller passes. Work done of the material = its cells on the start board − its cells now (a courier's clear, a Bloom
+  Burst cell in the game), so the repair is a function of the board, like the shutters. `R.repairPlace(state, events,
+  at)`: when it reaches `count`, `state.slots` grows to 5 at the right (`-1` appended; every pod keeps its place, nothing
+  compacts) with `{type:'repair', slot:4}` (`at` on the timeline): `settle` right after each round's clears and the
+  shutters they open (before the cell reveals, latches and completes); the timeline right after a single clear and its
+  shutters, at its time. No tap, no free place: it may come with all four places full. Five places to the end. A full four
+  with no work left that can reach the count is `Jammed`, as any full row. `R.repairLeft(state)` is the count still shown
+  (0 once repaired), `R.broken(state)` whether the fifth is still broken, `R.repairDue(state)` whether the board says it is
+  repaired; `view()` adds `repair` (that count); the signature tells 4 from 5 places by the slots. `syncRepair` recomputes
+  the places at create; a restored checkpoint keeps the saved 4 or 5 places and refuses them when they disagree with the
+  board. A level without a repair plays byte-identically.
+- *Conformance line*: `<µs> repair slot=4`.
+- *Builder* (2026-12-13; `lib.mjs` `SUPPORTED` lists `repair`, generator revision `wave.mjs` `GEN` 2026-12-13): one repair
+  (`doses` 1 in every role); `levels.mjs candidate` picks it on the dealt queue (`pickRepair`): among the materials of 40+
+  units (`REPAIR.minWork`) the one whose count is reached soonest, the later of where its first `count` cells lie (mean
+  access depth) and where in the queue (read row by row) its pods bring `count` units; the count from `repairCounts` (17 §8:
+  Normal 10–20 %, Hard 20–35 %, Super Hard 30–45 % of the material's cells, a multiple of 5, at least 5) at the lead's dose
+  place, an additional one and an introduction at the lowest (an introduction Normal's). The level then has no
+  `capacity`. `dosesOk` and `audit.mjs` hold the recipe and the repair together and the count by class and role
+  (`repairCountErrors`). `measure.mjs repairCheck` replays the saved solution patiently: the repair by 60 % W
+  (`REPAIR_BY`; else `evaluate` refuses, `place mechOk` skips, the audit fails), and 17 §10's places before and after it
+  (`before` / `after`: places, mean free, share full, most taken; `fastMost` the most taken after it when the solution is
+  tapped as soon as accepted; never 5 is a note, «полезный запас»), recorded as `checks.repair`; the card's line
+  `repair: {material, count}`.
+- *Export* (2026-12-13): `round-level.v1` carries `repair: {code, count}` beside `capacity` 5 (the full row) and
+  `mechanics` `"repair"` (the schema in `specs/006-round-levels-in-game/contracts/` and its copy in
+  `core/src/Bloomlings.Content/Schemas/`); `conformance.mjs engineLevel` turns it back into the engine's `repair` without a
+  capacity. The pilot (`tools/gameplay-pilot-v12`) plays neither the channel nor the shutters nor the repair: the owner
+  samples such levels on the playtest APK.
+- *C#* (spec 006 FR-071): `RoundRepair` on `RoundLevel`, `RoundState.Broken` / `RepairLeft`, `RoundRules.RepairPlace` after the
+  shutters in the clear and in Bloom Burst, the event line `repair slot=<s>`, `RoundTimeline.Restore` refusing places that
+  disagree with the board, `RoundLevelValidator` (counts, introduction 201/203, the material reachable), `RoundJson`. While
+  broken, Extra Slot appends its own place (still broken) and the repair adds the sixth. The reference fixture's `repairs`
+  (a toy board three ways, and L5, L13, L28 with a repair) are replayed by `RoundRepairTests`.
+- *Look* (the owner's B of 2026-12-13, boarded up with crossed planks): the kit's `RepairLook`, the playtest's `Kit.RepairPlace` /
+  `Kit.RepairOver`, Unity's `RepairView`; the introduction card on L201/L203 (`RoundIntroCards.Repair`, its picture
+  `RoundIntroRepair`); preview frames 284–288 on a dev level (Level 7's owl shown as Level 201).
+
 **Channel and shutters in the builder** (2026-11-05; `lib.mjs` `SUPPORTED` lists `canal` and `shutters`; generator
 revision `wave.mjs` `GEN` 2026-11-05). Both are placed once per job in `tune.mjs` `tuneJob`, before the queue is tuned,
 so the quick tests and every check see them; `levels.mjs candidate` copies the board's `channel` / `shutters` into the
@@ -616,7 +667,7 @@ level (`objectsOf`) and refuses a recipe that does not match them.
 
 The engine plays hidden pods, linked pairs, the bridge, hidden cells, the latch with its acorn key, the water channel and
 the wooden shutters (the last two since 2026-11-05, rules and game port only: the builder, the pilot and the look come
-next). Repair, bud, seed, well and stacks need engine and pilot work first (`SUPPORTED` in `lib.mjs` lists what the
+next). Bud, seed, well and stacks need engine and pilot work first (`SUPPORTED` in `lib.mjs` lists what the
 builder builds). The search behind the saved
 solution assumes each action's work settles before the next. A search that runs out of budget means "not checked",
 never "impossible".

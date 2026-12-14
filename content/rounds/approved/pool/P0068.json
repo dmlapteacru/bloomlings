@@ -1,7 +1,7 @@
 {
  "code": "P0068",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0058",
  "version": 1,
  "title": "Уютная книжная полка",
  "theme": "batch-0061",

@@ -53,11 +53,10 @@
   "B": 17,
   "L": 9
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0160-strong",
  "createdAt": "2026-10-30",
  "history": [],
- "note": null,
- "decidedAt": "2026-10-30",
- "usedBy": "L0039"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

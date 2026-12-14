@@ -7,7 +7,10 @@
  * advance; it only throws, never changes anything). Never edit the rules here: change the reference, then port the
  * change and verify again (tools/rounds/perf/verify.mjs).
  */
-/* Water channel and wooden shutters (17 §8, 2026-11-05; tools/rounds/README.md «Channel», «Shutters»): the channel
+/* Twig's repair of the fifth place (17 §8, 2026-12-13; README «Repair»): a clear whose work reaches the count adds the
+ * fifth place at its time, right after the shutters it opens (repair, `at`, before its cell reveals); a restored
+ * checkpoint keeps 4 or 5 places as saved, and they must agree with the board (rules.cjs syncRepair).
+ * Water channel and wooden shutters (17 §8, 2026-11-05; tools/rounds/README.md «Channel», «Shutters»): the channel
  * command commits like a bridge (free, no place), then channelOpen and the cell reveals and latches it causes at the commit
  * time; a walker whose route starts at the chosen exit rides rideUs before it walks and rideUs after it walks back (its
  * job carries `ride`, in ms); a clear (or a bridge) that reaches the spring emits channelReady after its cell reveals and
@@ -49,10 +52,13 @@
    this.state=R.clone(state);this.shown=this.state;this.steps=[];this.cursor=0;this.now=0;this.serial=0;this.processedCells=0;this.jobs=new Map();this.reserved=new Int32Array(state.board.length).fill(-1);this.inFlight=new Int16Array(state.level.pods.length);this.departReady=new Float64Array(state.level.pods.length);this.checking=new Uint8Array(state.level.pods.length);this.opened=[];this.releasing=new Uint8Array(state.level.pods.length);this.clearLogs();
    if(saved){
     if(saved.profile!==JSON.stringify({...PROFILE,tail:TAIL})||saved.definition!==JSON.stringify(state.level))throw Error('Stale checkpoint');
-    for(const key of fields){const a=saved.state[key];if(!Array.isArray(a)||a.length!==this.state[key].length)throw Error('Invalid checkpoint');this.state[key]=new this.state[key].constructor(a);}
+    // a repair level saved after its repair has five places (17 §8); syncRepair below checks them against the board
+    for(const key of fields){const a=saved.state[key],repaired=key==='slots'&&this.state.meta.repair&&Array.isArray(a)&&a.length===R.CAPACITY;if(!Array.isArray(a)||(a.length!==this.state[key].length&&!repaired))throw Error('Invalid checkpoint');this.state[key]=new this.state[key].constructor(a);}
     Object.assign(this.state,{serial:saved.state.serial,bridge:saved.state.bridge,status:saved.state.status,_reach:null});
     if(this.state.meta.channel){const c=saved.state.channel;if(!Number.isInteger(c)||c<-1||c>=this.state.meta.channel.exits.length)throw Error('Invalid checkpoint');this.state.channel=c;}
-    R.syncShutters(this.state);R.syncCells(this.state);R.syncLatches(this.state);R.syncChannel(this.state);
+    R.syncShutters(this.state);
+    if(this.state.meta.repair&&(this.state.slots.length===R.CAPACITY)!==R.repairDue(this.state))throw Error('Invalid checkpoint');
+    R.syncCells(this.state);R.syncLatches(this.state);R.syncChannel(this.state);
     this.steps=saved.steps.map(e=>({...e}));this.now=saved.now;this.serial=saved.serial;this.processedCells=saved.processedCells;this.jobs=new Map(saved.jobs.map(j=>[j.id,{...j,route:j.route.slice()}]));this.reserved=Int32Array.from(saved.reserved);this.inFlight=Int16Array.from(saved.inFlight);this.departReady=Float64Array.from(saved.departReady);
     if(!Number.isFinite(this.now)||this.now<0||this.steps.some(e=>e.at<this.now-1e-7))throw Error('Invalid event time');
     for(const e of this.steps){if(e.type==='check')this.checking[e.pod]=1;else if(e.type==='release')this.releasing[e.pod]=1;}
@@ -157,6 +163,8 @@
       this.reserved[j.cell]=-1;R.openCell(this.state,j.cell);this.opened.push(j.cell);this.processedCells++;this.lastClears.push(j.cell);changed=true;
       // shutters (17 §8): the ones whose count this clear reached open at its time, before its cell reveals
       R.openShutters(this.state,this.lastEvents,this.now);
+      // repair (17 §8): the fifth place, when this clear reached its count, at its time
+      R.repairPlace(this.state,this.lastEvents,this.now);
       // hidden cells (17 §8): the cells this clear reveals, right after it, at its time (rules.cjs revealCells)
       R.revealCells(this.state,this.lastEvents,this.now);
       // latch + key (17 §8): a latch on top whose key this clear reached opens at its time; the pods it exposes reveal by

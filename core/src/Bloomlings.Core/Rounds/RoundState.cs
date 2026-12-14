@@ -103,6 +103,7 @@ namespace Bloomlings.Core.Rounds
             SpringReached = other.SpringReached;
             Shut = other.Shut == null ? null : (bool[])other.Shut.Clone();
             ShutLeft = other.ShutLeft;
+            Broken = other.Broken;
             _reach = other._reach;
         }
 
@@ -189,6 +190,44 @@ namespace Bloomlings.Core.Rounds
 
         /// <summary>How many shutters are still closed (reference <c>state.shutLeft</c>).</summary>
         public int ShutLeft { get; internal set; }
+
+        /// <summary>
+        /// Whether the fifth place is still broken (Twig's repair, rules 17 §8 «Twig Ремонт пятого места», 2026-12-13;
+        /// reference <c>broken(state)</c>, there <c>state.slots.length &lt; 5</c>): true from the start of a level with a
+        /// repair until <see cref="RoundRules.RepairPlace"/> adds the place. Without boosters it is exactly "four places",
+        /// so the signature (the places) tells it; Extra Slot may add its place first (the row then has five, still broken).
+        /// </summary>
+        public bool Broken { get; internal set; }
+
+        /// <summary>
+        /// The work of the repair's material done since the start (its start cells minus its cells now; reference
+        /// <c>repairDone</c>); 0 without a repair.
+        /// </summary>
+        public int RepairDone
+        {
+            get
+            {
+                int m = Prepared.RepairMaterial;
+                if (m < 0)
+                {
+                    return 0;
+                }
+
+                int left = 0;
+                foreach (sbyte c in Board)
+                {
+                    if (c == m)
+                    {
+                        left++;
+                    }
+                }
+
+                return Prepared.RepairStart - left;
+            }
+        }
+
+        /// <summary>The count still shown on the broken place (reference <c>repairLeft</c>): 0 once repaired or without a repair.</summary>
+        public int RepairLeft => Broken && Level.Repair != null ? Math.Max(0, Level.Repair.Count - RepairDone) : 0;
 
         /// <summary>Whether cell <paramref name="cell"/> lies under a closed shutter (reference <c>shutAt</c>).</summary>
         public bool ShutAt(int cell) => Shut != null && Prepared.ShutCell![cell] >= 0 && Shut[Prepared.ShutCell[cell]];

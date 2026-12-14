@@ -210,6 +210,30 @@ export async function shutterCheck(level,route){const ss=level.shutters||[];if(!
   else{if(x.atW>=.8)problems.push(`${tag}: открылись при ${Math.round(x.atW*100)} % W на сохранённом решении, нужно до 80 % (§8)`);if(!x.front)notes.push(`${tag}: при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)`);}}
  const ats=rows.map(x=>x.atW).filter(x=>x!=null);return {shutters:rows,lastOpenAtW:ats.length?Math.max(...ats):null,ok:!problems.length,problems,notes};}
 
+// Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», §10, the owner, 2026-12-13): the saved solution
+// replayed patiently, as shutterCheck; when the fifth place is repaired (done work W as a share, the command after which)
+// and the places before and after it, time-weighted on the timeline (17 §10: the actual capacity, 4 then 5): the mean free
+// places, the share of time with every place taken, the most places taken at once. problems: not repaired, or after 60 % W;
+// notes: the fifth place never taken after the repair (no reserve gained).
+export async function repairCheck(level,route){const rp=level.repair;if(!rp)return null;const E=await engine(),{R,T}=E;
+ const W=level.pods.reduce((n,p)=>n+p.count,0),t=new T.Timeline(R.create(level,level.capacity||5));let at=null,k=0;
+ const phase=()=>({time:0,free:0,full:0,most:0}),before=phase(),after=phase();
+ const watch=events=>{for(const e of events)if(e.type==='repair'&&!at)at={atW:Math.round(t.processedCells/W*1000)/1000,command:k};};
+ const tally=dt=>{const s=t.state,ph=R.broken(s)?before:after,used=[...s.slots].filter(x=>x>=0).length,free=s.slots.length-used;ph.most=Math.max(ph.most,used);if(dt<=0)return;ph.time+=dt;ph.free+=free*dt;if(!free)ph.full+=dt;};
+ const settle=()=>{while(t.pending){const dt=Math.max(0,t.steps[0].at-t.now);tally(dt);t.advance(dt);watch(t.lastEvents);}};
+ for(const a of route||[]){settle();const r=t.commit(a);if(!r.accepted)break;k++;watch(r.events);watch(t.lastEvents);tally(0);}
+ settle();const sum=ph=>({places:ph===before?4:5,meanFree:ph.time?Math.round(ph.free/ph.time*100)/100:null,fullShare:ph.time?Math.round(ph.full/ph.time*100)/100:0,most:ph.most});
+ // the same actions tapped the moment each is accepted (as solve's fast replay): the most places taken after the repair
+ const u=new T.Timeline(R.create(level,level.capacity||5));let fastMost=0;
+ for(const a of route||[]){let r=u.commit(a);while(!r.accepted&&u.pending){u.advance(Math.max(0,u.steps[0].at-u.now));r=u.commit(a);}if(!r.accepted)break;if(!R.broken(u.state))fastMost=Math.max(fastMost,[...u.state.slots].filter(x=>x>=0).length);}
+ const problems=[],notes=[],tag=`ремонт (${rp.material} ${rp.count})`;
+ if(!at)problems.push(`${tag}: не состоялся на сохранённом решении (§8)`);
+ else{if(at.atW>REPAIR_BY)problems.push(`${tag}: при ${Math.round(at.atW*100)} % W на сохранённом решении, нужно не позднее ${Math.round(REPAIR_BY*100)} % (§8)`);
+  if(Math.max(after.most,fastMost)<5)notes.push(`${tag}: после ремонта пятое место не занято ни на сохранённом решении, ни при быстрых тапах (§8: полезный запас)`);}
+ return {material:rp.material,count:rp.count,...(at||{atW:null}),before:sum(before),after:sum(after),fastMost,ok:!problems.length,problems,notes};}
+// the latest share of W at which the saved solution may repair the fifth place (17 §8)
+export const REPAIR_BY=.6;
+
 // the bridge as a choice (the owner, 2026-10-27: "надо выбрать, какой мост открывать"): for each bridge, whether it keeps a
 // winning continuation and the random test's share when only that bridge may be built; gap = best share − worst share
 // (win: each bridge's solver verdict when already known)

@@ -377,6 +377,9 @@ namespace Bloomlings.Core.Rounds
                         // Shutters (17 §8): the ones whose count this clear reached open at its time, before its reveals.
                         RoundRules.OpenShutters(s, _events, Now);
 
+                        // Twig's repair (17 §8): the fifth place this clear's count reached, at its time, before its reveals.
+                        RoundRules.RepairPlace(s, _events, Now);
+
                         // Hidden cells (17 §8): the cells this clear reveals, right after it, at its time.
                         RoundRules.RevealCells(s, _events, Now);
 
@@ -850,6 +853,19 @@ namespace Bloomlings.Core.Rounds
             }
 
             fresh.BoardChanged();
+
+            // Twig's repair (17 §8): the saved places say whether the fifth is still broken (four, five with Extra Slot);
+            // places that disagree with the board are refused (reference checkpoint load).
+            if (fresh.Level.Repair != null)
+            {
+                int extra = snapshot.ExtraSlotUsed ? 1 : 0, places = fresh.Slots.Length - extra;
+                if ((places != RoundRules.Capacity - 1 && places != RoundRules.Capacity) || (places == RoundRules.Capacity) != RoundRules.RepairDue(fresh))
+                {
+                    throw new ArgumentException("The snapshot's places disagree with the repair.", nameof(snapshot));
+                }
+
+                fresh.Broken = places == RoundRules.Capacity - 1;
+            }
 
             // Shutters (17 §8): recomputed from the board (reference syncShutters), before the cells and latches.
             RoundRules.SyncShutters(fresh);

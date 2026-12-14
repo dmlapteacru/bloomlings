@@ -1,0 +1,35 @@
+{
+ "picture": "P1002",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|links||tune|after-hard|2026-11-07",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.58,
+    "attempts": 2,
+    "quick": 3,
+    "evaluated": 2,
+    "seconds": 5
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: не тот класс по быстрой оценке": 1
+   }
+  }
+ ],
+ "tune": {
+  "Normal|links|after-hard": {
+   "t": 0.58,
+   "cols": 4,
+   "offset": -1.41,
+   "quick": 0.75,
+   "at": "2026-12-12"
+  }
+ },
+ "placed": [
+  "P1002-Nlinks-g1107-a-s2-1"
+ ]
+}

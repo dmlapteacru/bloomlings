@@ -1,0 +1,39 @@
+{
+ "picture": "P0097",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Hard|links+canal+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.03,
+    "attempts": 12,
+    "quick": 17,
+    "evaluated": 10,
+    "seconds": 140
+   },
+   "tried": 12,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 6,
+    "быстрая оценка вне зоны после поправок": 2,
+    "evaluate: канал: родник открыт при 45 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 33 % (не больше 25 %, §5)": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 8 вне 12–14 для Super Hard": 1
+   }
+  }
+ ],
+ "tune": {
+  "Hard|links+canal+cells|Hard": {
+   "t": 0.03,
+   "cols": 5,
+   "offset": -5.02,
+   "quick": 0.3,
+   "at": "2026-12-12"
+  }
+ },
+ "placed": [
+  "P0097-Hlinks+canal+cells-g1107-a-s2-11"
+ ]
+}

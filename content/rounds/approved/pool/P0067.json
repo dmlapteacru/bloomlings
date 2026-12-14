@@ -1,7 +1,7 @@
 {
  "code": "P0067",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0231",
  "version": 1,
  "title": "Торт со свечами",
  "theme": "batch-0061",

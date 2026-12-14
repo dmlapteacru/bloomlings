@@ -30,7 +30,7 @@ namespace Bloomlings.Core.Rounds
         public const string Entries = "entries are cells of the board";
         public const string BridgeSites = "bridge sites are walls with an orthogonal neighbour as anchor";
         public const string Mechanics = "mechanics match pods and hero";
-        public const string UnknownMechanic = "mechanics are hidden, links, bridge, cells, latch, canal or shutters";
+        public const string UnknownMechanic = "mechanics are hidden, links, bridge, cells, latch, canal, shutters or repair";
 
         /// <summary>17 §8 «Скрытые клетки» (2026-11-01): hidden cells are sorted, unique cell indices (reference "hidden cells").</summary>
         public const string HiddenCells = "hidden cells are sorted unique cells of the board";
@@ -96,6 +96,18 @@ namespace Bloomlings.Core.Rounds
         /// </summary>
         public const string ShutterCountUnreachable = "every shutter's count can be reached";
 
+        /// <summary>
+        /// 17 §8 «Twig Ремонт пятого места» (2026-12-13; reference "repair"): the repair counts a material with cells on the
+        /// board, from 1 to that many.
+        /// </summary>
+        public const string Repair = "the repair counts a material on the board, at least 1 and at most its cells";
+
+        /// <summary>
+        /// The cheap necessary check (reference <c>objectsBlocked</c>, "repair count unreachable"): the flood of the fixed
+        /// point reaches at least the repair's count of cells of its material.
+        /// </summary>
+        public const string RepairCountUnreachable = "the repair's count can be reached";
+
         /// <summary>17 §5: every 15th level Super Hard, other multiples of 5 Hard, the rest Normal.</summary>
         public const string Calendar = "class matches the calendar";
 
@@ -129,6 +141,7 @@ namespace Bloomlings.Core.Rounds
             ("latch", 61, 63),
             ("canal", 101, 103),
             ("shutters", 121, 123),
+            ("repair", 201, 203),
         };
 
         /// <summary>
@@ -601,7 +614,30 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
-            if (objectsOk && (channel != null || shutters.Count > 0))
+            RoundRepair? repair = level.Repair;
+            bool repairOk = true;
+            if (repair != null)
+            {
+                int have = 0;
+                if (rowsOk && RoundMaterial.IndexOf(repair.Code) >= 0)
+                {
+                    for (int c = 0; c < cellCount; c++)
+                    {
+                        if (grid[c] == repair.Code)
+                        {
+                            have++;
+                        }
+                    }
+                }
+
+                if (have == 0 || repair.Count < 1 || repair.Count > have)
+                {
+                    Add(errors, Repair);
+                    repairOk = false;
+                }
+            }
+
+            if (objectsOk && (channel != null || shutters.Count > 0 || (repair != null && repairOk)))
             {
                 Blocked blocked = ObjectsBlocked(level);
                 if (channel != null && !blocked.Spring)
@@ -612,6 +648,11 @@ namespace Bloomlings.Core.Rounds
                 if (blocked.Shutters.Count > 0)
                 {
                     Add(errors, ShutterCountUnreachable);
+                }
+
+                if (repair != null && !blocked.Repair)
+                {
+                    Add(errors, RepairCountUnreachable);
                 }
             }
 
@@ -629,7 +670,7 @@ namespace Bloomlings.Core.Rounds
 
             foreach (string m in level.Mechanics)
             {
-                if (m != "hidden" && m != "links" && m != "bridge" && m != "cells" && m != "latch" && m != "canal" && m != "shutters")
+                if (m != "hidden" && m != "links" && m != "bridge" && m != "cells" && m != "latch" && m != "canal" && m != "shutters" && m != "repair")
                 {
                     Add(errors, UnknownMechanic);
                 }
@@ -641,7 +682,8 @@ namespace Bloomlings.Core.Rounds
                 && Contains(level.Mechanics, "cells") == (hiddenCells.Count > 0)
                 && Contains(level.Mechanics, "latch") == (latches.Count > 0)
                 && Contains(level.Mechanics, "canal") == (channel != null)
-                && Contains(level.Mechanics, "shutters") == (shutters.Count > 0);
+                && Contains(level.Mechanics, "shutters") == (shutters.Count > 0)
+                && Contains(level.Mechanics, "repair") == (repair != null);
             if (!mechanicsOk)
             {
                 Add(errors, Mechanics);
@@ -673,11 +715,12 @@ namespace Bloomlings.Core.Rounds
         /// <summary>What the cheap fixed point of <see cref="ObjectsBlocked"/> never opens.</summary>
         public sealed class Blocked
         {
-            internal Blocked(List<int> latches, List<int> shutters, bool spring)
+            internal Blocked(List<int> latches, List<int> shutters, bool spring, bool repair)
             {
                 Latches = latches;
                 Shutters = shutters;
                 Spring = spring;
+                Repair = repair;
             }
 
             /// <summary>The latches whose key is never reached.</summary>
@@ -688,6 +731,9 @@ namespace Bloomlings.Core.Rounds
 
             /// <summary>Whether the channel's spring is reached (false without a channel).</summary>
             public bool Spring { get; }
+
+            /// <summary>Whether the flood reaches the repair's count of its material (true without a repair).</summary>
+            public bool Repair { get; }
         }
 
         /// <summary>
@@ -889,7 +935,23 @@ namespace Bloomlings.Core.Rounds
                 }
             }
 
-            return new Blocked(closedLatches, closedShutters, spring);
+            // Twig's repair (17 §8, 2026-12-13): the flooded cells of its material at the fixed point (the last flood).
+            bool repair = true;
+            if (level.Repair != null)
+            {
+                int got = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    if (seen[i] && grid[i] == level.Repair.Code)
+                    {
+                        got++;
+                    }
+                }
+
+                repair = got >= level.Repair.Count;
+            }
+
+            return new Blocked(closedLatches, closedShutters, spring, repair);
         }
 
         /// <summary>The columns blocked at the start (reference <c>startBlocked</c>): a latch at depth 0 whose key the start board does not reach.</summary>

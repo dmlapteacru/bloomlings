@@ -1,7 +1,7 @@
 {
  "code": "P0344",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0099",
  "version": 1,
  "title": "Дом с крышей из одеяла",
  "theme": "Невозможная архитектура",
