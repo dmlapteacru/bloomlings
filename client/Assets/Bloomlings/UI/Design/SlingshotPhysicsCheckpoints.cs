@@ -6,7 +6,8 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// One checkpoint of Slingshot+'s progress bar: the table (0-based) whose clearing reaches it, and its reward as the
-    /// screens show it (<see cref="SlingshotStage"/>: a booster's charge, or the chest at the bar's end).
+    /// screens show it (<see cref="SlingshotStage"/>: the table's own, coins, a Coin Rush or a booster's charge, or the chest
+    /// at the bar's end).
     /// </summary>
     public readonly struct SlingshotCheckpoint
     {
@@ -23,23 +24,23 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Whether it is the final prize, the chest.</summary>
         public bool Chest => Reward.Reward == SlingshotRewardKind.Chest;
 
-        /// <summary>The booster's id of a booster checkpoint (null for the chest).</summary>
-        public string? Booster => Chest ? null : Reward.Booster;
+        /// <summary>The booster's id of a booster checkpoint (null for coins, a Coin Rush or the chest).</summary>
+        public string? Booster => Reward.Reward == SlingshotRewardKind.Booster ? Reward.Booster : null;
     }
 
     /// <summary>
     /// Slingshot+'s progress bar at the top of its page (the owner's word of 2026-12-14: "3 boosters as checkpoints and the
     /// final prize, a chest; if there are more checkpoints they scroll when you reach them; the chest is always at the end in
-    /// its place, it does not scroll"), engine-free: one checkpoint a table, a booster for every table but the last and the
-    /// chest for the last; at most <see cref="Window"/> boosters show at a time between the bar's start and the chest, the
-    /// next one first; when a table is cleared and more wait beyond the window, the boosters and the fill scroll along by one
-    /// as the next table comes on (<see cref="Offset"/>), the reached one sliding out past the bar's start and the new one
-    /// coming in from under the chest. Places along the bar run from 0 (its start) to 1 (the chest). Rewards are shown, not
-    /// credited (a prototype).
+    /// its place, it does not scroll"; then "bring the coins back"), engine-free: one checkpoint a table with that table's own
+    /// reward (coins, a Coin Rush or a booster) and the chest for the last; at most <see cref="Window"/> checkpoints show at a
+    /// time between the bar's start and the chest, the next one first; when a table is cleared and more wait beyond the
+    /// window, the checkpoints and the fill scroll along by one as the next table comes on (<see cref="Offset"/>), the
+    /// reached one sliding out past the bar's start and the new one coming in from under the chest. Places along the bar run
+    /// from 0 (its start) to 1 (the chest). Rewards are shown, not credited (a prototype).
     /// </summary>
     public sealed class SlingshotPhysicsCheckpoints
     {
-        /// <summary>The boosters shown at a time between the bar's start and the chest.</summary>
+        /// <summary>The checkpoints shown at a time between the bar's start and the chest.</summary>
         public const int Window = 3;
 
         /// <summary>The scroll after the next table comes on: its wait, then how long it takes (eased in and out).</summary>
@@ -50,13 +51,6 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The chest's coins when the last table's reward does not say (it says 300 today: "300 + boosters").</summary>
         public const int ChestCoins = 300;
-
-        /// <summary>
-        /// The boosters in turn for a table whose own reward is not a booster: table i takes the i-th, round again; ordered so
-        /// the tables that do give a booster (Shuffle on the second, Extra Slot on the fourth) keep theirs in the same turn,
-        /// and the four show one after another.
-        /// </summary>
-        public static readonly string[] Turn = { "return", "shuffle", "bloom_burst", "extra_slot" };
 
         private readonly SlingshotCheckpoint[] _all;
 
@@ -79,13 +73,9 @@ namespace Bloomlings.Client.UI.Design
                     int coins = stage.Reward == SlingshotRewardKind.Chest ? stage.Amount : ChestCoins;
                     reward = Reward(SlingshotRewardKind.Chest, coins, null);
                 }
-                else if (stage.Reward == SlingshotRewardKind.Booster && stage.Booster != null)
-                {
-                    reward = Reward(SlingshotRewardKind.Booster, Math.Max(1, stage.Amount), stage.Booster);
-                }
                 else
                 {
-                    reward = Reward(SlingshotRewardKind.Booster, 1, Turn[i % Turn.Length]);
+                    reward = stage;
                 }
 
                 _all[i] = new SlingshotCheckpoint(i, reward);
@@ -109,11 +99,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The checkpoints, one a table.</summary>
         public int Count => _all.Length;
 
-        /// <summary>The boosters: every checkpoint but the chest.</summary>
-        public int Boosters => _all.Length - 1;
+        /// <summary>The steps: every checkpoint but the chest.</summary>
+        public int Steps => _all.Length - 1;
 
-        /// <summary>The boosters shown at a time: <see cref="Window"/>, or all of them when there are fewer.</summary>
-        public int Shown => Math.Min(Window, Boosters);
+        /// <summary>The steps shown at a time: <see cref="Window"/>, or all of them when there are fewer.</summary>
+        public int Shown => Math.Min(Window, Steps);
 
         /// <summary>The final prize at the bar's end.</summary>
         public SlingshotCheckpoint Chest => _all[_all.Length - 1];
@@ -125,16 +115,16 @@ namespace Bloomlings.Client.UI.Design
         public static bool Reached(int checkpoint, int stage, bool cleared) => checkpoint < stage || (checkpoint == stage && cleared);
 
         /// <summary>
-        /// The window while table <paramref name="stage"/> is on (the tables cleared before it): the first booster shown, so
-        /// the table's own checkpoint shows first and the next ones after it; held at the last window, whose last booster sits
+        /// The window while table <paramref name="stage"/> is on (the tables cleared before it): the first checkpoint shown, so
+        /// the table's own checkpoint shows first and the next ones after it; held at the last window, whose last checkpoint sits
         /// next to the chest.
         /// </summary>
-        public int First(int stage) => Math.Max(0, Math.Min(stage, Boosters - Shown));
+        public int First(int stage) => Math.Max(0, Math.Min(stage, Steps - Shown));
 
         /// <summary>
         /// The window's place now, <paramref name="since"/> seconds after table <paramref name="stage"/> came on: the previous
         /// table's window until <see cref="ScrollDelay"/>, then sliding to this one's over <see cref="ScrollSeconds"/>, eased in
-        /// and out (in boosters, fractional while it moves).
+        /// and out (in checkpoints, fractional while it moves).
         /// </summary>
         public float Offset(int stage, float since)
         {
@@ -152,19 +142,19 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The place of a checkpoint along the bar with the window at <paramref name="offset"/>: the chest always at 1; the
-        /// boosters at even steps from the bar's start, the window's first at 1 / (<see cref="Shown"/> + 1) (below 0 or over 1
+        /// checkpoints at even steps from the bar's start, the window's first at 1 / (<see cref="Shown"/> + 1) (below 0 or over 1
         /// for those scrolled out or still to come).
         /// </summary>
         public float At(int checkpoint, float offset) =>
-            checkpoint >= Boosters ? 1f : (checkpoint - offset + 1f) / (Shown + 1f);
+            checkpoint >= Steps ? 1f : (checkpoint - offset + 1f) / (Shown + 1f);
 
         /// <summary>
-        /// How much of a checkpoint shows at <paramref name="offset"/> (0–1): the chest always; a booster in full at its window's
+        /// How much of a checkpoint shows at <paramref name="offset"/> (0–1): the chest always; a step in full at its window's
         /// places, fading out as it slides past the bar's start and in as it comes from under the chest, none beyond.
         /// </summary>
         public float Opacity(int checkpoint, float offset)
         {
-            if (checkpoint >= Boosters)
+            if (checkpoint >= Steps)
             {
                 return 1f;
             }

@@ -10,7 +10,7 @@ namespace Bloomlings.Client.Tests
     /// <summary>
     /// Slingshot+'s progress bar (the owner's word of 2026-12-14: "3 boosters as checkpoints and the final prize, a chest; if
     /// there are more they scroll when you reach them; the chest is always at the end in its place"), engine-free: one
-    /// checkpoint a table, boosters but the last, the chest last; three boosters show at a time, the table's own first; the
+    /// checkpoint a table, each its own reward (coins, a Coin Rush or a booster), the chest last; three show at a time, the table's own first; the
     /// window scrolls by one as the next table comes on, smoothly, while more wait beyond it; the chest never moves; the fill
     /// reaches a cleared table's checkpoint; any number of tables.
     /// </summary>
@@ -27,25 +27,25 @@ namespace Bloomlings.Client.Tests
             bar.Offset(stage, SlingshotPhysicsCheckpoints.ScrollDelay + SlingshotPhysicsCheckpoints.ScrollSeconds + 1f);
 
         [Test]
-        public void EveryTableButTheLast_GivesABooster_AndTheLastTheChest()
+        public void EveryTableButTheLast_KeepsItsOwnReward_AndTheLastIsTheChest()
         {
             SlingshotPhysicsCheckpoints bar = Bar(SlingshotGame.Stages.Count);
             Assert.That(bar.Count, Is.EqualTo(SlingshotGame.Stages.Count));
-            Assert.That(bar.All.Take(bar.Count - 1).All(c => !c.Chest && c.Booster != null && c.Reward.Reward == SlingshotRewardKind.Booster), Is.True);
-            Assert.That(bar.Chest.Chest && bar.Chest.Booster == null, Is.True);
-            Assert.That(bar.Chest.Stage, Is.EqualTo(bar.Count - 1));
-
-            // A table that gives a booster keeps it; the others take the boosters in turn, so all four show.
-            Assert.That(bar.All[1].Booster, Is.EqualTo(SlingshotGame.Stages[1].Booster));
-            Assert.That(bar.All[3].Booster, Is.EqualTo(SlingshotGame.Stages[3].Booster));
-            Assert.That(bar.All.Take(4).Select(c => c.Booster), Is.EquivalentTo(OwnerPictures.Boosters));
-            for (int i = 1; i < bar.Boosters; i++)
+            for (int i = 0; i < bar.Steps; i++)
             {
-                Assert.That(bar.All[i].Booster, Is.Not.EqualTo(bar.All[i - 1].Booster), "neighbours differ, " + i);
+                SlingshotStage own = SlingshotGame.Stages[i];
+                Assert.That(bar.All[i].Chest, Is.False, "table " + (i + 1));
+                Assert.That((bar.All[i].Reward.Reward, bar.All[i].Reward.Amount), Is.EqualTo((own.Reward, own.Amount)), "table " + (i + 1) + " keeps its own reward");
+                Assert.That(bar.All[i].Booster, Is.EqualTo(own.Reward == SlingshotRewardKind.Booster ? own.Booster : null), "table " + (i + 1));
             }
 
+            // The owner's word of 2026-12-14, "bring the coins back": coins and boosters both stand on the bar.
+            Assert.That(bar.All.Any(c => c.Reward.Reward == SlingshotRewardKind.Coins), Is.True, "coins");
+            Assert.That(bar.All.Any(c => c.Booster != null), Is.True, "boosters");
+            Assert.That(bar.All.Where(c => c.Booster != null).Select(c => c.Booster), Is.SubsetOf(OwnerPictures.Boosters), "the owner's booster icons");
+            Assert.That(bar.Chest.Chest && bar.Chest.Booster == null, Is.True);
+            Assert.That(bar.Chest.Stage, Is.EqualTo(bar.Count - 1));
             Assert.That(bar.Chest.Reward.Amount, Is.EqualTo(SlingshotGame.Stages[SlingshotGame.Stages.Count - 1].Amount), "the chest's coins as the last table says");
-            Assert.That(OwnerPictures.Boosters, Is.SupersetOf(SlingshotPhysicsCheckpoints.Turn), "the owner's booster icons");
         }
 
         [Test]
@@ -65,12 +65,12 @@ namespace Bloomlings.Client.Tests
             for (int stage = 0; stage < bar.Count; stage++)
             {
                 float offset = Settled(bar, stage);
-                int[] shown = Enumerable.Range(0, bar.Boosters).Where(k => bar.Opacity(k, offset) > 1f - Close).ToArray();
+                int[] shown = Enumerable.Range(0, bar.Steps).Where(k => bar.Opacity(k, offset) > 1f - Close).ToArray();
                 Assert.That(shown, Is.EqualTo(Enumerable.Range(bar.First(stage), 3)), "stage " + (stage + 1));
-                Assert.That(Enumerable.Range(0, bar.Boosters).Count(k => bar.Opacity(k, offset) > Close), Is.EqualTo(3), "no other booster shows at rest");
+                Assert.That(Enumerable.Range(0, bar.Steps).Count(k => bar.Opacity(k, offset) > Close), Is.EqualTo(3), "no other booster shows at rest");
                 float[] at = shown.Select(k => bar.At(k, offset)).ToArray();
                 Assert.That(at, Is.EqualTo(new[] { 0.25f, 0.5f, 0.75f }).Within(Close), "even steps between the bar's start and the chest");
-                if (stage < bar.Boosters)
+                if (stage < bar.Steps)
                 {
                     Assert.That(shown, Does.Contain(stage), "the table's own checkpoint shows");
                 }
@@ -136,7 +136,7 @@ namespace Bloomlings.Client.Tests
                     Assert.That(bar.Opacity(count - 1, offset), Is.EqualTo(1f));
                 }
 
-                for (int k = 0; k < bar.Boosters; k++)
+                for (int k = 0; k < bar.Steps; k++)
                 {
                     for (float offset = 0f; offset <= count; offset += 0.25f)
                     {
@@ -176,14 +176,14 @@ namespace Bloomlings.Client.Tests
             for (int count = 1; count <= 12; count++)
             {
                 SlingshotPhysicsCheckpoints bar = Bar(count);
-                Assert.That(bar.Boosters, Is.EqualTo(count - 1));
+                Assert.That(bar.Steps, Is.EqualTo(count - 1));
                 Assert.That(bar.Shown, Is.EqualTo(Math.Min(3, count - 1)));
                 for (int stage = 0; stage < count; stage++)
                 {
                     int first = bar.First(stage);
-                    Assert.That(first, Is.InRange(0, Math.Max(0, bar.Boosters - bar.Shown)), count + " tables, stage " + (stage + 1));
-                    Assert.That(first, Is.LessThanOrEqualTo(Math.Min(stage, bar.Boosters)), "never past the table's own");
-                    int shown = Enumerable.Range(0, bar.Boosters).Count(k => bar.Opacity(k, first) > 1f - Close);
+                    Assert.That(first, Is.InRange(0, Math.Max(0, bar.Steps - bar.Shown)), count + " tables, stage " + (stage + 1));
+                    Assert.That(first, Is.LessThanOrEqualTo(Math.Min(stage, bar.Steps)), "never past the table's own");
+                    int shown = Enumerable.Range(0, bar.Steps).Count(k => bar.Opacity(k, first) > 1f - Close);
                     Assert.That(shown, Is.EqualTo(bar.Shown));
                 }
             }

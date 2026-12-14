@@ -450,7 +450,7 @@ namespace Bloomlings.Playtest.Design
                 r.Reward.Height * 0.12f / p.U(T.Caption.Size));
         }
 
-        private static void RewardIcon(IPainter p, SlingshotStage stage, Box box)
+        internal static void RewardIcon(IPainter p, SlingshotStage stage, Box box)
         {
             switch (stage.Reward)
             {
@@ -470,7 +470,7 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static string RewardText(SlingshotStage stage) => stage.Reward switch
+        internal static string RewardText(SlingshotStage stage) => stage.Reward switch
         {
             SlingshotRewardKind.Coins => PlaytestText.F(SlingshotLook.RewardKey(stage), stage.Amount),
             SlingshotRewardKind.Booster => PlaytestText.F(SlingshotLook.RewardKey(stage), stage.Amount),

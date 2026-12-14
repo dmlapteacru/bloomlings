@@ -310,7 +310,7 @@ namespace Bloomlings.Playtest.Design
 
             // The table's own checkpoint breathes while it is on, and pops once when it is emptied.
             float own = game.StageCleared ? SlingshotPhysicsCheckpoints.Pop(now - s.ReachedAt) : 1f + (Breath * (float)Math.Sin(now * BreathSpeed));
-            for (int k = 0; k < bar.Boosters; k++)
+            for (int k = 0; k < bar.Steps; k++)
             {
                 float alpha = bar.Opacity(k, offset);
                 if (alpha <= 0.01f)
@@ -354,7 +354,9 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                Kit.BoosterIcon(p, checkpoint.Booster ?? SlingshotPhysicsCheckpoints.Turn[0], box);
+                // The table's own reward: a booster's icon, or the coin for coins and a Coin Rush (the owner's word of
+                // 2026-12-14: "bring the coins back").
+                SlingshotScreen.RewardIcon(p, checkpoint.Reward, box);
             }
 
             if (reached)
