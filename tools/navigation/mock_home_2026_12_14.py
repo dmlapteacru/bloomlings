@@ -3,7 +3,8 @@
 Usage: python3 -I mock_home_2026_12_14.py <inputs> <out>
 <inputs> holds one folder per picture as sent, each with in.png: 2 the blue disc, 3 the green pill with daisies, 4 the green
 pill, 5 the purple pill, 6 the wooden pill, 9 the green menu tile, 10 the four heroes, 11-15 the menu icons (trophy, stall,
-cottage, shirt, book). Alpha under 20 is cleared, each is cut to its alpha box and resized (the Play pill and the wooden pill kept at full size); the cream pill is the purple one
+cottage, shirt, book), 19 and 20 the owner's sharper Play pill and wooden pill of the same day ("to improve the quality";
+they replace 3 and 6). Alpha under 20 is cleared, each is cut to its alpha box and resized (the Play pill and the wooden pill kept at full size); the cream pill is the purple one
 with its face turned cream and its rim warmed. Copy the outputs to Decor, Navigation (wood-bar-v2, green-tile-v1) and Icons.
 """
 import sys, os
@@ -25,7 +26,7 @@ def square(im, side, margin):
 def save(im, name):
     im.save(os.path.join(out_root, name), optimize=True); print(name, im.size)
 save(square(load(2), 512, 0.0), 'bubble-disc.png')
-save(load(3), 'ui9-play-flowers.png')  # full size since 2026-12-14: Play is drawn up to about 1000 px wide
+save(load(19), 'ui9-play-flowers.png')  # full size since 2026-12-14: Play is drawn up to about 1000 px wide
 save(fitw(load(4), 1024), 'ui9-pill-green.png')
 purple = fitw(load(5), 1024)
 save(purple, 'ui9-pill-purple.png')
@@ -43,7 +44,7 @@ for y in range(purple.height):
         else:
             cp[x,y] = (round(r*0.86), round(g*0.76), round(b*0.62), a)
 save(cream, 'ui9-pill-cream.png')
-save(load(6), 'ui9-pill-wood.png')  # full size since 2026-12-14: the menu's plate is drawn about 370 px high
+save(load(20), 'ui9-pill-wood.png')  # full size since 2026-12-14: the menu's plate is drawn about 370 px high
 save(fitw(load(9), 512), 'nav-tile-green.png')
 save(fitw(load(10), 1024), 'home-heroes.png')
 for i, name in [(12,'nav-shop.png'),(11,'nav-leaderboard.png'),(13,'nav-home.png'),(14,'nav-wardrobe.png'),(15,'nav-album.png')]:
