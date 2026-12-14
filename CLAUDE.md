@@ -462,10 +462,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Its physics twin «Slingshot+» (`ui.home.bubble.minigame_physics`, `SlingshotPhysicsScreen`) runs real 2D physics:
   `Meta/MiniGames/SlingshotPhysicsGame.cs` on Aether.Physics2D (MS-PL), only under `BLOOMLINGS_PHYSICS2D` (preview, client
   check, Android playtest; Unity would use its own Physics2D). Since the owner's rework of 2026-12-13 (plan §4.5, after the
-  owner's videos) it is one table with 15 classed kinds (`SlingshotPhysicsItems`: strength, fall and break classes; rows
-  of codes, `#` slab and `|` post the unbreakable mossy scaffolding, no target), the acorn flying into the scene and
-  striking the point aimed at (strike, blast, `Travel`), slow heavy collapses, nothing ever nudged, the rules counting whole
-  steps; tap a point or pull to aim (the kit's `SlingshotPhysicsLook`, `IPainter.Drag`); the art `SlingshotPhysicsArt`
+  owner's videos) it is one table to clear, and since the owner's word of 2026-12-14 (plan §4.6: "the list suits, no
+  counter, the goal is to knock everything off the table") 20 kinds in four classes (`SlingshotPhysicsItems`: glass,
+  porcelain and fruit pop at one hit, clay and wood crack at two, tin, rubber and wool never break, mossy slab `#`, post
+  `|` and boulder `o` neither; rows of codes), no number on an item (its damage shows), the table done once it is empty;
+  the acorn flies into the scene and strikes only the item at the point aimed at (no blast; a pop bursts in place and
+  pushes nothing; `StrikeImpulse`, `Travel`), slow heavy collapses, nothing ever nudged, the rules counting whole steps; tap a point or pull to aim (the kit's `SlingshotPhysicsLook`, `IPainter.Drag`); the art `SlingshotPhysicsArt`
   (playtest) and `SlingshotPhysicsDebris` (kit); bots `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`;
   `SlingshotPhysicsGameTests`; preview frames 367–375 (373 the items' sheet).
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
