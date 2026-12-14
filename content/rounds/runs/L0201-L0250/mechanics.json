@@ -7,7 +7,7 @@
  "approved": "2026-12-13",
  "approvedBy": "owner",
  "plan": "product/plans/wave-L201-L250-mechanics-plan-2026-12-13.md",
- "note": "The owner approved the plan on 2026-12-13 («утверждаю, начинай встраивать ремонт в движок»). New mechanic: Twig's repair of the fifth place, introduced on 201 (popup) and 203 (reminder), look B (the boarded-up place). Owner's answers of 2026-12-13: 13 repairs («ок»); no separate introduction for combinations («а что значит знакомство с комбинацией? юзер и так знает про все механики. просто юзайте их»: repair combines with links like any known mechanic, 17 §8); no bridges any more («без мостов. больше никаких мостов дальше.», 17 §8). Super Hard every 10th, Hard other multiples of 5; the water channel always with its island; hand Super Hards 240 (one exit better) and 250 (exactly one exit wins). Accents on every Hard and Super Hard. Repair levels need the engine's repair first (tools/rounds/engine).",
+ "note": "The owner approved the plan on 2026-12-13 («утверждаю, начинай встраивать ремонт в движок»). New mechanic: Twig's repair of the fifth place, introduced on 201 (popup) and 203 (reminder), look B (the boarded-up place). Owner's answers of 2026-12-13: 13 repairs («ок»); no separate introduction for combinations («а что значит знакомство с комбинацией? юзер и так знает про все механики. просто юзайте их»: repair combines with links like any known mechanic, 17 §8); no bridges any more («без мостов. больше никаких мостов дальше.», 17 §8). Super Hard every 10th, Hard other multiples of 5; the water channel always with its island; hand Super Hards 240 (one exit better) and 250 (exactly one exit wins). Accents on every Hard and Super Hard. Repair levels need the engine's repair first (tools/rounds/engine). Owner 2026-12-14 («Вопрос 1 - 1. Вопрос 2 - 1.»): L250 takes one exit better instead of a deciding exit; the wave keeps «по цветам» at 8 of 25 regular Normals (repair levels give the greedy strategy no trap), accepted for this wave only.",
  "levels": [
   {
    "level": 201,
@@ -471,7 +471,8 @@
    "recipe": "links+canal+latch",
    "accents": true,
    "by": "hand",
-   "channelKind": "single"
+   "channelKind": "better",
+   "changed": "2026-12-14, the owner: «Вопрос 1 - 1» (eight pictures gave no deciding exit; one exit better, as L240)"
   }
  ]
 }
