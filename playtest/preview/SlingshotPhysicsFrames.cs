@@ -82,6 +82,7 @@ namespace Bloomlings.Playtest.Preview
                         game.RunShot();
                     }
 
+                    Expect(game.StageCleared, "the simple bot clears stage " + (game.Stage + 1) + " within 80 acorns");
                     app.SlingshotPhysics.Next();
                 }
 
@@ -175,8 +176,9 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
 
                 // Every item but the last by the bot, the last by a tap on it.
-                while (game.Items.Count > 1)
+                for (int shots = 0; game.Items.Count > 1; shots++)
                 {
+                    Expect(shots < 80, "the simple bot leaves one item within 80 acorns");
                     game.AddAcorns(1);
                     (float x, float y) = SlingshotPhysicsBot.Simple(game);
                     game.FireAt(x, y);
