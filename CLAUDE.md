@@ -512,7 +512,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   round toe), no number on an item, the table done once it is empty; stages are piece lists round the table's middle
   (`PhysicsItems.Place`: dropped in order, round things nesting in grooves): six dense structures nearly as wide as the
   table, a mossy slab on jars of mixed sizes with pyramids of things lying end on, stones as wedges, bricks as shelves
-  and courses. A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
+  and courses, and under and in front of the slab a lower storey that grows table by table (the owner's word of 2026-12-14:
+  every kind on some table, packed tighter so three acorns never clear one, about ten at most; only what breaks stands
+  under a slab); the physics game starts with its own 75 acorns (`SlingshotPhysicsGame.StartAcorns`). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
   winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`,
   else his stock frame and a drawn band going back for `WindUpSeconds`), taps do nothing meanwhile, and at the release the
   acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,

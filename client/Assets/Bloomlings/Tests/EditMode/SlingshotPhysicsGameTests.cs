@@ -327,8 +327,8 @@ namespace Bloomlings.Client.Tests
                     Assert.That(at.Top, Is.LessThanOrEqualTo(MaxHeight), name + " under the page's height");
                 }
 
-                Assert.That(game.Items.Select(i => i.Kind).Distinct().Count(), Is.GreaterThanOrEqualTo(3), "stage " + (s + 1) + " mixes its items");
-                Assert.That(game.Items.Any(i => i.Z < -0.3f) || s == 0, Is.True, "stage " + (s + 1) + " has a front row");
+                Assert.That(game.Items.Select(i => i.Kind).Distinct().Count(), Is.GreaterThanOrEqualTo(MinKinds), "stage " + (s + 1) + " mixes its items");
+                Assert.That(game.Items.Any(i => i.Z < -0.3f), Is.True, "stage " + (s + 1) + " has a front row");
 
                 // A big, dense structure right in the middle (the owner's word of 2026-12-14): many things, most of the table's
                 // length (the owner's reference: a wall nearly as wide as the table), its middle at the table's.
@@ -343,9 +343,11 @@ namespace Bloomlings.Client.Tests
             // The pyramids of things lying end on (jars, tin cans, kegs; the candies of the owner's video) stand nested as placed.
             Assert.That(nested, Is.GreaterThanOrEqualTo(8), "the stages' pyramids nest their upper rows in the grooves");
 
-            // The owner's word of 2026-12-14 ("round; jars of different sizes, stones, bricks"): jars of all three sizes and on
-            // every stage, stones of several sizes, a stone or the boulder on nearly every stage, bricks on nearly every stage
-            // from the clay's (the second) on (the rollers' stage keeps to what rolls).
+            // The owner's words of 2026-12-14 ("round; jars of different sizes, stones, bricks"; "every object on the table, so I
+            // can try them all"): jars of all three sizes and on every stage, stones of several sizes, a stone or the boulder on
+            // nearly every stage, bricks from the clay's stage (the second) on. A brick takes two acorns wherever it is left
+            // alone (it cracks, then breaks, and never rolls), so the bricks stand where a collapse takes them along: the tea
+            // stall's shelves and the tin stand's ends.
             List<PhysicsPiece> pieces = PhysicsItems.Stages.SelectMany(st => st.Pieces).ToList();
             float SizeOf(PhysicsPiece piece) => PhysicsVolumes.Size(piece.Kind, piece.Span).Width;
             Assert.That(pieces.Where(p => p.Kind == PhysicsItemKind.Jar).Select(SizeOf).Distinct(), Is.EquivalentTo(new[] { PhysicsVolumes.SmallJar, PhysicsVolumes.MediumJar, PhysicsVolumes.LargeJar }));
@@ -361,17 +363,18 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(stony, Is.GreaterThanOrEqualTo(5), "a stone or the boulder on nearly every stage");
-            Assert.That(bricky, Is.GreaterThanOrEqualTo(4), "bricks on nearly every stage after the first");
+            Assert.That(bricky, Is.GreaterThanOrEqualTo(2), "bricks on the clay's stage and after it");
         }
 
         /// <summary>How far an item may move (cells) and turn (radians) as its stage settles, and the tallest a stage stands.</summary>
         private const float MaxSettle = 0.07f, MaxSettleTurn = 0.06f, MaxHeight = 4.6f;
 
         /// <summary>
-        /// A stage's things; the least share of the table's length its structure at the back takes (the owner's reference: a wall
-        /// nearly as wide as the table), and the room it leaves at each end (cells).
+        /// A stage's things and kinds (2026-12-14: 15 to 22 things, 5 to 10 kinds a stage); the least share of the table's length
+        /// its structure at the back takes (the owner's reference: a wall nearly as wide as the table), and the room it leaves at
+        /// each end (cells).
         /// </summary>
-        private const int MinItems = 10, MaxItems = 18;
+        private const int MinItems = 14, MaxItems = 24, MinKinds = 5;
 
         private const float MinWidthShare = 0.84f, EndRoom = 0.3f;
 
@@ -503,7 +506,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(game.FireAt(Mid, bad), Is.False);
             }
 
-            Assert.That((game.Acorns, game.Busy, State(game)), Is.EqualTo((SlingshotGame.StartAcorns, false, before)), "no acorn spent, nothing moved");
+            Assert.That((game.Acorns, game.Busy, State(game)), Is.EqualTo((SlingshotPhysicsGame.StartAcorns, false, before)), "no acorn spent, nothing moved");
 
             // A NaN or an endless frame neither stops nor breaks the clock: the shot plays on and ends.
             (float u, float v) = SlingshotPhysicsBot.Simple(game);
@@ -887,8 +890,9 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryStage_IsClearedByTheBots_OnTheBudget()
         {
-            // The acorn budget (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4): a simple bot, a casual one with a
-            // shaky aim, and a greedy one; none out of reach.
+            // The acorn budget (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4, §4.8): a simple bot, a casual one
+            // with a shaky aim, and a greedy one; none out of reach, and none clears a table in three acorns or fewer (the owner's
+            // word of 2026-12-14: "so they cannot be knocked off with 3 acorns"); the simple bot's acorns rise table by table.
             var simple = new List<int>();
             var casual = new List<double>();
             var greedy = new List<int>();
@@ -899,6 +903,7 @@ namespace Bloomlings.Client.Tests
                 simple.Add(run.Shots);
                 PhysicsStageRun best = SlingshotPhysicsBot.Play(PhysicsItems.Stages, s, (g, h) => SlingshotPhysicsBot.Greedy(g, h));
                 Assert.That(best.Cleared, Is.True, "stage " + (s + 1) + ": the greedy bot clears it");
+                Assert.That(best.Shots, Is.GreaterThanOrEqualTo(FewestShots), "stage " + (s + 1) + ": not even the greedy bot clears it in three");
                 greedy.Add(best.Shots);
                 var runs = new List<int>();
                 for (int seed = 1; seed <= 4; seed++)
@@ -906,6 +911,7 @@ namespace Bloomlings.Client.Tests
                     var random = new Random((seed * 7919) + s);
                     PhysicsStageRun c = SlingshotPhysicsBot.Play(PhysicsItems.Stages, s, (g, h) => SlingshotPhysicsBot.Casual(g, random));
                     Assert.That(c.Cleared, Is.True, "stage " + (s + 1) + ", casual seed " + seed);
+                    Assert.That(c.Shots, Is.GreaterThanOrEqualTo(FewestShots), "stage " + (s + 1) + ", casual seed " + seed);
                     runs.Add(c.Shots);
                 }
 
@@ -913,34 +919,45 @@ namespace Bloomlings.Client.Tests
             }
 
             string numbers = "simple " + string.Join(", ", simple) + "; greedy " + string.Join(", ", greedy) + "; casual " + string.Join(", ", casual.Select(c => c.ToString("0.0")));
+            Assert.That(simple.Min(), Is.GreaterThanOrEqualTo(FewestShots), numbers);
             Assert.That(simple.Sum(), Is.InRange(BudgetSimple.Min, BudgetSimple.Max), numbers);
             Assert.That(simple.Max(), Is.LessThanOrEqualTo(BudgetStage), numbers);
+            Assert.That(simple.Last(), Is.GreaterThanOrEqualTo(simple.First() + Rise), numbers + ": the tables get harder");
+            for (int s = 1; s < simple.Count; s++)
+            {
+                Assert.That(simple[s], Is.GreaterThanOrEqualTo(simple[s - 1]), numbers + ": table " + (s + 1) + " no easier than the one before");
+            }
+
             Assert.That(casual.Sum(), Is.LessThanOrEqualTo(BudgetCasual), numbers);
+            Assert.That(casual.Sum(), Is.LessThanOrEqualTo(SlingshotPhysicsGame.StartAcorns), numbers + ": the starting acorns carry a new player through");
             Assert.That(greedy.Sum(), Is.LessThanOrEqualTo(simple.Sum()), numbers);
         }
 
         /// <summary>
-        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six big central structures of 13 to 18 things nearly as
-        /// wide as the table of 6.6 cells, of jars in three sizes, stones and bricks: simple 3, 3, 5, 5, 3, 5 = 24; greedy 17;
-        /// the casual bot 43.0 over the test's four seeds, 42.9 over forty, 6.2 to 7.5 a stage): the simple bot's total, one
-        /// stage's most for it, and the casual bot's mean total over the test's four seeds.
-        /// Physics is chaotic, so the bounds leave room; the starting 25 acorns carry a new player through about three and a half
-        /// of the six tables, the test button's 10 the rest of the way in two or three presses.
+        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six dense tables of 15 to 22 things, a big structure on
+        /// a mossy slab and a lower storey under and in front of it: simple 4, 5, 6, 7, 8, 9 = 39; greedy 4, 4, 4, 5, 8, 7 = 32;
+        /// the casual bot 8.7, 10.5, 10.2, 9.6, 11.7, 11.3 = 61.8 over forty seeds, about 61 over the test's four): the fewest
+        /// acorns any bot may clear a table in, the simple bot's total, one table's most for it (the owner's "about 10 at most"),
+        /// how much harder the last table is than the first for it, and the casual bot's mean total over the test's four seeds.
+        /// Physics is chaotic, so the bounds leave room; the physics game's 75 starting acorns carry a new player through all six
+        /// tables with a fifth to spare.
         /// </summary>
-        private static readonly (int Min, int Max) BudgetSimple = (14, 34);
+        private const int FewestShots = 4;
 
-        private const int BudgetStage = 8;
+        private static readonly (int Min, int Max) BudgetSimple = (33, 48);
 
-        private const double BudgetCasual = 52;
+        private const int BudgetStage = 10, Rise = 4;
+
+        private const double BudgetCasual = 72;
 
         [Test]
         public void NoAcorn_NoShot_AndOneAcornAShot()
         {
             using var game = new SlingshotPhysicsGame();
-            Assert.That(game.Acorns, Is.EqualTo(SlingshotGame.StartAcorns));
+            Assert.That(game.Acorns, Is.EqualTo(SlingshotPhysicsGame.StartAcorns));
             (float u, float v) = SlingshotPhysicsBot.Simple(game);
             Assert.That(game.FireAt(u, v), Is.True);
-            Assert.That(game.Acorns, Is.EqualTo(SlingshotGame.StartAcorns - 1));
+            Assert.That(game.Acorns, Is.EqualTo(SlingshotPhysicsGame.StartAcorns - 1));
             Assert.That(game.FireAt(u, v), Is.False, "no second shot while one plays");
             game.RunShot();
             var history = new List<(float U, float V)>();
@@ -962,12 +979,22 @@ namespace Bloomlings.Client.Tests
                 game.RunShot();
             }
 
-            if (!game.Finished)
+            // The physics game's own starting acorns carry the simple bot through all six tables, most of them to spare.
+            Assert.That(game.Finished, Is.True, "the starting acorns carry the simple bot through every table");
+            Assert.That(game.Acorns, Is.GreaterThan(SlingshotPhysicsGame.StartAcorns / 3), "with acorns to spare");
+
+            // Spent on misses (a shot at nothing still takes its acorn), they run out: no acorn, no shot; the test button refills.
+            using var empty = new SlingshotPhysicsGame();
+            while (empty.Acorns > 0)
             {
-                Assert.That(game.FireAt(u, v), Is.False, "no acorn, no shot");
-                game.AddAcorns(SlingshotGame.TestAcorns);
-                Assert.That(game.Acorns, Is.EqualTo(SlingshotGame.TestAcorns));
+                Assert.That(empty.FireAt(-3f, 8f), Is.True);
+                empty.RunShot();
+                Assert.That(empty.StruckId, Is.EqualTo(-1), "a miss");
             }
+
+            Assert.That(empty.FireAt(-3f, 8f), Is.False, "no acorn, no shot");
+            empty.AddAcorns(SlingshotGame.TestAcorns);
+            Assert.That(empty.Acorns, Is.EqualTo(SlingshotGame.TestAcorns));
         }
 
         [Test]
