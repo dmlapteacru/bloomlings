@@ -52,7 +52,7 @@ with Lanczos to the width given, saved as PNG32; no other change.
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
-| `close-round.png` | every popup's close: a red domed button in a cream and gold rim with a cream cross | 1254² WebP `7637c1409263d5d6f8b933edc76ee044b2cb773f8a06909ebbc5b1457352acd5` | 384 × 383 | `9b73e4c47a904cf2fc023467e7c544b5abcf02c8fd98c7ccd9f19a10f223d5f8` |
+| `close-round.png` (replaced on 2026-12-14, below) | every popup's close: a red domed button in a cream and gold rim with a cream cross | 1254² WebP `7637c1409263d5d6f8b933edc76ee044b2cb773f8a06909ebbc5b1457352acd5` | 384 × 383 | `9b73e4c47a904cf2fc023467e7c544b5abcf02c8fd98c7ccd9f19a10f223d5f8` |
 | `info-round.png` | a blue round "i" button in the same rim; kept for a later info place, drawn nowhere yet | 1254² WebP `684b4765414669770006eab1ecef157a727ccf0d869e25116f92bf09043da93b` | 384 × 388 | `0ab5c2818941a2a1438fd8460dd7eb093e9e62fe3d9939b5c1e3dcfaf452fa0f` |
 | `offer-sign.png` | the offer's title sign: a curved wooden plank with pink ribbons, leaves and white flowers | 2000 × 667 WebP `e9beeb616826789a791a7643d81b98d82c171b2561b3dcaa71022aa65a10e3a3` | 1200 × 394 | `a30cc538018ed27479ee9847f3761d61219f978004a858f899102337d18b5def` |
 | `offer-frame.png` | the offer card's frame: orange with a thin gold inner line, flowers at the bottom corners, open inside | 1122 × 1402 PNG `57150712a26710e93029f677e09098c9ed01feb23c99c05e116849daeca62c38` | 1093 × 1356 (cropped only, not resized; the owner, 2026-12-13: the 900 px copy looked soft) | `7e5fe1db0bde3f5cd6b904977125b73afd3c1705ec56bd1d23d9d7c9e334bb18` |
@@ -142,3 +142,66 @@ same numbers).
 | `slingshot-table-pink.png` | a pink polka-dot cloth over the front of a plank top, a rail between the legs | `table-pink-dots.png` 1122 × 1402 `88608d61db8cf17890339edad080d5711efb0f0c32cacf34fb42242e798da150` | 1184 × 518 | `ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7` |
 | `slingshot-table-blue.png` | a blue and white striped cloth with a scalloped hem | `table-blue-stripes.png` 1122 × 1402 `51c2a992e950031226e0d81daa157ae5d40444b2f53703340108fb85aa17d425` | 1184 × 518 | `01230d7ffe729c45f794082044d7ae35cd69e8b545b61b1330dfd649140d487a` |
 | `slingshot-logo.png` | "Twig's Slingshot" on a wooden sign with a slingshot, an acorn, leaves and white flowers | `slingshot-logo.png` 2172 × 724 `8398077c2f57c31c33c54e4e4661223f72b17400049aeac290744bc4fc4bcb9f` | 768 × 317 | `80b4969b216f7946a6595c7d496fae1e11ec6b4b9b46d9c287edff924e0c00cd` |
+
+## Home after the owner's mockup (2026-12-14)
+
+The owner sent a Home mockup with its elements ("bring today's Home to the mockup, use all these elements; remove the bubbles
+without pictures or animations"), then the bottom menu's icons. Each picture was cut to its alpha box (alpha under 20
+cleared), resized and saved by `tools/navigation/mock_home_2026_12_14.py`; `SkinSlices` (kit) holds the pills' slices and
+the playtest's Home draws them (`HomeScreen.Mock`). The mockup itself (941 × 1672) stays in the chat: it shows another game's
+layout elements (lives) and is only a reference.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `bubble-disc.png` | Home's bubble: the blue disc in its cream rim | 1254 × 1254 `2c94bb95507f3c033b0733ce9174a7a9a0c067dc350361a177da01ba4e541fee` | 512 × 512 | `fb73b3fa77cc387a0af376f7413fddf4c7a5df74263d878e75e118055609c400` |
+| `ui9-play-flowers.png` | Home's Play ("Level N"): the green pill with leaves and daisies at its ends (the owner's sharper picture of 2026-12-14, "to improve the quality") | 1447 × 1087 `391e60217ad250fb36ea9edffd6024ac3872f4f8f53b16d2e7bb51c8c496dc3a` | (57, 342)–(1419, 776), not resized | 1362 × 434 | `9511758c1fe53ad233b7f2a79fb2c9c929fb18f30dbe0c52b284c21dfc995162` |
+| `ui9-pill-green.png` | every green button but Play: the glossy green pill in its cream rim | 2172 × 724 `6f4fa627077b331086a9f77534d3205d6f2728f6255ca27713d5da00608d5822` | 1024 × 369 | `0f741781561d1be53e70f3d1264c5a4a48f6475338ae33bcdbe0ea9068316863` |
+| `ui9-pill-purple.png` | the labels of Home's right-hand bubbles: the purple pill in its cream rim | 2172 × 724 `d82ab89e2a8e09fb09d3e845db0bcf9928b2f45e48970ca0e19238d94b003a73` | 1024 × 280 | `7cd2f65a7873dedecbad184be3010a2df88f389d6d28cf67697529e0b3f01021` |
+| `ui9-pill-cream.png` | the left-hand labels and the timers: the purple pill with its face turned cream and its rim warmed to tan (`mock_home_2026_12_14.py`) | 2172 × 724 `d82ab89e2a8e09fb09d3e845db0bcf9928b2f45e48970ca0e19238d94b003a73` | 1024 × 280 | `8897ea17819e734cbaca712b0a88a523ec95cbd2e9fa619edba2aa78d6a9bf39` |
+| `ui9-pill-wood.png` | Home's progress bar: the wooden pill in its cream rim (the owner's sharper picture of 2026-12-14, "to improve the quality") | 2048 × 768 `486e2624192c627372254c00bae9afc58f8dfeff7f08f2f5fefb31893aa4ea77` | (22, 194)–(2024, 533), not resized | 2002 × 339 | `05919dbe5ab4fac4a9b37311d42f1d6d9838a035c06101aee719f9b9e6c23762` |
+| `home-heroes.png` | Home's four heroes together (Bloom, Drop, Sprig and Twig with an acorn) | 1448 × 1086 `67a852df3490a4f6ee5263f9fb95728933d10497292090b1780df180a565f879` | 1024 × 997 | `93397e5d7aa4f6c9c8d451e45c572cc183d394ac8501364f47ce66241a26c829` |
+
+## The Slingshot bubble (2026-12-14)
+
+The owner's picture sent in the chat on 2026-12-14 ("Замени slingshot картинку"): a wooden slingshot with an acorn in its red
+band, two leaves and a daisy at its foot. The derivative is the owner's 1024 × 1024 PNG cropped to its drawn content and
+resized with Lanczos to 512 px on its long side, PNG32; no other change. Home's Slingshot bubble draws it instead of the drawn
+Twig.
+
+| File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|---|
+| `bubble-slingshot.png` | the Slingshot mini-game: a wooden slingshot with an acorn, leaves and a daisy | `3c94dfaa630397a33f86ad1a58c703c214a5e325e761bfac362c4cb79cd1f203` | (117, 68)–(906, 956) | 455 × 512 | `0e5832b031ce4d6f7c30a4cae20456a12c9d3839493fe4656a426dea82000575` |
+
+## The coins of 2026-12-14
+
+The owner's second set, sent in the chat on 2026-12-14 ("Замени монетки, монетки в магазине и пузырь bloom deals иконку"):
+the coin, the six coin packs (replacing those of 2026-12-13 above) and the Bloom Deals bubble's own picture. All came with
+transparent backgrounds whose glow sits in the colour channels at alpha 0; alpha of 20 or less is cleared (a rainbow
+fringe round pack 4), each is cut to its alpha box with a 6 px margin and resized with Lanczos to 256 px (the coin) or
+512 px on its long side, PNG32 (`tools/navigation/coins_2026_12_14.py`). The ninth picture, Drop on a heap of coins
+(`2e9b31443b05d3bef146920de3e4dadecfb45b33f27f9b3d9ecf7bea949008fe`), is kept out until the owner gives it a place.
+
+| File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|---|
+| `../Icons/Resources/Icons/currency-coin.png` | the Coins currency icon | 1536 × 1024 `05803a9071439429f9b14b2f3be88fd99faf8e4c7125793c3b7127e3c0ca8915` | (324, 63)–(1189, 956) | 248 × 256 | `691f93cbb3571bd711da7fcc8d5c21cce9e7b5a4bb3fe6184af84ce42d97d843` |
+| `shop-coins-1.png` | pack 1: three small stacks | 1254 × 1254 `eed2af6d5bd5bca6f6c905861c64faf79cbbc8db46e2bed13a46855d839e220f` | (98, 295)–(1153, 1012) | 512 × 348 | `9bd15cb79eed6634ef0f5e6ac6e899c992fd778baf78eb9e79dd384bc92e3385` |
+| `shop-coins-2.png` | pack 2: stacks round a big coin | 1254 × 1254 `64e1e1d3d7550f35afbe1ba8cfe7051c5867f181882841c087b94ff81fcefaff` | (55, 196)–(1199, 1109) | 512 × 409 | `dc43f59373ce9db902ecdf5bc191cfd3edd7aae6fbaf7a171d2b13a2836c8787` |
+| `shop-coins-3.png` | pack 3: a big heap | 1254 × 1254 `de6333b8246dd6d9b61cd5e4edf93a9c5476490179e1c1481343024cfa67743c` | (26, 65)–(1220, 1232) | 512 × 500 | `ca30310f0f94fc4ae9b5f62ec99d9b530494c89864b5b3086961a8a85722d1c3` |
+| `shop-coins-4.png` | pack 4: Sprig and Drop on a heap with a purple ribbon (its rainbow fringe at low alpha cleared) | 1254 × 1254 `b006c1fc91ac674b7a6de7735e294a382a6eef54d963682483bb381ff472ca9d` | (21, 55)–(1233, 1233) | 512 × 498 | `a1b5f703cb9aa758e669cecdb52c98d0d698ebcaa37abad57bd4848654af2c01` |
+| `shop-coins-5.png` | pack 5: Twig in a purple sack of coins | 1254 × 1254 `cd2b1f096e5d68242604ed1ebaa4f2c723c31bd6693cceedf5f4ab95ee17df45` | (101, 14)–(1153, 1250) | 436 × 512 | `ae49c6191a924316160909ea95eb348fbb547d11e9ba554f31d1de03d9fa9c6d` |
+| `shop-coins-6.png` | pack 6: Drop in a top hat and a red coat in an open chest of coins | 1254 × 1254 `2f02ce3cf3c3be2e2eb3d1c33b3372d763c3dd0440808669cccbc8d1baba9c09` | (21, 8)–(1204, 1249) | 488 × 512 | `d24a177a016399ca86f07c1d8b8321464d4e540e58e048d88e91bd760ab98b8a` |
+| `bubble-offer-bloom-chest.png` | Home's Bloom Deals bubble: Drop in an open chest of coins with a lotus | 1254 × 1254 `5216fe270d4e1d0d21169a28caa5808e3e9d5b3a1d65ecd012cbb064af080a95` | (61, 57)–(1187, 1223) | 494 × 512 | `574e76d792c508ee450c1cefda62d1dabdb5a3f7006bd74edaf203c314ca04db` |
+
+## Round buttons — 2026-12-14
+
+Five pictures the owner sent in the chat on 2026-12-14 with "change the buttons" (the owner's own art). Each derivative is
+cut by `tools/navigation/buttons_2026_12_14.py`: alpha of 20 or less cleared, cut to its alpha box, padded to a square with a
+2% margin and resized with Lanczos to 512 px, PNG32; no other change.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `close-round.png` | every popup's close (`ui.close.round`): a red round button with a white cross | 1254² PNG `0c4488fe132706f4658a411724ae238a7eece44bf3ebf3803ae3c3265d98e653` | 512 × 512 | `80164b277a55324a055c42b909b62f983e81d40bb9b00cf1c52d2cbc26694927` |
+| `check-round.png` | the check badge (`ui.check.round`): a green round button with a white check | 1254² PNG `9e851ea3337164e9f852c51eb71ed356f20acb774272e8a1508c972f7d68169a` | 512 × 512 | `3574c5c47306fd8d111cb9ee68e08423b0bd27c6a4d391c83201e3a1e24d4a4d` |
+
+The other three of the five are in `client/Assets/Bloomlings/UI/Resources/Navigation/SOURCE.md` (the Coins' plus, Settings
+and back).

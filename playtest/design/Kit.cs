@@ -368,7 +368,7 @@ namespace Bloomlings.Playtest.Design
         /// <paramref name="playArrow"/> the ▶ as tall as the letters, and <paramref name="breathe"/> the idle breath of
         /// the one waiting button (FR-019). <paramref name="set"/> picks another color (<see cref="GardenLook.Orange"/>).
         /// </summary>
-        public static void PrimaryButton(IPainter p, Box box, string label, Action? action, TypeStyle? style = null, string? iconId = null, bool decorate = false, bool playArrow = false, bool breathe = false, ColorSet? set = null, bool hero=false)
+        public static void PrimaryButton(IPainter p, Box box, string label, Action? action, TypeStyle? style = null, string? iconId = null, bool decorate = false, bool playArrow = false, bool breathe = false, ColorSet? set = null, bool hero=false, string? heroArt=null, TextLook? letters=null)
         {
             p.Mark("ui.button.primary");
             bool enabled = action != null;
@@ -394,7 +394,7 @@ namespace Bloomlings.Playtest.Design
                 if(!hero&&HasSkin(p,SkinSlices.Green)){p.Mark("ui.skin.button.green");f=Skin(p,SkinSlices.GreenFor(box),box);}
                 else
                 {
-                    if(hero)SlicedSprite(p,PrimaryActionDesign.Play,box,.25f,.30f);else SlicedSprite(p,decorate ? PrimaryActionDesign.Decorated : PrimaryActionDesign.Plain,box,PrimaryActionDesign.BorderX(decorate),PrimaryActionDesign.BorderY);
+                    if(hero)SlicedSprite(p,heroArt??PrimaryActionDesign.Play,box,.25f,.30f);else SlicedSprite(p,decorate ? PrimaryActionDesign.Decorated : PrimaryActionDesign.Plain,box,PrimaryActionDesign.BorderX(decorate),PrimaryActionDesign.BorderY);
                     f=PrimaryActionDesign.Content(box,decorate,hero);
                 }
                 p.Mark("font.shop");
@@ -402,7 +402,7 @@ namespace Bloomlings.Playtest.Design
             else f=RaisedButton(p, box, colors, 0.5f, depth, gloss: enabled);
             TypeStyle s = style ?? T.Button;
             if(illustrated)s=PrimaryActionDesign.Type(s);
-            TextLook look = illustrated ? hero ? PrimaryActionDesign.PlayLetters : PrimaryActionDesign.Letters : TextLook.OnGloss(colors);
+            TextLook look = letters ?? (illustrated ? hero ? PrimaryActionDesign.PlayLetters : PrimaryActionDesign.Letters : TextLook.OnGloss(colors));
             float side = f.Height * (illustrated ? .15f : .45f);
             if (playArrow)
             {
@@ -427,8 +427,9 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                if(hero&&illustrated&&PrimaryActionDesign.PlayUnder!=null)p.Text(label, f.CenterX, f.CenterY, s, C.TextOnColor, f.Width - (side * 2f), look: PrimaryActionDesign.PlayUnder);
-                p.Text(label, f.CenterX, f.CenterY, s, C.TextOnColor, f.Width - (side * 2f), look: look);
+                float cy = f.CenterY - (hero && illustrated && letters == null ? f.Height * PrimaryActionDesign.PlayTextLift : 0f);
+                if(hero&&illustrated&&letters==null&&PrimaryActionDesign.PlayUnder!=null)p.Text(label, f.CenterX, cy, s, C.TextOnColor, f.Width - (side * 2f), look: PrimaryActionDesign.PlayUnder);
+                p.Text(label, f.CenterX, cy, s, C.TextOnColor, f.Width - (side * 2f), look: look);
             }
 
             if (decorate&&!illustrated)
@@ -668,13 +669,13 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The gameplay level label: since spec 005 a wooden sign with ivy at both ends (§3.2, research D6), its letters in
-        /// <c>badge.super_hard</c> darkened 0.35 on a Super Hard level, so they keep their contrast on the pale wood.
+        /// The gameplay level label: the Level sign, red on a Hard level and purple on a Super Hard one instead of the HARD /
+        /// SUPER HARD badge (the owner, 2026-12-13; <see cref="NavigationSkin.LevelSign"/>).
         /// </summary>
-        public static void LevelPill(IPainter p, Box box, string text, bool superHard)
+        public static void LevelPill(IPainter p, Box box, string text, LevelTone tone = LevelTone.Normal)
         {
             p.Mark("ui.pill.level");
-            WoodSign(p, box, text, T.LevelPill, SignDecor.Ivy, superHard ? C.BadgeSuperHard.Darken(0.35f) : (Rgba?)null);
+            WoodSign(p, box, text, T.LevelPill, SignDecor.Ivy, signAsset: NavigationSkin.LevelSign(tone));
         }
 
         /// <summary>

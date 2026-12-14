@@ -7,6 +7,7 @@ namespace Bloomlings.Client.UI.Design
     {
         public const string Plain="navigation/game-primary",Decorated="navigation/game-primary-floral",Reward="navigation/game-reward";
         public const string Play="navigation/game-play";
+        public static bool IsPlay(string name)=>name==Play;
         public static Box PlayArt(Box b)=>b;
         public const float BorderY=.30f;
         public static float BorderX(bool decorate)=>decorate ? .25f : .20f;
@@ -31,6 +32,10 @@ namespace Bloomlings.Client.UI.Design
              new TextLook(Rgba.FromHex("#FFFFFF"),Rgba.FromHex("#F1FFC8"),Rgba.FromHex("#2C7A10"),.036f,0f,0f)),
         };
         public const int PlayVolume=0;
+        /// <summary>Home's "Level N" on the mockup's flowered pill (the owner's Home mockup of 2026-12-14): white letters in a dark green outline.</summary>
+        public static readonly TextLook MockPlayLetters=new TextLook(Rgba.FromHex("#FFFFFF"),Rgba.FromHex("#F2FFD6"),Rgba.FromHex("#1D5E0E"),.07f,.055f,.28f);
+        /// <summary>How far Play's label is raised, a share of its content box's height (the owner, 2026-12-13: "a little higher").</summary>
+        public const float PlayTextLift=.06f;
         public static TextLook? PlayUnder=>PlayVolumes[PlayVolume].Under;
         public static TextLook PlayLetters=>PlayVolumes[PlayVolume].Over;
         /// <summary>The chosen look in one pass (Unity's single label): the under pass's outline, extrusion and shadow round

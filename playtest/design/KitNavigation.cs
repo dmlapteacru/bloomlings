@@ -26,7 +26,9 @@ namespace Bloomlings.Playtest.Design
                 {
                     if (dx[x + 1] > dx[x] && dy[y + 1] > dy[y])
                     {
-                        p.SpritePart(name, new Box(sx[x], sy[y], sx[x + 1], sy[y + 1]), new Box(dx[x], dy[y], dx[x + 1], dy[y + 1]));
+                        // Inner edges overlap by under a pixel, so the pieces' smoothed edges leave no faint seams.
+                        const float seam = 0.75f;
+                        p.SpritePart(name, new Box(sx[x], sy[y], sx[x + 1], sy[y + 1]), new Box(dx[x] - (x > 0 ? seam : 0f), dy[y] - (y > 0 ? seam : 0f), dx[x + 1] + (x < 2 ? seam : 0f), dy[y + 1] + (y < 2 ? seam : 0f)));
                     }
                 }
             }
@@ -74,10 +76,10 @@ namespace Bloomlings.Playtest.Design
             return slice.Content(box);
         }
 
-        public static void NavigationSignArt(IPainter p, Box box, TypeStyle original)
+        public static void NavigationSignArt(IPainter p, Box box, TypeStyle original, string? signAsset = null)
         {
             p.Mark("ui.sign.wood"); p.Mark("font.shop");
-            string asset = NavigationSkin.Sign(original);
+            string asset = signAsset != null && p.HasSprite(signAsset) ? signAsset : NavigationSkin.Sign(original);
             if (p.HasSprite(asset)) SlicedSprite(p, asset, box, NavigationSkin.SignBorderX, NavigationSkin.SignBorderY);
             else p.Picture("ui.sign.wood/laminate", box, (w, h) => UiRaster.LaminateSign(w, h, h * .28f));
         }

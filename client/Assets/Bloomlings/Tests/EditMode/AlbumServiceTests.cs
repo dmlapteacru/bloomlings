@@ -304,7 +304,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheBottomMenu_ShowsTheAlbum_InTheCollectionsPlace()
         {
-            Assert.That(BottomNav.Order, Is.EqualTo(new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album }));
+            Assert.That(BottomNav.Order, Is.EqualTo(new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe }));
             Assert.That(BottomNav.Order, Does.Not.Contain(NavPlace.Collection), "the Collection is switched off (spec 007)");
             Assert.That(BottomNav.IsOpen(NavPlace.Album, HomeLook.Early), Is.False);
             Assert.That(BottomNav.IsOpen(NavPlace.Album, HomeLook.Early with { Album = true }), Is.True);

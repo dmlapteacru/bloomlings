@@ -69,8 +69,31 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The sign with white flowers at both ends (1061 × 255): page titles.</summary>
         public static readonly SkinSlice SignFlowers = new SkinSlice("ui9-sign-flowers", 0.17f, 0.4f, 0f, 0.7f, 0.15f, 0.7f, 0.18f);
 
-        /// <summary>The green picture for a box: the short one for squat boxes, the pill, the long one for wide boxes.</summary>
-        public static SkinSlice GreenFor(Box box)
+        // ---- The owner's Home mockup of 2026-12-14 ("use all these elements"): pills in a cream rim, round ends kept whole ----
+
+        /// <summary>The glossy green pill in its cream rim (1024 × 369): every green button but Play.</summary>
+        public static readonly SkinSlice PillGreen = new SkinSlice("ui9-pill-green", 0.18f, 0.45f, 0f, 0.3f, 0.12f, 0.3f, 0.18f);
+
+        /// <summary>The green pill with leaves and daisies at its ends (1362 × 434, the owner's sharper picture at full size): Home's Play, "Level N".</summary>
+        public static readonly SkinSlice PlayFlowers = new SkinSlice("ui9-play-flowers", 0.2f, 0.45f, 0f, 0.42f, 0.12f, 0.42f, 0.18f);
+
+        /// <summary>The purple pill in its cream rim (1024 × 280): the labels of Home's right-hand bubbles.</summary>
+        public static readonly SkinSlice PillPurple = new SkinSlice("ui9-pill-purple", 0.14f, 0.45f, 0f, 0.26f, 0.14f, 0.26f, 0.14f);
+
+        /// <summary>The cream pill in its tan rim (1024 × 280, the purple one turned cream): the left-hand labels and the timers.</summary>
+        public static readonly SkinSlice PillCream = new SkinSlice("ui9-pill-cream", 0.14f, 0.45f, 0f, 0.26f, 0.14f, 0.26f, 0.14f);
+
+        /// <summary>The wooden pill in its cream rim (2002 × 339, the owner's sharper picture at full size): Home's progress bar.</summary>
+        public static readonly SkinSlice PillWood = new SkinSlice("ui9-pill-wood", 0.085f, 0.45f, 0f, 0.2f, 0.16f, 0.2f, 0.16f);
+
+        /// <summary>
+        /// The green picture for a box: the mockup's pill (2026-12-14) for every box; before it, the short one for squat boxes,
+        /// the pill, the long one for wide boxes (kept for the owner's comparison).
+        /// </summary>
+        public static SkinSlice GreenFor(Box box) => PillGreen;
+
+        /// <summary>The green picture of 2026-12-13 for a box (no longer drawn).</summary>
+        public static SkinSlice GreenOf2026_12_13(Box box)
         {
             float aspect = box.Width / Math.Max(1f, box.Height);
             return aspect < 2.4f ? GreenShort : aspect < 4.5f ? Green : GreenLong;

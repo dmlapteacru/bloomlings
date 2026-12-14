@@ -578,3 +578,19 @@ minigame.slingshot_physics.reward,Table reward
 minigame.slingshot_physics.cleared,Table cleared!
 minigame.slingshot_physics.all_done,All tables cleared!
 minigame.slingshot_physics.next,Next table
+dev.bubbles,Bubbles
+dev.bubbles.reset,Reset
+dev.bubbles.fold,Hide
+dev.bubbles.done,Done
+dev.bubbles.style,Style (plank / round / gold / cream / mockup)
+dev.bubbles.hue,Colours turn
+dev.bubbles.size,Size
+dev.bubbles.picture,Picture
+dev.bubbles.wide,Picture width
+dev.bubbles.overlap,Plank over picture
+dev.bubbles.plank,Plank width
+dev.bubbles.plank_high,Plank height
+dev.bubbles.pitch,Row spacing
+dev.bubbles.column,Column from edge
+dev.bubbles.top,Top gap
+dev.bubbles.floor,Lowest edge

@@ -118,6 +118,33 @@ namespace Bloomlings.Client.UI.Design
             /// </summary>
             public static readonly Rgba PromoBadge = Rgba.FromHex("#A9C0A1");
 
+            /// <summary>
+            /// Home's round bubbles (the owner's screenshots of 2026-12-14, as the reference game's): each bubble's colour, its
+            /// disc's face and ring and its label (<see cref="HomeBubbles.ColorOf"/>).
+            /// </summary>
+            public static readonly Rgba BubbleBlue = Rgba.FromHex("#2F8CE8");
+            public static readonly Rgba BubbleRed = Rgba.FromHex("#E5383B");
+            public static readonly Rgba BubblePurple = Rgba.FromHex("#8B3FD9");
+            public static readonly Rgba BubbleTeal = Rgba.FromHex("#14A99A");
+            public static readonly Rgba BubbleOrange = Rgba.FromHex("#F2891C");
+            public static readonly Rgba BubbleGreen = Rgba.FromHex("#45B530");
+            public static readonly Rgba BubblePink = Rgba.FromHex("#E8508F");
+
+            /// <summary>Home's dark header pill behind the Coins (the owner's Home mockup of 2026-12-14), drawn at 85% opacity.</summary>
+            public static readonly Rgba HeaderPill = Rgba.FromHex("#1F3A6A");
+
+            /// <summary>Home's progress bar (the owner's word of 2026-12-14, "like a channel"): the channel pressed in, dark.</summary>
+            public static readonly Rgba ProgressChannel = Rgba.FromHex("#4A3020");
+
+            /// <summary>Home's progress bar: the volumetric fill's middle green.</summary>
+            public static readonly Rgba ProgressFill = Rgba.FromHex("#6CD020");
+
+            /// <summary>Home's progress bar: the fill's lime top.</summary>
+            public static readonly Rgba ProgressFillTop = Rgba.FromHex("#C2F23C");
+
+            /// <summary>Home's progress bar: the fill's deep bottom.</summary>
+            public static readonly Rgba ProgressFillDeep = Rgba.FromHex("#2E9412");
+
             /// <summary>The floating buttons' label pill under the badge, a deeper sage that keeps its white letters legible.</summary>
             public static readonly Rgba PromoBadgeLabel = Rgba.FromHex("#6C8A62");
             public static readonly Rgba GardenLabelFillTop = Rgba.FromHex("#FFFFFF");
@@ -365,6 +392,18 @@ namespace Bloomlings.Client.UI.Design
                 ["tile.mystery"] = TileMystery,
                 ["ui.promo.badge"] = PromoBadge,
                 ["ui.promo.badge_label"] = PromoBadgeLabel,
+                ["ui.bubble.blue"] = BubbleBlue,
+                ["ui.bubble.red"] = BubbleRed,
+                ["ui.bubble.purple"] = BubblePurple,
+                ["ui.bubble.teal"] = BubbleTeal,
+                ["ui.bubble.orange"] = BubbleOrange,
+                ["ui.bubble.green"] = BubbleGreen,
+                ["ui.bubble.pink"] = BubblePink,
+                ["ui.header.pill"] = HeaderPill,
+                ["ui.progress.channel"] = ProgressChannel,
+                ["ui.progress.fill"] = ProgressFill,
+                ["ui.progress.fill_top"] = ProgressFillTop,
+                ["ui.progress.fill_deep"] = ProgressFillDeep,
                 ["pod.mystery"] = PodMystery,
                 ["pod.mystery_mark"] = PodMysteryMark,
                 ["special.gate"] = SpecialGate,

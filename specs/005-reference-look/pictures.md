@@ -104,6 +104,7 @@ their boxes in `HomeLayersData.cs`, source record `tools/heroanim/SOURCE.md`):
 | `home-lotus.png` | the lotus on the basin's pedestal, drawn over Bloom, who stands behind it (since 2026-10-08 the owner's lotus picture, at 0.72; it was cut out of the fountain's back) | `bg.home.lotus` |
 | `home-fountain-front.png` | the fountain's front bushes in the corners, before the heroes (since 2026-10-08 the owner's two bushes at 0.82 toward the corners) | `bg.home.fountain_front` |
 | `home-shadow.png` | one soft shadow (the sheet's front left one), drawn under every hero | `bg.home.shadow` |
+| `home-garden.jpg` | the owner's garden of the Home mockup (2026-12-14): a lawn with a stone path, a stone cottage with an arch and a red flag, a wooden fence and blossoming trees (941 × 1672, JPEG from the owner's PNG `4597ce3c…`, as delivered); only the playtest's mockup Home draws it (`OwnerPictures.HomeGarden`), the terrace stays for the other looks and Unity | `bg.home` |
 | `home-petals.png` | removed on 2026-10-06 with Home's falling petals (the owner's `05_home_petals_overlay.png` is not used) | — |
 
 To change them, send the five full-size layers again (the garden opaque, the others transparent, in the same order),
@@ -132,10 +133,10 @@ Folder `client/Assets/Bloomlings/Art/Icons/Resources/Icons/` (both builds embed 
 
 | # | File | Size | What | Slot |
 |---|---|---|---|---|
-| D1 | `booster-extra_slot.png` | 512 × 512 | Extra Slot: a white "+" on a blue disc; the icon only, no box (the game draws the cream box, the badge and the price); about 6% margin | `booster.extra_slot` |
-| D2 | `booster-shuffle.png` | 512 × 512 | Shuffle: two turning arrows | `booster.shuffle` |
-| D3 | `booster-return.png` | 512 × 512 | Return: a yellow arrow pointing back | `booster.return` |
-| D4 | `booster-bloom_burst.png` | 512 × 512 | Bloom Burst: a pink flower | `booster.bloom_burst` |
+| D1 | `booster-extra_slot.png` | 512 × 512 | Extra Slot: two cream slots behind a green tile with a plus (the owner's icons of 2026-12-14, `Art/Icons/README.md`); the icon only, no box (the game draws the cream box, the badge and the price); about 2% margin | `booster.extra_slot` |
+| D2 | `booster-shuffle.png` | 512 × 512 | Shuffle: two yellow arrows round a flower tile and a leaf tile | `booster.shuffle` |
+| D3 | `booster-return.png` | 512 × 512 | Return: a yellow arrow turning back over a leaf tile | `booster.return` |
+| D4 | `booster-bloom_burst.png` | 512 × 512 | Bloom Burst: a pink flower in a yellow burst | `booster.bloom_burst` |
 
 Folder `client/Assets/Bloomlings/Art/Decor/Resources/Decor/`:
 

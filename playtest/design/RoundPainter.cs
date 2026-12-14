@@ -136,6 +136,10 @@ namespace Bloomlings.Playtest.Design
             return badge;
         }
 
+        /// <summary>The plaque's colour: the class once its badge would show (the owner, 2026-12-13: the plaque is recoloured
+        /// instead of the HARD / SUPER HARD label).</summary>
+        public static LevelTone Tone(DifficultyClass difficulty, bool shown) => !shown ? LevelTone.Normal : difficulty == DifficultyClass.SuperHard ? LevelTone.SuperHard : difficulty == DifficultyClass.Hard ? LevelTone.Hard : LevelTone.Normal;
+
         public static void Draw(IPainter p, RoundLevelScreen s)
         {
             if (s.Guide != null && (s.Won || s.Blocked))
@@ -150,7 +154,7 @@ namespace Bloomlings.Playtest.Design
 
             bool boosters = HasBoosters(s);
             (string Text, Rgba Color, string Slot)? badge = Badge(s);
-            LayoutCache cache = Layout(p, s, boosters, badge.HasValue);
+            LayoutCache cache = Layout(p, s, boosters, false);
             ReferenceGameplayRegions r = cache.Regions;
             RoundBoardLayout board = cache.Board;
             DesignApp.DrawBackdrop(p, BackdropScene.Gameplay, s.Level);
@@ -170,14 +174,10 @@ namespace Bloomlings.Playtest.Design
                 {
                     Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.pause", live ? openPause : null);
                     p.Mark("ui.pause");
-                    Kit.LevelPill(p, r.Sign, PlaytestText.F("common.level", NumberText.Group(s.Level)), s.Difficulty == DifficultyClass.SuperHard && badge.HasValue);
+                    Kit.LevelPill(p, r.Sign, PlaytestText.F("common.level", NumberText.Group(s.Level)), Tone(s.Difficulty, badge.HasValue));
                     Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
                 }
 
-                if (badge.HasValue)
-                {
-                    Kit.Badge(p, r.Badge, badge.Value.Text, badge.Value.Color, badge.Value.Slot);
-                }
 
                 p.PopAlpha();
             }
@@ -256,7 +256,7 @@ namespace Bloomlings.Playtest.Design
             Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.GoHome : null);
             float w = r.Sign.Width / 0.42f;
             Box sign = Box.FromCenter(r.Sign.CenterX, r.Sign.CenterY, 0.34f * w, r.Sign.Height);
-            Kit.LevelPill(p, sign, PlaytestText.F("event.level", PlaytestText.T(browse.Pack.TitleKey), browse.Index, browse.Count), false);
+            Kit.LevelPill(p, sign, PlaytestText.F("event.level", PlaytestText.T(browse.Pack.TitleKey), browse.Index, browse.Count));
             float size = 0.105f * w;
             Kit.ArrowButton(p, r.Sign.CenterX - (0.25f * w), r.Sign.CenterY, size, false, live && browse.Index > 1 ? () => s.App.OpenEvent(browse.Pack, browse.Index - 1) : null);
             Kit.ArrowButton(p, r.Sign.CenterX + (0.25f * w), r.Sign.CenterY, size, true, live && browse.Index < browse.Count ? () => s.App.OpenEvent(browse.Pack, browse.Index + 1) : null);

@@ -206,7 +206,7 @@ namespace Bloomlings.Playtest.Design
         /// decoration (the ivy clusters at <paramref name="ivyScale"/> of their size: <see cref="GardenLook.IvyBox"/>).
         /// Never a touch target.
         /// </summary>
-        public static void WoodSign(IPainter p, Box box, string text, TypeStyle style, SignDecor decor = SignDecor.None, Rgba? letters = null, float ivyScale = 1f)
+        public static void WoodSign(IPainter p, Box box, string text, TypeStyle style, SignDecor decor = SignDecor.None, Rgba? letters = null, float ivyScale = 1f, string? signAsset = null)
         {
             TextLook look = NavigationSkin.TitleLetters;
             // The Level plaque keeps its own sign (the owner, 2026-12-13: "return it as it was", warmed: level-sign-v2).
@@ -230,7 +230,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             bool quiet=style==PopupDesign.Title && decor==SignDecor.None;
-            if(quiet && p.HasSprite(PopupDesign.Header))SlicedSprite(p,PopupDesign.Header,box,.12f,.3f);else NavigationSignArt(p, box, style);
+            if(quiet && p.HasSprite(PopupDesign.Header))SlicedSprite(p,PopupDesign.Header,box,.12f,.3f);else NavigationSignArt(p, box, style, signAsset);
             p.Text(text, box.CenterX, box.CenterY - box.Height * .025f, NavigationSkin.Title, look.FillTop, quiet?box.Width*.88f:NavigationSkin.SignRoom(box), box.Height * (quiet?.62f:NavigationSkin.SignTextShare(style)) / p.U(NavigationSkin.Title.Size), look);
         }
 

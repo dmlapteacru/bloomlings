@@ -61,6 +61,15 @@ namespace Bloomlings.Playtest.Design
             float ring = size * 0.1f;
             Box outer = Box.FromCenter(cx, cy, size + (2f * ring), size + (2f * ring));
             SoftShadow(p, outer, outer.Width / 2f, 0.25f, 0.06f);
+            // The owner's green round check (2026-12-14, "change the buttons"); the drawn ball stands in while it is missing.
+            string owner = PainterBase.DecorPrefix + OwnerPictures.CheckRound;
+            if (p.HasSprite(owner))
+            {
+                p.Mark("ui.check.round");
+                p.Sprite(owner, outer);
+                return;
+            }
+
             p.FillCircle(cx, cy, outer.Width / 2f, Rgba.White);
             ColorSet green = GardenLook.Green;
             p.Picture("ui.badge.ball/green", Box.FromCenter(cx, cy, size, size), (w, h) => UiRaster.Ball(Math.Min(w, h), green.Face, green.Top, green.Lip, green.Line));

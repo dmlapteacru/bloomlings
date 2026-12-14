@@ -52,19 +52,25 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(data);
                 app.GoHome();
                 RunTo(app, p, 1.5f);
-                for (int i = 0; i < packs.Count; i++)
-                {
-                    Expect(Shows(p, PlaytestText.T(packs[i].TitleKey)), "Home shows bubble " + (i + 1) + "'s label");
-                }
-
+                // The owner, 2026-12-14: an event's bubble shows only once its own picture is in.
                 ReferenceHomeRegions r = ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
                 for (int i = 0; i < packs.Count; i++)
                 {
+                    bool pictured = p.HasSprite(PainterBase.DecorPrefix + "bubble-" + packs[i].Id);
+                    Expect(Shows(p, PlaytestText.T(packs[i].TitleKey)) == pictured, "Home shows bubble " + (i + 1) + " only with its picture");
                     app.GoHome();
                     RunTo(app, p, 0.5f);
-                    Tap(p, HomeScreen.BubbleBox(r, app, "event:" + packs[i].Id));
+                    if (pictured)
+                    {
+                        Tap(p, HomeScreen.BubbleBox(r, app, "event:" + packs[i].Id));
+                    }
+                    else
+                    {
+                        app.OpenEvent(packs[i], 1);
+                    }
+
                     Run(app, p, 0.1f);
-                    Expect(app.Round?.Browse?.Pack == packs[i] && app.Round.Browse.Index == 1, "bubble " + (i + 1) + " opens its pack's first level");
+                    Expect(app.Round?.Browse?.Pack == packs[i] && app.Round.Browse.Index == 1, "pack " + (i + 1) + " opens on its first level");
                 }
 
                 app.GoHome();

@@ -27,7 +27,7 @@ The store body is one vertical list. Unity uses `ScrollRect` with a `RectMask2D`
 
 Selected new ImageGen assets (copied without image processing):
 
-- `booster-atlas-v2.png`: four regenerated icons in a transparent 2-by-2 sheet: blue plus coin, green shuffle coin, yellow return coin and pink flower. Shop-only use; gameplay icons are unchanged.
+- `booster-atlas-v2.png` (removed on 2026-12-14): four regenerated icons in a transparent 2-by-2 sheet. Replaced by `booster-atlas-v3.png`, the owner's booster icons of 2026-12-14 in a 2-by-2 sheet of 512 px cells, made by `tools/navigation/boosters_2026_12_14.py` (record in `../Icons/README.md`).
 - `hero-card-v2.png`: full illustrated Best Sale card base. Selected output `exec-32d41885-6ef6-4f67-85a3-0168ba21810c.png`. Two alternate generated variants were reviewed and discarded.
 - `noads-basket-v2.png`: basket of pink Petals with a prominent No Ads badge; used by the 1,200-Petals No Ads bundle.
 
@@ -153,10 +153,11 @@ background as on the active menu". Both are made from `Navigation/wood-selected-
 on `price-button.png`'s canvas, so the runtime crop (109,108) 1985×505 and the nine-slice (350, 190) stay; the Store's
 purchase buttons draw `ShopBodyDesign.GoldPrice`, the profile keeps `price-button.png`.
 
-- `price-button-tile.png` (shown; 2204×713 RGBA): a capsule ("make them oval / rounded") where the old button stands, its
-  edge band from the selected tile's top, bottom and side cross-sections (gold rim, dark green line, the face's edge light),
-  its face from the tile's middle column, a soft gloss round the upper left, over a soft shadow
-  (`tools/navigation/tile_price_button.py`). SHA-256 `dbb3c9528027486b53f653bce9fa58fee0c8b57c0240d47ded56b3fea2b041a6`.
+- `price-button-tile.png` (shown; 2204×713 RGBA): a rounded rectangle (corner radius 0.30 of its height: "less oval, but
+  not square") where the old button stands, its edge band twice the tile's ("the rim twice as thick") from the selected
+  tile's top, bottom and side cross-sections (gold rim, dark green line, the face's edge light), its face from the tile's
+  middle column, a soft gloss round the upper left, over a soft shadow (`tools/navigation/tile_price_button.py`).
+  SHA-256 `95760a0609e61ba677ec2ae836c2c93ca92e40f95f5b2144f5621fd42814256d`.
 - `price-button-gold.png` (the first try, kept for the comparison; 2204×713 RGBA): the button's own lime face with the tile's
   rim cross-section (brown edge, gold, highlight, dark green line) laid over its outer 46 px
   (`tools/navigation/gold_price_button.py`). SHA-256 `540155041b85659fdb6c7ef20311d1201dbf77213301b84bb2947140fa2585ea`.

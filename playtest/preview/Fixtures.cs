@@ -432,7 +432,7 @@ namespace Bloomlings.Playtest.Preview
 
                 // The header row (the owner's request of 2026-10-04): a tap on the avatar opens the profile page (spec 005
                 // FR-037, frame 39); the system back returns, so the frame shows Home as it stands.
-                Tap(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).Avatar);
+                Tap(p, HomeScreen.AvatarBox(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p))));
                 Expect(app.Screen == Design.Screen.Profile && app.Overlays.Count == 0, "a tap on the avatar opens the profile page");
                 Run(app, p, 0.1f);
                 Expect(Shows(p, PlaytestText.T("profile.title")), "the profile page shows its banner");
@@ -753,11 +753,11 @@ namespace Bloomlings.Playtest.Preview
                 app.OpenStore();
                 ReferenceStoreRegions r = ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets, hasCosmetics: true);
                 Box area = ShopBodyDesign.Bounds(r);
-                app.ShopScrollOffset = ShopBodyDesign.Build(area, PlaytestText.T, _ => true, app.Meta.Economy.Price, app.Meta.Economy.IsUnlocked).First(n => n.Kind == ShopVisualKind.Card && n.Group == ShopGroup.Petals).Box.Top - area.Top;
+                app.ShopScrollOffset = ShopBodyDesign.Build(area, PlaytestText.T, _ => true).First(n => n.Kind == ShopVisualKind.Card && n.Group == ShopGroup.Petals).Box.Top - area.Top;
                 Run(app, p, 0.5f);
             });
 
-            yield return new Fixture(54, "store-body-purchases", "Garden Store: preview offers do not charge, boosters still confirm", (p, data) =>
+            yield return new Fixture(54, "store-body-purchases", "Garden Store: preview offers do not charge, no booster purchases", (p, data) =>
             {
                 DesignApp app = Progressed(App(data), content, 49);
                 CloseAll(app);
@@ -765,7 +765,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 ReferenceStoreRegions r = ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets, hasCosmetics: true);
                 Box area = ShopBodyDesign.Bounds(r);
-                List<ShopVisual> nodes = ShopBodyDesign.Build(area, PlaytestText.T, _ => true, app.Meta.Economy.Price, app.Meta.Economy.IsUnlocked);
+                List<ShopVisual> nodes = ShopBodyDesign.Build(area, PlaytestText.T, _ => true);
                 Box featured = nodes.First(n => n.Value == "shop/hero-card-v2").Box;
                 Box inset = ShopBodyDesign.FeaturedInset(featured);
                 Expect(nodes.Where(n => n.Kind == ShopVisualKind.Sprite && n.Value.StartsWith("shop/boost-", StringComparison.Ordinal)).Take(4).All(n => n.Box.Within(inset)), "all featured reward icons stay inside the asset's inset at this screen shape");
@@ -790,21 +790,7 @@ namespace Bloomlings.Playtest.Preview
                 p.TouchUp(area.CenterX + p.Width * 0.25f, area.CenterY);
                 Expect(app.ShopScrollOffset == offset && app.StoreRowsPage == 0, "horizontal dragging never changes the shop page or offset");
                 Expect(p.ScrollAt(header.CenterX, header.CenterY) == -1 && p.ScrollAt(nav.CenterX, nav.CenterY) == -1, "fixed navigation is outside the content scroll area");
-                ShopVisual booster = nodes.First(n => n.Kind == ShopVisualKind.Button && n.Id == "booster_ExtraSlot");
-                app.ShopScrollOffset = booster.Box.CenterY - area.CenterY;
-                Run(app, p, 0.1f);
-                int charges = app.Meta.Economy.Charges(BoosterKind.ExtraSlot);
-                Tap(p, Button("booster_ExtraSlot"));
-                Expect(app.IsOpen(Overlay.Purchase), "the booster price asks for confirmation");
-                Run(app, p, 0.1f);
-                PurchaseConfirmRegions confirm = ScreenLayout.PurchaseConfirm(p.Width, p.Height, p.Insets);
-                Tap(p, confirm.Cancel);
-                Expect(app.Meta.Economy.Petals == petals && app.Meta.Economy.Charges(BoosterKind.ExtraSlot) == charges, "cancel changes nothing");
-                Run(app, p, 0.1f);
-                Tap(p, Button("booster_ExtraSlot"));
-                Run(app, p, 0.1f);
-                Tap(p, confirm.Confirm);
-                Expect(app.Meta.Economy.Petals == petals - app.Meta.Economy.Price(BoosterKind.ExtraSlot) && app.Meta.Economy.Charges(BoosterKind.ExtraSlot) == charges + 3, "the real Petal button grants exactly the agreed three charges");
+                Expect(!nodes.Any(n => n.Id.StartsWith("booster_", StringComparison.Ordinal)), "the Store sells no boosters (the owner, 2026-12-14)");
                 Run(app, p, 0.1f);
                 p.TouchDown(area.CenterX, area.CenterY);
                 p.TouchMove(area.CenterX, area.CenterY - p.Height * 5);
@@ -817,7 +803,7 @@ namespace Bloomlings.Playtest.Preview
                 p.TouchUp(area.CenterX, area.CenterY + p.Height * 5);
                 Run(app, p, 0.1f);
                 Expect(app.ShopScrollOffset == 0, "scroll clamps at content top");
-                app.ShopScrollOffset = booster.Box.CenterY - area.CenterY;
+                app.ShopScrollOffset = Math.Min(max, nodes.Last(n => n.Kind == ShopVisualKind.Card).Box.CenterY - area.CenterY);
                 Run(app, p, 0.1f);
             });
 
@@ -1137,7 +1123,7 @@ namespace Bloomlings.Playtest.Preview
         public static IEnumerable<Fixture> Profile(ContentSet content)
         {
             DesignApp App(string data) => new DesignApp(data, content, new Silence(), false) { TextPrompt = new FixedPrompt("Rosie") };
-            Box HomeAvatar(SkiaPainter p) => ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).Avatar;
+            Box HomeAvatar(SkiaPainter p) => HomeScreen.AvatarBox(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)));
 
             yield return new Fixture(39, "profile", "Extra: profile page (spec 005 FR-037)", (p, data) =>
             {

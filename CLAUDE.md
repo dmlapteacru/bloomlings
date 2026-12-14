@@ -238,7 +238,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   partner says "Its linked pod isn't on top yet" and pulses it (FR-043, `PodLinks`, `UiRaster.LinkBadge`). Waiting Slots are cream
   plates holding the tile with its count below; cards are parchment; the currency is the Coins since the owner's switch of
   2026-12-13 (player texts say Coins; the symbol is the owner's coin `Icons/currency-coin.png`, `OwnerPictures.CurrencyCoin`,
-  `GardenLook.Coin`, drawn by `Kit.Petal` / `UiKit.PetalIcon`; the six coin packs show `Decor/shop-coins-1…6.png`; code
+  `GardenLook.Coin`, drawn by `Kit.Petal` / `UiKit.PetalIcon`; the six coin packs show `Decor/shop-coins-1…6.png`, the coin and the packs the owner's second set of 2026-12-14, `tools/navigation/coins_2026_12_14.py`; code
   names, save keys, Remote Config, analytics and the server still say Petals), and the pink lotus stays the game's mark
   (the loader, `Kit.Lotus`, and the lotus behind a card's title). Components are `Kit.*`
   with same-named `UiKit*` twins. The owner's backgrounds keep the colors they come with (FR-031 as changed by the owner on
@@ -260,8 +260,34 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   and `bubble-daily.png`, `bubble-starter.png` kept for the Starter offer; the challenge board, an event's
   `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
   plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
-  Challenge and the Daily Reward at the right's); Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
-  2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`) opens the offer's card, built from the owner's pictures
+  Challenge and the Daily Reward at the right's; the plank tucks under the picture's feet, the owner's word of 2026-12-13;
+  the playtest's bubble constructor, Settings' dev row «Bubbles», tunes `HomeBubbles.Tune` live over Home, `BubbleTuner`; the owner's values of 2026-12-13 are the constants, `SizeShare`
+  1.35 over the fitted size, capped so a plank stays in the safe area and the longer column ends above Play; since the owner's screenshots of
+  2026-12-14 the bubbles are the reference game's round ones: a disc of the bubble's colour, `HomeBubbles.ColorOf` and the
+  `ui.bubble.*` tokens, the picture standing in it and out over the ring, a drawn label over its bottom, `UiRaster.BubbleDisc`,
+  `BubbleLabel`; the ring drawn (`BubbleRing.Drawn`, the default) or the menu tile's gold (`MenuGold`), the plank look kept as
+  `BubbleStyle.Plank`, all of them and the colours' turn in the constructor; since the owner's "more neutral" screenshot of
+  2026-12-14 the default is `BubbleStyle.RoundCream`: one cream rim for all round a deep, muted face of the bubble's colour
+  and a dark capsule label, `BubbleRing.Cream`, `UiRaster.BubbleDeep`);
+  Since the owner's Home mockup of 2026-12-14 ("bring Home to the mockup, use all these elements"; pictures in
+  `Decor/SOURCE.md`, cut by `tools/navigation/mock_home_2026_12_14.py`) the playtest's Home (`HomeScreen.Mock`,
+  `BubbleStyle.Mock` the default) has the avatar at the left, the Coins on a dark pill (`UiRaster.HeaderPill`,
+  `ui.header.pill`) and Settings at the right; under them a progress bar (the wins toward the
+  next milestone, `HomeBubbles.Bar`; since the owner's word of 2026-12-14 no wooden plank: a channel in a thick outline with
+  a cream rim and a volumetric green tube filling it, `UiRaster.ProgressChannel`, `ProgressFill`, the `ui.progress.*` tokens,
+  and a picture at each end, booster icons as placeholders, `HomeBubbles.ProgressLeftIcon` / `ProgressRightIcon`, to be
+  swapped per bar); the bubbles on the owner's blue disc
+  (`Decor/bubble-disc.png`) with cream labels at the left and purple ones at the right, a timer on a cream pill under its
+  label (`HomeBubbles.Mock*`, `SkinSlices.PillPurple`, `PillCream`): at the left the slingshots and the Daily Challenge,
+  at the right No Ads, the Daily Reward and the offer; an event's bubble only once its own picture is in (the owner: "remove
+  the bubbles without pictures"); the four heroes together in the owner's picture (`Decor/home-heroes.png`, breathing) instead
+  of the terrace's, over the owner's garden of the mockup (`Backgrounds/home-garden.jpg`, `OwnerPictures.HomeGarden`, as delivered); one button "Level N" on the owner's flowered green pill (`SkinSlices.PlayFlowers`,
+  `PrimaryActionDesign.MockPlayLetters`), no plaque (so no Hard / Super Hard colour on Home there); every other green button on
+  the owner's green pill (`SkinSlices.PillGreen`). The bottom menu (both builds) is the owner's wooden pill with the selected
+  place on the green tile with leaves (`Navigation/wood-bar-v2.png`, `green-tile-v1.png`) and the owner's new icons, in the
+  order Store, Leaderboard, Home, Album, Wardrobe (`BottomNav.Order`). The mockup's lives are not taken (the game has none).
+  Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
+  2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`; on Home the owner's `Decor/bubble-offer-bloom-chest.png` of 2026-12-14) opens the offer's card, built from the owner's pictures
   of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
   (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
   owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor, the purchases as tiles
@@ -269,10 +295,20 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   discounts, each item only its big icon and count (no captions, the owner), the title arched along the sign's plank, "Maybe
   later" as plain text under the card, all its lettering in the game's Lilita One (`OfferLook.*Type`, `type.shop.offer_*`;
   the owner: "as on the mockup"); drawn stand-ins while a picture is missing; preview frames 360–362; the playtest has
-  no store. Every popup's close is the owner's red round close (`Decor/close-round.png`, `OwnerPictures.CloseRound`, slot
+  no store. The owner's buttons of 2026-12-14 ("change the buttons", `tools/navigation/buttons_2026_12_14.py`): back and Settings
+  are blue rounded squares (`Navigation/control-back-v4.png`, `control-settings-v4.png`), the Coins' plus a green round
+  one (`plus-v3.png`), the check badge a green round check (`Decor/check-round.png`, `OwnerPictures.CheckRound`, slot
+  `ui.check.round`; the glossy ball stays the stand-in); Pause keeps its atlas crop. The owner's booster icons of 2026-12-14 (the second set of that day, "use these",
+  `tools/navigation/boosters_2026_12_14.py`): `Icons/booster-*.png` and the same four as the sheet `Shop/booster-atlas-v3.png`
+  that every booster icon draws (the bar, the bundles, the cards); the Store sells no boosters since the owner's word of that
+  day (`ShopBodyDesign.Build` has no booster cards, Unity's Store items none), so boosters come from bundles, milestones, the
+  Daily Reward and the level's own offers; the bottom menu's selected tile is 1.28 of its place wide
+  (`GameNavigationDesign.NavButton`, the owner's word of that day). Every popup's close is the owner's red round close (`Decor/close-round.png`, the picture of 2026-12-14, `OwnerPictures.CloseRound`, slot
   `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
   `Kit.RoundButton` / `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls; the owner's
-  blue "i" (`info-round.png`) is kept for a later info place. Home has no falling
+  blue "i" (`info-round.png`) is kept for a later info place. Home has no milestone teaser
+  under Play ("N levels to reward"; `HomeLook.ShowsTeaser`, the owner removed it on 2026-12-13; milestones stay; Play and the plaque
+  came down into its row, Unity's free booster right of the plaque). Home has no falling
   petals and Settings no switch for them (the owner removed both on 2026-10-06; older saves' `homePetalsOn` is ignored).
 - The guided spotlights (spec 005 FR-035, the owner, 2026-10-05): `GuideTour` (kit) decides the onboarding's steps
   (Level 1's arch and forced first tap; the first level that starts with a pod's tiles out of reach, Level 2; each
@@ -507,12 +543,22 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   The bottom menu's plate is red since the owner's word of 2026-12-13: the selected tile's rim and face, only red
   (`Navigation/red-console-v2.png`, `tools/navigation/red_console.py`; nine-slice 25%, no dividers; the green selected tile
   stays), in both builds; it hugs the places (`NavSurface`: no longer down to the screen's bottom) with nothing filled behind it.
-  Home's Play is a little darker (`Navigation/play-reference-v3.png`, `tools/navigation/darker_play.py`) with an upright,
+  Home's Play is composed from the owner's separate button, leaves and daisies (a tenth smaller since the owner's word of 2026-12-13, `ReferenceHomeRegions.PlayShare`; `tools/navigation/play-parts/`,
+  `compose_play.py`, `Navigation/play-reference-v4.png`; the button 9% darker) with an upright, raised (`PlayTextLift`),
   more volumetric label: four looks tried (`PrimaryActionDesign.PlayVolumes`: deep, candy, chunky, green inner line), the
   shown one `PlayVolume`, the owner chose 0, deep (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
-  `PlaySingle`); the Store's purchase buttons are capsules in the bottom menu's selected tile's gold rim and green face
-  (`ShopBodyDesign.GoldPrice`, `Shop/price-button-tile.png`, `tools/navigation/tile_price_button.py`; the rim-only try
-  `price-button-gold.png` kept for the owner's comparison); the owner's words of 2026-12-13.
+  `PlaySingle`); the Store's purchase buttons are rounded rectangles (radius 0.30 of the height) in the bottom menu's selected
+  tile's gold rim, twice as thick, and green face (`ShopBodyDesign.GoldPrice`, `Shop/price-button-tile.png`,
+  `tools/navigation/tile_price_button.py`; the rim-only try `price-button-gold.png` kept for the owner's comparison; since the
+  owner's word of 2026-12-14 the playtest's Store draws them on the owner's green pill, `SkinSlices.PillGreen`, Unity keeps the
+  gold tile until it is ported); the coin
+  packs' pictures grow with the pack (`ShopBodyDesign.CoinArt`, 55% to 100%); a Home bubble with a timer shows only the
+  timer on its plank, the others their title; there is no HARD / SUPER HARD label in a level: the Level plaque is red on
+  a Hard level and purple on a Super Hard one (`NavigationSkin.LevelSign`, `LevelTone`, `level-sign-v2-hard/-superhard.png`,
+  `tools/navigation/hard_level_sign.py`) and Home's Level plaque before such a level too (`DesignApp.ToneOf`; Play stays
+  green), once the roadmap's
+  `profile.hard` / `profile.super_hard` is open, as the badge was (playtest; Unity keeps the badge); the owner's words of
+  2026-12-13.
 - The owner's pictures (3D heroes and poses, backgrounds, logo) are listed with sizes and slots in
   `specs/005-reference-look/pictures.md` (names in `OwnerPictures` and `CharacterArt`): `Art/Backgrounds/Resources/`,
   `Art/Brand/Resources/` (Unity `OwnerArt`; the playtest APKs carry them as assets, the preview embeds them) and the artgen folder's `3d/` (record them with

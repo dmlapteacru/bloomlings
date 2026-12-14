@@ -79,7 +79,9 @@ namespace Bloomlings.Playtest.Design
             (int Level, Client.App.Progression.MilestoneCadence Cadence, int WinsToGo)? next = meta.Milestones.Next(meta.Progression.HighestCompletedLevel);
             HomeLook look = Look(app);
             ReferenceHomeRegions r = ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, DevReserve(p));
-            DesignApp.DrawBackdrop(p, BackdropScene.Home, level);
+            // The owner's mockup of 2026-12-14 brings its own garden; the terrace stays for the other looks.
+            bool garden = Mock(p) && DesignApp.HasBackground(p)(OwnerPictures.HomeGarden);
+            DesignApp.DrawBackdrop(p, BackdropScene.Home, level, garden ? OwnerPictures.HomeGarden : null);
 
             // The diorama (no logo since the owner's tuning of 2026-10-05, spec 005 FR-036; the splash keeps its wordmark).
             // Over the owner's layered Home: the fountain and the four animated heroes around the lotus (a tap makes one
@@ -89,7 +91,15 @@ namespace Bloomlings.Playtest.Design
             // Wardrobe was removed by the owner on 2026-12-09).
             bool heroes;
             app.HomeMoving = false;
-            if (StageOf(p, BackdropScene.Home) == HomeStageKind.Layered)
+            s_hasDecor = name => p.HasSprite(PainterBase.DecorPrefix + name);
+            if (Mock(p))
+            {
+                // The owner's Home mockup of 2026-12-14: the four heroes together in one picture, breathing gently.
+                MockHeroes(p, r, app);
+                app.HomeMoving = true;
+                heroes = true;
+            }
+            else if (StageOf(p, BackdropScene.Home) == HomeStageKind.Layered)
             {
                 app.HomeMoving = LayeredStage(p, app);
                 HeroTaps(p, r, look, app);
@@ -106,15 +116,32 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The header row (the owner's request of 2026-10-04): Settings at the left; the large Petals pill in the middle
-            // with its flowered corners, its "+" to the Store once unlocked; the profile avatar at the right.
-            Kit.RoundButton(p, r.Settings.CenterX, r.Settings.CenterY, r.Settings.Width, "ui.settings", () => app.OpenOverlay(Overlay.Settings));
-            PetalsPillParts petals = Kit.PetalsPill(p, r.Petals, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null, align: 0.5f);
-            Kit.SparkleBurst(p, petals.Lotus.CenterX, petals.Lotus.CenterY, petals.Pill.Height, app.SinceRewardBurst);
+            // with its flowered corners, its "+" to the Store once unlocked; the profile avatar at the right. Since the owner's
+            // Home mockup of 2026-12-14 the avatar at the left, the Coins on a dark pill and Settings at the right.
+            bool mock = Mock(p);
+            Box settingsBox = mock ? r.Avatar : r.Settings, avatarBox = mock ? r.Settings : r.Avatar;
+            Kit.RoundButton(p, settingsBox.CenterX, settingsBox.CenterY, settingsBox.Width, "ui.settings", () => app.OpenOverlay(Overlay.Settings));
+            if (mock)
+            {
+                Box coin = CoinPill(p, r, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null);
+                Kit.SparkleBurst(p, coin.CenterX, coin.CenterY, coin.Height, app.SinceRewardBurst);
+            }
+            else
+            {
+                PetalsPillParts petals = Kit.PetalsPill(p, r.Petals, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null, align: 0.5f);
+                Kit.SparkleBurst(p, petals.Lotus.CenterX, petals.Lotus.CenterY, petals.Pill.Height, app.SinceRewardBurst);
+            }
+
             ProfileLook profile = meta.Wardrobe.Profile;
             AvatarItem avatar = meta.Profile.Avatar;
-            Kit.Avatar(p,r.Avatar,avatar,profile.Frame,null,null,sceneFrame:true);
-            if(profile.Badge!=null)ProfileGamePainter.Badge(p,AvatarLook.Badge(r.Avatar),profile.Badge);
-            p.Hit(GameNavigationDesign.ProfileBounds(r.Avatar),app.OpenProfile);
+            Kit.Avatar(p,avatarBox,avatar,profile.Frame,null,null,sceneFrame:true);
+            if(profile.Badge!=null)ProfileGamePainter.Badge(p,AvatarLook.Badge(avatarBox),profile.Badge);
+            p.Hit(GameNavigationDesign.ProfileBounds(avatarBox),app.OpenProfile);
+
+            if (mock && next.HasValue)
+            {
+                ProgressBar(p, r, meta, next.Value.Level, next.Value.WinsToGo);
+            }
 
             // The bubbles under the header (the owner's mockup of 2026-12-11, HomeBubbles): the events, No Ads, the Daily
             // Challenge and the Daily Reward, each its picture over a wooden plank, in two columns. They idle all the time,
@@ -124,11 +151,22 @@ namespace Bloomlings.Playtest.Design
                 app.HomeMoving = true;
             }
 
-            // The level on its wooden plaque, Play, the milestone teaser.
-            Kit.WoodSign(p, r.Plaque, PlaytestText.F("common.level", NumberText.Group(level)), T.LevelHome);
+            // The level on its wooden plaque, Play, the milestone teaser. Since the owner's Home mockup of 2026-12-14 one
+            // button, "Level N" on the flowered green pill, and no plaque.
             bool available = app.CanStartLevel;
             TypeStyle play = T.ButtonLarge with { Size = Math.Max(T.ButtonLarge.Size, r.Play.Height * ReferenceHomeRegions.PlayLabelShare / p.Scale) };
-            Kit.PrimaryButton(p, r.Play, PlaytestText.T("common.play"), available ? app.StartLevel : (Action?)null, play, decorate: true, playArrow: false, breathe: app.Overlays.Count == 0,hero:true);
+            if (mock)
+            {
+                p.Mark("ui.skin.pill");
+                TypeStyle levelStyle = play with { Size = play.Size * 0.82f };
+                Kit.PrimaryButton(p, MockPlay(r), PlaytestText.F("common.level", NumberText.Group(level)), available ? app.StartLevel : (Action?)null, levelStyle, decorate: true, playArrow: false,
+                    breathe: app.Overlays.Count == 0, hero: true, heroArt: PainterBase.DecorPrefix + SkinSlices.PlayFlowers.Picture, letters: PrimaryActionDesign.MockPlayLetters);
+            }
+            else
+            {
+                Kit.WoodSign(p, r.Plaque, PlaytestText.F("common.level", NumberText.Group(level)), T.LevelHome, signAsset: NavigationSkin.LevelSign(app.ToneOf(level)));
+                Kit.PrimaryButton(p, r.Play, PlaytestText.T("common.play"), available ? app.StartLevel : (Action?)null, play, decorate: true, playArrow: false, breathe: app.Overlays.Count == 0,hero:true);
+            }
             if (look.Teaser && next.HasValue)
             {
                 string teaser = next.Value.WinsToGo == 1 ? PlaytestText.T("home.level_to_reward") : PlaytestText.F("home.levels_to_reward", next.Value.WinsToGo);
@@ -148,6 +186,12 @@ namespace Bloomlings.Playtest.Design
             if (app.HeroMenu is Family menu && app.Overlays.Count == 0)
             {
                 HeroMenu(p, r, app, menu);
+            }
+
+            // The playtest's bubble constructor (the owner, 2026-12-13), over everything but the cards.
+            if (app.BubbleTuner && app.Overlays.Count == 0)
+            {
+                BubbleTuner.Draw(p, r, app);
             }
         }
 
@@ -498,7 +542,6 @@ namespace Bloomlings.Playtest.Design
                 Kit.Touch(p, r.Avatar),
                 Kit.Touch(p, r.Plaque),
                 Kit.Touch(p, r.Play),
-                Kit.Touch(p, r.Teaser),
                 new Box(r.Safe.Left, r.NavTop, r.Safe.Right, r.Safe.Bottom),
             };
             IReadOnlyList<Bubble> bubbles = Bubbles(app, look);
@@ -593,10 +636,23 @@ namespace Bloomlings.Playtest.Design
         public static IReadOnlyList<Bubble> Bubbles(DesignApp app, HomeLook look)
         {
             var list = new List<Bubble>();
-            int n = app.Events.Count, half = (n + 1) / 2, left = 0, right = 0;
+            bool mock = HomeBubbles.Style == HomeBubbles.BubbleStyle.Mock;
+
+            // The owner, 2026-12-14: "remove the bubbles without a picture or animation" — an event's bubble shows once its
+            // own picture is in.
+            var events = new List<EventPack>();
+            foreach (EventPack pack in app.Events)
+            {
+                if (s_hasDecor == null || s_hasDecor("bubble-" + pack.Id))
+                {
+                    events.Add(pack);
+                }
+            }
+
+            int n = events.Count, half = (n + 1) / 2, left = 0, right = 0;
             for (int i = 0; i < n; i++)
             {
-                EventPack pack = app.Events[i];
+                EventPack pack = events[i];
                 bool onRight = i >= half;
                 list.Add(new Bubble("event:" + pack.Id, PlaytestText.T(pack.TitleKey), "bubble-" + pack.Id, "ui.home.bubble.event",
                     () => app.OpenEvent(pack, 1), false, onRight, onRight ? right++ : left++));
@@ -611,13 +667,20 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:slingshot_physics", PlaytestText.T("minigame.slingshot_physics.bubble"), "bubble-slingshot-physics", "ui.home.bubble.minigame_physics",
                 app.OpenSlingshotPhysics, false, false, left++, Prop: SlingshotPhysicsBubble));
 
+            // The mockup of 2026-12-14: the Daily Challenge under the slingshots at the left, No Ads at the right's top.
+            if (mock && look.DailyChallenge)
+            {
+                list.Add(new Bubble("challenge", PlaytestText.T("daily.short"), HomePromo.ChallengePicture, "ui.sun",
+                    () => app.OpenOverlay(Overlay.DailyChallenge), false, false, left++));
+            }
+
             if (ShowsPromo(app, PromoScene.NoAds))
             {
                 list.Add(new Bubble("noads", PlaytestText.T(HomePromo.LabelKey(PromoScene.NoAds)), HomeBubbles.NoAdsPicture, HomePromo.Slot(PromoScene.NoAds),
-                    () => app.OpenOverlay(Overlay.RemoveAds), true, false, left++, Alternate: HomePromo.NoAdsSign));
+                    () => app.OpenOverlay(Overlay.RemoveAds), true, mock, mock ? right++ : left++, Alternate: HomePromo.NoAdsSign));
             }
 
-            if (look.DailyChallenge)
+            if (!mock && look.DailyChallenge)
             {
                 list.Add(new Bubble("challenge", PlaytestText.T("daily.short"), HomePromo.ChallengePicture, "ui.sun",
                     () => app.OpenOverlay(Overlay.DailyChallenge), false, true, right++));
@@ -635,8 +698,9 @@ namespace Bloomlings.Playtest.Design
             OfferEntry entry = app.OfferNow;
             if (OfferCatalog.Get(entry.Variant) is OfferPack offer)
             {
-                // In the column with fewer bubbles (the right one on a tie), so the columns stay even.
-                bool onRight = right <= left;
+                // In the column with fewer bubbles (the right one on a tie), so the columns stay even; at the right's bottom
+                // in the mockup.
+                bool onRight = mock || right <= left;
                 list.Add(new Bubble("offer", PlaytestText.T(offer.TitleKey), offer.BubblePicture, "ui.home.bubble.offer",
                     () => app.OpenOffer(offer, entry.Ends), true, onRight, onRight ? right++ : left++,
                     OfferCatalog.TimeLeft(entry.Ends - app.LocalNow), offer.Picture));
@@ -645,7 +709,7 @@ namespace Bloomlings.Playtest.Design
             return list;
         }
 
-        /// <summary>The slingshot bubble's drawn prop: Twig with an acorn at his feet.</summary>
+        /// <summary>The slingshot bubble's drawn stand-in while the owner's picture (<c>Decor/bubble-slingshot.png</c>, 2026-12-14) is missing: Twig with an acorn at his feet.</summary>
         private static void SlingshotBubble(IPainter p, Box prop)
         {
             Visuals.Hero(p, prop.Inset(-prop.Width * 0.08f), Bloomlings.Core.Variants.Family.Twig);
@@ -686,7 +750,7 @@ namespace Bloomlings.Playtest.Design
             IReadOnlyList<Bubble> list = Bubbles(app, Look(app));
             foreach (Bubble b in list)
             {
-                if (b.Key == key) return HomeBubbles.Bubble(r, b.Right, b.Row, Rows(list));
+                if (b.Key == key) return HomeBubbles.Style == HomeBubbles.BubbleStyle.Mock ? HomeBubbles.MockBubble(r, b.Right, b.Row, Rows(list)) : HomeBubbles.Bubble(r, b.Right, b.Row, Rows(list));
             }
 
             return new Box(0f, 0f, 0f, 0f);
@@ -707,7 +771,19 @@ namespace Bloomlings.Playtest.Design
             for (int i = 0; i < list.Count; i++)
             {
                 Bubble b = list[i];
+                if (HomeBubbles.Style == HomeBubbles.BubbleStyle.Mock)
+                {
+                    moving |= MockBubble(p, app, b, HomeBubbles.MockBubble(r, b.Right, b.Row, rows), i);
+                    continue;
+                }
+
                 Box box = HomeBubbles.Bubble(r, b.Right, b.Row, rows);
+                if (HomeBubbles.Style != HomeBubbles.BubbleStyle.Plank)
+                {
+                    moving |= RoundBubble(p, app, b, box, i);
+                    continue;
+                }
+
                 Box plank = HomeBubbles.Plank(box), prop = HomeBubbles.Prop(box);
                 float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
                 p.PushSquash(press, press, box.CenterX, box.CenterY);
@@ -743,11 +819,8 @@ namespace Bloomlings.Playtest.Design
                     BadgeDisc(p, prop.Inset(prop.Width * 0.14f));
                 }
 
-                BubbleSign(p, plank, b.Label);
-                if (b.Timer != null)
-                {
-                    OfferCards.Timer(p, OfferLook.BubbleTimer(prop), b.Timer, prefix: false);
-                }
+                // The owner, 2026-12-13: a bubble with a timer shows only the timer on its plank, the others their title.
+                BubbleSign(p, plank, b.Timer ?? b.Label, b.Timer != null);
 
                 if (b.Key == "daily" && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
                 {
@@ -761,20 +834,311 @@ namespace Bloomlings.Playtest.Design
             return moving;
         }
 
-        /// <summary>A bubble's plank: the pages' title sign (<see cref="Kit.WoodSign"/>), its label in the title's letters.</summary>
-        private static void BubbleSign(IPainter p, Box plank, string label)
+        /// <summary>Home's avatar box: at the left in the owner's mockup of 2026-12-14 (Settings' place), else at the right.</summary>
+        public static Box AvatarBox(IPainter p, ReferenceHomeRegions r) => Mock(p) ? r.Settings : r.Avatar;
+
+        /// <summary>Whether a Decor picture is in this build: set by <see cref="Draw"/>, read by <see cref="Bubbles(DesignApp, HomeLook)"/>.</summary>
+        private static Func<string, bool>? s_hasDecor;
+
+        /// <summary>Whether Home takes the owner's mockup of 2026-12-14: the mockup's bubbles chosen and its pictures in.</summary>
+        public static bool Mock(IPainter p) =>
+            HomeBubbles.Style == HomeBubbles.BubbleStyle.Mock && p.HasSprite(PainterBase.DecorPrefix + SkinSlices.PlayFlowers.Picture);
+
+        /// <summary>The mockup's Play: the flowered pill at its own shape (about 3:1), on Play's bottom, centered.</summary>
+        public static Box MockPlay(ReferenceHomeRegions r)
         {
-            if (!Kit.HasSkin(p, SkinSlices.Plank))
+            float w = r.W * 0.68f, h = Math.Min(r.Play.Height, w / 3.1f);
+            return new Box(r.Safe.CenterX - (w / 2f), r.Play.Bottom - h, r.Safe.CenterX + (w / 2f), r.Play.Bottom);
+        }
+
+        /// <summary>
+        /// The four heroes together (the owner's picture of 2026-12-14, <c>Decor/home-heroes.png</c>): standing on Play's
+        /// top, as wide as the room between the bubble columns allows, breathing gently; the terrace's heroes while it is missing.
+        /// </summary>
+        private static void MockHeroes(IPainter p, ReferenceHomeRegions r, DesignApp app)
+        {
+            const string name = "home-heroes";
+            if (p.SpriteSize(PainterBase.DecorPrefix + name) is not (int Width, int Height) size)
+            {
+                return;
+            }
+
+            p.Mark("ui.home.heroes");
+            float aspect = size.Width / (float)Math.Max(1, size.Height);
+            Box play = MockPlay(r);
+            float bottom = play.Top + (r.W * 0.02f);
+            float top = HomeBubbles.Bar(r).Bottom + (r.W * 0.14f);
+            float h = Math.Min(bottom - top, r.W * 0.7f / aspect), w = h * aspect;
+            float breath = 1f + (0.012f * (float)Math.Sin(app.PromoSeconds * Math.PI * 2 / 3.4));
+            var box = new Box(r.Safe.CenterX - (w / 2f), bottom - h, r.Safe.CenterX + (w / 2f), bottom);
+            p.PushSquash(1f / breath, breath, box.CenterX, box.Bottom);
+            p.Sprite(PainterBase.DecorPrefix + name, box);
+            p.PopTransform();
+        }
+
+        /// <summary>
+        /// The mockup's Coins in the header (2026-12-14): a dark pill (<see cref="UiRaster.HeaderPill"/>) with the coin over its
+        /// left end, the "+" badge on the coin while the Store is open, the amount in white. Returns the coin's box.
+        /// </summary>
+        private static Box CoinPill(IPainter p, ReferenceHomeRegions r, long coins, Action? onPlus)
+        {
+            p.Mark("ui.pill.petals");
+            p.Mark("ui.home.coins");
+            float h = r.W * 0.078f;
+            Box pill = Box.FromCenter(r.Petals.CenterX + (h * 0.3f), r.Petals.CenterY, r.W * 0.30f, h);
+            p.Picture("ui.home.coins.pill", pill, (w, hh) => UiRaster.HeaderPill(w, hh, C.HeaderPill));
+            Box coin = Box.FromCenter(pill.Left + (h * 0.1f), pill.CenterY, h * 1.45f, h * 1.45f);
+            Kit.Petal(p, coin);
+            if (onPlus != null && p.HasSprite(GameNavigationDesign.Plus))
+            {
+                p.Sprite(GameNavigationDesign.Plus, Box.FromCenter(coin.Right - (coin.Width * 0.14f), coin.Bottom - (coin.Height * 0.14f), coin.Width * 0.46f, coin.Width * 0.46f));
+            }
+
+            p.Mark("font.shop");
+            var look = new TextLook(C.TextOnColor, C.CreamFace, C.HeaderPill.Darken(0.55f), 0.06f, 0.02f, 0.12f);
+            Box amount = new Box(coin.Right + (h * 0.2f), pill.Top, pill.Right - (h * 0.4f), pill.Bottom);
+            float scale = h * 0.6f / p.U(NavigationSkin.Balance.Size);
+            p.TextLeft(NumberText.Group(coins), amount.Left, amount.CenterY, NavigationSkin.Balance, look.FillTop, amount.Width, scale, look);
+            if (onPlus != null)
+            {
+                p.Hit(Kit.Touch(p, new Box(coin.Left, pill.Top, pill.Right, pill.Bottom)), onPlus);
+            }
+
+            return coin;
+        }
+
+        /// <summary>
+        /// The mockup's progress bar under the header (2026-12-14): the owner's wooden pill, the green fill of the wins
+        /// toward the next milestone reward (<see cref="PrimaryActionDesign"/>'s span between milestones, "3/10"), the lotus
+        /// over its left end and the chest over its right one.
+        /// </summary>
+        private static void ProgressBar(IPainter p, ReferenceHomeRegions r, PlaytestMeta meta, int nextLevel, int winsToGo)
+        {
+            int previous = 0;
+            foreach (var cadence in meta.Milestones.Table.Cadences)
+            {
+                previous = Math.Max(previous, ((Math.Max(1, nextLevel) - 1) / cadence.Every) * cadence.Every);
+            }
+
+            int span = Math.Max(1, nextLevel - previous), done = Math.Max(0, Math.Min(span, span - winsToGo));
+            Box bar = HomeBubbles.Bar(r);
+            p.Mark("ui.home.progress");
+            // The owner's word of 2026-12-14: a channel in a thick outline (no wooden plank), the fill a volumetric tube, and
+            // a picture at each end (booster icons as placeholders, HomeBubbles.ProgressLeftIcon / ProgressRightIcon).
+            Box channel = HomeBubbles.Channel(bar);
+            p.Picture("ui.home.progress.channel", channel, (w, hh) => UiRaster.ProgressChannel(w, hh));
+            Box well = UiRaster.ProgressWell(channel);
+            if (done > 0)
+            {
+                float fw = Math.Max(well.Height, well.Width * done / span);
+                Box fill = new Box(well.Left, well.Top, well.Left + fw, well.Bottom);
+                p.Picture("ui.home.progress.fill", fill, (w, hh) => UiRaster.ProgressFill(w, hh));
+            }
+
+            p.Mark("ui.home.progress.end");
+            Kit.BoosterIcon(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(bar, false));
+            Kit.BoosterIcon(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(bar, true));
+
+            p.Mark("font.shop");
+            var look = new TextLook(C.TextOnColor, C.CreamFace, C.InkBrown, 0.07f, 0.03f, 0.15f);
+            float scale = channel.Height * 0.6f / p.U(NavigationSkin.Balance.Size);
+            p.Text(done + "/" + span, channel.CenterX, channel.CenterY, NavigationSkin.Balance, look.FillTop, well.Width, scale, look);
+        }
+
+        /// <summary>
+        /// A bubble of the owner's mockup of 2026-12-14: the owner's blue disc (<c>Decor/bubble-disc.png</c>) with the picture
+        /// standing in it, free to stand out over its rim; under it the label pill, cream at the left with brown letters and
+        /// purple at the right with white ones; a timer on a cream pill under the label. Returns whether it moves.
+        /// </summary>
+        private static bool MockBubble(IPainter p, DesignApp app, Bubble b, Box box, int i)
+        {
+            Box disc = HomeBubbles.MockDisc(box), label = HomeBubbles.MockLabel(box);
+            float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
+            p.PushSquash(press, press, box.CenterX, box.CenterY);
+            p.Mark(b.Slot);
+            p.Mark("ui.home.bubble.mock");
+            p.Sprite(PainterBase.DecorPrefix + "bubble-disc", disc);
+            bool moving = false;
+            string picture = PainterBase.DecorPrefix + b.Picture;
+            if (b.Alternate != null && !p.HasSprite(picture))
+            {
+                picture = PainterBase.DecorPrefix + b.Alternate;
+            }
+
+            (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
+            Box? art = null;
+            if (b.Picture != null && p.SpriteSize(picture) is (int Width, int Height) size)
+            {
+                art = HomeBubbles.MockPicture(box, size.Width / (float)Math.Max(1, size.Height));
+            }
+            else if (b.Prop != null)
+            {
+                art = HomeBubbles.MockPicture(box, 1f);
+            }
+
+            if (art is Box a)
+            {
+                p.PushRotate(turn, a.CenterX, a.Bottom);
+                p.PushSquash(sx, sy, a.CenterX, a.Bottom);
+                if (b.Picture != null && p.HasSprite(picture)) p.Sprite(picture, a.Offset(0f, -lift * a.Height));
+                else b.Prop!(p, a.Offset(0f, -lift * a.Height));
+                p.PopTransform();
+                p.PopTransform();
+                moving = true;
+            }
+
+            p.Mark("ui.skin.pill");
+            Box text = Kit.Skin(p, b.Right ? SkinSlices.PillPurple : SkinSlices.PillCream, label);
+            MockText(p, text, b.Label, b.Right);
+            if (b.Timer != null)
+            {
+                Box timer = HomeBubbles.MockTimer(box);
+                Box ttext = Kit.Skin(p, SkinSlices.PillCream, timer);
+                MockText(p, ttext, b.Timer, false);
+            }
+
+            if (b.Key == "daily" && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
+            {
+                PromoSeal(p, HomeBubbles.Seal(disc), !app.Meta.DailyReward.CanClaim);
+            }
+
+            p.PopTransform();
+            p.Hit(Kit.Touch(p, box), b.Open);
+            return moving;
+        }
+
+        /// <summary>A mockup pill's text: brown on cream, white in a deep purple outline on purple; fitted to the pill.</summary>
+        private static void MockText(IPainter p, Box content, string text, bool onPurple)
+        {
+            p.Mark("font.shop");
+            TextLook look = onPurple
+                ? new TextLook(C.TextOnColor, C.CreamFace, C.BubblePurple.Darken(0.6f), 0.08f, 0.03f, 0.15f)
+                : new TextLook(C.InkBrown, C.InkBrown, C.CreamFace, 0.02f, 0f, 0f);
+            float scale = content.Height * 0.98f / p.U(NavigationSkin.Title.Size);
+            p.Text(text, content.CenterX, content.CenterY, NavigationSkin.Title, look.FillTop, content.Width, scale, look);
+        }
+
+        /// <summary>
+        /// A round bubble (the owner's screenshots of 2026-12-14, as the reference game's): the disc of the bubble's colour
+        /// (<see cref="HomeBubbles.ColorOf"/>) in its ring (<see cref="HomeBubbles.Style"/>), its picture standing in it and free to
+        /// stand out over the ring, the drawn label over the disc's bottom with the title or the timer. Returns whether it moves.
+        /// </summary>
+        private static bool RoundBubble(IPainter p, DesignApp app, Bubble b, Box box, int i)
+        {
+            BubbleRing ring = HomeBubbles.RingOf(HomeBubbles.Style);
+            Rgba color = HomeBubbles.ColorOf(b.Key, i);
+            Box disc = HomeBubbles.Disc(box), label = HomeBubbles.Label(box);
+            float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
+            p.PushSquash(press, press, box.CenterX, box.CenterY);
+            p.Mark(b.Slot);
+            p.Mark("ui.home.bubble.disc");
+            string tag = ring + "." + color.R + "." + color.G + "." + color.B;
+            p.Picture("ui.home.bubble.disc." + tag, disc, (w, h) => UiRaster.BubbleDisc(Math.Min(w, h), color, ring));
+            bool moving = false;
+            string picture = PainterBase.DecorPrefix + b.Picture;
+            if (b.Alternate != null && !p.HasSprite(picture))
+            {
+                picture = PainterBase.DecorPrefix + b.Alternate;
+            }
+
+            (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
+            if (b.Picture != null && p.SpriteSize(picture) is (int Width, int Height) size)
+            {
+                Box art = HomeBubbles.RoundPicture(box, size.Width / (float)Math.Max(1, size.Height));
+                p.PushRotate(turn, art.CenterX, art.Bottom);
+                p.PushSquash(sx, sy, art.CenterX, art.Bottom);
+                p.Sprite(picture, art.Offset(0f, -lift * art.Height));
+                p.PopTransform();
+                p.PopTransform();
+                moving = true;
+            }
+            else if (b.Prop != null)
+            {
+                Box art = HomeBubbles.RoundPicture(box, 1f);
+                p.PushRotate(turn, art.CenterX, art.Bottom);
+                p.PushSquash(sx, sy, art.CenterX, art.Bottom);
+                b.Prop(p, art.Offset(0f, -lift * art.Height));
+                p.PopTransform();
+                p.PopTransform();
+                moving = true;
+            }
+
+            p.Mark("ui.home.bubble.label");
+            p.Picture("ui.home.bubble.label." + tag, label, (w, h) => UiRaster.BubbleLabel(w, h, color, ring));
+            RoundLabelText(p, label, b.Timer ?? b.Label, b.Timer != null, color, ring);
+
+            if (b.Key == "daily" && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
+            {
+                PromoSeal(p, HomeBubbles.Seal(disc), !app.Meta.DailyReward.CanClaim);
+            }
+
+            p.PopTransform();
+            p.Hit(Kit.Touch(p, box), b.Open);
+            return moving;
+        }
+
+        /// <summary>A round bubble's label text: cream letters in an outline of the bubble's deep colour; a timer after a stopwatch.</summary>
+        private static void RoundLabelText(IPainter p, Box label, string text, bool timer, Rgba color, BubbleRing ring)
+        {
+            Box content = label.Inset(label.Height * (ring == BubbleRing.MenuGold ? 0.2f : 0.16f));
+            Rgba outline = ring == BubbleRing.Cream ? UiRaster.BubbleInk(color) : UiRaster.Vivid(color.Darken(0.62f), 1.2f);
+            var look = new TextLook(C.TextOnColor, C.CreamFace, outline, 0.09f, 0.035f, 0.2f);
+            float scale = content.Height * .86f / p.U(NavigationSkin.Title.Size);
+            if (timer)
+            {
+                float icon = content.Height * 0.95f;
+                float width = p.MeasureText(text, NavigationSkin.Title) * scale;
+                float total = Math.Min(content.Width, icon + (icon * 0.12f) + width);
+                Box watch = Box.FromCenter(content.CenterX - (total / 2f) + (icon / 2f), content.CenterY, icon, icon);
+                p.Mark("ui.offer.timer");
+                p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
+                Box rest = new Box(watch.Right + (icon * 0.12f), content.Top, content.CenterX + (total / 2f), content.Bottom);
+                p.Text(text, rest.CenterX, rest.CenterY, NavigationSkin.Title, look.FillTop, rest.Width, scale, look);
+                return;
+            }
+
+            p.Text(text, content.CenterX, content.CenterY, NavigationSkin.Title, look.FillTop, content.Width, scale, look);
+        }
+
+        /// <summary>
+        /// A bubble's plank: the pages' title sign (<see cref="Kit.WoodSign"/>), its label in the title's letters; a timer's
+        /// time left after a small stopwatch (<paramref name="timer"/>).
+        /// </summary>
+        private static void BubbleSign(IPainter p, Box plank, string label, bool timer = false)
+        {
+            Box content;
+            if (Kit.HasSkin(p, SkinSlices.Plank))
+            {
+                // The owner's smooth plank (the 9-slice experiment of 2026-12-13), a little taller than the sign's box.
+                p.Mark("ui.skin.plank");
+                Box board = Box.FromCenter(plank.CenterX, plank.CenterY - (plank.Height * 0.08f), plank.Width * 0.95f, plank.Height * 1.15f);
+                content = Kit.Skin(p, SkinSlices.Plank, board);
+            }
+            else if (!timer)
             {
                 Kit.WoodSign(p, plank, label, T.Title);
                 return;
             }
+            else
+            {
+                Kit.WoodSign(p, plank, string.Empty, T.Title);
+                content = plank.Inset(plank.Height * 0.2f);
+            }
 
-            // The owner's smooth plank (the 9-slice experiment of 2026-12-13), a little taller than the sign's box.
-            p.Mark("ui.skin.plank");
-            Box board = Box.FromCenter(plank.CenterX, plank.CenterY - (plank.Height * 0.08f), plank.Width * 0.95f, plank.Height * 1.15f);
-            Box content = Kit.Skin(p, SkinSlices.Plank, board);
             TextLook look = NavigationSkin.TitleLetters;
+            if (timer)
+            {
+                float icon = content.Height * 0.86f;
+                float width = p.MeasureText(label, NavigationSkin.Title) * (content.Height * .74f / p.U(NavigationSkin.Title.Size));
+                float total = Math.Min(content.Width, icon + (icon * 0.15f) + width);
+                Box watch = Box.FromCenter(content.CenterX - (total / 2f) + (icon / 2f), content.CenterY, icon, icon);
+                p.Mark("ui.offer.timer");
+                p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
+                Box text = new Box(watch.Right + (icon * 0.15f), content.Top, content.CenterX + (total / 2f), content.Bottom);
+                p.Text(label, text.CenterX, text.CenterY, NavigationSkin.Title, look.FillTop, text.Width, content.Height * .74f / p.U(NavigationSkin.Title.Size), look);
+                return;
+            }
+
             p.Text(label, content.CenterX, content.CenterY, NavigationSkin.Title, look.FillTop, content.Width, content.Height * .78f / p.U(NavigationSkin.Title.Size), look);
         }
 

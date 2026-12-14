@@ -962,7 +962,7 @@ namespace Bloomlings.Playtest.Design
             // The reference layout (spec 005 FR-020, contracts/look.md §6.1): the top bar, the board wide in its stone
             // border on the lawn, the thin entry strip of lawn under it, and one parchment tray to the bottom of the
             // screen with the slots, the boosters and the columns of pods.
-            ReferenceGameplayRegions r = Regions(p, hasBoosters, badge.HasValue);
+            ReferenceGameplayRegions r = Regions(p, hasBoosters, false);
             DesignApp.DrawBackdrop(p, BackdropScene.Gameplay, Level);
 
             // Top bar (spec 005 §3.3, §6.1): the cream Pause button in its wood rim, the level on a wide wooden sign with
@@ -972,15 +972,9 @@ namespace Bloomlings.Playtest.Design
             Box pause = r.Pause;
             Kit.RoundButton(p, pause.CenterX, pause.CenterY, pause.Height, "ui.pause", openPause);
             p.Mark("ui.pause");
-            Kit.LevelPill(p, r.Sign, PlaytestText.F("common.level", NumberText.Group(Level)), Session.Definition.Difficulty.Class == DifficultyClass.SuperHard && badge.HasValue);
+            Kit.LevelPill(p, r.Sign, PlaytestText.F("common.level", NumberText.Group(Level)), RoundPainter.Tone(Session.Definition.Difficulty.Class, badge.HasValue));
             Box speed = r.Speed;
             Kit.SpeedPill(p, speed, Animator.Speed > 1f, ToggleSpeed);
-            if (badge.HasValue)
-            {
-                // HARD or SUPER HARD under the sign.
-                Kit.Badge(p, r.Badge, badge.Value.Text, badge.Value.Color, badge.Value.Slot);
-            }
-
             BoardLayout board = r.FitBoard(view.Width, view.Height);
             FxSlots = r.Slots;
             BoardPainter.Draw(p, board, this);

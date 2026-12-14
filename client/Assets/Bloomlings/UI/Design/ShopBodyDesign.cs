@@ -104,20 +104,10 @@ namespace Bloomlings.Client.UI.Design
             "boost-bloom_burst" => (1, 1),
             _ => null,
         };
-        public static string ResourceName(string name) => name.StartsWith("meta-",StringComparison.Ordinal) ? MetaScreenArt.Resource("shop/"+name) : name.StartsWith("profile-frame-",StringComparison.Ordinal) ? "profile-frames-v1" : name.StartsWith("accessory-", StringComparison.Ordinal) ? "catalog-accessories-v1" : name.StartsWith("catalog-", StringComparison.Ordinal) ? "catalog-frames-v1" : name.StartsWith("boost-", StringComparison.Ordinal) ? "booster-atlas-v2" : name == "background" || name.StartsWith("price-button",StringComparison.Ordinal) || name == "hero-card-v2" || name == "noads-basket-v2" || name == "profile-gold-v1" || name == "profile-showcase-v1" || name == "profile-leaf-v1" ? name : "offer-atlas";
-        public static (int Left, int Top, int Width, int Height) BoosterCrop(string name, int width, int height)
-        {
-            // Opaque subject bounds (alpha >= 160) plus 3 pixels; all icons center their artwork, not the atlas cell.
-            Box crop = name switch
-            {
-                "boost-extra_slot" => new Box(46, 51, 592, 593),
-                "boost-shuffle" => new Box(33, 52, 583, 597),
-                "boost-return" => new Box(47, 29, 583, 560),
-                "boost-bloom_burst" => new Box(12, 25, 585, 550),
-                _ => new Box(0, 0, 627, 627),
-            };
-            return ((int)(crop.Left * width / 627), (int)(crop.Top * height / 627), (int)(crop.Width * width / 627), (int)(crop.Height * height / 627));
-        }
+        public static string ResourceName(string name) => name.StartsWith("meta-",StringComparison.Ordinal) ? MetaScreenArt.Resource("shop/"+name) : name.StartsWith("profile-frame-",StringComparison.Ordinal) ? "profile-frames-v1" : name.StartsWith("accessory-", StringComparison.Ordinal) ? "catalog-accessories-v1" : name.StartsWith("catalog-", StringComparison.Ordinal) ? "catalog-frames-v1" : name.StartsWith("boost-", StringComparison.Ordinal) ? "booster-atlas-v3" : name == "background" || name.StartsWith("price-button",StringComparison.Ordinal) || name == "hero-card-v2" || name == "noads-basket-v2" || name == "profile-gold-v1" || name == "profile-showcase-v1" || name == "profile-leaf-v1" ? name : "offer-atlas";
+        /// <summary>A booster's crop in its cell of the sheet: the whole cell, since the owner's icons of 2026-12-14 are cut and
+        /// centred square (<c>tools/navigation/boosters_2026_12_14.py</c>).</summary>
+        public static (int Left, int Top, int Width, int Height) BoosterCrop(string name, int width, int height) => (0, 0, width, height);
         public static (int Column, int Row)? AtlasCell(string name) => name switch
         {
             "hero" => (0, 0),
@@ -142,7 +132,9 @@ namespace Bloomlings.Client.UI.Design
             return ((int)(crop.Left * width / 512), (int)(crop.Top * height / 512), (int)(crop.Width * width / 512), (int)(crop.Height * height / 512));
         }
 
-        public static List<ShopVisual> Build(Box area, Func<string, string> text, Func<string, bool> visible, Func<BoosterKind, int> boosterPrice, Func<BoosterKind, bool> unlocked)
+        /// <summary>The Packs tab's cards; no booster purchases since the owner's word of 2026-12-14 ("remove buying boosters
+        /// from the shop"): boosters come from the bundles, milestones, the Daily Reward and the level's own offers.</summary>
+        public static List<ShopVisual> Build(Box area, Func<string, string> text, Func<string, bool> visible)
         {
             var nodes = new List<ShopVisual>();
             float w = area.Width;
@@ -167,7 +159,6 @@ namespace Bloomlings.Client.UI.Design
                 Box coins = Next(0.53f);
                 for (int i = 0; i < 2; i++) Currency(nodes, new Box(coins.Left + i * (cw + gap), coins.Top, coins.Left + i * (cw + gap) + cw, coins.Bottom), Offers[6 + row * 2 + i], visible);
             }
-            Boosters(nodes, Next(0.82f), boosterPrice, unlocked);
             return nodes;
         }
 
@@ -178,6 +169,18 @@ namespace Bloomlings.Client.UI.Design
         /// folder, for the six coin packs since the switch to Coins.
         /// </summary>
         public static string CoinPack(int size) => "decor/shop-coins-" + size;
+
+        /// <summary>
+        /// A coin pack's picture box, growing with the pack (the owner, 2026-12-13: "the coins are too big when there are few,
+        /// make them grow"): pack 1 at 55% of the card's art box, pack 6 at all of it, standing on the box's bottom.
+        /// </summary>
+        public static Box CoinArt(Box box, string art)
+        {
+            const string prefix = "decor/shop-coins-";
+            if (!art.StartsWith(prefix, StringComparison.Ordinal) || !int.TryParse(art.Substring(prefix.Length), out int size)) return box;
+            float k = 0.55f + (0.09f * (Math.Max(1, Math.Min(6, size)) - 1));
+            return new Box(box.CenterX - (box.Width * k / 2f), box.Bottom - (box.Height * k), box.CenterX + (box.Width * k / 2f), box.Bottom);
+        }
 
         /// <summary>A shop picture: the shop's atlas art by its name, or a Decor picture when the name is a <c>decor/</c> path.</summary>
         private static void Art(List<ShopVisual> n, Box b, string art) => n.Add(new ShopVisual(ShopVisualKind.Sprite, b, art.StartsWith("decor/", StringComparison.Ordinal) ? art : "shop/" + art));
@@ -240,7 +243,7 @@ namespace Bloomlings.Client.UI.Design
         {
             if (!visible(o.Id)) return;
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: ShopGroup.Petals));
-            Art(n, In(b, 0.04f, 0.045f, 0.96f, 0.66f), o.Art);
+            Art(n, CoinArt(In(b, 0.04f, 0.045f, 0.96f, 0.66f), o.Art), o.Art);
             if (o.ValuePercent > 0) Label(n, In(b, 0.62f, 0.015f, 0.96f, 0.125f), "+" + o.ValuePercent + "%", Small);
             Label(n, In(b, 0.025f, 0.54f, 0.975f, 0.70f), NumberText.Group(o.Petals), Amount);
             Buy(n, In(b, 0.08f, 0.72f, 0.92f, 0.97f), o.Price, o.Id);
@@ -281,22 +284,6 @@ namespace Bloomlings.Client.UI.Design
                 Label(n, count, "×" + counts[i], Count);
             }
         }
-        private static void Boosters(List<ShopVisual> n, Box b, Func<BoosterKind, int> price, Func<BoosterKind, bool> unlocked)
-        {
-            string[] ids = { "extra_slot", "shuffle", "return", "bloom_burst" };
-            for (int i = 0; i < 4; i++)
-            {
-                BoosterKind kind = (BoosterKind)i;
-                if (!unlocked(kind)) continue;
-                float x=(i%2)*.51f,y=(i/2)*.52f;
-                Box cell = In(b, x, y, x+.49f, y+.48f);
-                n.Add(new ShopVisual(ShopVisualKind.Card, cell, Group: ShopGroup.Boosters));
-                n.Add(new ShopVisual(ShopVisualKind.Sprite, In(cell, 0.20f, 0.02f, 0.80f, 0.51f), "shop/boost-" + ids[i]));
-                Label(n, In(cell, 0.20f, 0.43f, 0.80f, 0.63f), "×" + (i == 3 ? 1 : 3), Count);
-                n.Add(new ShopVisual(ShopVisualKind.Button, In(cell, 0.07f, 0.635f, 0.93f, 0.965f), NumberText.Group(price(kind)), "booster_" + kind, Price, Dark: true));
-            }
-        }
-
         public static byte[] Surface(ShopVisualKind kind, int w, int h, ShopGroup group = ShopGroup.Bundles) => kind switch
         {
             ShopVisualKind.Button => UiRaster.ButtonFace(w, h, Green, 0.38f, true),

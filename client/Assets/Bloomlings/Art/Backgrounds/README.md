@@ -39,3 +39,5 @@ Generation provenance and original output hashes: `tools/artgen/models/garden-ba
 Additional gameplay scenes: `gameplay-fern` (Fern Glade, L250) and `gameplay-willow` (Willow Brook, L300). The nine themes rotate every 50 levels from L100: Pear Garden joins at L350, Citrus Grove at L400, Plum Garden at L450, and Daylight returns at L500. All additional scenes use the existing source/finish pipeline and quiet Shop palette.
 
 Fruit garden source records: `tools/artgen/models/fruit-backgrounds-2026-10-15.md`. The same JPEG dimensions and finishing apply.
+
+Home mockup garden (the owner, 2026-12-14): `home-garden.jpg` is the owner's picture sent in the chat with the Home mockup (PNG 941 × 1672, SHA-256 `4597ce3cb4f62684a7170448520ed46b3cbd2b6e54acc759bf93f94443855ffd`), saved as JPEG (quality 90, SHA-256 `d2105096544b1f7bba2ffcdefa988e7e8bf0f5e7830698c402f4a1c596e6e17b`) in `tools/heroanim/backgrounds/` and shown as delivered (`backdrops.mjs`: no blur, no dimming). Only the playtest's mockup Home draws it.

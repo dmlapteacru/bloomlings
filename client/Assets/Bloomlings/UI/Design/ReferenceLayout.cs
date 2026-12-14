@@ -525,14 +525,15 @@ namespace Bloomlings.Client.UI.Design
         public const float PlayLabelShare = 0.5f;
 
         /// <summary>
-        /// Play's height, as a share of the safe height, and the least it shrinks to: the reference's 0.15 and 0.11
+        /// Play's height, as a share of the safe height, and the least it shrinks to: the reference's 0.15 and 0.11, a tenth less
+        /// since the owner's word of 2026-12-13 ("a little smaller"),
         /// with the larger owner-approved floral face, as its width (<see cref="PlayWidthShare"/>, of W).
         /// </summary>
-        public const float PlayShare = 0.15f;
+        public const float PlayShare = 0.135f;
 
-        public const float PlayMinShare = 0.11f;
+        public const float PlayMinShare = 0.10f;
 
-        public const float PlayWidthShare = 0.78f;
+        public const float PlayWidthShare = 0.70f;
 
         /// <summary>
         /// The level plaque's height and the gap between it and Play, as shares of the safe height, and its width as a share
@@ -585,7 +586,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The bands in their screen order.</summary>
         public IReadOnlyList<(string Name, Box Box)> Ordered => new[]
         {
-            ("Header", Header), ("Logo", Logo), ("Plaque", Plaque), ("Play", Play), ("Teaser", Teaser),
+            ("Header", Header), ("Logo", Logo), ("Plaque", Plaque), ("Play", Play), ("Teaser", HomeLook.ShowsTeaser ? Teaser : new Box(Teaser.Left, Play.Bottom, Teaser.Right, Play.Bottom)),
         };
 
         /// <summary>Everything a finger can press (the bottom menu's places are its own, <see cref="BottomNavRegions.Buttons"/>).</summary>
@@ -1229,7 +1230,8 @@ namespace Bloomlings.Client.UI.Design
             float rowCenter = limit - (rowHeight / 2f) - .012f*w;
             var teaser = new Box(safe.CenterX - (0.275f * w), rowCenter - (rowHeight / 2f), safe.CenterX + (0.275f * w), rowCenter + (rowHeight / 2f));
             var free = new Box(teaser.Right + (0.02f * w), teaser.Top, safe.Right - (0.02f * w), teaser.Bottom);
-            float playBottom = rowCenter - (rowHeight / 2f) - .016f*w;
+            // Without the teaser (the owner removed it on 2026-12-13) Play and the plaque come down into its row.
+            float playBottom = HomeLook.ShowsTeaser ? rowCenter - (rowHeight / 2f) - .016f*w : limit - (touch / 2f) - (.02f * w);
             float plaqueHeight = ReferenceHomeRegions.PlaqueShare * h;
             float gap = ReferenceHomeRegions.PlaqueGapShare * h;
             float room = playBottom - gap - plaqueHeight - Y(ReferenceHomeRegions.PlaqueFloorShare);
@@ -1238,6 +1240,14 @@ namespace Bloomlings.Client.UI.Design
             float plaqueHalf = ReferenceHomeRegions.PlaqueWidthShare * w / 2f;
             var play = new Box(safe.CenterX - playHalf, playBottom - playHeight, safe.CenterX + playHalf, playBottom);
             var plaque = new Box(safe.CenterX - plaqueHalf, play.Top - gap - plaqueHeight, safe.CenterX + plaqueHalf, play.Top - gap);
+            if (!HomeLook.ShowsTeaser)
+            {
+                // No teaser row: its box shrinks to nothing on the limit, and the free booster stands right of the plaque.
+                teaser = new Box(safe.CenterX, limit, safe.CenterX, limit);
+                float freeHeight = Math.Max(plaque.Height, touch);
+                free = new Box(plaque.Right + (0.03f * w), plaque.Bottom - freeHeight, safe.Right - (0.02f * w), plaque.Bottom);
+            }
+
             var diorama = new Box(safe.Left, Y(0.22f), safe.Right, Y(0.7f));
             return new ReferenceHomeRegions(safe, w, settings, petals, avatar, logo, diorama, daily, plaque, play, teaser, free, navTop, noAds, dailyReward);
         }

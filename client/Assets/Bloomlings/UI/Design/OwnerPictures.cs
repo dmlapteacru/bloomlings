@@ -40,6 +40,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>B1: the Home garden diorama, without the heroes.</summary>
         public const string Home = "home";
 
+        /// <summary>
+        /// The owner's garden of the Home mockup (2026-12-14): a lawn with a stone path, a stone cottage and an arch; the
+        /// playtest's mockup Home draws it in the Home slot, the terrace (<see cref="Home"/>) stays for the other looks.
+        /// </summary>
+        public const string HomeGarden = "home-garden";
+
         /// <summary>B6: the splash garden.</summary>
         public const string Splash = "splash";
 
@@ -78,6 +84,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The owner's red round close of every popup (2026-12-12), in the Decor folder; the drawn one stands in.</summary>
         public const string CloseRound = "close-round";
+
+        /// <summary>The owner's green round check of 2026-12-14 (every check badge), in the Decor folder; the drawn ball stands in.</summary>
+        public const string CheckRound = "check-round";
 
         /// <summary>The owner's blue round info button (2026-12-12), in the Decor folder: kept for a later info place, drawn nowhere yet.</summary>
         public const string InfoRound = "info-round";
@@ -199,6 +208,7 @@ namespace Bloomlings.Client.UI.Design
         public static string SlotOf(string picture) => picture switch
         {
             Home => "bg.home",
+            HomeGarden => "bg.home",
             Splash => "bg.splash",
             Wardrobe => "bg.wardrobe",
             Profile => "bg.profile",
@@ -212,6 +222,7 @@ namespace Bloomlings.Client.UI.Design
             ButtonLeaves => "ui.deco.garden",
             LogoLeaves => "ui.logo.wood",
             CloseRound => "ui.close.round",
+            CheckRound => "ui.check.round",
             OfferLook.FramePicture => "ui.offer.card",
             OfferLook.SignPicture => "ui.offer.banner",
             OfferLook.ScenePicture => "ui.offer.ground",

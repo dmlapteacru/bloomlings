@@ -31,10 +31,9 @@ export const finish = { blur: 3 / 1080, dim: 0.86 };
 /** Per-image finish switches; Home is kept as authored, other gardens retain their slight blur and dimming. */
 export const pictures = [
   { name: 'home.jpg', blur: false, dim: false },
-  { name: 'home-fountain-back.png', blur: false, dim: false },
-  { name: 'home-lotus.png', blur: false, dim: false },
-  { name: 'home-fountain-front.png', blur: false, dim: false },
   { name: 'home-shadow.png', blur: false, dim: false },
+  // The owner's garden of the Home mockup (2026-12-14), as delivered: the playtest's mockup Home draws it.
+  { name: 'home-garden.jpg', blur: false, dim: false },
   { name: 'gameplay-daylight.jpg', blur: true, dim: true },
   { name: 'gameplay-pond.jpg', blur: true, dim: true },
   { name: 'gameplay-orchard.jpg', blur: true, dim: true },

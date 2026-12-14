@@ -161,5 +161,48 @@ to crimson, the green face 20% darker, the gold rim a lighter red with its highl
 
 "The Play button needs to be a bit darker." `play-reference-v3.png` (1961×802 RGBA, the same canvas, crop and nine-slice as
 `play-reference-v2.png`, which stays) is v2 with its green (the face and the leaves) 14% darker and 4% richer, the white
-flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is upright and more volumetric (the looks tried in
+flowers and their hearts kept, by `tools/navigation/darker_play.py`. Its label is upright, raised a little (`PlayTextLift`), and more volumetric (the looks tried in
 `PrimaryActionDesign.PlayVolumes`; a back lean was tried and dropped: "straight vertically"). SHA-256 `e301a5172eb47fc16a2ab6437106786a6dbf4ea6bab17f347314ade9bb3af468`.
+
+## Hard and Super Hard colours (the owner, 2026-12-13)
+
+"During Hard and Super Hard levels the Play button turns red and purple" (later: "the button always green, the Level
+plaque on Home recoloured as in the level"), and in the level "remove the hard / super hard
+labels and recolour the level plaque at the top in the same colours". All on their sources' canvases, crops and nine-slices:
+
+- `level-sign-v2-hard.png` / `-superhard.png` (2172×724): only the wood turned red / purple, the leaves and flowers kept
+  (`tools/navigation/hard_level_sign.py`). SHA-256 `87d9ca56765cfd1fd5546b30befd35b3f9182db0c6bece9c47cfb6e3a5a68c07` / `06a410a6ce9ef38dc26e24c3e306a0b6b03d989244ad4094d05b9194d912eaa1`.
+
+## Play from the owner's parts (the owner, 2026-12-13)
+
+"Here is the button on its own, so it is easier to recolour, and the flowers with the leaves": the owner's three pictures
+(transparent WebP, trimmed to PNG in `tools/navigation/play-parts/`: `button.png`, `leaves.png`, `flowers.png` with the big
+and the small daisy) composed by `tools/navigation/compose_play.py` on play-reference-v2's canvas (1961×802; the same runtime
+crop (18,79)-(1942,715) and nine-slice 25% / 30%): the leaves behind the button's ends, the button 1400 px wide, the big
+daisy over its left end and the small one low at its right. Only the button is toned, 9% darker (`play-reference-v4.png`; 14% first, then "a tiny bit lighter"); Play stays green on every level (the owner: "the button
+always green, the Level plaque on Home recoloured as in the level"), so its red and purple tries are removed. SHA-256 `40c89e02a600a6c36f44e52cc8b834448a97cd99eafbc4a904078d3bf8361261`. The earlier whole-picture recolours (`play-reference-v3-hard/-superhard`) are removed.
+
+## The bottom menu of the owner's Home mockup (2026-12-14)
+
+The owner's pictures sent with the Home mockup, cut to their alpha box and resized by `tools/navigation/mock_home_2026_12_14.py`;
+`GameNavigationDesign` draws the plate in nine slices with its round ends whole (`NavBorders`), the tile with its leaves whole.
+They replace `red-console-v2.png` and `wood-selected-v1.png` in both builds (those stay for comparison).
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `wood-bar-v2.png` | the bottom menu's plate: the wooden pill (as `Decor/ui9-pill-wood.png`; the owner's sharper picture of 2026-12-14, "to improve the quality") | 2048 × 768 `486e2624192c627372254c00bae9afc58f8dfeff7f08f2f5fefb31893aa4ea77` | (22, 194)–(2024, 533), not resized | 2002 × 339 | `05919dbe5ab4fac4a9b37311d42f1d6d9838a035c06101aee719f9b9e6c23762` |
+| `green-tile-v1.png` | the bottom menu's selected tile: green with two leaves in a cream rim | 1254 × 1254 `332becc5ae8b6e1ef7a3c9aa30c9e36b3984b24cfcfb760a400e24ef9dd557cb` | 512 × 392 | `a370808b541e351b19c96da0266e377063755ab63b996a522e4c5104a4b3388e` |
+
+## The owner's buttons — 2026-12-14
+
+Five pictures the owner sent in the chat on 2026-12-14 with "change the buttons" (the owner's own art). Each derivative is
+cut by `tools/navigation/buttons_2026_12_14.py`: alpha of 20 or less cleared, cut to its alpha box, padded to a square with a
+2% margin and resized with Lanczos to 512 px, PNG32; no other change.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `plus-v3.png` | the Coins' plus (`GameNavigationDesign.Plus`): a green round button with a white plus | 1254² PNG `60222e9e607c46f415fcd7cc6a63c70c5a3a931d02ad195d92338df72e6c8461` | 512 × 512 | `7f2afa3123dfc2d4b784c04dfe276595d9cfe492fb30373b1079ce0bfacbfb65` |
+| `control-settings-v4.png` | Settings (`ui.settings`): a blue rounded square with a white gear | 1254² PNG `9ee01766a3d4f285f0c1606a7756df3dde15ec0bc8368f5230b6d4dcb87231d2` | 512 × 512 | `5d6943813dcc5003fce21a96be757eacc95c6f4cf68eef437eee60970aa6fa2a` |
+| `control-back-v4.png` | back (`ui.back`): a blue rounded square with a cream arrow | 1254² PNG `b9bcbe5e6b5d2bba06413490f2c3487427486402d2640ac29a0a9226faba0a79` | 512 × 512 | `990a64a05baba53251cd6863a16af68de2921a02f247732d38d36e2d95a19b92` |
+
+The close and the check are in `client/Assets/Bloomlings/Art/Decor/SOURCE.md`. Pause keeps its atlas crop.

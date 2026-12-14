@@ -12,10 +12,10 @@
       "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
     },
     {
-      "path": "booster-atlas-v2.png",
-      "width": 1254,
-      "height": 1254,
-      "sha256": "2db060ddb07b1d1e718e8223012acddad12246d031d3c064d878bfcac83dd86b",
+      "path": "booster-atlas-v3.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "1755a98e197cf294d42044d1ba81b943df4866213dadaa08556eb78105596ab5",
       "slot": "ui.shop.illustrations",
       "source": "owner",
       "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
@@ -132,7 +132,7 @@
       "path": "price-button-tile.png",
       "width": 2204,
       "height": 713,
-      "sha256": "dbb3c9528027486b53f653bce9fa58fee0c8b57c0240d47ded56b3fea2b041a6",
+      "sha256": "95760a0609e61ba677ec2ae836c2c93ca92e40f95f5b2144f5621fd42814256d",
       "slot": "ui.shop.button",
       "source": "owner",
       "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"

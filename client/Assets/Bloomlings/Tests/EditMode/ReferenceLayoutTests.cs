@@ -613,7 +613,14 @@ namespace Bloomlings.Client.Tests
                     Assert.That(r.Teaser.Bottom, Is.LessThanOrEqualTo(limit + 0.5f), at + ": the teaser above the bottom menu and the reserve");
                     Assert.That(TouchBox(r.FreeBooster, touch).Bottom, Is.LessThanOrEqualTo(limit + 0.5f), at + ": the free booster's touch box above them");
                     Assert.That(r.Play.Bottom, Is.LessThan(limit - (touch / 2f)), at + ": Play ends above the medallion's top with a gap");
-                    Assert.That(r.Play.Bottom, Is.LessThanOrEqualTo(TouchBox(r.FreeBooster, touch).Top + 0.5f), at + ": Play clear of the free booster's touch box");
+                    if (HomeLook.ShowsTeaser)
+                    {
+                        Assert.That(r.Play.Bottom, Is.LessThanOrEqualTo(TouchBox(r.FreeBooster, touch).Top + 0.5f), at + ": Play clear of the free booster's touch box");
+                    }
+                    else
+                    {
+                        Assert.That(TouchBox(r.FreeBooster, touch).Bottom, Is.LessThanOrEqualTo(r.Play.Top + 0.5f), at + ": the free booster beside the plaque, clear of Play");
+                    }
                     Assert.That(r.Diorama.Top, Is.GreaterThanOrEqualTo(r.Logo.Bottom), at);
                     Assert.That(r.Plaque.Top, Is.LessThan(r.Diorama.Bottom), at + ": the plaque stands at the diorama's foot");
                     Assert.That(r.Play.Width, Is.EqualTo(ReferenceHomeRegions.PlayWidthShare * r.W).Within(0.5f), at);
@@ -670,11 +677,11 @@ namespace Bloomlings.Client.Tests
             NavPlace[][] sets =
             {
                 new[] { NavPlace.Home },
-                new[] { NavPlace.Home, NavPlace.Leaderboard },
-                new[] { NavPlace.Shop, NavPlace.Home, NavPlace.Leaderboard },
-                new[] { NavPlace.Shop, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album },
-                new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard },
-                new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album },
+                new[] { NavPlace.Leaderboard, NavPlace.Home },
+                new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home },
+                new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album },
+                new[] { NavPlace.Shop, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe },
+                new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe },
             };
             foreach ((float w, float h, Insets insets) in Phones())
             {
@@ -785,7 +792,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheBottomMenu_ShowsEveryPlaceAlways_AndKnowsWhichAreOpenAndFromWhichLevel()
         {
-            Assert.That(BottomNav.Order, Is.EqualTo(new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album }));
+            Assert.That(BottomNav.Order, Is.EqualTo(new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe }));
 
             // Which places are open: Home and the Wardrobe's coming-soon page always; each other with its feature.
             foreach (NavPlace place in BottomNav.Order)
