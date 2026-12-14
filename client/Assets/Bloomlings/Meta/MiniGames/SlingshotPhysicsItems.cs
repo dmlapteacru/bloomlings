@@ -255,7 +255,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         private static readonly PhysicsItemSpec[] Specs =
         {
             // kind, code, material, shape, fall, width, height, detail, density, friction, restitution, angular damping
-            // (plan §4.6's table: mass = density x the collider's area in cells squared).
+            // (plan §4.6's table: mass = density x the collider's area in cells squared; the mossy stone's angular damping is 3,
+            // not the table's 0.4-0.5, so a struck slab or boulder tilts and slides like heavy stone rather than cartwheeling).
             new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.78f, 0.08f, 1.2f, 0.45f, 0.05f, 0.3f),
             new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.38f, 1.14f, 0.17f, 1.5f, 0.35f, 0.05f, 0.2f),
             new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.44f, 0.36f, 1.7f, 0.4f, 0.05f, 0.3f),
@@ -273,9 +274,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             new PhysicsItemSpec(PhysicsItemKind.Ball, 'm', PhysicsMaterial.Rubber, PhysicsShape.Circle, PhysicsFall.Bouncer, 0.48f, 0.48f, 0f, 1.4f, 0.8f, 0.45f, 1f),
             new PhysicsItemSpec(PhysicsItemKind.Yarn, 'y', PhysicsMaterial.Wool, PhysicsShape.Circle, PhysicsFall.Roller, 0.52f, 0.52f, 0f, 1f, 1f, 0f, 1.6f),
             new PhysicsItemSpec(PhysicsItemKind.Boot, 's', PhysicsMaterial.Rubber, PhysicsShape.Boot, PhysicsFall.Tippy, 0.66f, 0.84f, 0.38f, 1.2f, 1f, 0.25f, 0.4f),
-            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, SlabHeight, 0.06f, 3f, 0.9f, 0f, 0.4f),
-            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 3f, 0.9f, 0f, 0.4f),
-            new PhysicsItemSpec(PhysicsItemKind.Boulder, 'o', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Crusher, 0.86f, 0.6f, 0.12f, 3.2f, 0.9f, 0f, 0.5f),
+            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, SlabHeight, 0.06f, 3f, 0.9f, 0f, 3f),
+            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 3f, 0.9f, 0f, 3f),
+            new PhysicsItemSpec(PhysicsItemKind.Boulder, 'o', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Crusher, 0.86f, 0.6f, 0.12f, 3.2f, 0.9f, 0f, 3f),
         };
 
         /// <summary>Every kind, in the enum's order.</summary>
@@ -406,17 +407,35 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// The six stages (placeholders until the stage design of plan §4.6 lands): one new class a stage, the goal an empty
-        /// table. A dot is an empty cell.
+        /// The six stages (the "edges" design of 2026-12-14): everything stands near an end of the table, so a strike sends it
+        /// outwards and off (the acorn comes from under the table's middle); the middle stays clear or low. Each stage is a stack
+        /// on each end column, a mossy post or the boulder at its foot (the rollers and the boot of stages 4 and 5 wait low on the
+        /// table by them), so a strike on the foot knocks the whole stack over the end or out from under its load, and glass and
+        /// porcelain over it shatter where they land; what never breaks (and the cracked) lands near the end, where one more
+        /// strike knocks it off. One new class a stage (plan §4.6): glass and mossy stone, then porcelain and clay, the first tin
+        /// can, crate and plank, everything that rolls, the boulder, birdhouse, watering can and boot, and all of them together.
+        /// Rows top first, a dot an empty cell; no stack is over five items, so nothing leans when placed.
         /// </summary>
         public static readonly IReadOnlyList<PhysicsStage> Stages = new[]
         {
-            new PhysicsStage(new[] { "b.g.g.b", "#######", "b|ggg|b" }, SlingshotGame.Stages[0]),
-            new PhysicsStage(new[] { "u.v.c.u", "#######", ".p.p.p.", "|ugugu|" }, SlingshotGame.Stages[1]),
-            new PhysicsStage(new[] { "w.t.t.w", "#######", ".|b.b|.", ".=====.", ".|g.g|." }, SlingshotGame.Stages[2]),
-            new PhysicsStage(new[] { ".h.r.y.", ".#####.", "m|a.a|t", "#######", "|g.b.g|" }, SlingshotGame.Stages[3]),
-            new PhysicsStage(new[] { "..n.l..", ".#####.", ".|gsg|.", ".#####.", "o|b.b|t" }, SlingshotGame.Stages[4]),
-            new PhysicsStage(new[] { "hrnlcwo", "#######", ".|uas|.", ".=====.", ".|bpm|." }, SlingshotGame.Stages[5]),
+            // 1. Two garden posts: two jars under a mossy slab on the left one (when the post goes, the slab crushes the jars and
+            // lands by the end, where a last strike pushes it off); a slab, a second post and a jar on the right one.
+            new PhysicsStage(new[] { "#.....g", "g.....|", "g.....#", "|.....|" }, SlingshotGame.Stages[0]),
+
+            // 2. A jar, a cup and a flower pot on a slab on a post; a jar, a plate and a bottle on a slab on a post.
+            new PhysicsStage(new[] { "c.....b", "u.....p", "g.....g", "#.....#", "|.....|" }, SlingshotGame.Stages[1]),
+
+            // 3. A plank shelf on a post with a tin can, a plate and a vase on it; a crate on a slab with a jar and a cup on it.
+            new PhysicsStage(new[] { "v.....u", "p.....g", "t.....w", "=.....#", "|.....|" }, SlingshotGame.Stages[2]),
+
+            // 4. A ball and a ball of yarn on the posts at the ends, a keg and a honey pot on the table by them, an apple on a jar.
+            new PhysicsStage(new[] { "m.a...y", "|rg..h|" }, SlingshotGame.Stages[3]),
+
+            // 5. A birdhouse on a jar and a plate over the boulder, a watering can on a slab on a post, a boot on the table.
+            new PhysicsStage(new[] { "n......", "p.....l", "g.....#", "o...s.|" }, SlingshotGame.Stages[4]),
+
+            // 6. Everything: a post, a flower pot, a crate, a jar and a ball of yarn; the boulder, a tin can, a plate, a cup and an apple.
+            new PhysicsStage(new[] { "y.....a", "g.....u", "w.....p", "c.....t", "|.....o" }, SlingshotGame.Stages[5]),
         };
     }
 }

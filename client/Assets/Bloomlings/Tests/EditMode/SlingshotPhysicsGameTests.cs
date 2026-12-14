@@ -444,17 +444,17 @@ namespace Bloomlings.Client.Tests
         }
 
         /// <summary>
-        /// The balance's bounds (tools/slingshot-physics, 2026-12-13, the garden wall frames: simple 30, greedy 19, a new
-        /// player's bot about 29 over 40 seeds and 30 over the test's four, 3.2 to 6.2 a stage): the simple bot's total, the
-        /// casual bot's mean total over the test's four seeds, one stage's most for the simple bot (7). Physics is chaotic, so
-        /// the bounds leave room; the starting 25 acorns carry a new player through about five of the six tables, the test
-        /// button's 10 through the last.
+        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the "edges" stages, every item off the table: simple 23,
+        /// greedy 20, a new player's bot about 35 over 40 seeds and 34.8 over the test's four, 5.0 to 6.6 a stage): the simple
+        /// bot's total, the casual bot's mean total over the test's four seeds, one stage's most for the simple bot (5). Physics
+        /// is chaotic, so the bounds leave room; the starting 25 acorns carry a new player through about four of the six tables,
+        /// the test button's 10 through the last.
         /// </summary>
-        private static readonly (int Min, int Max) BudgetSimple = (24, 36);
+        private static readonly (int Min, int Max) BudgetSimple = (16, 30);
 
-        private const double BudgetCasual = 36;
+        private const double BudgetCasual = 40;
 
-        private const int BudgetStage = 9;
+        private const int BudgetStage = 7;
 
         [Test]
         public void NoAcorn_NoShot_AndOneAcornAShot()

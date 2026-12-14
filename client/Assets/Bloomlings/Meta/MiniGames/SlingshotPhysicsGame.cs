@@ -206,26 +206,31 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The impulse the struck item takes (cell × mass a second), as a speed: impulse / mass, held between
-        /// <see cref="MinStrikeSpeed"/> and <see cref="MaxStrikeSpeed"/> cells a second, so light things are knocked rather than
-        /// launched off the page and heavy ones (a slab, the boulder) still budge.
+        /// <see cref="MinStrikeSpeed"/> and <see cref="MaxStrikeSpeed"/> cells a second, so light things are knocked a cell or
+        /// three rather than launched off the page, and heavy ones (a post, a slab, the boulder) still slide or tip about a cell:
+        /// a few strikes push mossy stone near an end off the table (the goal is an empty table).
         /// </summary>
-        public const float StrikeImpulse = 3.2f, MinStrikeSpeed = 1.8f, MaxStrikeSpeed = 4.2f;
+        public const float StrikeImpulse = 4.4f, MinStrikeSpeed = 2.8f, MaxStrikeSpeed = 5.5f;
 
-        /// <summary>How much of the strike throws upwards (the acorn comes from below, into the scene); the rest shoves sideways.</summary>
-        public const float Lift = 0.35f;
+        /// <summary>
+        /// How much of the strike throws upwards (the acorn comes from below, into the scene); the rest shoves sideways, so a
+        /// struck stack's foot is knocked out rather than lifted.
+        /// </summary>
+        public const float Lift = 0.1f;
 
         /// <summary>
         /// How much of the strike goes the way the acorn flew, from the pouch to the point (the rest away from the point): a hit
-        /// right in an item's middle still shoves it, to the left on the left of the table, to the right on the right.
+        /// right in an item's middle still shoves it, to the left on the left of the table, to the right on the right, and near an
+        /// end even a hit on its outer side sends it outwards, off the table, as the shot comes from under the table's middle.
         /// </summary>
-        public const float Travel = 0.3f;
+        public const float Travel = 0.6f;
 
         /// <summary>
         /// A shot ends once everything has been calm (slower than <see cref="CalmSpeed"/>) this long and at least
         /// <see cref="MinShotSeconds"/> passed after the strike; past <see cref="CapSeconds"/> once nothing is faster than
         /// <see cref="FreezeSpeed"/>; at <see cref="HardCapSeconds"/> whatever moves.
         /// </summary>
-        public const float CalmSeconds = 0.3f, MinShotSeconds = 0.4f, CapSeconds = 4f, HardCapSeconds = 5.5f;
+        public const float CalmSeconds = 0.5f, MinShotSeconds = 0.4f, CapSeconds = 4f, HardCapSeconds = 5.5f;
 
         public const float CalmSpeed = 0.06f, FreezeSpeed = 0.8f;
 
