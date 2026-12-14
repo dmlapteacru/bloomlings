@@ -238,7 +238,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   partner says "Its linked pod isn't on top yet" and pulses it (FR-043, `PodLinks`, `UiRaster.LinkBadge`). Waiting Slots are cream
   plates holding the tile with its count below; cards are parchment; the currency is the Coins since the owner's switch of
   2026-12-13 (player texts say Coins; the symbol is the owner's coin `Icons/currency-coin.png`, `OwnerPictures.CurrencyCoin`,
-  `GardenLook.Coin`, drawn by `Kit.Petal` / `UiKit.PetalIcon`; the six coin packs show `Decor/shop-coins-1…6.png`; code
+  `GardenLook.Coin`, drawn by `Kit.Petal` / `UiKit.PetalIcon`; the six coin packs show `Decor/shop-coins-1…6.png`, the coin and the packs the owner's second set of 2026-12-14, `tools/navigation/coins_2026_12_14.py`; code
   names, save keys, Remote Config, analytics and the server still say Petals), and the pink lotus stays the game's mark
   (the loader, `Kit.Lotus`, and the lotus behind a card's title). Components are `Kit.*`
   with same-named `UiKit*` twins. The owner's backgrounds keep the colors they come with (FR-031 as changed by the owner on
@@ -284,7 +284,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   place on the green tile with leaves (`Navigation/wood-bar-v2.png`, `green-tile-v1.png`) and the owner's new icons, in the
   order Store, Leaderboard, Home, Album, Wardrobe (`BottomNav.Order`). The mockup's lives are not taken (the game has none).
   Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
-  2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`) opens the offer's card, built from the owner's pictures
+  2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`; on Home the owner's `Decor/bubble-offer-bloom-chest.png` of 2026-12-14) opens the offer's card, built from the owner's pictures
   of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
   (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
   owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor, the purchases as tiles

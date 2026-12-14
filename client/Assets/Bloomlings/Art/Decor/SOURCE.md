@@ -142,3 +142,23 @@ Twig.
 | File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|---|
 | `bubble-slingshot.png` | the Slingshot mini-game: a wooden slingshot with an acorn, leaves and a daisy | `3c94dfaa630397a33f86ad1a58c703c214a5e325e761bfac362c4cb79cd1f203` | (117, 68)–(906, 956) | 455 × 512 | `0e5832b031ce4d6f7c30a4cae20456a12c9d3839493fe4656a426dea82000575` |
+
+## The coins of 2026-12-14
+
+The owner's second set, sent in the chat on 2026-12-14 ("Замени монетки, монетки в магазине и пузырь bloom deals иконку"):
+the coin, the six coin packs (replacing those of 2026-12-13 above) and the Bloom Deals bubble's own picture. All came with
+transparent backgrounds whose glow sits in the colour channels at alpha 0; alpha of 20 or less is cleared (a rainbow
+fringe round pack 4), each is cut to its alpha box with a 6 px margin and resized with Lanczos to 256 px (the coin) or
+512 px on its long side, PNG32 (`tools/navigation/coins_2026_12_14.py`). The ninth picture, Drop on a heap of coins
+(`2e9b31443b05d3bef146920de3e4dadecfb45b33f27f9b3d9ecf7bea949008fe`), is kept out until the owner gives it a place.
+
+| File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|---|
+| `../Icons/Resources/Icons/currency-coin.png` | the Coins currency icon | 1536 × 1024 `05803a9071439429f9b14b2f3be88fd99faf8e4c7125793c3b7127e3c0ca8915` | (324, 63)–(1189, 956) | 248 × 256 | `691f93cbb3571bd711da7fcc8d5c21cce9e7b5a4bb3fe6184af84ce42d97d843` |
+| `shop-coins-1.png` | pack 1: three small stacks | 1254 × 1254 `eed2af6d5bd5bca6f6c905861c64faf79cbbc8db46e2bed13a46855d839e220f` | (98, 295)–(1153, 1012) | 512 × 348 | `9bd15cb79eed6634ef0f5e6ac6e899c992fd778baf78eb9e79dd384bc92e3385` |
+| `shop-coins-2.png` | pack 2: stacks round a big coin | 1254 × 1254 `64e1e1d3d7550f35afbe1ba8cfe7051c5867f181882841c087b94ff81fcefaff` | (55, 196)–(1199, 1109) | 512 × 409 | `dc43f59373ce9db902ecdf5bc191cfd3edd7aae6fbaf7a171d2b13a2836c8787` |
+| `shop-coins-3.png` | pack 3: a big heap | 1254 × 1254 `de6333b8246dd6d9b61cd5e4edf93a9c5476490179e1c1481343024cfa67743c` | (26, 65)–(1220, 1232) | 512 × 500 | `ca30310f0f94fc4ae9b5f62ec99d9b530494c89864b5b3086961a8a85722d1c3` |
+| `shop-coins-4.png` | pack 4: Sprig and Drop on a heap with a purple ribbon (its rainbow fringe at low alpha cleared) | 1254 × 1254 `b006c1fc91ac674b7a6de7735e294a382a6eef54d963682483bb381ff472ca9d` | (21, 55)–(1233, 1233) | 512 × 498 | `a1b5f703cb9aa758e669cecdb52c98d0d698ebcaa37abad57bd4848654af2c01` |
+| `shop-coins-5.png` | pack 5: Twig in a purple sack of coins | 1254 × 1254 `cd2b1f096e5d68242604ed1ebaa4f2c723c31bd6693cceedf5f4ab95ee17df45` | (101, 14)–(1153, 1250) | 436 × 512 | `ae49c6191a924316160909ea95eb348fbb547d11e9ba554f31d1de03d9fa9c6d` |
+| `shop-coins-6.png` | pack 6: Drop in a top hat and a red coat in an open chest of coins | 1254 × 1254 `2f02ce3cf3c3be2e2eb3d1c33b3372d763c3dd0440808669cccbc8d1baba9c09` | (21, 8)–(1204, 1249) | 488 × 512 | `d24a177a016399ca86f07c1d8b8321464d4e540e58e048d88e91bd760ab98b8a` |
+| `bubble-offer-bloom-chest.png` | Home's Bloom Deals bubble: Drop in an open chest of coins with a lotus | 1254 × 1254 `5216fe270d4e1d0d21169a28caa5808e3e9d5b3a1d65ecd012cbb064af080a95` | (61, 57)–(1187, 1223) | 494 × 512 | `574e76d792c508ee450c1cefda62d1dabdb5a3f7006bd74edaf203c314ca04db` |
