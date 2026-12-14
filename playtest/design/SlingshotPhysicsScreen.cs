@@ -189,7 +189,7 @@ namespace Bloomlings.Playtest.Design
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
                 float turn = SlingshotPhysicsLook.Degrees(item.Angle);
                 p.PushRotate(turn, box.CenterX, box.CenterY);
-                SlingshotPhysicsArt.Item(p, item.Kind, item.Hp, box, flash, turn);
+                SlingshotPhysicsArt.Item(p, item.Kind, item.Hp, box, flash, turn, item.Struck);
                 p.PopTransform();
             }
 
