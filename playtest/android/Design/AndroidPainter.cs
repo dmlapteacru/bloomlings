@@ -45,6 +45,7 @@ namespace Bloomlings.Playtest.Droid
         private readonly Typeface _regular = s_regular ??= LoadFont(false) ?? Typeface.Default!;
         private readonly Typeface _shop = s_shop ??= LoadFontResource("fonts/LilitaOne-Regular.ttf") ?? Typeface.Default!;
         private readonly RectF _rect = new RectF();
+        private readonly Android.Graphics.Path _polygon = new Android.Graphics.Path();
         private readonly Rect _source = new Rect();
         private Canvas _canvas = null!;
         private Canvas _output = null!;
@@ -285,6 +286,50 @@ namespace Bloomlings.Playtest.Droid
             paint.StrokeWidth = width;
             paint.StrokeCap = Paint.Cap.Round;
             _canvas.DrawLine(x0, y0, x1, y1, paint);
+        }
+
+        public override void FillPolygon(float[] points, int first, int count, Rgba color)
+        {
+            if (count < 3)
+            {
+                return;
+            }
+
+            Polygon(points, first, count, close: true);
+            _canvas.DrawPath(_polygon, Fill(color));
+        }
+
+        public override void StrokePolygon(float[] points, int first, int count, float width, Rgba color, bool closed = true)
+        {
+            if (count < 2)
+            {
+                return;
+            }
+
+            Polygon(points, first, count, closed);
+            Paint paint = Fill(color);
+            paint.SetStyle(Paint.Style.Stroke);
+            paint.StrokeWidth = width;
+            paint.StrokeJoin = Paint.Join.Round;
+            paint.StrokeCap = Paint.Cap.Round;
+            _canvas.DrawPath(_polygon, paint);
+        }
+
+        /// <summary>The reused path through the points (a recorded picture keeps its own copy of each path drawn).</summary>
+        private void Polygon(float[] points, int first, int count, bool close)
+        {
+            _polygon.Reset();
+            int at = first * 2;
+            _polygon.MoveTo(points[at], points[at + 1]);
+            for (int i = 1; i < count; i++)
+            {
+                _polygon.LineTo(points[at + (i * 2)], points[at + (i * 2) + 1]);
+            }
+
+            if (close)
+            {
+                _polygon.Close();
+            }
         }
 
         public override void Shape(string id, Box box, Rgba color) => DrawMask(MaskKind.Shape, id, null, box, color);

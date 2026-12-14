@@ -43,6 +43,7 @@ namespace Bloomlings.Playtest.Preview
         private SKPictureRecorder? _recorder;
         private SKCanvas? _recording;
         private readonly SKPaint _paint = new SKPaint { IsAntialias = true };
+        private readonly SKPath _polygon = new SKPath();
         private readonly int _width;
         private readonly int _height;
 
@@ -179,6 +180,7 @@ namespace Bloomlings.Playtest.Preview
         public void Dispose()
         {
             _paint.Dispose();
+            _polygon.Dispose();
             _recorder?.Dispose();
             _surface?.Dispose();
             _noDraw?.Dispose();
@@ -281,6 +283,50 @@ namespace Bloomlings.Playtest.Preview
             paint.StrokeWidth = width;
             paint.StrokeCap = SKStrokeCap.Round;
             Canvas.DrawLine(x0, y0, x1, y1, paint);
+        }
+
+        public override void FillPolygon(float[] points, int first, int count, Rgba color)
+        {
+            if (count < 3)
+            {
+                return;
+            }
+
+            Polygon(points, first, count, close: true);
+            Canvas.DrawPath(_polygon, Fill(color));
+        }
+
+        public override void StrokePolygon(float[] points, int first, int count, float width, Rgba color, bool closed = true)
+        {
+            if (count < 2)
+            {
+                return;
+            }
+
+            Polygon(points, first, count, closed);
+            SKPaint paint = Fill(color);
+            paint.Style = SKPaintStyle.Stroke;
+            paint.StrokeWidth = width;
+            paint.StrokeJoin = SKStrokeJoin.Round;
+            paint.StrokeCap = SKStrokeCap.Round;
+            Canvas.DrawPath(_polygon, paint);
+        }
+
+        /// <summary>The reused path through the points (the recording keeps its own copy of each path drawn).</summary>
+        private void Polygon(float[] points, int first, int count, bool close)
+        {
+            _polygon.Reset();
+            int at = first * 2;
+            _polygon.MoveTo(points[at], points[at + 1]);
+            for (int i = 1; i < count; i++)
+            {
+                _polygon.LineTo(points[at + (i * 2)], points[at + (i * 2) + 1]);
+            }
+
+            if (close)
+            {
+                _polygon.Close();
+            }
         }
 
         public override void Shape(string id, Box box, Rgba color)

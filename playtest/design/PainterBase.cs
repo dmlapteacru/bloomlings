@@ -569,6 +569,10 @@ namespace Bloomlings.Playtest.Design
 
         public abstract void Line(float x0, float y0, float x1, float y1, float width, Rgba color);
 
+        public abstract void FillPolygon(float[] points, int first, int count, Rgba color);
+
+        public abstract void StrokePolygon(float[] points, int first, int count, float width, Rgba color, bool closed = true);
+
         public abstract void Shape(string id, Box box, Rgba color);
 
         public abstract void ShapeOf(string key, Func<float, float, float> sdf, Box box, Rgba color);

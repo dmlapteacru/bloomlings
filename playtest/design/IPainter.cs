@@ -41,6 +41,19 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A line with round caps.</summary>
         void Line(float x0, float y0, float x1, float y1, float width, Rgba color);
 
+        /// <summary>
+        /// A filled polygon, anti-aliased: <paramref name="count"/> points of <paramref name="points"/> (x, y pairs in surface
+        /// pixels) from point <paramref name="first"/> (Slingshot+'s volumes, <c>SlingshotPhysicsVolumeArt</c>). It follows the
+        /// alpha, clip and transform stacks.
+        /// </summary>
+        void FillPolygon(float[] points, int first, int count, Rgba color);
+
+        /// <summary>
+        /// The outline of a polygon (<paramref name="closed"/>) or a polyline through the same points as
+        /// <see cref="FillPolygon"/>, <paramref name="width"/> pixels wide with round joins and caps.
+        /// </summary>
+        void StrokePolygon(float[] points, int first, int count, float width, Rgba color, bool closed = true);
+
         /// <summary>A <see cref="ShapeLibrary"/> shape fitted into <paramref name="box"/> and tinted.</summary>
         void Shape(string id, Box box, Rgba color);
 
@@ -186,6 +199,16 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Records that an asset slot is drawn procedurally here (the preview's inventory check; a no-op on a device).</summary>
         void Mark(string slotId);
+    }
+
+    /// <summary>The polygons of <see cref="IPainter"/> from the first point of the array.</summary>
+    public static class PainterPolygons
+    {
+        /// <summary>A filled polygon through the first <paramref name="count"/> points (x, y pairs) of <paramref name="points"/>.</summary>
+        public static void FillPolygon(this IPainter p, float[] points, int count, Rgba color) => p.FillPolygon(points, 0, count, color);
+
+        /// <summary>A closed outline through the first <paramref name="count"/> points (x, y pairs) of <paramref name="points"/>, round joins.</summary>
+        public static void StrokePolygon(this IPainter p, float[] points, int count, float width, Rgba color) => p.StrokePolygon(points, 0, count, width, color);
     }
 
     /// <summary>A free drag's moments (<see cref="IPainter.Drag"/>).</summary>
