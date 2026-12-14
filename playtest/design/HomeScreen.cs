@@ -709,7 +709,7 @@ namespace Bloomlings.Playtest.Design
             return list;
         }
 
-        /// <summary>The slingshot bubble's drawn prop: Twig with an acorn at his feet.</summary>
+        /// <summary>The slingshot bubble's drawn stand-in while the owner's picture (<c>Decor/bubble-slingshot.png</c>, 2026-12-14) is missing: Twig with an acorn at his feet.</summary>
         private static void SlingshotBubble(IPainter p, Box prop)
         {
             Visuals.Hero(p, prop.Inset(-prop.Width * 0.08f), Bloomlings.Core.Variants.Family.Twig);

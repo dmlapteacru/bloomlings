@@ -131,3 +131,14 @@ layout elements (lives) and is only a reference.
 | `ui9-pill-cream.png` | the left-hand labels and the timers: the purple pill with its face turned cream and its rim warmed to tan (`mock_home_2026_12_14.py`) | 2172 × 724 `d82ab89e2a8e09fb09d3e845db0bcf9928b2f45e48970ca0e19238d94b003a73` | 1024 × 280 | `8897ea17819e734cbaca712b0a88a523ec95cbd2e9fa619edba2aa78d6a9bf39` |
 | `ui9-pill-wood.png` | Home's progress bar: the wooden pill in its cream rim | 2172 × 724 `2b619662e1d0436ebea24fe6044468708b2a786a0ec4dbd698d80a92939e3e16` | 1400 × 237 | `e899494412bb957f1976b18916b4ff21619f2f89e56505a4980fc3f650c8c7d0` |
 | `home-heroes.png` | Home's four heroes together (Bloom, Drop, Sprig and Twig with an acorn) | 1448 × 1086 `67a852df3490a4f6ee5263f9fb95728933d10497292090b1780df180a565f879` | 1024 × 997 | `93397e5d7aa4f6c9c8d451e45c572cc183d394ac8501364f47ce66241a26c829` |
+
+## The Slingshot bubble (2026-12-14)
+
+The owner's picture sent in the chat on 2026-12-14 ("Замени slingshot картинку"): a wooden slingshot with an acorn in its red
+band, two leaves and a daisy at its foot. The derivative is the owner's 1024 × 1024 PNG cropped to its drawn content and
+resized with Lanczos to 512 px on its long side, PNG32; no other change. Home's Slingshot bubble draws it instead of the drawn
+Twig.
+
+| File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|---|
+| `bubble-slingshot.png` | the Slingshot mini-game: a wooden slingshot with an acorn, leaves and a daisy | `3c94dfaa630397a33f86ad1a58c703c214a5e325e761bfac362c4cb79cd1f203` | (117, 68)–(906, 956) | 455 × 512 | `0e5832b031ce4d6f7c30a4cae20456a12c9d3839493fe4656a426dea82000575` |
