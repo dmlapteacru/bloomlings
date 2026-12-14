@@ -12,24 +12,22 @@ gives two positions to hand building (17 §13 «Кто строит уровни
 - Random test 11 % with the better exit; exits: 1 wins at 13 %, 2 wins at 2 % (11 points apart, §8 «better»).
 - Tried first: P0208 «Колобок на пеньке» (64 attempts, 39 min): one exit lost on 35 of 62 evaluated candidates.
 
-## L250 Super Hard: links + water channel (exactly one exit wins) + latch
+## L250 Super Hard: links + water channel (one exit better) + latch
 
-Still open. Eight pictures tried with `levels.mjs build <P> --classes "Super Hard" --recipes links+canal+latch
---pairs "Super Hard:links+canal+latch" --channel-kind single --accents on --want 1 --minutes 35–50`, none accepted:
+Planned with a deciding exit (`channelKind: single`). Eight pictures gave none: on P0224, P0091, P0877, P0086, P0391,
+P0901 and P0910 almost every evaluated candidate was refused by «канал: решает не ровно один выход (single)»; P0864
+stopped early; P0882 has no island with two exits and a spring. The owner, 2026-12-14: «Вопрос 1 - 1» — the same recipe
+with one exit better, as L240 (`mechanics.json` L250 `channelKind: better`).
 
-| Picture | Attempts | Main refusal |
-|---|---|---|
-| P0224 «Гадкий утёнок» | 64 | «канал: решает не ровно один выход (single)» 34 |
-| P0091 «Пиратский корабль» | 64 | the same, 29 |
-| P0877 «Пуховая гора в корзине» | 64 | the same, 34 |
-| P0086 «Вулкан и динозавр» | 64 | the same, 27 |
-| P0391 «Кассета — американские горки» | 64 | the same |
-| P0901 «Мастерская шариковых лабиринтов» | 64 | the same |
-| P0910 «Корзинка с лестницей в небо» | 38 | the same |
-| P0864 «Половник с японским садом» | 8 | stopped early (zone) |
-| P0882 «Фламинго на одной пружине» | 0 | no island with two exits and a spring |
-
-The owner chooses: the same recipe with one exit better (as L240), another recipe, or a picture drawn for it.
+- Picture P0224 «Гадкий утёнок» (1216 cells, 30 pods, 5 colours hidden at the start), the plan's first choice.
+- Built with `levels.mjs build P0224 --classes "Super Hard" --recipes links+canal+latch --pairs
+  "Super Hard:links+canal+latch" --channel-kind better --accents on --want 1 --minutes 45 --fresh --seed 4` (10 attempts,
+  5 min), adopted with `levels.mjs adopt 250 level-L0250.json`.
+- Random test 18 % with the better exit; exits: 1 solvable at 0 %, 2 wins at 18 % (18 points apart); 14 linked pods,
+  3 latches; «больше работы сейчас» loses.
+- Before it, with one exit better: P0224 (seed 3), P0086, P0091, P0877 (a level, but «Мебель и уютные уголки» would be
+  a third time in the wave), P0391, P0901, P0910, P0864, P0840, P0836, P0351, P0884: none. Most refusals: the exits
+  10 points apart or less (102) and only one exit winning (72), out of 262 evaluated candidates.
 
 ## Positions the generator left open, filled on hand-picked pictures
 
