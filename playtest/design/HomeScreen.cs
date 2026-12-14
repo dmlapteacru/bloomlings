@@ -713,6 +713,12 @@ namespace Bloomlings.Playtest.Design
             {
                 Bubble b = list[i];
                 Box box = HomeBubbles.Bubble(r, b.Right, b.Row, rows);
+                if (HomeBubbles.Style != HomeBubbles.BubbleStyle.Plank)
+                {
+                    moving |= RoundBubble(p, app, b, box, i);
+                    continue;
+                }
+
                 Box plank = HomeBubbles.Plank(box), prop = HomeBubbles.Prop(box);
                 float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
                 p.PushSquash(press, press, box.CenterX, box.CenterY);
@@ -761,6 +767,88 @@ namespace Bloomlings.Playtest.Design
             }
 
             return moving;
+        }
+
+        /// <summary>
+        /// A round bubble (the owner's screenshots of 2026-12-14, as the reference game's): the disc of the bubble's colour
+        /// (<see cref="HomeBubbles.ColorOf"/>) in its ring (<see cref="HomeBubbles.Style"/>), its picture standing in it and free to
+        /// stand out over the ring, the drawn label over the disc's bottom with the title or the timer. Returns whether it moves.
+        /// </summary>
+        private static bool RoundBubble(IPainter p, DesignApp app, Bubble b, Box box, int i)
+        {
+            BubbleRing ring = HomeBubbles.Style == HomeBubbles.BubbleStyle.RoundGold ? BubbleRing.MenuGold : BubbleRing.Drawn;
+            Rgba color = HomeBubbles.ColorOf(b.Key, i);
+            Box disc = HomeBubbles.Disc(box), label = HomeBubbles.Label(box);
+            float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
+            p.PushSquash(press, press, box.CenterX, box.CenterY);
+            p.Mark(b.Slot);
+            p.Mark("ui.home.bubble.disc");
+            string tag = ring + "." + color.R + "." + color.G + "." + color.B;
+            p.Picture("ui.home.bubble.disc." + tag, disc, (w, h) => UiRaster.BubbleDisc(Math.Min(w, h), color, ring));
+            bool moving = false;
+            string picture = PainterBase.DecorPrefix + b.Picture;
+            if (b.Alternate != null && !p.HasSprite(picture))
+            {
+                picture = PainterBase.DecorPrefix + b.Alternate;
+            }
+
+            (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
+            if (b.Picture != null && p.SpriteSize(picture) is (int Width, int Height) size)
+            {
+                Box art = HomeBubbles.RoundPicture(box, size.Width / (float)Math.Max(1, size.Height));
+                p.PushRotate(turn, art.CenterX, art.Bottom);
+                p.PushSquash(sx, sy, art.CenterX, art.Bottom);
+                p.Sprite(picture, art.Offset(0f, -lift * art.Height));
+                p.PopTransform();
+                p.PopTransform();
+                moving = true;
+            }
+            else if (b.Prop != null)
+            {
+                Box art = HomeBubbles.RoundPicture(box, 1f);
+                p.PushRotate(turn, art.CenterX, art.Bottom);
+                p.PushSquash(sx, sy, art.CenterX, art.Bottom);
+                b.Prop(p, art.Offset(0f, -lift * art.Height));
+                p.PopTransform();
+                p.PopTransform();
+                moving = true;
+            }
+
+            p.Mark("ui.home.bubble.label");
+            p.Picture("ui.home.bubble.label." + tag, label, (w, h) => UiRaster.BubbleLabel(w, h, color, ring));
+            RoundLabelText(p, label, b.Timer ?? b.Label, b.Timer != null, color, ring);
+
+            if (b.Key == "daily" && (app.Meta.DailyReward.ShowsBadge || !app.Meta.DailyReward.CanClaim))
+            {
+                PromoSeal(p, HomeBubbles.Seal(disc), !app.Meta.DailyReward.CanClaim);
+            }
+
+            p.PopTransform();
+            p.Hit(Kit.Touch(p, box), b.Open);
+            return moving;
+        }
+
+        /// <summary>A round bubble's label text: cream letters in an outline of the bubble's deep colour; a timer after a stopwatch.</summary>
+        private static void RoundLabelText(IPainter p, Box label, string text, bool timer, Rgba color, BubbleRing ring)
+        {
+            Box content = label.Inset(label.Height * (ring == BubbleRing.MenuGold ? 0.2f : 0.16f));
+            Rgba outline = UiRaster.Vivid(color.Darken(0.62f), 1.2f);
+            var look = new TextLook(C.TextOnColor, C.CreamFace, outline, 0.09f, 0.035f, 0.2f);
+            float scale = content.Height * .86f / p.U(NavigationSkin.Title.Size);
+            if (timer)
+            {
+                float icon = content.Height * 0.95f;
+                float width = p.MeasureText(text, NavigationSkin.Title) * scale;
+                float total = Math.Min(content.Width, icon + (icon * 0.12f) + width);
+                Box watch = Box.FromCenter(content.CenterX - (total / 2f) + (icon / 2f), content.CenterY, icon, icon);
+                p.Mark("ui.offer.timer");
+                p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
+                Box rest = new Box(watch.Right + (icon * 0.12f), content.Top, content.CenterX + (total / 2f), content.Bottom);
+                p.Text(text, rest.CenterX, rest.CenterY, NavigationSkin.Title, look.FillTop, rest.Width, scale, look);
+                return;
+            }
+
+            p.Text(text, content.CenterX, content.CenterY, NavigationSkin.Title, look.FillTop, content.Width, scale, look);
         }
 
         /// <summary>

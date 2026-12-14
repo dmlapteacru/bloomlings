@@ -1,4 +1,5 @@
 using System;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Client.UI.Design
 {
@@ -71,6 +72,87 @@ namespace Bloomlings.Client.UI.Design
             public float Column = ColumnCenterShare;
             public float Top = TopGapShare;
             public float Floor = FloorShare;
+
+            /// <summary>The look (<see cref="BubbleStyle"/>) and how far the palette is turned (<see cref="ColorOf"/>).</summary>
+            public float Style = (float)DefaultStyle;
+            public float Hue;
+        }
+
+        /// <summary>
+        /// How a bubble looks: the picture over its wooden plank (2026-12-12), or since the owner's screenshots of 2026-12-14
+        /// the reference game's round bubble (a coloured disc with the picture in it, a drawn label under it) in its drawn ring
+        /// or the bottom menu's gold rim ("try both").
+        /// </summary>
+        public enum BubbleStyle
+        {
+            Plank,
+            Round,
+            RoundGold,
+        }
+
+        public const BubbleStyle DefaultStyle = BubbleStyle.Round;
+
+        /// <summary>The look now (<see cref="Tuning.Style"/>).</summary>
+        public static BubbleStyle Style => (BubbleStyle)Math.Max(0, Math.Min(2, (int)Math.Round(Tune.Style)));
+
+        /// <summary>The round bubbles' colours, in the order a turn of <see cref="Tuning.Hue"/> walks them.</summary>
+        public static readonly Rgba[] Palette = { C.BubbleBlue, C.BubbleRed, C.BubblePurple, C.BubbleTeal, C.BubbleOrange, C.BubbleGreen, C.BubblePink };
+
+        /// <summary>
+        /// A bubble's colour by its key: No Ads red, the Daily Reward purple, the Daily Challenge blue, the offer pink, the
+        /// slingshots orange and teal, the events in turn by their index; all turned by <see cref="Tuning.Hue"/>.
+        /// </summary>
+        public static Rgba ColorOf(string key, int index)
+        {
+            int slot = key switch
+            {
+                "challenge" => 0,
+                "noads" => 1,
+                "daily" => 2,
+                "minigame:slingshot_physics" => 3,
+                "minigame:slingshot" => 4,
+                "offer" => 6,
+                _ => new[] { 0, 5, 3, 6, 2, 4 }[index % 6],
+            };
+            int turn = (int)Math.Round(Tune.Hue);
+            return Palette[(((slot + turn) % Palette.Length) + Palette.Length) % Palette.Length];
+        }
+
+        /// <summary>A round bubble's disc: the picture's size (<see cref="Tuning.Picture"/>) at the bubble's top, centered.</summary>
+        public static Box Disc(Box bubble)
+        {
+            Box plank = Plank(bubble);
+            float size = plank.Width * Tune.Picture / Tune.Plank;
+            return new Box(bubble.CenterX - (size / 2f), bubble.Top, bubble.CenterX + (size / 2f), bubble.Top + size);
+        }
+
+        /// <summary>A round bubble's label: the plank's size, over the disc's bottom by <see cref="LabelOverDisc"/> of its height.</summary>
+        public static Box Label(Box bubble)
+        {
+            Box plank = Plank(bubble), disc = Disc(bubble);
+            float top = disc.Bottom - (plank.Height * LabelOverDisc);
+            return new Box(plank.Left, top, plank.Right, top + plank.Height);
+        }
+
+        public const float LabelOverDisc = 0.42f;
+
+        /// <summary>
+        /// A picture of <paramref name="aspect"/> in a round bubble: as big as fits a square of the disc's inner width times
+        /// <see cref="Tuning.Wide"/>, its bottom a little above the disc's bottom, free to stand out over the ring.
+        /// </summary>
+        public static Box RoundPicture(Box bubble, float aspect)
+        {
+            Box disc = Disc(bubble);
+            float side = disc.Width * 0.8f * Tune.Wide;
+            float h = side, w = h * Math.Max(0.1f, aspect);
+            if (w > side)
+            {
+                w = side;
+                h = w / Math.Max(0.1f, aspect);
+            }
+
+            float bottom = disc.Bottom - (disc.Height * 0.16f);
+            return new Box(disc.CenterX - (w / 2f), bottom - h, disc.CenterX + (w / 2f), bottom);
         }
 
         /// <summary>The values the layout uses now (<see cref="Tuning"/>).</summary>

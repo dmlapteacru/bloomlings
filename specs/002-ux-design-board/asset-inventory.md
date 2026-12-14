@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 129 | 17 | 146 |
+| UI kit | 129 | 19 | 148 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **328** | **60** | **388** |
+| **All** | **328** | **62** | **390** |
 
 ## Brand
 
@@ -273,6 +273,8 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | Id | What | Frames | Where | States or variants | Size | Readable | Priority | Placeholder now |
 |---|---|---|---|---|---|---|---|---|
 | `ui.promo.badge` | Home's floating button: a one-colour round badge in a gentle white outline (the owner, 2026-10-31, as the reference game's) | 2, 3 | Home: No Ads, the Daily Reward, the Daily Challenge | idle; pressed | Medium | no | Launch | UiRaster.PromoBadge: `ui.promo.badge`, a touch lighter at the top, a white outline of HomePromo.BadgeRingShare, a soft shadow |
+| `ui.home.bubble.disc` | Home's round bubble: a disc of the bubble's colour in a drawn ring or the bottom menu's gold rim, the picture standing in it (the owner's screenshots of 2026-12-14) | 2, 3 | Home: the bubbles | idle; pressed | Medium | no | Later | UiRaster.BubbleDisc |
+| `ui.home.bubble.label` | Home's round bubble's label: a capsule of the bubble's colour in a dark outline or the gold rim, the title or the timer on it | 2, 3 | Home: the bubbles | idle | Small | no | Later | UiRaster.BubbleLabel |
 | `ui.home.bubble.event` | Home's event bubble picture: the event's own prop standing free over its plank (umbrella, tent, winged heart, egg; the owner's mockup of 2026-12-11) | 2, 3 | Home: the event bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-<event>.png` (the owner's pictures); until then the round badge |
 | `ui.home.bubble.offer` | Home's offer bubble (liveops plan §4.6; the owner's mockups of 2026-12-12): the offer's picture standing over its plank with the offer's name, its time left on a dark pill over the picture's foot, a tap opens its popup | 360 | Home: the column with fewer bubbles, while an offer's window is open (the playtest's stand-in window before the calendar starts) | idle; calling (a hop every few seconds); pressed | Medium | no | Launch | `Decor/bubble-offer-<art>.png` when the owner gives one, else the popup's own picture (`Decor/offer-<art>.png`, the owner's chest with Drop) |
 | `ui.home.bubble.minigame` | Home's mini-game bubble: the week's mini-game (Twig's Slingshot in the prototype) over its plank, a tap opens its page | 2, 3 | Home: the left column, Tuesday to Friday (always on in the prototype) | idle; pressed | Medium | no | Later | `Decor/bubble-slingshot.png` (the owner's picture); until then Twig drawn with an acorn |
