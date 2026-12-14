@@ -8,8 +8,9 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// The flat 2D drawing round Twig's Slingshot+'s volumes (the items, the table and the acorn are
-    /// <see cref="SlingshotPhysicsVolumeArt"/>'s): the garden the scene stands in (a sky, soft hills, the lawn and the patch
-    /// of earth round the table's feet where what falls lands, after the owner's storyboard of 2026-12-14), and an item's end
+    /// <see cref="SlingshotPhysicsVolumeArt"/>'s): the scene's backdrop (the owner's spring-fair background, or while it is
+    /// missing the drawn garden: a sky, soft hills, the lawn and the patch of earth round the table's feet where what falls
+    /// lands, after the owner's storyboard of 2026-12-14), and an item's end
     /// in its material's colours (<see cref="SlingshotPhysicsDebris"/>: what breaks pops in place, what never breaks lands on
     /// the ground) and a hard landing's dust puff.
     /// </summary>
@@ -29,14 +30,29 @@ namespace Bloomlings.Playtest.Design
 
         private const int RingPoints = 44;
 
+        /// <summary>The painter's name of the owner's spring-fair background (a JPEG in the Decor folder).</summary>
+        public static readonly string Background = PainterBase.DecorPrefix + OwnerPictures.SlingshotBackgroundFile;
+
+        /// <summary>Whether the build carries the owner's background (else the drawn garden stands in).</summary>
+        public static bool HasBackground(IPainter p) => p.HasSprite(Background);
+
         /// <summary>
-        /// The garden behind and round the scene, the page's whole height: the sky from the top down to the horizon behind the
-        /// table (<see cref="SlingshotPhysicsLook.Ground"/>), soft far and near hills on it, then the lawn down to the page's
-        /// bottom with a few tufts of grass. Drawn before the shaking world.
+        /// The scene's backdrop, the page's whole height, drawn before the shaking world (it stays still): the owner's
+        /// spring-fair background (<see cref="SlingshotScenePictures.Backdrop"/>: covering the page, its lawn under and round
+        /// the table, the floor line where things land on it), or while it is missing the drawn garden: the sky from the top
+        /// down to the horizon behind the table (<see cref="SlingshotPhysicsLook.Ground"/>), soft far and near hills on it,
+        /// then the lawn down to the page's bottom with a few tufts of grass.
         /// </summary>
         public static void Garden(IPainter p, SlingshotRegions r, float width, float height)
         {
             p.Mark("ui.minigame.ground");
+            if (HasBackground(p))
+            {
+                (_, float floor) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, SlingshotPhysicsLook.FloorY, PhysicsView.Front);
+                p.Sprite(Background, SlingshotScenePictures.Backdrop(new Box(0f, 0f, width, height), floor, SlingshotScenePictures.BackgroundWidth, SlingshotScenePictures.BackgroundHeight));
+                return;
+            }
+
             (float horizon, float cx, float cy, float rx, float ry) = SlingshotPhysicsLook.Ground(r);
             float cell = r.Cell;
             p.FillRoundGradient(new Box(0f, 0f, width, horizon + cell), 0f, C.BackdropSkyTop, C.BackdropSkyBottom);
@@ -81,13 +97,29 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The patch of earth round the table's feet (the owner's storyboard's dirt patch), an ellipse with a soft wavy edge in a
-        /// darker lawn rim, lighter toward its back, a few pebbles; and the table's soft shadow on it. Drawn with the shaking
-        /// world, under the table.
+        /// darker lawn rim, lighter toward its back, a few pebbles (only with the drawn garden, <paramref name="earth"/>: the
+        /// owner's background has its own lawn); and the table's soft shadow on the ground. Drawn with the shaking world,
+        /// under the table.
         /// </summary>
-        public static void Patch(IPainter p, SlingshotRegions r)
+        public static void Patch(IPainter p, SlingshotRegions r, bool earth = true)
         {
             (_, float cx, float cy, float rx, float ry) = SlingshotPhysicsLook.Ground(r);
             float cell = r.Cell;
+            if (earth)
+            {
+                Earth(p, cell, cx, cy, rx, ry);
+            }
+
+            // The table's shadow on the ground under it: a soft oval, darker in its middle.
+            (float sx, float sy) = SlingshotPhysicsLook.Project(r, SlingshotPhysicsLook.TableWidth / 2f, SlingshotPhysicsLook.FloorY, 0f);
+            float half = SlingshotPhysicsLook.TableWidth * cell / 2f;
+            Ellipse(p, sx, sy, half * 1.02f, cell * 0.42f, 0f, C.GardenShadow.WithAlpha(0.08f));
+            Ellipse(p, sx, sy, half * 0.9f, cell * 0.3f, 0f, C.GardenShadow.WithAlpha(0.1f));
+        }
+
+        /// <summary>The drawn patch of earth: its ellipse (middle and half axes) in a darker lawn rim, its lighter back and its pebbles.</summary>
+        private static void Earth(IPainter p, float cell, float cx, float cy, float rx, float ry)
+        {
             Ellipse(p, cx, cy, rx + (cell * 0.09f), ry + (cell * 0.08f), 0.03f, C.LawnDark.WithAlpha(0.55f));
             Ellipse(p, cx, cy, rx, ry, 0.03f, Soil);
             Ellipse(p, cx, cy - (ry * 0.16f), rx * 0.84f, ry * 0.7f, 0.02f, SoilLight);
@@ -97,12 +129,6 @@ namespace Bloomlings.Playtest.Design
                 p.FillRound(Box.FromCenter(x, y + (s * 0.18f), s * 1.5f, s), s * 0.5f, SoilEdge.WithAlpha(0.55f));
                 p.FillRound(Box.FromCenter(x, y, s * 1.4f, s * 0.86f), s * 0.43f, C.StoneFace.Mix(SoilLight, 0.3f));
             }
-
-            // The table's shadow on the ground under it: a soft oval, darker in its middle.
-            (float sx, float sy) = SlingshotPhysicsLook.Project(r, SlingshotPhysicsLook.TableWidth / 2f, SlingshotPhysicsLook.FloorY, 0f);
-            float half = SlingshotPhysicsLook.TableWidth * cell / 2f;
-            Ellipse(p, sx, sy, half * 1.02f, cell * 0.42f, 0f, C.GardenShadow.WithAlpha(0.08f));
-            Ellipse(p, sx, sy, half * 0.9f, cell * 0.3f, 0f, C.GardenShadow.WithAlpha(0.1f));
         }
 
         /// <summary>A filled ellipse with a soft wave round its edge (<paramref name="wave"/> of its radii), as one polygon.</summary>

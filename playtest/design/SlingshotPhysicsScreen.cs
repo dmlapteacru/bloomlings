@@ -151,8 +151,10 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// The physics slingshot's page (<see cref="SlingshotPhysicsLook"/>, <see cref="SlingshotPhysicsGame"/>; the owner's ask
     /// of 2026-12-13 to play the same mini-game with physics beside the precomputed one, in 3D since the owner's word of
-    /// 2026-12-14): the same header, bar, acorns, reward and cleared card as <see cref="SlingshotScreen"/>, and under them the
-    /// scene as the owner's storyboard lays it out: one table across the page's width with a big structure of the owner's
+    /// 2026-12-14): the same header (the owner's logo in the title's place), bar, acorns, reward and cleared card as
+    /// <see cref="SlingshotScreen"/>, and under them the scene as the owner's storyboard lays it out, in the owner's pictures
+    /// of 2026-12-14 where the build carries them (<see cref="SlingshotScenePictures"/>: the spring-fair background, a table
+    /// with a tablecloth a stage): one table across the page's width with a big structure of the owner's
     /// twenty-two kinds of things on it (plan §4.6: what pops, what cracks, what never breaks, mossy stone), real 3D rigid bodies
     /// drawn as shaded volumes from the one fixed viewpoint (<see cref="SlingshotPhysicsVolumeArt"/>: no perspective), the
     /// garden's ground in front of and under the table where what falls lands, and on the page's bottom Twig, his slingshot
@@ -177,13 +179,13 @@ namespace Bloomlings.Playtest.Design
             bool open = !game.Busy && !game.StageCleared;
 
             SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
-            SlingshotScreen.Header(p, app, r, "minigame.slingshot_physics.title");
+            SlingshotScreen.Header(p, app, r, "minigame.slingshot_physics.title", Logo);
             SlingshotScreen.Bar(p, r, game.Stage, game.StageCleared, game.StageCount, table: true);
 
             // The world shakes on a hard knock; the page's controls stand still.
             (float dx, float dy) = Shake(game);
             p.PushTransform(dx * r.Cell, dy * r.Cell, 1f, 0f, 0f);
-            SlingshotPhysicsArt.Patch(p, r);
+            SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
             Scene(p, r, s);
             Puffs(p, r, game);
             Debris(p, r, game);
@@ -223,18 +225,45 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>The painter's name of the owner's logo, the page's title (the wooden sign stands in while it is missing).</summary>
+        public static readonly string Logo = PainterBase.DecorPrefix + OwnerPictures.SlingshotLogo;
+
         /// <summary>
-        /// The scene's volumes, built and painted in one go: the table, every item on it as its body is (turned, its damage, a
-        /// white flash after a hit, fading out of sight once it has fallen behind the table), and the acorn: flying from the
-        /// pouch into the scene to the point it strikes, then bouncing off and dropping to the ground in front of the table.
-        /// The draw list it painted.
+        /// The owner's table picture of a stage (<see cref="SlingshotScenePictures.TableFor"/>, the tables taken in turn) when
+        /// the build carries it, else null: the drawn table stands in.
+        /// </summary>
+        internal static SlingshotPhysicsVolumeArt.TablePicture? TablePicture(IPainter p, int stage)
+        {
+            SlingshotTablePicture table = SlingshotScenePictures.TableFor(stage);
+            string name = TableNames[Array.IndexOf(SlingshotScenePictures.Tables, table)];
+            return p.HasSprite(name) ? new SlingshotPhysicsVolumeArt.TablePicture(name, table) : null;
+        }
+
+        /// <summary>The painter's names of the table pictures, in <see cref="SlingshotScenePictures.Tables"/>' order (made once).</summary>
+        private static readonly string[] TableNames = Array.ConvertAll(SlingshotScenePictures.Tables, t => PainterBase.DecorPrefix + t.Picture);
+
+        /// <summary>
+        /// The scene's volumes, built and painted in one go: the table (the owner's picture of the stage in slices at its
+        /// physics pieces' turns, or the drawn table), every item on it as its body is (turned, its damage, a white flash after
+        /// a hit, fading out of sight once it has fallen behind the table), and the acorn: flying from the pouch into the
+        /// scene to the point it strikes, then bouncing off and dropping to the ground in front of the table. The draw list it
+        /// painted.
         /// </summary>
         internal static VolumeDrawList Scene(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s)
         {
             SlingshotPhysicsGame game = s.Game;
             VolumeRenderer renderer = s.Renderer;
             renderer.Begin();
-            SlingshotPhysicsVolumeArt.AddTable(renderer);
+            SlingshotPhysicsVolumeArt.TablePicture? table = TablePicture(p, game.Stage);
+            if (table is { } picture)
+            {
+                SlingshotPhysicsVolumeArt.AddTablePicture(renderer, picture.Table);
+            }
+            else
+            {
+                SlingshotPhysicsVolumeArt.AddTable(renderer);
+            }
+
             IReadOnlyList<PhysicsItem> items = game.Items;
             for (int i = 0; i < items.Count; i++)
             {
@@ -258,7 +287,7 @@ namespace Bloomlings.Playtest.Design
             VolumeDrawList list = renderer.Build();
             VolumeViewport view = SlingshotPhysicsLook.View(r);
             s.Breaks.Begin(p, view, game.Time);
-            SlingshotPhysicsVolumeArt.Paint(p, list, view, s.Breaks.Anchor);
+            SlingshotPhysicsVolumeArt.Paint(p, list, view, s.Breaks.Anchor, table);
             return list;
         }
 

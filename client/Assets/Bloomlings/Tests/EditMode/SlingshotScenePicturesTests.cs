@@ -1,0 +1,182 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.UI.Design;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Bloomlings.Client.Tests
+{
+    /// <summary>
+    /// Slingshot+'s scene of the owner's pictures (2026-12-14), engine-free: the stages take the four tables in turn; every
+    /// fitted table's canvas puts its top face on the physics top's projected rectangle and its feet on the floor, cut into a
+    /// top slice and two leg slices that tile it; the background covers every page with its lawn under the table and the
+    /// floor line on it; the logo fits the title's place clear of the back button, the timer and the bar; the pictures are in
+    /// the build's Decor folder with their slots and source records.
+    /// </summary>
+    public class SlingshotScenePicturesTests
+    {
+        private const float Close = 1e-3f;
+
+        private static readonly (float Width, float Height, Insets Insets)[] Shapes =
+        {
+            (1080f, 1920f, new Insets(63f, 0f)),
+            (1080f, 2340f, new Insets(110f, 63f)),
+            (1080f, 2520f, new Insets(120f, 66f)),
+            (1536f, 2048f, new Insets(48f, 32f)),
+        };
+
+        private static IEnumerable<(SlingshotRegions R, Box Safe, Box Page, float U)> Pages() =>
+            Shapes.Select(s =>
+            {
+                Box safe = ScreenLayout.SafeArea(s.Width, s.Height, s.Insets);
+                float u = DesignTokens.ScaleFor(s.Width, s.Height);
+                return (SlingshotPhysicsLook.Page(safe, u), safe, new Box(0f, 0f, s.Width, s.Height), u);
+            });
+
+        [Test]
+        public void TheStages_TakeTheFourTablesInTurn()
+        {
+            string[] expected = { "yellow", "red", "pink", "blue", "yellow", "red" };
+            for (int stage = 0; stage < PhysicsItems.Stages.Count; stage++)
+            {
+                Assert.That(SlingshotScenePictures.TableFor(stage).Picture, Is.EqualTo(OwnerPictures.SlingshotTable(expected[stage])), "stage " + (stage + 1));
+            }
+
+            Assert.That(SlingshotScenePictures.Tables.Select(t => t.Picture).Distinct().Count(), Is.EqualTo(4));
+            Assert.That(SlingshotScenePictures.StageTables.All(SlingshotScenePictures.Tables.Contains), Is.True);
+        }
+
+        [Test]
+        public void EveryTableCanvas_PutsItsTopOnThePhysicsTop_AndItsFeetOnTheFloor()
+        {
+            float sin = (float)Math.Sin(PhysicsView.Pitch), cos = (float)Math.Cos(PhysicsView.Pitch);
+            float back = PhysicsView.Back * sin, front = PhysicsView.Front * sin;
+            float floor = (PhysicsView.FloorY * cos) + (SlingshotScenePictures.LegFrontZ * sin);
+            float cell = SlingshotScenePictures.CanvasCell;
+
+            // The canvas holds the whole table: past both ends of the top, over its back edge, under the feet.
+            Assert.That(SlingshotScenePictures.ColumnU(0f), Is.LessThan(-0.2f));
+            Assert.That(SlingshotScenePictures.ColumnU(SlingshotScenePictures.CanvasWidth), Is.GreaterThan(PhysicsView.TableWidth + 0.2f));
+            Assert.That(SlingshotScenePictures.RowV(0f), Is.EqualTo(back + 0.1f).Within(Close), "a breath over the top's back edge");
+            float bottom = SlingshotScenePictures.RowV(SlingshotScenePictures.CanvasHeight);
+            Assert.That(bottom, Is.LessThan(floor).And.GreaterThan(floor - 0.1f), "the feet a few px over the canvas's foot");
+
+            // The top's rows (the projected 0.61-cell top) come before every table's legs.
+            float frontRow = (SlingshotScenePictures.CanvasV - front) * cell;
+            Assert.That((back - front) * cell, Is.EqualTo(2.2f * sin * cell).Within(0.5f));
+            foreach (SlingshotTablePicture table in SlingshotScenePictures.Tables)
+            {
+                Assert.That(table.LegsTop, Is.GreaterThan(frontRow + (0.3f * cell)), table.Picture + ": its legs start under the cloth");
+                Assert.That(table.LegsTop, Is.LessThan(SlingshotScenePictures.CanvasHeight - cell), table.Picture + ": over its feet");
+                foreach ((float from, float to) in new[] { table.LeftLeg, table.RightLeg })
+                {
+                    Assert.That(from, Is.GreaterThan(0f).And.LessThan(to), table.Picture);
+                    Assert.That(to, Is.LessThan(PhysicsView.TableWidth), table.Picture + ": its legs under its top");
+                    Assert.That(to - from, Is.InRange(0.4f, 0.9f), table.Picture + ": a leg's width");
+                }
+
+                Assert.That(table.LeftLeg.To, Is.LessThan(PhysicsView.Mid).And.LessThan(table.RightLeg.From), table.Picture);
+            }
+        }
+
+        [Test]
+        public void TheSlices_TileTheCanvas_AndStandWhereTheViewPutsTheTable()
+        {
+            var view = new VolumeViewport(32f, 1290f, 153.8f);
+            Box whole = SlingshotScenePictures.TableBox(view);
+            Assert.That(whole.Left, Is.EqualTo(view.X(SlingshotScenePictures.CanvasU)).Within(Close));
+            Assert.That(whole.Top, Is.EqualTo(view.Y(SlingshotScenePictures.CanvasV)).Within(Close));
+            Assert.That(whole.Width / SlingshotScenePictures.CanvasWidth, Is.EqualTo(view.Scale / SlingshotScenePictures.CanvasCell).Within(Close));
+            foreach (SlingshotTablePicture table in SlingshotScenePictures.Tables)
+            {
+                Box top = SlingshotScenePictures.Source(table, SlingshotScenePictures.Slice.Top);
+                Box left = SlingshotScenePictures.Source(table, SlingshotScenePictures.Slice.LeftLegs);
+                Box right = SlingshotScenePictures.Source(table, SlingshotScenePictures.Slice.RightLegs);
+                Assert.That((top.Left, top.Top, top.Right, top.Bottom), Is.EqualTo((0f, 0f, (float)SlingshotScenePictures.CanvasWidth, (float)table.LegsTop)));
+                Assert.That((left.Top, left.Right, left.Bottom), Is.EqualTo((top.Bottom, right.Left, (float)SlingshotScenePictures.CanvasHeight)));
+                Assert.That((left.Left, right.Right, right.Top, right.Bottom), Is.EqualTo((0f, (float)SlingshotScenePictures.CanvasWidth, top.Bottom, left.Bottom)));
+
+                // The leg proxies' feet lie in their slices.
+                Assert.That(SlingshotScenePictures.ColumnU(left.Right), Is.GreaterThan(table.LeftLeg.To));
+                Assert.That(SlingshotScenePictures.ColumnU(right.Left), Is.LessThan(table.RightLeg.From));
+
+                Box placed = SlingshotScenePictures.Place(table, SlingshotScenePictures.Slice.Top, view);
+                Assert.That((placed.Left, placed.Top, placed.Right), Is.EqualTo((whole.Left, whole.Top, whole.Right)));
+                Assert.That(placed.Bottom, Is.EqualTo(view.Y(SlingshotScenePictures.RowV(table.LegsTop))).Within(0.01f));
+            }
+
+            // A smaller stored picture is cut in its own pixels.
+            Box half = SlingshotScenePictures.Scaled(new Box(0f, 100f, 592f, 518f), 592, 259);
+            Assert.That((half.Left, half.Top, half.Right, half.Bottom), Is.EqualTo((0f, 50f, 296f, 259f)));
+        }
+
+        [Test]
+        public void TheBackground_CoversEveryPage_WithTheTableAndTheFloorOnItsLawn()
+        {
+            foreach ((SlingshotRegions r, Box safe, Box page, _) in Pages())
+            {
+                string shape = page.ToString();
+                (_, float floor) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, PhysicsView.FloorY, PhysicsView.Front);
+                Box bg = SlingshotScenePictures.Backdrop(page, floor, SlingshotScenePictures.BackgroundWidth, SlingshotScenePictures.BackgroundHeight);
+                Assert.That(bg.Left <= page.Left + Close && bg.Top <= page.Top + Close && bg.Right >= page.Right - Close && bg.Bottom >= page.Bottom - Close, Is.True, shape + ": no gap");
+                Assert.That(bg.Width / bg.Height, Is.EqualTo(SlingshotScenePictures.BackgroundWidth / (float)SlingshotScenePictures.BackgroundHeight).Within(Close), shape + ": its aspect kept");
+                Assert.That(bg.CenterX, Is.EqualTo(r.Shelves.CenterX).Within(Close), shape + ": centred on the table");
+
+                // The floor line where things land, and the table's top, are on the open lawn in front of the fair.
+                float floorShare = (floor - bg.Top) / bg.Height;
+                Assert.That(floorShare, Is.InRange(SlingshotScenePictures.BackgroundLawn + 0.1f, 0.9f), shape + ": the floor on the lawn");
+                (_, float topFront) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, 0f, PhysicsView.Front);
+                Assert.That((topFront - bg.Top) / bg.Height, Is.GreaterThan(SlingshotScenePictures.BackgroundLawn), shape + ": the table stands on the lawn");
+
+                // On a phone the picture covers the page's height exactly; with room to spare the lawn row goes on the floor line.
+                if (Math.Abs(bg.Height - page.Height) > 1f)
+                {
+                    float spare = Math.Abs((bg.Top + (SlingshotScenePictures.BackgroundGround * bg.Height)) - floor);
+                    Assert.That(spare < 1f || bg.Top >= page.Top - Close || bg.Bottom <= page.Bottom + Close, Is.True, shape + ": the lawn row on the floor line unless that leaves a gap");
+                }
+            }
+        }
+
+        [Test]
+        public void TheLogo_FitsTheTitlesPlace_ClearOfTheBackTheTimerAndTheBar()
+        {
+            foreach ((SlingshotRegions r, Box safe, Box page, float u) in Pages())
+            {
+                string shape = page.ToString();
+                Box logo = SlingshotScenePictures.LogoBox(r, u);
+                Assert.That(logo.Within(safe), Is.True, shape);
+                Assert.That(logo.Overlaps(r.Back) || logo.Overlaps(r.Timer) || logo.Overlaps(r.Bar), Is.False, shape);
+                Assert.That(logo.Height, Is.GreaterThan(r.Title.Height), shape + ": a little taller than the title sign");
+                Assert.That((logo.Left, logo.Right), Is.EqualTo((r.Title.Left, r.Title.Right)), shape);
+            }
+        }
+
+        [Test]
+        public void ThePictures_AreInTheDecorFolder_WithTheirSlotsAndRecords()
+        {
+            string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder);
+            string notices = File.ReadAllText(Path.Combine(Application.dataPath, "..", "THIRD_PARTY_NOTICES.md"));
+            string source = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "SOURCE.md"));
+            var files = new List<(string Picture, string File)>
+            {
+                (OwnerPictures.SlingshotBackground, OwnerPictures.SlingshotBackgroundFile),
+                (OwnerPictures.SlingshotLogo, OwnerPictures.SlingshotLogo + ".png"),
+            };
+            files.AddRange(SlingshotScenePictures.Tables.Select(t => (t.Picture, t.Picture + ".png")));
+            foreach ((string picture, string file) in files)
+            {
+                Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);
+                Assert.That(notices, Does.Contain("| `client/Assets/Bloomlings/Art/Decor/Resources/Decor/" + file + "` |"), file);
+                Assert.That(source, Does.Contain("`" + file + "`"), file);
+                Assert.That(AssetSlots.Has(OwnerPictures.SlotOf(picture)), Is.True, picture);
+            }
+
+            Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotBackground), Is.EqualTo("ui.minigame.ground"));
+            Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotLogo), Is.EqualTo("ui.minigame.logo"));
+            Assert.That(OwnerPictures.SlotOf(SlingshotScenePictures.Yellow.Picture), Is.EqualTo("ui.minigame.table"));
+        }
+    }
+}

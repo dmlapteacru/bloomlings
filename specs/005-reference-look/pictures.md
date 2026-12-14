@@ -259,6 +259,21 @@ The prices are the owner's tiers (300 / 600 / 1200 Petals, Remote Config `econom
 `avatarSpecial`); which picture is in which tier was proposed by the implementation (the simpler styles at 300, the
 3D and paper-cut ones at 600, the two crowned Blooms at 1200) and is the owner's to change.
 
+## J. Slingshot+'s scene (the owner's AI-made pictures of 2026-12-14)
+
+The page of Twig's Slingshot+ (plan `product/plans/slingshot-skins-2026-12-14.md` §3), in the Decor folder
+`client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.SlingshotBackground`, `SlingshotTable(cloth)`,
+`SlingshotLogo`; the kit's `SlingshotScenePictures` places them). The originals stay in `tools/slingshot-skins/source/scene/`
+(source data, never APK assets); `python3 -I tools/slingshot-skins/prepare_scene.py` writes the derivatives (record
+`client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`). While a file is missing, the
+drawn garden, the drawn table or the wooden title sign shows.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| J1 | `slingshot-background.jpg` | 941 × 1672, JPEG | the spring fair (tents, bunting, a windmill, a target over a lawn): covers the page behind the scene, still when the world shakes, the floor line on its lawn | `ui.minigame.ground` |
+| J2–J5 | `slingshot-table-yellow.png`, `-red`, `-pink`, `-blue` | 1184 × 518 | the owner's tables with tablecloths, fitted to the physics table's parallel view (160 px a cell); drawn in three slices at the physics pieces' turns; the stages take them in turn (yellow, red, pink, blue, yellow, red: `SlingshotScenePictures.StageTables`) | `ui.minigame.table` |
+| J6 | `slingshot-logo.png` | 768 × 317 | "Twig's Slingshot" on a wooden sign with a slingshot and an acorn: the page's title | `ui.minigame.logo` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

@@ -19,6 +19,10 @@ public static class PhoneTextureProfile
                 || logical.StartsWith("Assets/gameplay/", StringComparison.Ordinal) => 1024,
             _ when logical.StartsWith("Assets/avatars/", StringComparison.Ordinal)
                 || logical.StartsWith("Assets/badges/", StringComparison.Ordinal) => 256,
+            // Slingshot+'s scene (the owner's background, four fitted tables and the logo): made at the size the page draws them.
+            _ when logical.StartsWith("Assets/decor/slingshot-", StringComparison.Ordinal) => int.MaxValue,
+            // The owner's frames of Twig shooting his slingshot (twig-sling.00, .01, …: one 1120 x 1200 canvas), kept as made.
+            _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,
             _ when logical.StartsWith("Assets/icons/", StringComparison.Ordinal)
                 || logical.StartsWith("Assets/decor/", StringComparison.Ordinal) => 384,
             _ when logical.StartsWith("Assets/characters/", StringComparison.Ordinal) => logical.EndsWith("/group.png", StringComparison.Ordinal) ? 1024 : 512,

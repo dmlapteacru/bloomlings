@@ -111,7 +111,10 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.title")), "the title sign");
+                Expect(p.DrawnSprites.Contains(SlingshotPhysicsScreen.Logo) || Shows(p, PlaytestText.T("minigame.slingshot_physics.title")), "the owner's logo, or the title sign while it is missing");
+                Expect(p.HasSprite(SlingshotPhysicsScreen.Logo) == p.DrawnSprites.Contains(SlingshotPhysicsScreen.Logo), "the logo shows when the build carries it");
+                Expect(p.DrawnSprites.Contains(SlingshotPhysicsArt.Background) == p.HasSprite(SlingshotPhysicsArt.Background), "the owner's background behind the scene when the build carries it");
+                Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
                 Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", 1, game.StageCount)), "the progress says 1 / 6");
                 Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotGame.StartAcorns)), "the acorns left");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");

@@ -84,11 +84,21 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The page's header: back, the title (<paramref name="titleKey"/>) on the wooden sign, the time left to Friday's end.</summary>
-        internal static void Header(IPainter p, DesignApp app, SlingshotRegions r, string titleKey)
+        /// <summary>The page's header: back, the title (<paramref name="titleKey"/>) on the wooden sign or the owner's <paramref name="logo"/> picture when the build carries it, the time left to Friday's end.</summary>
+        internal static void Header(IPainter p, DesignApp app, SlingshotRegions r, string titleKey, string? logo = null)
         {
             Kit.RoundButton(p, r.Back.CenterX, r.Back.CenterY, r.Back.Width, "ui.back", app.CardClose);
-            Kit.WoodSign(p, r.Title, PlaytestText.T(titleKey), T.Title, SignDecor.Ivy);
+            if (logo != null && p.HasSprite(logo))
+            {
+                // The owner's logo in the title's place (Slingshot+), fitted between the back button, the timer and the bar.
+                p.Mark("ui.minigame.logo");
+                p.Sprite(logo, SlingshotScenePictures.LogoBox(r, p.U(1f)));
+            }
+            else
+            {
+                Kit.WoodSign(p, r.Title, PlaytestText.T(titleKey), T.Title, SignDecor.Ivy);
+            }
+
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(UntilFriday(app.LocalNow)), prefix: false);
         }
 

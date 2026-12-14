@@ -113,3 +113,32 @@ and content boxes, `Kit.Skin` draws them (the playtest only).
 | `ui9-plank.png` | Home's bubble labels: a smooth rounded plank (the owner's third picture, which replaced the pointed plank with a flower; its baked light grey checkerboard keyed out) | 2000 × 667 WebP `f0058fb691f7dca91867500235ac139f47a2f9e1761d64044195bb9d8b601b5e` | 1680 × 477 | `981dfd118c7478103adf789064fa068502d38b4d9cf2e2e70726c083872e6641` |
 
 The Level plaque and the win's sign went back to their own sign, warmed (`Navigation/level-sign-v2.png`): the owner, "return the level plaque as it was before the dark one, but bring it a little to the colour of the current ones".
+
+## Slingshot+'s scene — 2026-12-14
+
+Six pictures the owner made with an AI tool and sent on 2026-12-14 for Twig's Slingshot+ (plan
+`product/plans/slingshot-skins-2026-12-14.md` §3): a spring-fair background, four tables with tablecloths and the
+"Twig's Slingshot" logo. The originals are kept as source data (not APK assets) in `tools/slingshot-skins/source/scene/`;
+`python3 -I tools/slingshot-skins/prepare_scene.py` writes the derivatives below and its record
+`tools/slingshot-skins/scene.json` (the measured geometry and the slice lines; the kit's `SlingshotScenePictures` holds the
+same numbers).
+
+- The background is kept as delivered and stored as JPEG (quality 90, 4:2:0), as the other opaque backgrounds.
+- Each table: its alpha cleaned (the table's own connected shape, alpha 96 and over, kept with a 3 px antialiased rim;
+  the noise specks and the fringe round it cleared; alpha 248 and over made opaque), then fitted to the physics table's
+  parallel view (16° from above): the top face un-tapered (each row stretched across so the back edge is as wide as the
+  front edge, the side lines fitted on the silhouette; rows spaced as a parallel view spaces them) and squeezed into the
+  projected top (2.2 · sin 16° = 0.61 cell), the rest squeezed down by one scale (0.77–0.85) so the front legs' feet stand
+  on the floor line; 160 px a cell on one 1184 × 518 canvas for all four, the physics top's ends 0.08 cell inside the
+  painted top's ends. Premultiplied resampling, a 2× supersample brought down with Lanczos.
+- The logo: its alpha cleaned the same way, cut to its alpha box (243, 9)–(1951, 714) and resized with Lanczos
+  (premultiplied) to 768 px wide (it shows about 340 px wide on a 1080 px page).
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `slingshot-background.jpg` | a spring fair under a blossoming tree: tents with bunting, a windmill, a target, a big lawn | `background-spring-fair.png` 941 × 1672 `c4a613f4154d85136c17e50bd107d89ab449a3d72082278fa0ef98a0a3172128` | 941 × 1672 JPEG | `29d06a1dd232f3eaec91ee0301a45afe431bcb596f7726ee4b292c38579b3386` |
+| `slingshot-table-yellow.png` | a wooden table, a yellow gingham cloth hanging under its top | `table-yellow-gingham.png` 1122 × 1402 `806b48dd7277c4f7ea1b1a05d7376a53f2ce9354794ec0aeaa4dd8fdf1dbe1b6` | 1184 × 518 | `f1a29b48fa133289f53048afd32db602d40ab0ed0b14e26b992610afe94091a9` |
+| `slingshot-table-red.png` | a red gingham cloth over the whole table | `table-red-gingham.png` 1122 × 1402 `7830731ddf733e43ef9dfb808d312d5933aa131d5e1edbc0560128c410480789` | 1184 × 518 | `a1611ea3468d6b7c3b4d155bfabd92580eb88fae1afe903b1462e820221154ee` |
+| `slingshot-table-pink.png` | a pink polka-dot cloth over the front of a plank top, a rail between the legs | `table-pink-dots.png` 1122 × 1402 `88608d61db8cf17890339edad080d5711efb0f0c32cacf34fb42242e798da150` | 1184 × 518 | `ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7` |
+| `slingshot-table-blue.png` | a blue and white striped cloth with a scalloped hem | `table-blue-stripes.png` 1122 × 1402 `51c2a992e950031226e0d81daa157ae5d40444b2f53703340108fb85aa17d425` | 1184 × 518 | `01230d7ffe729c45f794082044d7ae35cd69e8b545b61b1330dfd649140d487a` |
+| `slingshot-logo.png` | "Twig's Slingshot" on a wooden sign with a slingshot, an acorn, leaves and white flowers | `slingshot-logo.png` 2172 × 724 `8398077c2f57c31c33c54e4e4661223f72b17400049aeac290744bc4fc4bcb9f` | 768 × 317 | `80b4969b216f7946a6595c7d496fae1e11ec6b4b9b46d9c287edff924e0c00cd` |

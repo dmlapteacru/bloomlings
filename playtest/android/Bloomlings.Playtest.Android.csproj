@@ -64,6 +64,8 @@
     <AndroidAsset Include="../../client/Assets/Bloomlings/Art/Icons/Resources/Icons/*.png" Link="Assets/icons/%(Filename)%(Extension)" />
     <AndroidAsset Include="../../client/Assets/Bloomlings/Art/Badges/Resources/Badges/*.png" Link="Assets/badges/%(Filename)%(Extension)" />
     <AndroidAsset Include="../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/*.png" Link="Assets/decor/%(Filename)%(Extension)" />
+    <!-- Slingshot+'s opaque background (slingshot-background.jpg), found by its name with the extension. -->
+    <AndroidAsset Include="../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/*.jpg" Link="Assets/decor/%(Filename)%(Extension)" />
     <!-- The numbers of the owner's animation of Twig with his slingshot beside its frames (twig-sling.json, TwigSlingAnimation), when present. -->
     <AndroidAsset Include="../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/*.json" Link="Assets/decor/%(Filename)%(Extension)" />
     <!-- The owner's pictures on Slingshot+'s items (the skins pilot of 2026-12-14: the jars' labels and lids). -->
