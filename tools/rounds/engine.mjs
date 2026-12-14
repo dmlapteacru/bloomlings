@@ -6,7 +6,8 @@
 // - a group is available when no other pod stands before any of its members (§8: members may stand over each other);
 // - boards up to 64×64 with the frame (calendar pictures up to 1400 cells, §2; the event large scenes up to 60×60, the
 //   owner, 2026-12-10);
-// - 4 or 5 places (§1; the repair of the fifth place, §8, is not played yet).
+// - 4 or 5 places (§1); a repair level starts with 4 and gets the fifth when the work of its material reaches the count
+//   (§8 «Twig Ремонт пятого места», 2026-12-13; rules.cjs repairPlace, README «Repair»).
 // Mechanics it plays: hidden pods (reveal on reaching the top), linked groups, Sprig's bridge, hidden cells (a «?» cell
 // reveals when it gets an open neighbour reachable from an entry, 17 §8; rules.cjs revealCells), the latch with its acorn
 // key (a column element that opens when it is on top and an open path reaches its key, 17 §8; rules.cjs openLatches;

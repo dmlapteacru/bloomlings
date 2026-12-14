@@ -46,11 +46,10 @@
   "Y": 74,
   "O": 34
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0116",
  "createdAt": "2026-10-27",
  "history": [],
- "note": null,
- "decidedAt": "2026-10-27",
- "usedBy": "L0004"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

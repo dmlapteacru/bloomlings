@@ -49,10 +49,10 @@
   "A": 3,
   "R": 106
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "packs-1083-1182",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01"
+ "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+ "decidedAt": "2026-12-12"
 }

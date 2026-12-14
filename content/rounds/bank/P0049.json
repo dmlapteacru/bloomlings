@@ -47,6 +47,32 @@
    "reasons": {
     "не тот класс по быстрой оценке": 64
    }
+  },
+  {
+   "combo": "Normal|canal|intro|tune|2026-11-07",
+   "tune": {
+    "slot": "intro",
+    "t": 0.45,
+    "attempts": 1,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 18
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
+ ],
+ "tune": {
+  "Normal|canal|intro": {
+   "t": 0.45,
+   "cols": 3,
+   "offset": -3.71,
+   "quick": 0.975,
+   "at": "2026-12-12"
+  }
+ },
+ "placed": [
+  "P0049-Ncanal-g1107-s3-0-intro"
  ]
 }

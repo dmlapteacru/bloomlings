@@ -57,11 +57,10 @@
   "R": 82,
   "D": 26
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0168-D",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01",
- "usedBy": "L0174"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

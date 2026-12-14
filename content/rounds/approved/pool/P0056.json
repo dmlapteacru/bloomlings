@@ -1,7 +1,7 @@
 {
  "code": "P0056",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0067",
  "version": 1,
  "title": "6–7",
  "theme": "batch-0011",
@@ -10,6 +10,8 @@
  "source": "интернет-мем/тренд",
  "reference": "6–7 / six-seven [T1]",
  "locked": null,
+ "rights": "owner",
+ "rightsNote": "владелец 12.12.2026: «67 заменить на P0056»",
  "stages": [
   "10–24",
   "25–60",

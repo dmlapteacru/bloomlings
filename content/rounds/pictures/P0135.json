@@ -102,8 +102,10 @@
   "L": 45,
   "Y": 44
  },
- "status": "draft",
+ "status": "rejected",
  "batch": "split-L0050",
  "createdAt": "2026-10-30",
- "history": []
+ "history": [],
+ "note": "владелец 12.12.2026: черновики отклонить",
+ "decidedAt": "2026-12-12"
 }

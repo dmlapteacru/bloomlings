@@ -63,6 +63,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
         private RoundPlacesView _places = null!;
         private TrayView _tray = null!;
         private RoundFlightsView _flights = null!;
+        private RepairView _repair = null!;
         private BoosterBar _boosters = null!;
         private WinScreen _win = null!;
         private MilestoneCard _milestoneCard = null!;
@@ -197,6 +198,9 @@ namespace Bloomlings.Client.Gameplay.Rounds
             _board.CellTapped += OnCellTapped;
             _places.PlaceTapped += OnPlaceTapped;
 
+            // Over the places: Twig's repair of the fifth place (17 §8, FR-071).
+            _repair = RepairView.Create(UiFactory.Stretch(UiFactory.CreateRect("RoundRepair", _root)));
+
             // Over the slots and the tray: the committed pods' flights, then the clearing style's items flying to the places.
             _flights = RoundFlightsView.Create(UiFactory.Stretch(UiFactory.CreateRect("RoundFlights", _root)));
             _fxOver = ClearFxView.Create(_root, "ClearFxOver");
@@ -273,7 +277,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
         {
             RoundLevelCore core = _core!;
             (float w, float h, Insets insets) = UiKit.ScreenFrame();
-            int places = Math.Max(RoundRules.Capacity, core.Animator.PlaceCount);
+            int places = Math.Max(RoundRules.Capacity, core.Animator.RowPlaces);
             var key = (w, h, places, _hasBoosters, _labelled);
             if (!force && _regions != null && key.Equals(_layoutKey))
             {
@@ -314,6 +318,19 @@ namespace Bloomlings.Client.Gameplay.Rounds
                 _board.Relayout(board);
                 _fx.Reset();
             }
+        }
+
+        /// <summary>Twig's repair over its place (17 §8, FR-071), hidden without one or once it has played.</summary>
+        private void ShowRepair(RoundLevelCore core, RoundBoardLayout layout)
+        {
+            int place = core.Animator.RepairPlace;
+            if (place < 0 || _regions == null || place >= _regions.Slots.Count)
+            {
+                _repair.Hide();
+                return;
+            }
+
+            _repair.Show(core, _regions.Slots[place], layout, core.UiNow);
         }
 
         /// <summary>The garden backdrop of the level band (FR-066), and the win's.</summary>
@@ -372,6 +389,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             RenderFx(layout);
 
             _places.Show(core, _placeCells);
+            ShowRepair(core, layout);
             _tray.ShowRound(core, _podGrid!, core.HudLive && !core.Targeting.HasValue);
             _flights.Show(core, _placeTiles, _launch);
             _flights.ShowKeys(core, _board.KeyRestBox, LatchLockScreenBox);

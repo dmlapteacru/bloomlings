@@ -1,0 +1,33 @@
+{
+ "picture": "P0926",
+ "candidates": [],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|repair+links||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": 0.52,
+    "attempts": 1,
+    "quick": 4,
+    "evaluated": 1,
+    "seconds": 6
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
+  }
+ ],
+ "tune": {
+  "Normal|repair+links|regular": {
+   "t": 0.52,
+   "cols": 4,
+   "offset": -3.78,
+   "quick": 0.625,
+   "at": "2026-12-14"
+  }
+ },
+ "placed": [
+  "P0926-Nrepair+links-g1213-0"
+ ]
+}

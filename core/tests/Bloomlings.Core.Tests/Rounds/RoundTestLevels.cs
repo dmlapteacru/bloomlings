@@ -47,6 +47,11 @@ namespace Bloomlings.Core.Tests.Rounds
 
         public static JsonElement ReferenceShutterCase(string name) => ReferenceShutterCases.First(c => c.GetProperty("name").GetString() == name);
 
+        /// <summary>The fixture's repair cases (17 §8 «Twig Ремонт пятого места»): a small level and placed levels given a repair.</summary>
+        public static IEnumerable<JsonElement> ReferenceRepairCases => Reference.GetProperty("repairs").EnumerateArray();
+
+        public static JsonElement ReferenceRepairCase(string name) => ReferenceRepairCases.First(c => c.GetProperty("name").GetString() == name);
+
         /// <summary>A placed level from <c>content/rounds/levels/L####.json</c>, with its class, introduction and mechanics.</summary>
         public static RoundLevel Content(int number)
         {
@@ -153,6 +158,14 @@ namespace Bloomlings.Core.Tests.Rounds
                 mechanics.Add("shutters");
             }
 
+            RoundRepair? repair = d.TryGetProperty("repair", out JsonElement rp)
+                ? new RoundRepair((rp.TryGetProperty("material", out JsonElement rm) ? rm : rp.GetProperty("code")).GetString()![0], rp.GetProperty("count").GetInt32())
+                : null;
+            if (repair != null)
+            {
+                mechanics.Add("repair");
+            }
+
             RoundIntroduction? introduction = null;
             if (intro != null)
             {
@@ -163,7 +176,7 @@ namespace Bloomlings.Core.Tests.Rounds
             int capacity = d.TryGetProperty("capacity", out JsonElement cap) ? cap.GetInt32() : 5;
             return new RoundLevel(number, d.GetProperty("w").GetInt32(), d.GetProperty("h").GetInt32(), rows, pods, tray, entries, bridge, capacity,
                 ClassOf(cls), introduction: introduction, mechanics: mechanics, exception: exception, hiddenCells: hiddenCells, latches: latches,
-                channel: channel, shutters: shutters);
+                channel: channel, shutters: shutters, repair: repair);
         }
 
         public static RoundClass ClassOf(string cls) => cls switch

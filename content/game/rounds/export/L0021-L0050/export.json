@@ -42,10 +42,10 @@
   "P0155",
   "P0098",
   "P0166",
-  "P0057",
+  "P1014",
   "P0060",
   "P0082",
-  "P0030",
+  "P1181",
   "P0153",
   "P0008",
   "P0012",
@@ -54,8 +54,8 @@
   "P0157",
   "P0079",
   "P0061",
-  "P0160",
-  "P0163",
+  "P1008",
+  "P0290",
   "P0165",
   "P0161",
   "P0162",
@@ -65,18 +65,29 @@
   "P0022",
   "P0095",
   "P0019",
-  "P0167",
+  "P0995",
   "P0159"
  ],
  "exceptions": [
   {
    "level": 30,
    "rule": "calm test (17 §5, amendment of 2026-10-31)"
+  },
+  {
+   "sequence": true,
+   "rule": "Normal median of L28–L50 above 60 % (17 §5)",
+   "reason": "the median comes from levels the rebuild did not change; the rebuilt L38, L39, L49 are below it and the old pictures gave the same median",
+   "decidedBy": "owner",
+   "decidedAt": "2026-12-12",
+   "word": "Принять как исключение",
+   "notes": [
+    "медиана обычных Normal вне 50–60 % в окнах по 20 уровней: L28–L50 (61–63 %); по диапазону 60 % (§5)"
+   ]
   }
  ],
  "engine": {
-  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
-  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
   "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  },
@@ -85,12 +96,12 @@
   "pictures": 30,
   "proofs": 30,
   "conformance": 30,
-  "randomGames": 5700,
+  "randomGames": 6000,
   "ownerAttempts": 0
  },
  "confirmed": "content/rounds/runs/L0021-L0050/confirmed.json",
  "audit": "content/rounds/audit-L0021-L0050.md",
  "ownerResults": [],
- "exportedAt": "2026-11-05T12:07:56.973Z",
+ "exportedAt": "2026-12-14T10:51:35.704Z",
  "fixtureErrors": []
 }

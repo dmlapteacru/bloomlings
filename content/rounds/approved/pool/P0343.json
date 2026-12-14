@@ -1,7 +1,7 @@
 {
  "code": "P0343",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0214",
  "version": 1,
  "title": "Следы динозавра на куске Луны",
  "theme": "Доисторические находки",

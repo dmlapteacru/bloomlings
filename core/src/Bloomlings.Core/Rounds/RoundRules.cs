@@ -123,6 +123,12 @@ namespace Bloomlings.Core.Rounds
                 capacity = level.Capacity > 0 ? level.Capacity : Capacity;
             }
 
+            // Twig's repair (17 §8, 2026-12-13): a repair level always starts with four places, whatever the caller passes.
+            if (level.Repair != null)
+            {
+                capacity = Capacity - 1;
+            }
+
             if (capacity < 3 || capacity > 5)
             {
                 throw new ArgumentOutOfRangeException(nameof(capacity), "Capacity must be 3, 4 or 5.");
@@ -132,6 +138,10 @@ namespace Bloomlings.Core.Rounds
 
             // Shutters (17 §8, 2026-11-05): all closed at the start (each counts at least 1), before any reach is taken.
             SyncShutters(state);
+
+            // Twig's repair (17 §8): broken at the start (its count is at least 1; reference syncRepair).
+            state.Broken = level.Repair != null;
+            SyncRepair(state);
 
             // A latch on top at the start whose key is already reached starts open (before the tops reveal).
             SyncLatches(state);
@@ -328,6 +338,48 @@ namespace Bloomlings.Core.Rounds
             }
 
             return opened;
+        }
+
+        /// <summary>
+        /// Repairs the fifth place when its count is reached (reference <c>repairPlace</c>, rules 17 §8 «Twig Ремонт пятого
+        /// места», 2026-12-13): a place is added at the right end of the row (-1; every pod keeps its place, nothing
+        /// compacts) with a <see cref="RoundEventType.Repair"/> at <paramref name="at"/> naming it. Called after every board
+        /// change, right after the shutters it opens (before the cell reveals, latches and the channel). No tap and no free
+        /// place needed. Returns whether it repaired.
+        /// </summary>
+        public static bool RepairPlace(RoundState state, List<RoundEvent>? events, long at = 0)
+        {
+            RoundRepair? r = state.Level.Repair;
+            if (r == null || !state.Broken || state.RepairDone < r.Count)
+            {
+                return false;
+            }
+
+            Grow(state);
+            events?.Add(RoundEvent.RepairDone(at, state.Slots.Length - 1));
+            return true;
+        }
+
+        /// <summary>Repairs silently when the board already reached the count (reference <c>syncRepair</c>; a fresh state).</summary>
+        public static void SyncRepair(RoundState state)
+        {
+            RoundRepair? r = state.Level.Repair;
+            if (r != null && state.Broken && state.RepairDone >= r.Count)
+            {
+                Grow(state);
+            }
+        }
+
+        /// <summary>Whether the board says the fifth place is repaired (reference <c>repairDue</c>), whatever the places are.</summary>
+        public static bool RepairDue(RoundState state) => state.Level.Repair != null && state.RepairDone >= state.Level.Repair.Count;
+
+        private static void Grow(RoundState state)
+        {
+            var slots = new int[state.Slots.Length + 1];
+            Array.Copy(state.Slots, slots, state.Slots.Length);
+            slots[slots.Length - 1] = -1;
+            state.Slots = slots;
+            state.Broken = false;
         }
 
         /// <summary>Recomputes the shutters from the board (reference <c>syncShutters</c>; a fresh state or a restored snapshot), silently.</summary>

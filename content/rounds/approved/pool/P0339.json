@@ -1,7 +1,7 @@
 {
  "code": "P0339",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0205",
  "version": 1,
  "title": "Автомат карманных закатов",
  "theme": "Необычные магазины",

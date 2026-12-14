@@ -20,12 +20,168 @@
     "связки ловушками: очередь сама остаётся выше зоны": 1,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 4,
+    "quick": 4,
+    "evaluated": 0,
+    "seconds": 8
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links+hidden||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 5,
+    "quick": 11,
+    "evaluated": 1,
+    "seconds": 17
+   },
+   "tried": 5,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links+latch+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 4,
+    "quick": 4,
+    "evaluated": 0,
+    "seconds": 5
+   },
+   "tried": 4,
+   "found": 0,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "быстрая оценка вне зоны после поправок": 3,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Super Hard|links+shutters+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.99,
+    "attempts": 64,
+    "quick": 32,
+    "evaluated": 5,
+    "seconds": 729
+   },
+   "tried": 64,
+   "found": 0,
+   "reasons": {
+    "акценты: под створками (строим без них)": 64,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 41,
+    "быстрая оценка вне зоны после поправок": 18,
+    "evaluate: створки: створки 1 (N 40): открылись при 92 % W на сохранённом решении, нужно до 80 % (§8)": 4,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  },
+  {
+   "combo": "Normal|latch+links+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 5,
+    "quick": 12,
+    "evaluated": 0,
+    "seconds": 7
+   },
+   "tried": 5,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 4,
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": 0.63,
+    "attempts": 2,
+    "quick": 11,
+    "evaluated": 1,
+    "seconds": 22
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1
+   }
+  },
+  {
+   "combo": "Normal|links+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": 0.63,
+    "attempts": 3,
+    "quick": 8,
+    "evaluated": 0,
+    "seconds": 10
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
   }
  ],
  "tune": {
   "Normal|latch+links+cells|regular": {
    "trap": true,
    "offset": -0.01
+  },
+  "Normal|links+cells|regular": {
+   "trap": true,
+   "offset": 1.07,
+   "t": 0.63,
+   "cols": 4,
+   "quick": 0.525,
+   "at": "2026-12-13"
+  },
+  "Normal|links+hidden|regular": {
+   "trap": true,
+   "offset": -0.18
+  },
+  "Normal|links+latch+cells|regular": {
+   "trap": true,
+   "offset": 1.84
+  },
+  "Super Hard|links+shutters+cells|Super Hard": {
+   "t": 0.99,
+   "cols": 3,
+   "offset": 0.23,
+   "quick": 0.2,
+   "at": "2026-12-12"
+  },
+  "Normal|latch+links+hidden|regular": {
+   "trap": true,
+   "offset": -0.01
   }
- }
+ },
+ "placed": [
+  "P0343-Nlinks+cells-g1213-a-1"
+ ]
 }

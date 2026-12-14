@@ -1548,6 +1548,24 @@
    "tried": 1,
    "found": 1,
    "reasons": {}
+  },
+  {
+   "combo": "Hard|links+shutters||tune|2026-11-07",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.53,
+    "attempts": 6,
+    "quick": 12,
+    "evaluated": 4,
+    "seconds": 59
+   },
+   "tried": 6,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 3,
+    "связки: доза снижена до минимума (вынужденные решения)": 3,
+    "быстрая оценка вне зоны после поправок": 2
+   }
   }
  ],
  "tune": {
@@ -1561,6 +1579,16 @@
    "offset": -4.19,
    "quick": 1,
    "at": "2026-11-14"
+  },
+  "Hard|links+shutters|Hard": {
+   "t": 0.53,
+   "cols": 3,
+   "offset": -6.94,
+   "quick": 0.325,
+   "at": "2026-12-12"
   }
- }
+ },
+ "placed": [
+  "P1088-Hlinks+shutters-g1107-a-s2-5"
+ ]
 }

@@ -63,6 +63,23 @@
     "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
     "evaluate: спокойная игра: Hard выигрывается в 71 % (не больше 50 %, §5)": 1
    }
+  },
+  {
+   "combo": "Hard|links+shutters+hidden||tune|2026-11-07",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.44,
+    "attempts": 5,
+    "quick": 15,
+    "evaluated": 2,
+    "seconds": 60
+   },
+   "tried": 5,
+   "found": 1,
+   "reasons": {
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "быстрая оценка вне зоны после поправок": 3
+   }
   }
  ],
  "tune": {
@@ -79,6 +96,16 @@
    "offset": -3.31,
    "quick": 0.1,
    "at": "2026-11-14"
+  },
+  "Hard|links+shutters+hidden|Hard": {
+   "t": 0.44,
+   "cols": 4,
+   "offset": -1.69,
+   "quick": 0.35,
+   "at": "2026-12-12"
   }
- }
+ },
+ "placed": [
+  "P0230-Hlinks+shutters+hidden-g1107-a-s2-4"
+ ]
 }

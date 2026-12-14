@@ -57,10 +57,10 @@
   "N": 133,
   "P": 9
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0168-D",
  "createdAt": "2026-11-01",
  "history": [],
- "note": null,
- "decidedAt": "2026-11-01"
+ "note": "владелец 12.12.2026: больше не одобрена, убрать из пула",
+ "decidedAt": "2026-12-12"
 }

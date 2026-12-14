@@ -20,6 +20,8 @@
 //   of the clear or bridge that reached the spring (after that change's cellReveal and latchOpen lines); a shutterOpen line
 //   the time of the clear that reached its count, right after the clear line and before its cellReveal lines; several
 //   shutters in increasing order. A channel command is {type:'channel', exit, atUs};
+// - repair (17 §8, 2026-12-13): a repair line the time of the clear that reached its count, right after that clear's
+//   shutterOpen lines and before its cellReveal lines;
 // - depart `route=` is the route's cell count (entry … target, both included), the pilot's routeLength;
 // - a step line's time is the step's own time; complete carries the release time;
 // - `steps` in the signature are `atUs:type:idOrPod`, check steps included, in the timeline's step order;
@@ -42,7 +44,8 @@ export function fingerprints(){return Object.fromEntries(Object.entries(ENGINE_F
 export function us(ms){const v=ms*1000,r=Math.round(v);if(!Number.isFinite(v)||Math.abs(v-r)>1e-3)throw Error(`time ${ms} ms is not a whole µs`);return r;}
 
 // the engine's level object from a round-level.v1 definition (pods carry `code` on the wire, `color` in the engine)
-export function engineLevel(def){return {id:def.number,w:def.board.w,h:def.board.h,rowsBottomFirst:def.board.rowsBottomFirst,entries:def.board.entries,capacity:def.capacity,
+// (a repair level, 17 §8, 2026-12-13: round-level.v1's capacity is the full row; the engine's level has the repair instead)
+export function engineLevel(def){return {id:def.number,w:def.board.w,h:def.board.h,rowsBottomFirst:def.board.rowsBottomFirst,entries:def.board.entries,...(def.repair?{repair:{material:def.repair.code,count:def.repair.count}}:{capacity:def.capacity}),
  pods:def.pods.map(p=>({color:p.code,count:p.count,...(p.mystery?{mystery:p.mystery}:{}),...(p.group?{group:p.group}:{})})),tray:def.tray,...(def.board.hero?{hero:def.board.hero}:{}),...(def.board.hiddenCells?{hiddenCells:def.board.hiddenCells}:{}),...(def.latches?{latches:def.latches.map(l=>({column:l.column,depth:l.depth,key:l.key}))}:{}),
  // water channel and shutters (17 §8, 2026-11-05): board.channel, board.shutters of round-level.v1
  ...(def.board.channel?{channel:{spring:def.board.channel.spring,exits:def.board.channel.exits.map(e=>({cell:e.cell,route:e.route.slice(),rideUs:e.rideUs}))}}:{}),
@@ -68,6 +71,8 @@ export function lineOf(e,nowUs){
   case 'channelReady':return `${e.at!=null?us(e.at):nowUs} channelReady`;
   // wooden shutters (17 §8, 2026-11-05): a shutter opened at the time of the clear that reached its count
   case 'shutterOpen':return `${e.at!=null?us(e.at):nowUs} shutterOpen shutter=${e.shutter}`;
+  // Twig's repair of the fifth place (17 §8, 2026-12-13): the fifth place added at the time of the clear that reached its count
+  case 'repair':return `${e.at!=null?us(e.at):nowUs} repair slot=${e.slot}`;
   case 'depart':{const [id,pod,cell,,start,arrive,clear,done,routeLength]=e.plan;return `${us(start)} depart id=${id} pod=${pod} cell=${cell} arrive=${us(arrive)} clear=${us(clear)} done=${us(done)} route=${routeLength}`;}
   case 'arrive':return `${us(e.at)} arrive id=${e.id}`;
   case 'clear':return `${us(e.at)} clear id=${e.id} cell=${e.jobCell}`;

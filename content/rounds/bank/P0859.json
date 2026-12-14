@@ -1,0 +1,2659 @@
+{
+ "picture": "P0859",
+ "candidates": [
+  {
+   "id": "P0859-Nrepair+latch-g1213-a-s3-1",
+   "picture": "P0859",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "repair+latch",
+   "gen": "2026-12-13",
+   "level": {
+    "id": 1,
+    "title": "Груша-тележка с урожаем",
+    "subject": "P0859",
+    "w": 48,
+    "h": 48,
+    "rowsBottomFirst": [
+     "########################.#######################",
+     "#..............................................#",
+     "#........GGG.MMMDDDDGGGGG......CMMMDDEE........#",
+     "#...GGGGGMMMMDEEAAAEEMMMMMMMMMMMMEEEEEEDMGGG...#",
+     "#...GGGMMMDDDAEEAEAEAAMMMMMMMMDMDEAAAAAEMMGG...#",
+     "#.....GCEEEEEAEEAEAEAADMMMMMEEEEEAEEEAEEA......#",
+     "#......EEEEEEAAAEEEEAADDDDDDEEEEEAAAEEEAAE.....#",
+     "#......EEEEEEAAAEYEEAAAGGGGGGGDEEAAAEEEAAE.....#",
+     "#.....EEEDDDEEEEYYYEEEDGFGGGGGGEEAEEYYYAAE.....#",
+     "#.....EEDGGDEAAEEYYEAADGFGGFFGGEEAAEYYYAAE.....#",
+     "#.....DGGGGDEAAE..EEAAGGGGGFFGGEEAEEEEEAAE.....#",
+     "#....DGGGGGGEEEE..AEEEGGLGGGGGGDEAEEEAAEED.....#",
+     "#....GGGGGGGDEEEEEAEEEGLLLLLGGGGEEEEEAAEE......#",
+     "#...DGGGGLGGGDEEEAAAELLLLLLLLLLLEEEEEAAEGG.....#",
+     "#...GGGGLLGLLLLDEEELLLLLLLLLLLLLLGGEEEGGGG.....#",
+     "#..GGLLLLLGLLLLLLLLLLLLLLLLLLLLLLLGLGGGGGGD....#",
+     "#..GGLLLLLGGLLLLLLLLLLCCCCLLLLLLLLGLLLGGGGG....#",
+     "#..GLLLLLLEEELLLCCCCCCCCCCCCCCCLLLLLLLGGGGD....#",
+     "#.DGLLLLLLEEECCCCCCCRRRRRRRCCCCCCCLLLLGGGGGC...#",
+     "#.DGLLCCCCCCCCCCRRRRRRRRRRRRRRCCCCCLLLLGGGGD...#",
+     "#.DGCCCCCCCCRRRRRRRRRRRRRRRRRRRRCCCCLLGLLGGC...#",
+     "#.DCCCCCCRRRRRRRRRRRRRRRRRRRRRRRRRCCCLGLLGGC...#",
+     "#..CCCCCRRRRRRRRCCRRRRRRRRRRRRRRRRRCCCGGLGG....#",
+     "#..CCCCERRRRRRRRCCRRRRRRRRRRRRRRRRRDCCLLGGG....#",
+     "#...CCCERRRRRRRRRRRGGGGGRRRRRRRRRRRCCCLLGGG....#",
+     "#....CCERCCRRRRRRRRGGGGGRRRRRRAARRRCCCCGGGD....#",
+     "#.....EERCCRRRRRRRRRGGRRRRRRRRAARRRCCCCGGGD....#",
+     "#.......RRRRRRRRRRRRRRRRRRRRRRRRRRCCCCCGGGG....#",
+     "#........RRRMMMMRRRRRCCRMMMMMMRRRCCCCCCGGGG....#",
+     "#.........DMMMMMMRRRRCCMMMMMMCCCCCCCCCCCGGG....#",
+     "#.........CCDMMMMRRR..MMMMMCCCCDCCCCCCCCGGGM...#",
+     "#...........MM.MM.......MMMCCCCCCCCCCCCCGGGM...#",
+     "#...........G..MM.......MCCCCCCCCCCCCCCCGGGM...#",
+     "#..........................CCCCCCCCCCCCCCGGM...#",
+     "#...........................CCCCCCCCCCCCGGG....#",
+     "#............................CCCCCCCCCCCGGG....#",
+     "#.............................CCCCCCCCCCGG.....#",
+     "#..............................CCCCCCEEEE......#",
+     "#................................CCCCEEEE......#",
+     "#.....................................EEE......#",
+     "#.....................................AAEE.....#",
+     "#......................................AAEE....#",
+     "#......................................AAAEEEE.#",
+     "#.......................................AAAEEE.#",
+     "#........................................AAEE..#",
+     "#.........................................EEE..#",
+     "#..............................................#",
+     "################################################"
+    ],
+    "entries": [
+     24
+    ],
+    "repair": {
+     "material": "C",
+     "count": 40
+    },
+    "pods": [
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "A",
+      "count": 30
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "G",
+      "count": 51
+     },
+     {
+      "color": "G",
+      "count": 51
+     },
+     {
+      "color": "G",
+      "count": 50
+     },
+     {
+      "color": "G",
+      "count": 50
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "L",
+      "count": 46
+     },
+     {
+      "color": "L",
+      "count": 46
+     },
+     {
+      "color": "L",
+      "count": 45
+     },
+     {
+      "color": "F",
+      "count": 3
+     },
+     {
+      "color": "F",
+      "count": 3
+     },
+     {
+      "color": "Y",
+      "count": 12
+     }
+    ],
+    "tray": [
+     [
+      27,
+      29,
+      30,
+      18,
+      8,
+      19,
+      16
+     ],
+     [
+      23,
+      6,
+      2,
+      14,
+      21,
+      7
+     ],
+     [
+      11,
+      3,
+      9,
+      5,
+      1,
+      4
+     ],
+     [
+      26,
+      22,
+      28,
+      25,
+      17,
+      0
+     ],
+     [
+      24,
+      15,
+      10,
+      20,
+      13,
+      12
+     ]
+    ],
+    "recipe": "repair+latch",
+    "overlay": {
+     "walls": [],
+     "sites": [],
+     "keys": [
+      [
+       14,
+       34
+      ],
+      [
+       15,
+       34
+      ],
+      [
+       14,
+       35
+      ],
+      [
+       15,
+       35
+      ]
+     ]
+    },
+    "recolor": [
+     [
+      25,
+      35,
+      "F"
+     ],
+     [
+      26,
+      35,
+      "F"
+     ],
+     [
+      22,
+      36,
+      "F"
+     ],
+     [
+      25,
+      36,
+      "F"
+     ],
+     [
+      26,
+      36,
+      "F"
+     ],
+     [
+      22,
+      37,
+      "F"
+     ]
+    ],
+    "latches": [
+     {
+      "column": 1,
+      "depth": 3,
+      "key": 496
+     }
+    ]
+   },
+   "N": 1231,
+   "W": 1231,
+   "colours": 10,
+   "P": 31,
+   "columns": 5,
+   "linked": 0,
+   "hidden": 0,
+   "latches": 1,
+   "repair": {
+    "material": "C",
+    "count": 40
+   },
+   "slot": "regular",
+   "inZone": true,
+   "random": {
+    "runs": 100,
+    "wins": 64,
+    "share": 0.64,
+    "wilson95": [
+     0.542,
+     0.727
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 27
+     },
+     {
+      "type": "tap",
+      "pod": 29
+     },
+     {
+      "type": "tap",
+      "pod": 30
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 19
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 23
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 26
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 28
+     },
+     {
+      "type": "tap",
+      "pod": 25
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 24
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     }
+    ],
+    "forks": 2,
+    "singleSafe": 0,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 160.3
+    }
+   },
+   "fairness": {
+    "fair": true,
+    "checked": 0
+   },
+   "strategies": {
+    "left-to-right|left": true,
+    "left-to-right|right": true,
+    "right-to-left|left": true,
+    "right-to-left|right": true,
+    "top-down|left": true,
+    "top-down|right": true,
+    "bottom-up|left": false,
+    "bottom-up|right": false,
+    "diagonal|left": true,
+    "diagonal|right": true,
+    "small-first|left": false,
+    "small-first|right": false,
+    "most-now|left": true,
+    "most-now|right": true,
+    "fast-release|left": true,
+    "fast-release|right": true
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 1.45,
+      "minFree": 0,
+      "fullShare": 0.11,
+      "maxWaiting": 3
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 2.92,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 3
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 4.02,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 2.76,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 3.64,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     }
+    ],
+    "launchesAfter80": 5,
+    "lastLaunchAtW": 96,
+    "seconds": 679.4
+   },
+   "dosePos": 0.8,
+   "blend": 0.85,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.5,
+      "q": 0.975
+     },
+     {
+      "t": 0.85,
+      "q": 0.525
+     }
+    ],
+    "seconds": 5
+   },
+   "checks": {
+    "forced": 0.06,
+    "opening": null,
+    "hold": true,
+    "greedyLoses": false,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 1.62,
+     "tight": 0.94
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 137,
+     "share": 0.685,
+     "wilson95": [
+      0.618,
+      0.745
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    },
+    "latch": {
+     "latches": [
+      {
+       "latch": 0,
+       "column": 1,
+       "depth": 3,
+       "behind": 3,
+       "key": 496,
+       "atW": 0.236,
+       "command": 10,
+       "waitMs": 12200
+      }
+     ],
+     "maxBlocked": 1,
+     "limit": 3,
+     "lastOpenAtW": 0.236,
+     "waits": true,
+     "randomOverLimit": 0,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "repair": {
+     "material": "C",
+     "count": 40,
+     "atW": 0.056,
+     "command": 5,
+     "before": {
+      "places": 4,
+      "meanFree": 0.21,
+      "fullShare": 0.79,
+      "most": 4
+     },
+     "after": {
+      "places": 5,
+      "meanFree": 2.89,
+      "fullShare": 0,
+      "most": 4
+     },
+     "fastMost": 5,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "accents": {
+     "materials": [
+      {
+       "code": "F",
+       "name": "Фуксия",
+       "from": "G",
+       "cells": 6,
+       "clusters": 2,
+       "pods": [
+        {
+         "pod": 28,
+         "count": 3,
+         "row": 2
+        },
+        {
+         "pod": 29,
+         "count": 3,
+         "row": 1
+        }
+       ]
+      }
+     ],
+     "cells": 6,
+     "pressure": {
+      "with": 1.62,
+      "without": 0.79
+     }
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 3,
+   "attempt": 1
+  },
+  {
+   "id": "P0859-Nrepair+latch-g1213-a-s3-34",
+   "picture": "P0859",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "repair+latch",
+   "gen": "2026-12-13",
+   "level": {
+    "id": 1,
+    "title": "Груша-тележка с урожаем",
+    "subject": "P0859",
+    "w": 48,
+    "h": 48,
+    "rowsBottomFirst": [
+     "########################.#######################",
+     "#..............................................#",
+     "#........GGG.MMMDDDDGGGGG......CMMMDDEE........#",
+     "#...GGGGGMMMMDEEAAAEEMMMMMMMMMMMMEEEEEEDMGGG...#",
+     "#...GGGMMMDDDAEEAEAEAAMMMMMMMMDMDEAAAAAEMMGG...#",
+     "#.....GCEEEEEAEEAEAEAADMMMMMEEEEEAEEEAEEA......#",
+     "#......EEEEEEAAAEEEEAADDDDDDEEEEEAAAEEEAAE.....#",
+     "#......EEEEEEAAAEYEEAAAGGGGGGGDEEAAAEEEAAE.....#",
+     "#.....EEEDDDEEEEYYYEEEDGGGGGFGGEEAEEYYYAAE.....#",
+     "#.....EEDGGDEAAEEYYEAADGFFGGFFGEEAAEYYYAAE.....#",
+     "#.....DGGGGDEAAE..EEAAGGGGGGFGGEEAEEEEEAAE.....#",
+     "#....DGGGGGGEEEE..AEEEGGLGGGGGGDEAEEEAAEED.....#",
+     "#....GGGGGGGDEEEEEAEEEGLLLLLGGGGEEEEEAAEE......#",
+     "#...DGGGGLGGGDEEEAAAELLLLLLLLLLLEEEEEAAEGG.....#",
+     "#...GGGGLLGLLLLDEEELLLLLLLLLLLLLLGGEEEGGGG.....#",
+     "#..GGLLLLLGLLLLLLLLLLLLLLLLLLLLLLLGLGGGGGGD....#",
+     "#..GGLLLLLGGLLLLLLLLLLCCCCLLLLLLLLGLLLGGGGG....#",
+     "#..GLLLLLLEEELLLCCCCCCCCCCCCCCCLLLLLLLGGGGD....#",
+     "#.DGLLLLLLEEECCCCCCCRRRRRRRCCCCCCCLLLLGGGGGC...#",
+     "#.DGLLCCCCCCCCCCRRRRRRRRRRRRRRCCCCCLLLLGGGGD...#",
+     "#.DGCCCCCCCCRRRRRRRRRRRRRRRRRRRRCCCCLLGLLGGC...#",
+     "#.DCCCCCCRRRRRRRRRRRRRRRRRRRRRRRRRCCCLGLLGGC...#",
+     "#..CCCCCRRRRRRRRCCRRRRRRRRRRRRRRRRRCCCGGLGG....#",
+     "#..CCCCERRRRRRRRCCRRRRRRRRRRRRRRRRRDCCLLGGG....#",
+     "#...CCCERRRRRRRRRRRGGGGGRRRRRRRRRRRCCCLLGGG....#",
+     "#....CCERCCRRRRRRRRGGGGGRRRRRRAARRRCCCCGGGD....#",
+     "#.....EERCCRRRRRRRRRGGRRRRRRRRAARRRCCCCGGGD....#",
+     "#.......RRRRRRRRRRRRRRRRRRRRRRRRRRCCCCCGGGG....#",
+     "#........RRRMMMMRRRRRCCRMMMMMMRRRCCCCCCGGGG....#",
+     "#.........DMMMMMMRRRRCCMMMMMMCCCCCCCCCCCGGG....#",
+     "#.........CCDMMMMRRR..MMMMMCCCCDCCCCCCCCGGGM...#",
+     "#...........MM.MM.......MMMCCCCCCCCCCCCCGGGM...#",
+     "#...........G..MM.......MCCCCCCCCCCCCCCCGGGM...#",
+     "#..........................CCCCCCCCCCCCCCGGM...#",
+     "#...........................CCCCCCCCCCCCGGG....#",
+     "#............................CCCCCCCCCCCGGG....#",
+     "#.............................CCCCCCCCCCGG.....#",
+     "#..............................CCCCCCEEEE......#",
+     "#................................CCCCEEEE......#",
+     "#.....................................EEE......#",
+     "#.....................................AAEE.....#",
+     "#......................................AAEE....#",
+     "#......................................AAAEEEE.#",
+     "#.......................................AAAEEE.#",
+     "#........................................AAEE..#",
+     "#.........................................EEE..#",
+     "#..............................................#",
+     "################################################"
+    ],
+    "entries": [
+     24
+    ],
+    "repair": {
+     "material": "C",
+     "count": 45
+    },
+    "pods": [
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "A",
+      "count": 30
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "G",
+      "count": 51
+     },
+     {
+      "color": "G",
+      "count": 51
+     },
+     {
+      "color": "G",
+      "count": 50
+     },
+     {
+      "color": "G",
+      "count": 50
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "L",
+      "count": 46
+     },
+     {
+      "color": "L",
+      "count": 46
+     },
+     {
+      "color": "L",
+      "count": 45
+     },
+     {
+      "color": "F",
+      "count": 3
+     },
+     {
+      "color": "F",
+      "count": 3
+     },
+     {
+      "color": "Y",
+      "count": 12
+     }
+    ],
+    "tray": [
+     [
+      27,
+      6,
+      28,
+      8,
+      4,
+      17
+     ],
+     [
+      11,
+      22,
+      2,
+      5,
+      18,
+      0,
+      16
+     ],
+     [
+      26,
+      10,
+      9,
+      14,
+      21,
+      12
+     ],
+     [
+      24,
+      15,
+      30,
+      25,
+      13,
+      7
+     ],
+     [
+      23,
+      3,
+      29,
+      20,
+      1,
+      19
+     ]
+    ],
+    "recipe": "repair+latch",
+    "overlay": {
+     "walls": [],
+     "sites": [],
+     "keys": [
+      [
+       14,
+       34
+      ],
+      [
+       15,
+       34
+      ],
+      [
+       14,
+       35
+      ],
+      [
+       15,
+       35
+      ]
+     ]
+    },
+    "recolor": [
+     [
+      26,
+      35,
+      "F"
+     ],
+     [
+      22,
+      36,
+      "F"
+     ],
+     [
+      23,
+      36,
+      "F"
+     ],
+     [
+      26,
+      36,
+      "F"
+     ],
+     [
+      27,
+      36,
+      "F"
+     ],
+     [
+      26,
+      37,
+      "F"
+     ]
+    ],
+    "latches": [
+     {
+      "column": 1,
+      "depth": 5,
+      "key": 496
+     }
+    ]
+   },
+   "N": 1231,
+   "W": 1231,
+   "colours": 10,
+   "P": 31,
+   "columns": 5,
+   "linked": 0,
+   "hidden": 0,
+   "latches": 1,
+   "repair": {
+    "material": "C",
+    "count": 45
+   },
+   "slot": "regular",
+   "inZone": false,
+   "random": {
+    "runs": 100,
+    "wins": 81,
+    "share": 0.81,
+    "wilson95": [
+     0.722,
+     0.875
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 27
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 28
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 26
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 24
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 30
+     },
+     {
+      "type": "tap",
+      "pod": 25
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 23
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 29
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 19
+     }
+    ],
+    "forks": 5,
+    "singleSafe": 0,
+    "unknown": 0,
+    "fast": {
+     "status": "lost",
+     "seconds": 116
+    }
+   },
+   "fairness": {
+    "fair": true,
+    "checked": 0
+   },
+   "strategies": {
+    "left-to-right|left": false,
+    "left-to-right|right": false,
+    "right-to-left|left": true,
+    "right-to-left|right": true,
+    "top-down|left": true,
+    "top-down|right": true,
+    "bottom-up|left": false,
+    "bottom-up|right": false,
+    "diagonal|left": true,
+    "diagonal|right": true,
+    "small-first|left": false,
+    "small-first|right": false,
+    "most-now|left": true,
+    "most-now|right": true,
+    "fast-release|left": true,
+    "fast-release|right": true
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 1.13,
+      "minFree": 0,
+      "fullShare": 0.35,
+      "maxWaiting": 4
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 1.56,
+      "minFree": 0,
+      "fullShare": 0.14,
+      "maxWaiting": 4
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 2.66,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 3.83,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4.37,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     }
+    ],
+    "launchesAfter80": 6,
+    "lastLaunchAtW": 98,
+    "seconds": 778.8
+   },
+   "dosePos": 1,
+   "blend": 1,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.84,
+      "q": 0.725
+     },
+     {
+      "t": 1,
+      "q": 0.775
+     }
+    ],
+    "seconds": 24
+   },
+   "checks": {
+    "forced": 0.06,
+    "opening": null,
+    "hold": true,
+    "greedyLoses": false,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 1.28,
+     "tight": 0.93
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 170,
+     "share": 0.85,
+     "wilson95": [
+      0.794,
+      0.893
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    },
+    "latch": {
+     "latches": [
+      {
+       "latch": 0,
+       "column": 1,
+       "depth": 5,
+       "behind": 2,
+       "key": 496,
+       "atW": 0.357,
+       "command": 13,
+       "waitMs": 120075
+      }
+     ],
+     "maxBlocked": 1,
+     "limit": 3,
+     "lastOpenAtW": 0.357,
+     "waits": true,
+     "randomOverLimit": 0,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "repair": {
+     "material": "C",
+     "count": 45,
+     "atW": 0.055,
+     "command": 4,
+     "before": {
+      "places": 4,
+      "meanFree": 1.24,
+      "fullShare": 0.33,
+      "most": 4
+     },
+     "after": {
+      "places": 5,
+      "meanFree": 2.5,
+      "fullShare": 0.12,
+      "most": 5
+     },
+     "fastMost": 5,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "accents": {
+     "materials": [
+      {
+       "code": "F",
+       "name": "Фуксия",
+       "from": "G",
+       "cells": 6,
+       "clusters": 2,
+       "pods": [
+        {
+         "pod": 28,
+         "count": 3,
+         "row": 2
+        },
+        {
+         "pod": 29,
+         "count": 3,
+         "row": 2
+        }
+       ]
+      }
+     ],
+     "cells": 6,
+     "pressure": {
+      "with": 1.28,
+      "without": 0.68
+     }
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 3,
+   "attempt": 34
+  },
+  {
+   "id": "P0859-Nrepair+latch-g1213-a-s3-37",
+   "picture": "P0859",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "repair+latch",
+   "gen": "2026-12-13",
+   "level": {
+    "id": 1,
+    "title": "Груша-тележка с урожаем",
+    "subject": "P0859",
+    "w": 48,
+    "h": 48,
+    "rowsBottomFirst": [
+     "########################.#######################",
+     "#..............................................#",
+     "#........GGG.MMMDDDDGGGGG......CMMMDDEE........#",
+     "#...GGGGGMMMMDEEAAAEEMMMMMMMMMMMMEEEEEEDMGGG...#",
+     "#...GGGMMMDDDAEEAEAEAAMMMMMMMMDMDEAAAAAEMMGG...#",
+     "#.....GCEEEEEAEEAEAEAADMMMMMEEEEEAEEEAEEA......#",
+     "#......EEEEEEAAAEEEEAADDDDDDEEEEEAAAEEEAAE.....#",
+     "#......EEEEEEAAAEYEEAAAGGGGGGGDEEAAAEEEAAE.....#",
+     "#.....EEEDDDEEEEYYYEEEDGGGGGGGGEEAEEYYYAAE.....#",
+     "#.....EEDGGDEAAEEYYEAADGGGGGGGGEEAAEYYYAAE.....#",
+     "#.....DGGGGDEAAE..EEAAGGGGGGGGGEEAEEEEEAAE.....#",
+     "#....DGGGGGGEEEE..AEEEGGLGGGGGGDEAEEEAAEED.....#",
+     "#....GGGGGGGDEEEEEAEEEGLLLLLGGGGEEEEEAAEE......#",
+     "#...DGGGGLGGGDEEEAAAELLLFLLLLLLLEEEEEAAEGG.....#",
+     "#...GGGGLLGLLLLDEEELLLLLFLLLLFFLLGGEEEGGGG.....#",
+     "#..GGLLLLLGLLLLLLLLLLLLLLLLLLFLLLLGLGGGGGGD....#",
+     "#..GGLLLLLGGLLLLLLLLLLCCCCLLLLLLLLGLLLGGGGG....#",
+     "#..GLLLLLLEEELLLCCCCCCCCCCCCCCCLLLLLLLGGGGD....#",
+     "#.DGLLLLLLEEECCCCCCCRRRRRRRCCCCCCCLLLLGGGGGC...#",
+     "#.DGLLCCCCCCCCCCRRRRRRRRRRRRRRCCCCCLLLLGGGGD...#",
+     "#.DGCCCCCCCCRRRRRRRRRRRRRRRRRRRRCCCCLLGLLGGC...#",
+     "#.DCCCCCCRRRRRRRRRRRRRRRRRRRRRRRRRCCCLGLLGGC...#",
+     "#..CCCCCRRRRRRRRCCRRRRRRRRRRRRRRRRRCCCGGLGG....#",
+     "#..CCCCERRRRRRRRCCRRRRRRRRRRRRRRRRRDCCLLGGG....#",
+     "#...CCCERRRRRRRRRRRGGGGGRRRRRRRRRRRCCCLLGGG....#",
+     "#....CCERCCRRRRRRRRGGGGGRRRRRRAARRRCCCCGGGD....#",
+     "#.....EERCCRRRRRRRRRGGRRRRRRRRAARRRCCCCGGGD....#",
+     "#.......RRRRRRRRRRRRRRRRRRRRRRRRRRCCCCCGGGG....#",
+     "#........RRRMMMMRRRRRCCRMMMMMMRRRCCCCCCGGGG....#",
+     "#.........DMMMMMMRRRRCCMMMMMMCCCCCCCCCCCGGG....#",
+     "#.........CCDMMMMRRR..MMMMMCCCCDCCCCCCCCGGGM...#",
+     "#...........MM.MM.......MMMCCCCCCCCCCCCCGGGM...#",
+     "#...........G..MM.......MCCCCCCCCCCCCCCCGGGM...#",
+     "#..........................CCCCCCCCCCCCCCGGM...#",
+     "#...........................CCCCCCCCCCCCGGG....#",
+     "#............................CCCCCCCCCCCGGG....#",
+     "#.............................CCCCCCCCCCGG.....#",
+     "#..............................CCCCCCEEEE......#",
+     "#................................CCCCEEEE......#",
+     "#.....................................EEE......#",
+     "#.....................................AAEE.....#",
+     "#......................................AAEE....#",
+     "#......................................AAAEEEE.#",
+     "#.......................................AAAEEE.#",
+     "#........................................AAEE..#",
+     "#.........................................EEE..#",
+     "#..............................................#",
+     "################################################"
+    ],
+    "entries": [
+     24
+    ],
+    "repair": {
+     "material": "C",
+     "count": 40
+    },
+    "pods": [
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "A",
+      "count": 30
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "G",
+      "count": 52
+     },
+     {
+      "color": "G",
+      "count": 52
+     },
+     {
+      "color": "G",
+      "count": 52
+     },
+     {
+      "color": "G",
+      "count": 52
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "L",
+      "count": 44
+     },
+     {
+      "color": "L",
+      "count": 44
+     },
+     {
+      "color": "L",
+      "count": 44
+     },
+     {
+      "color": "F",
+      "count": 3
+     },
+     {
+      "color": "F",
+      "count": 2
+     },
+     {
+      "color": "Y",
+      "count": 12
+     }
+    ],
+    "tray": [
+     [
+      27,
+      29,
+      2,
+      8,
+      4,
+      12
+     ],
+     [
+      11,
+      26,
+      9,
+      14,
+      1,
+      7
+     ],
+     [
+      24,
+      23,
+      30,
+      25,
+      21,
+      0
+     ],
+     [
+      20,
+      6,
+      22,
+      28,
+      18,
+      17,
+      16
+     ],
+     [
+      3,
+      10,
+      15,
+      5,
+      13,
+      19
+     ]
+    ],
+    "recipe": "repair+latch",
+    "overlay": {
+     "walls": [],
+     "sites": [],
+     "keys": [
+      [
+       14,
+       34
+      ],
+      [
+       15,
+       34
+      ],
+      [
+       14,
+       35
+      ],
+      [
+       15,
+       35
+      ]
+     ]
+    },
+    "recolor": [
+     [
+      27,
+      30,
+      "F"
+     ],
+     [
+      22,
+      31,
+      "F"
+     ],
+     [
+      27,
+      31,
+      "F"
+     ],
+     [
+      28,
+      31,
+      "F"
+     ],
+     [
+      22,
+      32,
+      "F"
+     ]
+    ],
+    "latches": [
+     {
+      "column": 1,
+      "depth": 4,
+      "key": 496
+     }
+    ]
+   },
+   "N": 1231,
+   "W": 1231,
+   "colours": 10,
+   "P": 31,
+   "columns": 5,
+   "linked": 0,
+   "hidden": 0,
+   "latches": 1,
+   "repair": {
+    "material": "C",
+    "count": 40
+   },
+   "slot": "regular",
+   "inZone": false,
+   "random": {
+    "runs": 100,
+    "wins": 83,
+    "share": 0.83,
+    "wilson95": [
+     0.745,
+     0.891
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 27
+     },
+     {
+      "type": "tap",
+      "pod": 29
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 26
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 24
+     },
+     {
+      "type": "tap",
+      "pod": 23
+     },
+     {
+      "type": "tap",
+      "pod": 30
+     },
+     {
+      "type": "tap",
+      "pod": 25
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 28
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 19
+     }
+    ],
+    "forks": 0,
+    "singleSafe": 0,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 165.9
+    }
+   },
+   "fairness": {
+    "fair": true,
+    "checked": 0
+   },
+   "strategies": {
+    "left-to-right|left": true,
+    "left-to-right|right": true,
+    "right-to-left|left": true,
+    "right-to-left|right": true,
+    "top-down|left": true,
+    "top-down|right": true,
+    "bottom-up|left": true,
+    "bottom-up|right": true,
+    "diagonal|left": true,
+    "diagonal|right": true,
+    "small-first|left": true,
+    "small-first|right": true,
+    "most-now|left": true,
+    "most-now|right": true,
+    "fast-release|left": true,
+    "fast-release|right": true
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 2.22,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 3.29,
+      "minFree": 1,
+      "fullShare": 0,
+      "maxWaiting": 3
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 3.02,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 2
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 3.37,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4.13,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     }
+    ],
+    "launchesAfter80": 5,
+    "lastLaunchAtW": 98,
+    "seconds": 734.4
+   },
+   "dosePos": 0.8,
+   "blend": 1,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.84,
+      "q": 0.975
+     },
+     {
+      "t": 1,
+      "q": 0.8
+     }
+    ],
+    "seconds": 27
+   },
+   "checks": {
+    "forced": 0.05,
+    "opening": null,
+    "hold": true,
+    "greedyLoses": false,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 1.32,
+     "tight": 0.93
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 181,
+     "share": 0.905,
+     "wilson95": [
+      0.856,
+      0.938
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    },
+    "latch": {
+     "latches": [
+      {
+       "latch": 0,
+       "column": 1,
+       "depth": 4,
+       "behind": 2,
+       "key": 496,
+       "atW": 0.549,
+       "command": 16,
+       "waitMs": 180050
+      }
+     ],
+     "maxBlocked": 1,
+     "limit": 3,
+     "lastOpenAtW": 0.549,
+     "waits": true,
+     "randomOverLimit": 0,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "repair": {
+     "material": "C",
+     "count": 40,
+     "atW": 0.071,
+     "command": 4,
+     "before": {
+      "places": 4,
+      "meanFree": 1.39,
+      "fullShare": 0,
+      "most": 3
+     },
+     "after": {
+      "places": 5,
+      "meanFree": 3.29,
+      "fullShare": 0,
+      "most": 4
+     },
+     "fastMost": 5,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "accents": {
+     "materials": [
+      {
+       "code": "F",
+       "name": "Фуксия",
+       "from": "L",
+       "cells": 5,
+       "clusters": 2,
+       "pods": [
+        {
+         "pod": 28,
+         "count": 3,
+         "row": 3
+        },
+        {
+         "pod": 29,
+         "count": 2,
+         "row": 1
+        }
+       ]
+      }
+     ],
+     "cells": 5,
+     "pressure": {
+      "with": 1.32,
+      "without": 0.8
+     }
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 3,
+   "attempt": 37
+  },
+  {
+   "id": "P0859-Nrepair+latch-g1213-a-s3-61",
+   "picture": "P0859",
+   "requested": "Normal",
+   "cls": "Normal",
+   "intro": false,
+   "recipe": "repair+latch",
+   "gen": "2026-12-13",
+   "level": {
+    "id": 1,
+    "title": "Груша-тележка с урожаем",
+    "subject": "P0859",
+    "w": 48,
+    "h": 48,
+    "rowsBottomFirst": [
+     "########################.#######################",
+     "#..............................................#",
+     "#........GGG.MMMDDDDGGGGG......CMMMDDEE........#",
+     "#...GGGGGMMMMDEEAAAEEMMMMMMMMMMMMEEEEEEDMGGG...#",
+     "#...GGGMMMDDDAEEAEAEAAMMMMMMMMDMDEAAAAAEMMGG...#",
+     "#.....GCEEEEEAEEAEAEAADMMMMMEEEEEAEEEAEEA......#",
+     "#......EEEEEEAAAEEEEAADDDDDDEEEEEAAAEEEAAE.....#",
+     "#......EEEEEEAAAEYEEAAAGGGGGGGDEEAAAEEEAAE.....#",
+     "#.....EEEDDDEEEEYYYEEEDGFFGGGGGEEAEEYYYAAE.....#",
+     "#.....EEDGGDEAAEEYYEAADGFGGGFFGEEAAEYYYAAE.....#",
+     "#.....DGGGGDEAAE..EEAAGGGGGGFFGEEAEEEEEAAE.....#",
+     "#....DGGGGGGEEEE..AEEEGGLGGGGGGDEAEEEAAEED.....#",
+     "#....GGGGGGGDEEEEEAEEEGLLLLLGGGGEEEEEAAEE......#",
+     "#...DGGGGLGGGDEEEAAAELLLLLLLLLLLEEEEEAAEGG.....#",
+     "#...GGGGLLGLLLLDEEELLLLLLLLLLLLLLGGEEEGGGG.....#",
+     "#..GGLLLLLGLLLLLLLLLLLLLLLLLLLLLLLGLGGGGGGD....#",
+     "#..GGLLLLLGGLLLLLLLLLLCCCCLLLLLLLLGLLLGGGGG....#",
+     "#..GLLLLLLEEELLLCCCCCCCCCCCCCCCLLLLLLLGGGGD....#",
+     "#.DGLLLLLLEEECCCCCCCRRRRRRRCCCCCCCLLLLGGGGGC...#",
+     "#.DGLLCCCCCCCCCCRRRRRRRRRRRRRRCCCCCLLLLGGGGD...#",
+     "#.DGCCCCCCCCRRRRRRRRRRRRRRRRRRRRCCCCLLGLLGGC...#",
+     "#.DCCCCCCRRRRRRRRRRRRRRRRRRRRRRRRRCCCLGLLGGC...#",
+     "#..CCCCCRRRRRRRRCCRRRRRRRRRRRRRRRRRCCCGGLGG....#",
+     "#..CCCCERRRRRRRRCCRRRRRRRRRRRRRRRRRDCCLLGGG....#",
+     "#...CCCERRRRRRRRRRRGGGGGRRRRRRRRRRRCCCLLGGG....#",
+     "#....CCERCCRRRRRRRRGGGGGRRRRRRAARRRCCCCGGGD....#",
+     "#.....EERCCRRRRRRRRRGGRRRRRRRRAARRRCCCCGGGD....#",
+     "#.......RRRRRRRRRRRRRRRRRRRRRRRRRRCCCCCGGGG....#",
+     "#........RRRMMMMRRRRRCCRMMMMMMRRRCCCCCCGGGG....#",
+     "#.........DMMMMMMRRRRCCMMMMMMCCCCCCCCCCCGGG....#",
+     "#.........CCDMMMMRRR..MMMMMCCCCDCCCCCCCCGGGM...#",
+     "#...........MM.MM.......MMMCCCCCCCCCCCCCGGGM...#",
+     "#...........G..MM.......MCCCCCCCCCCCCCCCGGGM...#",
+     "#..........................CCCCCCCCCCCCCCGGM...#",
+     "#...........................CCCCCCCCCCCCGGG....#",
+     "#............................CCCCCCCCCCCGGG....#",
+     "#.............................CCCCCCCCCCGG.....#",
+     "#..............................CCCCCCEEEE......#",
+     "#................................CCCCEEEE......#",
+     "#.....................................EEE......#",
+     "#.....................................AAEE.....#",
+     "#......................................AAEE....#",
+     "#......................................AAAEEEE.#",
+     "#.......................................AAAEEE.#",
+     "#........................................AAEE..#",
+     "#.........................................EEE..#",
+     "#..............................................#",
+     "################################################"
+    ],
+    "entries": [
+     24
+    ],
+    "repair": {
+     "material": "R",
+     "count": 35
+    },
+    "pods": [
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 48
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "E",
+      "count": 47
+     },
+     {
+      "color": "A",
+      "count": 30
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "A",
+      "count": 29
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 48
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "C",
+      "count": 47
+     },
+     {
+      "color": "G",
+      "count": 51
+     },
+     {
+      "color": "G",
+      "count": 50
+     },
+     {
+      "color": "G",
+      "count": 50
+     },
+     {
+      "color": "G",
+      "count": 50
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "M",
+      "count": 29
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "D",
+      "count": 25
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 56
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "R",
+      "count": 55
+     },
+     {
+      "color": "L",
+      "count": 46
+     },
+     {
+      "color": "L",
+      "count": 46
+     },
+     {
+      "color": "L",
+      "count": 45
+     },
+     {
+      "color": "F",
+      "count": 4
+     },
+     {
+      "color": "F",
+      "count": 3
+     },
+     {
+      "color": "Y",
+      "count": 12
+     }
+    ],
+    "tray": [
+     [
+      26,
+      3,
+      2,
+      8,
+      18,
+      17
+     ],
+     [
+      23,
+      6,
+      9,
+      25,
+      21,
+      7
+     ],
+     [
+      24,
+      10,
+      28,
+      20,
+      1,
+      0
+     ],
+     [
+      11,
+      15,
+      22,
+      14,
+      4,
+      12,
+      16
+     ],
+     [
+      27,
+      29,
+      30,
+      5,
+      13,
+      19
+     ]
+    ],
+    "recipe": "repair+latch",
+    "overlay": {
+     "walls": [],
+     "sites": [],
+     "keys": [
+      [
+       14,
+       34
+      ],
+      [
+       15,
+       34
+      ],
+      [
+       14,
+       35
+      ],
+      [
+       15,
+       35
+      ]
+     ]
+    },
+    "recolor": [
+     [
+      26,
+      35,
+      "F"
+     ],
+     [
+      27,
+      35,
+      "F"
+     ],
+     [
+      22,
+      36,
+      "F"
+     ],
+     [
+      26,
+      36,
+      "F"
+     ],
+     [
+      27,
+      36,
+      "F"
+     ],
+     [
+      22,
+      37,
+      "F"
+     ],
+     [
+      23,
+      37,
+      "F"
+     ]
+    ],
+    "latches": [
+     {
+      "column": 0,
+      "depth": 3,
+      "key": 496
+     }
+    ]
+   },
+   "N": 1231,
+   "W": 1231,
+   "colours": 10,
+   "P": 31,
+   "columns": 5,
+   "linked": 0,
+   "hidden": 0,
+   "latches": 1,
+   "repair": {
+    "material": "R",
+    "count": 35
+   },
+   "slot": "regular",
+   "inZone": false,
+   "random": {
+    "runs": 100,
+    "wins": 74,
+    "share": 0.74,
+    "wilson95": [
+     0.646,
+     0.816
+    ],
+    "cls": "Normal",
+    "borderline": false,
+    "protocol": "§5 extended: uniform over legal actions + wait before a scheduled event, ×1",
+    "seedBase": 1
+   },
+   "solution": {
+    "route": [
+     {
+      "type": "tap",
+      "pod": 26
+     },
+     {
+      "type": "tap",
+      "pod": 3
+     },
+     {
+      "type": "tap",
+      "pod": 2
+     },
+     {
+      "type": "tap",
+      "pod": 8
+     },
+     {
+      "type": "tap",
+      "pod": 18
+     },
+     {
+      "type": "tap",
+      "pod": 17
+     },
+     {
+      "type": "tap",
+      "pod": 23
+     },
+     {
+      "type": "tap",
+      "pod": 6
+     },
+     {
+      "type": "tap",
+      "pod": 9
+     },
+     {
+      "type": "tap",
+      "pod": 25
+     },
+     {
+      "type": "tap",
+      "pod": 21
+     },
+     {
+      "type": "tap",
+      "pod": 7
+     },
+     {
+      "type": "tap",
+      "pod": 24
+     },
+     {
+      "type": "tap",
+      "pod": 10
+     },
+     {
+      "type": "tap",
+      "pod": 28
+     },
+     {
+      "type": "tap",
+      "pod": 20
+     },
+     {
+      "type": "tap",
+      "pod": 1
+     },
+     {
+      "type": "tap",
+      "pod": 0
+     },
+     {
+      "type": "tap",
+      "pod": 11
+     },
+     {
+      "type": "tap",
+      "pod": 15
+     },
+     {
+      "type": "tap",
+      "pod": 22
+     },
+     {
+      "type": "tap",
+      "pod": 14
+     },
+     {
+      "type": "tap",
+      "pod": 4
+     },
+     {
+      "type": "tap",
+      "pod": 12
+     },
+     {
+      "type": "tap",
+      "pod": 16
+     },
+     {
+      "type": "tap",
+      "pod": 27
+     },
+     {
+      "type": "tap",
+      "pod": 29
+     },
+     {
+      "type": "tap",
+      "pod": 30
+     },
+     {
+      "type": "tap",
+      "pod": 5
+     },
+     {
+      "type": "tap",
+      "pod": 13
+     },
+     {
+      "type": "tap",
+      "pod": 19
+     }
+    ],
+    "forks": 0,
+    "singleSafe": 0,
+    "unknown": 0,
+    "fast": {
+     "status": "won",
+     "seconds": 187.1
+    }
+   },
+   "fairness": {
+    "fair": true,
+    "checked": 0
+   },
+   "strategies": {
+    "left-to-right|left": true,
+    "left-to-right|right": true,
+    "right-to-left|left": false,
+    "right-to-left|right": false,
+    "top-down|left": true,
+    "top-down|right": true,
+    "bottom-up|left": true,
+    "bottom-up|right": true,
+    "diagonal|left": true,
+    "diagonal|right": true,
+    "small-first|left": false,
+    "small-first|right": false,
+    "most-now|left": true,
+    "most-now|right": true,
+    "fast-release|left": true,
+    "fast-release|right": true
+   },
+   "rhythm": {
+    "segments": [
+     {
+      "from": 0,
+      "to": 20,
+      "meanFree": 2.92,
+      "minFree": 2,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 20,
+      "to": 40,
+      "meanFree": 4.29,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 0
+     },
+     {
+      "from": 40,
+      "to": 60,
+      "meanFree": 4.02,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 60,
+      "to": 80,
+      "meanFree": 3.77,
+      "minFree": 3,
+      "fullShare": 0,
+      "maxWaiting": 1
+     },
+     {
+      "from": 80,
+      "to": 100,
+      "meanFree": 4.43,
+      "minFree": 4,
+      "fullShare": 0,
+      "maxWaiting": 0
+     }
+    ],
+    "launchesAfter80": 8,
+    "lastLaunchAtW": 98,
+    "seconds": 708.4
+   },
+   "dosePos": 0.8,
+   "blend": 1,
+   "tune": {
+    "steps": [
+     {
+      "t": 0.79,
+      "q": 0.725
+     },
+     {
+      "t": 1,
+      "q": 0.75
+     }
+    ],
+    "seconds": 42
+   },
+   "checks": {
+    "forced": 0.05,
+    "opening": null,
+    "hold": true,
+    "greedyLoses": false,
+    "hiddenMatters": null,
+    "bridgeKind": null,
+    "bridgeSingle": null,
+    "pressure": {
+     "stuck": 1.66,
+     "tight": 0.94
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 161,
+     "share": 0.805,
+     "wilson95": [
+      0.745,
+      0.854
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 0,
+     "traps": 0,
+     "top": 0
+    },
+    "latch": {
+     "latches": [
+      {
+       "latch": 0,
+       "column": 0,
+       "depth": 3,
+       "behind": 3,
+       "key": 496,
+       "atW": 0.067,
+       "command": 3,
+       "waitMs": 36650
+      }
+     ],
+     "maxBlocked": 1,
+     "limit": 3,
+     "lastOpenAtW": 0.067,
+     "waits": true,
+     "randomOverLimit": 0,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "repair": {
+     "material": "R",
+     "count": 35,
+     "atW": 0.228,
+     "command": 7,
+     "before": {
+      "places": 4,
+      "meanFree": 2.92,
+      "fullShare": 0,
+      "most": 2
+     },
+     "after": {
+      "places": 5,
+      "meanFree": 4.17,
+      "fullShare": 0,
+      "most": 2
+     },
+     "fastMost": 5,
+     "ok": true,
+     "problems": [],
+     "notes": []
+    },
+    "accents": {
+     "materials": [
+      {
+       "code": "F",
+       "name": "Фуксия",
+       "from": "G",
+       "cells": 7,
+       "clusters": 2,
+       "pods": [
+        {
+         "pod": 28,
+         "count": 4,
+         "row": 2
+        },
+        {
+         "pod": 29,
+         "count": 3,
+         "row": 1
+        }
+       ]
+      }
+     ],
+     "cells": 7,
+     "pressure": {
+      "with": 1.66,
+      "without": 0.83
+     }
+    }
+   },
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
+   "seed": 3,
+   "attempt": 61
+  }
+ ],
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|repair+latch||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": 0.81,
+    "attempts": 64,
+    "quick": 127,
+    "evaluated": 7,
+    "seconds": 42
+   },
+   "tried": 64,
+   "found": 2,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 57,
+    "evaluate: засов: засов 1 (колонка 5): открылся при 88 % W на сохранённом решении, нужно до 80 % (§8)": 1,
+    "evaluate: засов: засов 1 (колонка 5): открылся при 92 % W на сохранённом решении, нужно до 80 % (§8)": 1,
+    "вне зоны позиции (проходит фильтры)": 3
+   }
+  }
+ ],
+ "tune": {
+  "Normal|repair+latch|regular": {
+   "t": 0.81,
+   "cols": 5,
+   "offset": -1.33,
+   "quick": 0.55,
+   "at": "2026-12-14"
+  }
+ },
+ "placed": [
+  "P0859-Nrepair+latch-g1213-a-s3-46"
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "code": "P0049",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0103",
  "version": 1,
  "title": "Кристаллическая друза",
  "theme": "batch-0011",

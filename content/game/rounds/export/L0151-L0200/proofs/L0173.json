@@ -1,183 +1,183 @@
 {
  "format": "round-proof.v1",
  "number": 173,
- "definitionVersion": 1,
+ "definitionVersion": 2,
  "solution": {
   "commands": [
    {
     "type": "tap",
-    "pod": 12,
+    "pod": 0,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 10,
-    "atUs": 123075000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 188700000
-   },
-   {
-    "type": "tap",
-    "pod": 30,
-    "atUs": 227975000
+    "pod": 2,
+    "atUs": 17100000
    },
    {
     "type": "tap",
     "pod": 22,
-    "atUs": 227975000
-   },
-   {
-    "type": "tap",
-    "pod": 7,
-    "atUs": 292250000
-   },
-   {
-    "type": "tap",
-    "pod": 25,
-    "atUs": 292250000
-   },
-   {
-    "type": "tap",
-    "pod": 14,
-    "atUs": 319075000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 319075000
-   },
-   {
-    "type": "tap",
-    "pod": 24,
-    "atUs": 319075000
-   },
-   {
-    "type": "tap",
-    "pod": 31,
-    "atUs": 349650000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 418975000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 443475000
-   },
-   {
-    "type": "tap",
-    "pod": 19,
-    "atUs": 474450000
-   },
-   {
-    "type": "tap",
-    "pod": 16,
-    "atUs": 525150000
-   },
-   {
-    "type": "tap",
-    "pod": 28,
-    "atUs": 537325000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 547150000
-   },
-   {
-    "type": "tap",
-    "pod": 18,
-    "atUs": 580550000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 597750000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 616850000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 634975000
-   },
-   {
-    "type": "tap",
-    "pod": 21,
-    "atUs": 687500000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 706800000
+    "atUs": 35425000
    },
    {
     "type": "tap",
     "pod": 5,
-    "atUs": 720450000
+    "atUs": 61000000
    },
    {
     "type": "tap",
-    "pod": 0,
-    "atUs": 737200000
+    "pod": 8,
+    "atUs": 79850000
    },
    {
     "type": "tap",
-    "pod": 27,
-    "atUs": 749325000
+    "pod": 10,
+    "atUs": 105600000
    },
    {
     "type": "tap",
-    "pod": 23,
-    "atUs": 760850000
+    "pod": 20,
+    "atUs": 130000000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 184300000
+   },
+   {
+    "type": "tap",
+    "pod": 28,
+    "atUs": 211025000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 238150000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 270675000
    },
    {
     "type": "tap",
     "pod": 29,
-    "atUs": 787500000
+    "atUs": 297275000
    },
    {
     "type": "tap",
-    "pod": 17,
-    "atUs": 799450000
+    "pod": 30,
+    "atUs": 315150000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 328825000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 348550000
+   },
+   {
+    "type": "tap",
+    "pod": 31,
+    "atUs": 396275000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 414275000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 442675000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 458550000
    },
    {
     "type": "tap",
     "pod": 1,
-    "atUs": 814075000
+    "atUs": 458550000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 542925000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 564225000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 605725000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 647725000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 670250000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 700550000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 717175000
    },
    {
     "type": "tap",
     "pod": 15,
-    "atUs": 828425000
+    "atUs": 734600000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 753825000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 773250000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 790975000
    }
   ],
   "outcome": "Won",
-  "endUs": 845575000
+  "endUs": 813225000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
   "runs": 400,
-  "wins": 206,
-  "share": 0.515,
+  "wins": 227,
+  "share": 0.568,
   "wilson95": [
-   0.466,
-   0.564
+   0.519,
+   0.615
   ],
   "classOfShare": "Normal",
-  "borderline": true
+  "borderline": false
  },
  "checks": {
-  "forced": 0.05,
+  "forced": 0.12,
   "opening": null,
   "hold": true,
   "greedyLoses": true,
@@ -185,42 +185,42 @@
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 1.83,
-   "tight": 0.97
+   "stuck": 0.57,
+   "tight": 0.87
   },
   "calm": {
-   "runs": 200,
-   "wins": 145,
-   "share": 0.725,
+   "runs": 400,
+   "wins": 189,
+   "share": 0.473,
    "wilson95": [
-    0.659,
-    0.782
+    0.424,
+    0.521
    ],
-   "borderline": false,
+   "borderline": true,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
    "seedBase": 3
   },
   "traps": {
    "links": 1,
-   "traps": 1,
-   "top": 1
+   "traps": 0,
+   "top": 0
   },
   "latch": {
    "latches": [
     {
      "latch": 0,
      "column": 0,
-     "depth": 6,
-     "behind": 2,
-     "key": 1116,
-     "atW": 0.524,
-     "command": 17,
-     "waitMs": 265850
+     "depth": 4,
+     "behind": 4,
+     "key": 1769,
+     "atW": 0.654,
+     "command": 23,
+     "waitMs": 570775
     }
    ],
    "maxBlocked": 1,
    "limit": 2,
-   "lastOpenAtW": 0.524,
+   "lastOpenAtW": 0.654,
    "waits": true,
    "randomOverLimit": 0,
    "ok": true,
@@ -232,16 +232,14 @@
   "result": "OK",
   "report": "content/rounds/audit-L0151-L0200.md",
   "notes": [
-   "класс на границе по Wilson 47 %–56 % — нужно решение владельца (§5)",
-   "опасных развилок 9 (ориентир 0–2, §5)",
-   "после 80 % W запусков 7 (ориентир 1–4, §10)",
-   "последний запуск при 97 % W (ориентир 80–92 %, §10)",
-   "время быстрых нажатий 214.3 с (ориентир 100–210 с, §12)"
+   "спокойная игра 47 % на границе по Wilson — решение человека (§5)",
+   "слой Б: стоят без работы 0.57 < 0.9 (§13, quality.json)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)"
   ]
  },
  "engine": {
-  "rules": "3b0db65d328185592842db0d610b788e5751aa361c3949bd1cecec78f038f1da",
-  "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002",
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
   "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  }

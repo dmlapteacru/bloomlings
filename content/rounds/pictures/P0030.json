@@ -69,11 +69,10 @@
   "G": 137,
   "M": 61
  },
- "status": "approved",
+ "status": "rejected",
  "batch": "batch-0011",
  "createdAt": "2026-10-26",
  "history": [],
- "note": null,
- "decidedAt": "2026-10-26",
- "usedBy": "L0029"
+ "note": "владелец 12.12.2026: непонятная картинка, раунд заменён",
+ "decidedAt": "2026-12-12"
 }

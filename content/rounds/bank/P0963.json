@@ -19,6 +19,24 @@
     "быстрая оценка вне зоны после поправок": 2,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|latch+links+cells||tune|2026-11-07",
+   "tune": {
+    "slot": "regular",
+    "t": 0.3,
+    "attempts": 3,
+    "quick": 11,
+    "evaluated": 2,
+    "seconds": 16
+   },
+   "tried": 3,
+   "found": 1,
+   "reasons": {
+    "связки ловушками: очередь сама остаётся выше зоны": 1,
+    "evaluate: спокойная игра: Hard выигрывается в 97 % (не больше 50 %, §5)": 1,
+    "быстрая оценка вне зоны после поправок": 1
+   }
   }
  ],
  "tune": {
@@ -32,6 +50,17 @@
   },
   "Normal|canal+cells|regular": {
    "offset": -0.93
+  },
+  "Normal|latch+links+cells|regular": {
+   "trap": true,
+   "t": 0.3,
+   "cols": 3,
+   "offset": -0.46,
+   "quick": 0.625,
+   "at": "2026-12-12"
   }
- }
+ },
+ "placed": [
+  "P0963-Nlatch+links+cells-g1107-s2-2"
+ ]
 }

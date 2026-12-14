@@ -8,7 +8,7 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>Whether an introduction card explains a mechanic (its first meeting) or reminds of it (its second).</summary>
     public enum RoundIntroKind
     {
-        /// <summary>The first meeting (L6 hidden pods, L11 links, L16 the bridge, L61 the latch, L101 the channel, L121 the shutters): the explanation card.</summary>
+        /// <summary>The first meeting (L6 hidden pods, L11 links, L16 the bridge, L61 the latch, L101 the channel, L121 the shutters, L201 the repair): the explanation card.</summary>
         Explanation,
 
         /// <summary>The second meeting (L8, L13, L18, L63, L103, L123): a short reminder card.</summary>
@@ -48,6 +48,13 @@ namespace Bloomlings.Client.UI.Design
         /// of 2026-11-05, laid out by <see cref="RoundIntroShutters"/>): in a loop the tag counts down and the slats pop off.
         /// </summary>
         Shutters,
+
+        /// <summary>
+        /// A short row of cubes over the places, the fifth boarded up with its tag (17 §8 «Twig Ремонт пятого места», FR-071; the
+        /// owner's look B of 2026-12-13, laid out by <see cref="RoundIntroRepair"/>): in a loop the tag counts the amber cubes as
+        /// they go, then Twig hammers and the planks pop off.
+        /// </summary>
+        Repair,
     }
 
     /// <summary>
@@ -248,6 +255,122 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
+    /// The repair card's picture (<see cref="RoundIntroPicture.Repair"/>), the same in both builds: a small board of its own with
+    /// a row of amber cubes (<see cref="Board"/>) over a row of five places (<see cref="Plates"/>), the fifth boarded up with the
+    /// tag (<see cref="RepairLook"/>); in a loop the tag counts down from <see cref="Count"/> as the cubes go, each one's spark
+    /// flying to it, then Twig repairs the place.
+    /// </summary>
+    public sealed class RoundIntroRepair
+    {
+        /// <summary>One loop of the card's picture, in seconds.</summary>
+        public const float LoopSeconds = 5.6f;
+
+        /// <summary>The tag's count at the loop's start.</summary>
+        public const int Count = 5;
+
+        /// <summary>The counted material (Twig's amber).</summary>
+        public const char Code = 'A';
+
+        /// <summary>When the tag counts each cube (seconds into the loop).</summary>
+        public const float FirstCount = 0.6f;
+
+        public const float CountStep = 0.4f;
+
+        /// <summary>When the repair starts (seconds into the loop): a little after the last cube's spark lands.</summary>
+        public const float RepairAt = FirstCount + ((Count - 1) * CountStep) + 0.65f;
+
+        private static readonly string[] Rows =
+        {
+            "#######",
+            "#AAAAA#",
+            "#######",
+        };
+
+        private RoundIntroRepair(RoundBoardLayout board, IReadOnlyList<Box> plates, int[] counted)
+        {
+            Board = board;
+            Plates = plates;
+            Counted = counted;
+        }
+
+        /// <summary>The picture's small board (its surface and cubes are drawn).</summary>
+        public RoundBoardLayout Board { get; }
+
+        /// <summary>The five places' plates, left to right; the last is the broken one.</summary>
+        public IReadOnlyList<Box> Plates { get; }
+
+        /// <summary>The broken place's plate.</summary>
+        public Box Broken => Plates[Plates.Count - 1];
+
+        /// <summary>The cubes the tag counts, in the order they go.</summary>
+        public IReadOnlyList<int> Counted { get; }
+
+        /// <summary>The counted material.</summary>
+        public static RoundMaterial Material => RoundMaterial.Of(Code);
+
+        /// <summary>The picture laid out in <paramref name="area"/>.</summary>
+        public static RoundIntroRepair In(Box area)
+        {
+            var rows = new List<string>(Rows);
+            rows.Reverse();
+            int w = Rows[0].Length;
+            float cell = Math.Min(area.Width / (w + 1f), area.Height * 0.4f / 3.2f);
+            var box = Box.FromCenter(area.CenterX, area.Top + (area.Height * 0.2f), cell * (w + 0.2f), cell * 3.2f);
+            RoundBoardLayout board = RoundBoardLayout.Fit(box, w, Rows.Length, rows, Array.Empty<int>(), null);
+            float ps = Math.Min(area.Width / 6f, area.Height * 0.4f);
+            float gap = ps * 0.12f;
+            float left = area.CenterX - (((5f * ps) + (4f * gap)) / 2f);
+            float cy = area.Bottom - (ps * 0.62f);
+            var plates = new Box[5];
+            for (int k = 0; k < 5; k++)
+            {
+                plates[k] = Box.FromCenter(left + (ps / 2f) + (k * (ps + gap)), cy, ps, ps);
+            }
+
+            var counted = new int[Count];
+            for (int k = 0; k < Count; k++)
+            {
+                counted[k] = w + 1 + k;
+            }
+
+            return new RoundIntroRepair(board, plates, counted);
+        }
+
+        /// <summary>How many of <see cref="Counted"/> are gone <paramref name="seconds"/> into the card.</summary>
+        public static int Gone(float seconds)
+        {
+            float t = seconds % LoopSeconds;
+            return t < FirstCount ? 0 : Math.Min(Count, 1 + (int)((t - FirstCount) / CountStep));
+        }
+
+        /// <summary>Seconds since the last count (negative before the first).</summary>
+        public static float SinceCount(float seconds)
+        {
+            float t = seconds % LoopSeconds;
+            int gone = Gone(seconds);
+            return gone == 0 ? -1f : t - (FirstCount + ((gone - 1) * CountStep));
+        }
+
+        /// <summary>The repair's progress <paramref name="seconds"/> into the card (-1 before it, 1 once it has played).</summary>
+        public static float Progress(float seconds) => RepairLook.Progress((seconds % LoopSeconds) - RepairAt);
+
+        /// <summary>The counted cubes' sparks <paramref name="seconds"/> into the card.</summary>
+        public void Sparks(float seconds, List<Box> into)
+        {
+            into.Clear();
+            float t = seconds % LoopSeconds;
+            for (int k = 0; k < Gone(seconds); k++)
+            {
+                Box? spark = RepairLook.Spark(Broken, Board.CellBox(Counted[k]), t - (FirstCount + (k * CountStep)), Board.Cell);
+                if (spark.HasValue)
+                {
+                    into.Add(spark.Value);
+                }
+            }
+        }
+    }
+
+    /// <summary>
     /// The latch card's picture (<see cref="RoundIntroPicture.Latch"/>), the same in both builds: the held pod's place at the
     /// left with the hero of its colour and his padlock in it, a patch of the board at the right with cubes round an empty cell in its
     /// bottom row and the upright key over it, in the pod's colour.
@@ -390,8 +513,8 @@ namespace Bloomlings.Client.UI.Design
     /// The introduction cards of the round levels' six mechanics with a card (spec 006 FR-045, FR-066, FR-069, FR-070,
     /// contracts/presentation.md, rules 17 §9): a level whose <c>introduction</c> names a mechanic opens with that mechanic's
     /// explanation card at its first meeting (L6 hidden pods, L11 links, L16 the bridge, L61 the latch, L101 the water
-    /// channel, L121 the wooden shutters) and with a short reminder card at its second (<c>second: true</c>; L8, L13, L18,
-    /// L63, L103, L123). Hidden cells (L51, L53) open with no card (the owner, 2026-11-01). Each card shows once (<see cref="ToShow"/> with the save's seen ids, as the
+    /// channel, L121 the wooden shutters, L201 Twig's repair) and with a short reminder card at its second (<c>second: true</c>; L8, L13, L18,
+    /// L63, L103, L123, L203). Hidden cells (L51, L53) open with no card (the owner, 2026-11-01). Each card shows once (<see cref="ToShow"/> with the save's seen ids, as the
     /// game's demo cards). Content only: the level screen draws the card and records <see cref="RoundIntroCard.Id"/>.
     /// Engine-free.
     /// </summary>
@@ -416,11 +539,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The Twig wooden shutters (17 §8 «Twig Деревянные створки», introduced on L121 and L123).</summary>
         public const string Shutters = "shutters";
 
+        /// <summary>Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», introduced on L201 and L203; FR-071).</summary>
+        public const string Repair = "repair";
+
         /// <summary>The cards' button.</summary>
         public const string ButtonKey = "round.intro.got_it";
 
         /// <summary>The mechanics with a card, in the order the levels meet them.</summary>
-        public static IReadOnlyList<string> Mechanics { get; } = new[] { Hidden, Links, Bridge, Latch, Canal, Shutters };
+        public static IReadOnlyList<string> Mechanics { get; } = new[] { Hidden, Links, Bridge, Latch, Canal, Shutters, Repair };
 
         private static readonly Dictionary<string, RoundIntroCard> Explanations = new Dictionary<string, RoundIntroCard>(StringComparer.Ordinal)
         {
@@ -430,6 +556,7 @@ namespace Bloomlings.Client.UI.Design
             [Latch] = new RoundIntroCard(Latch, RoundIntroKind.Explanation, RoundIntroPicture.Latch, "round.intro.latch.title", new[] { "round.intro.latch.1", "round.intro.latch.2", "round.intro.latch.3" }),
             [Canal] = new RoundIntroCard(Canal, RoundIntroKind.Explanation, RoundIntroPicture.Channel, "round.intro.canal.title", new[] { "round.intro.canal.1", "round.intro.canal.2", "round.intro.canal.3" }),
             [Shutters] = new RoundIntroCard(Shutters, RoundIntroKind.Explanation, RoundIntroPicture.Shutters, "round.intro.shutters.title", new[] { "round.intro.shutters.1", "round.intro.shutters.2", "round.intro.shutters.3" }),
+            [Repair] = new RoundIntroCard(Repair, RoundIntroKind.Explanation, RoundIntroPicture.Repair, "round.intro.repair.title", new[] { "round.intro.repair.1", "round.intro.repair.2", "round.intro.repair.3" }),
         };
 
         private static readonly Dictionary<string, RoundIntroCard> Reminders = new Dictionary<string, RoundIntroCard>(StringComparer.Ordinal)
@@ -440,6 +567,7 @@ namespace Bloomlings.Client.UI.Design
             [Latch] = new RoundIntroCard(Latch, RoundIntroKind.Reminder, RoundIntroPicture.Latch, "round.intro.latch.title", new[] { "round.intro.latch.reminder" }),
             [Canal] = new RoundIntroCard(Canal, RoundIntroKind.Reminder, RoundIntroPicture.Channel, "round.intro.canal.title", new[] { "round.intro.canal.reminder" }),
             [Shutters] = new RoundIntroCard(Shutters, RoundIntroKind.Reminder, RoundIntroPicture.Shutters, "round.intro.shutters.title", new[] { "round.intro.shutters.reminder" }),
+            [Repair] = new RoundIntroCard(Repair, RoundIntroKind.Reminder, RoundIntroPicture.Repair, "round.intro.repair.title", new[] { "round.intro.repair.reminder" }),
         };
 
         /// <summary>The id a card is remembered by: <c>round.intro.{mechanic}</c>, <c>round.intro.{mechanic}.reminder</c>.</summary>

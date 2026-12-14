@@ -38,7 +38,7 @@ import {franchiseBlocked,packOf,waveRange,siteChoice,ROUNDS,PICTURES,LEVELS,BANK
 import {fitness} from './fitness.mjs';import {deltaE,labOf} from './colour-distance.mjs';
 import {tuneJob,ZONES} from './tune.mjs';
 import {GEN,breatherRecipeOk,BREATHER_ZONE,repeatClash,wideClash,medianPenalty,greedyQuota,MEDIAN} from './wave.mjs';
-import {channelExits,channelCheck,winningExit,shutterCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
+import {channelExits,channelCheck,winningExit,shutterCheck,repairCheck,latchCheck,LATCH_DEPTH,LATCH_BEHIND,cellsHiddenAtStart,cellFairness,randomTest,quickShare,solve,fairness,strategies,rhythm,bridgeChoicesWin,bridgeChoices,greedy,greedyBeaten,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,bridgeLoss,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
 // layer B of 17 §13: the bounds of the metrics of interest (content/rounds/quality.json)
 const QUALITY=readJSON(path.join(ROUNDS,'quality.json'),{pressure:{min:{},games:30,mode:'soft'}});import {engine,rulesSync} from './engine.mjs';import {createRequire as _cr} from 'node:module';
 // the engine synchronously (the latch timing runs inside candidate, which is synchronous)
@@ -94,7 +94,7 @@ export const SHUTTER_T={lead:[[1,1],[1,2],[2,3]],add:[[1,1],[1,1],[1,1]]};
 function doseRange(m,cls,role,P,N=0){const i=CLASSES.indexOf(cls);
  if(m==='latch')return P<16?[1,1]:LATCH_T[role][i].slice();
  if(m==='shutters')return P<16?[1,1]:SHUTTER_T[role][i].slice();
- if(m==='canal')return [1,1];
+ if(m==='canal'||m==='repair')return [1,1];
  if(m==='cells'){const [a,b]=DOSE_T.cells[P<16?'lead':role][i];return [Math.ceil(a*N),Math.floor(b*N)];}
  if(P<16)return m==='hidden'?[[1,2],[2,3],[3,4]][i]:m==='links'?[[2,2],[4,4],[4,6]][i]:[1,1];
  const T=DOSE_T;
@@ -107,7 +107,7 @@ function podRoles(types){const pod=types.filter(m=>m!=='bridge'),bridge=pod.leng
 // (three pod types: its lower half), an additional one its minimum (alone after a bridge: its range), a bridge one choice
 // of two sites
 export function doseShares(recipe,cls){const types=recipe==='none'?[]:recipe.split('+'),i=CLASSES.indexOf(cls),pr=podRoles(types);
- return types.map(m=>{if(m==='canal')return {m,role:pr.role(m),count:[1,1]};
+ return types.map(m=>{if(m==='canal'||m==='repair')return {m,role:pr.role(m),count:[1,1]};
   if(m==='shutters'){const role=pr.role(m);let [a,b]=SHUTTER_T[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(m==='latch'){const role=pr.role(m);let [a,b]=LATCH_T[role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=Math.floor((a+b)/2);return {m,role,count:[a,b]};}
   if(!DOSE_T[m])return {m,role:'lead',choice:1};const role=pr.role(m);let [a,b]=DOSE_T[m][role][i];if(!pr.first(m))b=a;else if(role==='lead'&&pr.count>=3)b=(a+b)/2;return {m,role,range:[a,b]};});}
@@ -152,6 +152,9 @@ export function dosesOk(level,cls,{breather=false}={}){const P=level.pods.length
  {const sh=level.shutters||[];if(types.includes('shutters')!==(sh.length>0))return 'рецепт и створки не совпадают';
   if(sh.length){if(sh.length<d.shutters[0]||sh.length>Math.max(d.shutters[1],d.shutters[0]))return `створок ${sh.length} вне ${d.shutters.join('–')} для ${cls}`;
    const role=podRoles(types).role('shutters'),bad=shutterCountErrors(level,cls,role);if(bad.length)return bad[0];}}
+ // Twig's repair (17 §8): the recipe and the level's repair agree, its count by class and role
+ if(types.includes('repair')!==!!level.repair)return 'рецепт и ремонт не совпадают';
+ if(level.repair){const bad=repairCountErrors(level,cls,podRoles(types).role('repair'));if(bad.length)return bad[0];}
  // a Normal takes two types, three when one is the latch (the owner's amendment of 2026-11-03: keys, links and hidden)
  const max=cls==='Normal'&&!types.includes('latch')?2:3;if(types.length>max)return `типов ${types.length} больше ${max} для ${cls}`;if(P<16&&types.length>1)return 'очередь меньше 16 подов — только один тип';return null;}
 
@@ -251,13 +254,17 @@ export function candidate(pic,board,base,cols,recipe,cls,seed,intro,pos=null,opt
  let latches=null;
  if(types.includes('latch')){const [a,b]=dz.latch,lead0=types.filter(m=>m!=='bridge')[0]==='latch',want=opts.latchWant!=null?opts.latchWant:pos===null||intro||!lead0?a+Math.floor(r()*(b-a+1)):a+Math.round(pos*(b-a));
   const lp=pickLatches(board,tray,pods,want,cls,r,{intro});if(lp.error)return {error:lp.error};latches=lp.latches;}
+ // Twig's repair of the fifth place (17 §8, 2026-12-13): its material and count; the level then has no fixed capacity (the
+ // engine starts it with four places)
+ let repair=null;
+ if(types.includes('repair')){repair=pickRepair(g,d,tray,pods,cls,podRoles(types).role('repair'),intro,pos,r);if(!repair)return {error:'ремонт: нет материала от 40 единиц с допустимым требованием'};}
  if(types.includes('canal')!==!!board.channel)return {error:types.includes('canal')?'канал: на поле нет канала (placeChannel)':'на поле канал, а в рецепте его нет'};
  if(types.includes('shutters')!==!!(board.shutters&&board.shutters.length))return {error:types.includes('shutters')?'створки: на поле нет створок (placeShutters)':'на поле створки, а в рецепте их нет'};
  if(types.includes('bridge')&&!board.hero)return {error:'на картинке нет мест моста (b)'};
  // a strip cuts a part off: without a bridge its cells cannot be reached
  if(board.hero&&!types.includes('bridge'))return {error:'на поле полоса с местами моста — нужен рецепт с мостом'};
  // a level on the generator's wall keeps the wall (picture coordinates), so its board is rebuilt from the approved picture
- const level={id:1,title:pic.title,subject:pic.id,w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,capacity:5,pods:pods.map(({key,keyO,order,...p})=>p),tray,recipe,...(types.includes('bridge')?{hero:board.hero}:{}),...(board.overlay?{overlay:board.overlay}:{}),...(board.recolor?{recolor:board.recolor}:{}),...(board.strip?{strip:board.strip}:{}),...(hiddenCells?{hiddenCells}:{}),...(latches?{latches}:{}),...objectsOf(board)};
+ const level={id:1,title:pic.title,subject:pic.id,w:board.w,h:board.h,rowsBottomFirst:board.rowsBottomFirst,entries:board.entries,...(repair?{repair}:{capacity:5}),pods:pods.map(({key,keyO,order,...p})=>p),tray,recipe,...(types.includes('bridge')?{hero:board.hero}:{}),...(board.overlay?{overlay:board.overlay}:{}),...(board.recolor?{recolor:board.recolor}:{}),...(board.strip?{strip:board.strip}:{}),...(hiddenCells?{hiddenCells}:{}),...(latches?{latches}:{}),...objectsOf(board)};
  return {level};}
 
 // ---- latch + acorn key (17 §8 «Засов и жёлудь-ключ», the owner, 2026-11-01; README «Latch and key») ----
@@ -559,6 +566,36 @@ export function shutterCountErrors(level,cls){const g=level.rowsBottomFirst.join
   if(W<SHUTTER.minWork)errs.push(`створки ${i+1}: работы материала ${s.material} ${W} < ${SHUTTER.minWork} (§8)`);
   else if(!ok.includes(s.count))errs.push(`створки ${i+1}: счётчик ${s.count} из ${W} ${s.material} вне ${ok.length?ok[0]+'–'+ok.at(-1):'—'} для ${cls} (§8: доля по классу, кратно 5, минимум 10)`);}
  return errs;}
+// Twig's repair of the fifth place (17 §8 «Twig Ремонт пятого места», the owner's wave plan of 2026-12-13): one repair; its
+// count a share of its material's work (the material's cells on the board) by class (Normal 10–20 %, Hard 20–35 %, Super
+// Hard 30–45 %), a multiple of 5, at least 5, the material at least 40 units; an additional one and an introduction at the
+// class's lower bound (an introduction Normal's); repaired on the saved solution by 60 % W (measure.mjs repairCheck).
+export const REPAIR={count:[[.1,.2],[.2,.35],[.3,.45]],minWork:40,minCount:5,step:5};
+// the count values a material of W units admits for a class: multiples of 5 in the class range, at least 5
+export function repairCounts(cls,W){const [lo,hi]=REPAIR.count[CLASSES.indexOf(cls)],out=[];if(W<REPAIR.minWork)return out;
+ for(let c=Math.max(REPAIR.minCount,Math.ceil(lo*W/REPAIR.step-1e-9)*REPAIR.step);c<=hi*W+1e-9;c+=REPAIR.step)out.push(c);return out;}
+// the dose errors of a level's repair for a class and role (dosesOk, audit.mjs): its count one of repairCounts of its
+// material's work, an additional one (or an introduction, called with role 'add') the lowest
+export function repairCountErrors(level,cls,role='lead'){const r=level.repair;if(!r)return [];const W=[...level.rowsBottomFirst.join('')].filter(c=>c===r.material).length,ok=repairCounts(cls,W);
+ if(W<REPAIR.minWork)return [`ремонт: работы материала ${r.material} ${W} < ${REPAIR.minWork} (§8)`];
+ if(!ok.includes(r.count))return [`ремонт: требование ${r.count} из ${W} ${r.material} вне ${ok.length?ok[0]+'–'+ok.at(-1):'—'} для ${cls} (§8: доля по классу, кратно 5, минимум 5)`];
+ if(role==='add'&&r.count!==ok[0])return [`ремонт: в дополнительной роли требование ${r.count}, нужно наименьшее ${ok[0]} (§8)`];
+ return [];}
+// the repair for a candidate (17 §8): among the materials of 40+ units, the one whose count is reached soonest: the later of
+// where its first `count` cells lie (their mean access depth `d` as a share of the deepest) and where in the dealt queue
+// (`tray`, read row by row) its pods have brought `count` units, so the fifth place comes in the first part of the level
+// whatever the class's blend did to the queue (a little noise between close materials); the count at the dose place `pos`
+// of its range (an additional one and an introduction the lowest)
+function pickRepair(g,d,tray,pods,cls,role,intro,pos,r){const by={};for(let i=0;i<g.length;i++)if(CODES.includes(g[i]))(by[g[i]]=by[g[i]]||[]).push(d[i]);
+ const maxD=Math.max(1,...Object.values(by).flat().filter(x=>x<Infinity)),rows=Math.max(...tray.map(t=>t.length)),queue=[];
+ for(let k=0;k<rows;k++)for(const st of tray)if(k<st.length)queue.push(st[k]);
+ const opts=[];
+ for(const [c,ds] of Object.entries(by)){const counts=repairCounts(intro?'Normal':cls,ds.length);if(!counts.length)continue;
+  const count=intro||role==='add'?counts[0]:counts[pos===null?Math.floor(r()*counts.length):Math.round(pos*(counts.length-1))];
+  ds.sort((a,b)=>a-b);const first=ds.slice(0,count);if(first.some(x=>!(x<Infinity)))continue;
+  let got=0,at=queue.length;for(let q=0;q<queue.length;q++)if(pods[queue[q]].color===c&&(got+=pods[queue[q]].count)>=count){at=q+1;break;}
+  opts.push({material:c,count,score:Math.max(first.reduce((a,b)=>a+b,0)/count/maxD,at/queue.length)+.1*r()});}
+ if(!opts.length)return null;opts.sort((a,b)=>a.score-b.score);return {material:opts[0].material,count:opts[0].count};}
 // the access depth of every cell with `walls` (board indices) closed, as depths()
 function depthsWith(board,walls){const {w,h,rowsBottomFirst:rows,entries}=board,g=rows.join(''),wall=new Uint8Array(w*h),d=new Float64Array(w*h).fill(Infinity),dq=[];for(const i of walls)wall[i]=1;
  for(const e of entries){d[e]=0;dq.push(e);}
@@ -745,6 +782,8 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
  const cc=level.channel?await channelCheck(level,sol.route):null;if(cc)tick('остров '+JSON.stringify({share:cc.island.share,ready:cc.ready&&cc.ready.atW}));if(cc&&!cc.ok)return {reason:cc.problems[0]};
  // wooden shutters (17 §8): every shutter opens on the saved solution before 80 % W
  const sc=level.shutters?await shutterCheck(level,sol.route):null;if(sc)tick('створки '+JSON.stringify(sc.shutters.map(x=>x.atW)));if(sc&&!sc.ok)return {reason:'створки: '+sc.problems[0]};
+ // Twig's repair (17 §8): the fifth place repaired on the saved solution by 60 % W (the places before and after, §10)
+ const rc=level.repair?await repairCheck(level,sol.route):null;if(rc)tick('ремонт '+JSON.stringify({atW:rc.atW,before:rc.before,after:rc.after}));if(rc&&!rc.ok)return {reason:rc.problems[0]};
  // §5 for a bridge level (the owner, 2026-10-30): the class is measured with the best bridge, the one that alone wins or,
  // when both win, the one the random games win more often; the test over both bridges stays as randomAll
  let best=null,bc0=null,rtAll=null;if(level.hero){win=win||(await bridgeChoicesWin(level)).each;const t=win.filter(x=>x===true).length;
@@ -786,7 +825,7 @@ export async function evaluate(level,{m,cls,intro=false,fixed=null,kind=null,cha
   if(bridgeKind==='single'){bl=early||await bridgeLoss(level,bs.each.indexOf(false));tick('проигрыш с другим мостом '+JSON.stringify(bl));if(!bl.ok&&cls!=='Super Hard'&&rt.cls!=='Super Hard')return {reason:'мост: с другим мостом проигрыш сразу при выборе (§8)'};}}
  const st=await strategies(level),rh=rhythm(sol.trace,W),greedyLoses=!st['most-now|left']&&!st['most-now|right'],hold=await holdPod(level);
  return {random:rt,...(rtAll?{randomAll:rtAll}:{}),solution:{route:sol.route,forks:sol.decisions.forks,singleSafe:sol.decisions.single,unknown:sol.decisions.unknown,fast:sol.fast},fairness:fair,strategies:st,rhythm:rh,...(bc?{bridge:bc}:{}),
-  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{})}};}
+  checks:{forced,opening,hold,greedyLoses,hiddenMatters:hm,bridgeKind,bridgeSingle:bs,...(bl?{bridgeLoss:bl}:{}),pressure:await pressure(level,QUALITY.pressure.games),calm,traps:{links:traps.length,traps:trapN,top:traps.filter(x=>x.trap&&x.row<=2).length},...(lc?{latch:lc}:{}),...(ch?{channel:ch}:{}),...(cc?{island:cc}:{}),...(exit!==null?{channelKind}:{}),...(sc?{shutters:sc}:{}),...(rc?{repair:rc}:{})}};}
 
 // A breather (17 §5 «Передышка», the owner, 2026-11-02: «некоторые играются как "передышка", особенно те что < 500–550
 // клеток»): a Normal on a picture up to ~550 cells (BREATHER_N) or a position the wave plan marks `breather`. Zero or one
@@ -898,7 +937,7 @@ async function build(ids){const accentMode=arg('--accents','auto');if(!['auto','
      // the accents and «стоят без работы» with / without them (the same queue, the accent pods playing their ground)
      if(acc)e.checks.accents=await accentCheck(c.level,pic,acc.accents,e.checks.pressure);
      bank.candidates.push({id:`${id}-${cls[0]}${recipe}${v.overlay?'~'+v.side:''}${runTag?'-'+runTag:''}${acc?'-a':''}-${k}${intro?'-intro':''}`,picture:id,requested:cls,cls:e.random.cls,intro,recipe,level:c.level,...(v.overlay?{overlay:v.overlay}:{}),...(side?{bridgeSide:side}:{}),N:cm.N,W:cm.N,colours:cm.colours,P:c.level.pods.length,columns:cols,
-      linked:c.level.pods.filter(p=>p.group).length,hidden:c.level.pods.filter(p=>p.mystery).length,...(c.level.hiddenCells?{cells:cellsHiddenAtStart(c.level)}:{}),...(c.level.latches?{latches:c.level.latches.length}:{}),...(c.level.channel?{channel:true}:{}),...(c.level.shutters?{shutters:c.level.shutters.length}:{}),random:e.random,...(e.randomAll?{randomAll:e.randomAll}:{}),solution:e.solution,fairness:e.fairness,strategies:e.strategies,rhythm:e.rhythm,dosePos:pos,...(blend!==null?{blend:Math.round(blend*1000)/1000}:{}),...(e.bridge?{bridge:e.bridge}:{}),checks:e.checks,engine:'tools/rounds/engine.mjs (pilot v9 + §8 link rule)',seed:seed0,attempt:k});
+      linked:c.level.pods.filter(p=>p.group).length,hidden:c.level.pods.filter(p=>p.mystery).length,...(c.level.hiddenCells?{cells:cellsHiddenAtStart(c.level)}:{}),...(c.level.latches?{latches:c.level.latches.length}:{}),...(c.level.channel?{channel:true}:{}),...(c.level.shutters?{shutters:c.level.shutters.length}:{}),...(c.level.repair?{repair:c.level.repair}:{}),random:e.random,...(e.randomAll?{randomAll:e.randomAll}:{}),solution:e.solution,fairness:e.fairness,strategies:e.strategies,rhythm:e.rhythm,dosePos:pos,...(blend!==null?{blend:Math.round(blend*1000)/1000}:{}),...(e.bridge?{bridge:e.bridge}:{}),checks:e.checks,engine:'tools/rounds/engine.mjs (pilot v9 + §8 link rule)',seed:seed0,attempt:k});
      found++;if(e.checks.greedyLoses)foundLoss++;}
     console.log(id,tag,cls.padEnd(10),recipe.padEnd(13),intro?'знакомство':'',`найдено ${found} из ${tried}`,Object.keys(reasons).length?JSON.stringify(reasons):'');
     bank.searched.push({combo,...(runTag?{tag:runTag}:{}),...(steer?{steer:{t:Math.round(steer.t*1000)/1000,aim:steer.aim}}:{}),tried,found,reasons});writeJSON(bankFile,bank);}}}
@@ -915,7 +954,7 @@ async function buildTuned({pic,id,cls,recipe,intro,slot,bank,bankFile,combo,runT
  const ck=channelKindOf(cls,recipe),res=await tuneJob({pic,cls,recipe,slot,intro,...(ck?{channelKind:ck}:{}),want,wantLoss,attempts:budgetN,minutes,memory,seed:seed0,accentMode,maxColours:+arg('--max-colours',10),save:()=>writeJSON(bankFile,bank),log:trace});
  for(const x of res.banked){const lv=x.level,e=x.e,inZone=res.accepted.includes(x)&&!x.zoneMiss;
   const rc=x.recipe||recipe;bank.candidates.push({id:`${id}-${cls[0]}${rc}-g${GEN.slice(5).replace('-','')}${runTag?'-'+runTag:''}${x.acc?'-a':''}${slot==='breather'?'-br':''}${seed0!==1?'-s'+seed0:''}-${x.k}${intro?'-intro':''}`,picture:id,requested:cls,cls:e.random.cls,intro,recipe:rc,gen:GEN,level:lv,N:x.m.N,W:x.m.N,colours:x.m.colours,P:lv.pods.length,columns:lv.tray.length,
-   linked:lv.pods.filter(p=>p.group).length,hidden:lv.pods.filter(p=>p.mystery).length,...(lv.hiddenCells?{cells:cellsHiddenAtStart(lv)}:{}),...(lv.latches?{latches:lv.latches.length}:{}),...(lv.channel?{channel:true}:{}),...(lv.shutters?{shutters:lv.shutters.length}:{}),...(slot==='breather'?{breather:true}:{}),slot,inZone,...(x.zoneMiss?{zoneMiss:true}:{}),
+   linked:lv.pods.filter(p=>p.group).length,hidden:lv.pods.filter(p=>p.mystery).length,...(lv.hiddenCells?{cells:cellsHiddenAtStart(lv)}:{}),...(lv.latches?{latches:lv.latches.length}:{}),...(lv.channel?{channel:true}:{}),...(lv.shutters?{shutters:lv.shutters.length}:{}),...(lv.repair?{repair:lv.repair}:{}),...(slot==='breather'?{breather:true}:{}),slot,inZone,...(x.zoneMiss?{zoneMiss:true}:{}),
    random:e.random,solution:e.solution,fairness:e.fairness,strategies:e.strategies,rhythm:e.rhythm,dosePos:x.pos,blend:x.t,tune:{steps:x.steps,...(x.links?{links:x.links}:{}),seconds:Math.round(x.seconds)},checks:e.checks,engine:'tools/rounds/engine.mjs (pilot v9 + §8 link rule)',seed:seed0,attempt:x.k});}
  const st=res.stats;console.log(id,cls.padEnd(10),recipe.padEnd(13),slot,`принято ${res.accepted.length} из ${st.attempts} попыток (в банк ${res.banked.length}) за ${Math.round(res.seconds)} с`,JSON.stringify(st.reasons));
  bank.searched.push({combo,...(runTag?{tag:runTag}:{}),tune:{slot,t:memory.t??null,attempts:st.attempts,quick:st.quick,evaluated:st.evaluated,seconds:Math.round(res.seconds)},tried:st.attempts,found:res.accepted.length,reasons:st.reasons});writeJSON(bankFile,bank);
@@ -952,6 +991,8 @@ export function mechOk(c,n,slot,plan=null){const k=c.checks||{},second=slot.intr
  if(slot.intro==='shutters')return c.shutters===1&&!!(k.shutters&&k.shutters.ok);
  // any level with shutters: every one opens on the saved solution before 80 % W (§8)
  if(k.shutters&&!k.shutters.ok)return false;
+ // a repair level: repaired on the saved solution by 60 % W (§8)
+ if(c.repair&&!(k.repair&&k.repair.ok))return false;
  // any level with latches: the §8 checks of its class
  if(k.latch&&!k.latch.ok)return false;return true;}
 const greedyLost=L=>{const s=L.strategies||{};return !s['most-now|left']&&!s['most-now|right'];};
@@ -970,6 +1011,13 @@ export function reservedFamily(id,n){const w=mechanicsPlans().find(p=>n>=p.wave[
 const infoCache=new Map();export const picInfo=id=>{if(!infoCache.has(id)){const p=picture(id);infoCache.set(id,{family:(p&&p.family)||null,motifs:p?motifsOf(p):[],colours:p?measure(p).colours:0});}return infoCache.get(id);};
 // picture repeats (17 §11 as amended by the owner on 2026-11-02): a family or a motif at most twice in the wave and not
 // within 10 levels of another appearance (wave.mjs repeatClash); the rule broken, else null
+// owner exceptions to the repeat rule, by level and picture (the audit's matching sequence note is excused in export.mjs
+// SEQUENCE_EXCEPTIONS); never add one without the owner's word
+export const REPEAT_EXCEPTIONS={
+ 4:{picture:'P1185',rule:'theme family «Насекомые и маленькие существа» a third time in L1–L20 (L2, L4, L17; 17 §11)',
+  reason:'the hive that replaced P0116 on L4 is the album forest scene\'s hive (with L1, L7, L17)',decidedBy:'owner',decidedAt:'2026-12-13',
+  word:'Принимаю как исключение, ставь улей на L4'}};
+export const repeatExcused=(id,n)=>!!(REPEAT_EXCEPTIONS[n]&&REPEAT_EXCEPTIONS[n].picture===id);
 export function repeats(id,n,placed){return repeatClash(picInfo(id),n,Object.values(placed).filter(L=>L.level!==n&&L.picture!==id).map(L=>({level:L.level,...picInfo(L.picture)})),waveRange(n));}
 // the pack rule of place (17 §11, 2026-11-01): candidates whose pack is a neighbour's are dropped while another candidate
 // (or a pinned one) is left; a pinned candidate always stays
@@ -1024,7 +1072,7 @@ async function place(from,to){const placed={};for(const f of fs.existsSync(LEVEL
    &&!(prev.length===2&&!slot.intro&&lead(c)!=='none'&&lead(c)!=='links'&&prev.every(L=>!L.intro&&lead(L)===lead(c)))
    &&!(prev.length===2&&!slot.intro&&c.recipe!=='links+hidden'&&prev.every(L=>!L.intro&&L.recipe===c.recipe&&c.recipe!=='none'))
    // picture repeats (17 §11 as amended on 2026-11-02): a family or a motif at most twice in the wave, 10 levels apart
-   &&!repeats(c.picture,n,placed)
+   &&(!repeats(c.picture,n,placed)||repeatExcused(c.picture,n))
    // the wave plan keeps some families for its bridge levels (bridgeFamilies): other positions leave them
    &&!(plan&&!plan.bridgeSide&&reservedFamily(c.picture,n))
    // §2: at most two pictures of 10+ colours in any 20 levels, the picture's own colours (an accent colour does not count,

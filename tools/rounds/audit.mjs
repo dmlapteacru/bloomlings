@@ -7,7 +7,7 @@ import fs from 'node:fs';import path from 'node:path';
 import {franchiseBlocked,LEVELS,CODES,readJSON,lid,arg,picture,measure,fitsStage,stageOf,budget,columnsFor,slotOf,SUPPORTED,FIXED_VOLUMES,motifsOf,boardOf,overlaid,recolorErrors} from './lib.mjs';
 import {engine} from './engine.mjs';
 import {run} from '../level-stats/trace.mjs';
-import {channelExits,channelCheck,shutterCheck,latchCheck,cellsHiddenAtStart,bridgeChoicesWin,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
+import {channelExits,channelCheck,shutterCheck,repairCheck,latchCheck,cellsHiddenAtStart,bridgeChoicesWin,openingTest,forcedShare,holdPod,hiddenMatters,bridgeSingle,pressure,calmTest,calmFails,calmBorderline,trapLinks,classKeep} from './measure.mjs';
 import {INTRO,planOf,repeatWindow} from './lib.mjs';
 import {fitness} from './fitness.mjs';
 import {breatherRecipeOk,BREATHER_ZONE,repeatClash,REPEAT_GAP,REPEAT_PER_WAVE,medianWindows,median,greedyQuota} from './wave.mjs';
@@ -121,6 +121,14 @@ for(let n=from;n<=to;n++){const L=levels[n],bad=[],soft=[];
    else{const dz=LV.doses(L.recipe,L.cls,P,false,W);if(dz.shutters&&(sh.length<dz.shutters[0]||sh.length>Math.max(...dz.shutters)))bad.push(`створок ${sh.length} вне ${dz.shutters.join('–')} для ${L.cls} (§7)`);}
    bad.push(...LV.shutterCountErrors(d,slot.intro==='shutters'?'Normal':L.cls));
    const sc=await shutterCheck(d,L.solution.route);L._shutters=sc;bad.push(...sc.problems);soft.push(...sc.notes);}}
+ // Twig's repair of the fifth place (17 §8, §9, the owner, 2026-12-13): the recipe and the repair agree, never beside a
+ // fixed capacity, the count for class and role (an introduction Normal's lowest; levels.mjs repairCountErrors), and on the
+ // saved solution the fifth place repaired by 60 % W (measure.mjs repairCheck; no use of the fifth place after it is a note)
+ {if(types.includes('repair')!==!!d.repair)bad.push('рецепт и ремонт не совпадают');
+  if(d.repair){if(d.capacity!==undefined)bad.push('ремонт: у уровня задана вместимость');
+   const tp=types.filter(t=>t!=='bridge'),role=slot.intro==='repair'||tp.indexOf('repair')>0?'add':'lead';
+   bad.push(...LV.repairCountErrors(d,slot.intro==='repair'?'Normal':L.cls,role));
+   const rc=await repairCheck(d,L.solution.route);L._repair=rc;bad.push(...rc.problems);soft.push(...rc.notes);}}
  if(L.cls!==slot.cls)bad.push(`класс ${L.cls}, календарь ждёт ${slot.cls} (§5)`);
  const secondIntro=!!slot.intro&&INTRO.some(([m,,b])=>m===slot.intro&&b===n);
  if(slot.intro){if(L.intro!==slot.intro||L.recipe!==slot.intro)bad.push(`знакомство с ${slot.intro}: рецепт ${L.recipe} (§9)`);

@@ -1,7 +1,7 @@
 {
  "code": "P0336",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0156",
  "version": 1,
  "title": "Фарфоровый кактус",
  "theme": "Обмен свойствами предметов",
