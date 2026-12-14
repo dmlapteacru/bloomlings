@@ -44,7 +44,9 @@ export const SEQUENCE_EXCEPTIONS={
   {rule:'theme family «Насекомые и маленькие существа» 3 times on L2, L4, L17 (17 §11, amendment of 2026-11-02)',pattern:/^(семейство тем «Насекомые и маленькие существа» 3 раза в волне: L2, L4, L17 |L2 и L4: семейство тем «Насекомые и маленькие существа» ближе 10 уровней )/,
   reason:'the hive P1185 that replaced P0116 on L4 is the album forest scene\'s hive (with L1, L7, L17); levels.mjs REPEAT_EXCEPTIONS',decidedBy:'owner',decidedAt:'2026-12-13',word:'Принимаю как исключение, ставь улей на L4'}],
  '21-50':[{rule:'Normal median of L28–L50 above 60 % (17 §5)',pattern:/^медиана обычных Normal вне 50–60 % в окнах по 20 уровней: L28–L50 /,
-  reason:'the median comes from levels the rebuild did not change; the rebuilt L38, L39, L49 are below it and the old pictures gave the same median',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'}]};
+  reason:'the median comes from levels the rebuild did not change; the rebuilt L38, L39, L49 are below it and the old pictures gave the same median',decidedBy:'owner',decidedAt:'2026-12-12',word:'Принять как исключение'}],
+ '201-250':[{rule:'«most work now» loses 8 of 25 regular Normals, at least 12 (17 §5)',pattern:/^«больше работы сейчас» проигрывает 8 из 25 обычных Normal L201–250, /,
+  reason:'the eight repair recipes of the owner\'s plan give the greedy strategy no trap (it loses 0 of 8 of them, 9 of 17 of the others); a rebuild pushed the Normal median out of 50–60 %; accepted for this wave only',decidedBy:'owner',decidedAt:'2026-12-14',word:'Вопрос 2 - 1'}]};
 // notes the audit already turned into an owner's exception (it reads the level's exception object itself)
 const OWNER_NOTE=/^исключение владельца от /;
 const rel=f=>path.relative(root,f).split(path.sep).join('/');
