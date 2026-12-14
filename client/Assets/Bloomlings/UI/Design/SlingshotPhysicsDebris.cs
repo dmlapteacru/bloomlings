@@ -122,11 +122,17 @@ namespace Bloomlings.Client.UI.Design
                 case PhysicsBreak.Splinter:
                     Splinter(pieces, seed, since, ix, iy);
                     break;
-                case PhysicsBreak.Dent:
+                case PhysicsBreak.Clank:
                     Dent(pieces, seed, since, ix, iy);
                     break;
-                default:
+                case PhysicsBreak.Thud:
+                    Crumble(pieces, seed, since, ix, iy);
+                    break;
+                case PhysicsBreak.Splat:
                     Splat(pieces, seed, since, ix, iy);
+                    break;
+                default:
+                    // Rubber bounces and wool flops away whole: no pieces (the page shows its landing's dust).
                     break;
             }
 

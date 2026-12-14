@@ -63,7 +63,7 @@ if (trace >= 0)
     void Dump()
     {
         foreach (PhysicsItem it in g.Items)
-            Console.WriteLine($"    #{it.Id} {it.Kind,-6} hp{it.Hp} at ({it.X:0.00},{it.Y:0.00}) turn {it.Angle * 57.3f:0}{(it.Spec.Target ? "" : " (scaffolding)")}");
+            Console.WriteLine($"    #{it.Id} {it.Kind,-6} hp{it.Hp} at ({it.X:0.00},{it.Y:0.00}) turn {it.Angle * 57.3f:0}{(it.Spec.Breakable ? "" : " (" + it.Spec.Class + ")")}");
     }
     Dump();
     for (int n = 0; n < 30 && !g.StageCleared; n++)
@@ -90,7 +90,7 @@ for (int s = 0; s < stages.Count; s++)
     var game = new SlingshotPhysicsGame(stages, s);
     float moved = 0f;
     int broke = placed.Count - game.Items.Count;
-    int targets = placed.Count(pl => PhysicsItems.Of(pl.Kind).Target);
+    int targets = placed.Count(pl => PhysicsItems.Of(pl.Kind).Class != PhysicsClass.Moss);
     for (int i = 0; i < game.Items.Count; i++)
     {
         PhysicsItem it = game.Items[i];

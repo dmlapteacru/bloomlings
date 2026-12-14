@@ -61,11 +61,11 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, after);
             }
 
-            // The foot of the tallest stack of targets: what a first shot goes for.
+            // The foot of the tallest stack of breakable things: what a first shot goes for.
             PhysicsItem Foot(SlingshotPhysicsGame game)
             {
-                PhysicsItem top = game.Items.Where(i => i.Spec.Target).OrderByDescending(i => i.Y).First();
-                return game.Items.Where(i => i.Spec.Target && Math.Abs(i.X - top.X) < 0.3f).OrderBy(i => i.Y).First();
+                PhysicsItem top = game.Items.Where(i => i.Spec.Breakable).OrderByDescending(i => i.Y).First();
+                return game.Items.Where(i => i.Spec.Breakable && Math.Abs(i.X - top.X) < 0.3f).OrderBy(i => i.Y).First();
             }
 
             // The page's game moved on to a stage by the simple bot, the table at rest.
@@ -106,7 +106,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", 1, game.StageCount)), "the progress says 1 / 6");
                 Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotGame.StartAcorns)), "the acorns left");
                 Expect(game.Items.Count == PhysicsItems.Place(PhysicsItems.Stages[0].Rows).Count && !game.Busy, "the first table's items stand at rest");
-                Expect(game.Items.Any(i => !i.Spec.Target), "the scaffolding holds the targets up");
+                Expect(game.Items.Any(i => i.Spec.Class == PhysicsClass.Moss), "the mossy stone holds the rest up");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
                 Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics"));
@@ -174,8 +174,8 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotRegions r = Page(p);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
 
-                // Every target but the last by the bot, the last by a tap on it.
-                while (game.TargetsLeft > 1)
+                // Every item but the last by the bot, the last by a tap on it.
+                while (game.Items.Count > 1)
                 {
                     game.AddAcorns(1);
                     (float x, float y) = SlingshotPhysicsBot.Simple(game);
@@ -186,7 +186,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 for (int i = 0; i < 10 && !game.StageCleared; i++)
                 {
-                    PhysicsItem last = game.Items.First(t => t.Spec.Target);
+                    PhysicsItem last = game.Items[0];
                     Tap(p, SlingshotPhysicsLook.ItemBox(r, last.X, last.Y, last.Width, last.Height));
                     Expect(game.Busy, "a tap on the item shoots at it");
                     for (int f = 0; f < 500 && game.Busy; f++)

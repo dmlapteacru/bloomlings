@@ -27,7 +27,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             Id = id;
             Spec = spec;
-            Hp = spec.Hp;
+            Hp = spec.Breakable ? spec.Hits : 1;
             Width = width;
             Body = body;
         }
@@ -38,7 +38,11 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public PhysicsItemSpec Spec { get; }
 
+        /// <summary>The hits it has left (what never breaks keeps 1); the page shows the damage, never the number.</summary>
         public int Hp { get; internal set; }
+
+        /// <summary>How many times the acorn has struck it (a tin can's dents, a ball's squash).</summary>
+        public int Struck { get; internal set; }
 
         /// <summary>Its box, in cells: the kind's width (a plank's from its row) and height.</summary>
         public float Width { get; }
@@ -146,29 +150,31 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// Twig's Slingshot with real 2D rigid bodies (Aether.Physics2D, a Box2D port in pure C#), the owner's comparison prototype
-    /// of 2026-12-13, reworked the same day to the owner's word and the owner's videos of how the physics should work: one
-    /// table with all kinds of things stacked on it (<see cref="PhysicsItems"/>) and mossy stone scaffolding that holds them up,
-    /// the acorn striking where it is aimed, slow heavy collapses, nothing ever nudged.
+    /// of 2026-12-13, reworked to the owner's words and videos (plan §4.5–4.6): one table with twenty kinds of things on it
+    /// (<see cref="PhysicsItems"/>), the acorn striking where it is aimed, slow heavy collapses, nothing ever nudged, and the
+    /// goal an empty table.
     /// <list type="bullet">
     /// <item><description>World units are cells, y up: the table's top is y = 0 from x = 0 to <see cref="PhysicsItems.TableColumns"/>,
     /// the floor at <see cref="FloorY"/>. The slingshot stands in front of the table: its acorn flies into the scene for
     /// <see cref="FlightSeconds"/> and strikes the point it was aimed at (<see cref="FireAt"/>), whatever stands in front of it
     /// on the page; it never hits the table.</description></item>
-    /// <item><description>The strike takes one hit off the item at the point (none off the scaffolding) and throws it away from
-    /// the point (<see cref="StrikeImpulse"/>, at the point, so a hit on a side spins it), and everything within
-    /// <see cref="BlastRadius"/> a little (<see cref="BlastImpulse"/>, fading with distance): light things fly, heavy ones
-    /// tip.</description></item>
+    /// <item><description>The strike moves only what it hits (no blast round it, the owner's word of 2026-12-14): a breakable item
+    /// loses one hit, and its last hit pops it where it stands; anything else is shoved from the point
+    /// (<see cref="StrikeImpulse"/>, its speed held between <see cref="MinStrikeSpeed"/> and <see cref="MaxStrikeSpeed"/>, so a
+    /// cup is knocked rather than launched and a stone slab still budges), so a hit on a side spins it. Neighbours move only
+    /// where something touches them.</description></item>
     /// <item><description>Knocks between items, and against the table, cost hits by the item's material
-    /// (<see cref="PhysicsItemSpec.Threshold"/>: glass at any solid knock, wood only at hard ones, tin and the scaffolding
-    /// never); what an impact breaks lets the other body through (a falling stone crushes a stack of cups). A broken item throws
-    /// its neighbours away from it (<see cref="PhysicsItemSpec.Burst"/>). An item that falls to the floor or off the page is
-    /// gone: it broke there, or rolled away. The stage is clear when no target is left (<see cref="PhysicsItemSpec.Target"/>);
-    /// the scaffolding may stay.</description></item>
+    /// (<see cref="PhysicsItemSpec.Threshold"/>: glass and porcelain at any solid knock, wood only at a heavy one; tin, rubber,
+    /// wool and mossy stone never); what an impact breaks lets the other body through (a falling boulder crushes a stack of
+    /// cups). A broken item pops in place: it pushes nothing (the owner's word of 2026-12-14), and what stood on it falls. An
+    /// item that falls to the floor or off the page is gone. The stage is clear when nothing at all is left on the table (the
+    /// owner's word of 2026-12-14): what never breaks has to be knocked off.</description></item>
     /// <item><description>The world steps only during a shot, in fixed steps of <see cref="Step"/> seconds (an accumulator), so
-    /// the result depends on the shots alone, never on the frame rate. A shot ends when everything has been calm for
-    /// <see cref="CalmSeconds"/>; past <see cref="CapSeconds"/> it ends once nothing moves faster than <see cref="FreezeSpeed"/>,
-    /// at <see cref="HardCapSeconds"/> in any case; what still moves then simply stops. Nothing is ever pushed or broken for
-    /// resting where it rests: an item leaning on another or hanging over the edge is a target like any other.</description></item>
+    /// the result depends on the shots alone, never on the frame rate or the wait before a shot (the rules count whole steps).
+    /// A shot ends when everything has been calm for <see cref="CalmSeconds"/>; past <see cref="CapSeconds"/> it ends once
+    /// nothing moves faster than <see cref="FreezeSpeed"/>, at <see cref="HardCapSeconds"/> in any case; what still moves then
+    /// simply stops. Nothing is ever pushed or broken for resting where it rests: an item leaning on another or hanging over
+    /// the edge is a target like any other.</description></item>
     /// </list>
     /// Engine-free; the same build and the same shots give the same table, bit for bit.
     /// </summary>
@@ -199,25 +205,18 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float StrikeReach = 0.12f;
 
         /// <summary>
-        /// The impulse the struck item takes (cell × mass a second): a crate struck off its middle is shoved a few cells along
-        /// the table (struck in its middle it jumps two cells and lands with a thud), a post is shoved along under its slab, a
-        /// slab rocks.
+        /// The impulse the struck item takes (cell × mass a second), as a speed: impulse / mass, held between
+        /// <see cref="MinStrikeSpeed"/> and <see cref="MaxStrikeSpeed"/> cells a second, so light things are knocked rather than
+        /// launched off the page and heavy ones (a slab, the boulder) still budge.
         /// </summary>
-        public const float StrikeImpulse = 4.5f;
+        public const float StrikeImpulse = 3.2f, MinStrikeSpeed = 1.8f, MaxStrikeSpeed = 4.2f;
 
-        /// <summary>
-        /// The blast round the strike: how far it reaches (cells) and its impulse at the point, fading to nothing at its edge. It
-        /// shoves a frame's posts apart and its slab up when a target inside it is struck, so the frame racks and spills.
-        /// </summary>
-        public const float BlastRadius = 2.6f, BlastImpulse = 4.5f;
-
-        /// <summary>How much the strike and the blast throw upwards (the acorn comes from below, into the scene); the rest shoves sideways.</summary>
+        /// <summary>How much of the strike throws upwards (the acorn comes from below, into the scene); the rest shoves sideways.</summary>
         public const float Lift = 0.35f;
 
         /// <summary>
-        /// How much of the strike and the blast goes the way the acorn flew, from the pouch to the point (the rest away from
-        /// the point): a hit right in an item's middle still shoves it, to the left on the left of the table, to the right on
-        /// the right.
+        /// How much of the strike goes the way the acorn flew, from the pouch to the point (the rest away from the point): a hit
+        /// right in an item's middle still shoves it, to the left on the left of the table, to the right on the right.
         /// </summary>
         public const float Travel = 0.3f;
 
@@ -235,9 +234,6 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>A knock this hard (cells a second) that does no harm is a thud: the page's dust and shake.</summary>
         public const float ThudSpeed = 2.2f;
-
-        /// <summary>How far past a broken item's box its burst still reaches a neighbour (cells).</summary>
-        public const float BurstReach = 0.45f;
 
         /// <summary>Every body slows a little in the air: falls stay lively, but nothing slides for ever.</summary>
         public const float LinearDamping = 0.08f;
@@ -286,7 +282,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public IReadOnlyList<PhysicsStage> Stages => _stages;
 
-        /// <summary>Whether no target is left after the last shot, and the next stage waits for <see cref="NextStage"/>.</summary>
+        /// <summary>Whether nothing is left on the table after the last shot, and the next stage waits for <see cref="NextStage"/>.</summary>
         public bool StageCleared { get; private set; }
 
         public PhysicsStage Current => _stages[Stage];
@@ -300,23 +296,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Whether a shot is playing (the acorn flies, the world steps; no new shot until it ends).</summary>
         public bool Busy { get; private set; }
 
-        /// <summary>The items standing (targets and scaffolding), in their order on the table at the stage's start.</summary>
+        /// <summary>The items on the table (every one has to go), in their order at the stage's start.</summary>
         public IReadOnlyList<PhysicsItem> Items => _items;
-
-        /// <summary>The targets left (the scaffolding is not one).</summary>
-        public int TargetsLeft
-        {
-            get
-            {
-                int n = 0;
-                foreach (PhysicsItem item in _items)
-                {
-                    n += item.Spec.Target ? 1 : 0;
-                }
-
-                return n;
-            }
-        }
 
         /// <summary>The hits of the current or last shot, in time order (the screen's sounds, flashes and debris).</summary>
         public IReadOnlyList<PhysicsHit> Hits => _hits;
@@ -324,7 +305,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The harmless hard knocks of the current or last shot (the screen's dust and shake).</summary>
         public IReadOnlyList<PhysicsThud> Thuds => _thuds;
 
-        /// <summary>The items the current or last shot broke.</summary>
+        /// <summary>The items the current or last shot took off the table (broke, or knocked off).</summary>
         public int Broken
         {
             get
@@ -543,52 +524,52 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// The acorn strikes the point: one hit off the item there (none off the scaffolding), which is thrown away from the
-        /// point at the point; everything within <see cref="BlastRadius"/> is thrown a little, away and up, the nearer the more.
+        /// The acorn strikes the point, and moves only what it hits: a breakable item loses one hit, and its last hit pops it
+        /// where it stands (no push, so nothing round it moves); anything else is shoved from the point, at the point (a hit on a
+        /// side spins it), away from it, up and along the acorn's way, its speed held between <see cref="MinStrikeSpeed"/> and
+        /// <see cref="MaxStrikeSpeed"/>. A miss does nothing.
         /// </summary>
         private void StrikeNow(float x, float y)
         {
             Vector2 point = new Vector2(x, y);
             PhysicsItem? struck = ItemAt(x, y);
             StruckId = struck?.Id ?? -1;
+            if (struck == null)
+            {
+                return;
+            }
+
+            struck.Struck++;
+            Body body = struck.Body;
+            float speed = Math.Max(MinStrikeSpeed, Math.Min(MaxStrikeSpeed, StrikeImpulse / body.Mass));
+            if (struck.Spec.Breakable)
+            {
+                Damage(struck, PhysicsBreakCause.Acorn, speed, point - new Vector2(0f, 1f));
+                if (struck.Hp <= 0)
+                {
+                    ApplyPending();
+                    return;
+                }
+            }
+            else
+            {
+                // What never breaks only rings: a hit the page flashes and sounds, its hits left unchanged.
+                struck.HitAt = Time;
+                Vector2 v0 = body.LinearVelocity;
+                _hits.Add(new PhysicsHit(struck.Id, struck.Kind, struck.Hp, struck.X, struck.Y, struck.Angle, v0.X, v0.Y, speed, Time, PhysicsBreakCause.Acorn));
+            }
 
             // The way the acorn flew, flattened to the table: sideways as far as the point is from the pouch.
             Vector2 travel = new Vector2(x - PouchX, Math.Max(0.5f, y - PouchY));
             travel /= travel.Length();
-            foreach (PhysicsItem item in _items)
-            {
-                Body body = item.Body;
-                Vector2 away = body.WorldCenter - point;
-                float d = away.Length();
-                float impulse;
-                if (item == struck)
-                {
-                    impulse = StrikeImpulse;
-                }
-                else
-                {
-                    float gap = Math.Max(0f, d - (Math.Min(item.Width, item.Height) / 2f));
-                    if (gap >= BlastRadius)
-                    {
-                        continue;
-                    }
-
-                    impulse = BlastImpulse * (1f - (gap / BlastRadius));
-                }
-
-                away = d > 1e-4f ? away / d : Vector2.Zero;
-                Vector2 dir = (away * (1f - Lift - Travel)) + (travel * Travel) + new Vector2(0f, Lift);
-                float length = dir.Length();
-                dir = length > 1e-4f ? dir / length : new Vector2(0f, 1f);
-                body.Awake = true;
-                body.ApplyLinearImpulse(dir * impulse, item == struck ? point : body.WorldCenter);
-            }
-
-            if (struck != null && struck.Spec.Target)
-            {
-                Damage(struck, PhysicsBreakCause.Acorn, StrikeImpulse / struck.Body.Mass, point - new Vector2(0f, 1f));
-                ApplyPending();
-            }
+            Vector2 away = body.WorldCenter - point;
+            float d = away.Length();
+            away = d > 1e-4f ? away / d : Vector2.Zero;
+            Vector2 dir = (away * (1f - Lift - Travel)) + (travel * Travel) + new Vector2(0f, Lift);
+            float length = dir.Length();
+            dir = length > 1e-4f ? dir / length : new Vector2(0f, 1f);
+            body.Awake = true;
+            body.ApplyLinearImpulse(dir * speed * body.Mass, point);
         }
 
         private void AfterStep()
@@ -635,7 +616,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             Freeze();
             Busy = false;
             _calmSteps = 0;
-            StageCleared = TargetsLeft == 0;
+            StageCleared = _items.Count == 0;
         }
 
         /// <summary>The table stands still between shots: every body stops and sleeps, so waiting changes nothing.</summary>
@@ -650,8 +631,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// The broken items leave the world: first each throws its neighbours away from it (its burst, along the way the
-        /// blow came from) and wakes what touched it, so nothing hangs in the air where it stood.
+        /// The broken items leave the world, popping in place (they push nothing, the owner's word of 2026-12-14): each wakes
+        /// what touched it, so nothing hangs in the air where it stood.
         /// </summary>
         private void ApplyPending()
         {
@@ -660,11 +641,6 @@ namespace Bloomlings.Client.Meta.MiniGames
                 if (!_byBody.ContainsKey(item.Body))
                 {
                     continue;
-                }
-
-                if (cause != PhysicsBreakCause.Fall)
-                {
-                    Burst(item, from);
                 }
 
                 for (ContactEdge? edge = item.Body.ContactList; edge != null; edge = edge.Next)
@@ -678,51 +654,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             _pending.Clear();
-        }
-
-        /// <summary>
-        /// A broken item's burst: every item whose box comes within <see cref="BurstReach"/> of its box is thrown away from it at
-        /// its material's <see cref="PhysicsItemSpec.Burst"/>, along the blow's way (<paramref name="from"/> is where the blow
-        /// came from: the strike, or the body that knocked it), at the point nearest the break, so a tower over it tips.
-        /// </summary>
-        private void Burst(PhysicsItem broken, Vector2 from)
-        {
-            float speed = broken.Spec.Burst;
-            if (speed <= 0f)
-            {
-                return;
-            }
-
-            Vector2 centre = broken.Body.Position;
-            Vector2 blow = centre - from;
-            float blowLength = blow.Length();
-            blow = blowLength > 1e-4f ? blow / blowLength : Vector2.Zero;
-            float reach = (Math.Max(broken.Width, broken.Height) / 2f) + BurstReach;
-            foreach (PhysicsItem other in _items)
-            {
-                if (other == broken || other.Hp <= 0)
-                {
-                    continue;
-                }
-
-                Vector2 d = other.Body.Position - centre;
-                float length = d.Length();
-                float gap = length - (Math.Max(other.Width, other.Height) / 2f);
-                if (gap > reach)
-                {
-                    continue;
-                }
-
-                Vector2 away = length > 1e-4f ? d / length : new Vector2(0f, 1f);
-                Vector2 dir = away + (blow * 0.6f);
-                float dirLength = dir.Length();
-                dir = dirLength > 1e-4f ? dir / dirLength : away;
-
-                // Nearer neighbours get more of it; the push lands between the two middles, off the neighbour's centre.
-                float share = 1f - (0.5f * Math.Max(0f, gap) / reach);
-                Vector2 at = other.Body.WorldCenter - (away * Math.Min(other.Width, other.Height) * 0.35f);
-                other.Body.ApplyLinearImpulse(dir * Math.Min(other.Body.Mass, broken.Body.Mass * 2f) * speed * share, at);
-            }
         }
 
         /// <summary>
@@ -824,7 +755,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>One hit off <paramref name="item"/> (none within its cooldown); a broken one leaves at the step's end. True when it took the hit.</summary>
         private bool Damage(PhysicsItem item, PhysicsBreakCause cause, float strength, Vector2 from)
         {
-            if (item.Hp <= 0 || !item.Spec.Target || (item.LastDamage >= 0 && _shotSteps - item.LastDamage < StepsOf(HitCooldown)))
+            if (item.Hp <= 0 || !item.Spec.Breakable || (item.LastDamage >= 0 && _shotSteps - item.LastDamage < StepsOf(HitCooldown)))
             {
                 return false;
             }
@@ -936,9 +867,35 @@ namespace Bloomlings.Client.Meta.MiniGames
                     break;
                 }
 
-                case PhysicsShape.Triangle:
-                    yield return new Vertices(new[] { new Vector2(-w, -h), new Vector2(w, -h), new Vector2(0f, h) });
+                case PhysicsShape.House:
+                {
+                    // The body, then the wider roof on it (the birdhouse).
+                    float roof = spec.Height * PhysicsItems.RoofShare, eaves = h - roof, body = spec.Detail / 2f;
+                    yield return new Vertices(new[] { new Vector2(-body, -h), new Vector2(body, -h), new Vector2(body, eaves + 0.01f), new Vector2(-body, eaves + 0.01f) });
+                    yield return new Vertices(new[] { new Vector2(-w, eaves), new Vector2(w, eaves), new Vector2(0f, h) });
                     break;
+                }
+
+                case PhysicsShape.Spout:
+                {
+                    // The body at the left, the spout rising from its side to the box's top right (the watering can).
+                    float bodyW = spec.Detail, bodyH = spec.Height * PhysicsItems.SpoutBodyShare, right = -w + bodyW;
+                    yield return new Vertices(new[] { new Vector2(-w, -h), new Vector2(right, -h), new Vector2(right, -h + bodyH), new Vector2(-w, -h + bodyH) });
+                    yield return new Vertices(new[]
+                    {
+                        new Vector2(right - 0.02f, -h + (bodyH * 0.25f)), new Vector2(w, h - 0.14f), new Vector2(w, h), new Vector2(right - 0.02f, -h + (bodyH * 0.55f)),
+                    });
+                    break;
+                }
+
+                case PhysicsShape.Boot:
+                {
+                    // The shaft at the back (left), the sole running forward under it (the boot).
+                    float shaft = -w + spec.Detail, sole = -h + (spec.Height * PhysicsItems.SoleShare);
+                    yield return new Vertices(new[] { new Vector2(-w, -h), new Vector2(shaft, -h), new Vector2(shaft, h), new Vector2(-w, h) });
+                    yield return new Vertices(new[] { new Vector2(shaft - 0.02f, -h), new Vector2(w, -h), new Vector2(w, sole), new Vector2(shaft - 0.02f, sole) });
+                    break;
+                }
 
                 case PhysicsShape.Bottle:
                 {

@@ -3,37 +3,40 @@ using System.Collections.Generic;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
-    /// <summary>What a physics item is made of: its strength, its weight and how it breaks follow from it.</summary>
+    /// <summary>What a physics item is made of: its class, its knock threshold and how it breaks (or lands) follow from it.</summary>
     public enum PhysicsMaterial
     {
         Glass,
         Porcelain,
+        Fruit,
         Clay,
         Wood,
         Tin,
-        Stone,
-        Fruit,
+        Rubber,
+        Wool,
 
-        /// <summary>The garden wall's mossy stone: the table's scaffolding, which nothing breaks.</summary>
-        Masonry,
+        /// <summary>The garden wall's mossy stone: scaffolding and the boulder, which nothing breaks.</summary>
+        Moss,
     }
 
     /// <summary>
-    /// How much an item takes: fragile breaks at the first knock, brittle cracks first, sturdy holds all but hard knocks, tough
-    /// never breaks from knocks (only the acorn dents it, or it falls off), heavy is hard to break and crushes what it lands on,
-    /// unbreakable is the scaffolding (it holds the targets up; the stage is clear without it).
+    /// The four classes the player reads from an item's material (the owner's decision of 2026-12-14, plan §4.6): it pops at one
+    /// hit (glass, porcelain, fruit), cracks first and breaks at the second (clay, wood), never breaks and must be shoved off the
+    /// table (tin, rubber, wool), or is mossy stone (the scaffolding and the boulder: never breaks, heavy, shoved off too). A stage
+    /// is clear when nothing at all is left on the table.
     /// </summary>
-    public enum PhysicsStrength
+    public enum PhysicsClass
     {
-        Fragile,
-        Brittle,
-        Sturdy,
-        Tough,
-        Heavy,
-        Unbreakable,
+        Pops,
+        Cracks,
+        Shoves,
+        Moss,
     }
 
-    /// <summary>How an item falls: stands firm, tips over (tall and narrow), rolls (round), slides (flat), or bridges two towers (a plank).</summary>
+    /// <summary>
+    /// How an item falls: stands firm, tips over (tall or top-heavy), rolls (round), slides (flat), bridges two towers (a plank
+    /// or a slab), bounces (rubber), or crushes what it lands on (the boulder).
+    /// </summary>
     public enum PhysicsFall
     {
         Stable,
@@ -41,21 +44,30 @@ namespace Bloomlings.Client.Meta.MiniGames
         Roller,
         Slider,
         Beam,
-    }
-
-    /// <summary>How an item breaks, for its debris and sound: shatters (glass, porcelain), crumbles (clay, stone), splinters (wood), dents (tin) or splats (fruit).</summary>
-    public enum PhysicsBreak
-    {
-        Shatter,
-        Crumble,
-        Splinter,
-        Dent,
-        Splat,
+        Bouncer,
+        Crusher,
     }
 
     /// <summary>
-    /// An item's collider, around its box's middle (the body's origin): a box, a box with cut corners, a trapezoid standing on
-    /// its narrow foot, a circle, a triangle on its base, or a bottle (a body with a narrow neck on top).
+    /// How an item ends, for its debris and sound: glass and porcelain shatter, fruit splats, clay crumbles, wood splinters; what
+    /// never breaks only lands on the floor in front of the table: tin clanks, rubber bounces, wool flops, stone thuds.
+    /// </summary>
+    public enum PhysicsBreak
+    {
+        Shatter,
+        Splat,
+        Crumble,
+        Splinter,
+        Clank,
+        Bounce,
+        Flop,
+        Thud,
+    }
+
+    /// <summary>
+    /// An item's collider, around its box's middle (the body's origin): a box, a box with cut corners, a trapezoid standing on its
+    /// narrow foot, a circle, a bottle (a body with a narrow neck), a house (a body under a wider roof), a watering can (a body
+    /// with a spout rising to one side), a boot (a shaft over a long sole).
     /// </summary>
     public enum PhysicsShape
     {
@@ -63,42 +75,45 @@ namespace Bloomlings.Client.Meta.MiniGames
         Chamfer,
         Trapezoid,
         Circle,
-        Triangle,
         Bottle,
+        House,
+        Spout,
+        Boot,
     }
 
-    /// <summary>Everything that stands on the physics slingshot's table.</summary>
+    /// <summary>The twenty things the owner approved on 2026-12-14 (plan §4.6), grouped by class.</summary>
     public enum PhysicsItemKind
     {
         Jar,
         Bottle,
         Cup,
         Plate,
+        Vase,
+        Apple,
         Pot,
-        Jug,
+        HoneyPot,
         Crate,
         Plank,
-        Wedge,
-        Barrel,
+        Birdhouse,
+        Keg,
         Can,
-        Stone,
-        Apple,
-
-        /// <summary>A mossy stone slab over its run of columns (scaffolding).</summary>
+        WateringCan,
+        Ball,
+        Yarn,
+        Boot,
         Slab,
-
-        /// <summary>A mossy stone post, tall and narrow (scaffolding).</summary>
         Post,
+        Boulder,
     }
 
     /// <summary>
-    /// One kind of item: its code in a stage's rows, material, collider, size, hits, and the numbers its body and its breaking
-    /// use. Sizes are in cells (a table column is one cell), the box the drawing fills; a plank's width comes from its row.
+    /// One kind of item: its code in a stage's rows, material, collider, size and the numbers its body uses. Sizes are in cells
+    /// (a table column is one cell), the box the drawing fills; a plank's and a slab's width come from their row.
     /// </summary>
     public sealed class PhysicsItemSpec
     {
         public PhysicsItemSpec(PhysicsItemKind kind, char code, PhysicsMaterial material, PhysicsShape shape, PhysicsFall fall,
-            float width, float height, float detail, int hp, float density, float friction, float restitution, float angularDamping)
+            float width, float height, float detail, float density, float friction, float restitution, float angularDamping)
         {
             Kind = kind;
             Code = code;
@@ -108,7 +123,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             Width = width;
             Height = height;
             Detail = detail;
-            Hp = hp;
             Density = density;
             Friction = friction;
             Restitution = restitution;
@@ -133,12 +147,11 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The shape's one more number: a trapezoid's foot width, a chamfer's cut, a bottle's neck width (its neck is
-        /// <see cref="PhysicsItems.NeckShare"/> of its height); 0 for the others.
+        /// <see cref="PhysicsItems.NeckShare"/> of its height), a house's body width (its roof <see cref="PhysicsItems.RoofShare"/>
+        /// of its height), a watering can's body width, a boot's shaft width (its sole <see cref="PhysicsItems.SoleShare"/> of its
+        /// height); 0 for the others.
         /// </summary>
         public float Detail { get; }
-
-        /// <summary>The hits it takes to break (the acorn's hit takes one; a knock over its threshold takes one).</summary>
-        public int Hp { get; }
 
         public float Density { get; }
 
@@ -152,21 +165,25 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public float AngularDamping { get; }
 
-        public PhysicsStrength Strength => PhysicsItems.StrengthOf(Material);
+        public PhysicsClass Class => PhysicsItems.ClassOf(Material);
 
-        /// <summary>Whether the stage needs it gone: every item but the scaffolding, which holds the targets up and never breaks.</summary>
-        public bool Target => Strength != PhysicsStrength.Unbreakable;
+        /// <summary>The hits it takes to break: one for what pops, two for what cracks; 0: it never breaks (shove it off).</summary>
+        public int Hits => Class switch
+        {
+            PhysicsClass.Pops => 1,
+            PhysicsClass.Cracks => 2,
+            _ => 0,
+        };
 
-        /// <summary>Whether a run of its code in a row is one item over those columns (a plank, a slab).</summary>
-        public bool Spans => Kind == PhysicsItemKind.Plank || Kind == PhysicsItemKind.Slab;
+        public bool Breakable => Hits > 0;
 
         public PhysicsBreak Break => PhysicsItems.BreakOf(Material);
 
         /// <summary>The knock (the speed an impact takes away from it, cells a second) that costs it one hit; infinity: knocks never do.</summary>
         public float Threshold => PhysicsItems.ThresholdOf(Material);
 
-        /// <summary>The speed its break throws its neighbours with (cells a second), away from it.</summary>
-        public float Burst => PhysicsItems.BurstOf(Material);
+        /// <summary>Whether a run of its code in a row is one item over those columns (a plank, a slab).</summary>
+        public bool Spans => Kind == PhysicsItemKind.Plank || Kind == PhysicsItemKind.Slab;
     }
 
     /// <summary>One item where a stage puts it: its kind, middle (cells; x along the table, y up from its top) and width (a plank's comes from its row).</summary>
@@ -214,17 +231,20 @@ namespace Bloomlings.Client.Meta.MiniGames
     }
 
     /// <summary>
-    /// The physics slingshot's items and stages (the owner's ask of 2026-12-13: more items, classed by how strong they are, how
-    /// they fall and how they break; one table with things stacked on it), engine-free: the game builds its bodies from them,
-    /// the page draws them.
+    /// The physics slingshot's items and stages (the owner's decisions of 2026-12-13 and 2026-12-14, plan §4.5–4.6: twenty
+    /// objects in four classes read from their material, no hit counters, the goal an empty table), engine-free: the game
+    /// builds its bodies from them, the page draws them.
     /// </summary>
     public static class PhysicsItems
     {
         /// <summary>The table's columns: a stage's row has this many characters.</summary>
         public const int TableColumns = 7;
 
-        /// <summary>A bottle's neck, as a share of its height.</summary>
-        public const float NeckShare = 0.38f;
+        /// <summary>A bottle's neck, a house's roof and a boot's sole, as shares of their height.</summary>
+        public const float NeckShare = 0.38f, RoofShare = 0.38f, SoleShare = 0.31f;
+
+        /// <summary>A watering can's body, as a share of its height (its spout rises to the top).</summary>
+        public const float SpoutBodyShare = 0.74f;
 
         /// <summary>A plank's and a slab's height, and the gap at each end of a run (so runs side by side do not touch).</summary>
         public const float PlankHeight = 0.18f, SlabHeight = 0.42f, PlankInset = 0.04f;
@@ -234,25 +254,28 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private static readonly PhysicsItemSpec[] Specs =
         {
-            // kind, code, material, shape, fall, width, height, detail, hp, density, friction, restitution, angular damping.
-            // The densities bring the masses closer together (the small things heavier than they look; the crates, the barrel,
-            // the stone and the scaffolding lighter), so a blast shoves its neighbours instead of firing the light ones off the
-            // page; the stone stays the densest.
-            new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.66f, 0.84f, 0.1f, 1, 1.2f, 0.4f, 0.05f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.4f, 1.16f, 0.18f, 1, 1.5f, 0.35f, 0.05f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.46f, 0.38f, 1, 1.8f, 0.4f, 0.05f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Plate, 'p', PhysicsMaterial.Porcelain, PhysicsShape.Box, PhysicsFall.Slider, 0.96f, 0.14f, 0f, 1, 1.8f, 0.3f, 0.05f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Pot, 'c', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.74f, 0.84f, 0.46f, 2, 1.6f, 0.65f, 0.02f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Jug, 'o', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Roller, 0.74f, 0.74f, 0f, 2, 1.6f, 0.6f, 0.04f, 2.5f),
-            new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.84f, 0f, 3, 1.2f, 0.7f, 0.06f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Plank, '=', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Beam, 1f, PlankHeight, 0f, 2, 1.2f, 0.6f, 0.06f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Wedge, '^', PhysicsMaterial.Wood, PhysicsShape.Triangle, PhysicsFall.Tippy, 0.9f, 0.6f, 0f, 2, 2.2f, 0.7f, 0.06f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Barrel, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 3, 1.4f, 0.6f, 0.06f, 2.5f),
-            new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Box, PhysicsFall.Tippy, 0.46f, 0.62f, 0f, 2, 2.2f, 0.3f, 0.35f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Stone, 's', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.86f, 0.56f, 0.12f, 3, 2.4f, 0.8f, 0f, 0.2f),
-            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1, 2f, 0.5f, 0.25f, 2f),
-            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, SlabHeight, 0.06f, 1, 2.2f, 0.8f, 0f, 0.3f),
-            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Masonry, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 1, 2.2f, 0.8f, 0f, 0.3f),
+            // kind, code, material, shape, fall, width, height, detail, density, friction, restitution, angular damping
+            // (plan §4.6's table: mass = density x the collider's area in cells squared).
+            new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.78f, 0.08f, 1.2f, 0.45f, 0.05f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.38f, 1.14f, 0.17f, 1.5f, 0.35f, 0.05f, 0.2f),
+            new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.44f, 0.36f, 1.7f, 0.4f, 0.05f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Plate, 'p', PhysicsMaterial.Porcelain, PhysicsShape.Box, PhysicsFall.Slider, 0.96f, 0.14f, 0f, 1.8f, 0.25f, 0.05f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Vase, 'v', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Tippy, 0.46f, 0.86f, 0.26f, 1.1f, 0.4f, 0.05f, 0.25f),
+            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 2f, 0.5f, 0.2f, 2f),
+            new PhysicsItemSpec(PhysicsItemKind.Pot, 'c', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.74f, 0.72f, 0.46f, 1.6f, 0.7f, 0.02f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.HoneyPot, 'h', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Roller, 0.72f, 0.72f, 0f, 1.7f, 0.6f, 0.03f, 1.8f),
+            new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.76f, 0f, 1.2f, 0.75f, 0.05f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Plank, '=', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Beam, 1f, PlankHeight, 0f, 1f, 0.6f, 0.05f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Birdhouse, 'n', PhysicsMaterial.Wood, PhysicsShape.House, PhysicsFall.Tippy, 0.82f, 0.9f, 0.64f, 1f, 0.65f, 0.05f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.Keg, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 1.6f, 0.6f, 0.05f, 2f),
+            new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Chamfer, PhysicsFall.Bouncer, 0.44f, 0.58f, 0.05f, 1.4f, 0.3f, 0.3f, 0.3f),
+            new PhysicsItemSpec(PhysicsItemKind.WateringCan, 'l', PhysicsMaterial.Tin, PhysicsShape.Spout, PhysicsFall.Tippy, 0.96f, 0.7f, 0.58f, 1.2f, 0.4f, 0.15f, 0.4f),
+            new PhysicsItemSpec(PhysicsItemKind.Ball, 'm', PhysicsMaterial.Rubber, PhysicsShape.Circle, PhysicsFall.Bouncer, 0.48f, 0.48f, 0f, 1.4f, 0.8f, 0.45f, 1f),
+            new PhysicsItemSpec(PhysicsItemKind.Yarn, 'y', PhysicsMaterial.Wool, PhysicsShape.Circle, PhysicsFall.Roller, 0.52f, 0.52f, 0f, 1f, 1f, 0f, 1.6f),
+            new PhysicsItemSpec(PhysicsItemKind.Boot, 's', PhysicsMaterial.Rubber, PhysicsShape.Boot, PhysicsFall.Tippy, 0.66f, 0.84f, 0.38f, 1.2f, 1f, 0.25f, 0.4f),
+            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, SlabHeight, 0.06f, 3f, 0.9f, 0f, 0.4f),
+            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 3f, 0.9f, 0f, 0.4f),
+            new PhysicsItemSpec(PhysicsItemKind.Boulder, 'o', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Crusher, 0.86f, 0.6f, 0.12f, 3.2f, 0.9f, 0f, 0.5f),
         };
 
         /// <summary>Every kind, in the enum's order.</summary>
@@ -279,52 +302,43 @@ namespace Bloomlings.Client.Meta.MiniGames
             throw new ArgumentException("no physics item has the code '" + code + "'");
         }
 
-        public static PhysicsStrength StrengthOf(PhysicsMaterial material) => material switch
+        public static PhysicsClass ClassOf(PhysicsMaterial material) => material switch
         {
-            PhysicsMaterial.Glass => PhysicsStrength.Fragile,
-            PhysicsMaterial.Porcelain => PhysicsStrength.Fragile,
-            PhysicsMaterial.Fruit => PhysicsStrength.Fragile,
-            PhysicsMaterial.Clay => PhysicsStrength.Brittle,
-            PhysicsMaterial.Wood => PhysicsStrength.Sturdy,
-            PhysicsMaterial.Tin => PhysicsStrength.Tough,
-            PhysicsMaterial.Stone => PhysicsStrength.Heavy,
-            _ => PhysicsStrength.Unbreakable,
+            PhysicsMaterial.Glass => PhysicsClass.Pops,
+            PhysicsMaterial.Porcelain => PhysicsClass.Pops,
+            PhysicsMaterial.Fruit => PhysicsClass.Pops,
+            PhysicsMaterial.Clay => PhysicsClass.Cracks,
+            PhysicsMaterial.Wood => PhysicsClass.Cracks,
+            PhysicsMaterial.Moss => PhysicsClass.Moss,
+            _ => PhysicsClass.Shoves,
         };
 
         public static PhysicsBreak BreakOf(PhysicsMaterial material) => material switch
         {
             PhysicsMaterial.Glass => PhysicsBreak.Shatter,
             PhysicsMaterial.Porcelain => PhysicsBreak.Shatter,
+            PhysicsMaterial.Fruit => PhysicsBreak.Splat,
             PhysicsMaterial.Clay => PhysicsBreak.Crumble,
-            PhysicsMaterial.Stone => PhysicsBreak.Crumble,
-            PhysicsMaterial.Masonry => PhysicsBreak.Crumble,
             PhysicsMaterial.Wood => PhysicsBreak.Splinter,
-            PhysicsMaterial.Tin => PhysicsBreak.Dent,
-            _ => PhysicsBreak.Splat,
+            PhysicsMaterial.Tin => PhysicsBreak.Clank,
+            PhysicsMaterial.Rubber => PhysicsBreak.Bounce,
+            PhysicsMaterial.Wool => PhysicsBreak.Flop,
+            _ => PhysicsBreak.Thud,
         };
 
-        /// <summary>The knock that costs an item of <paramref name="material"/> one hit (see <see cref="PhysicsItemSpec.Threshold"/>).</summary>
+        /// <summary>
+        /// The knock that costs an item of <paramref name="material"/> one hit (see <see cref="PhysicsItemSpec.Threshold"/>; at
+        /// gravity 6 a fall of h cells lands at about √(12h)): glass and porcelain at a fall of a third of a cell or a topple,
+        /// fruit a little more, clay at a fall off a shelf (about a cell), wood only at a heavy landing; never what does not break.
+        /// </summary>
         public static float ThresholdOf(PhysicsMaterial material) => material switch
         {
             PhysicsMaterial.Glass => 2f,
-            PhysicsMaterial.Porcelain => 2.2f,
-            PhysicsMaterial.Fruit => 2.6f,
+            PhysicsMaterial.Porcelain => 2f,
+            PhysicsMaterial.Fruit => 2.4f,
             PhysicsMaterial.Clay => 3.4f,
-            PhysicsMaterial.Wood => 5f,
-            PhysicsMaterial.Stone => 7.5f,
+            PhysicsMaterial.Wood => 5.5f,
             _ => float.PositiveInfinity,
-        };
-
-        /// <summary>The speed an item of <paramref name="material"/> throws its neighbours with as it breaks (see <see cref="PhysicsItemSpec.Burst"/>).</summary>
-        public static float BurstOf(PhysicsMaterial material) => material switch
-        {
-            PhysicsMaterial.Glass => 2f,
-            PhysicsMaterial.Porcelain => 1.8f,
-            PhysicsMaterial.Fruit => 1f,
-            PhysicsMaterial.Clay => 1.2f,
-            PhysicsMaterial.Wood => 0.8f,
-            PhysicsMaterial.Stone => 0.6f,
-            _ => 0f,
         };
 
         /// <summary>
@@ -392,86 +406,17 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// The six stages, "garden wall frames" (2026-12-13, after the owner's videos of how the physics should work): each is
-        /// a frame of mossy posts and slabs (a gate, a box, a rack, a stall, a keystone, a castle) with targets inside it and
-        /// on top of it. A strike next to a post shoves it out and the frame racks over and spills what it holds; a strike
-        /// inside throws the targets out and the slab over them up; rollers on a slab roll off when it tilts. One new thing a
-        /// stage (the owner's pacing): glass, then clay and porcelain, then planks and crates, then rollers and tin, then stone
-        /// and wedges, then everything. What takes more than one hit stands on top or at an end, where a collapse sends it off
-        /// the table, never right under a slab that would catch it when it is struck. A dot is an empty cell. Balance
-        /// (tools/slingshot-physics, 40 seeds): a new player's bot takes about 3.2, 4, 5, 5.1, 5.6 and 6.2 acorns, 29 in all;
-        /// the simple bot 30, the greedy one 19. Rewards are the precomputed version's.
+        /// The six stages (placeholders until the stage design of plan §4.6 lands): one new class a stage, the goal an empty
+        /// table. A dot is an empty cell.
         /// </summary>
         public static readonly IReadOnlyList<PhysicsStage> Stages = new[]
         {
-            // The garden gate (glass): two posts under a long lintel, bottles and jars along it, three jars between the posts and a
-            // bottle under each end. A strike on a jar inside shoves the posts apart: the lintel drops at one end and what stands on
-            // it tips and slides off.
-            new PhysicsStage(new[]
-            {
-                "b.gbg.b",
-                "#######",
-                "b|ggg|b",
-            }, SlingshotGame.Stages[0]),
-
-            // The box (clay and porcelain): a floor slab, posts at the table's ends and a lid, cups and pots on the lid, plates on
-            // three cups between two jars inside. A strike inside throws the lid up and the posts out: the box falls open and the
-            // pots come down off the lid.
-            new PhysicsStage(new[]
-            {
-                "u.c.c.u",
-                "#######",
-                ".p.p.p.",
-                "|ugugu|",
-                "#######",
-            }, SlingshotGame.Stages[1]),
-
-            // The rack (wood): two storeys, the lower one under a plank lintel, crates at the ends of the top slab with cups between
-            // them, bottles upstairs, jars under the plank. Strike a jar or the plank and the upper storey sags onto it and racks
-            // over; the crates slide off the ends.
-            new PhysicsStage(new[]
-            {
-                "w.u.u.w",
-                "#######",
-                ".|b.b|.",
-                ".=====.",
-                ".|g.g|.",
-            }, SlingshotGame.Stages[2]),
-
-            // The stall (rollers and tin): a counter on posts at the table's ends with a shelf on it, jugs and a barrel on the shelf,
-            // apples on the counter between its posts and cans at its ends, jars and a bottle under it. A strike that tilts the
-            // counter or the shelf rolls the rollers off and topples the cans off the ends.
-            new PhysicsStage(new[]
-            {
-                ".o.r.o.",
-                ".#####.",
-                "t|a.a|t",
-                "#######",
-                "|g.b.g|",
-            }, SlingshotGame.Stages[3]),
-
-            // The keystone (stone and wedges): two narrow storeys, a stone between two wedges on top, jars and an apple upstairs,
-            // bottles below, a pot and a can at its feet. Bring a storey down and the stone drops onto what is under it.
-            new PhysicsStage(new[]
-            {
-                "..^s^..",
-                ".#####.",
-                ".|gag|.",
-                ".#####.",
-                "c|b.b|t",
-            }, SlingshotGame.Stages[4]),
-
-            // The castle (everything): a long roof crowded with its stores (a jug, a barrel, a wedge, a can, a pot, a crate and a
-            // stone) over a cup, an apple and a bottle, on a plank floor over a bottle, a plate and a jar. Break the floor or shove a
-            // post and the roof tilts: what is on it slides and rolls off one end.
-            new PhysicsStage(new[]
-            {
-                "or^tcws",
-                "#######",
-                ".|uab|.",
-                ".=====.",
-                ".|bpg|.",
-            }, SlingshotGame.Stages[5]),
+            new PhysicsStage(new[] { "b.g.g.b", "#######", "b|ggg|b" }, SlingshotGame.Stages[0]),
+            new PhysicsStage(new[] { "u.v.c.u", "#######", ".p.p.p.", "|ugugu|" }, SlingshotGame.Stages[1]),
+            new PhysicsStage(new[] { "w.t.t.w", "#######", ".|b.b|.", ".=====.", ".|g.g|." }, SlingshotGame.Stages[2]),
+            new PhysicsStage(new[] { ".h.r.y.", ".#####.", "m|a.a|t", "#######", "|g.b.g|" }, SlingshotGame.Stages[3]),
+            new PhysicsStage(new[] { "..n.l..", ".#####.", ".|gsg|.", ".#####.", "o|b.b|t" }, SlingshotGame.Stages[4]),
+            new PhysicsStage(new[] { "hrnlcwo", "#######", ".|uas|.", ".=====.", ".|bpm|." }, SlingshotGame.Stages[5]),
         };
     }
 }

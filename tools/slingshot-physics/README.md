@@ -13,7 +13,7 @@ dotnet run -c Release --project tools/slingshot-physics -- --slow    # what stil
 dotnet run -c Release --project tools/slingshot-physics -- --set stages.txt  # other stages: rows, a blank line between stages
 ```
 
-Columns: `items` targets + scaffolding; `settle` how far the items moved while the stage settled before the first shot
+Columns: `items` everything but mossy stone + mossy stone (the goal is an empty table: every item counts); `settle` how far the items moved while the stage settled before the first shot
 (must stay under 0.05; `BROKE` means something fell off); `simple` the acorns the simple bot (the lowest target's middle)
 took, `greedy` the greedy bot (every target's middle, sides and foot tried on a replay, the strike that clears the most),
 `!` not cleared; `casual` a new player's bot (any target, struck a little off its middle): mean, 90th percentile and most

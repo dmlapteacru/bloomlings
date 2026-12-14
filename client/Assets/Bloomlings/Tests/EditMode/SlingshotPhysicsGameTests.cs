@@ -128,8 +128,10 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void EveryItem_IsClassedByItsStrength_ItsFall_AndItsBreak()
+        public void TheTwentyItems_AreClassedByTheirMaterial_TheirFall_AndTheirEnd()
         {
+            // The owner's twenty of 2026-12-14 (plan §4.6): four classes read from the material, at most two hits, no counters.
+            Assert.That(PhysicsItems.All.Count, Is.EqualTo(20));
             Assert.That(PhysicsItems.All.Select(s => s.Kind), Is.EqualTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()), "one spec a kind, in order");
             Assert.That(PhysicsItems.All.Select(s => s.Code).Distinct().Count(), Is.EqualTo(PhysicsItems.All.Count), "one code a kind");
             foreach (PhysicsItemSpec spec in PhysicsItems.All)
@@ -137,49 +139,66 @@ namespace Bloomlings.Client.Tests
                 Assert.That(PhysicsItems.ByCode(spec.Code), Is.SameAs(spec));
                 Assert.That(spec.Width, Is.GreaterThan(0f).And.LessThanOrEqualTo(1f), spec.Kind.ToString());
                 Assert.That(spec.Height, Is.GreaterThan(0f).And.LessThanOrEqualTo(1.3f), spec.Kind.ToString());
-                Assert.That(spec.Target, Is.EqualTo(spec.Strength != PhysicsStrength.Unbreakable), spec.Kind.ToString());
-                switch (spec.Strength)
+                switch (spec.Class)
                 {
-                    case PhysicsStrength.Fragile:
-                        Assert.That(spec.Hp, Is.EqualTo(1), spec.Kind + ": fragile breaks at one hit");
+                    case PhysicsClass.Pops:
+                        Assert.That(spec.Hits, Is.EqualTo(1), spec.Kind + ": pops at one hit");
+                        Assert.That(spec.Break, Is.AnyOf(PhysicsBreak.Shatter, PhysicsBreak.Splat), spec.Kind.ToString());
                         break;
-                    case PhysicsStrength.Brittle:
-                        Assert.That(spec.Hp, Is.EqualTo(2), spec.Kind + ": brittle cracks first");
-                        break;
-                    case PhysicsStrength.Tough:
-                        Assert.That(float.IsPositiveInfinity(spec.Threshold), Is.True, spec.Kind + ": knocks never hurt tin");
-                        break;
-                    case PhysicsStrength.Unbreakable:
-                        Assert.That(float.IsPositiveInfinity(spec.Threshold) && spec.Burst == 0f && !spec.Target, Is.True, spec.Kind + ": the scaffolding never breaks and is no target");
+                    case PhysicsClass.Cracks:
+                        Assert.That(spec.Hits, Is.EqualTo(2), spec.Kind + ": cracks first, breaks at the second");
+                        Assert.That(spec.Break, Is.AnyOf(PhysicsBreak.Crumble, PhysicsBreak.Splinter), spec.Kind.ToString());
                         break;
                     default:
-                        Assert.That(spec.Hp, Is.GreaterThanOrEqualTo(2), spec.Kind.ToString());
+                        Assert.That(spec.Breakable, Is.False, spec.Kind + ": never breaks, it has to be knocked off");
+                        Assert.That(float.IsPositiveInfinity(spec.Threshold), Is.True, spec.Kind + ": knocks never hurt it");
                         break;
                 }
 
-                if (spec.Fall == PhysicsFall.Roller)
+                Assert.That(spec.Hits, Is.LessThanOrEqualTo(2), spec.Kind + ": at most two hits");
+                if (spec.Shape == PhysicsShape.Circle)
                 {
-                    Assert.That(spec.Shape, Is.EqualTo(PhysicsShape.Circle), spec.Kind + ": a roller is round");
-                    Assert.That(spec.AngularDamping, Is.GreaterThan(0.2f), spec.Kind + ": a roller rolls to a stop");
+                    Assert.That(spec.AngularDamping, Is.GreaterThanOrEqualTo(1f), spec.Kind + ": a round thing rolls to a stop");
                 }
 
-                if (spec.Fall == PhysicsFall.Tippy && spec.Shape != PhysicsShape.Triangle)
+                if (spec.Fall == PhysicsFall.Tippy && spec.Shape != PhysicsShape.Spout && spec.Shape != PhysicsShape.House && spec.Shape != PhysicsShape.Boot)
                 {
+                    // (The compound shapes tip by their shape: the can onto its spout, the house under its roof, the boot backwards.)
                     Assert.That(spec.Height, Is.GreaterThan(spec.Width), spec.Kind + ": a tippy item is tall and narrow");
                 }
             }
 
-            // Thresholds rise from the fragile to the heavy; the stone is the heaviest.
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Pops), Is.EqualTo(6));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Cracks), Is.EqualTo(6));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Shoves), Is.EqualTo(5));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Moss), Is.EqualTo(3));
+            Assert.That(PhysicsItems.Of(PhysicsItemKind.Can).Breakable, Is.False, "tin cans are knocked off, never broken (the owner)");
+
+            // Thresholds rise from glass to wood; the mossy stone is the densest.
             float Th(PhysicsMaterial m) => PhysicsItems.ThresholdOf(m);
             Assert.That(Th(PhysicsMaterial.Glass), Is.LessThan(Th(PhysicsMaterial.Clay)));
             Assert.That(Th(PhysicsMaterial.Porcelain), Is.LessThan(Th(PhysicsMaterial.Clay)));
+            Assert.That(Th(PhysicsMaterial.Fruit), Is.LessThan(Th(PhysicsMaterial.Clay)));
             Assert.That(Th(PhysicsMaterial.Clay), Is.LessThan(Th(PhysicsMaterial.Wood)));
-            Assert.That(Th(PhysicsMaterial.Wood), Is.LessThan(Th(PhysicsMaterial.Stone)));
-            Assert.That(PhysicsItems.Of(PhysicsItemKind.Stone).Density, Is.EqualTo(PhysicsItems.All.Max(s => s.Density)));
+            Assert.That(PhysicsItems.Of(PhysicsItemKind.Boulder).Density, Is.EqualTo(PhysicsItems.All.Max(s => s.Density)));
 
             // A fall from a jar's height onto the table is faster than glass's threshold: glass breaks when it falls.
             float fall = (float)Math.Sqrt(2.0 * SlingshotPhysicsGame.Gravity * PhysicsItems.Of(PhysicsItemKind.Jar).Height * 0.5);
             Assert.That(fall, Is.GreaterThan(Th(PhysicsMaterial.Glass)));
+        }
+
+        [Test]
+        public void EveryShape_BuildsItsBody()
+        {
+            // Every kind on two tables: the compound shapes (bottle, birdhouse, watering can, boot) build their bodies.
+            var one = On("bnlsvhm", "gucwrpa", "#######", "|.ty.|o");
+            var two = On("=======", "g.....g");
+            var kinds = one.Items.Concat(two.Items).Select(i => i.Kind).Distinct().ToList();
+            Assert.That(kinds, Is.EquivalentTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()));
+            foreach (PhysicsItem item in one.Items.Concat(two.Items))
+            {
+                Assert.That(item.Body.Mass, Is.GreaterThan(0.05f), item.Kind.ToString());
+            }
         }
 
         [Test]
@@ -266,47 +285,61 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheScaffolding_NeverBreaks_AndTheStageIsClearWithoutIt()
+        public void TheMossyStone_NeverBreaks_AndTheTableIsClearOnlyWhenEmpty()
         {
-            var game = On("       ", "  ###  ", "  | |  ");
-            Assert.That(game.TargetsLeft, Is.Zero);
-            var cleared = On("   g   ", "  ###  ", "  | |  ");
-            PhysicsItem slab = cleared.Items.First(i => i.Kind == PhysicsItemKind.Slab);
-            for (int i = 0; i < 3; i++)
+            // The goal is an empty table (the owner, 2026-12-14): the stage is clear only when the mossy stone is gone too, and
+            // only a fall takes it away.
+            var game = On("       ", "      o");
+            Assert.That(game.StageCleared, Is.False);
+            PhysicsItem boulder = game.Items.Single();
+            for (int i = 0; i < 6 && !game.StageCleared; i++)
             {
-                Shoot(cleared, (slab.X, slab.Y));
-                Assert.That(cleared.Hits.Where(h => h.Kind == PhysicsItemKind.Slab || h.Kind == PhysicsItemKind.Post).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, "only a fall takes the scaffolding away");
-                if (cleared.StageCleared)
-                {
-                    break;
-                }
+                Shoot(game, (boulder.X - (boulder.Width * 0.4f), boulder.Y));
+                Assert.That(game.Hits.Where(h => h.Kind == PhysicsItemKind.Boulder && h.Broke).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, "only a fall takes the stone away");
             }
 
-            PhysicsItem jar = cleared.Items.FirstOrDefault(i => i.Kind == PhysicsItemKind.Jar)!;
-            if (jar != null)
-            {
-                ShootAt(cleared, jar);
-            }
-
-            Assert.That(cleared.StageCleared, Is.True, "the jar is gone; the scaffolding may stay");
+            Assert.That(game.StageCleared, Is.True, "a few strikes on its inner side push the boulder off the table's end");
         }
 
         [Test]
-        public void ACrate_TakesOneHitFromTheAcorn_AndHolds()
+        public void APop_PushesNothing_AndWhatStoodOnItFalls()
+        {
+            // A jar between two cups and under a plate: the strike pops it where it stands. Nothing round it is pushed (no blast,
+            // no burst: the owner's word of 2026-12-14); the cups stay put, the plate drops.
+            var game = On("...p...", "..ugu..");
+            PhysicsItem jar = game.Items.First(i => i.Kind == PhysicsItemKind.Jar);
+            PhysicsItem[] cups = game.Items.Where(i => i.Kind == PhysicsItemKind.Cup).ToArray();
+            var at = cups.Select(c => (c.X, c.Y)).ToArray();
+            ShootAt(game, jar);
+            Assert.That(game.Hits.First().Id, Is.EqualTo(jar.Id));
+            Assert.That(game.Items, Has.No.Member(jar));
+            for (int i = 0; i < cups.Length; i++)
+            {
+                Assert.That(game.Items, Has.Member(cups[i]), "the cups are not blown away");
+                Assert.That(Math.Abs(cups[i].X - at[i].X), Is.LessThan(0.15f), "the cups barely move");
+            }
+        }
+
+        [Test]
+        public void ACrate_CracksAtTheFirstHit_AndBreaksAtTheSecond()
         {
             var game = On("       ", "   w   ");
             PhysicsItem crate = game.Items.Single();
             ShootAt(game, crate);
-            Assert.That(game.Items, Has.Member(crate));
             Assert.That(game.Hits.Count(h => h.Id == crate.Id && h.Cause == PhysicsBreakCause.Acorn), Is.EqualTo(1));
-            Assert.That(crate.Hp, Is.GreaterThanOrEqualTo(1));
+            if (game.Items.Contains(crate))
+            {
+                Assert.That(crate.Hp, Is.EqualTo(1), "cracked");
+                ShootAt(game, crate);
+            }
+
+            Assert.That(game.StageCleared, Is.True, "broken at the second hit, or knocked off");
         }
 
         [Test]
-        public void AStrike_ThrowsTheTowerOverIt()
+        public void APop_DropsTheTowerOverIt_AndTheFallBreaksIt()
         {
-            // Three jars stacked: the acorn breaks the bottom one, and the two over it do not just sink, they are thrown up and
-            // over and break: the whole tower goes in one shot.
+            // Three jars stacked: the acorn pops the bottom one, the two over it drop onto the table and break.
             var game = On(" g     ", " g     ", " g     ");
             PhysicsItem bottom = game.Items.OrderBy(i => i.Y).First();
             ShootAt(game, bottom);
@@ -316,14 +349,20 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ATinCan_IsDentedByTheAcorn_AndGoneWhenItFallsOff()
+        public void ATinCan_NeverBreaks_ItIsKnockedOffTheTable()
         {
+            // The owner: "tin cans, do not break them, let them fly off the table".
             var game = On("       ", "      t");
             PhysicsItem can = game.Items.Single();
-            ShootAt(game, can);
-            Assert.That(game.Hits.Any(h => h.Id == can.Id && h.Cause == PhysicsBreakCause.Acorn), Is.True);
-            Assert.That(game.Hits.Any(h => h.Cause == PhysicsBreakCause.Impact), Is.False, "knocks never hurt tin");
-            Assert.That(game.StageCleared || can.Hp == 1, Is.True, "dented, or off the table and gone");
+            for (int i = 0; i < 4 && !game.StageCleared; i++)
+            {
+                Shoot(game, (can.X - (can.Width * 0.4f), can.Y));
+                Assert.That(game.Hits.Where(h => h.Id == can.Id && h.Broke).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, "only a fall takes it away");
+                Assert.That(!game.Items.Contains(can) || can.Hp == 1, Is.True, "never damaged while it is on the table");
+            }
+
+            Assert.That(can.Struck, Is.GreaterThanOrEqualTo(1));
+            Assert.That(game.StageCleared, Is.True, "struck on its inner side, it flies off the table's end");
         }
 
         [Test]
@@ -354,7 +393,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(game.Busy, Is.False);
                 Assert.That(game.Items.All(i => !i.Moving && i.Vx == 0f && i.Vy == 0f), Is.True, "shot " + shot + ": everything stands still after it");
                 Assert.That(game.Items.All(i => i.Hp > 0 && i.Y > SlingshotPhysicsGame.FloorY), Is.True);
-                Assert.That(game.Hits.Where(h => h.Kind == PhysicsItemKind.Can).All(h => h.Cause != PhysicsBreakCause.Impact), Is.True, "knocks never hurt tin");
+                Assert.That(game.Hits.Where(h => !PhysicsItems.Of(h.Kind).Breakable && h.Broke).All(h => h.Cause == PhysicsBreakCause.Fall), Is.True, "what never breaks only leaves by falling");
 
                 // What is gone was hit, knocked or fell: nothing breaks for resting where it rests.
                 foreach (PhysicsItem gone in standing.Where(i => !game.Items.Contains(i)))
