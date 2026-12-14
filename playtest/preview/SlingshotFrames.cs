@@ -8,8 +8,8 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Twig's Slingshot (the owner's prototype of 2026-12-13, "precomputed falls"; frames 363–365): Home's bubble opening its
-    /// page, a shot mid-chain (the bottom jar of three broken, the two over it falling), and the first shelf cleared with its
+    /// Twig's Slingshot (the owner's prototype of 2026-12-13, "precomputed falls"; frames 363–366): its page opened directly (Home's
+    /// one slingshot bubble opens Slingshot+ since the owner's word of 2026-12-14), a shot mid-chain (the bottom jar of three broken, the two over it falling), and the first shelf cleared with its
     /// reward on the card.
     /// </summary>
     public static partial class Fixtures
@@ -23,17 +23,15 @@ namespace Bloomlings.Playtest.Preview
                 return app;
             }
 
-            ReferenceHomeRegions Regions(SkiaPainter p) => ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
             SlingshotRegions Page(SkiaPainter p) => SlingshotLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
 
             DesignApp Open(SkiaPainter p, string data)
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot.bubble")), "Home shows the slingshot bubble");
-                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
+                app.OpenSlingshot();
                 Run(app, p, 0.2f);
-                Expect(app.IsOpen(Overlay.MiniGame), "the bubble opens the slingshot's page");
+                Expect(app.IsOpen(Overlay.MiniGame), "the precomputed page opens");
                 return app;
             }
 
@@ -45,7 +43,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotGame.StartAcorns)), "the acorns left");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
-                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
+                app.OpenSlingshot();
                 Run(app, p, 0.4f);
             });
 

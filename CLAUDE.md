@@ -491,11 +491,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Preview frames 271–276 (276 the chest's tooltip). The Collection is switched off,
   not deleted (ballast, `product/OPEN_QUESTIONS.md`): its screens and data stay, wins still record its pictures.
 - The weekly mini-games (the owner, 2026-12-13; `product/plans/minigames-and-hero-rewards-2026-12-13.md`): four in turn,
-  Tuesday to Friday. Twig's Slingshot is a playable prototype in the full playtest: its Home bubble (`ui.home.bubble.minigame`)
-  opens `SlingshotScreen`; the rules are the engine-free `Meta/MiniGames/SlingshotGame.cs` (precomputed falls, no physics:
-  glass 1 hit, clay 2, crates 3; what stood over a broken item falls, glass breaks, clay cracks, crates hold; deterministic,
-  `SlingshotGameTests`), the look the kit's `SlingshotLook`; rewards are shown, not credited; preview frames 363–366.
-  Its physics twin «Slingshot+» (`ui.home.bubble.minigame_physics`, `SlingshotPhysicsScreen`) runs real 3D rigid bodies
+  Tuesday to Friday. Twig's Slingshot is a playable prototype in the full playtest: Home has one slingshot bubble
+  (`ui.home.bubble.minigame`, the owner's `Decor/bubble-slingshot.png`; the owner's word of 2026-12-14) opening Slingshot+
+  (below); the precomputed `SlingshotScreen` stays for its frames: its rules are the engine-free
+  `Meta/MiniGames/SlingshotGame.cs` (precomputed falls, no physics: glass 1 hit, clay 2, crates 3; what stood over a
+  broken item falls, glass breaks, clay cracks, crates hold; deterministic, `SlingshotGameTests`), the look the kit's `SlingshotLook`; rewards are shown, not credited; preview frames 363–366.
+  Its physics twin «Slingshot+» (`SlingshotPhysicsScreen`) runs real 3D rigid bodies
   since the owner's word of 2026-12-14 (plan §4.7: struck things must tip back off the table and fall "in all 4
   directions", big dense stacks in the middle, bigger elements; the owner chose "volumetric shapes", constitution 1.4.0):
   `Meta/MiniGames/SlingshotPhysicsGame.cs` on Jitter2 2.15.1 (MIT, `SolveMode.Deterministic`, single-threaded fixed
@@ -517,10 +518,15 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,
   so mostly into the scene (a pop bursts in place, no blast; the push lands at most 0.6 of the item's height up, so a
   tall thing tips back rather than hops). Something is gone once it
-  touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) puts the table across
-  the page's width, Twig, the slingshot and the reward under it, over the owner's spring-fair background with the owner's
-  logo in the header and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's pictures of 2026-12-14,
-  `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
+  touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) has its own header
+  (the owner's blue info button at the top left opening a How to play card, `Overlay.MiniGameInfo`; the owner's red round
+  close at the top right doing what back did; the owner's logo about 1.5 times bigger between them; the time to Friday's
+  end on a pill under it) over the checkpoints' progress bar (Home's channel and fill; the kit's
+  `SlingshotPhysicsCheckpoints`: a booster a table, the owner's booster icons, three at a time, scrolling by one as the
+  next table comes on, the Scene Album's chest fixed at the bar's end for the last table; the bottom-right card shows the
+  next checkpoint's reward), and puts the table across the page's width, Twig, the slingshot and the reward under it,
+  over the owner's spring-fair background and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's
+  pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
   and legs squeezed to the floor, drawn in slices at the physics pieces' turns; the kit's `SlingshotScenePictures`; the
   drawn garden and table stand in); the kit's `SlingshotPhysicsVolume` turns, projects, culls, shades and orders the
   solids far to near into flat polygons (`IPainter.FillPolygon` / `StrokePolygon`) and, for a part with the owner's
@@ -531,8 +537,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`SlingshotPhysicsShards`, `SlingshotPhysicsBreaks`); the playtest's `SlingshotPhysicsVolumeArt` paints each kind's
   recipe, the table and the acorn; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt` (playtest); bots
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
-  `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`;
-  preview frames 367–376 (373 the volumes sheet, 376 the jars' pictures).
+  `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
+  `SlingshotPhysicsCheckpointsTests`; preview frames 367–377 (373 the volumes sheet, 376 the jars' pictures, 377 the How
+  to play card).
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by

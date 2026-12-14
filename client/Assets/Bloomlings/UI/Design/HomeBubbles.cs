@@ -112,7 +112,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// A bubble's colour by its key: No Ads red, the Daily Reward purple, the Daily Challenge blue, the offer pink, the
-        /// slingshots orange and teal, the events in turn by their index; all turned by <see cref="Tuning.Hue"/>.
+        /// slingshot orange, the events in turn by their index; all turned by <see cref="Tuning.Hue"/>.
         /// </summary>
         public static Rgba ColorOf(string key, int index)
         {
@@ -121,7 +121,6 @@ namespace Bloomlings.Client.UI.Design
                 "challenge" => 0,
                 "noads" => 1,
                 "daily" => 2,
-                "minigame:slingshot_physics" => 3,
                 "minigame:slingshot" => 4,
                 "offer" => 6,
                 _ => new[] { 0, 5, 3, 6, 2, 4 }[index % 6],

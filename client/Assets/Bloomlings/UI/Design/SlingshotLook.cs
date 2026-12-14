@@ -7,10 +7,17 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The page of Twig's Slingshot (the owner's prototype of 2026-12-13): the header (back, the title on the wooden sign, the
     /// time left), the shelf bar, the acorns left and the test button under it, the two shelves, Twig at the left of his slingshot
-    /// at the bottom with the shelf's reward at the right, and the hint.
+    /// at the bottom with the shelf's reward at the right, and the hint. Slingshot+'s page (<see cref="SlingshotPhysicsLook.Page"/>)
+    /// has its own header: <see cref="Back"/> is its close at the top right, <see cref="Info"/> its info button at the top left,
+    /// <see cref="Title"/> the owner's logo between them, <see cref="Timer"/> a pill under the logo and <see cref="Bar"/> the
+    /// checkpoints' progress bar.
     /// </summary>
     public sealed record SlingshotRegions(Box Back, Box Title, Box Timer, Box Bar, Box Shelves, Box[] Planks, float Cell,
-        Box Sling, Box Hero, Box Acorns, Box Reward, Box Test, Box Hint);
+        Box Sling, Box Hero, Box Acorns, Box Reward, Box Test, Box Hint)
+    {
+        /// <summary>Slingshot+'s info button at the header's top left (empty on the precomputed page).</summary>
+        public Box Info { get; init; }
+    }
 
     /// <summary>One item as drawn at a moment of a shot: where it stands (a level, between levels while it falls), its hits left, whether it shows.</summary>
     public readonly struct ShelfItemPose

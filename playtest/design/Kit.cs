@@ -542,6 +542,35 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// The round info button (the owner's blue "i", <c>Decor/info-round.png</c>, <see cref="OwnerPictures.InfoRound"/>;
+        /// Slingshot+'s header since the owner's word of 2026-12-14): the owner's picture, squashed by a press; while it is
+        /// missing a glossy blue ball (<see cref="UiRaster.Ball"/> in <c>set.blue</c>) in a cream ring with a cream "i" drawn
+        /// as a dot over a bar.
+        /// </summary>
+        public static void InfoButton(IPainter p, float cx, float cy, float size, Action? action)
+        {
+            p.Mark(OwnerPictures.SlotOf(OwnerPictures.InfoRound));
+            Box box = Box.FromCenter(cx, cy, size, size);
+            Squash(p, box, Press(p, box, action != null));
+            if (!OwnerPicture(p, PainterBase.DecorPrefix + OwnerPictures.InfoRound, box))
+            {
+                ColorSet blue = GardenLook.Blue;
+                p.FillCircle(cx, cy, size / 2f, C.CreamFace);
+                float ball = size * 0.8f;
+                p.Picture("ui.badge.ball/blue", Box.FromCenter(cx, cy, ball, ball), (w, h) => UiRaster.Ball(Math.Min(w, h), blue.Face, blue.Top, blue.Lip, blue.Line));
+                float stem = size * 0.12f;
+                p.FillCircle(cx, cy - (size * 0.17f), stem * 0.62f, C.CreamTop);
+                p.FillRound(new Box(cx - (stem / 2f), cy - (size * 0.06f), cx + (stem / 2f), cy + (size * 0.22f)), stem / 2f, C.CreamTop);
+            }
+
+            p.PopTransform();
+            if (action != null)
+            {
+                p.Hit(Touch(p, box), action);
+            }
+        }
+
+        /// <summary>
         /// The box share of a glyph on a round button, so each glyph looks about 46% of the button as in the reference:
         /// the shapes fill their boxes differently (the pause bars are slim, the gear is wide).
         /// </summary>

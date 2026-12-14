@@ -13,7 +13,8 @@ namespace Bloomlings.Client.Tests
     /// Slingshot+'s scene of the owner's pictures (2026-12-14), engine-free: the stages take the four tables in turn; every
     /// fitted table's canvas puts its top face on the physics top's projected rectangle and its feet on the floor, cut into a
     /// top slice and two leg slices that tile it; the background covers every page with its lawn under the table and the
-    /// floor line on it; the logo fits the title's place clear of the back button, the timer and the bar; the pictures are in
+    /// floor line on it; the logo, about 1.5 times its first size, fits between the info button and the close, over the timer
+    /// and the bar; the pictures are in
     /// the build's Decor folder with their slots and source records.
     /// </summary>
     public class SlingshotScenePicturesTests
@@ -141,16 +142,55 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheLogo_FitsTheTitlesPlace_ClearOfTheBackTheTimerAndTheBar()
+        public void TheLogo_FitsBetweenTheInfoButtonAndTheClose_OverTheTimerAndTheBar()
         {
             foreach ((SlingshotRegions r, Box safe, Box page, float u) in Pages())
             {
                 string shape = page.ToString();
                 Box logo = SlingshotScenePictures.LogoBox(r, u);
                 Assert.That(logo.Within(safe), Is.True, shape);
-                Assert.That(logo.Overlaps(r.Back) || logo.Overlaps(r.Timer) || logo.Overlaps(r.Bar), Is.False, shape);
-                Assert.That(logo.Height, Is.GreaterThan(r.Title.Height), shape + ": a little taller than the title sign");
-                Assert.That((logo.Left, logo.Right), Is.EqualTo((r.Title.Left, r.Title.Right)), shape);
+                Assert.That(logo.Overlaps(r.Info) || logo.Overlaps(r.Back) || logo.Overlaps(r.Bar), Is.False, shape);
+                Assert.That(logo.Width / logo.Height, Is.EqualTo(SlingshotScenePictures.LogoAspect).Within(1e-3f), shape + ": laid out to the picture's aspect");
+                Assert.That(logo.CenterX, Is.EqualTo(safe.CenterX).Within(1e-3f), shape + ": centred");
+                Assert.That(r.Timer.Top, Is.GreaterThan(logo.Top + (logo.Height * 0.85f)), shape + ": the timer under it, over its foot at most a little");
+                Assert.That(r.Timer.CenterX, Is.EqualTo(logo.CenterX).Within(1e-3f), shape);
+                if (page.Width == 1080f)
+                {
+                    // The old title place showed the 768 × 317 logo 140 px high, about 339 px wide: now about 1.5 times that.
+                    Assert.That(logo.Width / 339f, Is.EqualTo(1.5f).Within(0.08f), shape + ": about 1.5 times its first width");
+                }
+            }
+        }
+
+        [Test]
+        public void TheHeader_PutsInfoAtTheTopLeft_TheCloseAtTheTopRight_AndTheBarUnderTheTimer_InTheSafeArea()
+        {
+            foreach ((SlingshotRegions r, Box safe, Box page, float u) in Pages())
+            {
+                string shape = page.ToString();
+                foreach (Box b in new[] { r.Info, r.Back, r.Title, r.Timer, r.Bar, r.Acorns, r.Test })
+                {
+                    Assert.That(b.Within(safe), Is.True, shape + " " + b);
+                }
+
+                Assert.That(r.Info.Left, Is.LessThan(safe.Left + (safe.Width * 0.1f)), shape + ": info at the left");
+                Assert.That(r.Back.Right, Is.GreaterThan(safe.Right - (safe.Width * 0.1f)), shape + ": the close at the right");
+                Assert.That(r.Info.Top, Is.EqualTo(r.Back.Top).Within(1e-3f), shape + ": one row");
+                Assert.That(r.Info.Width, Is.EqualTo(r.Back.Width).Within(1e-3f), shape + ": one size");
+                Assert.That(r.Timer.Overlaps(r.Info) || r.Timer.Overlaps(r.Back) || r.Timer.Overlaps(r.Bar), Is.False, shape + ": the timer clear of the buttons and the bar");
+                Assert.That(r.Bar.Top, Is.GreaterThanOrEqualTo(r.Timer.Bottom), shape + ": the bar under the timer");
+                Assert.That(r.Acorns.Top, Is.GreaterThanOrEqualTo(r.Bar.Bottom), shape + ": the acorns under the bar");
+                Assert.That(r.Bar.Width, Is.GreaterThan(safe.Width * 0.85f), shape + ": the bar across the page");
+
+                SlingshotProgressParts parts = SlingshotPhysicsLook.Progress(r.Bar);
+                Assert.That(parts.Chest.Within(r.Bar), Is.True, shape + ": the chest inside the bar's box");
+                Assert.That(parts.Chest.Right, Is.EqualTo(r.Bar.Right).Within(1e-3f), shape + ": at its right end");
+                Assert.That(parts.Channel.Left, Is.EqualTo(r.Bar.Left).Within(1e-3f), shape);
+                Assert.That(parts.X(0f), Is.EqualTo(parts.Well.Left).Within(1e-3f), shape + ": places start at the well");
+                Assert.That(parts.X(1f), Is.EqualTo(parts.Chest.CenterX).Within(1e-3f), shape + ": and end on the chest");
+                Assert.That(parts.Checkpoint, Is.LessThan(parts.Chest.Height), shape + ": a booster smaller than the chest");
+                float step = parts.X(0.25f) - parts.X(0f);
+                Assert.That(step, Is.GreaterThan(parts.Checkpoint * 1.5f), shape + ": three boosters spaced apart");
             }
         }
 
