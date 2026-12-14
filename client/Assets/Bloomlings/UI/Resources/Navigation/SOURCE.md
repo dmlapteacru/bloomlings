@@ -190,5 +190,5 @@ They replace `red-console-v2.png` and `wood-selected-v1.png` in both builds (tho
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
-| `wood-bar-v2.png` | the bottom menu's plate: the wooden pill (as `Decor/ui9-pill-wood.png`, 1400 wide) | 2172 × 724 `2b619662e1d0436ebea24fe6044468708b2a786a0ec4dbd698d80a92939e3e16` | 1400 × 237 | `e899494412bb957f1976b18916b4ff21619f2f89e56505a4980fc3f650c8c7d0` |
+| `wood-bar-v2.png` | the bottom menu's plate: the wooden pill (as `Decor/ui9-pill-wood.png`, at full size) | 2172 × 724 `2b619662e1d0436ebea24fe6044468708b2a786a0ec4dbd698d80a92939e3e16` | 2108 × 357 (cut only, not resized, since the owner's "blurry?" of 2026-12-14) | `205ecea14f7cad05dd5deee212438bc34d27868df260a4689bd90479b78d1449` |
 | `green-tile-v1.png` | the bottom menu's selected tile: green with two leaves in a cream rim | 1254 × 1254 `332becc5ae8b6e1ef7a3c9aa30c9e36b3984b24cfcfb760a400e24ef9dd557cb` | 512 × 392 | `a370808b541e351b19c96da0266e377063755ab63b996a522e4c5104a4b3388e` |

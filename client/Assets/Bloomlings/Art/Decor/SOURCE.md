@@ -125,11 +125,11 @@ layout elements (lives) and is only a reference.
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
 | `bubble-disc.png` | Home's bubble: the blue disc in its cream rim | 1254 × 1254 `2c94bb95507f3c033b0733ce9174a7a9a0c067dc350361a177da01ba4e541fee` | 512 × 512 | `fb73b3fa77cc387a0af376f7413fddf4c7a5df74263d878e75e118055609c400` |
-| `ui9-play-flowers.png` | Home's Play ("Level N"): the green pill with leaves and daisies at its ends | 1448 × 1086 `4abed5ab1bb72cb32f15ab44c2e3ddd957b53ed5303ec65a80d8ac91d732a477` | 1024 × 320 | `62bb2a0e835f5f9579b851e6402bbcbcf75b9636acb5173c222fc5aa72a6b417` |
+| `ui9-play-flowers.png` | Home's Play ("Level N"): the green pill with leaves and daisies at its ends | 1448 × 1086 `4abed5ab1bb72cb32f15ab44c2e3ddd957b53ed5303ec65a80d8ac91d732a477` | 1356 × 424 (cut only, not resized, since the owner's "blurry?" of 2026-12-14) | `a3b52d48b8e044866fdc171da5881c3a82cc91161d2eb80869af1d375b0a14a1` |
 | `ui9-pill-green.png` | every green button but Play: the glossy green pill in its cream rim | 2172 × 724 `6f4fa627077b331086a9f77534d3205d6f2728f6255ca27713d5da00608d5822` | 1024 × 369 | `0f741781561d1be53e70f3d1264c5a4a48f6475338ae33bcdbe0ea9068316863` |
 | `ui9-pill-purple.png` | the labels of Home's right-hand bubbles: the purple pill in its cream rim | 2172 × 724 `d82ab89e2a8e09fb09d3e845db0bcf9928b2f45e48970ca0e19238d94b003a73` | 1024 × 280 | `7cd2f65a7873dedecbad184be3010a2df88f389d6d28cf67697529e0b3f01021` |
 | `ui9-pill-cream.png` | the left-hand labels and the timers: the purple pill with its face turned cream and its rim warmed to tan (`mock_home_2026_12_14.py`) | 2172 × 724 `d82ab89e2a8e09fb09d3e845db0bcf9928b2f45e48970ca0e19238d94b003a73` | 1024 × 280 | `8897ea17819e734cbaca712b0a88a523ec95cbd2e9fa619edba2aa78d6a9bf39` |
-| `ui9-pill-wood.png` | Home's progress bar: the wooden pill in its cream rim | 2172 × 724 `2b619662e1d0436ebea24fe6044468708b2a786a0ec4dbd698d80a92939e3e16` | 1400 × 237 | `e899494412bb957f1976b18916b4ff21619f2f89e56505a4980fc3f650c8c7d0` |
+| `ui9-pill-wood.png` | Home's progress bar: the wooden pill in its cream rim | 2172 × 724 `2b619662e1d0436ebea24fe6044468708b2a786a0ec4dbd698d80a92939e3e16` | 2108 × 357 (cut only, not resized, since the owner's "blurry?" of 2026-12-14) | `205ecea14f7cad05dd5deee212438bc34d27868df260a4689bd90479b78d1449` |
 | `home-heroes.png` | Home's four heroes together (Bloom, Drop, Sprig and Twig with an acorn) | 1448 × 1086 `67a852df3490a4f6ee5263f9fb95728933d10497292090b1780df180a565f879` | 1024 × 997 | `93397e5d7aa4f6c9c8d451e45c572cc183d394ac8501364f47ce66241a26c829` |
 
 ## The Slingshot bubble (2026-12-14)

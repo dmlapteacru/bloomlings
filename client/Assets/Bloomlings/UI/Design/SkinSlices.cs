@@ -74,7 +74,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The glossy green pill in its cream rim (1024 × 369): every green button but Play.</summary>
         public static readonly SkinSlice PillGreen = new SkinSlice("ui9-pill-green", 0.18f, 0.45f, 0f, 0.3f, 0.12f, 0.3f, 0.18f);
 
-        /// <summary>The green pill with leaves and daisies at its ends (1024 × 320): Home's Play, "Level N".</summary>
+        /// <summary>The green pill with leaves and daisies at its ends (1356 × 424, the owner's at full size): Home's Play, "Level N".</summary>
         public static readonly SkinSlice PlayFlowers = new SkinSlice("ui9-play-flowers", 0.2f, 0.45f, 0f, 0.42f, 0.12f, 0.42f, 0.18f);
 
         /// <summary>The purple pill in its cream rim (1024 × 280): the labels of Home's right-hand bubbles.</summary>
@@ -83,7 +83,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The cream pill in its tan rim (1024 × 280, the purple one turned cream): the left-hand labels and the timers.</summary>
         public static readonly SkinSlice PillCream = new SkinSlice("ui9-pill-cream", 0.14f, 0.45f, 0f, 0.26f, 0.14f, 0.26f, 0.14f);
 
-        /// <summary>The wooden pill in its cream rim (1400 × 237): Home's progress bar.</summary>
+        /// <summary>The wooden pill in its cream rim (2108 × 357, the owner's at full size): Home's progress bar.</summary>
         public static readonly SkinSlice PillWood = new SkinSlice("ui9-pill-wood", 0.085f, 0.45f, 0f, 0.2f, 0.16f, 0.2f, 0.16f);
 
         /// <summary>
