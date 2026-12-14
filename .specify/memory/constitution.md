@@ -1,3 +1,15 @@
+<!--
+Sync Impact Report (1.3.0 -> 1.4.0, 2026-12-14)
+- Changed: VII. Simplicity, Readability and Offline-First gains one bullet: the weekly mini-games (Twig's Slingshot+) may
+  simulate rigid bodies in 3D and draw them as shaded volumes (flat polygons per frame) from one fixed tilted viewpoint
+  without perspective. MINOR: an exception added; levels, Home and navigation unchanged.
+- Why: the product owner's request of 2026-12-14 ("realistic physics, in all 4 directions", items falling off the back
+  of the table as in the reference video) and choice "volumetric shapes" over pre-rendered frames or tilted flat pictures.
+- Not affected: III (Deterministic Simulation) covers the level rules; the mini-game is no level, its physics is
+  deterministic per build (the same shots give the same table) and its rewards are shown, not credited.
+- Templates and docs: CLAUDE.md (version, the "Flat 2D" invariant, the mini-games paragraph) and
+  product/plans/minigames-and-hero-rewards-2026-12-13.md §4.7 updated; no spec template change.
+-->
 # Bloomlings Constitution
 
 ## Core Principles
@@ -144,6 +156,10 @@ Rationale: A long-run, relaxing puzzle keeps players through trust, not pressure
   flat frames MAY stand in a level as a figure of a mechanic, such as the hero of the held pod's colour holding the
   latch's padlock in that pod's place (the product owner, 2026-11-02). They are flat pictures in the plane like the rest of the level,
   never a 3D scene, model or camera, and they never cover the board.
+- The weekly mini-games, played off the level from Home (Twig's Slingshot+), MAY simulate their pieces as rigid bodies in
+  three dimensions and draw them as simple shaded volumes: flat polygons worked out each frame from one fixed tilted
+  viewpoint with no perspective, with no free camera, rotation or zoom, and no 3D engine, model file or scene. The levels,
+  Home and the navigation screens keep the rules above (the product owner, 2026-12-14).
 - Gameplay uses one-tap input: the player taps pods and never taps target cells.
 - States are shown visually, with minimal text.
 - The product MUST NOT add a level map, a level chooser, garden areas, a room builder or navigation overhead.
@@ -244,4 +260,4 @@ existing content migrates.
 
 Non-compliant changes MUST NOT be merged.
 
-**Version**: 1.3.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-11-02
+**Version**: 1.4.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-14

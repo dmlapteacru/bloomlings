@@ -507,7 +507,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v1.3.0**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v1.4.0**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -537,7 +537,7 @@ To upgrade Spec Kit templates/skills: install the CLI with
 
 ## Design invariants to respect in any spec or code
 
-Summary of the constitution (`.specify/memory/constitution.md` v1.3.0, principles I–VII). The
+Summary of the constitution (`.specify/memory/constitution.md` v1.4.0, principles I–VII). The
 constitution is authoritative; it adds the Colony Flow structure, fair monetization (no lives,
 no pay-to-win), simplicity/offline-first and the workflow gates.
 
@@ -561,4 +561,6 @@ no pay-to-win), simplicity/offline-first and the workflow gates.
   the column's position; constitution 1.2.0, the owner, 2026-10-28); the rules keep a flat grid. Pre-rendered 3D
   illustrations may appear as flat pictures on meta screens (Home, win and milestone, Wardrobe, profile); inside a level
   only a hero's flat frames as a mechanic's figure, such as the hero of the held pod's colour holding the latch's padlock
-  (constitution 1.3.0, the owner, 2026-11-02), never over the board.
+  (constitution 1.3.0, the owner, 2026-11-02), never over the board. The weekly mini-games off the level (Twig's Slingshot+) may simulate
+  rigid bodies in 3D and draw them as shaded volumes, flat polygons from one fixed tilted viewpoint without perspective
+  (constitution 1.4.0, the owner, 2026-12-14).
