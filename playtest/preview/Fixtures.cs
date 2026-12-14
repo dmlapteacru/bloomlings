@@ -432,7 +432,7 @@ namespace Bloomlings.Playtest.Preview
 
                 // The header row (the owner's request of 2026-10-04): a tap on the avatar opens the profile page (spec 005
                 // FR-037, frame 39); the system back returns, so the frame shows Home as it stands.
-                Tap(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).Avatar);
+                Tap(p, HomeScreen.AvatarBox(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p))));
                 Expect(app.Screen == Design.Screen.Profile && app.Overlays.Count == 0, "a tap on the avatar opens the profile page");
                 Run(app, p, 0.1f);
                 Expect(Shows(p, PlaytestText.T("profile.title")), "the profile page shows its banner");
@@ -1137,7 +1137,7 @@ namespace Bloomlings.Playtest.Preview
         public static IEnumerable<Fixture> Profile(ContentSet content)
         {
             DesignApp App(string data) => new DesignApp(data, content, new Silence(), false) { TextPrompt = new FixedPrompt("Rosie") };
-            Box HomeAvatar(SkiaPainter p) => ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).Avatar;
+            Box HomeAvatar(SkiaPainter p) => HomeScreen.AvatarBox(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)));
 
             yield return new Fixture(39, "profile", "Extra: profile page (spec 005 FR-037)", (p, data) =>
             {

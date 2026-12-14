@@ -16,8 +16,9 @@ namespace Bloomlings.Client.Tests
             // colors of spec 005 (contracts/look.md §1.2), the 5 clearing-style colors (§6.12), and the 3 water colors of
             // the round levels' streams (spec 006 contracts/presentation.md), and the 2 colors of Home's floating buttons
             // (ui.promo.badge, ui.promo.badge_label; the owner, 2026-10-31), and the 7 colors of Home's round bubbles
-            // (ui.bubble.*; the owner's screenshots of 2026-12-14).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(153));
+            // (ui.bubble.*; the owner's screenshots of 2026-12-14), and Home's dark header pill (ui.header.pill; the owner's
+            // Home mockup of 2026-12-14).
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(154));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

@@ -130,6 +130,9 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba BubbleGreen = Rgba.FromHex("#45B530");
             public static readonly Rgba BubblePink = Rgba.FromHex("#E8508F");
 
+            /// <summary>Home's dark header pill behind the Coins (the owner's Home mockup of 2026-12-14), drawn at 85% opacity.</summary>
+            public static readonly Rgba HeaderPill = Rgba.FromHex("#1F3A6A");
+
             /// <summary>The floating buttons' label pill under the badge, a deeper sage that keeps its white letters legible.</summary>
             public static readonly Rgba PromoBadgeLabel = Rgba.FromHex("#6C8A62");
             public static readonly Rgba GardenLabelFillTop = Rgba.FromHex("#FFFFFF");
@@ -384,6 +387,7 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.bubble.orange"] = BubbleOrange,
                 ["ui.bubble.green"] = BubbleGreen,
                 ["ui.bubble.pink"] = BubblePink,
+                ["ui.header.pill"] = HeaderPill,
                 ["pod.mystery"] = PodMystery,
                 ["pod.mystery_mark"] = PodMysteryMark,
                 ["special.gate"] = SpecialGate,

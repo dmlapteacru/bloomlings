@@ -22,6 +22,14 @@
    "bytes": 105044
   },
   {
+   "name": "home-garden.jpg",
+   "blur": false,
+   "dim": false,
+   "sourceSha256": "d2105096544b1f7bba2ffcdefa988e7e8bf0f5e7830698c402f4a1c596e6e17b",
+   "sha256": "d2105096544b1f7bba2ffcdefa988e7e8bf0f5e7830698c402f4a1c596e6e17b",
+   "bytes": 221929
+  },
+  {
    "name": "gameplay-daylight.jpg",
    "blur": true,
    "dim": true,

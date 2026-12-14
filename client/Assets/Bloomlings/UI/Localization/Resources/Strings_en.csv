@@ -577,7 +577,7 @@ dev.bubbles,Bubbles
 dev.bubbles.reset,Reset
 dev.bubbles.fold,Hide
 dev.bubbles.done,Done
-dev.bubbles.style,Style (plank / round / gold / cream)
+dev.bubbles.style,Style (plank / round / gold / cream / mockup)
 dev.bubbles.hue,Colours turn
 dev.bubbles.size,Size
 dev.bubbles.picture,Picture

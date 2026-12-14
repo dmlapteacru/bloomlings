@@ -677,11 +677,11 @@ namespace Bloomlings.Client.Tests
             NavPlace[][] sets =
             {
                 new[] { NavPlace.Home },
-                new[] { NavPlace.Home, NavPlace.Leaderboard },
-                new[] { NavPlace.Shop, NavPlace.Home, NavPlace.Leaderboard },
-                new[] { NavPlace.Shop, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album },
-                new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard },
-                new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album },
+                new[] { NavPlace.Leaderboard, NavPlace.Home },
+                new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home },
+                new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album },
+                new[] { NavPlace.Shop, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe },
+                new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe },
             };
             foreach ((float w, float h, Insets insets) in Phones())
             {
@@ -792,7 +792,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheBottomMenu_ShowsEveryPlaceAlways_AndKnowsWhichAreOpenAndFromWhichLevel()
         {
-            Assert.That(BottomNav.Order, Is.EqualTo(new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album }));
+            Assert.That(BottomNav.Order, Is.EqualTo(new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe }));
 
             // Which places are open: Home and the Wardrobe's coming-soon page always; each other with its feature.
             foreach (NavPlace place in BottomNav.Order)

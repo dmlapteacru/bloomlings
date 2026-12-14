@@ -269,6 +269,20 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `BubbleStyle.Plank`, all of them and the colours' turn in the constructor; since the owner's "more neutral" screenshot of
   2026-12-14 the default is `BubbleStyle.RoundCream`: one cream rim for all round a deep, muted face of the bubble's colour
   and a dark capsule label, `BubbleRing.Cream`, `UiRaster.BubbleDeep`);
+  Since the owner's Home mockup of 2026-12-14 ("bring Home to the mockup, use all these elements"; pictures in
+  `Decor/SOURCE.md`, cut by `tools/navigation/mock_home_2026_12_14.py`) the playtest's Home (`HomeScreen.Mock`,
+  `BubbleStyle.Mock` the default) has the avatar at the left, the Coins on a dark pill (`UiRaster.HeaderPill`,
+  `ui.header.pill`) and Settings at the right; under them a progress bar on the owner's wooden pill (the wins toward the
+  next milestone, the lotus and the chest at its ends, `HomeBubbles.Bar`); the bubbles on the owner's blue disc
+  (`Decor/bubble-disc.png`) with cream labels at the left and purple ones at the right, a timer on a cream pill under its
+  label (`HomeBubbles.Mock*`, `SkinSlices.PillPurple`, `PillCream`): at the left the slingshots and the Daily Challenge,
+  at the right No Ads, the Daily Reward and the offer; an event's bubble only once its own picture is in (the owner: "remove
+  the bubbles without pictures"); the four heroes together in the owner's picture (`Decor/home-heroes.png`, breathing) instead
+  of the terrace's, over the owner's garden of the mockup (`Backgrounds/home-garden.jpg`, `OwnerPictures.HomeGarden`, as delivered); one button "Level N" on the owner's flowered green pill (`SkinSlices.PlayFlowers`,
+  `PrimaryActionDesign.MockPlayLetters`), no plaque (so no Hard / Super Hard colour on Home there); every other green button on
+  the owner's green pill (`SkinSlices.PillGreen`). The bottom menu (both builds) is the owner's wooden pill with the selected
+  place on the green tile with leaves (`Navigation/wood-bar-v2.png`, `green-tile-v1.png`) and the owner's new icons, in the
+  order Store, Leaderboard, Home, Album, Wardrobe (`BottomNav.Order`). The mockup's lives are not taken (the game has none).
   Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
   2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`) opens the offer's card, built from the owner's pictures
   of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
@@ -490,7 +504,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   shown one `PlayVolume`, the owner chose 0, deep (an under pass with the thick outline and extrusion, then the letters; Unity one pass,
   `PlaySingle`); the Store's purchase buttons are rounded rectangles (radius 0.30 of the height) in the bottom menu's selected
   tile's gold rim, twice as thick, and green face (`ShopBodyDesign.GoldPrice`, `Shop/price-button-tile.png`,
-  `tools/navigation/tile_price_button.py`; the rim-only try `price-button-gold.png` kept for the owner's comparison); the coin
+  `tools/navigation/tile_price_button.py`; the rim-only try `price-button-gold.png` kept for the owner's comparison; since the
+  owner's word of 2026-12-14 the playtest's Store draws them on the owner's green pill, `SkinSlices.PillGreen`, Unity keeps the
+  gold tile until it is ported); the coin
   packs' pictures grow with the pack (`ShopBodyDesign.CoinArt`, 55% to 100%); a Home bubble with a timer shows only the
   timer on its plank, the others their title; there is no HARD / SUPER HARD label in a level: the Level plaque is red on
   a Hard level and purple on a Super Hard one (`NavigationSkin.LevelSign`, `LevelTone`, `level-sign-v2-hard/-superhard.png`,

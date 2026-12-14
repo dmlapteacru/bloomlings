@@ -93,22 +93,9 @@ namespace Bloomlings.Playtest.Design
         }
         private static void PriceSkin(IPainter p, Box b)
         {
-            // Matches uGUI Image.Type.Sliced, with borders scaled to 40% of the button height.
-            float by = b.Height * 0.4f, bx = Math.Min(b.Width * 0.49f, by * 350f / 190f);
-            float[] sx = { 0, 350, 1635, 1985 }, sy = { 0, 190, 315, 505 };
-            float[] dx = { b.Left, b.Left + bx, b.Right - bx, b.Right }, dy = { b.Top, b.Top + by, b.Bottom - by, b.Bottom };
-            for (int y = 0; y < 3; y++) for (int x = 0; x < 3; x++)
-            {
-                float scaleX = (dx[x + 1] - dx[x]) / (sx[x + 1] - sx[x]);
-                float scaleY = (dy[y + 1] - dy[y]) / (sy[y + 1] - sy[y]);
-                float cx = dx[x] + (1985f * 0.5f - sx[x]) * scaleX;
-                float cy = dy[y] + (505f * 0.5f - sy[y]) * scaleY;
-                p.PushClip(new Box(dx[x], dy[y], dx[x + 1], dy[y + 1]));
-                p.PushSquash(1f, scaleY / scaleX, cx, cy);
-                p.Sprite(ShopBodyDesign.GoldPrice, Box.FromCenter(cx, cy, 1985f * scaleX, 505f * scaleX));
-                p.PopTransform();
-                p.PopClip();
-            }
+            // The owner's green pill in its cream rim, as every other green button (the owner's word of 2026-12-14: "replace
+            // the Store's purchase button with the new one"); the gold-rimmed tile stays for Unity until it is ported.
+            Kit.Skin(p, SkinSlices.PillGreen, b);
         }
         private static BoosterKind Parse(string id) => (BoosterKind)Enum.Parse(typeof(BoosterKind), id.Substring(8));
         private static void Tap(DesignApp app, string id)

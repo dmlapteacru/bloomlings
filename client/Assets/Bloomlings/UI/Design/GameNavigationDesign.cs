@@ -22,13 +22,14 @@ namespace Bloomlings.Client.UI.Design
         public static string Nav(NavPlace place,bool selected)=>"navigation/game-nav-"+(BottomNav.Order.IndexOfPlace(place)+(selected ? 5 : 0));
         public static string NameKey(NavPlace place)=>place switch {NavPlace.Shop=>"store.title",NavPlace.Home=>"pause.home",_=>BottomNav.Key(place)+".title"};
         public static string? Frame(string? id)=>id switch {null or "frame.wood_ring"=>"navigation/game-frame-0","frame.leaf_ring"=>"navigation/game-frame-1","frame.golden_ribbon"=>"navigation/game-frame-2",_=>null};
-        public static string Resource(string name)=>"navigation/"+(name==Console ? "red-console-v2" : name==Selected ? "wood-selected-v1" : name==PrimaryActionDesign.Play ? "play-reference-v4" : name==PrimaryActionDesign.Reward ? "reward-progress-v2" : name.StartsWith("navigation/game-primary",StringComparison.Ordinal) ? "primary-buttons-v1" : name==StoneWall ? "stone-wall-v1" : name.StartsWith("navigation/game-control-",StringComparison.Ordinal) ? "controls-v3" : name.StartsWith("navigation/game-nav-",StringComparison.Ordinal) ? "primary-nav-v3" : name.StartsWith("navigation/game-frame-",StringComparison.Ordinal) ? "profile-rims-v3" : "header-parts-v3")+".png";
-        public static (float X,float Y) NavBorders(string name)=>name==Console||name==Selected ? (.25f,.25f) : (0,0);
+        public static string Resource(string name)=>"navigation/"+(name==Console ? "wood-bar-v2" : name==Selected ? "green-tile-v1" : name==PrimaryActionDesign.Play ? "play-reference-v4" : name==PrimaryActionDesign.Reward ? "reward-progress-v2" : name.StartsWith("navigation/game-primary",StringComparison.Ordinal) ? "primary-buttons-v1" : name==StoneWall ? "stone-wall-v1" : name.StartsWith("navigation/game-control-",StringComparison.Ordinal) ? "controls-v3" : name.StartsWith("navigation/game-nav-",StringComparison.Ordinal) ? "primary-nav-v3" : name.StartsWith("navigation/game-frame-",StringComparison.Ordinal) ? "profile-rims-v3" : "header-parts-v3")+".png";
+        // The owner's Home mockup of 2026-12-14: the wooden pill (its round ends whole) and the green tile with leaves.
+        public static (float X,float Y) NavBorders(string name)=>name==Console ? (.085f,.499f) : name==Selected ? (.25f,.36f) : (0,0);
         public static (int Left,int Top,int Width,int Height) Crop(string name,int w,int h)
         {
             Box b;float sw,sh;
-            // The menu's plate is the selected tile's picture recoloured red (the owner, 2026-12-13): the same crop.
-            if(name==Console||name==Selected)return ((int)(97f*w/1159),(int)(107f*h/1356),(int)(959f*w/1159),(int)(1100f*h/1356));
+            // The mockup's plate and tile (2026-12-14) are cut to their pictures already.
+            if(name==Console||name==Selected)return (0,0,w,h);
             if(PrimaryActionDesign.IsPlay(name)){b=new Box(18,79,1942,715);sw=1961;sh=802;}
             else if(name==PrimaryActionDesign.Reward){b=new Box(65,175,1959,609);sw=2030;sh=775;}
             else if(name==PrimaryActionDesign.Decorated){b=new Box(74,14,1701,444);sw=1774;sh=887;}
@@ -48,21 +49,25 @@ namespace Bloomlings.Client.UI.Design
         public static Box NavButton(BottomNavRegions r,int index)
         {
             Box slot=r.PlaceBoxes[index];float d=Drop(r);
-            if(index==r.ActiveIndex)return new Box(slot.Left+slot.Width*.01f,r.Top-r.W*.022f+d,slot.Right-slot.Width*.01f,r.Safe.Bottom-r.W*.014f+d);
+            // The owner, 2026-12-14 (the mockup): the selected tile wider than its place and rising over the plate, never squeezed.
+            if(index==r.ActiveIndex)return new Box(slot.CenterX-slot.Width*.56f,r.Top-r.W*.045f+d,slot.CenterX+slot.Width*.56f,r.Safe.Bottom+r.W*.004f+d);
             return new Box(slot.Left+slot.Width*.035f,r.Top+r.W*.018f+d,slot.Right-slot.Width*.035f,r.Safe.Bottom-r.W*.014f+d);
         }
         public static Box NavIcon(Box button,bool selected)
         {
             // Original sprites have transparent gutters; their visible subjects fill the segment at this scale.
-            float side=Math.Min(button.Width*1.08f,button.Height*(selected?.84f:1.02f));
-            return Box.FromCenter(button.CenterX,selected?button.Top+button.Height*.42f:button.CenterY,side,side);
+            // Smaller since the owner's word of 2026-12-14 ("the menu icons a little smaller"), square.
+            float side=selected?Math.Min(button.Width*.62f,button.Height*.6f):Math.Min(button.Width*.8f,button.Height*.86f);
+            return Box.FromCenter(button.CenterX,selected?button.Top+button.Height*.4f:button.CenterY,side,side);
         }
-        public static Box NavCaption(Box button)=>ProfileGameDesign.In(button,.015f,.79f,.985f,.975f);
+        public static Box NavCaption(Box button)=>ProfileGameDesign.In(button,.06f,.71f,.94f,.9f);
         /// <summary>The entire console is opaque, including gaps, side edges and the bottom safe-area inset.</summary>
         public static Box NavBacking(BottomNavRegions r,float width)=>new Box(0,r.Top,width,r.Bar.Bottom);
         // The red plate (the owner, 2026-12-13: "don't make it so tall") hugs the places: a little above their top and a little
         // below the safe bottom, then dropped onto the screen's bottom (Drop).
-        public static Box NavSurface(BottomNavRegions r,float width)=>new Box(r.W*.008f,r.Top-r.W*.03f+Drop(r),width-r.W*.008f,r.Safe.Bottom+r.W*.012f+Drop(r));
+        // Since the owner's mockup of 2026-12-14 ("the menu plate must run off the screen") its round ends and bottom lie past the
+        // screen's edges, only its straight top edge showing.
+        public static Box NavSurface(BottomNavRegions r,float width)=>new Box(-r.W*.09f,r.Top-r.W*.03f+Drop(r),width+r.W*.09f,Math.Max(r.Safe.Bottom+r.W*.012f+Drop(r),r.Bar.Bottom)+r.W*.09f);
         public static Box NavDivider(BottomNavRegions r,int index)
         {
             return new Box(r.PlaceBoxes[index].Left-r.W*.001f,r.Top+r.W*.035f,r.PlaceBoxes[index].Left+r.W*.001f,r.Safe.Bottom-r.W*.025f).Offset(0f,Drop(r));

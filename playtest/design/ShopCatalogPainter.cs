@@ -41,7 +41,7 @@ namespace Bloomlings.Playtest.Design
         {
             bool money=state==ClearingAction.Buy||state==ClearingAction.Locked;
             if(state==ClearingAction.Locked)p.PushAlpha(.62f);
-            if(money)Kit.SlicedSprite(p,ShopBodyDesign.GoldPrice,b,350f/1985,190f/505,.4f);
+            if(money)Kit.Skin(p,SkinSlices.PillGreen,b);
             else p.Picture("shop.catalog.action/"+(state==ClearingAction.Chosen&&status==null),b,(w,h)=>ShopCatalogDesign.ActionSurface(w,h,state==ClearingAction.Chosen&&status==null));
             float size=b.Height*.54f;
             if(money)

@@ -181,3 +181,14 @@ and the small daisy) composed by `tools/navigation/compose_play.py` on play-refe
 crop (18,79)-(1942,715) and nine-slice 25% / 30%): the leaves behind the button's ends, the button 1400 px wide, the big
 daisy over its left end and the small one low at its right. Only the button is toned, 9% darker (`play-reference-v4.png`; 14% first, then "a tiny bit lighter"); Play stays green on every level (the owner: "the button
 always green, the Level plaque on Home recoloured as in the level"), so its red and purple tries are removed. SHA-256 `40c89e02a600a6c36f44e52cc8b834448a97cd99eafbc4a904078d3bf8361261`. The earlier whole-picture recolours (`play-reference-v3-hard/-superhard`) are removed.
+
+## The bottom menu of the owner's Home mockup (2026-12-14)
+
+The owner's pictures sent with the Home mockup, cut to their alpha box and resized by `tools/navigation/mock_home_2026_12_14.py`;
+`GameNavigationDesign` draws the plate in nine slices with its round ends whole (`NavBorders`), the tile with its leaves whole.
+They replace `red-console-v2.png` and `wood-selected-v1.png` in both builds (those stay for comparison).
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `wood-bar-v2.png` | the bottom menu's plate: the wooden pill (as `Decor/ui9-pill-wood.png`, 1400 wide) | 2172 × 724 `2b619662e1d0436ebea24fe6044468708b2a786a0ec4dbd698d80a92939e3e16` | 1400 × 237 | `e899494412bb957f1976b18916b4ff21619f2f89e56505a4980fc3f650c8c7d0` |
+| `green-tile-v1.png` | the bottom menu's selected tile: green with two leaves in a cream rim | 1254 × 1254 `332becc5ae8b6e1ef7a3c9aa30c9e36b3984b24cfcfb760a400e24ef9dd557cb` | 512 × 392 | `a370808b541e351b19c96da0266e377063755ab63b996a522e4c5104a4b3388e` |

@@ -104,6 +104,7 @@ their boxes in `HomeLayersData.cs`, source record `tools/heroanim/SOURCE.md`):
 | `home-lotus.png` | the lotus on the basin's pedestal, drawn over Bloom, who stands behind it (since 2026-10-08 the owner's lotus picture, at 0.72; it was cut out of the fountain's back) | `bg.home.lotus` |
 | `home-fountain-front.png` | the fountain's front bushes in the corners, before the heroes (since 2026-10-08 the owner's two bushes at 0.82 toward the corners) | `bg.home.fountain_front` |
 | `home-shadow.png` | one soft shadow (the sheet's front left one), drawn under every hero | `bg.home.shadow` |
+| `home-garden.jpg` | the owner's garden of the Home mockup (2026-12-14): a lawn with a stone path, a stone cottage with an arch and a red flag, a wooden fence and blossoming trees (941 × 1672, JPEG from the owner's PNG `4597ce3c…`, as delivered); only the playtest's mockup Home draws it (`OwnerPictures.HomeGarden`), the terrace stays for the other looks and Unity | `bg.home` |
 | `home-petals.png` | removed on 2026-10-06 with Home's falling petals (the owner's `05_home_petals_overlay.png` is not used) | — |
 
 To change them, send the five full-size layers again (the garden opaque, the others transparent, in the same order),

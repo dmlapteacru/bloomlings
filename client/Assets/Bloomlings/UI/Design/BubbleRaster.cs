@@ -299,5 +299,37 @@ namespace Bloomlings.Client.UI.Design
 
             return pixels;
         }
+
+        /// <summary>
+        /// Home's dark header pill (<c>ui.home.coins</c>, the owner's mockup of 2026-12-14): a capsule of <paramref name="fill"/>
+        /// at 85% opacity, a faint light line under its top edge. Deterministic, straight alpha.
+        /// </summary>
+        public static byte[] HeaderPill(int width, int height, Rgba fill)
+        {
+            Check(width, height);
+            var pixels = new byte[width * height * 4];
+            float rr = height / 2f;
+            for (int py = 0; py < height; py++)
+            {
+                for (int px = 0; px < width; px++)
+                {
+                    float x = px + 0.5f, y = py + 0.5f;
+                    float d = RoundRect(x, y, 0.5f, 0.5f, width - 0.5f, height - 0.5f, rr);
+                    float body = Coverage(d);
+                    if (body <= 0f)
+                    {
+                        continue;
+                    }
+
+                    float e = -d / rr, v = y / height;
+                    var col = new Color(fill);
+                    col.Mix(Rgba.White, 0.16f * Clamp01(1f - (e / 0.12f)) * Clamp01((0.5f - v) * 3f));
+                    col.Mix(fill.Darken(0.35f), 0.3f * Clamp01((v - 0.55f) * 2.2f));
+                    Put(pixels, width, px, py, col, body * 0.85f);
+                }
+            }
+
+            return pixels;
+        }
     }
 }

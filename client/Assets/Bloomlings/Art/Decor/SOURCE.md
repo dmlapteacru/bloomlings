@@ -113,3 +113,21 @@ and content boxes, `Kit.Skin` draws them (the playtest only).
 | `ui9-plank.png` | Home's bubble labels: a smooth rounded plank (the owner's third picture, which replaced the pointed plank with a flower; its baked light grey checkerboard keyed out) | 2000 × 667 WebP `f0058fb691f7dca91867500235ac139f47a2f9e1761d64044195bb9d8b601b5e` | 1680 × 477 | `981dfd118c7478103adf789064fa068502d38b4d9cf2e2e70726c083872e6641` |
 
 The Level plaque and the win's sign went back to their own sign, warmed (`Navigation/level-sign-v2.png`): the owner, "return the level plaque as it was before the dark one, but bring it a little to the colour of the current ones".
+
+## Home after the owner's mockup (2026-12-14)
+
+The owner sent a Home mockup with its elements ("bring today's Home to the mockup, use all these elements; remove the bubbles
+without pictures or animations"), then the bottom menu's icons. Each picture was cut to its alpha box (alpha under 20
+cleared), resized and saved by `tools/navigation/mock_home_2026_12_14.py`; `SkinSlices` (kit) holds the pills' slices and
+the playtest's Home draws them (`HomeScreen.Mock`). The mockup itself (941 × 1672) stays in the chat: it shows another game's
+layout elements (lives) and is only a reference.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `bubble-disc.png` | Home's bubble: the blue disc in its cream rim | 1254 × 1254 `2c94bb95507f3c033b0733ce9174a7a9a0c067dc350361a177da01ba4e541fee` | 512 × 512 | `fb73b3fa77cc387a0af376f7413fddf4c7a5df74263d878e75e118055609c400` |
+| `ui9-play-flowers.png` | Home's Play ("Level N"): the green pill with leaves and daisies at its ends | 1448 × 1086 `4abed5ab1bb72cb32f15ab44c2e3ddd957b53ed5303ec65a80d8ac91d732a477` | 1024 × 320 | `62bb2a0e835f5f9579b851e6402bbcbcf75b9636acb5173c222fc5aa72a6b417` |
+| `ui9-pill-green.png` | every green button but Play: the glossy green pill in its cream rim | 2172 × 724 `6f4fa627077b331086a9f77534d3205d6f2728f6255ca27713d5da00608d5822` | 1024 × 369 | `0f741781561d1be53e70f3d1264c5a4a48f6475338ae33bcdbe0ea9068316863` |
+| `ui9-pill-purple.png` | the labels of Home's right-hand bubbles: the purple pill in its cream rim | 2172 × 724 `d82ab89e2a8e09fb09d3e845db0bcf9928b2f45e48970ca0e19238d94b003a73` | 1024 × 280 | `7cd2f65a7873dedecbad184be3010a2df88f389d6d28cf67697529e0b3f01021` |
+| `ui9-pill-cream.png` | the left-hand labels and the timers: the purple pill with its face turned cream and its rim warmed to tan (`mock_home_2026_12_14.py`) | 2172 × 724 `d82ab89e2a8e09fb09d3e845db0bcf9928b2f45e48970ca0e19238d94b003a73` | 1024 × 280 | `8897ea17819e734cbaca712b0a88a523ec95cbd2e9fa619edba2aa78d6a9bf39` |
+| `ui9-pill-wood.png` | Home's progress bar: the wooden pill in its cream rim | 2172 × 724 `2b619662e1d0436ebea24fe6044468708b2a786a0ec4dbd698d80a92939e3e16` | 1400 × 237 | `e899494412bb957f1976b18916b4ff21619f2f89e56505a4980fc3f650c8c7d0` |
+| `home-heroes.png` | Home's four heroes together (Bloom, Drop, Sprig and Twig with an acorn) | 1448 × 1086 `67a852df3490a4f6ee5263f9fb95728933d10497292090b1780df180a565f879` | 1024 × 997 | `93397e5d7aa4f6c9c8d451e45c572cc183d394ac8501364f47ce66241a26c829` |

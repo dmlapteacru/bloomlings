@@ -90,9 +90,11 @@ namespace Bloomlings.Client.UI.Design
             Round,
             RoundGold,
             RoundCream,
+            Mock,
         }
 
-        public const BubbleStyle DefaultStyle = BubbleStyle.RoundCream;
+        /// <summary>Since the owner's Home mockup of 2026-12-14 (<see cref="BubbleStyle.Mock"/>): the mockup's blue disc and pills.</summary>
+        public const BubbleStyle DefaultStyle = BubbleStyle.Mock;
 
         /// <summary>The ring a round look draws (<see cref="BubbleRing"/>).</summary>
         public static BubbleRing RingOf(BubbleStyle style) => style switch
@@ -103,7 +105,7 @@ namespace Bloomlings.Client.UI.Design
         };
 
         /// <summary>The look now (<see cref="Tuning.Style"/>).</summary>
-        public static BubbleStyle Style => (BubbleStyle)Math.Max(0, Math.Min(3, (int)Math.Round(Tune.Style)));
+        public static BubbleStyle Style => (BubbleStyle)Math.Max(0, Math.Min(4, (int)Math.Round(Tune.Style)));
 
         /// <summary>The round bubbles' colours, in the order a turn of <see cref="Tuning.Hue"/> walks them.</summary>
         public static readonly Rgba[] Palette = { C.BubbleBlue, C.BubbleRed, C.BubblePurple, C.BubbleTeal, C.BubbleOrange, C.BubbleGreen, C.BubblePink };
@@ -269,6 +271,115 @@ namespace Bloomlings.Client.UI.Design
             float squash = u < 0.15f ? (float)Math.Sin(u / 0.15f * Math.PI) : 0f;
             float turn = 7f * (float)Math.Sin(u * Math.PI * 3) * (1f - u);
             return (bob + (0.10f * hop), 1f + (0.06f * squash), 1f - (0.08f * squash), turn);
+        }
+
+        // ---- The owner's Home mockup of 2026-12-14 ("bring Home to the mockup, use all these elements") ----
+
+        /// <summary>
+        /// The mockup's bubble, in shares of W: the owner's blue disc in its cream rim (<c>Decor/bubble-disc.png</c>), its
+        /// column's middle from the safe edge, one bubble's pitch, the label pill under the disc (cream at the left, purple at
+        /// the right) over the disc's bottom by <see cref="MockLabelOverDisc"/> of the disc, and a timer's cream pill under it.
+        /// </summary>
+        public const float MockDiscShare = 0.18f;
+
+        public const float MockColumnShare = 0.108f;
+
+        public const float MockPitchShare = 0.235f;
+
+        public const float MockLabelWidthShare = 0.2f;
+
+        public const float MockLabelHeightShare = 0.052f;
+
+        public const float MockLabelOverDisc = 0.2f;
+
+        public const float MockTimerWidthShare = 0.14f;
+
+        public const float MockTimerHeightShare = 0.044f;
+
+        /// <summary>The progress bar under the header (the mockup's wooden pill): its width and height, and its gap under the header, as shares of W.</summary>
+        public const float BarWidthShare = 0.84f;
+
+        public const float BarHeightShare = 0.105f;
+
+        public const float BarGapShare = 0.045f;
+
+        /// <summary>The first bubble's gap under the progress bar, as a share of W.</summary>
+        public const float MockTopGapShare = 0.05f;
+
+        /// <summary>The progress bar's box: centered under the header row.</summary>
+        public static Box Bar(ReferenceHomeRegions r)
+        {
+            float h = r.W * BarHeightShare;
+            float top = r.Header.Bottom + (r.W * BarGapShare);
+            return new Box(r.Safe.CenterX - (r.W * BarWidthShare / 2f), top, r.Safe.CenterX + (r.W * BarWidthShare / 2f), top + h);
+        }
+
+        /// <summary>The first mockup bubble's top: under the progress bar.</summary>
+        public static float MockFirst(ReferenceHomeRegions r) => Bar(r).Bottom + (r.W * MockTopGapShare);
+
+        /// <summary>How much the mockup bubbles shrink so the longer column (<paramref name="rows"/>) ends above Play (1 on a tall screen) and their scale in the constructor (<see cref="Tuning.Size"/>).</summary>
+        public static float MockScale(ReferenceHomeRegions r, int rows)
+        {
+            float s = Tune.Size / SizeShare;
+            if (rows > 0)
+            {
+                float room = r.Play.Top - MockFirst(r) - (r.W * 0.02f);
+                s = Math.Min(s, room / (rows * r.W * MockPitchShare));
+            }
+
+            return Math.Max(0.5f, s);
+        }
+
+        /// <summary>Mockup bubble <paramref name="index"/> of a column: its whole touch box (the disc, the label and a timer's pill under it).</summary>
+        public static Box MockBubble(ReferenceHomeRegions r, bool right, int index, int rows)
+        {
+            float s = MockScale(r, rows);
+            float pitch = r.W * MockPitchShare * s;
+            float width = r.W * MockLabelWidthShare * s;
+            float cx = right ? r.Safe.Right - (r.W * MockColumnShare) : r.Safe.Left + (r.W * MockColumnShare);
+            float top = MockFirst(r) + (index * pitch);
+            return new Box(cx - (width / 2f), top, cx + (width / 2f), top + (pitch * 0.95f));
+        }
+
+        /// <summary>A mockup bubble's disc: <see cref="MockDiscShare"/> of the bubble's scale, at its top, centered.</summary>
+        public static Box MockDisc(Box bubble)
+        {
+            float d = bubble.Width * MockDiscShare / MockLabelWidthShare;
+            return new Box(bubble.CenterX - (d / 2f), bubble.Top, bubble.CenterX + (d / 2f), bubble.Top + d);
+        }
+
+        /// <summary>A mockup bubble's label pill over its disc's bottom.</summary>
+        public static Box MockLabel(Box bubble)
+        {
+            Box disc = MockDisc(bubble);
+            float h = bubble.Width * MockLabelHeightShare / MockLabelWidthShare;
+            float top = disc.Bottom - (disc.Height * MockLabelOverDisc);
+            return new Box(bubble.Left, top, bubble.Right, top + h);
+        }
+
+        /// <summary>A mockup bubble's timer pill, just under its label.</summary>
+        public static Box MockTimer(Box bubble)
+        {
+            Box label = MockLabel(bubble);
+            float k = bubble.Width / MockLabelWidthShare;
+            float w = k * MockTimerWidthShare, h = k * MockTimerHeightShare;
+            return new Box(bubble.CenterX - (w / 2f), label.Bottom - (h * 0.12f), bubble.CenterX + (w / 2f), label.Bottom + (h * 0.88f));
+        }
+
+        /// <summary>A picture of <paramref name="aspect"/> in a mockup disc: about the disc's size, standing a little over its bottom rim, free to stand out over the top.</summary>
+        public static Box MockPicture(Box bubble, float aspect)
+        {
+            Box disc = MockDisc(bubble);
+            float side = disc.Width * 1.02f * (Tune.Wide / PictureWideShare);
+            float h = side, w = h * Math.Max(0.1f, aspect);
+            if (w > side)
+            {
+                w = side;
+                h = w / Math.Max(0.1f, aspect);
+            }
+
+            float bottom = disc.Bottom - (disc.Height * 0.12f);
+            return new Box(disc.CenterX - (w / 2f), bottom - h, disc.CenterX + (w / 2f), bottom);
         }
 
         /// <summary>How often a calling bubble hops, and how long a hop lasts, in seconds.</summary>

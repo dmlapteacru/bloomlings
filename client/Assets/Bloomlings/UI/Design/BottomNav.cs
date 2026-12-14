@@ -100,9 +100,10 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The places in their order from the left: all five always show. The Scene Album took the Collection's place (spec
-        /// 007, the owner, 2026-11-02: "the Scene Album replaces the existing Collection menu item").
+        /// 007, the owner, 2026-11-02: "the Scene Album replaces the existing Collection menu item"); since the owner's Home
+        /// mockup of 2026-12-14 the Store, the Leaderboard, Home, the Album and the Wardrobe.
         /// </summary>
-        public static IReadOnlyList<NavPlace> Order { get; } = new[] { NavPlace.Shop, NavPlace.Wardrobe, NavPlace.Home, NavPlace.Leaderboard, NavPlace.Album };
+        public static IReadOnlyList<NavPlace> Order { get; } = new[] { NavPlace.Shop, NavPlace.Leaderboard, NavPlace.Home, NavPlace.Album, NavPlace.Wardrobe };
 
         /// <summary>
         /// Whether <paramref name="place"/> is open for a player whose Home looks like <paramref name="look"/>: Home and the Wardrobe's

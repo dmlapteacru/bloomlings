@@ -40,6 +40,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>B1: the Home garden diorama, without the heroes.</summary>
         public const string Home = "home";
 
+        /// <summary>
+        /// The owner's garden of the Home mockup (2026-12-14): a lawn with a stone path, a stone cottage and an arch; the
+        /// playtest's mockup Home draws it in the Home slot, the terrace (<see cref="Home"/>) stays for the other looks.
+        /// </summary>
+        public const string HomeGarden = "home-garden";
+
         /// <summary>B6: the splash garden.</summary>
         public const string Splash = "splash";
 
@@ -139,6 +145,7 @@ namespace Bloomlings.Client.UI.Design
         public static string SlotOf(string picture) => picture switch
         {
             Home => "bg.home",
+            HomeGarden => "bg.home",
             Splash => "bg.splash",
             Wardrobe => "bg.wardrobe",
             Profile => "bg.profile",
