@@ -27,7 +27,7 @@ The store body is one vertical list. Unity uses `ScrollRect` with a `RectMask2D`
 
 Selected new ImageGen assets (copied without image processing):
 
-- `booster-atlas-v2.png`: four regenerated icons in a transparent 2-by-2 sheet: blue plus coin, green shuffle coin, yellow return coin and pink flower. Shop-only use; gameplay icons are unchanged.
+- `booster-atlas-v2.png` (removed on 2026-12-14): four regenerated icons in a transparent 2-by-2 sheet. Replaced by `booster-atlas-v3.png`, the owner's booster icons of 2026-12-14 in a 2-by-2 sheet of 512 px cells, made by `tools/navigation/boosters_2026_12_14.py` (record in `../Icons/README.md`).
 - `hero-card-v2.png`: full illustrated Best Sale card base. Selected output `exec-32d41885-6ef6-4f67-85a3-0168ba21810c.png`. Two alternate generated variants were reviewed and discarded.
 - `noads-basket-v2.png`: basket of pink Petals with a prominent No Ads badge; used by the 1,200-Petals No Ads bundle.
 

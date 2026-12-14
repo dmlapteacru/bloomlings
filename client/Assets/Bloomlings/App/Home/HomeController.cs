@@ -498,8 +498,8 @@ namespace Bloomlings.Client.App.Home
             kind == BoosterKind.BloomBurst ? 1 : 0);
 
         /// <summary>
-        /// The Store rows (FR-051): previews of the approved real-money offers, boosters for Petals; and,
-        /// once the Wardrobe is open, the cosmetics for Petals on their own tab.
+        /// The Store rows (FR-051): previews of the approved real-money offers; no boosters for Petals since the owner's word
+        /// of 2026-12-14 ("remove buying boosters from the shop").
         /// </summary>
         private static List<StoreItem> StoreItems(EconomyService economy, PurchaseLedger ledger, WardrobeService wardrobe, Action reopen, Action refreshHome)
         {
@@ -535,40 +535,6 @@ namespace Bloomlings.Client.App.Home
                     Badge: badge == null ? null : Loc.T(badge),
                     Description: Loc.T(details),
                     PreviewOnly: true));
-            }
-
-            foreach ((string _, BoosterKind kind) in EconomyService.BoosterUnlocks)
-            {
-                if (!economy.IsUnlocked(kind))
-                {
-                    continue;
-                }
-
-                BoosterKind k = kind;
-                string boosterId = kind switch
-                {
-                    BoosterKind.ExtraSlot => "extra_slot",
-                    BoosterKind.Shuffle => "shuffle",
-                    BoosterKind.Return => "return",
-                    _ => "bloom_burst",
-                };
-                items.Add(new StoreItem(
-                    "booster_" + kind,
-                    Loc.F("store.booster_quantity", BoosterName(kind), EconomyService.PurchaseQuantity(kind)),
-                    economy.Price(kind).ToString(CultureInfo.InvariantCulture) + " ✿",
-                    economy.Petals >= economy.Price(kind),
-                    () =>
-                    {
-                        economy.TryBuy(k);
-                        reopen();
-                        refreshHome();
-                    },
-                    Icon: Art.ProceduralSprites.Shape("booster." + boosterId),
-                    IconTint: UiTheme.Of(UI.Design.DesignTokens.BoosterColor(boosterId)),
-                    PetalPrice: economy.Price(kind),
-                    BoosterId: boosterId,
-                    Charges: economy.Charges(kind),
-                    Name: Loc.F("store.booster_quantity", BoosterName(kind), EconomyService.PurchaseQuantity(kind))));
             }
 
             return items;

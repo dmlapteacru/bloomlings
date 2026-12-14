@@ -298,7 +298,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   no store. The owner's buttons of 2026-12-14 ("change the buttons", `tools/navigation/buttons_2026_12_14.py`): back and Settings
   are blue rounded squares (`Navigation/control-back-v4.png`, `control-settings-v4.png`), the Coins' plus a green round
   one (`plus-v3.png`), the check badge a green round check (`Decor/check-round.png`, `OwnerPictures.CheckRound`, slot
-  `ui.check.round`; the glossy ball stays the stand-in); Pause keeps its atlas crop. Every popup's close is the owner's red round close (`Decor/close-round.png`, the picture of 2026-12-14, `OwnerPictures.CloseRound`, slot
+  `ui.check.round`; the glossy ball stays the stand-in); Pause keeps its atlas crop. The owner's booster icons of 2026-12-14 ("use these everywhere",
+  `tools/navigation/boosters_2026_12_14.py`): `Icons/booster-*.png` and the same four as the sheet `Shop/booster-atlas-v3.png`
+  that every booster icon draws (the bar, the bundles, the cards); the Store sells no boosters since the owner's word of that
+  day (`ShopBodyDesign.Build` has no booster cards, Unity's Store items none), so boosters come from bundles, milestones, the
+  Daily Reward and the level's own offers; the bottom menu's selected tile is 1.28 of its place wide
+  (`GameNavigationDesign.NavButton`, the owner's word of that day). Every popup's close is the owner's red round close (`Decor/close-round.png`, the picture of 2026-12-14, `OwnerPictures.CloseRound`, slot
   `ui.close.round`; the drawn stand-in `UiRaster.RoundClose` after Squeeze Pop's, tokens `close.*`), drawn by
   `Kit.RoundButton` / `UiKit.RoundIconButton` for `ui.close`; the other icon buttons keep the game's controls; the owner's
   blue "i" (`info-round.png`) is kept for a later info place. Home has no milestone teaser

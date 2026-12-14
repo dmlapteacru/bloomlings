@@ -443,9 +443,7 @@ namespace Bloomlings.Client.UI.Screens
             StoreItem? Item(string id) => byId.TryGetValue(id, out StoreItem? found) ? found : null;
             Box bounds = ShopBodyDesign.Bounds(_regions);
             _pages = 1;
-            int Price(Services.Save.BoosterKind kind) => Item("booster_" + kind)?.PetalPrice ?? 0;
-            bool Open(Services.Save.BoosterKind kind) => Item("booster_" + kind) != null;
-            List<ShopVisual> nodes = ShopBodyDesign.Build(bounds, Loc.T, id => Item(id) != null, Price, Open);
+            List<ShopVisual> nodes = ShopBodyDesign.Build(bounds, Loc.T, id => Item(id) != null);
             float height = ShopBodyDesign.ContentHeight(nodes, bounds);
             float offset = Mathf.Clamp(_shopContent.anchoredPosition.y, 0, (height - bounds.Height) / UiKit.PixelsPerUnit);
             Box viewport=ShopBodyDesign.ScrollViewport(_regions,bounds);height+=viewport.Height-bounds.Height;

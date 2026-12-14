@@ -51,8 +51,9 @@ namespace Bloomlings.Client.UI.Design
         public static Box NavButton(BottomNavRegions r,int index)
         {
             Box slot=r.PlaceBoxes[index];float d=Drop(r);
-            // The owner, 2026-12-14 (the mockup): the selected tile wider than its place and rising over the plate, never squeezed.
-            if(index==r.ActiveIndex)return new Box(slot.CenterX-slot.Width*.56f,r.Top-r.W*.045f+d,slot.CenterX+slot.Width*.56f,r.Safe.Bottom+r.W*.004f+d);
+            // The owner, 2026-12-14 (the mockup): the selected tile wider than its place and rising over the plate, never squeezed;
+            // a little wider again since the owner's later word of that day ("the active button a little wider"), 1.28 of its place.
+            if(index==r.ActiveIndex)return new Box(slot.CenterX-slot.Width*.64f,r.Top-r.W*.045f+d,slot.CenterX+slot.Width*.64f,r.Safe.Bottom+r.W*.004f+d);
             return new Box(slot.Left+slot.Width*.035f,r.Top+r.W*.018f+d,slot.Right-slot.Width*.035f,r.Safe.Bottom-r.W*.014f+d);
         }
         public static Box NavIcon(Box button,bool selected)

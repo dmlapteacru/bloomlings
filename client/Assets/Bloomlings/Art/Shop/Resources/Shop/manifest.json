@@ -12,10 +12,10 @@
       "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"
     },
     {
-      "path": "booster-atlas-v2.png",
-      "width": 1254,
-      "height": 1254,
-      "sha256": "2db060ddb07b1d1e718e8223012acddad12246d031d3c064d878bfcac83dd86b",
+      "path": "booster-atlas-v3.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "eb1c3a8ada529fa99078907af5cefd76909e2d4d48cfc541407a189d109b8367",
       "slot": "ui.shop.illustrations",
       "source": "owner",
       "record": "client/Assets/Bloomlings/Art/Shop/SOURCE.md"

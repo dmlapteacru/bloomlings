@@ -39,3 +39,19 @@ The owner's new menu icons, sent with the Home mockup, replaced `nav-shop.png`, 
 | `nav-home.png` | Home: a cottage with two leaves | 1254 × 1254 `78e3934086a1fddb8045c0c27a37d9446303c8973618e8df97209ae64e9cf09c` | 512 × 512 | `6d4758caff2832153939e347e89783916cca568043f0e85183781d0c9a2e1f70` |
 | `nav-wardrobe.png` | the Wardrobe: a pink shirt on a hanger | 1024 × 1024 `08965a40a2728ae2589dc81b5c95535a85c4621689d7b15b7da1508cc094d4ea` | 512 × 512 | `edae06cc0dba37e79a00af93de0d84351de0d8010c8f3ed818a01c13eba2c35d` |
 | `nav-album.png` | the Album: a purple book with a daisy | 1024 × 1024 `4af044e71d0a8d109b3c205c2edd6546ca4d331e4234e194d0a24c07d30fecaa` | 512 × 512 | `89b1d9c68bbea37f3a7968117b16020592e215fc5d9ec07599643d5175ec28c2` |
+
+## The booster icons of 2026-12-14
+
+The owner's four booster icons, sent in the chat on 2026-12-14 with "use these booster icons everywhere", replaced the
+earlier `booster-*.png`. `tools/navigation/boosters_2026_12_14.py` cuts them: alpha scaled by 255/250 (the bodies sit at
+253), alpha of 24 or less cleared with its colour, specks under 400 px apart from the picture removed, cut to the alpha
+box, squared with a 2% margin, 512 × 512. The same four make the Store's sheet `Shop/booster-atlas-v3.png` (1024 × 1024,
+`eb1c3a8ada529fa99078907af5cefd76909e2d4d48cfc541407a189d109b8367`), which the booster bar, the bundles and every
+other booster icon draw.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `booster-extra_slot.png` | Extra Slot: a cream planter tray with a green plus, leaves and a daisy | 1254 × 1254 PNG `35a8a99761967e43275b8a5f8ce98de34cc84b6d4409acf631d89258f59bd3bd` | 512 × 512 | `1f89fbb5434f035ea52642b6d85ef354d3d3f647fe0285c7f685850b9cb9a2fc` |
+| `booster-shuffle.png` | Shuffle: two yellow arrows round a leaf, a pink flower and an acorn | 1254 × 1254 PNG `c86ae5095ec5b0c84013d10ba71d4e8c31e0f5c862744926b8db8b3c95891ada` | 512 × 512 | `5deeb2e138757dd0df8d878954d4a799ee16f212bbfaab1978dbde488374cf8c` |
+| `booster-return.png` | Return: a yellow arrow turning back with a smiling acorn | 1254 × 1254 PNG `090bb3b1adcb27e2d3f4504f8ed0f548c6b1913308b5027b6d082e870cbf4f7a` | 512 × 512 | `4854eff8f58d3d6203bdc4cf90d70d9933ce5d53b6fceff636ab8ed853860eef` |
+| `booster-bloom_burst.png` | Bloom Burst: a pink lotus in a glowing burst with sparkles and petals | 1254 × 1254 PNG `8355893eedd9364b2a902cfb002efa341e0aa39e4a38860367712e74478f37f1` | 512 × 512 | `aebc39c06a46ff8a21c6164f60281a153fb63ec4f97340666e3744bee0241433` |

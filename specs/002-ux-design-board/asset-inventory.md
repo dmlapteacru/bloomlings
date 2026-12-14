@@ -425,7 +425,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.shop.button` | Illustrated nine-slice price button | 17, 53, 54 | Store body | normal; pressed | Large | yes | Launch | Shop/price-button.png (profile), price-button-tile.png (Store purchases, the menu tile), separate text |
 | `ui.leaderboard.rules` | Ranking rules card | 260 | Leaderboard | progress and weekly proposal | Large | no | Launch | Existing cream popup and green button; weekly competition remains disabled |
 | `ui.leaderboard.illustrations` | Leaderboard podium and ranking planks | 5 | Leaderboard | online; cached | Large | no | Launch | Shop/meta-leaderboard-podium-v1.png; meta-shelf-atlas-v1.png |
-| `ui.shop.illustrations` | Garden offer illustrations and booster coins | 17, 53, 54 | Store body | offer | Large | no | Launch | Shop/offer-atlas.png; hero-card-v2.png; noads-basket-v2.png; booster-atlas-v2.png |
+| `ui.shop.illustrations` | Garden offer illustrations and booster coins | 17, 53, 54 | Store body | offer | Large | no | Launch | Shop/offer-atlas.png; hero-card-v2.png; noads-basket-v2.png; booster-atlas-v3.png |
 | `ui.nav.illustrations` | Illustrated game navigation kit | 2, 3, 7, 8, 9, 17, 27, 39, 54, 60 | Shared controls, bottom navigation, wallet and Home profile | normal; selected; locked | Medium | no | Launch | Navigation/controls-v3.png; control-back-v4.png; control-settings-v4.png; plus-v3.png (the owner's buttons of 2026-12-14); wood-bar-v2.png; green-tile-v1.png; header-parts-v3.png; profile-rims-v3.png; Icons/nav-*.png |
 
 ## Materials

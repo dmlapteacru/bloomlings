@@ -54,7 +54,7 @@ namespace Bloomlings.Client.Tests
         {
             var store = ScreenLayout.ReferenceStore(width, height, Insets.None, true);
             Box area = ShopBodyDesign.Bounds(store);
-            var nodes = ShopBodyDesign.Build(area, key => key, _ => true, _ => 250, _ => true);
+            var nodes = ShopBodyDesign.Build(area, key => key, _ => true);
             foreach (var node in nodes)
                 if (node.Kind == ShopVisualKind.Button)
                     Assert.That(node.Box.Height, Is.GreaterThanOrEqualTo(width * .115f), node.Id);

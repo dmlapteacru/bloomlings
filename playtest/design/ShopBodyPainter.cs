@@ -21,7 +21,7 @@ namespace Bloomlings.Playtest.Design
             Box area = ShopBodyDesign.Bounds(regions);
             Box viewport=ShopBodyDesign.ScrollViewport(regions,area);
             bool Visible(string id) => !(app.Meta.Save.Purchases.RemoveAds && (id == "remove_ads" || id == "remove_ads_bundle"));
-            List<ShopVisual> nodes = ShopBodyDesign.Build(area, PlaytestText.T, Visible, app.Meta.Economy.Price, app.Meta.Economy.IsUnlocked);
+            List<ShopVisual> nodes = ShopBodyDesign.Build(area, PlaytestText.T, Visible);
             float max = Math.Max(0, ShopBodyDesign.ContentHeight(nodes, area) - area.Height);
             app.ShopScrollOffset = Math.Max(0, Math.Min(max, app.ShopScrollOffset));
             p.PushClip(viewport);
@@ -40,14 +40,11 @@ namespace Bloomlings.Playtest.Design
                 if (n.Kind == ShopVisualKind.Text) { Text(p, n); continue; }
                 p.Mark("ui.shop." + n.Kind.ToString().ToLowerInvariant());
                 bool isButton = n.Kind == ShopVisualKind.Button;
-                bool booster = isButton && n.Id.StartsWith("booster_", StringComparison.Ordinal);
-                bool enabled = !booster || app.Meta.Economy.Petals >= app.Meta.Economy.Price(Parse(n.Id));
                 if (isButton)
                 {
-                    float depth = enabled ? GardenLook.PressDepth(p.Pressed(Kit.Touch(p, n.Box)), p.Released(Kit.Touch(p, n.Box))) : 0f;
+                    float depth = GardenLook.PressDepth(p.Pressed(Kit.Touch(p, n.Box)), p.Released(Kit.Touch(p, n.Box)));
                     var squash = GardenLook.Squash(depth);
                     p.PushSquash(squash.ScaleX, squash.ScaleY, n.Box.CenterX, n.Box.CenterY);
-                    if (!enabled) p.PushAlpha(0.55f);
                 }
                 ShopVisualKind surface = n.Kind == ShopVisualKind.Button && n.Dark ? ShopVisualKind.Well : n.Kind;
                 if (n.Kind == ShopVisualKind.Button && !n.Dark)
@@ -62,12 +59,10 @@ namespace Bloomlings.Playtest.Design
                     Kit.Petal(p, ShopBodyDesign.ButtonPetal(n.Box));
                 }
                 Text(p, n with { Box = label });
-                if (!enabled) p.PopAlpha();
                 p.PopTransform();
-                if (enabled && Kit.Touch(p, n.Box).Within(area))
+                if (Kit.Touch(p, n.Box).Within(area))
                 {
-                    string id = n.Id;
-                    p.Hit(Kit.Touch(p, n.Box), () => Tap(app, id));
+                    p.Hit(Kit.Touch(p, n.Box), () => app.HomeToast(PlaytestText.T("store.preview_status")));
                 }
             }
             p.PopClip();
@@ -96,15 +91,6 @@ namespace Bloomlings.Playtest.Design
             // The owner's green pill in its cream rim, as every other green button (the owner's word of 2026-12-14: "replace
             // the Store's purchase button with the new one"); the gold-rimmed tile stays for Unity until it is ported.
             Kit.Skin(p, SkinSlices.PillGreen, b);
-        }
-        private static BoosterKind Parse(string id) => (BoosterKind)Enum.Parse(typeof(BoosterKind), id.Substring(8));
-        private static void Tap(DesignApp app, string id)
-        {
-            if (!id.StartsWith("booster_", StringComparison.Ordinal)) { app.HomeToast(PlaytestText.T("store.preview_status")); return; }
-            BoosterKind kind = Parse(id);
-            string icon = kind switch { BoosterKind.ExtraSlot => "extra_slot", BoosterKind.Shuffle => "shuffle", BoosterKind.Return => "return", _ => "bloom_burst" };
-            string name = PlaytestText.F("store.booster_quantity", EndCards.BoosterName(kind), Client.Services.Economy.EconomyService.PurchaseQuantity(kind));
-            app.ConfirmPurchase(PurchaseOffer.ForBooster(name, app.Meta.Economy.Price(kind), kind.ToString()), (p, well) => Kit.BoosterIcon(p, icon, well.Inset(well.Width * 0.1f)), () => app.Meta.Economy.TryBuy(kind));
         }
     }
 }
