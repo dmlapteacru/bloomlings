@@ -88,7 +88,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's green round check of 2026-12-14 (every check badge), in the Decor folder; the drawn ball stands in.</summary>
         public const string CheckRound = "check-round";
 
-        /// <summary>The owner's blue round info button (2026-12-12), in the Decor folder: kept for a later info place, drawn nowhere yet.</summary>
+        /// <summary>
+        /// The owner's blue round info button (2026-12-12), in the Decor folder: Slingshot+'s header's info button since the
+        /// owner's word of 2026-12-14 (<c>Kit.InfoButton</c>); a drawn blue ball stands in while it is missing.
+        /// </summary>
         public const string InfoRound = "info-round";
 
         /// <summary>
@@ -223,6 +226,7 @@ namespace Bloomlings.Client.UI.Design
             LogoLeaves => "ui.logo.wood",
             CloseRound => "ui.close.round",
             CheckRound => "ui.check.round",
+            InfoRound => "ui.info.round",
             OfferLook.FramePicture => "ui.offer.card",
             OfferLook.SignPicture => "ui.offer.banner",
             OfferLook.ScenePicture => "ui.offer.ground",

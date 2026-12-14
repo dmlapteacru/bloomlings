@@ -23,6 +23,14 @@ namespace Bloomlings.Playtest.Design
 
         public SlingshotPhysicsGame Game { get; private set; } = new SlingshotPhysicsGame();
 
+        /// <summary>The progress bar's checkpoints of the game's tables (<see cref="SlingshotPhysicsCheckpoints"/>).</summary>
+        public SlingshotPhysicsCheckpoints Checkpoints { get; private set; } = SlingshotPhysicsCheckpoints.Of(PhysicsItems.Stages);
+
+        /// <summary>The screen clock when the table on now came on (the bar's scroll runs from it), and when it was emptied (its checkpoint's pop; −1 before).</summary>
+        public float StageAt { get; private set; } = -100f;
+
+        public float ReachedAt { get; set; } = -1f;
+
         /// <summary>The renderer of the scene's volumes, kept for the page (its lists are reused frame to frame).</summary>
         public VolumeRenderer Renderer { get; } = SlingshotPhysicsVolumeArt.NewRenderer();
 
@@ -86,21 +94,28 @@ namespace Bloomlings.Playtest.Design
             return true;
         }
 
-        public void Restart()
+        /// <summary>A new round from the first table at the screen clock <paramref name="now"/> (after the chest's Play again).</summary>
+        public void Restart(float now)
         {
             Game.Dispose();
             Game = new SlingshotPhysicsGame();
+            Checkpoints = SlingshotPhysicsCheckpoints.Of(Game.Stages);
             WindUp.Reset();
             Sounded = 0;
             Tuned = false;
+            StageAt = now;
+            ReachedAt = -1f;
         }
 
-        public void Next()
+        /// <summary>The next table at the screen clock <paramref name="now"/>: the bar scrolls on from it when more checkpoints wait.</summary>
+        public void Next(float now)
         {
             Game.NextStage();
             WindUp.Reset();
             Sounded = 0;
             Tuned = false;
+            StageAt = now;
+            ReachedAt = -1f;
         }
 
         private static TwigSlingAnimation? LoadTwigSling()
@@ -151,8 +166,9 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// The physics slingshot's page (<see cref="SlingshotPhysicsLook"/>, <see cref="SlingshotPhysicsGame"/>; the owner's ask
     /// of 2026-12-13 to play the same mini-game with physics beside the precomputed one, in 3D since the owner's word of
-    /// 2026-12-14): the same header (the owner's logo in the title's place), bar, acorns, reward and cleared card as
-    /// <see cref="SlingshotScreen"/>, and under them the scene as the owner's storyboard lays it out, in the owner's pictures
+    /// 2026-12-14, opened from Home's one slingshot bubble): its own header (<see cref="Header"/>: info, the owner's logo,
+    /// the timer, the close) and the checkpoints' progress bar (<see cref="Progress"/>), the acorns, the reward and the cleared
+    /// card of <see cref="SlingshotScreen"/> showing the next checkpoint's reward, and under them the scene as the owner's storyboard lays it out, in the owner's pictures
     /// of 2026-12-14 where the build carries them (<see cref="SlingshotScenePictures"/>: the spring-fair background, a table
     /// with a tablecloth a stage): one table across the page's width with a big structure of the owner's
     /// twenty-two kinds of things on it (plan §4.6: what pops, what cracks, what never breaks, mossy stone), real 3D rigid bodies
@@ -179,8 +195,8 @@ namespace Bloomlings.Playtest.Design
             bool open = !game.Busy && !game.StageCleared;
 
             SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
-            SlingshotScreen.Header(p, app, r, "minigame.slingshot_physics.title", Logo);
-            SlingshotScreen.Bar(p, r, game.Stage, game.StageCleared, game.StageCount, table: true);
+            Header(p, app, r);
+            Progress(p, r, s, app.Now);
 
             // The world shakes on a hard knock; the page's controls stand still.
             (float dx, float dy) = Shake(game);
@@ -202,7 +218,7 @@ namespace Bloomlings.Playtest.Design
             Sling(p, r, s, app.Now);
             Combo(p, r, game);
             SlingshotScreen.Acorns(p, r, game.Acorns);
-            SlingshotScreen.Reward(p, r, game.Current.Reward, table: true);
+            SlingshotScreen.Reward(p, r, s.Checkpoints.Next(game.Stage).Reward, table: true);
             Kit.SecondaryButton(p, r.Test, PlaytestText.F("minigame.slingshot.test", SlingshotGame.TestAcorns), () => game.AddAcorns(SlingshotGame.TestAcorns));
             // No hint under the scene (the owner, 2026-12-14: "remove the hint, we will do it later"); only the empty pouch says so.
             if (game.Acorns <= 0)
@@ -215,18 +231,221 @@ namespace Bloomlings.Playtest.Design
             if (game.StageCleared && !game.Busy && game.Time - s.LastBreakAt >= SlingshotPhysicsLook.ClearedDelay)
             {
                 bool last = game.Stage + 1 >= game.StageCount;
-                SlingshotScreen.ClearedCard(p, game.Current.Reward, last, () =>
+                SlingshotScreen.ClearedCard(p, s.Checkpoints.Next(game.Stage).Reward, last, () =>
                 {
                     if (last)
                     {
-                        s.Restart();
+                        s.Restart(app.Now);
                     }
                     else
                     {
-                        s.Next();
+                        s.Next(app.Now);
                     }
                 }, table: true);
             }
+        }
+
+        /// <summary>
+        /// The page's header (the owner's word of 2026-12-14): the owner's blue info button at the top left opening the "How to
+        /// play" card, the owner's red round close at the top right doing what back did (closing the page, as the system back
+        /// does), the owner's logo between them, bigger than the old title place's (the wooden sign with the title while it is
+        /// missing), and the time left to Friday's end on a pill under it.
+        /// </summary>
+        private static void Header(IPainter p, DesignApp app, SlingshotRegions r)
+        {
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : app.OpenSlingshotInfo);
+            Kit.RoundButton(p, r.Back.CenterX, r.Back.CenterY, r.Back.Width, "ui.close", app.CardClose);
+            if (p.SpriteSize(Logo) is (int Width, int Height) size)
+            {
+                p.Mark("ui.minigame.logo");
+                float scale = Math.Min(r.Title.Width / Math.Max(1, size.Width), r.Title.Height / Math.Max(1, size.Height));
+                p.Sprite(Logo, Box.FromCenter(r.Title.CenterX, r.Title.CenterY, size.Width * scale, size.Height * scale));
+            }
+            else
+            {
+                Box sign = Box.FromCenter(r.Title.CenterX, r.Title.CenterY, r.Title.Width, r.Title.Height * 0.62f);
+                Kit.WoodSign(p, sign, PlaytestText.T("minigame.slingshot_physics.title"), T.Title, SignDecor.Ivy);
+            }
+
+            OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
+        }
+
+        /// <summary>
+        /// The progress bar at the page's top (the owner's word of 2026-12-14; Home's channel and fill,
+        /// <see cref="UiRaster.ProgressChannel"/>, <see cref="UiRaster.ProgressFill"/>): one checkpoint a table
+        /// (<see cref="SlingshotPhysicsCheckpoints"/>), the owner's booster icons in the window between the bar's start and the
+        /// chest at its fixed right end (the Scene Album's chest, <c>Album/chest.png</c>). The fill grows with the things gone
+        /// from the table on and reaches a checkpoint when it is emptied; a reached checkpoint pops, then shows dimmed with the
+        /// check; the next one breathes. When the next table comes on and more checkpoints wait beyond the window, the boosters
+        /// and the fill scroll along by one, the reached one sliding out past the bar's start and the new one coming in from
+        /// under the chest.
+        /// </summary>
+        private static void Progress(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s, float now)
+        {
+            SlingshotPhysicsGame game = s.Game;
+            SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            if (game.StageCleared && s.ReachedAt < 0f)
+            {
+                s.ReachedAt = now;
+            }
+
+            SlingshotProgressParts parts = SlingshotPhysicsLook.Progress(r.Bar);
+            float offset = bar.Offset(game.Stage, now - s.StageAt);
+            int placed = Math.Max(1, game.Current.Pieces.Count);
+            float table = game.StageCleared ? 1f : Math.Max(0f, Math.Min(1f, 1f - (game.Items.Count / (float)placed)));
+            float progress = game.Stage + table;
+
+            p.Mark("ui.minigame.progress");
+            p.Picture("ui.minigame.progress.channel", parts.Channel, (w, h) => UiRaster.ProgressChannel(w, h));
+            Box well = parts.Well;
+            float end = parts.X(bar.Fill(progress, offset));
+            if (end > well.Left + 1f)
+            {
+                // The tube keeps its round ends: at least as long as it is high, cut at its end while it is shorter.
+                float fw = Math.Max(well.Height, end - well.Left);
+                p.PushClip(new Box(well.Left, well.Top - 1f, Math.Min(end, parts.Chest.CenterX), well.Bottom + 1f));
+                p.Picture("ui.minigame.progress.fill", new Box(well.Left, well.Top, well.Left + fw, well.Bottom), (w, h) => UiRaster.ProgressFill(w, h));
+                p.PopClip();
+            }
+
+            // The table's own checkpoint breathes while it is on, and pops once when it is emptied.
+            float own = game.StageCleared ? SlingshotPhysicsCheckpoints.Pop(now - s.ReachedAt) : 1f + (Breath * (float)Math.Sin(now * BreathSpeed));
+            for (int k = 0; k < bar.Boosters; k++)
+            {
+                float alpha = bar.Opacity(k, offset);
+                if (alpha <= 0.01f)
+                {
+                    continue;
+                }
+
+                float size = parts.Checkpoint * (k == game.Stage ? own : 1f);
+                Box icon = Box.FromCenter(parts.X(bar.At(k, offset)), r.Bar.CenterY, size, size);
+                p.PushAlpha(alpha);
+                Checkpoint(p, bar.All[k], icon, SlingshotPhysicsCheckpoints.Reached(k, game.Stage, game.StageCleared));
+                p.PopAlpha();
+            }
+
+            int chest = bar.Count - 1;
+            float chestSize = parts.Chest.Height * (game.Stage == chest ? own : 1f);
+            Checkpoint(p, bar.Chest, Box.FromCenter(parts.Chest.CenterX, parts.Chest.CenterY, chestSize, chestSize), SlingshotPhysicsCheckpoints.Reached(chest, game.Stage, game.StageCleared));
+        }
+
+        /// <summary>The next checkpoint's breath: how much it grows, and how fast (radians a second).</summary>
+        private const float Breath = 0.04f, BreathSpeed = 3.2f;
+
+        /// <summary>
+        /// A checkpoint on the bar: a booster's icon (the owner's <c>Icons/booster-*.png</c>) or the chest (the owner's
+        /// <c>Album/chest.png</c>, the coin while it is missing); once reached dimmed, the check over its lower right.
+        /// </summary>
+        private static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached)
+        {
+            p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
+            if (reached)
+            {
+                p.PushAlpha(ReachedAlpha);
+            }
+
+            if (checkpoint.Chest)
+            {
+                if (!Kit.OwnerPicture(p, PainterBase.AlbumPrefix + Bloomlings.Client.Meta.Album.AlbumCatalog.ChestPicture, box))
+                {
+                    Kit.Petal(p, box.Inset(box.Width * 0.12f));
+                }
+            }
+            else
+            {
+                Kit.BoosterIcon(p, checkpoint.Booster ?? SlingshotPhysicsCheckpoints.Turn[0], box);
+            }
+
+            if (reached)
+            {
+                p.PopAlpha();
+                float check = box.Height * SlingshotPhysicsLook.CheckShare;
+                Kit.CheckBadge(p, box.Right - (check * 0.45f), box.Bottom - (check * 0.45f), check);
+            }
+        }
+
+        /// <summary>A reached checkpoint's opacity under its check.</summary>
+        private const float ReachedAlpha = 0.55f;
+
+        /// <summary>
+        /// Slingshot+'s "How to play" card (<see cref="Overlay.MiniGameInfo"/>, the owner's word of 2026-12-14), in the game's
+        /// popup look over the page: a tap shoots, an empty table reaches the next checkpoint, then what each material does, each
+        /// beside a few of the things in their volumes (the acorn, the chest); "Got it" and the round close close it.
+        /// </summary>
+        public static void Info(IPainter p, DesignApp app, float since)
+        {
+            p.Mark("ui.minigame.info");
+            (string Key, PhysicsItemKind[] Kinds)[] rows =
+            {
+                ("minigame.slingshot_physics.info.shoot", Array.Empty<PhysicsItemKind>()),
+                ("minigame.slingshot_physics.info.goal", Array.Empty<PhysicsItemKind>()),
+                ("minigame.slingshot_physics.info.pop", new[] { PhysicsItemKind.Jar, PhysicsItemKind.Cup, PhysicsItemKind.Apple }),
+                ("minigame.slingshot_physics.info.crack", new[] { PhysicsItemKind.Pot, PhysicsItemKind.Crate }),
+                ("minigame.slingshot_physics.info.solid", new[] { PhysicsItemKind.Can, PhysicsItemKind.Ball, PhysicsItemKind.Stone }),
+            };
+            const float RowUnits = 160f, ButtonUnits = 190f;
+            CardRegions card = Kit.Card(p, (rows.Length * RowUnits) + ButtonUnits, PlaytestText.T("minigame.slingshot_physics.info.title"), app.CardClose, Kit.Pop(since));
+            Box body = card.Body;
+            Box button = ScreenLayout.CardButton(body, body.Bottom - p.U(DesignTokens.Size.CardPrimaryHeight) - p.U(14f), true, p.U(1f));
+            float rowH = (button.Top - p.U(16f) - body.Top) / rows.Length, artW = body.Width * 0.3f;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                Box row = new Box(body.Left, body.Top + (i * rowH), body.Right, body.Top + ((i + 1) * rowH));
+                Box art = new Box(row.Left, row.Top + p.U(8f), row.Left + artW, row.Bottom - p.U(8f));
+                InfoArt(p, app, i, rows[i].Kinds, art);
+                Box text = new Box(art.Right + p.U(16f), row.Top, row.Right, row.Bottom);
+                IReadOnlyList<string> lines = EndCards.Lines(p, PlaytestText.T(rows[i].Key), T.Body, text.Width, 2);
+                float lineH = Math.Min(p.U(44f), rowH / 2.6f), y = text.CenterY - ((lines.Count - 1) * lineH / 2f);
+                foreach (string line in lines)
+                {
+                    p.TextLeft(line, text.Left, y, T.Body, C.InkBrown, text.Width, 1f, TextLook.Plain(C.InkBrown));
+                    y += lineH;
+                }
+            }
+
+            Kit.PrimaryButton(p, button, PlaytestText.T("minigame.slingshot_physics.info.ok"), app.CardClose);
+            Kit.EndCard(p);
+        }
+
+        /// <summary>A "How to play" row's picture: the acorn, the chest, or the row's things as volumes standing side by side.</summary>
+        private static void InfoArt(IPainter p, DesignApp app, int row, PhysicsItemKind[] kinds, Box art)
+        {
+            float side = Math.Min(art.Width, art.Height);
+            if (row == 0)
+            {
+                SlingshotScreen.Acorn(p, Box.FromCenter(art.CenterX, art.CenterY, side * 0.8f, side * 0.8f));
+                return;
+            }
+
+            if (row == 1)
+            {
+                Checkpoint(p, app.SlingshotPhysics.Checkpoints.Chest, Box.FromCenter(art.CenterX, art.CenterY, side, side), false);
+                return;
+            }
+
+            VolumeRenderer renderer = app.SlingshotPhysics.Renderer;
+            renderer.Begin();
+            float x = 0f, height = 0f;
+            var widths = new float[kinds.Length];
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                (float w, float h, _) = PhysicsVolumes.Size(kinds[i]);
+                widths[i] = w;
+                height = Math.Max(height, h);
+            }
+
+            const float Gap = 0.12f;
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                x += widths[i] / 2f;
+                renderer.Add(VolumeItem.Resting(kinds[i], PhysicsPose.Upright, x, 0f, 0f, 0f));
+                x += (widths[i] / 2f) + Gap;
+            }
+
+            float span = x - Gap;
+            VolumeViewport view = VolumeViewport.Fit(art, -0.1f, -0.25f, span + 0.1f, height + 0.35f);
+            SlingshotPhysicsVolumeArt.Paint(p, renderer.Build(), view);
         }
 
         /// <summary>The painter's name of the owner's logo, the page's title (the wooden sign stands in while it is missing).</summary>

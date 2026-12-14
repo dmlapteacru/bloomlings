@@ -1,0 +1,206 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.UI.Design;
+using NUnit.Framework;
+
+namespace Bloomlings.Client.Tests
+{
+    /// <summary>
+    /// Slingshot+'s progress bar (the owner's word of 2026-12-14: "3 boosters as checkpoints and the final prize, a chest; if
+    /// there are more they scroll when you reach them; the chest is always at the end in its place"), engine-free: one
+    /// checkpoint a table, boosters but the last, the chest last; three boosters show at a time, the table's own first; the
+    /// window scrolls by one as the next table comes on, smoothly, while more wait beyond it; the chest never moves; the fill
+    /// reaches a cleared table's checkpoint; any number of tables.
+    /// </summary>
+    public class SlingshotPhysicsCheckpointsTests
+    {
+        private const float Close = 1e-4f;
+
+        /// <summary>A bar of <paramref name="count"/> tables whose rewards are the precomputed version's, round again.</summary>
+        private static SlingshotPhysicsCheckpoints Bar(int count) =>
+            new SlingshotPhysicsCheckpoints(Enumerable.Range(0, count).Select(i => SlingshotGame.Stages[i % SlingshotGame.Stages.Count]).ToArray());
+
+        /// <summary>The window settled while table <paramref name="stage"/> is on.</summary>
+        private static float Settled(SlingshotPhysicsCheckpoints bar, int stage) =>
+            bar.Offset(stage, SlingshotPhysicsCheckpoints.ScrollDelay + SlingshotPhysicsCheckpoints.ScrollSeconds + 1f);
+
+        [Test]
+        public void EveryTableButTheLast_GivesABooster_AndTheLastTheChest()
+        {
+            SlingshotPhysicsCheckpoints bar = Bar(SlingshotGame.Stages.Count);
+            Assert.That(bar.Count, Is.EqualTo(SlingshotGame.Stages.Count));
+            Assert.That(bar.All.Take(bar.Count - 1).All(c => !c.Chest && c.Booster != null && c.Reward.Reward == SlingshotRewardKind.Booster), Is.True);
+            Assert.That(bar.Chest.Chest && bar.Chest.Booster == null, Is.True);
+            Assert.That(bar.Chest.Stage, Is.EqualTo(bar.Count - 1));
+
+            // A table that gives a booster keeps it; the others take the boosters in turn, so all four show.
+            Assert.That(bar.All[1].Booster, Is.EqualTo(SlingshotGame.Stages[1].Booster));
+            Assert.That(bar.All[3].Booster, Is.EqualTo(SlingshotGame.Stages[3].Booster));
+            Assert.That(bar.All.Take(4).Select(c => c.Booster), Is.EquivalentTo(OwnerPictures.Boosters));
+            for (int i = 1; i < bar.Boosters; i++)
+            {
+                Assert.That(bar.All[i].Booster, Is.Not.EqualTo(bar.All[i - 1].Booster), "neighbours differ, " + i);
+            }
+
+            Assert.That(bar.Chest.Reward.Amount, Is.EqualTo(SlingshotGame.Stages[SlingshotGame.Stages.Count - 1].Amount), "the chest's coins as the last table says");
+            Assert.That(OwnerPictures.Boosters, Is.SupersetOf(SlingshotPhysicsCheckpoints.Turn), "the owner's booster icons");
+        }
+
+        [Test]
+        public void TheGamesTables_HaveTheirCheckpoints()
+        {
+            SlingshotPhysicsCheckpoints bar = SlingshotPhysicsCheckpoints.Of(PhysicsItems.Stages);
+            Assert.That(bar.Count, Is.EqualTo(PhysicsItems.Stages.Count));
+            Assert.That(bar.Chest.Chest, Is.True);
+        }
+
+        [Test]
+        public void ThreeBoostersShow_TheTablesOwnFirst_HeldAtTheLastWindow()
+        {
+            SlingshotPhysicsCheckpoints bar = Bar(6);
+            Assert.That(bar.Shown, Is.EqualTo(SlingshotPhysicsCheckpoints.Window));
+            Assert.That(Enumerable.Range(0, 6).Select(bar.First), Is.EqualTo(new[] { 0, 1, 2, 2, 2, 2 }));
+            for (int stage = 0; stage < bar.Count; stage++)
+            {
+                float offset = Settled(bar, stage);
+                int[] shown = Enumerable.Range(0, bar.Boosters).Where(k => bar.Opacity(k, offset) > 1f - Close).ToArray();
+                Assert.That(shown, Is.EqualTo(Enumerable.Range(bar.First(stage), 3)), "stage " + (stage + 1));
+                Assert.That(Enumerable.Range(0, bar.Boosters).Count(k => bar.Opacity(k, offset) > Close), Is.EqualTo(3), "no other booster shows at rest");
+                float[] at = shown.Select(k => bar.At(k, offset)).ToArray();
+                Assert.That(at, Is.EqualTo(new[] { 0.25f, 0.5f, 0.75f }).Within(Close), "even steps between the bar's start and the chest");
+                if (stage < bar.Boosters)
+                {
+                    Assert.That(shown, Does.Contain(stage), "the table's own checkpoint shows");
+                }
+            }
+        }
+
+        [Test]
+        public void TheWindow_ScrollsSmoothly_AsTheNextTableComesOn_OnlyWhileMoreWait()
+        {
+            SlingshotPhysicsCheckpoints bar = Bar(6);
+            const float Delay = SlingshotPhysicsCheckpoints.ScrollDelay, Seconds = SlingshotPhysicsCheckpoints.ScrollSeconds;
+            Assert.That(bar.Offset(0, 0f), Is.EqualTo(0f));
+            for (int stage = 1; stage < bar.Count; stage++)
+            {
+                int from = bar.First(stage - 1), to = bar.First(stage);
+                Assert.That(bar.Offset(stage, 0f), Is.EqualTo((float)from), "the previous window when the table comes on");
+                Assert.That(bar.Offset(stage, Delay * 0.9f), Is.EqualTo((float)from), "still during the wait");
+                Assert.That(Settled(bar, stage), Is.EqualTo((float)to), "this table's window after the scroll");
+                float last = from;
+                for (float t = 0f; t <= Delay + Seconds + 0.1f; t += 0.02f)
+                {
+                    float o = bar.Offset(stage, t);
+                    Assert.That(o, Is.GreaterThanOrEqualTo(last - Close), "never back");
+                    Assert.That(o - last, Is.LessThan(0.1f), "no jump at " + t);
+                    last = o;
+                }
+
+                float mid = bar.Offset(stage, Delay + (Seconds / 2f));
+                if (to != from)
+                {
+                    Assert.That(mid, Is.EqualTo((from + to) / 2f).Within(Close), "half way at half its time");
+                }
+                else
+                {
+                    Assert.That(mid, Is.EqualTo((float)to), "no scroll at the last window, stage " + (stage + 1));
+                }
+            }
+        }
+
+        [Test]
+        public void WhileItScrolls_TheReachedOneFadesOutPastTheStart_AndTheNewOneComesInFromUnderTheChest()
+        {
+            SlingshotPhysicsCheckpoints bar = Bar(6);
+            float mid = bar.Offset(1, SlingshotPhysicsCheckpoints.ScrollDelay + (SlingshotPhysicsCheckpoints.ScrollSeconds / 2f));
+            Assert.That(mid, Is.EqualTo(0.5f).Within(Close));
+            Assert.That(bar.Opacity(0, mid), Is.InRange(0.1f, 0.9f), "the reached one fading out");
+            Assert.That(bar.At(0, mid), Is.InRange(0f, 0.25f), "past the start");
+            Assert.That(bar.Opacity(3, mid), Is.InRange(0.1f, 0.9f), "the new one fading in");
+            Assert.That(bar.At(3, mid), Is.InRange(0.75f, 1f), "from under the chest");
+            Assert.That(bar.Opacity(4, mid), Is.EqualTo(0f), "the one after it not yet");
+            Assert.That(bar.Opacity(1, mid), Is.EqualTo(1f).Within(Close));
+        }
+
+        [Test]
+        public void TheChest_StaysAtTheBarsEnd_Whatever_TheWindow()
+        {
+            foreach (int count in new[] { 1, 2, 4, 6, 9 })
+            {
+                SlingshotPhysicsCheckpoints bar = Bar(count);
+                for (float offset = -1f; offset <= count + 1f; offset += 0.25f)
+                {
+                    Assert.That(bar.At(count - 1, offset), Is.EqualTo(1f), count + " tables, offset " + offset);
+                    Assert.That(bar.Opacity(count - 1, offset), Is.EqualTo(1f));
+                }
+
+                for (int k = 0; k < bar.Boosters; k++)
+                {
+                    for (float offset = 0f; offset <= count; offset += 0.25f)
+                    {
+                        Assert.That(bar.At(k, offset) < 1f || bar.Opacity(k, offset) == 0f, Is.True, "a booster never shows over the chest");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void TheFill_ReachesAClearedTablesCheckpoint_AndTheChestAtTheEnd()
+        {
+            foreach (int count in new[] { 1, 2, 3, 4, 6, 10 })
+            {
+                SlingshotPhysicsCheckpoints bar = Bar(count);
+                Assert.That(bar.Fill(0f, Settled(bar, 0)), Is.EqualTo(0f), count + " tables: empty at the start");
+                for (int stage = 0; stage < count; stage++)
+                {
+                    float offset = Settled(bar, stage);
+                    float before = bar.Fill(stage, offset), half = bar.Fill(stage + 0.5f, offset), cleared = bar.Fill(stage + 1f, offset);
+                    Assert.That(cleared, Is.EqualTo(bar.At(stage, offset)).Within(Close), count + " tables, stage " + (stage + 1) + ": the fill on the checkpoint when cleared");
+                    Assert.That(before, Is.LessThan(half).And.LessThan(cleared), "growing with the table");
+                    Assert.That(cleared, Is.InRange(0f, 1f));
+                    if (stage > 0)
+                    {
+                        Assert.That(bar.Fill(stage, bar.Offset(stage, 0f)), Is.EqualTo(bar.At(stage - 1, bar.Offset(stage, 0f))).Within(Close), "on the reached one when the next table comes on");
+                    }
+                }
+
+                Assert.That(bar.Fill(count, Settled(bar, count - 1)), Is.EqualTo(1f).Within(Close), count + " tables: on the chest at the end");
+            }
+        }
+
+        [Test]
+        public void AnyNumberOfTables_KeepsTheWindowInside()
+        {
+            for (int count = 1; count <= 12; count++)
+            {
+                SlingshotPhysicsCheckpoints bar = Bar(count);
+                Assert.That(bar.Boosters, Is.EqualTo(count - 1));
+                Assert.That(bar.Shown, Is.EqualTo(Math.Min(3, count - 1)));
+                for (int stage = 0; stage < count; stage++)
+                {
+                    int first = bar.First(stage);
+                    Assert.That(first, Is.InRange(0, Math.Max(0, bar.Boosters - bar.Shown)), count + " tables, stage " + (stage + 1));
+                    Assert.That(first, Is.LessThanOrEqualTo(Math.Min(stage, bar.Boosters)), "never past the table's own");
+                    int shown = Enumerable.Range(0, bar.Boosters).Count(k => bar.Opacity(k, first) > 1f - Close);
+                    Assert.That(shown, Is.EqualTo(bar.Shown));
+                }
+            }
+
+            Assert.Throws<ArgumentException>(() => new SlingshotPhysicsCheckpoints(Array.Empty<SlingshotStage>()));
+        }
+
+        [Test]
+        public void AReachedCheckpoint_PopsOnce()
+        {
+            Assert.That(SlingshotPhysicsCheckpoints.Pop(-1f), Is.EqualTo(1f));
+            Assert.That(SlingshotPhysicsCheckpoints.Pop(SlingshotPhysicsCheckpoints.PopSeconds / 2f), Is.EqualTo(1f + SlingshotPhysicsCheckpoints.PopGrowth).Within(Close));
+            Assert.That(SlingshotPhysicsCheckpoints.Pop(SlingshotPhysicsCheckpoints.PopSeconds), Is.EqualTo(1f));
+            Assert.That(SlingshotPhysicsCheckpoints.Reached(0, 0, false), Is.False);
+            Assert.That(SlingshotPhysicsCheckpoints.Reached(0, 0, true), Is.True);
+            Assert.That(SlingshotPhysicsCheckpoints.Reached(2, 3, false), Is.True);
+            Assert.That(SlingshotPhysicsCheckpoints.Reached(3, 3, false), Is.False);
+        }
+    }
+}

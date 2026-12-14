@@ -159,11 +159,13 @@ namespace Bloomlings.Client.UI.Design
             return new Box(left, top, left + drawnW, top + drawnH);
         }
 
+        /// <summary>The owner's logo picture's aspect (<see cref="OwnerPictures.SlingshotLogo"/>, 768 × 317): its header place is laid out to it.</summary>
+        public const float LogoAspect = 768f / 317f;
+
         /// <summary>
-        /// The logo's box in the header: the title's place between the back button and the timer, from a little over the
-        /// title box's top to a little over the progress bar, so the logo (fitted inside, its aspect kept) overlaps neither.
+        /// The logo's box in the header (<see cref="SlingshotPhysicsLook.Page"/>): the title's place between the info button and
+        /// the close, the timer's pill under it; the logo is fitted inside, its aspect kept.
         /// </summary>
-        public static Box LogoBox(SlingshotRegions r, float u) =>
-            new Box(r.Title.Left, r.Title.Top - (12f * u), r.Title.Right, r.Bar.Top - (10f * u));
+        public static Box LogoBox(SlingshotRegions r, float u) => r.Title;
     }
 }

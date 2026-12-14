@@ -72,14 +72,24 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         NewLevelsSoon,
 
-        /// <summary>Twig's Slingshot's page (<see cref="SlingshotScreen"/>; the owner's prototype of 2026-12-13), opened from its Home bubble.</summary>
+        /// <summary>
+        /// Twig's Slingshot's precomputed page (<see cref="SlingshotScreen"/>; the owner's prototype of 2026-12-13); no bubble
+        /// opens it since 2026-12-14 (<see cref="DesignApp.OpenSlingshot"/>).
+        /// </summary>
         MiniGame,
 
         /// <summary>
         /// The same mini-game with physics (<see cref="SlingshotPhysicsScreen"/>; the owner's comparison prototype of
-        /// 2026-12-13), opened from its own Home bubble.
+        /// 2026-12-13), Twig's Slingshot+, opened from the slingshot's Home bubble (the only one since the owner's word of
+        /// 2026-12-14).
         /// </summary>
         MiniGamePhysics,
+
+        /// <summary>
+        /// Slingshot+'s "How to play" card (<see cref="SlingshotPhysicsScreen.Info"/>), over its page from the header's info
+        /// button; the page goes on drawing under it.
+        /// </summary>
+        MiniGameInfo,
     }
 
     /// <summary>
@@ -1208,14 +1218,20 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Twig's Slingshot (the owner's prototype of 2026-12-13): its game in memory, played on its page.</summary>
         public SlingshotSession Slingshot { get; } = new SlingshotSession();
 
-        /// <summary>Opens Twig's Slingshot's page from its Home bubble.</summary>
+        /// <summary>
+        /// Opens Twig's Slingshot's precomputed page (no bubble opens it since the owner's word of 2026-12-14, one slingshot
+        /// bubble opening Slingshot+; kept for its preview frames).
+        /// </summary>
         public void OpenSlingshot() => OpenOverlay(Overlay.MiniGame);
 
         /// <summary>The physics slingshot (the owner's comparison prototype of 2026-12-13): its game in memory, played on its page.</summary>
         public SlingshotPhysicsSession SlingshotPhysics { get; } = new SlingshotPhysicsSession();
 
-        /// <summary>Opens the physics slingshot's page from its Home bubble.</summary>
+        /// <summary>Opens the physics slingshot's page (Twig's Slingshot+) from the slingshot's Home bubble.</summary>
         public void OpenSlingshotPhysics() => OpenOverlay(Overlay.MiniGamePhysics);
+
+        /// <summary>Opens Slingshot+'s "How to play" card from its header's info button.</summary>
+        public void OpenSlingshotInfo() => OpenOverlay(Overlay.MiniGameInfo);
 
         /// <summary>The offer the open popup shows, and when its window closes.</summary>
         public OfferPack? OfferShown { get; private set; }
@@ -1550,7 +1566,7 @@ namespace Bloomlings.Playtest.Design
                 (Overlay overlay, float openedAt) = _overlays[i];
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -1596,6 +1612,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGamePhysics:
                         SlingshotPhysicsScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.MiniGameInfo:
+                        SlingshotPhysicsScreen.Info(p, this, since);
                         break;
                 }
             }

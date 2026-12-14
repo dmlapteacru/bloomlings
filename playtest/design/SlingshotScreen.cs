@@ -84,34 +84,24 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The page's header: back, the title (<paramref name="titleKey"/>) on the wooden sign or the owner's <paramref name="logo"/> picture when the build carries it, the time left to Friday's end.</summary>
-        internal static void Header(IPainter p, DesignApp app, SlingshotRegions r, string titleKey, string? logo = null)
+        /// <summary>The page's header: back, the title (<paramref name="titleKey"/>) on the wooden sign, the time left to Friday's end (Slingshot+ has its own, <c>SlingshotPhysicsScreen.Header</c>).</summary>
+        internal static void Header(IPainter p, DesignApp app, SlingshotRegions r, string titleKey)
         {
             Kit.RoundButton(p, r.Back.CenterX, r.Back.CenterY, r.Back.Width, "ui.back", app.CardClose);
-            if (logo != null && p.HasSprite(logo))
-            {
-                // The owner's logo in the title's place (Slingshot+), fitted between the back button, the timer and the bar.
-                p.Mark("ui.minigame.logo");
-                p.Sprite(logo, SlingshotScenePictures.LogoBox(r, p.U(1f)));
-            }
-            else
-            {
-                Kit.WoodSign(p, r.Title, PlaytestText.T(titleKey), T.Title, SignDecor.Ivy);
-            }
-
+            Kit.WoodSign(p, r.Title, PlaytestText.T(titleKey), T.Title, SignDecor.Ivy);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(UntilFriday(app.LocalNow)), prefix: false);
         }
 
         /// <summary>The mini-game runs Tuesday to Friday (the owner, 2026-12-13): the time to Friday's end, or a full week's run when it is the weekend.</summary>
-        private static TimeSpan UntilFriday(DateTime local)
+        internal static TimeSpan UntilFriday(DateTime local)
         {
             int days = ((int)DayOfWeek.Friday - (int)local.DayOfWeek + 7) % 7;
             DateTime end = local.Date.AddDays(days + 1);
             return end - local;
         }
 
-        /// <summary>The shelf bar: a groove filling green with the shelves done, "Shelf n / N" on it ("Table n / N" on the physics page's one table).</summary>
-        internal static void Bar(IPainter p, SlingshotRegions r, int stage, bool cleared, int count, bool table = false)
+        /// <summary>The shelf bar: a groove filling green with the shelves done, "Shelf n / N" on it (Slingshot+ has its checkpoints' bar, <c>SlingshotPhysicsScreen.Progress</c>).</summary>
+        internal static void Bar(IPainter p, SlingshotRegions r, int stage, bool cleared, int count)
         {
             p.Mark("ui.minigame.bar");
             p.Picture("ui.groove", r.Bar, UiRaster.Groove);
@@ -123,7 +113,7 @@ namespace Bloomlings.Playtest.Design
                 p.Picture("ui.minigame.bar.fill", fill, (w, h) => UiRaster.ButtonFace(w, h, GardenLook.Green, .5f, true));
             }
 
-            p.Text(PlaytestText.F(table ? "minigame.slingshot_physics.table" : "minigame.slingshot.shelf", Math.Min(stage + 1, count), count),
+            p.Text(PlaytestText.F("minigame.slingshot.shelf", Math.Min(stage + 1, count), count),
                 r.Bar.CenterX, r.Bar.CenterY, T.Count, C.CreamTop, r.Bar.Width, r.Bar.Height * 0.62f / p.U(T.Count.Size), NavigationSkin.TitleLetters);
         }
 

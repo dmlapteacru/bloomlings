@@ -11,12 +11,14 @@ namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
     /// Twig's Slingshot+ (the owner's comparison prototype of 2026-12-13, in 3D volumes laid out like the owner's storyboard
-    /// since 2026-12-14; frames 367–372, 374–375): Home with both slingshot bubbles, the first table as placed, a tap's wind-up
-    /// (the band drawn back, the ring on the tapped jar; the owner's word of 2026-12-14: no pull), the acorn striking a jar
-    /// after the release (its flash and shards), the third table
-    /// caving in mid-shot with something going off the table's back, the first table cleared, the last table as placed, and
-    /// a big collapse on it mid-shot with its combo. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs), frame 376
-    /// the skins pilot's (the owner's jar pictures, SlingshotPhysicsSkinsFrame.cs). The mid-shot frames
+    /// since 2026-12-14; frames 367–372, 374–375, 377): Home with its one slingshot bubble opening the page, the first table as
+    /// placed under the header (info, close, the bigger logo, the timer) and the checkpoints' bar (three boosters and the
+    /// chest), a tap's wind-up (the band drawn back, the ring on the tapped jar; the owner's word of 2026-12-14: no pull), the
+    /// acorn striking a jar after the release (its flash and shards), the third table caving in mid-shot with something going
+    /// off the table's back (the bar scrolled on), the first table cleared (its checkpoint reached), the last table as placed
+    /// and a big collapse on it mid-shot with its combo (the bar at its last window, the chest next), and the How to play
+    /// card. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs), frame 376 the skins pilot's (the owner's jar
+    /// pictures, SlingshotPhysicsSkinsFrame.cs). The mid-shot frames
     /// pick their shot on a fresh copy of the stage (every item's visible middle tried, the best show kept), then play it on
     /// the page and stop at the moment it showed best.
     /// </summary>
@@ -38,11 +40,34 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.bubble")), "Home shows the physics slingshot's bubble");
-                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics"));
+                Expect(Shows(p, PlaytestText.T("minigame.slingshot.bubble")), "Home shows the slingshot's bubble");
+                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
                 Run(app, p, 0.2f);
-                Expect(app.IsOpen(Overlay.MiniGamePhysics), "the bubble opens the physics page");
+                Expect(app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGame), "the bubble opens Slingshot+");
                 return app;
+            }
+
+            // The bar's window now: the first booster shown, settled.
+            float Offset(DesignApp app)
+            {
+                SlingshotPhysicsSession s = app.SlingshotPhysics;
+                return s.Checkpoints.Offset(s.Game.Stage, app.Now - s.StageAt);
+            }
+
+            // The boosters shown in full on the bar now, and their slots drawn.
+            void ExpectWindow(DesignApp app, SkiaPainter p, int first)
+            {
+                SlingshotPhysicsCheckpoints bar = app.SlingshotPhysics.Checkpoints;
+                Expect(Math.Abs(Offset(app) - first) < 1e-4f, "the bar's window starts at checkpoint " + (first + 1) + " (" + Offset(app) + ")");
+                int[] shown = Enumerable.Range(0, bar.Boosters).Where(k => bar.Opacity(k, first) > 0.99f).ToArray();
+                Expect(shown.SequenceEqual(Enumerable.Range(first, SlingshotPhysicsCheckpoints.Window)), "three boosters show between the bar's start and the chest: " + string.Join(", ", shown));
+                foreach (int k in shown)
+                {
+                    Expect(p.Slots.Contains("booster." + bar.All[k].Booster), "the booster " + bar.All[k].Booster + " is drawn");
+                }
+
+                Expect(p.Slots.Contains("ui.minigame.progress") && p.Slots.Contains("ui.minigame.checkpoint") && p.Slots.Contains("ui.minigame.chest"), "the bar, its checkpoints and the chest are drawn");
+                Expect(bar.At(bar.Count - 1, Offset(app)) == 1f, "the chest at the bar's end");
             }
 
             // The page's frames until the acorn strikes, then on for a while.
@@ -90,32 +115,47 @@ namespace Bloomlings.Playtest.Preview
                     }
 
                     Expect(game.StageCleared, "the simple bot clears stage " + (game.Stage + 1) + " within 80 acorns");
-                    app.SlingshotPhysics.Next();
+                    app.SlingshotPhysics.Next(app.Now);
                 }
 
                 Run(app, p, 1.2f);
                 Expect(game.Stage == stage && !game.Busy && !game.StageCleared, "stage " + (stage + 1) + " at rest");
             }
 
-            yield return new Fixture(367, "slingshot-physics-home", "Home with both slingshot bubbles: the precomputed one and Slingshot+ with physics (2026-12-13)", (p, data) =>
+            yield return new Fixture(367, "slingshot-physics-home", "Home with its one slingshot bubble (the owner's slingshot picture), opening Twig's Slingshot+ (the owner's word of 2026-12-14)", (p, data) =>
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot.bubble")), "the precomputed slingshot's bubble stays");
-                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.bubble")), "the physics slingshot's bubble is beside it");
-                Expect(!HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot").Overlaps(HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics")), "the two bubbles do not overlap");
+                Expect(Shows(p, PlaytestText.T("minigame.slingshot.bubble")), "the slingshot's bubble");
+                Expect(HomeScreen.Bubbles(app, HomeScreen.Look(app)).Count(b => b.Key.StartsWith("minigame:", StringComparison.Ordinal)) == 1, "one slingshot bubble");
+                Expect(HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics").IsEmpty, "no second slingshot bubble");
+                string picture = PainterBase.DecorPrefix + "bubble-slingshot";
+                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's slingshot picture when the build carries it");
+                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
+                Run(app, p, 0.2f);
+                Expect(app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGame), "the bubble opens Slingshot+, never the precomputed page");
+                Expect(app.Back() && app.Overlays.Count == 0, "back to Home");
+                RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the first table across the page as placed, its structure in volumes, the garden's ground in front, Twig, the slingshot and the reward on the bottom, 25 acorns", (p, data) =>
+            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the header (info, close, the owner's logo bigger, the timer under it), the checkpoints' bar (three boosters, the chest at its end), the first table across the page as placed, its structure in volumes, the garden's ground in front, Twig, the slingshot and the next checkpoint's reward on the bottom, 25 acorns", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
+                Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 Expect(p.DrawnSprites.Contains(SlingshotPhysicsScreen.Logo) || Shows(p, PlaytestText.T("minigame.slingshot_physics.title")), "the owner's logo, or the title sign while it is missing");
                 Expect(p.HasSprite(SlingshotPhysicsScreen.Logo) == p.DrawnSprites.Contains(SlingshotPhysicsScreen.Logo), "the logo shows when the build carries it");
+                Expect(r.Title.Width >= p.U(480f), "the logo about 1.5 times its first width (" + r.Title.Width + ")");
+                Expect(r.Info.Right < r.Title.Left && r.Title.Right < r.Back.Left && r.Info.CenterX < r.Back.CenterX, "info at the top left, close at the top right, the logo between");
+                Expect(new[] { r.Info, r.Back, r.Title, r.Timer, r.Bar }.All(b => b.Within(safe)), "the header and the bar in the safe area");
+                Expect(!r.Timer.Overlaps(r.Info) && !r.Timer.Overlaps(r.Back) && !r.Timer.Overlaps(r.Bar), "the timer clear of the buttons and the bar");
+                Expect(p.Slots.Contains("ui.info.round") && p.Slots.Contains("ui.close.round") && p.Slots.Contains("ui.offer.timer"), "the info button, the round close and the timer");
+                Expect(!p.Slots.Contains("ui.minigame.bar"), "no table groove any more");
+                ExpectWindow(app, p, 0);
+                Expect(Shows(p, PlaytestText.F("minigame.reward.booster", 1)), "the reward card shows the first checkpoint's booster");
                 Expect(p.DrawnSprites.Contains(SlingshotPhysicsArt.Background) == p.HasSprite(SlingshotPhysicsArt.Background), "the owner's background behind the scene when the build carries it");
                 Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
-                Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", 1, game.StageCount)), "the progress says 1 / 6");
                 Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotGame.StartAcorns)), "the acorns left");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
                 Expect(game.Items.Any(i => i.Spec.Material == PhysicsMaterial.Moss), "the mossy slab holds the rest up");
@@ -123,9 +163,15 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Math.Abs((r.Cell * SlingshotPhysicsLook.PaintedCells) - (p.Width * SlingshotPhysicsLook.PaintedShare)) < p.Width * 0.02f, "the painted table takes 80 % of the page's width");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
-                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics"));
+                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
                 Run(app, p, 0.4f);
                 Expect(app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGame), "it opens again, and not the other one");
+                Tap(p, r.Back);
+                Run(app, p, 0.2f);
+                Expect(app.Overlays.Count == 0, "the round close closes the page, as back did");
+                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot"));
+                Run(app, p, 0.4f);
+                Expect(app.IsOpen(Overlay.MiniGamePhysics), "and it opens again");
             });
 
             yield return new Fixture(369, "slingshot-physics-windup", "Twig's Slingshot+: a tap on the lowest jar in sight, Twig winding up mid-pull (the band drawn back toward him) and the ring closing in on the jar", (p, data) =>
@@ -180,10 +226,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.SlingshotPhysics.FireAt(u, v), "the shot is fired");
                 RunPastHit(app, p, after);
                 Expect(game.Busy && game.Items.Count(i => i.Moving) >= 2, "things are still moving");
-                Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", game.Stage + 1, game.StageCount)), "the progress names the table");
+                ExpectWindow(app, p, Math.Min(2, app.SlingshotPhysics.Checkpoints.Boosters - SlingshotPhysicsCheckpoints.Window));
             });
 
-            yield return new Fixture(372, "slingshot-physics-cleared", "Twig's Slingshot+: the first table cleared, its reward on the card", (p, data) =>
+            yield return new Fixture(372, "slingshot-physics-cleared", "Twig's Slingshot+: the first table cleared, its checkpoint reached on the bar, its booster on the card", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
@@ -223,6 +269,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, SlingshotPhysicsLook.ClearedDelay + 0.1f);
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")), "the cleared card");
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.next")), "its Next table button");
+                SlingshotPhysicsCheckpoints bar = app.SlingshotPhysics.Checkpoints;
+                Expect(SlingshotPhysicsCheckpoints.Reached(0, game.Stage, game.StageCleared) && !SlingshotPhysicsCheckpoints.Reached(1, game.Stage, game.StageCleared), "the first checkpoint reached, the next not yet");
+                Expect(Shows(p, PlaytestText.F("minigame.reward.booster", bar.All[0].Reward.Amount)) && p.Slots.Contains("booster." + bar.All[0].Booster), "the card shows the first checkpoint's booster");
+                Expect(!p.HasSprite(PainterBase.DecorPrefix + OwnerPictures.CheckRound) || p.Slots.Contains("ui.check.round"), "the check on it");
                 Run(app, p, 0.4f);
             });
 
@@ -230,7 +280,10 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, PhysicsItems.Stages.Count - 1);
-                Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", PhysicsItems.Stages.Count, PhysicsItems.Stages.Count)), "the progress says 6 / 6");
+                SlingshotPhysicsCheckpoints bar = app.SlingshotPhysics.Checkpoints;
+                ExpectWindow(app, p, Math.Max(0, bar.Boosters - SlingshotPhysicsCheckpoints.Window));
+                Expect(Enumerable.Range(0, bar.Boosters).All(k => SlingshotPhysicsCheckpoints.Reached(k, app.SlingshotPhysics.Game.Stage, false)), "every booster reached, the chest next");
+                Expect(Shows(p, PlaytestText.F("minigame.reward.chest", bar.Chest.Reward.Amount)), "the reward card shows the chest");
             });
 
             yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, its stone coming down on what it held, and its combo popping over the table", (p, data) =>
@@ -246,6 +299,34 @@ namespace Bloomlings.Playtest.Preview
                 int broken = game.Hits.Count(h => h.Broke);
                 Expect(broken >= SlingshotPhysicsLook.ComboFrom, "three or more gone in one shot");
                 Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.combo", broken)), "the combo pops over the table");
+                ExpectWindow(app, p, Math.Max(0, app.SlingshotPhysics.Checkpoints.Boosters - SlingshotPhysicsCheckpoints.Window));
+            });
+
+            yield return new Fixture(377, "slingshot-physics-info", "Twig's Slingshot+: the header's info button opens the How to play card over the page (the owner's word of 2026-12-14)", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                SlingshotRegions r = Page(p);
+                Run(app, p, 0.3f);
+                Tap(p, r.Info);
+                Run(app, p, 0.5f);
+                Expect(app.IsOpen(Overlay.MiniGameInfo) && app.IsOpen(Overlay.MiniGamePhysics), "the info button opens the card over the page");
+                Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.info.title")) && Shows(p, PlaytestText.T("minigame.slingshot_physics.info.ok")), "How to play, and Got it");
+                foreach (string key in new[] { "minigame.slingshot_physics.info.pop", "minigame.slingshot_physics.info.solid" })
+                {
+                    string first = PlaytestText.T(key).Split(' ')[0];
+                    Expect(p.Texts.Any(t => t.Text.StartsWith(first, StringComparison.Ordinal)), "the card says " + key);
+                }
+
+                Expect(p.Slots.Contains("ui.minigame.info") && p.Slots.Contains("ui.minigame.slingshot_physics"), "the card over the page, the page still drawn under it");
+                Expect(app.Back() && app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGameInfo), "the system back closes the card, the page stays");
+                Run(app, p, 0.3f);
+                Tap(p, r.Info);
+                Run(app, p, 0.5f);
+                Expect(app.IsOpen(Overlay.MiniGameInfo), "it opens again");
+                Tap(p, r.Back);
+                Run(app, p, 0.2f);
+                Expect(app.IsOpen(Overlay.MiniGameInfo), "the page's close does nothing under the card");
+                Run(app, p, 0.5f);
             });
 
             foreach (Fixture f in SlingshotPhysicsItems(content))

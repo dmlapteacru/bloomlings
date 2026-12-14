@@ -7,8 +7,43 @@ using Bloomlings.Client.Meta.MiniGames;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
+    /// The parts of Slingshot+'s progress bar on the page (<see cref="SlingshotPhysicsLook.Progress"/>): its channel, the
+    /// fill's well inside it, the chest at its right end, a booster checkpoint's size, and where its places run (<see cref="X"/>).
+    /// </summary>
+    public readonly struct SlingshotProgressParts
+    {
+        public SlingshotProgressParts(Box channel, Box well, Box chest, float checkpoint, float start, float end)
+        {
+            Channel = channel;
+            Well = well;
+            Chest = chest;
+            Checkpoint = checkpoint;
+            Start = start;
+            End = end;
+        }
+
+        public Box Channel { get; }
+
+        public Box Well { get; }
+
+        public Box Chest { get; }
+
+        /// <summary>A booster checkpoint's size (its icon's side).</summary>
+        public float Checkpoint { get; }
+
+        /// <summary>Where the places run on the page: 0 at the well's start, 1 at the chest's middle.</summary>
+        public float Start { get; }
+
+        public float End { get; }
+
+        /// <summary>A place along the bar (<see cref="SlingshotPhysicsCheckpoints.At"/>, <see cref="SlingshotPhysicsCheckpoints.Fill"/>) on the page.</summary>
+        public float X(float place) => Start + (place * (End - Start));
+    }
+
+    /// <summary>
     /// The physics slingshot's page (the owner's comparison prototype of 2026-12-13; laid out like the owner's storyboard since
-    /// the 3D rework of 2026-12-14), engine-free: the precomputed version's header, bar, acorns, test button and hint
+    /// the 3D rework of 2026-12-14), engine-free: its own header and the checkpoints' progress bar (<see cref="Header"/>,
+    /// <see cref="Progress"/>; the owner's word of 2026-12-14), the acorns, the test button and the precomputed version's hint
     /// (<see cref="SlingshotLook.Page"/>) over one scene seen from the one fixed viewpoint of <see cref="PhysicsView"/> (no
     /// perspective): the table across the page's width in its upper middle with room over it for the tallest stage and a
     /// little sky, the garden's ground in front of and under it where what falls lands, and on the page's bottom Twig at the
@@ -100,7 +135,8 @@ namespace Bloomlings.Client.UI.Design
         private static readonly float PitchCos = (float)Math.Cos(PhysicsView.Pitch), PitchSin = (float)Math.Sin(PhysicsView.Pitch);
 
         /// <summary>
-        /// The page's regions: the precomputed version's header, bar, acorns, test button and hint;
+        /// The page's regions: the header, the progress bar, the acorns and the test button (<see cref="Header"/>), the
+        /// precomputed version's hint;
         /// <see cref="SlingshotRegions.Shelves"/> the view plane over the table (its left and right the table's ends, its bottom
         /// the view plane's V = 0, its top the sky kept clear), <see cref="SlingshotRegions.Planks"/> the table's front band (its
         /// top on V = 0), <see cref="SlingshotRegions.Cell"/> the pixels a cell; and on the page's bottom line
@@ -111,7 +147,7 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static SlingshotRegions Page(Box safe, float u)
         {
-            SlingshotRegions r = SlingshotLook.Page(safe, u);
+            SlingshotRegions r = Header(SlingshotLook.Page(safe, u), safe, u);
             float areaTop = r.Acorns.Bottom + (12f * u);
             float stand = r.Hint.Top - (4f * u);
             float room = Math.Max(1f, stand - areaTop);
@@ -136,6 +172,61 @@ namespace Bloomlings.Client.UI.Design
             float pouch = left + (PouchX * cell);
             Box sling = new Box(pouch - (slingW / 2f), stand - slingH, pouch + (slingW / 2f), stand);
             return r with { Shelves = shelves, Planks = new[] { planks }, Cell = cell, Hero = hero, Reward = reward, Sling = sling };
+        }
+
+        /// <summary>
+        /// The header's sizes in reference units (the owner's word of 2026-12-14: "instead of the back button, info and close;
+        /// the logo bigger; the progress bar at the top"): the side margin, the gap over it, the round buttons, the logo's height
+        /// (about 1.5 times the old title place's logo on a 1080 px page) and its gap to the buttons, the timer pill and how much
+        /// of the logo's height it rises over the logo's foot, the bar's side margin, height and gaps, and the acorns' pill.
+        /// </summary>
+        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 210f, LogoGap = 16f,
+            TimerWidth = 210f, TimerHeight = 56f, TimerOverLogo = 0.1f, BarSide = 30f, BarHeight = 120f, BarGap = 8f,
+            AcornsGap = 6f, AcornsHeight = 84f;
+
+        /// <summary>
+        /// Slingshot+'s header over the precomputed page's regions: the info button at the top left (<see cref="SlingshotRegions.Info"/>),
+        /// the close at the top right (<see cref="SlingshotRegions.Back"/>, which does what back did), the owner's logo between
+        /// them (<see cref="SlingshotRegions.Title"/>, its aspect <see cref="SlingshotScenePictures.LogoAspect"/>, as tall as
+        /// <see cref="LogoHeight"/> unless the room between the buttons is narrower), the timer's pill centred under it a little
+        /// over its foot, the checkpoints' progress bar under that (<see cref="SlingshotRegions.Bar"/>, <see cref="Progress"/>)
+        /// and the acorns left and the test button under the bar.
+        /// </summary>
+        private static SlingshotRegions Header(SlingshotRegions r, Box safe, float u)
+        {
+            float top = safe.Top + (HeaderTop * u), side = HeaderSide * u, button = ButtonSize * u;
+            Box info = new Box(safe.Left + side, top, safe.Left + side + button, top + button);
+            Box close = new Box(safe.Right - side - button, top, safe.Right - side, top + button);
+            float room = close.Left - info.Right - (2f * LogoGap * u);
+            float logoH = Math.Min(LogoHeight * u, room / SlingshotScenePictures.LogoAspect);
+            float logoW = logoH * SlingshotScenePictures.LogoAspect;
+            float logoTop = safe.Top + (Math.Max(0f, HeaderTop - 6f) * u);
+            Box logo = new Box(safe.CenterX - (logoW / 2f), logoTop, safe.CenterX + (logoW / 2f), logoTop + logoH);
+            float timerTop = logo.Bottom - (logoH * TimerOverLogo);
+            Box timer = new Box(safe.CenterX - (TimerWidth * u / 2f), timerTop, safe.CenterX + (TimerWidth * u / 2f), timerTop + (TimerHeight * u));
+            float barTop = timer.Bottom + (BarGap * u);
+            Box bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + (BarHeight * u));
+            float w = safe.Width, acornsTop = bar.Bottom + (AcornsGap * u);
+            Box acorns = new Box(safe.Left + side, acornsTop, safe.Left + side + (w * 0.26f), acornsTop + (AcornsHeight * u));
+            Box test = new Box(safe.Right - side - (w * 0.36f), acorns.Top + (6f * u), safe.Right - side, acorns.Bottom - (6f * u));
+            return r with { Back = close, Info = info, Title = logo, Timer = timer, Bar = bar, Acorns = acorns, Test = test };
+        }
+
+        /// <summary>The progress bar's channel height, a booster checkpoint's size and the check on a reached one, as shares of the bar's height (the chest fills it).</summary>
+        public const float ChannelShare = 0.52f, CheckpointShare = 0.74f, CheckShare = 0.4f;
+
+        /// <summary>
+        /// The parts of the progress bar <paramref name="bar"/>: the chest filling its height at its right end, the channel from
+        /// the bar's start to under the chest's middle, the fill's well inside it, and the places along the bar from the well's
+        /// start (0) to the chest's middle (1) (<see cref="SlingshotPhysicsCheckpoints.At"/>).
+        /// </summary>
+        public static SlingshotProgressParts Progress(Box bar)
+        {
+            float h = bar.Height, channelH = h * ChannelShare;
+            Box chest = new Box(bar.Right - h, bar.Top, bar.Right, bar.Bottom);
+            Box channel = new Box(bar.Left, bar.CenterY - (channelH / 2f), chest.CenterX + (h * 0.2f), bar.CenterY + (channelH / 2f));
+            Box well = UiRaster.ProgressWell(channel);
+            return new SlingshotProgressParts(channel, well, chest, h * CheckpointShare, well.Left, chest.CenterX);
         }
 
         /// <summary>The viewport of the scene: the view plane's origin (the table's left end on V = 0) and the pixels a cell.</summary>
