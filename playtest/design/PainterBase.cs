@@ -420,7 +420,9 @@ namespace Bloomlings.Playtest.Design
 
             if (name.StartsWith(DecorPrefix, StringComparison.Ordinal))
             {
-                return "decor/" + name.Substring(DecorPrefix.Length) + ".png";
+                // A PNG by its name alone; a JPEG (Slingshot+'s opaque background) by its name with the extension.
+                string file = name.Substring(DecorPrefix.Length);
+                return "decor/" + file + (file.EndsWith(".jpg", StringComparison.Ordinal) ? string.Empty : ".png");
             }
 
             if (name.StartsWith(HeroMotionPrefix, StringComparison.Ordinal))

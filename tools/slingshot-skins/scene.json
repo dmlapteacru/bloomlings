@@ -1,0 +1,253 @@
+{
+ "note": "Written by tools/slingshot-skins/prepare_scene.py; the kit reads the same numbers (SlingshotScenePictures).",
+ "physics": {
+  "pitch": 0.28,
+  "tableWidth": 6.6,
+  "tableDepth": 2.2,
+  "floorY": -2.6,
+  "legFrontZ": -1.0
+ },
+ "canvas": {
+  "width": 1184,
+  "height": 518,
+  "cell": 160,
+  "u0": -0.4,
+  "v0": 0.404,
+  "overhang": 0.08,
+  "cloth": "uniform",
+  "taper": 1.0
+ },
+ "tables": [
+  {
+   "picture": "slingshot-table-yellow",
+   "source": "tools/slingshot-skins/source/scene/table-yellow-gingham.png",
+   "sourceSha256": "806b48dd7277c4f7ea1b1a05d7376a53f2ce9354794ec0aeaa4dd8fdf1dbe1b6",
+   "measured": {
+    "yBack": 489,
+    "yFront": 600,
+    "legsTop": 897,
+    "floor": 1092,
+    "fitError": 0.8,
+    "widthBack": 890.02,
+    "widthFront": 1076.58,
+    "feet": [
+     [
+      110,
+      219
+     ],
+     [
+      900,
+      1010
+     ]
+    ]
+   },
+   "sideLines": {
+    "left": [
+     -0.85564,
+     536.21
+    ],
+    "right": [
+     0.82511,
+     604.34
+    ]
+   },
+   "droppedNoisePixels": 17066,
+   "fitted": {
+    "legsTop": 351,
+    "clothScale": 0.8,
+    "legScale": 0.8,
+    "topScale": 0.901,
+    "legLeft": [
+     0.467,
+     1.158
+    ],
+    "legRight": [
+     5.428,
+     6.125
+    ]
+   },
+   "sha256": "f1a29b48fa133289f53048afd32db602d40ab0ed0b14e26b992610afe94091a9",
+   "bytes": 421030
+  },
+  {
+   "picture": "slingshot-table-red",
+   "source": "tools/slingshot-skins/source/scene/table-red-gingham.png",
+   "sourceSha256": "7830731ddf733e43ef9dfb808d312d5933aa131d5e1edbc0560128c410480789",
+   "measured": {
+    "yBack": 497,
+    "yFront": 645,
+    "legsTop": 864,
+    "floor": 1121,
+    "fitError": 1.29,
+    "widthBack": 836.04,
+    "widthFront": 1081.02,
+    "feet": [
+     [
+      88,
+      189
+     ],
+     [
+      927,
+      1030
+     ]
+    ]
+   },
+   "sideLines": {
+    "left": [
+     -0.82451,
+     551.54
+    ],
+    "right": [
+     0.83074,
+     564.93
+    ]
+   },
+   "droppedNoisePixels": 5476,
+   "fitted": {
+    "legsTop": 295,
+    "clothScale": 0.83,
+    "legScale": 0.83,
+    "topScale": 0.679,
+    "legLeft": [
+     0.347,
+     0.985
+    ],
+    "legRight": [
+     5.593,
+     6.244
+    ]
+   },
+   "sha256": "a1611ea3468d6b7c3b4d155bfabd92580eb88fae1afe903b1462e820221154ee",
+   "bytes": 460764
+  },
+  {
+   "picture": "slingshot-table-pink",
+   "source": "tools/slingshot-skins/source/scene/table-pink-dots.png",
+   "sourceSha256": "88608d61db8cf17890339edad080d5711efb0f0c32cacf34fb42242e798da150",
+   "measured": {
+    "yBack": 442,
+    "yFront": 590,
+    "legsTop": 851,
+    "floor": 1117,
+    "fitError": 1.33,
+    "widthBack": 836.66,
+    "widthFront": 1105.73,
+    "feet": [
+     [
+      85,
+      183
+     ],
+     [
+      933,
+      1032
+     ]
+    ]
+   },
+   "sideLines": {
+    "left": [
+     -0.90777,
+     543.79
+    ],
+    "right": [
+     0.91027,
+     576.88
+    ]
+   },
+   "droppedNoisePixels": 16687,
+   "fitted": {
+    "legsTop": 309,
+    "clothScale": 0.767,
+    "legScale": 0.767,
+    "topScale": 0.694,
+    "legLeft": [
+     0.389,
+     0.995
+    ],
+    "legRight": [
+     5.574,
+     6.185
+    ]
+   },
+   "sha256": "ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7",
+   "bytes": 440134
+  },
+  {
+   "picture": "slingshot-table-blue",
+   "source": "tools/slingshot-skins/source/scene/table-blue-stripes.png",
+   "sourceSha256": "51c2a992e950031226e0d81daa157ae5d40444b2f53703340108fb85aa17d425",
+   "measured": {
+    "yBack": 495,
+    "yFront": 650,
+    "legsTop": 877,
+    "floor": 1112,
+    "fitError": 2.26,
+    "widthBack": 868.48,
+    "widthFront": 1078.25,
+    "feet": [
+     [
+      96,
+      197
+     ],
+     [
+      922,
+      1024
+     ]
+    ]
+   },
+   "sideLines": {
+    "left": [
+     -0.67961,
+     463.86
+    ],
+    "right": [
+     0.67376,
+     662.42
+    ]
+   },
+   "droppedNoisePixels": 10801,
+   "fitted": {
+    "legsTop": 307,
+    "clothScale": 0.853,
+    "legScale": 0.853,
+    "topScale": 0.646,
+    "legLeft": [
+     0.383,
+     1.023
+    ],
+    "legRight": [
+     5.562,
+     6.207
+    ]
+   },
+   "sha256": "01230d7ffe729c45f794082044d7ae35cd69e8b545b61b1330dfd649140d487a",
+   "bytes": 411676
+  }
+ ],
+ "background": {
+  "picture": "slingshot-background.jpg",
+  "source": "tools/slingshot-skins/source/scene/background-spring-fair.png",
+  "sourceSha256": "c4a613f4154d85136c17e50bd107d89ab449a3d72082278fa0ef98a0a3172128",
+  "width": 941,
+  "height": 1672,
+  "lawnRow": 880,
+  "groundRow": 1260,
+  "sha256": "29d06a1dd232f3eaec91ee0301a45afe431bcb596f7726ee4b292c38579b3386",
+  "bytes": 307680
+ },
+ "logo": {
+  "picture": "slingshot-logo.png",
+  "source": "tools/slingshot-skins/source/scene/slingshot-logo.png",
+  "sourceSha256": "8398077c2f57c31c33c54e4e4661223f72b17400049aeac290744bc4fc4bcb9f",
+  "crop": [
+   243,
+   9,
+   1951,
+   714
+  ],
+  "width": 768,
+  "height": 317,
+  "droppedNoisePixels": 17266,
+  "sha256": "80b4969b216f7946a6595c7d496fae1e11ec6b4b9b46d9c287edff924e0c00cd",
+  "bytes": 330462
+ }
+}

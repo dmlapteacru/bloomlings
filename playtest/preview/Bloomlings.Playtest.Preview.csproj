@@ -87,6 +87,8 @@
     <EmbeddedResource Include="../../client/Assets/Bloomlings/Art/Icons/Resources/Icons/*.png" LogicalName="icons/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../client/Assets/Bloomlings/Art/Badges/Resources/Badges/*.png" LogicalName="badges/%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/*.png" LogicalName="decor/%(Filename)%(Extension)" />
+    <!-- Slingshot+'s opaque background (slingshot-background.jpg), found by its name with the extension. -->
+    <EmbeddedResource Include="../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/*.jpg" LogicalName="decor/%(Filename)%(Extension)" />
     <!-- The numbers of the owner's animation of Twig with his slingshot beside its frames (twig-sling.json, TwigSlingAnimation), when present. -->
     <EmbeddedResource Include="../../client/Assets/Bloomlings/Art/Decor/Resources/Decor/*.json" LogicalName="decor/%(Filename)%(Extension)" />
     <!-- The owner's Scene Album scenes (spec 007), embedded without the extension as the backgrounds. -->

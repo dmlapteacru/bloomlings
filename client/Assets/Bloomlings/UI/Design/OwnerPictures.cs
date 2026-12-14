@@ -96,6 +96,29 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A frame of Twig's slingshot animation: <c>twig-sling.00</c>, <c>twig-sling.01</c>, … (two digits, from 0).</summary>
         public static string TwigSlingFrame(int index) => TwigSling + "." + index.ToString("00", System.Globalization.CultureInfo.InvariantCulture);
 
+        /// <summary>
+        /// The owner's spring-fair background of Slingshot+'s page (2026-12-14; <see cref="SlingshotScenePictures"/>), in the
+        /// Decor folder as an opaque JPEG (<c>slingshot-background.jpg</c>, its extension named by
+        /// <see cref="SlingshotBackgroundFile"/>): the drawn garden stands in while it is missing.
+        /// </summary>
+        public const string SlingshotBackground = "slingshot-background";
+
+        /// <summary>The background's file name in the Decor folder (a JPEG, unlike the folder's other pictures).</summary>
+        public const string SlingshotBackgroundFile = SlingshotBackground + ".jpg";
+
+        /// <summary>The owner's "Twig's Slingshot" logo (2026-12-14), in the Decor folder: the page's title, the wooden sign standing in.</summary>
+        public const string SlingshotLogo = "slingshot-logo";
+
+        /// <summary>
+        /// The owner's four tables with their tablecloths (2026-12-14), fitted to the physics table by
+        /// <c>tools/slingshot-skins/prepare_scene.py</c>, in the Decor folder: <c>slingshot-table-yellow</c>, <c>-red</c>,
+        /// <c>-pink</c> and <c>-blue</c> (<see cref="SlingshotScenePictures.Tables"/>). The drawn table stands in while one is missing.
+        /// </summary>
+        public const string SlingshotTablePrefix = "slingshot-table-";
+
+        /// <summary>A table picture by its cloth: <c>slingshot-table-yellow</c>, …</summary>
+        public static string SlingshotTable(string cloth) => SlingshotTablePrefix + cloth;
+
         /// <summary>The booster ids with an icon picture (D1 to D4).</summary>
         public static readonly string[] Boosters = { "extra_slot", "shuffle", "return", "bloom_burst" };
 
@@ -182,6 +205,9 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith("promo-noads-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.NoAds),
             _ when picture.StartsWith("promo-daily-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.Daily),
             _ when picture.StartsWith(TwigSling + ".", System.StringComparison.Ordinal) => "ui.minigame.twig",
+            SlingshotBackground => "ui.minigame.ground",
+            SlingshotLogo => "ui.minigame.logo",
+            _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };
 

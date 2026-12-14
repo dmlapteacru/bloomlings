@@ -57,6 +57,84 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>
+        /// The tags of the owner's table picture's order proxies (<see cref="AddTablePicture"/>): its top, its front-left and
+        /// front-right legs (each drawn as a slice of the picture), and the apron and back legs (drawn as nothing).
+        /// </summary>
+        public const int PictureTop = 7, PictureLeftLeg = 8, PictureRightLeg = 9, PictureHidden = 10;
+
+        private const int TableTags = (1 << TableTop) | (1 << TableApron) | (1 << TableLeg) | (1 << PictureTop) | (1 << PictureLeftLeg) | (1 << PictureRightLeg) | (1 << PictureHidden);
+
+        /// <summary>
+        /// The physics table as the order proxies of the owner's table picture (<see cref="SlingshotScenePictures"/>): the same
+        /// top and apron as <see cref="AddTable"/>, its front legs under the picture's front legs (their feet across the table,
+        /// from <see cref="SlingshotScenePictures.LegFrontZ"/> back) and the back legs behind them. Nothing of it is painted:
+        /// <see cref="Paint"/> draws the picture's slices at the top's and the front legs' turns instead (by their tags,
+        /// <see cref="PictureTop"/>, <see cref="PictureLeftLeg"/>, <see cref="PictureRightLeg"/>).
+        /// </summary>
+        public static void AddTablePicture(VolumeRenderer r, SlingshotTablePicture table)
+        {
+            float thick = PhysicsView.TableThickness, width = PhysicsView.TableWidth, depth = PhysicsView.TableDepth;
+            VolumeSkin skin = new VolumeSkin(WoodFront, C.WoodLight, C.WoodDark, WoodOutline);
+            r.AddSolid(new VolumeSolid(PhysicsPartShape.Box, width / 2f, -thick / 2f, 0f, width, thick, depth, PhysicsRotation.Identity, skin, PictureTop, shadow: VolumeShadow.Catches));
+            float apronTop = -thick, legTop = apronTop - ApronHeight;
+            r.AddSolid(new VolumeSolid(PhysicsPartShape.Box, width / 2f, apronTop - (ApronHeight / 2f), 0f, width - (2f * LegInsetX), ApronHeight, depth - (2f * LegInsetZ), PhysicsRotation.Identity, skin, PictureHidden));
+            float height = legTop - PhysicsView.FloorY;
+            const float LegDepth = SlingshotScenePictures.LegDepth;
+            for (int i = 0; i < 4; i++)
+            {
+                (float from, float to) = (i & 1) == 0 ? table.LeftLeg : table.RightLeg;
+                float z = (i & 2) == 0 ? SlingshotScenePictures.LegFrontZ + (LegDepth / 2f) : -SlingshotScenePictures.LegFrontZ - (LegDepth / 2f);
+                int tag = (i & 2) != 0 ? PictureHidden : (i & 1) == 0 ? PictureLeftLeg : PictureRightLeg;
+                r.AddSolid(new VolumeSolid(PhysicsPartShape.Box, (from + to) / 2f, PhysicsView.FloorY + (height / 2f), z, to - from, height, LegDepth, PhysicsRotation.Identity, skin, tag));
+            }
+        }
+
+        /// <summary>
+        /// The owner's table picture drawn at its proxies' turns in a draw list (<see cref="AddTablePicture"/>): the picture's
+        /// name in the painter and its slice lines.
+        /// </summary>
+        public readonly struct TablePicture
+        {
+            public TablePicture(string name, SlingshotTablePicture table)
+            {
+                Name = name;
+                Table = table;
+            }
+
+            public string Name { get; }
+
+            public SlingshotTablePicture Table { get; }
+        }
+
+        /// <summary>
+        /// One slice of the owner's table picture where its proxy stands in the order: the top with its cloth and apron at the
+        /// top's turn, the left and right legs at the front legs'; nothing for the apron and the back legs. The slice comes
+        /// from the stored picture's own pixels (the APK may keep it smaller than made).
+        /// </summary>
+        private static void TableSlice(IPainter p, TablePicture table, int tag, VolumeViewport view)
+        {
+            SlingshotScenePictures.Slice slice;
+            switch (tag)
+            {
+                case PictureTop:
+                    slice = SlingshotScenePictures.Slice.Top;
+                    break;
+                case PictureLeftLeg:
+                    slice = SlingshotScenePictures.Slice.LeftLegs;
+                    break;
+                case PictureRightLeg:
+                    slice = SlingshotScenePictures.Slice.RightLegs;
+                    break;
+                default:
+                    return;
+            }
+
+            (int w, int h) = p.SpriteSize(table.Name) ?? (SlingshotScenePictures.CanvasWidth, SlingshotScenePictures.CanvasHeight);
+            Box source = SlingshotScenePictures.Scaled(SlingshotScenePictures.Source(table.Table, slice), w, h);
+            p.SpritePart(table.Name, source, SlingshotScenePictures.Place(table.Table, slice, view));
+        }
+
         /// <summary>The acorn as a small volume: its nut (casting a blob shadow on the table), its scaly cap and its stem, <paramref name="size"/> cells across, turned.</summary>
         public static void AddAcorn(VolumeRenderer r, float x, float y, float z, float size, PhysicsRotation turn, float alpha = 1f)
         {
@@ -92,8 +170,12 @@ namespace Bloomlings.Playtest.Design
         [ThreadStatic]
         private static float[]? s_screen;
 
-        /// <summary>Paints a draw list, its view-plane cells mapped to pixels by <paramref name="view"/>, and marks the asset slots it drew.</summary>
-        public static void Paint(IPainter p, VolumeDrawList list, VolumeViewport view)
+        /// <summary>
+        /// Paints a draw list, its view-plane cells mapped to pixels by <paramref name="view"/>, and marks the asset slots it
+        /// drew. With <paramref name="table"/> the table's solids (<see cref="AddTablePicture"/>) are not painted: the owner's
+        /// table picture's slices are drawn at their turns instead (the blob shadows on its top still are).
+        /// </summary>
+        public static void Paint(IPainter p, VolumeDrawList list, VolumeViewport view, TablePicture? table = null)
         {
             int floats = list.PointCount * 2;
             float[] screen = s_screen != null && s_screen.Length >= floats ? s_screen : (s_screen = new float[Math.Max(8192, floats * 2)]);
@@ -104,9 +186,22 @@ namespace Bloomlings.Playtest.Design
                 screen[i + 1] = view.OriginY - (points[i + 1] * view.Scale);
             }
 
+            int sliced = -1;
             for (int c = 0; c < list.Count; c++)
             {
                 VolumeCommand command = list[c];
+                // A free solid's commands carry its tag (an item's, its part): the picture's proxies are drawn as its slices.
+                if (table is { } picture && command.Item < 0 && command.Role != VolumeRole.Shadow && command.Part >= PictureTop && command.Part <= PictureHidden)
+                {
+                    if (command.Node != sliced)
+                    {
+                        sliced = command.Node;
+                        TableSlice(p, picture, command.Part, view);
+                    }
+
+                    continue;
+                }
+
                 float width = Math.Max(1f, command.Width * view.Scale);
                 switch (command.Op)
                 {
@@ -136,7 +231,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            if ((list.Tags & ((1 << TableTop) | (1 << TableApron) | (1 << TableLeg))) != 0)
+            if ((list.Tags & TableTags) != 0)
             {
                 p.Mark("ui.minigame.table");
             }
