@@ -70,6 +70,19 @@ namespace Bloomlings.Client.Tests
         /// <summary>How far above the table a thing's lowest corner may rise while it tips or slides (cells): more is a jump.</summary>
         private const float NoJump = 0.12f;
 
+        /// <summary>
+        /// Whether the world point (x, y, z) lies in an item's turned box (its upright box round its middle), give or take
+        /// <paramref name="pad"/> (a watering can's spout ends a little past its box's corner).
+        /// </summary>
+        private static bool InBox(PhysicsItem item, float x, float y, float z, float pad = 0.08f)
+        {
+            // Into the item's frame: the inverse turn is the conjugate.
+            PhysicsRotation r = item.Rotation;
+            var back = new PhysicsRotation(-r.X, -r.Y, -r.Z, r.W);
+            (float lx, float ly, float lz) = back.Rotate(x - item.X, y - item.Y, z - item.Z);
+            return Math.Abs(lx) <= (item.Width / 2f) + pad && Math.Abs(ly) <= (item.Height / 2f) + pad && Math.Abs(lz) <= (item.Depth / 2f) + pad;
+        }
+
         [Test]
         public void TheSameShots_GiveTheSameTable_BitForBit()
         {
@@ -385,6 +398,96 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheStrike_OnlyEverFindsAPointOnWhatItHits_EvenWhereItsLineGrazesAnEdge()
+        {
+            // Jitter2's cast (GJK) also says "hit" when it gives up on a line that only grazes a solid, with its point millions of
+            // cells off (the review of 2026-12-14): the slab's end and its front edge on the first table were such misses, and a
+            // shot there flung the whole table. The page's tap reaches for a point within 0.3 cells of an outline, so it seeks out
+            // exactly those grazing lines: every point a strike finds, on a grid over each table and on rings round its items'
+            // edges, lies on the item it names.
+            using (var first = new SlingshotPhysicsGame(PhysicsItems.Stages, 0))
+            {
+                foreach ((float u, float v) in new[] { (0.24f, 1.32f), (3.43f, 0.87f) })
+                {
+                    if (first.ItemAt(u, v) is { } hit)
+                    {
+                        Assert.That(InBox(hit.Item, hit.X, hit.Y, hit.Z), Is.True, "(" + u + ", " + v + ") names " + hit.Item.Kind + " at (" + hit.X + ", " + hit.Y + ", " + hit.Z + ")");
+                    }
+                }
+            }
+
+            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, s);
+                var points = new List<(float U, float V)>();
+                for (float u = -0.5f; u <= PhysicsView.TableWidth + 0.5f; u += 0.05f)
+                {
+                    for (float v = -0.8f; v <= 4.6f; v += 0.1f)
+                    {
+                        points.Add((u, v));
+                    }
+                }
+
+                // Rings round the corners of every item's outline on the page, as the page's tap tries them.
+                foreach (PhysicsItem item in game.Items)
+                {
+                    foreach ((float fu, float fv) in new[] { (-1f, -1f), (-1f, 1f), (1f, -1f), (1f, 1f), (0f, 1f), (-1f, 0f), (1f, 0f), (0f, -1f) })
+                    {
+                        (float cu, float cv, _) = PhysicsView.Project(item.X + (fu * item.Width / 2f), item.Y + (fv * item.Height / 2f), item.Z - (item.Depth / 2f));
+                        for (int ring = 1; ring <= 3; ring++)
+                        {
+                            for (int k = 0; k < 12; k++)
+                            {
+                                double a = 2.0 * Math.PI * k / 12;
+                                points.Add((cu + (0.1f * ring * (float)Math.Cos(a)), cv + (0.1f * ring * (float)Math.Sin(a))));
+                            }
+                        }
+                    }
+                }
+
+                foreach ((float u, float v) in points)
+                {
+                    if (game.ItemAt(u, v) is { } hit)
+                    {
+                        Assert.That(InBox(hit.Item, hit.X, hit.Y, hit.Z), Is.True, "stage " + (s + 1) + ": (" + u.ToString("R") + ", " + v.ToString("R") + ") names " + hit.Item.Kind + " at (" + hit.X + ", " + hit.Y + ", " + hit.Z + ")");
+                        (float hu, float hv, _) = PhysicsView.Project(hit.X, hit.Y, hit.Z);
+                        Assert.That(Math.Abs(hu - u) < 1e-3f && Math.Abs(hv - v) < 1e-3f, Is.True, "stage " + (s + 1) + ": the point lies on the line through (" + u + ", " + v + ")");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void AnAimOrAClock_ThatIsNoNumber_MovesNothing()
+        {
+            using var game = new SlingshotPhysicsGame();
+            string before = State(game);
+            foreach (float bad in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
+            {
+                Assert.That(game.ItemAt(bad, 1f), Is.Null);
+                Assert.That(game.ItemAt(Mid, bad), Is.Null);
+                Assert.That(game.FireAt(bad, 1f), Is.False);
+                Assert.That(game.FireAt(Mid, bad), Is.False);
+            }
+
+            Assert.That((game.Acorns, game.Busy, State(game)), Is.EqualTo((SlingshotGame.StartAcorns, false, before)), "no acorn spent, nothing moved");
+
+            // A NaN or an endless frame neither stops nor breaks the clock: the shot plays on and ends.
+            (float u, float v) = SlingshotPhysicsBot.Simple(game);
+            Assert.That(game.FireAt(u, v), Is.True);
+            game.Advance(float.NaN);
+            game.Advance(float.PositiveInfinity);
+            Assert.That(float.IsFinite(game.Time), Is.True);
+            for (int i = 0; i < 2000 && game.Busy; i++)
+            {
+                game.Advance(1f / 60f);
+            }
+
+            Assert.That(game.Busy, Is.False, "the shot ends");
+            Assert.That(game.Steps, Is.GreaterThan(0));
+        }
+
+        [Test]
         public void ATallThing_StruckHigh_GoesOverBackwards_OffTheBackOfTheTable_WithoutJumping()
         {
             // The owner's word of 2026-12-14: "when I shoot the boot it jumps sideways instead of tilting backwards". A boot and a
@@ -566,7 +669,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryShot_EndsWithinItsCap_WithEverythingStill()
         {
-            int cap = (int)Math.Ceiling((SlingshotPhysicsGame.FlightSeconds + SlingshotPhysicsGame.HardCapSeconds) / SlingshotPhysicsGame.Step) + 2;
+            int cap = (int)Math.Ceiling((SlingshotPhysicsGame.FlightSeconds + SlingshotPhysicsGame.FallCapSeconds) / SlingshotPhysicsGame.Step) + 2;
             var random = new Random(11);
             var game = new SlingshotPhysicsGame();
             for (int shot = 0; shot < 120; shot++)
@@ -601,6 +704,33 @@ namespace Bloomlings.Client.Tests
             }
 
             game.Dispose();
+        }
+
+        [Test]
+        public void NoShot_FreezesAThing_OnItsWayOffTheTable()
+        {
+            // The review of 2026-12-14: the casual bot's first shot on the first table ran into the hard cap with a jar still
+            // falling past the back edge, and the cap froze it in the air (with the slab hanging over the edge), there for good.
+            // After one, two or three shots of the casual bot on every table, everything left is held up: woken and let run on,
+            // nothing drops (a thing frozen on its way off drops to the floor); and no shot is longer than its fall's cap.
+            int cap = (int)Math.Ceiling((SlingshotPhysicsGame.FlightSeconds + SlingshotPhysicsGame.FallCapSeconds) / SlingshotPhysicsGame.Step) + 2;
+            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                for (int seed = 0; seed < 3; seed++)
+                {
+                    var random = new Random((7 * 31) + seed);
+                    using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, s);
+                    for (int shot = 0; shot <= seed && !game.StageCleared; shot++)
+                    {
+                        (float u, float v) = SlingshotPhysicsBot.Casual(game, random);
+                        int before = game.Steps;
+                        Shoot(game, (u, v));
+                        Assert.That(game.Steps - before, Is.LessThanOrEqualTo(cap), "stage " + (s + 1) + ", seed " + seed + ", shot " + shot);
+                    }
+
+                    Assert.That(game.DropWhenWoken(1.5f), Is.LessThan(1f), "stage " + (s + 1) + ", seed " + seed + ": nothing was left hanging in the air");
+                }
+            }
         }
 
         [Test]
@@ -640,9 +770,9 @@ namespace Bloomlings.Client.Tests
 
         /// <summary>
         /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six big central structures of 13 to 15 things nearly as
-        /// wide as the table of 6.6 cells: simple 3, 3, 3, 4, 5, 5 = 23; greedy 16; the casual bot 41.0 over the test's four
-        /// seeds, 41.3 over forty, 6.1 to 7.3 a stage): the simple bot's total, one stage's most for it, and the casual bot's mean
-        /// total over the test's four seeds.
+        /// wide as the table of 6.6 cells, with no shot freezing a thing on its way off: simple 3, 3, 3, 4, 4, 5 = 22; greedy 16;
+        /// the casual bot 44.0 over the test's four seeds, 41.5 over forty, 6.2 to 7.4 a stage): the simple bot's total, one
+        /// stage's most for it, and the casual bot's mean total over the test's four seeds.
         /// Physics is chaotic, so the bounds leave room; the starting 25 acorns carry a new player through about three and a half
         /// of the six tables, the test button's 10 the rest of the way in two or three presses.
         /// </summary>
