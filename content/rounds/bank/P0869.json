@@ -5,10 +5,10 @@
  "searched": [],
  "tune": {
   "Hard|repair+latch+cells|Hard": {
-   "t": 0.23,
-   "cols": 4,
-   "offset": -1.65,
-   "quick": 0.475,
+   "t": 0.85,
+   "cols": 5,
+   "offset": -3.23,
+   "quick": 0.25,
    "at": "2026-12-14"
   }
  }
