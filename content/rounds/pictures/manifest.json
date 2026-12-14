@@ -8897,7 +8897,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "usedBy": null
+   "usedBy": "L0248"
   },
   {
    "id": "P0860",
@@ -10516,8 +10516,7 @@
    "colours": 9,
    "status": "approved",
    "batch": "packs-0833-1082",
-   "note": null,
-   "usedBy": "L0248"
+   "note": null
   },
   {
    "id": "P0950",

@@ -3,7 +3,7 @@
   201,
   250
  ],
- "created": "2026-12-14T01:06:17.206Z",
+ "created": "2026-12-14T01:30:34.178Z",
  "positions": [
   {
    "level": 201,
@@ -211,8 +211,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0857"
   },
   {
    "level": 209,
@@ -323,8 +323,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0913"
   },
   {
    "level": 213,
@@ -491,8 +491,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0846"
   },
   {
    "level": 219,
@@ -547,8 +547,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0218"
   },
   {
    "level": 221,
@@ -687,8 +687,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0938"
   },
   {
    "level": 226,
@@ -1051,8 +1051,8 @@
     ],
     "compact": true
    },
-   "placed": false,
-   "picture": null
+   "placed": true,
+   "picture": "P0926"
   },
   {
    "level": 239,
@@ -1331,8 +1331,8 @@
     ],
     "compact": true
    },
-   "placed": true,
-   "picture": "P0949"
+   "placed": false,
+   "picture": null
   },
   {
    "level": 249,
@@ -1392,12 +1392,7 @@
   }
  ],
  "open": [
-  208,
-  212,
-  218,
-  220,
-  225,
-  238,
+  248,
   250
  ],
  "blockers": [],
@@ -1950,31 +1945,30 @@
   "sides": {}
  },
  "need": {
-  "Normal": 4,
-  "Hard": 1,
-  "Super Hard": 2,
+  "Normal": 1,
+  "Hard": 0,
+  "Super Hard": 1,
   "intro": 0,
   "bridge": 0
  },
  "supply": {
-  "pictures": 214,
-  "strong": 28,
+  "pictures": 209,
+  "strong": 26,
   "stream": 0,
   "bank": {
    "знакомство: hidden": 16,
-   "Normal": 119,
+   "Normal": 152,
    "знакомство: cells": 11,
    "знакомство: links": 12,
    "знакомство: latch": 2,
-   "Hard": 4,
-   "Super Hard": 1
+   "Hard": 4
   },
   "packs": {
    "owner-0004-0008": 1,
    "owner-0010": 1,
    "batch-0011": 13,
    "batch-0061": 11,
-   "batch-0168-C": 3,
+   "batch-0168-C": 2,
    "batch-0168-D": 1,
    "packs-0268-0467 · 50 новых невозможных предметов и миров — 2026-11-01": 4,
    "packs-0268-0467 · Праздники и карнавал": 2,
@@ -1984,17 +1978,15 @@
    "packs-0268-0467 · Ретрофутуризм": 3,
    "packs-0268-0467 · Путешествия и походы": 2,
    "packs-0268-0467 · Новые герои игр": 1,
-   "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01": 90,
+   "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01": 86,
    "packs-1083-1182 · 100 простых читаемых картинок — 2026-11-02": 77
   },
   "latch": {
    "positions": [
-    212,
-    220,
-    225,
+    248,
     250
    ],
-   "pictures": 195
+   "pictures": 190
   },
   "overlay": {}
  },
@@ -2132,9 +2124,6 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
    "P": 31,
-   "relaxed": [
-    "band"
-   ],
    "tried": [
     "P0327",
     "P0062",
@@ -2142,7 +2131,11 @@
     "P0948",
     "P0038"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true,
+   "relaxed": [
+    "band"
+   ]
   },
   {
    "level": 209,
@@ -2208,9 +2201,6 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
    "P": 30,
-   "relaxed": [
-    "band"
-   ],
    "tried": [
     "P0343",
     "P0327",
@@ -2218,7 +2208,11 @@
     "P0055",
     "P0010"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true,
+   "relaxed": [
+    "band"
+   ]
   },
   {
    "level": 213,
@@ -2335,9 +2329,6 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 2,
    "P": 30,
-   "relaxed": [
-    "band"
-   ],
    "tried": [
     "P0096",
     "P0038",
@@ -2346,7 +2337,11 @@
     "P0062",
     "P0948"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true,
+   "relaxed": [
+    "band"
+   ]
   },
   {
    "level": 219,
@@ -2376,11 +2371,12 @@
    "pack": "batch-0168-C",
    "hidden": 6,
    "P": 31,
-   "relaxed": [
-    "band"
-   ],
    "tried": [
     "P0938"
+   ],
+   "placed": true,
+   "relaxed": [
+    "band"
    ]
   },
   {
@@ -2493,12 +2489,13 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 5,
    "P": 24,
-   "relaxed": [
-    "pack"
-   ],
    "tried": [
     "P0048",
     "P0208"
+   ],
+   "placed": true,
+   "relaxed": [
+    "pack"
    ]
   },
   {
@@ -2745,9 +2742,6 @@
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
    "hidden": 3,
    "P": 30,
-   "relaxed": [
-    "band"
-   ],
    "tried": [
     "P0010",
     "P0028",
@@ -2760,7 +2754,11 @@
     "P0940",
     "P0309"
    ],
-   "wantLoss": true
+   "wantLoss": true,
+   "placed": true,
+   "relaxed": [
+    "band"
+   ]
   },
   {
    "level": 239,
@@ -2897,38 +2895,17 @@
    "intro": null,
    "recipe": "repair+latch",
    "slot": "regular",
-   "picture": "P0949",
-   "title": "Зелёный горошек на качелях",
-   "N": 954,
+   "picture": "P0859",
+   "title": "Груша-тележка с урожаем",
+   "N": 1235,
    "band": "800–1200",
    "pack": "packs-0833-1082 · 100 новых картинок основной кампании — 2026-11-01",
-   "hidden": 1,
-   "P": 26,
+   "hidden": 2,
+   "P": 30,
    "tried": [
-    "P0960",
-    "P0299",
-    "P0994",
-    "P1017",
-    "P0035",
-    "P0076",
-    "P0326",
-    "P0396",
-    "P1009",
-    "P0390",
-    "P0934",
-    "P0984",
-    "P0965",
-    "P0950",
-    "P1007",
-    "P1011"
+    "P0035"
    ],
-   "wantLoss": true,
-   "swappedFrom": "P1011",
-   "swaps": 8,
-   "placed": true,
-   "relaxed": [
-    "pack"
-   ]
+   "wantLoss": true
   },
   {
    "level": 249,
@@ -2957,9 +2934,9 @@
  ],
  "assignMissing": [],
  "assignQuota": {
-  "800–1200": 4,
-  "700–900": 1,
-  "400–700": 1,
+  "800–1200": 1,
+  "700–900": 0,
+  "400–700": 0,
   "1200–1500": 0
  },
  "hand": [
