@@ -30,30 +30,41 @@ namespace Bloomlings.Client.Tests
         /// <summary>The tallest a stage may stand (the stage tests' bound), its back row's top at the table's back edge.</summary>
         private const float TallestStage = 4.6f;
 
-        private static IEnumerable<(SlingshotRegions R, Box Safe, bool Phone)> Pages() =>
+        /// <summary>
+        /// The least of a phone's width the table takes: on a tall phone (19.5:9, 21:9) it is fit by width, on 16:9 the scene's
+        /// height clamps it a little (its things still a good deal bigger than on the eight-cell table of before, 2026-12-14).
+        /// </summary>
+        private const float MinPhoneShare = 0.85f;
+
+        private static IEnumerable<(SlingshotRegions R, Box Safe, bool Phone, bool Tall)> Pages() =>
             Shapes.Select(s =>
             {
                 Box safe = ScreenLayout.SafeArea(s.Width, s.Height, s.Insets);
-                return (SlingshotPhysicsLook.Page(safe, DesignTokens.ScaleFor(s.Width, s.Height)), safe, s.Width < s.Height * 0.6f);
+                return (SlingshotPhysicsLook.Page(safe, DesignTokens.ScaleFor(s.Width, s.Height)), safe, s.Width < s.Height * 0.6f, s.Width < s.Height * 0.5f);
             });
 
         [Test]
         public void TheWholeTable_SpansThePagesWidth_OnEveryPhone()
         {
-            foreach ((SlingshotRegions r, Box safe, bool phone) in Pages())
+            foreach ((SlingshotRegions r, Box safe, bool phone, bool tall) in Pages())
             {
                 string shape = safe.ToString();
                 Assert.That(r.Shelves.Width, Is.EqualTo(r.Cell * SlingshotPhysicsLook.TableWidth).Within(Close), shape);
                 Assert.That(r.Shelves.Left, Is.GreaterThanOrEqualTo(safe.Left), shape + ": the table's left end shows");
                 Assert.That(r.Shelves.Right, Is.LessThanOrEqualTo(safe.Right), shape + ": its right end too");
                 Assert.That(r.Shelves.CenterX, Is.EqualTo(safe.CenterX).Within(Close), shape + ": centred");
-                if (phone)
+                if (tall)
                 {
-                    Assert.That(r.Shelves.Width / safe.Width, Is.EqualTo(SlingshotPhysicsLook.TableShare).Within(Close), shape + ": fit by width on a phone");
+                    Assert.That(r.Shelves.Width / safe.Width, Is.EqualTo(SlingshotPhysicsLook.TableShare).Within(Close), shape + ": fit by width on a tall phone");
                 }
                 else
                 {
                     Assert.That(r.Shelves.Width / safe.Width, Is.LessThanOrEqualTo(SlingshotPhysicsLook.TableShare + Close), shape + ": clamped by height when short");
+                }
+
+                if (phone)
+                {
+                    Assert.That(r.Shelves.Width / safe.Width, Is.GreaterThanOrEqualTo(MinPhoneShare), shape + ": about the whole width on every phone");
                 }
             }
         }
@@ -61,7 +72,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheTallestStage_FitsUnderTheHeader_WithALittleSky()
         {
-            foreach ((SlingshotRegions r, Box safe, _) in Pages())
+            foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
                 (_, float top) = SlingshotPhysicsLook.Project(r, 0f, TallestStage, PhysicsView.Back);
                 Assert.That(top, Is.GreaterThan(r.Acorns.Bottom + (r.Cell * 0.2f)), safe + ": the back row's top stays under the acorns and the test button");
@@ -73,7 +84,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheGround_LiesInFrontOfAndUnderTheTable_AndTheBottomStandsOnTheLawn()
         {
-            foreach ((SlingshotRegions r, Box safe, _) in Pages())
+            foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
                 string shape = safe.ToString();
                 (float horizon, float cx, float cy, float rx, float ry) = SlingshotPhysicsLook.Ground(r);
@@ -101,10 +112,10 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void OneViewport_MapsTheViewPlaneToThePage_AndBack()
         {
-            foreach ((SlingshotRegions r, Box safe, _) in Pages())
+            foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
                 VolumeViewport view = SlingshotPhysicsLook.View(r);
-                foreach ((float u, float v) in new[] { (0f, 0f), (8f, 0f), (4f, 4.6f), (1.3f, -2.7f) })
+                foreach ((float u, float v) in new[] { (0f, 0f), (SlingshotPhysicsLook.TableWidth, 0f), (PhysicsView.Mid, TallestStage), (1.3f, -2.7f) })
                 {
                     (float x, float y) = SlingshotPhysicsLook.ToScreen(r, u, v);
                     Assert.That((view.X(u), view.Y(v)), Is.EqualTo((x, y)).Using<(float, float)>(Near), safe.ToString());
@@ -121,14 +132,14 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void APull_AimsAtAViewPlanePoint_AndTheFingerForAPointAimsAtIt()
         {
-            foreach ((SlingshotRegions r, Box safe, _) in Pages())
+            foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
                 (float ox, float oy) = SlingshotPhysicsLook.Pouch(r);
                 (float sx, float sy) = SlingshotLook.Pouch(r.Sling, 0f);
                 Assert.That(SlingshotPhysicsLook.ToScreen(r, ox, oy), Is.EqualTo((sx, sy)).Using<(float, float)>(Near), "the pull is measured from the pouch on the page");
 
                 // Every point over the table and up to the tallest stage: the finger for it aims back at it, and shoots.
-                for (float tu = 0.2f; tu <= 7.8f; tu += 0.8f)
+                for (float tu = 0.2f; tu <= SlingshotPhysicsLook.TableWidth - 0.2f; tu += 0.8f)
                 {
                     for (float tv = 0f; tv <= TallestStage; tv += 0.5f)
                     {
@@ -164,7 +175,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheAcornsFlight_RunsFromThePouchToTheStrike_InFrontOfTheScene()
         {
-            const float U0 = 4f, V0 = -8f, Depth0 = -6.4f;
+            const float U0 = SlingshotPhysicsLook.PouchX, V0 = -8f, Depth0 = -6.4f;
             (float sx, float sy, float sz) = (2.4f, 1.1f, -0.2f);
             (float x0, float y0, float z0, float scale0) = SlingshotPhysicsLook.Flight(U0, V0, Depth0, sx, sy, sz, 0f);
             (float u, float v, float depth) = PhysicsView.Project(x0, y0, z0);
@@ -184,7 +195,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheSpentAcorn_BouncesOff_AndDropsToTheGroundInFrontOfTheTable_NeverIntoIt()
         {
-            foreach ((float x, float y, float z) in new[] { (2f, 0.4f, 0.2f), (6f, 3.1f, 0.9f), (4f, 0.1f, -1f), (0.5f, 4f, 1.1f) })
+            foreach ((float x, float y, float z) in new[] { (2f, 0.4f, 0.2f), (SlingshotPhysicsLook.TableWidth - 0.6f, 3.1f, 0.9f), (PhysicsView.Mid, 0.1f, -1f), (0.5f, 4f, 1.1f) })
             {
                 (float x0, float y0, float z0, float alpha0, _) = SlingshotPhysicsLook.Spent(x, y, z, 0f);
                 Assert.That((x0, y0, z0), Is.EqualTo((x, y, z)).Using<(float, float, float)>(Near3), "it starts where it struck");
@@ -208,15 +219,15 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void WhatFellBehindTheTable_FadesOutOfSight_AndShowsNoDebris()
         {
-            Assert.That(SlingshotPhysicsLook.Shown(4f, 0.5f, 0.3f), Is.EqualTo(1f), "on the table");
-            Assert.That(SlingshotPhysicsLook.Shown(4f, 0.6f, 1.6f), Is.EqualTo(1f), "going over the back edge, still over the top");
-            Assert.That(SlingshotPhysicsLook.Shown(4f, -0.3f, 1.6f), Is.InRange(0.01f, 0.99f), "sinking behind it");
-            Assert.That(SlingshotPhysicsLook.Shown(4f, -0.8f, 1.6f), Is.EqualTo(0f), "out of sight under its top");
+            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, 0.5f, 0.3f), Is.EqualTo(1f), "on the table");
+            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, 0.6f, 1.6f), Is.EqualTo(1f), "going over the back edge, still over the top");
+            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, -0.3f, 1.6f), Is.InRange(0.01f, 0.99f), "sinking behind it");
+            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, -0.8f, 1.6f), Is.EqualTo(0f), "out of sight under its top");
             Assert.That(SlingshotPhysicsLook.Shown(-0.6f, -1.5f, 1.6f), Is.EqualTo(1f), "beside the table it shows");
-            Assert.That(SlingshotPhysicsLook.Shown(4f, -1.5f, -1.6f), Is.EqualTo(1f), "in front of it too");
+            Assert.That(SlingshotPhysicsLook.Shown(PhysicsView.Mid, -1.5f, -1.6f), Is.EqualTo(1f), "in front of it too");
             Assert.That(SlingshotPhysicsLook.BehindTable(3f, -2.3f, 1.8f), Is.True);
             Assert.That(SlingshotPhysicsLook.BehindTable(3f, -2.3f, -1.8f), Is.False);
-            Assert.That(SlingshotPhysicsLook.BehindTable(8.6f, -2.3f, 1.8f), Is.False);
+            Assert.That(SlingshotPhysicsLook.BehindTable(SlingshotPhysicsLook.TableWidth + 0.6f, -2.3f, 1.8f), Is.False);
             Assert.That(SlingshotPhysicsLook.BehindTable(3f, 0.4f, 1.8f), Is.False, "still over the top");
         }
 

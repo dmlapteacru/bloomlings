@@ -536,6 +536,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private const PhysicsPose LyingX = PhysicsPose.LyingX, Turned = PhysicsPose.Turned;
 
+        /// <summary>The table's middle (x): every stage stands round it (<see cref="PhysicsView.Mid"/>).</summary>
+        private const float Mid = PhysicsView.Mid;
+
         /// <summary>
         /// The structure's row (z): toward the table's back, its deepest pieces (a slab, a keg lying end on) ending at its back
         /// edge, so what a strike or a collapse tips back falls behind the table; and the front row before it.
@@ -544,75 +547,79 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The six stages (the owner's word of 2026-12-14 and the owner's video: big, dense structures right in the middle of the
-        /// table, 3.7 to 4.3 cells tall and 5 to 6 wide): a long mossy slab on two jam jars at the table's back row, things lying
-        /// inside the frame under it, and on it a pyramid of round things lying end on between two stops (jars, cups, tin cans,
-        /// kegs), with upright, lying and turned things round it; a second storey from the third stage on; one thing in the front
-        /// row from the second. One new class a stage (plan §4.6): glass and mossy stone, then porcelain and clay, the first tin
-        /// can, crate and plank, everything that rolls, the boulder, birdhouse, watering can and boot, and all of them together.
-        /// A strike on the slab shoves it back off the jars and everything on it goes over the table's back; a popped jar drops
-        /// one end, the pyramid rolls off the slab and the glass breaks as it lands, the slab crushing what lies under it; what
-        /// never breaks is left to knock off the back. Everything stands still when placed (tools/slingshot-physics has the bots'
-        /// numbers: a new player clears a stage in about six to eight acorns, the first shot on the slab or a jar takes most of it).
+        /// table, 3.7 to 4.3 cells tall and 5.6 to 5.9 wide, nearly as wide as the table): a long mossy slab on two jam jars at the
+        /// table's back row, things lying inside the frame under it, and on it a pyramid of round things lying end on between two
+        /// stops (jars showing their lids, cups, tin cans, kegs), with upright, lying and turned things round it; a second storey
+        /// from the third stage on; one thing in the front row from the second. Every piece stands at an offset from the table's
+        /// middle (<see cref="Mid"/>). One new class a stage (plan §4.6): glass and mossy stone, then porcelain and clay, the
+        /// first tin can, crate and plank, everything that rolls, the boulder, birdhouse, watering can and boot, and all of them
+        /// together. A strike on the slab shoves it back off the jars and everything on it goes over the table's back; a popped
+        /// jar drops one end, the pyramid rolls off the slab and the glass breaks as it lands, the slab crushing what lies under
+        /// it; what never breaks is left to knock off the back. Everything stands still when placed (tools/slingshot-physics has
+        /// the bots' numbers: a new player clears a stage in about six to eight acorns, the first shot on the slab or a jar takes
+        /// most of it).
         /// </summary>
         public static readonly IReadOnlyList<PhysicsStage> Stages = new[]
         {
             // 1. The jam gate (the owner's video): a mossy slab on two jam jars, two bottles lying inside the frame, a pyramid of
-            // six jam jars lying end on between two bottles on the slab. Pop a jar and the slab comes down on the bottles while
-            // the pyramid rolls off and shatters; strike the slab and it all goes over the back.
+            // six jam jars lying end on (their gingham lids to the viewer) between two bottles on the slab and a jar at each of its
+            // ends. Pop a jar and the slab comes down on the bottles while the pyramid rolls off and shatters; strike the slab and
+            // it all goes over the back.
             new PhysicsStage(Pieces(
-                new[] { P(Jar, 1.9f, Back), P(Jar, 6.1f, Back), P(Bottle, 3.25f, Back, LyingX), P(Bottle, 4.75f, Back, LyingX) },
-                new[] { P(Slab, 4f, Back, span: 5f) },
-                Stops(Bottle, Jar, 4f, Back, 3),
-                Pyramid(Jar, 4f, Back, 3, 3)), SlingshotGame.Stages[0]),
+                new[] { P(Jar, Mid - 2.45f, Back), P(Jar, Mid + 2.45f, Back), P(Bottle, Mid - 0.8f, Back, LyingX), P(Bottle, Mid + 0.8f, Back, LyingX) },
+                new[] { P(Slab, Mid, Back, span: 5.7f) },
+                Stops(Bottle, Jar, Mid, Back, 3),
+                Pyramid(Jar, Mid, Back, 3, 3),
+                new[] { P(Jar, Mid - 2.4f, Back), P(Jar, Mid + 2.4f, Back) }), SlingshotGame.Stages[0]),
 
             // 2. The tea table: a long mossy slab on two jars, on it a pyramid of six cups crowned with a honey pot, a vase and a
             // flower pot at each side; a cup in front. The clay cracks first and breaks at its second knock.
             new PhysicsStage(Pieces(
-                new[] { P(Jar, 1.7f, Back), P(Jar, 6.3f, Back), P(Slab, 4f, Back, span: 5.4f) },
-                new[] { P(Pot, 1.85f, Back), P(Vase, 2.6f, Back) },
-                Row(Cup, 4f, Back, 3, 0.72f), Row(Cup, 4f, Back, 2, 0.72f), Row(Cup, 4f, Back, 1, 0.72f),
-                new[] { P(Honey, 4f, Back), P(Vase, 5.4f, Back), P(Pot, 6.15f, Back) },
-                new[] { P(Cup, 3.2f, Front) }), SlingshotGame.Stages[1]),
+                new[] { P(Jar, Mid - 2.45f, Back), P(Jar, Mid + 2.45f, Back), P(Slab, Mid, Back, span: 5.7f) },
+                new[] { P(Pot, Mid - 2.3f, Back), P(Vase, Mid - 1.5f, Back) },
+                Row(Cup, Mid, Back, 3, 0.72f), Row(Cup, Mid, Back, 2, 0.72f), Row(Cup, Mid, Back, 1, 0.72f),
+                new[] { P(Honey, Mid, Back), P(Vase, Mid + 1.5f, Back), P(Pot, Mid + 2.3f, Back) },
+                new[] { P(Cup, Mid - 0.8f, Front) }), SlingshotGame.Stages[1]),
 
             // 3. The tin stand: two storeys, the mossy slab on two jars and a plank on two crates over it; on the plank a pyramid
             // of six tin cans lying end on between two bottles; a vase in front. Tin is knocked off, never broken.
             new PhysicsStage(Pieces(
-                new[] { P(Jar, 1.9f, Back), P(Jar, 6.1f, Back), P(Slab, 4f, Back, span: 5f) },
-                new[] { P(Crate, 2.25f, Back), P(Crate, 5.75f, Back), P(Plank, 4f, Back, span: 4.6f) },
-                Stops(Bottle, Can, 4f, Back, 3),
-                Pyramid(Can, 4f, Back, 3, 3),
-                new[] { P(Vase, 4.8f, Front) }), SlingshotGame.Stages[2]),
+                new[] { P(Jar, Mid - 2.4f, Back), P(Jar, Mid + 2.4f, Back), P(Slab, Mid, Back, span: 5.6f) },
+                new[] { P(Crate, Mid - 1.85f, Back), P(Crate, Mid + 1.85f, Back), P(Plank, Mid, Back, span: 4.7f) },
+                Stops(Bottle, Can, Mid, Back, 3),
+                Pyramid(Can, Mid, Back, 3, 3),
+                new[] { P(Vase, Mid + 0.8f, Front) }), SlingshotGame.Stages[2]),
 
             // 4. The rollers' stall: a long mossy slab on two jars over two bottles lying, on it five kegs lying end on between two
             // jars, a ball of yarn in their groove and a ball on a jar; an apple in front. Pop a jar and the kegs roll off the end.
             new PhysicsStage(Pieces(
-                new[] { P(Jar, 1.45f, Back), P(Jar, 6.55f, Back), P(Bottle, 3.25f, Back, LyingX), P(Bottle, 4.75f, Back, LyingX) },
-                new[] { P(Slab, 4f, Back, span: 5.9f) },
-                Stops(Jar, Keg, 4f, Back, 3),
-                Pyramid(Keg, 4f, Back, 3, 2),
-                new[] { P(Yarn, 4f, Back), P(Ball, 5.84f, Back), P(Apple, 3.2f, Front) }), SlingshotGame.Stages[3]),
+                new[] { P(Jar, Mid - 2.55f, Back), P(Jar, Mid + 2.55f, Back), P(Bottle, Mid - 0.75f, Back, LyingX), P(Bottle, Mid + 0.75f, Back, LyingX) },
+                new[] { P(Slab, Mid, Back, span: 5.9f) },
+                Stops(Jar, Keg, Mid, Back, 3),
+                Pyramid(Keg, Mid, Back, 3, 2),
+                new[] { P(Yarn, Mid, Back), P(Ball, Mid + 1.84f, Back), P(Apple, Mid - 0.8f, Front) }), SlingshotGame.Stages[3]),
 
             // 5. The keystone: two storeys of mossy slabs on jars, two bottles lying and a watering can inside them, the boulder
             // on top between a birdhouse and a boot pointing at the viewer; a vase in front. Pop a jar and the boulder comes down,
             // crushing what it lands on.
             new PhysicsStage(Pieces(
-                new[] { P(Jar, 1.9f, Back), P(Jar, 6.1f, Back), P(Bottle, 3.25f, Back, LyingX), P(Bottle, 4.75f, Back, LyingX) },
-                new[] { P(Slab, 4f, Back, span: 5f) },
-                new[] { P(Jar, 2.3f, Back), P(Jar, 5.7f, Back), P(WateringCan, 4f, Back) },
-                new[] { P(Slab, 4f, Back, span: 4f) },
-                new[] { P(Birdhouse, 2.55f, Back), P(Boulder, 4f, Back), P(Boot, 5.45f, Back, Turned) },
-                new[] { P(Vase, 4.8f, Front) }), SlingshotGame.Stages[4]),
+                new[] { P(Jar, Mid - 2.4f, Back), P(Jar, Mid + 2.4f, Back), P(Bottle, Mid - 0.95f, Back, LyingX), P(Bottle, Mid + 0.95f, Back, LyingX) },
+                new[] { P(Slab, Mid, Back, span: 5.6f) },
+                new[] { P(Jar, Mid - 1.9f, Back), P(Jar, Mid + 1.9f, Back), P(WateringCan, Mid, Back) },
+                new[] { P(Slab, Mid, Back, span: 4.6f) },
+                new[] { P(Birdhouse, Mid - 1.65f, Back), P(Boulder, Mid, Back), P(Boot, Mid + 1.65f, Back, Turned) },
+                new[] { P(Vase, Mid + 0.8f, Front) }), SlingshotGame.Stages[4]),
 
             // 6. The castle, all of them together: the mossy slab on two jars, two mossy posts on it carrying a plank over a plate
             // with a cup and a vase, on the plank a birdhouse turned, a pyramid of three cups and a boot pointing at the viewer;
             // an apple in front.
             new PhysicsStage(Pieces(
-                new[] { P(Jar, 1.9f, Back), P(Jar, 6.1f, Back), P(Slab, 4f, Back, span: 5f) },
-                new[] { P(Post, 2.1f, Back), P(Post, 5.9f, Back), P(Plate, 4f, Back), P(Cup, 3.6f, Back), P(Vase, 4.4f, Back) },
-                new[] { P(Plank, 4f, Back, span: 4.4f) },
-                new[] { P(Birdhouse, 2.4f, Back, Turned) },
-                Row(Cup, 4f, Back, 2, 0.72f), Row(Cup, 4f, Back, 1, 0.72f),
-                new[] { P(Boot, 5.6f, Back, Turned), P(Apple, 3.2f, Front) }), SlingshotGame.Stages[5]),
+                new[] { P(Jar, Mid - 2.4f, Back), P(Jar, Mid + 2.4f, Back), P(Slab, Mid, Back, span: 5.6f) },
+                new[] { P(Post, Mid - 2.1f, Back), P(Post, Mid + 2.1f, Back), P(Plate, Mid, Back), P(Cup, Mid - 0.4f, Back), P(Vase, Mid + 0.4f, Back) },
+                new[] { P(Plank, Mid, Back, span: 4.8f) },
+                new[] { P(Birdhouse, Mid - 1.8f, Back, Turned) },
+                Row(Cup, Mid, Back, 2, 0.72f), Row(Cup, Mid, Back, 1, 0.72f),
+                new[] { P(Boot, Mid + 1.8f, Back, Turned), P(Apple, Mid - 0.8f, Front) }), SlingshotGame.Stages[5]),
         };
     }
 }

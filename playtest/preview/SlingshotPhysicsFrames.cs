@@ -114,7 +114,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotGame.StartAcorns)), "the acorns left");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
                 Expect(game.Items.Any(i => i.Spec.Class == PhysicsClass.Moss), "the mossy stone holds the rest up");
-                Expect(r.Shelves.Width >= p.Width * 0.9f, "the table spans the page's width");
+                Expect(r.Shelves.Width >= p.Width * 0.85f, "the table spans about the page's width");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
                 Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics"));
@@ -308,13 +308,21 @@ namespace Bloomlings.Playtest.Preview
             return moving + (6f * back) - (after > 1.8f ? 3f : 0f);
         }
 
-        /// <summary>A big collapse: the things moving, the breaks of the last half second, best a little after the strike.</summary>
+        /// <summary>
+        /// A big collapse: the things moving, more for those already far from where they stood (the structure coming down, not
+        /// one cup tipping), the breaks of the last half second, best a little after the strike.
+        /// </summary>
         private static float Collapse(SlingshotPhysicsGame game, float after)
         {
             float moving = 0f;
             foreach (PhysicsItem item in game.Items)
             {
-                moving += (item.Vx * item.Vx) + (item.Vy * item.Vy) + (item.Vz * item.Vz) > 0.25f ? 1f : 0f;
+                if ((item.Vx * item.Vx) + (item.Vy * item.Vy) + (item.Vz * item.Vz) > 0.25f)
+                {
+                    PhysicsPlacement at = item.Placed;
+                    float dx = item.X - at.X, dy = item.Y - at.Y, dz = item.Z - at.Z;
+                    moving += 1f + Math.Min(1.5f, (float)Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz)));
+                }
             }
 
             float broke = game.Hits.Count(h => h.Broke && game.Time - h.At < 0.5f);

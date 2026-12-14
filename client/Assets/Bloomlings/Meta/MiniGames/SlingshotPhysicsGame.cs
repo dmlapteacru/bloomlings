@@ -250,7 +250,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// The pouch the acorn flies from: under the table's middle, in front of it and below its top, so the acorn's way runs
         /// into the scene, a little up, and sideways as far as the aim is from the middle.
         /// </summary>
-        public const float PouchX = PhysicsView.TableWidth / 2f, PouchY = -1.5f, PouchZ = -(PhysicsView.TableDepth / 2f) - 6f;
+        public const float PouchX = PhysicsView.Mid, PouchY = -1.5f, PouchZ = -(PhysicsView.TableDepth / 2f) - 6f;
 
         /// <summary>
         /// The impulse the struck item takes (cell × mass a second), as a speed: impulse / mass, held between

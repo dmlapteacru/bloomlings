@@ -92,7 +92,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 // A thing a heavier one rests on hardly moves when struck: the player strikes what it holds up instead.
                 float held = Held(game, item) - (!pops && Pinned(game, item) ? 100f : 0f);
                 float foot = Bounds(item).Bottom;
-                float end = Math.Abs(item.X - (PhysicsView.TableWidth / 2f));
+                float end = Math.Abs(item.X - PhysicsView.Mid);
                 if (held > bestHeld + 0.01f || (Math.Abs(held - bestHeld) <= 0.01f && (foot > bestFoot + 0.05f || (Math.Abs(foot - bestFoot) <= 0.05f && end > bestEnd))))
                 {
                     pick = aim;

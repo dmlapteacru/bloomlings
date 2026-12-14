@@ -55,7 +55,7 @@ namespace Bloomlings.Client.UI.Design
         public const float HorizonV = 1.5f;
 
         /// <summary>The pouch under the table's middle (the game's <c>PouchX</c>): the slingshot stands under the table's middle on every phone.</summary>
-        public const float PouchX = TableWidth / 2f;
+        public const float PouchX = PhysicsView.Mid;
 
         /// <summary>
         /// Where the aim starts (a height of the view plane under the table's front edge, over the table's middle) and how far

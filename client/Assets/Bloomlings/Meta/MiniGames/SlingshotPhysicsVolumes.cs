@@ -69,9 +69,10 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// How a stage sets an item down: upright as drawn; lying with its height along the table (x: a keg or a can lying so it rolls
-    /// to or from the viewer, a post lying as a beam); lying with its height pointing at the viewer (z: a keg showing its end, rolling
-    /// left and right, as the candies in the owner's video); or turned a quarter round its upright axis (a plank or a slab running
-    /// back from the viewer, a boot pointing at the viewer).
+    /// to or from the viewer, a post lying as a beam); lying with its height pointing at the viewer (z: its top toward the viewer,
+    /// so a jar shows its lid, a keg or a can its lid and a bottle its neck, rolling left and right as the candies in the owner's
+    /// video); or turned a quarter round its upright axis (a plank or a slab running back from the viewer, a boot pointing at the
+    /// viewer).
     /// </summary>
     public enum PhysicsPose
     {
@@ -137,8 +138,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             // Its height (y) along the table (x): a quarter turn about the viewer's line.
             PhysicsPose.LyingX => About(0f, 0f, 1f, -(float)Math.PI / 2f),
 
-            // Its height (y) away from the viewer (z): its top faces the back, its foot the viewer.
-            PhysicsPose.LyingZ => About(1f, 0f, 0f, (float)Math.PI / 2f),
+            // Its height (y) toward the viewer (−z): its top (a jar's lid, a keg's lid, a bottle's neck) faces the viewer, its
+            // foot the back; its front (−z, where a label sits) turns down onto what it lies on.
+            PhysicsPose.LyingZ => About(1f, 0f, 0f, -(float)Math.PI / 2f),
             PhysicsPose.Turned => About(0f, 1f, 0f, (float)Math.PI / 2f),
             _ => Identity,
         };
@@ -157,8 +159,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>How far the viewer looks down, radians (16°): the table's top shows as a band, the back row stands over the front one.</summary>
         public const float Pitch = 0.28f;
 
-        /// <summary>The table: its length along x, its depth along z, the thickness of its top.</summary>
-        public const float TableWidth = 8f, TableDepth = 2.2f, TableThickness = 0.3f;
+        /// <summary>
+        /// The table: its length along x, its depth along z, the thickness of its top. Its length is a little more than the widest
+        /// stage's (about six cells) with a breath at each end, so the page, which fits the whole table to its width, draws every
+        /// thing as big as it can (the owner's word of 2026-12-14: "elements must be bigger").
+        /// </summary>
+        public const float TableWidth = 6.6f, TableDepth = 2.2f, TableThickness = 0.3f;
+
+        /// <summary>The table's middle along x: every stage stands round it, and the slingshot under it.</summary>
+        public const float Mid = TableWidth / 2f;
 
         /// <summary>The ground under the table (y), where what falls off lands and is gone.</summary>
         public const float FloorY = -2.6f;

@@ -93,20 +93,20 @@ namespace Bloomlings.Playtest.Preview
                 renderer.Add(item);
             }
 
-            SlingshotPhysicsVolumeArt.AddAcorn(renderer, 2.1f, 3.6f, -0.9f, 0.34f, PhysicsRotation.About(0f, 0f, 1f, 0.4f));
+            SlingshotPhysicsVolumeArt.AddAcorn(renderer, PhysicsView.Mid - 1.9f, 3.6f, -0.9f, 0.34f, PhysicsRotation.About(0f, 0f, 1f, 0.4f));
             VolumeDrawList list = renderer.Build();
             SlingshotPhysicsVolumeArt.Paint(p, list, full);
             Expect(list.Count <= 1000, "the structure's seventeen items stay within the volumes' drawing budget (" + list.Count + " commands)");
 
             // A jar popping on the structure, a can's clank and a boot's landing on the ground in front, a hard knock's dust.
             float cell1 = full.Scale;
-            (float ju, float jv, _) = PhysicsView.Project(PhysicsView.TableWidth / 2f + 1.27f, 0.52f + 0.48f, 0f);
+            (float ju, float jv, _) = PhysicsView.Project(PhysicsView.Mid + 1.27f, 0.52f + 0.48f, 0f);
             SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Jar, full.X(ju), full.Y(jv), 0.4f, 0.6f, 0.15f, cell1, 11);
-            (float cu, float cv, _) = PhysicsView.Project(0.9f, PhysicsView.FloorY, PhysicsView.Front - 0.6f);
+            (float cu, float cv, _) = PhysicsView.Project(PhysicsView.Mid - 2.4f, PhysicsView.FloorY, PhysicsView.Front - 0.6f);
             SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Can, full.X(cu), full.Y(cv), 0f, 0f, 0.12f, cell1, 12);
-            (float bu, float bv, _) = PhysicsView.Project(7.2f, PhysicsView.FloorY, PhysicsView.Front - 0.5f);
+            (float bu, float bv, _) = PhysicsView.Project(PhysicsView.Mid + 2.9f, PhysicsView.FloorY, PhysicsView.Front - 0.5f);
             SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Boot, full.X(bu), full.Y(bv), 0f, 0f, 0.14f, cell1, 13);
-            (float pu, float pv, _) = PhysicsView.Project(5.95f, 0f, -0.3f);
+            (float pu, float pv, _) = PhysicsView.Project(PhysicsView.Mid + 1.95f, 0f, -0.3f);
             SlingshotPhysicsArt.Puff(p, full.X(pu), full.Y(pv), 0.8f, 0.12f, cell1);
         }
 
@@ -119,7 +119,7 @@ namespace Bloomlings.Playtest.Preview
         /// </summary>
         private static IEnumerable<VolumeItem> Structure()
         {
-            const float middle = PhysicsView.TableWidth / 2f;
+            const float middle = PhysicsView.Mid;
             (float postW, float postH, _) = PhysicsVolumes.Size(PhysicsItemKind.Post);
             (_, float slabH, _) = PhysicsVolumes.Size(PhysicsItemKind.Slab, 1f);
             float left = middle - 1.95f, right = middle + 1.95f;
@@ -149,9 +149,9 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            yield return VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, 0.95f, -0.55f).With(1, 0, 0f);
-            yield return VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, 6.75f, -0.75f).With(0, 2, 0f);
-            yield return new VolumeItem(PhysicsItemKind.Boot, 7.3f, PhysicsVolumes.Size(PhysicsItemKind.Boot).Height / 2f, 0.35f, PhysicsRotation.About(0f, 1f, 0f, -0.5f));
+            yield return VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, middle - 2.45f, -0.55f).With(1, 0, 0f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, middle + 2.35f, -0.75f).With(0, 2, 0f);
+            yield return new VolumeItem(PhysicsItemKind.Boot, middle + 2.75f, PhysicsVolumes.Size(PhysicsItemKind.Boot).Height / 2f, 0.35f, PhysicsRotation.About(0f, 1f, 0f, -0.5f));
         }
     }
 }

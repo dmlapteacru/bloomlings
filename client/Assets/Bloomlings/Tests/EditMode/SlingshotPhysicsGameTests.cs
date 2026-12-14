@@ -21,6 +21,9 @@ namespace Bloomlings.Client.Tests
     /// </summary>
     public class SlingshotPhysicsGameTests
     {
+        /// <summary>The table's middle, where the tests set their things down (the slingshot under it).</summary>
+        private const float Mid = PhysicsView.Mid;
+
         /// <summary>A one-stage game on its own pieces.</summary>
         private static SlingshotPhysicsGame On(params PhysicsPiece[] pieces) =>
             new SlingshotPhysicsGame(new[] { new PhysicsStage(pieces, SlingshotGame.Stages[0]) });
@@ -217,7 +220,7 @@ namespace Bloomlings.Client.Tests
             foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
             {
                 float span = PhysicsItems.Of(kind).Spans ? 1.2f : 0f;
-                using var game = On(P(kind, 4f, 0f, PhysicsPose.Upright, span));
+                using var game = On(P(kind, Mid, 0f, PhysicsPose.Upright, span));
                 PhysicsItem item = game.Items.Single();
                 float volume = 0f;
                 foreach (PhysicsPart part in PhysicsVolumes.Parts(kind, span))
@@ -248,8 +251,8 @@ namespace Bloomlings.Client.Tests
         {
             List<PhysicsPlacement> placed = PhysicsItems.Place(new[]
             {
-                P(PhysicsItemKind.Jar, 3f), P(PhysicsItemKind.Crate, 5f), P(PhysicsItemKind.Plank, 4f, 0f, PhysicsPose.Upright, 3f),
-                P(PhysicsItemKind.Slab, 1f, 0f, PhysicsPose.Turned, 2f),
+                P(PhysicsItemKind.Jar, Mid - 1f), P(PhysicsItemKind.Crate, Mid + 1f), P(PhysicsItemKind.Plank, Mid, 0f, PhysicsPose.Upright, 3f),
+                P(PhysicsItemKind.Slab, Mid - 3f, 0f, PhysicsPose.Turned, 2f),
             });
             PhysicsPlacement jar = placed[0], crate = placed[1], plank = placed[2], slab = placed[3];
             Assert.That(jar.Y - (jar.Height / 2f), Is.EqualTo(PhysicsItems.StackGap).Within(1e-5f), "on the table");
@@ -260,7 +263,7 @@ namespace Bloomlings.Client.Tests
             // Cans lying in a row with an apple in their groove: its middle a radius and the other's from each can's.
             List<PhysicsPlacement> row = PhysicsItems.Place(new[]
             {
-                P(PhysicsItemKind.Can, 3.72f, 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Can, 4.28f, 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Apple, 4f),
+                P(PhysicsItemKind.Can, Mid - 0.28f, 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Can, Mid + 0.28f, 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Apple, Mid),
             });
             float reach = (PhysicsVolumes.Size(PhysicsItemKind.Can).Width + PhysicsVolumes.Size(PhysicsItemKind.Apple).Width) / 2f;
             Assert.That(row[2].Y - row[0].Y, Is.EqualTo((float)Math.Sqrt((reach * reach) - (0.28f * 0.28f)) + PhysicsItems.StackGap).Within(1e-4f));
@@ -269,10 +272,10 @@ namespace Bloomlings.Client.Tests
             float across = PhysicsVolumes.Size(PhysicsItemKind.Jar).Width;
             List<PhysicsPlacement> jars = PhysicsItems.Place(new[]
             {
-                P(PhysicsItemKind.Jar, 4f - (across / 2f), 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Jar, 4f + (across / 2f), 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Jar, 4f, 0f, PhysicsPose.LyingZ),
+                P(PhysicsItemKind.Jar, Mid - (across / 2f), 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Jar, Mid + (across / 2f), 0f, PhysicsPose.LyingZ), P(PhysicsItemKind.Jar, Mid, 0f, PhysicsPose.LyingZ),
             });
             Assert.That(jars[2].Y - jars[0].Y, Is.EqualTo((across * (float)Math.Sqrt(0.75)) + PhysicsItems.StackGap).Within(1e-4f), "nested, not on the lying jars' boxes");
-            Assert.Throws<ArgumentException>(() => PhysicsItems.Place(new[] { P(PhysicsItemKind.Jar, 4f, 0f, PhysicsPose.Upright, 2f) }), "only planks and slabs span");
+            Assert.Throws<ArgumentException>(() => PhysicsItems.Place(new[] { P(PhysicsItemKind.Jar, Mid, 0f, PhysicsPose.Upright, 2f) }), "only planks and slabs span");
         }
 
         [Test]
@@ -292,8 +295,8 @@ namespace Bloomlings.Client.Tests
                     float moved = (float)Math.Sqrt(((item.X - at.X) * (item.X - at.X)) + ((item.Y - at.Y) * (item.Y - at.Y)) + ((item.Z - at.Z) * (item.Z - at.Z)));
                     Assert.That(moved, Is.LessThan(MaxSettle), name + " stays where it was put");
                     Assert.That(SlingshotPhysicsBot.Turned(at.Rotation, item.Rotation), Is.LessThan(MaxSettleTurn), name + " stays as it was turned");
-                    Assert.That(at.X - (at.Width / 2f), Is.GreaterThanOrEqualTo(0f), name + " within the table's left end");
-                    Assert.That(at.X + (at.Width / 2f), Is.LessThanOrEqualTo(PhysicsView.TableWidth), name + " within the table's right end");
+                    Assert.That(at.X - (at.Width / 2f), Is.GreaterThanOrEqualTo(EndRoom), name + " within the table's left end");
+                    Assert.That(at.X + (at.Width / 2f), Is.LessThanOrEqualTo(PhysicsView.TableWidth - EndRoom), name + " within the table's right end");
                     Assert.That(Math.Abs(at.Z) + (at.Depth / 2f), Is.LessThanOrEqualTo(PhysicsView.Back), name + " within the table's depth");
                     Assert.That(at.Top, Is.LessThanOrEqualTo(MaxHeight), name + " under the page's height");
                 }
@@ -301,13 +304,13 @@ namespace Bloomlings.Client.Tests
                 Assert.That(game.Items.Select(i => i.Kind).Distinct().Count(), Is.GreaterThanOrEqualTo(3), "stage " + (s + 1) + " mixes its items");
                 Assert.That(game.Items.Any(i => i.Z < -0.3f) || s == 0, Is.True, "stage " + (s + 1) + " has a front row");
 
-                // A big, dense structure right in the middle (the owner's word of 2026-12-14): many things, at most about six
-                // cells wide, its middle at the table's.
+                // A big, dense structure right in the middle (the owner's word of 2026-12-14): many things, most of the table's
+                // length (the owner's reference: a wall nearly as wide as the table), its middle at the table's.
                 List<PhysicsPlacement> back = placed.Where(p => p.Z > 0f).ToList();
                 float left = back.Min(p => p.X - (p.Width / 2f)), right = back.Max(p => p.X + (p.Width / 2f));
                 Assert.That(placed.Count, Is.InRange(MinItems, MaxItems), "stage " + (s + 1) + " is a big structure");
-                Assert.That(right - left, Is.LessThanOrEqualTo(MaxWidth), "stage " + (s + 1) + " at most six cells wide");
-                Assert.That((left + right) / 2f, Is.EqualTo(PhysicsView.TableWidth / 2f).Within(0.3f), "stage " + (s + 1) + " in the table's middle");
+                Assert.That(right - left, Is.InRange(MinWidthShare * PhysicsView.TableWidth, PhysicsView.TableWidth - (2f * EndRoom)), "stage " + (s + 1) + " most of the table's length");
+                Assert.That((left + right) / 2f, Is.EqualTo(Mid).Within(0.3f), "stage " + (s + 1) + " in the table's middle");
                 nested += placed.Count(p => p.Pose == PhysicsPose.LyingZ && placed.Any(q => q.Pose == PhysicsPose.LyingZ && q.Kind == p.Kind && q.Top < p.Y));
             }
 
@@ -318,10 +321,13 @@ namespace Bloomlings.Client.Tests
         /// <summary>How far an item may move (cells) and turn (radians) as its stage settles, and the tallest a stage stands.</summary>
         private const float MaxSettle = 0.07f, MaxSettleTurn = 0.06f, MaxHeight = 4.6f;
 
-        /// <summary>A stage's things, and how wide its structure at the back stands (cells).</summary>
+        /// <summary>
+        /// A stage's things; the least share of the table's length its structure at the back takes (the owner's reference: a wall
+        /// nearly as wide as the table), and the room it leaves at each end (cells).
+        /// </summary>
         private const int MinItems = 10, MaxItems = 18;
 
-        private const float MaxWidth = 6.05f;
+        private const float MinWidthShare = 0.84f, EndRoom = 0.3f;
 
         [Test]
         public void EveryKind_StandsOnTheTableInSomeStage()
@@ -333,7 +339,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheAcorn_StrikesAfterItsFlight_AndTheTableWaitsForIt()
         {
-            using var game = On(P(PhysicsItemKind.Jar, 4f));
+            using var game = On(P(PhysicsItemKind.Jar, Mid));
             PhysicsItem jar = game.Items.Single();
             (float u, float v) = On(game, jar);
             float x = jar.X, y = jar.Y, z = jar.Z;
@@ -360,7 +366,7 @@ namespace Bloomlings.Client.Tests
         {
             // A cup in front of a crate, both on the line through the cup: the cup is struck. Above the cup the line meets the
             // crate behind it; over both, nothing.
-            using var game = On(P(PhysicsItemKind.Crate, 4f, 0.5f), P(PhysicsItemKind.Cup, 4f, -0.6f));
+            using var game = On(P(PhysicsItemKind.Crate, Mid, 0.5f), P(PhysicsItemKind.Cup, Mid, -0.6f));
             PhysicsItem crate = game.Items[0], cup = game.Items[1];
             (float u, float v, _) = PhysicsView.Project(cup.X, cup.Y, cup.Z);
             var hit = game.ItemAt(u, v);
@@ -370,9 +376,9 @@ namespace Bloomlings.Client.Tests
             Assert.That(depth, Is.LessThan(PhysicsView.Project(cup.X, cup.Y, cup.Z).Depth), "on the cup's near side");
             (float cu, float cv, _) = PhysicsView.Project(crate.X, crate.Y + (crate.Height * 0.4f), crate.Z);
             Assert.That(game.ItemAt(cu, cv)?.Item, Is.SameAs(crate), "over the cup, the crate behind it");
-            Assert.That(game.ItemAt(4f, 3f), Is.Null, "thin air");
+            Assert.That(game.ItemAt(Mid, 3f), Is.Null, "thin air");
             Assert.That(game.ItemAt(0.5f, 0.3f), Is.Null, "the bare table is no item");
-            Shoot(game, (4f, 3f));
+            Shoot(game, (Mid, 3f));
             Assert.That(game.StruckId, Is.EqualTo(-1));
             Assert.That(game.Hits, Is.Empty, "a miss does nothing");
             Assert.That(game.Items.Count, Is.EqualTo(2));
@@ -386,7 +392,7 @@ namespace Bloomlings.Client.Tests
             // table upwards, and drops off its back.
             foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Boot, PhysicsItemKind.Post })
             {
-                using var game = On(P(kind, 4f, 0.4f));
+                using var game = On(P(kind, Mid, 0.4f));
                 PhysicsItem item = game.Items.Single();
                 float z0 = item.Z, x0 = item.X;
                 game.AddAcorns(1);
@@ -429,7 +435,7 @@ namespace Bloomlings.Client.Tests
         {
             foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Boot, PhysicsItemKind.Crate })
             {
-                using var game = On(P(kind, 4f, -0.6f));
+                using var game = On(P(kind, Mid, -0.6f));
                 PhysicsItem item = game.Items.Single();
                 float z0 = item.Z;
                 float jump = 0f;
@@ -481,7 +487,7 @@ namespace Bloomlings.Client.Tests
         {
             // A jar between two cups and under a plate: the strike pops it where it stands. Nothing round it is pushed (no blast,
             // no burst: the owner's word of 2026-12-14); the cups stay put, the plate drops and breaks.
-            using var game = On(P(PhysicsItemKind.Cup, 2.95f), P(PhysicsItemKind.Jar, 4f), P(PhysicsItemKind.Cup, 5.05f), P(PhysicsItemKind.Plate, 4f));
+            using var game = On(P(PhysicsItemKind.Cup, Mid - 1.05f), P(PhysicsItemKind.Jar, Mid), P(PhysicsItemKind.Cup, Mid + 1.05f), P(PhysicsItemKind.Plate, Mid));
             PhysicsItem jar = game.Items[1], plate = game.Items[3];
             PhysicsItem[] cups = { game.Items[0], game.Items[2] };
             var at = cups.Select(c => (c.X, c.Z)).ToArray();
@@ -501,7 +507,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ACrate_CracksAtTheFirstHit_AndBreaksAtTheSecond()
         {
-            using var game = On(P(PhysicsItemKind.Crate, 4f, -0.8f));
+            using var game = On(P(PhysicsItemKind.Crate, Mid, -0.8f));
             PhysicsItem crate = game.Items.Single();
             Shoot(game, On(game, crate));
             Assert.That(game.Hits.Count(h => h.Id == crate.Id && h.Cause == PhysicsBreakCause.Acorn), Is.EqualTo(1));
@@ -522,7 +528,7 @@ namespace Bloomlings.Client.Tests
             // takes them away; the stage is clear only when they are gone too.
             foreach (PhysicsItemSpec spec in PhysicsItems.All.Where(s => !s.Breakable))
             {
-                using var game = On(P(spec.Kind, 4f, 0f, PhysicsPose.Upright, spec.Spans ? 1.4f : 0f));
+                using var game = On(P(spec.Kind, Mid, 0f, PhysicsPose.Upright, spec.Spans ? 1.4f : 0f));
                 PhysicsItem item = game.Items.Single();
                 int shots = 0;
                 for (; shots < 6 && !game.StageCleared; shots++)
@@ -543,7 +549,7 @@ namespace Bloomlings.Client.Tests
         {
             // A mossy slab balanced on a jar over two plates: pop the jar and the slab comes down on the plates, breaks them and
             // goes through to the table (what an impact breaks lets the other body through).
-            using var game = On(P(PhysicsItemKind.Plate, 2.75f, 0.2f), P(PhysicsItemKind.Jar, 4f, 0.2f), P(PhysicsItemKind.Plate, 5.25f, 0.2f), P(PhysicsItemKind.Slab, 4f, 0.2f, PhysicsPose.Upright, 3.6f));
+            using var game = On(P(PhysicsItemKind.Plate, Mid - 1.25f, 0.2f), P(PhysicsItemKind.Jar, Mid, 0.2f), P(PhysicsItemKind.Plate, Mid + 1.25f, 0.2f), P(PhysicsItemKind.Slab, Mid, 0.2f, PhysicsPose.Upright, 3.6f));
             PhysicsItem jar = game.Items[1], slab = game.Items[3];
             PhysicsItem[] plates = { game.Items[0], game.Items[2] };
             Shoot(game, On(game, jar));
@@ -633,9 +639,10 @@ namespace Bloomlings.Client.Tests
         }
 
         /// <summary>
-        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six big central structures of 13 to 15 things: simple
-        /// 3, 3, 4, 4, 4, 4 = 22; greedy 16; the casual bot 43.8 over the test's four seeds, 42.6 over forty, 5.9 to 7.7 a
-        /// stage): the simple bot's total, one stage's most for it, and the casual bot's mean total over the test's four seeds.
+        /// The balance's bounds (tools/slingshot-physics, 2026-12-14, the six big central structures of 13 to 15 things nearly as
+        /// wide as the table of 6.6 cells: simple 3, 3, 3, 4, 5, 5 = 23; greedy 16; the casual bot 41.0 over the test's four
+        /// seeds, 41.3 over forty, 6.1 to 7.3 a stage): the simple bot's total, one stage's most for it, and the casual bot's mean
+        /// total over the test's four seeds.
         /// Physics is chaotic, so the bounds leave room; the starting 25 acorns carry a new player through about three and a half
         /// of the six tables, the test button's 10 the rest of the way in two or three presses.
         /// </summary>

@@ -18,6 +18,9 @@ namespace Bloomlings.Client.Tests
     {
         private const float Close = 1e-3f;
 
+        /// <summary>The table's middle, where the tests set their things down.</summary>
+        private const float Mid = PhysicsView.Mid;
+
         /// <summary>One plain skin for everything; the front decorations a test asks for.</summary>
         private sealed class PlainLook : IVolumeLook
         {
@@ -138,13 +141,13 @@ namespace Bloomlings.Client.Tests
         {
             foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Crate, PhysicsItemKind.Slab, PhysicsItemKind.Post })
             {
-                VolumeDrawList list = Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.Upright, 4f, 0f, 0f, 2f) });
+                VolumeDrawList list = Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.Upright, Mid, 0f, 0f, 2f) });
                 var faces = Commands(list).Where(c => c.Role == VolumeRole.Face).Select(c => c.Face).OrderBy(f => f).ToArray();
                 Assert.That(faces, Is.EqualTo(new[] { 3, 4 }), kind.ToString());
             }
 
             // Turned a little round its upright axis, one side shows too; the back and the bottom never.
-            var turned = new VolumeItem(PhysicsItemKind.Crate, 4f, 0.47f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.5f));
+            var turned = new VolumeItem(PhysicsItemKind.Crate, Mid, 0.47f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.5f));
             var shown = Commands(Draw(new[] { turned })).Where(c => c.Role == VolumeRole.Face).Select(c => c.Face).ToList();
             Assert.That(shown, Does.Contain(3).And.Contain(4));
             Assert.That(shown.Count, Is.EqualTo(3));
@@ -152,22 +155,31 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void AnUprightCylinder_ShowsItsTopCap_AndLyingTowardTheViewerItsFoot()
+        public void AnUprightCylinder_ShowsItsTopCap_AndLyingEndOnItsTopToo()
         {
-            VolumeDrawList upright = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.Upright, 4f, 0f) });
+            VolumeDrawList upright = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.Upright, Mid, 0f) });
             var caps = Commands(upright).Where(c => c.Role == VolumeRole.Cap).Select(c => c.Face).ToList();
             Assert.That(caps, Is.EqualTo(new[] { 3 }));
             Assert.That(Commands(upright).Count(c => c.Role == VolumeRole.Face), Is.InRange(2, 10), "the side in a few bands of light");
 
-            VolumeDrawList lying = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, 4f, 0f) });
-            Assert.That(Commands(lying).Where(c => c.Role == VolumeRole.Cap).Select(c => c.Face).ToList(), Is.EqualTo(new[] { 2 }));
+            // Lying end on, its top faces the viewer (a jar's lid, a keg's or a can's lid, a bottle's neck), never its foot.
+            VolumeDrawList lying = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, Mid, 0f) });
+            Assert.That(Commands(lying).Where(c => c.Role == VolumeRole.Cap).Select(c => c.Face).ToList(), Is.EqualTo(new[] { 3 }));
+
+            // A jar lying end on shows its gingham lid's top and the body's shoulder round it; a bottle its neck's end over its body's.
+            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Jar, PhysicsItemKind.Bottle })
+            {
+                VolumeDrawList jar = Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.LyingZ, Mid, 0f) });
+                var shown = Commands(jar).Where(c => c.Role == VolumeRole.Cap).Select(c => (c.Part, c.Face)).ToList();
+                Assert.That(shown, Is.EquivalentTo(new[] { (0, 3), (1, 3) }), kind + ": the tops of both its parts, never a foot");
+            }
         }
 
         [Test]
         public void AFartherSolid_IsDrawnBeforeANearerOne()
         {
-            var back = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, 4f, 0.7f);
-            var front = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, 4.3f, -0.7f);
+            var back = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, Mid, 0.7f);
+            var front = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, Mid + 0.3f, -0.7f);
             Assert.That(FirstOf(Draw(new[] { front, back }), 1), Is.LessThan(FirstOf(Draw(new[] { front, back }), 0)));
             Assert.That(FirstOf(Draw(new[] { back, front }), 0), Is.LessThan(FirstOf(Draw(new[] { back, front }), 1)));
         }
@@ -176,9 +188,9 @@ namespace Bloomlings.Client.Tests
         public void AJarStandingOnASlab_IsDrawnAfterIt_EvenAtTheSlabsBackEnd()
         {
             // A slab running back from the viewer, a jar at its far end: the jar's middle is farther than the slab's.
-            var slab = VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Turned, 4f, 0f, 0f, 2.4f);
+            var slab = VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Turned, Mid, 0f, 0f, 2.4f);
             (_, float slabH, _) = PhysicsVolumes.Posed(PhysicsItemKind.Slab, PhysicsPose.Turned, 2.4f);
-            var jar = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, 4f, 0.75f, slabH);
+            var jar = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, Mid, 0.75f, slabH);
             VolumeDrawList list = Draw(new[] { jar, slab });
             Assert.That(FirstOf(list, 1), Is.LessThan(FirstOf(list, 0)));
         }
@@ -186,9 +198,9 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void AJarBehindAPost_IsDrawnBeforeIt_AndOneInFrontAfterIt()
         {
-            var post = VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, 4f, -0.2f);
-            var behind = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, 4.35f, 0.55f);
-            var before = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, 3.6f, -0.95f);
+            var post = VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, Mid, -0.2f);
+            var behind = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, Mid + 0.35f, 0.55f);
+            var before = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, Mid - 0.4f, -0.95f);
             VolumeDrawList list = Draw(new[] { post, behind, before });
             Assert.That(FirstOf(list, 1), Is.LessThan(FirstOf(list, 0)), "behind the post");
             Assert.That(FirstOf(list, 2), Is.GreaterThan(FirstOf(list, 0)), "in front of the post");
@@ -199,13 +211,13 @@ namespace Bloomlings.Client.Tests
         {
             // Two cans lying along the table, touching one behind the other; two kegs lying end on, touching side by side.
             float r = PhysicsVolumes.Size(PhysicsItemKind.Can).Width / 2f;
-            var far = VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.LyingX, 4f, r);
-            var near = VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.LyingX, 4.1f, -r);
+            var far = VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.LyingX, Mid, r);
+            var near = VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.LyingX, Mid + 0.1f, -r);
             VolumeDrawList cans = Draw(new[] { near, far });
             Assert.That(FirstOf(cans, 1), Is.LessThan(FirstOf(cans, 0)));
 
             float keg = PhysicsVolumes.Size(PhysicsItemKind.Keg).Width;
-            VolumeDrawList kegs = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, 4f, 0f), VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, 4f + keg, 0f) });
+            VolumeDrawList kegs = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, Mid, 0f), VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, Mid + keg, 0f) });
             Assert.That(Commands(kegs).Count(c => c.Role == VolumeRole.Outline), Is.EqualTo(2));
         }
 
@@ -216,9 +228,9 @@ namespace Bloomlings.Client.Tests
             PhysicsRotation lying = PhysicsRotation.Of(PhysicsPose.LyingZ);
             var items = new[]
             {
-                new VolumeItem(PhysicsItemKind.Keg, 4f - (w / 2f), h / 2f, 0f, lying),
-                new VolumeItem(PhysicsItemKind.Keg, 4f + (w / 2f), h / 2f, 0f, lying),
-                new VolumeItem(PhysicsItemKind.Keg, 4f, (h / 2f) + (h * 0.866f), 0f, lying),
+                new VolumeItem(PhysicsItemKind.Keg, Mid - (w / 2f), h / 2f, 0f, lying),
+                new VolumeItem(PhysicsItemKind.Keg, Mid + (w / 2f), h / 2f, 0f, lying),
+                new VolumeItem(PhysicsItemKind.Keg, Mid, (h / 2f) + (h * 0.866f), 0f, lying),
             };
             // Added top first: the top keg is item 0, the two under it 1 and 2.
             VolumeDrawList list = Draw(items.Reverse());
@@ -228,8 +240,8 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void AnItemPartlyBehindAPost_IsDrawnBeforeIt()
         {
-            var post = VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, 4f, -0.4f);
-            var crate = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, 4.6f, 0.45f);
+            var post = VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, Mid, -0.4f);
+            var crate = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, Mid + 0.6f, 0.45f);
             VolumeDrawList list = Draw(new[] { post, crate });
             Assert.That(FirstOf(list, 1), Is.LessThan(FirstOf(list, 0)));
         }
@@ -324,7 +336,7 @@ namespace Bloomlings.Client.Tests
             // The lower half of an upright ball: its rim's back half faces away, and the region must follow the bottom of the
             // silhouette, not the top.
             var look = new PlainLook { Front = (b, item, part) => b.SphereCap(0f, -1f, 0f, 0f, C.MedalGold) };
-            var ball = VolumeItem.Resting(PhysicsItemKind.Ball, PhysicsPose.Upright, 4f, 0f);
+            var ball = VolumeItem.Resting(PhysicsItemKind.Ball, PhysicsPose.Upright, Mid, 0f);
             VolumeDrawList list = Draw(new[] { ball }, look);
             VolumeCommand half = Commands(list).Single(c => c.Role == VolumeRole.Decal);
             (float _, float cv, _) = PhysicsView.Project(ball.X, ball.Y, ball.Z);
@@ -337,9 +349,9 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ATapOnThePage_FindsTheItemDrawnOnTopThere()
         {
-            var post = VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, 4f, -0.2f);
-            var behind = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, 4.35f, 0.55f);
-            var ball = VolumeItem.Resting(PhysicsItemKind.Ball, PhysicsPose.Upright, 6f, 0f);
+            var post = VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, Mid, -0.2f);
+            var behind = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, Mid + 0.35f, 0.55f);
+            var ball = VolumeItem.Resting(PhysicsItemKind.Ball, PhysicsPose.Upright, Mid + 2f, 0f);
             VolumeDrawList list = Draw(new[] { post, behind, ball });
             (float pu, float pv, _) = PhysicsView.Project(post.X, post.Y, post.Z - 0.3f);
             Assert.That(list.ItemAt(pu, pv), Is.EqualTo(0), "the post hides the jar where they overlap");
@@ -353,7 +365,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void AFlashAndAnAlpha_ShowInTheList()
         {
-            var crate = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, 4f, 0f);
+            var crate = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, Mid, 0f);
             Assert.That(Commands(Draw(new[] { crate })).Any(c => c.Role == VolumeRole.Flash), Is.False);
             Assert.That(Commands(Draw(new[] { crate.With(0, 0, 0.8f) })).Count(c => c.Role == VolumeRole.Flash), Is.EqualTo(1));
             Assert.That(Commands(Draw(new[] { crate.With(0, 0, 0f, 0.5f) })).All(c => c.Color.A <= 128), Is.True);
@@ -366,7 +378,7 @@ namespace Bloomlings.Client.Tests
             for (int i = 0; items.Count < 30; i++)
             {
                 var kind = (PhysicsItemKind)(i % 20);
-                items.Add(VolumeItem.Resting(kind, (PhysicsPose)(i % 4), 0.6f + (i % 8), (i % 3) - 1f, 0f, 1.2f));
+                items.Add(VolumeItem.Resting(kind, (PhysicsPose)(i % 4), 0.6f + ((i % 8) * (PhysicsView.TableWidth - 1.2f) / 7f), (i % 3) - 1f, 0f, 1.2f));
             }
 
             VolumeDrawList list = Draw(items, table: true);
@@ -376,28 +388,28 @@ namespace Bloomlings.Client.Tests
         /// <summary>A sample stage: mossy posts and slabs framing jars, a pyramid of kegs on top, a crate, a can and a boot in front.</summary>
         private static IEnumerable<VolumeItem> Sample()
         {
-            yield return VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, 2.05f, 0f);
-            yield return VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, 5.95f, 0f);
-            yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, 4f, 0f, 0f, 3.3f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, Mid - 1.95f, 0f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Post, PhysicsPose.Upright, Mid + 1.95f, 0f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, Mid, 0f, 0f, 3.3f);
             for (int i = 0; i < 3; i++)
             {
-                yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, 3.1f + (0.9f * i), 0f, 0.52f);
+                yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, Mid - 0.9f + (0.9f * i), 0f, 0.52f);
             }
 
-            yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, 4f, 0f, 1.56f, 4.6f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, Mid, 0f, 1.56f, 4.6f);
             (float w, float h, _) = PhysicsVolumes.Posed(PhysicsItemKind.Keg, PhysicsPose.LyingZ);
             for (int row = 0; row < 3; row++)
             {
                 for (int i = 0; i < 3 - row; i++)
                 {
-                    float x = 4f + ((i - ((2 - row) / 2f)) * w);
+                    float x = Mid + ((i - ((2 - row) / 2f)) * w);
                     yield return new VolumeItem(PhysicsItemKind.Keg, x, 2.08f + (h / 2f) + (row * h * 0.866f), 0f, PhysicsRotation.Of(PhysicsPose.LyingZ));
                 }
             }
 
-            yield return VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, 1f, -0.6f);
-            yield return VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, 6.8f, -0.7f);
-            yield return VolumeItem.Resting(PhysicsItemKind.Boot, PhysicsPose.Upright, 7.3f, 0.3f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, Mid - 2.5f, -0.6f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, Mid + 1.9f, -0.7f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Boot, PhysicsPose.Upright, Mid + 2.75f, 0.3f);
         }
     }
 }
