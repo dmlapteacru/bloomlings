@@ -48,8 +48,15 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The world's table and floor (<see cref="PhysicsView"/>): the table's length and thickness, the floor's height.</summary>
         public const float TableWidth = PhysicsView.TableWidth, TableThickness = PhysicsView.TableThickness, FloorY = PhysicsView.FloorY;
 
-        /// <summary>The table's share of the page's width: the whole table (x from 0 to <see cref="TableWidth"/>) shows, as wide as it fits.</summary>
-        public const float TableShare = 0.94f;
+        /// <summary>
+        /// How wide the table shows (the owner's word of 2026-12-14: "make it 80% of the screen's width"): its widest picture,
+        /// the tablecloth's <see cref="PaintedCells"/> cells (<c>SlingshotScenePictures</c>), takes <see cref="PaintedShare"/> of
+        /// the page's width.
+        /// </summary>
+        public const float PaintedShare = 0.8f, PaintedCells = 7f;
+
+        /// <summary>The physics table's share of the page's width (x from 0 to <see cref="TableWidth"/>), so the painted table takes <see cref="PaintedShare"/>.</summary>
+        public const float TableShare = PaintedShare * TableWidth / PaintedCells;
 
         /// <summary>
         /// The view plane's top kept clear over the table, in cells: the tallest stage (about 4.6 high; its back row shows a
@@ -63,8 +70,12 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const float MinBelow = 5f;
 
-        /// <summary>The share of the page's spare height (on a taller phone) the sky takes, and at most how much (cells); the ground takes the rest.</summary>
-        public const float SkyShare = 0.3f, MaxExtraSky = 1.4f;
+        /// <summary>
+        /// The share of the page's spare height (on a taller phone) the sky takes, and at most how much (cells); the ground takes
+        /// the rest. Most of it goes over the table, so the table stands low, near the player (the owner's word of 2026-12-14:
+        /// "the table closer to the user's screen").
+        /// </summary>
+        public const float SkyShare = 0.8f, MaxExtraSky = 3.6f;
 
         /// <summary>The slingshot's height and Twig's, in cells, standing on the page's bottom.</summary>
         public const float SlingCells = 1.9f, HeroCells = 2.3f;

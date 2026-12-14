@@ -120,7 +120,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
                 Expect(game.Items.Any(i => i.Spec.Material == PhysicsMaterial.Moss), "the mossy slab holds the rest up");
                 Expect(game.Items.Any(i => i.Kind == PhysicsItemKind.Stone) && game.Items.Where(i => i.Kind == PhysicsItemKind.Jar).Select(i => i.Width).Distinct().Count() == 3, "stones and jars of three sizes");
-                Expect(r.Shelves.Width >= p.Width * 0.85f, "the table spans about the page's width");
+                Expect(Math.Abs((r.Cell * SlingshotPhysicsLook.PaintedCells) - (p.Width * SlingshotPhysicsLook.PaintedShare)) < p.Width * 0.02f, "the painted table takes 80 % of the page's width");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
                 Tap(p, HomeScreen.BubbleBox(Regions(p), app, "minigame:slingshot_physics"));

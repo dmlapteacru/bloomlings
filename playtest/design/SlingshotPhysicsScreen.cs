@@ -204,7 +204,11 @@ namespace Bloomlings.Playtest.Design
             SlingshotScreen.Acorns(p, r, game.Acorns);
             SlingshotScreen.Reward(p, r, game.Current.Reward, table: true);
             Kit.SecondaryButton(p, r.Test, PlaytestText.F("minigame.slingshot.test", SlingshotGame.TestAcorns), () => game.AddAcorns(SlingshotGame.TestAcorns));
-            p.Text(PlaytestText.T(game.Acorns > 0 ? "minigame.slingshot_physics.hint" : "minigame.slingshot.empty"), r.Hint.CenterX, r.Hint.CenterY, T.Caption, C.InkBrown, r.Hint.Width * 0.92f);
+            // No hint under the scene (the owner, 2026-12-14: "remove the hint, we will do it later"); only the empty pouch says so.
+            if (game.Acorns <= 0)
+            {
+                p.Text(PlaytestText.T("minigame.slingshot.empty"), r.Hint.CenterX, r.Hint.CenterY, T.Caption, C.InkBrown, r.Hint.Width * 0.92f);
+            }
 
             Sounds(app, s);
 

@@ -85,17 +85,17 @@ namespace Bloomlings.Client.UI.Design
         public static SlingshotTablePicture TableFor(int stage) => StageTables[((stage % StageTables.Length) + StageTables.Length) % StageTables.Length];
 
         /// <summary>The background's size as made (px; the build may store it smaller, the aspect is what counts).</summary>
-        public const int BackgroundWidth = 941, BackgroundHeight = 1672;
+        public const int BackgroundWidth = 897, BackgroundHeight = 1752;
 
         /// <summary>
-        /// The background's lawn row where things land, as a share of its height (row 1260 of 1672, measured by eye): on a
-        /// page that leaves room it is put on the floor line under the table's front edge; on phones the picture covers the
-        /// page's height exactly and it lands within a few rows of it.
+        /// The background's lawn row where things land, as a share of its height (row 1320 of the owner's second picture's
+        /// 1752, measured by eye): on a page that leaves room it is put on the floor line under the table's front edge; on
+        /// phones the picture covers the page's height and it lands near it.
         /// </summary>
-        public const float BackgroundGround = 1260f / BackgroundHeight;
+        public const float BackgroundGround = 1320f / BackgroundHeight;
 
-        /// <summary>Where the background's open lawn starts in front of the fair's tents and target (row 880 of 1672), as a share of its height.</summary>
-        public const float BackgroundLawn = 880f / BackgroundHeight;
+        /// <summary>Where the background's open lawn starts in front of the fair's tents and target (row 940 of 1752), as a share of its height.</summary>
+        public const float BackgroundLawn = 940f / BackgroundHeight;
 
         /// <summary>The whole table canvas on the page, its master px scaled to the page's cells.</summary>
         public static Box TableBox(VolumeViewport view)

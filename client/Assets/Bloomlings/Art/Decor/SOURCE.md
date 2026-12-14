@@ -136,7 +136,7 @@ same numbers).
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
-| `slingshot-background.jpg` | a spring fair under a blossoming tree: tents with bunting, a windmill, a target, a big lawn | `background-spring-fair.png` 941 × 1672 `c4a613f4154d85136c17e50bd107d89ab449a3d72082278fa0ef98a0a3172128` | 941 × 1672 JPEG | `29d06a1dd232f3eaec91ee0301a45afe431bcb596f7726ee4b292c38579b3386` |
+| `slingshot-background.jpg` | a spring fair: tents with bunting, a windmill, a target, a big lawn (the owner's second background of 2026-12-14, without the blossoming tree and the front flowers) | `background-spring-fair-2.png` 897 × 1752 `36bdbf2868067b3098dc4575a17ce321e40121d5ab791230babbcc39d652b387` | 897 × 1752 JPEG | `0c171084a3a5026447e210ce9db83c9393d1278e6e40a875bf55cb2adaac85d7` |
 | `slingshot-table-yellow.png` | a wooden table, a yellow gingham cloth hanging under its top | `table-yellow-gingham.png` 1122 × 1402 `806b48dd7277c4f7ea1b1a05d7376a53f2ce9354794ec0aeaa4dd8fdf1dbe1b6` | 1184 × 518 | `f1a29b48fa133289f53048afd32db602d40ab0ed0b14e26b992610afe94091a9` |
 | `slingshot-table-red.png` | a red gingham cloth over the whole table | `table-red-gingham.png` 1122 × 1402 `7830731ddf733e43ef9dfb808d312d5933aa131d5e1edbc0560128c410480789` | 1184 × 518 | `a1611ea3468d6b7c3b4d155bfabd92580eb88fae1afe903b1462e820221154ee` |
 | `slingshot-table-pink.png` | a pink polka-dot cloth over the front of a plank top, a rail between the legs | `table-pink-dots.png` 1122 × 1402 `88608d61db8cf17890339edad080d5711efb0f0c32cacf34fb42242e798da150` | 1184 × 518 | `ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7` |

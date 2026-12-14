@@ -225,14 +225,14 @@
  ],
  "background": {
   "picture": "slingshot-background.jpg",
-  "source": "tools/slingshot-skins/source/scene/background-spring-fair.png",
-  "sourceSha256": "c4a613f4154d85136c17e50bd107d89ab449a3d72082278fa0ef98a0a3172128",
-  "width": 941,
-  "height": 1672,
-  "lawnRow": 880,
-  "groundRow": 1260,
-  "sha256": "29d06a1dd232f3eaec91ee0301a45afe431bcb596f7726ee4b292c38579b3386",
-  "bytes": 307680
+  "source": "tools/slingshot-skins/source/scene/background-spring-fair-2.png",
+  "sourceSha256": "36bdbf2868067b3098dc4575a17ce321e40121d5ab791230babbcc39d652b387",
+  "width": 897,
+  "height": 1752,
+  "lawnRow": 940,
+  "groundRow": 1320,
+  "sha256": "0c171084a3a5026447e210ce9db83c9393d1278e6e40a875bf55cb2adaac85d7",
+  "bytes": 238876
  },
  "logo": {
   "picture": "slingshot-logo.png",

@@ -33,10 +33,10 @@ namespace Bloomlings.Client.Tests
         private const float TallestStage = 4.6f;
 
         /// <summary>
-        /// The least of a phone's width the table takes: on a tall phone (19.5:9, 21:9) it is fit by width, on 16:9 the scene's
-        /// height clamps it a little (its things still a good deal bigger than on the eight-cell table of before, 2026-12-14).
+        /// The least of a phone's width the physics table takes: the painted table at 80 % of the page (the owner's word of
+        /// 2026-12-14) puts the physics table at about 75 %, fit by width on every phone.
         /// </summary>
-        private const float MinPhoneShare = 0.85f;
+        private const float MinPhoneShare = SlingshotPhysicsLook.TableShare - 0.01f;
 
         private static IEnumerable<(SlingshotRegions R, Box Safe, bool Phone, bool Tall)> Pages() =>
             Shapes.Select(s =>

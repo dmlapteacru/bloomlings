@@ -71,17 +71,17 @@ TABLES = [
     ('slingshot-table-pink', 'table-pink-dots.png', 590),
     ('slingshot-table-blue', 'table-blue-stripes.png', 650),
 ]
-BACKGROUND = ('slingshot-background.jpg', 'background-spring-fair.png')
+BACKGROUND = ('slingshot-background.jpg', 'background-spring-fair-2.png')
 LOGO = ('slingshot-logo.png', 'slingshot-logo.png')
 LOGO_WIDTH = 768        # a little over twice its width in the header on a 1080 px page (about 340 px)
 JPEG_QUALITY = 90       # as the backgrounds (specs/005-reference-look/pictures.md B)
 
-# The background's rows (px of the owner's 941 x 1672 picture), measured by eye: where the open lawn starts in front of
-# the fair's tents and target, and a lawn row where things land (the game puts it on the floor line under the table's
-# front edge when the page leaves room; on phones the picture covers the page's height exactly and it lands at
-# 1180-1340).
-BACKGROUND_LAWN_ROW = 880
-BACKGROUND_GROUND_ROW = 1260
+# The background's rows (px of the owner's second picture, 897 x 1752, of 2026-12-14: the fair without the blossoming
+# tree and the front flowers, the first one's background-spring-fair.png kept as source), measured by eye: where the open
+# lawn starts in front of the fair's tents and target, and a lawn row where things land (the game puts it on the floor
+# line under the table's front edge when the page leaves room; on phones the picture covers the page's height).
+BACKGROUND_LAWN_ROW = 940
+BACKGROUND_GROUND_ROW = 1320
 
 
 def sha(path):
