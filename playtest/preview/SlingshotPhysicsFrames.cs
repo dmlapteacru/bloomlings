@@ -14,7 +14,7 @@ namespace Bloomlings.Playtest.Preview
     /// since 2026-12-14; frames 367–372, 374–375): Home with both slingshot bubbles, the first table as placed, a pull with its
     /// dotted arc into the scene and the cross on an item, the acorn striking a jar (its flash and shards), the third table
     /// caving in mid-shot with something going off the table's back, the first table cleared, the last table as placed, and
-    /// a big collapse on it mid-shot. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs). The mid-shot frames
+    /// a big collapse on it mid-shot with its combo. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs). The mid-shot frames
     /// pick their shot on a fresh copy of the stage (every item's visible middle tried, the best show kept), then play it on
     /// the page and stop at the moment it showed best.
     /// </summary>
@@ -180,7 +180,7 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotRegions r = Page(p);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
 
-                // Every item but the last by the bot, the last by a tap on it.
+                // Every item but the last by the bot, the last by a tap on it (or the bot's last shot took the last ones too).
                 for (int shots = 0; game.Items.Count > 1; shots++)
                 {
                     Expect(shots < 80, "the simple bot leaves one item within 80 acorns");
@@ -203,9 +203,15 @@ namespace Bloomlings.Playtest.Preview
                         Run(app, p, 1f / 30f);
                     }
 
-                    Run(app, p, SlingshotPhysicsLook.ClearedDelay + 0.1f);
+                    if (!game.StageCleared)
+                    {
+                        Run(app, p, 0.1f);
+                    }
                 }
 
+                // The card waits for the last break, however the table was emptied.
+                Expect(game.StageCleared && !game.Busy, "the table is empty");
+                Run(app, p, SlingshotPhysicsLook.ClearedDelay + 0.1f);
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.cleared")), "the cleared card");
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.next")), "its Next table button");
                 Run(app, p, 0.4f);
@@ -218,7 +224,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.table", PhysicsItems.Stages.Count, PhysicsItems.Stages.Count)), "the progress says 6 / 6");
             });
 
-            yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, its stone coming down on what it held", (p, data) =>
+            yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, its stone coming down on what it held, and its combo popping over the table", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
@@ -228,6 +234,9 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.SlingshotPhysics.FireAt(u, v), "the shot is fired");
                 RunPastHit(app, p, after);
                 Expect(game.Hits.Count > 0 && game.Items.Count(i => i.Moving) >= 3, "the shot brings things down");
+                int broken = game.Hits.Count(h => h.Broke);
+                Expect(broken >= SlingshotPhysicsLook.ComboFrom, "three or more gone in one shot");
+                Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.combo", broken)), "the combo pops over the table");
             });
 
             foreach (Fixture f in SlingshotPhysicsItems(content))
@@ -309,11 +318,28 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>
-        /// A big collapse: the things moving, more for those already far from where they stood (the structure coming down, not
-        /// one cup tipping), the breaks of the last half second, best a little after the strike.
+        /// A big collapse with its combo showing (three or more gone, the last of them still popping in full): the things moving,
+        /// more for those already far from where they stood (the structure coming down, not one cup tipping), the breaks of the
+        /// last half second, best a little after the strike.
         /// </summary>
         private static float Collapse(SlingshotPhysicsGame game, float after)
         {
+            int broken = 0;
+            float lastBreak = float.MinValue;
+            foreach (PhysicsHit hit in game.Hits.Where(h => h.Broke))
+            {
+                broken++;
+                lastBreak = Math.Max(lastBreak, hit.At);
+            }
+
+            // The combo pops in full for 70 % of its time: a moment well inside that and a few frames past the break that made
+            // it, whatever the page's frames round to.
+            float since = game.Time - lastBreak;
+            if (broken < SlingshotPhysicsLook.ComboFrom || since < 0.12f || since > SlingshotPhysicsLook.ComboSeconds * 0.55f)
+            {
+                return float.MinValue;
+            }
+
             float moving = 0f;
             foreach (PhysicsItem item in game.Items)
             {
