@@ -150,7 +150,9 @@ function pilotCatalogHash(levelsInOrder){return sha256(JSON.stringify(levelsInOr
 function repackAudit(from,to,game){const failures=[],results={},t=(fs.existsSync(path.join(game,'transfers.jsonl'))?fs.readFileSync(path.join(game,'transfers.jsonl'),'utf8').trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)):[]).find(x=>x.wave&&x.wave[0]===from&&x.wave[1]===to);
  if(!t||!t.exportedAt||!t.validatedAt)return {failures:[`repack: L${from}–L${to} was never transferred (no exported + validated record in transfers.jsonl)`]};
  let report=null;for(let n=from;n<=to;n++){const pr=readJSON(path.join(game,'proofs',`${lid(n)}.json`));if(!pr||!pr.audit){failures.push(`repack: no proof with an audit for ${lid(n)} in ${rel(game)}`);continue;}results[n]=pr.audit;report=report||pr.audit.report;}
- return {failures,results,report};}
+ // the owner's sequence exceptions of the previous export are carried over with the audit
+ const prev=readJSON(path.join(game,'export',`${lid(from)}-${lid(to)}`,'export.json')),sequenceExceptions=((prev&&prev.exceptions)||[]).filter(x=>x.sequence);
+ return {failures,results,report,sequenceExceptions};}
 function stripEngine(o){if(Array.isArray(o))return o.map(stripEngine);if(o&&typeof o==='object'){const r={};for(const k of Object.keys(o))if(k!=='engine')r[k]=stripEngine(o[k]);return r;}return o;}
 function repackSame(from,to,out,game){const prev=path.join(game,'export',`${lid(from)}-${lid(to)}`),diffs=[];
  for(const d of ['levels','pictures']){const a=path.join(prev,d),b=path.join(out,d);if(!fs.existsSync(a)){diffs.push(`repack: no previous export ${rel(a)}`);continue;}

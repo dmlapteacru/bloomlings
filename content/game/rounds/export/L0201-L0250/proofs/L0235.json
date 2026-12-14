@@ -1,0 +1,277 @@
+{
+ "format": "round-proof.v1",
+ "number": 235,
+ "definitionVersion": 1,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 15375000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 27400000
+   },
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 53525000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 75150000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 99050000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 113700000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 154450000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 161525000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 161525000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 186525000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 202075000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 246525000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 262750000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 282050000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 299675000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 316425000
+   },
+   {
+    "type": "tap",
+    "pod": 27,
+    "atUs": 352550000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 352550000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 375300000
+   },
+   {
+    "type": "tap",
+    "pod": 29,
+    "atUs": 393600000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 407600000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 429175000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 464800000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 485225000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 507150000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 525200000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 100,
+  "wins": 30,
+  "share": 0.3,
+  "wilson95": [
+   0.219,
+   0.396
+  ],
+  "classOfShare": "Hard",
+  "borderline": false
+ },
+ "checks": {
+  "forced": 0.31,
+  "opening": {
+   "first": {
+    "openings": 3,
+    "wins": 0
+   },
+   "three": {
+    "openings": 34,
+    "wins": 2,
+    "share": 0.06
+   },
+   "ok": true,
+   "strategies": [
+    "most-now"
+   ]
+  },
+  "hold": true,
+  "greedyLoses": true,
+  "hiddenMatters": {
+   "ok": true,
+   "pods": [
+    {
+     "pod": 25,
+     "revealAt": 8,
+     "gap": 0,
+     "newColour": true
+    },
+    {
+     "pod": 11,
+     "revealAt": 15,
+     "gap": 0,
+     "newColour": true
+    }
+   ]
+  },
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.21,
+   "tight": 0.96
+  },
+  "calm": {
+   "runs": 400,
+   "wins": 209,
+   "share": 0.523,
+   "wilson95": [
+    0.474,
+    0.571
+   ],
+   "borderline": true,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 3,
+   "traps": 3,
+   "top": 1
+  },
+  "shutters": {
+   "shutters": [
+    {
+     "shutter": 0,
+     "material": "A",
+     "count": 65,
+     "cells": 42,
+     "atW": 0.11,
+     "command": 4,
+     "front": 0
+    }
+   ],
+   "lastOpenAtW": 0.11,
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "створки 1 (A 65): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)"
+   ]
+  },
+  "accents": {
+   "materials": [
+    {
+     "code": "F",
+     "name": "Фуксия",
+     "from": "C",
+     "cells": 2,
+     "clusters": 1,
+     "pods": [
+      {
+       "pod": 28,
+       "count": 2,
+       "row": 2
+      }
+     ]
+    }
+   ],
+   "cells": 2,
+   "pressure": {
+    "with": 1.21,
+    "without": 1.06
+   }
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0201-L0250.md",
+  "notes": [
+   "створки 1 (A 65): при открытии ни одна клетка под ними не доступна сразу (§8: новый фронт)",
+   "спокойная игра 52 % на границе по Wilson — решение человека (§5)",
+   "слой Б: стоят без работы 1.21 < 1.5 (§13, quality.json)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}
