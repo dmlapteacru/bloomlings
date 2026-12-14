@@ -14,7 +14,8 @@ namespace Bloomlings.Playtest.Preview
     /// 2026-12-14): the twenty kinds each on a small table upright, lying along the table, lying toward the viewer and turned a
     /// quarter with its damage (a cracking item at its last hit, tin struck twice), the acorn in four turns; then a big central
     /// structure on the full table built straight from the kit's solids (mossy posts and slabs framing jars, a pyramid of kegs
-    /// lying end on over it, a crate, a can and a boot in front, the acorn on its way), a jar popping on it, a can's clank and a
+    /// lying end on over it, a crate, a can and a boot in front, the acorn on its way), a jar popping on it (its pieces cut from
+    /// the jar's pictures, under the top slab; the jars wear the owner's labels and lids of both themes), a can's clank and a
     /// boot's landing on the ground in front, and a hard knock's dust.
     /// </summary>
     public static partial class Fixtures
@@ -60,7 +61,7 @@ namespace Bloomlings.Playtest.Preview
                     if (k < kinds)
                     {
                         var kind = (PhysicsItemKind)k;
-                        VolumeItem item = VolumeItem.Resting(kind, SheetPoses[pose], x, 0f, 0f, 1.4f);
+                        VolumeItem item = VolumeItem.Resting(kind, SheetPoses[pose], x, 0f, 0f, 1.4f, SheetDesign(kind, pose));
                         if (SheetPoses[pose] == PhysicsPose.Turned)
                         {
                             PhysicsItemSpec spec = PhysicsItems.Of(kind);
@@ -94,14 +95,21 @@ namespace Bloomlings.Playtest.Preview
             }
 
             SlingshotPhysicsVolumeArt.AddAcorn(renderer, PhysicsView.Mid - 1.9f, 3.6f, -0.9f, 0.34f, PhysicsRotation.About(0f, 0f, 1f, 0.4f));
+
+            // A jar popping on the structure: its pieces cut from the jar as drawn, where it stood under the top slab.
+            (_, float slabTop, _) = PhysicsVolumes.Size(PhysicsItemKind.Slab, 1f);
+            VolumeItem popped = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, PhysicsView.Mid + 1.27f, 0f, slabTop, design: SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 3, false));
+            var shards = new VolumeShards(SlingshotPhysicsVolumeArt.Look);
+            shards.Cut(popped, 11);
+            renderer.AddAnchor(popped, SlingshotPhysicsBreaks.FirstTag);
             VolumeDrawList list = renderer.Build();
-            SlingshotPhysicsVolumeArt.Paint(p, list, full);
+            SlingshotPhysicsVolumeArt.Paint(p, list, full, tag => SlingshotPhysicsVolumeArt.Paint(p, shards.At(0.15f, 0.4f, -0.6f), full));
             Expect(list.Count <= 1000, "the structure's seventeen items stay within the volumes' drawing budget (" + list.Count + " commands)");
 
-            // A jar popping on the structure, a can's clank and a boot's landing on the ground in front, a hard knock's dust.
+            // The popping jar's sparkles, a can's clank and a boot's landing on the ground in front, a hard knock's dust.
             float cell1 = full.Scale;
-            (float ju, float jv, _) = PhysicsView.Project(PhysicsView.Mid + 1.27f, 0.52f + 0.48f, 0f);
-            SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Jar, full.X(ju), full.Y(jv), 0.4f, 0.6f, 0.15f, cell1, 11);
+            (float ju, float jv, _) = PhysicsView.Project(popped.X, popped.Y, popped.Z);
+            SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Jar, full.X(ju), full.Y(jv), 0.4f, 0.6f, 0.15f, cell1, 11, shards: false);
             (float cu, float cv, _) = PhysicsView.Project(PhysicsView.Mid - 2.4f, PhysicsView.FloorY, PhysicsView.Front - 0.6f);
             SlingshotPhysicsArt.Debris(p, PhysicsItemKind.Can, full.X(cu), full.Y(cv), 0f, 0f, 0.12f, cell1, 12);
             (float bu, float bv, _) = PhysicsView.Project(PhysicsView.Mid + 2.9f, PhysicsView.FloorY, PhysicsView.Front - 0.5f);
@@ -109,6 +117,15 @@ namespace Bloomlings.Playtest.Preview
             (float pu, float pv, _) = PhysicsView.Project(PhysicsView.Mid + 1.95f, 0f, -0.3f);
             SlingshotPhysicsArt.Puff(p, full.X(pu), full.Y(pv), 0.8f, 0.12f, cell1);
         }
+
+        /// <summary>The jars' designs on the sheet (the owner's pictures, both themes; the other kinds have none).</summary>
+        private static int SheetDesign(PhysicsItemKind kind, int pose) => kind != PhysicsItemKind.Jar ? 0 : pose switch
+        {
+            0 => SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 0, false),
+            1 => SlingshotPhysicsSkins.Design(SlingshotTheme.Valentine, 1, false),
+            2 => SlingshotPhysicsSkins.Design(SlingshotTheme.Valentine, 2, true),
+            _ => SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 3, true),
+        };
 
         private static readonly float SheetPitchCos = (float)Math.Cos(PhysicsView.Pitch), SheetPitchSin = (float)Math.Sin(PhysicsView.Pitch);
 
@@ -128,10 +145,9 @@ namespace Bloomlings.Playtest.Preview
             float inner = (right - left) - postW - 0.04f;
             yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, middle, 0f, 0f, inner);
             float shelf = slabH;
-            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle - 1.27f, 0f, shelf);
-            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle - 0.45f, 0f, shelf).With(0, 0, 0.55f);
+            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle - 1.27f, 0f, shelf, design: SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 0, false));
+            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle - 0.45f, 0f, shelf, design: SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 2, true)).With(0, 0, 0.55f);
             yield return VolumeItem.Resting(PhysicsItemKind.HoneyPot, PhysicsPose.Upright, middle + 0.41f, 0.05f, shelf);
-            yield return VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, middle + 1.27f, 0f, shelf);
             float lintel = postH;
             yield return VolumeItem.Resting(PhysicsItemKind.Slab, PhysicsPose.Upright, middle, 0f, lintel, (right - left) + postW + 0.3f);
 

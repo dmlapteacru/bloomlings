@@ -29,6 +29,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The next shot's wind-up: the tapped point until the release, Twig's frame or the drawn band at a moment.</summary>
         public SlingshotWindUp WindUp { get; } = new SlingshotWindUp(TwigSling);
 
+        /// <summary>The pictured jars' breaks being shown, cut from the jars as drawn (reused frame to frame).</summary>
+        public SlingshotPhysicsBreaks Breaks { get; } = new SlingshotPhysicsBreaks();
+
         /// <summary>
         /// The owner's frames of Twig shooting his slingshot (<see cref="OwnerPictures.TwigSling"/>, the Decor folder), when the
         /// build carries their <c>twig-sling.json</c> and every frame it counts; else null.
@@ -244,12 +247,18 @@ namespace Bloomlings.Playtest.Design
 
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
                 int damage = item.Spec.Breakable ? item.Spec.Hits - item.Hp : 0;
-                renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, damage, item.Struck, flash, alpha));
+                int design = SlingshotPhysicsSkins.Design(item.Kind, item.Id);
+                renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, damage, item.Struck, flash, alpha, design));
             }
 
             AddAcorn(renderer, r, game, s.WindUp.Animation);
+
+            // A jar's break: its pieces, cut from the jar as drawn, where it stood in the order.
+            s.Breaks.Add(renderer, game);
             VolumeDrawList list = renderer.Build();
-            SlingshotPhysicsVolumeArt.Paint(p, list, SlingshotPhysicsLook.View(r));
+            VolumeViewport view = SlingshotPhysicsLook.View(r);
+            s.Breaks.Begin(p, view, game.Time);
+            SlingshotPhysicsVolumeArt.Paint(p, list, view, s.Breaks.Anchor);
             return list;
         }
 
@@ -436,7 +445,7 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     (float gx, float gy) = SlingshotPhysicsLook.Project(r, hit.X, SlingshotPhysicsLook.FloorY, hit.Z);
-                    SlingshotPhysicsArt.Debris(p, hit.Kind, gx, landing ? gy : gy - (cell * 0.3f), vu, Math.Min(0f, vv), since, cell, hit.Id);
+                    SlingshotPhysicsArt.Debris(p, hit.Kind, gx, landing ? gy : gy - (cell * 0.3f), vu, Math.Min(0f, vv), since, cell, hit.Id, shards: !SlingshotPhysicsBreaks.Cuts(hit));
                     continue;
                 }
 
@@ -452,7 +461,8 @@ namespace Bloomlings.Playtest.Design
                     y += PhysicsVolumes.Size(hit.Kind).Height * cell / 2f;
                 }
 
-                SlingshotPhysicsArt.Debris(p, hit.Kind, x, y, vu, vv, since, cell, hit.Id);
+                // A pictured jar's pieces are cut from it in the scene (SlingshotPhysicsBreaks): only its sparkles here.
+                SlingshotPhysicsArt.Debris(p, hit.Kind, x, y, vu, vv, since, cell, hit.Id, shards: !SlingshotPhysicsBreaks.Cuts(hit));
             }
         }
 

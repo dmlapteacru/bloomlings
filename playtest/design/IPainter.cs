@@ -54,6 +54,16 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         void StrokePolygon(float[] points, int first, int count, float width, Rgba color, bool closed = true);
 
+        /// <summary>
+        /// Triangles of a picture (Slingshot+'s skins, the owner's pictures on the volumes), one call a mesh:
+        /// <paramref name="count"/> vertices (every three a triangle) from vertex <paramref name="first"/>, their positions as x, y
+        /// pairs in surface pixels in <paramref name="positions"/> and their picture coordinates as u, v pairs (0–1 across the
+        /// picture, v down from its top) at the same indices of <paramref name="uvs"/>, sampled with linear filtering and drawn
+        /// at <paramref name="alpha"/> times the alpha stack. The edges are not smoothed (callers seal them, <c>VolumeRole.Seal</c>).
+        /// It follows the clip and transform stacks. A picture still loading draws nothing (the frame waits for it on a device).
+        /// </summary>
+        void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha);
+
         /// <summary>A <see cref="ShapeLibrary"/> shape fitted into <paramref name="box"/> and tinted.</summary>
         void Shape(string id, Box box, Rgba color);
 
@@ -199,6 +209,39 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Records that an asset slot is drawn procedurally here (the preview's inventory check; a no-op on a device).</summary>
         void Mark(string slotId);
+    }
+
+    /// <summary>
+    /// The picture <see cref="IPainter.Triangles"/> samples: an owner picture the build carries, by its sprite name
+    /// (<see cref="IPainter.Sprite"/>), or an engine-free RGBA picture made once at a fixed size and cached by its key (a drawn
+    /// stand-in, as <see cref="IPainter.Picture"/> makes them: straight alpha, rows from the top).
+    /// </summary>
+    public readonly struct MeshTexture
+    {
+        private MeshTexture(string? sprite, string? key, int width, int height, Func<int, int, byte[]>? render)
+        {
+            SpriteName = sprite;
+            Key = key;
+            Width = width;
+            Height = height;
+            Render = render;
+        }
+
+        /// <summary>The owner picture's sprite name, or null for a made picture.</summary>
+        public string? SpriteName { get; }
+
+        /// <summary>A made picture's cache key, size and renderer (the same key always renders the same picture).</summary>
+        public string? Key { get; }
+
+        public int Width { get; }
+
+        public int Height { get; }
+
+        public Func<int, int, byte[]>? Render { get; }
+
+        public static MeshTexture Sprite(string name) => new MeshTexture(name, null, 0, 0, null);
+
+        public static MeshTexture Made(string key, int width, int height, Func<int, int, byte[]> render) => new MeshTexture(null, key, width, height, render);
     }
 
     /// <summary>The polygons of <see cref="IPainter"/> from the first point of the array.</summary>

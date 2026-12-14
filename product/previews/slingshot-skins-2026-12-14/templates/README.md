@@ -12,8 +12,8 @@ The demo of the whole idea is `../demo-sheet.png`. The plan (in Russian) is `pro
 | `table-template.png` | Guide sheet for the table: the canvas box with a px grid, the top (fixed front and back edges), the front face, the apron, the legs, the floor line, the overhang limit, and the item zone above the table. |
 | `table.canvas-guide.png` | The same guides at the exact canvas size (2108 x 976), as a layer to paint over. |
 | `label-template.png` | One jar explained: the label strip (FRONT, sides, seam, the half one view shows, the middle third for words), the lid disc (BACK at the top), and the jar wearing the guides. |
-| `jar.wrap.template.png` | The jar's strip guide at its exact size (644 x 212), to paint over. |
-| `jar.lid-top.template.png` | The jar's lid guide at its exact size (193 x 193: a 185 px disc + 4 px bleed). |
+| `jar.wrap.template.png` | The jar's full strip guide (644 x 212), for a wrap all the way round. The owner's jars use a label banner instead (see "The jar: what the owner delivers" below). |
+| `jar.lid-top.template.png` | The jar's lid guide at its exact size (193 x 193: a 185 px disc + 4 px bleed). The owner's lids are 512 x 512 discs (below). |
 | `twig-slingshot-template.png` | Twig with the slingshot: the 1120 x 1200 canvas, the feet line and the scale (1 cell = 359 px). Its anchors (forkLeft, forkRight, pouchRest, grip), pull positions and draw order are from the earlier finger-pull design and no longer apply: the frames now animate the whole shot ([Twig with the slingshot](#twig-with-the-slingshot)). |
 
 The tool `tools/slingshot-skins templates` (phase P3) will write the same kind of exact-size guide for every picture
@@ -65,6 +65,39 @@ below, generated from the physics shapes, so a guide can never disagree with the
 - The tool compiles them (phase P3) into `client/Assets/Bloomlings/Art/MiniGames/Resources/Slingshot/<kind>.<state>.png`
   plus `skins-runtime.json`. Those generated sheets go into the APK; your source pictures never do.
 
+## The jar: what the owner delivers (in the game since the pilot of 2026-12-14)
+
+The owner made the jars' pictures with AI: a front **label banner** and a **lid disc** per design, not a full-circumference
+wrap. The game builds the jar's wrap from the label.
+
+| File | Size | What it is |
+|---|---|---|
+| `jar-label-<theme>-<fruit>.png` | 704 x 280 RGBA (about 2.5 : 1) | The label seen from the front: a rounded banner, transparent round it, the fruit sticking up over its top edge, the name in letters, a lace or gingham band. Themes `spring`, `valentine`; fruits `peach`, `blackberry`, `raspberry`, `strawberry`: 8 files. |
+| `jar-lid-<name>.png` | 512 x 512 RGBA | The lid seen from straight above, a disc filling the square to 4 px of its edge, the top of the picture at the back. `<name>` is a fruit (its labels' lid) or a theme's own lid, `spring` (spring flowers) or `hearts` (Valentine): 6 files. |
+
+**Where they go:** `client/Assets/Bloomlings/Art/MiniGames/Resources/Slingshot/`, under exactly these names (the record of
+where each came from is `client/Assets/Bloomlings/Art/MiniGames/SOURCE.md`). The preview embeds that folder and the APK
+carries it as its `slingshot/` assets; the code names them in `OwnerPictures.JarLabel` / `JarLid`. A new design is a new
+label (and, if it has its own, a lid) with a new name there and a line in `SlingshotPhysicsSkins`.
+
+**How the label goes round the jar:** its middle is the jar's FRONT. It takes 20 % to 80 % of the body's side from the top
+(the clear glass band over it, a strip of jam under it) and keeps its aspect, so on today's jar it reaches about 180° round:
+the name reads on a jar that faces the viewer and the banner's ends turn away round its sides. Everything round it is
+transparent and shows the jar's base colour: the fruit's jam behind the glass (peach orange, blackberry deep purple,
+raspberry pink-red, strawberry red), lit by the game. The width comes from the jar's real radius and height, so one picture
+fits every jar size. Keep the name in the middle half of the banner's width: its outer quarters lean away.
+
+**How the lid goes on:** the disc on the lid's top, the picture's top at the back, its rim at 97 % of the picture's side (the
+soft 4 px edge is cut off). The lid's side band takes the lid's rim colour. The jar's glass top band, its gloss, the light,
+the outline and the pop are the game's.
+
+**Designs:** two themes; a table (or a week) wears one, set in one place (`SlingshotPhysicsSkins.Theme`, Spring in the
+playtest). A jar's design is chosen from its piece: its fruit, and about one jar in three wears the theme's own lid (spring
+or hearts) instead of its fruit's, so all six lids show. When a file is missing the game draws a stand-in of the same shape
+(a cream banner with a pink flower, a gingham lid).
+
+**When it pops** its pieces are cut from the drawn jar: each piece carries its part of the label or the lid. No shard art.
+
 ## Projection types (how a picture is put on)
 
 | Type | What you draw | How it goes on |
@@ -87,7 +120,7 @@ is N + 8 (4 px bleed). Optional pictures are marked (opt.); without them the bas
 
 | Kind | Size (cells) | Pictures | Colours | States |
 |---|---|---|---|---|
-| Jar | 0.8 x 0.96 | `jar.wrap` 644 x 212 (body; label in the middle third, transparent elsewhere); `jar.lid-top` 193 x 193 (disc 185); `jar.lid-band` 580 x 35 (opt., seamless) | body, lid | whole |
+| Jar | 0.8 x 0.96 | in the game since the pilot: a label banner `jar-label-<theme>-<fruit>` 704 x 280 and a lid disc `jar-lid-<fruit or theme lid>` 512 x 512 (see "The jar: what the owner delivers"); a full wrap 644 x 212 still works | the fruit's jam, the lid's rim | whole |
 | Bottle | 0.48 x 1.4 | `bottle.wrap` 387 x 223; `bottle.neck` 163 x 137 (opt.); `bottle.cork-top` 60 x 60 (disc 52) | glass, cork | whole |
 
 ### Porcelain (pops at the 1st hit)
@@ -201,7 +234,7 @@ and flies to the tapped thing. Taps do nothing until the animation is over.
 - To light up every kind: 33 item pictures, 6 tiles (wood, end grain, shingle, stone, moss, boot rubber), 2 cracks and
   2 scene pictures (background, table): 43 files, plus Twig's frames and `twig-sling.json`. With every optional one (12
   item pictures): 55, plus Twig's.
-- First pilot (stage 1): `jar.wrap`, `jar.lid-top`, `bottle.wrap`, `bottle.cork-top`, `tile.stone`, `tile.moss`,
+- First pilot (stage 1): the jar's labels and lids (delivered, in the game), `bottle.wrap`, `bottle.cork-top`, `tile.stone`, `tile.moss`,
   `table.png`, `background.jpg`, the Twig frames. Judge them on the phone, then the other kinds in stage order.
 
 ## Placeholder pictures of the demo

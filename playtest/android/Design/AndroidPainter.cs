@@ -315,6 +315,120 @@ namespace Bloomlings.Playtest.Droid
             _canvas.DrawPath(_polygon, paint);
         }
 
+        // ---- Triangles of a picture (Slingshot+'s skins) ----
+
+        /// <summary>The vertex mode, fetched once (a Java enum constant).</summary>
+        private static Canvas.VertexMode? s_triangles;
+
+        /// <summary>
+        /// The picture shaders by the picture's key, each with the bitmap it samples: made again when the cache hands out a new
+        /// bitmap for the key (the old one was dropped and made again), never one a mesh.
+        /// </summary>
+        private static readonly Dictionary<string, (Bitmap Bitmap, BitmapShader Shader)> MeshShaders = new Dictionary<string, (Bitmap, BitmapShader)>(StringComparer.Ordinal);
+
+        // The vertex arrays by their length: the binding copies a whole managed array across to Java for each call, so each
+        // mesh gets one of exactly its length, kept for the next frame's (a frame's meshes come in a few lengths).
+        private readonly Dictionary<int, float[]> _meshVertices = new Dictionary<int, float[]>();
+        private readonly Dictionary<int, float[]> _meshTexels = new Dictionary<int, float[]>();
+
+        /// <summary>
+        /// Draws the triangles with <c>Canvas.drawVertices</c> (TRIANGLES, a <see cref="BitmapShader"/> of the picture; the
+        /// texture coordinates are the bitmap's pixels): one call a mesh, its two arrays crossing to Java once each. Hardware
+        /// canvases draw vertices from Android 10 (API 29), the playtest's minimum; the full playtest records its frames into an
+        /// <c>android.graphics.Picture</c>, which keeps them as any other draw. While the picture is still being made or decoded
+        /// the frame waits for it (<see cref="Missing"/>), as for the other pictures.
+        /// </summary>
+        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha)
+        {
+            count -= count % 3;
+            if (count < 3)
+            {
+                return;
+            }
+
+            Bitmap? bitmap = MeshBitmap(texture, out string key);
+            if (bitmap == null || _recording)
+            {
+                return;
+            }
+
+            if (!MeshShaders.TryGetValue(key, out (Bitmap Bitmap, BitmapShader Shader) entry) || !ReferenceEquals(entry.Bitmap, bitmap))
+            {
+                entry.Shader?.Dispose();
+                entry = (bitmap, new BitmapShader(bitmap, Shader.TileMode.Clamp!, Shader.TileMode.Clamp!));
+                MeshShaders[key] = entry;
+            }
+
+            int floats = count * 2;
+            float[] vertices = Exact(_meshVertices, floats), texels = Exact(_meshTexels, floats);
+            float w = bitmap.Width, h = bitmap.Height;
+            int from = first * 2;
+            for (int i = 0; i < floats; i += 2)
+            {
+                vertices[i] = positions[from + i];
+                vertices[i + 1] = positions[from + i + 1];
+                texels[i] = uvs[from + i] * w;
+                texels[i + 1] = uvs[from + i + 1] * h;
+            }
+
+            Paint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
+            paint.SetShader(entry.Shader);
+            s_triangles ??= Canvas.VertexMode.Triangles;
+
+            // vertexCount counts the floats of the vertices array (two a vertex), as does the texels'.
+            _canvas.DrawVertices(s_triangles!, floats, vertices, 0, texels, 0, null, 0, null, 0, 0, paint);
+            paint.SetShader(null);
+        }
+
+        private static float[] Exact(Dictionary<int, float[]> arrays, int length)
+        {
+            if (!arrays.TryGetValue(length, out float[]? array))
+            {
+                array = new float[length];
+                arrays[length] = array;
+            }
+
+            return array;
+        }
+
+        /// <summary>
+        /// A mesh's picture and its key: the owner's, decoded on the picture worker (<see cref="LoadSprite"/>), or a made one at
+        /// its size, made on the worker and kept with the pictures; null (the frame waits) while it is on its way.
+        /// </summary>
+        private Bitmap? MeshBitmap(MeshTexture texture, out string key)
+        {
+            // The shaders' key: the sprite's name or the made picture's key (a made picture has one size), no string built a frame.
+            if (texture.SpriteName != null)
+            {
+                key = texture.SpriteName;
+                return LoadSprite(texture.SpriteName);
+            }
+
+            key = string.Empty;
+            if (texture.Key == null || texture.Render == null || texture.Width <= 0 || texture.Height <= 0)
+            {
+                return null;
+            }
+
+            int w = texture.Width, h = texture.Height;
+            key = texture.Key;
+            if (Pictures.TryGet(texture.Key, w, h, out Bitmap bitmap))
+            {
+                return bitmap;
+            }
+
+            string work = UiRaster.CacheKey(texture.Key, w, h);
+            if (s_pictureWork.TryTake(work, out Bitmap ready))
+            {
+                Pictures.Add(texture.Key, w, h, ready, w * h * 4);
+                return ready;
+            }
+
+            Missing(work);
+            QueuePicture(texture.Key, w, h, texture.Render, urgent: !_recording);
+            return null;
+        }
+
         /// <summary>The reused path through the points (a recorded picture keeps its own copy of each path drawn).</summary>
         private void Polygon(float[] points, int first, int count, bool close)
         {
@@ -1022,10 +1136,11 @@ namespace Bloomlings.Playtest.Droid
                     {
                         Android.Util.Log.Warn("Bloomlings", SpriteResource(name) + " is not in the APK; drawing the stand-in");
                     }
-                    else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal))
+                    else if (name.StartsWith(IconPrefix, StringComparison.Ordinal) || name.StartsWith(AvatarPrefix, StringComparison.Ordinal) || name.StartsWith(SlingshotPrefix, StringComparison.Ordinal))
                     {
                         // The owner's icons are drawn far below their size (a 512 px icon on a 60 px tile), and so are
-                        // the avatars in the edit card's grid: mipmaps keep them smooth.
+                        // the avatars in the edit card's grid and the jar's labels and lids on Slingshot+'s volumes:
+                        // mipmaps keep them smooth.
                         bitmap.HasMipMap = true;
                     }
                 }

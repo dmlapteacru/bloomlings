@@ -71,6 +71,12 @@ for (int i = 0; i < args.Length; i++)
         clearVideo = (int.Parse(args[i + 1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(args[i + 2], System.Globalization.CultureInfo.InvariantCulture), args[i + 3], styleId);
         i += styleId != null ? 4 : 3;
     }
+    else if (args[i] == "--slingshot-time")
+    {
+        // --slingshot-time [frames]: the biggest Slingshot+ table's renderer, painting and raster times (SlingshotPhysicsTiming)
+        bool counted = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal);
+        return SlingshotPhysicsTiming.Run(counted ? int.Parse(args[i + 1], System.Globalization.CultureInfo.InvariantCulture) : 200);
+    }
     else if (args[i] == "--walker-sheet" && i + 1 < args.Length)
     {
         return WalkerVideo.Sheet(Path.GetFullPath(args[i + 1]));
