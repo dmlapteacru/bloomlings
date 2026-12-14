@@ -81,19 +81,29 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// How a bubble looks: the picture over its wooden plank (2026-12-12), or since the owner's screenshots of 2026-12-14
         /// the reference game's round bubble (a coloured disc with the picture in it, a drawn label under it) in its drawn ring
-        /// or the bottom menu's gold rim ("try both").
+        /// or the bottom menu's gold rim ("try both"); since the owner's next screenshot of that day, "more neutral", one cream
+        /// rim for all round a deep, muted face (<see cref="BubbleRing.Cream"/>), the default.
         /// </summary>
         public enum BubbleStyle
         {
             Plank,
             Round,
             RoundGold,
+            RoundCream,
         }
 
-        public const BubbleStyle DefaultStyle = BubbleStyle.Round;
+        public const BubbleStyle DefaultStyle = BubbleStyle.RoundCream;
+
+        /// <summary>The ring a round look draws (<see cref="BubbleRing"/>).</summary>
+        public static BubbleRing RingOf(BubbleStyle style) => style switch
+        {
+            BubbleStyle.RoundGold => BubbleRing.MenuGold,
+            BubbleStyle.RoundCream => BubbleRing.Cream,
+            _ => BubbleRing.Drawn,
+        };
 
         /// <summary>The look now (<see cref="Tuning.Style"/>).</summary>
-        public static BubbleStyle Style => (BubbleStyle)Math.Max(0, Math.Min(2, (int)Math.Round(Tune.Style)));
+        public static BubbleStyle Style => (BubbleStyle)Math.Max(0, Math.Min(3, (int)Math.Round(Tune.Style)));
 
         /// <summary>The round bubbles' colours, in the order a turn of <see cref="Tuning.Hue"/> walks them.</summary>
         public static readonly Rgba[] Palette = { C.BubbleBlue, C.BubbleRed, C.BubblePurple, C.BubbleTeal, C.BubbleOrange, C.BubbleGreen, C.BubblePink };

@@ -16,7 +16,7 @@ namespace Bloomlings.Playtest.Design
     {
         private static readonly (string Key, float Step, float Min, float Max, Func<HomeBubbles.Tuning, float> Get, Action<HomeBubbles.Tuning, float> Set)[] Rows =
         {
-            ("dev.bubbles.style", 1f, 0f, 2f, t => t.Style, (t, v) => t.Style = v),
+            ("dev.bubbles.style", 1f, 0f, 3f, t => t.Style, (t, v) => t.Style = v),
             ("dev.bubbles.hue", 1f, 0f, 6f, t => t.Hue, (t, v) => t.Hue = v),
             ("dev.bubbles.size", 0.05f, 0.4f, 2.5f, t => t.Size, (t, v) => t.Size = v),
             ("dev.bubbles.picture", 0.01f, 0.08f, 0.6f, t => t.Picture, (t, v) => t.Picture = v),

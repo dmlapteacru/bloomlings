@@ -1,4 +1,5 @@
 using System;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Client.UI.Design
 {
@@ -10,6 +11,13 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The bottom menu's selected tile's gold rim round the bubble's colour.</summary>
         MenuGold,
+
+        /// <summary>
+        /// The neutral look of the owner's screenshot of 2026-12-14 ("more neutral"): one cream rim for every bubble in a
+        /// thin brown outline, the face a deep, muted tone of the bubble's colour (<see cref="UiRaster.BubbleDeep"/>), the
+        /// label a dark capsule of that tone in a thin cream edge.
+        /// </summary>
+        Cream,
     }
 
     public static partial class UiRaster
@@ -61,7 +69,12 @@ namespace Bloomlings.Client.UI.Design
 
                     float ny = dist > 0.001f ? y / dist : 0f, nx = dist > 0.001f ? x / dist : 0f;
                     float t = Clamp01(-d / r);
-                    Color col = ring == BubbleRing.Drawn ? DrawnRing(fill, t, nx, ny) : GoldRing(fill, t, nx, ny);
+                    Color col = ring switch
+                    {
+                        BubbleRing.Drawn => DrawnRing(fill, t, nx, ny),
+                        BubbleRing.MenuGold => GoldRing(fill, t, nx, ny),
+                        _ => CreamRing(fill, t, nx, ny),
+                    };
                     Put(pixels, size, px, py, col, body);
                 }
             }
@@ -77,6 +90,11 @@ namespace Bloomlings.Client.UI.Design
         public static byte[] BubbleLabel(int width, int height, Rgba fill, BubbleRing ring)
         {
             Check(width, height);
+            if (ring == BubbleRing.Cream)
+            {
+                return CreamLabel(width, height, fill);
+            }
+
             var pixels = new byte[width * height * 4];
             float rr = height / 2f;
             Rgba deep = Vivid(fill.Darken(0.30f), 1.1f);
@@ -195,6 +213,91 @@ namespace Bloomlings.Client.UI.Design
             col.Mix(fill.Darken(0.4f), 0.55f * under * Clamp01(-ny + 0.2f));
             col.Mix(Rgba.White, 0.25f * under * Clamp01(ny));
             return col;
+        }
+
+        /// <summary>The neutral look's face colour (<see cref="BubbleRing.Cream"/>): <paramref name="fill"/> darker and a little muted.</summary>
+        public static Rgba BubbleDeep(Rgba fill) => Vivid(fill.Darken(0.34f), 0.8f);
+
+        /// <summary>The neutral look's label text outline: the face's tone, much darker.</summary>
+        public static Rgba BubbleInk(Rgba fill) => Vivid(fill.Darken(0.72f), 0.9f);
+
+        /// <summary>The neutral rim: a thin brown outline, a cream band lit from above and tan on its lower side, a dark line, the deep face.</summary>
+        private static Color CreamRing(Rgba fill, float t, float nx, float ny)
+        {
+            Rgba outline = C.InkBrown.Mix(C.WoodEdge, 0.35f);
+            const float edge = 0.025f, band = 0.19f, line = 0.018f;
+            if (t < edge)
+            {
+                return new Color(outline);
+            }
+
+            if (t < band)
+            {
+                float u = (t - edge) / (band - edge);
+                var col = new Color(C.CreamFace.Lighten(0.45f));
+                col.Mix(C.WoodLight.Mix(C.CreamFace, 0.35f), 0.75f * Clamp01((ny + 0.1f) * 1.2f));
+                col.Mix(Rgba.White, 0.5f * (float)Math.Exp(-Math.Pow((u - 0.4f) / 0.25f, 2)) * Clamp01(-ny * 0.9f - nx * 0.3f + 0.2f));
+                col.Mix(outline, 0.3f * Clamp01((u - 0.82f) / 0.18f));
+                return col;
+            }
+
+            Rgba deep = BubbleDeep(fill);
+            if (t < band + line)
+            {
+                return new Color(deep.Darken(0.35f));
+            }
+
+            float depth = t - band - line;
+            var face = new Color(deep.Darken(0.12f));
+            face.Mix(deep.Lighten(0.16f), Clamp01(depth / 0.7f));
+            float under = (float)Math.Exp(-depth / 0.08f);
+            face.Mix(deep.Darken(0.45f), 0.6f * under * Clamp01(-ny + 0.25f));
+            return face;
+        }
+
+        /// <summary>The neutral label: a capsule of the deep tone, a touch lighter at its top, in a thin cream edge and a brown outline.</summary>
+        private static byte[] CreamLabel(int width, int height, Rgba fill)
+        {
+            var pixels = new byte[width * height * 4];
+            float rr = height / 2f;
+            Rgba deep = BubbleDeep(fill).Darken(0.12f);
+            Rgba outline = C.InkBrown.Mix(C.WoodEdge, 0.35f);
+            Rgba edgeCol = C.CreamFace.Mix(C.WoodLight, 0.3f);
+            for (int py = 0; py < height; py++)
+            {
+                for (int px = 0; px < width; px++)
+                {
+                    float x = px + 0.5f, y = py + 0.5f;
+                    float d = RoundRect(x, y, 0.5f, 0.5f, width - 0.5f, height - 0.5f, rr);
+                    float body = Coverage(d);
+                    if (body <= 0f)
+                    {
+                        continue;
+                    }
+
+                    float e = -d / rr, v = y / height;
+                    Color col;
+                    if (e < 0.06f)
+                    {
+                        col = new Color(outline);
+                    }
+                    else if (e < 0.16f)
+                    {
+                        col = new Color(edgeCol);
+                        col.Mix(outline, 0.35f * Clamp01((v - 0.5f) * 2f));
+                    }
+                    else
+                    {
+                        col = new Color(deep.Lighten(0.1f));
+                        col.Mix(deep.Darken(0.15f), Clamp01((v - 0.3f) / 0.6f));
+                        col.Mix(Rgba.White, 0.18f * Clamp01(1f - ((e - 0.16f) / 0.15f)) * Clamp01((0.5f - v) * 3f));
+                    }
+
+                    Put(pixels, width, px, py, col, body);
+                }
+            }
+
+            return pixels;
         }
     }
 }

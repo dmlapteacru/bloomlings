@@ -776,7 +776,7 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private static bool RoundBubble(IPainter p, DesignApp app, Bubble b, Box box, int i)
         {
-            BubbleRing ring = HomeBubbles.Style == HomeBubbles.BubbleStyle.RoundGold ? BubbleRing.MenuGold : BubbleRing.Drawn;
+            BubbleRing ring = HomeBubbles.RingOf(HomeBubbles.Style);
             Rgba color = HomeBubbles.ColorOf(b.Key, i);
             Box disc = HomeBubbles.Disc(box), label = HomeBubbles.Label(box);
             float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
@@ -832,7 +832,7 @@ namespace Bloomlings.Playtest.Design
         private static void RoundLabelText(IPainter p, Box label, string text, bool timer, Rgba color, BubbleRing ring)
         {
             Box content = label.Inset(label.Height * (ring == BubbleRing.MenuGold ? 0.2f : 0.16f));
-            Rgba outline = UiRaster.Vivid(color.Darken(0.62f), 1.2f);
+            Rgba outline = ring == BubbleRing.Cream ? UiRaster.BubbleInk(color) : UiRaster.Vivid(color.Darken(0.62f), 1.2f);
             var look = new TextLook(C.TextOnColor, C.CreamFace, outline, 0.09f, 0.035f, 0.2f);
             float scale = content.Height * .86f / p.U(NavigationSkin.Title.Size);
             if (timer)
