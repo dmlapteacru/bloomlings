@@ -7,7 +7,8 @@
   -->
   <PropertyGroup>
     <TargetFramework>net10.0-android</TargetFramework>
-    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <!-- Android 10 (API 29), the owner's word of 2026-12-14: hardware canvases draw Canvas.drawVertices from it (Slingshot+'s skins). -->
+    <SupportedOSPlatformVersion>29</SupportedOSPlatformVersion>
     <OutputType>Exe</OutputType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>

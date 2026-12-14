@@ -89,14 +89,34 @@ namespace Bloomlings.Playtest.Design
             return list;
         }
 
+        // The points in pixels: one buffer for a list and one for a list painted at its anchor (a break's pieces).
         [ThreadStatic]
         private static float[]? s_screen;
 
-        /// <summary>Paints a draw list, its view-plane cells mapped to pixels by <paramref name="view"/>, and marks the asset slots it drew.</summary>
-        public static void Paint(IPainter p, VolumeDrawList list, VolumeViewport view)
+        [ThreadStatic]
+        private static float[]? s_anchorScreen;
+
+        [ThreadStatic]
+        private static int s_depth;
+
+        /// <summary>
+        /// Paints a draw list, its view-plane cells mapped to pixels by <paramref name="view"/>, and marks the asset slots it drew:
+        /// a mesh with its picture (<see cref="SlingshotPhysicsSkins.Texture"/>), and at an anchor whatever
+        /// <paramref name="anchor"/> paints there (its tag; a break's pieces, which it may paint with this again).
+        /// </summary>
+        public static void Paint(IPainter p, VolumeDrawList list, VolumeViewport view, Action<int>? anchor = null)
         {
             int floats = list.PointCount * 2;
-            float[] screen = s_screen != null && s_screen.Length >= floats ? s_screen : (s_screen = new float[Math.Max(8192, floats * 2)]);
+            float[] screen;
+            if (s_depth == 0)
+            {
+                screen = s_screen != null && s_screen.Length >= floats ? s_screen : (s_screen = new float[Math.Max(8192, floats * 2)]);
+            }
+            else
+            {
+                screen = s_anchorScreen != null && s_anchorScreen.Length >= floats ? s_anchorScreen : (s_anchorScreen = new float[Math.Max(2048, floats * 2)]);
+            }
+
             float[] points = list.Points;
             for (int i = 0; i < floats; i += 2)
             {
@@ -124,6 +144,29 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case VolumeOp.Ring:
                         p.StrokeCircle(screen[command.First * 2], screen[(command.First * 2) + 1], command.Radius * view.Scale, width, command.Color);
+                        break;
+                    case VolumeOp.Mesh:
+                        p.Triangles(SlingshotPhysicsSkins.Texture(p, command.Texture), screen, list.Texels, command.First, command.Count, command.Color.A / 255f);
+                        if (SlingshotPhysicsSkins.IsJar(command.Texture))
+                        {
+                            p.Mark(SlingshotPhysicsSkins.Slot);
+                        }
+
+                        break;
+                    case VolumeOp.Anchor:
+                        if (anchor != null && s_depth == 0)
+                        {
+                            s_depth++;
+                            try
+                            {
+                                anchor(command.Part);
+                            }
+                            finally
+                            {
+                                s_depth--;
+                            }
+                        }
+
                         break;
                 }
             }
@@ -177,9 +220,9 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba Porcelain = Rgba.White.Mix(C.CreamTop, 0.25f);
         private static readonly Rgba PorcelainShade = C.CreamTop.Mix(C.MedalSilver, 0.45f);
         private static readonly Rgba PorcelainEdge = C.MedalSilver.Darken(0.42f);
-        private static readonly Rgba Jam = C.LotusFill.Mix(C.BadgeHard, 0.3f);
-        private static readonly Rgba JamGlass = C.FxGlass.Mix(C.LotusTip, 0.35f);
-        private static readonly Rgba Gingham = C.BadgeHard.Mix(C.LotusFill, 0.35f);
+        internal static readonly Rgba Jam = C.LotusFill.Mix(C.BadgeHard, 0.3f);
+        internal static readonly Rgba JamGlass = C.FxGlass.Mix(C.LotusTip, 0.35f);
+        internal static readonly Rgba Gingham = C.BadgeHard.Mix(C.LotusFill, 0.35f);
         private static readonly Rgba DewGlass = C.FxGlass.Mix(C.StateLink2, 0.4f);
         private static readonly Rgba Dew = C.StateLink2.Mix(C.ButtonBlue, 0.4f);
         private static readonly Rgba DewEdge = C.ButtonBlue.Darken(0.4f);
@@ -323,7 +366,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The recipes: each kind's colours a part, and its decorations.</summary>
-        private sealed class Recipes : IVolumeLook
+        private sealed class Recipes : IVolumeLook, IVolumePictures
         {
             // Scratch for shapes built per draw (a moss fringe, a chord, a 3D path): the page draws on one thread.
             private readonly float[] _shape = new float[2 * (MossScallops * 2 + 3)];
@@ -331,14 +374,17 @@ namespace Bloomlings.Playtest.Design
 
             public Rgba Shadow => C.GardenShadow;
 
+            /// <summary>The owner's pictures on the jars (<see cref="SlingshotPhysicsSkins"/>, the skins pilot); none on the other kinds yet.</summary>
+            public VolumePictures Pictures(in VolumeItem item, int part) =>
+                item.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.JarPictures(item.Design, part) : default;
+
             public VolumeSkin Skin(in VolumeItem item, int part)
             {
                 switch (item.Kind)
                 {
                     case PhysicsItemKind.Jar:
-                        return part == 0
-                            ? new VolumeSkin(Jam, JamGlass, Jam.Darken(0.1f), Jam.Darken(0.5f), 0.9f)
-                            : new VolumeSkin(Gingham, Gingham.Lighten(0.08f), Gingham, Gingham.Darken(0.5f));
+                        // The design's jam behind the glass and its lid's rim (the drawn jar's pink and gingham for design 0).
+                        return SlingshotPhysicsSkins.JarSkin(item.Design, part);
                     case PhysicsItemKind.Bottle:
                         return part == 0
                             ? new VolumeSkin(DewGlass, DewGlass.Lighten(0.2f), Dew, DewEdge, 1f)
@@ -396,11 +442,11 @@ namespace Bloomlings.Playtest.Design
                         {
                             if (part == 0)
                             {
-                                JarBody(b);
+                                JarBody(b, item.Design);
                             }
                             else
                             {
-                                GinghamLid(b);
+                                GinghamLid(b, item.Design);
                             }
                         }
 
@@ -523,24 +569,45 @@ namespace Bloomlings.Playtest.Design
 
             // ---- What pops: glass, porcelain, fruit ----
 
-            /// <summary>A jam jar (Bloom): pink jam behind the glass up to its shoulder, clear glass over it, a cream label with a pink flower.</summary>
-            private void JarBody(VolumeBrush b)
+            /// <summary>
+            /// A jam jar (Bloom): its design's jam behind the glass up to its shoulder, clear glass over it, and its label (the
+            /// owner's banner or the drawn one, a picture on the body, <see cref="SlingshotPhysicsSkins"/>; the drawn cream label
+            /// with a pink flower when the body has no picture).
+            /// </summary>
+            private void JarBody(VolumeBrush b, int design)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
-                b.Band(h - (b.Height * 0.16f), h, JamGlass);
-                b.Band(h - (b.Height * 0.17f), h - (b.Height * 0.15f), Jam.Lighten(0.25f));
-                b.Band(-h, -h + 0.05f, JamGlass.Darken(0.05f));
-                float y = -h + (b.Height * 0.44f);
-                b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.5f, 0f, C.CreamTop);
-                b.Sticker(VolumeBrush.Front, y, Flower, Flower.Length / 2, r * 0.22f, 0f, C.LotusFill);
-                b.Sticker(VolumeBrush.Front, y, Circle, Circle.Length / 2, r * 0.07f, 0f, C.GardenFlowerCenter);
-                b.CapDisc(true, 0f, 0f, r * 0.95f, JamGlass.Lighten(0.2f));
+                Rgba jam = SlingshotPhysicsSkins.Jam(design), glass = SlingshotPhysicsSkins.Glass(design);
+                b.Band(h - (b.Height * 0.16f), h, glass);
+                b.Band(h - (b.Height * 0.17f), h - (b.Height * 0.15f), jam.Lighten(0.25f));
+                b.Band(-h, -h + 0.05f, glass.Darken(0.05f));
+                if (b.Pictures.Side < 0)
+                {
+                    float y = -h + (b.Height * 0.44f);
+                    b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.5f, 0f, C.CreamTop);
+                    b.Sticker(VolumeBrush.Front, y, Flower, Flower.Length / 2, r * 0.22f, 0f, C.LotusFill);
+                    b.Sticker(VolumeBrush.Front, y, Circle, Circle.Length / 2, r * 0.07f, 0f, C.GardenFlowerCenter);
+                }
+
+                b.CapDisc(true, 0f, 0f, r * 0.95f, glass.Lighten(0.2f));
             }
 
-            /// <summary>The gingham cover over the jar's lid: white checks in two rows round its side, stripes over its top, a cord under it.</summary>
-            private void GinghamLid(VolumeBrush b)
+            /// <summary>
+            /// The cover over the jar's lid: the drawn gingham (white checks round its side, its top the drawn lid's picture or
+            /// stripes, a cord under it), or under the owner's lid picture its rim's colour round the side with a lighter edge
+            /// and the cord.
+            /// </summary>
+            private void GinghamLid(VolumeBrush b, int design)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
+                if (SlingshotPhysicsSkins.Owners(design))
+                {
+                    Rgba rim = SlingshotPhysicsSkins.Rim(design);
+                    b.Band(h - (b.Height * 0.2f), h, rim.Lighten(0.18f));
+                    b.Band(-h, -h + (b.Height * 0.2f), rim.Darken(0.25f));
+                    return;
+                }
+
                 // Gingham: white stripes down it and one round it, crossing in paler checks.
                 Rgba check = Rgba.White.WithAlpha(0.45f);
                 const int stripes = 10;
@@ -553,6 +620,12 @@ namespace Bloomlings.Playtest.Design
                 b.Band(-h * 0.2f, h * 0.45f, check);
 
                 b.Band(-h, -h + (b.Height * 0.22f), C.WoodDark);
+                if (b.Pictures.Top >= 0)
+                {
+                    // The top's checks are in its picture.
+                    return;
+                }
+
                 for (int s = -1; s <= 1; s += 2)
                 {
                     Chord(b, true, r, s * r * 0.35f, r * 0.13f, check, across: false);

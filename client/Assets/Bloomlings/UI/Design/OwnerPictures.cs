@@ -82,6 +82,29 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's blue round info button (2026-12-12), in the Decor folder: kept for a later info place, drawn nowhere yet.</summary>
         public const string InfoRound = "info-round";
 
+        /// <summary>
+        /// The Resources folder of the owner's pictures on Twig's Slingshot+'s items (<c>Art/MiniGames/Resources/Slingshot/</c>;
+        /// the skins plan's pilot on the jars, 2026-12-14); the playtest asks its painter for <c>slingshot/{name}</c>.
+        /// </summary>
+        public const string SlingshotFolder = "Slingshot";
+
+        /// <summary>The jars' themes and fruits in the owner's picture names (the playtest's designs keep this order).</summary>
+        public static readonly string[] JarThemes = { "spring", "valentine" };
+
+        public static readonly string[] JarFruits = { "peach", "blackberry", "raspberry", "strawberry" };
+
+        /// <summary>The themes' own lids: the spring flowers' and the Valentine hearts'.</summary>
+        public const string JarSpring = "spring", JarHearts = "hearts";
+
+        /// <summary>
+        /// A jar's label (<c>jar-label-spring-peach</c>): the owner's front label banner (704 × 280, about 2.5 : 1, transparent
+        /// round it), wrapped round the jar body's front, its middle at the front.
+        /// </summary>
+        public static string JarLabel(string theme, string fruit) => "jar-label-" + theme + "-" + fruit;
+
+        /// <summary>A jar's lid (<c>jar-lid-peach</c>, <c>jar-lid-hearts</c>): the owner's lid seen from above, a disc filling 512 × 512, its top at the back.</summary>
+        public static string JarLid(string name) => "jar-lid-" + name;
+
         /// <summary>The booster ids with an icon picture (D1 to D4).</summary>
         public static readonly string[] Boosters = { "extra_slot", "shuffle", "return", "bloom_burst" };
 
@@ -167,6 +190,7 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith("nav-", System.StringComparison.Ordinal) => "icon.nav." + picture.Substring("nav-".Length),
             _ when picture.StartsWith("promo-noads-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.NoAds),
             _ when picture.StartsWith("promo-daily-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.Daily),
+            _ when picture.StartsWith("jar-label-", System.StringComparison.Ordinal) || picture.StartsWith("jar-lid-", System.StringComparison.Ordinal) => "ui.minigame.skin.jar",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };
 

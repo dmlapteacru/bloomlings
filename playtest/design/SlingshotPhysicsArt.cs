@@ -139,9 +139,10 @@ namespace Bloomlings.Playtest.Design
         /// down, is <paramref name="vx"/>, <paramref name="vy"/>; its size its 3D box's, <see cref="PhysicsVolumes.Size"/>) in the
         /// material's colours, fading out. For a break the point is the item's middle and it pops in place; for what never
         /// breaks (<see cref="SlingshotPhysicsDebris.IsLanding"/>) it is the ground under its middle, where it lands with its
-        /// material's landing (a tin can's clank rings round its middle, so a struck can rings where it stands too).
+        /// material's landing (a tin can's clank rings round its middle, so a struck can rings where it stands too). Without
+        /// <paramref name="shards"/> its shards are left out (a pictured jar's are cut from it, <see cref="SlingshotPhysicsBreaks"/>).
         /// </summary>
-        public static void Debris(IPainter p, PhysicsItemKind kind, float x, float y, float vx, float vy, float since, float cell, int seed)
+        public static void Debris(IPainter p, PhysicsItemKind kind, float x, float y, float vx, float vy, float since, float cell, int seed, bool shards = true)
         {
             if (since < 0f || since > SlingshotPhysicsDebris.DebrisSeconds)
             {
@@ -168,6 +169,11 @@ namespace Bloomlings.Playtest.Design
                 switch (piece.Shape)
                 {
                     case DebrisShape.Shard:
+                        if (!shards)
+                        {
+                            break;
+                        }
+
                         p.PushAlpha(piece.Alpha);
                         p.PushRotate(piece.Turn, px, py);
                         Box shard = Box.FromCenter(px, py, pw, ph).Scale(ShapeRaster.Margin, ShapeRaster.Margin);

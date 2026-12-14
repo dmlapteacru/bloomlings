@@ -14,7 +14,8 @@ namespace Bloomlings.Playtest.Preview
     /// since 2026-12-14; frames 367–372, 374–375): Home with both slingshot bubbles, the first table as placed, a pull with its
     /// dotted arc into the scene and the cross on an item, the acorn striking a jar (its flash and shards), the third table
     /// caving in mid-shot with something going off the table's back, the first table cleared, the last table as placed, and
-    /// a big collapse on it mid-shot with its combo. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs). The mid-shot frames
+    /// a big collapse on it mid-shot with its combo. Frame 373 is the volumes' sheet (SlingshotPhysicsItemsFrame.cs), frame 376
+    /// the skins pilot's (the owner's jar pictures, SlingshotPhysicsSkinsFrame.cs). The mid-shot frames
     /// pick their shot on a fresh copy of the stage (every item's visible middle tried, the best show kept), then play it on
     /// the page and stop at the moment it showed best.
     /// </summary>
@@ -240,6 +241,11 @@ namespace Bloomlings.Playtest.Preview
             });
 
             foreach (Fixture f in SlingshotPhysicsItems(content))
+            {
+                yield return f;
+            }
+
+            foreach (Fixture f in SlingshotPhysicsSkinsPilot(content))
             {
                 yield return f;
             }

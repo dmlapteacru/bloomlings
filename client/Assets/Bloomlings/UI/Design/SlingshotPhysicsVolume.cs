@@ -8,13 +8,15 @@ namespace Bloomlings.Client.UI.Design
     /// One item of Twig's Slingshot+ as the page draws it (the physics reports one a frame for each item, the owner's
     /// "volumetric shapes" of 2026-12-14): its kind, its span (a plank's or a slab's width; 0 for the others), the middle of
     /// its box in world cells (<see cref="PhysicsView"/>), its turn, the hits it took (a cracking item shows its crack after
-    /// the first), how often the acorn struck it (tin's dents, rubber's squash line), its flash after a hit (0–1) and its
-    /// alpha.
+    /// the first), how often the acorn struck it (tin's dents, rubber's squash line), its flash after a hit (0–1), its
+    /// alpha, and which of its kind's designs it wears (the owner's pictures on it, <see cref="IVolumePictures"/>; 0 the
+    /// look's own).
     /// </summary>
     public readonly struct VolumeItem
     {
-        public VolumeItem(PhysicsItemKind kind, float x, float y, float z, PhysicsRotation rotation, float span = 0f, int damage = 0, int struck = 0, float flash = 0f, float alpha = 1f)
+        public VolumeItem(PhysicsItemKind kind, float x, float y, float z, PhysicsRotation rotation, float span = 0f, int damage = 0, int struck = 0, float flash = 0f, float alpha = 1f, int design = 0)
         {
+            Design = design;
             Kind = kind;
             X = x;
             Y = y;
@@ -47,16 +49,22 @@ namespace Bloomlings.Client.UI.Design
 
         public float Alpha { get; }
 
+        /// <summary>Which of its kind's designs it wears (0 the look's own): the same piece keeps its design however it turns.</summary>
+        public int Design { get; }
+
         /// <summary>An item set down in a stage pose, its foot on a surface at height <paramref name="floor"/>, its middle at (x, z).</summary>
-        public static VolumeItem Resting(PhysicsItemKind kind, PhysicsPose pose, float x, float z, float floor = 0f, float span = 0f)
+        public static VolumeItem Resting(PhysicsItemKind kind, PhysicsPose pose, float x, float z, float floor = 0f, float span = 0f, int design = 0)
         {
             (_, float height, _) = PhysicsVolumes.Posed(kind, pose, span);
-            return new VolumeItem(kind, x, floor + (height / 2f), z, PhysicsRotation.Of(pose), span);
+            return new VolumeItem(kind, x, floor + (height / 2f), z, PhysicsRotation.Of(pose), span, design: design);
         }
 
         /// <summary>The same item with another damage, strike count, flash and alpha.</summary>
         public VolumeItem With(int damage, int struck, float flash, float alpha = 1f) =>
-            new VolumeItem(Kind, X, Y, Z, Rotation, Span, damage, struck, flash, alpha);
+            new VolumeItem(Kind, X, Y, Z, Rotation, Span, damage, struck, flash, alpha, Design);
+
+        /// <summary>The same item in another of its kind's designs.</summary>
+        public VolumeItem Wearing(int design) => new VolumeItem(Kind, X, Y, Z, Rotation, Span, Damage, Struck, Flash, Alpha, design);
     }
 
     /// <summary>
@@ -178,7 +186,67 @@ namespace Bloomlings.Client.UI.Design
         void DecorateSolid(VolumeBrush brush, int tag, VolumeLayer layer);
     }
 
-    /// <summary>How a command draws: a filled polygon, a closed outline, an open polyline (round caps and joins), a disc or a ring.</summary>
+    /// <summary>
+    /// The pictures on a round part's surfaces (Slingshot+'s skins: the owner's flat pictures on the volumes), as picture ids the
+    /// page resolves (−1: none, the part's own colour shows there): one round its side and one on each cap. A picture's
+    /// see-through texels show the part's colour in its light, so a label alone on the side and a lid make a whole jar.
+    /// <list type="bullet">
+    /// <item><description>The side's picture sits round the side's front (−z) in its middle: <see cref="SideAspect"/> 0 wraps it
+    /// once all the way round (a strip, its ends meeting at the back); above 0 it is a label of that width to height, from
+    /// <see cref="SideTop"/> to <see cref="SideBottom"/> of the side's height, as wide round the side as that height on the part
+    /// it is drawn on makes it (at most once round), so one picture fits a part of any size.</description></item>
+    /// <item><description>A cap's picture is the cap seen from straight above (the foot's from below), the picture's top at
+    /// the back (the foot's at the front), its disc <see cref="CapShare"/> of the picture's side across.</description></item>
+    /// </list>
+    /// The default is no picture anywhere.
+    /// </summary>
+    public readonly struct VolumePictures
+    {
+        // Stored one up, so the default has no picture.
+        private readonly int _side, _top, _foot;
+
+        public VolumePictures(int side, int top = -1, int foot = -1, float sideAspect = 0f, float sideTop = 0f, float sideBottom = 1f, float capShare = 1f)
+        {
+            _side = side + 1;
+            _top = top + 1;
+            _foot = foot + 1;
+            SideAspect = sideAspect;
+            SideTop = sideTop;
+            SideBottom = sideBottom;
+            CapShare = capShare;
+        }
+
+        public int Side => _side - 1;
+
+        public int Top => _top - 1;
+
+        public int Foot => _foot - 1;
+
+        /// <summary>The side picture's width to its height (0: a wrap once round).</summary>
+        public float SideAspect { get; }
+
+        /// <summary>Where the side picture's top and bottom edges are, as shares of the side's height from its top.</summary>
+        public float SideTop { get; }
+
+        public float SideBottom { get; }
+
+        /// <summary>The cap disc's diameter as a share of its picture's side (the picture's edge round it is cut off).</summary>
+        public float CapShare { get; }
+
+        /// <summary>Whether any surface carries a picture.</summary>
+        public bool Any => _side > 0 || _top > 0 || _foot > 0;
+    }
+
+    /// <summary>A look that puts pictures on some parts (<see cref="VolumePictures"/>); a part it gives none draws as before.</summary>
+    public interface IVolumePictures
+    {
+        VolumePictures Pictures(in VolumeItem item, int part);
+    }
+
+    /// <summary>
+    /// How a command draws: a filled polygon, a closed outline, an open polyline (round caps and joins), a disc, a ring;
+    /// triangles of a picture (<see cref="Mesh"/>), or a place in the drawing order the page fills itself (<see cref="Anchor"/>).
+    /// </summary>
     public enum VolumeOp : byte
     {
         Fill,
@@ -186,6 +254,18 @@ namespace Bloomlings.Client.UI.Design
         Line,
         Disc,
         Ring,
+
+        /// <summary>
+        /// Triangles of the picture <see cref="VolumeCommand.Texture"/>: <see cref="VolumeCommand.Count"/> vertices (every three a
+        /// triangle) from <see cref="VolumeCommand.First"/>, their texture coordinates at the same indices of
+        /// <see cref="VolumeDrawList.Texels"/> (0–1 across the picture, down from its top). Its colour is the surface's own under
+        /// the picture (drawn before it), its alpha the picture's.
+        /// </summary>
+        Mesh,
+
+        /// <summary>No drawing: where a solid added by <see cref="VolumeRenderer.AddAnchor"/> falls in the order (its tag in
+        /// <see cref="VolumeCommand.Part"/>), for the page to draw its own there (a break's pieces).</summary>
+        Anchor,
     }
 
     /// <summary>What a command is, for the tests and the painter's bookkeeping.</summary>
@@ -201,6 +281,12 @@ namespace Bloomlings.Client.UI.Design
         Shading,
         Gloss,
         Flash,
+
+        /// <summary>A thin line in the outline's colour along a pictured solid's silhouette, over its pictures' unsmoothed edges.</summary>
+        Seal,
+
+        /// <summary>A place in the order (<see cref="VolumeOp.Anchor"/>).</summary>
+        Anchor,
     }
 
     /// <summary>
@@ -209,12 +295,13 @@ namespace Bloomlings.Client.UI.Design
     /// its one point), its colour (the item's alpha already in it), a stroke's width and a disc's radius; the solid it belongs
     /// to (its place in the drawing order, the item's index in the order added or −1 for a free solid, the part or the solid's
     /// tag) and, for a face or a cap, which one (a box's 0–5: −x, +x, −y, +y, −z, +z; a roof's 0–4: front, back, left, right,
-    /// foot; a cylinder's caps 2 and 3, as a box's −y and +y).
+    /// foot; a cylinder's caps 2 and 3, as a box's −y and +y) and a mesh's picture.
     /// </summary>
     public readonly struct VolumeCommand
     {
-        public VolumeCommand(VolumeOp op, VolumeRole role, int face, int node, int item, int part, int first, int count, float width, float radius, Rgba color)
+        public VolumeCommand(VolumeOp op, VolumeRole role, int face, int node, int item, int part, int first, int count, float width, float radius, Rgba color, int texture = -1)
         {
+            Texture = texture;
             Op = op;
             Role = role;
             Face = face;
@@ -249,16 +336,23 @@ namespace Bloomlings.Client.UI.Design
         public float Radius { get; }
 
         public Rgba Color { get; }
+
+        /// <summary>A <see cref="VolumeOp.Mesh"/>'s picture id (<see cref="VolumePictures"/>), else −1.</summary>
+        public int Texture { get; }
     }
 
     /// <summary>The renderer's output, reused frame to frame: the commands in drawing order (far to near) over one point buffer.</summary>
     public sealed class VolumeDrawList
     {
         private float[] _points = new float[8192];
+        private float[] _texels = new float[8192];
         private VolumeCommand[] _commands = new VolumeCommand[1024];
 
         /// <summary>The points, U then V, two floats a point.</summary>
         public float[] Points => _points;
+
+        /// <summary>The texture coordinates of a mesh's points, at their points' indices (two floats a point; others unused).</summary>
+        public float[] Texels => _texels;
 
         public int PointCount { get; private set; }
 
@@ -359,11 +453,21 @@ namespace Bloomlings.Client.UI.Design
             if ((PointCount + 1) * 2 > _points.Length)
             {
                 Array.Resize(ref _points, _points.Length * 2);
+                Array.Resize(ref _texels, _points.Length);
             }
 
             _points[PointCount * 2] = u;
             _points[(PointCount * 2) + 1] = v;
             return PointCount++;
+        }
+
+        /// <summary>A mesh's point with its texture coordinates (s across the picture, t down it).</summary>
+        internal int Point(float u, float v, float s, float t)
+        {
+            int index = Point(u, v);
+            _texels[index * 2] = s;
+            _texels[(index * 2) + 1] = t;
+            return index;
         }
 
         internal void Add(in VolumeCommand command)
@@ -422,6 +526,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The cartoon outline round each solid's silhouette, and the thin crease between its faces (cells).</summary>
         public const float OutlineWidth = 0.042f, CreaseWidth = 0.014f;
 
+        /// <summary>The seal along a pictured solid's silhouette (<see cref="VolumeRole.Seal"/>), cells: about two pixels on a phone.</summary>
+        public const float SealWidth = 0.012f;
+
         /// <summary>How far two solids may sink into each other and still count as touching (the physics' contact slop and more).</summary>
         public const float Touch = 0.03f;
 
@@ -460,6 +567,16 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A colour on a face with the world normal (nx, ny, nz).</summary>
         public static Rgba Shade(Rgba color, float nx, float ny, float nz) => Tone(color, Light(nx, ny, nz));
+
+        /// <summary>
+        /// The light laid over a picture on a face lit by <paramref name="light"/>: white at (t − 0.5) · 0.7 or black at
+        /// (0.5 − t) · 0.62 of the toon step t, so any colour under it shows as <see cref="Tone"/> makes it (none at t = 0.5).
+        /// </summary>
+        public static Rgba Overlay(float light)
+        {
+            float t = (float)Math.Round(Math.Max(0f, Math.Min(1f, light)) * Steps) / Steps;
+            return t >= 0.5f ? Rgba.White.WithAlpha((t - 0.5f) * 0.7f) : Rgba.Black.WithAlpha((0.5f - t) * 0.62f);
+        }
     }
 
     /// <summary>
@@ -475,6 +592,7 @@ namespace Bloomlings.Client.UI.Design
     public sealed class VolumeRenderer
     {
         private readonly IVolumeLook _look;
+        private readonly IVolumePictures? _pictures;
         private readonly VolumeDrawList _list = new VolumeDrawList();
         private readonly VolumeBrush _brush;
         private readonly Dictionary<long, IReadOnlyList<PhysicsPart>> _parts = new Dictionary<long, IReadOnlyList<PhysicsPart>>();
@@ -495,6 +613,7 @@ namespace Bloomlings.Client.UI.Design
         public VolumeRenderer(IVolumeLook look)
         {
             _look = look;
+            _pictures = look as IVolumePictures;
             _brush = new VolumeBrush(_list);
         }
 
@@ -537,9 +656,32 @@ namespace Bloomlings.Client.UI.Design
                 node.Alpha = item.Alpha;
                 node.Flash = item.Flash;
                 node.Skin = _look.Skin(item, p);
+                node.Pictures = _pictures != null ? _pictures.Pictures(item, p) : default;
+                node.Ghost = false;
             }
 
             ItemCount++;
+        }
+
+        /// <summary>
+        /// Adds a place in the drawing order with no drawing of its own (<see cref="VolumeOp.Anchor"/>, its tag
+        /// <paramref name="tag"/>): ordered as the item's first solid would be where it stands, so what the page draws there
+        /// (the pieces of a broken jar) stays behind what stood in front of it (the slab it held up) and over what it stood on.
+        /// </summary>
+        public void AddAnchor(in VolumeItem item, int tag)
+        {
+            IReadOnlyList<PhysicsPart> parts = Parts(item.Kind, item.Span);
+            ref Node node = ref NewNode();
+            Place(ref node, parts[0], item.X, item.Y, item.Z, item.Rotation);
+            node.Item = -1;
+            node.Part = -1;
+            node.Tag = tag;
+            node.Shadow = VolumeShadow.None;
+            node.Alpha = 1f;
+            node.Flash = 0f;
+            node.Skin = default;
+            node.Pictures = default;
+            node.Ghost = true;
         }
 
         /// <summary>
@@ -587,6 +729,8 @@ namespace Bloomlings.Client.UI.Design
             node.Alpha = solid.Alpha;
             node.Flash = 0f;
             node.Skin = solid.Skin;
+            node.Pictures = default;
+            node.Ghost = false;
             SolidCount++;
         }
 
@@ -628,6 +772,12 @@ namespace Bloomlings.Client.UI.Design
             {
                 int index = _order[k];
                 ref Node node = ref _nodes[index];
+                if (node.Ghost)
+                {
+                    _list.Add(new VolumeCommand(VolumeOp.Anchor, VolumeRole.Anchor, -1, k, -1, node.Tag, 0, 0, 0f, 0f, default));
+                    continue;
+                }
+
                 _brush.Bind(ref node, k);
                 _list.Note(node.Item, node.Item >= 0 ? (int)_items[node.Item].Kind : 0, node.Tag);
                 if (node.Item >= 0)
@@ -652,6 +802,23 @@ namespace Bloomlings.Client.UI.Design
             }
 
             return _list;
+        }
+
+        /// <summary>
+        /// After <see cref="Build"/>: each solid drawn (no anchor), far to near, bound to the brush in turn (the brush writes its
+        /// hull's points to <see cref="List"/> again): a break's cut reads their surfaces (<see cref="VolumeShards"/>).
+        /// </summary>
+        internal void EachSolid(Action<VolumeBrush> each)
+        {
+            for (int k = 0; k < NodeCount; k++)
+            {
+                ref Node node = ref _nodes[_order[k]];
+                if (!node.Ghost)
+                {
+                    _brush.Bind(ref node, k);
+                    each(_brush);
+                }
+            }
         }
 
         private ref Node NewNode()
@@ -1073,6 +1240,8 @@ namespace Bloomlings.Client.UI.Design
             public VolumeShadow Shadow;
             public float Alpha, Flash;
             public VolumeSkin Skin;
+            public VolumePictures Pictures;
+            public bool Ghost;
             public float Depth, MinU, MaxU, MinV, MaxV;
 
             public void Set(PhysicsPartShape shape, float x, float y, float z, float width, float height, float depth, float foot, PhysicsRotation turn)
@@ -1221,6 +1390,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The colours the solid is drawn in.</summary>
         public VolumeSkin Skin => _node.Skin;
+
+        /// <summary>The pictures on the solid's surfaces (none on most): a look leaves out the decorations they carry.</summary>
+        public VolumePictures Pictures => _node.Pictures;
 
         /// <summary>A cylinder's or a frustum's radius at the height <paramref name="y"/> of its frame (a sphere's radius).</summary>
         public float Radius(float y)
@@ -1820,6 +1992,12 @@ namespace Bloomlings.Client.UI.Design
                     RockFaces();
                     break;
             }
+
+            if (_node.Pictures.Any && IsRound())
+            {
+                // The pictures' triangles are not smoothed: a thin line along the silhouette hides their edges there.
+                Command(VolumeOp.Stroke, VolumeRole.Seal, -1, _hullFirst, _hullCount, SlingshotPhysicsVolume.SealWidth, 0f, outline);
+            }
         }
 
         /// <summary>After the decorations: a ball's shading, the gloss, the flash.</summary>
@@ -1850,7 +2028,7 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        private void Command(VolumeOp op, VolumeRole role, int face, int first, int count, float width, float radius, Rgba color)
+        private void Command(VolumeOp op, VolumeRole role, int face, int first, int count, float width, float radius, Rgba color, int texture = -1)
         {
             if (count <= 0 || first < 0)
             {
@@ -1859,7 +2037,7 @@ namespace Bloomlings.Client.UI.Design
 
             float alpha = _node.Alpha;
             Rgba shown = alpha >= 1f ? color : color.WithAlpha(color.A / 255f * Math.Max(0f, alpha));
-            _list.Add(new VolumeCommand(op, role, face, _order, _node.Item, _node.Item >= 0 ? _node.Part : _node.Tag, first, count, width, radius, shown));
+            _list.Add(new VolumeCommand(op, role, face, _order, _node.Item, _node.Item >= 0 ? _node.Part : _node.Tag, first, count, width, radius, shown, texture));
         }
 
         // ---- Frames and points ----
@@ -2257,8 +2435,19 @@ namespace Bloomlings.Client.UI.Design
 
         private void RoundFaces()
         {
-            // The side, run by run of facets in one light step.
-            BandOn(-_node.Hy, _node.Hy, 0f, TwoPi, _node.Skin.Side, VolumeRole.Face, 1);
+            // The side, run by run of facets in one light step; under a picture its own colour (the hull's base), the picture,
+            // then the light laid over both in the same runs.
+            VolumePictures pictures = _node.Pictures;
+            if (pictures.Side >= 0)
+            {
+                SideMesh(pictures.Side);
+                BandOn(-_node.Hy, _node.Hy, 0f, TwoPi, Rgba.White, VolumeRole.Shading, 1, overlay: true);
+            }
+            else
+            {
+                BandOn(-_node.Hy, _node.Hy, 0f, TwoPi, _node.Skin.Side, VolumeRole.Face, 1);
+            }
+
             Rgba crease = _node.Skin.Outline.WithAlpha(_node.Skin.Outline.A / 255f * 0.55f);
             for (int c = 0; c < 2; c++)
             {
@@ -2275,10 +2464,177 @@ namespace Bloomlings.Client.UI.Design
                     first = first < 0 ? index : first;
                 }
 
-                Command(VolumeOp.Fill, VolumeRole.Cap, top ? 3 : 2, first, N, 0f, 0f, Shade(top ? _node.Skin.Top : _node.Skin.Foot, 0f, top ? 1f : -1f, 0f));
+                Rgba color = top ? _node.Skin.Top : _node.Skin.Foot;
+                int picture = top ? pictures.Top : pictures.Foot;
+                if (picture >= 0)
+                {
+                    Command(VolumeOp.Fill, VolumeRole.Cap, top ? 3 : 2, first, N, 0f, 0f, color);
+                    CapMesh(top, picture, color);
+                    Rgba light = CapLight(top);
+                    if (light.A > 0)
+                    {
+                        Command(VolumeOp.Fill, VolumeRole.Shading, top ? 3 : 2, first, N, 0f, 0f, light);
+                    }
+                }
+                else
+                {
+                    Command(VolumeOp.Fill, VolumeRole.Cap, top ? 3 : 2, first, N, 0f, 0f, Shade(color, 0f, top ? 1f : -1f, 0f));
+                }
+
                 Command(VolumeOp.Stroke, VolumeRole.Crease, top ? 3 : 2, first, N, SlingshotPhysicsVolume.CreaseWidth, 0f, crease);
             }
         }
+
+        // ---- Pictures on a round part ----
+
+        /// <summary>
+        /// Where a ring vertex k (0 to N; N is 0 again) lies round a side picture: 0.5 at the front (−z, k = 3N/4), rising to the
+        /// right as the viewer sees the front, 0 and 1 at the back (+z), where a wrap's two ends meet.
+        /// </summary>
+        internal static float WrapU(int k) => (((k - (N / 4)) % N) + N) % N / (float)N;
+
+        /// <summary>A facet's run round a side picture: from its ring vertex k to k + 1 (1, not 0, where it ends at the back).</summary>
+        internal static void FacetWrap(int k, out float from, out float to)
+        {
+            from = WrapU(k);
+            to = WrapU(k + 1);
+            if (to <= from)
+            {
+                to = 1f;
+            }
+        }
+
+        /// <summary>
+        /// The side picture's window on the side: round it from <paramref name="u0"/> to <paramref name="u1"/> (<see cref="WrapU"/>,
+        /// about the front), down it from <paramref name="t0"/> to <paramref name="t1"/> (shares of the side's height from its top).
+        /// A label's width round the side comes from its aspect and the height it takes on this part, at the radius of its
+        /// middle, so the same picture fits any size.
+        /// </summary>
+        internal void SideWindow(out float u0, out float u1, out float t0, out float t1)
+        {
+            VolumePictures pictures = _node.Pictures;
+            t0 = Math.Max(0f, Math.Min(1f, pictures.SideTop));
+            t1 = Math.Max(t0 + 1e-3f, Math.Min(1f, pictures.SideBottom));
+            if (pictures.SideAspect <= 0f)
+            {
+                u0 = 0f;
+                u1 = 1f;
+                return;
+            }
+
+            float height = 2f * _node.Hy, middle = _node.Hy - ((t0 + t1) / 2f * height);
+            float across = Math.Min(1f, (t1 - t0) * height * pictures.SideAspect / (TwoPi * Math.Max(1e-3f, Radius(middle))));
+            u0 = 0.5f - (across / 2f);
+            u1 = 0.5f + (across / 2f);
+        }
+
+        /// <summary>The point of facet k's plane at <paramref name="along"/> (0 at ring vertex k, 1 at k + 1) and <paramref name="down"/> (0 the top ring, 1 the foot's).</summary>
+        internal void FacetAt(int k, float along, float down, out float u, out float v)
+        {
+            int a = k % N, b = (k + 1) % N;
+            float tu = _u[a] + ((_u[b] - _u[a]) * along), tv = _v[a] + ((_v[b] - _v[a]) * along);
+            float fu = _u[N + a] + ((_u[N + b] - _u[N + a]) * along), fv = _v[N + a] + ((_v[N + b] - _v[N + a]) * along);
+            u = tu + ((fu - tu) * down);
+            v = tv + ((fv - tv) * down);
+        }
+
+        /// <summary>
+        /// The side's picture over the facets that face the viewer: in each, the quad its window covers (two triangles a facet,
+        /// cut where the window starts and ends round the side), with the picture's coordinates.
+        /// </summary>
+        private void SideMesh(int picture)
+        {
+            SideWindow(out float w0, out float w1, out float t0, out float t1);
+            int first = -1, count = 0;
+            for (int k = 0; k < N; k++)
+            {
+                if (!_facetSeen[k])
+                {
+                    continue;
+                }
+
+                FacetWrap(k, out float a, out float b);
+                float lo = Math.Max(a, w0), hi = Math.Min(b, w1);
+                if (hi - lo <= 1e-5f)
+                {
+                    continue;
+                }
+
+                float s0 = (lo - a) / (b - a), s1 = (hi - a) / (b - a);
+                float x0 = (lo - w0) / (w1 - w0), x1 = (hi - w0) / (w1 - w0);
+                int at = MeshVertex(k, s0, t0, x0, 0f);
+                MeshVertex(k, s1, t0, x1, 0f);
+                MeshVertex(k, s1, t1, x1, 1f);
+                MeshVertex(k, s0, t0, x0, 0f);
+                MeshVertex(k, s1, t1, x1, 1f);
+                MeshVertex(k, s0, t1, x0, 1f);
+                first = first < 0 ? at : first;
+                count += 6;
+            }
+
+            Command(VolumeOp.Mesh, VolumeRole.Face, -1, first, count, 0f, 0f, _node.Skin.Side, picture);
+        }
+
+        private int MeshVertex(int k, float along, float down, float s, float t)
+        {
+            FacetAt(k, along, down, out float u, out float v);
+            return _list.Point(u, v, s, t);
+        }
+
+        /// <summary>
+        /// Where ring vertex k of a cap lies on its picture: the cap as seen from outside with its picture's top at the back (the
+        /// foot's at the front, as the foot shows when the item tips back), its disc <paramref name="share"/> of the picture.
+        /// </summary>
+        internal static void CapTexel(bool top, int k, float share, out float s, out float t)
+        {
+            s = 0.5f + (0.5f * RingCos[k % N] * share);
+            t = top ? 0.5f - (0.5f * RingSin[k % N] * share) : 0.5f + (0.5f * RingSin[k % N] * share);
+        }
+
+        /// <summary>A cap's picture over its polygon: a fan from its first ring vertex, mapped as <see cref="CapTexel"/> (the cap is flat, so the map is the same affine one across it).</summary>
+        private void CapMesh(bool top, int picture, Rgba color)
+        {
+            float share = _node.Pictures.CapShare;
+            int first = -1;
+            for (int k = 1; k < N - 1; k++)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    int ring = i == 0 ? 0 : k + i - 1;
+                    int vertex = top ? ring : N + ring;
+                    CapTexel(top, ring, share, out float s, out float t);
+                    int index = _list.Point(_u[vertex], _v[vertex], s, t);
+                    first = first < 0 ? index : first;
+                }
+            }
+
+            Command(VolumeOp.Mesh, VolumeRole.Cap, top ? 3 : 2, first, (N - 2) * 3, 0f, 0f, color, picture);
+        }
+
+        /// <summary>The light laid over a cap's picture (<see cref="SlingshotPhysicsVolume.Overlay"/>).</summary>
+        internal Rgba CapLight(bool top)
+        {
+            World(0f, top ? 1f : -1f, 0f, out float nx, out float ny, out float nz);
+            return SlingshotPhysicsVolume.Overlay(SlingshotPhysicsVolume.Light(nx, ny, nz));
+        }
+
+        // ---- What a break's cut reads (VolumeShards) ----
+
+        internal bool Round => IsRound();
+
+        internal bool CapSeen(bool top) => _faceSeen[top ? 3 : 2];
+
+        internal bool FacetSeen(int k) => _facetSeen[k];
+
+        internal int FacetStep(int k) => _facetStep[k];
+
+        internal float VertexU(int i) => _u[i];
+
+        internal float VertexV(int i) => _v[i];
+
+        internal float HalfHeight => _node.Hy;
+
+        internal int Part => _node.Part;
 
         /// <summary>How many light steps a decoration's band takes as one tone.</summary>
         private const int BandTones = 3;
@@ -2288,7 +2644,7 @@ namespace Bloomlings.Client.UI.Design
         /// to <paramref name="to"/>, one polygon a run of neighbouring facets in the same tone: <paramref name="group"/> light
         /// steps a tone (1: every step, the side itself; 0: no light, one colour).
         /// </summary>
-        private void BandOn(float y0, float y1, float from, float to, Rgba color, VolumeRole role, int group)
+        private void BandOn(float y0, float y1, float from, float to, Rgba color, VolumeRole role, int group, bool overlay = false)
         {
             if (!IsRound())
             {
@@ -2320,7 +2676,7 @@ namespace Bloomlings.Client.UI.Design
                 int k = (firstHidden + i) % N;
                 if (!_facetSeen[k])
                 {
-                    FlushBand(ref points, step, group, color, role);
+                    FlushBand(ref points, step, group, color, role, overlay);
                     continue;
                 }
 
@@ -2339,7 +2695,7 @@ namespace Bloomlings.Client.UI.Design
                     bool joins = points > 0 && Math.Abs(Wrap(s) - Wrap(lastEnd)) < 1e-4f && tone == step;
                     if (!joins)
                     {
-                        FlushBand(ref points, step, group, color, role);
+                        FlushBand(ref points, step, group, color, role, overlay);
                         AddBandPoint(ref points, k, s - (piece * TwoPi), y0, y1);
                     }
 
@@ -2349,7 +2705,7 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            FlushBand(ref points, step, group, color, role);
+            FlushBand(ref points, step, group, color, role, overlay);
         }
 
         private void AddBandPoint(ref int points, int facet, float angle, float y0, float y1)
@@ -2364,8 +2720,16 @@ namespace Bloomlings.Client.UI.Design
             points++;
         }
 
-        private void FlushBand(ref int points, int tone, int group, Rgba color, VolumeRole role)
+        private void FlushBand(ref int points, int tone, int group, Rgba color, VolumeRole role, bool overlay = false)
         {
+            Rgba light = overlay ? SlingshotPhysicsVolume.Overlay(tone * group / SlingshotPhysicsVolume.Steps) : default;
+            if (overlay && light.A == 0)
+            {
+                // The colour itself, nothing laid over it.
+                points = 0;
+                return;
+            }
+
             if (points >= 2)
             {
                 int first = -1;
@@ -2380,7 +2744,7 @@ namespace Bloomlings.Client.UI.Design
                     _list.Point(_lowerU[i], _lowerV[i]);
                 }
 
-                Rgba lit = group <= 0 ? color : SlingshotPhysicsVolume.Tone(color, Math.Min(SlingshotPhysicsVolume.Steps, (tone * group) + (group / 2)) / SlingshotPhysicsVolume.Steps);
+                Rgba lit = overlay ? light : group <= 0 ? color : SlingshotPhysicsVolume.Tone(color, Math.Min(SlingshotPhysicsVolume.Steps, (tone * group) + (group / 2)) / SlingshotPhysicsVolume.Steps);
                 Command(VolumeOp.Fill, role, -1, first, points * 2, 0f, 0f, lit);
             }
 
@@ -2616,8 +2980,31 @@ namespace Bloomlings.Client.UI.Design
                     return;
                 }
 
-                float h = _node.Hy;
-                BandOn(-h * 0.72f, h * 0.78f, angle - 0.16f, angle + 0.1f, white, VolumeRole.Gloss, 0);
+                float h = _node.Hy, low = -h * 0.72f, high = h * 0.78f;
+                if (_node.Pictures.Side >= 0 && _node.Pictures.SideAspect > 0f)
+                {
+                    // A label sits on the glass, not under it: the streak leaves it out where it crosses it.
+                    SideWindow(out float u0, out float u1, out float t0, out float t1);
+                    float u = (angle / TwoPi) - 0.25f;
+                    u -= (float)Math.Floor(u);
+                    if (u >= u0 - 0.03f && u <= u1 + 0.03f)
+                    {
+                        float top = h - (t0 * 2f * h), foot = h - (t1 * 2f * h);
+                        if (foot > low)
+                        {
+                            BandOn(low, Math.Min(foot, high), angle - 0.16f, angle + 0.1f, white, VolumeRole.Gloss, 0);
+                        }
+
+                        if (top < high)
+                        {
+                            BandOn(Math.Max(top, low), high, angle - 0.16f, angle + 0.1f, white, VolumeRole.Gloss, 0);
+                        }
+
+                        return;
+                    }
+                }
+
+                BandOn(low, high, angle - 0.16f, angle + 0.1f, white, VolumeRole.Gloss, 0);
                 return;
             }
 

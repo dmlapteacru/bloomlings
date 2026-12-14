@@ -438,6 +438,12 @@ namespace Bloomlings.Playtest.Design
             if (name.StartsWith(BadgePrefix, StringComparison.Ordinal))
                 return "badges/" + name.Substring(BadgePrefix.Length) + ".png";
 
+            if (name.StartsWith(SlingshotPrefix, StringComparison.Ordinal))
+            {
+                // The owner's pictures on Slingshot+'s items (OwnerPictures.SlingshotFolder).
+                return "slingshot/" + name.Substring(SlingshotPrefix.Length) + ".png";
+            }
+
             if (name.StartsWith(AlbumPrefix, StringComparison.Ordinal))
             {
                 // The Scene Album's layers (spec 007), embedded without the extension as the backgrounds (a JPEG or a PNG).
@@ -450,6 +456,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The name prefix of the profile's avatar pictures (<c>avatar/drop_default</c>, spec 005 pictures.md I).</summary>
         public const string AvatarPrefix = "avatar/";
         public const string BadgePrefix = "badge/";
+
+        /// <summary>The name prefix of the owner's pictures on Slingshot+'s items (<c>slingshot/jar-lid-peach</c>, <see cref="OwnerPictures.SlingshotFolder"/>).</summary>
+        public const string SlingshotPrefix = "slingshot/";
 
         /// <summary>The name prefix of the Scene Album's pictures (<c>album/forest-owl</c>, spec 007; <see cref="Bloomlings.Client.Meta.Album.AlbumCatalog"/>).</summary>
         public const string AlbumPrefix = "album/";
@@ -572,6 +581,8 @@ namespace Bloomlings.Playtest.Design
         public abstract void FillPolygon(float[] points, int first, int count, Rgba color);
 
         public abstract void StrokePolygon(float[] points, int first, int count, float width, Rgba color, bool closed = true);
+
+        public abstract void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha);
 
         public abstract void Shape(string id, Box box, Rgba color);
 

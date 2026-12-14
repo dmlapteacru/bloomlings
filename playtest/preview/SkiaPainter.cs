@@ -312,6 +312,86 @@ namespace Bloomlings.Playtest.Preview
             Canvas.DrawPath(_polygon, paint);
         }
 
+        // The mesh arrays by vertex count (SKVertices takes whole arrays): a frame's meshes build nothing new.
+        private readonly Dictionary<int, (SKPoint[] Positions, SKPoint[] Texels)> _meshArrays = new Dictionary<int, (SKPoint[], SKPoint[])>();
+
+        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha)
+        {
+            count -= count % 3;
+            if (count < 3 || _sink != null)
+            {
+                return;
+            }
+
+            SKImage? image = MeshImage(texture);
+            if (image == null)
+            {
+                return;
+            }
+
+            if (!_meshArrays.TryGetValue(count, out (SKPoint[] Positions, SKPoint[] Texels) arrays))
+            {
+                arrays = (new SKPoint[count], new SKPoint[count]);
+                _meshArrays[count] = arrays;
+            }
+
+            float w = image.Width, h = image.Height;
+            for (int i = 0; i < count; i++)
+            {
+                int at = (first + i) * 2;
+                arrays.Positions[i] = new SKPoint(positions[at], positions[at + 1]);
+                arrays.Texels[i] = new SKPoint(uvs[at] * w, uvs[at + 1] * h);
+            }
+
+            using SKVertices vertices = SKVertices.CreateCopy(SKVertexMode.Triangles, arrays.Positions, arrays.Texels, null);
+            using SKShader shader = image.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+            SKPaint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
+            paint.Shader = shader;
+            Canvas.DrawVertices(vertices, SKBlendMode.Modulate, paint);
+            paint.Shader = null;
+        }
+
+        /// <summary>A mesh's picture: the owner's (decoded once) or a made one (made once at its size, kept with the pictures).</summary>
+        private SKImage? MeshImage(MeshTexture texture)
+        {
+            if (texture.SpriteName != null)
+            {
+                DrawnSprites.Add(texture.SpriteName);
+                SKImage? sprite = LoadSprite(texture.SpriteName);
+                if (sprite == null)
+                {
+                    MissingSprites.Add(texture.SpriteName);
+                }
+
+                return sprite;
+            }
+
+            if (texture.Key == null || texture.Render == null || texture.Width <= 0 || texture.Height <= 0)
+            {
+                return null;
+            }
+
+            int w = texture.Width, h = texture.Height;
+            lock (Pictures)
+            {
+                if (!Pictures.TryGet(texture.Key, w, h, out SKImage image))
+                {
+                    long start = System.Diagnostics.Stopwatch.GetTimestamp();
+                    byte[] rgba = texture.Render(w, h);
+                    if (rgba.Length != w * h * 4)
+                    {
+                        throw new ArgumentException("Picture " + UiRaster.CacheKey(texture.Key, w, h) + " rendered " + rgba.Length + " bytes, expected " + (w * h * 4) + ".");
+                    }
+
+                    image = StraightImage(rgba, w, h);
+                    Pictures.Add(texture.Key, w, h, image, w * h * 4);
+                    PaintStats.Rastered(texture.Key, w, h, start);
+                }
+
+                return image;
+            }
+        }
+
         /// <summary>The reused path through the points (the recording keeps its own copy of each path drawn).</summary>
         private void Polygon(float[] points, int first, int count, bool close)
         {
