@@ -126,6 +126,18 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba MinigameShardPink = Rgba.FromHex("#FF9AD8");
 
             /// <summary>
+            /// Sprig's Garden's gems, one hue a tetromino (the owner's mockup of 2026-12-15: the L pink, the T blue, the O
+            /// yellow, the S purple; the others in the same candy look): <c>minigame.garden.gem.*</c>.
+            /// </summary>
+            public static readonly Rgba GardenGemI = Rgba.FromHex("#3FD3E8");
+            public static readonly Rgba GardenGemO = Rgba.FromHex("#FFC21F");
+            public static readonly Rgba GardenGemT = Rgba.FromHex("#2F8BF2");
+            public static readonly Rgba GardenGemL = Rgba.FromHex("#F25BB8");
+            public static readonly Rgba GardenGemJ = Rgba.FromHex("#FF8A2B");
+            public static readonly Rgba GardenGemS = Rgba.FromHex("#9B5BEA");
+            public static readonly Rgba GardenGemZ = Rgba.FromHex("#4CC94A");
+
+            /// <summary>
             /// Home's floating buttons (the owner, 2026-10-31, as the reference game's): the round badge's one colour, a quiet
             /// sage of the garden's leaves, so the badge belongs to the scene as the reference's do ("too contrasting, more
             /// neutral", then the owner's choice 2 of five; it was #3F86D8).
@@ -591,6 +603,13 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.volume.shard_blue"] = MinigameShardBlue,
                 ["minigame.volume.shard_lilac"] = MinigameShardLilac,
                 ["minigame.volume.shard_pink"] = MinigameShardPink,
+                ["minigame.garden.gem.i"] = GardenGemI,
+                ["minigame.garden.gem.o"] = GardenGemO,
+                ["minigame.garden.gem.t"] = GardenGemT,
+                ["minigame.garden.gem.l"] = GardenGemL,
+                ["minigame.garden.gem.j"] = GardenGemJ,
+                ["minigame.garden.gem.s"] = GardenGemS,
+                ["minigame.garden.gem.z"] = GardenGemZ,
                 ["garden.label_fill_top"] = GardenLabelFillTop,
                 ["garden.label_fill_bottom"] = GardenLabelFillBottom,
                 ["garden.label_plain"] = GardenLabelPlain,

@@ -664,6 +664,10 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:slingshot", PlaytestText.T("minigame.slingshot.bubble"), "bubble-slingshot", "ui.home.bubble.minigame",
                 app.OpenSlingshotPhysics, false, false, left++, Prop: SlingshotBubble));
 
+            // Sprig's Garden (the owner's mockup and pictures of 2026-12-15): under the slingshot, the owner's garden bed.
+            list.Add(new Bubble("minigame:garden", PlaytestText.T("minigame.garden.bubble"), OwnerPictures.GardenBubble, "ui.home.bubble.garden",
+                app.OpenGarden, false, false, left++));
+
             // The mockup of 2026-12-14: the Daily Challenge under the slingshot at the left, No Ads at the right's top.
             if (mock && look.DailyChallenge)
             {

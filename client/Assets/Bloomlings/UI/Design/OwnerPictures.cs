@@ -152,6 +152,24 @@ namespace Bloomlings.Client.UI.Design
         public const string SlingshotAcornSack = "slingshot-acorn-sack";
 
         /// <summary>
+        /// Sprig's Garden's pictures (the owner's of 2026-12-15, prepared by <c>tools/sprig-garden/prepare_garden.py</c>), in the
+        /// Decor folder: the page's background (an opaque JPEG, its extension named by <see cref="GardenBackgroundFile"/>), the
+        /// logo, the board's wooden frame round its soil (a 9-slice, <see cref="SprigGardenLook"/>), a bed's soil tile and the
+        /// Home bubble's garden bed. The drawn stand-ins show while one is missing.
+        /// </summary>
+        public const string GardenBackground = "garden-background";
+
+        public const string GardenBackgroundFile = GardenBackground + ".jpg";
+
+        public const string GardenLogo = "garden-logo";
+
+        public const string GardenFrame = "garden-frame";
+
+        public const string GardenTile = "garden-tile";
+
+        public const string GardenBubble = "bubble-garden";
+
+        /// <summary>
         /// The owner's four tables with their tablecloths (2026-12-14), fitted to the physics table by
         /// <c>tools/slingshot-skins/prepare_scene.py</c>, in the Decor folder: <c>slingshot-table-yellow</c>, <c>-red</c>,
         /// <c>-pink</c> and <c>-blue</c> (<see cref="SlingshotScenePictures.Tables"/>). The drawn table stands in while one is missing.
@@ -254,6 +272,11 @@ namespace Bloomlings.Client.UI.Design
             SlingshotBackground => "ui.minigame.ground",
             SlingshotLogo => "ui.minigame.logo",
             SlingshotAcornSack => "ui.minigame.acorns",
+            GardenBackground => "ui.minigame.garden.ground",
+            GardenLogo => "ui.minigame.garden.logo",
+            GardenFrame => "ui.minigame.garden.frame",
+            GardenTile => "ui.minigame.garden.bed",
+            GardenBubble => "ui.home.bubble.garden",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };

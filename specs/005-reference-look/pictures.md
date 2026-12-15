@@ -274,6 +274,11 @@ drawn garden, the drawn table or the wooden title sign shows.
 | J1 | `slingshot-background.jpg` | 897 × 1752, JPEG | the spring fair (tents, bunting, a windmill, a target over a lawn; the owner's second picture): covers the page behind the scene, still when the world shakes, the floor line on its lawn | `ui.minigame.ground` |
 | J2–J5 | `slingshot-table-yellow.png`, `-red`, `-pink`, `-blue` | 1184 × 518 | the owner's tables with tablecloths, fitted to the physics table's parallel view (160 px a cell); drawn in three slices at the physics pieces' turns; the stages take them in turn (yellow, red, pink, blue, yellow, red: `SlingshotScenePictures.StageTables`) | `ui.minigame.table` |
 | J6 | `slingshot-logo.png` | 768 × 317 | "Twig's Slingshot" on a wooden sign with a slingshot and an acorn: the page's title | `ui.minigame.logo` |
+| K1 | `garden-background.jpg` | 896 × 1755, JPEG | Sprig's Garden: a garden with a shed, a sack, a watering can and a market stall over a lawn, covering the page (`tools/sprig-garden/prepare_garden.py`) | `ui.minigame.garden.ground` |
+| K2 | `garden-logo.png` | 768 × 336 | "Sprig's Garden" on a wooden sign: the page's title | `ui.minigame.garden.logo` |
+| K3 | `garden-frame.png` | 1024 × 974 | the board's wooden frame round its soil, drawn as a 9-slice round the beds | `ui.minigame.garden.frame` |
+| K4 | `garden-tile.png` | 256 × 253 | a bed's soil tile with pebbles, lifting off when dug | `ui.minigame.garden.bed` |
+| K5 | `bubble-garden.png` | 512 × 406 | a garden bed with a sprout and a trowel: Home's garden bubble | `ui.home.bubble.garden` |
 | J8 | `slingshot-acorn-sack.png` | 512 × 493 | a burlap sack full of acorns (the owner's picture of 2026-12-15, `tools/slingshot-skins/prepare_sack.py`): the acorns left, by the slingshot's right with their count written over the acorn on its front; the drawn pyramid of acorns stands in | `ui.minigame.acorns` |
 | J7 | `twig-sling.00.png` and `twig-sling.json` | 1120 × 1200 | Twig seen from behind holding his slingshot up (the owner's still of 2026-12-15, `tools/slingshot-skins/prepare_twig.py`): stands round the slingshot on the page's bottom, pulled back a little for each shot; the owner's frames `twig-sling.NN.png` replace it | `ui.minigame.twig` |
 

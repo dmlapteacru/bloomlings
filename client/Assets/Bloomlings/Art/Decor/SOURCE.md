@@ -139,6 +139,12 @@ same numbers).
   the shadow under the feet kept as a soft dark shadow, scaled (premultiplied Lanczos) so Twig stands 2.2 cells tall at the
   Twig template's 359 px a cell and placed on its 1120 × 1200 canvas with his feet on row 1150; `twig-sling.json` beside
   it says one frame (a still) and the pouch point (638, 658.3) where the acorn leaves.
+- Sprig's Garden (the owner's mockup and pictures of 2026-12-15, "here are all the assets"), by
+  `tools/sprig-garden/prepare_garden.py` (originals in `tools/sprig-garden/source/`, the mockup for reference only): the
+  frame, the tile, the logo and the bubble's bed with their alpha cleaned (the faint noise under alpha 40 and the reddish
+  fringe cleared, only what touches the solid body kept, near-opaque made opaque), cut to their alpha boxes and resized
+  with Lanczos (premultiplied); the frame's 9-slice measured (its corner block 107 px, its soil bed from 89, 95, 91 and 94
+  px in on the left, top, right and bottom of the 1024 × 974 cut); the background saved as an opaque JPEG at its size.
 - The sack of acorns (the owner's picture of 2026-12-15, "use this instead of the stack of acorns"), by
   `tools/slingshot-skins/prepare_sack.py`: its black backdrop glows in the object's own colours, so a segmentation model
   cut it out (rembg 2.0.x's isnet-general-use, a tool only; its mask kept as `tools/slingshot-skins/source/scene/acorn-sack.mask.png`),
@@ -153,6 +159,11 @@ same numbers).
 | `slingshot-table-pink.png` | a pink polka-dot cloth over the front of a plank top, a rail between the legs | `table-pink-dots.png` 1122 × 1402 `88608d61db8cf17890339edad080d5711efb0f0c32cacf34fb42242e798da150` | 1184 × 518 | `ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7` |
 | `slingshot-table-blue.png` | a blue and white striped cloth with a scalloped hem | `table-blue-stripes.png` 1122 × 1402 `51c2a992e950031226e0d81daa157ae5d40444b2f53703340108fb85aa17d425` | 1184 × 518 | `01230d7ffe729c45f794082044d7ae35cd69e8b545b61b1330dfd649140d487a` |
 | `slingshot-logo.png` | "Twig's Slingshot" on a wooden sign with a slingshot, an acorn, leaves and white flowers | `slingshot-logo.png` 2172 × 724 `8398077c2f57c31c33c54e4e4661223f72b17400049aeac290744bc4fc4bcb9f` | 768 × 317 | `80b4969b216f7946a6595c7d496fae1e11ec6b4b9b46d9c287edff924e0c00cd` |
+| `garden-background.jpg` | Sprig's Garden: a garden with a shed, a sack, a watering can and a market stall over a big lawn under a blue sky | `background.png` 896 × 1755 `976956a03d6ede7cab23e92d3b5b08ce42a40405a1eac99ed80587f9fc535ca8` | 896 × 1755 JPEG | `dda4328fe45985e3962495659ccff907e5c45e2616b7420acee87c2d8b88a5e1` |
+| `garden-logo.png` | "Sprig's Garden" on a wooden sign with leaves, daisies and a trowel | `logo.png` 1448 × 1086 `72f6b62bdcaa6602d4aef660007ab1ddc8d0b7f9231c4d13863e491c034d5673` | 768 × 336 | `ec87c81b8ff96d0ea534f5bb48aaafe1e7962bc9e2073ec5200f74a17460a5a8` |
+| `garden-frame.png` | a wooden frame with nailed corner blocks round a soil bed (the board, a 9-slice) | `frame.png` 1310 × 1200 `571bd9ade2c1975a5061a94cce7f4cbe7d9ce8dfbc6775fc077f0a9a08c56ce8` | 1024 × 974 | `dfb5bae1c59619e95909bdc0d666f58a81e73373d3a029356c7cc190b311b64c` |
+| `garden-tile.png` | a rounded soil tile with pebbles (a bed) | `tile.png` 1254 × 1254 `959898808e59b9083af1e33ffd0fd4e4497172f0494c08a8e7d6ac5469788c87` | 256 × 253 | `56cad524e696cb34e989446563f929b523378ac474c28f7de1d96e3f8226bd98` |
+| `bubble-garden.png` | a wooden garden bed with a sprout and a trowel in its soil (Home's bubble) | `icon.png` 1312 × 1199 `0230185e7a7acfe75a7d0c49f705db909702e75cbbf2663b981a44c1f5e90136` | 512 × 406 | `ed0713f6943619e612c30ab70262334626b06442361d83a3bac986463ab00e26` |
 | `slingshot-acorn-sack.png` | a burlap sack full of acorns tied with an orange rope, an acorn drawn on its front (the owner's picture of 2026-12-15, without its two leaves) | `acorn-sack.png` 1536 × 1024 `d5e5d7de46007eaf3835bfd9ed37282597cb27c944dd8aebc99f4367f75ca9fc` | 512 × 493 | `ecde2ea23afcfa8d2097b71a20285334b2e50a32a0a2c4a68344f34a3ef9750e` |
 | `twig-sling.00.png` | Twig seen from behind holding his slingshot up, its yellow bands drawn back to the leather pouch in his hand (the owner's still of 2026-12-15) | `twig-slingshot.png` 941 × 1672 `1101b0e8eb7fa4148eb3a2510d7c946674c6838f8c8bf0f74e1a64824cd17358` | 1120 × 1200 | `70384b5f81b1df299e253f0bf084e82cec9839f363d71b76d90ac4b0de75f977` |
 
