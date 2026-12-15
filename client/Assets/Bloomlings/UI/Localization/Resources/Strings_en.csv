@@ -595,6 +595,16 @@ minigame.prototype_note,"Prototype: rewards are shown, not credited"
 minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.combo,Combo ×{0}!
 minigame.slingshot_physics.acorns,{0}
+minigame.garden.title,Sprig's Garden
+minigame.garden.bubble,Garden
+minigame.garden.find,Find:
+minigame.garden.count,{0}
+minigame.garden.empty,"No shovels left: win levels to get more"
+minigame.garden.cleared,Garden cleared!
+minigame.garden.all_done,All gardens done!
+minigame.garden.next,Next garden
+minigame.garden.explain.find,"Dig up these *shapes*|for ^rewards^"
+minigame.garden.explain.dig,"Tap a *bed* to dig it:|one ^shovel^ each"
 minigame.slingshot_physics.rush_count,{0}m
 minigame.slingshot_physics.cleared,Table cleared!
 minigame.slingshot_physics.all_done,All tables cleared!

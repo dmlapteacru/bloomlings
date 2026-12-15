@@ -439,7 +439,7 @@ namespace Bloomlings.Playtest.Design
         /// the coins' amount, a Coin Rush's minutes; none on the chest); <see cref="ProgressBars"/> adds the check once it is
         /// reached.
         /// </summary>
-        private static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached)
+        internal static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
             if (checkpoint.Chest)

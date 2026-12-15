@@ -92,6 +92,12 @@ namespace Bloomlings.Playtest.Design
         MiniGameInfo,
 
         /// <summary>
+        /// Sprig's Garden (<see cref="SprigGardenScreen"/>; the owner's mockup of 2026-12-15): dig the beds, find the shapes
+        /// under them; opened from its Home bubble.
+        /// </summary>
+        MiniGameGarden,
+
+        /// <summary>
         /// The explainer over a page (<see cref="Explainers"/>, <see cref="DesignApp.OpenExplainer"/>; the owner's word of
         /// 2026-12-15, Squeeze Pop's (i)): the page under it goes on drawing, dimmed, with the parts it explains lit.
         /// </summary>
@@ -489,6 +495,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.DailyReward)
             || IsOpen(Overlay.MiniGame)
             || IsOpen(Overlay.MiniGamePhysics)
+            || IsOpen(Overlay.MiniGameGarden)
             || IsOpen(Overlay.HeartWeek)
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
@@ -507,7 +514,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
 
         private string? _homeToast;
@@ -1310,6 +1317,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Opens Slingshot+'s "How to play" card (its info button opens the explainer since 2026-12-15; the card is kept for comparison).</summary>
         public void OpenSlingshotInfo() => OpenOverlay(Overlay.MiniGameInfo);
 
+        /// <summary>Sprig's Garden (the owner's mockup of 2026-12-15): its game in memory, played on its page.</summary>
+        public SprigGardenSession Garden { get; } = new SprigGardenSession();
+
+        /// <summary>Opens Sprig's Garden's page from its Home bubble.</summary>
+        public void OpenGarden() => OpenOverlay(Overlay.MiniGameGarden);
+
         /// <summary>The open explainer's builder (from its page's layout, every frame) and its clock (made at its first frame).</summary>
         private Func<IPainter, Explainer>? _explainer;
 
@@ -1718,7 +1731,7 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && !underExplainer) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -1764,6 +1777,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGamePhysics:
                         SlingshotPhysicsScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.MiniGameGarden:
+                        SprigGardenScreen.Draw(p, this, since);
                         break;
                     case Overlay.MiniGameInfo:
                         SlingshotPhysicsScreen.Info(p, this, since);
