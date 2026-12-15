@@ -427,8 +427,8 @@ namespace Bloomlings.Playtest.Design
             p.Text(PlaytestText.F("minigame.count", acorns), text.CenterX, text.CenterY, T.Count, C.InkBrown, text.Width, r.Acorns.Height * 0.5f / p.U(T.Count.Size), TextLook.Plain(C.InkBrown));
         }
 
-        /// <summary>The shelf's reward on a raised cream slab: its icon over its amount, "shelf reward" (or "table reward") under.</summary>
-        internal static void Reward(IPainter p, SlingshotRegions r, SlingshotStage stage, bool table = false)
+        /// <summary>The shelf's reward on a raised cream slab: its icon over its amount, "shelf reward" under.</summary>
+        internal static void Reward(IPainter p, SlingshotRegions r, SlingshotStage stage)
         {
             p.Mark("ui.minigame.reward");
             Kit.RaisedRow(p, r.Reward, r.Reward.Width * 0.18f);
@@ -446,7 +446,7 @@ namespace Bloomlings.Playtest.Design
 
             p.Text(amount, r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.66f), T.Count, C.InkBrown, r.Reward.Width * 0.9f,
                 scale, TextLook.Plain(C.InkBrown));
-            p.Text(PlaytestText.T(table ? "minigame.slingshot_physics.reward" : "minigame.slingshot.reward"), r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.85f), T.Caption, C.InkBrownSoft, r.Reward.Width * 0.92f,
+            p.Text(PlaytestText.T("minigame.slingshot.reward"), r.Reward.CenterX, r.Reward.Top + (r.Reward.Height * 0.85f), T.Caption, C.InkBrownSoft, r.Reward.Width * 0.92f,
                 r.Reward.Height * 0.12f / p.U(T.Caption.Size));
         }
 
@@ -509,6 +509,7 @@ namespace Bloomlings.Playtest.Design
             Box body = card.Body;
             float icon = p.U(190f);
             Box iconBox = Box.FromCenter(body.CenterX, body.Top + p.U(40f) + (icon / 2f), icon, icon);
+            p.Mark("ui.minigame.reward");
             RewardIcon(p, stage, iconBox);
             p.Text(RewardText(stage), body.CenterX, iconBox.Bottom + p.U(50f), T.Reward, C.InkBrown, body.Width * 0.9f, 0.8f, TextLook.Plain(C.InkBrown));
             p.Text(PlaytestText.T("minigame.prototype_note"), body.CenterX, iconBox.Bottom + p.U(120f), T.Caption, C.InkBrownSoft, body.Width * 0.9f);

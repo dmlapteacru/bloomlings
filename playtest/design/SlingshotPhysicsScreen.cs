@@ -233,8 +233,8 @@ namespace Bloomlings.Playtest.Design
 
             Sling(p, r, s, app.Now);
             Combo(p, r, game);
-            SlingshotScreen.Acorns(p, r, game.Acorns);
-            SlingshotScreen.Reward(p, r, s.Checkpoints.Next(game.Stage).Reward, table: true);
+            // No reward card (the owner's word of 2026-12-15: the bar says it) and no acorns' plaque: the acorns are a stack by the slingshot.
+            AcornPile(p, r, game.Acorns);
             Kit.SecondaryButton(p, r.Test, PlaytestText.F("minigame.slingshot.test", SlingshotGame.TestAcorns), () => game.AddAcorns(SlingshotGame.TestAcorns));
             // No hint under the scene (the owner, 2026-12-14: "remove the hint, we will do it later"); only the empty pouch says so.
             if (game.Acorns <= 0)
@@ -309,19 +309,25 @@ namespace Bloomlings.Playtest.Design
             SlingshotRegions r = SlingshotPhysicsLook.Page(safe, u);
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Title };
 
-            // 1. The bar: lit whole, its caption at the right under the acorns' row, a short arrow up onto the chest at its end.
-            //    2. The acorns: lit, their caption under them on the same row at the left.
+            // 1. The bar: lit whole, its caption at the right under the row under it (the test button's), a short arrow up onto
+            //    the chest at its end.
+            // 2. The acorns: their caption on the same row at the left beside a picture of the acorns' stack (the stack itself
+            //    stands at the page's bottom, under the band; the owner's word of 2026-12-15 moved it there).
             var bar = new ExplainItem(PlaytestText.T("minigame.slingshot_physics.explain.bar")) { CaptionUnits = 46f };
             var acorns = new ExplainItem(PlaytestText.T("minigame.slingshot_physics.explain.acorns")) { CaptionUnits = 46f };
             ProgressBarParts parts = ProgressBarLook.Parts(r.Bar);
             (_, float rowLine, Box barBlock) = Explainers.Caption(p, bar);
-            float rowY = r.Acorns.Bottom + p.U(24f) + rowLine;
+            float rowY = r.Test.Bottom + p.U(30f) + rowLine;
             bar.At(safe.Right - p.U(ExplainerLook.MarginUnits) - (barBlock.Width / 2f), rowY)
                 .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
                 .ArrowTo(parts.Final, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f, 0.35f);
             ex.Items.Add(bar);
-            acorns.At(Math.Max(safe.Left + p.U(ExplainerLook.MarginUnits) + (Explainers.Caption(p, acorns).Block.Width / 2f), r.Acorns.CenterX), rowY)
-                .Spot(r.Acorns, 6f, (r.Acorns.Height / 2f / u) + 6f);
+            Box acornsBlock = Explainers.Caption(p, acorns).Block;
+            float pileW = p.U(PileUnits), pileH = pileW * AcornStack.Aspect;
+            float pileLeft = safe.Left + p.U(ExplainerLook.MarginUnits);
+            Box pile = new Box(pileLeft, rowY - (pileH / 2f), pileLeft + pileW, rowY + (pileH / 2f));
+            acorns.At(pile.Right + p.U(10f) + (acornsBlock.Width / 2f), rowY)
+                .Art(pile, (pp, box) => Pile(pp, box, AcornStack.Most, count: false));
             ex.Items.Add(acorns);
 
             // 3. The structure on the table: lit, its caption above it at the right, a short arrow down onto its top.
@@ -417,15 +423,17 @@ namespace Bloomlings.Playtest.Design
                 SinceReached = game.StageCleared ? now - s.ReachedAt : -1f,
             };
             p.Mark("ui.minigame.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, SlingshotPhysicsCheckpoints.Reached(k, game.Stage, game.StageCleared)));
         }
 
         /// <summary>
         /// A checkpoint's picture on the bar: a booster's icon (the owner's <c>Icons/booster-*.png</c>), the coin, or the chest
-        /// (the owner's <c>Album/chest.png</c>, the coin while it is missing); <see cref="ProgressBars"/> adds the check once it
-        /// is reached.
+        /// (the owner's <c>Album/chest.png</c>, the coin while it is missing), and until it is reached its count over its foot
+        /// (the owner's word of 2026-12-15, "numbers by the boosters and the coins, ×1, as we do in the game": "×1" a booster,
+        /// the coins' amount, a Coin Rush's minutes; none on the chest); <see cref="ProgressBars"/> adds the check once it is
+        /// reached.
         /// </summary>
-        private static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box)
+        private static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
             if (checkpoint.Chest)
@@ -440,7 +448,73 @@ namespace Bloomlings.Playtest.Design
                 // The table's own reward: a booster's icon, or the coin for coins and a Coin Rush (the owner's word of
                 // 2026-12-14: "bring the coins back").
                 SlingshotScreen.RewardIcon(p, checkpoint.Reward, box);
+                if (!reached)
+                {
+                    Count(p, box, CountText(checkpoint.Reward));
+                }
             }
+        }
+
+        /// <summary>A reward's count on its icon: "×1" a booster's charges, the coins' amount, a Coin Rush's minutes ("60m").</summary>
+        internal static string CountText(SlingshotStage reward) => reward.Reward switch
+        {
+            SlingshotRewardKind.Booster => PlaytestText.F("offer.times", reward.Amount),
+            SlingshotRewardKind.CoinRush => PlaytestText.F("minigame.slingshot_physics.rush_count", reward.Amount),
+            _ => PlaytestText.F("minigame.reward.coins", reward.Amount),
+        };
+
+        /// <summary>A count over the foot of an icon in <paramref name="box"/>: the game's counts, white Lilita One letters in a dark brown outline.</summary>
+        private static void Count(IPainter p, Box box, string text)
+        {
+            p.Mark("font.shop");
+            TextLook look = NavigationSkin.TitleLetters;
+            float h = box.Height * CountShare;
+            p.Text(text, box.CenterX, box.Bottom - (box.Height * CountAt), OfferLook.CountType, look.FillTop, box.Width * 1.5f, h / p.U(OfferLook.CountType.Size), look);
+        }
+
+        /// <summary>A checkpoint's count: its height as a share of the icon's, and how far its middle stands over the icon's foot.</summary>
+        private const float CountShare = 0.46f, CountAt = 0.1f;
+
+        /// <summary>
+        /// The acorns left as a stack by the slingshot (<see cref="AcornStack"/>; the owner's word of 2026-12-15: "remove the
+        /// acorns' plaque, put a stack of acorns by the slingshot and write on it how many"): a soft shadow on the ground, a
+        /// pyramid of the owner's acorn (one faint acorn when none is left) and the count written big over its lower middle.
+        /// </summary>
+        private static void AcornPile(IPainter p, SlingshotRegions r, int acorns) => Pile(p, r.Acorns, acorns, count: true);
+
+        /// <summary>The explainer's picture of the acorns' stack, as wide as this (reference units).</summary>
+        private const float PileUnits = 150f;
+
+        /// <summary>The acorns' stack in <paramref name="stack"/> (<see cref="AcornStack"/>): its shadow, the acorns, and with <paramref name="count"/> the number on it.</summary>
+        private static void Pile(IPainter p, Box stack, int acorns, bool count)
+        {
+            p.Mark("ui.minigame.acorns");
+            float a = stack.Width * AcornStack.Size;
+            p.FillRound(new Box(stack.Left + (a * 0.15f), stack.Bottom - (a * 0.16f), stack.Right - (a * 0.15f), stack.Bottom + (a * 0.12f)), a * 0.14f, C.GardenShadow.WithAlpha(0.28f));
+            if (acorns <= 0)
+            {
+                p.PushAlpha(0.4f);
+            }
+
+            foreach (Box acorn in AcornStack.Acorns(stack, acorns))
+            {
+                SlingshotScreen.Acorn(p, acorn);
+            }
+
+            if (acorns <= 0)
+            {
+                p.PopAlpha();
+            }
+
+            if (!count)
+            {
+                return;
+            }
+
+            Box number = AcornStack.Number(stack);
+            p.Mark("font.shop");
+            TextLook look = NavigationSkin.TitleLetters;
+            p.Text(PlaytestText.F("minigame.slingshot_physics.acorns", acorns), number.CenterX, number.CenterY, OfferLook.CountType, look.FillTop, stack.Width * 1.2f, number.Height / p.U(OfferLook.CountType.Size), look);
         }
 
         /// <summary>
@@ -495,7 +569,7 @@ namespace Bloomlings.Playtest.Design
 
             if (row == 1)
             {
-                Checkpoint(p, app.SlingshotPhysics.Checkpoints.Chest, Box.FromCenter(art.CenterX, art.CenterY, side, side));
+                Checkpoint(p, app.SlingshotPhysics.Checkpoints.Chest, Box.FromCenter(art.CenterX, art.CenterY, side, side), reached: false);
                 return;
             }
 
@@ -892,8 +966,8 @@ namespace Bloomlings.Playtest.Design
                 p.Mark("ui.minigame.twig");
                 p.Mark("ui.minigame.sling");
                 int frame = windUp.Frame(now);
-                p.Sprite(SlingshotPhysicsSession.TwigSlingFrame(frame), SlingshotPhysicsLook.TwigFrameBox(r, twig));
-                for (int ahead = 1; ahead <= 2; ahead++)
+                p.Sprite(SlingshotPhysicsSession.TwigSlingFrame(frame), SlingshotPhysicsLook.TwigFrameBox(r, twig, twig.Still ? windUp.Draw(now) : 0f));
+                for (int ahead = 1; ahead <= 2 && !twig.Still; ahead++)
                 {
                     p.HasSprite(SlingshotPhysicsSession.TwigSlingFrame((frame + ahead) % twig.Frames));
                 }

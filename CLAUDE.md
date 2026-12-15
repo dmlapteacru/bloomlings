@@ -530,9 +530,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   table, a mossy slab on jars of mixed sizes with pyramids of things lying end on, stones as wedges, bricks as shelves
   and courses, and under and in front of the slab a lower storey that grows table by table (the owner's word of 2026-12-14:
   every kind on some table, packed tighter so three acorns never clear one, about ten at most; only what breaks stands
-  under a slab); the physics game starts with its own 75 acorns (`SlingshotPhysicsGame.StartAcorns`). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
-  winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`,
-  else his stock frame and a drawn band going back for `WindUpSeconds`), taps do nothing meanwhile, and at the release the
+  under a slab); the physics game starts with two acorns (`SlingshotPhysicsGame.StartAcorns`; the owner's word of 2026-12-15:
+  levels are to pay more later, the test button adds ten). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
+  winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`;
+  since 2026-12-15 the owner's still picture of Twig from behind holding his slingshot up, one frame,
+  `TwigSlingAnimation.Still`, `tools/slingshot-skins/prepare_twig.py`, pulled back a little over `WindUpSeconds` and
+  springing at the release until the owner's animation comes; without it his stock frame and a drawn band), taps do nothing meanwhile, and at the release the
   acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,
   so mostly into the scene (a pop bursts in place, no blast; the push lands at most 0.6 of the item's height up, so a
   tall thing tips back rather than hops). Something is gone once it
@@ -541,10 +544,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Overlay.MiniGameInfo`, is kept for comparison, frame 377; the owner's red round
   close at the top right doing what back did; the owner's logo about 1.5 times bigger between them; the time to Friday's
   end on a pill under it) over the checkpoints' progress bar (Home's channel and fill; the kit's
-  `SlingshotPhysicsCheckpoints` on the game's checkpoint track, below: a booster a table, the owner's booster icons, three at a
-  time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest fixed at the bar's
-  end for the last table; the bottom-right card shows the
-  next checkpoint's reward), and puts the table across the page's width, Twig, the slingshot and the reward under it,
+  `SlingshotPhysicsCheckpoints` on the game's checkpoint track, below: each table's own reward, the owner's booster icons and the
+  coin, three at a time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest
+  fixed at the bar's end for the last table; since the owner's word of 2026-12-15 the bar 40 % taller with each reward's count
+  over its icon, "×1", "50", a Coin Rush's "60m", and no reward card), and puts the table across the page's width, Twig with
+  the slingshot and the acorns' stack under it (the kit's `AcornStack`: a pyramid of the owner's acorn by the slingshot with
+  the count written on it, instead of the acorns' plaque),
   over the owner's spring-fair background and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's
   pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
   and legs squeezed to the floor, drawn in slices at the physics pieces' turns; the kit's `SlingshotScenePictures`; the

@@ -133,6 +133,12 @@ same numbers).
   painted top's ends. Premultiplied resampling, a 2× supersample brought down with Lanczos.
 - The logo: its alpha cleaned the same way, cut to its alpha box (243, 9)–(1951, 714) and resized with Lanczos
   (premultiplied) to 768 px wide (it shows about 340 px wide on a 1080 px page).
+- Twig with his slingshot (the owner's still picture of 2026-12-15, "for now only a picture, later I will make the
+  animation from it"), by `tools/slingshot-skins/prepare_twig.py`: its flat blue backdrop keyed out (each pixel split
+  into the backdrop's colour and the rest; the rest's length a soft alpha ramp, the colour un-mixed from the backdrop),
+  the shadow under the feet kept as a soft dark shadow, scaled (premultiplied Lanczos) so Twig stands 2.2 cells tall at the
+  Twig template's 359 px a cell and placed on its 1120 × 1200 canvas with his feet on row 1150; `twig-sling.json` beside
+  it says one frame (a still) and the pouch point (638, 658.3) where the acorn leaves.
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
@@ -142,6 +148,7 @@ same numbers).
 | `slingshot-table-pink.png` | a pink polka-dot cloth over the front of a plank top, a rail between the legs | `table-pink-dots.png` 1122 × 1402 `88608d61db8cf17890339edad080d5711efb0f0c32cacf34fb42242e798da150` | 1184 × 518 | `ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7` |
 | `slingshot-table-blue.png` | a blue and white striped cloth with a scalloped hem | `table-blue-stripes.png` 1122 × 1402 `51c2a992e950031226e0d81daa157ae5d40444b2f53703340108fb85aa17d425` | 1184 × 518 | `01230d7ffe729c45f794082044d7ae35cd69e8b545b61b1330dfd649140d487a` |
 | `slingshot-logo.png` | "Twig's Slingshot" on a wooden sign with a slingshot, an acorn, leaves and white flowers | `slingshot-logo.png` 2172 × 724 `8398077c2f57c31c33c54e4e4661223f72b17400049aeac290744bc4fc4bcb9f` | 768 × 317 | `80b4969b216f7946a6595c7d496fae1e11ec6b4b9b46d9c287edff924e0c00cd` |
+| `twig-sling.00.png` | Twig seen from behind holding his slingshot up, its yellow bands drawn back to the leather pouch in his hand (the owner's still of 2026-12-15) | `twig-slingshot.png` 941 × 1672 `1101b0e8eb7fa4148eb3a2510d7c946674c6838f8c8bf0f74e1a64824cd17358` | 1120 × 1200 | `70384b5f81b1df299e253f0bf084e82cec9839f363d71b76d90ac4b0de75f977` |
 
 ## Home after the owner's mockup (2026-12-14)
 

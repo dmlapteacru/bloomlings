@@ -139,7 +139,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the header (info, close, the owner's logo bigger, the timer under it), the checkpoints' bar (three boosters, the chest at its end), the first table across the page as placed, its structure in volumes, the garden's ground in front, Twig, the slingshot and the next checkpoint's reward on the bottom, 75 acorns", (p, data) =>
+            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the header (info, close, the owner's logo bigger, the timer under it), the checkpoints' bar (three boosters, the chest at its end), the first table across the page as placed, its structure in volumes, the garden's ground in front, the owner's Twig with his slingshot and the acorns' stack (2) on the bottom, no reward card", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
@@ -154,10 +154,19 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.info.round") && p.Slots.Contains("ui.close.round") && p.Slots.Contains("ui.offer.timer"), "the info button, the round close and the timer");
                 Expect(!p.Slots.Contains("ui.minigame.bar"), "no table groove any more");
                 ExpectWindow(app, p, 0);
-                Expect(Shows(p, SlingshotScreen.RewardText(app.SlingshotPhysics.Checkpoints.All[0].Reward)), "the reward card shows the first checkpoint's reward");
+                // The owner's word of 2026-12-15: no reward card (the bar says it), the bar 40 % taller with each reward's count on
+                // its icon, the acorns a stack by the slingshot with their count on it, two to start, the owner's Twig picture.
+                Expect(!p.Slots.Contains("ui.minigame.reward"), "no reward card");
+                Expect(Math.Abs(r.Bar.Height - p.U(SlingshotPhysicsLook.BarHeight)) < 1f && SlingshotPhysicsLook.BarHeight >= 1.39f * 120f, "the bar 40 % taller than it was");
+                Expect(Shows(p, SlingshotPhysicsScreen.CountText(app.SlingshotPhysics.Checkpoints.All[0].Reward)), "the first checkpoint's count on its icon (" + SlingshotPhysicsScreen.CountText(app.SlingshotPhysics.Checkpoints.All[0].Reward) + ")");
+                Expect(Shows(p, SlingshotPhysicsScreen.CountText(app.SlingshotPhysics.Checkpoints.All[1].Reward)), "the next checkpoint's count on its icon");
+                Expect(p.Slots.Contains("ui.minigame.acorns") && !Shows(p, PlaytestText.F("minigame.count", game.Acorns)), "the acorns' stack, no plaque");
+                Expect(r.Acorns.Left > r.Sling.Right && r.Acorns.Bottom <= SlingshotPhysicsLook.Floor(r) + 1f && r.Acorns.Within(safe), "the stack at the slingshot's right on the page's bottom line");
+                Expect(SlingshotPhysicsSession.TwigSling == null || p.DrawnSprites.Contains(SlingshotPhysicsSession.TwigSlingFrame(0)), "the owner's Twig with his slingshot when the build carries it");
+                Expect(SlingshotPhysicsSession.TwigSling is not { } twig || (twig.Still && SlingshotPhysicsLook.TwigFrameBox(r, twig).Bottom > r.Acorns.Top), "the owner's still picture, standing on the bottom line");
                 Expect(p.DrawnSprites.Contains(SlingshotPhysicsArt.Background) == p.HasSprite(SlingshotPhysicsArt.Background), "the owner's background behind the scene when the build carries it");
                 Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
-                Expect(Shows(p, PlaytestText.F("minigame.count", SlingshotPhysicsGame.StartAcorns)), "the acorns left");
+                Expect(SlingshotPhysicsGame.StartAcorns == 2 && Shows(p, PlaytestText.F("minigame.slingshot_physics.acorns", SlingshotPhysicsGame.StartAcorns)), "two acorns to start, their count on the stack");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
                 Expect(game.Items.Any(i => i.Spec.Material == PhysicsMaterial.Moss), "the mossy slab holds the rest up");
                 Expect(game.Items.Any(i => i.Kind == PhysicsItemKind.Stone) && game.Items.Where(i => i.Kind == PhysicsItemKind.Jar).Select(i => i.Width).Distinct().Count() == 3, "stones and jars of three sizes");
@@ -284,7 +293,7 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsCheckpoints bar = app.SlingshotPhysics.Checkpoints;
                 ExpectWindow(app, p, Math.Max(0, bar.Steps - SlingshotPhysicsCheckpoints.Window));
                 Expect(Enumerable.Range(0, bar.Steps).All(k => SlingshotPhysicsCheckpoints.Reached(k, app.SlingshotPhysics.Game.Stage, false)), "every checkpoint before the chest reached, the chest next");
-                Expect(Shows(p, PlaytestText.F("minigame.reward.chest", bar.Chest.Reward.Amount)), "the reward card shows the chest");
+                Expect(p.Slots.Contains("ui.minigame.chest") && !p.Slots.Contains("ui.minigame.reward"), "the chest at the bar's end, no reward card");
             });
 
             yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, its stone coming down on what it held, and its combo popping over the table", (p, data) =>

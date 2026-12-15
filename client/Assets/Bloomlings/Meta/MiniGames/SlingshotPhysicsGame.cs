@@ -236,12 +236,13 @@ namespace Bloomlings.Client.Meta.MiniGames
     public sealed class SlingshotPhysicsGame : IDisposable
     {
         /// <summary>
-        /// The acorns the game starts with (the precomputed slingshot keeps its own <see cref="SlingshotGame.StartAcorns"/>): the
-        /// six dense tables of 2026-12-14 take a new player (tools/slingshot-physics' casual bot, forty seeds) about 62 acorns in
-        /// all, 9 to 12 a table, so 75 carry one through every table with a fifth to spare; the test button adds
-        /// <see cref="SlingshotGame.TestAcorns"/> more. An economy choice for the owner to review.
+        /// The acorns the game starts with (the precomputed slingshot keeps its own <see cref="SlingshotGame.StartAcorns"/>): two,
+        /// the owner's word of 2026-12-15 ("at the start we give 2 acorns; then the player gets them for passing levels", the
+        /// earning to come later). The six dense tables of 2026-12-14 take a new player (tools/slingshot-physics' casual bot,
+        /// forty seeds) about 62 acorns in all, 9 to 12 a table; until levels pay acorns the test button adds
+        /// <see cref="SlingshotGame.TestAcorns"/> more.
         /// </summary>
-        public const int StartAcorns = 75;
+        public const int StartAcorns = 2;
 
         /// <summary>The fixed step and the most steps one <see cref="Advance"/> takes (a slow frame does not spiral).</summary>
         public const float Step = 1f / 60f;

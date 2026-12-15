@@ -582,7 +582,8 @@ minigame.reward.chest,{0} + boosters
 minigame.prototype_note,"Prototype: rewards are shown, not credited"
 minigame.slingshot_physics.title,Twig's Slingshot+
 minigame.slingshot_physics.combo,Combo ×{0}!
-minigame.slingshot_physics.reward,Table reward
+minigame.slingshot_physics.acorns,{0}
+minigame.slingshot_physics.rush_count,{0}m
 minigame.slingshot_physics.cleared,Table cleared!
 minigame.slingshot_physics.all_done,All tables cleared!
 minigame.slingshot_physics.next,Next table

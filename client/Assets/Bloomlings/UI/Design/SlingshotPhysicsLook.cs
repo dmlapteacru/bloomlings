@@ -43,11 +43,11 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The physics slingshot's page (the owner's comparison prototype of 2026-12-13; laid out like the owner's storyboard since
     /// the 3D rework of 2026-12-14), engine-free: its own header and the checkpoints' progress bar (<see cref="Header"/>,
-    /// <see cref="Progress"/>; the owner's word of 2026-12-14), the acorns, the test button and the precomputed version's hint
+    /// <see cref="Progress"/>; the owner's word of 2026-12-14), the test button and the precomputed version's hint
     /// (<see cref="SlingshotLook.Page"/>) over one scene seen from the one fixed viewpoint of <see cref="PhysicsView"/> (no
     /// perspective): the table across the page's width in its upper middle with room over it for the tallest stage and a
-    /// little sky, the garden's ground in front of and under it where what falls lands, and on the page's bottom Twig at the
-    /// left, the slingshot in the middle and the stage's reward at the right. One <see cref="VolumeViewport"/> (<see cref="View"/>)
+    /// little sky, the garden's ground in front of and under it where what falls lands, and on the page's bottom Twig with
+    /// the slingshot in the middle and the acorns' stack at its right (<see cref="AcornStack"/>). One <see cref="VolumeViewport"/> (<see cref="View"/>)
     /// maps the view plane (U along the table, V up; cells) to the page; a tap on a thing aims at a point of it, and Twig's
     /// wind-up shoots there (the owner's word of 2026-12-14: no pull, only a tap; <see cref="SlingshotWindUp"/>). It also
     /// holds the wind-up's band (<see cref="Draw"/>) and where the owner's frames of Twig with his slingshot stand
@@ -115,6 +115,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The slingshot's height and Twig's, in cells, standing on the page's bottom.</summary>
         public const float SlingCells = 1.9f, HeroCells = 2.3f;
 
+        /// <summary>
+        /// The acorns' stack on the page's bottom line at the slingshot's right (<see cref="AcornStack"/>; the owner's word of
+        /// 2026-12-15): its width (cells) and how far its left is from the pouch's middle (cells: past the fork's right tip).
+        /// </summary>
+        public const float StackCells = 1.6f, StackFromPouch = 0.95f;
+
         /// <summary>The garden's horizon behind the table (the far edge of its lawn), as a height of the view plane.</summary>
         public const float HorizonV = 1.5f;
 
@@ -135,20 +141,21 @@ namespace Bloomlings.Client.UI.Design
         private static readonly float PitchCos = (float)Math.Cos(PhysicsView.Pitch), PitchSin = (float)Math.Sin(PhysicsView.Pitch);
 
         /// <summary>
-        /// The page's regions: the header, the progress bar, the acorns and the test button (<see cref="Header"/>), the
-        /// precomputed version's hint;
+        /// The page's regions: the header, the progress bar and the test button (<see cref="Header"/>), the precomputed
+        /// version's hint;
         /// <see cref="SlingshotRegions.Shelves"/> the view plane over the table (its left and right the table's ends, its bottom
         /// the view plane's V = 0, its top the sky kept clear), <see cref="SlingshotRegions.Planks"/> the table's front band (its
         /// top on V = 0), <see cref="SlingshotRegions.Cell"/> the pixels a cell; and on the page's bottom line
-        /// (<see cref="Floor"/>) Twig at the left, the slingshot in the middle under the table's middle and the reward at the
-        /// right. The table fills <see cref="TableShare"/> of the width (fit by width) unless the page is too short for the scene
+        /// (<see cref="Floor"/>) Twig at the left (the drawn stand-in's; the owner's picture stands round the slingshot), the
+        /// slingshot in the middle under the table's middle and the acorns' stack at its right
+        /// (<see cref="SlingshotRegions.Acorns"/>; no reward card, the bar shows the rewards). The table fills <see cref="TableShare"/> of the width (fit by width) unless the page is too short for the scene
         /// (clamped by height); a taller phone's spare height goes to the sky (<see cref="SkyShare"/>, at most
         /// <see cref="MaxExtraSky"/> cells) and the ground.
         /// </summary>
         public static SlingshotRegions Page(Box safe, float u)
         {
             SlingshotRegions r = Header(SlingshotLook.Page(safe, u), safe, u);
-            float areaTop = r.Acorns.Bottom + (12f * u);
+            float areaTop = r.Test.Bottom + (18f * u);
             float stand = r.Hint.Top - (4f * u);
             float room = Math.Max(1f, stand - areaTop);
             float cell = Math.Min(safe.Width * TableShare / TableWidth, room / (SkyTop + MinBelow));
@@ -163,25 +170,28 @@ namespace Bloomlings.Client.UI.Design
             float front = -(PhysicsView.Front * PitchSin) + TableThickness;
             Box planks = new Box(left, zero, right, zero + (front * cell));
 
-            // On the page's bottom line: Twig at the left, the reward at the right, the slingshot under the table's middle.
+            // On the page's bottom line: Twig at the left, the slingshot under the table's middle, the acorns' stack at its
+            // right (the owner's word of 2026-12-15: no reward card, the bar says it; the acorns a stack by the slingshot).
             float heroH = HeroCells * cell;
             Box hero = new Box(safe.Left + (24f * u), stand - heroH, safe.Left + (24f * u) + (heroH * 0.8f), stand);
-            float rewardW = Math.Min(safe.Width * 0.2f, 1.7f * cell), rewardH = rewardW * 1.08f;
-            Box reward = new Box(safe.Right - (24f * u) - rewardW, stand - rewardH, safe.Right - (24f * u), stand);
             float slingH = SlingCells * cell, slingW = slingH * 0.62f;
             float pouch = left + (PouchX * cell);
             Box sling = new Box(pouch - (slingW / 2f), stand - slingH, pouch + (slingW / 2f), stand);
-            return r with { Shelves = shelves, Planks = new[] { planks }, Cell = cell, Hero = hero, Reward = reward, Sling = sling };
+            float stackW = StackCells * cell, stackH = stackW * AcornStack.Aspect;
+            float stackLeft = Math.Min(pouch + (StackFromPouch * cell), safe.Right - (24f * u) - stackW);
+            Box stack = new Box(stackLeft, stand - stackH, stackLeft + stackW, stand);
+            return r with { Shelves = shelves, Planks = new[] { planks }, Cell = cell, Hero = hero, Acorns = stack, Reward = default, Sling = sling };
         }
 
         /// <summary>
         /// The header's sizes in reference units (the owner's word of 2026-12-14: "instead of the back button, info and close;
         /// the logo bigger; the progress bar at the top"): the side margin, the gap over it, the round buttons, the logo's height
         /// (about 1.5 times the old title place's logo on a 1080 px page) and its gap to the buttons, the timer pill and how much
-        /// of the logo's height it rises over the logo's foot, the bar's side margin, height and gaps, and the acorns' pill.
+        /// of the logo's height it rises over the logo's foot, the bar's side margin, height (40% taller since the owner's word
+        /// of 2026-12-15) and gaps, and the row under it that holds the test button.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 210f, LogoGap = 16f,
-            TimerWidth = 210f, TimerHeight = 56f, TimerOverLogo = 0.1f, BarSide = 30f, BarHeight = 120f, BarGap = 8f,
+            TimerWidth = 210f, TimerHeight = 56f, TimerOverLogo = 0.1f, BarSide = 30f, BarHeight = 168f, BarGap = 8f,
             AcornsGap = 6f, AcornsHeight = 84f;
 
         /// <summary>
@@ -190,7 +200,7 @@ namespace Bloomlings.Client.UI.Design
         /// them (<see cref="SlingshotRegions.Title"/>, its aspect <see cref="SlingshotScenePictures.LogoAspect"/>, as tall as
         /// <see cref="LogoHeight"/> unless the room between the buttons is narrower), the timer's pill centred under it a little
         /// over its foot, the checkpoints' progress bar under that (<see cref="SlingshotRegions.Bar"/>, <see cref="Progress"/>)
-        /// and the acorns left and the test button under the bar.
+        /// and the test button at the right under the bar.
         /// </summary>
         private static SlingshotRegions Header(SlingshotRegions r, Box safe, float u)
         {
@@ -207,9 +217,8 @@ namespace Bloomlings.Client.UI.Design
             float barTop = timer.Bottom + (BarGap * u);
             Box bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + (BarHeight * u));
             float w = safe.Width, acornsTop = bar.Bottom + (AcornsGap * u);
-            Box acorns = new Box(safe.Left + side, acornsTop, safe.Left + side + (w * 0.26f), acornsTop + (AcornsHeight * u));
-            Box test = new Box(safe.Right - side - (w * 0.36f), acorns.Top + (6f * u), safe.Right - side, acorns.Bottom - (6f * u));
-            return r with { Back = close, Info = info, Title = logo, Timer = timer, Bar = bar, Acorns = acorns, Test = test };
+            Box test = new Box(safe.Right - side - (w * 0.36f), acornsTop + (6f * u), safe.Right - side, acornsTop + ((AcornsHeight - 6f) * u));
+            return r with { Back = close, Info = info, Title = logo, Timer = timer, Bar = bar, Test = test };
         }
 
         /// <summary>The progress bar's channel height, a booster checkpoint's size and the check on a reached one, as shares of the bar's height (the chest fills it).</summary>
@@ -232,7 +241,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The viewport of the scene: the view plane's origin (the table's left end on V = 0) and the pixels a cell.</summary>
         public static VolumeViewport View(SlingshotRegions r) => new VolumeViewport(r.Shelves.Left, r.Shelves.Bottom, r.Cell);
 
-        /// <summary>The page's bottom line, where Twig, the slingshot and the reward stand.</summary>
+        /// <summary>The page's bottom line, where Twig, the slingshot and the acorns' stack stand.</summary>
         public static float Floor(SlingshotRegions r) => r.Sling.Bottom;
 
         /// <summary>A view-plane point (cells) on the page.</summary>
@@ -294,12 +303,27 @@ namespace Bloomlings.Client.UI.Design
         /// bottom line (<see cref="Floor"/>) and the release frame's pouch over the slingshot's place, under the table's middle
         /// (where the game's acorn way starts).
         /// </summary>
-        public static Box TwigFrameBox(SlingshotRegions r, TwigSlingAnimation twig)
+        public static Box TwigFrameBox(SlingshotRegions r, TwigSlingAnimation twig, float draw = 0f)
         {
             float k = r.Cell / TwigSlingAnimation.CanvasCell;
-            float left = r.Sling.CenterX - (twig.PouchX * k), top = Floor(r) - (twig.FeetY * k);
-            return new Box(left, top, left + (TwigSlingAnimation.CanvasWidth * k), top + (TwigSlingAnimation.CanvasHeight * k));
+            float kx = k, ky = k;
+            if (twig.Still)
+            {
+                // The still picture pulled back (squat and a little wider about its feet under the pouch), springing past at the snap.
+                ky *= 1f - (StillSquash * draw);
+                kx *= 1f + (StillWiden * draw);
+            }
+
+            float left = r.Sling.CenterX - (twig.PouchX * kx), top = Floor(r) - (twig.FeetY * ky);
+            return new Box(left, top, left + (TwigSlingAnimation.CanvasWidth * kx), top + (TwigSlingAnimation.CanvasHeight * ky));
         }
+
+        /// <summary>
+        /// The owner's still picture's pull at the full draw (<see cref="TwigSlingAnimation.Still"/>): how much shorter it gets
+        /// (a share of its height, about its feet) and how much wider (about the pouch), as if Twig leant back on the band;
+        /// the snap after the release swings it past and back (<see cref="Draw"/> below 0).
+        /// </summary>
+        public const float StillSquash = 0.045f, StillWiden = 0.02f;
 
         /// <summary>
         /// Where the acorn leaves the pouch at the release, on the page (pixels): the pouch point of the owner's release frame
@@ -312,9 +336,8 @@ namespace Bloomlings.Client.UI.Design
                 return DrawnPouch(r, 1f);
             }
 
-            Box box = TwigFrameBox(r, twig);
-            float k = r.Cell / TwigSlingAnimation.CanvasCell;
-            return (box.Left + (twig.PouchX * k), box.Top + (twig.PouchY * k));
+            Box box = TwigFrameBox(r, twig, twig.Still ? 1f : 0f);
+            return (box.Left + (twig.PouchX * box.Width / TwigSlingAnimation.CanvasWidth), box.Top + (twig.PouchY * box.Height / TwigSlingAnimation.CanvasHeight));
         }
 
         /// <summary>The ring on the tapped point at a share (0–1) of the wind-up, <paramref name="since"/> seconds after the tap: its radius (cells) and alpha.</summary>
@@ -578,6 +601,71 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
+    /// Slingshot+'s acorns as a stack by the slingshot (the owner's word of 2026-12-15: "remove the acorns' plaque; put a stack
+    /// of acorns by the slingshot and write on the stack how many there are"), engine-free: a little pyramid of
+    /// <see cref="Most"/> acorns (three, two and one) while any is left, the stack as a picture of the acorns (the count says
+    /// how many), its bottom row on the page's bottom line, and the count written big over its lower middle
+    /// (<see cref="Number"/>); none left, one faint acorn. Its box (<see cref="SlingshotRegions.Acorns"/>) is
+    /// <see cref="Aspect"/> as tall as it is wide, room for the full pyramid.
+    /// </summary>
+    public static class AcornStack
+    {
+        /// <summary>The most acorns the stack shows (three rows: three, two, one).</summary>
+        public const int Most = 6;
+
+        /// <summary>
+        /// An acorn's side as a share of the stack's width (three in the bottom row, each <see cref="Step"/> of an acorn from
+        /// the one before, so they overlap a little), and how much higher a row stands than the one under it (acorns).
+        /// </summary>
+        public const float Step = 0.82f, Rise = 0.72f;
+
+        /// <summary>An acorn's side as a share of the stack's width: three in a row, <see cref="Step"/> apart.</summary>
+        public const float Size = 1f / (1f + (2f * Step));
+
+        /// <summary>The stack's height as a share of its width: the full pyramid of three rows.</summary>
+        public const float Aspect = Size * (1f + (2f * Rise));
+
+        /// <summary>The count's height as a share of the stack's width, and how high its middle stands over the stack's bottom (acorns).</summary>
+        public const float NumberShare = 0.5f, NumberAt = 0.5f;
+
+        /// <summary>The acorns a row holds for <paramref name="acorns"/> left, from the bottom row up: the full pyramid while any is left, one (drawn faint) when none is.</summary>
+        public static int[] Rows(int acorns) => acorns > 0 ? new[] { 3, 2, 1 } : new[] { 1 };
+
+        /// <summary>
+        /// Each acorn's box in the stack <paramref name="stack"/> for <paramref name="acorns"/> left, in drawing order: the top
+        /// row first, the bottom row last, so the lower ones overlap the feet of those resting on them; every row centred.
+        /// </summary>
+        public static IReadOnlyList<Box> Acorns(Box stack, int acorns)
+        {
+            int[] rows = Rows(acorns);
+            float a = stack.Width * Size;
+            var boxes = new List<Box>(Most);
+            for (int row = rows.Length - 1; row >= 0; row--)
+            {
+                int n = rows[row];
+                float width = a + ((n - 1) * Step * a);
+                float left = stack.CenterX - (width / 2f);
+                float bottom = stack.Bottom - (row * Rise * a);
+                for (int i = 0; i < n; i++)
+                {
+                    float x = left + (i * Step * a);
+                    boxes.Add(new Box(x, bottom - a, x + a, bottom));
+                }
+            }
+
+            return boxes;
+        }
+
+        /// <summary>Where the count is written: centred over the stack's lower middle, <see cref="NumberShare"/> of its width high.</summary>
+        public static Box Number(Box stack)
+        {
+            float h = stack.Width * NumberShare;
+            float cy = stack.Bottom - (stack.Width * Size * NumberAt);
+            return new Box(stack.Left, cy - (h / 2f), stack.Right, cy + (h / 2f));
+        }
+    }
+
+    /// <summary>
     /// A shot's wind-up on the page's clock (Slingshot+ since the owner's word of 2026-12-14: the player taps a thing on the
     /// table, Twig winds up and the acorn flies to it; nobody pulls the band): a tap picks the view-plane point and starts the
     /// wind-up, and the shot is due at the release (<see cref="ReleaseSeconds"/> after the tap: the owner's release frame,
@@ -598,11 +686,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's frames of Twig with his slingshot (null: the drawn stand-in, Twig's stock frame and a drawn band).</summary>
         public TwigSlingAnimation? Animation { get; }
 
-        /// <summary>From the tap to the release, when the acorn leaves the pouch (seconds).</summary>
-        public float ReleaseSeconds => Animation?.ReleaseSeconds ?? SlingshotPhysicsLook.WindUpSeconds;
+        /// <summary>From the tap to the release, when the acorn leaves the pouch (seconds): the owner's release frame, or the drawn wind-up (the drawn stand-in and the owner's still picture).</summary>
+        public float ReleaseSeconds => Animation is { Still: false } frames ? frames.ReleaseSeconds : SlingshotPhysicsLook.WindUpSeconds;
 
-        /// <summary>From the tap to the end of Twig's motion: the owner's last frame, or the drawn band's snap back to rest.</summary>
-        public float Seconds => Animation?.Seconds ?? (SlingshotPhysicsLook.WindUpSeconds + SlingshotPhysicsLook.SnapSeconds);
+        /// <summary>From the tap to the end of Twig's motion: the owner's last frame, or the drawn wind-up's snap back to rest (the stand-in and the still).</summary>
+        public float Seconds => Animation is { Still: false } frames ? frames.Seconds : SlingshotPhysicsLook.WindUpSeconds + SlingshotPhysicsLook.SnapSeconds;
 
         /// <summary>The tapped view-plane point while the wind-up runs (null: none, or it has been released).</summary>
         public (float U, float V)? Target { get; private set; }
@@ -666,7 +754,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's frame to show at <paramref name="now"/>: the frames from the first after a tap, frame 0 at rest (always 0 without the owner's frames).</summary>
         public int Frame(float now) => Animation?.FrameAt(Since(now)) ?? 0;
 
-        /// <summary>The drawn stand-in's band at <paramref name="now"/> (<see cref="SlingshotPhysicsLook.Draw"/>).</summary>
+        /// <summary>The drawn stand-in's band, or the owner's still picture's pull, at <paramref name="now"/> (<see cref="SlingshotPhysicsLook.Draw"/>).</summary>
         public float Draw(float now) => SlingshotPhysicsLook.Draw(Since(now));
     }
 
@@ -715,6 +803,14 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>How many frames, from <c>twig-sling.00</c>.</summary>
         public int Frames { get; }
+
+        /// <summary>
+        /// Whether it is one still picture (the owner's picture of 2026-12-15, "for now only a picture, later I will make the
+        /// animation from it"): the game then plays the drawn wind-up's times (<see cref="SlingshotPhysicsLook.WindUpSeconds"/>,
+        /// <see cref="SlingshotPhysicsLook.SnapSeconds"/>) and pulls the picture back a little and lets it spring
+        /// (<see cref="SlingshotPhysicsLook.TwigFrameBox"/>); its pouch point is where the acorn leaves at the full pull.
+        /// </summary>
+        public bool Still => Frames == 1;
 
         /// <summary>The frames a second.</summary>
         public float Fps { get; }

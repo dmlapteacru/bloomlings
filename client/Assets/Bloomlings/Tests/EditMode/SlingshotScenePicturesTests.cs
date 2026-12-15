@@ -179,7 +179,8 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Info.Width, Is.EqualTo(r.Back.Width).Within(1e-3f), shape + ": one size");
                 Assert.That(r.Timer.Overlaps(r.Info) || r.Timer.Overlaps(r.Back) || r.Timer.Overlaps(r.Bar), Is.False, shape + ": the timer clear of the buttons and the bar");
                 Assert.That(r.Bar.Top, Is.GreaterThanOrEqualTo(r.Timer.Bottom), shape + ": the bar under the timer");
-                Assert.That(r.Acorns.Top, Is.GreaterThanOrEqualTo(r.Bar.Bottom), shape + ": the acorns under the bar");
+                Assert.That(r.Test.Top, Is.GreaterThanOrEqualTo(r.Bar.Bottom), shape + ": the test button under the bar");
+                Assert.That(r.Bar.Height, Is.EqualTo(SlingshotPhysicsLook.BarHeight * u).Within(1e-3f), shape + ": the bar's height");
                 Assert.That(r.Bar.Width, Is.GreaterThan(safe.Width * 0.85f), shape + ": the bar across the page");
 
                 SlingshotProgressParts parts = SlingshotPhysicsLook.Progress(r.Bar);
@@ -204,6 +205,7 @@ namespace Bloomlings.Client.Tests
             {
                 (OwnerPictures.SlingshotBackground, OwnerPictures.SlingshotBackgroundFile),
                 (OwnerPictures.SlingshotLogo, OwnerPictures.SlingshotLogo + ".png"),
+                (OwnerPictures.TwigSlingFrame(0), OwnerPictures.TwigSlingFrame(0) + ".png"),
             };
             files.AddRange(SlingshotScenePictures.Tables.Select(t => (t.Picture, t.Picture + ".png")));
             foreach ((string picture, string file) in files)
@@ -217,6 +219,12 @@ namespace Bloomlings.Client.Tests
             Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotBackground), Is.EqualTo("ui.minigame.ground"));
             Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotLogo), Is.EqualTo("ui.minigame.logo"));
             Assert.That(OwnerPictures.SlotOf(SlingshotScenePictures.Yellow.Picture), Is.EqualTo("ui.minigame.table"));
+
+            // The owner's still of Twig with his slingshot (2026-12-15): one frame on the template's canvas, its numbers beside it.
+            TwigSlingAnimation? twig = TwigSlingAnimation.Parse(File.ReadAllText(Path.Combine(folder, OwnerPictures.TwigSlingData)));
+            Assert.That(twig, Is.Not.Null, "twig-sling.json parses");
+            Assert.That(twig!.Still, Is.True, "a still until the owner's frames");
+            Assert.That(File.Exists(Path.Combine(folder, OwnerPictures.TwigSlingFrame(1) + ".png")), Is.False, "no second frame for a still");
         }
     }
 }

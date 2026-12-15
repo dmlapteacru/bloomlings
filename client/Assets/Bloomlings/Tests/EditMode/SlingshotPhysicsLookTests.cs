@@ -77,9 +77,9 @@ namespace Bloomlings.Client.Tests
             foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
                 (_, float top) = SlingshotPhysicsLook.Project(r, 0f, TallestStage, PhysicsView.Back);
-                Assert.That(top, Is.GreaterThan(r.Acorns.Bottom + (r.Cell * 0.2f)), safe + ": the back row's top stays under the acorns and the test button");
-                Assert.That(r.Shelves.Top, Is.GreaterThanOrEqualTo(r.Acorns.Bottom), safe + ": the sky kept clear starts under them");
-                Assert.That(r.Shelves.Bottom, Is.LessThan(safe.Top + (safe.Height * 0.66f)), safe + ": the table in the page's upper middle");
+                Assert.That(top, Is.GreaterThan(r.Test.Bottom + (r.Cell * 0.2f)), safe + ": the back row's top stays under the test button");
+                Assert.That(r.Shelves.Top, Is.GreaterThanOrEqualTo(r.Test.Bottom), safe + ": the sky kept clear starts under it");
+                Assert.That(r.Shelves.Bottom, Is.LessThan(safe.Top + (safe.Height * 0.67f)), safe + ": the table in the page's upper two thirds");
             }
         }
 
@@ -100,13 +100,14 @@ namespace Bloomlings.Client.Tests
                 Assert.That(cx, Is.EqualTo(r.Shelves.CenterX).Within(Close), shape);
 
                 float floor = SlingshotPhysicsLook.Floor(r);
-                Assert.That((r.Hero.Bottom, r.Sling.Bottom, r.Reward.Bottom), Is.EqualTo((floor, floor, floor)), shape + ": Twig, the slingshot and the reward stand on one line");
+                Assert.That((r.Hero.Bottom, r.Sling.Bottom, r.Acorns.Bottom), Is.EqualTo((floor, floor, floor)), shape + ": Twig, the slingshot and the acorns' stack stand on one line");
                 Assert.That(floor, Is.LessThanOrEqualTo(r.Hint.Top), shape + ": over the hint");
                 Assert.That(r.Sling.Top, Is.GreaterThan(feet), shape + ": in front of the table's feet");
                 Assert.That(r.Hero.Right, Is.LessThan(r.Sling.Left), shape + ": Twig at the left");
-                Assert.That(r.Reward.Left, Is.GreaterThan(r.Sling.Right), shape + ": the reward at the right");
+                Assert.That(r.Acorns.Left, Is.GreaterThan(r.Sling.Right), shape + ": the acorns' stack at the right");
+                Assert.That(r.Reward, Is.EqualTo(default(Box)), shape + ": no reward card (the owner's word of 2026-12-15: the bar says it)");
                 Assert.That(r.Hero.Left, Is.GreaterThanOrEqualTo(safe.Left), shape);
-                Assert.That(r.Reward.Right, Is.LessThanOrEqualTo(safe.Right), shape);
+                Assert.That(r.Acorns.Right, Is.LessThanOrEqualTo(safe.Right), shape);
                 Assert.That(r.Sling.CenterX, Is.EqualTo(r.Shelves.Left + (SlingshotPhysicsLook.PouchX * r.Cell)).Within(Close), shape + ": the slingshot under the table's middle");
             }
         }
@@ -302,6 +303,68 @@ namespace Bloomlings.Client.Tests
                 Assert.That(box.Left, Is.GreaterThanOrEqualTo(safe.Left), shape + ": Twig on the page");
                 Assert.That(box.Right, Is.LessThanOrEqualTo(safe.Right), shape);
                 Assert.That(box.Top, Is.GreaterThan(r.Shelves.Bottom), shape + ": under the table's top");
+            }
+        }
+
+        [Test]
+        public void TheOwnersStill_PullsBackOnTheDrawnTimes_AndShootsFromItsPouch()
+        {
+            // The owner's still of 2026-12-15: one frame; the game pulls it back over the drawn wind-up and lets it spring.
+            var still = new TwigSlingAnimation(1, 1f, 0, 640f, 660f, 1150f);
+            Assert.That(still.Still, Is.True);
+            Assert.That(new TwigSlingAnimation(20, 24f, 9, 830f, 1020f, 1180f).Still, Is.False);
+            var windUp = new SlingshotWindUp(still);
+            Assert.That(windUp.ReleaseSeconds, Is.EqualTo(SlingshotPhysicsLook.WindUpSeconds), "the drawn wind-up's release");
+            Assert.That(windUp.Seconds, Is.EqualTo(SlingshotPhysicsLook.WindUpSeconds + SlingshotPhysicsLook.SnapSeconds), "and its snap");
+            Assert.That(windUp.Tap(1f, 1f, 0f, busy: false), Is.True);
+            Assert.That(windUp.Frame(0.2f), Is.EqualTo(0), "always the one frame");
+            Assert.That(windUp.Due(SlingshotPhysicsLook.WindUpSeconds * 0.5f), Is.False, "no shot before the release");
+            Assert.That(windUp.Due(SlingshotPhysicsLook.WindUpSeconds), Is.True, "the shot at the release");
+            Assert.That(windUp.Draw(SlingshotPhysicsLook.WindUpSeconds * 0.95f), Is.EqualTo(1f).Within(1e-4f), "fully pulled just before it");
+
+            foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
+            {
+                string shape = safe.ToString();
+                float k = r.Cell / TwigSlingAnimation.CanvasCell, floor = SlingshotPhysicsLook.Floor(r);
+                Box rest = SlingshotPhysicsLook.TwigFrameBox(r, still);
+                Box pulled = SlingshotPhysicsLook.TwigFrameBox(r, still, 1f);
+                Assert.That(rest.Height, Is.EqualTo(TwigSlingAnimation.CanvasHeight * k).Within(Close), shape + ": at rest the template's scale");
+                Assert.That(pulled.Height / rest.Height, Is.EqualTo(1f - SlingshotPhysicsLook.StillSquash).Within(1e-4f), shape + ": pulled, a little shorter");
+                Assert.That(pulled.Width / rest.Width, Is.EqualTo(1f + SlingshotPhysicsLook.StillWiden).Within(1e-4f), shape + ": and a little wider");
+                foreach (Box box in new[] { rest, pulled })
+                {
+                    float ky = box.Height / TwigSlingAnimation.CanvasHeight, kx = box.Width / TwigSlingAnimation.CanvasWidth;
+                    Assert.That(box.Top + (still.FeetY * ky), Is.EqualTo(floor).Within(Close), shape + ": the feet stay on the bottom line");
+                    Assert.That(box.Left + (still.PouchX * kx), Is.EqualTo(r.Sling.CenterX).Within(Close), shape + ": the pouch stays over the slingshot's place");
+                }
+
+                (float px, float py) = SlingshotPhysicsLook.ReleasePouch(r, still);
+                Assert.That(px, Is.EqualTo(r.Sling.CenterX).Within(Close), shape + ": the acorn leaves the pouch");
+                Assert.That(floor - py, Is.EqualTo((still.FeetY - still.PouchY) * k * (1f - SlingshotPhysicsLook.StillSquash)).Within(Close), shape + ": at the full pull");
+            }
+        }
+
+        [Test]
+        public void TheAcornStack_IsAPyramidByTheSlingshot_WithItsCountOnIt()
+        {
+            Assert.That(AcornStack.Rows(2), Is.EqualTo(new[] { 3, 2, 1 }), "a full pyramid while any is left");
+            Assert.That(AcornStack.Rows(75), Is.EqualTo(new[] { 3, 2, 1 }));
+            Assert.That(AcornStack.Rows(0), Is.EqualTo(new[] { 1 }), "one (faint) when none is left");
+            Assert.That(AcornStack.Size * (1f + (2f * AcornStack.Step)), Is.EqualTo(1f).Within(1e-5f), "three in a row fill its width");
+            foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
+            {
+                string shape = safe.ToString();
+                Box stack = r.Acorns;
+                Assert.That(stack.Height / stack.Width, Is.EqualTo(AcornStack.Aspect).Within(1e-4f), shape);
+                IReadOnlyList<Box> acorns = AcornStack.Acorns(stack, SlingshotPhysicsGame.StartAcorns);
+                Assert.That(acorns.Count, Is.EqualTo(AcornStack.Most), shape);
+                Assert.That(acorns.All(a => a.Inset(-0.01f).Within(stack.Inset(-0.5f))), Is.True, shape + ": inside its box");
+                Assert.That(acorns.Min(a => a.Top), Is.EqualTo(stack.Top).Within(Close), shape + ": the top acorn at its top");
+                Assert.That(acorns.Last().Bottom, Is.EqualTo(stack.Bottom).Within(Close), shape + ": the bottom row last, on its foot");
+                Assert.That(acorns.First().Bottom, Is.LessThan(acorns.Last().Bottom), shape + ": the top row drawn first");
+                Box number = AcornStack.Number(stack);
+                Assert.That(number.CenterX, Is.EqualTo(stack.CenterX).Within(Close), shape + ": the count over its middle");
+                Assert.That(number.CenterY, Is.InRange(stack.Top, stack.Bottom), shape + ": on the stack");
             }
         }
 

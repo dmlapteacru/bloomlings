@@ -121,8 +121,10 @@ namespace Bloomlings.Client.Tests
             for (int shot = 0; shot < 5 && !slow.StageCleared; shot++)
             {
                 (float u, float v) = SlingshotPhysicsBot.Simple(slow);
-                slow.FireAt(u, v);
-                uneven.FireAt(u, v);
+                slow.AddAcorns(1);
+                uneven.AddAcorns(1);
+                Assert.That(slow.FireAt(u, v), Is.True);
+                Assert.That(uneven.FireAt(u, v), Is.True);
                 while (slow.Busy)
                 {
                     slow.Advance(1f / 30f);
@@ -147,6 +149,8 @@ namespace Bloomlings.Client.Tests
             for (int shot = 0; shot < 6 && !now.StageCleared; shot++)
             {
                 (float u, float v) = SlingshotPhysicsBot.Simple(now);
+                now.AddAcorns(1);
+                later.AddAcorns(1);
                 Assert.That(now.FireAt(u, v), Is.True);
                 Assert.That(later.FireAt(u, v), Is.True);
                 while (now.Busy)
@@ -929,7 +933,7 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(casual.Sum(), Is.LessThanOrEqualTo(BudgetCasual), numbers);
-            Assert.That(casual.Sum(), Is.LessThanOrEqualTo(SlingshotPhysicsGame.StartAcorns), numbers + ": the starting acorns carry a new player through");
+            Assert.That(casual.Sum(), Is.LessThanOrEqualTo(RunAcorns), numbers + ": a run's acorns carry a new player through");
             Assert.That(greedy.Sum(), Is.LessThanOrEqualTo(simple.Sum()), numbers);
         }
 
@@ -939,8 +943,8 @@ namespace Bloomlings.Client.Tests
         /// the casual bot 8.7, 10.5, 10.2, 9.6, 11.7, 11.3 = 61.8 over forty seeds, about 61 over the test's four): the fewest
         /// acorns any bot may clear a table in, the simple bot's total, one table's most for it (the owner's "about 10 at most"),
         /// how much harder the last table is than the first for it, and the casual bot's mean total over the test's four seeds.
-        /// Physics is chaotic, so the bounds leave room; the physics game's 75 starting acorns carry a new player through all six
-        /// tables with a fifth to spare.
+        /// Physics is chaotic, so the bounds leave room; <see cref="RunAcorns"/> carry a new player through all six tables with a
+        /// fifth to spare (the game starts with two since the owner's word of 2026-12-15, the rest to come from levels).
         /// </summary>
         private const int FewestShots = 4;
 
@@ -949,6 +953,9 @@ namespace Bloomlings.Client.Tests
         private const int BudgetStage = 10, Rise = 4;
 
         private const double BudgetCasual = 72;
+
+        /// <summary>The acorns a run through every table is given in these tests: about the casual bot's 62 and a fifth to spare.</summary>
+        private const int RunAcorns = 75;
 
         [Test]
         public void NoAcorn_NoShot_AndOneAcornAShot()
@@ -960,6 +967,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(game.Acorns, Is.EqualTo(SlingshotPhysicsGame.StartAcorns - 1));
             Assert.That(game.FireAt(u, v), Is.False, "no second shot while one plays");
             game.RunShot();
+            Assert.That(game.Acorns, Is.EqualTo(SlingshotPhysicsGame.StartAcorns - 1), "two to start (the owner's word of 2026-12-15)");
+            game.AddAcorns(RunAcorns - game.Acorns);
             var history = new List<(float U, float V)>();
             while (game.Acorns > 0)
             {
@@ -979,9 +988,9 @@ namespace Bloomlings.Client.Tests
                 game.RunShot();
             }
 
-            // The physics game's own starting acorns carry the simple bot through all six tables, most of them to spare.
-            Assert.That(game.Finished, Is.True, "the starting acorns carry the simple bot through every table");
-            Assert.That(game.Acorns, Is.GreaterThan(SlingshotPhysicsGame.StartAcorns / 3), "with acorns to spare");
+            // A run's acorns carry the simple bot through all six tables, most of them to spare.
+            Assert.That(game.Finished, Is.True, "a run's acorns carry the simple bot through every table");
+            Assert.That(game.Acorns, Is.GreaterThan(RunAcorns / 3), "with acorns to spare");
 
             // Spent on misses (a shot at nothing still takes its acorn), they run out: no acorn, no shot; the test button refills.
             using var empty = new SlingshotPhysicsGame();
@@ -1014,10 +1023,10 @@ namespace Bloomlings.Client.Tests
                 Assert.That(tx, Is.EqualTo(r.Shelves.Left).Within(1e-3f));
                 Assert.That(ty, Is.EqualTo(r.Planks[0].Top).Within(1e-3f), "the table's top is the view plane's v = 0");
                 (_, float sky) = SlingshotPhysicsLook.ToScreen(r, 0f, MaxHeight);
-                Assert.That(sky, Is.GreaterThanOrEqualTo(r.Acorns.Bottom), "the tallest stage fits under the acorns");
+                Assert.That(sky, Is.GreaterThanOrEqualTo(r.Test.Bottom), "the tallest stage fits under the test button");
                 Assert.That(r.Sling.Bottom, Is.EqualTo(SlingshotPhysicsLook.Floor(r)).Within(1e-2f), "the slingshot stands on the floor");
                 Assert.That(r.Hero.Right, Is.LessThan(r.Sling.Left), "Twig beside the slingshot");
-                Assert.That(r.Reward.Left, Is.GreaterThan(r.Sling.Right), "the reward beside it");
+                Assert.That(r.Acorns.Left, Is.GreaterThan(r.Sling.Right), "the acorns' stack beside it");
                 Assert.That(r.Planks[0].Left, Is.GreaterThanOrEqualTo(0f));
                 Assert.That(r.Planks[0].Right, Is.LessThanOrEqualTo(w));
             }
