@@ -541,7 +541,7 @@ namespace Bloomlings.Playtest.Design
         private sealed class Recipes : IVolumeLook, IVolumePictures
         {
             private readonly float[] _path = new float[96];
-            private readonly float[] _fringe = new float[96];
+            private readonly float[] _fringe = new float[256];
             private readonly float[] _quad = new float[8];
 
             // The soft shadows: a warm, saturated darkening (the owner's reference), at most 0.38 dark.
@@ -609,7 +609,7 @@ namespace Bloomlings.Playtest.Design
                     case PhysicsItemKind.Brick:
                         return VolumeSkin.Of(VolumeFamily.Clay, BrickRed, BrickRed.Lighten(0.06f), BrickRed.Darken(0.1f), "pores", 0.14f);
                     default:
-                        return VolumeSkin.Of(VolumeFamily.Stone, C.StoneFace, Moss, C.StoneLip, "pits", 0.12f, topFamily: VolumeFamily.Moss, topDetail: "moss");
+                        return VolumeSkin.Of(VolumeFamily.Stone, C.StoneFace, Moss, C.StoneLip, "pits", 0.2f, topFamily: VolumeFamily.Moss, topDetail: "moss");
                 }
             }
 
@@ -1044,7 +1044,7 @@ namespace Bloomlings.Playtest.Design
                             continue;
                         }
 
-                        b.FaceRect(f, -hu + postW, v0, hu - postW, v1, SlingshotPhysicsMatcaps.Tone(slat, 1f + (0.03f * (i - 1))), VolumeFamily.Wood, 0.022f);
+                        b.FaceRect(f, -hu + postW, v0, hu - postW, v1, SlingshotPhysicsMatcaps.Tone(slat, 1f + (0.04f * (((i + b.Seed + f) % 3) - 1))), VolumeFamily.Wood, 0.022f);
                     }
 
                     b.Detail = null;
@@ -1401,16 +1401,25 @@ namespace Bloomlings.Playtest.Design
                         }
                     }
 
-                    // Moss over the top edge in rounded drips.
-                    int count = Math.Min(40, Math.Max(6, (int)Math.Round(hu * 2f / 0.07f)));
+                    // Moss over the top edge in rounded lobes of random widths (0.1–0.26 cells), each a cos bump, sampled every
+                    // 0.02 cells (never a zigzag of straight cuts).
+                    int count = Math.Min(_fringe.Length, Math.Max(12, (int)Math.Round(hu * 2f / 0.02f)));
+                    uint lobeSeed = (uint)((b.Seed + 11) * 2654435761u) ^ (uint)(f * 40503);
+                    int lobe = 0;
+                    float lobeStart = -hu, lobeWidth = LobeWidth(lobeSeed, 0), lobeDepth = LobeDepth(lobeSeed, 0);
                     for (int i = 0; i < count; i++)
                     {
-                        float t = i / (float)(count - 1);
-                        float u = (t * 2f * hu) - hu;
-                        uint hsh = (uint)(i * 2654435761u) ^ (uint)(f * 40503);
-                        hsh = (hsh ^ (hsh >> 13)) * 1274126177u;
-                        float jitter = ((hsh >> 8) & 0xFF) / 255f;
-                        _fringe[i] = 0.035f + (0.045f * (0.5f + (0.5f * (float)Math.Sin((u * 22f) + (f * 1.7f))))) + (0.02f * jitter);
+                        float u = ((i / (float)(count - 1)) * 2f * hu) - hu;
+                        while (u > lobeStart + lobeWidth)
+                        {
+                            lobeStart += lobeWidth;
+                            lobe++;
+                            lobeWidth = LobeWidth(lobeSeed, lobe);
+                            lobeDepth = LobeDepth(lobeSeed, lobe);
+                        }
+
+                        float t = (u - lobeStart) / lobeWidth;
+                        _fringe[i] = 0.03f + (lobeDepth * (0.5f - (0.5f * (float)Math.Cos(t * 2f * Math.PI))));
                     }
 
                     b.Detail = "moss";
@@ -1419,6 +1428,18 @@ namespace Bloomlings.Playtest.Design
                 }
 
 
+            }
+
+            private static float LobeWidth(uint seed, int lobe) => 0.1f + (0.16f * Hash01(seed, (uint)(lobe * 2)));
+
+            private static float LobeDepth(uint seed, int lobe) => 0.03f + (0.045f * Hash01(seed, (uint)((lobe * 2) + 1)));
+
+            private static float Hash01(uint seed, uint i)
+            {
+                uint h = (seed ^ (i * 0x9E3779B1u)) * 0x85EBCA77u;
+                h = (h ^ (h >> 13)) * 1274126177u;
+                h ^= h >> 16;
+                return (h & 0xFFFF) / 65535f;
             }
 
             private static void TableBoards(VolumeBrush b)

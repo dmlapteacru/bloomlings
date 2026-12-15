@@ -102,7 +102,7 @@ namespace Bloomlings.Client.UI.Design
         {
             var f = new VolumeFamilyLight[Enum.GetValues(typeof(VolumeFamily)).Length];
             f[(int)VolumeFamily.Matte] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.29f, SkyTint = 0.10f, ShadeSat = 0.10f, ShadeHue = -5f, Rim = -0.06f, Catch = 0.10f, EdgeMul = 0.85f, EdgeAlpha = 0.75f, Round = 0.12f };
-            f[(int)VolumeFamily.Stone] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.29f, SkyTint = 0.14f, ShadeSat = 0.12f, ShadeHue = -6f, Rim = -0.06f, Catch = 0.16f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.13f };
+            f[(int)VolumeFamily.Stone] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.29f, SkyTint = 0.14f, ShadeSat = 0.12f, ShadeHue = -6f, Rim = -0.06f, Catch = 0.16f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.2f };
             f[(int)VolumeFamily.Grey] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.30f, SkyTint = 0.08f, ShadeSat = 0.08f, ShadeHue = 0f, Sheen = 0.05f, SheenPow = 6f, Rim = -0.03f, Catch = 0.12f, WarmLit = 0.03f, CoolShade = 0.26f, MinSat = 0.075f, EdgeMul = 0.86f, EdgeAlpha = 0.80f, Round = 0.12f };
             f[(int)VolumeFamily.Clay] = new VolumeFamilyLight { Ka = 1.02f, Kd = 0.30f, SkyTint = 0.12f, ShadeSat = 0.10f, ShadeHue = -5f, Rim = -0.06f, Catch = 0.14f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.12f };
             f[(int)VolumeFamily.Glaze] = new VolumeFamilyLight { Ka = 0.95f, Kd = 0.38f, SkyTint = 0.06f, ShadeSat = 0.10f, ShadeHue = -6f, Hot = 0.5f, HotPow = 180f, Sheen = 0.12f, SheenPow = 30f, Rim = 0.08f, EdgeMul = 0.82f, EdgeAlpha = 0.80f, Round = 0.12f };
@@ -801,7 +801,11 @@ namespace Bloomlings.Client.UI.Design
                 Value[(y * W) + x] += v;
             }
 
-            /// <summary>A dent: an oval whose wall facing the light (its lower right under the upper-left light) is lit, the opposite one dark.</summary>
+            /// <summary>
+            /// A dent (the owner's reference: dark pits, never raised drops): an oval with a dark inside, its wall toward the
+            /// viewer's side of the light (its upper left, in the shade) darker still, and only a thin lit lip on the far wall
+            /// (its lower right, facing the upper-left light); its mean 8–12 L* below the face.
+            /// </summary>
             public void Pit(float cx, float cy, float rx, float ry, float turn, float depth)
             {
                 float c = (float)Math.Cos(turn), s = (float)Math.Sin(turn), reach = Math.Max(rx, ry) + 2f;
@@ -818,15 +822,60 @@ namespace Bloomlings.Client.UI.Design
                         }
 
                         float cover = Smooth(1.12f, 0.9f, d);
-                        float gx = dx / Math.Max(1f, rx), gy = dy / Math.Max(1f, ry);
+                        float gx = dx / Math.Max(1f, rx), gy = dy / Math.Max(1f, ry), gl = (float)Math.Sqrt((gx * gx) + (gy * gy));
+                        if (gl > 1e-4f)
+                        {
+                            gx /= gl;
+                            gy /= gl;
+                        }
 
                         // The texture's y runs down: the light comes from (L2X, −L2Y) on it.
                         float facing = (gy * L2Y) - (gx * L2X);
-                        float v = depth * cover * (facing > 0f ? 1.7f * facing : 0.5f * facing) * Smooth(0.1f, 0.65f, d);
-                        v -= depth * 0.07f * cover;
-                        Add(x, y, v);
+                        float inside = -0.35f * Smooth(1f, 0.55f, d);
+                        float wall = facing > 0f ? 0.6f * facing * Smooth(0.62f, 0.85f, d) * Smooth(1.1f, 0.95f, d) : 1.4f * facing * Smooth(0.15f, 0.7f, d);
+                        Add(x, y, depth * cover * (inside + wall));
                     }
                 }
+            }
+
+            /// <summary>A soft mottle over the whole surface (2–3 octaves of value noise repeating with the picture), ±<paramref name="amount"/>.</summary>
+            public void Mottle(uint seed, float amount)
+            {
+                float[] o1 = Lattice(seed, 4), o2 = Lattice(seed + 17u, 8), o3 = Lattice(seed + 41u, 16);
+                for (int y = 0; y < H; y++)
+                {
+                    for (int x = 0; x < W; x++)
+                    {
+                        float u = (float)x / W, v = (float)y / H;
+                        float m = (0.55f * Noise(o1, 4, u, v)) + (0.3f * Noise(o2, 8, u, v)) + (0.15f * Noise(o3, 16, u, v));
+                        Value[(y * W) + x] += amount * m;
+                    }
+                }
+            }
+
+            public static float[] Lattice(uint seed, int n)
+            {
+                var values = new float[n * n];
+                for (int i = 0; i < values.Length; i++)
+                {
+                    values[i] = (Rand(seed, (uint)(5000 + i)) * 2f) - 1f;
+                }
+
+                return values;
+            }
+
+            /// <summary>Smooth value noise on an n×n lattice that wraps (u, v in 0–1).</summary>
+            public static float Noise(float[] lattice, int n, float u, float v)
+            {
+                float x = u * n, y = v * n;
+                int x0 = (int)Math.Floor(x), y0 = (int)Math.Floor(y);
+                float tx = x - x0, ty = y - y0;
+                tx = tx * tx * (3f - (2f * tx));
+                ty = ty * ty * (3f - (2f * ty));
+                int xa = ((x0 % n) + n) % n, xb = (xa + 1) % n, ya = ((y0 % n) + n) % n, yb = (ya + 1) % n;
+                float a = lattice[(ya * n) + xa], b = lattice[(ya * n) + xb], c = lattice[(yb * n) + xa], d = lattice[(yb * n) + xb];
+                float top = a + ((b - a) * tx), bottom = c + ((d - c) * tx);
+                return top + ((bottom - top) * ty);
             }
 
             public void Dot(float cx, float cy, float r, float v)
@@ -879,11 +928,12 @@ namespace Bloomlings.Client.UI.Design
             {
                 case "pits":
                 {
-                    // 6 a cell² (4.5–8), 0.05–0.12 cells across, ovals turned at random.
-                    int count = (int)(6f * DetailCells * DetailCells);
+                    // A soft mottle (±3 L*), then 10 dents a cell² (0.05–0.12 cells across, ovals turned at random), a few small.
+                    layer.Mottle(seed, 0.11f);
+                    int count = (int)(10f * DetailCells * DetailCells);
                     for (uint i = 0; i < count; i++)
                     {
-                        float size = 3f + (Rand(seed, i * 5) * 4.5f);
+                        float size = (Rand(seed, (i * 5) + 9) < 0.35f ? 2f : 3f) + (Rand(seed, i * 5) * 4.5f);
                         layer.Pit(Rand(seed, (i * 5) + 1) * w, Rand(seed, (i * 5) + 2) * h, size, size * (0.6f + (0.35f * Rand(seed, (i * 5) + 3))), Rand(seed, (i * 5) + 4) * 3.14f, 0.55f);
                     }
 
@@ -892,7 +942,8 @@ namespace Bloomlings.Client.UI.Design
 
                 case "flecks":
                 {
-                    // Grey stones: a few small pits (half the stone's) and flecks of ±6 L*, one each 150 texels².
+                    // Grey stones: a soft mottle, a few small pits (half the stone's) and flecks of ±6 L*, one each 150 texels².
+                    layer.Mottle(seed, 0.1f);
                     int count = (int)(3f * DetailCells * DetailCells);
                     for (uint i = 0; i < count; i++)
                     {
@@ -934,21 +985,8 @@ namespace Bloomlings.Client.UI.Design
                     break;
 
                 case "moss":
-                {
-                    // Clumps of 5–12 texels, lighter and darker, and tiny bright tips.
-                    for (uint i = 0; i < (uint)(w * h / 90); i++)
-                    {
-                        float r = 2.5f + (Rand(seed, i * 3) * 4f);
-                        layer.Dot(Rand(seed, (i * 3) + 1) * w, Rand(seed, (i * 3) + 2) * h, r, Rand(seed, i + 333) < 0.5f ? 0.09f : -0.1f);
-                    }
-
-                    for (uint i = 0; i < (uint)(w * h / 60); i++)
-                    {
-                        layer.Dot(Rand(seed, (i * 3) + 5001) * w, Rand(seed, (i * 3) + 5002) * h, 0.8f, 0.14f);
-                    }
-
+                    Moss(layer, seed);
                     break;
-                }
 
                 case "fruit":
                 {
@@ -968,7 +1006,7 @@ namespace Bloomlings.Client.UI.Design
 
             return name switch
             {
-                "grain" => layer.Pixels(albedo, 0.9f, 1.0f),
+                "grain" => layer.Pixels(albedo, 1.3f, 1.3f),
                 "moss" => layer.Pixels(albedo, 1.2f, 1.1f),
                 _ => layer.Pixels(albedo, 1.0f, 1.0f),
             };
@@ -1007,9 +1045,13 @@ namespace Bloomlings.Client.UI.Design
                         float kdx = Wrap(x - kx[k], w), kdy = Wrap(y - ky[k], h);
                         float kd = (float)Math.Sqrt((kdx * kdx / 5f) + (kdy * kdy));
                         bend += 9f * (float)Math.Exp(-kd * kd / 450f) * Math.Sign(kdy);
+
+                        // A knot: a small dark oval core the grain bends round, its rings only a whisper (never a drawn "O").
+                        float core = (float)Math.Sqrt((kdx * kdx / 2.2f) + (kdy * kdy));
+                        ring -= 0.16f * Smooth(3.2f, 1.2f, core);
                         if (kd < 13f)
                         {
-                            ring += 0.12f * (float)Math.Sin(kd * 1.15f) * Smooth(13f, 4f, kd);
+                            ring += 0.035f * (float)Math.Sin(kd * 1.15f) * Smooth(13f, 4f, kd);
                         }
                     }
 
@@ -1022,6 +1064,51 @@ namespace Bloomlings.Client.UI.Design
                     float v = 0.075f * (a + ((b - a) * t));
                     v += 0.035f * (float)Math.Sin(yy * 6.2831853f / 11f);
                     layer.Value[(y * w) + x] = v + ring;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Moss (the owner's reference): a bumpy height of soft clumps (four octaves of value noise, the coarsest about 30 texels
+        /// across, the finest tufts 4), lit as a relief from the upper left (each clump's upper left light, its lower right in
+        /// shade), its low hollows darker between the clumps, and a few thin lighter strands; never round blotches or dots.
+        /// </summary>
+        private static void Moss(Layer layer, uint seed)
+        {
+            int w = layer.W, h = layer.H;
+            float[] o1 = Layer.Lattice(seed, 8), o2 = Layer.Lattice(seed + 5u, 16), o3 = Layer.Lattice(seed + 11u, 32), o4 = Layer.Lattice(seed + 23u, 64);
+            var height = new float[w * h];
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    float u = (float)x / w, v = (float)y / h;
+                    height[(y * w) + x] = (0.45f * Layer.Noise(o1, 8, u, v)) + (0.3f * Layer.Noise(o2, 16, u, v)) + (0.17f * Layer.Noise(o3, 32, u, v)) + (0.1f * Layer.Noise(o4, 64, u, v));
+                }
+            }
+
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    float hx = height[(y * w) + ((x + 1) % w)] - height[(y * w) + ((x + w - 1) % w)];
+                    float hy = height[(((y + 1) % h) * w) + x] - height[(((y + h - 1) % h) * w) + x];
+
+                    // The relief's light: the texture's y runs down, the light comes from (L2X, −L2Y) on it.
+                    float lit = ((-hx * L2X) + (hy * L2Y)) * 2.6f;
+                    float hollow = -0.16f * Smooth(0.05f, -0.45f, height[(y * w) + x]);
+                    float crest = 0.05f * Smooth(0.15f, 0.5f, height[(y * w) + x]);
+                    layer.Value[(y * w) + x] = Math.Max(-0.3f, Math.Min(0.2f, lit)) + hollow + crest;
+                }
+            }
+
+            // A few thin strands, lighter, 3–5 texels long.
+            for (uint i = 0; i < (uint)(w * h / 900); i++)
+            {
+                float x0 = Rand(seed, (i * 4) + 9001) * w, y0 = Rand(seed, (i * 4) + 9002) * h, a = Rand(seed, (i * 4) + 9003) * 6.2831853f, len = 3f + (2f * Rand(seed, (i * 4) + 9004));
+                for (float k = 0f; k <= len; k += 0.5f)
+                {
+                    layer.Add((int)(x0 + ((float)Math.Cos(a) * k)), (int)(y0 + ((float)Math.Sin(a) * k)), 0.04f);
                 }
             }
         }
