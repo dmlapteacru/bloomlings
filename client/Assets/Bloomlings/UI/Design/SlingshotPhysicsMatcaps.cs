@@ -104,8 +104,8 @@ namespace Bloomlings.Client.UI.Design
             f[(int)VolumeFamily.Matte] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.29f, SkyTint = 0.10f, ShadeSat = 0.10f, ShadeHue = -5f, Rim = -0.06f, Catch = 0.10f, EdgeMul = 0.85f, EdgeAlpha = 0.75f, Round = 0.12f };
             f[(int)VolumeFamily.Stone] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.29f, SkyTint = 0.14f, ShadeSat = 0.12f, ShadeHue = -6f, Rim = -0.06f, Catch = 0.16f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.2f };
             f[(int)VolumeFamily.Grey] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.30f, SkyTint = 0.08f, ShadeSat = 0.08f, ShadeHue = 0f, Sheen = 0.05f, SheenPow = 6f, Rim = -0.03f, Catch = 0.12f, WarmLit = 0.03f, CoolShade = 0.26f, MinSat = 0.075f, EdgeMul = 0.86f, EdgeAlpha = 0.80f, Round = 0.12f };
-            f[(int)VolumeFamily.Clay] = new VolumeFamilyLight { Ka = 1.02f, Kd = 0.30f, SkyTint = 0.12f, ShadeSat = 0.10f, ShadeHue = -5f, Rim = -0.06f, Catch = 0.14f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.12f };
-            f[(int)VolumeFamily.Glaze] = new VolumeFamilyLight { Ka = 0.95f, Kd = 0.38f, SkyTint = 0.06f, ShadeSat = 0.10f, ShadeHue = -6f, Hot = 0.5f, HotPow = 180f, Sheen = 0.12f, SheenPow = 30f, Rim = 0.08f, EdgeMul = 0.82f, EdgeAlpha = 0.80f, Round = 0.12f };
+            f[(int)VolumeFamily.Clay] = new VolumeFamilyLight { Ka = 1.02f, Kd = 0.30f, SkyTint = 0.12f, ShadeSat = 0.08f, ShadeHue = -5f, Rim = -0.06f, Catch = 0.06f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.12f };
+            f[(int)VolumeFamily.Glaze] = new VolumeFamilyLight { Ka = 0.95f, Kd = 0.38f, SkyTint = 0.06f, ShadeSat = 0.10f, ShadeHue = -6f, Hot = 0.25f, HotPow = 70f, Sheen = 0.07f, SheenPow = 20f, Rim = 0.08f, EdgeMul = 0.82f, EdgeAlpha = 0.80f, Round = 0.12f };
             f[(int)VolumeFamily.Wood] = new VolumeFamilyLight { Ka = 0.98f, Kd = 0.31f, SkyTint = 0.06f, ShadeSat = 0.11f, ShadeHue = -8f, Sheen = 0.06f, SheenPow = 5f, Rim = -0.05f, Catch = 0.12f, EdgeMul = 0.86f, EdgeAlpha = 0.80f, Round = 0.10f };
             f[(int)VolumeFamily.Glass] = new VolumeFamilyLight { Ka = 1.10f, Kd = 0.17f, SkyTint = 0.05f, ShadeSat = 0.12f, ShadeHue = 3f, Streak = 0.40f, StreakX = -0.30f, StreakW = 0.10f, StreakBroad = 0.25f, Shoulder = 0.42f, Hot = 1f, HotPow = 240f, Rim = 0.80f, Core = 0.13f, Glow = 0.8f, EdgeMul = 0.97f, EdgeAlpha = 0.60f, Round = 0.15f };
             f[(int)VolumeFamily.ClearGlass] = new VolumeFamilyLight { Ka = 1.12f, Kd = 0.14f, SkyTint = 0.05f, ShadeSat = 0.10f, ShadeHue = 6f, Streak = 0.60f, StreakX = -0.30f, StreakW = 0.09f, StreakBroad = 0.25f, Shoulder = 0.40f, Hot = 1f, HotPow = 200f, Rim = 0.80f, Core = 0.08f, Glow = 0.8f, EdgeMul = 0.92f, EdgeAlpha = 0.60f, Round = 0.15f };
@@ -961,8 +961,9 @@ namespace Bloomlings.Client.UI.Design
 
                 case "pores":
                 {
-                    // Clay: pores of 2–4 texels (±4 L*), one each 300–500 texels², and a few chips.
-                    for (uint i = 0; i < (uint)(w * h / 380); i++)
+                    // Clay: a soft mottle, pores of 2–4 texels (±6 L*), one each 250 texels², and a few chips.
+                    layer.Mottle(seed, 0.12f);
+                    for (uint i = 0; i < (uint)(w * h / 250); i++)
                     {
                         float r = 0.8f + (Rand(seed, i * 3) * 1.2f);
                         float x = Rand(seed, (i * 3) + 1) * w, y = Rand(seed, (i * 3) + 2) * h;

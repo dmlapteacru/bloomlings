@@ -1318,6 +1318,131 @@ namespace Bloomlings.Client.UI.Design
             Decal(color, M(mat));
         }
 
+        /// <summary>
+        /// The face's (u, v) direction that runs away from the light on the page (toward the lower right), a unit vector in
+        /// face units; (0, 0) when the face is seen edge on.
+        /// </summary>
+        public (float U, float V) FaceAway(int face)
+        {
+            FaceAxes(face, out _, out _, out _, out float ux, out float uy, out float uz, out float vx, out float vy, out float vz);
+            World(ux, uy, uz, out float aux, out float auy, out float auz);
+            World(vx, vy, vz, out float avx, out float avy, out float avz);
+            float pu1 = aux, pv1 = (auy * Cos) + (auz * Sin), pu2 = avx, pv2 = (avy * Cos) + (avz * Sin);
+            float det = (pu1 * pv2) - (pu2 * pv1);
+            if (Math.Abs(det) < 0.05f)
+            {
+                return (0f, 0f);
+            }
+
+            float tu = -SlingshotPhysicsMatcaps.L2X, tv = -SlingshotPhysicsMatcaps.L2Y;
+            float a = ((tu * pv2) - (tv * pu2)) / det, b = ((pu1 * tv) - (pv1 * tu)) / det, l = (float)Math.Sqrt((a * a) + (b * b));
+            return l < 1e-5f ? (0f, 0f) : (a / l, b / l);
+        }
+
+        /// <summary>
+        /// An engraved groove across a face (the owner's reference: cut into the material, never a drawn stroke): a core of the
+        /// surface's own hue ×0.82, and a thin lit lip just past it on the side away from the light (×1.15), where its far wall
+        /// catches the light. <paramref name="surface"/> is the colour of what it is cut into.
+        /// </summary>
+        public void FaceGroove(int face, float u0, float v0, float u1, float v1, float width, Rgba surface, VolumeFamily? mat = null, float core = 0.82f)
+        {
+            (float au, float av) = FaceAway(face);
+            if (au != 0f || av != 0f)
+            {
+                float o = width * 0.62f;
+                FaceLine(face, u0 + (au * o), v0 + (av * o), u1 + (au * o), v1 + (av * o), width * 0.45f, SlingshotPhysicsMatcaps.Tone(surface, 1.15f, -0.04f).WithAlpha(0.75f), mat, bead: true);
+            }
+
+            FaceLine(face, u0, v0, u1, v1, width, SlingshotPhysicsMatcaps.Tone(surface, core, 0.06f), mat);
+        }
+
+        /// <summary>
+        /// A crack across a face from (u0, v0) toward (u1, v1): a random walk seeded by <paramref name="seed"/> (steps 0.4–1.6 of
+        /// the mean, turns of 0.1–0.5 rad pulled back toward its way), one short branch, its width tapering from
+        /// <paramref name="width"/> to a quarter of it, each step engraved (<see cref="FaceGroove"/>) in the surface's own hue.
+        /// </summary>
+        public void FaceCrack(int face, float u0, float v0, float u1, float v1, float width, Rgba surface, int seed, VolumeFamily? mat = null)
+        {
+            int n = CrackWalk(u0, v0, u1, v1, seed, _crack);
+
+            // One short branch from a middle step, thinner.
+            int from = Math.Max(1, n / 2);
+            float bu = _crack[from * 2], bv = _crack[(from * 2) + 1];
+            float du = (u1 - u0) / (n - 1), dv = (v1 - v0) / (n - 1), side = (Rand(seed, 77) < 0.5f ? -1f : 1f) * 0.9f;
+            int m = CrackWalk(bu, bv, bu + (du * 0.8f) - (dv * side), bv + (dv * 0.8f) + (du * side), seed + 101, _branch, 3);
+
+            // The lips first, then the cores (each pass one painter call: its steps join).
+            (float au, float av) = FaceAway(face);
+            Rgba lip = SlingshotPhysicsMatcaps.Tone(surface, 1.15f, -0.04f).WithAlpha(0.75f), dark = SlingshotPhysicsMatcaps.Tone(surface, 0.6f, 0.08f);
+            for (int pass = au != 0f || av != 0f ? 0 : 1; pass < 2; pass++)
+            {
+                for (int k = 0; k < 2; k++)
+                {
+                    float[] path = k == 0 ? _crack : _branch;
+                    int count = k == 0 ? n : m;
+                    for (int i = 0; i + 1 < count; i++)
+                    {
+                        float w = k == 0 ? width * (1f - (0.72f * i / (count - 1))) : width * 0.4f * (1f - (0.5f * i / count));
+                        float o = pass == 0 ? w * 0.62f : 0f;
+                        FaceLine(face, path[i * 2] + (au * o), path[(i * 2) + 1] + (av * o), path[(i + 1) * 2] + (au * o), path[((i + 1) * 2) + 1] + (av * o), pass == 0 ? w * 0.45f : w, pass == 0 ? lip : dark, mat, bead: pass == 0);
+                    }
+                }
+            }
+        }
+
+        private readonly float[] _crack = new float[32], _branch = new float[32];
+
+        /// <summary>A crack's random walk from (u0, v0) to about (u1, v1): its points (u, v pairs) in <paramref name="into"/>, their count.</summary>
+        public static int CrackWalk(float u0, float v0, float u1, float v1, int seed, float[] into, int steps = 6, float turns = 1f)
+        {
+            float du = u1 - u0, dv = v1 - v0, length = (float)Math.Sqrt((du * du) + (dv * dv));
+            if (length < 1e-5f)
+            {
+                into[0] = u0;
+                into[1] = v0;
+                return 1;
+            }
+
+            float way = (float)Math.Atan2(dv, du), heading = way, mean = length / steps;
+            float u = u0, v = v0;
+            into[0] = u;
+            into[1] = v;
+            int n = 1;
+            for (int i = 0; i < steps && (n * 2) + 1 < into.Length; i++)
+            {
+                float step = mean * (0.4f + (1.2f * Rand(seed, (uint)(i * 3))));
+                float turn = turns * (0.1f + (0.4f * Rand(seed, (uint)((i * 3) + 1)))) * (Rand(seed, (uint)((i * 3) + 2)) < 0.5f ? -1f : 1f);
+                heading = way + (0.5f * (heading - way)) + turn;
+                if (i == steps - 1)
+                {
+                    // The last step lands on the end.
+                    (u, v) = (u1, v1);
+                }
+                else
+                {
+                    u += (float)Math.Cos(heading) * step;
+                    v += (float)Math.Sin(heading) * step;
+                }
+
+                into[n * 2] = u;
+                into[(n * 2) + 1] = v;
+                n++;
+            }
+
+            return n;
+        }
+
+        private static float Rand(int seed, uint i)
+        {
+            uint x = ((uint)seed * 0x9E3779B1u) + (i * 0x85EBCA77u) + 1u;
+            x ^= x >> 16;
+            x *= 0x7FEB352Du;
+            x ^= x >> 15;
+            x *= 0x846CA68Bu;
+            x ^= x >> 16;
+            return (x & 0xFFFFFF) / 16777216f;
+        }
+
         public void FaceDisc(int face, float u, float v, float radius, Rgba color, VolumeFamily? mat = null, float dome = 0f) =>
             Face(face, Shapes.Circle, Shapes.CircleCount, u, v, radius, 0f, color, mat, dome > 0f ? radius * 0.98f : 0f, dome);
 
