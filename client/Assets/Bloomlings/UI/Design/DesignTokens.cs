@@ -175,6 +175,49 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba ProgressRed = Rgba.FromHex("#EE3B32");
             public static readonly Rgba ProgressRedDeep = Rgba.FromHex("#A81E1E");
 
+            /// <summary>
+            /// The explainer's veil over the whole page (<see cref="ExplainerLook"/>, the owner's word of 2026-12-15 after
+            /// Squeeze Pop's (i)): a deep plum-navy, most of the way opaque.
+            /// </summary>
+            public static readonly Rgba ExplainerVeil = Rgba.FromHex("#080216D8");
+
+            /// <summary>The explainer's captions: white letters, a touch bluer at the bottom, in a dark navy outline.</summary>
+            public static readonly Rgba ExplainerCaptionTop = Rgba.FromHex("#FFFFFF");
+            public static readonly Rgba ExplainerCaptionBottom = Rgba.FromHex("#EAF0FF");
+            public static readonly Rgba ExplainerOutline = Rgba.FromHex("#08306C");
+
+            /// <summary>A caption's key words (<c>*word*</c>): sky blue, lighter at the top.</summary>
+            public static readonly Rgba ExplainerKeyTop = Rgba.FromHex("#B2F4FF");
+            public static readonly Rgba ExplainerKey = Rgba.FromHex("#60D2FC");
+
+            /// <summary>A caption's prizes (<c>^word^</c>): gold, lighter at the top.</summary>
+            public static readonly Rgba ExplainerPrizeTop = Rgba.FromHex("#FFF080");
+            public static readonly Rgba ExplainerPrize = Rgba.FromHex("#FFC424");
+
+            /// <summary>
+            /// The explainer's thick 3D arrow: its yellow face (lighter on its upper half), the light rim along its upper
+            /// edges, its orange side, its dark edge and its shadow.
+            /// </summary>
+            public static readonly Rgba ExplainerArrow = Rgba.FromHex("#FFDA2E");
+            public static readonly Rgba ExplainerArrowLight = Rgba.FromHex("#FFEE60");
+            public static readonly Rgba ExplainerArrowRim = Rgba.FromHex("#FFFAC4");
+            public static readonly Rgba ExplainerArrowSide = Rgba.FromHex("#E27008");
+            public static readonly Rgba ExplainerArrowEdge = Rgba.FromHex("#964202");
+            public static readonly Rgba ExplainerShadow = Rgba.FromHex("#0C001A");
+
+            /// <summary>The ring round a part lit through the veil, the arrows' yellow (caption, arrow and part read as one).</summary>
+            public static readonly Rgba ExplainerSpot = Rgba.FromHex("#FFE66E");
+
+            /// <summary>The warning band: dark red, brighter in the middle, darker to the screen's edges; its lines' maroon outline.</summary>
+            public static readonly Rgba ExplainerBand = Rgba.FromHex("#CC141E");
+            public static readonly Rgba ExplainerBandEdge = Rgba.FromHex("#5C040C");
+            public static readonly Rgba ExplainerBandOutline = Rgba.FromHex("#540008");
+
+            /// <summary>"Tap to continue": lilac grey letters in a navy outline.</summary>
+            public static readonly Rgba ExplainerTapTop = Rgba.FromHex("#E2E0F4");
+            public static readonly Rgba ExplainerTapBottom = Rgba.FromHex("#B2B2CE");
+            public static readonly Rgba ExplainerTapOutline = Rgba.FromHex("#0E3474");
+
             /// <summary>The floating buttons' label pill under the badge, a deeper sage that keeps its white letters legible.</summary>
             public static readonly Rgba PromoBadgeLabel = Rgba.FromHex("#6C8A62");
             public static readonly Rgba GardenLabelFillTop = Rgba.FromHex("#FFFFFF");
@@ -452,6 +495,27 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.progress.red.top"] = ProgressRedTop,
                 ["ui.progress.red.fill"] = ProgressRed,
                 ["ui.progress.red.deep"] = ProgressRedDeep,
+                ["ui.explainer.veil"] = ExplainerVeil,
+                ["ui.explainer.caption_top"] = ExplainerCaptionTop,
+                ["ui.explainer.caption_bottom"] = ExplainerCaptionBottom,
+                ["ui.explainer.outline"] = ExplainerOutline,
+                ["ui.explainer.key_top"] = ExplainerKeyTop,
+                ["ui.explainer.key"] = ExplainerKey,
+                ["ui.explainer.prize_top"] = ExplainerPrizeTop,
+                ["ui.explainer.prize"] = ExplainerPrize,
+                ["ui.explainer.arrow"] = ExplainerArrow,
+                ["ui.explainer.arrow_light"] = ExplainerArrowLight,
+                ["ui.explainer.arrow_rim"] = ExplainerArrowRim,
+                ["ui.explainer.arrow_side"] = ExplainerArrowSide,
+                ["ui.explainer.arrow_edge"] = ExplainerArrowEdge,
+                ["ui.explainer.shadow"] = ExplainerShadow,
+                ["ui.explainer.spot"] = ExplainerSpot,
+                ["ui.explainer.band"] = ExplainerBand,
+                ["ui.explainer.band_edge"] = ExplainerBandEdge,
+                ["ui.explainer.band_outline"] = ExplainerBandOutline,
+                ["ui.explainer.tap_top"] = ExplainerTapTop,
+                ["ui.explainer.tap_bottom"] = ExplainerTapBottom,
+                ["ui.explainer.tap_outline"] = ExplainerTapOutline,
                 ["pod.mystery"] = PodMystery,
                 ["pod.mystery_mark"] = PodMysteryMark,
                 ["special.gate"] = SpecialGate,

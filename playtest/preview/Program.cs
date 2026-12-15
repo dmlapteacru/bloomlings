@@ -42,6 +42,7 @@ HashSet<int>? only = null;
 bool sounds = false;
 bool promoMotion = false;
 bool progressMotion = false;
+bool explainerMotion = false;
 bool mosaicPilot = false;
 bool auditLaunch = false;
 string? shape = null;
@@ -200,6 +201,10 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--progress-motion")
     {
         progressMotion = true;
+    }
+    else if (args[i] == "--explainer-motion")
+    {
+        explainerMotion = true;
     }
     else if (args[i] == "--promo-motion")
     {
@@ -380,6 +385,12 @@ if (clearVideo != null)
 
 Directory.CreateDirectory(outDir);
 ContentSet content = PlaytestContent.Load();
+if (explainerMotion)
+{
+    Fixtures.ExplainerMotion(content, Path.Combine(outDir, "explainer-motion"));
+    return 0;
+}
+
 if (auditLaunch) return LaunchAudit.Run(content, root, outDir);
 var shapes = new (string Name, float Width, float Height, Insets Insets)[]
 {

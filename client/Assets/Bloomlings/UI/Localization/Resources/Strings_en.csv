@@ -588,6 +588,13 @@ minigame.slingshot_physics.info.pop,"Glass, porcelain and fruit pop at one hit"
 minigame.slingshot_physics.info.crack,"Clay and wood crack first, then break"
 minigame.slingshot_physics.info.solid,"Tin, rubber, wool and stone never break: knock them off"
 minigame.slingshot_physics.info.ok,Got it
+minigame.slingshot_physics.explain.bar,"Clear the *tables*|for ^rewards^"
+minigame.slingshot_physics.explain.acorns,"Every shot takes|one ^acorn^"
+minigame.slingshot_physics.explain.shoot,"Tap a *thing*|to ^shoot^ it"
+minigame.slingshot_physics.explain.pop,"*Glass* pops|at one hit"
+minigame.slingshot_physics.explain.crack,"*Clay* and *wood*|crack, then break"
+minigame.slingshot_physics.explain.solid,"*Stone* and *tin* never break:|knock them ^off the table!^"
+explainer.tap,Tap to continue
 dev.bubbles,Bubbles
 dev.bubbles.reset,Reset
 dev.bubbles.fold,Hide
