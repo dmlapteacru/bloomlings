@@ -122,7 +122,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   edit card's avatars, its name and frames; and the Store's Animations 42–43: the clearing styles' live previews, then
   their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
   on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
-  ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
+  ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
   last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
   slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
   from the asset slot registry. `DOTNET_TieredCompilation=0 dotnet run -c Release --project playtest/preview -- --perf`
@@ -524,8 +524,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (the owner's blue info button at the top left opening a How to play card, `Overlay.MiniGameInfo`; the owner's red round
   close at the top right doing what back did; the owner's logo about 1.5 times bigger between them; the time to Friday's
   end on a pill under it) over the checkpoints' progress bar (Home's channel and fill; the kit's
-  `SlingshotPhysicsCheckpoints`: a booster a table, the owner's booster icons, three at a time, scrolling by one as the
-  next table comes on, the Scene Album's chest fixed at the bar's end for the last table; the bottom-right card shows the
+  `SlingshotPhysicsCheckpoints` on the game's checkpoint track, below: a booster a table, the owner's booster icons, three at a
+  time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest fixed at the bar's
+  end for the last table; the bottom-right card shows the
   next checkpoint's reward), and puts the table across the page's width, Twig, the slingshot and the reward under it,
   over the owner's spring-fair background and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's
   pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
@@ -542,6 +543,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
   `SlingshotPhysicsCheckpointsTests`; preview frames 367–377 (373 the volumes sheet, 376 the jars' pictures, 377 the How
   to play card).
+- The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
+  make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
+  a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always
+  stays in its place"): Home's channel and fill in one of seven tints (`ProgressTints`, tokens `ui.progress.<tint>.top / fill /
+  deep`, `UiRaster.ProgressFill(w, h, tint)`), the count on the bar, on a plaque over its top (`UiRaster.ProgressPlaque`) or
+  none (`ProgressLabel`), and checkpoints (`CheckpointTrack`: at most three steps between the bar's start and the final prize,
+  the last reached one keeping the first place with its check, a reach in the middle popping and then the window scrolling
+  left by one, held near the end, the final prize never moving; a step's caption on a red tag), laid out by the kit's
+  `ProgressBarLook` from a `ProgressBarState` and drawn by the playtest's `ProgressBars.Draw`; Home's bar and Slingshot+'s
+  draw through it; preview frames 440–442 and `--progress-motion`.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by

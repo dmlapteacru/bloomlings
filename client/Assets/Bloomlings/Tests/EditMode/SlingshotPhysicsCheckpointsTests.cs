@@ -10,9 +10,10 @@ namespace Bloomlings.Client.Tests
     /// <summary>
     /// Slingshot+'s progress bar (the owner's word of 2026-12-14: "3 boosters as checkpoints and the final prize, a chest; if
     /// there are more they scroll when you reach them; the chest is always at the end in its place"), engine-free: one
-    /// checkpoint a table, each its own reward (coins, a Coin Rush or a booster), the chest last; three show at a time, the table's own first; the
-    /// window scrolls by one as the next table comes on, smoothly, while more wait beyond it; the chest never moves; the fill
-    /// reaches a cleared table's checkpoint; any number of tables.
+    /// checkpoint a table, each its own reward (coins, a Coin Rush or a booster), the chest last; three show at a time, the last
+    /// cleared table's first and the table's own next to it (the game's checkpoint track, the owner's word of 2026-12-15); the
+    /// window scrolls left by one as the next table comes on, smoothly, while more wait beyond it; the chest never moves; the
+    /// fill reaches a cleared table's checkpoint; any number of tables.
     /// </summary>
     public class SlingshotPhysicsCheckpointsTests
     {
@@ -57,11 +58,12 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ThreeBoostersShow_TheTablesOwnFirst_HeldAtTheLastWindow()
+        public void ThreeShow_TheLastClearedFirst_ThenTheTablesOwn_HeldAtTheLastWindow()
         {
             SlingshotPhysicsCheckpoints bar = Bar(6);
             Assert.That(bar.Shown, Is.EqualTo(SlingshotPhysicsCheckpoints.Window));
-            Assert.That(Enumerable.Range(0, 6).Select(bar.First), Is.EqualTo(new[] { 0, 1, 2, 2, 2, 2 }));
+            Assert.That(bar.Track.KeepReached, Is.True, "the reference's look: the last reached keeps the first place");
+            Assert.That(Enumerable.Range(0, 6).Select(bar.First), Is.EqualTo(new[] { 0, 0, 1, 2, 2, 2 }));
             for (int stage = 0; stage < bar.Count; stage++)
             {
                 float offset = Settled(bar, stage);
@@ -73,6 +75,11 @@ namespace Bloomlings.Client.Tests
                 if (stage < bar.Steps)
                 {
                     Assert.That(shown, Does.Contain(stage), "the table's own checkpoint shows");
+                }
+
+                if (stage > 0)
+                {
+                    Assert.That(shown, Does.Contain(stage - 1), "the last cleared table's checkpoint still shows, with its check");
                 }
             }
         }
@@ -111,13 +118,15 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void WhileItScrolls_TheReachedOneFadesOutPastTheStart_AndTheNewOneComesInFromUnderTheChest()
+        public void WhileItScrolls_TheOneBeforeTheReachedFadesOutPastTheStart_AndTheNewOneComesInFromUnderTheChest()
         {
             SlingshotPhysicsCheckpoints bar = Bar(6);
-            float mid = bar.Offset(1, SlingshotPhysicsCheckpoints.ScrollDelay + (SlingshotPhysicsCheckpoints.ScrollSeconds / 2f));
+            Assert.That(bar.Offset(1, 5f), Is.EqualTo(0f), "the first table's checkpoint is reached in the first place: no scroll");
+            float mid = bar.Offset(2, SlingshotPhysicsCheckpoints.ScrollDelay + (SlingshotPhysicsCheckpoints.ScrollSeconds / 2f));
             Assert.That(mid, Is.EqualTo(0.5f).Within(Close));
-            Assert.That(bar.Opacity(0, mid), Is.InRange(0.1f, 0.9f), "the reached one fading out");
+            Assert.That(bar.Opacity(0, mid), Is.InRange(0.1f, 0.9f), "the one before the reached one fading out");
             Assert.That(bar.At(0, mid), Is.InRange(0f, 0.25f), "past the start");
+            Assert.That(bar.At(1, mid), Is.InRange(0.25f, 0.5f), "the reached one sliding to the first place");
             Assert.That(bar.Opacity(3, mid), Is.InRange(0.1f, 0.9f), "the new one fading in");
             Assert.That(bar.At(3, mid), Is.InRange(0.75f, 1f), "from under the chest");
             Assert.That(bar.Opacity(4, mid), Is.EqualTo(0f), "the one after it not yet");

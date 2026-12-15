@@ -275,10 +275,11 @@ namespace Bloomlings.Playtest.Design
         /// <see cref="UiRaster.ProgressChannel"/>, <see cref="UiRaster.ProgressFill"/>): one checkpoint a table
         /// (<see cref="SlingshotPhysicsCheckpoints"/>), the owner's booster icons in the window between the bar's start and the
         /// chest at its fixed right end (the Scene Album's chest, <c>Album/chest.png</c>). The fill grows with the things gone
-        /// from the table on and reaches a checkpoint when it is emptied; a reached checkpoint pops, then shows dimmed with the
-        /// check; the next one breathes. When the next table comes on and more checkpoints wait beyond the window, the boosters
-        /// and the fill scroll along by one, the reached one sliding out past the bar's start and the new one coming in from
-        /// under the chest.
+        /// from the table on and reaches a checkpoint when it is emptied; a reached checkpoint pops, then keeps the check; the
+        /// next one breathes. The game's bar (<see cref="ProgressBars"/>, the owner's word of 2026-12-15): the last reached
+        /// checkpoint keeps the first place, and when the next table comes on and more wait beyond the window the checkpoints
+        /// and the fill scroll left by one, the reached one sliding to the first place, the one before it out past the bar's
+        /// start and a new one coming in from under the chest.
         /// </summary>
         private static void Progress(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s, float now)
         {
@@ -289,62 +290,28 @@ namespace Bloomlings.Playtest.Design
                 s.ReachedAt = now;
             }
 
-            SlingshotProgressParts parts = SlingshotPhysicsLook.Progress(r.Bar);
-            float offset = bar.Offset(game.Stage, now - s.StageAt);
             int placed = Math.Max(1, game.Current.Pieces.Count);
             float table = game.StageCleared ? 1f : Math.Max(0f, Math.Min(1f, 1f - (game.Items.Count / (float)placed)));
-            float progress = game.Stage + table;
-
+            var state = new ProgressBarState
+            {
+                Track = bar.Track,
+                Label = ProgressLabel.None,
+                Progress = game.Stage + table,
+                Offset = bar.Offset(game.Stage, now - s.StageAt),
+                SinceReached = game.StageCleared ? now - s.ReachedAt : -1f,
+            };
             p.Mark("ui.minigame.progress");
-            p.Picture("ui.minigame.progress.channel", parts.Channel, (w, h) => UiRaster.ProgressChannel(w, h));
-            Box well = parts.Well;
-            float end = parts.X(bar.Fill(progress, offset));
-            if (end > well.Left + 1f)
-            {
-                // The tube keeps its round ends: at least as long as it is high, cut at its end while it is shorter.
-                float fw = Math.Max(well.Height, end - well.Left);
-                p.PushClip(new Box(well.Left, well.Top - 1f, Math.Min(end, parts.Chest.CenterX), well.Bottom + 1f));
-                p.Picture("ui.minigame.progress.fill", new Box(well.Left, well.Top, well.Left + fw, well.Bottom), (w, h) => UiRaster.ProgressFill(w, h));
-                p.PopClip();
-            }
-
-            // The table's own checkpoint breathes while it is on, and pops once when it is emptied.
-            float own = game.StageCleared ? SlingshotPhysicsCheckpoints.Pop(now - s.ReachedAt) : 1f + (Breath * (float)Math.Sin(now * BreathSpeed));
-            for (int k = 0; k < bar.Steps; k++)
-            {
-                float alpha = bar.Opacity(k, offset);
-                if (alpha <= 0.01f)
-                {
-                    continue;
-                }
-
-                float size = parts.Checkpoint * (k == game.Stage ? own : 1f);
-                Box icon = Box.FromCenter(parts.X(bar.At(k, offset)), r.Bar.CenterY, size, size);
-                p.PushAlpha(alpha);
-                Checkpoint(p, bar.All[k], icon, SlingshotPhysicsCheckpoints.Reached(k, game.Stage, game.StageCleared));
-                p.PopAlpha();
-            }
-
-            int chest = bar.Count - 1;
-            float chestSize = parts.Chest.Height * (game.Stage == chest ? own : 1f);
-            Checkpoint(p, bar.Chest, Box.FromCenter(parts.Chest.CenterX, parts.Chest.CenterY, chestSize, chestSize), SlingshotPhysicsCheckpoints.Reached(chest, game.Stage, game.StageCleared));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box));
         }
 
-        /// <summary>The next checkpoint's breath: how much it grows, and how fast (radians a second).</summary>
-        private const float Breath = 0.04f, BreathSpeed = 3.2f;
-
         /// <summary>
-        /// A checkpoint on the bar: a booster's icon (the owner's <c>Icons/booster-*.png</c>) or the chest (the owner's
-        /// <c>Album/chest.png</c>, the coin while it is missing); once reached dimmed, the check over its lower right.
+        /// A checkpoint's picture on the bar: a booster's icon (the owner's <c>Icons/booster-*.png</c>), the coin, or the chest
+        /// (the owner's <c>Album/chest.png</c>, the coin while it is missing); <see cref="ProgressBars"/> adds the check once it
+        /// is reached.
         /// </summary>
-        private static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box, bool reached)
+        private static void Checkpoint(IPainter p, SlingshotCheckpoint checkpoint, Box box)
         {
             p.Mark(checkpoint.Chest ? "ui.minigame.chest" : "ui.minigame.checkpoint");
-            if (reached)
-            {
-                p.PushAlpha(ReachedAlpha);
-            }
-
             if (checkpoint.Chest)
             {
                 if (!Kit.OwnerPicture(p, PainterBase.AlbumPrefix + Bloomlings.Client.Meta.Album.AlbumCatalog.ChestPicture, box))
@@ -358,17 +325,7 @@ namespace Bloomlings.Playtest.Design
                 // 2026-12-14: "bring the coins back").
                 SlingshotScreen.RewardIcon(p, checkpoint.Reward, box);
             }
-
-            if (reached)
-            {
-                p.PopAlpha();
-                float check = box.Height * SlingshotPhysicsLook.CheckShare;
-                Kit.CheckBadge(p, box.Right - (check * 0.45f), box.Bottom - (check * 0.45f), check);
-            }
         }
-
-        /// <summary>A reached checkpoint's opacity under its check.</summary>
-        private const float ReachedAlpha = 0.55f;
 
         /// <summary>
         /// Slingshot+'s "How to play" card (<see cref="Overlay.MiniGameInfo"/>, the owner's word of 2026-12-14), in the game's
@@ -422,7 +379,7 @@ namespace Bloomlings.Playtest.Design
 
             if (row == 1)
             {
-                Checkpoint(p, app.SlingshotPhysics.Checkpoints.Chest, Box.FromCenter(art.CenterX, art.CenterY, side, side), false);
+                Checkpoint(p, app.SlingshotPhysics.Checkpoints.Chest, Box.FromCenter(art.CenterX, art.CenterY, side, side));
                 return;
             }
 

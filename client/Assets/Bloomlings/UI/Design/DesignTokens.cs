@@ -145,6 +145,36 @@ namespace Bloomlings.Client.UI.Design
             /// <summary>Home's progress bar: the fill's deep bottom.</summary>
             public static readonly Rgba ProgressFillDeep = Rgba.FromHex("#2E9412");
 
+            /// <summary>A progress bar's blue fill (<see cref="ProgressTints"/>, the owner's word of 2026-12-15: "bars of different colours"): its top, middle and deep bottom.</summary>
+            public static readonly Rgba ProgressBlueTop = Rgba.FromHex("#8FE3FF");
+            public static readonly Rgba ProgressBlue = Rgba.FromHex("#2FA6F0");
+            public static readonly Rgba ProgressBlueDeep = Rgba.FromHex("#1663B8");
+
+            /// <summary>A progress bar's orange fill (<see cref="ProgressTints"/>, the owner's word of 2026-12-15: "bars of different colours"): its top, middle and deep bottom.</summary>
+            public static readonly Rgba ProgressOrangeTop = Rgba.FromHex("#FFD36A");
+            public static readonly Rgba ProgressOrange = Rgba.FromHex("#FF9A1F");
+            public static readonly Rgba ProgressOrangeDeep = Rgba.FromHex("#D2600E");
+
+            /// <summary>A progress bar's pink fill (<see cref="ProgressTints"/>, the owner's word of 2026-12-15: "bars of different colours"): its top, middle and deep bottom.</summary>
+            public static readonly Rgba ProgressPinkTop = Rgba.FromHex("#FFB8D9");
+            public static readonly Rgba ProgressPink = Rgba.FromHex("#F25C9E");
+            public static readonly Rgba ProgressPinkDeep = Rgba.FromHex("#B82A6A");
+
+            /// <summary>A progress bar's purple fill (<see cref="ProgressTints"/>, the owner's word of 2026-12-15: "bars of different colours"): its top, middle and deep bottom.</summary>
+            public static readonly Rgba ProgressPurpleTop = Rgba.FromHex("#DDB0FF");
+            public static readonly Rgba ProgressPurple = Rgba.FromHex("#9B4FE0");
+            public static readonly Rgba ProgressPurpleDeep = Rgba.FromHex("#5E25A0");
+
+            /// <summary>A progress bar's gold fill (<see cref="ProgressTints"/>, the owner's word of 2026-12-15: "bars of different colours"): its top, middle and deep bottom.</summary>
+            public static readonly Rgba ProgressGoldTop = Rgba.FromHex("#FFF29A");
+            public static readonly Rgba ProgressGold = Rgba.FromHex("#F7C21C");
+            public static readonly Rgba ProgressGoldDeep = Rgba.FromHex("#C98A0A");
+
+            /// <summary>A progress bar's red fill (<see cref="ProgressTints"/>, the owner's word of 2026-12-15: "bars of different colours"): its top, middle and deep bottom.</summary>
+            public static readonly Rgba ProgressRedTop = Rgba.FromHex("#FF9F8F");
+            public static readonly Rgba ProgressRed = Rgba.FromHex("#EE3B32");
+            public static readonly Rgba ProgressRedDeep = Rgba.FromHex("#A81E1E");
+
             /// <summary>The floating buttons' label pill under the badge, a deeper sage that keeps its white letters legible.</summary>
             public static readonly Rgba PromoBadgeLabel = Rgba.FromHex("#6C8A62");
             public static readonly Rgba GardenLabelFillTop = Rgba.FromHex("#FFFFFF");
@@ -404,6 +434,24 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.progress.fill"] = ProgressFill,
                 ["ui.progress.fill_top"] = ProgressFillTop,
                 ["ui.progress.fill_deep"] = ProgressFillDeep,
+                ["ui.progress.blue.top"] = ProgressBlueTop,
+                ["ui.progress.blue.fill"] = ProgressBlue,
+                ["ui.progress.blue.deep"] = ProgressBlueDeep,
+                ["ui.progress.orange.top"] = ProgressOrangeTop,
+                ["ui.progress.orange.fill"] = ProgressOrange,
+                ["ui.progress.orange.deep"] = ProgressOrangeDeep,
+                ["ui.progress.pink.top"] = ProgressPinkTop,
+                ["ui.progress.pink.fill"] = ProgressPink,
+                ["ui.progress.pink.deep"] = ProgressPinkDeep,
+                ["ui.progress.purple.top"] = ProgressPurpleTop,
+                ["ui.progress.purple.fill"] = ProgressPurple,
+                ["ui.progress.purple.deep"] = ProgressPurpleDeep,
+                ["ui.progress.gold.top"] = ProgressGoldTop,
+                ["ui.progress.gold.fill"] = ProgressGold,
+                ["ui.progress.gold.deep"] = ProgressGoldDeep,
+                ["ui.progress.red.top"] = ProgressRedTop,
+                ["ui.progress.red.fill"] = ProgressRed,
+                ["ui.progress.red.deep"] = ProgressRedDeep,
                 ["pod.mystery"] = PodMystery,
                 ["pod.mystery_mark"] = PodMysteryMark,
                 ["special.gate"] = SpecialGate,

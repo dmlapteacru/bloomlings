@@ -227,7 +227,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.SlingshotPhysics.FireAt(u, v), "the shot is fired");
                 RunPastHit(app, p, after);
                 Expect(game.Busy && game.Items.Count(i => i.Moving) >= 2, "things are still moving");
-                ExpectWindow(app, p, Math.Min(2, app.SlingshotPhysics.Checkpoints.Steps - SlingshotPhysicsCheckpoints.Window));
+                ExpectWindow(app, p, app.SlingshotPhysics.Checkpoints.First(2));
             });
 
             yield return new Fixture(372, "slingshot-physics-cleared", "Twig's Slingshot+: the first table cleared, its checkpoint reached on the bar, its booster on the card", (p, data) =>
