@@ -205,6 +205,36 @@ fringe round pack 4), each is cut to its alpha box with a 6 px margin and resize
 | `shop-coins-6.png` | pack 6: Drop in a top hat and a red coat in an open chest of coins | 1254 × 1254 `2f02ce3cf3c3be2e2eb3d1c33b3372d763c3dd0440808669cccbc8d1baba9c09` | (21, 8)–(1204, 1249) | 488 × 512 | `d24a177a016399ca86f07c1d8b8321464d4e540e58e048d88e91bd760ab98b8a` |
 | `bubble-offer-bloom-chest.png` | Home's Bloom Deals bubble: Drop in an open chest of coins with a lotus | 1254 × 1254 `5216fe270d4e1d0d21169a28caa5808e3e9d5b3a1d65ecd012cbb064af080a95` | (61, 57)–(1187, 1223) | 494 × 512 | `574e76d792c508ee450c1cefda62d1dabdb5a3f7006bd74edaf203c314ca04db` |
 
+## Heart Week — 2026-12-15
+
+The owner's pictures of 2026-12-15 for the Heart Week map page ("I give you all the assets: the background, chests, clouds
+to send flying, the hot-air balloon and the heart-shaped balloons"; the winged chest is Home's bubble icon): the archive
+`Heart_Week_Layers.zip` (four 1080 × 2400 sky tiles, two chests, five clouds, its README, prompt notes and
+`Checkpoints.json` with the chests' places) and four pictures sent in the chat (the heart balloons, the hot-air balloon,
+the winged chest, the logo). The originals are kept as source data (not APK assets) in `tools/heartweek/source/`;
+`python3 -I tools/heartweek/prepare.py` writes the derivatives below and its record `tools/heartweek/assets.json`. The map
+tiles are re-encoded as JPEG (quality 90) at their own size; the chests and clouds are as delivered (RGBA PNG); the four
+chat pictures are cut to their alpha box (alpha above 8) and resized with Lanczos (the balloons to at most 640 px high,
+the logo to 1200 px wide, the bubble to 512 px high); no other change.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `heartweek-map-1.jpg` | the map's top tile: a lavender sky, the grand chest's island with a flowered arch and pillars, the pink path winding down past a castle and a blossoming tree | `Sky_01.png` 1080 × 2400 `cb665f0247a1d1ae08af02aa04737059fe121f010b69a0eaabe72a2b9fcef2bd` | 1080 × 2400 | `d4a887d35d7d5a5b31cd1daa31cbcae0c1269e6292dc10fdaa6c77620676f1d1` |
+| `heartweek-map-2.jpg` | the map's second tile: the pink path over a wooden footbridge and through a flowered arch, islands with a windmill and waterfalls | `Sky_02.png` 1080 × 2400 `df0f508a9f39e27abbfce16dc77850cb223460621c8d55b23fc08005a7c12e5c` | 1080 × 2400 | `7b2c72fa340a2d7a17acc1c65e15b413428d674afb27d2b1b600e8e8049fb504` |
+| `heartweek-map-3.jpg` | the map's third tile: the path past islands with a gazebo, a cottage and blossoming trees, a wooden footbridge at its foot | `Sky_03.png` 1080 × 2400 `4797a46ec244a0fd78713cd50aadefbd52fde08d5eb1e98f29af07d569b41a42` | 1080 × 2400 | `18f7f39d57e0c761c54b52b15031f6425bb7a8a9a423b4609901032523f7b8dd` |
+| `heartweek-map-4.jpg` | the map's bottom tile (the start): the path through a rose arch, islands with a windmill, a cottage and waterfalls, pink clouds below | `Sky_04.png` 1080 × 2400 `e648acb8661f13bc649a5443d8b1b4c85b58fdc14ce506182d319d22ffb46783` | 1080 × 2400 | `126155095b23a165f43b5497ac2299777348138f153497e676a983f8def0dff8` |
+| `heartweek-chest.png` | a pink quilted chest with a gold heart lock and gold corners (each chest on the map and the bar) | `Heart_Week_Chest.png` 563 × 456 `18c9c4565281595dc8229c295d76677e5bd5c02e79a6d359a784f12609e4da41` | 563 × 456 | `b2f437ca6dae0770c73eefe50e0d624fbc5f3fae6e6a22047bc43711f086744e` |
+| `heartweek-grand-chest.png` | the grand chest: golden wings and a crown over a pink chest with a heart (the bar's end, the map's top) | `Heart_Week_Grand_Chest.png` 923 × 691 `bf0bf83b42273c75490d70c00551f990f76eeba85934d80f07684e6c89e8f47c` | 923 × 691 | `3731344af808be90e6592cb115f602535232fe0eab594c0824f1b8de924947cb` |
+| `heartweek-cloud-1.png` | a soft pink-and-white cloud (drifting across the map) | `Heart_Week_Cloud_01.png` 552 × 257 `b0a864357cbc61e5a5878034d9569db04351a62b74db4cc293e4c584dc9a4817` | 552 × 257 | `8d1e10776d058077510f25e5948d4f992247aec08abdcf1f122a84bdc881b725` |
+| `heartweek-cloud-2.png` | a long thin cloud | `Heart_Week_Cloud_02.png` 694 × 135 `40aee8ba4bd7d6fa3a9f72e92a0f218e446d5df19c56c18795c5bda68b51e71c` | 694 × 135 | `9e8b4be95e8b964dc3215a570134ddd293fadc93f4844b995a3cf8b5d28879d9` |
+| `heartweek-cloud-3.png` | a round puffy cloud | `Heart_Week_Cloud_03.png` 446 × 341 `8605c7ed33d69021fe1c327abb13584051aa2da84ec4ce9ab7dbc171f16c443f` | 446 × 341 | `b1069518dd0bfab565ff682a3950ccee08383372be744c9314e62060deccd4d4` |
+| `heartweek-cloud-4.png` | a wide cloud | `Heart_Week_Cloud_04.png` 693 × 305 `f36aa586e587d72dbd624bc02d6605dd5d48233d9add8e1a1a3faa296a5157e2` | 693 × 305 | `4ee46120645f81f6002ec08504d157f26955f2561043bbafa0d91264a801df1f` |
+| `heartweek-cloud-5.png` | a wide flat cloud | `Heart_Week_Cloud_05.png` 702 × 266 `ea3aaffd181c177c5d971e108f9f92ee31d6b70dec1a1e2a3002c9fa5b615b0b` | 702 × 266 | `dce592b39bf1c66faab1ac20c8eb6fc97015d0788e400f01644ffe76fa21d36a` |
+| `heartweek-hearts.png` | a bunch of pink heart balloons tied with a bow (bobbing on the map) | `heart-balloons.webp` 1254 × 1254 `b928be93e3a5b4caab8591fc93d9593de8c7678f8111c1e81137ca822f07729c` | 492 × 640 | `721f746ce8baad6cbba92f3ecc0f5a19cea79795de1775c78b52eb7de315f578` |
+| `heartweek-balloon.png` | a pink hot-air balloon glowing from inside, with a small gold basket (rising across the map) | `hot-air-balloon.webp` 1254 × 1254 `373e2e4909f6c3653f298772fe304146ed24b8528c425a66a06e160131a3aa34` | 452 × 640 | `6e8348e7eb805e81fed05229618f73c3c916fc7324c11361466546ce11a37174` |
+| `heartweek-logo.png` | "Heart Week" in cream and yellow letters outlined in red on a wooden plank, pink and red hearts, leaves and daisies behind (the page's logo) | `heart-week-logo.webp` 2000 × 667 `f9fdb478a98f2fc7db92fa8ff000a5a782965b1d8dccc99b5a56c3c743be9665` | 1200 × 348 | `158952bad69e2018b62b1d5c575c03efeecb8a06a5223236ef12ed5455011356` |
+| `bubble-heartweek.png` | the winged chest: a pink chest with a heart lock, cream wings and a gold crown (Home's Heart Week bubble) | `winged-chest.webp` 1254 × 1254 `83f111548b7c4449c9e58128270a37396f35725b4c57a68e3adbdceb993f79de` | 583 × 512 | `15be279196987e1f45211ca153d066773228c4db4d00a35939b6db30b4085980` |
+
 ## Round buttons — 2026-12-14
 
 Five pictures the owner sent in the chat on 2026-12-14 with "change the buttons" (the owner's own art). Each derivative is

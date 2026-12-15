@@ -1,0 +1,412 @@
+{
+ "note": "tools/heartweek/prepare.py: the owner's Heart Week pictures of 2026-12-15 and what the game takes",
+ "sources": [
+  {
+   "file": "Checkpoints.json",
+   "sha256": "dbf2e4d7216f11fa41b4fd3010fd25ddd36b53688690dbd532e632e4fc5b1850"
+  },
+  {
+   "file": "Clouds.txt",
+   "sha256": "0116877004b99bfa8cdd208e5c7b009926e35fab8adccc47e10b996b09a086c8"
+  },
+  {
+   "file": "Heart_Week_Chest.png",
+   "sha256": "18c9c4565281595dc8229c295d76677e5bd5c02e79a6d359a784f12609e4da41",
+   "size": [
+    563,
+    456
+   ]
+  },
+  {
+   "file": "Heart_Week_Cloud_01.png",
+   "sha256": "b0a864357cbc61e5a5878034d9569db04351a62b74db4cc293e4c584dc9a4817",
+   "size": [
+    552,
+    257
+   ]
+  },
+  {
+   "file": "Heart_Week_Cloud_02.png",
+   "sha256": "40aee8ba4bd7d6fa3a9f72e92a0f218e446d5df19c56c18795c5bda68b51e71c",
+   "size": [
+    694,
+    135
+   ]
+  },
+  {
+   "file": "Heart_Week_Cloud_03.png",
+   "sha256": "8605c7ed33d69021fe1c327abb13584051aa2da84ec4ce9ab7dbc171f16c443f",
+   "size": [
+    446,
+    341
+   ]
+  },
+  {
+   "file": "Heart_Week_Cloud_04.png",
+   "sha256": "f36aa586e587d72dbd624bc02d6605dd5d48233d9add8e1a1a3faa296a5157e2",
+   "size": [
+    693,
+    305
+   ]
+  },
+  {
+   "file": "Heart_Week_Cloud_05.png",
+   "sha256": "ea3aaffd181c177c5d971e108f9f92ee31d6b70dec1a1e2a3002c9fa5b615b0b",
+   "size": [
+    702,
+    266
+   ]
+  },
+  {
+   "file": "Heart_Week_Grand_Chest.png",
+   "sha256": "bf0bf83b42273c75490d70c00551f990f76eeba85934d80f07684e6c89e8f47c",
+   "size": [
+    923,
+    691
+   ]
+  },
+  {
+   "file": "README.txt",
+   "sha256": "8dea2b1d26da91050e7f17840aed34f617273409df2f9cc34ca8d486f6563981"
+  },
+  {
+   "file": "Sky_01.png",
+   "sha256": "cb665f0247a1d1ae08af02aa04737059fe121f010b69a0eaabe72a2b9fcef2bd",
+   "size": [
+    1080,
+    2400
+   ]
+  },
+  {
+   "file": "Sky_02.png",
+   "sha256": "df0f508a9f39e27abbfce16dc77850cb223460621c8d55b23fc08005a7c12e5c",
+   "size": [
+    1080,
+    2400
+   ]
+  },
+  {
+   "file": "Sky_03.png",
+   "sha256": "4797a46ec244a0fd78713cd50aadefbd52fde08d5eb1e98f29af07d569b41a42",
+   "size": [
+    1080,
+    2400
+   ]
+  },
+  {
+   "file": "Sky_04.png",
+   "sha256": "e648acb8661f13bc649a5443d8b1b4c85b58fdc14ce506182d319d22ffb46783",
+   "size": [
+    1080,
+    2400
+   ]
+  },
+  {
+   "file": "heart-balloons.webp",
+   "sha256": "b928be93e3a5b4caab8591fc93d9593de8c7678f8111c1e81137ca822f07729c",
+   "size": [
+    1254,
+    1254
+   ]
+  },
+  {
+   "file": "heart-week-logo.webp",
+   "sha256": "f9fdb478a98f2fc7db92fa8ff000a5a782965b1d8dccc99b5a56c3c743be9665",
+   "size": [
+    2000,
+    667
+   ]
+  },
+  {
+   "file": "hot-air-balloon.webp",
+   "sha256": "373e2e4909f6c3653f298772fe304146ed24b8528c425a66a06e160131a3aa34",
+   "size": [
+    1254,
+    1254
+   ]
+  },
+  {
+   "file": "winged-chest.webp",
+   "sha256": "83f111548b7c4449c9e58128270a37396f35725b4c57a68e3adbdceb993f79de",
+   "size": [
+    1254,
+    1254
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "file": "heartweek-map-1.jpg",
+   "from": "Sky_01.png",
+   "size": [
+    1080,
+    2400
+   ],
+   "sha256": "d4a887d35d7d5a5b31cd1daa31cbcae0c1269e6292dc10fdaa6c77620676f1d1"
+  },
+  {
+   "file": "heartweek-map-2.jpg",
+   "from": "Sky_02.png",
+   "size": [
+    1080,
+    2400
+   ],
+   "sha256": "7b2c72fa340a2d7a17acc1c65e15b413428d674afb27d2b1b600e8e8049fb504"
+  },
+  {
+   "file": "heartweek-map-3.jpg",
+   "from": "Sky_03.png",
+   "size": [
+    1080,
+    2400
+   ],
+   "sha256": "18f7f39d57e0c761c54b52b15031f6425bb7a8a9a423b4609901032523f7b8dd"
+  },
+  {
+   "file": "heartweek-map-4.jpg",
+   "from": "Sky_04.png",
+   "size": [
+    1080,
+    2400
+   ],
+   "sha256": "126155095b23a165f43b5497ac2299777348138f153497e676a983f8def0dff8"
+  },
+  {
+   "file": "heartweek-chest.png",
+   "from": "Heart_Week_Chest.png",
+   "size": [
+    563,
+    456
+   ],
+   "sha256": "b2f437ca6dae0770c73eefe50e0d624fbc5f3fae6e6a22047bc43711f086744e"
+  },
+  {
+   "file": "heartweek-grand-chest.png",
+   "from": "Heart_Week_Grand_Chest.png",
+   "size": [
+    923,
+    691
+   ],
+   "sha256": "3731344af808be90e6592cb115f602535232fe0eab594c0824f1b8de924947cb"
+  },
+  {
+   "file": "heartweek-cloud-1.png",
+   "from": "Heart_Week_Cloud_01.png",
+   "size": [
+    552,
+    257
+   ],
+   "sha256": "8d1e10776d058077510f25e5948d4f992247aec08abdcf1f122a84bdc881b725"
+  },
+  {
+   "file": "heartweek-cloud-2.png",
+   "from": "Heart_Week_Cloud_02.png",
+   "size": [
+    694,
+    135
+   ],
+   "sha256": "9e8b4be95e8b964dc3215a570134ddd293fadc93f4844b995a3cf8b5d28879d9"
+  },
+  {
+   "file": "heartweek-cloud-3.png",
+   "from": "Heart_Week_Cloud_03.png",
+   "size": [
+    446,
+    341
+   ],
+   "sha256": "b1069518dd0bfab565ff682a3950ccee08383372be744c9314e62060deccd4d4"
+  },
+  {
+   "file": "heartweek-cloud-4.png",
+   "from": "Heart_Week_Cloud_04.png",
+   "size": [
+    693,
+    305
+   ],
+   "sha256": "4ee46120645f81f6002ec08504d157f26955f2561043bbafa0d91264a801df1f"
+  },
+  {
+   "file": "heartweek-cloud-5.png",
+   "from": "Heart_Week_Cloud_05.png",
+   "size": [
+    702,
+    266
+   ],
+   "sha256": "dce592b39bf1c66faab1ac20c8eb6fc97015d0788e400f01644ffe76fa21d36a"
+  },
+  {
+   "file": "heartweek-hearts.png",
+   "from": "heart-balloons.webp",
+   "size": [
+    492,
+    640
+   ],
+   "sha256": "721f746ce8baad6cbba92f3ecc0f5a19cea79795de1775c78b52eb7de315f578"
+  },
+  {
+   "file": "heartweek-balloon.png",
+   "from": "hot-air-balloon.webp",
+   "size": [
+    452,
+    640
+   ],
+   "sha256": "6e8348e7eb805e81fed05229618f73c3c916fc7324c11361466546ce11a37174"
+  },
+  {
+   "file": "heartweek-logo.png",
+   "from": "heart-week-logo.webp",
+   "size": [
+    1200,
+    348
+   ],
+   "sha256": "158952bad69e2018b62b1d5c575c03efeecb8a06a5223236ef12ed5455011356"
+  },
+  {
+   "file": "bubble-heartweek.png",
+   "from": "winged-chest.webp",
+   "size": [
+    583,
+    512
+   ],
+   "sha256": "15be279196987e1f45211ca153d066773228c4db4d00a35939b6db30b4085980"
+  }
+ ],
+ "checkpoints": {
+  "mapWidth": 1080,
+  "mapHeight": 9600,
+  "tileHeight": 2400,
+  "tileOrder": "top to bottom",
+  "rewards": [
+   {
+    "checkpoint": 1,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 399,
+    "top": 9002,
+    "width": 225,
+    "height": 182,
+    "flipX": false,
+    "centerX": 511.5,
+    "centerYFromBottom": 507,
+    "tile": 4,
+    "tileTop": 1802
+   },
+   {
+    "checkpoint": 2,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 176,
+    "top": 8144,
+    "width": 204,
+    "height": 165,
+    "flipX": false,
+    "centerX": 278,
+    "centerYFromBottom": 1373.5,
+    "tile": 4,
+    "tileTop": 944
+   },
+   {
+    "checkpoint": 3,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 631,
+    "top": 7279,
+    "width": 204,
+    "height": 165,
+    "flipX": true,
+    "centerX": 733,
+    "centerYFromBottom": 2238.5,
+    "tile": 4,
+    "tileTop": 79
+   },
+   {
+    "checkpoint": 4,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 550,
+    "top": 6319,
+    "width": 204,
+    "height": 165,
+    "flipX": true,
+    "centerX": 652,
+    "centerYFromBottom": 3198.5,
+    "tile": 3,
+    "tileTop": 1519
+   },
+   {
+    "checkpoint": 5,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 184,
+    "top": 5334,
+    "width": 204,
+    "height": 165,
+    "flipX": false,
+    "centerX": 286,
+    "centerYFromBottom": 4183.5,
+    "tile": 3,
+    "tileTop": 534
+   },
+   {
+    "checkpoint": 6,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 629,
+    "top": 4319,
+    "width": 204,
+    "height": 165,
+    "flipX": true,
+    "centerX": 731,
+    "centerYFromBottom": 5198.5,
+    "tile": 2,
+    "tileTop": 1919
+   },
+   {
+    "checkpoint": 7,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 258,
+    "top": 3394,
+    "width": 204,
+    "height": 165,
+    "flipX": false,
+    "centerX": 360,
+    "centerYFromBottom": 6123.5,
+    "tile": 2,
+    "tileTop": 994
+   },
+   {
+    "checkpoint": 8,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 649,
+    "top": 2464,
+    "width": 204,
+    "height": 165,
+    "flipX": true,
+    "centerX": 751,
+    "centerYFromBottom": 7053.5,
+    "tile": 2,
+    "tileTop": 64
+   },
+   {
+    "checkpoint": 9,
+    "sprite": "Rewards/Heart_Week_Chest.png",
+    "left": 208,
+    "top": 1389,
+    "width": 204,
+    "height": 165,
+    "flipX": false,
+    "centerX": 310,
+    "centerYFromBottom": 8128.5,
+    "tile": 1,
+    "tileTop": 1389
+   },
+   {
+    "checkpoint": 10,
+    "sprite": "Rewards/Heart_Week_Grand_Chest.png",
+    "left": 363,
+    "top": 310,
+    "width": 354,
+    "height": 265,
+    "flipX": false,
+    "centerX": 540,
+    "centerYFromBottom": 9157.5,
+    "tile": 1,
+    "tileTop": 310
+   }
+  ]
+ }
+}

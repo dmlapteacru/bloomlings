@@ -277,6 +277,26 @@ drawn garden, the drawn table or the wooden title sign shows.
 | J8 | `slingshot-acorn-sack.png` | 512 × 493 | a burlap sack full of acorns (the owner's picture of 2026-12-15, `tools/slingshot-skins/prepare_sack.py`): the acorns left, by the slingshot's right with their count written over the acorn on its front; the drawn pyramid of acorns stands in | `ui.minigame.acorns` |
 | J7 | `twig-sling.00.png` and `twig-sling.json` | 1120 × 1200 | Twig seen from behind holding his slingshot up (the owner's still of 2026-12-15, `tools/slingshot-skins/prepare_twig.py`): stands round the slingshot on the page's bottom, pulled back a little for each shot; the owner's frames `twig-sling.NN.png` replace it | `ui.minigame.twig` |
 
+## K. Heart Week's map page (the owner's pictures of 2026-12-15)
+
+The Heart Week page (the owner's word of 2026-12-15; plan `product/plans/liveops-plan-2027-02-07.md` §4.4), in the Decor
+folder `client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names in the kit's `HeartWeekMap`; `HeartWeekLook` lays the
+page out and moves the clouds and balloons). The originals stay in `tools/heartweek/source/` (source data, never APK
+assets); `python3 -I tools/heartweek/prepare.py` writes the derivatives (record `tools/heartweek/assets.json` and
+`client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`). While a file is missing, a plain
+sky, a drawn chest stand-in or the title in letters shows.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| K1–K4 | `heartweek-map-1.jpg` … `-4.jpg` | 1080 × 2400 each, JPEG | the map's four tiles, top to bottom, one 1080 × 9600 map scrolled up from its bottom; the APK keeps them at their size (`PhoneTextureProfile`) | `ui.heartweek.map` |
+| K5 | `heartweek-chest.png` | 563 × 456 | a chest on the map at each checkpoint (`Checkpoints.json` of the archive) and on the bar | `ui.heartweek.chest` |
+| K6 | `heartweek-grand-chest.png` | 923 × 691 | the grand chest: the map's top and the bar's end | `ui.heartweek.grand_chest` |
+| K7–K11 | `heartweek-cloud-1.png` … `-5.png` | 446–702 px wide | clouds drifting slowly across the map, both ways | `ui.heartweek.cloud` |
+| K12 | `heartweek-balloon.png` | 452 × 640 | the hot-air balloon rising slowly beside the road, swaying | `ui.heartweek.balloon` |
+| K13 | `heartweek-hearts.png` | 492 × 640 | the heart balloons bobbing in five places | `ui.heartweek.hearts` |
+| K14 | `heartweek-logo.png` | 1200 × 348 | "Heart Week": the page's title | `ui.heartweek.logo` |
+| K15 | `bubble-heartweek.png` | 583 × 512 | the winged chest: Home's Heart Week bubble | `ui.home.bubble.event` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

@@ -51,6 +51,16 @@ namespace Bloomlings.Playtest
         public static byte[]? ReadEventFile(string path) => PlaytestFiles.Has(EventPrefix + path) ? PlaytestFiles.ReadBytes(EventPrefix + path) : null;
 
         /// <summary>
+        /// Where a build carries Heart Week's season set (the owner's word of 2026-12-15; playtest/Catalog.props): its published
+        /// round set under <c>season/published/</c> and its pictures' colours in <c>season/palette.json</c>, read by the full
+        /// playtest's DesignView (Design.EventPack.ReadSet).
+        /// </summary>
+        public const string SeasonPrefix = "season/";
+
+        /// <summary>A file under <see cref="SeasonPrefix"/>, or null when the build does not carry it.</summary>
+        public static byte[]? ReadSeasonFile(string path) => PlaytestFiles.Has(SeasonPrefix + path) ? PlaytestFiles.ReadBytes(SeasonPrefix + path) : null;
+
+        /// <summary>
         /// The legacy levels (curated L1–10 plus <c>content/catalog/levels</c>) and picture library, as the preview embeds
         /// them for its design board frames. As with <c>publish --allow-draft</c>, pictures still waiting for approval
         /// (FR-084) are used as in-memory preview copies, so this content is for previews only. Empty in the APKs.

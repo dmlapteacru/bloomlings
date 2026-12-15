@@ -18,6 +18,8 @@ public sealed class TextureTests
         // The owner's popup frame and other big decor pictures ship as made (they were squeezed to 384 px and looked blurry).
         Assert.That(PhoneTextureProfile.Size("Assets/decor/offer-frame.png", 1093, 1356, 1024), Is.EqualTo((1093, 1356)));
         Assert.That(PhoneTextureProfile.Size("Assets/decor/ui9-pill-wood.png", 2002, 339, 1024), Is.EqualTo((1536, 260)));
+        // Heart Week's map tiles are drawn across the screen's width: kept at the owner's 1080 x 2400.
+        Assert.That(PhoneTextureProfile.Size("Assets/decor/heartweek-map-1.jpg", 1080, 2400, 1024), Is.EqualTo((1080, 2400)));
     }
 
     [Test]

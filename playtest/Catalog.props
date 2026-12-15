@@ -33,6 +33,19 @@
   <ItemGroup Condition="Exists('$(EventsDir)events.json')">
     <EventContentFile Include="$(EventsDir)events.json;$(EventsDir)*/palette.json;$(EventsDir)*/published/**/*" />
   </ItemGroup>
+  <!--
+    Heart Week's season set (the owner's word of 2026-12-15): the Valentine series' published round set
+    (content/events/valentine/published, made with playtest/check's publish-dev mode from its game/ folder) and its pictures'
+    colours (game/palette.json), packed under season/ (PlaytestContent.ReadSeasonFile); SeasonDir names another event.
+  -->
+  <PropertyGroup>
+    <SeasonDir Condition="'$(SeasonDir)' == ''">$(MSBuildThisFileDirectory)../content/events/valentine/</SeasonDir>
+    <SeasonDir Condition="!HasTrailingSlash('$(SeasonDir)')">$(SeasonDir)/</SeasonDir>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(SeasonDir)published/manifest.json')">
+    <SeasonContentFile Include="$(SeasonDir)published/**/*" />
+    <SeasonPalette Include="$(SeasonDir)game/palette.json" Condition="Exists('$(SeasonDir)game/palette.json')" />
+  </ItemGroup>
   <Target Name="CheckRoundContent" BeforeTargets="PrepareForBuild">
     <Error Condition="'@(RoundContentManifest)' == ''"
            Text="No published round content in $(RoundContentDir) (manifest.json is missing). Publish it with `dotnet run --project core/src/Bloomlings.Pipeline -- rounds publish --out content/game/rounds/published`, or for local development make one from the export with `dotnet run --project playtest/check -- --publish-dev content/work/rounds-published` and build with -p:RoundContentDir=&lt;that folder's full path&gt;/" />

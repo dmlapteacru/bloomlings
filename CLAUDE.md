@@ -602,6 +602,23 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   slots `ui.explainer*`; the playtest's `Explainers` draws it. Slingshot+'s (i) is the first
   (`SlingshotPhysicsScreen.Guide`: the bar and the chest, the acorns, the structure, what pops, what cracks, the band for
   what never breaks); preview frames 450–452, `ExplainerLookTests`. Unity is not ported yet.
+- Heart Week (the owner's word and pictures of 2026-12-15, after Squeeze Pop's Rail Rush map; liveops plan §4.4): a map page
+  of the season's levels in the full playtest, opened by Home's first left bubble (the owner's winged chest,
+  `Decor/bubble-heartweek.png`). The owner's map is four 1080 × 2400 tiles (`Decor/heartweek-map-1..4.jpg`, one 1080 × 9600
+  picture, kept at full size in the APK) scrolled up from its bottom, with the owner's chests at the archive's checkpoints
+  (`HeartWeekMap.Chests`), the grand chest at the top, and clouds, a hot-air balloon and heart balloons moving slowly
+  (`HeartWeekLook.CloudAt`, `BalloonAt`, `HeartsAt`); pictures from `tools/heartweek/prepare.py` (originals in
+  `tools/heartweek/source/`, record `assets.json`). At the top: the info button (its explainer), the logo, the time left
+  (`HeartWeekLook.EndsAt`: the window 2027-02-05 to 02-15, before it the next Monday), the round close, and the pink
+  checkpoint bar (`ProgressBars`, the wins toward the next chest on its plaque, the grand chest the final prize); at the
+  bottom the red "Level N" button with N in a heart. The season's levels are the Valentine series
+  (`content/events/valentine/published`, a dev pack of its `game/`, the APK's `season/` assets, `EventPack.ReadSet`), cut
+  into the map's 10 chests (`HeartWeekTrail`: chest k at round((k+1)·levels/10) wins); a season level (`RoundBrowse.Season`)
+  has the sign "Heart Week N / M", back and Next return to the page and a win counts once; after a chest is reached the map
+  glides on to the next (`GlideDelay`, `GlideSeconds`). A tap on a chest opens its tooltip with its prizes
+  (`HeartWeekLook.Prizes`, stand-ins, shown, not credited). The progress lives in memory only (`HeartWeekSession`); the
+  test button adds a win or starts over. The kit's `HeartWeekLook` (`HeartWeekLookTests`), the playtest's `HeartWeekScreen`;
+  preview frames 470–477. Unity is not ported yet.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by

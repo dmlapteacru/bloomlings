@@ -729,8 +729,13 @@ namespace Bloomlings.Playtest.Design
         {
             if (Won && Payout == null && Browse != null)
             {
-                // An event bubble's level is only looked at: nothing is recorded or paid.
+                // An event bubble's level is only looked at: nothing is recorded or paid. A Heart Week level counts on its
+                // trail (in memory: the prototype pays nothing).
                 Payout = new WinPayout(null, null);
+                if (Browse.Season)
+                {
+                    _app.HeartWeekWon(Browse.Index);
+                }
             }
 
             if (Won && Payout == null)
@@ -748,6 +753,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Next on the win: the milestone card when this level had one, else the next level through the lotus iris.</summary>
         public void Next()
         {
+            if (Browse != null && Browse.Season)
+            {
+                // Heart Week: back to its map, where the bar fills and a reached chest opens.
+                _app.ReturnToHeartWeek();
+                return;
+            }
+
             if (Browse != null)
             {
                 _app.OpenEvent(Browse.Pack, Browse.Index < Browse.Count ? Browse.Index + 1 : 1);
@@ -809,10 +821,11 @@ namespace Bloomlings.Playtest.Design
         public void Draw(IPainter p) => RoundPainter.Draw(p, this);
     }
 
-    /// <summary>An event bubble's level: its number <paramref name="Index"/> of <paramref name="Count"/> in the bubble's set.</summary>
     /// <summary>
     /// A level of an event pack (<see cref="EventPack"/>), browsed: its place in the pack and its picture's own colours
-    /// (<see cref="Palette"/>, null for the round palette) under <see cref="Tag"/> (<see cref="RoundLook.UsePalette"/>).
+    /// (<see cref="Palette"/>, null for the round palette) under <see cref="Tag"/> (<see cref="RoundLook.UsePalette"/>). A
+    /// <see cref="Season"/> level is Heart Week's: played in order from its page, its win counted on the trail, back and Next
+    /// returning to the page.
     /// </summary>
-    public sealed record RoundBrowse(EventPack Pack, int Index, int Count, IReadOnlyDictionary<char, string>? Palette, string Tag);
+    public sealed record RoundBrowse(EventPack Pack, int Index, int Count, IReadOnlyDictionary<char, string>? Palette, string Tag, bool Season = false);
 }

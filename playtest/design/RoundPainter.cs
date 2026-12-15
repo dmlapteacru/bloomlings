@@ -263,6 +263,14 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         private static void BrowseBar(IPainter p, RoundLevelScreen s, ReferenceGameplayRegions r, RoundBrowse browse, bool live)
         {
+            if (browse.Season)
+            {
+                // Heart Week's level: back to its page, its place on the trail on the sign, no browsing.
+                Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.ReturnToHeartWeek : null);
+                Kit.LevelPill(p, r.Sign, PlaytestText.F("heartweek.sign", browse.Index, browse.Count));
+                return;
+            }
+
             Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.GoHome : null);
             float w = r.Sign.Width / 0.42f;
             Box sign = Box.FromCenter(r.Sign.CenterX, r.Sign.CenterY, 0.34f * w, r.Sign.Height);

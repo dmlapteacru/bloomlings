@@ -160,6 +160,18 @@ event.summer_fest_2,Summer Fest 2
 event.sweet_hearts,Sweet Hearts
 event.egg_trail_2,Egg Trail 2
 event.level,{0}: {1} / {2}
+heartweek.title,Heart Week
+heartweek.bubble,Heart Week
+heartweek.level,Level
+heartweek.sign,Heart Week {0} / {1}
+heartweek.count,{0}/{1}
+heartweek.done,Completed!
+heartweek.test,+1 win (test)
+heartweek.reset,Start over (test)
+heartweek.explain.bar,"Win *Heart Week* levels|to fill the bar"
+heartweek.explain.chest,"Every chest holds ^prizes^:|tap one to see them"
+heartweek.explain.grand,"The *grand chest*|waits at the top"
+heartweek.explain.level,"Play the next level|with the *red button*"
 daily.description,"A new puzzle every day, the same challenge for everyone."
 daily.reward,+{0} Coins
 daily.reward_collected,Collected
