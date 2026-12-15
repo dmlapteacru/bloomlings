@@ -359,6 +359,8 @@ namespace Bloomlings.Playtest.Droid
                 MeshShaders[key] = entry;
             }
 
+            MeshShaderUsed[key] = s_meshFrame;
+
             int floats = count * 2;
             float[] vertices = Exact(_meshVertices, floats), texels = Exact(_meshTexels, floats);
             float w = bitmap.Width, h = bitmap.Height;
@@ -378,6 +380,180 @@ namespace Bloomlings.Playtest.Droid
             // vertexCount counts the floats of the vertices array (two a vertex), as does the texels'.
             _canvas.DrawVertices(s_triangles!, floats, vertices, 0, texels, 0, null, 0, null, 0, 0, paint);
             paint.SetShader(null);
+        }
+
+        /// <summary>
+        /// The picture shaders of indexed meshes by the picture's key and whether it repeats (<see cref="MeshTexture.Repeat"/>),
+        /// each with the bitmap it samples: made again when the cache hands out a new bitmap for the key.
+        /// </summary>
+        private static readonly Dictionary<(string Key, bool Repeat), (Bitmap Bitmap, BitmapShader Shader)> IndexedShaders = new Dictionary<(string, bool), (Bitmap, BitmapShader)>();
+
+        // The frame each mesh shader was last drawn in: one unused for ShaderIdleFrames goes (with it the bitmap it holds,
+        // which the picture cache may have evicted already; a page left behind keeps nothing pinned past its budget).
+        private static readonly Dictionary<(string Key, bool Repeat), int> IndexedShaderUsed = new Dictionary<(string, bool), int>();
+        private static readonly Dictionary<string, int> MeshShaderUsed = new Dictionary<string, int>(StringComparer.Ordinal);
+        private static readonly List<(string Key, bool Repeat)> s_idleIndexed = new List<(string, bool)>();
+        private static readonly List<string> s_idleMesh = new List<string>();
+        private static int s_meshFrame;
+
+        /// <summary>How many frames a mesh shader may go undrawn before it and its bitmap are let go (about 10 s).</summary>
+        private const int ShaderIdleFrames = 600;
+
+        /// <summary>The most mesh arrays of distinct lengths kept a kind (more: they are all let go and made again as needed).</summary>
+        private const int ExactArraysKept = 64;
+
+        public override void BeginFrame()
+        {
+            base.BeginFrame();
+            s_meshFrame++;
+            if (s_meshFrame % 120 == 0)
+            {
+                SweepMeshShaders();
+            }
+        }
+
+        /// <summary>Lets go of the mesh shaders not drawn for <see cref="ShaderIdleFrames"/> frames (disposing them).</summary>
+        private static void SweepMeshShaders()
+        {
+            s_idleIndexed.Clear();
+            foreach (KeyValuePair<(string Key, bool Repeat), int> used in IndexedShaderUsed)
+            {
+                if (s_meshFrame - used.Value > ShaderIdleFrames)
+                {
+                    s_idleIndexed.Add(used.Key);
+                }
+            }
+
+            foreach ((string Key, bool Repeat) key in s_idleIndexed)
+            {
+                if (IndexedShaders.TryGetValue(key, out (Bitmap Bitmap, BitmapShader Shader) entry))
+                {
+                    entry.Shader.Dispose();
+                    IndexedShaders.Remove(key);
+                }
+
+                IndexedShaderUsed.Remove(key);
+            }
+
+            s_idleMesh.Clear();
+            foreach (KeyValuePair<string, int> used in MeshShaderUsed)
+            {
+                if (s_meshFrame - used.Value > ShaderIdleFrames)
+                {
+                    s_idleMesh.Add(used.Key);
+                }
+            }
+
+            foreach (string key in s_idleMesh)
+            {
+                if (MeshShaders.TryGetValue(key, out (Bitmap Bitmap, BitmapShader Shader) entry))
+                {
+                    entry.Shader.Dispose();
+                    MeshShaders.Remove(key);
+                }
+
+                MeshShaderUsed.Remove(key);
+            }
+        }
+
+        // The indexed meshes' arrays by their exact lengths (the binding copies each whole managed array across to Java on
+        // every call, so a mesh never shares a bigger array with an offset): vertices, texels, colours and indices.
+        private readonly Dictionary<int, float[]> _indexedVertices = new Dictionary<int, float[]>();
+        private readonly Dictionary<int, float[]> _indexedTexels = new Dictionary<int, float[]>();
+        private readonly Dictionary<int, int[]> _indexedColors = new Dictionary<int, int[]>();
+        private readonly Dictionary<int, short[]> _indexedIndices = new Dictionary<int, short[]>();
+
+        /// <summary>
+        /// Draws indexed triangles with <c>Canvas.drawVertices</c> (TRIANGLES; a <see cref="BitmapShader"/> of the picture,
+        /// CLAMP or REPEAT; the texture coordinates in the bitmap's pixels; with <paramref name="vertexAlpha"/> a colour a vertex,
+        /// white at its alpha, which the canvas combines with the shader by MODULATE, so a feathered skirt fades): one call a mesh,
+        /// its four arrays crossing to Java once each. The paint filters the bitmap (set explicitly: <c>Fill</c> resets it), and a
+        /// made bitmap of 256 pixels or more keeps mipmaps (a repeating detail picture drawn small). Hardware canvases draw vertices
+        /// from Android 10 (API 29), the playtest's minimum.
+        /// </summary>
+        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null)
+        {
+            indexCount -= indexCount % 3;
+            if (indexCount < 3 || vertexCount < 3)
+            {
+                return;
+            }
+
+            Bitmap? bitmap = MeshBitmap(texture, out string key);
+            if (bitmap == null || _recording)
+            {
+                return;
+            }
+
+            (string, bool) shaderKey = (key, texture.Repeat);
+            if (!IndexedShaders.TryGetValue(shaderKey, out (Bitmap Bitmap, BitmapShader Shader) entry) || !ReferenceEquals(entry.Bitmap, bitmap))
+            {
+                entry.Shader?.Dispose();
+                Shader.TileMode mode = texture.Repeat ? Shader.TileMode.Repeat! : Shader.TileMode.Clamp!;
+                if (texture.SpriteName == null && Math.Max(bitmap.Width, bitmap.Height) >= 256 && !bitmap.HasMipMap)
+                {
+                    bitmap.HasMipMap = true;
+                }
+
+                entry = (bitmap, new BitmapShader(bitmap, mode, mode));
+                IndexedShaders[shaderKey] = entry;
+            }
+
+            IndexedShaderUsed[shaderKey] = s_meshFrame;
+
+            int floats = vertexCount * 2;
+            float[] vertices = Exact(_indexedVertices, floats), texels = Exact(_indexedTexels, floats);
+            int[]? colors = vertexAlpha != null ? Exact(_indexedColors, vertexCount) : null;
+            short[] order = Exact(_indexedIndices, indexCount);
+            float w = bitmap.Width, h = bitmap.Height;
+            int from = firstVertex * 2;
+            for (int i = 0; i < floats; i += 2)
+            {
+                vertices[i] = positions[from + i];
+                vertices[i + 1] = positions[from + i + 1];
+                texels[i] = uvs[from + i] * w;
+                texels[i + 1] = uvs[from + i + 1] * h;
+            }
+
+            if (colors != null)
+            {
+                for (int i = 0; i < vertexCount; i++)
+                {
+                    colors[i] = (vertexAlpha![firstVertex + i] << 24) | 0xFFFFFF;
+                }
+            }
+
+            for (int i = 0; i < indexCount; i++)
+            {
+                // Java's shorts carry the unsigned vertex numbers bit for bit (the canvas reads them as uint16).
+                order[i] = unchecked((short)indices[firstIndex + i]);
+            }
+
+            Paint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
+            paint.FilterBitmap = true;
+            paint.SetShader(entry.Shader);
+            s_triangles ??= Canvas.VertexMode.Triangles;
+
+            // vertexCount counts the floats of the vertices array (two a vertex), as does the texels'.
+            _canvas.DrawVertices(s_triangles!, floats, vertices, 0, texels, 0, colors, 0, order, 0, indexCount, paint);
+            paint.SetShader(null);
+        }
+
+        private static T[] Exact<T>(Dictionary<int, T[]> arrays, int length)
+        {
+            if (!arrays.TryGetValue(length, out T[]? array))
+            {
+                if (arrays.Count >= ExactArraysKept)
+                {
+                    // Turning meshes ask for many lengths: keep a bounded set, never one array for every length ever seen.
+                    arrays.Clear();
+                }
+
+                array = new T[length];
+                arrays[length] = array;
+            }
+
+            return array;
         }
 
         private static float[] Exact(Dictionary<int, float[]> arrays, int length)

@@ -59,10 +59,24 @@ namespace Bloomlings.Playtest.Design
         /// <paramref name="count"/> vertices (every three a triangle) from vertex <paramref name="first"/>, their positions as x, y
         /// pairs in surface pixels in <paramref name="positions"/> and their picture coordinates as u, v pairs (0–1 across the
         /// picture, v down from its top) at the same indices of <paramref name="uvs"/>, sampled with linear filtering and drawn
-        /// at <paramref name="alpha"/> times the alpha stack. The edges are not smoothed (callers seal them, <c>VolumeRole.Seal</c>).
+        /// at <paramref name="alpha"/> times the alpha stack. The edges are not smoothed (Slingshot+ strokes its edges over them).
         /// It follows the clip and transform stacks. A picture still loading draws nothing (the frame waits for it on a device).
         /// </summary>
         void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha);
+
+        /// <summary>
+        /// Indexed triangles of a picture (Slingshot+'s volumes: their light pictures, detail pictures and the owner's
+        /// pictures), one call a mesh: <paramref name="indexCount"/> indices of <paramref name="indices"/> from
+        /// <paramref name="firstIndex"/>, every three a triangle, each a vertex number counted from
+        /// <paramref name="firstVertex"/>; the <paramref name="vertexCount"/> vertices' positions (x, y pairs in surface pixels)
+        /// and picture coordinates (u, v pairs, 0–1 across the picture and on past it where the picture repeats,
+        /// <see cref="MeshTexture.Repeat"/>) at their own indices of <paramref name="positions"/> and <paramref name="uvs"/>,
+        /// sampled with linear filtering and drawn at <paramref name="alpha"/> times the alpha stack, and with
+        /// <paramref name="vertexAlpha"/> each vertex's own alpha (0–255 at its index; a mesh's feathered skirt fades to 0)
+        /// multiplying the picture's. The mesh's own edges are not smoothed. It follows the clip and transform stacks. A
+        /// picture still being made draws nothing (the frame waits for it on a device).
+        /// </summary>
+        void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null);
 
         /// <summary>A <see cref="ShapeLibrary"/> shape fitted into <paramref name="box"/> and tinted.</summary>
         void Shape(string id, Box box, Rgba color);
@@ -218,13 +232,14 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public readonly struct MeshTexture
     {
-        private MeshTexture(string? sprite, string? key, int width, int height, Func<int, int, byte[]>? render)
+        private MeshTexture(string? sprite, string? key, int width, int height, Func<int, int, byte[]>? render, bool repeat)
         {
             SpriteName = sprite;
             Key = key;
             Width = width;
             Height = height;
             Render = render;
+            Repeat = repeat;
         }
 
         /// <summary>The owner picture's sprite name, or null for a made picture.</summary>
@@ -239,9 +254,15 @@ namespace Bloomlings.Playtest.Design
 
         public Func<int, int, byte[]>? Render { get; }
 
-        public static MeshTexture Sprite(string name) => new MeshTexture(name, null, 0, 0, null);
+        /// <summary>
+        /// Whether the picture repeats past its edges (a detail picture laid over a surface in its own cells) rather than
+        /// holding its edge texels: part of a painter's shader key, so one picture may be drawn both ways.
+        /// </summary>
+        public bool Repeat { get; }
 
-        public static MeshTexture Made(string key, int width, int height, Func<int, int, byte[]> render) => new MeshTexture(null, key, width, height, render);
+        public static MeshTexture Sprite(string name) => new MeshTexture(name, null, 0, 0, null, false);
+
+        public static MeshTexture Made(string key, int width, int height, Func<int, int, byte[]> render, bool repeat = false) => new MeshTexture(null, key, width, height, render, repeat);
     }
 
     /// <summary>The polygons of <see cref="IPainter"/> from the first point of the array.</summary>

@@ -46,6 +46,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static TwigSlingAnimation? TwigSling => s_twigSling.Value;
 
+        /// <summary>The table whose volumes' pictures were made ahead (<see cref="SlingshotPhysicsVolumeArt.Warm"/>; −1 none yet).</summary>
+        public int WarmedStage { get; set; } = -1;
+
         /// <summary>The hits of the shot whose sound has played, and whether the table's tune has.</summary>
         public int Sounded { get; set; }
 
@@ -187,6 +190,19 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsSession s = app.SlingshotPhysics;
             s.Update(app.Now);
             SlingshotPhysicsGame game = s.Game;
+            if (s.WarmedStage != game.Stage && p is IPictureWarmer warmer && warmer.WarmsPictures)
+            {
+                // A table coming on: its volumes' light, detail and shadow pictures made ahead on the worker.
+                s.WarmedStage = game.Stage;
+                var items = new List<VolumeItem>(game.Items.Count);
+                foreach (PhysicsItem item in game.Items)
+                {
+                    items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsSkins.Design(item.Kind, item.Id), id: item.Id));
+                }
+
+                SlingshotPhysicsVolumeArt.Warm(p, items);
+            }
+
             p.Mark("ui.minigame.slingshot_physics");
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
@@ -565,7 +581,7 @@ namespace Bloomlings.Playtest.Design
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
                 int damage = item.Spec.Breakable ? item.Spec.Hits - item.Hp : 0;
                 int design = SlingshotPhysicsSkins.Design(item.Kind, item.Id);
-                renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, damage, item.Struck, flash, alpha, design));
+                renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, damage, item.Struck, flash, alpha, design, item.Id, item.Moving));
             }
 
             AddAcorn(renderer, r, game, s.WindUp.Animation);

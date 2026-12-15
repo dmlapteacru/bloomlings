@@ -1,7 +1,7 @@
 # Slingshot+ skins: the pictures to make
 
 What the owner (or an artist) draws so that every item of Twig's Slingshot+ gets its own design. The game keeps the
-physics shapes, the light, the dark outline, the gloss and all breaking; your pictures only add colour and pattern.
+physics shapes, the light, the edges, the gloss and all breaking; your pictures only add colour and pattern.
 
 The demo of the whole idea is `../demo-sheet.png`. The plan (in Russian) is `product/plans/slingshot-skins-2026-12-14.md`.
 
@@ -22,7 +22,7 @@ below, generated from the physics shapes, so a guide can never disagree with the
 ## Rules for every picture
 
 - Flat colour (albedo) with even light. Do not paint shading, highlights, cast shadows, an outline round the object, or
-  perspective. The game adds its toon light, gloss, dark outline and shadows; anything baked in doubles up.
+  perspective. The game adds its light, gloss, edges and shadows; anything baked in doubles up.
 - Keep the material readable at a glance: the player reads from it whether an item pops at one hit (glass, porcelain,
   fruit), cracks first (clay, wood) or never breaks (tin, rubber, wool, mossy stone). Glass stays tinted see-through
   glass, tin stays metal, wood shows grain; a label never hides the whole material.
@@ -89,7 +89,7 @@ fits every jar size. Keep the name in the middle half of the banner's width: its
 
 **How the lid goes on:** the disc on the lid's top, the picture's top at the back, its rim at 97 % of the picture's side (the
 soft 4 px edge is cut off). The lid's side band takes the lid's rim colour. The jar's glass top band, its gloss, the light,
-the outline and the pop are the game's.
+the edge and the pop are the game's.
 
 **Designs:** two themes; a table (or a week) wears one, set in one place (`SlingshotPhysicsSkins.Theme`, Spring in the
 playtest). A jar's design is chosen from its piece: its fruit, and about one jar in three wears the theme's own lid (spring

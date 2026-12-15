@@ -112,6 +112,20 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba GardenShadow = Rgba.FromHex("#3C2814");
 
             /// <summary>
+            /// Slingshot+'s volumes' light (the owner's request of 2026-12-15, measured from the owner's reference): the sky an
+            /// up-facing surface takes a little of, the warm soft shadows on the table and under things resting on others, the
+            /// grey stones' warm lit side and cool shade, the porcelain's lilac shade, and a broken glass's three pastels.
+            /// </summary>
+            public static readonly Rgba MinigameSky = Rgba.FromHex("#D6E4FF");
+            public static readonly Rgba MinigameShadow = Rgba.FromHex("#6E3410");
+            public static readonly Rgba MinigameStoneWarm = Rgba.FromHex("#E8D2B0");
+            public static readonly Rgba MinigameStoneCool = Rgba.FromHex("#5A6A9A");
+            public static readonly Rgba MinigamePorcelainCool = Rgba.FromHex("#8A7EB4");
+            public static readonly Rgba MinigameShardBlue = Rgba.FromHex("#8FD0FF");
+            public static readonly Rgba MinigameShardLilac = Rgba.FromHex("#C8A8FF");
+            public static readonly Rgba MinigameShardPink = Rgba.FromHex("#FF9AD8");
+
+            /// <summary>
             /// Home's floating buttons (the owner, 2026-10-31, as the reference game's): the round badge's one colour, a quiet
             /// sage of the garden's leaves, so the badge belongs to the scene as the reference's do ("too contrasting, more
             /// neutral", then the owner's choice 2 of five; it was #3F86D8).
@@ -569,6 +583,14 @@ namespace Bloomlings.Client.UI.Design
                 ["garden.badge"] = GardenBadge,
                 ["garden.badge_ring"] = GardenBadgeRing,
                 ["garden.shadow"] = GardenShadow,
+                ["minigame.volume.sky"] = MinigameSky,
+                ["minigame.volume.shadow"] = MinigameShadow,
+                ["minigame.volume.stone_warm"] = MinigameStoneWarm,
+                ["minigame.volume.stone_cool"] = MinigameStoneCool,
+                ["minigame.volume.porcelain_cool"] = MinigamePorcelainCool,
+                ["minigame.volume.shard_blue"] = MinigameShardBlue,
+                ["minigame.volume.shard_lilac"] = MinigameShardLilac,
+                ["minigame.volume.shard_pink"] = MinigameShardPink,
                 ["garden.label_fill_top"] = GardenLabelFillTop,
                 ["garden.label_fill_bottom"] = GardenLabelFillBottom,
                 ["garden.label_plain"] = GardenLabelPlain,

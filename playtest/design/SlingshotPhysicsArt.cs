@@ -205,6 +205,11 @@ namespace Bloomlings.Playtest.Design
                         Box shard = Box.FromCenter(px, py, pw, ph).Scale(ShapeRaster.Margin, ShapeRaster.Margin);
                         p.ShapeOf("ui.minigame.debris/shard", ShardSdf, shard, Outline(kind, color));
                         p.ShapeOf("ui.minigame.debris/shard_face", ShardFaceSdf, shard, color);
+
+                        // Lighter toward its lit corner (a two-stop face), and a thin white glint along one edge.
+                        Box lit = Box.FromCenter(px - (pw * 0.12f), py - (ph * 0.12f), pw * 0.6f, ph * 0.6f).Scale(ShapeRaster.Margin, ShapeRaster.Margin);
+                        p.ShapeOf("ui.minigame.debris/shard_face", ShardFaceSdf, lit, color.Lighten(0.3f).WithAlpha(0.6f));
+                        p.Line(px - (pw * 0.32f), py - (ph * 0.18f), px + (pw * 0.05f), py - (ph * 0.4f), Math.Max(1f, line * 0.6f), Rgba.White.WithAlpha(0.75f));
                         if (piece.Glint > 0.05f)
                         {
                             p.ShapeOf("ui.minigame.debris/shard_face", ShardFaceSdf, shard, Rgba.White.WithAlpha(0.9f * piece.Glint));
@@ -236,7 +241,7 @@ namespace Bloomlings.Playtest.Design
                         p.PushAlpha(piece.Alpha);
                         p.PushRotate(piece.Turn, px, py);
                         Box stick = Box.FromCenter(px, py, pw, Math.Max(3f, ph)).Scale(ShapeRaster.Margin, ShapeRaster.Margin);
-                        p.ShapeOf("ui.minigame.debris/splinter", SplinterSdf, stick, C.WoodDark);
+                        p.ShapeOf("ui.minigame.debris/splinter", SplinterSdf, stick, Outline(kind, color));
                         p.ShapeOf("ui.minigame.debris/splinter_face", SplinterFaceSdf, stick, color);
                         p.PopTransform();
                         p.PopAlpha();
@@ -260,10 +265,11 @@ namespace Bloomlings.Playtest.Design
                         Curl(p, px, py, pw, Math.Max(1.5f, ph), piece.Turn, color.WithAlpha(piece.Alpha), Outline(kind, color).WithAlpha(0.6f * piece.Alpha));
                         break;
                     default:
-                        // A puff: a soft cloud, flattened along the ground when it is lower than it is wide.
-                        p.FillRound(Box.FromCenter(px, py + (ph * 0.05f), pw, ph), ph / 2f, Outline(kind, color).WithAlpha(0.45f * piece.Alpha));
-                        p.FillRound(Box.FromCenter(px, py, pw * 0.88f, ph * 0.86f), ph * 0.43f, color.WithAlpha(piece.Alpha));
-                        p.FillRound(Box.FromCenter(px - (pw * 0.1f), py - (ph * 0.14f), pw * 0.5f, ph * 0.45f), ph * 0.22f, Rgba.White.WithAlpha(0.35f * piece.Alpha));
+                        // A puff: soft overlapping clouds fading at their edges (never a hard disc), flattened along the ground.
+                        SoftBlob(p, px, py + (ph * 0.06f), pw * 0.62f, ph * 0.62f, Outline(kind, color), 0.4f * piece.Alpha);
+                        SoftBlob(p, px - (pw * 0.18f), py, pw * 0.42f, ph * 0.5f, color, 0.8f * piece.Alpha);
+                        SoftBlob(p, px + (pw * 0.2f), py + (ph * 0.04f), pw * 0.4f, ph * 0.46f, color, 0.75f * piece.Alpha);
+                        SoftBlob(p, px - (pw * 0.08f), py - (ph * 0.16f), pw * 0.3f, ph * 0.32f, Rgba.White, 0.45f * piece.Alpha);
                         break;
                 }
             }
@@ -293,9 +299,40 @@ namespace Bloomlings.Playtest.Design
                 float cx = x + (side * spread * ease);
                 float cy = y - (cell * 0.03f) - (side == 0 ? cell * 0.1f * ease : cell * 0.03f * ease);
                 float r = r0 * (1f + (1.5f * ease)) * (side == 0 ? 0.85f : 1f);
-                p.FillCircle(cx, cy, r, C.CreamLip.WithAlpha(alpha * 0.55f));
-                p.FillCircle(cx - (r * 0.08f), cy - (r * 0.12f), r * 0.82f, C.CreamTop.WithAlpha(alpha));
+
+                // Soft dust (the shadow blob's soft picture in cream, overlapping), never a hard disc.
+                SoftBlob(p, cx, cy + (r * 0.1f), r * 1.35f, r * 1.2f, C.CreamLip, alpha * 0.55f);
+                SoftBlob(p, cx - (r * 0.1f), cy - (r * 0.12f), r * 1.1f, r, C.CreamTop, alpha);
             }
+        }
+
+        [ThreadStatic]
+        private static float[]? s_blobPoints, s_blobTexels;
+
+        /// <summary>A soft ellipse (the volumes' blob picture in a colour: dense to two thirds of its radius, then fading to nothing).</summary>
+        internal static void SoftBlob(IPainter p, float cx, float cy, float rx, float ry, Rgba color, float alpha)
+        {
+            const int segments = 16;
+            if (alpha <= 0.004f || rx < 0.5f || ry < 0.5f)
+            {
+                return;
+            }
+
+            float[] points = s_blobPoints ??= new float[segments * 6];
+            float[] texels = s_blobTexels ??= new float[segments * 6];
+            for (int k = 0; k < segments; k++)
+            {
+                double a0 = k * 2.0 * Math.PI / segments, a1 = (k + 1) * 2.0 * Math.PI / segments;
+                float c0 = (float)Math.Cos(a0), s0 = (float)Math.Sin(a0), c1 = (float)Math.Cos(a1), s1 = (float)Math.Sin(a1);
+                int at = k * 6;
+                (points[at], points[at + 1], texels[at], texels[at + 1]) = (cx, cy, 0.5f, 0.5f);
+                (points[at + 2], points[at + 3], texels[at + 2], texels[at + 3]) = (cx + (rx * c0), cy + (ry * s0), 0.5f + (0.5f * c0), 0.5f + (0.5f * s0));
+                (points[at + 4], points[at + 5], texels[at + 4], texels[at + 5]) = (cx + (rx * c1), cy + (ry * s1), 0.5f + (0.5f * c1), 0.5f + (0.5f * s1));
+            }
+
+            VolumeTexture blob = SlingshotPhysicsMatcaps.Get(SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f)));
+            p.Triangles(MeshTexture.Made(blob.Key, blob.Width, blob.Height, blob.Render!), points, texels, 0, segments * 3, Math.Min(1f, alpha * color.A / 255f));
+            p.Mark(SlingshotPhysicsVolumeArt.ShadowSlot);
         }
 
 
@@ -305,22 +342,16 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba SoilLight = C.StoneLip.Mix(C.GardenWell, 0.25f);
         private static readonly Rgba SoilEdge = C.GardenPlateDepth.Darken(0.15f);
         private static readonly Rgba Porcelain = Rgba.White.Mix(C.CreamTop, 0.25f);
-        private static readonly Rgba PorcelainEdge = C.MedalSilver.Darken(0.3f);
-        private static readonly Rgba GlassEdge = C.FxGlass.Mix(C.WaterDeep, 0.45f);
         private static readonly Rgba Jam = C.LotusFill.Mix(C.BadgeHard, 0.3f);
-        private static readonly Rgba DewGlass = C.FxGlass.Mix(C.StateLink2, 0.4f);
-        private static readonly Rgba DewEdge = C.ButtonBlue.Darken(0.32f);
         private static readonly Rgba Clay = C.ButtonOrange.Mix(C.BadgeHard, 0.45f).Mix(C.WoodMid, 0.2f);
         private static readonly Rgba Amber = C.ButtonOrange.Mix(C.WoodDarkTop, 0.35f);
         private static readonly Rgba Honey = C.MedalGold.Lighten(0.3f);
         private static readonly Rgba Tin = C.MedalSilver;
-        private static readonly Rgba TinDark = C.TileStoneEdge;
         private static readonly Rgba CanBlue = C.ButtonBlue;
         private static readonly Rgba YarnPink = C.LotusFill.Lighten(0.12f);
         private static readonly Rgba BootYellow = C.MedalGold;
         private static readonly Rgba BoulderStone = C.TileStone.Mix(C.StoneMoss, 0.2f);
-        private static readonly Rgba BoulderEdge = C.TileStoneEdge.Darken(0.32f);
-        private static readonly Rgba RiverStone = C.TileStone.Mix(C.StoneLine, 0.12f);
+        private static readonly Rgba RiverStone = C.TileStone;
         private static readonly Rgba BrickRed = C.BadgeHard.Mix(C.WoodDark, 0.42f);
 
         // ---- Debris ----
@@ -328,8 +359,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A material's debris colours: its body, its accent and its light (dust, a clank's ring, a puff).</summary>
         private static (Rgba Body, Rgba Accent, Rgba Light) DebrisColors(PhysicsItemKind kind) => kind switch
         {
-            PhysicsItemKind.Jar => (C.FxGlass.Mix(C.WaterTop, 0.3f), Jam, Rgba.White),
-            PhysicsItemKind.Bottle => (DewGlass, C.ButtonBlue, Rgba.White),
+            PhysicsItemKind.Jar => (C.MinigameShardLilac.Mix(C.MinigameShardBlue, 0.4f), Jam, C.MinigameShardPink.Mix(Rgba.White, 0.4f)),
+            PhysicsItemKind.Bottle => (C.MinigameShardBlue, C.ButtonBlue, C.MinigameShardLilac.Mix(Rgba.White, 0.4f)),
             PhysicsItemKind.Cup or PhysicsItemKind.Vase => (Porcelain, C.LotusFill, Rgba.White),
             PhysicsItemKind.Plate => (Porcelain, C.GardenLeaf1, Rgba.White),
             PhysicsItemKind.Apple => (C.BadgeHard, C.CreamTop, Rgba.White),
@@ -342,27 +373,27 @@ namespace Bloomlings.Playtest.Design
             PhysicsItemKind.Ball => (C.ButtonBlue, C.MedalGold, C.CreamTop),
             PhysicsItemKind.Yarn => (YarnPink, C.LotusLine, C.LotusTip),
             PhysicsItemKind.Boot => (BootYellow, C.WoodDark, C.CreamTop),
-            PhysicsItemKind.Boulder => (BoulderStone, BoulderEdge, C.CreamFace.Mix(C.TileStone, 0.35f)),
+            PhysicsItemKind.Boulder => (BoulderStone, SlingshotPhysicsMatcaps.Deepen(BoulderStone, 0.8f, 0.1f), C.CreamFace.Mix(C.TileStone, 0.35f)),
             PhysicsItemKind.Stone => (RiverStone, C.TileStoneEdge, C.CreamFace.Mix(C.TileStone, 0.35f)),
             PhysicsItemKind.Brick => (BrickRed, C.CreamLip.Mix(C.StoneTop, 0.5f), C.CreamFace.Mix(BrickRed, 0.3f)),
             _ => (C.StoneFace, C.StoneLip, C.CreamFace),
         };
 
-        /// <summary>A piece's rim: darker than its colour, so light pieces read on the page's cream.</summary>
+        /// <summary>
+        /// A piece's rim (the owner's request of 2026-12-15: no dark outline): glass a lit, lighter rim of its own pastel; every
+        /// other piece its own hue a little darker and more saturated, never ink.
+        /// </summary>
         private static Rgba Outline(PhysicsItemKind kind, Rgba color) => kind switch
         {
-            PhysicsItemKind.Jar when !color.Equals(Jam) => GlassEdge,
-            PhysicsItemKind.Bottle => DewEdge,
-            PhysicsItemKind.Cup or PhysicsItemKind.Plate or PhysicsItemKind.Vase => PorcelainEdge,
-            PhysicsItemKind.Can => TinDark.Darken(0.2f),
-            PhysicsItemKind.WateringCan when color.Equals(Rgba.White) => TinDark.Darken(0.2f),
-            PhysicsItemKind.Apple when color.Equals(C.CreamTop) => C.BadgeHard,
-            PhysicsItemKind.Ball or PhysicsItemKind.Boot when color.Equals(C.CreamTop) => C.CreamLip,
-            PhysicsItemKind.Yarn when color.Equals(C.LotusTip) => C.LotusFill,
-            _ => color.Darken(0.35f),
+            PhysicsItemKind.Jar or PhysicsItemKind.Bottle when !color.Equals(Jam) => SlingshotPhysicsMatcaps.Tone(color, 1.12f, -0.15f),
+            _ => SlingshotPhysicsMatcaps.Deepen(color, 0.82f, 0.10f),
         };
 
         /// <summary>A twinkle (two crossed lines) or, with no height, one ray along <paramref name="turn"/>.</summary>
+        [ThreadStatic]
+        private static float[]? s_star;
+
+        /// <summary>A sparkle: a soft glow and a thin four-point star over it (long along its turn, shorter across).</summary>
         private static void Spark(IPainter p, float x, float y, float length, float across, float turn, float line, Rgba color, Rgba rim)
         {
             if (length < 1f)
@@ -372,17 +403,19 @@ namespace Bloomlings.Playtest.Design
 
             double a = turn * Math.PI / 180.0;
             float ux = (float)Math.Cos(a), uy = (float)Math.Sin(a);
-            float half = length / 2f;
-            float t = Math.Max(1.5f, line * 1.2f);
-            p.Line(x - (ux * half), y - (uy * half), x + (ux * half), y + (uy * half), t + line, rim);
-            p.Line(x - (ux * half), y - (uy * half), x + (ux * half), y + (uy * half), t, color);
-            if (across >= 1f)
-            {
-                float side = across / 2f;
-                p.Line(x + (uy * side), y - (ux * side), x - (uy * side), y + (ux * side), t + line, rim);
-                p.Line(x + (uy * side), y - (ux * side), x - (uy * side), y + (ux * side), t, color);
-                p.FillCircle(x, y, t * 1.1f, color);
-            }
+            float half = length / 2f, side = Math.Max(half * 0.55f, across / 2f), waist = Math.Max(0.8f, Math.Min(half, side) * 0.14f);
+            SoftBlob(p, x, y, half * 0.75f, half * 0.75f, Rgba.White, 0.45f * color.A / 255f);
+            float[] star = s_star ??= new float[16];
+            float wx = (ux + uy) * 0.7071f * waist, wy = (uy - ux) * 0.7071f * waist;
+            (star[0], star[1]) = (x + (ux * half), y + (uy * half));
+            (star[2], star[3]) = (x + wx, y + wy);
+            (star[4], star[5]) = (x - (uy * side), y + (ux * side));
+            (star[6], star[7]) = (x - wy, y + wx);
+            (star[8], star[9]) = (x - (ux * half), y - (uy * half));
+            (star[10], star[11]) = (x - wx, y - wy);
+            (star[12], star[13]) = (x + (uy * side), y - (ux * side));
+            (star[14], star[15]) = (x + wy, y - wx);
+            p.FillPolygon(star, 0, 8, color);
         }
 
         /// <summary>A loose thread <paramref name="size"/> long lying on the ground: a soft wave ending in a small loop.</summary>

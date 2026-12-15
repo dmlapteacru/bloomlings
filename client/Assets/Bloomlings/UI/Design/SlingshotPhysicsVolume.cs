@@ -9,13 +9,16 @@ namespace Bloomlings.Client.UI.Design
     /// "volumetric shapes" of 2026-12-14): its kind, its span (a plank's or a slab's width; 0 for the others), the middle of
     /// its box in world cells (<see cref="PhysicsView"/>), its turn, the hits it took (a cracking item shows its crack after
     /// the first), how often the acorn struck it (tin's dents, rubber's squash line), its flash after a hit (0–1), its
-    /// alpha, and which of its kind's designs it wears (the owner's pictures on it, <see cref="IVolumePictures"/>; 0 the
-    /// look's own).
+    /// alpha, which of its kind's designs it wears (the owner's pictures on it, <see cref="IVolumePictures"/>; 0 the
+    /// look's own), its stable id (the physics' piece id: its surface's detail and its marks keep their place whatever else
+    /// pops; −1 its place in the order added) and whether it is moving (a moving item casts no contact shadow).
     /// </summary>
     public readonly struct VolumeItem
     {
-        public VolumeItem(PhysicsItemKind kind, float x, float y, float z, PhysicsRotation rotation, float span = 0f, int damage = 0, int struck = 0, float flash = 0f, float alpha = 1f, int design = 0)
+        public VolumeItem(PhysicsItemKind kind, float x, float y, float z, PhysicsRotation rotation, float span = 0f, int damage = 0, int struck = 0, float flash = 0f, float alpha = 1f, int design = 0, int id = -1, bool moving = false)
         {
+            Id = id;
+            Moving = moving;
             Design = design;
             Kind = kind;
             X = x;
@@ -52,42 +55,63 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Which of its kind's designs it wears (0 the look's own): the same piece keeps its design however it turns.</summary>
         public int Design { get; }
 
+        /// <summary>The piece's stable id (the physics' <c>PhysicsItem.Id</c>), or −1: then its place in the order added stands in.</summary>
+        public int Id { get; }
+
+        /// <summary>Whether it is moving (falling, tumbling, sliding): only an item at rest casts a contact shadow on what holds it.</summary>
+        public bool Moving { get; }
+
         /// <summary>An item set down in a stage pose, its foot on a surface at height <paramref name="floor"/>, its middle at (x, z).</summary>
-        public static VolumeItem Resting(PhysicsItemKind kind, PhysicsPose pose, float x, float z, float floor = 0f, float span = 0f, int design = 0)
+        public static VolumeItem Resting(PhysicsItemKind kind, PhysicsPose pose, float x, float z, float floor = 0f, float span = 0f, int design = 0, int id = -1)
         {
             (_, float height, _) = PhysicsVolumes.Posed(kind, pose, span);
-            return new VolumeItem(kind, x, floor + (height / 2f), z, PhysicsRotation.Of(pose), span, design: design);
+            return new VolumeItem(kind, x, floor + (height / 2f), z, PhysicsRotation.Of(pose), span, design: design, id: id);
         }
 
         /// <summary>The same item with another damage, strike count, flash and alpha.</summary>
         public VolumeItem With(int damage, int struck, float flash, float alpha = 1f) =>
-            new VolumeItem(Kind, X, Y, Z, Rotation, Span, damage, struck, flash, alpha, Design);
+            new VolumeItem(Kind, X, Y, Z, Rotation, Span, damage, struck, flash, alpha, Design, Id, Moving);
 
         /// <summary>The same item in another of its kind's designs.</summary>
-        public VolumeItem Wearing(int design) => new VolumeItem(Kind, X, Y, Z, Rotation, Span, Damage, Struck, Flash, Alpha, design);
+        public VolumeItem Wearing(int design) => new VolumeItem(Kind, X, Y, Z, Rotation, Span, Damage, Struck, Flash, Alpha, design, Id, Moving);
     }
 
     /// <summary>
-    /// The colours of one solid: its sides, its top (+y in its frame), its foot, its cartoon outline, how glossy it is (0–1), and
-    /// for a faceted rock the colour of the facets whose normal points up past <see cref="UpperFrom"/> in its frame (the moss).
+    /// The colours and material of one solid (the owner's request of 2026-12-15: lit smoothly by its family's light pictures,
+    /// <see cref="SlingshotPhysicsMatcaps"/>, with no dark outline): its family (<see cref="VolumeFamily"/>), its sides', top's
+    /// (+y in its frame) and foot's albedos, the top's own family and detail where they differ (moss over stone), the detail
+    /// picture laid over its surface (pits, grain, pores, flecks), the rounding of its edges (a share of its short side; below 0
+    /// its family's), and for a rock the colour of the cap over its top past <see cref="UpperFrom"/> in its frame (the moss).
     /// </summary>
     public readonly struct VolumeSkin
     {
-        public VolumeSkin(Rgba side, Rgba top, Rgba foot, Rgba outline, float gloss = 0f)
-            : this(side, top, foot, outline, gloss, top, 2f)
+        public VolumeSkin(VolumeFamily family, Rgba side, Rgba top, Rgba foot, string? detail = null, float round = -1f, Rgba? upper = null, float upperFrom = 2f, VolumeFamily? topFamily = null, string? topDetail = null, VolumeTurn turn = VolumeTurn.None)
         {
-        }
-
-        public VolumeSkin(Rgba side, Rgba top, Rgba foot, Rgba outline, float gloss, Rgba upper, float upperFrom)
-        {
+            Turn = turn;
+            Family = family;
             Side = side;
             Top = top;
             Foot = foot;
-            Outline = outline;
-            Gloss = gloss;
-            Upper = upper;
+            Detail = detail;
+            Round = round;
+            Upper = upper ?? top;
             UpperFrom = upperFrom;
+            TopFamily = topFamily ?? family;
+            TopDetail = topDetail ?? detail;
         }
+
+        /// <summary>A skin of one family, its top and foot the side's unless given.</summary>
+        public static VolumeSkin Of(VolumeFamily family, Rgba side, Rgba? top = null, Rgba? foot = null, string? detail = null, float round = -1f, Rgba? upper = null, float upperFrom = 2f, VolumeFamily? topFamily = null, string? topDetail = null, VolumeTurn turn = VolumeTurn.None) =>
+            new VolumeSkin(family, side, top ?? side, foot ?? side, detail, round, upper, upperFrom, topFamily, topDetail, turn);
+
+        /// <summary>How a round part's side is turned inside its collider (a keg's bulge, a jar's shoulder; none: straight).</summary>
+        public VolumeTurn Turn { get; }
+
+        /// <summary>The material family: its light picture and its edge.</summary>
+        public VolumeFamily Family { get; }
+
+        /// <summary>The top's family where it differs (moss over stone), else the side's.</summary>
+        public VolumeFamily TopFamily { get; }
 
         public Rgba Side { get; }
 
@@ -95,13 +119,39 @@ namespace Bloomlings.Client.UI.Design
 
         public Rgba Foot { get; }
 
-        public Rgba Outline { get; }
+        /// <summary>The detail picture over the body in its surface cells (<see cref="SlingshotPhysicsMatcaps.Detail"/>), or null.</summary>
+        public string? Detail { get; }
 
-        public float Gloss { get; }
+        /// <summary>The top's own detail (moss clumps over a stone's pits), else the side's.</summary>
+        public string? TopDetail { get; }
 
+        /// <summary>The rounded edges' radius as a share of the short side (below 0: the family's).</summary>
+        public float Round { get; }
+
+        /// <summary>A rock's cap colour over its top (the moss).</summary>
         public Rgba Upper { get; }
 
+        /// <summary>From which height of a rock's unit frame its cap starts (above 1: none).</summary>
         public float UpperFrom { get; }
+
+        /// <summary>Whether two skins draw the same (the renderer's cache).</summary>
+        public bool Same(in VolumeSkin other) =>
+            Family == other.Family && TopFamily == other.TopFamily && Turn == other.Turn && Side.Equals(other.Side) && Top.Equals(other.Top) && Foot.Equals(other.Foot)
+            && Upper.Equals(other.Upper) && UpperFrom == other.UpperFrom && Round == other.Round
+            && string.Equals(Detail, other.Detail, StringComparison.Ordinal) && string.Equals(TopDetail, other.TopDetail, StringComparison.Ordinal);
+    }
+
+    /// <summary>How a round part's side is turned, always inside its collider (<see cref="VolumeBrush.Turned"/>).</summary>
+    public enum VolumeTurn : byte
+    {
+        /// <summary>A straight side (a cylinder's or a frustum's).</summary>
+        None,
+
+        /// <summary>A keg's bulge: full in its middle, 0.86 of its radius at its ends.</summary>
+        Bulge,
+
+        /// <summary>A jar's shoulder: straight, rounding in toward its top.</summary>
+        Shoulder,
     }
 
     /// <summary>What a free solid (the table's top and legs, the acorn's parts) does with the items' blob shadows.</summary>
@@ -164,16 +214,21 @@ namespace Bloomlings.Client.UI.Design
         public float Alpha { get; }
     }
 
-    /// <summary>Where a decoration goes: under its solid (a handle on its far side) or over it (a label, a crack, a sprout).</summary>
+    /// <summary>
+    /// Where a decoration goes: under its solid (a handle on its far side), on its surface before its edge is drawn (bands,
+    /// labels, slats, grooves: the edge runs over their ends), or over it (a stalk, a sprout, a spout's rose).
+    /// </summary>
     public enum VolumeLayer
     {
         Behind,
         Front,
+        Surface,
     }
 
     /// <summary>
-    /// The recipes the renderer asks for (the playtest's <c>SlingshotPhysicsVolumeArt</c>): each part's colours, its decorations
-    /// (painted through the <see cref="VolumeBrush"/> in the part's own surface coordinates), and the blob shadows' colour.
+    /// The recipes the renderer asks for (the playtest's <c>SlingshotPhysicsVolumeArt</c>): each part's skin, its decorations
+    /// (made through the <see cref="VolumeBrush"/> on the part's own rounded surface, lit by the same light), and the soft
+    /// shadows' colour (its alpha their darkest).
     /// </summary>
     public interface IVolumeLook
     {
@@ -235,6 +290,11 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Whether any surface carries a picture.</summary>
         public bool Any => _side > 0 || _top > 0 || _foot > 0;
+
+        /// <summary>Whether two sets of pictures are the same (the renderer's cache).</summary>
+        public bool Same(in VolumePictures other) =>
+            _side == other._side && _top == other._top && _foot == other._foot && SideAspect == other.SideAspect && SideTop == other.SideTop
+            && SideBottom == other.SideBottom && CapShare == other.CapShare;
     }
 
     /// <summary>A look that puts pictures on some parts (<see cref="VolumePictures"/>); a part it gives none draws as before.</summary>
@@ -244,8 +304,8 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// How a command draws: a filled polygon, a closed outline, an open polyline (round caps and joins), a disc, a ring;
-    /// triangles of a picture (<see cref="Mesh"/>), or a place in the drawing order the page fills itself (<see cref="Anchor"/>).
+    /// How a command draws: a filled polygon, a closed stroke, an open polyline (round caps and joins), a disc, a ring;
+    /// indexed triangles of a picture (<see cref="Mesh"/>), or a place in the drawing order the page fills itself (<see cref="Anchor"/>).
     /// </summary>
     public enum VolumeOp : byte
     {
@@ -256,52 +316,67 @@ namespace Bloomlings.Client.UI.Design
         Ring,
 
         /// <summary>
-        /// Triangles of the picture <see cref="VolumeCommand.Texture"/>: <see cref="VolumeCommand.Count"/> vertices (every three a
-        /// triangle) from <see cref="VolumeCommand.First"/>, their texture coordinates at the same indices of
-        /// <see cref="VolumeDrawList.Texels"/> (0–1 across the picture, down from its top). Its colour is the surface's own under
-        /// the picture (drawn before it), its alpha the picture's.
+        /// Indexed triangles of the picture <see cref="VolumeCommand.Texture"/> (<see cref="SlingshotPhysicsMatcaps.Get"/>):
+        /// <see cref="VolumeCommand.IndexCount"/> indices of <see cref="VolumeDrawList.Indices"/> from
+        /// <see cref="VolumeCommand.IndexFirst"/>, every three a triangle, each a vertex number from <see cref="VolumeCommand.First"/>
+        /// (<see cref="VolumeCommand.Count"/> vertices); their picture coordinates at the same indices of
+        /// <see cref="VolumeDrawList.Texels"/> and, with <see cref="VolumeCommand.VertexAlpha"/>, their alphas in
+        /// <see cref="VolumeDrawList.Alphas"/>. Its colour's alpha is the mesh's.
         /// </summary>
         Mesh,
 
         /// <summary>No drawing: where a solid added by <see cref="VolumeRenderer.AddAnchor"/> falls in the order (its tag in
         /// <see cref="VolumeCommand.Part"/>), for the page to draw its own there (a break's pieces).</summary>
         Anchor,
+
+        /// <summary>No drawing: a solid's closed hull (its silhouette, for taps and the tests) where its edge is a mesh.</summary>
+        Path,
     }
 
     /// <summary>What a command is, for the tests and the painter's bookkeeping.</summary>
     public enum VolumeRole : byte
     {
         Shadow,
+
+        /// <summary>The solid's silhouette, the hull a tap is tested against: a <see cref="VolumeOp.Path"/> (its edge a mesh), or a closed stroke or a ring in its own hue (glossy things' faint rim, yarn's halo).</summary>
         Outline,
+
+        /// <summary>The anti-aliased hull under a solid's mesh (its own colour at its rim), so the mesh's unsmoothed border sits on its own colour.</summary>
         Base,
         Face,
         Cap,
-        Crease,
         Decal,
+
+        /// <summary>The light laid over one of the owner's pictures.</summary>
         Shading,
         Gloss,
         Flash,
 
-        /// <summary>A thin line in the outline's colour along a pictured solid's silhouette, over its pictures' unsmoothed edges.</summary>
-        Seal,
-
         /// <summary>A place in the order (<see cref="VolumeOp.Anchor"/>).</summary>
         Anchor,
+
+        /// <summary>A detail picture over a body (pits, grain) in its surface cells.</summary>
+        Detail,
+
+        /// <summary>A soft contact shadow of an item at rest on what holds it (drawn right after that solid): round its foot on a flat top, a small touch on a round one.</summary>
+        Contact,
+
+        /// <summary>The edge strip round a silhouette in the surface's own shaded hue (a mesh), and the edge of a region in another colour (a ball's yellow half).</summary>
+        Edge,
     }
 
     /// <summary>
     /// One drawing command in view-plane cells (U to the right, V up; <see cref="VolumeViewport"/> maps them to pixels): its
     /// points (<see cref="First"/>, <see cref="Count"/> pairs of <see cref="VolumeDrawList.Points"/>; a disc's or a ring's centre is
-    /// its one point), its colour (the item's alpha already in it), a stroke's width and a disc's radius; the solid it belongs
-    /// to (its place in the drawing order, the item's index in the order added or −1 for a free solid, the part or the solid's
-    /// tag) and, for a face or a cap, which one (a box's 0–5: −x, +x, −y, +y, −z, +z; a roof's 0–4: front, back, left, right,
-    /// foot; a cylinder's caps 2 and 3, as a box's −y and +y) and a mesh's picture.
+    /// its one point; a mesh's vertices), its colour (the item's alpha already in it), a stroke's width and a disc's radius; the
+    /// solid it belongs to (its place in the drawing order, the item's index in the order added or −1 for a free solid, the part
+    /// or the solid's tag) and, for a face or a cap, which one (a box's 0–5: −x, +x, −y, +y, −z, +z; a cylinder's caps 2 and 3);
+    /// a mesh's picture and its triangles.
     /// </summary>
     public readonly struct VolumeCommand
     {
-        public VolumeCommand(VolumeOp op, VolumeRole role, int face, int node, int item, int part, int first, int count, float width, float radius, Rgba color, int texture = -1)
+        public VolumeCommand(VolumeOp op, VolumeRole role, int face, int node, int item, int part, int first, int count, float width, float radius, Rgba color, int texture = -1, int indexFirst = 0, int indexCount = 0, bool vertexAlpha = false)
         {
-            Texture = texture;
             Op = op;
             Role = role;
             Face = face;
@@ -313,6 +388,10 @@ namespace Bloomlings.Client.UI.Design
             Width = width;
             Radius = radius;
             Color = color;
+            Texture = texture;
+            IndexFirst = indexFirst;
+            IndexCount = indexCount;
+            VertexAlpha = vertexAlpha;
         }
 
         public VolumeOp Op { get; }
@@ -337,8 +416,20 @@ namespace Bloomlings.Client.UI.Design
 
         public Rgba Color { get; }
 
-        /// <summary>A <see cref="VolumeOp.Mesh"/>'s picture id (<see cref="VolumePictures"/>), else −1.</summary>
+        /// <summary>A <see cref="VolumeOp.Mesh"/>'s picture (<see cref="SlingshotPhysicsMatcaps.Get"/>), else −1.</summary>
         public int Texture { get; }
+
+        /// <summary>A mesh's triangles: <see cref="IndexCount"/> indices from <see cref="IndexFirst"/> of <see cref="VolumeDrawList.Indices"/>.</summary>
+        public int IndexFirst { get; }
+
+        public int IndexCount { get; }
+
+        /// <summary>Whether a mesh's vertices carry their own alphas (<see cref="VolumeDrawList.Alphas"/>: a feathered skirt fades to 0).</summary>
+        public bool VertexAlpha { get; }
+
+        /// <summary>The same command moved in its list (a cached solid's replayed at another place in the order).</summary>
+        internal VolumeCommand Moved(int node, int pointShift, int indexShift) =>
+            new VolumeCommand(Op, Role, Face, node, Item, Part, First + pointShift, Count, Width, Radius, Color, Texture, IndexFirst + indexShift, IndexCount, VertexAlpha);
     }
 
     /// <summary>The renderer's output, reused frame to frame: the commands in drawing order (far to near) over one point buffer.</summary>
@@ -346,15 +437,25 @@ namespace Bloomlings.Client.UI.Design
     {
         private float[] _points = new float[8192];
         private float[] _texels = new float[8192];
+        private byte[] _alphas = new byte[4096];
+        private ushort[] _indices = new ushort[16384];
         private VolumeCommand[] _commands = new VolumeCommand[1024];
 
         /// <summary>The points, U then V, two floats a point.</summary>
         public float[] Points => _points;
 
-        /// <summary>The texture coordinates of a mesh's points, at their points' indices (two floats a point; others unused).</summary>
+        /// <summary>The picture coordinates of a mesh's vertices, at their points' indices (two floats a point; others unused).</summary>
         public float[] Texels => _texels;
 
+        /// <summary>A mesh vertex's alpha (0–255 at its point's index; a feathered skirt's 0), for <see cref="VolumeCommand.VertexAlpha"/>.</summary>
+        public byte[] Alphas => _alphas;
+
+        /// <summary>The meshes' triangles: vertex numbers counted from each mesh's first point.</summary>
+        public ushort[] Indices => _indices;
+
         public int PointCount { get; private set; }
+
+        public int IndexTotal { get; private set; }
 
         public int Count { get; private set; }
 
@@ -431,6 +532,7 @@ namespace Bloomlings.Client.UI.Design
         internal void Clear()
         {
             PointCount = 0;
+            IndexTotal = 0;
             Count = 0;
             Kinds = 0;
             Tags = 0;
@@ -448,36 +550,145 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        internal int Point(float u, float v)
+        private void Room(int points)
         {
-            if ((PointCount + 1) * 2 > _points.Length)
+            if (points * 2 <= _points.Length)
             {
-                Array.Resize(ref _points, _points.Length * 2);
-                Array.Resize(ref _texels, _points.Length);
+                return;
             }
 
+            int size = _points.Length;
+            while (size < points * 2)
+            {
+                size *= 2;
+            }
+
+            Array.Resize(ref _points, size);
+            Array.Resize(ref _texels, size);
+            Array.Resize(ref _alphas, size / 2);
+        }
+
+        internal int Point(float u, float v)
+        {
+            Room(PointCount + 1);
             _points[PointCount * 2] = u;
             _points[(PointCount * 2) + 1] = v;
+            _alphas[PointCount] = 255;
             return PointCount++;
         }
 
-        /// <summary>A mesh's point with its texture coordinates (s across the picture, t down it).</summary>
-        internal int Point(float u, float v, float s, float t)
+        /// <summary>A mesh's vertex with its picture coordinates (s across the picture, t down it) and its alpha.</summary>
+        internal int Point(float u, float v, float s, float t, byte alpha = 255)
         {
             int index = Point(u, v);
             _texels[index * 2] = s;
             _texels[(index * 2) + 1] = t;
+            _alphas[index] = alpha;
             return index;
         }
 
+        internal void Index(int vertex)
+        {
+            if (IndexTotal == _indices.Length)
+            {
+                Array.Resize(ref _indices, _indices.Length * 2);
+            }
+
+            _indices[IndexTotal++] = (ushort)vertex;
+        }
+
+        /// <summary>
+        /// Adds a command; a mesh right after one of the same solid, picture, role, colour and alphas whose points and triangles
+        /// it continues joins it (one painter call: a keg's staves, a crate's slats of one colour).
+        /// </summary>
         internal void Add(in VolumeCommand command)
         {
+            if (command.Op == VolumeOp.Mesh && Count > 0)
+            {
+                VolumeCommand last = _commands[Count - 1];
+                if (last.Op == VolumeOp.Mesh && last.Texture == command.Texture && last.Role == command.Role && last.Node == command.Node
+                    && last.Item == command.Item && last.Part == command.Part && last.Face == command.Face && last.VertexAlpha == command.VertexAlpha
+                    && last.Color.Equals(command.Color) && last.First + last.Count == command.First && last.IndexFirst + last.IndexCount == command.IndexFirst
+                    && last.Count + command.Count <= ushort.MaxValue)
+                {
+                    for (int i = command.IndexFirst; i < command.IndexFirst + command.IndexCount; i++)
+                    {
+                        _indices[i] = (ushort)(_indices[i] + last.Count);
+                    }
+
+                    _commands[Count - 1] = new VolumeCommand(VolumeOp.Mesh, last.Role, last.Face, last.Node, last.Item, last.Part, last.First, last.Count + command.Count, last.Width, last.Radius, last.Color, last.Texture, last.IndexFirst, last.IndexCount + command.IndexCount, last.VertexAlpha);
+                    return;
+                }
+            }
+
             if (Count == _commands.Length)
             {
                 Array.Resize(ref _commands, _commands.Length * 2);
             }
 
             _commands[Count++] = command;
+        }
+
+        /// <summary>Copies a run of the list (points, texels, alphas, indices and commands from the given starts) into a cache entry.</summary>
+        internal void CopyOut(int point, int index, int command, ref float[] points, ref float[] texels, ref byte[] alphas, ref ushort[] indices, ref VolumeCommand[] commands)
+        {
+            int np = PointCount - point, ni = IndexTotal - index, nc = Count - command;
+            Fit(ref points, np * 2);
+            Fit(ref texels, np * 2);
+            Fit(ref alphas, np);
+            Fit(ref indices, ni);
+            Fit(ref commands, nc);
+            Array.Copy(_points, point * 2, points, 0, np * 2);
+            Array.Copy(_texels, point * 2, texels, 0, np * 2);
+            Array.Copy(_alphas, point, alphas, 0, np);
+            Array.Copy(_indices, index, indices, 0, ni);
+            Array.Copy(_commands, command, commands, 0, nc);
+        }
+
+        /// <summary>
+        /// Appends a cached run (as <see cref="CopyOut"/> stored it from <paramref name="fromPoint"/> and <paramref name="fromIndex"/>)
+        /// at <paramref name="node"/>'s place, its points shifted by (<paramref name="du"/>, <paramref name="dv"/>).
+        /// </summary>
+        internal void Append(int node, int fromPoint, int fromIndex, float[] points, float[] texels, byte[] alphas, int np, ushort[] indices, int ni, VolumeCommand[] commands, int nc, float du = 0f, float dv = 0f)
+        {
+            Room(PointCount + np);
+            if (du == 0f && dv == 0f)
+            {
+                Array.Copy(points, 0, _points, PointCount * 2, np * 2);
+            }
+            else
+            {
+                int at = PointCount * 2;
+                for (int i = 0; i < np * 2; i += 2)
+                {
+                    _points[at + i] = points[i] + du;
+                    _points[at + i + 1] = points[i + 1] + dv;
+                }
+            }
+
+            Array.Copy(texels, 0, _texels, PointCount * 2, np * 2);
+            Array.Copy(alphas, 0, _alphas, PointCount, np);
+            while (IndexTotal + ni > _indices.Length)
+            {
+                Array.Resize(ref _indices, _indices.Length * 2);
+            }
+
+            Array.Copy(indices, 0, _indices, IndexTotal, ni);
+            int pointShift = PointCount - fromPoint, indexShift = IndexTotal - fromIndex;
+            PointCount += np;
+            IndexTotal += ni;
+            for (int c = 0; c < nc; c++)
+            {
+                Add(commands[c].Moved(node, pointShift, indexShift));
+            }
+        }
+
+        private static void Fit<T>(ref T[] array, int length)
+        {
+            if (array.Length < length)
+            {
+                Array.Resize(ref array, Math.Max(length, array.Length * 2));
+            }
         }
     }
 
@@ -515,25 +726,22 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The shared numbers of the volumes' look: the one light (from the upper left, a little toward the viewer), the toon steps
-    /// a face's colour takes from it, and the line widths, in view-plane cells.
+    /// The shared numbers of the volumes' look: the one light (from the upper left, a little toward the viewer), the edge's
+    /// widths, the round solids' segments, in view-plane cells.
     /// </summary>
     public static class SlingshotPhysicsVolume
     {
-        /// <summary>The sides of a cylinder, a frustum and a disc (enough to look round), and the facets of a rock.</summary>
-        public const int Segments = 20, RockStacks = 5, RockSlices = 8;
+        /// <summary>The segments round a cylinder, a frustum and a cap.</summary>
+        public const int Segments = 24;
 
-        /// <summary>The cartoon outline round each solid's silhouette, and the thin crease between its faces (cells).</summary>
-        public const float OutlineWidth = 0.042f, CreaseWidth = 0.014f;
-
-        /// <summary>The seal along a pictured solid's silhouette (<see cref="VolumeRole.Seal"/>), cells: about two pixels on a phone.</summary>
-        public const float SealWidth = 0.012f;
+        /// <summary>
+        /// The edge round a solid's silhouette in its own darker hue (the owner's reference: 2–4 pixels on a phone, no dark
+        /// outline): its run on the side toward the light, and the wider, darker run on the side away from it (cells).
+        /// </summary>
+        public const float EdgeWidth = 0.018f, AwayWidth = 0.026f;
 
         /// <summary>How far two solids may sink into each other and still count as touching (the physics' contact slop and more).</summary>
         public const float Touch = 0.03f;
-
-        /// <summary>The toon steps of the light: a face's light is rounded to an eighth.</summary>
-        public const float Steps = 8f;
 
         /// <summary>The light's direction (toward it), a unit vector.</summary>
         public static readonly float LightX, LightY, LightZ;
@@ -555,39 +763,27 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Whether a world normal faces the viewer (<see cref="PhysicsView.Direction"/>).</summary>
         public static bool Facing(float nx, float ny, float nz) => (ny * -Sin) + (nz * Cos) < -1e-4f;
 
-        /// <summary>
-        /// A colour lit by <paramref name="light"/> (0–1), in toon steps: a face facing the viewer square on (about 0.5) shows
-        /// the colour itself, brighter toward the light, darker away from it.
-        /// </summary>
-        public static Rgba Tone(Rgba color, float light)
+        /// <summary>A world normal in view space (x right, y up, z toward the viewer).</summary>
+        public static void ToView(float nx, float ny, float nz, out float vx, out float vy, out float vz)
         {
-            float t = (float)Math.Round(Math.Max(0f, Math.Min(1f, light)) * Steps) / Steps;
-            return t >= 0.5f ? color.Lighten((t - 0.5f) * 0.7f) : color.Darken((0.5f - t) * 0.62f);
-        }
-
-        /// <summary>A colour on a face with the world normal (nx, ny, nz).</summary>
-        public static Rgba Shade(Rgba color, float nx, float ny, float nz) => Tone(color, Light(nx, ny, nz));
-
-        /// <summary>
-        /// The light laid over a picture on a face lit by <paramref name="light"/>: white at (t − 0.5) · 0.7 or black at
-        /// (0.5 − t) · 0.62 of the toon step t, so any colour under it shows as <see cref="Tone"/> makes it (none at t = 0.5).
-        /// </summary>
-        public static Rgba Overlay(float light)
-        {
-            float t = (float)Math.Round(Math.Max(0f, Math.Min(1f, light)) * Steps) / Steps;
-            return t >= 0.5f ? Rgba.White.WithAlpha((t - 0.5f) * 0.7f) : Rgba.Black.WithAlpha((0.5f - t) * 0.62f);
+            vx = nx;
+            vy = (ny * Cos) + (nz * Sin);
+            vz = (ny * Sin) - (nz * Cos);
         }
     }
 
     /// <summary>
-    /// Draws Slingshot+'s world as flat polygons of simple shaded volumes from the one fixed viewpoint (<see cref="PhysicsView"/>,
-    /// a parallel projection): each item's solids (<see cref="PhysicsVolumes.Parts"/>, the physics' colliders) turned and placed,
-    /// their faces culled and flat shaded in toon steps, a darker outline round each solid's silhouette and thin creases
-    /// between its faces, gloss, the look's decorations, a flash; ordered far to near between solids (a separating plane
+    /// Draws Slingshot+'s world as flat 2D triangles and polygons of shaded volumes from the one fixed viewpoint
+    /// (<see cref="PhysicsView"/>, a parallel projection; the owner's request of 2026-12-15): each item's solids
+    /// (<see cref="PhysicsVolumes.Parts"/>, the physics' colliders) as rounded meshes inside them (<see cref="VolumeBrush"/>),
+    /// turned and placed, culled, lit smoothly through their family's light pictures (<see cref="SlingshotPhysicsMatcaps"/>), a
+    /// detail picture over their surface, the look's decorations on the same surface in the same light, a thin edge of their
+    /// own hue round their silhouette (no dark outline), a flash; ordered far to near between solids (a separating plane
     /// between two solids that overlap on the page decides which is in front; solids sunk into each other go by the way they
-    /// sink least into each other; a cycle is broken on the cycle), and the items' blob shadows on the table's top. Reuse one
-    /// renderer: <see cref="Begin"/>, add the items and solids, then <see cref="Build"/> gives the <see cref="VolumeDrawList"/>,
-    /// which the page paints. Engine-free.
+    /// sink least into each other; a cycle is broken on the cycle), the items' soft blob shadows on the table's top and a soft
+    /// contact shadow under an item resting on another. A solid drawn the same as last frame (a resting item) is copied from
+    /// last frame's output instead of being built again. Reuse one renderer: <see cref="Begin"/>, add the items and solids,
+    /// then <see cref="Build"/> gives the <see cref="VolumeDrawList"/>, which the page paints. Engine-free.
     /// </summary>
     public sealed class VolumeRenderer
     {
@@ -609,6 +805,7 @@ namespace Bloomlings.Client.UI.Design
         private int _sccNext, _sccTop, _sccCount;
         private float[] _itemBounds = new float[32 * 6];
         private int _edges;
+        private readonly VolumeMeshCache _cache = new VolumeMeshCache();
 
         public VolumeRenderer(IVolumeLook look)
         {
@@ -616,6 +813,12 @@ namespace Bloomlings.Client.UI.Design
             _pictures = look as IVolumePictures;
             _brush = new VolumeBrush(_list);
         }
+
+        /// <summary>Whether a solid drawn as last frame is copied from last frame's output (on by default; the tests compare both ways).</summary>
+        public bool Caches { get; set; } = true;
+
+        /// <summary>How many solids the last build copied from the frame before.</summary>
+        public int Reused { get; private set; }
 
         public int ItemCount { get; private set; }
 
@@ -650,6 +853,7 @@ namespace Bloomlings.Client.UI.Design
                 ref Node node = ref NewNode();
                 Place(ref node, parts[p], item.X, item.Y, item.Z, item.Rotation);
                 node.Item = ItemCount;
+                node.Seed = item.Id >= 0 ? item.Id : ItemCount;
                 node.Part = p;
                 node.Tag = -1;
                 node.Shadow = VolumeShadow.Casts;
@@ -674,6 +878,7 @@ namespace Bloomlings.Client.UI.Design
             ref Node node = ref NewNode();
             Place(ref node, parts[0], item.X, item.Y, item.Z, item.Rotation);
             node.Item = -1;
+            node.Seed = -1;
             node.Part = -1;
             node.Tag = tag;
             node.Shadow = VolumeShadow.None;
@@ -723,6 +928,7 @@ namespace Bloomlings.Client.UI.Design
             ref Node node = ref NewNode();
             node.Set(solid.Shape, solid.X, solid.Y, solid.Z, solid.Width, solid.Height, solid.Depth, solid.Foot, solid.Rotation);
             node.Item = -1;
+            node.Seed = -1;
             node.Part = SolidCount;
             node.Tag = solid.Tag;
             node.Shadow = solid.Shadow;
@@ -743,7 +949,8 @@ namespace Bloomlings.Client.UI.Design
 
             ItemBounds();
             _edges = 0;
-            float margin = SlingshotPhysicsVolume.OutlineWidth * 2f;
+            Reused = 0;
+            float margin = SlingshotPhysicsVolume.AwayWidth * 2f;
             for (int i = 0; i < n; i++)
             {
                 for (int j = i + 1; j < n; j++)
@@ -768,6 +975,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Sort(n);
+            Supports();
             for (int k = 0; k < n; k++)
             {
                 int index = _order[k];
@@ -778,47 +986,64 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                _brush.Bind(ref node, k);
                 _list.Note(node.Item, node.Item >= 0 ? (int)_items[node.Item].Kind : 0, node.Tag);
-                if (node.Item >= 0)
+                if (Caches && _cache.Replay(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, k))
                 {
-                    VolumeItem item = _items[node.Item];
-                    _look.Decorate(_brush, item, node.Part, VolumeLayer.Behind);
-                    _brush.Body();
-                    _look.Decorate(_brush, item, node.Part, VolumeLayer.Front);
+                    Reused++;
                 }
                 else
                 {
-                    _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Behind);
-                    _brush.Body();
-                    _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Front);
+                    int point = _list.PointCount, indices = _list.IndexTotal, commands = _list.Count;
+                    Draw(ref node, k);
+                    if (Caches)
+                    {
+                        _cache.Store(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, point, indices, commands);
+                    }
                 }
 
-                _brush.Finish();
                 if ((node.Shadow & VolumeShadow.Catches) != 0)
                 {
                     Shadows(ref node, k);
+                }
+
+                // The contact shadows on this solid of the items resting on it, straight after it (never over what is farther).
+                for (int c = 0; c < _contactCount; c++)
+                {
+                    if (_contacts[c].Support == index)
+                    {
+                        ContactShadow(in _contacts[c], k);
+                    }
                 }
             }
 
             return _list;
         }
 
-        /// <summary>
-        /// After <see cref="Build"/>: each solid drawn (no anchor), far to near, bound to the brush in turn (the brush writes its
-        /// hull's points to <see cref="List"/> again): a break's cut reads their surfaces (<see cref="VolumeShards"/>).
-        /// </summary>
-        internal void EachSolid(Action<VolumeBrush> each)
+        /// <summary>One solid through the brush: its body, the look's decorations under, on and over it, its edge, its flash.</summary>
+        private void Draw(ref Node node, int k)
         {
-            for (int k = 0; k < NodeCount; k++)
+            _brush.Bind(ref node, k);
+            if (node.Item >= 0)
             {
-                ref Node node = ref _nodes[_order[k]];
-                if (!node.Ghost)
-                {
-                    _brush.Bind(ref node, k);
-                    each(_brush);
-                }
+                VolumeItem item = _items[node.Item];
+                _look.Decorate(_brush, item, node.Part, VolumeLayer.Behind);
+                _brush.Body();
+                _brush.EdgeUnder();
+                _look.Decorate(_brush, item, node.Part, VolumeLayer.Surface);
+                _brush.Edge();
+                _look.Decorate(_brush, item, node.Part, VolumeLayer.Front);
             }
+            else
+            {
+                _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Behind);
+                _brush.Body();
+                _brush.EdgeUnder();
+                _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Surface);
+                _brush.Edge();
+                _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Front);
+            }
+
+            _brush.Finish();
         }
 
         private ref Node NewNode()
@@ -1209,22 +1434,360 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 float fade = 1f - (Math.Max(0f, height) / ShadowReach);
-                float rx = (x1 - x0) * 0.5f * (0.72f + (0.28f * fade)), rz = (z1 - z0) * 0.5f * (0.72f + (0.28f * fade));
-                int first = -1;
-                const int points = 16;
-                for (int k = 0; k < points; k++)
-                {
-                    double a = k * 2.0 * Math.PI / points;
-                    float x = Math.Max(left, Math.Min(right, cx + (rx * (float)Math.Cos(a))));
-                    float z = Math.Max(front, Math.Min(back, cz + (rz * (float)Math.Sin(a))));
-                    (float u, float v, _) = PhysicsView.Project(x, top, z);
-                    int index = _list.Point(u, v);
-                    first = first < 0 ? index : first;
-                }
-
-                _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Shadow, -1, order, node.Item, node.Part, first, points, 0f, 0f, color.WithAlpha(color.A / 255f * 0.3f * fade * alpha)));
+                float grow = 1.15f + (0.3f * (1f - fade));
+                float rx = (x1 - x0) * 0.5f * grow, rz = (z1 - z0) * 0.5f * grow;
+                Blob(cx, top, cz, rx, rz, left, right, front, back, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * fade * alpha));
             }
         }
+
+        /// <summary>A soft shadow ellipse on the plane y = <paramref name="y"/> (an indexed fan over the blob picture), clamped to a rectangle.</summary>
+        private void Blob(float cx, float y, float cz, float rx, float rz, float left, float right, float front, float back, VolumeRole role, int order, int item, int part, Rgba color)
+        {
+            const int points = 24;
+            int texture = SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f));
+            (float cu, float cv, _) = PhysicsView.Project(cx, y, cz);
+            int first = _list.Point(cu, cv, 0.5f, 0.5f);
+            for (int k = 0; k < points; k++)
+            {
+                float c = BlobCos[k], sn = BlobSin[k];
+                float x = Math.Max(left, Math.Min(right, cx + (rx * c)));
+                float z = Math.Max(front, Math.Min(back, cz + (rz * sn)));
+                (float u, float v, _) = PhysicsView.Project(x, y, z);
+                _list.Point(u, v, 0.5f + (0.5f * (x - cx) / Math.Max(1e-4f, rx)), 0.5f - (0.5f * (z - cz) / Math.Max(1e-4f, rz)));
+            }
+
+            int indexFirst = _list.IndexTotal;
+            for (int k = 0; k < points; k++)
+            {
+                _list.Index(0);
+                _list.Index(1 + k);
+                _list.Index(1 + ((k + 1) % points));
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Mesh, role, -1, order, item, part, first, points + 1, 0f, 0f, color, texture, indexFirst, points * 3));
+        }
+
+        private static readonly float[] BlobCos = Ring(24, true), BlobSin = Ring(24, false);
+
+        private static float[] Ring(int count, bool cosine)
+        {
+            var values = new float[count];
+            for (int k = 0; k < count; k++)
+            {
+                double a = k * 2.0 * Math.PI / count;
+                values[k] = (float)(cosine ? Math.Cos(a) : Math.Sin(a));
+            }
+
+            return values;
+        }
+
+        /// <summary>One item at rest touching a solid of another under it: where, and how its contact shadow is drawn.</summary>
+        private struct Touching
+        {
+            public int Support, Item, Up;
+            public bool Round;
+            public float X, Y, Z, Rx, Rz, Du, Dv;
+        }
+
+        private Touching[] _contacts = new Touching[32];
+        private int _contactCount;
+
+        /// <summary>
+        /// Finds what each item at rest stands on (the owner's reference: a gentle darkening wherever things meet): a solid of
+        /// another item with a flat top turned up (a box's face, a standing round part's cap) whose top the item's foot middle is
+        /// over, touching it; or a round solid (a lying keg, a stone, a ball) the item touches from above. A moving item casts
+        /// none (it would float in the air), nor does a fading one.
+        /// </summary>
+        private void Supports()
+        {
+            _contactCount = 0;
+            for (int item = 0; item < ItemCount; item++)
+            {
+                VolumeItem it = _items[item];
+                if (it.Moving || it.Alpha <= 0.05f)
+                {
+                    continue;
+                }
+
+                int at = item * 6;
+                float x0 = _itemBounds[at], x1 = _itemBounds[at + 1], y0 = _itemBounds[at + 2], y1 = _itemBounds[at + 3], z0 = _itemBounds[at + 4], z1 = _itemBounds[at + 5];
+                float cx = (x0 + x1) / 2f, cy = (y0 + y1) / 2f, cz = (z0 + z1) / 2f;
+                int flat = -1, up = 0;
+                float flatTop = float.MinValue;
+                for (int i = 0; i < NodeCount; i++)
+                {
+                    ref Node other = ref _nodes[i];
+                    if (other.Item < 0 || other.Item == item || other.Ghost || other.Alpha <= 0.05f)
+                    {
+                        continue;
+                    }
+
+                    if (FlatTop(ref other, out int axis, out float top))
+                    {
+                        if (Math.Abs(top - y0) < 0.06f && top > flatTop && OverTop(ref other, axis, cx, cz))
+                        {
+                            flat = i;
+                            up = axis;
+                            flatTop = top;
+                        }
+
+                        continue;
+                    }
+
+                    if (other.Shape == PhysicsPartShape.Box || other.Shape == PhysicsPartShape.Roof)
+                    {
+                        continue;
+                    }
+
+                    // A round solid under it: the touch on the line from its middle (across its axis for a lying round part).
+                    float dx = cx - other.Cx, dy = cy - other.Cy, dz = cz - other.Cz;
+                    float along = 0f;
+                    if (other.Shape == PhysicsPartShape.Cylinder || other.Shape == PhysicsPartShape.Frustum)
+                    {
+                        float middle = (dx * other.Bx) + (dy * other.By) + (dz * other.Bz);
+                        dx -= middle * other.Bx;
+                        dy -= middle * other.By;
+                        dz -= middle * other.Bz;
+
+                        // The touch runs along the round part's axis where both are: seen at its end toward the viewer.
+                        float c = (other.Cx * other.Bx) + (other.Cy * other.By) + (other.Cz * other.Bz);
+                        float lo = Math.Max(ItemLow(item, other.Bx, other.By, other.Bz) - c, -0.9f * other.Hy);
+                        float hi = Math.Min(-ItemLow(item, -other.Bx, -other.By, -other.Bz) - c, 0.9f * other.Hy);
+                        if (lo > hi)
+                        {
+                            continue;
+                        }
+
+                        along = (other.By * SlingshotPhysicsVolume.Sin) - (other.Bz * SlingshotPhysicsVolume.Cos) >= 0f ? hi : lo;
+                    }
+
+                    float l = (float)Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
+                    if (l < 1e-4f || dy / l < 0.35f)
+                    {
+                        continue;
+                    }
+
+                    dx /= l;
+                    dy /= l;
+                    dz /= l;
+                    other.Extent(dx, dy, dz, out _, out float high);
+                    float low = ItemLow(item, dx, dy, dz);
+                    if (Math.Abs(low - high) > 0.05f)
+                    {
+                        continue;
+                    }
+
+                    float reach = high - ((other.Cx * dx) + (other.Cy * dy) + (other.Cz * dz));
+                    float px = other.Cx + (along * other.Bx) + (dx * reach), py = other.Cy + (along * other.By) + (dy * reach), pz = other.Cz + (along * other.Bz) + (dz * reach);
+                    float du = dx, dv = (dy * SlingshotPhysicsVolume.Cos) + (dz * SlingshotPhysicsVolume.Sin), dl = (float)Math.Sqrt((du * du) + (dv * dv));
+                    Room(ref _contacts, _contactCount + 1);
+                    _contacts[_contactCount++] = new Touching
+                    {
+                        Support = i, Item = item, Round = true, X = px, Y = py, Z = pz,
+                        Rx = Math.Min(0.16f, 0.35f * Math.Min(x1 - x0, z1 - z0) + 0.04f), Rz = 0.05f,
+                        Du = dl > 1e-4f ? du / dl : 0f, Dv = dl > 1e-4f ? dv / dl : 1f,
+                    };
+                }
+
+                if (flat >= 0)
+                {
+                    Room(ref _contacts, _contactCount + 1);
+                    _contacts[_contactCount++] = new Touching
+                    {
+                        Support = flat, Item = item, Up = up, X = cx, Y = flatTop, Z = cz,
+                        Rx = ((x1 - x0) / 2f) + ContactReach, Rz = ((z1 - z0) / 2f) + ContactReach,
+                    };
+                }
+            }
+        }
+
+        private static void Room(ref Touching[] array, int length)
+        {
+            if (array.Length < length)
+            {
+                Array.Resize(ref array, Math.Max(length, array.Length * 2));
+            }
+        }
+
+        /// <summary>An item's lowest extent along a unit axis (over all its solids).</summary>
+        private float ItemLow(int item, float nx, float ny, float nz)
+        {
+            float low = float.MaxValue;
+            for (int i = 0; i < NodeCount; i++)
+            {
+                if (_nodes[i].Item == item)
+                {
+                    _nodes[i].Extent(nx, ny, nz, out float l, out _);
+                    low = Math.Min(low, l);
+                }
+            }
+
+            return low;
+        }
+
+        /// <summary>
+        /// Whether a solid has a flat top turned up (within about 18° of level): a box's face, a standing round part's cap. Its
+        /// axis (1 + the frame's axis, negative for the axis's −side) and the top's height at its middle.
+        /// </summary>
+        private static bool FlatTop(ref Node node, out int axis, out float top)
+        {
+            axis = 0;
+            top = 0f;
+            int from = node.Shape == PhysicsPartShape.Box ? 0 : node.Shape == PhysicsPartShape.Cylinder || node.Shape == PhysicsPartShape.Frustum ? 1 : -1;
+            int to = node.Shape == PhysicsPartShape.Box ? 2 : from;
+            for (int k = Math.Max(0, from); from >= 0 && k <= to; k++)
+            {
+                float y = k == 0 ? node.Ay : k == 1 ? node.By : node.Wy;
+                if (Math.Abs(y) > 0.95f)
+                {
+                    float h = k == 0 ? node.Hx : k == 1 ? node.Hy : node.Hz;
+                    axis = y > 0f ? k + 1 : -(k + 1);
+                    top = node.Cy + (h * Math.Abs(y));
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The top face's half sizes in its own two directions (a cap's radius twice).</summary>
+        private static void TopSize(ref Node node, int axis, out int a, out int b, out float ha, out float hb, out float radius)
+        {
+            int k = Math.Abs(axis) - 1;
+            a = k == 0 ? 1 : 0;
+            b = k == 2 ? 1 : 2;
+            ha = a == 0 ? node.Hx : node.Hy;
+            hb = b == 1 ? node.Hy : node.Hz;
+            radius = 0f;
+            if (node.Shape != PhysicsPartShape.Box)
+            {
+                radius = axis > 0 ? node.Hx : node.Hx * node.Foot;
+                a = 0;
+                b = 2;
+            }
+        }
+
+        /// <summary>Whether the point (x, z) is over a solid's flat top (in its own frame).</summary>
+        private static bool OverTop(ref Node node, int axis, float x, float z)
+        {
+            TopSize(ref node, axis, out int a, out int b, out float ha, out float hb, out float radius);
+            node.Axis(a, out float ax, out _, out float az);
+            node.Axis(b, out float bx, out _, out float bz);
+            float dx = x - node.Cx, dz = z - node.Cz;
+            float p = (dx * ax) + (dz * az), q = (dx * bx) + (dz * bz);
+            return radius > 0f ? (p * p) + (q * q) <= radius * radius : Math.Abs(p) <= ha && Math.Abs(q) <= hb;
+        }
+
+        /// <summary>
+        /// An item's contact shadow on what holds it (the owner's reference: a gentle darkening of the receiver's own hue where
+        /// things meet): on a flat top a soft ellipse round its foot clamped to that top in the top's own frame; on a round solid
+        /// a small soft crescent at the touch, which the item itself covers above it.
+        /// </summary>
+        private void ContactShadow(in Touching touch, int order)
+        {
+            ref Node support = ref _nodes[touch.Support];
+            float alpha = _items[touch.Item].Alpha * Math.Min(1f, support.Alpha);
+            VolumeSkin skin = support.Skin;
+            if (touch.Round)
+            {
+                Rgba side = Shade(skin.Family, skin.Side, 0.62f);
+                (float u, float v, _) = PhysicsView.Project(touch.X, touch.Y, touch.Z);
+                ViewBlob(u, v, touch.Rx, touch.Rz, touch.Du, touch.Dv, VolumeRole.Contact, order, touch.Item, side.WithAlpha(ContactAlpha * 1.1f * alpha));
+                return;
+            }
+
+            Rgba albedo = touch.Up == 2 ? skin.Top : touch.Up == -2 ? skin.Foot : skin.Side;
+            VolumeFamily family = Math.Abs(touch.Up) == 2 ? skin.TopFamily : skin.Family;
+            if (support.Shape == PhysicsPartShape.Ellipsoid)
+            {
+                albedo = skin.Upper;
+            }
+
+            Rgba color = Shade(family, albedo, 0.6f);
+            TopBlob(ref support, touch.Up, touch.X, touch.Y, touch.Z, touch.Rx, touch.Rz, order, touch.Item, color.WithAlpha(ContactAlpha * alpha));
+        }
+
+        /// <summary>A receiver's own hue in the shade of a contact (as a multiply would give): its albedo's value times <paramref name="mul"/>, a little more saturated.</summary>
+        private static Rgba Shade(VolumeFamily family, Rgba albedo, float mul) =>
+            SlingshotPhysicsMatcaps.Deepen(albedo, mul, family == VolumeFamily.Moss ? 0.04f : 0.08f);
+
+        /// <summary>A soft ellipse on a solid's flat top: its points clamped to the top in the top's own frame, then projected.</summary>
+        private void TopBlob(ref Node node, int axis, float cx, float y, float cz, float rx, float rz, int order, int item, Rgba color)
+        {
+            const int points = 24;
+            TopSize(ref node, axis, out int a, out int b, out float ha, out float hb, out float radius);
+            node.Axis(a, out float ax, out float ay, out float az);
+            node.Axis(b, out float bx, out float by, out float bz);
+            node.Axis(Math.Abs(axis) - 1, out float ux, out float uy, out float uz);
+            float sign = axis > 0 ? 1f : -1f, h = Math.Abs(axis) == 1 ? node.Hx : Math.Abs(axis) == 2 ? node.Hy : node.Hz;
+            float ox = node.Cx + (ux * h * sign), oy = node.Cy + (uy * h * sign), oz = node.Cz + (uz * h * sign);
+            int texture = SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f));
+            int first = -1;
+            for (int k = -1; k < points; k++)
+            {
+                float x = k < 0 ? cx : cx + (rx * BlobCos[k]), z = k < 0 ? cz : cz + (rz * BlobSin[k]);
+                float p = ((x - ox) * ax) + ((z - oz) * az), q = ((x - ox) * bx) + ((z - oz) * bz);
+                if (radius > 0f)
+                {
+                    float d = (float)Math.Sqrt((p * p) + (q * q));
+                    if (d > radius)
+                    {
+                        p *= radius / d;
+                        q *= radius / d;
+                    }
+                }
+                else
+                {
+                    p = Math.Max(-ha, Math.Min(ha, p));
+                    q = Math.Max(-hb, Math.Min(hb, q));
+                }
+
+                // On the top's plane, a hair over it.
+                float wx = ox + (ax * p) + (bx * q) + (ux * sign * 0.004f), wy = oy + (ay * p) + (by * q) + (uy * sign * 0.004f), wz = oz + (az * p) + (bz * q) + (uz * sign * 0.004f);
+                (float u, float v, _) = PhysicsView.Project(wx, wy, wz);
+                float s = k < 0 ? 0.5f : 0.5f + (0.5f * (wx - cx) / Math.Max(1e-4f, rx)), t = k < 0 ? 0.5f : 0.5f - (0.5f * (wz - cz) / Math.Max(1e-4f, rz));
+                int index = _list.Point(u, v, s, t);
+                first = first < 0 ? index : first;
+            }
+
+            int indexFirst = _list.IndexTotal;
+            for (int k = 0; k < points; k++)
+            {
+                _list.Index(0);
+                _list.Index(1 + k);
+                _list.Index(1 + ((k + 1) % points));
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Contact, -1, order, item, 0, first, points + 1, 0f, 0f, color, texture, indexFirst, points * 3));
+        }
+
+        /// <summary>A soft ellipse on the page (half sizes <paramref name="ru"/> along the touch's tangent, <paramref name="rv"/> across it).</summary>
+        private void ViewBlob(float cu, float cv, float ru, float rv, float du, float dv, VolumeRole role, int order, int item, Rgba color)
+        {
+            const int points = 24;
+            int texture = SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f));
+            int first = _list.Point(cu, cv, 0.5f, 0.5f);
+            for (int k = 0; k < points; k++)
+            {
+                float c = BlobCos[k], sn = BlobSin[k];
+                // The long axis along the tangent (−dv, du), the short one along the touch's direction.
+                float u = cu + (ru * c * -dv) + (rv * sn * du), v = cv + (ru * c * du) + (rv * sn * dv);
+                _list.Point(u, v, 0.5f + (0.5f * c), 0.5f - (0.5f * sn));
+            }
+
+            int indexFirst = _list.IndexTotal;
+            for (int k = 0; k < points; k++)
+            {
+                _list.Index(0);
+                _list.Index(1 + k);
+                _list.Index(1 + ((k + 1) % points));
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Mesh, role, -1, order, item, 0, first, points + 1, 0f, 0f, color, texture, indexFirst, points * 3));
+        }
+
+        /// <summary>How far a contact shadow reaches past an item's foot (cells) and how dark it is at the foot (a multiply of the receiver's hue).</summary>
+        public const float ContactReach = 0.04f, ContactAlpha = 0.4f;
 
         /// <summary>How high over the table an item's foot may be and still cast a blob shadow on it (cells).</summary>
         public const float ShadowReach = 1.2f;
@@ -1237,6 +1800,9 @@ namespace Bloomlings.Client.UI.Design
             public float Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz;
             public float Hx, Hy, Hz, Foot;
             public int Item, Part, Tag;
+
+            /// <summary>The item's stable id (<see cref="VolumeItem.Id"/>, else its place in the order added); −1 for a free solid.</summary>
+            public int Seed;
             public VolumeShadow Shadow;
             public float Alpha, Flash;
             public VolumeSkin Skin;
@@ -1330,1782 +1896,6 @@ namespace Bloomlings.Client.UI.Design
                 Extent(1f, 0f, 0f, out MinU, out MaxU);
                 Extent(0f, SlingshotPhysicsVolume.Cos, SlingshotPhysicsVolume.Sin, out MinV, out MaxV);
                 Depth = (Cz * SlingshotPhysicsVolume.Cos) - (Cy * SlingshotPhysicsVolume.Sin);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Paints the solid being drawn and lets a look decorate it in its own surface coordinates (cells, in the solid's frame round
-    /// its middle: x to its right, y up, z away): a box's or a roof's faces, a cylinder's or a frustum's side (an angle round its
-    /// axis, 0 at +x and <see cref="Front"/> at −z, and a height) and caps, a ball's surface (directions from its middle), and
-    /// free polygons and lines in its frame. What faces away is left out or pushed to the silhouette, and what lies on a face
-    /// takes the face's light.
-    /// </summary>
-    public sealed class VolumeBrush
-    {
-        /// <summary>The angle round a cylinder of its side that faces the viewer when it stands upright.</summary>
-        public const float Front = -(float)Math.PI / 2f;
-
-        private const int N = SlingshotPhysicsVolume.Segments;
-        private const float TwoPi = (float)(2.0 * Math.PI);
-
-        private readonly VolumeDrawList _list;
-        private VolumeRenderer.Node _node;
-        private int _order;
-
-        // The solid's vertices (world) and their projections.
-        private readonly float[] _x = new float[64], _y = new float[64], _z = new float[64], _u = new float[64], _v = new float[64];
-        private int _vertices;
-
-        // A cylinder's facets: whether each faces the viewer and its light step; its visible arc.
-        private readonly bool[] _facetSeen = new bool[N];
-        private readonly int[] _facetStep = new int[N];
-        private float _arcFrom, _arcLength;
-        private readonly bool[] _faceSeen = new bool[6];
-
-        // Scratch: the hull, sorting and a polygon being built.
-        private readonly double[] _keys = new double[64];
-        private readonly int[] _index = new int[64], _hull = new int[130];
-        private readonly float[] _upperU = new float[96], _upperV = new float[96], _lowerU = new float[96], _lowerV = new float[96];
-        private readonly int[] _rock = new int[4 * SlingshotPhysicsVolume.RockStacks * SlingshotPhysicsVolume.RockSlices];
-        private readonly int[] _facetOrder = new int[SlingshotPhysicsVolume.RockStacks * SlingshotPhysicsVolume.RockSlices];
-        private readonly float[] _facetDepth = new float[SlingshotPhysicsVolume.RockStacks * SlingshotPhysicsVolume.RockSlices];
-        private int _hullFirst, _hullCount;
-
-        internal VolumeBrush(VolumeDrawList list)
-        {
-            _list = list;
-        }
-
-        public PhysicsPartShape Shape => _node.Shape;
-
-        /// <summary>The solid's full width, height and depth (a cylinder's width is its top's diameter) and a frustum's foot share.</summary>
-        public float Width => _node.Hx * 2f;
-
-        public float Height => _node.Hy * 2f;
-
-        public float Depth => _node.Hz * 2f;
-
-        public float Foot => _node.Foot;
-
-        /// <summary>The colours the solid is drawn in.</summary>
-        public VolumeSkin Skin => _node.Skin;
-
-        /// <summary>The pictures on the solid's surfaces (none on most): a look leaves out the decorations they carry.</summary>
-        public VolumePictures Pictures => _node.Pictures;
-
-        /// <summary>A cylinder's or a frustum's radius at the height <paramref name="y"/> of its frame (a sphere's radius).</summary>
-        public float Radius(float y)
-        {
-            if (_node.Shape != PhysicsPartShape.Frustum)
-            {
-                return _node.Hx;
-            }
-
-            float t = Math.Max(0f, Math.Min(1f, (y + _node.Hy) / (2f * _node.Hy)));
-            return _node.Hx * (_node.Foot + ((1f - _node.Foot) * t));
-        }
-
-        /// <summary>Whether a face shows: a box's 0–5 (−x, +x, −y, +y, −z, +z), a roof's 0–4 (front, back, left, right, foot), a cylinder's foot (2) and top (3).</summary>
-        public bool Visible(int face) => face >= 0 && face < 6 && _faceSeen[face];
-
-        /// <summary>Whether a normal in the solid's frame faces the viewer.</summary>
-        public bool Facing(float nx, float ny, float nz)
-        {
-            World(nx, ny, nz, out float x, out float y, out float z);
-            return SlingshotPhysicsVolume.Facing(x, y, z);
-        }
-
-        /// <summary>A colour on a surface with the normal (nx, ny, nz) of the solid's frame.</summary>
-        public Rgba Shade(Rgba color, float nx, float ny, float nz)
-        {
-            World(nx, ny, nz, out float x, out float y, out float z);
-            float length = (float)Math.Sqrt((x * x) + (y * y) + (z * z));
-            return length < 1e-6f ? color : SlingshotPhysicsVolume.Shade(color, x / length, y / length, z / length);
-        }
-
-        /// <summary>How far up the solid's own up points in the world (1 upright, 0 lying, −1 upside down).</summary>
-        public float Upright => _node.By;
-
-        // ---- Box and roof faces ----
-
-        /// <summary>A shape on a face (its points (a, b) turned by <paramref name="turn"/>, scaled, then put at (u, v) of the face round its middle).</summary>
-        public void Face(int face, float[] shape, int count, float u, float v, float scale, float turn, Rgba color) =>
-            FaceShape(face, shape, count, u, v, scale, turn, color, VolumeRole.Decal, shaded: true);
-
-        private void FaceShape(int face, float[] shape, int count, float u, float v, float scale, float turn, Rgba color, VolumeRole role, bool shaded)
-        {
-            if (!Visible(face))
-            {
-                return;
-            }
-
-            FaceFrame(face, out float ox, out float oy, out float oz, out float ux, out float uy, out float uz, out float vx, out float vy, out float vz, out Rgba lit, color);
-            lit = shaded ? lit : color;
-            float cos = (float)Math.Cos(turn), sin = (float)Math.Sin(turn);
-            int first = -1;
-            for (int i = 0; i < count; i++)
-            {
-                float a = shape[i * 2], b = shape[(i * 2) + 1];
-                float pu = u + (((a * cos) - (b * sin)) * scale), pv = v + (((a * sin) + (b * cos)) * scale);
-                int index = PointAt(ox + (pu * ux) + (pv * vx), oy + (pu * uy) + (pv * vy), oz + (pu * uz) + (pv * vz));
-                first = first < 0 ? index : first;
-            }
-
-            Command(VolumeOp.Fill, role, face, first, count, 0f, 0f, lit);
-        }
-
-        /// <summary>A rectangle on a face, from (u0, v0) to (u1, v1) round its middle.</summary>
-        public void FaceRect(int face, float u0, float v0, float u1, float v1, Rgba color)
-        {
-            if (!Visible(face))
-            {
-                return;
-            }
-
-            FaceFrame(face, out float ox, out float oy, out float oz, out float ux, out float uy, out float uz, out float vx, out float vy, out float vz, out Rgba lit, color);
-            int first = PointAt(ox + (u0 * ux) + (v0 * vx), oy + (u0 * uy) + (v0 * vy), oz + (u0 * uz) + (v0 * vz));
-            PointAt(ox + (u1 * ux) + (v0 * vx), oy + (u1 * uy) + (v0 * vy), oz + (u1 * uz) + (v0 * vz));
-            PointAt(ox + (u1 * ux) + (v1 * vx), oy + (u1 * uy) + (v1 * vy), oz + (u1 * uz) + (v1 * vz));
-            PointAt(ox + (u0 * ux) + (v1 * vx), oy + (u0 * uy) + (v1 * vy), oz + (u0 * uz) + (v1 * vz));
-            Command(VolumeOp.Fill, VolumeRole.Decal, face, first, 4, 0f, 0f, lit);
-        }
-
-        /// <summary>A line on a face from (u0, v0) to (u1, v1), <paramref name="width"/> cells wide.</summary>
-        public void FaceLine(int face, float u0, float v0, float u1, float v1, float width, Rgba color)
-        {
-            if (!Visible(face))
-            {
-                return;
-            }
-
-            FaceFrame(face, out float ox, out float oy, out float oz, out float ux, out float uy, out float uz, out float vx, out float vy, out float vz, out Rgba lit, color);
-            int first = PointAt(ox + (u0 * ux) + (v0 * vx), oy + (u0 * uy) + (v0 * vy), oz + (u0 * uz) + (v0 * vz));
-            PointAt(ox + (u1 * ux) + (v1 * vx), oy + (u1 * uy) + (v1 * vy), oz + (u1 * uz) + (v1 * vz));
-            Command(VolumeOp.Line, VolumeRole.Decal, face, first, 2, width, 0f, lit);
-        }
-
-        /// <summary>A round spot on a face at (u, v), <paramref name="radius"/> cells.</summary>
-        public void FaceDisc(int face, float u, float v, float radius, Rgba color) => Face(face, Shapes.Circle, Shapes.CircleCount, u, v, radius, 0f, color);
-
-        /// <summary>The half width and half height of a face as its (u, v) run (a box's; a roof's slopes run up its slope).</summary>
-        public (float HalfU, float HalfV) FaceSize(int face) => face switch
-        {
-            0 or 1 => (_node.Hz, _node.Hy),
-            2 or 3 => (_node.Hx, _node.Hz),
-            _ => (_node.Hx, _node.Hy),
-        };
-
-        // ---- Cylinder and frustum sides and caps ----
-
-        /// <summary>A band round the side between the heights y0 and y1, all the way round.</summary>
-        public void Band(float y0, float y1, Rgba color) => Band(y0, y1, 0f, TwoPi, color);
-
-        /// <summary>
-        /// A band round the side between the heights y0 and y1 and the angles from <paramref name="from"/> to
-        /// <paramref name="to"/>, on the facets that face the viewer, in the side's light (coarser than the side's own steps:
-        /// a decoration takes a few tones, not one a step).
-        /// </summary>
-        public void Band(float y0, float y1, float from, float to, Rgba color) => BandOn(y0, y1, from, to, color, VolumeRole.Decal, BandTones);
-
-        /// <summary>A shape on the side: its points (along the surface, up) turned, scaled and put round the angle and height given.</summary>
-        public void Sticker(float angle, float y, float[] shape, int count, float scale, float turn, Rgba color)
-        {
-            if (!IsRound() || !SideFacing(angle))
-            {
-                return;
-            }
-
-            float cos = (float)Math.Cos(turn), sin = (float)Math.Sin(turn);
-            int first = -1;
-            for (int i = 0; i < count; i++)
-            {
-                float a = shape[i * 2], b = shape[(i * 2) + 1];
-                float along = ((a * cos) - (b * sin)) * scale, up = y + (((a * sin) + (b * cos)) * scale);
-                float r = Radius(up);
-                int index = SidePoint(Clamp(angle + (along / Math.Max(1e-3f, r))), up, r);
-                first = first < 0 ? index : first;
-            }
-
-            SideNormalAt(angle, out float nx, out float ny, out float nz);
-            Command(VolumeOp.Fill, VolumeRole.Decal, -1, first, count, 0f, 0f, SlingshotPhysicsVolume.Shade(color, nx, ny, nz));
-        }
-
-        /// <summary>A line on the side from (angle0, y0) to (angle1, y1) (a stave, a crack), drawn where it faces the viewer.</summary>
-        public void SideLine(float angle0, float y0, float angle1, float y1, float width, Rgba color)
-        {
-            if (!IsRound())
-            {
-                return;
-            }
-
-            const int steps = 8;
-            int first = -1, count = 0;
-            Rgba lit = color;
-            for (int i = 0; i <= steps; i++)
-            {
-                float t = i / (float)steps;
-                float angle = angle0 + ((angle1 - angle0) * t), y = y0 + ((y1 - y0) * t);
-                bool seen = SideFacing(angle);
-                if (seen)
-                {
-                    int index = SidePoint(angle, y, Radius(y));
-                    first = count == 0 ? index : first;
-                    count++;
-                    if (count == 1)
-                    {
-                        SideNormalAt(angle, out float nx, out float ny, out float nz);
-                        lit = SlingshotPhysicsVolume.Shade(color, nx, ny, nz);
-                    }
-                }
-
-                if ((!seen || i == steps) && count > 0)
-                {
-                    if (count > 1)
-                    {
-                        Command(VolumeOp.Line, VolumeRole.Decal, -1, first, count, width, 0f, lit);
-                    }
-
-                    count = 0;
-                }
-            }
-        }
-
-        /// <summary>A shape on a cap (the top's or the foot's): its points (x, z of the frame) turned, scaled and put at (x, z).</summary>
-        public void Cap(bool top, float[] shape, int count, float x, float z, float scale, float turn, Rgba color)
-        {
-            int face = top ? 3 : 2;
-            if (!Visible(face))
-            {
-                return;
-            }
-
-            float y = top ? _node.Hy : -_node.Hy;
-            float cos = (float)Math.Cos(turn), sin = (float)Math.Sin(turn);
-            int first = -1;
-            for (int i = 0; i < count; i++)
-            {
-                float a = shape[i * 2], b = shape[(i * 2) + 1];
-                int index = LocalPoint(x + (((a * cos) - (b * sin)) * scale), y, z + (((a * sin) + (b * cos)) * scale));
-                first = first < 0 ? index : first;
-            }
-
-            Command(VolumeOp.Fill, VolumeRole.Decal, face, first, count, 0f, 0f, Shade(color, 0f, top ? 1f : -1f, 0f));
-        }
-
-        /// <summary>A round spot on a cap at (x, z), <paramref name="radius"/> cells.</summary>
-        public void CapDisc(bool top, float x, float z, float radius, Rgba color) => Cap(top, Shapes.Circle, Shapes.CircleCount, x, z, radius, 0f, color);
-
-        /// <summary>A ring line on a cap round its middle, <paramref name="radius"/> cells out, <paramref name="width"/> wide.</summary>
-        public void CapRing(bool top, float radius, float width, Rgba color)
-        {
-            int face = top ? 3 : 2;
-            if (!Visible(face))
-            {
-                return;
-            }
-
-            float y = top ? _node.Hy : -_node.Hy;
-            int first = -1;
-            for (int i = 0; i < Shapes.CircleCount; i++)
-            {
-                int index = LocalPoint(Shapes.Circle[i * 2] * radius, y, Shapes.Circle[(i * 2) + 1] * radius);
-                first = first < 0 ? index : first;
-            }
-
-            Command(VolumeOp.Stroke, VolumeRole.Decal, face, first, Shapes.CircleCount, width, 0f, Shade(color, 0f, top ? 1f : -1f, 0f));
-        }
-
-        // ---- Spheres ----
-
-        /// <summary>
-        /// The part of a ball within an angle of a direction of its frame (all points whose direction d has d·axis ≥
-        /// <paramref name="cosLimit"/>): a hemisphere at 0, a cap above. Where its rim turns away, the region follows the
-        /// silhouette instead, on the side that lies inside it.
-        /// </summary>
-        public void SphereCap(float ax, float ay, float az, float cosLimit, Rgba color)
-        {
-            if (_node.Shape != PhysicsPartShape.Sphere)
-            {
-                return;
-            }
-
-            Unit(ref ax, ref ay, ref az);
-            Tangents(ax, ay, az, out float ex, out float ey, out float ez, out float fx, out float fy, out float fz);
-            float sinLimit = (float)Math.Sqrt(Math.Max(0f, 1f - (cosLimit * cosLimit)));
-            int start = -1;
-            for (int i = 0; i < RimCount; i++)
-            {
-                CirclePoint(i, RimCount, ax, ay, az, ex, ey, ez, fx, fy, fz, cosLimit, sinLimit, out _rimX[i], out _rimY[i], out _rimZ[i]);
-                _rimSeen[i] = Facing(_rimX[i], _rimY[i], _rimZ[i]);
-                start = start < 0 && _rimSeen[i] ? i : start;
-            }
-
-            (float cu, float cv, _) = PhysicsView.Project(_node.Cx, _node.Cy, _node.Cz);
-            if (start < 0)
-            {
-                // Its whole rim faces away: the cap is the whole disc the viewer sees, or nothing.
-                World(ax, ay, az, out float wx, out float wy, out float wz);
-                if ((wy * SlingshotPhysicsVolume.Sin) - (wz * SlingshotPhysicsVolume.Cos) >= cosLimit)
-                {
-                    Command(VolumeOp.Disc, VolumeRole.Decal, -1, _list.Point(cu, cv), 1, 0f, _node.Hx, color);
-                }
-
-                return;
-            }
-
-            int first = -1, count = 0;
-            for (int i = 0; i < RimCount; i++)
-            {
-                int k = (start + i) % RimCount;
-                if (_rimSeen[k])
-                {
-                    int index = SpherePoint(_rimX[k], _rimY[k], _rimZ[k], out _);
-                    first = first < 0 ? index : first;
-                    count++;
-                    continue;
-                }
-
-                // A run of the rim that faces away: from where it leaves the silhouette to where it comes back, along the
-                // silhouette's arc that lies inside the cap.
-                int j = i;
-                while (j + 1 < RimCount && !_rimSeen[(start + j + 1) % RimCount])
-                {
-                    j++;
-                }
-
-                int last = (start + j) % RimCount;
-                float from = LimbAngle(_rimX[k], _rimY[k], _rimZ[k]), to = LimbAngle(_rimX[last], _rimY[last], _rimZ[last]);
-                float sweep = Wrap(to - from);
-                if (!InCap(from + (sweep / 2f), ax, ay, az, cosLimit))
-                {
-                    sweep -= TwoPi;
-                }
-
-                int steps = Math.Max(2, (int)Math.Ceiling(Math.Abs(sweep) / 0.2f));
-                float r = _node.Hx;
-                for (int s = 0; s <= steps; s++)
-                {
-                    float angle = from + (sweep * s / steps);
-                    _list.Point(cu + (r * (float)Math.Cos(angle)), cv + (r * (float)Math.Sin(angle)));
-                    count++;
-                }
-
-                i = j;
-            }
-
-            Command(VolumeOp.Fill, VolumeRole.Decal, -1, first, count, 0f, 0f, color);
-        }
-
-        private const int RimCount = 32;
-        private readonly float[] _rimX = new float[RimCount], _rimY = new float[RimCount], _rimZ = new float[RimCount];
-        private readonly bool[] _rimSeen = new bool[RimCount];
-
-        /// <summary>The angle on the page (from the ball's middle, U to the right, V up) of a direction of the frame, pushed to the silhouette.</summary>
-        private float LimbAngle(float dx, float dy, float dz)
-        {
-            World(dx, dy, dz, out float wx, out float wy, out float wz);
-            return (float)Math.Atan2((wy * SlingshotPhysicsVolume.Cos) + (wz * SlingshotPhysicsVolume.Sin), wx);
-        }
-
-        /// <summary>Whether the silhouette's point at an angle on the page lies in the cap round the axis.</summary>
-        private bool InCap(float angle, float ax, float ay, float az, float cosLimit)
-        {
-            // The silhouette's direction in the world: U and V of the page at that angle (V's world direction is (0, cos, sin)).
-            float c = (float)Math.Cos(angle), s = (float)Math.Sin(angle);
-            float wx = c, wy = s * SlingshotPhysicsVolume.Cos, wz = s * SlingshotPhysicsVolume.Sin;
-            float lx = (wx * _node.Ax) + (wy * _node.Ay) + (wz * _node.Az);
-            float ly = (wx * _node.Bx) + (wy * _node.By) + (wz * _node.Bz);
-            float lz = (wx * _node.Wx) + (wy * _node.Wy) + (wz * _node.Wz);
-            return (lx * ax) + (ly * ay) + (lz * az) >= cosLimit;
-        }
-
-        /// <summary>A shape on a ball round a direction of its frame: its points (across, up the surface, in cells) turned and scaled.</summary>
-        public void SphereSticker(float ax, float ay, float az, float[] shape, int count, float scale, float turn, Rgba color)
-        {
-            if (!Facing(ax, ay, az))
-            {
-                return;
-            }
-
-            Unit(ref ax, ref ay, ref az);
-            Tangents(ax, ay, az, out float ex, out float ey, out float ez, out float fx, out float fy, out float fz);
-            float r = _node.Hx, cos = (float)Math.Cos(turn), sin = (float)Math.Sin(turn);
-            int first = -1;
-            for (int i = 0; i < count; i++)
-            {
-                float a = shape[i * 2], b = shape[(i * 2) + 1];
-                float s = ((a * cos) - (b * sin)) * scale / r, t = ((a * sin) + (b * cos)) * scale / r;
-                int index = SpherePoint(ax + (s * ex) + (t * fx), ay + (s * ey) + (t * fy), az + (s * ez) + (t * fz), out _);
-                first = first < 0 ? index : first;
-            }
-
-            Command(VolumeOp.Fill, VolumeRole.Decal, -1, first, count, 0f, 0f, color);
-        }
-
-        /// <summary>A circle on a ball round an axis of its frame, at the angle whose cosine is <paramref name="cosLat"/> (0: a great circle), stroked where it faces the viewer.</summary>
-        public void SphereCircle(float ax, float ay, float az, float cosLat, float width, Rgba color)
-        {
-            Unit(ref ax, ref ay, ref az);
-            Tangents(ax, ay, az, out float ex, out float ey, out float ez, out float fx, out float fy, out float fz);
-            float sinLat = (float)Math.Sqrt(Math.Max(0f, 1f - (cosLat * cosLat)));
-            const int count = 36;
-
-            // Start where the circle faces away, so a run never wraps; all of it facing the viewer is one closed line.
-            int start = -1;
-            for (int i = 0; i < count && start < 0; i++)
-            {
-                CirclePoint(i, count, ax, ay, az, ex, ey, ez, fx, fy, fz, cosLat, sinLat, out float dx, out float dy, out float dz);
-                start = Facing(dx, dy, dz) ? -1 : i;
-            }
-
-            int first = -1, run = 0;
-            for (int i = 0; i <= count; i++)
-            {
-                int k = start < 0 ? i : (start + i) % count;
-                CirclePoint(k, count, ax, ay, az, ex, ey, ez, fx, fy, fz, cosLat, sinLat, out float dx, out float dy, out float dz);
-                bool seen = (start < 0 && i < count) || (start >= 0 && i > 0 && Facing(dx, dy, dz));
-                if (seen)
-                {
-                    int index = SpherePoint(dx, dy, dz, out _);
-                    first = run == 0 ? index : first;
-                    run++;
-                    continue;
-                }
-
-                if (run > 1)
-                {
-                    Command(start < 0 ? VolumeOp.Stroke : VolumeOp.Line, VolumeRole.Decal, -1, first, run, width, 0f, color);
-                }
-
-                run = 0;
-            }
-        }
-
-        private static void CirclePoint(int i, int count, float ax, float ay, float az, float ex, float ey, float ez, float fx, float fy, float fz, float cosLat, float sinLat, out float dx, out float dy, out float dz)
-        {
-            double phi = i * 2.0 * Math.PI / count;
-            float c = (float)Math.Cos(phi), s = (float)Math.Sin(phi);
-            dx = (cosLat * ax) + (sinLat * ((c * ex) + (s * fx)));
-            dy = (cosLat * ay) + (sinLat * ((c * ey) + (s * fy)));
-            dz = (cosLat * az) + (sinLat * ((c * ez) + (s * fz)));
-        }
-
-        /// <summary>A line over a ball through directions of its frame (x, y, z triples), drawn where it faces the viewer.</summary>
-        public void SpherePath(float[] directions, int count, float width, Rgba color)
-        {
-            int first = -1, run = 0;
-            for (int i = 0; i <= count; i++)
-            {
-                bool seen = i < count && Facing(directions[i * 3], directions[(i * 3) + 1], directions[(i * 3) + 2]);
-                if (seen)
-                {
-                    int index = SpherePoint(directions[i * 3], directions[(i * 3) + 1], directions[(i * 3) + 2], out _);
-                    first = run == 0 ? index : first;
-                    run++;
-                    continue;
-                }
-
-                if (run > 1)
-                {
-                    Command(VolumeOp.Line, VolumeRole.Decal, -1, first, run, width, 0f, color);
-                }
-
-                run = 0;
-            }
-        }
-
-        // ---- Free shapes in the solid's frame ----
-
-        /// <summary>A flat polygon through points of the solid's frame (x, y, z triples), in one colour.</summary>
-        public void Poly(float[] points, int count, Rgba color)
-        {
-            int first = -1;
-            for (int i = 0; i < count; i++)
-            {
-                int index = LocalPoint(points[i * 3], points[(i * 3) + 1], points[(i * 3) + 2]);
-                first = first < 0 ? index : first;
-            }
-
-            Command(VolumeOp.Fill, VolumeRole.Decal, -1, first, count, 0f, 0f, color);
-        }
-
-        /// <summary>A line through points of the solid's frame (x, y, z triples), <paramref name="width"/> cells wide.</summary>
-        public void Line(float[] points, int count, float width, Rgba color)
-        {
-            int first = -1;
-            for (int i = 0; i < count; i++)
-            {
-                int index = LocalPoint(points[i * 3], points[(i * 3) + 1], points[(i * 3) + 2]);
-                first = first < 0 ? index : first;
-            }
-
-            Command(VolumeOp.Line, VolumeRole.Decal, -1, first, count, width, 0f, color);
-        }
-
-        /// <summary>A line between two points of the solid's frame.</summary>
-        public void Line(float x0, float y0, float z0, float x1, float y1, float z1, float width, Rgba color)
-        {
-            int first = LocalPoint(x0, y0, z0);
-            LocalPoint(x1, y1, z1);
-            Command(VolumeOp.Line, VolumeRole.Decal, -1, first, 2, width, 0f, color);
-        }
-
-        /// <summary>A disc in the solid's frame: its middle, its normal and its radius (an ellipse on the page).</summary>
-        public void Disc(float x, float y, float z, float nx, float ny, float nz, float radius, Rgba color, bool outline = false, float width = 0f)
-        {
-            Unit(ref nx, ref ny, ref nz);
-            Tangents(nx, ny, nz, out float ex, out float ey, out float ez, out float fx, out float fy, out float fz);
-            int first = -1;
-            for (int i = 0; i < Shapes.CircleCount; i++)
-            {
-                float a = Shapes.Circle[i * 2] * radius, b = Shapes.Circle[(i * 2) + 1] * radius;
-                int index = LocalPoint(x + (a * ex) + (b * fx), y + (a * ey) + (b * fy), z + (a * ez) + (b * fz));
-                first = first < 0 ? index : first;
-            }
-
-            Command(outline ? VolumeOp.Stroke : VolumeOp.Fill, VolumeRole.Decal, -1, first, Shapes.CircleCount, width, 0f, color);
-        }
-
-        /// <summary>
-        /// A shape facing the viewer at a point of the solid's frame (a flower's head, a leaf, a drop that would vanish edge
-        /// on): its points (cells on the page, y up) turned by <paramref name="turn"/> and, with <paramref name="roll"/>, by the
-        /// solid's own turn on the page.
-        /// </summary>
-        public void Billboard(float x, float y, float z, float[] shape, int count, float scale, float turn, Rgba color, bool roll = true)
-        {
-            (float u, float v) = Project(x, y, z);
-            float angle = turn + (roll ? Roll : 0f);
-            float cos = (float)Math.Cos(angle), sin = (float)Math.Sin(angle);
-            int first = -1;
-            for (int i = 0; i < count; i++)
-            {
-                float a = shape[i * 2], b = shape[(i * 2) + 1];
-                int index = _list.Point(u + (((a * cos) - (b * sin)) * scale), v + (((a * sin) + (b * cos)) * scale));
-                first = first < 0 ? index : first;
-            }
-
-            Command(VolumeOp.Fill, VolumeRole.Decal, -1, first, count, 0f, 0f, color);
-        }
-
-        /// <summary>How far the solid's own up is turned on the page (radians, counter-clockwise; 0 upright).</summary>
-        public float Roll => (float)Math.Atan2(-_node.Bx, (_node.By * SlingshotPhysicsVolume.Cos) + (_node.Bz * SlingshotPhysicsVolume.Sin));
-
-        /// <summary>The turn that makes a <see cref="Cap"/> shape's up (+y of its points) point up on the page.</summary>
-        public float CapTurn
-        {
-            get
-            {
-                float av = (_node.Ay * SlingshotPhysicsVolume.Cos) + (_node.Az * SlingshotPhysicsVolume.Sin);
-                float wv = (_node.Wy * SlingshotPhysicsVolume.Cos) + (_node.Wz * SlingshotPhysicsVolume.Sin);
-                return (av * av) + (wv * wv) < 1e-8f ? 0f : (float)Math.Atan2(-av, wv);
-            }
-        }
-
-        /// <summary>Where a point of the solid's frame shows on the view plane.</summary>
-        public (float U, float V) Project(float x, float y, float z)
-        {
-            ToWorld(x, y, z, out float wx, out float wy, out float wz);
-            (float u, float v, _) = PhysicsView.Project(wx, wy, wz);
-            return (u, v);
-        }
-
-        /// <summary>The outline width (cells), for a look's lines that should read as part of the outline.</summary>
-        public float OutlineWidth => SlingshotPhysicsVolume.OutlineWidth;
-
-        // ---- The renderer's side ----
-
-        internal void Bind(ref VolumeRenderer.Node node, int order)
-        {
-            _node = node;
-            _order = order;
-            _vertices = 0;
-            for (int f = 0; f < 6; f++)
-            {
-                _faceSeen[f] = false;
-            }
-
-            switch (node.Shape)
-            {
-                case PhysicsPartShape.Box:
-                    BoxVertices();
-                    for (int f = 0; f < 6; f++)
-                    {
-                        BoxNormal(f, out float nx, out float ny, out float nz);
-                        _faceSeen[f] = SlingshotPhysicsVolume.Facing(nx, ny, nz);
-                    }
-
-                    break;
-                case PhysicsPartShape.Roof:
-                    RoofVertices();
-                    for (int f = 0; f < 5; f++)
-                    {
-                        RoofNormal(f, out float nx, out float ny, out float nz);
-                        _faceSeen[f] = SlingshotPhysicsVolume.Facing(nx, ny, nz);
-                    }
-
-                    break;
-                case PhysicsPartShape.Cylinder:
-                case PhysicsPartShape.Frustum:
-                    RoundVertices();
-                    break;
-                case PhysicsPartShape.Ellipsoid:
-                    RockVertices();
-                    break;
-            }
-
-            if (node.Shape != PhysicsPartShape.Sphere)
-            {
-                Hull();
-            }
-        }
-
-        /// <summary>The solid itself: outline, base, faces, creases, and its gloss for a ball (the shading of a ball comes after its decorations, in <see cref="Finish"/>).</summary>
-        internal void Body()
-        {
-            Rgba outline = _node.Skin.Outline;
-            float width = SlingshotPhysicsVolume.OutlineWidth;
-            if (_node.Shape == PhysicsPartShape.Sphere)
-            {
-                (float u, float v, _) = PhysicsView.Project(_node.Cx, _node.Cy, _node.Cz);
-                int centre = _list.Point(u, v);
-                Command(VolumeOp.Ring, VolumeRole.Outline, -1, centre, 1, width * 2f, _node.Hx, outline);
-                Command(VolumeOp.Disc, VolumeRole.Base, -1, centre, 1, 0f, _node.Hx, _node.Skin.Side);
-                return;
-            }
-
-            Command(VolumeOp.Stroke, VolumeRole.Outline, -1, _hullFirst, _hullCount, width * 2f, 0f, outline);
-            Command(VolumeOp.Fill, VolumeRole.Base, -1, _hullFirst, _hullCount, 0f, 0f, _node.Skin.Side);
-            switch (_node.Shape)
-            {
-                case PhysicsPartShape.Box:
-                    BoxFaces();
-                    break;
-                case PhysicsPartShape.Roof:
-                    RoofFaces();
-                    break;
-                case PhysicsPartShape.Cylinder:
-                case PhysicsPartShape.Frustum:
-                    RoundFaces();
-                    break;
-                case PhysicsPartShape.Ellipsoid:
-                    RockFaces();
-                    break;
-            }
-
-            if (_node.Pictures.Any && IsRound())
-            {
-                // The pictures' triangles are not smoothed: a thin line along the silhouette hides their edges there.
-                Command(VolumeOp.Stroke, VolumeRole.Seal, -1, _hullFirst, _hullCount, SlingshotPhysicsVolume.SealWidth, 0f, outline);
-            }
-        }
-
-        /// <summary>After the decorations: a ball's shading, the gloss, the flash.</summary>
-        internal void Finish()
-        {
-            float gloss = _node.Skin.Gloss;
-            if (_node.Shape == PhysicsPartShape.Sphere)
-            {
-                SphereShading(gloss);
-            }
-            else if (gloss > 0f)
-            {
-                Gloss(gloss);
-            }
-
-            if (_node.Flash > 0f)
-            {
-                Rgba white = Rgba.White.WithAlpha(0.62f * Math.Min(1f, _node.Flash));
-                if (_node.Shape == PhysicsPartShape.Sphere)
-                {
-                    (float u, float v, _) = PhysicsView.Project(_node.Cx, _node.Cy, _node.Cz);
-                    Command(VolumeOp.Disc, VolumeRole.Flash, -1, _list.Point(u, v), 1, 0f, _node.Hx, white);
-                }
-                else
-                {
-                    Command(VolumeOp.Fill, VolumeRole.Flash, -1, _hullFirst, _hullCount, 0f, 0f, white);
-                }
-            }
-        }
-
-        private void Command(VolumeOp op, VolumeRole role, int face, int first, int count, float width, float radius, Rgba color, int texture = -1)
-        {
-            if (count <= 0 || first < 0)
-            {
-                return;
-            }
-
-            float alpha = _node.Alpha;
-            Rgba shown = alpha >= 1f ? color : color.WithAlpha(color.A / 255f * Math.Max(0f, alpha));
-            _list.Add(new VolumeCommand(op, role, face, _order, _node.Item, _node.Item >= 0 ? _node.Part : _node.Tag, first, count, width, radius, shown, texture));
-        }
-
-        // ---- Frames and points ----
-
-        private void World(float x, float y, float z, out float wx, out float wy, out float wz)
-        {
-            wx = (x * _node.Ax) + (y * _node.Bx) + (z * _node.Wx);
-            wy = (x * _node.Ay) + (y * _node.By) + (z * _node.Wy);
-            wz = (x * _node.Az) + (y * _node.Bz) + (z * _node.Wz);
-        }
-
-        private void ToWorld(float x, float y, float z, out float wx, out float wy, out float wz)
-        {
-            World(x, y, z, out wx, out wy, out wz);
-            wx += _node.Cx;
-            wy += _node.Cy;
-            wz += _node.Cz;
-        }
-
-        private int LocalPoint(float x, float y, float z)
-        {
-            ToWorld(x, y, z, out float wx, out float wy, out float wz);
-            return _list.Point(wx, (wy * SlingshotPhysicsVolume.Cos) + (wz * SlingshotPhysicsVolume.Sin));
-        }
-
-        private int PointAt(float wx, float wy, float wz) => _list.Point(wx, (wy * SlingshotPhysicsVolume.Cos) + (wz * SlingshotPhysicsVolume.Sin));
-
-        private int Vertex(float x, float y, float z)
-        {
-            ToWorld(x, y, z, out float wx, out float wy, out float wz);
-            int i = _vertices++;
-            _x[i] = wx;
-            _y[i] = wy;
-            _z[i] = wz;
-            _u[i] = wx;
-            _v[i] = (wy * SlingshotPhysicsVolume.Cos) + (wz * SlingshotPhysicsVolume.Sin);
-            return i;
-        }
-
-        private int Emit(int vertex) => _list.Point(_u[vertex], _v[vertex]);
-
-        private static void Unit(ref float x, ref float y, ref float z)
-        {
-            float length = (float)Math.Sqrt((x * x) + (y * y) + (z * z));
-            if (length > 1e-6f)
-            {
-                x /= length;
-                y /= length;
-                z /= length;
-            }
-        }
-
-        /// <summary>Two unit tangents across a unit direction: the first to its right, the second up (as the direction's own frame sees it).</summary>
-        private static void Tangents(float ax, float ay, float az, out float ex, out float ey, out float ez, out float fx, out float fy, out float fz)
-        {
-            float upX = 0f, upY = 1f, upZ = 0f;
-            if (Math.Abs(ay) > 0.9f)
-            {
-                upY = 0f;
-                upZ = ay > 0f ? 1f : -1f;
-            }
-
-            ex = (ay * upZ) - (az * upY);
-            ey = (az * upX) - (ax * upZ);
-            ez = (ax * upY) - (ay * upX);
-            Unit(ref ex, ref ey, ref ez);
-            fx = (ey * az) - (ez * ay);
-            fy = (ez * ax) - (ex * az);
-            fz = (ex * ay) - (ey * ax);
-        }
-
-        // ---- Boxes ----
-
-        private void BoxVertices()
-        {
-            for (int i = 0; i < 8; i++)
-            {
-                Vertex((i & 1) != 0 ? _node.Hx : -_node.Hx, (i & 2) != 0 ? _node.Hy : -_node.Hy, (i & 4) != 0 ? _node.Hz : -_node.Hz);
-            }
-        }
-
-        private static readonly int[] BoxCorners = { 0, 2, 6, 4, 1, 3, 7, 5, 0, 1, 5, 4, 2, 3, 7, 6, 0, 1, 3, 2, 4, 5, 7, 6 };
-
-        // The twelve edges: two corners and the two faces they part.
-        private static readonly int[] BoxEdges =
-        {
-            0, 1, 2, 4, 2, 3, 3, 4, 4, 5, 2, 5, 6, 7, 3, 5,
-            0, 2, 0, 4, 1, 3, 1, 4, 4, 6, 0, 5, 5, 7, 1, 5,
-            0, 4, 0, 2, 1, 5, 1, 2, 2, 6, 0, 3, 3, 7, 1, 3,
-        };
-
-        private void BoxNormal(int face, out float nx, out float ny, out float nz)
-        {
-            float sign = (face & 1) == 0 ? -1f : 1f;
-            _node.Axis(face / 2, out nx, out ny, out nz);
-            nx *= sign;
-            ny *= sign;
-            nz *= sign;
-        }
-
-        private void BoxFaces()
-        {
-            for (int f = 0; f < 6; f++)
-            {
-                if (!_faceSeen[f])
-                {
-                    continue;
-                }
-
-                BoxNormal(f, out float nx, out float ny, out float nz);
-                Rgba color = f == 3 ? _node.Skin.Top : f == 2 ? _node.Skin.Foot : _node.Skin.Side;
-                int first = Emit(BoxCorners[f * 4]);
-                Emit(BoxCorners[(f * 4) + 1]);
-                Emit(BoxCorners[(f * 4) + 2]);
-                Emit(BoxCorners[(f * 4) + 3]);
-                Command(VolumeOp.Fill, VolumeRole.Face, f, first, 4, 0f, 0f, SlingshotPhysicsVolume.Shade(color, nx, ny, nz));
-            }
-
-            Rgba crease = _node.Skin.Outline.WithAlpha(_node.Skin.Outline.A / 255f * 0.55f);
-            for (int e = 0; e < 12; e++)
-            {
-                if (_faceSeen[BoxEdges[(e * 4) + 2]] && _faceSeen[BoxEdges[(e * 4) + 3]])
-                {
-                    int first = Emit(BoxEdges[e * 4]);
-                    Emit(BoxEdges[(e * 4) + 1]);
-                    Command(VolumeOp.Line, VolumeRole.Crease, -1, first, 2, SlingshotPhysicsVolume.CreaseWidth, 0f, crease);
-                }
-            }
-        }
-
-        /// <summary>A face's middle (world) and its u and v directions, and the colour lit as it.</summary>
-        private void FaceFrame(int face, out float ox, out float oy, out float oz, out float ux, out float uy, out float uz, out float vx, out float vy, out float vz, out Rgba lit, Rgba color)
-        {
-            float lx, ly, lz, au, bu, cu, av, bv, cv;
-            if (_node.Shape == PhysicsPartShape.Roof)
-            {
-                RoofFace(face, out lx, out ly, out lz, out au, out bu, out cu, out av, out bv, out cv);
-            }
-            else
-            {
-                // (u, v) on each face as it is seen from outside: x right on the front, up the face, away on the top.
-                (lx, ly, lz, au, bu, cu, av, bv, cv) = face switch
-                {
-                    0 => (-_node.Hx, 0f, 0f, 0f, 0f, -1f, 0f, 1f, 0f),
-                    1 => (_node.Hx, 0f, 0f, 0f, 0f, 1f, 0f, 1f, 0f),
-                    2 => (0f, -_node.Hy, 0f, 1f, 0f, 0f, 0f, 0f, -1f),
-                    3 => (0f, _node.Hy, 0f, 1f, 0f, 0f, 0f, 0f, 1f),
-                    4 => (0f, 0f, -_node.Hz, 1f, 0f, 0f, 0f, 1f, 0f),
-                    _ => (0f, 0f, _node.Hz, -1f, 0f, 0f, 0f, 1f, 0f),
-                };
-            }
-
-            ToWorld(lx, ly, lz, out ox, out oy, out oz);
-            World(au, bu, cu, out ux, out uy, out uz);
-            World(av, bv, cv, out vx, out vy, out vz);
-            if (_node.Shape == PhysicsPartShape.Roof)
-            {
-                RoofNormal(face, out float nx, out float ny, out float nz);
-                lit = SlingshotPhysicsVolume.Shade(color, nx, ny, nz);
-            }
-            else
-            {
-                BoxNormal(face, out float nx, out float ny, out float nz);
-                lit = SlingshotPhysicsVolume.Shade(color, nx, ny, nz);
-            }
-        }
-
-        // ---- Roofs ----
-
-        private void RoofVertices()
-        {
-            float hx = _node.Hx, hy = _node.Hy, hz = _node.Hz;
-            Vertex(-hx, -hy, -hz); // 0 eave left, front
-            Vertex(hx, -hy, -hz); // 1 eave right, front
-            Vertex(0f, hy, -hz); // 2 ridge, front
-            Vertex(-hx, -hy, hz); // 3 eave left, back
-            Vertex(hx, -hy, hz); // 4 eave right, back
-            Vertex(0f, hy, hz); // 5 ridge, back
-        }
-
-        // The roof's faces as vertex lists (front, back, left slope, right slope, foot), a count before each.
-        private static readonly int[] RoofCorners = { 3, 0, 1, 2, 3, 3, 4, 5, 4, 0, 2, 5, 3, 4, 1, 2, 5, 4, 4, 0, 1, 4, 3 };
-
-        private static readonly int[] RoofEdges =
-        {
-            2, 5, 2, 3, 0, 3, 2, 4, 1, 4, 3, 4, 0, 2, 0, 2, 1, 2, 0, 3, 3, 5, 1, 2, 4, 5, 1, 3, 0, 1, 0, 4, 3, 4, 1, 4,
-        };
-
-        private void RoofNormal(int face, out float nx, out float ny, out float nz)
-        {
-            float hx = _node.Hx, hy = _node.Hy;
-            float lx, ly, lz;
-            switch (face)
-            {
-                case 0: lx = 0f; ly = 0f; lz = -1f; break;
-                case 1: lx = 0f; ly = 0f; lz = 1f; break;
-                case 2: lx = -2f * hy; ly = hx; lz = 0f; break;
-                case 3: lx = 2f * hy; ly = hx; lz = 0f; break;
-                default: lx = 0f; ly = -1f; lz = 0f; break;
-            }
-
-            Unit(ref lx, ref ly, ref lz);
-            World(lx, ly, lz, out nx, out ny, out nz);
-        }
-
-        /// <summary>A roof face's middle in the frame and its (u, v) directions: the gables as a box's front and back, the slopes up their slope.</summary>
-        private void RoofFace(int face, out float lx, out float ly, out float lz, out float au, out float bu, out float cu, out float av, out float bv, out float cv)
-        {
-            float hx = _node.Hx, hy = _node.Hy, hz = _node.Hz;
-            float slope = (float)Math.Sqrt((hx * hx) + (4f * hy * hy));
-            switch (face)
-            {
-                case 0:
-                    (lx, ly, lz, au, bu, cu, av, bv, cv) = (0f, -hy / 3f, -hz, 1f, 0f, 0f, 0f, 1f, 0f);
-                    return;
-                case 1:
-                    (lx, ly, lz, au, bu, cu, av, bv, cv) = (0f, -hy / 3f, hz, -1f, 0f, 0f, 0f, 1f, 0f);
-                    return;
-                case 2:
-                    (lx, ly, lz, au, bu, cu, av, bv, cv) = (-hx / 2f, 0f, 0f, 0f, 0f, -1f, hx / slope, 2f * hy / slope, 0f);
-                    return;
-                case 3:
-                    (lx, ly, lz, au, bu, cu, av, bv, cv) = (hx / 2f, 0f, 0f, 0f, 0f, 1f, -hx / slope, 2f * hy / slope, 0f);
-                    return;
-                default:
-                    (lx, ly, lz, au, bu, cu, av, bv, cv) = (0f, -hy, 0f, 1f, 0f, 0f, 0f, 0f, -1f);
-                    return;
-            }
-        }
-
-        private void RoofFaces()
-        {
-            int at = 0;
-            for (int f = 0; f < 5; f++)
-            {
-                int count = RoofCorners[at];
-                if (_faceSeen[f])
-                {
-                    RoofNormal(f, out float nx, out float ny, out float nz);
-                    Rgba color = f == 2 || f == 3 ? _node.Skin.Top : f == 4 ? _node.Skin.Foot : _node.Skin.Side;
-                    int first = -1;
-                    for (int i = 0; i < count; i++)
-                    {
-                        int index = Emit(RoofCorners[at + 1 + i]);
-                        first = first < 0 ? index : first;
-                    }
-
-                    Command(VolumeOp.Fill, VolumeRole.Face, f, first, count, 0f, 0f, SlingshotPhysicsVolume.Shade(color, nx, ny, nz));
-                }
-
-                at += count + 1;
-            }
-
-            Rgba crease = _node.Skin.Outline.WithAlpha(_node.Skin.Outline.A / 255f * 0.55f);
-            for (int e = 0; e < 9; e++)
-            {
-                if (_faceSeen[RoofEdges[(e * 4) + 2]] && _faceSeen[RoofEdges[(e * 4) + 3]])
-                {
-                    int first = Emit(RoofEdges[e * 4]);
-                    Emit(RoofEdges[(e * 4) + 1]);
-                    Command(VolumeOp.Line, VolumeRole.Crease, -1, first, 2, SlingshotPhysicsVolume.CreaseWidth, 0f, crease);
-                }
-            }
-        }
-
-        // ---- Cylinders and frustums ----
-
-        private bool IsRound() => _node.Shape == PhysicsPartShape.Cylinder || _node.Shape == PhysicsPartShape.Frustum;
-
-        // The ring's angles' cosines and sines (N + 1, the last again the first), and the facets' middles'.
-        private static readonly float[] RingCos = Trig(N + 1, 0.0, true), RingSin = Trig(N + 1, 0.0, false);
-        private static readonly float[] MidCos = Trig(N, 0.5, true), MidSin = Trig(N, 0.5, false);
-
-        private static float[] Trig(int count, double offset, bool cosine)
-        {
-            var values = new float[count];
-            for (int k = 0; k < count; k++)
-            {
-                double a = (k + offset) * 2.0 * Math.PI / N;
-                values[k] = (float)(cosine ? Math.Cos(a) : Math.Sin(a));
-            }
-
-            return values;
-        }
-
-        /// <summary>The ring vertices (the top's 0..N−1, the foot's N..2N−1), each facet's sight and light step, and the caps' sight.</summary>
-        private void RoundVertices()
-        {
-            float rTop = _node.Hx, rFoot = _node.Hx * _node.Foot, hy = _node.Hy;
-            for (int k = 0; k < N; k++)
-            {
-                Vertex(rTop * RingCos[k], hy, rTop * RingSin[k]);
-            }
-
-            for (int k = 0; k < N; k++)
-            {
-                Vertex(rFoot * RingCos[k], -hy, rFoot * RingSin[k]);
-            }
-
-            float lean = (_node.Hx - (_node.Hx * _node.Foot)) / (2f * _node.Hy);
-            int firstHidden = -1;
-            for (int k = 0; k < N; k++)
-            {
-                float lx = MidCos[k], ly = -lean, lz = MidSin[k];
-                Unit(ref lx, ref ly, ref lz);
-                World(lx, ly, lz, out float nx, out float ny, out float nz);
-                _facetSeen[k] = SlingshotPhysicsVolume.Facing(nx, ny, nz);
-                _facetStep[k] = (int)Math.Round(SlingshotPhysicsVolume.Light(nx, ny, nz) * SlingshotPhysicsVolume.Steps);
-                if (!_facetSeen[k] && firstHidden < 0)
-                {
-                    firstHidden = k;
-                }
-            }
-
-            // The arc of facets that face the viewer (one run: the solid is convex).
-            _arcFrom = 0f;
-            _arcLength = 0f;
-            int start = firstHidden < 0 ? 0 : firstHidden;
-            for (int i = 1; i <= N; i++)
-            {
-                int k = (start + i) % N;
-                if (_facetSeen[k])
-                {
-                    if (_arcLength == 0f)
-                    {
-                        _arcFrom = k * TwoPi / N;
-                    }
-
-                    _arcLength += TwoPi / N;
-                }
-                else if (_arcLength > 0f)
-                {
-                    break;
-                }
-            }
-
-            World(0f, 1f, 0f, out float tx, out float ty, out float tz);
-            _faceSeen[3] = SlingshotPhysicsVolume.Facing(tx, ty, tz);
-            _faceSeen[2] = SlingshotPhysicsVolume.Facing(-tx, -ty, -tz);
-        }
-
-        /// <summary>The world normal of the side at an angle round the axis (a frustum's leans with its side).</summary>
-        private void SideNormalAt(float angle, out float nx, out float ny, out float nz)
-        {
-            float lean = (_node.Hx - (_node.Hx * _node.Foot)) / (2f * _node.Hy);
-            float lx = (float)Math.Cos(angle), ly = -lean, lz = (float)Math.Sin(angle);
-            Unit(ref lx, ref ly, ref lz);
-            World(lx, ly, lz, out nx, out ny, out nz);
-        }
-
-        private bool SideFacing(float angle)
-        {
-            SideNormalAt(angle, out float nx, out float ny, out float nz);
-            return SlingshotPhysicsVolume.Facing(nx, ny, nz);
-        }
-
-        /// <summary>An angle moved into the visible arc (a sticker's points past the silhouette stay on it).</summary>
-        private float Clamp(float angle)
-        {
-            if (_arcLength <= 0f || _arcLength >= TwoPi - 1e-4f)
-            {
-                return angle;
-            }
-
-            float d = Wrap(angle - _arcFrom);
-            if (d <= _arcLength)
-            {
-                return angle;
-            }
-
-            return d - _arcLength < TwoPi - d ? _arcFrom + _arcLength : _arcFrom;
-        }
-
-        private static float Wrap(float angle)
-        {
-            angle %= TwoPi;
-            return angle < 0f ? angle + TwoPi : angle;
-        }
-
-        /// <summary>A point of the side on the true circle (a sticker's).</summary>
-        private int SidePoint(float angle, float y, float r) => LocalPoint(r * (float)Math.Cos(angle), y, r * (float)Math.Sin(angle));
-
-        /// <summary>A point on facet k's plane at the angle given (within it) and the height y.</summary>
-        private void FacetPoint(int k, float angle, float y, out float u, out float v)
-        {
-            float step = TwoPi / N, a0 = k * step;
-            float t = Math.Max(0f, Math.Min(1f, (angle - a0) / step));
-            float r = Radius(y);
-            float x0 = r * RingCos[k], z0 = r * RingSin[k];
-            float x1 = r * RingCos[k + 1], z1 = r * RingSin[k + 1];
-            ToWorld(x0 + ((x1 - x0) * t), y, z0 + ((z1 - z0) * t), out float wx, out float wy, out float wz);
-            u = wx;
-            v = (wy * SlingshotPhysicsVolume.Cos) + (wz * SlingshotPhysicsVolume.Sin);
-        }
-
-        private void RoundFaces()
-        {
-            // The side, run by run of facets in one light step; under a picture its own colour (the hull's base), the picture,
-            // then the light laid over both in the same runs.
-            VolumePictures pictures = _node.Pictures;
-            if (pictures.Side >= 0)
-            {
-                SideMesh(pictures.Side);
-                BandOn(-_node.Hy, _node.Hy, 0f, TwoPi, Rgba.White, VolumeRole.Shading, 1, overlay: true);
-            }
-            else
-            {
-                BandOn(-_node.Hy, _node.Hy, 0f, TwoPi, _node.Skin.Side, VolumeRole.Face, 1);
-            }
-
-            Rgba crease = _node.Skin.Outline.WithAlpha(_node.Skin.Outline.A / 255f * 0.55f);
-            for (int c = 0; c < 2; c++)
-            {
-                bool top = c == 1;
-                if (!_faceSeen[top ? 3 : 2])
-                {
-                    continue;
-                }
-
-                int first = -1;
-                for (int k = 0; k < N; k++)
-                {
-                    int index = Emit(top ? k : N + k);
-                    first = first < 0 ? index : first;
-                }
-
-                Rgba color = top ? _node.Skin.Top : _node.Skin.Foot;
-                int picture = top ? pictures.Top : pictures.Foot;
-                if (picture >= 0)
-                {
-                    Command(VolumeOp.Fill, VolumeRole.Cap, top ? 3 : 2, first, N, 0f, 0f, color);
-                    CapMesh(top, picture, color);
-                    Rgba light = CapLight(top);
-                    if (light.A > 0)
-                    {
-                        Command(VolumeOp.Fill, VolumeRole.Shading, top ? 3 : 2, first, N, 0f, 0f, light);
-                    }
-                }
-                else
-                {
-                    Command(VolumeOp.Fill, VolumeRole.Cap, top ? 3 : 2, first, N, 0f, 0f, Shade(color, 0f, top ? 1f : -1f, 0f));
-                }
-
-                Command(VolumeOp.Stroke, VolumeRole.Crease, top ? 3 : 2, first, N, SlingshotPhysicsVolume.CreaseWidth, 0f, crease);
-            }
-        }
-
-        // ---- Pictures on a round part ----
-
-        /// <summary>
-        /// Where a ring vertex k (0 to N; N is 0 again) lies round a side picture: 0.5 at the front (−z, k = 3N/4), rising to the
-        /// right as the viewer sees the front, 0 and 1 at the back (+z), where a wrap's two ends meet.
-        /// </summary>
-        internal static float WrapU(int k) => (((k - (N / 4)) % N) + N) % N / (float)N;
-
-        /// <summary>A facet's run round a side picture: from its ring vertex k to k + 1 (1, not 0, where it ends at the back).</summary>
-        internal static void FacetWrap(int k, out float from, out float to)
-        {
-            from = WrapU(k);
-            to = WrapU(k + 1);
-            if (to <= from)
-            {
-                to = 1f;
-            }
-        }
-
-        /// <summary>
-        /// The side picture's window on the side: round it from <paramref name="u0"/> to <paramref name="u1"/> (<see cref="WrapU"/>,
-        /// about the front), down it from <paramref name="t0"/> to <paramref name="t1"/> (shares of the side's height from its top).
-        /// A label's width round the side comes from its aspect and the height it takes on this part, at the radius of its
-        /// middle, so the same picture fits any size.
-        /// </summary>
-        internal void SideWindow(out float u0, out float u1, out float t0, out float t1)
-        {
-            VolumePictures pictures = _node.Pictures;
-            t0 = Math.Max(0f, Math.Min(1f, pictures.SideTop));
-            t1 = Math.Max(t0 + 1e-3f, Math.Min(1f, pictures.SideBottom));
-            if (pictures.SideAspect <= 0f)
-            {
-                u0 = 0f;
-                u1 = 1f;
-                return;
-            }
-
-            float height = 2f * _node.Hy, middle = _node.Hy - ((t0 + t1) / 2f * height);
-            float across = Math.Min(1f, (t1 - t0) * height * pictures.SideAspect / (TwoPi * Math.Max(1e-3f, Radius(middle))));
-            u0 = 0.5f - (across / 2f);
-            u1 = 0.5f + (across / 2f);
-        }
-
-        /// <summary>The point of facet k's plane at <paramref name="along"/> (0 at ring vertex k, 1 at k + 1) and <paramref name="down"/> (0 the top ring, 1 the foot's).</summary>
-        internal void FacetAt(int k, float along, float down, out float u, out float v)
-        {
-            int a = k % N, b = (k + 1) % N;
-            float tu = _u[a] + ((_u[b] - _u[a]) * along), tv = _v[a] + ((_v[b] - _v[a]) * along);
-            float fu = _u[N + a] + ((_u[N + b] - _u[N + a]) * along), fv = _v[N + a] + ((_v[N + b] - _v[N + a]) * along);
-            u = tu + ((fu - tu) * down);
-            v = tv + ((fv - tv) * down);
-        }
-
-        /// <summary>
-        /// The side's picture over the facets that face the viewer: in each, the quad its window covers (two triangles a facet,
-        /// cut where the window starts and ends round the side), with the picture's coordinates.
-        /// </summary>
-        private void SideMesh(int picture)
-        {
-            SideWindow(out float w0, out float w1, out float t0, out float t1);
-            int first = -1, count = 0;
-            for (int k = 0; k < N; k++)
-            {
-                if (!_facetSeen[k])
-                {
-                    continue;
-                }
-
-                FacetWrap(k, out float a, out float b);
-                float lo = Math.Max(a, w0), hi = Math.Min(b, w1);
-                if (hi - lo <= 1e-5f)
-                {
-                    continue;
-                }
-
-                float s0 = (lo - a) / (b - a), s1 = (hi - a) / (b - a);
-                float x0 = (lo - w0) / (w1 - w0), x1 = (hi - w0) / (w1 - w0);
-                int at = MeshVertex(k, s0, t0, x0, 0f);
-                MeshVertex(k, s1, t0, x1, 0f);
-                MeshVertex(k, s1, t1, x1, 1f);
-                MeshVertex(k, s0, t0, x0, 0f);
-                MeshVertex(k, s1, t1, x1, 1f);
-                MeshVertex(k, s0, t1, x0, 1f);
-                first = first < 0 ? at : first;
-                count += 6;
-            }
-
-            Command(VolumeOp.Mesh, VolumeRole.Face, -1, first, count, 0f, 0f, _node.Skin.Side, picture);
-        }
-
-        private int MeshVertex(int k, float along, float down, float s, float t)
-        {
-            FacetAt(k, along, down, out float u, out float v);
-            return _list.Point(u, v, s, t);
-        }
-
-        /// <summary>
-        /// Where ring vertex k of a cap lies on its picture: the cap as seen from outside with its picture's top at the back (the
-        /// foot's at the front, as the foot shows when the item tips back), its disc <paramref name="share"/> of the picture.
-        /// </summary>
-        internal static void CapTexel(bool top, int k, float share, out float s, out float t)
-        {
-            s = 0.5f + (0.5f * RingCos[k % N] * share);
-            t = top ? 0.5f - (0.5f * RingSin[k % N] * share) : 0.5f + (0.5f * RingSin[k % N] * share);
-        }
-
-        /// <summary>A cap's picture over its polygon: a fan from its first ring vertex, mapped as <see cref="CapTexel"/> (the cap is flat, so the map is the same affine one across it).</summary>
-        private void CapMesh(bool top, int picture, Rgba color)
-        {
-            float share = _node.Pictures.CapShare;
-            int first = -1;
-            for (int k = 1; k < N - 1; k++)
-            {
-                for (int i = 0; i < 3; i++)
-                {
-                    int ring = i == 0 ? 0 : k + i - 1;
-                    int vertex = top ? ring : N + ring;
-                    CapTexel(top, ring, share, out float s, out float t);
-                    int index = _list.Point(_u[vertex], _v[vertex], s, t);
-                    first = first < 0 ? index : first;
-                }
-            }
-
-            Command(VolumeOp.Mesh, VolumeRole.Cap, top ? 3 : 2, first, (N - 2) * 3, 0f, 0f, color, picture);
-        }
-
-        /// <summary>The light laid over a cap's picture (<see cref="SlingshotPhysicsVolume.Overlay"/>).</summary>
-        internal Rgba CapLight(bool top)
-        {
-            World(0f, top ? 1f : -1f, 0f, out float nx, out float ny, out float nz);
-            return SlingshotPhysicsVolume.Overlay(SlingshotPhysicsVolume.Light(nx, ny, nz));
-        }
-
-        // ---- What a break's cut reads (VolumeShards) ----
-
-        internal bool Round => IsRound();
-
-        internal bool CapSeen(bool top) => _faceSeen[top ? 3 : 2];
-
-        internal bool FacetSeen(int k) => _facetSeen[k];
-
-        internal int FacetStep(int k) => _facetStep[k];
-
-        internal float VertexU(int i) => _u[i];
-
-        internal float VertexV(int i) => _v[i];
-
-        internal float HalfHeight => _node.Hy;
-
-        internal int Part => _node.Part;
-
-        /// <summary>How many light steps a decoration's band takes as one tone.</summary>
-        private const int BandTones = 3;
-
-        /// <summary>
-        /// A band of the side over the facets that face the viewer, from y0 to y1 and from the angle <paramref name="from"/>
-        /// to <paramref name="to"/>, one polygon a run of neighbouring facets in the same tone: <paramref name="group"/> light
-        /// steps a tone (1: every step, the side itself; 0: no light, one colour).
-        /// </summary>
-        private void BandOn(float y0, float y1, float from, float to, Rgba color, VolumeRole role, int group, bool overlay = false)
-        {
-            if (!IsRound())
-            {
-                return;
-            }
-
-            float length = Math.Max(0f, Math.Min(TwoPi, to - from));
-            if (length <= 0f)
-            {
-                return;
-            }
-
-            float start = Wrap(from);
-            int firstHidden = 0;
-            for (int k = 0; k < N; k++)
-            {
-                if (!_facetSeen[k])
-                {
-                    firstHidden = k;
-                    break;
-                }
-            }
-
-            int points = 0, step = -1;
-            float lastEnd = float.NaN;
-            float facet = TwoPi / N;
-            for (int i = 1; i <= N; i++)
-            {
-                int k = (firstHidden + i) % N;
-                if (!_facetSeen[k])
-                {
-                    FlushBand(ref points, step, group, color, role, overlay);
-                    continue;
-                }
-
-                // The facet's arc, unrolled after the band's start, and its overlap with the band (two pieces when the band wraps).
-                float a0 = k * facet;
-                for (int piece = 0; piece < 2; piece++)
-                {
-                    float lo = a0 + (piece * TwoPi), hi = lo + facet;
-                    float s = Math.Max(lo, start), e = Math.Min(hi, start + length);
-                    if (e - s <= 1e-5f)
-                    {
-                        continue;
-                    }
-
-                    int tone = group > 0 ? _facetStep[k] / group : 0;
-                    bool joins = points > 0 && Math.Abs(Wrap(s) - Wrap(lastEnd)) < 1e-4f && tone == step;
-                    if (!joins)
-                    {
-                        FlushBand(ref points, step, group, color, role, overlay);
-                        AddBandPoint(ref points, k, s - (piece * TwoPi), y0, y1);
-                    }
-
-                    step = tone;
-                    AddBandPoint(ref points, k, e - (piece * TwoPi), y0, y1);
-                    lastEnd = e;
-                }
-            }
-
-            FlushBand(ref points, step, group, color, role, overlay);
-        }
-
-        private void AddBandPoint(ref int points, int facet, float angle, float y0, float y1)
-        {
-            if (points >= _upperU.Length)
-            {
-                return;
-            }
-
-            FacetPoint(facet, angle, y1, out _upperU[points], out _upperV[points]);
-            FacetPoint(facet, angle, y0, out _lowerU[points], out _lowerV[points]);
-            points++;
-        }
-
-        private void FlushBand(ref int points, int tone, int group, Rgba color, VolumeRole role, bool overlay = false)
-        {
-            Rgba light = overlay ? SlingshotPhysicsVolume.Overlay(tone * group / SlingshotPhysicsVolume.Steps) : default;
-            if (overlay && light.A == 0)
-            {
-                // The colour itself, nothing laid over it.
-                points = 0;
-                return;
-            }
-
-            if (points >= 2)
-            {
-                int first = -1;
-                for (int i = 0; i < points; i++)
-                {
-                    int index = _list.Point(_upperU[i], _upperV[i]);
-                    first = first < 0 ? index : first;
-                }
-
-                for (int i = points - 1; i >= 0; i--)
-                {
-                    _list.Point(_lowerU[i], _lowerV[i]);
-                }
-
-                Rgba lit = overlay ? light : group <= 0 ? color : SlingshotPhysicsVolume.Tone(color, Math.Min(SlingshotPhysicsVolume.Steps, (tone * group) + (group / 2)) / SlingshotPhysicsVolume.Steps);
-                Command(VolumeOp.Fill, role, -1, first, points * 2, 0f, 0f, lit);
-            }
-
-            points = 0;
-        }
-
-        // ---- Rocks (the boulder, the acorn's cap) ----
-
-        /// <summary>A low-poly rock in its ellipsoid: rings of <see cref="SlingshotPhysicsVolume.RockSlices"/> vertices, a little twisted, pulled in a little at random but the same every frame.</summary>
-        private void RockVertices()
-        {
-            const int stacks = SlingshotPhysicsVolume.RockStacks, slices = SlingshotPhysicsVolume.RockSlices;
-            Vertex(0f, _node.Hy * Jitter(0), 0f);
-            for (int i = 1; i < stacks; i++)
-            {
-                double lat = Math.PI * i / stacks;
-                for (int j = 0; j < slices; j++)
-                {
-                    double lon = (j + (0.18 * (i & 1))) * 2.0 * Math.PI / slices;
-                    float pull = Jitter((i * slices) + j);
-                    float s = (float)Math.Sin(lat);
-                    Vertex(_node.Hx * s * (float)Math.Cos(lon) * pull, _node.Hy * (float)Math.Cos(lat) * pull, _node.Hz * s * (float)Math.Sin(lon) * pull);
-                }
-            }
-
-            Vertex(0f, -_node.Hy * Jitter(99), 0f);
-        }
-
-        private static float Jitter(int i)
-        {
-            uint h = (uint)(i * 374761393) ^ 0x9E3779B9u;
-            h = (h ^ (h >> 13)) * 1274126177u;
-            return 0.9f + (0.1f * ((h >> 8) & 0xFFFF) / 65535f);
-        }
-
-        private void RockFaces()
-        {
-            const int stacks = SlingshotPhysicsVolume.RockStacks, slices = SlingshotPhysicsVolume.RockSlices;
-            int bottom = _vertices - 1, facets = 0;
-
-            // Each facet: three or four vertices (a fourth of −1 for a triangle): the top's fan, the bands, the foot's fan.
-            for (int i = 0; i < stacks; i++)
-            {
-                for (int j = 0; j < slices; j++)
-                {
-                    int next = (j + 1) % slices, at = facets * 4;
-                    int ring = 1 + ((i - 1) * slices), below = 1 + (i * slices);
-                    if (i == 0)
-                    {
-                        (_rock[at], _rock[at + 1], _rock[at + 2], _rock[at + 3]) = (0, 1 + j, 1 + next, -1);
-                    }
-                    else if (i == stacks - 1)
-                    {
-                        (_rock[at], _rock[at + 1], _rock[at + 2], _rock[at + 3]) = (ring + j, bottom, ring + next, -1);
-                    }
-                    else
-                    {
-                        (_rock[at], _rock[at + 1], _rock[at + 2], _rock[at + 3]) = (ring + j, below + j, below + next, ring + next);
-                    }
-
-                    facets++;
-                }
-            }
-
-            int shown = 0;
-            for (int f = 0; f < facets; f++)
-            {
-                FacetNormal(f, out float nx, out float ny, out float nz, out float depth);
-                if (!SlingshotPhysicsVolume.Facing(nx, ny, nz))
-                {
-                    continue;
-                }
-
-                // Far to near (an insertion: a few dozen facets).
-                int k = shown++;
-                while (k > 0 && _facetDepth[k - 1] < depth)
-                {
-                    _facetOrder[k] = _facetOrder[k - 1];
-                    _facetDepth[k] = _facetDepth[k - 1];
-                    k--;
-                }
-
-                _facetOrder[k] = f;
-                _facetDepth[k] = depth;
-            }
-
-            for (int i = 0; i < shown; i++)
-            {
-                int f = _facetOrder[i];
-                FacetNormal(f, out float nx, out float ny, out float nz, out _);
-                float up = (nx * _node.Bx) + (ny * _node.By) + (nz * _node.Bz);
-                Rgba color = up >= _node.Skin.UpperFrom ? _node.Skin.Upper : _node.Skin.Side;
-                int count = _rock[(f * 4) + 3] < 0 ? 3 : 4;
-                int first = -1;
-                for (int k = 0; k < count; k++)
-                {
-                    int index = Emit(_rock[(f * 4) + k]);
-                    first = first < 0 ? index : first;
-                }
-
-                Command(VolumeOp.Fill, VolumeRole.Face, -1, first, count, 0f, 0f, SlingshotPhysicsVolume.Shade(color, nx, ny, nz));
-            }
-        }
-
-        /// <summary>A rock facet's outward unit normal (world) and the depth of its middle.</summary>
-        private void FacetNormal(int f, out float nx, out float ny, out float nz, out float depth)
-        {
-            int a = _rock[f * 4], b = _rock[(f * 4) + 1], c = _rock[(f * 4) + 2], d = _rock[(f * 4) + 3];
-            float e1x, e1y, e1z, e2x, e2y, e2z, mx, my, mz;
-            if (d < 0)
-            {
-                (e1x, e1y, e1z) = (_x[b] - _x[a], _y[b] - _y[a], _z[b] - _z[a]);
-                (e2x, e2y, e2z) = (_x[c] - _x[a], _y[c] - _y[a], _z[c] - _z[a]);
-                (mx, my, mz) = ((_x[a] + _x[b] + _x[c]) / 3f, (_y[a] + _y[b] + _y[c]) / 3f, (_z[a] + _z[b] + _z[c]) / 3f);
-            }
-            else
-            {
-                // A quad's diagonals.
-                (e1x, e1y, e1z) = (_x[c] - _x[a], _y[c] - _y[a], _z[c] - _z[a]);
-                (e2x, e2y, e2z) = (_x[d] - _x[b], _y[d] - _y[b], _z[d] - _z[b]);
-                (mx, my, mz) = ((_x[a] + _x[b] + _x[c] + _x[d]) / 4f, (_y[a] + _y[b] + _y[c] + _y[d]) / 4f, (_z[a] + _z[b] + _z[c] + _z[d]) / 4f);
-            }
-
-            nx = (e1y * e2z) - (e1z * e2y);
-            ny = (e1z * e2x) - (e1x * e2z);
-            nz = (e1x * e2y) - (e1y * e2x);
-            if ((nx * (mx - _node.Cx)) + (ny * (my - _node.Cy)) + (nz * (mz - _node.Cz)) < 0f)
-            {
-                nx = -nx;
-                ny = -ny;
-                nz = -nz;
-            }
-
-            Unit(ref nx, ref ny, ref nz);
-            depth = (mz * SlingshotPhysicsVolume.Cos) - (my * SlingshotPhysicsVolume.Sin);
-        }
-
-        // ---- Spheres ----
-
-        /// <summary>
-        /// A point of a ball's surface in a direction of its frame; one that faces away is pushed to the silhouette (the
-        /// direction less its part along the view), so shapes wrap round the edge.
-        /// </summary>
-        private int SpherePoint(float dx, float dy, float dz, out bool seen)
-        {
-            Unit(ref dx, ref dy, ref dz);
-            World(dx, dy, dz, out float wx, out float wy, out float wz);
-            float along = (wy * -SlingshotPhysicsVolume.Sin) + (wz * SlingshotPhysicsVolume.Cos);
-            seen = along < 0f;
-            if (!seen)
-            {
-                wy -= along * -SlingshotPhysicsVolume.Sin;
-                wz -= along * SlingshotPhysicsVolume.Cos;
-                Unit(ref wx, ref wy, ref wz);
-            }
-
-            float r = _node.Hx;
-            float x = _node.Cx + (wx * r), y = _node.Cy + (wy * r), z = _node.Cz + (wz * r);
-            return _list.Point(x, (y * SlingshotPhysicsVolume.Cos) + (z * SlingshotPhysicsVolume.Sin));
-        }
-
-        /// <summary>A ball's light: two darker crescents away from the light, a lit patch toward it, and its gloss.</summary>
-        private void SphereShading(float gloss)
-        {
-            (float cu, float cv, _) = PhysicsView.Project(_node.Cx, _node.Cy, _node.Cz);
-            float r = _node.Hx;
-            Rgba dark = _node.Skin.Outline;
-
-            // The light's direction on the page (to the upper left).
-            const float lu = -0.6f, lv = 0.8f;
-            Lune(cu, cv, r, lu * r * 0.36f, lv * r * 0.36f, dark.WithAlpha(0.16f));
-            Lune(cu, cv, r, lu * r * 0.78f, lv * r * 0.78f, dark.WithAlpha(0.16f));
-            Command(VolumeOp.Disc, VolumeRole.Shading, -1, _list.Point(cu + (lu * r * 0.3f), cv + (lv * r * 0.3f)), 1, 0f, r * 0.5f, Rgba.White.WithAlpha(0.14f));
-            if (gloss > 0f)
-            {
-                Command(VolumeOp.Disc, VolumeRole.Gloss, -1, _list.Point(cu + (lu * r * 0.48f), cv + (lv * r * 0.48f)), 1, 0f, r * 0.16f, Rgba.White.WithAlpha(0.85f * Math.Min(1f, gloss)));
-                Command(VolumeOp.Disc, VolumeRole.Gloss, -1, _list.Point(cu + (lu * r * 0.2f), cv + (lv * r * 0.66f)), 1, 0f, r * 0.07f, Rgba.White.WithAlpha(0.7f * Math.Min(1f, gloss)));
-            }
-        }
-
-        /// <summary>The part of the disc (cu, cv, r) outside the same disc moved by (ou, ov): a crescent on the far side.</summary>
-        private void Lune(float cu, float cv, float r, float ou, float ov, Rgba color)
-        {
-            float d = (float)Math.Sqrt((ou * ou) + (ov * ov));
-            if (d < 1e-4f || d >= 2f * r)
-            {
-                return;
-            }
-
-            // Where the two circles cross, as angles round each middle.
-            float half = (float)Math.Acos(Math.Max(-1f, Math.Min(1f, d / (2f * r))));
-            float away = (float)Math.Atan2(-ov, -ou);
-            const int steps = 12;
-            int first = -1;
-
-            // The outer arc round the far side, then the moved circle's arc back through the disc.
-            float span = (float)Math.PI - half;
-            for (int i = 0; i <= steps; i++)
-            {
-                float a = away - span + (2f * span * i / steps);
-                int index = _list.Point(cu + (r * (float)Math.Cos(a)), cv + (r * (float)Math.Sin(a)));
-                first = first < 0 ? index : first;
-            }
-
-            for (int i = 1; i < steps; i++)
-            {
-                float a = away + half - (2f * half * i / steps);
-                _list.Point(cu + ou + (r * (float)Math.Cos(a)), cv + ov + (r * (float)Math.Sin(a)));
-            }
-
-            Command(VolumeOp.Fill, VolumeRole.Shading, -1, first, (steps + 1) + (steps - 1), 0f, 0f, color);
-        }
-
-        // ---- Gloss ----
-
-        /// <summary>The shine of a glossy solid: a streak up a round side where it mirrors the light, a spot on a box's front.</summary>
-        private void Gloss(float gloss)
-        {
-            Rgba white = Rgba.White.WithAlpha(0.55f * Math.Min(1f, gloss));
-            if (IsRound())
-            {
-                // The side angle whose normal is nearest the half way between the light and the viewer.
-                float hx = SlingshotPhysicsVolume.LightX, hy = SlingshotPhysicsVolume.LightY + SlingshotPhysicsVolume.Sin, hz = SlingshotPhysicsVolume.LightZ - SlingshotPhysicsVolume.Cos;
-                float a = (hx * _node.Ax) + (hy * _node.Ay) + (hz * _node.Az), w = (hx * _node.Wx) + (hy * _node.Wy) + (hz * _node.Wz);
-                if ((a * a) + (w * w) < 1e-4f)
-                {
-                    return;
-                }
-
-                float angle = (float)Math.Atan2(w, a);
-                if (!SideFacing(angle))
-                {
-                    return;
-                }
-
-                float h = _node.Hy, low = -h * 0.72f, high = h * 0.78f;
-                if (_node.Pictures.Side >= 0 && _node.Pictures.SideAspect > 0f)
-                {
-                    // A label sits on the glass, not under it: the streak leaves it out where it crosses it.
-                    SideWindow(out float u0, out float u1, out float t0, out float t1);
-                    float u = (angle / TwoPi) - 0.25f;
-                    u -= (float)Math.Floor(u);
-                    if (u >= u0 - 0.03f && u <= u1 + 0.03f)
-                    {
-                        float top = h - (t0 * 2f * h), foot = h - (t1 * 2f * h);
-                        if (foot > low)
-                        {
-                            BandOn(low, Math.Min(foot, high), angle - 0.16f, angle + 0.1f, white, VolumeRole.Gloss, 0);
-                        }
-
-                        if (top < high)
-                        {
-                            BandOn(Math.Max(top, low), high, angle - 0.16f, angle + 0.1f, white, VolumeRole.Gloss, 0);
-                        }
-
-                        return;
-                    }
-                }
-
-                BandOn(low, high, angle - 0.16f, angle + 0.1f, white, VolumeRole.Gloss, 0);
-                return;
-            }
-
-            if (_node.Shape != PhysicsPartShape.Box)
-            {
-                return;
-            }
-
-            // The side face most square to the viewer: a round spot near its upper left.
-            int best = -1;
-            float bestToward = 0f;
-            for (int f = 0; f < 6; f++)
-            {
-                if (f == 2 || f == 3 || !_faceSeen[f])
-                {
-                    continue;
-                }
-
-                BoxNormal(f, out _, out float ny, out float nz);
-                float toward = (ny * SlingshotPhysicsVolume.Sin) - (nz * SlingshotPhysicsVolume.Cos);
-                if (toward > bestToward)
-                {
-                    best = f;
-                    bestToward = toward;
-                }
-            }
-
-            if (best >= 0)
-            {
-                (float hu, float hv) = FaceSize(best);
-                float spot = Math.Min(hu, hv) * 0.14f;
-                FaceShape(best, Shapes.Circle, Shapes.CircleCount, -hu * 0.62f, hv * 0.62f, spot, 0f, white, VolumeRole.Gloss, shaded: false);
-                FaceShape(best, Shapes.Circle, Shapes.CircleCount, -hu * 0.4f, hv * 0.7f, spot * 0.5f, 0f, white, VolumeRole.Gloss, shaded: false);
-            }
-        }
-
-        // ---- The hull ----
-
-        /// <summary>The convex hull of the solid's projected vertices (Andrew's monotone chain), written to the list once.</summary>
-        private void Hull()
-        {
-            int n = _vertices;
-            for (int i = 0; i < n; i++)
-            {
-                _index[i] = i;
-                _keys[i] = (_u[i] * 1e6) + _v[i];
-            }
-
-            Array.Sort(_keys, _index, 0, n);
-            int k = 0;
-            for (int i = 0; i < n; i++)
-            {
-                while (k >= 2 && Cross(_hull[k - 2], _hull[k - 1], _index[i]) <= 0f)
-                {
-                    k--;
-                }
-
-                _hull[k++] = _index[i];
-            }
-
-            for (int i = n - 2, lower = k + 1; i >= 0; i--)
-            {
-                while (k >= lower && Cross(_hull[k - 2], _hull[k - 1], _index[i]) <= 0f)
-                {
-                    k--;
-                }
-
-                _hull[k++] = _index[i];
-            }
-
-            int count = Math.Max(1, k - 1);
-            _hullFirst = -1;
-            for (int i = 0; i < count; i++)
-            {
-                int index = Emit(_hull[i]);
-                _hullFirst = _hullFirst < 0 ? index : _hullFirst;
-            }
-
-            _hullCount = count;
-        }
-
-        private float Cross(int o, int a, int b) => ((_u[a] - _u[o]) * (_v[b] - _v[o])) - ((_v[a] - _v[o]) * (_u[b] - _u[o]));
-
-        /// <summary>Unit shapes the brush draws with.</summary>
-        private static class Shapes
-        {
-            public const int CircleCount = 16;
-
-            public static readonly float[] Circle = MakeCircle();
-
-            private static float[] MakeCircle()
-            {
-                var points = new float[CircleCount * 2];
-                for (int i = 0; i < CircleCount; i++)
-                {
-                    double a = i * 2.0 * Math.PI / CircleCount;
-                    points[i * 2] = (float)Math.Cos(a);
-                    points[(i * 2) + 1] = (float)Math.Sin(a);
-                }
-
-                return points;
             }
         }
     }

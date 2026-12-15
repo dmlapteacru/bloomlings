@@ -1,21 +1,25 @@
 using System;
 using Bloomlings.Client.Meta.MiniGames;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
-    /// A pictured item's break in Slingshot+ (the skins plan's P4, the owner's pilot on the jars of 2026-12-14): the item is
-    /// cut into pieces of its own drawn surfaces as they stood at the break, each piece carrying its part of the pictures (its
-    /// triangles with their picture coordinates), its colour under them and its light, so the shards show the label and the lid
-    /// they were cut from. No snapshot and no drawing off the page: a piece is drawn with the same triangles of a picture and
-    /// flat polygons as the item (<see cref="VolumeOp.Mesh"/>), so it works the same on every painter.
+    /// A pictured item's break in Slingshot+ (the skins plan's P4, the owner's pilot on the jars of 2026-12-14; the new look of
+    /// 2026-12-15): the item as it was drawn at the break is cut into pieces on the page, each piece carrying its part of every
+    /// mesh the item was drawn with (its light, its label and lid pictures with their light, its decorations), so the shards
+    /// show the label and the lid they were cut from; the glass itself turns to shards of its own colour with a touch of
+    /// iridescence (<see cref="VolumeFamily.Shard"/>, <see cref="SlingshotPhysicsMatcaps.Shard(Rgba)"/>), each piece with a thin
+    /// white edge where the light catches it and a pixel-wide border in the glass's own hue (never a dark outline). No snapshot and no
+    /// drawing off the page: a piece is drawn with the same indexed triangles of the same pictures (<see cref="VolumeOp.Mesh"/>),
+    /// so it works the same on every painter.
     /// <list type="bullet">
-    /// <item><description>The cut (<see cref="Cut"/>): a round part's side into columns of two or three facets, each in one to
-    /// three pieces across with slanted cuts; each cap that shows into three or four wedges round a point near its middle.
-    /// Seeded by the item's id: the same break always cuts the same way.</description></item>
+    /// <item><description>The cut (<see cref="Cut"/>): the item's silhouette on the page (the hull of its solids' edges) into
+    /// nine to twelve convex cells round seeds scattered over it (a Voronoi cut), every mesh triangle clipped to each cell. Seeded
+    /// by the item's id: the same break always cuts the same way.</description></item>
     /// <item><description>The flight (<see cref="At"/>): as the debris' shards (<see cref="SlingshotPhysicsDebris"/>), each piece
     /// pops a little out from the item's middle and up, keeps <see cref="SlingshotPhysicsDebris.Inherit"/> of the item's
-    /// velocity, falls, spins about its middle and fades out within 0.42–0.68 s; a white glint runs along its top edge as it
+    /// velocity, falls, spins about its middle and fades out within 0.42–0.68 s; a white glint runs along its lit edges as it
     /// turns.</description></item>
     /// </list>
     /// Keep one for each break being shown: it reuses its buffers. Engine-free.
@@ -25,24 +29,44 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The pieces' fall (cells a second squared) and the air's drag on them (a second), as the debris'.</summary>
         private const float Gravity = SlingshotPhysicsDebris.Gravity, Drag = 0.8f;
 
+        /// <summary>The white glint along a piece's lit edges (cells: about a pixel and a half on a phone).</summary>
+        public const float GlintWidth = 0.012f;
+
+        /// <summary>A piece's anti-aliased border in the glass's own hue (cells, about a pixel on a phone).</summary>
+        public const float BorderWidth = 0.008f;
+
+        private const int MaxCell = 32;
+
+        private readonly IVolumeLook _look;
         private readonly VolumeRenderer _renderer;
         private readonly VolumeDrawList _list = new VolumeDrawList();
-        private readonly Action<VolumeBrush> _cutSolid;
-        private Piece[] _pieces = new Piece[24];
-        private float[] _outline = new float[2 * 256];
-        private float[] _mesh = new float[4 * 1024];
-        private int _outlines, _meshes, _seed;
-        private PhysicsItemKind _kind;
-        private float _cu, _cv;
+        private Piece[] _pieces = new Piece[12];
+        private Source[] _sources = new Source[16];
+        private int _sourceCount;
 
-        // Scratch for the cut: the visible facets in the order round the side, and a piece clipped in (along, down).
-        private readonly int[] _arc = new int[SlingshotPhysicsVolume.Segments];
-        private readonly float[] _clipA = new float[24], _clipB = new float[24], _clipC = new float[24], _clipD = new float[24];
+        // The pieces' cells (convex polygons on the page, u, v pairs) and the clipped triangles (u, v, s, t, alpha, piece a vertex).
+        private const int Stride = 6;
+        private float[] _cells = new float[2 * MaxCell * 12];
+        private float[] _tris = new float[Stride * 3 * 1024];
+        private int _triVerts;
+
+        // Scratch: the hull, the seeds, the clips.
+        private float[] _hull = new float[2 * 256];
+        private float[] _seeds = new float[2 * 16];
+        private readonly float[] _clipA = new float[5 * MaxCell], _clipB = new float[5 * MaxCell];
+        private readonly float[] _cellA = new float[2 * MaxCell], _cellB = new float[2 * MaxCell];
+        private int[] _hullOrder = new int[256];
+        private double[] _hullKeys = new double[256];
+        private int _seed;
+        private PhysicsItemKind _kind;
+        private Rgba _tint = C.MinigameShardLilac;
+        private VolumeItem _shown;
+        private float _cu, _cv;
 
         public VolumeShards(IVolumeLook look)
         {
-            _renderer = new VolumeRenderer(look);
-            _cutSolid = CutSolid;
+            _look = look;
+            _renderer = new VolumeRenderer(look) { Caches = false };
         }
 
         /// <summary>How many pieces the last cut made.</summary>
@@ -53,54 +77,84 @@ namespace Bloomlings.Client.UI.Design
 
         private struct Piece
         {
-            public int OutlineFirst, OutlineCount, Glint, MeshFirst, MeshCount, Texture, Part;
-            public Rgba Base, Light, Edge;
+            public int CellFirst, CellCount;
             public float Cu, Cv;
         }
 
+        /// <summary>One mesh of the item as drawn, its triangles cut into the pieces: its picture, its role, its alpha.</summary>
+        private struct Source
+        {
+            public int Texture, Part, Face, First, Count;
+            public VolumeRole Role;
+            public byte Alpha;
+        }
+
         /// <summary>
-        /// Cuts <paramref name="item"/> as it stood at the break (its design, its turn; no flash) into pieces of its drawn
-        /// surfaces, seeded by <paramref name="seed"/> (the item's id). Only its round parts are cut (the jar's body and lid).
+        /// Cuts <paramref name="item"/> as it stood at the break (its design, its turn; no flash) into pieces of its drawn meshes,
+        /// seeded by <paramref name="seed"/> (the item's id).
         /// </summary>
         public void Cut(in VolumeItem item, int seed)
         {
             Count = 0;
-            _outlines = 0;
-            _meshes = 0;
+            _sourceCount = 0;
+            _triVerts = 0;
             _seed = seed;
             _kind = item.Kind;
             (_cu, _cv, _) = PhysicsView.Project(item.X, item.Y, item.Z);
             _renderer.Begin();
-            _renderer.Add(item.With(item.Damage, item.Struck, 0f, 1f));
-            _renderer.Build();
-            _renderer.EachSolid(_cutSolid);
+            VolumeItem shown = item.With(item.Damage, item.Struck, 0f, 1f);
+            _shown = shown;
+            _tint = _look.Skin(shown, 0).Side;
+            _renderer.Add(shown);
+            VolumeDrawList drawn = _renderer.Build();
+            if (!Hull(drawn))
+            {
+                return;
+            }
+
+            Cells();
+            for (int c = 0; c < drawn.Count; c++)
+            {
+                VolumeCommand command = drawn[c];
+                // The pieces are the surface's: no edge strip round the whole jar, no shadow.
+                if (command.Op != VolumeOp.Mesh || command.Item < 0 || command.Role == VolumeRole.Contact || command.Role == VolumeRole.Shadow || command.Role == VolumeRole.Edge)
+                {
+                    continue;
+                }
+
+                VolumeSkin skin = _look.Skin(shown, command.Part);
+                // The glass's own light (not a picture on it) becomes the shards' pastel glass.
+                bool glass = command.Role == VolumeRole.Face && (skin.Family == VolumeFamily.Glass || skin.Family == VolumeFamily.ClearGlass)
+                    && SlingshotPhysicsMatcaps.Get(command.Texture).Picture < 0;
+                AddSource(drawn, command, glass);
+            }
         }
 
         /// <summary>
         /// The pieces <paramref name="since"/> seconds after the break, as a draw list in view-plane cells (cleared and refilled:
         /// keep the result only until the next call), the item moving at (<paramref name="vu"/>, <paramref name="vv"/>) view-plane
-        /// cells a second as it broke (V up). Empty before the break and once every piece has gone.
+        /// cells a second as it broke (V up). Empty before the break and once every piece has gone. One mesh for each of the item's
+        /// meshes (its pieces' alphas in their vertices) and a glint for each piece.
         /// </summary>
         public VolumeDrawList At(float since, float vu = 0f, float vv = 0f)
         {
             _list.Clear();
-            if (since < 0f || since > Seconds || float.IsNaN(since))
+            if (since < 0f || since > Seconds || float.IsNaN(since) || Count == 0)
             {
                 return _list;
             }
 
             _list.Note(0, (int)_kind, -1);
             float iu = vu * SlingshotPhysicsDebris.Inherit, iv = vv * SlingshotPhysicsDebris.Inherit;
+            Span<float> cos = stackalloc float[Count], sin = stackalloc float[Count], ou = stackalloc float[Count], ov = stackalloc float[Count];
+            Span<byte> alpha = stackalloc byte[Count];
+            Span<float> glint = stackalloc float[Count];
             for (int i = 0; i < Count; i++)
             {
                 ref Piece piece = ref _pieces[i];
                 float life = 0.42f + (Hash(i, 3) * 0.26f);
-                if (since > life)
-                {
-                    continue;
-                }
-
-                float alpha = Math.Max(0f, Math.Min(1f, (life - since) / 0.22f));
+                float a = since > life ? 0f : Math.Max(0f, Math.Min(1f, (life - since) / 0.22f));
+                alpha[i] = (byte)Math.Round(a * 255f);
 
                 // Out from the item's middle a little, up a little, then falling; spinning about its own middle.
                 float du = piece.Cu - _cu, dv = piece.Cv - _cv, length = (float)Math.Sqrt((du * du) + (dv * dv));
@@ -115,41 +169,66 @@ namespace Bloomlings.Client.UI.Design
                 float startU = (du / length * burst) + ((Hash(i, 2) - 0.5f) * 0.3f) + iu;
                 float startV = (dv / length * burst * 0.6f) + 0.15f + (Hash(i, 4) * 0.55f) + iv;
                 float slow = (1f - (float)Math.Exp(-Drag * since)) / Drag, terminal = Gravity / Drag;
-                float ou = startU * slow, ov = (startV * slow) - ((terminal * since) - (terminal * slow));
+                ou[i] = startU * slow;
+                ov[i] = (startV * slow) - ((terminal * since) - (terminal * slow));
                 float turn = ((Hash(i, 8) < 0.5f ? -1f : 1f) * (160f + (Hash(i, 9) * 220f)) * since) * (float)Math.PI / 180f;
-                float cos = (float)Math.Cos(turn), sin = (float)Math.Sin(turn);
-                float glint = (float)Math.Pow(Math.Abs(Math.Sin((turn * 2f) + (Hash(i, 7) * 3f))), 10.0);
+                cos[i] = (float)Math.Cos(turn);
+                sin[i] = (float)Math.Sin(turn);
+                glint[i] = (float)Math.Pow(Math.Abs(Math.Sin((turn * 2f) + (Hash(i, 7) * 3f))), 10.0);
+            }
 
-                int outline = _list.PointCount;
-                for (int p = 0; p < piece.OutlineCount; p++)
+            for (int m = 0; m < _sourceCount; m++)
+            {
+                ref Source source = ref _sources[m];
+                int first = _list.PointCount, indexFirst = _list.IndexTotal, count = 0;
+                for (int v = source.First; v < source.First + source.Count; v += 3)
                 {
-                    Move(piece, _outline[(piece.OutlineFirst + p) * 2], _outline[((piece.OutlineFirst + p) * 2) + 1], cos, sin, ou, ov, out float u, out float v);
-                    _list.Point(u, v);
-                }
-
-                Add(VolumeOp.Fill, VolumeRole.Base, piece.Part, outline, piece.OutlineCount, 0f, piece.Base.WithAlpha(piece.Base.A / 255f * alpha));
-                if (piece.MeshCount > 0)
-                {
-                    int mesh = _list.PointCount;
-                    for (int p = 0; p < piece.MeshCount; p++)
+                    int p = (int)_tris[(v * Stride) + 5];
+                    if (alpha[p] == 0)
                     {
-                        int at = (piece.MeshFirst + p) * 4;
-                        Move(piece, _mesh[at], _mesh[at + 1], cos, sin, ou, ov, out float u, out float v);
-                        _list.Point(u, v, _mesh[at + 2], _mesh[at + 3]);
+                        continue;
                     }
 
-                    Add(VolumeOp.Mesh, VolumeRole.Face, piece.Part, mesh, piece.MeshCount, 0f, piece.Base.WithAlpha(alpha), piece.Texture);
+                    for (int k = 0; k < 3; k++)
+                    {
+                        int at = (v + k) * Stride;
+                        Move(_pieces[p], _tris[at], _tris[at + 1], cos[p], sin[p], ou[p], ov[p], out float u, out float w);
+                        _list.Point(u, w, _tris[at + 2], _tris[at + 3], (byte)Math.Round(alpha[p] * source.Alpha * _tris[at + 4] / (255f * 255f)));
+                        _list.Index(count++);
+                    }
                 }
 
-                if (piece.Light.A > 0)
+                if (count > 0)
                 {
-                    Add(VolumeOp.Fill, VolumeRole.Shading, piece.Part, outline, piece.OutlineCount, 0f, piece.Light.WithAlpha(piece.Light.A / 255f * alpha));
+                    _list.Add(new VolumeCommand(VolumeOp.Mesh, source.Role, source.Face, 0, 0, source.Part, first, count, 0f, 0f, Rgba.White, source.Texture, indexFirst, count, true));
                 }
+            }
 
-                Add(VolumeOp.Stroke, VolumeRole.Seal, piece.Part, outline, piece.OutlineCount, SlingshotPhysicsVolume.SealWidth * 1.4f, piece.Edge.WithAlpha(0.75f * alpha));
-                if (piece.Glint > 1)
+            // Each piece's border in the glass's own hue, a pixel wide (the painters smooth strokes, never the triangles' edges).
+            Rgba border = SlingshotPhysicsMatcaps.Tone(_tint, 0.92f, 0.04f);
+            for (int i = 0; i < Count; i++)
+            {
+                if (alpha[i] > 0)
                 {
-                    Add(VolumeOp.Line, VolumeRole.Gloss, piece.Part, outline, piece.Glint, SlingshotPhysicsVolume.SealWidth * 1.8f, Rgba.White.WithAlpha((0.45f + (0.5f * glint)) * alpha));
+                    ref Piece piece = ref _pieces[i];
+                    int first = -1;
+                    for (int k = 0; k < piece.CellCount; k++)
+                    {
+                        int at = (piece.CellFirst + k) * 2;
+                        Move(piece, _cells[at], _cells[at + 1], cos[i], sin[i], ou[i], ov[i], out float u, out float v);
+                        int index = _list.Point(u, v);
+                        first = first < 0 ? index : first;
+                    }
+
+                    _list.Add(new VolumeCommand(VolumeOp.Stroke, VolumeRole.Base, -1, 0, 0, 0, first, piece.CellCount, BorderWidth, 0f, border.WithAlpha(0.7f * alpha[i] / 255f)));
+                }
+            }
+
+            for (int i = 0; i < Count; i++)
+            {
+                if (alpha[i] > 0)
+                {
+                    Glint(i, cos[i], sin[i], ou[i], ov[i], Rgba.White.WithAlpha((0.45f + (0.5f * glint[i])) * alpha[i] / 255f));
                 }
             }
 
@@ -163,289 +242,401 @@ namespace Bloomlings.Client.UI.Design
             mv = piece.Cv + (du * sin) + (dv * cos) + ov;
         }
 
-        private void Add(VolumeOp op, VolumeRole role, int part, int first, int count, float width, Rgba color, int texture = -1) =>
-            _list.Add(new VolumeCommand(op, role, -1, 0, 0, part, first, count, width, 0f, color, texture));
+        /// <summary>A white line along a piece's edges that face the light (one run: the piece is convex).</summary>
+        private void Glint(int i, float cos, float sin, float ou, float ov, Rgba color)
+        {
+            ref Piece piece = ref _pieces[i];
+            int n = piece.CellCount;
+            int start = -1;
+            for (int e = 0; e < n; e++)
+            {
+                if (Lit(piece, e, cos, sin) && !Lit(piece, (e + n - 1) % n, cos, sin))
+                {
+                    start = e;
+                    break;
+                }
+            }
+
+            if (start < 0)
+            {
+                return;
+            }
+
+            int first = -1, count = 0;
+            for (int k = 0; k <= n && (k == 0 || Lit(piece, (start + k - 1) % n, cos, sin)); k++)
+            {
+                int at = (piece.CellFirst + ((start + k) % n)) * 2;
+                Move(piece, _cells[at], _cells[at + 1], cos, sin, ou, ov, out float u, out float v);
+                int index = _list.Point(u, v);
+                first = count == 0 ? index : first;
+                count++;
+            }
+
+            if (count >= 2)
+            {
+                _list.Add(new VolumeCommand(VolumeOp.Line, VolumeRole.Gloss, -1, 0, 0, 0, first, count, GlintWidth, 0f, color));
+            }
+        }
+
+        /// <summary>Whether a piece's edge e, turned, faces the light (its cell runs counter-clockwise, V up).</summary>
+        private bool Lit(in Piece piece, int e, float cos, float sin)
+        {
+            int n = piece.CellCount;
+            int a = (piece.CellFirst + e) * 2, b = (piece.CellFirst + ((e + 1) % n)) * 2;
+            float du = _cells[b] - _cells[a], dv = _cells[b + 1] - _cells[a + 1];
+            float ru = (du * cos) - (dv * sin), rv = (du * sin) + (dv * cos), l = (float)Math.Sqrt((ru * ru) + (rv * rv));
+            return l > 1e-5f && (((rv / l) * SlingshotPhysicsMatcaps.L2X) - ((ru / l) * SlingshotPhysicsMatcaps.L2Y)) > 0.3f;
+        }
 
         // ---- The cut ----
 
-        private void CutSolid(VolumeBrush b)
+        /// <summary>The item's silhouette on the page: the convex hull of its solids' edges (counter-clockwise, V up).</summary>
+        private bool Hull(VolumeDrawList drawn)
         {
-            if (!b.Round)
+            int m = 0;
+            for (int c = 0; c < drawn.Count; c++)
             {
-                return;
-            }
-
-            const int N = SlingshotPhysicsVolume.Segments;
-            VolumeSkin skin = b.Skin;
-            VolumePictures pictures = b.Pictures;
-            int part = b.Part;
-
-            // The side: the facets that face the viewer in their order round it (one run: the solid is convex).
-            int start = 0;
-            for (int k = 0; k < N; k++)
-            {
-                if (!b.FacetSeen(k))
+                VolumeCommand command = drawn[c];
+                if (command.Role != VolumeRole.Outline)
                 {
-                    start = k;
-                    break;
-                }
-            }
-
-            int arc = 0;
-            for (int i = 1; i <= N; i++)
-            {
-                int k = (start + i) % N;
-                if (b.FacetSeen(k))
-                {
-                    _arc[arc++] = k;
-                }
-                else if (arc > 0)
-                {
-                    break;
-                }
-            }
-
-            if (arc > 0)
-            {
-                float height = 2f * b.HalfHeight;
-                bool thin = height < 0.3f;
-                int rows = thin ? 1 : Math.Max(1, Math.Min(3, (int)Math.Round(height / 0.42f)));
-                float w0 = 0f, w1 = 1f, t0 = 0f, t1 = 1f;
-                if (pictures.Side >= 0)
-                {
-                    b.SideWindow(out w0, out w1, out t0, out t1);
-                }
-
-                int column = 0;
-                for (int c0 = 0; c0 < arc;)
-                {
-                    int width = thin ? 4 + (int)(Hash(100 + column, part) * 2f) : 2 + (int)(Hash(100 + column, part) * 2f);
-                    int c1 = Math.Min(arc, c0 + width);
-                    if (arc - c1 < 2)
-                    {
-                        // Never a sliver of one facet at the end.
-                        c1 = arc;
-                    }
-
-                    float topL = 0f, topR = 0f;
-                    for (int row = 0; row < rows; row++)
-                    {
-                        float botL = 1f, botR = 1f;
-                        if (row < rows - 1)
-                        {
-                            float mid = (row + 1f) / rows;
-                            botL = mid + ((Hash(200 + column, (row * 7) + part) - 0.5f) * 0.3f / rows);
-                            botR = mid + ((Hash(300 + column, (row * 7) + part) - 0.5f) * 0.3f / rows);
-                        }
-
-                        SidePiece(b, skin, pictures, part, c0, c1, topL, topR, botL, botR, w0, w1, t0, t1);
-                        topL = botL;
-                        topR = botR;
-                    }
-
-                    c0 = c1;
-                    column++;
-                }
-            }
-
-            for (int c = 0; c < 2; c++)
-            {
-                bool top = c == 1;
-                if (b.CapSeen(top))
-                {
-                    CapPieces(b, skin, pictures, part, top);
-                }
-            }
-        }
-
-        /// <summary>
-        /// One piece of a side: the facets of the arc from <paramref name="c0"/> to <paramref name="c1"/> between two slanted
-        /// cuts (their heights down the side at its left and right ends), its outline along them, the picture's triangles where
-        /// its window falls in it, its colour and the light of its middle facet.
-        /// </summary>
-        private void SidePiece(VolumeBrush b, VolumeSkin skin, VolumePictures pictures, int part, int c0, int c1, float topL, float topR, float botL, float botR, float w0, float w1, float t0, float t1)
-        {
-            ref Piece piece = ref NewPiece();
-            int span = c1 - c0;
-            piece.Part = part;
-            piece.OutlineFirst = _outlines;
-            float su = 0f, sv = 0f;
-            for (int i = 0; i <= span; i++)
-            {
-                FacetPoint(b, c0, span, i, Lerp(topL, topR, i / (float)span), out float u, out float v);
-                OutlinePoint(u, v);
-                su += u;
-                sv += v;
-            }
-
-            piece.Glint = span + 1;
-            for (int i = span; i >= 0; i--)
-            {
-                FacetPoint(b, c0, span, i, Lerp(botL, botR, i / (float)span), out float u, out float v);
-                OutlinePoint(u, v);
-                su += u;
-                sv += v;
-            }
-
-            piece.OutlineCount = _outlines - piece.OutlineFirst;
-            piece.Cu = su / piece.OutlineCount;
-            piece.Cv = sv / piece.OutlineCount;
-            int middle = _arc[c0 + (span / 2)];
-            float light = b.FacetStep(middle) / SlingshotPhysicsVolume.Steps;
-            piece.Edge = skin.Outline;
-            piece.MeshFirst = _meshes;
-            piece.Texture = pictures.Side;
-            if (pictures.Side < 0)
-            {
-                piece.Base = SlingshotPhysicsVolume.Tone(skin.Side, light);
-                piece.Light = default;
-                piece.MeshCount = 0;
-                return;
-            }
-
-            piece.Base = skin.Side;
-            piece.Light = SlingshotPhysicsVolume.Overlay(light);
-            for (int i = 0; i < span; i++)
-            {
-                int k = _arc[c0 + i];
-                VolumeBrush.FacetWrap(k, out float a, out float z);
-
-                // The facet's part of the piece, in (along the facet, down the side), clipped to the picture's window.
-                float l = i / (float)span, r = (i + 1) / (float)span;
-                int n = 0;
-                Set(_clipA, n++, 0f, Lerp(topL, topR, l));
-                Set(_clipA, n++, 1f, Lerp(topL, topR, r));
-                Set(_clipA, n++, 1f, Lerp(botL, botR, r));
-                Set(_clipA, n++, 0f, Lerp(botL, botR, l));
-                float s0 = (w0 - a) / (z - a), s1 = (w1 - a) / (z - a);
-                n = Clip(_clipA, n, _clipB, 1f, 0f, -s0);
-                n = Clip(_clipB, n, _clipC, -1f, 0f, s1);
-                n = Clip(_clipC, n, _clipD, 0f, 1f, -t0);
-                n = Clip(_clipD, n, _clipA, 0f, -1f, t1);
-                for (int f = 1; f + 1 < n; f++)
-                {
-                    MeshPoint(b, k, a, z, w0, w1, t0, t1, _clipA[0], _clipA[1]);
-                    MeshPoint(b, k, a, z, w0, w1, t0, t1, _clipA[f * 2], _clipA[(f * 2) + 1]);
-                    MeshPoint(b, k, a, z, w0, w1, t0, t1, _clipA[(f + 1) * 2], _clipA[((f + 1) * 2) + 1]);
-                }
-            }
-
-            piece.MeshCount = _meshes - piece.MeshFirst;
-        }
-
-        /// <summary>A point on the arc's facets: facet boundary <paramref name="i"/> of the piece's span, <paramref name="down"/> the side.</summary>
-        private void FacetPoint(VolumeBrush b, int c0, int span, int i, float down, out float u, out float v)
-        {
-            int at = c0 + i;
-            if (i == span)
-            {
-                b.FacetAt(_arc[at - 1], 1f, down, out u, out v);
-                return;
-            }
-
-            b.FacetAt(_arc[at], 0f, down, out u, out v);
-        }
-
-        private void MeshPoint(VolumeBrush b, int k, float a, float z, float w0, float w1, float t0, float t1, float along, float down)
-        {
-            b.FacetAt(k, along, down, out float u, out float v);
-            float round = a + ((z - a) * along);
-            Room(ref _mesh, (_meshes + 1) * 4);
-            int at = _meshes++ * 4;
-            _mesh[at] = u;
-            _mesh[at + 1] = v;
-            _mesh[at + 2] = (round - w0) / (w1 - w0);
-            _mesh[at + 3] = (down - t0) / (t1 - t0);
-        }
-
-        /// <summary>
-        /// A cap that shows, in three or four wedges round a point near its middle: each its ring's arc and that point, the
-        /// picture's fan over it (the cap is flat: a point's picture coordinates are the same mix of its ring vertices'), its
-        /// colour and the cap's light.
-        /// </summary>
-        private void CapPieces(VolumeBrush b, VolumeSkin skin, VolumePictures pictures, int part, bool top)
-        {
-            const int N = SlingshotPhysicsVolume.Segments;
-            int salt = (part * 11) + (top ? 5 : 1);
-            int picture = top ? pictures.Top : pictures.Foot;
-            Rgba color = top ? skin.Top : skin.Foot;
-            Rgba light = b.CapLight(top);
-            float share = pictures.CapShare;
-
-            // The inner point: a mix of three ring vertices a third apart, near the middle.
-            int i0 = (int)(Hash(500, salt) * N);
-            float wa = 0.25f + (Hash(501, salt) * 0.2f), wb = 0.25f + (Hash(502, salt) * 0.2f), wc = 1f - wa - wb;
-            float cu = 0f, cv = 0f, cs = 0f, ct = 0f;
-            for (int j = 0; j < 3; j++)
-            {
-                int k = (i0 + (j * N / 3)) % N;
-                float w = j == 0 ? wa : j == 1 ? wb : wc;
-                int vertex = top ? k : N + k;
-                cu += b.VertexU(vertex) * w;
-                cv += b.VertexV(vertex) * w;
-                VolumeBrush.CapTexel(top, k, share, out float s, out float t);
-                cs += s * w;
-                ct += t * w;
-            }
-
-            int wedges = 3 + (Hash(503, salt) < 0.5f ? 1 : 0);
-            int from = (int)(Hash(504, salt) * N);
-            for (int w = 0; w < wedges; w++)
-            {
-                int k0 = from + (w * N / wedges), k1 = from + ((w + 1) * N / wedges);
-                ref Piece piece = ref NewPiece();
-                piece.Part = part;
-                piece.OutlineFirst = _outlines;
-                float su = cu, sv = cv;
-                for (int k = k0; k <= k1; k++)
-                {
-                    int vertex = top ? k % N : N + (k % N);
-                    OutlinePoint(b.VertexU(vertex), b.VertexV(vertex));
-                    su += b.VertexU(vertex);
-                    sv += b.VertexV(vertex);
-                }
-
-                piece.Glint = k1 - k0 + 1;
-                OutlinePoint(cu, cv);
-                piece.OutlineCount = _outlines - piece.OutlineFirst;
-                piece.Cu = su / piece.OutlineCount;
-                piece.Cv = sv / piece.OutlineCount;
-                piece.Edge = skin.Outline;
-                piece.MeshFirst = _meshes;
-                piece.Texture = picture;
-                if (picture < 0)
-                {
-                    piece.Base = light.A > 0 ? light.Over(color).WithAlpha(color.A / 255f) : color;
-                    piece.Light = default;
-                    piece.MeshCount = 0;
                     continue;
                 }
 
-                piece.Base = color;
-                piece.Light = light;
-                for (int k = k0; k < k1; k++)
+                if (command.Op == VolumeOp.Ring)
                 {
-                    CapPoint(cu, cv, cs, ct);
-                    for (int e = 0; e < 2; e++)
+                    float u = drawn.Points[command.First * 2], v = drawn.Points[(command.First * 2) + 1];
+                    for (int k = 0; k < 24; k++)
                     {
-                        int ring = (k + e) % N, vertex = top ? ring : N + ring;
-                        VolumeBrush.CapTexel(top, ring, share, out float s, out float t);
-                        CapPoint(b.VertexU(vertex), b.VertexV(vertex), s, t);
+                        double a = k * Math.PI / 12.0;
+                        AddHullPoint(ref m, u + (command.Radius * (float)Math.Cos(a)), v + (command.Radius * (float)Math.Sin(a)));
                     }
+
+                    continue;
                 }
 
-                piece.MeshCount = _meshes - piece.MeshFirst;
+                for (int i = command.First; i < command.First + command.Count; i++)
+                {
+                    AddHullPoint(ref m, drawn.Points[i * 2], drawn.Points[(i * 2) + 1]);
+                }
+            }
+
+            if (m < 3)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < m; i++)
+            {
+                _hullOrder[i] = i;
+                _hullKeys[i] = (_hull[i * 2] * 1e6) + _hull[(i * 2) + 1];
+            }
+
+            Array.Sort(_hullKeys, _hullOrder, 0, m);
+            Span<int> chain = stackalloc int[(2 * m) + 2];
+            int k2 = 0;
+            for (int i = 0; i < m; i++)
+            {
+                while (k2 >= 2 && Cross(chain[k2 - 2], chain[k2 - 1], _hullOrder[i]) <= 0f)
+                {
+                    k2--;
+                }
+
+                chain[k2++] = _hullOrder[i];
+            }
+
+            for (int i = m - 2, lower = k2 + 1; i >= 0; i--)
+            {
+                while (k2 >= lower && Cross(chain[k2 - 2], chain[k2 - 1], _hullOrder[i]) <= 0f)
+                {
+                    k2--;
+                }
+
+                chain[k2++] = _hullOrder[i];
+            }
+
+            int count = Math.Min(MaxCell - 8, k2 - 1);
+            Span<float> hull = stackalloc float[count * 2];
+            for (int i = 0; i < count; i++)
+            {
+                // Evenly through the chain when it is longer than a cell may be.
+                int at = chain[(int)((long)i * (k2 - 1) / count)];
+                hull[i * 2] = _hull[at * 2];
+                hull[(i * 2) + 1] = _hull[(at * 2) + 1];
+            }
+
+            for (int i = 0; i < count * 2; i++)
+            {
+                _cellA[i] = hull[i];
+            }
+
+            _hullCount = count;
+            return count >= 3;
+        }
+
+        private int _hullCount;
+
+        private void AddHullPoint(ref int m, float u, float v)
+        {
+            if ((m + 1) * 2 > _hull.Length)
+            {
+                Array.Resize(ref _hull, _hull.Length * 2);
+                Array.Resize(ref _hullOrder, _hull.Length / 2);
+                Array.Resize(ref _hullKeys, _hull.Length / 2);
+            }
+
+            _hull[m * 2] = u;
+            _hull[(m * 2) + 1] = v;
+            m++;
+        }
+
+        private float Cross(int o, int a, int b) =>
+            ((_hull[a * 2] - _hull[o * 2]) * (_hull[(b * 2) + 1] - _hull[(o * 2) + 1])) - ((_hull[(a * 2) + 1] - _hull[(o * 2) + 1]) * (_hull[b * 2] - _hull[o * 2]));
+
+        /// <summary>The pieces' cells: seeds scattered over the hull, each seed's cell the hull clipped to the half-planes nearer to it than to every other seed.</summary>
+        private void Cells()
+        {
+            float minU = float.MaxValue, maxU = float.MinValue, minV = float.MaxValue, maxV = float.MinValue;
+            for (int i = 0; i < _hullCount; i++)
+            {
+                minU = Math.Min(minU, _cellA[i * 2]);
+                maxU = Math.Max(maxU, _cellA[i * 2]);
+                minV = Math.Min(minV, _cellA[(i * 2) + 1]);
+                maxV = Math.Max(maxV, _cellA[(i * 2) + 1]);
+            }
+
+            int seeds = 9 + (int)(Hash(900, 1) * 4f);
+            int placed = 0;
+            for (int attempt = 0; attempt < 200 && placed < seeds; attempt++)
+            {
+                float u = minU + ((maxU - minU) * (0.08f + (0.84f * Hash(1000 + attempt, 2))));
+                float v = minV + ((maxV - minV) * (0.08f + (0.84f * Hash(1000 + attempt, 3))));
+                if (InsideHull(u, v))
+                {
+                    _seeds[placed * 2] = u;
+                    _seeds[(placed * 2) + 1] = v;
+                    placed++;
+                }
+            }
+
+            Span<float> hull = stackalloc float[_hullCount * 2];
+            for (int i = 0; i < _hullCount * 2; i++)
+            {
+                hull[i] = _cellA[i];
+            }
+
+            int cellAt = 0;
+            for (int s = 0; s < placed; s++)
+            {
+                int n = _hullCount;
+                for (int i = 0; i < n * 2; i++)
+                {
+                    _cellA[i] = hull[i];
+                }
+
+                float[] from = _cellA, to = _cellB;
+                float su = _seeds[s * 2], sv = _seeds[(s * 2) + 1];
+                for (int o = 0; o < placed && n >= 3; o++)
+                {
+                    if (o == s)
+                    {
+                        continue;
+                    }
+
+                    // Nearer to s than to o: (o − s)·p ≤ (|o|² − |s|²)/2.
+                    float ouu = _seeds[o * 2], ovv = _seeds[(o * 2) + 1];
+                    float a = -(ouu - su), b = -(ovv - sv), c = (((ouu * ouu) + (ovv * ovv)) - ((su * su) + (sv * sv))) / 2f;
+                    n = ClipCell(from, n, to, a, b, c);
+                    (from, to) = (to, from);
+                }
+
+                if (n < 3)
+                {
+                    continue;
+                }
+
+                if ((cellAt + n) * 2 > _cells.Length)
+                {
+                    Array.Resize(ref _cells, Math.Max((cellAt + n) * 2, _cells.Length * 2));
+                }
+
+                ref Piece piece = ref NewPiece();
+                piece.CellFirst = cellAt;
+                piece.CellCount = n;
+                float cu = 0f, cv = 0f;
+                for (int i = 0; i < n; i++)
+                {
+                    _cells[(cellAt + i) * 2] = from[i * 2];
+                    _cells[((cellAt + i) * 2) + 1] = from[(i * 2) + 1];
+                    cu += from[i * 2];
+                    cv += from[(i * 2) + 1];
+                }
+
+                piece.Cu = cu / n;
+                piece.Cv = cv / n;
+                cellAt += n;
             }
         }
 
-        private void CapPoint(float u, float v, float s, float t)
+        private bool InsideHull(float u, float v)
         {
-            Room(ref _mesh, (_meshes + 1) * 4);
-            int at = _meshes++ * 4;
-            _mesh[at] = u;
-            _mesh[at + 1] = v;
-            _mesh[at + 2] = s;
-            _mesh[at + 3] = t;
+            for (int i = 0; i < _hullCount; i++)
+            {
+                int j = (i + 1) % _hullCount;
+                float cross = ((_cellA[j * 2] - _cellA[i * 2]) * (v - _cellA[(i * 2) + 1])) - ((_cellA[(j * 2) + 1] - _cellA[(i * 2) + 1]) * (u - _cellA[i * 2]));
+                if (cross < 0f)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>A convex polygon (u, v pairs) clipped to the half-plane a·u + b·v + c ≥ 0 (Sutherland–Hodgman); the count kept.</summary>
+        private static int ClipCell(float[] from, int count, float[] to, float a, float b, float c)
+        {
+            int kept = 0;
+            for (int i = 0; i < count; i++)
+            {
+                float pu = from[i * 2], pv = from[(i * 2) + 1];
+                float qu = from[((i + 1) % count) * 2], qv = from[(((i + 1) % count) * 2) + 1];
+                float dp = (a * pu) + (b * pv) + c, dq = (a * qu) + (b * qv) + c;
+                if (dp >= 0f && kept < MaxCell)
+                {
+                    to[kept * 2] = pu;
+                    to[(kept * 2) + 1] = pv;
+                    kept++;
+                }
+
+                if ((dp >= 0f) != (dq >= 0f) && kept < MaxCell)
+                {
+                    float t = dp / (dp - dq);
+                    to[kept * 2] = pu + ((qu - pu) * t);
+                    to[(kept * 2) + 1] = pv + ((qv - pv) * t);
+                    kept++;
+                }
+            }
+
+            return kept;
+        }
+
+        /// <summary>
+        /// One of the item's meshes cut into the pieces: each triangle clipped to each piece's cell and fanned. The glass's own
+        /// light becomes the shards' pastel light at the same normals (its texels taken back into one tile).
+        /// </summary>
+        private void AddSource(VolumeDrawList drawn, in VolumeCommand command, bool glass)
+        {
+            if (_sourceCount == _sources.Length)
+            {
+                Array.Resize(ref _sources, _sources.Length * 2);
+            }
+
+            int tiles = 1;
+            int texture = command.Texture;
+            if (glass)
+            {
+                VolumeTexture made = SlingshotPhysicsMatcaps.Get(command.Texture);
+                tiles = Math.Max(1, made.Width / Math.Max(1, made.Height));
+                texture = SlingshotPhysicsMatcaps.Shard(_look.Skin(_shown, command.Part).Side);
+            }
+
+            ref Source source = ref _sources[_sourceCount++];
+            source.Texture = texture;
+            source.Part = command.Part;
+            source.Face = command.Face;
+            source.Role = command.Role;
+            source.Alpha = command.Color.A;
+            source.First = _triVerts;
+            for (int t = command.IndexFirst; t + 2 < command.IndexFirst + command.IndexCount; t += 3)
+            {
+                for (int p = 0; p < Count; p++)
+                {
+                    ref Piece piece = ref _pieces[p];
+                    int n = 3;
+                    for (int k = 0; k < 3; k++)
+                    {
+                        int vertex = command.First + drawn.Indices[t + k];
+                        float s = drawn.Texels[vertex * 2], tt = drawn.Texels[(vertex * 2) + 1];
+                        if (glass)
+                        {
+                            float x = s * tiles;
+                            s = x - (float)Math.Floor(Math.Min(x, tiles - 1e-4f));
+                        }
+
+                        _clipA[k * 5] = drawn.Points[vertex * 2];
+                        _clipA[(k * 5) + 1] = drawn.Points[(vertex * 2) + 1];
+                        _clipA[(k * 5) + 2] = s;
+                        _clipA[(k * 5) + 3] = tt;
+                        _clipA[(k * 5) + 4] = drawn.Alphas[vertex];
+                    }
+
+                    float[] from = _clipA, to = _clipB;
+                    for (int e = 0; e < piece.CellCount && n >= 3; e++)
+                    {
+                        int a = (piece.CellFirst + e) * 2, b = (piece.CellFirst + ((e + 1) % piece.CellCount)) * 2;
+                        float eu = _cells[b] - _cells[a], ev = _cells[b + 1] - _cells[a + 1];
+
+                        // Inside a counter-clockwise cell: left of each edge.
+                        n = ClipVertices(from, n, to, -ev, eu, (ev * _cells[a]) - (eu * _cells[a + 1]));
+                        (from, to) = (to, from);
+                    }
+
+                    for (int f = 1; f + 1 < n; f++)
+                    {
+                        TriVertex(from, 0, p);
+                        TriVertex(from, f, p);
+                        TriVertex(from, f + 1, p);
+                    }
+                }
+            }
+
+            source.Count = _triVerts - source.First;
+        }
+
+        private void TriVertex(float[] from, int i, int piece)
+        {
+            if ((_triVerts + 1) * Stride > _tris.Length)
+            {
+                Array.Resize(ref _tris, _tris.Length * 2);
+            }
+
+            int at = _triVerts * Stride;
+            _tris[at] = from[i * 5];
+            _tris[at + 1] = from[(i * 5) + 1];
+            _tris[at + 2] = from[(i * 5) + 2];
+            _tris[at + 3] = from[(i * 5) + 3];
+            _tris[at + 4] = from[(i * 5) + 4];
+            _tris[at + 5] = piece;
+            _triVerts++;
+        }
+
+        /// <summary>A convex polygon of mesh vertices (u, v, s, t, alpha) clipped to a·u + b·v + c ≥ 0, its picture coordinates carried along.</summary>
+        private static int ClipVertices(float[] from, int count, float[] to, float a, float b, float c)
+        {
+            int kept = 0;
+            for (int i = 0; i < count; i++)
+            {
+                int p = i * 5, q = ((i + 1) % count) * 5;
+                float dp = (a * from[p]) + (b * from[p + 1]) + c, dq = (a * from[q]) + (b * from[q + 1]) + c;
+                if (dp >= 0f && kept < MaxCell)
+                {
+                    Array.Copy(from, p, to, kept * 5, 5);
+                    kept++;
+                }
+
+                if ((dp >= 0f) != (dq >= 0f) && kept < MaxCell)
+                {
+                    float t = dp / (dp - dq);
+                    for (int k = 0; k < 5; k++)
+                    {
+                        to[(kept * 5) + k] = from[p + k] + ((from[q + k] - from[p + k]) * t);
+                    }
+
+                    kept++;
+                }
+            }
+
+            return kept;
         }
 
         private ref Piece NewPiece()
@@ -458,54 +649,6 @@ namespace Bloomlings.Client.UI.Design
             _pieces[Count] = default;
             return ref _pieces[Count++];
         }
-
-        private void OutlinePoint(float u, float v)
-        {
-            Room(ref _outline, (_outlines + 1) * 2);
-            _outline[_outlines * 2] = u;
-            _outline[(_outlines * 2) + 1] = v;
-            _outlines++;
-        }
-
-        private static void Room(ref float[] buffer, int length)
-        {
-            if (length > buffer.Length)
-            {
-                Array.Resize(ref buffer, Math.Max(length, buffer.Length * 2));
-            }
-        }
-
-        private static void Set(float[] points, int index, float x, float y)
-        {
-            points[index * 2] = x;
-            points[(index * 2) + 1] = y;
-        }
-
-        /// <summary>A convex polygon (x, y pairs) clipped to the half-plane a·x + b·y + c ≥ 0 (Sutherland–Hodgman); the count kept.</summary>
-        private static int Clip(float[] from, int count, float[] to, float a, float b, float c)
-        {
-            int kept = 0;
-            for (int i = 0; i < count; i++)
-            {
-                float px = from[i * 2], py = from[(i * 2) + 1];
-                float qx = from[((i + 1) % count) * 2], qy = from[(((i + 1) % count) * 2) + 1];
-                float dp = (a * px) + (b * py) + c, dq = (a * qx) + (b * qy) + c;
-                if (dp >= 0f && kept < 12)
-                {
-                    Set(to, kept++, px, py);
-                }
-
-                if ((dp >= 0f) != (dq >= 0f) && kept < 12)
-                {
-                    float t = dp / (dp - dq);
-                    Set(to, kept++, px + ((qx - px) * t), py + ((qy - py) * t));
-                }
-            }
-
-            return kept;
-        }
-
-        private static float Lerp(float a, float b, float t) => a + ((b - a) * t);
 
         /// <summary>A number in [0, 1) from the cut's seed, the piece and what it is for (the cut's and the flight's only chance).</summary>
         private float Hash(int piece, int salt)

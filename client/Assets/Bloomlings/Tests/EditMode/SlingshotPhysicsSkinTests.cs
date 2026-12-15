@@ -11,9 +11,10 @@ namespace Bloomlings.Client.Tests
     /// <summary>
     /// Slingshot+'s skins (the owner's pictures on the volumes, the pilot on the jars of 2026-12-14), engine-free: a side picture's
     /// middle is the front and its seam the back, a cap's picture keeps its top at the back by one affine map, a label is as
-    /// wide round the jar as its aspect makes it on the jar's real size, the light laid over a picture is the toon step itself,
-    /// a pictured jar keeps its silhouette, a break cuts the drawn jar into pieces that carry its pictures, a break's anchor is
-    /// ordered as the jar stood, and the renderer builds nothing new frame to frame.
+    /// wide round the jar as its aspect makes it on the jar's real size, the light laid over a picture is the family's light
+    /// compressed (a label keeps its colours), a pictured jar keeps its silhouette and its edge, a break cuts the drawn jar into
+    /// pieces that carry its pictures, a break's anchor is ordered as the jar stood, and the renderer builds nothing new frame
+    /// to frame.
     /// </summary>
     public class SlingshotPhysicsSkinTests
     {
@@ -29,7 +30,7 @@ namespace Bloomlings.Client.Tests
 
             public Rgba Shadow => C.GardenShadow;
 
-            public VolumeSkin Skin(in VolumeItem item, int part) => new VolumeSkin(C.LotusFill, C.FxGlass, C.LotusFill, C.LotusLine, 0.9f);
+            public VolumeSkin Skin(in VolumeItem item, int part) => VolumeSkin.Of(part == 0 ? VolumeFamily.Glass : VolumeFamily.Satin, C.LotusFill, C.FxGlass, C.LotusFill);
 
             public VolumePictures Pictures(in VolumeItem item, int part)
             {
@@ -87,8 +88,8 @@ namespace Bloomlings.Client.Tests
         {
             VolumeItem jar = Jar(PhysicsRotation.Identity);
             VolumeDrawList list = Draw(new Look { Aspect = 0f }, jar);
-            VolumeCommand mesh = Commands(list).Single(c => c.Op == VolumeOp.Mesh && c.Part == 0);
-            Assert.That(mesh.Count % 3, Is.EqualTo(0));
+            VolumeCommand mesh = Commands(list).Single(c => c.Op == VolumeOp.Mesh && c.Texture == SlingshotPhysicsMatcaps.Picture(0));
+            Assert.That(mesh.IndexCount % 3, Is.EqualTo(0));
             var vertices = Enumerable.Range(mesh.First, mesh.Count).Select(i => Vertex(list, i)).ToList();
             Assert.That(vertices.All(v => v.S >= -Close && v.S <= 1f + Close && v.T >= -Close && v.T <= 1f + Close), "texels stay on the picture");
 
@@ -111,26 +112,22 @@ namespace Bloomlings.Client.Tests
             foreach (float aspect in new[] { 1.5f, 2.5f })
             {
                 var look = new Look { Aspect = aspect };
-                var renderer = new VolumeRenderer(look);
-                renderer.Begin();
-                renderer.Add(Jar(PhysicsRotation.Identity));
-                renderer.Build();
-                var spans = new List<float>();
-                renderer.EachSolid(b =>
-                {
-                    if (b.Part == 0)
-                    {
-                        b.SideWindow(out float u0, out float u1, out float t0, out float t1);
-                        Assert.That(t0, Is.EqualTo(0.25f).Within(Close));
-                        Assert.That(t1, Is.EqualTo(0.85f).Within(Close));
-                        Assert.That((u0 + u1) / 2f, Is.EqualTo(0.5f).Within(Close), "about the front");
-                        spans.Add(u1 - u0);
-                    }
-                });
+                VolumeDrawList list = Draw(look, Jar(PhysicsRotation.Identity));
+                VolumeCommand mesh = Commands(list).Single(c => c.Op == VolumeOp.Mesh && c.Texture == SlingshotPhysicsMatcaps.Picture(0));
+                var vertices = Enumerable.Range(mesh.First, mesh.Count).Select(i => Vertex(list, i)).ToList();
 
+                // The label's window: its picture from top to bottom (t 0–1) over 0.25–0.85 of the side's height, as wide round the
+                // side as its aspect on the jar's real size makes it, about the front.
                 IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(PhysicsItemKind.Jar);
-                float expected = 0.6f * parts[0].Height * aspect / ((float)Math.PI * parts[0].Width);
-                Assert.That(spans.Single(), Is.EqualTo(expected).Within(Close), "aspect " + aspect);
+                float height = parts[0].Height, radius = parts[0].Width / 2f;
+                var front = vertices.Where(v => Math.Abs(v.S - 0.5f) < 0.03f).ToList();
+                float top = front.Max(v => v.V), bottom = front.Min(v => v.V);
+                Assert.That((top - bottom) / (height * SlingshotPhysicsVolume.Cos), Is.EqualTo(0.6f).Within(0.03f), "aspect " + aspect + ": its height");
+                float across = 0.6f * height * aspect / radius;
+                float half = Math.Min((float)Math.PI, across / 2f);
+                float wide = vertices.Max(v => v.U) - vertices.Min(v => v.U);
+                Assert.That(wide, Is.EqualTo(2f * radius * (float)Math.Sin(Math.Min(Math.PI / 2.0, half))).Within(0.03f), "aspect " + aspect + ": as wide round the jar as its aspect makes it");
+                Assert.That((vertices.Max(v => v.U) + vertices.Min(v => v.U)) / 2f, Is.EqualTo(PhysicsView.Mid).Within(0.02f), "about the front");
             }
         }
 
@@ -142,9 +139,13 @@ namespace Bloomlings.Client.Tests
             {
                 VolumeItem jar = Jar(turn);
                 VolumeDrawList list = Draw(new Look(), jar);
-                VolumeCommand cap = Commands(list).Single(c => c.Op == VolumeOp.Mesh && c.Part == 1);
+                VolumeCommand cap = Commands(list).Single(c => c.Op == VolumeOp.Mesh && c.Texture == SlingshotPhysicsMatcaps.Picture(1));
                 Assert.That(cap.Role, Is.EqualTo(VolumeRole.Cap));
-                var vertices = Enumerable.Range(cap.First, cap.Count).Select(i => Vertex(list, i)).ToList();
+                var all = Enumerable.Range(cap.First, cap.Count).Select(i => Vertex(list, i)).ToList();
+
+                // The cap's flat (its rim rounds over into the side, off the plane).
+                var vertices = all.Where(v => Math.Sqrt(((v.S - 0.5) * (v.S - 0.5)) + ((v.T - 0.5) * (v.T - 0.5))) <= 0.28).ToList();
+                Assert.That(vertices.Count, Is.GreaterThanOrEqualTo(6));
 
                 // One affine map from the page to the picture: fitted on three vertices, it holds for every one.
                 var a = vertices[0];
@@ -164,8 +165,8 @@ namespace Bloomlings.Client.Tests
                 (float x0, float y0, float z0) = turn.Rotate(0f, 0.4f, 0f);
                 (float xb, float yb, float zb) = turn.Rotate(0f, 0.4f, 0.3f);
                 (float bu, float bv, _) = PhysicsView.Project(xb - x0, yb - y0, zb - z0);
-                var top = vertices.OrderBy(v => v.T).First();
-                var bottom = vertices.OrderBy(v => v.T).Last();
+                var top = all.OrderBy(v => v.T).First();
+                var bottom = all.OrderBy(v => v.T).Last();
                 float alongBack = ((top.U - bottom.U) * bu) + ((top.V - bottom.V) * bv);
                 Assert.That(alongBack, Is.GreaterThan(0f), "the picture's top toward the lid's back, turn " + turn.X + "," + turn.Y + "," + turn.Z + "," + turn.W);
                 Assert.That(top.T, Is.EqualTo(0.5f - (0.5f * 0.97f)).Within(0.02f), "the disc's rim at its share of the picture");
@@ -173,37 +174,54 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheLightOverAPicture_IsTheToonStepItself()
+        public void TheLightOverAPicture_IsTheFamilysLight_Compressed()
         {
-            foreach (Rgba color in new[] { C.LotusFill, C.ButtonOrange, C.BadgeSuperHard, C.CreamTop, C.InkBrown })
+            // The owner's reference: a label takes at most about 35 % of the body's light (a lid 55 %), so the owner's pictures
+            // keep their colours as the jar turns; nothing over a face toward the viewer, darker toward its rim.
+            foreach ((float compress, bool vignette) in new[] { (VolumeBrush.LabelLight, true), (VolumeBrush.LidLight, false) })
             {
-                for (int step = 0; step <= 8; step++)
+                VolumeTexture overlay = SlingshotPhysicsMatcaps.Get(SlingshotPhysicsMatcaps.Overlay(VolumeFamily.Glass, C.LotusLine, compress, 0f, vignette));
+                byte[] rgba = overlay.Render!(overlay.Width, overlay.Height);
+                int size = overlay.Width;
+                byte AlphaAt(float nx, float ny)
                 {
-                    float light = step / 8f;
-                    Rgba toned = SlingshotPhysicsVolume.Tone(color, light);
-                    Rgba overlaid = SlingshotPhysicsVolume.Overlay(light).Over(color);
-                    Assert.That(Math.Abs(toned.R - overlaid.R) + Math.Abs(toned.G - overlaid.G) + Math.Abs(toned.B - overlaid.B), Is.LessThanOrEqualTo(4), color.Hex + " at " + light);
+                    SlingshotPhysicsMatcaps.Texel(nx, ny, out float u, out float v);
+                    int x = Math.Min(size - 1, (int)(u * size)), y = Math.Min(size - 1, (int)(v * size));
+                    return rgba[(((y * size) + x) * 4) + 3];
                 }
+
+                Assert.That(AlphaAt(0f, 0f), Is.LessThanOrEqualTo(20), "nothing much over the front");
+                VolumeFamilyLight glass = VolumeFamilyLight.Of(VolumeFamily.Glass);
+                float front = (glass.Ka * 0.8f) + (glass.Kd * SlingshotPhysicsMatcaps.LZ);
+                float side = glass.Ka * 0.8f;
+                float darkest = (1f - side / front) * compress / 0.85f;
+                Assert.That(AlphaAt(0.99f, 0f) / 255f, Is.InRange(darkest * 0.5f, (darkest * 1.5f) + (vignette ? 0.15f : 0.02f)), "the side away compressed to " + compress);
             }
 
-            Assert.That(SlingshotPhysicsVolume.Overlay(0.5f).A, Is.EqualTo(0), "nothing over a face lit square on");
+            // The same key always makes the same picture, and its id is the key's (never the order asked for).
+            int id = SlingshotPhysicsMatcaps.Overlay(VolumeFamily.Glass, C.LotusLine, VolumeBrush.LabelLight, 0.5f, true);
+            VolumeTexture made = SlingshotPhysicsMatcaps.Get(id);
+            Assert.That(id, Is.EqualTo(SlingshotPhysicsMatcaps.IdOf(made.Key)));
+            Assert.That(made.Render!(made.Width, made.Height), Is.EqualTo(made.Render!(made.Width, made.Height)));
         }
 
         [Test]
-        public void APicturedJar_HasTheSameSilhouette_AsAPlainOne_AndSealsIt()
+        public void APicturedJar_HasTheSameSilhouette_AsAPlainOne_AndItsEdge()
         {
             foreach (PhysicsRotation turn in new[] { PhysicsRotation.Identity, PhysicsRotation.Of(PhysicsPose.LyingX), PhysicsRotation.About(1f, 0.4f, 0.2f, 2.1f) })
             {
                 VolumeItem jar = Jar(turn);
                 VolumeDrawList plain = Draw(new Look { Pictured = false }, jar);
                 var plainOutlines = Commands(plain).Where(c => c.Role == VolumeRole.Outline).Select(c => Enumerable.Range(c.First, c.Count).Select(i => (plain.Points[i * 2], plain.Points[(i * 2) + 1])).ToList()).ToList();
-                Assert.That(Commands(plain).Any(c => c.Op == VolumeOp.Mesh || c.Role == VolumeRole.Seal), Is.False, "a part without pictures draws as before");
+                Assert.That(Commands(plain).Any(c => c.Op == VolumeOp.Mesh && SlingshotPhysicsMatcaps.Get(c.Texture).Picture >= 0), Is.False, "a part without pictures shows none");
 
                 VolumeDrawList pictured = Draw(new Look(), jar);
                 var outlines = Commands(pictured).Where(c => c.Role == VolumeRole.Outline).Select(c => Enumerable.Range(c.First, c.Count).Select(i => (pictured.Points[i * 2], pictured.Points[(i * 2) + 1])).ToList()).ToList();
                 Assert.That(outlines, Is.EqualTo(plainOutlines));
-                Assert.That(Commands(pictured).Count(c => c.Role == VolumeRole.Seal), Is.EqualTo(2), "each pictured part sealed along its silhouette");
-                Assert.That(Commands(pictured).Where(c => c.Op == VolumeOp.Mesh).All(c => c.Texture >= 0 && c.Count % 3 == 0), Is.True);
+                Assert.That(Commands(pictured).Count(c => c.Role == VolumeRole.Outline), Is.EqualTo(2), "each part edged along its silhouette");
+                Assert.That(Commands(pictured).Where(c => c.Op == VolumeOp.Mesh).All(c => SlingshotPhysicsMatcaps.Has(c.Texture) && c.IndexCount % 3 == 0), Is.True);
+                var edges = Commands(pictured).Where(c => c.Role == VolumeRole.Outline && c.Op != VolumeOp.Path).Select(c => c.Color).ToList();
+                Assert.That(edges.All(e => SlingshotPhysicsMatcaps.LStar(e.R / 255f, e.G / 255f, e.B / 255f) >= 30f), Is.True, "no dark outline over a picture");
             }
         }
 
@@ -216,10 +234,14 @@ namespace Bloomlings.Client.Tests
             Assert.That(shards.Count, Is.InRange(9, 24));
             VolumeDrawList start = shards.At(0f);
             var meshes = Commands(start).Where(c => c.Op == VolumeOp.Mesh).ToList();
-            Assert.That(meshes.Select(m => m.Texture).Distinct(), Is.EquivalentTo(new[] { 0, 1 }), "pieces of the label and of the lid");
-            foreach (VolumeCommand mesh in meshes)
+            var textures = meshes.Select(m => m.Texture).Distinct().ToList();
+            Assert.That(textures, Does.Contain(SlingshotPhysicsMatcaps.Picture(0)).And.Contain(SlingshotPhysicsMatcaps.Picture(1)), "pieces of the label and of the lid");
+            Assert.That(textures.Any(t => SlingshotPhysicsMatcaps.Get(t).Key.StartsWith("mc/Shard/", StringComparison.Ordinal)), Is.True, "the glass as shards of its own colour");
+            Assert.That(textures, Does.Not.Contain(SlingshotPhysicsMatcaps.Shard()), "never the chips' whole pastels on the big pieces");
+            Assert.That(Commands(start).Any(c => c.Role == VolumeRole.Outline || c.Role == VolumeRole.Edge), Is.False, "no outline round a piece");
+            foreach (VolumeCommand mesh in meshes.Where(m => SlingshotPhysicsMatcaps.Get(m.Texture).Picture >= 0))
             {
-                Assert.That(mesh.Count % 3, Is.EqualTo(0));
+                Assert.That(mesh.IndexCount % 3, Is.EqualTo(0));
                 for (int i = mesh.First; i < mesh.First + mesh.Count; i++)
                 {
                     Assert.That(start.Texels[i * 2], Is.InRange(-Close, 1f + Close));
@@ -230,8 +252,9 @@ namespace Bloomlings.Client.Tests
             // At the break they stand where the jar was drawn: within its outline's bounds.
             VolumeDrawList whole = Draw(new Look(), jar);
             var hull = Commands(whole).Where(c => c.Role == VolumeRole.Outline).SelectMany(c => Enumerable.Range(c.First, c.Count)).ToList();
-            float minU = hull.Min(i => whole.Points[i * 2]) - Close, maxU = hull.Max(i => whole.Points[i * 2]) + Close;
-            float minV = hull.Min(i => whole.Points[(i * 2) + 1]) - Close, maxV = hull.Max(i => whole.Points[(i * 2) + 1]) + Close;
+            float pad = SlingshotPhysicsVolume.EdgeWidth;
+            float minU = hull.Min(i => whole.Points[i * 2]) - pad, maxU = hull.Max(i => whole.Points[i * 2]) + pad;
+            float minV = hull.Min(i => whole.Points[(i * 2) + 1]) - pad, maxV = hull.Max(i => whole.Points[(i * 2) + 1]) + pad;
             for (int i = 0; i < start.PointCount; i++)
             {
                 Assert.That(start.Points[i * 2], Is.InRange(minU, maxU));

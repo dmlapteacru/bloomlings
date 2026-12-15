@@ -586,6 +586,8 @@ namespace Bloomlings.Playtest.Design
 
         public abstract void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha);
 
+        public abstract void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null);
+
         public abstract void Shape(string id, Box box, Rgba color);
 
         public abstract void ShapeOf(string key, Func<float, float, float> sdf, Box box, Rgba color);

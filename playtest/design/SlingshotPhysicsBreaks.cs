@@ -69,7 +69,7 @@ namespace Bloomlings.Playtest.Design
                 int at = Find(hit.Id, hit.At);
                 if (at < 0)
                 {
-                    var item = new VolumeItem(hit.Kind, hit.X, hit.Y, hit.Z, hit.Rotation, hit.Span, design: SlingshotPhysicsSkins.Design(hit.Kind, hit.Id));
+                    var item = new VolumeItem(hit.Kind, hit.X, hit.Y, hit.Z, hit.Rotation, hit.Span, design: SlingshotPhysicsSkins.Design(hit.Kind, hit.Id), id: hit.Id);
                     VolumeShards shards = _spare.Count > 0 ? _spare.Pop() : new VolumeShards(SlingshotPhysicsVolumeArt.Look);
                     shards.Cut(item, hit.Id);
                     float vv = (hit.Vy * PitchCos) + (hit.Vz * PitchSin);

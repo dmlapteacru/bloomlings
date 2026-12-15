@@ -122,19 +122,21 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A jar's colours: its body the fruit's jam behind the glass (peach orange, blackberry deep purple, raspberry pink-red,
-        /// strawberry red; the drawn jar's pink), its glass top a little of the jam's colour; its lid's side the lid's rim.
+        /// A jar's skins: its body glossy glass (<see cref="VolumeFamily.Glass"/>) over the fruit's jam (peach orange, blackberry
+        /// deep purple, raspberry pink-red, strawberry red; the drawn jar's pink), its glass top a little of the jam's colour; its
+        /// lid satin in the lid's rim colour, well rounded. Their light is laid over the owner's pictures more gently (the
+        /// brush's <see cref="VolumeBrush.LabelLight"/> and <see cref="VolumeBrush.LidLight"/>), so a label keeps its colours.
         /// </summary>
         public static VolumeSkin JarSkin(int design, int part)
         {
             if (part == 0)
             {
                 Rgba jam = Jam(design), glass = Glass(design);
-                return new VolumeSkin(jam, glass, jam.Darken(0.1f), jam.Darken(0.5f), 0.9f);
+                return VolumeSkin.Of(VolumeFamily.Glass, jam, glass, jam, turn: VolumeTurn.Shoulder);
             }
 
             Rgba rim = Rim(design);
-            return new VolumeSkin(rim, rim.Lighten(0.08f), rim, rim.Darken(0.5f));
+            return VolumeSkin.Of(VolumeFamily.Satin, rim, rim.Lighten(0.08f), rim, round: 0.2f);
         }
 
         /// <summary>The jam behind a design's glass.</summary>
