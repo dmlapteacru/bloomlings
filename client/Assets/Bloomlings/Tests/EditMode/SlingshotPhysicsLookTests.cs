@@ -345,7 +345,7 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheAcornStack_IsAPyramidByTheSlingshot_WithItsCountOnIt()
+        public void TheAcorns_AreTheOwnersSack_OrAPyramid_WithTheCountOnThem()
         {
             Assert.That(AcornStack.Rows(2), Is.EqualTo(new[] { 3, 2, 1 }), "a full pyramid while any is left");
             Assert.That(AcornStack.Rows(75), Is.EqualTo(new[] { 3, 2, 1 }));
@@ -354,7 +354,11 @@ namespace Bloomlings.Client.Tests
             foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
                 string shape = safe.ToString();
-                Box stack = r.Acorns;
+                Assert.That(r.Acorns.Height / r.Acorns.Width, Is.EqualTo(AcornSack.Aspect).Within(1e-4f), shape + ": the box holds the owner's sack");
+                Box sackNumber = AcornSack.Number(r.Acorns);
+                Assert.That(sackNumber.Within(r.Acorns.Inset(-r.Acorns.Width * 0.25f)) && sackNumber.CenterY > r.Acorns.CenterY, Is.True, shape + ": the count on the sack's front");
+                Box stack = AcornSack.Stand(r.Acorns);
+                Assert.That(stack.Bottom, Is.EqualTo(r.Acorns.Bottom).Within(Close), shape + ": the drawn stack stands in on its foot");
                 Assert.That(stack.Height / stack.Width, Is.EqualTo(AcornStack.Aspect).Within(1e-4f), shape);
                 IReadOnlyList<Box> acorns = AcornStack.Acorns(stack, SlingshotPhysicsGame.StartAcorns);
                 Assert.That(acorns.Count, Is.EqualTo(AcornStack.Most), shape);

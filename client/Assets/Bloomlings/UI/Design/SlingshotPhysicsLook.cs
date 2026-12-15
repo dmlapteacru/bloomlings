@@ -116,10 +116,11 @@ namespace Bloomlings.Client.UI.Design
         public const float SlingCells = 1.9f, HeroCells = 2.3f;
 
         /// <summary>
-        /// The acorns' stack on the page's bottom line at the slingshot's right (<see cref="AcornStack"/>; the owner's word of
-        /// 2026-12-15): its width (cells) and how far its left is from the pouch's middle (cells: past the fork's right tip).
+        /// The acorns on the page's bottom line at the slingshot's right (the owner's sack, <see cref="AcornSack"/>, else the
+        /// drawn <see cref="AcornStack"/>; the owner's words of 2026-12-15): their box's width (cells) and how far its left is
+        /// from the pouch's middle (cells: past the fork's right tip).
         /// </summary>
-        public const float StackCells = 1.6f, StackFromPouch = 0.95f;
+        public const float StackCells = 1.7f, StackFromPouch = 0.9f;
 
         /// <summary>The garden's horizon behind the table (the far edge of its lawn), as a height of the view plane.</summary>
         public const float HorizonV = 1.5f;
@@ -177,7 +178,7 @@ namespace Bloomlings.Client.UI.Design
             float slingH = SlingCells * cell, slingW = slingH * 0.62f;
             float pouch = left + (PouchX * cell);
             Box sling = new Box(pouch - (slingW / 2f), stand - slingH, pouch + (slingW / 2f), stand);
-            float stackW = StackCells * cell, stackH = stackW * AcornStack.Aspect;
+            float stackW = StackCells * cell, stackH = stackW * AcornSack.Aspect;
             float stackLeft = Math.Min(pouch + (StackFromPouch * cell), safe.Right - (24f * u) - stackW);
             Box stack = new Box(stackLeft, stand - stackH, stackLeft + stackW, stand);
             return r with { Shelves = shelves, Planks = new[] { planks }, Cell = cell, Hero = hero, Acorns = stack, Reward = default, Sling = sling };
@@ -601,12 +602,39 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
+    /// Slingshot+'s acorns as the owner's sack by the slingshot (the owner's word of 2026-12-15: "use this instead of the stack
+    /// of acorns"; <see cref="OwnerPictures.SlingshotAcornSack"/>), engine-free: the picture fills the acorns' box
+    /// (<see cref="SlingshotRegions.Acorns"/>, <see cref="Aspect"/> as tall as it is wide) and the count is written big over
+    /// the acorn on its front (<see cref="Number"/>). While the picture is missing the drawn <see cref="AcornStack"/> stands
+    /// on the box's foot (<see cref="Stand"/>).
+    /// </summary>
+    public static class AcornSack
+    {
+        /// <summary>The picture's height as a share of its width (512 × 493, <c>tools/slingshot-skins/prepare_sack.py</c>).</summary>
+        public const float Aspect = 493f / 512f;
+
+        /// <summary>The middle of the acorn on the sack's front, as shares of the picture's width and height, and the count's height as a share of the picture's height.</summary>
+        public const float NumberX = 0.6f, NumberY = 0.71f, NumberShare = 0.44f;
+
+        /// <summary>Where the count is written in the sack's box: over the acorn on its front.</summary>
+        public static Box Number(Box sack)
+        {
+            float h = sack.Height * NumberShare;
+            float cx = sack.Left + (sack.Width * NumberX), cy = sack.Top + (sack.Height * NumberY);
+            return new Box(cx - (sack.Width * 0.4f), cy - (h / 2f), cx + (sack.Width * 0.4f), cy + (h / 2f));
+        }
+
+        /// <summary>The drawn stack's box standing on the sack box's foot, as wide (while the owner's picture is missing).</summary>
+        public static Box Stand(Box sack) => new Box(sack.Left, sack.Bottom - (sack.Width * AcornStack.Aspect), sack.Right, sack.Bottom);
+    }
+
+    /// <summary>
     /// Slingshot+'s acorns as a stack by the slingshot (the owner's word of 2026-12-15: "remove the acorns' plaque; put a stack
     /// of acorns by the slingshot and write on the stack how many there are"), engine-free: a little pyramid of
     /// <see cref="Most"/> acorns (three, two and one) while any is left, the stack as a picture of the acorns (the count says
     /// how many), its bottom row on the page's bottom line, and the count written big over its lower middle
-    /// (<see cref="Number"/>); none left, one faint acorn. Its box (<see cref="SlingshotRegions.Acorns"/>) is
-    /// <see cref="Aspect"/> as tall as it is wide, room for the full pyramid.
+    /// (<see cref="Number"/>); none left, one faint acorn. It stands in for the owner's sack (<see cref="AcornSack"/>) while
+    /// that picture is missing, in a box <see cref="Aspect"/> as tall as it is wide (<see cref="AcornSack.Stand"/>).
     /// </summary>
     public static class AcornStack
     {

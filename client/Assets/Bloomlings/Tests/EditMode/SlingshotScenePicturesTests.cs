@@ -206,6 +206,7 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.SlingshotBackground, OwnerPictures.SlingshotBackgroundFile),
                 (OwnerPictures.SlingshotLogo, OwnerPictures.SlingshotLogo + ".png"),
                 (OwnerPictures.TwigSlingFrame(0), OwnerPictures.TwigSlingFrame(0) + ".png"),
+                (OwnerPictures.SlingshotAcornSack, OwnerPictures.SlingshotAcornSack + ".png"),
             };
             files.AddRange(SlingshotScenePictures.Tables.Select(t => (t.Picture, t.Picture + ".png")));
             foreach ((string picture, string file) in files)
@@ -218,6 +219,7 @@ namespace Bloomlings.Client.Tests
 
             Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotBackground), Is.EqualTo("ui.minigame.ground"));
             Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotLogo), Is.EqualTo("ui.minigame.logo"));
+            Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotAcornSack), Is.EqualTo("ui.minigame.acorns"));
             Assert.That(OwnerPictures.SlotOf(SlingshotScenePictures.Yellow.Picture), Is.EqualTo("ui.minigame.table"));
 
             // The owner's still of Twig with his slingshot (2026-12-15): one frame on the template's canvas, its numbers beside it.

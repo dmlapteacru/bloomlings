@@ -548,8 +548,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   coin, three at a time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest
   fixed at the bar's end for the last table; since the owner's word of 2026-12-15 the bar 40 % taller with each reward's count
   over its icon, "×1", "50", a Coin Rush's "60m", and no reward card), and puts the table across the page's width, Twig with
-  the slingshot and the acorns' stack under it (the kit's `AcornStack`: a pyramid of the owner's acorn by the slingshot with
-  the count written on it, instead of the acorns' plaque),
+  the slingshot and the acorns under it (instead of the acorns' plaque: the owner's sack of acorns by the slingshot,
+  `Decor/slingshot-acorn-sack.png` cut out by `tools/slingshot-skins/prepare_sack.py`, with the count written over the acorn
+  on its front, the kit's `AcornSack`; the drawn pyramid `AcornStack` stands in),
   over the owner's spring-fair background and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's
   pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
   and legs squeezed to the floor, drawn in slices at the physics pieces' turns; the kit's `SlingshotScenePictures`; the

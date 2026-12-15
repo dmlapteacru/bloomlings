@@ -145,6 +145,13 @@ namespace Bloomlings.Client.UI.Design
         public const string SlingshotLogo = "slingshot-logo";
 
         /// <summary>
+        /// The owner's sack of acorns (2026-12-15, "use this instead of the stack of acorns"; cut out by
+        /// <c>tools/slingshot-skins/prepare_sack.py</c>), in the Decor folder: Slingshot+'s acorns by the slingshot with their
+        /// count on it (<see cref="AcornSack"/>); the drawn pyramid of acorns stands in while it is missing.
+        /// </summary>
+        public const string SlingshotAcornSack = "slingshot-acorn-sack";
+
+        /// <summary>
         /// The owner's four tables with their tablecloths (2026-12-14), fitted to the physics table by
         /// <c>tools/slingshot-skins/prepare_scene.py</c>, in the Decor folder: <c>slingshot-table-yellow</c>, <c>-red</c>,
         /// <c>-pink</c> and <c>-blue</c> (<see cref="SlingshotScenePictures.Tables"/>). The drawn table stands in while one is missing.
@@ -246,6 +253,7 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith("jar-label-", System.StringComparison.Ordinal) || picture.StartsWith("jar-lid-", System.StringComparison.Ordinal) => "ui.minigame.skin.jar",
             SlingshotBackground => "ui.minigame.ground",
             SlingshotLogo => "ui.minigame.logo",
+            SlingshotAcornSack => "ui.minigame.acorns",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };

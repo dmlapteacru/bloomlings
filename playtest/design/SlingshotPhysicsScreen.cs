@@ -326,6 +326,12 @@ namespace Bloomlings.Playtest.Design
             float pileW = p.U(PileUnits), pileH = pileW * AcornStack.Aspect;
             float pileLeft = safe.Left + p.U(ExplainerLook.MarginUnits);
             Box pile = new Box(pileLeft, rowY - (pileH / 2f), pileLeft + pileW, rowY + (pileH / 2f));
+            if (p.HasSprite(AcornSackPicture))
+            {
+                float sackH = pileW * AcornSack.Aspect;
+                pile = new Box(pileLeft, rowY - (sackH / 2f), pileLeft + pileW, rowY + (sackH / 2f));
+            }
+
             acorns.At(pile.Right + p.U(10f) + (acornsBlock.Width / 2f), rowY)
                 .Art(pile, (pp, box) => Pile(pp, box, AcornStack.Most, count: false));
             ex.Items.Add(acorns);
@@ -476,19 +482,48 @@ namespace Bloomlings.Playtest.Design
         private const float CountShare = 0.46f, CountAt = 0.1f;
 
         /// <summary>
-        /// The acorns left as a stack by the slingshot (<see cref="AcornStack"/>; the owner's word of 2026-12-15: "remove the
-        /// acorns' plaque, put a stack of acorns by the slingshot and write on it how many"): a soft shadow on the ground, a
-        /// pyramid of the owner's acorn (one faint acorn when none is left) and the count written big over its lower middle.
+        /// The acorns left by the slingshot (the owner's words of 2026-12-15: "remove the acorns' plaque, put a stack of acorns
+        /// by the slingshot and write on it how many", then "use this instead of the stack"): a soft shadow on the ground, the
+        /// owner's sack of acorns (<see cref="AcornSack"/>; faded when none is left) with the count written big over the acorn
+        /// on its front; the drawn pyramid of acorns (<see cref="AcornStack"/>) while the picture is missing.
         /// </summary>
         private static void AcornPile(IPainter p, SlingshotRegions r, int acorns) => Pile(p, r.Acorns, acorns, count: true);
 
-        /// <summary>The explainer's picture of the acorns' stack, as wide as this (reference units).</summary>
+        /// <summary>The owner's sack of acorns, by the painter's name (<see cref="OwnerPictures.SlingshotAcornSack"/>).</summary>
+        internal static readonly string AcornSackPicture = PainterBase.DecorPrefix + OwnerPictures.SlingshotAcornSack;
+
+        /// <summary>The explainer's picture of the acorns, as wide as this (reference units).</summary>
         private const float PileUnits = 150f;
 
-        /// <summary>The acorns' stack in <paramref name="stack"/> (<see cref="AcornStack"/>): its shadow, the acorns, and with <paramref name="count"/> the number on it.</summary>
-        private static void Pile(IPainter p, Box stack, int acorns, bool count)
+        /// <summary>The acorns in <paramref name="box"/>: the owner's sack, else the drawn stack; with <paramref name="count"/> the number on it.</summary>
+        private static void Pile(IPainter p, Box box, int acorns, bool count)
         {
             p.Mark("ui.minigame.acorns");
+            if (p.HasSprite(AcornSackPicture))
+            {
+                Box shadow = new Box(box.Left + (box.Width * 0.22f), box.Bottom - (box.Height * 0.05f), box.Right - (box.Width * 0.06f), box.Bottom + (box.Height * 0.04f));
+                p.FillRound(shadow, shadow.Height / 2f, C.GardenShadow.WithAlpha(0.18f));
+                p.FillRound(shadow.Inset(shadow.Width * 0.08f, shadow.Height * 0.2f), shadow.Height * 0.3f, C.GardenShadow.WithAlpha(0.16f));
+                if (acorns <= 0 && count)
+                {
+                    p.PushAlpha(0.45f);
+                }
+
+                p.Sprite(AcornSackPicture, box);
+                if (acorns <= 0 && count)
+                {
+                    p.PopAlpha();
+                }
+
+                if (count)
+                {
+                    Number(p, AcornSack.Number(box), box.Width, acorns);
+                }
+
+                return;
+            }
+
+            Box stack = AcornSack.Stand(box);
             float a = stack.Width * AcornStack.Size;
             p.FillRound(new Box(stack.Left + (a * 0.15f), stack.Bottom - (a * 0.16f), stack.Right - (a * 0.15f), stack.Bottom + (a * 0.12f)), a * 0.14f, C.GardenShadow.WithAlpha(0.28f));
             if (acorns <= 0)
@@ -511,10 +546,15 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            Box number = AcornStack.Number(stack);
+            Number(p, AcornStack.Number(stack), stack.Width, acorns);
+        }
+
+        /// <summary>The acorns' count written big in <paramref name="number"/>: the game's counts, white Lilita One letters in a dark brown outline.</summary>
+        private static void Number(IPainter p, Box number, float width, int acorns)
+        {
             p.Mark("font.shop");
             TextLook look = NavigationSkin.TitleLetters;
-            p.Text(PlaytestText.F("minigame.slingshot_physics.acorns", acorns), number.CenterX, number.CenterY, OfferLook.CountType, look.FillTop, stack.Width * 1.2f, number.Height / p.U(OfferLook.CountType.Size), look);
+            p.Text(PlaytestText.F("minigame.slingshot_physics.acorns", acorns), number.CenterX, number.CenterY, OfferLook.CountType, look.FillTop, width * 1.2f, number.Height / p.U(OfferLook.CountType.Size), look);
         }
 
         /// <summary>

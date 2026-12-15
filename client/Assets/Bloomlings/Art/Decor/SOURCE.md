@@ -139,6 +139,11 @@ same numbers).
   the shadow under the feet kept as a soft dark shadow, scaled (premultiplied Lanczos) so Twig stands 2.2 cells tall at the
   Twig template's 359 px a cell and placed on its 1120 × 1200 canvas with his feet on row 1150; `twig-sling.json` beside
   it says one frame (a still) and the pouch point (638, 658.3) where the acorn leaves.
+- The sack of acorns (the owner's picture of 2026-12-15, "use this instead of the stack of acorns"), by
+  `tools/slingshot-skins/prepare_sack.py`: its black backdrop glows in the object's own colours, so a segmentation model
+  cut it out (rembg 2.0.x's isnet-general-use, a tool only; its mask kept as `tools/slingshot-skins/source/scene/acorn-sack.mask.png`),
+  the mask's holes filled; the two glowing leaves beside it left out (they came out in tatters); cut to its alpha box
+  (117, 113)–(973, 938) and resized with Lanczos (premultiplied) to 512 px wide.
 
 | File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
@@ -148,6 +153,7 @@ same numbers).
 | `slingshot-table-pink.png` | a pink polka-dot cloth over the front of a plank top, a rail between the legs | `table-pink-dots.png` 1122 × 1402 `88608d61db8cf17890339edad080d5711efb0f0c32cacf34fb42242e798da150` | 1184 × 518 | `ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7` |
 | `slingshot-table-blue.png` | a blue and white striped cloth with a scalloped hem | `table-blue-stripes.png` 1122 × 1402 `51c2a992e950031226e0d81daa157ae5d40444b2f53703340108fb85aa17d425` | 1184 × 518 | `01230d7ffe729c45f794082044d7ae35cd69e8b545b61b1330dfd649140d487a` |
 | `slingshot-logo.png` | "Twig's Slingshot" on a wooden sign with a slingshot, an acorn, leaves and white flowers | `slingshot-logo.png` 2172 × 724 `8398077c2f57c31c33c54e4e4661223f72b17400049aeac290744bc4fc4bcb9f` | 768 × 317 | `80b4969b216f7946a6595c7d496fae1e11ec6b4b9b46d9c287edff924e0c00cd` |
+| `slingshot-acorn-sack.png` | a burlap sack full of acorns tied with an orange rope, an acorn drawn on its front (the owner's picture of 2026-12-15, without its two leaves) | `acorn-sack.png` 1536 × 1024 `d5e5d7de46007eaf3835bfd9ed37282597cb27c944dd8aebc99f4367f75ca9fc` | 512 × 493 | `ecde2ea23afcfa8d2097b71a20285334b2e50a32a0a2c4a68344f34a3ef9750e` |
 | `twig-sling.00.png` | Twig seen from behind holding his slingshot up, its yellow bands drawn back to the leather pouch in his hand (the owner's still of 2026-12-15) | `twig-slingshot.png` 941 × 1672 `1101b0e8eb7fa4148eb3a2510d7c946674c6838f8c8bf0f74e1a64824cd17358` | 1120 × 1200 | `70384b5f81b1df299e253f0bf084e82cec9839f363d71b76d90ac4b0de75f977` |
 
 ## Home after the owner's mockup (2026-12-14)

@@ -139,7 +139,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the header (info, close, the owner's logo bigger, the timer under it), the checkpoints' bar (three boosters, the chest at its end), the first table across the page as placed, its structure in volumes, the garden's ground in front, the owner's Twig with his slingshot and the acorns' stack (2) on the bottom, no reward card", (p, data) =>
+            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the header (info, close, the owner's logo bigger, the timer under it), the checkpoints' bar (three boosters, the chest at its end), the first table across the page as placed, its structure in volumes, the garden's ground in front, the owner's Twig with his slingshot and the owner's sack of acorns (2) on the bottom, no reward card", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
@@ -163,6 +163,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.acorns") && !Shows(p, PlaytestText.F("minigame.count", game.Acorns)), "the acorns' stack, no plaque");
                 Expect(r.Acorns.Left > r.Sling.Right && r.Acorns.Bottom <= SlingshotPhysicsLook.Floor(r) + 1f && r.Acorns.Within(safe), "the stack at the slingshot's right on the page's bottom line");
                 Expect(SlingshotPhysicsSession.TwigSling == null || p.DrawnSprites.Contains(SlingshotPhysicsSession.TwigSlingFrame(0)), "the owner's Twig with his slingshot when the build carries it");
+                Expect(p.HasSprite(SlingshotPhysicsScreen.AcornSackPicture) == p.DrawnSprites.Contains(SlingshotPhysicsScreen.AcornSackPicture), "the owner's sack of acorns when the build carries it");
                 Expect(SlingshotPhysicsSession.TwigSling is not { } twig || (twig.Still && SlingshotPhysicsLook.TwigFrameBox(r, twig).Bottom > r.Acorns.Top), "the owner's still picture, standing on the bottom line");
                 Expect(p.DrawnSprites.Contains(SlingshotPhysicsArt.Background) == p.HasSprite(SlingshotPhysicsArt.Background), "the owner's background behind the scene when the build carries it");
                 Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
