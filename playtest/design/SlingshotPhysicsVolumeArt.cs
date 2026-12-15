@@ -1350,33 +1350,6 @@ namespace Bloomlings.Playtest.Design
 
             // ---- Stone ----
 
-            private static readonly (float X, float Y, float Z, float Size)[] MossTufts =
-            {
-                (-0.15f, 1f, 0.1f, 0.16f), (0.25f, 0.95f, -0.25f, 0.11f), (-0.4f, 0.85f, -0.3f, 0.09f), (0.35f, 0.9f, 0.35f, 0.1f),
-            };
-
-            private static void Stone(VolumeBrush b)
-            {
-                if (b.Width < PhysicsVolumes.BigStone - 0.01f)
-                {
-                    return;
-                }
-
-                float hx = b.Width / 2f, hy = b.Height / 2f, hz = b.Depth / 2f;
-                foreach ((float x, float y, float z, float size) in MossTufts)
-                {
-                    float length = (float)Math.Sqrt((x * x) + (y * y) + (z * z));
-                    float dx = x / length, dy = y / length, dz = z / length;
-                    float nx = dx / hx, ny = dy / hy, nz = dz / hz;
-                    if (!b.Facing(nx, ny, nz))
-                    {
-                        continue;
-                    }
-
-                    b.Disc(dx * hx * 0.97f, dy * hy * 0.97f, dz * hz * 0.97f, nx, ny, nz, size * b.Width, Moss, mat: VolumeFamily.Moss, dome: 0.7f);
-                }
-            }
-
             private static void BrickCrack(VolumeBrush b)
             {
                 Rgba crack = SlingshotPhysicsMatcaps.Tone(BrickRed, 0.6f, 0.08f);

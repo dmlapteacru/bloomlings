@@ -59,7 +59,7 @@ namespace Bloomlings.Playtest.Design
         /// <paramref name="count"/> vertices (every three a triangle) from vertex <paramref name="first"/>, their positions as x, y
         /// pairs in surface pixels in <paramref name="positions"/> and their picture coordinates as u, v pairs (0–1 across the
         /// picture, v down from its top) at the same indices of <paramref name="uvs"/>, sampled with linear filtering and drawn
-        /// at <paramref name="alpha"/> times the alpha stack. The edges are not smoothed (callers seal them, <c>VolumeRole.Seal</c>).
+        /// at <paramref name="alpha"/> times the alpha stack. The edges are not smoothed (Slingshot+ strokes its edges over them).
         /// It follows the clip and transform stacks. A picture still loading draws nothing (the frame waits for it on a device).
         /// </summary>
         void Triangles(MeshTexture texture, float[] positions, float[] uvs, int first, int count, float alpha);
