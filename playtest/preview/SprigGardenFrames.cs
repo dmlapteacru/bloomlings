@@ -27,7 +27,7 @@ namespace Bloomlings.Playtest.Preview
             ReferenceHomeRegions Regions(SkiaPainter p) => ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
 
             SprigGardenRegions Page(SkiaPainter p, SprigGardenGame game) =>
-                SprigGardenLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), game.Width, game.Height);
+                SprigGardenLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
 
             DesignApp Open(SkiaPainter p, string data)
             {
@@ -41,13 +41,14 @@ namespace Bloomlings.Playtest.Preview
 
             void TapBed(SkiaPainter p, SprigGardenRegions r, int x, int y) => Tap(p, SprigGardenLook.Cell(r, x, y));
 
-            // Moves the session to garden <stage> (each one before it dug out) and lets its bar settle.
+            // Moves the session to garden <stage> (each one before it dug out with exactly the shovels its shapes take, so the
+            // count is the start's again) and lets its bar settle.
             void ToStage(DesignApp app, SkiaPainter p, int stage)
             {
                 SprigGardenSession s = app.Garden;
                 while (s.Game.Stage < stage)
                 {
-                    s.Game.AddShovels(60);
+                    s.Game.AddShovels(s.Game.Shapes.Sum(shape => shape.Cells.Count));
                     foreach (GardenShape shape in s.Game.Shapes)
                     {
                         foreach ((int x, int y) in shape.Cells)
@@ -97,15 +98,15 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes it");
             });
 
-            yield return new Fixture(472, "garden-digging", "The mockup's garden (7 × 6, four shapes) mid-dig: plain soil and gems dug, the L found and checked on Find:, a bed lifting off with crumbs", (p, data) =>
+            yield return new Fixture(472, "garden-digging", "The mockup's garden (7 × 6, four shapes, the fourth) mid-dig: plain soil and gems dug, the L found and checked on Find:, a bed lifting off with crumbs", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                ToStage(app, p, 2);
+                ToStage(app, p, 3);
                 SprigGardenSession s = app.Garden;
                 SprigGardenGame game = s.Game;
                 SprigGardenRegions r = Page(p, game);
                 Expect(game.Width == 7 && game.Height == 6 && game.Shapes.Count == 4, "the mockup's 7 × 6 with four shapes");
-                game.AddShovels(20);
+                game.AddShovels(14);
                 GardenShape found = game.Shapes[0];
                 foreach ((int x, int y) in found.Cells)
                 {
@@ -230,6 +231,39 @@ namespace Bloomlings.Playtest.Preview
 
                 Run(app, p, SprigGardenLook.ClearedDelay + 0.8f);
                 Expect(Shows(p, PlaytestText.T("minigame.garden.cleared")), "the third garden done, its card over the page");
+            });
+
+            yield return new Fixture(476, "garden-big", "The last garden (8 × 8, six shapes, the chest's) mid-dig: its board fills the room, its beds the size of the first garden's (every garden its own size: the owner's word of 2026-12-15)", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                SprigGardenRegions first = Page(p, app.Garden.Game);
+                ToStage(app, p, GardenStages.All.Count - 1);
+                SprigGardenSession s = app.Garden;
+                SprigGardenGame game = s.Game;
+                SprigGardenRegions r = Page(p, game);
+                Expect(game.Width == 8 && game.Height == 8 && game.Shapes.Count == 6, "the last garden: 8 × 8 with six shapes");
+                Expect(Math.Abs(r.Cell - first.Cell) < 0.01f, "a bed the first garden's size");
+                Expect(r.Board.Width * r.Board.Height > first.Board.Width * first.Board.Height * 2.2f, "a board much bigger than the first garden's");
+                Expect(r.Board.Width > ScreenLayout.SafeArea(p.Width, p.Height, p.Insets).Width * 0.8f || r.Board.Height > (r.Shovel.Top - r.Find.Bottom) * 0.8f, "filling the room");
+                game.AddShovels(15);
+                foreach ((int x, int y) in game.Shapes[2].Cells)
+                {
+                    TapBed(p, r, x, y);
+                    Run(app, p, 0.1f);
+                }
+
+                for (int i = 0; i < 9; i++)
+                {
+                    int x = (i * 3) % game.Width, y = (i * 5) % game.Height;
+                    if (!game.IsDug(x, y))
+                    {
+                        TapBed(p, r, x, y);
+                        Run(app, p, 0.08f);
+                    }
+                }
+
+                Run(app, p, 1.2f);
+                Expect(game.Shapes[2].Found, "a shape found");
             });
 
             yield return new Fixture(475, "garden-explainer", "Sprig's Garden's explainer: the bar and Find: lit with their caption, the shovel lit with its, Tap to continue", (p, data) =>

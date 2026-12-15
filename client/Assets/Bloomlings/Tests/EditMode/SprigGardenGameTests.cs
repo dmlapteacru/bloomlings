@@ -73,12 +73,15 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheGardens_Grow_FromTwoShapesToFive_EachWithItsReward_TheChestLast()
+        public void TheGardens_Grow_FromTwoShapesToSix_EachOfItsOwnSize_WithItsReward_TheChestLast()
         {
             IReadOnlyList<GardenStage> all = GardenStages.All;
             Assert.That(all.Count, Is.EqualTo(6));
             Assert.That(all[0].Shapes.Length, Is.EqualTo(2));
-            Assert.That(all[all.Count - 1].Shapes.Length, Is.EqualTo(5));
+            Assert.That(all[all.Count - 1].Shapes.Length, Is.EqualTo(6));
+            Assert.That(all.Select(s => (s.Width, s.Height)).Distinct().Count(), Is.EqualTo(all.Count), "every garden its own size (the owner's word of 2026-12-15)");
+            Assert.That(all.Any(s => s.Width > s.Height) && all.Any(s => s.Height > s.Width) && all.Any(s => s.Height == s.Width), Is.True, "wide, tall and square gardens");
+            Assert.That(all.All(s => s.Width <= SprigGardenGame.MaxSide && s.Height <= SprigGardenGame.MaxSide), Is.True);
             for (int i = 1; i < all.Count; i++)
             {
                 Assert.That(all[i].Width * all[i].Height, Is.GreaterThanOrEqualTo(all[i - 1].Width * all[i - 1].Height), "no smaller garden after a bigger one");

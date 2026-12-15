@@ -17,9 +17,10 @@ namespace Bloomlings.Client.Tests
             {
                 var safe = new Box(0f, top, w, h - bottom);
                 float u = DesignTokens.ScaleFor(w, h);
+                var game = new SprigGardenGame();
                 foreach (GardenStage stage in GardenStages.All)
                 {
-                    yield return (SprigGardenLook.Page(safe, u, stage.Width, stage.Height), safe, u, stage);
+                    yield return (SprigGardenLook.Page(safe, u, stage.Width, stage.Height, game.FitColumns, game.FitRows), safe, u, stage);
                 }
             }
         }
@@ -42,6 +43,28 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Board.Top, Is.GreaterThanOrEqualTo(r.Find.Bottom), shape + ": the board under Find:");
                 Assert.That(r.Shovel.Top, Is.GreaterThanOrEqualTo(r.Board.Bottom), shape + ": the shovel under the board");
                 Assert.That(r.Shovel.CenterX, Is.EqualTo(safe.CenterX).Within(1f), shape + ": centred, alone (no bomb, no radar)");
+            }
+        }
+
+        [Test]
+        public void ABed_IsOneSizeInEveryGarden_SoTheBoardsDiffer_TheLastFillingThePage()
+        {
+            var game = new SprigGardenGame();
+            Assert.That((game.FitColumns, game.FitRows), Is.EqualTo((GardenStages.All.Max(s => s.Width), GardenStages.All.Max(s => s.Height))));
+            foreach (IGrouping<Box, (SprigGardenRegions R, Box Safe, float U, GardenStage Stage)> page in Pages().GroupBy(p => p.Safe))
+            {
+                var all = page.ToList();
+                Assert.That(all.Select(p => p.R.Cell).Distinct().Count(), Is.EqualTo(1), page.Key + ": one bed size");
+                Assert.That(all.Select(p => (p.R.Board.Width, p.R.Board.Height)).Distinct().Count(), Is.EqualTo(all.Count), page.Key + ": every board its own size");
+                Box first = all[0].R.Board, last = all[all.Count - 1].R.Board;
+                Assert.That(first.Width * first.Height, Is.LessThan(last.Width * last.Height * 0.45f), page.Key + ": the first garden much smaller than the last");
+                Assert.That(last.Width, Is.GreaterThan(page.Key.Width * 0.8f).Or.GreaterThan((all[0].R.Shovel.Top - all[0].R.Find.Bottom) * 0.8f), page.Key + ": the last one fills the room");
+                foreach ((SprigGardenRegions r, _, _, _) in all)
+                {
+                    float room = r.Shovel.Top - r.Find.Bottom;
+                    Assert.That(r.Board.CenterY, Is.EqualTo(r.Find.Bottom + (room / 2f)).Within(2f), page.Key + ": the board in the middle of the room");
+                    Assert.That(r.Board.CenterX, Is.EqualTo(page.Key.CenterX).Within(1f), page.Key + ": centred");
+                }
             }
         }
 

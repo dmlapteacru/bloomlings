@@ -115,20 +115,23 @@ namespace Bloomlings.Client.Meta.MiniGames
     }
 
     /// <summary>
-    /// The gardens in order (the owner's word of 2026-12-15, the mockup's 7 × 6 beds with four shapes): they grow from two
-    /// shapes in 6 × 5 beds to five in 7 × 7, each a checkpoint of the bar with its own reward and the chest at the end (as
-    /// Slingshot+'s tables).
+    /// The gardens in order (the owner's word of 2026-12-15, the mockup's 7 × 6 beds with four shapes; then "make sure the
+    /// boards are of different sizes, I see a really big one on the screenshot; they must differ, so it is more
+    /// interesting"): each of its own size and shape, small and wide, narrow and tall, square, growing from two shapes in 5 × 4
+    /// beds to six in 8 × 8, each a checkpoint of the bar with its own reward and the chest at the end (as Slingshot+'s
+    /// tables). A bed is one size in every garden (<see cref="SprigGardenGame.FitColumns"/>), so a small garden is small on
+    /// the page too.
     /// </summary>
     public static class GardenStages
     {
         public static readonly IReadOnlyList<GardenStage> All = new[]
         {
-            new GardenStage(6, 5, new[] { GardenShapeKind.L, GardenShapeKind.O }, 11u, Reward(SlingshotRewardKind.Coins, 50)),
-            new GardenStage(6, 6, new[] { GardenShapeKind.T, GardenShapeKind.O, GardenShapeKind.L }, 23u, Reward(SlingshotRewardKind.Booster, 1, "shuffle")),
-            new GardenStage(7, 6, new[] { GardenShapeKind.L, GardenShapeKind.T, GardenShapeKind.O, GardenShapeKind.S }, 37u, Reward(SlingshotRewardKind.Coins, 100)),
-            new GardenStage(7, 6, new[] { GardenShapeKind.J, GardenShapeKind.T, GardenShapeKind.Z, GardenShapeKind.O }, 41u, Reward(SlingshotRewardKind.Booster, 1, "extra_slot")),
-            new GardenStage(7, 7, new[] { GardenShapeKind.I, GardenShapeKind.L, GardenShapeKind.T, GardenShapeKind.S, GardenShapeKind.O }, 53u, Reward(SlingshotRewardKind.CoinRush, 60)),
-            new GardenStage(7, 7, new[] { GardenShapeKind.I, GardenShapeKind.J, GardenShapeKind.T, GardenShapeKind.Z, GardenShapeKind.O }, 67u, Reward(SlingshotRewardKind.Chest, 300)),
+            new GardenStage(5, 4, new[] { GardenShapeKind.O, GardenShapeKind.L }, 11u, Reward(SlingshotRewardKind.Coins, 50)),
+            new GardenStage(4, 7, new[] { GardenShapeKind.I, GardenShapeKind.T, GardenShapeKind.O }, 23u, Reward(SlingshotRewardKind.Booster, 1, "shuffle")),
+            new GardenStage(7, 5, new[] { GardenShapeKind.J, GardenShapeKind.S, GardenShapeKind.T }, 37u, Reward(SlingshotRewardKind.Coins, 100)),
+            new GardenStage(7, 6, new[] { GardenShapeKind.L, GardenShapeKind.T, GardenShapeKind.O, GardenShapeKind.S }, 41u, Reward(SlingshotRewardKind.Booster, 1, "extra_slot")),
+            new GardenStage(6, 8, new[] { GardenShapeKind.I, GardenShapeKind.J, GardenShapeKind.Z, GardenShapeKind.O, GardenShapeKind.T }, 53u, Reward(SlingshotRewardKind.CoinRush, 60)),
+            new GardenStage(8, 8, new[] { GardenShapeKind.I, GardenShapeKind.L, GardenShapeKind.J, GardenShapeKind.T, GardenShapeKind.S, GardenShapeKind.Z }, 67u, Reward(SlingshotRewardKind.Chest, 300)),
         };
 
         /// <summary>The rewards of the gardens, in order (the progress bar's checkpoints).</summary>
@@ -200,6 +203,36 @@ namespace Bloomlings.Client.Meta.MiniGames
         public GardenStage Current => _stages[Math.Min(Stage, _stages.Count - 1)];
 
         public int Width => Current.Width;
+
+        /// <summary>The most columns of any of the game's gardens: the page fits a bed's size to the biggest one, so it is one size in every garden.</summary>
+        public int FitColumns
+        {
+            get
+            {
+                int most = 1;
+                foreach (GardenStage stage in _stages)
+                {
+                    most = Math.Max(most, stage.Width);
+                }
+
+                return most;
+            }
+        }
+
+        /// <summary>The most rows of any of the game's gardens (see <see cref="FitColumns"/>).</summary>
+        public int FitRows
+        {
+            get
+            {
+                int most = 1;
+                foreach (GardenStage stage in _stages)
+                {
+                    most = Math.Max(most, stage.Height);
+                }
+
+                return most;
+            }
+        }
 
         public int Height => Current.Height;
 

@@ -45,8 +45,15 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The biggest bed (reference units), so a small garden does not swell over the page.</summary>
         public const float MaxCell = 150f;
 
-        /// <summary>The page's regions for a garden of <paramref name="columns"/> × <paramref name="rows"/> beds in <paramref name="safe"/> (<paramref name="u"/> px a reference unit).</summary>
-        public static SprigGardenRegions Page(Box safe, float u, int columns, int rows)
+        /// <summary>
+        /// The page's regions for a garden of <paramref name="columns"/> × <paramref name="rows"/> beds in <paramref name="safe"/>
+        /// (<paramref name="u"/> px a reference unit). A bed's size fits the biggest garden of the game
+        /// (<paramref name="fitColumns"/> × <paramref name="fitRows"/>, <see cref="SprigGardenGame.FitColumns"/>), so it is one
+        /// size in every garden and the board in its frame is as big as its garden: a small garden small, the last one filling
+        /// the page (the owner's word of 2026-12-15, "different sizes, so it is more interesting"). The board stands in the middle
+        /// of the room between the "Find:" panel and the shovel.
+        /// </summary>
+        public static SprigGardenRegions Page(Box safe, float u, int columns, int rows, int fitColumns = 0, int fitRows = 0)
         {
             float top = safe.Top + (HeaderTop * u), side = HeaderSide * u, button = ButtonSize * u;
             Box info = new Box(safe.Left + side, top, safe.Left + side + button, top + button);
@@ -68,9 +75,10 @@ namespace Bloomlings.Client.UI.Design
             float boardTop = find.Bottom + (Gap * u * 1.5f), boardBottom = shovel.Top - (Gap * u * 1.5f);
             float availW = safe.Width * 0.92f, availH = Math.Max(1f, boardBottom - boardTop);
             float k = InsetCells / SoilLeft; // the frame's scale in beds a source px
-            float spanW = columns + (2f * PadCells) + ((SoilLeft + SoilRight) * k);
-            float spanH = rows + (2f * PadCells) + ((SoilTop + SoilBottom) * k);
-            float cell = Math.Min(MaxCell * u, Math.Min(availW / spanW, availH / spanH));
+            float frameW = (2f * PadCells) + ((SoilLeft + SoilRight) * k), frameH = (2f * PadCells) + ((SoilTop + SoilBottom) * k);
+            float spanW = columns + frameW, spanH = rows + frameH;
+            float fitW = Math.Max(columns, fitColumns) + frameW, fitH = Math.Max(rows, fitRows) + frameH;
+            float cell = Math.Min(MaxCell * u, Math.Min(availW / fitW, availH / fitH));
             float boardW = spanW * cell, boardH = spanH * cell;
             float boardLeft = safe.CenterX - (boardW / 2f);
             float boardY = boardTop + ((availH - boardH) / 2f);

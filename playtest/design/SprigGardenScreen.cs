@@ -121,7 +121,7 @@ namespace Bloomlings.Playtest.Design
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            SprigGardenRegions r = SprigGardenLook.Page(safe, p.U(1f), game.Width, game.Height);
+            SprigGardenRegions r = SprigGardenLook.Page(safe, p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
 
             Backdrop(p, screen);
             Header(p, app, r);
@@ -650,7 +650,7 @@ namespace Bloomlings.Playtest.Design
             SprigGardenGame game = app.Garden.Game;
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            SprigGardenRegions r = SprigGardenLook.Page(safe, u, game.Width, game.Height);
+            SprigGardenRegions r = SprigGardenLook.Page(safe, u, game.Width, game.Height, game.FitColumns, game.FitRows);
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
 
             var find = new ExplainItem(PlaytestText.T("minigame.garden.explain.find")) { CaptionUnits = 48f };
