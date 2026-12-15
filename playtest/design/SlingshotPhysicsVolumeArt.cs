@@ -7,11 +7,14 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// Twig's Slingshot+'s world as simple shaded volumes (the owner's choice of 2026-12-14: real 3D bodies drawn from one fixed
-    /// viewpoint, flat polygons only): the twenty-two kinds in the cartoon garden look of the 2D sheet (<c>SlingshotPhysicsArt</c>)
-    /// with their identity painted on their surfaces, the one wooden table as a volume, the acorn as a small one. The kit's
-    /// <see cref="VolumeRenderer"/> turns, culls, shades, outlines and orders the solids; this class gives it each kind's
-    /// colours and decorations (<see cref="IVolumeLook"/>), then paints its draw list through the painter.
+    /// Twig's Slingshot+'s world as shaded volumes (the owner's choice of 2026-12-14: real 3D bodies drawn from one fixed
+    /// viewpoint; the owner's request of 2026-12-15: "more volumetric, cartoon realistic, natural textures", no dark outline):
+    /// the twenty-two kinds with their identity on their surfaces, each part of a material family (<see cref="VolumeFamily"/>:
+    /// glass, porcelain, clay, wood, tin, rubber, wool, stone, moss…) lit smoothly by its light pictures
+    /// (<see cref="SlingshotPhysicsMatcaps"/>), a detail picture over it (pits, grain, pores, flecks), its decorations raised on
+    /// or grooved into its surface in the same light; the one wooden table as a volume, the acorn as a small one. The kit's
+    /// <see cref="VolumeRenderer"/> builds, turns, culls, lights, edges and orders the solids; this class gives it each kind's
+    /// skins and decorations (<see cref="IVolumeLook"/>), then paints its draw list through the painter.
     /// <para>Each frame: <c>r.Begin()</c>, <see cref="AddTable"/>, <c>r.Add(item)</c> for every item, <see cref="AddAcorn"/> while
     /// one flies, then <see cref="Paint"/>(p, r.Build(), view); or <see cref="Stage"/> for all of it.</para>
     /// </summary>
@@ -37,17 +40,17 @@ namespace Bloomlings.Playtest.Design
         public static void AddTable(VolumeRenderer r, float left = 0f, float width = PhysicsView.TableWidth, float depth = PhysicsView.TableDepth, float floor = PhysicsView.FloorY)
         {
             float thick = PhysicsView.TableThickness, right = left + width;
-            VolumeSkin top = new VolumeSkin(WoodFront, C.WoodLight, C.WoodDark, WoodOutline);
+            VolumeSkin top = VolumeSkin.Of(VolumeFamily.Wood, WoodFront, SlingshotPhysicsMatcaps.Tone(C.WoodLight, 0.88f, 0.12f), C.WoodDark, "grain", 0.2f);
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Box, left + (width / 2f), -thick / 2f, 0f, width, thick, depth, PhysicsRotation.Identity, top, TableTop, shadow: VolumeShadow.Catches));
             float apronTop = -thick, legTop = apronTop - ApronHeight;
-            VolumeSkin apron = new VolumeSkin(C.WoodDark, C.WoodDark, C.WoodDark, C.WoodDarkLine);
+            VolumeSkin apron = VolumeSkin.Of(VolumeFamily.Wood, C.WoodDark, detail: "grain");
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Box, left + (width / 2f), apronTop - (ApronHeight / 2f), 0f, width - (2f * LegInsetX), ApronHeight, depth - (2f * LegInsetZ), PhysicsRotation.Identity, apron, TableApron));
             if (floor >= legTop)
             {
                 return;
             }
 
-            VolumeSkin leg = new VolumeSkin(C.WoodDarkTop, C.WoodDarkTop, C.WoodDark, C.WoodDarkLine);
+            VolumeSkin leg = VolumeSkin.Of(VolumeFamily.Wood, C.WoodDarkTop, foot: C.WoodDark, detail: "grain");
             float height = legTop - floor;
             for (int i = 0; i < 4; i++)
             {
@@ -75,7 +78,7 @@ namespace Bloomlings.Playtest.Design
         public static void AddTablePicture(VolumeRenderer r, SlingshotTablePicture table)
         {
             float thick = PhysicsView.TableThickness, width = PhysicsView.TableWidth, depth = PhysicsView.TableDepth;
-            VolumeSkin skin = new VolumeSkin(WoodFront, C.WoodLight, C.WoodDark, WoodOutline);
+            VolumeSkin skin = VolumeSkin.Of(VolumeFamily.Wood, WoodFront);
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Box, width / 2f, -thick / 2f, 0f, width, thick, depth, PhysicsRotation.Identity, skin, PictureTop, shadow: VolumeShadow.Catches));
             float apronTop = -thick, legTop = apronTop - ApronHeight;
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Box, width / 2f, apronTop - (ApronHeight / 2f), 0f, width - (2f * LegInsetX), ApronHeight, depth - (2f * LegInsetZ), PhysicsRotation.Identity, skin, PictureHidden));
@@ -138,13 +141,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The acorn as a small volume: its nut (casting a blob shadow on the table), its scaly cap and its stem, <paramref name="size"/> cells across, turned.</summary>
         public static void AddAcorn(VolumeRenderer r, float x, float y, float z, float size, PhysicsRotation turn, float alpha = 1f)
         {
-            VolumeSkin nut = new VolumeSkin(AcornBrown, AcornBrown, AcornBrown, AcornOutline, 0.8f);
+            VolumeSkin nut = VolumeSkin.Of(VolumeFamily.Glaze, AcornBrown);
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Sphere, x, y - (size * 0.08f), z, size * 0.86f, size * 0.86f, size * 0.86f, turn, nut, AcornNut, shadow: VolumeShadow.Casts, alpha: alpha));
             (float cx, float cy, float cz) = turn.Rotate(0f, size * 0.28f, 0f);
-            VolumeSkin cap = new VolumeSkin(C.WoodDark, C.WoodDark, C.WoodDark, AcornOutline, 0f, C.WoodDarkTop, 0.55f);
+            VolumeSkin cap = VolumeSkin.Of(VolumeFamily.Wood, C.WoodDark, detail: "pits", upper: C.WoodDarkTop, upperFrom: 0.55f);
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Ellipsoid, x + cx, y + cy, z + cz, size * 1.02f, size * 0.46f, size * 1.02f, turn, cap, AcornCap, alpha: alpha));
             (float sx, float sy, float sz) = turn.Rotate(0f, size * 0.58f, 0f);
-            VolumeSkin stem = new VolumeSkin(C.WoodDarkLine, C.WoodDark, C.WoodDarkLine, C.WoodDarkLine);
+            VolumeSkin stem = VolumeSkin.Of(VolumeFamily.Wood, C.WoodDarkLine, C.WoodDark);
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Cylinder, x + sx, y + sy, z + sz, size * 0.12f, size * 0.22f, size * 0.12f, turn, stem, AcornStem, alpha: alpha));
         }
 
@@ -239,12 +242,7 @@ namespace Bloomlings.Playtest.Design
                         p.StrokeCircle(screen[command.First * 2], screen[(command.First * 2) + 1], command.Radius * view.Scale, width, command.Color);
                         break;
                     case VolumeOp.Mesh:
-                        p.Triangles(SlingshotPhysicsSkins.Texture(p, command.Texture), screen, list.Texels, command.First, command.Count, command.Color.A / 255f);
-                        if (SlingshotPhysicsSkins.IsJar(command.Texture))
-                        {
-                            p.Mark(SlingshotPhysicsSkins.Slot);
-                        }
-
+                        Mesh(p, list, command, screen);
                         break;
                     case VolumeOp.Anchor:
                         if (anchor != null && s_depth == 0)
@@ -283,6 +281,43 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>
+        /// Whether meshes pass their vertices' alphas to the painter (a decoration's feathered border): on unless a host's device
+        /// check shows its vertex colours do not modulate the picture, when the borders step by a pixel instead (the silhouettes
+        /// stay smooth through the edge strokes and the hulls under the meshes).
+        /// </summary>
+        public static bool VertexAlpha { get; set; } = true;
+
+        /// <summary>One indexed mesh through the painter with its picture: a made light, detail or shadow picture, or the owner's.</summary>
+        private static void Mesh(IPainter p, VolumeDrawList list, in VolumeCommand command, float[] screen)
+        {
+            if (command.Texture < 0 || command.IndexCount < 3)
+            {
+                return;
+            }
+
+            VolumeTexture texture = SlingshotPhysicsMatcaps.Get(command.Texture);
+            MeshTexture picture;
+            if (texture.Picture >= 0)
+            {
+                picture = SlingshotPhysicsSkins.Texture(p, texture.Picture);
+                if (SlingshotPhysicsSkins.IsJar(texture.Picture))
+                {
+                    p.Mark(SlingshotPhysicsSkins.Slot);
+                }
+            }
+            else
+            {
+                picture = MeshTexture.Made(texture.Key, texture.Width, texture.Height, texture.Render!, texture.Repeat);
+                p.Mark(texture.Repeat ? DetailSlot : command.Role == VolumeRole.Shadow || command.Role == VolumeRole.Contact ? ShadowSlot : MatcapSlot);
+            }
+
+            p.Triangles(picture, screen, list.Texels, list.Indices, command.First, command.Count, command.IndexFirst, command.IndexCount, command.Color.A / 255f, command.VertexAlpha && VertexAlpha ? list.Alphas : null);
+        }
+
+        /// <summary>The asset slots of the volumes' made pictures: their light pictures, their detail pictures, their soft shadows.</summary>
+        public const string MatcapSlot = "ui.minigame.matcap", DetailSlot = "ui.minigame.detail", ShadowSlot = "ui.minigame.shadow";
+
         /// <summary>How many kinds there are (the draw list's bits).</summary>
         private static readonly int KindCount = Enum.GetValues(typeof(PhysicsItemKind)).Length;
 
@@ -314,78 +349,59 @@ namespace Bloomlings.Playtest.Design
         };
 
         // ---- The palette (tokens and their mixes, as the 2D sheet's) ----
-
         private static readonly Rgba Porcelain = Rgba.White.Mix(C.CreamTop, 0.25f);
-        private static readonly Rgba PorcelainShade = C.CreamTop.Mix(C.MedalSilver, 0.45f);
-        private static readonly Rgba PorcelainEdge = C.MedalSilver.Darken(0.42f);
         internal static readonly Rgba Jam = C.LotusFill.Mix(C.BadgeHard, 0.3f);
         internal static readonly Rgba JamGlass = C.FxGlass.Mix(C.LotusTip, 0.35f);
         internal static readonly Rgba Gingham = C.BadgeHard.Mix(C.LotusFill, 0.35f);
         private static readonly Rgba DewGlass = C.FxGlass.Mix(C.StateLink2, 0.4f);
         private static readonly Rgba Dew = C.StateLink2.Mix(C.ButtonBlue, 0.4f);
-        private static readonly Rgba DewEdge = C.ButtonBlue.Darken(0.4f);
         private static readonly Rgba VaseGlaze = C.LotusTip.Mix(Rgba.White, 0.25f);
-        private static readonly Rgba VaseEdge = C.LotusLine.Mix(C.MedalSilver.Darken(0.3f), 0.45f).Darken(0.15f);
         private static readonly Rgba Clay = C.ButtonOrange.Mix(C.BadgeHard, 0.45f).Mix(C.WoodMid, 0.2f);
         private static readonly Rgba Soil = C.WoodDark.Darken(0.35f);
         private static readonly Rgba Amber = C.ButtonOrange.Mix(C.WoodDarkTop, 0.35f);
         private static readonly Rgba Honey = C.MedalGold.Lighten(0.3f);
-        private static readonly Rgba HoneyEdge = C.ButtonOrange.Darken(0.3f);
         private static readonly Rgba Rope = C.WoodLight.Mix(C.ButtonOrange, 0.2f);
         private static readonly Rgba RoofWood = C.WoodDark.Mix(C.BadgeHard, 0.22f);
         private static readonly Rgba Stave = C.WoodEdge.Mix(C.WoodDarkTop, 0.55f);
         private static readonly Rgba Lid = C.WoodMid.Mix(C.WoodEdge, 0.3f);
         private static readonly Rgba Tin = C.MedalSilver;
-        private static readonly Rgba TinDark = C.TileStoneEdge;
         private static readonly Rgba CanBlue = C.ButtonBlue;
         private static readonly Rgba YarnPink = C.LotusFill.Lighten(0.12f);
         private static readonly Rgba BootYellow = C.MedalGold;
-        private static readonly Rgba BootEdge = C.ButtonOrange.Darken(0.45f);
         private static readonly Rgba BoulderStone = C.TileStone.Mix(C.StoneMoss, 0.2f);
-        private static readonly Rgba BoulderEdge = C.TileStoneEdge.Darken(0.4f);
-        private static readonly Rgba Moss = C.StoneMoss;
+        private static readonly Rgba Moss = C.StoneMoss.Mix(C.FoliageDeep, 0.15f);
         private static readonly Rgba RiverStone = C.TileStone.Mix(C.StoneLine, 0.12f);
-        private static readonly Rgba RiverStoneTop = C.TileStone.Mix(C.CreamTop, 0.42f);
-        private static readonly Rgba RiverStoneEdge = C.TileStoneEdge.Darken(0.45f);
         private static readonly Rgba BrickRed = C.BadgeHard.Mix(C.WoodDark, 0.42f);
-        private static readonly Rgba BrickEdge = BrickRed.Darken(0.55f);
-        private static readonly Rgba Mortar = C.CreamLip.Mix(C.StoneTop, 0.5f);
         private static readonly Rgba WoodFront = C.WoodEdge;
-        private static readonly Rgba WoodOutline = C.WoodLine;
         private static readonly Rgba AcornBrown = C.ButtonOrange.Mix(C.WoodDarkTop, 0.45f);
-        private static readonly Rgba AcornOutline = C.WoodDarkLine;
+        private static readonly Rgba Tea = C.WoodGrain.Mix(C.ButtonOrange, 0.25f);
+
 
         // ---- Unit shapes (x, y pairs) ----
-
         private static readonly float[] Circle = Round(16, 1f, 1f);
         private static readonly float[] Oval = Round(16, 1f, 0.62f);
-        private static readonly float[] Flower = Petals(5, 30);
-        private static readonly float[] LeafShape = Leaf(12);
-        private static readonly float[] DropShape = Drop(16);
+        private static readonly float[] Flower = Petals(5, 40);
+        private static readonly float[] LeafShape = Leaf(14);
+        private static readonly float[] DropShape = Drop(20);
         private static readonly float[] Label = RoundRect(1.6f, 1f, 0.28f);
-        private static readonly float[] Square = { -1f, -1f, 1f, -1f, 1f, 1f, -1f, 1f };
+        private static readonly float[] Star = MakeStar(5, 1f, 0.48f);
         private static readonly float[] AcornNutShape = Round(16, 0.72f, 0.95f);
         private static readonly float[] AcornCapShape = Dome(10);
+        private static readonly float[] Square = { -1f, -1f, 1f, -1f, 1f, 1f, -1f, 1f };
 
         private static float[] Dome(int count)
         {
-            // The upper half of an ellipse over a flat foot, a little stalk on top.
-            var points = new float[(count + 4) * 2];
+            var points = new float[(count + 3) * 2];
             int at = 0;
-            for (int i = 0; i <= count; i++)
+            points[at++] = -1f;
+            points[at++] = -0.12f;
+            for (int i = count; i >= 0; i--)
             {
                 double a = i * Math.PI / count;
                 points[at++] = (float)Math.Cos(a);
                 points[at++] = 0.62f * (float)Math.Sin(a);
-                if (i == count / 2)
-                {
-                    points[at++] = -0.1f;
-                    points[at++] = 0.95f;
-                }
             }
 
-            points[at++] = -1f;
-            points[at++] = -0.12f;
             points[at++] = 1f;
             points[at] = -0.12f;
             return points;
@@ -418,9 +434,22 @@ namespace Bloomlings.Playtest.Design
             return points;
         }
 
+        private static float[] MakeStar(int tips, float outer, float inner)
+        {
+            var points = new float[tips * 2 * 2];
+            for (int i = 0; i < tips * 2; i++)
+            {
+                double a = (Math.PI / 2.0) + (i * Math.PI / tips);
+                float r = (i & 1) == 0 ? outer : inner;
+                points[i * 2] = r * (float)Math.Cos(a);
+                points[(i * 2) + 1] = r * (float)Math.Sin(a);
+            }
+
+            return points;
+        }
+
         private static float[] Leaf(int count)
         {
-            // An almond from (−1, 0) to (1, 0), its upper edge then its lower edge.
             var points = new float[count * 2];
             int half = count / 2;
             for (int i = 0; i < count; i++)
@@ -438,7 +467,6 @@ namespace Bloomlings.Playtest.Design
 
         private static float[] Drop(int count)
         {
-            // A teardrop pointing up: x = sin t · sin(t/2), y = cos t.
             var points = new float[count * 2];
             for (int i = 0; i < count; i++)
             {
@@ -469,85 +497,87 @@ namespace Bloomlings.Playtest.Design
             return points;
         }
 
-        /// <summary>The recipes: each kind's colours a part, and its decorations.</summary>
         private sealed class Recipes : IVolumeLook, IVolumePictures
         {
-            // Scratch for shapes built per draw (a moss fringe, a chord, a 3D path): the page draws on one thread.
-            private readonly float[] _shape = new float[2 * (MossScallops * 2 + 3)];
             private readonly float[] _path = new float[96];
+            private readonly float[] _fringe = new float[96];
+            private readonly float[] _quad = new float[8];
 
-            public Rgba Shadow => C.GardenShadow;
+            // The soft shadows: a warm, saturated darkening (the owner's reference), at most 0.38 dark.
+            public Rgba Shadow => C.MinigameShadow.WithAlpha(0.38f);
 
-            /// <summary>The owner's pictures on the jars (<see cref="SlingshotPhysicsSkins"/>, the skins pilot); none on the other kinds yet.</summary>
-            public VolumePictures Pictures(in VolumeItem item, int part) =>
-                item.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.JarPictures(item.Design, part) : default;
+            public VolumePictures Pictures(in VolumeItem item, int part)
+            {
+                if (item.Kind != PhysicsItemKind.Jar)
+                {
+                    return default;
+                }
+
+                return SlingshotPhysicsSkins.JarPictures(item.Design, part);
+            }
 
             public VolumeSkin Skin(in VolumeItem item, int part)
             {
                 switch (item.Kind)
                 {
                     case PhysicsItemKind.Jar:
-                        // The design's jam behind the glass and its lid's rim (the drawn jar's pink and gingham for design 0).
+                    {
                         return SlingshotPhysicsSkins.JarSkin(item.Design, part);
+                    }
+
                     case PhysicsItemKind.Bottle:
-                        return part == 0
-                            ? new VolumeSkin(DewGlass, DewGlass.Lighten(0.2f), Dew, DewEdge, 1f)
-                            : new VolumeSkin(DewGlass, C.WoodMid, DewGlass, DewEdge, 0.8f);
+                        return part == 0 ? VolumeSkin.Of(VolumeFamily.ClearGlass, DewGlass) : VolumeSkin.Of(VolumeFamily.ClearGlass, DewGlass, C.WoodMid, round: 0.1f);
                     case PhysicsItemKind.Cup:
-                        return new VolumeSkin(Porcelain, PorcelainShade, PorcelainShade, PorcelainEdge, 0.7f);
+                        return VolumeSkin.Of(VolumeFamily.Porcelain, Porcelain, Porcelain, Porcelain, round: 0.1f);
                     case PhysicsItemKind.Plate:
-                        return new VolumeSkin(PorcelainShade, Porcelain, PorcelainShade, PorcelainEdge, 0.5f);
+                        return VolumeSkin.Of(VolumeFamily.Porcelain, Porcelain, round: 0.45f);
                     case PhysicsItemKind.Vase:
-                        return new VolumeSkin(VaseGlaze, VaseGlaze.Darken(0.15f), VaseGlaze, VaseEdge, 0.8f);
+                        return VolumeSkin.Of(VolumeFamily.Porcelain, VaseGlaze, round: 0.12f);
                     case PhysicsItemKind.Apple:
-                        return new VolumeSkin(C.BadgeHard, C.BadgeHard, C.BadgeHard, C.BadgeHard.Darken(0.5f), 0.7f);
+                        return VolumeSkin.Of(VolumeFamily.Fruit, C.BadgeHard, detail: "fruit");
                     case PhysicsItemKind.Pot:
-                        return new VolumeSkin(Clay, Soil, Clay.Darken(0.1f), Clay.Darken(0.55f));
+                        return VolumeSkin.Of(VolumeFamily.Clay, Clay, Clay, Clay, detail: "pores", round: 0.1f);
                     case PhysicsItemKind.HoneyPot:
-                        return new VolumeSkin(Amber, Amber, Amber, Amber.Darken(0.55f), 0.5f);
+                        return VolumeSkin.Of(VolumeFamily.Glaze, Amber);
                     case PhysicsItemKind.Crate:
-                        return new VolumeSkin(C.WoodDark.Darken(0.15f), C.WoodDark.Darken(0.35f), C.WoodEdge, C.WoodDarkLine);
+                        return VolumeSkin.Of(VolumeFamily.Wood, C.WoodDark, C.WoodDark.Darken(0.2f), C.WoodEdge, round: 0.06f);
                     case PhysicsItemKind.Plank:
-                        return new VolumeSkin(C.WoodEdge, C.WoodLight, C.WoodEdge, C.WoodLine);
+                        return VolumeSkin.Of(VolumeFamily.Wood, C.WoodEdge, C.WoodLight, C.WoodEdge, "grain", 0.25f);
                     case PhysicsItemKind.Birdhouse:
-                        return part == 0
-                            ? new VolumeSkin(C.WoodMid, C.WoodMid, C.WoodEdge, C.WoodLine)
-                            : new VolumeSkin(C.WoodMid.Darken(0.06f), RoofWood, C.WoodDark, RoofWood.Darken(0.5f));
+                        return part == 0 ? VolumeSkin.Of(VolumeFamily.Wood, C.WoodMid, C.WoodMid, C.WoodEdge, "grain", 0.08f) : VolumeSkin.Of(VolumeFamily.Satin, C.WoodMid.Darken(0.06f), RoofWood, C.WoodDark);
                     case PhysicsItemKind.Keg:
-                        return new VolumeSkin(Stave, Lid, Lid, C.WoodDarkLine);
+                        return VolumeSkin.Of(VolumeFamily.Wood, Stave, Lid, Lid, "grain", 0.1f);
                     case PhysicsItemKind.Can:
-                        return new VolumeSkin(Tin, Tin.Lighten(0.15f), Tin.Lighten(0.1f), TinDark.Darken(0.4f), 0.9f);
+                        return VolumeSkin.Of(VolumeFamily.Metal, Tin, Tin.Lighten(0.1f), Tin, round: 0.1f);
                     case PhysicsItemKind.WateringCan:
-                        return new VolumeSkin(CanBlue, CanBlue.Lighten(0.15f), CanBlue, CanBlue.Darken(0.5f), 0.7f);
+                        return VolumeSkin.Of(VolumeFamily.Lacquer, CanBlue, CanBlue.Lighten(0.12f), CanBlue, round: part == 1 ? 0.4f : 0.12f);
                     case PhysicsItemKind.Ball:
-                        return new VolumeSkin(C.ButtonBlue, C.ButtonBlue, C.ButtonBlue, C.ButtonBlue.Darken(0.5f), 1f);
+                        return VolumeSkin.Of(VolumeFamily.Satin, C.ButtonBlue);
                     case PhysicsItemKind.Yarn:
-                        return new VolumeSkin(YarnPink, YarnPink, YarnPink, C.LotusLine.Darken(0.3f));
+                        return VolumeSkin.Of(VolumeFamily.Wool, YarnPink, detail: "strands");
                     case PhysicsItemKind.Boot:
-                        return part == 0
-                            ? new VolumeSkin(BootYellow, Soil, C.WoodDark, BootEdge, 0.6f)
-                            : new VolumeSkin(BootYellow, BootYellow, C.WoodDark, BootEdge, 0.6f);
+                        return part == 0 ? VolumeSkin.Of(VolumeFamily.Satin, BootYellow, Soil, C.WoodDark, round: 0.16f) : VolumeSkin.Of(VolumeFamily.Satin, BootYellow, BootYellow, C.WoodDark, round: 0.3f);
                     case PhysicsItemKind.Boulder:
-                        return new VolumeSkin(BoulderStone, BoulderStone, BoulderStone, BoulderEdge, 0f, Moss, 0.55f);
+                        return VolumeSkin.Of(VolumeFamily.Grey, BoulderStone, detail: "flecks", upper: Moss, upperFrom: 0.5f, topFamily: VolumeFamily.Moss, topDetail: "moss");
                     case PhysicsItemKind.Stone:
-                        // Grey river stone, its upper facets lighter (worn and sunlit), whatever way up it has come to rest.
-                        return new VolumeSkin(RiverStone, RiverStone, RiverStone, RiverStoneEdge, 0f, RiverStoneTop, 0.5f);
+                        // A big stone wears a little moss cap over its top (in its own frame).
+                        return item.Span >= PhysicsVolumes.BigStone - 0.01f
+                            ? VolumeSkin.Of(VolumeFamily.Grey, RiverStone, detail: "flecks", upper: Moss, upperFrom: 0.86f, topFamily: VolumeFamily.Moss, topDetail: "moss")
+                            : VolumeSkin.Of(VolumeFamily.Grey, RiverStone, detail: "flecks");
                     case PhysicsItemKind.Brick:
-                        return new VolumeSkin(BrickRed, BrickRed.Lighten(0.1f), BrickRed.Darken(0.12f), BrickEdge);
+                        return VolumeSkin.Of(VolumeFamily.Clay, BrickRed, BrickRed.Lighten(0.06f), BrickRed.Darken(0.1f), "pores", 0.14f);
                     default:
-                        // The slab and the post: the garden wall's warm sandstone with moss over its top.
-                        return new VolumeSkin(C.StoneFace, Moss, C.StoneLip, C.StoneLine);
+                        return VolumeSkin.Of(VolumeFamily.Stone, C.StoneFace, Moss, C.StoneLip, "pits", 0.12f, topFamily: VolumeFamily.Moss, topDetail: "moss");
                 }
             }
 
             public void Decorate(VolumeBrush b, in VolumeItem item, int part, VolumeLayer layer)
             {
-                bool front = layer == VolumeLayer.Front;
                 bool cracked = item.Damage > 0;
                 switch (item.Kind)
                 {
                     case PhysicsItemKind.Jar:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             if (part == 0)
                             {
@@ -555,86 +585,86 @@ namespace Bloomlings.Playtest.Design
                             }
                             else
                             {
-                                GinghamLid(b, item.Design);
+                                JarLid(b, item.Design);
                             }
                         }
 
                         break;
                     case PhysicsItemKind.Bottle:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Bottle(b, part);
                         }
 
                         break;
                     case PhysicsItemKind.Cup:
-                        Cup(b, front);
+                        Cup(b, layer);
                         break;
                     case PhysicsItemKind.Plate:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Plate(b);
                         }
 
                         break;
                     case PhysicsItemKind.Vase:
-                        Vase(b, front);
+                        Vase(b, layer);
                         break;
                     case PhysicsItemKind.Apple:
-                        Apple(b, front);
+                        Apple(b, layer);
                         break;
                     case PhysicsItemKind.Pot:
-                        Pot(b, front, cracked);
+                        Pot(b, layer, cracked);
                         break;
                     case PhysicsItemKind.HoneyPot:
-                        HoneyPot(b, front, cracked);
+                        HoneyPot(b, layer, cracked);
                         break;
                     case PhysicsItemKind.Crate:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Crate(b, cracked);
                         }
 
                         break;
                     case PhysicsItemKind.Plank:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Plank(b, cracked);
                         }
 
                         break;
                     case PhysicsItemKind.Birdhouse:
-                        Birdhouse(b, part, front, cracked);
+                        Birdhouse(b, part, layer, cracked);
                         break;
                     case PhysicsItemKind.Keg:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Keg(b, cracked);
                         }
 
                         break;
                     case PhysicsItemKind.Can:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Can(b, item.Struck);
                         }
 
                         break;
                     case PhysicsItemKind.WateringCan:
-                        WateringCan(b, part, front, item.Struck);
+                        WateringCan(b, part, layer, item.Struck);
                         break;
                     case PhysicsItemKind.Ball:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Ball(b, item.Struck);
                         }
 
                         break;
                     case PhysicsItemKind.Yarn:
-                        Yarn(b, front);
+                        Yarn(b, layer);
                         break;
                     case PhysicsItemKind.Boot:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Boot(b, part, item.Struck);
                         }
@@ -642,23 +672,16 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case PhysicsItemKind.Slab:
                     case PhysicsItemKind.Post:
-                        if (front)
+                        if (layer == VolumeLayer.Surface)
                         {
                             Masonry(b, item.Kind == PhysicsItemKind.Post);
                         }
 
                         break;
-                    case PhysicsItemKind.Stone:
-                        if (front)
-                        {
-                            Stone(b);
-                        }
-
-                        break;
                     case PhysicsItemKind.Brick:
-                        if (front)
+                        if (layer == VolumeLayer.Surface && cracked)
                         {
-                            Brick(b, cracked);
+                            BrickCrack(b);
                         }
 
                         break;
@@ -667,150 +690,81 @@ namespace Bloomlings.Playtest.Design
 
             public void DecorateSolid(VolumeBrush b, int tag, VolumeLayer layer)
             {
-                if (layer != VolumeLayer.Front)
+                if (layer != VolumeLayer.Surface)
                 {
                     return;
                 }
 
-                switch (tag)
+                if (tag == TableTop)
                 {
-                    case TableTop:
-                        TableBoards(b);
-                        break;
-                    case TableLeg:
-                        for (int f = 0; f < 6; f++)
-                        {
-                            (float hu, float hv) = b.FaceSize(f);
-                            b.FaceLine(f, -hu * 0.5f, hv * 0.92f, -hu * 0.5f, -hv * 0.9f, 0.03f, C.WoodDarkTop.Lighten(0.18f));
-                        }
-
-                        break;
-                    case AcornCap:
-                        break;
+                    TableBoards(b);
                 }
             }
 
-            // ---- What pops: glass, porcelain, fruit ----
+            // ---- Glass, porcelain, fruit ----
 
-            /// <summary>
-            /// A jam jar (Bloom): its design's jam behind the glass up to its shoulder, clear glass over it, and its label (the
-            /// owner's banner or the drawn one, a picture on the body, <see cref="SlingshotPhysicsSkins"/>; the drawn cream label
-            /// with a pink flower when the body has no picture).
-            /// </summary>
             private void JarBody(VolumeBrush b, int design)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
                 Rgba jam = SlingshotPhysicsSkins.Jam(design), glass = SlingshotPhysicsSkins.Glass(design);
-                b.Band(h - (b.Height * 0.16f), h, glass);
-                b.Band(h - (b.Height * 0.17f), h - (b.Height * 0.15f), jam.Lighten(0.25f));
-                b.Band(-h, -h + 0.05f, glass.Darken(0.05f));
+
+                // The jam's top under the lid a little lighter through the glass, its meniscus a soft raised line.
+                b.Band(h - (b.Height * 0.12f), h + 0.01f, SlingshotPhysicsMatcaps.Tone(jam, 1.08f, -0.12f), VolumeFamily.Glass);
+                b.Band(h - (b.Height * 0.135f), h - (b.Height * 0.11f), SlingshotPhysicsMatcaps.Tone(jam, 1.15f, -0.12f), VolumeFamily.Glass, 0.01f);
                 if (b.Pictures.Side < 0)
                 {
                     float y = -h + (b.Height * 0.44f);
-                    b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.5f, 0f, C.CreamTop);
-                    b.Sticker(VolumeBrush.Front, y, Flower, Flower.Length / 2, r * 0.22f, 0f, C.LotusFill);
-                    b.Sticker(VolumeBrush.Front, y, Circle, Circle.Length / 2, r * 0.07f, 0f, C.GardenFlowerCenter);
+                    b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.5f, 0f, C.CreamTop, VolumeFamily.Matte, 0.025f);
+                    b.Sticker(VolumeBrush.Front, y, Flower, Flower.Length / 2, r * 0.22f, 0f, C.LotusFill, VolumeFamily.Matte, 0.02f);
+                    b.Sticker(VolumeBrush.Front, y, Circle, Circle.Length / 2, r * 0.07f, 0f, C.GardenFlowerCenter, VolumeFamily.Matte, 0.02f);
                 }
-
-                b.CapDisc(true, 0f, 0f, r * 0.95f, glass.Lighten(0.2f));
             }
 
-            /// <summary>
-            /// The cover over the jar's lid: the drawn gingham (white checks round its side, its top the drawn lid's picture or
-            /// stripes, a cord under it), or under the owner's lid picture its rim's colour round the side with a lighter edge
-            /// and the cord.
-            /// </summary>
-            private void GinghamLid(VolumeBrush b, int design)
+            private void JarLid(VolumeBrush b, int design)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
+                Rgba rim = SlingshotPhysicsSkins.Rim(design);
+
+                // The lid's skirt: a bead round its foot.
+                b.Band(-h, -h + (b.Height * 0.28f), SlingshotPhysicsMatcaps.Tone(rim, 0.95f), VolumeFamily.Satin, 0.02f);
                 if (SlingshotPhysicsSkins.Owners(design))
                 {
-                    Rgba rim = SlingshotPhysicsSkins.Rim(design);
-                    b.Band(h - (b.Height * 0.2f), h, rim.Lighten(0.18f));
-                    b.Band(-h, -h + (b.Height * 0.2f), rim.Darken(0.25f));
                     return;
                 }
 
-                // Gingham: white stripes down it and one round it, crossing in paler checks.
-                Rgba check = Rgba.White.WithAlpha(0.45f);
+                Rgba check = Rgba.White.WithAlpha(0.5f);
                 const int stripes = 10;
                 float step = 2f * (float)Math.PI / stripes;
                 for (int k = 0; k < stripes; k++)
                 {
-                    b.Band(-h, h, k * step, (k + 0.45f) * step, check);
-                }
-
-                b.Band(-h * 0.2f, h * 0.45f, check);
-
-                b.Band(-h, -h + (b.Height * 0.22f), C.WoodDark);
-                if (b.Pictures.Top >= 0)
-                {
-                    // The top's checks are in its picture.
-                    return;
-                }
-
-                for (int s = -1; s <= 1; s += 2)
-                {
-                    Chord(b, true, r, s * r * 0.35f, r * 0.13f, check, across: false);
-                    Chord(b, true, r, s * r * 0.35f, r * 0.13f, check, across: true);
+                    b.Band(-h, h, k * step, (k + 0.45f) * step, check, VolumeFamily.Satin);
                 }
             }
 
-            /// <summary>A stripe across a round cap at an offset from its middle, as wide as given, clipped to the cap.</summary>
-            private void Chord(VolumeBrush b, bool top, float r, float at, float half, Rgba color, bool across)
-            {
-                float near = Math.Min(Math.Abs(at - half), Math.Abs(at + half));
-                float far = Math.Max(Math.Abs(at - half), Math.Abs(at + half));
-                if (far >= r)
-                {
-                    return;
-                }
-
-                float reachNear = (float)Math.Sqrt((r * r) - (near * near)) * 0.97f, reachFar = (float)Math.Sqrt((r * r) - (far * far)) * 0.97f;
-                float lo = at - half, hi = at + half;
-                float reachLo = Math.Abs(lo) > Math.Abs(hi) ? reachFar : reachNear, reachHi = Math.Abs(lo) > Math.Abs(hi) ? reachNear : reachFar;
-                Set(_shape, 0, -reachLo, lo);
-                Set(_shape, 1, reachLo, lo);
-                Set(_shape, 2, reachHi, hi);
-                Set(_shape, 3, -reachHi, hi);
-                if (across)
-                {
-                    for (int i = 0; i < 4; i++)
-                    {
-                        (_shape[i * 2], _shape[(i * 2) + 1]) = (_shape[(i * 2) + 1], _shape[i * 2]);
-                    }
-                }
-
-                b.Cap(top, _shape, 4, 0f, 0f, 1f, 0f, color);
-            }
-
-            /// <summary>A dew bottle (Drop): light blue glass, dew in its bottom, a cream label with a blue drop; a cork in its neck.</summary>
             private void Bottle(VolumeBrush b, int part)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
                 if (part == 0)
                 {
-                    b.Band(-h, -h + (b.Height * 0.38f), Dew.WithAlpha(0.85f));
-                    b.Band(-h + (b.Height * 0.37f), -h + (b.Height * 0.4f), Rgba.White.WithAlpha(0.5f));
+                    b.Band(-h - 0.01f, -h + (b.Height * 0.38f), Dew, VolumeFamily.Glass);
+                    b.Band(-h + (b.Height * 0.36f), -h + (b.Height * 0.4f), SlingshotPhysicsMatcaps.Tone(Dew, 1.25f, -0.25f), VolumeFamily.ClearGlass, 0.012f);
                     float y = h - (b.Height * 0.38f);
-                    b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.62f, 0f, C.CreamTop);
-                    b.Sticker(VolumeBrush.Front, y, DropShape, DropShape.Length / 2, r * 0.26f, 0f, C.ButtonBlue);
+                    b.Sticker(VolumeBrush.Front, y, Label, Label.Length / 2, r * 0.62f, 0f, C.CreamTop, VolumeFamily.Matte, 0.02f);
+                    b.Sticker(VolumeBrush.Front, y, DropShape, DropShape.Length / 2, r * 0.26f, 0f, C.ButtonBlue, VolumeFamily.Lacquer, 0.03f);
                     return;
                 }
 
-                b.Band(h - (b.Height * 0.3f), h, C.WoodMid);
-                b.Band(h - (b.Height * 0.38f), h - (b.Height * 0.3f), DewGlass.Lighten(0.35f));
-                b.CapRing(true, r * 0.6f, 0.012f, C.WoodGrain);
+                b.Band(h - (b.Height * 0.3f), h + 0.01f, C.WoodMid, VolumeFamily.Wood, 0.015f);
+                b.Band(h - (b.Height * 0.4f), h - (b.Height * 0.3f), SlingshotPhysicsMatcaps.Tone(DewGlass, 1.1f, -0.1f), VolumeFamily.ClearGlass, 0.012f);
+                b.CapRing(true, r * 0.55f, 0.016f, SlingshotPhysicsMatcaps.Tone(C.WoodMid, 0.8f, 0.1f), VolumeFamily.Wood);
             }
 
-            /// <summary>A white porcelain cup (Bloom) on its narrow foot: tea in it, a pink rim, a pink flower, its handle at its side.</summary>
-            private void Cup(VolumeBrush b, bool front)
+            private void Cup(VolumeBrush b, VolumeLayer layer)
             {
                 float h = b.Height / 2f, r = b.Radius(h);
                 bool handleSeen = b.Facing(1f, 0f, 0f);
-                if (front == handleSeen)
+                if ((layer == VolumeLayer.Front) == handleSeen && layer != VolumeLayer.Surface)
                 {
-                    // The handle: a loop out of its right side.
                     float y0 = h * 0.5f, y1 = -h * 0.45f, x0 = b.Radius(y0) * 0.92f, x1 = b.Radius(y1) * 0.92f, reach = r + 0.1f;
                     int n = 0;
                     for (int i = 0; i <= 8; i++)
@@ -822,136 +776,112 @@ namespace Bloomlings.Playtest.Design
                         Set3(_path, n++, x, y, 0f);
                     }
 
-                    b.Line(_path, n, 0.1f, PorcelainEdge);
-                    b.Line(_path, n, 0.055f, Porcelain);
+                    b.Tube(_path, n, 0.075f, Porcelain, VolumeFamily.Porcelain);
                 }
 
-                if (!front)
+                if (layer != VolumeLayer.Surface)
                 {
                     return;
                 }
 
-                b.CapDisc(true, 0f, 0f, r * 0.84f, C.WoodGrain.Mix(C.ButtonOrange, 0.25f));
-                b.CapRing(true, r * 0.84f, 0.014f, PorcelainEdge.WithAlpha(0.6f));
-                b.Band(h - (b.Height * 0.16f), h - (b.Height * 0.04f), C.LotusFill);
-                b.Sticker(VolumeBrush.Front, -h * 0.15f, Flower, Flower.Length / 2, 0.09f, 0f, C.LotusFill);
-                b.Sticker(VolumeBrush.Front, -h * 0.15f, Circle, Circle.Length / 2, 0.028f, 0f, C.GardenFlowerCenter);
+                b.CapDisc(true, 0f, 0f, r * 0.86f, SlingshotPhysicsMatcaps.Tone(Tea, 0.8f, 0.12f), VolumeFamily.Glaze);
+                b.CapRing(true, r * 0.86f, 0.022f, SlingshotPhysicsMatcaps.Tone(Porcelain, 0.82f, 0.04f), VolumeFamily.Porcelain, -1f);
+                b.Band(h - (b.Height * 0.16f), h - (b.Height * 0.04f), C.LotusFill, VolumeFamily.Porcelain);
+                b.Sticker(VolumeBrush.Front, -h * 0.15f, Flower, Flower.Length / 2, 0.09f, 0f, C.LotusFill, VolumeFamily.Porcelain);
+                b.Sticker(VolumeBrush.Front, -h * 0.15f, Circle, Circle.Length / 2, 0.028f, 0f, C.GardenFlowerCenter, VolumeFamily.Porcelain);
             }
 
-            /// <summary>A white plate (Sprig): a green leaf rim round its white well.</summary>
             private void Plate(VolumeBrush b)
             {
                 float r = b.Radius(0f);
-                b.CapDisc(true, 0f, 0f, r * 0.9f, C.GardenLeaf3);
-                b.CapDisc(true, 0f, 0f, r * 0.74f, Porcelain);
-                b.CapRing(true, r * 0.5f, 0.012f, PorcelainShade.Darken(0.1f));
+                b.CapDisc(true, 0f, 0f, r * 0.9f, C.GardenLeaf3, VolumeFamily.Porcelain);
+                b.CapDisc(true, 0f, 0f, r * 0.74f, Porcelain, VolumeFamily.Porcelain);
+                b.CapRing(true, r * 0.52f, 0.03f, SlingshotPhysicsMatcaps.Tone(Porcelain, 0.86f), VolumeFamily.Porcelain, -1f);
                 for (int i = 0; i < 10; i++)
                 {
                     float a = i * 2f * (float)Math.PI / 10f;
-                    b.Cap(true, LeafShape, LeafShape.Length / 2, r * 0.82f * (float)Math.Cos(a), r * 0.82f * (float)Math.Sin(a), r * 0.1f, a + ((float)Math.PI / 2f), (i & 1) == 0 ? C.GardenLeaf1 : C.GardenLeaf2);
+                    b.Cap(true, LeafShape, LeafShape.Length / 2, r * 0.82f * (float)Math.Cos(a), r * 0.82f * (float)Math.Sin(a), r * 0.1f, a + ((float)Math.PI / 2f), (i & 1) == 0 ? C.GardenLeaf1 : C.GardenLeaf2, VolumeFamily.Porcelain);
                 }
-
-                b.CapRing(false, r * 0.6f, 0.014f, PorcelainEdge);
             }
 
-            /// <summary>A small porcelain bud vase (Bloom) in a pale pink glaze: a pink lip and bands, a white flower, a white daisy rising from its mouth.</summary>
-            private void Vase(VolumeBrush b, bool front)
+            private void Vase(VolumeBrush b, VolumeLayer layer)
             {
                 float h = b.Height / 2f, r = b.Radius(h);
                 bool mouthSeen = b.Visible(3);
-                if (front == mouthSeen)
+                if (layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == mouthSeen)
                 {
                     Daisy(b, 0f, h, 0f, 0.07f, h + 0.3f, 0.09f);
                 }
 
-                if (!front)
+                if (layer != VolumeLayer.Surface)
                 {
                     return;
                 }
 
-                b.Band(h - (b.Height * 0.07f), h, C.LotusLine);
-                b.Band(h - (b.Height * 0.17f), h - (b.Height * 0.11f), C.LotusFill);
-                b.Band(-h + (b.Height * 0.06f), -h + (b.Height * 0.11f), C.LotusFill);
-                b.CapDisc(true, 0f, 0f, r * 0.62f, C.LotusLine.Darken(0.4f));
-                b.Sticker(VolumeBrush.Front, 0f, Flower, Flower.Length / 2, 0.1f, 0f, Rgba.White);
-                b.Sticker(VolumeBrush.Front, 0f, Circle, Circle.Length / 2, 0.03f, 0f, C.GardenFlowerCenter);
+                b.Band(h - (b.Height * 0.07f), h + 0.01f, C.LotusLine, VolumeFamily.Porcelain);
+                b.Band(h - (b.Height * 0.17f), h - (b.Height * 0.11f), C.LotusFill, VolumeFamily.Porcelain);
+                b.Band(-h + (b.Height * 0.06f), -h + (b.Height * 0.11f), C.LotusFill, VolumeFamily.Porcelain);
+                b.CapDisc(true, 0f, 0f, r * 0.62f, SlingshotPhysicsMatcaps.Tone(C.LotusLine, 0.45f, 0.1f), VolumeFamily.Matte);
+                b.Sticker(VolumeBrush.Front, 0f, Flower, Flower.Length / 2, 0.1f, 0f, Rgba.White, VolumeFamily.Porcelain);
+                b.Sticker(VolumeBrush.Front, 0f, Circle, Circle.Length / 2, 0.03f, 0f, C.GardenFlowerCenter, VolumeFamily.Porcelain);
             }
 
-            /// <summary>A daisy on a stem from (x, y, z) of the frame up to (x + lean, top): white petals round a yellow middle, facing the viewer.</summary>
             private void Daisy(VolumeBrush b, float x, float y, float z, float lean, float top, float size)
             {
-                b.Line(x, y, z, x + lean, top, z, 0.045f, C.GardenLeafLine);
-                b.Line(x, y, z, x + lean, top, z, 0.025f, C.GardenLeaf1);
-                b.Billboard(x + (lean * 0.45f) + 0.05f, y + ((top - y) * 0.45f), z, LeafShape, LeafShape.Length / 2, 0.07f, 0.5f, C.GardenLeaf2);
-                b.Billboard(x + lean, top, z, Flower, Flower.Length / 2, size, 0f, C.GardenFlowerLine);
-                b.Billboard(x + lean, top, z, Flower, Flower.Length / 2, size * 0.86f, 0f, Rgba.White);
-                b.Billboard(x + lean, top, z, Circle, Circle.Length / 2, size * 0.32f, 0f, C.GardenFlowerCenter);
+                b.Line(x, y, z, x + lean, top, z, 0.035f, C.GardenLeaf1, VolumeFamily.Moss);
+                b.Billboard(x + (lean * 0.45f) + 0.05f, y + ((top - y) * 0.45f), z, LeafShape, LeafShape.Length / 2, 0.075f, 0.5f, C.GardenLeaf2, fold: true);
+                b.Billboard(x + lean, top, z, Flower, Flower.Length / 2, size, 0f, Rgba.White, mat: VolumeFamily.Matte);
+                b.Billboard(x + lean, top, z, Circle, Circle.Length / 2, size * 0.32f, 0f, C.GardenFlowerCenter, mat: VolumeFamily.Satin);
             }
 
-            /// <summary>A leaf facing the viewer beside a stalk's end at (x, y, z), to its left (−1) or right (1), outlined.</summary>
-            private static void Leaf(VolumeBrush b, float x, float y, float z, float side, float size, Rgba color)
-            {
-                float lx = x + (side * size * 0.85f), ly = y + (size * 0.35f);
-                b.Billboard(lx, ly, z, LeafShape, LeafShape.Length / 2, size * 1.2f, side * 0.45f, C.GardenLeafLine);
-                b.Billboard(lx, ly, z, LeafShape, LeafShape.Length / 2, size, side * 0.45f, color);
-            }
-
-            /// <summary>A red apple (Sprig): a dimple on top, its stalk and a green leaf.</summary>
-            private void Apple(VolumeBrush b, bool front)
+            private void Apple(VolumeBrush b, VolumeLayer layer)
             {
                 float r = b.Radius(0f);
                 bool topSeen = b.Facing(0f, 1f, 0f) || b.Upright > 0.3f;
-                if (front == topSeen)
+                if (layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == topSeen)
                 {
-                    b.Line(0f, r * 0.78f, 0f, r * 0.12f, r + 0.13f, 0f, 0.05f, C.WoodDarkLine);
-                    b.Line(0f, r * 0.78f, 0f, r * 0.12f, r + 0.13f, 0f, 0.028f, C.WoodDark);
-                    b.Billboard(r * 0.3f, r + 0.07f, 0f, LeafShape, LeafShape.Length / 2, 0.11f, 0.35f, C.GardenLeafLine);
-                    b.Billboard(r * 0.3f, r + 0.07f, 0f, LeafShape, LeafShape.Length / 2, 0.092f, 0.35f, C.GardenLeaf1);
+                    b.Line(0f, r * 0.72f, 0f, r * 0.12f, r + 0.13f, 0f, 0.038f, C.WoodDark, VolumeFamily.Wood);
+                    b.Billboard(r * 0.32f, r + 0.07f, 0f, LeafShape, LeafShape.Length / 2, 0.11f, 0.35f, C.GardenLeaf1, fold: true);
                 }
 
-                if (front)
+                if (layer == VolumeLayer.Surface)
                 {
-                    b.SphereSticker(0f, 1f, 0f, Circle, Circle.Length / 2, r * 0.22f, 0f, C.BadgeHard.Darken(0.22f));
-                    b.SphereSticker(-0.5f, 0.3f, -0.8f, Oval, Oval.Length / 2, r * 0.25f, 0.6f, C.BadgeHard.Lighten(0.18f));
+                    // The stalk's dimple: a darker, deeper red round its foot.
+                    b.SphereCap(0f, 1f, 0f, 0.94f, SlingshotPhysicsMatcaps.Tone(C.BadgeHard, 0.7f, 0.08f, -4f), VolumeFamily.Fruit);
                 }
             }
 
-            // ---- What cracks: clay, wood ----
+            // ---- Clay and wood ----
 
-            /// <summary>A terracotta flower pot (Sprig): a thick rim, soil, a green sprout; a zig-zag crack once cracked.</summary>
-            private void Pot(VolumeBrush b, bool front, bool cracked)
+            private void Pot(VolumeBrush b, VolumeLayer layer, bool cracked)
             {
                 float h = b.Height / 2f, r = b.Radius(h);
-                if (front == b.Visible(3))
+                if (layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == b.Visible(3))
                 {
                     Sprout(b, 0f, h, 0f, h + 0.24f);
                 }
 
-                if (!front)
+                if (layer != VolumeLayer.Surface)
                 {
                     return;
                 }
 
-                b.Band(h - (b.Height * 0.22f), h, Clay.Lighten(0.12f));
-                b.Band(h - (b.Height * 0.24f), h - (b.Height * 0.22f), Clay.Darken(0.35f));
-                b.CapRing(true, r * 0.93f, 0.03f, Clay.Darken(0.2f));
-                b.CapDisc(true, r * 0.25f, r * 0.2f, r * 0.1f, Soil.Lighten(0.12f));
+                b.Band(h - (b.Height * 0.22f), h + 0.01f, SlingshotPhysicsMatcaps.Tone(Clay, 1.06f), VolumeFamily.Clay, 0.03f);
+                b.CapDisc(true, 0f, 0f, r * 0.84f, Soil, VolumeFamily.Matte, 0.04f, -0.7f);
+                b.CapDisc(true, r * 0.25f, r * 0.2f, r * 0.08f, SlingshotPhysicsMatcaps.Tone(Soil, 1.4f), VolumeFamily.Matte, 0.08f);
                 if (cracked)
                 {
-                    SideCrack(b, h - (b.Height * 0.22f), -h * 0.55f, Clay.Darken(0.6f));
+                    SideCrack(b, h - (b.Height * 0.22f), -h * 0.55f, SlingshotPhysicsMatcaps.Tone(Clay, 0.6f, 0.08f));
                 }
             }
 
-            /// <summary>A sprout from (x, y, z) up to <paramref name="top"/>: a stalk and two leaves.</summary>
             private void Sprout(VolumeBrush b, float x, float y, float z, float top)
             {
-                b.Line(x, y, z, x, top, z, 0.05f, C.GardenLeafLine);
-                b.Line(x, y, z, x, top, z, 0.028f, C.GardenLeaf2);
-                Leaf(b, x, top, z, -1f, 0.1f, C.GardenLeaf1);
-                Leaf(b, x, top + 0.03f, z, 1f, 0.1f, C.GardenLeaf2);
+                b.Line(x, y, z, x, top, z, 0.034f, C.GardenLeaf2, VolumeFamily.Moss);
+                b.Billboard(x - 0.085f, top + 0.035f, z, LeafShape, LeafShape.Length / 2, 0.1f, -0.45f, C.GardenLeaf1, fold: true);
+                b.Billboard(x + 0.085f, top + 0.065f, z, LeafShape, LeafShape.Length / 2, 0.1f, 0.45f, C.GardenLeaf2, fold: true);
             }
 
-            /// <summary>A zig-zag crack down a round side's front from y0 to y1.</summary>
             private static void SideCrack(VolumeBrush b, float y0, float y1, Rgba color)
             {
                 float a = VolumeBrush.Front - 0.1f;
@@ -960,34 +890,29 @@ namespace Bloomlings.Playtest.Design
                 {
                     float t0 = i / (float)steps, t1 = (i + 1) / (float)steps;
                     float a0 = a + ((i & 1) == 0 ? -0.18f : 0.18f), a1 = a + ((i & 1) == 0 ? 0.18f : -0.18f);
-                    b.SideLine(a0, y0 + ((y1 - y0) * t0), a1, y0 + ((y1 - y0) * t1), 0.035f, color);
+                    b.SideLine(a0, y0 + ((y1 - y0) * t0), a1, y0 + ((y1 - y0) * t1), 0.022f * (1f - (0.5f * t0)), color);
                 }
             }
 
-            /// <summary>A round honey pot (Bloom) of amber clay: honey over its top running down in drips, a rope round its middle, a dipper; a crack once cracked.</summary>
-            private void HoneyPot(VolumeBrush b, bool front, bool cracked)
+            private void HoneyPot(VolumeBrush b, VolumeLayer layer, bool cracked)
             {
                 float r = b.Radius(0f);
                 bool topSeen = b.Facing(0f, 1f, 0f) || b.Upright > 0.3f;
-                if (front == topSeen)
+                if (layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == topSeen)
                 {
-                    b.Line(-0.04f, r * 0.8f, 0f, r * 0.42f, r + 0.22f, 0.06f, 0.07f, C.WoodLine);
-                    b.Line(-0.04f, r * 0.8f, 0f, r * 0.42f, r + 0.22f, 0.06f, 0.045f, C.WoodMid);
-                    b.Disc(r * 0.44f, r + 0.24f, 0.06f, 0f, 0f, -1f, 0.05f, C.WoodLine);
+                    b.Line(-0.04f, r * 0.8f, 0f, r * 0.42f, r + 0.22f, 0.06f, 0.05f, C.WoodMid, VolumeFamily.Wood);
+                    b.Disc(r * 0.44f, r + 0.24f, 0.06f, 0f, 0f, -1f, 0.04f, C.WoodLight, mat: VolumeFamily.Wood);
                 }
 
-                if (!front)
+                if (layer != VolumeLayer.Surface)
                 {
                     return;
                 }
 
-                b.SphereCircle(0f, 1f, 0f, -0.02f, 0.075f, Rope.Darken(0.35f));
-                b.SphereCircle(0f, 1f, 0f, -0.02f, 0.05f, Rope);
-                b.SphereCap(0f, 1f, 0f, 0.6f, HoneyEdge);
-                b.SphereCap(0f, 1f, 0f, 0.64f, Honey);
+                b.SphereCircle(0f, 1f, 0f, -0.02f, 0.06f, Rope, VolumeFamily.Wool);
+                b.SphereCap(0f, 1f, 0f, 0.62f, Honey, VolumeFamily.Honey);
                 for (int i = 0; i < 5; i++)
                 {
-                    // Drips: down from the honey's edge on the side facing the viewer, each ending in a drop.
                     float a = (float)(-Math.PI / 2.0) + ((i - 2) * 0.42f);
                     float length = 0.18f + (0.1f * ((i * 7) % 3));
                     float c = (float)Math.Cos(a), s = (float)Math.Sin(a);
@@ -999,13 +924,12 @@ namespace Bloomlings.Playtest.Design
                         Set3(_path, n++, side * c, lat, side * s);
                     }
 
-                    b.SpherePath(_path, n, 0.07f, Honey);
+                    b.SpherePath(_path, n, 0.07f, Honey, VolumeFamily.Honey);
                     float end = 0.64f - length, sideEnd = (float)Math.Sqrt(Math.Max(0f, 1f - (end * end)));
-                    b.SphereSticker(sideEnd * c, end, sideEnd * s, Circle, Circle.Length / 2, 0.045f, 0f, Honey);
+                    b.SphereSticker(sideEnd * c, end, sideEnd * s, Circle, Circle.Length / 2, 0.045f, 0f, Honey, VolumeFamily.Honey);
                 }
 
-                b.SphereSticker(0f, 1f, 0f, Oval, Oval.Length / 2, r * 0.32f, 0f, HoneyEdge.Darken(0.2f));
-                b.SphereSticker(-0.45f, 0.55f, -0.7f, Oval, Oval.Length / 2, r * 0.12f, 0.5f, Rgba.White.WithAlpha(0.7f));
+                b.SphereSticker(0f, 1f, 0f, Oval, Oval.Length / 2, r * 0.3f, 0f, SlingshotPhysicsMatcaps.Tone(Amber, 0.6f, 0.1f), VolumeFamily.Honey);
                 if (cracked)
                 {
                     int n = 0;
@@ -1016,14 +940,14 @@ namespace Bloomlings.Playtest.Design
                         Set3(_path, n++, side * (float)Math.Cos(lon), lat, side * (float)Math.Sin(lon));
                     }
 
-                    b.SpherePath(_path, n, 0.035f, Amber.Darken(0.6f));
+                    b.SpherePath(_path, n, 0.022f, SlingshotPhysicsMatcaps.Tone(Amber, 0.55f, 0.1f), VolumeFamily.Glaze);
                 }
             }
 
-            /// <summary>An apple crate (Twig): slats between corner posts on each side, apples inside; once cracked its front's middle slat is gone.</summary>
             private void Crate(VolumeBrush b, bool cracked)
             {
                 Rgba slat = C.WoodMid, post = C.WoodEdge;
+                b.Detail = "grain";
                 for (int f = 0; f < 6; f++)
                 {
                     if (!b.Visible(f))
@@ -1034,14 +958,11 @@ namespace Bloomlings.Playtest.Design
                     (float hu, float hv) = b.FaceSize(f);
                     if (f == 2)
                     {
-                        // The bottom: three boards across it.
                         float board = ((2f * hv) - 0.12f) / 3f;
                         for (int i = 0; i < 3; i++)
                         {
                             float v0 = -hv + 0.03f + (i * (board + 0.03f));
-                            b.FaceRect(2, -hu + 0.03f, v0, hu - 0.03f, v0 + board, slat.Darken(0.06f));
-                            b.FaceDisc(2, -hu + 0.1f, v0 + (board / 2f), 0.022f, C.WoodDarkLine);
-                            b.FaceDisc(2, hu - 0.1f, v0 + (board / 2f), 0.022f, C.WoodDarkLine);
+                            b.FaceRect(2, -hu + 0.03f, v0, hu - 0.03f, v0 + board, slat.Darken(0.06f), VolumeFamily.Wood, 0.02f);
                         }
 
                         continue;
@@ -1049,16 +970,17 @@ namespace Bloomlings.Playtest.Design
 
                     if (f == 3)
                     {
-                        // The open top: apples inside, the rim round it.
-                        b.FaceDisc(3, -hu * 0.35f, -hv * 0.1f, 0.2f, C.BadgeHard.Darken(0.1f));
-                        b.FaceDisc(3, hu * 0.3f, hv * 0.25f, 0.2f, C.BadgeHard.Darken(0.2f));
-                        b.FaceDisc(3, hu * 0.25f, -hv * 0.35f, 0.18f, C.BadgeHard);
-                        b.FaceDisc(3, -hu * 0.42f, -hv * 0.2f, 0.06f, Rgba.White.WithAlpha(0.55f));
+                        // The open top: apples inside (round, glossy), the rim round it.
+                        b.Detail = null;
+                        b.FaceDisc(3, -hu * 0.35f, -hv * 0.1f, 0.2f, C.BadgeHard.Darken(0.1f), VolumeFamily.Fruit, 1.0f);
+                        b.FaceDisc(3, hu * 0.3f, hv * 0.25f, 0.2f, C.BadgeHard.Darken(0.15f), VolumeFamily.Fruit, 1.0f);
+                        b.FaceDisc(3, hu * 0.25f, -hv * 0.35f, 0.18f, C.BadgeHard, VolumeFamily.Fruit, 1.0f);
                         float rim = 0.09f;
-                        b.FaceRect(3, -hu, -hv, hu, -hv + rim, slat);
-                        b.FaceRect(3, -hu, hv - rim, hu, hv, slat);
-                        b.FaceRect(3, -hu, -hv, -hu + rim, hv, slat);
-                        b.FaceRect(3, hu - rim, -hv, hu, hv, slat);
+                        b.Detail = "grain";
+                        b.FaceRect(3, -hu, -hv, hu, -hv + rim, slat, VolumeFamily.Wood, 0.02f);
+                        b.FaceRect(3, -hu, hv - rim, hu, hv, slat, VolumeFamily.Wood, 0.02f);
+                        b.FaceRect(3, -hu, -hv, -hu + rim, hv, slat, VolumeFamily.Wood, 0.02f);
+                        b.FaceRect(3, hu - rim, -hv, hu, hv, slat, VolumeFamily.Wood, 0.02f);
                         continue;
                     }
 
@@ -1068,110 +990,91 @@ namespace Bloomlings.Playtest.Design
                         float v0 = -hv + gap + (i * (slatH + gap)), v1 = v0 + slatH;
                         if (cracked && f == 4 && i == 1)
                         {
-                            // Knocked out: the apples inside show, splintered stubs at the posts.
-                            b.FaceDisc(4, -hu * 0.25f, (v0 + v1) / 2f, slatH * 0.45f, C.BadgeHard.Darken(0.15f));
-                            b.FaceDisc(4, hu * 0.22f, (v0 + v1) / 2f, slatH * 0.42f, C.BadgeHard);
-                            b.FaceRect(4, -hu + postW, v0 + (slatH * 0.2f), -hu + postW + 0.1f, v1 - (slatH * 0.1f), slat.Darken(0.08f));
-                            b.FaceRect(4, hu - postW - 0.08f, v0, hu - postW, v1 - (slatH * 0.3f), slat.Darken(0.08f));
+                            b.FaceDisc(4, -hu * 0.25f, (v0 + v1) / 2f, slatH * 0.45f, C.BadgeHard.Darken(0.15f), VolumeFamily.Fruit, 1f);
+                            b.FaceDisc(4, hu * 0.22f, (v0 + v1) / 2f, slatH * 0.42f, C.BadgeHard, VolumeFamily.Fruit, 1f);
+                            b.FaceRect(4, -hu + postW, v0 + (slatH * 0.2f), -hu + postW + 0.1f, v1 - (slatH * 0.1f), slat.Darken(0.08f), VolumeFamily.Wood, 0.015f);
+                            b.FaceRect(4, hu - postW - 0.08f, v0, hu - postW, v1 - (slatH * 0.3f), slat.Darken(0.08f), VolumeFamily.Wood, 0.015f);
                             continue;
                         }
 
-                        b.FaceRect(f, -hu + postW, v0, hu - postW, v1, slat);
-                        b.FaceLine(f, -hu + postW, v0 + 0.01f, hu - postW, v0 + 0.01f, 0.02f, C.WoodEdge.Darken(0.1f));
-                        b.FaceLine(f, -hu * 0.4f, (v0 + v1) / 2f, -hu * 0.05f, (v0 + v1) / 2f, 0.012f, C.WoodGrain);
-                        b.FaceLine(f, hu * 0.15f, ((v0 + v1) / 2f) + 0.02f, hu * 0.5f, ((v0 + v1) / 2f) + 0.02f, 0.012f, C.WoodGrain);
+                        b.FaceRect(f, -hu + postW, v0, hu - postW, v1, SlingshotPhysicsMatcaps.Tone(slat, 1f + (0.03f * (i - 1))), VolumeFamily.Wood, 0.022f);
                     }
 
-                    b.FaceRect(f, -hu, -hv, -hu + postW, hv, post);
-                    b.FaceRect(f, hu - postW, -hv, hu, hv, post);
-                    b.FaceDisc(f, -hu + (postW / 2f), hv - 0.12f, 0.022f, C.WoodDarkLine);
-                    b.FaceDisc(f, hu - (postW / 2f), hv - 0.12f, 0.022f, C.WoodDarkLine);
-                    b.FaceDisc(f, -hu + (postW / 2f), -hv + 0.12f, 0.022f, C.WoodDarkLine);
-                    b.FaceDisc(f, hu - (postW / 2f), -hv + 0.12f, 0.022f, C.WoodDarkLine);
+                    b.Detail = null;
+                    b.FaceRect(f, -hu, -hv, -hu + postW, hv, post, VolumeFamily.Wood, 0.022f);
+                    b.FaceRect(f, hu - postW, -hv, hu, hv, post, VolumeFamily.Wood, 0.022f);
+                    b.Detail = "grain";
                 }
+
+                b.Detail = null;
             }
 
-            /// <summary>A long wooden board (Twig): grain along its top, a nail near each end; a crack across its middle once cracked.</summary>
             private static void Plank(VolumeBrush b, bool cracked)
             {
                 (float hu, float hv) = b.FaceSize(3);
                 for (int face = 2; face <= 3; face++)
                 {
-                    for (int i = 0; i < 3; i++)
-                    {
-                        float v = -hv * 0.55f + (i * hv * 0.55f);
-                        float shift = ((i * 37) % 5) * 0.08f;
-                        b.FaceLine(face, -hu + 0.15f + shift, v, -hu + (hu * 0.8f) + shift, v, 0.016f, C.WoodGrain);
-                        b.FaceLine(face, hu * 0.1f + shift, v + (hv * 0.15f), hu - 0.2f, v + (hv * 0.15f), 0.016f, C.WoodGrain);
-                    }
-
                     for (int s = -1; s <= 1; s += 2)
                     {
-                        b.FaceDisc(face, s * (hu - 0.14f), 0f, 0.035f, C.WoodDarkLine);
-                        b.FaceDisc(face, (s * (hu - 0.14f)) - 0.01f, 0.01f, 0.014f, C.MedalSilver);
+                        b.FaceDisc(face, s * (hu - 0.14f), 0f, 0.03f, C.MedalSilver, VolumeFamily.Metal, 1f);
                     }
                 }
 
-                (float fu, float fv) = b.FaceSize(4);
-                b.FaceLine(4, -fu + 0.05f, fv - 0.02f, fu - 0.05f, fv - 0.02f, 0.02f, C.WoodLight);
                 if (cracked)
                 {
                     float x = hu * 0.08f;
-                    b.FaceLine(3, x - 0.05f, -hv, x + 0.05f, -hv * 0.3f, 0.03f, C.WoodDarkLine);
-                    b.FaceLine(3, x + 0.05f, -hv * 0.3f, x - 0.04f, hv * 0.3f, 0.03f, C.WoodDarkLine);
-                    b.FaceLine(3, x - 0.04f, hv * 0.3f, x + 0.04f, hv, 0.03f, C.WoodDarkLine);
-                    b.FaceLine(4, x - 0.03f, fv, x + 0.03f, -fv * 0.2f, 0.03f, C.WoodDarkLine);
+                    Rgba crack = SlingshotPhysicsMatcaps.Tone(C.WoodEdge, 0.6f, 0.1f);
+                    b.FaceLine(3, x - 0.05f, -hv, x + 0.05f, -hv * 0.3f, 0.024f, crack);
+                    b.FaceLine(3, x + 0.05f, -hv * 0.3f, x - 0.04f, hv * 0.3f, 0.02f, crack);
+                    b.FaceLine(3, x - 0.04f, hv * 0.3f, x + 0.04f, hv, 0.016f, crack);
+                    (float fu, float fv) = b.FaceSize(4);
+                    b.FaceLine(4, x - 0.03f, fv, x + 0.03f, -fv * 0.2f, 0.02f, crack);
                 }
             }
 
-            /// <summary>A wooden birdhouse (Twig): boards, a round hole with a perch and a little blue bird; once cracked the bird is gone and the roof cracked.</summary>
-            private void Birdhouse(VolumeBrush b, int part, bool front, bool cracked)
+            private void Birdhouse(VolumeBrush b, int part, VolumeLayer layer, bool cracked)
             {
                 if (part == 1)
                 {
-                    if (!front)
+                    if (layer != VolumeLayer.Surface)
                     {
                         return;
                     }
 
-                    // The roof's shingles: lines along each slope that shows.
-                    float hx = b.Width / 2f, hy = b.Height / 2f, hz = b.Depth / 2f;
+                    // The roof's shingle steps: grooves along each slope.
                     for (int side = 0; side < 2; side++)
                     {
-                        if (!b.Visible(2 + side))
+                        int face = 2 + side;
+                        if (!b.Visible(face))
                         {
                             continue;
                         }
 
-                        float sign = side == 0 ? -1f : 1f;
-                        for (int k = 1; k <= 2; k++)
+                        (float hu, float hv) = (b.Depth / 2f, 0f);
+                        float slope = (float)Math.Sqrt((b.Width * b.Width / 4f) + (b.Height * b.Height)) / 2f;
+                        for (int k = -1; k <= 1; k++)
                         {
-                            float t = k / 3f, x = sign * hx * (1f - t), y = -hy + (2f * hy * t);
-                            b.Line(x, y + 0.01f, -hz, x, y + 0.01f, hz, 0.022f, RoofWood.Darken(0.3f));
+                            b.FaceLine(face, -hu * 0.95f, k * slope * 0.5f, hu * 0.95f, k * slope * 0.5f, 0.02f, SlingshotPhysicsMatcaps.Tone(RoofWood, 0.7f, 0.08f));
                         }
 
                         if (cracked && side == 1)
                         {
-                            b.Line(hx * 0.6f, -hy * 0.6f, -hz * 0.3f, hx * 0.35f, -hy * 0.1f, hz * 0.05f, 0.03f, C.WoodDarkLine);
-                            b.Line(hx * 0.35f, -hy * 0.1f, hz * 0.05f, hx * 0.15f, hy * 0.5f, -hz * 0.2f, 0.03f, C.WoodDarkLine);
+                            b.FaceLine(face, -hu * 0.3f, -slope * 0.6f, hu * 0.1f, slope * 0.4f, 0.02f, SlingshotPhysicsMatcaps.Tone(RoofWood, 0.5f, 0.1f));
                         }
                     }
 
                     return;
                 }
 
-                (float hu, float hv) = b.FaceSize(4);
-                float hole = Math.Min(hu, hv) * 0.36f, holeV = hv * 0.18f;
-                if (front == b.Visible(4))
+                (float fu4, float fv4) = b.FaceSize(4);
+                float hole = Math.Min(fu4, fv4) * 0.36f, holeV = fv4 * 0.18f;
+                if (layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == b.Visible(4))
                 {
-                    // The perch under the hole: a dowel out of the front, its round end toward the viewer.
                     float hz = b.Depth / 2f, y = holeV - hole - 0.07f;
-                    b.Line(0f, y, -hz, 0f, y, -hz - 0.12f, 0.075f, C.WoodLine);
-                    b.Line(0f, y, -hz, 0f, y, -hz - 0.12f, 0.045f, C.WoodMid);
-                    b.Disc(0f, y, -hz - 0.12f, 0f, 0f, -1f, 0.03f, C.WoodLight);
+                    b.Line(0f, y, -hz, 0f, y, -hz - 0.12f, 0.05f, C.WoodMid, VolumeFamily.Wood);
                 }
 
-                if (!front)
+                if (layer != VolumeLayer.Surface)
                 {
                     return;
                 }
@@ -1186,30 +1089,29 @@ namespace Bloomlings.Playtest.Design
                     (float fu, float fv) = b.FaceSize(f);
                     for (int k = -1; k <= 1; k += 2)
                     {
-                        b.FaceLine(f, k * fu * 0.34f, -fv * 0.95f, k * fu * 0.34f, fv * 0.95f, 0.014f, C.WoodGrain);
+                        b.FaceLine(f, k * fu * 0.34f, -fv, k * fu * 0.34f, fv, 0.018f, SlingshotPhysicsMatcaps.Tone(C.WoodMid, 0.75f, 0.08f));
                     }
                 }
 
-                b.FaceDisc(4, 0f, holeV, hole + 0.025f, C.WoodLine);
-                b.FaceDisc(4, 0f, holeV, hole, C.WoodDarkLine);
+                b.FaceDisc(4, 0f, holeV, hole + 0.03f, C.WoodMid, VolumeFamily.Wood, 0.6f);
+                b.FaceDisc(4, 0f, holeV, hole, SlingshotPhysicsMatcaps.Tone(C.WoodDark, 0.4f, 0.1f), VolumeFamily.Matte, -0.9f);
                 if (!cracked)
                 {
-                    // The little blue bird peeking out.
-                    b.FaceDisc(4, 0f, holeV - (hole * 0.2f), hole * 0.72f, C.ButtonBlue);
-                    b.FaceDisc(4, -hole * 0.25f, holeV, hole * 0.16f, Rgba.White);
-                    b.FaceDisc(4, -hole * 0.22f, holeV, hole * 0.08f, C.InkBrown);
-                    b.Face(4, Square, 4, hole * 0.15f, holeV - (hole * 0.15f), hole * 0.11f, 0.785f, C.ButtonOrange);
+                    b.FaceDisc(4, 0f, holeV - (hole * 0.2f), hole * 0.72f, C.ButtonBlue, VolumeFamily.Satin, 1f);
+                    b.FaceDisc(4, -hole * 0.25f, holeV, hole * 0.16f, Rgba.White, VolumeFamily.Glaze, 0.8f);
+                    b.FaceDisc(4, -hole * 0.22f, holeV, hole * 0.08f, C.InkBrown, VolumeFamily.Glaze, 0.8f);
+                    b.Face(4, Square, 4, hole * 0.15f, holeV - (hole * 0.15f), hole * 0.11f, 0.785f, C.ButtonOrange, VolumeFamily.Satin);
                 }
             }
 
-            /// <summary>A small keg of acorns (Twig): staves, two rope hoops, lids with a ring and an acorn burnt in; once cracked its upper hoop has sprung.</summary>
             private void Keg(VolumeBrush b, bool cracked)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
+                Rgba joint = SlingshotPhysicsMatcaps.Tone(Stave, 0.72f, 0.1f);
                 for (int k = 0; k < 12; k++)
                 {
                     float a = (k + 0.5f) * 2f * (float)Math.PI / 12f;
-                    b.SideLine(a, -h, a, h, 0.016f, C.WoodLine.WithAlpha(0.7f));
+                    b.SideLine(a, -h, a, h, 0.018f, joint);
                 }
 
                 for (int hoop = 0; hoop < 2; hoop++)
@@ -1220,137 +1122,124 @@ namespace Bloomlings.Playtest.Design
                         continue;
                     }
 
-                    b.Band(y - 0.065f, y + 0.065f, C.WoodLine);
-                    b.Band(y - 0.05f, y + 0.05f, Rope);
-                    b.Band(y - 0.008f, y + 0.008f, Rope.Darken(0.2f));
+                    b.Band(y - 0.06f, y + 0.06f, Rope, VolumeFamily.Wool, 0.035f);
                 }
 
                 for (int c = 0; c < 2; c++)
                 {
                     bool top = c == 1;
-                    b.CapRing(top, r * 0.84f, 0.03f, C.WoodLine);
+                    b.CapRing(top, r * 0.86f, 0.03f, SlingshotPhysicsMatcaps.Tone(Lid, 0.78f, 0.08f), VolumeFamily.Wood, -1f);
                     for (int i = -1; i <= 1; i += 2)
                     {
-                        Chord(b, top, r * 0.84f, i * r * 0.28f, 0.008f, C.WoodLine.WithAlpha(0.6f), across: false);
+                        float x = i * r * 0.3f, reach = (float)Math.Sqrt((r * r * 0.86f * 0.86f) - (x * x)) * 0.96f;
+                        Set2(_quad, 0, x - 0.008f, -reach);
+                        Set2(_quad, 1, x + 0.008f, -reach);
+                        Set2(_quad, 2, x + 0.008f, reach);
+                        Set2(_quad, 3, x - 0.008f, reach);
+                        b.Cap(top, _quad, 4, 0f, 0f, 1f, 0f, SlingshotPhysicsMatcaps.Tone(Lid, 0.8f, 0.08f), VolumeFamily.Wood);
                     }
 
-                    // The acorn burnt in, upright on the page.
-                    float turn = b.CapTurn, ux = -(float)Math.Sin(turn), uz = (float)Math.Cos(turn);
-                    b.Cap(top, AcornNutShape, AcornNutShape.Length / 2, -ux * r * 0.05f, -uz * r * 0.05f, r * 0.17f, turn, C.WoodDark);
-                    b.Cap(top, AcornCapShape, AcornCapShape.Length / 2, ux * r * 0.1f, uz * r * 0.1f, r * 0.2f, turn, C.WoodDarkLine);
+                    // The acorn burnt in, upright on the page: a nut and its cap, in a darker wood.
+                    float turn = b.CapTurn;
+                    float ux = -(float)Math.Sin(turn), uz = (float)Math.Cos(turn);
+                    b.Cap(top, AcornNutShape, AcornNutShape.Length / 2, -ux * r * 0.06f, -uz * r * 0.06f, r * 0.2f, turn, SlingshotPhysicsMatcaps.Tone(C.WoodDark, 0.95f, 0.05f), VolumeFamily.Wood);
+                    b.Cap(top, AcornCapShape, AcornCapShape.Length / 2, ux * r * 0.11f, uz * r * 0.11f, r * 0.24f, turn, SlingshotPhysicsMatcaps.Tone(C.WoodDark, 0.7f, 0.1f), VolumeFamily.Wood);
                 }
 
                 if (cracked)
                 {
-                    // The sprung hoop hangs loose down the front, acorns spilling.
-                    b.SideLine(VolumeBrush.Front - 0.6f, h * 0.62f, VolumeBrush.Front + 0.1f, h * 0.2f, 0.05f, Rope);
-                    b.SideLine(VolumeBrush.Front + 0.1f, h * 0.2f, VolumeBrush.Front + 0.35f, h * 0.45f, 0.05f, Rope);
-                    SideCrack(b, h * 0.9f, h * 0.1f, C.WoodDarkLine);
-                    b.Sticker(VolumeBrush.Front + 0.45f, h * 0.7f, Circle, Circle.Length / 2, 0.06f, 0f, AcornBrown);
-                    b.Sticker(VolumeBrush.Front + 0.45f, h * 0.7f + 0.05f, Oval, Oval.Length / 2, 0.06f, 0f, C.WoodDark);
+                    SideCrack(b, h * 0.9f, h * 0.1f, SlingshotPhysicsMatcaps.Tone(Stave, 0.55f, 0.1f));
                 }
             }
 
-            /// <summary>A tin can of peas: rims and ribs, a green label with peas on a cream oval; a dent for each strike.</summary>
             private void Can(VolumeBrush b, int struck)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
-                b.Band(h - 0.045f, h, Tin.Lighten(0.2f));
-                b.Band(-h, -h + 0.045f, Tin.Lighten(0.2f));
-                b.Band(h - 0.1f, h - 0.085f, TinDark);
-                b.Band(-h + 0.085f, -h + 0.1f, TinDark);
-                b.Band(-h * 0.62f, h * 0.62f, C.GardenLeaf3);
-                b.Band(h * 0.6f, h * 0.64f, C.GardenLeafLine);
-                b.Band(-h * 0.64f, -h * 0.6f, C.GardenLeafLine);
-                b.Sticker(VolumeBrush.Front, 0f, Oval, Oval.Length / 2, r * 0.6f, 0f, C.CreamTop);
+                b.Band(-h * 0.62f, h * 0.62f, C.GardenLeaf3, VolumeFamily.Lacquer);
+                b.Band(h * 0.58f, h * 0.66f, SlingshotPhysicsMatcaps.Tone(C.GardenLeaf3, 0.7f, 0.1f), VolumeFamily.Lacquer, 0.02f);
+                b.Band(-h * 0.66f, -h * 0.58f, SlingshotPhysicsMatcaps.Tone(C.GardenLeaf3, 0.7f, 0.1f), VolumeFamily.Lacquer, 0.02f);
+                b.Band(h - 0.1f, h - 0.075f, Tin, VolumeFamily.Metal, -0.012f);
+                b.Band(-h + 0.075f, -h + 0.1f, Tin, VolumeFamily.Metal, -0.012f);
+                b.Sticker(VolumeBrush.Front, 0f, Oval, Oval.Length / 2, r * 0.6f, 0f, C.CreamTop, VolumeFamily.Lacquer);
                 for (int i = -1; i <= 1; i++)
                 {
-                    b.Sticker(VolumeBrush.Front + (i * 0.32f), 0f, Circle, Circle.Length / 2, r * 0.13f, 0f, C.GardenLeafLine);
-                    b.Sticker(VolumeBrush.Front + (i * 0.32f), 0f, Circle, Circle.Length / 2, r * 0.1f, 0f, C.GardenLeaf2);
+                    b.Sticker(VolumeBrush.Front + (i * 0.32f), 0f, Circle, Circle.Length / 2, r * 0.12f, 0f, C.GardenLeaf2, VolumeFamily.Lacquer, r * 0.11f, 1.0f);
                 }
 
                 for (int c = 0; c < 2; c++)
                 {
-                    b.CapRing(c == 1, r * 0.86f, 0.02f, TinDark);
-                    b.CapRing(c == 1, r * 0.55f, 0.012f, TinDark.WithAlpha(0.6f));
+                    b.CapRing(c == 1, r * 0.84f, 0.03f, Tin, VolumeFamily.Metal, 1f);
+                    b.CapRing(c == 1, r * 0.55f, 0.02f, Tin, VolumeFamily.Metal, -1f);
                 }
 
                 Dents(b, struck, h);
             }
 
-            /// <summary>A dent for each time the acorn struck tin (at most three), at fixed spots round the front.</summary>
             private static void Dents(VolumeBrush b, int struck, float h)
             {
                 for (int i = 0; i < Math.Min(3, struck); i++)
                 {
                     float a = VolumeBrush.Front + (i == 0 ? -0.35f : i == 1 ? 0.4f : 0.05f), y = h * (i == 0 ? 0.25f : i == 1 ? -0.3f : 0.5f);
-                    b.Sticker(a, y, Oval, Oval.Length / 2, 0.08f, 0.4f * i, TinDark.Darken(0.1f).WithAlpha(0.8f));
-                    b.Sticker(a + 0.05f, y - 0.015f, Oval, Oval.Length / 2, 0.05f, 0.4f * i, Rgba.White.WithAlpha(0.45f));
+                    b.Sticker(a, y, Oval, Oval.Length / 2, 0.08f, 0.4f * i, Tin, VolumeFamily.Metal, 0.08f, -0.9f);
                 }
             }
 
-            /// <summary>A blue tin watering can (Drop): a handle arcing over its body, a white drop on its side, its spout's rose; a dent for each strike.</summary>
-            private void WateringCan(VolumeBrush b, int part, bool front, int struck)
+            private void WateringCan(VolumeBrush b, int part, VolumeLayer layer, int struck)
             {
                 float h = b.Height / 2f, r = b.Radius(0f);
                 if (part == 1)
                 {
-                    if (!front)
+                    if (layer != VolumeLayer.Front)
                     {
                         return;
                     }
 
-                    // The rose at the spout's end (its frame runs along the spout).
                     float end = b.Width / 2f;
-                    b.Disc(end + 0.02f, 0f, 0f, 1f, 0f, 0f, 0.1f, CanBlue.Darken(0.5f));
-                    b.Disc(end + 0.03f, 0f, 0f, 1f, 0f, 0f, 0.08f, CanBlue.Lighten(0.2f));
-                    b.Disc(end + 0.04f, 0f, 0f, 1f, 0f, 0f, 0.03f, CanBlue.Darken(0.3f));
+                    b.Disc(end + 0.02f, 0f, 0f, 1f, 0f, 0f, 0.09f, CanBlue, mat: VolumeFamily.Lacquer, dome: 0.5f);
+                    b.Disc(end + 0.035f, 0f, 0f, 1f, 0f, 0f, 0.06f, SlingshotPhysicsMatcaps.Tone(CanBlue, 0.7f), mat: VolumeFamily.Lacquer, dome: -0.6f);
                     return;
                 }
 
-                if (front)
+                if (layer == VolumeLayer.Surface)
                 {
-                    b.Band(h - 0.06f, h, CanBlue.Lighten(0.2f));
-                    b.CapDisc(true, -r * 0.15f, r * 0.15f, r * 0.42f, CanBlue.Darken(0.55f));
-                    b.Sticker(VolumeBrush.Front, -h * 0.05f, DropShape, DropShape.Length / 2, r * 0.32f, 0f, Rgba.White.WithAlpha(0.92f));
+                    b.Band(h - 0.06f, h + 0.01f, SlingshotPhysicsMatcaps.Tone(CanBlue, 1.08f), VolumeFamily.Lacquer, 0.02f);
+                    b.CapDisc(true, -r * 0.15f, r * 0.15f, r * 0.42f, SlingshotPhysicsMatcaps.Tone(CanBlue, 0.4f, 0.1f), VolumeFamily.Matte, 0.05f, -0.8f);
+                    b.Sticker(VolumeBrush.Front, -h * 0.05f, DropShape, DropShape.Length / 2, r * 0.32f, 0f, Rgba.White, VolumeFamily.Lacquer);
                     Dents(b, struck, h);
+                    return;
                 }
 
-                // The handle over the top, from its left to the spout's side: over the body while its top shows, else behind it.
-                if (front == (b.Visible(3) || b.Upright > 0.3f))
+                if ((layer == VolumeLayer.Front) == (b.Visible(3) || b.Upright > 0.3f))
                 {
                     int n = 0;
-                    for (int i = 0; i <= 8; i++)
+                    for (int i = 0; i <= 10; i++)
                     {
-                        double t = i / 8.0;
+                        double t = i / 10.0;
                         float x = -r * 0.82f + ((float)t * r * 1.5f);
                         float y = h - 0.02f + (0.26f * (float)Math.Sin(t * Math.PI));
                         Set3(_path, n++, x, y, 0f);
                     }
 
-                    b.Line(_path, n, 0.11f, CanBlue.Darken(0.5f));
-                    b.Line(_path, n, 0.065f, CanBlue);
+                    b.Tube(_path, n, 0.07f, CanBlue, VolumeFamily.Lacquer);
                 }
             }
 
-            /// <summary>A bright rubber ball (Drop): blue over yellow, a white seam; a squash line once struck.</summary>
             private static void Ball(VolumeBrush b, int struck)
             {
-                b.SphereCap(0f, -1f, 0f, 0f, C.MedalGold);
-                b.SphereCircle(0f, 1f, 0f, 0f, 0.06f, Rgba.White);
-                b.SphereSticker(-0.4f, 0.55f, -0.75f, Flower, Flower.Length / 2, 0.06f, 0f, Rgba.White.WithAlpha(0.8f));
+                b.SphereCap(0f, -1f, 0f, 0f, C.MedalGold, VolumeFamily.Satin);
+                b.SphereCircle(0f, 1f, 0f, 0f, 0.06f, Rgba.White, VolumeFamily.Satin, 0.8f);
+                b.SphereSticker(-0.4f, 0.55f, -0.75f, Star, Star.Length / 2, 0.07f, 0f, Rgba.White, VolumeFamily.Satin);
                 if (struck > 0)
                 {
-                    b.SphereCircle(0.3f, 0.2f, -1f, 0.82f, 0.025f, C.ButtonBlue.Darken(0.45f).WithAlpha(0.6f));
+                    b.SphereCircle(0.3f, 0.2f, -1f, 0.82f, 0.025f, SlingshotPhysicsMatcaps.Tone(C.ButtonBlue, 0.7f, 0.1f), VolumeFamily.Satin, -0.8f);
                 }
             }
 
-            /// <summary>A pink ball of yarn (Bloom): strands wound three ways round it, a loose end curling out.</summary>
-            private void Yarn(VolumeBrush b, bool front)
+            private void Yarn(VolumeBrush b, VolumeLayer layer)
             {
                 float r = b.Radius(0f);
                 bool endSeen = b.Facing(1f, -0.3f, -0.4f);
-                if (front == endSeen)
+                if (layer != VolumeLayer.Surface && (layer == VolumeLayer.Front) == endSeen)
                 {
                     int n = 0;
                     for (int i = 0; i <= 10; i++)
@@ -1362,34 +1251,31 @@ namespace Bloomlings.Playtest.Design
                         Set3(_path, n++, x, y, -r * 0.4f);
                     }
 
-                    b.Line(_path, n, 0.05f, C.LotusLine.Darken(0.25f));
-                    b.Line(_path, n, 0.03f, YarnPink);
+                    b.Tube(_path, n, 0.035f, YarnPink, VolumeFamily.Wool);
                 }
 
-                if (!front)
+                if (layer != VolumeLayer.Surface)
                 {
                     return;
                 }
 
-                Rgba strand = C.LotusLine, light = C.LotusTip.WithAlpha(0.75f);
-                for (int k = -2; k <= 2; k++)
-                {
-                    b.SphereCircle(1f, 0.35f, 0.2f, k * 0.28f, 0.024f, strand);
-                    b.SphereCircle(-0.35f, 1f, 0.45f, k * 0.3f, 0.022f, k == 0 ? light : strand);
-                }
-
+                // The strands are the ball's detail picture; over them a few raised bundles wound two ways, the light catching
+                // their upper edges.
+                Rgba strand = SlingshotPhysicsMatcaps.Tone(YarnPink, 0.98f), alt = SlingshotPhysicsMatcaps.Tone(YarnPink, 1.04f, -0.04f);
                 for (int k = -1; k <= 1; k++)
                 {
-                    b.SphereCircle(0.2f, -0.5f, 1f, 0.15f + (k * 0.25f), 0.02f, light);
+                    b.SphereCircle(1f, 0.35f, 0.2f, k * 0.42f, 0.06f, k == 0 ? alt : strand, VolumeFamily.Wool, 1.1f);
                 }
+
+                b.SphereCircle(-0.35f, 1f, 0.45f, 0.2f, 0.06f, alt, VolumeFamily.Wool, 1.1f);
             }
 
-            /// <summary>A yellow rubber boot (Drop): a cuff and the dark opening at its top, a dark sole, a blue drop, a round toe cap; a squash line once struck.</summary>
             private static void Boot(VolumeBrush b, int part, int struck)
             {
                 if (part == 2)
                 {
-                    BootToe(b);
+                    float r = b.Radius(0f), sole = Math.Max(0f, Math.Min(0.95f, (r - 0.08f) / r));
+                    b.SphereCap(0f, -1f, 0f, sole, SlingshotPhysicsMatcaps.Tone(C.WoodDark, 1.2f, -0.05f), VolumeFamily.Satin);
                     return;
                 }
 
@@ -1401,100 +1287,59 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     (float hu, float hv) = b.FaceSize(f);
-                    b.FaceRect(f, -hu, -hv, hu, -hv + 0.08f, C.WoodDark);
-                    b.FaceLine(f, -hu, -hv + 0.08f, hu, -hv + 0.08f, 0.015f, BootEdge);
+                    b.FaceRect(f, -hu - 0.02f, -hv - 0.02f, hu + 0.02f, -hv + 0.08f, SlingshotPhysicsMatcaps.Tone(C.WoodDark, 1.2f, -0.05f), VolumeFamily.Satin, 0.02f);
                     if (part == 0)
                     {
-                        b.FaceRect(f, -hu, hv - 0.13f, hu, hv, BootYellow.Lighten(0.32f));
-                        b.FaceLine(f, -hu, hv - 0.13f, hu, hv - 0.13f, 0.015f, BootEdge.WithAlpha(0.7f));
+                        b.FaceRect(f, -hu - 0.02f, hv - 0.13f, hu + 0.02f, hv + 0.02f, SlingshotPhysicsMatcaps.Tone(BootYellow, 1.08f, -0.18f), VolumeFamily.Satin, 0.03f);
                     }
                 }
 
                 if (part == 0)
                 {
                     (float tu, float tv) = b.FaceSize(3);
-                    b.FaceRect(3, -tu + 0.05f, -tv + 0.05f, tu - 0.05f, tv - 0.05f, Soil);
+                    b.FaceRect(3, -tu + 0.06f, -tv + 0.06f, tu - 0.06f, tv - 0.06f, SlingshotPhysicsMatcaps.Tone(Soil, 0.9f, 0.05f), VolumeFamily.Matte, 0.05f, -0.8f);
                     (float fu, float fv) = b.FaceSize(4);
-                    b.Face(4, DropShape, DropShape.Length / 2, fu * 0.05f, fv * 0.05f, 0.1f, 0f, C.ButtonBlue);
+                    b.Face(4, DropShape, DropShape.Length / 2, fu * 0.05f, fv * 0.05f, 0.1f, 0f, C.ButtonBlue, VolumeFamily.Satin, 0.03f);
                     if (struck > 0)
                     {
-                        b.FaceLine(4, -fu * 0.6f, -fv * 0.3f, fu * 0.5f, -fv * 0.36f, 0.025f, BootEdge.WithAlpha(0.55f));
+                        b.FaceLine(4, -fu * 0.6f, -fv * 0.3f, fu * 0.5f, -fv * 0.36f, 0.02f, SlingshotPhysicsMatcaps.Tone(BootYellow, 0.7f, 0.1f));
                     }
                 }
             }
 
-            /// <summary>The boot's round rubber toe cap: the dark sole running on under it, a thin edge over the sole, its gloss.</summary>
-            private static void BootToe(VolumeBrush b)
-            {
-                // The sole is 0.08 cells deep on the foot's faces: the cap's part below that line is the sole.
-                float r = b.Radius(0f), sole = Math.Max(0f, Math.Min(0.95f, (r - 0.08f) / r));
-                b.SphereCap(0f, -1f, 0f, sole, C.WoodDark);
-                b.SphereCircle(0f, -1f, 0f, sole, 0.015f, BootEdge);
-            }
-
-            // ---- Stone and brick ----
-
-            /// <summary>
-            /// The flecks on a stone, as directions from its middle in its frame and a size (a share of its width): darker grains
-            /// and pale specks scattered over it; and the moss tufts on a big one's top.
-            /// </summary>
-            private static readonly (float X, float Y, float Z, float Size, bool Light)[] Flecks =
-            {
-                (-0.35f, 0.25f, -0.9f, 0.05f, false), (0.42f, -0.1f, -0.85f, 0.04f, false), (0.05f, -0.45f, -0.88f, 0.035f, true),
-                (-0.7f, -0.2f, -0.6f, 0.035f, false), (0.75f, 0.3f, -0.55f, 0.04f, true), (0.2f, 0.75f, -0.5f, 0.03f, false),
-                (-0.25f, 0.9f, 0.3f, 0.04f, true), (0.6f, 0.1f, 0.75f, 0.04f, false), (-0.6f, -0.3f, 0.7f, 0.035f, true),
-                (0.1f, -0.95f, 0.2f, 0.04f, false),
-            };
+            // ---- Stone ----
 
             private static readonly (float X, float Y, float Z, float Size)[] MossTufts =
             {
                 (-0.15f, 1f, 0.1f, 0.16f), (0.25f, 0.95f, -0.25f, 0.11f), (-0.4f, 0.85f, -0.3f, 0.09f), (0.35f, 0.9f, 0.35f, 0.1f),
             };
 
-            /// <summary>
-            /// A grey river stone: darker grains and pale specks over it, a big one with tufts of moss over its top. Each mark sits
-            /// a little inside the rock's facets (they are jittered inward up to a tenth) and shows only where it faces the viewer.
-            /// </summary>
             private static void Stone(VolumeBrush b)
             {
-                float hx = b.Width / 2f, hy = b.Height / 2f, hz = b.Depth / 2f;
-                foreach ((float x, float y, float z, float size, bool light) in Flecks)
-                {
-                    StoneMark(b, hx, hy, hz, x, y, z, size * b.Width, light ? RiverStoneTop.Lighten(0.25f) : RiverStoneEdge.WithAlpha(0.55f));
-                }
-
-                if (b.Width >= PhysicsVolumes.BigStone - 0.01f)
-                {
-                    foreach ((float x, float y, float z, float size) in MossTufts)
-                    {
-                        StoneMark(b, hx, hy, hz, x, y, z, size * b.Width, Moss);
-                    }
-                }
-            }
-
-            /// <summary>A round mark on a rock's surface in the direction (x, y, z) of its frame, lying flat on it.</summary>
-            private static void StoneMark(VolumeBrush b, float hx, float hy, float hz, float x, float y, float z, float radius, Rgba color)
-            {
-                float length = (float)Math.Sqrt((x * x) + (y * y) + (z * z));
-                float dx = x / length, dy = y / length, dz = z / length;
-                float nx = dx / hx, ny = dy / hy, nz = dz / hz;
-                if (!b.Facing(nx, ny, nz))
+                if (b.Width < PhysicsVolumes.BigStone - 0.01f)
                 {
                     return;
                 }
 
-                const float Inside = 0.88f;
-                b.Disc(dx * hx * Inside, dy * hy * Inside, dz * hz * Inside, nx, ny, nz, radius, color);
+                float hx = b.Width / 2f, hy = b.Height / 2f, hz = b.Depth / 2f;
+                foreach ((float x, float y, float z, float size) in MossTufts)
+                {
+                    float length = (float)Math.Sqrt((x * x) + (y * y) + (z * z));
+                    float dx = x / length, dy = y / length, dz = z / length;
+                    float nx = dx / hx, ny = dy / hy, nz = dz / hz;
+                    if (!b.Facing(nx, ny, nz))
+                    {
+                        continue;
+                    }
+
+                    b.Disc(dx * hx * 0.97f, dy * hy * 0.97f, dz * hz * 0.97f, nx, ny, nz, size * b.Width, Moss, mat: VolumeFamily.Moss, dome: 0.7f);
+                }
             }
 
-            /// <summary>
-            /// A brick (of the pot's clay): a mortar-coloured bevel round each face just inside its edges, a few pits; after its
-            /// first hit a crack round its middle, across its faces.
-            /// </summary>
-            private static void Brick(VolumeBrush b, bool cracked)
+            private static void BrickCrack(VolumeBrush b)
             {
-                Rgba pit = BrickRed.Darken(0.35f);
-                for (int f = 0; f < 6; f++)
+                Rgba crack = SlingshotPhysicsMatcaps.Tone(BrickRed, 0.6f, 0.08f);
+                for (int f = 2; f < 6; f++)
                 {
                     if (!b.Visible(f))
                     {
@@ -1502,103 +1347,59 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     (float hu, float hv) = b.FaceSize(f);
-                    float inset = Math.Min(0.03f, Math.Min(hu, hv) * 0.25f), line = 0.026f;
-                    float u0 = -hu + inset, u1 = hu - inset, v0 = -hv + inset, v1 = hv - inset;
-                    b.FaceLine(f, u0, v1, u1, v1, line, Mortar);
-                    b.FaceLine(f, u0, v0, u1, v0, line, Mortar.Darken(0.12f));
-                    b.FaceLine(f, u0, v0, u0, v1, line, Mortar);
-                    b.FaceLine(f, u1, v0, u1, v1, line, Mortar.Darken(0.12f));
-                    b.FaceDisc(f, -hu * 0.55f, hv * 0.25f, 0.016f, pit);
-                    b.FaceDisc(f, hu * 0.3f, -hv * 0.3f, 0.014f, pit);
-                    b.FaceDisc(f, hu * 0.62f, hv * 0.35f, 0.012f, pit);
-                    if (cracked && f >= 2)
-                    {
-                        // A zig-zag across the face near the brick's middle: its long faces and its top and foot run along x
-                        // (u), so the crack rings the brick.
-                        float u = hu * 0.08f;
-                        b.FaceLine(f, u - 0.03f, -hv, u + 0.03f, -hv * 0.3f, 0.032f, BrickEdge);
-                        b.FaceLine(f, u + 0.03f, -hv * 0.3f, u - 0.025f, hv * 0.35f, 0.032f, BrickEdge);
-                        b.FaceLine(f, u - 0.025f, hv * 0.35f, u + 0.02f, hv, 0.032f, BrickEdge);
-                    }
+                    float u = hu * 0.08f;
+                    b.FaceLine(f, u - 0.03f, -hv, u + 0.03f, -hv * 0.3f, 0.024f, crack);
+                    b.FaceLine(f, u + 0.03f, -hv * 0.3f, u - 0.025f, hv * 0.35f, 0.02f, crack);
+                    b.FaceLine(f, u - 0.025f, hv * 0.35f, u + 0.02f, hv, 0.016f, crack);
                 }
             }
 
-            /// <summary>The scaffolding: the garden wall's sandstone, moss over its top hanging over its sides, joints and speckles.</summary>
             private void Masonry(VolumeBrush b, bool post)
             {
+                Rgba joint = SlingshotPhysicsMatcaps.Tone(C.StoneFace, 0.8f, 0.08f);
                 for (int f = 0; f < 6; f++)
                 {
-                    if (f == 3 || !b.Visible(f))
+                    if (f == 2 || f == 3 || !b.Visible(f))
                     {
                         continue;
                     }
 
                     (float hu, float hv) = b.FaceSize(f);
-                    if (f == 2)
-                    {
-                        // The underside: speckles and a joint, no moss.
-                        b.FaceDisc(2, -hu * 0.4f, hv * 0.3f, 0.03f, C.StoneLine.WithAlpha(0.35f));
-                        b.FaceDisc(2, hu * 0.3f, -hv * 0.2f, 0.025f, C.StoneLine.WithAlpha(0.35f));
-                        b.FaceLine(2, hu * 0.1f, -hv * 0.85f, hu * 0.1f, hv * 0.85f, 0.02f, C.StoneLine.WithAlpha(0.4f));
-                        continue;
-                    }
-
                     if (post)
                     {
                         for (float v = -hv + 0.5f; v < hv - 0.25f; v += 0.5f)
                         {
-                            b.FaceLine(f, -hu * 0.82f, v, hu * 0.82f, v, 0.02f, C.StoneLine.WithAlpha(0.45f));
+                            b.FaceLine(f, -hu, v, hu, v, 0.022f, joint);
                         }
                     }
                     else
                     {
                         for (float u = -hu + 1f; u < hu - 0.25f; u += 1f)
                         {
-                            b.FaceLine(f, u, -hv * 0.8f, u, hv * 0.5f, 0.02f, C.StoneLine.WithAlpha(0.45f));
+                            b.FaceLine(f, u, -hv, u, hv - 0.06f, 0.022f, joint);
                         }
                     }
 
-                    for (int i = 0; i < 3; i++)
+                    // Moss over the top edge in rounded drips.
+                    int count = Math.Min(40, Math.Max(6, (int)Math.Round(hu * 2f / 0.07f)));
+                    for (int i = 0; i < count; i++)
                     {
-                        float u = -hu + ((0.3f + (0.27f * i)) * 2f * hu), v = -hv * (0.2f + (0.2f * (i % 2)));
-                        b.FaceDisc(f, u, v, 0.022f, C.StoneLip);
+                        float t = i / (float)(count - 1);
+                        float u = (t * 2f * hu) - hu;
+                        uint hsh = (uint)(i * 2654435761u) ^ (uint)(f * 40503);
+                        hsh = (hsh ^ (hsh >> 13)) * 1274126177u;
+                        float jitter = ((hsh >> 8) & 0xFF) / 255f;
+                        _fringe[i] = 0.035f + (0.045f * (0.5f + (0.5f * (float)Math.Sin((u * 22f) + (f * 1.7f))))) + (0.02f * jitter);
                     }
 
-                    b.FaceLine(f, -hu, -hv + 0.02f, hu, -hv + 0.02f, 0.03f, C.StoneLip);
-                    MossFringe(b, f, hu, hv);
+                    b.Detail = "moss";
+                    b.FaceFringe(f, hu, hv, _fringe, count, Moss, VolumeFamily.Moss);
+                    b.Detail = null;
                 }
 
-                if (b.Visible(3))
-                {
-                    (float tu, float tv) = b.FaceSize(3);
-                    b.FaceDisc(3, -tu * 0.4f, tv * 0.2f, Math.Min(tu, tv) * 0.35f, Moss.Lighten(0.15f));
-                    b.FaceDisc(3, tu * 0.45f, -tv * 0.25f, Math.Min(tu, tv) * 0.25f, Moss.Lighten(0.15f));
-                }
+
             }
 
-            /// <summary>The most scallops a moss fringe takes (a longer face takes wider ones): the shape's buffer holds them all.</summary>
-            private const int MossScallops = 40;
-
-            /// <summary>Moss hanging over a face's top edge in soft scallops, about 0.22 cells each, all the way along it.</summary>
-            private void MossFringe(VolumeBrush b, int face, float hu, float hv)
-            {
-                int scallops = Math.Min(MossScallops, Math.Max(2, (int)Math.Round(hu * 2f / 0.22f)));
-                int n = 0;
-                Set(_shape, n++, -hu, hv);
-                Set(_shape, n++, hu, hv);
-                for (int i = scallops * 2; i >= 0; i--)
-                {
-                    float u = -hu + (hu * i / scallops);
-                    float drop = (i & 1) == 0 ? 0.05f : 0.1f + (0.03f * ((i * 5) % 3));
-                    Set(_shape, n++, u, hv - drop);
-                }
-
-                b.Face(face, _shape, n, 0f, 0f, 1f, 0f, Moss);
-            }
-
-            // ---- The table ----
-
-            /// <summary>The table's top: boards along it with seams and grain, a nail at their ends, a light front edge.</summary>
             private static void TableBoards(VolumeBrush b)
             {
                 (float hu, float hv) = b.FaceSize(3);
@@ -1607,27 +1408,18 @@ namespace Bloomlings.Playtest.Design
                 for (int i = 1; i < boards; i++)
                 {
                     float v = -hv + (i * board);
-                    b.FaceLine(3, -hu + 0.04f, v, hu - 0.04f, v, 0.025f, C.WoodGrain);
+                    b.FaceLine(3, -hu, v, hu, v, 0.025f, SlingshotPhysicsMatcaps.Tone(C.WoodLight, 0.7f, 0.1f));
                 }
 
                 for (int i = 0; i < boards; i++)
                 {
                     float v = -hv + ((i + 0.5f) * board);
-                    for (float u = -hu + 0.6f + (0.9f * (i % 2)); u < hu - 1.4f; u += 2.2f)
-                    {
-                        b.FaceLine(3, u, v + (board * 0.12f), u + 0.9f, v + (board * 0.12f), 0.014f, C.WoodGrain.WithAlpha(0.6f));
-                    }
-
-                    b.FaceDisc(3, -hu + 0.16f, v, 0.03f, C.WoodLine);
-                    b.FaceDisc(3, hu - 0.16f, v, 0.03f, C.WoodLine);
+                    b.FaceDisc(3, -hu + 0.16f, v, 0.03f, C.MedalSilver, VolumeFamily.Metal, 1f);
+                    b.FaceDisc(3, hu - 0.16f, v, 0.03f, C.MedalSilver, VolumeFamily.Metal, 1f);
                 }
-
-                (float fu, float fv) = b.FaceSize(4);
-                b.FaceLine(4, -fu + 0.03f, fv - 0.03f, fu - 0.03f, fv - 0.03f, 0.03f, C.WoodLight);
-                b.FaceLine(4, -fu + 0.03f, -fv + 0.03f, fu - 0.03f, -fv + 0.03f, 0.025f, C.WoodLine.WithAlpha(0.6f));
             }
 
-            private static void Set(float[] points, int index, float x, float y)
+            private static void Set2(float[] points, int index, float x, float y)
             {
                 points[index * 2] = x;
                 points[(index * 2) + 1] = y;

@@ -9,10 +9,12 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 namespace Bloomlings.Client.Tests
 {
     /// <summary>
-    /// Slingshot+'s volumes (the owner's "volumetric shapes" of 2026-12-14), engine-free: the renderer projects as
-    /// <see cref="PhysicsView"/> does, shows a solid's faces toward the viewer and never those turned away, draws what is
-    /// farther first (a jar on a slab after it, a jar behind a post before it, lying cylinders side by side front last), gives
-    /// every kind in every pose an outline inside its projected box, the same list every time, and stays within its budget.
+    /// Slingshot+'s volumes (the owner's "volumetric shapes" of 2026-12-14, lit smoothly since the owner's request of
+    /// 2026-12-15), engine-free: the renderer projects as <see cref="PhysicsView"/> does, draws each solid's body as one mesh
+    /// that covers the faces toward the viewer and stays inside its collider, draws what is farther first (a jar on a slab
+    /// after it, a jar behind a post before it, lying cylinders side by side front last), gives every kind in every pose an
+    /// edge of its own hue inside its projected box (darker on the side away from the light), the same list every time
+    /// (copied from the frame before or built again), and stays within its budget.
     /// </summary>
     public class SlingshotPhysicsVolumeTests
     {
@@ -28,7 +30,7 @@ namespace Bloomlings.Client.Tests
 
             public Rgba Shadow => C.GardenShadow;
 
-            public VolumeSkin Skin(in VolumeItem item, int part) => new VolumeSkin(C.WoodMid, C.WoodLight, C.WoodDark, C.WoodLine, 0.5f);
+            public VolumeSkin Skin(in VolumeItem item, int part) => VolumeSkin.Of(VolumeFamily.Wood, C.WoodMid, C.WoodLight, C.WoodDark);
 
             public void Decorate(VolumeBrush brush, in VolumeItem item, int part, VolumeLayer layer)
             {
@@ -43,9 +45,9 @@ namespace Bloomlings.Client.Tests
             }
         }
 
-        private static VolumeDrawList Draw(IEnumerable<VolumeItem> items, PlainLook? look = null, bool table = false)
+        private static VolumeDrawList Draw(IEnumerable<VolumeItem> items, PlainLook? look = null, bool table = false, bool caches = true)
         {
-            var renderer = new VolumeRenderer(look ?? new PlainLook());
+            var renderer = new VolumeRenderer(look ?? new PlainLook()) { Caches = caches };
             renderer.Begin();
             if (table)
             {
@@ -62,7 +64,7 @@ namespace Bloomlings.Client.Tests
 
         private static void AddTable(VolumeRenderer renderer)
         {
-            var skin = new VolumeSkin(C.WoodEdge, C.WoodLight, C.WoodDark, C.WoodLine);
+            var skin = VolumeSkin.Of(VolumeFamily.Wood, C.WoodEdge, C.WoodLight, C.WoodDark);
             renderer.AddSolid(new VolumeSolid(PhysicsPartShape.Box, PhysicsView.TableWidth / 2f, -PhysicsView.TableThickness / 2f, 0f, PhysicsView.TableWidth, PhysicsView.TableThickness, PhysicsView.TableDepth, PhysicsRotation.Identity, skin, 1, shadow: VolumeShadow.Catches));
         }
 
@@ -91,6 +93,41 @@ namespace Bloomlings.Client.Tests
 
         private static (float U, float V) Point(VolumeDrawList list, int index) => (list.Points[index * 2], list.Points[(index * 2) + 1]);
 
+        /// <summary>Whether a mesh's triangles cover the view-plane point (u, v).</summary>
+        private static bool Covers(VolumeDrawList list, VolumeCommand mesh, float u, float v)
+        {
+            for (int t = mesh.IndexFirst; t + 2 < mesh.IndexFirst + mesh.IndexCount; t += 3)
+            {
+                (float au, float av) = Point(list, mesh.First + list.Indices[t]);
+                (float bu, float bv) = Point(list, mesh.First + list.Indices[t + 1]);
+                (float cu, float cv) = Point(list, mesh.First + list.Indices[t + 2]);
+                float d1 = ((u - bu) * (av - bv)) - ((au - bu) * (v - bv));
+                float d2 = ((u - cu) * (bv - cv)) - ((bu - cu) * (v - cv));
+                float d3 = ((u - au) * (cv - av)) - ((cu - au) * (v - av));
+                bool negative = d1 < 0f || d2 < 0f || d3 < 0f, positive = d1 > 0f || d2 > 0f || d3 > 0f;
+                if (!(negative && positive))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The tiles a mesh's light picture coordinates fall in (0 the side, 1 the top, 2 the foot of a three-tile picture).</summary>
+        private static HashSet<int> Tiles(VolumeDrawList list, VolumeCommand mesh)
+        {
+            VolumeTexture texture = SlingshotPhysicsMatcaps.Get(mesh.Texture);
+            int tiles = texture.Width / texture.Height;
+            var found = new HashSet<int>();
+            for (int i = mesh.First; i < mesh.First + mesh.Count; i++)
+            {
+                found.Add(Math.Min(tiles - 1, (int)(list.Texels[i * 2] * tiles)));
+            }
+
+            return found;
+        }
+
         /// <summary>The page bounds of an item's box: its eight corners turned, placed and projected.</summary>
         private static (float MinU, float MinV, float MaxU, float MaxV) BoxBounds(VolumeItem item)
         {
@@ -110,18 +147,31 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheOutlineOfABox_IsTheHullOfItsCornersAsPhysicsViewProjectsThem()
+        public void TheEdgeOfABox_IsTheHullOfItsRoundedMesh_ALitRunAllRound_AndADarkerRunAwayFromTheLight()
         {
             var crate = new VolumeItem(PhysicsItemKind.Crate, 3f, 0.47f, 0.2f, PhysicsRotation.About(0.2f, 1f, 0.1f, 0.6f));
             VolumeDrawList list = Draw(new[] { crate });
             VolumeCommand outline = Commands(list).Single(c => c.Role == VolumeRole.Outline);
             Assert.That(outline.Op, Is.EqualTo(VolumeOp.Stroke));
+            Assert.That(outline.Width, Is.EqualTo(SlingshotPhysicsVolume.EdgeWidth).Within(1e-6f));
+
+            // The rounded mesh stands inside the box's corners: its hull reaches each bound within the rounding (≤ 0.10 cells).
             (float minU, float minV, float maxU, float maxV) = BoxBounds(crate);
             var points = Enumerable.Range(outline.First, outline.Count).Select(i => Point(list, i)).ToList();
-            Assert.That(points.Min(p => p.U), Is.EqualTo(minU).Within(Close));
-            Assert.That(points.Max(p => p.U), Is.EqualTo(maxU).Within(Close));
-            Assert.That(points.Min(p => p.V), Is.EqualTo(minV).Within(Close));
-            Assert.That(points.Max(p => p.V), Is.EqualTo(maxV).Within(Close));
+            Assert.That(points.Min(p => p.U), Is.InRange(minU - Close, minU + 0.1f));
+            Assert.That(points.Max(p => p.U), Is.InRange(maxU - 0.1f, maxU + Close));
+            Assert.That(points.Min(p => p.V), Is.InRange(minV - Close, minV + 0.1f));
+            Assert.That(points.Max(p => p.V), Is.InRange(maxV - 0.1f, maxV + Close));
+
+            // One darker, wider run over the hull where it turns away from the light (down and to the right of the page).
+            VolumeCommand away = Commands(list).Single(c => c.Role == VolumeRole.Edge);
+            Assert.That(away.Op, Is.EqualTo(VolumeOp.Line));
+            Assert.That(away.Width, Is.GreaterThan(outline.Width));
+            Assert.That(away.Color.Luminance, Is.LessThan(outline.Color.Luminance));
+            var run = Enumerable.Range(away.First, away.Count).Select(i => Point(list, i)).ToList();
+            Assert.That(run.All(r => points.Contains(r)), Is.True, "its points are the hull's");
+            float cu = points.Average(p => p.U), cv = points.Average(p => p.V);
+            Assert.That(run.Average(r => ((r.U - cu) * SlingshotPhysicsMatcaps.L2X) + ((r.V - cv) * SlingshotPhysicsMatcaps.L2Y)), Is.LessThan(0f), "on the side away from the light");
         }
 
         [Test]
@@ -137,42 +187,51 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void AnUprightBox_ShowsItsFrontAndTop_NeverItsBackOrBottom()
+        public void AnUprightBox_IsOneMesh_CoveringItsFrontAndTop_ItsTopInTheTopsLight()
         {
             foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Crate, PhysicsItemKind.Slab, PhysicsItemKind.Post })
             {
-                VolumeDrawList list = Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.Upright, Mid, 0f, 0f, 2f) });
-                var faces = Commands(list).Where(c => c.Role == VolumeRole.Face).Select(c => c.Face).OrderBy(f => f).ToArray();
-                Assert.That(faces, Is.EqualTo(new[] { 3, 4 }), kind.ToString());
+                VolumeItem item = VolumeItem.Resting(kind, PhysicsPose.Upright, Mid, 0f, 0f, 2f);
+                VolumeDrawList list = Draw(new[] { item });
+                VolumeCommand body = Commands(list).Single(c => c.Role == VolumeRole.Face);
+                Assert.That(body.Op, Is.EqualTo(VolumeOp.Mesh), kind.ToString());
+                (float w, float h, float d) = PhysicsVolumes.Size(kind, 2f);
+                (float fu, float fv, _) = PhysicsView.Project(item.X, item.Y, item.Z - (d / 2f));
+                (float tu, float tv, _) = PhysicsView.Project(item.X, item.Y + (h / 2f), item.Z);
+                Assert.That(Covers(list, body, fu, fv), Is.True, kind + ": its front");
+                Assert.That(Covers(list, body, tu, tv), Is.True, kind + ": its top");
+                Assert.That(Tiles(list, body), Does.Contain(0).And.Contain(1), kind + ": its sides' light and its top's");
             }
 
-            // Turned a little round its upright axis, one side shows too; the back and the bottom never.
+            // Turned a little round its upright axis, one side shows too.
             var turned = new VolumeItem(PhysicsItemKind.Crate, Mid, 0.47f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.5f));
-            var shown = Commands(Draw(new[] { turned })).Where(c => c.Role == VolumeRole.Face).Select(c => c.Face).ToList();
-            Assert.That(shown, Does.Contain(3).And.Contain(4));
-            Assert.That(shown.Count, Is.EqualTo(3));
-            Assert.That(shown, Does.Not.Contain(2).And.Not.Contain(5));
+            VolumeDrawList shown = Draw(new[] { turned });
+            VolumeCommand mesh = Commands(shown).Single(c => c.Role == VolumeRole.Face);
+            (float cw, _, float cd) = PhysicsVolumes.Size(PhysicsItemKind.Crate);
+            (float sx, float sy, float sz) = turned.Rotation.Rotate(cw / 2f, 0f, 0f);
+            (float su, float sv, _) = PhysicsView.Project(turned.X + (sx * 0.98f), turned.Y + sy, turned.Z + (sz * 0.98f));
+            Assert.That(Covers(shown, mesh, su, sv), Is.True, "the side turned toward the viewer");
         }
 
         [Test]
         public void AnUprightCylinder_ShowsItsTopCap_AndLyingEndOnItsTopToo()
         {
-            VolumeDrawList upright = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.Upright, Mid, 0f) });
-            var caps = Commands(upright).Where(c => c.Role == VolumeRole.Cap).Select(c => c.Face).ToList();
-            Assert.That(caps, Is.EqualTo(new[] { 3 }));
-            Assert.That(Commands(upright).Count(c => c.Role == VolumeRole.Face), Is.InRange(2, 10), "the side in a few bands of light");
+            // One smooth mesh a solid: its side's light and, where its top shows, the top's; never the foot's when it does not.
+            VolumeItem upright = VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.Upright, Mid, 0f);
+            VolumeDrawList list = Draw(new[] { upright });
+            VolumeCommand body = Commands(list).Single(c => c.Role == VolumeRole.Face);
+            (_, float h, _) = PhysicsVolumes.Size(PhysicsItemKind.Keg);
+            (float tu, float tv, _) = PhysicsView.Project(upright.X, upright.Y + (h / 2f), upright.Z);
+            Assert.That(Covers(list, body, tu, tv), Is.True, "the top cap's middle");
+            Assert.That(Tiles(list, body), Does.Contain(0).And.Contain(1), "the side and the top");
 
             // Lying end on, its top faces the viewer (a jar's lid, a keg's or a can's lid, a bottle's neck), never its foot.
-            VolumeDrawList lying = Draw(new[] { VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, Mid, 0f) });
-            Assert.That(Commands(lying).Where(c => c.Role == VolumeRole.Cap).Select(c => c.Face).ToList(), Is.EqualTo(new[] { 3 }));
-
-            // A jar lying end on shows its gingham lid's top and the body's shoulder round it; a bottle its neck's end over its body's.
-            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Jar, PhysicsItemKind.Bottle })
-            {
-                VolumeDrawList jar = Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.LyingZ, Mid, 0f) });
-                var shown = Commands(jar).Where(c => c.Role == VolumeRole.Cap).Select(c => (c.Part, c.Face)).ToList();
-                Assert.That(shown, Is.EquivalentTo(new[] { (0, 3), (1, 3) }), kind + ": the tops of both its parts, never a foot");
-            }
+            VolumeItem lying = VolumeItem.Resting(PhysicsItemKind.Keg, PhysicsPose.LyingZ, Mid, 0f);
+            VolumeDrawList end = Draw(new[] { lying });
+            VolumeCommand face = Commands(end).Single(c => c.Role == VolumeRole.Face);
+            (float lu, float lv, _) = PhysicsView.Project(lying.X, lying.Y, lying.Z);
+            Assert.That(Covers(end, face, lu, lv), Is.True);
+            Assert.That(Tiles(end, face), Does.Contain(1), "its top toward the viewer");
         }
 
         [Test]
@@ -326,7 +385,7 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void EveryKindInEveryPose_HasAnOutline_WithinItsProjectedBox()
+        public void EveryKindInEveryPose_HasAnEdge_WithinItsProjectedBox()
         {
             foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
             {
@@ -452,6 +511,8 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ABusyStage_StaysWithinItsDrawingBudget()
         {
+            // Thirty items of every kind and pose on the table (more than any stage's 22): the painter calls, the vertices and
+            // the triangles stay within what a mid phone draws in a frame.
             var items = Sample().ToList();
             for (int i = 0; items.Count < 30; i++)
             {
@@ -460,7 +521,213 @@ namespace Bloomlings.Client.Tests
             }
 
             VolumeDrawList list = Draw(items, table: true);
-            Assert.That(list.Count, Is.LessThanOrEqualTo(1500));
+            var meshes = Commands(list).Where(c => c.Op == VolumeOp.Mesh).ToList();
+            Assert.That(meshes.Count, Is.LessThanOrEqualTo(330), "mesh calls");
+            Assert.That(meshes.Sum(m => m.Count), Is.LessThanOrEqualTo(30000), "vertices");
+            Assert.That(meshes.Sum(m => m.IndexCount), Is.LessThanOrEqualTo(120000), "indices");
+            Assert.That(Commands(list).Count(c => c.Op != VolumeOp.Mesh && c.Op != VolumeOp.Anchor), Is.LessThanOrEqualTo(110), "path fills and strokes");
+            Assert.That(list.Count, Is.LessThanOrEqualTo(500));
+        }
+
+        [Test]
+        public void EveryKindsBody_StaysInsideItsColliders_InEveryPose()
+        {
+            // The drawing is rounded or turned inside the physics' solids (PhysicsVolumes.Parts): no vertex of a body past its
+            // collider by more than 0.002 cells.
+            const float Slack = 0.002f;
+            var outside = new List<string>();
+            PhysicsItemKind kind = default;
+            PhysicsPose pose = default;
+            VolumeBrush.BodyProbe = (b, x, y, z) =>
+            {
+                float hx = b.Width / 2f, hy = b.Height / 2f, hz = b.Depth / 2f;
+                bool inside;
+                switch (b.Shape)
+                {
+                    case PhysicsPartShape.Cylinder:
+                    case PhysicsPartShape.Frustum:
+                        inside = Math.Abs(y) <= hy + Slack && Math.Sqrt((x * x) + (z * z)) <= b.Radius(y) + Slack;
+                        break;
+                    case PhysicsPartShape.Ellipsoid:
+                        inside = Math.Sqrt(((x / hx) * (x / hx)) + ((y / hy) * (y / hy)) + ((z / hz) * (z / hz))) <= 1f + (Slack / Math.Min(hx, Math.Min(hy, hz)));
+                        break;
+                    case PhysicsPartShape.Roof:
+                        // Under both slopes from the eaves (y = −hy at x = ±hx) to the ridge (y = hy at x = 0).
+                        inside = Math.Abs(z) <= hz + Slack && y >= -hy - Slack && y <= hy - (2f * hy * Math.Abs(x) / hx) + Slack;
+                        break;
+                    default:
+                        inside = Math.Abs(x) <= hx + Slack && Math.Abs(y) <= hy + Slack && Math.Abs(z) <= hz + Slack;
+                        break;
+                }
+
+                if (!inside && outside.Count < 10)
+                {
+                    outside.Add(kind + " " + pose + " " + b.Shape + " (" + x + ", " + y + ", " + z + ")");
+                }
+            };
+
+            try
+            {
+                foreach (PhysicsItemKind k in Enum.GetValues(typeof(PhysicsItemKind)))
+                {
+                    foreach (PhysicsPose p in Enum.GetValues(typeof(PhysicsPose)))
+                    {
+                        kind = k;
+                        pose = p;
+                        Draw(new[] { VolumeItem.Resting(k, p, 4f, 0.1f, 0f, 1.6f) }, caches: false);
+                    }
+                }
+            }
+            finally
+            {
+                VolumeBrush.BodyProbe = null;
+            }
+
+            Assert.That(outside, Is.Empty);
+        }
+
+        [Test]
+        public void ACachedBuild_IsTheBuildItCopies_AtRestAndMovedWithoutTurning()
+        {
+            VolumeItem[] stage = Sample().ToArray();
+            var cached = new VolumeRenderer(new PlainLook());
+            var fresh = new VolumeRenderer(new PlainLook()) { Caches = false };
+            (float[] Points, (VolumeOp, VolumeRole, int, int, int, int, int, int, Rgba)[] Commands) Build(VolumeRenderer r, float shift)
+            {
+                r.Begin();
+                AddTable(r);
+                foreach (VolumeItem item in stage)
+                {
+                    r.Add(new VolumeItem(item.Kind, item.X + shift, item.Y, item.Z, item.Rotation, item.Span, item.Damage, item.Struck, item.Flash, item.Alpha, item.Design));
+                }
+
+                VolumeDrawList list = r.Build();
+                return (list.Points.Take(list.PointCount * 2).ToArray(), Commands(list).Select(c => (c.Op, c.Role, c.Item, c.Part, c.First, c.Count, c.IndexFirst, c.IndexCount, c.Color)).ToArray());
+            }
+
+            Build(cached, 0f);
+            var again = Build(cached, 0f);
+            Assert.That(cached.Reused, Is.EqualTo(cached.NodeCount), "every solid copied from the frame before");
+            var built = Build(fresh, 0f);
+            Assert.That(again.Commands, Is.EqualTo(built.Commands));
+            Assert.That(again.Points, Is.EqualTo(built.Points));
+
+            var moved = Build(cached, 0.05f);
+            var movedBuilt = Build(fresh, 0.05f);
+            Assert.That(moved.Commands, Is.EqualTo(movedBuilt.Commands));
+            Assert.That(moved.Points.Length, Is.EqualTo(movedBuilt.Points.Length));
+            for (int i = 0; i < moved.Points.Length; i++)
+            {
+                Assert.That(moved.Points[i], Is.EqualTo(movedBuilt.Points[i]).Within(1e-4f), "point " + (i / 2));
+            }
+        }
+
+        [Test]
+        public void TheEdge_KeepsItsFacesHue_AndIsNeverAnInkOutline()
+        {
+            // The owner's reference: no black or neutral outline; the edge is the material's own hue, a little darker.
+            var look = new PlainLook();
+            foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
+            {
+                VolumeDrawList list = Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.Upright, 4f, 0f, 0f, 1.6f) }, look);
+                Rgba side = look.Skin(default, 0).Side;
+                SlingshotPhysicsMatcaps.ToHsv(side.R / 255f, side.G / 255f, side.B / 255f, out float faceHue, out _, out float faceValue);
+                foreach (VolumeCommand edge in Commands(list).Where(c => c.Role == VolumeRole.Outline || c.Role == VolumeRole.Edge))
+                {
+                    SlingshotPhysicsMatcaps.ToHsv(edge.Color.R / 255f, edge.Color.G / 255f, edge.Color.B / 255f, out float hue, out _, out float value);
+                    float turn = Math.Abs(((hue - faceHue + 540f) % 360f) - 180f);
+                    Assert.That(turn, Is.LessThanOrEqualTo(8f), kind + ": the edge's hue");
+                    Assert.That(value, Is.GreaterThanOrEqualTo(faceValue * 0.7f), kind + ": darker by a little, never ink");
+                    Assert.That(SlingshotPhysicsMatcaps.LStar(edge.Color.R / 255f, edge.Color.G / 255f, edge.Color.B / 255f), Is.GreaterThanOrEqualTo(28f), kind.ToString());
+                }
+            }
+        }
+
+        [Test]
+        public void TheLight_GivesTheReferencesRatios_ByTheWayASurfaceFaces()
+        {
+            // The owner's reference (R5): against a face toward the viewer, a top ×1.17–1.38, a side turned away ×0.75–0.87 and
+            // more saturated, a face turned down ×0.64–0.73.
+            Rgba albedo = C.StoneMoss;
+            SlingshotPhysicsVolume.ToView(0f, 1f, 0f, out float ux, out float uy, out float uz);
+            Rgba front = SlingshotPhysicsMatcaps.Lit(VolumeFamily.Matte, albedo, 0f, 0f, 1f);
+            Rgba up = SlingshotPhysicsMatcaps.Lit(VolumeFamily.Matte, albedo, ux, uy, uz);
+            Rgba away = SlingshotPhysicsMatcaps.Lit(VolumeFamily.Matte, albedo, 1f, 0f, 0f);
+            Rgba down = SlingshotPhysicsMatcaps.Lit(VolumeFamily.Matte, albedo, 0f, -0.7f, 0.714f);
+            float Value(Rgba c) => Math.Max(c.R, Math.Max(c.G, c.B)) / 255f;
+            float Saturation(Rgba c)
+            {
+                SlingshotPhysicsMatcaps.ToHsv(c.R / 255f, c.G / 255f, c.B / 255f, out _, out float sat, out _);
+                return sat;
+            }
+
+            Assert.That(Value(front) / Value(albedo), Is.InRange(0.95f, 1.05f), "a face toward the viewer is its colour");
+            Assert.That(Value(up) / Value(front), Is.InRange(1.1f, 1.45f), "the top lighter");
+            Assert.That(Value(away) / Value(front), Is.InRange(0.72f, 0.87f), "a side away from the light darker");
+            Assert.That(Saturation(away) - Saturation(front), Is.InRange(0.0f, 0.2f), "and more saturated");
+            Assert.That(Value(down) / Value(front), Is.InRange(0.6f, 0.78f), "a face turned down darker still");
+        }
+
+        [Test]
+        public void TheLightPictures_AreTheSameBytesForTheSameKey_AndNeverInkOrGrey()
+        {
+            // Made once per family and colour, by a key whose hash is its id (never the order they were asked for); every texel
+            // above L* 30 and saturated at least 0.06 unless it is near white (a highlight).
+            foreach (VolumeFamily family in Enum.GetValues(typeof(VolumeFamily)))
+            {
+                foreach (Rgba albedo in new[] { C.WoodDark, C.StoneFace, C.TileStone, C.LotusFill, C.ButtonBlue, C.BadgeHard, C.CreamTop, C.StoneMoss })
+                {
+                    int id = SlingshotPhysicsMatcaps.Matcap(family, albedo);
+                    VolumeTexture texture = SlingshotPhysicsMatcaps.Get(id);
+                    Assert.That(texture.Key, Is.EqualTo("mc/" + family + "/" + SlingshotPhysicsMatcaps.Hex(albedo)));
+                    Assert.That(id, Is.EqualTo(SlingshotPhysicsMatcaps.IdOf(texture.Key)));
+                    Assert.That(texture.Height, Is.EqualTo(VolumeFamilyLight.Of(family).Glossy ? SlingshotPhysicsMatcaps.GlossySize : SlingshotPhysicsMatcaps.MatteSize));
+                    byte[] bytes = texture.Render!(texture.Width, texture.Height);
+                    Assert.That(texture.Render!(texture.Width, texture.Height), Is.EqualTo(bytes), texture.Key);
+                    for (int i = 0; i < bytes.Length; i += 4)
+                    {
+                        float r = bytes[i] / 255f, g = bytes[i + 1] / 255f, b = bytes[i + 2] / 255f;
+                        SlingshotPhysicsMatcaps.ToHsv(r, g, b, out _, out float sat, out float value);
+                        Assert.That(SlingshotPhysicsMatcaps.LStar(r, g, b), Is.GreaterThanOrEqualTo(30f), texture.Key + " texel " + (i / 4));
+                        Assert.That(sat >= 0.05f || value >= 0.9f, Is.True, texture.Key + " texel " + (i / 4) + " is grey");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void TurningItems_BuildNothingNew_FrameToFrame()
+        {
+#if NET5_0_OR_GREATER
+            var renderer = new VolumeRenderer(new PlainLook());
+            VolumeItem[] stage = Sample().ToArray();
+            void Frame(int f)
+            {
+                renderer.Begin();
+                AddTable(renderer);
+                foreach (VolumeItem item in stage)
+                {
+                    renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation.After(PhysicsRotation.About(0f, 1f, 0f, 0.01f * (f % 9))), item.Span, design: item.Design));
+                }
+
+                renderer.Build();
+            }
+
+            for (int f = 0; f < 20; f++)
+            {
+                Frame(f);
+            }
+
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            for (int f = 0; f < 50; f++)
+            {
+                Frame(f);
+            }
+
+            Assert.That(GC.GetAllocatedBytesForCurrentThread() - before, Is.LessThan(1024), "bytes allocated over 50 frames of turning items");
+#else
+            Assert.Ignore("measured where the runtime counts a thread's allocations (the .NET client check)");
+#endif
         }
 
         /// <summary>A sample stage: mossy posts and slabs framing jars, a pyramid of kegs on top, a crate, a can and a boot in front.</summary>
