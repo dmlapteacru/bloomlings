@@ -600,8 +600,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v1.5.1**, proposed on 2026-12-15 and awaiting the product owner's approval in the PR,
-   1.5.0 the last approved; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v1.5.1**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -658,6 +657,7 @@ no pay-to-win), simplicity/offline-first and the workflow gates.
   (constitution 1.3.0, the owner, 2026-11-02), never over the board. The weekly mini-games off the level (Twig's Slingshot+) may simulate
   rigid bodies in 3D and draw them as shaded volumes, flat polygons from one fixed tilted viewpoint without perspective
   (constitution 1.4.0, the owner, 2026-12-14); the volumes' faces may carry the owner's flat pictures, mapped from that
-  viewpoint and lit in the same light as the volumes (constitution 1.5.1, awaiting the owner's approval), a broken piece may be cut from its item's
+  viewpoint and lit in the same light as the volumes, which may come from light and detail pictures the game makes, with no dark outline
+  (constitution 1.5.1, the owner, 2026-12-15), a broken piece may be cut from its item's
   picture, and the page may show the owner's flat background, table and frames of Twig with his slingshot, which animate
   the tapped shot (constitution 1.5.0).

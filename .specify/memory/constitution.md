@@ -1,20 +1,19 @@
 <!--
 Sync Impact Report (1.5.0 -> 1.5.1, 2026-12-15)
 - Changed: VII. Simplicity, Readability and Offline-First, the weekly mini-games' bullet: the product owner's pictures on
-  the volumes' faces are "lit in the same light as the volumes" instead of "in the same toon steps". PATCH: wording only;
+  the volumes' faces are "lit in the same light as the volumes" instead of "in the same toon steps". PATCH: wording and a clarification;
   the volumes stay flat 2D polygons (now textured triangles) from one fixed tilted viewpoint without perspective, with no
   3D engine, model file, scene or free camera.
 - Why: the product owner's request of 2026-12-15 ("more volumetric, cartoon realistic, natural textures, no black
   outline", after the owner's reference): the volumes are lit smoothly through small light pictures the game makes per
   material and colour, so there are no toon steps left for the pictures to follow.
-- Not affected: III (Deterministic Simulation) and the rest of VII; levels, Home and navigation unchanged. A fuller
-  wording of the mini-games' drawing (light pictures, detail pictures, no dark outline) was proposed as a MINOR 1.6.0 and
-  waits for the product owner.
-- Status: PROPOSED, not yet approved. Governance requires the product owner's approval in the pull request; the branch
-  is not merged until the owner approves 1.5.1 or the fuller 1.6.0. The drawing on this branch also uses pictures the
-  game makes at runtime (light pictures per material and colour, repeating detail pictures: pits, grain, pores, moss),
-  which the 1.6.0 wording must name explicitly. The owner-approved 1.5.0 text stays quoted unchanged in
-  product/plans/slingshot-skins-2026-12-14.md §5, with this proposal as a separate dated note.
+- Also clarified in the same bullet: that light MAY come from small flat light pictures the game makes once per material
+  and colour, looked up by the direction each surface faces, and the surfaces MAY carry flat repeating detail pictures
+  the game makes (pits, grain, pores, moss, strands), with no dark outline round a volume. Still flat 2D pictures drawn
+  from one fixed viewpoint; no shader program, model file or 3D engine.
+- Not affected: III (Deterministic Simulation) and the rest of VII; levels, Home and navigation unchanged.
+- Status: APPROVED by the product owner on 2026-12-15 ("Да", in the session, after seeing the before / after sheets and
+  this wording described).
 - Templates and docs: CLAUDE.md (version, the "Flat 2D" invariant, the mini-games paragraph) updated; no spec template
   change.
 
@@ -172,7 +171,10 @@ Rationale: A long-run, relaxing puzzle keeps players through trust, not pressure
   three dimensions and draw them as simple shaded volumes: flat polygons worked out each frame from one fixed tilted
   viewpoint with no perspective, with no free camera, rotation or zoom, and no 3D engine, model file or scene. Their
   volumes' faces MAY carry the product owner's flat pictures, mapped onto each face or facet from the same viewpoint by a
-  2D affine map and lit in the same light as the volumes; a broken piece MAY be cut from the drawn picture of its item; the
+  2D affine map and lit in the same light as the volumes. That light MAY come from small flat light pictures the game makes
+  once per material and colour and looks up by the direction each surface faces, and the surfaces MAY carry flat
+  repeating detail pictures the game makes (pits, grain, pores, moss, strands), with no dark outline round a volume (the
+  product owner, 2026-12-15); a broken piece MAY be cut from the drawn picture of its item; the
   mini-game's page MAY show the product owner's flat background, table and pre-rendered hero frames (Twig with his
   slingshot). The player shoots by tapping a thing, never by pulling the band, and Twig's frames animate the shot. The
   levels, Home and the navigation screens keep the rules above (the product owner, 2026-12-14).
