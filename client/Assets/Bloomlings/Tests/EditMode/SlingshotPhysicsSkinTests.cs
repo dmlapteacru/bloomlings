@@ -236,7 +236,8 @@ namespace Bloomlings.Client.Tests
             var meshes = Commands(start).Where(c => c.Op == VolumeOp.Mesh).ToList();
             var textures = meshes.Select(m => m.Texture).Distinct().ToList();
             Assert.That(textures, Does.Contain(SlingshotPhysicsMatcaps.Picture(0)).And.Contain(SlingshotPhysicsMatcaps.Picture(1)), "pieces of the label and of the lid");
-            Assert.That(textures, Does.Contain(SlingshotPhysicsMatcaps.Shard()), "the glass as pastel shards");
+            Assert.That(textures.Any(t => SlingshotPhysicsMatcaps.Get(t).Key.StartsWith("mc/Shard/", StringComparison.Ordinal)), Is.True, "the glass as shards of its own colour");
+            Assert.That(textures, Does.Not.Contain(SlingshotPhysicsMatcaps.Shard()), "never the chips' whole pastels on the big pieces");
             Assert.That(Commands(start).Any(c => c.Role == VolumeRole.Outline || c.Role == VolumeRole.Edge), Is.False, "no outline round a piece");
             foreach (VolumeCommand mesh in meshes.Where(m => SlingshotPhysicsMatcaps.Get(m.Texture).Picture >= 0))
             {

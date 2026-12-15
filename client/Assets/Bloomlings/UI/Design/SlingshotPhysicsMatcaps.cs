@@ -433,8 +433,14 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The light picture of a broken jar's glass (<see cref="VolumeFamily.Shard"/>): iridescent pastels by facing.</summary>
+        /// <summary>The light picture of broken glass chips (<see cref="VolumeFamily.Shard"/>): iridescent pastels by facing.</summary>
         public static int Shard() => Matcap(VolumeFamily.Shard, C.MinigameShardLilac);
+
+        /// <summary>
+        /// The light picture of a broken jar's big pieces: its own glass (<paramref name="glass"/>, the jam's colour through it)
+        /// with at most a quarter of the pastels by facing, so a red jar's pieces stay red.
+        /// </summary>
+        public static int Shard(Rgba glass) => Matcap(VolumeFamily.Shard, glass.WithAlpha(1f));
 
         // ---- The light ----
 
@@ -472,7 +478,14 @@ namespace Bloomlings.Client.UI.Design
             VolumeFamilyLight f = VolumeFamilyLight.Of(family);
             if (family == VolumeFamily.Shard)
             {
-                Pastel(nx, ny, nz, out ar, out ag, out ab);
+                // The chips' own lilac takes the pastels whole; a jar's glass keeps its colour with a quarter of them.
+                Rgba lilac = C.MinigameShardLilac;
+                bool chips = B8(ar) == lilac.R && B8(ag) == lilac.G && B8(ab) == lilac.B;
+                Pastel(nx, ny, nz, out float pr, out float pg, out float pb);
+                float k = chips ? 1f : 0.25f;
+                ar += (pr - ar) * k;
+                ag += (pg - ag) * k;
+                ab += (pb - ab) * k;
             }
 
             float ndl = (nx * LX) + (ny * LY) + (nz * LZ);

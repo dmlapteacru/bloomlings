@@ -1,5 +1,6 @@
 using System;
 using Bloomlings.Client.Meta.MiniGames;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Client.UI.Design
 {
@@ -7,8 +8,9 @@ namespace Bloomlings.Client.UI.Design
     /// A pictured item's break in Slingshot+ (the skins plan's P4, the owner's pilot on the jars of 2026-12-14; the new look of
     /// 2026-12-15): the item as it was drawn at the break is cut into pieces on the page, each piece carrying its part of every
     /// mesh the item was drawn with (its light, its label and lid pictures with their light, its decorations), so the shards
-    /// show the label and the lid they were cut from; the glass itself turns to iridescent pastel shards
-    /// (<see cref="VolumeFamily.Shard"/>) with a thin white edge where the light catches them, and no outline. No snapshot and no
+    /// show the label and the lid they were cut from; the glass itself turns to shards of its own colour with a touch of
+    /// iridescence (<see cref="VolumeFamily.Shard"/>, <see cref="SlingshotPhysicsMatcaps.Shard(Rgba)"/>), each piece with a thin
+    /// white edge where the light catches it and a pixel-wide border in the glass's own hue (never a dark outline). No snapshot and no
     /// drawing off the page: a piece is drawn with the same indexed triangles of the same pictures (<see cref="VolumeOp.Mesh"/>),
     /// so it works the same on every painter.
     /// <list type="bullet">
@@ -29,6 +31,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The white glint along a piece's lit edges (cells: about a pixel and a half on a phone).</summary>
         public const float GlintWidth = 0.012f;
+
+        /// <summary>A piece's anti-aliased border in the glass's own hue (cells, about a pixel on a phone).</summary>
+        public const float BorderWidth = 0.008f;
 
         private const int MaxCell = 32;
 
@@ -54,6 +59,8 @@ namespace Bloomlings.Client.UI.Design
         private double[] _hullKeys = new double[256];
         private int _seed;
         private PhysicsItemKind _kind;
+        private Rgba _tint = C.MinigameShardLilac;
+        private VolumeItem _shown;
         private float _cu, _cv;
 
         public VolumeShards(IVolumeLook look)
@@ -96,6 +103,8 @@ namespace Bloomlings.Client.UI.Design
             (_cu, _cv, _) = PhysicsView.Project(item.X, item.Y, item.Z);
             _renderer.Begin();
             VolumeItem shown = item.With(item.Damage, item.Struck, 0f, 1f);
+            _shown = shown;
+            _tint = _look.Skin(shown, 0).Side;
             _renderer.Add(shown);
             VolumeDrawList drawn = _renderer.Build();
             if (!Hull(drawn))
@@ -192,6 +201,26 @@ namespace Bloomlings.Client.UI.Design
                 if (count > 0)
                 {
                     _list.Add(new VolumeCommand(VolumeOp.Mesh, source.Role, source.Face, 0, 0, source.Part, first, count, 0f, 0f, Rgba.White, source.Texture, indexFirst, count, true));
+                }
+            }
+
+            // Each piece's border in the glass's own hue, a pixel wide (the painters smooth strokes, never the triangles' edges).
+            Rgba border = SlingshotPhysicsMatcaps.Tone(_tint, 0.92f, 0.04f);
+            for (int i = 0; i < Count; i++)
+            {
+                if (alpha[i] > 0)
+                {
+                    ref Piece piece = ref _pieces[i];
+                    int first = -1;
+                    for (int k = 0; k < piece.CellCount; k++)
+                    {
+                        int at = (piece.CellFirst + k) * 2;
+                        Move(piece, _cells[at], _cells[at + 1], cos[i], sin[i], ou[i], ov[i], out float u, out float v);
+                        int index = _list.Point(u, v);
+                        first = first < 0 ? index : first;
+                    }
+
+                    _list.Add(new VolumeCommand(VolumeOp.Stroke, VolumeRole.Base, -1, 0, 0, 0, first, piece.CellCount, BorderWidth, 0f, border.WithAlpha(0.7f * alpha[i] / 255f)));
                 }
             }
 
@@ -508,7 +537,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 VolumeTexture made = SlingshotPhysicsMatcaps.Get(command.Texture);
                 tiles = Math.Max(1, made.Width / Math.Max(1, made.Height));
-                texture = SlingshotPhysicsMatcaps.Shard();
+                texture = SlingshotPhysicsMatcaps.Shard(_look.Skin(_shown, command.Part).Side);
             }
 
             ref Source source = ref _sources[_sourceCount++];
