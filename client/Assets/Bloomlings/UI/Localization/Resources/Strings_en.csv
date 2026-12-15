@@ -50,6 +50,11 @@ offer.off,OFF
 offer.minus,−{0}%
 offer.times,×{0}
 offer.later,Maybe later
+dev.offer_look,Look {0}/{1}: {2}  >
+dev.offer_look.framed,Framed
+dev.offer_look.fullart,Full picture
+dev.offer_look.fullartlight,Full picture · light rim
+dev.offer_look.frameless,No outer card
 locked.message,Available from level {0}
 locked.hint,Keep playing to unlock it!
 settings.title,Settings

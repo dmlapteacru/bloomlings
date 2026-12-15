@@ -18,7 +18,7 @@ namespace Bloomlings.Playtest.Design
     /// as the Store's real-money tiles do (the game's port asks the purchase confirmation first, spec 005 FR-040, then the
     /// store).
     /// </summary>
-    public static class OfferCards
+    public static partial class OfferCards
     {
         /// <summary>
         /// The card's colours: the buttons' orange, saturated as the owner's mockup (the owner, 2026-12-12: "the outer card's
@@ -34,6 +34,12 @@ namespace Bloomlings.Playtest.Design
             OfferPack? pack = app.OfferShown;
             if (pack == null)
             {
+                return;
+            }
+
+            if (pack.Style != OfferStyle.Framed)
+            {
+                DrawStyled(p, app, since, pack);
                 return;
             }
 
@@ -64,7 +70,7 @@ namespace Bloomlings.Playtest.Design
                 Purchase(p, app, r.Boxes[i], pack.Purchases[i], lit: r.Boxes.Count > 1 && i == r.Boxes.Count - 1);
             }
 
-            Banner(p, r, PlaytestText.T(pack.TitleKey));
+            Banner(p, r.Banner, r.Title, PlaytestText.T(pack.TitleKey));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
             p.PopTransform();
 
@@ -81,6 +87,8 @@ namespace Bloomlings.Playtest.Design
             {
                 Kit.Toast(p, new Box(safe.Left, r.Card.Bottom - p.U(140f), safe.Right, r.Card.Bottom + p.U(10f)), toast);
             }
+
+            DevSwitch(p, app, safe);
         }
 
         /// <summary>
@@ -109,16 +117,16 @@ namespace Bloomlings.Playtest.Design
         /// The title over the card's top edge on the owner's sign (the wooden plank with pink ribbons, leaves and flowers),
         /// in the popups' title letters; without it on the game's own wooden title sign (<c>Kit.WoodSign</c>).
         /// </summary>
-        private static void Banner(IPainter p, OfferPageRegions r, string title)
+        private static void Banner(IPainter p, Box banner, Box titleBox, string title)
         {
             p.Mark("ui.offer.banner");
-            if (Kit.OwnerPicture(p, PainterBase.DecorPrefix + OfferLook.SignPicture, r.Banner))
+            if (Kit.OwnerPicture(p, PainterBase.DecorPrefix + OfferLook.SignPicture, banner))
             {
-                ArchedText(p, title, r.Title, r.Banner.Width * OfferLook.SignArch, NavigationSkin.TitleLetters);
+                ArchedText(p, title, titleBox, banner.Width * OfferLook.SignArch, NavigationSkin.TitleLetters);
                 return;
             }
 
-            Kit.WoodSign(p, r.Title.Inset(-r.Title.Width * 0.08f, 0f), title, PopupDesign.Title, SignDecor.Ivy);
+            Kit.WoodSign(p, titleBox.Inset(-titleBox.Width * 0.08f, 0f), title, PopupDesign.Title, SignDecor.Ivy);
         }
 
         /// <summary>

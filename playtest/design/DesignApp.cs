@@ -1291,7 +1291,48 @@ namespace Bloomlings.Playtest.Design
         {
             OfferShown = pack;
             OfferEnds = ends;
+            int style = Math.Max(0, IndexOf(OfferCatalog.Styles, pack.Style));
+            int index = 0;
+            for (int i = 0; i < OfferCatalog.Packs.Count; i++)
+            {
+                if (OfferCatalog.Packs[i].Id == pack.Id)
+                {
+                    index = i;
+                }
+            }
+
+            OfferLookIndex = (style * OfferCatalog.Packs.Count) + index;
             OpenOverlay(Overlay.Offer);
+        }
+
+        private static int IndexOf(IReadOnlyList<OfferStyle> list, OfferStyle style)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] == style)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>
+        /// Whether the offer popup shows the playtest's switch through its looks (the owner's word of 2026-12-15, "so we can
+        /// later choose among them"): on in the APK, off in the preview but for its own frame.
+        /// </summary>
+        public bool OfferLookSwitch { get; set; }
+
+        /// <summary>The look the open offer shows: both offers in every look in turn (<see cref="OfferCatalog.Styles"/>).</summary>
+        public int OfferLookIndex { get; private set; }
+
+        /// <summary>The switch's tap: the next offer and look (the offer with one purchase, then with two, look by look).</summary>
+        public void NextOfferLook()
+        {
+            int packs = OfferCatalog.Packs.Count;
+            OfferLookIndex = (OfferLookIndex + 1) % (OfferCatalog.Styles.Count * packs);
+            OfferShown = OfferCatalog.Styled(OfferCatalog.Packs[OfferLookIndex % packs], OfferCatalog.Styles[OfferLookIndex / packs]);
         }
 
         /// <summary>

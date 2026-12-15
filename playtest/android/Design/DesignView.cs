@@ -34,6 +34,7 @@ namespace Bloomlings.Playtest.Droid
             // set is empty and only the round packs are played.
             _app = new DesignApp(context.FilesDir!.AbsolutePath, PlaytestContent.Load(), output, rounds: PlaytestContent.LoadRounds(), events: EventPack.Read(PlaytestContent.ReadEventFile));
             output.App = _app;
+            _app.OfferLookSwitch = true;
             long checkedNetworkAt = -1000;
             bool networkAvailable = false;
             _app.PurchaseNetworkAvailable = () =>

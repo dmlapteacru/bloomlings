@@ -66,6 +66,56 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.HomeToastText == PlaytestText.T("store.preview_status"), "a price tap says purchases are coming soon (the playtest has no store)");
                 Run(app, p, 0.5f);
             });
+
+            // The owner's word of 2026-12-15: more looks to choose from by the goal (frames 460–466).
+            void Look(SkiaPainter p, string data, OfferStyle style, string id)
+            {
+                DesignApp app = App(data, new DateTime(2027, 4, 12, 15, 35, 44));
+                RunTo(app, p, 0.5f);
+                OfferPack pack = OfferCatalog.Styled(OfferCatalog.Get(id)!, style);
+                app.OpenOffer(pack, new DateTime(2027, 4, 13));
+                Run(app, p, 0.6f);
+                Expect(app.OfferShown?.Style == style, "the popup shows its look");
+                Expect(Shows(p, PlaytestText.F("offer.ends_in", "08:24:16")), "the time left");
+                Expect(Shows(p, "$4.99") && Shows(p, NumberText.Group(2500)), "the price and the coins");
+                if (id == "bloom_deals")
+                {
+                    Expect(Shows(p, "$2.99") && Shows(p, NumberText.Group(1300)), "the smaller purchase too");
+                }
+
+                Expect(app.Back() && app.Overlays.Count == 0, "the system back closes it");
+                app.OpenOffer(pack, new DateTime(2027, 4, 13));
+                Run(app, p, 0.6f);
+            }
+
+            yield return new Fixture(460, "offer-full-single", "Offer look: the picture over the whole card in the orange frame, one purchase on a half-transparent panel", (p, data) => Look(p, data, OfferStyle.FullArt, "bloom_pack"));
+            yield return new Fixture(461, "offer-full-pair", "Offer look: the picture over the whole card in the orange frame, two purchases on half-transparent panels", (p, data) => Look(p, data, OfferStyle.FullArt, "bloom_deals"));
+            yield return new Fixture(462, "offer-light-single", "Offer look: the picture over the whole card in a thin cream rim, the title as a logo, one purchase", (p, data) => Look(p, data, OfferStyle.FullArtLight, "bloom_pack"));
+            yield return new Fixture(463, "offer-light-pair", "Offer look: the picture over the whole card in a thin cream rim, the title as a logo, two purchases", (p, data) => Look(p, data, OfferStyle.FullArtLight, "bloom_deals"));
+            yield return new Fixture(464, "offer-bare-single", "Offer look: no outer card, the logo and the picture over one purchase's own card", (p, data) => Look(p, data, OfferStyle.Frameless, "bloom_pack"));
+            yield return new Fixture(465, "offer-bare-pair", "Offer look: no outer card, the figure and the logo over two purchases' own cards", (p, data) => Look(p, data, OfferStyle.Frameless, "bloom_deals"));
+
+            yield return new Fixture(466, "offer-look-switch", "Offer looks: the playtest's switch under the popup turns through both offers in every look", (p, data) =>
+            {
+                DesignApp app = App(data, new DateTime(2027, 4, 12, 15, 35, 44));
+                app.OfferLookSwitch = true;
+                RunTo(app, p, 0.5f);
+                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "offer"));
+                Run(app, p, 0.6f);
+                Expect(app.OfferLookIndex == 0 && Shows(p, PlaytestText.F("dev.offer_look", 1, 8, PlaytestText.T("dev.offer_look.framed"))), "Bloom Pack opens as look 1 of 8, framed");
+                Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+                Box pill = OfferCards.DevSwitchBox(p, safe);
+                for (int i = 0; i < 6; i++)
+                {
+                    Tap(p, pill);
+                    Run(app, p, 0.1f);
+                }
+
+                Expect(app.OfferLookIndex == 6 && app.OfferShown?.Style == OfferStyle.Frameless && app.OfferShown.Purchases.Count == 1, "six taps on: Bloom Pack without an outer card");
+                Tap(p, pill);
+                Run(app, p, 0.6f);
+                Expect(app.OfferLookIndex == 7 && app.OfferShown?.Purchases.Count == 2, "then Bloom Deals in the same look");
+            });
         }
     }
 }

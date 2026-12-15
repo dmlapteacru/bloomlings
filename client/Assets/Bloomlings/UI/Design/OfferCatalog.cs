@@ -36,12 +36,15 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// An offer as the player sees it: its title (also the Home bubble's label), its picture (<c>Decor/offer-&lt;Art&gt;.png</c>
     /// in the popup, <c>Decor/bubble-offer-&lt;Art&gt;.png</c> on Home when the owner gives one) and one or two purchases.
-    /// One purchase is the owner's "Bloom Pack" popup, two the "Bloom Deals" one (the smaller at the left).
+    /// One purchase is the owner's "Bloom Pack" popup, two the "Bloom Deals" one (the smaller at the left). Its
+    /// <see cref="Style"/> picks the popup's look (the owner's word of 2026-12-15, "so we choose among them by the goal"):
+    /// a whole-picture popup draws <see cref="Scene"/> over the whole card, and <see cref="Figure"/> (a Decor picture)
+    /// stands in for the offer's own picture when given.
     /// </summary>
-    public sealed record OfferPack(string Id, string TitleKey, string Art, IReadOnlyList<OfferPurchase> Purchases)
+    public sealed record OfferPack(string Id, string TitleKey, string Art, IReadOnlyList<OfferPurchase> Purchases, OfferStyle Style = OfferStyle.Framed, string? Scene = null, string? Figure = null)
     {
-        /// <summary>The popup's picture (the owner's art standing on the sun's rays).</summary>
-        public string Picture => "offer-" + Art;
+        /// <summary>The popup's picture (the owner's art standing on the sun's rays), or its <see cref="Figure"/>.</summary>
+        public string Picture => Figure ?? "offer-" + Art;
 
         /// <summary>The Home bubble's own picture, if the owner gives one; else the popup's picture stands in.</summary>
         public string BubblePicture => "bubble-offer-" + Art;
@@ -122,6 +125,33 @@ namespace Bloomlings.Client.UI.Design
             Window("offer-2027-06-11", "bloom_deals", 2027, 6, 11, 13),
             new OfferEntry("offer-2027-07-30", "bloom_pack", new DateTime(2027, 7, 30), new DateTime(2027, 8, 1)),
         };
+
+        /// <summary>The popup's looks in turn (<see cref="OfferStyle"/>), for the owner's choice.</summary>
+        public static readonly IReadOnlyList<OfferStyle> Styles = new[] { OfferStyle.Framed, OfferStyle.FullArt, OfferStyle.FullArtLight, OfferStyle.Frameless };
+
+        /// <summary>
+        /// <paramref name="pack"/> in <paramref name="style"/> with the stand-in pictures until the owner draws the offer's
+        /// own (the owner's word of 2026-12-15): a whole-picture popup over the Scene Album's forest (one purchase, the four
+        /// heroes standing in it) or its hills (two, Drop in the chest); without an outer card, Drop in the chest over one
+        /// purchase, the four heroes beside two.
+        /// </summary>
+        public static OfferPack Styled(OfferPack pack, OfferStyle style)
+        {
+            bool single = pack.Purchases.Count <= 1;
+            switch (style)
+            {
+                case OfferStyle.FullArt:
+                case OfferStyle.FullArtLight:
+                    return pack with { Style = style, Scene = single ? "album/forest-background" : "album/airmail-background", Figure = single ? HeroesFigure : null };
+                case OfferStyle.Frameless:
+                    return pack with { Style = style, Scene = null, Figure = single ? null : HeroesFigure };
+                default:
+                    return pack with { Style = OfferStyle.Framed, Scene = null, Figure = null };
+            }
+        }
+
+        /// <summary>The four heroes together (the owner's Home picture of 2026-12-14), a stand-in figure.</summary>
+        public const string HeroesFigure = "home-heroes";
 
         /// <summary>How long a window lasts: Friday to Monday.</summary>
         public const int WindowDays = 4;

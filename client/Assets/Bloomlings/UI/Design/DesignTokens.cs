@@ -218,6 +218,26 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba ExplainerTapBottom = Rgba.FromHex("#B2B2CE");
             public static readonly Rgba ExplainerTapOutline = Rgba.FromHex("#0E3474");
 
+            /// <summary>
+            /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
+            /// 2026-12-15): a deep navy glass, a light sheen fading down from its top, in a soft white line.
+            /// </summary>
+            public static readonly Rgba OfferGlassTop = Rgba.FromHex("#8FA6E070");
+            public static readonly Rgba OfferGlass = Rgba.FromHex("#16204E94");
+            public static readonly Rgba OfferGlassLine = Rgba.FromHex("#FFFFFFA0");
+
+            /// <summary>The thin cream rim of a whole-picture popup (<see cref="OfferStyle.FullArtLight"/>): its face, its inner shade and its dark edge.</summary>
+            public static readonly Rgba OfferRimLight = Rgba.FromHex("#FFF3DC");
+            public static readonly Rgba OfferRimShade = Rgba.FromHex("#E2BC86");
+            public static readonly Rgba OfferRimEdge = Rgba.FromHex("#9A6A32");
+
+            /// <summary>An offer's logo: its first line gold, its second sky blue (each lighter at the top), in a deep navy outline.</summary>
+            public static readonly Rgba OfferLogoGoldTop = Rgba.FromHex("#FFF27A");
+            public static readonly Rgba OfferLogoGold = Rgba.FromHex("#FFB31E");
+            public static readonly Rgba OfferLogoBlueTop = Rgba.FromHex("#C8F6FF");
+            public static readonly Rgba OfferLogoBlue = Rgba.FromHex("#38A4F0");
+            public static readonly Rgba OfferLogoOutline = Rgba.FromHex("#1F2160");
+
             /// <summary>The floating buttons' label pill under the badge, a deeper sage that keeps its white letters legible.</summary>
             public static readonly Rgba PromoBadgeLabel = Rgba.FromHex("#6C8A62");
             public static readonly Rgba GardenLabelFillTop = Rgba.FromHex("#FFFFFF");
@@ -516,6 +536,17 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.explainer.tap_top"] = ExplainerTapTop,
                 ["ui.explainer.tap_bottom"] = ExplainerTapBottom,
                 ["ui.explainer.tap_outline"] = ExplainerTapOutline,
+                ["ui.offer.glass_top"] = OfferGlassTop,
+                ["ui.offer.glass"] = OfferGlass,
+                ["ui.offer.glass_line"] = OfferGlassLine,
+                ["ui.offer.rim_light"] = OfferRimLight,
+                ["ui.offer.rim_shade"] = OfferRimShade,
+                ["ui.offer.rim_edge"] = OfferRimEdge,
+                ["ui.offer.logo_gold_top"] = OfferLogoGoldTop,
+                ["ui.offer.logo_gold"] = OfferLogoGold,
+                ["ui.offer.logo_blue_top"] = OfferLogoBlueTop,
+                ["ui.offer.logo_blue"] = OfferLogoBlue,
+                ["ui.offer.logo_outline"] = OfferLogoOutline,
                 ["pod.mystery"] = PodMystery,
                 ["pod.mystery_mark"] = PodMysteryMark,
                 ["special.gate"] = SpecialGate,
