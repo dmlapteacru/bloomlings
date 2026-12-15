@@ -126,7 +126,10 @@ namespace Bloomlings.Client.UI.Design
             new OfferEntry("offer-2027-07-30", "bloom_pack", new DateTime(2027, 7, 30), new DateTime(2027, 8, 1)),
         };
 
-        /// <summary>The popup's looks in turn (<see cref="OfferStyle"/>), for the owner's choice.</summary>
+        /// <summary>
+        /// The popup's looks in turn (<see cref="OfferStyle"/>), all approved by the owner on 2026-12-15 ("all the popups are
+        /// great", kept to reuse by our goals): an offer takes one of them when it is made.
+        /// </summary>
         public static readonly IReadOnlyList<OfferStyle> Styles = new[] { OfferStyle.Framed, OfferStyle.FullArt, OfferStyle.FullArtLight, OfferStyle.Frameless };
 
         /// <summary>

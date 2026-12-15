@@ -307,7 +307,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   logo, the figure and each purchase its own small orange card with a light well, "Maybe later" under them); the coins show
   as a plain heap (`OfferStyleLook.CoinPicture`, `shop-coins-1…3`) with the count over its foot, the boosters in a grid with
   "×N". Until the owner draws an offer's own pictures the Scene Album's forest and hills and Home's four heroes stand in
-  (`OfferCatalog.Styled`); the live offers stay `Framed` until the owner picks. The APK's offer popup has the playtest's
+  (`OfferCatalog.Styled`). The owner approved all four looks on 2026-12-15 ("all the popups are great", kept in the repo to
+  reuse by our goals): they are a library, an offer takes its look when it is made (its `OfferPack`'s `Style`, `Scene`,
+  `Figure` in `OfferCatalog`); the two live offers stay `Framed` until the owner gives one another. The APK's offer popup has the playtest's
   switch at its foot ("Look N/8", `DesignApp.OfferLookSwitch`, `NextOfferLook`) through both offers in every look; preview
   frames 460–466. The owner's buttons of 2026-12-14 ("change the buttons", `tools/navigation/buttons_2026_12_14.py`): back and Settings
   are blue rounded squares (`Navigation/control-back-v4.png`, `control-settings-v4.png`), the Coins' plus a green round

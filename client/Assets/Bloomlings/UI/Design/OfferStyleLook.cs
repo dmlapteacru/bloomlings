@@ -7,7 +7,8 @@ namespace Bloomlings.Client.UI.Design
     /// How an offer's popup looks (the owner's word of 2026-12-15, after Squeeze Pop's sale popups: "a few more kinds of
     /// popups, so we can later choose among them by the goal": a picture over the whole popup with half-transparent panels
     /// holding the offer, and a popup with no outer card, only its one or two cards, a logo and a picture; one purchase or
-    /// two in each). An offer carries its style (<see cref="OfferPack.Style"/>).
+    /// two in each). An offer carries its style (<see cref="OfferPack.Style"/>). The owner approved all four on 2026-12-15
+    /// ("all the popups are great", kept to reuse by our goals): a library, each offer takes its look when it is made.
     /// </summary>
     public enum OfferStyle
     {
