@@ -34,7 +34,7 @@ namespace Bloomlings.Playtest.Preview
             var items = new List<VolumeItem>();
             foreach (PhysicsItem item in game.Items)
             {
-                items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsSkins.Design(item.Kind, item.Id)));
+                items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsSkins.Design(item.Kind, item.Id), id: item.Id));
             }
 
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
@@ -56,7 +56,7 @@ namespace Bloomlings.Playtest.Preview
                     foreach (VolumeItem item in items)
                     {
                         // Moving: every item turned a hair further on each frame, so nothing is drawn as the frame before.
-                        renderer.Add(moving ? new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation.After(PhysicsRotation.About(0f, 1f, 0f, ((f + 20) % 7) * 1e-3f)), item.Span, design: item.Design) : item);
+                        renderer.Add(moving ? new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation.After(PhysicsRotation.About(0f, 1f, 0f, ((f + 20) % 7) * 1e-3f)), item.Span, design: item.Design, id: item.Id, moving: true) : item);
                     }
 
                     list = renderer.Build();

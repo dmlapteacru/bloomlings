@@ -28,9 +28,12 @@ namespace Bloomlings.Client.Tests
         {
             public Action<VolumeBrush, VolumeItem, int>? Front { get; set; }
 
+            /// <summary>A detail picture over every surface (null: none).</summary>
+            public string? Detail { get; set; }
+
             public Rgba Shadow => C.GardenShadow;
 
-            public VolumeSkin Skin(in VolumeItem item, int part) => VolumeSkin.Of(VolumeFamily.Wood, C.WoodMid, C.WoodLight, C.WoodDark);
+            public VolumeSkin Skin(in VolumeItem item, int part) => VolumeSkin.Of(VolumeFamily.Wood, C.WoodMid, C.WoodLight, C.WoodDark, Detail);
 
             public void Decorate(VolumeBrush brush, in VolumeItem item, int part, VolumeLayer layer)
             {
@@ -81,7 +84,8 @@ namespace Bloomlings.Client.Tests
         {
             for (int i = 0; i < list.Count; i++)
             {
-                if (list[i].Item == item && list[i].Role != VolumeRole.Shadow)
+                // An item's shadows lie on what holds it, drawn with that (the table's top, the keg under it).
+                if (list[i].Item == item && list[i].Role != VolumeRole.Shadow && list[i].Role != VolumeRole.Contact)
                 {
                     return i;
                 }
@@ -590,19 +594,20 @@ namespace Bloomlings.Client.Tests
         public void ACachedBuild_IsTheBuildItCopies_AtRestAndMovedWithoutTurning()
         {
             VolumeItem[] stage = Sample().ToArray();
-            var cached = new VolumeRenderer(new PlainLook());
-            var fresh = new VolumeRenderer(new PlainLook()) { Caches = false };
-            (float[] Points, (VolumeOp, VolumeRole, int, int, int, int, int, int, Rgba)[] Commands) Build(VolumeRenderer r, float shift)
+            var cached = new VolumeRenderer(new PlainLook { Detail = "grain" });
+            var fresh = new VolumeRenderer(new PlainLook { Detail = "grain" }) { Caches = false };
+            (float[] Points, float[] Texels, (VolumeOp, VolumeRole, int, int, int, int, int, int, Rgba)[] Commands) Build(VolumeRenderer r, float shift)
             {
                 r.Begin();
                 AddTable(r);
                 foreach (VolumeItem item in stage)
                 {
-                    r.Add(new VolumeItem(item.Kind, item.X + shift, item.Y, item.Z, item.Rotation, item.Span, item.Damage, item.Struck, item.Flash, item.Alpha, item.Design));
+                    // Moved along all three axes (falling, sliding toward the viewer), never turned.
+                    r.Add(new VolumeItem(item.Kind, item.X + shift, item.Y + (0.6f * shift), item.Z - (0.8f * shift), item.Rotation, item.Span, item.Damage, item.Struck, item.Flash, item.Alpha, item.Design, item.Id));
                 }
 
                 VolumeDrawList list = r.Build();
-                return (list.Points.Take(list.PointCount * 2).ToArray(), Commands(list).Select(c => (c.Op, c.Role, c.Item, c.Part, c.First, c.Count, c.IndexFirst, c.IndexCount, c.Color)).ToArray());
+                return (list.Points.Take(list.PointCount * 2).ToArray(), list.Texels.Take(list.PointCount * 2).ToArray(), Commands(list).Select(c => (c.Op, c.Role, c.Item, c.Part, c.First, c.Count, c.IndexFirst, c.IndexCount, c.Color)).ToArray());
             }
 
             Build(cached, 0f);
@@ -619,6 +624,7 @@ namespace Bloomlings.Client.Tests
             for (int i = 0; i < moved.Points.Length; i++)
             {
                 Assert.That(moved.Points[i], Is.EqualTo(movedBuilt.Points[i]).Within(1e-4f), "point " + (i / 2));
+                Assert.That(moved.Texels[i], Is.EqualTo(movedBuilt.Texels[i]).Within(1e-4f), "texel " + (i / 2));
             }
         }
 
@@ -728,6 +734,93 @@ namespace Bloomlings.Client.Tests
 #else
             Assert.Ignore("measured where the runtime counts a thread's allocations (the .NET client check)");
 #endif
+        }
+
+        [Test]
+        public void AContactShadow_LiesOnlyUnderAnItemAtRest_StraightAfterWhatHoldsIt()
+        {
+            (_, float crateH, _) = PhysicsVolumes.Size(PhysicsItemKind.Crate);
+            var crate = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, Mid, 0f);
+            var can = VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, Mid, 0f, crateH);
+            VolumeDrawList resting = Draw(new[] { crate, can });
+            var commands = Commands(resting).ToList();
+            int contact = commands.FindIndex(c => c.Role == VolumeRole.Contact);
+            Assert.That(contact, Is.GreaterThan(commands.FindLastIndex(c => c.Item == 0)), "on the crate's top, after the crate");
+            Assert.That(contact, Is.LessThan(FirstOf(resting, 1)), "under the can");
+            Assert.That(commands[contact].Item, Is.EqualTo(1));
+
+            var moving = new VolumeItem(can.Kind, can.X, can.Y, can.Z, can.Rotation, moving: true);
+            Assert.That(Commands(Draw(new[] { crate, moving })).Any(c => c.Role == VolumeRole.Contact), Is.False, "nothing in the air under a falling can");
+
+            // Its foot's middle past the crate's top (only its rim over it): no shadow floating beside the crate.
+            (float crateW, _, _) = PhysicsVolumes.Size(PhysicsItemKind.Crate);
+            var over = VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, Mid + (crateW / 2f) + 0.12f, 0f, crateH);
+            Assert.That(Commands(Draw(new[] { crate, over })).Any(c => c.Role == VolumeRole.Contact), Is.False);
+        }
+
+        [Test]
+        public void AContactShadow_OnAFlatTop_StaysOnThatTop()
+        {
+            (float crateW, float crateH, float crateD) = PhysicsVolumes.Size(PhysicsItemKind.Crate);
+            var crate = new VolumeItem(PhysicsItemKind.Crate, Mid, crateH / 2f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.6f));
+            var can = VolumeItem.Resting(PhysicsItemKind.Can, PhysicsPose.Upright, Mid + 0.12f, 0.05f, crateH);
+            VolumeDrawList list = Draw(new[] { crate, can });
+            VolumeCommand contact = Commands(list).Single(c => c.Role == VolumeRole.Contact);
+            var turn = PhysicsRotation.About(0f, 1f, 0f, -0.6f);
+            for (int i = 0; i < contact.Count; i++)
+            {
+                // Back from the page to the top's plane (y = the crate's height), then into the crate's frame.
+                float u = list.Points[(contact.First + i) * 2], v = list.Points[((contact.First + i) * 2) + 1];
+                float z = (v - (crateH * (float)Math.Cos(PhysicsView.Pitch))) / (float)Math.Sin(PhysicsView.Pitch);
+                (float x, _, float lz) = turn.Rotate(u - Mid, 0f, z);
+                Assert.That(Math.Abs(x), Is.LessThanOrEqualTo((crateW / 2f) + 0.01f));
+                Assert.That(Math.Abs(lz), Is.LessThanOrEqualTo((crateD / 2f) + 0.01f));
+            }
+        }
+
+        [Test]
+        public void AKegOnKegs_GetsASoftTouchOnEach_NotAFlatShadow()
+        {
+            (float w, float h, _) = PhysicsVolumes.Posed(PhysicsItemKind.Keg, PhysicsPose.LyingZ);
+            PhysicsRotation lying = PhysicsRotation.Of(PhysicsPose.LyingZ);
+            var items = new[]
+            {
+                new VolumeItem(PhysicsItemKind.Keg, Mid - (w / 2f), h / 2f, 0f, lying),
+                new VolumeItem(PhysicsItemKind.Keg, Mid + (w / 2f), h / 2f, 0f, lying),
+                new VolumeItem(PhysicsItemKind.Keg, Mid, (h / 2f) + (h * 0.866f), 0f, lying),
+            };
+            var commands = Commands(Draw(items)).ToList();
+            var contacts = commands.Select((c, i) => (c, i)).Where(x => x.c.Role == VolumeRole.Contact).ToList();
+            Assert.That(contacts.Count, Is.EqualTo(2), "one on each keg under it");
+            foreach ((VolumeCommand c, int at) in contacts)
+            {
+                Assert.That(c.Item, Is.EqualTo(2));
+                Assert.That(commands[at - 1].Item, Is.Not.EqualTo(2), "drawn with the keg it lies on");
+                float minU = float.MaxValue, maxU = float.MinValue;
+                VolumeDrawList list = Draw(items);
+                for (int i = 0; i < c.Count; i++)
+                {
+                    minU = Math.Min(minU, list.Points[(c.First + i) * 2]);
+                    maxU = Math.Max(maxU, list.Points[(c.First + i) * 2]);
+                }
+
+                Assert.That(maxU - minU, Is.LessThan(0.4f), "a small touch, not the keg's whole width");
+            }
+        }
+
+        [Test]
+        public void AnItemsDetail_KeepsItsPlace_WhenAnotherBeforeItIsGone()
+        {
+            var look = new PlainLook { Detail = "grain" };
+            var jar = VolumeItem.Resting(PhysicsItemKind.Jar, PhysicsPose.Upright, Mid - 1.5f, 0f, id: 3);
+            var crate = VolumeItem.Resting(PhysicsItemKind.Crate, PhysicsPose.Upright, Mid + 1f, 0f, id: 9);
+            float[] Texels(VolumeDrawList list, int item)
+            {
+                VolumeCommand detail = Commands(list).First(c => c.Role == VolumeRole.Detail && c.Item == item);
+                return Enumerable.Range(detail.First * 2, detail.Count * 2).Select(i => list.Texels[i]).ToArray();
+            }
+
+            Assert.That(Texels(Draw(new[] { crate }, look), 0), Is.EqualTo(Texels(Draw(new[] { jar, crate }, look), 1)), "the crate's grain stays put when the jar before it pops");
         }
 
         /// <summary>A sample stage: mossy posts and slabs framing jars, a pyramid of kegs on top, a crate, a can and a boot in front.</summary>

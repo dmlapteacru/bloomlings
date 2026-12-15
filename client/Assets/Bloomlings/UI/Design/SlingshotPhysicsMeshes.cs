@@ -84,6 +84,9 @@ namespace Bloomlings.Client.UI.Design
 
         public int Item => _node.Item;
 
+        /// <summary>The item's stable seed (<see cref="VolumeItem.Id"/>, else its place in the order added): a look's per-piece variety.</summary>
+        public int Seed => _node.Seed;
+
         public float Radius(float y)
         {
             if (_node.Shape != PhysicsPartShape.Frustum)
@@ -672,8 +675,10 @@ namespace Bloomlings.Client.UI.Design
 
             // A hair of the page position in the texel keeps a strip of one normal from a degenerate picture triangle (Skia's
             // raster skips those).
+            // Relative to the solid's middle on the page (both page coordinates), so a solid moved without turning keeps its texels.
             const float D = SlingshotPhysicsMatcaps.Disc;
-            return ((tile + 0.5f + (D * nx) + (0.0015f * (_pu[v] - _node.Cx))) / tiles, 0.5f - (D * ny) + (0.0015f * (_pv[v] - _node.Cy)));
+            (float cu, float cv) = Centre();
+            return ((tile + 0.5f + (D * nx) + (0.0015f * (_pu[v] - cu))) / tiles, 0.5f - (D * ny) + (0.0015f * (_pv[v] - cv)));
         }
 
         private bool _feathered;
@@ -873,7 +878,8 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
-            uint h = (uint)((_node.Item + 7) * 7919) ^ (uint)((_node.Part + 3) * 104729) ^ (uint)(_node.Tag * 31);
+            // Seeded by the piece's stable id, never its place in the order added: its surface keeps still when another pops.
+            uint h = (uint)((_node.Seed + 7) * 7919) ^ (uint)((_node.Part + 3) * 104729) ^ (uint)(_node.Tag * 31);
             h = (h ^ (h >> 13)) * 1274126177u;
             float offS = ((h >> 8) & 0xFF) / 255f, offT = ((h >> 16) & 0xFF) / 255f;
             RemapRoom();
@@ -2780,7 +2786,8 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// The renderer's memory of each solid's output last frame (its points, picture coordinates, alphas, triangles and commands):
     /// a solid whose inputs are exactly last frame's (a resting item, the table), or that only moved without turning (falling,
-    /// sliding: the same drawing shifted on the page, the view being a parallel projection), is copied into the new list, moved
+    /// sliding: the same drawing shifted on the page, the view being a parallel projection; a fresh build there may differ by
+    /// float rounding only, a rock's culled facet or a hull point that bends the silhouette by less than a pixel), is copied into the new list, moved
     /// to its new place in the order, instead of being built again. Keyed by the solid's place in the order added; its arrays grow once and
     /// are reused, so a settled frame allocates nothing.
     /// </summary>
@@ -2845,12 +2852,12 @@ namespace Bloomlings.Client.UI.Design
             a.Shape == b.Shape
             && a.Ax == b.Ax && a.Ay == b.Ay && a.Az == b.Az && a.Bx == b.Bx && a.By == b.By && a.Bz == b.Bz && a.Wx == b.Wx && a.Wy == b.Wy && a.Wz == b.Wz
             && a.Hx == b.Hx && a.Hy == b.Hy && a.Hz == b.Hz && a.Foot == b.Foot
-            && a.Item == b.Item && a.Part == b.Part && a.Tag == b.Tag && a.Shadow == b.Shadow && a.Alpha == b.Alpha && a.Flash == b.Flash
+            && a.Item == b.Item && a.Seed == b.Seed && a.Part == b.Part && a.Tag == b.Tag && a.Shadow == b.Shadow && a.Alpha == b.Alpha && a.Flash == b.Flash
             && a.Ghost == b.Ghost && a.Skin.Same(b.Skin) && a.Pictures.Same(b.Pictures);
 
         private static bool Same(in VolumeItem a, in VolumeItem b) =>
             a.Kind == b.Kind && a.Rotation.X == b.Rotation.X && a.Rotation.Y == b.Rotation.Y
             && a.Rotation.Z == b.Rotation.Z && a.Rotation.W == b.Rotation.W && a.Span == b.Span && a.Damage == b.Damage && a.Struck == b.Struck
-            && a.Flash == b.Flash && a.Alpha == b.Alpha && a.Design == b.Design;
+            && a.Flash == b.Flash && a.Alpha == b.Alpha && a.Design == b.Design && a.Id == b.Id;
     }
 }

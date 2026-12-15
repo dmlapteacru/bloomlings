@@ -9,13 +9,16 @@ namespace Bloomlings.Client.UI.Design
     /// "volumetric shapes" of 2026-12-14): its kind, its span (a plank's or a slab's width; 0 for the others), the middle of
     /// its box in world cells (<see cref="PhysicsView"/>), its turn, the hits it took (a cracking item shows its crack after
     /// the first), how often the acorn struck it (tin's dents, rubber's squash line), its flash after a hit (0–1), its
-    /// alpha, and which of its kind's designs it wears (the owner's pictures on it, <see cref="IVolumePictures"/>; 0 the
-    /// look's own).
+    /// alpha, which of its kind's designs it wears (the owner's pictures on it, <see cref="IVolumePictures"/>; 0 the
+    /// look's own), its stable id (the physics' piece id: its surface's detail and its marks keep their place whatever else
+    /// pops; −1 its place in the order added) and whether it is moving (a moving item casts no contact shadow).
     /// </summary>
     public readonly struct VolumeItem
     {
-        public VolumeItem(PhysicsItemKind kind, float x, float y, float z, PhysicsRotation rotation, float span = 0f, int damage = 0, int struck = 0, float flash = 0f, float alpha = 1f, int design = 0)
+        public VolumeItem(PhysicsItemKind kind, float x, float y, float z, PhysicsRotation rotation, float span = 0f, int damage = 0, int struck = 0, float flash = 0f, float alpha = 1f, int design = 0, int id = -1, bool moving = false)
         {
+            Id = id;
+            Moving = moving;
             Design = design;
             Kind = kind;
             X = x;
@@ -52,19 +55,25 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Which of its kind's designs it wears (0 the look's own): the same piece keeps its design however it turns.</summary>
         public int Design { get; }
 
+        /// <summary>The piece's stable id (the physics' <c>PhysicsItem.Id</c>), or −1: then its place in the order added stands in.</summary>
+        public int Id { get; }
+
+        /// <summary>Whether it is moving (falling, tumbling, sliding): only an item at rest casts a contact shadow on what holds it.</summary>
+        public bool Moving { get; }
+
         /// <summary>An item set down in a stage pose, its foot on a surface at height <paramref name="floor"/>, its middle at (x, z).</summary>
-        public static VolumeItem Resting(PhysicsItemKind kind, PhysicsPose pose, float x, float z, float floor = 0f, float span = 0f, int design = 0)
+        public static VolumeItem Resting(PhysicsItemKind kind, PhysicsPose pose, float x, float z, float floor = 0f, float span = 0f, int design = 0, int id = -1)
         {
             (_, float height, _) = PhysicsVolumes.Posed(kind, pose, span);
-            return new VolumeItem(kind, x, floor + (height / 2f), z, PhysicsRotation.Of(pose), span, design: design);
+            return new VolumeItem(kind, x, floor + (height / 2f), z, PhysicsRotation.Of(pose), span, design: design, id: id);
         }
 
         /// <summary>The same item with another damage, strike count, flash and alpha.</summary>
         public VolumeItem With(int damage, int struck, float flash, float alpha = 1f) =>
-            new VolumeItem(Kind, X, Y, Z, Rotation, Span, damage, struck, flash, alpha, Design);
+            new VolumeItem(Kind, X, Y, Z, Rotation, Span, damage, struck, flash, alpha, Design, Id, Moving);
 
         /// <summary>The same item in another of its kind's designs.</summary>
-        public VolumeItem Wearing(int design) => new VolumeItem(Kind, X, Y, Z, Rotation, Span, Damage, Struck, Flash, Alpha, design);
+        public VolumeItem Wearing(int design) => new VolumeItem(Kind, X, Y, Z, Rotation, Span, Damage, Struck, Flash, Alpha, design, Id, Moving);
     }
 
     /// <summary>
@@ -346,7 +355,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A detail picture over a body (pits, grain) in its surface cells.</summary>
         Detail,
 
-        /// <summary>A soft contact shadow at an item's foot on what it stands on.</summary>
+        /// <summary>A soft contact shadow of an item at rest on what holds it (drawn right after that solid): round its foot on a flat top, a small touch on a round one.</summary>
         Contact,
 
         /// <summary>The edge's darker run on the side away from the light, and the edge of a region in another colour (a ball's yellow half).</summary>
@@ -841,6 +850,7 @@ namespace Bloomlings.Client.UI.Design
                 ref Node node = ref NewNode();
                 Place(ref node, parts[p], item.X, item.Y, item.Z, item.Rotation);
                 node.Item = ItemCount;
+                node.Seed = item.Id >= 0 ? item.Id : ItemCount;
                 node.Part = p;
                 node.Tag = -1;
                 node.Shadow = VolumeShadow.Casts;
@@ -865,6 +875,7 @@ namespace Bloomlings.Client.UI.Design
             ref Node node = ref NewNode();
             Place(ref node, parts[0], item.X, item.Y, item.Z, item.Rotation);
             node.Item = -1;
+            node.Seed = -1;
             node.Part = -1;
             node.Tag = tag;
             node.Shadow = VolumeShadow.None;
@@ -914,6 +925,7 @@ namespace Bloomlings.Client.UI.Design
             ref Node node = ref NewNode();
             node.Set(solid.Shape, solid.X, solid.Y, solid.Z, solid.Width, solid.Height, solid.Depth, solid.Foot, solid.Rotation);
             node.Item = -1;
+            node.Seed = -1;
             node.Part = SolidCount;
             node.Tag = solid.Tag;
             node.Shadow = solid.Shadow;
@@ -960,6 +972,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Sort(n);
+            Supports();
             for (int k = 0; k < n; k++)
             {
                 int index = _order[k];
@@ -971,11 +984,6 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 _list.Note(node.Item, node.Item >= 0 ? (int)_items[node.Item].Kind : 0, node.Tag);
-                if (node.Item >= 0 && node.Part == 0)
-                {
-                    Contact(node.Item, k);
-                }
-
                 if (Caches && _cache.Replay(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, k))
                 {
                     Reused++;
@@ -993,6 +1001,15 @@ namespace Bloomlings.Client.UI.Design
                 if ((node.Shadow & VolumeShadow.Catches) != 0)
                 {
                     Shadows(ref node, k);
+                }
+
+                // The contact shadows on this solid of the items resting on it, straight after it (never over what is farther).
+                for (int c = 0; c < _contactCount; c++)
+                {
+                    if (_contacts[c].Support == index)
+                    {
+                        ContactShadow(in _contacts[c], k);
+                    }
                 }
             }
 
@@ -1459,50 +1476,313 @@ namespace Bloomlings.Client.UI.Design
             return values;
         }
 
-        /// <summary>
-        /// A soft contact shadow under an item resting on another solid (not the table, whose top catches the blob shadows; the
-        /// owner's reference: ×0.77 fading over 0.07 cells round the foot): drawn just before the item on what it stands on,
-        /// clamped to that solid's top.
-        /// </summary>
-        private void Contact(int item, int order)
+        /// <summary>One item at rest touching a solid of another under it: where, and how its contact shadow is drawn.</summary>
+        private struct Touching
         {
-            int at = item * 6;
-            float x0 = _itemBounds[at], x1 = _itemBounds[at + 1], y0 = _itemBounds[at + 2], z0 = _itemBounds[at + 4], z1 = _itemBounds[at + 5];
-            float alpha = _items[item].Alpha;
-            if (alpha <= 0.05f)
-            {
-                return;
-            }
+            public int Support, Item, Up;
+            public bool Round;
+            public float X, Y, Z, Rx, Rz, Du, Dv;
+        }
 
-            float left = 0f, right = 0f, front = 0f, back = 0f;
-            bool held = false;
-            for (int i = 0; i < NodeCount && !held; i++)
+        private Touching[] _contacts = new Touching[32];
+        private int _contactCount;
+
+        /// <summary>
+        /// Finds what each item at rest stands on (the owner's reference: a gentle darkening wherever things meet): a solid of
+        /// another item with a flat top turned up (a box's face, a standing round part's cap) whose top the item's foot middle is
+        /// over, touching it; or a round solid (a lying keg, a stone, a ball) the item touches from above. A moving item casts
+        /// none (it would float in the air), nor does a fading one.
+        /// </summary>
+        private void Supports()
+        {
+            _contactCount = 0;
+            for (int item = 0; item < ItemCount; item++)
             {
-                ref Node other = ref _nodes[i];
-                if (other.Item == item || other.Ghost || (other.Shadow & VolumeShadow.Catches) != 0)
+                VolumeItem it = _items[item];
+                if (it.Moving || it.Alpha <= 0.05f)
                 {
                     continue;
                 }
 
-                other.Extent(0f, 1f, 0f, out _, out float top);
-                other.Extent(1f, 0f, 0f, out left, out right);
-                other.Extent(0f, 0f, 1f, out front, out back);
-                held = Math.Abs(top - y0) < 0.08f && right > x0 + 0.05f && left < x1 - 0.05f && back > z0 && front < z1;
+                int at = item * 6;
+                float x0 = _itemBounds[at], x1 = _itemBounds[at + 1], y0 = _itemBounds[at + 2], y1 = _itemBounds[at + 3], z0 = _itemBounds[at + 4], z1 = _itemBounds[at + 5];
+                float cx = (x0 + x1) / 2f, cy = (y0 + y1) / 2f, cz = (z0 + z1) / 2f;
+                int flat = -1, up = 0;
+                float flatTop = float.MinValue;
+                for (int i = 0; i < NodeCount; i++)
+                {
+                    ref Node other = ref _nodes[i];
+                    if (other.Item < 0 || other.Item == item || other.Ghost || other.Alpha <= 0.05f)
+                    {
+                        continue;
+                    }
+
+                    if (FlatTop(ref other, out int axis, out float top))
+                    {
+                        if (Math.Abs(top - y0) < 0.06f && top > flatTop && OverTop(ref other, axis, cx, cz))
+                        {
+                            flat = i;
+                            up = axis;
+                            flatTop = top;
+                        }
+
+                        continue;
+                    }
+
+                    if (other.Shape == PhysicsPartShape.Box || other.Shape == PhysicsPartShape.Roof)
+                    {
+                        continue;
+                    }
+
+                    // A round solid under it: the touch on the line from its middle (across its axis for a lying round part).
+                    float dx = cx - other.Cx, dy = cy - other.Cy, dz = cz - other.Cz;
+                    float along = 0f;
+                    if (other.Shape == PhysicsPartShape.Cylinder || other.Shape == PhysicsPartShape.Frustum)
+                    {
+                        float middle = (dx * other.Bx) + (dy * other.By) + (dz * other.Bz);
+                        dx -= middle * other.Bx;
+                        dy -= middle * other.By;
+                        dz -= middle * other.Bz;
+
+                        // The touch runs along the round part's axis where both are: seen at its end toward the viewer.
+                        float c = (other.Cx * other.Bx) + (other.Cy * other.By) + (other.Cz * other.Bz);
+                        float lo = Math.Max(ItemLow(item, other.Bx, other.By, other.Bz) - c, -0.9f * other.Hy);
+                        float hi = Math.Min(-ItemLow(item, -other.Bx, -other.By, -other.Bz) - c, 0.9f * other.Hy);
+                        if (lo > hi)
+                        {
+                            continue;
+                        }
+
+                        along = (other.By * SlingshotPhysicsVolume.Sin) - (other.Bz * SlingshotPhysicsVolume.Cos) >= 0f ? hi : lo;
+                    }
+
+                    float l = (float)Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
+                    if (l < 1e-4f || dy / l < 0.35f)
+                    {
+                        continue;
+                    }
+
+                    dx /= l;
+                    dy /= l;
+                    dz /= l;
+                    other.Extent(dx, dy, dz, out _, out float high);
+                    float low = ItemLow(item, dx, dy, dz);
+                    if (Math.Abs(low - high) > 0.05f)
+                    {
+                        continue;
+                    }
+
+                    float reach = high - ((other.Cx * dx) + (other.Cy * dy) + (other.Cz * dz));
+                    float px = other.Cx + (along * other.Bx) + (dx * reach), py = other.Cy + (along * other.By) + (dy * reach), pz = other.Cz + (along * other.Bz) + (dz * reach);
+                    float du = dx, dv = (dy * SlingshotPhysicsVolume.Cos) + (dz * SlingshotPhysicsVolume.Sin), dl = (float)Math.Sqrt((du * du) + (dv * dv));
+                    Room(ref _contacts, _contactCount + 1);
+                    _contacts[_contactCount++] = new Touching
+                    {
+                        Support = i, Item = item, Round = true, X = px, Y = py, Z = pz,
+                        Rx = Math.Min(0.16f, 0.35f * Math.Min(x1 - x0, z1 - z0) + 0.04f), Rz = 0.05f,
+                        Du = dl > 1e-4f ? du / dl : 0f, Dv = dl > 1e-4f ? dv / dl : 1f,
+                    };
+                }
+
+                if (flat >= 0)
+                {
+                    Room(ref _contacts, _contactCount + 1);
+                    _contacts[_contactCount++] = new Touching
+                    {
+                        Support = flat, Item = item, Up = up, X = cx, Y = flatTop, Z = cz,
+                        Rx = ((x1 - x0) / 2f) + ContactReach, Rz = ((z1 - z0) / 2f) + ContactReach,
+                    };
+                }
+            }
+        }
+
+        private static void Room(ref Touching[] array, int length)
+        {
+            if (array.Length < length)
+            {
+                Array.Resize(ref array, Math.Max(length, array.Length * 2));
+            }
+        }
+
+        /// <summary>An item's lowest extent along a unit axis (over all its solids).</summary>
+        private float ItemLow(int item, float nx, float ny, float nz)
+        {
+            float low = float.MaxValue;
+            for (int i = 0; i < NodeCount; i++)
+            {
+                if (_nodes[i].Item == item)
+                {
+                    _nodes[i].Extent(nx, ny, nz, out float l, out _);
+                    low = Math.Min(low, l);
+                }
             }
 
-            if (!held)
+            return low;
+        }
+
+        /// <summary>
+        /// Whether a solid has a flat top turned up (within about 18° of level): a box's face, a standing round part's cap. Its
+        /// axis (1 + the frame's axis, negative for the axis's −side) and the top's height at its middle.
+        /// </summary>
+        private static bool FlatTop(ref Node node, out int axis, out float top)
+        {
+            axis = 0;
+            top = 0f;
+            int from = node.Shape == PhysicsPartShape.Box ? 0 : node.Shape == PhysicsPartShape.Cylinder || node.Shape == PhysicsPartShape.Frustum ? 1 : -1;
+            int to = node.Shape == PhysicsPartShape.Box ? 2 : from;
+            for (int k = Math.Max(0, from); from >= 0 && k <= to; k++)
             {
+                float y = k == 0 ? node.Ay : k == 1 ? node.By : node.Wy;
+                if (Math.Abs(y) > 0.95f)
+                {
+                    float h = k == 0 ? node.Hx : k == 1 ? node.Hy : node.Hz;
+                    axis = y > 0f ? k + 1 : -(k + 1);
+                    top = node.Cy + (h * Math.Abs(y));
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The top face's half sizes in its own two directions (a cap's radius twice).</summary>
+        private static void TopSize(ref Node node, int axis, out int a, out int b, out float ha, out float hb, out float radius)
+        {
+            int k = Math.Abs(axis) - 1;
+            a = k == 0 ? 1 : 0;
+            b = k == 2 ? 1 : 2;
+            ha = a == 0 ? node.Hx : node.Hy;
+            hb = b == 1 ? node.Hy : node.Hz;
+            radius = 0f;
+            if (node.Shape != PhysicsPartShape.Box)
+            {
+                radius = axis > 0 ? node.Hx : node.Hx * node.Foot;
+                a = 0;
+                b = 2;
+            }
+        }
+
+        /// <summary>Whether the point (x, z) is over a solid's flat top (in its own frame).</summary>
+        private static bool OverTop(ref Node node, int axis, float x, float z)
+        {
+            TopSize(ref node, axis, out int a, out int b, out float ha, out float hb, out float radius);
+            node.Axis(a, out float ax, out _, out float az);
+            node.Axis(b, out float bx, out _, out float bz);
+            float dx = x - node.Cx, dz = z - node.Cz;
+            float p = (dx * ax) + (dz * az), q = (dx * bx) + (dz * bz);
+            return radius > 0f ? (p * p) + (q * q) <= radius * radius : Math.Abs(p) <= ha && Math.Abs(q) <= hb;
+        }
+
+        /// <summary>
+        /// An item's contact shadow on what holds it (the owner's reference: a gentle darkening of the receiver's own hue where
+        /// things meet): on a flat top a soft ellipse round its foot clamped to that top in the top's own frame; on a round solid
+        /// a small soft crescent at the touch, which the item itself covers above it.
+        /// </summary>
+        private void ContactShadow(in Touching touch, int order)
+        {
+            ref Node support = ref _nodes[touch.Support];
+            float alpha = _items[touch.Item].Alpha * Math.Min(1f, support.Alpha);
+            VolumeSkin skin = support.Skin;
+            if (touch.Round)
+            {
+                Rgba side = Shade(skin.Family, skin.Side, 0.62f);
+                (float u, float v, _) = PhysicsView.Project(touch.X, touch.Y, touch.Z);
+                ViewBlob(u, v, touch.Rx, touch.Rz, touch.Du, touch.Dv, VolumeRole.Contact, order, touch.Item, side.WithAlpha(ContactAlpha * 1.1f * alpha));
                 return;
             }
 
-            Rgba color = _look.Shadow;
-            float cx = (x0 + x1) / 2f, cz = (z0 + z1) / 2f;
-            float rx = ((x1 - x0) / 2f) + ContactReach, rz = ((z1 - z0) / 2f) + ContactReach;
-            Blob(cx, y0 + 0.004f, cz, rx * 1.2f, rz * 1.2f, left, right, front, back, VolumeRole.Contact, order, item, 0, color.WithAlpha(ContactAlpha * alpha));
+            Rgba albedo = touch.Up == 2 ? skin.Top : touch.Up == -2 ? skin.Foot : skin.Side;
+            VolumeFamily family = Math.Abs(touch.Up) == 2 ? skin.TopFamily : skin.Family;
+            if (support.Shape == PhysicsPartShape.Ellipsoid)
+            {
+                albedo = skin.Upper;
+            }
+
+            Rgba color = Shade(family, albedo, 0.6f);
+            TopBlob(ref support, touch.Up, touch.X, touch.Y, touch.Z, touch.Rx, touch.Rz, order, touch.Item, color.WithAlpha(ContactAlpha * alpha));
         }
 
-        /// <summary>How far a contact shadow reaches past an item's foot (cells) and how dark it is at the foot.</summary>
-        public const float ContactReach = 0.07f, ContactAlpha = 0.23f;
+        /// <summary>A receiver's own hue in the shade of a contact (as a multiply would give): its albedo's value times <paramref name="mul"/>, a little more saturated.</summary>
+        private static Rgba Shade(VolumeFamily family, Rgba albedo, float mul) =>
+            SlingshotPhysicsMatcaps.Deepen(albedo, mul, family == VolumeFamily.Moss ? 0.04f : 0.08f);
+
+        /// <summary>A soft ellipse on a solid's flat top: its points clamped to the top in the top's own frame, then projected.</summary>
+        private void TopBlob(ref Node node, int axis, float cx, float y, float cz, float rx, float rz, int order, int item, Rgba color)
+        {
+            const int points = 24;
+            TopSize(ref node, axis, out int a, out int b, out float ha, out float hb, out float radius);
+            node.Axis(a, out float ax, out float ay, out float az);
+            node.Axis(b, out float bx, out float by, out float bz);
+            node.Axis(Math.Abs(axis) - 1, out float ux, out float uy, out float uz);
+            float sign = axis > 0 ? 1f : -1f, h = Math.Abs(axis) == 1 ? node.Hx : Math.Abs(axis) == 2 ? node.Hy : node.Hz;
+            float ox = node.Cx + (ux * h * sign), oy = node.Cy + (uy * h * sign), oz = node.Cz + (uz * h * sign);
+            int texture = SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f));
+            int first = -1;
+            for (int k = -1; k < points; k++)
+            {
+                float x = k < 0 ? cx : cx + (rx * BlobCos[k]), z = k < 0 ? cz : cz + (rz * BlobSin[k]);
+                float p = ((x - ox) * ax) + ((z - oz) * az), q = ((x - ox) * bx) + ((z - oz) * bz);
+                if (radius > 0f)
+                {
+                    float d = (float)Math.Sqrt((p * p) + (q * q));
+                    if (d > radius)
+                    {
+                        p *= radius / d;
+                        q *= radius / d;
+                    }
+                }
+                else
+                {
+                    p = Math.Max(-ha, Math.Min(ha, p));
+                    q = Math.Max(-hb, Math.Min(hb, q));
+                }
+
+                // On the top's plane, a hair over it.
+                float wx = ox + (ax * p) + (bx * q) + (ux * sign * 0.004f), wy = oy + (ay * p) + (by * q) + (uy * sign * 0.004f), wz = oz + (az * p) + (bz * q) + (uz * sign * 0.004f);
+                (float u, float v, _) = PhysicsView.Project(wx, wy, wz);
+                float s = k < 0 ? 0.5f : 0.5f + (0.5f * (wx - cx) / Math.Max(1e-4f, rx)), t = k < 0 ? 0.5f : 0.5f - (0.5f * (wz - cz) / Math.Max(1e-4f, rz));
+                int index = _list.Point(u, v, s, t);
+                first = first < 0 ? index : first;
+            }
+
+            int indexFirst = _list.IndexTotal;
+            for (int k = 0; k < points; k++)
+            {
+                _list.Index(0);
+                _list.Index(1 + k);
+                _list.Index(1 + ((k + 1) % points));
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Contact, -1, order, item, 0, first, points + 1, 0f, 0f, color, texture, indexFirst, points * 3));
+        }
+
+        /// <summary>A soft ellipse on the page (half sizes <paramref name="ru"/> along the touch's tangent, <paramref name="rv"/> across it).</summary>
+        private void ViewBlob(float cu, float cv, float ru, float rv, float du, float dv, VolumeRole role, int order, int item, Rgba color)
+        {
+            const int points = 24;
+            int texture = SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f));
+            int first = _list.Point(cu, cv, 0.5f, 0.5f);
+            for (int k = 0; k < points; k++)
+            {
+                float c = BlobCos[k], sn = BlobSin[k];
+                // The long axis along the tangent (−dv, du), the short one along the touch's direction.
+                float u = cu + (ru * c * -dv) + (rv * sn * du), v = cv + (ru * c * du) + (rv * sn * dv);
+                _list.Point(u, v, 0.5f + (0.5f * c), 0.5f - (0.5f * sn));
+            }
+
+            int indexFirst = _list.IndexTotal;
+            for (int k = 0; k < points; k++)
+            {
+                _list.Index(0);
+                _list.Index(1 + k);
+                _list.Index(1 + ((k + 1) % points));
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Mesh, role, -1, order, item, 0, first, points + 1, 0f, 0f, color, texture, indexFirst, points * 3));
+        }
+
+        /// <summary>How far a contact shadow reaches past an item's foot (cells) and how dark it is at the foot (a multiply of the receiver's hue).</summary>
+        public const float ContactReach = 0.04f, ContactAlpha = 0.4f;
 
         /// <summary>How high over the table an item's foot may be and still cast a blob shadow on it (cells).</summary>
         public const float ShadowReach = 1.2f;
@@ -1515,6 +1795,9 @@ namespace Bloomlings.Client.UI.Design
             public float Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz;
             public float Hx, Hy, Hz, Foot;
             public int Item, Part, Tag;
+
+            /// <summary>The item's stable id (<see cref="VolumeItem.Id"/>, else its place in the order added); −1 for a free solid.</summary>
+            public int Seed;
             public VolumeShadow Shadow;
             public float Alpha, Flash;
             public VolumeSkin Skin;

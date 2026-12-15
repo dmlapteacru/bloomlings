@@ -197,7 +197,7 @@ namespace Bloomlings.Playtest.Design
                 var items = new List<VolumeItem>(game.Items.Count);
                 foreach (PhysicsItem item in game.Items)
                 {
-                    items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsSkins.Design(item.Kind, item.Id)));
+                    items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsSkins.Design(item.Kind, item.Id), id: item.Id));
                 }
 
                 SlingshotPhysicsVolumeArt.Warm(p, items);
@@ -518,7 +518,7 @@ namespace Bloomlings.Playtest.Design
                 float flash = item.HitAt >= 0f ? Math.Max(0f, 1f - ((game.Time - item.HitAt) / SlingshotLook.FlashSeconds)) : 0f;
                 int damage = item.Spec.Breakable ? item.Spec.Hits - item.Hp : 0;
                 int design = SlingshotPhysicsSkins.Design(item.Kind, item.Id);
-                renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, damage, item.Struck, flash, alpha, design));
+                renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, damage, item.Struck, flash, alpha, design, item.Id, item.Moving));
             }
 
             AddAcorn(renderer, r, game, s.WindUp.Animation);
