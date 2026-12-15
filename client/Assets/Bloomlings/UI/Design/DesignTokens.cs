@@ -233,6 +233,16 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba ExplainerTapOutline = Rgba.FromHex("#0E3474");
 
             /// <summary>
+            /// Heart Week's chest tooltip (the owner's word of 2026-12-15: "the tooltip's outline is quite thick; softer, none at
+            /// all or thinner and another colour"): a warm cream face going a touch pink at its foot, a thin soft rose line and a
+            /// faint rose shadow under it, no wooden frame.
+            /// </summary>
+            public static readonly Rgba HeartWeekTipTop = Rgba.FromHex("#FFFCF6");
+            public static readonly Rgba HeartWeekTipBottom = Rgba.FromHex("#FFEEEA");
+            public static readonly Rgba HeartWeekTipLine = Rgba.FromHex("#F5B8D0");
+            public static readonly Rgba HeartWeekTipShadow = Rgba.FromHex("#7C2450");
+
+            /// <summary>
             /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
             /// 2026-12-15): a deep navy glass, a light sheen fading down from its top, in a soft white line.
             /// </summary>
@@ -550,6 +560,10 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.explainer.tap_top"] = ExplainerTapTop,
                 ["ui.explainer.tap_bottom"] = ExplainerTapBottom,
                 ["ui.explainer.tap_outline"] = ExplainerTapOutline,
+                ["ui.heartweek.tip_top"] = HeartWeekTipTop,
+                ["ui.heartweek.tip_bottom"] = HeartWeekTipBottom,
+                ["ui.heartweek.tip_line"] = HeartWeekTipLine,
+                ["ui.heartweek.tip_shadow"] = HeartWeekTipShadow,
                 ["ui.offer.glass_top"] = OfferGlassTop,
                 ["ui.offer.glass"] = OfferGlass,
                 ["ui.offer.glass_line"] = OfferGlassLine,

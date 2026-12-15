@@ -567,7 +567,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A chest's tooltip: a tap anywhere closes it; the guides' parchment bubble over the chest (under it near the bar) with
+        /// A chest's tooltip: a tap anywhere closes it; a soft cream bubble in a thin rose line (the owner's word of 2026-12-15: "softer, none or thinner and another colour") over the chest (under it near the bar) with
         /// its tail on the chest, the prizes as big icons with their amounts (stand-ins until the owner decides), the check
         /// once the chest is reached.
         /// </summary>
@@ -581,12 +581,23 @@ namespace Bloomlings.Playtest.Design
             Box b = t.Bubble;
             float tailY = t.Below ? b.Top : b.Bottom;
             p.PushTransform(0f, 0f, HeartWeekLook.TipPop(now - s.TipAt), t.TailX, tailY + (t.Below ? -t.Tail / 2f : t.Tail / 2f));
-            p.PushRotate(45f, t.TailX, tailY);
+            // A soft bubble (no wooden frame): its faint shadow, the tail with its thin line, the face over the tail's inner half
+            // with its thin line, then the tail's face again inside its line so no line crosses where they meet.
+            float radius = p.U(HeartWeekLook.TipRadius), line = p.U(HeartWeekLook.TipLine), drop = p.U(HeartWeekLook.TipShadowDrop);
+            Rgba shadow = C.HeartWeekTipShadow.WithAlpha(HeartWeekLook.TipShadowAlpha);
+            Rgba tailFace = t.Below ? C.HeartWeekTipTop : C.HeartWeekTipBottom;
             Box diamond = Box.FromCenter(t.TailX, tailY, t.Tail * 1.1f, t.Tail * 1.1f);
-            p.FillRound(diamond, p.U(6f), C.ParchmentBottom);
-            p.StrokeRound(diamond, p.U(6f), p.U(DesignTokens.Garden.OutlineWidth) * .8f, C.ParchmentLine);
+            p.FillRound(new Box(b.Left, b.Top + drop, b.Right, b.Bottom + drop), radius, shadow);
+            p.PushRotate(45f, t.TailX, tailY);
+            p.FillRound(diamond, p.U(5f), tailFace);
+            p.StrokeRound(diamond, p.U(5f), line, C.HeartWeekTipLine);
             p.PopTransform();
-            Kit.CardFrame(p, b);
+            p.FillRoundGradient(b, radius, C.HeartWeekTipTop, C.HeartWeekTipBottom);
+            p.StrokeRound(b, radius, line, C.HeartWeekTipLine);
+            p.PushRotate(45f, t.TailX, tailY);
+            Box inner = Box.FromCenter(t.TailX, tailY, (t.Tail * 1.1f) - (2f * line), (t.Tail * 1.1f) - (2f * line));
+            p.FillRound(inner, p.U(4f), tailFace);
+            p.PopTransform();
             p.Hit(b, s.CloseTip);
             for (int i = 0; i < prizes.Count; i++)
             {

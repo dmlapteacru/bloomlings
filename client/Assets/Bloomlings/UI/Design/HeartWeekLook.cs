@@ -431,6 +431,12 @@ namespace Bloomlings.Client.UI.Design
             return new HeartWeekTipRegions(bubble, tailX, tail, below, icons, texts);
         }
 
+        /// <summary>
+        /// The tooltip's soft look (reference units; the owner's word of 2026-12-15, "the outline is quite thick, softer"): its
+        /// corner radius, its thin rose line, and its faint shadow's drop and strength.
+        /// </summary>
+        public const float TipRadius = 26f, TipLine = 2.5f, TipShadowDrop = 7f, TipShadowAlpha = 0.16f;
+
         /// <summary>The tooltip's pop <paramref name="seconds"/> after it opened: its scale about the tail, from 0.85 to 1, eased.</summary>
         public static float TipPop(float seconds) => 0.85f + (0.15f * Ease(seconds, 0f, 0.18f));
 
