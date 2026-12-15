@@ -236,7 +236,7 @@ namespace Bloomlings.Playtest.Design
                         p.PushAlpha(piece.Alpha);
                         p.PushRotate(piece.Turn, px, py);
                         Box stick = Box.FromCenter(px, py, pw, Math.Max(3f, ph)).Scale(ShapeRaster.Margin, ShapeRaster.Margin);
-                        p.ShapeOf("ui.minigame.debris/splinter", SplinterSdf, stick, C.WoodDark);
+                        p.ShapeOf("ui.minigame.debris/splinter", SplinterSdf, stick, Outline(kind, color));
                         p.ShapeOf("ui.minigame.debris/splinter_face", SplinterFaceSdf, stick, color);
                         p.PopTransform();
                         p.PopAlpha();
@@ -305,22 +305,16 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba SoilLight = C.StoneLip.Mix(C.GardenWell, 0.25f);
         private static readonly Rgba SoilEdge = C.GardenPlateDepth.Darken(0.15f);
         private static readonly Rgba Porcelain = Rgba.White.Mix(C.CreamTop, 0.25f);
-        private static readonly Rgba PorcelainEdge = C.MedalSilver.Darken(0.3f);
-        private static readonly Rgba GlassEdge = C.FxGlass.Mix(C.WaterDeep, 0.45f);
         private static readonly Rgba Jam = C.LotusFill.Mix(C.BadgeHard, 0.3f);
-        private static readonly Rgba DewGlass = C.FxGlass.Mix(C.StateLink2, 0.4f);
-        private static readonly Rgba DewEdge = C.ButtonBlue.Darken(0.32f);
         private static readonly Rgba Clay = C.ButtonOrange.Mix(C.BadgeHard, 0.45f).Mix(C.WoodMid, 0.2f);
         private static readonly Rgba Amber = C.ButtonOrange.Mix(C.WoodDarkTop, 0.35f);
         private static readonly Rgba Honey = C.MedalGold.Lighten(0.3f);
         private static readonly Rgba Tin = C.MedalSilver;
-        private static readonly Rgba TinDark = C.TileStoneEdge;
         private static readonly Rgba CanBlue = C.ButtonBlue;
         private static readonly Rgba YarnPink = C.LotusFill.Lighten(0.12f);
         private static readonly Rgba BootYellow = C.MedalGold;
         private static readonly Rgba BoulderStone = C.TileStone.Mix(C.StoneMoss, 0.2f);
-        private static readonly Rgba BoulderEdge = C.TileStoneEdge.Darken(0.32f);
-        private static readonly Rgba RiverStone = C.TileStone.Mix(C.StoneLine, 0.12f);
+        private static readonly Rgba RiverStone = C.TileStone;
         private static readonly Rgba BrickRed = C.BadgeHard.Mix(C.WoodDark, 0.42f);
 
         // ---- Debris ----
@@ -328,8 +322,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A material's debris colours: its body, its accent and its light (dust, a clank's ring, a puff).</summary>
         private static (Rgba Body, Rgba Accent, Rgba Light) DebrisColors(PhysicsItemKind kind) => kind switch
         {
-            PhysicsItemKind.Jar => (C.FxGlass.Mix(C.WaterTop, 0.3f), Jam, Rgba.White),
-            PhysicsItemKind.Bottle => (DewGlass, C.ButtonBlue, Rgba.White),
+            PhysicsItemKind.Jar => (C.MinigameShardLilac.Mix(C.MinigameShardBlue, 0.4f), Jam, C.MinigameShardPink.Mix(Rgba.White, 0.4f)),
+            PhysicsItemKind.Bottle => (C.MinigameShardBlue, C.ButtonBlue, C.MinigameShardLilac.Mix(Rgba.White, 0.4f)),
             PhysicsItemKind.Cup or PhysicsItemKind.Vase => (Porcelain, C.LotusFill, Rgba.White),
             PhysicsItemKind.Plate => (Porcelain, C.GardenLeaf1, Rgba.White),
             PhysicsItemKind.Apple => (C.BadgeHard, C.CreamTop, Rgba.White),
@@ -342,24 +336,20 @@ namespace Bloomlings.Playtest.Design
             PhysicsItemKind.Ball => (C.ButtonBlue, C.MedalGold, C.CreamTop),
             PhysicsItemKind.Yarn => (YarnPink, C.LotusLine, C.LotusTip),
             PhysicsItemKind.Boot => (BootYellow, C.WoodDark, C.CreamTop),
-            PhysicsItemKind.Boulder => (BoulderStone, BoulderEdge, C.CreamFace.Mix(C.TileStone, 0.35f)),
+            PhysicsItemKind.Boulder => (BoulderStone, SlingshotPhysicsMatcaps.Deepen(BoulderStone, 0.8f, 0.1f), C.CreamFace.Mix(C.TileStone, 0.35f)),
             PhysicsItemKind.Stone => (RiverStone, C.TileStoneEdge, C.CreamFace.Mix(C.TileStone, 0.35f)),
             PhysicsItemKind.Brick => (BrickRed, C.CreamLip.Mix(C.StoneTop, 0.5f), C.CreamFace.Mix(BrickRed, 0.3f)),
             _ => (C.StoneFace, C.StoneLip, C.CreamFace),
         };
 
-        /// <summary>A piece's rim: darker than its colour, so light pieces read on the page's cream.</summary>
+        /// <summary>
+        /// A piece's rim (the owner's request of 2026-12-15: no dark outline): glass a lit, lighter rim of its own pastel; every
+        /// other piece its own hue a little darker and more saturated, never ink.
+        /// </summary>
         private static Rgba Outline(PhysicsItemKind kind, Rgba color) => kind switch
         {
-            PhysicsItemKind.Jar when !color.Equals(Jam) => GlassEdge,
-            PhysicsItemKind.Bottle => DewEdge,
-            PhysicsItemKind.Cup or PhysicsItemKind.Plate or PhysicsItemKind.Vase => PorcelainEdge,
-            PhysicsItemKind.Can => TinDark.Darken(0.2f),
-            PhysicsItemKind.WateringCan when color.Equals(Rgba.White) => TinDark.Darken(0.2f),
-            PhysicsItemKind.Apple when color.Equals(C.CreamTop) => C.BadgeHard,
-            PhysicsItemKind.Ball or PhysicsItemKind.Boot when color.Equals(C.CreamTop) => C.CreamLip,
-            PhysicsItemKind.Yarn when color.Equals(C.LotusTip) => C.LotusFill,
-            _ => color.Darken(0.35f),
+            PhysicsItemKind.Jar or PhysicsItemKind.Bottle when !color.Equals(Jam) => SlingshotPhysicsMatcaps.Tone(color, 1.12f, -0.15f),
+            _ => SlingshotPhysicsMatcaps.Deepen(color, 0.82f, 0.10f),
         };
 
         /// <summary>A twinkle (two crossed lines) or, with no height, one ray along <paramref name="turn"/>.</summary>

@@ -81,6 +81,9 @@ namespace Bloomlings.Client.UI.Design
         public float Metal, Glow, WarmLit, CoolShade;
         public Rgba Cool = C.MinigameStoneCool;
         public float Blob;
+
+        /// <summary>The least saturation of its light, even where it is light (a grey stone is never neutral grey; 0: none).</summary>
+        public float MinSat;
         public float EdgeMul = 0.85f, EdgeAlpha = 0.8f;
         public float Round = 0.12f;
 
@@ -100,7 +103,7 @@ namespace Bloomlings.Client.UI.Design
             var f = new VolumeFamilyLight[Enum.GetValues(typeof(VolumeFamily)).Length];
             f[(int)VolumeFamily.Matte] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.29f, SkyTint = 0.10f, ShadeSat = 0.10f, ShadeHue = -5f, Rim = -0.06f, Catch = 0.10f, EdgeMul = 0.85f, EdgeAlpha = 0.75f, Round = 0.12f };
             f[(int)VolumeFamily.Stone] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.29f, SkyTint = 0.14f, ShadeSat = 0.12f, ShadeHue = -6f, Rim = -0.06f, Catch = 0.16f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.13f };
-            f[(int)VolumeFamily.Grey] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.30f, SkyTint = 0.08f, ShadeSat = 0.08f, ShadeHue = 0f, Sheen = 0.05f, SheenPow = 6f, Rim = -0.03f, Catch = 0.12f, WarmLit = 0.08f, CoolShade = 0.20f, EdgeMul = 0.86f, EdgeAlpha = 0.80f, Round = 0.12f };
+            f[(int)VolumeFamily.Grey] = new VolumeFamilyLight { Ka = 1.00f, Kd = 0.30f, SkyTint = 0.08f, ShadeSat = 0.08f, ShadeHue = 0f, Sheen = 0.05f, SheenPow = 6f, Rim = -0.03f, Catch = 0.12f, WarmLit = 0.03f, CoolShade = 0.26f, MinSat = 0.075f, EdgeMul = 0.86f, EdgeAlpha = 0.80f, Round = 0.12f };
             f[(int)VolumeFamily.Clay] = new VolumeFamilyLight { Ka = 1.02f, Kd = 0.30f, SkyTint = 0.12f, ShadeSat = 0.10f, ShadeHue = -5f, Rim = -0.06f, Catch = 0.14f, EdgeMul = 0.84f, EdgeAlpha = 0.80f, Round = 0.12f };
             f[(int)VolumeFamily.Glaze] = new VolumeFamilyLight { Ka = 0.95f, Kd = 0.38f, SkyTint = 0.06f, ShadeSat = 0.10f, ShadeHue = -6f, Hot = 0.5f, HotPow = 180f, Sheen = 0.12f, SheenPow = 30f, Rim = 0.08f, EdgeMul = 0.82f, EdgeAlpha = 0.80f, Round = 0.12f };
             f[(int)VolumeFamily.Wood] = new VolumeFamilyLight { Ka = 0.98f, Kd = 0.31f, SkyTint = 0.06f, ShadeSat = 0.11f, ShadeHue = -8f, Sheen = 0.06f, SheenPow = 5f, Rim = -0.05f, Catch = 0.12f, EdgeMul = 0.86f, EdgeAlpha = 0.80f, Round = 0.10f };
@@ -528,6 +531,16 @@ namespace Bloomlings.Client.UI.Design
             g = SoftClip(g + ((1f - g) * white));
             b = SoftClip(b + ((1f - b) * white));
             Floor(ref r, ref g, ref b);
+            if (f.MinSat > 0f && white < 0.3f)
+            {
+                ToHsv(r, g, b, out float fh, out float fs, out float fv);
+                if (fs < f.MinSat)
+                {
+                    // Toward the albedo's own hue (its cool blue-grey), never a turn of hue that would pass through grey.
+                    ToHsv(ar, ag, ab, out float ah, out float asat, out _);
+                    FromHsv(asat > 0.01f ? ah : 220f, f.MinSat, fv, out r, out g, out b);
+                }
+            }
         }
 
         /// <summary>The share of white a family's highlights lay at a view normal: the vertical streak, the shoulder band, the hot spot, the sheen, the apple's blob.</summary>

@@ -365,8 +365,15 @@ namespace Bloomlings.Playtest.Preview
         public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null)
         {
             indexCount -= indexCount % 3;
-            if (indexCount < 3 || vertexCount < 3 || _sink != null)
+            if (indexCount < 3 || vertexCount < 3)
             {
+                return;
+            }
+
+            if (_sink != null)
+            {
+                // A draw made for its pictures (Warm, as the APK's painter): note a made picture that is not made yet.
+                RecordMade(texture);
                 return;
             }
 
@@ -399,6 +406,22 @@ namespace Bloomlings.Playtest.Preview
             paint.Shader = shader;
             Canvas.DrawVertices(vertices, SKBlendMode.Modulate, paint);
             paint.Shader = null;
+        }
+
+        private void RecordMade(MeshTexture texture)
+        {
+            if (texture.Key == null || texture.Render == null || texture.Width <= 0 || texture.Height <= 0)
+            {
+                return;
+            }
+
+            lock (Pictures)
+            {
+                if (!Pictures.TryGet(texture.Key, texture.Width, texture.Height, out _) && !Warmed.ContainsKey(UiRaster.CacheKey(texture.Key, texture.Width, texture.Height)))
+                {
+                    _recorded.Add((texture.Key, texture.Width, texture.Height, texture.Render));
+                }
+            }
         }
 
         private static T[] Exact<T>(Dictionary<int, T[]> arrays, int length)
@@ -435,7 +458,12 @@ namespace Bloomlings.Playtest.Preview
             int w = texture.Width, h = texture.Height;
             lock (Pictures)
             {
-                if (!Pictures.TryGet(texture.Key, w, h, out SKImage image))
+                if (!Pictures.TryGet(texture.Key, w, h, out SKImage image) && !Warmed.IsEmpty && Warmed.TryRemove(UiRaster.CacheKey(texture.Key, w, h), out SKImage? warm))
+                {
+                    image = warm;
+                    Pictures.Add(texture.Key, w, h, image, w * h * 4);
+                }
+                else if (image == null)
                 {
                     long start = System.Diagnostics.Stopwatch.GetTimestamp();
                     byte[] rgba = texture.Render(w, h);

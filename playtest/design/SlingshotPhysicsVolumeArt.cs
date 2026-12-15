@@ -151,6 +151,46 @@ namespace Bloomlings.Playtest.Design
             r.AddSolid(new VolumeSolid(PhysicsPartShape.Cylinder, x + sx, y + sy, z + sz, size * 0.12f, size * 0.22f, size * 0.12f, turn, stem, AcornStem, alpha: alpha));
         }
 
+        /// <summary>
+        /// Makes ahead every picture a table's items will ask for (a warming painter's, <see cref="IPictureWarmer"/>: the APK's):
+        /// each item whole and after a hit, lying too, the table, the acorn, a jar's pieces. A made picture missing on a device
+        /// holds the frame until it is made, so the page calls this when a table comes on (it draws nothing on its own).
+        /// </summary>
+        public static void Warm(IPainter p, IReadOnlyList<VolumeItem> items)
+        {
+            if (!(p is IPictureWarmer warmer) || !warmer.WarmsPictures)
+            {
+                return;
+            }
+
+            warmer.Warm(() =>
+            {
+                VolumeRenderer r = NewRenderer();
+                r.Caches = false;
+                r.Begin();
+                AddTable(r);
+                VolumeItem? jar = null;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    VolumeItem item = items[i];
+                    float x = 0.5f + (i % 6);
+                    r.Add(new VolumeItem(item.Kind, x, 0.6f, -1f, item.Rotation, item.Span, design: item.Design));
+                    r.Add(new VolumeItem(item.Kind, x, 0.6f, 1f, PhysicsRotation.Of(PhysicsPose.LyingZ), item.Span, 1, 1, 0f, 1f, item.Design));
+                    jar = item.Kind == PhysicsItemKind.Jar ? item : jar;
+                }
+
+                AddAcorn(r, 3f, 2f, 0f, 0.4f, PhysicsRotation.Identity);
+                var view = new VolumeViewport(0f, 0f, 100f);
+                Paint(p, r.Build(), view);
+                if (jar is { } broken)
+                {
+                    var shards = new VolumeShards(Look);
+                    shards.Cut(broken, 1);
+                    Paint(p, shards.At(0.1f), view);
+                }
+            });
+        }
+
         /// <summary>The table and the items, built and painted in one go (no acorn); the draw list it painted.</summary>
         public static VolumeDrawList Stage(IPainter p, VolumeRenderer r, IReadOnlyList<VolumeItem> items, VolumeViewport view, bool table = true)
         {
@@ -370,7 +410,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba BootYellow = C.MedalGold;
         private static readonly Rgba BoulderStone = C.TileStone.Mix(C.StoneMoss, 0.2f);
         private static readonly Rgba Moss = C.StoneMoss.Mix(C.FoliageDeep, 0.15f);
-        private static readonly Rgba RiverStone = C.TileStone.Mix(C.StoneLine, 0.12f);
+        private static readonly Rgba RiverStone = C.TileStone;
         private static readonly Rgba BrickRed = C.BadgeHard.Mix(C.WoodDark, 0.42f);
         private static readonly Rgba WoodFront = C.WoodEdge;
         private static readonly Rgba AcornBrown = C.ButtonOrange.Mix(C.WoodDarkTop, 0.45f);
