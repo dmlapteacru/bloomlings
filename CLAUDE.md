@@ -539,12 +539,14 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Android 10) lit smoothly by light pictures ("matcaps") made once per material family and colour and looked up by the
   view normal (`SlingshotPhysicsMatcaps`: glass's streak and rim light, porcelain's gloss, tin's bands, sky on tops, warm
   or cool shade; repeating detail pictures: stone pits, wood grain, clay pores, flecks, moss, yarn strands; the soft blob
-  and contact shadows), with a thin edge of each solid's own hue, darker on the side away from the light, instead of an
-  outline; a solid drawn as the frame before (or only moved) is copied from its output; the skins plan's pilot
+  and contact shadows: an item at rest on a flat top or a round solid, drawn right after what holds it), with one soft edge
+  strip round each silhouette in the surface's own shaded light (the edge light picture, at most −12 L*, under the
+  decorations) instead of an outline; engraved grooves and seeded random-walk cracks (`FaceGroove`, `FaceCrack`); the
+  detail's place seeded by the piece's id (`VolumeItem.Id`); a solid drawn as the frame before (or only moved) is copied from its output; the skins plan's pilot
   (product/plans/slingshot-skins-2026-12-14.md) puts the owner's jar labels (a front banner round the body's front) and
   lids (`Art/MiniGames/Resources/Slingshot/`, themes Spring and Valentine, `SlingshotPhysicsSkins`) on the jars with the
   same light laid over them gently (a label 0.35 of it, a lid 0.55), and a popped jar's pieces are cut on the page from it
-  as drawn, its glass turned to pastel shards (`SlingshotPhysicsShards`, `SlingshotPhysicsBreaks`); a table coming on
+  as drawn, its glass shards of its own colour with a touch of pastel, each with a pixel's border (`SlingshotPhysicsShards`, `SlingshotPhysicsBreaks`); a table coming on
   warms its pictures (`SlingshotPhysicsVolumeArt.Warm`); `--slingshot-time` times the biggest table at rest and turning; the playtest's `SlingshotPhysicsVolumeArt` paints each kind's
   recipe, the table and the acorn; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt` (playtest); bots
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
@@ -598,7 +600,8 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v1.5.1**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v1.5.1**, proposed on 2026-12-15 and awaiting the product owner's approval in the PR,
+   1.5.0 the last approved; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -655,6 +658,6 @@ no pay-to-win), simplicity/offline-first and the workflow gates.
   (constitution 1.3.0, the owner, 2026-11-02), never over the board. The weekly mini-games off the level (Twig's Slingshot+) may simulate
   rigid bodies in 3D and draw them as shaded volumes, flat polygons from one fixed tilted viewpoint without perspective
   (constitution 1.4.0, the owner, 2026-12-14); the volumes' faces may carry the owner's flat pictures, mapped from that
-  viewpoint and lit in the same light as the volumes (constitution 1.5.1), a broken piece may be cut from its item's
+  viewpoint and lit in the same light as the volumes (constitution 1.5.1, awaiting the owner's approval), a broken piece may be cut from its item's
   picture, and the page may show the owner's flat background, table and frames of Twig with his slingshot, which animate
   the tapped shot (constitution 1.5.0).

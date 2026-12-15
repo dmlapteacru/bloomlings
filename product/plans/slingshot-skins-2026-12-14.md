@@ -168,14 +168,21 @@ Unity-клиент эту мини-игру пока не запускает. П
 Текст для принципа VII (английский, как в конституции):
 
 > Their volumes' faces MAY carry the product owner's flat pictures, mapped onto each face or facet from the same
-> viewpoint by a 2D affine map and lit in the same light as the volumes; a broken piece MAY be cut from the drawn picture of its
+> viewpoint by a 2D affine map and lit in the same toon steps; a broken piece MAY be cut from the drawn picture of its
 > item; the mini-game's page MAY show the product owner's flat background, table and pre-rendered hero frames (Twig
 > with his slingshot).
 
 3D-движка, модели или свободной камеры по-прежнему нет. Ваш план §4.7 уже говорит про «узор предмета на его
 поверхностях». После поправки обновим в `CLAUDE.md` номер версии (два места) и два абзаца (Flat 2D и мини-игры).
-(1.5.1, 2026-12-15: «toon steps» заменено на «the same light as the volumes» — предметы теперь освещены плавно, без
-ступеней и без тёмной обводки.)
+
+Цитата выше — текст, одобренный вами 2026-12-14 (версия 1.5.0), без изменений.
+
+**Заметка 2026-12-15 (ждёт вашего одобрения в PR).** После вашей просьбы того же дня («более объёмные, мультяшно
+реалистичные, естественные текстуры, без чёрной обводки») предметы освещены плавно, без ступеней. Предложена поправка
+1.5.0 → 1.5.1: в этой фразе «lit in the same toon steps» заменить на «lit in the same light as the volumes». Код ветки
+уже опирается и на картинки, которые игра делает сама (картинки света по материалу и цвету, повторяющиеся картинки
+деталей: ямки, волокна, поры, мох); их явно назовёт более полная формулировка 1.6.0. Ветка не сливается, пока вы не
+одобрите 1.5.1 или 1.6.0 в PR (раздел Governance конституции).
 
 ## 6. Вопросы к вам
 
