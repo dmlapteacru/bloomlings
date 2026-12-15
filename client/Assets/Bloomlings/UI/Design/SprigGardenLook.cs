@@ -27,7 +27,7 @@ namespace Bloomlings.Client.UI.Design
         /// rows.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 236f, BarSide = 40f, BarHeight = 150f,
-            TimerWidth = 210f, TimerHeight = 60f, FindSide = 60f, FindHeight = 168f, ToolWidth = 200f, ToolHeight = 176f,
+            TimerWidth = 210f, TimerHeight = 60f, FindSide = 60f, FindHeight = 168f, ToolWidth = 236f, ToolHeight = 214f,
             Gap = 14f, BottomGap = 26f;
 
         /// <summary>The owner's logo's aspect (768 × 336, <c>tools/sprig-garden/prepare_garden.py</c>).</summary>
@@ -158,15 +158,30 @@ namespace Bloomlings.Client.UI.Design
             _ => C.GardenGemZ,
         };
 
-        /// <summary>The shovel's icon box in its tile, the "+" badge over its bottom right, and its count's line over its foot.</summary>
-        public static (Box Icon, Box Plus, Box Count) Tool(Box tile)
+        /// <summary>The light well inside a card (the shovel's or a shape's): the card less its orange frame's rim and a little air.</summary>
+        public static Box CardWell(Box card)
+        {
+            float inset = Math.Min(card.Width, card.Height) * CardWellShare;
+            return card.Inset(inset, inset);
+        }
+
+        /// <summary>The share of a card's shorter side its light well keeps clear of each edge.</summary>
+        public const float CardWellShare = 0.12f;
+
+        /// <summary>
+        /// The shovel's tile (the offers' purchase card since the owner's word of 2026-12-15, "a proper plate, the popups have
+        /// many new ones": the orange frame round a cream panel with a light well): the well inside the frame, the icon in its
+        /// upper part, the count over its foot, and the green "+" over the tile's bottom right corner.
+        /// </summary>
+        public static (Box Well, Box Icon, Box Plus, Box Count) Tool(Box tile)
         {
             float s = Math.Min(tile.Width, tile.Height);
-            Box icon = Box.FromCenter(tile.CenterX, tile.Top + (tile.Height * 0.4f), s * 0.7f, s * 0.7f);
-            float plus = s * 0.36f;
-            Box badge = Box.FromCenter(tile.Right - (plus * 0.3f), tile.Bottom - (plus * 0.3f), plus, plus);
-            Box count = new Box(tile.Left, tile.Bottom - (tile.Height * 0.3f), tile.Right - (plus * 0.5f), tile.Bottom - (tile.Height * 0.04f));
-            return (icon, badge, count);
+            Box well = CardWell(tile);
+            Box icon = Box.FromCenter(well.CenterX, well.Top + (well.Height * 0.42f), well.Height * 0.74f, well.Height * 0.74f);
+            float plus = s * 0.32f;
+            Box badge = Box.FromCenter(tile.Right - (plus * 0.36f), tile.Bottom - (plus * 0.36f), plus, plus);
+            Box count = new Box(well.Left, well.Bottom - (well.Height * 0.36f), well.Right, well.Bottom + (well.Height * 0.04f));
+            return (well, icon, badge, count);
         }
 
         // ---- Motion -------------------------------------------------------------------------------------------------------

@@ -144,7 +144,11 @@ same numbers).
   frame, the tile, the logo and the bubble's bed with their alpha cleaned (the faint noise under alpha 40 and the reddish
   fringe cleared, only what touches the solid body kept, near-opaque made opaque), cut to their alpha boxes and resized
   with Lanczos (premultiplied); the frame's 9-slice measured (its corner block 107 px, its soil bed from 89, 95, 91 and 94
-  px in on the left, top, right and bottom of the 1024 × 974 cut); the background saved as an opaque JPEG at its size.
+  px in on the left, top, right and bottom of the 1024 × 974 cut); the background saved as an opaque JPEG at its size; the
+  cards' frame made from the offers' frame (`offer-frame.png`): the bottom 240 rows and columns on each side rebuilt from
+  its own straight bars (their colour across the bar sampled at the middle of the side and the bottom bar), the corner
+  swept round an arc of the top corners' outer radius (110.8 px, measured on the diagonal), blended from the side bar into
+  the bottom bar by the angle, the last 30 px fading into the original, so the leaves and the flower are gone.
 - The sack of acorns (the owner's picture of 2026-12-15, "use this instead of the stack of acorns"), by
   `tools/slingshot-skins/prepare_sack.py`: its black backdrop glows in the object's own colours, so a segmentation model
   cut it out (rembg 2.0.x's isnet-general-use, a tool only; its mask kept as `tools/slingshot-skins/source/scene/acorn-sack.mask.png`),
@@ -164,6 +168,8 @@ same numbers).
 | `garden-frame.png` | a wooden frame with nailed corner blocks round a soil bed (the board, a 9-slice) | `frame.png` 1310 × 1200 `571bd9ade2c1975a5061a94cce7f4cbe7d9ce8dfbc6775fc077f0a9a08c56ce8` | 1024 × 974 | `dfb5bae1c59619e95909bdc0d666f58a81e73373d3a029356c7cc190b311b64c` |
 | `garden-tile.png` | a rounded soil tile with pebbles (a bed) | `tile.png` 1254 × 1254 `959898808e59b9083af1e33ffd0fd4e4497172f0494c08a8e7d6ac5469788c87` | 256 × 253 | `56cad524e696cb34e989446563f929b523378ac474c28f7de1d96e3f8226bd98` |
 | `bubble-garden.png` | a wooden garden bed with a sprout and a trowel in its soil (Home's bubble) | `icon.png` 1312 × 1199 `0230185e7a7acfe75a7d0c49f705db909702e75cbbf2663b981a44c1f5e90136` | 512 × 406 | `ed0713f6943619e612c30ab70262334626b06442361d83a3bac986463ab00e26` |
+| `garden-shovel.png` | a trowel with a blue blade and an orange handle (the shovel's icon, sent after the others) | `shovel.png` 1254 × 1254 (the owner's WebP, saved as PNG) `9f2880ec573dd420c1feaaae43f12be49d54acfda57b615f7d94437bd183992c` | 384 × 385 | `81d232437e9d5171dff49f4232c0525770d7cc1910e7f960f194f349318158be` |
+| `garden-card.png` | the offers' orange frame without the leaves and the flower at its bottom corners (the garden's cards; the owner's word of 2026-12-15, "remove the little flower from the plate"): its bottom corners rebuilt from the frame's own bars | `offer-frame.png` 1093 × 1356 (the owner's picture of 2026-12-12, in this folder) `7e5fe1db0bde3f5cd6b904977125b73afd3c1705ec56bd1d23d9d7c9e334bb18` | 1093 × 1356 | `308c3c3ea45c8d93561efafa6f0df3087f36a91e592ae22e094322699c8969dd` |
 | `slingshot-acorn-sack.png` | a burlap sack full of acorns tied with an orange rope, an acorn drawn on its front (the owner's picture of 2026-12-15, without its two leaves) | `acorn-sack.png` 1536 × 1024 `d5e5d7de46007eaf3835bfd9ed37282597cb27c944dd8aebc99f4367f75ca9fc` | 512 × 493 | `ecde2ea23afcfa8d2097b71a20285334b2e50a32a0a2c4a68344f34a3ef9750e` |
 | `twig-sling.00.png` | Twig seen from behind holding his slingshot up, its yellow bands drawn back to the leather pouch in his hand (the owner's still of 2026-12-15) | `twig-slingshot.png` 941 × 1672 `1101b0e8eb7fa4148eb3a2510d7c946674c6838f8c8bf0f74e1a64824cd17358` | 1120 × 1200 | `70384b5f81b1df299e253f0bf084e82cec9839f363d71b76d90ac4b0de75f977` |
 

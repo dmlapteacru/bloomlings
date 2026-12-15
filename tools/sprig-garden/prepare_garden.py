@@ -12,10 +12,17 @@ only). Here:
 2. each is cut to its alpha box and resized with Lanczos (premultiplied) to its width below;
 3. the frame's 9-slice is measured: its corner block (kept whole) and the soil bed's inset on each side, as shares of the
    cut picture, printed for the kit (SprigGardenLook.Frame*);
-4. the background is saved as an opaque JPEG at its own size.
+4. the background is saved as an opaque JPEG at its own size;
+5. the cards' frame (the shovel's and the shapes' in the "Find:" panel; the owner's word of 2026-12-15, "remove the little
+   flower from the plate") is the offers' orange frame (Decor/offer-frame.png, the owner's picture of 2026-12-12) without
+   the leaves and the flower at its bottom corners: the bottom CARD_SPAN rows and columns on each side are rebuilt from the
+   frame's own straight bars, their colour across the bar sampled at the middle of the side bar and of the bottom bar, the
+   corner swept round an arc of the top corners' outer radius (measured on the diagonal) and blended from the side bar's
+   profile into the bottom bar's by the angle; the last CARD_FEATHER pixels fade into the original pixels.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/garden-frame.png, garden-tile.png, garden-logo.png,
-bubble-garden.png and garden-background.jpg, and prints their hashes for the source record.
+bubble-garden.png, garden-shovel.png, garden-card.png and garden-background.jpg, and prints their hashes for the source
+record.
 
 Usage: python3 -I tools/sprig-garden/prepare_garden.py
 """
@@ -28,12 +35,14 @@ REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(HERE, 'source')
 DECOR = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'Art', 'Decor', 'Resources', 'Decor')
 ALPHA_FLOOR = 40
+CARD_SPAN, CARD_FEATHER = 240, 30
 # Each cut picture: its source, its output and its width.
 CUTS = [
     ('frame.png', 'garden-frame.png', 1024),
     ('tile.png', 'garden-tile.png', 256),
     ('logo.png', 'garden-logo.png', 768),
     ('icon.png', 'bubble-garden.png', 512),
+    ('shovel.png', 'garden-shovel.png', 384),
 ]
 
 
@@ -105,6 +114,52 @@ def corner(rgba):
     return int(run_end + 1)
 
 
+def plain_frame(path):
+    """The offers' orange frame without the leaves and the flower at its bottom corners (see 5. above)."""
+    im = np.asarray(Image.open(path).convert('RGBA')).astype(np.float64)
+    h, w = im.shape[:2]
+    a = im[..., 3]
+
+    def edge(seq):
+        return int(np.argmax(np.asarray(seq) >= 128))
+
+    e_left, e_right, e_top, e_bottom = edge(a[h // 2, :]), edge(a[h // 2, ::-1]), edge(a[:, w // 2]), edge(a[::-1, w // 2])
+    k = edge([a[i, i] for i in range(min(h, w) // 2)])
+    # The top-left corner's outer arc through (k, k): (e_left + r - k)^2 + (e_top + r - k)^2 = r^2.
+    p_, q_ = e_left - k, e_top - k
+    radius = -(p_ + q_) + np.sqrt((p_ + q_) ** 2 - (p_ * p_ + q_ * q_))
+    pre = im.copy()
+    pre[..., :3] *= pre[..., 3:4] / 255.0
+    left, right, bottom = pre[h // 2, :, :], pre[h // 2, ::-1, :], pre[::-1, w // 2, :]
+
+    def sample(profile, depth):
+        depth = np.clip(depth, 0, len(profile) - 1.001)
+        i = np.floor(depth).astype(int)
+        f = (depth - i)[..., None]
+        return (profile[i] * (1 - f)) + (profile[i + 1] * f)
+
+    span, out = CARD_SPAN, pre.copy()
+    ys, xs = np.mgrid[h - span:h, 0:span].astype(np.float64)
+    depth_bottom = (h - 1) - ys
+    for profile, e_side, cols in ((left, e_left, slice(0, span)), (right, e_right, slice(w - span, w))):
+        depth_side = xs if cols.start == 0 else xs[:, ::-1]
+        cx, cy = e_side + radius, e_bottom + radius
+        dx, dy = cx - depth_side, cy - depth_bottom
+        dist = np.hypot(dx, dy)
+        t = np.clip(np.arctan2(dy, dx) / (np.pi / 2), 0, 1)[..., None]
+        into = radius - dist
+        arc = (sample(profile, e_side + into) * (1 - t)) + (sample(bottom, e_bottom + into) * t)
+        arc[e_side + into < 0] = 0
+        in_arc = (depth_side < cx) & (depth_bottom < cy)
+        rebuilt = np.where(in_arc[..., None], arc, np.where((depth_bottom < cy)[..., None], sample(bottom, depth_bottom), sample(profile, depth_side)))
+        weight = np.minimum(np.clip((span - 1 - depth_side) / CARD_FEATHER, 0, 1), np.clip((span - 1 - depth_bottom) / CARD_FEATHER, 0, 1))[..., None]
+        out[h - span:, cols] = (rebuilt * weight) + (pre[h - span:, cols] * (1 - weight))
+    al = out[..., 3:4] / 255.0
+    out[..., :3] = np.where(al > 1e-4, out[..., :3] / np.maximum(al, 1e-4), 0.0)
+    print('  frame edges (l, r, t, b)', e_left, e_right, e_top, e_bottom, 'corner radius', round(float(radius), 2))
+    return np.clip(np.round(out), 0, 255).astype(np.uint8)
+
+
 def main():
     os.makedirs(DECOR, exist_ok=True)
     for src, out, width in CUTS:
@@ -120,6 +175,13 @@ def main():
             l, t, r, b = soil_inset(small)
             print('  soil inset (l, t, r, b)', round(l, 4), round(t, 4), round(r, 4), round(b, 4))
             print('  corner block (px)', corner(small))
+    offer = os.path.join(DECOR, 'offer-frame.png')
+    card = plain_frame(offer)
+    path = os.path.join(DECOR, 'garden-card.png')
+    Image.fromarray(card, 'RGBA').save(path, optimize=True)
+    print('garden-card.png', card.shape[1], 'x', card.shape[0], 'from offer-frame.png')
+    print('  source', sha(offer))
+    print('  output', sha(path))
     bg = Image.open(os.path.join(SRC, 'background.png')).convert('RGB')
     path = os.path.join(DECOR, 'garden-background.jpg')
     bg.save(path, quality=90, optimize=True, progressive=False)

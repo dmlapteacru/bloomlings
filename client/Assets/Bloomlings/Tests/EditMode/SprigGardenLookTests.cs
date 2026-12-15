@@ -142,6 +142,8 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.GardenFrame, OwnerPictures.GardenFrame + ".png"),
                 (OwnerPictures.GardenTile, OwnerPictures.GardenTile + ".png"),
                 (OwnerPictures.GardenBubble, OwnerPictures.GardenBubble + ".png"),
+                (OwnerPictures.GardenShovel, OwnerPictures.GardenShovel + ".png"),
+                (OwnerPictures.GardenCard, OwnerPictures.GardenCard + ".png"),
             })
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);

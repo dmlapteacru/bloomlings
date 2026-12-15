@@ -215,7 +215,7 @@ namespace Bloomlings.Playtest.Design
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, SlingshotPhysicsCheckpoints.Reached(k, stage, game.StageCleared)));
         }
 
-        /// <summary>The "Find:" panel: the garden's shapes, each on its cream tile with its count, checked and faded once found.</summary>
+        /// <summary>The "Find:" panel: the garden's shapes, each on its card (<see cref="Card"/>) with its count, checked and faded once found.</summary>
         private static void Find(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
         {
             SprigGardenGame game = s.Game;
@@ -233,13 +233,13 @@ namespace Bloomlings.Playtest.Design
                 bool shown = n >= 0 && foundSince >= 0f;
                 float pop = shown ? 1f + (0.18f * SprigGardenLook.FoundGlow(foundSince)) : 1f;
                 Box tile = Box.FromCenter(tiles[i].CenterX, tiles[i].CenterY, tiles[i].Width * pop, tiles[i].Height * pop);
-                Kit.RaisedRow(p, tile, tile.Height * 0.2f, GardenLook.White);
+                Box well = Card(p, tile);
                 if (shown)
                 {
                     p.PushAlpha(0.45f);
                 }
 
-                foreach (Box block in SprigGardenLook.ShapeBlocks(shape.Kind, tile.Inset(tile.Width * 0.08f)))
+                foreach (Box block in SprigGardenLook.ShapeBlocks(shape.Kind, well.Inset(well.Width * 0.06f)))
                 {
                     Gem(p, block, shape.Kind, 0f);
                 }
@@ -432,9 +432,9 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The shovel at the bottom on a cream tile with its count and the green "+" (no bomb and no radar since the owner's word
-        /// of 2026-12-15); with none left a tap on it gets more (the prototype's test, as its "+" says); it shakes when a tap on a
-        /// bed found no shovel.
+        /// The shovel at the bottom with its count and the green "+" on its card (<see cref="Card"/>; no bomb and no radar since
+        /// the owner's word of 2026-12-15); with none left a tap on it
+        /// gets more (the prototype's test, as its "+" says); it shakes when a tap on a bed found no shovel.
         /// </summary>
         private static void Shovel(IPainter p, DesignApp app, SprigGardenRegions r, SprigGardenSession s, float now)
         {
@@ -447,8 +447,8 @@ namespace Bloomlings.Playtest.Design
                 tile = tile.Offset((float)Math.Sin(t * Math.PI * 6) * (1f - t) * tile.Width * 0.06f, 0f);
             }
 
-            Kit.RaisedRow(p, tile, tile.Height * 0.24f, GardenLook.RowCream);
-            (Box icon, Box plus, Box countBox) = SprigGardenLook.Tool(tile);
+            Card(p, tile);
+            (_, Box icon, Box plus, Box countBox) = SprigGardenLook.Tool(tile);
             if (game.Shovels <= 0)
             {
                 p.PushAlpha(0.5f);
@@ -483,11 +483,58 @@ namespace Bloomlings.Playtest.Design
             });
         }
 
-        /// <summary>The shovel's icon, drawn (the owner's picture to come): a trowel with an orange handle.</summary>
+        /// <summary>The garden's card frame (the offers' orange frame without its corner flowers), by the painter's name.</summary>
+        public static readonly string CardPicture = PainterBase.DecorPrefix + OwnerPictures.GardenCard;
+
+        /// <summary>
+        /// A garden card under the shovel or a shape (the offers' purchase card, the owner's word of 2026-12-15: "a proper plate,
+        /// the popups have many new ones", then "remove the little flower from the plate"): a soft shadow, the cream panel, the
+        /// orange frame without its flowers (<see cref="CardPicture"/>, stretched by its middle as the popups'; the offers' frame
+        /// while it is missing, the wooden card frame without both) and a light well inside it, which it returns.
+        /// </summary>
+        internal static Box Card(IPainter p, Box card)
+        {
+            p.Mark("ui.minigame.garden.card");
+            if (p.HasSprite(CardPicture) || p.HasSprite(PainterBase.DecorPrefix + OfferLook.FramePicture))
+            {
+                PopupFrameParts parts = PopupDesign.OrangeFrame(card);
+                p.FillRound(card.Offset(0f, card.Height * 0.06f).Inset(card.Width * 0.04f, card.Height * 0.015f), parts.InnerRadius * 1.6f, C.GardenShadow.WithAlpha(0.3f));
+                p.FillRoundGradient(PopupDesign.OrangePanel(card, parts), PopupDesign.OrangePanelRadius(parts), C.CreamTop, C.CreamFace);
+                if (p.HasSprite(CardPicture))
+                {
+                    Kit.SlicedSprite(p, CardPicture, card, OfferLook.FrameSliceX, OfferLook.FrameSliceY, parts.CornerY / Math.Max(1f, card.Height));
+                }
+                else
+                {
+                    Kit.PopupRim(p, card);
+                }
+            }
+            else
+            {
+                Kit.CardFrame(p, card);
+            }
+
+            Box well = SprigGardenLook.CardWell(card);
+            float radius = Math.Min(well.Height, well.Width) * 0.18f;
+            p.FillRoundGradient(well, radius, C.CreamFace.Mix(C.ButtonOrange, 0.16f), C.CreamFace.Mix(C.ButtonOrange, 0.1f));
+            p.StrokeRound(well.Inset(p.U(1.5f)), Math.Max(0f, radius - p.U(1.5f)), p.U(2.5f), C.CreamTop.WithAlpha(0.8f));
+            return well;
+        }
+
+        /// <summary>The owner's shovel (a trowel with an orange handle), by the painter's name.</summary>
+        public static readonly string ShovelPicture = PainterBase.DecorPrefix + OwnerPictures.GardenShovel;
+
+        /// <summary>The shovel's icon: the owner's trowel, or a drawn one while it is missing.</summary>
         internal static void ShovelIcon(IPainter p, Box box)
         {
             float s = box.Width;
             p.Mark("ui.minigame.garden.tool.shovel");
+            if (p.HasSprite(ShovelPicture))
+            {
+                p.Sprite(ShovelPicture, box);
+                return;
+            }
+
             p.PushRotate(35f, box.CenterX, box.CenterY);
             p.FillRound(new Box(box.CenterX - (s * 0.09f), box.Top - (s * 0.02f), box.CenterX + (s * 0.09f), box.Top + (s * 0.44f)), s * 0.08f, C.WoodLine);
             p.FillRound(new Box(box.CenterX - (s * 0.07f), box.Top, box.CenterX + (s * 0.07f), box.Top + (s * 0.42f)), s * 0.06f, C.ButtonOrange);

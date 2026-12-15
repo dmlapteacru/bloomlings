@@ -589,10 +589,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   none left giving ten more on a tap (its green "+", the prototype's test); each garden a checkpoint of the game's bar
   with its own reward and the chest (the slingshot's `SlingshotPhysicsCheckpoints`), rewards shown, not credited. The page (the
   kit's `SprigGardenLook`) is the mockup's: info, the owner's logo (`Decor/garden-logo.png`) and close; the bar with each
-  reward's count and the time left; the Find: panel with the garden's shapes on cream tiles (×1, checked once found); the beds
+  reward's count and the time left; the Find: panel with the garden's shapes on cards (×1, checked once found); the beds
   in the owner's wooden frame (`Decor/garden-frame.png` as a 9-slice) with the owner's soil tiles (`Decor/garden-tile.png`)
   lifting off with crumbs when dug, a gem's candy block in the shape's colour (`minigame.garden.gem.*`) popping in, a found
-  shape glowing; the shovel drawn at the bottom with its count; over the owner's garden (`Decor/garden-background.jpg`); its (i) the explainer. `tools/sprig-garden/prepare_garden.py`
+  shape glowing; the owner's shovel (`Decor/garden-shovel.png`) at the bottom with its count on a card
+  (the offers' purchase card: the orange frame round a cream panel with a light well, the frame without its corner flowers,
+  `Decor/garden-card.png`, the owner's word of 2026-12-15; `SprigGardenScreen.Card`); over the owner's garden (`Decor/garden-background.jpg`); its (i) the explainer. `tools/sprig-garden/prepare_garden.py`
   cleans and cuts the owner's pictures (originals and the mockup in `tools/sprig-garden/source/`); `SprigGardenLookTests`;
   preview frames 470–475.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
