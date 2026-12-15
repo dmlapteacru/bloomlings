@@ -1,16 +1,21 @@
 <!--
-Sync Impact Report (1.4.0 -> 1.5.0, 2026-12-14)
-- Changed: VII. Simplicity, Readability and Offline-First, the weekly mini-games' bullet (added in 1.4.0): their volumes'
-  faces may carry the product owner's flat pictures, mapped from the same viewpoint by a 2D affine map and lit in the
-  same toon steps; a broken piece may be cut from its item's drawn picture; the mini-game's page may show the product
-  owner's flat background, table and pre-rendered frames of Twig with his slingshot; the player shoots by tapping a
-  thing, and Twig's frames animate the shot. MINOR: an existing exception expanded; levels, Home and navigation unchanged.
-- Why: the product owner's approval of 2026-12-14 of product/plans/slingshot-skins-2026-12-14.md §5 (the owner's
-  pictures on the items, the table, the background and Twig), and the owner's word of the same day: no pull of the band,
-  the player taps the things and Twig's animation fires the acorn.
-- Not affected: III (Deterministic Simulation) and the rest of VII; still no 3D engine, model file, scene or free camera.
+Sync Impact Report (1.5.0 -> 1.5.1, 2026-12-15)
+- Changed: VII. Simplicity, Readability and Offline-First, the weekly mini-games' bullet: the product owner's pictures on
+  the volumes' faces are "lit in the same light as the volumes" instead of "in the same toon steps". PATCH: wording only;
+  the volumes stay flat 2D polygons (now textured triangles) from one fixed tilted viewpoint without perspective, with no
+  3D engine, model file, scene or free camera.
+- Why: the product owner's request of 2026-12-15 ("more volumetric, cartoon realistic, natural textures, no black
+  outline", after the owner's reference): the volumes are lit smoothly through small light pictures the game makes per
+  material and colour, so there are no toon steps left for the pictures to follow.
+- Not affected: III (Deterministic Simulation) and the rest of VII; levels, Home and navigation unchanged. A fuller
+  wording of the mini-games' drawing (light pictures, detail pictures, no dark outline) was proposed as a MINOR 1.6.0 and
+  waits for the product owner.
 - Templates and docs: CLAUDE.md (version, the "Flat 2D" invariant, the mini-games paragraph) updated; no spec template
   change.
+
+Previous: 1.4.0 -> 1.5.0 (2026-12-14): the volumes' faces may carry the product owner's flat pictures, a broken piece may
+be cut from its item's drawn picture, the page may show the owner's background, table and Twig's frames; the player
+shoots by tapping a thing.
 -->
 # Bloomlings Constitution
 
@@ -162,7 +167,7 @@ Rationale: A long-run, relaxing puzzle keeps players through trust, not pressure
   three dimensions and draw them as simple shaded volumes: flat polygons worked out each frame from one fixed tilted
   viewpoint with no perspective, with no free camera, rotation or zoom, and no 3D engine, model file or scene. Their
   volumes' faces MAY carry the product owner's flat pictures, mapped onto each face or facet from the same viewpoint by a
-  2D affine map and lit in the same toon steps; a broken piece MAY be cut from the drawn picture of its item; the
+  2D affine map and lit in the same light as the volumes; a broken piece MAY be cut from the drawn picture of its item; the
   mini-game's page MAY show the product owner's flat background, table and pre-rendered hero frames (Twig with his
   slingshot). The player shoots by tapping a thing, never by pulling the band, and Twig's frames animate the shot. The
   levels, Home and the navigation screens keep the rules above (the product owner, 2026-12-14).
@@ -266,4 +271,4 @@ existing content migrates.
 
 Non-compliant changes MUST NOT be merged.
 
-**Version**: 1.5.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-14
+**Version**: 1.5.1 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-15

@@ -530,13 +530,22 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   over the owner's spring-fair background and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's
   pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
   and legs squeezed to the floor, drawn in slices at the physics pieces' turns; the kit's `SlingshotScenePictures`; the
-  drawn garden and table stand in); the kit's `SlingshotPhysicsVolume` turns, projects, culls, shades and orders the
-  solids far to near into flat polygons (`IPainter.FillPolygon` / `StrokePolygon`) and, for a part with the owner's
-  pictures, textured meshes (`IPainter.Triangles`; Skia's vertices, Android's `drawVertices`, so the playtest needs
-  Android 10): the skins plan's pilot (product/plans/slingshot-skins-2026-12-14.md) puts the owner's jar labels (a front
-  banner round the body's front) and lids (`Art/MiniGames/Resources/Slingshot/`, themes Spring and Valentine,
-  `SlingshotPhysicsSkins`) on the jars in the toon light, and a popped jar's pieces are cut from it as drawn
-  (`SlingshotPhysicsShards`, `SlingshotPhysicsBreaks`); the playtest's `SlingshotPhysicsVolumeArt` paints each kind's
+  drawn garden and table stand in); since the owner's request of 2026-12-15 ("more volumetric, cartoon realistic,
+  natural textures", no black outline; the owner's reference measured) the kit's `SlingshotPhysicsVolume` builds each
+  solid as a smooth mesh inside its collider (`SlingshotPhysicsMeshes`' `VolumeBrush`: rounded, pillowed boxes, filleted
+  and turned cylinders (a keg's bulge, a jar's shoulder), exact sphere discs, lumpy rocks pulled in) and its decorations
+  as geometry on the same surface, turns, projects, culls and orders them far to near into indexed textured triangles
+  (`IPainter.Triangles` with indices and vertex alphas; Skia's vertices, Android's `drawVertices`, so the playtest needs
+  Android 10) lit smoothly by light pictures ("matcaps") made once per material family and colour and looked up by the
+  view normal (`SlingshotPhysicsMatcaps`: glass's streak and rim light, porcelain's gloss, tin's bands, sky on tops, warm
+  or cool shade; repeating detail pictures: stone pits, wood grain, clay pores, flecks, moss, yarn strands; the soft blob
+  and contact shadows), with a thin edge of each solid's own hue, darker on the side away from the light, instead of an
+  outline; a solid drawn as the frame before (or only moved) is copied from its output; the skins plan's pilot
+  (product/plans/slingshot-skins-2026-12-14.md) puts the owner's jar labels (a front banner round the body's front) and
+  lids (`Art/MiniGames/Resources/Slingshot/`, themes Spring and Valentine, `SlingshotPhysicsSkins`) on the jars with the
+  same light laid over them gently (a label 0.35 of it, a lid 0.55), and a popped jar's pieces are cut on the page from it
+  as drawn, its glass turned to pastel shards (`SlingshotPhysicsShards`, `SlingshotPhysicsBreaks`); a table coming on
+  warms its pictures (`SlingshotPhysicsVolumeArt.Warm`); `--slingshot-time` times the biggest table at rest and turning; the playtest's `SlingshotPhysicsVolumeArt` paints each kind's
   recipe, the table and the acorn; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt` (playtest); bots
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
   `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
@@ -589,7 +598,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v1.5.0**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v1.5.1**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -619,7 +628,7 @@ To upgrade Spec Kit templates/skills: install the CLI with
 
 ## Design invariants to respect in any spec or code
 
-Summary of the constitution (`.specify/memory/constitution.md` v1.5.0, principles I–VII). The
+Summary of the constitution (`.specify/memory/constitution.md` v1.5.1, principles I–VII). The
 constitution is authoritative; it adds the Colony Flow structure, fair monetization (no lives,
 no pay-to-win), simplicity/offline-first and the workflow gates.
 
@@ -646,5 +655,6 @@ no pay-to-win), simplicity/offline-first and the workflow gates.
   (constitution 1.3.0, the owner, 2026-11-02), never over the board. The weekly mini-games off the level (Twig's Slingshot+) may simulate
   rigid bodies in 3D and draw them as shaded volumes, flat polygons from one fixed tilted viewpoint without perspective
   (constitution 1.4.0, the owner, 2026-12-14); the volumes' faces may carry the owner's flat pictures, mapped from that
-  viewpoint and lit in the same toon steps, a broken piece may be cut from its item's picture, and the page may show the
-  owner's flat background, table and frames of Twig with his slingshot, which animate the tapped shot (constitution 1.5.0).
+  viewpoint and lit in the same light as the volumes (constitution 1.5.1), a broken piece may be cut from its item's
+  picture, and the page may show the owner's flat background, table and frames of Twig with his slingshot, which animate
+  the tapped shot (constitution 1.5.0).
