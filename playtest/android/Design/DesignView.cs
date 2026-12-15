@@ -32,7 +32,7 @@ namespace Bloomlings.Playtest.Droid
             var output = new SoundOut(sound);
             // The round levels are the game's only levels (spec 006 FR-060): the APK carries no legacy level, so the legacy
             // set is empty and only the round packs are played.
-            _app = new DesignApp(context.FilesDir!.AbsolutePath, PlaytestContent.Load(), output, rounds: PlaytestContent.LoadRounds(), events: EventPack.Read(PlaytestContent.ReadEventFile));
+            _app = new DesignApp(context.FilesDir!.AbsolutePath, PlaytestContent.Load(), output, rounds: PlaytestContent.LoadRounds(), events: EventPack.Read(PlaytestContent.ReadEventFile), heartWeek: EventPack.ReadSet("heartweek", "heartweek.title", PlaytestContent.ReadSeasonFile));
             output.App = _app;
             _app.OfferLookSwitch = true;
             long checkedNetworkAt = -1000;

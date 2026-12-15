@@ -68,6 +68,10 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
   (round-level.v1, numbered 1..N within the event), `pictures/`, `proofs/` (saved solution, random test, checks),
   `conformance/` (the reference engine's replays for the C# check), `palette.json` (the pictures' own colours,
   `RoundLook.UsePalette`), `export.json`.
+- `published/` (Valentine only, 2026-12-15): `game/` packed for the playtest's Heart Week page
+  (`dotnet run --project playtest/check -- --publish-dev $PWD/content/events/valentine/published --from $PWD/content/events/valentine/game`;
+  a dev pack, not `rounds publish`, see below). The APKs carry it with `game/palette.json` as the `season/` assets
+  (`playtest/Catalog.props` `SeasonDir`), read as their own round set, apart from the main levels and their engine.
 
 ## The series
 

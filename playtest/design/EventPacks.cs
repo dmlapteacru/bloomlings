@@ -69,6 +69,22 @@ namespace Bloomlings.Playtest.Design
             return packs;
         }
 
+        /// <summary>
+        /// One season's set (Heart Week's, the owner's word of 2026-12-15: the Valentine series of <c>content/events/valentine</c>,
+        /// playtest/Catalog.props): its published round set under <c>published/</c> and its pictures' own colours in
+        /// <c>palette.json</c>, read through <paramref name="read"/>; null when the build carries none.
+        /// </summary>
+        public static EventPack? ReadSet(string id, string titleKey, Func<string, byte[]?> read)
+        {
+            if (read("published/" + RoundContentManifest.FileName) == null)
+            {
+                return null;
+            }
+
+            RoundContentSet rounds = RoundContentSet.Read(path => read("published/" + path));
+            return rounds.LevelCount > 0 ? new EventPack(id, titleKey, rounds, Palettes(read("palette.json"))) : null;
+        }
+
         private static IReadOnlyDictionary<string, IReadOnlyDictionary<char, string>> Palettes(byte[]? json)
         {
             var palettes = new Dictionary<string, IReadOnlyDictionary<char, string>>();

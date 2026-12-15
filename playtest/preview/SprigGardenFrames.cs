@@ -9,7 +9,7 @@ using Bloomlings.Playtest.Design;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Sprig's Garden (the owner's mockup and pictures of 2026-12-15; frames 470–475): Home's garden bubble opening the page,
+    /// Sprig's Garden (the owner's mockup and pictures of 2026-12-15; frames 480–486): Home's garden bubble opening the page,
     /// the first garden fresh, the mockup's garden (7 × 6, four shapes) mid-dig with a shape found, no shovel left, a garden
     /// done with its card, and the page's explainer.
     /// </summary>
@@ -63,7 +63,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 1.4f);
             }
 
-            yield return new Fixture(470, "garden-home", "Home with Sprig's Garden's bubble (the owner's garden bed) under the slingshot's, opening the garden", (p, data) =>
+            yield return new Fixture(480, "garden-home", "Home with Sprig's Garden's bubble (the owner's garden bed) under the slingshot's, opening the garden", (p, data) =>
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
@@ -78,7 +78,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(471, "garden-page", "Sprig's Garden: the header (info, the owner's logo, close), the bar with each garden's reward and the chest, the time left, Find: with the first garden's two shapes, the owner's frame and soil tiles, the shovel", (p, data) =>
+            yield return new Fixture(481, "garden-page", "Sprig's Garden: the header (info, the owner's logo, close), the bar with each garden's reward and the chest, the time left, Find: with the first garden's two shapes, the owner's frame and soil tiles, the shovel", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenGame game = app.Garden.Game;
@@ -98,7 +98,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes it");
             });
 
-            yield return new Fixture(472, "garden-digging", "The mockup's garden (7 × 6, four shapes, the fourth) mid-dig: plain soil and gems dug, the L found and checked on Find:, a bed lifting off with crumbs", (p, data) =>
+            yield return new Fixture(482, "garden-digging", "The mockup's garden (7 × 6, four shapes, the fourth) mid-dig: plain soil and gems dug, the L found and checked on Find:, a bed lifting off with crumbs", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, 3);
@@ -150,7 +150,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.12f);
             });
 
-            yield return new Fixture(473, "garden-no-shovels", "No shovel left: a tap on a bed digs nothing, the shovel shakes and the page says so; a tap on the shovel gets more (the prototype's test); only the shovel at the bottom (no bomb, no radar: the owner's word of 2026-12-15)", (p, data) =>
+            yield return new Fixture(483, "garden-no-shovels", "No shovel left: a tap on a bed digs nothing, the shovel shakes and the page says so; a tap on the shovel gets more (the prototype's test); only the shovel at the bottom (no bomb, no radar: the owner's word of 2026-12-15)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenSession s = app.Garden;
@@ -187,7 +187,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.15f);
             });
 
-            yield return new Fixture(474, "garden-cleared", "A garden done: every shape found and checked on Find:, the bar's checkpoint reached, the card with its reward and Next garden", (p, data) =>
+            yield return new Fixture(484, "garden-cleared", "A garden done: every shape found and checked on Find:, the bar's checkpoint reached, the card with its reward and Next garden", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenSession s = app.Garden;
@@ -233,7 +233,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.garden.cleared")), "the third garden done, its card over the page");
             });
 
-            yield return new Fixture(476, "garden-big", "The last garden (8 × 8, six shapes, the chest's) mid-dig: its board fills the room, its beds the size of the first garden's (every garden its own size: the owner's word of 2026-12-15)", (p, data) =>
+            yield return new Fixture(486, "garden-big", "The last garden (8 × 8, six shapes, the chest's) mid-dig: its board fills the room, its beds the size of the first garden's (every garden its own size: the owner's word of 2026-12-15)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenRegions first = Page(p, app.Garden.Game);
@@ -266,7 +266,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(game.Shapes[2].Found, "a shape found");
             });
 
-            yield return new Fixture(475, "garden-explainer", "Sprig's Garden's explainer: the bar and Find: lit with their caption, the shovel lit with its, Tap to continue", (p, data) =>
+            yield return new Fixture(485, "garden-explainer", "Sprig's Garden's explainer: the bar and Find: lit with their caption, the shovel lit with its, Tap to continue", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenRegions r = Page(p, app.Garden.Game);

@@ -102,6 +102,12 @@ namespace Bloomlings.Playtest.Design
         /// 2026-12-15, Squeeze Pop's (i)): the page under it goes on drawing, dimmed, with the parts it explains lit.
         /// </summary>
         Explainer,
+
+        /// <summary>
+        /// Heart Week's map page (<see cref="HeartWeekScreen"/>; the owner's word of 2026-12-15, after Squeeze Pop's Rail Rush
+        /// map), opened from its Home bubble and again after each of its levels.
+        /// </summary>
+        HeartWeek,
     }
 
     /// <summary>
@@ -198,12 +204,13 @@ namespace Bloomlings.Playtest.Design
         /// The album's scenes; null: the game's. The preview's event scenes (frames 320+) pass an event's catalog, its objects
         /// bound by their level hints (the event levels).
         /// </param>
-        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null)
+        public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null, EventPack? heartWeek = null)
         {
             _dataFolder = dataFolder;
             Content = content;
             Rounds = rounds;
             Events = events ?? Array.Empty<EventPack>();
+            HeartWeek = heartWeek != null && heartWeek.Rounds.LevelCount >= HeartWeekMap.ChestCount ? new HeartWeekSession(heartWeek) : null;
             RoundLook.UsePalette(null, string.Empty);
             Sound = sound;
             ServerClient = serverEconomy;
@@ -247,8 +254,54 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public IReadOnlyList<EventPack> Events { get; }
 
-        /// <summary>Opens level <paramref name="index"/> of <paramref name="pack"/> (1-based, clamped) on the round level screen.</summary>
-        public void OpenEvent(EventPack pack, int index)
+        /// <summary>
+        /// Heart Week (the owner's word of 2026-12-15): its season's levels and the wins on its trail, in memory (a prototype:
+        /// nothing is saved or paid); null when the build carries no season set.
+        /// </summary>
+        public HeartWeekSession? HeartWeek { get; }
+
+        /// <summary>Opens Heart Week's map page over Home (its bubble), the next chest in view.</summary>
+        public void OpenHeartWeek()
+        {
+            if (HeartWeek == null)
+            {
+                return;
+            }
+
+            HeartWeek.Opened(Now);
+            OpenOverlay(Overlay.HeartWeek);
+        }
+
+        /// <summary>Back from a Heart Week level to its page over Home: a win just counted fills the bar there.</summary>
+        public void ReturnToHeartWeek()
+        {
+            GoHome();
+            if (HeartWeek == null)
+            {
+                return;
+            }
+
+            HeartWeek.Returned(Now);
+            OpenOverlay(Overlay.HeartWeek);
+        }
+
+        /// <summary>The page's Level button: the season's next level (its levels play in order, a loss replays it).</summary>
+        public void PlayHeartWeek()
+        {
+            if (HeartWeek != null && !HeartWeek.Trail.Done(HeartWeek.Wins))
+            {
+                OpenEvent(HeartWeek.Pack, HeartWeek.Trail.NextLevel(HeartWeek.Wins), season: true);
+            }
+        }
+
+        /// <summary>A Heart Week level won (<paramref name="index"/>, 1-based): counted once, when it is the next one.</summary>
+        public void HeartWeekWon(int index) => HeartWeek?.Won(index);
+
+        /// <summary>
+        /// Opens level <paramref name="index"/> of <paramref name="pack"/> (1-based, clamped) on the round level screen; a
+        /// <paramref name="season"/> level (Heart Week's) counts its win and goes back to its page.
+        /// </summary>
+        public void OpenEvent(EventPack pack, int index, bool season = false)
         {
             int count = pack.Rounds.LevelCount;
             int number = Math.Max(1, Math.Min(count, index));
@@ -264,7 +317,7 @@ namespace Bloomlings.Playtest.Design
 
             Sound.Play(SoundCue.Click);
             IReadOnlyDictionary<char, string>? palette = picture == null ? null : pack.PaletteOf(picture.Id);
-            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)))));
+            ShowRound(new RoundLevelScreen(this, number, level, picture, new RoundBrowse(pack, number, count, palette, pack.Id + "/" + (picture?.Id ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture)), season)));
         }
 
         /// <summary>The round level <see cref="Screen.RoundLevel"/> plays (0 when none).</summary>
@@ -443,6 +496,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGame)
             || IsOpen(Overlay.MiniGamePhysics)
             || IsOpen(Overlay.MiniGameGarden)
+            || IsOpen(Overlay.HeartWeek)
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
             || OnlineRoutines.HasWork
@@ -460,7 +514,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
 
         private string? _homeToast;
@@ -1023,7 +1077,15 @@ namespace Bloomlings.Playtest.Design
                     CloseProfile();
                     return true;
                 case Screen.RoundLevel:
-                    GoHome();
+                    if (Round?.Browse?.Season == true)
+                    {
+                        ReturnToHeartWeek();
+                    }
+                    else
+                    {
+                        GoHome();
+                    }
+
                     return true;
                 default:
                     return false;
@@ -1721,6 +1783,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameInfo:
                         SlingshotPhysicsScreen.Info(p, this, since);
+                        break;
+                    case Overlay.HeartWeek:
+                        HeartWeekScreen.Draw(p, this, since);
                         break;
                     case Overlay.Explainer:
                         if (_explainer != null)

@@ -122,7 +122,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   edit card's avatars, its name and frames; and the Store's Animations 42–43: the clearing styles' live previews, then
   their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
   on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
-  ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames; 450–452 the explainer over Slingshot+: three items in, everything shown, its taps, `--explainer-motion` writing its video's frames; 460–466 the offer looks: the whole picture in the orange frame, in the cream rim, without an outer card, each with one purchase and two, and the playtest's switch; 470–476 Sprig's Garden: Home's garden bubble, the first garden,
+  ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames; 450–452 the explainer over Slingshot+: three items in, everything shown, its taps, `--explainer-motion` writing its video's frames; 460–466 the offer looks: the whole picture in the orange frame, in the cream rim, without an outer card, each with one purchase and two, and the playtest's switch; 480–486 Sprig's Garden: Home's garden bubble, the first garden,
   the mockup's garden mid-dig, no shovel left, a garden done, its explainer, the big last garden) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
   last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
   slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
@@ -598,7 +598,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (the offers' purchase card: the orange frame round a cream panel with a light well, the frame without its corner flowers,
   `Decor/garden-card.png`, the owner's word of 2026-12-15; `SprigGardenScreen.Card`); over the owner's garden (`Decor/garden-background.jpg`); its (i) the explainer. `tools/sprig-garden/prepare_garden.py`
   cleans and cuts the owner's pictures (originals and the mockup in `tools/sprig-garden/source/`); `SprigGardenLookTests`;
-  preview frames 470–476.
+  preview frames 480–486.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always
@@ -624,6 +624,23 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   slots `ui.explainer*`; the playtest's `Explainers` draws it. Slingshot+'s (i) is the first
   (`SlingshotPhysicsScreen.Guide`: the bar and the chest, the acorns, the structure, what pops, what cracks, the band for
   what never breaks); preview frames 450–452, `ExplainerLookTests`. Unity is not ported yet.
+- Heart Week (the owner's word and pictures of 2026-12-15, after Squeeze Pop's Rail Rush map; liveops plan §4.4): a map page
+  of the season's levels in the full playtest, opened by Home's first left bubble (the owner's winged chest,
+  `Decor/bubble-heartweek.png`). The owner's map is four 1080 × 2400 tiles (`Decor/heartweek-map-1..4.jpg`, one 1080 × 9600
+  picture, kept at full size in the APK) scrolled up from its bottom, with the owner's chests at the archive's checkpoints
+  (`HeartWeekMap.Chests`), the grand chest at the top, and clouds, a hot-air balloon and heart balloons moving slowly
+  (`HeartWeekLook.CloudAt`, `BalloonAt`, `HeartsAt`); pictures from `tools/heartweek/prepare.py` (originals in
+  `tools/heartweek/source/`, record `assets.json`). At the top: the info button (its explainer), the logo, the time left
+  (`HeartWeekLook.EndsAt`: the window 2027-02-05 to 02-15, before it the next Monday), the round close, and the pink
+  checkpoint bar (`ProgressBars`, the wins toward the next chest on its plaque, the grand chest the final prize); at the
+  bottom the red "Level N" button with N in a heart. The season's levels are the Valentine series
+  (`content/events/valentine/published`, a dev pack of its `game/`, the APK's `season/` assets, `EventPack.ReadSet`), cut
+  into the map's 10 chests (`HeartWeekTrail`: chest k at round((k+1)·levels/10) wins); a season level (`RoundBrowse.Season`)
+  has the sign "Heart Week N / M", back and Next return to the page and a win counts once; after a chest is reached the map
+  glides on to the next (`GlideDelay`, `GlideSeconds`). A tap on a chest opens its tooltip with its prizes
+  (`HeartWeekLook.Prizes`, stand-ins, shown, not credited). The progress lives in memory only (`HeartWeekSession`); the
+  test button adds a win or starts over. The kit's `HeartWeekLook` (`HeartWeekLookTests`), the playtest's `HeartWeekScreen`;
+  preview frames 470–477. Unity is not ported yet.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
