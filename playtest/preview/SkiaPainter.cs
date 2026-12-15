@@ -351,6 +351,67 @@ namespace Bloomlings.Playtest.Preview
             paint.Shader = null;
         }
 
+        // The indexed meshes' arrays by their lengths (SKVertices copies whole arrays): a frame's meshes build nothing new.
+        private readonly Dictionary<int, SKPoint[]> _indexedPositions = new Dictionary<int, SKPoint[]>();
+        private readonly Dictionary<int, SKPoint[]> _indexedTexels = new Dictionary<int, SKPoint[]>();
+        private readonly Dictionary<int, SKColor[]> _indexedColors = new Dictionary<int, SKColor[]>();
+        private readonly Dictionary<int, ushort[]> _indexedIndices = new Dictionary<int, ushort[]>();
+
+        /// <summary>
+        /// Draws indexed triangles with <c>DrawVertices</c> (an image shader of the picture, clamped or repeating; with
+        /// <paramref name="vertexAlpha"/> white vertex colours of each vertex's alpha, combined with the picture by
+        /// <see cref="SKBlendMode.Modulate"/>, so a feathered skirt fades).
+        /// </summary>
+        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null)
+        {
+            indexCount -= indexCount % 3;
+            if (indexCount < 3 || vertexCount < 3 || _sink != null)
+            {
+                return;
+            }
+
+            SKImage? image = MeshImage(texture);
+            if (image == null)
+            {
+                return;
+            }
+
+            SKPoint[] points = Exact(_indexedPositions, vertexCount), texels = Exact(_indexedTexels, vertexCount);
+            SKColor[]? colors = vertexAlpha != null ? Exact(_indexedColors, vertexCount) : null;
+            ushort[] order = Exact(_indexedIndices, indexCount);
+            float w = image.Width, h = image.Height;
+            for (int i = 0; i < vertexCount; i++)
+            {
+                int at = (firstVertex + i) * 2;
+                points[i] = new SKPoint(positions[at], positions[at + 1]);
+                texels[i] = new SKPoint(uvs[at] * w, uvs[at + 1] * h);
+                if (colors != null)
+                {
+                    colors[i] = new SKColor(255, 255, 255, vertexAlpha![firstVertex + i]);
+                }
+            }
+
+            Array.Copy(indices, firstIndex, order, 0, indexCount);
+            using SKVertices vertices = SKVertices.CreateCopy(SKVertexMode.Triangles, points, texels, colors, order);
+            SKShaderTileMode mode = texture.Repeat ? SKShaderTileMode.Repeat : SKShaderTileMode.Clamp;
+            using SKShader shader = image.ToShader(mode, mode, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+            SKPaint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
+            paint.Shader = shader;
+            Canvas.DrawVertices(vertices, SKBlendMode.Modulate, paint);
+            paint.Shader = null;
+        }
+
+        private static T[] Exact<T>(Dictionary<int, T[]> arrays, int length)
+        {
+            if (!arrays.TryGetValue(length, out T[]? array))
+            {
+                array = new T[length];
+                arrays[length] = array;
+            }
+
+            return array;
+        }
+
         /// <summary>A mesh's picture: the owner's (decoded once) or a made one (made once at its size, kept with the pictures).</summary>
         private SKImage? MeshImage(MeshTexture texture)
         {
