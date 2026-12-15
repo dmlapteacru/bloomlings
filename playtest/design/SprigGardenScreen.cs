@@ -10,25 +10,17 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// Sprig's Garden's game in the app's memory (<see cref="SprigGardenGame"/>) with what its page needs beside it: the bar's
-    /// checkpoints, the tool in hand, and when each dig, found shape, scan and bomb was first seen on the page's clock (its
-    /// motion plays from there).
+    /// checkpoints and when each dig and found shape was first seen on the page's clock (its motion plays from there).
     /// </summary>
     public sealed class SprigGardenSession
     {
         private readonly List<float> _digAt = new List<float>();
         private readonly List<float> _foundAt = new List<float>();
-        private readonly List<float> _scanAt = new List<float>();
 
         public SprigGardenGame Game { get; private set; } = new SprigGardenGame();
 
         /// <summary>The bar's checkpoints: one a garden, each its own reward, the chest at the end.</summary>
         public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(GardenStages.Rewards(GardenStages.All));
-
-        /// <summary>The tool a tap on a bed uses: the shovel, or a bomb or a radar picked from the bottom.</summary>
-        public GardenToolKind Armed { get; set; } = GardenToolKind.Shovel;
-
-        /// <summary>The bombs gone off in this garden: their middle bed and when.</summary>
-        public List<(int X, int Y, float At)> Bombs { get; } = new List<(int X, int Y, float At)>();
 
         /// <summary>When the garden on came on, when it was done (−1 before), and when a tap found no shovel (−1 never).</summary>
         public float StageAt { get; private set; }
@@ -37,29 +29,19 @@ namespace Bloomlings.Playtest.Design
 
         public float EmptyAt { get; set; } = -1f;
 
-        /// <summary>When dig <paramref name="order"/> showed (the page's clock); a bomb's later beds a little after its middle.</summary>
+        /// <summary>When dig <paramref name="order"/> showed (the page's clock).</summary>
         public float DigAt(int order) => order < _digAt.Count ? _digAt[order] : float.MaxValue;
 
         /// <summary>When the <paramref name="n"/>-th found shape (<see cref="SprigGardenGame.FoundOrder"/>) was found.</summary>
         public float FoundAt(int n) => n < _foundAt.Count ? _foundAt[n] : float.MaxValue;
 
-        public float ScanAt(int n) => n < _scanAt.Count ? _scanAt[n] : float.MaxValue;
-
-        /// <summary>Stamps the game's new digs, found shapes and scans with the page's clock <paramref name="now"/>.</summary>
+        /// <summary>Stamps the game's new digs and found shapes with the page's clock <paramref name="now"/>.</summary>
         public void Sync(float now)
         {
             SprigGardenGame game = Game;
             while (_digAt.Count < game.Digs.Count)
             {
-                GardenDig dig = game.Digs[_digAt.Count];
-                float at = now;
-                if (dig.By == GardenTool.Bomb && Bombs.Count > 0)
-                {
-                    (int bx, int by, float bombAt) = Bombs[Bombs.Count - 1];
-                    at = bombAt + SprigGardenLook.BombDelay(dig.X, dig.Y, bx, by);
-                }
-
-                _digAt.Add(at);
+                _digAt.Add(now);
             }
 
             while (_foundAt.Count < game.FoundOrder.Count)
@@ -77,11 +59,6 @@ namespace Bloomlings.Playtest.Design
 
                 _foundAt.Add(last + (SprigGardenLook.DigSeconds * 0.6f));
                 _ = shape;
-            }
-
-            while (_scanAt.Count < game.Scans.Count)
-            {
-                _scanAt.Add(now);
             }
 
             if (game.StageCleared && ClearedAt < 0f)
@@ -108,9 +85,6 @@ namespace Bloomlings.Playtest.Design
         {
             _digAt.Clear();
             _foundAt.Clear();
-            _scanAt.Clear();
-            Bombs.Clear();
-            Armed = GardenToolKind.Shovel;
             StageAt = now;
             ClearedAt = -1f;
             EmptyAt = -1f;
@@ -123,10 +97,9 @@ namespace Bloomlings.Playtest.Design
     /// behind it, the header (the blue info button opening the explainer, the owner's logo, the red round close), the
     /// checkpoints' bar with each garden's reward and the chest, the time left, the "Find:" panel with the garden's shapes
     /// (each checked once found), the beds in the owner's wooden frame (the owner's soil tiles; a dug bed lifts off with
-    /// crumbs, a gem's block pops in where a shape lies, a found shape glows), and the shovel, the bomb and the radar at the
-    /// bottom with their counts and their "+" (a prototype's test). A tap on a bed digs it with the tool in hand: the
-    /// shovel (one shovel), a bomb (the 3 × 3 round it) or a radar (shows what lies under the 3 × 3, digging none). The
-    /// garden done, its card shows the checkpoint's reward and the next garden. Rewards are shown, not credited.
+    /// crumbs, a gem's block pops in where a shape lies, a found shape glows), and the shovel at the bottom with its count and
+    /// its "+" (no bomb and no radar: the owner's word of 2026-12-15). A tap on a bed digs it for one shovel. The garden
+    /// done, its card shows the checkpoint's reward and the next garden. Rewards are shown, not credited.
     /// </summary>
     public static class SprigGardenScreen
     {
@@ -162,12 +135,12 @@ namespace Bloomlings.Playtest.Design
                 p.Hit(SprigGardenLook.Grid(r), () => Tap(app, r, p.TapPoint.X, p.TapPoint.Y));
             }
 
-            Tools(p, app, r, s, app.Now);
-            if (game.Shovels <= 0 && s.Armed == GardenToolKind.Shovel && open)
+            Shovel(p, app, r, s, app.Now);
+            if (game.Shovels <= 0 && open)
             {
-                Box line = new Box(safe.Left, r.Tools[0].Top - p.U(52f), safe.Right, r.Tools[0].Top - p.U(8f));
+                Box line = new Box(safe.Left, r.Shovel.Top - p.U(66f), safe.Right, r.Shovel.Top - p.U(10f));
                 p.Mark("font.shop");
-                p.Text(PlaytestText.T("minigame.garden.empty"), line.CenterX, line.CenterY, NavigationSkin.Balance, C.TextOnColor, line.Width * 0.9f, line.Height * 0.5f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
+                p.Text(PlaytestText.T("minigame.garden.empty"), line.CenterX, line.CenterY, NavigationSkin.Balance, C.TextOnColor, line.Width * 0.9f, p.U(40f) / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
             }
 
             if (game.StageCleared && s.ClearedAt >= 0f && app.Now - s.ClearedAt >= SprigGardenLook.ClearedDelay)
@@ -292,8 +265,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The beds in the owner's frame: a bed not dug its soil tile (lifting off with crumbs for a moment after its dig), a
-        /// dug one a shade in the soil with a gem's block popping in where a shape lies, a found shape glowing; a radar's
-        /// marks on the beds it showed; a bomb's flash and a radar's ring.
+        /// dug one a shade in the soil with a gem's block popping in where a shape lies, a found shape glowing.
         /// </summary>
         private static void Board(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
         {
@@ -365,10 +337,6 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     DrawTile(p, tile);
-                    if (game.IsScanned(x, y) && order < 0)
-                    {
-                        Peek(p, tile, game.ShapeAt(x, y) is int shape && shape >= 0 ? game.Shapes[shape].Kind : (GardenShapeKind?)null);
-                    }
 
                     if (alpha < 1f)
                     {
@@ -382,29 +350,6 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
-            foreach ((int bx, int by, float at) in s.Bombs)
-            {
-                (float radius, float alpha) = SprigGardenLook.BombFlash(now - at);
-                if (alpha > 0f)
-                {
-                    Box bed = SprigGardenLook.Cell(r, bx, by);
-                    p.Mark("ui.minigame.garden.bomb");
-                    p.FillCircle(bed.CenterX, bed.CenterY, radius * cell, C.CreamTop.WithAlpha(0.55f * alpha));
-                    p.StrokeCircle(bed.CenterX, bed.CenterY, radius * cell, cell * 0.08f, C.GardenGemO.WithAlpha(alpha));
-                }
-            }
-
-            for (int i = 0; i < game.Scans.Count; i++)
-            {
-                (float radius, float alpha) = SprigGardenLook.RadarRing(now - s.ScanAt(i));
-                if (alpha > 0f)
-                {
-                    Box bed = SprigGardenLook.Cell(r, game.Scans[i].X, game.Scans[i].Y);
-                    p.Mark("ui.minigame.garden.radar");
-                    p.StrokeCircle(bed.CenterX, bed.CenterY, radius * cell, cell * 0.07f, C.ButtonBlue.WithAlpha(alpha));
-                    p.StrokeCircle(bed.CenterX, bed.CenterY, radius * cell * 0.7f, cell * 0.04f, C.CreamTop.WithAlpha(0.7f * alpha));
-                }
-            }
         }
 
         /// <summary>The owner's wooden frame round the soil (a 9-slice: its corner blocks whole, its bars and soil stretched), else a drawn frame.</summary>
@@ -473,22 +418,6 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A radar's mark on a bed it showed: a gem's colour peeking through (a sparkle) where a shape lies, a faint dot on plain soil.</summary>
-        private static void Peek(IPainter p, Box tile, GardenShapeKind? kind)
-        {
-            p.Mark("ui.minigame.garden.radar");
-            if (kind is GardenShapeKind k)
-            {
-                float s = tile.Width * 0.22f;
-                p.FillCircle(tile.CenterX, tile.CenterY, s * 1.3f, C.CreamTop.WithAlpha(0.5f));
-                Gem(p, Box.FromCenter(tile.CenterX, tile.CenterY, s * 1.6f, s * 1.6f), k, 0f);
-            }
-            else
-            {
-                p.FillCircle(tile.CenterX, tile.CenterY, tile.Width * 0.09f, C.CreamTop.WithAlpha(0.45f));
-            }
-        }
-
         /// <summary>The crumbs of soil a bed throws when dug.</summary>
         private static void Crumbs(IPainter p, Box bed, float since, float cell)
         {
@@ -503,174 +432,93 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The shovel, the bomb and the radar at the bottom: each on a cream tile with its count and the green "+"; the tool in
-        /// hand lifted in a gold glow; a tap picks it (<see cref="PickTool"/>: one with none left gets more, the prototype's
-        /// test); the shovel's tile shakes when a tap on a bed found no shovel.
+        /// The shovel at the bottom on a cream tile with its count and the green "+" (no bomb and no radar since the owner's word
+        /// of 2026-12-15); with none left a tap on it gets more (the prototype's test, as its "+" says); it shakes when a tap on a
+        /// bed found no shovel.
         /// </summary>
-        private static void Tools(IPainter p, DesignApp app, SprigGardenRegions r, SprigGardenSession s, float now)
+        private static void Shovel(IPainter p, DesignApp app, SprigGardenRegions r, SprigGardenSession s, float now)
         {
             SprigGardenGame game = s.Game;
             p.Mark("ui.minigame.garden.tools");
-            for (int i = 0; i < 3; i++)
+            Box tile = r.Shovel;
+            if (s.EmptyAt >= 0f && now - s.EmptyAt < 0.4f)
             {
-                var kind = (GardenToolKind)i;
-                Box tile = r.Tools[i];
-                int count = kind switch { GardenToolKind.Shovel => game.Shovels, GardenToolKind.Bomb => game.Bombs, _ => game.Radars };
-                bool armed = s.Armed == kind;
-                if (kind == GardenToolKind.Shovel && s.EmptyAt >= 0f && now - s.EmptyAt < 0.4f)
-                {
-                    float t = (now - s.EmptyAt) / 0.4f;
-                    tile = tile.Offset((float)Math.Sin(t * Math.PI * 6) * (1f - t) * tile.Width * 0.06f, 0f);
-                }
-
-                if (armed && kind != GardenToolKind.Shovel)
-                {
-                    tile = tile.Offset(0f, -tile.Height * 0.08f);
-                    p.FillRound(tile.Inset(-p.U(10f)), tile.Height * 0.3f, C.GardenGemO.WithAlpha(0.55f));
-                }
-
-                Kit.RaisedRow(p, tile, tile.Height * 0.24f, armed ? GardenLook.White : GardenLook.RowCream);
-                (Box icon, Box plus, Box countBox) = SprigGardenLook.Tool(tile);
-                if (count <= 0)
-                {
-                    p.PushAlpha(0.5f);
-                }
-
-                ToolIcon(p, kind, icon);
-                if (count <= 0)
-                {
-                    p.PopAlpha();
-                }
-
-                Count(p, countBox, PlaytestText.F("minigame.garden.count", count), pill: false);
-                GardenToolKind picked = kind;
-                p.Hit(tile, () => PickTool(app, picked));
-                if (p.HasSprite(GameNavigationDesign.Plus))
-                {
-                    p.Sprite(GameNavigationDesign.Plus, plus);
-                }
-                else
-                {
-                    p.FillCircle(plus.CenterX, plus.CenterY, plus.Width / 2f, C.ButtonPrimary);
-                    p.Line(plus.CenterX - (plus.Width * 0.22f), plus.CenterY, plus.CenterX + (plus.Width * 0.22f), plus.CenterY, plus.Width * 0.12f, C.TextOnColor);
-                    p.Line(plus.CenterX, plus.CenterY - (plus.Width * 0.22f), plus.CenterX, plus.CenterY + (plus.Width * 0.22f), plus.Width * 0.12f, C.TextOnColor);
-                }
-
+                float t = (now - s.EmptyAt) / 0.4f;
+                tile = tile.Offset((float)Math.Sin(t * Math.PI * 6) * (1f - t) * tile.Width * 0.06f, 0f);
             }
-        }
 
-        /// <summary>
-        /// A tap on a tool's tile: the shovel in hand; the bomb or the radar picked for the next bed (again, back to the
-        /// shovel); a tool with none left gets more instead, as its green "+" says (a prototype's test: ten shovels, one bomb
-        /// or radar).
-        /// </summary>
-        private static void PickTool(DesignApp app, GardenToolKind picked)
-        {
-            SprigGardenSession s = app.Garden;
-            SprigGardenGame game = s.Game;
-            int count = picked switch { GardenToolKind.Shovel => game.Shovels, GardenToolKind.Bomb => game.Bombs, _ => game.Radars };
-            if (count <= 0)
+            Kit.RaisedRow(p, tile, tile.Height * 0.24f, GardenLook.RowCream);
+            (Box icon, Box plus, Box countBox) = SprigGardenLook.Tool(tile);
+            if (game.Shovels <= 0)
             {
-                switch (picked)
-                {
-                    case GardenToolKind.Shovel:
-                        game.AddShovels(SprigGardenGame.TestShovels);
-                        break;
-                    case GardenToolKind.Bomb:
-                        game.AddBombs(SprigGardenGame.TestTools);
-                        break;
-                    default:
-                        game.AddRadars(SprigGardenGame.TestTools);
-                        break;
-                }
+                p.PushAlpha(0.5f);
             }
-            else if (picked == GardenToolKind.Shovel || s.Armed == picked)
+
+            ShovelIcon(p, icon);
+            if (game.Shovels <= 0)
             {
-                s.Armed = GardenToolKind.Shovel;
+                p.PopAlpha();
+            }
+
+            Count(p, countBox, PlaytestText.F("minigame.garden.count", game.Shovels), pill: false);
+            if (p.HasSprite(GameNavigationDesign.Plus))
+            {
+                p.Sprite(GameNavigationDesign.Plus, plus);
             }
             else
             {
-                s.Armed = picked;
+                p.FillCircle(plus.CenterX, plus.CenterY, plus.Width / 2f, C.ButtonPrimary);
+                p.Line(plus.CenterX - (plus.Width * 0.22f), plus.CenterY, plus.CenterX + (plus.Width * 0.22f), plus.CenterY, plus.Width * 0.12f, C.TextOnColor);
+                p.Line(plus.CenterX, plus.CenterY - (plus.Width * 0.22f), plus.CenterX, plus.CenterY + (plus.Width * 0.22f), plus.Width * 0.12f, C.TextOnColor);
             }
 
-            app.Sound.Play(SoundCue.Click);
+            p.Hit(tile, () =>
+            {
+                if (s.Game.Shovels <= 0)
+                {
+                    s.Game.AddShovels(SprigGardenGame.TestShovels);
+                }
+
+                app.Sound.Play(SoundCue.Click);
+            });
         }
 
-        /// <summary>A tool's icon, drawn (the owner's pictures to come): a trowel, a navy bomb with a yellow flower, a blue radar.</summary>
-        internal static void ToolIcon(IPainter p, GardenToolKind kind, Box box)
+        /// <summary>The shovel's icon, drawn (the owner's picture to come): a trowel with an orange handle.</summary>
+        internal static void ShovelIcon(IPainter p, Box box)
         {
             float s = box.Width;
-            switch (kind)
+            p.Mark("ui.minigame.garden.tool.shovel");
+            p.PushRotate(35f, box.CenterX, box.CenterY);
+            p.FillRound(new Box(box.CenterX - (s * 0.09f), box.Top - (s * 0.02f), box.CenterX + (s * 0.09f), box.Top + (s * 0.44f)), s * 0.08f, C.WoodLine);
+            p.FillRound(new Box(box.CenterX - (s * 0.07f), box.Top, box.CenterX + (s * 0.07f), box.Top + (s * 0.42f)), s * 0.06f, C.ButtonOrange);
+            p.FillRound(new Box(box.CenterX - (s * 0.05f), box.Top + (s * 0.02f), box.CenterX - (s * 0.01f), box.Top + (s * 0.38f)), s * 0.02f, C.WoodLight);
+            p.FillRound(new Box(box.CenterX - (s * 0.04f), box.Top + (s * 0.38f), box.CenterX + (s * 0.04f), box.Top + (s * 0.5f)), s * 0.02f, C.StoneFace.Darken(0.2f));
+            float[] blade =
             {
-                case GardenToolKind.Shovel:
-                    p.Mark("ui.minigame.garden.tool.shovel");
-                    p.PushRotate(35f, box.CenterX, box.CenterY);
-                    p.FillRound(new Box(box.CenterX - (s * 0.09f), box.Top - (s * 0.02f), box.CenterX + (s * 0.09f), box.Top + (s * 0.44f)), s * 0.08f, C.WoodLine);
-                    p.FillRound(new Box(box.CenterX - (s * 0.07f), box.Top, box.CenterX + (s * 0.07f), box.Top + (s * 0.42f)), s * 0.06f, C.ButtonOrange);
-                    p.FillRound(new Box(box.CenterX - (s * 0.05f), box.Top + (s * 0.02f), box.CenterX - (s * 0.01f), box.Top + (s * 0.38f)), s * 0.02f, C.WoodLight);
-                    p.FillRound(new Box(box.CenterX - (s * 0.04f), box.Top + (s * 0.38f), box.CenterX + (s * 0.04f), box.Top + (s * 0.5f)), s * 0.02f, C.StoneFace.Darken(0.2f));
-                    float[] blade =
-                    {
-                        box.CenterX - (s * 0.2f), box.Top + (s * 0.48f),
-                        box.CenterX + (s * 0.2f), box.Top + (s * 0.48f),
-                        box.CenterX + (s * 0.16f), box.Top + (s * 0.8f),
-                        box.CenterX, box.Bottom,
-                        box.CenterX - (s * 0.16f), box.Top + (s * 0.8f),
-                    };
-                    float[] rim = (float[])blade.Clone();
-                    for (int k = 0; k < rim.Length; k += 2)
-                    {
-                        rim[k] = box.CenterX + ((rim[k] - box.CenterX) * 1.14f);
-                        rim[k + 1] = box.Top + (s * 0.64f) + ((rim[k + 1] - box.Top - (s * 0.64f)) * 1.14f);
-                    }
-
-                    p.FillPolygon(rim, 5, C.InkBrown.WithAlpha(0.85f));
-                    p.FillPolygon(blade, 5, C.ButtonBlue.Mix(C.StoneFace, 0.75f).Darken(0.12f));
-                    float[] shine =
-                    {
-                        box.CenterX - (s * 0.14f), box.Top + (s * 0.52f),
-                        box.CenterX, box.Top + (s * 0.52f),
-                        box.CenterX, box.Bottom - (s * 0.06f),
-                        box.CenterX - (s * 0.11f), box.Top + (s * 0.78f),
-                    };
-                    p.FillPolygon(shine, 4, C.CreamTop.WithAlpha(0.7f));
-                    p.PopTransform();
-                    break;
-                case GardenToolKind.Bomb:
-                    p.Mark("ui.minigame.garden.tool.bomb");
-                    float cx = box.CenterX, cy = box.CenterY + (s * 0.08f), rr = s * 0.36f;
-                    p.Line(cx + (rr * 0.4f), cy - (rr * 0.85f), cx + (rr * 0.75f), cy - (rr * 1.25f), s * 0.05f, C.WoodMid);
-                    p.FillCircle(cx + (rr * 0.8f), cy - (rr * 1.3f), s * 0.06f, C.GardenGemO);
-                    p.FillRound(Box.FromCenter(cx + (rr * 0.3f), cy - (rr * 0.82f), rr * 0.5f, rr * 0.3f), rr * 0.08f, C.StoneFace.Darken(0.3f));
-                    p.FillCircle(cx, cy, rr, C.ButtonDark);
-                    p.FillCircle(cx - (rr * 0.1f), cy - (rr * 0.1f), rr * 0.82f, C.ButtonDark.Lighten(0.15f));
-                    for (int k = 0; k < 5; k++)
-                    {
-                        double a = (k * Math.PI * 2.0 / 5.0) - (Math.PI / 2.0);
-                        p.FillCircle(cx + (float)Math.Cos(a) * rr * 0.28f, cy + (float)Math.Sin(a) * rr * 0.28f, rr * 0.22f, C.GardenGemO);
-                    }
-
-                    p.FillCircle(cx, cy, rr * 0.16f, C.GardenGemJ);
-                    p.FillCircle(cx - (rr * 0.45f), cy - (rr * 0.45f), rr * 0.14f, C.CreamTop.WithAlpha(0.7f));
-                    break;
-                default:
-                    p.Mark("ui.minigame.garden.tool.radar");
-                    float x0 = box.CenterX, y0 = box.CenterY, r0 = s * 0.42f;
-                    p.FillCircle(x0, y0, r0, C.ButtonBlue.Darken(0.25f));
-                    p.FillCircle(x0, y0, r0 * 0.88f, C.ButtonBlue);
-                    p.StrokeCircle(x0, y0, r0 * 0.6f, s * 0.025f, C.CreamTop.WithAlpha(0.6f));
-                    p.StrokeCircle(x0, y0, r0 * 0.32f, s * 0.025f, C.CreamTop.WithAlpha(0.6f));
-                    float[] sweep =
-                    {
-                        x0, y0,
-                        x0 + (r0 * 0.86f), y0 - (r0 * 0.1f),
-                        x0 + (r0 * 0.6f), y0 - (r0 * 0.62f),
-                    };
-                    p.FillPolygon(sweep, 3, C.CreamTop.WithAlpha(0.45f));
-                    p.FillCircle(x0, y0, s * 0.05f, C.CreamTop);
-                    p.FillCircle(x0 - (r0 * 0.45f), y0 - (r0 * 0.45f), r0 * 0.14f, C.CreamTop.WithAlpha(0.55f));
-                    break;
+                box.CenterX - (s * 0.2f), box.Top + (s * 0.48f),
+                box.CenterX + (s * 0.2f), box.Top + (s * 0.48f),
+                box.CenterX + (s * 0.16f), box.Top + (s * 0.8f),
+                box.CenterX, box.Bottom,
+                box.CenterX - (s * 0.16f), box.Top + (s * 0.8f),
+            };
+            float[] rim = (float[])blade.Clone();
+            for (int k = 0; k < rim.Length; k += 2)
+            {
+                rim[k] = box.CenterX + ((rim[k] - box.CenterX) * 1.14f);
+                rim[k + 1] = box.Top + (s * 0.64f) + ((rim[k + 1] - box.Top - (s * 0.64f)) * 1.14f);
             }
+
+            p.FillPolygon(rim, 5, C.InkBrown.WithAlpha(0.85f));
+            p.FillPolygon(blade, 5, C.ButtonBlue.Mix(C.StoneFace, 0.75f).Darken(0.12f));
+            float[] shine =
+            {
+                box.CenterX - (s * 0.14f), box.Top + (s * 0.52f),
+                box.CenterX, box.Top + (s * 0.52f),
+                box.CenterX, box.Bottom - (s * 0.06f),
+                box.CenterX - (s * 0.11f), box.Top + (s * 0.78f),
+            };
+            p.FillPolygon(shine, 4, C.CreamTop.WithAlpha(0.7f));
+            p.PopTransform();
         }
 
         /// <summary>A count in the game's letters (white Lilita One in a dark brown outline), on a small gold pill when <paramref name="pill"/>.</summary>
@@ -687,7 +535,7 @@ namespace Bloomlings.Playtest.Design
             p.Text(text, box.CenterX, box.CenterY, OfferLook.CountType, look.FillTop, box.Width * (pill ? 0.86f : 1.2f), box.Height * (pill ? 0.72f : 0.92f) / p.U(OfferLook.CountType.Size), look);
         }
 
-        /// <summary>A tap on the beds: the bed under the finger dug with the tool in hand (the bomb and the radar go back to the shovel after one use).</summary>
+        /// <summary>A tap on the beds: the bed under the finger dug for one shovel.</summary>
         private static void Tap(DesignApp app, SprigGardenRegions r, float x, float y)
         {
             SprigGardenSession s = app.Garden;
@@ -697,42 +545,19 @@ namespace Bloomlings.Playtest.Design
             }
 
             SprigGardenGame game = s.Game;
-            switch (s.Armed)
+            if (game.IsDug(bx, by))
             {
-                case GardenToolKind.Bomb:
-                    if (game.Bomb(bx, by))
-                    {
-                        s.Bombs.Add((bx, by, app.Now));
-                        app.Sound.Play(SoundCue.Booster);
-                    }
+                return;
+            }
 
-                    s.Armed = GardenToolKind.Shovel;
-                    break;
-                case GardenToolKind.Radar:
-                    if (game.Radar(bx, by))
-                    {
-                        app.Sound.Play(SoundCue.Booster);
-                    }
-
-                    s.Armed = GardenToolKind.Shovel;
-                    break;
-                default:
-                    if (game.IsDug(bx, by))
-                    {
-                        return;
-                    }
-
-                    if (game.Dig(bx, by))
-                    {
-                        app.Sound.Play(game.ShapeAt(bx, by) >= 0 ? SoundCue.Clear : SoundCue.Tap);
-                    }
-                    else if (game.Shovels <= 0)
-                    {
-                        s.EmptyAt = app.Now;
-                        app.Sound.Play(SoundCue.Refused);
-                    }
-
-                    break;
+            if (game.Dig(bx, by))
+            {
+                app.Sound.Play(game.ShapeAt(bx, by) >= 0 ? SoundCue.Clear : SoundCue.Tap);
+            }
+            else if (game.Shovels <= 0)
+            {
+                s.EmptyAt = app.Now;
+                app.Sound.Play(SoundCue.Refused);
             }
         }
 
@@ -771,8 +596,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// Sprig's Garden's explainer (<see cref="Explainers"/>, as Slingshot+'s): the logo bright; the bar and the "Find:" panel
         /// lit, their caption under the panel over the beds with an arrow up onto it (find the shapes for the rewards); the
-        /// shovel lit, its caption over it at the left (a tap digs a bed for a shovel); the bomb and the radar lit, their
-        /// caption over them at the right.
+        /// shovel lit, its caption over it (a tap digs a bed for a shovel).
         /// </summary>
         public static Explainer Guide(IPainter p, DesignApp app)
         {
@@ -781,7 +605,6 @@ namespace Bloomlings.Playtest.Design
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             SprigGardenRegions r = SprigGardenLook.Page(safe, u, game.Width, game.Height);
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
-            float margin = p.U(ExplainerLook.MarginUnits);
 
             var find = new ExplainItem(PlaytestText.T("minigame.garden.explain.find")) { CaptionUnits = 48f };
             (_, float findLine, Box findBlock) = Explainers.Caption(p, find);
@@ -791,22 +614,13 @@ namespace Bloomlings.Playtest.Design
                 .ArrowTo(r.Find, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
             ex.Items.Add(find);
 
-            Box shovel = r.Tools[0];
-            var dig = new ExplainItem(PlaytestText.T("minigame.garden.explain.dig")) { CaptionUnits = 44f };
-            (_, float digLine, Box digBlock) = Explainers.Caption(p, dig);
-            dig.At(Math.Max(safe.Left + margin + (digBlock.Width / 2f), shovel.CenterX), shovel.Top - p.U(150f) - digLine)
+            Box shovel = r.Shovel;
+            var dig = new ExplainItem(PlaytestText.T("minigame.garden.explain.dig")) { CaptionUnits = 46f };
+            (_, float digLine, _) = Explainers.Caption(p, dig);
+            dig.At(safe.CenterX, shovel.Top - p.U(170f) - digLine)
                 .Spot(shovel, 8f, (shovel.Height * 0.24f / u) + 8f)
                 .ArrowTo(shovel, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
             ex.Items.Add(dig);
-
-            Box tools = new Box(r.Tools[1].Left, r.Tools[1].Top, r.Tools[2].Right, r.Tools[2].Bottom);
-            var more = new ExplainItem(PlaytestText.T("minigame.garden.explain.tools")) { CaptionUnits = 44f };
-            (_, float moreLine, Box moreBlock) = Explainers.Caption(p, more);
-            more.At(Math.Min(safe.Right - margin - (moreBlock.Width / 2f), tools.CenterX + p.U(40f)), shovel.Top - p.U(330f) - moreLine)
-                .Spot(r.Tools[1], 8f, (shovel.Height * 0.24f / u) + 8f)
-                .Spot(r.Tools[2], 8f, (shovel.Height * 0.24f / u) + 8f)
-                .ArrowTo(r.Tools[2], ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Add(more);
             _ = findBlock;
             // "Tap to continue" over the beds' middle (the tools at the page's bottom are lit).
             ex.TapY = r.Board.CenterY;

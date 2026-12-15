@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace Bloomlings.Client.Tests
 {
-    /// <summary>Sprig's Garden's rules (the owner's word of 2026-12-15): hidden tetrominoes, a shovel a bed, bombs and radars, gardens in turn.</summary>
+    /// <summary>Sprig's Garden's rules (the owner's word of 2026-12-15): hidden tetrominoes, a shovel a bed (no bomb, no radar), gardens in turn.</summary>
     public class SprigGardenGameTests
     {
         [Test]
@@ -95,7 +95,7 @@ namespace Bloomlings.Client.Tests
         public void AShovel_DigsOneBed_AndNoShovel_DigsNothing()
         {
             var game = new SprigGardenGame();
-            Assert.That((game.Shovels, game.Bombs, game.Radars), Is.EqualTo((SprigGardenGame.StartShovels, SprigGardenGame.StartBombs, SprigGardenGame.StartRadars)));
+            Assert.That(game.Shovels, Is.EqualTo(SprigGardenGame.StartShovels));
             Assert.That(game.Dig(0, 0), Is.True);
             Assert.That(game.IsDug(0, 0), Is.True);
             Assert.That(game.Shovels, Is.EqualTo(SprigGardenGame.StartShovels - 1));
@@ -149,38 +149,6 @@ namespace Bloomlings.Client.Tests
             Assert.That(game.Digs, Is.Empty);
             Assert.That(game.Shapes.Count, Is.EqualTo(GardenStages.All[1].Shapes.Length));
             Assert.That(game.Shovels, Is.EqualTo(left), "the shovels carry on to the next garden");
-        }
-
-        [Test]
-        public void ABomb_DigsThe3x3_ForNoShovel_AndARadar_ShowsIt_DiggingNothing()
-        {
-            var game = new SprigGardenGame(GardenStages.All, 2);
-            int shovels = game.Shovels;
-            Assert.That(game.Radar(3, 3), Is.True);
-            Assert.That(game.Radars, Is.EqualTo(SprigGardenGame.StartRadars - 1));
-            Assert.That(game.Digs, Is.Empty, "a radar digs nothing");
-            for (int y = 2; y <= 4; y++)
-            {
-                for (int x = 2; x <= 4; x++)
-                {
-                    Assert.That(game.IsScanned(x, y), Is.True);
-                }
-            }
-
-            Assert.That(game.IsScanned(0, 0), Is.False);
-            Assert.That(game.Radar(1, 1), Is.False, "no radar left");
-            Assert.That(game.Bomb(0, 0), Is.True);
-            Assert.That(game.Bombs, Is.EqualTo(SprigGardenGame.StartBombs - 1));
-            Assert.That(game.Shovels, Is.EqualTo(shovels), "a bomb takes no shovel");
-            Assert.That(game.Digs.Count, Is.EqualTo(4), "a corner bomb digs the 2 × 2 inside the garden");
-            Assert.That(game.Digs.All(d => d.By == GardenTool.Bomb), Is.True);
-            Assert.That(new[] { (0, 0), (1, 0), (0, 1), (1, 1) }.All(c => game.IsDug(c.Item1, c.Item2)), Is.True);
-            Assert.That(game.Bomb(5, 5), Is.False, "no bomb left");
-            game.AddBombs(SprigGardenGame.TestTools);
-            game.AddRadars(SprigGardenGame.TestTools);
-            Assert.That((game.Bombs, game.Radars), Is.EqualTo((1, 1)));
-            Assert.That(game.Bomb(1, 1), Is.True);
-            Assert.That(game.Digs.Count, Is.EqualTo(9), "an overlapping bomb digs only what was left");
         }
 
         [Test]

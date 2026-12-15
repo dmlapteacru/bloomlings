@@ -123,7 +123,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
   on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
   ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames; 450–452 the explainer over Slingshot+: three items in, everything shown, its taps, `--explainer-motion` writing its video's frames; 460–466 the offer looks: the whole picture in the orange frame, in the cream rim, without an outer card, each with one purchase and two, and the playtest's switch; 470–475 Sprig's Garden: Home's garden bubble, the first garden,
-  the mockup's garden mid-dig with a radar's marks, a bomb, a garden done, its explainer) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
+  the mockup's garden mid-dig, no shovel left, a garden done, its explainer) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
   last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
   slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
   from the asset slot registry. `DOTNET_TieredCompilation=0 dotnet run -c Release --project playtest/preview -- --perf`
@@ -584,16 +584,15 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `SprigGardenScreen` (`Overlay.MiniGameGarden`). Its rules are the engine-free `Meta/MiniGames/SprigGardenGame.cs`
   (`SprigGardenGameTests`): six gardens (`GardenStages`, 6 × 5 with two shapes to 7 × 7 with five; the third the mockup's 7 × 6
   with L, T, O, S), each hiding its tetrominoes placed from its seed (`SprigGardenGame.Place`, xorshift, never on each other nor
-  side by side), a tap digging a bed for one shovel, a bomb the 3 × 3 for none, a radar showing what lies under a 3 × 3 without
-  digging; a shape found once all its beds are dug, a garden done once all are; two shovels, a bomb and a radar to start, a
-  tool with none left giving more on a tap (its green "+", the prototype's test); each garden a checkpoint of the game's bar
+  side by side), a tap digging a bed for one shovel (no bomb and no radar: the owner's word of 2026-12-15, "without the scanner
+  and the bomb"); a shape found once all its beds are dug, a garden done once all are; two shovels to start, the shovel with
+  none left giving ten more on a tap (its green "+", the prototype's test); each garden a checkpoint of the game's bar
   with its own reward and the chest (the slingshot's `SlingshotPhysicsCheckpoints`), rewards shown, not credited. The page (the
   kit's `SprigGardenLook`) is the mockup's: info, the owner's logo (`Decor/garden-logo.png`) and close; the bar with each
   reward's count and the time left; the Find: panel with the garden's shapes on cream tiles (×1, checked once found); the beds
   in the owner's wooden frame (`Decor/garden-frame.png` as a 9-slice) with the owner's soil tiles (`Decor/garden-tile.png`)
   lifting off with crumbs when dug, a gem's candy block in the shape's colour (`minigame.garden.gem.*`) popping in, a found
-  shape glowing, a bomb's flash, a radar's ring and marks; the shovel, the bomb and the radar drawn at the bottom with their
-  counts; over the owner's garden (`Decor/garden-background.jpg`); its (i) the explainer. `tools/sprig-garden/prepare_garden.py`
+  shape glowing; the shovel drawn at the bottom with its count; over the owner's garden (`Decor/garden-background.jpg`); its (i) the explainer. `tools/sprig-garden/prepare_garden.py`
   cleans and cuts the owner's pictures (originals and the mockup in `tools/sprig-garden/source/`); `SprigGardenLookTests`;
   preview frames 470–475.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;

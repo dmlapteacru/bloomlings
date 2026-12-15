@@ -5,37 +5,29 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Client.UI.Design
 {
-    /// <summary>The garden's tools at the page's bottom, left to right (the owner's mockup of 2026-12-15).</summary>
-    public enum GardenToolKind
-    {
-        Shovel,
-        Bomb,
-        Radar,
-    }
-
     /// <summary>
     /// Sprig's Garden's page regions (<see cref="SprigGardenLook.Page"/>): the header (info, close, the owner's logo), the
     /// checkpoints' bar and the time left under it, the "Find:" panel, the board in the owner's wooden frame with its grid of
-    /// beds, and the three tools at the bottom.
+    /// beds, and the shovel at the bottom (no bomb and no radar since the owner's word of 2026-12-15).
     /// </summary>
     public sealed record SprigGardenRegions(Box Info, Box Close, Box Logo, Box Bar, Box Timer, Box Find, Box Board,
-        float GridLeft, float GridTop, float Cell, int Columns, int Rows, Box[] Tools);
+        float GridLeft, float GridTop, float Cell, int Columns, int Rows, Box Shovel);
 
     /// <summary>
     /// Sprig's Garden's page (the owner's mockup of 2026-12-15), engine-free: its layout from the safe area, the beds' boxes
     /// and taps, the owner's frame's 9-slice numbers, the gems' colours and the moments of its motion (a bed lifting off with
-    /// crumbs of soil, a gem popping in, a found shape glowing, a bomb's flash, a radar's ring).
+    /// crumbs of soil, a gem popping in, a found shape glowing).
     /// </summary>
     public static class SprigGardenLook
     {
         /// <summary>
         /// The header's and rows' sizes in reference units (a 1080 px page; the mockup measured): the side margin and the gap
         /// over the buttons, the round buttons, the logo's height (its aspect <see cref="LogoAspect"/>), the bar's side margin
-        /// and height, the timer's pill, the "Find:" panel's side margin and height, the tools' size and gaps, and the gaps
-        /// between the rows.
+        /// and height, the timer's pill, the "Find:" panel's side margin and height, the shovel's tile, and the gaps between the
+        /// rows.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 236f, BarSide = 40f, BarHeight = 150f,
-            TimerWidth = 210f, TimerHeight = 60f, FindSide = 60f, FindHeight = 168f, ToolWidth = 190f, ToolHeight = 168f, ToolGap = 34f,
+            TimerWidth = 210f, TimerHeight = 60f, FindSide = 60f, FindHeight = 168f, ToolWidth = 200f, ToolHeight = 176f,
             Gap = 14f, BottomGap = 26f;
 
         /// <summary>The owner's logo's aspect (768 × 336, <c>tools/sprig-garden/prepare_garden.py</c>).</summary>
@@ -70,17 +62,10 @@ namespace Bloomlings.Client.UI.Design
             float findTop = timer.Bottom + (Gap * u);
             Box find = new Box(safe.Left + (FindSide * u), findTop, safe.Right - (FindSide * u), findTop + (FindHeight * u));
 
-            // The tools on the page's bottom, the board between the panel and them.
-            float toolsBottom = safe.Bottom - (BottomGap * u), toolW = ToolWidth * u, toolH = ToolHeight * u, gap = ToolGap * u;
-            var tools = new Box[3];
-            float toolsLeft = safe.CenterX - (((3f * toolW) + (2f * gap)) / 2f);
-            for (int i = 0; i < 3; i++)
-            {
-                float l = toolsLeft + (i * (toolW + gap));
-                tools[i] = new Box(l, toolsBottom - toolH, l + toolW, toolsBottom);
-            }
-
-            float boardTop = find.Bottom + (Gap * u * 1.5f), boardBottom = tools[0].Top - (Gap * u * 1.5f);
+            // The shovel on the page's bottom, the board between the panel and it.
+            float toolBottom = safe.Bottom - (BottomGap * u), toolW = ToolWidth * u, toolH = ToolHeight * u;
+            Box shovel = new Box(safe.CenterX - (toolW / 2f), toolBottom - toolH, safe.CenterX + (toolW / 2f), toolBottom);
+            float boardTop = find.Bottom + (Gap * u * 1.5f), boardBottom = shovel.Top - (Gap * u * 1.5f);
             float availW = safe.Width * 0.92f, availH = Math.Max(1f, boardBottom - boardTop);
             float k = InsetCells / SoilLeft; // the frame's scale in beds a source px
             float spanW = columns + (2f * PadCells) + ((SoilLeft + SoilRight) * k);
@@ -92,7 +77,7 @@ namespace Bloomlings.Client.UI.Design
             Box board = new Box(boardLeft, boardY, boardLeft + boardW, boardY + boardH);
             float gridLeft = board.Left + ((SoilLeft * k) + PadCells) * cell;
             float gridTop = board.Top + ((SoilTop * k) + PadCells) * cell;
-            return new SprigGardenRegions(info, close, logo, bar, timer, find, board, gridLeft, gridTop, cell, columns, rows, tools);
+            return new SprigGardenRegions(info, close, logo, bar, timer, find, board, gridLeft, gridTop, cell, columns, rows, shovel);
         }
 
         /// <summary>The frame's scale on the page: page px a source px of the owner's frame.</summary>
@@ -173,7 +158,7 @@ namespace Bloomlings.Client.UI.Design
             _ => C.GardenGemZ,
         };
 
-        /// <summary>A tool's icon box in its tile, the "+" badge over its top right, and its count's line over its foot.</summary>
+        /// <summary>The shovel's icon box in its tile, the "+" badge over its bottom right, and its count's line over its foot.</summary>
         public static (Box Icon, Box Plus, Box Count) Tool(Box tile)
         {
             float s = Math.Min(tile.Width, tile.Height);
@@ -186,11 +171,8 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- Motion -------------------------------------------------------------------------------------------------------
 
-        /// <summary>A bed's lift-off after it is dug (seconds), a gem's pop, a found shape's glow, a bomb's flash, a radar's ring, the wait before the garden's card.</summary>
-        public const float DigSeconds = 0.34f, GemPopSeconds = 0.3f, FoundSeconds = 0.9f, BombSeconds = 0.45f, RadarSeconds = 0.7f, ClearedDelay = 0.9f;
-
-        /// <summary>How long after the first bed a bomb's beds lift, each one further from its middle a little later (seconds).</summary>
-        public const float BombStagger = 0.05f;
+        /// <summary>A bed's lift-off after it is dug (seconds), a gem's pop, a found shape's glow, the wait before the garden's card.</summary>
+        public const float DigSeconds = 0.34f, GemPopSeconds = 0.3f, FoundSeconds = 0.9f, ClearedDelay = 0.9f;
 
         /// <summary>
         /// The dug tile <paramref name="since"/> seconds after its dig: its scale (up a little), alpha (fading out) and rise
@@ -254,32 +236,5 @@ namespace Bloomlings.Client.UI.Design
             float t = since / FoundSeconds;
             return (float)Math.Abs(Math.Sin(2.0 * Math.PI * t)) * (1f - t);
         }
-
-        /// <summary>A radar's ring <paramref name="since"/> seconds after its scan: its radius (beds, out to the 3 × 3's corner) and alpha.</summary>
-        public static (float Radius, float Alpha) RadarRing(float since)
-        {
-            if (since < 0f || since > RadarSeconds)
-            {
-                return (0f, 0f);
-            }
-
-            float t = since / RadarSeconds;
-            return (0.3f + (1.5f * t), 1f - t);
-        }
-
-        /// <summary>A bomb's flash <paramref name="since"/> seconds after it went off: its radius (beds) and alpha.</summary>
-        public static (float Radius, float Alpha) BombFlash(float since)
-        {
-            if (since < 0f || since > BombSeconds)
-            {
-                return (0f, 0f);
-            }
-
-            float t = since / BombSeconds;
-            return (0.6f + (1.4f * t), (1f - t) * (1f - t));
-        }
-
-        /// <summary>The delay of a bomb's bed at (x, y) after its middle at (cx, cy): the further, the later.</summary>
-        public static float BombDelay(int x, int y, int cx, int cy) => BombStagger * Math.Max(Math.Abs(x - cx), Math.Abs(y - cy));
     }
 }

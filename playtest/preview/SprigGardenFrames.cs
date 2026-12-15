@@ -10,8 +10,8 @@ namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
     /// Sprig's Garden (the owner's mockup and pictures of 2026-12-15; frames 470–475): Home's garden bubble opening the page,
-    /// the first garden fresh, the mockup's garden (7 × 6, four shapes) mid-dig with a shape found and a radar's marks, a bomb
-    /// going off, a garden done with its card, and the page's explainer.
+    /// the first garden fresh, the mockup's garden (7 × 6, four shapes) mid-dig with a shape found, no shovel left, a garden
+    /// done with its card, and the page's explainer.
     /// </summary>
     public static partial class Fixtures
     {
@@ -77,15 +77,15 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(471, "garden-page", "Sprig's Garden: the header (info, the owner's logo, close), the bar with each garden's reward and the chest, the time left, Find: with the first garden's two shapes, the owner's frame and soil tiles, the shovel, the bomb and the radar", (p, data) =>
+            yield return new Fixture(471, "garden-page", "Sprig's Garden: the header (info, the owner's logo, close), the bar with each garden's reward and the chest, the time left, Find: with the first garden's two shapes, the owner's frame and soil tiles, the shovel", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenGame game = app.Garden.Game;
                 SprigGardenRegions r = Page(p, game);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-                Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Find, r.Board }.Concat(r.Tools).All(b => b.Within(safe)), "everything in the safe area");
+                Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Find, r.Board, r.Shovel }.All(b => b.Within(safe)), "everything in the safe area");
                 Expect(r.Info.Right < r.Logo.Left && r.Logo.Right < r.Close.Left, "info, the logo, close");
-                Expect(r.Bar.Top >= r.Logo.Bottom - 1f && r.Timer.Top >= r.Bar.Bottom && r.Find.Top >= r.Timer.Bottom && r.Board.Top >= r.Find.Bottom && r.Tools[0].Top >= r.Board.Bottom, "the rows in the mockup's order");
+                Expect(r.Bar.Top >= r.Logo.Bottom - 1f && r.Timer.Top >= r.Bar.Bottom && r.Find.Top >= r.Timer.Bottom && r.Board.Top >= r.Find.Bottom && r.Shovel.Top >= r.Board.Bottom, "the rows in the mockup's order");
                 Expect(p.DrawnSprites.Contains(SprigGardenScreen.Logo) == p.HasSprite(SprigGardenScreen.Logo), "the owner's logo when the build carries it");
                 Expect(p.DrawnSprites.Contains(SprigGardenScreen.Background) == p.HasSprite(SprigGardenScreen.Background), "the owner's garden behind it when the build carries it");
                 Expect(p.HasSprite(SprigGardenScreen.Tile) == p.DrawnSprites.Contains(SprigGardenScreen.Tile), "the owner's soil tiles");
@@ -97,7 +97,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes it");
             });
 
-            yield return new Fixture(472, "garden-digging", "The mockup's garden (7 × 6, four shapes) mid-dig: plain soil and gems dug, the L found and checked on Find:, a radar's marks, a bed lifting off with crumbs", (p, data) =>
+            yield return new Fixture(472, "garden-digging", "The mockup's garden (7 × 6, four shapes) mid-dig: plain soil and gems dug, the L found and checked on Find:, a bed lifting off with crumbs", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, 2);
@@ -132,22 +132,14 @@ namespace Bloomlings.Playtest.Preview
                 TapBed(p, r, ox, oy);
                 Run(app, p, 0.5f);
 
-                // The radar on a bed next to the third shape.
-                Tap(p, r.Tools[2]);
-                Run(app, p, 0.1f);
-                Expect(s.Armed == GardenToolKind.Radar, "the radar in hand");
-                (int rx, int ry) = game.Shapes[2].Cells[1];
-                TapBed(p, r, rx, ry);
-                Run(app, p, 1.0f);
-                Expect(game.Scans.Count == 1 && s.Armed == GardenToolKind.Shovel, "one scan, back to the shovel");
                 Expect(found.Found && game.FoundOrder.Count == 1, "the first shape found");
-                Expect(p.Slots.Contains("ui.minigame.garden.radar") && p.Slots.Contains("ui.minigame.garden.gem"), "the radar's marks and the gems");
+                Expect(p.Slots.Contains("ui.minigame.garden.gem") && !p.Slots.Contains("ui.minigame.garden.radar"), "the gems, no radar");
 
                 // One more bed caught mid-lift.
                 for (int y = game.Height - 1; y >= 0; y--)
                 {
                     int x = game.Width - 1;
-                    if (!game.IsDug(x, y) && game.ShapeAt(x, y) < 0 && !game.IsScanned(x, y))
+                    if (!game.IsDug(x, y) && game.ShapeAt(x, y) < 0)
                     {
                         TapBed(p, r, x, y);
                         break;
@@ -157,23 +149,41 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.12f);
             });
 
-            yield return new Fixture(473, "garden-bomb", "A bomb going off on the mockup's garden: the bomb in hand, its flash and ring over the 3 × 3 it digs, the beds lifting one ring after another", (p, data) =>
+            yield return new Fixture(473, "garden-no-shovels", "No shovel left: a tap on a bed digs nothing, the shovel shakes and the page says so; a tap on the shovel gets more (the prototype's test); only the shovel at the bottom (no bomb, no radar: the owner's word of 2026-12-15)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
-                ToStage(app, p, 2);
                 SprigGardenSession s = app.Garden;
                 SprigGardenGame game = s.Game;
                 SprigGardenRegions r = Page(p, game);
-                int bombs = game.Bombs;
-                Tap(p, r.Tools[1]);
+                Expect(!p.Slots.Contains("ui.minigame.garden.tool.bomb") && !p.Slots.Contains("ui.minigame.garden.tool.radar"), "only the shovel at the bottom");
+                int x = 0, y = 0;
+                while (game.Shovels > 0)
+                {
+                    TapBed(p, r, x, y);
+                    Run(app, p, 0.1f);
+                    x++;
+                }
+
+                int dug = game.Digs.Count;
+                TapBed(p, r, game.Width - 1, game.Height - 1);
+                Run(app, p, 0.12f);
+                Expect(game.Digs.Count == dug && game.Shovels == 0, "no shovel, no dig");
+                Expect(s.EmptyAt >= 0f && Shows(p, PlaytestText.T("minigame.garden.empty")), "the shovel shakes, the page says so");
+                Tap(p, r.Shovel);
                 Run(app, p, 0.1f);
-                Expect(s.Armed == GardenToolKind.Bomb, "the bomb in hand");
-                int shovels = game.Shovels;
-                TapBed(p, r, 3, 2);
-                Run(app, p, 0.16f);
-                Expect(game.Bombs == bombs - 1 && game.Shovels == shovels && game.Digs.Count == 9, "a bomb digs the 3 × 3 for no shovel");
-                Expect(s.Armed == GardenToolKind.Shovel, "back to the shovel");
-                Expect(p.Slots.Contains("ui.minigame.garden.bomb"), "the bomb's flash");
+                Expect(game.Shovels == SprigGardenGame.TestShovels, "a tap on the empty shovel gets more (the prototype's test)");
+                Tap(p, r.Shovel);
+                Run(app, p, 0.1f);
+                Expect(game.Shovels == SprigGardenGame.TestShovels, "and only while none is left");
+
+                // Spent again, the frame ends on the shake and the message.
+                for (int i = 0; i < SprigGardenGame.TestShovels; i++)
+                {
+                    game.Dig(i % game.Width, game.Height - 1 - (i / game.Width));
+                }
+
+                TapBed(p, r, game.Width - 2, 1);
+                Run(app, p, 0.15f);
             });
 
             yield return new Fixture(474, "garden-cleared", "A garden done: every shape found and checked on Find:, the bar's checkpoint reached, the card with its reward and Next garden", (p, data) =>
@@ -222,7 +232,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.garden.cleared")), "the third garden done, its card over the page");
             });
 
-            yield return new Fixture(475, "garden-explainer", "Sprig's Garden's explainer: the bar and Find: lit with their caption, the shovel lit with its, the bomb and the radar lit with theirs, Tap to continue", (p, data) =>
+            yield return new Fixture(475, "garden-explainer", "Sprig's Garden's explainer: the bar and Find: lit with their caption, the shovel lit with its, Tap to continue", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SprigGardenRegions r = Page(p, app.Garden.Game);

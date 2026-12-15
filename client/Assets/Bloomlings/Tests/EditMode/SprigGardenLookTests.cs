@@ -30,7 +30,7 @@ namespace Bloomlings.Client.Tests
             foreach ((SprigGardenRegions r, Box safe, _, GardenStage stage) in Pages())
             {
                 string shape = safe + " " + stage.Width + "×" + stage.Height;
-                foreach (Box b in new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Find, r.Board }.Concat(r.Tools))
+                foreach (Box b in new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Find, r.Board, r.Shovel })
                 {
                     Assert.That(b.Within(safe), Is.True, shape + " " + b);
                 }
@@ -40,9 +40,8 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Timer.Top, Is.GreaterThanOrEqualTo(r.Bar.Bottom), shape);
                 Assert.That(r.Find.Top, Is.GreaterThanOrEqualTo(r.Timer.Bottom), shape);
                 Assert.That(r.Board.Top, Is.GreaterThanOrEqualTo(r.Find.Bottom), shape + ": the board under Find:");
-                Assert.That(r.Tools[0].Top, Is.GreaterThanOrEqualTo(r.Board.Bottom), shape + ": the tools under the board");
-                Assert.That(r.Tools[0].Right < r.Tools[1].Left && r.Tools[1].Right < r.Tools[2].Left, Is.True, shape + ": three tools in a row");
-                Assert.That(r.Tools[1].CenterX, Is.EqualTo(safe.CenterX).Within(1f), shape + ": centred");
+                Assert.That(r.Shovel.Top, Is.GreaterThanOrEqualTo(r.Board.Bottom), shape + ": the shovel under the board");
+                Assert.That(r.Shovel.CenterX, Is.EqualTo(safe.CenterX).Within(1f), shape + ": centred, alone (no bomb, no radar)");
             }
         }
 
@@ -110,10 +109,6 @@ namespace Bloomlings.Client.Tests
             Assert.That(SprigGardenLook.GemPop(SprigGardenLook.GemPopSeconds * 0.6f), Is.GreaterThan(0.9f), "a little past full on its way");
             Assert.That(SprigGardenLook.FoundGlow(SprigGardenLook.FoundSeconds + 0.1f), Is.EqualTo(0f));
             Assert.That(SprigGardenLook.FoundGlow(SprigGardenLook.FoundSeconds * 0.25f), Is.GreaterThan(0.5f));
-            Assert.That(SprigGardenLook.RadarRing(SprigGardenLook.RadarSeconds + 0.1f).Alpha, Is.EqualTo(0f));
-            Assert.That(SprigGardenLook.BombFlash(0f).Alpha, Is.EqualTo(1f));
-            Assert.That(SprigGardenLook.BombDelay(3, 3, 3, 3), Is.EqualTo(0f), "the bomb's middle first");
-            Assert.That(SprigGardenLook.BombDelay(2, 4, 3, 3), Is.EqualTo(SprigGardenLook.BombStagger), "its ring a moment later");
             for (int i = 0; i < SprigGardenLook.Crumbs; i++)
             {
                 Assert.That(SprigGardenLook.Crumb(i, 0.1f).Alpha, Is.GreaterThan(0f));

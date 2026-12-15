@@ -15,13 +15,6 @@ namespace Bloomlings.Client.Meta.MiniGames
         Z,
     }
 
-    /// <summary>What dug a bed: a shovel (one bed, one shovel), a bomb (a 3 × 3 square, no shovel) or the stage itself.</summary>
-    public enum GardenTool
-    {
-        Shovel,
-        Bomb,
-    }
-
     /// <summary>The seven tetrominoes' cells and turns, engine-free.</summary>
     public static class GardenShapes
     {
@@ -157,12 +150,11 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// <summary>
     /// Sprig's Garden, a weekly mini-game (the owner's word of 2026-12-15: "the logic as in Battleship: the player opens the
     /// beds, and under them are different shapes, gems; for now as in Tetris; you collect shovels and dig by tapping a
-    /// bed"), engine-free and deterministic: each garden hides its tetrominoes (<see cref="GardenStage.Shapes"/>, placed from
-    /// its seed, never on each other and never side by side, <see cref="Place"/>); a tap digs a bed for one shovel
-    /// (<see cref="Dig"/>), a bomb digs a 3 × 3 square for none (<see cref="Bomb"/>) and a radar shows what lies under a
-    /// 3 × 3 square without digging it (<see cref="Radar"/>). A shape is found once all its beds are dug; the garden is done
-    /// once every shape is found, and the next one comes on (<see cref="NextStage"/>). Shovels, bombs and radars are counted;
-    /// none left, nothing digs (the prototype's test buttons add more). Rewards are shown, not credited.
+    /// bed"; then "without the scanner and the bomb"), engine-free and deterministic: each garden hides its tetrominoes
+    /// (<see cref="GardenStage.Shapes"/>, placed from its seed, never on each other and never side by side, <see cref="Place"/>);
+    /// a tap digs a bed for one shovel (<see cref="Dig"/>). A shape is found once all its beds are dug; the garden is done once
+    /// every shape is found, and the next one comes on (<see cref="NextStage"/>). The shovels are counted; none left, nothing
+    /// digs (the prototype's test adds more). Rewards are shown, not credited.
     /// </summary>
     public sealed class SprigGardenGame
     {
@@ -170,19 +162,17 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const int MaxSide = 9;
 
         /// <summary>
-        /// The shovels, bombs and radars the game starts with (the owner: shovels are earned later, as Slingshot+'s acorns),
-        /// and how many a test button adds (a prototype's).
+        /// The shovels the game starts with (the owner: shovels are earned later, as Slingshot+'s acorns), and how many the
+        /// prototype's test adds.
         /// </summary>
-        public const int StartShovels = 2, StartBombs = 1, StartRadars = 1, TestShovels = 10, TestTools = 1;
+        public const int StartShovels = 2, TestShovels = 10;
 
         private readonly IReadOnlyList<GardenStage> _stages;
         private bool[,] _dug = new bool[1, 1];
-        private bool[,] _scanned = new bool[1, 1];
         private int[,] _shapeAt = new int[1, 1];
         private readonly List<GardenShape> _shapes = new List<GardenShape>();
         private readonly List<GardenDig> _digs = new List<GardenDig>();
         private readonly List<int> _found = new List<int>();
-        private readonly List<(int X, int Y)> _scans = new List<(int X, int Y)>();
 
         public SprigGardenGame(IReadOnlyList<GardenStage>? stages = null, int stage = 0)
         {
@@ -193,8 +183,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             Shovels = StartShovels;
-            Bombs = StartBombs;
-            Radars = StartRadars;
             Stage = Math.Max(0, Math.Min(_stages.Count - 1, stage));
             Begin();
         }
@@ -217,21 +205,14 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public int Shovels { get; private set; }
 
-        public int Bombs { get; private set; }
-
-        public int Radars { get; private set; }
-
         /// <summary>The shapes hidden in this garden, in its list's order.</summary>
         public IReadOnlyList<GardenShape> Shapes => _shapes;
 
-        /// <summary>The beds dug in this garden, in order (a bomb's beds one after another, row by row).</summary>
+        /// <summary>The beds dug in this garden, in order.</summary>
         public IReadOnlyList<GardenDig> Digs => _digs;
 
         /// <summary>The shapes found in this garden, in the order they were found (indices into <see cref="Shapes"/>).</summary>
         public IReadOnlyList<int> FoundOrder => _found;
-
-        /// <summary>The radar's scans in this garden (their middle beds), in order.</summary>
-        public IReadOnlyList<(int X, int Y)> Scans => _scans;
 
         /// <summary>Whether every shape of this garden is found.</summary>
         public bool StageCleared => _found.Count == _shapes.Count;
@@ -239,9 +220,6 @@ namespace Bloomlings.Client.Meta.MiniGames
         public bool InRange(int x, int y) => x >= 0 && y >= 0 && x < Width && y < Height;
 
         public bool IsDug(int x, int y) => InRange(x, y) && _dug[x, y];
-
-        /// <summary>Whether a radar has shown what lies under bed (x, y) (and it is not dug yet).</summary>
-        public bool IsScanned(int x, int y) => InRange(x, y) && _scanned[x, y] && !_dug[x, y];
 
         /// <summary>The shape under bed (x, y) (an index into <see cref="Shapes"/>), or −1 for plain soil.</summary>
         public int ShapeAt(int x, int y) => InRange(x, y) ? _shapeAt[x, y] : -1;
@@ -255,54 +233,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             Shovels--;
-            Uncover(x, y, GardenTool.Shovel);
-            return true;
-        }
-
-        /// <summary>A bomb on bed (x, y): digs every bed of the 3 × 3 square round it that is not dug, for no shovel; nothing without a bomb.</summary>
-        public bool Bomb(int x, int y)
-        {
-            if (!InRange(x, y) || Bombs <= 0 || StageCleared || Finished)
-            {
-                return false;
-            }
-
-            Bombs--;
-            for (int yy = y - 1; yy <= y + 1; yy++)
-            {
-                for (int xx = x - 1; xx <= x + 1; xx++)
-                {
-                    if (InRange(xx, yy) && !_dug[xx, yy])
-                    {
-                        Uncover(xx, yy, GardenTool.Bomb);
-                    }
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>A radar on bed (x, y): shows what lies under each bed of the 3 × 3 square round it, digging none; nothing without a radar.</summary>
-        public bool Radar(int x, int y)
-        {
-            if (!InRange(x, y) || Radars <= 0 || StageCleared || Finished)
-            {
-                return false;
-            }
-
-            Radars--;
-            _scans.Add((x, y));
-            for (int yy = y - 1; yy <= y + 1; yy++)
-            {
-                for (int xx = x - 1; xx <= x + 1; xx++)
-                {
-                    if (InRange(xx, yy))
-                    {
-                        _scanned[xx, yy] = true;
-                    }
-                }
-            }
-
+            Uncover(x, y);
             return true;
         }
 
@@ -324,10 +255,6 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         public void AddShovels(int n) => Shovels += Math.Max(0, n);
-
-        public void AddBombs(int n) => Bombs += Math.Max(0, n);
-
-        public void AddRadars(int n) => Radars += Math.Max(0, n);
 
         /// <summary>
         /// The shapes of a garden <paramref name="width"/> × <paramref name="height"/> placed from <paramref name="seed"/>: each
@@ -433,7 +360,6 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             GardenStage stage = Current;
             _dug = new bool[stage.Width, stage.Height];
-            _scanned = new bool[stage.Width, stage.Height];
             _shapeAt = new int[stage.Width, stage.Height];
             for (int y = 0; y < stage.Height; y++)
             {
@@ -446,7 +372,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             _shapes.Clear();
             _digs.Clear();
             _found.Clear();
-            _scans.Clear();
             IReadOnlyList<(int X, int Y)[]> placed = Place(stage.Width, stage.Height, stage.Shapes, stage.Seed);
             for (int i = 0; i < placed.Count; i++)
             {
@@ -458,11 +383,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
         }
 
-        private void Uncover(int x, int y, GardenTool by)
+        private void Uncover(int x, int y)
         {
             _dug[x, y] = true;
             int shape = _shapeAt[x, y];
-            _digs.Add(new GardenDig(x, y, shape, by, _digs.Count));
+            _digs.Add(new GardenDig(x, y, shape, _digs.Count));
             if (shape < 0 || _shapes[shape].Found)
             {
                 return;
@@ -481,15 +406,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
     }
 
-    /// <summary>One bed dug: where, the shape under it (−1 for plain soil), what dug it, and its place in the garden's order of digs.</summary>
+    /// <summary>One bed dug: where, the shape under it (−1 for plain soil), and its place in the garden's order of digs.</summary>
     public readonly struct GardenDig
     {
-        public GardenDig(int x, int y, int shape, GardenTool by, int order)
+        public GardenDig(int x, int y, int shape, int order)
         {
             X = x;
             Y = y;
             Shape = shape;
-            By = by;
             Order = order;
         }
 
@@ -498,8 +422,6 @@ namespace Bloomlings.Client.Meta.MiniGames
         public int Y { get; }
 
         public int Shape { get; }
-
-        public GardenTool By { get; }
 
         public int Order { get; }
 

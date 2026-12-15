@@ -593,7 +593,6 @@ minigame.garden.all_done,All gardens done!
 minigame.garden.next,Next garden
 minigame.garden.explain.find,"Dig up these *shapes*|for ^rewards^"
 minigame.garden.explain.dig,"Tap a *bed* to dig it:|one ^shovel^ each"
-minigame.garden.explain.tools,"*Bomb* digs 3 × 3,|*radar* peeks under 3 × 3"
 minigame.slingshot_physics.rush_count,{0}m
 minigame.slingshot_physics.cleared,Table cleared!
 minigame.slingshot_physics.all_done,All tables cleared!
