@@ -23,20 +23,21 @@ Parallel.ForEach(entries, new ParallelOptions { MaxDegreeOfParallelism = 2 }, en
     byte[] original = File.ReadAllBytes(source);
     string hash = Convert.ToHexString(SHA256.HashData(original));
     string stamp = target + ".sha256";
-    // The format version also invalidates outputs after changing encoder settings.
-    string recipe = $"v4:{maxEdge}:{hash}";
     int sourceWidth, sourceHeight;
     using (var codec = SKCodec.Create(new SKMemoryStream(original)))
     {
         if (codec == null) throw new InvalidDataException("Invalid image: " + logical);
         sourceWidth = codec.Info.Width; sourceHeight = codec.Info.Height;
     }
+    // The format version also invalidates outputs after changing encoder settings, and the profile's size for this
+    // picture after changing the texture profile (a cached output of the old size would fail the check below).
+    var profileSize = PhoneTextureProfile.Size(logical, sourceWidth, sourceHeight, maxEdge);
+    string recipe = $"v4:{maxEdge}:{profileSize.Width}x{profileSize.Height}:{hash}";
     if (!File.Exists(target) || !File.Exists(stamp) || File.ReadAllText(stamp) != recipe)
     {
         byte[] packed = original;
         bool jpeg = Path.GetExtension(source).Equals(".jpg", StringComparison.OrdinalIgnoreCase);
-        var size = PhoneTextureProfile.Size(logical, sourceWidth, sourceHeight, maxEdge);
-        if (!jpeg || size != (sourceWidth, sourceHeight))
+        if (!jpeg || profileSize != (sourceWidth, sourceHeight))
         {
             using var sourceBitmap = Decode(original, SKAlphaType.Unpremul);
             if (logical.StartsWith("Assets/heromotion/", StringComparison.Ordinal))
@@ -73,17 +74,16 @@ Parallel.ForEach(entries, new ParallelOptions { MaxDegreeOfParallelism = 2 }, en
     }
     byte[] header = new byte[4];
     using (var file = File.OpenRead(target)) file.ReadExactly(header);
-    var shippedSize = PhoneTextureProfile.Size(logical, sourceWidth, sourceHeight, maxEdge);
     if (header[0] != 'B')
     {
         using var shipped = SKCodec.Create(target) ?? throw new InvalidDataException("Invalid packed image: " + logical);
-        if ((shipped.Info.Width, shipped.Info.Height) != shippedSize)
+        if ((shipped.Info.Width, shipped.Info.Height) != profileSize)
             throw new InvalidDataException("Packed dimensions differ from texture profile: " + logical);
     }
     report.Add(new Result(logical, original.Length, new FileInfo(target).Length,
         header[0] == 'B' ? "BPF1" : header[0] == 'R' ? "WebP lossless" : "PNG/JPEG",
-        sourceWidth, sourceHeight, shippedSize.Width, shippedSize.Height,
-        (long)sourceWidth * sourceHeight * 4, (long)shippedSize.Width * shippedSize.Height * 4));
+        sourceWidth, sourceHeight, profileSize.Width, profileSize.Height,
+        (long)sourceWidth * sourceHeight * 4, (long)profileSize.Width * profileSize.Height * 4));
 });
 var sorted = report.OrderBy(e => e.Asset).ToArray();
 File.WriteAllText(Path.Combine(output, "report.json"), JsonSerializer.Serialize(sorted, new JsonSerializerOptions { WriteIndented = true }));
