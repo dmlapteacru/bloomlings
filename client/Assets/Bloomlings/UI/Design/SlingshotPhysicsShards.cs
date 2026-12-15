@@ -107,7 +107,8 @@ namespace Bloomlings.Client.UI.Design
             for (int c = 0; c < drawn.Count; c++)
             {
                 VolumeCommand command = drawn[c];
-                if (command.Op != VolumeOp.Mesh || command.Item < 0 || command.Role == VolumeRole.Contact || command.Role == VolumeRole.Shadow)
+                // The pieces are the surface's: no edge strip round the whole jar, no shadow.
+                if (command.Op != VolumeOp.Mesh || command.Item < 0 || command.Role == VolumeRole.Contact || command.Role == VolumeRole.Shadow || command.Role == VolumeRole.Edge)
                 {
                     continue;
                 }

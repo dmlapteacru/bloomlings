@@ -404,6 +404,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba RoofWood = C.WoodDark.Mix(C.BadgeHard, 0.22f);
         private static readonly Rgba Stave = C.WoodEdge.Mix(C.WoodDarkTop, 0.55f);
         private static readonly Rgba Lid = C.WoodMid.Mix(C.WoodEdge, 0.3f);
+        private static readonly Rgba CrateGap = C.WoodDark.Mix(C.WoodGrain, 0.25f);
         private static readonly Rgba Tin = C.MedalSilver;
         private static readonly Rgba CanBlue = C.ButtonBlue;
         private static readonly Rgba YarnPink = C.LotusFill.Lighten(0.12f);
@@ -580,7 +581,8 @@ namespace Bloomlings.Playtest.Design
                     case PhysicsItemKind.HoneyPot:
                         return VolumeSkin.Of(VolumeFamily.Glaze, Amber);
                     case PhysicsItemKind.Crate:
-                        return VolumeSkin.Of(VolumeFamily.Wood, C.WoodDark, C.WoodDark.Darken(0.2f), C.WoodEdge, round: 0.06f);
+                        // Its frame's light wood all round (so its edge is the wood's own), its open top's dark inside.
+                        return VolumeSkin.Of(VolumeFamily.Wood, C.WoodEdge, C.WoodDark.Darken(0.2f), C.WoodEdge, round: 0.06f);
                     case PhysicsItemKind.Plank:
                         return VolumeSkin.Of(VolumeFamily.Wood, C.WoodEdge, C.WoodLight, C.WoodEdge, "grain", 0.25f);
                     case PhysicsItemKind.Birdhouse:
@@ -1025,6 +1027,11 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     float postW = 0.12f, gap = 0.06f, slatH = ((2f * hv) - (4f * gap)) / 3f;
+
+                    // The dark inside showing between the slats (they lie over it; the frame's rails above and below).
+                    b.Detail = null;
+                    b.FaceRect(f, -hu + postW - 0.01f, -hv + gap + slatH - 0.01f, hu - postW + 0.01f, hv - gap - slatH + 0.01f, CrateGap, VolumeFamily.Wood, -0.01f);
+                    b.Detail = "grain";
                     for (int i = 0; i < 3; i++)
                     {
                         float v0 = -hv + gap + (i * (slatH + gap)), v1 = v0 + slatH;

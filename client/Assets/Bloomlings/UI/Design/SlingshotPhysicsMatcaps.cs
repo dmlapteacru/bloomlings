@@ -305,6 +305,44 @@ namespace Bloomlings.Client.UI.Design
             return Register(key, size * tiles, size, (w, h) => MatcapPixels(families, albedos, tiles, w, h), false, -1);
         }
 
+        /// <summary>
+        /// A light picture's edge (<c>edge/…</c>, the same tiles as <see cref="Matcap(VolumeFamily, VolumeFamily, Rgba, Rgba, Rgba)"/>):
+        /// looked up by the silhouette's direction on the page, at its rim (radius 1) the surface's own shaded colour there a little
+        /// darker (×<see cref="EdgeLit"/> toward the light, slightly less saturated, ×<see cref="EdgeAway"/> away from it; the
+        /// owner's reference: −5 to −12 L*, never a dark outline), and inside (radius 0.8) a light rim (+<see cref="EdgeCatch"/>) on
+        /// the lit side, the shaded colour itself on the other.
+        /// </summary>
+        public static int Edge(VolumeFamily family, VolumeFamily topFamily, Rgba side, Rgba top, Rgba foot, int tiles)
+        {
+            var look = ((byte)family, (byte)topFamily, Pack(side), Pack(top), Pack(foot), (byte)(tiles | 0x80));
+            lock (Gate)
+            {
+                if (MatcapIds.TryGetValue(look, out int id))
+                {
+                    return id;
+                }
+
+                id = MakeEdge(family, topFamily, side, top, foot, tiles);
+                MatcapIds[look] = id;
+                return id;
+            }
+        }
+
+        // Its own method: the closure is made only on a miss (a lookup allocates nothing).
+        private static int MakeEdge(VolumeFamily family, VolumeFamily topFamily, Rgba side, Rgba top, Rgba foot, int tiles)
+        {
+            string key = "edge/" + family + (topFamily != family ? "+" + topFamily : string.Empty) + "/" + Hex(side) + (tiles > 1 ? "/" + Hex(top) + "/" + Hex(foot) : string.Empty);
+            VolumeFamily[] families = { family, topFamily, family };
+            Rgba[] albedos = { side, top, foot };
+            return Register(key, MatteSize * tiles, MatteSize, (w, h) => EdgePixels(families, albedos, tiles, w, h), false, -1);
+        }
+
+        /// <summary>The edge's multipliers of the shaded rim: toward the light, away from it, and the light rim just inside on the lit side.</summary>
+        public const float EdgeLit = 0.94f, EdgeAway = 0.92f, EdgeCatch = 0.07f;
+
+        /// <summary>The share of a silhouette's run that turns toward the light, by its outward direction on the page (0 away, 1 toward).</summary>
+        public static float EdgeLitShare(float du, float dv) => Smooth(-0.35f, 0.35f, (du * L2X) + (dv * L2Y));
+
         /// <summary>A light picture's tile size: the glossy families' 128 texels, the others' 64.</summary>
         public static int TileSize(VolumeFamily family, VolumeFamily other) =>
             VolumeFamilyLight.Of(family).Glossy || VolumeFamilyLight.Of(other).Glossy ? GlossySize : MatteSize;
@@ -610,6 +648,44 @@ namespace Bloomlings.Client.UI.Design
                     {
                         TexelNormal((x + 0.5f) / tile, (y + 0.5f) / h, out float nx, out float ny, out float nz);
                         Shade(families[t], ar, ag, ab, nx, ny, nz, out float r, out float g, out float b);
+                        int at = ((y * w) + (t * tile) + x) * 4;
+                        rgba[at] = B8(r);
+                        rgba[at + 1] = B8(g);
+                        rgba[at + 2] = B8(b);
+                        rgba[at + 3] = 255;
+                    }
+                }
+            }
+
+            return rgba;
+        }
+
+        private static byte[] EdgePixels(VolumeFamily[] families, Rgba[] albedos, int tiles, int w, int h)
+        {
+            var rgba = new byte[w * h * 4];
+            int tile = w / tiles;
+            for (int t = 0; t < tiles; t++)
+            {
+                float ar = albedos[t].R / 255f, ag = albedos[t].G / 255f, ab = albedos[t].B / 255f;
+                for (int y = 0; y < h; y++)
+                {
+                    for (int x = 0; x < tile; x++)
+                    {
+                        float nx = (((x + 0.5f) / tile) - 0.5f) / Disc, ny = (0.5f - ((y + 0.5f) / h)) / Disc;
+                        float rho = (float)Math.Sqrt((nx * nx) + (ny * ny));
+                        if (rho > 1e-4f)
+                        {
+                            nx /= rho;
+                            ny /= rho;
+                        }
+
+                        // The shaded colour at the rim in this direction (grazing: the normal on the page plane).
+                        Shade(families[t], ar, ag, ab, nx, ny, 0f, out float r, out float g, out float b);
+                        float lit = Smooth(-0.35f, 0.35f, (nx * L2X) + (ny * L2Y));
+                        float edge = EdgeAway + ((EdgeLit - EdgeAway) * lit), inner = 1f + (EdgeCatch * lit);
+                        float mul = inner + ((edge - inner) * Smooth(0.8f, 0.95f, rho));
+                        ToHsv(Clamp01(r * mul), Clamp01(g * mul), Clamp01(b * mul), out float hh, out float ss, out float vv);
+                        FromHsv(hh, ss * (1f - (0.12f * lit * Smooth(0.8f, 0.95f, rho))), vv, out r, out g, out b);
                         int at = ((y * w) + (t * tile) + x) * 4;
                         rgba[at] = B8(r);
                         rgba[at + 1] = B8(g);

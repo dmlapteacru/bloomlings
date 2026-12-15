@@ -151,13 +151,12 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheEdgeOfABox_IsTheHullOfItsRoundedMesh_ALitRunAllRound_AndADarkerRunAwayFromTheLight()
+        public void TheEdgeOfABox_IsTheHullOfItsRoundedMesh_OneSoftStripAllRound_DarkerAwayFromTheLight()
         {
             var crate = new VolumeItem(PhysicsItemKind.Crate, 3f, 0.47f, 0.2f, PhysicsRotation.About(0.2f, 1f, 0.1f, 0.6f));
             VolumeDrawList list = Draw(new[] { crate });
             VolumeCommand outline = Commands(list).Single(c => c.Role == VolumeRole.Outline);
-            Assert.That(outline.Op, Is.EqualTo(VolumeOp.Stroke));
-            Assert.That(outline.Width, Is.EqualTo(SlingshotPhysicsVolume.EdgeWidth).Within(1e-6f));
+            Assert.That(outline.Op, Is.EqualTo(VolumeOp.Path), "the hull for taps, not drawn");
 
             // The rounded mesh stands inside the box's corners: its hull reaches each bound within the rounding (≤ 0.10 cells).
             (float minU, float minV, float maxU, float maxV) = BoxBounds(crate);
@@ -167,16 +166,51 @@ namespace Bloomlings.Client.Tests
             Assert.That(points.Min(p => p.V), Is.InRange(minV - Close, minV + 0.1f));
             Assert.That(points.Max(p => p.V), Is.InRange(maxV - 0.1f, maxV + Close));
 
-            // One darker, wider run over the hull where it turns away from the light (down and to the right of the page).
-            VolumeCommand away = Commands(list).Single(c => c.Role == VolumeRole.Edge);
-            Assert.That(away.Op, Is.EqualTo(VolumeOp.Line));
-            Assert.That(away.Width, Is.GreaterThan(outline.Width));
-            Assert.That(away.Color.Luminance, Is.LessThan(outline.Color.Luminance));
-            var run = Enumerable.Range(away.First, away.Count).Select(i => Point(list, i)).ToList();
-            Assert.That(run.All(r => points.Contains(r)), Is.True, "its points are the hull's");
+            // One strip of five rows a hull point, its second row on the hull, feathered out by a pixel and in past the edge.
+            VolumeCommand strip = Commands(list).Single(c => c.Role == VolumeRole.Edge);
+            Assert.That(strip.Op, Is.EqualTo(VolumeOp.Mesh));
+            Assert.That(strip.VertexAlpha, Is.True);
+            Assert.That(strip.Count, Is.EqualTo(outline.Count * 5));
+            var silhouette = Enumerable.Range(0, outline.Count).Select(i => Point(list, strip.First + (i * 5) + 1)).ToList();
+            Assert.That(silhouette, Is.EqualTo(points));
+            for (int i = 0; i < outline.Count; i++)
+            {
+                Assert.That(list.Alphas[strip.First + (i * 5)], Is.EqualTo(0), "the feather outside");
+                Assert.That(list.Alphas[strip.First + (i * 5) + 1], Is.EqualTo(255), "the silhouette");
+                Assert.That(list.Alphas[strip.First + (i * 5) + 4], Is.EqualTo(0), "fading into the body");
+            }
+
+            // Its colour at the silhouette: darker on the side away from the light (down and to the right of the page).
             float cu = points.Average(p => p.U), cv = points.Average(p => p.V);
-            Assert.That(run.Average(r => ((r.U - cu) * SlingshotPhysicsMatcaps.L2X) + ((r.V - cv) * SlingshotPhysicsMatcaps.L2Y)), Is.LessThan(0f), "on the side away from the light");
+            var lit = new List<float>();
+            var away = new List<float>();
+            for (int i = 0; i < outline.Count; i++)
+            {
+                int at = strip.First + (i * 5) + 1;
+                float side = ((points[i].U - cu) * SlingshotPhysicsMatcaps.L2X) + ((points[i].V - cv) * SlingshotPhysicsMatcaps.L2Y);
+                Rgba c = Texel(strip.Texture, list.Texels[at * 2], list.Texels[(at * 2) + 1]);
+                (side > 0.15f ? lit : side < -0.15f ? away : new List<float>()).Add((float)c.Luminance);
+            }
+
+            Assert.That(away.Average(), Is.LessThan(lit.Average()));
         }
+
+        /// <summary>A made picture's texel at (s, t) (0–1, nearest), rendered once a picture.</summary>
+        private static Rgba Texel(int texture, float s, float t)
+        {
+            VolumeTexture picture = SlingshotPhysicsMatcaps.Get(texture);
+            if (!s_texels.TryGetValue(texture, out byte[]? bytes))
+            {
+                bytes = picture.Render!(picture.Width, picture.Height);
+                s_texels[texture] = bytes;
+            }
+
+            int x = Math.Max(0, Math.Min(picture.Width - 1, (int)(s * picture.Width))), y = Math.Max(0, Math.Min(picture.Height - 1, (int)(t * picture.Height)));
+            int at = ((y * picture.Width) + x) * 4;
+            return new Rgba(bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]);
+        }
+
+        private static readonly Dictionary<int, byte[]> s_texels = new Dictionary<int, byte[]>();
 
         [Test]
         public void TheViewport_MapsTheViewPlaneToPixelsAndBack()
@@ -631,20 +665,31 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheEdge_KeepsItsFacesHue_AndIsNeverAnInkOutline()
         {
-            // The owner's reference: no black or neutral outline; the edge is the material's own hue, a little darker.
+            // The owner's reference: no black or neutral outline; the edge is the shaded surface's own hue there, a little
+            // darker (−5 to −12 L*), never lighter than the body beside it.
             var look = new PlainLook();
             foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
             {
                 VolumeDrawList list = Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.Upright, 4f, 0f, 0f, 1.6f) }, look);
-                Rgba side = look.Skin(default, 0).Side;
-                SlingshotPhysicsMatcaps.ToHsv(side.R / 255f, side.G / 255f, side.B / 255f, out float faceHue, out _, out float faceValue);
-                foreach (VolumeCommand edge in Commands(list).Where(c => c.Role == VolumeRole.Outline || c.Role == VolumeRole.Edge))
+                VolumeSkin skin = look.Skin(default, 0);
+                foreach (VolumeCommand strip in Commands(list).Where(c => c.Role == VolumeRole.Edge))
                 {
-                    SlingshotPhysicsMatcaps.ToHsv(edge.Color.R / 255f, edge.Color.G / 255f, edge.Color.B / 255f, out float hue, out _, out float value);
-                    float turn = Math.Abs(((hue - faceHue + 540f) % 360f) - 180f);
-                    Assert.That(turn, Is.LessThanOrEqualTo(8f), kind + ": the edge's hue");
-                    Assert.That(value, Is.GreaterThanOrEqualTo(faceValue * 0.7f), kind + ": darker by a little, never ink");
-                    Assert.That(SlingshotPhysicsMatcaps.LStar(edge.Color.R / 255f, edge.Color.G / 255f, edge.Color.B / 255f), Is.GreaterThanOrEqualTo(28f), kind.ToString());
+                    VolumeTexture edge = SlingshotPhysicsMatcaps.Get(strip.Texture);
+                    int tiles = edge.Width / edge.Height;
+                    int body = tiles == 1 ? SlingshotPhysicsMatcaps.Matcap(skin.Family, skin.Side) : SlingshotPhysicsMatcaps.Matcap(skin.Family, skin.TopFamily, skin.Side, skin.Top, skin.Foot);
+                    for (int i = 1; i < strip.Count; i += 5)
+                    {
+                        float s = list.Texels[(strip.First + i) * 2], t = list.Texels[((strip.First + i) * 2) + 1];
+                        Rgba e = Texel(strip.Texture, s, t), f = Texel(body, s, t);
+                        SlingshotPhysicsMatcaps.ToHsv(e.R / 255f, e.G / 255f, e.B / 255f, out float hue, out _, out float value);
+                        SlingshotPhysicsMatcaps.ToHsv(f.R / 255f, f.G / 255f, f.B / 255f, out float faceHue, out _, out float faceValue);
+                        float turn = Math.Abs(((hue - faceHue + 540f) % 360f) - 180f);
+                        Assert.That(turn, Is.LessThanOrEqualTo(8f), kind + ": the edge's hue");
+                        Assert.That(value, Is.InRange(faceValue * 0.85f, faceValue * 1.0f + 0.01f), kind + ": a little darker than the surface there, never ink, never lighter");
+                        float drop = SlingshotPhysicsMatcaps.LStar(f.R / 255f, f.G / 255f, f.B / 255f) - SlingshotPhysicsMatcaps.LStar(e.R / 255f, e.G / 255f, e.B / 255f);
+                        Assert.That(drop, Is.LessThanOrEqualTo(12f), kind + ": at most the reference's −12 L*");
+                        Assert.That(SlingshotPhysicsMatcaps.LStar(e.R / 255f, e.G / 255f, e.B / 255f), Is.GreaterThanOrEqualTo(28f), kind.ToString());
+                    }
                 }
             }
         }

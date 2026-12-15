@@ -328,6 +328,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>No drawing: where a solid added by <see cref="VolumeRenderer.AddAnchor"/> falls in the order (its tag in
         /// <see cref="VolumeCommand.Part"/>), for the page to draw its own there (a break's pieces).</summary>
         Anchor,
+
+        /// <summary>No drawing: a solid's closed hull (its silhouette, for taps and the tests) where its edge is a mesh.</summary>
+        Path,
     }
 
     /// <summary>What a command is, for the tests and the painter's bookkeeping.</summary>
@@ -335,7 +338,7 @@ namespace Bloomlings.Client.UI.Design
     {
         Shadow,
 
-        /// <summary>The solid's edge round its whole silhouette (a closed stroke or a ring) in its own hue: the lit run, and the hull a tap is tested against.</summary>
+        /// <summary>The solid's silhouette, the hull a tap is tested against: a <see cref="VolumeOp.Path"/> (its edge a mesh), or a closed stroke or a ring in its own hue (glossy things' faint rim, yarn's halo).</summary>
         Outline,
 
         /// <summary>The anti-aliased hull under a solid's mesh (its own colour at its rim), so the mesh's unsmoothed border sits on its own colour.</summary>
@@ -358,7 +361,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A soft contact shadow of an item at rest on what holds it (drawn right after that solid): round its foot on a flat top, a small touch on a round one.</summary>
         Contact,
 
-        /// <summary>The edge's darker run on the side away from the light, and the edge of a region in another colour (a ball's yellow half).</summary>
+        /// <summary>The edge strip round a silhouette in the surface's own shaded hue (a mesh), and the edge of a region in another colour (a ball's yellow half).</summary>
         Edge,
     }
 
@@ -1025,6 +1028,7 @@ namespace Bloomlings.Client.UI.Design
                 VolumeItem item = _items[node.Item];
                 _look.Decorate(_brush, item, node.Part, VolumeLayer.Behind);
                 _brush.Body();
+                _brush.EdgeUnder();
                 _look.Decorate(_brush, item, node.Part, VolumeLayer.Surface);
                 _brush.Edge();
                 _look.Decorate(_brush, item, node.Part, VolumeLayer.Front);
@@ -1033,6 +1037,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Behind);
                 _brush.Body();
+                _brush.EdgeUnder();
                 _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Surface);
                 _brush.Edge();
                 _look.DecorateSolid(_brush, node.Tag, VolumeLayer.Front);

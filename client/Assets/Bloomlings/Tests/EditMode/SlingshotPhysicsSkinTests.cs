@@ -220,7 +220,7 @@ namespace Bloomlings.Client.Tests
                 Assert.That(outlines, Is.EqualTo(plainOutlines));
                 Assert.That(Commands(pictured).Count(c => c.Role == VolumeRole.Outline), Is.EqualTo(2), "each part edged along its silhouette");
                 Assert.That(Commands(pictured).Where(c => c.Op == VolumeOp.Mesh).All(c => SlingshotPhysicsMatcaps.Has(c.Texture) && c.IndexCount % 3 == 0), Is.True);
-                var edges = Commands(pictured).Where(c => c.Role == VolumeRole.Outline).Select(c => c.Color).ToList();
+                var edges = Commands(pictured).Where(c => c.Role == VolumeRole.Outline && c.Op != VolumeOp.Path).Select(c => c.Color).ToList();
                 Assert.That(edges.All(e => SlingshotPhysicsMatcaps.LStar(e.R / 255f, e.G / 255f, e.B / 255f) >= 30f), Is.True, "no dark outline over a picture");
             }
         }

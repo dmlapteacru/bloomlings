@@ -40,8 +40,12 @@ namespace Bloomlings.Client.UI.Design
         private byte[] _tile = new byte[2048];
         private int _tn;
 
-        // The body's hull on the page.
+        // The body's hull on the page, and at each hull point the body's view normal on the page (unit) and its tile.
         private int _hullFirst, _hullCount;
+        private float[] _hullNu = new float[256], _hullNv = new float[256];
+        private byte[] _hullTile = new byte[256];
+        private int[] _vertexTiles = new int[3 * 1024];
+        private int _edgeTiles = 1;
         private readonly double[] _keys = new double[1024];
         private readonly int[] _index = new int[1024], _hull = new int[2050];
 
@@ -226,6 +230,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             int texture = tiles == 1 ? SlingshotPhysicsMatcaps.Matcap(skin.Family, skin.Side) : SlingshotPhysicsMatcaps.Matcap(skin.Family, skin.TopFamily, skin.Side, _node.Shape == PhysicsPartShape.Ellipsoid ? skin.Upper : skin.Top, skin.Foot);
+            _edgeTiles = tiles;
             if (tiles == 1)
             {
                 for (int i = 0; i < _tn; i++)
@@ -250,10 +255,10 @@ namespace Bloomlings.Client.UI.Design
                     RestoreTiles(all);
                 }
 
-                if (skin.TopDetail != null)
+                if (skin.TopDetail != null && _node.Shape != PhysicsPartShape.Ellipsoid)
                 {
                     FilterTiles(true);
-                    EmitDetail(SlingshotPhysicsMatcaps.Detail(skin.TopDetail, _node.Shape == PhysicsPartShape.Ellipsoid ? skin.Upper : skin.Top), Rgba.White);
+                    EmitDetail(SlingshotPhysicsMatcaps.Detail(skin.TopDetail, skin.Top), Rgba.White);
                     RestoreTiles(all);
                 }
             }
@@ -262,6 +267,29 @@ namespace Bloomlings.Client.UI.Design
             {
                 RoundPictures();
             }
+
+            if (_node.Shape == PhysicsPartShape.Ellipsoid && tiles == 3)
+            {
+                MossCap();
+            }
+        }
+
+        /// <summary>
+        /// A rock's moss cap again over its top as a decoration with its detail (moss clumps laid flat over it), its border
+        /// feathered over a pixel (the split between moss and stone follows the wavy ring, never a stepped mesh row).
+        /// </summary>
+        private void MossCap()
+        {
+            FilterTiles(true);
+            for (int i = 0; i < _tn; i++)
+            {
+                _tile[i] = 0;
+            }
+
+            string? keep = Detail;
+            Detail = _node.Skin.TopDetail;
+            Decal(_node.Skin.Upper, _node.Skin.TopFamily, VolumeRole.Face);
+            Detail = keep;
         }
 
         /// <summary>
@@ -274,54 +302,38 @@ namespace Bloomlings.Client.UI.Design
         private Rgba BaseColor() => SlingshotPhysicsMatcaps.Lit(_node.Skin.Family, _node.Skin.Side, -0.6f * SlingshotPhysicsMatcaps.L2X, -0.6f * SlingshotPhysicsMatcaps.L2Y, 0.8f);
 
         /// <summary>
-        /// The silhouette's edge in the solid's own darker hue (no dark outline; the owner's reference): a closed run all round
-        /// (<see cref="VolumeRole.Outline"/>, ×(edge + 0.06), <see cref="SlingshotPhysicsVolume.EdgeWidth"/>) and over it a wider,
-        /// darker run where the silhouette turns away from the light (<see cref="VolumeRole.Edge"/>, ×(edge − 0.06),
-        /// <see cref="SlingshotPhysicsVolume.AwayWidth"/>); glossy translucent things keep only a faint rim of their own colour,
-        /// yarn a lighter fuzzy halo; and the edge of a decoration that reaches the silhouette in its own hue (a ball's yellow half).
+        /// The silhouette's edge in the solid's own shaded hue (no dark outline; the owner's reference: −5 to −12 L*): one soft
+        /// strip round the hull (<see cref="VolumeRole.Edge"/>, a mesh over the edge picture,
+        /// <see cref="SlingshotPhysicsMatcaps.Edge"/>), each point coloured by the surface's own light at that silhouette normal,
+        /// a little darker toward the light and darker still away from it, wider there (<see cref="SlingshotPhysicsVolume.EdgeWidth"/>
+        /// to <see cref="SlingshotPhysicsVolume.AwayWidth"/>), blending round the hull with no step, a light rim just inside on the
+        /// lit side, its outer border feathered over a pixel (the meshes' only anti-aliasing there); the hull itself as a
+        /// <see cref="VolumeOp.Path"/> for taps (<see cref="VolumeRole.Outline"/>). Glossy translucent things keep a faint rim of
+        /// their own colour, yarn a lighter fuzzy halo; and the edge of a decoration that reaches the silhouette in its own hue.
         /// </summary>
         internal void Edge()
         {
             VolumeFamilyLight f = _fam;
             Rgba side = _node.Skin.Side;
             bool wool = _node.Skin.Family == VolumeFamily.Wool;
-            Rgba lit, away;
             float width = SlingshotPhysicsVolume.EdgeWidth;
-            if (wool)
+            if (wool || f.LitRim)
             {
-                lit = SlingshotPhysicsMatcaps.Tone(side, f.EdgeMul, -0.1f).WithAlpha(f.EdgeAlpha);
-                away = lit;
-                width *= 0.75f;
-            }
-            else if (f.LitRim)
-            {
-                lit = SlingshotPhysicsMatcaps.Deepen(side, f.EdgeMul, 0.04f).WithAlpha(f.EdgeAlpha);
-                away = lit;
-                width *= 0.8f;
-            }
-            else
-            {
-                lit = SlingshotPhysicsMatcaps.Deepen(side, Math.Min(1f, f.EdgeMul + 0.06f), 0.10f).WithAlpha(f.EdgeAlpha);
-                away = SlingshotPhysicsMatcaps.Deepen(side, f.EdgeMul - 0.06f, 0.10f).WithAlpha(f.EdgeAlpha);
-            }
-
-            bool runs = !wool && !f.LitRim;
-            if (_node.Shape == PhysicsPartShape.Sphere)
-            {
-                (float u, float v) = Centre();
-                Command(VolumeOp.Ring, VolumeRole.Outline, -1, _list.Point(u, v), 1, width, _node.Hx, lit);
-                if (runs)
+                Rgba rim = wool ? SlingshotPhysicsMatcaps.Tone(side, f.EdgeMul, -0.1f).WithAlpha(f.EdgeAlpha) : SlingshotPhysicsMatcaps.Deepen(side, f.EdgeMul, 0.04f).WithAlpha(f.EdgeAlpha);
+                width *= wool ? 0.75f : 0.8f;
+                if (_node.Shape == PhysicsPartShape.Sphere)
                 {
-                    AwayArc(u, v, _node.Hx, away);
+                    (float u, float v) = Centre();
+                    Command(VolumeOp.Ring, VolumeRole.Outline, -1, _list.Point(u, v), 1, width, _node.Hx, rim);
+                }
+                else
+                {
+                    Command(VolumeOp.Stroke, VolumeRole.Outline, -1, _hullFirst, _hullCount, width, 0f, rim);
                 }
             }
             else
             {
-                Command(VolumeOp.Stroke, VolumeRole.Outline, -1, _hullFirst, _hullCount, width, 0f, lit);
-                if (runs)
-                {
-                    AwayRun(away);
-                }
+                Command(VolumeOp.Path, VolumeRole.Outline, -1, _hullFirst, _hullCount, 0f, 0f, default);
             }
 
             for (int i = 0; i < _seals; i++)
@@ -332,11 +344,56 @@ namespace Bloomlings.Client.UI.Design
             _seals = 0;
         }
 
-        /// <summary>Whether a silhouette's outward direction on the page (du, dv) turns away from the light.</summary>
-        private static bool Away(float du, float dv) => (du * SlingshotPhysicsMatcaps.L2X) + (dv * SlingshotPhysicsMatcaps.L2Y) < -0.12f;
+        /// <summary>
+        /// The edge strip under the decorations (they lie on the surface and keep their own edges where they reach the
+        /// silhouette: a post's moss fringe, a can's label), for every family but the glossy translucent ones and yarn.
+        /// </summary>
+        internal void EdgeUnder()
+        {
+            if (_node.Skin.Family == VolumeFamily.Wool || _fam.LitRim)
+            {
+                return;
+            }
 
-        /// <summary>The hull's run that turns away from the light, as one open line (the hull runs counter-clockwise, V up).</summary>
-        private void AwayRun(Rgba color)
+            if (_node.Shape == PhysicsPartShape.Sphere)
+            {
+                SphereHull();
+            }
+
+            EdgeStrip();
+        }
+
+        /// <summary>A sphere's silhouette as a hull: its rim's 40 points, each with its own outward normal.</summary>
+        private void SphereHull()
+        {
+            (float cu, float cv) = Centre();
+            const int rim = 40;
+            if (_hullNu.Length < rim)
+            {
+                Array.Resize(ref _hullNu, rim * 2);
+                Array.Resize(ref _hullNv, rim * 2);
+                Array.Resize(ref _hullTile, rim * 2);
+            }
+
+            _hullFirst = -1;
+            for (int k = 0; k < rim; k++)
+            {
+                int index = _list.Point(cu + (_node.Hx * RimCos[k]), cv + (_node.Hx * RimSin[k]));
+                _hullFirst = _hullFirst < 0 ? index : _hullFirst;
+                _hullNu[k] = RimCos[k];
+                _hullNv[k] = RimSin[k];
+                _hullTile[k] = 0;
+            }
+
+            _hullCount = rim;
+            _edgeTiles = 1;
+        }
+
+        /// <summary>How wide the light rim just inside the edge runs on the lit side (cells).</summary>
+        public const float CatchWidth = 0.014f;
+
+        /// <summary>The edge strip: five rows round the hull (the feather, the silhouette, the edge's inner side, the light rim, its fade).</summary>
+        private void EdgeStrip()
         {
             int n = _hullCount;
             if (n < 3)
@@ -344,73 +401,51 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
+            VolumeSkin skin = _node.Skin;
+            Rgba top = _node.Shape == PhysicsPartShape.Ellipsoid ? skin.Upper : skin.Top;
+            int tiles = _edgeTiles;
+            int texture = tiles == 1 ? SlingshotPhysicsMatcaps.Edge(skin.Family, skin.Family, skin.Side, skin.Side, skin.Side, 1) : SlingshotPhysicsMatcaps.Edge(skin.Family, skin.TopFamily, skin.Side, top, skin.Foot, 3);
+            const float D = SlingshotPhysicsMatcaps.Disc;
             float[] p = _list.Points;
-            int start = -1;
+            int first = _list.PointCount;
             for (int i = 0; i < n; i++)
             {
-                if (EdgeAway(p, i, n) && !EdgeAway(p, (i + n - 1) % n, n))
+                int at = (_hullFirst + i) * 2;
+                float u = p[at], v = p[at + 1];
+                OutwardAt(i, out float ou, out float ov);
+                float nu = _hullNu[i], nv = _hullNv[i];
+                float lit = SlingshotPhysicsMatcaps.EdgeLitShare(nu, nv);
+                // The rim away from the light is already the body's darkest shade: the edge there no wider than toward it.
+                float w = SlingshotPhysicsVolume.EdgeWidth;
+                float catchW = 0.004f + (CatchWidth * lit);
+                float tile = tiles == 1 ? 0f : _hullTile[i];
+                float s1 = (tile + 0.5f + (D * nu)) / tiles, t1 = 0.5f - (D * nv);
+                float s2 = (tile + 0.5f + (D * 0.95f * nu)) / tiles, t2 = 0.5f - (D * 0.95f * nv);
+                float s3 = (tile + 0.5f + (D * 0.8f * nu)) / tiles, t3 = 0.5f - (D * 0.8f * nv);
+                _list.Point(u + (ou * FeatherWidth), v + (ov * FeatherWidth), s1, t1, 0);
+                _list.Point(u, v, s1, t1, 255);
+                _list.Point(u - (ou * w), v - (ov * w), s2, t2, 255);
+                _list.Point(u - (ou * (w + (catchW * 0.5f))), v - (ov * (w + (catchW * 0.5f))), s3, t3, Alpha8(0.9f * lit));
+                _list.Point(u - (ou * (w + catchW)), v - (ov * (w + catchW)), s3, t3, 0);
+            }
+
+            const int rows = 5;
+            int indexFirst = _list.IndexTotal;
+            for (int i = 0; i < n; i++)
+            {
+                int a = i * rows, b = ((i + 1) % n) * rows;
+                for (int r = 0; r < rows - 1; r++)
                 {
-                    start = i;
-                    break;
+                    _list.Index(a + r);
+                    _list.Index(b + r);
+                    _list.Index(b + r + 1);
+                    _list.Index(a + r);
+                    _list.Index(b + r + 1);
+                    _list.Index(a + r + 1);
                 }
             }
 
-            if (start < 0)
-            {
-                return;
-            }
-
-            int first = -1, count = 0;
-            for (int k = 0; k < n && EdgeAway(_list.Points, (start + k) % n, n); k++)
-            {
-                int a = _hullFirst + ((start + k) % n), b = _hullFirst + ((start + k + 1) % n);
-                if (count == 0)
-                {
-                    first = _list.Point(_list.Points[a * 2], _list.Points[(a * 2) + 1]);
-                    count = 1;
-                }
-
-                _list.Point(_list.Points[b * 2], _list.Points[(b * 2) + 1]);
-                count++;
-            }
-
-            if (count >= 2)
-            {
-                Command(VolumeOp.Line, VolumeRole.Edge, -1, first, count, SlingshotPhysicsVolume.AwayWidth, 0f, color);
-            }
-        }
-
-        private bool EdgeAway(float[] p, int i, int n)
-        {
-            int a = (_hullFirst + i) * 2, b = (_hullFirst + ((i + 1) % n)) * 2;
-            float du = p[b] - p[a], dv = p[b + 1] - p[a + 1], l = (float)Math.Sqrt((du * du) + (dv * dv));
-            return l > 1e-6f && Away(dv / l, -du / l);
-        }
-
-        /// <summary>A ring's arc that turns away from the light, as one open line.</summary>
-        private void AwayArc(float cu, float cv, float r, Rgba color)
-        {
-            const int steps = 36;
-            int first = -1, count = 0;
-            float start = (float)Math.Atan2(-SlingshotPhysicsMatcaps.L2Y, -SlingshotPhysicsMatcaps.L2X);
-            for (int i = -steps / 2; i <= steps / 2; i++)
-            {
-                float a = start + (i * 2f * (float)Math.PI / steps);
-                float c = (float)Math.Cos(a), sn = (float)Math.Sin(a);
-                if (!Away(c, sn))
-                {
-                    continue;
-                }
-
-                int index = _list.Point(cu + (r * c), cv + (r * sn));
-                first = count == 0 ? index : first;
-                count++;
-            }
-
-            if (count >= 2)
-            {
-                Command(VolumeOp.Line, VolumeRole.Edge, -1, first, count, SlingshotPhysicsVolume.AwayWidth, 0f, color);
-            }
+            Command(VolumeOp.Mesh, VolumeRole.Edge, -1, first, n * rows, 0f, 0f, Rgba.White, texture, indexFirst, n * (rows - 1) * 6, vertexAlpha: true);
         }
 
         internal void Finish()
@@ -2379,9 +2414,9 @@ namespace Bloomlings.Client.UI.Design
 
         // ================= Rocks =================
 
-        private const int RockStacks = 12, RockSlices = 20;
+        private const int RockStacks = 14, RockSlices = 36;
 
-        private const int MossRows = 4;
+        private const int MossRows = 5;
 
         /// <summary>A rock ring's latitude: with moss its first rings run to a wavy edge round the top, the rest below it.</summary>
         private static float RockLat(int i, float lon, bool moss, float latM)
@@ -2396,13 +2431,17 @@ namespace Bloomlings.Client.UI.Design
             return i <= MossRows ? edge * i / MossRows : edge + (((float)Math.PI - edge) * (i - MossRows) / (RockStacks - MossRows));
         }
 
-        /// <summary>The rock's low lumps, the same every frame: a few smooth waves pulling it in by up to 6 % (never out past its collider).</summary>
+        /// <summary>
+        /// The rock's low lumps, the same every frame: a few smooth waves pulling it in by up to 6 % (never out past its
+        /// collider), fading out toward its poles so the pole stays one point (no pinch, no folds there).
+        /// </summary>
         private static float Lump(int i, int j, float lat, float lon)
         {
             float wave = (0.43f * (float)Math.Sin((2f * lon) + 0.7f) * (float)Math.Sin(lat))
                        + (0.33f * (float)Math.Cos((3f * lon) - (1.3f * lat) + 0.4f))
                        + (0.24f * (float)Math.Sin((5f * lon) + (2f * lat)));
-            return 1f - (MaxLump * (0.5f + (0.5f * wave)));
+            float taper = Math.Min(1f, 2.2f * (float)Math.Sin(lat));
+            return 1f - (MaxLump * taper * (0.5f + (0.5f * wave)));
         }
 
         /// <summary>How far a rock's lumps pull in from its collider, a share of its size.</summary>
@@ -2420,13 +2459,21 @@ namespace Bloomlings.Client.UI.Design
             }
 
             bool moss = _node.Skin.UpperFrom < 1.5f;
+            const int grid = (RockStacks + 1) * (RockSlices + 1);
             for (int i = 0; i < RockStacks; i++)
             {
                 for (int j = 0; j < RockSlices; j++)
                 {
                     int a = start + (i * (RockSlices + 1)) + j, b = a + 1, c = a + RockSlices + 2, d = a + RockSlices + 1;
 
-                    // Moss over the rock's top in its own frame (it turns with it), its edge the wavy ring.
+                    // Moss over the rock's top in its own frame (it turns with it), its edge the wavy ring; the stone below
+                    // the ring takes the ring's twin (the same points with the stone's own surface coordinates).
+                    if (moss && i == MossRows)
+                    {
+                        a = start + grid + j;
+                        b = a + 1;
+                    }
+
                     Quad(a, b, c, d, moss && i < MossRows ? 1 : 0);
                 }
             }
@@ -2453,7 +2500,8 @@ namespace Bloomlings.Client.UI.Design
             {
                 for (int j = 0; j <= RockSlices; j++)
                 {
-                    float lon = TwoPi * j / RockSlices;
+                    // The seam's last column is its first, to the bit (no hairline crack down the rock).
+                    float lon = TwoPi * (j % RockSlices) / RockSlices;
                     float lat = RockLat(i, lon, moss, latM);
                     float pull = Lump(i, j % RockSlices, lat, lon);
                     float sn = (float)Math.Sin(lat);
@@ -2464,7 +2512,7 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            made = new float[count * 8];
+            made = new float[(count + (moss ? RockSlices + 1 : 0)) * 8];
             for (int i = 0; i <= RockStacks; i++)
             {
                 for (int j = 0; j <= RockSlices; j++)
@@ -2490,9 +2538,22 @@ namespace Bloomlings.Client.UI.Design
                         }
                     }
 
-                    float lon = TwoPi * j / RockSlices, lat = RockLat(i, lon, moss, latM), rr = (hx + hz) / 2f;
+                    float lon = TwoPi * j / RockSlices, lat = RockLat(i, TwoPi * (j % RockSlices) / RockSlices, moss, latM), rr = (hx + hz) / 2f;
                     int o = at * 8;
                     (made[o], made[o + 1], made[o + 2], made[o + 3], made[o + 4], made[o + 5], made[o + 6], made[o + 7]) = (lx[at], ly[at], lz[at], nx, ny, nz, lon * rr, lat * rr);
+
+                    // The moss cap's surface laid flat over its top (x, z), never pinched at the pole; its ring's twin keeps
+                    // the stone's own coordinates for the stone below it.
+                    if (moss && i <= MossRows)
+                    {
+                        if (i == MossRows)
+                        {
+                            Array.Copy(made, o, made, (count + j) * 8, 8);
+                        }
+
+                        made[o + 6] = lx[at];
+                        made[o + 7] = lz[at];
+                    }
                 }
             }
 
@@ -2754,6 +2815,71 @@ namespace Bloomlings.Client.UI.Design
             }
 
             _hullCount = count;
+            HullNormals();
+        }
+
+        /// <summary>Each hull point's view normal on the page (unit; its outward direction where the body has none) and the tile most of its triangles take.</summary>
+        private void HullNormals()
+        {
+            if (_hullNu.Length < _hullCount)
+            {
+                Array.Resize(ref _hullNu, _hullCount * 2);
+                Array.Resize(ref _hullNv, _hullCount * 2);
+                Array.Resize(ref _hullTile, _hullCount * 2);
+            }
+
+            if (_vertexTiles.Length < _pn * 3)
+            {
+                _vertexTiles = new int[_pn * 6];
+            }
+
+            Array.Clear(_vertexTiles, 0, _pn * 3);
+            for (int t = 0; t < _tn; t++)
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    _vertexTiles[(_tri[(t * 3) + k] * 3) + Math.Min(2, (int)_tile[t])]++;
+                }
+            }
+
+            for (int i = 0; i < _hullCount; i++)
+            {
+                int v = _hull[i];
+                float nu = _nx[v], nv = _ny[v], l = (float)Math.Sqrt((nu * nu) + (nv * nv));
+                if (l < 0.2f)
+                {
+                    // A face seen square on at the silhouette: the hull's own outward direction.
+                    OutwardAt(i, out nu, out nv);
+                    l = 1f;
+                }
+
+                _hullNu[i] = nu / l;
+                _hullNv[i] = nv / l;
+                int a = _vertexTiles[v * 3], b = _vertexTiles[(v * 3) + 1], c = _vertexTiles[(v * 3) + 2];
+                _hullTile[i] = (byte)(b > a && b >= c ? 1 : c > a && c > b ? 2 : 0);
+            }
+        }
+
+        /// <summary>The hull's outward direction on the page at its point <paramref name="i"/> (the hull runs counter-clockwise).</summary>
+        private void OutwardAt(int i, out float du, out float dv)
+        {
+            float[] p = _list.Points;
+            int n = _hullCount;
+            int a = (_hullFirst + ((i + n - 1) % n)) * 2, b = (_hullFirst + i) * 2, c = (_hullFirst + ((i + 1) % n)) * 2;
+            float e1u = p[b] - p[a], e1v = p[b + 1] - p[a + 1], e2u = p[c] - p[b], e2v = p[c + 1] - p[b + 1];
+            float l1 = (float)Math.Sqrt((e1u * e1u) + (e1v * e1v)), l2 = (float)Math.Sqrt((e2u * e2u) + (e2v * e2v));
+            du = (l1 > 1e-6f ? e1v / l1 : 0f) + (l2 > 1e-6f ? e2v / l2 : 0f);
+            dv = -(l1 > 1e-6f ? e1u / l1 : 0f) - (l2 > 1e-6f ? e2u / l2 : 0f);
+            float l = (float)Math.Sqrt((du * du) + (dv * dv));
+            if (l < 1e-6f)
+            {
+                du = 0f;
+                dv = 1f;
+                return;
+            }
+
+            du /= l;
+            dv /= l;
         }
 
         /// <summary>How far (cells) a hull point must bend the silhouette to be kept: about a sixth of a pixel on a phone.</summary>
