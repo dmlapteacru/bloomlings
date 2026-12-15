@@ -7,7 +7,9 @@ Original artwork, Unity resources, their manifests and saved cosmetic identifier
 - Atlas PNGs in Navigation, Shop and Gameplay: maximum edge 1024 px, premultiplied bilinear filtering, then lossless WebP when smaller.
   Transparent edges are filtered in premultiplied space. This reduces resolution; it is not a claim of pixel-identical
   full-resolution artwork. Set `-p:GameAssetMaxEdge=1536` (or 8192 to retain these masters' dimensions) for higher density.
-- Individual icons and decorations: 384 px; badges and avatars: 256 px; characters: 512 px (group artwork: 1024 px);
+- Individual icons: 384 px; the owner's decor pictures (popup frame, offer pictures, Home's heroes and bubbles, 9-slice
+  skins): 1536 px, which keeps them as made (they were 384 px until 2026-12-15 and looked blurry stretched on a phone);
+  badges and avatars: 256 px; characters: 512 px (group artwork: 1024 px);
   logo: 768 px. Single selected-tab/plus/profile-frame/offer images have separate limits in `PhoneTextureProfile.cs`.
   Atlas cells retain their larger budget because several logical images share one sheet.
 - Full-screen gardens: maximum edge 1600 px. The sharp Home courtyard retains 852 × 1846; fountain layers are unchanged.

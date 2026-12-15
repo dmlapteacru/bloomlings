@@ -23,8 +23,11 @@ public static class PhoneTextureProfile
             _ when logical.StartsWith("Assets/decor/slingshot-", StringComparison.Ordinal) => int.MaxValue,
             // The owner's frames of Twig shooting his slingshot (twig-sling.00, .01, …: one 1120 x 1200 canvas), kept as made.
             _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,
-            _ when logical.StartsWith("Assets/icons/", StringComparison.Ordinal)
-                || logical.StartsWith("Assets/decor/", StringComparison.Ordinal) => 384,
+            // The owner's decor pictures are mostly big pieces of the screens now (every popup's frame, the offers' sign, scene
+            // and picture, Home's heroes and bubbles, the green pills, Play's flowers): kept as made up to 1536 px, never
+            // squeezed to an icon's 384 and stretched back on the phone (the owner, 2026-12-15: the frame "blurry, a soap box").
+            _ when logical.StartsWith("Assets/decor/", StringComparison.Ordinal) => 1536,
+            _ when logical.StartsWith("Assets/icons/", StringComparison.Ordinal) => 384,
             _ when logical.StartsWith("Assets/characters/", StringComparison.Ordinal) => logical.EndsWith("/group.png", StringComparison.Ordinal) ? 1024 : 512,
             _ when logical.StartsWith("Assets/brand/", StringComparison.Ordinal) => 768,
             // Full-screen gardens retain substantially more resolution than icons. Home's sharp courtyard stays intact.

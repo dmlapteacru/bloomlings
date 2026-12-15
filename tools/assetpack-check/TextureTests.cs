@@ -14,6 +14,10 @@ public sealed class TextureTests
         Assert.That(PhoneTextureProfile.Size("Assets/shop/offer-atlas.png", 2048, 1365, 1024), Is.EqualTo((1024, 682)));
         Assert.That(PhoneTextureProfile.Size("Assets/backgrounds/home.jpg", 852, 1846, 1024), Is.EqualTo((852, 1846)));
         Assert.That(PhoneTextureProfile.Size("Assets/icons/booster.png", 64, 48, 1024), Is.EqualTo((64, 48)));
+        Assert.That(PhoneTextureProfile.Size("Assets/icons/booster.png", 512, 512, 1024), Is.EqualTo((384, 384)));
+        // The owner's popup frame and other big decor pictures ship as made (they were squeezed to 384 px and looked blurry).
+        Assert.That(PhoneTextureProfile.Size("Assets/decor/offer-frame.png", 1093, 1356, 1024), Is.EqualTo((1093, 1356)));
+        Assert.That(PhoneTextureProfile.Size("Assets/decor/ui9-pill-wood.png", 2002, 339, 1024), Is.EqualTo((1536, 260)));
     }
 
     [Test]

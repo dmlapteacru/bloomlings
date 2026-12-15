@@ -133,7 +133,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   launches (`PictureStore`) and makes them ahead (`IPictureWarmer`: the splash warms the first screen while its ring
   fills, an idle Home the level, Settings, the profile and the Store page, a level its Pause card). Both APKs carry the
   pictures and the round levels as Android assets, once (`PlaytestFiles`, `AndroidAssetFiles`; embedded resources would
-  be packed once for each of the three processors). Since spec 006 the APKs carry round levels only: the published set
+  be packed once for each of the three processors). The APK's pictures are shrunk by `tools/assetpack` (`PhoneTextureProfile`); the owner's
+  decor pictures ship as made up to 1536 px since 2026-12-15 (they were squeezed to 384 px and looked blurry on the phone). Since spec 006 the APKs carry round levels only: the published set
   of `content/game/rounds/published/` (`playtest/Catalog.props`, read through `PlaytestContent.LoadRounds` /
   `RoundContentSet`, each pack on first use); the build fails while it has no `manifest.json` (for a local build make
   one with `dotnet run --project playtest/check -- --publish-dev content/work/rounds-published` and pass
@@ -290,7 +291,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`; on Home the owner's `Decor/bubble-offer-bloom-chest.png` of 2026-12-14) opens the offer's card, built from the owner's pictures
   of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
   (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
-  owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor, the purchases as tiles
+  owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor (drawn under the frame, so
+  its thin gold inner line runs round the whole card, its floor melting into the panel behind the purchases, `OfferLook.SceneFade`;
+  the owner, 2026-12-15: "the picture must flow smoothly into the background behind the offer"), the purchases as tiles
   or blue and lilac boxes (`UiRaster.OfferBox`, as Squeeze Pop's) without names, the owner's red seal with honest
   discounts, each item only its big icon and count (no captions, the owner), the title arched along the sign's plank, "Maybe
   later" as plain text under the card, all its lettering in the game's Lilita One (`OfferLook.*Type`, `type.shop.offer_*`;
