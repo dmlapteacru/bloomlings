@@ -344,7 +344,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             using SKVertices vertices = SKVertices.CreateCopy(SKVertexMode.Triangles, arrays.Positions, arrays.Texels, null);
-            using SKShader shader = image.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+            using SKShader shader = image.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
             SKPaint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
             paint.Shader = shader;
             Canvas.DrawVertices(vertices, SKBlendMode.Modulate, paint);
@@ -400,8 +400,10 @@ namespace Bloomlings.Playtest.Preview
 
             Array.Copy(indices, firstIndex, order, 0, indexCount);
             using SKVertices vertices = SKVertices.CreateCopy(SKVertexMode.Triangles, points, texels, colors, order);
+            // Bilinear without mipmaps, as a device's BitmapShader samples with the paint's filter flag (API 29–32): the preview
+            // shows a small mesh as a phone does, never smoother.
             SKShaderTileMode mode = texture.Repeat ? SKShaderTileMode.Repeat : SKShaderTileMode.Clamp;
-            using SKShader shader = image.ToShader(mode, mode, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+            using SKShader shader = image.ToShader(mode, mode, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
             SKPaint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
             paint.Shader = shader;
             Canvas.DrawVertices(vertices, SKBlendMode.Modulate, paint);
@@ -428,6 +430,12 @@ namespace Bloomlings.Playtest.Preview
         {
             if (!arrays.TryGetValue(length, out T[]? array))
             {
+                if (arrays.Count >= 64)
+                {
+                    // A bounded set of lengths (the device painter's twin), never one array for every length ever seen.
+                    arrays.Clear();
+                }
+
                 array = new T[length];
                 arrays[length] = array;
             }

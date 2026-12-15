@@ -359,6 +359,8 @@ namespace Bloomlings.Playtest.Droid
                 MeshShaders[key] = entry;
             }
 
+            MeshShaderUsed[key] = s_meshFrame;
+
             int floats = count * 2;
             float[] vertices = Exact(_meshVertices, floats), texels = Exact(_meshTexels, floats);
             float w = bitmap.Width, h = bitmap.Height;
@@ -385,6 +387,74 @@ namespace Bloomlings.Playtest.Droid
         /// each with the bitmap it samples: made again when the cache hands out a new bitmap for the key.
         /// </summary>
         private static readonly Dictionary<(string Key, bool Repeat), (Bitmap Bitmap, BitmapShader Shader)> IndexedShaders = new Dictionary<(string, bool), (Bitmap, BitmapShader)>();
+
+        // The frame each mesh shader was last drawn in: one unused for ShaderIdleFrames goes (with it the bitmap it holds,
+        // which the picture cache may have evicted already; a page left behind keeps nothing pinned past its budget).
+        private static readonly Dictionary<(string Key, bool Repeat), int> IndexedShaderUsed = new Dictionary<(string, bool), int>();
+        private static readonly Dictionary<string, int> MeshShaderUsed = new Dictionary<string, int>(StringComparer.Ordinal);
+        private static readonly List<(string Key, bool Repeat)> s_idleIndexed = new List<(string, bool)>();
+        private static readonly List<string> s_idleMesh = new List<string>();
+        private static int s_meshFrame;
+
+        /// <summary>How many frames a mesh shader may go undrawn before it and its bitmap are let go (about 10 s).</summary>
+        private const int ShaderIdleFrames = 600;
+
+        /// <summary>The most mesh arrays of distinct lengths kept a kind (more: they are all let go and made again as needed).</summary>
+        private const int ExactArraysKept = 64;
+
+        public override void BeginFrame()
+        {
+            base.BeginFrame();
+            s_meshFrame++;
+            if (s_meshFrame % 120 == 0)
+            {
+                SweepMeshShaders();
+            }
+        }
+
+        /// <summary>Lets go of the mesh shaders not drawn for <see cref="ShaderIdleFrames"/> frames (disposing them).</summary>
+        private static void SweepMeshShaders()
+        {
+            s_idleIndexed.Clear();
+            foreach (KeyValuePair<(string Key, bool Repeat), int> used in IndexedShaderUsed)
+            {
+                if (s_meshFrame - used.Value > ShaderIdleFrames)
+                {
+                    s_idleIndexed.Add(used.Key);
+                }
+            }
+
+            foreach ((string Key, bool Repeat) key in s_idleIndexed)
+            {
+                if (IndexedShaders.TryGetValue(key, out (Bitmap Bitmap, BitmapShader Shader) entry))
+                {
+                    entry.Shader.Dispose();
+                    IndexedShaders.Remove(key);
+                }
+
+                IndexedShaderUsed.Remove(key);
+            }
+
+            s_idleMesh.Clear();
+            foreach (KeyValuePair<string, int> used in MeshShaderUsed)
+            {
+                if (s_meshFrame - used.Value > ShaderIdleFrames)
+                {
+                    s_idleMesh.Add(used.Key);
+                }
+            }
+
+            foreach (string key in s_idleMesh)
+            {
+                if (MeshShaders.TryGetValue(key, out (Bitmap Bitmap, BitmapShader Shader) entry))
+                {
+                    entry.Shader.Dispose();
+                    MeshShaders.Remove(key);
+                }
+
+                MeshShaderUsed.Remove(key);
+            }
+        }
 
         // The indexed meshes' arrays by their exact lengths (the binding copies each whole managed array across to Java on
         // every call, so a mesh never shares a bigger array with an offset): vertices, texels, colours and indices.
@@ -429,6 +499,8 @@ namespace Bloomlings.Playtest.Droid
                 IndexedShaders[shaderKey] = entry;
             }
 
+            IndexedShaderUsed[shaderKey] = s_meshFrame;
+
             int floats = vertexCount * 2;
             float[] vertices = Exact(_indexedVertices, floats), texels = Exact(_indexedTexels, floats);
             int[]? colors = vertexAlpha != null ? Exact(_indexedColors, vertexCount) : null;
@@ -471,6 +543,12 @@ namespace Bloomlings.Playtest.Droid
         {
             if (!arrays.TryGetValue(length, out T[]? array))
             {
+                if (arrays.Count >= ExactArraysKept)
+                {
+                    // Turning meshes ask for many lengths: keep a bounded set, never one array for every length ever seen.
+                    arrays.Clear();
+                }
+
                 array = new T[length];
                 arrays[length] = array;
             }
