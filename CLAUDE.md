@@ -122,7 +122,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   edit card's avatars, its name and frames; and the Store's Animations 42–43: the clearing styles' live previews, then
   their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
   on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
-  ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
+  ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames; 450–452 the explainer over Slingshot+: three items in, everything shown, its taps, `--explainer-motion` writing its video's frames) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
   last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
   slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
   from the asset slot registry. `DOTNET_TieredCompilation=0 dotnet run -c Release --project playtest/preview -- --perf`
@@ -133,7 +133,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   launches (`PictureStore`) and makes them ahead (`IPictureWarmer`: the splash warms the first screen while its ring
   fills, an idle Home the level, Settings, the profile and the Store page, a level its Pause card). Both APKs carry the
   pictures and the round levels as Android assets, once (`PlaytestFiles`, `AndroidAssetFiles`; embedded resources would
-  be packed once for each of the three processors). Since spec 006 the APKs carry round levels only: the published set
+  be packed once for each of the three processors). The APK's pictures are shrunk by `tools/assetpack` (`PhoneTextureProfile`); the owner's
+  decor pictures ship as made up to 1536 px since 2026-12-15 (they were squeezed to 384 px and looked blurry on the phone). Since spec 006 the APKs carry round levels only: the published set
   of `content/game/rounds/published/` (`playtest/Catalog.props`, read through `PlaytestContent.LoadRounds` /
   `RoundContentSet`, each pack on first use); the build fails while it has no `manifest.json` (for a local build make
   one with `dotnet run --project playtest/check -- --publish-dev content/work/rounds-published` and pass
@@ -290,7 +291,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`; on Home the owner's `Decor/bubble-offer-bloom-chest.png` of 2026-12-14) opens the offer's card, built from the owner's pictures
   of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
   (stretched by its middle), the title on the owner's wooden sign with pink ribbons, the round close over its corner, the
-  owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor, the purchases as tiles
+  owner's picture (`offer-bloom-chest.png`) on the owner's scene of rays, bushes and a cream floor (drawn under the frame, so
+  its thin gold inner line runs round the whole card, its floor melting into the panel behind the purchases, `OfferLook.SceneFade`;
+  the owner, 2026-12-15: "the picture must flow smoothly into the background behind the offer"), the purchases as tiles
   or blue and lilac boxes (`UiRaster.OfferBox`, as Squeeze Pop's) without names, the owner's red seal with honest
   discounts, each item only its big icon and count (no captions, the owner), the title arched along the sign's plank, "Maybe
   later" as plain text under the card, all its lettering in the game's Lilita One (`OfferLook.*Type`, `type.shop.offer_*`;
@@ -521,11 +524,13 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   so mostly into the scene (a pop bursts in place, no blast; the push lands at most 0.6 of the item's height up, so a
   tall thing tips back rather than hops). Something is gone once it
   touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) has its own header
-  (the owner's blue info button at the top left opening a How to play card, `Overlay.MiniGameInfo`; the owner's red round
+  (the owner's blue info button at the top left opening its explainer, below, since 2026-12-15; the How to play card,
+  `Overlay.MiniGameInfo`, is kept for comparison, frame 377; the owner's red round
   close at the top right doing what back did; the owner's logo about 1.5 times bigger between them; the time to Friday's
   end on a pill under it) over the checkpoints' progress bar (Home's channel and fill; the kit's
-  `SlingshotPhysicsCheckpoints`: a booster a table, the owner's booster icons, three at a time, scrolling by one as the
-  next table comes on, the Scene Album's chest fixed at the bar's end for the last table; the bottom-right card shows the
+  `SlingshotPhysicsCheckpoints` on the game's checkpoint track, below: a booster a table, the owner's booster icons, three at a
+  time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest fixed at the bar's
+  end for the last table; the bottom-right card shows the
   next checkpoint's reward), and puts the table across the page's width, Twig, the slingshot and the reward under it,
   over the owner's spring-fair background and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's
   pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
@@ -553,6 +558,31 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
   `SlingshotPhysicsCheckpointsTests`; preview frames 367–377 (373 the volumes sheet, 376 the jars' pictures, 377 the How
   to play card).
+- The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
+  make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
+  a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always
+  stays in its place"): Home's channel and fill in one of seven tints (`ProgressTints`, tokens `ui.progress.<tint>.top / fill /
+  deep`, `UiRaster.ProgressFill(w, h, tint)`), the count on the bar, on a plaque over its top (`UiRaster.ProgressPlaque`) or
+  none (`ProgressLabel`), and checkpoints (`CheckpointTrack`: at most three steps between the bar's start and the final prize,
+  the last reached one keeping the first place with its check, a reach in the middle popping and then the window scrolling
+  left by one, held near the end, the final prize never moving; a step's caption on a red tag), laid out by the kit's
+  `ProgressBarLook` from a `ProgressBarState` and drawn by the playtest's `ProgressBars.Draw`; Home's bar and Slingshot+'s
+  draw through it; preview frames 440–442 and `--progress-motion`.
+- The explainer (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows how a screen or a feature works;
+  copy the whole mechanic, we will make such explanations on certain screens"): a page's (i) opens it over the page
+  (`DesignApp.OpenExplainer(build)`, `Overlay.Explainer`; the builder makes an `Explainer` from the page's layout every
+  frame, so it follows any screen). The page dims under a dark veil (`ui.explainer.veil`), its logo comes back bright and a
+  little larger, and the items pop in one after another (the kit's `ExplainerClock`: the first 0.3 s after the (i), then one
+  every 0.7 s, "Tap to continue" 0.6 s after the last; a tap shows the next one at once, a tap once all have shown closes it,
+  not within 0.3 s of "Tap to continue", and the page's buttons wait 0.35 s after it; the system back closes it): each item
+  (`ExplainItem`) a picture (`Art`), a caption of one or two lines (`|`) in Lilita One, white in a navy outline, `*key*`
+  sky blue and `^prize^` gold (`ExplainerLook.Lines`), a short thick yellow arrow from the caption onto its part
+  (`ArrowTo` a box's edge, `ArrowToCircle`, `ArrowAt`; the kit's `ExplainerArrow`) and lit parts (`Spot`, `SpotCircle`:
+  holes in the veil in a yellow ring); then an optional dark-red warning band (`ExplainWarning`) and "Tap to continue"
+  (`explainer.tap`). The kit's `ExplainerLook` and `UiRaster.ExplainerVeil` / `ExplainerBand`, tokens `ui.explainer.*`,
+  slots `ui.explainer*`; the playtest's `Explainers` draws it. Slingshot+'s (i) is the first
+  (`SlingshotPhysicsScreen.Guide`: the bar and the chest, the acorns, the structure, what pops, what cracks, the band for
+  what never breaks); preview frames 450–452, `ExplainerLookTests`. Unity is not ported yet.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by

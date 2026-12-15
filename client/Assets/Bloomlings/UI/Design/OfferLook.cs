@@ -87,6 +87,22 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The scene's height (one purchase, two).</summary>
         public const float SingleArtHeight = 660f, PairArtHeight = 540f;
 
+        /// <summary>
+        /// How the scene's floor melts into the panel behind the purchases (the owner, 2026-12-15: "the picture must flow
+        /// smoothly into the background behind the offer"): over this share of the scene's height at its foot, in this many
+        /// bands, the panel's colour going from clear to whole along <see cref="SceneFade"/>.
+        /// </summary>
+        public const float SceneFadeShare = 0.24f;
+
+        public const int SceneFadeSteps = 6;
+
+        /// <summary>The panel's colour over the scene's foot, <paramref name="t"/> from the fade's top (0) to the scene's foot (1): a smooth step.</summary>
+        public static float SceneFade(float t)
+        {
+            t = t < 0f ? 0f : t > 1f ? 1f : t;
+            return t * t * (3f - (2f * t));
+        }
+
         /// <summary>The seal's side and how far its middle stands in from the scene's top left.</summary>
         public const float SealSize = 210f, SealIn = 120f;
 

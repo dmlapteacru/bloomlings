@@ -912,23 +912,13 @@ namespace Bloomlings.Playtest.Design
             // The owner's word of 2026-12-14: a channel in a thick outline (no wooden plank), the fill a volumetric tube, and
             // a picture at each end (booster icons as placeholders, HomeBubbles.ProgressLeftIcon / ProgressRightIcon).
             Box channel = HomeBubbles.Channel(bar);
-            p.Picture("ui.home.progress.channel", channel, (w, hh) => UiRaster.ProgressChannel(w, hh));
             Box well = UiRaster.ProgressWell(channel);
-            if (done > 0)
-            {
-                float fw = Math.Max(well.Height, well.Width * done / span);
-                Box fill = new Box(well.Left, well.Top, well.Left + fw, well.Bottom);
-                p.Picture("ui.home.progress.fill", fill, (w, hh) => UiRaster.ProgressFill(w, hh));
-            }
-
+            p.Mark("ui.progress.bar");
+            ProgressBars.ChannelAndFill(p, channel, done > 0 ? well.Left + Math.Max(well.Height, well.Width * done / span) : well.Left, ProgressTints.Green, "ui.home.progress");
             p.Mark("ui.home.progress.end");
             Kit.BoosterIcon(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(bar, false));
             Kit.BoosterIcon(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(bar, true));
-
-            p.Mark("font.shop");
-            var look = new TextLook(C.TextOnColor, C.CreamFace, C.InkBrown, 0.07f, 0.03f, 0.15f);
-            float scale = channel.Height * 0.6f / p.U(NavigationSkin.Balance.Size);
-            p.Text(done + "/" + span, channel.CenterX, channel.CenterY, NavigationSkin.Balance, look.FillTop, well.Width, scale, look);
+            ProgressBars.OnBar(p, channel, channel.CenterX, well.Width, done + "/" + span);
         }
 
         /// <summary>

@@ -1031,18 +1031,38 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static void PopupFrame(IPainter p, Box box)
         {
-            string frame = PainterBase.DecorPrefix + OfferLook.FramePicture;
-            if (!p.HasSprite(frame))
+            if (PopupBack(p, box))
+            {
+                PopupRim(p, box);
+            }
+        }
+
+        /// <summary>
+        /// The orange popup's back: its soft shadow and the cream panel (<see cref="PopupDesign.OrangePanel"/>, <c>cream.top</c>
+        /// to <c>cream.face</c> down it), for a card that draws something between the panel and the frame (the offer's scene,
+        /// so the frame's inner gold line runs round it too). False when the owner's frame is missing: then the wooden
+        /// <see cref="CardFrame"/> is drawn whole instead and there is no rim to draw.
+        /// </summary>
+        public static bool PopupBack(IPainter p, Box box)
+        {
+            if (!p.HasSprite(PainterBase.DecorPrefix + OfferLook.FramePicture))
             {
                 CardFrame(p, box);
-                return;
+                return false;
             }
 
-            p.Mark("ui.popup.frame");
             PopupFrameParts parts = PopupDesign.OrangeFrame(box);
             p.FillRound(box.Offset(0f, p.U(16f)).Inset(p.U(12f), p.U(4f)), parts.InnerRadius * 1.6f, C.GardenShadow.WithAlpha(0.35f));
             p.FillRoundGradient(PopupDesign.OrangePanel(box, parts), PopupDesign.OrangePanelRadius(parts), C.CreamTop, C.CreamFace);
-            SlicedSprite(p, frame, box, OfferLook.FrameSliceX, OfferLook.FrameSliceY, parts.CornerY / Math.Max(1f, box.Height));
+            return true;
+        }
+
+        /// <summary>The owner's orange frame over <see cref="PopupBack"/>, stretched by its middle, its corners (and the flowers at the bottom ones) whole.</summary>
+        public static void PopupRim(IPainter p, Box box)
+        {
+            p.Mark("ui.popup.frame");
+            PopupFrameParts parts = PopupDesign.OrangeFrame(box);
+            SlicedSprite(p, PainterBase.DecorPrefix + OfferLook.FramePicture, box, OfferLook.FrameSliceX, OfferLook.FrameSliceY, parts.CornerY / Math.Max(1f, box.Height));
         }
 
         /// <summary>The pink lotus behind a card's title sign (spec 005 FR-045; the owner's lotus picture, or its drawn stand-in).</summary>

@@ -227,7 +227,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.SlingshotPhysics.FireAt(u, v), "the shot is fired");
                 RunPastHit(app, p, after);
                 Expect(game.Busy && game.Items.Count(i => i.Moving) >= 2, "things are still moving");
-                ExpectWindow(app, p, Math.Min(2, app.SlingshotPhysics.Checkpoints.Steps - SlingshotPhysicsCheckpoints.Window));
+                ExpectWindow(app, p, app.SlingshotPhysics.Checkpoints.First(2));
             });
 
             yield return new Fixture(372, "slingshot-physics-cleared", "Twig's Slingshot+: the first table cleared, its checkpoint reached on the bar, its booster on the card", (p, data) =>
@@ -303,14 +303,14 @@ namespace Bloomlings.Playtest.Preview
                 ExpectWindow(app, p, Math.Max(0, app.SlingshotPhysics.Checkpoints.Steps - SlingshotPhysicsCheckpoints.Window));
             });
 
-            yield return new Fixture(377, "slingshot-physics-info", "Twig's Slingshot+: the header's info button opens the How to play card over the page (the owner's word of 2026-12-14)", (p, data) =>
+            yield return new Fixture(377, "slingshot-physics-info", "Twig's Slingshot+: the How to play card over the page (the owner's word of 2026-12-14; the header's info button opens the explainer since 2026-12-15, frames 450–452, and the card is kept for comparison)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
                 Run(app, p, 0.3f);
-                Tap(p, r.Info);
+                app.OpenSlingshotInfo();
                 Run(app, p, 0.5f);
-                Expect(app.IsOpen(Overlay.MiniGameInfo) && app.IsOpen(Overlay.MiniGamePhysics), "the info button opens the card over the page");
+                Expect(app.IsOpen(Overlay.MiniGameInfo) && app.IsOpen(Overlay.MiniGamePhysics), "the card opens over the page");
                 Expect(Shows(p, PlaytestText.T("minigame.slingshot_physics.info.title")) && Shows(p, PlaytestText.T("minigame.slingshot_physics.info.ok")), "How to play, and Got it");
                 foreach (string key in new[] { "minigame.slingshot_physics.info.pop", "minigame.slingshot_physics.info.solid" })
                 {
@@ -321,7 +321,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.info") && p.Slots.Contains("ui.minigame.slingshot_physics"), "the card over the page, the page still drawn under it");
                 Expect(app.Back() && app.IsOpen(Overlay.MiniGamePhysics) && !app.IsOpen(Overlay.MiniGameInfo), "the system back closes the card, the page stays");
                 Run(app, p, 0.3f);
-                Tap(p, r.Info);
+                app.OpenSlingshotInfo();
                 Run(app, p, 0.5f);
                 Expect(app.IsOpen(Overlay.MiniGameInfo), "it opens again");
                 Tap(p, r.Back);
@@ -329,6 +329,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.MiniGameInfo), "the page's close does nothing under the card");
                 Run(app, p, 0.5f);
             });
+
+            foreach (Fixture f in SlingshotPhysicsExplainer(content))
+            {
+                yield return f;
+            }
 
             foreach (Fixture f in SlingshotPhysicsItems(content))
             {

@@ -86,10 +86,16 @@ namespace Bloomlings.Playtest.Design
         MiniGamePhysics,
 
         /// <summary>
-        /// Slingshot+'s "How to play" card (<see cref="SlingshotPhysicsScreen.Info"/>), over its page from the header's info
-        /// button; the page goes on drawing under it.
+        /// Slingshot+'s "How to play" card (<see cref="SlingshotPhysicsScreen.Info"/>), over its page; the page goes on drawing
+        /// under it. Its info button opens the explainer since the owner's word of 2026-12-15; the card is kept for comparison.
         /// </summary>
         MiniGameInfo,
+
+        /// <summary>
+        /// The explainer over a page (<see cref="Explainers"/>, <see cref="DesignApp.OpenExplainer"/>; the owner's word of
+        /// 2026-12-15, Squeeze Pop's (i)): the page under it goes on drawing, dimmed, with the parts it explains lit.
+        /// </summary>
+        Explainer,
     }
 
     /// <summary>
@@ -430,6 +436,8 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.DailyReward)
             || IsOpen(Overlay.MiniGame)
             || IsOpen(Overlay.MiniGamePhysics)
+            || IsOpen(Overlay.Explainer)
+            || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
             || OnlineRoutines.HasWork
             || IsOpen(Overlay.Purchase)
             || (IsOpen(Overlay.Account) && Account.Busy);
@@ -445,7 +453,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
 
         private string? _homeToast;
@@ -1059,6 +1067,13 @@ namespace Bloomlings.Playtest.Design
             if (_overlays.Count > 0)
             {
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
+                {
+                    _explainer = null;
+                    _explainerClock = null;
+                    _explainerClosedAt = Now;
+                }
+
                 bool purchase = _overlays[_overlays.Count - 1].Overlay == Overlay.Purchase;
                 _overlays.RemoveAt(_overlays.Count - 1);
                 Sound.Play(SoundCue.Click);
@@ -1230,8 +1245,41 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Opens the physics slingshot's page (Twig's Slingshot+) from the slingshot's Home bubble.</summary>
         public void OpenSlingshotPhysics() => OpenOverlay(Overlay.MiniGamePhysics);
 
-        /// <summary>Opens Slingshot+'s "How to play" card from its header's info button.</summary>
+        /// <summary>Opens Slingshot+'s "How to play" card (its info button opens the explainer since 2026-12-15; the card is kept for comparison).</summary>
         public void OpenSlingshotInfo() => OpenOverlay(Overlay.MiniGameInfo);
+
+        /// <summary>The open explainer's builder (from its page's layout, every frame) and its clock (made at its first frame).</summary>
+        private Func<IPainter, Explainer>? _explainer;
+
+        private ExplainerClock? _explainerClock;
+
+        /// <summary>When the last explainer closed: taps are swallowed <see cref="ExplainerClock.AfterCloseSeconds"/> after it.</summary>
+        private float _explainerClosedAt = -100f;
+
+        /// <summary>The open explainer's clock (null before its first frame or when none is open).</summary>
+        public ExplainerClock? OpenExplainerClock => _explainerClock;
+
+        /// <summary>
+        /// Opens an explainer over the page on screen (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows
+        /// how a screen or a feature works"): <paramref name="build"/> makes it from the page's layout every frame, so it
+        /// follows the page on any screen. A tap shows the next item at once, or closes it once everything has shown; the
+        /// system back closes it.
+        /// </summary>
+        public void OpenExplainer(Func<IPainter, Explainer> build)
+        {
+            _explainer = build;
+            _explainerClock = null;
+            OpenOverlay(Overlay.Explainer);
+        }
+
+        /// <summary>A tap on the open explainer: the next element at once, or the end.</summary>
+        public void TapExplainer()
+        {
+            if (_explainerClock != null && _explainerClock.Tap(Now) == ExplainerTap.Close)
+            {
+                CloseOverlay();
+            }
+        }
 
         /// <summary>The offer the open popup shows, and when its window closes.</summary>
         public OfferPack? OfferShown { get; private set; }
@@ -1566,7 +1614,8 @@ namespace Bloomlings.Playtest.Design
                 (Overlay overlay, float openedAt) = _overlays[i];
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics) continue;
+                bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -1616,10 +1665,24 @@ namespace Bloomlings.Playtest.Design
                     case Overlay.MiniGameInfo:
                         SlingshotPhysicsScreen.Info(p, this, since);
                         break;
+                    case Overlay.Explainer:
+                        if (_explainer != null)
+                        {
+                            Explainer explainer = _explainer(p);
+                            _explainerClock ??= new ExplainerClock(explainer.Items.Count, explainer.Warning != null, openedAt);
+                            Explainers.Draw(p, explainer, _explainerClock, Now, TapExplainer);
+                        }
+
+                        break;
                 }
             }
 
             DrawingCovered = false;
+            if (Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds)
+            {
+                // Just closed: the page's buttons wait a moment (the second tap of a quick double tap would land on them).
+                p.Hit(new Box(0f, 0f, p.Width, p.Height), () => { });
+            }
             if (SplashOpening)
             {
                 LotusPainter.Draw(p, LotusIris.Splash(Now, 1f, _splashOpenSince), PlaytestText.T("splash.loading"), splash: true);

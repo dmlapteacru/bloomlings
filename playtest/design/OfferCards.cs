@@ -43,8 +43,20 @@ namespace Bloomlings.Playtest.Design
             OfferPageRegions r = OfferLook.Page(safe, p.U(1f), pack.Purchases.Count);
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
             p.Hit(r.Card, () => { });
-            Card(p, r);
-            Ground(p, r.Art, p.U(OfferLook.PanelTopRadius) * Math.Min(1f, r.Card.Width / p.U(OfferLook.MaxWidth)));
+            if (Kit.PopupBack(p, r.Card))
+            {
+                // The owner's frame over the scene: its thin gold inner line runs round the whole card, the scene's sides under
+                // the frame, its foot melting into the panel behind the purchases (the owner, 2026-12-15).
+                p.Mark("ui.offer.card");
+                Scene(p, r);
+                Kit.PopupRim(p, r.Card);
+            }
+            else
+            {
+                Card(p, r);
+                Ground(p, r.Art, p.U(OfferLook.PanelTopRadius) * Math.Min(1f, r.Card.Width / p.U(OfferLook.MaxWidth)));
+            }
+
             Picture(p, pack, r.Picture);
             Timer(p, r.Timer, OfferCatalog.TimeLeft(app.OfferEnds - app.LocalNow));
             for (int i = 0; i < r.Boxes.Count && i < pack.Purchases.Count; i++)
@@ -72,22 +84,14 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The card: its shadow, the cream panel and the owner's frame over it, stretched by its middle, its corners (and
-        /// the flowers at the bottom ones) scaled with the card's width; without the frame the drawn orange box
-        /// (<see cref="UiRaster.OfferBox"/>, its top corners rounder) round the panel, with the game's flowers.
+        /// The card without the owner's frame: the drawn orange box (<see cref="UiRaster.OfferBox"/>, its top corners rounder)
+        /// round the panel, with the game's flowers (with the frame the card is <see cref="Kit.PopupBack"/>, the
+        /// <see cref="Scene"/> and <see cref="Kit.PopupRim"/>).
         /// </summary>
         private static void Card(IPainter p, OfferPageRegions r)
         {
             p.Mark("ui.offer.card");
             float scale = Math.Min(1f, r.Card.Width / p.U(OfferLook.MaxWidth));
-            string frame = PainterBase.DecorPrefix + OfferLook.FramePicture;
-            if (p.HasSprite(frame))
-            {
-                // The same frame as every popup's (Kit.PopupFrame).
-                Kit.PopupFrame(p, r.Card);
-                return;
-            }
-
             float radius = p.U(OfferLook.CardRadius) * scale;
             float top = p.U(OfferLook.CardTopRadius) * scale;
             p.FillRound(r.Card.Offset(0f, p.U(18f)).Inset(p.U(4f), 0f), radius, C.GardenShadow.WithAlpha(0.4f));
@@ -214,6 +218,48 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.Picture("ui.offer.ground", art, (w, h) => UiRaster.OfferGround(w, h, C.GardenGlow, C.RayLight, C.LawnLight, C.LawnDark));
+        }
+
+        /// <summary>
+        /// The scene inside the owner's frame (drawn under it): the owner's rays over bushes and a cream floor filling the
+        /// panel from its top to the scene's foot and out under the frame's rim (its top corners the panel's), its floor
+        /// melting into the panel over <see cref="OfferLook.SceneFadeShare"/> of its height, in the panel's own colour there
+        /// (<c>cream.top</c> to <c>cream.face</c> down the panel), so no edge shows where the purchases begin; without the
+        /// owner's scene the drawn one (<see cref="UiRaster.OfferGround"/>) over the same place.
+        /// </summary>
+        private static void Scene(IPainter p, OfferPageRegions r)
+        {
+            p.Mark("ui.offer.ground");
+            PopupFrameParts parts = PopupDesign.OrangeFrame(r.Card);
+            Box panel = PopupDesign.OrangePanel(r.Card, parts);
+            float radius = PopupDesign.OrangePanelRadius(parts);
+            Box area = new Box(panel.Left, panel.Top, panel.Right, r.Art.Bottom);
+            p.PushClipRound(new Box(area.Left, area.Top, area.Right, area.Bottom + radius), radius);
+            p.PushClip(area);
+            string scene = PainterBase.DecorPrefix + OfferLook.ScenePicture;
+            if (p.SpriteSize(scene) is (int Width, int Height) size)
+            {
+                float scale = Math.Max(area.Width / size.Width, area.Height / size.Height);
+                float w = size.Width * scale, h = size.Height * scale;
+                p.Sprite(scene, new Box(area.CenterX - (w / 2f), area.Bottom - h, area.CenterX + (w / 2f), area.Bottom));
+            }
+            else
+            {
+                p.Picture("ui.offer.ground", area, (w, h) => UiRaster.OfferGround(w, h, C.GardenGlow, C.RayLight, C.LawnLight, C.LawnDark));
+            }
+
+            p.PopClip();
+            p.PopClip();
+
+            // The floor melts into the panel: the panel's colour at the scene's foot, from clear to whole, eased.
+            Rgba under = C.CreamTop.Mix(C.CreamFace, (area.Bottom - panel.Top) / Math.Max(1f, panel.Height));
+            float fade = area.Height * OfferLook.SceneFadeShare;
+            for (int i = 0; i < OfferLook.SceneFadeSteps; i++)
+            {
+                float a = i / (float)OfferLook.SceneFadeSteps, b = (i + 1) / (float)OfferLook.SceneFadeSteps;
+                float top = area.Bottom - fade + (fade * a), bottom = area.Bottom - fade + (fade * b);
+                p.FillRoundGradient(new Box(area.Left, top, area.Right, bottom + 1f), 0f, under.WithAlpha(OfferLook.SceneFade(a)), under.WithAlpha(OfferLook.SceneFade(b)));
+            }
         }
 
         /// <summary>The offer's picture (the owner's art), its aspect kept, standing on the glow's bottom; else the lotus.</summary>

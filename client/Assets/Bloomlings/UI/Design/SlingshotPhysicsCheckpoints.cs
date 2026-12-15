@@ -32,11 +32,13 @@ namespace Bloomlings.Client.UI.Design
     /// Slingshot+'s progress bar at the top of its page (the owner's word of 2026-12-14: "3 boosters as checkpoints and the
     /// final prize, a chest; if there are more checkpoints they scroll when you reach them; the chest is always at the end in
     /// its place, it does not scroll"; then "bring the coins back"), engine-free: one checkpoint a table with that table's own
-    /// reward (coins, a Coin Rush or a booster) and the chest for the last; at most <see cref="Window"/> checkpoints show at a
-    /// time between the bar's start and the chest, the next one first; when a table is cleared and more wait beyond the
-    /// window, the checkpoints and the fill scroll along by one as the next table comes on (<see cref="Offset"/>), the
-    /// reached one sliding out past the bar's start and the new one coming in from under the chest. Places along the bar run
-    /// from 0 (its start) to 1 (the chest). Rewards are shown, not credited (a prototype).
+    /// reward (coins, a Coin Rush or a booster) and the chest for the last, on the game's checkpoint track
+    /// (<see cref="CheckpointTrack"/>, the owner's word of 2026-12-15 after the reference game's "Cannon Fest"): at most
+    /// <see cref="Window"/> checkpoints show at a time between the bar's start and the chest, the last reached one keeping the
+    /// first place with its check and the table's own next to it; when the next table comes on and more wait beyond the
+    /// window, the checkpoints and the fill scroll left by one (<see cref="Offset"/>), the reached one sliding to the first
+    /// place, the one before it out past the bar's start and a new one coming in from under the chest. Places along the bar
+    /// run from 0 (its start) to 1 (the chest). Rewards are shown, not credited (a prototype).
     /// </summary>
     public sealed class SlingshotPhysicsCheckpoints
     {
@@ -44,15 +46,16 @@ namespace Bloomlings.Client.UI.Design
         public const int Window = 3;
 
         /// <summary>The scroll after the next table comes on: its wait, then how long it takes (eased in and out).</summary>
-        public const float ScrollDelay = 0.35f, ScrollSeconds = 0.7f;
+        public const float ScrollDelay = 0.35f, ScrollSeconds = CheckpointTrack.ScrollSeconds;
 
         /// <summary>The pop of a checkpoint as it is reached: how long, and how much it grows at its top.</summary>
-        public const float PopSeconds = 0.45f, PopGrowth = 0.28f;
+        public const float PopSeconds = CheckpointTrack.PopSeconds, PopGrowth = CheckpointTrack.PopGrowth;
 
         /// <summary>The chest's coins when the last table's reward does not say (it says 300 today: "300 + boosters").</summary>
         public const int ChestCoins = 300;
 
         private readonly SlingshotCheckpoint[] _all;
+        private readonly CheckpointTrack _track;
 
         /// <summary>The checkpoints of the tables whose rewards are <paramref name="rewards"/>, in order (at least one).</summary>
         public SlingshotPhysicsCheckpoints(IReadOnlyList<SlingshotStage> rewards)
@@ -80,6 +83,8 @@ namespace Bloomlings.Client.UI.Design
 
                 _all[i] = new SlingshotCheckpoint(i, reward);
             }
+
+            _track = new CheckpointTrack(_all.Length, Window, keepReached: true);
         }
 
         /// <summary>The checkpoints of a game's tables (their rewards, <see cref="PhysicsStage.Reward"/>).</summary>
@@ -96,6 +101,9 @@ namespace Bloomlings.Client.UI.Design
 
         public IReadOnlyList<SlingshotCheckpoint> All => _all;
 
+        /// <summary>The bar's checkpoint track: the window, its scroll and the places.</summary>
+        public CheckpointTrack Track => _track;
+
         /// <summary>The checkpoints, one a table.</summary>
         public int Count => _all.Length;
 
@@ -103,7 +111,7 @@ namespace Bloomlings.Client.UI.Design
         public int Steps => _all.Length - 1;
 
         /// <summary>The steps shown at a time: <see cref="Window"/>, or all of them when there are fewer.</summary>
-        public int Shown => Math.Min(Window, Steps);
+        public int Shown => _track.Shown;
 
         /// <summary>The final prize at the bar's end.</summary>
         public SlingshotCheckpoint Chest => _all[_all.Length - 1];
@@ -115,72 +123,33 @@ namespace Bloomlings.Client.UI.Design
         public static bool Reached(int checkpoint, int stage, bool cleared) => checkpoint < stage || (checkpoint == stage && cleared);
 
         /// <summary>
-        /// The window while table <paramref name="stage"/> is on (the tables cleared before it): the first checkpoint shown, so
-        /// the table's own checkpoint shows first and the next ones after it; held at the last window, whose last checkpoint sits
-        /// next to the chest.
+        /// The window while table <paramref name="stage"/> is on (the tables cleared before it): the last cleared table's
+        /// checkpoint first, then the table's own and the next ones; held at the last window, whose last checkpoint sits next to
+        /// the chest (<see cref="CheckpointTrack.First"/>).
         /// </summary>
-        public int First(int stage) => Math.Max(0, Math.Min(stage, Steps - Shown));
+        public int First(int stage) => _track.First(stage);
 
         /// <summary>
         /// The window's place now, <paramref name="since"/> seconds after table <paramref name="stage"/> came on: the previous
         /// table's window until <see cref="ScrollDelay"/>, then sliding to this one's over <see cref="ScrollSeconds"/>, eased in
         /// and out (in checkpoints, fractional while it moves).
         /// </summary>
-        public float Offset(int stage, float since)
-        {
-            int to = First(stage);
-            int from = stage > 0 ? First(stage - 1) : to;
-            if (from == to)
-            {
-                return to;
-            }
+        public float Offset(int stage, float since) => _track.Offset(stage, since, ScrollDelay);
 
-            float t = Math.Max(0f, Math.Min(1f, (since - ScrollDelay) / ScrollSeconds));
-            float eased = t * t * (3f - (2f * t));
-            return from + ((to - from) * eased);
-        }
+        /// <summary>The place of a checkpoint along the bar with the window at <paramref name="offset"/> (<see cref="CheckpointTrack.At"/>).</summary>
+        public float At(int checkpoint, float offset) => _track.At(checkpoint, offset);
 
-        /// <summary>
-        /// The place of a checkpoint along the bar with the window at <paramref name="offset"/>: the chest always at 1; the
-        /// checkpoints at even steps from the bar's start, the window's first at 1 / (<see cref="Shown"/> + 1) (below 0 or over 1
-        /// for those scrolled out or still to come).
-        /// </summary>
-        public float At(int checkpoint, float offset) =>
-            checkpoint >= Steps ? 1f : (checkpoint - offset + 1f) / (Shown + 1f);
-
-        /// <summary>
-        /// How much of a checkpoint shows at <paramref name="offset"/> (0–1): the chest always; a step in full at its window's
-        /// places, fading out as it slides past the bar's start and in as it comes from under the chest, none beyond.
-        /// </summary>
-        public float Opacity(int checkpoint, float offset)
-        {
-            if (checkpoint >= Steps)
-            {
-                return 1f;
-            }
-
-            float steps = Shown + 1f;
-            float at = At(checkpoint, offset) * steps;
-            return Math.Max(0f, Math.Min(1f, Math.Min(at, steps - at)));
-        }
+        /// <summary>How much of a checkpoint shows at <paramref name="offset"/> (<see cref="CheckpointTrack.Opacity"/>).</summary>
+        public float Opacity(int checkpoint, float offset) => _track.Opacity(checkpoint, offset);
 
         /// <summary>
         /// The fill's end along the bar (0–1) with the window at <paramref name="offset"/> and <paramref name="progress"/> tables
-        /// done (the tables cleared plus the share of the one on that is gone): on a reached checkpoint's place once its table is
-        /// cleared, moving along with the window as it scrolls.
+        /// done (the tables cleared plus the share of the one on that is gone; <see cref="CheckpointTrack.Fill"/>).
         /// </summary>
-        public float Fill(float progress, float offset) => Math.Max(0f, Math.Min(1f, (progress - offset) / (Shown + 1f)));
+        public float Fill(float progress, float offset) => _track.Fill(progress, offset);
 
         /// <summary>A reached checkpoint's pop, <paramref name="since"/> seconds after it was reached: its scale, up and back to 1.</summary>
-        public static float Pop(float since)
-        {
-            if (since < 0f || since >= PopSeconds)
-            {
-                return 1f;
-            }
-
-            return 1f + (PopGrowth * (float)Math.Sin(Math.PI * since / PopSeconds));
-        }
+        public static float Pop(float since) => CheckpointTrack.Pop(since);
 
         private static SlingshotStage Reward(SlingshotRewardKind kind, int amount, string? booster) =>
             new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), kind, amount, booster);
