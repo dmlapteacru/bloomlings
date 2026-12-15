@@ -132,7 +132,7 @@ namespace Bloomlings.Playtest.Design
             if (part == 0)
             {
                 Rgba jam = Jam(design), glass = Glass(design);
-                return VolumeSkin.Of(VolumeFamily.Glass, jam, glass, jam);
+                return VolumeSkin.Of(VolumeFamily.Glass, jam, glass, jam, turn: VolumeTurn.Shoulder);
             }
 
             Rgba rim = Rim(design);

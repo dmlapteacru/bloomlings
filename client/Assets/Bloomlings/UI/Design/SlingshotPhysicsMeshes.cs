@@ -49,7 +49,10 @@ namespace Bloomlings.Client.UI.Design
         private readonly bool[] _facetSeen = new bool[N];
 
         // A round solid's profile (rows from the foot's middle to the top's): radius, height, the normal's radial and up parts.
-        private const int Rows = 12;
+        private const int Rows = 16;
+
+        // The profile's rows: the foot's flat edge, the side's ends, the top's flat edge.
+        private const int FootFlat = 1, FootSide = 5, TopSide = 10, TopFlat = 14;
         private readonly float[] _pr = new float[Rows], _py = new float[Rows], _pnr = new float[Rows], _pny = new float[Rows];
         private float _capFoot, _capTop; // the flat caps' radii
 
@@ -1411,21 +1414,25 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// The round solid's profile: its foot's middle, the rounded edge from the foot's flat to the side (five rows), the same
-        /// up at the top, its top's middle; each row's radius, height and normal (the caps' flats pillowed a little).
+        /// The round solid's profile, turned (<see cref="VolumeSkin.Turn"/>: a keg's bulge, a jar's shoulder) inside its collider:
+        /// its foot's middle, the rounded edge from the foot's flat to the side (five rows), four rows up the side, the rounded
+        /// edge at the top (five rows), its top's middle; each row's radius, height and normal (the caps' flats and the side
+        /// pillowed a little, so the side is lighter toward its top).
         /// </summary>
         private void RoundProfile()
         {
             float rt = _node.Hx, rf = _node.Hx * _node.Foot, h = _node.Hy;
-            float rho = Math.Min(0.11f, RoundShare * 2f * Math.Min(h, rf));
+            VolumeTurn turn = _node.Skin.Turn;
+            float e0 = Turned(turn, 0f), e1 = Turned(turn, 1f);
+            float rho = Math.Min(0.11f, RoundShare * 2f * Math.Min(h, Math.Min(rf * e0, rt * e1)));
             _rho = rho;
             float lean = (rt - rf) / (2f * h);
-            float sl = (float)Math.Sqrt(1f + (lean * lean));
-            float snr = 1f / sl, sny = -lean / sl;
+            SideNormal(turn, rf, lean, h, 0f, out float fnr, out float fny);
+            SideNormal(turn, rf, lean, h, 1f, out float tnr, out float tny);
 
-            // The foot: the corner (rf, −h) between the cap's normal (0, −1) and the side's.
-            Fillet(rf, -h, 0f, -1f, snr, sny, rho, 1, false);
-            Fillet(rt, h, 0f, 1f, snr, sny, rho, 6, true);
+            // The foot: the corner (rf, −h) between the cap's normal (0, −1) and the side's; the top's the same way.
+            Fillet(rf * e0, -h, 0f, -1f, fnr, fny, rho, FootFlat, false);
+            Fillet(rt * e1, h, 0f, 1f, tnr, tny, rho, TopSide, true);
             _pr[0] = 0f;
             _py[0] = -h;
             _pnr[0] = 0f;
@@ -1434,18 +1441,31 @@ namespace Bloomlings.Client.UI.Design
             _py[Rows - 1] = h;
             _pnr[Rows - 1] = 0f;
             _pny[Rows - 1] = 1f;
-            _capFoot = _pr[1];
-            _capTop = _pr[10];
+            _capFoot = _pr[FootFlat];
+            _capTop = _pr[TopFlat];
+
+            // The side between its rounded ends: its turned radius and the normal of its slope.
+            float y0 = _py[FootSide], y1 = _py[TopSide];
+            for (int row = FootSide + 1; row < TopSide; row++)
+            {
+                float y = y0 + ((y1 - y0) * (row - FootSide) / (TopSide - FootSide));
+                float tt = (y + h) / (2f * h);
+                _py[row] = y;
+                _pr[row] = (rf + ((rt - rf) * tt)) * Turned(turn, tt);
+                SideNormal(turn, rf, lean, h, tt, out _pnr[row], out _pny[row]);
+            }
 
             // The side bends a little toward its ends (its pillow): lighter up top, darker toward its foot.
-            for (int row = 5; row <= 6; row++)
+            for (int row = FootSide; row <= TopSide; row++)
             {
-                float bend = row == 5 ? -0.09f : 0.09f;
+                float bend = -0.09f + (0.18f * (row - FootSide) / (TopSide - FootSide));
                 float nr = _pnr[row], ny = _pny[row] + bend, l = (float)Math.Sqrt((nr * nr) + (ny * ny));
                 _pnr[row] = nr / l;
                 _pny[row] = ny / l;
             }
 
+            float sl = (float)Math.Sqrt(1f + (lean * lean));
+            float snr = 1f / sl, sny = -lean / sl;
             for (int k = 0; k < N; k++)
             {
                 float lx = MidCos[k], ly = sny / snr, lz = MidSin[k];
@@ -1457,6 +1477,38 @@ namespace Bloomlings.Client.UI.Design
             World(0f, 1f, 0f, out float tx, out float ty, out float tz);
             _faceSeen[3] = SlingshotPhysicsVolume.Facing(tx, ty, tz);
             _faceSeen[2] = SlingshotPhysicsVolume.Facing(-tx, -ty, -tz);
+        }
+
+        /// <summary>
+        /// A turned side's radius as a share of the straight one at the height share <paramref name="t"/> (0 the foot, 1 the top),
+        /// never above 1 (inside the collider): a keg's bulge (0.86 at its ends), a jar's shoulder (rounding in to 0.88 at the top).
+        /// </summary>
+        public static float Turned(VolumeTurn turn, float t)
+        {
+            switch (turn)
+            {
+                case VolumeTurn.Bulge:
+                    return 0.86f + (0.14f * (float)Math.Sin(Math.PI * Math.Max(0f, Math.Min(1f, t))));
+                case VolumeTurn.Shoulder:
+                {
+                    float k = Math.Max(0f, Math.Min(1f, (t - 0.8f) / 0.2f));
+                    return 1f - (0.12f * k * k);
+                }
+
+                default:
+                    return 1f;
+            }
+        }
+
+        /// <summary>The turned side's outward normal (radial, up) at the height share <paramref name="t"/>, from its slope.</summary>
+        private static void SideNormal(VolumeTurn turn, float rf, float lean, float h, float t, out float nr, out float ny)
+        {
+            const float E = 0.01f;
+            float baseR = rf + (lean * 2f * h * t);
+            float slope = (lean * Turned(turn, t)) + (baseR * (Turned(turn, Math.Min(1f, t + E)) - Turned(turn, Math.Max(0f, t - E))) / ((Math.Min(1f, t + E) - Math.Max(0f, t - E)) * 2f * h));
+            float l = (float)Math.Sqrt(1f + (slope * slope));
+            nr = 1f / l;
+            ny = -slope / l;
         }
 
         /// <summary>A rounded edge of radius ρ between a cap (normal (0, ±1)) and the side, five rows from the cap's flat to the side (or back).</summary>
@@ -1502,7 +1554,7 @@ namespace Bloomlings.Client.UI.Design
                 for (int k = 0; k <= N; k++)
                 {
                     float c = RingCos[k], s = RingSin[k];
-                    bool cap = row <= 2 || row >= 9;
+                    bool cap = row <= 2 || row >= TopFlat - 1;
                     float ss = cap ? r * c : k * TwoPi / N * Math.Max(0.05f, (_node.Hx + (_node.Hx * _node.Foot)) / 2f);
                     float tt = cap ? (row <= 2 ? r * s : -r * s) : -y;
                     MV(r * c, y, r * s, _pnr[row] * c, _pny[row], _pnr[row] * s, ss, tt);
@@ -1512,7 +1564,7 @@ namespace Bloomlings.Client.UI.Design
             for (int row = 0; row + 1 < Rows; row++)
             {
                 // The rounded edges' outer halves take the side's colour, the inner halves the caps'.
-                int tile = row < 3 ? 2 : row >= 8 ? 1 : 0;
+                int tile = row < 3 ? 2 : row >= TopSide + 2 ? 1 : 0;
                 for (int k = 0; k < N; k++)
                 {
                     int a = start + (row * (N + 1)) + k, b = a + 1, c = a + (N + 1) + 1, d = a + (N + 1);
@@ -1525,9 +1577,9 @@ namespace Bloomlings.Client.UI.Design
         private void SideAt(float angle, float y, out float x, out float yy, out float z, out float nx, out float ny, out float nz)
         {
             float cs = (float)Math.Cos(angle), sn = (float)Math.Sin(angle);
-            y = Math.Max(_py[1], Math.Min(_py[10], y));
+            y = Math.Max(_py[FootFlat], Math.Min(_py[TopFlat], y));
             int row = 1;
-            while (row < 10 && _py[row + 1] < y)
+            while (row < TopFlat && _py[row + 1] < y)
             {
                 row++;
             }
@@ -1552,7 +1604,7 @@ namespace Bloomlings.Client.UI.Design
             if (d <= flat)
             {
                 float t = flat > 1e-5f ? d / flat : 0f;
-                int edge = top ? 10 : 1;
+                int edge = top ? TopFlat : FootFlat;
                 float nr = _pnr[edge] * t;
                 float ny0 = top ? 1f : -1f;
                 (px, py, pz) = (x, top ? _node.Hy : -_node.Hy, z);
@@ -1561,7 +1613,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             // Out over the rounded edge: rows 1–3 (foot) or 10–8 (top) by radius.
-            int r0 = top ? 10 : 1, step = top ? -1 : 1;
+            int r0 = top ? TopFlat : FootFlat, step = top ? -1 : 1;
             int row = r0;
             for (int i = 0; i < 4 && _pr[row + step] < d; i++)
             {

@@ -76,8 +76,9 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct VolumeSkin
     {
-        public VolumeSkin(VolumeFamily family, Rgba side, Rgba top, Rgba foot, string? detail = null, float round = -1f, Rgba? upper = null, float upperFrom = 2f, VolumeFamily? topFamily = null, string? topDetail = null)
+        public VolumeSkin(VolumeFamily family, Rgba side, Rgba top, Rgba foot, string? detail = null, float round = -1f, Rgba? upper = null, float upperFrom = 2f, VolumeFamily? topFamily = null, string? topDetail = null, VolumeTurn turn = VolumeTurn.None)
         {
+            Turn = turn;
             Family = family;
             Side = side;
             Top = top;
@@ -91,8 +92,11 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>A skin of one family, its top and foot the side's unless given.</summary>
-        public static VolumeSkin Of(VolumeFamily family, Rgba side, Rgba? top = null, Rgba? foot = null, string? detail = null, float round = -1f, Rgba? upper = null, float upperFrom = 2f, VolumeFamily? topFamily = null, string? topDetail = null) =>
-            new VolumeSkin(family, side, top ?? side, foot ?? side, detail, round, upper, upperFrom, topFamily, topDetail);
+        public static VolumeSkin Of(VolumeFamily family, Rgba side, Rgba? top = null, Rgba? foot = null, string? detail = null, float round = -1f, Rgba? upper = null, float upperFrom = 2f, VolumeFamily? topFamily = null, string? topDetail = null, VolumeTurn turn = VolumeTurn.None) =>
+            new VolumeSkin(family, side, top ?? side, foot ?? side, detail, round, upper, upperFrom, topFamily, topDetail, turn);
+
+        /// <summary>How a round part's side is turned inside its collider (a keg's bulge, a jar's shoulder; none: straight).</summary>
+        public VolumeTurn Turn { get; }
 
         /// <summary>The material family: its light picture and its edge.</summary>
         public VolumeFamily Family { get; }
@@ -123,9 +127,22 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Whether two skins draw the same (the renderer's cache).</summary>
         public bool Same(in VolumeSkin other) =>
-            Family == other.Family && TopFamily == other.TopFamily && Side.Equals(other.Side) && Top.Equals(other.Top) && Foot.Equals(other.Foot)
+            Family == other.Family && TopFamily == other.TopFamily && Turn == other.Turn && Side.Equals(other.Side) && Top.Equals(other.Top) && Foot.Equals(other.Foot)
             && Upper.Equals(other.Upper) && UpperFrom == other.UpperFrom && Round == other.Round
             && string.Equals(Detail, other.Detail, StringComparison.Ordinal) && string.Equals(TopDetail, other.TopDetail, StringComparison.Ordinal);
+    }
+
+    /// <summary>How a round part's side is turned, always inside its collider (<see cref="VolumeBrush.Turned"/>).</summary>
+    public enum VolumeTurn : byte
+    {
+        /// <summary>A straight side (a cylinder's or a frustum's).</summary>
+        None,
+
+        /// <summary>A keg's bulge: full in its middle, 0.86 of its radius at its ends.</summary>
+        Bulge,
+
+        /// <summary>A jar's shoulder: straight, rounding in toward its top.</summary>
+        Shoulder,
     }
 
     /// <summary>What a free solid (the table's top and legs, the acorn's parts) does with the items' blob shadows.</summary>

@@ -586,7 +586,7 @@ namespace Bloomlings.Playtest.Design
                     case PhysicsItemKind.Birdhouse:
                         return part == 0 ? VolumeSkin.Of(VolumeFamily.Wood, C.WoodMid, C.WoodMid, C.WoodEdge, "grain", 0.08f) : VolumeSkin.Of(VolumeFamily.Satin, C.WoodMid.Darken(0.06f), RoofWood, C.WoodDark);
                     case PhysicsItemKind.Keg:
-                        return VolumeSkin.Of(VolumeFamily.Wood, Stave, Lid, Lid, "grain", 0.1f);
+                        return VolumeSkin.Of(VolumeFamily.Wood, Stave, Lid, Lid, "grain", 0.1f, turn: VolumeTurn.Bulge);
                     case PhysicsItemKind.Can:
                         return VolumeSkin.Of(VolumeFamily.Metal, Tin, Tin.Lighten(0.1f), Tin, round: 0.1f);
                     case PhysicsItemKind.WateringCan:
@@ -1168,10 +1168,11 @@ namespace Bloomlings.Playtest.Design
                 for (int c = 0; c < 2; c++)
                 {
                     bool top = c == 1;
-                    b.CapRing(top, r * 0.86f, 0.03f, SlingshotPhysicsMatcaps.Tone(Lid, 0.78f, 0.08f), VolumeFamily.Wood, -1f);
+                    // The bulged keg's ends are 0.86 of its radius: the lid's ring and boards inside their rounded edge.
+                    b.CapRing(top, r * 0.72f, 0.03f, SlingshotPhysicsMatcaps.Tone(Lid, 0.78f, 0.08f), VolumeFamily.Wood, -1f);
                     for (int i = -1; i <= 1; i += 2)
                     {
-                        float x = i * r * 0.3f, reach = (float)Math.Sqrt((r * r * 0.86f * 0.86f) - (x * x)) * 0.96f;
+                        float x = i * r * 0.26f, reach = (float)Math.Sqrt((r * r * 0.72f * 0.72f) - (x * x)) * 0.96f;
                         Set2(_quad, 0, x - 0.008f, -reach);
                         Set2(_quad, 1, x + 0.008f, -reach);
                         Set2(_quad, 2, x + 0.008f, reach);
