@@ -129,6 +129,7 @@ namespace Bloomlings.Playtest.Design
             Backdrop(p, screen);
             Header(p, app, r);
             Progress(p, r, s, app.Now);
+            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Garden);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             Find(p, r, s, app.Now);
             Board(p, r, s, app.Now);
@@ -198,6 +199,10 @@ namespace Bloomlings.Playtest.Design
 
             Kit.WoodSign(p, Box.FromCenter(box.CenterX, box.CenterY, box.Width, box.Height * 0.62f), PlaytestText.T("minigame.garden.title"), T.Title, SignDecor.Ivy);
         }
+
+        /// <summary>The gardens done, as the stages popup counts them (<see cref="MiniGameStagesCard"/>).</summary>
+        internal static int Reached(SprigGardenSession s) =>
+            Math.Min(s.Checkpoints.Count, s.Game.Stage >= s.Game.StageCount ? s.Game.StageCount : s.Game.Stage + (s.Game.StageCleared ? 1 : 0));
 
         /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a garden a checkpoint with its reward and count, the chest at the end; the fill grows with the shapes found.</summary>
         private static void Progress(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
