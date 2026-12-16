@@ -675,7 +675,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   is missing on every bar, to know how many levels are left to the final prize"; "the filling animated everywhere") the four
   mini-games' bars show "Stage n/y" on the plaque (`minigame.stage`, `SlingshotPhysicsScreen.StageText`) and their fill runs to
   each new place over 0.6 s, quick then settling (the kit's `ProgressMotion`, one a session), a checkpoint popping and taking its
-  check once the fill gets there (`ProgressMotion.SinceReached`); `--bars-motion` writes the video's frames. A tap on a mini-game's
+  check once the fill gets there (`ProgressMotion.SinceReached`); Home's bar too (the owner's "yes" of that day): once Home
+  shows, after `HomeScreen.HomeFillDelay` (0.35 s), its fill runs to the wins brought back and its count follows it, a passed
+  milestone starting the new span from its start; `--bars-motion` writes the video's frames, Home's first. A tap on a mini-game's
   bar (and its plaque) opens its stages popup (the owner's word of 2026-12-16, "a popup on tapping the progress bar, say in the
   mini-games, showing all the stages of that mini-game", after the reference game's event card, "adapted to our design"; the kit's
   `MiniGameStagesLook`, the playtest's `MiniGameStagesCard`, `Overlay.MiniGameStages`, `DesignApp.OpenStages`): the popups' card

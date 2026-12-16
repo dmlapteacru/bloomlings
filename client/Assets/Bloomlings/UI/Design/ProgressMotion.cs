@@ -23,6 +23,12 @@ namespace Bloomlings.Client.UI.Design
         public float Target => _to;
 
         /// <summary>
+        /// How long a run waits before the fill moves (0 by default): Home's bar waits for the page to show, so the player sees
+        /// the wins they brought back fill it.
+        /// </summary>
+        public float Delay { get; set; }
+
+        /// <summary>
         /// The progress shown at <paramref name="now"/> for the true <paramref name="target"/>: a larger target starts a run from
         /// where the fill stands; the first one and a smaller one show at once.
         /// </summary>
@@ -38,9 +44,11 @@ namespace Bloomlings.Client.UI.Design
 
             if (target > _to + 1e-5f)
             {
-                _from = At(now);
+                float at = At(now);
+                bool waiting = !float.IsNegativeInfinity(_start) && now < _start;
+                _from = at;
                 _to = target;
-                _start = now;
+                _start = waiting ? _start : now + Delay;
             }
 
             return At(now);
