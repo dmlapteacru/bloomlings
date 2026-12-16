@@ -123,7 +123,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
   on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
   ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames; 450–452 the explainer over Slingshot+: three items in, everything shown, its taps, `--explainer-motion` writing its video's frames; 460–466 the offer looks: the whole picture in the orange frame, in the cream rim, without an outer card, each with one purchase and two, and the playtest's switch; 480–486 Sprig's Garden: Home's garden bubble, the first garden,
-  the mockup's garden mid-dig, no shovel left, a garden done, its explainer, the big last garden; 490–496 Bloom's Nectar: Home's nectar bubble, the first recipe, a recipe mid-guess, no drop left, a recipe brewed, its explainer, the last recipe) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
+  the mockup's garden mid-dig, no shovel left, a garden done, its explainer, the big last garden; 490–496 Bloom's Nectar: Home's nectar bubble, the first recipe, a recipe mid-guess, no drop left, a recipe brewed, its explainer, the last recipe; 500–506 Droplet Drop: Home's drip bubble, the page, drops falling, no drop left, a milestone reached, its explainer, further on) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
   last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
   slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
   from the asset slot registry. `DOTNET_TieredCompilation=0 dotnet run -c Release --project playtest/preview -- --perf`
@@ -617,6 +617,23 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   fades), Mix and the drops (the owner's bottle with the count); the recipe guessed, the jar hops and sparkles and its card
   shows the reward; its (i) the explainer. `tools/bloom-nectar/prepare_nectar.py` cleans and cuts the owner's pictures
   (originals and the mockup in `tools/bloom-nectar/source/`); `BloomNectarLookTests`; preview frames 490–496.
+- Droplet Drop, the fourth weekly mini-game (the owner's mockup and pictures of 2026-12-16, "the last mini-game"; plan §1.6,
+  §4.11: Drop's drip, a pachinko of leaves): Home's drip bubble under the nectar's (`ui.home.bubble.droplet`, the owner's
+  `Decor/bubble-droplet.png`) opens `DropletDropScreen` (`Overlay.MiniGameDroplet`). Its rules are the engine-free
+  `Meta/MiniGames/DropletDropGame.cs` (`DropletDropGameTests`): six lanes, seven rows of leaves (six on the lanes' middles and
+  five between them in turn, `DropletBoard.HasLeaf`), six pots of 5, 10, 20, 50, 20 and 10; a tap on a lane lets a drop fall
+  for one drop (`Drip`), each leaf and the pots' rims sending it half a lane left or right by the game's seeded random
+  numbers (`DropletBoard.Fall`, worked out at the tap, the outer leaves only inward), its pot's points added at once;
+  milestones of 100 to 1000 points (`DropletBoard.Milestones`, about forty drops from the middle lane) each a checkpoint of
+  the game's bar with its reward and the chest; two drops to start, a tap on the empty drops' card giving ten more (the
+  prototype's test); rewards shown, not credited. The page (the kit's `DropletDropLook`) is the mockup's: info, the owner's
+  logo and close, the bar, the time left and the points to the next milestone on a cream pill, the owner's branch with a
+  drop hanging over each lane (swaying, regrowing after it fell), the owner's leaves (leaning in turn, a struck one
+  wiggling), the owner's pots on the owner's plank with their points (the 50's gilded), a falling drop hopping from leaf to
+  leaf and sinking into its pot (`DropAt`), the pot pulsing with its "+N", its points counted once it sank; a milestone's
+  card after its drop sank; the drops' card at the bottom (the garden's card); its (i) the explainer.
+  `tools/droplet-drop/prepare_droplet.py` cleans and cuts the owner's pictures (originals, the plainer background kept to
+  swap in and the mockup in `tools/droplet-drop/source/`); `DropletDropLookTests`; preview frames 500–506.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

@@ -680,6 +680,10 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:nectar", PlaytestText.T("minigame.nectar.bubble"), OwnerPictures.NectarBubble, "ui.home.bubble.nectar",
                 app.OpenNectar, false, false, left++));
 
+            // Droplet Drop (the owner's mockup and pictures of 2026-12-16): under the nectar, the owner's drop over a pot.
+            list.Add(new Bubble("minigame:droplet", PlaytestText.T("minigame.droplet.bubble"), OwnerPictures.DropletBubble, "ui.home.bubble.droplet",
+                app.OpenDroplet, false, false, left++));
+
             // The mockup of 2026-12-14: the Daily Challenge under the slingshot at the left, No Ads at the right's top.
             if (mock && look.DailyChallenge)
             {

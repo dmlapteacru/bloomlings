@@ -288,6 +288,14 @@ drawn garden, the drawn table or the wooden title sign shows.
 | N5 | `nectar-tray.png` | 1024 × 210 | the ingredients' tray: a wooden plank drawn as a 9-slice by its rounded ends | `ui.minigame.nectar.tray` |
 | N6 | `bubble-nectar.png` | 512 × 455 | a corked bottle of pink nectar with a hibiscus: Home's nectar bubble and the drops beside Mix | `ui.home.bubble.nectar` |
 | N7 | `nectar-ingredient-*.png` (12) | 256 × 256 each | the ingredients: hibiscus, blueberries, lemon, honeycomb, mint, raspberry, lavender, daisy, coconut, ginger, pomegranate, vanilla | `ui.minigame.nectar.ingredient` |
+| D1 | `droplet-background.jpg` | 1440 × 2559, JPEG | Droplet Drop: a greenhouse with an arched window, a lantern, a fountain and plants over a stone floor, covering the page | `ui.minigame.droplet.ground` |
+| D2 | `droplet-logo.png` | 768 × 325 | "Droplet Drop" on a wooden sign: the page's title | `ui.minigame.droplet.logo` |
+| D3 | `droplet-branch.png` | 977 × 184 | the branch the six drops hang from | `ui.minigame.droplet.branch` |
+| D4 | `droplet-drop.png` | 256 × 346 | a drop: hanging, falling, on the drops' card | `ui.minigame.droplet.drop` |
+| D5 | `droplet-leaf.png` | 256 × 180 | a leaf: the pegs, seven rows of six and five | `ui.minigame.droplet.leaf` |
+| D6 | `droplet-pot.png` | 384 × 389 | a clay pot with its points on its front, the 50's gilded | `ui.minigame.droplet.pot` |
+| D7 | `droplet-plank.png` | 1024 × 90 | the pots' shelf | `ui.minigame.droplet.plank` |
+| D8 | `bubble-droplet.png` | 512 × 726 | a drop over a pot with a sprout: Home's drip bubble | `ui.home.bubble.droplet` |
 | J8 | `slingshot-acorn-sack.png` | 512 × 493 | a burlap sack full of acorns (the owner's picture of 2026-12-15, `tools/slingshot-skins/prepare_sack.py`): the acorns left, by the slingshot's right with their count written over the acorn on its front; the drawn pyramid of acorns stands in | `ui.minigame.acorns` |
 | J7 | `twig-sling.00.png` and `twig-sling.json` | 1120 × 1200 | Twig seen from behind holding his slingshot up (the owner's still of 2026-12-15, `tools/slingshot-skins/prepare_twig.py`): stands round the slingshot on the page's bottom, pulled back a little for each shot; the owner's frames `twig-sling.NN.png` replace it | `ui.minigame.twig` |
 

@@ -157,6 +157,12 @@ same numbers).
   ingredients kept on the owner's square canvas and resized to 256 px; the frame's 9-slice measured (its cream panel from
   61, 225, 62 and 64 px in on the left, top, right and bottom of the 1024 × 1393 cut) and the plank's recess (28, 26, 28
   and 32 px in of the 1024 × 210 cut); the background saved as an opaque JPEG at its size.
+- Droplet Drop (the owner's mockup and pictures of 2026-12-16, "the last mini-game"), by
+  `tools/droplet-drop/prepare_droplet.py` (originals in `tools/droplet-drop/source/`: the owner's droplet_drop_assets_v2.zip
+  with the bottom plank as `plank.png`, the bubble's icon, the plainer arch background kept to swap in, the mockup for
+  reference only): every picture's alpha cleaned (the faint noise under alpha 40, the logo's coloured fringe among it,
+  cleared, only what touches the solid body kept, near-opaque made opaque), cut to its alpha box and resized with Lanczos
+  (premultiplied) to its width (never wider than it came); the background saved as an opaque JPEG at its size.
 - The sack of acorns (the owner's picture of 2026-12-15, "use this instead of the stack of acorns"), by
   `tools/slingshot-skins/prepare_sack.py`: its black backdrop glows in the object's own colours, so a segmentation model
   cut it out (rembg 2.0.x's isnet-general-use, a tool only; its mask kept as `tools/slingshot-skins/source/scene/acorn-sack.mask.png`),
@@ -196,6 +202,14 @@ same numbers).
 | `nectar-ingredient-ginger.png` | Bloom's Nectar: a ginger root with a slice (an ingredient) | `ingredients/ginger.png` 512 × 512 `1ff7ff660b66061a45eabf4b29686a5e6aa1d54d0f7c226a308b266ee725cda2` | 256 × 256 | `a2d67497e7050a0d14d728e3832ed6284a3ade69b1ed09b4a500d21274ed636d` |
 | `nectar-ingredient-pomegranate.png` | Bloom's Nectar: an open pomegranate (an ingredient) | `ingredients/pomegranate.png` 512 × 512 `0a8f04eec481cf20fff040030d942c17ef7920ac90a6eec5ebeffa8020c55c51` | 256 × 256 | `cfc231dc3fdf96c80231f4b80fc872dd058d789bf9a3cc872f1fb21297b29846` |
 | `nectar-ingredient-vanilla.png` | Bloom's Nectar: a vanilla flower on its pods (an ingredient) | `ingredients/vanilla.png` 512 × 512 `6bc36d81611e542307eb1c74be0f1668f33c92ad96a57ae44fb35e62845b810b` | 256 × 256 | `045969390c47ff9c6a16e766b2dc73b0faf851e0ae60e27df8094ac61d6aec5b` |
+| `droplet-background.jpg` | Droplet Drop: a greenhouse with an arched window, a lantern, a pink flower branch, a fountain and potted plants over a stone floor (from the owner's droplet_drop_assets_v2.zip; the plainer arch over a terrace kept as `tools/droplet-drop/source/background-arch.png`) | `background.png` 1440 × 2559 `33d5fe10635feab563bc092cace160ea8499e000032d82efd2ba9363bbe084a2` | 1440 × 2559 JPEG | `2e749f2b5cf4e3ade19f1a5ec46274bf4b8e70f584cab9cd096edae1e02567eb` |
+| `droplet-logo.png` | Droplet Drop: "Droplet Drop" on a wooden sign with leaves, dewdrops, daisies and a drop | `logo.png` 2001 × 724 `79f5908d99a245c48f92b5b60b636d7554eb3cdcc1d239d771a501d498c2aa9d` | 768 × 325 | `fee1a2b316ff156025348e712830a703530e3825ee4d2a289df68cc2c5dd16d4` |
+| `droplet-branch.png` | Droplet Drop: a branch tied with rope and leaves at both ends (the drops hang from it) | `branch.png` 990 × 194 `ec70c9f45a9e7133dc3a93d66394c10f75bf524b30ba0fe258e906331b05dd68` | 977 × 184 | `0deafddf190b7c3287407d26547c8a12910850eeefd4aa1680dfb64aa9de2cde` |
+| `droplet-drop.png` | Droplet Drop: a glossy blue drop (hanging, falling, the drops' icon) | `droplet.png` 744 × 998 `c84a81c879f777502cc92a6c484126820a2db9d5fd4c0173be4bfdf8f368c550` | 256 × 346 | `7b320498e9ef61ee834f58d446fdb5c5e77508ae475c3a91cfb1ff3e8d113807` |
+| `droplet-leaf.png` | Droplet Drop: a glossy green leaf (a peg) | `leaf.png` 876 × 622 `d517f31b687e786be2b9d3ff33671545b322e8daefed67adb3f5935c447a7324` | 256 × 180 | `dfb65c965131493eaeb0a99e0a714b5d5dbe4fd3e93c309025d01cf6590a6bed` |
+| `droplet-pot.png` | Droplet Drop: an empty orange clay pot (the pots of points) | `pot.png` 1018 × 1032 `d5c89706ce430d9a561b9f106a16fb91b02f72f676308e99b2d48be8b183d3ae` | 384 × 389 | `a3a0839a997003994a5595d066ef18614e014a772f06dea1ae63aaee327b9d55` |
+| `droplet-plank.png` | Droplet Drop: a wooden plank with two knobs (the pots' shelf, the zip's bottom_plank.png) | `plank.png` 2127 × 204 `34a7ab71af668358c815f97b96f967913f3a90ba565486b46f4107715582492a` | 1024 × 90 | `ae8bf87132ffcd0ca14a6fc6f2422fe79a460ff0e17d3fc62dc2e8e12e1b250c` |
+| `bubble-droplet.png` | Droplet Drop: a blue drop over a clay pot of soil with a sprout on it (Home's bubble) | `icon.png` 1145 × 1374 `36424839eb7383f92c1bd60f5fcd903362ebb7f143d07c0c8896c36af9204fce` | 512 × 726 | `8e162b14d40c9b8e79d4d84d783515eb56154c274598b62f90e9cef747c0c3ff` |
 | `slingshot-acorn-sack.png` | a burlap sack full of acorns tied with an orange rope, an acorn drawn on its front (the owner's picture of 2026-12-15, without its two leaves) | `acorn-sack.png` 1536 × 1024 `d5e5d7de46007eaf3835bfd9ed37282597cb27c944dd8aebc99f4367f75ca9fc` | 512 × 493 | `ecde2ea23afcfa8d2097b71a20285334b2e50a32a0a2c4a68344f34a3ef9750e` |
 | `twig-sling.00.png` | Twig seen from behind holding his slingshot up, its yellow bands drawn back to the leather pouch in his hand (the owner's still of 2026-12-15) | `twig-slingshot.png` 941 × 1672 `1101b0e8eb7fa4148eb3a2510d7c946674c6838f8c8bf0f74e1a64824cd17358` | 1120 × 1200 | `70384b5f81b1df299e253f0bf084e82cec9839f363d71b76d90ac4b0de75f977` |
 

@@ -1,0 +1,207 @@
+using System;
+using System.Collections.Generic;
+using Bloomlings.Client.Meta.MiniGames;
+
+namespace Bloomlings.Client.UI.Design
+{
+    /// <summary>
+    /// Droplet Drop's page regions (<see cref="DropletDropLook.Page"/>): the header (info, close, the owner's logo), the
+    /// checkpoints' bar, the time left and the points under it, the owner's branch with a drop hanging over each lane, the
+    /// leaves' rows (their middles), the pots on the owner's plank, and the drops' card at the bottom.
+    /// </summary>
+    public sealed record DropletDropRegions(Box Info, Box Close, Box Logo, Box Bar, Box Timer, Box Points, Box Branch,
+        float BoardLeft, float Lane, float HangY, float DropHeight, IReadOnlyList<float> RowYs, float LeafWidth, float LeafHeight,
+        IReadOnlyList<Box> Pots, Box Plank, Box Drops, IReadOnlyList<Box> StartHits);
+
+    /// <summary>
+    /// Droplet Drop's page (the owner's mockup of 2026-12-16), engine-free: its layout from the safe area, the lanes' and leaves'
+    /// places, and the moments of its motion (a drop falling from its branch onto the first leaf, hopping from leaf to leaf, a
+    /// struck leaf wiggling, the drop slipping over the pots' rim into its pot, the pot's pulse and its "+N").
+    /// </summary>
+    public static class DropletDropLook
+    {
+        /// <summary>
+        /// The header's and rows' sizes in reference units (a 1080 px page; the mockup measured): the side margin and the gap
+        /// over the buttons, the round buttons, the logo's height (its aspect <see cref="LogoAspect"/>), the bar's side margin
+        /// and height, the time left's and the points' pills, the board's side margin, the drops' card, and the gaps.
+        /// </summary>
+        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 200f, BarSide = 40f, BarHeight = 150f,
+            TimerWidth = 210f, PointsWidth = 280f, PillHeight = 60f, BoardSide = 24f, CardWidth = 236f, CardHeight = 200f, Gap = 14f,
+            BottomGap = 24f;
+
+        /// <summary>The owner's pictures' aspects (<c>tools/droplet-drop/prepare_droplet.py</c>): the logo, the branch, the drop, the leaf, the pot, the plank.</summary>
+        public const float LogoAspect = 768f / 325f, BranchAspect = 977f / 184f, DropAspect = 256f / 346f, LeafAspect = 256f / 180f,
+            PotAspect = 384f / 389f, PlankAspect = 1024f / 90f;
+
+        /// <summary>The branch's rod (its middle, a share of the picture's height from its top), where the drops hang.</summary>
+        public const float RodShare = 0.5f;
+
+        /// <summary>A hanging drop's height and a pot's width, shares of a lane; a leaf's width, a share of a lane.</summary>
+        public const float DropShare = 0.6f, PotShare = 0.88f, LeafShare = 0.46f;
+
+        /// <summary>
+        /// The page's regions in <paramref name="safe"/> (<paramref name="u"/> px a reference unit): six lanes across the board,
+        /// the branch on top, the leaves' rows evenly between the hanging drops and the pots.
+        /// </summary>
+        public static DropletDropRegions Page(Box safe, float u)
+        {
+            float top = safe.Top + (HeaderTop * u), side = HeaderSide * u, button = ButtonSize * u;
+            Box info = new Box(safe.Left + side, top, safe.Left + side + button, top + button);
+            Box close = new Box(safe.Right - side - button, top, safe.Right - side, top + button);
+            float room = close.Left - info.Right - (24f * u);
+            float logoH = Math.Min(LogoHeight * u, room / LogoAspect), logoW = logoH * LogoAspect;
+            float logoTop = safe.Top + (Math.Max(0f, HeaderTop - 8f) * u);
+            Box logo = new Box(safe.CenterX - (logoW / 2f), logoTop, safe.CenterX + (logoW / 2f), logoTop + logoH);
+            float barTop = logo.Bottom + (2f * u);
+            Box bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + (BarHeight * u));
+            float pillTop = bar.Bottom + (4f * u), pillH = PillHeight * u, pillGap = 16f * u;
+            float pillsW = (TimerWidth + PointsWidth) * u + pillGap;
+            Box timer = new Box(safe.CenterX - (pillsW / 2f), pillTop, safe.CenterX - (pillsW / 2f) + (TimerWidth * u), pillTop + pillH);
+            Box points = new Box(timer.Right + pillGap, pillTop, timer.Right + pillGap + (PointsWidth * u), pillTop + pillH);
+
+            float boardW = safe.Width - (2f * BoardSide * u), lane = boardW / DropletBoard.Lanes, boardLeft = safe.Left + (BoardSide * u);
+            float branchW = boardW + (2f * 12f * u), branchH = branchW / BranchAspect;
+            Box branch = new Box(safe.CenterX - (branchW / 2f), timer.Bottom + (Gap * u), safe.CenterX + (branchW / 2f), timer.Bottom + (Gap * u) + branchH);
+            float dropH = lane * DropShare;
+            float hangY = branch.Top + (branchH * RodShare) + (dropH * 0.55f);
+
+            // The drops' card at the bottom, the plank and the pots over it.
+            float cardBottom = safe.Bottom - (BottomGap * u);
+            Box card = new Box(safe.CenterX - (CardWidth * u / 2f), cardBottom - (CardHeight * u), safe.CenterX + (CardWidth * u / 2f), cardBottom);
+            float plankH = boardW / PlankAspect;
+            Box plank = new Box(boardLeft, card.Top - (Gap * u) - plankH, boardLeft + boardW, card.Top - (Gap * u));
+            float potW = lane * PotShare, potH = potW / PotAspect;
+            var pots = new Box[DropletBoard.Lanes];
+            for (int i = 0; i < pots.Length; i++)
+            {
+                float cx = boardLeft + ((i + 0.5f) * lane);
+                pots[i] = new Box(cx - (potW / 2f), plank.Top + (plankH * 0.3f) - potH, cx + (potW / 2f), plank.Top + (plankH * 0.3f));
+            }
+
+            float rowsTop = hangY + (dropH * 0.5f) + (Gap * u * 2f), rowsBottom = pots[0].Top - (Gap * u * 2f);
+            float pitch = (rowsBottom - rowsTop) / DropletBoard.LeafRows;
+            var rows = new float[DropletBoard.LeafRows];
+            for (int r = 0; r < rows.Length; r++)
+            {
+                rows[r] = rowsTop + ((r + 0.5f) * pitch);
+            }
+
+            float leafW = Math.Min(lane * LeafShare, pitch * 0.95f * LeafAspect), leafH = leafW / LeafAspect;
+            var hits = new Box[DropletBoard.Lanes];
+            for (int i = 0; i < hits.Length; i++)
+            {
+                hits[i] = new Box(boardLeft + (i * lane) + 0.5f, branch.Top, boardLeft + ((i + 1) * lane) - 0.5f, Math.Max(hangY + (dropH * 0.6f), branch.Top + (140f * u)));
+            }
+
+            return new DropletDropRegions(info, close, logo, bar, timer, points, branch, boardLeft, lane, hangY, dropH, rows, leafW, leafH,
+                pots, plank, card, hits);
+        }
+
+        /// <summary>A lane place's x on the page (lanes, a lane's middle a whole number).</summary>
+        public static float X(DropletDropRegions r, float lane) => r.BoardLeft + ((lane + 0.5f) * r.Lane);
+
+        /// <summary>A hanging drop's box over lane <paramref name="lane"/>.</summary>
+        public static Box Hanging(DropletDropRegions r, int lane, float scale = 1f)
+        {
+            float h = r.DropHeight * scale;
+            return Box.FromCenter(X(r, lane), r.HangY, h * DropAspect, h);
+        }
+
+        /// <summary>Leaf <paramref name="row"/> at lane place <paramref name="x"/>.</summary>
+        public static Box Leaf(DropletDropRegions r, int row, float x) => Box.FromCenter(X(r, x), r.RowYs[row], r.LeafWidth, r.LeafHeight);
+
+        // ---- Motion -------------------------------------------------------------------------------------------------------
+
+        /// <summary>The fall from the branch onto the first leaf, a hop from leaf to leaf, the slip over the rim into the pot.</summary>
+        public const float FallSeconds = 0.32f, HopSeconds = 0.2f, SinkSeconds = 0.3f, WiggleSeconds = 0.4f, GainSeconds = 1f;
+
+        /// <summary>A falling drop's height, a share of a hanging one's.</summary>
+        public const float FallingShare = 0.8f;
+
+        /// <summary>How long a drop takes from its tap to its pot.</summary>
+        public static float FallTotal => FallSeconds + (DropletBoard.LeafRows * HopSeconds) + SinkSeconds;
+
+        /// <summary>When a drop touches leaf row <paramref name="row"/> after its tap.</summary>
+        public static float HitAt(int row) => FallSeconds + (row * HopSeconds);
+
+        /// <summary>
+        /// A falling drop's centre (page px) and its alpha <paramref name="since"/> its tap on the way <paramref name="path"/>:
+        /// falling straight onto the first leaf, then each hop a little arc half a lane aside down to the next leaf, the last one
+        /// over the pots' rim into its pot, where it sinks and fades. Null before the tap and once it is in the pot.
+        /// </summary>
+        public static (float X, float Y, float Alpha)? DropAt(DropletDropRegions r, IReadOnlyList<float> path, float since)
+        {
+            if (since < 0f || since >= FallTotal)
+            {
+                return null;
+            }
+
+            float falling = r.DropHeight * FallingShare;
+            float Rest(int row) => r.RowYs[row] - (r.LeafHeight * 0.35f) - (falling * 0.42f);
+            Box pot = r.Pots[(int)Math.Round(path[path.Count - 1])];
+            float mouth = pot.Top + (pot.Height * 0.12f);
+            if (since < FallSeconds)
+            {
+                float t = since / FallSeconds;
+                return (X(r, path[0]), r.HangY + ((Rest(0) - r.HangY) * t * t), 1f);
+            }
+
+            float hop = (since - FallSeconds) / HopSeconds;
+            int k = Math.Min(DropletBoard.LeafRows, (int)Math.Floor(hop));
+            if (k < DropletBoard.LeafRows)
+            {
+                float s = hop - k;
+                float y0 = Rest(k), y1 = k + 1 < DropletBoard.LeafRows ? Rest(k + 1) : mouth;
+                float x = X(r, path[k]) + ((X(r, path[k + 1]) - X(r, path[k])) * s);
+                float y = y0 + ((y1 - y0) * s * s) - ((float)Math.Sin(s * Math.PI) * (r.RowYs.Count > 1 ? (r.RowYs[1] - r.RowYs[0]) * 0.32f : 0f));
+                return (x, y, 1f);
+            }
+
+            float sink = (since - FallSeconds - (DropletBoard.LeafRows * HopSeconds)) / SinkSeconds;
+            return (X(r, path[path.Count - 1]), mouth + (pot.Height * 0.3f * sink), 1f - sink);
+        }
+
+        /// <summary>A struck leaf's turn (degrees) <paramref name="since"/> it was struck: a quick wiggle settling back.</summary>
+        public static float Wiggle(float since)
+        {
+            if (since < 0f || since >= WiggleSeconds)
+            {
+                return 0f;
+            }
+
+            float t = since / WiggleSeconds;
+            return (float)Math.Sin(t * Math.PI * 3f) * (1f - t) * 16f;
+        }
+
+        /// <summary>A pot's pulse (its scale) and its "+N"'s rise (a share of the pot's height) and alpha <paramref name="since"/> a drop sank into it.</summary>
+        public static (float Scale, float Rise, float Alpha) Gain(float since)
+        {
+            if (since < 0f || since >= GainSeconds)
+            {
+                return (1f, 0f, 0f);
+            }
+
+            float t = since / GainSeconds;
+            float scale = t < 0.2f ? 1f + (0.12f * (float)Math.Sin(t / 0.2f * Math.PI)) : 1f;
+            return (scale, 0.2f + (0.6f * t), t < 0.7f ? 1f : (1f - t) / 0.3f);
+        }
+
+        /// <summary>A sideways shake <paramref name="since"/> a refused tap (a share of the box's width).</summary>
+        public static float Shake(float since)
+        {
+            if (since < 0f || since >= 0.4f)
+            {
+                return 0f;
+            }
+
+            float t = since / 0.4f;
+            return (float)Math.Sin(t * Math.PI * 6) * (1f - t) * 0.06f;
+        }
+
+        /// <summary>A hanging drop's gentle sway (its turn in degrees) at the page's time <paramref name="now"/>, each lane its own phase.</summary>
+        public static float Sway(int lane, float now) => (float)Math.Sin((now * 2.2f) + (lane * 1.3f)) * 4f;
+
+        /// <summary>How long a milestone's card waits after the drop that reached it sank.</summary>
+        public const float ReachedDelay = 0.8f;
+    }
+}
