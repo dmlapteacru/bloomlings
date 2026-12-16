@@ -190,11 +190,11 @@ namespace Bloomlings.Playtest.Design
         private static void Tap(DesignApp app, OfferPurchase purchase) => app.HomeToast(PlaytestText.T("store.preview_status"));
 
         /// <summary>The time left on a dark pill with the stopwatch: "Ends in 08:24:16".</summary>
-        public static void Timer(IPainter p, Box box, string left, bool prefix = true)
+        public static void Timer(IPainter p, Box box, string left, bool prefix = true, Rgba? fill = null)
         {
             p.Mark("ui.offer.timer");
             p.FillRound(box.Offset(0f, box.Height * 0.06f), box.Height / 2f, C.GardenShadow.WithAlpha(0.2f));
-            p.FillRound(box, box.Height / 2f, C.InkBrown.WithAlpha(0.88f));
+            p.FillRound(box, box.Height / 2f, fill ?? C.InkBrown.WithAlpha(0.88f));
             float icon = box.Height * 0.78f;
             Box watch = Box.FromCenter(box.Left + (box.Height * 0.55f), box.CenterY, icon, icon);
             p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));

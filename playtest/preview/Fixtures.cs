@@ -944,6 +944,8 @@ namespace Bloomlings.Playtest.Preview
                 var r=LeaderboardLeagueLook.Page(p.Width,p.Height,p.Insets);
                 Drag(p,r.List.CenterX,r.List.CenterY,r.List.CenterX,r.List.CenterY-r.W*.12f);Run(app,p,.1f);
                 Expect(app.LeaderboardScrollOffset>0,"the places scroll under the fixed title and own row");
+                p.Slots.Clear();Run(app,p,.1f);
+                Expect(p.Slots.Contains(LeaderboardLeagueLook.BadgeSlot(LeagueBadge.Green)),"the pinned own row at 248 wears the green badge");
             });
             foreach(var sample in new[]{(230,false),(231,true)})
             {
@@ -2125,8 +2127,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app,p,.6f);
                 p.Slots.Clear();Run(app,p,.1f);
                 Expect(Shows(p,PlaytestText.T("leaderboard.league")),"the card's title, the Bloom League");
-                Expect(Shows(p,PlaytestText.F("leaderboard.tier",1,10))&&Shows(p,PlaytestText.F("leaderboard.tier",501,1000)),"each shield with the places it holds");
-                foreach(LeagueShield shield in Enum.GetValues(typeof(LeagueShield)))Expect(p.Slots.Contains(LeaderboardLeagueLook.ShieldSlot(shield)),"the "+shield+" shield on the card");
+                Expect(Shows(p,PlaytestText.F("leaderboard.tier",1,10))&&Shows(p,PlaytestText.F("leaderboard.tier",501,1000))&&Shows(p,"1000+"),"each badge with the places it holds");
+                foreach(LeagueBadge badge in Enum.GetValues(typeof(LeagueBadge)))Expect(p.Slots.Contains(LeaderboardLeagueLook.BadgeSlot(badge)),"the "+badge+" badge on the card");
                 Expect(!CompetitionRules.EnabledByDefault,"draft does not enable competitive submissions");
             });
         }

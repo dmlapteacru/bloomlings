@@ -306,24 +306,38 @@ cut by `tools/navigation/buttons_2026_12_14.py`: alpha of 20 or less cleared, cu
 The other three of the five are in `client/Assets/Bloomlings/UI/Resources/Navigation/SOURCE.md` (the Coins' plus, Settings
 and back).
 
-## The Bloom League's shields — 2026-12-16
+## The Bloom League's round badges and the Leaderboard's background — 2026-12-16
 
-Six pictures the owner sent in the chat on 2026-12-16 with "fix the Leaderboard page … shields of different colours for the top
-1000 grouped by colour and rank … the points in the shield under the sprout and the laurels" (the owner's own art): the shield
-with a white face in a gold rim, the same rim with the golden sprout and two laurel sprigs over a clear face, and the sprout,
-the sprigs and the sprout with the sprigs alone. The originals are kept as source data (not APK assets) in
-`tools/leaderboard/source/` (the sprout `sprout.png` 444 × 288 `e5c7b37fd1cc73ccf7104f9bb91173ea14e24379dfe6c4baac61eb0b0847b0f8`,
-`sprout-laurels.png` 1024² `d956a72c4e1afe179d432787a730c8b42f035cd2e20309add4c3cc76fa719182`, `laurel-left.png` 280 × 376
-`d7a4622ce478b1188b43f62ba9e7d59e66a3c4ce7bc6cf803b93a9296414d187` and `laurel-right.png` 280 × 376
-`c3ad2cf2b679402fb88f041198f4346c80d92cd92bd8999bfe9f209e5c642c1e` are not used yet).
-`python3 -I tools/leaderboard/prepare_shields.py` writes the five tiers: the white face (grown 6 px under the rim) filled with
-the tier's colour from its top colour to its bottom one, shaded by the white face's own light; the rim with the sprout and the
-sprigs laid over it; cut to the shield's alpha box and resized with Lanczos (premultiplied) to 360 px wide.
+Nine pictures the owner sent in the chat on 2026-12-16 with "here are the updates for the leaderboard; without the switch to
+global or local" (the owner's own art): six round badges with the golden sprout (red with a crown and laurels, purple, bronze,
+green, blue with a double rim, silver; 512² RGBA each), the blue page with rows of sprouts (841 × 1870) and two mockups of the
+page (934 × 1684 and 538 × 971). The originals are kept as source data (not APK assets) in `tools/leaderboard/source/`:
+`badge-red.png` `de1aec7a70e5ec086788d733beb81b2dd07ecdd0f850df3529525450133a4620`, `badge-blue.png`
+`4ae2a88f3dd82d678493bd7af4681e0682f5692469e1ccc2b3b38395db7dfddc`, `badge-purple.png`
+`0e58e4d77f1450451e68152d899bee8367bbca783f6c213ea26be942d0cf3cdd`, `badge-green.png`
+`c296c6d6c4813611b407f855bf796780d842317c061d44d692d02f25c15b34fa`, `badge-bronze.png`
+`03b08dc3ab5116bc892ae4c852379bd386ce95483c2ccee1e7db6b1b62d5048a`, `badge-silver.png`
+`4f007c83602f67e107e04f6c07a96381e8bdf4d4c78c264d6616db8bbcdb8569`, `background.png`
+`262dfbc6bef771952b5eab544bcc555f4602ac29ed0db5cb048b9b0c64ebeeae`, `mockup-2026-12-16.png`
+`3b4c08d6007194a852ad3fe9505c51013e96577e7786ffe4270f1e076bc9558d`, `mockup-2026-12-16-phone.png`
+`46212a14b03160a09ce5a5418b12b2ab192ee15a62f8a3799fdecb584e743ce2`.
+`python3 -I tools/leaderboard/prepare_badges.py tools/leaderboard/source <this folder>` cuts the six badges by one box (the
+union of their opaque parts with a 2 px gutter, so their rings stand on one circle and the crown rises over it) and resizes
+them with Lanczos (premultiplied) to 266 × 288; the background is saved as JPEG (quality 90) at its size. Which badge holds
+which places is ours (the crowned red the top 10, the plainest silver past the top 1000), for the owner to change.
 
-| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+| File | What | Owner's original | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|
-| `leaderboard-shield-purple.png` | the Bloom League's shield of places 1–10: the owner's gold rim with the golden sprout and two laurel sprigs over a purple face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `1a931a1854d667c008e80b3bf6616518cf076e77a62e534f8639d61c5007a98d` |
-| `leaderboard-shield-red.png` | the Bloom League's shield of places 11–50: the owner's gold rim with the golden sprout and two laurel sprigs over a red face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `cee78a89a0c0527d7d8f68d09c54541195324a9f5c791a47e050dfbb2b2b2a04` |
-| `leaderboard-shield-blue.png` | the Bloom League's shield of places 51–100: the owner's gold rim with the golden sprout and two laurel sprigs over a blue face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `51044546ed18e7c45e5c678a38066d2bb95fd238586cefab8502a7a39d80d7da` |
-| `leaderboard-shield-green.png` | the Bloom League's shield of places 101–500: the owner's gold rim with the golden sprout and two laurel sprigs over a green face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `aae20b4dfb6c0aafbfb3a2c05b09101d5ded4ff41f582b5c1db7f9378af98c3e` |
-| `leaderboard-shield-bronze.png` | the Bloom League's shield of places 501–1000: the owner's gold rim with the golden sprout and two laurel sprigs over a bronze face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `4733c4091c54cca49834f62973c478fbe7315489216b3ca47c9aa463b6b99268` |
+| `leaderboard-badge-red.png` | the Bloom League's badge of places 1–10: the golden sprout on a red gem in a gold rim, a crown with a ruby over it and laurels | `badge-red.png` | 266 × 288 | `b59997019f43389fbfdaad11c6e766abe2d7902e20e10ab08e3eeb4122ea1c67` |
+| `leaderboard-badge-blue.png` | places 11–50: the golden sprout on a blue gem in a double gold rim with two leaf knobs | `badge-blue.png` | 266 × 288 | `3d65271d61540da7a1ea664bcc92f39874cf30082b29b3c17d1325b5c84c33d1` |
+| `leaderboard-badge-purple.png` | places 51–100: the golden sprout on a purple gem in a gold rim | `badge-purple.png` | 266 × 288 | `0d8049017578d8ad6a56980797110bdfb016b066c01d0b8f11d6e59cbef14546` |
+| `leaderboard-badge-green.png` | places 101–500: the golden sprout on a green gem in a pewter rim | `badge-green.png` | 266 × 288 | `25f3e4435b1f47c1f613d02be3f5f9ff84f69ee6fad6053463e965db53194e86` |
+| `leaderboard-badge-bronze.png` | places 501–1000: the golden sprout on glossy amber in a copper rim | `badge-bronze.png` | 266 × 288 | `d240e8b431c2c5603ad3f3b296b9a43550e603b4b50423db227ef888393b9cc1` |
+| `leaderboard-badge-silver.png` | past the top 1000: the golden sprout on a pearly face in a silver rim | `badge-silver.png` | 266 × 288 | `21dc5a70e4d291f2e3699f4f1c462f8fc5007bc6a768067828a1abbf0ab183cd` |
+| `leaderboard-background.jpg` | the Leaderboard's background: a blue page, lighter at its top, with rows of lighter sprouts | `background.png` | 841 × 1870 | `da5059b92e68b3fbf52a4d7caa18957ac52e7e57bf6ce10da65a1c2de98f4629` |
+
+The shields of the first try that day (`leaderboard-shield-*.png`, made from the owner's shield, sprout and laurels by
+`tools/leaderboard/prepare_shields.py`) are no longer in the game: the round badges replaced them. Their originals stay in
+`tools/leaderboard/source/` (`shield.png` `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6`,
+`shield-sprout-laurels.png` `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b`, `sprout.png`,
+`sprout-laurels.png`, `laurel-left.png`, `laurel-right.png`) and the script makes them again.
