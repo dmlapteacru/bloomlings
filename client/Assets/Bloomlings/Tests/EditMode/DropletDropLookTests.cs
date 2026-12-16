@@ -100,15 +100,64 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheMotion_WigglesAStruckLeaf_PulsesThePot_AndRisesItsPoints()
+        public void TheMotion_WigglesAStruckLeaf_AndShakesARefusedTap()
         {
             Assert.That(DropletDropLook.Wiggle(-0.1f), Is.EqualTo(0f));
             Assert.That(System.Math.Abs(DropletDropLook.Wiggle(0.06f)), Is.GreaterThan(4f));
             Assert.That(DropletDropLook.Wiggle(DropletDropLook.WiggleSeconds), Is.EqualTo(0f));
-            Assert.That(DropletDropLook.Pulse(0.1f), Is.GreaterThan(1.05f));
-            Assert.That(DropletDropLook.Pulse(DropletDropLook.GainSeconds), Is.EqualTo(1f));
             Assert.That(DropletDropLook.HitAt(DropletBoard.LeafRows - 1), Is.LessThan(DropletDropLook.FallTotal));
             Assert.That(DropletDropLook.Shake(0.1f), Is.Not.EqualTo(0f));
+        }
+
+        [Test]
+        public void ALanding_DivesThroughTheMouth_SquashesThePot_ThenSpringsItUp_AndSplashes()
+        {
+            float enter = DropletDropLook.EnterAt, delay = DropletDropLook.SplashDelay;
+            Assert.That(enter + DropletDropLook.SinkSeconds, Is.EqualTo(DropletDropLook.FallTotal).Within(1e-5f), "the dive is the fall's last part");
+            Assert.That(DropletDropLook.Dive(0f), Is.EqualTo((1f, 1f)));
+            (float dx, float dy) = DropletDropLook.Dive(DropletDropLook.SinkSeconds * 0.5f);
+            Assert.That(dx < 0.9f && dy > 1.15f, Is.True, "thinner and longer as it dives");
+
+            Assert.That(DropletDropLook.Squash(0f), Is.EqualTo((1f, 1f)), "still until the water lands");
+            (float qx, float qy) = DropletDropLook.Squash(delay + 0.065f);
+            Assert.That(qx > 1.05f && qy < 0.93f, Is.True, "squashed as it lands");
+            (float tx, float ty) = DropletDropLook.Squash(delay + 0.195f);
+            Assert.That(tx < 0.99f && ty > 1.02f, Is.True, "then springing up taller and thinner");
+            Assert.That(DropletDropLook.Squash(delay + DropletDropLook.SquashSeconds), Is.EqualTo((1f, 1f)), "settled");
+
+            Assert.That(DropletDropLook.Crown(delay).Alpha, Is.EqualTo(0f));
+            Assert.That(DropletDropLook.Crown(delay + (DropletDropLook.CrownSeconds * 0.3f)).Alpha, Is.GreaterThan(0.8f));
+            Assert.That(DropletDropLook.Burst(delay + (DropletDropLook.BurstSeconds * 0.2f)).Alpha, Is.GreaterThan(0.5f));
+            Assert.That(DropletDropLook.Flash(delay + 0.02f), Is.GreaterThan(0.7f));
+            Assert.That(DropletDropLook.Flash(delay + DropletDropLook.FlashSeconds), Is.EqualTo(0f));
+
+            float left = 0f, right = 0f;
+            for (int k = 0; k < DropletDropLook.SprayDrops; k++)
+            {
+                Assert.That(DropletDropLook.Spray(k, delay), Is.Null, "not before the water lands");
+                (float x, float y, float size, float turn, float alpha) = DropletDropLook.Spray(k, delay + 0.12f)!.Value;
+                Assert.That(y, Is.LessThan(-0.1f), "spray drop " + k + " thrown up out of the mouth");
+                Assert.That(size > 0.1f && alpha == 1f, Is.True);
+                Assert.That(System.Math.Abs(turn), Is.GreaterThan(90f), "its tip trailing as it rises");
+                left = System.Math.Min(left, x);
+                right = System.Math.Max(right, x);
+                Assert.That(DropletDropLook.Spray(k, delay + DropletDropLook.SpraySeconds), Is.Null, "gone once fallen back");
+            }
+
+            Assert.That(left < -0.3f && right > 0.3f, Is.True, "a fan to both sides");
+            for (int k = 0; k < DropletDropLook.CrownDrops; k++)
+            {
+                Assert.That(DropletDropLook.CrownDrop(k, delay), Is.Null);
+                (float ex, float ey, float tall, float lean) = DropletDropLook.CrownDrop(k, delay + (DropletDropLook.CrownSeconds * 0.4f))!.Value;
+                Assert.That((ex * ex) + (ey * ey), Is.GreaterThan(0.99f), "crown drop " + k + " standing on the mouth's ellipse");
+                Assert.That(ey, Is.LessThan(0f), "on its back, behind the drop and clear of the front lip");
+                Assert.That(tall, Is.GreaterThan(0.15f));
+                Assert.That(lean * ex, Is.GreaterThanOrEqualTo(0f), "leaning out");
+            }
+
+            (float _, float my, float _, float ry) = DropletDropLook.Mouth(new Box(0f, 100f, 200f, 300f));
+            Assert.That(my - ry, Is.GreaterThan(100f), "the opening inside the pot's top");
+            Assert.That(DropletDropLook.Pop(0f), Is.EqualTo(0f), "the +N pops after the dive, out of the splash");
         }
 
         [Test]

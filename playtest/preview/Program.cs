@@ -399,6 +399,7 @@ if (explainerMotion)
 if (dropletMotion)
 {
     Fixtures.DropletMotion(content, Path.Combine(outDir, "droplet-motion"));
+    Fixtures.DropletLanding(content, Path.Combine(outDir, "droplet-landing"));
     return 0;
 }
 

@@ -178,8 +178,9 @@ namespace Bloomlings.Playtest.Design
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             DrawBranch(p, r, s, now);
             Leaves(p, r, s, now);
-            Falling(p, r, s, now);
             Pots(p, r, s, now);
+            Falling(p, r, s, now);
+            Splashes(p, r, s, now);
             Flights(p, r, s, now);
             bool open = !game.Finished && !s.CardDue(now) && s.Acknowledged >= s.ShownStage(now);
             for (int lane = 0; lane < DropletBoard.Lanes; lane++)
@@ -524,23 +525,53 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The drops in the air: each on its way from its tap (<see cref="DropletDropLook.DropAt"/>).</summary>
+        /// <summary>
+        /// The falling drops, drawn over the pots: each hops down its way, and once its foot is past its pot's rim it slips into
+        /// the opening, thinning and stretching as it dives (drawn above the mouth's middle and inside the opening only, so the
+        /// pot's front lip hides it).
+        /// </summary>
         private static void Falling(IPainter p, DropletDropRegions r, DropletDropSession s, float now)
         {
             float h = r.DropHeight * DropletDropLook.FallingShare;
             for (int i = 0; i < s.Game.Runs.Count; i++)
             {
-                if (DropletDropLook.DropAt(r, s.Game.Runs[i].Path, now - s.RunAt(i)) is not (float x, float y, float alpha))
+                DropletRun run = s.Game.Runs[i];
+                float since = now - s.RunAt(i);
+                if (DropletDropLook.DropAt(r, run.Path, since) is not (float x, float y, float alpha))
                 {
                     continue;
                 }
 
+                (float sx, float sy) = DropletDropLook.Dive(since - DropletDropLook.EnterAt);
+                Box drop = Box.FromCenter(x, y, h * DropletDropLook.DropAspect * sx, h * sy);
+                Box pot = PotBox(r, s, now, run.Pot);
                 if (alpha < 1f)
                 {
                     p.PushAlpha(Math.Max(0f, alpha));
                 }
 
-                DrawDrop(p, Box.FromCenter(x, y, h * DropletDropLook.DropAspect, h), 0f);
+                if (drop.Bottom <= pot.Top)
+                {
+                    DrawDrop(p, drop, 0f);
+                }
+                else
+                {
+                    (float mx, float my, float rx, float ry) = DropletDropLook.Mouth(pot);
+                    float line = (float)Math.Round(my);
+                    if (drop.Top < line)
+                    {
+                        p.PushClip(new Box(drop.Left - 2f, drop.Top - 2f, drop.Right + 2f, line));
+                        DrawDrop(p, drop, 0f);
+                        p.PopClip();
+                    }
+
+                    p.PushClip(new Box(mx - rx, line, mx + rx, my + ry));
+                    p.PushClipRound(new Box(mx - rx, my - ry, mx + rx, my + ry), ry);
+                    DrawDrop(p, drop, 0f);
+                    p.PopClip();
+                    p.PopClip();
+                }
+
                 if (alpha < 1f)
                 {
                     p.PopAlpha();
@@ -548,7 +579,33 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The plank and the pots on it with their points; the 50's gilded in a glow; a pot pulses when a drop sinks into it (its "+N" then flies to the bar, <see cref="Flights"/>).</summary>
+        /// <summary>Pot <paramref name="pot"/> as drawn at <paramref name="now"/>: squashed and stretched about its foot by its latest landing.</summary>
+        private static Box PotBox(DropletDropRegions r, DropletDropSession s, float now, int pot)
+        {
+            (float sx, float sy) = (1f, 1f);
+            for (int i = 0; i < s.Game.Runs.Count; i++)
+            {
+                if (s.Game.Runs[i].Pot != pot)
+                {
+                    continue;
+                }
+
+                (float x, float y) = DropletDropLook.Squash(now - s.RunAt(i) - DropletDropLook.EnterAt);
+                if (Math.Abs(y - 1f) > Math.Abs(sy - 1f))
+                {
+                    (sx, sy) = (x, y);
+                }
+            }
+
+            Box b = r.Pots[pot];
+            return new Box(b.CenterX - (b.Width * sx / 2f), b.Bottom - (b.Height * sy), b.CenterX + (b.Width * sx / 2f), b.Bottom);
+        }
+
+        /// <summary>
+        /// The plank and the pots on it with their points; the 50's gilded in a glow. A drop landing in a pot lights it from
+        /// behind, squashes it and springs it up in a fading wobble, and flashes it (its splash, <see cref="Splashes"/>, and its
+        /// "+N", <see cref="Flights"/>, follow).
+        /// </summary>
         private static void Pots(IPainter p, DropletDropRegions r, DropletDropSession s, float now)
         {
             p.Mark("ui.minigame.droplet.plank");
@@ -562,27 +619,39 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.Mark("ui.minigame.droplet.pot");
-            var pulse = new float[DropletBoard.Lanes];
-            for (int i = 0; i < pulse.Length; i++)
-            {
-                pulse[i] = 1f;
-            }
-
+            var burst = new (float Grow, float Alpha)[DropletBoard.Lanes];
+            var flash = new float[DropletBoard.Lanes];
             for (int i = 0; i < s.Game.Runs.Count; i++)
             {
                 DropletRun run = s.Game.Runs[i];
-                pulse[run.Pot] = Math.Max(pulse[run.Pot], DropletDropLook.Pulse(now - s.LandedAt(i)));
+                float since = now - s.RunAt(i) - DropletDropLook.EnterAt;
+                (float grow, float alpha) = DropletDropLook.Burst(since);
+                if (alpha > burst[run.Pot].Alpha)
+                {
+                    burst[run.Pot] = (grow, alpha);
+                }
+
+                flash[run.Pot] = Math.Max(flash[run.Pot], DropletDropLook.Flash(since));
             }
 
             int best = BestPot;
             for (int i = 0; i < r.Pots.Count; i++)
             {
                 Box pot = r.Pots[i];
-                Box drawn = Box.FromCenter(pot.CenterX, pot.Bottom - (pot.Height * pulse[i] / 2f), pot.Width * pulse[i], pot.Height * pulse[i]);
+                Box drawn = PotBox(r, s, now, i);
                 if (i == best)
                 {
                     p.FillCircle(pot.CenterX, pot.CenterY, pot.Width * 0.7f, C.GardenGemO.WithAlpha(0.28f));
                     p.FillCircle(pot.CenterX, pot.CenterY, pot.Width * 0.5f, C.CreamTop.WithAlpha(0.3f));
+                }
+
+                if (burst[i].Alpha > 0f)
+                {
+                    p.Mark("ui.minigame.droplet.splash");
+                    (float grow, float alpha) = burst[i];
+                    Rgba light = i == best ? C.GardenGemO : C.ButtonBlue.Lighten(0.45f);
+                    p.FillCircle(pot.CenterX, pot.Top + (pot.Height * 0.3f), pot.Width * (0.45f + (0.55f * grow)), light.WithAlpha(0.5f * alpha));
+                    p.FillCircle(pot.CenterX, pot.Top + (pot.Height * 0.3f), pot.Width * (0.3f + (0.35f * grow)), C.CreamTop.WithAlpha(0.55f * alpha));
                 }
 
                 if (p.HasSprite(Pot))
@@ -592,18 +661,86 @@ namespace Bloomlings.Playtest.Design
                     {
                         p.SpriteTint(Pot, drawn, C.GardenGemO.WithAlpha(0.55f));
                     }
+
+                    if (flash[i] > 0f)
+                    {
+                        p.SpriteTint(Pot, drawn, C.CreamTop.WithAlpha(0.3f * flash[i]));
+                    }
                 }
                 else
                 {
+                    Rgba clay = (i == best ? C.GardenGemO : C.ButtonOrange).Lighten(0.25f * flash[i]);
                     float[] body = { drawn.Left + (drawn.Width * 0.08f), drawn.Top + (drawn.Height * 0.2f), drawn.Right - (drawn.Width * 0.08f), drawn.Top + (drawn.Height * 0.2f), drawn.Right - (drawn.Width * 0.2f), drawn.Bottom, drawn.Left + (drawn.Width * 0.2f), drawn.Bottom };
-                    p.FillPolygon(body, 0, 4, i == best ? C.GardenGemO : C.ButtonOrange);
-                    p.FillRound(new Box(drawn.Left, drawn.Top + (drawn.Height * 0.06f), drawn.Right, drawn.Top + (drawn.Height * 0.3f)), drawn.Height * 0.08f, (i == best ? C.GardenGemO : C.ButtonOrange).Lighten(0.12f));
+                    p.FillPolygon(body, 0, 4, clay);
+                    p.FillRound(new Box(drawn.Left, drawn.Top + (drawn.Height * 0.06f), drawn.Right, drawn.Top + (drawn.Height * 0.3f)), drawn.Height * 0.08f, clay.Lighten(0.12f));
                 }
 
                 p.Mark("font.shop");
                 TextLook look = NavigationSkin.TitleLetters;
                 Box value = new Box(drawn.Left, drawn.Top + (drawn.Height * 0.42f), drawn.Right, drawn.Bottom - (drawn.Height * 0.1f));
                 p.Text(PlaytestText.F("minigame.droplet.value", DropletBoard.PotPoints[i]), value.CenterX, value.CenterY, OfferLook.CountType, look.FillTop, value.Width * 0.8f, value.Height * 0.7f / p.U(OfferLook.CountType.Size), look);
+            }
+        }
+
+        /// <summary>
+        /// The splash of a drop landing in its pot: a crown of water spreading round the mouth and a spray of drops thrown up in a
+        /// fan and falling back; gold sparkles with them out of the 50.
+        /// </summary>
+        private static void Splashes(IPainter p, DropletDropRegions r, DropletDropSession s, float now)
+        {
+            int best = BestPot;
+            for (int i = 0; i < s.Game.Runs.Count; i++)
+            {
+                DropletRun run = s.Game.Runs[i];
+                float since = now - s.RunAt(i) - DropletDropLook.EnterAt;
+                if (since <= DropletDropLook.SplashDelay || since >= DropletDropLook.SplashDelay + DropletDropLook.SpraySeconds)
+                {
+                    continue;
+                }
+
+                p.Mark("ui.minigame.droplet.splash");
+                Box pot = PotBox(r, s, now, run.Pot);
+                (float mx, float my, float rx, float ry) = DropletDropLook.Mouth(pot);
+                (float grow, float alpha) = DropletDropLook.Crown(since);
+                if (alpha > 0f)
+                {
+                    float cx = rx * (0.7f + (0.5f * grow)), cy = ry * (0.7f + (0.6f * grow));
+                    p.PushSquash(1f, cy / cx, mx, my);
+                    p.StrokeCircle(mx, my, cx, pot.Width * 0.09f * (1f - (0.6f * grow)), C.ButtonBlue.Lighten(0.3f).WithAlpha(0.85f * alpha));
+                    p.StrokeCircle(mx, my, cx, pot.Width * 0.035f * (1f - (0.6f * grow)), C.CreamTop.WithAlpha(alpha));
+                    p.PopTransform();
+                }
+
+                float w = pot.Width;
+                for (int k = 0; k < DropletDropLook.CrownDrops; k++)
+                {
+                    if (DropletDropLook.CrownDrop(k, since) is not (float ex, float ey, float tall, float lean) || tall * w < 2f)
+                    {
+                        continue;
+                    }
+
+                    float fx = mx + (ex * rx), fy = my + (ey * ry);
+                    Box spike = new Box(fx - (tall * w * DropletDropLook.DropAspect / 2f), fy - (tall * w), fx + (tall * w * DropletDropLook.DropAspect / 2f), fy);
+                    DrawDrop(p, spike, lean, fx, fy);
+                }
+
+                for (int k = 0; k < DropletDropLook.SprayDrops; k++)
+                {
+                    if (DropletDropLook.Spray(k, since) is not (float dx, float dy, float size, float turn, float a))
+                    {
+                        continue;
+                    }
+
+                    Box drop = Box.FromCenter(mx + (dx * w), my + (dy * w), size * w * DropletDropLook.DropAspect, size * w);
+                    p.PushAlpha(a);
+                    DrawDrop(p, drop, turn, drop.CenterX, drop.CenterY);
+                    if (run.Pot == best)
+                    {
+                        Star(p, mx - (dx * w * 0.85f), my + (dy * w * 0.95f), size * w * 0.42f, C.GardenGemO.Lighten(0.3f));
+                    }
+
+                    p.PopAlpha();
+                }
             }
         }
 

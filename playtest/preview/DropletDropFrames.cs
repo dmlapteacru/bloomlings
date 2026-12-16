@@ -11,9 +11,9 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Droplet Drop (the owner's mockup and pictures of 2026-12-16; frames 500–506): Home's drip bubble opening the page, the
+    /// Droplet Drop (the owner's mockup and pictures of 2026-12-16; frames 500–508): Home's drip bubble opening the page, the
     /// page waiting, drops in the air hopping down the leaves, no drop left, a milestone reached with its card, the page's
-    /// explainer, and the bar further on with a pot pulsing.
+    /// explainer, the bar further on, the points' flight into the bar and a drop's landing in its pot.
     /// </summary>
     public static partial class Fixtures
     {
@@ -194,6 +194,32 @@ namespace Bloomlings.Playtest.Preview
                 _ = r;
             });
 
+            yield return new Fixture(508, "droplet-landing", "A drop's landing (the owner's word of 2026-12-16): a drop just dived into the 50, the pot squashed in a gold light, a crown of water round its mouth and the spray thrown up with gold sparkles", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                DropletDropSession s = app.Droplet;
+                s.Game.AddDrops(40);
+                while (true)
+                {
+                    DropletRun run = s.Game.Drip(3)!;
+                    s.Sync(app.Now);
+                    if (run.Points == 50)
+                    {
+                        break;
+                    }
+
+                    Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
+                    if (s.CardDue(app.Now))
+                    {
+                        s.Continue(app.Now);
+                        Run(app, p, 1.2f);
+                    }
+                }
+
+                Run(app, p, DropletDropLook.EnterAt + DropletDropLook.SplashDelay + 0.11f);
+                Expect(p.Slots.Contains("ui.minigame.droplet.splash"), "the splash drawn over the 50");
+            });
+
             yield return new Fixture(505, "droplet-explainer", "Droplet Drop's explainer: the bar and the points lit with their caption, the branch with its drops, the pots with theirs, Tap to continue", (p, data) =>
             {
                 DesignApp app = Open(p, data);
@@ -289,6 +315,82 @@ namespace Bloomlings.Playtest.Preview
             Film(0.9f);
             Tap(p, r.StartHits[2]);
             Film(DropletDropLook.CreditedAfter + 0.8f);
+        }
+
+        /// <summary>
+        /// A drop's landing on video (<c>--droplet-motion</c>, a close-up of the pots at full size): a drop let fall from the
+        /// middle at the game's speed, then the next one's landing at a quarter of it: the dive into the opening, the pot
+        /// squashing and springing up, the crown and the spray, its "+N" popping out of it.
+        /// </summary>
+        public static void DropletLanding(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "droplet-landing");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, "minigame:droplet"));
+            Run(app, p, 0.5f);
+            app.Droplet.Game.AddDrops(40);
+            DropletDropRegions r = DropletDropScreen.Regions(p);
+            Box pot = r.Pots[0];
+            int top = (int)Math.Max(0f, r.RowYs[DropletBoard.LeafRows - 2] - pot.Height);
+            int bottom = (int)Math.Min(p.Height, r.Plank.Bottom + (pot.Height * 0.4f));
+            var crop = new SKRectI(0, top, (int)p.Width, top + ((bottom - top) / 2 * 2));
+            int n = 0;
+            void Film(float seconds, float speed)
+            {
+                for (int i = 0; i < (int)Math.Round(seconds / speed / Frame); i++)
+                {
+                    p.Now += Frame * speed;
+                    p.BeginFrame();
+                    app.Draw(p, Frame * speed);
+                    using SKImage frame = p.Snapshot();
+                    using SKImage part = frame.Subset(crop);
+                    using SKData png = part.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            Film(0.3f, 1f);
+            Tap(p, r.StartHits[3]);
+            Film(DropletDropLook.FallTotal + 0.9f, 1f);
+
+            // Then a drop into the 50 (the next ones let fall off camera), its landing at a quarter of the game's speed.
+            DropletDropSession s = app.Droplet;
+            while (true)
+            {
+                DropletRun run = s.Game.Drip(3)!;
+                s.Sync(app.Now);
+                if (run.Points == 50)
+                {
+                    break;
+                }
+
+                Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
+                if (s.CardDue(app.Now))
+                {
+                    s.Continue(app.Now);
+                    Run(app, p, 1.2f);
+                }
+            }
+
+            Run(app, p, DropletDropLook.EnterAt - 0.5f);
+            Film(0.5f, 1f);
+            Film(0.9f, 0.25f);
+            Film(1f, 1f);
         }
     }
 }

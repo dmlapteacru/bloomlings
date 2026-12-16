@@ -112,7 +112,7 @@ namespace Bloomlings.Client.UI.Design
         // ---- Motion -------------------------------------------------------------------------------------------------------
 
         /// <summary>The fall from the branch onto the first leaf, a hop from leaf to leaf, the slip over the rim into the pot.</summary>
-        public const float FallSeconds = 0.32f, HopSeconds = 0.2f, SinkSeconds = 0.3f, WiggleSeconds = 0.4f, GainSeconds = 1f;
+        public const float FallSeconds = 0.32f, HopSeconds = 0.2f, SinkSeconds = 0.3f, WiggleSeconds = 0.4f;
 
         /// <summary>A falling drop's height, a share of a hanging one's.</summary>
         public const float FallingShare = 0.8f;
@@ -157,7 +157,8 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float sink = (since - FallSeconds - (DropletBoard.LeafRows * HopSeconds)) / SinkSeconds;
-            return (X(r, path[path.Count - 1]), mouth + (pot.Height * 0.3f * sink), 1f - sink);
+            float deep = 1f - ((1f - sink) * (1f - sink));
+            return (X(r, path[path.Count - 1]), mouth + (pot.Height * DiveDepth * deep), 1f - (sink * sink * sink * sink));
         }
 
         /// <summary>A struck leaf's turn (degrees) <paramref name="since"/> it was struck: a quick wiggle settling back.</summary>
@@ -172,15 +173,134 @@ namespace Bloomlings.Client.UI.Design
             return (float)Math.Sin(t * Math.PI * 3f) * (1f - t) * 16f;
         }
 
-        /// <summary>A pot's pulse (its scale) <paramref name="since"/> a drop sank into it.</summary>
-        public static float Pulse(float since)
+        // ---- The landing (the owner's word of 2026-12-16: "now the animation of the drop landing in the pot") ---------------
+
+        /// <summary>The pot's opening in its picture, shares of its box: the ellipse a drop dives into.</summary>
+        public const float MouthX = 0.5f, MouthY = 0.152f, MouthRx = 0.38f, MouthRy = 0.112f;
+
+        /// <summary>How deep a drop dives below the pot's mouth, a share of the pot's height (out of sight behind its front lip).</summary>
+        public const float DiveDepth = 0.62f;
+
+        /// <summary>When a drop reaches its pot's mouth after its tap: its dive and the landing start.</summary>
+        public static float EnterAt => FallTotal - SinkSeconds;
+
+        /// <summary>
+        /// The landing after the drop reached the mouth: the splash a moment later (the drop's foot in the water), the pot's
+        /// squash and wobble, the crown round the mouth, the spray thrown up, the light behind the pot and the flash on it.
+        /// </summary>
+        public const float SplashDelay = 0.05f, SquashSeconds = 0.62f, CrownSeconds = 0.42f, SpraySeconds = 0.82f, BurstSeconds = 0.55f, FlashSeconds = 0.22f;
+
+        /// <summary>How many drops the spray throws, and how many stand up round the mouth in the crown.</summary>
+        public const int SprayDrops = 7, CrownDrops = 7;
+
+        /// <summary>The opening of a pot drawn in <paramref name="pot"/>: its ellipse's centre and half axes (page px).</summary>
+        public static (float X, float Y, float Rx, float Ry) Mouth(Box pot) =>
+            (pot.Left + (pot.Width * MouthX), pot.Top + (pot.Height * MouthY), pot.Width * MouthRx, pot.Height * MouthRy);
+
+        /// <summary>The diving drop's stretch (x, y scale) <paramref name="since"/> it reached the mouth: thinner and longer as it slips in.</summary>
+        public static (float X, float Y) Dive(float since)
         {
-            if (since < 0f || since >= GainSeconds * 0.2f)
+            if (since <= 0f)
             {
-                return 1f;
+                return (1f, 1f);
             }
 
-            return 1f + (0.12f * (float)Math.Sin(since / (GainSeconds * 0.2f) * Math.PI));
+            float t = Math.Min(1f, since / (SinkSeconds * 0.45f));
+            float e = t * (2f - t);
+            return (1f - (0.2f * e), 1f + (0.24f * e));
+        }
+
+        /// <summary>
+        /// The pot's squash and stretch (x, y scale about its foot) <paramref name="since"/> the drop reached its mouth: squashed
+        /// as the water lands, springing up taller and thinner, settling in a fading wobble.
+        /// </summary>
+        public static (float X, float Y) Squash(float since)
+        {
+            float t = since - SplashDelay;
+            if (t <= 0f || t >= SquashSeconds)
+            {
+                return (1f, 1f);
+            }
+
+            float s = (float)(Math.Exp(-t / 0.17f) * Math.Sin(t / 0.26f * 2.0 * Math.PI));
+            return (1f + (0.16f * s), 1f - (0.2f * s));
+        }
+
+        /// <summary>The crown of water round the mouth <paramref name="since"/> the drop reached it: its growth (0–1) and alpha.</summary>
+        public static (float Grow, float Alpha) Crown(float since)
+        {
+            float t = (since - SplashDelay) / CrownSeconds;
+            if (t <= 0f || t >= 1f)
+            {
+                return (0f, 0f);
+            }
+
+            return (1f - ((1f - t) * (1f - t)), t < 0.2f ? t / 0.2f : 1f - ((t - 0.2f) / 0.8f));
+        }
+
+        /// <summary>
+        /// Spray drop <paramref name="k"/> (0 to <see cref="SprayDrops"/> − 1) <paramref name="since"/> the drop reached the mouth:
+        /// thrown up out of the mouth in a fan and falling back, its offset from the mouth's centre and its size (shares of the
+        /// pot's width), its turn (degrees, its tip trailing) and alpha; null outside its flight.
+        /// </summary>
+        public static (float Dx, float Dy, float Size, float Turn, float Alpha)? Spray(int k, float since)
+        {
+            float t = since - SplashDelay;
+            if (k < 0 || k >= SprayDrops || t <= 0f || t >= SpraySeconds)
+            {
+                return null;
+            }
+
+            float side = (k / (float)(SprayDrops - 1)) - 0.5f;
+            float angle = side * 1.35f;
+            float speed = 4.5f + (0.9f * (((k * 5) + 2) % 4) / 3f) - (1.4f * Math.Abs(side));
+            const float gravity = 13f;
+            float vx = (float)Math.Sin(angle) * speed, vy = -(float)Math.Cos(angle) * speed;
+            float dx = (vx * t) + (side * MouthRx * 0.8f), dy = (vy * t) + (0.5f * gravity * t * t);
+            float turn = (float)(Math.Atan2(-vx, vy + (gravity * t)) * 180.0 / Math.PI);
+            float u = t / SpraySeconds;
+            float size = (0.21f + (0.06f * ((k * 2) % 3))) * (1f - (0.3f * u));
+            return (dx, dy, size, turn, u < 0.65f ? 1f : 1f - ((u - 0.65f) / 0.35f));
+        }
+
+        /// <summary>
+        /// Crown drop <paramref name="k"/> (0 to <see cref="CrownDrops"/> − 1) <paramref name="since"/> the drop reached the
+        /// mouth: standing up round the back of the mouth's ellipse and leaning out, rising and sinking back; its foot's place on the ellipse
+        /// (shares of its half axes from its centre), its height (a share of the pot's width) and its lean (degrees); null outside it.
+        /// </summary>
+        public static (float Ex, float Ey, float Height, float Lean)? CrownDrop(int k, float since)
+        {
+            float t = (since - SplashDelay) / CrownSeconds;
+            if (k < 0 || k >= CrownDrops || t <= 0f || t >= 1f)
+            {
+                return null;
+            }
+
+            double around = Math.PI * (1.08 + (0.84 * k / (CrownDrops - 1)));
+            float ex = (float)Math.Cos(around), ey = (float)Math.Sin(around);
+            float spread = 1f + (0.2f * t);
+            float rise = (float)Math.Pow(Math.Sin(Math.PI * Math.Min(1f, t * 1.15f)), 0.6);
+            float tall = 0.17f + (0.07f * ((k * 4) % 3) / 2f);
+            return (ex * spread, ey * spread, tall * rise, ex * 32f);
+        }
+
+        /// <summary>The light behind the pot <paramref name="since"/> the drop reached it: its growth (0–1) and alpha.</summary>
+        public static (float Grow, float Alpha) Burst(float since)
+        {
+            float t = (since - SplashDelay) / BurstSeconds;
+            if (t <= 0f || t >= 1f)
+            {
+                return (0f, 0f);
+            }
+
+            return (1f - ((1f - t) * (1f - t) * (1f - t)), (1f - t) * (1f - t));
+        }
+
+        /// <summary>The flash over the pot <paramref name="since"/> the water landed in it: its alpha.</summary>
+        public static float Flash(float since)
+        {
+            float t = (since - SplashDelay) / FlashSeconds;
+            return t <= 0f || t >= 1f ? 0f : (1f - t) * (1f - t);
         }
 
         // ---- The points' flight (the owner's word of 2026-12-16: "the +50 must fly beautifully as a drop into the progress
