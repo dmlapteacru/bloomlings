@@ -107,7 +107,7 @@ namespace Bloomlings.Client.Tests
                 Box label = SprigGardenLook.FindLabel(r);
                 for (int i = 0; i < tiles.Length; i++)
                 {
-                    Assert.That(tiles[i].Within(r.Find), Is.True, safe + ": tile " + i);
+                    Assert.That(tiles[i].Within(SprigGardenLook.FindWell(r)), Is.True, safe + ": tile " + i + " inside the card's well");
                     Assert.That(tiles[i].Left, Is.GreaterThanOrEqualTo(label.Right - 0.01f), safe + ": after Find:");
                     if (i > 0)
                     {
@@ -120,6 +120,50 @@ namespace Bloomlings.Client.Tests
                     }
                 }
             }
+        }
+
+        [Test]
+        public void TheSilhouettes_AreTurnedAsTheShapesLieOnTheBeds()
+        {
+            // The owner's word of 2026-12-16: "the silhouette must match the shape on the beds".
+            var box = new Box(0f, 0f, 120f, 120f);
+            foreach (GardenShapeKind kind in System.Enum.GetValues(typeof(GardenShapeKind)))
+            {
+                for (int turn = 0; turn < GardenShapes.Turns(kind); turn++)
+                {
+                    (int X, int Y)[] beds = GardenShapes.Cells(kind, turn).Select(c => (c.X + 3, c.Y + 2)).ToArray();
+                    Box[] blocks = SprigGardenLook.ShapeBlocks(beds, box);
+                    float size = blocks[0].Width;
+                    for (int k = 1; k < beds.Length; k++)
+                    {
+                        Assert.That((blocks[k].Left - blocks[0].Left) / size, Is.EqualTo(beds[k].Item1 - beds[0].Item1).Within(1e-3f), kind + " turn " + turn + ": block " + k + " across as on the beds");
+                        Assert.That((blocks[k].Top - blocks[0].Top) / size, Is.EqualTo(beds[k].Item2 - beds[0].Item2).Within(1e-3f), kind + " turn " + turn + ": and down");
+                        Assert.That(blocks[k].Within(box.Inset(-0.01f)), Is.True, kind + " turn " + turn + ": inside its slot");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void AFoundShape_FliesOutOfTheBeds_BlockByBlock_AndPlopsIntoItsSilhouette()
+        {
+            var from = new Box(100f, 900f, 180f, 980f);
+            var to = new Box(500f, 200f, 540f, 240f);
+            Assert.That(SprigGardenLook.FlyBox(from, to, 0, SprigGardenLook.FlightStart(0) - 0.01f), Is.Null, "on the bed while it glows");
+            Box start = SprigGardenLook.FlyBox(from, to, 0, SprigGardenLook.FlightStart(0) + 1e-4f)!.Value;
+            Assert.That((start.CenterX, start.CenterY), Is.EqualTo((from.CenterX, from.CenterY)).Using<(float, float)>((a, b) => System.Math.Abs(a.Item1 - b.Item1) < 1f && System.Math.Abs(a.Item2 - b.Item2) < 1f), "from its bed");
+            Box mid = SprigGardenLook.FlyBox(from, to, 0, SprigGardenLook.FlightStart(0) + (SprigGardenLook.FlySeconds * 0.5f))!.Value;
+            Assert.That(mid.CenterY, Is.LessThan(from.CenterY).And.GreaterThan(to.CenterY), "on its way up");
+            Assert.That(mid.Width, Is.GreaterThan((from.Width + to.Width) / 2f), "swelling a little");
+            Assert.That(SprigGardenLook.FlyBox(from, to, 0, SprigGardenLook.LandAt(0)), Is.Null, "landed");
+            Assert.That(SprigGardenLook.FlightStart(1), Is.GreaterThan(SprigGardenLook.FlightStart(0)), "one block after another");
+            Assert.That(SprigGardenLook.LandedAfter(), Is.EqualTo(SprigGardenLook.LandAt(3)).Within(1e-5f));
+            (float px, float py) = SprigGardenLook.Plop(0.01f);
+            Assert.That(px > 1.1f && py < 0.9f, Is.True, "a plop: squashed wide as it lands");
+            Assert.That(SprigGardenLook.Plop(SprigGardenLook.PlopSeconds), Is.EqualTo((1f, 1f)));
+            Assert.That(SprigGardenLook.SlotPop(-0.1f), Is.EqualTo((1f, 0f)), "no check before the last block is in");
+            Assert.That(SprigGardenLook.SlotPop(SprigGardenLook.SlotPopSeconds * 0.5f).Scale, Is.GreaterThan(1.1f));
+            Assert.That(SprigGardenLook.SlotPop(SprigGardenLook.SlotPopSeconds + 0.1f), Is.EqualTo((1f, 1f)));
         }
 
         [Test]

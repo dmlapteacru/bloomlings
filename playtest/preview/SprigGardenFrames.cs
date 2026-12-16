@@ -203,7 +203,7 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
 
-                Run(app, p, SprigGardenLook.ClearedDelay + 1f);
+                Run(app, p, SprigGardenLook.LandedAfter() + SprigGardenLook.ClearedDelay + 0.8f);
                 Expect(game.StageCleared, "every shape found");
                 Expect(Shows(p, PlaytestText.T("minigame.garden.cleared")) && Shows(p, PlaytestText.T("minigame.garden.next")), "the card and Next garden");
                 Expect(Shows(p, SlingshotScreen.RewardText(s.Checkpoints.All[0].Reward)), "its reward");
@@ -229,8 +229,27 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
 
-                Run(app, p, SprigGardenLook.ClearedDelay + 0.8f);
+                Run(app, p, SprigGardenLook.LandedAfter() + SprigGardenLook.ClearedDelay + 0.8f);
                 Expect(Shows(p, PlaytestText.T("minigame.garden.cleared")), "the third garden done, its card over the page");
+            });
+
+            yield return new Fixture(487, "garden-flight", "A shape found (the owner's word of 2026-12-16): its gems flying out of the beds one after another into its silhouette on Find:, the first ones already plopped in; the other shapes' silhouettes turned as they lie on the beds", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                SprigGardenSession s = app.Garden;
+                SprigGardenGame game = s.Game;
+                SprigGardenRegions r = Page(p, game);
+                game.AddShovels(30);
+                GardenShape shape = game.Shapes[0];
+                foreach ((int x, int y) in shape.Cells)
+                {
+                    TapBed(p, r, x, y);
+                    Run(app, p, 0.06f);
+                }
+
+                Run(app, p, (SprigGardenLook.DigSeconds * 0.6f) + SprigGardenLook.FlightStart(2) + (SprigGardenLook.FlySeconds * 0.45f));
+                Expect(shape.Found && s.Landed(app.Now) == 0, "the shape found, its blocks still on their way");
+                Expect(p.Slots.Contains("ui.minigame.garden.flight") && p.Slots.Contains("ui.minigame.garden.silhouette"), "the gems in flight over the silhouettes");
             });
 
             yield return new Fixture(486, "garden-big", "The last garden (8 × 8, six shapes, the chest's) mid-dig: its board fills the room, its beds the size of the first garden's (every garden its own size: the owner's word of 2026-12-15)", (p, data) =>

@@ -12,6 +12,65 @@ namespace Bloomlings.Playtest.Preview
     public static partial class Fixtures
     {
         /// <summary>
+        /// Sprig's Garden's finds on video (<c>--garden-motion</c>, 19.5×9 at 30 frames a second, written at half size; the
+        /// owner's word of 2026-12-16): the first garden dug bed by bed, each shape found flying out of the beds block by block
+        /// into its silhouette on Find: and taking the check, the bar filling, the garden's card.
+        /// </summary>
+        public static void GardenMotion(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "garden-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            int n = 0;
+            void Film(float seconds)
+            {
+                for (int i = 0; i < (int)Math.Round(seconds / Frame); i++)
+                {
+                    Run(app, p, Frame);
+                    using SKImage frame = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(frame);
+                    using SKBitmap half = full.Resize(new SKImageInfo((int)(p.Width / 2f), (int)(p.Height / 2f)), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            app.OpenGarden();
+            Run(app, p, 0.3f);
+            SprigGardenSession garden = app.Garden;
+            garden.Game.AddShovels(30);
+            Film(0.6f);
+            foreach (GardenShape shape in garden.Game.Shapes.ToArray())
+            {
+                SprigGardenRegions gr = SprigGardenLook.Page(safe, p.U(1f), garden.Game.Width, garden.Game.Height, garden.Game.FitColumns, garden.Game.FitRows);
+                foreach ((int x, int y) in shape.Cells)
+                {
+                    Tap(p, SprigGardenLook.Cell(gr, x, y));
+                    Film(0.22f);
+                }
+
+                Film(SprigGardenLook.LandedAfter() + 0.5f);
+            }
+
+            Film(SprigGardenLook.ClearedDelay + 1f);
+        }
+
+        /// <summary>
         /// The bars on video (<c>--bars-motion</c>, 19.5×9 at 30 frames a second, written at half size; the owner's word of
         /// 2026-12-16: "Stage n/y on every bar, two goals instead of three, the filling animated everywhere"): Home's bar filling
         /// to two wins brought back; Sprig's
@@ -83,7 +142,7 @@ namespace Bloomlings.Playtest.Preview
                 Film(0.9f);
             }
 
-            Film(SprigGardenLook.ClearedDelay + 0.6f);
+            Film(SprigGardenLook.LandedAfter() + SprigGardenLook.ClearedDelay + 0.4f);
             Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
             Film(1.6f);
 

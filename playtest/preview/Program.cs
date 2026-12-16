@@ -45,6 +45,7 @@ bool progressMotion = false;
 bool explainerMotion = false;
 bool dropletMotion = false;
 bool barsMotion = false;
+bool gardenMotion = false;
 bool albumMotion = false;
 bool mosaicPilot = false;
 bool auditLaunch = false;
@@ -216,6 +217,10 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--bars-motion")
     {
         barsMotion = true;
+    }
+    else if (args[i] == "--garden-motion")
+    {
+        gardenMotion = true;
     }
     else if (args[i] == "--album-motion")
     {
@@ -403,6 +408,12 @@ ContentSet content = PlaytestContent.Load();
 if (explainerMotion)
 {
     Fixtures.ExplainerMotion(content, Path.Combine(outDir, "explainer-motion"));
+    return 0;
+}
+
+if (gardenMotion)
+{
+    Fixtures.GardenMotion(content, Path.Combine(outDir, "garden-motion"));
     return 0;
 }
 

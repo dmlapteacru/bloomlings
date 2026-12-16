@@ -38,6 +38,21 @@ namespace Bloomlings.Playtest.Design
         /// <summary>When the <paramref name="n"/>-th found shape (<see cref="SprigGardenGame.FoundOrder"/>) was found.</summary>
         public float FoundAt(int n) => n < _foundAt.Count ? _foundAt[n] : float.MaxValue;
 
+        /// <summary>When the <paramref name="n"/>-th found shape's last block landed in its silhouette in the "Find:" panel.</summary>
+        public float LandedAt(int n) => n < _foundAt.Count ? _foundAt[n] + SprigGardenLook.LandedAfter() : float.MaxValue;
+
+        /// <summary>The shapes whose blocks have all landed in the "Find:" panel at <paramref name="now"/>.</summary>
+        public int Landed(float now)
+        {
+            int landed = 0;
+            for (int n = 0; n < _foundAt.Count; n++)
+            {
+                landed += now >= LandedAt(n) ? 1 : 0;
+            }
+
+            return landed;
+        }
+
         /// <summary>Stamps the game's new digs and found shapes with the page's clock <paramref name="now"/>.</summary>
         public void Sync(float now)
         {
@@ -66,7 +81,7 @@ namespace Bloomlings.Playtest.Design
 
             if (game.StageCleared && ClearedAt < 0f)
             {
-                ClearedAt = _foundAt.Count > 0 ? _foundAt[_foundAt.Count - 1] : now;
+                ClearedAt = _foundAt.Count > 0 ? LandedAt(_foundAt.Count - 1) : now;
             }
         }
 
@@ -133,6 +148,7 @@ namespace Bloomlings.Playtest.Design
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             Find(p, r, s, app.Now);
             Board(p, r, s, app.Now);
+            Flights(p, r, s, app.Now);
             bool open = !game.StageCleared && !game.Finished;
             if (open)
             {
@@ -210,7 +226,7 @@ namespace Bloomlings.Playtest.Design
             SprigGardenGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             int stage = Math.Min(game.Stage, game.StageCount - 1);
-            float found = game.Shapes.Count == 0 ? 0f : game.FoundOrder.Count / (float)game.Shapes.Count;
+            float found = game.Shapes.Count == 0 ? 0f : s.Landed(now) / (float)game.Shapes.Count;
             var state = new ProgressBarState
             {
                 Track = bar.Track,
@@ -218,56 +234,161 @@ namespace Bloomlings.Playtest.Design
                 Text = SlingshotPhysicsScreen.StageText(stage, bar.Count),
                 Progress = s.Fill.Shown(stage + found, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
-                SinceReached = game.StageCleared ? s.Fill.SinceReached(stage + 1, now) : -1f,
+                SinceReached = game.StageCleared && now >= s.ClearedAt ? s.Fill.SinceReached(stage + 1, now) : -1f,
             };
             p.Mark("ui.minigame.garden.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
         }
 
-        /// <summary>The "Find:" panel: the garden's shapes, each on its card (<see cref="Card"/>) with its count, checked and faded once found.</summary>
+        /// <summary>
+        /// The "Find:" panel on the shovel's card (the owner's word of 2026-12-16): the garden's shapes as silhouettes turned as
+        /// they lie on the beds ("silhouettes, not their pictures"; "the silhouette must match the shape on the beds"); a found
+        /// shape's blocks plop into its silhouette one after another as they land (<see cref="Flights"/>), and once all are in,
+        /// the slot pops and takes the check.
+        /// </summary>
         private static void Find(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
         {
             SprigGardenGame game = s.Game;
             p.Mark("ui.minigame.garden.find");
-            Kit.RaisedRow(p, r.Find, r.Find.Height * 0.22f);
+            Card(p, r.Find);
             Box label = SprigGardenLook.FindLabel(r);
             p.Mark("font.shop");
-            p.Text(PlaytestText.T("minigame.garden.find"), label.CenterX + (label.Width * 0.1f), label.CenterY, NavigationSkin.Balance, C.InkBrown, label.Width * 0.86f, label.Height * 0.36f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
+            p.Text(PlaytestText.T("minigame.garden.find"), label.CenterX, label.CenterY, NavigationSkin.Balance, C.InkBrown, label.Width * 0.92f, label.Height * 0.4f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
             Box[] tiles = SprigGardenLook.FindTiles(r, game.Shapes.Count, p.U(1f));
             for (int i = 0; i < tiles.Length; i++)
             {
                 GardenShape shape = game.Shapes[i];
                 int n = IndexOf(game.FoundOrder, i);
-                float foundSince = n >= 0 ? now - s.FoundAt(n) : -1f;
-                bool shown = n >= 0 && foundSince >= 0f;
-                float pop = shown ? 1f + (0.18f * SprigGardenLook.FoundGlow(foundSince)) : 1f;
+                float since = n >= 0 ? now - s.FoundAt(n) : -1f;
+                float allIn = n >= 0 ? now - s.LandedAt(n) : -1f;
+                (float pop, float check) = SprigGardenLook.SlotPop(allIn);
                 Box tile = Box.FromCenter(tiles[i].CenterX, tiles[i].CenterY, tiles[i].Width * pop, tiles[i].Height * pop);
-                Box well = Card(p, tile);
-                if (shown)
+                Box[] blocks = SprigGardenLook.ShapeBlocks(shape.Cells, SlotInside(tile));
+                Silhouette(p, blocks);
+                for (int k = 0; k < blocks.Length; k++)
                 {
-                    p.PushAlpha(0.45f);
-                }
-
-                foreach (Box block in SprigGardenLook.ShapeBlocks(shape.Kind, well.Inset(well.Width * 0.06f)))
-                {
-                    Gem(p, block, shape.Kind, 0f);
-                }
-
-                if (shown)
-                {
-                    p.PopAlpha();
-                    float check = tile.Height * 0.42f;
-                    Kit.CheckBadge(p, tile.Right - (check * 0.42f), tile.Bottom - (check * 0.42f), check);
-                }
-                else
-                {
-                    int same = 0;
-                    foreach (GardenShape other in game.Shapes)
+                    float landed = n >= 0 ? since - SprigGardenLook.LandAt(k) : -1f;
+                    if (landed < 0f)
                     {
-                        same += other.Kind == shape.Kind && !other.Found ? 1 : 0;
+                        continue;
                     }
 
-                    Count(p, new Box(tile.Right - (tile.Width * 0.5f), tile.Bottom - (tile.Height * 0.34f), tile.Right + (tile.Width * 0.06f), tile.Bottom + (tile.Height * 0.04f)), PlaytestText.F("offer.times", Math.Max(1, same)), pill: true);
+                    (float sx, float sy) = SprigGardenLook.Plop(landed);
+                    Box b = blocks[k];
+                    Gem(p, new Box(b.CenterX - (b.Width * sx / 2f), b.Bottom - (b.Height * sy), b.CenterX + (b.Width * sx / 2f), b.Bottom), shape.Kind, 0f);
+                }
+
+                if (check > 0f)
+                {
+                    float size = tile.Height * 0.4f * check;
+                    Kit.CheckBadge(p, tile.Right - (size * 0.42f), tile.Bottom - (size * 0.42f), size);
+                }
+            }
+        }
+
+        /// <summary>Which of <paramref name="shape"/>'s blocks lies on bed (<paramref name="x"/>, <paramref name="y"/>).</summary>
+        private static int BlockOf(GardenShape shape, int x, int y)
+        {
+            for (int k = 0; k < shape.Cells.Count; k++)
+            {
+                if (shape.Cells[k] == (x, y))
+                {
+                    return k;
+                }
+            }
+
+            return 0;
+        }
+
+        /// <summary>The room a slot's shape takes inside it.</summary>
+        private static Box SlotInside(Box tile) => tile.Inset(tile.Width * 0.02f);
+
+        /// <summary>
+        /// A shape's silhouette: its blocks as one flat shape in one soft shade on the card's well, the blocks joined where
+        /// they touch.
+        /// </summary>
+        private static void Silhouette(IPainter p, Box[] blocks)
+        {
+            p.Mark("ui.minigame.garden.silhouette");
+            if (blocks.Length == 0)
+            {
+                return;
+            }
+
+            float size = blocks[0].Width, r = size * 0.2f, over = Math.Max(0.5f, size * 0.01f);
+            Rgba shade = C.CreamFace.Mix(C.InkBrown, 0.42f);
+            foreach (Box b in blocks)
+            {
+                p.FillRound(b, r, shade);
+            }
+
+            // Touching blocks joined from middle to middle (one opaque shade, so the overlaps never show), the silhouette one
+            // piece with its outer corners round.
+            for (int a = 0; a < blocks.Length; a++)
+            {
+                for (int b = a + 1; b < blocks.Length; b++)
+                {
+                    Box x = blocks[a], y = blocks[b];
+                    bool row = Math.Abs(x.CenterY - y.CenterY) < size * 0.1f && Math.Abs(Math.Abs(x.CenterX - y.CenterX) - size) < size * 0.1f;
+                    bool column = Math.Abs(x.CenterX - y.CenterX) < size * 0.1f && Math.Abs(Math.Abs(x.CenterY - y.CenterY) - size) < size * 0.1f;
+                    if (row)
+                    {
+                        p.FillRect(new Box(Math.Min(x.CenterX, y.CenterX), x.Top, Math.Max(x.CenterX, y.CenterX), x.Bottom), shade);
+                    }
+                    else if (column)
+                    {
+                        p.FillRect(new Box(x.Left, Math.Min(x.CenterY, y.CenterY), x.Right, Math.Max(x.CenterY, y.CenterY)), shade);
+                    }
+                }
+            }
+
+            // Where four blocks meet in a square, its middle filled too.
+            foreach (Box b in blocks)
+            {
+                Box? right = null, down = null, diagonal = null;
+                foreach (Box o in blocks)
+                {
+                    float dx = o.CenterX - b.CenterX, dy = o.CenterY - b.CenterY;
+                    right = Math.Abs(dx - size) < size * 0.1f && Math.Abs(dy) < size * 0.1f ? o : right;
+                    down = Math.Abs(dy - size) < size * 0.1f && Math.Abs(dx) < size * 0.1f ? o : down;
+                    diagonal = Math.Abs(dx - size) < size * 0.1f && Math.Abs(dy - size) < size * 0.1f ? o : diagonal;
+                }
+
+                if (right != null && down != null && diagonal != null)
+                {
+                    p.FillRect(new Box(b.CenterX, b.CenterY, b.CenterX + size, b.CenterY + size).Inset(-over), shade);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The found shapes' flights (the owner's word of 2026-12-16: "after the find, the shape flies out of the beds and plops
+        /// into its place in the find section"): each block lifts off its bed after the glow and flies, swelling a little, to
+        /// its place in the shape's silhouette, one after another.
+        /// </summary>
+        private static void Flights(IPainter p, SprigGardenRegions r, SprigGardenSession s, float now)
+        {
+            SprigGardenGame game = s.Game;
+            Box[] tiles = SprigGardenLook.FindTiles(r, game.Shapes.Count, p.U(1f));
+            for (int n = 0; n < game.FoundOrder.Count; n++)
+            {
+                float since = now - s.FoundAt(n);
+                if (since < SprigGardenLook.FlightStart(0) || since >= SprigGardenLook.LandedAfter())
+                {
+                    continue;
+                }
+
+                int i = game.FoundOrder[n];
+                GardenShape shape = game.Shapes[i];
+                Box[] blocks = SprigGardenLook.ShapeBlocks(shape.Cells, SlotInside(tiles[i]));
+                for (int k = 0; k < shape.Cells.Count; k++)
+                {
+                    Box from = SprigGardenLook.Cell(r, shape.Cells[k].X, shape.Cells[k].Y).Inset(r.Cell * SprigGardenLook.GemInset);
+                    if (SprigGardenLook.FlyBox(from, blocks[k], k, since) is Box fly)
+                    {
+                        p.Mark("ui.minigame.garden.flight");
+                        Gem(p, fly, shape.Kind, 0.5f);
+                    }
                 }
             }
         }
@@ -310,6 +431,12 @@ namespace Bloomlings.Playtest.Design
                     Box bed = SprigGardenLook.Cell(r, x, y);
                     p.FillRound(bed.Inset(cell * 0.06f), cell * 0.16f, C.InkBrown.WithAlpha(0.22f));
                     int shape = game.ShapeAt(x, y);
+                    int found = shape >= 0 ? IndexOf(game.FoundOrder, shape) : -1;
+                    if (found >= 0 && now - s.FoundAt(found) >= SprigGardenLook.FlightStart(BlockOf(game.Shapes[shape], x, y)))
+                    {
+                        continue;
+                    }
+
                     if (shape >= 0)
                     {
                         float gemSince = now - s.DigAt(order) - (SprigGardenLook.DigSeconds * 0.35f);

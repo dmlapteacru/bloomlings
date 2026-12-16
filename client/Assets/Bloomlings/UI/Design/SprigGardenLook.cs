@@ -27,7 +27,7 @@ namespace Bloomlings.Client.UI.Design
         /// rows.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 236f, BarSide = 40f, BarHeight = 150f,
-            TimerWidth = 210f, TimerHeight = 60f, FindSide = 60f, FindHeight = 168f, ToolWidth = 236f, ToolHeight = 214f,
+            TimerWidth = 210f, TimerHeight = 60f, FindSide = 60f, FindHeight = 196f, ToolWidth = 236f, ToolHeight = 214f,
             Gap = 14f, BottomGap = 26f;
 
         /// <summary>The owner's logo's aspect (768 × 336, <c>tools/sprig-garden/prepare_garden.py</c>).</summary>
@@ -108,34 +108,64 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A bed's soil tile in its box (the beds touch with a hair between them), and a gem's block in it.</summary>
         public const float TileInset = 0.015f, GemInset = 0.08f;
 
-        /// <summary>The "Find:" label's share of the panel's width, and the shape tiles' gap (reference units).</summary>
-        public const float FindLabelShare = 0.19f, FindTileGap = 12f;
+        /// <summary>The "Find:" label's share of the panel's light well, and the shapes' slots' gap (reference units).</summary>
+        public const float FindLabelShare = 0.2f, FindTileGap = 12f;
 
-        /// <summary>The "Find:" panel's label box (its left part).</summary>
-        public static Box FindLabel(SprigGardenRegions r) => new Box(r.Find.Left, r.Find.Top, r.Find.Left + (r.Find.Width * FindLabelShare), r.Find.Bottom);
+        /// <summary>
+        /// The "Find:" panel's light well: the panel is the shovel's card (the owner's word of 2026-12-16, "for the find section
+        /// the same plate as for the shovel"), its well inside the orange frame.
+        /// </summary>
+        public static Box FindWell(SprigGardenRegions r) => CardWell(r.Find);
 
-        /// <summary>The shape tiles of the "Find:" panel for <paramref name="count"/> shapes: squares as tall as the panel's inside allows, in a row after the label.</summary>
+        /// <summary>The "Find:" label's box (the well's left part).</summary>
+        public static Box FindLabel(SprigGardenRegions r)
+        {
+            Box well = FindWell(r);
+            return new Box(well.Left, well.Top, well.Left + (well.Width * FindLabelShare), well.Bottom);
+        }
+
+        /// <summary>The shapes' slots in the "Find:" panel for <paramref name="count"/> shapes: squares as tall as the well allows, in a row after the label.</summary>
         public static Box[] FindTiles(SprigGardenRegions r, int count, float u)
         {
-            float pad = r.Find.Height * 0.12f, gap = FindTileGap * u;
-            float left = r.Find.Left + (r.Find.Width * FindLabelShare), right = r.Find.Right - pad;
-            float h = r.Find.Height - (2f * pad);
+            Box well = FindWell(r);
+            float pad = well.Height * 0.03f, gap = FindTileGap * u;
+            float left = FindLabel(r).Right, right = well.Right - pad;
+            float h = well.Height - (2f * pad);
             float w = Math.Min(h * 1.05f, (right - left - ((count - 1) * gap)) / Math.Max(1, count));
             float total = (count * w) + ((count - 1) * gap);
             float x = left + ((right - left - total) / 2f);
             var tiles = new Box[count];
             for (int i = 0; i < count; i++)
             {
-                tiles[i] = new Box(x + (i * (w + gap)), r.Find.CenterY - (h / 2f), x + (i * (w + gap)) + w, r.Find.CenterY + (h / 2f));
+                tiles[i] = new Box(x + (i * (w + gap)), well.CenterY - (h / 2f), x + (i * (w + gap)) + w, well.CenterY + (h / 2f));
             }
 
             return tiles;
         }
 
         /// <summary>The blocks of a shape drawn in <paramref name="box"/> (turn 0, centred, blocks as big as fit 3 × 3 or the I's 4 wide), in reading order.</summary>
-        public static Box[] ShapeBlocks(GardenShapeKind kind, Box box)
+        public static Box[] ShapeBlocks(GardenShapeKind kind, Box box) => ShapeBlocks(GardenShapes.Cells(kind, 0), box);
+
+        /// <summary>
+        /// The blocks of a shape lying on <paramref name="beds"/> drawn in <paramref name="box"/>: turned as it lies on the beds
+        /// (the owner's word of 2026-12-16: "the silhouette must match the shape on the beds"), centred, blocks as big as fit
+        /// 3 × 3 or an I's 4; block k is bed k's.
+        /// </summary>
+        public static Box[] ShapeBlocks(IReadOnlyList<(int X, int Y)> beds, Box box)
         {
-            (int X, int Y)[] cells = GardenShapes.Cells(kind, 0);
+            int minX = int.MaxValue, minY = int.MaxValue;
+            foreach ((int x, int y) in beds)
+            {
+                minX = Math.Min(minX, x);
+                minY = Math.Min(minY, y);
+            }
+
+            var cells = new (int X, int Y)[beds.Count];
+            for (int i = 0; i < cells.Length; i++)
+            {
+                cells[i] = (beds[i].X - minX, beds[i].Y - minY);
+            }
+
             int w = 0, h = 0;
             foreach ((int x, int y) in cells)
             {
@@ -195,7 +225,7 @@ namespace Bloomlings.Client.UI.Design
         // ---- Motion -------------------------------------------------------------------------------------------------------
 
         /// <summary>A bed's lift-off after it is dug (seconds), a gem's pop, a found shape's glow, the wait before the garden's card.</summary>
-        public const float DigSeconds = 0.34f, GemPopSeconds = 0.3f, FoundSeconds = 0.9f, ClearedDelay = 0.9f;
+        public const float DigSeconds = 0.34f, GemPopSeconds = 0.3f, FoundSeconds = 0.9f, ClearedDelay = 0.6f;
 
         /// <summary>
         /// The dug tile <paramref name="since"/> seconds after its dig: its scale (up a little), alpha (fading out) and rise
@@ -246,6 +276,73 @@ namespace Bloomlings.Client.UI.Design
 
             float t = since / GemPopSeconds;
             return 0.55f + (0.45f * t) + (0.16f * (float)Math.Sin(Math.PI * t));
+        }
+
+        // ---- The find's flight (the owner's word of 2026-12-16: "after the find, the shape flies out of the beds and plops into
+        // its place in the find section") -------------------------------------------------------------------------------------
+
+        /// <summary>
+        /// After a shape is found: the wait (it glows on the beds), then its blocks lift off one after another and fly to their
+        /// places in its silhouette, each plopping in as it lands; the slot pops and takes the check once the last is in.
+        /// </summary>
+        public const float LiftDelay = 0.3f, FlySeconds = 0.6f, BlockStagger = 0.07f, PlopSeconds = 0.32f, SlotPopSeconds = 0.34f;
+
+        /// <summary>When block <paramref name="k"/> of a found shape lifts off its bed, after the find.</summary>
+        public static float FlightStart(int k) => LiftDelay + (k * BlockStagger);
+
+        /// <summary>When block <paramref name="k"/> lands in its place, after the find.</summary>
+        public static float LandAt(int k) => FlightStart(k) + FlySeconds;
+
+        /// <summary>When the last of a shape's <paramref name="blocks"/> blocks lands, after the find.</summary>
+        public static float LandedAfter(int blocks = 4) => LandAt(Math.Max(1, blocks) - 1);
+
+        /// <summary>
+        /// Block <paramref name="k"/> in flight <paramref name="since"/> the find, from its gem on the bed <paramref name="from"/>
+        /// to its place in the silhouette <paramref name="to"/>: rising out of the bed first, then swinging over to its place,
+        /// eased in and out, swelling a little on the way; null before it lifts and once it has landed.
+        /// </summary>
+        public static Box? FlyBox(Box from, Box to, int k, float since)
+        {
+            float t = (since - FlightStart(k)) / FlySeconds;
+            if (t < 0f || t >= 1f)
+            {
+                return null;
+            }
+
+            float e = t * t * (3f - (2f * t));
+            float cx = from.CenterX, cy = to.CenterY + ((from.CenterY - to.CenterY) * 0.22f);
+            float a = 1f - e;
+            float x = (a * a * from.CenterX) + (2f * a * e * cx) + (e * e * to.CenterX);
+            float y = (a * a * from.CenterY) + (2f * a * e * cy) + (e * e * to.CenterY);
+            float swell = 1f + (0.22f * (float)Math.Sin(Math.PI * t));
+            float w = (from.Width + ((to.Width - from.Width) * e)) * swell, h = (from.Height + ((to.Height - from.Height) * e)) * swell;
+            return Box.FromCenter(x, y, w, h);
+        }
+
+        /// <summary>A landed block's plop (x, y scale) <paramref name="since"/> it landed: squashed wide, springing up, settling.</summary>
+        public static (float X, float Y) Plop(float since)
+        {
+            if (since < 0f || since >= PlopSeconds)
+            {
+                return (1f, 1f);
+            }
+
+            float t = since / PlopSeconds;
+            float s = (1f - t) * (1f - t) * (float)Math.Cos(2.4 * Math.PI * t);
+            return (1f + (0.26f * s), 1f - (0.24f * s));
+        }
+
+        /// <summary>The slot's pop (its scale) <paramref name="since"/> its shape's last block landed, and the check's growth (0–1).</summary>
+        public static (float Scale, float Check) SlotPop(float since)
+        {
+            if (since < 0f)
+            {
+                return (1f, 0f);
+            }
+
+            float t = Math.Min(1f, since / SlotPopSeconds);
+            float check = t < 0.6f ? 1.2f * (t / 0.6f) : 1.2f - (0.2f * ((t - 0.6f) / 0.4f));
+            return (1f + (0.16f * (float)Math.Sin(Math.PI * t)), since >= SlotPopSeconds ? 1f : check);
         }
 
         /// <summary>A found shape's glow (0–1) <paramref name="since"/> seconds after it was found: two soft pulses, then none.</summary>
