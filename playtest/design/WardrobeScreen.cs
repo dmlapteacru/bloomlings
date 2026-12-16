@@ -19,7 +19,7 @@ namespace Bloomlings.Playtest.Design
             Kit.CardFrame(p, r.Panel);
             Kit.SoonNotice(p, r.Notice, NavPlace.Wardrobe);
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Wardrobe), look, app.Navigate);
-            Kit.PageHeader(p, r.Header, PlaytestText.T("wardrobe.title"), app.CloseWardrobe, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null);
+            Kit.PageHeader(p, r.Header, PlaytestText.T("wardrobe.title"));
         }
     }
 }

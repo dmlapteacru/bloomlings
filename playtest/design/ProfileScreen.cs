@@ -31,7 +31,7 @@ namespace Bloomlings.Playtest.Design
                 var state=states[page*9+i];Achievement(p,r.Achievements[i],state,1,covered ? null : ()=>{if(state.Tier>0&&meta.Wardrobe.Show(state.Def.BadgeId))app.HomeToast(PlaytestText.T("profile.badge_equipped"));else app.HomeToast(PlaytestText.T("profile.achievement_help."+state.Def.Id));});
             }
             ProfileGamePainter.Label(p,r.AchievementsNote,PlaytestText.F("profile.achievements_page",page+1,pages),ProfileGameDesign.Info);
-            Kit.PageHeader(p,r.Header,PlaytestText.T("profile.title"),covered ? null : app.CloseProfile,app.ShownPetals,!covered&&HomeScreen.Look(app).Store ? app.OpenStore : null);
+            Kit.PageHeader(p,r.Header,PlaytestText.T("profile.title"),back:true,onBack:covered ? null : app.CloseProfile);
             if(app.HomeToastText!=null&&!covered)Kit.Toast(p,new Box(r.Safe.Left,r.Card.Top,r.Safe.Right,r.Card.Bottom),app.HomeToastText);
         }
         public static void Achievement(IPainter p,Box tile,AchievementState state,float grow,Action? action=null)
@@ -71,7 +71,7 @@ namespace Bloomlings.Playtest.Design
             }
             else Catalog(p,app,editor,r);
             ProfileGamePainter.Price(p,r.Button,editor.NeedsBuying ? PlaytestText.F("profile.buy",NumberText.Group(editor.Price)) : PlaytestText.T("profile.save"),Act(app.ConfirmProfileEdit),false,purchaseAction:editor.NeedsBuying);
-            Kit.PageHeader(p,r.Header,PlaytestText.T("profile.edit_title"),Act(app.CardClose),app.ShownPetals,HomeScreen.Look(app).Store ? Act(app.OpenStoreFromProfileEdit) : null);
+            Kit.PageHeader(p,r.Header,PlaytestText.T("profile.edit_title"),back:true,onBack:Act(app.CardClose));
             if(app.HomeToastText!=null&&!app.DrawingCovered)Kit.Toast(p,new Box(r.Grid.Left,r.Button.Top-r.W*.085f,r.Grid.Right,r.Button.Top-r.W*.015f),app.HomeToastText);
         }
         private static void Catalog(IPainter p,DesignApp app,ProfileEditor editor,ProfileGameEditRegions r)

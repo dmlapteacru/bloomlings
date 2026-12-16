@@ -109,7 +109,7 @@ namespace Bloomlings.Playtest.Design
             }, tabs);
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Shop), look, app.Navigate);
 
-            Kit.PageHeader(p, r.Header, PlaytestText.T("store.title"), app.CloseStore, app.ShownPetals, () => app.HomeToast(PlaytestText.T("store.offline")));
+            Kit.PageHeader(p, r.Header, PlaytestText.T("store.title"), coins: app.ShownPetals);
 
             string? toast = app.HomeToastText;
             if (toast != null)
@@ -139,7 +139,7 @@ namespace Bloomlings.Playtest.Design
             Kit.LockedNotice(p, r.Notice, NavPlace.Shop, app.UnlockLevel(NavPlace.Shop));
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Shop), look, app.Navigate);
             Kit.PageFlowers(p, r.Panel, ScreenLayout.BottomNavTop(p.Width, p.Height, p.Insets));
-            Kit.PageHeader(p, r.Header, PlaytestText.T("store.title"), app.CloseStore, app.ShownPetals, null);
+            Kit.PageHeader(p, r.Header, PlaytestText.T("store.title"), coins: app.ShownPetals);
         }
 
         /// <summary>The Shop's rows, a page of them (<see cref="ReferenceStoreRegions.RowsPerPage"/>), with the footer when there are more.</summary>

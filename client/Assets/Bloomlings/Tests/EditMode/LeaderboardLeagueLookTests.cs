@@ -78,9 +78,8 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Title.Top, Is.EqualTo(r.Header.Banner.Top).Within(0.01f), "the title on the pages' wooden sign, its height");
                 Assert.That(r.Title.Height, Is.EqualTo(r.Header.Banner.Height).Within(0.01f));
                 Assert.That(r.Title.Width, Is.GreaterThan(r.Header.Banner.Width), "wider than between back and the coins");
-                Assert.That(r.Title.Width / r.Title.Height, Is.LessThanOrEqualTo(LeaderboardLeagueLook.TitleAspect + 0.001f), "never wider than the sign drawn whole");
-                Assert.That(r.Title.Width / r.Title.Height, Is.GreaterThan(LeaderboardLeagueLook.TitleAspect * 0.9f), "about as the owner's picture");
-                Assert.That(r.Title.Left, Is.GreaterThan(r.Header.Back.Right));
+                Assert.That(r.Title.Width / r.Title.Height, Is.LessThanOrEqualTo(PageHeader.SignAspect + 0.001f), "never wider than the sign drawn whole");
+                Assert.That(r.Title.Width / r.Title.Height, Is.GreaterThan(PageHeader.SignAspect * 0.9f), "about as the owner's picture");
                 Assert.That(r.Title.Right, Is.LessThan(r.Info.Left));
                 Assert.That(r.Title.CenterX, Is.EqualTo(r.Safe.CenterX).Within(0.5f), "the title in the middle");
                 Assert.That(r.Timer.Top, Is.GreaterThanOrEqualTo(r.Header.Row.Bottom), "the timer under the header's row");

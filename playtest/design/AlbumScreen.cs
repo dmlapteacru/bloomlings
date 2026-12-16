@@ -50,7 +50,7 @@ namespace Bloomlings.Playtest.Design
                 Kit.CardFrame(p, locked.Panel);
                 Kit.LockedNotice(p, locked.Notice, NavPlace.Album, app.UnlockLevel(NavPlace.Album));
                 Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Album), look, app.Navigate);
-                Kit.PageHeader(p, locked.Header, PlaytestText.T("album.heading"), app.AlbumBack, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null);
+                Kit.PageHeader(p, locked.Header, PlaytestText.T("album.heading"));
                 return;
             }
 
@@ -112,7 +112,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Album), look, app.Navigate);
-            Header(p, r.Header, n.Contents, "ui.album.scenes", app.AlbumBack, sheetOpen ? null : app.OpenAlbumContents, album.NewCount);
+            Header(p, r.Header, n.Contents, "ui.album.scenes", sheetOpen ? null : app.OpenAlbumContents, album.NewCount);
             if (chosen != null)
             {
                 Sheet(p, app, sheet, scene, chosen, album.NextLevel);
@@ -129,13 +129,14 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The header: back, the "Scene Album" sign and the blue button at the right (<paramref name="shape"/>: All Scenes'
+        /// The header: the "Scene Album" sign (no back since the owner's word of 2026-12-16, as long as the room to the button
+        /// allows, <see cref="PageHeader.Title"/>) and the blue button at the right (<paramref name="shape"/>: All Scenes'
         /// four squares with the red <paramref name="count"/> of new pictures, or the book back to the page).
         /// </summary>
-        private static void Header(IPainter p, PageHeader header, Box button, string shape, Action back, Action? tap, int count)
+        private static void Header(IPainter p, PageHeader header, Box button, string shape, Action? tap, int count)
         {
-            Kit.RoundButton(p, header.Back.CenterX, header.Back.CenterY, header.Back.Width, "ui.back", back);
-            Kit.WoodSign(p, header.Banner, PlaytestText.T("album.heading"), T.Title, SignDecor.Ivy, ivyScale: PageHeader.IvyScale);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            Kit.WoodSign(p, header.Title(safe, null, button.Left), PlaytestText.T("album.heading"), T.Title, SignDecor.Ivy, ivyScale: PageHeader.IvyScale);
             p.Mark(shape);
             string? picture = GameNavigationDesign.Control(shape);
             bool own = picture != null && p.HasSprite(picture);
@@ -529,7 +530,7 @@ namespace Bloomlings.Playtest.Design
             app.AlbumMoving = waiting;
             p.VerticalScroll(c.Viewport, dy => app.AlbumContentsScroll = Math.Max(0f, Math.Min(maximum, app.AlbumContentsScroll - dy)));
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Album), look, app.Navigate);
-            Header(p, c.Header, c.Book, "ui.album.book", app.AlbumBack, app.CloseAlbumContents, 0);
+            Header(p, c.Header, c.Book, "ui.album.book", app.CloseAlbumContents, 0);
             if (app.HomeToastText != null)
             {
                 Kit.Toast(p, c.Viewport, app.HomeToastText);

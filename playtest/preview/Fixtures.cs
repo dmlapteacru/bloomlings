@@ -517,8 +517,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, "You") && Shows(p, "87"), "the Leaderboard page shows the player's own row with the highest completed level");
                 Tap(p, Nav(p, app).Medallion);
                 Expect(app.Screen == Design.Screen.Leaderboard, "a tap on the active place does nothing");
-                Tap(p, ScreenLayout.ReferenceLeaderboard(p.Width, p.Height, p.Insets).Back);
-                Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 0, "the Leaderboard page's back returns to Home");
+                p.Slots.Clear(); Run(app, p, 0.1f);
+                Expect(!p.Slots.Contains("ui.pill.petals"), "the Leaderboard page shows no coins (2026-12-16)");
+                Tap(p, NavTouch(p, app, NavPlace.Home));
+                Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 0, "the Leaderboard page has no back (2026-12-16): the bottom menu's Home returns");
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Leaderboard));
                 Expect(app.Back() && app.Screen == Design.Screen.Home, "the system back closes the Leaderboard page");
@@ -536,8 +538,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, NavTouch(p, app, NavPlace.Shop));
                 Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Leaderboard, "the Leaderboard page's Shop opens the Store page over it");
                 Run(app, p, 0.1f);
-                Tap(p, ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets).Back);
-                Expect(app.Screen == Design.Screen.Leaderboard, "the Store page's back returns to the Leaderboard page");
+                Expect(app.Back() && app.Screen == Design.Screen.Leaderboard, "the Store page has no back (2026-12-16): the system back returns to the Leaderboard page");
                 Run(app, p, 0.1f);
                 Tap(p, LeaderboardScreen.InfoButton(p));
                 Expect(app.IsOpen(Overlay.CompetitionRules), "the Leaderboard page's info button opens the Bloom League card");
@@ -587,9 +588,6 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, r.DetailClose);
                 Expect(app.Screen == Design.Screen.Collection && app.CollectionDetail == -1, "the preview's cross returns to the gallery");
                 Run(app, p, .1f);
-                Tap(p, r.Cell(0)); Run(app, p, .1f);
-                Tap(p, r.Header.Back);
-                Expect(app.Screen == Design.Screen.Collection && app.CollectionDetail == -1, "back from a picture's detail returns to the grid");
                 Run(app, p, 0.1f);
                 Tap(p, r.Cell(1));
                 Expect(app.CollectionDetail == count - 2 && app.Back() && app.Screen == Design.Screen.Collection && app.CollectionDetail == -1, "the system back from the detail returns to the grid");
@@ -597,8 +595,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 app.OpenCollection();
                 Run(app, p, 0.1f);
-                Tap(p, r.Header.Back);
-                Expect(app.Screen == Design.Screen.Home, "the Collection page's back returns to Home");
+                Tap(p, NavTouch(p, app, NavPlace.Home));
+                Expect(app.Screen == Design.Screen.Home, "the Collection page has no back (2026-12-16): the bottom menu's Home returns");
                 app.OpenCollection();
                 Run(app, p, 0.5f);
             });
@@ -671,7 +669,7 @@ namespace Bloomlings.Playtest.Preview
 
             yield return new Fixture(17, "store", "Store", (p, data) =>
             {
-                // The Store page from Home's Petals "+"; its back and the system back return to Home.
+                // The Store page from Home's Petals "+"; the bottom menu's Home and the system back return to Home (no back since 2026-12-16).
                 DesignApp app = Progressed(App(data), content, 49);
                 CloseAll(app);
                 Run(app, p, 0.1f);
@@ -679,8 +677,8 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).Petals);
                 Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Home, "Home's Petals \"+\" opens the Store page");
                 Run(app, p, 0.1f);
-                Tap(p, ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets).Back);
-                Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 0, "the Store page's back returns to Home");
+                Tap(p, NavTouch(p, app, NavPlace.Home));
+                Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 0, "the Store page has no back (2026-12-16): the bottom menu's Home returns");
                 app.OpenStore();
                 Expect(app.Back() && app.Screen == Design.Screen.Home, "the system back closes the Store page");
 
@@ -988,8 +986,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, NavTouch(p, app, NavPlace.Shop));
                 Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Wardrobe, "the Wardrobe's Shop opens the Store page over it");
                 Run(app, p, 0.1f);
-                Tap(p, ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets).Back);
-                Expect(app.Screen == Design.Screen.Wardrobe, "the Store page's back returns to the Wardrobe");
+                Expect(app.Back() && app.Screen == Design.Screen.Wardrobe, "the Store page has no back (2026-12-16): the system back returns to the Wardrobe");
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Leaderboard));
                 Expect(app.Screen == Design.Screen.Leaderboard && app.Overlays.Count == 0, "the Wardrobe's Leaderboard opens the Leaderboard page");
@@ -1033,8 +1030,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 Expect(Shows(p, "Available from level 12"), "the locked Store page says its level");
                 Expect(Nav(p, app).Active == NavPlace.Shop, "the locked Store page raises the Shop");
-                Tap(p, ScreenLayout.LockedPage(p.Width, p.Height, p.Insets).Header.Back);
-                Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 0, "the locked Store page's back returns to Home");
+                Tap(p, NavTouch(p, app, NavPlace.Home));
+                Expect(app.Screen == Design.Screen.Home && app.Overlays.Count == 0, "the locked Store page has no back (2026-12-16): the bottom menu's Home returns");
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Shop));
                 Expect(app.Screen == Design.Screen.Store, "the locked Shop opens the Store page again");
@@ -1056,13 +1053,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Wardrobe, "the Wardrobe's Shop opens the Store page over it");
                 Run(app, p, 0.1f);
                 Expect(!Shows(p, "Available from level 12"), "the Store page is open at Level 15");
-                Tap(p, ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets).Back);
-                Expect(app.Screen == Design.Screen.Wardrobe, "the Store page's back returns to the Wardrobe page");
+                Expect(app.Back() && app.Screen == Design.Screen.Wardrobe, "the Store page has no back (2026-12-16): the system back returns to the Wardrobe page");
+                p.Slots.Clear();
                 Run(app, p, 0.1f);
-                Box petals = ScreenLayout.LockedPage(p.Width, p.Height, p.Insets).Header.Petals;
-                Tap(p, Box.FromCenter(petals.Right - petals.Height, petals.CenterY, 1f, 1f));
-                Expect(app.Screen == Design.Screen.Store, "the Wardrobe page's Petals \"+\" opens the Store page");
-                Expect(app.Back() && app.Screen == Design.Screen.Wardrobe, "the system back returns to the Wardrobe page");
+                Expect(!p.Slots.Contains("ui.pill.petals"), "the Wardrobe page shows no coins (2026-12-16)");
                 Run(app, p, 0.5f);
             });
             yield return new Fixture(31, "leaderboard-locked", "Extra: locked Leaderboard page (spec 005 FR-030)", (p, data) =>
@@ -1080,8 +1074,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.5f);
                 Expect(Shows(p, "Available from level 27"), "the locked Scene Album page says level 27");
                 Expect(Nav(p, app).Active == NavPlace.Album, "the locked Scene Album page raises the Album");
-                Tap(p, ScreenLayout.LockedPage(p.Width, p.Height, p.Insets).Header.Back);
-                Expect(app.Screen == Design.Screen.Home, "the locked Scene Album page's back returns to Home");
+                Tap(p, NavTouch(p, app, NavPlace.Home));
+                Expect(app.Screen == Design.Screen.Home, "the locked Scene Album page has no back (2026-12-16): the bottom menu's Home returns");
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Leaderboard));
                 Expect(app.Screen == Design.Screen.Leaderboard && app.Overlays.Count == 0, "the locked Leaderboard opens its page");

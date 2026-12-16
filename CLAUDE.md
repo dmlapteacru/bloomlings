@@ -735,11 +735,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   colour and rank, and the player's level"; then the owner's mockup, round badges and background of that day: "updates for the
   leaderboard; without the switch to global or local"; pictures and mockups in `tools/leaderboard/source/`): the kit's
   `LeaderboardLeagueLook`, the playtest's `LeaderboardScreen`. The owner's blue page with rows of sprouts
-  (`Decor/leaderboard-background.jpg`, covering the screen; `ui.leaderboard.bg` under it); the pages' header row with back, the
-  title on the pages' wooden sign (the owner: "the title must be the wooden plank we have on every page"; "for the pages' titles
-  use 1", the flowered `ui9-sign-flowers`, which every page of the playtest draws; here as long as the room between back
-  and info allows, up to the picture's own proportions, `TitleAspect`, so it reads as the owner's sign, not squeezed between its
-  flowered ends) and the owner's blue info button; the season's
+  (`Decor/leaderboard-background.jpg`, covering the screen; `ui.leaderboard.bg` under it); the pages' header row (no back since
+  2026-12-16, below), the title on the pages' wooden sign (the owner: "the title must be the wooden plank we have on every page";
+  "for the pages' titles use 1", the flowered `ui9-sign-flowers`, which every page of the playtest draws, as long as the room
+  to the info button allows, `PageHeader.Title`) and the owner's blue info button at the right; the season's
   time left under the sign ("Ends in 15d 00h", the end of the UTC month, `SeasonEnd`, on the offers' timer pill in
   `ui.leaderboard.timer`); no global / local switch; each place a big raised row (0.13 W, about nine to ten a screen,
   scrolling), as the mockup: its rank on a tab (gold, silver and bronze for the first three, a deeper cream, the player's green;
@@ -755,6 +754,14 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   first try, from L10, a UTC calendar month a season) is not built: the playtest shows a made-up board of 1000 places
   (`LeaderboardSample`) and the player at "1000+". Preview frames 540–545 (545 the owner's mockup: the player pinned at 184)
   and 260, `LeaderboardLeagueLookTests`. Unity keeps the podium page until it is ported.
+- The pages' headers (the owner's word of 2026-12-16: "remove back from the pages, stretch the wooden title planks a little and
+  remove the coins everywhere but the Shop and Home"; "in the Shop the coins' plaque without the plus"): the playtest's pages
+  (the Store, the Leaderboard, the Scene Album and All Scenes, the Wardrobe, the Collection, the locked pages) have no back
+  button (the bottom menu and the system back lead off them); the profile and Edit profile keep theirs, having no bottom menu.
+  The coins' pill shows only on Home and on the Store page, there without its "+". The title's sign (`ui9-sign-flowers`) is as
+  long as the room allows up to the picture's own proportions (`PageHeader.Title`, `SignAspect`), so about 0.67 W instead of
+  0.47 W. `Kit.PageHeader(p, header, title, back, onBack, coins)`; Unity's `UiKit.PageHeader` keeps back and the coins
+  until it is ported.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
