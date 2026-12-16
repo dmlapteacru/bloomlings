@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 151 | 124 | 275 |
+| UI kit | 151 | 126 | 277 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **351** | **167** | **518** |
+| **All** | **351** | **169** | **520** |
 
 ## Brand
 
@@ -351,7 +351,9 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.garden.ground` | Sprig's Garden's background: the owner's garden with a shed, a sack, a watering can and a market stall over a big lawn (`Decor/garden-background.jpg`), covering the page | 481, 482, 483, 484, 485, 486 | Sprig's Garden (the owner's mockup of 2026-12-15) | normal | Screen | no | Later | a drawn sky over a lawn while it is missing |
 | `ui.minigame.garden.logo` | The title Sprig's Garden on a wooden sign with leaves, daisies and a trowel (`Decor/garden-logo.png`): the page's title | 481, 482, 483, 484, 485, 486 | Sprig's Garden (the owner's mockup of 2026-12-15) | normal | Medium | no | Later | the wooden sign with the title while it is missing |
 | `ui.minigame.garden.progress` | Sprig's Garden's checkpoints' bar (the game's bar): one checkpoint a garden with its reward and count, the chest at its end, filling with the shapes found; the stage on its plaque ("Stage 2/6") and the fill running to each new place (`ProgressMotion`), a checkpoint popping as the fill gets there (the owner's word of 2026-12-16) | 481, 482, 483, 484, 485, 486 | Sprig's Garden (the owner's mockup of 2026-12-15) | normal; reached | Medium | no | Later | Home's channel and fill, the owner's booster icons, the coin and the album's chest |
-| `ui.minigame.garden.find` | Sprig's Garden's Find: panel: the garden's shapes, each on its own card (ui.minigame.garden.card) with ×1 on a gold pill, checked and faded once found | 481, 482, 483, 484, 485, 486 | Sprig's Garden (the owner's mockup of 2026-12-15) under the timer | to find; found | Medium | no | Later | a raised cream row; the cards |
+| `ui.minigame.garden.find` | Sprig's Garden's Find: panel on the shovel's card (ui.minigame.garden.card; the owner's word of 2026-12-16): the garden's shapes as silhouettes turned as they lie on the beds, each filled in by its found blocks as they land, then popping with the check | 481, 482, 483, 484, 485, 486, 487 | Sprig's Garden (the owner's mockup of 2026-12-15) under the timer | to find; filling; found | Medium | no | Later | the shovel's card; drawn silhouettes and the gems' blocks |
+| `ui.minigame.garden.silhouette` | A shape's silhouette in Sprig's Garden's Find: panel (the owner's word of 2026-12-16, "silhouettes, not their pictures"): its blocks as one flat soft shade sunk into the card's well, turned as the shape lies on the beds | 481, 482, 483, 484, 485, 486, 487 | Sprig's Garden's Find: panel | empty; filling | Small | no | Later | drawn: one shade of ink over the well |
+| `ui.minigame.garden.flight` | A found shape's flight (the owner's word of 2026-12-16: the shape flies out of the beds and plops into its place in Find): its gems lift off the beds one after another and fly, swelling a little, to their places in its silhouette, each plopping in as it lands | 487 | Sprig's Garden, from the beds up to the Find: panel | flying; plopping | Small | no | Later | the gems' candy blocks |
 | `ui.minigame.garden.card` | Sprig's Garden's card under the shovel and each shape of the Find: panel: the offers' orange frame without its corner flowers (`Decor/garden-card.png`, the owner's word of 2026-12-15) round a cream panel with a light well | 481, 482, 483, 484, 485, 486 | Sprig's Garden (the owner's mockup of 2026-12-15) | normal; found | Small | no | Later | the offers' orange frame (`Decor/offer-frame.png`) while it is missing, the wooden card frame without both |
 | `ui.minigame.garden.frame` | Sprig's Garden's board: the owner's wooden frame with nailed corner blocks round a soil bed (`Decor/garden-frame.png`), a 9-slice round the beds | 481, 482, 483, 484, 485, 486 | Sprig's Garden (the owner's mockup of 2026-12-15) | normal | Large | no | Later | a drawn wooden frame round dark soil while it is missing |
 | `ui.minigame.garden.bed` | A garden bed: the owner's soil tile with pebbles (`Decor/garden-tile.png`), lifting off with crumbs of soil when dug, a shade in the soil after | 481, 482, 483, 484, 485, 486 | Sprig's Garden (the owner's mockup of 2026-12-15) | whole; lifting; dug | Small | no | Later | a drawn brown tile with two pebbles while it is missing |
