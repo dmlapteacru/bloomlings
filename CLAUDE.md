@@ -737,17 +737,19 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `LeaderboardLeagueLook`, the playtest's `LeaderboardScreen`. The owner's blue page with rows of sprouts
   (`Decor/leaderboard-background.jpg`, covering the screen; `ui.leaderboard.bg` under it); the pages' header row with back, the
   title on the pages' wooden sign (the owner: "the title must be the wooden plank we have on every page"; "for the pages' titles
-  use 1", the flowered `ui9-sign-flowers`, which every page of the playtest draws) and the owner's blue info button; the season's
+  use 1", the flowered `ui9-sign-flowers`, which every page of the playtest draws; here as long as the room between back
+  and info allows, up to the picture's own proportions, `TitleAspect`, so it reads as the owner's sign, not squeezed between its
+  flowered ends) and the owner's blue info button; the season's
   time left under the sign ("Ends in 15d 00h", the end of the UTC month, `SeasonEnd`, on the offers' timer pill in
   `ui.leaderboard.timer`); no global / local switch; each place a big raised row (0.13 W, about nine to ten a screen,
   scrolling), as the mockup: its rank on a tab (gold, silver and bronze for the first three, a deeper cream, the player's green;
   `ui.leaderboard.tab*`), the avatar, the name (an ellipsis before the badge), the round badge of the rank's tier (the owner's
   six, cut by `tools/leaderboard/prepare_badges.py` into `Decor/leaderboard-badge-<tier>.png`: 1–10 the crowned red, 11–50
   blue, 51–100 purple, 101–500 green, 501–1000 bronze, past the top 1000 (or no place yet) silver, `LeaderboardLeagueLook.Tiers`,
-  our order for the owner to change) with the season's Golden Sprouts beside it, a thin line, and the level, "LEVEL" over its
+  the owner's "yes" of 2026-12-16) with the season's Golden Sprouts beside it, a thin line, and the level, "LEVEL" over its
   number; past the top 1000 the tab says "1000+"; the player's own row (light green) pinned on the list's bottom while their
-  place is out of view, "You" over the Golden Sprouts to the tier above ("816 to Top 100", `NextTop`, `SproutsTo`; none in the
-  top 10). The shields of the first try are gone from the game (their originals and `prepare_shields.py` stay). The info
+  place is out of view, "You" with nothing under it (the owner's word of 2026-12-16 removed the Golden Sprouts to the tier
+  above). The shields of the first try are gone from the game (their originals and `prepare_shields.py` stay). The info
   button opens the Bloom League card (`Overlay.CompetitionRules`: the owner's Info text and the six badges with their places).
   The accrual (the owner's `product/plans/golden-sprouts-2026-12-16.md`: Normal 10, Hard 20, Super Hard 30, half again on the
   first try, from L10, a UTC calendar month a season) is not built: the playtest shows a made-up board of 1000 places

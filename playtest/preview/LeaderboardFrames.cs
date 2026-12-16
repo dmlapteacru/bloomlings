@@ -12,7 +12,7 @@ namespace Bloomlings.Playtest.Preview
     /// The Leaderboard page after the owner's word, pictures and mockup of 2026-12-16 (frames 540–545): the playtest's sample
     /// board at its top (the crowned red badges), scrolled to the blue and purple badges, to the green and bronze ones, to its
     /// end with the player's own row pinned at "1000+" in silver, a board with the player in the list, their row green and
-    /// none pinned, and the mockup's: the player pinned at 184, "You" over the Golden Sprouts to the Top 100.
+    /// none pinned, and the mockup's: the player pinned at 184. The player's row says only "You" (the owner's word of 2026-12-16).
     /// </summary>
     public static partial class Fixtures
     {
@@ -75,7 +75,7 @@ namespace Bloomlings.Playtest.Preview
                 ExpectTiers(app, p, "the top", true, LeagueBadge.Red, LeagueBadge.Silver);
                 Expect(Shows(p, "1") && Shows(p, "2") && Shows(p, "3"), "the first three places on their gold, silver and bronze tabs");
                 Expect(Shows(p, "1000+") && Shows(p, PlaytestText.T("leaderboard.you")) && Shows(p, "87"), "the player's own row pinned at 1000+ with their level");
-                Expect(p.Texts.Any(t => t.Text.EndsWith(" Top 1000", StringComparison.Ordinal)), "the player's note: the Golden Sprouts to the Top 1000");
+                Expect(!p.Texts.Any(t => t.Text.Contains(" Top ", StringComparison.Ordinal)), "no note under the player's name");
             });
 
             yield return new Fixture(541, "leaderboard-blue-purple", "Leaderboard: scrolled to the blue and purple badges", (p, data) =>
@@ -126,11 +126,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Texts.Count(t => t.Text == PlaytestText.T("leaderboard.you")) == 1, "the player's row shows once, in the list");
                 Expect(!Shows(p, "1000+"), "no row pinned at 1000+");
                 Expect(Shows(p, "2905"), "the player's Golden Sprouts beside their badge");
-                Expect(!p.Texts.Any(t => t.Text.Contains(" Top ", StringComparison.Ordinal)), "no note in the top 10");
+                Expect(!p.Texts.Any(t => t.Text.Contains(" Top ", StringComparison.Ordinal)), "no note under the player's name");
                 Expect(p.Texts.Any(t => t.Text.EndsWith("…", StringComparison.Ordinal)), "a long name ends in an ellipsis before the badge");
             });
 
-            yield return new Fixture(545, "leaderboard-mockup", "Leaderboard: the owner's mockup, the player pinned at 184 with the Golden Sprouts to the Top 100", (p, data) =>
+            yield return new Fixture(545, "leaderboard-mockup", "Leaderboard: the owner's mockup, the player pinned at 184", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 string[] names = { "Pip Petal", "Clover", "Maple Dew", "Ivy Petal", "Wren89", "Juniper", "Moss Root", "Twiggy" };
@@ -148,7 +148,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 ExpectTiers(app, p, "the mockup", true, LeagueBadge.Red, LeagueBadge.Green);
                 Expect(Shows(p, "Pip Petal") && Shows(p, "3595") && Shows(p, "184") && Shows(p, "1820") && Shows(p, "187"), "the mockup's first place and the player's own row");
-                Expect(Shows(p, PlaytestText.F("leaderboard.to_top", 2635 - 1820 + 1, 100)), "the player's note: the Golden Sprouts past the 100th place's 2635");
+                Expect(!p.Texts.Any(t => t.Text.Contains(" Top ", StringComparison.Ordinal)), "no note under the player's name");
             });
         }
     }

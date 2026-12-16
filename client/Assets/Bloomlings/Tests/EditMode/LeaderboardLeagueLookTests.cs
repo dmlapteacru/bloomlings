@@ -42,25 +42,6 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ThePlayersNote_CountsTheSproutsToTheTierAbove()
-        {
-            Assert.That(LeaderboardLeagueLook.NextTop(184), Is.EqualTo(100));
-            Assert.That(LeaderboardLeagueLook.NextTop(101), Is.EqualTo(100));
-            Assert.That(LeaderboardLeagueLook.NextTop(100), Is.EqualTo(50));
-            Assert.That(LeaderboardLeagueLook.NextTop(11), Is.EqualTo(10));
-            Assert.That(LeaderboardLeagueLook.NextTop(1000), Is.EqualTo(500));
-            Assert.That(LeaderboardLeagueLook.NextTop(1001), Is.EqualTo(1000));
-            Assert.That(LeaderboardLeagueLook.NextTop(0), Is.EqualTo(1000), "no place yet: the Top 1000");
-            Assert.That(LeaderboardLeagueLook.NextTop(10), Is.Null, "none in the top 10");
-            Assert.That(LeaderboardLeagueLook.NextTop(1), Is.Null);
-            Assert.That(LeaderboardLeagueLook.SproutsTo(1820, 1904), Is.EqualTo(85), "one more than the place's points");
-            Assert.That(LeaderboardLeagueLook.SproutsTo(1820.9, 1904.4), Is.EqualTo(85), "whole points");
-            Assert.That(LeaderboardLeagueLook.SproutsTo(0, 40), Is.EqualTo(41));
-            Assert.That(LeaderboardLeagueLook.SproutsTo(500, 500), Is.EqualTo(1), "a tie takes one more");
-            Assert.That(LeaderboardLeagueLook.SproutsTo(600, 500), Is.EqualTo(1), "never below one");
-        }
-
-        [Test]
         public void TheSeason_EndsWithTheUtcMonth()
         {
             Assert.That(LeaderboardLeagueLook.SeasonEnd(new System.DateTime(2026, 12, 17, 0, 0, 0, System.DateTimeKind.Utc)), Is.EqualTo(new System.DateTime(2027, 1, 1, 0, 0, 0, System.DateTimeKind.Utc)));
@@ -94,7 +75,11 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Info.Width, Is.EqualTo(r.Header.Back.Width).Within(0.01f));
                 Assert.That(r.Info.CenterY, Is.EqualTo(r.Header.Back.CenterY).Within(0.01f), "info on back's line");
                 Assert.That(r.Safe.Right - r.Info.Right, Is.EqualTo(r.Header.Back.Left - r.Safe.Left).Within(0.5f), "info mirrors back");
-                Assert.That(r.Title, Is.EqualTo(r.Header.Banner), "the title on the pages' wooden sign");
+                Assert.That(r.Title.Top, Is.EqualTo(r.Header.Banner.Top).Within(0.01f), "the title on the pages' wooden sign, its height");
+                Assert.That(r.Title.Height, Is.EqualTo(r.Header.Banner.Height).Within(0.01f));
+                Assert.That(r.Title.Width, Is.GreaterThan(r.Header.Banner.Width), "wider than between back and the coins");
+                Assert.That(r.Title.Width / r.Title.Height, Is.LessThanOrEqualTo(LeaderboardLeagueLook.TitleAspect + 0.001f), "never wider than the sign drawn whole");
+                Assert.That(r.Title.Width / r.Title.Height, Is.GreaterThan(LeaderboardLeagueLook.TitleAspect * 0.9f), "about as the owner's picture");
                 Assert.That(r.Title.Left, Is.GreaterThan(r.Header.Back.Right));
                 Assert.That(r.Title.Right, Is.LessThan(r.Info.Left));
                 Assert.That(r.Title.CenterX, Is.EqualTo(r.Safe.CenterX).Within(0.5f), "the title in the middle");
@@ -129,7 +114,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(parts.Name.Left, Is.GreaterThan(parts.Avatar.Right));
             Box ring = LeaderboardLeagueLook.Ring(parts.Badge);
             Assert.That(parts.Name.Right, Is.LessThan(ring.Left), "the name ends before the badge");
-            Assert.That(parts.Note.Top, Is.GreaterThan(parts.Name.Top).And.LessThan(parts.Name.Bottom), "the note in the name's lower half");
+            Assert.That(parts.Name.CenterY, Is.EqualTo(row.CenterY).Within(0.5f), "the name on the row's middle, the player's too: nothing under it");
             Assert.That(ring.Height, Is.EqualTo(row.Height * LeaderboardLeagueLook.BadgeRingShare).Within(0.01f));
             Assert.That(ring.Width, Is.EqualTo(ring.Height).Within(0.5f), "the badge's ring is round");
             Assert.That(ring.CenterY, Is.EqualTo(row.CenterY).Within(0.5f), "the ring on the row's middle");
