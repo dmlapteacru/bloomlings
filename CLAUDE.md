@@ -184,7 +184,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `BandGuidelines.Stacks`, `HardMaxStacks`); a Normal level keeps its band's 2–6.
 - `tools/heroanim` pre-renders the four permanently accepted modular V2 heroes (Sprig, Bloom, Drop, Twig) into 2D layers. See `tools/heroanim/README.md` for preparation and baking. `node tools/heroanim/bake.mjs` runs the current family bakes plus the gentle three-quarter Home views; `--only <family>` rebuilds one frontal family and Home. Old models, archived motion frames and the old Hero lab have been removed from the current tree. Keep the owner's Blender project as the only editable master. Current modeling references and source FBX/ZIPs remain outside Resources. `node tools/heroanim/check.mjs` must pass before committing hero art or backgrounds. Profile identity publication uses `pack-current-heroes.py`; stable avatar and cosmetic IDs retain saves / purchases. No APK or level generation is needed for art changes here.
 - `dotnet run --project tools/appicon` (not in the solution; `tools/appicon/README.md`) cuts the owner's app icon picture
-  (`tools/appicon/source/app-icon.png`) into the Unity client's icon textures (`Art/Brand/AppIcon/`, set by
+  (`tools/appicon/source/app-icon.png`; since 2026-12-16 Sprig as an angel, full-bleed, taken whole) into the Unity client's icon textures (`Art/Brand/AppIcon/`, set by
   `CiBuild.ApplyIcons`) and both playtest APKs' launcher mipmaps (`playtest/icon/`, adaptive, round and legacy).
 - Open `client/` with Unity 6.3 LTS for the game client; see `client/README.md` for the first-open steps.
 - CI: **every workflow is manual only for now** (Actions → Run workflow), so pushes and pull requests spend no

@@ -5,7 +5,7 @@ using SkiaSharp;
 namespace Bloomlings.AppIcon
 {
     /// <summary>
-    /// Cuts the owner's app icon picture (a 1254 × 1254 rounded square on white) into the launcher icons:
+    /// Cuts the owner's app icon picture (a full-bleed square, or a rounded square on white) into the launcher icons:
     /// <list type="bullet">
     /// <item>the full-bleed square: the picture inside its rounded corners (<see cref="CornerInset"/> in from each side),
     /// so no white corner is left; the stores and the launchers mask it themselves;</item>
@@ -26,6 +26,12 @@ namespace Bloomlings.AppIcon
         /// <summary>The full-bleed square's share of the adaptive layer: the 72 dp viewport (2/3) shows its middle 94%.</summary>
         private const float AdaptiveShare = (72f / 108f) / 0.94f;
 
+        /// <summary>
+        /// The share for a picture that already fills its square: the whole of it in the 72 dp viewport, so its edges (the
+        /// owner's icon of 2026-12-16: the halo at the top, the wings at the bottom) are not cut further than the mask cuts.
+        /// </summary>
+        private const float WholeShare = 72f / 108f;
+
         /// <summary>The round and legacy icons' share of their canvas (a small transparent margin).</summary>
         private const float LegacyShare = 0.92f;
 
@@ -43,10 +49,11 @@ namespace Bloomlings.AppIcon
             string source = Path.Combine(root, "tools", "appicon", "source", "app-icon.png");
             using SKImage original = SKImage.FromEncodedData(source) ?? throw new FileNotFoundException(source);
             using SKImage full = FullBleed(original);
+            float share = WhiteCorners(original) ? AdaptiveShare : WholeShare;
 
             string unity = Directory.CreateDirectory(Path.Combine(root, "client", "Assets", "Bloomlings", "Art", "Brand", "AppIcon")).FullName;
             Save(Path.Combine(unity, "app-icon.png"), Resize(full, 1024));
-            Save(Path.Combine(unity, "app-icon-adaptive-background.png"), Adaptive(full, 432));
+            Save(Path.Combine(unity, "app-icon-adaptive-background.png"), Adaptive(full, 432, share));
             Save(Path.Combine(unity, "app-icon-adaptive-foreground.png"), Transparent(432));
             Save(Path.Combine(unity, "app-icon-round.png"), Round(full, 432));
             Save(Path.Combine(unity, "app-icon-legacy.png"), Legacy(full, 432));
@@ -59,7 +66,7 @@ namespace Bloomlings.AppIcon
                 int layer = 108 * scale4 / 4;
                 Save(Path.Combine(dir, "ic_launcher.png"), Legacy(full, icon));
                 Save(Path.Combine(dir, "ic_launcher_round.png"), Round(full, icon));
-                Save(Path.Combine(dir, "ic_launcher_background.png"), Adaptive(full, layer));
+                Save(Path.Combine(dir, "ic_launcher_background.png"), Adaptive(full, layer, share));
             }
 
             string anydpi = Directory.CreateDirectory(Path.Combine(playtest, "mipmap-anydpi-v26")).FullName;
@@ -75,14 +82,40 @@ namespace Bloomlings.AppIcon
             return 0;
         }
 
-        /// <summary>The picture inside its rounded corners, as a square.</summary>
+        /// <summary>
+        /// The picture as a full-bleed square: a rounded square on white is cut inside its rounded corners
+        /// (<see cref="CornerInset"/>); a picture that already fills its square (no white corner, the owner's icon of
+        /// 2026-12-16) is taken whole.
+        /// </summary>
         private static SKImage FullBleed(SKImage original)
         {
+            if (!WhiteCorners(original))
+            {
+                return original.Subset(new SKRectI(0, 0, original.Width, original.Height))!;
+            }
+
             int inset = (int)MathF.Round(original.Width * CornerInset);
             return original.Subset(new SKRectI(inset, inset, original.Width - inset, original.Height - inset))!;
         }
 
-        private static SKImage Adaptive(SKImage full, int size)
+        /// <summary>Whether the picture's four corner pixels are white (a rounded square on white).</summary>
+        private static bool WhiteCorners(SKImage image)
+        {
+            using SKBitmap bitmap = SKBitmap.FromImage(image);
+            int w = bitmap.Width - 1, h = bitmap.Height - 1;
+            foreach ((int x, int y) in new[] { (0, 0), (w, 0), (0, h), (w, h) })
+            {
+                SKColor c = bitmap.GetPixel(x, y);
+                if (c.Red < 240 || c.Green < 240 || c.Blue < 240)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static SKImage Adaptive(SKImage full, int size, float share)
         {
             using SKSurface surface = SKSurface.Create(new SKImageInfo(size, size, SKColorType.Rgba8888, SKAlphaType.Premul));
             SKCanvas canvas = surface.Canvas;
@@ -94,7 +127,7 @@ namespace Bloomlings.AppIcon
                 canvas.DrawImage(backdrop, new SKRect(-grow, -grow, size + grow, size + grow), new SKSamplingOptions(SKFilterMode.Linear), blur);
             }
 
-            int side = (int)MathF.Round(size * AdaptiveShare);
+            int side = (int)MathF.Round(size * share);
             using SKImage picture = Resize(full, side);
             float at = (size - side) / 2f;
             canvas.DrawImage(picture, at, at);
