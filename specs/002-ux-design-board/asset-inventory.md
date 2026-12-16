@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 130 | 123 | 253 |
+| UI kit | 130 | 124 | 254 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **330** | **166** | **496** |
+| **All** | **330** | **167** | **497** |
 
 ## Brand
 
@@ -376,11 +376,12 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.droplet.logo` | The title Droplet Drop on a wooden sign with leaves, daisies and a drop (`Decor/droplet-logo.png`): the page's title | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal | Medium | no | Later | the wooden sign with the title while it is missing |
 | `ui.minigame.droplet.progress` | Droplet Drop's checkpoints' bar (the game's bar): one checkpoint a milestone of points with its reward and count, the chest at its end, filling as each drop's points fly into it; the points so far and the next milestone on its plaque (one bar since the owner's word of 2026-12-16) | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal; reached | Medium | no | Later | Home's channel and fill, the owner's booster icons, the coin and the album's chest; the bar's plaque |
 | `ui.minigame.droplet.branch` | The owner's branch tied with rope and leaves at both ends (`Decor/droplet-branch.png`) with a drop hanging under it over each of the six lanes, swaying gently; a tap on a lane lets its drop fall | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | hanging; tapped | Large | no | Later | a drawn brown rod while it is missing |
-| `ui.minigame.droplet.drop` | A drop (`Decor/droplet-drop.png`): hanging from the branch, falling onto the first leaf, hopping from leaf to leaf and slipping over the pots' rim into its pot; the drops' icon on the card | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | hanging; falling; sinking | Small | no | Later | a drawn blue drop while it is missing |
+| `ui.minigame.droplet.drop` | A drop (`Decor/droplet-drop.png`): hanging from the branch, falling onto the first leaf, hopping from leaf to leaf and diving into its pot's opening, thinning as it slips in; the drops' icon on the card | 501, 502, 503, 504, 505, 506, 508 | Droplet Drop (the owner's mockup of 2026-12-16) | hanging; falling; sinking | Small | no | Later | a drawn blue drop while it is missing |
 | `ui.minigame.droplet.leaf` | A leaf (`Decor/droplet-leaf.png`): the pegs, six in a row on the lanes' middles and five between them in turn, seven rows, each wiggling when a drop strikes it | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | still; struck | Small | no | Later | a drawn green leaf while it is missing |
-| `ui.minigame.droplet.pot` | A clay pot (`Decor/droplet-pot.png`) with its points on its front (5, 10, 20, 50, 20, 10); the 50's gilded in a glow; a pot pulses with its +N rising when a drop sinks into it | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | still; gilded; pulsing | Small | no | Later | a drawn clay pot while it is missing |
+| `ui.minigame.droplet.pot` | A clay pot (`Decor/droplet-pot.png`) with its points on its front (5, 10, 20, 50, 20, 10); the 50's gilded in a glow; a drop dives into its opening behind its front lip, and the pot squashes, springs up and wobbles as the water lands, flashing | 501, 502, 503, 504, 505, 506, 508 | Droplet Drop (the owner's mockup of 2026-12-16) | still; gilded; landing | Small | no | Later | a drawn clay pot while it is missing |
 | `ui.minigame.droplet.plank` | The wooden plank with two knobs under the pots (`Decor/droplet-plank.png`) | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal | Medium | no | Later | a drawn wooden plank while it is missing |
 | `ui.minigame.droplet.gain` | The points' flight (the owner's word of 2026-12-16): a sunk drop's +N popping over its pot with a drop, then flying as a drop with its +N up and over into the bar's fill end, smaller drops trailing it, a ring splashing and sparkles bursting where it lands while the bar and its plaque fill | 502, 504, 506, 507 | Droplet Drop (the owner's mockup of 2026-12-16) | popping; flying; splashing | Small | no | Later | the owner's drop and drawn rings and sparkles |
+| `ui.minigame.droplet.splash` | A drop's landing in its pot (the owner's word of 2026-12-16): a light behind the pot (gold behind the 50), a crown of water spreading round its mouth, a spray of small drops thrown up in a fan and falling back, gold sparkles with them out of the 50 | 502, 508 | Droplet Drop (the owner's mockup of 2026-12-16) | landing; spraying | Small | no | Later | the owner's drop and drawn rings, lights and sparkles |
 | `ui.minigame.droplet.drops` | The drops' card at the bottom: the owner's drop with the count of drops (one a fall), the green plus once none is left (a tap then gets more: a prototype's test), shaking when a tap found no drop | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal; none left; shaking | Medium | no | Later | the garden's card and a drawn drop |
 | `ui.minigame.slab` | The physics slingshot's scaffolding slab: a block of the garden wall's warm sandstone over its run of columns, joints every cell, moss over its top (unbreakable: it holds the targets up) | 368, 373, 374 | Twig's Slingshot+ (the owner's comparison prototype of 2026-12-13) | whole; turned as it tips | Medium | no | Later | the owner's stone pictures; until then drawn sandstone with moss |
 | `ui.minigame.post` | The physics slingshot's scaffolding post: a tall block of the same sandstone with moss on top (unbreakable) | 373, 374, 375 | Twig's Slingshot+ (the owner's comparison prototype of 2026-12-13) | whole; turned as it tips | Small | no | Later | the owner's stone pictures; until then drawn sandstone with moss |
