@@ -817,7 +817,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>When the object sheet opened (its rise, the golden outline, the card's lift).</summary>
         public float AlbumSheetSince => Now - _albumSheetAt;
 
-        /// <summary>The last turn's direction (+1 to the next scene, −1 back) and the seconds since (the card's snap).</summary>
+        /// <summary>The last turn's direction (+1 to the next scene, −1 back) and the seconds since (the page turn, <see cref="AlbumNotebook.TurnSeconds"/>).</summary>
         public (int Step, float Since) AlbumTurn => (_albumTurnStep, Now - _albumTurnAt);
 
         /// <summary>The shown scene's new reveals (their colour's return) and the seconds since it showed.</summary>
@@ -871,8 +871,8 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Turns the album by <paramref name="step"/> scenes (a swipe or an arrow: one card at a time, no cycling at the ends);
-        /// the object sheet closes.
+        /// Turns the album by <paramref name="step"/> scenes (a swipe or an arrow: one page at a time, no cycling at the ends,
+        /// the page turning over); the object sheet closes.
         /// </summary>
         public void TurnAlbum(int step)
         {
@@ -890,6 +890,9 @@ namespace Bloomlings.Playtest.Design
             _albumTurnStep = Math.Sign(step);
             _albumTurnAt = Now;
             ShowAlbumScene();
+
+            // Its new pictures come back to colour once the page lies (the owner's page turn of 2026-12-16).
+            _albumShownAt = Now + AlbumNotebook.TurnSeconds;
         }
 
         /// <summary>The shown scene: its new reveals start their colour's return and it counts as viewed (<see cref="AlbumService.Viewed"/>).</summary>

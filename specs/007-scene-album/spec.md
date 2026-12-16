@@ -101,7 +101,7 @@ cloud merge). The tooltip closes on a tap outside or a second tap on the chest a
   82 % brightness; open layers in colour; the popups' wooden card frame; neighbours' edges visible. In the full playtest
   since 2026-12-16 the page is the owner's notebook instead (FR-018); Unity keeps this card until it is ported.
 - **FR-008** Swipe and arrows turn one card with a snap; no cycling; the arrows reuse the raised ‹ › buttons (the owner's
-  turn arrows in the notebook, FR-019).
+  turn arrows in the notebook, FR-019; the notebook's page turns over instead of the snap, FR-023).
 - **FR-009** Tap on a locked object (alpha hit test) or its medallion: golden outline and the object sheet with
   "Unlocks after Level N", "Next level: M", "Continue playing" (starts the next available level).
 - **FR-010** Tap on an open object: name, check, "Level N completed".
@@ -133,7 +133,7 @@ being the shared service's):
   among all the album's scenes) on the title line; the scene contain-fitted with round corners in a thin white rim; under it
   the medallions over the progress bar running into the chest. The captions "Scene complete" and "Scene i / N" are gone.
 - **FR-019** The owner's turn arrows stand over the notebook's sides on the scene's middle: green where the album turns, cream
-  at its end (no tap). They turn only among the available scenes; the page's content slides under the notebook's edges.
+  at its end (no tap). They turn only among the available scenes; the page turns over (FR-023).
 - **FR-020** A red dot sits on an arrow's outer top corner while new pictures lie that way (any scene before or after the
   shown one); a new picture of the shown page pulses gently in its medallion (1.1 s breaths) while the page shows.
 - **FR-021** The header: back, the "Scene Album" sign and at the right All Scenes' button (four squares, made from the owner's
@@ -144,13 +144,21 @@ being the shared service's):
   bright green line round the card and the check (the chest, hopping, while its reward waits); a scene not available yet
   (past FR-006's window) shows the owner's gold padlock and its name, no count, no tap. A tap on an available card opens the
   album on that scene.
+- **FR-023** A turn turns the page over (the owner's word of 2026-12-16, «надо сделать анимацию перелистывания»; the kit's
+  `AlbumNotebook.Fold`, flat 2D: clips and a mirror image, no 3D): in 0.62 s, eased in and out, the top sheet's bottom right
+  corner lifts and the fold sweeps left, straightening, to the rings, the page folding over as its mirror image (the
+  page's back: deeper paper, a light along the fold, a thin edge, a soft shadow) and going over at the rings, the next scene
+  lying under it with a warm shadow along the fold; a turn back brings the page back over from the rings the same way.
+  Taps wait until the page lies, and the new page's new pictures come back to colour once it lies.
 
 ## Success Criteria
 
 - Preview frames 271–276 render and their checks pass (1 / 4 with grey objects and the chest in colour, a locked object's
   sheet, 4 / 4 with the glowing chest, after the claim, the locked place before L27, the chest's tooltip with Claim).
-- Preview frames 520–524 (an album of eight scenes made for the frames) render and their checks pass: the notebook page with
+- Preview frames 520–526 (an album of eight scenes made for the frames) render and their checks pass: the notebook page with
   a pulsing new picture, the › with its red dot and All Scenes' count; All Scenes with every card state; scrolled to the
-  scenes under the padlock; a card opening its scene with the ‹'s red dot; everything seen, no dot and no count.
+  scenes under the padlock; a card opening its scene with the ‹'s red dot; everything seen, no dot and no count; a page
+  turning over to the next scene and one coming back over (`--album-motion` writes the turn's video frames).
+- The engine-free `AlbumNotebookTests` cover the sheet's place, the turn's easing and the fold's sweep and mirror.
 - The engine-free tests (`AlbumServiceTests`) cover the binding, the retroactive count, the order rule, the reward once,
   the save section and its migration.

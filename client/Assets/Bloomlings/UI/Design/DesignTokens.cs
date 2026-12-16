@@ -274,6 +274,14 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba AlbumDone = Rgba.FromHex("#4BCB1C");
 
             /// <summary>
+            /// The Scene Album's page turn (the owner's word of 2026-12-16): the turning page's back (a touch deeper than the
+            /// notebook's paper), the light along its fold and its thin edge.
+            /// </summary>
+            public static readonly Rgba AlbumPageBack = Rgba.FromHex("#F2D8AE");
+            public static readonly Rgba AlbumPageFold = Rgba.FromHex("#FFF5DF");
+            public static readonly Rgba AlbumPageEdge = Rgba.FromHex("#D2AC7A");
+
+            /// <summary>
             /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
             /// 2026-12-15): a deep navy glass, a light sheen fading down from its top, in a soft white line.
             /// </summary>
@@ -598,6 +606,9 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.album.pill"] = AlbumPill,
                 ["ui.album.pill_line"] = AlbumPillLine,
                 ["ui.album.done"] = AlbumDone,
+                ["ui.album.page_back"] = AlbumPageBack,
+                ["ui.album.page_fold"] = AlbumPageFold,
+                ["ui.album.page_edge"] = AlbumPageEdge,
                 ["ui.offer.glass_top"] = OfferGlassTop,
                 ["ui.offer.glass"] = OfferGlass,
                 ["ui.offer.glass_line"] = OfferGlassLine,

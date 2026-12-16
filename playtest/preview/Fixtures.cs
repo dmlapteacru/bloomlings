@@ -1806,7 +1806,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.AlbumIndex == 0, "the album reopens on the forest scene, whose reward still waits (first priority)");
                 Run(app, p, 0.2f);
                 Tap(p, r.Next);
-                Run(app, p, 0.5f);
+                Run(app, p, 0.8f);
                 Tap(p, airshipBox);
                 Run(app, p, 1.2f);
                 Expect(app.AlbumSheet == "airship", "the airship's sheet for the frame");
@@ -1859,7 +1859,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.AlbumIndex == 1, "the album reopens on the last viewed incomplete scene");
                 Run(app, p, 0.1f);
                 Tap(p, Page(p).Previous);
-                Run(app, p, 0.6f);
+                Run(app, p, 0.8f);
                 Expect(Shows(p, "Forest Glade") && p.Slots.Contains("ui.check.round") && !app.AlbumMoving, "the claimed scene stays to look at, its chest still with the check");
             });
 
