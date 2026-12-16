@@ -21,16 +21,28 @@ namespace Bloomlings.Playtest.Design
         {
             CardRegions r=Kit.Card(p,PopupDesign.PauseContent,PlaytestText.T("pause.title"),app.CardClose,Kit.Pop(since));
             Kit.PrimaryButton(p,PopupDesign.PauseResume(r.Body,p.Scale),PlaytestText.T("pause.resume"),app.CloseOverlay);
-            Box tray=PopupDesign.PauseTray(r.Body,p.Scale);Kit.NavigationBar(p,tray,3);
+            Box tray=PopupDesign.PauseTray(r.Body,p.Scale);
             Box[] cells=ScreenLayout.Row(tray,3,0,float.MaxValue,false);
             string[] labels={PlaytestText.T("common.restart"),PlaytestText.T("pause.settings"),PlaytestText.T("pause.home")};
-            string[] icons={"ui.restart","ui.settings","ui.star"};
+            string[] icons={"ui.restart","ui.settings","ui.home"};
             Action[] actions={()=>{app.CloseOverlay();app.Level?.Restart();app.Round?.Restart();},()=>app.OpenOverlay(Overlay.Settings),app.GoHome};
+            // The owner's blue buttons (2026-12-16: "apply the new buttons"), each over its name; the cream tray with the old
+            // glyphs stays the stand-in while a picture is missing.
+            bool blue=true;foreach(string icon in icons)blue&=p.HasSprite(GameNavigationDesign.Control(icon)!);
+            if(!blue)Kit.NavigationBar(p,tray,3);
             for(int i=0;i<cells.Length;i++)
             {
-                Box cell=cells[i];Box icon=PopupDesign.CellIcon(cell);
-                if(i==2) Kit.OwnerPicture(p,PainterBase.IconPrefix+"nav-home",icon);else Kit.RaisedGlyph(p,icons[i],icon,C.InkBrown);
-                Box label=PopupDesign.CellLabel(cell);p.Text(labels[i],label.CenterX,label.CenterY,PopupDesign.Label,C.InkBrown,label.Width,look:TextLook.Plain(C.InkBrown));p.Hit(cell,actions[i]);
+                Box cell=cells[i];
+                p.Hit(cell,actions[i]);
+                if(blue)
+                {
+                    Box icon=PopupDesign.ControlIcon(cell);Kit.RoundButton(p,icon.CenterX,icon.CenterY,icon.Width,icons[i],actions[i]);
+                    Box name=PopupDesign.ControlLabel(cell);p.Text(labels[i],name.CenterX,name.CenterY,PopupDesign.Label,C.InkBrown,name.Width,look:TextLook.Plain(C.InkBrown));
+                    continue;
+                }
+                Box old=PopupDesign.CellIcon(cell);
+                if(i==2) Kit.OwnerPicture(p,PainterBase.IconPrefix+"nav-home",old);else Kit.RaisedGlyph(p,icons[i],old,C.InkBrown);
+                Box label=PopupDesign.CellLabel(cell);p.Text(labels[i],label.CenterX,label.CenterY,PopupDesign.Label,C.InkBrown,label.Width,look:TextLook.Plain(C.InkBrown));
             }
             Kit.EndCard(p);
         }

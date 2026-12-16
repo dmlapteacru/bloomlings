@@ -49,6 +49,10 @@ namespace Bloomlings.Client.UI.Design
         public static Box PauseTray(Box body, float unit) { Box resume = PauseResume(body, unit); return new Box(body.Left, resume.Bottom + 30 * unit, body.Right, resume.Bottom + 240 * unit); }
         public static Box CellIcon(Box cell) => Box.FromCenter(cell.CenterX,cell.Top + cell.Height * .29f,cell.Height * .53f,cell.Height * .53f);
         public static Box CellLabel(Box cell) => new Box(cell.Left + cell.Width * .04f,cell.Top + cell.Height * .54f,cell.Right - cell.Width * .04f,cell.Bottom - cell.Height * .18f);
+        // The pause card's Restart, Settings and Home in the owner's blue look (the owner, 2026-12-16: "apply the new buttons"):
+        // no cream tray behind them, each its button over its name.
+        public static Box ControlIcon(Box cell) => Box.FromCenter(cell.CenterX,cell.Top + cell.Height * .37f,cell.Height * .66f,cell.Height * .66f);
+        public static Box ControlLabel(Box cell) => new Box(cell.Left + cell.Width * .04f,cell.Top + cell.Height * .74f,cell.Right - cell.Width * .04f,cell.Bottom);
         public static Box RecoveryIcon(Box cell) => Box.FromCenter(cell.CenterX,cell.Top+cell.Height*.24f,cell.Height*.36f,cell.Height*.36f);
         public static Box RecoveryLabel(Box cell) => new Box(cell.Left+cell.Width*.04f,cell.Top+cell.Height*.43f,cell.Right-cell.Width*.04f,cell.Top+cell.Height*.65f);
         public static Box RecoveryTray(JamCardRegions r) => r.Choices.Count == 0 ? new Box(r.Well.Left,r.Well.Bottom,r.Well.Right,r.Well.Bottom) : new Box(r.Well.Left,r.Choices[0].Top-r.W*.025f,r.Well.Right,r.Choices[r.Choices.Count-1].Bottom+r.W*.025f);
