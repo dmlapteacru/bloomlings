@@ -335,7 +335,8 @@ page (934 × 1684 and 538 × 971). The originals are kept as source data (not AP
 `python3 -I tools/leaderboard/prepare_badges.py tools/leaderboard/source <this folder>` cuts the six badges by one box (the
 union of their opaque parts with a 2 px gutter, so their rings stand on one circle and the crown rises over it) and resizes
 them with Lanczos (premultiplied) to 266 × 288; the background is saved as JPEG (quality 90) at its size. Which badge holds
-which places is ours (the crowned red the top 10, the plainest silver past the top 1000), for the owner to change.
+which places was our proposal (the crowned red the top 10, the plainest silver past the top 1000); the owner confirmed it
+on 2026-12-16 ("yes").
 
 | File | What | Owner's original | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|

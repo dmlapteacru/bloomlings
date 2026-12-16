@@ -46,11 +46,11 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// One row's parts (<see cref="LeaderboardLeagueLook.Row"/>), left to right: the rank's tab, the slab over the rest,
-    /// the rank's number on the tab, the avatar, the name (the player's own row: "You" over <see cref="Note"/>, how many
-    /// Golden Sprouts to the next tier), the rank tier's round badge, the points beside it, the thin line before the level,
-    /// and the level, its caption over its number.
+    /// the rank's number on the tab, the avatar, the name (the player's own row: "You", nothing under it, the owner's word
+    /// of 2026-12-16), the rank tier's round badge, the points beside it, the thin line before the level, and the level,
+    /// its caption over its number.
     /// </summary>
-    public sealed record LeagueRowParts(Box Row, Box Tab, Box Slab, Box Rank, Box Avatar, Box Name, Box Note, Box Badge, Box Points, Box Divider, Box LevelCaption, Box Level);
+    public sealed record LeagueRowParts(Box Row, Box Tab, Box Slab, Box Rank, Box Avatar, Box Name, Box Badge, Box Points, Box Divider, Box LevelCaption, Box Level);
 
     /// <summary>
     /// The Leaderboard page after the owner's word and pictures of 2026-12-16 ("the page's title, big rows of the users'
@@ -70,7 +70,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The tiers by the last place each holds: 1–10 red with the crown, 11–50 blue, 51–100 purple, 101–500 green,
-        /// 501–1000 bronze; past them (or with no place yet) <see cref="Beyond"/>.
+        /// 501–1000 bronze; past them (or with no place yet) <see cref="Beyond"/> (the owner's "yes" of 2026-12-16).
         /// </summary>
         public static readonly (int Last, LeagueBadge Badge)[] Tiers =
         {
@@ -99,6 +99,13 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The list's side margins and its room under the timer and over the bottom menu, as shares of W.</summary>
         public const float SideShare = 0.02f, TopShare = 0.025f, BottomShare = 0.02f;
 
+        /// <summary>
+        /// The pages' sign (<c>ui9-sign-flowers</c>, 1061 × 255) as wide as it is drawn whole: the title takes the room
+        /// between back and the info button up to this width over its height, so it reads as the owner's picture and not
+        /// squeezed between its flowered ends (the owner's question of 2026-12-16).
+        /// </summary>
+        public const float TitleAspect = 1061f / 255f;
+
         /// <summary>The timer pill's width and height and its room under the header's row, as shares of W (the mockup's).</summary>
         public const float TimerWidthShare = 0.42f, TimerHeightShare = 0.062f, TimerGapShare = 0.008f;
 
@@ -113,8 +120,8 @@ namespace Bloomlings.Client.UI.Design
         public const float BadgeRingShare = 0.68f;
 
         /// <summary>
-        /// The page's lettering, the game's Lilita One: a rank, a name, the own row's note under "You", the points, the
-        /// level's caption (upper case, as the mockup's) and its number.
+        /// The page's lettering, the game's Lilita One: a rank, a name, the Bloom League card's places under its badges
+        /// (<see cref="NoteType"/>), the points, the level's caption (upper case, as the mockup's) and its number.
         /// </summary>
         public static readonly TypeStyle RankType = new TypeStyle("type.shop.leaderboard_place", 56, true, false, 0, 22),
             NameType = new TypeStyle("type.shop.leaderboard_row_name", 46, true, false, 0, 22),
@@ -139,35 +146,6 @@ namespace Bloomlings.Client.UI.Design
 
             return Beyond;
         }
-
-        /// <summary>
-        /// The last place of the tier over <paramref name="rank"/>'s, the player's next goal ("85 to Top 100"): 1000 past the
-        /// top or with no place, 500 for places 501–1000, …, 10 for places 11–50; none in the top 10.
-        /// </summary>
-        public static int? NextTop(int rank)
-        {
-            if (rank < 1 || rank > Top)
-            {
-                return Top;
-            }
-
-            int? above = null;
-            foreach ((int last, LeagueBadge _) in Tiers)
-            {
-                if (rank <= last)
-                {
-                    return above;
-                }
-
-                above = last;
-            }
-
-            return above;
-        }
-
-        /// <summary>The Golden Sprouts that take <paramref name="own"/> past <paramref name="atPlace"/>'s: one more than its whole points.</summary>
-        public static long SproutsTo(double own, double atPlace) =>
-            Math.Max(1L, (long)Math.Floor(atPlace) - Math.Max(0L, (long)Math.Floor(own)) + 1L);
 
         /// <summary>The tier's badge in the Decor folder: <c>leaderboard-badge-red</c>, …</summary>
         public static string BadgePicture(LeagueBadge badge) => "leaderboard-badge-" + badge.ToString().ToLowerInvariant();
@@ -200,7 +178,8 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The page in fractions of the safe width W: the pages' header (<see cref="ScreenLayout.PageHeader(Box)"/>) for
-        /// its back button and its wooden sign in the middle (the title), the info button mirroring back at the right; the
+        /// its back button and its wooden sign in the middle (the title, as wide as the room between back and the info button
+        /// allows up to <see cref="TitleAspect"/>), the info button mirroring back at the right; the
         /// timer pill <see cref="TimerGapShare"/> under the header's row; the list from <see cref="TopShare"/> under the timer
         /// to <see cref="BottomShare"/> over the bottom menu, <see cref="SideShare"/> in from the sides; the own row on its
         /// bottom, hiding the places that scroll under it.
@@ -212,7 +191,10 @@ namespace Bloomlings.Client.UI.Design
             PageHeader header = ScreenLayout.PageHeader(safe);
             Box back = header.Back;
             Box info = Box.FromCenter(safe.Right - (back.CenterX - safe.Left), back.CenterY, back.Width, back.Height);
-            Box title = header.Banner;
+            Box banner = header.Banner;
+            float room = Math.Min(safe.CenterX - (back.Right + (PageHeader.GapShare * w)), info.Left - (PageHeader.GapShare * w) - safe.CenterX);
+            float half = Math.Min(room, banner.Height * TitleAspect / 2f);
+            var title = new Box(safe.CenterX - half, banner.Top, safe.CenterX + half, banner.Bottom);
             float timerTop = header.Row.Bottom + (TimerGapShare * w);
             var timer = new Box(safe.CenterX - (TimerWidthShare * w / 2f), timerTop, safe.CenterX + (TimerWidthShare * w / 2f), timerTop + (TimerHeightShare * w));
             float navTop = ScreenLayout.BottomNavTop(width, height, insets);
@@ -226,7 +208,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// A row's parts in shares of its width and height, after the owner's mockup: the tab over its left 0.135, the slab
         /// from 0.12 to its right end, the rank in the tab's visible part; the avatar 0.88 of the height from 0.015 past the
-        /// slab's edge; the name from 0.028 past the avatar to 0.02 before the badge (the own row's note under it); the
+        /// slab's edge; the name from 0.028 past the avatar to 0.02 before the badge; the
         /// badge's ring <see cref="BadgeRingShare"/> of the height, centred at 0.6; the points from 0.655 to 0.83; a thin line
         /// at 0.845; the level from 0.86 to 0.985, its caption over the upper part.
         /// </summary>
@@ -247,14 +229,13 @@ namespace Bloomlings.Client.UI.Design
             float badgeX = row.Left + (0.6f * w);
             var badge = new Box(badgeX - (badgeWidth / 2f), badgeTop, badgeX + (badgeWidth / 2f), badgeTop + badgeHeight);
             var name = new Box(avatar.Right + (0.028f * w), row.Top + (h * 0.12f), badgeX - (ring / 2f) - (0.02f * w), row.Bottom - (h * 0.12f));
-            var note = new Box(name.Left, row.CenterY + (h * 0.02f), name.Right, row.Bottom - (h * 0.12f));
             var points = new Box(badgeX + (ring / 2f) + (0.012f * w), row.Top + (h * 0.14f), row.Left + (0.83f * w), row.Bottom - (h * 0.14f));
             float lineWidth = Math.Max(1f, 0.0028f * w);
             var divider = new Box(row.Left + (0.845f * w) - (lineWidth / 2f), row.Top + (h * 0.24f), row.Left + (0.845f * w) + (lineWidth / 2f), row.Bottom - (h * 0.24f));
             var level = new Box(row.Left + (0.86f * w), row.Top + (h * 0.14f), row.Left + (0.985f * w), row.Bottom - (h * 0.12f));
             var caption = new Box(level.Left, level.Top, level.Right, level.Top + (level.Height * 0.36f));
             var number = new Box(level.Left, caption.Bottom, level.Right, level.Bottom);
-            return new LeagueRowParts(row, tab, slab, rank, avatar, name, note, badge, points, divider, caption, number);
+            return new LeagueRowParts(row, tab, slab, rank, avatar, name, badge, points, divider, caption, number);
         }
 
         /// <summary>The badge's ring in a badge drawn in <paramref name="badge"/> (the crown, if any, over its top).</summary>

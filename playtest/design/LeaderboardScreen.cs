@@ -15,8 +15,8 @@ namespace Bloomlings.Playtest.Design
     /// sign, the blue info button (the Bloom League card, <see cref="Rules"/>) and the season's time left on a pill under the
     /// sign; the places as big rows (the rank's tab, the avatar, the name, the rank tier's round badge with the season's
     /// Golden Sprouts beside it, a thin line, the level), scrolling, and the player's own row pinned at the bottom while their
-    /// place in the list is out of view, "You" over the Golden Sprouts to the next tier. No switch between global and local
-    /// (the owner). Preview fixtures give their own board (<see cref="DesignApp.PreviewLeaderboard"/>); the playtest shows
+    /// place in the list is out of view, "You" on it with nothing under it (the owner's word of 2026-12-16).
+    /// No switch between global and local (the owner). Preview fixtures give their own board (<see cref="DesignApp.PreviewLeaderboard"/>); the playtest shows
     /// <see cref="LeaderboardSample"/> while the league is not live.
     /// </summary>
     public static class LeaderboardScreen
@@ -62,7 +62,7 @@ namespace Bloomlings.Playtest.Design
 
                 if (row.Bottom + r.Pad > r.List.Top && row.Top - r.Pad < r.List.Bottom)
                 {
-                    Row(p, row, rows[i], rows, app);
+                    Row(p, row, rows[i], app);
                 }
             }
 
@@ -71,7 +71,7 @@ namespace Bloomlings.Playtest.Design
             if (!ownInView)
             {
                 LeaderboardEntry own = page.Player ?? new LeaderboardEntry(0, PlaytestText.T("leaderboard.you"), app.Meta.Progression.HighestCompletedLevel, true);
-                Row(p, r.Own, own, rows, app);
+                Row(p, r.Own, own, app);
             }
 
             Kit.WoodSign(p, r.Title, PlaytestText.T("leaderboard.title"), T.Title, SignDecor.Ivy, ivyScale: PageHeader.IvyScale);
@@ -144,10 +144,10 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// One place: the tab in the rank's colour under the slab, the rank on it, the avatar, the name (the player's: "You"
-        /// over the Golden Sprouts to the next tier), the tier's badge with the points beside it, a thin line and the level.
+        /// One place: the tab in the rank's colour under the slab, the rank on it, the avatar, the name (the player's: "You"),
+        /// the tier's badge with the points beside it, a thin line and the level.
         /// </summary>
-        private static void Row(IPainter p, Box row, LeaderboardEntry entry, IReadOnlyList<LeaderboardEntry> places, DesignApp app)
+        private static void Row(IPainter p, Box row, LeaderboardEntry entry, DesignApp app)
         {
             LeagueRowParts parts = LeaderboardLeagueLook.Row(row);
             float radius = row.Height * 0.22f;
@@ -158,44 +158,12 @@ namespace Bloomlings.Playtest.Design
             string rank = LeaderboardLeagueLook.RankText(entry.Rank);
             ProfileGamePainter.Label(p, parts.Rank, rank, LeaderboardLeagueLook.RankType, rankLook, heightShare: rank.Length > 3 ? 0.48f : 0.62f);
             Portrait(p, parts.Avatar, entry, app);
-            string? note = entry.IsPlayer ? Note(entry, places) : null;
-            if (note != null)
-            {
-                Name(p, new Box(parts.Name.Left, parts.Name.Top, parts.Name.Right, parts.Note.Top), DisplayName(entry), 0.78f);
-                ProfileGamePainter.Label(p, parts.Note, note, LeaderboardLeagueLook.NoteType, TextLook.Plain(C.InkBrownSoft), left: true, heightShare: 0.62f);
-            }
-            else
-            {
-                Name(p, parts.Name, DisplayName(entry), 0.5f);
-            }
-
+            Name(p, parts.Name, DisplayName(entry));
             Badge(p, parts.Badge, LeaderboardLeagueLook.BadgeOf(entry.Rank));
             ProfileGamePainter.Label(p, parts.Points, LeaderboardLeagueLook.PointsText(entry.Score), LeaderboardLeagueLook.PointsType, ProfileGameDesign.Ink, left: true, heightShare: 0.62f);
             p.FillRound(parts.Divider, parts.Divider.Width / 2f, C.InkBrown.WithAlpha(0.16f));
             ProfileGamePainter.Label(p, parts.LevelCaption, PlaytestText.T("leaderboard.level"), LeaderboardLeagueLook.CaptionType, TextLook.Plain(C.LeaderboardCaption), heightShare: 0.9f);
             ProfileGamePainter.Label(p, parts.Level, entry.Level.ToString(System.Globalization.CultureInfo.InvariantCulture), LeaderboardLeagueLook.LevelType, ProfileGameDesign.Ink, heightShare: 0.86f);
-        }
-
-        /// <summary>
-        /// The player's note under "You": the Golden Sprouts that take them past the last place of the tier over theirs
-        /// ("85 to Top 100"), none in the top 10 or while that place is not on the board.
-        /// </summary>
-        private static string? Note(LeaderboardEntry entry, IReadOnlyList<LeaderboardEntry> places)
-        {
-            if (LeaderboardLeagueLook.NextTop(entry.Rank) is not int top)
-            {
-                return null;
-            }
-
-            foreach (LeaderboardEntry place in places)
-            {
-                if (place.Rank == top)
-                {
-                    return PlaytestText.F("leaderboard.to_top", LeaderboardLeagueLook.SproutsTo(entry.Score, place.Score), top);
-                }
-            }
-
-            return null;
         }
 
         /// <summary>A tier's round badge: the owner's picture, or while it is missing a gold disc with the tier's colour in it.</summary>
@@ -227,8 +195,9 @@ namespace Bloomlings.Playtest.Design
             : string.IsNullOrWhiteSpace(entry.Appearance?.Name ?? entry.Name) ? PlaytestText.T("leaderboard.anonymous")
             : entry.Appearance?.Name ?? entry.Name;
 
-        private static void Name(IPainter p, Box box, string full, float share)
+        private static void Name(IPainter p, Box box, string full)
         {
+            const float share = 0.5f;
             TypeStyle type = LeaderboardLeagueLook.NameType;
             float size = Math.Min(p.U(type.Size), box.Height * share), scale = size / p.U(type.Size);
             string fitted = LeaderboardHonorDesign.FitName(full, box.Width, text => p.MeasureText(text, type, scale));
