@@ -1,5 +1,6 @@
 """The in-level buttons in the owner's blue look of 2026-12-14 (the owner, 2026-12-16: "pause, restart, settings in the
-popup, fast forward are still the old ones; apply the new buttons").
+popup, fast forward are still the old ones; apply the new buttons"), and the Scene Album's two header buttons of the
+owner's mockup of the same day (All Scenes and back to the page).
 
 Usage: python3 -I controls_2026_12_16.py <control-settings-v4.png> <out>
 
@@ -13,6 +14,8 @@ faint light along the upper ones and a soft dark shadow under it. It writes, PNG
   control-home-v4.png     512 x 512  a house (the pause card's Home)
   speed-off-v4.png        901 x 512  the blue pill with two chevrons (fast forward off; "2x" is drawn by the game)
   speed-on-v4.png         901 x 512  the same in the green of the owner's plus button (fast forward on)
+  control-scenes-v4.png   512 x 512  four rounded squares (the Scene Album's All Scenes; the owner's mockup of 2026-12-16)
+  control-book-v4.png     512 x 512  an open book (All Scenes back to the album's page)
 
 The pills keep the old speed crop's aspect (533 : 303) so they fill the same box; their middle is the square's middle
 column stretched. Copy them to client/Assets/Bloomlings/UI/Resources/Navigation/.
@@ -181,6 +184,31 @@ def home_mask():
     return finish(im, S, S, round_px=.014 * S)
 
 
+def scenes_mask():
+    im, d = canvas(S, S)
+    side, gap = .178 * S, .05 * S
+    for cx in (S / 2 - gap / 2 - side / 2, S / 2 + gap / 2 + side / 2):
+        for cy in (S / 2 - gap / 2 - side / 2, S / 2 + gap / 2 + side / 2):
+            d.rounded_rectangle([(cx - side / 2) * SS, (cy - side / 2) * SS, (cx + side / 2) * SS, (cy + side / 2) * SS], radius=side * .26 * SS, fill=255)
+    return finish(im, S, S)
+
+
+def book_mask():
+    """Two pages open from the spine, their tops and bottoms dipping towards it, a thin gap down the middle."""
+    im, d = canvas(S, S)
+    cx, top, bottom, half, dip, gap = .5 * S, .3 * S, .675 * S, .265 * S, .045 * S, .018 * S
+    for m in (-1, 1):
+        pts = []
+        for k in range(41):  # the top: from the spine (lower) out to the edge (higher), a gentle curve
+            t = k / 40
+            pts.append((cx + m * (gap + (half - gap) * t), top + dip * (1 - t) ** 2))
+        for k in range(41):  # the bottom: from the edge back to the spine, dipping
+            t = 1 - k / 40
+            pts.append((cx + m * (gap + (half - gap) * t), bottom + dip * (1 - t) ** 1.5))
+        d.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
+    return finish(im, S, S, round_px=.012 * S)
+
+
 def chevrons_mask(w, h):
     im, d = canvas(w, h)
     th, half, depth = .11 * h, .19 * h, .15 * h
@@ -194,7 +222,8 @@ def chevrons_mask(w, h):
 
 
 # Squares.
-for name, mask in (('control-pause-v4.png', pause_mask()), ('control-restart-v4.png', restart_mask()), ('control-home-v4.png', home_mask())):
+for name, mask in (('control-pause-v4.png', pause_mask()), ('control-restart-v4.png', restart_mask()), ('control-home-v4.png', home_mask()),
+                   ('control-scenes-v4.png', scenes_mask()), ('control-book-v4.png', book_mask())):
     save(emboss(blank, mask, S), alpha, name)
 
 # Pills: the square's halves at the ends, its middle column stretched between them.

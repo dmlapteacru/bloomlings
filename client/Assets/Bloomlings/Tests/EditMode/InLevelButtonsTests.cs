@@ -5,8 +5,9 @@ namespace Bloomlings.Client.Tests
 {
     /// <summary>
     /// The in-level buttons in the owner's blue look (the owner, 2026-12-16: "pause, restart, the popup's settings and fast
-    /// forward are still the old ones; apply the new buttons"): each control takes its own whole picture, and the pause card's
-    /// buttons stand over their names inside their cells.
+    /// forward are still the old ones; apply the new buttons"): each control takes its own whole picture (the Scene Album's
+    /// All Scenes and book buttons too, the owner's mockup of 2026-12-16), and the pause card's buttons stand over their names
+    /// inside their cells.
     /// </summary>
     public class InLevelButtonsTests
     {
@@ -15,6 +16,8 @@ namespace Bloomlings.Client.Tests
         [TestCase("ui.pause", "navigation/control-pause-v4.png")]
         [TestCase("ui.restart", "navigation/control-restart-v4.png")]
         [TestCase("ui.home", "navigation/control-home-v4.png")]
+        [TestCase("ui.album.scenes", "navigation/control-scenes-v4.png")]
+        [TestCase("ui.album.book", "navigation/control-book-v4.png")]
         public void EveryControl_TakesItsOwnPicture_Whole(string shape, string resource)
         {
             string? name = GameNavigationDesign.Control(shape);

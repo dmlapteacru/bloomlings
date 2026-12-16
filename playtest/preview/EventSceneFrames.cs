@@ -80,7 +80,7 @@ namespace Bloomlings.Playtest.Preview
                                 Expect(app.Screen == Design.Screen.Album && app.AlbumIndex == index, "the album shows the event's scene " + (index + 1));
                                 Expect(Shows(p, open + " / " + levels.Length), "the bar counts " + open + " / " + levels.Length);
                                 Expect(!p.MissingSprites.Any(n => n.StartsWith(PainterBase.AlbumPrefix, StringComparison.Ordinal)), "every scene picture is embedded");
-                                Expect(!claimed || Shows(p, "Reward claimed"), "a claimed chest says so");
+                                Expect(!claimed || (app.Meta.Album.View(scene).RewardClaimed && p.Slots.Contains("ui.check.round")), "a claimed chest wears the check");
                             });
                     }
                 }

@@ -123,7 +123,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
   on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
   ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames; 450–452 the explainer over Slingshot+: three items in, everything shown, its taps, `--explainer-motion` writing its video's frames; 460–466 the offer looks: the whole picture in the orange frame, in the cream rim, without an outer card, each with one purchase and two, and the playtest's switch; 480–486 Sprig's Garden: Home's garden bubble, the first garden,
-  the mockup's garden mid-dig, no shovel left, a garden done, its explainer, the big last garden; 490–496 Bloom's Nectar: Home's nectar bubble, the first recipe, a recipe mid-guess, no drop left, a recipe brewed, its explainer, the last recipe; 500–506 Droplet Drop: Home's drip bubble, the page, drops falling, no drop left, a milestone reached, its explainer, further on, 507 the points' flight into the bar, 508 a drop's landing in the 50; `--droplet-motion` writes that flight's video frames and a close-up of a landing, its middle at a quarter speed) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
+  the mockup's garden mid-dig, no shovel left, a garden done, its explainer, the big last garden; 490–496 Bloom's Nectar: Home's nectar bubble, the first recipe, a recipe mid-guess, no drop left, a recipe brewed, its explainer, the last recipe; 500–506 Droplet Drop: Home's drip bubble, the page, drops falling, no drop left, a milestone reached, its explainer, further on, 507 the points' flight into the bar, 508 a drop's landing in the 50; `--droplet-motion` writes that flight's video frames and a close-up of a landing, its middle at a quarter speed; 520–524 the Scene Album's notebook and All Scenes) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
   last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
   slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
   from the asset slot registry. `DOTNET_TieredCompilation=0 dotnet run -c Release --project playtest/preview -- --perf`
@@ -499,7 +499,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   locked place before). Each scene is the owner's layered pack (`Art/Album/Resources/Album/<scene>-background.jpg` and
   cropped object PNGs, catalog `Meta/Album/Resources/AlbumCatalog.json` from `tools/album/import_scene_pack.py`); an
   object opens when the published round level holding its picture is won (`AlbumService`, engine-free: binding by picture
-  code, retroactive, scenes shown 30 levels ahead, opening on news / last viewed incomplete / nearest incomplete, the
+  code, retroactive, scenes shown 30 levels ahead, opening by the owner's order of 2026-12-16 (`OpeningIndex`: the first
+  scene with new pictures, a collected one whose reward waits, the one being collected, the last viewed), the
   one-time chest without a purchase confirmation, the save's optional `album` section with its own version). Since the
   owner's change of 2026-11-02 the medallions sit over a progress bar ("1 / 4" on it, the fill growing with the reveals)
   that runs into the scene chest (the owner's picture `Album/chest.png`, slot `ui.album.chest`): always in colour (the owner, 2026-11-02) while the scene
@@ -510,7 +511,17 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   test; the bottom sheet and its lift; colour return; snap; the bar, the chest's states and its tooltip); the playtest's
   `AlbumScreen` and Unity's `AlbumScreen` / `AlbumArt` reuse the header, the raised ‹ ›, the card frame, the primary
   button, the check ball, the groove, the green face and the alert badge (the menu's "!" while a reveal or reward is new).
-  Preview frames 271–276 (276 the chest's tooltip). The Collection is switched off,
+  Preview frames 271–276 (276 the chest's tooltip). Since the owner's notebook of 2026-12-16 («нужно поменять дизайн
+  альбома», pictures and mockup in `tools/album/source/notebook-2026-12-16/`, prepared by `tools/album/prepare_notebook.py`)
+  the full playtest's page is the kit's `AlbumNotebook`: the owner's notebook (its middle stretched, the rings laid on its
+  cover) with the scene's name and "i / N" over the scene with round corners, the medallions (a new picture's pulsing), the
+  bar and the chest; the owner's turn arrows over its sides (green where it turns, cream at its ends) with a red dot while
+  new pictures lie that way (`AlbumService.NewsBefore` / `NewsAfter`); at the header's right All Scenes' blue button with
+  the red count of new pictures (`NewCount`), opening All Scenes: every scene on cards two to a row (the scene in colour,
+  "n / 4" on a lime pill, "N NEW" on a red ribbon, a green line and the check or the waiting chest once collected and seen,
+  the owner's padlock on a scene past the window, `IsAvailable`), a tap opening the album on it; the book back to the page
+  (`control-scenes-v4.png`, `control-book-v4.png`; tokens `ui.album.pill`, `pill_line`, `done`); preview frames 520–524 on
+  an album of eight scenes made for them. Unity keeps the earlier card until it is ported. The Collection is switched off,
   not deleted (ballast, `product/OPEN_QUESTIONS.md`): its screens and data stay, wins still record its pictures.
 - The weekly mini-games (the owner, 2026-12-13; `product/plans/minigames-and-hero-rewards-2026-12-13.md`): four in turn,
   Tuesday to Friday. Twig's Slingshot is a playable prototype in the full playtest: Home has one slingshot bubble

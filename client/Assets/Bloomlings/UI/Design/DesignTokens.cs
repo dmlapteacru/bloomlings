@@ -266,6 +266,14 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba HeartWeekTipShadow = Rgba.FromHex("#7C2450");
 
             /// <summary>
+            /// The Scene Album's All Scenes (the owner's mockup of 2026-12-16): a card's count on a light lime pill in a darker
+            /// lime line, and the bright green line round a scene that is collected and seen.
+            /// </summary>
+            public static readonly Rgba AlbumPill = Rgba.FromHex("#D6EA84");
+            public static readonly Rgba AlbumPillLine = Rgba.FromHex("#A9C25E");
+            public static readonly Rgba AlbumDone = Rgba.FromHex("#4BCB1C");
+
+            /// <summary>
             /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
             /// 2026-12-15): a deep navy glass, a light sheen fading down from its top, in a soft white line.
             /// </summary>
@@ -587,6 +595,9 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.heartweek.tip_bottom"] = HeartWeekTipBottom,
                 ["ui.heartweek.tip_line"] = HeartWeekTipLine,
                 ["ui.heartweek.tip_shadow"] = HeartWeekTipShadow,
+                ["ui.album.pill"] = AlbumPill,
+                ["ui.album.pill_line"] = AlbumPillLine,
+                ["ui.album.done"] = AlbumDone,
                 ["ui.offer.glass_top"] = OfferGlassTop,
                 ["ui.offer.glass"] = OfferGlass,
                 ["ui.offer.glass_line"] = OfferGlassLine,

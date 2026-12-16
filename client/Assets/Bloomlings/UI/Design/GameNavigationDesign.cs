@@ -19,7 +19,9 @@ namespace Bloomlings.Client.UI.Design
         public static bool Owns(string name)=>name.StartsWith("navigation/game-",StringComparison.Ordinal);
         // The pause card's Restart and Home (the owner, 2026-12-16: "apply the new buttons"); Restart is the Leaderboard's Refresh too.
         public const string Restart="navigation/game-restart",HomeButton="navigation/game-home";
-        public static string? Control(string shape)=>shape switch {"ui.back"=>"navigation/game-control-0","ui.settings"=>"navigation/game-control-1","ui.pause"=>"navigation/game-control-2","ui.close"=>"navigation/game-control-3","ui.restart"=>Restart,"ui.home"=>HomeButton,_=>null};
+        /// <summary>The Scene Album's header buttons in the same look (the owner's mockup of 2026-12-16): All Scenes and back to the page.</summary>
+        public const string Scenes="navigation/game-scenes",Book="navigation/game-book";
+        public static string? Control(string shape)=>shape switch {"ui.back"=>"navigation/game-control-0","ui.settings"=>"navigation/game-control-1","ui.pause"=>"navigation/game-control-2","ui.close"=>"navigation/game-control-3","ui.restart"=>Restart,"ui.home"=>HomeButton,"ui.album.scenes"=>Scenes,"ui.album.book"=>Book,_=>null};
         public static string Speed(bool on)=>"navigation/game-control-"+(on ? "4" : "5");
         public static string Nav(NavPlace place,bool selected)=>"navigation/game-nav-"+(BottomNav.Order.IndexOfPlace(place)+(selected ? 5 : 0));
         public static string NameKey(NavPlace place)=>place switch {NavPlace.Shop=>"store.title",NavPlace.Home=>"pause.home",_=>BottomNav.Key(place)+".title"};
@@ -27,7 +29,7 @@ namespace Bloomlings.Client.UI.Design
         // The owner's buttons of 2026-12-14 ("change the buttons"): back, Settings and the Coins' plus, each its own picture; Pause,
         // fast forward off and on, Restart and Home in their look since the owner's word of 2026-12-16 ("the pause, restart, the
         // popup's settings and fast forward are still the old ones"; tools/navigation/controls_2026_12_16.py).
-        public static string? OwnControl(string name)=>name switch {"navigation/game-control-0"=>"control-back-v4","navigation/game-control-1"=>"control-settings-v4","navigation/game-control-2"=>"control-pause-v4","navigation/game-control-4"=>"speed-on-v4","navigation/game-control-5"=>"speed-off-v4",Restart=>"control-restart-v4",HomeButton=>"control-home-v4",_=>null};
+        public static string? OwnControl(string name)=>name switch {"navigation/game-control-0"=>"control-back-v4","navigation/game-control-1"=>"control-settings-v4","navigation/game-control-2"=>"control-pause-v4","navigation/game-control-4"=>"speed-on-v4","navigation/game-control-5"=>"speed-off-v4",Restart=>"control-restart-v4",HomeButton=>"control-home-v4",Scenes=>"control-scenes-v4",Book=>"control-book-v4",_=>null};
         public static bool OwnPicture(string name)=>name==Console||name==Selected||name==Plus||OwnControl(name)!=null;
         public static string Resource(string name)=>"navigation/"+(name==Console ? "wood-bar-v2" : name==Plus ? "plus-v3" : OwnControl(name)!=null ? OwnControl(name) : name==Selected ? "green-tile-v1" : name==PrimaryActionDesign.Play ? "play-reference-v4" : name==PrimaryActionDesign.Reward ? "reward-progress-v2" : name.StartsWith("navigation/game-primary",StringComparison.Ordinal) ? "primary-buttons-v1" : name==StoneWall ? "stone-wall-v1" : name.StartsWith("navigation/game-control-",StringComparison.Ordinal) ? "controls-v3" : name.StartsWith("navigation/game-nav-",StringComparison.Ordinal) ? "primary-nav-v3" : name.StartsWith("navigation/game-frame-",StringComparison.Ordinal) ? "profile-rims-v3" : "header-parts-v3")+".png";
         // The owner's Home mockup of 2026-12-14: the wooden pill (its round ends whole) and the green tile with leaves.
@@ -90,7 +92,7 @@ namespace Bloomlings.Client.UI.Design
             return prefix.TrimEnd()+"…";
         }
         public static Box ProfileBounds(Box avatar)=>avatar;
-        // A little to the left, so "2x" stands close to the chevrons (the owner, 2026-12-16: "they are far apart").
+        // A little to the left, so the 2x label stands close to the chevrons (the owner, 2026-12-16: they were far apart).
         public static Box SpeedLabel(Box button)=>ProfileGameDesign.In(button,.45f,.16f,.88f,.81f);
         private static int IndexOfPlace(this System.Collections.Generic.IReadOnlyList<NavPlace> places,NavPlace place){for(int i=0;i<places.Count;i++)if(places[i]==place)return i;return 2;}
     }

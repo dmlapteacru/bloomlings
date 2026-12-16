@@ -231,6 +231,8 @@ album.chest.petals,{0} Coins
 album.chest.booster,{0} {1}
 album.chest.count,×{0}
 album.chest.locked,Open every object to get it
+album.all_scenes,All Scenes
+album.new_count,{0} NEW
 album.scene.forest,Forest Glade
 album.scene.airmail,Air Mail Garden
 album.object.forest.owl,Owl

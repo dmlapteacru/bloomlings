@@ -37,19 +37,21 @@ namespace Bloomlings.Client.UI.Design
         Box StatusLine,
         Box SceneLine,
         float NavTop,
-        float TouchMin)
+        float TouchMin,
+        float MedallionShare = 0.088f,
+        float MedallionSideShare = 0.13f)
     {
-        /// <summary>The medallion row's middle, 0.088 W under the strip's top.</summary>
-        public float MedallionY => Strip.Top + (W * 0.088f);
+        /// <summary>The medallion row's middle, <see cref="MedallionShare"/> of W (0.088 W) under the strip's top.</summary>
+        public float MedallionY => Strip.Top + (W * MedallionShare);
 
         /// <summary>
-        /// Medallion <paramref name="index"/> of <paramref name="count"/>: a disc of up to 0.13 W in the strip's row left of
-        /// the chest, the discs evenly spaced.
+        /// Medallion <paramref name="index"/> of <paramref name="count"/>: a disc of up to <see cref="MedallionSideShare"/> of W
+        /// (0.13 W) in the strip's row left of the chest, the discs evenly spaced.
         /// </summary>
         public Box Medallion(int index, int count)
         {
             (float left, float cell) = MedallionColumns(count);
-            float side = Math.Min(W * 0.13f, cell - (W * 0.015f));
+            float side = Math.Min(W * MedallionSideShare, cell - (W * 0.015f));
             return Box.FromCenter(left + (cell * (index + 0.5f)), MedallionY, side, side);
         }
 

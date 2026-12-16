@@ -1701,7 +1701,7 @@ namespace Bloomlings.Playtest.Preview
                 return app;
             }
 
-            AlbumRegions Page(SkiaPainter p) => AlbumLook.Page(p.Width, p.Height, p.Insets, 853, 1844);
+            AlbumRegions Page(SkiaPainter p) => AlbumNotebook.Page(p.Width, p.Height, p.Insets, 853, 1844).Page;
 
             // Level 69: the forest scene (L1, L4, L7, L17) complete with its reward waiting, the Air Mail Garden at 1 / 4.
             DesignApp OnAirMail(SkiaPainter p, string data)
@@ -1713,7 +1713,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, NavTouch(p, app, NavPlace.Album));
                 Expect(app.Screen == Design.Screen.Album && app.AlbumIndex == 0, "the album opens on the forest scene, its reward waiting and its reveals new");
                 Run(app, p, 0.1f);
-                Expect(Shows(p, "Forest Glade") && Shows(p, "4 / 4") && Shows(p, "Scene 1 / 2"), "the forest scene is complete: the early wins count at once");
+                Expect(Shows(p, "Forest Glade") && Shows(p, "4 / 4") && Shows(p, "1 / 2"), "the forest scene is complete: the early wins count at once");
                 AlbumRegions r = Page(p);
                 Drag(p, r.Scene.CenterX + (r.W * .3f), r.Scene.CenterY, r.Scene.CenterX - (r.W * .3f), r.Scene.CenterY);
                 Expect(app.AlbumIndex == 1 && app.AlbumSheet == null, "a swipe to the left turns to the next scene and opens no sheet");
@@ -1730,14 +1730,17 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, r.Next);
                 Expect(app.AlbumIndex == 1, "no cycling at the last scene");
                 Run(app, p, 1.4f);
-                Expect(Shows(p, "Air Mail Garden") && Shows(p, "1 / 4") && Shows(p, "Scene 2 / 2"), "the Air Mail Garden at 1 / 4 (the windmill, L54)");
+                Expect(Shows(p, "Air Mail Garden") && Shows(p, "1 / 4") && Shows(p, "2 / 2"), "the Air Mail Garden at 1 / 4 (the windmill, L54)");
                 return app;
             }
 
             yield return new Fixture(271, "album-partial", "Scene Album: a scene at 1 / 4, its locked objects grey, the progress bar and the dimmed chest (spec 007)", (p, data) =>
             {
                 DesignApp app = OnAirMail(p, data);
-                Expect(p.Slots.Contains("ui.album.medallion") && p.Slots.Contains("ui.album.card") && p.Slots.Contains("ui.album.scene"), "the card and the medallions are drawn");
+                p.Slots.Clear();
+                Run(app, p, 0.1f);
+                Expect(p.Slots.Contains("ui.album.medallion") && p.Slots.Contains("ui.album.notebook") && p.Slots.Contains("ui.album.scene") && p.Slots.Contains("ui.album.arrow"), "the notebook, the scene, the arrows and the medallions are drawn");
+                Expect(!p.Slots.Contains("ui.album.dot") && !p.Slots.Contains("ui.album.counter"), "everything seen: no red dot and no count");
                 Expect(p.Slots.Contains("ui.album.progress") && p.Slots.Contains("ui.album.chest") && !p.Slots.Contains("ui.album.reward"), "the progress bar and the chest replace the reward strip");
                 Expect(!p.MissingSprites.Any(s => s.StartsWith(PainterBase.AlbumPrefix, StringComparison.Ordinal)), "every scene picture and the chest are embedded");
                 AlbumRegions r = Page(p);
@@ -1760,7 +1763,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.5f);
                 Tap(p, r.Next);
                 Run(app, p, 1.0f);
-                Expect(Shows(p, "1 / 4") && Shows(p, "Scene 2 / 2"), "back on the Air Mail Garden at 1 / 4");
+                Expect(Shows(p, "1 / 4") && Shows(p, "2 / 2"), "back on the Air Mail Garden at 1 / 4");
             });
 
             yield return new Fixture(272, "album-object-sheet", "Scene Album: a locked object's sheet (spec 007)", (p, data) =>
@@ -1815,7 +1818,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Album));
                 Run(app, p, 2.2f);
-                Expect(Shows(p, "4 / 4") && Shows(p, "Scene complete") && !Shows(p, "Claim") && !Shows(p, "+50"), "a complete scene: the full bar and \"Scene complete\", the old reward strip gone");
+                Expect(Shows(p, "4 / 4") && Shows(p, "1 / 2") && !Shows(p, "Scene complete") && !Shows(p, "Claim") && !Shows(p, "+50"), "a complete scene: the full bar, no caption, the old reward strip gone");
+                Expect(p.Slots.Contains("ui.album.dot") && p.Slots.Contains("ui.album.counter") && Shows(p, "1"), "the Air Mail Garden's new windmill: a red dot on the › and the count 1 on All Scenes");
                 Expect(p.Slots.Contains("ui.album.chest") && p.Slots.Contains("ui.album.progress") && !p.Slots.Contains("ui.album.reward"), "the chest at the full bar's end");
                 Expect(app.AlbumMoving, "the ready chest breathes and hops (the host keeps drawing frames)");
             });
@@ -1839,11 +1843,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Overlays.Count == 0, "no confirmation card opens for a gift");
                 Expect(app.Meta.Album.Claim(app.Meta.Album.Shown[0]) == null && app.Meta.Economy.Petals == before + 200, "the chest is claimed once");
                 Run(app, p, 0.3f);
-                Expect(app.AlbumTipOpen && Shows(p, "Reward claimed") && !Shows(p, "Claim"), "the tooltip stays and says the reward is claimed");
+                Expect(app.AlbumTipOpen && app.Meta.Album.View(app.Meta.Album.Shown[0]).RewardClaimed && !Shows(p, "Claim"), "the tooltip stays, its Claim gone");
                 p.Dispatch(r.Scene.CenterX, r.Ribbon.CenterY);
                 Expect(!app.AlbumTipOpen, "a tap outside closes it");
                 Run(app, p, 0.2f);
-                Expect(Shows(p, "Reward claimed"), "the strip says the reward is claimed");
+                Expect(!app.AlbumMoving || app.AlbumReveals.Ids.Count > 0, "the claimed chest is still");
                 app.GoHome();
                 app.Navigate(NavPlace.Album);
                 Expect(app.AlbumIndex == 1, "with the forest done, the album opens on the Air Mail Garden (its windmill newly opened)");
@@ -1856,7 +1860,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 Tap(p, Page(p).Previous);
                 Run(app, p, 0.6f);
-                Expect(Shows(p, "Reward claimed") && Shows(p, "Forest Glade") && !app.AlbumMoving, "the claimed scene stays to look at, its chest still");
+                Expect(Shows(p, "Forest Glade") && p.Slots.Contains("ui.check.round") && !app.AlbumMoving, "the claimed scene stays to look at, its chest still with the check");
             });
 
             yield return new Fixture(275, "album-locked", "Scene Album: the locked menu place before L27 (spec 007)", (p, data) =>

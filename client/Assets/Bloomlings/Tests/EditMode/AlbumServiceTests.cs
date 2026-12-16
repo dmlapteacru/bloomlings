@@ -183,27 +183,80 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheAlbumOpens_OnNews_ThenTheLastViewedIncomplete_ThenTheNearestIncomplete()
+        public void TheAlbumOpens_OnNewPictures_ThenAWaitingReward_ThenTheCurrentIncomplete()
         {
             AlbumService album = Service(out PlayerSave save, out EconomyService economy, out ProgressionService progression);
             progression.FastForward(68);
             AlbumScene forest = album.Catalog.Find("forest")!;
             AlbumScene airmail = album.Catalog.Find("airmail")!;
-            Assert.That(album.OpeningIndex(), Is.EqualTo(0), "the forest's reward waits and its reveals are new");
+            Assert.That(album.OpeningIndex(), Is.EqualTo(0), "the forest's four pictures are new");
             album.Viewed(forest);
-            Assert.That(album.OpeningIndex(), Is.EqualTo(0), "seen, but its reward still waits");
-            album.Claim(forest);
-            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "the airmail's windmill is a new reveal");
+            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "the airmail's windmill is new: new pictures come before the forest's waiting reward");
             album.Viewed(airmail);
-            Assert.That(album.HasNews, Is.False);
+            Assert.That(album.OpeningIndex(), Is.EqualTo(0), "no new pictures: the complete forest's reward waits");
+            album.Claim(forest);
             album.Viewed(forest);
-            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "the last viewed (the forest) is complete: the nearest incomplete");
+            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "nothing new, nothing waiting: the incomplete airmail, though the forest was viewed last");
             progression.FastForward(76);
-            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "the airship's and the fox's reveals are new");
+            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "the airship's and the fox's pictures are new");
             Assert.That(album.NewReveals(airmail), Is.EqualTo(new[] { "airship", "fox" }));
             album.Viewed(airmail);
             Assert.That(album.NewReveals(airmail), Is.Empty);
             Assert.That(save.Album.LastViewed, Is.EqualTo("airmail"));
+        }
+
+        [Test]
+        public void TheCurrentIncomplete_IsTheSceneWhoseNextObjectOpensSoonest_AndAFullAlbumOpensOnTheLastViewed()
+        {
+            // Scene a: Levels 5, 6, 40; scene b: 10, 11, 12; scene c: 20, 21, 22.
+            var catalog = new AlbumCatalog(new[] { Scene("a", 5, 40), Scene("b", 10), Scene("c", 20) });
+            AlbumService album = Service(out PlayerSave save, out _, out _, catalog, AlbumService.PictureLevels(catalog, null));
+            save.Progression.HighestCompletedLevel = 21;
+            save.Unlocks.Flags[AlbumService.UnlockId] = true;
+            SeeAll(album);
+            Assert.That(album.View(catalog.Scenes[1]).Complete, Is.True);
+            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "b's reward waits");
+            album.Claim(catalog.Scenes[1]);
+            Assert.That(album.OpeningIndex(), Is.EqualTo(2), "c's last object (Level 22) opens before a's (Level 40)");
+            save.Progression.HighestCompletedLevel = 22;
+            SeeAll(album);
+            album.Claim(catalog.Scenes[2]);
+            Assert.That(album.OpeningIndex(), Is.EqualTo(0), "a is the only incomplete scene");
+            save.Progression.HighestCompletedLevel = 40;
+            SeeAll(album);
+            album.Claim(catalog.Scenes[0]);
+            album.Viewed(catalog.Scenes[1]);
+            Assert.That(album.OpeningIndex(), Is.EqualTo(1), "every scene complete: the one viewed last");
+        }
+
+        [Test]
+        public void TheNewPictures_AreCounted_AndFoundOnEitherSideOfAPage_AndLockedScenesAreListed()
+        {
+            var catalog = new AlbumCatalog(new[] { Scene("a", 5), Scene("b", 10), Scene("c", 20), Scene("d", 200) });
+            AlbumService album = Service(out PlayerSave save, out _, out _, catalog, AlbumService.PictureLevels(catalog, null));
+            save.Progression.HighestCompletedLevel = 21;
+            Assert.That(album.NewCount, Is.Zero, "before L27 the album is closed");
+            save.Unlocks.Flags[AlbumService.UnlockId] = true;
+            Assert.That(album.All.Select(s => s.Id), Is.EqualTo(new[] { "a", "b", "c", "d" }), "All Scenes lists every scene");
+            Assert.That(album.Shown.Count, Is.EqualTo(3));
+            Assert.That(album.IsAvailable(2) && !album.IsAvailable(3) && !album.IsAvailable(-1), Is.True, "d lies past the window: locked");
+            Assert.That(album.NewCount, Is.EqualTo(3 + 3 + 2), "a's and b's three, c's two (Levels 20, 21)");
+            Assert.That(album.View(catalog.Scenes[2]).NewCount, Is.EqualTo(2));
+            album.Viewed(catalog.Scenes[1]);
+            Assert.That(album.NewCount, Is.EqualTo(5));
+            Assert.That(album.NewsBefore(1) && album.NewsAfter(1), Is.True, "news on both sides of b");
+            Assert.That(album.NewsBefore(0), Is.False, "nothing before the first page");
+            album.Viewed(catalog.Scenes[2]);
+            Assert.That(album.NewsAfter(1), Is.False, "c seen: nothing after b (d is locked)");
+            Assert.That(album.NewsBefore(2), Is.True, "a's pictures still new");
+        }
+
+        private static void SeeAll(AlbumService album)
+        {
+            foreach (AlbumScene scene in album.Shown)
+            {
+                album.Viewed(scene);
+            }
         }
 
         [Test]
@@ -405,11 +458,11 @@ namespace Bloomlings.Client.Tests
             Assert.That(File.Exists(chest), Is.True, "the owner's chest picture is in the album's folder");
         }
 
-        private static AlbumScene Scene(string id, int level) => new AlbumScene(id, "album.scene." + id, 10, 20, id + "-background", new[]
+        private static AlbumScene Scene(string id, int level, int? last = null) => new AlbumScene(id, "album.scene." + id, 10, 20, id + "-background", new[]
         {
             new AlbumObject("a", "t", "P" + (level * 3).ToString("0000"), level, id + "-a", 0, 0, 1, 1),
             new AlbumObject("b", "t", "P" + ((level * 3) + 1).ToString("0000"), level + 1, id + "-b", 0, 0, 1, 1),
-            new AlbumObject("c", "t", "P" + ((level * 3) + 2).ToString("0000"), level + 2, id + "-c", 0, 0, 1, 1),
+            new AlbumObject("c", "t", "P" + ((level * 3) + 2).ToString("0000"), last ?? (level + 2), id + "-c", 0, 0, 1, 1),
         });
 
         private static AlbumService Service(out PlayerSave save, out EconomyService economy, out ProgressionService progression, AlbumCatalog? catalog = null, Func<string, int?>? levels = null, IRemoteConfigService? config = null)

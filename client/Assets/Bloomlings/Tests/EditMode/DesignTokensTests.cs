@@ -22,8 +22,10 @@ namespace Bloomlings.Client.Tests
             // request of 2026-12-15), and the 11 colors of the offer looks (ui.offer.glass*, ui.offer.rim_*, ui.offer.logo_*;
             // the owner's word of 2026-12-15), and the 7 colors of Sprig's Garden's gems (minigame.garden.gem.*; the owner's
             // mockup of 2026-12-15), and the 4 colors of Heart Week's soft tooltip (ui.heartweek.tip_*; the owner's word of
-            // 2026-12-15).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(232));
+            // 2026-12-15), and the 5 colors of Bloom's Nectar's marks and places (minigame.nectar.*; the owner's mockup of
+            // 2026-12-16), and the 3 colors of the Scene Album's All Scenes (ui.album.pill, ui.album.pill_line, ui.album.done;
+            // the owner's mockup of 2026-12-16).
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(235));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);
