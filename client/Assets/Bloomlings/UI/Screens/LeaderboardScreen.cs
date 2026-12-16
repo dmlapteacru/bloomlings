@@ -16,6 +16,9 @@ namespace Bloomlings.Client.UI.Screens
     /// <summary>Winners' podium, scrollable neighbour board and fixed personal row. Every portrait uses its saved cosmetics.</summary>
     public sealed class LeaderboardScreen : MonoBehaviour
     {
+        /// <summary>The asset slot of the podium and the ranking planks: Unity's page until it is ported to the owner's look of 2026-12-16.</summary>
+        public const string Slot = "ui.leaderboard.illustrations";
+
         private GameObject _root=null!;
         private RectTransform _body=null!,_viewport=null!,_content=null!;
         private ScrollRect _scroll=null!;
