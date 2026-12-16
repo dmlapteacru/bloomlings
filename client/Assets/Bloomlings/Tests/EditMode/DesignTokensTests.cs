@@ -23,7 +23,7 @@ namespace Bloomlings.Client.Tests
             // the owner's word of 2026-12-15), and the 7 colors of Sprig's Garden's gems (minigame.garden.gem.*; the owner's
             // mockup of 2026-12-15), and the 4 colors of Heart Week's soft tooltip (ui.heartweek.tip_*; the owner's word of
             // 2026-12-15).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(227));
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(232));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

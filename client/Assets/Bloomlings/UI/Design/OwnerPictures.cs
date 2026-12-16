@@ -180,6 +180,33 @@ namespace Bloomlings.Client.UI.Design
         public const string GardenCard = "garden-card";
 
         /// <summary>
+        /// Bloom's Nectar's pictures (the owner's of 2026-12-16, prepared by <c>tools/bloom-nectar/prepare_nectar.py</c>), in the
+        /// Decor folder: the page's background (an opaque JPEG, its extension named by <see cref="NectarBackgroundFile"/>), the
+        /// logo, the jar of nectar over the board, the board's wooden frame round its cream panel (a 9-slice,
+        /// <see cref="BloomNectarLook"/>), the tray's wooden plank, the Home bubble's bottle and the twelve ingredients
+        /// (<see cref="NectarIngredientPicture"/>). The drawn stand-ins show while one is missing.
+        /// </summary>
+        public const string NectarBackground = "nectar-background";
+
+        public const string NectarBackgroundFile = NectarBackground + ".jpg";
+
+        public const string NectarLogo = "nectar-logo";
+
+        public const string NectarJar = "nectar-jar";
+
+        public const string NectarFrame = "nectar-frame";
+
+        public const string NectarTray = "nectar-tray";
+
+        public const string NectarBubble = "bubble-nectar";
+
+        /// <summary>An ingredient's picture: <c>nectar-hibiscus</c>, <c>nectar-blueberries</c>, …</summary>
+        public static string NectarIngredientPicture(Bloomlings.Client.Meta.MiniGames.NectarIngredient kind) =>
+            NectarIngredientPrefix + kind.ToString().ToLowerInvariant();
+
+        public const string NectarIngredientPrefix = "nectar-ingredient-";
+
+        /// <summary>
         /// The owner's four tables with their tablecloths (2026-12-14), fitted to the physics table by
         /// <c>tools/slingshot-skins/prepare_scene.py</c>, in the Decor folder: <c>slingshot-table-yellow</c>, <c>-red</c>,
         /// <c>-pink</c> and <c>-blue</c> (<see cref="SlingshotScenePictures.Tables"/>). The drawn table stands in while one is missing.
@@ -289,6 +316,13 @@ namespace Bloomlings.Client.UI.Design
             GardenBubble => "ui.home.bubble.garden",
             GardenShovel => "ui.minigame.garden.tool.shovel",
             GardenCard => "ui.minigame.garden.card",
+            NectarBackground => "ui.minigame.nectar.ground",
+            NectarLogo => "ui.minigame.nectar.logo",
+            NectarJar => "ui.minigame.nectar.jar",
+            NectarFrame => "ui.minigame.nectar.frame",
+            NectarTray => "ui.minigame.nectar.tray",
+            NectarBubble => "ui.home.bubble.nectar",
+            _ when picture.StartsWith(NectarIngredientPrefix, System.StringComparison.Ordinal) => "ui.minigame.nectar.ingredient",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };

@@ -281,6 +281,13 @@ drawn garden, the drawn table or the wooden title sign shows.
 | K6 | `garden-shovel.png` | 384 × 385 | the shovel's icon: a trowel with a blue blade and an orange handle, on its card at the page's bottom | `ui.minigame.garden.tool.shovel` |
 | K7 | `garden-card.png` | 1093 × 1356 | the cards under the shovel and each shape of the Find: panel: the offers' orange frame without its corner flowers (a 9-slice as the popups') | `ui.minigame.garden.card` |
 | K5 | `bubble-garden.png` | 512 × 406 | a garden bed with a sprout and a trowel: Home's garden bubble | `ui.home.bubble.garden` |
+| N1 | `nectar-background.jpg` | 941 × 1672, JPEG | Bloom's Nectar: a market garden with a blossoming tree, an awning, a windmill, honey and berries over a stone floor, covering the page | `ui.minigame.nectar.ground` |
+| N2 | `nectar-logo.png` | 768 × 298 | "Bloom's Nectar" on a wooden sign: the page's title | `ui.minigame.nectar.logo` |
+| N3 | `nectar-jar.png` | 512 × 515 | the jar of pink nectar standing on the board's frame, hopping and sparkling once a recipe is guessed | `ui.minigame.nectar.jar` |
+| N4 | `nectar-frame.png` | 1024 × 1393 | the board's wooden frame with leaves round a cream panel, drawn as a 9-slice round the places | `ui.minigame.nectar.frame` |
+| N5 | `nectar-tray.png` | 1024 × 210 | the ingredients' tray: a wooden plank drawn as a 9-slice by its rounded ends | `ui.minigame.nectar.tray` |
+| N6 | `bubble-nectar.png` | 512 × 455 | a corked bottle of pink nectar with a hibiscus: Home's nectar bubble and the drops beside Mix | `ui.home.bubble.nectar` |
+| N7 | `nectar-ingredient-*.png` (12) | 256 × 256 each | the ingredients: hibiscus, blueberries, lemon, honeycomb, mint, raspberry, lavender, daisy, coconut, ginger, pomegranate, vanilla | `ui.minigame.nectar.ingredient` |
 | J8 | `slingshot-acorn-sack.png` | 512 × 493 | a burlap sack full of acorns (the owner's picture of 2026-12-15, `tools/slingshot-skins/prepare_sack.py`): the acorns left, by the slingshot's right with their count written over the acorn on its front; the drawn pyramid of acorns stands in | `ui.minigame.acorns` |
 | J7 | `twig-sling.00.png` and `twig-sling.json` | 1120 × 1200 | Twig seen from behind holding his slingshot up (the owner's still of 2026-12-15, `tools/slingshot-skins/prepare_twig.py`): stands round the slingshot on the page's bottom, pulled back a little for each shot; the owner's frames `twig-sling.NN.png` replace it | `ui.minigame.twig` |
 

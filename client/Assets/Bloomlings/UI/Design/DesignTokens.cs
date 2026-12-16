@@ -138,6 +138,17 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba GardenGemZ = Rgba.FromHex("#4CC94A");
 
             /// <summary>
+            /// Bloom's Nectar's places (the owner's mockup of 2026-12-16, as Wordle's): green, the ingredient in its place;
+            /// yellow, in the recipe elsewhere; grey, not in it; the empty place's cream well, and the jar's pink glow:
+            /// <c>minigame.nectar.*</c>.
+            /// </summary>
+            public static readonly Rgba NectarRight = Rgba.FromHex("#6CC93A");
+            public static readonly Rgba NectarElsewhere = Rgba.FromHex("#FFC928");
+            public static readonly Rgba NectarAbsent = Rgba.FromHex("#C8C2BA");
+            public static readonly Rgba NectarWell = Rgba.FromHex("#F2DEC2");
+            public static readonly Rgba NectarGlow = Rgba.FromHex("#FF8ED4");
+
+            /// <summary>
             /// Home's floating buttons (the owner, 2026-10-31, as the reference game's): the round badge's one colour, a quiet
             /// sage of the garden's leaves, so the badge belongs to the scene as the reference's do ("too contrasting, more
             /// neutral", then the owner's choice 2 of five; it was #3F86D8).
@@ -624,6 +635,11 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.garden.gem.j"] = GardenGemJ,
                 ["minigame.garden.gem.s"] = GardenGemS,
                 ["minigame.garden.gem.z"] = GardenGemZ,
+                ["minigame.nectar.right"] = NectarRight,
+                ["minigame.nectar.elsewhere"] = NectarElsewhere,
+                ["minigame.nectar.absent"] = NectarAbsent,
+                ["minigame.nectar.well"] = NectarWell,
+                ["minigame.nectar.glow"] = NectarGlow,
                 ["garden.label_fill_top"] = GardenLabelFillTop,
                 ["garden.label_fill_bottom"] = GardenLabelFillBottom,
                 ["garden.label_plain"] = GardenLabelPlain,

@@ -123,6 +123,7 @@ namespace Bloomlings.Client.UI.Design
                 "daily" => 2,
                 "minigame:slingshot" => 4,
                 "minigame:garden" => 5,
+                "minigame:nectar" => 6,
                 "offer" => 6,
                 _ => new[] { 0, 5, 3, 6, 2, 4 }[index % 6],
             };
