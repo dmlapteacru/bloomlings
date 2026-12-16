@@ -60,7 +60,7 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsCheckpoints bar = app.SlingshotPhysics.Checkpoints;
                 Expect(Math.Abs(Offset(app) - first) < 1e-4f, "the bar's window starts at checkpoint " + (first + 1) + " (" + Offset(app) + ")");
                 int[] shown = Enumerable.Range(0, bar.Steps).Where(k => bar.Opacity(k, first) > 0.99f).ToArray();
-                Expect(shown.SequenceEqual(Enumerable.Range(first, SlingshotPhysicsCheckpoints.Window)), "three checkpoints show between the bar's start and the chest: " + string.Join(", ", shown));
+                Expect(shown.SequenceEqual(Enumerable.Range(first, SlingshotPhysicsCheckpoints.Window)), "two checkpoints show between the bar's start and the chest: " + string.Join(", ", shown));
                 foreach (int k in shown)
                 {
                     string? booster = bar.All[k].Booster;

@@ -66,7 +66,8 @@ namespace Bloomlings.Playtest.Preview
                     Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's " + picture + " when the build carries it");
                 }
 
-                Expect(Shows(p, PlaytestText.F("minigame.droplet.points", 0, DropletBoard.Milestones[0])), "0 / 100 on the bar's plaque");
+                Expect(Shows(p, PlaytestText.F("minigame.stage", 1, DropletBoard.Milestones.Count)), "Stage 1/6 on the bar's plaque");
+                Expect(Shows(p, PlaytestText.F("minigame.droplet.left", DropletBoard.Milestones[0])), "the 100 points to drop on the bar");
                 Expect(p.Slots.Contains("ui.progress.plaque"), "one bar, its count on its plaque");
                 Expect(DropletBoard.PotPoints.All(v => Shows(p, PlaytestText.F("minigame.droplet.value", v))), "the pots' points");
                 Expect(Shows(p, PlaytestText.F("minigame.droplet.count", DropletDropGame.StartDrops)), "the drops' count");

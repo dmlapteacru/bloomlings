@@ -622,7 +622,8 @@ minigame.nectar.explain.marks,"Green: in its place. Yellow:|in the recipe elsewh
 minigame.nectar.explain.mix,"Tap *ingredients*, then *Mix!*|one ^drop^ a mix"
 minigame.droplet.title,Droplet Drop
 minigame.droplet.bubble,Drops
-minigame.droplet.points,{0} / {1}
+minigame.droplet.left,{0}
+minigame.stage,Stage {0}/{1}
 minigame.droplet.count,{0}
 minigame.droplet.value,{0}
 minigame.droplet.gain,+{0}

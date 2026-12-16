@@ -42,8 +42,8 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public sealed class SlingshotPhysicsCheckpoints
     {
-        /// <summary>The checkpoints shown at a time between the bar's start and the chest.</summary>
-        public const int Window = 3;
+        /// <summary>The checkpoints shown at a time between the bar's start and the chest: the game's two (<see cref="CheckpointTrack.DefaultWindow"/>).</summary>
+        public const int Window = CheckpointTrack.DefaultWindow;
 
         /// <summary>The scroll after the next table comes on: its wait, then how long it takes (eased in and out).</summary>
         public const float ScrollDelay = 0.35f, ScrollSeconds = CheckpointTrack.ScrollSeconds;

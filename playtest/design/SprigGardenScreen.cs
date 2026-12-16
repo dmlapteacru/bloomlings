@@ -27,6 +27,9 @@ namespace Bloomlings.Playtest.Design
 
         public float ClearedAt { get; private set; } = -1f;
 
+        /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>, the owner's word of 2026-12-16: the filling animated).</summary>
+        public ProgressMotion Fill { get; } = new ProgressMotion();
+
         public float EmptyAt { get; set; } = -1f;
 
         /// <summary>When dig <paramref name="order"/> showed (the page's clock).</summary>
@@ -206,13 +209,14 @@ namespace Bloomlings.Playtest.Design
             var state = new ProgressBarState
             {
                 Track = bar.Track,
-                Label = ProgressLabel.None,
-                Progress = stage + found,
+                Label = ProgressLabel.Plaque,
+                Text = SlingshotPhysicsScreen.StageText(stage, bar.Count),
+                Progress = s.Fill.Shown(stage + found, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
-                SinceReached = game.StageCleared && s.ClearedAt >= 0f ? now - s.ClearedAt : -1f,
+                SinceReached = game.StageCleared ? s.Fill.SinceReached(stage + 1, now) : -1f,
             };
             p.Mark("ui.minigame.garden.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, SlingshotPhysicsCheckpoints.Reached(k, stage, game.StageCleared)));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.garden.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
         }
 
         /// <summary>The "Find:" panel: the garden's shapes, each on its card (<see cref="Card"/>) with its count, checked and faded once found.</summary>
@@ -656,7 +660,7 @@ namespace Bloomlings.Playtest.Design
             var find = new ExplainItem(PlaytestText.T("minigame.garden.explain.find")) { CaptionUnits = 48f };
             (_, float findLine, Box findBlock) = Explainers.Caption(p, find);
             find.At(safe.CenterX, r.Find.Bottom + p.U(110f) + findLine)
-                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
+                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 8f, (r.Bar.Height / 2f / u) + 8f)
                 .Spot(r.Find, 8f, (r.Find.Height * 0.22f / u) + 8f)
                 .ArrowTo(r.Find, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
             ex.Items.Add(find);

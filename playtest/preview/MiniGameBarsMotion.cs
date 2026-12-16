@@ -1,0 +1,141 @@
+using System;
+using System.IO;
+using System.Linq;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.UI.Design;
+using Bloomlings.Content.Packs;
+using Bloomlings.Playtest.Design;
+using SkiaSharp;
+
+namespace Bloomlings.Playtest.Preview
+{
+    public static partial class Fixtures
+    {
+        /// <summary>
+        /// The mini-games' bars on video (<c>--bars-motion</c>, 19.5×9 at 30 frames a second, written at half size; the owner's
+        /// word of 2026-12-16: "Stage n/y on every bar, two goals instead of three, the filling animated everywhere"): Sprig's
+        /// Garden dug shape by shape, its fill running at each find and onto the checkpoint, its pop and check, Next and the
+        /// window's scroll; Bloom's Nectar mixed twice, the fill running with the right ingredients and onto the checkpoint;
+        /// Droplet Drop's points left counting down on the bar; Slingshot+'s fill running as things fall off the table.
+        /// </summary>
+        public static void BarsMotion(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "bars-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            int n = 0;
+            void Film(float seconds)
+            {
+                for (int i = 0; i < (int)Math.Round(seconds / Frame); i++)
+                {
+                    Run(app, p, Frame);
+                    using SKImage frame = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(frame);
+                    using SKBitmap half = full.Resize(new SKImageInfo((int)(p.Width / 2f), (int)(p.Height / 2f)), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            void Open(Action open)
+            {
+                CloseAll(app);
+                RunTo(app, p, 1.5f);
+                open();
+                Run(app, p, 0.3f);
+            }
+
+            // Sprig's Garden: each shape dug out, then Next.
+            Open(app.OpenGarden);
+            SprigGardenSession garden = app.Garden;
+            garden.Game.AddShovels(30);
+            Film(0.5f);
+            foreach (GardenShape shape in garden.Game.Shapes.ToArray())
+            {
+                SprigGardenRegions gr = SprigGardenLook.Page(safe, p.U(1f), garden.Game.Width, garden.Game.Height, garden.Game.FitColumns, garden.Game.FitRows);
+                foreach ((int x, int y) in shape.Cells)
+                {
+                    Tap(p, SprigGardenLook.Cell(gr, x, y));
+                    Film(0.18f);
+                }
+
+                Film(0.9f);
+            }
+
+            Film(SprigGardenLook.ClearedDelay + 0.6f);
+            Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
+            Film(1.6f);
+
+            // Bloom's Nectar: a mix with the ingredients turned round, then the recipe, then Next.
+            Open(app.OpenNectar);
+            BloomNectarSession nectar = app.Nectar;
+            nectar.Game.AddDrops(4);
+            Film(0.4f);
+            void Mix(NectarIngredient[] row)
+            {
+                BloomNectarRegions nr = BloomNectarScreen.Regions(p, nectar.Game);
+                foreach (NectarIngredient kind in row)
+                {
+                    Tap(p, nr.TrayHits[nectar.Game.Kinds.ToList().IndexOf(kind) + 1]);
+                    Film(0.12f);
+                }
+
+                Tap(p, nr.Mix);
+                Film(BloomNectarLook.RevealSeconds(nectar.Game.Slots) + 0.9f);
+            }
+
+            NectarIngredient[] secret = nectar.Game.SecretRecipe.ToArray();
+            NectarIngredient[] turned = secret.Skip(1).Concat(secret.Take(1)).ToArray();
+            turned[0] = secret[0];
+            Mix(turned);
+            Mix(secret);
+            Film(BloomNectarLook.BrewedDelay + 0.4f);
+            Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
+            Film(1.6f);
+
+            // Droplet Drop: two drops, their points counted on the bar and the number going down.
+            Open(app.OpenDroplet);
+            app.Droplet.Game.AddDrops(4);
+            DropletDropRegions dr = DropletDropScreen.Regions(p);
+            Film(0.4f);
+            Tap(p, dr.StartHits[3]);
+            Film(0.6f);
+            Tap(p, dr.StartHits[2]);
+            Film(0.6f);
+            Tap(p, dr.StartHits[3]);
+            Film(DropletDropLook.CreditedAfter + 0.6f);
+
+            // Slingshot+: three shots, the fill running as things leave the table.
+            Open(app.OpenSlingshotPhysics);
+            SlingshotPhysicsGame sling = app.SlingshotPhysics.Game;
+            SlingshotRegions sr = SlingshotPhysicsLook.Page(safe, p.U(1f));
+            sling.AddAcorns(3);
+            Film(0.4f);
+            for (int shot = 0; shot < 3 && sling.Items.Count > 0; shot++)
+            {
+                (float u, float v) = SlingshotPhysicsBot.Simple(sling);
+                (float sx, float sy) = SlingshotPhysicsLook.ToScreen(sr, u, v);
+                Tap(p, Box.FromCenter(sx, sy, 2f, 2f));
+                for (int f = 0; f < 240 && (sling.Busy || app.SlingshotPhysics.WindUp.Winding); f++)
+                {
+                    Film(Frame);
+                }
+
+                Film(0.8f);
+            }
+        }
+    }
+}

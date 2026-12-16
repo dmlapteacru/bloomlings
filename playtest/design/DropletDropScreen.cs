@@ -257,8 +257,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The bar's state <paramref name="now"/>: the window on the milestone whose card is next, the fill with the counted points
-        /// toward it (full while its card waits), the points and the milestone on its plaque ("132 / 200", the mockup's, one bar
-        /// since the owner's word of 2026-12-16), the reached checkpoint's pop.
+        /// toward it (full while its card waits), the stage on its plaque ("Stage 2/6"; the points left to the milestone stand on
+        /// the bar, <see cref="PointsLeft"/>; the owner's word of 2026-12-16), the reached checkpoint's pop.
         /// </summary>
         public static ProgressBarState BarState(DropletDropSession s, float now)
         {
@@ -282,7 +282,7 @@ namespace Bloomlings.Playtest.Design
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
-                Text = PlaytestText.F("minigame.droplet.points", (int)Math.Floor(shown + 1e-3f), DropletBoard.Milestones[k]),
+                Text = SlingshotPhysicsScreen.StageText(k, count),
                 Progress = progress,
                 Offset = bar.Offset(k, now - s.StageAt),
                 SinceReached = reached ? now - s.ReachedAt(s.Acknowledged) : -1f,
@@ -307,7 +307,63 @@ namespace Bloomlings.Playtest.Design
             int k = Math.Min(s.Acknowledged, DropletBoard.Milestones.Count - 1);
             bool reached = s.ShownStage(now) > s.Acknowledged;
             p.Mark("ui.minigame.droplet.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], box, SlingshotPhysicsCheckpoints.Reached(cp, k, reached)));
+            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.droplet.progress", (pp, cp, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[cp], box, SlingshotPhysicsCheckpoints.Reached(cp, k, reached)));
+            int left = PointsLeft(s, now);
+            if (left >= 0)
+            {
+                BarCount(p, parts, left, CountBump(s, now));
+            }
+        }
+
+        /// <summary>
+        /// The points still to drop for the milestone on <paramref name="now"/> (the owner's word of 2026-12-16: "the drops on the
+        /// bar itself, one number that just goes down"): the milestone less the points counted, 0 while its card waits; −1 once
+        /// every milestone is reached.
+        /// </summary>
+        public static int PointsLeft(DropletDropSession s, float now)
+        {
+            int count = DropletBoard.Milestones.Count;
+            if (s.Acknowledged >= count)
+            {
+                return -1;
+            }
+
+            int next = DropletBoard.Milestones[s.Acknowledged];
+            return Math.Max(0, next - (int)Math.Floor(s.ShownPoints(now) + 1e-3f));
+        }
+
+        /// <summary>The count's bump while points land on the bar: up and back over the count's run (1 when none is counting).</summary>
+        private static float CountBump(DropletDropSession s, float now)
+        {
+            float bump = 1f;
+            for (int i = 0; i < s.Game.Runs.Count; i++)
+            {
+                float t = (now - s.LandedAt(i) - DropletDropLook.ArriveAfter) / DropletDropLook.CountSeconds;
+                if (t > 0f && t < 1f)
+                {
+                    bump = Math.Max(bump, 1f + (DropletDropLook.CountBump * (float)Math.Sin(t * Math.PI)));
+                }
+            }
+
+            return bump;
+        }
+
+        /// <summary>
+        /// The points left on the bar: the owner's drop and the number in the bar's letters, at the middle of the window between
+        /// its two checkpoints, bumping while points land.
+        /// </summary>
+        private static void BarCount(IPainter p, ProgressBarParts parts, int left, float bump)
+        {
+            Box channel = parts.Channel;
+            string text = PlaytestText.F("minigame.droplet.left", left);
+            float scale = channel.Height * ProgressBarLook.OnBarText / p.U(NavigationSkin.Balance.Size);
+            float textW = p.MeasureText(text, NavigationSkin.Balance, scale);
+            float dropH = channel.Height * DropletDropLook.BarDropShare, dropW = dropH * DropletDropLook.DropAspect, gap = channel.Height * 0.12f;
+            float cx = parts.X(0.5f), left0 = cx - ((dropW + gap + textW) / 2f);
+            p.PushTransform(0f, 0f, bump, cx, channel.CenterY);
+            DrawDrop(p, Box.FromCenter(left0 + (dropW / 2f), channel.CenterY, dropW, dropH), 0f);
+            ProgressBars.OnBar(p, channel, left0 + dropW + gap + (textW / 2f), textW * 1.2f, text);
+            p.PopTransform();
         }
 
         /// <summary>

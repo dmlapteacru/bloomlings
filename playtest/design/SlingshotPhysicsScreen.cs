@@ -31,6 +31,9 @@ namespace Bloomlings.Playtest.Design
 
         public float ReachedAt { get; set; } = -1f;
 
+        /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>, the owner's word of 2026-12-16: the filling animated).</summary>
+        public ProgressMotion Fill { get; } = new ProgressMotion();
+
         /// <summary>The renderer of the scene's volumes, kept for the page (its lists are reused frame to frame).</summary>
         public VolumeRenderer Renderer { get; } = SlingshotPhysicsVolumeArt.NewRenderer();
 
@@ -319,7 +322,7 @@ namespace Bloomlings.Playtest.Design
             (_, float rowLine, Box barBlock) = Explainers.Caption(p, bar);
             float rowY = r.Test.Bottom + p.U(30f) + rowLine;
             bar.At(safe.Right - p.U(ExplainerLook.MarginUnits) - (barBlock.Width / 2f), rowY)
-                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
+                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 8f, (r.Bar.Height / 2f / u) + 8f)
                 .ArrowTo(parts.Final, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f, 0.35f);
             ex.Items.Add(bar);
             Box acornsBlock = Explainers.Caption(p, acorns).Block;
@@ -423,14 +426,22 @@ namespace Bloomlings.Playtest.Design
             var state = new ProgressBarState
             {
                 Track = bar.Track,
-                Label = ProgressLabel.None,
-                Progress = game.Stage + table,
+                Label = ProgressLabel.Plaque,
+                Text = StageText(game.Stage, bar.Count),
+                Progress = s.Fill.Shown(game.Stage + table, now),
                 Offset = bar.Offset(game.Stage, now - s.StageAt),
-                SinceReached = game.StageCleared ? now - s.ReachedAt : -1f,
+                SinceReached = game.StageCleared ? s.Fill.SinceReached(game.Stage + 1, now) : -1f,
             };
             p.Mark("ui.minigame.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, SlingshotPhysicsCheckpoints.Reached(k, game.Stage, game.StageCleared)));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, k < state.Reached));
         }
+
+        /// <summary>
+        /// The stage on, on the bar's plaque ("Stage 2/6"; the owner's word of 2026-12-16: "the plaque stage n/y is missing, to
+        /// know how many are left to the final prize"): <paramref name="stage"/> the one on (0-based) of <paramref name="count"/>.
+        /// </summary>
+        internal static string StageText(int stage, int count) =>
+            PlaytestText.F("minigame.stage", Math.Max(1, Math.Min(count, stage + 1)), count);
 
         /// <summary>
         /// A checkpoint's picture on the bar: a booster's icon (the owner's <c>Icons/booster-*.png</c>), the coin, or the chest

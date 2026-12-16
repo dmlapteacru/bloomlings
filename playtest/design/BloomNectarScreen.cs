@@ -28,6 +28,9 @@ namespace Bloomlings.Playtest.Design
 
         public float SolvedAt { get; private set; } = -1f;
 
+        /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>, the owner's word of 2026-12-16: the filling animated).</summary>
+        public ProgressMotion Fill { get; } = new ProgressMotion();
+
         /// <summary>When a mix found no drop, and when one found the row not full (−1 never).</summary>
         public float EmptyAt { get; set; } = -1f;
 
@@ -242,13 +245,14 @@ namespace Bloomlings.Playtest.Design
             var state = new ProgressBarState
             {
                 Track = bar.Track,
-                Label = ProgressLabel.None,
-                Progress = stage + within,
+                Label = ProgressLabel.Plaque,
+                Text = SlingshotPhysicsScreen.StageText(stage, bar.Count),
+                Progress = s.Fill.Shown(stage + within, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
-                SinceReached = shown ? now - s.SolvedAt : -1f,
+                SinceReached = shown ? s.Fill.SinceReached(stage + 1, now) : -1f,
             };
             p.Mark("ui.minigame.nectar.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, SlingshotPhysicsCheckpoints.Reached(k, stage, shown)));
+            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.nectar.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
         }
 
         /// <summary>The owner's jar standing on the frame in a soft pink glow, hopping and sparkling once the recipe is guessed (a drawn jar while it is missing).</summary>
@@ -673,7 +677,7 @@ namespace Bloomlings.Playtest.Design
             var recipe = new ExplainItem(PlaytestText.T("minigame.nectar.explain.recipe")) { CaptionUnits = 48f };
             (_, float recipeLine, _) = Explainers.Caption(p, recipe);
             recipe.At(safe.CenterX, r.Panel.Top + p.U(90f) + recipeLine)
-                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
+                .Spot(new Box(r.Bar.Left, r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), r.Bar.Right, r.Bar.Bottom), 8f, (r.Bar.Height / 2f / u) + 8f)
                 .SpotCircle(r.Jar.CenterX, r.Jar.CenterY, r.Jar.Width * 0.62f)
                 .ArrowTo(r.Jar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
             ex.Items.Add(recipe);

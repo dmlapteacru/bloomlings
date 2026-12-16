@@ -187,9 +187,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The header's sizes in reference units (the owner's word of 2026-12-14: "instead of the back button, info and close;
         /// the logo bigger; the progress bar at the top"): the side margin, the gap over it, the round buttons, the logo's height
-        /// (about 1.5 times the old title place's logo on a 1080 px page) and its gap to the buttons, the timer pill and how much
-        /// of the logo's height it rises over the logo's foot, the bar's side margin, height (40% taller since the owner's word
-        /// of 2026-12-15) and gaps, and the row under it that holds the test button.
+        /// (about 1.5 times the old title place's logo on a 1080 px page) and its gap to the buttons, the timer pill, how much
+        /// of the logo's height the bar's plaque rises over the logo's foot, the bar's side margin, height (40% taller since the
+        /// owner's word of 2026-12-15) and gaps, and the row under it that holds the timer and the test button.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 210f, LogoGap = 16f,
             TimerWidth = 210f, TimerHeight = 56f, TimerOverLogo = 0.1f, BarSide = 30f, BarHeight = 168f, BarGap = 8f,
@@ -199,9 +199,9 @@ namespace Bloomlings.Client.UI.Design
         /// Slingshot+'s header over the precomputed page's regions: the info button at the top left (<see cref="SlingshotRegions.Info"/>),
         /// the close at the top right (<see cref="SlingshotRegions.Back"/>, which does what back did), the owner's logo between
         /// them (<see cref="SlingshotRegions.Title"/>, its aspect <see cref="SlingshotScenePictures.LogoAspect"/>, as tall as
-        /// <see cref="LogoHeight"/> unless the room between the buttons is narrower), the timer's pill centred under it a little
-        /// over its foot, the checkpoints' progress bar under that (<see cref="SlingshotRegions.Bar"/>, <see cref="Progress"/>)
-        /// and the test button at the right under the bar.
+        /// <see cref="LogoHeight"/> unless the room between the buttons is narrower), the checkpoints' progress bar under it, its
+        /// stage plaque a little over the logo's foot (<see cref="SlingshotRegions.Bar"/>, <see cref="Progress"/>), and under
+        /// the bar the timer's pill in the middle and the test button at the right.
         /// </summary>
         private static SlingshotRegions Header(SlingshotRegions r, Box safe, float u)
         {
@@ -213,12 +213,13 @@ namespace Bloomlings.Client.UI.Design
             float logoW = logoH * SlingshotScenePictures.LogoAspect;
             float logoTop = safe.Top + (Math.Max(0f, HeaderTop - 6f) * u);
             Box logo = new Box(safe.CenterX - (logoW / 2f), logoTop, safe.CenterX + (logoW / 2f), logoTop + logoH);
-            float timerTop = logo.Bottom - (logoH * TimerOverLogo);
-            Box timer = new Box(safe.CenterX - (TimerWidth * u / 2f), timerTop, safe.CenterX + (TimerWidth * u / 2f), timerTop + (TimerHeight * u));
-            float barTop = timer.Bottom + (BarGap * u);
+            // The bar's stage plaque rises over the logo's foot as the timer did; the timer stands under the bar in the test
+            // button's row (the owner's word of 2026-12-16: the plaque "Stage n/y" on every bar).
+            float barTop = logo.Bottom - (logoH * TimerOverLogo) + (BarGap * u) + (ProgressBarLook.PlaqueRise * BarHeight * u);
             Box bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + (BarHeight * u));
             float w = safe.Width, acornsTop = bar.Bottom + (AcornsGap * u);
             Box test = new Box(safe.Right - side - (w * 0.36f), acornsTop + (6f * u), safe.Right - side, acornsTop + ((AcornsHeight - 6f) * u));
+            Box timer = Box.FromCenter(safe.CenterX, test.CenterY, TimerWidth * u, TimerHeight * u);
             return r with { Back = close, Info = info, Title = logo, Timer = timer, Bar = bar, Test = test };
         }
 

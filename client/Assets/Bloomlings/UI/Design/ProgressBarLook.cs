@@ -81,8 +81,11 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public sealed class CheckpointTrack
     {
-        /// <summary>The checkpoints shown at a time between the bar's start and the final prize.</summary>
-        public const int DefaultWindow = 3;
+        /// <summary>
+        /// The checkpoints shown at a time between the bar's start and the final prize: two since the owner's word of
+        /// 2026-12-16 ("on the progress bar everywhere only 2 intermediate goals instead of 3").
+        /// </summary>
+        public const int DefaultWindow = 2;
 
         /// <summary>The scroll: how long it takes (eased in and out).</summary>
         public const float ScrollSeconds = 0.7f;

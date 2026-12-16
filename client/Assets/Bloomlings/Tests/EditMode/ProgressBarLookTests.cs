@@ -20,7 +20,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheLastReached_KeepsTheFirstPlace_HeldAtTheLastWindow()
         {
-            var t = new CheckpointTrack(8);
+            var t = new CheckpointTrack(8, window: 3);
             Assert.That(t.Steps, Is.EqualTo(7));
             Assert.That(t.Shown, Is.EqualTo(3));
             Assert.That(Enumerable.Range(0, 9).Select(t.First), Is.EqualTo(new[] { 0, 0, 1, 2, 3, 4, 4, 4, 4 }));
@@ -30,14 +30,14 @@ namespace Bloomlings.Client.Tests
                 Assert.That(t.At(reached, Settled(t, reached)), Is.EqualTo(0.5f).Within(Close), "the next one second");
             }
 
-            var older = new CheckpointTrack(8, keepReached: false);
+            var older = new CheckpointTrack(8, window: 3, keepReached: false);
             Assert.That(Enumerable.Range(0, 9).Select(older.First), Is.EqualTo(new[] { 0, 1, 2, 3, 4, 4, 4, 4, 4 }), "without keeping: the next one first");
         }
 
         [Test]
         public void AReachInTheMiddle_Pops_ThenScrollsLeft_AReachInTheFirstPlaceDoesNot()
         {
-            var t = new CheckpointTrack(8);
+            var t = new CheckpointTrack(8, window: 3);
             Assert.That(t.Offset(1, 0f), Is.EqualTo(0f));
             Assert.That(t.Offset(1, 5f), Is.EqualTo(0f), "the first one is reached in the first place: no scroll");
             for (int reached = 2; reached <= 5; reached++)
@@ -62,6 +62,22 @@ namespace Bloomlings.Client.Tests
             {
                 Assert.That(t.Offset(reached, 0.9f), Is.EqualTo((float)t.First(reached)), "near the end the window holds: " + reached);
             }
+        }
+
+        [Test]
+        public void TwoGoals_StandBetweenTheStartAndTheFinalPrize_ByDefault()
+        {
+            // The owner's word of 2026-12-16: "on the progress bar everywhere only 2 intermediate goals instead of 3".
+            var t = new CheckpointTrack(8);
+            Assert.That(t.Shown, Is.EqualTo(2));
+            Assert.That(Enumerable.Range(0, 9).Select(t.First), Is.EqualTo(new[] { 0, 0, 1, 2, 3, 4, 5, 5, 5 }));
+            for (int reached = 1; reached <= t.Steps - t.Shown + 1; reached++)
+            {
+                Assert.That(t.At(reached - 1, Settled(t, reached)), Is.EqualTo(1f / 3f).Within(Close), reached + " reached: the last one first");
+                Assert.That(t.At(reached, Settled(t, reached)), Is.EqualTo(2f / 3f).Within(Close), "the next one second");
+            }
+
+            Assert.That(new CheckpointTrack(2).Shown, Is.EqualTo(1), "one step alone when there is only one");
         }
 
         [Test]

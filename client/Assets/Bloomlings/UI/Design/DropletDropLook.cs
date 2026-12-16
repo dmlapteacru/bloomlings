@@ -321,6 +321,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The flying drop's height, a share of a hanging one's (big enough to follow up the page).</summary>
         public const float FlightShare = 1.15f;
 
+        /// <summary>The drop by the points left on the bar, a share of the channel's height, and how much the count bumps while points land.</summary>
+        public const float BarDropShare = 1.05f, CountBump = 0.14f;
+
         /// <summary>The "+N"'s scale over its pot <paramref name="since"/> its drop sank: popping in past its size and settling; 0 once it flies.</summary>
         public static float Pop(float since)
         {

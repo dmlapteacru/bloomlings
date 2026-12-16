@@ -560,9 +560,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (the owner's blue info button at the top left opening its explainer, below, since 2026-12-15; the How to play card,
   `Overlay.MiniGameInfo`, is kept for comparison, frame 377; the owner's red round
   close at the top right doing what back did; the owner's logo about 1.5 times bigger between them; the time to Friday's
-  end on a pill under it) over the checkpoints' progress bar (Home's channel and fill; the kit's
+  end on a pill under the bar since 2026-12-16) over the checkpoints' progress bar (Home's channel and fill; the kit's
   `SlingshotPhysicsCheckpoints` on the game's checkpoint track, below: each table's own reward, the owner's booster icons and the
-  coin, three at a time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest
+  coin, two at a time, the last cleared one first, scrolling left by one as the next table comes on, the Scene Album's chest
   fixed at the bar's end for the last table; since the owner's word of 2026-12-15 the bar 40 % taller with each reward's count
   over its icon, "×1", "50", a Coin Rush's "60m", and no reward card), and puts the table across the page's width, Twig with
   the slingshot and the acorns under it (instead of the acorns' plaque: the owner's sack of acorns by the slingshot,
@@ -643,8 +643,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   milestones of 100 to 1000 points (`DropletBoard.Milestones`, about forty drops from the middle lane) each a checkpoint of
   the game's bar with its reward and the chest; two drops to start, a tap on the empty drops' card giving ten more (the
   prototype's test); rewards shown, not credited. The page (the kit's `DropletDropLook`) is the mockup's: info, the owner's
-  logo and close, one bar (the points to the next milestone on its plaque; the owner's word of 2026-12-16, "two progress bars on
-  top, do it differently") and the time left, the owner's branch with a
+  logo and close, one bar (the owner's word of 2026-12-16, "two progress bars on top, do it differently"; the points left to the
+  next milestone on the bar by a drop, one number going down as they land, `PointsLeft`, the owner's later word of that day)
+  and the time left, the owner's branch with a
   drop hanging over each lane (swaying, regrowing after it fell), the owner's leaves (leaning in turn, a struck one
   wiggling), the owner's pots on the owner's plank with their points (the 50's gilded), a falling drop hopping from leaf to
   leaf and diving into its pot's opening behind the front lip, thinning as it slips in (`DropAt`, `Dive`, `Mouth`), the pot
@@ -661,11 +662,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always
   stays in its place"): Home's channel and fill in one of seven tints (`ProgressTints`, tokens `ui.progress.<tint>.top / fill /
   deep`, `UiRaster.ProgressFill(w, h, tint)`), the count on the bar, on a plaque over its top (`UiRaster.ProgressPlaque`) or
-  none (`ProgressLabel`), and checkpoints (`CheckpointTrack`: at most three steps between the bar's start and the final prize,
+  none (`ProgressLabel`), and checkpoints (`CheckpointTrack`: at most two steps between the bar's start and the final prize
+  (`DefaultWindow`; three until the owner's word of 2026-12-16, "everywhere only 2 intermediate goals instead of 3"),
   the last reached one keeping the first place with its check, a reach in the middle popping and then the window scrolling
   left by one, held near the end, the final prize never moving; a step's caption on a red tag), laid out by the kit's
   `ProgressBarLook` from a `ProgressBarState` and drawn by the playtest's `ProgressBars.Draw`; Home's bar and Slingshot+'s
-  draw through it; preview frames 440–442 and `--progress-motion`.
+  draw through it; preview frames 440–442 and `--progress-motion`. Since the owner's word of 2026-12-16 ("the plaque stage n/y
+  is missing on every bar, to know how many levels are left to the final prize"; "the filling animated everywhere") the four
+  mini-games' bars show "Stage n/y" on the plaque (`minigame.stage`, `SlingshotPhysicsScreen.StageText`) and their fill runs to
+  each new place over 0.6 s, quick then settling (the kit's `ProgressMotion`, one a session), a checkpoint popping and taking its
+  check once the fill gets there (`ProgressMotion.SinceReached`); `--bars-motion` writes the video's frames.
 - The explainer (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows how a screen or a feature works;
   copy the whole mechanic, we will make such explanations on certain screens"): a page's (i) opens it over the page
   (`DesignApp.OpenExplainer(build)`, `Overlay.Explainer`; the builder makes an `Explainer` from the page's layout every

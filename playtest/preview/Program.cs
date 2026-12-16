@@ -44,6 +44,7 @@ bool promoMotion = false;
 bool progressMotion = false;
 bool explainerMotion = false;
 bool dropletMotion = false;
+bool barsMotion = false;
 bool mosaicPilot = false;
 bool auditLaunch = false;
 string? shape = null;
@@ -210,6 +211,10 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--droplet-motion")
     {
         dropletMotion = true;
+    }
+    else if (args[i] == "--bars-motion")
+    {
+        barsMotion = true;
     }
     else if (args[i] == "--promo-motion")
     {
@@ -393,6 +398,12 @@ ContentSet content = PlaytestContent.Load();
 if (explainerMotion)
 {
     Fixtures.ExplainerMotion(content, Path.Combine(outDir, "explainer-motion"));
+    return 0;
+}
+
+if (barsMotion)
+{
+    Fixtures.BarsMotion(content, Path.Combine(outDir, "bars-motion"));
     return 0;
 }
 

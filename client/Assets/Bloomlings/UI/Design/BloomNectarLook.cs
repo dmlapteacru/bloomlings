@@ -77,7 +77,7 @@ namespace Bloomlings.Client.UI.Design
             float logoH = Math.Min(LogoHeight * u, room / LogoAspect), logoW = logoH * LogoAspect;
             float logoTop = safe.Top + (Math.Max(0f, HeaderTop - 8f) * u);
             Box logo = new Box(safe.CenterX - (logoW / 2f), logoTop, safe.CenterX + (logoW / 2f), logoTop + logoH);
-            float barTop = logo.Bottom + (2f * u);
+            float barTop = logo.Bottom + (2f * u) + (ProgressBarLook.PlaqueRise * BarHeight * u);
             Box bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + (BarHeight * u));
             float timerTop = bar.Bottom + (4f * u);
             Box timer = Box.FromCenter(safe.CenterX, timerTop + (TimerHeight * u / 2f), TimerWidth * u, TimerHeight * u);

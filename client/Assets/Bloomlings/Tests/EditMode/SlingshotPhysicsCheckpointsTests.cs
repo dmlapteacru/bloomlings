@@ -58,20 +58,21 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ThreeShow_TheLastClearedFirst_ThenTheTablesOwn_HeldAtTheLastWindow()
+        public void TwoShow_TheLastClearedFirst_ThenTheTablesOwn_HeldAtTheLastWindow()
         {
             SlingshotPhysicsCheckpoints bar = Bar(6);
+            Assert.That(SlingshotPhysicsCheckpoints.Window, Is.EqualTo(2), "the owner's word of 2026-12-16: two goals between the start and the chest");
             Assert.That(bar.Shown, Is.EqualTo(SlingshotPhysicsCheckpoints.Window));
             Assert.That(bar.Track.KeepReached, Is.True, "the reference's look: the last reached keeps the first place");
-            Assert.That(Enumerable.Range(0, 6).Select(bar.First), Is.EqualTo(new[] { 0, 0, 1, 2, 2, 2 }));
+            Assert.That(Enumerable.Range(0, 6).Select(bar.First), Is.EqualTo(new[] { 0, 0, 1, 2, 3, 3 }));
             for (int stage = 0; stage < bar.Count; stage++)
             {
                 float offset = Settled(bar, stage);
                 int[] shown = Enumerable.Range(0, bar.Steps).Where(k => bar.Opacity(k, offset) > 1f - Close).ToArray();
-                Assert.That(shown, Is.EqualTo(Enumerable.Range(bar.First(stage), 3)), "stage " + (stage + 1));
-                Assert.That(Enumerable.Range(0, bar.Steps).Count(k => bar.Opacity(k, offset) > Close), Is.EqualTo(3), "no other booster shows at rest");
+                Assert.That(shown, Is.EqualTo(Enumerable.Range(bar.First(stage), 2)), "stage " + (stage + 1));
+                Assert.That(Enumerable.Range(0, bar.Steps).Count(k => bar.Opacity(k, offset) > Close), Is.EqualTo(2), "no other booster shows at rest");
                 float[] at = shown.Select(k => bar.At(k, offset)).ToArray();
-                Assert.That(at, Is.EqualTo(new[] { 0.25f, 0.5f, 0.75f }).Within(Close), "even steps between the bar's start and the chest");
+                Assert.That(at, Is.EqualTo(new[] { 1f / 3f, 2f / 3f }).Within(Close), "even steps between the bar's start and the chest");
                 if (stage < bar.Steps)
                 {
                     Assert.That(shown, Does.Contain(stage), "the table's own checkpoint shows");
@@ -125,11 +126,11 @@ namespace Bloomlings.Client.Tests
             float mid = bar.Offset(2, SlingshotPhysicsCheckpoints.ScrollDelay + (SlingshotPhysicsCheckpoints.ScrollSeconds / 2f));
             Assert.That(mid, Is.EqualTo(0.5f).Within(Close));
             Assert.That(bar.Opacity(0, mid), Is.InRange(0.1f, 0.9f), "the one before the reached one fading out");
-            Assert.That(bar.At(0, mid), Is.InRange(0f, 0.25f), "past the start");
-            Assert.That(bar.At(1, mid), Is.InRange(0.25f, 0.5f), "the reached one sliding to the first place");
-            Assert.That(bar.Opacity(3, mid), Is.InRange(0.1f, 0.9f), "the new one fading in");
-            Assert.That(bar.At(3, mid), Is.InRange(0.75f, 1f), "from under the chest");
-            Assert.That(bar.Opacity(4, mid), Is.EqualTo(0f), "the one after it not yet");
+            Assert.That(bar.At(0, mid), Is.InRange(0f, 1f / 3f), "past the start");
+            Assert.That(bar.At(1, mid), Is.InRange(1f / 3f, 2f / 3f), "the reached one sliding to the first place");
+            Assert.That(bar.Opacity(2, mid), Is.InRange(0.1f, 0.9f), "the new one fading in");
+            Assert.That(bar.At(2, mid), Is.InRange(2f / 3f, 1f), "from under the chest");
+            Assert.That(bar.Opacity(3, mid), Is.EqualTo(0f), "the one after it not yet");
             Assert.That(bar.Opacity(1, mid), Is.EqualTo(1f).Within(Close));
         }
 
@@ -186,7 +187,7 @@ namespace Bloomlings.Client.Tests
             {
                 SlingshotPhysicsCheckpoints bar = Bar(count);
                 Assert.That(bar.Steps, Is.EqualTo(count - 1));
-                Assert.That(bar.Shown, Is.EqualTo(Math.Min(3, count - 1)));
+                Assert.That(bar.Shown, Is.EqualTo(Math.Min(SlingshotPhysicsCheckpoints.Window, count - 1)));
                 for (int stage = 0; stage < count; stage++)
                 {
                     int first = bar.First(stage);
