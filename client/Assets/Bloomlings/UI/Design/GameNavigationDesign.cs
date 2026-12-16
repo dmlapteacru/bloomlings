@@ -90,7 +90,8 @@ namespace Bloomlings.Client.UI.Design
             return prefix.TrimEnd()+"…";
         }
         public static Box ProfileBounds(Box avatar)=>avatar;
-        public static Box SpeedLabel(Box button)=>ProfileGameDesign.In(button,.48f,.16f,.91f,.81f);
+        // A little to the left, so "2x" stands close to the chevrons (the owner, 2026-12-16: "they are far apart").
+        public static Box SpeedLabel(Box button)=>ProfileGameDesign.In(button,.45f,.16f,.88f,.81f);
         private static int IndexOfPlace(this System.Collections.Generic.IReadOnlyList<NavPlace> places,NavPlace place){for(int i=0;i<places.Count;i++)if(places[i]==place)return i;return 2;}
     }
 }
