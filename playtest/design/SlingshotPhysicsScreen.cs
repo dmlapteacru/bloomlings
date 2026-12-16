@@ -216,6 +216,7 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
             Header(p, app, r);
             Progress(p, r, s, app.Now);
+            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Slingshot, Kit.Touch(p, r.Test).Top);
 
             // The world shakes on a hard knock; the page's controls stand still.
             (float dx, float dy) = Shake(game);
@@ -435,6 +436,10 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.progress", (pp, k, box) => Checkpoint(pp, bar.All[k], box, k < state.Reached));
         }
+
+        /// <summary>The tables cleared, as the stages popup counts them (<see cref="MiniGameStagesCard"/>).</summary>
+        internal static int Reached(SlingshotPhysicsSession s) =>
+            Math.Min(s.Checkpoints.Count, s.Game.Stage + (s.Game.StageCleared ? 1 : 0));
 
         /// <summary>
         /// The stage on, on the bar's plaque ("Stage 2/6"; the owner's word of 2026-12-16: "the plaque stage n/y is missing, to

@@ -624,6 +624,7 @@ minigame.droplet.title,Droplet Drop
 minigame.droplet.bubble,Drops
 minigame.droplet.left,{0}
 minigame.stage,Stage {0}/{1}
+minigame.stages.points,{0} points
 minigame.droplet.count,{0}
 minigame.droplet.value,{0}
 minigame.droplet.gain,+{0}

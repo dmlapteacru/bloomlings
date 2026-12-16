@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 141 | 124 | 265 |
+| UI kit | 145 | 124 | 269 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **341** | **167** | **508** |
+| **All** | **345** | **167** | **512** |
 
 ## Brand
 
@@ -375,6 +375,10 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.droplet.ground` | Droplet Drop's background: the owner's greenhouse with an arched window, a lantern, a fountain and plants over a stone floor (`Decor/droplet-background.jpg`), covering the page | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal | Screen | no | Later | a drawn sky over a lawn while it is missing |
 | `ui.minigame.droplet.logo` | The title Droplet Drop on a wooden sign with leaves, daisies and a drop (`Decor/droplet-logo.png`): the page's title | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal | Medium | no | Later | the wooden sign with the title while it is missing |
 | `ui.minigame.droplet.progress` | Droplet Drop's checkpoints' bar (the game's bar): one checkpoint a milestone of points with its reward and count, the chest at its end, filling as each drop's points fly into it; the stage on its plaque ("Stage 2/6") and the points left to the next milestone on the bar by a drop, one number going down as the points land (the owner's words of 2026-12-16) | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal; reached | Medium | no | Later | Home's channel and fill, the owner's booster icons, the coin and the album's chest; the bar's plaque |
+| `ui.minigame.stages` | A weekly mini-game's stages popup (the owner's word of 2026-12-16: "a popup that opens when you tap the progress bar, showing all the stages", adapted to our design; `MiniGameStagesLook`): the popups' card with the game's title on its sign, the time left on the dark pill, and a well of the stages from the first at the bottom to the chest at the top | 530, 531, 532, 533, 534, 535 | over a mini-game's page, opened by a tap on its progress bar (Slingshot+, Sprig's Garden, Bloom's Nectar, Droplet Drop) | opening (the card's pop, the green climbing); some stages done; none done; every stage done | Large | no | Launch | the popups' card (`Kit.Card`) round a sunk well (`Kit.Well`) |
+| `ui.minigame.stages.track` | The stages popup's track down its well's left: the Daily Reward's sunk groove, green from the first stage up to the one being played, climbing on opening | 530, 531, 533, 535 | the stages popup, from the first stage's node to the last one's | empty (nothing done); climbing (0.7 s, quick then settling); up to the current stage; up to the chest | Medium | no | Launch | a sunk groove (`parchment.edge`) with its green part (`set.green`) |
+| `ui.minigame.stages.node` | A stage's node on the stages popup's track with its number: a done stage's green ball, the current one's bigger green ball breathing in a warm glow (`garden.glow`), a later one's cream knob | 530, 531, 532, 533, 534, 535 | the stages popup's track, one a stage at its row's middle | done (green, white number; pops as the green passes); current (bigger, breathing, glowing); later (cream knob, brown number) | Small | no | Launch | the check badge's glossy green ball (`UiRaster.Ball`) or the switches' knob (`UiRaster.ToggleKnob`) with Lilita One numbers |
+| `ui.minigame.stages.row` | A stage's row in the stages popup: a raised cream slab (the own row's green on the stage being played) with its reward's icon and amount, the stage's goal at the right where the game has one (Droplet Drop's points), the check once done or the padlock ahead; the final prize's row taller for the chest | 530, 531, 532, 533, 534, 535 | the stages popup's well, at the track's right, stage 1 at the bottom | done (faded, the check); current (`set.row.you`); later (the padlock); the chest's | Medium | no | Launch | `Kit.RaisedRow` with the bar's reward icons (`SlingshotScreen.RewardIcon`) |
 | `ui.minigame.droplet.branch` | The owner's branch tied with rope and leaves at both ends (`Decor/droplet-branch.png`) with a drop hanging under it over each of the six lanes, swaying gently; a tap on a lane lets its drop fall | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | hanging; tapped | Large | no | Later | a drawn brown rod while it is missing |
 | `ui.minigame.droplet.drop` | A drop (`Decor/droplet-drop.png`): hanging from the branch, falling onto the first leaf, hopping from leaf to leaf and diving into its pot's opening, thinning as it slips in; the drops' icon on the card | 501, 502, 503, 504, 505, 506, 508 | Droplet Drop (the owner's mockup of 2026-12-16) | hanging; falling; sinking | Small | no | Later | a drawn blue drop while it is missing |
 | `ui.minigame.droplet.leaf` | A leaf (`Decor/droplet-leaf.png`): the pegs, six in a row on the lanes' middles and five between them in turn, seven rows, each wiggling when a drop strikes it | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | still; struck | Small | no | Later | a drawn green leaf while it is missing |

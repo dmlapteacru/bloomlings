@@ -116,6 +116,12 @@ namespace Bloomlings.Playtest.Design
         Explainer,
 
         /// <summary>
+        /// A weekly mini-game's stages popup (<see cref="MiniGameStagesCard"/>; the owner's word of 2026-12-16), over its page,
+        /// opened by a tap on the page's progress bar; the page goes on drawing under it.
+        /// </summary>
+        MiniGameStages,
+
+        /// <summary>
         /// Heart Week's map page (<see cref="HeartWeekScreen"/>; the owner's word of 2026-12-15, after Squeeze Pop's Rail Rush
         /// map), opened from its Home bubble and again after each of its levels.
         /// </summary>
@@ -1409,6 +1415,16 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Opens Droplet Drop's page from its Home bubble.</summary>
         public void OpenDroplet() => OpenOverlay(Overlay.MiniGameDroplet);
 
+        /// <summary>The game whose stages popup is open (<see cref="OpenStages"/>).</summary>
+        public MiniGameKind StagesGame { get; private set; }
+
+        /// <summary>Opens the stages popup of <paramref name="kind"/> over its page (a tap on the page's progress bar).</summary>
+        public void OpenStages(MiniGameKind kind)
+        {
+            StagesGame = kind;
+            OpenOverlay(Overlay.MiniGameStages);
+        }
+
         /// <summary>The open explainer's builder (from its page's layout, every frame) and its clock (made at its first frame).</summary>
         private Func<IPainter, Explainer>? _explainer;
 
@@ -1875,6 +1891,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameInfo:
                         SlingshotPhysicsScreen.Info(p, this, since);
+                        break;
+                    case Overlay.MiniGameStages:
+                        MiniGameStagesCard.Draw(p, this, since);
                         break;
                     case Overlay.HeartWeek:
                         HeartWeekScreen.Draw(p, this, since);

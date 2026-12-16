@@ -142,6 +142,7 @@ namespace Bloomlings.Playtest.Design
             Backdrop(p, screen);
             Header(p, app, r);
             Progress(p, r, s, now);
+            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Nectar);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             DrawFrame(p, r);
             DrawJar(p, r, s, now);
@@ -220,6 +221,14 @@ namespace Bloomlings.Playtest.Design
             }
 
             Kit.WoodSign(p, Box.FromCenter(box.CenterX, box.CenterY, box.Width, box.Height * 0.62f), PlaytestText.T("minigame.nectar.title"), T.Title, SignDecor.Ivy);
+        }
+
+        /// <summary>The recipes brewed <paramref name="now"/>, as the stages popup counts them (<see cref="MiniGameStagesCard"/>): the one solved once its marks have shown.</summary>
+        internal static int Reached(BloomNectarSession s, float now)
+        {
+            BloomNectarGame game = s.Game;
+            bool shown = game.Solved && s.SolvedAt >= 0f && now >= s.SolvedAt;
+            return Math.Min(s.Checkpoints.Count, game.Stage >= game.StageCount ? game.StageCount : game.Stage + (shown ? 1 : 0));
         }
 
         /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a recipe a checkpoint with its reward and count, the chest at the end; the fill grows with the places found right.</summary>

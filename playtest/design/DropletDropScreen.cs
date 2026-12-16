@@ -175,6 +175,7 @@ namespace Bloomlings.Playtest.Design
             Backdrop(p, screen);
             Header(p, app, r);
             Progress(p, r, s, now);
+            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Droplet);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             DrawBranch(p, r, s, now);
             Leaves(p, r, s, now);
@@ -288,6 +289,9 @@ namespace Bloomlings.Playtest.Design
                 SinceReached = reached ? now - s.ReachedAt(s.Acknowledged) : -1f,
             };
         }
+
+        /// <summary>The milestones reached <paramref name="now"/>, as the bar and the stages popup count them (<see cref="MiniGameStagesCard"/>).</summary>
+        internal static int Reached(DropletDropSession s, float now) => BarState(s, now).Reached;
 
         /// <summary>Where the bar's fill ends <paramref name="now"/> (the flying "+N"'s target).</summary>
         public static (float X, float Y) FillEnd(DropletDropRegions r, DropletDropSession s, float now)
