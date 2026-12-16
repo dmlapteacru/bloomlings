@@ -89,15 +89,19 @@ cloud merge). The tooltip closes on a tap outside or a second tap on the chest a
   its pictures. It is **ballast** to reuse or delete later (product/OPEN_QUESTIONS.md).
 - **FR-003** The album opens at L27 (`system.album` in `content/roadmap/unlock-roadmap.json` and `UnlockRoadmap.Default`);
   before that the menu place shows the padlock and the locked notice, like the other locked places.
-- **FR-004** Opening priority: news (a new reveal or an unclaimed reward), then the last viewed incomplete scene, then the
-  nearest incomplete scene.
+- **FR-004** Opening priority (as the owner set it on 2026-12-16, `AlbumService.OpeningIndex`): (1) the first scene with new
+  pictures not seen yet; (2) else the first collected scene whose reward is not claimed; (3) else the scene being collected
+  (the incomplete scene whose next object opens soonest); (4) else, everything collected, the last viewed scene. (It was:
+  news, then the last viewed incomplete scene, then the nearest incomplete scene.)
 - **FR-005** The catalog (`Meta/Album/Resources/AlbumCatalog.json`, from the owner's pack by `tools/album/import_scene_pack.py`)
   binds each object to a picture code; the level is the lowest published round level holding that picture. An object is
   open when that level is won (`highestCompletedLevel ≥ level`); nothing about openness is stored.
 - **FR-006** Future scenes are shown gradually (30 levels ahead), never a far scene before a near one.
 - **FR-007** The card: the scene contain-fitted, never cropped, background always in colour; locked layers greyscale at
-  82 % brightness; open layers in colour; the popups' wooden card frame; neighbours' edges visible.
-- **FR-008** Swipe and arrows turn one card with a snap; no cycling; the arrows reuse the raised ‹ › buttons.
+  82 % brightness; open layers in colour; the popups' wooden card frame; neighbours' edges visible. In the full playtest
+  since 2026-12-16 the page is the owner's notebook instead (FR-018); Unity keeps this card until it is ported.
+- **FR-008** Swipe and arrows turn one card with a snap; no cycling; the arrows reuse the raised ‹ › buttons (the owner's
+  turn arrows in the notebook, FR-019).
 - **FR-009** Tap on a locked object (alpha hit test) or its medallion: golden outline and the object sheet with
   "Unlocks after Level N", "Next level: M", "Continue playing" (starts the next available level).
 - **FR-010** Tap on an open object: name, check, "Level N completed".
@@ -110,7 +114,8 @@ cloud merge). The tooltip closes on a tap outside or a second tap on the chest a
   with the reveals, "n / 4" on it): in full colour while the scene fills (no Claim), glowing and hopping gently when ready, with the check
   ball once claimed. A tap on it toggles a tooltip above it (the guides' parchment bubble) listing the contents with the
   Petals lotus and the booster icons, and the green Claim when ready, "Reward claimed" after, else how it opens; a tap
-  outside closes it; a swipe still turns the card. The old reward strip is gone; "Scene complete" stays as the caption.
+  outside closes it; a swipe still turns the card. The old reward strip is gone; "Scene complete" stays as the caption
+  (Unity's card; the notebook page has no captions, FR-018).
 - **FR-013** New reveals play a short colour return (0.5 s crossfade, staggered) on the next album open.
 - **FR-014** The save's optional `album` section (own `version` 1): claimed scenes, seen objects per scene, last viewed
   scene; merged as unions.
@@ -118,9 +123,34 @@ cloud merge). The tooltip closes on a tap outside or a second tap on the chest a
 - **FR-016** One unobtrusive "!" on the menu's Album (the Daily scene's alert badge) while a reveal or reward is new.
 - **FR-017** Both builds (the full playtest and Unity); the level tester ignores the album. Flat 2D pictures only.
 
+The owner's notebook (2026-12-16: «Нужно поменять дизайн альбома. Даю тебе все нужные ассеты и мок дизайна»; the owner's
+pictures and mockup in `tools/album/source/notebook-2026-12-16/`, prepared by `tools/album/prepare_notebook.py`; the kit's
+`AlbumNotebook`, the playtest's `AlbumScreen`; Unity keeps FR-007's card until it is ported, the opening priority FR-004
+being the shared service's):
+
+- **FR-018** The page is the owner's notebook between the header and the bottom menu (its top with the bookmark and its
+  bottom whole, its middle stretched, the three rings on its cover). On its page: the scene's name and "i / N" (its place
+  among all the album's scenes) on the title line; the scene contain-fitted with round corners in a thin white rim; under it
+  the medallions over the progress bar running into the chest. The captions "Scene complete" and "Scene i / N" are gone.
+- **FR-019** The owner's turn arrows stand over the notebook's sides on the scene's middle: green where the album turns, cream
+  at its end (no tap). They turn only among the available scenes; the page's content slides under the notebook's edges.
+- **FR-020** A red dot sits on an arrow's outer top corner while new pictures lie that way (any scene before or after the
+  shown one); a new picture of the shown page pulses gently in its medallion (1.1 s breaths) while the page shows.
+- **FR-021** The header: back, the "Scene Album" sign and at the right All Scenes' button (four squares, made from the owner's
+  Settings button) with a red count of the new pictures not seen yet (`AlbumService.NewCount`), none at 0.
+- **FR-022** All Scenes, the album's contents (over the page; back and the book button return to the page): the notebook with
+  "All Scenes" and every scene of the album on cards two to a row, scrolling: the scene in full colour cropped round its
+  objects, its name and "n / 4" on a lime pill; "N NEW" on a red ribbon while it has new pictures; once collected and seen a
+  bright green line round the card and the check (the chest, hopping, while its reward waits); a scene not available yet
+  (past FR-006's window) shows the owner's gold padlock and its name, no count, no tap. A tap on an available card opens the
+  album on that scene.
+
 ## Success Criteria
 
 - Preview frames 271–276 render and their checks pass (1 / 4 with grey objects and the chest in colour, a locked object's
   sheet, 4 / 4 with the glowing chest, after the claim, the locked place before L27, the chest's tooltip with Claim).
+- Preview frames 520–524 (an album of eight scenes made for the frames) render and their checks pass: the notebook page with
+  a pulsing new picture, the › with its red dot and All Scenes' count; All Scenes with every card state; scrolled to the
+  scenes under the padlock; a card opening its scene with the ‹'s red dot; everything seen, no dot and no count.
 - The engine-free tests (`AlbumServiceTests`) cover the binding, the retroactive count, the order rule, the reward once,
   the save section and its migration.

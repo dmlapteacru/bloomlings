@@ -229,3 +229,14 @@ pixels; the glyphs are the project's.
 
 Their source is `control-settings-v4.png` (`5d6943813dcc5003fce21a96be757eacc95c6f4cf68eef437eee60970aa6fa2a`). The old
 atlas `controls-v3.png` stays for its close and as the stand-in.
+
+### The Scene Album's two buttons — 2026-12-16
+
+The owner's album mockup of 2026-12-16 has a blue button with four squares at the header's right (All Scenes, with the red
+count of new pictures) and on All Scenes a blue button with an open book (back to the page). The same tool makes both from
+the same Settings button, with cream glyphs in the same manner:
+
+| File | What | Derivative | Derivative SHA-256 |
+|---|---|---|---|
+| `control-scenes-v4.png` | All Scenes (`ui.album.scenes`, `GameNavigationDesign.Scenes`): four rounded squares | 512 × 512 | `3c711e7f125589aa883912053140f4aebd483c5824b2dbd9c9c6e8dfb230bd3f` |
+| `control-book-v4.png` | back to the album's page (`ui.album.book`, `GameNavigationDesign.Book`): an open book | 512 × 512 | `1e6a17998c35139f279d57ae663f17a1b076de9e26f2477a4ee9bec1cb7c0646` |

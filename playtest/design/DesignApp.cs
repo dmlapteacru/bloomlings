@@ -831,6 +831,17 @@ namespace Bloomlings.Playtest.Design
 
         public float AlbumTipSince => Now - _albumTipAt;
 
+        /// <summary>
+        /// Whether All Scenes, the album's contents, is shown over the page (the owner's mockup of 2026-12-16: the four
+        /// squares at the header's right), how far its list is scrolled and the seconds since it opened.
+        /// </summary>
+        public bool AlbumContents { get; private set; }
+
+        public float AlbumContentsScroll { get; set; }
+
+        public float AlbumContentsSince => Now - _albumContentsAt;
+
+        private float _albumContentsAt = -10f;
         private float _albumTipAt = -10f;
         private float _albumSheetAt = -10f;
         private float _albumTurnAt = -10f;
@@ -839,8 +850,9 @@ namespace Bloomlings.Playtest.Design
         private IReadOnlyList<string> _albumReveals = Array.Empty<string>();
 
         /// <summary>
-        /// Opens the Scene Album page (spec 007 FR-004): on the scene with a new reveal or a waiting reward, else the last
-        /// viewed incomplete one, else the nearest incomplete one. Locked before L27, the page says so.
+        /// Opens the Scene Album page (spec 007 FR-004 as the owner set it on 2026-12-16, <see cref="AlbumService.OpeningIndex"/>):
+        /// on the first scene with new pictures, else the first collected one whose reward waits, else the scene being
+        /// collected, else the last viewed. Locked before L27, the page says so.
         /// </summary>
         public void OpenAlbum()
         {
@@ -848,6 +860,7 @@ namespace Bloomlings.Playtest.Design
             ClearOverlays();
             AlbumSheet = null;
             AlbumTipOpen = false;
+            AlbumContents = false;
             _albumTurnAt = -10f;
             Screen = Screen.Album;
             if (Meta.Album.IsUnlocked)
@@ -891,6 +904,44 @@ namespace Bloomlings.Playtest.Design
             _albumReveals = Meta.Album.NewReveals(shown[AlbumIndex]);
             _albumShownAt = Now;
             Meta.Album.Viewed(shown[AlbumIndex]);
+        }
+
+        /// <summary>All Scenes' button: the album's contents open over the page, scrolled to the top.</summary>
+        public void OpenAlbumContents()
+        {
+            Sound.Play(SoundCue.Click);
+            AlbumSheet = null;
+            AlbumTipOpen = false;
+            AlbumContents = true;
+            AlbumContentsScroll = 0f;
+            _albumContentsAt = Now;
+        }
+
+        /// <summary>The book (or back) on All Scenes: the page shows again on the scene it showed.</summary>
+        public void CloseAlbumContents()
+        {
+            Sound.Play(SoundCue.Click);
+            AlbumContents = false;
+        }
+
+        /// <summary>
+        /// A tap on an available scene's card in All Scenes: the album opens on that scene (no slide), its new pictures
+        /// coming back to colour. A scene not available yet does nothing.
+        /// </summary>
+        public void OpenAlbumAt(int index)
+        {
+            if (!Meta.Album.IsAvailable(index))
+            {
+                return;
+            }
+
+            Sound.Play(SoundCue.Click);
+            AlbumContents = false;
+            AlbumSheet = null;
+            AlbumTipOpen = false;
+            AlbumIndex = index;
+            _albumTurnAt = -10f;
+            ShowAlbumScene();
         }
 
         /// <summary>A tap on an object or its medallion (spec 007 FR-009, FR-010): its sheet opens; the carousel stays.</summary>
@@ -954,9 +1005,15 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>Back on the album page: the object sheet closes, else Home.</summary>
+        /// <summary>Back on the album: All Scenes goes back to the page, the tooltip or the object sheet closes, else Home.</summary>
         public void AlbumBack()
         {
+            if (AlbumContents)
+            {
+                CloseAlbumContents();
+                return;
+            }
+
             if (AlbumTipOpen)
             {
                 CloseAlbumChest();

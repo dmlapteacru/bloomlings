@@ -8,20 +8,27 @@ using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The Scene Album page (spec 007-scene-album; the owner's UX and mockup of 2026-11-02; Unity's <c>AlbumScreen</c>), a
-    /// place of the bottom menu in the Collection's place:
+    /// The Scene Album page (spec 007-scene-album; the owner's UX of 2026-11-02, the owner's notebook mockup and pictures of
+    /// 2026-12-16; Unity's <c>AlbumScreen</c> keeps the earlier card until it is ported), a place of the bottom menu in the
+    /// Collection's place:
     /// <list type="bullet">
-    /// <item><description>the pages' header (back, the "Scene Album" sign, the Petals pill) and the scene's name on the name plate;</description></item>
-    /// <item><description>one big vertical card, the owner's layered scene contain-fitted in the popups' wooden frame (locked
-    /// objects grey at 82 %, open ones in colour, new reveals coming back to colour), the neighbours' edges showing; a
-    /// horizontal swipe or the existing raised ‹ › buttons turn it one card at a time with a snap, never cycling;</description></item>
-    /// <item><description>the progress strip: the objects' medallions (tappable, the green check on the open ones), under them
-    /// the progress bar with "1 / 4" filling with the reveals and the scene chest at its end (the owner's change of
-    /// 2026-11-02): dimmed while the scene fills, glowing and hopping when complete, with the check once claimed; a tap on
-    /// it opens its tooltip (the contents, the green Claim when ready); "Scene complete" or "Reward claimed", "Scene 2 / N";</description></item>
+    /// <item><description>the pages' header (back, the "Scene Album" sign) with All Scenes' blue button at the right and its
+    /// red count of new pictures;</description></item>
+    /// <item><description>the owner's notebook (<see cref="AlbumNotebook"/>): on its page the scene's name and "1 / 6", the
+    /// owner's layered scene contain-fitted with round corners (locked objects grey at 82 %, open ones in colour, new reveals
+    /// coming back to colour), the objects' medallions (tappable, the green check on the open ones, a new picture's gently
+    /// pulsing) over the progress bar with "1 / 4" running into the scene chest (dimmed while the scene fills, glowing and
+    /// hopping when complete, the check once claimed; a tap opens its tooltip with the contents and the green Claim when
+    /// ready);</description></item>
+    /// <item><description>the owner's turn arrows over the notebook's sides: green where the album turns, cream at its ends,
+    /// a red dot over one when new pictures lie that way; they or a horizontal swipe turn one page with a snap, the page's
+    /// content sliding under the notebook's edges, never cycling;</description></item>
+    /// <item><description>All Scenes (<see cref="Contents"/>): every scene of the album on cards two to a row, its picture, its
+    /// name and its count; "N NEW" on a red ribbon, a green line and the check once collected and seen (the chest while its
+    /// reward waits), the gold padlock on a scene not available yet; a tap on an available one opens the album on it;</description></item>
     /// <item><description>a tapped object (its alpha, never its transparent area) or medallion: a golden outline and the
     /// object sheet from the bottom (the colour preview, the name, "Unlocks after Level N" and "Next level: M" with
-    /// "Continue playing", or "Level N completed"), closed by its ×, a swipe down or a tap outside; the card shrinks over it
+    /// "Continue playing", or "Level N completed"), closed by its ×, a swipe down or a tap outside; the page shrinks over it
     /// when the sheet would cover the object.</description></item>
     /// </list>
     /// Before L27 the page shows the locked notice. It only draws and calls <see cref="DesignApp"/> and the album service.
@@ -46,28 +53,27 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            int index = Math.Max(0, Math.Min(shown.Count - 1, app.AlbumIndex));
-            AlbumScene scene = shown[index];
-            AlbumSceneView view = album.View(scene);
-            AlbumRegions r = AlbumLook.Page(p.Width, p.Height, p.Insets, scene.CanvasWidth, scene.CanvasHeight);
-            AlbumSheetRegions sheet = AlbumLook.Sheet(p.Width, p.Height, p.Insets);
-
-            // The snap: after a turn the new centre card slides the rest of its way in from the side it came from.
-            (int step, float since) = app.AlbumTurn;
-            float snap = step == 0 ? 0f : AlbumLook.Snap(since);
-            float slide = snap * step * r.Step;
-            app.AlbumMoving |= snap > 0f;
-            for (int offset = -1; offset <= 1; offset += 2)
+            if (app.AlbumContents)
             {
-                int neighbour = index + offset;
-                if (neighbour >= 0 && neighbour < shown.Count)
-                {
-                    AlbumScene other = shown[neighbour];
-                    Card(p, r, other, album.View(other), r.CardAt(offset, slide), r.SceneAt(offset, slide), null, 0f, null, 0f, false);
-                }
+                Contents(p, app, album, look);
+                return;
             }
 
-            // The centre card, lifted (shrunk about its top's middle) while the sheet would cover the chosen object.
+            int index = Math.Max(0, Math.Min(shown.Count - 1, app.AlbumIndex));
+            int total = album.All.Count;
+            AlbumScene scene = shown[index];
+            AlbumSceneView view = album.View(scene);
+            AlbumNotebookRegions n = AlbumNotebook.Page(p.Width, p.Height, p.Insets, scene.CanvasWidth, scene.CanvasHeight);
+            AlbumRegions r = n.Page;
+            AlbumSheetRegions sheet = AlbumLook.Sheet(p.Width, p.Height, p.Insets);
+
+            // The snap: after a turn the new page's content slides the rest of its way in from the side it came from.
+            (int step, float since) = app.AlbumTurn;
+            float snap = step == 0 ? 0f : AlbumLook.Snap(since);
+            float slide = snap * step * n.Step;
+            app.AlbumMoving |= snap > 0f;
+
+            // The page, shrunk about its top's middle while the sheet would cover the chosen object.
             AlbumObjectView? chosen = sheetOpen ? view.Find(app.AlbumSheet!) : null;
             float lift = 1f;
             if (chosen != null)
@@ -78,11 +84,185 @@ namespace Bloomlings.Playtest.Design
             }
 
             (IReadOnlyList<string> reveals, float revealSince) = app.AlbumReveals;
-            app.AlbumMoving |= AlbumLook.Revealing(revealSince, reveals.Count);
-            p.PushTransform(0f, 0f, lift, r.Card.CenterX, r.Card.Top);
-            Card(p, r, scene, view, r.CardAt(0, slide), r.SceneAt(0, slide), reveals, revealSince, chosen?.Item.Id, app.AlbumSheetSince, true);
+            app.AlbumMoving |= reveals.Count > 0;
+            AlbumChestState chest = AlbumLook.ChestState(view.Complete, view.RewardClaimed);
+            app.AlbumMoving |= chest == AlbumChestState.Ready || (app.AlbumTipOpen && app.AlbumTipSince < AlbumLook.TipSeconds + .1f);
+            Notebook(p, n.Notebook, n.Scale);
+            p.PushTransform(0f, 0f, lift, n.Content.CenterX, n.Content.Top);
+            p.PushClip(n.Content);
+            if (snap > 0f)
+            {
+                // The page turned from slides out to the other side.
+                int from = index - step;
+                if (from >= 0 && from < shown.Count)
+                {
+                    AlbumScene other = shown[from];
+                    AlbumNotebookRegions o = AlbumNotebook.Page(p.Width, p.Height, p.Insets, other.CanvasWidth, other.CanvasHeight);
+                    p.PushTransform(slide - (step * n.Step), 0f, 1f, 0f, 0f);
+                    PageContent(p, app, o, other, album.View(other), from, total, null, Array.Empty<string>(), 0f, null, 0f);
+                    p.PopTransform();
+                }
+            }
+
+            p.PushTransform(slide, 0f, 1f, 0f, 0f);
+            PageContent(p, app, n, scene, view, index, total, sheetOpen || snap > 0f ? null : app.OpenAlbumObject, reveals, revealSince, chosen?.Item.Id, app.AlbumSheetSince);
             p.PopTransform();
-            if (!sheetOpen && snap <= 0f)
+            p.PopClip();
+            p.PopTransform();
+
+            // The arrows over the notebook's sides (green where the album turns, cream at its ends) with their red dots.
+            Arrow(p, n, false, index > 0, album.NewsBefore(index), index > 0 && !sheetOpen ? () => app.TurnAlbum(-1) : (Action?)null);
+            Arrow(p, n, true, index < shown.Count - 1, album.NewsAfter(index), index < shown.Count - 1 && !sheetOpen ? () => app.TurnAlbum(1) : (Action?)null);
+
+            // A horizontal swipe on the page turns it (registered after the content, so it never taps).
+            if (!sheetOpen)
+            {
+                p.Scroll(new Box(r.Safe.Left, n.Title.Bottom, r.Safe.Right, r.Strip.Top), index > 0 ? () => app.TurnAlbum(-1) : (Action?)null, index < shown.Count - 1 ? () => app.TurnAlbum(1) : (Action?)null);
+            }
+
+            Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Album), look, app.Navigate);
+            Header(p, r.Header, n.Contents, "ui.album.scenes", app.AlbumBack, sheetOpen ? null : app.OpenAlbumContents, album.NewCount);
+            if (chosen != null)
+            {
+                Sheet(p, app, sheet, scene, chosen, album.NextLevel);
+            }
+            else if (app.AlbumTipOpen)
+            {
+                ChestTip(p, app, r, album, chest, index > 0 ? () => app.TurnAlbum(-1) : (Action?)null, index < shown.Count - 1 ? () => app.TurnAlbum(1) : (Action?)null);
+            }
+
+            if (app.HomeToastText != null)
+            {
+                Kit.Toast(p, new Box(r.Safe.Left, n.Content.Top, r.Safe.Right, r.Strip.Top), app.HomeToastText);
+            }
+        }
+
+        /// <summary>
+        /// The header: back, the "Scene Album" sign and the blue button at the right (<paramref name="shape"/>: All Scenes'
+        /// four squares with the red <paramref name="count"/> of new pictures, or the book back to the page).
+        /// </summary>
+        private static void Header(IPainter p, PageHeader header, Box button, string shape, Action back, Action? tap, int count)
+        {
+            Kit.RoundButton(p, header.Back.CenterX, header.Back.CenterY, header.Back.Width, "ui.back", back);
+            Kit.WoodSign(p, header.Banner, PlaytestText.T("album.heading"), T.Title, SignDecor.Ivy, ivyScale: PageHeader.IvyScale);
+            p.Mark(shape);
+            string? picture = GameNavigationDesign.Control(shape);
+            bool own = picture != null && p.HasSprite(picture);
+            Kit.RoundButton(p, button.CenterX, button.CenterY, button.Width, own ? shape : shape == "ui.album.book" ? "ui.panel" : "ui.grid", tap);
+            if (count > 0)
+            {
+                float side = button.Width * .42f;
+                CountBadge(p, Box.FromCenter(button.Right - (button.Width * .1f), button.Top + (button.Width * .1f), side, side), NumberText.Group(count));
+            }
+        }
+
+        /// <summary>The red count of new pictures (<c>ui.album.counter</c>): the "!" badge's red ball in its white ring with white digits.</summary>
+        private static void CountBadge(IPainter p, Box disc, string text)
+        {
+            p.Mark("ui.album.counter");
+            float size = disc.Width;
+            Box outer = disc.Inset(-size * .1f);
+            Kit.SoftShadow(p, outer, outer.Width / 2f, .25f, .06f);
+            p.FillCircle(disc.CenterX, disc.CenterY, outer.Width / 2f, Rgba.White);
+            ColorSet red = GardenLook.Red;
+            p.Picture("ui.badge.ball/red", disc, (w, h) => UiRaster.Ball(Math.Min(w, h), red.Face, red.Top, red.Lip, red.Line));
+            float scale = size * .62f / p.U(T.Badge.Size);
+            float measured = p.MeasureText(text, T.Badge, scale);
+            if (measured > size * .8f)
+            {
+                scale *= size * .8f / measured;
+            }
+
+            p.Text(text, disc.CenterX, disc.CenterY + (size * .02f), T.Badge, Rgba.White, size, scale, TextLook.OnColor(red));
+        }
+
+        /// <summary>
+        /// The owner's notebook (<c>ui.album.notebook</c>): its picture's three bands (the top and the bottom whole, the middle
+        /// stretched) and the three rings laid on its cover; a parchment card stands in while the picture is missing.
+        /// </summary>
+        private static void Notebook(IPainter p, Box notebook, float scale)
+        {
+            p.Mark("ui.album.notebook");
+            string frame = PainterBase.AlbumPrefix + AlbumNotebook.FramePicture;
+            if (!p.HasSprite(frame))
+            {
+                Kit.CardFrame(p, notebook);
+                return;
+            }
+
+            foreach ((Box source, Box target) in AlbumNotebook.Frame(notebook, scale))
+            {
+                p.SpritePart(frame, source, target);
+            }
+
+            string ring = PainterBase.AlbumPrefix + AlbumNotebook.RingPicture;
+            if (p.HasSprite(ring))
+            {
+                foreach (Box box in AlbumNotebook.Rings(notebook, scale))
+                {
+                    p.Sprite(ring, box);
+                }
+            }
+        }
+
+        /// <summary>
+        /// A turn arrow (<c>ui.album.arrow</c>): the owner's green arrow where the album turns, the cream one at its end (no
+        /// tap); a red dot over its outer top corner when new pictures lie that way.
+        /// </summary>
+        private static void Arrow(IPainter p, AlbumNotebookRegions n, bool next, bool active, bool news, Action? tap)
+        {
+            p.Mark("ui.album.arrow");
+            Box box = next ? n.Next : n.Previous;
+            string picture = PainterBase.AlbumPrefix + AlbumNotebook.ArrowPicture(next, active);
+            if (!p.HasSprite(picture))
+            {
+                Kit.ArrowButton(p, box.CenterX, box.CenterY, box.Width, next, tap);
+            }
+            else
+            {
+                Kit.Squash(p, box, Kit.Press(p, box, tap != null));
+                p.Sprite(picture, box);
+                p.PopTransform();
+                if (tap != null)
+                {
+                    p.Hit(n.ArrowTouch(next), tap);
+                }
+            }
+
+            if (news)
+            {
+                Dot(p, n.Dot(next));
+            }
+        }
+
+        /// <summary>The red dot of new pictures (<c>ui.album.dot</c>): a glossy red ball in a white ring.</summary>
+        private static void Dot(IPainter p, Box disc)
+        {
+            p.Mark("ui.album.dot");
+            Box outer = disc.Inset(-disc.Width * .14f);
+            Kit.SoftShadow(p, outer, outer.Width / 2f, .25f, .06f);
+            p.FillCircle(disc.CenterX, disc.CenterY, outer.Width / 2f, Rgba.White);
+            ColorSet red = GardenLook.Red;
+            p.Picture("ui.badge.ball/red", disc, (w, h) => UiRaster.Ball(Math.Min(w, h), red.Face, red.Top, red.Lip, red.Line));
+        }
+
+        /// <summary>
+        /// A page's content on the notebook: the scene's name and "i / N", the scene with round corners in a thin white rim,
+        /// and under it the medallions, the progress bar and the chest. Taps only on the shown page (<paramref name="tap"/>).
+        /// </summary>
+        private static void PageContent(IPainter p, DesignApp app, AlbumNotebookRegions n, AlbumScene scene, AlbumSceneView view, int index, int total, Action<string>? tap,
+            IReadOnlyList<string> reveals, float revealSince, string? chosen, float chosenSince)
+        {
+            AlbumRegions r = n.Page;
+            ProfileGamePainter.Label(p, n.TitleName, PlaytestText.T(scene.TitleKey), ProfileGameDesign.Name, heightShare: .8f);
+            ProfileGamePainter.Label(p, n.TitleIndex, PlaytestText.F("album.count", index + 1, total), ProfileGameDesign.Item, heightShare: .62f);
+            p.Mark("ui.album.scene");
+            float radius = r.W * AlbumNotebook.SceneRadiusShare;
+            float rim = r.W * .007f;
+            Kit.SoftShadow(p, r.Scene.Inset(-rim), radius + rim, .18f, .02f);
+            p.FillRound(r.Scene.Inset(-rim), radius + rim, Rgba.White);
+            SceneLayers(p, r.W, scene, view, r.Scene, radius, reveals, revealSince, chosen, chosenSince, false);
+            if (tap != null)
             {
                 // A tap on the scene chooses the topmost object under the finger by its alpha; a transparent area chooses none.
                 Box sceneBox = r.Scene;
@@ -98,61 +278,43 @@ namespace Bloomlings.Playtest.Design
                     int hit = AlbumLook.HitObject(boxes, i => p.SpriteAlpha(PainterBase.AlbumPrefix + scene.Objects[i].Layer), x, y);
                     if (hit >= 0)
                     {
-                        app.OpenAlbumObject(scene.Objects[hit].Id);
+                        tap(scene.Objects[hit].Id);
                     }
                 });
             }
 
-            // The scene's name on the name plate, the arrows (greyed at the ends: no cycling).
-            Kit.SlicedSprite(p, MetaScreenArt.Tag, r.Ribbon, .16f, .30f, .30f);
-            ProfileGamePainter.Label(p, r.Ribbon.Inset(r.W * .03f), PlaytestText.T(scene.TitleKey), ShopCatalogDesign.Name);
-            Kit.ArrowButton(p, r.Previous.CenterX, r.Previous.CenterY, r.Previous.Width, false, index > 0 && !sheetOpen ? () => app.TurnAlbum(-1) : (Action?)null);
-            Kit.ArrowButton(p, r.Next.CenterX, r.Next.CenterY, r.Next.Width, true, index < shown.Count - 1 && !sheetOpen ? () => app.TurnAlbum(1) : (Action?)null);
-
             AlbumChestState chest = AlbumLook.ChestState(view.Complete, view.RewardClaimed);
-            app.AlbumMoving |= chest == AlbumChestState.Ready || (app.AlbumTipOpen && app.AlbumTipSince < AlbumLook.TipSeconds + .1f);
-            Strip(p, app, r, scene, view, index, shown.Count, sheetOpen ? null : app.OpenAlbumObject, reveals, revealSince, chest);
-
-            // A horizontal swipe on the card band turns one card (registered after the content, so it never taps).
-            if (!sheetOpen)
+            for (int i = 0; i < view.Objects.Count; i++)
             {
-                p.Scroll(new Box(r.Safe.Left, r.Ribbon.Bottom, r.Safe.Right, r.Strip.Top), index > 0 ? () => app.TurnAlbum(-1) : (Action?)null, index < shown.Count - 1 ? () => app.TurnAlbum(1) : (Action?)null);
+                AlbumObjectView item = view.Objects[i];
+                Box disc = r.Medallion(i, view.Objects.Count);
+                int reveal = IndexOf(reveals, item.Item.Id);
+                bool open = item.Open && (reveal < 0 || AlbumLook.Reveal(revealSince, reveal) >= 1f);
+                float pulse = reveal >= 0 ? AlbumNotebook.Pulse(revealSince) : 1f;
+                p.PushTransform(0f, 0f, pulse, disc.CenterX, disc.CenterY);
+                Medallion(p, disc, PainterBase.AlbumPrefix + item.Item.Layer, open, item.Item.Id == chosen);
+                p.PopTransform();
+                if (tap != null)
+                {
+                    string id = item.Item.Id;
+                    p.Hit(r.MedallionTouch(i, view.Objects.Count), () => tap(id));
+                }
             }
 
-            Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Album), look, app.Navigate);
-            Kit.PageHeader(p, r.Header, PlaytestText.T("album.heading"), app.AlbumBack, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null);
-            if (chosen != null)
-            {
-                Sheet(p, app, sheet, scene, chosen, album.NextLevel);
-            }
-            else if (app.AlbumTipOpen)
-            {
-                ChestTip(p, app, r, album, chest, index > 0 ? () => app.TurnAlbum(-1) : (Action?)null, index < shown.Count - 1 ? () => app.TurnAlbum(1) : (Action?)null);
-            }
-
-            if (app.HomeToastText != null)
-            {
-                Kit.Toast(p, new Box(r.Safe.Left, r.Card.Top, r.Safe.Right, r.Strip.Top), app.HomeToastText);
-            }
+            float share = AlbumLook.BarShare(view.OpenCount, view.Total, CountOpen(view, reveals), revealSince);
+            ProgressBar(p, r, share, PlaytestText.F("album.count", view.OpenCount, view.Total));
+            Chest(p, r, chest, revealSince, tap != null ? app.ToggleAlbumChest : (Action?)null);
         }
 
         /// <summary>
-        /// A scene card: the popups' wooden frame round the scene, the background and the objects back to front (a locked one
-        /// grey at 82 %, an open one in colour, a new reveal crossfading from grey to colour), the chosen object's golden
-        /// outline, and a complete scene's check badge.
+        /// A scene's background, contact layer and objects back to front in <paramref name="sceneBox"/>, clipped to its round
+        /// corners: a locked object grey at 82 %, an open one in colour, a new reveal crossfading from grey to colour, the
+        /// chosen object's golden outline; every object in colour when <paramref name="colour"/> (All Scenes' pictures).
         /// </summary>
-        private static void Card(IPainter p, AlbumRegions r, AlbumScene scene, AlbumSceneView view, Box card, Box sceneBox,
-            IReadOnlyList<string>? reveals, float revealSince, string? chosen, float chosenSince, bool centre)
+        private static void SceneLayers(IPainter p, float w, AlbumScene scene, AlbumSceneView? view, Box sceneBox, float radius,
+            IReadOnlyList<string>? reveals, float revealSince, string? chosen, float chosenSince, bool colour, Box? clip = null)
         {
-            if (card.Right < 0f || card.Left > p.Width)
-            {
-                return;
-            }
-
-            p.Mark("ui.album.card");
-            p.Mark("ui.album.scene");
-            Kit.CardFrame(p, card);
-            p.PushClipRound(sceneBox, p.U(AlbumLook.SceneRadiusUnits));
+            p.PushClipRound(clip ?? sceneBox, radius);
             string background = PainterBase.AlbumPrefix + scene.Background;
             if (p.HasSprite(background))
             {
@@ -169,26 +331,201 @@ namespace Bloomlings.Playtest.Design
                 p.Sprite(PainterBase.AlbumPrefix + contact.Layer, AlbumLook.LayerBox(sceneBox, scene.CanvasWidth, contact.X, contact.Y, contact.Width, contact.Height));
             }
 
-            foreach (AlbumObjectView item in view.Objects)
+            foreach (AlbumObject item in scene.Objects)
             {
-                Box layer = AlbumLook.LayerBox(sceneBox, scene.CanvasWidth, item.Item.X, item.Item.Y, item.Item.Width, item.Item.Height);
-                string name = PainterBase.AlbumPrefix + item.Item.Layer;
-                if (item.Item.Id == chosen)
+                Box layer = AlbumLook.LayerBox(sceneBox, scene.CanvasWidth, item.X, item.Y, item.Width, item.Height);
+                string name = PainterBase.AlbumPrefix + item.Layer;
+                if (item.Id == chosen)
                 {
-                    Outline(p, name, layer, r.W * AlbumLook.OutlineShare, AlbumLook.OutlineAlpha(chosenSince));
+                    Outline(p, name, layer, w * AlbumLook.OutlineShare, AlbumLook.OutlineAlpha(chosenSince));
                 }
 
-                int reveal = reveals == null ? -1 : IndexOf(reveals, item.Item.Id);
-                float colour = !item.Open ? 0f : reveal >= 0 ? AlbumLook.Reveal(revealSince, reveal) : 1f;
-                Layer(p, name, layer, colour);
+                bool open = colour || view?.Find(item.Id)?.Open == true;
+                int reveal = reveals == null ? -1 : IndexOf(reveals, item.Id);
+                Layer(p, name, layer, !open ? 0f : reveal >= 0 ? AlbumLook.Reveal(revealSince, reveal) : 1f);
             }
 
             p.PopClip();
-            if (view.Complete)
+        }
+
+        /// <summary>
+        /// All Scenes (<c>ui.album.contents</c>), the album's contents: the header with the book back to the page, the notebook
+        /// with "All Scenes" and every scene of the album on a card (<see cref="ContentsCard"/>), the list scrolling when the
+        /// cards take more than the page.
+        /// </summary>
+        private static void Contents(IPainter p, DesignApp app, AlbumService album, HomeLook look)
+        {
+            p.Mark("ui.album.contents");
+            AlbumContentsRegions c = AlbumNotebook.Contents(p.Width, p.Height, p.Insets);
+            IReadOnlyList<AlbumScene> all = album.All;
+            Notebook(p, c.Notebook, c.Scale);
+            ProfileGamePainter.Label(p, c.Title, PlaytestText.T("album.all_scenes"), ProfileGameDesign.Name, heightShare: .8f);
+            float maximum = c.Maximum(all.Count);
+            app.AlbumContentsScroll = Math.Max(0f, Math.Min(maximum, app.AlbumContentsScroll));
+            float offset = app.AlbumContentsScroll;
+            bool waiting = false;
+            p.PushClip(new Box(c.Notebook.Left, c.Viewport.Top, c.Notebook.Right, c.Viewport.Bottom));
+            for (int i = 0; i < all.Count; i++)
             {
-                Box badge = r.CompleteBadge(card);
-                Kit.CheckBadge(p, badge.CenterX, badge.CenterY, badge.Width);
+                Box card = c.Card(i, offset);
+                if (card.Bottom < c.Viewport.Top || card.Top > c.Viewport.Bottom)
+                {
+                    continue;
+                }
+
+                int index = i;
+                bool available = album.IsAvailable(i);
+                waiting |= ContentsCard(p, c, card, all[i], available ? album.View(all[i]) : null, app.AlbumContentsSince, available ? () => app.OpenAlbumAt(index) : (Action?)null);
             }
+
+            p.PopClip();
+            app.AlbumMoving = waiting;
+            p.VerticalScroll(c.Viewport, dy => app.AlbumContentsScroll = Math.Max(0f, Math.Min(maximum, app.AlbumContentsScroll - dy)));
+            Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Album), look, app.Navigate);
+            Header(p, c.Header, c.Book, "ui.album.book", app.AlbumBack, app.CloseAlbumContents, 0);
+            if (app.HomeToastText != null)
+            {
+                Kit.Toast(p, c.Viewport, app.HomeToastText);
+            }
+        }
+
+        /// <summary>
+        /// A scene's card in All Scenes (<c>ui.album.contents.card</c>): a raised cream card with the scene's picture in colour,
+        /// cropped round its objects, in a thin white rim, its name and its count on the lime pill; "N NEW" on the red ribbon
+        /// while it has new pictures; once collected and seen the bright green line round the card and the check, or the
+        /// gently hopping chest while its reward waits; a scene not available yet (<paramref name="view"/> null) with the gold
+        /// padlock and no count. Returns whether something on it moves.
+        /// </summary>
+        private static bool ContentsCard(IPainter p, AlbumContentsRegions c, Box card, AlbumScene scene, AlbumSceneView? view, float seconds, Action? tap)
+        {
+            p.Mark("ui.album.contents.card");
+            float w = c.W;
+            bool locked = view == null;
+            int fresh = view?.NewCount ?? 0;
+            bool done = view != null && view.Complete && fresh == 0;
+            bool waiting = done && !view!.RewardClaimed;
+            float depth = Kit.Press(p, c.Touch(card), tap != null);
+            Kit.Squash(p, card, depth);
+            float radius = card.Width * .085f;
+            if (done)
+            {
+                // A scene collected and seen: the bright green line round its card.
+                Box line = card.Inset(-w * .0055f);
+                p.FillRound(line, radius + (w * .0055f), C.AlbumDone);
+            }
+
+            Kit.RaisedRow(p, card, radius);
+            Box thumb = c.Thumb(card);
+            float thumbRadius = thumb.Width * .085f;
+            float rim = w * .006f;
+            p.FillRound(thumb.Inset(-rim), thumbRadius + rim, Rgba.White);
+            SceneLayers(p, w, scene, view, AlbumNotebook.ThumbScene(thumb, scene), thumbRadius, null, 0f, null, 0f, true, thumb);
+            if (locked)
+            {
+                p.Mark("ui.album.padlock");
+                Box padlock = c.Padlock(card);
+                string picture = PainterBase.AlbumPrefix + AlbumNotebook.PadlockPicture;
+                if (p.HasSprite(picture))
+                {
+                    (int Width, int Height)? size = p.SpriteSize(picture);
+                    p.Sprite(picture, AlbumLook.Fit(padlock, size?.Width ?? 1, size?.Height ?? 1));
+                }
+                else
+                {
+                    p.Shape("ui.lock", padlock, C.MedalGold);
+                }
+            }
+
+            ProfileGamePainter.Label(p, c.Name(card, locked), PlaytestText.T(scene.TitleKey), ProfileGameDesign.Name, heightShare: .74f);
+            if (!locked)
+            {
+                Box pill = c.Pill(card);
+                p.FillRound(pill, pill.Height / 2f, C.AlbumPillLine);
+                p.FillRound(pill.Inset(w * .004f), (pill.Height / 2f) - (w * .004f), C.AlbumPill);
+                ProfileGamePainter.Label(p, pill, PlaytestText.F("album.count", view!.OpenCount, view.Total), ProfileGameDesign.Item, heightShare: .7f);
+            }
+
+            if (fresh > 0)
+            {
+                NewRibbon(p, c, card, PlaytestText.F("album.new_count", fresh));
+            }
+            else if (done)
+            {
+                Box badge = c.Badge(card);
+                if (waiting)
+                {
+                    // The reward still waits: the scene chest hopping over the corner instead of the check.
+                    p.Mark("ui.album.chest");
+                    (float scale, float hop, float _) = AlbumLook.ChestMotion(AlbumChestState.Ready, seconds);
+                    Box chest = badge.Inset(-badge.Width * .17f);
+                    string name = PainterBase.AlbumPrefix + AlbumCatalog.ChestPicture;
+                    p.PushTransform(0f, hop * chest.Height, scale, chest.CenterX, chest.Bottom);
+                    if (p.HasSprite(name))
+                    {
+                        p.Sprite(name, chest);
+                    }
+                    else
+                    {
+                        p.FillRound(chest.Inset(chest.Width * .15f), chest.Width * .12f, C.WoodDarkTop);
+                    }
+
+                    p.PopTransform();
+                }
+                else
+                {
+                    Kit.CheckBadge(p, badge.CenterX, badge.CenterY, badge.Width);
+                }
+            }
+
+            p.PopTransform();
+            if (tap != null)
+            {
+                p.Hit(c.Touch(card), tap);
+            }
+
+            return waiting;
+        }
+
+        /// <summary>
+        /// The "N NEW" ribbon (<c>ui.album.new</c>) over a card's picture's top left: a red band with a notch at its right end,
+        /// tilted a little, its left end folded back under the card's edge in a darker red, "N NEW" in white letters.
+        /// </summary>
+        private static void NewRibbon(IPainter p, AlbumContentsRegions c, Box card, string text)
+        {
+            p.Mark("ui.album.new");
+            float w = c.W;
+            Box probe = c.Ribbon(card, 1f);
+            float height = probe.Height;
+            float textWidth = p.MeasureText(text, ProfileGameDesign.Progress, height * .62f / p.U(ProfileGameDesign.Progress.Size));
+            Box band = c.Ribbon(card, textWidth + (height * 1.05f));
+            ColorSet red = GardenLook.Red;
+            p.PushRotate(-7f, band.Left, band.Bottom);
+            float notch = height * .32f;
+            float fold = w * .012f;
+
+            // The fold: a small dark triangle under the band's left end.
+            p.FillPolygon(new[] { band.Left, band.Bottom, band.Left + fold, band.Bottom, band.Left + fold, band.Bottom + fold }, 3, red.Line);
+            p.FillPolygon(new[]
+            {
+                band.Left, band.Top + (height * .06f),
+                band.Right, band.Top,
+                band.Right - notch, band.CenterY,
+                band.Right, band.Bottom,
+                band.Left, band.Bottom,
+            }, 5, red.Line);
+            float inset = height * .08f;
+            p.FillPolygon(new[]
+            {
+                band.Left + inset, band.Top + (height * .06f) + inset,
+                band.Right - (inset * 1.6f), band.Top + inset,
+                band.Right - notch - inset, band.CenterY,
+                band.Right - (inset * 1.6f), band.Bottom - inset,
+                band.Left + inset, band.Bottom - inset,
+            }, 5, red.Face);
+            p.FillRect(new Box(band.Left + inset, band.Top + (height * .14f), band.Right - notch - inset, band.Top + (height * .34f)), red.Top.WithAlpha(.55f));
+            Box letters = new Box(band.Left + (height * .2f), band.Top, band.Right - notch, band.Bottom);
+            ProfileGamePainter.Label(p, letters, text, ProfileGameDesign.Progress, TextLook.OnColor(red), heightShare: .62f);
+            p.PopTransform();
         }
 
         /// <summary>
@@ -231,42 +568,6 @@ namespace Bloomlings.Playtest.Design
                 double a = i * Math.PI / 4.0;
                 p.SpriteTint(name, box.Offset((float)Math.Cos(a) * width, (float)Math.Sin(a) * width), gold);
             }
-        }
-
-        /// <summary>
-        /// The progress strip: a raised cream row with the objects' medallions (each object's layer in a cream disc in a wooden
-        /// ring, grey or in colour with the green check; tappable), under them the progress bar ("1 / 4" on it, its fill
-        /// growing with the reveals) running into the chest at its right end, and the caption row ("Scene complete" or
-        /// "Reward claimed", "Scene 2 / N").
-        /// </summary>
-        private static void Strip(IPainter p, DesignApp app, AlbumRegions r, AlbumScene scene, AlbumSceneView view, int index, int count, Action<string>? tap,
-            IReadOnlyList<string> reveals, float revealSince, AlbumChestState chest)
-        {
-            Kit.RaisedRow(p, r.Strip, r.W * .06f);
-            for (int i = 0; i < view.Objects.Count; i++)
-            {
-                AlbumObjectView item = view.Objects[i];
-                Box disc = r.Medallion(i, view.Objects.Count);
-                int reveal = IndexOf(reveals, item.Item.Id);
-                bool open = item.Open && (reveal < 0 || AlbumLook.Reveal(revealSince, reveal) >= 1f);
-                Medallion(p, disc, PainterBase.AlbumPrefix + item.Item.Layer, open, item.Item.Id == app.AlbumSheet);
-                if (tap != null)
-                {
-                    string id = item.Item.Id;
-                    p.Hit(r.MedallionTouch(i, view.Objects.Count), () => tap(id));
-                }
-            }
-
-            float share = AlbumLook.BarShare(view.OpenCount, view.Total, CountOpen(view, reveals), revealSince);
-            ProgressBar(p, r, share, PlaytestText.F("album.count", view.OpenCount, view.Total));
-            Chest(p, r, chest, revealSince, tap != null ? app.ToggleAlbumChest : (Action?)null);
-            string? status = chest == AlbumChestState.Claimed ? PlaytestText.T("album.reward_claimed") : view.Complete ? PlaytestText.T("album.complete") : null;
-            if (status != null)
-            {
-                ProfileGamePainter.Label(p, r.StatusLine, status, ProfileGameDesign.Item, left: true, heightShare: .9f);
-            }
-
-            ProfileGamePainter.Label(p, r.SceneLine, PlaytestText.F("album.scene_index", index + 1, count), ProfileGameDesign.Info, heightShare: .9f);
         }
 
         /// <summary>A medallion (<c>ui.album.medallion</c>): a wooden ring, a cream disc, the object's layer fitted in it; the green check when open, a gold ring when chosen.</summary>

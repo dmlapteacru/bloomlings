@@ -53,7 +53,25 @@ namespace Bloomlings.Client.Meta.Album
         /// <summary>Complete and its chest not claimed yet: the chest glows and its tooltip offers Claim.</summary>
         public bool RewardWaiting => Complete && !RewardClaimed;
 
-        /// <summary>An opened object not seen yet, or a reward waiting: the menu's "!" and the album's opening priority.</summary>
+        /// <summary>
+        /// The open objects not seen yet: the "N NEW" ribbon on the scene's card in All Scenes and its share of the All Scenes
+        /// button's count (the owner's mockup of 2026-12-16).
+        /// </summary>
+        public int NewCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (AlbumObjectView item in Objects)
+                {
+                    count += item.New ? 1 : 0;
+                }
+
+                return count;
+            }
+        }
+
+        /// <summary>An opened object not seen yet, or a reward waiting: the menu's "!".</summary>
         public bool HasNews
         {
             get
@@ -100,8 +118,12 @@ namespace Bloomlings.Client.Meta.Album
     /// <item><description>Future scenes show gradually: a scene shows once one of its objects is within
     /// <see cref="PreviewWindow"/> levels of the current one (or open), and every scene before it shows
     /// (<see cref="Shown"/>).</description></item>
-    /// <item><description>The album opens on (<see cref="OpeningIndex"/>): a scene with a new reveal or a waiting reward, else
-    /// the last viewed incomplete one, else the nearest incomplete one.</description></item>
+    /// <item><description>The album opens on (<see cref="OpeningIndex"/>, the owner's order of 2026-12-16): the first scene with
+    /// new pictures, else the first complete one with its reward waiting, else the current incomplete one, else (every scene
+    /// complete) the one viewed last.</description></item>
+    /// <item><description>All Scenes lists every scene (<see cref="All"/>), those not shown yet locked
+    /// (<see cref="IsAvailable"/>); the new pictures are counted (<see cref="NewCount"/>) and found on either side of a page
+    /// (<see cref="NewsBefore"/>, <see cref="NewsAfter"/>: the turn arrows' red dots).</description></item>
     /// <item><description>A complete scene's chest (<see cref="Chest"/>: Petals, a Return and an Extra Slot charge, Remote
     /// Config <c>economy.album.chest.*</c>) is claimed once (<see cref="Claim"/>), a gift through the economy service with no
     /// purchase confirmation.</description></item>
@@ -260,9 +282,20 @@ namespace Bloomlings.Client.Meta.Album
         }
 
         /// <summary>
-        /// The scene the album opens on, an index into <see cref="Shown"/> (spec 007 FR-004): the first with a new reveal or
-        /// a waiting reward; else the last viewed one while incomplete; else the first incomplete one; else the last viewed
-        /// one, or the last scene. −1 for an album without scenes.
+        /// Every scene of the album in its order, those not shown yet included: All Scenes lists them, the ones past
+        /// <see cref="Shown"/> under a padlock (the owner's mockup of 2026-12-16). <see cref="Shown"/> is its beginning, so an
+        /// index means the same scene in both.
+        /// </summary>
+        public IReadOnlyList<AlbumScene> All => Catalog.Scenes;
+
+        /// <summary>Whether scene <paramref name="index"/> of <see cref="All"/> opens: it is shown (the rest are "not yet available").</summary>
+        public bool IsAvailable(int index) => index >= 0 && index < Shown.Count;
+
+        /// <summary>
+        /// The scene the album opens on, an index into <see cref="Shown"/> (spec 007 FR-004 as changed by the owner on
+        /// 2026-12-16): the first scene with new pictures; else the first complete one whose reward waits; else the current
+        /// incomplete one (<see cref="CurrentIncomplete"/>); else, every scene complete, the one viewed last, or the last
+        /// scene. −1 for an album without scenes.
         /// </summary>
         public int OpeningIndex()
         {
@@ -272,38 +305,118 @@ namespace Bloomlings.Client.Meta.Album
                 return -1;
             }
 
-            int last = -1;
-            int incomplete = -1;
-            for (int i = 0; i < shown.Count; i++)
+            var views = new List<AlbumSceneView>();
+            foreach (AlbumScene scene in shown)
             {
-                AlbumSceneView view = View(shown[i]);
-                if (view.HasNews)
+                views.Add(View(scene));
+            }
+
+            for (int i = 0; i < views.Count; i++)
+            {
+                if (views[i].NewCount > 0)
                 {
                     return i;
                 }
+            }
 
+            for (int i = 0; i < views.Count; i++)
+            {
+                if (views[i].RewardWaiting)
+                {
+                    return i;
+                }
+            }
+
+            int current = CurrentIncomplete(views);
+            if (current >= 0)
+            {
+                return current;
+            }
+
+            for (int i = 0; i < shown.Count; i++)
+            {
                 if (shown[i].Id == _save.Album.LastViewed)
                 {
-                    last = i;
+                    return i;
                 }
+            }
 
-                if (incomplete < 0 && !view.Complete)
+            return shown.Count - 1;
+        }
+
+        /// <summary>
+        /// The scene being collected now among <paramref name="views"/>: the incomplete one whose next object opens soonest
+        /// (its locked object of the lowest level), the first on a tie; the first incomplete one when no locked object has a
+        /// level yet; −1 when every scene is complete.
+        /// </summary>
+        private static int CurrentIncomplete(IReadOnlyList<AlbumSceneView> views)
+        {
+            int first = -1;
+            int best = -1;
+            int bestLevel = int.MaxValue;
+            for (int i = 0; i < views.Count; i++)
+            {
+                if (views[i].Complete)
                 {
-                    incomplete = i;
+                    continue;
+                }
+
+                if (first < 0)
+                {
+                    first = i;
+                }
+
+                foreach (AlbumObjectView item in views[i].Objects)
+                {
+                    if (!item.Open && item.Level.HasValue && item.Level.Value < bestLevel)
+                    {
+                        bestLevel = item.Level.Value;
+                        best = i;
+                    }
                 }
             }
 
-            if (last >= 0 && !View(shown[last]).Complete)
+            return best >= 0 ? best : first;
+        }
+
+        /// <summary>The new pictures of every shown scene: the red count on All Scenes' button (the owner's mockup of 2026-12-16).</summary>
+        public int NewCount
+        {
+            get
             {
-                return last;
+                if (!IsUnlocked)
+                {
+                    return 0;
+                }
+
+                int count = 0;
+                foreach (AlbumScene scene in Shown)
+                {
+                    count += View(scene).NewCount;
+                }
+
+                return count;
+            }
+        }
+
+        /// <summary>Whether a shown scene before scene <paramref name="index"/> has new pictures: the red dot on the ‹.</summary>
+        public bool NewsBefore(int index) => NewsBetween(0, index);
+
+        /// <summary>Whether a shown scene after scene <paramref name="index"/> has new pictures: the red dot on the ›.</summary>
+        public bool NewsAfter(int index) => NewsBetween(index + 1, int.MaxValue);
+
+        private bool NewsBetween(int from, int to)
+        {
+            IReadOnlyList<AlbumScene> shown = Shown;
+            for (int i = Math.Max(0, from); i < Math.Min(to, shown.Count); i++)
+            {
+                if (View(shown[i]).NewCount > 0)
+                {
+                    return true;
+                }
             }
 
-            if (incomplete >= 0)
-            {
-                return incomplete;
-            }
-
-            return last >= 0 ? last : shown.Count - 1;
+            return false;
         }
 
         /// <summary>Whether the bottom menu's Album wears the "!": the album is open and a shown scene has a new reveal or a waiting reward.</summary>
