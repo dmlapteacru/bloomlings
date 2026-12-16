@@ -163,7 +163,7 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheHeader_PutsInfoAtTheTopLeft_TheCloseAtTheTopRight_AndTheBarUnderTheTimer_InTheSafeArea()
+        public void TheHeader_PutsInfoAtTheTopLeft_TheCloseAtTheTopRight_AndTheTimerUnderTheBar_InTheSafeArea()
         {
             foreach ((SlingshotRegions r, Box safe, Box page, float u) in Pages())
             {
@@ -178,8 +178,10 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Info.Top, Is.EqualTo(r.Back.Top).Within(1e-3f), shape + ": one row");
                 Assert.That(r.Info.Width, Is.EqualTo(r.Back.Width).Within(1e-3f), shape + ": one size");
                 Assert.That(r.Timer.Overlaps(r.Info) || r.Timer.Overlaps(r.Back) || r.Timer.Overlaps(r.Bar), Is.False, shape + ": the timer clear of the buttons and the bar");
-                Assert.That(r.Bar.Top, Is.GreaterThanOrEqualTo(r.Timer.Bottom), shape + ": the bar under the timer");
+                Assert.That(r.Timer.Top, Is.GreaterThanOrEqualTo(r.Bar.Bottom), shape + ": the timer under the bar (since 2026-12-16: the bar's stage plaque over it)");
+                Assert.That(r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), Is.GreaterThanOrEqualTo(r.Title.Bottom - (r.Title.Height * SlingshotPhysicsLook.TimerOverLogo) - 1e-3f), shape + ": the plaque at most a little over the logo's foot");
                 Assert.That(r.Test.Top, Is.GreaterThanOrEqualTo(r.Bar.Bottom), shape + ": the test button under the bar");
+                Assert.That(r.Timer.Overlaps(r.Test), Is.False, shape + ": the timer clear of the test button");
                 Assert.That(r.Bar.Height, Is.EqualTo(SlingshotPhysicsLook.BarHeight * u).Within(1e-3f), shape + ": the bar's height");
                 Assert.That(r.Bar.Width, Is.GreaterThan(safe.Width * 0.85f), shape + ": the bar across the page");
 
