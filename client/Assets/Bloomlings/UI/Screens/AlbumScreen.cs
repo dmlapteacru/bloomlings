@@ -697,6 +697,9 @@ namespace Bloomlings.Client.UI.Screens
         /// <summary>One scene card: the wooden frame, the scene's layers in a clip, the outline copies and the complete badge.</summary>
         private sealed class CardView
         {
+            /// <summary>The asset slot this card is: Unity's page until the album is ported to the notebook.</summary>
+            public const string Slot = "ui.album.card";
+
             private readonly Image _frame;
             private readonly RectTransform _clip;
             private readonly RectTransform _check;
@@ -705,7 +708,7 @@ namespace Bloomlings.Client.UI.Screens
             public CardView(Transform parent, AlbumScene scene, Action<Vector2>? tap)
             {
                 Scene = scene;
-                _frame = UiKit.CardFrame("Card-" + scene.Id, parent, false);
+                _frame = UiKit.CardFrame(Slot + "-" + scene.Id, parent, false);
                 Image clip = UiFactory.CreateImage("Scene-" + scene.Id, parent, null, Color.white, raycast: tap != null);
                 _clip = clip.rectTransform;
                 clip.gameObject.AddComponent<RectMask2D>();
