@@ -79,7 +79,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Shop), HomeLook.All, _ => { });
-            Kit.PageHeader(p, r.Header, "Shop", () => { }, 1240, () => { });
+            Kit.PageHeader(p, r.Header, "Shop", coins: 1240);
         }
 
         /// <summary>The variant's strip in the tabs' place: its number on a dark disc and its name, on the owner's cream pill.</summary>

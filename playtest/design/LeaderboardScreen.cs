@@ -11,7 +11,7 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// The Leaderboard page after the owner's word, pictures and mockup of 2026-12-16 (the kit's
-    /// <see cref="LeaderboardLeagueLook"/>): the owner's blue page with rows of sprouts, back, the title on the pages' wooden
+    /// <see cref="LeaderboardLeagueLook"/>): the owner's blue page with rows of sprouts, the title on the pages' wooden
     /// sign, the blue info button (the Bloom League card, <see cref="Rules"/>) and the season's time left on a pill under the
     /// sign; the places as big rows (the rank's tab, the avatar, the name, the rank tier's round badge with the season's
     /// Golden Sprouts beside it, a thin line, the level), scrolling, and the player's own row pinned at the bottom while their
@@ -78,8 +78,6 @@ namespace Bloomlings.Playtest.Design
             DateTime now = app.LocalNow;
             DateTime utc = now.Kind == DateTimeKind.Utc ? now : now.ToUniversalTime();
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(LeaderboardLeagueLook.SeasonEnd(utc) - utc), fill: C.LeaderboardTimer.WithAlpha(0.92f));
-            Box back = r.Header.Back;
-            Kit.RoundButton(p, back.CenterX, back.CenterY, back.Width, "ui.back", app.CloseLeaderboard);
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, () => app.OpenOverlay(Overlay.CompetitionRules));
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Leaderboard), look, app.Navigate);
             if (app.HomeToastText != null)
@@ -225,7 +223,7 @@ namespace Bloomlings.Playtest.Design
             Kit.CardFrame(p, r.Panel);
             Kit.LockedNotice(p, r.Notice, NavPlace.Leaderboard, app.UnlockLevel(NavPlace.Leaderboard));
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Leaderboard), look, app.Navigate);
-            Kit.PageHeader(p, r.Header, PlaytestText.T("leaderboard.title"), app.CloseLeaderboard, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null);
+            Kit.PageHeader(p, r.Header, PlaytestText.T("leaderboard.title"));
         }
     }
 }

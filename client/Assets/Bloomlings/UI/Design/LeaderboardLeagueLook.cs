@@ -99,13 +99,6 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The list's side margins and its room under the timer and over the bottom menu, as shares of W.</summary>
         public const float SideShare = 0.02f, TopShare = 0.025f, BottomShare = 0.02f;
 
-        /// <summary>
-        /// The pages' sign (<c>ui9-sign-flowers</c>, 1061 × 255) as wide as it is drawn whole: the title takes the room
-        /// between back and the info button up to this width over its height, so it reads as the owner's picture and not
-        /// squeezed between its flowered ends (the owner's question of 2026-12-16).
-        /// </summary>
-        public const float TitleAspect = 1061f / 255f;
-
         /// <summary>The timer pill's width and height and its room under the header's row, as shares of W (the mockup's).</summary>
         public const float TimerWidthShare = 0.42f, TimerHeightShare = 0.062f, TimerGapShare = 0.008f;
 
@@ -178,8 +171,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The page in fractions of the safe width W: the pages' header (<see cref="ScreenLayout.PageHeader(Box)"/>) for
-        /// its back button and its wooden sign in the middle (the title, as wide as the room between back and the info button
-        /// allows up to <see cref="TitleAspect"/>), the info button mirroring back at the right; the
+        /// its line and its wooden sign in the middle (the title, <see cref="PageHeader.Title"/>: no back since the owner's
+        /// word of 2026-12-16, as long as the room to the info button allows), the info button where back stood mirrored at
+        /// the right; the
         /// timer pill <see cref="TimerGapShare"/> under the header's row; the list from <see cref="TopShare"/> under the timer
         /// to <see cref="BottomShare"/> over the bottom menu, <see cref="SideShare"/> in from the sides; the own row on its
         /// bottom, hiding the places that scroll under it.
@@ -191,10 +185,7 @@ namespace Bloomlings.Client.UI.Design
             PageHeader header = ScreenLayout.PageHeader(safe);
             Box back = header.Back;
             Box info = Box.FromCenter(safe.Right - (back.CenterX - safe.Left), back.CenterY, back.Width, back.Height);
-            Box banner = header.Banner;
-            float room = Math.Min(safe.CenterX - (back.Right + (PageHeader.GapShare * w)), info.Left - (PageHeader.GapShare * w) - safe.CenterX);
-            float half = Math.Min(room, banner.Height * TitleAspect / 2f);
-            var title = new Box(safe.CenterX - half, banner.Top, safe.CenterX + half, banner.Bottom);
+            Box title = header.Title(safe, null, info.Left);
             float timerTop = header.Row.Bottom + (TimerGapShare * w);
             var timer = new Box(safe.CenterX - (TimerWidthShare * w / 2f), timerTop, safe.CenterX + (TimerWidthShare * w / 2f), timerTop + (TimerHeightShare * w));
             float navTop = ScreenLayout.BottomNavTop(width, height, insets);

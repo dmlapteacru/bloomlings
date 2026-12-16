@@ -16,16 +16,29 @@ namespace Bloomlings.Playtest.Design
     public static partial class Kit
     {
         /// <summary>
-        /// A full-screen page's header row (§6.5, §6.6; the Wardrobe and the Store page; Unity's <c>UiKit.PageHeader</c>):
-        /// the cream round back button calling <paramref name="onBack"/>, the wooden banner with ivy carrying
-        /// <paramref name="title"/> and the Petals pill showing <paramref name="petals"/> (its "+" calls
-        /// <paramref name="onPlus"/>; none without it), all three centered on the kit's one line (<see cref="PageHeader"/>).
+        /// A full-screen page's header row (§6.5, §6.6; the Store, the Wardrobe, the locked pages, the profile; Unity's
+        /// <c>UiKit.PageHeader</c> keeps back and the coins until it is ported): the wooden sign with <paramref name="title"/>
+        /// in the middle, as long as <see cref="Bloomlings.Client.UI.Design.PageHeader.Title"/> lets it; since the owner's word
+        /// of 2026-12-16 no back button unless <paramref name="back"/> (the profile, which has no bottom menu; calling
+        /// <paramref name="onBack"/>) and the coins (the balance pill, no "+") only where <paramref name="coins"/> is given,
+        /// the Shop. All on the kit's one line.
         /// </summary>
-        public static void PageHeader(IPainter p, PageHeader header, string title, Action? onBack, long petals, Action? onPlus)
+        public static void PageHeader(IPainter p, PageHeader header, string title, bool back = false, Action? onBack = null, long? coins = null)
         {
-            RoundButton(p, header.Back.CenterX, header.Back.CenterY, header.Back.Width, "ui.back", onBack);
-            WoodSign(p, header.Banner, title, T.Title, SignDecor.Ivy, ivyScale: Bloomlings.Client.UI.Design.PageHeader.IvyScale);
-            PetalsPill(p, header.Petals, petals, onPlus);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            float? left = null, right = null;
+            if (back)
+            {
+                RoundButton(p, header.Back.CenterX, header.Back.CenterY, header.Back.Width, "ui.back", onBack);
+                left = header.Back.Right;
+            }
+
+            if (coins.HasValue)
+            {
+                right = PetalsPill(p, header.Petals, coins.Value, null).Pill.Left;
+            }
+
+            WoodSign(p, header.Title(safe, left, right), title, T.Title, SignDecor.Ivy, ivyScale: Bloomlings.Client.UI.Design.PageHeader.IvyScale);
         }
 
         /// <summary>

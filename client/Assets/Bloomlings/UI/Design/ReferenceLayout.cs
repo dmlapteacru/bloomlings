@@ -731,6 +731,34 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The banner's ivy clusters, as a share of their usual size (<see cref="GardenLook.IvyBox"/>).</summary>
         public const float IvyScale = 0.8f;
 
+        /// <summary>
+        /// The pages' flowered sign (<c>ui9-sign-flowers</c>, 1061 × 255): its width over its height, the longest a title's
+        /// sign is drawn (<see cref="Title"/>), so it reads as the owner's picture and not squeezed between its flowered ends.
+        /// </summary>
+        public const float SignAspect = 1061f / 255f;
+
+        /// <summary>The room kept between a title's sign and the safe area's side with nothing beside it, as a share of W.</summary>
+        public const float SideShare = 0.04f;
+
+        /// <summary>
+        /// The title's sign in the playtest's pages since the owner's word of 2026-12-16 ("remove back from the pages, stretch
+        /// the wooden title planks a little, and the coins only on the Shop and Home"): the banner's height in the middle of
+        /// <paramref name="safe"/>, as long as the room allows up to <see cref="SignAspect"/>; the room ends
+        /// <see cref="GapShare"/> before <paramref name="left"/> and <paramref name="right"/> (what stands beside it: the
+        /// profile's back, the Shop's coins, an info or album button), else <see cref="SideShare"/> in from the side, and it is
+        /// the same on both sides so the sign stays in the middle.
+        /// </summary>
+        public Box Title(Box safe, float? left = null, float? right = null)
+        {
+            float w = safe.Width;
+            float gap = GapShare * w;
+            float leftEdge = left.HasValue ? left.Value + gap : safe.Left + (SideShare * w);
+            float rightEdge = right.HasValue ? right.Value - gap : safe.Right - (SideShare * w);
+            float room = Math.Min(safe.CenterX - leftEdge, rightEdge - safe.CenterX);
+            float half = Math.Max(Banner.Width / 2f, Math.Min(room, Banner.Height * SignAspect / 2f));
+            return new Box(safe.CenterX - half, Banner.Top, safe.CenterX + half, Banner.Bottom);
+        }
+
         /// <summary>The one line the three share: the back button's middle.</summary>
         public float CenterY => Back.CenterY;
 

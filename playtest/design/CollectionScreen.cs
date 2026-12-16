@@ -69,7 +69,7 @@ namespace Bloomlings.Playtest.Design
                 }
             }
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Collection), look, app.Navigate);
-            Kit.PageHeader(p, r.Header, PlaytestText.T("collection.title"), app.CollectionBack, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null);
+            Kit.PageHeader(p, r.Header, PlaytestText.T("collection.title"));
             if (app.HomeToastText != null) Kit.Toast(p, r.Area, app.HomeToastText);
         }
 
