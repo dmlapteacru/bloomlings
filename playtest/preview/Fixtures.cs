@@ -537,9 +537,11 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets).Back);
                 Expect(app.Screen == Design.Screen.Leaderboard, "the Store page's back returns to the Leaderboard page");
                 Run(app, p, 0.1f);
-                Tap(p, LeaderboardHonorDesign.Page(p.Width, p.Height, p.Insets).Refresh);
-                Expect(app.HomeToastText == PlaytestText.T("leaderboard.offline_empty"), "Refresh says the playtest's leaderboard is offline");
-                Run(app, p, 1.7f);
+                Tap(p, LeaderboardScreen.InfoButton(p));
+                Expect(app.IsOpen(Overlay.CompetitionRules), "the Leaderboard page's info button opens the Bloom League card");
+                Run(app, p, 0.6f);
+                Expect(app.Back() && !app.IsOpen(Overlay.CompetitionRules), "the system back closes the Bloom League card");
+                Run(app, p, 0.3f);
                 Tap(p, NavTouch(p, app, NavPlace.Home));
                 Expect(app.Screen == Design.Screen.Home, "the Leaderboard page's Home returns to Home");
                 Run(app, p, 0.1f);
@@ -939,9 +941,9 @@ namespace Bloomlings.Playtest.Preview
                 for(int rank=4;rank<=14;rank++)rows.Add(new LeaderboardEntry(rank,rank==4?"GardenerWithAnExtremelyLongDisplayName":"Gardener "+rank,49000-rank,false,Appearance:new LeaderboardAppearance("avatar.twig_default",rank%2==0?"frame.stone_ring":"frame.wood_ring",null,null)));
                 app.PreviewLeaderboard=new LeaderboardPage(rows,own);app.Navigate(NavPlace.Leaderboard);Run(app,p,.1f);
                 Expect(Shows(p,"You")&&Shows(p,"87"),"own row remains visible separately from the neighbour scroll");
-                var r=LeaderboardHonorDesign.Page(p.Width,p.Height,p.Insets);
-                Drag(p,r.Rows.CenterX,r.Rows.CenterY,r.Rows.CenterX,r.Rows.CenterY-r.W*.12f);Run(app,p,.1f);
-                Expect(app.LeaderboardScrollOffset>0,"rank rows scroll with fixed podium and own row");
+                var r=LeaderboardLeagueLook.Page(p.Width,p.Height,p.Insets);
+                Drag(p,r.List.CenterX,r.List.CenterY,r.List.CenterX,r.List.CenterY-r.W*.12f);Run(app,p,.1f);
+                Expect(app.LeaderboardScrollOffset>0,"the places scroll under the fixed title and own row");
             });
             foreach(var sample in new[]{(230,false),(231,true)})
             {
@@ -2114,14 +2116,17 @@ namespace Bloomlings.Playtest.Preview
 
         public static IEnumerable<Fixture> Competition(ContentSet content)
         {
-            yield return new Fixture(260,"leaderboard-rules","Leaderboard proposal in the game UI",(p,data)=>
+            yield return new Fixture(260,"leaderboard-rules","Leaderboard: the Bloom League card behind the info button",(p,data)=>
             {
                 var app = new DesignApp(data,content,new Silence(),false); app.Meta.SkipTo(44); app.GoHome(); app.OpenLeaderboard();
                 Run(app,p,.6f);
-                Tap(p,LeaderboardScreen.RulesButton(p));
-                Expect(app.IsOpen(Overlay.CompetitionRules),"rules button opens the real native card");
+                Tap(p,LeaderboardScreen.InfoButton(p));
+                Expect(app.IsOpen(Overlay.CompetitionRules),"the info button opens the Bloom League card");
                 Run(app,p,.6f);
-                Expect(Shows(p,PlaytestText.T("leaderboard.rules_title")),"localized ranking rules");
+                p.Slots.Clear();Run(app,p,.1f);
+                Expect(Shows(p,PlaytestText.T("leaderboard.league")),"the card's title, the Bloom League");
+                Expect(Shows(p,PlaytestText.F("leaderboard.tier",1,10))&&Shows(p,PlaytestText.F("leaderboard.tier",501,1000)),"each shield with the places it holds");
+                foreach(LeagueShield shield in Enum.GetValues(typeof(LeagueShield)))Expect(p.Slots.Contains(LeaderboardLeagueLook.ShieldSlot(shield)),"the "+shield+" shield on the card");
                 Expect(!CompetitionRules.EnabledByDefault,"draft does not enable competitive submissions");
             });
         }

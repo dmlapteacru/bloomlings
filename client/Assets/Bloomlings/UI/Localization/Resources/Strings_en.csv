@@ -193,6 +193,11 @@ leaderboard.offline,Offline: showing the last known ranks
 leaderboard.you,You
 leaderboard.anonymous,Gardener
 leaderboard.rank,#{0}
+leaderboard.level,Level
+leaderboard.league,Bloom League
+leaderboard.league_earn,Win levels to earn Golden Sprouts. Beat a level on your first try for 50% more!
+leaderboard.league_bonus,Boosters are allowed. Restarting after a move or continuing after a loss ends the bonus for that level.
+leaderboard.tier,{0}–{1}
 wardrobe.title,Wardrobe
 wardrobe.soon_message,New looks are coming soon!
 wardrobe.soon_hint,The heroes are getting ready for you
@@ -513,13 +518,6 @@ purchase.server_reward_unavailable,This reward needs an online check or a verifi
 account.panel.pending_purchase,Pending purchase
 account.panel.server_account,Connected game account
 account.panel.economy_checked,Wallet checked. Gameplay progress remains saved on this device.
-leaderboard.rules,Ranking rules
-leaderboard.rules_title,Two ways to grow
-leaderboard.rules_progress,Progress board: your highest completed level. Replaying levels adds no progress.
-leaderboard.rules_week,Weekly competition proposal: the same daily puzzles for everyone. Best 5 days out of 7 count.
-leaderboard.rules_score,150 points without help; 125 with one assist; 100 with two. Everyone gets the same two free assists.
-leaderboard.rules_fair,No speed bonus or paid advantage. Equal scores share a place. Retry to improve your daily result.
-leaderboard.rules_pending,Weekly competition is not available yet. This preview does not affect your progress.
 win.reward_pending,Reward saved for online verification
 account.panel.check_wallet,Check wallet
 account.panel.server_pending,Purchases or rewards need an online check. Your progress is saved on this device.

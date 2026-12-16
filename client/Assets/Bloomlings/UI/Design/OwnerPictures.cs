@@ -326,6 +326,7 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith("variant-", System.StringComparison.Ordinal) => IconSlot(picture.Substring("variant-".Length)),
             _ when picture.StartsWith("field-", System.StringComparison.Ordinal) => GemSlot(picture.Substring("field-".Length)),
             _ when picture.StartsWith("nav-", System.StringComparison.Ordinal) => "icon.nav." + picture.Substring("nav-".Length),
+            _ when picture.StartsWith("leaderboard-shield-", System.StringComparison.Ordinal) => "ui.leaderboard.shield." + picture.Substring("leaderboard-shield-".Length),
             _ when picture.StartsWith("promo-noads-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.NoAds),
             _ when picture.StartsWith("promo-daily-", System.StringComparison.Ordinal) => HomePromo.Slot(PromoScene.Daily),
             _ when picture.StartsWith(TwigSling + ".", System.StringComparison.Ordinal) => "ui.minigame.twig",

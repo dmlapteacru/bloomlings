@@ -305,3 +305,25 @@ cut by `tools/navigation/buttons_2026_12_14.py`: alpha of 20 or less cleared, cu
 
 The other three of the five are in `client/Assets/Bloomlings/UI/Resources/Navigation/SOURCE.md` (the Coins' plus, Settings
 and back).
+
+## The Bloom League's shields — 2026-12-16
+
+Six pictures the owner sent in the chat on 2026-12-16 with "fix the Leaderboard page … shields of different colours for the top
+1000 grouped by colour and rank … the points in the shield under the sprout and the laurels" (the owner's own art): the shield
+with a white face in a gold rim, the same rim with the golden sprout and two laurel sprigs over a clear face, and the sprout,
+the sprigs and the sprout with the sprigs alone. The originals are kept as source data (not APK assets) in
+`tools/leaderboard/source/` (the sprout `sprout.png` 444 × 288 `e5c7b37fd1cc73ccf7104f9bb91173ea14e24379dfe6c4baac61eb0b0847b0f8`,
+`sprout-laurels.png` 1024² `d956a72c4e1afe179d432787a730c8b42f035cd2e20309add4c3cc76fa719182`, `laurel-left.png` 280 × 376
+`d7a4622ce478b1188b43f62ba9e7d59e66a3c4ce7bc6cf803b93a9296414d187` and `laurel-right.png` 280 × 376
+`c3ad2cf2b679402fb88f041198f4346c80d92cd92bd8999bfe9f209e5c642c1e` are not used yet).
+`python3 -I tools/leaderboard/prepare_shields.py` writes the five tiers: the white face (grown 6 px under the rim) filled with
+the tier's colour from its top colour to its bottom one, shaded by the white face's own light; the rim with the sprout and the
+sprigs laid over it; cut to the shield's alpha box and resized with Lanczos (premultiplied) to 360 px wide.
+
+| File | What | Owner's original (SHA-256) | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `leaderboard-shield-purple.png` | the Bloom League's shield of places 1–10: the owner's gold rim with the golden sprout and two laurel sprigs over a purple face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `1a931a1854d667c008e80b3bf6616518cf076e77a62e534f8639d61c5007a98d` |
+| `leaderboard-shield-red.png` | the Bloom League's shield of places 11–50: the owner's gold rim with the golden sprout and two laurel sprigs over a red face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `cee78a89a0c0527d7d8f68d09c54541195324a9f5c791a47e050dfbb2b2b2a04` |
+| `leaderboard-shield-blue.png` | the Bloom League's shield of places 51–100: the owner's gold rim with the golden sprout and two laurel sprigs over a blue face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `51044546ed18e7c45e5c678a38066d2bb95fd238586cefab8502a7a39d80d7da` |
+| `leaderboard-shield-green.png` | the Bloom League's shield of places 101–500: the owner's gold rim with the golden sprout and two laurel sprigs over a green face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `aae20b4dfb6c0aafbfb3a2c05b09101d5ded4ff41f582b5c1db7f9378af98c3e` |
+| `leaderboard-shield-bronze.png` | the Bloom League's shield of places 501–1000: the owner's gold rim with the golden sprout and two laurel sprigs over a bronze face, lighter at its top | `shield.png` 1024² `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6` (the face) and `shield-sprout-laurels.png` 1024² `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b` (the rim, sprout and sprigs) | 360 × 406 | `4733c4091c54cca49834f62973c478fbe7315489216b3ca47c9aa463b6b99268` |

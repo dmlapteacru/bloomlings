@@ -282,6 +282,16 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba AlbumPageEdge = Rgba.FromHex("#D2AC7A");
 
             /// <summary>
+            /// The Leaderboard page (the owner's word of 2026-12-16: "some solid colour", big rows with the place's number):
+            /// the page's one colour, a soft lilac; the places' tabs, tan, and gold, silver and bronze for the first three.
+            /// </summary>
+            public static readonly Rgba LeaderboardBackground = Rgba.FromHex("#8A78D2");
+            public static readonly Rgba LeaderboardTab = Rgba.FromHex("#E3BF8C");
+            public static readonly Rgba LeaderboardTabGold = Rgba.FromHex("#FFC531");
+            public static readonly Rgba LeaderboardTabSilver = Rgba.FromHex("#A8C3E6");
+            public static readonly Rgba LeaderboardTabBronze = Rgba.FromHex("#F0965A");
+
+            /// <summary>
             /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
             /// 2026-12-15): a deep navy glass, a light sheen fading down from its top, in a soft white line.
             /// </summary>
@@ -609,6 +619,11 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.album.page_back"] = AlbumPageBack,
                 ["ui.album.page_fold"] = AlbumPageFold,
                 ["ui.album.page_edge"] = AlbumPageEdge,
+                ["ui.leaderboard.bg"] = LeaderboardBackground,
+                ["ui.leaderboard.tab"] = LeaderboardTab,
+                ["ui.leaderboard.tab_gold"] = LeaderboardTabGold,
+                ["ui.leaderboard.tab_silver"] = LeaderboardTabSilver,
+                ["ui.leaderboard.tab_bronze"] = LeaderboardTabBronze,
                 ["ui.offer.glass_top"] = OfferGlassTop,
                 ["ui.offer.glass"] = OfferGlass,
                 ["ui.offer.glass_line"] = OfferGlassLine,
