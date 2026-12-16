@@ -26,14 +26,14 @@ namespace Bloomlings.Client.Tests
         {
             foreach ((DropletDropRegions r, Box safe, _) in Pages())
             {
-                foreach (Box b in new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Points, r.Plank, r.Drops }.Concat(r.Pots))
+                foreach (Box b in new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Plank, r.Drops }.Concat(r.Pots))
                 {
                     Assert.That(b.Within(safe), Is.True, safe + " " + b);
                 }
 
                 Assert.That(r.Info.Right < r.Logo.Left && r.Logo.Right < r.Close.Left, Is.True, safe + ": info, the logo, close");
-                Assert.That(r.Bar.Top, Is.GreaterThanOrEqualTo(r.Logo.Bottom - 1f), safe.ToString());
-                Assert.That(r.Timer.Top >= r.Bar.Bottom && r.Points.Top >= r.Bar.Bottom && r.Points.Left > r.Timer.Right, Is.True, safe + ": the time left and the points side by side under the bar");
+                Assert.That(r.Bar.Top - (ProgressBarLook.PlaqueRise * r.Bar.Height), Is.GreaterThanOrEqualTo(r.Logo.Bottom - 1f), safe + ": the bar's plaque under the logo (one bar, the points on its plaque)");
+                Assert.That(r.Timer.Top >= r.Bar.Bottom && System.Math.Abs(r.Timer.CenterX - safe.CenterX) < 1f, Is.True, safe + ": the time left under the bar's middle");
                 Assert.That(r.Branch.Top, Is.GreaterThanOrEqualTo(r.Timer.Bottom), safe + ": the branch under them");
                 Assert.That(r.RowYs[0] - (r.LeafHeight / 2f), Is.GreaterThan(r.HangY + (r.DropHeight / 2f)), safe + ": the leaves under the hanging drops");
                 Assert.That(r.Pots[0].Top, Is.GreaterThan(r.RowYs[r.RowYs.Count - 1] + (r.LeafHeight / 2f)), safe + ": the pots under the leaves");
@@ -105,11 +105,40 @@ namespace Bloomlings.Client.Tests
             Assert.That(DropletDropLook.Wiggle(-0.1f), Is.EqualTo(0f));
             Assert.That(System.Math.Abs(DropletDropLook.Wiggle(0.06f)), Is.GreaterThan(4f));
             Assert.That(DropletDropLook.Wiggle(DropletDropLook.WiggleSeconds), Is.EqualTo(0f));
-            Assert.That(DropletDropLook.Gain(0.1f).Scale, Is.GreaterThan(1.05f));
-            Assert.That(DropletDropLook.Gain(0.5f).Rise, Is.GreaterThan(DropletDropLook.Gain(0.1f).Rise), "+N rises");
-            Assert.That(DropletDropLook.Gain(DropletDropLook.GainSeconds).Alpha, Is.EqualTo(0f));
+            Assert.That(DropletDropLook.Pulse(0.1f), Is.GreaterThan(1.05f));
+            Assert.That(DropletDropLook.Pulse(DropletDropLook.GainSeconds), Is.EqualTo(1f));
             Assert.That(DropletDropLook.HitAt(DropletBoard.LeafRows - 1), Is.LessThan(DropletDropLook.FallTotal));
             Assert.That(DropletDropLook.Shake(0.1f), Is.Not.EqualTo(0f));
+        }
+
+        [Test]
+        public void ThePoints_PopOverThePot_FlyIntoTheBar_AndCountUpThere()
+        {
+            Assert.That(DropletDropLook.Pop(-0.1f), Is.EqualTo(0f));
+            Assert.That(DropletDropLook.Pop(DropletDropLook.PopSeconds * 0.5f), Is.GreaterThan(1f), "the +N pops past its size");
+            Assert.That(DropletDropLook.Pop(DropletDropLook.PopSeconds), Is.EqualTo(0f), "then flies");
+            float x0 = 500f, y0 = 1800f, x1 = 300f, y1 = 380f;
+            Assert.That(DropletDropLook.Fly(x0, y0, x1, y1, DropletDropLook.PopSeconds - 0.01f), Is.Null, "not before the pop");
+            (float sx, float sy, float ss) = DropletDropLook.Fly(x0, y0, x1, y1, DropletDropLook.PopSeconds + 1e-4f)!.Value;
+            Assert.That((sx, sy, ss), Is.EqualTo((x0, y0, 1f)).Using<(float, float, float)>((a, b) => System.Math.Abs(a.Item1 - b.Item1) < 0.5f && System.Math.Abs(a.Item2 - b.Item2) < 0.5f && System.Math.Abs(a.Item3 - b.Item3) < 0.01f), "from over the pot");
+            float lastY = sy;
+            for (int i = 1; i < 20; i++)
+            {
+                (float x, float y, _) = DropletDropLook.Fly(x0, y0, x1, y1, DropletDropLook.PopSeconds + (DropletDropLook.FlySeconds * i / 20f))!.Value;
+                Assert.That(y, Is.LessThanOrEqualTo(lastY + 0.01f), "always up toward the bar");
+                lastY = y;
+                Assert.That(x, Is.InRange(System.Math.Min(x0, x1) - 1f, System.Math.Max(x0, x1) + 1f));
+            }
+
+            (float ex, float ey, float es) = DropletDropLook.Fly(x0, y0, x1, y1, DropletDropLook.ArriveAfter - 1e-4f)!.Value;
+            Assert.That(System.Math.Abs(ex - x1) < 1f && System.Math.Abs(ey - y1) < 1f && es < 0.75f, Is.True, "into the bar's fill end, a little smaller");
+            Assert.That(DropletDropLook.Fly(x0, y0, x1, y1, DropletDropLook.ArriveAfter + 1e-3f), Is.Null);
+
+            Assert.That(DropletDropLook.Counted(DropletDropLook.ArriveAfter - 0.01f), Is.EqualTo(0f), "counted only once it arrives");
+            Assert.That(DropletDropLook.Counted(DropletDropLook.ArriveAfter + (DropletDropLook.CountSeconds / 2f)), Is.EqualTo(0.5f).Within(1e-3f), "counting up");
+            Assert.That(DropletDropLook.Counted(DropletDropLook.ArriveAfter + DropletDropLook.CountSeconds), Is.EqualTo(1f));
+            Assert.That(DropletDropLook.Splash(DropletDropLook.ArriveAfter + 0.1f).Alpha, Is.GreaterThan(0f), "a splash where it lands");
+            Assert.That(DropletDropLook.CreditedAfter, Is.EqualTo(DropletDropLook.FallTotal + DropletDropLook.ArriveAfter + DropletDropLook.CountSeconds).Within(1e-4f));
         }
 
         [Test]

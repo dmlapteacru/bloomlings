@@ -6,10 +6,10 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// Droplet Drop's page regions (<see cref="DropletDropLook.Page"/>): the header (info, close, the owner's logo), the
-    /// checkpoints' bar, the time left and the points under it, the owner's branch with a drop hanging over each lane, the
-    /// leaves' rows (their middles), the pots on the owner's plank, and the drops' card at the bottom.
+    /// checkpoints' bar (the points to the next milestone on its plaque) and the time left under it, the owner's branch with a
+    /// drop hanging over each lane, the leaves' rows (their middles), the pots on the owner's plank, and the drops' card.
     /// </summary>
-    public sealed record DropletDropRegions(Box Info, Box Close, Box Logo, Box Bar, Box Timer, Box Points, Box Branch,
+    public sealed record DropletDropRegions(Box Info, Box Close, Box Logo, Box Bar, Box Timer, Box Branch,
         float BoardLeft, float Lane, float HangY, float DropHeight, IReadOnlyList<float> RowYs, float LeafWidth, float LeafHeight,
         IReadOnlyList<Box> Pots, Box Plank, Box Drops, IReadOnlyList<Box> StartHits);
 
@@ -23,11 +23,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The header's and rows' sizes in reference units (a 1080 px page; the mockup measured): the side margin and the gap
         /// over the buttons, the round buttons, the logo's height (its aspect <see cref="LogoAspect"/>), the bar's side margin
-        /// and height, the time left's and the points' pills, the board's side margin, the drops' card, and the gaps.
+        /// and height (its plaque rising over it), the time left's pill, the board's side margin, the drops' card, and the gaps.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 200f, BarSide = 40f, BarHeight = 150f,
-            TimerWidth = 210f, PointsWidth = 280f, PillHeight = 60f, BoardSide = 24f, CardWidth = 236f, CardHeight = 200f, Gap = 14f,
-            BottomGap = 24f;
+            TimerWidth = 210f, PillHeight = 60f, BoardSide = 24f, CardWidth = 236f, CardHeight = 200f, Gap = 14f, BottomGap = 24f;
 
         /// <summary>The owner's pictures' aspects (<c>tools/droplet-drop/prepare_droplet.py</c>): the logo, the branch, the drop, the leaf, the pot, the plank.</summary>
         public const float LogoAspect = 768f / 325f, BranchAspect = 977f / 184f, DropAspect = 256f / 346f, LeafAspect = 256f / 180f,
@@ -52,12 +51,12 @@ namespace Bloomlings.Client.UI.Design
             float logoH = Math.Min(LogoHeight * u, room / LogoAspect), logoW = logoH * LogoAspect;
             float logoTop = safe.Top + (Math.Max(0f, HeaderTop - 8f) * u);
             Box logo = new Box(safe.CenterX - (logoW / 2f), logoTop, safe.CenterX + (logoW / 2f), logoTop + logoH);
-            float barTop = logo.Bottom + (2f * u);
+            // One bar (the owner's word of 2026-12-16: "two progress bars on top, do it differently"): its plaque, the points to
+            // the next milestone, rises over its top.
+            float barTop = logo.Bottom + (2f * u) + (ProgressBarLook.PlaqueRise * BarHeight * u);
             Box bar = new Box(safe.Left + (BarSide * u), barTop, safe.Right - (BarSide * u), barTop + (BarHeight * u));
-            float pillTop = bar.Bottom + (4f * u), pillH = PillHeight * u, pillGap = 16f * u;
-            float pillsW = (TimerWidth + PointsWidth) * u + pillGap;
-            Box timer = new Box(safe.CenterX - (pillsW / 2f), pillTop, safe.CenterX - (pillsW / 2f) + (TimerWidth * u), pillTop + pillH);
-            Box points = new Box(timer.Right + pillGap, pillTop, timer.Right + pillGap + (PointsWidth * u), pillTop + pillH);
+            float pillTop = bar.Bottom + (4f * u);
+            Box timer = Box.FromCenter(safe.CenterX, pillTop + (PillHeight * u / 2f), TimerWidth * u, PillHeight * u);
 
             float boardW = safe.Width - (2f * BoardSide * u), lane = boardW / DropletBoard.Lanes, boardLeft = safe.Left + (BoardSide * u);
             float branchW = boardW + (2f * 12f * u), branchH = branchW / BranchAspect;
@@ -93,7 +92,7 @@ namespace Bloomlings.Client.UI.Design
                 hits[i] = new Box(boardLeft + (i * lane) + 0.5f, branch.Top, boardLeft + ((i + 1) * lane) - 0.5f, Math.Max(hangY + (dropH * 0.6f), branch.Top + (140f * u)));
             }
 
-            return new DropletDropRegions(info, close, logo, bar, timer, points, branch, boardLeft, lane, hangY, dropH, rows, leafW, leafH,
+            return new DropletDropRegions(info, close, logo, bar, timer, branch, boardLeft, lane, hangY, dropH, rows, leafW, leafH,
                 pots, plank, card, hits);
         }
 
@@ -173,17 +172,81 @@ namespace Bloomlings.Client.UI.Design
             return (float)Math.Sin(t * Math.PI * 3f) * (1f - t) * 16f;
         }
 
-        /// <summary>A pot's pulse (its scale) and its "+N"'s rise (a share of the pot's height) and alpha <paramref name="since"/> a drop sank into it.</summary>
-        public static (float Scale, float Rise, float Alpha) Gain(float since)
+        /// <summary>A pot's pulse (its scale) <paramref name="since"/> a drop sank into it.</summary>
+        public static float Pulse(float since)
         {
-            if (since < 0f || since >= GainSeconds)
+            if (since < 0f || since >= GainSeconds * 0.2f)
             {
-                return (1f, 0f, 0f);
+                return 1f;
             }
 
-            float t = since / GainSeconds;
-            float scale = t < 0.2f ? 1f + (0.12f * (float)Math.Sin(t / 0.2f * Math.PI)) : 1f;
-            return (scale, 0.2f + (0.6f * t), t < 0.7f ? 1f : (1f - t) / 0.3f);
+            return 1f + (0.12f * (float)Math.Sin(since / (GainSeconds * 0.2f) * Math.PI));
+        }
+
+        // ---- The points' flight (the owner's word of 2026-12-16: "the +50 must fly beautifully as a drop into the progress
+        // bar, and fill it, so the player sees where they go and why") ------------------------------------------------------
+
+        /// <summary>
+        /// After a drop sinks: its "+N" pops over its pot, then flies as a drop into the bar's fill end, splashes there, and the
+        /// bar and its count fill with its points.
+        /// </summary>
+        public const float PopSeconds = 0.32f, FlySeconds = 0.72f, CountSeconds = 0.45f, SplashSeconds = 0.42f;
+
+        /// <summary>When the flying "+N" reaches the bar, after its drop sank.</summary>
+        public static float ArriveAfter => PopSeconds + FlySeconds;
+
+        /// <summary>How long after its tap a drop's points are all counted on the bar.</summary>
+        public static float CreditedAfter => FallTotal + ArriveAfter + CountSeconds;
+
+        /// <summary>The flying drop's height, a share of a hanging one's (big enough to follow up the page).</summary>
+        public const float FlightShare = 1.15f;
+
+        /// <summary>The "+N"'s scale over its pot <paramref name="since"/> its drop sank: popping in past its size and settling; 0 once it flies.</summary>
+        public static float Pop(float since)
+        {
+            if (since < 0f || since >= PopSeconds)
+            {
+                return 0f;
+            }
+
+            float t = since / PopSeconds;
+            return t < 0.55f ? 1.2f * (t / 0.55f) : 1.2f - (0.2f * ((t - 0.55f) / 0.45f));
+        }
+
+        /// <summary>
+        /// The flying "+N" drop <paramref name="since"/> its drop sank, from (<paramref name="x0"/>, <paramref name="y0"/>) over
+        /// its pot to (<paramref name="x1"/>, <paramref name="y1"/>) on the bar: rising straight up first, then swinging over
+        /// to the bar, eased in and out, shrinking a little; null outside the flight.
+        /// </summary>
+        public static (float X, float Y, float Scale)? Fly(float x0, float y0, float x1, float y1, float since)
+        {
+            float t = (since - PopSeconds) / FlySeconds;
+            if (t < 0f || t >= 1f)
+            {
+                return null;
+            }
+
+            float e = t * t * (3f - (2f * t));
+            float cx = x0, cy = y1 + ((y0 - y1) * 0.18f);
+            float a = 1f - e;
+            float x = (a * a * x0) + (2f * a * e * cx) + (e * e * x1);
+            float y = (a * a * y0) + (2f * a * e * cy) + (e * e * y1);
+            return (x, y, 1f - (0.3f * e));
+        }
+
+        /// <summary>The share of a drop's points counted on the bar <paramref name="since"/> it sank (0 until its "+N" arrives, 1 once counted).</summary>
+        public static float Counted(float since) => Math.Max(0f, Math.Min(1f, (since - ArriveAfter) / CountSeconds));
+
+        /// <summary>The splash at the bar where the "+N" arrives <paramref name="since"/> its drop sank: a ring's growth (0–1) and alpha.</summary>
+        public static (float Grow, float Alpha) Splash(float since)
+        {
+            float t = (since - ArriveAfter) / SplashSeconds;
+            if (t < 0f || t >= 1f)
+            {
+                return (0f, 0f);
+            }
+
+            return (t, 1f - t);
         }
 
         /// <summary>A sideways shake <paramref name="since"/> a refused tap (a share of the box's width).</summary>

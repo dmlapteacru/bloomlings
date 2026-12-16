@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
+using SkiaSharp;
 
 namespace Bloomlings.Playtest.Preview
 {
@@ -56,7 +58,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 DropletDropRegions r = DropletDropScreen.Regions(p);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-                Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Points, r.Branch, r.Plank, r.Drops }.All(b => b.Within(safe)) && r.Pots.All(b => b.Within(safe)), "everything in the safe area");
+                Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Branch, r.Plank, r.Drops }.All(b => b.Within(safe)) && r.Pots.All(b => b.Within(safe)), "everything in the safe area");
                 Expect(r.Info.Right < r.Logo.Left && r.Logo.Right < r.Close.Left, "info, the logo, close");
                 Expect(r.Bar.Top >= r.Logo.Bottom - 1f && r.Timer.Top >= r.Bar.Bottom && r.Branch.Top >= r.Timer.Bottom && r.RowYs[0] > r.HangY && r.Pots[0].Top > r.RowYs[r.RowYs.Count - 1] && r.Drops.Top >= r.Plank.Bottom, "the rows in the mockup's order");
                 foreach (string picture in new[] { DropletDropScreen.Logo, DropletDropScreen.Background, DropletDropScreen.Branch, DropletDropScreen.Drop, DropletDropScreen.Leaf, DropletDropScreen.Pot, DropletDropScreen.Plank })
@@ -64,14 +66,15 @@ namespace Bloomlings.Playtest.Preview
                     Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's " + picture + " when the build carries it");
                 }
 
-                Expect(Shows(p, PlaytestText.F("minigame.droplet.points", 0, DropletBoard.Milestones[0])), "0 / 100");
+                Expect(Shows(p, PlaytestText.F("minigame.droplet.points", 0, DropletBoard.Milestones[0])), "0 / 100 on the bar's plaque");
+                Expect(p.Slots.Contains("ui.progress.plaque"), "one bar, its count on its plaque");
                 Expect(DropletBoard.PotPoints.All(v => Shows(p, PlaytestText.F("minigame.droplet.value", v))), "the pots' points");
                 Expect(Shows(p, PlaytestText.F("minigame.droplet.count", DropletDropGame.StartDrops)), "the drops' count");
                 Expect(Shows(p, SlingshotPhysicsScreen.CountText(app.Droplet.Checkpoints.All[0].Reward)), "the first checkpoint's count on its icon");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes it");
             });
 
-            yield return new Fixture(502, "droplet-falling", "Drops in the air: three let fall a moment apart from three lanes, hopping down the leaves, struck leaves wiggling, the first one sinking into its pot with its +N", (p, data) =>
+            yield return new Fixture(502, "droplet-falling", "Drops in the air: three let fall a moment apart from three lanes, hopping down the leaves, struck leaves wiggling, the first one sunk into its pot, its +N popping over it", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 DropletDropSession s = app.Droplet;
@@ -83,7 +86,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.6f);
                 Tap(p, r.StartHits[4]);
                 Run(app, p, DropletDropLook.FallTotal - 1.3f + 0.15f);
-                Expect(s.Game.Runs.Count == 3 && s.ShownPoints(app.Now) == s.Game.Runs[0].Points, "three drops let fall, the first one sunk");
+                Expect(s.Game.Runs.Count == 3 && s.ShownPoints(app.Now) == 0f, "three drops let fall, the first one sunk, its points not yet on the bar");
+                Expect(p.Slots.Contains("ui.minigame.droplet.gain"), "its +N over its pot");
                 Expect(p.Slots.Contains("ui.minigame.droplet.leaf") && p.Slots.Contains("ui.minigame.droplet.drop"), "the leaves and the drops");
             });
 
@@ -95,7 +99,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, r.StartHits[3]);
                 Run(app, p, 0.2f);
                 Tap(p, r.StartHits[2]);
-                Run(app, p, DropletDropLook.FallTotal + 0.3f);
+                Run(app, p, DropletDropLook.CreditedAfter + 0.3f);
                 Expect(s.Game.Drops == 0 && s.Game.Runs.Count == 2, "both drops fell");
                 Tap(p, r.StartHits[3]);
                 Run(app, p, 0.12f);
@@ -129,7 +133,7 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 s.Sync(app.Now);
-                Run(app, p, DropletDropLook.FallTotal + DropletDropLook.ReachedDelay + 0.5f);
+                Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.5f);
                 Expect(s.CardDue(app.Now) && Shows(p, PlaytestText.T("minigame.droplet.cleared")) && Shows(p, PlaytestText.T("minigame.droplet.next")), "the card and Keep dropping");
                 Expect(Shows(p, SlingshotScreen.RewardText(DropletBoard.Rewards[0])), "its reward");
                 Tap(p, p.Hits.Last(h => h.Box.Width > p.U(200f)).Box);
@@ -142,8 +146,52 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 s.Sync(app.Now);
-                Run(app, p, DropletDropLook.FallTotal + DropletDropLook.ReachedDelay + 0.5f);
+                Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.5f);
                 Expect(Shows(p, SlingshotScreen.RewardText(DropletBoard.Rewards[1])), "the second milestone's card over the page");
+            });
+
+            yield return new Fixture(507, "droplet-flight", "The points' flight (the owner's word of 2026-12-16): a drop sunk into the 50, its +50 flying as a drop up into the bar, smaller drops trailing it, the bar and its plaque about to fill", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                DropletDropSession s = app.Droplet;
+                DropletDropRegions r = DropletDropScreen.Regions(p);
+                s.Game.AddDrops(40);
+                DropletRun? fifty = null;
+                while (fifty == null)
+                {
+                    DropletRun run = s.Game.Drip(3)!;
+                    fifty = run.Points == 50 ? run : null;
+                    s.Sync(app.Now);
+                    Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
+                    if (s.CardDue(app.Now))
+                    {
+                        s.Continue(app.Now);
+                        Run(app, p, 1.2f);
+                    }
+                }
+
+                // A fresh one sunk into the 50, caught two thirds of the way up.
+                while (true)
+                {
+                    DropletRun run = s.Game.Drip(3)!;
+                    s.Sync(app.Now);
+                    if (run.Points == 50)
+                    {
+                        break;
+                    }
+
+                    Run(app, p, DropletDropLook.CreditedAfter + 0.1f);
+                    if (s.CardDue(app.Now))
+                    {
+                        s.Continue(app.Now);
+                        Run(app, p, 1.2f);
+                    }
+                }
+
+                float before = s.ShownPoints(app.Now);
+                Run(app, p, DropletDropLook.FallTotal + DropletDropLook.PopSeconds + (DropletDropLook.FlySeconds * 0.66f));
+                Expect(s.ShownPoints(app.Now) == before && p.Slots.Contains("ui.minigame.droplet.gain"), "the +50 in the air, not yet counted");
+                _ = r;
             });
 
             yield return new Fixture(505, "droplet-explainer", "Droplet Drop's explainer: the bar and the points lit with their caption, the branch with its drops, the pots with theirs, Tap to continue", (p, data) =>
@@ -170,7 +218,7 @@ namespace Bloomlings.Playtest.Preview
                     }
 
                     s.Sync(app.Now);
-                    Run(app, p, DropletDropLook.FallTotal + DropletDropLook.ReachedDelay + 0.3f);
+                    Run(app, p, DropletDropLook.CreditedAfter + DropletDropLook.ReachedDelay + 0.3f);
                     Expect(s.CardDue(app.Now), "milestone " + (k + 1) + " reached");
                     s.Continue(app.Now);
                 }
@@ -192,6 +240,55 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.9f);
                 Expect(s.Acknowledged == 3 && s.Game.Runs.Count > before, "three milestones closed, drops falling on");
             });
+        }
+
+        /// <summary>
+        /// The points' flight on video (<c>--droplet-motion</c>, 19.5×9 at 30 frames a second, written at half size): the page,
+        /// a drop let fall over the 50 and another beside it, each hopping down the leaves into its pot, its "+N" popping and
+        /// flying as a drop into the bar, which fills with it, its plaque counting up.
+        /// </summary>
+        public static void DropletMotion(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "droplet-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, "minigame:droplet"));
+            Run(app, p, 0.5f);
+            app.Droplet.Game.AddDrops(8);
+            DropletDropRegions r = DropletDropScreen.Regions(p);
+            int n = 0;
+            void Film(float seconds)
+            {
+                for (int i = 0; i < (int)Math.Round(seconds / Frame); i++)
+                {
+                    Run(app, p, Frame);
+                    using SKImage frame = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(frame);
+                    using SKBitmap half = full.Resize(new SKImageInfo((int)(p.Width / 2f), (int)(p.Height / 2f)), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            Film(0.5f);
+            Tap(p, r.StartHits[3]);
+            Film(0.9f);
+            Tap(p, r.StartHits[2]);
+            Film(DropletDropLook.CreditedAfter + 0.8f);
         }
     }
 }
