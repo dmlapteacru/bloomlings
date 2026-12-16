@@ -12,32 +12,39 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// The stages popup's regions in screen pixels (<see cref="MiniGameStagesLook.Layout"/>): the time left on its pill at the
-    /// top, the well, the track down the well's left, and a row and a node a stage, stage 0 at the bottom and the final prize at
-    /// the top.
+    /// top, the well, the view the stages scroll in (the well less its rim), the track down the well's left, a card and a node
+    /// a stage (stage 0 at the bottom and the final prize at the top, moved by the scroll), and how far the stages scroll.
     /// </summary>
-    public sealed record MiniGameStagesRegions(Box Timer, Box Well, Box Track, Box[] Rows, Box[] Nodes);
+    public sealed record MiniGameStagesRegions(Box Timer, Box Well, Box View, Box Track, Box[] Rows, Box[] Nodes, float MaxScroll);
 
-    /// <summary>A stage row's parts: the reward's icon, its amount, the stage's goal under it (where the game has one) and the badge at the right.</summary>
+    /// <summary>
+    /// A stage card's parts: the reward's big icon in its middle with the light behind it, its amount under the icon, the
+    /// padlock on its bottom right corner and the check in its middle once claimed.
+    /// </summary>
     public readonly struct StageRowParts
     {
-        public StageRowParts(Box row, Box icon, Box amount, Box goal, Box badge)
+        public StageRowParts(Box row, Box light, Box icon, Box amount, Box badge, Box check)
         {
             Row = row;
+            Check = check;
+            Light = light;
             Icon = icon;
             Amount = amount;
-            Goal = goal;
             Badge = badge;
         }
 
         public Box Row { get; }
 
+        public Box Light { get; }
+
         public Box Icon { get; }
 
         public Box Amount { get; }
 
-        public Box Goal { get; }
-
         public Box Badge { get; }
+
+        /// <summary>A claimed stage's check, in the card's middle instead of the reward.</summary>
+        public Box Check { get; }
     }
 
     /// <summary>
@@ -45,12 +52,20 @@ namespace Bloomlings.Client.UI.Design
     /// the mini-games, showing all the achievements and stages of that mini-game", after the reference game's event card,
     /// "adapted to our design"), engine-free: the popups' card with the game's title on its sign, the time left on the dark
     /// pill under it, and a well holding the stages from the first at the bottom to the final prize at the top, as a road up
-    /// to the chest. Down the well's left runs the Daily Reward's track (<see cref="DailyRewardCard"/>): a sunk groove, green
+    /// to the chest, each stage a big card with its reward big in its middle (the owner's word of that day: "not narrow
+    /// reward cards; as in the reference, big cards and the reward big in the middle"). Down the well's left runs the Daily Reward's track (<see cref="DailyRewardCard"/>): a sunk groove, green
     /// from the first stage up to the one being played, and a node a stage with its number (a done stage's green ball, the
-    /// current one's bigger green ball breathing in a warm glow, a later one's cream knob). Each stage's row is a raised cream
-    /// slab with its reward's icon and amount (and the stage's goal where the game has one, such as Droplet Drop's points): a
-    /// done stage's faded with the check at its right, the current one's in the own row's green, a later one's with the
-    /// padlock; the final prize's row a little taller for the chest. On opening the green fills up the groove to the current
+    /// current one's bigger green ball breathing in a warm glow, a later one's cream knob). The stages scroll in the well, about
+    /// <see cref="VisibleCards"/> cards at a time (the owner's next word: "they must scroll; about 4 must fit on one full
+    /// screen"; the popup <see cref="ScreenShare"/> of the screen's height), and on opening the view follows the green up to the current stage
+    /// (<see cref="Focus"/>) until the player drags it. Each stage's card is the Store's
+    /// card, its gold border round a warm cream face, the current stage's in the green border (the owner's words: "other
+    /// cards, with an outline, not right against the edges: gaps from the edge and from the progress dots", then "smaller
+    /// boxes, the boxes of the Store's cards"), clear of the track and of the well's sides (<see cref="CardGapUnits"/>,
+    /// <see cref="CardSideUnits"/>), with no goal on it (the owner: "do not show the points in this popup"): a claimed stage's card shows the check instead of its reward ("the ones already taken: a check instead of the
+    /// reward"), the current one's its reward big in the middle on a soft light and its amount under it, a later
+    /// one's its reward and the album's gold padlock on its bottom right corner ("the padlock we have as an asset, from the
+    /// new album; put it on the card's bottom right corner").  On opening the green fills up the groove to the current
     /// stage (<see cref="FillSeconds"/>, quick then settling, as the bars' fill, <see cref="ProgressMotion"/>), each done node
     /// popping as it passes (<see cref="PassedAt"/>, <see cref="NodePop"/>).
     /// </summary>
@@ -59,11 +74,20 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The time left: its pill's top gap, height and width, and the gap under it (reference units).</summary>
         public const float TimerTopUnits = 4f, TimerUnits = 62f, TimerWidthUnits = 280f, TimerGapUnits = 20f;
 
-        /// <summary>The well: its padding, a stage row's height, the final prize's row's, and the gap between rows (reference units).</summary>
-        public const float WellPadUnits = 18f, RowUnits = 128f, LastRowUnits = 164f, RowGapUnits = 14f;
+        /// <summary>The well: its padding at the list's ends, its rim the view keeps clear of, and the gap between cards (reference units).</summary>
+        public const float WellPadUnits = 24f, WellRimUnits = 6f, RowGapUnits = 22f;
+
+        /// <summary>How many cards the well shows at a time: a little over four, the fifth peeking to say the list scrolls.</summary>
+        public const float VisibleCards = 4.3f;
+
+        /// <summary>The popup's height as a share of the screen's (the owner's word of 2026-12-16: "the popup itself at 75 % of the screen").</summary>
+        public const float ScreenShare = 0.75f;
+
+        /// <summary>A card's gap from the track's nodes at its left and from the well's side at its right (reference units).</summary>
+        public const float CardGapUnits = 26f, CardSideUnits = 36f;
 
         /// <summary>The track's column at the well's left, its groove's width, and a node's size (reference units).</summary>
-        public const float TrackUnits = 108f, GrooveUnits = 14f, NodeUnits = 66f;
+        public const float TrackUnits = 112f, GrooveUnits = 16f, NodeUnits = 72f;
 
         /// <summary>The current stage's node is this much bigger than the others.</summary>
         public const float CurrentNodeScale = 1.2f;
@@ -80,50 +104,76 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The current node's breath: its period and how much it grows.</summary>
         public const float BreathSeconds = 1.6f, BreathGrowth = 0.07f;
 
-        /// <summary>A done stage's reward is drawn at this opacity.</summary>
-        public const float DoneAlpha = 0.6f;
+        /// <summary>A claimed stage's check, in its card's middle instead of the reward, as a share of the card's height.</summary>
+        public const float DoneCheckShare = 0.5f;
 
-        /// <summary>The card's content height in reference units for <paramref name="count"/> stages.</summary>
-        public static float ContentUnits(int count) => TimerTopUnits + TimerUnits + TimerGapUnits + WellUnits(count) + BottomUnits;
-
-        private static float WellUnits(int count)
+        /// <summary>
+        /// The card's content height in reference units that makes the popup <see cref="ScreenShare"/> of a
+        /// <paramref name="width"/> × <paramref name="height"/> screen's height (the card's own cap still holds).
+        /// </summary>
+        public static float ContentUnits(float width, float height, Insets insets)
         {
-            int n = Math.Max(1, count);
-            return (2f * WellPadUnits) + ((n - 1) * (RowUnits + RowGapUnits)) + LastRowUnits;
+            float unit = DesignTokens.ScaleFor(width, height);
+            float empty = ScreenLayout.Card(width, height, insets, 0f).Card.Height;
+            return Math.Max(0f, ((ScreenShare * height) - empty) / unit);
         }
 
         /// <summary>
-        /// The popup's regions in the card's <paramref name="body"/> for <paramref name="count"/> stages (at least one): the
-        /// timer's pill centred at the top, the well across the body under it, the rows at the track's right from stage 0 at
-        /// the well's bottom up to the final prize at its top, each node on the track at its row's middle, and the groove from
-        /// the first node up to the last.
+        /// The popup's regions in the card's <paramref name="body"/> for <paramref name="count"/> stages (at least one),
+        /// scrolled up by <paramref name="scroll"/> pixels (clamped to 0 … <see cref="MiniGameStagesRegions.MaxScroll"/>; 0 shows
+        /// the first stage at the well's bottom): the timer's pill centred at the top, the well filling the body under it, the
+        /// cards a size that shows <see cref="VisibleCards"/> of them, at the track's right from stage 0 up to the final prize,
+        /// each node on the track at its card's middle, and the groove from the first node up to the last.
         /// </summary>
-        public static MiniGameStagesRegions Layout(Box body, float unit, int count)
+        public static MiniGameStagesRegions Layout(Box body, float unit, int count, float scroll = 0f)
         {
             int n = Math.Max(1, count);
             float timerTop = body.Top + (TimerTopUnits * unit);
             Box timer = Box.FromCenter(body.CenterX, timerTop + (TimerUnits * unit / 2f), TimerWidthUnits * unit, TimerUnits * unit);
             float wellTop = timer.Bottom + (TimerGapUnits * unit);
-            var well = new Box(body.Left, wellTop, body.Right, wellTop + (WellUnits(n) * unit));
+            var well = new Box(body.Left, wellTop, body.Right, Math.Max(wellTop + unit, body.Bottom - (BottomUnits * unit)));
+            float rim = WellRimUnits * unit;
+            var view = new Box(well.Left, well.Top + rim, well.Right, well.Bottom - rim);
+            float pad = WellPadUnits * unit, gap = RowGapUnits * unit;
+            float h = Math.Max(unit, ((well.Height - (2f * pad) + gap) / VisibleCards) - gap);
+            float content = (2f * pad) + (n * h) + ((n - 1) * gap);
+            float max = Math.Max(0f, content - well.Height);
+            float shift = Math.Max(0f, Math.Min(max, scroll));
             float trackX = well.Left + (TrackUnits * unit / 2f) + (4f * unit);
             float node = NodeUnits * unit;
             var rows = new Box[n];
             var nodes = new Box[n];
-            float bottom = well.Bottom - (WellPadUnits * unit);
+            float bottom = well.Bottom - pad + shift;
             for (int i = 0; i < n; i++)
             {
-                float h = (i == n - 1 ? LastRowUnits : RowUnits) * unit;
-                rows[i] = new Box(well.Left + (TrackUnits * unit), bottom - h, well.Right - (WellPadUnits * unit), bottom);
+                rows[i] = new Box(well.Left + ((TrackUnits + CardGapUnits) * unit), bottom - h, well.Right - (CardSideUnits * unit), bottom);
                 nodes[i] = Box.FromCenter(trackX, rows[i].CenterY, node, node);
-                bottom = rows[i].Top - (RowGapUnits * unit);
+                bottom = rows[i].Top - gap;
             }
 
             float groove = GrooveUnits * unit;
             Box track = n > 1
                 ? new Box(trackX - (groove / 2f), nodes[n - 1].CenterY, trackX + (groove / 2f), nodes[0].CenterY)
                 : Box.FromCenter(trackX, nodes[0].CenterY, 0f, 0f);
-            return new MiniGameStagesRegions(timer, well, track, rows, nodes);
+            return new MiniGameStagesRegions(timer, well, view, track, rows, nodes, max);
         }
+
+        /// <summary>
+        /// The scroll that brings stage <paramref name="stage"/>'s card to the view's middle (as near as the list's ends allow),
+        /// from regions laid out unscrolled.
+        /// </summary>
+        public static float Focus(MiniGameStagesRegions unscrolled, int stage)
+        {
+            int i = Math.Max(0, Math.Min(unscrolled.Rows.Length - 1, stage));
+            return Math.Max(0f, Math.Min(unscrolled.MaxScroll, unscrolled.View.CenterY - unscrolled.Rows[i].CenterY));
+        }
+
+        /// <summary>
+        /// The view's scroll <paramref name="since"/> seconds after opening while the player has not dragged it: following the
+        /// green from the bottom up to <see cref="Focus"/> on the current stage.
+        /// </summary>
+        public static float Following(MiniGameStagesRegions unscrolled, int reached, float since) =>
+            Focus(unscrolled, FillTo(reached, unscrolled.Rows.Length)) * FillShare(since);
 
         /// <summary>Stage <paramref name="stage"/>'s state with <paramref name="reached"/> stages done.</summary>
         public static StageRowState State(int stage, int reached) =>
@@ -207,32 +257,30 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// A row's parts: the reward's icon from its left (0.66 of its height, 0.8 on the final prize's taller row), its
-        /// amount after it, the badge (the check or the padlock) at its right; with a <paramref name="goal"/> the amount
-        /// moves up and the goal takes a smaller line under it (an empty goal box without).
+        /// A stage card's parts: the reward's icon big in the middle (0.52 of the card's height, at most a third of its width,
+        /// a little above its middle) on a soft light round it, its amount under the icon, the check in the middle instead of
+        /// them once claimed (<see cref="DoneCheckShare"/>), the padlock (<see cref="PadlockShare"/> of the height) on the
+        /// card's bottom right corner, a little out over it.
         /// </summary>
-        public static StageRowParts Row(Box row, bool last, bool goal = false)
+        public static StageRowParts Row(Box row)
         {
             float h = row.Height;
-
-            // The badge and the letters keep a stage row's size on the final prize's taller row.
-            float b = last ? h * RowUnits / LastRowUnits : h;
-            float icon = h * (last ? 0.8f : 0.66f);
-            var iconBox = new Box(row.Left + (b * 0.16f), row.CenterY - (icon / 2f), row.Left + (b * 0.16f) + icon, row.CenterY + (icon / 2f));
-            float badge = b * 0.56f;
-            Box badgeBox = Box.FromCenter(row.Right - (b * 0.14f) - (badge / 2f), row.CenterY, badge, badge);
-            float text = b * 0.26f;
-            float left = iconBox.Right + (b * 0.1f), right = badgeBox.Left - (b * 0.12f);
-            if (!goal)
-            {
-                var alone = new Box(left, row.CenterY - text, right, row.CenterY + text);
-                return new StageRowParts(row, iconBox, alone, new Box(left, row.CenterY, left, row.CenterY), badgeBox);
-            }
-
-            float up = b * 0.15f, small = b * 0.17f;
-            var amount = new Box(left, row.CenterY - up - text, right, row.CenterY - up + text);
-            var line = new Box(left, amount.Bottom - (b * 0.02f), right, amount.Bottom - (b * 0.02f) + (2f * small));
-            return new StageRowParts(row, iconBox, amount, line, badgeBox);
+            float icon = Math.Min(h * 0.52f, row.Width * 0.34f);
+            float iconY = row.Top + (h * 0.09f) + (icon / 2f);
+            Box iconBox = Box.FromCenter(row.CenterX, iconY, icon, icon);
+            float light = icon * 1.5f;
+            Box lightBox = Box.FromCenter(row.CenterX, iconY, light, light);
+            float text = h * 0.13f;
+            float amountY = row.Bottom - (h * 0.08f) - text;
+            var amount = new Box(row.CenterX - (row.Width * 0.28f), amountY - text, row.CenterX + (row.Width * 0.28f), amountY + text);
+            float badge = h * PadlockShare;
+            Box badgeBox = Box.FromCenter(row.Right - (badge * 0.32f), row.Bottom - (badge * 0.32f), badge, badge);
+            float check = h * DoneCheckShare;
+            Box checkBox = Box.FromCenter(row.CenterX, row.CenterY, check, check);
+            return new StageRowParts(row, lightBox, iconBox, amount, badgeBox, checkBox);
         }
+
+        /// <summary>The padlock's size as a share of its card's height.</summary>
+        public const float PadlockShare = 0.36f;
     }
 }

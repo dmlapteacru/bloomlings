@@ -1422,8 +1422,12 @@ namespace Bloomlings.Playtest.Design
         public void OpenStages(MiniGameKind kind)
         {
             StagesGame = kind;
+            StagesScroll = null;
             OpenOverlay(Overlay.MiniGameStages);
         }
+
+        /// <summary>How far the player has scrolled the stages popup's list up (pixels), or null while the view follows the green to the current stage.</summary>
+        public float? StagesScroll { get; set; }
 
         /// <summary>The open explainer's builder (from its page's layout, every frame) and its clock (made at its first frame).</summary>
         private Func<IPainter, Explainer>? _explainer;

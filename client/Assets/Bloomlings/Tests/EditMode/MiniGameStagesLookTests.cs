@@ -7,7 +7,7 @@ namespace Bloomlings.Client.Tests
     /// <summary>
     /// The mini-games' stages popup (the owner's word of 2026-12-16: a tap on the progress bar shows every stage of the game):
     /// the stages up the well from the first at the bottom to the chest at the top, each node on its row, the states, the
-    /// green climbing the groove to the stage being played, and a row's parts.
+    /// green climbing the groove to the stage being played, and a big card's parts (the reward big in its middle).
     /// </summary>
     public class MiniGameStagesLookTests
     {
@@ -21,12 +21,14 @@ namespace Bloomlings.Client.Tests
 
         private static MiniGameStagesRegions Layout(float width, float height, Insets insets, int count, out Box body)
         {
-            body = ScreenLayout.Card(width, height, insets, MiniGameStagesLook.ContentUnits(count)).Body;
+            CardRegions card = ScreenLayout.Card(width, height, insets, MiniGameStagesLook.ContentUnits(width, height, insets));
+            Assert.That(card.Card.Height, Is.EqualTo(height * MiniGameStagesLook.ScreenShare).Within(1f), "the popup three quarters of the screen");
+            body = card.Body;
             return MiniGameStagesLook.Layout(body, DesignTokens.ScaleFor(width, height), count);
         }
 
         [Test]
-        public void TheStages_RunUpTheWell_FromTheFirst_ToTheChestAtTheTop()
+        public void TheStages_RunUpTheWell_FromTheFirst_ToTheChestAtTheTop_AboutFourAScreen()
         {
             foreach ((float width, float height, Insets insets) in Phones)
             {
@@ -35,22 +37,47 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Timer.Top, Is.GreaterThanOrEqualTo(body.Top), "the time left at the body's top");
                 Assert.That(r.Timer.Bottom, Is.LessThan(r.Well.Top), "the time left over the well");
                 Assert.That(r.Well.Bottom, Is.LessThanOrEqualTo(body.Bottom + 0.5f), "the well fits the card on " + width + "×" + height);
+                Assert.That(r.View.Top, Is.GreaterThan(r.Well.Top).And.LessThan(r.Well.Bottom), "the view inside the well");
+                Assert.That(r.Rows[0].Height * 4f, Is.LessThan(r.View.Height), "a little over four cards a screen");
+                Assert.That(r.Rows[0].Height * 5f, Is.GreaterThan(r.View.Height), "not five");
+                Assert.That(r.MaxScroll, Is.GreaterThan(0f), "six stages scroll");
+                Assert.That(r.Rows[0].Bottom, Is.LessThan(r.View.Bottom), "the first stage at the bottom, unscrolled");
                 for (int i = 0; i < 6; i++)
                 {
-                    Assert.That(r.Rows[i].Top, Is.GreaterThan(r.Well.Top).And.LessThan(r.Well.Bottom), "row " + i + " in the well");
-                    Assert.That(r.Rows[i].Bottom, Is.LessThan(r.Well.Bottom));
-                    Assert.That(r.Rows[i].Left, Is.GreaterThan(r.Nodes[i].Right), "the row at the track's right");
-                    Assert.That(r.Nodes[i].CenterY, Is.EqualTo(r.Rows[i].CenterY).Within(0.01f), "the node at its row's middle");
+                    Assert.That(r.Rows[i].Height, Is.EqualTo(r.Rows[0].Height).Within(0.01f), "every card one size");
+                    Assert.That(r.Rows[i].Left, Is.GreaterThan(r.Nodes[i].Right + (10f * DesignTokens.ScaleFor(width, height))), "the card clear of the dots");
+                    Assert.That(r.Rows[i].Right, Is.LessThan(r.Well.Right - (10f * DesignTokens.ScaleFor(width, height))), "and of the well's side");
+                    Assert.That(r.Nodes[i].CenterY, Is.EqualTo(r.Rows[i].CenterY).Within(0.01f), "the node at its card's middle");
                     if (i > 0)
                     {
                         Assert.That(r.Rows[i].Bottom, Is.LessThan(r.Rows[i - 1].Top), "stage " + (i + 1) + " above stage " + i);
                     }
                 }
 
-                Assert.That(r.Rows[5].Height, Is.GreaterThan(r.Rows[0].Height), "the chest's row is taller");
                 Assert.That(r.Track.Top, Is.EqualTo(r.Nodes[5].CenterY).Within(0.01f), "the groove from the last node");
                 Assert.That(r.Track.Bottom, Is.EqualTo(r.Nodes[0].CenterY).Within(0.01f), "down to the first");
             }
+        }
+
+        [Test]
+        public void AScroll_MovesTheStagesDown_UpToTheChestAtTheTop()
+        {
+            MiniGameStagesRegions r = Layout(1080f, 2340f, new Insets(110f, 63f), 6, out Box body);
+            float unit = DesignTokens.ScaleFor(1080f, 2340f);
+            MiniGameStagesRegions top = MiniGameStagesLook.Layout(body, unit, 6, r.MaxScroll);
+            Assert.That(top.Rows[0].Top - r.Rows[0].Top, Is.EqualTo(r.MaxScroll).Within(0.01f), "the stages move down by the scroll");
+            Assert.That(top.Rows[5].Top, Is.GreaterThanOrEqualTo(top.View.Top), "the chest's card in view at the top");
+            Assert.That(MiniGameStagesLook.Layout(body, unit, 6, r.MaxScroll * 3f).Rows[0].Top, Is.EqualTo(top.Rows[0].Top).Within(0.01f), "no further than the top");
+            Assert.That(MiniGameStagesLook.Layout(body, unit, 6, -100f).Rows[0].Top, Is.EqualTo(r.Rows[0].Top).Within(0.01f), "no further than the bottom");
+
+            Assert.That(MiniGameStagesLook.Focus(r, 0), Is.EqualTo(0f), "the first stage: the list's bottom");
+            Assert.That(MiniGameStagesLook.Focus(r, 5), Is.EqualTo(r.MaxScroll).Within(0.01f), "the chest: the list's top");
+            float middle = MiniGameStagesLook.Focus(r, 3);
+            Box card = MiniGameStagesLook.Layout(body, unit, 6, middle).Rows[3];
+            Assert.That(card.CenterY, Is.EqualTo(r.View.CenterY).Within(0.5f), "a middle stage brought to the view's middle");
+
+            Assert.That(MiniGameStagesLook.Following(r, 3, 0f), Is.EqualTo(0f), "the view at the bottom on opening");
+            Assert.That(MiniGameStagesLook.Following(r, 3, 5f), Is.EqualTo(middle).Within(0.01f), "then up to the current stage with the green");
         }
 
         [Test]
@@ -110,26 +137,26 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ARow_KeepsItsAmountClearOfTheBadge_AndAGoalUnderIt()
+        public void ACard_ShowsItsRewardBigInTheMiddle_ItsAmountUnder_AndTheCheckOnceClaimed()
         {
-            var row = new Box(200f, 1000f, 900f, 1128f);
-            StageRowParts plain = MiniGameStagesLook.Row(row, last: false);
-            Assert.That(plain.Icon.Left, Is.GreaterThan(row.Left));
-            Assert.That(plain.Amount.Left, Is.GreaterThan(plain.Icon.Right));
-            Assert.That(plain.Amount.Right, Is.LessThan(plain.Badge.Left), "the amount clear of the badge");
-            Assert.That(plain.Badge.Right, Is.LessThan(row.Right));
-            Assert.That(plain.Amount.CenterY, Is.EqualTo(row.CenterY).Within(0.01f));
-
-            StageRowParts goal = MiniGameStagesLook.Row(row, last: false, goal: true);
-            Assert.That(goal.Amount.CenterY, Is.LessThan(row.CenterY), "the amount moves up");
-            Assert.That(goal.Goal.Top, Is.GreaterThanOrEqualTo(goal.Amount.Bottom - 3f), "the goal under it");
-            Assert.That(goal.Goal.Bottom, Is.LessThan(row.Bottom));
-            Assert.That(goal.Goal.Height, Is.LessThan(goal.Amount.Height), "on a smaller line");
-
-            var chest = new Box(200f, 1000f, 900f, 1000f + (128f * MiniGameStagesLook.LastRowUnits / MiniGameStagesLook.RowUnits));
-            StageRowParts last = MiniGameStagesLook.Row(chest, last: true);
-            Assert.That(last.Badge.Width, Is.EqualTo(plain.Badge.Width).Within(0.01f), "the badge a stage row's size on the chest's row");
-            Assert.That(last.Icon.Height, Is.GreaterThan(plain.Icon.Height), "the chest bigger");
+            foreach (Box row in new[] { new Box(200f, 1000f, 820f, 1236f), new Box(200f, 1000f, 800f, 1380f) })
+            {
+                StageRowParts plain = MiniGameStagesLook.Row(row);
+                Assert.That(plain.Icon.CenterX, Is.EqualTo(row.CenterX).Within(0.01f), "the reward in the middle");
+                Assert.That(plain.Icon.Height, Is.GreaterThanOrEqualTo(Math.Min(row.Height * 0.5f, row.Width * 0.33f)), "big");
+                Assert.That(plain.Icon.Top, Is.GreaterThan(row.Top));
+                Assert.That(plain.Amount.Top, Is.GreaterThanOrEqualTo(plain.Icon.Bottom - 2f), "the amount under it");
+                Assert.That(plain.Amount.Bottom, Is.LessThan(row.Bottom));
+                Assert.That(plain.Amount.CenterX, Is.EqualTo(row.CenterX).Within(0.01f));
+                Assert.That(plain.Badge.Left, Is.GreaterThan(plain.Icon.Right), "the padlock clear of the reward");
+                Assert.That(plain.Badge.Left, Is.GreaterThan(plain.Amount.Right), "and of the amount");
+                Assert.That(plain.Badge.Contains(row.Right, row.Bottom), Is.True, "on the bottom right corner");
+                Assert.That(plain.Badge.CenterX, Is.LessThan(row.Right), "mostly on the card");
+                Assert.That(plain.Badge.CenterY, Is.LessThan(row.Bottom));
+                Assert.That(plain.Check.CenterX, Is.EqualTo(row.CenterX).Within(0.01f), "the check in the middle");
+                Assert.That(plain.Check.CenterY, Is.EqualTo(row.CenterY).Within(0.01f));
+                Assert.That(plain.Check.Height, Is.LessThan(row.Height));
+            }
         }
     }
 }
