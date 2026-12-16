@@ -661,7 +661,8 @@ namespace Bloomlings.Playtest.Design
         /// The speed pill of the gameplay top bar (spec 005 §3.3; the owner, 2026-10-06): the icon buttons' rounded square
         /// style in its wood rim, wider, with only the <c>ui.fast</c> chevrons (▶▶▶) in the middle, no number. While fast
         /// forward is on (<paramref name="on"/>) it lights up: a <c>garden.glow</c> halo round the rim and the chevrons in
-        /// the green of a switched-on toggle.
+        /// the green of a switched-on toggle. With its pictures (the owner's blue look, 2026-12-16) it is the blue pill with two
+        /// chevrons, green while on, and "2x" drawn over its right.
         /// </summary>
         public static void SpeedPill(IPainter p, Box box, bool on, Action? action)
         {

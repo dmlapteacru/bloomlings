@@ -205,4 +205,27 @@ cut by `tools/navigation/buttons_2026_12_14.py`: alpha of 20 or less cleared, cu
 | `control-settings-v4.png` | Settings (`ui.settings`): a blue rounded square with a white gear | 1254² PNG `9ee01766a3d4f285f0c1606a7756df3dde15ec0bc8368f5230b6d4dcb87231d2` | 512 × 512 | `5d6943813dcc5003fce21a96be757eacc95c6f4cf68eef437eee60970aa6fa2a` |
 | `control-back-v4.png` | back (`ui.back`): a blue rounded square with a cream arrow | 1254² PNG `b9bcbe5e6b5d2bba06413490f2c3487427486402d2640ac29a0a9226faba0a79` | 512 × 512 | `990a64a05baba53251cd6863a16af68de2921a02f247732d38d36e2d95a19b92` |
 
-The close and the check are in `client/Assets/Bloomlings/Art/Decor/SOURCE.md`. Pause keeps its atlas crop.
+The close and the check are in `client/Assets/Bloomlings/Art/Decor/SOURCE.md`. Pause, fast forward and the pause card's
+buttons follow below.
+
+## The in-level buttons in the owner's look — 2026-12-16
+
+The owner, 2026-12-16: the level's Pause, the pause card's Restart and Settings and fast forward "are still the old ones; apply
+the new buttons". The owner drew back and Settings only, so these five are made here from the owner's Settings button
+(`control-settings-v4.png` above) by `tools/navigation/controls_2026_12_16.py` (numpy and Pillow, deterministic): the gear and
+its shadow filled back with the blue face (a smooth Laplace fill from the face round it), new cream glyphs drawn on it in
+the gear's manner (lighter at the top, a tan bevel along the lower edges, a faint light along the upper ones, a soft dark
+shadow under it); the pills are the square's halves with its middle column stretched to the old speed crop's aspect
+(533 : 303), the green one the blue turned to the green of the owner's plus. The rim, face, gloss and corners are the owner's
+pixels; the glyphs are the project's.
+
+| File | What | Derivative | Derivative SHA-256 |
+|---|---|---|---|
+| `control-pause-v4.png` | the level's Pause (`ui.pause`, `navigation/game-control-2`): two rounded bars | 512 × 512 | `dd1dffdf25a6ca32c18f47ac2764f88417c44899e2ecfb6027f5b45159a6e734` |
+| `control-restart-v4.png` | the pause card's Restart and the Leaderboard's Refresh (`ui.restart`, `GameNavigationDesign.Restart`): a round arrow | 512 × 512 | `9672f7e24a6742a6206ec0f25fd0cd4dd47dfd2b9b96d6fcc1ce78fd0e3248e0` |
+| `control-home-v4.png` | the pause card's Home (`ui.home`, `GameNavigationDesign.HomeButton`): a house | 512 × 512 | `67a0e22b7e250a95da2f9e6e502bcf2569f9bb0509b7a10bdc9f7578f3f5b6d2` |
+| `speed-off-v4.png` | fast forward off (`navigation/game-control-5`): the blue pill with two chevrons, "2x" drawn by the game | 901 × 512 | `751abfd4ee92838dc4da946184b93b57e269fea7aee73a50ba090ecf15484dd8` |
+| `speed-on-v4.png` | fast forward on (`navigation/game-control-4`): the same in green | 901 × 512 | `7f476eee31989de7d0b4c6425e9270c32f205a4f6970db1a70b9147f005d4193` |
+
+Their source is `control-settings-v4.png` (`5d6943813dcc5003fce21a96be757eacc95c6f4cf68eef437eee60970aa6fa2a`). The old
+atlas `controls-v3.png` stays for its close and as the stand-in.

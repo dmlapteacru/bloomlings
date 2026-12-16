@@ -315,7 +315,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   frames 460–466. The owner's buttons of 2026-12-14 ("change the buttons", `tools/navigation/buttons_2026_12_14.py`): back and Settings
   are blue rounded squares (`Navigation/control-back-v4.png`, `control-settings-v4.png`), the Coins' plus a green round
   one (`plus-v3.png`), the check badge a green round check (`Decor/check-round.png`, `OwnerPictures.CheckRound`, slot
-  `ui.check.round`; the glossy ball stays the stand-in); Pause keeps its atlas crop. The owner's booster icons of 2026-12-14 (the second set of that day, "use these",
+  `ui.check.round`; the glossy ball stays the stand-in); since the owner's word of 2026-12-16 ("pause, restart, the popup's
+  settings and fast forward are still the old ones; apply the new buttons") the level's Pause, fast forward (blue off, green
+  on, "2x" drawn by the game) and the pause card's Restart, Settings and Home (no cream tray, each its button over its name,
+  `PopupDesign.ControlIcon`, Unity's `UiKit.ControlCell`) are in that look too, Restart also the Leaderboard's Refresh
+  (`Navigation/control-pause-v4.png`, `control-restart-v4.png`, `control-home-v4.png`, `speed-off-v4.png`, `speed-on-v4.png`,
+  made from the owner's Settings button by `tools/navigation/controls_2026_12_16.py`; `GameNavigationDesign.OwnControl`). The owner's booster icons of 2026-12-14 (the second set of that day, "use these",
   `tools/navigation/boosters_2026_12_14.py`): `Icons/booster-*.png` and the same four as the sheet `Shop/booster-atlas-v3.png`
   that every booster icon draws (the bar, the bundles, the cards); the Store sells no boosters since the owner's word of that
   day (`ShopBodyDesign.Build` has no booster cards, Unity's Store items none), so boosters come from bundles, milestones, the
