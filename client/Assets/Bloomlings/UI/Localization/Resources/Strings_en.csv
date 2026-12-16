@@ -198,6 +198,7 @@ leaderboard.league,Bloom League
 leaderboard.league_earn,Win levels to earn Golden Sprouts. Beat a level on your first try for 50% more!
 leaderboard.league_bonus,Boosters are allowed. Restarting after a move or continuing after a loss ends the bonus for that level.
 leaderboard.tier,{0}–{1}
+leaderboard.to_top,{0} to Top {1}
 wardrobe.title,Wardrobe
 wardrobe.soon_message,New looks are coming soon!
 wardrobe.soon_hint,The heroes are getting ready for you

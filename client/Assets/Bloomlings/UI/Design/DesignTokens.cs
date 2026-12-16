@@ -282,14 +282,19 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba AlbumPageEdge = Rgba.FromHex("#D2AC7A");
 
             /// <summary>
-            /// The Leaderboard page (the owner's word of 2026-12-16: "some solid colour", big rows with the place's number):
-            /// the page's one colour, a soft lilac; the places' tabs, tan, and gold, silver and bronze for the first three.
+            /// The Leaderboard page (the owner's word and mockup of 2026-12-16): the page's colour under the owner's blue
+            /// picture with rows of sprouts (its middle); the places' tabs, a deeper cream, and gold, silver and bronze for the
+            /// first three; the player's green tab and light green slab; the timer's pill; the level's caption.
             /// </summary>
-            public static readonly Rgba LeaderboardBackground = Rgba.FromHex("#8A78D2");
-            public static readonly Rgba LeaderboardTab = Rgba.FromHex("#E3BF8C");
-            public static readonly Rgba LeaderboardTabGold = Rgba.FromHex("#FFC531");
-            public static readonly Rgba LeaderboardTabSilver = Rgba.FromHex("#A8C3E6");
-            public static readonly Rgba LeaderboardTabBronze = Rgba.FromHex("#F0965A");
+            public static readonly Rgba LeaderboardBackground = Rgba.FromHex("#26439B");
+            public static readonly Rgba LeaderboardTab = Rgba.FromHex("#FBDFAA");
+            public static readonly Rgba LeaderboardTabGold = Rgba.FromHex("#FECF30");
+            public static readonly Rgba LeaderboardTabSilver = Rgba.FromHex("#C8CCD5");
+            public static readonly Rgba LeaderboardTabBronze = Rgba.FromHex("#FAAB4D");
+            public static readonly Rgba LeaderboardTabYou = Rgba.FromHex("#92BE24");
+            public static readonly Rgba LeaderboardRowYou = Rgba.FromHex("#DDF0A0");
+            public static readonly Rgba LeaderboardTimer = Rgba.FromHex("#434788");
+            public static readonly Rgba LeaderboardCaption = Rgba.FromHex("#744D59");
 
             /// <summary>
             /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
@@ -624,6 +629,10 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.leaderboard.tab_gold"] = LeaderboardTabGold,
                 ["ui.leaderboard.tab_silver"] = LeaderboardTabSilver,
                 ["ui.leaderboard.tab_bronze"] = LeaderboardTabBronze,
+                ["ui.leaderboard.tab_you"] = LeaderboardTabYou,
+                ["ui.leaderboard.row_you"] = LeaderboardRowYou,
+                ["ui.leaderboard.timer"] = LeaderboardTimer,
+                ["ui.leaderboard.caption"] = LeaderboardCaption,
                 ["ui.offer.glass_top"] = OfferGlassTop,
                 ["ui.offer.glass"] = OfferGlass,
                 ["ui.offer.glass_line"] = OfferGlassLine,

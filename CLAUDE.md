@@ -123,7 +123,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   their padlocks before L40; the lotus iris 44–47: the splash opening on Level 1, then the win's Next closing, closed
   on "Level 13" and opening; the Scene Album 271–276: 1 / 4 with the chest in colour, a locked object's sheet, 4 / 4 with the glowing chest, claimed, locked before L27, the chest's tooltip; the water channel and the wooden shutters 277–283 on dev levels: waiting, ready, a
   ride, counting, opening, and their two introduction cards; Twig's repair 284–288 on a dev level: boarded up, counting, hammering, five places, its introduction card; 310–315 Home's event bubbles, the owner's picture sheets of `content/experiments/` browsed without progress, each picture in its own colours; 320–355 the event scenes of `content/events/<event>/scenes/` on the album's page, 0 / 4 to 4 / 4 and claimed; 380–405 the design lab of 2026-12-14, the owner's "experiment": 380 five progress bars, 381–385 five shop card styles, 386–405 five popup styles × an offer, a skin, an avatar and a pack of two, in `playtest/preview/DesignLab.cs` with its pictures `UiRaster.Lab*` in `LabRaster.cs`, preview only until the owner picks; 410–435 its round 2 after the owner's "too dry": 410 five richer bars, 411–415 five card styles, 416–435 five popup styles × the same four, in `playtest/preview/Lab2*.cs`; 440–442 the game's progress bar: its seven tints, where its count shows, its checkpoints' scroll step by step, `--progress-motion` writing its video's frames; 450–452 the explainer over Slingshot+: three items in, everything shown, its taps, `--explainer-motion` writing its video's frames; 460–466 the offer looks: the whole picture in the orange frame, in the cream rim, without an outer card, each with one purchase and two, and the playtest's switch; 480–486 Sprig's Garden: Home's garden bubble, the first garden,
-  the mockup's garden mid-dig, no shovel left, a garden done, its explainer, the big last garden, 487 a found shape flying into Find:, `--garden-motion` writing the finds' video frames; 490–496 Bloom's Nectar: Home's nectar bubble, the first recipe, a recipe mid-guess, no drop left, a recipe brewed, its explainer, the last recipe; 500–506 Droplet Drop: Home's drip bubble, the page, drops falling, no drop left, a milestone reached, its explainer, further on, 507 the points' flight into the bar, 508 a drop's landing in the 50; `--droplet-motion` writes that flight's video frames and a close-up of a landing, its middle at a quarter speed; 520–524 the Scene Album's notebook and All Scenes, 525–526 its page turning over and back, `--album-motion` writing the turn's video frames; 530–536 the mini-games' stages popup: the garden two stages in, the green climbing on opening, the nectar fresh, the drip with its points, Slingshot+'s, every stage done, scrolled to the chest and back; 540–544 the Leaderboard: its top, the red and blue shields, the green and bronze, its end over the pinned own row, the player in the list) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
+  the mockup's garden mid-dig, no shovel left, a garden done, its explainer, the big last garden, 487 a found shape flying into Find:, `--garden-motion` writing the finds' video frames; 490–496 Bloom's Nectar: Home's nectar bubble, the first recipe, a recipe mid-guess, no drop left, a recipe brewed, its explainer, the last recipe; 500–506 Droplet Drop: Home's drip bubble, the page, drops falling, no drop left, a milestone reached, its explainer, further on, 507 the points' flight into the bar, 508 a drop's landing in the 50; `--droplet-motion` writes that flight's video frames and a close-up of a landing, its middle at a quarter speed; 520–524 the Scene Album's notebook and All Scenes, 525–526 its page turning over and back, `--album-motion` writing the turn's video frames; 530–536 the mini-games' stages popup: the garden two stages in, the green climbing on opening, the nectar fresh, the drip with its points, Slingshot+'s, every stage done, scrolled to the chest and back; 540–545 the Leaderboard: its top, the blue and purple badges, the green and bronze, its end over the pinned own row, the player in the list, the owner's mockup) to PNG in `playtest/preview/out/` (gitignored; a fixture's frames are only recorded and its
   last one rasterized, `SkiaPainter.Flush`, so the whole board takes a few minutes) and checks
   slots, touch targets and the safe area; `-- --inventory` regenerates `specs/002-ux-design-board/asset-inventory.md`
   from the asset slot registry. `DOTNET_TieredCompilation=0 dotnet run -c Release --project playtest/preview -- --perf`
@@ -732,22 +732,27 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   preview frames 470–477. Unity is not ported yet.
 - The Leaderboard page (the owner's word and pictures of 2026-12-16: "the page's title, some solid colour, big rows of the
   users' places: the place's number, the avatar, the name, in our case shields of different colours for the top 1000 grouped by
-  colour and rank, and the player's level; the points in the shield under the sprout and the laurels"; after another game's
-  leaderboard, not copied): the kit's `LeaderboardLeagueLook`, the playtest's `LeaderboardScreen`. One solid lilac
-  (`ui.leaderboard.bg`; the owner: "maybe not a solid colour, let it stay for now, I will think"); the pages' header row with back, the title on the pages' wooden sign (the owner's later word of that
-  day: "the title must be the wooden plank we have on every page") and the owner's blue info button where the Scene Album
-  has All Scenes; each place a big raised row (0.15 W, about nine a screen,
-  scrolling): its rank on a tab (gold, silver and bronze for the first three, tan, the player's green;
-  `ui.leaderboard.tab*`), the avatar, the name (an ellipsis before the shield), the shield of the rank's tier (1–10 purple,
-  11–50 red, 51–100 blue, 101–500 green, 501–1000 bronze, `LeaderboardLeagueLook.Tiers`; the owner's shield recoloured by
-  `tools/leaderboard/prepare_shields.py` into `Decor/leaderboard-shield-<tier>.png`, standing a little out of its row) with the
-  season's Golden Sprouts under its sprout and laurels, and the level, "Level" over its number; past the top 1000 "1000+" and
-  no shield; the player's own row pinned on the list's bottom while their place is out of view. The info button opens the
-  Bloom League card (`Overlay.CompetitionRules`: the owner's Info text and the five shields with their places). The accrual
-  (the owner's `product/plans/golden-sprouts-2026-12-16.md`: Normal 10, Hard 20, Super Hard 30, half again on the first try,
-  from L10, a UTC calendar month a season) is not built: the playtest shows a made-up board of 1000 places
-  (`LeaderboardSample`) and the player at "1000+". Preview frames 540–544 and 260, `LeaderboardLeagueLookTests`. Unity keeps
-  the podium page until it is ported.
+  colour and rank, and the player's level"; then the owner's mockup, round badges and background of that day: "updates for the
+  leaderboard; without the switch to global or local"; pictures and mockups in `tools/leaderboard/source/`): the kit's
+  `LeaderboardLeagueLook`, the playtest's `LeaderboardScreen`. The owner's blue page with rows of sprouts
+  (`Decor/leaderboard-background.jpg`, covering the screen; `ui.leaderboard.bg` under it); the pages' header row with back, the
+  title on the pages' wooden sign (the owner: "the title must be the wooden plank we have on every page"; "for the pages' titles
+  use 1", the flowered `ui9-sign-flowers`, which every page of the playtest draws) and the owner's blue info button; the season's
+  time left under the sign ("Ends in 15d 00h", the end of the UTC month, `SeasonEnd`, on the offers' timer pill in
+  `ui.leaderboard.timer`); no global / local switch; each place a big raised row (0.13 W, about nine to ten a screen,
+  scrolling), as the mockup: its rank on a tab (gold, silver and bronze for the first three, a deeper cream, the player's green;
+  `ui.leaderboard.tab*`), the avatar, the name (an ellipsis before the badge), the round badge of the rank's tier (the owner's
+  six, cut by `tools/leaderboard/prepare_badges.py` into `Decor/leaderboard-badge-<tier>.png`: 1–10 the crowned red, 11–50
+  blue, 51–100 purple, 101–500 green, 501–1000 bronze, past the top 1000 (or no place yet) silver, `LeaderboardLeagueLook.Tiers`,
+  our order for the owner to change) with the season's Golden Sprouts beside it, a thin line, and the level, "LEVEL" over its
+  number; past the top 1000 the tab says "1000+"; the player's own row (light green) pinned on the list's bottom while their
+  place is out of view, "You" over the Golden Sprouts to the tier above ("816 to Top 100", `NextTop`, `SproutsTo`; none in the
+  top 10). The shields of the first try are gone from the game (their originals and `prepare_shields.py` stay). The info
+  button opens the Bloom League card (`Overlay.CompetitionRules`: the owner's Info text and the six badges with their places).
+  The accrual (the owner's `product/plans/golden-sprouts-2026-12-16.md`: Normal 10, Hard 20, Super Hard 30, half again on the
+  first try, from L10, a UTC calendar month a season) is not built: the playtest shows a made-up board of 1000 places
+  (`LeaderboardSample`) and the player at "1000+". Preview frames 540–545 (545 the owner's mockup: the player pinned at 184)
+  and 260, `LeaderboardLeagueLookTests`. Unity keeps the podium page until it is ported.
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by
