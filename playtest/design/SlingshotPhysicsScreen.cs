@@ -52,6 +52,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The table whose volumes' pictures were made ahead (<see cref="SlingshotPhysicsVolumeArt.Warm"/>; −1 none yet).</summary>
         public int WarmedStage { get; set; } = -1;
 
+        /// <summary>
+        /// The owner's frame of Twig drawn last (−1 none yet): a phone decodes the frames on its picture thread, so a frame not
+        /// ready yet leaves this one on the page rather than none (<see cref="SlingshotPhysicsScreen"/>'s Sling).
+        /// </summary>
+        public int TwigShown { get; set; } = -1;
+
         /// <summary>The hits of the shot whose sound has played, and whether the table's tune has.</summary>
         public int Sounded { get; set; }
 
@@ -1005,11 +1011,15 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
         }
 
+        /// <summary>The owner's frames of Twig asked for ahead of the one shown (at 24 a second about an eighth of a second).</summary>
+        private const int FramesAhead = 3;
+
         /// <summary>
         /// Twig and his slingshot on the page's bottom. With the owner's frames (<see cref="SlingshotPhysicsSession.TwigSling"/>)
         /// it is the frame of the moment, standing on the page's bottom line with its release pouch over the slingshot's place:
         /// frame 0 at rest, the frames from the first after a tap; the frames carry the band, the pouch and the acorn, so
-        /// nothing is drawn over them, and the next two frames are asked for ahead. Without them Twig's stock frame stands at the
+        /// nothing is drawn over them, and the next <see cref="FramesAhead"/> frames are asked for ahead (at rest the shot's
+        /// first ones), a frame not decoded yet leaving the last one drawn on the page. Without them Twig's stock frame stands at the
         /// left and the drawn band and pouch, the acorn in it, go back from the fork toward him over the wind-up and snap
         /// forward at the release, when the acorn leaves the pouch. (The acorn in flight and spent is a volume of the scene.)
         /// </summary>
@@ -1022,10 +1032,16 @@ namespace Bloomlings.Playtest.Design
                 p.Mark("ui.minigame.twig");
                 p.Mark("ui.minigame.sling");
                 int frame = windUp.Frame(now);
-                p.Sprite(SlingshotPhysicsSession.TwigSlingFrame(frame), SlingshotPhysicsLook.TwigFrameBox(r, twig, twig.Still ? windUp.Draw(now) : 0f));
-                for (int ahead = 1; ahead <= 2 && !twig.Still; ahead++)
+                if (frame != s.TwigShown && s.TwigShown >= 0 && p.SpriteSize(SlingshotPhysicsSession.TwigSlingFrame(frame)) == null)
                 {
-                    p.HasSprite(SlingshotPhysicsSession.TwigSlingFrame((frame + ahead) % twig.Frames));
+                    frame = s.TwigShown;
+                }
+
+                s.TwigShown = frame;
+                p.Sprite(SlingshotPhysicsSession.TwigSlingFrame(frame), SlingshotPhysicsLook.TwigFrameBox(r, twig, twig.Still ? windUp.Draw(now) : 0f));
+                for (int ahead = 1; ahead <= FramesAhead && !twig.Still; ahead++)
+                {
+                    p.HasSprite(SlingshotPhysicsSession.TwigSlingFrame((windUp.Frame(now) + ahead) % twig.Frames));
                 }
 
                 return;

@@ -71,6 +71,64 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>
+        /// Twig shooting his slingshot on video (<c>--twig-motion</c>, 19.5×9 at 30 frames a second, written at half size; the
+        /// owner's video of 2026-12-16 as the page's frames): Twig at rest, then two shots at what the simple bot picks, each
+        /// filmed until Twig is back at rest and the table still.
+        /// </summary>
+        public static void TwigMotion(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "twig-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            int n = 0;
+            void Film(float seconds)
+            {
+                for (int i = 0; i < (int)Math.Round(seconds / Frame); i++)
+                {
+                    Run(app, p, Frame);
+                    using SKImage frame = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(frame);
+                    using SKBitmap half = full.Resize(new SKImageInfo((int)(p.Width / 2f), (int)(p.Height / 2f)), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            app.OpenSlingshotPhysics();
+            Run(app, p, 0.4f);
+            SlingshotPhysicsSession s = app.SlingshotPhysics;
+            SlingshotRegions r = SlingshotPhysicsLook.Page(safe, p.U(1f));
+            Film(0.8f);
+            for (int shot = 0; shot < 2 && s.Game.Items.Count > 0; shot++)
+            {
+                (float u, float v) = SlingshotPhysicsBot.Simple(s.Game);
+                (float x, float y) = SlingshotPhysicsLook.ToScreen(r, u, v);
+                Tap(p, Box.FromCenter(x, y, 2f, 2f));
+                for (int f = 0; f < 300 && (s.Game.Busy || s.WindUp.Playing(app.Now)); f++)
+                {
+                    Film(Frame);
+                }
+
+                Film(0.6f);
+            }
+        }
+
+        /// <summary>
         /// The bars on video (<c>--bars-motion</c>, 19.5×9 at 30 frames a second, written at half size; the owner's word of
         /// 2026-12-16: "Stage n/y on every bar, two goals instead of three, the filling animated everywhere"): Home's bar filling
         /// to two wins brought back; Sprig's

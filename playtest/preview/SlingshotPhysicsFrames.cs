@@ -164,7 +164,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(r.Acorns.Left > r.Sling.Right && r.Acorns.Bottom <= SlingshotPhysicsLook.Floor(r) + 1f && r.Acorns.Within(safe), "the stack at the slingshot's right on the page's bottom line");
                 Expect(SlingshotPhysicsSession.TwigSling == null || p.DrawnSprites.Contains(SlingshotPhysicsSession.TwigSlingFrame(0)), "the owner's Twig with his slingshot when the build carries it");
                 Expect(p.HasSprite(SlingshotPhysicsScreen.AcornSackPicture) == p.DrawnSprites.Contains(SlingshotPhysicsScreen.AcornSackPicture), "the owner's sack of acorns when the build carries it");
-                Expect(SlingshotPhysicsSession.TwigSling is not { } twig || (twig.Still && SlingshotPhysicsLook.TwigFrameBox(r, twig).Bottom > r.Acorns.Top), "the owner's still picture, standing on the bottom line");
+                Expect(SlingshotPhysicsSession.TwigSling is not { } twig || (!twig.Still && SlingshotPhysicsLook.TwigFrameBox(r, twig).Bottom > r.Acorns.Top), "the owner's frames of Twig (2026-12-16), standing on the bottom line");
                 Expect(p.DrawnSprites.Contains(SlingshotPhysicsArt.Background) == p.HasSprite(SlingshotPhysicsArt.Background), "the owner's background behind the scene when the build carries it");
                 Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
                 Expect(SlingshotPhysicsGame.StartAcorns == 2 && Shows(p, PlaytestText.F("minigame.slingshot_physics.acorns", SlingshotPhysicsGame.StartAcorns)), "two acorns to start, their count on the stack");
@@ -209,6 +209,8 @@ namespace Bloomlings.Playtest.Preview
                 float draw = s.WindUp.Draw(app.Now);
                 Expect(s.WindUp.Winding && !game.Busy && game.Acorns == SlingshotPhysicsGame.StartAcorns, "still winding up, nothing shot");
                 Expect(s.WindUp.Animation != null || (draw > 0.3f && draw < 0.95f), "the band mid-pull (" + draw + ")");
+                int frame = s.WindUp.Frame(app.Now);
+                Expect(s.WindUp.Animation is not { Still: false } twig || (frame > 0 && frame < twig.ReleaseFrame && p.DrawnSprites.Contains(SlingshotPhysicsSession.TwigSlingFrame(frame))), "the owner's frame mid-pull drawn (" + frame + ")");
             });
 
             yield return new Fixture(370, "slingshot-physics-hit", "Twig's Slingshot+: a tap on the lowest jar in sight, the acorn strikes it, its flash and its shards popping in place", (p, data) =>

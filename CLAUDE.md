@@ -554,9 +554,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   under a slab); the physics game starts with two acorns (`SlingshotPhysicsGame.StartAcorns`; the owner's word of 2026-12-15:
   levels are to pay more later, the test button adds ten). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
   winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`;
-  since 2026-12-15 the owner's still picture of Twig from behind holding his slingshot up, one frame,
-  `TwigSlingAnimation.Still`, `tools/slingshot-skins/prepare_twig.py`, pulled back a little over `WindUpSeconds` and
-  springing at the release until the owner's animation comes; without it his stock frame and a drawn band), taps do nothing meanwhile, and at the release the
+  since 2026-12-16 the owner's video of Twig from behind shooting it, 80 frames at 24 a second (the video's 73 and 7
+  interpolated back to rest), the canvas at half size, the release at frame 46 (1.9 s after the tap), `tools/slingshot-skins/
+  prepare_twig_frames.py`; a frame not decoded yet leaves the last one on the page (`SlingshotPhysicsSession.TwigShown`); the
+  still of 2026-12-15 (`TwigSlingAnimation.Still`, `prepare_twig.py`) is pulled back a little over `WindUpSeconds`; without
+  either his stock frame and a drawn band), taps do nothing meanwhile, and at the release the
   acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,
   so mostly into the scene (a pop bursts in place, no blast; the push lands at most 0.6 of the item's height up, so a
   tall thing tips back rather than hops). Something is gone once it
@@ -597,7 +599,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
   `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
   `SlingshotPhysicsCheckpointsTests`; preview frames 367–377 (373 the volumes sheet, 376 the jars' pictures, 377 the How
-  to play card).
+  to play card), `--twig-motion` writing two shots' video frames.
 - Sprig's Garden, the second weekly mini-game (the owner's mockup and pictures of 2026-12-15: "the logic as in Battleship: the
   player opens the beds, and under them are shapes, gems; for now as in Tetris; collect shovels and dig by tapping a bed";
   plan §4.9): Home's garden bubble under the slingshot's (`ui.home.bubble.garden`, the owner's `Decor/bubble-garden.png`) opens

@@ -792,7 +792,8 @@ namespace Bloomlings.Client.UI.Design
     /// animation of Twig pulling the slingshot"), a drop-in for the page's drawn stand-in: PNG frames
     /// <c>twig-sling.00.png</c>, <c>twig-sling.01.png</c>, … (<see cref="OwnerPictures.TwigSlingFrame"/>, in the Decor folder)
     /// on one canvas of <see cref="CanvasWidth"/> × <see cref="CanvasHeight"/> px (the template's, <see cref="CanvasCell"/> px a
-    /// cell of the page) with Twig's feet on one line, and beside them <c>twig-sling.json</c>
+    /// cell of the page; a PNG may be smaller in the same aspect, fitted to the canvas's box: the owner's video of 2026-12-16 is
+    /// written at half size) with Twig's feet on one line, and beside them <c>twig-sling.json</c>
     /// (<see cref="OwnerPictures.TwigSlingData"/>, read by <see cref="Parse"/>): the frame count, the frames a second, the
     /// release frame and its pouch point, and the feet line. Frame 0 is Twig at rest, shown between shots; a tap plays the
     /// frames from the first, and at the release frame the game's own acorn leaves its pouch point for the tapped thing (the

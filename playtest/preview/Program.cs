@@ -46,6 +46,7 @@ bool explainerMotion = false;
 bool dropletMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
+bool twigMotion = false;
 bool albumMotion = false;
 bool mosaicPilot = false;
 bool auditLaunch = false;
@@ -221,6 +222,10 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--garden-motion")
     {
         gardenMotion = true;
+    }
+    else if (args[i] == "--twig-motion")
+    {
+        twigMotion = true;
     }
     else if (args[i] == "--album-motion")
     {
@@ -414,6 +419,12 @@ if (explainerMotion)
 if (gardenMotion)
 {
     Fixtures.GardenMotion(content, Path.Combine(outDir, "garden-motion"));
+    return 0;
+}
+
+if (twigMotion)
+{
+    Fixtures.TwigMotion(content, Path.Combine(outDir, "twig-motion"));
     return 0;
 }
 

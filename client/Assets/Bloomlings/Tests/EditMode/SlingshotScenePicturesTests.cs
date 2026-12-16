@@ -224,11 +224,35 @@ namespace Bloomlings.Client.Tests
             Assert.That(OwnerPictures.SlotOf(OwnerPictures.SlingshotAcornSack), Is.EqualTo("ui.minigame.acorns"));
             Assert.That(OwnerPictures.SlotOf(SlingshotScenePictures.Yellow.Picture), Is.EqualTo("ui.minigame.table"));
 
-            // The owner's still of Twig with his slingshot (2026-12-15): one frame on the template's canvas, its numbers beside it.
+            // The owner's video of Twig shooting his slingshot (2026-12-16): its frames on the template's canvas at half size, every
+            // one there and of one size, none past the last, and its numbers beside them (prepare_twig_frames.py).
             TwigSlingAnimation? twig = TwigSlingAnimation.Parse(File.ReadAllText(Path.Combine(folder, OwnerPictures.TwigSlingData)));
             Assert.That(twig, Is.Not.Null, "twig-sling.json parses");
-            Assert.That(twig!.Still, Is.True, "a still until the owner's frames");
-            Assert.That(File.Exists(Path.Combine(folder, OwnerPictures.TwigSlingFrame(1) + ".png")), Is.False, "no second frame for a still");
+            Assert.That(twig!.Still, Is.False, "the owner's frames, no longer the still");
+            Assert.That((twig.Frames, twig.Fps, twig.ReleaseFrame), Is.EqualTo((80, 24f, 46)), "the video's 73 frames and 7 back to rest, 24 a second, the release at 46");
+            Assert.That(twig.ReleaseSeconds, Is.LessThan(twig.Seconds), "the follow-through after the release");
+            for (int i = 0; i < twig.Frames; i++)
+            {
+                string frame = Path.Combine(folder, OwnerPictures.TwigSlingFrame(i) + ".png");
+                Assert.That(File.Exists(frame), Is.True, OwnerPictures.TwigSlingFrame(i));
+                Assert.That(PngSize(frame), Is.EqualTo(((int)TwigSlingAnimation.CanvasWidth / 2, (int)TwigSlingAnimation.CanvasHeight / 2)), OwnerPictures.TwigSlingFrame(i) + ": the canvas at half size");
+            }
+
+            Assert.That(File.Exists(Path.Combine(folder, OwnerPictures.TwigSlingFrame(twig.Frames) + ".png")), Is.False, "no frame past the last");
+            Assert.That(notices, Does.Contain("twig-sling.79.png"), "the frames' record names the last one");
+        }
+
+        /// <summary>A PNG's width and height from its header (IHDR, big-endian at bytes 16 and 20).</summary>
+        private static (int Width, int Height) PngSize(string path)
+        {
+            byte[] head = new byte[24];
+            using (FileStream file = File.OpenRead(path))
+            {
+                Assert.That(file.Read(head, 0, head.Length), Is.EqualTo(head.Length), path);
+            }
+
+            int Read(int at) => (head[at] << 24) | (head[at + 1] << 16) | (head[at + 2] << 8) | head[at + 3];
+            return (Read(16), Read(20));
         }
     }
 }
