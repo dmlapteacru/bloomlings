@@ -21,8 +21,9 @@ namespace Bloomlings.Playtest.Design
     /// hopping when complete, the check once claimed; a tap opens its tooltip with the contents and the green Claim when
     /// ready);</description></item>
     /// <item><description>the owner's turn arrows over the notebook's sides: green where the album turns, cream at its ends,
-    /// a red dot over one when new pictures lie that way; they or a horizontal swipe turn one page with a snap, the page's
-    /// content sliding under the notebook's edges, never cycling;</description></item>
+    /// a red dot over one when new pictures lie that way; they or a horizontal swipe turn one page, never cycling: the page
+    /// folds over from its bottom right corner to the rings, the next scene under it (a turn back brings the page back over),
+    /// <see cref="Turn"/>;</description></item>
     /// <item><description>All Scenes (<see cref="Contents"/>): every scene of the album on cards two to a row, its picture, its
     /// name and its count; "N NEW" on a red ribbon, a green line and the check once collected and seen (the chest while its
     /// reward waits), the gold padlock on a scene not available yet; a tap on an available one opens the album on it;</description></item>
@@ -67,11 +68,10 @@ namespace Bloomlings.Playtest.Design
             AlbumRegions r = n.Page;
             AlbumSheetRegions sheet = AlbumLook.Sheet(p.Width, p.Height, p.Insets);
 
-            // The snap: after a turn the new page's content slides the rest of its way in from the side it came from.
+            // The page turn: for its moment the turning page is drawn over the one under it (Turn), then the page lies still.
             (int step, float since) = app.AlbumTurn;
-            float snap = step == 0 ? 0f : AlbumLook.Snap(since);
-            float slide = snap * step * n.Step;
-            app.AlbumMoving |= snap > 0f;
+            bool turning = step != 0 && since < AlbumNotebook.TurnSeconds && index - step >= 0 && index - step < shown.Count;
+            app.AlbumMoving |= turning;
 
             // The page, shrunk about its top's middle while the sheet would cover the chosen object.
             AlbumObjectView? chosen = sheetOpen ? view.Find(app.AlbumSheet!) : null;
@@ -88,27 +88,18 @@ namespace Bloomlings.Playtest.Design
             AlbumChestState chest = AlbumLook.ChestState(view.Complete, view.RewardClaimed);
             app.AlbumMoving |= chest == AlbumChestState.Ready || (app.AlbumTipOpen && app.AlbumTipSince < AlbumLook.TipSeconds + .1f);
             Notebook(p, n.Notebook, n.Scale);
-            p.PushTransform(0f, 0f, lift, n.Content.CenterX, n.Content.Top);
-            p.PushClip(n.Content);
-            if (snap > 0f)
+            if (turning)
             {
-                // The page turned from slides out to the other side.
-                int from = index - step;
-                if (from >= 0 && from < shown.Count)
-                {
-                    AlbumScene other = shown[from];
-                    AlbumNotebookRegions o = AlbumNotebook.Page(p.Width, p.Height, p.Insets, other.CanvasWidth, other.CanvasHeight);
-                    p.PushTransform(slide - (step * n.Step), 0f, 1f, 0f, 0f);
-                    PageContent(p, app, o, other, album.View(other), from, total, null, Array.Empty<string>(), 0f, null, 0f);
-                    p.PopTransform();
-                }
+                Turn(p, app, album, shown, n, index, step, since, total, reveals, revealSince);
             }
-
-            p.PushTransform(slide, 0f, 1f, 0f, 0f);
-            PageContent(p, app, n, scene, view, index, total, sheetOpen || snap > 0f ? null : app.OpenAlbumObject, reveals, revealSince, chosen?.Item.Id, app.AlbumSheetSince);
-            p.PopTransform();
-            p.PopClip();
-            p.PopTransform();
+            else
+            {
+                p.PushTransform(0f, 0f, lift, n.Content.CenterX, n.Content.Top);
+                p.PushClip(n.Content);
+                PageContent(p, app, n, scene, view, index, total, sheetOpen ? null : app.OpenAlbumObject, reveals, revealSince, chosen?.Item.Id, app.AlbumSheetSince);
+                p.PopClip();
+                p.PopTransform();
+            }
 
             // The arrows over the notebook's sides (green where the album turns, cream at its ends) with their red dots.
             Arrow(p, n, false, index > 0, album.NewsBefore(index), index > 0 && !sheetOpen ? () => app.TurnAlbum(-1) : (Action?)null);
@@ -195,6 +186,12 @@ namespace Bloomlings.Playtest.Design
                 p.SpritePart(frame, source, target);
             }
 
+            Rings(p, notebook, scale);
+        }
+
+        /// <summary>The notebook's three rings, laid on its cover (and over a turning page).</summary>
+        private static void Rings(IPainter p, Box notebook, float scale)
+        {
             string ring = PainterBase.AlbumPrefix + AlbumNotebook.RingPicture;
             if (p.HasSprite(ring))
             {
@@ -203,6 +200,156 @@ namespace Bloomlings.Playtest.Design
                     p.Sprite(ring, box);
                 }
             }
+        }
+
+        /// <summary>
+        /// The page turn (<c>ui.album.turn</c>; the owner's word of 2026-12-16, «надо сделать анимацию перелистывания»): the
+        /// top page of the two (the one left behind on a turn forward, the one coming back on a turn back) is folded along
+        /// <see cref="AlbumNotebook.Fold"/>, its bottom right corner lifting first and the fold sweeping over to the rings (or
+        /// back from them). Drawn in order: the page under it; the shadow the turning page casts along the fold; the turning
+        /// page's part still lying (the notebook's paper again, with its scene); the folded part's soft shadow on it; the
+        /// folded part itself, its mirror image showing the page's back (deeper paper, light along the fold, a thin edge),
+        /// kept right of the rings, where the page goes over; and the rings over everything. Taps wait until it lies.
+        /// </summary>
+        private static void Turn(IPainter p, DesignApp app, AlbumService album, IReadOnlyList<AlbumScene> shown, AlbumNotebookRegions n, int index, int step, float since,
+            int total, IReadOnlyList<string> reveals, float revealSince)
+        {
+            p.Mark("ui.album.turn");
+            int from = index - step;
+            int top = Math.Min(index, from);
+            int under = Math.Max(index, from);
+            float eased = AlbumNotebook.Turned(since);
+            float turned = step > 0 ? eased : 1f - eased;
+            Box sheet = AlbumNotebook.Sheet(n.Notebook, n.Scale);
+            float radius = AlbumNotebook.SheetRadius * n.Scale;
+            PageFold fold = AlbumNotebook.Fold(sheet, turned);
+            float big = p.Width + p.Height;
+            float w = n.W;
+
+            // The page under it, its scene in place.
+            ShownPage(p, app, album, shown, n, under, index, total, reveals, revealSince);
+
+            // The shadow along the fold on the page under it: deepest at the fold, widest half way through the turn.
+            float shadow = (float)Math.Round(AlbumNotebook.ShadowWidth(turned, w));
+            if (shadow >= 1f)
+            {
+                p.PushClipRound(sheet, radius);
+                Side(p, fold, true, big);
+                Across(p, fold, 0f, shadow, big, C.InkBrown.WithAlpha(.42f), C.InkBrown.WithAlpha(0f));
+                EndSide(p);
+                p.PopClip();
+            }
+
+            // The turning page's part still lying: the notebook's paper again, and its scene on it.
+            p.PushClipRound(sheet, radius);
+            Side(p, fold, false, big);
+            Paper(p, n.Notebook, n.Scale);
+            ShownPage(p, app, album, shown, n, top, index, total, reveals, revealSince);
+            EndSide(p);
+            p.PopClip();
+
+            // The folded part: kept right of the rings (where the page goes over them) and within the sheet's height.
+            p.PushClip(new Box(sheet.Left, sheet.Top, p.Width, sheet.Bottom));
+            float soft = w * .012f;
+            for (int i = 2; i >= 1; i--)
+            {
+                // Its soft shadow on the lying part, a little down and to the left.
+                p.PushTransform(-soft * i * .6f, soft * i, 1f, 0f, 0f);
+                Folded(p, fold, sheet, radius, big, () => p.FillRound(sheet, radius, C.InkBrown.WithAlpha(.09f)));
+                p.PopTransform();
+            }
+
+            Folded(p, fold, sheet, radius, big, () =>
+            {
+                p.FillRound(sheet, radius, C.AlbumPageBack);
+                float light = (float)Math.Round(w * AlbumNotebook.TurnFoldLightShare);
+                Across(p, fold, 0f, light, big, C.AlbumPageFold.WithAlpha(.95f), C.AlbumPageFold.WithAlpha(0f));
+                Across(p, fold, 0f, (float)Math.Round(w * .012f), big, C.InkBrown.WithAlpha(.10f), C.InkBrown.WithAlpha(0f));
+                p.StrokeRound(sheet, radius, w * AlbumNotebook.TurnEdgeShare * 2f, C.AlbumPageEdge);
+            });
+            p.PopClip();
+            Rings(p, n.Notebook, n.Scale);
+        }
+
+        /// <summary>
+        /// Scene <paramref name="at"/>'s page content on the notebook during a turn, clipped to the page, without taps: the
+        /// shown scene (<paramref name="index"/>) with its new reveals still waiting, any other as it was.
+        /// </summary>
+        private static void ShownPage(IPainter p, DesignApp app, AlbumService album, IReadOnlyList<AlbumScene> shown, AlbumNotebookRegions n, int at, int index, int total,
+            IReadOnlyList<string> reveals, float revealSince)
+        {
+            AlbumScene scene = shown[at];
+            AlbumNotebookRegions page = AlbumNotebook.Page(p.Width, p.Height, p.Insets, scene.CanvasWidth, scene.CanvasHeight);
+            p.PushClip(n.Content);
+            PageContent(p, app, page, scene, album.View(scene), at, total, null, at == index ? reveals : Array.Empty<string>(), at == index ? revealSince : 10f, null, 0f);
+            p.PopClip();
+        }
+
+        /// <summary>The notebook's picture alone (no rings): the paper of a turning page's lying part.</summary>
+        private static void Paper(IPainter p, Box notebook, float scale)
+        {
+            string frame = PainterBase.AlbumPrefix + AlbumNotebook.FramePicture;
+            if (!p.HasSprite(frame))
+            {
+                Kit.CardFrame(p, notebook);
+                return;
+            }
+
+            foreach ((Box source, Box target) in AlbumNotebook.Frame(notebook, scale))
+            {
+                p.SpritePart(frame, source, target);
+            }
+        }
+
+        /// <summary>
+        /// Draws <paramref name="draw"/> (in the page's own place) folded over: clipped to the sheet's part on the fold's
+        /// turned side, then mirrored across the fold.
+        /// </summary>
+        private static void Folded(IPainter p, PageFold fold, Box sheet, float radius, float big, Action draw)
+        {
+            p.PushRotate(fold.Degrees, fold.X, fold.Y);
+            p.PushSquash(-1f, 1f, fold.X, fold.Y);
+            p.PushRotate(-fold.Degrees, fold.X, fold.Y);
+            p.PushClipRound(sheet, radius);
+            Side(p, fold, true, big);
+            draw();
+            EndSide(p);
+            p.PopClip();
+            p.PopTransform();
+            p.PopTransform();
+            p.PopTransform();
+        }
+
+        /// <summary>Clips what follows to one side of the fold (its turned side, or the lying one) until <see cref="EndSide"/>.</summary>
+        private static void Side(IPainter p, PageFold fold, bool turned, float big)
+        {
+            p.PushRotate(fold.Degrees, fold.X, fold.Y);
+            p.PushClip(turned ? new Box(fold.X, fold.Y - big, fold.X + big, fold.Y + big) : new Box(fold.X - big, fold.Y - big, fold.X, fold.Y + big));
+            p.PushRotate(-fold.Degrees, fold.X, fold.Y);
+        }
+
+        private static void EndSide(IPainter p)
+        {
+            p.PopTransform();
+            p.PopClip();
+            p.PopTransform();
+        }
+
+        /// <summary>
+        /// A band along the fold from <paramref name="near"/> to <paramref name="far"/> pixels on its turned side, shading
+        /// from <paramref name="atNear"/> to <paramref name="atFar"/> straight across the fold.
+        /// </summary>
+        private static void Across(IPainter p, PageFold fold, float near, float far, float big, Rgba atNear, Rgba atFar)
+        {
+            if (far <= near)
+            {
+                return;
+            }
+
+            // Turned a quarter less than the fold, the band's top is along the fold and its height runs straight across it.
+            p.PushRotate(fold.Degrees - 90f, fold.X, fold.Y);
+            p.FillRoundGradient(new Box(fold.X - big, fold.Y + near, fold.X + big, fold.Y + far), 0f, atNear, atFar);
+            p.PopTransform();
         }
 
         /// <summary>

@@ -18,7 +18,8 @@ namespace Bloomlings.Client.UI.Design
     /// <item><description><see cref="Previous"/>, <see cref="Next"/>: the owner's turn arrows over the notebook's left and
     /// right edges on the scene's middle, each with its red dot when new pictures lie that way (<see cref="Dot"/>).</description></item>
     /// </list>
-    /// The page's content slides by <see cref="Step"/> on a turn, clipped to the page. Engine-free.
+    /// A turn folds the page over (<see cref="AlbumNotebook.Fold"/>; <see cref="Step"/> is the earlier slide's, kept for the
+    /// Unity card). Engine-free.
     /// </summary>
     public sealed record AlbumNotebookRegions(
         AlbumRegions Page,
@@ -372,5 +373,115 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A new picture's medallion's scale <paramref name="seconds"/> after its page showed: a gentle breath (1 to 1.07).</summary>
         public static float Pulse(float seconds) => 1f + (PulseGrowth * 0.5f * (1f - (float)Math.Cos(2.0 * Math.PI * Math.Max(0f, seconds) / PulseSeconds)));
+
+        /// <summary>
+        /// The notebook picture's top sheet, the page that turns (the owner's word of 2026-12-16, «надо сделать анимацию
+        /// перелистывания»), in its pixels: its left edge by the rings, its top, right and bottom edges over the sheets under
+        /// it, and its corners' radius.
+        /// </summary>
+        public const float SheetLeft = 66f;
+
+        public const float SheetTop = 70f;
+
+        public const float SheetRight = 932f;
+
+        public const float SheetBottom = 1494f;
+
+        public const float SheetRadius = 56f;
+
+        /// <summary>A page turn's length, in seconds, and its fold's lean at the start, in degrees (the bottom corner lifts first).</summary>
+        public const float TurnSeconds = 0.62f;
+
+        public const float TurnLean = 18f;
+
+        /// <summary>
+        /// The widest shadow the turning page casts on the page under it, the light along its fold and its edge, as shares of W.
+        /// </summary>
+        public const float TurnShadowShare = 0.09f;
+
+        public const float TurnFoldLightShare = 0.1f;
+
+        public const float TurnEdgeShare = 0.004f;
+
+        /// <summary>The top sheet on <paramref name="notebook"/> drawn at <paramref name="scale"/> (its top and bottom in the whole bands).</summary>
+        public static Box Sheet(Box notebook, float scale) => new Box(
+            notebook.Left + (SheetLeft * scale),
+            notebook.Top + (SheetTop * scale),
+            notebook.Right - ((FrameWidth - SheetRight) * scale),
+            notebook.Bottom - ((FrameHeight - SheetBottom) * scale));
+
+        /// <summary>
+        /// How far a page has turned <paramref name="seconds"/> after a turn began: 0 lying, 1 over at the rings, eased in
+        /// and out (the corner lifts, the page swings over, it settles); 1 from <see cref="TurnSeconds"/> on.
+        /// </summary>
+        public static float Turned(float seconds)
+        {
+            if (!(seconds > 0f))
+            {
+                return 0f;
+            }
+
+            if (seconds >= TurnSeconds)
+            {
+                return 1f;
+            }
+
+            return 0.5f - (0.5f * (float)Math.Cos(Math.PI * seconds / TurnSeconds));
+        }
+
+        /// <summary>
+        /// The fold of the page on <paramref name="sheet"/> turned <paramref name="turned"/> (0 to 1): at 0 it just touches the
+        /// sheet's bottom right corner, leaning <see cref="TurnLean"/> (its bottom further left), then it sweeps left and
+        /// straightens, standing on the sheet's left edge by the rings at 1. Its point is on the sheet's middle height.
+        /// </summary>
+        public static PageFold Fold(Box sheet, float turned)
+        {
+            float u = Math.Max(0f, Math.Min(1f, turned));
+            float lean = TurnLean * (1f - u);
+            float reach = (float)Math.Tan(TurnLean * Math.PI / 180.0) * sheet.Height / 2f;
+            float x = (sheet.Right + reach) + ((sheet.Left - (sheet.Right + reach)) * u);
+            return new PageFold(x, sheet.CenterY, lean);
+        }
+
+        /// <summary>The shadow's width on the page under the turning one when it has turned <paramref name="turned"/>: none lying or over, widest half way.</summary>
+        public static float ShadowWidth(float turned, float w) => w * TurnShadowShare * (float)Math.Sin(Math.PI * Math.Max(0f, Math.Min(1f, turned)));
+    }
+
+    /// <summary>
+    /// A page turn's fold (<see cref="AlbumNotebook.Fold"/>): the straight line the turning page is folded along, through
+    /// (<see cref="X"/>, <see cref="Y"/>), its downward direction turned <see cref="Degrees"/> clockwise from straight down
+    /// (so its bottom leans left). The part of the page on its turned side (<see cref="Side"/> above 0, the right) is folded
+    /// over onto the page as its mirror image across the line (<see cref="Mirror"/>), showing the page's back; the rest
+    /// still lies. Screen pixels with y down. Engine-free.
+    /// </summary>
+    public readonly struct PageFold
+    {
+        public PageFold(float x, float y, float degrees)
+        {
+            X = x;
+            Y = y;
+            Degrees = degrees;
+        }
+
+        public float X { get; }
+
+        public float Y { get; }
+
+        public float Degrees { get; }
+
+        /// <summary>The fold's normal toward the turned side: (cos, sin) of <see cref="Degrees"/>.</summary>
+        public float Nx => (float)Math.Cos(Degrees * Math.PI / 180.0);
+
+        public float Ny => (float)Math.Sin(Degrees * Math.PI / 180.0);
+
+        /// <summary>How far (x, y) lies from the fold on its turned side (below 0 on the lying side).</summary>
+        public float Side(float x, float y) => ((x - X) * Nx) + ((y - Y) * Ny);
+
+        /// <summary>The point (x, y) folded over: its mirror image across the fold.</summary>
+        public (float X, float Y) Mirror(float x, float y)
+        {
+            float d = Side(x, y);
+            return (x - (2f * d * Nx), y - (2f * d * Ny));
+        }
     }
 }
