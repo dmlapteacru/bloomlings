@@ -982,6 +982,20 @@ namespace Bloomlings.Playtest.Preview
         /// expanded for the frames that draw it (a frame that is not a palette PNG decodes as any picture), else decoded
         /// once.
         /// </summary>
+        /// <summary>
+        /// A sprite decoded from the build's resource: its bytes read whole into a copy Skia owns, then decoded to pixels
+        /// at once, the encoded image freed. Handing Skia the resource's stream itself sometimes gave libpng truncated
+        /// data and crashed the board's run in a native copy (2026-12-16, on any commit, in a fresh container).
+        /// </summary>
+        private static SKImage? DecodeSprite(System.IO.Stream stream)
+        {
+            using var bytes = new System.IO.MemoryStream();
+            stream.CopyTo(bytes);
+            using SKData data = SKData.CreateCopy(bytes.GetBuffer().AsSpan(0, (int)bytes.Length));
+            using SKImage? encoded = SKImage.FromEncodedData(data);
+            return encoded?.ToRasterImage(ensurePixelData: true);
+        }
+
         private static SKImage? LoadSprite(string name)
         {
             if (IsHeroFrame(name))
@@ -1036,7 +1050,7 @@ namespace Bloomlings.Playtest.Preview
                     else
                     {
                         using System.IO.Stream? stream = PlaytestFiles.Open(SpriteResource(name));
-                        image = stream != null ? SKImage.FromEncodedData(stream)?.ToRasterImage(ensurePixelData: true) : null;
+                        image = stream != null ? DecodeSprite(stream) : null;
                         if (image != null && (name == NavigationSkin.CreamBar || name == NavigationSkin.CreamSelected))
                         {
                             var c = NavigationSkin.CreamCrop(name,image.Width,image.Height);
