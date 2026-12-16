@@ -185,7 +185,7 @@ def chevrons_mask(w, h):
     im, d = canvas(w, h)
     th, half, depth = .11 * h, .19 * h, .15 * h
     cy = .5 * h
-    for x0 in (.15 * w, .15 * w + .19 * h):
+    for x0 in (.25 * w, .25 * w + .19 * h):  # near the "2x" (the owner, 2026-12-16: "a little to the right, closer")
         pts = [(x0, cy - half), (x0 + depth, cy), (x0, cy + half)]
         d.line([(x * SS, y * SS) for x, y in pts], fill=255, width=int(th * SS), joint='curve')
         for x, y in (pts[0], pts[2]):

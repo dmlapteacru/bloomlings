@@ -224,8 +224,8 @@ pixels; the glyphs are the project's.
 | `control-pause-v4.png` | the level's Pause (`ui.pause`, `navigation/game-control-2`): two rounded bars | 512 × 512 | `dd1dffdf25a6ca32c18f47ac2764f88417c44899e2ecfb6027f5b45159a6e734` |
 | `control-restart-v4.png` | the pause card's Restart and the Leaderboard's Refresh (`ui.restart`, `GameNavigationDesign.Restart`): a round arrow | 512 × 512 | `9672f7e24a6742a6206ec0f25fd0cd4dd47dfd2b9b96d6fcc1ce78fd0e3248e0` |
 | `control-home-v4.png` | the pause card's Home (`ui.home`, `GameNavigationDesign.HomeButton`): a house | 512 × 512 | `67a0e22b7e250a95da2f9e6e502bcf2569f9bb0509b7a10bdc9f7578f3f5b6d2` |
-| `speed-off-v4.png` | fast forward off (`navigation/game-control-5`): the blue pill with two chevrons, "2x" drawn by the game | 901 × 512 | `751abfd4ee92838dc4da946184b93b57e269fea7aee73a50ba090ecf15484dd8` |
-| `speed-on-v4.png` | fast forward on (`navigation/game-control-4`): the same in green | 901 × 512 | `7f476eee31989de7d0b4c6425e9270c32f205a4f6970db1a70b9147f005d4193` |
+| `speed-off-v4.png` | fast forward off (`navigation/game-control-5`): the blue pill with two chevrons, "2x" drawn by the game | 901 × 512 | `18975166a85ff03bc56cd19cdcef1fcc22673eeb242bec6896569eca8294879a` |
+| `speed-on-v4.png` | fast forward on (`navigation/game-control-4`): the same in green | 901 × 512 | `af62e6e69fdcb593fb39f1c9abaf3af3a50986843edf7de3010567dbd8262dfb` |
 
 Their source is `control-settings-v4.png` (`5d6943813dcc5003fce21a96be757eacc95c6f4cf68eef437eee60970aa6fa2a`). The old
 atlas `controls-v3.png` stays for its close and as the stand-in.
