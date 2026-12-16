@@ -927,6 +927,11 @@ namespace Bloomlings.Playtest.Design
             }
 
             int span = Math.Max(1, nextLevel - previous), done = Math.Max(0, Math.Min(span, span - winsToGo));
+
+            // The fill runs to the wins brought back once Home shows, its count following it (the owner's word of 2026-12-16,
+            // "the bar's filling animated everywhere"; the kit's ProgressMotion). It counts wins in all, so a milestone passed
+            // starts the new span from its start.
+            float shown = Math.Max(0f, Math.Min(span, s_homeFill.GetValue(meta, _ => new ProgressMotion { Delay = HomeFillDelay }).Shown(previous + done, p.Now) - previous));
             Box bar = HomeBubbles.Bar(r);
             p.Mark("ui.home.progress");
             // The owner's word of 2026-12-14: a channel in a thick outline (no wooden plank), the fill a volumetric tube, and
@@ -934,12 +939,19 @@ namespace Bloomlings.Playtest.Design
             Box channel = HomeBubbles.Channel(bar);
             Box well = UiRaster.ProgressWell(channel);
             p.Mark("ui.progress.bar");
-            ProgressBars.ChannelAndFill(p, channel, done > 0 ? well.Left + Math.Max(well.Height, well.Width * done / span) : well.Left, ProgressTints.Green, "ui.home.progress");
+            ProgressBars.ChannelAndFill(p, channel, shown > 1e-3f ? well.Left + Math.Max(well.Height * Math.Min(1f, shown), well.Width * shown / span) : well.Left, ProgressTints.Green, "ui.home.progress");
             p.Mark("ui.home.progress.end");
             Kit.BoosterIcon(p, HomeBubbles.ProgressLeftIcon, HomeBubbles.BarEnd(bar, false));
             Kit.BoosterIcon(p, HomeBubbles.ProgressRightIcon, HomeBubbles.BarEnd(bar, true));
-            ProgressBars.OnBar(p, channel, channel.CenterX, well.Width, done + "/" + span);
+            ProgressBars.OnBar(p, channel, channel.CenterX, well.Width, (int)Math.Floor(shown + 1e-3f) + "/" + span);
         }
+
+        /// <summary>Home's bar's fill in motion, one a player's meta (<see cref="ProgressBar"/>).</summary>
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<PlaytestMeta, ProgressMotion> s_homeFill =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<PlaytestMeta, ProgressMotion>();
+
+        /// <summary>How long Home's bar waits after the page shows before its fill runs to the wins brought back.</summary>
+        private const float HomeFillDelay = 0.35f;
 
         /// <summary>
         /// A bubble of the owner's mockup of 2026-12-14: the owner's blue disc (<c>Decor/bubble-disc.png</c>) with the picture

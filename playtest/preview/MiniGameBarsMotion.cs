@@ -12,8 +12,9 @@ namespace Bloomlings.Playtest.Preview
     public static partial class Fixtures
     {
         /// <summary>
-        /// The mini-games' bars on video (<c>--bars-motion</c>, 19.5×9 at 30 frames a second, written at half size; the owner's
-        /// word of 2026-12-16: "Stage n/y on every bar, two goals instead of three, the filling animated everywhere"): Sprig's
+        /// The bars on video (<c>--bars-motion</c>, 19.5×9 at 30 frames a second, written at half size; the owner's word of
+        /// 2026-12-16: "Stage n/y on every bar, two goals instead of three, the filling animated everywhere"): Home's bar filling
+        /// to two wins brought back; Sprig's
         /// Garden dug shape by shape, its fill running at each find and onto the checkpoint, its pop and check, Next and the
         /// window's scroll; Bloom's Nectar mixed twice, the fill running with the right ingredients and onto the checkpoint;
         /// Droplet Drop's points left counting down on the bar; Slingshot+'s fill running as things fall off the table.
@@ -57,6 +58,13 @@ namespace Bloomlings.Playtest.Preview
                 open();
                 Run(app, p, 0.3f);
             }
+
+            // Home: two wins brought back, its bar filling to them once the page shows (the owner's "yes" of 2026-12-16).
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            Film(0.6f);
+            app.Meta.SkipTo(31);
+            Film(1.6f);
 
             // Sprig's Garden: each shape dug out, then Next.
             Open(app.OpenGarden);

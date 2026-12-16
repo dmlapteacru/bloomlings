@@ -675,7 +675,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   is missing on every bar, to know how many levels are left to the final prize"; "the filling animated everywhere") the four
   mini-games' bars show "Stage n/y" on the plaque (`minigame.stage`, `SlingshotPhysicsScreen.StageText`) and their fill runs to
   each new place over 0.6 s, quick then settling (the kit's `ProgressMotion`, one a session), a checkpoint popping and taking its
-  check once the fill gets there (`ProgressMotion.SinceReached`); `--bars-motion` writes the video's frames.
+  check once the fill gets there (`ProgressMotion.SinceReached`); Home's bar too (the owner's "yes" of that day): once Home
+  shows, after `HomeScreen.HomeFillDelay` (0.35 s), its fill runs to the wins brought back and its count follows it, a passed
+  milestone starting the new span from its start; `--bars-motion` writes the video's frames, Home's first.
 - The explainer (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows how a screen or a feature works;
   copy the whole mechanic, we will make such explanations on certain screens"): a page's (i) opens it over the page
   (`DesignApp.OpenExplainer(build)`, `Overlay.Explainer`; the builder makes an `Explainer` from the page's layout every

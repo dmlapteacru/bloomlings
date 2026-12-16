@@ -39,6 +39,18 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ADelayedRun_WaitsWhereTheFillStands_ThenRuns()
+        {
+            var fill = new ProgressMotion { Delay = 0.35f };
+            fill.Shown(3f, 0f);
+            Assert.That(fill.Shown(5f, 1f), Is.EqualTo(3f), "the page just showing: the fill waits");
+            Assert.That(fill.Shown(5f, 1.3f), Is.EqualTo(3f));
+            Assert.That(fill.Shown(5f, 1.35f + (ProgressMotion.Seconds / 2f)), Is.GreaterThan(4f).And.LessThan(5f), "then runs");
+            Assert.That(fill.Shown(5f, 1.35f + ProgressMotion.Seconds), Is.EqualTo(5f));
+            Assert.That(fill.ReachedAt(5f), Is.EqualTo(1.35f + ProgressMotion.Seconds).Within(1e-4f));
+        }
+
+        [Test]
         public void ACheckpoint_CountsAsReached_WhenTheFillGetsThere()
         {
             var fill = new ProgressMotion();
