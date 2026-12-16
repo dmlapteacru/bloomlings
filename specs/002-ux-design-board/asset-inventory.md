@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 130 | 111 | 241 |
+| UI kit | 130 | 122 | 252 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **330** | **154** | **484** |
+| **All** | **330** | **165** | **495** |
 
 ## Brand
 
@@ -370,6 +370,17 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.nectar.tray` | The tray: the owner's wooden plank (`Decor/nectar-tray.png`, a 9-slice by its ends) with the take-back tile and one cream tile an ingredient of the recipe | 491, 492, 493, 494, 495, 496 | Bloom's Nectar (the owner's mockup of 2026-12-16) | normal | Medium | no | Later | a drawn wooden plank while it is missing |
 | `ui.minigame.nectar.undo` | The tray's first tile: a cream tile with a brown turning arrow; a tap takes back the ingredient put last | 491, 492, 493, 494, 495, 496 | Bloom's Nectar (the owner's mockup of 2026-12-16) | normal; nothing to take back (faded) | Small | no | Later | a drawn arrow |
 | `ui.minigame.nectar.drops` | The drops beside Mix: the owner's bottle of nectar with the count of drops on it (a mix costs one), the green plus once none is left (a tap then gets more: a prototype's test), shaking when a mix found no drop | 491, 492, 493, 494, 495, 496 | Bloom's Nectar (the owner's mockup of 2026-12-16) | normal; none left; shaking | Medium | no | Later | `Decor/bubble-nectar.png`; a drawn drop while it is missing |
+| `ui.home.bubble.droplet` | Home's Droplet Drop bubble: the owner's blue drop over a clay pot with a sprout (`Decor/bubble-droplet.png`) over its label; a tap opens the drip | 2, 3, 500 | Home: the left column under the nectar (always on in the prototype) | idle; pressed | Medium | no | Later | `Decor/bubble-droplet.png` (the owner's picture of 2026-12-16); while it is missing the bubble's disc alone |
+| `ui.minigame.droplet` | Droplet Drop's page (the owner's mockup of 2026-12-16): its header (info, the owner's logo, close), the checkpoints' bar with each milestone's reward and the chest, the time left and the points, the branch with a drop over each lane, the leaves, the pots on the plank, and the drops' card | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | waiting; falling; reached; no drop left | Large | no | Later | the owner's pictures; drawn stand-ins while one is missing |
+| `ui.minigame.droplet.ground` | Droplet Drop's background: the owner's greenhouse with an arched window, a lantern, a fountain and plants over a stone floor (`Decor/droplet-background.jpg`), covering the page | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal | Screen | no | Later | a drawn sky over a lawn while it is missing |
+| `ui.minigame.droplet.logo` | The title Droplet Drop on a wooden sign with leaves, daisies and a drop (`Decor/droplet-logo.png`): the page's title | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal | Medium | no | Later | the wooden sign with the title while it is missing |
+| `ui.minigame.droplet.progress` | Droplet Drop's checkpoints' bar (the game's bar): one checkpoint a milestone of points with its reward and count, the chest at its end, filling with the points; the points so far and the next milestone on a cream pill beside the time left | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal; reached | Medium | no | Later | Home's channel and fill, the owner's booster icons, the coin and the album's chest; the cream pill |
+| `ui.minigame.droplet.branch` | The owner's branch tied with rope and leaves at both ends (`Decor/droplet-branch.png`) with a drop hanging under it over each of the six lanes, swaying gently; a tap on a lane lets its drop fall | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | hanging; tapped | Large | no | Later | a drawn brown rod while it is missing |
+| `ui.minigame.droplet.drop` | A drop (`Decor/droplet-drop.png`): hanging from the branch, falling onto the first leaf, hopping from leaf to leaf and slipping over the pots' rim into its pot; the drops' icon on the card | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | hanging; falling; sinking | Small | no | Later | a drawn blue drop while it is missing |
+| `ui.minigame.droplet.leaf` | A leaf (`Decor/droplet-leaf.png`): the pegs, six in a row on the lanes' middles and five between them in turn, seven rows, each wiggling when a drop strikes it | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | still; struck | Small | no | Later | a drawn green leaf while it is missing |
+| `ui.minigame.droplet.pot` | A clay pot (`Decor/droplet-pot.png`) with its points on its front (5, 10, 20, 50, 20, 10); the 50's gilded in a glow; a pot pulses with its +N rising when a drop sinks into it | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | still; gilded; pulsing | Small | no | Later | a drawn clay pot while it is missing |
+| `ui.minigame.droplet.plank` | The wooden plank with two knobs under the pots (`Decor/droplet-plank.png`) | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal | Medium | no | Later | a drawn wooden plank while it is missing |
+| `ui.minigame.droplet.drops` | The drops' card at the bottom: the owner's drop with the count of drops (one a fall), the green plus once none is left (a tap then gets more: a prototype's test), shaking when a tap found no drop | 501, 502, 503, 504, 505, 506 | Droplet Drop (the owner's mockup of 2026-12-16) | normal; none left; shaking | Medium | no | Later | the garden's card and a drawn drop |
 | `ui.minigame.slab` | The physics slingshot's scaffolding slab: a block of the garden wall's warm sandstone over its run of columns, joints every cell, moss over its top (unbreakable: it holds the targets up) | 368, 373, 374 | Twig's Slingshot+ (the owner's comparison prototype of 2026-12-13) | whole; turned as it tips | Medium | no | Later | the owner's stone pictures; until then drawn sandstone with moss |
 | `ui.minigame.post` | The physics slingshot's scaffolding post: a tall block of the same sandstone with moss on top (unbreakable) | 373, 374, 375 | Twig's Slingshot+ (the owner's comparison prototype of 2026-12-13) | whole; turned as it tips | Small | no | Later | the owner's stone pictures; until then drawn sandstone with moss |
 | `ui.minigame.boulder` | A big mossy boulder: rounded grey-green stone with moss over its top, heavy, crushing what it lands on; nothing breaks it, it must be shoved off the table too | 373 | Twig's Slingshot+ (the owner's twenty objects of 2026-12-14, plan §4.6) | whole; flash on a hit; turned | Medium | no | Later | the owner's boulder picture; until then drawn grey-green stone with moss |
