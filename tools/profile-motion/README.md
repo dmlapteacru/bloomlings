@@ -48,7 +48,7 @@ Records: `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, `client/THIRD_PARTY_NOT
     3 s pulse, three sparkles twinkling at 1.46 s, 3.42 s and 5.32 s.
   - Bunny Trail, 8 s: the ears' twitch (the frame's top cut along the ears and shifted, up to 17 px), ten paw prints
     hopping along the top and down the right side, each fading in and out with its shadow.
-- Preview frames 571–575 (the avatars, a sparkle, the shine on Home, the paws, the Frame tab), `--profile-motion <dir>`
-  (the video's frames, half size: 6 s of Royal Hearts, then 8 s of Bunny Trail), `--frame-sheet <png>` (both frames at
-  the notes' check times). Tests: `ProfileFrameMotionTests`, `ProfileServiceTests`.
+- Preview frames 571–575 (the avatars, a sparkle, the shine on Home, the paws, the Frame tab), `--profile-motion` (the video's
+  frames in `playtest/preview/out/profile-motion/`, half size, 30 a second: 6 s of Royal Hearts, then 8 s of Bunny Trail),
+  `--frame-sheet` (`out/frame-sheet.png`: both frames at the notes' check times). Tests: `ProfileFrameMotionTests`, `ProfileServiceTests`.
 - Unity is not ported: it shows the still avatars, and the two frames as its plain tinted frame.
