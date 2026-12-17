@@ -503,7 +503,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// Whether the host should draw another frame soon: animations, the splash, toasts, the one breathing button
         /// (PLAY on Home, CLAIM on the Daily Reward; spec 003 FR-019) and Home's animated heroes, which keep moving under
-        /// a card too (spec 005 FR-028).
+        /// a card too (spec 005 FR-028), and whatever the last frame showed of the profile's animated avatars and moving
+        /// frames (<see cref="Kit.MotionDrawn"/>), on any page.
         /// </summary>
         public bool NeedsFrames =>
             Screen == Screen.Splash
@@ -529,12 +530,14 @@ namespace Bloomlings.Playtest.Design
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
             || OnlineRoutines.HasWork
             || IsOpen(Overlay.Purchase)
-            || (IsOpen(Overlay.Account) && Account.Busy);
+            || (IsOpen(Overlay.Account) && Account.Busy)
+            || Kit.MotionDrawn;
 
         /// <summary>
         /// Whether the only motion left is slow: the open win or milestone card's (turning rays, falling petals, Next
         /// breathing, the hero's 24 fps frames), or Home's heroes and petals under a settled card (but the Daily Reward's
-        /// breathing CLAIM). The host may then draw at about 30 frames a second instead of every display frame, to save
+        /// breathing CLAIM), or the profile's animated avatars and moving frames on the profile, Edit profile and the
+        /// Leaderboard (24 frames a second at most). The host may then draw at about 30 frames a second instead of every display frame, to save
         /// battery.
         /// </summary>
         public bool Calm =>
@@ -543,7 +546,8 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
-                || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
+                || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
+                || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
         private string? _homeToast;
         private float _homeToastUntil;
@@ -1780,6 +1784,7 @@ namespace Bloomlings.Playtest.Design
         {
             OnlineRoutines.Tick();
             Now += Math.Max(0f, Math.Min(0.1f, dt));
+            Kit.MotionDrawn = false;
             IPictureWarmer? warmer = p is IPictureWarmer w && w.WarmsPictures ? w : null;
             _runtimePreparation = warmer != null;
             if (Screen == Screen.Splash && warmer != null)

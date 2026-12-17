@@ -38,8 +38,12 @@ Records: `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, `client/THIRD_PARTY_NOT
 ## In the game
 
 - The avatars are `AvatarCatalog`'s four `*_motion` items (`MotionFrames` 72, `AvatarItem.MotionFrame(seconds)` at 24
-  frames a second on the interface clock), free in the prototype, listed after the four defaults. The playtest draws the
-  still, then the frame due (`Kit.AvatarArt`), asking for the next two without holding the phone's frame.
+  frames a second on the interface clock), free in the prototype, listed after the four defaults. Each plays its 3 s loop,
+  rests 2 s on its still and plays again (the owner's word of 2026-12-17, "play them every couple of seconds"), the four
+  in their own turns 1.25 s apart (`MotionPhase`), so a page of them never moves all at once. The playtest draws the
+  still, then the frame due (`Kit.AvatarArt`), asking for the next four without holding the phone's frame; a page that
+  shows an animated avatar or a moving frame keeps drawing at the calm rate (`Kit.MotionDrawn`, `DesignApp.NeedsFrames`,
+  `Calm`), so nothing waits for a tap.
 - The frames are the cosmetic catalog's free `frame.royal_hearts` ("Royal Hearts") and `frame.egg_trail` ("Bunny Trail"),
   listed after the five drawn frames. The kit's `ProfileFrameMotion` holds the notes as data (the portrait's square and
   clip on the canvas, each loop's keys) and makes the moving parts' pictures; the playtest's `Kit.OwnerFrameMotion` draws
@@ -48,7 +52,7 @@ Records: `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, `client/THIRD_PARTY_NOT
     3 s pulse, three sparkles twinkling at 1.46 s, 3.42 s and 5.32 s.
   - Bunny Trail, 8 s: the ears' twitch (the frame's top cut along the ears and shifted, up to 17 px), ten paw prints
     hopping along the top and down the right side, each fading in and out with its shadow.
-- Preview frames 571–575 (the avatars, a sparkle, the shine on Home, the paws, the Frame tab), `--profile-motion` (the video's
+- Preview frames 571–576 (the avatars, a sparkle, the shine on Home, the paws, the Frame tab, an avatar resting), `--profile-motion` (the video's
   frames in `playtest/preview/out/profile-motion/`, half size, 30 a second: 6 s of Royal Hearts, then 8 s of Bunny Trail),
   `--frame-sheet` (`out/frame-sheet.png`: both frames at the notes' check times). Tests: `ProfileFrameMotionTests`, `ProfileServiceTests`.
 - Unity is not ported: it shows the still avatars, and the two frames as its plain tinted frame.

@@ -40,9 +40,38 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, wait < 0.05f ? loop : wait);
             }
 
+            // Runs until the frame's loop is at <paramref name="at"/> seconds and <paramref name="also"/> holds then.
+            void RunToLoopWith(DesignApp app, SkiaPainter p, float loop, float at, Func<float, bool> also)
+            {
+                float wait = ((at - (p.Now % loop)) + (2f * loop)) % loop;
+                for (int k = 0; k < 12; k++)
+                {
+                    float t = p.Now + Math.Max(wait, 0.05f) + (k * loop);
+                    if (also(t))
+                    {
+                        Run(app, p, t - p.Now);
+                        return;
+                    }
+                }
+
+                throw new InvalidOperationException("no such moment");
+            }
+
+            // Where an animated avatar is in its turn (a play, then a rest on its still).
+            float Turn(AvatarItem avatar, float now) => (((now + avatar.MotionPhase) % avatar.MotionCycleSeconds) + avatar.MotionCycleSeconds) % avatar.MotionCycleSeconds;
+
+            // Runs until an animated avatar is at <paramref name="at"/> seconds of its turn.
+            void RunToTurn(DesignApp app, SkiaPainter p, AvatarItem avatar, float at)
+            {
+                float wait = ((at - Turn(avatar, p.Now)) + (2f * avatar.MotionCycleSeconds)) % avatar.MotionCycleSeconds;
+                Run(app, p, wait < 0.05f ? avatar.MotionCycleSeconds : wait);
+            }
+
+            bool Playing(AvatarItem avatar, float now) => Turn(avatar, now) is > 0.4f and < 2.6f;
+
             string Frame(AvatarItem avatar, SkiaPainter p) => PainterBase.HeroMotionPrefix + avatar.MotionFrame(p.Now);
 
-            yield return new Fixture(571, "profile-motion-avatars", "The edit card's avatars: the free four, then the owner's four animated ones (Bloom's golden egg, Twig the egg detective, Bloom the heart princess, Sprig the heart king), each playing its loop; Bloom's golden egg picked", (p, data) =>
+            yield return new Fixture(571, "profile-motion-avatars", "The edit card's avatars: the free four, then the owner's four animated ones (Bloom's golden egg, Twig the egg detective, Bloom the heart princess, Sprig the heart king), each playing its 3 s loop in its own turn every 5 s; Bloom's golden egg picked, mid-play", (p, data) =>
             {
                 DesignApp app = App(data, AvatarCatalog.DefaultId, null);
                 Run(app, p, 0.1f);
@@ -55,8 +84,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.6f);
                 Expect(app.ProfileEditor!.Avatar.Id == "avatar.bloom_golden_egg_motion", "the golden egg picked, free");
                 List<AvatarItem> animated = AvatarCatalog.All.Where(a => a.Animated).ToList();
-                Expect(animated.Count(a => p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "avatar-" + a.Picture + "-", StringComparison.Ordinal))) >= 2, "the animated avatars in view play their frames");
-                Expect(p.DrawnSprites.Contains(Frame(animated[0], p)), "on the interface's clock");
+                RunToTurn(app, p, animated[0], 1.5f);
+                Expect(p.DrawnSprites.Contains(Frame(animated[0], p)), "the golden egg plays on the interface's clock");
+                Expect(animated.Select(a => a.MotionPhase).Distinct().Count() == animated.Count, "each in its own turn, not all at once");
+                Expect(app.NeedsFrames && app.Calm, "the card keeps drawing, at the calm rate, with no tap");
             });
 
             yield return new Fixture(572, "profile-motion-royal", "The profile page: Sprig the heart king in Royal Hearts at 1.46 s of its loop, the sparkle on the crown's ruby and the ruby's glow rising; the portrait clipped to the frame's own opening", (p, data) =>
@@ -64,8 +95,10 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = App(data, "avatar.sprig_heart_king_motion", "frame.royal_hearts");
                 Run(app, p, 0.1f);
                 app.OpenProfile();
-                RunToLoop(app, p, 6f, 1.46f);
+                AvatarItem king = AvatarCatalog.Get("avatar.sprig_heart_king_motion")!;
+                RunToLoopWith(app, p, 6f, 1.46f, t => Playing(king, t));
                 Expect(p.Slots.Contains("cosmetic.frame.royal_hearts") && p.DrawnSprites.Contains(PainterBase.DecorPrefix + "frame-royal-hearts"), "the owner's frame");
+                Expect(app.NeedsFrames && app.Calm, "the profile page keeps drawing, at the calm rate, with no tap");
                 Expect(ProfileFrameMotion.Sparkles(ProfileFrameMotion.Time(ProfileFrameMotion.RoyalHearts, p.Now)).Any(s => s.X == 604f && s.Strength > 0.9f), "the crown's sparkle at its peak");
                 Expect(p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "avatar-sprig_heart_king_motion-", StringComparison.Ordinal)), "the king's loop in it");
             });
@@ -103,6 +136,23 @@ namespace Bloomlings.Playtest.Preview
                 RunToLoop(app, p, 6f, 1.46f);
                 Expect(app.ProfileEditor.FrameId == "frame.royal_hearts", "Royal Hearts picked");
                 Expect(p.Slots.Contains("cosmetic.frame.royal_hearts") && app.ProfileEditor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Any(i => i.Id == "frame.egg_trail"), "Royal Hearts on its card and on the preview, Bunny Trail next");
+            });
+
+            yield return new Fixture(576, "profile-motion-rest", "The profile page between two plays: Bloom's golden egg rests on its still (the loop's first frame) for 2 s, the page still drawing, then plays again by itself", (p, data) =>
+            {
+                AvatarItem egg = AvatarCatalog.Get("avatar.bloom_golden_egg_motion")!;
+                DesignApp app = App(data, egg.Id, null);
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                RunToTurn(app, p, egg, 2.6f);
+                Expect(p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "avatar-" + egg.Picture + "-", StringComparison.Ordinal)), "near the end of its play");
+                RunToTurn(app, p, egg, egg.MotionLoopSeconds + 1f);
+                p.DrawnSprites.Clear();
+                Run(app, p, 1f / 30f);
+                Expect(egg.MotionFrame(p.Now) == null && !p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "avatar-", StringComparison.Ordinal)), "resting on its still");
+                Expect(app.NeedsFrames, "the page keeps drawing through the rest");
+                RunToTurn(app, p, egg, 0.8f);
+                Expect(p.DrawnSprites.Contains(Frame(egg, p)), "playing again by itself, 5 s after the last start");
             });
         }
 

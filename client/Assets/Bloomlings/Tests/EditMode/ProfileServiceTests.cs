@@ -81,10 +81,21 @@ namespace Bloomlings.Client.Tests
                 }
 
                 Assert.That(File.Exists(Path.Combine(frames, avatar.MotionFrameName(avatar.MotionFrames) + ".webp")), Is.False, "no frame past the loop");
-                Assert.That(avatar.MotionFrame(0f), Is.EqualTo(avatar.MotionFrameName(0)));
-                Assert.That(avatar.MotionFrame(1f), Is.EqualTo(avatar.MotionFrameName(24)), "24 frames a second");
-                Assert.That(avatar.MotionFrame(3f), Is.EqualTo(avatar.MotionFrameName(0)), "a 3 s loop");
+                // A play starts where the clock plus its phase is a whole number of cycles (3 s of play, 2 s of rest).
+                Assert.That(avatar.MotionLoopSeconds, Is.EqualTo(3f));
+                Assert.That(avatar.MotionCycleSeconds, Is.EqualTo(5f), "a play every 5 s: the owner's \"every couple of seconds\"");
+                float start = avatar.MotionCycleSeconds - avatar.MotionPhase;
+                Assert.That(avatar.MotionFrame(start), Is.EqualTo(avatar.MotionFrameName(0)), avatar.Id);
+                Assert.That(avatar.MotionFrame(start + 1f), Is.EqualTo(avatar.MotionFrameName(24)), "24 frames a second");
+                Assert.That(avatar.MotionFrame(start + 2.99f), Is.EqualTo(avatar.MotionFrameName(71)), "the loop's last frame");
+                Assert.That(avatar.MotionFrame(start + 3.5f), Is.Null, "then a rest on its still");
+                Assert.That(avatar.MotionFrame(start + 4.99f), Is.Null);
+                Assert.That(avatar.MotionFrame(start + 5f), Is.EqualTo(avatar.MotionFrameName(0)), "and the next play by itself");
             }
+
+            List<float> phases = AvatarCatalog.All.Where(a => a.Animated).Select(a => a.MotionPhase).ToList();
+            Assert.That(phases.Distinct().Count(), Is.EqualTo(phases.Count), "each in its own turn, so a page of them never moves all at once");
+            Assert.That(AvatarCatalog.All.Where(a => !a.Animated).All(a => a.MotionFrame(1f) == null), Is.True, "a still avatar has no frames");
         }
 
         [Test]

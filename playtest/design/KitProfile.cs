@@ -133,10 +133,21 @@ namespace Bloomlings.Playtest.Design
         private static readonly Dictionary<string, string> s_avatarShown = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
+        /// Whether the frame being drawn shows something that moves on its own clock: an animated avatar (resting or
+        /// playing) or one of the owner's moving frames. <see cref="DesignApp.Draw"/> clears it before each frame, and the
+        /// host keeps drawing while it is set (<see cref="DesignApp.NeedsFrames"/>), at the calm rate, so the motion runs
+        /// on every page that shows it without a tap (the owner's word of 2026-12-17: "they stall, as if I had to tap").
+        /// </summary>
+        public static bool MotionDrawn { get; set; }
+
+        /// <summary>How many frames ahead an animated avatar asks for while it plays or is about to.</summary>
+        private const int AvatarFramesAhead = 4;
+
+        /// <summary>
         /// An avatar's picture in <paramref name="picture"/> (no clip): its still (<c>Avatars/{picture}.jpg</c>) and, for an
         /// animated one (the owner's loops of 2026-12-18), over it the loop's frame of the interface's clock
-        /// (<see cref="AvatarItem.MotionFrame"/>, the playtest's hero frames), the frames due and the next two asked for
-        /// without holding the phone's frame; a frame not decoded yet leaves the last one shown, or the still.
+        /// (<see cref="AvatarItem.MotionFrame"/>: a play, then a rest on the still), the frames due and the next few asked
+        /// for without holding the phone's frame; a frame not decoded yet leaves the last one shown, or the still.
         /// </summary>
         private static void AvatarArt(IPainter p, Box picture, AvatarItem avatar)
         {
@@ -146,15 +157,28 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            string want = PainterBase.HeroMotionPrefix + avatar.MotionFrame(p.Now);
-            bool ready = false;
-            Transient(p, () => ready = p.SpriteSize(want) != null);
-            for (int ahead = 1; ahead <= 2; ahead++)
+            MotionDrawn = true;
+            for (int ahead = 1; ahead <= AvatarFramesAhead; ahead++)
             {
-                string next = PainterBase.HeroMotionPrefix + avatar.MotionFrame(p.Now + (ahead / (float)AvatarItem.MotionFps));
-                Transient(p, () => p.SpriteSize(next));
+                string? next = avatar.MotionFrame(p.Now + (ahead / (float)AvatarItem.MotionFps));
+                if (next != null)
+                {
+                    string name = PainterBase.HeroMotionPrefix + next;
+                    Transient(p, () => p.SpriteSize(name));
+                }
             }
 
+            string? frame = avatar.MotionFrame(p.Now);
+            if (frame == null)
+            {
+                // Resting: the still is the loop's first frame.
+                s_avatarShown.Remove(avatar.Id);
+                return;
+            }
+
+            string want = PainterBase.HeroMotionPrefix + frame;
+            bool ready = false;
+            Transient(p, () => ready = p.SpriteSize(want) != null);
             if (ready)
             {
                 s_avatarShown[avatar.Id] = want;
@@ -239,6 +263,7 @@ namespace Bloomlings.Playtest.Design
         {
             string sprite = PainterBase.DecorPrefix + frame.Picture;
             p.Mark(ProfileFrameMotion.Slot(frame));
+            MotionDrawn = true;
             float k = canvas.Width / ProfileFrameMotion.Canvas;
             if (frame == ProfileFrameMotion.RoyalHearts)
             {

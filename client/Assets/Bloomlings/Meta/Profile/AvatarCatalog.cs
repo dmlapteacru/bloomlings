@@ -23,23 +23,50 @@ namespace Bloomlings.Client.Meta.Profile
     /// the save's <c>cosmetics.owned</c> once bought and in <c>cosmetics.equipped.profile.avatar</c> once chosen), the
     /// owner's picture it shows (<c>Art/Avatars/Resources/Avatars/{Picture}.jpg</c>), the family it portrays and its
     /// tier. An animated one (the owner's loops of 2026-12-18) also has <see cref="MotionFrames"/> frames played at
-    /// <see cref="MotionFps"/> a second, <c>avatar-{Picture}-001</c> on (the playtest's hero frames), its first one as its still.
+    /// <see cref="MotionFps"/> a second, <c>avatar-{Picture}-001</c> on (the playtest's hero frames), its first one as its still:
+    /// it plays its loop once, rests on its still for <see cref="MotionRestSeconds"/> and plays again (the owner's word of
+    /// 2026-12-17, "play it every couple of seconds"), its turn shifted by <see cref="MotionPhase"/> so several on one
+    /// page do not all move at once.
     /// </summary>
-    public sealed record AvatarItem(string Id, string Picture, Family Family, AvatarTier Tier, int MotionFrames = 0)
+    public sealed record AvatarItem(string Id, string Picture, Family Family, AvatarTier Tier, int MotionFrames = 0, float MotionPhase = 0f)
     {
         /// <summary>How many frames an animated avatar plays a second.</summary>
         public const int MotionFps = 24;
+
+        /// <summary>How long an animated avatar rests on its still between two plays of its loop.</summary>
+        public const float MotionRestSeconds = 2f;
 
         public bool IsFree => Tier == AvatarTier.Free;
 
         /// <summary>Whether it is one of the animated avatars.</summary>
         public bool Animated => MotionFrames > 0;
 
-        /// <summary>An animated avatar's frame at <paramref name="seconds"/> of the interface's clock (its name, without the painter's prefix).</summary>
-        public string MotionFrame(float seconds)
+        /// <summary>How long its loop plays (3 s for the owner's 72 frames).</summary>
+        public float MotionLoopSeconds => MotionFrames / (float)MotionFps;
+
+        /// <summary>One play and one rest.</summary>
+        public float MotionCycleSeconds => MotionLoopSeconds + MotionRestSeconds;
+
+        /// <summary>
+        /// An animated avatar's frame at <paramref name="seconds"/> of the interface's clock (its name, without the painter's
+        /// prefix), or null while it rests on its still (the loop's first frame, so a play starts and ends on it unseen).
+        /// </summary>
+        public string? MotionFrame(float seconds)
         {
-            int index = (int)Math.Floor(seconds * MotionFps) % MotionFrames;
-            return MotionFrameName(index < 0 ? index + MotionFrames : index);
+            if (!Animated)
+            {
+                return null;
+            }
+
+            double cycle = MotionCycleSeconds;
+            double t = (seconds + MotionPhase) % cycle;
+            if (t < 0)
+            {
+                t += cycle;
+            }
+
+            int index = (int)Math.Floor(t * MotionFps);
+            return index < MotionFrames ? MotionFrameName(index) : null;
         }
 
         /// <summary>The name of an animated avatar's frame of <paramref name="index"/> (from 0).</summary>
@@ -67,10 +94,10 @@ namespace Bloomlings.Client.Meta.Profile
             Item("drop_default", Family.Drop, AvatarTier.Free),
             Item("twig_default", Family.Twig, AvatarTier.Free),
             // The owner's animated avatars of 2026-12-18 (tools/profile-motion): Easter's and Valentine's, free in the prototype.
-            Item("bloom_golden_egg_motion", Family.Bloom, AvatarTier.Free, 72),
-            Item("twig_egg_detective_motion", Family.Twig, AvatarTier.Free, 72),
-            Item("bloom_heart_princess_motion", Family.Bloom, AvatarTier.Free, 72),
-            Item("sprig_heart_king_motion", Family.Sprig, AvatarTier.Free, 72),
+            Item("bloom_golden_egg_motion", Family.Bloom, AvatarTier.Free, 72, 0f),
+            Item("twig_egg_detective_motion", Family.Twig, AvatarTier.Free, 72, 1.25f),
+            Item("bloom_heart_princess_motion", Family.Bloom, AvatarTier.Free, 72, 2.5f),
+            Item("sprig_heart_king_motion", Family.Sprig, AvatarTier.Free, 72, 3.75f),
             Item("sprig_ladybug_watercolor", Family.Sprig, AvatarTier.Common),
             Item("bloom_ribbon_plush", Family.Bloom, AvatarTier.Common),
             Item("drop_sailor_sticker", Family.Drop, AvatarTier.Common),
@@ -114,6 +141,6 @@ namespace Bloomlings.Client.Meta.Profile
             _ => null,
         };
 
-        private static AvatarItem Item(string picture, Family family, AvatarTier tier, int motionFrames = 0) => new AvatarItem(Prefix + picture, picture, family, tier, motionFrames);
+        private static AvatarItem Item(string picture, Family family, AvatarTier tier, int motionFrames = 0, float motionPhase = 0f) => new AvatarItem(Prefix + picture, picture, family, tier, motionFrames, motionPhase);
     }
 }
