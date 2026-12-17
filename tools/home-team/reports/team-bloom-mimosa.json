@@ -1,0 +1,218 @@
+{
+ "id": "team-bloom-mimosa",
+ "source": "tools/home-team/source/takes/bloom-mimosa.mp4",
+ "sha256": "ced2388ed473e819339a3aef3700917020b17f4b2c1fc8465949388d9b049357",
+ "input": {
+  "codec": "h264",
+  "pixFmt": "yuv420p",
+  "width": 544,
+  "height": 720,
+  "fps": 24.0,
+  "avgFps": "24/1",
+  "frames": 289,
+  "duration": 12.041667,
+  "firstTimestamp": 0.0,
+  "uniformTimestamps": true,
+  "stepMin": 0.041665999999999315,
+  "stepMax": 0.04166700000000034
+ },
+ "effectiveMotionFps": 24.0,
+ "nearDuplicates": 0,
+ "interpolated": 0,
+ "pairedRuns": 0,
+ "runs": [
+  {
+   "from": 19,
+   "to": 24,
+   "frames": 6,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 26,
+   "to": 57,
+   "frames": 32,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 77,
+   "to": 136,
+   "frames": 60,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 142,
+   "to": 144,
+   "frames": 3,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 146,
+   "to": 152,
+   "frames": 7,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 154,
+   "to": 160,
+   "frames": 7,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 166,
+   "to": 181,
+   "frames": 16,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 207,
+   "to": 266,
+   "frames": 60,
+   "nearDuplicates": 0,
+   "paired": false
+  }
+ ],
+ "holds": [
+  {
+   "from": 1,
+   "to": 19
+  },
+  {
+   "from": 62,
+   "to": 76
+  },
+  {
+   "from": 139,
+   "to": 141
+  },
+  {
+   "from": 162,
+   "to": 166
+  },
+  {
+   "from": 185,
+   "to": 207
+  },
+  {
+   "from": 272,
+   "to": 289
+  }
+ ],
+ "pose": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "from": 21,
+   "to": 58,
+   "frames": 38,
+   "duration": 1.583,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.2,
+    "colour": 5.8
+   },
+   "poseAtEnd": {
+    "silhouette": 0.38,
+    "colour": 5.9
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.2,
+    "colour": 5.8
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.38,
+    "colour": 5.9
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Special",
+   "from": 78,
+   "to": 180,
+   "frames": 103,
+   "duration": 4.292,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.21,
+    "colour": 4.8
+   },
+   "poseAtEnd": {
+    "silhouette": 0.48,
+    "colour": 4.9
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.21,
+    "colour": 4.8
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.48,
+    "colour": 4.9
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Joy",
+   "from": 208,
+   "to": 268,
+   "frames": 61,
+   "duration": 2.542,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.46,
+    "colour": 5.2
+   },
+   "poseAtEnd": {
+    "silhouette": 0.42,
+    "colour": 4.9
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.46,
+    "colour": 5.2
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.42,
+    "colour": 4.9
+   },
+   "corrections": [],
+   "artifacts": []
+  }
+ ],
+ "notes": [],
+ "opencv": "5.1.0",
+ "numpy": "2.5.3",
+ "params": {
+  "active": 1.0,
+  "hold": 0.6,
+  "dupRatio": 0.35,
+  "pairedShare": 0.3,
+  "pairedGaps": 0.7,
+  "largeMove": 8.0,
+  "flowSigma": 1.5,
+  "poseSil": 0.6,
+  "poseCol": 6.0,
+  "minAction": 5,
+  "mergeGap": 8,
+  "reviewSil": 15.0,
+  "ghostLevel": 40.0,
+  "artifact": 3.0,
+  "edgeSoftness": 1.4
+ },
+ "reportOnly": false
+}

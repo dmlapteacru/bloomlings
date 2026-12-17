@@ -26,6 +26,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(HomeTeam.Parse("on=0000;skin=0,0,0,0"), Is.EqualTo(HomeTeam.Default()), "never an empty team");
             Assert.That(HomeTeam.Parse("on=1111;skin=0,9,0,0"), Is.EqualTo(HomeTeam.Default()), "no skin it does not have");
             Assert.That(HomeTeam.Parse("on=1111;skin=0,2,1,0").SkinOf(1), Is.EqualTo(2), "a skin it has");
+            Assert.That(HomeTeam.Parse("on=1111;skin=4,5,3,3").SkinOf(1), Is.EqualTo(5), "Bloom's sixth");
+            Assert.That(HomeTeam.Parse("on=1111;skin=5,0,0,0"), Is.EqualTo(HomeTeam.Default()), "Sprig has five");
             Assert.That(HomeTeam.Parse("junk"), Is.EqualTo(HomeTeam.Default()));
             Assert.That(HomeTeam.Parse(null), Is.EqualTo(HomeTeam.Default()));
         }
@@ -145,9 +147,11 @@ namespace Bloomlings.Client.Tests
         {
             Assert.That(HomeTeamCatalog.Heroes.Select(h => h.Family), Is.EqualTo(new[] { Core.Variants.Family.Sprig, Core.Variants.Family.Bloom, Core.Variants.Family.Twig, Core.Variants.Family.Drop }));
             string frames = Path.Combine(Application.dataPath, "..", "..", "playtest", "herovideo");
+            Assert.That(HomeTeamCatalog.Heroes.Select(h => h.Skins.Count), Is.EqualTo(new[] { 5, 6, 4, 4 }),
+                "each hero's everyday skin, its Valentine's and its Easter's (2026-12-17), then the takes of 2026-12-18");
             foreach (TeamHero hero in HomeTeamCatalog.Heroes)
             {
-                Assert.That(hero.Skins.Count, Is.EqualTo(3), "its everyday skin, its Valentine's and its Easter's (the owner's takes of 2026-12-17)");
+                Assert.That(hero.Skins.Select(s => s.Take).Distinct().Count(), Is.EqualTo(hero.Skins.Count), "a take a skin");
                 foreach (TeamSkin skin in hero.Skins)
                 {
                     HeroVideoLook look = HomeTeamTakes.Find(skin.Take)!;
@@ -155,7 +159,7 @@ namespace Bloomlings.Client.Tests
                     Assert.That(look.Family, Is.EqualTo(hero.Family));
                     Assert.That(look.Pose.HasValue, Is.True, "the Home Pose");
                     Assert.That(look.Actions, Is.EqualTo(new[] { HeroVideoAction.Special, HeroVideoAction.Joy }), "Special and Joy to pick, in the take's order");
-                    Assert.That(look.Clip(HeroVideoAction.Idle).Frames.Count, Is.GreaterThan(look.Fps / 2), "an idle");
+                    Assert.That(look.Clip(HeroVideoAction.Idle).Frames.Count, Is.GreaterThan(look.Fps / 4), "an idle (Twig at the beach only blinks, 0.3 s)");
                     foreach (HeroVideoFrame frame in look.AllFrames().Append(look.Pose!.Value))
                     {
                         Assert.That(File.Exists(Path.Combine(frames, frame.Name + ".webp")), Is.True, frame.Name + " (lossy WebP, the owner's choice of 2026-12-17)");

@@ -35,8 +35,10 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// Home's heroes and their skins (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>, and his takes of
-    /// that day): Sprig, Bloom, Twig and Drop, in the mockup's order, each with three skins, its everyday one, its Valentine's
-    /// (the mockup's front pictures) and its Easter's (no front picture yet), all owned in the prototype.
+    /// that day): Sprig, Bloom, Twig and Drop, in the mockup's order, each with its everyday skin, its Valentine's (the mockup's
+    /// front pictures) and its Easter's, then the owner's takes of 2026-12-18 (Sprig's planet and surfer, Bloom's mimosa, tulips
+    /// and sun hat, Twig's beach, Drop's flamingo; cut through tools/home-team/preprocess.py), all owned in the prototype; a skin
+    /// without a front picture shows its Home Pose on its badge and card.
     /// </summary>
     public static class HomeTeamCatalog
     {
@@ -47,24 +49,31 @@ namespace Bloomlings.Client.UI.Design
                 new TeamSkin("team.skin.sprig.bag", "team-sprig-bag", "team-sprig-bag", "team.act.sprig.bag"),
                 new TeamSkin("team.skin.sprig.serenade", "team-sprig-serenade", "team-sprig-serenade", "team.act.sprig.serenade"),
                 new TeamSkin("team.skin.sprig.carrot", null, "team-sprig-carrot", "team.act.sprig.carrot"),
+                new TeamSkin("team.skin.sprig.planet", null, "team-sprig-planet", "team.act.sprig.planet"),
+                new TeamSkin("team.skin.sprig.surfer", null, "team-sprig-surfer", "team.act.sprig.surfer"),
             }, 1f, 1.02f),
             new TeamHero(Family.Bloom, "family.bloom", C.TeamBloom, C.TeamBloomPale, new[]
             {
                 new TeamSkin("team.skin.bloom.bow", "team-bloom-bow", "team-bloom-bow", "team.act.bloom.bow"),
                 new TeamSkin("team.skin.bloom.bouquet", "team-bloom-bouquet", "team-bloom-bouquet", "team.act.bloom.bouquet"),
                 new TeamSkin("team.skin.bloom.bunny", null, "team-bloom-bunny", "team.act.bloom.bunny"),
+                new TeamSkin("team.skin.bloom.mimosa", null, "team-bloom-mimosa", "team.act.bloom.mimosa"),
+                new TeamSkin("team.skin.bloom.tulips", null, "team-bloom-tulips", "team.act.bloom.tulips"),
+                new TeamSkin("team.skin.bloom.sunhat", null, "team-bloom-sunhat", "team.act.bloom.sunhat"),
             }, 0.94f, 1.1f),
             new TeamHero(Family.Twig, "family.twig", C.TeamTwig, C.TeamTwigPale, new[]
             {
                 new TeamSkin("team.skin.twig.scarf", "team-twig-scarf", "team-twig-scarf", "team.act.twig.scarf"),
                 new TeamSkin("team.skin.twig.postman", "team-twig-postman", "team-twig-postman", "team.act.twig.postman"),
                 new TeamSkin("team.skin.twig.painter", null, "team-twig-painter", "team.act.twig.painter"),
+                new TeamSkin("team.skin.twig.beach", null, "team-twig-beach", "team.act.twig.beach"),
             }, 1f, 0.98f),
             new TeamHero(Family.Drop, "family.drop", C.TeamDrop, C.TeamDropPale, new[]
             {
                 new TeamSkin("team.skin.drop.sport", "team-drop-sport", "team-drop-sport", "team.act.drop.sport"),
                 new TeamSkin("team.skin.drop.cupid", "team-drop-cupid", "team-drop-cupid", "team.act.drop.cupid"),
                 new TeamSkin("team.skin.drop.egg", null, "team-drop-egg", "team.act.drop.egg"),
+                new TeamSkin("team.skin.drop.flamingo", null, "team-drop-flamingo", "team.act.drop.flamingo"),
             }, 0.91f, 0.95f),
         };
 

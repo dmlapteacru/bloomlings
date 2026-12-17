@@ -406,3 +406,9 @@ that pose: `bloom-bow.mp4` (240 frames) `fec33dc96b9f4b916dbe11789760181d43710ea
 hashes above are the first ones', in git's history), and `sprig-serenade-special.mp4` (135 frames)
 `15cfe4f3defc9003d04d67e2f5c0ffdedeea07e3e34ab19c733d880f2abab77d` is Sprig the serenade's Special alone, cut from its own
 take (its frames numbered from 1000).
+
+Seven more takes the owner sent on 2026-12-18 with the "Animation Preprocessing Pipeline" (a skin each, 544 × 720, 24 frames
+a second, 289 frames, 12 s, on blue, Drop's on green): `sprig-planet.mp4` `4301a779fba720fd1ec1c0219adfedf43534a5c4e3b1a0ccbe244b88eceb0068`, `sprig-surfer.mp4` `aa1106a3d9029cff794bb34622f3cd06e1974fac43cd7aa66fb15dbfd9acf8cd`, `bloom-mimosa.mp4` `ced2388ed473e819339a3aef3700917020b17f4b2c1fc8465949388d9b049357`, `bloom-tulips.mp4` `a8cc9545dfec1e34912463d94faf8a82cea9a11f39a94685cee7755a3729d9aa`, `bloom-sunhat.mp4` `6e35fccee3d3a43137ce7f7a0c194c143c75480add357340198c6e9b6b43e92a`, `twig-beach.mp4` `43b5306a794986b49a4acac94fc672116c4050a5cfe486007525ecb28b7514d0`, `drop-flamingo.mp4` `e82615ee03657dd2273c5dd930f895368a71a6076d2069177f1a6f51fe7fcf7c`. They go through `tools/home-team/preprocess.py` first
+(the take's cadence measured, the near-duplicate frames of a take with about 12 motion samples a second replaced by optical-flow
+in-betweens, the actions found and each brought to the pose; reports in `tools/home-team/reports/`), then the importer cuts the
+processed take. None has a front picture yet: their badges and cards show their Home Pose.

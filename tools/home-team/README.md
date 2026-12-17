@@ -29,6 +29,43 @@ same smoothness, 107 MB down to about 24 MB) and the frame table
 `client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs`; `--review` writes every sixth keyed frame to
 `content/work/herovideo/review/`. A new skin is a new take and a new entry in `takes.json` and in `HomeTeamCatalog`.
 
+## Preprocessing (the owner's "Animation Preprocessing Pipeline" of 2026-12-18)
+
+A look with `"preprocess": {}` in `takes.json` goes through `preprocess.py` before the import (Python 3 with ffmpeg, NumPy
+and OpenCV: `pip install -r tools/home-team/requirements.txt`):
+
+    python3 tools/home-team/preprocess.py [--only team-x,team-y] [--report-only] [--no-preview]
+
+1. Input analysis: the stream's fps, size, frame count and timestamps; every frame decoded; each frame's mean absolute
+   difference to the one before; static holds (still runs), active runs and near-duplicate frames (a frame almost equal to the
+   one before while both its neighbours move: A, A', B, B'). A run is paired when about a third of its frames are such and
+   they come every other frame: a take encoded at 24 fps with about 12 motion samples a second. Holds are never touched.
+2. Motion interpolation: in a paired run each near-duplicate is replaced by the pose half way between its neighbours, from
+   bidirectional DIS optical flow (medium preset, finest scale 0, the flows smoothed by a Gaussian), both neighbours warped to
+   the middle with `cv2.remap` (bicubic) and blended where each is seen (forward-backward check). A large move (a jump) is first
+   aligned by an affine transform: Lucas-Kanade tracked features fitted with RANSAC (full and partial affine) and the
+   silhouettes' extents, the one that lays the silhouettes best on each other. As the takes are keyed, the in-between figure's
+   outline is the blend of both sides' signed distances (no ghost edge), and where the two sides still differ strongly (an eye
+   opening, a head turning: no flow carries that) the nearer side is taken whole. Duration, frame count, timing, size,
+   position and the key colour stay.
+3. Segmentation: the canonical Home Pose (the look's pose frame), each frame's distance to it (the silhouette's mismatch and
+   the colour inside it), the actions as the runs away from it, in the take's order 01 Idle, 02 Special, 03 Joy (two runs a
+   few frames apart are one action, a faint stir like a blink is none, two actions that never pass the pose are split at the
+   longest hold between them).
+4. Home Pose consistency: an action that does not start or end on the pose is pulled to it over its first or last 5, 10 or 15
+   frames (by how far it is) along the same flow, with smoothstep easing, its first and last frames the pose; one too far
+   from it is flagged for review.
+5. Output, before the chroma key: `content/work/home-team/<id>/processed.mkv` (FFV1, lossless) with `manifest.json` (the
+   source's and the processed take's hashes, the pose, the clips), which the importer reads for such a look;
+   `content/work/home-team/<id>/compare.mp4`, the side-by-side preview (left as delivered, right processed, each frame's
+   action and what was done to it); and the report `reports/<id>.md` / `.json`: the source's fps, the effective motion fps,
+   the frame count, the near-duplicates, the in-betweens, the pose distance at each action's ends before and after, each
+   action's frames and duration, and the frames to review (where parts were taken from one side).
+
+All of it runs offline; the game only plays the frames. The seven takes of 2026-12-18 go through it: Sprig's planet (24 fps)
+and surfer (paired, 38 in-betweens), Bloom's mimosa, tulips and sun hat (24 fps), Twig's beach (24 fps) and Drop's flamingo
+(paired, 63 in-betweens); every action of them comes back to the pose by itself.
+
 How the cuts were found: each frame's silhouette compared with the first (the Home Pose); a run of frames with the pose's
 silhouette is a still pause. Twig's and Drop's takes go back to the pose between their actions. Sprig's steps aside between
 his Idle and the end, so his Special and Joy are spliced from frames of the same stance (difference under 0.6 of 255).

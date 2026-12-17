@@ -1,0 +1,262 @@
+{
+ "id": "team-bloom-sunhat",
+ "source": "tools/home-team/source/takes/bloom-sunhat.mp4",
+ "sha256": "6e35fccee3d3a43137ce7f7a0c194c143c75480add357340198c6e9b6b43e92a",
+ "input": {
+  "codec": "h264",
+  "pixFmt": "yuv420p",
+  "width": 544,
+  "height": 720,
+  "fps": 24.0,
+  "avgFps": "24/1",
+  "frames": 289,
+  "duration": 12.041667,
+  "firstTimestamp": 0.0,
+  "uniformTimestamps": true,
+  "stepMin": 0.041665999999999315,
+  "stepMax": 0.04166700000000034
+ },
+ "effectiveMotionFps": 24.0,
+ "nearDuplicates": 0,
+ "interpolated": 0,
+ "pairedRuns": 0,
+ "runs": [
+  {
+   "from": 17,
+   "to": 18,
+   "frames": 2,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 20,
+   "to": 21,
+   "frames": 2,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 41,
+   "to": 58,
+   "frames": 18,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 86,
+   "to": 98,
+   "frames": 13,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 101,
+   "to": 110,
+   "frames": 10,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 114,
+   "to": 118,
+   "frames": 5,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 120,
+   "to": 123,
+   "frames": 4,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 133,
+   "to": 143,
+   "frames": 11,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 150,
+   "to": 163,
+   "frames": 14,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 196,
+   "to": 208,
+   "frames": 13,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 212,
+   "to": 239,
+   "frames": 28,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 248,
+   "to": 261,
+   "frames": 14,
+   "nearDuplicates": 0,
+   "paired": false
+  }
+ ],
+ "holds": [
+  {
+   "from": 1,
+   "to": 16
+  },
+  {
+   "from": 23,
+   "to": 41
+  },
+  {
+   "from": 59,
+   "to": 86
+  },
+  {
+   "from": 112,
+   "to": 114
+  },
+  {
+   "from": 125,
+   "to": 133
+  },
+  {
+   "from": 144,
+   "to": 150
+  },
+  {
+   "from": 169,
+   "to": 195
+  },
+  {
+   "from": 210,
+   "to": 212
+  },
+  {
+   "from": 241,
+   "to": 248
+  },
+  {
+   "from": 266,
+   "to": 289
+  }
+ ],
+ "pose": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "from": 42,
+   "to": 57,
+   "frames": 16,
+   "duration": 0.667,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.15,
+    "colour": 4.3
+   },
+   "poseAtEnd": {
+    "silhouette": 0.15,
+    "colour": 4.8
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.15,
+    "colour": 4.3
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.15,
+    "colour": 4.8
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Special",
+   "from": 87,
+   "to": 162,
+   "frames": 76,
+   "duration": 3.167,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.23,
+    "colour": 3.4
+   },
+   "poseAtEnd": {
+    "silhouette": 0.19,
+    "colour": 3.0
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.23,
+    "colour": 3.4
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.19,
+    "colour": 3.0
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Joy",
+   "from": 197,
+   "to": 260,
+   "frames": 64,
+   "duration": 2.667,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.33,
+    "colour": 4.8
+   },
+   "poseAtEnd": {
+    "silhouette": 0.2,
+    "colour": 3.0
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.33,
+    "colour": 4.8
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.2,
+    "colour": 3.0
+   },
+   "corrections": [],
+   "artifacts": []
+  }
+ ],
+ "notes": [],
+ "opencv": "5.1.0",
+ "numpy": "2.5.3",
+ "params": {
+  "active": 1.0,
+  "hold": 0.6,
+  "dupRatio": 0.35,
+  "pairedShare": 0.3,
+  "pairedGaps": 0.7,
+  "largeMove": 8.0,
+  "flowSigma": 1.5,
+  "poseSil": 0.6,
+  "poseCol": 6.0,
+  "minAction": 5,
+  "mergeGap": 8,
+  "reviewSil": 15.0,
+  "ghostLevel": 40.0,
+  "artifact": 3.0,
+  "edgeSoftness": 1.4
+ },
+ "reportOnly": false
+}

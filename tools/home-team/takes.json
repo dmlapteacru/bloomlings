@@ -209,6 +209,97 @@
     { "name": "Special", "source": "tools/home-team/source/takes/sprig-serenade-special.mp4", "sha256": "15cfe4f3defc9003d04d67e2f5c0ffdedeea07e3e34ab19c733d880f2abab77d", "from": 4, "to": 134 },
     { "name": "Joy", "from": 171, "to": 240, "fadeIn": 0.35 }
    ]
+  },
+  {
+   "id": "team-sprig-planet",
+   "family": "Sprig",
+   "source": "tools/home-team/source/takes/sprig-planet.mp4",
+   "sha256": "4301a779fba720fd1ec1c0219adfedf43534a5c4e3b1a0ccbe244b88eceb0068",
+   "scale": 0.75,
+   "fps": 24,
+   "format": "webp",
+   "quality": 85,
+   "pose": 1,
+   "preprocess": {},
+   "key": { "channel": "blue", "background": [ 0, 63, 190 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 }
+  },
+  {
+   "id": "team-sprig-surfer",
+   "family": "Sprig",
+   "source": "tools/home-team/source/takes/sprig-surfer.mp4",
+   "sha256": "aa1106a3d9029cff794bb34622f3cd06e1974fac43cd7aa66fb15dbfd9acf8cd",
+   "scale": 0.75,
+   "fps": 24,
+   "format": "webp",
+   "quality": 85,
+   "pose": 1,
+   "preprocess": {},
+   "key": { "channel": "blue", "background": [ 0, 62, 192 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 }
+  },
+  {
+   "id": "team-bloom-mimosa",
+   "family": "Bloom",
+   "source": "tools/home-team/source/takes/bloom-mimosa.mp4",
+   "sha256": "ced2388ed473e819339a3aef3700917020b17f4b2c1fc8465949388d9b049357",
+   "scale": 0.75,
+   "fps": 24,
+   "format": "webp",
+   "quality": 85,
+   "pose": 1,
+   "preprocess": {},
+   "key": { "channel": "blue", "background": [ 0, 62, 184 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 }
+  },
+  {
+   "id": "team-bloom-tulips",
+   "family": "Bloom",
+   "source": "tools/home-team/source/takes/bloom-tulips.mp4",
+   "sha256": "a8cc9545dfec1e34912463d94faf8a82cea9a11f39a94685cee7755a3729d9aa",
+   "scale": 0.75,
+   "fps": 24,
+   "format": "webp",
+   "quality": 85,
+   "pose": 1,
+   "preprocess": {},
+   "key": { "channel": "blue", "background": [ 0, 64, 186 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 }
+  },
+  {
+   "id": "team-bloom-sunhat",
+   "family": "Bloom",
+   "source": "tools/home-team/source/takes/bloom-sunhat.mp4",
+   "sha256": "6e35fccee3d3a43137ce7f7a0c194c143c75480add357340198c6e9b6b43e92a",
+   "scale": 0.75,
+   "fps": 24,
+   "format": "webp",
+   "quality": 85,
+   "pose": 1,
+   "preprocess": {},
+   "key": { "channel": "blue", "background": [ 0, 63, 188 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 }
+  },
+  {
+   "id": "team-twig-beach",
+   "family": "Twig",
+   "source": "tools/home-team/source/takes/twig-beach.mp4",
+   "sha256": "43b5306a794986b49a4acac94fc672116c4050a5cfe486007525ecb28b7514d0",
+   "scale": 0.75,
+   "fps": 24,
+   "format": "webp",
+   "quality": 85,
+   "pose": 1,
+   "preprocess": {},
+   "key": { "channel": "blue", "background": [ 0, 62, 192 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 }
+  },
+  {
+   "id": "team-drop-flamingo",
+   "family": "Drop",
+   "source": "tools/home-team/source/takes/drop-flamingo.mp4",
+   "sha256": "e82615ee03657dd2273c5dd930f895368a71a6076d2069177f1a6f51fe7fcf7c",
+   "scale": 0.75,
+   "fps": 24,
+   "format": "webp",
+   "quality": 85,
+   "pose": 1,
+   "preprocess": {},
+   "key": { "channel": "green", "background": [ 0, 173, 58 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 }
   }
  ]
 }

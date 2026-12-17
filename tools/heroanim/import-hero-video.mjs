@@ -42,7 +42,21 @@ const looks = [];
 for (const look of config.looks) {
   // A clip may come from a take of its own (clip.source and clip.sha256: the same framing, starting on the look's pose, as
   // a smoother redo of one action); its frames are numbered from 1000 × that take's place among the look's sources.
-  const sources = [{file: look.source, sha256: look.sha256}];
+  // A look processed by tools/home-team/preprocess.py (its "preprocess" key: in-betweens for a take of 12 motion samples a
+  // second, the actions' ends brought to the pose) is cut from its processed take, lossless and still on its key colour,
+  // with the manifest's clips and pose unless the look names its own.
+  let main = {file: look.source, sha256: look.sha256};
+  if (look.preprocess) {
+    if (sha(fs.readFileSync(path.join(repo, look.source))) !== look.sha256) throw Error('Source changed: ' + look.source);
+    const manifestFile = path.join(repo, 'content/work/home-team', look.id, 'manifest.json');
+    if (!fs.existsSync(manifestFile)) throw Error(`${look.id}: run python3 tools/home-team/preprocess.py --only ${look.id} first`);
+    const manifest = JSON.parse(fs.readFileSync(manifestFile));
+    if (manifest.source.sha256 !== look.sha256) throw Error(`${look.id}: its processed take is of another source; run preprocess.py again`);
+    main = {file: manifest.processed.file, sha256: manifest.processed.sha256};
+    look.clips = look.clips ?? manifest.clips;
+    look.pose = look.pose ?? manifest.pose;
+  }
+  const sources = [main];
   for (const c of look.clips) {
     if (!c.source) continue;
     if (!sources.some(s => s.file === c.source)) sources.push({file: c.source, sha256: c.sha256});

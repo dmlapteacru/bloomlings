@@ -1,0 +1,242 @@
+{
+ "id": "team-sprig-surfer",
+ "source": "tools/home-team/source/takes/sprig-surfer.mp4",
+ "sha256": "aa1106a3d9029cff794bb34622f3cd06e1974fac43cd7aa66fb15dbfd9acf8cd",
+ "input": {
+  "codec": "h264",
+  "pixFmt": "yuv420p",
+  "width": 544,
+  "height": 720,
+  "fps": 24.0,
+  "avgFps": "24/1",
+  "frames": 289,
+  "duration": 12.041667,
+  "firstTimestamp": 0.0,
+  "uniformTimestamps": true,
+  "stepMin": 0.041665999999999315,
+  "stepMax": 0.04166700000000034
+ },
+ "effectiveMotionFps": 14.2,
+ "nearDuplicates": 41,
+ "interpolated": 38,
+ "pairedRuns": 4,
+ "runs": [
+  {
+   "from": 56,
+   "to": 59,
+   "frames": 4,
+   "nearDuplicates": 1,
+   "paired": false
+  },
+  {
+   "from": 62,
+   "to": 65,
+   "frames": 4,
+   "nearDuplicates": 1,
+   "paired": false
+  },
+  {
+   "from": 84,
+   "to": 87,
+   "frames": 4,
+   "nearDuplicates": 1,
+   "paired": false
+  },
+  {
+   "from": 122,
+   "to": 141,
+   "frames": 20,
+   "nearDuplicates": 9,
+   "paired": true
+  },
+  {
+   "from": 154,
+   "to": 171,
+   "frames": 18,
+   "nearDuplicates": 8,
+   "paired": true
+  },
+  {
+   "from": 182,
+   "to": 195,
+   "frames": 14,
+   "nearDuplicates": 6,
+   "paired": true
+  },
+  {
+   "from": 218,
+   "to": 253,
+   "frames": 36,
+   "nearDuplicates": 15,
+   "paired": true
+  }
+ ],
+ "holds": [
+  {
+   "from": 1,
+   "to": 28
+  },
+  {
+   "from": 42,
+   "to": 56
+  },
+  {
+   "from": 66,
+   "to": 80
+  },
+  {
+   "from": 94,
+   "to": 122
+  },
+  {
+   "from": 142,
+   "to": 152
+  },
+  {
+   "from": 174,
+   "to": 182
+  },
+  {
+   "from": 196,
+   "to": 218
+  },
+  {
+   "from": 254,
+   "to": 289
+  }
+ ],
+ "pose": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "from": 34,
+   "to": 87,
+   "frames": 54,
+   "duration": 2.25,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 18.0,
+   "nearDuplicates": 3,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.33,
+    "colour": 5.2
+   },
+   "poseAtEnd": {
+    "silhouette": 0.11,
+    "colour": 4.9
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.33,
+    "colour": 5.2
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.11,
+    "colour": 4.9
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Special",
+   "from": 122,
+   "to": 194,
+   "frames": 73,
+   "duration": 3.042,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 13.2,
+   "nearDuplicates": 23,
+   "interpolated": 23,
+   "poseAtStart": {
+    "silhouette": 0.04,
+    "colour": 1.2
+   },
+   "poseAtEnd": {
+    "silhouette": 0.25,
+    "colour": 3.8
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.04,
+    "colour": 1.2
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.25,
+    "colour": 3.8
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Joy",
+   "from": 218,
+   "to": 251,
+   "frames": 34,
+   "duration": 1.417,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 14.1,
+   "nearDuplicates": 14,
+   "interpolated": 14,
+   "poseAtStart": {
+    "silhouette": 0.03,
+    "colour": 1.4
+   },
+   "poseAtEnd": {
+    "silhouette": 0.26,
+    "colour": 3.7
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.03,
+    "colour": 1.4
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.26,
+    "colour": 3.7
+   },
+   "corrections": [],
+   "artifacts": [
+    {
+     "frame": 220,
+     "kind": "in-between",
+     "disagreement": 3.2
+    },
+    {
+     "frame": 224,
+     "kind": "in-between",
+     "disagreement": 4.0
+    },
+    {
+     "frame": 226,
+     "kind": "in-between",
+     "disagreement": 9.8
+    },
+    {
+     "frame": 238,
+     "kind": "in-between",
+     "disagreement": 4.5
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "4 frame(s) with parts no flow carries (an eye opening, a head turning), taken from the nearer frame there (see Artifacts): review"
+ ],
+ "opencv": "5.1.0",
+ "numpy": "2.5.3",
+ "params": {
+  "active": 1.0,
+  "hold": 0.6,
+  "dupRatio": 0.35,
+  "pairedShare": 0.3,
+  "pairedGaps": 0.7,
+  "largeMove": 8.0,
+  "flowSigma": 1.5,
+  "poseSil": 0.6,
+  "poseCol": 6.0,
+  "minAction": 5,
+  "mergeGap": 8,
+  "reviewSil": 15.0,
+  "ghostLevel": 40.0,
+  "artifact": 3.0,
+  "edgeSoftness": 1.4
+ },
+ "reportOnly": false
+}

@@ -174,15 +174,16 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.3f);
             });
 
-            yield return new Fixture(570, "team-skins", "Skins: Bloom's three cards (her bow, her bouquet, her bunny); the bouquet worn, Done, Home shows her with the bouquet and her card its Special; back in My Glade, the bouquet's card selected; the Easter skins' cards show their Home Pose", (p, data) =>
+            yield return new Fixture(570, "team-skins", "Skins: Bloom's six cards (her bow, bouquet, bunny, mimosa, tulips and sun hat); the bouquet worn, Done, Home shows her with the bouquet and her card its Special; back in My Glade, the bouquet's card selected; the Easter skins' cards show their Home Pose", (p, data) =>
             {
                 DesignApp app = OpenEditor(p, data);
                 Run(app, p, 0.2f);
                 Tap(p, Editor(p).Badges[1]);
                 Run(app, p, 0.2f);
                 TeamEditorRegions g = Editor(p);
-                IReadOnlyList<Box> cards = HomeTeamLook.Cards(g.Cards, 3, g.K);
-                Expect(Shows(p, PlaytestText.T("team.skin.bloom.bow")) && Shows(p, PlaytestText.T("team.skin.bloom.bouquet")) && Shows(p, PlaytestText.T("team.skin.bloom.bunny")), "her three skins");
+                IReadOnlyList<Box> cards = HomeTeamLook.Cards(g.Cards, HomeTeamCatalog.Heroes[1].Skins.Count, g.K);
+                Expect(HomeTeamCatalog.Heroes[1].Skins.All(s => Shows(p, PlaytestText.T(s.NameKey))), "her six skins");
+                Expect(cards.All(c => c.Within(g.Panel)) && cards.Zip(cards.Skip(1), (x, y) => x.Right <= y.Left).All(b => b), "six cards side by side in the panel");
                 string bunnyPose = PainterBase.HeroMotionPrefix + HomeTeamTakes.Find("team-bloom-bunny")!.Pose!.Value.Name;
                 Expect(p.DrawnSprites.Contains(bunnyPose) == p.HasSprite(bunnyPose), "the bunny's card shows its Home Pose (no front picture yet)");
                 Tap(p, cards[1]);
@@ -348,7 +349,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>
         /// Home's team on video (<c>--team-motion</c>, 19.5×9 at 30 frames a second, written at half size): Home resting, an idle,
         /// Sprig's card and his Special, Twig's Joy, the Looks bubble opening My Glade, Sprig and Twig swapping places, Bloom
-        /// selected in her bouquet and her bunny, Sprig in his serenade, Bloom removed, Done back to Home with the three gliding
+        /// in her bouquet, her mimosa and her sun hat, Sprig as the planet keeper, Bloom removed, Done back to Home with the three gliding
         /// into place.
         /// </summary>
         public static void TeamMotion(ContentSet content, string folder)
@@ -403,13 +404,15 @@ namespace Bloomlings.Playtest.Preview
             Film(1.6f);
             Tap(p, g().Badges[1]);
             Film(1.2f);
-            Tap(p, HomeTeamLook.Cards(g().Cards, 3, g().K)[1]);
+            Tap(p, HomeTeamLook.Cards(g().Cards, 6, g().K)[1]);
             Film(1.4f);
-            Tap(p, HomeTeamLook.Cards(g().Cards, 3, g().K)[2]);
+            Tap(p, HomeTeamLook.Cards(g().Cards, 6, g().K)[3]);
+            Film(1.4f);
+            Tap(p, HomeTeamLook.Cards(g().Cards, 6, g().K)[5]);
             Film(1.4f);
             Tap(p, g().Badges[0]);
             Film(0.8f);
-            Tap(p, HomeTeamLook.Cards(g().Cards, 3, g().K)[1]);
+            Tap(p, HomeTeamLook.Cards(g().Cards, 5, g().K)[3]);
             Film(1.4f);
             Tap(p, g().Badges[1]);
             Film(0.6f);

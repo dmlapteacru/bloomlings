@@ -1,0 +1,233 @@
+{
+ "id": "team-sprig-planet",
+ "source": "tools/home-team/source/takes/sprig-planet.mp4",
+ "sha256": "4301a779fba720fd1ec1c0219adfedf43534a5c4e3b1a0ccbe244b88eceb0068",
+ "input": {
+  "codec": "h264",
+  "pixFmt": "yuv420p",
+  "width": 544,
+  "height": 720,
+  "fps": 24.0,
+  "avgFps": "24/1",
+  "frames": 289,
+  "duration": 12.041667,
+  "firstTimestamp": 0.0,
+  "uniformTimestamps": true,
+  "stepMin": 0.041665999999999315,
+  "stepMax": 0.04166700000000034
+ },
+ "effectiveMotionFps": 24.0,
+ "nearDuplicates": 0,
+ "interpolated": 0,
+ "pairedRuns": 0,
+ "runs": [
+  {
+   "from": 21,
+   "to": 26,
+   "frames": 6,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 43,
+   "to": 46,
+   "frames": 4,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 49,
+   "to": 64,
+   "frames": 16,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 85,
+   "to": 96,
+   "frames": 12,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 104,
+   "to": 120,
+   "frames": 17,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 148,
+   "to": 166,
+   "frames": 19,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 188,
+   "to": 229,
+   "frames": 42,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 233,
+   "to": 238,
+   "frames": 6,
+   "nearDuplicates": 0,
+   "paired": false
+  },
+  {
+   "from": 246,
+   "to": 267,
+   "frames": 22,
+   "nearDuplicates": 0,
+   "paired": false
+  }
+ ],
+ "holds": [
+  {
+   "from": 1,
+   "to": 16
+  },
+  {
+   "from": 37,
+   "to": 42
+  },
+  {
+   "from": 68,
+   "to": 84
+  },
+  {
+   "from": 99,
+   "to": 103
+  },
+  {
+   "from": 131,
+   "to": 133
+  },
+  {
+   "from": 138,
+   "to": 147
+  },
+  {
+   "from": 169,
+   "to": 187
+  },
+  {
+   "from": 271,
+   "to": 289
+  }
+ ],
+ "pose": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "from": 17,
+   "to": 64,
+   "frames": 48,
+   "duration": 2.0,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.28,
+    "colour": 5.4
+   },
+   "poseAtEnd": {
+    "silhouette": 0.27,
+    "colour": 4.8
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.28,
+    "colour": 5.4
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.27,
+    "colour": 4.8
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Special",
+   "from": 86,
+   "to": 166,
+   "frames": 81,
+   "duration": 3.375,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.16,
+    "colour": 5.2
+   },
+   "poseAtEnd": {
+    "silhouette": 0.3,
+    "colour": 4.7
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.16,
+    "colour": 5.2
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.3,
+    "colour": 4.7
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Joy",
+   "from": 189,
+   "to": 266,
+   "frames": 78,
+   "duration": 3.25,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 24.0,
+   "nearDuplicates": 0,
+   "interpolated": 0,
+   "poseAtStart": {
+    "silhouette": 0.22,
+    "colour": 4.8
+   },
+   "poseAtEnd": {
+    "silhouette": 0.4,
+    "colour": 5.5
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.22,
+    "colour": 4.8
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.4,
+    "colour": 5.5
+   },
+   "corrections": [],
+   "artifacts": []
+  }
+ ],
+ "notes": [],
+ "opencv": "5.1.0",
+ "numpy": "2.5.3",
+ "params": {
+  "active": 1.0,
+  "hold": 0.6,
+  "dupRatio": 0.35,
+  "pairedShare": 0.3,
+  "pairedGaps": 0.7,
+  "largeMove": 8.0,
+  "flowSigma": 1.5,
+  "poseSil": 0.6,
+  "poseCol": 6.0,
+  "minAction": 5,
+  "mergeGap": 8,
+  "reviewSil": 15.0,
+  "ghostLevel": 40.0,
+  "artifact": 3.0,
+  "edgeSoftness": 1.4
+ },
+ "reportOnly": false
+}

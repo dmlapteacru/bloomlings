@@ -1,0 +1,281 @@
+{
+ "id": "team-drop-flamingo",
+ "source": "tools/home-team/source/takes/drop-flamingo.mp4",
+ "sha256": "e82615ee03657dd2273c5dd930f895368a71a6076d2069177f1a6f51fe7fcf7c",
+ "input": {
+  "codec": "h264",
+  "pixFmt": "yuv420p",
+  "width": 544,
+  "height": 720,
+  "fps": 24.0,
+  "avgFps": "24/1",
+  "frames": 289,
+  "duration": 12.041667,
+  "firstTimestamp": 0.0,
+  "uniformTimestamps": true,
+  "stepMin": 0.041665999999999315,
+  "stepMax": 0.04166700000000034
+ },
+ "effectiveMotionFps": 14.0,
+ "nearDuplicates": 65,
+ "interpolated": 63,
+ "pairedRuns": 9,
+ "runs": [
+  {
+   "from": 14,
+   "to": 17,
+   "frames": 4,
+   "nearDuplicates": 1,
+   "paired": false
+  },
+  {
+   "from": 20,
+   "to": 23,
+   "frames": 4,
+   "nearDuplicates": 1,
+   "paired": false
+  },
+  {
+   "from": 34,
+   "to": 43,
+   "frames": 10,
+   "nearDuplicates": 4,
+   "paired": true
+  },
+  {
+   "from": 62,
+   "to": 71,
+   "frames": 10,
+   "nearDuplicates": 4,
+   "paired": true
+  },
+  {
+   "from": 92,
+   "to": 117,
+   "frames": 26,
+   "nearDuplicates": 12,
+   "paired": true
+  },
+  {
+   "from": 124,
+   "to": 135,
+   "frames": 12,
+   "nearDuplicates": 5,
+   "paired": true
+  },
+  {
+   "from": 142,
+   "to": 151,
+   "frames": 10,
+   "nearDuplicates": 3,
+   "paired": true
+  },
+  {
+   "from": 156,
+   "to": 171,
+   "frames": 16,
+   "nearDuplicates": 7,
+   "paired": true
+  },
+  {
+   "from": 196,
+   "to": 209,
+   "frames": 14,
+   "nearDuplicates": 6,
+   "paired": true
+  },
+  {
+   "from": 214,
+   "to": 245,
+   "frames": 32,
+   "nearDuplicates": 14,
+   "paired": true
+  },
+  {
+   "from": 248,
+   "to": 265,
+   "frames": 18,
+   "nearDuplicates": 8,
+   "paired": true
+  }
+ ],
+ "holds": [
+  {
+   "from": 1,
+   "to": 12
+  },
+  {
+   "from": 18,
+   "to": 20
+  },
+  {
+   "from": 26,
+   "to": 34
+  },
+  {
+   "from": 46,
+   "to": 60
+  },
+  {
+   "from": 72,
+   "to": 92
+  },
+  {
+   "from": 120,
+   "to": 124
+  },
+  {
+   "from": 138,
+   "to": 142
+  },
+  {
+   "from": 154,
+   "to": 156
+  },
+  {
+   "from": 174,
+   "to": 196
+  },
+  {
+   "from": 210,
+   "to": 213
+  },
+  {
+   "from": 246,
+   "to": 248
+  },
+  {
+   "from": 266,
+   "to": 289
+  }
+ ],
+ "pose": 1,
+ "clips": [
+  {
+   "name": "Idle",
+   "from": 16,
+   "to": 69,
+   "frames": 54,
+   "duration": 2.25,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 15.0,
+   "nearDuplicates": 9,
+   "interpolated": 7,
+   "poseAtStart": {
+    "silhouette": 0.03,
+    "colour": 5.6
+   },
+   "poseAtEnd": {
+    "silhouette": 0.1,
+    "colour": 5.5
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.03,
+    "colour": 5.6
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.1,
+    "colour": 5.5
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Special",
+   "from": 92,
+   "to": 169,
+   "frames": 78,
+   "duration": 3.25,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 13.9,
+   "nearDuplicates": 26,
+   "interpolated": 26,
+   "poseAtStart": {
+    "silhouette": 0.02,
+    "colour": 1.5
+   },
+   "poseAtEnd": {
+    "silhouette": 0.3,
+    "colour": 5.2
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.02,
+    "colour": 1.5
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.3,
+    "colour": 5.2
+   },
+   "corrections": [],
+   "artifacts": []
+  },
+  {
+   "name": "Joy",
+   "from": 196,
+   "to": 262,
+   "frames": 67,
+   "duration": 2.792,
+   "sourceFps": 24.0,
+   "effectiveMotionFps": 13.4,
+   "nearDuplicates": 27,
+   "interpolated": 27,
+   "poseAtStart": {
+    "silhouette": 0.02,
+    "colour": 1.5
+   },
+   "poseAtEnd": {
+    "silhouette": 0.42,
+    "colour": 4.9
+   },
+   "poseAtStartAfter": {
+    "silhouette": 0.02,
+    "colour": 1.5
+   },
+   "poseAtEndAfter": {
+    "silhouette": 0.42,
+    "colour": 4.9
+   },
+   "corrections": [],
+   "artifacts": [
+    {
+     "frame": 216,
+     "kind": "in-between",
+     "disagreement": 6.9
+    },
+    {
+     "frame": 234,
+     "kind": "in-between",
+     "disagreement": 7.8
+    },
+    {
+     "frame": 236,
+     "kind": "in-between",
+     "disagreement": 3.5
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "3 frame(s) with parts no flow carries (an eye opening, a head turning), taken from the nearer frame there (see Artifacts): review"
+ ],
+ "opencv": "5.1.0",
+ "numpy": "2.5.3",
+ "params": {
+  "active": 1.0,
+  "hold": 0.6,
+  "dupRatio": 0.35,
+  "pairedShare": 0.3,
+  "pairedGaps": 0.7,
+  "largeMove": 8.0,
+  "flowSigma": 1.5,
+  "poseSil": 0.6,
+  "poseCol": 6.0,
+  "minAction": 5,
+  "mergeGap": 8,
+  "reviewSil": 15.0,
+  "ghostLevel": 40.0,
+  "artifact": 3.0,
+  "edgeSoftness": 1.4
+ },
+ "reportOnly": false
+}
