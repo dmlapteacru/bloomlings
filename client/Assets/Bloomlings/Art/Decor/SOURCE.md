@@ -412,3 +412,25 @@ a second, 289 frames, 12 s, on blue, Drop's on green): `sprig-planet.mp4` `4301a
 (the take's cadence measured, the near-duplicate frames of a take with about 12 motion samples a second replaced by optical-flow
 in-betweens, the actions found and each brought to the pose; reports in `tools/home-team/reports/`), then the importer cuts the
 processed take. None has a front picture yet: their badges and cards show their Home Pose.
+
+## The profile's animated frames (the owner's pictures of 2026-12-18)
+
+Two profile frames the owner sent with their animation notes ("animated avatars; add them to the game and to the profile to
+choose; animate the frames separately, with our own means"): the originals and notes stay in `tools/profile-motion/source/`
+(source data, never APK assets), and `python3 -I tools/profile-motion/prepare.py` writes them as PNG with their faintest
+alpha (≤ 3 of 255) cleared (record `tools/profile-motion/motion.json`). The game moves their parts itself, after the notes
+(`ProfileFrameMotion`: Royal Hearts' shine, glow and sparkles in a 6 s loop, Bunny Trail's ears and paw prints in 8 s).
+
+| File | What | Source | Size | SHA-256 |
+|---|---|---|---|---|
+| `frame-royal-hearts.png` | Royal Hearts: a rounded square of gold and pink hearts, a crown on its top | `royal-hearts.webp` 1254 × 1254 `6f024ad8252775bb0f46ac19d536ecb07276adb661a95209ed4d1613f78dbb12` | 1254 × 1254 | `8d09daf241cbbd50b22985e4f9a79719fe18c0c961c127f680504b75f8eab168` |
+| `frame-egg-trail.png` | Bunny Trail: a rounded square of painted eggs and spring flowers, bunny ears over its top | `egg-trail.webp` 1254 × 1254 `b15d408ec738e2bf9f791e1126f259be6198e0c953a73c3814d5346d8e100c3f` | 1254 × 1254 | `cc1c7641fbcba0a94a66e1d794c9f67f0cc179c569ba4083acc141164f9e94ae` |
+
+The four animated avatars the owner sent with them (Kling videos, 640 × 640, 24 frames a second, 73 frames) are cut by the
+same script: the loop closed by morphing its last 8 frames into its first (the last frame dropped, 72 left, 3 s), each frame
+scaled to 384 px and written as a lossy WebP (quality 85) to `playtest/herovideo/avatar-<id>-NNN.webp`, its first frame as
+the still `client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/<id>.jpg`: `bloom_golden_egg_motion.mp4`
+`434af20b41092b9fd99d44f5975fdaea1b716eee2eb7faa3d34d51a635460c7a`, `bloom_heart_princess_motion.mp4`
+`2c53aab7a14b614fc8ec0eea084d30cd4108464ee09de1e9e17aff3b3db432f5`, `sprig_heart_king_motion.mp4`
+`d27ab99c206dac58a99868d9c6aa4164e01e056339694387c2cacb3b978a1872` and `twig_egg_detective_motion.mp4`
+`15db02ecb8c059ee53c6871869c282c502784140817c6cb3a7e57ae3e970f36a`.

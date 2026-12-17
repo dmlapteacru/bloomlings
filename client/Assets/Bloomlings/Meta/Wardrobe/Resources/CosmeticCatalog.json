@@ -42,6 +42,22 @@
       "free": true
     },
     {
+      "id": "frame.royal_hearts",
+      "kind": "frame",
+      "name": "Royal Hearts",
+      "shape": "royal_hearts",
+      "tint": "#F5B921",
+      "free": true
+    },
+    {
+      "id": "frame.egg_trail",
+      "kind": "frame",
+      "name": "Bunny Trail",
+      "shape": "egg_trail",
+      "tint": "#E8B45C",
+      "free": true
+    },
+    {
       "id": "frame.daisy",
       "kind": "frame",
       "name": "Daisy Frame",

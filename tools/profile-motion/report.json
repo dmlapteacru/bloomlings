@@ -1,0 +1,66 @@
+{
+ "avatars": {
+  "bloom_golden_egg_motion": {
+   "source": "tools/profile-motion/source/avatars/bloom_golden_egg_motion.mp4",
+   "fps": 24.0,
+   "sourceFrames": 73,
+   "loopFrames": 72,
+   "seamBefore": 5.39,
+   "seamAfter": 0.24,
+   "medianStep": 4.22,
+   "bytes": 1195202
+  },
+  "bloom_heart_princess_motion": {
+   "source": "tools/profile-motion/source/avatars/bloom_heart_princess_motion.mp4",
+   "fps": 24.0,
+   "sourceFrames": 73,
+   "loopFrames": 72,
+   "seamBefore": 3.07,
+   "seamAfter": 0.17,
+   "medianStep": 7.98,
+   "bytes": 1258384
+  },
+  "sprig_heart_king_motion": {
+   "source": "tools/profile-motion/source/avatars/sprig_heart_king_motion.mp4",
+   "fps": 24.0,
+   "sourceFrames": 73,
+   "loopFrames": 72,
+   "seamBefore": 3.18,
+   "seamAfter": 0.12,
+   "medianStep": 8.03,
+   "bytes": 1385268
+  },
+  "twig_egg_detective_motion": {
+   "source": "tools/profile-motion/source/avatars/twig_egg_detective_motion.mp4",
+   "fps": 24.0,
+   "sourceFrames": 73,
+   "loopFrames": 72,
+   "seamBefore": 3.38,
+   "seamAfter": 0.11,
+   "medianStep": 2.89,
+   "bytes": 1410908
+  }
+ },
+ "frames": {
+  "royal-hearts": {
+   "source": "tools/profile-motion/source/frames/royal-hearts.webp",
+   "size": [
+    1254,
+    1254
+   ],
+   "hazeCleared": 43535,
+   "png": "frame-royal-hearts.png",
+   "sha256": "8d09daf241cbbd50b22985e4f9a79719fe18c0c961c127f680504b75f8eab168"
+  },
+  "egg-trail": {
+   "source": "tools/profile-motion/source/frames/egg-trail.webp",
+   "size": [
+    1254,
+    1254
+   ],
+   "hazeCleared": 0,
+   "png": "frame-egg-trail.png",
+   "sha256": "cc1c7641fbcba0a94a66e1d794c9f67f0cc179c569ba4083acc141164f9e94ae"
+  }
+ }
+}

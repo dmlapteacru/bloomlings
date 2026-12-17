@@ -31,7 +31,8 @@ namespace Bloomlings.Client.Tests
                 "avatar.sprig_default","avatar.bloom_default","avatar.drop_default","avatar.twig_default",
                 "avatar.sprig_ladybug_watercolor","avatar.bloom_ribbon_plush","avatar.drop_sailor_sticker","avatar.twig_glasses_scarf_clay",
                 "avatar.sprig_dewdrop_papercut","avatar.sprig_flower_crown_3d","avatar.drop_bubble_shell_3d","avatar.twig_autumn_wreath_3d",
-                "avatar.bloom_pearl_tiara_3d","avatar.bloom_jeweled_crown_magic"}),"art replacement must not reset purchased avatar choices");
+                "avatar.bloom_pearl_tiara_3d","avatar.bloom_jeweled_crown_magic",
+                "avatar.bloom_golden_egg_motion","avatar.twig_egg_detective_motion","avatar.bloom_heart_princess_motion","avatar.sprig_heart_king_motion"}),"art replacement must not reset purchased avatar choices");
         }
     }
 }

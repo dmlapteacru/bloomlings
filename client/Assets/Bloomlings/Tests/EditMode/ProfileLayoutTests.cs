@@ -90,7 +90,9 @@ namespace Bloomlings.Client.Tests
                 Assert.That(Inside(body, r.Preview) && Inside(body, r.PreviewName) && Inside(body, r.Button), Is.True, at);
                 Assert.That(r.CellSize, Is.GreaterThanOrEqualTo(touch * 0.95f), at + ": a cell is a touch target");
                 Assert.That(r.Columns, Is.InRange(3, 4), at);
-                Assert.That(r.CellCount, Is.GreaterThanOrEqualTo(Bloomlings.Client.Meta.Profile.AvatarCatalog.All.Count), at + ": every avatar has a cell");
+                // The card's list scrolls (ProfileGameDesign.ContentHeight); its first screen holds every still avatar, the owner's
+                // animated ones of 2026-12-18 may come into view by scrolling.
+                Assert.That(r.CellCount, Is.GreaterThanOrEqualTo(Bloomlings.Client.Meta.Profile.AvatarCatalog.All.Count(a => !a.Animated)), at + ": every still avatar has a cell");
                 Assert.That(r.CellSize, Is.GreaterThanOrEqualTo(ScreenLayout.ProfileEdit(w, h, insets, 4).CellSize - 0.01f), at + ": the bigger of the two grids");
                 Assert.That(r.Card, Is.EqualTo(ScreenLayout.Card(w, h, insets, r.ContentUnits)), at + ": the host's card is the regions' card");
                 Box last = r.Cell(r.CellCount - 1);

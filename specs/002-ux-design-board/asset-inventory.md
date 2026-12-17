@@ -38,11 +38,11 @@ How to read the columns:
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
-| Cosmetics | 12 | 11 | 23 |
+| Cosmetics | 12 | 13 | 25 |
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **353** | **181** | **534** |
+| **All** | **353** | **183** | **536** |
 
 ## Brand
 
@@ -618,6 +618,8 @@ size and inputs give the same pixels. Painted 9-slice art may replace them (spec
 | `cosmetic.frame.flower_wreath` | Profile frame: Flower Wreath (free from Level 1) | 2, 3, 5 | Home's profile avatar; the profile page; its edit card (Frame tab) | on the avatar; in the edit card's Frame tab (picked: green disc and check) | Small | no | Launch | UiRaster.ProfileFrame picture: two twisted twigs (`wood.dark`) with sixteen small leaves and eight five-petal blossoms, pink (`lotus.fill`) at the sides' middles and white (`garden.flower`) at the corners, golden middles |
 | `cosmetic.frame.stone_ring` | Profile frame: Stone Frame (free from Level 1) | 2, 3, 5 | Home's profile avatar; the profile page; its edit card (Frame tab) | on the avatar; in the edit card's Frame tab (picked: green disc and check) | Small | no | Launch | UiRaster.ProfileFrame picture: twelve mottled blocks of sandy stone, one bent round each corner (`stone.top` to `stone.face`, a `stone.lip` side away from the light, `stone.line` outlines) on dark mortar, two with a tuft of moss (`stone.moss`) |
 | `cosmetic.frame.golden_ribbon` | Profile frame: Golden Ribbon (free from Level 1) | 2, 3, 5 | Home's profile avatar; the profile page; its edit card (Frame tab) | on the avatar; in the edit card's Frame tab (picked: green disc and check) | Small | no | Launch | UiRaster.ProfileFrame picture: a gold satin band (`medal.gold`, lit to `ray.light`) wound round in eighteen folds, a gold star on top and a pink bow (`lotus.fill`, `lotus.line`) at the bottom |
+| `cosmetic.frame.royal_hearts` | Profile frame: Royal Hearts (the owner's picture of 2026-12-18, `Decor/frame-royal-hearts.png`, free in the prototype): a gold and red enamel frame with a crown and three heart rubies, animated by the game (ProfileFrameMotion: a shine sweeping the rim, the crown's ruby glowing, three sparkles in turn; a 6 s loop) | 571, 572, 573 | Home's profile avatar; the profile page; its edit card (Frame tab) | on the avatar; in the edit card's Frame tab (picked: green disc and check); shine; glow; sparkle | Small | no | Later | the plain tinted band (`cosmetic.frame`) while the picture is missing |
+| `cosmetic.frame.egg_trail` | Profile frame: Bunny Trail (the owner's picture of 2026-12-18, `Decor/frame-egg-trail.png`, free in the prototype): a braided basket frame with bunny ears, daisies and Easter eggs, animated by the game (ProfileFrameMotion: the ears twitching, ten paw prints running along the top and the right edge to the eggs; an 8 s loop) | 571, 572, 574 | Home's profile avatar; the profile page; its edit card (Frame tab) | on the avatar; in the edit card's Frame tab (picked: green disc and check); ears twitching; paw prints | Small | no | Later | the plain tinted band (`cosmetic.frame`) while the picture is missing |
 | `cosmetic.badge` | Profile badge (incl. level badges) | 2, 3, 5 | Home's profile avatar; the profile page | each badge item; level N | Small | no | Launch | shape `cosmetic.badge` |
 | `cosmetic.marker` | Leaderboard marker (incl. level markers) | 5 | Own leaderboard row | each marker item; level N | Small | no | Launch | shape `cosmetic.marker` |
 

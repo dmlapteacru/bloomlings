@@ -1,0 +1,594 @@
+using System;
+using System.Collections.Generic;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
+
+namespace Bloomlings.Client.UI.Design
+{
+    /// <summary>
+    /// One of the owner's profile frame pictures with its own geometry (2026-12-18, his notes in
+    /// <c>tools/profile-motion/source/notes/</c>): the square RGBA picture of <see cref="Canvas"/> pixels, the square the portrait
+    /// fills in it and the rounded rectangle that clips the portrait (the frame itself is never clipped), and its loop.
+    /// </summary>
+    public sealed class OwnerFrame
+    {
+        public OwnerFrame(string shape, string picture, float squareX, float squareY, float squareSide, float clipX, float clipY, float clipWidth, float clipHeight, float clipRadius, float loopSeconds)
+        {
+            Shape = shape;
+            Picture = picture;
+            SquareX = squareX;
+            SquareY = squareY;
+            SquareSide = squareSide;
+            ClipX = clipX;
+            ClipY = clipY;
+            ClipWidth = clipWidth;
+            ClipHeight = clipHeight;
+            ClipRadius = clipRadius;
+            LoopSeconds = loopSeconds;
+        }
+
+        /// <summary>The cosmetic catalog's frame shape (<c>royal_hearts</c>).</summary>
+        public string Shape { get; }
+
+        /// <summary>The owner's picture in the Decor folder (<c>frame-royal-hearts</c>).</summary>
+        public string Picture { get; }
+
+        /// <summary>The picture's side in its own pixels, the notes' coordinates (top left origin, y down).</summary>
+        public float Canvas => ProfileFrameMotion.Canvas;
+
+        public float SquareX { get; }
+        public float SquareY { get; }
+        public float SquareSide { get; }
+        public float ClipX { get; }
+        public float ClipY { get; }
+        public float ClipWidth { get; }
+        public float ClipHeight { get; }
+        public float ClipRadius { get; }
+
+        /// <summary>The motion's loop in seconds, from the interface's clock.</summary>
+        public float LoopSeconds { get; }
+    }
+
+    /// <summary>A sparkle of Royal Hearts at a moment: its centre in the picture's pixels and its strength (scale and opacity), 0–1.</summary>
+    public readonly struct FrameSparkle
+    {
+        public FrameSparkle(float x, float y, float strength)
+        {
+            X = x;
+            Y = y;
+            Strength = strength;
+        }
+
+        public float X { get; }
+        public float Y { get; }
+        public float Strength { get; }
+    }
+
+    /// <summary>A paw print of Egg Trail at a moment: its centre and turn (clockwise degrees) in the picture's pixels, its scale and opacity.</summary>
+    public readonly struct FramePaw
+    {
+        public FramePaw(float x, float y, float angle, float scale, float opacity)
+        {
+            X = x;
+            Y = y;
+            Angle = angle;
+            Scale = scale;
+            Opacity = opacity;
+        }
+
+        public float X { get; }
+        public float Y { get; }
+        public float Angle { get; }
+        public float Scale { get; }
+        public float Opacity { get; }
+    }
+
+    /// <summary>
+    /// The owner's two animated profile frames of 2026-12-18 ("animate the frames separately, ourselves"), after his notes
+    /// (<c>Royal_Hearts_Animation.md</c>, <c>Egg_Trail_Animation.md</c>): one still picture each, the motion drawn over it
+    /// from the interface's clock (never the level's), the portrait under it independent of it.
+    /// <list type="bullet">
+    /// <item><description>Royal Hearts, a 6 s loop: a diagonal shine sweeps the rim once (<see cref="ShineX"/>,
+    /// <see cref="ShineAlpha"/>), the crown's ruby glows twice (<see cref="GlowPulse"/>), three stones sparkle in turn
+    /// (<see cref="Sparkles"/>).</description></item>
+    /// <item><description>Egg Trail, an 8 s loop: the bunny's ears twitch (<see cref="EarOffset"/>, the top of the ears'
+    /// box moving sideways, <see cref="EarWeight"/>), then ten paw prints run along the top and the right edge to the eggs
+    /// (<see cref="Paws"/>).</description></item>
+    /// </list>
+    /// Positions are in the picture's own pixels (<see cref="Canvas"/>); <see cref="CanvasBox"/> lays the picture so its
+    /// portrait square is the avatar's. The rasters (<see cref="ShineOverlay"/>, <see cref="GlowOverlay"/>,
+    /// <see cref="Star"/>, <see cref="Paw"/>) are straight-alpha RGBA rows from the top, made once a size. Engine-free.
+    /// </summary>
+    public static class ProfileFrameMotion
+    {
+        /// <summary>The pictures' side in their own pixels.</summary>
+        public const float Canvas = 1254f;
+
+        public static readonly OwnerFrame RoyalHearts = new OwnerFrame("royal_hearts", "frame-royal-hearts", 148f, 230f, 954f, 148f, 230f, 954f, 934f, 165f, 6f);
+
+        public static readonly OwnerFrame EggTrail = new OwnerFrame("egg_trail", "frame-egg-trail", 173f, 252f, 878f, 168f, 247f, 890f, 866f, 118f, 8f);
+
+        /// <summary>Both, in the edit card's order.</summary>
+        public static IReadOnlyList<OwnerFrame> All { get; } = new[] { RoyalHearts, EggTrail };
+
+        /// <summary>The owner's frame of a catalog shape, or null.</summary>
+        public static OwnerFrame? Of(string? shape) => shape switch
+        {
+            "royal_hearts" => RoyalHearts,
+            "egg_trail" => EggTrail,
+            _ => null,
+        };
+
+        /// <summary>The asset slot of an owner's frame (<c>cosmetic.frame.royal_hearts</c>).</summary>
+        public static string Slot(OwnerFrame frame) => "cosmetic.frame." + frame.Shape;
+
+        // ------------------------------------------------------------------ geometry
+
+        /// <summary>The picture's box when its portrait square is <paramref name="portrait"/> (the avatar's framed disc).</summary>
+        public static Box CanvasBox(OwnerFrame frame, Box portrait)
+        {
+            float k = portrait.Width / frame.SquareSide;
+            float left = portrait.Left - (frame.SquareX * k);
+            float top = portrait.Top - (frame.SquareY * k);
+            return new Box(left, top, left + (Canvas * k), top + (Canvas * k));
+        }
+
+        /// <summary>A box of the picture's pixels laid in <paramref name="canvas"/>.</summary>
+        public static Box Map(Box canvas, float x, float y, float width, float height)
+        {
+            float k = canvas.Width / Canvas;
+            return new Box(canvas.Left + (x * k), canvas.Top + (y * k), canvas.Left + ((x + width) * k), canvas.Top + ((y + height) * k));
+        }
+
+        /// <summary>The portrait's square in <paramref name="canvas"/>.</summary>
+        public static Box Portrait(OwnerFrame frame, Box canvas) => Map(canvas, frame.SquareX, frame.SquareY, frame.SquareSide, frame.SquareSide);
+
+        /// <summary>The portrait's clip in <paramref name="canvas"/>, and its corner radius.</summary>
+        public static (Box Box, float Radius) Clip(OwnerFrame frame, Box canvas) =>
+            (Map(canvas, frame.ClipX, frame.ClipY, frame.ClipWidth, frame.ClipHeight), frame.ClipRadius * canvas.Width / Canvas);
+
+        /// <summary>The time in the frame's loop: <paramref name="seconds"/> of the interface's clock plus the phase.</summary>
+        public static float Time(OwnerFrame frame, float seconds, float phase = 0f)
+        {
+            float t = (seconds + phase) % frame.LoopSeconds;
+            return t < 0f ? t + frame.LoopSeconds : t;
+        }
+
+        /// <summary>A value from keys (time, value), eased by smoothstep between neighbours, the nearest end outside them.</summary>
+        public static float Keys(float[] keys, float t)
+        {
+            if (t <= keys[0])
+            {
+                return keys[1];
+            }
+
+            for (int i = 2; i < keys.Length; i += 2)
+            {
+                if (t <= keys[i])
+                {
+                    float q = Math.Clamp((t - keys[i - 2]) / (keys[i] - keys[i - 2]), 0f, 1f);
+                    return keys[i - 1] + ((keys[i + 1] - keys[i - 1]) * q * q * (3f - (2f * q)));
+                }
+            }
+
+            return keys[keys.Length - 1];
+        }
+
+        private static float Linear(float[] stops, float u)
+        {
+            if (u < stops[0] || u > stops[stops.Length - 2])
+            {
+                return 0f;
+            }
+
+            for (int i = 2; i < stops.Length; i += 2)
+            {
+                if (u <= stops[i])
+                {
+                    float q = (u - stops[i - 2]) / (stops[i] - stops[i - 2]);
+                    return stops[i - 1] + ((stops[i + 1] - stops[i - 1]) * q);
+                }
+            }
+
+            return 0f;
+        }
+
+        private static float Smooth(float q)
+        {
+            q = Math.Clamp(q, 0f, 1f);
+            return q * q * (3f - (2f * q));
+        }
+
+        // ------------------------------------------------------------------ Royal Hearts
+
+        /// <summary>The shine's phase, start, travel and travel time: it crosses 2120 px in 1.88 s once a loop.</summary>
+        public const float ShinePhase = 0.08f;
+        public const float ShineStart = -710f;
+        public const float ShineTravel = 2120f;
+        public const float ShineSeconds = 1.88f;
+        public const float ShineAxisX = 200f;
+        public const float ShineAxisY = 80f;
+
+        /// <summary>The shine's opacity across its band, u from 0 to 1 (linear between the stops).</summary>
+        public static readonly float[] ShineStops = { 0f, 0f, 0.36f, 0.14f, 0.5f, 0.49f, 0.64f, 0.14f, 1f, 0f };
+
+        /// <summary>How many places the shine takes in its sweep (its pictures, one each, made once a size).</summary>
+        public const int ShineSteps = 48;
+
+        /// <summary>The shine band's x where it meets y = 0, at loop time <paramref name="t"/>.</summary>
+        public static float ShineX(float t) => ShineStart + (ShineTravel * (((t + ShinePhase) % RoyalHearts.LoopSeconds) / ShineSeconds));
+
+        /// <summary>The shine's opacity at u across its band (0 outside).</summary>
+        public static float ShineAlpha(float u) => Linear(ShineStops, u);
+
+        /// <summary>The shine's step at loop time <paramref name="t"/>, or -1 while it is off the picture.</summary>
+        public static int ShineStep(float t)
+        {
+            float travelled = ((t + ShinePhase) % RoyalHearts.LoopSeconds) / ShineSeconds;
+            return travelled >= 1f ? -1 : Math.Min(ShineSteps - 1, (int)(travelled * ShineSteps));
+        }
+
+        /// <summary>The band's x of a step (its middle).</summary>
+        public static float ShineXOfStep(int step) => ShineStart + (ShineTravel * ((step + 0.5f) / ShineSteps));
+
+        /// <summary>The crown's ruby: its centre, radius, period and the glow's peak opacity.</summary>
+        public const float GlowX = 626f;
+        public const float GlowY = 152f;
+        public const float GlowRadius = 74f;
+        public const float GlowPeriod = 3f;
+        public const float GlowPeak = 0.36f;
+
+        /// <summary>The ruby's pulse, 0–1: peaks at 1.5 s and 4.5 s.</summary>
+        public static float GlowPulse(float t) => 0.5f * (1f - (float)Math.Cos(2.0 * Math.PI * t / GlowPeriod));
+
+        /// <summary>The ruby glow's box in the picture's pixels.</summary>
+        public static readonly (float X, float Y, float W, float H) GlowBox = (GlowX - GlowRadius, GlowY - GlowRadius, 2f * GlowRadius, 2f * GlowRadius);
+
+        /// <summary>The three sparkles (x, y, the moment of their peak), half their run either side of it, their half size.</summary>
+        public static readonly float[] SparkleItems = { 604f, 131f, 1.46f, 208f, 1120f, 3.42f, 1040f, 1117f, 5.32f };
+        public const float SparkleHalf = 0.47f;
+        public const float SparkleHalfWidth = 40f;
+        public const float SparkleHalfHeight = 55f;
+
+        /// <summary>The sparkle's halo, in the picture's pixels (the notes' blur of 9 on a 720 px layer).</summary>
+        public const float SparkleHalo = 9f * Canvas / 720f;
+
+        /// <summary>The sparkles shining at loop time <paramref name="t"/> (strength above 0).</summary>
+        public static IEnumerable<FrameSparkle> Sparkles(float t)
+        {
+            for (int i = 0; i < SparkleItems.Length; i += 3)
+            {
+                float k = Smooth(1f - (Math.Abs(t - SparkleItems[i + 2]) / SparkleHalf));
+                if (k > 0f)
+                {
+                    yield return new FrameSparkle(SparkleItems[i], SparkleItems[i + 1], k);
+                }
+            }
+        }
+
+        // ------------------------------------------------------------------ Egg Trail
+
+        /// <summary>The ears' box (x, y, width, height from the top left), whose top moves sideways.</summary>
+        public const float EarsWidth = 380f;
+        public const float EarsHeight = 165f;
+
+        /// <summary>The ears' offset keys (time, px): right 17 px at 0.53 s, left 10 px at 0.80 s, still from 1.32 s.</summary>
+        public static readonly float[] EarKeys = { 0f, 0f, 0.32f, 0f, 0.53f, 17f, 0.8f, -10f, 1.07f, 5f, 1.32f, 0f, 8f, 0f };
+
+        /// <summary>The ears' sideways offset at loop time <paramref name="t"/>, px at their top.</summary>
+        public static float EarOffset(float t) => Keys(EarKeys, t);
+
+        /// <summary>How much of the offset a row at <paramref name="y"/> takes: all at the top, none at the ears' foot.</summary>
+        public static float EarWeight(float y) => Smooth(1f - (y / EarsHeight));
+
+        /// <summary>The paw prints (the moment each appears, x, y, its turn), each living <see cref="PawLife"/> s.</summary>
+        public static readonly float[] PawItems =
+        {
+            1.1f, 364f, 207f, 80f, 1.48f, 511f, 224f, 99f, 1.86f, 658f, 206f, 82f, 2.24f, 805f, 224f, 99f, 2.62f, 951f, 208f, 103f,
+            3.14f, 1080f, 360f, 170f, 3.52f, 1100f, 494f, 189f, 3.9f, 1080f, 628f, 172f, 4.28f, 1100f, 762f, 189f, 4.66f, 1080f, 894f, 174f,
+        };
+
+        public const float PawLife = 1.28f;
+
+        /// <summary>A print's opacity and scale from the moment it appeared.</summary>
+        public static readonly float[] PawOpacity = { 0f, 0f, 0.16f, 0.89f, 0.56f, 0.74f, 1.28f, 0f };
+        public static readonly float[] PawScale = { 0f, 0.68f, 0.19f, 1.08f, 0.32f, 1f, 1.28f, 1f };
+
+        /// <summary>The shadow's drop under a print, px down the screen whatever its turn.</summary>
+        public const float PawShadowDrop = 3f;
+
+        /// <summary>The prints showing at loop time <paramref name="t"/> (at most four at once).</summary>
+        public static IEnumerable<FramePaw> Paws(float t)
+        {
+            for (int i = 0; i < PawItems.Length; i += 4)
+            {
+                float dt = t - PawItems[i];
+                if (dt < 0f || dt >= PawLife)
+                {
+                    continue;
+                }
+
+                float opacity = Keys(PawOpacity, dt);
+                if (opacity > 0f)
+                {
+                    yield return new FramePaw(PawItems[i + 1], PawItems[i + 2], PawItems[i + 3], Keys(PawScale, dt), opacity);
+                }
+            }
+        }
+
+        /// <summary>The print's shape: a pad and three toes, ellipses (cx, cy, rx, ry) about its centre, in the picture's pixels.</summary>
+        public static readonly float[] PawEllipses = { 0f, 8f, 17f, 13f, -17f, -9f, 6f, 8f, 0f, -16f, 6f, 9f, 17f, -9f, 6f, 8f };
+
+        /// <summary>The print's picture box about its centre, half its side in the picture's pixels.</summary>
+        public const float PawHalf = 27f;
+
+        // ------------------------------------------------------------------ rasters
+
+        /// <summary>
+        /// The shine over the frame at the band's <paramref name="bandX"/>, <paramref name="width"/> × <paramref name="height"/>
+        /// covering the whole picture: the shine colour where the band crosses the frame, its opacity the band's times the
+        /// frame's own alpha (so it never lights the opening).
+        /// </summary>
+        public static byte[] ShineOverlay(byte[] frameAlpha, int alphaWidth, int alphaHeight, int width, int height, float bandX)
+        {
+            var bytes = new byte[width * height * 4];
+            Rgba colour = C.FrameShine;
+            float axis = (ShineAxisX * ShineAxisX) + (ShineAxisY * ShineAxisY);
+            for (int y = 0; y < height; y++)
+            {
+                float py = (y + 0.5f) * Canvas / height;
+                int ay = Math.Min(alphaHeight - 1, (int)(py * alphaHeight / Canvas));
+                for (int x = 0; x < width; x++)
+                {
+                    float px = (x + 0.5f) * Canvas / width;
+                    float u = (((px - bandX) * ShineAxisX) + (py * ShineAxisY)) / axis;
+                    float a = ShineAlpha(u);
+                    if (a <= 0f)
+                    {
+                        continue;
+                    }
+
+                    int ax = Math.Min(alphaWidth - 1, (int)(px * alphaWidth / Canvas));
+                    float frame = frameAlpha[(ay * alphaWidth) + ax] / 255f;
+                    int o = ((y * width) + x) * 4;
+                    bytes[o] = colour.R;
+                    bytes[o + 1] = colour.G;
+                    bytes[o + 2] = colour.B;
+                    bytes[o + 3] = (byte)Math.Round(255f * a * frame);
+                }
+            }
+
+            return bytes;
+        }
+
+        /// <summary>
+        /// The ruby's glow over <see cref="GlowBox"/>, <paramref name="width"/> × <paramref name="height"/>: from the centre's
+        /// colour to the edge's by the distance, at most <see cref="GlowPeak"/> in the middle, times the frame's alpha; the
+        /// pulse is the opacity it is drawn with.
+        /// </summary>
+        public static byte[] GlowOverlay(byte[] frameAlpha, int alphaWidth, int alphaHeight, int width, int height)
+        {
+            var bytes = new byte[width * height * 4];
+            Rgba centre = C.FrameGlowCenter, edge = C.FrameGlowEdge;
+            for (int y = 0; y < height; y++)
+            {
+                float py = GlowBox.Y + ((y + 0.5f) * GlowBox.H / height);
+                for (int x = 0; x < width; x++)
+                {
+                    float px = GlowBox.X + ((x + 0.5f) * GlowBox.W / width);
+                    float r = Math.Min(1f, (float)Math.Sqrt(((px - GlowX) * (px - GlowX)) + ((py - GlowY) * (py - GlowY))) / GlowRadius);
+                    if (r >= 1f)
+                    {
+                        continue;
+                    }
+
+                    int ax = Math.Clamp((int)(px * alphaWidth / Canvas), 0, alphaWidth - 1);
+                    int ay = Math.Clamp((int)(py * alphaHeight / Canvas), 0, alphaHeight - 1);
+                    float frame = frameAlpha[(ay * alphaWidth) + ax] / 255f;
+                    Rgba c = centre.Mix(edge, r);
+                    int o = ((y * width) + x) * 4;
+                    bytes[o] = c.R;
+                    bytes[o + 1] = c.G;
+                    bytes[o + 2] = c.B;
+                    bytes[o + 3] = (byte)Math.Round(255f * GlowPeak * (1f - r) * frame);
+                }
+            }
+
+            return bytes;
+        }
+
+        /// <summary>The sparkle's picture box about its centre, half its sides in the picture's pixels (the star and its halo).</summary>
+        public static (float HalfWidth, float HalfHeight) StarHalf => (SparkleHalfWidth + (2f * SparkleHalo), SparkleHalfHeight + (2f * SparkleHalo));
+
+        /// <summary>
+        /// The four-pointed star of the notes (M 0 -55 Q 4 -4 40 0 Q 4 4 0 55 Q -4 4 -40 0 Q -4 -4 0 -55 Z) in its pale colour
+        /// over a soft golden halo, <paramref name="width"/> × <paramref name="height"/> over <see cref="StarHalf"/>.
+        /// </summary>
+        public static byte[] Star(int width, int height)
+        {
+            var (hw, hh) = StarHalf;
+            float[] outline = StarOutline();
+            var coverage = new float[width * height];
+            const int Sub = 4;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    int inside = 0;
+                    for (int sy = 0; sy < Sub; sy++)
+                    {
+                        for (int sx = 0; sx < Sub; sx++)
+                        {
+                            float px = -hw + ((x + ((sx + 0.5f) / Sub)) * 2f * hw / width);
+                            float py = -hh + ((y + ((sy + 0.5f) / Sub)) * 2f * hh / height);
+                            if (Inside(outline, px, py))
+                            {
+                                inside++;
+                            }
+                        }
+                    }
+
+                    coverage[(y * width) + x] = inside / (float)(Sub * Sub);
+                }
+            }
+
+            float sigma = SparkleHalo * 0.5f * width / (2f * hw);
+            float[] halo = Blur(coverage, width, height, Math.Max(0.5f, sigma));
+            var bytes = new byte[width * height * 4];
+            Rgba star = C.FrameSparkle, glow = C.FrameSparkleGlow;
+            for (int i = 0; i < coverage.Length; i++)
+            {
+                float body = coverage[i];
+                float soft = Math.Min(1f, halo[i] * 1.6f) * 0.85f;
+                float a = body + (soft * (1f - body));
+                if (a <= 0f)
+                {
+                    continue;
+                }
+
+                // The star over its halo (straight alpha).
+                float share = body / a;
+                bytes[i * 4] = (byte)Math.Round((star.R * share) + (glow.R * (1f - share)));
+                bytes[(i * 4) + 1] = (byte)Math.Round((star.G * share) + (glow.G * (1f - share)));
+                bytes[(i * 4) + 2] = (byte)Math.Round((star.B * share) + (glow.B * (1f - share)));
+                bytes[(i * 4) + 3] = (byte)Math.Round(255f * Math.Min(1f, a));
+            }
+
+            return bytes;
+        }
+
+        /// <summary>A paw print in <paramref name="colour"/>, <paramref name="size"/> square over ±<see cref="PawHalf"/>, its edge smoothed.</summary>
+        public static byte[] Paw(int size, Rgba colour)
+        {
+            var bytes = new byte[size * size * 4];
+            const int Sub = 4;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    int inside = 0;
+                    for (int sy = 0; sy < Sub; sy++)
+                    {
+                        for (int sx = 0; sx < Sub; sx++)
+                        {
+                            float px = -PawHalf + ((x + ((sx + 0.5f) / Sub)) * 2f * PawHalf / size);
+                            float py = -PawHalf + ((y + ((sy + 0.5f) / Sub)) * 2f * PawHalf / size);
+                            for (int e = 0; e < PawEllipses.Length; e += 4)
+                            {
+                                float dx = (px - PawEllipses[e]) / PawEllipses[e + 2];
+                                float dy = (py - PawEllipses[e + 1]) / PawEllipses[e + 3];
+                                if ((dx * dx) + (dy * dy) <= 1f)
+                                {
+                                    inside++;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    if (inside == 0)
+                    {
+                        continue;
+                    }
+
+                    int o = ((y * size) + x) * 4;
+                    bytes[o] = colour.R;
+                    bytes[o + 1] = colour.G;
+                    bytes[o + 2] = colour.B;
+                    bytes[o + 3] = (byte)Math.Round(colour.A * inside / (float)(Sub * Sub));
+                }
+            }
+
+            return bytes;
+        }
+
+        private static float[] StarOutline()
+        {
+            // The notes' path: four quadratic curves from tip to tip.
+            float[] tips = { 0f, -55f, 40f, 0f, 0f, 55f, -40f, 0f };
+            float[] controls = { 4f, -4f, 4f, 4f, -4f, 4f, -4f, -4f };
+            const int Segments = 16;
+            var points = new List<float>();
+            for (int c = 0; c < 4; c++)
+            {
+                float x0 = tips[c * 2], y0 = tips[(c * 2) + 1];
+                float x2 = tips[((c + 1) % 4) * 2], y2 = tips[(((c + 1) % 4) * 2) + 1];
+                float x1 = controls[c * 2], y1 = controls[(c * 2) + 1];
+                for (int s = 0; s < Segments; s++)
+                {
+                    float t = s / (float)Segments, m = 1f - t;
+                    points.Add((m * m * x0) + (2f * m * t * x1) + (t * t * x2));
+                    points.Add((m * m * y0) + (2f * m * t * y1) + (t * t * y2));
+                }
+            }
+
+            return points.ToArray();
+        }
+
+        private static bool Inside(float[] polygon, float x, float y)
+        {
+            bool inside = false;
+            int n = polygon.Length / 2;
+            for (int i = 0, j = n - 1; i < n; j = i++)
+            {
+                float xi = polygon[i * 2], yi = polygon[(i * 2) + 1], xj = polygon[j * 2], yj = polygon[(j * 2) + 1];
+                if (((yi > y) != (yj > y)) && (x < ((xj - xi) * (y - yi) / (yj - yi)) + xi))
+                {
+                    inside = !inside;
+                }
+            }
+
+            return inside;
+        }
+
+        private static float[] Blur(float[] source, int width, int height, float sigma)
+        {
+            int radius = Math.Max(1, (int)Math.Ceiling(sigma * 3f));
+            var kernel = new float[(radius * 2) + 1];
+            float sum = 0f;
+            for (int i = -radius; i <= radius; i++)
+            {
+                kernel[i + radius] = (float)Math.Exp(-(i * i) / (2f * sigma * sigma));
+                sum += kernel[i + radius];
+            }
+
+            for (int i = 0; i < kernel.Length; i++)
+            {
+                kernel[i] /= sum;
+            }
+
+            var across = new float[source.Length];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float v = 0f;
+                    for (int k = -radius; k <= radius; k++)
+                    {
+                        int xx = Math.Clamp(x + k, 0, width - 1);
+                        v += source[(y * width) + xx] * kernel[k + radius];
+                    }
+
+                    across[(y * width) + x] = v;
+                }
+            }
+
+            var down = new float[source.Length];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float v = 0f;
+                    for (int k = -radius; k <= radius; k++)
+                    {
+                        int yy = Math.Clamp(y + k, 0, height - 1);
+                        v += across[(yy * width) + x] * kernel[k + radius];
+                    }
+
+                    down[(y * width) + x] = v;
+                }
+            }
+
+            return down;
+        }
+    }
+}

@@ -22,11 +22,28 @@ namespace Bloomlings.Client.Meta.Profile
     /// One avatar picture the profile can show (spec 005 FR-037): its id (<c>avatar.drop_sailor_sticker</c>, stored in
     /// the save's <c>cosmetics.owned</c> once bought and in <c>cosmetics.equipped.profile.avatar</c> once chosen), the
     /// owner's picture it shows (<c>Art/Avatars/Resources/Avatars/{Picture}.jpg</c>), the family it portrays and its
-    /// tier.
+    /// tier. An animated one (the owner's loops of 2026-12-18) also has <see cref="MotionFrames"/> frames played at
+    /// <see cref="MotionFps"/> a second, <c>avatar-{Picture}-001</c> on (the playtest's hero frames), its first one as its still.
     /// </summary>
-    public sealed record AvatarItem(string Id, string Picture, Family Family, AvatarTier Tier)
+    public sealed record AvatarItem(string Id, string Picture, Family Family, AvatarTier Tier, int MotionFrames = 0)
     {
+        /// <summary>How many frames an animated avatar plays a second.</summary>
+        public const int MotionFps = 24;
+
         public bool IsFree => Tier == AvatarTier.Free;
+
+        /// <summary>Whether it is one of the animated avatars.</summary>
+        public bool Animated => MotionFrames > 0;
+
+        /// <summary>An animated avatar's frame at <paramref name="seconds"/> of the interface's clock (its name, without the painter's prefix).</summary>
+        public string MotionFrame(float seconds)
+        {
+            int index = (int)Math.Floor(seconds * MotionFps) % MotionFrames;
+            return MotionFrameName(index < 0 ? index + MotionFrames : index);
+        }
+
+        /// <summary>The name of an animated avatar's frame of <paramref name="index"/> (from 0).</summary>
+        public string MotionFrameName(int index) => "avatar-" + Picture + "-" + (index + 1).ToString("000", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     /// <summary>
@@ -49,6 +66,11 @@ namespace Bloomlings.Client.Meta.Profile
             Item("bloom_default", Family.Bloom, AvatarTier.Free),
             Item("drop_default", Family.Drop, AvatarTier.Free),
             Item("twig_default", Family.Twig, AvatarTier.Free),
+            // The owner's animated avatars of 2026-12-18 (tools/profile-motion): Easter's and Valentine's, free in the prototype.
+            Item("bloom_golden_egg_motion", Family.Bloom, AvatarTier.Free, 72),
+            Item("twig_egg_detective_motion", Family.Twig, AvatarTier.Free, 72),
+            Item("bloom_heart_princess_motion", Family.Bloom, AvatarTier.Free, 72),
+            Item("sprig_heart_king_motion", Family.Sprig, AvatarTier.Free, 72),
             Item("sprig_ladybug_watercolor", Family.Sprig, AvatarTier.Common),
             Item("bloom_ribbon_plush", Family.Bloom, AvatarTier.Common),
             Item("drop_sailor_sticker", Family.Drop, AvatarTier.Common),
@@ -92,6 +114,6 @@ namespace Bloomlings.Client.Meta.Profile
             _ => null,
         };
 
-        private static AvatarItem Item(string picture, Family family, AvatarTier tier) => new AvatarItem(Prefix + picture, picture, family, tier);
+        private static AvatarItem Item(string picture, Family family, AvatarTier tier, int motionFrames = 0) => new AvatarItem(Prefix + picture, picture, family, tier, motionFrames);
     }
 }

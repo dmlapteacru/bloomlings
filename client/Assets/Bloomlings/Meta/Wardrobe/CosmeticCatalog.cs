@@ -50,8 +50,9 @@ namespace Bloomlings.Client.Meta.Wardrobe
         /// <summary>The shapes the placeholder art can draw, by kind.</summary>
         public static readonly IReadOnlyDictionary<CosmeticKind, string[]> Shapes = new Dictionary<CosmeticKind, string[]>
         {
-            // The plain ring its tint colors, then the five drawn frames (UiRaster.ProfileFrame, ProfileFrames.StyleOf).
-            [CosmeticKind.Frame] = new[] { "frame", "wood_ring", "leaf_ring", "flower_wreath", "stone_ring", "golden_ribbon" },
+            // The plain ring its tint colors, the five drawn frames (UiRaster.ProfileFrame, ProfileFrames.StyleOf), then the
+            // owner's two animated pictures (ProfileFrameMotion, 2026-12-18).
+            [CosmeticKind.Frame] = new[] { "frame", "wood_ring", "leaf_ring", "flower_wreath", "stone_ring", "golden_ribbon", "royal_hearts", "egg_trail" },
             [CosmeticKind.Badge] = new[] { "badge" },
             [CosmeticKind.Marker] = new[] { "marker" },
         };

@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""The owner's animated avatars and animated profile frames of 2026-12-18 ("animated avatars: add them to the game and to
+the profile to choose; animate the frames separately, ourselves"), prepared for the game.
+
+Avatars: each of the owner's Kling loops (640 × 640, 24 fps, 73 frames, a whole scene) is closed into a seamless loop (its
+last frames pulled to its first along the optical flow, tools/home-team/preprocess.py's in-between in its whole-scene mode,
+with smoothstep easing; the closing frame, now the first again, dropped), scaled to 384 px and written as lossy WebP frames
+playtest/herovideo/avatar-<id>-NNN.webp (the hero frames' folder, so both painters hold them in their bounded cache of
+full-colour frames), with its first frame as the still avatar client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/<id>.jpg
+(the one Unity and a still look show).
+
+Frames: the owner's two frame pictures (1254 × 1254 RGBA, the canvas the owner's animation notes measure in) are written
+as client/Assets/Bloomlings/Art/Decor/Resources/Decor/frame-<name>.png, the stray haze of alpha 3 or less cleared. Their
+motion is drawn by the game (the kit's ProfileFrameMotion), not baked.
+
+Run: python3 tools/profile-motion/prepare.py   (needs ffmpeg, numpy, opencv-python-headless and Pillow)
+"""
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO / 'tools/home-team'))
+import preprocess  # noqa: E402
+
+CONFIG = HERE / 'motion.json'
+FRAMES_OUT = REPO / 'playtest/herovideo'
+STILLS_OUT = REPO / 'client/Assets/Bloomlings/Art/Avatars/Resources/Avatars'
+DECOR_OUT = REPO / 'client/Assets/Bloomlings/Art/Decor/Resources/Decor'
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def avatar(item, report):
+    source = REPO / item['source']
+    if sha256(source) != item['sha256']:
+        sys.exit('source changed: ' + item['source'])
+    info = preprocess.probe(source)
+    frames = preprocess.decode(source, info['width'], info['height'])
+    before = preprocess.mae(frames[-1], frames[0])
+    seam = item.get('seam', 8)
+    out = frames.copy()
+    n = len(out)
+    # The last <seam> frames are pulled to the first along the flow, the last of them being the first itself.
+    for j in range(seam):
+        t = (j + 1) / seam
+        e = t * t * (3 - 2 * t)
+        at = n - seam + j
+        out[at], _, _ = preprocess.between(frames[at], frames[0], e, None)
+    loop = out[:-1]
+    after = preprocess.mae(loop[-1], loop[0])
+    steps = [preprocess.mae(loop[i], loop[i - 1]) for i in range(1, len(loop))]
+    size = item.get('size', 384)
+    for f in FRAMES_OUT.glob(f"avatar-{item['id']}-*.webp"):
+        f.unlink()
+    total = 0
+    for i, frame in enumerate(loop):
+        small = cv2.resize(frame, (size, size), interpolation=cv2.INTER_AREA)
+        path = FRAMES_OUT / f"avatar-{item['id']}-{i + 1:03d}.webp"
+        Image.fromarray(small).save(path, 'WEBP', quality=item.get('quality', 85), method=6)
+        total += path.stat().st_size
+    still = cv2.resize(loop[0], (size, size), interpolation=cv2.INTER_AREA)
+    Image.fromarray(still).save(STILLS_OUT / f"{item['id']}.jpg", 'JPEG', quality=90, optimize=True)
+    report[item['id']] = {
+        'source': item['source'], 'fps': info['fps'], 'sourceFrames': info['frames'], 'loopFrames': len(loop),
+        'seamBefore': round(before, 2), 'seamAfter': round(after, 2), 'medianStep': round(float(np.median(steps)), 2),
+        'bytes': total,
+    }
+    print(f"{item['id']}: {len(loop)} frames, seam {before:.2f} -> {after:.2f} (median step {np.median(steps):.2f}), "
+          f"{total / 1e6:.2f} MB", flush=True)
+
+
+def frame(item, report):
+    source = REPO / item['source']
+    if sha256(source) != item['sha256']:
+        sys.exit('source changed: ' + item['source'])
+    im = Image.open(source).convert('RGBA')
+    a = np.array(im)
+    haze = a[..., 3] <= 3
+    cleared = int((haze & (a[..., 3] > 0)).sum())
+    a[haze] = 0
+    path = DECOR_OUT / f"frame-{item['name']}.png"
+    Image.fromarray(a).save(path, optimize=True)
+    report[item['name']] = {'source': item['source'], 'size': list(im.size), 'hazeCleared': cleared,
+                            'png': path.name, 'sha256': sha256(path)}
+    print(f"frame-{item['name']}.png: {im.size[0]} x {im.size[1]}, {path.stat().st_size / 1e6:.2f} MB", flush=True)
+
+
+def main():
+    config = json.loads(CONFIG.read_text())
+    report = {'avatars': {}, 'frames': {}}
+    preprocess.KEY[0] = np.zeros(3, np.float32)
+    for item in config['frames']:
+        frame(item, report['frames'])
+    for item in config['avatars']:
+        avatar(item, report['avatars'])
+    (HERE / 'report.json').write_text(json.dumps(report, indent=1) + '\n')
+
+
+if __name__ == '__main__':
+    main()

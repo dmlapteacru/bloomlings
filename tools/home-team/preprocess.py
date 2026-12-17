@@ -186,6 +186,10 @@ def blend_dense(a, b, t, green):
     take = np.clip((differ - 0.6 * GHOST_LEVEL) / (0.8 * GHOST_LEVEL), 0.0, 1.0)
     s0 = s0 * (1.0 - take) + (1.0 if t <= 0.5 else 0.0) * take
     colour = w0 * s0[..., None] + w1 * (1.0 - s0)[..., None]
+    if green is None:
+        # A whole scene, no key colour (an avatar's loop): the colour is the frame.
+        out = np.clip(colour + 0.5, 0, 255).astype(np.uint8)
+        return out, float((np.abs(w0 - w1).mean(axis=2) > GHOST_LEVEL).mean() * 100.0)
     # The figure on its own: each side's silhouette carried along its flow, the in-between's outline from their signed
     # distances blended by t (no ghost edge where they disagree), the colour from the side that has the figure there
     # (both blended where both do, the nearest figure colour where neither), laid over the flat key colour.
@@ -266,7 +270,11 @@ def fraction(m, t):
 
 def between(a, b, t, green):
     """The in-between at t; a large move is aligned by an affine transform first, its share t applied to a and the
-    rest taken back off b. Returns (frame, disagreement, aligned)."""
+    rest taken back off b. Returns (frame, disagreement, aligned). With green None the frames are whole scenes (no key
+    colour): no alignment, no silhouette."""
+    if green is None:
+        out, dis_ = blend_dense(a, b, t, None)
+        return out, dis_, False
     f = flow(cv2.resize(a, None, fx=0.5, fy=0.5), cv2.resize(b, None, fx=0.5, fy=0.5)) * 2.0
     mask = cv2.resize(figure(a, green).astype(np.uint8), (f.shape[1], f.shape[0])) > 0
     moved = float(np.median(np.linalg.norm(f[mask], axis=1))) if mask.any() else 0.0

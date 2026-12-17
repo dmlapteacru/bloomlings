@@ -198,6 +198,14 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba TeamTipLine = Rgba.FromHex("#BC6827");
             public static readonly Rgba TeamTipInk = Rgba.FromHex("#603317");
             public static readonly Rgba TeamGlassDeep = Rgba.FromHex("#0A3C66E6");
+            /// <summary>The owner's animated profile frames of 2026-12-18 (ProfileFrameMotion): Royal Hearts' shine, its ruby's glow and its sparkles; Egg Trail's paw prints.</summary>
+            public static readonly Rgba FrameShine = Rgba.FromHex("#FFFCD2");
+            public static readonly Rgba FrameGlowCenter = Rgba.FromHex("#FFB8A8");
+            public static readonly Rgba FrameGlowEdge = Rgba.FromHex("#FF5670");
+            public static readonly Rgba FrameSparkle = Rgba.FromHex("#FFFDE5");
+            public static readonly Rgba FrameSparkleGlow = Rgba.FromHex("#FFDE89");
+            public static readonly Rgba FramePaw = Rgba.FromHex("#FFF8CF");
+            public static readonly Rgba FramePawShadow = Rgba.FromHex("#A3440C");
 
             /// <summary>
             /// Home's floating buttons (the owner, 2026-10-31, as the reference game's): the round badge's one colour, a quiet
@@ -779,6 +787,13 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.team.tip_line"] = TeamTipLine,
                 ["ui.team.tip_ink"] = TeamTipInk,
                 ["ui.team.glass_deep"] = TeamGlassDeep,
+                ["ui.frame.shine"] = FrameShine,
+                ["ui.frame.glow_center"] = FrameGlowCenter,
+                ["ui.frame.glow_edge"] = FrameGlowEdge,
+                ["ui.frame.sparkle"] = FrameSparkle,
+                ["ui.frame.sparkle_glow"] = FrameSparkleGlow,
+                ["ui.frame.paw"] = FramePaw,
+                ["ui.frame.paw_shadow"] = FramePawShadow,
                 ["garden.label_fill_top"] = GardenLabelFillTop,
                 ["garden.label_fill_bottom"] = GardenLabelFillBottom,
                 ["garden.label_plain"] = GardenLabelPlain,

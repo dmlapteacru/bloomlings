@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.UI.Design;
@@ -20,6 +21,13 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static void Avatar(IPainter p, Box box, AvatarItem avatar, CosmeticItem? frame, CosmeticItem? badge, Action? action, bool sceneFrame=false)
         {
+            OwnerFrame? owner = frame != null ? ProfileFrameMotion.Of(frame.Shape) : null;
+            if (owner != null && p.HasSprite(PainterBase.DecorPrefix + owner.Picture))
+            {
+                OwnerFramedAvatar(p, box, avatar, owner, badge, action);
+                return;
+            }
+
             p.Mark("ui.button.round");
             float depth = Press(p, box, action != null);
             Squash(p, box, depth);
@@ -106,7 +114,7 @@ namespace Bloomlings.Playtest.Design
             if (p.HasSprite(name))
             {
                 p.PushClipRound(picture, r);
-                p.Sprite(name, picture);
+                AvatarArt(p, picture, avatar);
                 p.PopClip();
             }
             else
@@ -118,6 +126,196 @@ namespace Bloomlings.Playtest.Design
             if (ring)
             {
                 p.StrokeRound(picture, r, Math.Max(1f, p.U(DesignTokens.Garden.OutlineWidth)), C.CreamLine);
+            }
+        }
+
+        /// <summary>The last frame each animated avatar showed, kept on the page while the next one decodes.</summary>
+        private static readonly Dictionary<string, string> s_avatarShown = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// An avatar's picture in <paramref name="picture"/> (no clip): its still (<c>Avatars/{picture}.jpg</c>) and, for an
+        /// animated one (the owner's loops of 2026-12-18), over it the loop's frame of the interface's clock
+        /// (<see cref="AvatarItem.MotionFrame"/>, the playtest's hero frames), the frames due and the next two asked for
+        /// without holding the phone's frame; a frame not decoded yet leaves the last one shown, or the still.
+        /// </summary>
+        private static void AvatarArt(IPainter p, Box picture, AvatarItem avatar)
+        {
+            p.Sprite(PainterBase.AvatarPrefix + avatar.Picture, picture);
+            if (!avatar.Animated)
+            {
+                return;
+            }
+
+            string want = PainterBase.HeroMotionPrefix + avatar.MotionFrame(p.Now);
+            bool ready = false;
+            Transient(p, () => ready = p.SpriteSize(want) != null);
+            for (int ahead = 1; ahead <= 2; ahead++)
+            {
+                string next = PainterBase.HeroMotionPrefix + avatar.MotionFrame(p.Now + (ahead / (float)AvatarItem.MotionFps));
+                Transient(p, () => p.SpriteSize(next));
+            }
+
+            if (ready)
+            {
+                s_avatarShown[avatar.Id] = want;
+                p.Sprite(want, picture);
+            }
+            else if (s_avatarShown.TryGetValue(avatar.Id, out string? shown))
+            {
+                bool kept = false;
+                Transient(p, () => kept = p.SpriteSize(shown) != null);
+                if (kept)
+                {
+                    p.Sprite(shown, picture);
+                }
+            }
+        }
+
+        private static void Transient(IPainter p, Action draw)
+        {
+            if (p is ITransientPictures transient)
+            {
+                transient.Transient(draw);
+            }
+            else
+            {
+                draw();
+            }
+        }
+
+        /// <summary>
+        /// The avatar in one of the owner's frame pictures (2026-12-18, <see cref="ProfileFrameMotion"/>): the picture laid so
+        /// its portrait square is the framed avatar's disc (<see cref="AvatarLook.Disc"/>), the avatar filling that square
+        /// clipped to the frame's own rounded rectangle, the frame over it (never clipped) with its motion on the interface's
+        /// clock, the badge at the lower left; it presses and taps as <see cref="Avatar"/>.
+        /// </summary>
+        private static void OwnerFramedAvatar(IPainter p, Box box, AvatarItem avatar, OwnerFrame frame, CosmeticItem? badge, Action? action)
+        {
+            p.Mark("ui.button.round");
+            float depth = Press(p, box, action != null);
+            Squash(p, box, depth);
+            Box canvas = ProfileFrameMotion.CanvasBox(frame, AvatarLook.Disc(box, framed: true));
+            Box portrait = ProfileFrameMotion.Portrait(frame, canvas);
+            var (clip, radius) = ProfileFrameMotion.Clip(frame, canvas);
+            p.Mark(OwnerPictures.AvatarSlot);
+            p.PushClipRound(clip, radius);
+            if (p.HasSprite(PainterBase.AvatarPrefix + avatar.Picture))
+            {
+                AvatarArt(p, portrait, avatar);
+            }
+            else
+            {
+                p.FillRoundGradient(clip, radius, GardenLook.Green.Top.Mix(C.CreamTop, 0.6f), GardenLook.Green.Face.Mix(C.CreamTop, 0.45f));
+                Visuals.Hero(p, AvatarLook.Hero(portrait), avatar.Family);
+            }
+
+            float dark = 0.08f * Math.Max(0f, Math.Min(1f, depth));
+            if (dark > 0f)
+            {
+                p.FillRect(clip, C.GardenShadow.WithAlpha(dark));
+            }
+
+            p.PopClip();
+            OwnerFrameMotion(p, frame, canvas, ProfileFrameMotion.Time(frame, p.Now));
+            if (badge != null)
+            {
+                ProfileGamePainter.Badge(p, AvatarLook.Badge(box), badge);
+            }
+
+            p.PopTransform();
+            if (action != null)
+            {
+                p.Hit(Touch(p, box), action);
+            }
+        }
+
+        /// <summary>
+        /// One of the owner's frames at loop time <paramref name="t"/> in <paramref name="canvas"/> (his notes of 2026-12-18):
+        /// Royal Hearts with its shine (made at half the size, one picture a step of its sweep), its ruby's glow (one picture,
+        /// faded by the pulse) and its sparkles (one star picture, scaled and faded); Egg Trail with its ears bent sideways in
+        /// thin rows of the picture and its paw prints (one print and one shadow picture, turned, scaled and faded).
+        /// </summary>
+        public static void OwnerFrameMotion(IPainter p, OwnerFrame frame, Box canvas, float t)
+        {
+            string sprite = PainterBase.DecorPrefix + frame.Picture;
+            p.Mark(ProfileFrameMotion.Slot(frame));
+            float k = canvas.Width / ProfileFrameMotion.Canvas;
+            if (frame == ProfileFrameMotion.RoyalHearts)
+            {
+                p.Sprite(sprite, canvas);
+                (byte[] Alpha, int Width, int Height)? alpha = p.SpriteAlpha(sprite);
+                int step = ProfileFrameMotion.ShineStep(t);
+                if (step >= 0 && alpha is (byte[] a, int aw, int ah))
+                {
+                    var half = new Box(canvas.Left, canvas.Top, canvas.Left + (canvas.Width / 2f), canvas.Top + (canvas.Height / 2f));
+                    float x = ProfileFrameMotion.ShineXOfStep(step);
+                    p.PushTransform(0f, 0f, 2f, canvas.Left, canvas.Top);
+                    p.Picture("frame.royal.shine." + step, half, (w, h) => ProfileFrameMotion.ShineOverlay(a, aw, ah, w, h, x));
+                    p.PopTransform();
+                }
+
+                float pulse = ProfileFrameMotion.GlowPulse(t);
+                if (pulse > 0.02f && alpha is (byte[] ga, int gw, int gh))
+                {
+                    var g = ProfileFrameMotion.GlowBox;
+                    p.PushAlpha(pulse);
+                    p.Picture("frame.royal.glow", ProfileFrameMotion.Map(canvas, g.X, g.Y, g.W, g.H), (w, h) => ProfileFrameMotion.GlowOverlay(ga, gw, gh, w, h));
+                    p.PopAlpha();
+                }
+
+                var (hw, hh) = ProfileFrameMotion.StarHalf;
+                foreach (FrameSparkle sparkle in ProfileFrameMotion.Sparkles(t))
+                {
+                    Box star = ProfileFrameMotion.Map(canvas, sparkle.X - hw, sparkle.Y - hh, 2f * hw, 2f * hh);
+                    p.PushAlpha(sparkle.Strength);
+                    p.PushTransform(0f, 0f, sparkle.Strength, star.CenterX, star.CenterY);
+                    p.Picture("frame.sparkle", star, (w, h) => ProfileFrameMotion.Star(w, h));
+                    p.PopTransform();
+                    p.PopAlpha();
+                }
+
+                return;
+            }
+
+            float d = ProfileFrameMotion.EarOffset(t);
+            if (Math.Abs(d) < 0.3f || !(p.SpriteSize(sprite) is (int sw, int sh)))
+            {
+                p.Sprite(sprite, canvas);
+            }
+            else
+            {
+                // The picture below the ears' box and right of it as it is, the ears' box in rows, each moved by its share.
+                float s = sw / ProfileFrameMotion.Canvas, ew = ProfileFrameMotion.EarsWidth, eh = ProfileFrameMotion.EarsHeight;
+                p.SpritePart(sprite, new Box(0f, eh * s, sw, sh), ProfileFrameMotion.Map(canvas, 0f, eh, ProfileFrameMotion.Canvas, ProfileFrameMotion.Canvas - eh));
+                p.SpritePart(sprite, new Box(ew * s, 0f, sw, eh * s), ProfileFrameMotion.Map(canvas, ew, 0f, ProfileFrameMotion.Canvas - ew, eh));
+                const int Rows = 33;
+                float row = eh / Rows;
+                for (int i = 0; i < Rows; i++)
+                {
+                    float y = i * row;
+                    float dx = d * ProfileFrameMotion.EarWeight(y + (row / 2f));
+                    float rowEnd = Math.Min(eh, y + row + 0.75f);
+                    p.SpritePart(sprite, new Box(0f, y * s, ew * s, rowEnd * s), ProfileFrameMotion.Map(canvas, dx, y, ew, rowEnd - y));
+                }
+            }
+
+            float half2 = ProfileFrameMotion.PawHalf;
+            foreach (FramePaw paw in ProfileFrameMotion.Paws(t))
+            {
+                Box print = ProfileFrameMotion.Map(canvas, paw.X - half2, paw.Y - half2, 2f * half2, 2f * half2);
+                float drop = ProfileFrameMotion.PawShadowDrop * paw.Scale * k;
+                p.PushAlpha(paw.Opacity);
+                p.PushTransform(0f, drop, paw.Scale, print.CenterX, print.CenterY);
+                p.PushRotate(paw.Angle, print.CenterX, print.CenterY);
+                p.Picture("frame.paw.shadow", print, (w, h) => ProfileFrameMotion.Paw(Math.Min(w, h), C.FramePawShadow));
+                p.PopTransform();
+                p.PopTransform();
+                p.PushTransform(0f, 0f, paw.Scale, print.CenterX, print.CenterY);
+                p.PushRotate(paw.Angle, print.CenterX, print.CenterY);
+                p.Picture("frame.paw", print, (w, h) => ProfileFrameMotion.Paw(Math.Min(w, h), C.FramePaw));
+                p.PopTransform();
+                p.PopTransform();
+                p.PopAlpha();
             }
         }
     }

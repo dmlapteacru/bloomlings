@@ -1,0 +1,183 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Bloomlings.Client.Meta.Profile;
+using Bloomlings.Client.UI.Design;
+using Bloomlings.Content.Packs;
+using Bloomlings.Playtest.Design;
+using SkiaSharp;
+
+namespace Bloomlings.Playtest.Preview
+{
+    /// <summary>
+    /// The owner's animated avatars and animated profile frames of 2026-12-18 (frames 571–575): the edit card's avatars with
+    /// the four animated ones after the free defaults, Sprig the heart king in Royal Hearts on the profile page at a sparkle,
+    /// Royal Hearts' shine crossing on Home's avatar, Twig the egg detective in Bunny Trail with the paw prints on the top
+    /// edge, and the Frame tab with both frames; <c>--profile-motion</c> writes a video of both frames' loops.
+    /// </summary>
+    public static partial class Fixtures
+    {
+        public static IEnumerable<Fixture> ProfileMotion(ContentSet content)
+        {
+            DesignApp App(string data, string avatar, string? frame)
+            {
+                DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 44);
+                CloseAll(app);
+                app.Meta.Profile.Choose(avatar);
+                if (frame != null)
+                {
+                    app.Meta.Wardrobe.Show(frame);
+                }
+
+                return app;
+            }
+
+            // Runs until the frame's loop is at <paramref name="at"/> seconds.
+            void RunToLoop(DesignApp app, SkiaPainter p, float loop, float at)
+            {
+                float wait = ((at - (p.Now % loop)) + (2f * loop)) % loop;
+                Run(app, p, wait < 0.05f ? loop : wait);
+            }
+
+            string Frame(AvatarItem avatar, SkiaPainter p) => PainterBase.HeroMotionPrefix + avatar.MotionFrame(p.Now);
+
+            yield return new Fixture(571, "profile-motion-avatars", "The edit card's avatars: the free four, then the owner's four animated ones (Bloom's golden egg, Twig the egg detective, Bloom the heart princess, Sprig the heart king), each playing its loop; Bloom's golden egg picked", (p, data) =>
+            {
+                DesignApp app = App(data, AvatarCatalog.DefaultId, null);
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                Run(app, p, 0.2f);
+                Tap(p, ScreenLayout.ReferenceProfile(p.Width, p.Height, p.Insets).Avatar);
+                Run(app, p, 0.4f);
+                Expect(app.IsOpen(Overlay.ProfileEdit) && app.ProfileEditor!.Tab == ProfileTab.Avatar, "the card on Avatar");
+                PickProfileCell(app, p, 4);
+                Run(app, p, 0.6f);
+                Expect(app.ProfileEditor!.Avatar.Id == "avatar.bloom_golden_egg_motion", "the golden egg picked, free");
+                List<AvatarItem> animated = AvatarCatalog.All.Where(a => a.Animated).ToList();
+                Expect(animated.Count(a => p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "avatar-" + a.Picture + "-", StringComparison.Ordinal))) >= 2, "the animated avatars in view play their frames");
+                Expect(p.DrawnSprites.Contains(Frame(animated[0], p)), "on the interface's clock");
+            });
+
+            yield return new Fixture(572, "profile-motion-royal", "The profile page: Sprig the heart king in Royal Hearts at 1.46 s of its loop, the sparkle on the crown's ruby and the ruby's glow rising; the portrait clipped to the frame's own opening", (p, data) =>
+            {
+                DesignApp app = App(data, "avatar.sprig_heart_king_motion", "frame.royal_hearts");
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                RunToLoop(app, p, 6f, 1.46f);
+                Expect(p.Slots.Contains("cosmetic.frame.royal_hearts") && p.DrawnSprites.Contains(PainterBase.DecorPrefix + "frame-royal-hearts"), "the owner's frame");
+                Expect(ProfileFrameMotion.Sparkles(ProfileFrameMotion.Time(ProfileFrameMotion.RoyalHearts, p.Now)).Any(s => s.X == 604f && s.Strength > 0.9f), "the crown's sparkle at its peak");
+                Expect(p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "avatar-sprig_heart_king_motion-", StringComparison.Ordinal)), "the king's loop in it");
+            });
+
+            yield return new Fixture(573, "profile-motion-shine", "Home's avatar in Royal Hearts at 0.65 s: the shine crossing the frame's middle, the face under it unchanged", (p, data) =>
+            {
+                DesignApp app = App(data, "avatar.bloom_heart_princess_motion", "frame.royal_hearts");
+                RunToLoop(app, p, 6f, 0.65f);
+                Expect(ProfileFrameMotion.ShineStep(ProfileFrameMotion.Time(ProfileFrameMotion.RoyalHearts, p.Now)) >= 0, "the shine on its way");
+                Expect(p.Slots.Contains("cosmetic.frame.royal_hearts"), "the frame on Home's avatar");
+            });
+
+            yield return new Fixture(574, "profile-motion-egg", "The profile page: Twig the egg detective in Bunny Trail at 2.43 s of its loop, paw prints running along the top edge (the ears twitched at the loop's start)", (p, data) =>
+            {
+                DesignApp app = App(data, "avatar.twig_egg_detective_motion", "frame.egg_trail");
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                RunToLoop(app, p, 8f, 2.43f);
+                float t = ProfileFrameMotion.Time(ProfileFrameMotion.EggTrail, p.Now);
+                Expect(ProfileFrameMotion.Paws(t).Count() >= 2 && ProfileFrameMotion.Paws(t).All(w => w.Y < 260f), "several prints on the top edge");
+                Expect(p.Slots.Contains("cosmetic.frame.egg_trail") && p.DrawnSprites.Contains(PainterBase.DecorPrefix + "frame-egg-trail"), "the owner's frame");
+            });
+
+            yield return new Fixture(575, "profile-motion-frames", "The edit card's Frame tab: the five drawn frames, then Royal Hearts and Bunny Trail, each moving on the avatar; Royal Hearts picked", (p, data) =>
+            {
+                DesignApp app = App(data, "avatar.bloom_heart_princess_motion", null);
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                Run(app, p, 0.1f);
+                app.OpenProfileEdit(ProfileTab.Frame);
+                Run(app, p, 0.3f);
+                int royal = app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).ToList().FindIndex(i => i.Id == "frame.royal_hearts");
+                Expect(royal >= 5, "after the five drawn frames");
+                PickProfileCell(app, p, royal, frames: true);
+                RunToLoop(app, p, 6f, 1.46f);
+                Expect(app.ProfileEditor.FrameId == "frame.royal_hearts", "Royal Hearts picked");
+                Expect(p.Slots.Contains("cosmetic.frame.royal_hearts") && app.ProfileEditor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Any(i => i.Id == "frame.egg_trail"), "Royal Hearts on its card and on the preview, Bunny Trail next");
+            });
+        }
+
+        /// <summary>
+        /// A check sheet of both frames at 600 px (<c>--frame-sheet</c>): each at the moments the owner's notes list to compare
+        /// (Royal Hearts 0, 0.65, 1.46, 3.42, 4.5, 5.32 s; Bunny Trail 0.53, 0.8, 1.32, 2.43, 3.3, 4.82 s), with an avatar.
+        /// </summary>
+        public static void FrameSheet(string path)
+        {
+            const int Cell = 600;
+            float[] royal = { 0f, 0.65f, 1.46f, 3.42f, 4.5f, 5.32f };
+            float[] egg = { 0.53f, 0.8f, 1.32f, 2.43f, 3.3f, 4.82f };
+            using var p = new SkiaPainter(Cell * 6, (Cell * 2) + 120, new Insets(0, 0));
+            p.BeginFrame();
+            p.FillRect(new Box(0f, 0f, Cell * 6, (Cell * 2) + 120), global::Bloomlings.Client.UI.Design.DesignTokens.Colors.CreamTop);
+            for (int row = 0; row < 2; row++)
+            {
+                OwnerFrame frame = row == 0 ? ProfileFrameMotion.RoyalHearts : ProfileFrameMotion.EggTrail;
+                AvatarItem avatar = AvatarCatalog.Get(row == 0 ? "avatar.sprig_heart_king_motion" : "avatar.twig_egg_detective_motion")!;
+                float[] times = row == 0 ? royal : egg;
+                for (int i = 0; i < times.Length; i++)
+                {
+                    var canvas = new Box(i * Cell, 60f + (row * Cell), (i + 1) * Cell, 60f + ((row + 1) * Cell));
+                    var (clip, radius) = ProfileFrameMotion.Clip(frame, canvas);
+                    p.Now = times[i];
+                    Kit.AvatarPicture(p, ProfileFrameMotion.Portrait(frame, canvas), avatar, ring: false, radius: radius);
+                    Kit.OwnerFrameMotion(p, frame, canvas, times[i]);
+                }
+            }
+
+            using SKImage image = p.Snapshot();
+            using SKData png = image.Encode(SKEncodedImageFormat.Png, 90);
+            File.WriteAllBytes(path, png.ToArray());
+        }
+
+        /// <summary>
+        /// The profile page on video (<c>--profile-motion</c>, 19.5×9 at 30 frames a second, written at half size): Sprig the
+        /// heart king in Royal Hearts for its 6 s loop, then Twig the egg detective in Bunny Trail for its 8 s.
+        /// </summary>
+        public static void ProfileMotionVideo(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            int n = 0;
+            foreach ((string avatar, string frame, float seconds) in new[] { ("avatar.sprig_heart_king_motion", "frame.royal_hearts", 6f), ("avatar.twig_egg_detective_motion", "frame.egg_trail", 8f) })
+            {
+                string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "profile-motion");
+                if (Directory.Exists(data))
+                {
+                    Directory.Delete(data, recursive: true);
+                }
+
+                Directory.CreateDirectory(data);
+                using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+                DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 44);
+                CloseAll(app);
+                app.Meta.Profile.Choose(avatar);
+                app.Meta.Wardrobe.Show(frame);
+                app.OpenProfile();
+                float wait = (seconds - (p.Now % seconds)) % seconds;
+                Run(app, p, Math.Max(Frame, wait));
+                for (int i = 0; i < (int)Math.Round(seconds / Frame); i++)
+                {
+                    Run(app, p, Frame);
+                    using SKImage image = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(image);
+                    using SKBitmap half = full.Resize(new SKImageInfo(540, 1170), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+        }
+    }
+}

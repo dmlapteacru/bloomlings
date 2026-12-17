@@ -1,0 +1,53 @@
+{
+ "note": "The owner's animated avatars and frames of 2026-12-18; see prepare.py and README.md.",
+ "avatars": [
+  {
+   "id": "bloom_golden_egg_motion",
+   "family": "Bloom",
+   "source": "tools/profile-motion/source/avatars/bloom_golden_egg_motion.mp4",
+   "sha256": "434af20b41092b9fd99d44f5975fdaea1b716eee2eb7faa3d34d51a635460c7a",
+   "seam": 8,
+   "size": 384,
+   "quality": 85
+  },
+  {
+   "id": "bloom_heart_princess_motion",
+   "family": "Bloom",
+   "source": "tools/profile-motion/source/avatars/bloom_heart_princess_motion.mp4",
+   "sha256": "2c53aab7a14b614fc8ec0eea084d30cd4108464ee09de1e9e17aff3b3db432f5",
+   "seam": 8,
+   "size": 384,
+   "quality": 85
+  },
+  {
+   "id": "sprig_heart_king_motion",
+   "family": "Sprig",
+   "source": "tools/profile-motion/source/avatars/sprig_heart_king_motion.mp4",
+   "sha256": "d27ab99c206dac58a99868d9c6aa4164e01e056339694387c2cacb3b978a1872",
+   "seam": 8,
+   "size": 384,
+   "quality": 85
+  },
+  {
+   "id": "twig_egg_detective_motion",
+   "family": "Twig",
+   "source": "tools/profile-motion/source/avatars/twig_egg_detective_motion.mp4",
+   "sha256": "15db02ecb8c059ee53c6871869c282c502784140817c6cb3a7e57ae3e970f36a",
+   "seam": 8,
+   "size": 384,
+   "quality": 85
+  }
+ ],
+ "frames": [
+  {
+   "name": "royal-hearts",
+   "source": "tools/profile-motion/source/frames/royal-hearts.webp",
+   "sha256": "6f024ad8252775bb0f46ac19d536ecb07276adb661a95209ed4d1613f78dbb12"
+  },
+  {
+   "name": "egg-trail",
+   "source": "tools/profile-motion/source/frames/egg-trail.webp",
+   "sha256": "b15d408ec738e2bf9f791e1126f259be6198e0c953a73c3814d5346d8e100c3f"
+  }
+ ]
+}
