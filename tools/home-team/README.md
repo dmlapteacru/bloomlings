@@ -8,7 +8,10 @@ pictures. The rule they follow is `product/design/Bloomlings-home-heroes-and-ani
   the four skins of the takes' front pictures and the T-shirt with a brush were taken out as PNG into the Decor folder
   (`team-<take>.png`, `bubble-looks.png`; records in `client/Assets/Bloomlings/Art/Decor/SOURCE.md`). Its positions,
   colours and flows are the kit's `HomeTeamLineup` and `HomeTeamLook` and the `ui.team.*` tokens.
-- `source/takes/*.mp4`: the owner's takes, one a skin (Sprig's satchel, Bloom's bow, Twig's scarf, Drop's sports headband).
+- `source/takes/*.mp4`: the owner's takes, one a skin: the everyday ones (Sprig's satchel, Bloom's bow, Twig's scarf, Drop's
+  sports headband), the Valentine's (Sprig's serenade, Bloom's bouquet, Twig the postman, Drop as Cupid) and the Easter's
+  (Sprig the carrot, Bloom the bunny, Twig the egg painter, Drop in an egg). The Easter skins have no front picture yet: their
+  badges and cards show their Home Pose.
 - `pill_colours.py`: the editor's blue and red buttons, Done's green pill (`Decor/ui9-pill-green.png`) with its face turned
   blue and red (the owner's word of 2026-12-17: "the same buttons as save, only other colours"):
   `python3 -I tools/home-team/pill_colours.py <Decor>/ui9-pill-green.png <Decor>/ui9-pill-blue.png <Decor>/ui9-pill-red.png`.
@@ -26,4 +29,11 @@ How the cuts were found: each frame's silhouette compared with the first (the Ho
 silhouette is a still pause. Twig's and Drop's takes go back to the pose between their actions. Sprig's steps aside between
 his Idle and the end, so his Special and Joy are spliced from frames of the same stance (difference under 0.6 of 255).
 Bloom's holds a pose of her own between Special and Joy, so those ends fade 0.35 s (`fadeOut`, `fadeIn`). The jumps of
-Sprig, Bloom and Twig leave the take's top for a few frames; the cut is feathered (`key.feather`).
+Sprig, Bloom and Twig leave the take's top for a few frames; the cut is feathered (`key.feather`). Of the second eight,
+Twig the postman settles into a front-on stance after the first second, which is his Home Pose (frame 164); Twig the painter
+never comes back after turning front-on (his Special and Joy fade back, 0.4 s); Bloom the bunny, Sprig the carrot and Sprig the
+serenade hold a stance of their own between Special and Joy (fades, 0.35 s); Drop in the egg's take zooms in and out.
+
+The key (`key.ratio`) goes by the key colour's share of each pixel, so the background's own shadows go clear with it, and
+`key.bleed` paints the half-clear edge and the opaque rim with the figure's own colours from a little further in: no dark
+outline round a moving hero (the owner's word of 2026-12-17).

@@ -596,6 +596,22 @@ team.act.sprig.bag,Peek in the bag
 team.act.bloom.bow,Peekaboo
 team.act.twig.scarf,Look out
 team.act.drop.sport,Warm up
+team.skin.sprig.serenade,Serenade
+team.skin.sprig.carrot,Carrot
+team.skin.bloom.bouquet,Bouquet
+team.skin.bloom.bunny,Bunny
+team.skin.twig.postman,Postman
+team.skin.twig.painter,Painter
+team.skin.drop.cupid,Cupid
+team.skin.drop.egg,Egg
+team.act.sprig.serenade,Play a song
+team.act.sprig.carrot,Hug the bunny
+team.act.bloom.bouquet,Give flowers
+team.act.bloom.bunny,Show the basket
+team.act.twig.postman,Deliver a letter
+team.act.twig.painter,Paint an egg
+team.act.drop.cupid,Shoot a heart
+team.act.drop.egg,Hide in the shell
 minigame.slingshot.title,Twig's Slingshot
 minigame.slingshot.bubble,Slingshot
 minigame.slingshot.shelf,Shelf {0} / {1}

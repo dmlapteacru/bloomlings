@@ -25,6 +25,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(HomeTeam.Parse(team.Format()), Is.EqualTo(team));
             Assert.That(HomeTeam.Parse("on=0000;skin=0,0,0,0"), Is.EqualTo(HomeTeam.Default()), "never an empty team");
             Assert.That(HomeTeam.Parse("on=1111;skin=0,9,0,0"), Is.EqualTo(HomeTeam.Default()), "no skin it does not have");
+            Assert.That(HomeTeam.Parse("on=1111;skin=0,2,1,0").SkinOf(1), Is.EqualTo(2), "a skin it has");
             Assert.That(HomeTeam.Parse("junk"), Is.EqualTo(HomeTeam.Default()));
             Assert.That(HomeTeam.Parse(null), Is.EqualTo(HomeTeam.Default()));
         }
@@ -146,7 +147,7 @@ namespace Bloomlings.Client.Tests
             string frames = Path.Combine(Application.dataPath, "..", "..", "playtest", "herovideo");
             foreach (TeamHero hero in HomeTeamCatalog.Heroes)
             {
-                Assert.That(hero.Skins.Count, Is.EqualTo(1), "the owner's four skins only, for now");
+                Assert.That(hero.Skins.Count, Is.EqualTo(3), "its everyday skin, its Valentine's and its Easter's (the owner's takes of 2026-12-17)");
                 foreach (TeamSkin skin in hero.Skins)
                 {
                     HeroVideoLook look = HomeTeamTakes.Find(skin.Take)!;

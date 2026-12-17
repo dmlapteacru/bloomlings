@@ -7,6 +7,10 @@
 // tools/home-team/takes.json): a look may key out a green background (key.channel), feather where the take's frame cuts
 // the figure off (key.feather, pixels of the source), cut a clip from several segments ([[from, to], ...]), give the
 // Home Pose's frame (pose), and let a clip's ends fade longer (fadeIn, fadeOut seconds) where they are not the pose.
+// key.ratio [opaque, clear] keys by the key colour's share of the pixel's brightness instead (the key channel over the
+// others, divided by the key channel), so the background's own shadows and darker corners go clear with it; key.bleed
+// paints the half-clear edge with the figure's own colours from its opaque inside, that many pixels out, instead of the
+// colour unmixed from the background (the owner's word of 2026-12-17: the takes' dark outlines showed in motion).
 //   node tools/heroanim/import-hero-video.mjs [--config <file>] [--review]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +49,7 @@ for (const look of config.looks) {
   const used = [...new Set([...look.clips.flatMap(framesOf), ...(look.pose ? [look.pose] : [])])].sort((a, b) => a - b);
   const [br, bg, bb] = look.key.background, solid = look.key.solid, clear = look.key.clear;
   const green = look.key.channel === 'green', feather = Math.max(0, (look.key.feather ?? 0) * look.scale);
+  const ratio = look.key.ratio ?? null, bleedPx = look.key.bleed ?? 0;
   const frames = new Map();
   for (const n of used) {
     const src = PNG.sync.read(fs.readFileSync(path.join(tmp, String(n).padStart(4, '0') + '.png')));
@@ -52,7 +57,9 @@ for (const look of config.looks) {
     for (let i = 0; i < W * H * 4; i += 4) {
       const r = src.data[i], g = src.data[i + 1], b = src.data[i + 2];
       const d = green ? g - Math.max(r, b) : b - Math.max(r, g);
-      let a = Math.min(1, Math.max(0, (clear - d) / (clear - solid)));
+      let a = ratio
+        ? Math.min(1, Math.max(0, (ratio[1] - d / ((green ? g : b) + 15)) / (ratio[1] - ratio[0])))
+        : Math.min(1, Math.max(0, (clear - d) / (clear - solid)));
       if (a <= 0.01) continue;
       // Unmix the background from the edge, then take off what spill of the key's colour is left.
       let fr = (r - (1 - a) * br) / a, fg = (g - (1 - a) * bg) / a, fb = (b - (1 - a) * bb) / a;
@@ -68,6 +75,7 @@ for (const look of config.looks) {
       out.data[i] = Math.round(fr); out.data[i + 1] = Math.round(fg); out.data[i + 2] = Math.round(fb); out.data[i + 3] = Math.round(a * 255);
     }
     dropSpecks(out);
+    if (bleedPx > 0) bleed(out, bleedPx);
     frames.set(n, out);
   }
   fs.rmSync(tmp, {recursive: true});
@@ -110,6 +118,46 @@ function bounds(p) {
     if (x < left) left = x; if (x > right) right = x; if (y < top) top = y; if (y > bottom) bottom = y;
   }
   return right < 0 ? null : {left, top, right, bottom};
+}
+
+// The half-clear edge and the opaque rim take the colours of the figure's inside, <inset> pixels in from the rim, ring by
+// ring outward (the average of the known neighbours), so no background colour or shadow is left mixed into them; the
+// alpha stays.
+function bleed(p, radius, inset = 2) {
+  const W = p.width, H = p.height, d = p.data;
+  let known = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] >= 240) known[i] = 1;
+  // The opaque rim still holds some background: the colours come from <inset> pixels further in.
+  for (let it = 0; it < inset; it++) {
+    const kept = new Uint8Array(W * H);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      kept[i] = known[i] & known[i - 1] & known[i + 1] & known[i - W] & known[i + W] & known[i - W - 1] & known[i - W + 1] & known[i + W - 1] & known[i + W + 1];
+    }
+    known = kept;
+  }
+  radius += inset;
+  for (let it = 0; it < radius; it++) {
+    const add = [];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (known[i] || d[i * 4 + 3] === 0) continue;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+        const j = yy * W + xx;
+        if (!known[j]) continue;
+        r += d[j * 4]; g += d[j * 4 + 1]; b += d[j * 4 + 2]; n++;
+      }
+      if (n) add.push(i, r / n, g / n, b / n);
+    }
+    for (let k = 0; k < add.length; k += 4) {
+      const i = add[k];
+      d[i * 4] = Math.round(add[k + 1]); d[i * 4 + 1] = Math.round(add[k + 2]); d[i * 4 + 2] = Math.round(add[k + 3]);
+      known[i] = 1;
+    }
+  }
 }
 
 // Small islands of keying noise (under 40 pixels) are cleared; the figure and its hearts stay.

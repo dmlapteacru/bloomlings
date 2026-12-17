@@ -573,10 +573,8 @@ namespace Bloomlings.Playtest.Design
                 p.StrokeCircle(badge.CenterX, badge.CenterY, rr + (3f * k), 5f * k, C.TeamRing);
                 Box face = badge.Inset(3f * k);
                 p.FillRoundGradient(face, face.Width / 2f, on ? info.Pale : C.TeamOffTop, on ? info.Color : C.TeamOffBottom);
-                string wardrobe = PainterBase.DecorPrefix + HomeTeamCatalog.Skin(editor.Team, i).Wardrobe;
-                if (p.SpriteSize(wardrobe) is (int Width, int Height) size)
+                if (SkinArt(p, HomeTeamCatalog.Skin(editor.Team, i)) is (string wardrobe, int Width, int Height) size)
                 {
-                    p.Mark("ui.team.wardrobe");
                     Box clip = badge.Inset(6f * k);
                     float ww = (rr - (4f * k)) * 2f * info.BadgeZoom;
                     float hh = ww * size.Height / Math.Max(1, size.Width);
@@ -701,12 +699,10 @@ namespace Bloomlings.Playtest.Design
             Box inner = card.Inset(5f * k);
             p.FillRoundGradient(inner, r - (4f * k), chosen ? Rgba.FromHex("#F5FFCF") : Rgba.FromHex("#FFFEF6"), chosen ? Rgba.FromHex("#C6F777") : Rgba.FromHex("#FFE6B0"));
             p.StrokeRound(inner, r - (4f * k), 3f * k, chosen ? Rgba.FromHex("#EAFFAD") : Rgba.FromHex("#FFF9E1"));
-            string wardrobe = PainterBase.DecorPrefix + skin.Wardrobe;
             float floor = card.Bottom - (43f * k);
             Light(p, "ui.team.shadow", Box.FromCenter(card.CenterX, floor, card.Width * 0.86f, 24f * k), Rgba.FromHex("#8251385E"));
-            if (p.SpriteSize(wardrobe) is (int Width, int Height) size)
+            if (SkinArt(p, skin) is (string wardrobe, int Width, int Height) size)
             {
-                p.Mark("ui.team.wardrobe");
                 float mw = card.Width - (15f * k), mh = card.Height - (51f * k);
                 float scale = Math.Min(mw / size.Width, mh / size.Height);
                 float bw = size.Width * scale, bh = size.Height * scale;
@@ -815,7 +811,7 @@ namespace Bloomlings.Playtest.Design
             HeroVideoLook look = player.Look;
             HeroVideoFrame frame = pose.Frame;
             HeroVideoFrame? shown = s.ShownFrame(key);
-            if (shown.HasValue && !frame.Equals(shown.Value) && !IsPose(look, frame))
+            if (shown.HasValue && !frame.Equals(shown.Value) && !IsPose(look, frame) && shown.Value.Name.StartsWith(look.Id + "-", StringComparison.Ordinal))
             {
                 bool ready = true;
                 Transient(p, () => ready = p.SpriteSize(PainterBase.HeroMotionPrefix + frame.Name) != null);
@@ -904,6 +900,27 @@ namespace Bloomlings.Playtest.Design
         }
 
         // ---- Small parts ----
+
+        /// <summary>
+        /// A skin's picture for its badge and card: its Wardrobe V3 picture (the front) when it has one, else its take's Home Pose
+        /// (the Easter skins of 2026-12-17 came without a front picture); null while neither is in.
+        /// </summary>
+        private static (string Name, int Width, int Height)? SkinArt(IPainter p, TeamSkin skin)
+        {
+            if (skin.Wardrobe != null && p.SpriteSize(PainterBase.DecorPrefix + skin.Wardrobe) is (int w, int h))
+            {
+                p.Mark("ui.team.wardrobe");
+                return (PainterBase.DecorPrefix + skin.Wardrobe, w, h);
+            }
+
+            if (HomeTeamTakes.Find(skin.Take)?.Pose is HeroVideoFrame pose && p.SpriteSize(PainterBase.HeroMotionPrefix + pose.Name) is (int pw, int ph))
+            {
+                p.Mark("ui.home.team");
+                return (PainterBase.HeroMotionPrefix + pose.Name, pw, ph);
+            }
+
+            return null;
+        }
 
         /// <summary>
         /// A button in Done's shape (the owner's word of 2026-12-17: "the same buttons as save, only other colours"): the owner's

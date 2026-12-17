@@ -11,7 +11,7 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Home's team and "My Glade" (the owner's mockup and skin takes of 2026-12-17; frames 560–569): the four heroes on Home
+    /// Home's team and "My Glade" (the owner's mockup and skin takes of 2026-12-17; frames 560–570): the four heroes on Home
     /// resting on their poses with the Looks bubble calling, a hero's card, the heroes playing (an idle, a Joy), the editor
     /// opened from the bubble, a hero selected, a hero removed, the team saved on Home, and the last hero alone.
     /// </summary>
@@ -96,7 +96,8 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("common.cancel")) && Shows(p, PlaytestText.T("team.done")), "Cancel and Done");
                 Expect(!Shows(p, PlaytestText.T("team.bubble")) && !Shows(p, PlaytestText.F("common.level", "30")), "Home's bubbles and Play are gone");
                 Expect(new[] { "ui.team.badge", "ui.team.card", "ui.team.selected", "ui.team.panel" }.All(p.Slots.Contains), "the editor's parts");
-                Expect(HomeTeamCatalog.WardrobePictures().All(n => p.DrawnSprites.Contains(PainterBase.DecorPrefix + n) == p.HasSprite(PainterBase.DecorPrefix + n)), "each skin's Wardrobe picture on its badge when the build carries it");
+                IEnumerable<string> shown = HomeTeamCatalog.Heroes.Select(h => h.Skins[0].Wardrobe!).Concat(HomeTeamCatalog.Heroes[0].Skins.Select(s => s.Wardrobe).OfType<string>());
+                Expect(shown.All(n => p.DrawnSprites.Contains(PainterBase.DecorPrefix + n) == p.HasSprite(PainterBase.DecorPrefix + n)), "each badge's skin and Sprig's skin cards in their Wardrobe pictures when the build carries them");
                 Expect(app.Team.TipSeen, "the tip is seen once the editor opened");
                 Expect(app.Team.Drawn.Values.All(d => d.Box.Top >= g.Field.Top - 1f && d.Y <= g.Field.Bottom + 1f), "the heroes in the field");
             });
@@ -171,6 +172,40 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.F("team.swapped", PlaytestText.T("family.sprig"), PlaytestText.T("family.twig"))), "the toast");
                 Tap(p, Editor(p).Swap);
                 Run(app, p, 0.3f);
+            });
+
+            yield return new Fixture(570, "team-skins", "Skins: Bloom's three cards (her bow, her bouquet, her bunny); the bouquet worn, Done, Home shows her with the bouquet and her card its Special; back in My Glade, the bouquet's card selected; the Easter skins' cards show their Home Pose", (p, data) =>
+            {
+                DesignApp app = OpenEditor(p, data);
+                Run(app, p, 0.2f);
+                Tap(p, Editor(p).Badges[1]);
+                Run(app, p, 0.2f);
+                TeamEditorRegions g = Editor(p);
+                IReadOnlyList<Box> cards = HomeTeamLook.Cards(g.Cards, 3, g.K);
+                Expect(Shows(p, PlaytestText.T("team.skin.bloom.bow")) && Shows(p, PlaytestText.T("team.skin.bloom.bouquet")) && Shows(p, PlaytestText.T("team.skin.bloom.bunny")), "her three skins");
+                string bunnyPose = PainterBase.HeroMotionPrefix + HomeTeamTakes.Find("team-bloom-bunny")!.Pose!.Value.Name;
+                Expect(p.DrawnSprites.Contains(bunnyPose) == p.HasSprite(bunnyPose), "the bunny's card shows its Home Pose (no front picture yet)");
+                Tap(p, cards[1]);
+                Run(app, p, 0.3f);
+                Expect(app.Team.Editor!.Team.SkinOf(1) == 1, "the bouquet worn");
+                Tap(p, g.Done);
+                Run(app, p, 0.2f);
+                p.DrawnSprites.Clear();
+                Run(app, p, 0.3f);
+                string bouquet = PainterBase.HeroMotionPrefix + "team-bloom-bouquet-";
+                Expect(app.Team.Saved.SkinOf(1) == 1 && p.DrawnSprites.Any(n => n.StartsWith(bouquet, StringComparison.Ordinal)), "Home shows Bloom with her bouquet");
+                Expect(!p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "team-bloom-bow-", StringComparison.Ordinal)), "and no longer her bow");
+                app.Team.Menu = 1;
+                app.Team.MenuAt = app.Now - 1f;
+                Run(app, p, 0.1f);
+                Expect(Shows(p, PlaytestText.T("team.act.bloom.bouquet")), "her card offers the bouquet's own Special");
+                app.Team.Menu = -1;
+                Run(app, p, HomeTeamLook.ToastSeconds);
+                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "looks"));
+                Run(app, p, 0.5f);
+                Tap(p, Editor(p).Badges[1]);
+                Run(app, p, 0.6f);
+                Expect(app.IsOpen(Overlay.HomeTeam) && app.Team.Editor!.Team.SkinOf(1) == 1, "back in My Glade, Bloom in her bouquet");
             });
 
             yield return new Fixture(567, "team-solo", "Drop alone: a finger resting on him opens nothing (only the Looks bubble opens My Glade), \"Keep at least one\" instead of Remove; on Home he stands alone in the middle", (p, data) =>
@@ -313,7 +348,8 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>
         /// Home's team on video (<c>--team-motion</c>, 19.5×9 at 30 frames a second, written at half size): Home resting, an idle,
         /// Sprig's card and his Special, Twig's Joy, the Looks bubble opening My Glade, Sprig and Twig swapping places, Bloom
-        /// selected and removed, Done back to Home with the three gliding into place.
+        /// selected in her bouquet and her bunny, Sprig in his serenade, Bloom removed, Done back to Home with the three gliding
+        /// into place.
         /// </summary>
         public static void TeamMotion(ContentSet content, string folder)
         {
@@ -367,6 +403,16 @@ namespace Bloomlings.Playtest.Preview
             Film(1.6f);
             Tap(p, g().Badges[1]);
             Film(1.2f);
+            Tap(p, HomeTeamLook.Cards(g().Cards, 3, g().K)[1]);
+            Film(1.4f);
+            Tap(p, HomeTeamLook.Cards(g().Cards, 3, g().K)[2]);
+            Film(1.4f);
+            Tap(p, g().Badges[0]);
+            Film(0.8f);
+            Tap(p, HomeTeamLook.Cards(g().Cards, 3, g().K)[1]);
+            Film(1.4f);
+            Tap(p, g().Badges[1]);
+            Film(0.6f);
             Tap(p, g().Remove);
             Film(1.8f);
             Tap(p, g().Done);
