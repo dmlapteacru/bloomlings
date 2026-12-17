@@ -35,7 +35,7 @@ const framesOf = c => c.segments ? c.segments.flatMap(([a, b]) => range(a, b)) :
 const sha = b => createHash('sha256').update(b).digest('hex');
 const review = process.argv.includes('--review');
 fs.mkdirSync(outDir, {recursive: true});
-for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png') && owns(f)) fs.rmSync(path.join(outDir, f));
+for (const f of fs.readdirSync(outDir)) if ((f.endsWith('.png') || f.endsWith('.webp')) && owns(f)) fs.rmSync(path.join(outDir, f));
 
 const looks = [];
 for (const look of config.looks) {
@@ -92,16 +92,30 @@ for (const look of config.looks) {
     PNG.bitblt(p, crop, l, t, crop.width, crop.height, 0, 0);
     crops.set(n, {png: crop, x: l, y: t});
   }
-  const pal = palette([...crops.values()].map(c => c.png));
+  // An 8-bit palette PNG a frame (one palette for the look), or with look.format "webp" a lossy WebP in full colour at
+  // look.quality (the alpha kept lossless), which the game reads by the frame's name alone as well.
+  const webp = look.format === 'webp';
+  const pal = webp ? null : palette([...crops.values()].map(c => c.png));
+  const work = webp ? fs.mkdtempSync(path.join(os.tmpdir(), 'herowebp-')) : null;
   let bytes = 0;
   const names = new Map();
   for (const [n, c] of crops) {
     const name = `${look.id}-${String(n).padStart(3, '0')}`;
-    const file = writePng8(c.png.width, c.png.height, indexed(c.png, pal), pal);
-    fs.writeFileSync(path.join(outDir, name + '.png'), file);
+    let file;
+    if (webp) {
+      const png = path.join(work, name + '.png'), out = path.join(work, name + '.webp');
+      fs.writeFileSync(png, PNG.sync.write(c.png));
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-c:v', 'libwebp', '-lossless', '0', '-quality', String(look.quality ?? 85),
+        '-compression_level', '6', '-pix_fmt', 'yuva420p', out]);
+      file = fs.readFileSync(out);
+    } else {
+      file = writePng8(c.png.width, c.png.height, indexed(c.png, pal), pal);
+    }
+    fs.writeFileSync(path.join(outDir, name + (webp ? '.webp' : '.png')), file);
     bytes += file.length;
     names.set(n, {name, x: c.x, y: c.y, w: c.png.width, h: c.png.height});
   }
+  if (work) fs.rmSync(work, {recursive: true});
   if (review) {
     const dir = path.join(repo, 'content/work/herovideo/review');
     fs.mkdirSync(dir, {recursive: true});
