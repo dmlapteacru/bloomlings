@@ -399,7 +399,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   strictly 2D: PNGs / JPEGs only, no source ZIP, FBX, GLB, model, scene or camera in the game. Frames load on demand
   into a bounded cache. Mandatory art verification: `node tools/heroanim/check.mjs`.
 - The heroes on Home, their skins, poses and animations from now on: the owner's regulation of 2026-12-17
-  (`product/design/Bloomlings-home-heroes-and-animations-v3.md`, Russian, v1.1 of that day; "the rule for future animations, poses,
+  (`product/design/Bloomlings-home-heroes-and-animations-v3.md`, Russian, v1.2 of that day; "the rule for future animations, poses,
   heroes and skins, the heroes' places on Home and their characters"). Each skin has two pictures, Wardrobe V3 (front, eyes
   on the player) and Home Pose V3 (one standalone pose with its character, support point and props); V3 proportions (the
   head with hair about 70–73 % of a standing hero's height); an alpha PNG 1024 × 1024 and a chroma PNG 864 × 1536 (blue
@@ -409,7 +409,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Pose and returning to it before a still pause; the clips are cut inside the take's real still frames and a tap on a hero
   opens a small menu of its actions, the chosen one playing once (a busy hero takes no new one). Home
   places one to four heroes by the game's schemes (solo, diagonal, triangle, diamond) at their support points, far ones
-  first, re-laid out when the team changes; the acceptance checklist is its §7. It is the plan for the coming work and
+  first, re-laid out when the team changes; the acceptance checklist is its §7. The win screen (its §9, the owner's word of
+  that day) shows only heroes set on Home, one a win in its Home skin playing its Joy, drawn at random and weighted by
+  freshness: each hero has a release number (the four base heroes 0, the four coin heroes 1, each event's hero the event's
+  turn, 2, 3, ...), within the team each newer release weighs twice the one before (3 base + 1 event hero: 40 % and 20 %
+  each), none more than two wins running; ×2 and the run are starting values, and the release number is to be added to every
+  hero when the heroes' assets go into Unity (until then all weigh the same). It is the plan for the coming work and
   brings back a Wardrobe of hero skins (out since 2026-12-09, above); until it is built Home keeps the owner's four-hero
   picture and the stock looks. Twig's slingshot frames (2026-12-17) are the first take made this way: the chroma key, a
   take not ending on its first pose and frames asked for without holding the phone's frame are in
