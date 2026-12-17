@@ -388,7 +388,8 @@ chroma background: blue for Sprig, Bloom and Twig, green for Drop) are kept in `
 `node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json` cuts them at the takes' own still frames
 (the config lists them) into the Home Pose and the clips 01 Idle, 02 Special and 03 Joy, keys the background out (its colour
 unmixed from the edges, its spill taken off, the jumps' cut at the take's top feathered), crops each frame to its figure and
-writes it as an 8-bit palette PNG (one palette a take) to `playtest/herovideo/team-<take>-NNN.png` (NNN the source frame),
+writes it as a lossy WebP in full colour (quality 85, the alpha lossless; the owner's choice of 2026-12-17 over 8-bit palette
+PNGs, about a quarter of the size) to `playtest/herovideo/team-<take>-NNN.webp` (NNN the source frame),
 with the frame table `client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs`.
 
 Eight more takes the owner sent the same day ("add these too, with their animations"), a Valentine's and an Easter skin a
@@ -396,3 +397,12 @@ hero, 836 × 1116, 24 frames a second, 241 frames each, are kept beside them: `d
 are the mockup's (above); the Easter skins have none yet, so their badges and cards show their Home Pose. The key now goes by the
 key colour's share of each pixel and paints the half-clear edge with the figure's own colours (the owner's word of 2026-12-17:
 the dark outlines showed in motion); all twelve takes make about 1,950 frames.
+
+The owner's smoother redos of the same day ("slightly corrected animations, fewer breaks between the frames"), 836 × 1116,
+24 frames a second, each starting on the same pose in the same framing as the take it replaces, each action going back to
+that pose: `bloom-bow.mp4` (240 frames) `fec33dc96b9f4b916dbe11789760181d43710ea3423c9dec6af5768b7b74dee4`,
+`bloom-bunny.mp4` (265 frames) `3f648b33716cae37126e9a55f0c52cf2fa866869d7e0eec9cc13bbef0ccfb3e0` and `twig-painter.mp4`
+(299 frames) `cb0a50f163474725e0170f2eb945135cfa8aaaef79fee8720a7175b10dda0397` replace the first ones of those names (the
+hashes above are the first ones', in git's history), and `sprig-serenade-special.mp4` (135 frames)
+`15cfe4f3defc9003d04d67e2f5c0ffdedeea07e3e34ab19c733d880f2abab77d` is Sprig the serenade's Special alone, cut from its own
+take (its frames numbered from 1000).

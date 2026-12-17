@@ -433,7 +433,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   in another colour (`Decor/ui9-pill-blue.png`, `ui9-pill-red.png`, `tools/home-team/pill_colours.py`; the owner's word of
   2026-12-17), changes gliding 0.33 s; the win shows a hero of the team playing its Joy once
   (`HomeTeamScreen.WinHero`, `EndCards.Stand`). The takes are cut by `tools/heroanim/import-hero-video.mjs --config
-  tools/home-team/takes.json` into `playtest/herovideo/team-*.png` and `HomeTeamTakeData.cs` (keyed by the key colour's
+  tools/home-team/takes.json` into `playtest/herovideo/team-*.webp` (lossy WebP 85, the owner's choice of 2026-12-17; the
+  painters hold such frames in their own bounded cache) and `HomeTeamTakeData.cs` (keyed by the key colour's
   share of a pixel, the half-clear edge in the figure's own colours: no dark outline, the owner's word of 2026-12-17); preview frames 560–570,
   `--team-motion`; `HomeTeamTests`. Unity keeps the stock heroes until it is ported.
 - The profile page (spec 005 FR-037, the owner, 2026-10-05; after the reference game's): Home's avatar opens it (no

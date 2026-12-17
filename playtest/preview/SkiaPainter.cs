@@ -26,6 +26,9 @@ namespace Bloomlings.Playtest.Preview
         private static readonly Dictionary<string, (byte[], int, int)?> Alphas = new Dictionary<string, (byte[], int, int)?>(StringComparer.Ordinal);
         private static readonly HeroFrameStore HeroFrames = new HeroFrameStore(HeroFrameCacheBytes);
         private static readonly PictureCache<SKImage> HeroImages = new PictureCache<SKImage>(HeroDrawCacheBytes, image => image.Dispose());
+
+        /// <summary>The hero frames that are not palette PNGs (Home's team, lossy WebP), held apart and bounded as on the phone.</summary>
+        private static readonly PictureCache<SKImage> HeroColor = new PictureCache<SKImage>(HeroFrameCacheBytes, image => image.Dispose());
         // Declared before the faces: static initializers run in order, and LoadFont reads it.
         private static readonly Dictionary<bool, SKTypeface?> Fonts = new Dictionary<bool, SKTypeface?>();
         private static readonly SKTypeface Bold = LoadFont(true) ?? SKTypeface.FromFamilyName("DejaVu Sans", SKFontStyle.Bold) ?? SKTypeface.Default;
@@ -126,6 +129,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 HeroFrames.NextFrame();
                 HeroImages.NextFrame();
+                HeroColor.NextFrame();
             }
 
             base.BeginFrame();
@@ -873,17 +877,23 @@ namespace Bloomlings.Playtest.Preview
             }
         }
 
-        /// <summary>How many hero frames were decoded so far, and the bytes of those held now (the preview's report).</summary>
+        /// <summary>
+        /// How many hero frames were decoded so far, and the bytes of those held now (the preview's report): the palette frames
+        /// and the full-colour ones (Home's team, WebP) together.
+        /// </summary>
         public static (int Decoded, long Bytes) HeroFrameStats
         {
             get
             {
                 lock (HeroFrames)
                 {
-                    return (HeroFrames.Decoded, HeroFrames.Bytes);
+                    return (HeroFrames.Decoded + s_heroColorDecoded, HeroFrames.Bytes + HeroColor.Bytes);
                 }
             }
         }
+
+        /// <summary>How many full-colour hero frames were decoded so far (<see cref="HeroColor"/>).</summary>
+        private static int s_heroColorDecoded;
 
         public override (int Width, int Height)? SpriteSize(string name)
         {
@@ -1020,6 +1030,22 @@ namespace Bloomlings.Playtest.Preview
                     {
                         return null;
                     }
+
+                    if (!HeroColor.TryGet(name, 0, 0, out SKImage color))
+                    {
+                        using System.IO.Stream? stream = PlaytestFiles.Open(SpriteResource(name));
+                        SKImage? decoded = stream != null ? DecodeSprite(stream) : null;
+                        if (decoded == null)
+                        {
+                            return null;
+                        }
+
+                        color = decoded;
+                        s_heroColorDecoded++;
+                        HeroColor.Add(name, 0, 0, color, (long)color.Width * color.Height * 4);
+                    }
+
+                    return color;
                 }
             }
 

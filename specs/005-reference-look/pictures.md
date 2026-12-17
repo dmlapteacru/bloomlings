@@ -333,7 +333,7 @@ or card shows its colour alone.
 | L9–L12 | `team-sprig-serenade.png`, `team-bloom-bouquet.png`, `team-twig-postman.png`, `team-drop-cupid.png` | 368–456 × 640 | the Valentine skins' Wardrobe V3 pictures (the Easter skins have none yet: their Home Pose stands in) | `ui.team.wardrobe` |
 | L5 | `bubble-looks.png` | 256 × 237 | a T-shirt with a brush: Home's Looks bubble, opening "My Glade" | `ui.home.bubble.looks` |
 | L7–L8 | `ui9-pill-blue.png`, `ui9-pill-red.png` | 1024 × 369 | Done's green pill turned blue (Cancel, Swap, a hero's actions) and red (Remove): `tools/home-team/pill_colours.py` | `ui.team.button` |
-| L6 | `playtest/herovideo/team-<take>-NNN.png` (12 takes) | about 290–420 × 430–500, 8-bit palette | the twelve takes' frames: each skin's Home Pose and its 01 Idle, 02 Special and 03 Joy, the heroes on Home, in the editor and on the win | `ui.home.team`, `ui.win.team` |
+| L6 | `playtest/herovideo/team-<take>-NNN.webp` (12 takes) | about 290–420 × 430–500, lossy WebP 85 (alpha lossless) | the twelve takes' frames: each skin's Home Pose and its 01 Idle, 02 Special and 03 Joy, the heroes on Home, in the editor and on the win | `ui.home.team`, `ui.win.team` |
 
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 

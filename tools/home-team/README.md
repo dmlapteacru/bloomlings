@@ -11,7 +11,9 @@ pictures. The rule they follow is `product/design/Bloomlings-home-heroes-and-ani
 - `source/takes/*.mp4`: the owner's takes, one a skin: the everyday ones (Sprig's satchel, Bloom's bow, Twig's scarf, Drop's
   sports headband), the Valentine's (Sprig's serenade, Bloom's bouquet, Twig the postman, Drop as Cupid) and the Easter's
   (Sprig the carrot, Bloom the bunny, Twig the egg painter, Drop in an egg). The Easter skins have no front picture yet: their
-  badges and cards show their Home Pose.
+  badges and cards show their Home Pose. Bloom's bow, Bloom the bunny and Twig the painter are the owner's smoother redos of
+  the same day (each action back to the pose); `sprig-serenade-special.mp4` is a smoother redo of Sprig the serenade's Special
+  alone, which `takes.json` takes as that clip's own `source` (its frames numbered from 1000).
 - `pill_colours.py`: the editor's blue and red buttons, Done's green pill (`Decor/ui9-pill-green.png`) with its face turned
   blue and red (the owner's word of 2026-12-17: "the same buttons as save, only other colours"):
   `python3 -I tools/home-team/pill_colours.py <Decor>/ui9-pill-green.png <Decor>/ui9-pill-blue.png <Decor>/ui9-pill-red.png`.
@@ -21,18 +23,21 @@ Import (needs ffmpeg and the heroanim tool's `pngjs`: `npm install` in `tools/he
 
     node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json [--review]
 
-It writes `playtest/herovideo/team-*.png` (8-bit palette, one palette a take) and the frame table
+It writes `playtest/herovideo/team-*.webp` (lossy WebP in full colour at quality 85, the alpha lossless: `"format": "webp"`,
+`"quality": 85` on each look; the owner chose it on 2026-12-17 over 8-bit palette PNGs, about a quarter of the size with the
+same smoothness, 107 MB down to about 24 MB) and the frame table
 `client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs`; `--review` writes every sixth keyed frame to
 `content/work/herovideo/review/`. A new skin is a new take and a new entry in `takes.json` and in `HomeTeamCatalog`.
 
 How the cuts were found: each frame's silhouette compared with the first (the Home Pose); a run of frames with the pose's
 silhouette is a still pause. Twig's and Drop's takes go back to the pose between their actions. Sprig's steps aside between
 his Idle and the end, so his Special and Joy are spliced from frames of the same stance (difference under 0.6 of 255).
-Bloom's holds a pose of her own between Special and Joy, so those ends fade 0.35 s (`fadeOut`, `fadeIn`). The jumps of
+The jumps of
 Sprig, Bloom and Twig leave the take's top for a few frames; the cut is feathered (`key.feather`). Of the second eight,
-Twig the postman settles into a front-on stance after the first second, which is his Home Pose (frame 164); Twig the painter
-never comes back after turning front-on (his Special and Joy fade back, 0.4 s); Bloom the bunny, Sprig the carrot and Sprig the
-serenade hold a stance of their own between Special and Joy (fades, 0.35 s); Drop in the egg's take zooms in and out.
+Twig the postman settles into a front-on stance after the first second, which is his Home Pose (frame 164); Sprig the carrot
+and Sprig the serenade hold a stance of their own between Special and Joy (Sprig the carrot's ends and the serenade's Joy fade,
+0.35 s); Drop in the egg's take zooms in and out. The redos of Bloom's bow, Bloom the bunny, Twig the painter and the
+serenade's Special go back to the pose after every action, so they need no fades.
 
 The key (`key.ratio`) goes by the key colour's share of each pixel, so the background's own shadows go clear with it, and
 `key.bleed` paints the half-clear edge and the opaque rim with the figure's own colours from a little further in: no dark

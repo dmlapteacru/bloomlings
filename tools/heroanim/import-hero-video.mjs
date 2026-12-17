@@ -31,7 +31,8 @@ const className = config.className ?? 'HeroVideo';
 // This config's frames only: its prefix's, or (with none) every frame but those of the prefixes it keeps.
 const owns = f => config.prefix ? f.startsWith(config.prefix) : !(config.keep ?? []).some(k => f.startsWith(k));
 const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
-const framesOf = c => c.segments ? c.segments.flatMap(([a, b]) => range(a, b)) : range(c.from, c.to);
+// A clip from a take of its own (clip.source) has its frames numbered from its offset on (below).
+const framesOf = c => (c.segments ? c.segments.flatMap(([a, b]) => range(a, b)) : range(c.from, c.to)).map(n => n + (c.offset ?? 0));
 const sha = b => createHash('sha256').update(b).digest('hex');
 const review = process.argv.includes('--review');
 fs.mkdirSync(outDir, {recursive: true});
@@ -39,20 +40,31 @@ for (const f of fs.readdirSync(outDir)) if ((f.endsWith('.png') || f.endsWith('.
 
 const looks = [];
 for (const look of config.looks) {
-  const source = path.join(repo, look.source);
-  if (sha(fs.readFileSync(source)) !== look.sha256) throw Error('Source changed: ' + look.source);
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'herovideo-'));
-  // Scaled once by ffmpeg (Lanczos), keyed after.
-  const probe = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', source]).toString().trim();
-  const width = Math.round(+probe * look.scale / 2) * 2;
-  execFileSync('ffmpeg', ['-v', 'error', '-i', source, '-vf', `scale=${width}:-2:flags=lanczos`, path.join(tmp, '%04d.png')]);
+  // A clip may come from a take of its own (clip.source and clip.sha256: the same framing, starting on the look's pose, as
+  // a smoother redo of one action); its frames are numbered from 1000 × that take's place among the look's sources.
+  const sources = [{file: look.source, sha256: look.sha256}];
+  for (const c of look.clips) {
+    if (!c.source) continue;
+    if (!sources.some(s => s.file === c.source)) sources.push({file: c.source, sha256: c.sha256});
+    c.offset = 1000 * sources.findIndex(s => s.file === c.source);
+  }
+  const tmps = sources.map(({file, sha256}) => {
+    const source = path.join(repo, file);
+    if (sha(fs.readFileSync(source)) !== sha256) throw Error('Source changed: ' + file);
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'herovideo-'));
+    // Scaled once by ffmpeg (Lanczos), keyed after.
+    const probe = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', source]).toString().trim();
+    const width = Math.round(+probe * look.scale / 2) * 2;
+    execFileSync('ffmpeg', ['-v', 'error', '-i', source, '-vf', `scale=${width}:-2:flags=lanczos`, path.join(tmp, '%04d.png')]);
+    return tmp;
+  });
   const used = [...new Set([...look.clips.flatMap(framesOf), ...(look.pose ? [look.pose] : [])])].sort((a, b) => a - b);
   const [br, bg, bb] = look.key.background, solid = look.key.solid, clear = look.key.clear;
   const green = look.key.channel === 'green', feather = Math.max(0, (look.key.feather ?? 0) * look.scale);
   const ratio = look.key.ratio ?? null, bleedPx = look.key.bleed ?? 0;
   const frames = new Map();
   for (const n of used) {
-    const src = PNG.sync.read(fs.readFileSync(path.join(tmp, String(n).padStart(4, '0') + '.png')));
+    const src = PNG.sync.read(fs.readFileSync(path.join(tmps[Math.floor(n / 1000)], String(n % 1000).padStart(4, '0') + '.png')));
     const {width: W, height: H} = src, out = new PNG({width: W, height: H});
     for (let i = 0; i < W * H * 4; i += 4) {
       const r = src.data[i], g = src.data[i + 1], b = src.data[i + 2];
@@ -78,7 +90,7 @@ for (const look of config.looks) {
     if (bleedPx > 0) bleed(out, bleedPx);
     frames.set(n, out);
   }
-  fs.rmSync(tmp, {recursive: true});
+  for (const tmp of tmps) fs.rmSync(tmp, {recursive: true});
   // The figure's feet, height and middle from the first idle frame: where the game stands it.
   const idle = look.clips.find(c => c.loop) ?? look.clips[0];
   const first = bounds(frames.get(look.pose ?? idle.from));

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "The owner's skin takes of 2026-12-17 (four, then eight more that day: Valentine's and Easter's) (one Kling take a skin, as product/design/Bloomlings-home-heroes-and-animations-v3.md asks: the Home Pose, then 01 Idle, 02 Special and 03 Joy, each back to the pose), cut at the takes' own still frames (frame numbers are the source video's, from 1; 24 fps). Sprig's take leaves its pose to the side between Idle and Joy, so his Special and Joy are spliced from its matching stance frames (difference under 0.6 of 255); Bloom's Special ends and her Joy starts in the hold between them, which is not her pose, so those ends fade longer. The jumps of Sprig, Bloom and Twig run out of the frame's top for a few frames: the cut is feathered. The key goes by the key colour's share of each pixel (key.ratio), so the background's own shadows go clear, and the half-clear edge takes the figure's own colours (key.bleed): no dark outline (the owner's word of 2026-12-17). Run: node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json The second eight: Twig the postman's take settles into a front-on stance after its first second and stays there, so his Home Pose is that stance (frame 164); Twig the painter's take never comes back to its pose after turning front-on, so his Special and Joy fade back (0.4 s); Bloom the bunny's, Sprig the carrot's and Sprig the serenade's hold a stance of their own between Special and Joy, so those ends fade (0.35 s); Drop the egg's take zooms in and out (the camera, as delivered).",
+ "note": "The owner's skin takes of 2026-12-17 (four, then eight more that day: Valentine's and Easter's) (one Kling take a skin, as product/design/Bloomlings-home-heroes-and-animations-v3.md asks: the Home Pose, then 01 Idle, 02 Special and 03 Joy, each back to the pose), cut at the takes' own still frames (frame numbers are the source video's, from 1; 24 fps). Sprig's take leaves its pose to the side between Idle and Joy, so his Special and Joy are spliced from its matching stance frames (difference under 0.6 of 255); The jumps of Sprig, Bloom and Twig run out of the frame's top for a few frames: the cut is feathered. The key goes by the key colour's share of each pixel (key.ratio), so the background's own shadows go clear, and the half-clear edge takes the figure's own colours (key.bleed): no dark outline (the owner's word of 2026-12-17). Frames are lossy WebP at quality 85 in full colour, the alpha lossless (the owner chose it on 2026-12-17 over the 8-bit palette PNGs: about a quarter of the size, the same smoothness). Run: node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json The second eight: Twig the postman's take settles into a front-on stance after its first second and stays there, so his Home Pose is that stance (frame 164); Sprig the carrot's and Sprig the serenade's hold a stance of their own between Special and Joy, so those ends fade (0.35 s); Drop the egg's take zooms in and out (the camera, as delivered). The owner's smoother redos of the same day (\"fewer breaks between the frames\"): Bloom with her bow, Bloom the bunny and Twig the painter as whole new takes, each action going back to the pose (no fades now), and Sprig the serenade's Special as a take of its own (clip.source, its frames numbered from 1000), back to his pose.",
  "out": "playtest/herovideo",
  "table": "client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs",
  "className": "HomeTeamTakes",
@@ -13,6 +13,8 @@
    "sha256": "d48a234022292f69bb7ecd5149e785d23d4db22e0ac3b8a4b5d8129371a5334d",
    "scale": 0.74,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 2, 59, 178 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -25,15 +27,17 @@
    "id": "team-bloom-bow",
    "family": "Bloom",
    "source": "tools/home-team/source/takes/bloom-bow.mp4",
-   "sha256": "8441cc849c4e2d86363e34327ccde23d34022a36d28e9a30342af1abd2de58cf",
+   "sha256": "fec33dc96b9f4b916dbe11789760181d43710ea3423c9dec6af5768b7b74dee4",
    "scale": 0.49,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 0, 54, 177 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
-    { "name": "Idle", "from": 8, "to": 72 },
-    { "name": "Special", "from": 74, "to": 116, "fadeOut": 0.35 },
-    { "name": "Joy", "from": 117, "to": 232, "fadeIn": 0.35 }
+    { "name": "Idle", "from": 9, "to": 81 },
+    { "name": "Special", "from": 88, "to": 158 },
+    { "name": "Joy", "from": 164, "to": 238 }
    ]
   },
   {
@@ -43,6 +47,8 @@
    "sha256": "ecf0499d8ad08b2a17048612bd9803852ed999fffb659523d9eed7669afd0fa5",
    "scale": 0.52,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 3, 59, 189 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -58,6 +64,8 @@
    "sha256": "abaf728e7d58db31fb2dc6fc3cedf2aa8ca8640fa8c05b8602baac41b129e883",
    "scale": 0.45,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "green", "background": [ 75, 199, 50 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -73,6 +81,8 @@
    "sha256": "ea4a7b14287526f7bf3cd5bd1be0476b9cbdfea7a5de924e2046c0dc2949708c",
    "scale": 0.51,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "green", "background": [ 3, 159, 57 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -85,30 +95,34 @@
    "id": "team-twig-painter",
    "family": "Twig",
    "source": "tools/home-team/source/takes/twig-painter.mp4",
-   "sha256": "3596d597a1b3fea1e083780eb78f0ad5dd61afb44b786167b9c069bfcb25d7bd",
+   "sha256": "cb0a50f163474725e0170f2eb945135cfa8aaaef79fee8720a7175b10dda0397",
    "scale": 0.47,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 0, 62, 180 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
-    { "name": "Idle", "from": 16, "to": 53 },
-    { "name": "Special", "segments": [ [ 71, 82 ], [ 118, 172 ] ], "fadeOut": 0.4 },
-    { "name": "Joy", "from": 173, "to": 221, "fadeIn": 0.4, "fadeOut": 0.4 }
+    { "name": "Idle", "from": 18, "to": 57 },
+    { "name": "Special", "from": 85, "to": 194 },
+    { "name": "Joy", "from": 200, "to": 297 }
    ]
   },
   {
    "id": "team-bloom-bunny",
    "family": "Bloom",
    "source": "tools/home-team/source/takes/bloom-bunny.mp4",
-   "sha256": "0c1a41615a045f373d6641b752ac1686f5991f62f452a397db2fe41e82758a5e",
+   "sha256": "3f648b33716cae37126e9a55f0c52cf2fa866869d7e0eec9cc13bbef0ccfb3e0",
    "scale": 0.5,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 0, 60, 176 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
-    { "name": "Idle", "from": 12, "to": 53 },
-    { "name": "Special", "from": 70, "to": 145, "fadeOut": 0.35 },
-    { "name": "Joy", "from": 146, "to": 215, "fadeIn": 0.35 }
+    { "name": "Idle", "from": 14, "to": 57 },
+    { "name": "Special", "from": 84, "to": 153 },
+    { "name": "Joy", "from": 159, "to": 257 }
    ]
   },
   {
@@ -118,6 +132,8 @@
    "sha256": "2fd61d1dcaac6ad3943dae64d43ce902d17e56120367703e97a3b00ae879918a",
    "scale": 0.46,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 0, 63, 179 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -133,6 +149,8 @@
    "sha256": "f27f5b96cd582d657961a930236b3efc2818603f09a2e586dbd790f50f3763b1",
    "scale": 0.55,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "green", "background": [ 3, 161, 54 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -148,6 +166,8 @@
    "sha256": "4b4def2cd00b033cdce53bfc0a8057bf830a9bf49d06550e45db58f808b443b4",
    "scale": 0.52,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 0, 61, 178 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -163,6 +183,8 @@
    "sha256": "524b45af426210c682971413ec7e5647fff40937fa228139a0b508d5192f3b45",
    "scale": 0.52,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 164,
    "key": { "channel": "blue", "background": [ 0, 59, 178 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
@@ -178,11 +200,13 @@
    "sha256": "18c2dabb5b334720c28007744a4ba5a092c4420e52fd3b7cb1ca6e95d6b7d478",
    "scale": 0.52,
    "fps": 24,
+   "format": "webp",
+   "quality": 85,
    "pose": 1,
    "key": { "channel": "blue", "background": [ 1, 61, 183 ], "solid": 45, "clear": 95, "ratio": [ 0.08, 0.36 ], "bleed": 4, "feather": 14 },
    "clips": [
     { "name": "Idle", "from": 11, "to": 52 },
-    { "name": "Special", "from": 68, "to": 170, "fadeOut": 0.35 },
+    { "name": "Special", "source": "tools/home-team/source/takes/sprig-serenade-special.mp4", "sha256": "15cfe4f3defc9003d04d67e2f5c0ffdedeea07e3e34ab19c733d880f2abab77d", "from": 4, "to": 134 },
     { "name": "Joy", "from": 171, "to": 240, "fadeIn": 0.35 }
    ]
   }

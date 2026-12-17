@@ -22,7 +22,7 @@ namespace Bloomlings.Playtest.Droid
                 int count = 0;
                 foreach (string name in files.Names(folder + "/"))
                 {
-                    if (!name.EndsWith(".png", StringComparison.Ordinal) && !name.EndsWith(".jpg", StringComparison.Ordinal)) continue;
+                    if (!name.EndsWith(".png", StringComparison.Ordinal) && !name.EndsWith(".jpg", StringComparison.Ordinal) && !name.EndsWith(".webp", StringComparison.Ordinal)) continue;
                     count++;
                     try
                     {
@@ -37,7 +37,7 @@ namespace Bloomlings.Playtest.Droid
                             }
                             else
                             {
-                                // Static outfit sprites may keep full RGBA instead of the animated palette format.
+                                // Static outfit sprites and Home's team (lossy WebP) keep full colour instead of the palette format.
                                 using Stream original = files.Open(name) ?? throw new InvalidDataException("Missing hero asset");
                                 using Bitmap bitmap = BitmapFactory.DecodeStream(original) ?? throw new InvalidDataException("Android hero bitmap decode failed");
                                 if (bitmap.Width <= 0 || bitmap.Height <= 0) throw new InvalidDataException("Invalid hero bitmap dimensions");

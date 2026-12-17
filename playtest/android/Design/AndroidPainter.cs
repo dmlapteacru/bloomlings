@@ -36,6 +36,12 @@ namespace Bloomlings.Playtest.Droid
         private static readonly HeroFrameStore HeroFrames = new HeroFrameStore(HeroFrameCacheBytes);
         private static readonly HeroBitmaps HeroDraws = new HeroBitmaps(HeroDrawCacheBytes);
 
+        /// <summary>
+        /// The hero frames that are not palette PNGs (Home's team, lossy WebP in full colour), decoded as any picture but held
+        /// apart from <see cref="Sprites"/>, so four heroes playing never push the pages' pictures out.
+        /// </summary>
+        private static readonly PictureCache<Bitmap> HeroSprites = new PictureCache<Bitmap>(HeroFrameCacheBytes, bitmap => bitmap.Dispose());
+
         private readonly Paint _paint = new Paint(PaintFlags.AntiAlias | PaintFlags.FilterBitmap);
         private readonly Paint _text = new Paint(PaintFlags.AntiAlias);
         private static Typeface? s_bold;
@@ -85,6 +91,7 @@ namespace Bloomlings.Playtest.Droid
             Sprites.TrimUnused();
             Illustrations.TrimUnused();
             HeroFrames.TrimUnused();
+            HeroSprites.TrimUnused();
         }
 
         /// <summary>What a cached mask was made from.</summary>
@@ -123,7 +130,7 @@ namespace Bloomlings.Playtest.Droid
             {
                 // A retained display list still references its bitmaps. Do not evict/reuse them while it is displayed.
                 Pictures.NextFrame(); Sprites.NextFrame(); Illustrations.NextFrame();
-                HeroFrames.NextFrame(); HeroDraws.NextFrame();
+                HeroFrames.NextFrame(); HeroDraws.NextFrame(); HeroSprites.NextFrame();
             }
             else
             {
@@ -1176,11 +1183,12 @@ namespace Bloomlings.Playtest.Droid
         /// <summary>A picture the APK carries (a character or an owner picture, <see cref="PlaytestFiles"/>), decoded once; null (logged once) when it is missing.</summary>
         private Bitmap? LoadSprite(string name)
         {
-            if (Sprites.TryGet(name, 0, 0, out Bitmap cached)) return cached;
+            PictureCache<Bitmap> cache = IsHeroFrame(name) ? HeroSprites : Sprites;
+            if (cache.TryGet(name, 0, 0, out Bitmap cached)) return cached;
             if (!SpriteExists(name) || s_pictureWork.Failed("sprite/" + name)) return null;
             if (s_pictureWork.TryTake("sprite/" + name, out Bitmap ready))
             {
-                Sprites.Add(name, 0, 0, ready, ready.AllocationByteCount);
+                cache.Add(name, 0, 0, ready, ready.AllocationByteCount);
                 return ready;
             }
             Missing("sprite/" + name);

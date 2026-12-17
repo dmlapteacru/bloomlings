@@ -158,7 +158,7 @@ namespace Bloomlings.Client.Tests
                     Assert.That(look.Clip(HeroVideoAction.Idle).Frames.Count, Is.GreaterThan(look.Fps / 2), "an idle");
                     foreach (HeroVideoFrame frame in look.AllFrames().Append(look.Pose!.Value))
                     {
-                        Assert.That(File.Exists(Path.Combine(frames, frame.Name + ".png")), Is.True, frame.Name);
+                        Assert.That(File.Exists(Path.Combine(frames, frame.Name + ".webp")), Is.True, frame.Name + " (lossy WebP, the owner's choice of 2026-12-17)");
                     }
                 }
             }
@@ -225,7 +225,7 @@ namespace Bloomlings.Client.Tests
 
             foreach (HeroVideoLook look in HomeTeamTakes.Looks)
             {
-                Assert.That(notices, Does.Contain("| `playtest/herovideo/" + look.Id + "-*.png` |"), look.Id);
+                Assert.That(notices, Does.Contain("| `playtest/herovideo/" + look.Id + "-*.webp` |"), look.Id);
             }
         }
     }
