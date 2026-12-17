@@ -229,7 +229,8 @@ namespace Bloomlings.Client.Tests
             TwigSlingAnimation? twig = TwigSlingAnimation.Parse(File.ReadAllText(Path.Combine(folder, OwnerPictures.TwigSlingData)));
             Assert.That(twig, Is.Not.Null, "twig-sling.json parses");
             Assert.That(twig!.Still, Is.False, "the owner's frames, no longer the still");
-            Assert.That((twig.Frames, twig.Fps, twig.ReleaseFrame), Is.EqualTo((80, 24f, 46)), "the video's 73 frames and 7 back to rest, 24 a second, the release at 46");
+            Assert.That((twig.Frames, twig.Fps, twig.ReleaseFrame), Is.EqualTo((74, 36f, 40)), "the video's frames but 1-6 and 7 back to rest, 36 a second (2026-12-17: faster shots), the release at 40");
+            Assert.That(twig.ReleaseSeconds, Is.LessThan(1.2f), "the acorn leaves within 1.2 s of the tap");
             Assert.That(twig.ReleaseSeconds, Is.LessThan(twig.Seconds), "the follow-through after the release");
             for (int i = 0; i < twig.Frames; i++)
             {
@@ -239,7 +240,7 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(File.Exists(Path.Combine(folder, OwnerPictures.TwigSlingFrame(twig.Frames) + ".png")), Is.False, "no frame past the last");
-            Assert.That(notices, Does.Contain("twig-sling.79.png"), "the frames' record names the last one");
+            Assert.That(notices, Does.Contain("twig-sling.73.png"), "the frames' record names the last one");
         }
 
         /// <summary>A PNG's width and height from its header (IHDR, big-endian at bytes 16 and 20).</summary>

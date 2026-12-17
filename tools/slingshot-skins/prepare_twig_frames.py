@@ -8,7 +8,8 @@ to the fork, sparks at its tips), the follow-through and back to rest. Here:
 
 1. the frames are read with ffmpeg; the video's last pose is not its first (Twig a little to the right, his free arm
    hanging), so RETURN frames are added after it, made by ffmpeg's motion-compensated interpolation from the last frame
-   to frame 0: frame 0 is shown at rest between shots, and the shot ends on it without a jump;
+   to frame 0: frame 0 is shown at rest between shots, and the shot ends on it without a jump; the SKIP_START frames after
+   frame 0, where Twig hardly moves, are left out and the game plays the rest at PLAY_FPS (2026-12-17: faster shots);
 2. each frame is keyed as the still is (prepare_twig.key: the blue's projection, the left-over length for the alpha, the
    colour un-mixed, the shadow under the feet kept dark, never blue);
 3. the video is cut at its left edge while Twig leans back (the hat and its leaf go out of the picture), so the alpha
@@ -17,8 +18,8 @@ to the fork, sparks at its tips), the follow-through and back to rest. Here:
    still at 1284 / 1672 of its size), so Twig stands where the approved still stood; the canvas is written at half size
    (560 x 600, its aspect kept: the page fits a frame to the canvas's box, never bigger than about 470 px wide on a
    phone, and 80 full frames would not fit the playtest's picture cache), premultiplied Lanczos;
-5. twig-sling.json: the frames, 24 a second, the release frame, the pouch point (where the pouch stands on the frame
-   before the release, the acorn's start) and the feet line, in the canvas's px.
+5. twig-sling.json: the frames, PLAY_FPS a second, the release frame, the pouch point (where the pouch stands on the
+   frame before the release, the acorn's start) and the feet line, in the canvas's px.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/twig-sling.00.png ... and twig-sling.json (the still's are
 replaced), and prints the hashes for the source record.
@@ -38,10 +39,16 @@ SOURCE = os.path.join(HERE, 'source', 'scene', 'twig-slingshot.mp4')
 
 # The still's height over the video's (the video's frame 0 is the still, 941 x 1672, at 724 x 1284).
 STILL_H, VIDEO_H = 1672, 1284
-# The release: the first frame whose bands have snapped forward; the pouch's middle on the frame before it (video px).
+# The release: the first video frame whose bands have snapped forward; the pouch's middle on the frame before it (video px).
 RELEASE = 46
 POUCH = (395, 785)
+# The video's frames a second, and the game's (the owner's word of 2026-12-17 after the phone: "the shots clearly must be
+# faster"): played half as fast again, the release 1.1 s after the tap instead of 1.9 s.
 FPS = 24
+PLAY_FPS = 36
+# The video's frames after frame 0 left out: Twig hardly moves in them (each less than one level from the last), so a tap
+# answers at once.
+SKIP_START = 6
 # Frames added from the video's last pose back to frame 0 (24 a second: about 0.3 s).
 RETURN = 7
 # The left edge's fade (video px).
@@ -77,7 +84,8 @@ def read_frames(video, work):
     between = sorted(glob.glob(os.path.join(back_out, '*.png')))[1:1 + RETURN]
     if len(between) != RETURN:
         raise SystemExit('the interpolation gave %d frames, not %d' % (len(between), RETURN))
-    return [np.asarray(Image.open(f).convert('RGB'), dtype=np.float64) / 255.0 for f in files + between], len(files)
+    kept = files[:1] + files[1 + SKIP_START:]
+    return [np.asarray(Image.open(f).convert('RGB'), dtype=np.float64) / 255.0 for f in kept + between], len(files)
 
 
 def despill(rgba):
@@ -145,12 +153,12 @@ def main():
     k = sw / float(w)
     data = {
         "frames": len(frames),
-        "fps": FPS,
-        "releaseFrame": RELEASE,
+        "fps": PLAY_FPS,
+        "releaseFrame": RELEASE - SKIP_START,
         "pouchX": round(x0 + POUCH[0] * k, 1),
         "pouchY": round(y0 + POUCH[1] * k, 1),
         "feetY": still.FEET_Y,
-        "note": "The owner's video of 2026-12-16 (%d frames) and %d frames back to rest; the canvas written at half size." % (shot, RETURN),
+        "note": "The owner's video of 2026-12-16 (%d frames, its frames 1-%d left out) and %d frames back to rest, played at %d a second; the canvas written at half size." % (shot, SKIP_START, RETURN, PLAY_FPS),
     }
     path = os.path.join(DECOR, 'twig-sling.json')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:

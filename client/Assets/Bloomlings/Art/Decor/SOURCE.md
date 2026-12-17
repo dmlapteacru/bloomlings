@@ -149,7 +149,9 @@ same numbers).
   video at its left edge while he leans back, frames 17–50), placed exactly as the still (scale 1.54192 of the video, at
   (−5, −514) on the canvas) and written at half size (560 × 600, premultiplied Lanczos) as `twig-sling.00.png` to
   `twig-sling.79.png`; `twig-sling.json`: 80 frames, 24 a second, the release at frame 46 (the bands snap to the fork), the
-  pouch point (603.9, 696.0) where the pouch stands on frame 45, the feet on row 1150.
+  pouch point (603.9, 696.0) where the pouch stands on frame 45, the feet on row 1150. On 2026-12-17, after the owner saw it on
+  the phone ("the shots clearly must be faster"), the video's frames 1–6 (Twig hardly moving) are left out and the game plays
+  the rest at 36 a second: 74 frames `twig-sling.00.png` to `twig-sling.73.png`, the release at frame 40, 1.1 s after the tap.
 - Sprig's Garden (the owner's mockup and pictures of 2026-12-15, "here are all the assets"), by
   `tools/sprig-garden/prepare_garden.py` (originals in `tools/sprig-garden/source/`, the mockup for reference only): the
   frame, the tile, the logo and the bubble's bed with their alpha cleaned (the faint noise under alpha 40 and the reddish
@@ -222,7 +224,7 @@ same numbers).
 | `droplet-plank.png` | Droplet Drop: a wooden plank with two knobs (the pots' shelf, the zip's bottom_plank.png) | `plank.png` 2127 × 204 `34a7ab71af668358c815f97b96f967913f3a90ba565486b46f4107715582492a` | 1024 × 90 | `ae8bf87132ffcd0ca14a6fc6f2422fe79a460ff0e17d3fc62dc2e8e12e1b250c` |
 | `bubble-droplet.png` | Droplet Drop: a blue drop over a clay pot of soil with a sprout on it (Home's bubble) | `icon.png` 1145 × 1374 `36424839eb7383f92c1bd60f5fcd903362ebb7f143d07c0c8896c36af9204fce` | 512 × 726 | `8e162b14d40c9b8e79d4d84d783515eb56154c274598b62f90e9cef747c0c3ff` |
 | `slingshot-acorn-sack.png` | a burlap sack full of acorns tied with an orange rope, an acorn drawn on its front (the owner's picture of 2026-12-15, without its two leaves) | `acorn-sack.png` 1536 × 1024 `d5e5d7de46007eaf3835bfd9ed37282597cb27c944dd8aebc99f4367f75ca9fc` | 512 × 493 | `ecde2ea23afcfa8d2097b71a20285334b2e50a32a0a2c4a68344f34a3ef9750e` |
-| `twig-sling.00.png` … `twig-sling.79.png` | Twig seen from behind with his slingshot: at rest, drawing the band back and holding it, the release with sparks at the fork's tips, the follow-through and back to rest (frames 73–79 interpolated back to frame 0) (the owner's video of 2026-12-16) | `twig-slingshot.mp4` 724 × 1284, 24 fps, 73 frames `06bc36bd169b9a996f7312b0145b38bfbfa9ddd042316a9c1d8429286ddeea4e` | 80 × 560 × 600 | frame 00 `6302abcd9e5409db02d47b0b83c1261b3e09d3b1e12ac88213c705e6bfa50a91` |
+| `twig-sling.00.png` … `twig-sling.73.png` | Twig seen from behind with his slingshot: at rest, drawing the band back and holding it, the release with sparks at the fork's tips, the follow-through and back to rest (the video's frames 1–6 left out; frames 67–73 interpolated back to frame 0) (the owner's video of 2026-12-16) | `twig-slingshot.mp4` 724 × 1284, 24 fps, 73 frames `06bc36bd169b9a996f7312b0145b38bfbfa9ddd042316a9c1d8429286ddeea4e` | 74 × 560 × 600 | frame 00 `6302abcd9e5409db02d47b0b83c1261b3e09d3b1e12ac88213c705e6bfa50a91` |
 
 ## Home after the owner's mockup (2026-12-14)
 

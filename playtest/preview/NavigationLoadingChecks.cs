@@ -1,3 +1,4 @@
+using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Meta.Wardrobe;
 using System;
 using System.Collections.Generic;
@@ -73,8 +74,67 @@ namespace Bloomlings.Playtest.Preview
                 }
                 if (probe.TransientMisses == 0) failures.Add("navigation loading: live preview never exercised a delayed particle");
                 Console.WriteLine($"transient loading: 100 live-preview frames continued with {probe.TransientMisses} delayed effect draws");
+                failures.AddRange(TwigShot(app, painter, frames, probe));
             }
             finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+            return failures;
+        }
+
+        /// <summary>
+        /// Slingshot+'s Twig on a phone (the owner's video of 2026-12-17: a loading ring in the middle of the page and the shot
+        /// in slow motion): every picture is ready at once but Twig's frames, each one draw late as a phone decodes them; a
+        /// shot from the tap until Twig is back at rest must never hold the page's frame (the phone's painter would keep the
+        /// last one, show its ring and stop the page's clock), the acorn must leave on time and Twig's frames must play on.
+        /// </summary>
+        private static IEnumerable<string> TwigShot(DesignApp app, SkiaPainter painter, ReadyFrame<string> frames, DelayedPictures probe)
+        {
+            var failures = new List<string>();
+            if (SlingshotPhysicsSession.TwigSling is not { Still: false } twig)
+            {
+                return failures;
+            }
+
+            const float Step = 1f / 30f;
+            bool Draw()
+            {
+                frames.Begin(); painter.Now += Step; painter.BeginFrame(); app.Draw(probe.Self, Step);
+                bool published = frames.Publish("slingshot");
+                // A decode takes one draw: what was asked for in this draw is ready in the next.
+                probe.Loaded.UnionWith(probe.Pending); probe.Pending.Clear();
+                return published;
+            }
+
+            probe.HoldOnlyTransient = false; probe.ReleaseAll = true;
+            app.OpenSlingshotPhysics();
+            for (int i = 0; i < 4; i++) Draw();
+            probe.ReleaseAll = false;
+            // Twig's frames but the one at rest come late from here on.
+            string prefix = PainterBase.DecorPrefix + OwnerPictures.TwigSling + ".";
+            probe.Lagging = name => name.StartsWith(prefix, StringComparison.Ordinal);
+            probe.Loaded.RemoveWhere(key => key.StartsWith("sprite/" + prefix, StringComparison.Ordinal) && key != "sprite/" + SlingshotPhysicsSession.TwigSlingFrame(0));
+            int misses = probe.TransientMisses;
+            SlingshotPhysicsSession s = app.SlingshotPhysics;
+            int acorns = s.Game.Acorns;
+            Box safe = ScreenLayout.SafeArea(painter.Width, painter.Height, painter.Insets);
+            SlingshotRegions r = SlingshotPhysicsLook.Page(safe, painter.U(1f));
+            (float u, float v) = SlingshotPhysicsBot.Simple(s.Game);
+            (float x, float y) = SlingshotPhysicsLook.ToScreen(r, u, v);
+            painter.Dispatch(x, y);
+            float tapped = painter.Now, released = float.NaN;
+            int held = 0, highest = 0;
+            for (int i = 0; i < 300 && (i * Step < twig.Seconds + 0.2f || s.Game.Busy); i++)
+            {
+                if (!Draw()) held++;
+                highest = Math.Max(highest, s.TwigShown);
+                if (float.IsNaN(released) && s.Game.Acorns < acorns) released = painter.Now - tapped;
+            }
+
+            if (held > 0) failures.Add("twig loading: " + held + " frames of a shot held the page for Twig's frames");
+            if (float.IsNaN(released) || Math.Abs(released - twig.ReleaseSeconds) > 2.5f * Step) failures.Add("twig loading: the acorn left " + released + " s after the tap, not at " + twig.ReleaseSeconds);
+            if (highest < twig.ReleaseFrame) failures.Add("twig loading: Twig's frames stopped at " + highest);
+            if (probe.TransientMisses == misses) failures.Add("twig loading: no Twig frame came late, nothing was exercised");
+            Console.WriteLine($"twig loading: a shot with Twig's frames one draw late, {probe.TransientMisses - misses} late frames, released after {released:0.00} s, never held");
+            probe.Lagging = null;
             return failures;
         }
 
@@ -84,6 +144,10 @@ namespace Bloomlings.Playtest.Preview
             public ReadyFrame<string> Frames = null!;
             public bool ReleaseAll;
             public bool HoldOnlyTransient;
+            /// <summary>When set: the pictures it names come late (pending until the host loads them), every other one at once.</summary>
+            public Func<string, bool>? Lagging;
+            /// <summary>This proxy as the painter the screens draw on.</summary>
+            public IPainter Self => (IPainter)(object)this;
             public int TransientMisses;
             private bool _transient;
             private readonly Dictionary<string, bool> _synchronousHeroes = new(StringComparer.Ordinal);
@@ -119,7 +183,8 @@ namespace Bloomlings.Playtest.Preview
                     bool exists = !sprite || !SynchronousHero((string)args![0]!) && Painter.HasSprite((string)args[0]!);
                     if (exists)
                     {
-                        if (ReleaseAll || HoldOnlyTransient && !_transient) Loaded.Add(key);
+                        if (Lagging != null && !Lagging((string)args![0]!)) Loaded.Add(key);
+                        else if (ReleaseAll || HoldOnlyTransient && !_transient) Loaded.Add(key);
                         else if (HoldOnlyTransient && _transient || !Loaded.Contains(key))
                         {
                             Pending.Add(key);

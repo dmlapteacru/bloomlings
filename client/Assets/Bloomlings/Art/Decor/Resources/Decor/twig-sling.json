@@ -1,9 +1,9 @@
 {
-  "frames": 80,
-  "fps": 24,
-  "releaseFrame": 46,
+  "frames": 74,
+  "fps": 36,
+  "releaseFrame": 40,
   "pouchX": 603.9,
   "pouchY": 696.0,
   "feetY": 1150,
-  "note": "The owner's video of 2026-12-16 (73 frames) and 7 frames back to rest; the canvas written at half size."
+  "note": "The owner's video of 2026-12-16 (73 frames, its frames 1-6 left out) and 7 frames back to rest, played at 36 a second; the canvas written at half size."
 }

@@ -1011,8 +1011,24 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
         }
 
-        /// <summary>The owner's frames of Twig asked for ahead of the one shown (at 24 a second about an eighth of a second).</summary>
-        private const int FramesAhead = 3;
+        /// <summary>The owner's frames of Twig asked for ahead of the one due (at 36 a second about a ninth of a second).</summary>
+        private const int FramesAhead = 4;
+
+        /// <summary>
+        /// Draws <paramref name="draw"/> without holding the frame for its pictures where the painter can (the phone's,
+        /// <see cref="ITransientPictures"/>): a picture not ready there is asked for and left out.
+        /// </summary>
+        private static void Transient(IPainter p, Action draw)
+        {
+            if (p is ITransientPictures transient)
+            {
+                transient.Transient(draw);
+            }
+            else
+            {
+                draw();
+            }
+        }
 
         /// <summary>
         /// Twig and his slingshot on the page's bottom. With the owner's frames (<see cref="SlingshotPhysicsSession.TwigSling"/>)
@@ -1031,17 +1047,30 @@ namespace Bloomlings.Playtest.Design
             {
                 p.Mark("ui.minigame.twig");
                 p.Mark("ui.minigame.sling");
-                int frame = windUp.Frame(now);
-                if (frame != s.TwigShown && s.TwigShown >= 0 && p.SpriteSize(SlingshotPhysicsSession.TwigSlingFrame(frame)) == null)
+                int due = windUp.Frame(now), frame = due;
+                if (frame != s.TwigShown && s.TwigShown >= 0)
                 {
-                    frame = s.TwigShown;
+                    // Asked for without holding the page (a phone's painter keeps its last complete frame, shows its loading ring and
+                    // stops the page's clock while a picture of the frame is missing): a frame not decoded yet leaves the last one.
+                    bool ready = true;
+                    Transient(p, () => ready = p.SpriteSize(SlingshotPhysicsSession.TwigSlingFrame(due)) != null);
+                    if (!ready)
+                    {
+                        frame = s.TwigShown;
+                    }
                 }
 
                 s.TwigShown = frame;
                 p.Sprite(SlingshotPhysicsSession.TwigSlingFrame(frame), SlingshotPhysicsLook.TwigFrameBox(r, twig, twig.Still ? windUp.Draw(now) : 0f));
-                for (int ahead = 1; ahead <= FramesAhead && !twig.Still; ahead++)
+                if (!twig.Still)
                 {
-                    p.HasSprite(SlingshotPhysicsSession.TwigSlingFrame((windUp.Frame(now) + ahead) % twig.Frames));
+                    Transient(p, () =>
+                    {
+                        for (int ahead = 1; ahead <= FramesAhead; ahead++)
+                        {
+                            p.HasSprite(SlingshotPhysicsSession.TwigSlingFrame((due + ahead) % twig.Frames));
+                        }
+                    });
                 }
 
                 return;

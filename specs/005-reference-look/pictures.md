@@ -297,7 +297,7 @@ drawn garden, the drawn table or the wooden title sign shows.
 | D7 | `droplet-plank.png` | 1024 × 90 | the pots' shelf | `ui.minigame.droplet.plank` |
 | D8 | `bubble-droplet.png` | 512 × 726 | a drop over a pot with a sprout: Home's drip bubble | `ui.home.bubble.droplet` |
 | J8 | `slingshot-acorn-sack.png` | 512 × 493 | a burlap sack full of acorns (the owner's picture of 2026-12-15, `tools/slingshot-skins/prepare_sack.py`): the acorns left, by the slingshot's right with their count written over the acorn on its front; the drawn pyramid of acorns stands in | `ui.minigame.acorns` |
-| J7 | `twig-sling.00.png` … `twig-sling.79.png` and `twig-sling.json` | 80 × 560 × 600 (the 1120 × 1200 canvas at half size) | Twig seen from behind shooting his slingshot (the owner's video of 2026-12-16, made from the owner's still of 2026-12-15; `tools/slingshot-skins/prepare_twig_frames.py`): frame 0 at rest round the slingshot on the page's bottom, a tap playing the frames at 24 a second, the acorn leaving at frame 46, frames 73–79 back to rest | `ui.minigame.twig` |
+| J7 | `twig-sling.00.png` … `twig-sling.73.png` and `twig-sling.json` | 74 × 560 × 600 (the 1120 × 1200 canvas at half size) | Twig seen from behind shooting his slingshot (the owner's video of 2026-12-16, made from the owner's still of 2026-12-15; `tools/slingshot-skins/prepare_twig_frames.py`): frame 0 at rest round the slingshot on the page's bottom, a tap playing the frames at 36 a second (the video's frames 1–6 left out), the acorn leaving at frame 40, 1.1 s after the tap, frames 67–73 back to rest | `ui.minigame.twig` |
 
 ## K. Heart Week's map page (the owner's pictures of 2026-12-15)
 

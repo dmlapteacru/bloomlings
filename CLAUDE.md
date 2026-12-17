@@ -554,9 +554,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   under a slab); the physics game starts with two acorns (`SlingshotPhysicsGame.StartAcorns`; the owner's word of 2026-12-15:
   levels are to pay more later, the test button adds ten). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
   winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`;
-  since 2026-12-16 the owner's video of Twig from behind shooting it, 80 frames at 24 a second (the video's 73 and 7
-  interpolated back to rest), the canvas at half size, the release at frame 46 (1.9 s after the tap), `tools/slingshot-skins/
-  prepare_twig_frames.py`; a frame not decoded yet leaves the last one on the page (`SlingshotPhysicsSession.TwigShown`); the
+  since 2026-12-16 the owner's video of Twig from behind shooting it, 74 frames (the video's 73 but its still frames 1–6,
+  and 7 interpolated back to rest) played at 36 a second since the owner's word of 2026-12-17 ("the shots clearly must be
+  faster"), the canvas at half size, the release at frame 40 (1.1 s after the tap), `tools/slingshot-skins/
+  prepare_twig_frames.py`; the frames due and ahead are asked for without holding the phone's frame (`ITransientPictures`:
+  the phone's painter keeps its last complete frame, shows its loading ring and stops the page's clock while a picture is
+  missing), a frame not decoded yet leaving the last one on the page (`SlingshotPhysicsSession.TwigShown`); the
   still of 2026-12-15 (`TwigSlingAnimation.Still`, `prepare_twig.py`) is pulled back a little over `WindUpSeconds`; without
   either his stock frame and a drawn band), taps do nothing meanwhile, and at the release the
   acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,
