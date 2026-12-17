@@ -398,6 +398,20 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Home layers and backgrounds remain recorded in `tools/heroanim/layers.json` / `backdrops.json`. Runtime remains
   strictly 2D: PNGs / JPEGs only, no source ZIP, FBX, GLB, model, scene or camera in the game. Frames load on demand
   into a bounded cache. Mandatory art verification: `node tools/heroanim/check.mjs`.
+- The heroes on Home, their skins, poses and animations from now on: the owner's regulation of 2026-12-17
+  (`product/design/Bloomlings-home-heroes-and-animations-v3.md`, Russian, v1.0; "the rule for future animations, poses,
+  heroes and skins, the heroes' places on Home and their characters"). Each skin has two pictures, Wardrobe V3 (front, eyes
+  on the player) and Home Pose V3 (one standalone pose with its character, support point and props); V3 proportions (the
+  head with hair about 70–73 % of a standing hero's height); an alpha PNG 1024 × 1024 and a chroma PNG 864 × 1536 (blue
+  #0144BD, Drop on green #01B040), nothing of the scene baked in. One Kling AI take a skin holds its 2–3 actions, each
+  starting from the Home Pose and returning to it before a still pause; the clips are cut inside the take's real still frames
+  and a tap on a hero opens a small menu of its actions, the chosen one playing once (a busy hero takes no new one). Home
+  places one to four heroes by the game's schemes (solo, diagonal, triangle, diamond) at their support points, far ones
+  first, re-laid out when the team changes; the acceptance checklist is its §7. It is the plan for the coming work and
+  brings back a Wardrobe of hero skins (out since 2026-12-09, above); until it is built Home keeps the owner's four-hero
+  picture and the stock looks. Twig's slingshot frames (2026-12-17) are the first take made this way: the chroma key, a
+  take not ending on its first pose and frames asked for without holding the phone's frame are in
+  `tools/slingshot-skins/prepare_twig_frames.py` and `SlingshotPhysicsScreen.Sling`.
 - The profile page (spec 005 FR-037, the owner, 2026-10-05; after the reference game's): Home's avatar opens it (no
   bottom menu), and its "Edit profile" card picks the avatar, frame, badge and name. The owner's 14 avatar pictures are
   opaque 384 px JPEG in `client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/` (`AvatarCatalog`: four free, ten for
