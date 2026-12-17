@@ -355,3 +355,34 @@ The shields of the first try that day (`leaderboard-shield-*.png`, made from the
 `tools/leaderboard/source/` (`shield.png` `275bbf57d1856000aecdc68e3dd77c24ee358a044edadcbe044380584f6c83a6`,
 `shield-sprout-laurels.png` `6e3554241914d36d223a0c886f1f201371ee4069620f83f9742534d32b57985b`, `sprout.png`,
 `sprout-laurels.png`, `laurel-left.png`, `laurel-right.png`) and the script makes them again.
+
+## Home's team, "My Glade" — 2026-12-17
+
+The owner's mockup of the skins' switching on Home, sent in the chat on 2026-12-17 as a self-contained page
+(`tools/home-team/source/mockup/Bloomlings_Customize.html`, `385b0ea3449647ccc1f0fb2b2e9440565b844e3460639e409e84437eaba75d18`;
+source data, never an APK asset), with its pictures embedded as WebP: each hero's skins seen from the front (the Wardrobe
+V3 pictures of product/design/Bloomlings-home-heroes-and-animations-v3.md) and a T-shirt with a brush. With "use these four
+skins, no other skins for now" the game takes the four skins of the owner's takes (below), each skin's front picture converted
+to PNG as it is; the T-shirt's transparent rows trimmed (256 × 256 to 256 × 237).
+
+| File | What | Owner's original | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|
+| `team-sprig-bag.png` | Sprig in his satchel, from the front: the editor's badge and skin card | `0_1.webp` 430 × 640 `67a101a89bedfcbc630107296704da74c118c1831c30fd6b7d23a3d83c65525a` | 430 × 640 | `58825fa8fa9187f4cbed4cfdeb110d821bbdbac9f3ce79d0d687efedd0c03cb6` |
+| `team-bloom-bow.png` | Bloom with her bow, from the front | `1_1.webp` 464 × 640 `e9f442cb5103813abf3cd4c35d69ca1227be9b687823cea69a063019164c57f9` | 464 × 640 | `407adb288ed020c47da95e54cb5dd79b7461721f0369194e86226d1e16979cca` |
+| `team-twig-scarf.png` | Twig in his scarf, from the front | `2_1.webp` 396 × 640 `55e0e6fb23e967ae5f17ae3ea01a478a46c5c1798a7cf8b45fde12add5986c98` | 396 × 640 | `c5741ead49d4eca0669caa94b3f8ddefbd5be66d5004d22fa3bbff10685a47b6` |
+| `team-drop-sport.png` | Drop in his sports headband, from the front | `3_1.webp` 387 × 640 `51cce2363113900e4593d3dbb5c5750c9791489bd8d3350272576ce4631cf971` | 387 × 640 | `f9c838bb8353523d5017952e9fc3f9bc8c4554c7e438551da7bbbe233af78950` |
+| `bubble-looks.png` | a pink T-shirt with a flower and a brush: Home's Looks bubble | `brush.png` 256 × 256 `22116b59633d806ca389dc5b776926388518a77dbd77e8d61afadb64ec681412` | 256 × 237 | `2614e6af8c5288074b9ed8d4aabe3bd6606e34a4f50d152d0bab756184074cf0` |
+| `ui9-pill-blue.png` | "My Glade"'s Cancel, Swap and a hero's actions: the green pill (`ui9-pill-green.png`, the owner's) with its face turned blue (`python3 -I tools/home-team/pill_colours.py`, the owner's word of 2026-12-17: "the same buttons as save, only other colours") | `ui9-pill-green.png` 1024 × 369 | 1024 × 369 | `53e0aba5165f20d4081095f4ff3dfc838625cd79881df674ad9263a6c7d30e4b` |
+| `ui9-pill-red.png` | "My Glade"'s Remove: the same pill with its face turned coral red | `ui9-pill-green.png` 1024 × 369 | 1024 × 369 | `ab26a84f5ea0fd1195797ef49873e6dee5fa8b09144490d9bf6c5bb4d4f15bb9` |
+
+The four skins' takes (the owner's AI-made videos of 2026-12-17, one a skin, 24 frames a second, 241 frames each, on a
+chroma background: blue for Sprig, Bloom and Twig, green for Drop) are kept in `tools/home-team/source/takes/`:
+`sprig-bag.mp4` 1280 × 720 `d48a234022292f69bb7ecd5149e785d23d4db22e0ac3b8a4b5d8129371a5334d`, `bloom-bow.mp4` 836 × 1116
+`8441cc849c4e2d86363e34327ccde23d34022a36d28e9a30342af1abd2de58cf`, `twig-scarf.mp4` 836 × 1116
+`ecf0499d8ad08b2a17048612bd9803852ed999fffb659523d9eed7669afd0fa5`, `drop-sport.mp4` 836 × 1116
+`abaf728e7d58db31fb2dc6fc3cedf2aa8ca8640fa8c05b8602baac41b129e883`.
+`node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json` cuts them at the takes' own still frames
+(the config lists them) into the Home Pose and the clips 01 Idle, 02 Special and 03 Joy, keys the background out (its colour
+unmixed from the edges, its spill taken off, the jumps' cut at the take's top feathered), crops each frame to its figure and
+writes it as an 8-bit palette PNG (one palette a take) to `playtest/herovideo/team-<take>-NNN.png` (NNN the source frame),
+with the frame table `client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs`: 812 frames, about 39 MB.

@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "note": "The owner's four skin takes of 2026-12-17 (one Kling take a skin, as product/design/Bloomlings-home-heroes-and-animations-v3.md asks: the Home Pose, then 01 Idle, 02 Special and 03 Joy, each back to the pose), cut at the takes' own still frames (frame numbers are the source video's, from 1; 24 fps). Sprig's take leaves its pose to the side between Idle and Joy, so his Special and Joy are spliced from its matching stance frames (difference under 0.6 of 255); Bloom's Special ends and her Joy starts in the hold between them, which is not her pose, so those ends fade longer. The jumps of Sprig, Bloom and Twig run out of the frame's top for a few frames: the cut is feathered. Run: node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json",
+ "out": "playtest/herovideo",
+ "table": "client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs",
+ "className": "HomeTeamTakes",
+ "prefix": "team-",
+ "looks": [
+  {
+   "id": "team-sprig-bag",
+   "family": "Sprig",
+   "source": "tools/home-team/source/takes/sprig-bag.mp4",
+   "sha256": "d48a234022292f69bb7ecd5149e785d23d4db22e0ac3b8a4b5d8129371a5334d",
+   "scale": 0.74,
+   "fps": 24,
+   "pose": 1,
+   "key": {"channel": "blue", "background": [2, 59, 178], "solid": 45, "clear": 95, "feather": 14},
+   "clips": [
+    {"name": "Idle", "from": 13, "to": 38},
+    {"name": "Special", "segments": [[39, 137], [207, 221]]},
+    {"name": "Joy", "segments": [[39, 67], [143, 221]]}
+   ]
+  },
+  {
+   "id": "team-bloom-bow",
+   "family": "Bloom",
+   "source": "tools/home-team/source/takes/bloom-bow.mp4",
+   "sha256": "8441cc849c4e2d86363e34327ccde23d34022a36d28e9a30342af1abd2de58cf",
+   "scale": 0.49,
+   "fps": 24,
+   "pose": 1,
+   "key": {"channel": "blue", "background": [0, 54, 177], "solid": 45, "clear": 95, "feather": 14},
+   "clips": [
+    {"name": "Idle", "from": 8, "to": 72},
+    {"name": "Special", "from": 74, "to": 116, "fadeOut": 0.35},
+    {"name": "Joy", "from": 117, "to": 232, "fadeIn": 0.35}
+   ]
+  },
+  {
+   "id": "team-twig-scarf",
+   "family": "Twig",
+   "source": "tools/home-team/source/takes/twig-scarf.mp4",
+   "sha256": "ecf0499d8ad08b2a17048612bd9803852ed999fffb659523d9eed7669afd0fa5",
+   "scale": 0.52,
+   "fps": 24,
+   "pose": 1,
+   "key": {"channel": "blue", "background": [3, 59, 189], "solid": 45, "clear": 95, "feather": 14},
+   "clips": [
+    {"name": "Idle", "from": 19, "to": 52},
+    {"name": "Special", "from": 78, "to": 147},
+    {"name": "Joy", "from": 171, "to": 237}
+   ]
+  },
+  {
+   "id": "team-drop-sport",
+   "family": "Drop",
+   "source": "tools/home-team/source/takes/drop-sport.mp4",
+   "sha256": "abaf728e7d58db31fb2dc6fc3cedf2aa8ca8640fa8c05b8602baac41b129e883",
+   "scale": 0.45,
+   "fps": 24,
+   "pose": 1,
+   "key": {"channel": "green", "background": [75, 199, 50], "solid": 45, "clear": 95, "feather": 14},
+   "clips": [
+    {"name": "Idle", "from": 9, "to": 29},
+    {"name": "Special", "from": 30, "to": 137},
+    {"name": "Joy", "from": 139, "to": 218}
+   ]
+  }
+ ]
+}

@@ -556,7 +556,7 @@ namespace Bloomlings.Playtest.Design
             (float topY, float ry) = HomeStage.PedestalTop(r.Pedestal);
             float feet = Math.Max(r.Hero.Top + (r.Hero.Height * HomeStage.FeetShare), topY - (ry * 0.25f));
             string cheer = CharacterArt.Cheer(family);
-            bool moving = Visuals.HasMotion(p, family);
+            bool moving = Visuals.HasMotion(p, family) || HomeTeamScreen.Ready(p);
             if (moving || p.HasSprite(cheer))
             {
                 Box solo = HomeStage.Figure(r.Hero.CenterX, feet, r.Hero.Height);
@@ -628,7 +628,12 @@ namespace Bloomlings.Playtest.Design
             p.PushAlpha(up);
             p.PushTransform(0f, (1f - up) * hero.Picture.Height * 0.08f, 1f, 0f, 0f);
             s.HeroMoving = hero.Moving;
-            if (hero.Moving)
+            if (hero.Picture.Width > 0f && hero.Cheer == null && HomeTeamScreen.Ready(p) && HomeTeamScreen.WinHero(p, s.App, hero.Picture, s.Level, since - HeroEntrance))
+            {
+                // A hero of the team on Home in its skin, its Joy once from its pose (the owner's rule of 2026-12-17, §9).
+                s.HeroMoving = true;
+            }
+            else if (hero.Moving)
             {
                 Visuals.MotionHero(p, HeroMotion.Cell(hero.Picture), family, CelebrationPose(family, CharacterArt.CelebrationTurn(s.Level), since));
             }

@@ -319,6 +319,21 @@ sky, a drawn chest stand-in or the title in letters shows.
 | K14 | `heartweek-logo.png` | 1200 × 348 | "Heart Week": the page's title | `ui.heartweek.logo` |
 | K15 | `bubble-heartweek.png` | 583 × 512 | the winged chest: Home's Heart Week bubble | `ui.home.bubble.event` |
 
+## L. Home's team, "My Glade" (the owner's mockup and takes of 2026-12-17)
+
+Home's heroes and their skins (product/design/Bloomlings-home-heroes-and-animations-v3.md; the kit's `HomeTeamCatalog`,
+`HomeTeamLook`; the playtest's `HomeTeamScreen`). The mockup and the takes stay in `tools/home-team/source/` (source data,
+never APK assets); records in `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices in `client/THIRD_PARTY_NOTICES.md`.
+While the takes are missing Home shows the four heroes' picture (`home-heroes.png`); while a front picture is missing a badge
+or card shows its colour alone.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| L1–L4 | `team-sprig-bag.png`, `team-bloom-bow.png`, `team-twig-scarf.png`, `team-drop-sport.png` | 387–464 × 640 | each skin's Wardrobe V3 picture, from the front: the editor's badges and skin cards | `ui.team.wardrobe` |
+| L5 | `bubble-looks.png` | 256 × 237 | a T-shirt with a brush: Home's Looks bubble, opening "My Glade" | `ui.home.bubble.looks` |
+| L7–L8 | `ui9-pill-blue.png`, `ui9-pill-red.png` | 1024 × 369 | Done's green pill turned blue (Cancel, Swap, a hero's actions) and red (Remove): `tools/home-team/pill_colours.py` | `ui.team.button` |
+| L6 | `playtest/herovideo/team-<take>-NNN.png` (812) | about 290–420 × 430–500, 8-bit palette | the four takes' frames: each skin's Home Pose and its 01 Idle, 02 Special and 03 Joy, the heroes on Home, in the editor and on the win | `ui.home.team`, `ui.win.team` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

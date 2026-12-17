@@ -149,6 +149,57 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba NectarGlow = Rgba.FromHex("#FF8ED4");
 
             /// <summary>
+            /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
+            /// badge's face), a badge's rim (gold when selected, tan else) and its ring, the grey face of a hero off Home, the badge
+            /// row's blue glass, the hint's and the toast's dark pills, the title's blue outline, the panel's orange rim, its cream
+            /// face and line, its ink, the skin card's cream and green faces and lines, the selected hero's glow, ring and stars, and
+            /// the soft shadow under a hero, and the hero card's looks to choose from (the mockup's cream card in its brown line and
+            /// ink, the deep glass): <c>ui.team.*</c>.
+            /// </summary>
+            public static readonly Rgba TeamSprig = Rgba.FromHex("#97DB37");
+            public static readonly Rgba TeamSprigPale = Rgba.FromHex("#DDF6AD");
+            public static readonly Rgba TeamBloom = Rgba.FromHex("#FF7886");
+            public static readonly Rgba TeamBloomPale = Rgba.FromHex("#FFE3E6");
+            public static readonly Rgba TeamTwig = Rgba.FromHex("#FFA331");
+            public static readonly Rgba TeamTwigPale = Rgba.FromHex("#FFE5A0");
+            public static readonly Rgba TeamDrop = Rgba.FromHex("#56C2FF");
+            public static readonly Rgba TeamDropPale = Rgba.FromHex("#B9EAFF");
+            public static readonly Rgba TeamRimGold = Rgba.FromHex("#FFB118");
+            public static readonly Rgba TeamRimTan = Rgba.FromHex("#E7AD64");
+            public static readonly Rgba TeamRing = Rgba.FromHex("#FFFDE8");
+            public static readonly Rgba TeamOffTop = Rgba.FromHex("#ACC3CC");
+            public static readonly Rgba TeamOffBottom = Rgba.FromHex("#8196A8");
+            public static readonly Rgba TeamGlass = Rgba.FromHex("#13529565");
+            public static readonly Rgba TeamHint = Rgba.FromHex("#0A487AA9");
+            public static readonly Rgba TeamToast = Rgba.FromHex("#134736DE");
+            public static readonly Rgba TeamTitleLine = Rgba.FromHex("#205099");
+            public static readonly Rgba TeamPanelRim = Rgba.FromHex("#AD5D25");
+            public static readonly Rgba TeamPanelTop = Rgba.FromHex("#FFF5CC");
+            public static readonly Rgba TeamPanelBottom = Rgba.FromHex("#FAAD55");
+            public static readonly Rgba TeamPanelFaceTop = Rgba.FromHex("#FFF9DF");
+            public static readonly Rgba TeamPanelFaceBottom = Rgba.FromHex("#FFDD9E");
+            public static readonly Rgba TeamPanelLine = Rgba.FromHex("#EDA651");
+            public static readonly Rgba TeamInk = Rgba.FromHex("#763912");
+            public static readonly Rgba TeamCardTop = Rgba.FromHex("#FFFCDE");
+            public static readonly Rgba TeamCardBottom = Rgba.FromHex("#F5D79A");
+            public static readonly Rgba TeamCardLine = Rgba.FromHex("#EAB565");
+            public static readonly Rgba TeamCardChosenTop = Rgba.FromHex("#D7FF81");
+            public static readonly Rgba TeamCardChosenBottom = Rgba.FromHex("#A3E844");
+            public static readonly Rgba TeamCardChosenLine = Rgba.FromHex("#53980D");
+            public static readonly Rgba TeamCardShade = Rgba.FromHex("#CF924C");
+            public static readonly Rgba TeamGlow = Rgba.FromHex("#FFFDA7B8");
+            public static readonly Rgba TeamGlowFloor = Rgba.FromHex("#FFD3259D");
+            public static readonly Rgba TeamRingFill = Rgba.FromHex("#FFEE4F7F");
+            public static readonly Rgba TeamRingLine = Rgba.FromHex("#FAAB22");
+            public static readonly Rgba TeamStar = Rgba.FromHex("#FFFBD0");
+            public static readonly Rgba TeamShadow = Rgba.FromHex("#5C361A80");
+            public static readonly Rgba TeamShadowCore = Rgba.FromHex("#642F1488");
+            public static readonly Rgba TeamTipFace = Rgba.FromHex("#FFF0C5");
+            public static readonly Rgba TeamTipLine = Rgba.FromHex("#BC6827");
+            public static readonly Rgba TeamTipInk = Rgba.FromHex("#603317");
+            public static readonly Rgba TeamGlassDeep = Rgba.FromHex("#0A3C66E6");
+
+            /// <summary>
             /// Home's floating buttons (the owner, 2026-10-31, as the reference game's): the round badge's one colour, a quiet
             /// sage of the garden's leaves, so the badge belongs to the scene as the reference's do ("too contrasting, more
             /// neutral", then the owner's choice 2 of five; it was #3F86D8).
@@ -686,6 +737,48 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.nectar.absent"] = NectarAbsent,
                 ["minigame.nectar.well"] = NectarWell,
                 ["minigame.nectar.glow"] = NectarGlow,
+                ["ui.team.sprig"] = TeamSprig,
+                ["ui.team.sprig_pale"] = TeamSprigPale,
+                ["ui.team.bloom"] = TeamBloom,
+                ["ui.team.bloom_pale"] = TeamBloomPale,
+                ["ui.team.twig"] = TeamTwig,
+                ["ui.team.twig_pale"] = TeamTwigPale,
+                ["ui.team.drop"] = TeamDrop,
+                ["ui.team.drop_pale"] = TeamDropPale,
+                ["ui.team.rim_gold"] = TeamRimGold,
+                ["ui.team.rim_tan"] = TeamRimTan,
+                ["ui.team.ring"] = TeamRing,
+                ["ui.team.off_top"] = TeamOffTop,
+                ["ui.team.off_bottom"] = TeamOffBottom,
+                ["ui.team.glass"] = TeamGlass,
+                ["ui.team.hint"] = TeamHint,
+                ["ui.team.toast"] = TeamToast,
+                ["ui.team.title_line"] = TeamTitleLine,
+                ["ui.team.panel_rim"] = TeamPanelRim,
+                ["ui.team.panel_top"] = TeamPanelTop,
+                ["ui.team.panel_bottom"] = TeamPanelBottom,
+                ["ui.team.panel_face_top"] = TeamPanelFaceTop,
+                ["ui.team.panel_face_bottom"] = TeamPanelFaceBottom,
+                ["ui.team.panel_line"] = TeamPanelLine,
+                ["ui.team.ink"] = TeamInk,
+                ["ui.team.card_top"] = TeamCardTop,
+                ["ui.team.card_bottom"] = TeamCardBottom,
+                ["ui.team.card_line"] = TeamCardLine,
+                ["ui.team.card_chosen_top"] = TeamCardChosenTop,
+                ["ui.team.card_chosen_bottom"] = TeamCardChosenBottom,
+                ["ui.team.card_chosen_line"] = TeamCardChosenLine,
+                ["ui.team.card_shade"] = TeamCardShade,
+                ["ui.team.glow"] = TeamGlow,
+                ["ui.team.glow_floor"] = TeamGlowFloor,
+                ["ui.team.ring_fill"] = TeamRingFill,
+                ["ui.team.ring_line"] = TeamRingLine,
+                ["ui.team.star"] = TeamStar,
+                ["ui.team.shadow"] = TeamShadow,
+                ["ui.team.shadow_core"] = TeamShadowCore,
+                ["ui.team.tip_face"] = TeamTipFace,
+                ["ui.team.tip_line"] = TeamTipLine,
+                ["ui.team.tip_ink"] = TeamTipInk,
+                ["ui.team.glass_deep"] = TeamGlassDeep,
                 ["garden.label_fill_top"] = GardenLabelFillTop,
                 ["garden.label_fill_bottom"] = GardenLabelFillBottom,
                 ["garden.label_plain"] = GardenLabelPlain,

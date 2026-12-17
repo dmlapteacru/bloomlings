@@ -3,7 +3,11 @@
 // background, the blue spill removed), every frame cropped to its figure and written as an 8-bit palette PNG with one
 // palette for the whole look (so no colour flickers between frames), into playtest/herovideo/. The kit's frame table
 // (client/Assets/Bloomlings/UI/Design/HeroVideoData.cs) is generated beside them.
-//   node tools/heroanim/import-hero-video.mjs [--review]
+// Another config (--config) names its own frame folder, frame prefix, table and class (the Home team's skin takes,
+// tools/home-team/takes.json): a look may key out a green background (key.channel), feather where the take's frame cuts
+// the figure off (key.feather, pixels of the source), cut a clip from several segments ([[from, to], ...]), give the
+// Home Pose's frame (pose), and let a clip's ends fade longer (fadeIn, fadeOut seconds) where they are not the pose.
+//   node tools/heroanim/import-hero-video.mjs [--config <file>] [--review]
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -14,12 +18,20 @@ import {PNG} from 'pngjs';
 import {palette, indexed, writePng8} from './png8.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), repo = path.resolve(here, '../..');
-const config = JSON.parse(fs.readFileSync(path.join(here, 'hero-video.json')));
-const outDir = path.join(repo, 'playtest/herovideo');
+const configAt = process.argv.indexOf('--config');
+const configFile = configAt >= 0 ? path.resolve(process.argv[configAt + 1]) : path.join(here, 'hero-video.json');
+const config = JSON.parse(fs.readFileSync(configFile));
+const outDir = path.join(repo, config.out ?? 'playtest/herovideo');
+const tableFile = path.join(repo, config.table ?? 'client/Assets/Bloomlings/UI/Design/HeroVideoData.cs');
+const className = config.className ?? 'HeroVideo';
+// This config's frames only: its prefix's, or (with none) every frame but those of the prefixes it keeps.
+const owns = f => config.prefix ? f.startsWith(config.prefix) : !(config.keep ?? []).some(k => f.startsWith(k));
+const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+const framesOf = c => c.segments ? c.segments.flatMap(([a, b]) => range(a, b)) : range(c.from, c.to);
 const sha = b => createHash('sha256').update(b).digest('hex');
 const review = process.argv.includes('--review');
 fs.mkdirSync(outDir, {recursive: true});
-for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png')) fs.rmSync(path.join(outDir, f));
+for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png') && owns(f)) fs.rmSync(path.join(outDir, f));
 
 const looks = [];
 for (const look of config.looks) {
@@ -30,21 +42,29 @@ for (const look of config.looks) {
   const probe = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', source]).toString().trim();
   const width = Math.round(+probe * look.scale / 2) * 2;
   execFileSync('ffmpeg', ['-v', 'error', '-i', source, '-vf', `scale=${width}:-2:flags=lanczos`, path.join(tmp, '%04d.png')]);
-  const used = [...new Set(look.clips.flatMap(c => Array.from({length: c.to - c.from + 1}, (_, i) => c.from + i)))].sort((a, b) => a - b);
+  const used = [...new Set([...look.clips.flatMap(framesOf), ...(look.pose ? [look.pose] : [])])].sort((a, b) => a - b);
   const [br, bg, bb] = look.key.background, solid = look.key.solid, clear = look.key.clear;
+  const green = look.key.channel === 'green', feather = Math.max(0, (look.key.feather ?? 0) * look.scale);
   const frames = new Map();
   for (const n of used) {
     const src = PNG.sync.read(fs.readFileSync(path.join(tmp, String(n).padStart(4, '0') + '.png')));
     const {width: W, height: H} = src, out = new PNG({width: W, height: H});
     for (let i = 0; i < W * H * 4; i += 4) {
       const r = src.data[i], g = src.data[i + 1], b = src.data[i + 2];
-      const d = b - Math.max(r, g);
-      const a = Math.min(1, Math.max(0, (clear - d) / (clear - solid)));
+      const d = green ? g - Math.max(r, b) : b - Math.max(r, g);
+      let a = Math.min(1, Math.max(0, (clear - d) / (clear - solid)));
       if (a <= 0.01) continue;
-      // Unmix the background from the edge, then take off what blue spill is left.
+      // Unmix the background from the edge, then take off what spill of the key's colour is left.
       let fr = (r - (1 - a) * br) / a, fg = (g - (1 - a) * bg) / a, fb = (b - (1 - a) * bb) / a;
       fr = Math.min(255, Math.max(0, fr)); fg = Math.min(255, Math.max(0, fg)); fb = Math.min(255, Math.max(0, fb));
-      fb = Math.min(fb, Math.max(fr, fg));
+      if (green) fg = Math.min(fg, Math.max(fr, fb)); else fb = Math.min(fb, Math.max(fr, fg));
+      // A figure cut off by the frame's edge (a jump out of the take's top) fades out toward it.
+      if (feather > 0) {
+        const p = i / 4, x = p % W, y = (p - x) / W;
+        const edge = Math.min(x, y, W - 1 - x, H - 1 - y);
+        if (edge < feather) { const t = edge / feather; a *= t * t * (3 - 2 * t); }
+      }
+      if (a <= 0.01) continue;
       out.data[i] = Math.round(fr); out.data[i + 1] = Math.round(fg); out.data[i + 2] = Math.round(fb); out.data[i + 3] = Math.round(a * 255);
     }
     dropSpecks(out);
@@ -53,7 +73,7 @@ for (const look of config.looks) {
   fs.rmSync(tmp, {recursive: true});
   // The figure's feet, height and middle from the first idle frame: where the game stands it.
   const idle = look.clips.find(c => c.loop) ?? look.clips[0];
-  const first = bounds(frames.get(idle.from));
+  const first = bounds(frames.get(look.pose ?? idle.from));
   const crops = new Map();
   for (const [n, p] of frames) {
     const b = bounds(p);
@@ -82,7 +102,7 @@ for (const look of config.looks) {
   looks.push({look, names, feet: first.bottom + 1, height: first.bottom + 1 - first.top, center: (first.left + first.right + 1) / 2});
   console.log(`${look.id}: ${crops.size} frames, ${(bytes / 1e6).toFixed(2)} MB, decoded ${([...crops.values()].reduce((s, c) => s + c.png.width * c.png.height, 0) / 1048576).toFixed(1)} MiB`);
 }
-fs.writeFileSync(path.join(repo, 'client/Assets/Bloomlings/UI/Design/HeroVideoData.cs'), csharp(looks));
+fs.writeFileSync(tableFile, csharp(looks));
 
 function bounds(p) {
   let left = p.width, top = p.height, right = -1, bottom = -1;
@@ -114,25 +134,28 @@ function dropSpecks(p) {
 
 function csharp(all) {
   const lines = [];
-  lines.push('// <auto-generated> by tools/heroanim/import-hero-video.mjs from tools/heroanim/hero-video.json. Do not edit.</auto-generated>');
+  const from = path.relative(repo, configFile).split(path.sep).join('/');
+  lines.push(`// <auto-generated> by tools/heroanim/import-hero-video.mjs from ${from}. Do not edit.</auto-generated>`);
   lines.push('namespace Bloomlings.Client.UI.Design');
   lines.push('{');
-  lines.push('    public static partial class HeroVideo');
+  lines.push(`    public static partial class ${className}`);
   lines.push('    {');
   lines.push('        private static readonly HeroVideoLook[] Data =');
   lines.push('        {');
   for (const {look, names, feet, height, center} of all) {
+    const frame = n => { const f = names.get(n); return `new HeroVideoFrame("${f.name}", ${f.x}, ${f.y}, ${f.w}, ${f.h})`; };
     lines.push(`            new HeroVideoLook("${look.id}", Bloomlings.Core.Variants.Family.${look.family}, ${look.fps}, ${feet}, ${height}, ${center.toFixed(1)}f, new[]`);
     lines.push('            {');
+    const loop = look.clips.find(k => k.loop);
     for (const c of look.clips) {
-      const frames = [];
-      for (let n = c.from; n <= c.to; n++) { const f = names.get(n); frames.push(`new HeroVideoFrame("${f.name}", ${f.x}, ${f.y}, ${f.w}, ${f.h})`); }
-      lines.push(`                new HeroVideoClip(HeroVideoAction.${c.name}, ${c.loop ? -1 : c.returnAt - (look.clips.find(k => k.loop).from)}, new[]`);
+      const frames = framesOf(c).map(frame);
+      const fades = (c.fadeIn ? `, fadeIn: ${c.fadeIn}f` : '') + (c.fadeOut ? `, fadeOut: ${c.fadeOut}f` : '');
+      lines.push(`                new HeroVideoClip(HeroVideoAction.${c.name}, ${c.loop || !loop ? -1 : c.returnAt - loop.from}, new[]`);
       lines.push('                {');
       for (let i = 0; i < frames.length; i += 3) lines.push('                    ' + frames.slice(i, i + 3).join(', ') + ',');
-      lines.push('                }),');
+      lines.push(`                }${fades}),`);
     }
-    lines.push('            }),');
+    lines.push(look.pose ? `            }, pose: ${frame(look.pose)}),` : '            }),');
   }
   lines.push('        };');
   lines.push('    }');

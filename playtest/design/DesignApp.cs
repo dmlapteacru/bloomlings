@@ -110,6 +110,12 @@ namespace Bloomlings.Playtest.Design
         MiniGameDroplet,
 
         /// <summary>
+        /// Home's team editor, "My Glade" (<see cref="HomeTeamScreen"/>; the owner's mockup of 2026-12-17): everything leaves
+        /// Home but the garden and the heroes; opened from the Looks bubble, a hero's card or a long press on a hero.
+        /// </summary>
+        HomeTeam,
+
+        /// <summary>
         /// The explainer over a page (<see cref="Explainers"/>, <see cref="DesignApp.OpenExplainer"/>; the owner's word of
         /// 2026-12-15, Squeeze Pop's (i)): the page under it goes on drawing, dimmed, with the parts it explains lit.
         /// </summary>
@@ -225,6 +231,7 @@ namespace Bloomlings.Playtest.Design
         public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null, EventPack? heartWeek = null)
         {
             _dataFolder = dataFolder;
+            Team = new HomeTeamSession(dataFolder);
             Content = content;
             Rounds = rounds;
             Events = events ?? Array.Empty<EventPack>();
@@ -516,6 +523,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameGarden)
             || IsOpen(Overlay.MiniGameNectar)
             || IsOpen(Overlay.MiniGameDroplet)
+            || IsOpen(Overlay.HomeTeam)
             || IsOpen(Overlay.HeartWeek)
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
@@ -534,7 +542,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0));
 
         private string? _homeToast;
@@ -1130,6 +1138,12 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool Back()
         {
+            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.HomeTeam)
+            {
+                CloseTeam(false);
+                return true;
+            }
+
             if (_overlays.Count > 0)
             {
                 CloseOverlay();
@@ -1414,6 +1428,36 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Opens Droplet Drop's page from its Home bubble.</summary>
         public void OpenDroplet() => OpenOverlay(Overlay.MiniGameDroplet);
+
+        /// <summary>Home's team (the owner's mockup of 2026-12-17): who stands on Home in which skin, kept in the data folder.</summary>
+        public HomeTeamSession Team { get; }
+
+        /// <summary>Opens "My Glade" on <paramref name="hero"/> (a hero's card or long press) or on the first hero on Home.</summary>
+        public void OpenTeam(int? hero)
+        {
+            if (IsOpen(Overlay.HomeTeam))
+            {
+                return;
+            }
+
+            Team.Open(hero, Now);
+            OpenOverlay(Overlay.HomeTeam);
+        }
+
+        /// <summary>Closes "My Glade": Done keeps the team ("Glade saved" on Home), Cancel and the system back drop the edits.</summary>
+        public void CloseTeam(bool keep)
+        {
+            Team.Close(keep, Now);
+            if (IsOpen(Overlay.HomeTeam))
+            {
+                CloseOverlay();
+            }
+
+            if (keep)
+            {
+                HomeToast(PlaytestText.T("team.saved"));
+            }
+        }
 
         /// <summary>The game whose stages popup is open (<see cref="OpenStages"/>).</summary>
         public MiniGameKind StagesGame { get; private set; }
@@ -1837,7 +1881,7 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && !underExplainer) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.HomeTeam && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -1892,6 +1936,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameDroplet:
                         DropletDropScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.HomeTeam:
+                        HomeTeamScreen.Draw(p, this, since);
                         break;
                     case Overlay.MiniGameInfo:
                         SlingshotPhysicsScreen.Info(p, this, since);

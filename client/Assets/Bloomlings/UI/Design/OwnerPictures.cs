@@ -231,6 +231,15 @@ namespace Bloomlings.Client.UI.Design
         public const string DropletBubble = "bubble-droplet";
 
         /// <summary>
+        /// Home's team (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>), in the Decor folder: the
+        /// Looks bubble's T-shirt with a brush, and each skin's Wardrobe V3 picture, <c>team-&lt;hero&gt;-&lt;skin&gt;</c>
+        /// (<see cref="HomeTeamCatalog"/>: the editor's badges and skin cards).
+        /// </summary>
+        public const string LooksBubble = "bubble-looks";
+
+        public const string TeamWardrobePrefix = "team-";
+
+        /// <summary>
         /// The owner's four tables with their tablecloths (2026-12-14), fitted to the physics table by
         /// <c>tools/slingshot-skins/prepare_scene.py</c>, in the Decor folder: <c>slingshot-table-yellow</c>, <c>-red</c>,
         /// <c>-pink</c> and <c>-blue</c> (<see cref="SlingshotScenePictures.Tables"/>). The drawn table stands in while one is missing.
@@ -357,6 +366,8 @@ namespace Bloomlings.Client.UI.Design
             DropletPot => "ui.minigame.droplet.pot",
             DropletPlank => "ui.minigame.droplet.plank",
             DropletBubble => "ui.home.bubble.droplet",
+            LooksBubble => "ui.home.bubble.looks",
+            _ when picture.StartsWith(TeamWardrobePrefix, System.StringComparison.Ordinal) => "ui.team.wardrobe",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",
             _ => throw new System.ArgumentException("Not an owner picture of pictures.md B, C, D or G: " + picture, nameof(picture)),
         };

@@ -575,6 +575,27 @@ round.tester.exception,Exception: {0}
 home.hero.jump,Jump for joy
 home.hero.heart,Send a heart
 home.hero.idle,Stand
+team.bubble,Looks
+team.title,My Glade
+team.hint.tap,Tap a hero on the glade
+team.hint.plus,Tap the plus to bring a hero back
+team.remove,Remove
+team.swap,Swap
+team.hint.swap,Tap a hero to swap places with {0}
+team.swapped,{0} and {1} swapped places
+team.keep_one,Keep at least one
+team.done,Done
+team.removed,{0} left the glade
+team.saved,Glade saved
+team.act.joy,Celebrate
+team.skin.sprig.bag,Satchel
+team.skin.bloom.bow,Bow
+team.skin.twig.scarf,Scarf
+team.skin.drop.sport,Sport
+team.act.sprig.bag,Peek in the bag
+team.act.bloom.bow,Peekaboo
+team.act.twig.scarf,Look out
+team.act.drop.sport,Warm up
 minigame.slingshot.title,Twig's Slingshot
 minigame.slingshot.bubble,Slingshot
 minigame.slingshot.shelf,Shelf {0} / {1}

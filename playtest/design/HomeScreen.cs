@@ -74,6 +74,13 @@ namespace Bloomlings.Playtest.Design
 
         public static void Draw(IPainter p, DesignApp app)
         {
+            if (app.IsOpen(Overlay.HomeTeam))
+            {
+                // "My Glade" covers the whole screen with its own garden (the mockup: everything leaves Home).
+                app.HomeMoving = false;
+                return;
+            }
+
             PlaytestMeta meta = app.Meta;
             int level = meta.CurrentLevel;
             (int Level, Client.App.Progression.MilestoneCadence Cadence, int WinsToGo)? next = meta.Milestones.Next(meta.Progression.HighestCompletedLevel);
@@ -92,7 +99,16 @@ namespace Bloomlings.Playtest.Design
             bool heroes;
             app.HomeMoving = false;
             s_hasDecor = name => p.HasSprite(PainterBase.DecorPrefix + name);
-            if (Mock(p))
+            s_teamReady = HomeTeamScreen.Ready(p);
+            if (Mock(p) && HomeTeamScreen.Ready(p))
+            {
+                // Home's team (the owner's mockup and skin takes of 2026-12-17): the heroes the player set, each resting on its
+                // Home Pose and playing its idle now and then; a tap opens its card (only the Looks bubble opens the editor).
+                HomeTeamScreen.Home(p, r, app, MockUiBoxes(p, r, app));
+                app.HomeMoving = true;
+                heroes = true;
+            }
+            else if (Mock(p))
             {
                 // The owner's Home mockup of 2026-12-14: the four heroes together in one picture, breathing gently.
                 MockHeroes(p, r, app);
@@ -186,6 +202,12 @@ namespace Bloomlings.Playtest.Design
             if (app.HeroMenu is Family menu && app.Overlays.Count == 0)
             {
                 HeroMenu(p, r, app, menu);
+            }
+
+            // Home's team: the tapped hero's card over everything.
+            if (mock && HomeTeamScreen.Ready(p))
+            {
+                HomeTeamScreen.HeroCard(p, r, app);
             }
 
             // The playtest's bubble constructor (the owner, 2026-12-13), over everything but the cards.
@@ -558,7 +580,7 @@ namespace Bloomlings.Playtest.Design
         /// The largest part of <paramref name="box"/> clear of every obstacle: for each one it overlaps, the larger of the
         /// parts left of, right of, above and below it.
         /// </summary>
-        private static Box Clear(Box box, IReadOnlyList<Box> obstacles)
+        internal static Box Clear(Box box, IReadOnlyList<Box> obstacles)
         {
             foreach (Box o in obstacles)
             {
@@ -636,6 +658,7 @@ namespace Bloomlings.Playtest.Design
         public static IReadOnlyList<Bubble> Bubbles(DesignApp app, HomeLook look)
         {
             var list = new List<Bubble>();
+            bool looksRow = false;
             bool mock = HomeBubbles.Style == HomeBubbles.BubbleStyle.Mock;
 
             // The owner, 2026-12-14: "remove the bubbles without a picture or animation" — an event's bubble shows once its
@@ -709,6 +732,14 @@ namespace Bloomlings.Playtest.Design
                     app.OpenDailyReward, app.Meta.DailyReward.CanClaim, true, right++, Alternate: HomePromo.DailyBook));
             }
 
+            // Home's team (the owner's mockup of 2026-12-17: "a button on the screen at the bottom right over the menu, a brush, in a
+            // bubble"): the Looks bubble at the right column's bottom opens "My Glade", calling (hopping) until it was opened once
+            // (the mockup's first-time tip); the menu's Wardrobe place stays as it is. It is added last, at the bottom row.
+            if (mock && s_teamReady)
+            {
+                looksRow = true;
+            }
+
             // The offer (liveops plan §4.6, the owner's mockups of 2026-12-12): the window open now, its time left on the
             // bubble, a tap opens its popup. Its own bubble picture when the owner gives one, else the popup's.
             // Before the calendar's first window the playtest shows its stand-in (OfferCatalog.Demo).
@@ -723,7 +754,41 @@ namespace Bloomlings.Playtest.Design
                     OfferCatalog.TimeLeft(entry.Ends - app.LocalNow), offer.Picture));
             }
 
+            if (looksRow)
+            {
+                list.Add(new Bubble("looks", PlaytestText.T("team.bubble"), OwnerPictures.LooksBubble, "ui.home.bubble.looks",
+                    () => app.OpenTeam(null), !app.Team.TipSeen, true, Math.Max(right, left - 1)));
+            }
+
             return list;
+        }
+
+        /// <summary>Whether Home's team is in (its takes' poses), so Home shows the Looks bubble (set as Home draws).</summary>
+        private static bool s_teamReady;
+
+        /// <summary>
+        /// Home's buttons in the mockup's look (the header, the bar, the bubbles, Play and the bottom menu), grown to the touch
+        /// size: what a hero's touch target keeps clear of.
+        /// </summary>
+        internal static List<Box> MockUiBoxes(IPainter p, ReferenceHomeRegions r, DesignApp app)
+        {
+            var boxes = new List<Box>
+            {
+                Kit.Touch(p, r.Settings),
+                Kit.Touch(p, r.Petals),
+                Kit.Touch(p, r.Avatar),
+                Kit.Touch(p, HomeBubbles.Bar(r)),
+                Kit.Touch(p, MockPlay(r)),
+                new Box(0f, r.NavTop, p.Width, p.Height),
+            };
+            IReadOnlyList<Bubble> bubbles = Bubbles(app, Look(app));
+            int rows = Rows(bubbles);
+            foreach (Bubble b in bubbles)
+            {
+                boxes.Add(Kit.Touch(p, HomeBubbles.MockBubble(r, b.Right, b.Row, rows)));
+            }
+
+            return boxes;
         }
 
         /// <summary>The slingshot bubble's drawn stand-in while the owner's picture (<c>Decor/bubble-slingshot.png</c>, 2026-12-14) is missing: Twig with an acorn at his feet.</summary>
@@ -869,7 +934,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            p.Mark("ui.home.heroes");
+            p.Mark("ui.home.team");
             float aspect = size.Width / (float)Math.Max(1, size.Height);
             Box play = MockPlay(r);
             float bottom = play.Top + (r.W * 0.02f);

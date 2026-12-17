@@ -74,6 +74,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The glossy green pill in its cream rim (1024 × 369): every green button but Play.</summary>
         public static readonly SkinSlice PillGreen = new SkinSlice("ui9-pill-green", 0.18f, 0.45f, 0f, 0.3f, 0.12f, 0.3f, 0.18f);
 
+        /// <summary>
+        /// The same pill turned blue and red (2026-12-17, the owner's word "the same buttons as save, only other colours";
+        /// <c>tools/home-team/pill_colours.py</c>): "My Glade"'s Cancel, Swap and a hero's actions, and its Remove.
+        /// </summary>
+        public static readonly SkinSlice PillBlue = new SkinSlice("ui9-pill-blue", 0.18f, 0.45f, 0f, 0.3f, 0.12f, 0.3f, 0.18f);
+
+        public static readonly SkinSlice PillRed = new SkinSlice("ui9-pill-red", 0.18f, 0.45f, 0f, 0.3f, 0.12f, 0.3f, 0.18f);
+
         /// <summary>The green pill with leaves and daisies at its ends (1362 × 434, the owner's sharper picture at full size): Home's Play, "Level N".</summary>
         public static readonly SkinSlice PlayFlowers = new SkinSlice("ui9-play-flowers", 0.2f, 0.45f, 0f, 0.42f, 0.12f, 0.42f, 0.18f);
 

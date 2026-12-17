@@ -1,0 +1,29 @@
+# Home's team ("My Glade")
+
+The owner's mockup of the skins' switching on Home and the four skin takes of 2026-12-17, and how they become the game's
+pictures. The rule they follow is `product/design/Bloomlings-home-heroes-and-animations-v3.md` (Home Pose, 01 Idle,
+02 Special, 03 Joy; Home's schemes; who comes out on the win, §9).
+
+- `source/mockup/Bloomlings_Customize.html`: the owner's mockup (a self-contained page). Its pictures are embedded as WebP;
+  the four skins of the takes' front pictures and the T-shirt with a brush were taken out as PNG into the Decor folder
+  (`team-<take>.png`, `bubble-looks.png`; records in `client/Assets/Bloomlings/Art/Decor/SOURCE.md`). Its positions,
+  colours and flows are the kit's `HomeTeamLineup` and `HomeTeamLook` and the `ui.team.*` tokens.
+- `source/takes/*.mp4`: the owner's takes, one a skin (Sprig's satchel, Bloom's bow, Twig's scarf, Drop's sports headband).
+- `pill_colours.py`: the editor's blue and red buttons, Done's green pill (`Decor/ui9-pill-green.png`) with its face turned
+  blue and red (the owner's word of 2026-12-17: "the same buttons as save, only other colours"):
+  `python3 -I tools/home-team/pill_colours.py <Decor>/ui9-pill-green.png <Decor>/ui9-pill-blue.png <Decor>/ui9-pill-red.png`.
+- `takes.json`: where each take is cut (frame numbers of the source video, from 1), its key colour and scale.
+
+Import (needs ffmpeg and the heroanim tool's `pngjs`: `npm install` in `tools/heroanim`):
+
+    node tools/heroanim/import-hero-video.mjs --config tools/home-team/takes.json [--review]
+
+It writes `playtest/herovideo/team-*.png` (8-bit palette, one palette a take) and the frame table
+`client/Assets/Bloomlings/UI/Design/HomeTeamTakeData.cs`; `--review` writes every sixth keyed frame to
+`content/work/herovideo/review/`. A new skin is a new take and a new entry in `takes.json` and in `HomeTeamCatalog`.
+
+How the cuts were found: each frame's silhouette compared with the first (the Home Pose); a run of frames with the pose's
+silhouette is a still pause. Twig's and Drop's takes go back to the pose between their actions. Sprig's steps aside between
+his Idle and the end, so his Special and Joy are spliced from frames of the same stance (difference under 0.6 of 255).
+Bloom's holds a pose of her own between Special and Joy, so those ends fade 0.35 s (`fadeOut`, `fadeIn`). The jumps of
+Sprig, Bloom and Twig leave the take's top for a few frames; the cut is feathered (`key.feather`).

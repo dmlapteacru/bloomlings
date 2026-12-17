@@ -4,12 +4,21 @@ using Bloomlings.Core.Variants;
 
 namespace Bloomlings.Client.UI.Design
 {
-    /// <summary>What a hero's video look plays: its idle loop and the actions the player picks on Home.</summary>
+    /// <summary>
+    /// What a hero's video look plays: its idle and the actions the player picks on Home. A skin take of the owner's rule of
+    /// 2026-12-17 (product/design/Bloomlings-home-heroes-and-animations-v3.md) holds Idle, Special and Joy, in that order.
+    /// </summary>
     public enum HeroVideoAction
     {
         Idle,
         Jump,
         Heart,
+
+        /// <summary>The skin's own act (02 Special), picked by the player.</summary>
+        Special,
+
+        /// <summary>The hero's joy (03 Joy), picked by the player, and played once on the win screen.</summary>
+        Joy,
     }
 
     /// <summary>
@@ -44,12 +53,23 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public sealed class HeroVideoClip
     {
-        public HeroVideoClip(HeroVideoAction action, int returnAt, HeroVideoFrame[] frames)
+        public HeroVideoClip(HeroVideoAction action, int returnAt, HeroVideoFrame[] frames, float fadeIn = 0f, float fadeOut = 0f)
         {
             Action = action;
             ReturnAt = returnAt;
             Frames = frames;
+            FadeIn = fadeIn;
+            FadeOut = fadeOut;
         }
+
+        /// <summary>
+        /// How long the switch into the clip fades, in seconds, when its first frame is not the look's pose (a take that left
+        /// its pose between two actions); 0: the player's own fade.
+        /// </summary>
+        public float FadeIn { get; }
+
+        /// <summary>How long the switch out of the clip fades when its last frame is not the pose; 0: the player's own fade.</summary>
+        public float FadeOut { get; }
 
         public HeroVideoAction Action { get; }
 
@@ -67,9 +87,10 @@ namespace Bloomlings.Client.UI.Design
     {
         private readonly Dictionary<HeroVideoAction, HeroVideoClip> _clips = new Dictionary<HeroVideoAction, HeroVideoClip>();
 
-        public HeroVideoLook(string id, Family family, int fps, int feet, int height, float center, HeroVideoClip[] clips)
+        public HeroVideoLook(string id, Family family, int fps, int feet, int height, float center, HeroVideoClip[] clips, HeroVideoFrame? pose = null)
         {
             Id = id;
+            Pose = pose;
             Family = family;
             Fps = fps;
             Feet = feet;
@@ -84,6 +105,9 @@ namespace Bloomlings.Client.UI.Design
         }
 
         public string Id { get; }
+
+        /// <summary>The Home Pose's frame (the take's first still frame), which every action starts from and returns to; null for a look with an idle loop.</summary>
+        public HeroVideoFrame? Pose { get; }
 
         public Family Family { get; }
 
