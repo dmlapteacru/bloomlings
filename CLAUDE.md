@@ -622,6 +622,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the x2 button's presses. Settings' dev row "Stats" opens its card (`RoundStatsCard`, `Overlay.RoundStats`, slot
   `ui.stats`): the totals, every attempt newest first a page at a time, Share (the whole CSV through the phone's share sheet,
   `IShareText`, the APK's `ShareText`) and Clear (a second tap within 3 s). Unity does not record them yet.
+- The plan for the mini-games, events and the main game's pace (the owner's v0.1 of 2026-12-18, Russian, "our plans for the
+  future, how the mini-games should work in concept; we will come back to it and carry it out bit by bit"):
+  `product/plans/minigames-events-and-pace-2026-12-18.md` (the four mini-games, ideas 05–24, the big seasonal events, the
+  pace and attention budget, the economy hypotheses deferred until the round statistics are in, the data to collect and the
+  technical split). An idea in its catalogue is not a task until the owner asks for it; its numbers are examples, not
+  balance.
 - The weekly mini-games (the owner, 2026-12-13; `product/plans/minigames-and-hero-rewards-2026-12-13.md`): four in turn,
   Tuesday to Friday. Twig's Slingshot is a playable prototype in the full playtest: Home has one slingshot bubble
   (`ui.home.bubble.minigame`, the owner's `Decor/bubble-slingshot.png`; the owner's word of 2026-12-14) opening Slingshot+
