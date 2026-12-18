@@ -231,6 +231,39 @@ namespace Bloomlings.Client.UI.Design
         public const string DropletBubble = "bubble-droplet";
 
         /// <summary>
+        /// Ladybug Match's pictures (the owner's of 2026-12-18, prepared by <c>tools/ladybug-match/prepare_ladybug.py</c>), in the
+        /// Decor folder: the page's theatre (an opaque JPEG, <see cref="LadybugBackgroundFile"/>), the logo, a card's leaf back,
+        /// cream face and the golden pair's gold face, the leaf (the leaves, and the leaf turning over the board between
+        /// layouts), a found pair's check, the running ladybug, the Home bubble's ladybug with two leaf cards and the sixteen
+        /// pictures under the cards (<see cref="LadybugItemPicture"/>). The drawn stand-ins show while one is missing.
+        /// </summary>
+        public const string LadybugBackground = "ladybug-background";
+
+        public const string LadybugBackgroundFile = LadybugBackground + ".jpg";
+
+        public const string LadybugLogo = "ladybug-logo";
+
+        public const string LadybugCardBack = "ladybug-card-back";
+
+        public const string LadybugCardFront = "ladybug-card-front";
+
+        public const string LadybugCardGold = "ladybug-card-gold";
+
+        public const string LadybugLeaf = "ladybug-leaf";
+
+        public const string LadybugCheck = "ladybug-check";
+
+        public const string LadybugRunner = "ladybug-runner";
+
+        public const string LadybugBubble = "bubble-ladybug";
+
+        public const string LadybugItemPrefix = "ladybug-item-";
+
+        /// <summary>A card's picture: <c>ladybug-item-acorn</c>, <c>ladybug-item-star</c>, …</summary>
+        public static string LadybugItemPicture(Bloomlings.Client.Meta.MiniGames.LadybugItem item) =>
+            LadybugItemPrefix + item.ToString().ToLowerInvariant();
+
+        /// <summary>
         /// Home's team (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>), in the Decor folder: the
         /// Looks bubble's T-shirt with a brush, and each skin's Wardrobe V3 picture, <c>team-&lt;hero&gt;-&lt;skin&gt;</c>
         /// (<see cref="HomeTeamCatalog"/>: the editor's badges and skin cards).
@@ -366,6 +399,16 @@ namespace Bloomlings.Client.UI.Design
             DropletPot => "ui.minigame.droplet.pot",
             DropletPlank => "ui.minigame.droplet.plank",
             DropletBubble => "ui.home.bubble.droplet",
+            LadybugBackground => "ui.minigame.ladybug.ground",
+            LadybugLogo => "ui.minigame.ladybug.logo",
+            LadybugCardBack => "ui.minigame.ladybug.card",
+            LadybugCardFront => "ui.minigame.ladybug.card",
+            LadybugCardGold => "ui.minigame.ladybug.card",
+            LadybugLeaf => "ui.minigame.ladybug.leaf",
+            LadybugCheck => "ui.minigame.ladybug.check",
+            LadybugRunner => "ui.minigame.ladybug.runner",
+            LadybugBubble => "ui.home.bubble.ladybug",
+            _ when picture.StartsWith(LadybugItemPrefix, System.StringComparison.Ordinal) => "ui.minigame.ladybug.item",
             LooksBubble => "ui.home.bubble.looks",
             _ when picture.StartsWith(TeamWardrobePrefix, System.StringComparison.Ordinal) => "ui.team.wardrobe",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",

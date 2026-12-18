@@ -52,6 +52,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Acorn => "minigame:slingshot",
             MiniGameToken.Shovel => "minigame:garden",
             MiniGameToken.Nectar => "minigame:nectar",
+            MiniGameToken.Leaf => "minigame:ladybug",
             _ => "minigame:droplet",
         };
 
@@ -68,6 +69,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Nectar:
                     app.Nectar.Game.AddDrops(count);
+                    break;
+                case MiniGameToken.Leaf:
+                    app.Ladybug.Game.AddLeaves(count);
                     break;
                 default:
                     app.Droplet.Game.AddDrops(count);
@@ -202,7 +206,7 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A mini-game's token: the acorn, the owner's shovel, the nectar bottle, the owner's drop.</summary>
+        /// <summary>A mini-game's token: the acorn, the owner's shovel, the nectar bottle, the owner's drop, the owner's leaf.</summary>
         public static void TokenArt(IPainter p, MiniGameToken token, Box box)
         {
             switch (token)
@@ -215,6 +219,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Nectar:
                     Picture(p, BloomNectarScreen.Bottle, box, C.NectarGlow);
+                    break;
+                case MiniGameToken.Leaf:
+                    LadybugMatchScreen.LeafIcon(p, box);
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

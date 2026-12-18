@@ -749,3 +749,12 @@ stats.share,Share CSV
 stats.share_title,Bloomlings round stats
 stats.clear,Clear
 stats.clear_confirm,Tap again
+minigame.ladybug.title,Ladybug Match
+minigame.ladybug.bubble,Ladybug
+minigame.ladybug.find,Find the pairs · {0} / {1}
+minigame.ladybug.remember,Remember them!
+minigame.ladybug.all_done,All pairs found!
+minigame.ladybug.empty,"No leaves left: win levels to get more"
+minigame.ladybug.explain.pairs,"Turn two *cards* at a time:|find the pairs for ^rewards^"
+minigame.ladybug.explain.golden,"The *golden pair* shows|every card for a moment"
+minigame.ladybug.explain.leaves,"A *miss* costs a ^leaf^,|a pair is free"

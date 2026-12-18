@@ -350,6 +350,28 @@ or card shows its colour alone.
 | L7–L8 | `ui9-pill-blue.png`, `ui9-pill-red.png` | 1024 × 369 | Done's green pill turned blue (Cancel, Swap, a hero's actions) and red (Remove): `tools/home-team/pill_colours.py` | `ui.team.button` |
 | L6 | `playtest/herovideo/team-<take>-NNN.webp` (19 takes) | about 290–420 × 430–520, lossy WebP 85 (alpha lossless) | the nineteen takes' frames (the seven of 2026-12-18 through `tools/home-team/preprocess.py`): each skin's Home Pose and its 01 Idle, 02 Special and 03 Joy, the heroes on Home, in the editor and on the win | `ui.home.team`, `ui.win.team` |
 
+## M. Ladybug Match (the owner's pictures and preview of 2026-12-18)
+
+Ladybug Match's page (catalogue game 05; plan `product/plans/minigames-playtest-02-2026-12-18.md` §3), in the Decor folder
+`client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.Ladybug*`; the kit's `LadybugMatchLook` lays the
+page out, the playtest's `LadybugMatchScreen` draws it). The originals stay in `tools/ladybug-match/source/` (source data,
+never APK assets); `python3 -I tools/ladybug-match/prepare_ladybug.py` writes the derivatives (record
+`client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`). While a file is missing, a drawn
+purple stage, the title on the wooden sign, rounded cards and coloured dots stand in.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| M1 | `ladybug-background.jpg` | 1080 × 2340, JPEG | a theatre: red curtains with tassels over a purple backdrop and a lit stage edge, covering the page | `ui.minigame.ladybug.ground` |
+| M2 | `ladybug-logo.png` | 768 × 310 | "Ladybug Match" with a ladybug and leaves: the page's title | `ui.minigame.ladybug.logo` |
+| M3 | `ladybug-card-back.png` | 384 × 383 | a card face down: a green leaf tile | `ui.minigame.ladybug.card` |
+| M4 | `ladybug-card-front.png` | 384 × 385 | a card face up: a cream tile under its picture | `ui.minigame.ladybug.card` |
+| M5 | `ladybug-card-gold.png` | 384 × 385 | the golden pair's face: a gold tile under the star | `ui.minigame.ladybug.card` |
+| M6 | `ladybug-leaf.png` | 384 × 405 | a leaf: the attempts' icon on the leaves' card, the bubbles' token, and the big leaf turning over the board between layouts | `ui.minigame.ladybug.leaf` |
+| M7 | `ladybug-check.png` | 192 × 194 | a green check at a found pair's corner | `ui.minigame.ladybug.check` |
+| M8 | `ladybug-runner.png` | 320 × 280 | the ladybug running: the passage's run along the board's top edge to the dew drop | `ui.minigame.ladybug.runner` |
+| M9 | `bubble-ladybug.png` | 491 × 426 | a ladybug flying before two leaf cards: Home's Ladybug bubble | `ui.home.bubble.ladybug` |
+| M10 | `ladybug-item-*.png` (16) | 256 × 256 each | the cards' pictures: acorn, apple, bee, blueberries, butterfly, caterpillar, cherries, daisy, ladybug, lemon, mushroom, snail, star (the golden pair), strawberry, sunflower, tulip | `ui.minigame.ladybug.item` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

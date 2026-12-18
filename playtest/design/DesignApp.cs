@@ -115,6 +115,12 @@ namespace Bloomlings.Playtest.Design
         MiniGameDroplet,
 
         /// <summary>
+        /// Ladybug Match (<see cref="LadybugMatchScreen"/>; the owner's pictures and preview of 2026-12-18): turn the leaf cards
+        /// two at a time to find the pairs; opened from its Home bubble.
+        /// </summary>
+        MiniGameLadybug,
+
+        /// <summary>
         /// Home's team editor, "My Glade" (<see cref="HomeTeamScreen"/>; the owner's mockup of 2026-12-17): everything leaves
         /// Home but the garden and the heroes; opened from the Looks bubble, a hero's card or a long press on a hero.
         /// </summary>
@@ -560,6 +566,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameGarden)
             || IsOpen(Overlay.MiniGameNectar)
             || IsOpen(Overlay.MiniGameDroplet)
+            || IsOpen(Overlay.MiniGameLadybug)
             || IsOpen(Overlay.HomeTeam)
             || IsOpen(Overlay.HeartWeek)
             || IsOpen(Overlay.Explainer)
@@ -582,7 +589,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1502,6 +1509,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Opens Droplet Drop's page from its Home bubble.</summary>
         public void OpenDroplet() => OpenOverlay(Overlay.MiniGameDroplet);
 
+        /// <summary>Ladybug Match (the owner's pictures and preview of 2026-12-18): its game in memory, played on its page.</summary>
+        public LadybugMatchSession Ladybug { get; } = new LadybugMatchSession();
+
+        /// <summary>Opens Ladybug Match's page from its Home bubble.</summary>
+        public void OpenLadybug() => OpenOverlay(Overlay.MiniGameLadybug);
+
         /// <summary>Home's team (the owner's mockup of 2026-12-17): who stands on Home in which skin, kept in the data folder.</summary>
         public HomeTeamSession Team { get; }
 
@@ -1977,7 +1990,7 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.HomeTeam && !underExplainer) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.HomeTeam && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -2035,6 +2048,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameDroplet:
                         DropletDropScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.MiniGameLadybug:
+                        LadybugMatchScreen.Draw(p, this, since);
                         break;
                     case Overlay.HomeTeam:
                         HomeTeamScreen.Draw(p, this, since);

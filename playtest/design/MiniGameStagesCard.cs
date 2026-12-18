@@ -13,6 +13,7 @@ namespace Bloomlings.Playtest.Design
         Garden,
         Nectar,
         Droplet,
+        Ladybug,
     }
 
     /// <summary>
@@ -41,6 +42,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameKind.Garden => new MiniGameStagesView("minigame.garden.title", app.Garden.Checkpoints, SprigGardenScreen.Reached(app.Garden)),
             MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", app.Nectar.Checkpoints, BloomNectarScreen.Reached(app.Nectar, now)),
             MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", app.Droplet.Checkpoints, DropletDropScreen.Reached(app.Droplet, now)),
+            MiniGameKind.Ladybug => new MiniGameStagesView("minigame.ladybug.title", app.Ladybug.Checkpoints, LadybugMatchScreen.Reached(app.Ladybug)),
             _ => new MiniGameStagesView("minigame.slingshot_physics.title", app.SlingshotPhysics.Checkpoints, SlingshotPhysicsScreen.Reached(app.SlingshotPhysics)),
         };
 

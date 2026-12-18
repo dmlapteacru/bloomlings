@@ -720,6 +720,10 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:droplet", PlaytestText.T("minigame.droplet.bubble"), OwnerPictures.DropletBubble, "ui.home.bubble.droplet",
                 app.OpenDroplet, false, false, left++));
 
+            // Ladybug Match (the owner's pictures of 2026-12-18): under the drip, the owner's ladybug with two leaf cards.
+            list.Add(new Bubble("minigame:ladybug", PlaytestText.T("minigame.ladybug.bubble"), OwnerPictures.LadybugBubble, "ui.home.bubble.ladybug",
+                app.OpenLadybug, false, false, left++));
+
             // The mockup of 2026-12-14: the Daily Challenge under the slingshot at the left, No Ads at the right's top.
             if (mock && look.DailyChallenge)
             {

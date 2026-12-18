@@ -17,12 +17,15 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Droplet Drop: a drop a fall.</summary>
         Drop,
+
+        /// <summary>Ladybug Match: a leaf a missed attempt (a pair is free).</summary>
+        Leaf,
     }
 
     /// <summary>
     /// What a won level gives the weekly mini-games (plan <c>product/plans/minigames-and-hero-rewards-2026-12-13.md</c> §1.1:
     /// "each won level gives the mini-game's tokens: Normal +1, Hard +2, Super Hard +3"; tokens are never sold and never given
-    /// for an ad). The prototype has all four mini-games open at once, so a win gives each of them its tokens
+    /// for an ad). The prototype has every mini-game open at once, so a win gives each of them its tokens
     /// (<see cref="Prototype"/>); the plan's week has one. Engine-free.
     /// </summary>
     public static class MiniGameTokens
@@ -35,7 +38,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _ => 1,
         };
 
-        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all four).</summary>
-        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop };
+        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all five since Ladybug Match of 2026-12-18).</summary>
+        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf };
     }
 }
