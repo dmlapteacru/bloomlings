@@ -178,47 +178,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>When the passage is over: the curtains open, the cards taking taps.</summary>
         public const float PassageSeconds = OpenAt + OpenSeconds;
 
-        /// <summary>A curtain's width as a share of the page's (the demo's 50.1852 %: the two overlap a little at the middle).</summary>
-        public const float DoorShare = 0.501852f;
+        /// <summary>A curtain's width as a share of the page's (<see cref="MiniGameDoors.DoorShare"/>).</summary>
+        public const float DoorShare = MiniGameDoors.DoorShare;
 
         /// <summary>The demo's easing, cubic-bezier(.42, 0, .22, 1): slow off, quick through, settling.</summary>
-        public static float Ease(float x)
-        {
-            if (x <= 0f)
-            {
-                return 0f;
-            }
-
-            if (x >= 1f)
-            {
-                return 1f;
-            }
-
-            // Solve the curve's x(s) = x for its parameter by bisection, then read its y(s).
-            const float x1 = 0.42f, y1 = 0f, x2 = 0.22f, y2 = 1f;
-            float lo = 0f, hi = 1f, s = x;
-            for (int i = 0; i < 24; i++)
-            {
-                s = (lo + hi) / 2f;
-                float bx = Bezier(s, x1, x2);
-                if (bx < x)
-                {
-                    lo = s;
-                }
-                else
-                {
-                    hi = s;
-                }
-            }
-
-            return Bezier(s, y1, y2);
-        }
-
-        private static float Bezier(float s, float a, float b)
-        {
-            float r = 1f - s;
-            return (3f * r * r * s * a) + (3f * r * s * s * b) + (s * s * s);
-        }
+        public static float Ease(float x) => MiniGameDoors.Bezier(x, 0.42f, 0f, 0.22f, 1f);
 
         /// <summary>How closed the curtains are at <paramref name="t"/> into the passage: 0 open, 1 closed.</summary>
         public static float Curtain(float t)
@@ -236,13 +200,8 @@ namespace Bloomlings.Client.UI.Design
             return t < OpenAt ? 1f : 1f - Ease((t - OpenAt) / OpenSeconds);
         }
 
-        /// <summary>The two curtains' boxes over <paramref name="screen"/> when <paramref name="closed"/> (each slides out past its own side, the demo's 101 %).</summary>
-        public static (Box Left, Box Right) Doors(Box screen, float closed)
-        {
-            float w = screen.Width * DoorShare, shift = (1f - closed) * w * 1.01f;
-            return (new Box(screen.Left - shift, screen.Top, screen.Left + w - shift, screen.Bottom),
-                new Box(screen.Right - w + shift, screen.Top, screen.Right + shift, screen.Bottom));
-        }
+        /// <summary>The two curtains' boxes over <paramref name="screen"/> when <paramref name="closed"/> (<see cref="MiniGameDoors.Boxes"/>).</summary>
+        public static (Box Left, Box Right) Doors(Box screen, float closed) => MiniGameDoors.Boxes(screen, closed);
 
         /// <summary>The scene's card on the closed curtains at <paramref name="t"/>: its alpha and scale (the demo's .7 to 1 in 0.18 s, the same back before they open).</summary>
         public static (float Alpha, float Scale) Prize(float t)

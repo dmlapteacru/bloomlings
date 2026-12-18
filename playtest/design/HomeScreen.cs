@@ -749,6 +749,11 @@ namespace Bloomlings.Playtest.Design
                     app.OpenDailyReward, app.Meta.DailyReward.CanClaim, true, right++, Alternate: HomePromo.DailyBook));
             }
 
+            // Lucky Mushrooms (the owner's pictures of 2026-12-18): at the right under the Daily Reward (the left column is full),
+            // the owner's mushroom with a snail and coins.
+            list.Add(new Bubble("minigame:lucky", PlaytestText.T("minigame.lucky.bubble"), OwnerPictures.LuckyBubble, "ui.home.bubble.lucky",
+                app.OpenLucky, false, true, right++));
+
             // Home's team (the owner's mockup of 2026-12-17: "a button on the screen at the bottom right over the menu, a brush, in a
             // bubble"): the Looks bubble at the right column's bottom opens "My Glade", calling (hopping) until it was opened once
             // (the mockup's first-time tip); the menu's Wardrobe place stays as it is. It is added last, at the bottom row.

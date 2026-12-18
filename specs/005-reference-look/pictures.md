@@ -373,6 +373,28 @@ purple stage, the title on the wooden sign, rounded cards, plain red curtains an
 | M9 | `bubble-ladybug.png` | 491 × 426 | a ladybug flying before two leaf cards: Home's Ladybug bubble | `ui.home.bubble.ladybug` |
 | M10 | `ladybug-item-*.png` (16) | 256 × 256 each | the cards' pictures: acorn, apple, bee, blueberries, butterfly, caterpillar, cherries, daisy, ladybug, lemon, mushroom, snail, star (the golden pair), strawberry, sunflower, tulip | `ui.minigame.ladybug.item` |
 
+## O. Lucky Mushrooms (the owner's pictures and preview of 2026-12-18)
+
+Lucky Mushrooms' page (catalogue game 09; plan `product/plans/minigames-playtest-02-2026-12-18.md` §3), in the Decor folder
+`client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.Lucky*`; the kit's `LuckyMushroomsLook` lays the
+page out, the playtest's `LuckyMushroomsScreen` draws it). The originals stay in `tools/lucky-mushrooms/source/` (source data,
+never APK assets); `python3 -I tools/lucky-mushrooms/prepare_lucky.py` writes the derivatives (record
+`client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`). While a file is missing, a drawn
+teal glow, plain purple walls, the title on the wooden sign and coloured discs stand in.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| O1 | `lucky-background.jpg` | 1080 × 2340, JPEG | a cave: a teal glow between purple rock walls with crystals, covering the page | `ui.minigame.lucky.ground` |
+| O2 | `lucky-wall-left.jpg`, `lucky-wall-right.jpg` | 542 × 2340 each, JPEG | the two rock walls with crystals: between glades they close over the whole page from its sides, show the next glade's sign and open on it | `ui.minigame.lucky.wall` |
+| O3 | `lucky-logo.png` | 768 × 256 | "Lucky Mushrooms" on a wooden sign with three toadstools: the page's title | `ui.minigame.lucky.logo` |
+| O4 | `lucky-base.png`, `lucky-mushroom.png` | 384 × 170, 384 × 380 | a mushroom's mossy stone and the closed mushroom standing on it | `ui.minigame.lucky.mushroom` |
+| O5 | `lucky-coins.png`, `lucky-crystals.png`, `lucky-snail.png` | 384 × 317, 320 × 378, 384 × 324 | the finds: coins with +N, crystals with their factor (×2, ×3, ×5), the snail | `ui.minigame.lucky.find` |
+| O6 | `lucky-coin.png` | 192 × 192 | a coin: the saved coins' pill and the coins flying into it | `ui.minigame.lucky.saved` |
+| O7 | `lucky-ticket.png` | 256 × 228 | a basket with a handle: the baskets' pill, the entry on the button and the sign, the bubbles' token | `ui.minigame.lucky.ticket` |
+| O8 | `lucky-basket.png`, `lucky-plate.png` | 1024 × 248, 640 × 169 | the long basket holding the finds, and the cream plate of what it holds (also the walls' sign, stretched by its middle) | `ui.minigame.lucky.basket` |
+| O9 | `lucky-twig-idle.png`, `lucky-twig-joy.png`, `lucky-twig-sad.png` | 320 × 413 | Twig's head over the basket: calm, laughing once saved, sad once lost | `ui.minigame.lucky.twig` |
+| O10 | `bubble-lucky.png` | 445 × 488 | a red mushroom with a snail and two coins on a mossy stone: Home's Mushrooms bubble | `ui.home.bubble.lucky` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

@@ -764,3 +764,27 @@ minigame.ladybug.bravo,Bravo!
 minigame.ladybug.grand,You won the grand prize!
 minigame.ladybug.next_reward,Next reward
 minigame.ladybug.grand_prize,Grand prize
+minigame.lucky.title,Lucky Mushrooms
+minigame.lucky.bubble,Mushrooms
+minigame.lucky.glade,Glade {0}
+minigame.lucky.risk,{0} in {1}
+minigame.lucky.snail,Snail!
+minigame.lucky.safe,Saved
+minigame.lucky.open,Open the glade
+minigame.lucky.pick,Pick a mushroom
+minigame.lucky.take,Take {0}
+minigame.lucky.take_basket,Take the basket
+minigame.lucky.next,Next glade
+minigame.lucky.in_basket,In the basket · {0}
+minigame.lucky.saved,Saved +{0}
+minigame.lucky.lost,Lost {0}
+minigame.lucky.plus,+{0}
+minigame.lucky.empty,"No baskets left: win levels to get more"
+minigame.lucky.mushrooms,{0} mushrooms
+minigame.lucky.snails,{0} snails
+minigame.lucky.snails_one,1 snail
+minigame.lucky.entry,Entry
+minigame.lucky.explain.risk,"*Snails* hide under the mushrooms:|one comes out, the basket is ^lost^"
+minigame.lucky.explain.baskets,"One *basket* opens a glade,|its mushrooms are free"
+minigame.lucky.explain.crystal,"A *crystal* multiplies|the basket's coins"
+minigame.lucky.explain.take,"*Take* the basket|to keep its finds ^safe^"

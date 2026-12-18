@@ -53,6 +53,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Shovel => "minigame:garden",
             MiniGameToken.Nectar => "minigame:nectar",
             MiniGameToken.Leaf => "minigame:ladybug",
+            MiniGameToken.Basket => "minigame:lucky",
             _ => "minigame:droplet",
         };
 
@@ -72,6 +73,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Leaf:
                     app.Ladybug.Game.AddLeaves(count);
+                    break;
+                case MiniGameToken.Basket:
+                    app.Lucky.Game.AddBaskets(count);
                     break;
                 default:
                     app.Droplet.Game.AddDrops(count);
@@ -222,6 +226,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Leaf:
                     LadybugMatchScreen.LeafIcon(p, box);
+                    break;
+                case MiniGameToken.Basket:
+                    LuckyMushroomsScreen.TicketIcon(p, box);
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

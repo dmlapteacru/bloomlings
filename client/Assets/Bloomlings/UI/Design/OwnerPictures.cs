@@ -273,6 +273,53 @@ namespace Bloomlings.Client.UI.Design
             LadybugItemPrefix + item.ToString().ToLowerInvariant();
 
         /// <summary>
+        /// Lucky Mushrooms' pictures (the owner's of 2026-12-18, prepared by <c>tools/lucky-mushrooms/prepare_lucky.py</c>), in the
+        /// Decor folder: the page's cave and the two rock walls closing between glades (opaque JPEGs), the logo, a mushroom's mossy
+        /// stone, the closed mushroom, the finds (coins, the snail, the crystals of a multiplier), the coin of the saved coins, the
+        /// long basket holding the loot, the basket of the entry, the plate of what the basket holds, Twig's head calm, laughing
+        /// and sad, and Home's bubble. The drawn stand-ins show while one is missing.
+        /// </summary>
+        public const string LuckyBackground = "lucky-background";
+
+        public const string LuckyBackgroundFile = LuckyBackground + ".jpg";
+
+        public const string LuckyWallLeft = "lucky-wall-left";
+
+        public const string LuckyWallLeftFile = LuckyWallLeft + ".jpg";
+
+        public const string LuckyWallRight = "lucky-wall-right";
+
+        public const string LuckyWallRightFile = LuckyWallRight + ".jpg";
+
+        public const string LuckyLogo = "lucky-logo";
+
+        public const string LuckyBase = "lucky-base";
+
+        public const string LuckyMushroom = "lucky-mushroom";
+
+        public const string LuckyCoins = "lucky-coins";
+
+        public const string LuckyCoin = "lucky-coin";
+
+        public const string LuckySnail = "lucky-snail";
+
+        public const string LuckyCrystals = "lucky-crystals";
+
+        public const string LuckyBasket = "lucky-basket";
+
+        public const string LuckyTicket = "lucky-ticket";
+
+        public const string LuckyPlate = "lucky-plate";
+
+        public const string LuckyTwigIdle = "lucky-twig-idle";
+
+        public const string LuckyTwigJoy = "lucky-twig-joy";
+
+        public const string LuckyTwigSad = "lucky-twig-sad";
+
+        public const string LuckyBubble = "bubble-lucky";
+
+        /// <summary>
         /// Home's team (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>), in the Decor folder: the
         /// Looks bubble's T-shirt with a brush, and each skin's Wardrobe V3 picture, <c>team-&lt;hero&gt;-&lt;skin&gt;</c>
         /// (<see cref="HomeTeamCatalog"/>: the editor's badges and skin cards).
@@ -420,6 +467,23 @@ namespace Bloomlings.Client.UI.Design
             LadybugCurtainRight => "ui.minigame.ladybug.curtain",
             LadybugBubble => "ui.home.bubble.ladybug",
             _ when picture.StartsWith(LadybugItemPrefix, System.StringComparison.Ordinal) => "ui.minigame.ladybug.item",
+            LuckyBackground => "ui.minigame.lucky.ground",
+            LuckyWallLeft => "ui.minigame.lucky.wall",
+            LuckyWallRight => "ui.minigame.lucky.wall",
+            LuckyLogo => "ui.minigame.lucky.logo",
+            LuckyBase => "ui.minigame.lucky.mushroom",
+            LuckyMushroom => "ui.minigame.lucky.mushroom",
+            LuckyCoins => "ui.minigame.lucky.find",
+            LuckySnail => "ui.minigame.lucky.find",
+            LuckyCrystals => "ui.minigame.lucky.find",
+            LuckyCoin => "ui.minigame.lucky.saved",
+            LuckyBasket => "ui.minigame.lucky.basket",
+            LuckyPlate => "ui.minigame.lucky.basket",
+            LuckyTicket => "ui.minigame.lucky.ticket",
+            LuckyTwigIdle => "ui.minigame.lucky.twig",
+            LuckyTwigJoy => "ui.minigame.lucky.twig",
+            LuckyTwigSad => "ui.minigame.lucky.twig",
+            LuckyBubble => "ui.home.bubble.lucky",
             LooksBubble => "ui.home.bubble.looks",
             _ when picture.StartsWith(TeamWardrobePrefix, System.StringComparison.Ordinal) => "ui.team.wardrobe",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",
