@@ -726,3 +726,26 @@ dev.bubbles.pitch,Row spacing
 dev.bubbles.column,Column from edge
 dev.bubbles.top,Top gap
 dev.bubbles.floor,Lowest edge
+dev.stats,Stats
+stats.title,Round stats
+stats.summary,Attempts {0} · levels won {1} · time {2}
+stats.summary_more,Won on the first try {0} of {1} · boosters {2} · x2 in {3}
+stats.empty,No rounds played yet
+stats.level_main,L{0}
+stats.level_heartweek,Heart Week {0}
+stats.level_event,Event {0}
+stats.class_normal,Normal
+stats.outcome_won,Won
+stats.outcome_restart,Restarted
+stats.outcome_left,Left
+stats.outcome_closed,App closed
+stats.row_play,{0} · try {1} · play {2} · taps {3} · jams {4}
+stats.booster,{0} ×{1}
+stats.no_boosters,No boosters
+stats.x2_on,x2 {0}
+stats.x2_off,x2 off
+stats.page,{0} / {1}
+stats.share,Share CSV
+stats.share_title,Bloomlings round stats
+stats.clear,Clear
+stats.clear_confirm,Tap again

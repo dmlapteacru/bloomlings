@@ -44,6 +44,7 @@ namespace Bloomlings.Playtest.Droid
                 return networkAvailable;
             };
             _app.TextPrompt = new TextPrompt(context, this);
+            _app.ShareText = new ShareText(context);
             sound.Enabled = _app.Meta.Save.Settings.Sfx;
             // A lawn rendered on a worker thread asks for the frame that shows it.
             _painter.Redraw = PostInvalidate;

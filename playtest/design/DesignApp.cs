@@ -51,6 +51,9 @@ namespace Bloomlings.Playtest.Design
         Pause,
         Settings,
         PrivacyPolicy,
+
+        /// <summary>The round statistics' card (Settings' dev row "Stats", the owner's word of 2026-12-18).</summary>
+        RoundStats,
         Account,
         CompetitionRules,
         DailyReward,
@@ -145,6 +148,12 @@ namespace Bloomlings.Playtest.Design
         void Ask(string title, string text, int maxLength, Action<string> done);
     }
 
+    /// <summary>The phone's share sheet for a text (the round statistics' CSV; the APK's, absent in the preview).</summary>
+    public interface IShareText
+    {
+        void Share(string title, string text);
+    }
+
     /// <summary>
     /// The full playtest in the design board's look (spec 002 FR-003):
     /// <list type="bullet">
@@ -218,6 +227,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The last win's rewards being handed out on Home (<see cref="HomeAfterWin"/>), or null.</summary>
         public HomeReward? HomeReward { get; private set; }
 
+        /// <summary>Every attempt at a round level, kept in the data folder (the owner's word of 2026-12-18; Settings' dev row "Stats").</summary>
+        public RoundStatsHost Stats { get; }
+
         private readonly string _dataFolder;
 
         /// <summary>The Scene Album's picture → level map of this build's round levels (spec 007).</summary>
@@ -239,6 +251,7 @@ namespace Bloomlings.Playtest.Design
         public DesignApp(string dataFolder, ContentSet content, ISoundOut sound, bool showSplash = true, IAccountPanelGateway? accountGateway = null, OnlineEconomyClient? serverEconomy = null, bool activateServerEconomy = false, IRoundLevelSource? rounds = null, IReadOnlyList<EventPack>? events = null, AlbumCatalog? album = null, EventPack? heartWeek = null)
         {
             _dataFolder = dataFolder;
+            Stats = new RoundStatsHost(dataFolder);
             Team = new HomeTeamSession(dataFolder);
             Content = content;
             Rounds = rounds;
@@ -400,6 +413,15 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The host's text entry for the profile's name; none in a host without one (the name then stays).</summary>
         public ITextPrompt? TextPrompt { get; set; }
 
+        /// <summary>The phone's share sheet (the round statistics' Share), or null where there is none.</summary>
+        public IShareText? ShareText { get; set; }
+
+        /// <summary>The round statistics card's page.</summary>
+        public int StatsPage { get; set; }
+
+        /// <summary>When the statistics card's Clear was tapped once (a second tap within 3 s clears).</summary>
+        public float StatsClearAt { get; set; } = float.NegativeInfinity;
+
         /// <summary>The open edit card's state (spec 005 FR-037), made when the card opens.</summary>
         public ProfileEditor? ProfileEditor { get; private set; }
 
@@ -536,6 +558,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.HeartWeek)
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
+            || (IsOpen(Overlay.RoundStats) && Now - StatsClearAt < RoundStatsCard.ClearSeconds + 0.1f)
             || OnlineRoutines.HasWork
             || IsOpen(Overlay.Purchase)
             || (IsOpen(Overlay.Account) && Account.Busy)
@@ -1878,6 +1901,9 @@ namespace Bloomlings.Playtest.Design
                 HomeReward = null;
             }
 
+            // The round statistics follow the level's screen (an attempt's start, its end, the checkpoint).
+            Stats.Observe(this);
+
             if (warmer != null && Screen == Screen.Level && Level != null && !_levelPrepared)
             {
                 warmer.Warm(() => Level.Draw(p));
@@ -1962,6 +1988,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.PrivacyPolicy:
                         MenuCards.PrivacyPolicy(p,this,since);
+                        break;
+                    case Overlay.RoundStats:
+                        RoundStatsCard.Draw(p, this, since);
                         break;
                     case Overlay.DailyReward:
                         MetaCards.DailyReward(p, this, since);

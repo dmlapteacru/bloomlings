@@ -164,7 +164,7 @@ namespace Bloomlings.Playtest.Design
         }
         private static void DevRow(IPainter p, DesignApp app, Box row)
         {
-            string[] labels = { "−1", "+1", "+10", PlaytestText.T("round.jump.dev"), "Reset", PlaytestText.T("dev.bubbles") };
+            string[] labels = { "−1", "+1", "+10", PlaytestText.T("round.jump.dev"), "Reset", PlaytestText.T("dev.bubbles"), PlaytestText.T("dev.stats") };
             Action[] actions =
             {
                 () => app.Meta.StepBack(),
@@ -173,6 +173,7 @@ namespace Bloomlings.Playtest.Design
                 app.AskJumpToLevel,
                 app.ResetProfile,
                 () => { app.BubbleTuner = true; BubbleTuner.Folded = false; app.GoHome(); },
+                () => { app.StatsPage = 0; app.OpenOverlay(Overlay.RoundStats); },
             };
             string caption = "Level " + app.Meta.CurrentLevel.ToString(System.Globalization.CultureInfo.InvariantCulture);
             float label = p.MeasureText(caption, T.Caption) + (row.Height * 0.2f);
@@ -185,10 +186,12 @@ namespace Bloomlings.Playtest.Design
                 Kit.RaisedRow(p, pill, pill.Height / 2f);
                 p.Text(labels[i], pill.CenterX, pill.CenterY - (pill.Height * 0.03f), T.ButtonSecondary, C.InkBrown, pill.Width * 0.86f, 0.8f, TextLook.Plain(C.InkBrown));
                 Action action = actions[i];
+                bool stays = i == actions.Length - 1;
                 p.Hit(cells[i], () =>
                 {
                     action();
-                    if (app.Screen == Screen.Level || app.Screen == Screen.RoundLevel)
+                    // The statistics card opens over the level (going Home would end the attempt).
+                    if (!stays && (app.Screen == Screen.Level || app.Screen == Screen.RoundLevel))
                     {
                         app.GoHome();
                     }

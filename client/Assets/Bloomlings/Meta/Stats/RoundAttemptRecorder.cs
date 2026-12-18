@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Generic;
+using Bloomlings.Core.Rounds;
+
+namespace Bloomlings.Client.Meta.Stats
+{
+    /// <summary>What a level's screen shows at a frame, for <see cref="RoundAttemptRecorder.Frame"/>.</summary>
+    public readonly struct RoundFrame
+    {
+        public RoundFrame(bool paused, bool intro, bool x2, bool auto, bool blocked, bool won)
+        {
+            Paused = paused;
+            Intro = intro;
+            X2 = x2;
+            Auto = auto;
+            Blocked = blocked;
+            Won = won;
+        }
+
+        /// <summary>A card is open over the level (pause, Settings).</summary>
+        public bool Paused { get; }
+
+        /// <summary>The level's introduction card or a guided spotlight shows.</summary>
+        public bool Intro { get; }
+
+        /// <summary>The player's x2 is on (not the automatic tail's).</summary>
+        public bool X2 { get; }
+
+        /// <summary>The automatic tail plays the rest.</summary>
+        public bool Auto { get; }
+
+        /// <summary>The places jammed, or no pod can be tapped.</summary>
+        public bool Blocked { get; }
+
+        /// <summary>The rules decided the win.</summary>
+        public bool Won { get; }
+    }
+
+    /// <summary>
+    /// Records one attempt at a level frame by frame on the app's clock (engine-free; the hosts feed it): the times paused,
+    /// introduced, at x2 and under the automatic tail, the jams, and from the commands given the taps, the boosters by kind,
+    /// the bridges and the channel's exits with the first tap's and the last command's times.
+    /// </summary>
+    public sealed class RoundAttemptRecorder
+    {
+        private readonly float _start;
+        private float _last;
+        private bool _blocked;
+        private int _inputs;
+
+        public RoundAttemptRecorder(RoundAttempt attempt, float now)
+        {
+            Attempt = attempt ?? throw new ArgumentNullException(nameof(attempt));
+            _start = now;
+            _last = now;
+        }
+
+        /// <summary>The attempt so far (its <see cref="RoundAttempt.Seconds"/> as of the last frame).</summary>
+        public RoundAttempt Attempt { get; }
+
+        /// <summary>A frame at <paramref name="now"/>: the time since the last frame goes where the frame says.</summary>
+        public void Frame(float now, RoundFrame frame)
+        {
+            float dt = Math.Max(0f, now - _last);
+            _last = Math.Max(_last, now);
+            Attempt.Seconds = Math.Max(0f, _last - _start);
+            if (frame.Paused)
+            {
+                Attempt.PausedSeconds += dt;
+            }
+            else if (frame.Intro)
+            {
+                Attempt.IntroSeconds += dt;
+            }
+            else if (frame.Auto)
+            {
+                Attempt.AutoSeconds += dt;
+            }
+            else if (frame.X2 && !frame.Won)
+            {
+                Attempt.X2Seconds += dt;
+            }
+
+            if (frame.Blocked && !_blocked)
+            {
+                Attempt.Jams++;
+            }
+
+            _blocked = frame.Blocked;
+            if (frame.Won && !Attempt.WonSeconds.HasValue)
+            {
+                Attempt.WonSeconds = Attempt.Seconds;
+            }
+        }
+
+        /// <summary>The commands given so far in this attempt (a restart starts a new attempt and a new list).</summary>
+        public void Inputs(IReadOnlyList<RoundInput> inputs, float now)
+        {
+            if (inputs.Count == _inputs)
+            {
+                return;
+            }
+
+            double at = Math.Max(0f, now - _start);
+            int taps = 0, extra = 0, ret = 0, shuffle = 0, burst = 0, bridges = 0, channel = 0;
+            foreach (RoundInput input in inputs)
+            {
+                switch (input.Type)
+                {
+                    case RoundInputType.Tap: taps++; break;
+                    case RoundInputType.ExtraSlot: extra++; break;
+                    case RoundInputType.Return: ret++; break;
+                    case RoundInputType.Shuffle: shuffle++; break;
+                    case RoundInputType.BloomBurst: burst++; break;
+                    case RoundInputType.Bridge: bridges++; break;
+                    case RoundInputType.Channel: channel++; break;
+                }
+            }
+
+            if (taps > 0 && !Attempt.FirstTapSeconds.HasValue)
+            {
+                Attempt.FirstTapSeconds = at;
+            }
+
+            if (inputs.Count > _inputs)
+            {
+                Attempt.LastInputSeconds = at;
+            }
+
+            _inputs = inputs.Count;
+            Attempt.Taps = taps;
+            Attempt.ExtraSlot = extra;
+            Attempt.Return = ret;
+            Attempt.Shuffle = shuffle;
+            Attempt.BloomBurst = burst;
+            Attempt.Bridges = bridges;
+            Attempt.Channel = channel;
+        }
+
+        /// <summary>The x2 button was pressed.</summary>
+        public void X2Toggled() => Attempt.X2Toggles++;
+
+        /// <summary>Ends the attempt: its outcome, the guided demos' free uses and whether the jam's rescue was used.</summary>
+        public RoundAttempt End(RoundOutcome outcome, int demoBoosters, bool rescue)
+        {
+            Attempt.Outcome = outcome;
+            Attempt.DemoBoosters = Math.Max(0, demoBoosters);
+            Attempt.Rescue = rescue;
+            return Attempt;
+        }
+    }
+}

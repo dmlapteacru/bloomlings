@@ -58,6 +58,7 @@
     <Compile Include="../../client/Assets/Bloomlings/Meta/DailyReward/DailyRewardService.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/DailyReward/BoosterUsage.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/*.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/Stats/*.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/Collection/CollectionService.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/Album/*.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/Profile/*.cs" />
