@@ -101,6 +101,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The badge's box: <see cref="BadgeShare"/> of the side, at the avatar's lower left.</summary>
         public static Box Badge(Box avatar) => Square(avatar, Side(avatar) * BadgeShare, -Side(avatar) * BadgeShare, Side(avatar) * BadgeShare);
 
+        /// <summary>The badge at the frame's lower right, its middle on the frame's right edge (Edit profile's preview, the owner's mockup of 2026-12-18).</summary>
+        public static Box BadgeCorner(Box avatar) => Square(avatar, Side(avatar) * 0.46f, Side(avatar) * 0.58f, Side(avatar) * 0.44f);
+
         /// <summary>The leaderboard marker's box: <see cref="MarkerShare"/> of the side, at the avatar's upper right.</summary>
         public static Box Marker(Box avatar) => Square(avatar, Side(avatar) * MarkerShare, Side(avatar) * MarkerShare, -Side(avatar) * MarkerShare);
 

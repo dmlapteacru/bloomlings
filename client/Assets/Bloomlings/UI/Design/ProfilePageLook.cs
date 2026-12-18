@@ -22,14 +22,21 @@ namespace Bloomlings.Client.UI.Design
         IReadOnlyList<Box> Tiles,
         Box Note);
 
-    /// <summary>Edit profile as a popup over the profile page (<see cref="ProfilePageLook.Edit"/>), inside the popup card's body.</summary>
-    public sealed record ProfileEditPopupRegions(Box Body, Box Summary, Box Preview, Box Name, Box Level, Box Tabs, Box Well, Box Grid, Box Button)
+    /// <summary>
+    /// Edit profile as a popup over the profile page (<see cref="ProfilePageLook.Edit"/>), laid out on the popup's card as the
+    /// mockup's: its title sign on the card's top edge, the close inside its top-right corner, the avatar with the name and the
+    /// Level pill, the tabs, the well with the grid and Save.
+    /// </summary>
+    public sealed record ProfileEditPopupRegions(Box Card, Box Body, Box Sign, Box Close, Box Preview, Box Name, Box Level, Box Tabs, Box Well, Box Grid, Box FrameGrid, Box Bar, Box Button)
     {
         /// <summary>The name tab's card in the well: the prompt, the field and the hint.</summary>
         public Box NamePrompt => ProfilePageLook.In(Well, 0.06f, 0.10f, 0.94f, 0.26f);
         public Box NameField => ProfilePageLook.In(Well, 0.06f, 0.32f, 0.94f, 0.56f);
         public Box NameHint => ProfilePageLook.In(Well, 0.06f, 0.62f, 0.94f, 0.80f);
         public Box Note => Box.FromCenter(Grid.CenterX, Grid.CenterY, Grid.Width * 0.9f, Grid.Height * 0.16f);
+
+        /// <summary>The grid of a tab with <paramref name="columns"/> to a row: the framed avatars' own, with more room round them.</summary>
+        public Box GridOf(int columns) => columns == 3 ? FrameGrid : Grid;
     }
 
     /// <summary>
@@ -51,34 +58,67 @@ namespace Bloomlings.Client.UI.Design
         public static readonly TypeStyle ItemType = new TypeStyle("type.shop.page_item", 42, true, false, 0, 16);
         public static readonly TypeStyle ProgressType = new TypeStyle("type.shop.page_progress", 34, true, false, 0, 16);
         public static readonly TypeStyle NoteType = new TypeStyle("type.shop.page_note", 40, true, false, 0, 16);
+        /// <summary>Edit profile's Save (or Buy for N), as big as the mockup's.</summary>
+        public static readonly TypeStyle SaveType = new TypeStyle("type.shop.page_save", 76, true, false, 0, 24);
 
-        /// <summary>The share of an achievement card's height over its width (the mockup's 1.18), and the least it may squeeze to on a short phone.</summary>
-        public const float TileAspect = 1.18f, TileAspectMin = 1.0f;
+        /// <summary>An achievement card's height over its width (the mockup's 1.18), and the least it may squeeze to on a short phone.</summary>
+        public const float TileAspect = 1.178f, TileAspectMin = 1.0f;
 
+        /// <summary>
+        /// The page in the mockup's measures, in shares of W below the header's sign: the card 0.0505 under it and 0.3826 tall,
+        /// "Achievements" and its arrows 0.1086 under the card, the grid 0.2077 under it (three rows of 0.3099 × 0.365 cards 0.0141
+        /// apart), the note 0.0294 under the grid and 0.0774 tall. Where the screen is shorter the three gaps give first (to
+        /// about half), then the cards' height (to square), then the cards' width.
+        /// </summary>
         public static ProfilePageRegions Page(float width, float height, Insets insets)
         {
             var store = ScreenLayout.ReferenceStore(width, height, insets, false, false);
             Box safe = store.Safe;
             float w = store.W;
-            float top = store.Header.Row.Bottom + w * 0.035f;
-            Box card = new Box(safe.Left + w * 0.03f, top, safe.Right - w * 0.03f, top + w * 0.375f);
-            Box avatar = Box.FromCenter(card.Left + w * 0.185f, card.CenterY + w * 0.004f, w * 0.31f, w * 0.31f);
-            float textLeft = card.Left + w * 0.37f;
-            Box name = new Box(textLeft, card.Top + w * 0.05f, card.Right - w * 0.135f, card.Top + w * 0.125f);
-            Box edit = Box.FromCenter(card.Right - w * 0.075f, name.CenterY, w * 0.094f, w * 0.094f);
-            Box level = new Box(textLeft, card.Top + w * 0.142f, textLeft + w * 0.37f, card.Top + w * 0.218f);
-            Box id = new Box(textLeft + w * 0.012f, card.Top + w * 0.236f, card.Right - w * 0.04f, card.Top + w * 0.284f);
-            Box joined = new Box(textLeft + w * 0.012f, card.Top + w * 0.286f, card.Right - w * 0.04f, card.Top + w * 0.334f);
-            Box title = Box.FromCenter(safe.CenterX, card.Bottom + w * 0.105f, w * 0.58f, w * 0.10f);
-            Box previous = Box.FromCenter(safe.Left + w * 0.127f, title.CenterY, w * 0.10f, w * 0.10f);
-            Box next = Box.FromCenter(safe.Right - w * 0.127f, title.CenterY, w * 0.10f, w * 0.10f);
-            float gap = w * 0.018f, noteHeight = w * 0.07f, noteGap = w * 0.035f;
-            float gridLeft = safe.Left + w * 0.024f, gridRight = safe.Right - w * 0.024f;
-            float gridTop = title.Bottom + w * 0.05f;
-            float available = safe.Bottom - w * 0.03f - noteHeight - noteGap - gridTop;
-            float tileWidth = (gridRight - gridLeft - gap * 2f) / 3f;
-            float tileHeight = Math.Min(tileWidth * TileAspect, (available - gap * 2f) / 3f);
-            if (tileHeight < tileWidth * TileAspectMin) tileWidth = tileHeight / TileAspectMin;
+            float sign = store.Header.Row.Bottom - w * 0.0066f;
+            float cardGap = w * 0.0505f, cardHeight = w * 0.3826f, titleGap = w * 0.2077f, noteGap = w * 0.0294f, noteHeight = w * 0.0774f;
+            float tileWidth = w * 0.3099f, tileHeight = tileWidth * TileAspect, gap = w * 0.0141f;
+            float available = safe.Bottom - w * 0.008f - sign;
+            float deficit = cardGap + cardHeight + titleGap + tileHeight * 3f + gap * 2f + noteGap + noteHeight - available;
+            if (deficit > 0)
+            {
+                // The gaps first, down to about half.
+                float slack = cardGap * 0.5f + titleGap * 0.2f + noteGap * 0.5f, take = Math.Min(1f, deficit / slack);
+                cardGap -= cardGap * 0.5f * take; titleGap -= titleGap * 0.2f * take; noteGap -= noteGap * 0.5f * take;
+                deficit -= slack * take;
+            }
+
+            if (deficit > 0)
+            {
+                // Then the cards' height, down to square, then their width too.
+                float squeeze = Math.Min(deficit / 3f, tileHeight - tileWidth * TileAspectMin);
+                tileHeight -= squeeze;
+                deficit -= squeeze * 3f;
+                if (deficit > 0)
+                {
+                    tileHeight -= deficit / 3f;
+                    tileWidth = tileHeight / TileAspectMin;
+                }
+            }
+
+            float top = sign + cardGap;
+            Box card = new Box(safe.CenterX - w * 0.4718f, top, safe.CenterX + w * 0.4718f, top + cardHeight);
+            // The avatar inside the card, its frame (1.2 of its box for the standard frames, about its box for the thin ones) centred
+            // where the mockup's is, 0.195 W from the card's left, upright in its middle.
+            float side = Math.Min(w * 0.30f, cardHeight * 0.78f);
+            Box avatar = Box.FromCenter(card.Left + w * 0.1954f, card.CenterY + w * 0.001f, side, side);
+            float textLeft = card.Left + w * 0.391f;
+            Box name = new Box(textLeft, card.Top + w * 0.0575f, card.Right - w * 0.14f, card.Top + w * 0.1305f);
+            float pencil = w * 0.097f;
+            Box edit = Box.FromCenter(card.Right - w * 0.022f - pencil / 2f, card.Top + w * 0.0875f, pencil, pencil);
+            Box level = new Box(textLeft, card.Top + w * 0.136f, textLeft + w * 0.37f, card.Top + w * 0.215f);
+            Box id = new Box(textLeft + w * 0.015f, card.Top + w * 0.2364f, card.Right - w * 0.04f, card.Top + w * 0.2844f);
+            Box joined = new Box(textLeft + w * 0.015f, card.Top + w * 0.2833f, card.Right - w * 0.04f, card.Top + w * 0.3313f);
+            float titleY = card.Bottom + titleGap * (0.1086f / 0.2077f);
+            Box title = Box.FromCenter(safe.CenterX, titleY, w * 0.58f, w * 0.10f);
+            Box previous = Box.FromCenter(safe.CenterX - w * 0.373f, titleY, w * 0.10f, w * 0.10f);
+            Box next = Box.FromCenter(safe.CenterX + w * 0.373f, titleY, w * 0.10f, w * 0.10f);
+            float gridTop = card.Bottom + titleGap;
             float left = safe.CenterX - (tileWidth * 3f + gap * 2f) / 2f;
             var tiles = new List<Box>();
             for (int i = 0; i < ReferenceProfileRegions.AchievementCount; i++)
@@ -87,29 +127,39 @@ namespace Bloomlings.Client.UI.Design
                 tiles.Add(new Box(x, y, x + tileWidth, y + tileHeight));
             }
 
-            Box note = Box.FromCenter(safe.CenterX, tiles[tiles.Count - 1].Bottom + noteGap + noteHeight / 2f, w * 0.60f, noteHeight);
+            Box note = Box.FromCenter(safe.CenterX, tiles[tiles.Count - 1].Bottom + noteGap + noteHeight / 2f, w * 0.563f, noteHeight);
             return new ProfilePageRegions(safe, w, store.Header, card, avatar, name, edit, level, id, joined, title, previous, next, tiles, note);
         }
 
-        /// <summary>An achievement card's medallion: a square in its upper part.</summary>
-        public static Box TilePicture(Box tile)
+        /// <summary>The pencil drawn right after a name <paramref name="nameWidth"/> wide, at most at its place at the card's right (<see cref="ProfilePageRegions.Edit"/>).</summary>
+        public static Box Pencil(ProfilePageRegions r, float nameWidth)
         {
-            Box area = In(tile, 0.10f, 0.045f, 0.90f, 0.635f);
-            float side = Math.Min(area.Width, area.Height);
-            return Box.FromCenter(area.CenterX, area.CenterY, side, side);
+            float x = Math.Min(r.Edit.CenterX, r.Name.Left + nameWidth + r.W * 0.016f + r.Edit.Width / 2f);
+            return Box.FromCenter(x, r.Edit.CenterY, r.Edit.Width, r.Edit.Height);
         }
 
-        public static Box TileLabel(Box tile) => In(tile, 0.05f, 0.645f, 0.95f, 0.77f);
+        /// <summary>The name's row as one tap: the name and the pencil wherever it stands.</summary>
+        public static Box NameRow(ProfilePageRegions r) => new Box(r.Name.Left, r.Edit.Top, r.Edit.Right, r.Edit.Bottom);
 
-        /// <summary>An achievement card's progress pill along its foot.</summary>
-        public static Box TilePill(Box tile) => In(tile, 0.085f, 0.79f, 0.915f, 0.935f);
+        /// <summary>An achievement card's medallion: 0.726 of its width, a hair under its top.</summary>
+        public static Box TilePicture(Box tile)
+        {
+            float side = Math.Min(tile.Width * 0.726f, tile.Height * 0.62f);
+            return new Box(tile.CenterX - side / 2f, tile.Top + tile.Height * 0.036f, tile.CenterX + side / 2f, tile.Top + tile.Height * 0.036f + side);
+        }
 
-        /// <summary>The padlock's knob or the check's ball over the pill's right end.</summary>
+        /// <summary>The name right under the medallion.</summary>
+        public static Box TileLabel(Box tile) => In(tile, 0.04f, 0.643f, 0.96f, 0.763f);
+
+        /// <summary>An achievement card's progress pill along its foot, the mark's knob at its right end.</summary>
+        public static Box TilePill(Box tile) => In(tile, 0.095f, 0.794f, 0.932f, 0.926f);
+
+        /// <summary>The padlock's knob or the check's ball over the pill's right end, its right edge the pill's.</summary>
         public static Box TileMark(Box tile)
         {
             Box pill = TilePill(tile);
-            float side = pill.Height * 1.2f;
-            return Box.FromCenter(pill.Right - pill.Height * 0.45f, pill.CenterY, side, side);
+            float side = Math.Min(tile.Width * 0.2227f, pill.Height * 1.5f);
+            return Box.FromCenter(pill.Right - side / 2f, pill.CenterY - pill.Height * 0.08f, side, side);
         }
 
         /// <summary>The count's box in the pill, left of the mark.</summary>
@@ -119,39 +169,63 @@ namespace Bloomlings.Client.UI.Design
             return new Box(pill.Left + pill.Height * 0.35f, pill.Top, TileMark(tile).Left, pill.Bottom);
         }
 
-        /// <summary>The popup's body height in reference units, so its parts come out at the mockup's proportions.</summary>
-        public static float EditUnits(float width, float height, Insets insets)
+        /// <summary>The popup's card in a share of the safe width and its height in W (the mockup's 0.936 × 1.402 drawn), and the
+        /// clear margin round the drawn frame in its picture.</summary>
+        public const float EditWidthShare = 0.966f, EditHeightShare = 1.402f, FrameMargin = 0.015f;
+
+        /// <summary>The popup's card regions on a screen: the mockup's card, as tall as the screen allows.</summary>
+        public static CardRegions EditCard(float width, float height, Insets insets)
         {
+            Box safe = ScreenLayout.SafeArea(width, height, insets);
             float u = DesignTokens.ScaleFor(width, height);
-            Box body = ScreenLayout.Card(width, height, insets, 1000f).Body;
-            return body.Width * EditShare / u;
+            float cardWidth = Math.Min(safe.Width * EditWidthShare, 920f * u * EditWidthShare / 0.84f);
+            float frame = UiRaster.CardFrameBorder(cardWidth), padding = DesignTokens.Space.M * u;
+            float units = (safe.Width * (EditHeightShare + FrameMargin * 2f) - 130f * u - padding - frame * 1.3f) / u;
+            return ScreenLayout.Card(width, height, insets, units, EditWidthShare);
         }
 
-        /// <summary>The popup's content height over its body's width.</summary>
-        public const float EditShare = 1.50f;
+        /// <summary>
+        /// The popup in the mockup's measures, in shares of W from the card's top (its height 1.402 W; on a shorter screen the
+        /// heights shrink with the card): the sign 0.547 × 0.153 on the top edge, the close 0.113 inside the top-right corner, the
+        /// avatar's frame 0.208 at 0.129, the name and the Level pill centred right of it, the tabs 0.1156 tall at 0.369, the well
+        /// 0.646 tall 0.036 under them, Save 0.706 × 0.137 0.046 under the well; the tabs and the well 0.041 in from the card's
+        /// sides; four avatars or badges to a row of 0.180 cells 0.0197 apart, three frames of 0.217 0.047 apart.
+        /// </summary>
+        public static ProfileEditPopupRegions Edit(float width, float height, Insets insets) =>
+            Edit(EditCard(width, height, insets), ScreenLayout.SafeArea(width, height, insets).Width);
 
-        public static ProfileEditPopupRegions Edit(Box body)
+        public static ProfileEditPopupRegions Edit(CardRegions c, float w)
         {
-            float bw = body.Width;
-            float top = body.Top + bw * 0.03f;
-            Box summary = new Box(body.Left, top, body.Right, top + bw * 0.25f);
-            Box preview = Box.FromCenter(body.Left + bw * 0.17f, summary.CenterY, bw * 0.25f, bw * 0.25f);
-            Box name = new Box(preview.Right + bw * 0.05f, summary.Top + bw * 0.03f, body.Right - bw * 0.02f, summary.Top + bw * 0.12f);
-            Box level = Box.FromCenter(name.CenterX, summary.Top + bw * 0.178f, bw * 0.36f, bw * 0.082f);
-            Box tabs = new Box(body.Left, summary.Bottom + bw * 0.05f, body.Right, summary.Bottom + bw * 0.185f);
-            Box button = Box.FromCenter(body.CenterX, body.Top + bw * EditShare - bw * 0.09f, bw * 0.80f, bw * 0.17f);
-            Box well = new Box(body.Left, tabs.Bottom + bw * 0.035f, body.Right, button.Top - bw * 0.045f);
-            Box grid = well.Inset(bw * 0.035f);
-            return new ProfileEditPopupRegions(body, summary, preview, name, level, tabs, well, grid, button);
+            // The measures are the drawn frame's, a clear margin inside the card's box.
+            Box card = c.Card.Inset(w * FrameMargin);
+            float k = Math.Min(1f, card.Height / (w * EditHeightShare)), s = w * k;
+            float Y(float share) => card.Top + share * s;
+            Box sign = Box.FromCenter(card.CenterX, card.Top - w * 0.0035f, w * 0.547f, w * 0.153f);
+            float close = w * 0.113f;
+            Box closeBox = Box.FromCenter(card.Right - w * 0.062f, card.Top + w * 0.016f, close, close);
+            // The avatar's box: its frame about 1.2 of it, 0.208 W.
+            float side = s * 0.208f / 1.2f;
+            Box preview = Box.FromCenter(card.Left + w * 0.1137f + s * 0.104f, Y(0.129f) + s * 0.104f, side, side);
+            float axis = card.Left + w * 0.577f;
+            Box name = Box.FromCenter(axis, Y(0.163f), w * 0.40f, s * 0.068f);
+            Box level = Box.FromCenter(axis, Y(0.261f), w * 0.299f, s * 0.078f);
+            float sideIn = w * 0.0413f;
+            Box tabs = new Box(card.Left + sideIn, Y(0.369f), card.Right - sideIn, Y(0.4846f));
+            Box well = new Box(tabs.Left, Y(0.521f), tabs.Right, Y(1.167f));
+            Box grid = new Box(well.Left + w * 0.028f, well.Top + s * 0.030f, well.Left + w * 0.028f + w * 0.7791f, well.Bottom - s * 0.012f);
+            Box frames = new Box(well.Left + w * 0.043f, well.Top + s * 0.040f, well.Left + w * 0.043f + w * 0.745f, well.Bottom - s * 0.012f);
+            Box bar = new Box(well.Right - w * 0.0314f, well.Top + s * 0.042f, well.Right - w * 0.022f, well.Top + s * 0.602f);
+            Box button = Box.FromCenter(card.CenterX, Y(1.2745f), w * 0.706f, s * 0.137f);
+            return new ProfileEditPopupRegions(c.Card, c.Body, sign, closeBox, preview, name, level, tabs, well, grid, frames, bar, button);
         }
 
         /// <summary>The columns of a tab's grid: four avatars or badges, three framed avatars (the mockup's).</summary>
         public static int Columns(ProfileTab tab) => tab == ProfileTab.Frame ? 3 : 4;
 
-        /// <summary>Cell <paramref name="index"/> of a grid of <paramref name="columns"/> square cells, before any scroll.</summary>
+        /// <summary>Cell <paramref name="index"/> of a grid of <paramref name="columns"/> square cells, before any scroll: four of 0.2311 of the grid's width 0.0253 apart, or three of 0.2913 0.0631 apart.</summary>
         public static Box Cell(Box grid, int index, int columns)
         {
-            float gap = grid.Width * (columns == 3 ? 0.05f : 0.035f);
+            float gap = grid.Width * (columns == 3 ? 0.0631f : 0.0253f);
             float side = (grid.Width - gap * (columns - 1)) / columns;
             float x = grid.Left + (index % columns) * (side + gap), y = grid.Top + (index / columns) * (side + gap);
             return new Box(x, y, x + side, y + side);
@@ -161,8 +235,10 @@ namespace Bloomlings.Client.UI.Design
         public static float ContentHeight(Box grid, int count, int columns) =>
             count == 0 ? grid.Height : Math.Max(grid.Height, Cell(grid, count - 1, columns).Bottom - grid.Top);
 
-        /// <summary>The check over a cell's top-right corner.</summary>
-        public static Box CellCheck(Box cell) => Box.FromCenter(cell.Right - cell.Width * 0.10f, cell.Top + cell.Width * 0.10f, cell.Width * 0.26f, cell.Width * 0.26f);
+        /// <summary>The check over a cell's top-right corner: 0.30 of an avatar's cell a hair inside it, 0.25 of a frame's on it.</summary>
+        public static Box CellCheck(Box cell, int columns = 4) => columns == 3
+            ? Box.FromCenter(cell.Right - cell.Width * 0.028f, cell.Top + cell.Width * 0.032f, cell.Width * 0.25f, cell.Width * 0.25f)
+            : Box.FromCenter(cell.Right - cell.Width * 0.089f, cell.Top + cell.Width * 0.072f, cell.Width * 0.30f, cell.Width * 0.30f);
 
         /// <summary>A cell's price tag over its foot.</summary>
         public static Box CellPrice(Box cell) => Box.FromCenter(cell.CenterX, cell.Bottom - cell.Height * 0.10f, cell.Width * 0.86f, cell.Height * 0.24f);

@@ -1366,12 +1366,14 @@ namespace Bloomlings.Client.UI.Design
             float X(float share) => safe.Left + (w * share);
 
             PageHeader header = PageHeader(safe);
-            var panel = new Box(X(0.02f), header.Row.Bottom + (0.02f * w), X(0.98f), height);
+            var panel = new Box(X(0.02f), header.Row.Bottom + ((hasCosmetics ? 0.012f : 0.02f) * w), X(0.98f), height);
             float y = panel.Top + (0.035f * w);
             var tabs = new Box(safe.CenterX, y, safe.CenterX, y);
             if (hasCosmetics)
             {
-                tabs = new Box(X(0.04f), y, X(0.96f), y + (0.1f * w));
+                // The tabs 0.017 W under the header's sign, 0.112 W tall, as the owner's mockup of 2026-12-18.
+                y = panel.Top + (0.005f * w);
+                tabs = new Box(X(0.059f), y, X(0.943f), y + (0.112f * w));
                 y = tabs.Bottom + (0.04f * w);
             }
 

@@ -15,7 +15,7 @@ namespace Bloomlings.Client.UI.Design
     public enum ShopGroup { Bundles, Petals, Boosters, NoAds, Popular, Royal, Plain, Mint, Coins }
 
     /// <summary>One layer of the store body. Unity and the device preview consume the same layout.</summary>
-    public sealed record ShopVisual(ShopVisualKind Kind, Box Box, string Value = "", string Id = "", TypeStyle? Type = null, bool Dark = false, ShopGroup Group = ShopGroup.Bundles, TextLook? Look = null, float Angle = 0, Rgba? Tint = null);
+    public sealed record ShopVisual(ShopVisualKind Kind, Box Box, string Value = "", string Id = "", TypeStyle? Type = null, bool Dark = false, ShopGroup Group = ShopGroup.Bundles, TextLook? Look = null, float Angle = 0, Rgba? Tint = null, bool Left = false);
 
     /// <summary>An offer of the Store: its look (<paramref name="Look"/>) and, on a featured card, its ribbon's text key
     /// (<paramref name="Tag"/>).</summary>
@@ -43,11 +43,15 @@ namespace Bloomlings.Client.UI.Design
         public static readonly TypeStyle Title = new TypeStyle("type.shop.title", 56, true, false, 0, 20);
         public static readonly TypeStyle Amount = new TypeStyle("type.shop.amount", 68, true, false, 0, 24);
         public static readonly TypeStyle Price = new TypeStyle("type.shop.price", 58, true, false, 0, 24);
-        public static readonly TypeStyle Count = new TypeStyle("type.shop.count", 62, true, false, 0, 24);
+        public static readonly TypeStyle Count = new TypeStyle("type.shop.count", 52, true, false, 0, 20);
         public static readonly TypeStyle Small = new TypeStyle("type.shop.small", 36, true, false, 0, 16);
         public static readonly TypeStyle Badge = new TypeStyle("type.shop.badge", 32, true, false, 0, 20);
         /// <summary>The featured ribbon's word (the mockup's POPULAR, BEST VALUE).</summary>
         public static readonly TypeStyle CornerType = new TypeStyle("type.shop.corner", 40, true, false, 0, 18);
+        /// <summary>A bundle's name on its band (the mockup's big white letters).</summary>
+        public static readonly TypeStyle BandType = new TypeStyle("type.shop.band", 80, true, false, 0, 24);
+        /// <summary>The price on a purchase button of the Packs tab (the mockup's big white letters in a green outline).</summary>
+        public static readonly TypeStyle BuyType = new TypeStyle("type.shop.buy", 74, true, false, 0, 24);
         public static TextLook Letters => new TextLook(Rgba.White, Cream, Ink, 0.075f, 0.035f, 0.12f);
         public static TextLook DarkLetters => TextLook.Plain(Ink);
         public static readonly Rgba MoneyInk = Rgba.FromHex("#205B0D");
@@ -80,16 +84,19 @@ namespace Bloomlings.Client.UI.Design
         };
 
         public static bool IsShopFont(TypeStyle style) => style.Name.StartsWith("type.shop.", StringComparison.Ordinal);
-        public static Box Bounds(ReferenceStoreRegions r) => new Box(r.Safe.Left + r.W * 0.025f, r.Tabs.Bottom + r.W * 0.015f, r.Safe.Right - r.W * 0.025f, r.NavTop - r.W * 0.015f);
-        /// <summary>Only visual clipping extends behind navigation; the content's end retains a menu-sized scroll reserve.</summary>
-        public static Box ScrollViewport(ReferenceStoreRegions r,Box contentArea)=>new Box(contentArea.Left,r.Tabs.Top+r.Tabs.Height*.065f,contentArea.Right,r.Panel.Bottom);
+        public static Box Bounds(ReferenceStoreRegions r) => new Box(r.Safe.Left + r.W * SideShare, r.Tabs.Bottom + r.W * 0.015f, r.Safe.Right - r.W * SideShare, r.NavTop - r.W * 0.015f);
+        /// <summary>The cards' margin at each side in a share of the safe width (the owner's mockup of 2026-12-18: 0.011 W).</summary>
+        public const float SideShare = 0.011f;
+        /// <summary>The list scrolls from just under the tabs (nothing shows beside them) to behind the bottom menu; the content's end
+        /// retains a menu-sized scroll reserve.</summary>
+        public static Box ScrollViewport(ReferenceStoreRegions r,Box contentArea)=>new Box(contentArea.Left,r.Tabs.Bottom-r.W*.004f,contentArea.Right,r.Panel.Bottom);
         public static float ContentHeight(IReadOnlyList<ShopVisual> nodes, Box viewport)
         {
             float bottom = viewport.Top;
             foreach (ShopVisual n in nodes) bottom = Math.Max(bottom, n.Box.Bottom);
             return Math.Max(viewport.Height, bottom - viewport.Top + viewport.Width * 0.035f);
         }
-        public static Box ButtonLabel(Box b, bool petals) => In(b, petals ? 0.34f : 0.05f, petals ? 0.12f : 0.20f, 0.95f, petals ? 0.88f : 0.80f);
+        public static Box ButtonLabel(Box b, bool petals) => In(b, petals ? 0.34f : 0.07f, petals ? 0.12f : 0.06f, petals ? 0.95f : 0.93f, petals ? 0.88f : 0.88f);
         public static Box ButtonPetal(Box b)
         {
             float side = Math.Min(b.Width * 0.26f, b.Height * 0.90f);
@@ -143,7 +150,7 @@ namespace Bloomlings.Client.UI.Design
             var nodes = new List<ShopVisual>();
             float w = area.Width;
             float gap = w * CardGap;
-            float y = area.Top + w * 0.02f;
+            float y = area.Top + w * 0.013f;
             Box Next(float share) { var b = new Box(area.Left, y, area.Right, y + w * share); y = b.Bottom + gap; return b; }
             var coins = new List<ShopOffer>();
             foreach (ShopOffer o in Offers)
@@ -156,23 +163,37 @@ namespace Bloomlings.Client.UI.Design
             }
             coins = coins.FindAll(o => visible(o.Id));
             if (coins.Count == 0) return nodes;
-            Section(nodes, Next(SectionShare), text("store.shop_petals"));
-            float cg = w * CoinGap, cw = (w - cg * (CoinColumns - 1)) / CoinColumns, ch = cw * CoinAspect;
+            // "Coins" between its two lines, the line's middle 0.058 W under the card above and the first row 0.047 W under it.
+            float middle = y - gap + w * 0.059f;
+            Section(nodes, new Box(area.Left, middle - w * SectionShare / 2f, area.Right, middle + w * SectionShare / 2f), text("store.shop_petals"));
+            y = middle + w * 0.048f;
+            float inset = w * CoinInset, cg = w * CoinGap, cw = (w - inset * 2f - cg * (CoinColumns - 1)) / CoinColumns, ch = cw * CoinAspect;
             for (int i = 0; i < coins.Count; i++)
             {
-                float left = area.Left + (i % CoinColumns) * (cw + cg), top = y + (i / CoinColumns) * (ch + cg);
+                float left = area.Left + inset + (i % CoinColumns) * (cw + cg), top = y + (i / CoinColumns) * (ch + w * CoinRowGap);
                 Coin(nodes, new Box(left, top, left + cw, top + ch), coins[i]);
             }
             return nodes;
         }
 
         /// <summary>The cards' heights in shares of the column's width, and the gaps (the owner's mockup of 2026-12-18).</summary>
-        public const float FeaturedShare = 0.50f, PlainShare = 0.355f, SlimShare = 0.215f, SectionShare = 0.095f, CardGap = 0.028f;
+        public const float FeaturedShare = 0.497f, PlainShare = 0.358f, SlimShare = 0.209f, SectionShare = 0.075f, CardGap = 0.0225f;
         public const int CoinColumns = 3;
-        public const float CoinGap = 0.025f, CoinAspect = 1.19f;
-        /// <summary>The ribbon over a featured card's top-left corner: its tilt in degrees (rising to the right) and its box in
-        /// shares of the column's width.</summary>
-        public const float CornerAngle = 26f, CornerWidth = 0.30f, CornerHeight = 0.17f, CornerThickness = 0.34f;
+        /// <summary>The coin packs' grid: its inset from the column's sides, the gaps between the cards and between the rows,
+        /// and a card's height over its width.</summary>
+        public const float CoinInset = 0.006f, CoinGap = 0.0133f, CoinRowGap = 0.0164f, CoinAspect = 1.205f;
+        /// <summary>The ribbon arched round a featured card's top-left corner (the mockup's POPULAR and BEST VALUE): its box in
+        /// shares of the column's width from the card's left edge and from over the card's top, its thickness, and the arch, a
+        /// curve from the left end (cut flush with the card's edge, rising at 40°) to the right end (rising at 11°), in shares of
+        /// the box.</summary>
+        public const float CornerWidth = 0.266f, CornerHeight = 0.215f, CornerOver = 0.031f, CornerThickness = 0.072f;
+        public static readonly (float X, float Y)[] CornerArch = { (0f, 0.721f), (0.418f, 0.287f), (0.895f, 0.172f) };
+        /// <summary>The arch's point at <paramref name="t"/> (0 the left end, 1 the right) in the box's shares.</summary>
+        public static (float X, float Y) CornerAt(float t)
+        {
+            float a = (1 - t) * (1 - t), b = 2 * t * (1 - t), c = t * t;
+            return ((a * CornerArch[0].X) + (b * CornerArch[1].X) + (c * CornerArch[2].X), (a * CornerArch[0].Y) + (b * CornerArch[1].Y) + (c * CornerArch[2].Y));
+        }
 
         private static Box In(Box b, float l, float t, float r, float bottom) => new Box(b.Left + b.Width * l, b.Top + b.Height * t, b.Left + b.Width * r, b.Top + b.Height * bottom);
         private static void Label(List<ShopVisual> n, Box b, string text, TypeStyle type, TextLook? look = null) => n.Add(new ShopVisual(ShopVisualKind.Text, b, text, Type: type, Look: look));
@@ -183,16 +204,25 @@ namespace Bloomlings.Client.UI.Design
         public static string CoinPack(int size) => "decor/shop-coins-" + size;
 
         /// <summary>
-        /// A coin pack's picture box, growing with the pack (the owner, 2026-12-13: "the coins are too big when there are few,
-        /// make them grow"): pack 1 at 55% of the card's art box, pack 6 at all of it, standing on the box's bottom.
+        /// A coin pack's picture box on its card, growing with the pack (the owner, 2026-12-13: "the coins are too big when there
+        /// are few, make them grow"): its area from 0.34 of the card's width squared (pack 1) to 0.44 (pack 6), at the picture's
+        /// own proportions (<see cref="CoinAspect"/>), standing 0.615 of the card's width under its top as the mockup of
+        /// 2026-12-18's, never taller than 0.58 nor wider than 0.9 of the card's width.
         /// </summary>
-        public static Box CoinArt(Box box, string art)
+        public static Box CoinArt(Box card, string art)
         {
             const string prefix = "decor/shop-coins-";
-            if (!art.StartsWith(prefix, StringComparison.Ordinal) || !int.TryParse(art.Substring(prefix.Length), out int size)) return box;
-            float k = 0.55f + (0.09f * (Math.Max(1, Math.Min(6, size)) - 1));
-            return new Box(box.CenterX - (box.Width * k / 2f), box.Bottom - (box.Height * k), box.CenterX + (box.Width * k / 2f), box.Bottom);
+            float cw = card.Width, bottom = card.Top + cw * 0.615f;
+            int size = art.StartsWith(prefix, StringComparison.Ordinal) && int.TryParse(art.Substring(prefix.Length), out int s) ? Math.Max(1, Math.Min(6, s)) : 6;
+            float aspect = CoinPictureAspect(size);
+            float area = cw * cw * (0.34f + (0.02f * (size - 1)));
+            float height = Math.Min(cw * 0.58f, (float)Math.Sqrt(area / aspect)), width = Math.Min(cw * 0.9f, height * aspect);
+            height = width / aspect;
+            return new Box(card.CenterX - (width / 2f), bottom - height, card.CenterX + (width / 2f), bottom);
         }
+
+        /// <summary>The width over the height of the owner's coin pack picture <paramref name="size"/> (Decor/shop-coins-1…6.png).</summary>
+        public static float CoinPictureAspect(int size) => size switch { 1 => 512f / 348f, 2 => 512f / 409f, 3 => 512f / 500f, 4 => 512f / 498f, 5 => 436f / 512f, _ => 488f / 512f };
 
         /// <summary>An offer picture's width over its height as the shop draws it (its crop in the atlas).</summary>
         public static float ArtAspect(string art)
@@ -212,74 +242,81 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A shop picture: the shop's atlas art by its name, or a Decor picture when the name is a <c>decor/</c> path.</summary>
         private static void Art(List<ShopVisual> n, Box b, string art) => n.Add(new ShopVisual(ShopVisualKind.Sprite, b, art.StartsWith("decor/", StringComparison.Ordinal) ? art : "shop/" + art));
-        private static void Buy(List<ShopVisual> n, Box b, string price, string id) => n.Add(new ShopVisual(ShopVisualKind.Button, b, price, id, Price));
+        private static void Buy(List<ShopVisual> n, Box b, string price, string id, TypeStyle type) => n.Add(new ShopVisual(ShopVisualKind.Button, b, price, id, type, Look: BuyLetters(type)));
 
-        /// <summary>A featured bundle (the mockup's Garden and Royal Bundles): the card in its colour, the picture with the coins'
-        /// amount over its foot, the boosters in a cream well, the band in its colour with the name and the price, and the
-        /// ribbon over the top-left corner.</summary>
+        /// <summary>A featured bundle (the mockup's Garden and Royal Bundles): the card in its colour, the big picture with the
+        /// coins' amount over its foot, the boosters in a raised cream well, the band in its colour with the name and the price,
+        /// and the ribbon arched round the top-left corner.</summary>
         private static void Featured(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text, float column)
         {
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: o.Look));
-            Art(n, Fit(In(b, 0.035f, 0.035f, 0.535f, 0.80f), ArtAspect(o.Art)), o.Art);
-            Label(n, In(b, 0.07f, 0.585f, 0.50f, 0.765f), NumberText.Group(o.Petals), Amount);
-            RewardPanel(n, In(b, 0.565f, 0.075f, 0.955f, 0.715f), o.Boosters!, o.Look);
-            Band(n, b, o, text, 0.745f);
-            Box corner = new Box(b.Left - column * 0.018f, b.Top - column * 0.032f, b.Left - column * 0.018f + column * CornerWidth, b.Top - column * 0.032f + column * CornerHeight);
+            Art(n, Fit(In(b, 0.046f, 0.031f, 0.541f, 0.74f), ArtAspect(o.Art)), o.Art);
+            Label(n, In(b, 0.10f, 0.555f, 0.56f, 0.775f), NumberText.Group(o.Petals), BigAmount, AmountLetters);
+            RewardPanel(n, In(b, 0.568f, 0.072f, 0.958f, 0.72f), o.Boosters!, o.Look);
+            Band(n, b, o, text, 0.753f, 0.967f, BandType, BuyType);
+            Box corner = new Box(b.Left, b.Top - column * CornerOver, b.Left + column * CornerWidth, b.Top - column * CornerOver + column * CornerHeight);
             n.Add(new ShopVisual(ShopVisualKind.Corner, corner, Group: o.Look));
-            Box line = Box.FromCenter(corner.CenterX, corner.CenterY, corner.Width * 0.66f, corner.Height * CornerThickness * 0.78f);
-            n.Add(new ShopVisual(ShopVisualKind.Text, line, text(o.Tag!), Type: CornerType, Look: CornerLetters(o.Look), Angle: -CornerAngle));
+            (float mx, float my) = CornerAt(0.5f);
+            (float ax, float ay) = CornerAt(0.45f);
+            (float bx, float by) = CornerAt(0.55f);
+            float angle = (float)(Math.Atan2((by - ay) * corner.Height, (bx - ax) * corner.Width) * 180.0 / Math.PI);
+            Box line = Box.FromCenter(corner.Left + corner.Width * mx, corner.Top + corner.Height * my, column * 0.20f, column * CornerThickness * 0.84f);
+            n.Add(new ShopVisual(ShopVisualKind.Text, line, text(o.Tag!), Type: CornerType, Look: CornerLetters(o.Look), Angle: angle));
         }
 
         /// <summary>A cream bundle on its blue band (the mockup's No Ads Pack and Sprout Bundle).</summary>
         private static void Plain(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text)
         {
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: o.Look));
-            Art(n, Fit(In(b, 0.045f, 0.035f, 0.525f, 0.77f), ArtAspect(o.Art)), o.Art);
-            Label(n, In(b, 0.08f, 0.49f, 0.49f, 0.71f), NumberText.Group(o.Petals), Amount);
-            RewardPanel(n, In(b, 0.575f, 0.06f, 0.955f, 0.695f), o.Boosters!, o.Look);
-            Band(n, b, o, text, 0.71f);
+            Art(n, Fit(In(b, 0.06f, 0.012f, 0.494f, 0.736f), ArtAspect(o.Art)), o.Art);
+            Label(n, In(b, 0.08f, 0.48f, 0.52f, 0.75f), NumberText.Group(o.Petals), Amount, AmountLetters);
+            RewardPanel(n, In(b, 0.563f, 0.04f, 0.958f, 0.73f), o.Boosters!, o.Look);
+            Band(n, b, o, text, 0.745f, 0.966f, BandSmallType, BuySmallType);
         }
 
-        /// <summary>The band along a bundle's foot in its colour, its name at the left and the green price at the right.</summary>
-        private static void Band(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text, float top)
+        /// <summary>The band along a bundle's foot between the card's rims, in its colour: the name at the left, the green price at
+        /// the right filling the band's height.</summary>
+        private static void Band(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text, float top, float bottom, TypeStyle name, TypeStyle price)
         {
-            Box band = new Box(b.Left + b.Width * 0.018f, b.Top + b.Height * top, b.Right - b.Width * 0.018f, b.Bottom - b.Height * 0.035f);
+            Box band = new Box(b.Left + b.Width * 0.0135f, b.Top + b.Height * top, b.Right - b.Width * 0.0135f, b.Top + b.Height * bottom);
             n.Add(new ShopVisual(ShopVisualKind.Ribbon, band, Group: o.Look));
-            Box inside = band.Inset(band.Height * 0.06f);
-            Label(n, new Box(b.Left + b.Width * 0.05f, inside.Top, b.Left + b.Width * 0.625f, inside.Bottom), text(o.NameKey), Title, BandLetters(o.Look));
-            Buy(n, new Box(b.Left + b.Width * 0.645f, inside.Top, b.Right - b.Width * 0.035f, inside.Bottom), o.Price, o.Id);
+            n.Add(new ShopVisual(ShopVisualKind.Text, new Box(b.Left + b.Width * (o.Look == ShopGroup.Plain ? 0.093f : 0.087f), band.Top, b.Left + b.Width * 0.62f, band.Bottom), text(o.NameKey), Type: name, Look: BandLetters(o.Look), Left: true));
+            float over = o.Look == ShopGroup.Plain ? band.Height * 0.04f : -band.Height * 0.05f;
+            Buy(n, new Box(b.Left + b.Width * (o.Look == ShopGroup.Plain ? 0.645f : 0.637f), band.Top - over, b.Right - b.Width * 0.026f, band.Bottom + over), o.Price, o.Id, price);
         }
 
-        /// <summary>The slim mint Remove Ads: its picture, the title and two lines under it (the key's <c>|</c> breaks them), the price.</summary>
+        /// <summary>The slim mint Remove Ads: its picture filling the card's height, the title and two lines under it (the key's
+        /// <c>|</c> breaks them), the price.</summary>
         private static void Slim(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text)
         {
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: o.Look));
-            Art(n, Fit(In(b, 0.025f, 0.07f, 0.30f, 0.93f), ArtAspect(o.Art)), o.Art);
-            Label(n, In(b, 0.30f, 0.13f, 0.70f, 0.47f), text(o.NameKey), Title, OutlinedInk);
+            Art(n, Fit(In(b, 0.02f, -0.03f, 0.31f, 0.96f), ArtAspect(o.Art)), o.Art);
+            Label(n, In(b, 0.305f, 0.12f, 0.69f, 0.54f), text(o.NameKey), SlimTitleType, SlimTitleLetters);
             string[] lines = text("store.remove_ads_details").Split('|');
             for (int i = 0; i < lines.Length && i < 2; i++)
-                Label(n, In(b, 0.31f, 0.50f + (i * 0.18f), 0.69f, 0.68f + (i * 0.18f)), lines[i], Small, DarkLetters);
-            Buy(n, In(b, 0.71f, 0.265f, 0.975f, 0.735f), o.Price, o.Id);
+                Label(n, In(b, 0.31f, 0.525f + (i * 0.18f), 0.69f, 0.745f + (i * 0.18f)), lines[i], Small, DetailLetters);
+            Buy(n, In(b, 0.692f, 0.315f, 0.985f, 0.75f), o.Price, o.Id, BuyType);
         }
 
-        /// <summary>The coin packs' title between two lines.</summary>
+        /// <summary>The coin packs' title between two lines, the box's middle on the lines' middle.</summary>
         private static void Section(List<ShopVisual> n, Box b, string title)
         {
-            n.Add(new ShopVisual(ShopVisualKind.Line, In(b, 0.05f, 0.46f, 0.33f, 0.56f)));
-            n.Add(new ShopVisual(ShopVisualKind.Line, In(b, 0.67f, 0.46f, 0.95f, 0.56f)));
-            Label(n, In(b, 0.30f, 0.04f, 0.70f, 0.96f), title, Title, SectionLetters);
+            float w = b.Width, thick = w * 0.0115f;
+            n.Add(new ShopVisual(ShopVisualKind.Line, new Box(b.Left + w * 0.05f, b.CenterY - thick / 2f, b.Left + w * 0.364f, b.CenterY + thick / 2f)));
+            n.Add(new ShopVisual(ShopVisualKind.Line, new Box(b.Left + w * 0.635f, b.CenterY - thick / 2f, b.Left + w * 0.95f, b.CenterY + thick / 2f)));
+            Label(n, new Box(b.Left + w * 0.37f, b.Top - w * 0.03f, b.Left + w * 0.63f, b.Bottom + w * 0.03f), title, SectionType, SectionLetters);
         }
 
         /// <summary>A coin pack: the cream card, the owner's coins growing with the pack, the amount and the price.</summary>
         private static void Coin(List<ShopVisual> n, Box b, ShopOffer o)
         {
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: ShopGroup.Coins));
-            Art(n, CoinArt(In(b, 0.07f, 0.04f, 0.93f, 0.55f), o.Art), o.Art);
-            Label(n, In(b, 0.04f, 0.53f, 0.96f, 0.715f), NumberText.Group(o.Petals), Amount, OutlinedInk);
-            Buy(n, In(b, 0.06f, 0.73f, 0.94f, 0.95f), o.Price, o.Id);
+            Art(n, CoinArt(b, o.Art), o.Art);
+            Label(n, In(b, 0.04f, 0.505f, 0.96f, 0.705f), NumberText.Group(o.Petals), CoinAmount, CoinLetters);
+            Buy(n, In(b, 0.041f, 0.719f, 0.959f, 0.953f), o.Price, o.Id, BuySmallType);
         }
 
-        /// <summary>The boosters in a cream well, two by two, each its icon with its count over the icon's foot.</summary>
+        /// <summary>The boosters in a raised cream well, two by two, each its icon with its count over the icon's foot.</summary>
         private static void RewardPanel(List<ShopVisual> n, Box b, BoosterGrant g, ShopGroup group)
         {
             n.Add(new ShopVisual(ShopVisualKind.RewardBox, b, Group: group));
@@ -293,70 +330,142 @@ namespace Bloomlings.Client.UI.Design
                 float cx = b.Left + padX + ((i % 2) + 0.5f) * cellW, top = b.Top + padY + (i / 2) * cellH;
                 Box icon = Box.FromCenter(cx, top + cellH * 0.43f, side, side);
                 n.Add(new ShopVisual(ShopVisualKind.Sprite, icon, "shop/boost-" + ids[i]));
-                Label(n, Box.FromCenter(cx, icon.Bottom - side * 0.12f, cellW, side * 0.66f), "×" + counts[i], Count);
+                Label(n, Box.FromCenter(cx, icon.Bottom - side * 0.10f, cellW, side * 0.62f), "×" + counts[i], Count, CountLetters);
             }
         }
 
-        // The mockup's colours (2026-12-18): Name, Face, Top, Lip, Line.
-        public static readonly ColorSet PopularBorder = new ColorSet("shop.border.popular", Rgba.FromHex("#F9B233"), Rgba.FromHex("#FFE08A"), Rgba.FromHex("#DE8A12"), Rgba.FromHex("#C0700C"));
-        public static readonly ColorSet PopularFace = new ColorSet("shop.card.popular", Rgba.FromHex("#FFD966"), Rgba.FromHex("#FFF2B8"), Rgba.FromHex("#F0BE45"), Rgba.FromHex("#D9A02E"));
-        public static readonly ColorSet RoyalBorder = new ColorSet("shop.border.royal", Rgba.FromHex("#B079E8"), Rgba.FromHex("#E1C4FF"), Rgba.FromHex("#8550C9"), Rgba.FromHex("#6B37B0"));
-        public static readonly ColorSet RoyalFace = new ColorSet("shop.card.royal", Rgba.FromHex("#D7BCF6"), Rgba.FromHex("#F1E6FF"), Rgba.FromHex("#BC9AE8"), Rgba.FromHex("#A07CD6"));
-        public static readonly ColorSet MintBorder = new ColorSet("shop.border.mint", Rgba.FromHex("#A6E3B0"), Rgba.FromHex("#E6FBE6"), Rgba.FromHex("#6CC384"), Rgba.FromHex("#4FA568"));
-        public static readonly ColorSet MintFace = new ColorSet("shop.card.mint", Rgba.FromHex("#CFF1CF"), Rgba.FromHex("#EEFCEA"), Rgba.FromHex("#A8DCA4"), Rgba.FromHex("#86C483"));
-        public static readonly ColorSet PlainBorder = new ColorSet("shop.border.plain", Rgba.FromHex("#F2D9A8"), Rgba.FromHex("#FFF6E0"), Rgba.FromHex("#D9B47A"), Rgba.FromHex("#C49A5C"));
-        public static readonly ColorSet PlainFace = new ColorSet("shop.card.plain", Rgba.FromHex("#FFF0D2"), Rgba.FromHex("#FFFAEC"), Rgba.FromHex("#F0D7A6"), Rgba.FromHex("#D9B77E"));
-        public static readonly ColorSet WellBorder = new ColorSet("shop.border.well", Rgba.FromHex("#F3DDB3"), Rgba.FromHex("#FFF8E8"), Rgba.FromHex("#E0C38E"), Rgba.FromHex("#CDAB72"));
-        public static readonly ColorSet WellFace = new ColorSet("shop.well.cream", Rgba.FromHex("#FFF1D6"), Rgba.FromHex("#FFFBF1"), Rgba.FromHex("#EFD9AE"), Rgba.FromHex("#E0C38E"));
-        public static readonly ColorSet PopularBand = new ColorSet("shop.band.popular", Rgba.FromHex("#F68B1F"), Rgba.FromHex("#FFB347"), Rgba.FromHex("#D0670A"), Rgba.FromHex("#9C4A05"));
-        public static readonly ColorSet RoyalBand = new ColorSet("shop.band.royal", Rgba.FromHex("#8F4FD1"), Rgba.FromHex("#B27BEA"), Rgba.FromHex("#6E34AE"), Rgba.FromHex("#4E2088"));
-        public static readonly ColorSet PlainBand = new ColorSet("shop.band.plain", Rgba.FromHex("#2F63D6"), Rgba.FromHex("#5A8CF0"), Rgba.FromHex("#1F48AA"), Rgba.FromHex("#142F7A"));
-        public static readonly ColorSet PopularCorner = new ColorSet("shop.corner.popular", Rgba.FromHex("#E8392F"), Rgba.FromHex("#FF6B5A"), Rgba.FromHex("#B82018"), Rgba.FromHex("#8A140E"));
-        public static readonly ColorSet RoyalCorner = new ColorSet("shop.corner.royal", Rgba.FromHex("#FFC93C"), Rgba.FromHex("#FFE58A"), Rgba.FromHex("#E0A21C"), Rgba.FromHex("#B07A0E"));
-        /// <summary>The thin light lines either side of the coin packs' title.</summary>
-        public static readonly Rgba SectionLine = Rgba.FromHex("#7FA8F2");
-        /// <summary>The page's navy, the outline of the white titles over it.</summary>
-        public static readonly Rgba Navy = Rgba.FromHex("#1E2F7A");
+        // The mockup's colours (2026-12-18), measured on its pixels.
+        /// <summary>A card of the mockup: its thin outer edge, its rim (lit at the top, deeper at the bottom), the hairline inside
+        /// the rim and its face from top to bottom.</summary>
+        public sealed record PlaqueColors(string Name, Rgba Edge, Rgba RimTop, Rgba Rim, Rgba RimBottom, Rgba Hairline, Rgba FaceTop, Rgba FaceBottom);
+        /// <summary>A band or a well of the mockup: the light line along its top, its face from top to bottom and its bottom edge.</summary>
+        public sealed record StripColors(string Name, Rgba TopLine, Rgba Top, Rgba Bottom, Rgba BottomLine);
 
-        public static ColorSet BandColors(ShopGroup group) => group == ShopGroup.Popular ? PopularBand : group == ShopGroup.Royal ? RoyalBand : PlainBand;
-        public static ColorSet CornerColors(ShopGroup group) => group == ShopGroup.Royal ? RoyalCorner : PopularCorner;
-        /// <summary>A band's name: white letters outlined in the band's own darkest colour.</summary>
-        public static TextLook BandLetters(ShopGroup group) => new TextLook(Rgba.White, Cream, BandColors(group).Line, 0.075f, 0.03f, 0.12f);
-        /// <summary>The ribbon's word: white on the red ribbon, brown on the gold one.</summary>
-        public static TextLook CornerLetters(ShopGroup group) => group == ShopGroup.Royal ? BadgeLetters : new TextLook(Rgba.White, Cream, PopularCorner.Line, 0.06f, 0, 0);
-        /// <summary>Brown letters in a white outline (Remove Ads' title, the coin packs' amounts).</summary>
+        public static readonly PlaqueColors PopularCard = new PlaqueColors("shop.card.popular", Rgba.FromHex("#E08A12"), Rgba.FromHex("#FEFDD2"), Rgba.FromHex("#FCD12E"), Rgba.FromHex("#FFA801"), Rgba.FromHex("#F5C02A"), Rgba.FromHex("#FDEA93"), Rgba.FromHex("#FDE06D"));
+        public static readonly PlaqueColors RoyalCard = new PlaqueColors("shop.card.royal", Rgba.FromHex("#9260EF"), Rgba.FromHex("#FDF8FE"), Rgba.FromHex("#E5A4FE"), Rgba.FromHex("#C98AF2"), Rgba.FromHex("#C37FF4"), Rgba.FromHex("#EABDFD"), Rgba.FromHex("#E1AAFE"));
+        public static readonly PlaqueColors MintCard = new PlaqueColors("shop.card.mint", Rgba.FromHex("#7FCB86"), Rgba.FromHex("#F2FFF0"), Rgba.FromHex("#D2FCCF"), Rgba.FromHex("#A9E8A8"), Rgba.FromHex("#AFE8AD"), Rgba.FromHex("#C9F8CF"), Rgba.FromHex("#B7F5C0"));
+        public static readonly PlaqueColors PlainCard = new PlaqueColors("shop.card.plain", Rgba.FromHex("#D4A867"), Rgba.FromHex("#FFF8E2"), Rgba.FromHex("#FFE9B2"), Rgba.FromHex("#F2C98C"), Rgba.FromHex("#FDDAA3"), Rgba.FromHex("#FEEDC9"), Rgba.FromHex("#FDE8BE"));
+        public static readonly PlaqueColors CoinCard = new PlaqueColors("shop.card.coins", Rgba.FromHex("#8F5A2E"), Rgba.FromHex("#FCFCF9"), Rgba.FromHex("#F5D694"), Rgba.FromHex("#DAA375"), Rgba.FromHex("#F6CF99"), Rgba.FromHex("#FEF0D1"), Rgba.FromHex("#FBE5B6"));
+        public static readonly StripColors PopularBand = new StripColors("shop.band.popular", Rgba.FromHex("#FEF9DF"), Rgba.FromHex("#FC9B28"), Rgba.FromHex("#F67B04"), Rgba.FromHex("#E35A02"));
+        public static readonly StripColors RoyalBand = new StripColors("shop.band.royal", Rgba.FromHex("#FEFCFE"), Rgba.FromHex("#AF57FC"), Rgba.FromHex("#8636D5"), Rgba.FromHex("#7825C8"));
+        public static readonly StripColors PlainBand = new StripColors("shop.band.plain", Rgba.FromHex("#619AF7"), Rgba.FromHex("#3774FA"), Rgba.FromHex("#1844C5"), Rgba.FromHex("#001A95"));
+        /// <summary>The raised cream wells of the boosters, the Royal's peach.</summary>
+        public static readonly StripColors CreamWell = new StripColors("shop.well.cream", Rgba.FromHex("#FFFFFF"), Rgba.FromHex("#FEF1D5"), Rgba.FromHex("#FEE5B6"), Rgba.FromHex("#E5AA43"));
+        public static readonly StripColors RoyalWell = new StripColors("shop.well.royal", Rgba.FromHex("#FDFDF7"), Rgba.FromHex("#FDE5C9"), Rgba.FromHex("#FDDFB1"), Rgba.FromHex("#E9A85E"));
+        /// <summary>The ribbons arched round the featured cards' corners: the red POPULAR and the gold BEST VALUE.</summary>
+        public static readonly StripColors PopularCorner = new StripColors("shop.corner.popular", Rgba.FromHex("#FE7264"), Rgba.FromHex("#F72F30"), Rgba.FromHex("#DC100F"), Rgba.FromHex("#A2260C"));
+        public static readonly StripColors RoyalCorner = new StripColors("shop.corner.royal", Rgba.FromHex("#FEFA82"), Rgba.FromHex("#FBE74A"), Rgba.FromHex("#FCCB17"), Rgba.FromHex("#F9A601"));
+        /// <summary>The sky lines either side of the coin packs' title: the highlight, the line and its lower edge.</summary>
+        public static readonly StripColors SectionLine = new StripColors("shop.section.line", Rgba.FromHex("#C9FFFF"), Rgba.FromHex("#72CFFB"), Rgba.FromHex("#5DB4F2"), Rgba.FromHex("#3486DE"));
+        /// <summary>The page's navy, the edge of the white titles over it.</summary>
+        public static readonly Rgba Navy = Rgba.FromHex("#00188D");
+        /// <summary>
+        /// A raised slab of the profile's mockup (its card, its achievements, its note): the light line along its top, its thin
+        /// sides, its face from top to bottom, the lip under it and that lip's lower edge, and the shadow it throws on the page.
+        /// </summary>
+        public sealed record SlabColors(string Name, Rgba TopLine, Rgba Side, Rgba FaceTop, Rgba FaceBottom, Rgba Lip, Rgba LipEdge, Rgba Shadow);
+
+        public static readonly SlabColors ProfileCard = new SlabColors("shop.profile.card", Rgba.FromHex("#FBFCFE"), Rgba.FromHex("#FDDFB6"), Rgba.FromHex("#FEEFD6"), Rgba.FromHex("#FEE8C3"), Rgba.FromHex("#F5C68A"), Rgba.FromHex("#DDB384"), Rgba.FromHex("#0A2789"));
+        public static readonly SlabColors ProfileTile = new SlabColors("shop.profile.tile", Rgba.FromHex("#F6F8FD"), Rgba.FromHex("#F9DCB0"), Rgba.FromHex("#FEEED1"), Rgba.FromHex("#FDE5B5"), Rgba.FromHex("#F2CB99"), Rgba.FromHex("#D6AC7A"), Rgba.FromHex("#000C67"));
+        /// <summary>The page note's navy slab: its light top line, a lighter lip under it.</summary>
+        public static readonly SlabColors ProfileNote = new SlabColors("shop.profile.note", Rgba.FromHex("#89A7ED"), Rgba.FromHex("#2C4DB6"), Rgba.FromHex("#102B82"), Rgba.FromHex("#0D257E"), Rgba.FromHex("#3E5EC7"), Rgba.FromHex("#2A47AA"), Rgba.FromHex("#030C45"));
+        /// <summary>The green rim round the badge worn: its highlight, its green from top to bottom and its edges.</summary>
+        public static readonly StripColors ProfileWorn = new StripColors("shop.profile.worn", Rgba.FromHex("#C8F562"), Rgba.FromHex("#7FDB17"), Rgba.FromHex("#3E9A0B"), Rgba.FromHex("#3E9F14"));
+        /// <summary>An achievement's progress pill: sunk cream in a hairline, the complete one's green.</summary>
+        public static readonly StripColors ProfilePill = new StripColors("shop.profile.pill", Rgba.FromHex("#FFFFFF"), Rgba.FromHex("#FEF0D5"), Rgba.FromHex("#FDE9C7"), Rgba.FromHex("#EBCFA6"));
+        public static readonly StripColors ProfilePillDone = new StripColors("shop.profile.pill_done", Rgba.FromHex("#C3F57A"), Rgba.FromHex("#7CE303"), Rgba.FromHex("#26B402"), Rgba.FromHex("#1F9A02"));
+        public static readonly Rgba ProfilePillLine = Rgba.FromHex("#A57B53");
+        public static readonly Rgba ProfilePillDoneLine = Rgba.FromHex("#2F9700");
+        /// <summary>Edit profile's well: its border, its shaded top fading to its cream.</summary>
+        public static readonly StripColors EditWell = new StripColors("shop.profile.well", Rgba.FromHex("#DEB477"), Rgba.FromHex("#F3DBB3"), Rgba.FromHex("#FEEBC7"), Rgba.FromHex("#DEB477"));
+        /// <summary>The thin line round each avatar of Edit profile, and the chosen one's green.</summary>
+        public static readonly Rgba CellLine = Rgba.FromHex("#C19C7FC0");
+        public static readonly Rgba CellChosen = Rgba.FromHex("#4DB513");
+        /// <summary>Edit profile's scroll bar: its track and the part in view.</summary>
+        public static readonly Rgba ScrollTrack = Rgba.FromHex("#E8CCA2");
+        public static readonly Rgba ScrollThumb = Rgba.FromHex("#BD8D54");
+        /// <summary>The round buttons of the profile's mockup: the blue arrows in a cream ring, the green pencil in a gold one.</summary>
+        public static readonly StripColors RoundBlueFace = new StripColors("shop.round.blue", Rgba.FromHex("#C6F4FF"), Rgba.FromHex("#6CDEFD"), Rgba.FromHex("#03A6FE"), Rgba.FromHex("#0480F0"));
+        public static readonly StripColors RoundCreamRing = new StripColors("shop.round.cream", Rgba.FromHex("#FFFFFF"), Rgba.FromHex("#FCF1D8"), Rgba.FromHex("#FFCE8F"), Rgba.FromHex("#B98A55"));
+        public static readonly StripColors RoundGreenFace = new StripColors("shop.round.green", Rgba.FromHex("#D2FA9A"), Rgba.FromHex("#6FDB1D"), Rgba.FromHex("#02940F"), Rgba.FromHex("#005B08"));
+        public static readonly StripColors RoundGoldRing = new StripColors("shop.round.gold", Rgba.FromHex("#FFF3B8"), Rgba.FromHex("#FFDB63"), Rgba.FromHex("#F3B43C"), Rgba.FromHex("#DA8A28"));
+        /// <summary>The arrows' white chevron's edge.</summary>
+        public static readonly Rgba ChevronLine = Rgba.FromHex("#2C5BB2");
+        /// <summary>The profile's dark letters: maroon, no outline (its name, the Level, the ID, the achievements' names).</summary>
+        public static TextLook Maroon => new TextLook(Rgba.FromHex("#4A1005"), Rgba.FromHex("#3C0B05"), Rgba.FromHex("#3C0B05"), 0, 0, 0);
+        /// <summary>The page note's white letters.</summary>
+        public static TextLook NoteLetters => new TextLook(Rgba.FromHex("#F9F9FB"), Rgba.FromHex("#F9F9FB"), Rgba.FromHex("#F9F9FB"), 0, 0, 0);
+
+
+        public static PlaqueColors CardColors(ShopGroup group) => group switch
+        {
+            ShopGroup.Popular => PopularCard,
+            ShopGroup.Royal => RoyalCard,
+            ShopGroup.Mint => MintCard,
+            ShopGroup.Coins => CoinCard,
+            _ => PlainCard,
+        };
+        public static StripColors BandColors(ShopGroup group) => group == ShopGroup.Popular ? PopularBand : group == ShopGroup.Royal ? RoyalBand : PlainBand;
+        public static StripColors CornerColors(ShopGroup group) => group == ShopGroup.Royal ? RoyalCorner : PopularCorner;
+
+        // The mockup's letters: sizes give its cap heights in shares of the screen's width, outlines and extrusions in shares
+        // of the font size.
+        public static readonly TypeStyle BigAmount = new TypeStyle("type.shop.amount_big", 88, true, false, 0, 24);
+        public static readonly TypeStyle CoinAmount = new TypeStyle("type.shop.amount_coin", 66, true, false, 0, 20);
+        public static readonly TypeStyle BandSmallType = new TypeStyle("type.shop.band_small", 56, true, false, 0, 20);
+        public static readonly TypeStyle BuySmallType = new TypeStyle("type.shop.buy_small", 46, true, false, 0, 18);
+        public static readonly TypeStyle SlimTitleType = new TypeStyle("type.shop.slim_title", 60, true, false, 0, 20);
+        public static readonly TypeStyle SectionType = new TypeStyle("type.shop.section", 84, true, false, 0, 24);
+        /// <summary>The amounts under the bundles' pictures: white in a dark brown outline.</summary>
+        public static TextLook AmountLetters => new TextLook(Rgba.White, Cream, Rgba.FromHex("#420C03"), 0.08f, 0.056f, 0.12f);
+        /// <summary>The coin packs' amounts: white fading to sand in a dark brown outline.</summary>
+        public static TextLook CoinLetters => new TextLook(Rgba.White, Rgba.FromHex("#F4E3CE"), Rgba.FromHex("#3D0600"), 0.075f, 0.07f, 0.1f);
+        /// <summary>The boosters' counts: white in a near black outline.</summary>
+        public static TextLook CountLetters => new TextLook(Rgba.White, Cream, Rgba.FromHex("#320000"), 0.085f, 0.08f, 0.1f);
+        /// <summary>A band's name: white letters outlined in the band's darkest colour.</summary>
+        public static TextLook BandLetters(ShopGroup group) => group == ShopGroup.Popular ? new TextLook(Rgba.White, Cream, Rgba.FromHex("#4A0B00"), 0.092f, 0.055f, 0.12f)
+            : group == ShopGroup.Royal ? new TextLook(Rgba.White, Rgba.FromHex("#EAE1F4"), Rgba.FromHex("#1C004D"), 0.095f, 0.05f, 0.12f)
+            : new TextLook(Rgba.White, Rgba.FromHex("#EEF2FF"), Rgba.FromHex("#05228C"), 0.065f, 0.09f, 0.12f);
+        /// <summary>A price: white in a dark green outline, the smaller price's outline relatively thicker.</summary>
+        public static TextLook BuyLetters(TypeStyle type) => new TextLook(Rgba.White, Rgba.White, Rgba.FromHex("#003D00"), type.Size < 50 ? 0.088f : 0.07f, type.Size < 50 ? 0.088f : 0.07f, 0.1f);
+        /// <summary>The ribbon's word: white in a dark red outline on the red ribbon, brown on the gold one.</summary>
+        public static TextLook CornerLetters(ShopGroup group) => group == ShopGroup.Royal ? new TextLook(Rgba.FromHex("#572502"), Rgba.FromHex("#4E1803"), Rgba.FromHex("#4E1803"), 0, 0, 0) : new TextLook(Rgba.White, Rgba.White, Rgba.FromHex("#690401"), 0.11f, 0.02f, 0.08f);
+        /// <summary>Remove Ads' title: white in a dark brown outline, as every other title.</summary>
+        public static TextLook SlimTitleLetters => new TextLook(Rgba.White, Cream, Rgba.FromHex("#600600"), 0.10f, 0.06f, 0.12f);
+        /// <summary>Remove Ads' two lines: dark brown, no outline.</summary>
+        public static TextLook DetailLetters => new TextLook(Rgba.FromHex("#441D07"), Rgba.FromHex("#3B1300"), Rgba.FromHex("#3B1300"), 0, 0, 0);
+        /// <summary>Brown letters in a white outline (kept for the earlier looks).</summary>
         public static TextLook OutlinedInk => new TextLook(Ink, Ink, Rgba.White, 0.075f, 0f, 0.10f);
-        /// <summary>White letters in the page's navy outline (the coin packs' title over the blue page).</summary>
-        public static TextLook SectionLetters => new TextLook(Rgba.White, Cream, Navy, 0.085f, 0.03f, 0.15f);
+        /// <summary>White letters with a thin navy edge and a navy drop under them (the coin packs' title and the profile's
+        /// "Achievements" over the blue page).</summary>
+        public static TextLook SectionLetters => new TextLook(Rgba.White, Rgba.FromHex("#F0F2F8"), Navy, 0.04f, 0.075f, 0.15f);
 
         public static byte[] Surface(ShopVisualKind kind, int w, int h, ShopGroup group = ShopGroup.Bundles) => kind switch
         {
             ShopVisualKind.Button => UiRaster.ButtonFace(w, h, Green, 0.38f, true),
-            ShopVisualKind.Ribbon => UiRaster.RaisedRow(w, h, Math.Min(w, h) * 0.42f, BandColors(group)),
-            ShopVisualKind.Corner => ShopBodyRaster.Corner(w, h, CornerColors(group), CornerAngle),
-            ShopVisualKind.Line => ShopBodyRaster.Bar(w, h, SectionLine),
+            ShopVisualKind.Ribbon => ShopBodyRaster.Band(w, h, h * 0.34f, BandColors(group)),
+            ShopVisualKind.Corner => ShopBodyRaster.Ribbon(w, h, CornerColors(group)),
+            ShopVisualKind.Line => ShopBodyRaster.Rod(w, h, SectionLine),
             ShopVisualKind.Well => ShopBodyRaster.Framed(w, h, 0.48f, InsetBorder, Well, 0.08f, true, 0.18f),
-            ShopVisualKind.RewardBox when group >= ShopGroup.Popular => ShopBodyRaster.Framed(w, h, 0.14f, WellBorder, WellFace, 0.02f, true, 0.06f),
+            ShopVisualKind.RewardBox when group >= ShopGroup.Popular => ShopBodyRaster.RaisedWell(w, h, w * 0.118f, group == ShopGroup.Royal ? RoyalWell : CreamWell),
             ShopVisualKind.RewardBox => ShopBodyRaster.Framed(w, h, 0.18f, InsetBorder, Card, 0.03f, true),
             ShopVisualKind.Card when group >= ShopGroup.Popular => NewCard(w, h, group),
             _ => ShopBodyRaster.Framed(w, h, group == ShopGroup.Boosters ? 0.20f : 0.16f, Border(group), Card, 0.038f),
         };
 
-        /// <summary>A card of the mockup of 2026-12-18: a thin rim in the card's colour round its face, the corners rounded by a
-        /// share of the card's width (the coin packs' by their height), so every card's corner looks alike.</summary>
+        /// <summary>A card of the mockup of 2026-12-18 (<see cref="ShopBodyRaster.Plaque"/>): its corners and rim in shares of its
+        /// width, so every big card's corner looks alike and the coin packs' match their smaller size.</summary>
         private static byte[] NewCard(int w, int h, ShopGroup group)
         {
-            float min = Math.Min(w, h);
-            float radius = group == ShopGroup.Coins ? 0.11f : Math.Min(0.4f, 0.045f * w / min);
-            float stroke = group == ShopGroup.Coins ? 0.03f : Math.Min(0.08f, 0.012f * w / min);
-            (ColorSet border, ColorSet face) = group switch
+            (float radius, float rim) = group switch
             {
-                ShopGroup.Popular => (PopularBorder, PopularFace),
-                ShopGroup.Royal => (RoyalBorder, RoyalFace),
-                ShopGroup.Mint => (MintBorder, MintFace),
-                _ => (PlainBorder, PlainFace),
+                ShopGroup.Coins => (0.144f, 0.035f),
+                ShopGroup.Popular => (0.052f, 0.0148f),
+                ShopGroup.Royal => (0.057f, 0.0133f),
+                ShopGroup.Mint => (0.046f, 0.0105f),
+                _ => (0.049f, 0.0123f),
             };
-            return ShopBodyRaster.Framed(w, h, radius, border, face, stroke, true, 0.04f);
+            return ShopBodyRaster.Plaque(w, h, w * radius, w * rim, CardColors(group));
         }
     }
 }

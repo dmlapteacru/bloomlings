@@ -265,11 +265,13 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <param name="contentHeight">The card's content height in reference units (title and close excluded).</param>
-        public static CardRegions Card(float width, float height, Insets insets, float contentHeight)
+        /// <param name="widthShare">The card's width in a share of the safe width (0.84; Edit profile's wider, as the owner's
+        /// mockup of 2026-12-18), never over 920 units at the usual share.</param>
+        public static CardRegions Card(float width, float height, Insets insets, float contentHeight, float widthShare = 0.84f)
         {
             Box safe = SafeArea(width, height, insets);
             float u = DesignTokens.ScaleFor(width, height);
-            float cardWidth = Math.Min(safe.Width * 0.84f, 920f * u);
+            float cardWidth = Math.Min(safe.Width * widthShare, 920f * u * widthShare / 0.84f);
             float titleHeight = 130f * u;
             float padding = DesignTokens.Space.M * u;
             // The popups' wooden frame (spec 005 FR-045) takes its width inside the card on every side, and the content

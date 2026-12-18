@@ -844,16 +844,26 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `ShopOffer.Tag`, `ShopBodyRaster.Corner`; the others cream on a blue band, named No Ads Pack, Sprout Bundle and Basket
   Bundle), Remove Ads a slim mint card ("No ad breaks / between levels": the game has no banners), then "Coins" between two
   lines and the six coin packs three to a row on cream cards (`ShopGroup.Coins`); the catalog's amounts, prices and boosters
-  are unchanged (the mockup's differ), the header keeps no back and the coins without "+" (2026-12-16). The profile page
-  (the kit's `ProfilePageLook`, the playtest's `ProfileScreen`): back and the "Profile" sign; a cream card with the avatar in
-  its frame, the name with a round green pencil, the yellow "Level N" pill, the ID and the joining month; "Achievements" in
-  white between two round blue arrows (`ui.round.blue*`); the achievements three by three on cream cards, the medallion, the
-  name and a progress pill (sunk cream with "0/1" and the padlock's knob; once complete the green fill with the value and the
-  check), the worn badge's card in a green rim (`ui.profile.worn`); the page's note on a navy pill (`ui.profile.note`). Edit
-  profile is a popup card over the page (`ProfilePageLook.Edit`, the orange frame, the red close kept): the avatar as it will
-  show, the name and the Level pill, the tabs, a cream well with the grid (four avatars to a row with a check on the chosen
-  one and the price on a navy tag over a paid one's foot, three framed avatars, four badges after "none"; the name's field) and
-  Save, which reads "Buy for N" on a picked avatar not owned (the purchase confirmation first). Unity keeps
+  are unchanged (the mockup's differ), the header keeps no back and the coins without "+" (2026-12-16). Since the owner's
+  "come as close as you can to the mockups' layout and plaques" of that day the cards are the mockup's raised plaques
+  (`ShopBodyRaster.Plaque`, `Band`, `RaisedWell`, `Ribbon`, `Rod`, the colours `ShopBodyDesign.PlaqueColors`,
+  `StripColors`), the page's margins and tabs measured on it (`ReferenceStoreRegions`). The profile page (the kit's
+  `ProfilePageLook`, measured on the mockup in shares of the width, the gaps then the tiles giving way on a short screen; the
+  playtest's `ProfileScreen`): back and the "Profile" sign; the player's card a raised cream slab (`ShopBodyRaster.Slab`,
+  `ShopBodyDesign.ProfileCard`) with the avatar in its frame inside it, the name in maroon with a round green pencil in a gold
+  ring right after it (the whole row its tap), the yellow "Level N" pill, the ID and the joining month; "Achievements" in white
+  between two round blue arrows in a cream ring (`ShopBodyRaster.RoundButton`, slot `ui.round.glossy`); the achievements three
+  by three on raised cream slabs, the medallion in full colour, the name and a progress pill (sunk cream with "0/1" and the
+  padlock's knob; once complete the green fill in a white rim with the value and the check; `ui.profile.pill`), the worn badge's
+  card in a green ring (`ShopBodyRaster.Ring`, `ui.profile.worn`); the page's note a raised navy slab (`ui.profile.note`). Edit
+  profile is a popup card over the page, as tall as the mockup's 0.936 × 1.402 of the width (`ProfilePageLook.Edit`,
+  `EditWidthShare`, `FrameMargin` for the frame picture's clear edge, the whole popup scaling down on a short screen; the
+  orange frame and the red close kept): the sign on the frame's top edge, the avatar as it will show with the worn badge at its
+  lower right (`AvatarLook.BadgeCorner`), the name and the Level pill on one axis, the tabs on the raised blue track
+  (`ui.tabs.raised*`), a sunk cream well (`ShopBodyRaster.SunkWell`, `ui.profile.well`) with a scroll lane at its right and the
+  grid (four avatars to a row in a thin line, the chosen one's green with a check at its corner and the price on a navy tag over
+  a paid one's foot, three framed avatars to a row with wider gaps, `GridOf`, four badges after "none"; the name's field) and a
+  larger Save, which reads "Buy for N" on a picked avatar not owned (the purchase confirmation first). Unity keeps
   `ProfileGameDesign`'s page and card until it is ported; preview frames 17, 53, 54 (Shop), 39–41, 57–65 (profile).
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn

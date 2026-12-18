@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 161 | 138 | 299 |
+| UI kit | 163 | 138 | 301 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **360** | **185** | **545** |
+| **All** | **362** | **185** | **547** |
 
 ## Brand
 
@@ -465,12 +465,14 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.account` | Account and progress | 240 | Settings | local, pending, cloud, unavailable, conflict | Large | no | Launch | Existing popup kit with profile summary, save status and one main action |
 | `ui.account.restore` | Cloud restoration comparison | 244 | Settings / Account | explicit confirmation | Large | no | Launch | Device and cloud profiles shown separately; restore or keep device |
 | `ui.settings.icon` | Settings row icon | 11 | Settings: Sound, Haptics | normal | Icon | no | Launch | Recognizable speaker and vibrating phone from Navigation/settings-controls-v1.png; semantic ui.sound / ui.haptics placeholders when art is absent |
-| `ui.tabs` | The pages' tabs and the profile's yellow Level pill (the owner's mockups of 2026-12-18) | 17, 53, 57, 60 | Shop; Edit profile; Profile's Level pill | chosen; other | Small | no | Launch | a navy track in a light blue rim (`UiRaster.TabsTrack`, `ui.tabs.track*`), the chosen tab a glossy yellow pill (`ui.tabs.pill*`) with its label in brown (`ui.tabs.label_on`), the others' labels white; no icons |
-| `ui.profile.card` | The profile page's cream cards (the owner's mockup of 2026-12-18): the player's card and each achievement's, the Shop's coin packs' card | 2, 60 | Profile | idle | Medium | no | Launch | drawn: `ShopBodyDesign.Surface(Card, Coins)`, a cream face in a thin warm rim |
-| `ui.profile.note` | The profile page's note under the achievements ("1/3 · Tap a badge to wear it") | 2, 60 | Profile, under the achievements | idle | Small | no | Launch | drawn: a navy pill (`ui.profile.note`) with cream letters |
-| `ui.profile.worn` | The worn badge's achievement card in a green rim (the owner's mockup of 2026-12-18) | 60 | Profile, round the worn badge's card | idle | Small | no | Launch | drawn: a green rounded rim (`ui.profile.worn`) |
+| `ui.tabs` | The pages' tabs and the profile's yellow Level pill (the owner's mockups of 2026-12-18) | 17, 53, 57, 60 | Shop; Edit profile; Profile's Level pill | chosen; other | Small | no | Launch | a navy track in a light blue rim (`UiRaster.TabsTrack`, `ui.tabs.track*`; Edit profile's the raised blue track in a thin navy line, `ui.tabs.raised*`), the chosen tab a glossy yellow pill (`ui.tabs.pill*`) with its label in brown (`ui.tabs.label_on`), the others' labels white; no icons |
+| `ui.profile.card` | The profile page's raised slabs (the owner's mockup of 2026-12-18): the player's card, each achievement's and the note's | 2, 60 | Profile | idle | Medium | no | Launch | drawn: `ShopBodyRaster.Slab`, a cream face with a white top line, thin sides, a tan lip under it and a navy shadow on the page (`ShopBodyDesign.ProfileCard`, `ProfileTile`, the note's navy `ProfileNote`) |
+| `ui.profile.pill` | An achievement's progress pill (the owner's mockup of 2026-12-18) | 60 | Profile, along each achievement's foot | progress; complete | Small | no | Launch | drawn: sunk cream in a hairline (`ShopBodyDesign.ProfilePill`), complete the green in a thin white rim (`ProfilePillDone`) |
+| `ui.profile.well` | Edit profile's well holding the tab's grid (the owner's mockup of 2026-12-18) | 57 | Edit profile | idle | Medium | no | Launch | drawn: `ShopBodyRaster.SunkWell`, a cream well in a tan border, shaded at its top (`ShopBodyDesign.EditWell`) |
+| `ui.profile.note` | The profile page's note under the achievements ("1/3 · Tap a badge to wear it") | 2, 60 | Profile, under the achievements | idle | Small | no | Launch | drawn: a raised navy slab (`ShopBodyDesign.ProfileNote`) with white letters |
+| `ui.profile.worn` | The worn badge's achievement card in a green rim (the owner's mockup of 2026-12-18) | 60 | Profile, round the worn badge's card | idle | Small | no | Launch | drawn: a green rounded ring a little outside the card (`ShopBodyRaster.Ring`, `ShopBodyDesign.ProfileWorn`) |
 | `ui.profile.price` | An avatar's price in Edit profile's grid, over its foot | 40, 57 | Edit profile, Avatar tab | idle | Small | no | Launch | drawn: the coin and the amount in white on a navy pill |
-| `ui.round.glossy` | The mockups' round glossy buttons (the owner's mockups of 2026-12-18): the profile's green pencil and the achievements' blue arrows | 2, 60, 63 | Profile | normal; pressed; disabled (faded) | Small | no | Launch | drawn: a white ring round a glossy ball (`UiRaster.Ball`, green `ShopBodyDesign.Green` or blue `ui.round.blue*`) with a white glyph |
+| `ui.round.glossy` | The mockups' round glossy buttons (the owner's mockups of 2026-12-18): the profile's green pencil and the achievements' blue arrows | 2, 60, 63 | Profile | normal; pressed; disabled (faded) | Small | no | Launch | drawn: a ring round a glossy face (`ShopBodyRaster.RoundButton`: the pencil a gold ring round green, the arrows a cream ring round blue, `ShopBodyDesign.Round*`) with a white glyph, the arrows' chevron in a blue edge |
 | `ui.scrollbar` | A scrolling well's thin bar at its right (Edit profile's grid) | 62, 65 | Edit profile's well while it scrolls | the part in view | Small | no | Launch | drawn: a faint track and a darker thumb with round ends |
 | `ui.tab` | Tab | 17 | Store; profile edit card | selected; unselected | Small | no | Launch | pills raised on their wooden plates (spec 005 FR-047): selected glossy green, the others light wood (`set.tan`) |
 | `ui.toggle` | Toggle switch | — | Settings | on; off | Small | no | Launch | UiRaster.ToggleTrack and ToggleKnob (spec 005 FR-048, the owner's Settings mockup): a track with round ends pressed into the row, deeper under its upper edge and catching the light along its lower one (on: green, `set.green`, with a faint lighter check in a lighter disc in its left end; off: deeper wood, `set.tan.deep`, with a faint leaf pressed into its right end) and a round cream button, flat on top with its edge rounded off, 0.98 of the track's height over a soft shadow at the track's right end when on, its left end when off; in Settings 160 × 82 units (`CardLook.SettingsToggleBox`) |

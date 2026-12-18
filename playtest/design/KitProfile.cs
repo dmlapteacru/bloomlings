@@ -20,14 +20,14 @@ namespace Bloomlings.Playtest.Design
         /// On a page (<paramref name="sceneFrame"/>: Home, the profile, a leaderboard row) an avatar with no frame wears the
         /// standard one (<see cref="ProfileFrameMotion.Default"/>; the owner's standard frames of 2026-12-18 replaced the old
         /// free ones and the illustrated wooden frame). With <paramref name="action"/> it presses like an icon button and a tap
-        /// runs it.
+        /// runs it. With <paramref name="badgeCorner"/> the badge sits at the frame's lower right instead (Edit profile's preview).
         /// </summary>
-        public static void Avatar(IPainter p, Box box, AvatarItem avatar, CosmeticItem? frame, CosmeticItem? badge, Action? action, bool sceneFrame=false)
+        public static void Avatar(IPainter p, Box box, AvatarItem avatar, CosmeticItem? frame, CosmeticItem? badge, Action? action, bool sceneFrame=false, bool badgeCorner=false)
         {
             OwnerFrame? owner = frame != null ? ProfileFrameMotion.Of(frame.Shape) : sceneFrame ? ProfileFrameMotion.Default : null;
             if (owner != null && p.HasSprite(PainterBase.DecorPrefix + owner.Picture))
             {
-                OwnerFramedAvatar(p, box, avatar, owner, badge, action);
+                OwnerFramedAvatar(p, box, avatar, owner, badge, action, badgeCorner);
                 return;
             }
 
@@ -59,7 +59,7 @@ namespace Bloomlings.Playtest.Design
 
             if (badge != null)
             {
-                ProfileGamePainter.Badge(p,AvatarLook.Badge(box),badge);
+                ProfileGamePainter.Badge(p, badgeCorner ? AvatarLook.BadgeCorner(box) : AvatarLook.Badge(box), badge);
             }
 
             p.PopTransform();
@@ -195,7 +195,7 @@ namespace Bloomlings.Playtest.Design
         /// clipped to the frame's own rounded rectangle, the frame over it (never clipped) with its motion on the interface's
         /// clock, the badge at the lower left; it presses and taps as <see cref="Avatar"/>.
         /// </summary>
-        private static void OwnerFramedAvatar(IPainter p, Box box, AvatarItem avatar, OwnerFrame frame, CosmeticItem? badge, Action? action)
+        private static void OwnerFramedAvatar(IPainter p, Box box, AvatarItem avatar, OwnerFrame frame, CosmeticItem? badge, Action? action, bool badgeCorner = false)
         {
             p.Mark("ui.button.round");
             float depth = Press(p, box, action != null);
@@ -225,7 +225,7 @@ namespace Bloomlings.Playtest.Design
             OwnerFrameMotion(p, frame, canvas, ProfileFrameMotion.Time(frame, p.Now));
             if (badge != null)
             {
-                ProfileGamePainter.Badge(p, AvatarLook.Badge(box), badge);
+                ProfileGamePainter.Badge(p, badgeCorner ? AvatarLook.BadgeCorner(box) : AvatarLook.Badge(box), badge);
             }
 
             p.PopTransform();
