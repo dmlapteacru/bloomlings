@@ -54,6 +54,103 @@ namespace Bloomlings.Client.UI.Design
         }
         public static Box Caption(Box area) { Box last=AnimationCard(area,AnimationWide); return new Box(area.Left,last.Bottom+area.Width*.018f,area.Right,last.Bottom+area.Width*.075f); }
         public static float AnimationsHeight(Box area) => Math.Max(area.Height,Caption(area).Bottom-area.Top+area.Width*.025f);
+
+        // The Animations tab in the Shop's look (the owner's word of 2026-12-18: "the Animations tab must be redone too, as the
+        // Shop; and remove that wall from there: let it simply be in a box, like the packs in the Shop"). The full playtest draws
+        // these; Unity keeps AnimationCard and Parts above until it is ported.
+
+        /// <summary>The cards two to a row, every one alike (the Parade too), the gap between them and between their rows, in
+        /// shares of the column's width.</summary>
+        public const int ClearingColumns = 2;
+        public const float ClearingGap = 0.026f, ClearingRowGap = 0.03f;
+        /// <summary>Inside a card, in shares of the card's width: the box's room from the card's edges, the board's room inside the
+        /// box, the name's height and the gaps round it, the room under the button.</summary>
+        public const float ClearingBoxInset = 0.055f, ClearingBoardPad = 0.04f, ClearingNameGap = 0.022f, ClearingName = 0.15f, ClearingFoot = 0.055f;
+        /// <summary>The button's height in shares of the column's width: the coin packs' (<see cref="ShopBodyDesign.CoinBuy"/>).</summary>
+        public const float ClearingBuy = ShopBodyDesign.CoinBuy;
+        /// <summary>The card's corner and rim in shares of its width (the coin packs' in absolute terms), the box's corner in shares
+        /// of its own width (the bundles' booster wells').</summary>
+        public const float ClearingRadius = 0.094f, ClearingRim = 0.023f, ClearingBoxRadius = 0.118f;
+
+        /// <summary>A clearing style's card on the Animations tab: the card, the raised box (<see cref="ShopBodyRaster.RaisedWell"/>,
+        /// its shadow all round), the board inside it (the preview's tiles, no stone wall and no arch), the name, the button, the
+        /// padlock's place before Level 40, and the free style's ribbon round the top-left corner (its box, its word's box and
+        /// angle).</summary>
+        public sealed record ClearingCardParts(Box Card, Box Box, Box Board, Box Name, Box Action, Box Lock, Box Corner, Box CornerText, float CornerAngle);
+
+        private static float ClearingWidth(Box area) => (area.Width * (1f - ShopBodyDesign.CoinInset * 2f) - area.Width * ClearingGap * (ClearingColumns - 1)) / ClearingColumns;
+        private static float ClearingBoxHeight(float width)
+        {
+            return width * (1f - ClearingBoxInset * 2f) * ClearingBoxAspect;
+        }
+        /// <summary>The box's height over its width: the board's rows over its columns, and its room all round.</summary>
+        private static float ClearingBoxAspect => (1f - ClearingBoardPad * 2f) * ClearPreview.Rows / ClearPreview.Columns + ClearingBoardPad * 2f;
+        private static float ClearingHeight(Box area)
+        {
+            float width = ClearingWidth(area);
+            return width * (ClearingBoxInset + ClearingNameGap * 2f + ClearingName + ClearingFoot) + ClearingBoxHeight(width) + area.Width * ClearingBuy;
+        }
+
+        /// <summary>The card <paramref name="index"/> (Munchers first, then <see cref="ClearStyles.Bought"/>), two to a row from the
+        /// top of <paramref name="area"/>.</summary>
+        public static Box ClearingCard(Box area, int index)
+        {
+            float w = area.Width, width = ClearingWidth(area), height = ClearingHeight(area);
+            float left = area.Left + w * ShopBodyDesign.CoinInset + (index % ClearingColumns) * (width + w * ClearingGap);
+            float top = area.Top + w * 0.013f + (index / ClearingColumns) * (height + w * ClearingRowGap);
+            return new Box(left, top, left + width, top + height);
+        }
+
+        /// <summary>The line under the cards ("the chosen style plays on every level").</summary>
+        public static Box ClearingCaption(Box area, int count)
+        {
+            Box last = ClearingCard(area, Math.Max(0, count - 1));
+            return new Box(area.Left, last.Bottom + area.Width * 0.02f, area.Right, last.Bottom + area.Width * 0.08f);
+        }
+
+        /// <summary>The tab's whole height to the caption's foot.</summary>
+        public static float ClearingContentHeight(Box area, int count) => Math.Max(area.Height, ClearingCaption(area, count).Bottom - area.Top + area.Width * 0.025f);
+
+        /// <summary>The parts of the card <paramref name="card"/> on a column <paramref name="column"/> wide.</summary>
+        public static ClearingCardParts ClearingParts(Box card, float column)
+        {
+            float w = card.Width, inset = w * ClearingBoxInset;
+            Box box = new Box(card.Left + inset, card.Top + inset, card.Right - inset, card.Top + inset + ClearingBoxHeight(w));
+            float pad = box.Width * ClearingBoardPad;
+            Box board = box.Inset(pad);
+            Box name = new Box(card.Left + w * 0.05f, box.Bottom + w * ClearingNameGap, card.Right - w * 0.05f, box.Bottom + w * (ClearingNameGap + ClearingName));
+            float buy = column * ClearingBuy, foot = card.Bottom - w * ClearingFoot;
+            Box action = new Box(card.Left + w * 0.06f, foot - buy, card.Right - w * 0.06f, foot);
+            float side = w * 0.15f;
+            Box padlock = Box.FromCenter(box.Right - side * 0.42f, box.Top + side * 0.42f, side, side);
+            // The free style's ribbon: the bundles' red one, scaled to the card.
+            float s = w * 1.5f;
+            Box corner = new Box(card.Left, card.Top - s * ShopBodyDesign.CornerOver, card.Left + s * ShopBodyDesign.CornerWidth, card.Top - s * ShopBodyDesign.CornerOver + s * ShopBodyDesign.CornerHeight);
+            (float mx, float my) = ShopBodyDesign.CornerAt(0.5f);
+            (float ax, float ay) = ShopBodyDesign.CornerAt(0.45f);
+            (float bx, float by) = ShopBodyDesign.CornerAt(0.55f);
+            float angle = (float)(Math.Atan2((by - ay) * corner.Height, (bx - ax) * corner.Width) * 180.0 / Math.PI);
+            Box word = Box.FromCenter(corner.Left + corner.Width * mx, corner.Top + corner.Height * my, s * 0.20f, s * ShopBodyDesign.CornerThickness * 0.84f);
+            return new ClearingCardParts(card, box, board, name, action, padlock, corner, word, angle);
+        }
+
+        /// <summary>The preview's box as large as it fits in <paramref name="area"/> with its shadow (the purchase confirmation's well),
+        /// in the card box's proportions.</summary>
+        public static Box ClearingBoxIn(Box area)
+        {
+            float reach = 1f + ShopBodyDesign.WellShadow * 2f, aspect = ClearingBoxAspect;
+            float width = Math.Min(area.Width / reach, area.Height / (aspect + ShopBodyDesign.WellShadow * (ShopBodyDesign.WellShadowTop + ShopBodyDesign.WellShadowBottom)));
+            return Box.FromCenter(area.CenterX, area.CenterY, width, width * aspect);
+        }
+
+        /// <summary>A card's cream plaque (the coin packs' colours).</summary>
+        public static byte[] ClearingSurface(int w, int h) => ShopBodyRaster.Plaque(w, h, w * ClearingRadius, w * ClearingRim, ShopBodyDesign.CoinCard);
+
+        /// <summary>The raised cream box the preview stands in, drawn over <see cref="ShopBodyDesign.WellPicture"/> of the box.</summary>
+        public static byte[] ClearingBoxSurface(int w, int h) => ShopBodyRaster.RaisedWell(w, h, ClearingBoxRadius, ShopBodyDesign.CreamWell);
+
+        /// <summary>"Choose" on the blue pill: white letters in a dark blue outline.</summary>
+        public static TextLook ChooseLetters => new TextLook(Rgba.White, Rgba.FromHex("#EEF2FF"), Rgba.FromHex("#0B2E8A"), 0.085f, 0.06f, 0.1f);
         public static ShopCatalogParts Parts(Box b,bool cosmetics,bool wide=false)
         {
             Box picture=cosmetics ? In(b,.075f,.025f,.925f,.585f) : wide ? In(b,.035f,.065f,.57f,.925f) : In(b,.055f,.035f,.945f,.59f);

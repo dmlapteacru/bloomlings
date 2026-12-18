@@ -309,36 +309,39 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The Store's Animations (spec 005 FR-038 as amended on 2026-10-11, contracts/look.md §6.12): the free style's card
-        /// (Munchers) first, then each bought clearing style, each card holding the style's live preview (<see cref="Kit.ClearingPreview"/>),
-        /// looping all the time, and its action button (<see cref="Kit.ClearingButton"/>): the green "Buy" with the price
-        /// (the purchase confirmation asks first, FR-040), "Choose" for an owned style not chosen, "Chosen" with the check for
-        /// the chosen one (Munchers' while no bought style is chosen). Before L40 a style not owned keeps its cost pill
-        /// and the padlock badge (the preview still bright), and a tap says from which level. The whole card is the button
-        /// (one touch target, its button inside it); the chosen card takes no tap.
+        /// The Store's Animations (spec 005 FR-038 as amended on 2026-10-11, contracts/look.md §6.12; in the Shop's look since the
+        /// owner's word of 2026-12-18, "the Animations tab must be redone as the Shop, and remove that wall: let it simply be in a
+        /// box, like the packs in the Shop"): the free style's card (Munchers, the red "FREE" ribbon) first, then each bought
+        /// clearing style, two to a row, each the coin packs' cream card holding the style's live preview in a raised box with
+        /// no stone wall or arch (<see cref="ShopCatalogPainter.ClearingCard"/>), looping all the time, its name and its button:
+        /// the green price (the purchase confirmation asks first, FR-040), "Choose" for an owned style not chosen, "Chosen" with
+        /// the check for the chosen one (Munchers' while no bought style is chosen), its card in the green ring. Before L40 a style
+        /// not owned keeps its price faded with the padlock over its box, and a tap says from which level. The whole card is the
+        /// button; the chosen card takes no tap.
         /// </summary>
         private static void Animations(IPainter p,DesignApp app,ReferenceStoreRegions r)
         {
             ClearingService clearing=app.Meta.Clearing;
             var styles=new List<ClearStyle>(ClearStyles.Free);styles.AddRange(ClearStyles.Bought);
             Box area=ShopCatalogDesign.Viewport(r,false);Box viewport=ShopBodyDesign.ScrollViewport(r,area);
-            float max=Math.Max(0,ShopCatalogDesign.AnimationsHeight(area)-area.Height);
+            float max=Math.Max(0,ShopCatalogDesign.ClearingContentHeight(area,styles.Count)-area.Height);
             app.ShopScrollOffset=Math.Max(0,Math.Min(max,app.ShopScrollOffset));
             p.PushClip(viewport);
             for(int i=0;i<styles.Count;i++)
             {
                 ClearStyle style=styles[i];
-                Box card=ShopCatalogDesign.AnimationCard(area,i).Offset(0,-app.ShopScrollOffset);
+                Box card=ShopCatalogDesign.ClearingCard(area,i).Offset(0,-app.ShopScrollOffset);
                 if(card.Bottom<=viewport.Top||card.Top>=viewport.Bottom)continue;
                 string name=PlaytestText.T(ClearStyles.NameKey(style));
                 ClearingAction action=clearing.ActionOf(style,app.Meta.CurrentLevel);
                 Action? tap=action==ClearingAction.Chosen ? (Action?)null : ()=>TapClearing(app,style,name);
-                ShopCatalogPainter.Card(p,card,area,false,i==ShopCatalogDesign.AnimationWide,name,action,clearing.PriceOf(style),action==ClearingAction.Chosen,ClearStyles.IsFree(style),tap,well=>Kit.ClearingPreview(p,well,style,catalog:true));
+                ShopCatalogPainter.ClearingCard(p,card,area,area.Width,style,name,action,clearing.PriceOf(style),ClearStyles.IsFree(style),tap);
             }
-            Box caption=ShopCatalogDesign.Caption(area).Offset(0,-app.ShopScrollOffset);
+            Box caption=ShopCatalogDesign.ClearingCaption(area,styles.Count).Offset(0,-app.ShopScrollOffset);
             if(caption.Bottom>viewport.Top&&caption.Top<viewport.Bottom)
             {
-                p.Mark("font.shop");p.Text(PlaytestText.T("store.animations_caption"),caption.CenterX,caption.CenterY,ShopBodyDesign.Small,ShopBodyDesign.Letters.FillTop,caption.Width,caption.Height*.65f/p.U(ShopBodyDesign.Small.Size),ShopBodyDesign.Letters);
+                TypeStyle type=ShopBodyDesign.Small;TextLook look=ShopBodyDesign.SectionLetters;
+                p.Mark("font.shop");p.Text(PlaytestText.T("store.animations_caption"),caption.CenterX,caption.CenterY,type,look.FillTop,caption.Width,caption.Height*.65f/p.U(type.Size),look);
             }
             p.PopClip();
             p.VerticalScroll(viewport,dy=>app.ShopScrollOffset=Math.Max(0,Math.Min(max,app.ShopScrollOffset-dy)));
@@ -353,7 +356,7 @@ namespace Bloomlings.Playtest.Design
             ClearingService clearing = app.Meta.Clearing;
             if (clearing.Check(style, app.Meta.CurrentLevel) == ClearingTap.Bought)
             {
-                app.ConfirmPurchase(PurchaseOffer.ForItem(name, clearing.PriceOf(style), ClearStyles.Id(style)), (q, well) => Kit.ClearingPreview(q, well, style), () => { var result = clearing.Tap(style, app.Meta.CurrentLevel); Tapped(app, result); return result == ClearingTap.Bought; }, onPurchased: () => clearing.Tap(style, app.Meta.CurrentLevel));
+                app.ConfirmPurchase(PurchaseOffer.ForItem(name, clearing.PriceOf(style), ClearStyles.Id(style)), (q, well) => ShopCatalogPainter.ClearingBox(q, ShopCatalogDesign.ClearingBoxIn(well), style), () => { var result = clearing.Tap(style, app.Meta.CurrentLevel); Tapped(app, result); return result == ClearingTap.Bought; }, onPurchased: () => clearing.Tap(style, app.Meta.CurrentLevel));
                 return;
             }
 

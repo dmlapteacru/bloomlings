@@ -62,6 +62,22 @@ namespace Bloomlings.Client.Tests
             Box animation = ShopCatalogDesign.AnimationCard(area, 0);
             Assert.That(ShopCatalogDesign.Parts(cosmetic, true).Action.Height, Is.GreaterThan(width * .09f));
             Assert.That(ShopCatalogDesign.Parts(animation, false).Action.Height, Is.GreaterThan(width * .09f));
+            // The Animations tab in the Shop's look (the owner's word of 2026-12-18): the coin packs' button, the box, the name and
+            // the button inside each card, the cards side by side without touching.
+            Box viewport = ShopCatalogDesign.Viewport(store, false);
+            for (int i = 0; i < 8; i++)
+            {
+                Box card = ShopCatalogDesign.ClearingCard(viewport, i);
+                var clearing = ShopCatalogDesign.ClearingParts(card, viewport.Width);
+                Assert.That(clearing.Action.Height, Is.GreaterThanOrEqualTo(width * .07f), "clearing " + i);
+                Assert.That(clearing.Box.Within(card) && clearing.Name.Within(card) && clearing.Action.Within(card), Is.True, "clearing " + i);
+                Assert.That(clearing.Name.Top, Is.GreaterThanOrEqualTo(clearing.Box.Bottom), "clearing " + i);
+                Assert.That(clearing.Action.Top, Is.GreaterThanOrEqualTo(clearing.Name.Bottom), "clearing " + i);
+                Assert.That(card.Left, Is.GreaterThanOrEqualTo(viewport.Left - 0.5f));
+                Assert.That(card.Right, Is.LessThanOrEqualTo(viewport.Right + 0.5f));
+            }
+            Assert.That(ShopCatalogDesign.ClearingCard(viewport, 1).Left, Is.GreaterThan(ShopCatalogDesign.ClearingCard(viewport, 0).Right));
+            Assert.That(ShopCatalogDesign.ClearingCard(viewport, 2).Top, Is.GreaterThan(ShopCatalogDesign.ClearingCard(viewport, 0).Bottom));
             var edit = ProfileGameDesign.Edit(width, height, Insets.None);
             Assert.That(ProfileGameDesign.PurchaseFace(ProfileGameDesign.CellPrice(edit.Cell(0))).Height, Is.GreaterThan(width * .09f));
             Assert.That(edit.Preview.Width, Is.GreaterThan(width * .23f));

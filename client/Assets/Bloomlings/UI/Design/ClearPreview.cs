@@ -115,6 +115,23 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>The scene of a card in the Shop's look (the owner's word of 2026-12-18): the colourful board of
+        /// <see cref="Columns"/> × <see cref="Rows"/> for every style, the Parade too, drawn in its box without the wall.</summary>
+        public static ClearPreview Boxed(ClearStyle style)
+        {
+            lock(BoxedMade)
+            {
+                if(!BoxedMade.TryGetValue(style,out ClearPreview? scene))
+                {
+                    scene=new ClearPreview(style,true);
+                    BoxedMade.Add(style,scene);
+                }
+                return scene;
+            }
+        }
+
+        private static readonly Dictionary<ClearStyle, ClearPreview> BoxedMade = new Dictionary<ClearStyle, ClearPreview>();
+
         /// <summary>Whether the tile at (column, row) is cleared at loop time <paramref name="t"/>.</summary>
         public bool Cleared(int column, int row, float t)
         {
