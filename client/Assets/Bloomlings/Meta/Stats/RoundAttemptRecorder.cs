@@ -37,18 +37,21 @@ namespace Bloomlings.Client.Meta.Stats
     }
 
     /// <summary>
-    /// Records one attempt at a level frame by frame on the app's clock (engine-free; the hosts feed it): the times paused,
-    /// introduced, at x2 and under the automatic tail, the jams, and from the commands given the taps, the boosters by kind,
-    /// the bridges and the channel's exits with the first tap's and the last command's times.
+    /// Records one attempt at a level frame by frame on a real clock in seconds that stops while the app is in the background
+    /// (engine-free; the hosts feed it): the times paused, introduced, at x2 and under the automatic tail, the jams, and from
+    /// the commands given the taps, the boosters by kind, the bridges and the channel's exits with the first tap's and the
+    /// last command's times. A screen at rest draws no frames, so the time between two frames goes to what the earlier frame
+    /// showed (a pause card left open for a minute is a paused minute, a minute of thinking a minute of play).
     /// </summary>
     public sealed class RoundAttemptRecorder
     {
-        private readonly float _start;
-        private float _last;
+        private readonly double _start;
+        private double _last;
+        private RoundFrame? _previous;
         private bool _blocked;
         private int _inputs;
 
-        public RoundAttemptRecorder(RoundAttempt attempt, float now)
+        public RoundAttemptRecorder(RoundAttempt attempt, double now)
         {
             Attempt = attempt ?? throw new ArgumentNullException(nameof(attempt));
             _start = now;
@@ -58,28 +61,33 @@ namespace Bloomlings.Client.Meta.Stats
         /// <summary>The attempt so far (its <see cref="RoundAttempt.Seconds"/> as of the last frame).</summary>
         public RoundAttempt Attempt { get; }
 
-        /// <summary>A frame at <paramref name="now"/>: the time since the last frame goes where the frame says.</summary>
-        public void Frame(float now, RoundFrame frame)
+        /// <summary>A frame at <paramref name="now"/>: the time since the last frame goes where the last frame showed.</summary>
+        public void Frame(double now, RoundFrame frame)
         {
-            float dt = Math.Max(0f, now - _last);
+            double dt = Math.Max(0.0, now - _last);
             _last = Math.Max(_last, now);
-            Attempt.Seconds = Math.Max(0f, _last - _start);
-            if (frame.Paused)
+            Attempt.Seconds = Math.Max(0.0, _last - _start);
+            if (_previous is RoundFrame was)
             {
-                Attempt.PausedSeconds += dt;
+                if (was.Paused)
+                {
+                    Attempt.PausedSeconds += dt;
+                }
+                else if (was.Intro)
+                {
+                    Attempt.IntroSeconds += dt;
+                }
+                else if (was.Auto)
+                {
+                    Attempt.AutoSeconds += dt;
+                }
+                else if (was.X2 && !was.Won)
+                {
+                    Attempt.X2Seconds += dt;
+                }
             }
-            else if (frame.Intro)
-            {
-                Attempt.IntroSeconds += dt;
-            }
-            else if (frame.Auto)
-            {
-                Attempt.AutoSeconds += dt;
-            }
-            else if (frame.X2 && !frame.Won)
-            {
-                Attempt.X2Seconds += dt;
-            }
+
+            _previous = frame;
 
             if (frame.Blocked && !_blocked)
             {
@@ -94,14 +102,14 @@ namespace Bloomlings.Client.Meta.Stats
         }
 
         /// <summary>The commands given so far in this attempt (a restart starts a new attempt and a new list).</summary>
-        public void Inputs(IReadOnlyList<RoundInput> inputs, float now)
+        public void Inputs(IReadOnlyList<RoundInput> inputs, double now)
         {
             if (inputs.Count == _inputs)
             {
                 return;
             }
 
-            double at = Math.Max(0f, now - _start);
+            double at = Math.Max(0.0, now - _start);
             int taps = 0, extra = 0, ret = 0, shuffle = 0, burst = 0, bridges = 0, channel = 0;
             foreach (RoundInput input in inputs)
             {

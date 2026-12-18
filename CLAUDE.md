@@ -614,8 +614,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `client/Assets/Bloomlings/Meta/Stats/`: `RoundAttempt`, a CSV line read back by its header's names, `RoundStatsLog`,
   `RoundAttemptRecorder`): its start (UTC and local), set (main, Heart Week, an event), level, class, picture, board, pods,
   mechanics, which try at that level, how it ended (won when the win shows, restart, left, or closed: the attempt in play is
-  written beside the log every second, `round-stats-open.csv`, and recovered at the next launch), its time on the app's clock
-  (the background not counted) split into paused, introduction, x2 and the automatic tail, the first tap, the last command,
+  written beside the log every second and when the app goes to the background, `round-stats-open.csv`, and recovered at the
+  next launch), its time on a real monotonic clock (a level at rest draws no frames, so the app's own clock would miss the
+  thinking) stopped in the background (the activity's `OnPause` / `OnResume` → `DesignApp.Suspend` / `Resume`), split by
+  what the screen showed into paused, introduction, x2 and the automatic tail, the first tap, the last command,
   the rules' win, taps, jams, each booster's uses (guided demos and the jam's rescue marked), bridges and channel exits, and
   the x2 button's presses. Settings' dev row "Stats" opens its card (`RoundStatsCard`, `Overlay.RoundStats`, slot
   `ui.stats`): the totals, every attempt newest first a page at a time, Share (the whole CSV through the phone's share sheet,

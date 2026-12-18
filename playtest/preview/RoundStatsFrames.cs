@@ -37,13 +37,15 @@ namespace Bloomlings.Playtest.Preview
             {
                 var empty = new ContentSet(0, 0, Array.Empty<LevelDefinition>(), Array.Empty<BasePicture>());
                 var app = new DesignApp(data, empty, new Silence(), false, rounds: Rounds());
+                // The preview's frames are simulated: the statistics follow the app's clock instead of the real one.
+                app.Stats.Clock = () => app.Now;
                 app.Meta.Save.Progression.HighestCompletedLevel = Math.Max(app.Meta.Save.Progression.HighestCompletedLevel, 30);
                 CloseAll(app);
                 app.GoHome();
                 return app;
             }
 
-            yield return new Fixture(590, "stats-record", "Round stats from real play: L31 restarted after a few taps, then won at x2, then L32 left open when the app closed; a new launch reads all three back (the third as App closed) and the card lists them newest first", (p, data) =>
+            yield return new Fixture(590, "stats-record", "Round stats from real play: L31 restarted after a few taps, then won at x2, then L32 left open (five seconds in the background not counted) when the app closed; a new launch reads all three back (the third as App closed) and the card lists them newest first", (p, data) =>
             {
                 DesignApp app = Launch(data);
                 Run(app, p, 0.3f);
@@ -90,6 +92,14 @@ namespace Bloomlings.Playtest.Preview
                 app.Round.CloseIntro();
                 Run(app, p, 1.5f);
                 Expect(File.Exists(Path.Combine(data, RoundStatsLog.OpenFileName)), "the attempt in play is written beside the log");
+
+                // Five seconds in the background are not counted.
+                double before = app.Stats.Current!.Seconds;
+                app.Suspend();
+                Run(app, p, 5f);
+                app.Resume();
+                Run(app, p, 0.5f);
+                Expect(app.Stats.Current!.Seconds < before + 1.0 && app.Stats.Current.Seconds > before, "the background not counted");
 
                 // A new launch on the same folder (the app was closed).
                 DesignApp again = Launch(data);

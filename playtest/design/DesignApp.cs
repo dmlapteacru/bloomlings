@@ -230,6 +230,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Every attempt at a round level, kept in the data folder (the owner's word of 2026-12-18; Settings' dev row "Stats").</summary>
         public RoundStatsHost Stats { get; }
 
+        /// <summary>The app goes to the background (the host's lifecycle): the round statistics' clock stops.</summary>
+        public void Suspend() => Stats.Suspend();
+
+        /// <summary>The app is back in front: the round statistics' clock runs on.</summary>
+        public void Resume() => Stats.Resume();
+
         private readonly string _dataFolder;
 
         /// <summary>The Scene Album's picture → level map of this build's round levels (spec 007).</summary>

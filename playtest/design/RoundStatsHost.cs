@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.Stats;
@@ -9,8 +10,11 @@ namespace Bloomlings.Playtest.Design
     /// The full playtest's round statistics (the owner's word of 2026-12-18): every attempt at a round level, kept in the app's
     /// data folder (<see cref="RoundStatsLog.FileName"/>, on the phone across launches until cleared). An attempt starts when a
     /// level's screen is open under no lotus and ends as won (the win shows), restarted, left (Home, a dev jump, another level)
-    /// or closed (the app closed in the middle: the open attempt is written beside the log every second and recovered at the
-    /// next start). Settings' dev row "Stats" shows them (<see cref="RoundStatsCard"/>) and shares the file.
+    /// or closed (the app closed in the middle: the open attempt is written beside the log every second and when the app goes
+    /// to the background, and recovered at the next start). Its times run on a real monotonic clock (<see cref="Clock"/>; the
+    /// app's own clock gains at most 0.1 s a frame, and a level at rest draws no frames), stopped while the app is in the
+    /// background (<see cref="Suspend"/>, <see cref="Resume"/>). Settings' dev row "Stats" shows them
+    /// (<see cref="RoundStatsCard"/>) and shares the file.
     /// </summary>
     public sealed class RoundStatsHost
     {
@@ -18,10 +22,13 @@ namespace Bloomlings.Playtest.Design
         public const float CheckpointSeconds = 1f;
 
         private readonly string _folder;
+        private readonly Stopwatch _watch = Stopwatch.StartNew();
+        private double _away;
+        private double _suspendedAt = -1.0;
         private RoundLevelScreen? _round;
         private bool _pending;
         private RoundAttemptRecorder? _recorder;
-        private float _savedAt = float.NegativeInfinity;
+        private double _savedAt = double.NegativeInfinity;
         private int _savedInputs = -1;
 
         public RoundStatsHost(string folder)
@@ -54,6 +61,43 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Every attempt so far, oldest first.</summary>
         public RoundStatsLog Log { get; }
 
+        /// <summary>The real clock in seconds (a monotonic stopwatch; the preview sets the app's simulated clock).</summary>
+        public Func<double>? Clock { get; set; }
+
+        /// <summary>The statistics' time now: the clock without the time spent in the background.</summary>
+        public double Now => (_suspendedAt >= 0.0 ? _suspendedAt : Raw) - _away;
+
+        private double Raw => Clock?.Invoke() ?? _watch.Elapsed.TotalSeconds;
+
+        /// <summary>The app goes to the background: the clock stops and the attempt in play is written beside the log.</summary>
+        public void Suspend()
+        {
+            if (_suspendedAt >= 0.0)
+            {
+                return;
+            }
+
+            if (_recorder != null && _round != null)
+            {
+                _recorder.Frame(Now, Frame(_round, paused: true));
+                Checkpoint(_round);
+            }
+
+            _suspendedAt = Raw;
+        }
+
+        /// <summary>The app is back: the clock runs on from where it stopped.</summary>
+        public void Resume()
+        {
+            if (_suspendedAt < 0.0)
+            {
+                return;
+            }
+
+            _away += Math.Max(0.0, Raw - _suspendedAt);
+            _suspendedAt = -1.0;
+        }
+
         /// <summary>The attempt in play, or null.</summary>
         public RoundAttempt? Current => _recorder?.Attempt;
 
@@ -71,10 +115,11 @@ namespace Bloomlings.Playtest.Design
                 _pending = s != null;
             }
 
+            double now = Now;
             if (_pending && s != null && !app.Transitioning && !app.PreparingLevel)
             {
                 _pending = false;
-                Begin(s, app.Now);
+                Begin(s, now);
             }
 
             if (_recorder == null || s == null)
@@ -82,28 +127,20 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            _recorder.Frame(app.Now, new RoundFrame(
-                paused: app.Overlays.Count > 0,
-                intro: s.Intro != null || s.Guide != null,
-                x2: app.Meta.Save.Settings.Speed2x,
-                auto: s.Auto,
-                blocked: s.Blocked,
-                won: s.Won));
-            _recorder.Inputs(s.Play.Inputs, app.Now);
+            _recorder.Frame(now, Frame(s, paused: app.Overlays.Count > 0));
+            _recorder.Inputs(s.Play.Inputs, now);
             if (s.Won && s.EndShownAt >= 0f)
             {
                 Finish(RoundOutcome.Won);
             }
-            else if (app.Now - _savedAt >= CheckpointSeconds || s.Play.Inputs.Count != _savedInputs)
+            else if (now - _savedAt >= CheckpointSeconds || s.Play.Inputs.Count != _savedInputs)
             {
-                _savedAt = app.Now;
-                _savedInputs = s.Play.Inputs.Count;
-                Write(RoundStatsLog.OpenFileName, RoundStatsLog.CsvOf(_recorder.End(RoundOutcome.Closed, s.DemoBoosterUses, s.RescueUsed)));
+                Checkpoint(s);
             }
         }
 
         /// <summary>The level restarts (before its rules start over): the attempt ends and the next one starts.</summary>
-        public void Restarted(RoundLevelScreen s, float now)
+        public void Restarted(RoundLevelScreen s)
         {
             if (s != _round)
             {
@@ -111,10 +148,33 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The commands given since the last frame count too.
+            double now = Now;
             _recorder?.Inputs(s.Play.Inputs, now);
             Finish(RoundOutcome.Restart);
             _pending = false;
             Begin(s, now);
+        }
+
+        /// <summary>What the level's screen shows now.</summary>
+        private RoundFrame Frame(RoundLevelScreen s, bool paused) => new RoundFrame(
+            paused: paused,
+            intro: s.Intro != null || s.Guide != null,
+            x2: s.Meta.Save.Settings.Speed2x,
+            auto: s.Auto,
+            blocked: s.Blocked,
+            won: s.Won);
+
+        /// <summary>Writes the attempt in play beside the log (recovered as closed if the app does not come back).</summary>
+        private void Checkpoint(RoundLevelScreen s)
+        {
+            if (_recorder == null)
+            {
+                return;
+            }
+
+            _savedAt = Now;
+            _savedInputs = s.Play.Inputs.Count;
+            Write(RoundStatsLog.OpenFileName, RoundStatsLog.CsvOf(_recorder.End(RoundOutcome.Closed, s.DemoBoosterUses, s.RescueUsed)));
         }
 
         /// <summary>The x2 button was pressed during the level.</summary>
@@ -127,7 +187,7 @@ namespace Bloomlings.Playtest.Design
             Delete(RoundStatsLog.FileName);
         }
 
-        private void Begin(RoundLevelScreen s, float now)
+        private void Begin(RoundLevelScreen s, double now)
         {
             string set = s.Browse == null ? "main" : s.Browse.Season ? "heartweek" : "event:" + s.Browse.Pack.Id;
             var attempt = new RoundAttempt
@@ -145,7 +205,7 @@ namespace Bloomlings.Playtest.Design
                 Try = Log.NextTry(set, s.Level),
             };
             _recorder = new RoundAttemptRecorder(attempt, now);
-            _savedAt = float.NegativeInfinity;
+            _savedAt = double.NegativeInfinity;
             _savedInputs = -1;
         }
 

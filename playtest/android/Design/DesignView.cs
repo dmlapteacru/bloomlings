@@ -186,6 +186,16 @@ namespace Bloomlings.Playtest.Droid
                 $"slow frame on {_app.Screen}: {ms:0} ms, {spent.Rasters} pictures made in {spent.RasterMilliseconds:0} ms ({spent.RasterBytes / 1024} KiB), {spent.Loads} read back in {spent.LoadMilliseconds:0} ms, {spent.Masks} masks, {spent.Backdrops} backdrops, {spent.Milliseconds:0} ms on pictures in all");
         }
 
+        /// <summary>The activity paused (the app in the background): the round statistics' clock stops.</summary>
+        public void AppPaused() => _app.Suspend();
+
+        /// <summary>The activity resumed: the round statistics' clock runs on, and the view draws.</summary>
+        public void AppResumed()
+        {
+            _app.Resume();
+            Invalidate();
+        }
+
         /// <summary>
         /// The system back: closes the top card as its close does, else a page as its back button does
         /// (<see cref="DesignApp.Back"/>); false when there is nothing to close, so the activity does what the system does.

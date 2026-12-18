@@ -25,8 +25,8 @@ namespace Bloomlings.Client.Meta.Stats
     /// One attempt at a round level (the owner's word of 2026-12-18: "statistics of the rounds played, kept on the phone always;
     /// the time of each level from start to end, a breakdown by level; every level, also the ones not finished and played
     /// again; whether I used boosters and which, whether I used the x2 button; the level's number and whether it is Hard,
-    /// Super Hard or normal"). All times are seconds on the app's clock from the level's screen opening (the app's clock stops
-    /// in the background, so a phone call is not counted). A line of <see cref="RoundStatsLog"/>'s CSV file.
+    /// Super Hard or normal"). All times are seconds on a real clock from the level's screen opening, stopped while the app is
+    /// in the background (a phone call is not counted). A line of <see cref="RoundStatsLog"/>'s CSV file.
     /// </summary>
     public sealed class RoundAttempt
     {
@@ -72,7 +72,7 @@ namespace Bloomlings.Client.Meta.Stats
         /// <summary>From the screen opening to the win showing (or the attempt's end).</summary>
         public double Seconds { get; set; }
 
-        /// <summary>The time a card was open over the level (pause, Settings).</summary>
+        /// <summary>The time a card was open over the level (pause, Settings, this card).</summary>
         public double PausedSeconds { get; set; }
 
         /// <summary>The time the level's introduction card or a guided spotlight showed.</summary>

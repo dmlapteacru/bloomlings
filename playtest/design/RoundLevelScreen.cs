@@ -705,7 +705,7 @@ namespace Bloomlings.Playtest.Design
         public void Restart()
         {
             // The round statistics: this attempt ends as restarted, the next one starts.
-            _app.Stats.Restarted(this, _app.Now);
+            _app.Stats.Restarted(this);
             Play.Restart();
             _ladder.Reset();
             TrayMotion.Clear();

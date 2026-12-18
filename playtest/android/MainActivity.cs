@@ -66,6 +66,20 @@ namespace Bloomlings.Playtest
         }
 #pragma warning restore CS0618, CS0672, CA1422
 
+        /// <summary>The app goes to the background: the round statistics' clock stops and the attempt in play is kept.</summary>
+        protected override void OnPause()
+        {
+            base.OnPause();
+            _view?.AppPaused();
+        }
+
+        /// <summary>The app is back in front: the round statistics' clock runs on.</summary>
+        protected override void OnResume()
+        {
+            base.OnResume();
+            _view?.AppResumed();
+        }
+
 #pragma warning disable CS0618, CS0672, CA1422 // The older back key path, still used while the system does not route back to callbacks.
         public override void OnBackPressed()
         {

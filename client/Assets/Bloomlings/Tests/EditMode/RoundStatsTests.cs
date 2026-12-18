@@ -91,17 +91,31 @@ namespace Bloomlings.Client.Tests
             r.Frame(21f, new RoundFrame(paused: false, intro: false, x2: true, auto: true, blocked: false, won: true));
             r.X2Toggled();
             RoundAttempt a = r.End(RoundOutcome.Won, demoBoosters: 1, rescue: true);
+            // Each interval goes to what the frame before it showed (a screen at rest draws no frames).
             Assert.That(a.Seconds, Is.EqualTo(11).Within(1e-4));
-            Assert.That(a.IntroSeconds, Is.EqualTo(1).Within(1e-4));
-            Assert.That(a.PausedSeconds, Is.EqualTo(1).Within(1e-4));
-            Assert.That(a.X2Seconds, Is.EqualTo(5).Within(1e-4), "13 to 15, then 17, 18 and 19; not the paused second");
-            Assert.That(a.AutoSeconds, Is.EqualTo(2).Within(1e-4));
+            Assert.That(a.IntroSeconds, Is.EqualTo(2).Within(1e-4), "11 to 13 under the introduction");
+            Assert.That(a.PausedSeconds, Is.EqualTo(1).Within(1e-4), "16 to 17 under the pause card");
+            Assert.That(a.X2Seconds, Is.EqualTo(4).Within(1e-4), "15 to 16 and 17 to 20");
+            Assert.That(a.AutoSeconds, Is.EqualTo(1).Within(1e-4), "20 to 21");
             Assert.That(a.Jams, Is.EqualTo(1), "one jam, however many frames it lasts");
             Assert.That(a.WonSeconds, Is.EqualTo(11).Within(1e-4));
             Assert.That(a.FirstTapSeconds, Is.EqualTo(3).Within(1e-4));
             Assert.That(a.LastInputSeconds, Is.EqualTo(8).Within(1e-4));
             Assert.That((a.Taps, a.ExtraSlot, a.Shuffle, a.Return, a.BloomBurst), Is.EqualTo((2, 1, 2, 0, 0)));
             Assert.That((a.DemoBoosters, a.Rescue, a.X2Toggles, a.Outcome), Is.EqualTo((1, true, 1, RoundOutcome.Won)));
+        }
+
+        [Test]
+        public void ALongRestWithoutFrames_CountsAsWhatTheScreenShowed()
+        {
+            var r = new RoundAttemptRecorder(new RoundAttempt { Level = 7 }, 100.0);
+            r.Frame(100.0, new RoundFrame(paused: false, intro: false, x2: false, auto: false, blocked: false, won: false));
+            r.Frame(160.0, new RoundFrame(paused: true, intro: false, x2: false, auto: false, blocked: false, won: false));
+            r.Frame(220.0, new RoundFrame(paused: false, intro: false, x2: false, auto: false, blocked: false, won: false));
+            RoundAttempt a = r.End(RoundOutcome.Left, 0, false);
+            Assert.That(a.Seconds, Is.EqualTo(120).Within(1e-6));
+            Assert.That(a.PausedSeconds, Is.EqualTo(60).Within(1e-6), "the minute under the pause card, though its closing frame was not paused");
+            Assert.That(a.ActiveSeconds, Is.EqualTo(60).Within(1e-6), "the minute of thinking before it is play");
         }
 
         [Test]
