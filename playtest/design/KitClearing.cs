@@ -16,17 +16,21 @@ namespace Bloomlings.Playtest.Design
         /// <see cref="ClearPreview"/> in its stone border with the arch under its middle and the slot below, cleared in the
         /// style in a loop on the painter's clock.
         /// </summary>
-        public static void ClearingPreview(IPainter p, Box well, ClearStyle style, bool catalog = false)
+        public static void ClearingPreview(IPainter p, Box well, ClearStyle style, bool catalog = false, bool boxed = false)
         {
             p.Mark("ui.card.clearing");
-            ClearPreview preview=catalog ? ClearPreview.Catalog(style) : ClearPreview.Of(style);
+            // Boxed: the Animations tab's card in the Shop's look (the owner's word of 2026-12-18, "remove that wall"): the
+            // tiles fill the box, no stone border and no arch.
+            catalog |= boxed;
+            ClearPreview preview=boxed ? ClearPreview.Boxed(style) : catalog ? ClearPreview.Catalog(style) : ClearPreview.Of(style);
             float t=preview.PreviewTime((float)p.Now);
-            Box bounds = preview.ViewBounds;
-            float cell = Math.Min(well.Width * (catalog ? .98f : .84f) / bounds.Width, well.Height * (catalog ? .98f : .9f) / bounds.Height);
+            Box bounds = boxed ? new Box(0f, 0f, preview.BoardColumns, preview.BoardRows) : preview.ViewBounds;
+            float fill = boxed ? 1f : catalog ? .98f : .84f;
+            float cell = Math.Min(well.Width * fill / bounds.Width, well.Height * (boxed ? 1f : catalog ? .98f : .9f) / bounds.Height);
             float ox = well.CenterX - bounds.CenterX*cell;
             float oy = well.CenterY - bounds.CenterY*cell;
             var grid = new Box(ox, oy, ox + (preview.BoardColumns * cell), oy + (preview.BoardRows * cell));
-            StoneBorder(p, grid, cell);
+            if (!boxed) StoneBorder(p, grid, cell);
             Rgba ground = Visuals.ColorOf(preview.Variant).Lighten(0.55f);
             for (int row = 0; row < preview.BoardRows; row++)
             {
@@ -54,7 +58,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             var entry = new Box(ox + (preview.DoorColumn * cell), oy + ((preview.BoardRows - 1) * cell), ox + ((preview.DoorColumn + 1) * cell), oy + (preview.BoardRows * cell));
-            EntryArch(p, BoardLayout.ArchOf(entry, EntrySide.Bottom));
+            if (!boxed) EntryArch(p, BoardLayout.ArchOf(entry, EntrySide.Bottom));
             Box slot = preview.SlotAt;
             var plate = new Box(ox + (slot.Left * cell), oy + (slot.Top * cell), ox + (slot.Right * cell), oy + (slot.Bottom * cell));
             int count = preview.Count(t);

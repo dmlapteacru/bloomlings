@@ -1422,7 +1422,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.card.clearing") && p.Slots.Contains("fx.clear.fireflies"), "the cards' live previews");
             });
 
-            yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to the Head Bonk (the owner's paid style of 2026-11-04) and the wide Parade", (p, data) =>
+            yield return new Fixture(48, "store-animations-bonk", "Extra: the Store's Animations scrolled to the Head Bonk (the owner's paid style of 2026-11-04) and the Parade", (p, data) =>
             {
                 DesignApp app = Progressed(App(data), content, 44);
                 app.Meta.Economy.Grant(12000, null);
@@ -1454,7 +1454,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.StoreTab == 1, "a tap on the Animations tab shows the clearing styles");
                 Run(app, p, 0.1f);
                 ReferenceStoreRegions r = ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets, hasCosmetics: true);
-                Box bubbles = ShopCatalogDesign.AnimationCard(ShopCatalogDesign.Viewport(r,false),ClearStyles.Free.Count+ClearStyles.Bought.ToList().IndexOf(ClearStyle.Bubbles));
+                Box bubbles = ShopCatalogDesign.ClearingCard(ShopCatalogDesign.Viewport(r,false),ClearStyles.Free.Count+ClearStyles.Bought.ToList().IndexOf(ClearStyle.Bubbles));
                 int petals = app.Meta.Economy.Petals;
                 Tap(p, Box.FromCenter(bubbles.CenterX, bubbles.CenterY, 1f, 1f));
                 Expect(!app.Meta.Clearing.Owns(ClearStyle.Bubbles) && app.Meta.Economy.Petals == petals, "a style is not bought before Level 40");
@@ -1517,14 +1517,16 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("clearing.chosen")) && Shows(p, NumberText.Group(app.Meta.Clearing.PriceOf(ClearStyle.Bubbles))), "Munchers Chosen, the others their price (no Buy word)");
                 petals = app.Meta.Economy.Petals;
                 int bubblesCard = ClearStyles.Free.Count + ClearStyles.Bought.ToList().IndexOf(ClearStyle.Bubbles);
-                Box bubbles = ShopCatalogDesign.Parts(ShopCatalogDesign.AnimationCard(ShopCatalogDesign.Viewport(r,false),bubblesCard),false).Action;
+                Box bubblesArea = ShopCatalogDesign.Viewport(r,false);
+                Box bubblesCardBox = ShopCatalogDesign.ClearingCard(bubblesArea,bubblesCard);
+                Box bubbles = ShopCatalogDesign.ClearingParts(bubblesCardBox,bubblesArea.Width).Action;
                 Tap(p, bubbles);
                 Expect(app.IsOpen(Overlay.Purchase) && app.Purchase.Offer!.Name == PlaytestText.T("clearing.bubbles") && !app.Meta.Clearing.Owns(ClearStyle.Bubbles), "Bubbles' Buy asks first");
                 Run(app, p, 0.3f);
                 Tap(p, confirm.Cancel);
                 Expect(!app.Meta.Clearing.Owns(ClearStyle.Bubbles) && app.Meta.Economy.Petals == petals, "Cancel buys nothing");
                 Run(app, p, 0.1f);
-                Tap(p, Box.FromCenter(ShopCatalogDesign.AnimationCard(ShopCatalogDesign.Viewport(r,false),bubblesCard).CenterX, ShopCatalogDesign.AnimationCard(ShopCatalogDesign.Viewport(r,false),bubblesCard).Top + (ShopCatalogDesign.AnimationCard(ShopCatalogDesign.Viewport(r,false),bubblesCard).Height * 0.3f), 1f, 1f));
+                Tap(p, Box.FromCenter(bubblesCardBox.CenterX, bubblesCardBox.Top + (bubblesCardBox.Height * 0.3f), 1f, 1f));
                 Expect(app.IsOpen(Overlay.Purchase), "a tap on the card's preview asks too");
                 Expect(app.Back() && app.Overlays.Count == 0 && !app.Meta.Clearing.Owns(ClearStyle.Bubbles), "the system back buys nothing");
                 Run(app, p, 0.1f);
@@ -1538,10 +1540,10 @@ namespace Bloomlings.Playtest.Preview
                 // The frame: Pushers' confirmation over the tab, its live preview in the well.
                 Box animationArea = ShopCatalogDesign.Viewport(r, false);
                 int pushersIndex = ClearStyles.Free.Count + ClearStyles.Bought.ToList().IndexOf(ClearStyle.Pushers);
-                Box pushersCard = ShopCatalogDesign.AnimationCard(animationArea, pushersIndex);
+                Box pushersCard = ShopCatalogDesign.ClearingCard(animationArea, pushersIndex);
                 app.ShopScrollOffset = Math.Max(0, pushersCard.Bottom - animationArea.Bottom + animationArea.Width * .025f);
                 Run(app, p, .1f);
-                Tap(p, ShopCatalogDesign.Parts(pushersCard.Offset(0, -app.ShopScrollOffset), false, pushersIndex == 6).Action);
+                Tap(p, ShopCatalogDesign.ClearingParts(pushersCard.Offset(0, -app.ShopScrollOffset), animationArea.Width).Action);
                 Expect(app.IsOpen(Overlay.Purchase), "Pushers' Buy asks");
                 Run(app, p, 2.5f);
                 Expect(p.Slots.Contains("ui.card.purchase") && p.Slots.Contains("fx.clear.pushers"), "the card with the live preview");
