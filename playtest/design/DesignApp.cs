@@ -52,7 +52,7 @@ namespace Bloomlings.Playtest.Design
         Settings,
         PrivacyPolicy,
 
-        /// <summary>The round statistics' card (Settings' dev row "Stats", the owner's word of 2026-12-18).</summary>
+        /// <summary>The round statistics' card (Settings' "Stats" beside Account, the owner's word of 2026-12-18).</summary>
         RoundStats,
         Account,
         CompetitionRules,
@@ -227,7 +227,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The last win's rewards being handed out on Home (<see cref="HomeAfterWin"/>), or null.</summary>
         public HomeReward? HomeReward { get; private set; }
 
-        /// <summary>Every attempt at a round level, kept in the data folder (the owner's word of 2026-12-18; Settings' dev row "Stats").</summary>
+        /// <summary>Every attempt at a round level, kept in the data folder (the owner's word of 2026-12-18; Settings' "Stats" beside Account).</summary>
         public RoundStatsHost Stats { get; }
 
         /// <summary>The app goes to the background (the host's lifecycle): the round statistics' clock stops.</summary>

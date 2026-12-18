@@ -111,7 +111,11 @@ namespace Bloomlings.Playtest.Design
             float petalTop=top+p.U(DesignTokens.Size.TouchMin+12);
             PetalRow(p,app,new Box(r.Body.Left,petalTop,r.Body.Right,petalTop+p.U(DesignTokens.Size.TouchMin)));
             Box account=ScreenLayout.CardButton(r.Body,petalTop+p.U(DesignTokens.Size.TouchMin+24),false,p.Scale);
-            Kit.SecondaryButton(p,account,PlaytestText.T("account.panel.title"),()=>app.OpenOverlay(Overlay.Account),style:PopupDesign.Label);
+            // The account and, beside it, the playtest's round statistics (the owner's word of 2026-12-18; opened over a level
+            // without leaving it, so the attempt goes on).
+            float half=(account.Width-p.U(16))/2f;
+            Kit.SecondaryButton(p,new Box(account.Left,account.Top,account.Left+half,account.Bottom),PlaytestText.T("account.panel.title"),()=>app.OpenOverlay(Overlay.Account),style:PopupDesign.Label);
+            Kit.SecondaryButton(p,new Box(account.Right-half,account.Top,account.Right,account.Bottom),PlaytestText.T("dev.stats"),()=>{app.StatsPage=0;app.OpenOverlay(Overlay.RoundStats);},style:PopupDesign.Label);
             Box policy=ScreenLayout.CardButton(r.Body,account.Bottom+p.U(18),false,p.Scale);
             Kit.SecondaryButton(p,policy,PlaytestText.T("settings.privacy_policy"),()=>app.OpenOverlay(Overlay.PrivacyPolicy),style:PopupDesign.Label);
             Kit.EndCard(p);
@@ -164,7 +168,7 @@ namespace Bloomlings.Playtest.Design
         }
         private static void DevRow(IPainter p, DesignApp app, Box row)
         {
-            string[] labels = { "−1", "+1", "+10", PlaytestText.T("round.jump.dev"), "Reset", PlaytestText.T("dev.bubbles"), PlaytestText.T("dev.stats") };
+            string[] labels = { "−1", "+1", "+10", PlaytestText.T("round.jump.dev"), "Reset", PlaytestText.T("dev.bubbles") };
             Action[] actions =
             {
                 () => app.Meta.StepBack(),
@@ -173,7 +177,6 @@ namespace Bloomlings.Playtest.Design
                 app.AskJumpToLevel,
                 app.ResetProfile,
                 () => { app.BubbleTuner = true; BubbleTuner.Folded = false; app.GoHome(); },
-                () => { app.StatsPage = 0; app.OpenOverlay(Overlay.RoundStats); },
             };
             string caption = "Level " + app.Meta.CurrentLevel.ToString(System.Globalization.CultureInfo.InvariantCulture);
             float label = p.MeasureText(caption, T.Caption) + (row.Height * 0.2f);
@@ -186,12 +189,10 @@ namespace Bloomlings.Playtest.Design
                 Kit.RaisedRow(p, pill, pill.Height / 2f);
                 p.Text(labels[i], pill.CenterX, pill.CenterY - (pill.Height * 0.03f), T.ButtonSecondary, C.InkBrown, pill.Width * 0.86f, 0.8f, TextLook.Plain(C.InkBrown));
                 Action action = actions[i];
-                bool stays = i == actions.Length - 1;
                 p.Hit(cells[i], () =>
                 {
                     action();
-                    // The statistics card opens over the level (going Home would end the attempt).
-                    if (!stays && (app.Screen == Screen.Level || app.Screen == Screen.RoundLevel))
+                    if (app.Screen == Screen.Level || app.Screen == Screen.RoundLevel)
                     {
                         app.GoHome();
                     }

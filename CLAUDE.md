@@ -622,7 +622,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (running with none) and the automatic tail (the owner's plan of 2026-12-18, §6 and §8), with the x2 time and the
   background apart, the launch (`session`) and the APK's build, the first tap, the last command,
   the rules' win, taps, jams, each booster's uses (guided demos and the jam's rescue marked), bridges and channel exits, and
-  the x2 button's presses. Settings' dev row "Stats" opens its card (`RoundStatsCard`, `Overlay.RoundStats`, slot
+  the x2 button's presses. Settings' "Stats" beside Account opens its card (`RoundStatsCard`, `Overlay.RoundStats`, slot
   `ui.stats`): the totals, every attempt newest first a page at a time, Share (the whole CSV through the phone's share sheet,
   `IShareText`, the APK's `ShareText`) and Clear (a second tap within 3 s). Unity does not record them yet.
 - The plan for the mini-games, events and the main game's pace (the owner's v0.1 of 2026-12-18, Russian, "our plans for the
