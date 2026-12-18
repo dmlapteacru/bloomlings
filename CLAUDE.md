@@ -630,7 +630,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `product/plans/minigames-events-and-pace-2026-12-18.md` (the four mini-games, ideas 05–24, the big seasonal events, the
   pace and attention budget, the economy hypotheses deferred until the round statistics are in, the data to collect and the
   technical split). An idea in its catalogue is not a task until the owner asks for it; its numbers are examples, not
-  balance.
+  balance. Its addendum 02 after the second playtest (the owner's of 2026-12-18, "the second version of the mini-games' rules
+  and roadmap"): `product/plans/minigames-playtest-02-2026-12-18.md` (the HTML prototype `Bloomlings_Playtest_02.html` it
+  names is not in the repo). The eight modes tried stay for design (05 Ladybug Match, 09 Lucky Mushrooms, 10 Flower Pop,
+  11 Bloom Merge, 12 Water Ways, 16 Butterfly Catch A loop and B shaped net, 20 Bloom Journey, 23 Bloom Makeover), and for
+  them its rules win over the catalogue's; 22 Tree of Life is deferred and 06 Honey Rush dropped. Its binding design rule:
+  every mini-game has its own animated passage between stages in its scene (the result, the next goal and the nearest
+  reward, then play at once; no popup with a lone Next but in technical prototypes; the passage spends no resource; the
+  outcome fixed and credited before the show, so re-entering or skipping never pays twice), with its §2 rhythm (0.8–1.4 s
+  between small stages, 1.5–2.5 s a new map or chapter), §4's six storyboard frames, and first ideas for Garden, Slingshot,
+  Drops and Nectar (their rules unchanged).
 - The weekly mini-games (the owner, 2026-12-13; `product/plans/minigames-and-hero-rewards-2026-12-13.md`): four in turn,
   Tuesday to Friday. Twig's Slingshot is a playable prototype in the full playtest: Home has one slingshot bubble
   (`ui.home.bubble.minigame`, the owner's `Decor/bubble-slingshot.png`; the owner's word of 2026-12-14) opening Slingshot+
