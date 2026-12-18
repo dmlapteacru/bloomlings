@@ -41,6 +41,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The level's colours, for the win's confetti.</summary>
         IReadOnlyList<Rgba> ConfettiColors { get; }
 
+        /// <summary>The win's button label (Next, or Continue where it leads back Home or to a map).</summary>
+        string NextLabel { get; }
+
         void Next();
 
         void Restart();
@@ -131,7 +134,7 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
             p.PopAlpha();
 
-            Kit.PrimaryButton(p, r.Next, PlaytestText.T("common.next"), s.Next, T.ButtonLarge, decorate: true, breathe: true);
+            Kit.PrimaryButton(p, r.Next, s.NextLabel, s.Next, T.ButtonLarge, decorate: true, breathe: true);
             // While the win fades in, the gameplay's own Pause above it still takes the taps (LevelScreen).
             PauseButton(p, s, r, since >= WinFadeSeconds);
             p.PopAlpha();

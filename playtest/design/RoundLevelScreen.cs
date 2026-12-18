@@ -750,7 +750,14 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>Next on the win: the milestone card when this level had one, else the next level through the lotus iris.</summary>
+        /// <summary>The win's button: Next while browsing an event's pictures, else Continue (back to the map or Home).</summary>
+        public string NextLabel => PlaytestText.T(Browse != null && !Browse.Season ? "common.next" : "home.continue");
+
+        /// <summary>
+        /// The win's button: the milestone card when this level had one, else Home through the lotus iris, where the win's
+        /// rewards are handed out (the owner's word of 2026-12-18; <see cref="DesignApp.HomeAfterWin"/>). Heart Week goes back
+        /// to its map, an event's pictures on to the next.
+        /// </summary>
         public void Next()
         {
             if (Browse != null && Browse.Season)
@@ -774,7 +781,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            _app.NextLevel();
+            _app.HomeAfterWin(Level, Difficulty);
         }
 
         public void ToggleSpeed()
