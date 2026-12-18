@@ -357,7 +357,7 @@ Ladybug Match's page (catalogue game 05; plan `product/plans/minigames-playtest-
 page out, the playtest's `LadybugMatchScreen` draws it). The originals stay in `tools/ladybug-match/source/` (source data,
 never APK assets); `python3 -I tools/ladybug-match/prepare_ladybug.py` writes the derivatives (record
 `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`). While a file is missing, a drawn
-purple stage, the title on the wooden sign, rounded cards and coloured dots stand in.
+purple stage, the title on the wooden sign, rounded cards, plain red curtains and coloured dots stand in.
 
 | # | File | Size | What | Slot |
 |---|---|---|---|---|
@@ -366,9 +366,10 @@ purple stage, the title on the wooden sign, rounded cards and coloured dots stan
 | M3 | `ladybug-card-back.png` | 384 × 383 | a card face down: a green leaf tile | `ui.minigame.ladybug.card` |
 | M4 | `ladybug-card-front.png` | 384 × 385 | a card face up: a cream tile under its picture | `ui.minigame.ladybug.card` |
 | M5 | `ladybug-card-gold.png` | 384 × 385 | the golden pair's face: a gold tile under the star | `ui.minigame.ladybug.card` |
-| M6 | `ladybug-leaf.png` | 384 × 405 | a leaf: the attempts' icon on the leaves' card, the bubbles' token, and the big leaf turning over the board between layouts | `ui.minigame.ladybug.leaf` |
+| M6 | `ladybug-leaf.png` | 384 × 405 | a leaf: the attempts' icon on the leaves' card and the bubbles' token | `ui.minigame.ladybug.leaf` |
 | M7 | `ladybug-check.png` | 192 × 194 | a green check at a found pair's corner | `ui.minigame.ladybug.check` |
-| M8 | `ladybug-runner.png` | 320 × 280 | the ladybug running: the passage's run along the board's top edge to the dew drop | `ui.minigame.ladybug.runner` |
+| M8 | `ladybug-runner.png` | 320 × 280 | the ladybug running, bobbing over the title on the closed curtains | `ui.minigame.ladybug.runner` |
+| M11 | `ladybug-curtain-left.jpg`, `ladybug-curtain-right.jpg` | 542 × 2340 each, JPEG | the theatre's two curtains (the owner's curtain demo of 2026-12-18): between layouts they close over the whole page from its sides, show the next scene, its reward and a caption, and open on the next layout | `ui.minigame.ladybug.curtain` |
 | M9 | `bubble-ladybug.png` | 491 × 426 | a ladybug flying before two leaf cards: Home's Ladybug bubble | `ui.home.bubble.ladybug` |
 | M10 | `ladybug-item-*.png` (16) | 256 × 256 each | the cards' pictures: acorn, apple, bee, blueberries, butterfly, caterpillar, cherries, daisy, ladybug, lemon, mushroom, snail, star (the golden pair), strawberry, sunflower, tulip | `ui.minigame.ladybug.item` |
 

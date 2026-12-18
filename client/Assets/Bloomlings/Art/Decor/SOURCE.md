@@ -182,7 +182,10 @@ same numbers).
   is not kept): every picture's alpha cleaned (the faint noise under alpha 40 cleared, only what touches the solid body
   kept, near-opaque made opaque); the cards, the logo, the leaf, the check, the runner and the bubble cut to their alpha boxes
   and resized with Lanczos (premultiplied) to their width (never wider than they came); the sixteen pictures under the cards
-  kept on the owner's 256 px square canvas; the theatre saved as an opaque JPEG at its size.
+  kept on the owner's 256 px square canvas; the theatre saved as an opaque JPEG at its size. The two curtains (the owner's
+  LM_Curtain_Demo.html of 2026-12-18, "the passage between the levels will be through the curtains", its LM_Curtain_Left.png
+  and LM_Curtain_Right.png kept in `source/UI/`; the demo itself, the same pictures with a trial passage, is not kept) saved as
+  opaque JPEGs at their size.
 - The sack of acorns (the owner's picture of 2026-12-15, "use this instead of the stack of acorns"), by
   `tools/slingshot-skins/prepare_sack.py`: its black backdrop glows in the object's own colours, so a segmentation model
   cut it out (rembg 2.0.x's isnet-general-use, a tool only; its mask kept as `tools/slingshot-skins/source/scene/acorn-sack.mask.png`),
@@ -235,9 +238,11 @@ same numbers).
 | `ladybug-card-back.png` | Ladybug Match: a card's back, a glossy green leaf on a rounded green tile | `Cards/Back.png` 512 × 512 `6ee37accf05a8335df30894cbd931c65097600c51341a220007e49801cd6257d` | 384 × 383 | `ed7bdd2a1bfdf550692d7f7de9ebd00b7795633381c0600abbf7eb8d5e242fad` |
 | `ladybug-card-front.png` | Ladybug Match: a card's face, a cream rounded tile | `Cards/Front.png` 512 × 512 `ae48860a2feabd093d3fac714ddb5100f86347b1129bf1b5e54c175412e07b4b` | 384 × 385 | `684dee0f6f7bf2212c703356188da95162896c4db24f90959a5048336ca0159e` |
 | `ladybug-card-gold.png` | Ladybug Match: the golden pair's face, a gold rounded tile | `Cards/Gold.png` 512 × 512 `e3674dde451b9f6aa1e7760fdd4bc6b6062a8371ba7b078dd0d3b6c1d3accf5d` | 384 × 385 | `00abe4c9975a06b47e4b8a6639aa9f6d1ef379e55cac6b4245974f54c20010a9` |
-| `ladybug-leaf.png` | Ladybug Match: a glossy green leaf (the game's leaves, and the leaf turning the board between stages) | `UI/Leaf.png` 512 × 512 `76f303fceddc3a4a1dfa1f86a4d67c054ba7d5e8043e2f5d6a38350f9ba81b3a` | 384 × 405 | `37ce3fb350268b886eeebc4c098fb7d6b7f4c82453b821d46f903a2769e611e6` |
+| `ladybug-leaf.png` | Ladybug Match: a glossy green leaf (the game's leaves) | `UI/Leaf.png` 512 × 512 `76f303fceddc3a4a1dfa1f86a4d67c054ba7d5e8043e2f5d6a38350f9ba81b3a` | 384 × 405 | `37ce3fb350268b886eeebc4c098fb7d6b7f4c82453b821d46f903a2769e611e6` |
 | `ladybug-check.png` | Ladybug Match: a green round check (a found pair) | `UI/Check.png` 256 × 256 `fb55a0afe9e866065723a3a909dac104fbf613f9ba6a65c705dc7b79472d011d` | 192 × 194 | `87af66c924f6517f7a6cfcc12e5e5ff24c2f560cddb082a41a040050bfc59b95` |
-| `ladybug-runner.png` | Ladybug Match: a running ladybug (along the bar's fill, and over the board between stages) | `UI/Runner.png` 432 × 400 `387ed35aee4a436c34dc6a0b63b812ae340c129f0f0a1ce44ee4062acaa725c5` | 320 × 280 | `c888d8c6bda01b4f35235a267fd675a3dee71162b55b14f71b9ab4fe934bbebe` |
+| `ladybug-runner.png` | Ladybug Match: a running ladybug (on the closed curtains between stages) | `UI/Runner.png` 432 × 400 `387ed35aee4a436c34dc6a0b63b812ae340c129f0f0a1ce44ee4062acaa725c5` | 320 × 280 | `c888d8c6bda01b4f35235a267fd675a3dee71162b55b14f71b9ab4fe934bbebe` |
+| `ladybug-curtain-left.jpg` | Ladybug Match: the left stage curtain, red velvet folds with a gold trim along its inner edge (closing over the page between stages) | `UI/LM_Curtain_Left.png` 542 × 2340 `ca6c5601f8ac1dfc3136a9ff758bb1a6d3367ff1cfb814d17f3027b149fa1577` | 542 × 2340 JPEG | `4aa4a860763cdfafd19c9566ac257fa06bc707a01f2f7e179ce54884565cae35` |
+| `ladybug-curtain-right.jpg` | Ladybug Match: the right stage curtain, its twin with the gold trim on its left edge | `UI/LM_Curtain_Right.png` 542 × 2340 `120943da4cb62363470b4ac4fa8d73fd1a3e1d21a48af3771c18faacf41e44f2` | 542 × 2340 JPEG | `0b0edbce60e0bc84d7b2348e034c3107541a45ac42bbdb6dfbe41061afa86573` |
 | `bubble-ladybug.png` | Ladybug Match: a flying ladybug in front of two leaf cards (Home's bubble) | `UI/Event.png` 512 × 512 `46f9620e879c2973cd92457fc284361c44d158a5e387194a3567ad59fca2ff39` | 491 × 426 | `9eb3ad69c2ebc4ee1f039cc66bbd269e34f84e92e8ad9c17bee5a2ce3b91773c` |
 | `ladybug-item-acorn.png` | Ladybug Match: an acorn (a picture under the cards) | `Items/Acorn.png` 256 × 256 `3bcbcb3f89afe3ae7740ef0e850bd0c274d9920a94add2f3167153e3be5dbab6` | 256 × 256 | `ceebd092f7811b8e42708a69a5b2924071485d64631ed527b6e513fb05d37fda` |
 | `ladybug-item-apple.png` | Ladybug Match: a red apple (a picture under the cards) | `Items/Apple.png` 256 × 256 `8c3c88a71fb016d875bb3a1a344e9fda9ddf6f499af1c582cea8f0ee9f3ba634` | 256 × 256 | `6bda8faa53f8e57a4bdb7ed6a4a7408825542f9238bd7aea969cc1ecb7eda7cb` |

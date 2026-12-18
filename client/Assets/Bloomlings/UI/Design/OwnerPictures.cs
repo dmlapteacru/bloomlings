@@ -233,9 +233,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// Ladybug Match's pictures (the owner's of 2026-12-18, prepared by <c>tools/ladybug-match/prepare_ladybug.py</c>), in the
         /// Decor folder: the page's theatre (an opaque JPEG, <see cref="LadybugBackgroundFile"/>), the logo, a card's leaf back,
-        /// cream face and the golden pair's gold face, the leaf (the leaves, and the leaf turning over the board between
-        /// layouts), a found pair's check, the running ladybug, the Home bubble's ladybug with two leaf cards and the sixteen
-        /// pictures under the cards (<see cref="LadybugItemPicture"/>). The drawn stand-ins show while one is missing.
+        /// cream face and the golden pair's gold face, the leaf (the leaves), a found pair's check, the running ladybug, the two
+        /// curtains closing between layouts (opaque JPEGs, <see cref="LadybugCurtainLeftFile"/>, <see cref="LadybugCurtainRightFile"/>),
+        /// the Home bubble's ladybug with two leaf cards and the sixteen pictures under the cards (<see cref="LadybugItemPicture"/>).
+        /// The drawn stand-ins show while one is missing.
         /// </summary>
         public const string LadybugBackground = "ladybug-background";
 
@@ -254,6 +255,14 @@ namespace Bloomlings.Client.UI.Design
         public const string LadybugCheck = "ladybug-check";
 
         public const string LadybugRunner = "ladybug-runner";
+
+        public const string LadybugCurtainLeft = "ladybug-curtain-left";
+
+        public const string LadybugCurtainLeftFile = LadybugCurtainLeft + ".jpg";
+
+        public const string LadybugCurtainRight = "ladybug-curtain-right";
+
+        public const string LadybugCurtainRightFile = LadybugCurtainRight + ".jpg";
 
         public const string LadybugBubble = "bubble-ladybug";
 
@@ -407,6 +416,8 @@ namespace Bloomlings.Client.UI.Design
             LadybugLeaf => "ui.minigame.ladybug.leaf",
             LadybugCheck => "ui.minigame.ladybug.check",
             LadybugRunner => "ui.minigame.ladybug.runner",
+            LadybugCurtainLeft => "ui.minigame.ladybug.curtain",
+            LadybugCurtainRight => "ui.minigame.ladybug.curtain",
             LadybugBubble => "ui.home.bubble.ladybug",
             _ when picture.StartsWith(LadybugItemPrefix, System.StringComparison.Ordinal) => "ui.minigame.ladybug.item",
             LooksBubble => "ui.home.bubble.looks",

@@ -14,9 +14,10 @@ namespace Bloomlings.Client.UI.Design
     /// Ladybug Match's page (the owner's pictures and preview of 2026-12-18; the plan's addendum 02 §3, game 05), engine-free:
     /// its layout over the owner's theatre, the cards' boxes and taps, and the moments of its motion: a card turning over, a
     /// miss held then turned back, a pair popping with its check, the golden pair showing the rest, and the passage between
-    /// layouts ("the ladybug": it runs along the board's top edge to a dew drop holding the next reward, the owner's leaf
-    /// turns over the board and the new cards are dealt in rows, face down; addendum 02's binding rule: no popup between
-    /// stages, the next layout playable at once).
+    /// layouts (the owner's curtains of 2026-12-18, "the passage between the levels will be through the curtains; the curtains
+    /// must show the next reward too, and a caption so the player understands": the theatre's two curtains close over the
+    /// page, show the next scene, its reward and what wins it, and open on the next layout; addendum 02's binding rule: no
+    /// popup between stages, the next layout playable at once).
     /// </summary>
     public static class LadybugMatchLook
     {
@@ -158,92 +159,131 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Whether the golden pair's show <paramref name="since"/> its match shows the cards' faces (with the turns in and out).</summary>
         public static bool Revealing(float since) => since >= 0f && since < RevealSeconds;
 
-        // ---- The passage between layouts ("the ladybug", addendum 02 §3) -----------------------------------------------------
+        // ---- The passage between layouts: the curtains (the owner's curtain demo of 2026-12-18) -------------------------------
 
         /// <summary>
-        /// The passage's moments after the last pair matched (seconds): the pair's pop held; the ladybug's run along the board's
-        /// top edge to the dew drop; the owner's leaf turning over the board (covering, then turning away); the new cards dealt
-        /// in rows, each row a little after the one above; the whole of it about 2 s (the addendum's 1.5–2.5 s for a new map).
+        /// The passage's moments after the last pair matched (seconds; the owner's demo: the curtains close in 0.52 s and open in
+        /// 0.53 s, its easing <see cref="Ease"/>): the last pair's turn and pop seen first; the two curtains closing over the whole
+        /// page from its sides; closed, the next scene, its reward and the caption popping in, held to be read and fading; the
+        /// curtains opening on the next layout, which then takes taps. 2.5 s in all, the addendum's 1.5–2.5 s for a new map.
         /// </summary>
-        public const float HoldSeconds = 0.45f, RunSeconds = 0.8f, CoverAt = 1.15f, CoverSeconds = 0.3f, RowStagger = 0.07f, DealSeconds = 0.3f;
+        public const float HoldSeconds = 0.25f, CloseSeconds = 0.52f, ShowSeconds = 1.2f, PrizeSeconds = 0.18f, OpenSeconds = 0.53f;
 
-        /// <summary>When the leaf covers the whole board: the new layout is under it from here.</summary>
-        public const float SwapAt = CoverAt + CoverSeconds;
+        /// <summary>When the curtains are closed: the next layout lies under them from here.</summary>
+        public const float ClosedAt = HoldSeconds + CloseSeconds;
 
-        /// <summary>When the passage is over for a layout of <paramref name="rows"/> rows: its last row dealt, the cards tappable.</summary>
-        public static float PassageSeconds(int rows) => SwapAt + (Math.Max(0, rows - 1) * RowStagger) + DealSeconds;
+        /// <summary>When the curtains start opening (the scene's card gone).</summary>
+        public const float OpenAt = ClosedAt + ShowSeconds;
 
-        /// <summary>
-        /// The ladybug at <paramref name="t"/> into the passage, running along the top edge of <paramref name="board"/> from its
-        /// left to the dew drop at its right (its middle, its height as a share of a card's, a hop as a share of its height), or
-        /// null before it comes out and once it reached the drop (it then rides the leaf over).
-        /// </summary>
-        public static (float X, float Y, float Hop)? Runner(Box board, float card, float t)
+        /// <summary>When the passage is over: the curtains open, the cards taking taps.</summary>
+        public const float PassageSeconds = OpenAt + OpenSeconds;
+
+        /// <summary>A curtain's width as a share of the page's (the demo's 50.1852 %: the two overlap a little at the middle).</summary>
+        public const float DoorShare = 0.501852f;
+
+        /// <summary>The demo's easing, cubic-bezier(.42, 0, .22, 1): slow off, quick through, settling.</summary>
+        public static float Ease(float x)
         {
-            float u = (t - HoldSeconds) / RunSeconds;
-            if (u < 0f || u > 1f)
-            {
-                return null;
-            }
-
-            float e = u * u * (3f - (2f * u));
-            float from = board.Left + (card * 0.25f), to = board.Right - (card * 0.55f);
-            float hop = Math.Abs((float)Math.Sin(u * Math.PI * 5f)) * 0.16f;
-            return (from + ((to - from) * e), board.Top - (card * 0.28f), hop);
-        }
-
-        /// <summary>The dew drop over the board's top right holding the next reward: its centre and size (a share of a card) for <paramref name="board"/>.</summary>
-        public static Box Dew(Box board, float card) => Box.FromCenter(board.Right - (card * 0.2f), board.Top - (card * 0.32f), card * 0.62f, card * 0.62f);
-
-        /// <summary>The dew drop's scale at <paramref name="t"/> into the passage: popping in as the ladybug sets off, swelling as it arrives, gone under the leaf.</summary>
-        public static float DewScale(float t)
-        {
-            if (t < HoldSeconds || t >= SwapAt)
+            if (x <= 0f)
             {
                 return 0f;
             }
 
-            float pop = Math.Min(1f, (t - HoldSeconds) / 0.2f);
-            float arrive = t >= HoldSeconds + RunSeconds ? (float)Math.Sin(Math.Min(1f, (t - HoldSeconds - RunSeconds) / 0.25f) * Math.PI) * 0.22f : 0f;
-            float fade = t > CoverAt ? 1f - ((t - CoverAt) / CoverSeconds) : 1f;
-            return ((1f - ((1f - pop) * (1f - pop))) + arrive) * Math.Max(0f, fade);
+            if (x >= 1f)
+            {
+                return 1f;
+            }
+
+            // Solve the curve's x(s) = x for its parameter by bisection, then read its y(s).
+            const float x1 = 0.42f, y1 = 0f, x2 = 0.22f, y2 = 1f;
+            float lo = 0f, hi = 1f, s = x;
+            for (int i = 0; i < 24; i++)
+            {
+                s = (lo + hi) / 2f;
+                float bx = Bezier(s, x1, x2);
+                if (bx < x)
+                {
+                    lo = s;
+                }
+                else
+                {
+                    hi = s;
+                }
+            }
+
+            return Bezier(s, y1, y2);
         }
 
-        /// <summary>
-        /// The owner's leaf turning over the board at <paramref name="t"/> into the passage: its width's share (0 → 1 covering,
-        /// 1 → 0 turning away), or 0 when it is not over the board.
-        /// </summary>
-        public static float Cover(float t)
+        private static float Bezier(float s, float a, float b)
         {
-            if (t < CoverAt || t >= SwapAt + CoverSeconds)
+            float r = 1f - s;
+            return (3f * r * r * s * a) + (3f * r * s * s * b) + (s * s * s);
+        }
+
+        /// <summary>How closed the curtains are at <paramref name="t"/> into the passage: 0 open, 1 closed.</summary>
+        public static float Curtain(float t)
+        {
+            if (t < HoldSeconds || t >= PassageSeconds)
             {
                 return 0f;
             }
 
-            float u = t < SwapAt ? (t - CoverAt) / CoverSeconds : 1f - ((t - SwapAt) / CoverSeconds);
-            return (float)Math.Sin(u * Math.PI / 2.0);
+            if (t < ClosedAt)
+            {
+                return Ease((t - HoldSeconds) / CloseSeconds);
+            }
+
+            return t < OpenAt ? 1f : 1f - Ease((t - OpenAt) / OpenSeconds);
+        }
+
+        /// <summary>The two curtains' boxes over <paramref name="screen"/> when <paramref name="closed"/> (each slides out past its own side, the demo's 101 %).</summary>
+        public static (Box Left, Box Right) Doors(Box screen, float closed)
+        {
+            float w = screen.Width * DoorShare, shift = (1f - closed) * w * 1.01f;
+            return (new Box(screen.Left - shift, screen.Top, screen.Left + w - shift, screen.Bottom),
+                new Box(screen.Right - w + shift, screen.Top, screen.Right + shift, screen.Bottom));
+        }
+
+        /// <summary>The scene's card on the closed curtains at <paramref name="t"/>: its alpha and scale (the demo's .7 to 1 in 0.18 s, the same back before they open).</summary>
+        public static (float Alpha, float Scale) Prize(float t)
+        {
+            float a;
+            if (t < ClosedAt || t >= OpenAt)
+            {
+                return (0f, 0.7f);
+            }
+
+            if (t < ClosedAt + PrizeSeconds)
+            {
+                a = (t - ClosedAt) / PrizeSeconds;
+            }
+            else
+            {
+                a = Math.Min(1f, (OpenAt - t) / PrizeSeconds);
+            }
+
+            return (a, 0.7f + (0.3f * a));
         }
 
         /// <summary>
-        /// A new card of row <paramref name="row"/> being dealt at <paramref name="t"/> into the passage: its alpha, its drop (a
-        /// share of a card, from above) and its scale; (0, …) before it comes, (1, 0, 1) once it lies.
+        /// The scene's card on the closed curtains (reference units over <paramref name="safe"/>): the running ladybug, the next
+        /// scene's title ("Scene 3"), the label over its reward ("Next reward"), the reward big on a round medallion with its
+        /// count, and the caption ("Find 6 pairs to win it!"), one under the other round the page's middle.
         /// </summary>
-        public static (float Alpha, float Drop, float Scale) Deal(int row, float t)
+        public static (Box Runner, Box Title, Box Label, Box Reward, Box Caption) PrizeCard(Box safe, float u)
         {
-            float u = (t - SwapAt - (row * RowStagger)) / DealSeconds;
-            if (u <= 0f)
-            {
-                return (0f, 0.6f, 0.7f);
-            }
-
-            if (u >= 1f)
-            {
-                return (1f, 0f, 1f);
-            }
-
-            float e = 1f - ((1f - u) * (1f - u));
-            float settle = (float)Math.Sin(u * Math.PI) * 0.06f;
-            return (Math.Min(1f, u * 2.5f), 0.6f * (1f - e), 0.7f + (0.3f * e) + settle);
+            float runnerW = 230f * u, runnerH = runnerW * 280f / 320f, titleH = 130f * u, labelH = 64f * u, reward = 320f * u, captionH = 74f * u;
+            float total = runnerH + titleH + (14f * u) + labelH + (12f * u) + reward + (22f * u) + captionH;
+            float top = safe.Top + (safe.Height * 0.47f) - (total / 2f), x = safe.CenterX;
+            var runner = new Box(x - (runnerW / 2f), top, x + (runnerW / 2f), top + runnerH);
+            var title = new Box(safe.Left + (40f * u), runner.Bottom, safe.Right - (40f * u), runner.Bottom + titleH);
+            var label = new Box(safe.Left + (60f * u), title.Bottom + (14f * u), safe.Right - (60f * u), title.Bottom + (14f * u) + labelH);
+            Box gift = Box.FromCenter(x, label.Bottom + (12f * u) + (reward / 2f), reward, reward);
+            var caption = new Box(safe.Left + (50f * u), gift.Bottom + (22f * u), safe.Right - (50f * u), gift.Bottom + (22f * u) + captionH);
+            return (runner, title, label, gift, caption);
         }
+
+        /// <summary>The ladybug's bob on the curtains at <paramref name="t"/> (a share of its height).</summary>
+        public static float Bob(float t) => Math.Abs((float)Math.Sin((t - ClosedAt) * Math.PI * 2.4)) * 0.08f;
     }
 }

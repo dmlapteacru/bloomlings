@@ -6,8 +6,9 @@ The originals stay in tools/ladybug-match/source/ (source data, never APK assets
 laid them out: Theatre.png (the page's stage: a purple curtain stage with stars and footlights), Cards/Back.png (a card's
 back, a glossy green leaf), Cards/Front.png (its cream face), Cards/Gold.png (the golden pair's gold face), UI/Logo.png
 ("Ladybug Match" with a ladybug), UI/Leaf.png (the leaves, the game's resource), UI/Check.png (a found pair's check),
-UI/Runner.png (the ladybug running along the bar and over the board between stages), UI/Event.png (Home's bubble: a ladybug
-with two leaf cards) and Items/*.png (the sixteen pictures under the cards: acorn, apple, bee, blueberries, butterfly,
+UI/Runner.png (the ladybug running, on the closed curtains between stages), UI/Event.png (Home's bubble: a ladybug
+with two leaf cards), UI/LM_Curtain_Left.png and UI/LM_Curtain_Right.png (the theatre's two curtains closing over the page
+between stages: the owner's curtain demo of 2026-12-18) and Items/*.png (the sixteen pictures under the cards: acorn, apple, bee, blueberries, butterfly,
 caterpillar, cherries, daisy, ladybug, lemon, mushroom, snail, star, strawberry, sunflower, tulip). Here:
 
 1. each picture's alpha is cleaned: the faint noise round it (alpha under ALPHA_FLOOR) is cleared, only what is connected to
@@ -15,11 +16,11 @@ caterpillar, cherries, daisy, ladybug, lemon, mushroom, snail, star, strawberry,
 2. the cards, the logo, the leaf, the check, the runner and the bubble are cut to their alpha box and resized with Lanczos
    (premultiplied) to their width below (never wider than they came); the items keep the owner's 256 px square canvas, so
    every picture sits the same in its card;
-3. the theatre is saved as an opaque JPEG at its own size.
+3. the theatre and the two curtains are saved as opaque JPEGs at their own size.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/ladybug-background.jpg, ladybug-logo.png, ladybug-card-back.png,
-ladybug-card-front.png, ladybug-card-gold.png, ladybug-leaf.png, ladybug-check.png, ladybug-runner.png, bubble-ladybug.png
-and ladybug-item-<name>.png (16), and prints their sizes and hashes for the source record.
+ladybug-card-front.png, ladybug-card-gold.png, ladybug-leaf.png, ladybug-check.png, ladybug-runner.png, bubble-ladybug.png,
+ladybug-curtain-left.jpg, ladybug-curtain-right.jpg and ladybug-item-<name>.png (16), and prints their sizes and hashes for the source record.
 
 Usage: python3 -I tools/ladybug-match/prepare_ladybug.py
 """
@@ -110,12 +111,14 @@ def main():
         print(out, cleaned.shape[1], 'x', cleaned.shape[0], 'from', src)
         print('  source', sha(os.path.join(SRC, src)))
         print('  output', sha(path))
-    bg = Image.open(os.path.join(SRC, 'Theatre.png')).convert('RGB')
-    path = os.path.join(DECOR, 'ladybug-background.jpg')
-    bg.save(path, quality=88, optimize=True, progressive=False)
-    print('ladybug-background.jpg', bg.width, 'x', bg.height, 'from Theatre.png')
-    print('  source', sha(os.path.join(SRC, 'Theatre.png')))
-    print('  output', sha(path))
+    for src, out in [('Theatre.png', 'ladybug-background.jpg'), ('UI/LM_Curtain_Left.png', 'ladybug-curtain-left.jpg'),
+                     ('UI/LM_Curtain_Right.png', 'ladybug-curtain-right.jpg')]:
+        rgb = Image.open(os.path.join(SRC, src)).convert('RGB')
+        path = os.path.join(DECOR, out)
+        rgb.save(path, quality=88, optimize=True, progressive=False)
+        print(out, rgb.width, 'x', rgb.height, 'from', src)
+        print('  source', sha(os.path.join(SRC, src)))
+        print('  output', sha(path))
 
 
 if __name__ == '__main__':

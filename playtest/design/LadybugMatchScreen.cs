@@ -64,8 +64,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             float t = now - PassageAt;
-            float end = Game.Finished ? LadybugMatchLook.HoldSeconds + LadybugMatchLook.RunSeconds + 0.5f : LadybugMatchLook.PassageSeconds(Game.Rows);
-            return t < end ? t : -1f;
+            return t < LadybugMatchLook.PassageSeconds ? t : -1f;
         }
 
         /// <summary>Whether a tap on the cards waits: a miss held up, the golden pair's show (from its match on), the passage.</summary>
@@ -123,7 +122,8 @@ namespace Bloomlings.Playtest.Design
                         PassageFoundAt = (float[])_foundAt.Clone();
                         PassageAt = now;
                         RevealAt = -1f;
-                        StageAt = now;
+                        // The bar fills to the checkpoint reached and scrolls on once the curtains open.
+                        StageAt = now + LadybugMatchLook.OpenAt;
                         Fresh();
                     }
                     else if (flip.Golden)
@@ -191,8 +191,8 @@ namespace Bloomlings.Playtest.Design
     /// pairs · 2 / 6"), the cards (the owner's leaf backs, cream faces with the owner's pictures, the golden pair's gold faces,
     /// a found pair's check) and the leaves' card at the bottom with its count and its "+". A tap turns a card over; two make an
     /// attempt: a pair stays open, a miss costs a leaf, shakes and turns back; the golden pair shows the rest for 2 s. The last
-    /// pair found, the passage plays (the ladybug runs to the dew drop with the next reward, the owner's leaf turns over the
-    /// board, the new cards are dealt face down) and the next layout is playable at once: no popup between stages (addendum 02's
+    /// pair found, the passage plays (the owner's curtains close over the page with the next scene, its reward and what wins it,
+    /// and open on the new cards face down) and the next layout is playable at once: no popup between stages (addendum 02's
     /// binding rule). Rewards are shown, not credited.
     /// </summary>
     public static class LadybugMatchScreen
@@ -214,6 +214,10 @@ namespace Bloomlings.Playtest.Design
 
         public static readonly string Runner = PainterBase.DecorPrefix + OwnerPictures.LadybugRunner;
 
+        public static readonly string CurtainLeft = PainterBase.DecorPrefix + OwnerPictures.LadybugCurtainLeftFile;
+
+        public static readonly string CurtainRight = PainterBase.DecorPrefix + OwnerPictures.LadybugCurtainRightFile;
+
         /// <summary>A picture's painter name.</summary>
         public static string ItemPicture(LadybugItem item) => PainterBase.DecorPrefix + OwnerPictures.LadybugItemPicture(item);
 
@@ -228,8 +232,8 @@ namespace Bloomlings.Playtest.Design
             p.Hit(screen, () => { });
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             float t = s.Passage(now);
-            // The layout just done shows until the leaf covers it (and stays once all are done).
-            bool old = s.PassageFrom != null && ((t >= 0f && t < LadybugMatchLook.SwapAt) || game.Finished);
+            // The layout just done shows until the curtains are closed (and stays once all are done).
+            bool old = s.PassageFrom != null && ((t >= 0f && t < LadybugMatchLook.ClosedAt) || game.Finished);
 
             LadybugRegions r = old
                 ? LadybugMatchLook.Page(safe, p.U(1f), s.PassageFrom!.Columns, s.PassageFrom.Rows)
@@ -237,7 +241,7 @@ namespace Bloomlings.Playtest.Design
 
             Backdrop(p, screen);
             Header(p, app, r);
-            Progress(p, r, s, now);
+            Progress(p, r, s, now, t);
             MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Ladybug);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), prefix: false);
             Caption(p, r, s, now, t);
@@ -247,12 +251,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                Board(p, r, s, now, t);
-            }
-
-            if (t >= 0f)
-            {
-                Passage(p, r, s, now, t);
+                Board(p, r, s, now);
             }
 
             if (!game.Finished && !s.Busy(now))
@@ -275,6 +274,11 @@ namespace Bloomlings.Playtest.Design
             {
                 Box line = new Box(safe.Left, r.Leaves.Top - p.U(66f), safe.Right, r.Leaves.Top - p.U(10f));
                 Letters(p, line, PlaytestText.T("minigame.ladybug.empty"), p.U(40f));
+            }
+
+            if (t >= 0f)
+            {
+                Curtains(p, safe, s, t);
             }
         }
 
@@ -318,20 +322,30 @@ namespace Bloomlings.Playtest.Design
         internal static int Reached(LadybugMatchSession s) => Math.Min(s.Checkpoints.Count, s.Game.Stage);
 
         /// <summary>The checkpoints' bar (the game's, <see cref="ProgressBars"/>): a layout a checkpoint with its reward and count, the chest at the end; the fill grows with the pairs found.</summary>
-        private static void Progress(IPainter p, LadybugRegions r, LadybugMatchSession s, float now)
+        private static void Progress(IPainter p, LadybugRegions r, LadybugMatchSession s, float now, float t)
         {
             LadybugMatchGame game = s.Game;
             SlingshotPhysicsCheckpoints bar = s.Checkpoints;
             int stage = Math.Min(game.Stage, game.StageCount - 1);
             float found = game.Finished || game.Pairs == 0 ? 0f : game.Found / (float)game.Pairs;
+            float target = Math.Min(game.Stage, game.StageCount) + found;
+            int reached = game.Stage;
+            if (s.PassageFrom is LadybugBoard from && t >= 0f && t < LadybugMatchLook.OpenAt)
+            {
+                // Until the curtains open the bar stays as the last pair left it: the scene before, one pair short.
+                stage = from.Stage;
+                reached = from.Stage;
+                target = from.Stage + ((from.Pairs - 1f) / from.Pairs);
+            }
+
             var state = new ProgressBarState
             {
                 Track = bar.Track,
                 Label = ProgressLabel.Plaque,
                 Text = SlingshotPhysicsScreen.StageText(stage, bar.Count),
-                Progress = s.Fill.Shown(Math.Min(game.Stage, game.StageCount) + found, now),
+                Progress = s.Fill.Shown(target, now),
                 Offset = bar.Offset(stage, now - s.StageAt),
-                SinceReached = game.Stage > 0 && s.PassageAt >= 0f ? s.Fill.SinceReached(game.Stage, now) : -1f,
+                SinceReached = reached > 0 && s.PassageAt >= 0f ? s.Fill.SinceReached(reached, now) : -1f,
             };
             p.Mark("ui.minigame.ladybug.progress");
             ProgressBars.Draw(p, r.Bar, state, "ui.minigame.ladybug.progress", (pp, k, box) => SlingshotPhysicsScreen.Checkpoint(pp, bar.All[k], box, k < state.Reached));
@@ -341,12 +355,7 @@ namespace Bloomlings.Playtest.Design
         private static void Caption(IPainter p, LadybugRegions r, LadybugMatchSession s, float now, float t)
         {
             LadybugMatchGame game = s.Game;
-            if (t >= LadybugMatchLook.HoldSeconds && (game.Finished || t < LadybugMatchLook.SwapAt + LadybugMatchLook.DealSeconds))
-            {
-                return;
-            }
-
-            string text = s.PassageFrom is LadybugBoard from && t >= 0f && t < LadybugMatchLook.HoldSeconds && !game.Finished
+            string text = s.PassageFrom is LadybugBoard from && t >= 0f && t < LadybugMatchLook.ClosedAt && !game.Finished
                 ? PlaytestText.F("minigame.ladybug.find", from.Pairs, from.Pairs)
                 : game.Finished
                 ? PlaytestText.T("minigame.ladybug.all_done")
@@ -366,9 +375,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The cards of the layout on: each its face as its state, the moment it turned and the golden pair's show decide (a
         /// turn plays over <see cref="LadybugMatchLook.TurnSeconds"/>), a miss shaking while held, a found pair popping with its
-        /// check; dealt in rows while the passage brings the layout on.
+        /// check (a new layout comes on under the closed curtains).
         /// </summary>
-        private static void Board(IPainter p, LadybugRegions r, LadybugMatchSession s, float now, float t)
+        private static void Board(IPainter p, LadybugRegions r, LadybugMatchSession s, float now)
         {
             LadybugMatchGame game = s.Game;
             p.Mark("ui.minigame.ladybug.card");
@@ -398,14 +407,6 @@ namespace Bloomlings.Playtest.Design
                     }
                 }
 
-                float alpha = 1f;
-                if (t >= 0f && !game.Finished)
-                {
-                    (float a, float drop, float scale) = LadybugMatchLook.Deal(i / r.Columns, t);
-                    alpha = a;
-                    card = Box.FromCenter(card.CenterX, card.CenterY - (drop * r.Card), card.Width * scale, card.Height * scale);
-                }
-
                 if (game.Missed.A == i || game.Missed.B == i)
                 {
                     card = card.Offset(LadybugMatchLook.Shake(now - s.MissAt) * card.Width, 0f);
@@ -417,21 +418,7 @@ namespace Bloomlings.Playtest.Design
                     (pop, check) = LadybugMatchLook.Pop(now - s.FoundAt(i) - LadybugMatchLook.TurnSeconds);
                 }
 
-                if (alpha <= 0f)
-                {
-                    continue;
-                }
-
-                if (alpha < 1f)
-                {
-                    p.PushAlpha(alpha);
-                }
-
                 DrawCard(p, Box.FromCenter(card.CenterX, card.CenterY, card.Width * pop, card.Height * pop), game.Items[i], up, now - changed, check);
-                if (alpha < 1f)
-                {
-                    p.PopAlpha();
-                }
             }
         }
 
@@ -510,54 +497,93 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The passage over the board ("the ladybug", addendum 02 §3): the dew drop over its top right with the next reward, the
-        /// ladybug running along its top edge to it, then (not after the last layout) the owner's leaf turning over the board.
+        /// The passage between layouts (the owner's curtains of 2026-12-18): the theatre's two curtains (the owner's pictures,
+        /// plain red while they are missing) close over the whole page from its sides; closed, they show the next scene's card
+        /// (<see cref="SceneCard"/>), then open on the next layout. Taps wait under them.
         /// </summary>
-        private static void Passage(IPainter p, LadybugRegions r, LadybugMatchSession s, float now, float t)
+        private static void Curtains(IPainter p, Box safe, LadybugMatchSession s, float t)
         {
-            LadybugMatchGame game = s.Game;
-            p.Mark("ui.minigame.ladybug.passage");
-            // The reward ahead: the next layout's, or the grand prize just won after the last.
-            SlingshotCheckpoint reward = s.Checkpoints.All[Math.Min(game.Stage, s.Checkpoints.Count - 1)];
-            float dew = game.Finished ? Math.Min(1f, Math.Max(0f, (t - LadybugMatchLook.HoldSeconds) / 0.2f)) : LadybugMatchLook.DewScale(t);
-            if (dew > 0f)
+            float closed = LadybugMatchLook.Curtain(t);
+            if (closed > 0f)
             {
-                Box drop = LadybugMatchLook.Dew(r.Board, r.Card);
-                Dew(p, Box.FromCenter(drop.CenterX, drop.CenterY, drop.Width * dew, drop.Height * dew), reward);
+                p.Mark("ui.minigame.ladybug.passage");
+                p.Mark("ui.minigame.ladybug.curtain");
+                Box screen = new Box(0f, 0f, p.Width, p.Height);
+                (Box left, Box right) = LadybugMatchLook.Doors(screen, closed);
+                Door(p, CurtainLeft, left, right: false);
+                Door(p, CurtainRight, right, right: true);
+                p.Hit(screen, () => { });
             }
 
-            if (LadybugMatchLook.Runner(r.Board, r.Card, t) is (float x, float y, float hop))
+            (float alpha, float scale) = LadybugMatchLook.Prize(t);
+            if (alpha > 0f)
             {
-                RunnerAt(p, x, y, r.Card, hop);
-            }
-
-            float cover = game.Finished ? 0f : LadybugMatchLook.Cover(t);
-            if (cover > 0f)
-            {
-                p.Mark("ui.minigame.ladybug.leaf");
-                // Big enough to hide the board, never wider than the page.
-                Box board = r.Board;
-                float scale = Math.Min(Math.Max(board.Width / 384f, board.Height / 405f) * 1.06f, p.Width * 0.94f / 384f);
-                Box leaf = Box.FromCenter(board.CenterX, board.CenterY, 384f * scale * cover, 405f * scale);
-                if (p.HasSprite(Leaf))
-                {
-                    p.PushRotate(-8f, board.CenterX, board.CenterY);
-                    p.Sprite(Leaf, leaf);
-                    p.PopTransform();
-                }
-                else
-                {
-                    p.FillRound(leaf, leaf.Width * 0.45f, C.ButtonPrimary);
-                }
+                SceneCard(p, safe, s, t, alpha, scale);
             }
         }
 
-        /// <summary>The ladybug running (the owner's runner), its feet at (<paramref name="x"/>, <paramref name="y"/>), hopping.</summary>
-        internal static void RunnerAt(IPainter p, float x, float y, float card, float hop)
+        /// <summary>A curtain stretched over its box (the owner's picture is as tall as the page), its inner edge's shade over the page.</summary>
+        private static void Door(IPainter p, string picture, Box box, bool right)
+        {
+            float shade = box.Width * 0.06f;
+            Box edge = right ? new Box(box.Left - shade, box.Top, box.Left, box.Bottom) : new Box(box.Right, box.Top, box.Right + shade, box.Bottom);
+            p.FillRect(edge, C.GardenShadow.WithAlpha(0.18f));
+            if (p.SpriteSize(picture) is (int Width, int Height) size && size.Width > 0 && size.Height > 0)
+            {
+                p.SpritePart(picture, new Box(0f, 0f, size.Width, size.Height), box);
+                return;
+            }
+
+            p.FillRoundGradient(box, 0f, C.BubbleRed.Lighten(0.08f), C.BubbleRed.Darken(0.2f));
+            float trim = box.Width * 0.03f;
+            p.FillRect(right ? new Box(box.Left, box.Top, box.Left + trim, box.Bottom) : new Box(box.Right - trim, box.Top, box.Right, box.Bottom), C.MedalGold);
+        }
+
+        /// <summary>
+        /// The card on the closed curtains (the owner's words: "the curtains must show the next reward too, and a caption so the
+        /// player understands"): the running ladybug bobbing, the next scene's title ("Scene 3"), "Next reward" over its reward
+        /// big on a round medallion with its count, and what wins it ("Find 6 pairs to win it!"); after the last scene "Bravo!",
+        /// "Grand prize" over the chest and "You won the grand prize!". It pops in and fades as the demo's (<see cref="LadybugMatchLook.Prize"/>).
+        /// </summary>
+        private static void SceneCard(IPainter p, Box safe, LadybugMatchSession s, float t, float alpha, float scale)
+        {
+            LadybugMatchGame game = s.Game;
+            (Box runner, Box title, Box label, Box reward, Box caption) = LadybugMatchLook.PrizeCard(safe, p.U(1f));
+            SlingshotCheckpoint prize = s.Checkpoints.All[Math.Min(game.Stage, s.Checkpoints.Count - 1)];
+            string head = game.Finished ? PlaytestText.T("minigame.ladybug.bravo") : PlaytestText.F("minigame.ladybug.scene", game.Stage + 1);
+            string over = game.Finished ? PlaytestText.T("minigame.ladybug.grand_prize") : PlaytestText.T("minigame.ladybug.next_reward");
+            string line = game.Finished ? PlaytestText.T("minigame.ladybug.grand") : PlaytestText.F("minigame.ladybug.win_it", game.Pairs);
+            float cx = safe.CenterX, cy = (runner.Top + caption.Bottom) / 2f;
+            p.PushAlpha(alpha);
+            p.PushTransform(0f, 0f, scale, cx, cy);
+            float bob = LadybugMatchLook.Bob(t) * runner.Height;
+            RunnerAt(p, runner.Offset(0f, -bob));
+            Letters(p, title, head, title.Height * 0.8f);
+            Letters(p, label, over, label.Height * 0.7f);
+            Medallion(p, reward, prize);
+            Letters(p, caption, line, caption.Height * 0.62f);
+            p.PopTransform();
+            p.PopAlpha();
+        }
+
+        /// <summary>The reward on the curtains: a soft light, a round medallion (a gold ring round a cream face, a shadow under it) and the reward's icon with its count.</summary>
+        private static void Medallion(IPainter p, Box box, SlingshotCheckpoint prize)
+        {
+            p.Mark("ui.minigame.ladybug.passage");
+            Box glow = Box.FromCenter(box.CenterX, box.CenterY, box.Width * 1.45f, box.Height * 1.45f);
+            p.Picture("ui.minigame.ladybug.passage/" + C.CreamTop.ToString(), glow, (w, h) => UiRaster.TeamLight(w, h, C.CreamTop));
+            float r = box.Width * 0.46f;
+            p.FillCircle(box.CenterX, box.CenterY + (r * 0.07f), r * 1.02f, C.GardenShadow.WithAlpha(0.4f));
+            p.FillCircle(box.CenterX, box.CenterY, r, C.MedalGold.Darken(0.12f));
+            p.FillCircle(box.CenterX, box.CenterY - (r * 0.03f), r * 0.95f, C.MedalGold);
+            p.FillCircle(box.CenterX, box.CenterY, r * 0.84f, C.CreamTop);
+            SlingshotPhysicsScreen.Checkpoint(p, prize, Box.FromCenter(box.CenterX, box.CenterY - (r * 0.04f), box.Width * 0.6f, box.Height * 0.6f), false);
+        }
+
+        /// <summary>The owner's running ladybug in <paramref name="box"/> (a red dot while the picture is missing).</summary>
+        private static void RunnerAt(IPainter p, Box box)
         {
             p.Mark("ui.minigame.ladybug.runner");
-            float w = card * 0.62f, h = w * 280f / 320f;
-            Box box = new Box(x - (w / 2f), y - (h * 0.72f) - (hop * h), x + (w / 2f), y + (h * 0.28f) - (hop * h));
             if (p.HasSprite(Runner))
             {
                 p.Sprite(Runner, box);
@@ -565,18 +591,6 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.FillCircle(box.CenterX, box.CenterY, box.Height * 0.4f, C.BubbleRed);
-        }
-
-        /// <summary>The dew drop holding a reward: a glossy light blue drop with the reward's icon inside.</summary>
-        private static void Dew(IPainter p, Box box, SlingshotCheckpoint reward)
-        {
-            p.Mark("ui.minigame.ladybug.dew");
-            float r = box.Width / 2f;
-            p.FillCircle(box.CenterX, box.CenterY + (r * 0.08f), r * 1.02f, C.ProgressBlueDeep.WithAlpha(0.35f));
-            p.FillCircle(box.CenterX, box.CenterY, r, C.ProgressBlueTop.WithAlpha(0.85f));
-            p.FillCircle(box.CenterX, box.CenterY + (r * 0.12f), r * 0.86f, C.ProgressBlue.WithAlpha(0.35f));
-            SlingshotPhysicsScreen.Checkpoint(p, reward, Box.FromCenter(box.CenterX, box.CenterY, box.Width * 0.62f, box.Height * 0.62f), false);
-            p.FillCircle(box.CenterX - (r * 0.4f), box.CenterY - (r * 0.42f), r * 0.16f, C.CreamTop.WithAlpha(0.85f));
         }
 
         /// <summary>

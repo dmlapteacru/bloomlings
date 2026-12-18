@@ -11,10 +11,10 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Ladybug Match (the owner's pictures and preview of 2026-12-18; the plan's addendum 02 §3, game 05; frames 600–609): Home's
-    /// ladybug bubble opening the page, the first layout face down, a pair found with a card up, a miss held up, the golden
-    /// pair's show, the passage's ladybug running to the dew drop and its leaf turning over the board, no leaves left, the
-    /// explainer, and every layout done; <c>--ladybug-motion</c> writes a play's video frames.
+    /// Ladybug Match (the owner's pictures, preview and curtains of 2026-12-18; the plan's addendum 02 §3, game 05; frames
+    /// 600–609): Home's ladybug bubble opening the page, the first layout face down, a pair found with a card up, a miss held up,
+    /// the golden pair's show, the curtains closed with the next scene and its reward, the curtains opening on the next layout,
+    /// no leaves left, the explainer, and every layout done; <c>--ladybug-motion</c> writes a play's video frames.
     /// </summary>
     public static partial class Fixtures
     {
@@ -119,7 +119,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 LadybugMatchSession s = app.Ladybug;
                 SolveLayout(p, app);
-                Run(app, p, LadybugMatchLook.PassageSeconds(s.Game.Rows) + 0.2f);
+                Run(app, p, LadybugMatchLook.PassageSeconds + 0.2f);
                 LadybugMatchGame game = s.Game;
                 Expect(game.Stage == 1 && game.Items.Contains(LadybugItem.Star), "the second layout, with the golden pair");
                 (int a, int b) = PairOf(game, Array.IndexOf(game.Items.ToArray(), LadybugItem.Star));
@@ -139,38 +139,39 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.DrawnSprites.Contains(LadybugMatchScreen.Gold) == p.HasSprite(LadybugMatchScreen.Gold), "the gold faces");
             });
 
-            yield return new Fixture(605, "ladybug-run", "The passage after the first layout's last pair (no popup): the ladybug running along the board's top edge to the dew drop holding the next reward, every pair still open", (p, data) =>
+            yield return new Fixture(605, "ladybug-curtains", "The passage after the first layout's last pair (the owner's curtains, no popup): the curtains closed over the page, on them the running ladybug, Scene 2, its reward (a booster's charge) big in a soft light, and Find 6 pairs to win it!", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 LadybugMatchSession s = app.Ladybug;
                 SolveLayout(p, app);
                 Expect(s.Game.Stage == 1 && s.PassageAt >= 0f, "the next layout on at once, its passage playing");
-                Run(app, p, LadybugMatchLook.HoldSeconds + (LadybugMatchLook.RunSeconds * 0.75f) - (app.Now - s.PassageAt));
-                Expect(p.Slots.Contains("ui.minigame.ladybug.runner") && p.Slots.Contains("ui.minigame.ladybug.dew"), "the ladybug and the dew drop");
+                Run(app, p, LadybugMatchLook.HoldSeconds + (LadybugMatchLook.CloseSeconds * 0.5f) - (app.Now - s.PassageAt));
+                Expect(p.Slots.Contains("ui.minigame.ladybug.curtain") && Shows(p, PlaytestText.F("minigame.ladybug.find", 3, 3)), "closing over the layout just done");
+                Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
+                Expect(Shows(p, PlaytestText.F("minigame.ladybug.scene", 2)) && Shows(p, PlaytestText.T("minigame.ladybug.next_reward")) && Shows(p, PlaytestText.F("minigame.ladybug.win_it", 6)), "the next scene, its reward and what wins it");
+                Expect(Shows(p, SlingshotPhysicsScreen.CountText(s.Checkpoints.All[1].Reward)), "its reward's count");
+                Expect(p.Slots.Contains("ui.minigame.ladybug.runner"), "the ladybug");
+                string left = LadybugMatchScreen.CurtainLeft;
+                Expect(p.DrawnSprites.Contains(left) == p.HasSprite(left), "the owner's curtains when the build carries them");
                 Expect(s.Busy(app.Now), "taps wait");
                 Expect(!p.Slots.Contains("ui.card"), "no popup between stages");
             });
 
-            yield return new Fixture(606, "ladybug-deal", "The passage's end: the owner's leaf turning away off the board as the second layout's twelve cards are dealt in rows, face down; then the cards take taps at once", (p, data) =>
+            yield return new Fixture(606, "ladybug-open", "The curtains opening on the second layout's twelve cards face down; then the cards take taps at once and the bar fills to the first checkpoint, which pops", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 LadybugMatchSession s = app.Ladybug;
                 SolveLayout(p, app);
-                Run(app, p, LadybugMatchLook.SwapAt + 0.12f - (app.Now - s.PassageAt));
-                Expect(p.Slots.Contains("ui.minigame.ladybug.leaf"), "the leaf over the board");
-                float end = LadybugMatchLook.PassageSeconds(s.Game.Rows);
-                Expect(end > 1.5f && end < 2.5f, "about 2 s, the addendum's 1.5–2.5 s for a new map");
-                float at = app.Now;
-                Run(app, p, end - (app.Now - s.PassageAt) + 0.05f);
+                Run(app, p, LadybugMatchLook.PassageSeconds + 0.05f - (app.Now - s.PassageAt));
                 Expect(!s.Busy(app.Now), "playable at once");
                 TapCard(p, app, 0);
                 Run(app, p, 0.05f);
                 Expect(s.Game.First == 0, "the first tap turns a card");
-                // Back to the moment for the picture.
-                _ = at;
+                // Again, for the picture: the curtains half open.
                 s.Restart(app.Now);
                 SolveLayout(p, app);
-                Run(app, p, LadybugMatchLook.SwapAt + 0.12f - (app.Now - s.PassageAt));
+                Run(app, p, LadybugMatchLook.OpenAt + (LadybugMatchLook.OpenSeconds * 0.45f) - (app.Now - s.PassageAt));
+                Expect(p.Slots.Contains("ui.minigame.ladybug.curtain"), "opening");
             });
 
             yield return new Fixture(607, "ladybug-empty", "No leaves left (five misses): No leaves left, win levels to get more over the faded leaf; a tap on a card shakes the card, a tap on the leaves' card adds ten (the prototype's test)", (p, data) =>
@@ -218,19 +219,41 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, "Tap to continue") || p.Slots.Contains("ui.explainer.tap"), "everything shown");
             });
 
-            yield return new Fixture(609, "ladybug-done", "Every layout done: the last layout open, the ladybug run to the grand prize, All pairs found! and Play again (the prototype's)", (p, data) =>
+            yield return new Fixture(609, "ladybug-done", "Every layout done: the curtains showed Bravo!, the chest and You won the grand prize!, then opened on the last layout open, All pairs found! and Play again (the prototype's)", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 LadybugMatchSession s = app.Ladybug;
                 while (!s.Game.Finished)
                 {
                     SolveLayout(p, app);
-                    Run(app, p, LadybugMatchLook.PassageSeconds(Math.Max(3, s.Game.Rows)) + 0.6f);
+                    if (!s.Game.Finished)
+                    {
+                        Run(app, p, LadybugMatchLook.PassageSeconds + 0.6f);
+                    }
                 }
 
-                Run(app, p, 1.5f);
+                Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
+                Expect(Shows(p, PlaytestText.T("minigame.ladybug.bravo")) && Shows(p, PlaytestText.T("minigame.ladybug.grand")), "the curtains' last card");
+                Run(app, p, LadybugMatchLook.PassageSeconds + 1f - (app.Now - s.PassageAt));
                 Expect(Shows(p, PlaytestText.T("minigame.ladybug.all_done")) && Shows(p, PlaytestText.T("minigame.slingshot.again")), "all done, play again");
                 Expect(LadybugMatchScreen.Reached(s) == LadybugStages.All.Count, "every checkpoint reached");
+            });
+
+            yield return new Fixture(610, "ladybug-final-curtains", "After the last layout: the curtains closed with Bravo!, Grand prize over the chest on its medallion and You won the grand prize!", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                LadybugMatchSession s = app.Ladybug;
+                while (!s.Game.Finished)
+                {
+                    SolveLayout(p, app);
+                    if (!s.Game.Finished)
+                    {
+                        Run(app, p, LadybugMatchLook.PassageSeconds + 0.6f);
+                    }
+                }
+
+                Run(app, p, LadybugMatchLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
+                Expect(Shows(p, PlaytestText.T("minigame.ladybug.grand_prize")) && p.Slots.Contains("ui.minigame.chest"), "the grand prize on the curtains");
             });
         }
 
@@ -351,7 +374,7 @@ namespace Bloomlings.Playtest.Preview
                 Attempt(a, PairOf(s.Game, a).B, 0.5f);
             }
 
-            Shoot(LadybugMatchLook.PassageSeconds(s.Game.Rows) + 0.4f);
+            Shoot(LadybugMatchLook.PassageSeconds + 0.4f);
             (ma, mb) = MissOf(s.Game);
             Attempt(ma, mb, 1.0f);
             int plain = Enumerable.Range(0, s.Game.Items.Count).First(i => s.Game.Items[i] != LadybugItem.Star && s.Game.States[i] == LadybugCardState.Down);
