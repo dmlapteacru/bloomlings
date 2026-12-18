@@ -64,6 +64,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The real clock in seconds (a monotonic stopwatch; the preview sets the app's simulated clock).</summary>
         public Func<double>? Clock { get; set; }
 
+        /// <summary>This launch (its start, UTC): every attempt of it carries it.</summary>
+        public string Session { get; } = DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ", System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>The app's build (the APK sets its version code and install time).</summary>
+        public string Build { get; set; } = string.Empty;
+
         /// <summary>The statistics' time now: the clock without the time spent in the background.</summary>
         public double Now => (_suspendedAt >= 0.0 ? _suspendedAt : Raw) - _away;
 
@@ -94,8 +100,13 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            _away += Math.Max(0.0, Raw - _suspendedAt);
+            double away = Math.Max(0.0, Raw - _suspendedAt);
+            _away += away;
             _suspendedAt = -1.0;
+            if (_recorder != null)
+            {
+                _recorder.Attempt.BackgroundSeconds += away;
+            }
         }
 
         /// <summary>The attempt in play, or null.</summary>
@@ -127,7 +138,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            _recorder.Frame(now, Frame(s, paused: app.Overlays.Count > 0));
+            _recorder.Frame(now, Frame(s, paused: app.Overlays.Count > 0 || (s.EndShownAt >= 0f && !s.Won)));
             _recorder.Inputs(s.Play.Inputs, now);
             if (s.Won && s.EndShownAt >= 0f)
             {
@@ -155,14 +166,21 @@ namespace Bloomlings.Playtest.Design
             Begin(s, now);
         }
 
-        /// <summary>What the level's screen shows now.</summary>
-        private RoundFrame Frame(RoundLevelScreen s, bool paused) => new RoundFrame(
-            paused: paused,
-            intro: s.Intro != null || s.Guide != null,
-            x2: s.Meta.Save.Settings.Speed2x,
-            auto: s.Auto,
-            blocked: s.Blocked,
-            won: s.Won);
+        /// <summary>What the level's screen shows now (whether a move is open is asked only while something runs).</summary>
+        private static RoundFrame Frame(RoundLevelScreen s, bool paused)
+        {
+            bool busy = s.Play.Timeline.Pending || s.Animator.Busy;
+            bool canAct = !s.Won && !s.Blocked && (!busy || s.Play.Timeline.Legal().Count > 0);
+            return new RoundFrame(
+                paused: paused,
+                intro: s.Intro != null || s.Guide != null,
+                x2: s.Meta.Save.Settings.Speed2x,
+                auto: s.Auto,
+                blocked: s.Blocked,
+                won: s.Won,
+                busy: busy,
+                canAct: canAct);
+        }
 
         /// <summary>Writes the attempt in play beside the log (recovered as closed if the app does not come back).</summary>
         private void Checkpoint(RoundLevelScreen s)
@@ -203,6 +221,8 @@ namespace Bloomlings.Playtest.Design
                 Pods = s.Round.Pods.Count,
                 Mechanics = string.Join("+", s.Round.Mechanics),
                 Try = Log.NextTry(set, s.Level),
+                Session = Session,
+                Build = Build,
             };
             _recorder = new RoundAttemptRecorder(attempt, now);
             _savedAt = double.NegativeInfinity;

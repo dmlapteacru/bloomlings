@@ -617,7 +617,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   written beside the log every second and when the app goes to the background, `round-stats-open.csv`, and recovered at the
   next launch), its time on a real monotonic clock (a level at rest draws no frames, so the app's own clock would miss the
   thinking) stopped in the background (the activity's `OnPause` / `OnResume` → `DesignApp.Suspend` / `Resume`), split by
-  what the screen showed into paused, introduction, x2 and the automatic tail, the first tap, the last command,
+  what the screen showed (the interval between two frames going to the earlier one) into paused (a card, the jam's card),
+  introduction, and the playing time's thinking (nothing running), busy (running with a move open) and forced waiting
+  (running with none) and the automatic tail (the owner's plan of 2026-12-18, §6 and §8), with the x2 time and the
+  background apart, the launch (`session`) and the APK's build, the first tap, the last command,
   the rules' win, taps, jams, each booster's uses (guided demos and the jam's rescue marked), bridges and channel exits, and
   the x2 button's presses. Settings' dev row "Stats" opens its card (`RoundStatsCard`, `Overlay.RoundStats`, slot
   `ui.stats`): the totals, every attempt newest first a page at a time, Share (the whole CSV through the phone's share sheet,

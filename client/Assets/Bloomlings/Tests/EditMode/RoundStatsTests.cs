@@ -17,7 +17,8 @@ namespace Bloomlings.Client.Tests
             Mechanics = "hidden+links", Try = 2, Outcome = outcome, Seconds = 125.456, PausedSeconds = 10, IntroSeconds = 5,
             FirstTapSeconds = 7.5, LastInputSeconds = 110.25, WonSeconds = 118, Taps = 40, Jams = 1, ExtraSlot = 1, Return = 0,
             Shuffle = 2, BloomBurst = 1, DemoBoosters = 1, Rescue = true, Bridges = 1, Channel = 2, X2Seconds = 60.5, X2Toggles = 3,
-            AutoSeconds = 4,
+            AutoSeconds = 4, ThinkSeconds = 50, BusySeconds = 30.5, WaitSeconds = 20, BackgroundSeconds = 12,
+            Session = "20261218T093000Z", Build = "42-1766050000000",
         };
 
         [Test]
@@ -97,6 +98,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(a.PausedSeconds, Is.EqualTo(1).Within(1e-4), "16 to 17 under the pause card");
             Assert.That(a.X2Seconds, Is.EqualTo(4).Within(1e-4), "15 to 16 and 17 to 20");
             Assert.That(a.AutoSeconds, Is.EqualTo(1).Within(1e-4), "20 to 21");
+            Assert.That(a.ThinkSeconds, Is.EqualTo(7).Within(1e-4), "the rest, nothing running");
+            Assert.That(a.ThinkSeconds + a.BusySeconds + a.WaitSeconds + a.AutoSeconds, Is.EqualTo(a.ActiveSeconds).Within(1e-4), "the playing time split whole");
             Assert.That(a.Jams, Is.EqualTo(1), "one jam, however many frames it lasts");
             Assert.That(a.WonSeconds, Is.EqualTo(11).Within(1e-4));
             Assert.That(a.FirstTapSeconds, Is.EqualTo(3).Within(1e-4));
@@ -116,6 +119,21 @@ namespace Bloomlings.Client.Tests
             Assert.That(a.Seconds, Is.EqualTo(120).Within(1e-6));
             Assert.That(a.PausedSeconds, Is.EqualTo(60).Within(1e-6), "the minute under the pause card, though its closing frame was not paused");
             Assert.That(a.ActiveSeconds, Is.EqualTo(60).Within(1e-6), "the minute of thinking before it is play");
+        }
+
+        [Test]
+        public void ThePlayingTime_SplitsIntoThinking_BusyWithAMoveOpen_AndForcedWaiting()
+        {
+            var r = new RoundAttemptRecorder(new RoundAttempt { Level = 9 }, 0.0);
+            r.Frame(0.0, new RoundFrame(paused: false, intro: false, x2: false, auto: false, blocked: false, won: false, busy: true, canAct: true));
+            r.Frame(2.0, new RoundFrame(paused: false, intro: false, x2: false, auto: false, blocked: false, won: false, busy: true, canAct: false));
+            r.Frame(5.0, new RoundFrame(paused: false, intro: false, x2: false, auto: false, blocked: false, won: false));
+            r.Frame(9.0, new RoundFrame(paused: false, intro: false, x2: false, auto: false, blocked: false, won: false));
+            RoundAttempt a = r.End(RoundOutcome.Left, 0, false);
+            Assert.That((a.BusySeconds, a.WaitSeconds, a.ThinkSeconds), Is.EqualTo((2.0, 3.0, 4.0)));
+            Assert.That(a.ActiveSeconds, Is.EqualTo(9.0).Within(1e-9));
+            RoundAttempt back = RoundAttempt.Parse(a.ToCsv(), RoundAttempt.Columns)!;
+            Assert.That((back.BusySeconds, back.WaitSeconds, back.ThinkSeconds), Is.EqualTo((2.0, 3.0, 4.0)), "kept in the file");
         }
 
         [Test]

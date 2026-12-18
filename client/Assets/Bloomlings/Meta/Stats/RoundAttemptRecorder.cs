@@ -7,7 +7,7 @@ namespace Bloomlings.Client.Meta.Stats
     /// <summary>What a level's screen shows at a frame, for <see cref="RoundAttemptRecorder.Frame"/>.</summary>
     public readonly struct RoundFrame
     {
-        public RoundFrame(bool paused, bool intro, bool x2, bool auto, bool blocked, bool won)
+        public RoundFrame(bool paused, bool intro, bool x2, bool auto, bool blocked, bool won, bool busy = false, bool canAct = true)
         {
             Paused = paused;
             Intro = intro;
@@ -15,9 +15,17 @@ namespace Bloomlings.Client.Meta.Stats
             Auto = auto;
             Blocked = blocked;
             Won = won;
+            Busy = busy;
+            CanAct = canAct;
         }
 
-        /// <summary>A card is open over the level (pause, Settings).</summary>
+        /// <summary>The rules' work or the animations are running.</summary>
+        public bool Busy { get; }
+
+        /// <summary>A command (a tap, a bridge, a channel's exit) would be taken now.</summary>
+        public bool CanAct { get; }
+
+        /// <summary>A card is open over the level (pause, Settings, the jam's card).</summary>
         public bool Paused { get; }
 
         /// <summary>The level's introduction card or a guided spotlight shows.</summary>
@@ -38,7 +46,8 @@ namespace Bloomlings.Client.Meta.Stats
 
     /// <summary>
     /// Records one attempt at a level frame by frame on a real clock in seconds that stops while the app is in the background
-    /// (engine-free; the hosts feed it): the times paused, introduced, at x2 and under the automatic tail, the jams, and from
+    /// (engine-free; the hosts feed it): the times paused, introduced, thinking, busy with a move open, waiting with none,
+    /// under the automatic tail, and at x2 (of the playing time), the jams, and from
     /// the commands given the taps, the boosters by kind, the bridges and the channel's exits with the first tap's and the
     /// last command's times. A screen at rest draws no frames, so the time between two frames goes to what the earlier frame
     /// showed (a pause card left open for a minute is a paused minute, a minute of thinking a minute of play).
@@ -67,7 +76,8 @@ namespace Bloomlings.Client.Meta.Stats
             double dt = Math.Max(0.0, now - _last);
             _last = Math.Max(_last, now);
             Attempt.Seconds = Math.Max(0.0, _last - _start);
-            if (_previous is RoundFrame was)
+            // Before the first frame the screen counts as one at rest (the host's first frame comes at the start).
+            RoundFrame was = _previous ?? default(RoundFrame);
             {
                 if (was.Paused)
                 {
@@ -77,13 +87,29 @@ namespace Bloomlings.Client.Meta.Stats
                 {
                     Attempt.IntroSeconds += dt;
                 }
-                else if (was.Auto)
+                else
                 {
-                    Attempt.AutoSeconds += dt;
-                }
-                else if (was.X2 && !was.Won)
-                {
-                    Attempt.X2Seconds += dt;
+                    if (was.Auto)
+                    {
+                        Attempt.AutoSeconds += dt;
+                    }
+                    else if (was.Busy && !was.CanAct)
+                    {
+                        Attempt.WaitSeconds += dt;
+                    }
+                    else if (was.Busy)
+                    {
+                        Attempt.BusySeconds += dt;
+                    }
+                    else
+                    {
+                        Attempt.ThinkSeconds += dt;
+                    }
+
+                    if (was.X2 && !was.Won && !was.Auto)
+                    {
+                        Attempt.X2Seconds += dt;
+                    }
                 }
             }
 

@@ -159,9 +159,9 @@ namespace Bloomlings.Playtest.Design
             p.TextLeft(OutcomeName(a), x, y1, T.ButtonSecondary, outcomeColor, Math.Max(1f, row.Right - pad - timeW - x), 0.8f);
             p.TextLeft(time, row.Right - pad - timeW, y1, T.Title, a.Outcome == RoundOutcome.Won ? C.BadgeGreen : C.InkBrown, timeW, 0.8f);
 
-            // 18.12 11:02 · try 2 · play 1:20 · taps 34 · jams 1
+            // 18.12 11:02 · try 2 · play 1:20 · taps 34 · jams 1 · wait 0:12
             string when = a.StartedLocal.ToString("dd.MM HH:mm", System.Globalization.CultureInfo.InvariantCulture);
-            p.TextLeft(PlaytestText.F("stats.row_play", when, a.Try, RoundAttempt.Clock(a.ActiveSeconds), a.Taps, a.Jams), left, row.Top + (line * 1.75f), T.Caption, C.InkBrownSoft, width);
+            p.TextLeft(PlaytestText.F("stats.row_play", when, a.Try, RoundAttempt.Clock(a.ActiveSeconds), a.Taps, a.Jams, RoundAttempt.Clock(a.WaitSeconds)), left, row.Top + (line * 1.75f), T.Caption, C.InkBrownSoft, width);
 
             // Extra Slot ×1, Shuffle ×1 · x2 0:40
             string x2 = a.X2Used ? PlaytestText.F("stats.x2_on", RoundAttempt.Clock(a.X2Seconds)) : PlaytestText.T("stats.x2_off");

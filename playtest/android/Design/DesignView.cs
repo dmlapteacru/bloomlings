@@ -52,6 +52,7 @@ namespace Bloomlings.Playtest.Droid
             // The made pictures stay on disk for the next launches of this build (spec 005 FR-044 to FR-048 made most of a
             // screen pictures): a screen seen before opens without making them again.
             string? build = BuildFingerprint(context);
+            _app.Stats.Build = build ?? string.Empty;
             if (build != null && context.CacheDir != null)
             {
                 AndroidPainter.OpenStore(context.CacheDir.AbsolutePath, build);

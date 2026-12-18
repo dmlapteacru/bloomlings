@@ -37,6 +37,7 @@ namespace Bloomlings.Client.Meta.Stats
             "seconds", "active_seconds", "paused_seconds", "intro_seconds", "first_tap_s", "last_input_s", "won_s",
             "taps", "jams", "boosters", "extra_slot", "return", "shuffle", "bloom_burst", "demo_boosters", "rescue",
             "bridges", "channel", "x2_used", "x2_seconds", "x2_toggles", "auto_seconds",
+            "think_seconds", "busy_seconds", "wait_seconds", "background_seconds", "session", "build",
         };
 
         /// <summary>When the level's screen opened, UTC and the phone's local time.</summary>
@@ -129,6 +130,26 @@ namespace Bloomlings.Client.Meta.Stats
         /// <summary>The time the automatic tail played the rest (every column empty).</summary>
         public double AutoSeconds { get; set; }
 
+        /// <summary>
+        /// The playing time split by what the board did (the owner's plan of 2026-12-18, §6 "the structure of time"): nothing
+        /// running, the player to move (thinking); the rules or the animations running with a move open (a tap could go in);
+        /// running with no move open (a forced wait). With <see cref="AutoSeconds"/> they make <see cref="ActiveSeconds"/>.
+        /// </summary>
+        public double ThinkSeconds { get; set; }
+
+        public double BusySeconds { get; set; }
+
+        public double WaitSeconds { get; set; }
+
+        /// <summary>The time the app spent in the background during the attempt (not in <see cref="Seconds"/>).</summary>
+        public double BackgroundSeconds { get; set; }
+
+        /// <summary>The app launch the attempt was played in (its start, UTC, "yyyyMMddTHHmmssZ").</summary>
+        public string Session { get; set; } = string.Empty;
+
+        /// <summary>The app's build (the APK's version code and install time), or empty.</summary>
+        public string Build { get; set; } = string.Empty;
+
         /// <summary>The outcome's name in the file.</summary>
         public static string OutcomeName(RoundOutcome outcome) => outcome switch
         {
@@ -154,6 +175,7 @@ namespace Bloomlings.Client.Meta.Stats
                 Opt(FirstTapSeconds), Opt(LastInputSeconds), Opt(WonSeconds),
                 Int(Taps), Int(Jams), Int(Boosters), Int(ExtraSlot), Int(Return), Int(Shuffle), Int(BloomBurst), Int(DemoBoosters),
                 Rescue ? "1" : "0", Int(Bridges), Int(Channel), X2Used ? "1" : "0", Sec(X2Seconds), Int(X2Toggles), Sec(AutoSeconds),
+                Sec(ThinkSeconds), Sec(BusySeconds), Sec(WaitSeconds), Sec(BackgroundSeconds), Clean(Session), Clean(Build),
             };
             return string.Join(",", values);
         }
@@ -218,6 +240,12 @@ namespace Bloomlings.Client.Meta.Stats
                 X2Seconds = ReadDouble(Get("x2_seconds")),
                 X2Toggles = ReadInt(Get("x2_toggles")),
                 AutoSeconds = ReadDouble(Get("auto_seconds")),
+                ThinkSeconds = ReadDouble(Get("think_seconds")),
+                BusySeconds = ReadDouble(Get("busy_seconds")),
+                WaitSeconds = ReadDouble(Get("wait_seconds")),
+                BackgroundSeconds = ReadDouble(Get("background_seconds")),
+                Session = Get("session"),
+                Build = Get("build"),
             };
             return a;
         }

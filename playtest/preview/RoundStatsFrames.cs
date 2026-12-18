@@ -82,6 +82,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.3f);
                 RoundAttempt win = app.Stats.Log.Attempts[^1];
                 Expect(won && win.Outcome == RoundOutcome.Won && win.Try == 2 && win.Class == "normal" && win.Level == 31, "the win ends the second attempt");
+                Expect(Math.Abs(win.ThinkSeconds + win.BusySeconds + win.WaitSeconds + win.AutoSeconds - win.ActiveSeconds) < 0.05 && win.BusySeconds + win.WaitSeconds > 0.0, "the playing time split into thinking, busy and waiting");
+                Expect(win.Session == app.Stats.Session && win.Session.Length > 0, "the launch it was played in");
                 Expect(win.X2Used && win.X2Toggles >= 1 && win.Seconds > 1.0 && win.ActiveSeconds <= win.Seconds && win.WonSeconds.HasValue && win.Taps == s.Play.Inputs.Count(i => i.Type == RoundInputType.Tap), "its time, x2 and taps");
 
                 // L32 open when the app closes: the checkpoint beside the log.
@@ -99,7 +101,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 5f);
                 app.Resume();
                 Run(app, p, 0.5f);
-                Expect(app.Stats.Current!.Seconds < before + 1.0 && app.Stats.Current.Seconds > before, "the background not counted");
+                Expect(app.Stats.Current!.Seconds < before + 1.0 && app.Stats.Current.Seconds > before && app.Stats.Current.BackgroundSeconds > 4.5, "the background not counted, but kept apart");
 
                 // A new launch on the same folder (the app was closed).
                 DesignApp again = Launch(data);

@@ -739,7 +739,7 @@ stats.outcome_won,Won
 stats.outcome_restart,Restarted
 stats.outcome_left,Left
 stats.outcome_closed,App closed
-stats.row_play,{0} · try {1} · play {2} · taps {3} · jams {4}
+stats.row_play,{0} · try {1} · play {2} · taps {3} · jams {4} · wait {5}
 stats.booster,{0} ×{1}
 stats.no_boosters,No boosters
 stats.x2_on,x2 {0}
