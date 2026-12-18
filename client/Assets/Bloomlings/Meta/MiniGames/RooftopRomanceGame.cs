@@ -3,19 +3,16 @@ using System.Collections.Generic;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
-    /// <summary>One chapter of the terrace: the step that closes it and its chest's reward (as the checkpoints' bar shows it).</summary>
+    /// <summary>One chapter of the terrace: the step that closes it and opens its chest (its prizes are the page's, the kit's <c>RooftopRomanceLook.Prizes</c>).</summary>
     public sealed class RooftopChapter
     {
-        public RooftopChapter(int last, SlingshotStage reward)
+        public RooftopChapter(int last)
         {
             Last = last;
-            Reward = reward;
         }
 
         /// <summary>The step whose purchase closes the chapter and opens its chest.</summary>
         public int Last { get; }
-
-        public SlingshotStage Reward { get; }
     }
 
     /// <summary>What a tap on the purchase button did.</summary>
@@ -46,13 +43,10 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private static readonly int[] s_prices = { 0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5 };
 
-        /// <summary>The chapters in order, each closing on its last step with its chest (the prototype's rewards, shown, not credited).</summary>
+        /// <summary>The chapters in order, each closing on its last step with its chest (the last the grand chest).</summary>
         public static IReadOnlyList<RooftopChapter> Chapters { get; } = new[]
         {
-            new RooftopChapter(5, Reward(SlingshotRewardKind.Booster, 1, "shuffle")),
-            new RooftopChapter(10, Reward(SlingshotRewardKind.Coins, 100)),
-            new RooftopChapter(15, Reward(SlingshotRewardKind.Booster, 1, "extra_slot")),
-            new RooftopChapter(LastStep, Reward(SlingshotRewardKind.Chest, 300)),
+            new RooftopChapter(5), new RooftopChapter(10), new RooftopChapter(15), new RooftopChapter(LastStep),
         };
 
         /// <summary>The hearts step <paramref name="step"/> (1–19) costs; 0 outside them.</summary>
@@ -101,6 +95,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             return false;
         }
 
+        /// <summary>The steps still to buy before chapter <paramref name="chapter"/>'s chest opens at <paramref name="progress"/> (0 once it has).</summary>
+        public static int Left(int chapter, int progress) => Math.Max(0, Chapters[Math.Max(0, Math.Min(Chapters.Count - 1, chapter))].Last - progress);
+
         /// <summary>The chapters done once the terrace is at <paramref name="progress"/>.</summary>
         public static int ChaptersDone(int progress)
         {
@@ -132,21 +129,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             int length = Chapters[done].Last - start;
             return done + ((progress - start) / (float)Math.Max(1, length));
         }
-
-        /// <summary>The chests' rewards in order, for the checkpoints' bar.</summary>
-        public static IReadOnlyList<SlingshotStage> Rewards()
-        {
-            var rewards = new SlingshotStage[Chapters.Count];
-            for (int i = 0; i < rewards.Length; i++)
-            {
-                rewards[i] = Chapters[i].Reward;
-            }
-
-            return rewards;
-        }
-
-        private static SlingshotStage Reward(SlingshotRewardKind kind, int amount, string? booster = null) =>
-            new SlingshotStage(Array.Empty<string>(), Array.Empty<string>(), kind, amount, booster);
     }
 
     /// <summary>

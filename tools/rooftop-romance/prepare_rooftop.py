@@ -5,7 +5,9 @@ event's page (RooftopRomanceLook and RooftopScene in the kit).
 The originals stay in tools/rooftop-romance/source/ (source data, never APK assets), as the owner's zip had them: README.md (the
 owner's assembly rules), scene.json (the 862 x 1825 scene: the 20 steps' names and 33 layers, each its picture, step, until,
 box, flip, contact shadow and z), png/ (17 sprites with a 3 px transparent margin and the two full-scene backgrounds, day.png and
-night.png) and Rooftop_Assembly.png (the owner's assembled scene, a reference to check against; never a game layer). The zip's
+night.png), Rooftop_Assembly.png (the owner's assembled scene, a reference to check against; never a game layer), and
+owner-hand.png, owner-heart.png, owner-chest.png and owner-grand-chest.png (his pointing glove, heart and two chests sent
+the same day after the first look). The zip's
 two HTML demos and its start and final renders are not kept: they embed the same pictures. Here:
 
 1. each sprite is resized as a whole (Lanczos on premultiplied colour, its transparent margin kept in proportion, since the
@@ -20,7 +22,7 @@ two HTML demos and its start and final renders are not kept: they embed the same
    until, box, flip, shadow and its baked shadow's picture and padding.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/rooftop-*.png, rooftop-day.jpg, rooftop-night.jpg,
-rooftop-shadow-*.png and bubble-rooftop.png, and client/Assets/Bloomlings/UI/Design/RooftopScene.cs, and prints their sizes
+rooftop-shadow-*.png, rooftop-hand.png, rooftop-heart.png, rooftop-chest.png, rooftop-grand-chest.png and bubble-rooftop.png, and client/Assets/Bloomlings/UI/Design/RooftopScene.cs, and prints their sizes
 and hashes for the source record.
 
 Usage: python3 -I tools/rooftop-romance/prepare_rooftop.py
@@ -40,6 +42,14 @@ RESOLUTION = 3.0
 SHADOW_SCALE = 1.5
 SHADOW_TINT = (0x43, 0x13, 0x21)
 SHADOW_OPACITY = 0.5
+# The owner's pictures of 2026-12-18 sent after the first look (the hand pointing in the circle where a piece goes, the hearts'
+# icon, a chapter's blue chest and the crowned grand chest): its source, its output and its width.
+ICONS = [
+    ('owner-hand.png', 'rooftop-hand.png', 256),
+    ('owner-heart.png', 'rooftop-heart.png', 192),
+    ('owner-chest.png', 'rooftop-chest.png', 256),
+    ('owner-grand-chest.png', 'rooftop-grand-chest.png', 320),
+]
 # The bubble: the dinner for two's layers, drawn at this scale and fitted to this width.
 BUBBLE_LAYERS = ['chair_12', 'chair_13', 'linen_15', 'roses_16', 'glass_17', 'glass_18', 'candle_19', 'candle_20', 'plate_21',
                  'plate_22', 'gift_23']
@@ -102,6 +112,22 @@ def main():
         path = os.path.join(DECOR, 'rooftop-' + name + '.png')
         Image.fromarray(out, 'RGBA').save(path, optimize=True)
         print('rooftop-%s.png' % name, w, 'x', h, 'from', w0, 'x', h0)
+        print('  source', sha(src))
+        print('  output', sha(path))
+
+    # 1b. The owner's hand, heart and chests: the faint noise round them cleared, cut to their alpha box, resized.
+    for src_name, out_name, width in ICONS:
+        src = os.path.join(SRC, src_name)
+        rgba = np.asarray(Image.open(src).convert('RGBA')).copy()
+        rgba[rgba[..., 3] < 8] = 0
+        ys, xs = np.nonzero(rgba[..., 3] > 0)
+        part = rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        width = min(width, part.shape[1])
+        height = int(round(part.shape[0] * width / part.shape[1]))
+        out = resize(part, width, height)
+        path = os.path.join(DECOR, out_name)
+        Image.fromarray(out, 'RGBA').save(path, optimize=True)
+        print(out_name, width, 'x', height, 'from', src_name, rgba.shape[1], 'x', rgba.shape[0])
         print('  source', sha(src))
         print('  output', sha(path))
 

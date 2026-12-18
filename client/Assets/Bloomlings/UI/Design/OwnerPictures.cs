@@ -323,8 +323,8 @@ namespace Bloomlings.Client.UI.Design
         /// Rooftop Romance's pictures (the owner's of 2026-12-18, prepared by <c>tools/rooftop-romance/prepare_rooftop.py</c>), in the
         /// Decor folder: the terrace by day and by night (opaque JPEGs, the scene's whole 862 x 1825), the seventeen objects of its
         /// steps (<c>rooftop-&lt;object&gt;</c>, each with its transparent margin, drawn stretched to its layers' boxes), their baked
-        /// contact shadows (<c>rooftop-shadow-&lt;object&gt;-&lt;radius&gt;</c>) and Home's bubble, the dinner for two drawn from his
-        /// layers. The layers' names come from <see cref="RooftopScene.Layers"/>.
+        /// contact shadows (<c>rooftop-shadow-&lt;object&gt;-&lt;radius&gt;</c>), Home's bubble, the dinner for two drawn from his
+        /// layers, and his pointing glove, heart and two chests. The layers' names come from <see cref="RooftopScene.Layers"/>.
         /// </summary>
         public const string RooftopDay = "rooftop-day";
 
@@ -333,6 +333,12 @@ namespace Bloomlings.Client.UI.Design
         public const string RooftopPrefix = "rooftop-", RooftopShadowPrefix = "rooftop-shadow-";
 
         public const string RooftopBubble = "bubble-rooftop";
+
+        /// <summary>The owner's pointing glove in the circle where the next piece goes, and his heart (the hearts' icon), sent after the first look.</summary>
+        public const string RooftopHand = "rooftop-hand", RooftopHeart = "rooftop-heart";
+
+        /// <summary>The owner's chests on the bar (sent after the first look): a chapter's blue chest with a heart, and the crowned grand chest.</summary>
+        public const string RooftopChest = "rooftop-chest", RooftopGrandChest = "rooftop-grand-chest";
 
         /// <summary>A layer's picture file in the Decor folder: the day and the night are JPEGs, the objects and shadows PNGs.</summary>
         public static string RooftopFile(string picture) => picture == RooftopDay || picture == RooftopNight ? picture + ".jpg" : picture;
@@ -505,6 +511,10 @@ namespace Bloomlings.Client.UI.Design
             RooftopDay => "ui.minigame.rooftop.ground",
             RooftopNight => "ui.minigame.rooftop.ground",
             RooftopBubble => "ui.home.bubble.rooftop",
+            RooftopHand => "ui.minigame.rooftop.marker",
+            RooftopHeart => "ui.minigame.rooftop.heart",
+            RooftopChest => "ui.minigame.rooftop.chest",
+            RooftopGrandChest => "ui.minigame.rooftop.chest",
             _ when picture.StartsWith(RooftopShadowPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.shadow",
             _ when picture.StartsWith(RooftopPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.layer",
             LooksBubble => "ui.home.bubble.looks",

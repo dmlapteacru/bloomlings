@@ -152,7 +152,8 @@ namespace Bloomlings.Client.UI.Design
             /// Rooftop Romance (the owner's scene of 2026-12-18): the plum round the scene on a wider screen (his demo's), the logo's
             /// second line pink (lighter at the top) and its deep wine outline, the hearts' glossy red and its deep line, and the
             /// pointing hand's circle where the next piece goes (its navy edge, blue ring and the face's soft shade; the owner's
-            /// example of 2026-12-18): <c>minigame.rooftop.*</c>.
+            /// example of 2026-12-18), and a chest's tooltip's cream face and blue letters (in the ring's blue line; the owner's
+            /// screenshot of that day): <c>minigame.rooftop.*</c>.
             /// </summary>
             public static readonly Rgba RooftopBackdrop = Rgba.FromHex("#201530");
             public static readonly Rgba RooftopLogoPinkTop = Rgba.FromHex("#FFD6E8");
@@ -164,6 +165,8 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba RooftopMarkerEdge = Rgba.FromHex("#1C2B5E");
             public static readonly Rgba RooftopMarkerRing = Rgba.FromHex("#3D9BEB");
             public static readonly Rgba RooftopMarkerShade = Rgba.FromHex("#D5E1F0");
+            public static readonly Rgba RooftopTipFace = Rgba.FromHex("#FFF5DE");
+            public static readonly Rgba RooftopTipInk = Rgba.FromHex("#2E7DD1");
 
             /// <summary>
             /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
@@ -811,6 +814,8 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.rooftop.marker_edge"] = RooftopMarkerEdge,
                 ["minigame.rooftop.marker_ring"] = RooftopMarkerRing,
                 ["minigame.rooftop.marker_shade"] = RooftopMarkerShade,
+                ["minigame.rooftop.tip_face"] = RooftopTipFace,
+                ["minigame.rooftop.tip_ink"] = RooftopTipInk,
                 ["ui.team.sprig"] = TeamSprig,
                 ["ui.team.sprig_pale"] = TeamSprigPale,
                 ["ui.team.bloom"] = TeamBloom,

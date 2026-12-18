@@ -17,8 +17,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(RooftopPlan.Price(0) == 0 && RooftopPlan.Price(20) == 0, Is.True, "the empty terrace is free, nothing past the surprise");
             Assert.That(RooftopPlan.Total, Is.EqualTo(prices.Sum()));
             Assert.That(RooftopPlan.Chapters.Select(c => c.Last), Is.EqualTo(new[] { 5, 10, 15, 19 }));
-            Assert.That(RooftopPlan.Chapters.Last().Reward.Reward, Is.EqualTo(SlingshotRewardKind.Chest));
-            Assert.That(RooftopPlan.Rewards().Count, Is.EqualTo(RooftopPlan.Chapters.Count));
+            Assert.That(RooftopPlan.Left(0, 3) == 2 && RooftopPlan.Left(0, 7) == 0 && RooftopPlan.Left(3, 12) == 7, Is.True, "the pieces left to a chest");
             Assert.That(RooftopPlan.ChapterOf(1) == 0 && RooftopPlan.ChapterOf(5) == 0 && RooftopPlan.ChapterOf(6) == 1 && RooftopPlan.ChapterOf(19) == 3, Is.True);
             Assert.That(RooftopPlan.Closes(5) && RooftopPlan.Closes(19) && !RooftopPlan.Closes(6), Is.True);
         }

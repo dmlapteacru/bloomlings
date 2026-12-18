@@ -790,6 +790,11 @@ minigame.rooftop.ready,The terrace is ready!
 minigame.rooftop.chapter,Chapter {0} complete!
 minigame.rooftop.empty,Win levels to earn hearts!
 minigame.rooftop.again,Start over
-minigame.rooftop.explain.chests,"Every chapter of the terrace|opens a ^chest^"
+minigame.rooftop.tip,{0} more pieces to earn:
+minigame.rooftop.tip_one,1 more piece to earn:
+minigame.rooftop.tip_final,{0} more pieces to finish|the terrace and to earn:
+minigame.rooftop.tip_final_one,1 more piece to finish|the terrace and to earn:
+minigame.rooftop.tip_done,You earned:
+minigame.rooftop.explain.chests,"Every chapter opens|a ^chest^: tap one|to see its prizes"
 minigame.rooftop.explain.sketch,"Tap the *hand* to build|the next piece there"
-minigame.rooftop.explain.hearts,"Win levels to earn *hearts*,|each piece costs a few"
+minigame.rooftop.explain.hearts,"Win levels to earn|*hearts*: each piece|costs a few"

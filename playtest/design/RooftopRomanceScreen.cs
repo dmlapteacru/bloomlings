@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
@@ -39,11 +40,30 @@ namespace Bloomlings.Playtest.Design
 
         public RooftopRomanceGame Game { get; private set; }
 
-        /// <summary>The bar's checkpoints: a chapter's chest each, the grand chest at the end.</summary>
-        public SlingshotPhysicsCheckpoints Checkpoints { get; } = new SlingshotPhysicsCheckpoints(RooftopPlan.Rewards());
+        /// <summary>
+        /// The bar's checkpoints: a chapter's chest each, the grand chest at the end, one chapter's chest in view at a time (the
+        /// owner's word of 2026-12-18: the bar is shorter beside the hearts' plaque, so "one in view; when it opens it moves
+        /// left"), an opened one sliding out past the bar's start and the next coming in (<see cref="RooftopRomanceLook.ChestsInView"/>).
+        /// </summary>
+        public CheckpointTrack Track { get; } = RooftopRomanceLook.Track();
+
+        /// <summary>The chest whose tooltip is open (−1 none) and when it opened.</summary>
+        public int TipChest { get; private set; } = -1;
+
+        public float TipAt { get; private set; } = -1f;
+
+        /// <summary>Opens chest <paramref name="chapter"/>'s tooltip (a tap on it).</summary>
+        public void OpenTip(int chapter, float now)
+        {
+            TipChest = chapter;
+            TipAt = now;
+        }
+
+        /// <summary>Closes the tooltip (a tap anywhere).</summary>
+        public void CloseTip() => TipChest = -1;
 
         /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>).</summary>
-        public ProgressMotion Fill { get; } = new ProgressMotion();
+        public ProgressMotion Fill { get; private set; } = new ProgressMotion();
 
         /// <summary>When the last step was bought (−1 none since the page came: the scene shows as it is), and which.</summary>
         public float BoughtAt { get; private set; } = -1f;
@@ -55,8 +75,17 @@ namespace Bloomlings.Playtest.Design
 
         public float ChapterAt { get; private set; } = -1f;
 
-        /// <summary>When the chapter on came on (its checkpoint's scroll waits from here).</summary>
+        /// <summary>When the chapter on came on (its checkpoint's scroll waits from here), and when the one before it did.</summary>
         public float StageAt { get; private set; } = -10f;
+
+        public float StageBefore { get; private set; } = -10f;
+
+        /// <summary>
+        /// When the window's scroll for the chests reached at <paramref name="now"/> began: while a chapter's last piece is still
+        /// appearing the bar shows the chapter before it, whose scroll began at <see cref="StageBefore"/> (else the window would
+        /// jump back for that moment).
+        /// </summary>
+        public float StageFor(float now) => Busy(now) && RooftopPlan.Closes(BoughtStep) ? StageBefore : StageAt;
 
         /// <summary>The seconds since step <paramref name="step"/> was bought at <paramref name="now"/>, or −1 when it was not just bought.</summary>
         public float Since(int step, float now) => BoughtStep == step && BoughtAt >= 0f ? now - BoughtAt : -1f;
@@ -80,6 +109,7 @@ namespace Bloomlings.Playtest.Design
                 if (RooftopPlan.Closes(Game.Progress))
                 {
                     ChapterAt = now + RooftopRomanceLook.Seconds(Game.Progress);
+                    StageBefore = StageAt;
                     StageAt = ChapterAt + ProgressMotion.Seconds;
                 }
 
@@ -104,11 +134,14 @@ namespace Bloomlings.Playtest.Design
         public void Restart(float now)
         {
             Game.Restart();
+            TipChest = -1;
             BoughtAt = -1f;
             BoughtStep = -1;
             ShortAt = -1f;
             ChapterAt = -1f;
             StageAt = now - 10f;
+            StageBefore = now - 10f;
+            Fill = new ProgressMotion();
             Save();
         }
 
@@ -116,11 +149,14 @@ namespace Bloomlings.Playtest.Design
         public void Set(int progress, int hearts, float now)
         {
             Game = new RooftopRomanceGame(progress, hearts);
+            TipChest = -1;
             BoughtAt = -1f;
             BoughtStep = -1;
             ShortAt = -1f;
             ChapterAt = -1f;
             StageAt = now - 10f;
+            StageBefore = now - 10f;
+            Fill = new ProgressMotion();
             Save();
         }
 
@@ -176,13 +212,17 @@ namespace Bloomlings.Playtest.Design
             p.Hit(r.Screen, () => { });
             Scene(p, r, s, now);
             Header(p, app, r);
-            Progress(p, r, s, now);
-            MiniGameStagesCard.BarHit(p, app, r.Bar, MiniGameKind.Rooftop);
+            Progress(p, app, r, s, now);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(HeartWeekLook.EndsAt(app.LocalNow) - app.LocalNow), prefix: false);
             HeartsPlaque(p, app, r, s, now);
             Marker(p, app, r, s, now);
             Caption(p, r, s, now);
             Again(p, app, r, s, now);
+            if (s.TipChest >= 0)
+            {
+                Tip(p, r, s, now);
+            }
+
             _ = since;
         }
 
@@ -252,6 +292,8 @@ namespace Bloomlings.Playtest.Design
                     }
                     else if (progress == RooftopScene.LinenStep)
                     {
+                        // The owner's Rooftop_Romance.html fades the linen in place over the table (as the night), with no
+                        // grow: the two tables share their foot (his README), so the linen covers the table exactly.
                         Layer(p, r, l, RooftopRomanceLook.Fade(since, RooftopRomanceLook.AppearSeconds), 1f, 0f);
                     }
                     else
@@ -387,18 +429,16 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
         }
 
-        /// <summary>The chests reached, as the stages popup counts them (<see cref="MiniGameStagesCard"/>).</summary>
-        internal static int Reached(RooftopRomanceSession s) => RooftopPlan.ChaptersDone(s.Game.Progress);
-
         /// <summary>
-        /// The checkpoints' bar (the game's, <see cref="ProgressBars"/>, pink for the Valentine's terrace): a chapter's chest a
-        /// checkpoint, the grand chest at the end (chests only, the plan's); the fill runs along the chapter's steps once the step's objects
-        /// are in; the plaque counts the steps, "Stage 7/19" (the owner's demo's "7 / 19").
+        /// The checkpoints' bar (the game's, <see cref="ProgressBars"/>, pink for the Valentine's terrace): only chests on it (the
+        /// base plan's "a bar with intermediate chests"), a chapter's chest a checkpoint, the grand chest at the end, no plaque
+        /// over it (the owner's word of 2026-12-18); the fill runs along the chapter's steps once the step's objects are in; a tap
+        /// on a chest opens its tooltip (the owner's screenshot of that day).
         /// </summary>
-        private static void Progress(IPainter p, RooftopRegions r, RooftopRomanceSession s, float now)
+        private static void Progress(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
         {
             RooftopRomanceGame game = s.Game;
-            SlingshotPhysicsCheckpoints bar = s.Checkpoints;
+            CheckpointTrack track = s.Track;
             int progress = game.Progress;
             // The fill waits for the objects to land.
             if (s.Busy(now))
@@ -408,32 +448,146 @@ namespace Bloomlings.Playtest.Design
 
             float target = RooftopPlan.Along(progress);
             int reached = RooftopPlan.ChaptersDone(progress);
-            int stage = Math.Min(bar.Count - 1, reached);
+            int stage = Math.Min(track.Count - 1, reached);
             var state = new ProgressBarState
             {
                 Tint = ProgressTints.Pink,
-                Track = bar.Track,
-                Label = ProgressLabel.Plaque,
-                Text = PlaytestText.F("minigame.stage", progress, RooftopPlan.LastStep),
+                Track = track,
+                Label = ProgressLabel.None,
                 Progress = s.Fill.Shown(target, now),
-                Offset = bar.Offset(stage, now - s.StageAt),
+                Offset = track.Offset(stage, now - s.StageFor(now), SlingshotPhysicsCheckpoints.ScrollDelay),
                 SinceReached = reached > 0 && s.ChapterAt >= 0f ? s.Fill.SinceReached(reached, now) : -1f,
             };
             p.Mark("ui.minigame.rooftop.progress");
-            ProgressBars.Draw(p, r.Bar, state, "ui.minigame.rooftop.progress", (pp, k, box) => Chest(pp, box, k == bar.Count - 1));
+            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.rooftop.progress", (pp, k, box) => Chest(pp, box, k == track.Final));
+            if (app.DrawingCovered || s.TipChest >= 0)
+            {
+                return;
+            }
+
+            foreach ((int chapter, Box box) in RooftopRomanceLook.Chests(parts, track, state.Offset))
+            {
+                p.Hit(Kit.Touch(p, box), () =>
+                {
+                    s.OpenTip(chapter, app.Now);
+                    app.Sound.Play(SoundCue.Click);
+                });
+            }
+        }
+
+        /// <summary>The chests on the bar now (the preview's taps).</summary>
+        internal static List<(int Chapter, Box Box)> ChestsOf(IPainter p, RooftopRomanceSession s, float now)
+        {
+            RooftopRegions r = Regions(p);
+            int reached = RooftopPlan.ChaptersDone(s.Busy(now) ? Math.Max(0, s.Game.Progress - 1) : s.Game.Progress);
+            float offset = s.Track.Offset(Math.Min(s.Track.Count - 1, reached), now - s.StageFor(now), SlingshotPhysicsCheckpoints.ScrollDelay);
+            return RooftopRomanceLook.Chests(ProgressBarLook.Parts(r.Bar), s.Track, offset);
         }
 
         /// <summary>
-        /// A checkpoint on the bar: only chests (the base plan's "a bar with intermediate chests"): the owner's Valentine chest
-        /// of Heart Week for a chapter, his grand chest at the end (the album's chest while one is missing); what each holds
-        /// shows in the stages popup.
+        /// A chest's tooltip (the owner's screenshot of 2026-12-18): a cream bubble in a blue line under the chest, its tail on it,
+        /// "N more pieces to earn:" (the grand chest's "to finish the terrace and to earn:", "You earned:" once open) in blue over
+        /// the prizes in a row joined by "+", each its big icon with its count over its foot; a tap anywhere closes it. The prizes
+        /// are stand-ins, shown, not credited.
+        /// </summary>
+        private static void Tip(IPainter p, RooftopRegions r, RooftopRomanceSession s, float now)
+        {
+            p.Mark("ui.minigame.rooftop.tip");
+            p.Hit(r.Screen, s.CloseTip);
+            int chapter = s.TipChest;
+            List<(int Chapter, Box Box)> chests = ChestsOf(p, s, now);
+            Box chest = r.Bar;
+            foreach ((int k, Box box) in chests)
+            {
+                if (k == chapter)
+                {
+                    chest = box;
+                }
+            }
+
+            IReadOnlyList<HeartWeekPrize> prizes = RooftopRomanceLook.Prizes(chapter);
+            int left = RooftopPlan.Left(chapter, s.Game.Progress);
+            bool grand = chapter == RooftopPlan.Chapters.Count - 1;
+            string title = left <= 0 ? PlaytestText.T("minigame.rooftop.tip_done")
+                : grand ? PlaytestText.F(left == 1 ? "minigame.rooftop.tip_final_one" : "minigame.rooftop.tip_final", left)
+                : PlaytestText.F(left == 1 ? "minigame.rooftop.tip_one" : "minigame.rooftop.tip", left);
+            string[] lines = title.Split('|');
+            TypeStyle type = NavigationSkin.Balance;
+            float u = p.U(1f), lineH = RooftopRomanceLook.TipLine * u, letters = lineH * 0.78f / p.U(type.Size);
+            float titleW = 0f;
+            foreach (string line in lines)
+            {
+                titleW = Math.Max(titleW, p.MeasureText(line, type, letters));
+            }
+
+            RooftopTipRegions t = RooftopRomanceLook.Tip(r, chest, prizes.Count, lines.Length, titleW);
+            Box b = t.Bubble;
+            p.PushTransform(0f, 0f, HeartWeekLook.TipPop(now - s.TipAt), t.TailX, b.Top - t.Tail);
+            float radius = RooftopRomanceLook.TipRadius * u, stroke = RooftopRomanceLook.TipStroke * u;
+            // The tail (a turned square in the line), the bubble's line and its face, then the tail's face again over the seam.
+            Box diamond = Box.FromCenter(t.TailX, b.Top, t.Tail * 1.2f, t.Tail * 1.2f);
+            p.FillRound(new Box(b.Left, b.Top + (8f * u), b.Right, b.Bottom + (8f * u)), radius, C.RooftopMarkerEdge.WithAlpha(0.18f));
+            p.PushRotate(45f, t.TailX, b.Top);
+            p.FillRound(diamond, 5f * u, C.RooftopMarkerRing);
+            p.PopTransform();
+            p.FillRound(b, radius, C.RooftopMarkerRing);
+            p.FillRound(b.Inset(stroke), Math.Max(1f, radius - stroke), C.RooftopTipFace);
+            p.PushRotate(45f, t.TailX, b.Top);
+            p.FillRound(diamond.Inset(stroke), 4f * u, C.RooftopTipFace);
+            p.PopTransform();
+
+            p.Mark("font.shop");
+            var ink = TextLook.Plain(C.RooftopTipInk);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                p.Text(lines[i], t.Title.CenterX, t.Title.Top + ((i + 0.5f) * lineH), type, C.RooftopTipInk, t.Title.Width, letters, ink);
+            }
+
+            TextLook count = NavigationSkin.TitleLetters;
+            for (int i = 0; i < prizes.Count; i++)
+            {
+                HeartWeekPrize prize = prizes[i];
+                Box icon = t.Icons[i];
+                if (prize.Coins)
+                {
+                    Kit.Petal(p, icon.Inset(icon.Width * 0.08f));
+                }
+                else
+                {
+                    Kit.BoosterIcon(p, prize.Booster!, icon);
+                }
+
+                string amount = prize.Coins ? "+" + NumberText.Group(prize.Amount) : PlaytestText.F("offer.times", prize.Amount);
+                Box c = t.Counts[i];
+                p.Text(amount, c.CenterX, c.CenterY, OfferLook.CountType, count.FillTop, c.Width, c.Height * 0.86f / p.U(OfferLook.CountType.Size), count);
+            }
+
+            foreach (Box plus in t.Pluses)
+            {
+                p.Text("+", plus.CenterX, plus.CenterY, OfferLook.CountType, count.FillTop, plus.Width * 1.4f, plus.Height / p.U(OfferLook.CountType.Size), count);
+            }
+
+            if (left <= 0)
+            {
+                float check = t.Icons[0].Height * 0.4f;
+                Kit.CheckBadge(p, b.Right - (check * 0.3f), b.Top + (check * 0.3f), check);
+            }
+
+            p.PopTransform();
+        }
+
+        /// <summary>
+        /// A checkpoint on the bar: only chests (the base plan's "a bar with intermediate chests"): the owner's blue chest with a
+        /// heart for a chapter and his crowned red and gold chest at the end (his pictures sent after the first look); Heart Week's
+        /// chests, then the album's, stand in while one is missing.
         /// </summary>
         internal static void Chest(IPainter p, Box box, bool grand)
         {
             p.Mark("ui.minigame.rooftop.chest");
-            string picture = PainterBase.DecorPrefix + (grand ? HeartWeekMap.GrandChest : HeartWeekMap.Chest);
-            Box b = box;
-            if (!Kit.OwnerPicture(p, picture, b) && !Kit.OwnerPicture(p, PainterBase.AlbumPrefix + Bloomlings.Client.Meta.Album.AlbumCatalog.ChestPicture, b))
+            string own = PainterBase.DecorPrefix + (grand ? OwnerPictures.RooftopGrandChest : OwnerPictures.RooftopChest);
+            string standIn = PainterBase.DecorPrefix + (grand ? HeartWeekMap.GrandChest : HeartWeekMap.Chest);
+            if (!Kit.OwnerPicture(p, own, box) && !Kit.OwnerPicture(p, standIn, box)
+                && !Kit.OwnerPicture(p, PainterBase.AlbumPrefix + Bloomlings.Client.Meta.Album.AlbumCatalog.ChestPicture, box))
             {
                 Kit.Petal(p, box.Inset(box.Width * 0.12f));
             }
@@ -535,10 +689,22 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A glossy red heart in a deep line, a white shine at its upper left (the hearts' icon).</summary>
+        /// <summary>The owner's heart and glove (sent after the first look), by the painter's names.</summary>
+        public static readonly string HeartPicture = PainterBase.DecorPrefix + OwnerPictures.RooftopHeart;
+
+        public static readonly string HandPicture = PainterBase.DecorPrefix + OwnerPictures.RooftopHand;
+
+        /// <summary>The hearts' icon: the owner's glossy red heart in a gold rim, fitted to <paramref name="box"/>; a drawn one while it is missing.</summary>
         internal static void Heart(IPainter p, Box box)
         {
             p.Mark("ui.minigame.rooftop.heart");
+            if (p.SpriteSize(HeartPicture) is (int Width, int Height) size && size.Width > 0)
+            {
+                float k = Math.Min(box.Width / size.Width, box.Height / size.Height);
+                p.Sprite(HeartPicture, Box.FromCenter(box.CenterX, box.CenterY, size.Width * k, size.Height * k));
+                return;
+            }
+
             float[] outline = HeartWeekScreen.HeartPoints(box, 1f);
             float[] face = HeartWeekScreen.HeartPoints(box.Offset(0f, -box.Height * 0.02f), 0.84f);
             float[] top = HeartWeekScreen.HeartPoints(Box.FromCenter(box.CenterX, box.CenterY - (box.Height * 0.1f), box.Width * 0.8f, box.Height * 0.7f), 0.8f);
@@ -608,10 +774,21 @@ namespace Bloomlings.Playtest.Design
             p.FillCircle(circle.CenterX, circle.CenterY + (rad * 0.12f), rad * 0.62f, C.RooftopMarkerShade);
             p.FillCircle(circle.CenterX, circle.CenterY - (rad * 0.04f), rad * 0.62f, Rgba.White);
             float tap = RooftopRomanceLook.FingerTap(now) * circle.Width;
-            Box hand = Box.FromCenter(circle.CenterX + (rad * 0.02f) - (tap * 0.35f), circle.CenterY + (rad * 0.06f) - tap, rad * 1.5f, rad * 1.5f);
-            p.PushRotate(-20f, hand.CenterX, hand.CenterY);
-            Hand(p, hand);
-            p.PopTransform();
+            if (p.SpriteSize(HandPicture) is (int Width, int Height) size && size.Width > 0)
+            {
+                // The owner's glove, its finger up and to the left, tapping toward its point.
+                Box fit = Box.FromCenter(circle.CenterX + (rad * 0.04f) - (tap * 0.45f), circle.CenterY + (rad * 0.02f) - tap, rad * 1.3f, rad * 1.3f);
+                float k = Math.Min(fit.Width / size.Width, fit.Height / size.Height);
+                p.Sprite(HandPicture, Box.FromCenter(fit.CenterX, fit.CenterY, size.Width * k, size.Height * k));
+            }
+            else
+            {
+                Box hand = Box.FromCenter(circle.CenterX + (rad * 0.02f) - (tap * 0.35f), circle.CenterY + (rad * 0.06f) - tap, rad * 1.5f, rad * 1.5f);
+                p.PushRotate(-20f, hand.CenterX, hand.CenterY);
+                Hand(p, hand);
+                p.PopTransform();
+            }
+
             p.PopTransform();
 
             if (!app.DrawingCovered)
@@ -625,7 +802,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A white cartoon glove pointing its finger up (the owner's example of 2026-12-18), in a navy line: the palm and the cuff,
+        /// The drawn stand-in for the owner's glove: a white cartoon glove pointing its finger up, in a navy line: the palm and the cuff,
         /// the index finger, the thumb at its left and the three curled fingers' knuckles over the palm's right, each in a thin
         /// line with a soft shade, a band across the cuff.
         /// </summary>
@@ -701,40 +878,75 @@ namespace Bloomlings.Playtest.Design
         // ---- The explainer -----------------------------------------------------------------------------------------------------
 
         /// <summary>
-        /// The (i)'s explainer over the page (the game's, <see cref="Explainer"/>): the chests along the bar, the pointing hand where
-        /// the next piece goes (its sketch faint under it), and the hearts' plaque.
+        /// The (i)'s explainer over the page (the game's, <see cref="Explainer"/>): side by side under the timer, the chests on the
+        /// bar (at the left, its arrow up to the bar) and the hearts' plaque (at the right, its arrow up to it); then the pointing
+        /// hand where the next piece goes, its caption on the side of the hand with room, clear of the two (left out once the
+        /// terrace is done or while a piece appears: no hand shows then); "Tap to continue" under all of them.
         /// </summary>
         public static Explainer Guide(IPainter p, DesignApp app)
         {
-            RooftopRomanceGame game = app.Rooftop.Game;
+            RooftopRomanceSession s = app.Rooftop;
+            RooftopRomanceGame game = s.Game;
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             RooftopRegions r = Regions(p);
             var ex = new Explainer { Logo = DrawLogo, LogoBox = r.Logo };
+            float margin = p.U(ExplainerLook.MarginUnits), arrow = p.U(120f), gap = p.U(36f);
 
             var chests = new ExplainItem(PlaytestText.T("minigame.rooftop.explain.chests")) { CaptionUnits = 44f };
-            (_, float chestsLine, _) = Explainers.Caption(p, chests);
-            float chestsY = r.Timer.Bottom + p.U(150f) + chestsLine;
-            chests.At(safe.CenterX, chestsY)
-                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
-                .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.6f);
-            ex.Items.Add(chests);
-
-            var sketch = new ExplainItem(PlaytestText.T("minigame.rooftop.explain.sketch")) { CaptionUnits = 44f };
-            Box marker = RooftopRomanceLook.Marker(r, Math.Min(RooftopPlan.LastStep, game.Next)).Touch;
-            bool above = marker.CenterY > safe.CenterY;
-            sketch.At(safe.CenterX, above ? marker.Top - p.U(170f) : marker.Bottom + p.U(170f))
-                .Spot(marker, 10f, 40f)
-                .ArrowTo(marker, above ? ExplainerEdge.Top : ExplainerEdge.Bottom, above ? ExplainerEdge.Bottom : ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(sketch);
-
             var hearts = new ExplainItem(PlaytestText.T("minigame.rooftop.explain.hearts")) { CaptionUnits = 44f };
-            (_, float heartsLine, _) = Explainers.Caption(p, hearts);
-            hearts.At(safe.CenterX, chestsY + p.U(120f) + (2f * heartsLine))
+            (_, _, Box chestsBlock) = Explainers.Caption(p, chests);
+            (_, _, Box heartsBlock) = Explainers.Caption(p, hearts);
+            float bandH = Math.Max(chestsBlock.Height, heartsBlock.Height);
+            bool hand = !game.Finished && !s.Busy(app.Now);
+            Box marker = hand ? RooftopRomanceLook.Marker(r, game.Next).Touch : new Box(0f, 0f, 0f, 0f);
+
+            // The two side by side under the timer, or under the hand when the hand stands there (it is lit: no caption on it).
+            float bandTop = r.Timer.Bottom + arrow;
+            if (hand && marker.Top < bandTop + bandH + gap)
+            {
+                bandTop = Math.Max(bandTop, marker.Bottom + gap);
+            }
+
+            float bandBottom = bandTop + bandH;
+            chests.At(safe.Left + margin + (chestsBlock.Width / 2f), bandTop + (chestsBlock.Height / 2f))
+                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
+                .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.3f);
+            ex.Items.Add(chests);
+            hearts.At(safe.Right - margin - (heartsBlock.Width / 2f), bandTop + (heartsBlock.Height / 2f))
                 .Spot(r.Hearts, 8f, (r.Hearts.Height / 2f / u) + 8f)
-                .ArrowTo(r.Hearts, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.6f);
+                .ArrowTo(r.Hearts, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
             ex.Items.Add(hearts);
-            ex.TapY = above ? Math.Min(safe.Bottom - p.U(140f), marker.Bottom + p.U(220f)) : Math.Max(marker.Bottom + p.U(380f), safe.CenterY);
+
+            float lowest = bandBottom;
+            if (hand)
+            {
+                var item = new ExplainItem(PlaytestText.T("minigame.rooftop.explain.sketch")) { CaptionUnits = 44f };
+                (_, _, Box block) = Explainers.Caption(p, item);
+                // Over the hand when there is room between it and the two, else under the hand, else under the two.
+                float overTop = marker.Top - arrow - block.Height;
+                float cy;
+                bool above;
+                if (marker.Top > bandBottom && overTop >= bandBottom + gap)
+                {
+                    cy = overTop + (block.Height / 2f);
+                    above = true;
+                }
+                else
+                {
+                    float under = Math.Max(marker.Bottom + arrow, marker.Bottom < bandTop ? bandBottom + gap : 0f);
+                    cy = under + (block.Height / 2f);
+                    above = false;
+                }
+
+                item.At(safe.CenterX, cy)
+                    .Spot(marker, 10f, 40f)
+                    .ArrowTo(marker, above ? ExplainerEdge.Top : ExplainerEdge.Bottom, above ? ExplainerEdge.Bottom : ExplainerEdge.Top, 0.5f);
+                ex.Items.Add(item);
+                lowest = Math.Max(lowest, Math.Max(marker.Bottom, cy + (block.Height / 2f)));
+            }
+
+            ex.TapY = Math.Min(safe.Bottom - p.U(120f), lowest + p.U(150f));
             return ex;
         }
     }

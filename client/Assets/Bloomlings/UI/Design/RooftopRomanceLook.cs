@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Bloomlings.Client.Meta.MiniGames;
 
 namespace Bloomlings.Client.UI.Design
 {
@@ -66,6 +67,12 @@ namespace Bloomlings.Client.UI.Design
         Box Hearts, Box Timer, Box Caption, Box Again);
 
     /// <summary>
+    /// A chest's tooltip (<see cref="RooftopRomanceLook.Tip"/>): the bubble, where its tail meets the chest and how tall the tail is,
+    /// the title's lines, each prize's icon and its count's line over the icon's foot, and the "+" between two prizes.
+    /// </summary>
+    public sealed record RooftopTipRegions(Box Bubble, float TailX, float Tail, Box Title, Box[] Icons, Box[] Counts, Box[] Pluses);
+
+    /// <summary>
     /// Rooftop Romance's page (the owner's Rooftop_Romance_Full.zip of 2026-12-18 and his README; the plan's Bloom Makeover,
     /// catalogue game 23), engine-free: the scene of 862 × 1825 scaled as a whole (never a layer alone) across the screen's full
     /// width on a narrow screen, the free height going to the header (the scene stands on the screen's bottom), whole on a wider
@@ -85,8 +92,8 @@ namespace Bloomlings.Client.UI.Design
         /// timer's pill, the caption's line, the start over's button, and the gaps.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 190f, LogoAspect = 2.3f, BarSide = 32f,
-            BarHeight = 150f, HeartsWidth = 214f, HeartsHeight = 86f, HeartsGap = 56f, TimerWidth = 210f, TimerHeight = 60f,
-            CaptionHeight = 76f, AgainWidth = 460f, AgainHeight = 120f, Gap = 14f, BottomGap = 40f;
+            BarHeight = 150f, HeartsWidth = 156f, HeartsHeight = 80f, HeartsGap = 50f, TimerWidth = 210f, TimerHeight = 60f,
+            CaptionHeight = 76f, AgainWidth = 460f, AgainHeight = 120f, Gap = 14f, BottomGap = 40f, BarGap = 6f;
 
         /// <summary>
         /// The page's regions on <paramref name="screen"/> with its safe area <paramref name="safe"/> (<paramref name="u"/> px a
@@ -107,7 +114,8 @@ namespace Bloomlings.Client.UI.Design
             float logoH = Math.Min(LogoHeight * u, room / LogoAspect), logoW = logoH * LogoAspect;
             float logoTop = safe.Top + (Math.Max(0f, HeaderTop - 8f) * u);
             var logo = new Box(safe.CenterX - (logoW / 2f), logoTop, safe.CenterX + (logoW / 2f), logoTop + logoH);
-            float barTop = logo.Bottom + (2f * u) + (ProgressBarLook.PlaqueRise * BarHeight * u);
+            // No plaque over the bar (the owner's word of 2026-12-18, "without the stage plaque"): the bar right under the logo.
+            float barTop = logo.Bottom + (BarGap * u);
             float heartsRight = safe.Right - (BarSide * u), heartsLeft = heartsRight - (HeartsWidth * u);
             var bar = new Box(safe.Left + (BarSide * u), barTop, heartsLeft - (HeartsGap * u), barTop + (BarHeight * u));
             Box hearts = Box.FromCenter((heartsLeft + heartsRight) / 2f, bar.CenterY, HeartsWidth * u, HeartsHeight * u);
@@ -202,10 +210,94 @@ namespace Bloomlings.Client.UI.Design
         public static (Box Icon, Box Count, Box Plus) Hearts(Box plaque)
         {
             float h = plaque.Height;
-            Box icon = Box.FromCenter(plaque.Left + (h * 0.22f), plaque.CenterY, h * 1.2f, h * 1.1f);
-            var count = new Box(icon.Right + (h * 0.08f), plaque.Top, plaque.Right - (h * 0.3f), plaque.Bottom);
+            Box icon = Box.FromCenter(plaque.Left + (h * 0.16f), plaque.CenterY, h * 1.16f, h * 1.06f);
+            var count = new Box(icon.Right + (h * 0.04f), plaque.Top, plaque.Right - (h * 0.22f), plaque.Bottom);
             Box plus = Box.FromCenter(plaque.Right - (h * 0.06f), plaque.Bottom - (h * 0.1f), h * 0.56f, h * 0.56f);
             return (icon, count, plus);
+        }
+
+        // ---- The chests on the bar and their tooltips ---------------------------------------------------------------------------
+
+        /// <summary>
+        /// Chapter <paramref name="chapter"/>'s chest's prizes (stand-ins until the owner sets them, as Heart Week's chests: coins
+        /// growing along the chapters and a booster's charge or two, the grand chest the most), shown in its tooltip, not credited.
+        /// </summary>
+        public static IReadOnlyList<HeartWeekPrize> Prizes(int chapter) => HeartWeekLook.Prizes(chapter, RooftopPlan.Chapters.Count);
+
+        /// <summary>The chapters' chests in view at a time between the bar's start and the grand chest (the owner's word of 2026-12-18: one).</summary>
+        public const int ChestsInView = 1;
+
+        /// <summary>
+        /// The bar's track: a chest a chapter, the grand chest fixed at the end, <see cref="ChestsInView"/> of the others in view,
+        /// an opened one sliding out left past the bar's start and the next coming in from under the grand chest (it does not keep
+        /// its place: with one in view the next would hide).
+        /// </summary>
+        public static CheckpointTrack Track() => new CheckpointTrack(RooftopPlan.Chapters.Count, ChestsInView, keepReached: false);
+
+        /// <summary>
+        /// The chests on the bar as <see cref="ProgressBarLook.Parts"/> laid it out (<paramref name="parts"/>) with the window at
+        /// <paramref name="offset"/>: each chapter's chest that shows (its index and box) and the grand chest at the end.
+        /// </summary>
+        public static List<(int Chapter, Box Box)> Chests(ProgressBarParts parts, CheckpointTrack track, float offset)
+        {
+            var chests = new List<(int, Box)>();
+            for (int k = 0; k < track.Steps; k++)
+            {
+                if (track.Opacity(k, offset) > 0.5f)
+                {
+                    chests.Add((k, Box.FromCenter(parts.X(track.At(k, offset)), parts.Bar.CenterY, parts.Checkpoint, parts.Checkpoint)));
+                }
+            }
+
+            chests.Add((track.Final, parts.Final));
+            return chests;
+        }
+
+        /// <summary>
+        /// The tooltip's sizes in reference units (the owner's example: a cream bubble in a blue line under the chest, its tail on
+        /// the chest, "3 more tasks to earn:" over the prizes in a row joined by "+"): the side margin, the padding, the title's
+        /// line, the biggest prize icon, the "+" and the gap beside it, the tail, the corner and the line.
+        /// </summary>
+        public const float TipMargin = 24f, TipPad = 30f, TipLine = 58f, TipIcon = 150f, TipPlus = 44f, TipGap = 10f, TipTail = 30f,
+            TipRadius = 34f, TipStroke = 6f;
+
+        /// <summary>
+        /// Chapter's chest <paramref name="chest"/> (its box on the bar)'s tooltip holding <paramref name="prizes"/> prizes under a
+        /// title of <paramref name="lines"/> lines: under the chest with its tail up to it, as wide as the prizes' row and the
+        /// title need, the icons smaller when the row would be wider than the page, kept inside the safe area.
+        /// </summary>
+        public static RooftopTipRegions Tip(RooftopRegions r, Box chest, int prizes, int lines, float titleWidth)
+        {
+            float u = r.Unit, pad = TipPad * u, plus = TipPlus * u, gap = TipGap * u, tail = TipTail * u;
+            float room = r.Safe.Width - (2f * TipMargin * u) - (2f * pad);
+            int n = Math.Max(1, prizes);
+            float icon = Math.Min(TipIcon * u, (room - ((n - 1) * (plus + (2f * gap)))) / n);
+            float row = (n * icon) + ((n - 1) * (plus + (2f * gap)));
+            float titleH = lines * TipLine * u;
+            float width = Math.Min(room, Math.Max(row, titleWidth)) + (2f * pad);
+            float height = (2f * pad) + titleH + (12f * u) + icon;
+            float left = Math.Max(r.Safe.Left + (TipMargin * u), Math.Min(r.Safe.Right - (TipMargin * u) - width, chest.CenterX - (width / 2f)));
+            float top = chest.Bottom + tail - (4f * u);
+            var bubble = new Box(left, top, left + width, top + height);
+            float tailX = Math.Max(bubble.Left + pad + tail, Math.Min(bubble.Right - pad - tail, chest.CenterX));
+            var title = new Box(bubble.Left + pad, bubble.Top + pad, bubble.Right - pad, bubble.Top + pad + titleH);
+            var icons = new Box[n];
+            var counts = new Box[n];
+            var pluses = new Box[Math.Max(0, n - 1)];
+            float x = bubble.CenterX - (row / 2f), y = title.Bottom + (12f * u);
+            for (int i = 0; i < n; i++)
+            {
+                icons[i] = new Box(x, y, x + icon, y + icon);
+                counts[i] = new Box(x - (gap * 2f), y + (icon * 0.62f), x + icon + (gap * 2f), y + (icon * 1.02f));
+                x += icon;
+                if (i < n - 1)
+                {
+                    pluses[i] = Box.FromCenter(x + gap + (plus / 2f), y + (icon / 2f), plus, plus);
+                    x += plus + (2f * gap);
+                }
+            }
+
+            return new RooftopTipRegions(bubble, tailX, tail, title, icons, counts, pluses);
         }
 
         // ---- The pointing hand where the next piece goes ------------------------------------------------------------------------

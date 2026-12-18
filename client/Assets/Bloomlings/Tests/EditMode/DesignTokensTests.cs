@@ -30,10 +30,10 @@ namespace Bloomlings.Client.Tests
             // day (ui.leaderboard.tab_you, row_you, timer, caption), and the 42 colors of Home's team and its editor "My Glade"
             // (ui.team.*; the owner's mockup of 2026-12-17), and the 9 colors of the Shop's and the profile's tabs (ui.tabs.*;
             // the owner's mockups of 2026-12-18; their plaques and round buttons keep ShopBodyDesign's own colors), and the 3 of
-            // Edit profile's raised track (ui.tabs.raised*; the owner's request of 2026-12-18 to come closer to them), and the 10
+            // Edit profile's raised track (ui.tabs.raised*; the owner's request of 2026-12-18 to come closer to them), and the 12
             // of Rooftop Romance (minigame.rooftop.*: the plum round the scene, the logo's pink and outline, the hearts, the
-            // pointing hand's circle; the owner's scene and example of 2026-12-18).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(323));
+            // pointing hand's circle, a chest's tooltip; the owner's scene, example and screenshot of 2026-12-18).
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(325));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

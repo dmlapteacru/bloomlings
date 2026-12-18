@@ -151,6 +151,40 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheBar_HoldsOnlyChests_AndAChestsTooltip_HangsUnderIt_WithItsPrizesInARow()
+        {
+            foreach ((RooftopRegions r, Box screen, Box safe, float u) in Pages())
+            {
+                CheckpointTrack track = RooftopRomanceLook.Track();
+                ProgressBarParts parts = ProgressBarLook.Parts(r.Bar);
+                var chests = RooftopRomanceLook.Chests(parts, track, track.Offset(0, 10f));
+                Assert.That(chests.Select(c => c.Chapter), Is.EqualTo(new[] { 0, 3 }), screen + ": the next chapter's chest alone and the grand chest (the owner's one in view)");
+                Assert.That(chests[0].Box.CenterX, Is.EqualTo(parts.X(0.5f)).Within(0.5f), screen + ": in the middle of the bar");
+                Assert.That(RooftopRomanceLook.Chests(parts, track, track.Offset(1, 10f)).Select(c => c.Chapter), Is.EqualTo(new[] { 1, 3 }), screen + ": the opened one gone left, the next in its place");
+                Assert.That(RooftopRomanceLook.Chests(parts, track, track.Offset(3, 10f)).Select(c => c.Chapter), Is.EqualTo(new[] { 2, 3 }), screen + ": the last chapter's chest stays by the grand one");
+                Assert.That(chests.Last().Box.Right, Is.EqualTo(parts.Final.Right).Within(0.01f));
+                for (int chapter = 0; chapter < RooftopPlan.Chapters.Count; chapter++)
+                {
+                    int prizes = RooftopRomanceLook.Prizes(chapter).Count;
+                    Assert.That(prizes, Is.GreaterThan(0));
+                    Box chest = chests.Last().Box;
+                    RooftopTipRegions t = RooftopRomanceLook.Tip(r, chest, prizes, chapter == 3 ? 2 : 1, 500f * u);
+                    string at = screen + " chest " + chapter;
+                    Assert.That(t.Bubble.Within(safe), Is.True, at + ": in the safe area");
+                    Assert.That(t.Bubble.Top > chest.CenterY && t.TailX >= t.Bubble.Left && t.TailX <= t.Bubble.Right, Is.True, at + ": under the chest, its tail on it");
+                    Assert.That(t.Icons.Length == prizes && t.Pluses.Length == prizes - 1, Is.True, at + ": the prizes joined by +");
+                    Assert.That(t.Icons.All(b => b.Within(t.Bubble)) && t.Title.Bottom <= t.Icons[0].Top, Is.True, at + ": the title over the prizes");
+                    for (int i = 0; i + 1 < prizes; i++)
+                    {
+                        Assert.That(t.Icons[i].Right < t.Pluses[i].Left && t.Pluses[i].Right < t.Icons[i + 1].Left, Is.True, at + ": icon, +, icon");
+                    }
+                }
+            }
+
+            Assert.That(RooftopRomanceLook.Prizes(3).Count, Is.GreaterThan(RooftopRomanceLook.Prizes(0).Count), "the grand chest holds the most");
+        }
+
+        [Test]
         public void TheOwnersPictures_AreInTheDecorFolder_WithTheirSlotsAndRecords()
         {
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder);
@@ -159,9 +193,10 @@ namespace Bloomlings.Client.Tests
             var pictures = RooftopScene.Layers.Select(l => l.Picture)
                 .Concat(RooftopScene.Layers.Where(l => l.ShadowPicture != null).Select(l => l.ShadowPicture!))
                 .Append(OwnerPictures.RooftopBubble)
+                .Concat(new[] { OwnerPictures.RooftopHand, OwnerPictures.RooftopHeart, OwnerPictures.RooftopChest, OwnerPictures.RooftopGrandChest })
                 .Distinct()
                 .ToList();
-            Assert.That(pictures.Count, Is.EqualTo(19 + 18 + 1), "the day, the night, 17 objects, 18 shadows and the bubble");
+            Assert.That(pictures.Count, Is.EqualTo(19 + 18 + 1 + 4), "the day, the night, 17 objects, 18 shadows, the bubble, the glove, the heart and the two chests");
             foreach (string picture in pictures)
             {
                 string file = OwnerPictures.RooftopFile(picture) + (picture == OwnerPictures.RooftopDay || picture == OwnerPictures.RooftopNight ? string.Empty : ".png");

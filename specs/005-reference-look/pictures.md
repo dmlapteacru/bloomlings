@@ -411,9 +411,12 @@ picture is left out; the plum backdrop stands in for the scene.
 | P2 | `rooftop-<object>.png` (17) | up to 605 × 545 | the steps' objects, each with its transparent margin, stretched to its layers' boxes: lantern, rug, piano, stool, arch, topiary, chair, table, linen, plate, glass, roses, cart, balloons, petal, candle, gift | `ui.minigame.rooftop.layer` |
 | P3 | `rooftop-shadow-<object>-<r>.png` (18) | as baked | each object's contact shadow by the README's rule, drawn just under it | `ui.minigame.rooftop.shadow` |
 | P4 | `bubble-rooftop.png` | 512 × 334 | the dinner for two drawn from his layers: Home's Rooftop bubble | `ui.home.bubble.rooftop` |
+| P5 | `rooftop-hand.png` | 256 × 313 | the owner's pointing glove in the circle where the next piece goes | `ui.minigame.rooftop.marker` |
+| P6 | `rooftop-heart.png` | 192 × 167 | the owner's glossy heart: the hearts' plaque, the price, the bubbles' token | `ui.minigame.rooftop.heart` |
+| P7 | `rooftop-chest.png`, `rooftop-grand-chest.png` | 256 × 208, 320 × 307 | the owner's blue chest of a chapter and his crowned grand chest on the bar | `ui.minigame.rooftop.chest` |
 
-The bar's chests are Heart Week's (`heartweek-chest.png`, `heartweek-grand-chest.png`, `ui.minigame.rooftop.chest`); the title,
-the hearts and the pointing hand are drawn until the owner sends pictures for them.
+The glove, the heart and the chests came the same day after the first look; while one is missing, a drawn glove, a drawn
+heart and Heart Week's chests stand in. The title is drawn until the owner sends a logo.
 
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 

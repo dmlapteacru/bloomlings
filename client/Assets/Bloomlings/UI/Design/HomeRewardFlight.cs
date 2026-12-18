@@ -143,6 +143,12 @@ namespace Bloomlings.Client.UI.Design
         /// Where token <paramref name="i"/> of <paramref name="n"/> hovers before it flies: spread in a fan over
         /// <paramref name="from"/> (Play's top), <paramref name="spread"/> pixels apart, the middle ones a little higher.
         /// </summary>
+        /// <summary>
+        /// How far apart the fan's tokens hover, a share of the page's width: 0.15, closer when there are more, so the outer ones
+        /// stand at most 0.36 of the width from the middle and stay on the page (a token is about 0.13 wide, 0.15 at its pop).
+        /// </summary>
+        public static float FanSpread(int n) => Math.Min(0.15f, 0.72f / Math.Max(1, n - 1));
+
         public static (float X, float Y) FanSpot(int i, int n, (float X, float Y) from, float spread)
         {
             float k = i - ((n - 1) / 2f);

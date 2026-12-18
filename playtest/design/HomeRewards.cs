@@ -196,7 +196,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                (float X, float Y) hover = HomeRewardFlight.FanSpot(i, n, from, unit * 0.15f);
+                (float X, float Y) hover = HomeRewardFlight.FanSpot(i, n, from, unit * HomeRewardFlight.FanSpread(n));
                 (float X, float Y) to = (bubble.CenterX, bubble.Top + (bubble.Height * 0.38f));
                 string label = "+" + reward.Tokens;
                 if (HomeRewardFlight.Token(i, n, t, from, hover, to) is FlightPose pose)
