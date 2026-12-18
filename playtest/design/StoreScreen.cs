@@ -356,7 +356,8 @@ namespace Bloomlings.Playtest.Design
             ClearingService clearing = app.Meta.Clearing;
             if (clearing.Check(style, app.Meta.CurrentLevel) == ClearingTap.Bought)
             {
-                app.ConfirmPurchase(PurchaseOffer.ForItem(name, clearing.PriceOf(style), ClearStyles.Id(style)), (q, well) => ShopCatalogPainter.ClearingBox(q, ShopCatalogDesign.ClearingBoxIn(well), style), () => { var result = clearing.Tap(style, app.Meta.CurrentLevel); Tapped(app, result); return result == ClearingTap.Bought; }, onPurchased: () => clearing.Tap(style, app.Meta.CurrentLevel));
+                app.ConfirmPurchase(PurchaseOffer.ForItem(name, clearing.PriceOf(style), ClearStyles.Id(style)), (q, well) => ShopCatalogPainter.ClearingBox(q, ShopCatalogDesign.ClearingBoxIn(well), style), () => { var result = clearing.Tap(style, app.Meta.CurrentLevel); Tapped(app, result); return result == ClearingTap.Bought; }, onPurchased: () => clearing.Tap(style, app.Meta.CurrentLevel),
+                    pictureAspect: ShopCatalogDesign.ClearingAreaAspect);
                 return;
             }
 

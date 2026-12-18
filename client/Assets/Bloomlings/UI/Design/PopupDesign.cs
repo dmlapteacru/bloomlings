@@ -44,6 +44,8 @@ namespace Bloomlings.Client.UI.Design
         public const float BorderX = .09f, BorderY = .13f;
         public static TypeStyle Title => PrimaryActionDesign.Type(DesignTokens.Type.Title) with { Size = 62 };
         public static TypeStyle Label => PrimaryActionDesign.Type(DesignTokens.Type.ButtonSecondary);
+        /// <summary>A popup's plain text action (the confirmations' Cancel; the owner, 2026-12-18): the button letters, smaller.</summary>
+        public static TypeStyle TextAction => Label with { Size = 42 };
         public const float PauseContent = 24 + DesignTokens.Size.CardPrimaryHeight + 30 + 210 + 24;
         public static Box PauseResume(Box body, float unit) => ScreenLayout.CardButton(body, body.Top + 24 * unit, true, unit);
         public static Box PauseTray(Box body, float unit) { Box resume = PauseResume(body, unit); return new Box(body.Left, resume.Bottom + 30 * unit, body.Right, resume.Bottom + 240 * unit); }

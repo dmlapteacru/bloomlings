@@ -110,7 +110,8 @@ namespace UnityEngine.UI
     }
     public class Shadow : UnityEngine.MonoBehaviour { public Color effectColor { get; set; } public Vector2 effectDistance { get; set; } public bool useGraphicAlpha { get; set; } }
     public class Outline : Shadow { }
-    public class Selectable : Behaviour { public enum Transition { None, ColorTint, SpriteSwap, Animation } public Transition transition { get; set; } public bool interactable { get; set; } public Graphic? targetGraphic { get; set; } }
+    public struct ColorBlock { public Color normalColor { get; set; } public Color highlightedColor { get; set; } public Color pressedColor { get; set; } public Color selectedColor { get; set; } public Color disabledColor { get; set; } public float colorMultiplier { get; set; } public float fadeDuration { get; set; } }
+    public class Selectable : Behaviour { public enum Transition { None, ColorTint, SpriteSwap, Animation } public Transition transition { get; set; } public bool interactable { get; set; } public Graphic? targetGraphic { get; set; } public ColorBlock colors { get; set; } }
     public sealed class Button : Selectable { public sealed class ButtonClickedEvent : UnityEngine.Events.UnityEvent { } public ButtonClickedEvent onClick { get; } = new ButtonClickedEvent(); }
     public sealed class CanvasScaler : Behaviour { public enum ScaleMode { ScaleWithScreenSize } public ScaleMode uiScaleMode; public Vector2 referenceResolution; public float matchWidthOrHeight; }
     public sealed class GraphicRaycaster : Behaviour { }

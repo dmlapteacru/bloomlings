@@ -376,7 +376,13 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `ScreenLayout.PurchaseConfirm`; the playtest's `DesignApp.ConfirmPurchase` / `Kit.PurchaseCard`, Unity's
   `UiKit.PurchaseCard`); never spend Petals or start a store purchase without it. Pages that scroll register their lists
   (the playtest's `IPainter.Scroll`, Unity's `UiKit.Scrolls`): there a drag past `touch.slop` (10 dp, `TouchGesture`)
-  never taps and a swipe turns the page. Preview frame 49 shows the confirmation over the Store's Animations tab.
+  never taps and a swipe turns the page. Preview frame 49 shows the confirmation over the Store's Animations tab. Since the
+  owner's word of 2026-12-18 (the confirmation kept, "the box with the animation is small next to the popup"; on every
+  confirmation "Cancel without outlines, without anything: a text button, so the player does not want to tap it") a
+  clearing style's live preview takes the card's width (`ScreenLayout.PurchaseConfirm(..., pictureAspect)`,
+  `PurchaseConfirmRegions.WideShare`, `Units`; `ShopCatalogDesign.ClearingAreaAspect`; the playtest's
+  `DesignApp.ConfirmPurchase(..., pictureAspect)`) and Cancel (Close, Cancel request) is plain soft brown text
+  (`Kit.TextAction` / `UiKit.TextAction`, `PopupDesign.TextAction`, slot `ui.button.text`) in both builds.
 - Current hero sources (owner approval, 2026-10-17): TwigHeroV2 is the permanent Twig identity; source ZIP, rig,
   aligned accessories and rebuild: `tools/heroanim/models/twig-v2/README.md`. Modeling / texture references including
   the bald base: `tools/heroanim/references/twig-v2/README.md`. SprigHeroV2 is the new modular Sprig preview:

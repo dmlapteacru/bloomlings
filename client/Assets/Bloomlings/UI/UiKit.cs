@@ -702,6 +702,35 @@ namespace Bloomlings.Client.UI
             return Clickable(view, onClick);
         }
 
+        /// <summary>
+        /// A plain text action on a popup (the confirmations' Cancel; the owner, 2026-12-18: not a button but a text button,
+        /// so the player does not feel like tapping it), the playtest's <c>Kit.TextAction</c>: soft brown letters with no face,
+        /// plate or outline over a clear touch area, fading a little while pressed and to 55% when not interactable.
+        /// </summary>
+        public static Button TextAction(string name, Transform parent, string label, Action onClick, TypeStyle? style = null)
+        {
+            TypeStyle s = style ?? PopupDesign.TextAction;
+            Image touch = UiFactory.CreateImage(name, parent, null, Color.clear, raycast: true);
+            TextMeshProUGUI text = Label("Label", touch.transform, label, s, UiTheme.Of(C.InkBrownSoft));
+            text.raycastTarget = false;
+            var button = touch.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.ColorTint;
+            button.targetGraphic = text;
+            ColorBlock colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = Color.white;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = new Color(1f, 1f, 1f, 0.6f);
+            colors.disabledColor = new Color(1f, 1f, 1f, 0.55f);
+            button.colors = colors;
+            button.onClick.AddListener(() =>
+            {
+                GameFeedback.Current?.Play(SoundCue.Click);
+                onClick();
+            });
+            return button;
+        }
+
         /// <summary>A glyph and a label as one centered group (the playtest's icon buttons): glyph, gap, then the text.</summary>
         private static void IconAndText(RectTransform glyph, TextMeshProUGUI text, TypeStyle style, Box f, float icon, float gap, float maxText)
         {

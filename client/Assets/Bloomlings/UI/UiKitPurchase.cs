@@ -29,10 +29,10 @@ namespace Bloomlings.Client.UI
         /// </summary>
         public static PurchaseCardView PurchaseCard(Transform parent)
         {
-            CardView card = Card("PurchaseConfirm", parent, Loc.T("purchase.title"), PurchaseConfirmRegions.ContentUnits, null);
-            PurchaseCardView view = card.Root.AddComponent<PurchaseCardView>();
             (float w, float h, Insets insets) = ScreenFrame();
             PurchaseConfirmRegions r = ScreenLayout.PurchaseConfirm(w, h, insets);
+            CardView card = Card("PurchaseConfirm", parent, Loc.T("purchase.title"), r.Units, null);
+            PurchaseCardView view = card.Root.AddComponent<PurchaseCardView>();
             view.Build(card, r);
             card.Root.SetActive(false);
             return view;
@@ -82,7 +82,8 @@ namespace Bloomlings.Client.UI
                 else KitText.Place(_buyLabel,type,f.CenterX,f.CenterY,UiKit.Units(type.Size),f.Width-f.Height*.3f);
             });
             float u = DesignTokens.ScaleFor(UiKit.ScreenBox().Width, UiKit.ScreenBox().Height);
-            Button cancel = UiKit.SecondaryButton("Cancel", at, Loc.T("common.cancel"), Cancel);
+            // Cancel as plain text, not a button (the owner, 2026-12-18), so the player does not feel like tapping it.
+            Button cancel = UiKit.TextAction("Cancel", at, Loc.T("common.cancel"), Cancel);
             UiKit.PlaceBox((RectTransform)cancel.transform, r.Cancel.Inset(40f * u, 0f), body);
         }
 
