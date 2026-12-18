@@ -259,7 +259,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The top bar of an event bubble's level (the owner, 2026-12-09): back to Home in Pause's place, ‹ and › round the
-        /// set's sign ("Summer Fest 3 / 20"), a narrower sign so both fit; no speed pill.
+        /// set's sign ("Summer Fest 3 / 20"), a narrower sign so both fit between back and the speed pill. The speed pill is
+        /// there as on a main level (the owner, 2026-12-18: an event level ran at ×2 with no button, the saved speed-up being
+        /// on from the main run).
         /// </summary>
         private static void BrowseBar(IPainter p, RoundLevelScreen s, ReferenceGameplayRegions r, RoundBrowse browse, bool live)
         {
@@ -268,16 +270,21 @@ namespace Bloomlings.Playtest.Design
                 // Heart Week's level: back to its page, its place on the trail on the sign, no browsing.
                 Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.ReturnToHeartWeek : null);
                 Kit.LevelPill(p, r.Sign, PlaytestText.F("heartweek.sign", browse.Index, browse.Count));
+                Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
                 return;
             }
 
             Kit.RoundButton(p, r.Pause.CenterX, r.Pause.CenterY, r.Pause.Height, "ui.back", live ? s.App.GoHome : null);
             float w = r.Sign.Width / 0.42f;
-            Box sign = Box.FromCenter(r.Sign.CenterX, r.Sign.CenterY, 0.34f * w, r.Sign.Height);
+            float size = 0.105f * w, gap = 0.012f * w;
+            float centre = (r.Pause.Right + r.Speed.Left) / 2f;
+            float signWidth = r.Speed.Left - r.Pause.Right - (2f * size) - (4f * gap);
+            Box sign = Box.FromCenter(centre, r.Sign.CenterY, signWidth, r.Sign.Height);
             Kit.LevelPill(p, sign, PlaytestText.F("event.level", PlaytestText.T(browse.Pack.TitleKey), browse.Index, browse.Count));
-            float size = 0.105f * w;
-            Kit.ArrowButton(p, r.Sign.CenterX - (0.25f * w), r.Sign.CenterY, size, false, live && browse.Index > 1 ? () => s.App.OpenEvent(browse.Pack, browse.Index - 1) : null);
-            Kit.ArrowButton(p, r.Sign.CenterX + (0.25f * w), r.Sign.CenterY, size, true, live && browse.Index < browse.Count ? () => s.App.OpenEvent(browse.Pack, browse.Index + 1) : null);
+            float arrow = (signWidth / 2f) + gap + (size / 2f);
+            Kit.ArrowButton(p, centre - arrow, r.Sign.CenterY, size, false, live && browse.Index > 1 ? () => s.App.OpenEvent(browse.Pack, browse.Index - 1) : null);
+            Kit.ArrowButton(p, centre + arrow, r.Sign.CenterY, size, true, live && browse.Index < browse.Count ? () => s.App.OpenEvent(browse.Pack, browse.Index + 1) : null);
+            Kit.SpeedPill(p, r.Speed, s.Meta.Save.Settings.Speed2x, live ? s.ToggleSpeed : (Action?)null);
         }
 
         /// <summary>The full-screen win and milestone, once the win has faded in over the level (as <see cref="LevelScreen"/>).</summary>
