@@ -187,9 +187,11 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The purchase confirmation (spec 005 FR-040; preview frame 49) over whatever asked (<see cref="DesignApp.ConfirmPurchase"/>):
-        /// the item's picture, name and price, the Petals balance under the price, Buy (the purchase runs only now) and
-        /// Cancel (nothing is bought). It has no close: Cancel and the system back close it.
+        /// The purchase confirmation (spec 005 FR-040; preview frame 49) over whatever asked (<see cref="DesignApp.ConfirmPurchase"/>),
+        /// after the owner's mockup of 2026-12-18: the item's picture with its count, its name, a caption only for a state (no
+        /// balance: "without the coins' plaque n → y"), Buy with the price (the purchase runs only now) and the red close
+        /// instead of Cancel (nothing is bought; the system back too). A pending request that can be cancelled keeps
+        /// "Cancel request" as plain text under the button.
         /// </summary>
         public static void Purchase(IPainter p, DesignApp app, float since)
         {
@@ -200,7 +202,16 @@ namespace Bloomlings.Playtest.Design
             }
 
             PurchasePanel panel = app.Purchase;
-            string note = !panel.IsOnline && panel.Stage != PurchaseStage.Loading ? PlaytestText.T("purchase.offline") : panel.Stage switch
+            string note = PurchaseNote(panel, offer);
+            bool price = panel.Stage == PurchaseStage.Confirm || panel.Stage == PurchaseStage.Reprice;
+            string action = panel.Stage == PurchaseStage.Loading ? "purchase.checking_action" : price ? "purchase.buy" : "purchase.check_action";
+            Kit.PurchaseCard(p, offer, app.PurchasePicture, note, panel.CanBuy || panel.CanCheck ? app.BuyConfirmed : (Action?)null,
+                app.CloseOverlay, Kit.Pop(since), action, price, app.PurchaseAspect, panel.CanCancelPurchase ? panel.CancelPurchase : (Action?)null);
+        }
+
+        /// <summary>The purchase card's caption for the panel's state (empty when there is nothing to say: no balance).</summary>
+        public static string PurchaseNote(PurchasePanel panel, PurchaseOffer offer) =>
+            !panel.IsOnline && panel.Stage != PurchaseStage.Loading ? PlaytestText.T("purchase.offline") : panel.Stage switch
             {
                 PurchaseStage.Loading => PlaytestText.T("purchase.checking"),
                 PurchaseStage.Offline => PlaytestText.T("purchase.offline"),
@@ -208,13 +219,13 @@ namespace Bloomlings.Playtest.Design
                 PurchaseStage.Reprice => PlaytestText.T("purchase.price_changed"),
                 PurchaseStage.Failed => PlaytestText.T(panel.Code == "account-changed" ? "purchase.account_changed" : "purchase.failed"),
                 _ => panel.Code == "insufficient-funds" ? PlaytestText.T("gameplay.not_enough_petals") :
-                    offer.RealMoney ? PlaytestText.T("purchase.store_next") : PlaytestText.F("purchase.balance", NumberText.Group(panel.Balance ?? app.Meta.Economy.Petals)),
+                    offer.RealMoney ? PlaytestText.T("purchase.store_next") : string.Empty,
             };
-            bool price = panel.Stage == PurchaseStage.Confirm || panel.Stage == PurchaseStage.Reprice;
-            string action = panel.Stage == PurchaseStage.Loading ? "purchase.checking_action" : price ? "purchase.buy" : "purchase.check_action";
-            Kit.PurchaseCard(p, offer, app.PurchasePicture, note, panel.CanBuy || panel.CanCheck ? app.BuyConfirmed : (Action?)null,
-                panel.CanCancelPurchase ? panel.CancelPurchase : app.CloseOverlay, Kit.Pop(since), action, price, panel.CanCancelPurchase ? "purchase.cancel_pending" : price ? "common.cancel" : "common.close", app.PurchaseAspect);
-        }
+
+        /// <summary>The open purchase card's layout as <see cref="Purchase"/> lays it (its caption and text action).</summary>
+        public static PurchaseConfirmRegions PurchaseLayout(IPainter p, DesignApp app) =>
+            ScreenLayout.PurchaseConfirm(p.Width, p.Height, p.Insets, app.PurchaseAspect, app.Purchase.CanCancelPurchase,
+                app.Purchase.Offer != null && PurchaseNote(app.Purchase, app.Purchase.Offer).Length > 0);
 
         /// <summary>
         /// A profile item's picture in a purchase's <paramref name="well"/>: a frame drawn round an empty disc, a badge as

@@ -133,6 +133,7 @@ purchase.title,Confirm purchase
 purchase.question_petals,Buy {0} for {1} Coins?
 purchase.question_money,Buy {0} for {1}?
 purchase.buy,Buy
+purchase.count,×{0}
 purchase.balance,You have {0} Coins
 purchase.store_next,Your app store confirms the payment next
 purchase.avatar,Avatar

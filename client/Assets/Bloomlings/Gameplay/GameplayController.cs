@@ -655,7 +655,7 @@ namespace Bloomlings.Client.Gameplay
             _confirm ??= UiKit.PurchaseCard(_root);
             EconomyService economy = Economy;
             _confirm.ShowPetals(
-                PurchaseOffer.ForPetals(Loc.F("store.booster_quantity", BoosterTitle(kind), EconomyService.PurchaseQuantity(kind)), economy.Price(kind)),
+                PurchaseOffer.ForPetals(BoosterTitle(kind), economy.Price(kind)).WithCount(EconomyService.PurchaseQuantity(kind)),
                 economy.Petals,
                 well => UiFactory.Place(UiKit.BoosterIcon("Icon", well, MethodName(kind)).rectTransform, .08f, .08f, .92f, .92f),
                 () =>
@@ -825,7 +825,7 @@ namespace Bloomlings.Client.Gameplay
                 _confirm ??= UiKit.PurchaseCard(_root);
                 string boosterId = MethodName(kind);
                 _confirm.ShowPetals(
-                    PurchaseOffer.ForPetals(Loc.F("store.booster_quantity", BoosterTitle(kind), EconomyService.PurchaseQuantity(kind)), Economy.Price(kind)),
+                    PurchaseOffer.ForPetals(BoosterTitle(kind), Economy.Price(kind)).WithCount(EconomyService.PurchaseQuantity(kind)),
                     Economy.Petals,
                     well => UiFactory.Place(UiKit.BoosterIcon("Icon", well, boosterId).rectTransform, 0.08f, 0.08f, 0.92f, 0.92f),
                     () => UseBooster(kind, command, confirmed: true),

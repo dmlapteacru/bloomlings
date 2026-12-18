@@ -919,7 +919,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             _confirming = true;
             string boosterId = MethodName(kind);
             _confirm.ShowPetals(
-                PurchaseOffer.ForPetals(Loc.F("store.booster_quantity", BoosterTitle(kind), EconomyService.PurchaseQuantity(kind)), economy.Price(kind)),
+                PurchaseOffer.ForPetals(BoosterTitle(kind), economy.Price(kind)).WithCount(EconomyService.PurchaseQuantity(kind)),
                 economy.Petals,
                 well => UiFactory.Place(UiKit.BoosterIcon("Icon", well, boosterId).rectTransform, 0.08f, 0.08f, 0.92f, 0.92f),
                 () =>

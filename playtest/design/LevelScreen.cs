@@ -501,7 +501,7 @@ namespace Bloomlings.Playtest.Design
                 // bought and used only on its Buy (spec 005 FR-040); a cancel buys nothing and brings the jam card back.
                 string id = EndCards.IdOf(kind);
                 _app.ConfirmPurchase(
-                    PurchaseOffer.ForBooster(PlaytestText.F("store.booster_quantity", EndCards.BoosterName(kind), Client.Services.Economy.EconomyService.PurchaseQuantity(kind)), Meta.Economy.Price(kind), kind.ToString(), buyAndUse:true),
+                    PurchaseOffer.ForBooster(EndCards.BoosterName(kind), Meta.Economy.Price(kind), kind.ToString(), buyAndUse:true).WithCount(Client.Services.Economy.EconomyService.PurchaseQuantity(kind)),
                     (q, well) => Kit.BoosterIcon(q, id, well.Inset(well.Width * 0.1f)),
                     () => { int used = Session.BoostersUsed; UseBooster(kind, command, confirmed: true); return Session.BoostersUsed > used; },
                     () => JamHidden = false, onPurchased: () => UseBooster(kind, command, confirmed: true, prepaid: true));
@@ -554,8 +554,7 @@ namespace Bloomlings.Playtest.Design
             JamHidden = false;
             string id = EndCards.IdOf(kind);
             _app.ConfirmPurchase(
-                PurchaseOffer.ForBooster(PlaytestText.F("store.booster_quantity", EndCards.BoosterName(kind),
-                    Client.Services.Economy.EconomyService.PurchaseQuantity(kind)), Meta.Economy.Price(kind), kind.ToString()),
+                PurchaseOffer.ForBooster(EndCards.BoosterName(kind), Meta.Economy.Price(kind), kind.ToString()).WithCount(Client.Services.Economy.EconomyService.PurchaseQuantity(kind)),
                 (q, well) => Kit.BoosterIcon(q, id, well.Inset(well.Width * .1f)),
                 () =>
                 {

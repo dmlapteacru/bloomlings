@@ -1650,6 +1650,27 @@ Short Petals say so at once without asking (the refusal sound and "Not enough Pe
 own purchase sheet follows the confirmation's Buy (Unity; the playtest sells nothing for money). The preview's frame
 49 shows it over the Animations tab; frames 26 and 40 check it from the cosmetics and the profile's edit card.
 
+**Since the owner's mockup of 2026-12-18** (the table above is the earlier recipe) the card is laid by
+`ScreenLayout.PurchaseConfirm(width, height, insets, pictureAspect, link)` (`PurchaseConfirmRegions`: `Card`, `Sign`,
+`Title`, `Close`, `Glow`, `Picture`, `Count`, `Name`, `Note`, `Confirm`, `Link`, `Units`):
+
+| Piece | Recipe |
+|---|---|
+| Card | the popups' orange frame round a cream panel (`Kit.PopupFrame` / `UiKit.Card(..., widthShare)`), `WidthShare` 0.92 of the screen |
+| Sign | the owner's sign `Decor/confirm-sign.png` (slot `ui.card.purchase.sign`, aspect 3), `SignShare` 0.9 of the card wide, crossing the card's top edge at `SignEdge` 0.58 of its height; "Confirm purchase" arched on its plank (`OfferCards.ArchedText`; Unity straight in the sign's letters); the laminate sign while the picture is missing |
+| Close | the red round close (`ui.close`), its centre `CloseOut` 0.05 of the card out of the top-right corner: buys nothing |
+| Glow | `UiRaster.PurchaseGlow` (slot `ui.card.purchase.glow`): a soft light and 22 rays in `garden.glow` / `ray.light`, a square of `GlowShare` 0.86 of the card behind the picture, clipped to the cream panel |
+| Picture | a square `PictureShare` 0.38 of the card, `PictureTop` 0.115 of the card under its top; a clearing style's live preview `WideShare` 0.94 of the body wide |
+| Count | "×N" (`purchase.count`) at the picture's lower right in `OfferLook.CountType` at 96 u, only when `PurchaseOffer.Count` > 1 (a booster pack: `EconomyService.PurchaseQuantity`) |
+| Name | the item's plain name, `NameUnits` 108 u, `PopupDesign.Label` at 84 u in `ink.brown` |
+| Note | up to two lines of `NoteUnits` 80 u, only for a state (checking, offline, pending, a changed price, a failure, short Petals; for real money `purchase.store_next`); no balance; without a note there is no row (`ScreenLayout.PurchaseConfirm(..., note)`) and the button comes up under the name |
+| Buy | `ButtonGap` 20 u lower, our green purchase button with the coin and the price at its face (`Kit.PrimaryButton` / `UiKit.PrimaryButton`): `ButtonShare` 0.58 of the card wide, `ButtonUnits` 172 u tall, its letters `ButtonType` 74 u (the owner's word of 2026-12-18: "the button shorter, but taller and the text bigger"), `ButtonFoot` 8 u over the card's bottom |
+| Link | only while a server request is pending: "Cancel request" as a text action (`Kit.TextAction` / `UiKit.TextAction`), `LinkUnits` 96 u |
+
+Unity builds the card on the first `Show` and again when the caption comes or goes (`PurchaseCardView` on its host,
+`UiKit.PurchaseConfirmCard`). Preview frame 55 shows a Return pack "×3" from a level; 49 the wide preview; 89 Bloom
+Burst; 250–254 the server's states (laid by `MetaCards.PurchaseLayout`).
+
 ### 6.15 Tap or scroll (both builds; the owner's request of 2026-10-06, FR-041)
 
 The kit's `TouchGesture` with two tokens in dp (160 to the inch; `DesignTokens.Touch`): `touch.slop` (10 dp) and

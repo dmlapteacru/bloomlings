@@ -211,7 +211,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            app.ConfirmPurchase(PurchaseOffer.ForBooster(PlaytestText.F("store.booster_quantity", EndCards.BoosterName(kind), Client.Services.Economy.EconomyService.PurchaseQuantity(kind)), price, kind.ToString()), (q, well) => Kit.BoosterIcon(q, id, well.Inset(well.Width * 0.1f)), () =>
+            app.ConfirmPurchase(PurchaseOffer.ForBooster(EndCards.BoosterName(kind), price, kind.ToString()).WithCount(Client.Services.Economy.EconomyService.PurchaseQuantity(kind)), (q, well) => Kit.BoosterIcon(q, id, well.Inset(well.Width * 0.1f)), () =>
             {
                 bool bought = app.Meta.Economy.TryBuy(kind);
                 if (!bought) Refuse(app);

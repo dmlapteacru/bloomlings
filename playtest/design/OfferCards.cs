@@ -134,7 +134,7 @@ namespace Bloomlings.Playtest.Design
         /// highest, each turned to the arch, the whole fitted to <paramref name="box"/>'s width; <paramref name="arch"/> is
         /// how far the arch's ends drop at the box's edges.
         /// </summary>
-        private static void ArchedText(IPainter p, string text, Box box, float arch, TextLook look)
+        internal static void ArchedText(IPainter p, string text, Box box, float arch, TextLook look)
         {
             TypeStyle style = NavigationSkin.Title;
             float scale = box.Height * 0.86f / p.U(style.Size);
