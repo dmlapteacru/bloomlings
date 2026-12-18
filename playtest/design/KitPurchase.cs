@@ -22,14 +22,16 @@ namespace Bloomlings.Playtest.Design
         /// <see cref="ScreenLayout.PurchaseConfirm"/>: the popup card titled "Confirm purchase" with no close (Cancel
         /// closes it), the item's <paramref name="picture"/> in a cream well, "Buy {item} for {price} Petals?" (or the
         /// store's price for real money) on up to two lines, the cost pill with the lotus and the price, the caption
-        /// <paramref name="note"/> (the balance, or that the store confirms the payment next), the green "Buy" and the cream
-        /// "Cancel". <paramref name="pop"/> is the card's pop scale (<see cref="Pop"/>).
+        /// <paramref name="note"/> (the balance, or that the store confirms the payment next), the green "Buy" and
+        /// "Cancel" as plain text (<see cref="TextAction"/>; the owner, 2026-12-18). <paramref name="pop"/> is the card's pop
+        /// scale (<see cref="Pop"/>); <paramref name="pictureAspect"/> under 1 asks for a wide picture (a clearing style's live
+        /// preview across the card, <see cref="ScreenLayout.PurchaseConfirm"/>).
         /// </summary>
-        public static void PurchaseCard(IPainter p, PurchaseOffer offer, Action<IPainter, Box>? picture, string note, Action? onBuy, Action onCancel, float pop = 1f, string actionKey = "purchase.buy", bool showPrice = true, string cancelKey = "common.cancel")
+        public static void PurchaseCard(IPainter p, PurchaseOffer offer, Action<IPainter, Box>? picture, string note, Action? onBuy, Action onCancel, float pop = 1f, string actionKey = "purchase.buy", bool showPrice = true, string cancelKey = "common.cancel", float pictureAspect = 1f)
         {
             p.Mark("ui.card.purchase");
-            PurchaseConfirmRegions r = ScreenLayout.PurchaseConfirm(p.Width, p.Height, p.Insets);
-            Card(p, PurchaseConfirmRegions.ContentUnits, PlaytestText.T("purchase.title"), null, pop);
+            PurchaseConfirmRegions r = ScreenLayout.PurchaseConfirm(p.Width, p.Height, p.Insets, pictureAspect);
+            Card(p, r.Units, PlaytestText.T("purchase.title"), null, pop);
 
             if(picture != null) { p.PushClipRound(r.Picture,r.Picture.Width*.08f); picture(p,r.Picture); p.PopClip(); }
             List<string> lines=EndCards.Lines(p,offer.Name,PopupDesign.Label,r.Question.Width,2);
@@ -39,7 +41,7 @@ namespace Bloomlings.Playtest.Design
             float noteY = r.Note.CenterY - (notes.Count - 1) * r.Note.Height / 4;
             foreach (string line in notes) { p.Text(line,r.Note.CenterX,noteY,T.Caption,C.InkBrownSoft,r.Note.Width); noteY += r.Note.Height / 2; }
             PurchaseButton(p,r.Confirm,PlaytestText.T(actionKey)+(showPrice ? "  "+offer.PriceText : ""),onBuy,iconId:showPrice && !offer.RealMoney?"currency.petal":null);
-            SecondaryButton(p,r.Cancel.Inset(p.U(40f),0),PlaytestText.T(cancelKey),onCancel,style:PopupDesign.Label);
+            TextAction(p,r.Cancel.Inset(p.U(40f),0),PlaytestText.T(cancelKey),onCancel);
             EndCard(p);
         }
     }

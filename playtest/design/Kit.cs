@@ -488,6 +488,26 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// A plain text action on a popup (the confirmations' Cancel; the owner, 2026-12-18: "Cancel without outlines,
+        /// without anything: not a button, a text button, so the player does not feel like tapping it"): soft brown letters
+        /// with no face, plate or outline, fading a little while pressed; the touch stays the whole box (at least the touch
+        /// minimum). Not interactable, it fades to 55%.
+        /// </summary>
+        public static void TextAction(IPainter p, Box box, string label, Action? action, TypeStyle? style = null)
+        {
+            p.Mark("ui.button.text");
+            bool enabled = action != null;
+            float depth = Press(p, box, enabled);
+            p.PushAlpha(enabled ? 1f - (0.4f * depth) : 0.55f);
+            p.Text(label, box.CenterX, box.CenterY, style ?? PopupDesign.TextAction, C.InkBrownSoft, box.Width);
+            p.PopAlpha();
+            if (action != null)
+            {
+                p.Hit(Touch(p, box), action);
+            }
+        }
+
+        /// <summary>
         /// An icon button (Settings, Pause, close, back, edit; spec 005 §3.3): a rounded square (radius
         /// <see cref="GardenLook.IconRadiusShare"/> of the size) in a light wood rim (<see cref="IconRim"/>) round one domed
         /// cream cushion with a lip and an outline, and a brown glyph at about 40% of the size. Close is cream with a brown ✕

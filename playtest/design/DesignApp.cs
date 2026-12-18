@@ -530,6 +530,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The asked item's picture in the confirmation's well, drawn each frame; none for a plain card.</summary>
         public Action<IPainter, Box>? PurchasePicture { get; private set; }
 
+        /// <summary>
+        /// The asked picture's height over its width: 1 for the square well, under 1 for a wide one (a clearing style's live
+        /// preview takes the card's width; <see cref="ScreenLayout.PurchaseConfirm"/>).
+        /// </summary>
+        public float PurchaseAspect { get; private set; } = 1f;
+
         private Action? _purchaseCancelled;
         private Action? _purchaseSucceeded;
 
@@ -1341,6 +1347,7 @@ namespace Bloomlings.Playtest.Design
             _overlays.Clear();
             Purchase.Close();
             PurchasePicture = null;
+            PurchaseAspect = 1f;
             _purchaseCancelled = null;
         }
 
@@ -1350,18 +1357,18 @@ namespace Bloomlings.Playtest.Design
         /// <paramref name="cancelled"/> when it is closed without (Cancel, the system back). Nothing is spent before.
         /// </summary>
         public void ConfirmPurchase(PurchaseOffer offer, Action<IPainter, Box>? picture, Func<bool> buy, Action? cancelled = null,
-            Func<PurchaseOffer>? currentOffer = null, Action? onPurchased = null)
+            Func<PurchaseOffer>? currentOffer = null, Action? onPurchased = null, float pictureAspect = 1f)
         {
             if (ServerClient != null)
             {
                 if (offer.RealMoney || offer.ProductKind == null || offer.ProductTarget == null)
                 { HomeToast(PlaytestText.T("purchase.server_billing_unavailable")); return; }
-                ShowPurchase(offer, picture, new OnlinePurchaseOperation(ServerClient, offer.ProductKind, offer.ProductTarget, OnlineRoutines.Run), cancelled, onPurchased);
+                ShowPurchase(offer, picture, new OnlinePurchaseOperation(ServerClient, offer.ProductKind, offer.ProductTarget, OnlineRoutines.Run), cancelled, onPurchased, pictureAspect);
                 return;
             }
             var operation = new LocalPurchaseOperation(() => Meta.Save.LocalPlayerId, () => PurchaseNetworkAvailable(),
                 () => Meta.Economy.Petals, currentOffer ?? (() => CurrentPurchaseOffer(offer)), buy);
-            ShowPurchase(offer, picture, operation, cancelled);
+            ShowPurchase(offer, picture, operation, cancelled, pictureAspect: pictureAspect);
         }
 
         private PurchaseOffer CurrentPurchaseOffer(PurchaseOffer offer)
@@ -1382,9 +1389,10 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>Used by a server-mode host after composing its authoritative wallet. Never runs local spending callbacks.</summary>
-        public void ShowPurchase(PurchaseOffer offer, Action<IPainter, Box>? picture, IPurchaseOperation operation, Action? cancelled = null, Action? onPurchased = null)
+        public void ShowPurchase(PurchaseOffer offer, Action<IPainter, Box>? picture, IPurchaseOperation operation, Action? cancelled = null, Action? onPurchased = null, float pictureAspect = 1f)
         {
             PurchasePicture = picture;
+            PurchaseAspect = pictureAspect;
             _purchaseCancelled = cancelled;
             _purchaseSucceeded = onPurchased;
             if (_overlays.Count == 0 || _overlays[_overlays.Count - 1].Overlay != Overlay.Purchase) OpenOverlay(Overlay.Purchase);
@@ -1404,7 +1412,7 @@ namespace Bloomlings.Playtest.Design
             Action? finished = success ? _purchaseSucceeded : _purchaseCancelled;
             if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.Purchase)
                 _overlays.RemoveAt(_overlays.Count - 1);
-            PurchasePicture = null; _purchaseCancelled = null; _purchaseSucceeded = null;
+            PurchasePicture = null; PurchaseAspect = 1f; _purchaseCancelled = null; _purchaseSucceeded = null;
             Purchase.Close();
             finished?.Invoke();
             if (!success) HomeToast(PlaytestText.T("purchase.cancelled"));
@@ -1424,7 +1432,7 @@ namespace Bloomlings.Playtest.Design
                     picture = (p,well) => MetaCards.ItemPicture(p, well, item);
             }
             else offer = PurchaseOffer.ForBooster(pending.Target, ServerClient!.Catalog.QuoteBooster(pending.Target)?.Price ?? 0, pending.Target, pending.Kind == "consume_booster");
-            PurchasePicture = picture; _purchaseCancelled = null; _purchaseSucceeded = null;
+            PurchasePicture = picture; PurchaseAspect = 1f; _purchaseCancelled = null; _purchaseSucceeded = null;
             OpenOverlay(Overlay.Purchase);
             Purchase.OpenPending(offer, new OnlinePurchaseOperation(ServerClient!, pending.Kind, pending.Target, OnlineRoutines.Run));
         }
@@ -1451,6 +1459,7 @@ namespace Bloomlings.Playtest.Design
             Action? cancelled = _purchaseCancelled;
             Purchase.Close();
             PurchasePicture = null;
+            PurchaseAspect = 1f;
             _purchaseCancelled = null;
             _purchaseSucceeded = null;
             cancelled?.Invoke();

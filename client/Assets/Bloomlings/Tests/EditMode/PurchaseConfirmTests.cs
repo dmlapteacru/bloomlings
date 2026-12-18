@@ -81,6 +81,33 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.PriceMaxWidth, Is.LessThanOrEqualTo(body.Width));
                 float u = DesignTokens.ScaleFor(w, h);
                 Assert.That(r.Confirm.Height, Is.EqualTo(DesignTokens.Size.CardPrimaryHeight * u).Within(0.01f));
+                Assert.That(r.Units, Is.EqualTo(PurchaseConfirmRegions.ContentUnits), "the square well keeps the card's height");
+            }
+        }
+
+        [Test]
+        public void AClearingStylesPreview_TakesTheCardsWidth_AndTheCardGrowsForIt_OnEveryPhone()
+        {
+            // The owner, 2026-12-18: the box with the animation was small next to the confirmation popup.
+            foreach ((float w, float h, Insets insets) in Phones)
+            {
+                PurchaseConfirmRegions square = ScreenLayout.PurchaseConfirm(w, h, insets);
+                PurchaseConfirmRegions r = ScreenLayout.PurchaseConfirm(w, h, insets, ShopCatalogDesign.ClearingAreaAspect);
+                Box body = r.Card.Body;
+                Assert.That(r.Card.Card.Within(ScreenLayout.SafeArea(w, h, insets)), Is.True, "the card inside the safe area on " + h);
+                Assert.That(r.Picture.Width, Is.EqualTo(body.Width * PurchaseConfirmRegions.WideShare).Within(0.5f), "the picture across the card");
+                Assert.That(r.Picture.Height / r.Picture.Width, Is.EqualTo(ShopCatalogDesign.ClearingAreaAspect).Within(0.001f));
+                Box box = ShopCatalogDesign.ClearingBoxIn(r.Picture);
+                Box squareBox = ShopCatalogDesign.ClearingBoxIn(square.Picture);
+                Assert.That(box.Width, Is.GreaterThan(squareBox.Width * 1.5f), "the preview's box much bigger than in the square well");
+                Assert.That(box.Width, Is.GreaterThan(body.Width * 0.8f), "the box about as wide as the card's content");
+                Assert.That(r.Units, Is.GreaterThan(PurchaseConfirmRegions.ContentUnits), "the card grows for it");
+                var parts = new List<(string, Box)> { ("picture", r.Picture), ("question", r.Question), ("note", r.Note), ("confirm", r.Confirm), ("cancel", r.Cancel) };
+                for (int i = 0; i < parts.Count; i++)
+                {
+                    Assert.That(parts[i].Item2.Within(body), Is.True, parts[i].Item1 + " inside the body on " + h);
+                    if (i > 0) Assert.That(parts[i].Item2.Top, Is.GreaterThanOrEqualTo(parts[i - 1].Item2.Bottom - 0.01f), parts[i].Item1 + " below " + parts[i - 1].Item1);
+                }
             }
         }
 

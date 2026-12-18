@@ -92,8 +92,11 @@ namespace Bloomlings.Client.UI.Design
         }
     }
 
-    /// <summary>Compact confirmation: item preview and name, balance/store note, price on Buy, and Cancel. No close icon.</summary>
-    public sealed record PurchaseConfirmRegions(CardRegions Card, Box Picture, Box Question, Box Price, Box Note, Box Confirm, Box Cancel)
+    /// <summary>
+    /// Compact confirmation: item preview and name, balance/store note, price on Buy, and Cancel. No close icon.
+    /// <see cref="Units"/> is the card's content height in reference units (larger with a wide picture).
+    /// </summary>
+    public sealed record PurchaseConfirmRegions(CardRegions Card, Box Picture, Box Question, Box Price, Box Note, Box Confirm, Box Cancel, float Units)
     {
         public const float PictureUnits = 380f;
         public const float LineUnits = 56f;
@@ -101,21 +104,41 @@ namespace Bloomlings.Client.UI.Design
         public const float PriceUnits = 0f;
         public const float NoteUnits = 104f;
         public const float ContentUnits = 12f + PictureUnits + 12f + (QuestionLines * LineUnits) + NoteUnits + 28f + DesignTokens.Size.CardPrimaryHeight + 18f + DesignTokens.Size.CardSecondaryHeight + 16f;
+
+        /// <summary>
+        /// The share of the body's width a wide picture takes (a clearing style's live preview; the owner, 2026-12-18:
+        /// "make the box with the animation bigger, it is small next to the popup").
+        /// </summary>
+        public const float WideShare = 0.94f;
+
         public float PriceMaxWidth => Card.Body.Width * .7f;
     }
     public static partial class ScreenLayout
     {
-        public static PurchaseConfirmRegions PurchaseConfirm(float width,float height,Insets insets)
+        /// <summary>
+        /// The purchase confirmation's layout. <paramref name="pictureAspect"/> is the picture's height over its width: 1
+        /// (the default) keeps the square well; a wide picture under 1 takes <see cref="PurchaseConfirmRegions.WideShare"/> of
+        /// the body's width and the card grows by what it adds to the well's height (never shorter than the square's card).
+        /// </summary>
+        public static PurchaseConfirmRegions PurchaseConfirm(float width,float height,Insets insets,float pictureAspect=1f)
         {
-            CardRegions card=Card(width,height,insets,PurchaseConfirmRegions.ContentUnits);
-            float u=DesignTokens.ScaleFor(width,height); Box body=card.Body;
+            float u=DesignTokens.ScaleFor(width,height);
+            float units=PurchaseConfirmRegions.ContentUnits;
+            CardRegions card=Card(width,height,insets,units); Box body=card.Body;
             float side=Math.Min(PurchaseConfirmRegions.PictureUnits*u,body.Width*.64f);
-            Box picture=Box.FromCenter(body.CenterX,body.Top+12*u+side/2,side,side);
+            float pictureWidth=side, pictureHeight=side;
+            if(pictureAspect>0f && pictureAspect<1f)
+            {
+                pictureWidth=body.Width*PurchaseConfirmRegions.WideShare; pictureHeight=pictureWidth*pictureAspect;
+                units+=Math.Max(0f,(pictureHeight-side)/u);
+                card=Card(width,height,insets,units); body=card.Body;
+            }
+            Box picture=Box.FromCenter(body.CenterX,body.Top+12*u+pictureHeight/2,pictureWidth,pictureHeight);
             Box question=new Box(body.Left,picture.Bottom+12*u,body.Right,picture.Bottom+124*u);
             Box note=new Box(body.Left,question.Bottom,body.Right,question.Bottom+PurchaseConfirmRegions.NoteUnits*u);
             Box confirm=CardButton(body,note.Bottom+28*u,true,u);
             Box cancel=CardButton(body,confirm.Bottom+18*u,false,u);
-            return new PurchaseConfirmRegions(card,picture,question,new Box(body.CenterX,note.Top,body.CenterX,note.Top),note,confirm,cancel);
+            return new PurchaseConfirmRegions(card,picture,question,new Box(body.CenterX,note.Top,body.CenterX,note.Top),note,confirm,cancel,units);
         }
     }
 }

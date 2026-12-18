@@ -139,9 +139,17 @@ namespace Bloomlings.Client.UI.Design
         public static Box ClearingBoxIn(Box area)
         {
             float reach = 1f + ShopBodyDesign.WellShadow * 2f, aspect = ClearingBoxAspect;
-            float width = Math.Min(area.Width / reach, area.Height / (aspect + ShopBodyDesign.WellShadow * (ShopBodyDesign.WellShadowTop + ShopBodyDesign.WellShadowBottom)));
+            float width = Math.Min(area.Width / reach, area.Height / ClearingShadowHeight);
             return Box.FromCenter(area.CenterX, area.CenterY, width, width * aspect);
         }
+
+        /// <summary>
+        /// The height over the width of an area the preview's box exactly fills with its shadow round it (<see cref="ClearingBoxIn"/>):
+        /// the purchase confirmation asks for a picture of this shape, so the box takes the card's width.
+        /// </summary>
+        public static float ClearingAreaAspect => ClearingShadowHeight / (1f + ShopBodyDesign.WellShadow * 2f);
+
+        private static float ClearingShadowHeight => ClearingBoxAspect + ShopBodyDesign.WellShadow * (ShopBodyDesign.WellShadowTop + ShopBodyDesign.WellShadowBottom);
 
         /// <summary>A card's cream plaque (the coin packs' colours).</summary>
         public static byte[] ClearingSurface(int w, int h) => ShopBodyRaster.Plaque(w, h, w * ClearingRadius, w * ClearingRim, ShopBodyDesign.CoinCard);
