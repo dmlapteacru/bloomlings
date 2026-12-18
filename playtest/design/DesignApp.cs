@@ -6,12 +6,14 @@ using System.Collections.Generic;
 using Bloomlings.Client.Gameplay.Themes;
 using Bloomlings.Client.Meta.Album;
 using Bloomlings.Client.Meta.DailyReward;
+using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.Services.Feedback;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Content.Rounds;
+using Bloomlings.Core.Definitions;
 
 namespace Bloomlings.Playtest.Design
 {
@@ -209,6 +211,12 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Whether the transition's level has started under the cover.</summary>
         private bool _transitionSwitched;
+
+        /// <summary>Whether the transition goes Home after a win (the owner's word of 2026-12-18) instead of into a level.</summary>
+        private bool _transitionHome;
+
+        /// <summary>The last win's rewards being handed out on Home (<see cref="HomeAfterWin"/>), or null.</summary>
+        public HomeReward? HomeReward { get; private set; }
 
         private readonly string _dataFolder;
 
@@ -614,6 +622,38 @@ namespace Bloomlings.Playtest.Design
             _transitionSwitched = false;
             Sound.Play(SoundCue.Click);
         }
+
+        /// <summary>
+        /// The win's Continue on a level of the main run (the owner's word and video of 2026-12-18: "after the rounds we go
+        /// to Home, not on; the player starts the next level from there, and gets what he earned for the bubbles"): every
+        /// mini-game gets its tokens for the win at once (<see cref="MiniGameTokens.ForWin"/>; the prototype has all four
+        /// open), the lotus iris closes over the win and opens on Home, and Home hands the rewards out
+        /// (<see cref="HomeRewards"/>): Play's level turning, the bar's token, the tokens flying into their bubbles.
+        /// </summary>
+        public void HomeAfterWin(int wonLevel, DifficultyClass difficulty)
+        {
+            if (Transitioning)
+            {
+                return;
+            }
+
+            int tokens = MiniGameTokens.ForWin(difficulty);
+            foreach (MiniGameToken game in MiniGameTokens.Prototype)
+            {
+                HomeRewards.Credit(this, game, tokens);
+            }
+
+            HomeReward = new HomeReward(wonLevel, Meta.CurrentLevel, tokens, MiniGameTokens.Prototype);
+            _transitionSince = Now;
+            _transitionLevel = Meta.CurrentLevel;
+            _transitionSwitched = false;
+            _transitionHome = true;
+            Sound.Play(SoundCue.Click);
+        }
+
+        /// <summary>What the lotus shows while it is closed: "Level N" before a level, "Loading..." on the way Home.</summary>
+        private string TransitionText =>
+            _transitionHome ? PlaytestText.T("splash.loading") : PlaytestText.F("common.level", _transitionLevel);
 
         /// <summary>Whether the lotus iris between two levels shows.</summary>
         public bool Transitioning => _transitionSince >= 0f;
@@ -1811,12 +1851,31 @@ namespace Bloomlings.Playtest.Design
                 if (!_transitionSwitched && since >= LotusIris.SwitchAt)
                 {
                     _transitionSwitched = true;
-                    LoadLevel(_transitionLevel);
+                    if (_transitionHome)
+                    {
+                        GoHome();
+                        if (HomeReward != null)
+                        {
+                            // The hand-out starts once the iris is open on Home.
+                            HomeReward.StartAt = _transitionSince + LotusIris.TransitionSeconds;
+                        }
+                    }
+                    else
+                    {
+                        LoadLevel(_transitionLevel);
+                    }
                 }
-                else if (since >= LotusIris.TransitionSeconds && (warmer == null || _levelPrepared))
+                else if (since >= LotusIris.TransitionSeconds && (warmer == null || _levelPrepared || _transitionHome))
                 {
                     _transitionSince = -1f;
+                    _transitionHome = false;
                 }
+            }
+
+            if (HomeReward != null && HomeReward.StartAt >= 0f && (Screen != Screen.Home || Now - HomeReward.StartAt >= HomeReward.Duration))
+            {
+                // Handed out, or Home was left (the tokens were credited at the win).
+                HomeReward = null;
             }
 
             if (warmer != null && Screen == Screen.Level && Level != null && !_levelPrepared)
@@ -1833,7 +1892,7 @@ namespace Bloomlings.Playtest.Design
             }
             if (Transitioning && LotusIris.Transition(Now - _transitionSince).Open <= 0f)
             {
-                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), PlaytestText.F("common.level", _transitionLevel), false);
+                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), TransitionText, false);
                 return;
             }
 
@@ -1979,7 +2038,7 @@ namespace Bloomlings.Playtest.Design
 
             if (Transitioning)
             {
-                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), PlaytestText.F("common.level", _transitionLevel), splash: false);
+                LotusPainter.Draw(p, LotusIris.Transition(Now - _transitionSince), TransitionText, splash: false);
             }
         }
 

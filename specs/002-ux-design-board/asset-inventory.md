@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 163 | 138 | 301 |
+| UI kit | 163 | 139 | 302 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **362** | **185** | **547** |
+| **All** | **362** | **186** | **548** |
 
 ## Brand
 
@@ -280,6 +280,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.skin.pill` | The owner's pills of the Home mockup of 2026-12-14 (green, purple, cream, wooden, the green with leaves and daisies), round ends kept whole | 2, 3 | Home: Play, the bubbles' labels and timers, the progress bar; every green button | idle; pressed | Medium | no | Later | `Decor/ui9-pill-*.png`, `Decor/ui9-play-flowers.png` (the owner's) |
 | `ui.home.progress` | Home's progress bar under the header (the owner's word of 2026-12-14): a channel in a thick outline with a cream rim, the fill a volumetric green tube growing with the wins toward the next milestone, the count over it | 2, 3 | Home | idle | Medium | no | Later | drawn: `UiRaster.ProgressChannel`, `ProgressFill` |
 | `ui.home.progress.end` | The pictures at the progress bar's two ends: placeholders until each bar has its own (booster icons for now, `HomeBubbles.ProgressLeftIcon`, `ProgressRightIcon`) | 2, 3 | Home | idle | Small | no | Later | the boosters' icons |
+| `ui.home.reward` | A win's rewards handed out on Home (the owner's word and video of 2026-12-18): Play's level turning with a burst of sparkles, the bar's token with "+1" flying into the bar's picture, each mini-game's tokens (the acorn, the shovel, the nectar, the drop) with "+k" fanning out over Play and flying in arcs into their bubbles, a bubble popping in a burst with a "+k" purple pill beside it (`HomeRewardFlight`, the playtest's `HomeRewards`) | 581, 582, 583, 584 | Home after a win, over everything but the cards | popping out; hovering; flying; landed (a burst, the pill) | Small | no | Later | the tokens' own pictures (the mini-games'), the profile frames' sparkle, the owner's purple pill |
 | `ui.progress.bar` | The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good"): Home's channel in a thick outline with a cream rim and the volumetric fill in one of seven tints (`ProgressTints`, `UiRaster.ProgressFill(w, h, tint)`), the count on the bar, on the plaque or none, and checkpoints along it with the final prize at its right end (`ProgressBarLook`, `CheckpointTrack`, the playtest's `ProgressBars`) | 2, 3, 368, 440, 441, 442 | Home under the header; Slingshot+ under its header; any later bar | filling; a checkpoint reached; scrolling; full | Medium | no | Later | drawn: `UiRaster.ProgressChannel`, `ProgressFill` |
 | `ui.progress.plaque` | The progress bar's count on a plaque over its top instead of on the bar ("Stage 4/20"; the owner's word of 2026-12-15): a cream tab in the channel's dark outline, sized to its text, its bottom tucked under the channel | 440, 441, 442 | Over a progress bar's top, centred | idle | Small | no | Later | drawn: `UiRaster.ProgressPlaque` |
 | `ui.progress.checkpoint` | A step checkpoint on a progress bar: its reward's picture (a booster's icon, the coin) at even places between the bar's start and the final prize, at most two at a time (three until the owner's word of 2026-12-16); the last reached keeps the first place, and a checkpoint reached in the middle pops, then the window scrolls left by one (`CheckpointTrack`) | 368, 440, 441, 442 | Along a progress bar with checkpoints | ahead; next (breathing); reached (a pop, then the check); scrolling (fading out past the bar's start, in from under the final prize) | Small | no | Later | the caller's pictures (boosters' icons, the coin) and the check badge (`ui.check.round`) |

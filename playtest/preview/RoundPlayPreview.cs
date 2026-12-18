@@ -444,7 +444,7 @@ namespace Bloomlings.Playtest.Preview
         /// Plays the level's saved solution through the screen as a patient player (each tap once the work settled), checking
         /// <paramref name="done"/> after every frame; true when it held. Continues from the screen's commands so far.
         /// </summary>
-        private static bool PlayUntil(RoundLevelScreen s, RoundProof proof, Action<float, Func<bool>?> run, Func<bool> done)
+        internal static bool PlayUntil(RoundLevelScreen s, RoundProof proof, Action<float, Func<bool>?> run, Func<bool> done)
         {
             bool hit = false;
             Func<bool> check = () => hit = hit || done();

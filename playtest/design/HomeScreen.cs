@@ -156,7 +156,7 @@ namespace Bloomlings.Playtest.Design
 
             if (mock && next.HasValue)
             {
-                ProgressBar(p, r, meta, next.Value.Level, next.Value.WinsToGo);
+                ProgressBar(p, r, meta, next.Value.Level, next.Value.WinsToGo, HomeRewards.BarDelay(app, HomeFillDelay));
             }
 
             // The bubbles under the header (the owner's mockup of 2026-12-11, HomeBubbles): the events, No Ads, the Daily
@@ -170,17 +170,24 @@ namespace Bloomlings.Playtest.Design
             // The level on its wooden plaque, Play, the milestone teaser. Since the owner's Home mockup of 2026-12-14 one
             // button, "Level N" on the flowered green pill, and no plaque.
             bool available = app.CanStartLevel;
+            // After a win the won level shows until the hand-out turns it with a burst (HomeRewards, the owner's 2026-12-18).
+            int shownLevel = HomeRewards.ShownLevel(app, level);
             TypeStyle play = T.ButtonLarge with { Size = Math.Max(T.ButtonLarge.Size, r.Play.Height * ReferenceHomeRegions.PlayLabelShare / p.Scale) };
             if (mock)
             {
                 p.Mark("ui.skin.pill");
                 TypeStyle levelStyle = play with { Size = play.Size * 0.82f };
-                Kit.PrimaryButton(p, MockPlay(r), PlaytestText.F("common.level", NumberText.Group(level)), available ? app.StartLevel : (Action?)null, levelStyle, decorate: true, playArrow: false,
+                Box mockPlay = MockPlay(r);
+                float pop = HomeRewards.PlayScale(app);
+                p.PushTransform(0f, 0f, pop, mockPlay.CenterX, mockPlay.CenterY);
+                Kit.PrimaryButton(p, mockPlay, PlaytestText.F("common.level", NumberText.Group(shownLevel)), available ? app.StartLevel : (Action?)null, levelStyle, decorate: true, playArrow: false,
                     breathe: app.Overlays.Count == 0, hero: true, heroArt: PainterBase.DecorPrefix + SkinSlices.PlayFlowers.Picture, letters: PrimaryActionDesign.MockPlayLetters);
+                p.PopTransform();
+                HomeRewards.PlayBurst(p, app, mockPlay);
             }
             else
             {
-                Kit.WoodSign(p, r.Plaque, PlaytestText.F("common.level", NumberText.Group(level)), T.LevelHome, signAsset: NavigationSkin.LevelSign(app.ToneOf(level)));
+                Kit.WoodSign(p, r.Plaque, PlaytestText.F("common.level", NumberText.Group(shownLevel)), T.LevelHome, signAsset: NavigationSkin.LevelSign(app.ToneOf(shownLevel)));
                 Kit.PrimaryButton(p, r.Play, PlaytestText.T("common.play"), available ? app.StartLevel : (Action?)null, play, decorate: true, playArrow: false, breathe: app.Overlays.Count == 0,hero:true);
             }
             if (look.Teaser && next.HasValue)
@@ -191,6 +198,12 @@ namespace Bloomlings.Playtest.Design
 
             // The bottom menu, Home in its medallion, the locked places with their padlocks (FR-030).
             Kit.BottomNav(p, Nav(p, NavPlace.Home), look, app.Navigate);
+
+            // A win's rewards flying from Play into the bar and the mini-games' bubbles (the owner's word of 2026-12-18).
+            if (mock && app.Overlays.Count == 0)
+            {
+                HomeRewards.Draw(p, app, MockPlay(r), HomeBubbles.BarEnd(HomeBubbles.Bar(r), false), r.Safe, key => BubbleBox(r, app, key));
+            }
 
             // The Remove Ads card shows its own toasts over the scrim (MetaCards.RemoveAds).
             string? toast = app.HomeToastText;
@@ -983,7 +996,7 @@ namespace Bloomlings.Playtest.Design
         /// toward the next milestone reward (<see cref="PrimaryActionDesign"/>'s span between milestones, "3/10"), the lotus
         /// over its left end and the chest over its right one.
         /// </summary>
-        private static void ProgressBar(IPainter p, ReferenceHomeRegions r, PlaytestMeta meta, int nextLevel, int winsToGo)
+        private static void ProgressBar(IPainter p, ReferenceHomeRegions r, PlaytestMeta meta, int nextLevel, int winsToGo, float delay)
         {
             int previous = 0;
             foreach (var cadence in meta.Milestones.Table.Cadences)
@@ -996,7 +1009,10 @@ namespace Bloomlings.Playtest.Design
             // The fill runs to the wins brought back once Home shows, its count following it (the owner's word of 2026-12-16,
             // "the bar's filling animated everywhere"; the kit's ProgressMotion). It counts wins in all, so a milestone passed
             // starts the new span from its start.
-            float shown = Math.Max(0f, Math.Min(span, s_homeFill.GetValue(meta, _ => new ProgressMotion { Delay = HomeFillDelay }).Shown(previous + done, p.Now) - previous));
+            // After a win it waits for the bar's token to land (HomeRewards.BarDelay).
+            ProgressMotion motion = s_homeFill.GetValue(meta, _ => new ProgressMotion { Delay = HomeFillDelay });
+            motion.Delay = delay;
+            float shown = Math.Max(0f, Math.Min(span, motion.Shown(previous + done, p.Now) - previous));
             Box bar = HomeBubbles.Bar(r);
             p.Mark("ui.home.progress");
             // The owner's word of 2026-12-14: a channel in a thick outline (no wooden plank), the fill a volumetric tube, and
@@ -1026,7 +1042,8 @@ namespace Bloomlings.Playtest.Design
         private static bool MockBubble(IPainter p, DesignApp app, Bubble b, Box box, int i)
         {
             Box disc = HomeBubbles.MockDisc(box), label = HomeBubbles.MockLabel(box);
-            float press = HomePromo.PressScale(p.Pressed(box), p.Released(box));
+            // A win's tokens landing in it pop it (HomeRewards).
+            float press = HomePromo.PressScale(p.Pressed(box), p.Released(box)) * HomeRewards.BubbleScale(app, b.Key);
             p.PushSquash(press, press, box.CenterX, box.CenterY);
             p.Mark(b.Slot);
             p.Mark("ui.home.bubble.mock");
