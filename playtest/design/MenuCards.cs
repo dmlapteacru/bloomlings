@@ -111,13 +111,13 @@ namespace Bloomlings.Playtest.Design
             float petalTop=top+p.U(DesignTokens.Size.TouchMin+12);
             PetalRow(p,app,new Box(r.Body.Left,petalTop,r.Body.Right,petalTop+p.U(DesignTokens.Size.TouchMin)));
             Box account=ScreenLayout.CardButton(r.Body,petalTop+p.U(DesignTokens.Size.TouchMin+24),false,p.Scale);
-            // The account and, beside it, the playtest's round statistics (the owner's word of 2026-12-18; opened over a level
-            // without leaving it, so the attempt goes on).
-            float half=(account.Width-p.U(16))/2f;
-            Kit.SecondaryButton(p,new Box(account.Left,account.Top,account.Left+half,account.Bottom),PlaytestText.T("account.panel.title"),()=>app.OpenOverlay(Overlay.Account),style:PopupDesign.Label);
-            Kit.SecondaryButton(p,new Box(account.Right-half,account.Top,account.Right,account.Bottom),PlaytestText.T("dev.stats"),()=>{app.StatsPage=0;app.OpenOverlay(Overlay.RoundStats);},style:PopupDesign.Label);
+            Kit.SecondaryButton(p,account,PlaytestText.T("account.panel.title"),()=>app.OpenOverlay(Overlay.Account),style:PopupDesign.Label);
             Box policy=ScreenLayout.CardButton(r.Body,account.Bottom+p.U(18),false,p.Scale);
-            Kit.SecondaryButton(p,policy,PlaytestText.T("settings.privacy_policy"),()=>app.OpenOverlay(Overlay.PrivacyPolicy),style:PopupDesign.Label);
+            // The privacy policy and, beside it, the playtest's round statistics (the owner's word of 2026-12-18; opened over a
+            // level without leaving it, so the attempt goes on).
+            float half=(policy.Width-p.U(16))/2f;
+            Kit.SecondaryButton(p,new Box(policy.Left,policy.Top,policy.Left+half,policy.Bottom),PlaytestText.T("settings.privacy_policy"),()=>app.OpenOverlay(Overlay.PrivacyPolicy),style:PopupDesign.Label);
+            Kit.SecondaryButton(p,new Box(policy.Right-half,policy.Top,policy.Right,policy.Bottom),PlaytestText.T("dev.stats"),()=>{app.StatsPage=0;app.OpenOverlay(Overlay.RoundStats);},style:PopupDesign.Label);
             Kit.EndCard(p);
         }
 

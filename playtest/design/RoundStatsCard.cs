@@ -9,7 +9,7 @@ using T = Bloomlings.Client.UI.Design.DesignTokens.Type;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The round statistics' card (the owner's word of 2026-12-18; Settings' "Stats" beside Account, the playtest's, not the product):
+    /// The round statistics' card (the owner's word of 2026-12-18; Settings' "Stats" beside Privacy policy, the playtest's, not the product):
     /// the totals, then every attempt newest first, a raised row each (the level, its class and how it ended, its time from
     /// start to end; the try, the playing time, the taps and jams; the boosters by kind and x2), a page at a time with ‹ ›,
     /// and under them Share (the whole CSV file through the phone's share sheet) and Clear (a second tap within 3 s).

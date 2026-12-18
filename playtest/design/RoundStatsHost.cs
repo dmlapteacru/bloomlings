@@ -13,7 +13,7 @@ namespace Bloomlings.Playtest.Design
     /// or closed (the app closed in the middle: the open attempt is written beside the log every second and when the app goes
     /// to the background, and recovered at the next start). Its times run on a real monotonic clock (<see cref="Clock"/>; the
     /// app's own clock gains at most 0.1 s a frame, and a level at rest draws no frames), stopped while the app is in the
-    /// background (<see cref="Suspend"/>, <see cref="Resume"/>). Settings' "Stats" beside Account shows them
+    /// background (<see cref="Suspend"/>, <see cref="Resume"/>). Settings' "Stats" beside Privacy policy shows them
     /// (<see cref="RoundStatsCard"/>) and shares the file.
     /// </summary>
     public sealed class RoundStatsHost
