@@ -54,6 +54,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Nectar => "minigame:nectar",
             MiniGameToken.Leaf => "minigame:ladybug",
             MiniGameToken.Basket => "minigame:lucky",
+            MiniGameToken.Heart => "minigame:rooftop",
             _ => "minigame:droplet",
         };
 
@@ -76,6 +77,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Basket:
                     app.Lucky.Game.AddBaskets(count);
+                    break;
+                case MiniGameToken.Heart:
+                    app.Rooftop.AddHearts(count);
                     break;
                 default:
                     app.Droplet.Game.AddDrops(count);
@@ -210,7 +214,7 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A mini-game's token: the acorn, the owner's shovel, the nectar bottle, the owner's drop, the owner's leaf.</summary>
+        /// <summary>A mini-game's token: the acorn, the owner's shovel, the nectar bottle, the owner's drop, the owner's leaf, the basket, the heart.</summary>
         public static void TokenArt(IPainter p, MiniGameToken token, Box box)
         {
             switch (token)
@@ -229,6 +233,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Basket:
                     LuckyMushroomsScreen.TicketIcon(p, box);
+                    break;
+                case MiniGameToken.Heart:
+                    RooftopRomanceScreen.Heart(p, box.Inset(box.Width * 0.08f, box.Height * 0.1f));
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

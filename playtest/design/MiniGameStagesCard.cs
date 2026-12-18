@@ -14,6 +14,7 @@ namespace Bloomlings.Playtest.Design
         Nectar,
         Droplet,
         Ladybug,
+        Rooftop,
     }
 
     /// <summary>
@@ -43,6 +44,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", app.Nectar.Checkpoints, BloomNectarScreen.Reached(app.Nectar, now)),
             MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", app.Droplet.Checkpoints, DropletDropScreen.Reached(app.Droplet, now)),
             MiniGameKind.Ladybug => new MiniGameStagesView("minigame.ladybug.title", app.Ladybug.Checkpoints, LadybugMatchScreen.Reached(app.Ladybug)),
+            MiniGameKind.Rooftop => new MiniGameStagesView("minigame.rooftop.title", app.Rooftop.Checkpoints, RooftopRomanceScreen.Reached(app.Rooftop)),
             _ => new MiniGameStagesView("minigame.slingshot_physics.title", app.SlingshotPhysics.Checkpoints, SlingshotPhysicsScreen.Reached(app.SlingshotPhysics)),
         };
 

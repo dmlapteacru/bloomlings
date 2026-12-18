@@ -548,7 +548,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The heart's outline in <paramref name="box"/> (the classic curve), <paramref name="share"/> of its size about its middle.</summary>
-        private static float[] HeartPoints(Box box, float share)
+        internal static float[] HeartPoints(Box box, float share)
         {
             const int n = 48;
             var points = new float[2 * n];

@@ -23,6 +23,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Lucky Mushrooms: a basket a glade (its mushrooms are free).</summary>
         Basket,
+
+        /// <summary>Rooftop Romance: hearts, a step's price (the terrace's next improvement).</summary>
+        Heart,
     }
 
     /// <summary>
@@ -41,7 +44,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _ => 1,
         };
 
-        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all six since Lucky Mushrooms of 2026-12-18).</summary>
-        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket };
+        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all seven since Rooftop Romance of 2026-12-18).</summary>
+        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart };
     }
 }

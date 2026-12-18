@@ -15,7 +15,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.Normal), Is.EqualTo(1));
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.Hard), Is.EqualTo(2));
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.SuperHard), Is.EqualTo(3));
-            Assert.That(MiniGameTokens.Prototype, Is.EqualTo(new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket }), "the prototype has all six open");
+            Assert.That(MiniGameTokens.Prototype, Is.EqualTo(new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart }), "the prototype has all seven open");
         }
 
         [Test]

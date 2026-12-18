@@ -784,3 +784,12 @@ minigame.lucky.explain.risk,"*Snails* hide under the mushrooms:|one comes out, t
 minigame.lucky.explain.baskets,"One *basket* opens a glade,|its mushrooms are free"
 minigame.lucky.explain.crystal,"A *crystal* multiplies|the basket's coins"
 minigame.lucky.explain.take,"*Take* the basket|to keep its finds ^safe^"
+minigame.rooftop.title,Rooftop Romance
+minigame.rooftop.bubble,Rooftop
+minigame.rooftop.ready,The terrace is ready!
+minigame.rooftop.chapter,Chapter {0} complete!
+minigame.rooftop.empty,Win levels to earn hearts!
+minigame.rooftop.again,Start over
+minigame.rooftop.explain.chests,"Every chapter of the terrace|opens a ^chest^"
+minigame.rooftop.explain.sketch,"Tap the *hand* to build|the next piece there"
+minigame.rooftop.explain.hearts,"Win levels to earn *hearts*,|each piece costs a few"

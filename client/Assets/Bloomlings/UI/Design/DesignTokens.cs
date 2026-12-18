@@ -149,6 +149,23 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba NectarGlow = Rgba.FromHex("#FF8ED4");
 
             /// <summary>
+            /// Rooftop Romance (the owner's scene of 2026-12-18): the plum round the scene on a wider screen (his demo's), the logo's
+            /// second line pink (lighter at the top) and its deep wine outline, the hearts' glossy red and its deep line, and the
+            /// pointing hand's circle where the next piece goes (its navy edge, blue ring and the face's soft shade; the owner's
+            /// example of 2026-12-18): <c>minigame.rooftop.*</c>.
+            /// </summary>
+            public static readonly Rgba RooftopBackdrop = Rgba.FromHex("#201530");
+            public static readonly Rgba RooftopLogoPinkTop = Rgba.FromHex("#FFD6E8");
+            public static readonly Rgba RooftopLogoPink = Rgba.FromHex("#FF4F93");
+            public static readonly Rgba RooftopLogoOutline = Rgba.FromHex("#55102E");
+            public static readonly Rgba RooftopHeart = Rgba.FromHex("#F23A5E");
+            public static readonly Rgba RooftopHeartTop = Rgba.FromHex("#FF8FA6");
+            public static readonly Rgba RooftopHeartDeep = Rgba.FromHex("#8E1230");
+            public static readonly Rgba RooftopMarkerEdge = Rgba.FromHex("#1C2B5E");
+            public static readonly Rgba RooftopMarkerRing = Rgba.FromHex("#3D9BEB");
+            public static readonly Rgba RooftopMarkerShade = Rgba.FromHex("#D5E1F0");
+
+            /// <summary>
             /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
             /// badge's face), a badge's rim (gold when selected, tan else) and its ring, the grey face of a hero off Home, the badge
             /// row's blue glass, the hint's and the toast's dark pills, the title's blue outline, the panel's orange rim, its cream
@@ -784,6 +801,16 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.nectar.absent"] = NectarAbsent,
                 ["minigame.nectar.well"] = NectarWell,
                 ["minigame.nectar.glow"] = NectarGlow,
+                ["minigame.rooftop.backdrop"] = RooftopBackdrop,
+                ["minigame.rooftop.logo_pink_top"] = RooftopLogoPinkTop,
+                ["minigame.rooftop.logo_pink"] = RooftopLogoPink,
+                ["minigame.rooftop.logo_outline"] = RooftopLogoOutline,
+                ["minigame.rooftop.heart"] = RooftopHeart,
+                ["minigame.rooftop.heart_top"] = RooftopHeartTop,
+                ["minigame.rooftop.heart_deep"] = RooftopHeartDeep,
+                ["minigame.rooftop.marker_edge"] = RooftopMarkerEdge,
+                ["minigame.rooftop.marker_ring"] = RooftopMarkerRing,
+                ["minigame.rooftop.marker_shade"] = RooftopMarkerShade,
                 ["ui.team.sprig"] = TeamSprig,
                 ["ui.team.sprig_pale"] = TeamSprigPale,
                 ["ui.team.bloom"] = TeamBloom,

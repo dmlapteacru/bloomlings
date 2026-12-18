@@ -395,6 +395,26 @@ teal glow, plain purple walls, the title on the wooden sign and coloured discs s
 | O9 | `lucky-twig-idle.png`, `lucky-twig-joy.png`, `lucky-twig-sad.png` | 320 × 413 | Twig's head over the basket: calm, laughing once saved, sad once lost | `ui.minigame.lucky.twig` |
 | O10 | `bubble-lucky.png` | 445 × 488 | a red mushroom with a snail and two coins on a mossy stone: Home's Mushrooms bubble | `ui.home.bubble.lucky` |
 
+## P. Rooftop Romance (the owner's scene of 2026-12-18)
+
+Rooftop Romance's page (the Valentine's Bloom Makeover, catalogue game 23; the owner's Rooftop_Romance_Full.zip with his README
+and scene.json), in the Decor folder `client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.Rooftop*` and
+the layers of the kit's `RooftopScene`; `RooftopRomanceLook` lays the page out, the playtest's `RooftopRomanceScreen` draws it).
+The originals stay in `tools/rooftop-romance/source/` (source data, never APK assets; `Rooftop_Assembly.png` is his assembled
+scene to check against, never a layer); `python3 -I tools/rooftop-romance/prepare_rooftop.py` writes the derivatives and
+`RooftopScene.cs` (record `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`). A missing
+picture is left out; the plum backdrop stands in for the scene.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| P1 | `rooftop-day.jpg`, `rooftop-night.jpg` | 862 × 1825 each, JPEG | the terrace by day and by night (the garland, the moon and the lit windows come with the night at step 17) | `ui.minigame.rooftop.ground` |
+| P2 | `rooftop-<object>.png` (17) | up to 605 × 545 | the steps' objects, each with its transparent margin, stretched to its layers' boxes: lantern, rug, piano, stool, arch, topiary, chair, table, linen, plate, glass, roses, cart, balloons, petal, candle, gift | `ui.minigame.rooftop.layer` |
+| P3 | `rooftop-shadow-<object>-<r>.png` (18) | as baked | each object's contact shadow by the README's rule, drawn just under it | `ui.minigame.rooftop.shadow` |
+| P4 | `bubble-rooftop.png` | 512 × 334 | the dinner for two drawn from his layers: Home's Rooftop bubble | `ui.home.bubble.rooftop` |
+
+The bar's chests are Heart Week's (`heartweek-chest.png`, `heartweek-grand-chest.png`, `ui.minigame.rooftop.chest`); the title,
+the hearts and the pointing hand are drawn until the owner sends pictures for them.
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

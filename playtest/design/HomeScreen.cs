@@ -754,6 +754,11 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:lucky", PlaytestText.T("minigame.lucky.bubble"), OwnerPictures.LuckyBubble, "ui.home.bubble.lucky",
                 app.OpenLucky, false, true, right++));
 
+            // Rooftop Romance (the owner's scene of 2026-12-18), the Valentine's event: at the right under Lucky Mushrooms, the
+            // owner's dinner for two, the time left to the season's end on it.
+            list.Add(new Bubble("minigame:rooftop", PlaytestText.T("minigame.rooftop.bubble"), OwnerPictures.RooftopBubble, "ui.home.bubble.rooftop",
+                app.OpenRooftop, false, true, right++, OfferCatalog.TimeLeft(HeartWeekLook.EndsAt(app.LocalNow) - app.LocalNow)));
+
             // Home's team (the owner's mockup of 2026-12-17: "a button on the screen at the bottom right over the menu, a brush, in a
             // bubble"): the Looks bubble at the right column's bottom opens "My Glade", calling (hopping) until it was opened once
             // (the mockup's first-time tip); the menu's Wardrobe place stays as it is. It is added last, at the bottom row.

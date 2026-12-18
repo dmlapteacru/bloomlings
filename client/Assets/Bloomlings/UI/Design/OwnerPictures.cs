@@ -320,6 +320,24 @@ namespace Bloomlings.Client.UI.Design
         public const string LuckyBubble = "bubble-lucky";
 
         /// <summary>
+        /// Rooftop Romance's pictures (the owner's of 2026-12-18, prepared by <c>tools/rooftop-romance/prepare_rooftop.py</c>), in the
+        /// Decor folder: the terrace by day and by night (opaque JPEGs, the scene's whole 862 x 1825), the seventeen objects of its
+        /// steps (<c>rooftop-&lt;object&gt;</c>, each with its transparent margin, drawn stretched to its layers' boxes), their baked
+        /// contact shadows (<c>rooftop-shadow-&lt;object&gt;-&lt;radius&gt;</c>) and Home's bubble, the dinner for two drawn from his
+        /// layers. The layers' names come from <see cref="RooftopScene.Layers"/>.
+        /// </summary>
+        public const string RooftopDay = "rooftop-day";
+
+        public const string RooftopNight = "rooftop-night";
+
+        public const string RooftopPrefix = "rooftop-", RooftopShadowPrefix = "rooftop-shadow-";
+
+        public const string RooftopBubble = "bubble-rooftop";
+
+        /// <summary>A layer's picture file in the Decor folder: the day and the night are JPEGs, the objects and shadows PNGs.</summary>
+        public static string RooftopFile(string picture) => picture == RooftopDay || picture == RooftopNight ? picture + ".jpg" : picture;
+
+        /// <summary>
         /// Home's team (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>), in the Decor folder: the
         /// Looks bubble's T-shirt with a brush, and each skin's Wardrobe V3 picture, <c>team-&lt;hero&gt;-&lt;skin&gt;</c>
         /// (<see cref="HomeTeamCatalog"/>: the editor's badges and skin cards).
@@ -484,6 +502,11 @@ namespace Bloomlings.Client.UI.Design
             LuckyTwigJoy => "ui.minigame.lucky.twig",
             LuckyTwigSad => "ui.minigame.lucky.twig",
             LuckyBubble => "ui.home.bubble.lucky",
+            RooftopDay => "ui.minigame.rooftop.ground",
+            RooftopNight => "ui.minigame.rooftop.ground",
+            RooftopBubble => "ui.home.bubble.rooftop",
+            _ when picture.StartsWith(RooftopShadowPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.shadow",
+            _ when picture.StartsWith(RooftopPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.layer",
             LooksBubble => "ui.home.bubble.looks",
             _ when picture.StartsWith(TeamWardrobePrefix, System.StringComparison.Ordinal) => "ui.team.wardrobe",
             _ when picture.StartsWith(SlingshotTablePrefix, System.StringComparison.Ordinal) => "ui.minigame.table",

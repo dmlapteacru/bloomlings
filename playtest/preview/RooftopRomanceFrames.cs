@@ -1,0 +1,233 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.UI.Design;
+using Bloomlings.Content.Packs;
+using Bloomlings.Playtest.Design;
+using SkiaSharp;
+
+namespace Bloomlings.Playtest.Preview
+{
+    /// <summary>
+    /// Rooftop Romance (the owner's scene of 2026-12-18; the plan's Bloom Makeover, catalogue game 23; frames 640–649): Home's
+    /// dinner-for-two bubble opening the page, the empty terrace with the lanterns' sketch, the piano appearing, the first chapter's
+    /// chest, the linen fading in over the table, the night fading in, too few hearts, the terrace done, the explainer and the
+    /// stages popup; <c>--rooftop-motion</c> writes the whole assembly's video frames.
+    /// </summary>
+    public static partial class Fixtures
+    {
+        public static IEnumerable<Fixture> RooftopRomance(ContentSet content)
+        {
+            DesignApp App(string data)
+            {
+                DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+                CloseAll(app);
+                return app;
+            }
+
+            ReferenceHomeRegions Home(SkiaPainter p) => ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
+
+            DesignApp Open(SkiaPainter p, string data, int progress, int hearts)
+            {
+                DesignApp app = App(data);
+                RunTo(app, p, 1.5f);
+                Tap(p, HomeScreen.BubbleBox(Home(p), app, "minigame:rooftop"));
+                Run(app, p, 0.3f);
+                Expect(app.IsOpen(Overlay.MiniGameRooftop), "the dinner bubble opens Rooftop Romance");
+                app.Rooftop.Set(progress, hearts, app.Now);
+                Run(app, p, 0.1f);
+                return app;
+            }
+
+            void Buy(SkiaPainter p, DesignApp app) => Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
+
+            yield return new Fixture(640, "rooftop-home", "Home with Rooftop Romance's bubble (the owner's dinner for two) at the right under Lucky Mushrooms, the time left on it, opening the terrace", (p, data) =>
+            {
+                DesignApp app = App(data);
+                RunTo(app, p, 1.5f);
+                string picture = PainterBase.DecorPrefix + OwnerPictures.RooftopBubble;
+                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's dinner for two when the build carries it");
+                Box bubble = HomeScreen.BubbleBox(Home(p), app, "minigame:rooftop");
+                Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+                Expect(bubble.Width > 0f && bubble.Within(safe), "in the safe area");
+                Expect(bubble.Top > HomeScreen.BubbleBox(Home(p), app, "minigame:lucky").Bottom - 1f, "under Lucky Mushrooms");
+                Tap(p, bubble);
+                Run(app, p, 0.3f);
+                Expect(app.IsOpen(Overlay.MiniGameRooftop), "the bubble opens the terrace");
+                Expect(app.Back() && app.Overlays.Count == 0, "back to Home");
+                RunTo(app, p, 1.5f);
+            });
+
+            yield return new Fixture(641, "rooftop-empty", "The empty terrace: the owner's day scene across the screen, the logo, the pink bar with only the chapters' chests and Stage 0/19, the hearts' cream plaque beside it (5), the time left; the lanterns faint in their places and the pointing hand in its circle on the middle one with ♥1", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 0, RooftopRomanceGame.StartHearts);
+                RooftopRegions r = RooftopRomanceScreen.Regions(p);
+                Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+                Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Caption, r.Hearts, r.Again }.All(b => b.Within(safe)), "the page's parts in the safe area");
+                Expect(r.Hearts.Left > r.Bar.Right && Math.Abs(r.Hearts.CenterY - r.Bar.CenterY) < 1f, "the hearts' plaque beside the bar");
+                Expect((Math.Abs(r.Scene.Width - p.Width) < 1f || Math.Abs(r.Scene.Height - p.Height) < 1f) && Math.Abs(r.Scene.Bottom - p.Height) < 1f, "the scene as a whole across the screen's width (whole and as tall on a wider screen), on its bottom");
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Day) == p.HasSprite(RooftopRomanceScreen.Day), "the owner's day");
+                Expect(Shows(p, PlaytestText.F("minigame.stage", 0, RooftopPlan.LastStep)), "Stage 0/19");
+                Expect(p.Slots.Contains("ui.minigame.rooftop.marker") && Shows(p, "1"), "the hand where the lanterns go, one heart");
+                Expect(p.Slots.Contains("ui.minigame.rooftop.chest") && !p.Slots.Contains("ui.minigame.checkpoint"), "only chests on the bar");
+                Expect(!Shows(p, PlaytestText.T("minigame.rooftop.again")), "no button");
+                p.Slots.Clear();
+                Run(app, p, 0.4f);
+                Expect(p.Slots.Contains("ui.minigame.rooftop.sketch"), "the lanterns' sketch");
+                Expect(!p.Slots.Contains("ui.minigame.rooftop.shadow"), "nothing on the terrace yet");
+            });
+
+            yield return new Fixture(642, "rooftop-appear", "The piano appearing a tenth of a second after its purchase (from 0.80 about its foot, coming down, fading in) over its rug, the lanterns in place with their shadows; no hand while it appears, the price −2 dropping from the hearts' plaque", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 2, 6);
+                Buy(p, app);
+                Run(app, p, 0.04f);
+                Expect(app.Rooftop.Game.Progress == 3 && app.Rooftop.Game.Hearts == 4, "the piano bought for two hearts");
+                Expect(app.Rooftop.Busy(app.Now), "the purchase waits while it appears");
+                Buy(p, app);
+                p.Slots.Clear();
+                Run(app, p, 0.05f);
+                Expect(app.Rooftop.Game.Progress == 3, "a second tap while it appears does nothing (the owner's rule)");
+                Expect(p.Slots.Contains("ui.minigame.rooftop.shadow") && !p.Slots.Contains("ui.minigame.rooftop.sketch"), "the shadows, no sketch while it appears");
+                Expect(!p.Slots.Contains("ui.minigame.rooftop.marker"), "no hand while it appears");
+                Expect(RooftopRomanceLook.Appear(app.Rooftop.Since(3, app.Now)).Scale < 1f, "the piano still growing");
+            });
+
+            yield return new Fixture(643, "rooftop-chapter", "The rose arch closing the first chapter: the bar's first chest reached with its check, Chapter 1 complete!, the next step's little trees faint by the arch", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 4, 4);
+                Buy(p, app);
+                Run(app, p, RooftopRomanceLook.AppearSeconds + ProgressMotion.Seconds + 0.3f);
+                Expect(app.Rooftop.Game.Progress == 5 && RooftopPlan.ChaptersDone(5) == 1, "the arch closes the first chapter");
+                Expect(Shows(p, PlaytestText.F("minigame.rooftop.chapter", 1)), "Chapter 1 complete!");
+                Expect(Shows(p, PlaytestText.F("minigame.stage", 5, RooftopPlan.LastStep)), "Stage 5/19");
+            });
+
+            yield return new Fixture(644, "rooftop-linen", "The tablecloth fading in over the table (the owner's step 10: the table kept under it while it appears, hidden once it has)", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 9, 5);
+                string table = RooftopRomanceScreen.Picture("rooftop-table");
+                Buy(p, app);
+                Run(app, p, RooftopRomanceLook.AppearSeconds + 0.1f);
+                p.DrawnSprites.Clear();
+                Run(app, p, 0.1f);
+                Expect(!p.DrawnSprites.Contains(table), "the table gone once the linen is in");
+                app.Rooftop.Set(9, 5, app.Now);
+                Run(app, p, 0.1f);
+                Buy(p, app);
+                Run(app, p, 0.05f);
+                p.DrawnSprites.Clear();
+                Run(app, p, 0.2f);
+                Expect(app.Rooftop.Game.Progress == RooftopScene.LinenStep, "the linen bought");
+                Expect(p.DrawnSprites.Contains(table) == p.HasSprite(table), "the table under the linen while it appears");
+            });
+
+            yield return new Fixture(645, "rooftop-night", "Evening lights: the night fading in over the day under every object (the owner's 0.95 s: the garland, the moon and the windows come with it)", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 16, 5);
+                Buy(p, app);
+                Run(app, p, 0.05f);
+                Expect(app.Rooftop.Game.Progress == RooftopScene.NightStep && app.Rooftop.Busy(app.Now), "the night bought, appearing");
+                Run(app, p, 0.6f);
+                Expect(app.Rooftop.Busy(app.Now), "the purchase waits the night's 0.95 s");
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Night) == p.HasSprite(RooftopRomanceScreen.Night), "the owner's night");
+                Run(app, p, 0.3f);
+            });
+
+            yield return new Fixture(646, "rooftop-short", "Too few hearts for the big rug: its price dimmed by the hand, the plaque and the hand shaking, a green plus on the plaque, Win levels to earn hearts!", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 6, 1);
+                RooftopRegions r = RooftopRomanceScreen.Regions(p);
+                Tap(p, r.Hearts);
+                Run(app, p, 0.1f);
+                Expect(app.Rooftop.Game.Hearts == 1 + RooftopRomanceGame.TestHearts, "a tap on the short hearts gives ten (the prototype's test)");
+                app.Rooftop.Set(6, 1, app.Now);
+                Run(app, p, 0.1f);
+                Buy(p, app);
+                Run(app, p, 0.12f);
+                Expect(app.Rooftop.Game.Progress == 6 && app.Rooftop.ShortAt >= 0f, "nothing bought, the card shaking");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.empty")), "Win levels to earn hearts!");
+            });
+
+            yield return new Fixture(647, "rooftop-done", "The terrace done by night: the surprise on the table, The terrace is ready!, the grand chest reached, the prototype's cream Start over; opened again it shows at once as it was left", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 18, 5);
+                Buy(p, app);
+                Run(app, p, RooftopRomanceLook.AppearSeconds + ProgressMotion.Seconds + 0.6f);
+                Expect(app.Rooftop.Game.Finished, "the surprise finishes the terrace");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.ready")) && Shows(p, PlaytestText.T("minigame.rooftop.again")), "The terrace is ready!, Start over");
+                Expect(Shows(p, PlaytestText.F("minigame.stage", RooftopPlan.LastStep, RooftopPlan.LastStep)), "Stage 19/19");
+                DesignApp again = App(data);
+                Expect(again.Rooftop.Game.Progress == RooftopPlan.LastStep && again.Rooftop.BoughtAt < 0f, "the progress kept in the data folder, shown at once");
+            });
+
+            yield return new Fixture(648, "rooftop-explainer", "Rooftop Romance's explainer: the bar lit (every chapter opens a chest), the hand lit where the next piece goes (tap it to build), the hearts' plaque lit (win levels to earn hearts)", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 7, 8);
+                Tap(p, RooftopRomanceScreen.Regions(p).Info);
+                Run(app, p, 4.5f);
+                Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+            });
+
+            yield return new Fixture(649, "rooftop-stages", "The bar's stages popup over the terrace twelve steps in: the chapters' chests from the first at the bottom to the grand chest at the top, two claimed", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 12, 3);
+                app.OpenStages(MiniGameKind.Rooftop);
+                Run(app, p, 1.5f);
+                Expect(app.IsOpen(Overlay.MiniGameStages) && app.StagesGame == MiniGameKind.Rooftop, "the terrace's stages");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.title")), "its title on the sign");
+                Expect(RooftopRomanceScreen.Reached(app.Rooftop) == 2, "two chests reached");
+            });
+        }
+
+        /// <summary>
+        /// The whole assembly's video (<c>--rooftop-motion</c>): the empty terrace, then every step bought in turn as each one's
+        /// objects land (the night's longer), to the surprise, as half-size PNG frames at 30 a second into <paramref name="folder"/>.
+        /// </summary>
+        public static void RooftopMotionVideo(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "rooftop-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            CloseAll(app);
+            app.OpenRooftop();
+            app.Rooftop.Set(0, RooftopPlan.Total, app.Now);
+            int n = 0;
+            void Shoot(float seconds)
+            {
+                for (float t = 0f; t < seconds; t += Frame)
+                {
+                    Run(app, p, Frame);
+                    using SKImage image = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(image);
+                    using SKBitmap half = full.Resize(new SKImageInfo(540, 1170), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            Shoot(1.2f);
+            for (int step = 1; step <= RooftopPlan.LastStep; step++)
+            {
+                Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
+                Shoot(step == RooftopScene.NightStep ? 1.6f : RooftopPlan.Closes(step) ? 1.8f : 0.9f);
+            }
+
+            Shoot(2f);
+        }
+    }
+}
