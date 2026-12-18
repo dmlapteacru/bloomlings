@@ -415,7 +415,7 @@ processed take. None has a front picture yet: their badges and cards show their 
 
 ## The profile's animated frames (the owner's pictures of 2026-12-18)
 
-Two profile frames the owner sent with their animation notes ("animated avatars; add them to the game and to the profile to
+Four profile frames (two, then two more) the owner sent with their animation notes ("animated avatars; add them to the game and to the profile to
 choose; animate the frames separately, with our own means"): the originals and notes stay in `tools/profile-motion/source/`
 (source data, never APK assets), and `python3 -I tools/profile-motion/prepare.py` writes them as PNG with their faintest
 alpha (≤ 3 of 255) cleared (record `tools/profile-motion/motion.json`). The game moves their parts itself, after the notes
@@ -425,6 +425,8 @@ alpha (≤ 3 of 255) cleared (record `tools/profile-motion/motion.json`). The ga
 |---|---|---|---|---|
 | `frame-royal-hearts.png` | Royal Hearts: a rounded square of gold and pink hearts, a crown on its top | `royal-hearts.webp` 1254 × 1254 `6f024ad8252775bb0f46ac19d536ecb07276adb661a95209ed4d1613f78dbb12` | 1254 × 1254 | `8d09daf241cbbd50b22985e4f9a79719fe18c0c961c127f680504b75f8eab168` |
 | `frame-egg-trail.png` | Bunny Trail: a rounded square of painted eggs and spring flowers, bunny ears over its top | `egg-trail.webp` 1254 × 1254 `b15d408ec738e2bf9f791e1126f259be6198e0c953a73c3814d5346d8e100c3f` | 1254 × 1254 | `cc1c7641fbcba0a94a66e1d794c9f67f0cc179c569ba4083acc141164f9e94ae` |
+| `frame-earth-day.png` | Morning Dew (the owner's Earth Day frame): a wooden frame with a vine, leaves, a daisy and a ladybird | `earth-day.png` 1254 × 1254 `9cb5f05c839b07afec281099b62bc88037b2fc082db02345415e25d55a8e3a10` | 1254 × 1254 | `6701143c8ddab2c3e5018bc958b6a1ba970359ae429376016686f60961e8c27e` |
+| `frame-march-8.png` | Spring Breeze (the owner's March 8 frame): a lilac frame in a copper rim with a pink bow, tulips and a daisy | `march-8.png` 1254 × 1254 `f8602ddb1225773d36c9432aa466ed290fa211700671d75cbf3b963a2d9fa7f9` | 1254 × 1254 | `f9a92683a72a6468199a030110c0d059b5e80a944dec52f51ac2cb13a55a8055` |
 
 The four animated avatars the owner sent with them (Kling videos, 640 × 640, 24 frames a second, 73 frames) are cut by the
 same script: the loop closed by morphing its last 8 frames into its first (the last frame dropped, 72 left, 3 s), each frame
@@ -434,3 +436,9 @@ the still `client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/<id>.jpg`: `bl
 `2c53aab7a14b614fc8ec0eea084d30cd4108464ee09de1e9e17aff3b3db432f5`, `sprig_heart_king_motion.mp4`
 `d27ab99c206dac58a99868d9c6aa4164e01e056339694387c2cacb3b978a1872` and `twig_egg_detective_motion.mp4`
 `15db02ecb8c059ee53c6871869c282c502784140817c6cb3a7e57ae3e970f36a`.
+
+The owner's second pair of that day (the frames sent as PNG with their notes `Earth_Day_Frame.md` and `March_8_Frame.md`, each
+moving one particle the game draws: Morning Dew's dew drop and Spring Breeze's petal, 8 s loops) came with two more avatar
+loops of the same kind, cut the same way (`prepare.py --only`): `drop_earth_sprout_motion.mp4`
+`319d4d047de28a85eb4c1801daea8dcf2a6e0629b531c88d1b3c2cc621134401` (Drop in a straw hat holding a sprout) and
+`sprig_bouquet_motion.mp4` `5ef107b99d814caea1121b81fbad903a634d03439714eee99f36fb7927d65ce4` (Sprig with a bouquet).

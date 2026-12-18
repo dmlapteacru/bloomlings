@@ -35,6 +35,149 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void MorningDew_AndSpringBreeze_AreFreeCatalogFrames_WithTheNotesGeometry()
+        {
+            Assert.That(ProfileFrameMotion.Of("earth_day"), Is.SameAs(ProfileFrameMotion.MorningDew));
+            Assert.That(ProfileFrameMotion.Of("march_8"), Is.SameAs(ProfileFrameMotion.SpringBreeze));
+            Assert.That(CosmeticCatalog.Shapes[CosmeticKind.Frame], Does.Contain("earth_day").And.Contain("march_8"));
+            Assert.That(ProfileFrameMotion.All, Is.EqualTo(new[] { ProfileFrameMotion.RoyalHearts, ProfileFrameMotion.EggTrail, ProfileFrameMotion.MorningDew, ProfileFrameMotion.SpringBreeze }));
+
+            OwnerFrame dew = ProfileFrameMotion.MorningDew, breeze = ProfileFrameMotion.SpringBreeze;
+            Assert.That((dew.SquareX, dew.SquareY, dew.SquareSide), Is.EqualTo((181f, 223f, 837f)));
+            Assert.That((dew.ClipWidth, dew.ClipHeight, dew.ClipRadius, dew.LoopSeconds), Is.EqualTo((837f, 837f, 147f, 8f)));
+            Assert.That((breeze.SquareX, breeze.SquareY, breeze.SquareSide), Is.EqualTo((219f, 234f, 790f)));
+            Assert.That((breeze.ClipWidth, breeze.ClipHeight, breeze.ClipRadius, breeze.LoopSeconds), Is.EqualTo((790f, 790f, 145f, 8f)));
+            Assert.That(dew.Particle, Is.SameAs(ProfileFrameMotion.Dew));
+            Assert.That(breeze.Particle, Is.SameAs(ProfileFrameMotion.Petal));
+            Assert.That(ProfileFrameMotion.RoyalHearts.Particle, Is.Null);
+        }
+
+        [Test]
+        public void MorningDew_SwellsRunsAndFalls_ThenRests()
+        {
+            FrameParticle dew = ProfileFrameMotion.Dew;
+            float Loop(float seconds) => ProfileFrameMotion.Time(ProfileFrameMotion.MorningDew, seconds);
+
+            // The notes' check table.
+            Assert.That(ProfileFrameMotion.ParticleAt(dew, 0f), Is.Null, "0–0.6 s: hidden");
+            Assert.That(ProfileFrameMotion.ParticleAt(dew, 0.59f), Is.Null);
+            FrameParticleState onLeaf = ProfileFrameMotion.ParticleAt(dew, 1.5f)!.Value;
+            AssertAt(onLeaf, 156f, 193f, 0f, 1f, 0.95f, "on the leaf");
+            FrameParticleState tip = ProfileFrameMotion.ParticleAt(dew, 2.35f)!.Value;
+            AssertAt(tip, 121f, 251f, 0f, 0.96f, 0.93f, "at the leaf's tip");
+            FrameParticleState falling = ProfileFrameMotion.ParticleAt(dew, 2.85f)!.Value;
+            AssertAt(falling, 110f, 414f, 0f, 0.78f, 0.65f, "falling");
+            Assert.That(ProfileFrameMotion.ParticleAt(dew, 3f)!.Value.Opacity, Is.EqualTo(0f).Within(1e-5f), "gone at the vine");
+            Assert.That(ProfileFrameMotion.ParticleAt(dew, 3.01f), Is.Null, "3–8 s: a rest");
+            Assert.That(ProfileFrameMotion.ParticleAt(dew, Loop(7.99f)), Is.Null);
+            Assert.That(ProfileFrameMotion.ParticleAt(dew, Loop(8.01f)), Is.Null, "no flash across 8 s: the last key never joins the first");
+
+            // Position and turn linear, scale and opacity by smoothstep: half way from 0.6 s to 1.5 s.
+            FrameParticleState half = ProfileFrameMotion.ParticleAt(dew, 1.05f)!.Value;
+            Assert.That(half.X, Is.EqualTo((181f + 156f) / 2f).Within(0.01f));
+            Assert.That(half.Y, Is.EqualTo((152f + 193f) / 2f).Within(0.01f));
+            Assert.That(half.Scale, Is.EqualTo(0.5f).Within(0.001f));
+            FrameParticleState quarter = ProfileFrameMotion.ParticleAt(dew, 0.6f + (0.9f * 0.25f))!.Value;
+            Assert.That(quarter.Scale, Is.EqualTo(0.25f * 0.25f * (3f - 0.5f)).Within(0.001f), "smoothstep");
+            Assert.That(quarter.X, Is.EqualTo(181f + ((156f - 181f) * 0.25f)).Within(0.01f), "linear");
+
+            // Never rotated, never over the portrait's middle (the eyes).
+            for (float t = 0.6f; t <= 3f; t += 0.01f)
+            {
+                FrameParticleState s = ProfileFrameMotion.ParticleAt(dew, t)!.Value;
+                Assert.That(s.Angle, Is.EqualTo(0f));
+                Assert.That(s.X, Is.LessThan(181f + (837f * 0.2f)), "on the frame's left side, clear of the face");
+            }
+        }
+
+        [Test]
+        public void SpringBreeze_SpinsAlongTheEdges_ThenRests()
+        {
+            FrameParticle petal = ProfileFrameMotion.Petal;
+            Assert.That(ProfileFrameMotion.ParticleAt(petal, 0.44f), Is.Null, "0–0.45 s: hidden");
+            FrameParticleState bow = ProfileFrameMotion.ParticleAt(petal, 0.9f)!.Value;
+            AssertAt(bow, 420f, 148f, 70f, 1f, 0.95f, "right of the bow");
+            FrameParticleState top = ProfileFrameMotion.ParticleAt(petal, 2.8f)!.Value;
+            AssertAt(top, 855f, 162f, 278f, 0.82f, 0.87f, "on the top edge");
+            FrameParticleState right = ProfileFrameMotion.ParticleAt(petal, 4f)!.Value;
+            AssertAt(right, 1086f, 338f, 398f, 0.96f, 0.9f, "on the right edge, the turn not wrapped");
+            Assert.That(ProfileFrameMotion.ParticleAt(petal, 5.3f)!.Value.Opacity, Is.EqualTo(0f).Within(1e-5f), "gone over the tulips");
+            Assert.That(ProfileFrameMotion.ParticleAt(petal, 5.31f), Is.Null, "5.3–8 s: a rest");
+
+            // Its turn grows linearly between keys: half way from 1.5 s (137°) to 2.1 s (215°).
+            FrameParticleState mid = ProfileFrameMotion.ParticleAt(petal, 1.8f)!.Value;
+            Assert.That(mid.Angle, Is.EqualTo((137f + 215f) / 2f).Within(0.01f));
+
+            // It keeps to the frame's band: above the portrait's top or right of its right side.
+            OwnerFrame breeze = ProfileFrameMotion.SpringBreeze;
+            for (float t = 0.45f; t <= 5.3f; t += 0.01f)
+            {
+                FrameParticleState s = ProfileFrameMotion.ParticleAt(petal, t)!.Value;
+                bool onTop = s.Y < breeze.SquareY + 10f, onRight = s.X > breeze.SquareX + breeze.SquareSide - 10f;
+                Assert.That(onTop || onRight, Is.True, "at " + t + " s the petal is on the frame, not the face");
+            }
+        }
+
+        private static void AssertAt(FrameParticleState s, float x, float y, float angle, float scale, float opacity, string what)
+        {
+            Assert.That(s.X, Is.EqualTo(x).Within(0.01f), what);
+            Assert.That(s.Y, Is.EqualTo(y).Within(0.01f), what);
+            Assert.That(s.Angle, Is.EqualTo(angle).Within(0.01f), what);
+            Assert.That(s.Scale, Is.EqualTo(scale).Within(0.001f), what);
+            Assert.That(s.Opacity, Is.EqualTo(opacity).Within(0.001f), what);
+        }
+
+        [Test]
+        public void TheParticles_AreTheNotesShapes_InTheirGradient()
+        {
+            // The two-circle gradient: the light middle near (−8, −10), the colour at 62 %, the deep edge from radius 34.
+            Assert.That(ProfileFrameMotion.GradientAt(-8f, -10f), Is.EqualTo(0f).Within(0.001f));
+            Assert.That(ProfileFrameMotion.GradientAt(34f, 0f), Is.EqualTo(1f).Within(0.001f));
+            Assert.That(ProfileFrameMotion.GradientAt(60f, 0f), Is.EqualTo(1f), "held beyond the last stop");
+            float mid = ProfileFrameMotion.GradientAt(0f, 0f);
+            Assert.That(mid, Is.GreaterThan(0.2f).And.LessThan(0.6f));
+
+            FrameParticle dew = ProfileFrameMotion.Dew, petal = ProfileFrameMotion.Petal;
+            Assert.That(ProfileFrameMotion.GradientColour(dew, 0f), Is.EqualTo(Rgba.FromHex("#FFF9EE")));
+            Assert.That(ProfileFrameMotion.GradientColour(dew, 0.62f), Is.EqualTo(Rgba.FromHex("#53CBF4")));
+            Assert.That(ProfileFrameMotion.GradientColour(dew, 1f), Is.EqualTo(Rgba.FromHex("#1693CA")));
+            Assert.That(ProfileFrameMotion.GradientColour(petal, 0.62f), Is.EqualTo(Rgba.FromHex("#FF75A6")));
+            Assert.That(ProfileFrameMotion.GradientColour(petal, 1f), Is.EqualTo(Rgba.FromHex("#DF3976")));
+
+            // The dew is the ellipse 42 × 50; the petal the two cubics from (0, 39) to (0, −30).
+            Assert.That(ProfileFrameMotion.InsideParticle(dew, 20f, 0f), Is.True);
+            Assert.That(ProfileFrameMotion.InsideParticle(dew, 22f, 0f), Is.False);
+            Assert.That(ProfileFrameMotion.InsideParticle(dew, 0f, 24f), Is.True);
+            Assert.That(ProfileFrameMotion.InsideParticle(dew, 0f, 26f), Is.False);
+            Assert.That(ProfileFrameMotion.InsideParticle(petal, 0f, 38f), Is.True);
+            Assert.That(ProfileFrameMotion.InsideParticle(petal, 0f, 40f), Is.False);
+            Assert.That(ProfileFrameMotion.InsideParticle(petal, 0f, -29f), Is.True);
+            Assert.That(ProfileFrameMotion.InsideParticle(petal, 0f, -34f), Is.False, "the notch at the top between the two lobes");
+            Assert.That(ProfileFrameMotion.InsideParticle(petal, -20f, -20f), Is.True);
+            Assert.That(ProfileFrameMotion.InsideParticle(petal, 27f, 0f), Is.False);
+            for (float y = -40f; y <= 40f; y += 1f)
+            {
+                for (float x = -30f; x <= 30f; x += 1f)
+                {
+                    if (ProfileFrameMotion.InsideParticle(petal, x, y))
+                    {
+                        Assert.That(Math.Abs(x) < petal.HalfWidth && Math.Abs(y) < petal.HalfHeight, Is.True, "inside its picture");
+                    }
+                }
+            }
+
+            // The pictures: opaque inside, clear at the corners, the light middle up and left of the deep rim.
+            byte[] drop = ProfileFrameMotion.ParticlePicture(dew, 45, 53);
+            Assert.That(drop[((26 * 45) + 22) * 4 + 3], Is.EqualTo(255));
+            Assert.That(drop[3], Is.EqualTo(0));
+            int light = ((16 * 45) + 14) * 4, rim = ((26 * 45) + 42) * 4;
+            Assert.That(drop[light] + drop[light + 1] + drop[light + 2], Is.GreaterThan(drop[rim] + drop[rim + 1] + drop[rim + 2]));
+            byte[] leaf = ProfileFrameMotion.ParticlePicture(petal, 54, 82);
+            Assert.That(leaf[((60 * 54) + 27) * 4 + 3], Is.EqualTo(255));
+            Assert.That(leaf[3], Is.EqualTo(0));
+        }
+
+        [Test]
         public void RoyalHearts_ShinesOnce_GlowsTwice_AndSparklesInTurn()
         {
             OwnerFrame royal = ProfileFrameMotion.RoyalHearts;

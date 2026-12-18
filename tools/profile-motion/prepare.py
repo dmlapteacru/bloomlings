@@ -13,7 +13,7 @@ Frames: the owner's two frame pictures (1254 × 1254 RGBA, the canvas the owner'
 as client/Assets/Bloomlings/Art/Decor/Resources/Decor/frame-<name>.png, the stray haze of alpha 3 or less cleared. Their
 motion is drawn by the game (the kit's ProfileFrameMotion), not baked.
 
-Run: python3 tools/profile-motion/prepare.py   (needs ffmpeg, numpy, opencv-python-headless and Pillow)
+Run: python3 tools/profile-motion/prepare.py [--only id,name,...]   (needs ffmpeg, numpy, opencv-python-headless and Pillow)
 """
 import hashlib
 import json
@@ -96,14 +96,21 @@ def frame(item, report):
 
 
 def main():
+    # --only a,b: just these avatars (by id) and frames (by name), the report keeping the others' entries.
+    only = None
+    if '--only' in sys.argv:
+        only = set(sys.argv[sys.argv.index('--only') + 1].split(','))
     config = json.loads(CONFIG.read_text())
-    report = {'avatars': {}, 'frames': {}}
+    path = HERE / 'report.json'
+    report = json.loads(path.read_text()) if only and path.exists() else {'avatars': {}, 'frames': {}}
     preprocess.KEY[0] = np.zeros(3, np.float32)
     for item in config['frames']:
-        frame(item, report['frames'])
+        if only is None or item['name'] in only:
+            frame(item, report['frames'])
     for item in config['avatars']:
-        avatar(item, report['avatars'])
-    (HERE / 'report.json').write_text(json.dumps(report, indent=1) + '\n')
+        if only is None or item['id'] in only:
+            avatar(item, report['avatars'])
+    path.write_text(json.dumps(report, indent=1) + '\n')
 
 
 if __name__ == '__main__':

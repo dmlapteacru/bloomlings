@@ -154,25 +154,71 @@ namespace Bloomlings.Playtest.Preview
                 RunToTurn(app, p, egg, 0.8f);
                 Expect(p.DrawnSprites.Contains(Frame(egg, p)), "playing again by itself, 5 s after the last start");
             });
+
+            yield return new Fixture(577, "profile-motion-dew", "The profile page: Drop with his sprout in Morning Dew at 2.35 s of its loop, the dew drop at the top left leaf's tip, about to fall to the vine", (p, data) =>
+            {
+                DesignApp app = App(data, "avatar.drop_earth_sprout_motion", "frame.earth_day");
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                RunToLoop(app, p, 8f, 2.35f);
+                Expect(p.Slots.Contains("cosmetic.frame.earth_day") && p.DrawnSprites.Contains(PainterBase.DecorPrefix + "frame-earth-day"), "the owner's frame");
+                Expect(ProfileFrameMotion.ParticleAt(ProfileFrameMotion.Dew, ProfileFrameMotion.Time(ProfileFrameMotion.MorningDew, p.Now)) is FrameParticleState d && d.X < 140f && d.Opacity > 0.9f, "the drop at the leaf's tip");
+                Expect(app.NeedsFrames && app.Calm, "the page keeps drawing, at the calm rate, with no tap");
+            });
+
+            yield return new Fixture(578, "profile-motion-petal", "The profile page: Sprig with his bouquet in Spring Breeze at 2.8 s of its loop, the petal spinning along the top edge", (p, data) =>
+            {
+                DesignApp app = App(data, "avatar.sprig_bouquet_motion", "frame.march_8");
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                RunToLoop(app, p, 8f, 2.8f);
+                Expect(p.Slots.Contains("cosmetic.frame.march_8") && p.DrawnSprites.Contains(PainterBase.DecorPrefix + "frame-march-8"), "the owner's frame");
+                Expect(ProfileFrameMotion.ParticleAt(ProfileFrameMotion.Petal, ProfileFrameMotion.Time(ProfileFrameMotion.SpringBreeze, p.Now)) is FrameParticleState s && s.Y < 234f && s.Opacity > 0.8f, "the petal on the top edge");
+            });
+
+            yield return new Fixture(579, "profile-motion-frames-2", "The edit card's Frame tab scrolled to its end: Royal Hearts, Bunny Trail, Morning Dew and Spring Breeze, each moving on the avatar; Spring Breeze picked", (p, data) =>
+            {
+                DesignApp app = App(data, "avatar.drop_earth_sprout_motion", null);
+                Run(app, p, 0.1f);
+                app.OpenProfile();
+                Run(app, p, 0.1f);
+                app.OpenProfileEdit(ProfileTab.Frame);
+                Run(app, p, 0.3f);
+                List<string> owned = app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Select(i => i.Id).ToList();
+                int breeze = owned.IndexOf("frame.march_8");
+                Expect(owned.IndexOf("frame.earth_day") == 7 && breeze == 8, "after the drawn five and the first two of the owner's");
+                PickProfileCell(app, p, breeze, frames: true);
+                RunToLoop(app, p, 8f, 1.5f);
+                Expect(app.ProfileEditor.FrameId == "frame.march_8", "Spring Breeze picked");
+                Expect(p.Slots.Contains("cosmetic.frame.march_8") && p.Slots.Contains("cosmetic.frame.earth_day"), "both on their cards and Spring Breeze on the preview");
+            });
+
         }
 
         /// <summary>
-        /// A check sheet of both frames at 600 px (<c>--frame-sheet</c>): each at the moments the owner's notes list to compare
-        /// (Royal Hearts 0, 0.65, 1.46, 3.42, 4.5, 5.32 s; Bunny Trail 0.53, 0.8, 1.32, 2.43, 3.3, 4.82 s), with an avatar.
+        /// A check sheet of the owner's frames at 600 px (<c>--frame-sheet</c>), each at the moments his notes list to compare
+        /// (Royal Hearts 0, 0.65, 1.46, 3.42, 4.5, 5.32 s; Bunny Trail 0.53, 0.8, 1.32, 2.43, 3.3, 4.82 s; Morning Dew 0.3, 1.5,
+        /// 2, 2.35, 2.85, 2.97 s; Spring Breeze 0.9, 1.5, 2.8, 3.4, 4, 4.6 s), with an avatar.
         /// </summary>
         public static void FrameSheet(string path)
         {
             const int Cell = 600;
-            float[] royal = { 0f, 0.65f, 1.46f, 3.42f, 4.5f, 5.32f };
-            float[] egg = { 0.53f, 0.8f, 1.32f, 2.43f, 3.3f, 4.82f };
-            using var p = new SkiaPainter(Cell * 6, (Cell * 2) + 120, new Insets(0, 0));
-            p.BeginFrame();
-            p.FillRect(new Box(0f, 0f, Cell * 6, (Cell * 2) + 120), global::Bloomlings.Client.UI.Design.DesignTokens.Colors.CreamTop);
-            for (int row = 0; row < 2; row++)
+            var rows = new (OwnerFrame Frame, string Avatar, float[] Times)[]
             {
-                OwnerFrame frame = row == 0 ? ProfileFrameMotion.RoyalHearts : ProfileFrameMotion.EggTrail;
-                AvatarItem avatar = AvatarCatalog.Get(row == 0 ? "avatar.sprig_heart_king_motion" : "avatar.twig_egg_detective_motion")!;
-                float[] times = row == 0 ? royal : egg;
+                (ProfileFrameMotion.RoyalHearts, "avatar.sprig_heart_king_motion", new[] { 0f, 0.65f, 1.46f, 3.42f, 4.5f, 5.32f }),
+                (ProfileFrameMotion.EggTrail, "avatar.twig_egg_detective_motion", new[] { 0.53f, 0.8f, 1.32f, 2.43f, 3.3f, 4.82f }),
+                (ProfileFrameMotion.MorningDew, "avatar.drop_earth_sprout_motion", new[] { 0.3f, 1.5f, 2f, 2.35f, 2.85f, 2.97f }),
+                (ProfileFrameMotion.SpringBreeze, "avatar.sprig_bouquet_motion", new[] { 0.9f, 1.5f, 2.8f, 3.4f, 4f, 4.6f }),
+            };
+            int height = (Cell * rows.Length) + 120;
+            using var p = new SkiaPainter(Cell * 6, height, new Insets(0, 0));
+            p.BeginFrame();
+            p.FillRect(new Box(0f, 0f, Cell * 6, height), global::Bloomlings.Client.UI.Design.DesignTokens.Colors.CreamTop);
+            for (int row = 0; row < rows.Length; row++)
+            {
+                OwnerFrame frame = rows[row].Frame;
+                AvatarItem avatar = AvatarCatalog.Get(rows[row].Avatar)!;
+                float[] times = rows[row].Times;
                 for (int i = 0; i < times.Length; i++)
                 {
                     var canvas = new Box(i * Cell, 60f + (row * Cell), (i + 1) * Cell, 60f + ((row + 1) * Cell));
@@ -190,7 +236,8 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// The profile page on video (<c>--profile-motion</c>, 19.5×9 at 30 frames a second, written at half size): Sprig the
-        /// heart king in Royal Hearts for its 6 s loop, then Twig the egg detective in Bunny Trail for its 8 s.
+        /// heart king in Royal Hearts for its 6 s loop, Twig the egg detective in Bunny Trail for its 8 s, Drop with his sprout in
+        /// Morning Dew and Sprig with his bouquet in Spring Breeze for 8 s each.
         /// </summary>
         public static void ProfileMotionVideo(ContentSet content, string folder)
         {
@@ -201,7 +248,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             int n = 0;
-            foreach ((string avatar, string frame, float seconds) in new[] { ("avatar.sprig_heart_king_motion", "frame.royal_hearts", 6f), ("avatar.twig_egg_detective_motion", "frame.egg_trail", 8f) })
+            foreach ((string avatar, string frame, float seconds) in new[] { ("avatar.sprig_heart_king_motion", "frame.royal_hearts", 6f), ("avatar.twig_egg_detective_motion", "frame.egg_trail", 8f), ("avatar.drop_earth_sprout_motion", "frame.earth_day", 8f), ("avatar.sprig_bouquet_motion", "frame.march_8", 8f) })
             {
                 string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "profile-motion");
                 if (Directory.Exists(data))

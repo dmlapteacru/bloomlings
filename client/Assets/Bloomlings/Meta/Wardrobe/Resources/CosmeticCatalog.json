@@ -58,6 +58,22 @@
       "free": true
     },
     {
+      "id": "frame.earth_day",
+      "kind": "frame",
+      "name": "Morning Dew",
+      "shape": "earth_day",
+      "tint": "#C98A4B",
+      "free": true
+    },
+    {
+      "id": "frame.march_8",
+      "kind": "frame",
+      "name": "Spring Breeze",
+      "shape": "march_8",
+      "tint": "#B88BE6",
+      "free": true
+    },
+    {
       "id": "frame.daisy",
       "kind": "frame",
       "name": "Daisy Frame",

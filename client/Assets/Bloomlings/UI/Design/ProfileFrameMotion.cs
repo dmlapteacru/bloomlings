@@ -11,8 +11,9 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public sealed class OwnerFrame
     {
-        public OwnerFrame(string shape, string picture, float squareX, float squareY, float squareSide, float clipX, float clipY, float clipWidth, float clipHeight, float clipRadius, float loopSeconds)
+        public OwnerFrame(string shape, string picture, float squareX, float squareY, float squareSide, float clipX, float clipY, float clipWidth, float clipHeight, float clipRadius, float loopSeconds, FrameParticle? particle = null)
         {
+            Particle = particle;
             Shape = shape;
             Picture = picture;
             SquareX = squareX;
@@ -46,6 +47,65 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The motion's loop in seconds, from the interface's clock.</summary>
         public float LoopSeconds { get; }
+
+        /// <summary>Its one keyed particle over the picture (Morning Dew's drop, Spring Breeze's petal), or null.</summary>
+        public FrameParticle? Particle { get; }
+    }
+
+    /// <summary>The shape of a frame's particle, drawn by the game: an ellipse (dew) or two cubic curves (a petal).</summary>
+    public enum FrameParticleShape
+    {
+        Dew,
+        Petal,
+    }
+
+    /// <summary>
+    /// A frame's one procedural particle (the owner's notes of 2026-12-18, <c>Earth_Day_Frame.md</c>, <c>March_8_Frame.md</c>):
+    /// its shape, its keys (rows of six: seconds, x, y, clockwise degrees, scale, opacity; x and y its centre in the picture's
+    /// pixels), the half sides of its picture about its centre at scale 1, and the colours of its radial gradient (the light
+    /// middle at 0, <see cref="Colour"/> at 62 %, <see cref="Deep"/> at the edge and beyond).
+    /// </summary>
+    public sealed class FrameParticle
+    {
+        public FrameParticle(FrameParticleShape shape, float[] keys, float halfWidth, float halfHeight, Rgba colour, Rgba deep)
+        {
+            Shape = shape;
+            Keys = keys;
+            HalfWidth = halfWidth;
+            HalfHeight = halfHeight;
+            Colour = colour;
+            Deep = deep;
+        }
+
+        public FrameParticleShape Shape { get; }
+        public float[] Keys { get; }
+        public float HalfWidth { get; }
+        public float HalfHeight { get; }
+        public Rgba Light => DesignTokens.Colors.FrameParticleLight;
+        public Rgba Colour { get; }
+        public Rgba Deep { get; }
+
+        /// <summary>The picture's cache key (one picture a shape, turned, scaled and faded where it is drawn).</summary>
+        public string PictureKey => "frame.particle." + (Shape == FrameParticleShape.Dew ? "dew" : "petal");
+    }
+
+    /// <summary>A frame's particle at a moment: its centre in the picture's pixels, its turn (clockwise degrees), scale and opacity.</summary>
+    public readonly struct FrameParticleState
+    {
+        public FrameParticleState(float x, float y, float angle, float scale, float opacity)
+        {
+            X = x;
+            Y = y;
+            Angle = angle;
+            Scale = scale;
+            Opacity = opacity;
+        }
+
+        public float X { get; }
+        public float Y { get; }
+        public float Angle { get; }
+        public float Scale { get; }
+        public float Opacity { get; }
     }
 
     /// <summary>A sparkle of Royal Hearts at a moment: its centre in the picture's pixels and its strength (scale and opacity), 0–1.</summary>
@@ -83,9 +143,10 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The owner's two animated profile frames of 2026-12-18 ("animate the frames separately, ourselves"), after his notes
-    /// (<c>Royal_Hearts_Animation.md</c>, <c>Egg_Trail_Animation.md</c>): one still picture each, the motion drawn over it
-    /// from the interface's clock (never the level's), the portrait under it independent of it.
+    /// The owner's animated profile frames of 2026-12-18 ("animate the frames separately, ourselves"), after his notes
+    /// (<c>Royal_Hearts_Animation.md</c>, <c>Egg_Trail_Animation.md</c>, then <c>Earth_Day_Frame.md</c>, <c>March_8_Frame.md</c>):
+    /// one still picture each, the motion drawn over it from the interface's clock (never the level's), the portrait under it
+    /// independent of it.
     /// <list type="bullet">
     /// <item><description>Royal Hearts, a 6 s loop: a diagonal shine sweeps the rim once (<see cref="ShineX"/>,
     /// <see cref="ShineAlpha"/>), the crown's ruby glows twice (<see cref="GlowPulse"/>), three stones sparkle in turn
@@ -93,6 +154,8 @@ namespace Bloomlings.Client.UI.Design
     /// <item><description>Egg Trail, an 8 s loop: the bunny's ears twitch (<see cref="EarOffset"/>, the top of the ears'
     /// box moving sideways, <see cref="EarWeight"/>), then ten paw prints run along the top and the right edge to the eggs
     /// (<see cref="Paws"/>).</description></item>
+    /// <item><description>Morning Dew and Spring Breeze, 8 s loops: one keyed particle each over the still frame, a dew drop
+    /// and a petal (<see cref="FrameParticle"/>, <see cref="ParticleAt"/>, <see cref="ParticlePicture"/>).</description></item>
     /// </list>
     /// Positions are in the picture's own pixels (<see cref="Canvas"/>); <see cref="CanvasBox"/> lays the picture so its
     /// portrait square is the avatar's. The rasters (<see cref="ShineOverlay"/>, <see cref="GlowOverlay"/>,
@@ -107,14 +170,60 @@ namespace Bloomlings.Client.UI.Design
 
         public static readonly OwnerFrame EggTrail = new OwnerFrame("egg_trail", "frame-egg-trail", 173f, 252f, 878f, 168f, 247f, 890f, 866f, 118f, 8f);
 
-        /// <summary>Both, in the edit card's order.</summary>
-        public static IReadOnlyList<OwnerFrame> All { get; } = new[] { RoyalHearts, EggTrail };
+        /// <summary>Morning Dew's drop (Earth Day): an ellipse of radii 21 × 25 that swells on the top left leaf (0.6–1.5 s), runs to its tip and falls to the vine, gone at 3 s; then a rest to 8 s.</summary>
+        public static readonly FrameParticle Dew = new FrameParticle(
+            FrameParticleShape.Dew,
+            new[]
+            {
+                0.6f, 181f, 152f, 0f, 0f, 0f,
+                1.5f, 156f, 193f, 0f, 1f, 0.95f,
+                2f, 143f, 214f, 0f, 1f, 0.95f,
+                2.35f, 121f, 251f, 0f, 0.96f, 0.93f,
+                2.55f, 114f, 290f, 0f, 0.89f, 0.85f,
+                2.85f, 110f, 414f, 0f, 0.78f, 0.65f,
+                3f, 109f, 504f, 0f, 0.2f, 0f,
+            },
+            DewRadiusX + 1.5f,
+            DewRadiusY + 1.5f,
+            C.FrameDew,
+            C.FrameDewDeep);
+
+        /// <summary>Spring Breeze's petal (March 8): it leaves the bow at 0.45 s, spins along the top edge and drifts down the right to the tulips, gone at 5.3 s; then a rest to 8 s.</summary>
+        public static readonly FrameParticle Petal = new FrameParticle(
+            FrameParticleShape.Petal,
+            new[]
+            {
+                0.45f, 328f, 165f, 35f, 0.35f, 0f,
+                0.9f, 420f, 148f, 70f, 1f, 0.95f,
+                1.5f, 559f, 162f, 137f, 0.92f, 0.9f,
+                2.1f, 677f, 141f, 215f, 1f, 0.94f,
+                2.8f, 855f, 162f, 278f, 0.82f, 0.87f,
+                3.4f, 1001f, 203f, 333f, 1f, 0.9f,
+                4f, 1086f, 338f, 398f, 0.96f, 0.9f,
+                4.6f, 1063f, 501f, 468f, 0.83f, 0.8f,
+                5.3f, 1100f, 731f, 560f, 0.3f, 0f,
+            },
+            27f,
+            41f,
+            C.FramePetal,
+            C.FramePetalDeep);
+
+        /// <summary>Morning Dew (the owner's Earth Day frame): wood, a vine, a daisy and a ladybird, with its dew drop.</summary>
+        public static readonly OwnerFrame MorningDew = new OwnerFrame("earth_day", "frame-earth-day", 181f, 223f, 837f, 181f, 223f, 837f, 837f, 147f, 8f, Dew);
+
+        /// <summary>Spring Breeze (the owner's March 8 frame): lilac in a copper rim, a pink bow and tulips, with its petal.</summary>
+        public static readonly OwnerFrame SpringBreeze = new OwnerFrame("march_8", "frame-march-8", 219f, 234f, 790f, 219f, 234f, 790f, 790f, 145f, 8f, Petal);
+
+        /// <summary>All four, in the edit card's order.</summary>
+        public static IReadOnlyList<OwnerFrame> All { get; } = new[] { RoyalHearts, EggTrail, MorningDew, SpringBreeze };
 
         /// <summary>The owner's frame of a catalog shape, or null.</summary>
         public static OwnerFrame? Of(string? shape) => shape switch
         {
             "royal_hearts" => RoyalHearts,
             "egg_trail" => EggTrail,
+            "earth_day" => MorningDew,
+            "march_8" => SpringBreeze,
             _ => null,
         };
 
@@ -320,6 +429,180 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The print's picture box about its centre, half its side in the picture's pixels.</summary>
         public const float PawHalf = 27f;
+
+        // ------------------------------------------------------------------ the keyed particles (Morning Dew, Spring Breeze)
+
+        /// <summary>The dew drop's radii at scale 1 (42 × 50 px).</summary>
+        public const float DewRadiusX = 21f;
+        public const float DewRadiusY = 25f;
+
+        /// <summary>
+        /// The particle at loop time <paramref name="t"/>, or null outside its keys (hidden; the last key never joins the
+        /// first): between rows A and B, u = (t − A) / (B − A) moves its centre and turn linearly, and smoothstep(u) its scale
+        /// and opacity (the notes' rule).
+        /// </summary>
+        public static FrameParticleState? ParticleAt(FrameParticle particle, float t)
+        {
+            float[] k = particle.Keys;
+            int rows = k.Length / 6;
+            if (rows == 0 || t < k[0] || t > k[(rows - 1) * 6])
+            {
+                return null;
+            }
+
+            for (int i = 1; i < rows; i++)
+            {
+                int b = i * 6, a = b - 6;
+                if (t <= k[b])
+                {
+                    float u = Math.Clamp((t - k[a]) / (k[b] - k[a]), 0f, 1f);
+                    float v = u * u * (3f - (2f * u));
+                    return new FrameParticleState(
+                        k[a + 1] + ((k[b + 1] - k[a + 1]) * u),
+                        k[a + 2] + ((k[b + 2] - k[a + 2]) * u),
+                        k[a + 3] + ((k[b + 3] - k[a + 3]) * u),
+                        k[a + 4] + ((k[b + 4] - k[a + 4]) * v),
+                        k[a + 5] + ((k[b + 5] - k[a + 5]) * v));
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Where a point of the particle (its own pixels about its centre, y down) falls on the notes' radial gradient: the
+        /// largest ω with |p − c(ω)| = r(ω) and r(ω) ≥ 0, the circles running from centre (−8, −10) radius 1 at ω = 0 to centre
+        /// (0, 0) radius 34 at ω = 1 (a canvas's two-circle gradient), held to 0–1.
+        /// </summary>
+        public static float GradientAt(float x, float y)
+        {
+            const float X0 = -8f, Y0 = -10f, R0 = 1f, X1 = 0f, Y1 = 0f, R1 = 34f;
+            float cdx = X1 - X0, cdy = Y1 - Y0, dr = R1 - R0;
+            float pdx = x - X0, pdy = y - Y0;
+            float a = (cdx * cdx) + (cdy * cdy) - (dr * dr);
+            float b = (pdx * cdx) + (pdy * cdy) + (R0 * dr);
+            float c = (pdx * pdx) + (pdy * pdy) - (R0 * R0);
+            float best;
+            if (Math.Abs(a) < 1e-6f)
+            {
+                best = c / (2f * b);
+            }
+            else
+            {
+                float disc = (b * b) - (a * c);
+                if (disc < 0f)
+                {
+                    return 0f;
+                }
+
+                float root = (float)Math.Sqrt(disc);
+                float t1 = (b + root) / a, t2 = (b - root) / a;
+                best = float.NegativeInfinity;
+                foreach (float w in new[] { t1, t2 })
+                {
+                    if (R0 + (w * dr) >= 0f && w > best)
+                    {
+                        best = w;
+                    }
+                }
+
+                if (float.IsNegativeInfinity(best))
+                {
+                    return 0f;
+                }
+            }
+
+            return Math.Clamp(best, 0f, 1f);
+        }
+
+        /// <summary>The particle's colour at gradient place <paramref name="w"/>: light at 0, its colour at 0.62, deep at 1.</summary>
+        public static Rgba GradientColour(FrameParticle particle, float w) =>
+            w <= 0.62f ? particle.Light.Mix(particle.Colour, w / 0.62f) : particle.Colour.Mix(particle.Deep, (w - 0.62f) / 0.38f);
+
+        /// <summary>Whether a point (its own pixels about its centre) is inside the particle's outline.</summary>
+        public static bool InsideParticle(FrameParticle particle, float x, float y)
+        {
+            if (particle.Shape == FrameParticleShape.Dew)
+            {
+                float dx = x / DewRadiusX, dy = y / DewRadiusY;
+                return (dx * dx) + (dy * dy) <= 1f;
+            }
+
+            return Inside(PetalOutline, x, y);
+        }
+
+        /// <summary>
+        /// The petal of the notes: from (0, 39) a cubic through (−38, 8), (−26, −49) to (0, −30), then one through (26, −49),
+        /// (38, 8) back to (0, 39), as a polygon.
+        /// </summary>
+        public static readonly float[] PetalOutline = Cubics(new[] { 0f, 39f, -38f, 8f, -26f, -49f, 0f, -30f, 26f, -49f, 38f, 8f, 0f, 39f });
+
+        /// <summary>
+        /// The particle at scale 1 over ±(<see cref="FrameParticle.HalfWidth"/>, <see cref="FrameParticle.HalfHeight"/>),
+        /// <paramref name="width"/> × <paramref name="height"/>: its outline (4 × 4 samples a pixel) filled with its radial
+        /// gradient, straight alpha.
+        /// </summary>
+        public static byte[] ParticlePicture(FrameParticle particle, int width, int height)
+        {
+            var bytes = new byte[width * height * 4];
+            float hw = particle.HalfWidth, hh = particle.HalfHeight;
+            const int Sub = 4;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    int inside = 0;
+                    for (int sy = 0; sy < Sub; sy++)
+                    {
+                        for (int sx = 0; sx < Sub; sx++)
+                        {
+                            float px = -hw + ((x + ((sx + 0.5f) / Sub)) * 2f * hw / width);
+                            float py = -hh + ((y + ((sy + 0.5f) / Sub)) * 2f * hh / height);
+                            if (InsideParticle(particle, px, py))
+                            {
+                                inside++;
+                            }
+                        }
+                    }
+
+                    if (inside == 0)
+                    {
+                        continue;
+                    }
+
+                    float cx = -hw + ((x + 0.5f) * 2f * hw / width);
+                    float cy = -hh + ((y + 0.5f) * 2f * hh / height);
+                    Rgba c = GradientColour(particle, GradientAt(cx, cy));
+                    int o = ((y * width) + x) * 4;
+                    bytes[o] = c.R;
+                    bytes[o + 1] = c.G;
+                    bytes[o + 2] = c.B;
+                    bytes[o + 3] = (byte)Math.Round(255f * inside / (Sub * Sub));
+                }
+            }
+
+            return bytes;
+        }
+
+        private static float[] Cubics(float[] points)
+        {
+            // points: a start, then three points a curve.
+            const int Segments = 24;
+            var outline = new List<float>();
+            for (int c = 0; c + 7 < points.Length; c += 6)
+            {
+                float x0 = points[c], y0 = points[c + 1], x1 = points[c + 2], y1 = points[c + 3];
+                float x2 = points[c + 4], y2 = points[c + 5], x3 = points[c + 6], y3 = points[c + 7];
+                for (int s = 0; s < Segments; s++)
+                {
+                    float t = s / (float)Segments, m = 1f - t;
+                    outline.Add((m * m * m * x0) + (3f * m * m * t * x1) + (3f * m * t * t * x2) + (t * t * t * x3));
+                    outline.Add((m * m * m * y0) + (3f * m * m * t * y1) + (3f * m * t * t * y2) + (t * t * t * y3));
+                }
+            }
+
+            return outline.ToArray();
+        }
 
         // ------------------------------------------------------------------ rasters
 

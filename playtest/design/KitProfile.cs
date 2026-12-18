@@ -257,7 +257,8 @@ namespace Bloomlings.Playtest.Design
         /// One of the owner's frames at loop time <paramref name="t"/> in <paramref name="canvas"/> (his notes of 2026-12-18):
         /// Royal Hearts with its shine (made at half the size, one picture a step of its sweep), its ruby's glow (one picture,
         /// faded by the pulse) and its sparkles (one star picture, scaled and faded); Egg Trail with its ears bent sideways in
-        /// thin rows of the picture and its paw prints (one print and one shadow picture, turned, scaled and faded).
+        /// thin rows of the picture and its paw prints (one print and one shadow picture, turned, scaled and faded); Morning Dew
+        /// and Spring Breeze with their one keyed particle, a dew drop or a petal (one picture each, turned, scaled and faded).
         /// </summary>
         public static void OwnerFrameMotion(IPainter p, OwnerFrame frame, Box canvas, float t)
         {
@@ -295,6 +296,25 @@ namespace Bloomlings.Playtest.Design
                     p.PushAlpha(sparkle.Strength);
                     p.PushTransform(0f, 0f, sparkle.Strength, star.CenterX, star.CenterY);
                     p.Picture("frame.sparkle", star, (w, h) => ProfileFrameMotion.Star(w, h));
+                    p.PopTransform();
+                    p.PopAlpha();
+                }
+
+                return;
+            }
+
+            if (frame.Particle != null)
+            {
+                p.Sprite(sprite, canvas);
+                FrameParticle particle = frame.Particle;
+                if (ProfileFrameMotion.ParticleAt(particle, t) is FrameParticleState at && at.Opacity > 0.004f && at.Scale > 0.004f)
+                {
+                    Box box = ProfileFrameMotion.Map(canvas, at.X - particle.HalfWidth, at.Y - particle.HalfHeight, 2f * particle.HalfWidth, 2f * particle.HalfHeight);
+                    p.PushAlpha(at.Opacity);
+                    p.PushTransform(0f, 0f, at.Scale, box.CenterX, box.CenterY);
+                    p.PushRotate(at.Angle, box.CenterX, box.CenterY);
+                    p.Picture(particle.PictureKey, box, (w, h) => ProfileFrameMotion.ParticlePicture(particle, w, h));
+                    p.PopTransform();
                     p.PopTransform();
                     p.PopAlpha();
                 }

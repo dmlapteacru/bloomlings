@@ -98,6 +98,9 @@ namespace Bloomlings.Client.Meta.Profile
             Item("twig_egg_detective_motion", Family.Twig, AvatarTier.Free, 72, 1.25f),
             Item("bloom_heart_princess_motion", Family.Bloom, AvatarTier.Free, 72, 2.5f),
             Item("sprig_heart_king_motion", Family.Sprig, AvatarTier.Free, 72, 3.75f),
+            // The owner's second pair of that day, for Earth Day and March 8, in the turns between the first four's.
+            Item("drop_earth_sprout_motion", Family.Drop, AvatarTier.Free, 72, 0.625f),
+            Item("sprig_bouquet_motion", Family.Sprig, AvatarTier.Free, 72, 3.125f),
             Item("sprig_ladybug_watercolor", Family.Sprig, AvatarTier.Common),
             Item("bloom_ribbon_plush", Family.Bloom, AvatarTier.Common),
             Item("drop_sailor_sticker", Family.Drop, AvatarTier.Common),

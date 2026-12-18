@@ -259,17 +259,19 @@ the playtest `avatar/{name}`), one slot `ui.avatar` (`AvatarCatalog`). Recorded 
 | I16 | `twig_egg_detective_motion.jpg` | 384 × 384 | Twig the egg detective, animated | free |
 | I17 | `bloom_heart_princess_motion.jpg` | 384 × 384 | Bloom the heart princess, animated | free |
 | I18 | `sprig_heart_king_motion.jpg` | 384 × 384 | Sprig the heart king, animated | free |
+| I19 | `drop_earth_sprout_motion.jpg` | 384 × 384 | Drop with his sprout (Earth Day), animated | free |
+| I20 | `sprig_bouquet_motion.jpg` | 384 × 384 | Sprig with his bouquet (March 8), animated | free |
 
 The prices are the owner's tiers (300 / 600 / 1200 Petals, Remote Config `economy.price.avatarCommon`, `avatarRare`,
 `avatarSpecial`); which picture is in which tier was proposed by the implementation (the simpler styles at 300, the
 3D and paper-cut ones at 600, the two crowned Blooms at 1200) and is the owner's to change.
 
-I15–I18 are the owner's animated avatars of 2026-12-18 (Kling videos): the JPEG is the loop's first frame, shown while
+I15–I20 are the owner's animated avatars of 2026-12-18 (Kling videos, I19–I20 the second pair of that day): the JPEG is the loop's first frame, shown while
 the frames load and wherever a build plays no frames (Unity, for now); the playtest plays the 3 s loop of 72 frames
 (`playtest/herovideo/avatar-<id>-NNN.webp`, 24 a second, `AvatarItem.MotionFrame`). Free in the prototype, listed after
-the four defaults. With them came two profile frames, Royal Hearts and Bunny Trail (`Decor/frame-royal-hearts.png`,
-`frame-egg-trail.png`, 1254 × 1254), free for everyone after the five drawn frames, moved by the game after the owner's
-notes (`ProfileFrameMotion`; `tools/profile-motion/README.md`).
+the four defaults. With them came four profile frames, Royal Hearts, Bunny Trail, Morning Dew and Spring Breeze
+(`Decor/frame-royal-hearts.png`, `frame-egg-trail.png`, `frame-earth-day.png`, `frame-march-8.png`, 1254 × 1254), free for
+everyone after the five drawn frames, moved by the game after the owner's notes (`ProfileFrameMotion`; `tools/profile-motion/README.md`).
 
 ## J. Slingshot+'s scene (the owner's AI-made pictures of 2026-12-14)
 

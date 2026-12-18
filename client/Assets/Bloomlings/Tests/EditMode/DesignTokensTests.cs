@@ -29,7 +29,7 @@ namespace Bloomlings.Client.Tests
             // tab_gold, tab_silver, tab_bronze; the owner's word of 2026-12-16), and its 4 more of the owner's mockup of that
             // day (ui.leaderboard.tab_you, row_you, timer, caption), and the 42 colors of Home's team and its editor "My Glade"
             // (ui.team.*; the owner's mockup of 2026-12-17).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(296));
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(301));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

@@ -1,5 +1,5 @@
 {
- "note": "The owner's animated avatars and frames of 2026-12-18; see prepare.py and README.md.",
+ "note": "The owner's animated avatars and frames of 2026-12-18 (two batches that day); see prepare.py and README.md.",
  "avatars": [
   {
    "id": "bloom_golden_egg_motion",
@@ -36,6 +36,24 @@
    "seam": 8,
    "size": 384,
    "quality": 85
+  },
+  {
+   "id": "drop_earth_sprout_motion",
+   "family": "Drop",
+   "source": "tools/profile-motion/source/avatars/drop_earth_sprout_motion.mp4",
+   "sha256": "319d4d047de28a85eb4c1801daea8dcf2a6e0629b531c88d1b3c2cc621134401",
+   "seam": 8,
+   "size": 384,
+   "quality": 85
+  },
+  {
+   "id": "sprig_bouquet_motion",
+   "family": "Sprig",
+   "source": "tools/profile-motion/source/avatars/sprig_bouquet_motion.mp4",
+   "sha256": "5ef107b99d814caea1121b81fbad903a634d03439714eee99f36fb7927d65ce4",
+   "seam": 8,
+   "size": 384,
+   "quality": 85
   }
  ],
  "frames": [
@@ -48,6 +66,16 @@
    "name": "egg-trail",
    "source": "tools/profile-motion/source/frames/egg-trail.webp",
    "sha256": "b15d408ec738e2bf9f791e1126f259be6198e0c953a73c3814d5346d8e100c3f"
+  },
+  {
+   "name": "earth-day",
+   "source": "tools/profile-motion/source/frames/earth-day.png",
+   "sha256": "9cb5f05c839b07afec281099b62bc88037b2fc082db02345415e25d55a8e3a10"
+  },
+  {
+   "name": "march-8",
+   "source": "tools/profile-motion/source/frames/march-8.png",
+   "sha256": "f8602ddb1225773d36c9432aa466ed290fa211700671d75cbf3b963a2d9fa7f9"
   }
  ]
 }

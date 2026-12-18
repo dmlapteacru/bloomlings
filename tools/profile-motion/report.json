@@ -39,6 +39,26 @@
    "seamAfter": 0.11,
    "medianStep": 2.89,
    "bytes": 1410908
+  },
+  "drop_earth_sprout_motion": {
+   "source": "tools/profile-motion/source/avatars/drop_earth_sprout_motion.mp4",
+   "fps": 24.0,
+   "sourceFrames": 73,
+   "loopFrames": 72,
+   "seamBefore": 1.38,
+   "seamAfter": 0.03,
+   "medianStep": 2.24,
+   "bytes": 1340382
+  },
+  "sprig_bouquet_motion": {
+   "source": "tools/profile-motion/source/avatars/sprig_bouquet_motion.mp4",
+   "fps": 24.0,
+   "sourceFrames": 73,
+   "loopFrames": 72,
+   "seamBefore": 1.45,
+   "seamAfter": 0.0,
+   "medianStep": 2.86,
+   "bytes": 1458196
   }
  },
  "frames": {
@@ -61,6 +81,26 @@
    "hazeCleared": 0,
    "png": "frame-egg-trail.png",
    "sha256": "cc1c7641fbcba0a94a66e1d794c9f67f0cc179c569ba4083acc141164f9e94ae"
+  },
+  "earth-day": {
+   "source": "tools/profile-motion/source/frames/earth-day.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "hazeCleared": 26214,
+   "png": "frame-earth-day.png",
+   "sha256": "6701143c8ddab2c3e5018bc958b6a1ba970359ae429376016686f60961e8c27e"
+  },
+  "march-8": {
+   "source": "tools/profile-motion/source/frames/march-8.png",
+   "size": [
+    1254,
+    1254
+   ],
+   "hazeCleared": 94797,
+   "png": "frame-march-8.png",
+   "sha256": "f9a92683a72a6468199a030110c0d059b5e80a944dec52f51ac2cb13a55a8055"
   }
  }
 }

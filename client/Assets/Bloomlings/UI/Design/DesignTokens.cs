@@ -207,6 +207,13 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba FramePaw = Rgba.FromHex("#FFF8CF");
             public static readonly Rgba FramePawShadow = Rgba.FromHex("#A3440C");
 
+            /// <summary>The owner's frames' particles (2026-12-18 notes): the radial gradient's light middle, then Morning Dew's drop and Spring Breeze's petal at 62 % and at their edge.</summary>
+            public static readonly Rgba FrameParticleLight = Rgba.FromHex("#FFF9EE");
+            public static readonly Rgba FrameDew = Rgba.FromHex("#53CBF4");
+            public static readonly Rgba FrameDewDeep = Rgba.FromHex("#1693CA");
+            public static readonly Rgba FramePetal = Rgba.FromHex("#FF75A6");
+            public static readonly Rgba FramePetalDeep = Rgba.FromHex("#DF3976");
+
             /// <summary>
             /// Home's floating buttons (the owner, 2026-10-31, as the reference game's): the round badge's one colour, a quiet
             /// sage of the garden's leaves, so the badge belongs to the scene as the reference's do ("too contrasting, more
@@ -794,6 +801,11 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.frame.sparkle_glow"] = FrameSparkleGlow,
                 ["ui.frame.paw"] = FramePaw,
                 ["ui.frame.paw_shadow"] = FramePawShadow,
+                ["ui.frame.particle_light"] = FrameParticleLight,
+                ["ui.frame.dew"] = FrameDew,
+                ["ui.frame.dew_deep"] = FrameDewDeep,
+                ["ui.frame.petal"] = FramePetal,
+                ["ui.frame.petal_deep"] = FramePetalDeep,
                 ["garden.label_fill_top"] = GardenLabelFillTop,
                 ["garden.label_fill_bottom"] = GardenLabelFillBottom,
                 ["garden.label_plain"] = GardenLabelPlain,

@@ -3,7 +3,7 @@
 The owner's avatar pictures of `specs/005-reference-look/pictures.md` (section I; spec 005 FR-037), in
 `Resources/Avatars/` by their `AvatarCatalog` names: `{family}_{look}.jpg`, opaque 384 × 384 JPEG (quality 88; the
 owner's 1254 × 1254 PNG files scaled down, 24 MB → 540 KB). The four `*_default.jpg` are free; the other ten are sold
-for Petals in three tiers (`AvatarTier`: 300, 600 and 1200 by default, Remote Config `economy.price.avatar*`). The four
+for Petals in three tiers (`AvatarTier`: 300, 600 and 1200 by default, Remote Config `economy.price.avatar*`). The six
 `*_motion.jpg` (the owner's animated avatars of 2026-12-18, free) are the first frames of their loops; the playtest plays
 the loops (`playtest/herovideo/avatar-<id>-NNN.webp`), written with the stills by `tools/profile-motion/prepare.py`.
 

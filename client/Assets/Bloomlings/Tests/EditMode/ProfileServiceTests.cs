@@ -21,7 +21,7 @@ namespace Bloomlings.Client.Tests
         private static readonly DateTime Today = new DateTime(2026, 10, 5, 0, 0, 0, DateTimeKind.Utc);
 
         /// <summary>The five free frames (the owner, 2026-10-06), in the catalog's and the edit card's order.</summary>
-        private static readonly string[] FreeFrames = { "frame.wood_ring", "frame.leaf_ring", "frame.flower_wreath", "frame.stone_ring", "frame.golden_ribbon", "frame.royal_hearts", "frame.egg_trail" };
+        private static readonly string[] FreeFrames = { "frame.wood_ring", "frame.leaf_ring", "frame.flower_wreath", "frame.stone_ring", "frame.golden_ribbon", "frame.royal_hearts", "frame.egg_trail", "frame.earth_day", "frame.march_8" };
 
         private static string AvatarFolder => Path.Combine(Application.dataPath, "Bloomlings", "Art", "Avatars", "Resources", "Avatars");
 
@@ -30,13 +30,14 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheCatalog_HasFourFreeDefaults_AndTenForPetalsAtTheOwnersPrices()
         {
-            Assert.That(AvatarCatalog.All.Count, Is.EqualTo(18));
-            Assert.That(AvatarCatalog.All.Select(a => a.Id).Distinct().Count(), Is.EqualTo(18));
+            Assert.That(AvatarCatalog.All.Count, Is.EqualTo(20));
+            Assert.That(AvatarCatalog.All.Select(a => a.Id).Distinct().Count(), Is.EqualTo(20));
             Assert.That(AvatarCatalog.All.Where(a => a.IsFree && !a.Animated).Select(a => a.Family), Is.EquivalentTo(new[] { Family.Sprig, Family.Bloom, Family.Drop, Family.Twig }));
             Assert.That(AvatarCatalog.All.Where(a => a.Animated).Select(a => a.Id), Is.EqualTo(new[]
             {
                 "avatar.bloom_golden_egg_motion", "avatar.twig_egg_detective_motion", "avatar.bloom_heart_princess_motion", "avatar.sprig_heart_king_motion",
-            }), "the owner's four animated avatars of 2026-12-18, free in the prototype, after the defaults");
+                "avatar.drop_earth_sprout_motion", "avatar.sprig_bouquet_motion",
+            }), "the owner's six animated avatars of 2026-12-18, free in the prototype, after the defaults");
             Assert.That(AvatarCatalog.All.Where(a => a.Animated).All(a => a.IsFree && a.MotionFrames == 72), Is.True);
             Assert.That(AvatarCatalog.All.Count(a => a.Tier == AvatarTier.Common), Is.EqualTo(4));
             Assert.That(AvatarCatalog.All.Count(a => a.Tier == AvatarTier.Rare), Is.EqualTo(4));
@@ -244,7 +245,7 @@ namespace Bloomlings.Client.Tests
             IReadOnlyList<CosmeticItem> free = catalog.FreeOf(CosmeticKind.Frame);
             Assert.That(free.Select(i => i.Id), Is.EqualTo(FreeFrames));
             Assert.That(free.Take(5).Select(i => ProfileFrames.StyleOf(i.Shape)), Is.EqualTo(ProfileFrames.All.Cast<ProfileFrameStyle?>()), "five different drawn frames");
-            Assert.That(free.Skip(5).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.All), "then the owner's two animated ones (2026-12-18)");
+            Assert.That(free.Skip(5).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.All), "then the owner's four animated ones (2026-12-18)");
             Assert.That(catalog.Items.Where(i => i.Free).All(i => i.Kind == CosmeticKind.Frame && !i.ForSale), Is.True);
             Assert.That(catalog.Items.Where(i => i.Kind == CosmeticKind.Frame && !i.Free).Select(i => i.Shape).Distinct(), Is.EqualTo(new[] { "frame" }), "the earlier frames keep their plain ring");
 

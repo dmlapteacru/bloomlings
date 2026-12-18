@@ -1149,7 +1149,7 @@ namespace Bloomlings.Playtest.Preview
                 ProfileEditor editor = app.ProfileEditor!;
                 Expect(editor.Tab == ProfileTab.Frame && !editor.IsLocked(Client.Meta.Wardrobe.CosmeticKind.Frame), "the Frame tab is open at Level 15");
                 PickProfileCell(app,p,4,frames:true);Run(app,p,.1f);
-                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 7 && ProfileFrames.All.All(s => p.Slots.Contains(ProfileFrames.Slot(s))), "the five free frames, each drawn, and the owner's two animated ones");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 9 && ProfileFrames.All.All(s => p.Slots.Contains(ProfileFrames.Slot(s))), "the five free frames, each drawn, and the owner's four animated ones");
                 app.ProfileScrollOffset=0;Run(app,p,.1f);
                 Tap(p, edit.Cell(0,true));
                 Run(app, p, 0.1f);
@@ -1168,7 +1168,7 @@ namespace Bloomlings.Playtest.Preview
             });
             yield return new Fixture(40, "profile-edit", "Extra: profile edit card, avatars (spec 005 FR-037)", (p, data) =>
             {
-                // The avatar's tap opens the card on Avatar: the free four and the owner's four animated ones, then the ten with their prices. A 600 one is
+                // The avatar's tap opens the card on Avatar: the free four and the owner's six animated ones, then the ten with their prices. A 600 one is
                 // bought (640 Petals left), a 1200 one is too dear: its button says "Buy for 1 200" and Petals are short.
                 DesignApp app = Progressed(App(data), content, 14);
                 CloseAll(app);
@@ -1179,7 +1179,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.ProfileEdit) && app.ProfileEditor!.Tab == ProfileTab.Avatar, "the avatar opens the card on Avatar");
                 Run(app, p, 0.5f);
                 ProfileGameEditRegions r = ProfileGameDesign.Edit(p.Width, p.Height, p.Insets);
-                PickProfileCell(app,p,13);
+                PickProfileCell(app,p,AvatarCatalog.All.ToList().FindIndex(a => a.Id == "avatar.sprig_flower_crown_3d"));
                 Run(app, p, 0.1f);
                 Expect(Shows(p, PlaytestText.F("profile.buy", NumberText.Group(600))), "a 600 avatar to buy");
                 Tap(p, r.Button);
@@ -1190,7 +1190,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Meta.Economy.Petals == 640 && app.Meta.Profile.Avatar.Id == "avatar.sprig_flower_crown_3d", "bought and shown");
                 Run(app, p, 0.1f);
                 Expect(Shows(p, PlaytestText.T("profile.bought")) && Shows(p, PlaytestText.T("profile.save")), "the card stays, its button now Save");
-                PickProfileCell(app,p,17);
+                PickProfileCell(app,p,AvatarCatalog.All.ToList().FindIndex(a => a.Id == "avatar.bloom_jeweled_crown_magic"));
                 Run(app, p, 0.1f);
                 Tap(p, r.Button);
                 Expect(app.HomeToastText == PlaytestText.T("gameplay.not_enough_petals") && app.Meta.Economy.Petals == 640, "Petals short for 1 200");
@@ -1231,7 +1231,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.ProfileEditor!.Tab == ProfileTab.Frame, "the Frame tab");
                 Run(app, p, 0.5f);
                 ProfileEditor editor = app.ProfileEditor;
-                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 9, "the five free frames, the owner's two animated ones and the two owned ones at Level 45");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 11, "the five free frames, the owner's four animated ones and the two owned ones at Level 45");
                 Expect(editor.FrameId == "frame.ivy", "the newest owned frame is shown by default, never a free one");
                 Expect(p.Slots.Contains("cosmetic.frame"), "visible frame cards and the fixed profile preview");
                 Tap(p, r.Cell(1,true));
