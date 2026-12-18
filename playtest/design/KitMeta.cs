@@ -44,19 +44,20 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// The pages' tabs after the owner's mockups of 2026-12-18 (the Shop, Edit profile; the kit's <see cref="PageTabs"/>):
         /// the navy track in its light blue rim, the chosen tab a glossy yellow pill with its label in brown, the others'
-        /// labels white. A tap on a tab calls <paramref name="onSelect"/> with its index.
+        /// labels white; <paramref name="raised"/> draws Edit profile's raised blue track in a thin navy line instead. A tap on a
+        /// tab calls <paramref name="onSelect"/> with its index.
         /// </summary>
-        public static void PillTabs(IPainter p, Box box, IReadOnlyList<string> labels, int selected, Action<int> onSelect)
+        public static void PillTabs(IPainter p, Box box, IReadOnlyList<string> labels, int selected, Action<int> onSelect, bool raised = false)
         {
             p.Mark("ui.tabs");
             p.Mark("font.shop");
-            p.Picture("ui.tabs/track", box, (w, h) => UiRaster.TabsTrack(w, h));
+            p.Picture(raised ? "ui.tabs/raised" : "ui.tabs/track", box, (w, h) => UiRaster.TabsTrack(w, h, raised));
             for (int i = 0; i < labels.Count; i++)
             {
                 int index = i;
-                Box segment = PageTabs.Segment(box, i, labels.Count);
+                Box segment = PageTabs.Segment(box, i, labels.Count, raised);
                 bool on = i == selected;
-                if (on) p.Picture("ui.tabs/pill", PageTabs.PillBox(segment), (w, h) => UiRaster.ButtonFace(w, h, PageTabs.Pill, 0.5f, true));
+                if (on) p.Picture("ui.tabs/pill", PageTabs.PillBox(segment, raised), (w, h) => UiRaster.ButtonFace(w, h, PageTabs.Pill, 0.5f, true));
                 ProfileGamePainter.Label(p, PageTabs.LabelBox(segment), labels[i], PageTabs.Label, on ? PageTabs.On : PageTabs.Off, heightShare: 1f);
                 p.Hit(Touch(p, segment), () => onSelect(index));
             }

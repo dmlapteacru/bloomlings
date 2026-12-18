@@ -758,7 +758,8 @@ namespace Bloomlings.Playtest.Preview
                 app.OpenStore();
                 ReferenceStoreRegions r = ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets, hasCosmetics: true);
                 Box area = ShopBodyDesign.Bounds(r);
-                app.ShopScrollOffset = ShopBodyDesign.Build(area, PlaytestText.T, _ => true).First(n => n.Kind == ShopVisualKind.Card && n.Group == ShopGroup.Coins).Box.Top - area.Top - p.Width * 0.12f;
+                // The Royal Bundle at the top, as the owner's mockup of 2026-12-18.
+                app.ShopScrollOffset = ShopBodyDesign.Build(area, PlaytestText.T, _ => true).First(n => n.Kind == ShopVisualKind.Card && n.Group == ShopGroup.Royal).Box.Top - area.Top - p.Width * 0.013f;
                 Run(app, p, 0.5f);
             });
 
@@ -1280,7 +1281,14 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.ProfileEditor.Name=="Rosie","the field opens the native host prompt");
                 Tap(p,r.Button);Run(app,p,.1f);Expect(app.Meta.Profile.Name=="Rosie"&&!app.IsOpen(Overlay.ProfileEdit),"Save keeps the name and returns to Profile");app.OpenProfileEdit(ProfileTab.Name);Run(app,p,.1f);
             });
-            yield return new Fixture(60,"profile-game","Game profile: approved landing composition",(p,data)=>{var app=Ready(data);Run(app,p,.1f);});
+            yield return new Fixture(60,"profile-game","Game profile: approved landing composition",(p,data)=>
+            {
+                // As the owner's mockup of 2026-12-18: the Royal Hearts frame and the First Sprout badge worn, its achievement in the green rim.
+                var app=Ready(data);
+                Expect(app.Meta.Wardrobe.Show("frame.royal_hearts")&&app.Meta.Wardrobe.Show("badge.achievement.first_bloom"),"the free Royal Hearts frame and the earned First Sprout badge");
+                Run(app,p,.1f);
+                Expect(p.Slots.Contains("ui.profile.worn"),"the worn badge's achievement in its green rim");
+            });
             yield return new Fixture(61,"profile-game-avatar-buy","Game profile: purchase button and cancellation",(p,data)=>
             {
                 var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Avatar);Run(app,p,.1f);var r=ProfileEditPopup(p);
@@ -1373,10 +1381,10 @@ namespace Bloomlings.Playtest.Preview
         }
         private static void PickProfileCell(DesignApp app,SkiaPainter p,int index,bool frames=false)
         {
-            var r=ProfileEditPopup(p);Box cell=ProfileCell(r,index,frames).Offset(0,-app.ProfileScrollOffset);
-            if(cell.Bottom>r.Grid.Bottom)
+            var r=ProfileEditPopup(p);Box grid=r.GridOf(frames?3:4);Box cell=ProfileCell(r,index,frames).Offset(0,-app.ProfileScrollOffset);
+            if(cell.Bottom>grid.Bottom)
             {
-                Drag(p,r.Grid.CenterX,r.Grid.CenterY,r.Grid.CenterX,r.Grid.CenterY-(cell.Bottom-r.Grid.Bottom)-r.Grid.Width*.015f);Run(app,p,.1f);
+                Drag(p,grid.CenterX,grid.CenterY,grid.CenterX,grid.CenterY-(cell.Bottom-grid.Bottom)-grid.Width*.015f);Run(app,p,.1f);
             }
             cell=ProfileCell(r,index,frames).Offset(0,-app.ProfileScrollOffset);Tap(p,cell);
         }
@@ -1386,10 +1394,10 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>Edit profile's regions inside its popup card, once the card has popped in.</summary>
         internal static ProfileEditPopupRegions ProfileEditPopup(SkiaPainter p) =>
-            ProfilePageLook.Edit(ScreenLayout.Card(p.Width,p.Height,p.Insets,ProfilePageLook.EditUnits(p.Width,p.Height,p.Insets)).Body);
+            ProfilePageLook.Edit(p.Width,p.Height,p.Insets);
 
         /// <summary>Cell <paramref name="index"/> of Edit profile's grid before any scroll: three framed avatars to a row, else four.</summary>
-        internal static Box ProfileCell(ProfileEditPopupRegions r,int index,bool frames=false) => ProfilePageLook.Cell(r.Grid,index,frames?3:4);
+        internal static Box ProfileCell(ProfileEditPopupRegions r,int index,bool frames=false) => ProfilePageLook.Cell(r.GridOf(frames?3:4),index,frames?3:4);
 
         /// <summary>
         /// The Store's Animations tab (spec 005 FR-038): the free style's card (Munchers) and the six bought clearing styles (Blossom first), each with

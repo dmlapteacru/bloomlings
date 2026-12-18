@@ -83,7 +83,14 @@ namespace Bloomlings.Playtest.Design
             float size = Math.Min(type.Size * p.Scale, n.Box.Height * 0.79f);
             TextLook look = ShopBodyDesign.LookFor(n);
             if (n.Angle != 0) p.PushRotate(n.Angle, n.Box.CenterX, n.Box.CenterY);
-            p.Text(n.Value, n.Box.CenterX, n.Box.CenterY, type, look.FillTop, n.Box.Width, size / (type.Size * p.Scale), look);
+            float scale = size / (type.Size * p.Scale);
+            if (n.Left)
+            {
+                float measured = p.MeasureText(n.Value, type, scale);
+                if (measured > n.Box.Width) scale *= n.Box.Width / measured;
+                p.TextLeft(n.Value, n.Box.Left, n.Box.CenterY, type, look.FillTop, n.Box.Width, scale, look);
+            }
+            else p.Text(n.Value, n.Box.CenterX, n.Box.CenterY, type, look.FillTop, n.Box.Width, scale, look);
             if (n.Angle != 0) p.PopTransform();
         }
         private static void PriceSkin(IPainter p, Box b)

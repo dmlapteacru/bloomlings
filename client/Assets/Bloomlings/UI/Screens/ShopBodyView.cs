@@ -63,7 +63,7 @@ namespace Bloomlings.Client.UI.Screens
         {
             TypeStyle type = n.Type ?? ShopBodyDesign.Title;
             TextLook look = ShopBodyDesign.LookFor(n);
-            TextMeshProUGUI label = UiKit.Label("ShopLabel", parent, n.Value, type, UiTheme.Of(look.FillTop), look: look);
+            TextMeshProUGUI label = UiKit.Label("ShopLabel", parent, n.Value, type, UiTheme.Of(look.FillTop), n.Left ? TextAlignmentOptions.Left : TextAlignmentOptions.Center, look);
             float pixels = Math.Min(type.Size * DesignTokens.ScaleFor(UiKit.ScreenBox().Width, UiKit.ScreenBox().Height), n.Box.Height * 0.79f);
             label.fontSizeMax = pixels / UiKit.PixelsPerUnit;
             label.fontSize = label.fontSizeMax;

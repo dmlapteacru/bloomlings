@@ -368,20 +368,19 @@ namespace Bloomlings.Client.UI.Design
             /// same yellow; the navy pill of the achievements' page note; the green rim round the badge worn; the round blue
             /// buttons of the achievements' pages.
             /// </summary>
-            public static readonly Rgba TabsTrack = Rgba.FromHex("#2C45A8");
-            public static readonly Rgba TabsTrackDeep = Rgba.FromHex("#1B2A74");
-            public static readonly Rgba TabsTrackRim = Rgba.FromHex("#7AA3EE");
+            public static readonly Rgba TabsTrack = Rgba.FromHex("#3D5BD1");
+            public static readonly Rgba TabsTrackDeep = Rgba.FromHex("#1331B3");
+            public static readonly Rgba TabsTrackRim = Rgba.FromHex("#FFFFFF");
+            public static readonly Rgba TabsTrackRimLow = Rgba.FromHex("#ABBFF0");
+            /// <summary>Edit profile's raised track (no rim): light at the top, deep at the bottom, in a thin navy line.</summary>
+            public static readonly Rgba TabsRaised = Rgba.FromHex("#3E5ABA");
+            public static readonly Rgba TabsRaisedDeep = Rgba.FromHex("#1A318B");
+            public static readonly Rgba TabsRaisedLine = Rgba.FromHex("#172975");
             public static readonly Rgba TabsPill = Rgba.FromHex("#FFD33D");
             public static readonly Rgba TabsPillTop = Rgba.FromHex("#FFF09A");
             public static readonly Rgba TabsPillLip = Rgba.FromHex("#E9A617");
             public static readonly Rgba TabsPillLine = Rgba.FromHex("#B5770C");
-            public static readonly Rgba TabsLabelOn = Rgba.FromHex("#5A2A0A");
-            public static readonly Rgba ProfileNote = Rgba.FromHex("#24357F");
-            public static readonly Rgba ProfileWorn = Rgba.FromHex("#7BCB2A");
-            public static readonly Rgba RoundBlue = Rgba.FromHex("#3C8BEF");
-            public static readonly Rgba RoundBlueTop = Rgba.FromHex("#8CC4FF");
-            public static readonly Rgba RoundBlueLip = Rgba.FromHex("#2766C8");
-            public static readonly Rgba RoundBlueLine = Rgba.FromHex("#1A4C9E");
+            public static readonly Rgba TabsLabelOn = Rgba.FromHex("#3A0000");
 
             /// <summary>
             /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
@@ -723,17 +722,15 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.tabs.track"] = TabsTrack,
                 ["ui.tabs.track_deep"] = TabsTrackDeep,
                 ["ui.tabs.track_rim"] = TabsTrackRim,
+                ["ui.tabs.track_rim_low"] = TabsTrackRimLow,
+                ["ui.tabs.raised"] = TabsRaised,
+                ["ui.tabs.raised_deep"] = TabsRaisedDeep,
+                ["ui.tabs.raised_line"] = TabsRaisedLine,
                 ["ui.tabs.pill"] = TabsPill,
                 ["ui.tabs.pill_top"] = TabsPillTop,
                 ["ui.tabs.pill_lip"] = TabsPillLip,
                 ["ui.tabs.pill_line"] = TabsPillLine,
                 ["ui.tabs.label_on"] = TabsLabelOn,
-                ["ui.profile.note"] = ProfileNote,
-                ["ui.profile.worn"] = ProfileWorn,
-                ["ui.round.blue"] = RoundBlue,
-                ["ui.round.blue_top"] = RoundBlueTop,
-                ["ui.round.blue_lip"] = RoundBlueLip,
-                ["ui.round.blue_line"] = RoundBlueLine,
                 ["ui.offer.glass_top"] = OfferGlassTop,
                 ["ui.offer.glass"] = OfferGlass,
                 ["ui.offer.glass_line"] = OfferGlassLine,

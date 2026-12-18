@@ -983,11 +983,11 @@ namespace Bloomlings.Playtest.Design
         /// decoration, the ivy by default) with a pink lotus behind it (<see cref="CardLook"/>), and the close button over
         /// the top-right corner when <paramref name="onClose"/> is set. <paramref name="contentHeight"/> is in reference units.
         /// </summary>
-        public static CardRegions Card(IPainter p, float contentHeight, string title, Action? onClose, float pop = 1f, TypeStyle? titleStyle = null, SignDecor? sign = null)
+        public static CardRegions Card(IPainter p, float contentHeight, string title, Action? onClose, float pop = 1f, TypeStyle? titleStyle = null, SignDecor? sign = null, float widthShare = 0.84f)
         {
             p.Mark("ui.card");
             Scrim(p);
-            CardRegions r = ScreenLayout.Card(p.Width, p.Height, p.Insets, contentHeight);
+            CardRegions r = ScreenLayout.Card(p.Width, p.Height, p.Insets, contentHeight, widthShare);
             p.PushTransform(0f, 0f, pop, r.Card.CenterX, r.Card.CenterY);
             PopupFrame(p, r.Card);
             p.Hit(r.Card, () => { });

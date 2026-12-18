@@ -51,77 +51,399 @@ namespace Bloomlings.Client.UI.Design
             return pixels;
         }
         /// <summary>
-        /// The ribbon over a featured card's top-left corner (the owner's mockup of 2026-12-18): a band through the box's centre
-        /// rising to the right by <paramref name="angle"/> degrees, lit from above (its top lighter, its foot in the lip colour,
-        /// a thin outline in the set's line), its left end folded down behind the card's edge in the line colour, a soft shadow
-        /// under it; as long as the box holds.
+        /// A card of the owner's mockup of 2026-12-18 (the Shop's bundles and coin packs, the profile's cards): a rounded box of
+        /// <paramref name="radius"/> pixels, a thin outer edge, a rim of <paramref name="rim"/> pixels lit at the top and deeper at
+        /// the bottom, a hairline inside the rim and the face from its top colour to its bottom one, a soft shadow under it. Straight
+        /// alpha.
         /// </summary>
-        public static byte[] Corner(int width, int height, ColorSet set, float angle)
+        public static byte[] Plaque(int width, int height, float radius, float rim, ShopBodyDesign.PlaqueColors c)
         {
             byte[] pixels = new byte[width * height * 4];
-            float phi = angle * (float)Math.PI / 180f, cos = (float)Math.Cos(phi), sin = (float)Math.Sin(phi);
-            float thick = height * ShopBodyDesign.CornerThickness;
-            float half = Math.Min((height * 0.5f - thick * 0.5f * cos) / sin, (width * 0.5f - thick * 0.5f * sin) / cos) * 0.97f;
-            float cx = width * 0.5f, cy = height * 0.5f, edge = Math.Max(1.2f, thick * 0.07f);
-            // The fold: a triangle hanging down from the band's lower left end.
-            float ax = cx - cos * half - sin * thick * 0.5f, ay = cy + sin * half + cos * thick * 0.5f;
-            float bx = ax, by = ay + thick * 0.55f, qx = ax + cos * thick * 0.55f, qy = ay - sin * thick * 0.55f;
+            float pad = Math.Max(1.5f, Math.Min(width, height) * 0.006f);
+            radius = Math.Min(radius, Math.Min(width, height) * 0.5f - pad);
+            float edge = Math.Max(1.2f, rim * 0.16f), hair = Math.Max(1f, rim * 0.22f);
+            rim = Math.Max(rim, edge + 1.5f);
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
                 float red = 0, green = 0, blue = 0, alpha = 0;
                 for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
                 {
                     float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
-                    float along = (px - cx) * cos - (py - cy) * sin, across = (px - cx) * sin + (py - cy) * cos;
-                    float inside = Math.Min(thick * 0.5f - Math.Abs(across), half - Math.Abs(along));
-                    float band = Clamp(inside + 0.5f);
+                    (float d, float ny) = Rounded(px, py, pad, pad, width - pad, height - pad, radius);
+                    float inside = -d;
                     Rgba color;
                     float a;
-                    if (band > 0)
+                    if (inside > 0)
                     {
-                        float t = Clamp((across / (thick * 0.5f) + 1f) * 0.5f);
-                        color = set.Top.Mix(set.Face, Smooth(0.05f, 0.45f, t)).Mix(set.Lip, Smooth(0.6f, 1f, t) * 0.8f);
-                        color = color.Mix(set.Line, 1 - Smooth(edge * 0.6f, edge * 1.6f, inside));
-                        a = band;
+                        float v = (py - pad) / Math.Max(1f, height - pad * 2f);
+                        Rgba face = c.FaceTop.Mix(c.FaceBottom, Smooth(0.05f, 0.95f, v));
+                        Rgba ring = ny < 0 ? c.Rim.Mix(c.RimTop, Smooth(0.2f, 0.9f, -ny)) : c.Rim.Mix(c.RimBottom, Smooth(0.1f, 0.9f, ny));
+                        ring = ring.Mix(c.RimTop, 0.35f * (1 - Smooth(0f, rim * 0.6f, inside - edge)) * Math.Max(0, -ny));
+                        color = face.Mix(c.Hairline, 1 - Smooth(0.4f, 0.9f, Math.Abs(inside - rim - hair * 0.5f) / (hair * 0.5f + 0.5f)));
+                        color = color.Mix(ring, 1 - Smooth(rim - 0.7f, rim + 0.7f, inside));
+                        color = color.Mix(c.Edge, 1 - Smooth(edge - 0.7f, edge + 0.7f, inside));
+                        a = Clamp(inside + 0.5f);
+                        if (a < 1f) { color = color.Mix(c.Edge, 1 - a); a = Math.Max(a, ShadowAt(d, pad)); }
                     }
-                    else
-                    {
-                        // Under the band: the fold, else its shadow.
-                        float d1 = Side(px, py, ax, ay, bx, by), d2 = Side(px, py, bx, by, qx, qy), d3 = Side(px, py, qx, qy, ax, ay);
-                        bool fold = (d1 >= 0 && d2 >= 0 && d3 >= 0) || (d1 <= 0 && d2 <= 0 && d3 <= 0);
-                        if (fold) { color = set.Line; a = 1f; }
-                        else
-                        {
-                            float sAlong = (px - cx) * cos - (py - cy - thick * 0.10f) * sin, sAcross = (px - cx) * sin + (py - cy - thick * 0.10f) * cos;
-                            float sInside = Math.Min(thick * 0.5f - Math.Abs(sAcross), half - Math.Abs(sAlong));
-                            color = ShopBodyDesign.Ink;
-                            a = 0.28f * Clamp((sInside + thick * 0.12f) / (thick * 0.24f));
-                        }
-                    }
+                    else { color = c.Edge.Darken(0.4f); a = ShadowAt(d - pad * 0.4f, pad); }
                     red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
                 }
-                int i = (y * width + x) * 4;
-                if (alpha > 0.001f) { pixels[i] = (byte)(red / alpha); pixels[i + 1] = (byte)(green / alpha); pixels[i + 2] = (byte)(blue / alpha); }
-                pixels[i + 3] = (byte)(255 * alpha * 0.25f);
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
             }
             return pixels;
         }
 
-        /// <summary>A thin bar of <paramref name="color"/> with round ends filling the box (the lines by the coin packs' title).</summary>
-        public static byte[] Bar(int width, int height, Rgba color)
+        /// <summary>
+        /// A band along a card's foot, or a raised strip (the mockup's bundles' bands): a rounded box of <paramref name="radius"/>
+        /// pixels, a light line along its top, the face from its top colour to its bottom one and a darker bottom edge. Straight alpha.
+        /// </summary>
+        public static byte[] Band(int width, int height, float radius, ShopBodyDesign.StripColors c)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            radius = Math.Min(radius, Math.Min(width, height) * 0.5f);
+            float line = Math.Max(1.5f, height * 0.035f), lower = Math.Max(1.5f, height * 0.06f);
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    (float d, float ny) = Rounded(px, py, 0, 0, width, height, radius);
+                    float a = Clamp(0.5f - d);
+                    if (a <= 0) continue;
+                    float v = py / height;
+                    Rgba color = c.Top.Mix(c.Bottom, Smooth(0.1f, 0.95f, v));
+                    if (ny < 0) color = color.Mix(c.TopLine, (1 - Smooth(line * 0.6f, line * 1.4f, -d)) * Smooth(0.2f, 0.7f, -ny));
+                    if (ny > 0) color = color.Mix(c.BottomLine, (1 - Smooth(lower * 0.6f, lower * 1.4f, -d)) * Smooth(0.2f, 0.7f, ny));
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
+            }
+            return pixels;
+        }
+
+        /// <summary>
+        /// A raised cream well (the boosters' panel on the mockup's bundles): a rounded box of <paramref name="radius"/> pixels, a
+        /// white line along its top, the face from its top colour to its bottom one and a soft warm shadow under its foot. Straight
+        /// alpha.
+        /// </summary>
+        public static byte[] RaisedWell(int width, int height, float radius, ShopBodyDesign.StripColors c)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            float drop = Math.Max(2f, height * 0.025f);
+            radius = Math.Min(radius, Math.Min(width, height - drop) * 0.5f);
+            float line = Math.Max(1.5f, height * 0.012f);
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    (float d, float ny) = Rounded(px, py, 0, 0, width, height - drop, radius);
+                    float a = Clamp(0.5f - d);
+                    Rgba color;
+                    if (a > 0)
+                    {
+                        color = c.Top.Mix(c.Bottom, Smooth(0.15f, 1f, py / (height - drop)));
+                        if (ny < 0) color = color.Mix(c.TopLine, (1 - Smooth(line * 0.5f, line * 1.6f, -d)) * Smooth(0.3f, 0.8f, -ny));
+                        color = color.Mix(c.BottomLine, 0.25f * (1 - Smooth(0f, drop * 1.6f, -d)) * Math.Max(0, ny));
+                    }
+                    else
+                    {
+                        (float sd, _) = Rounded(px, py, 0, drop, width, height, radius);
+                        color = c.BottomLine;
+                        a = 0.75f * Clamp(0.5f - sd);
+                    }
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
+            }
+            return pixels;
+        }
+
+        /// <summary>
+        /// The ribbon arched round a featured card's top-left corner (the mockup's POPULAR and BEST VALUE): a band of
+        /// <see cref="ShopBodyDesign.CornerThickness"/> along the curve <see cref="ShopBodyDesign.CornerAt"/>, its left end cut flush
+        /// with the box's left edge (the card's), its right end square, a light line along its upper side and its lower side
+        /// deeper, no outline, a soft shadow under it. Straight alpha.
+        /// </summary>
+        public static byte[] Ribbon(int width, int height, ShopBodyDesign.StripColors c)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            const int steps = 96;
+            float half = width / ShopBodyDesign.CornerWidth * ShopBodyDesign.CornerThickness * 0.5f;
+            // The curve, led in by a straight piece from beyond the box's left edge so the left end is cut flush by that edge.
+            var points = new (float X, float Y)[steps + 2];
+            for (int i = 0; i <= steps; i++)
+            {
+                (float fx, float fy) = ShopBodyDesign.CornerAt(i / (float)steps);
+                points[i + 1] = (fx * width, fy * height);
+            }
+
+            (float sx0, float sy0) = (points[2].X - points[1].X, points[2].Y - points[1].Y);
+            float sl = (float)Math.Sqrt(sx0 * sx0 + sy0 * sy0);
+            points[0] = (points[1].X - sx0 / sl * half * 3f, points[1].Y - sy0 / sl * half * 3f);
+            (float ex, float ey) = (points[steps].X - points[steps - 1].X, points[steps].Y - points[steps - 1].Y);
+            float el = (float)Math.Sqrt(ex * ex + ey * ey);
+            ex /= el; ey /= el;
+            float line = Math.Max(1.5f, half * 0.14f);
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    (float across, float beyond) = Across(points, px, py, ex, ey);
+                    (float shadowAcross, float shadowBeyond) = Across(points, px, py - half * 0.22f, ex, ey);
+                    float a = Clamp(half - Math.Abs(across) + 0.5f) * Clamp(0.5f - beyond) * Clamp(px + 0.5f);
+                    Rgba color;
+                    if (a > 0)
+                    {
+                        float t = Clamp((across / half + 1f) * 0.5f);
+                        color = c.Top.Mix(c.Bottom, Smooth(0.35f, 1f, t)).Mix(c.BottomLine, Smooth(0.82f, 1f, t) * 0.8f);
+                        color = color.Mix(c.TopLine, 1 - Smooth(line * 0.6f, line * 1.4f, across + half));
+                    }
+                    else
+                    {
+                        color = ShopBodyDesign.Ink;
+                        a = 0.22f * Clamp((half - Math.Abs(shadowAcross)) / (half * 0.3f)) * Clamp(0.5f - shadowBeyond);
+                    }
+
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
+            }
+            return pixels;
+        }
+
+        /// <summary>A rod with round ends filling the box (the lines either side of the coin packs' title): its highlight along the
+        /// top, its colour and its lower edge. Straight alpha.</summary>
+        public static byte[] Rod(int width, int height, ShopBodyDesign.StripColors c)
         {
             byte[] pixels = new byte[width * height * 4];
             float r = height * 0.5f;
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
-                float px = x + 0.5f, py = y + 0.5f;
-                float qx = Math.Max(0, Math.Abs(px - width * 0.5f) - (width * 0.5f - r));
-                float d = (float)Math.Sqrt(qx * qx + (py - r) * (py - r)) - r;
-                float a = Clamp(0.5f - d) * Clamp(1f - qx / Math.Max(1f, width * 0.5f) * 0.6f);
-                int i = (y * width + x) * 4;
-                pixels[i] = (byte)color.R; pixels[i + 1] = (byte)color.G; pixels[i + 2] = (byte)color.B; pixels[i + 3] = (byte)(255 * a * color.A / 255f);
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    float qx = Math.Max(0, Math.Abs(px - width * 0.5f) - (width * 0.5f - r));
+                    float d = (float)Math.Sqrt(qx * qx + (py - r) * (py - r)) - r;
+                    float a = Clamp(0.5f - d);
+                    if (a <= 0) continue;
+                    float v = py / height;
+                    Rgba color = c.Top.Mix(c.TopLine, 1 - Smooth(0.15f, 0.45f, v)).Mix(c.BottomLine, Smooth(0.6f, 1f, v));
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
             }
             return pixels;
+        }
+
+        /// <summary>
+        /// A raised slab of the profile's mockup (2026-12-18): a rounded box of <paramref name="radius"/> pixels whose face, from
+        /// its top colour to its bottom one, has a light line of <paramref name="top"/> pixels along its top and thin sides of
+        /// <paramref name="side"/>, standing on a lip of <paramref name="lip"/> pixels (its lower edge deeper), and a soft shadow
+        /// <paramref name="drop"/> pixels under it. The slab fills the box but the drop at its foot. Straight alpha.
+        /// </summary>
+        public static byte[] Slab(int width, int height, float radius, float top, float side, float lip, float drop, ShopBodyDesign.SlabColors c)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            float body = height - drop;
+            radius = Math.Min(radius, Math.Min(width, body - lip) * 0.5f);
+            top = Math.Max(1.2f, top); side = Math.Max(1f, side); lip = Math.Max(1.5f, lip);
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    (float face, float ny) = Rounded(px, py, 0, 0, width, body - lip, radius);
+                    (float under, _) = Rounded(px, py, 0, lip, width, body, radius);
+                    Rgba color;
+                    float a;
+                    if (face < 0.5f)
+                    {
+                        float v = py / Math.Max(1f, body - lip);
+                        color = c.FaceTop.Mix(c.FaceBottom, Smooth(0.05f, 0.95f, v));
+                        float edge = -face;
+                        color = color.Mix(c.Side, (1 - Smooth(side * 0.6f, side * 1.4f, edge)) * (1 - Math.Abs(ny)));
+                        if (ny < 0) color = color.Mix(c.TopLine, (1 - Smooth(top * 0.6f, top * 1.3f, edge)) * Smooth(0.1f, 0.7f, -ny));
+                        a = Clamp(0.5f - face);
+                        if (a < 1f)
+                        {
+                            float la = Clamp(0.5f - under);
+                            Rgba below = c.Lip;
+                            color = below.Mix(color, a / Math.Max(0.001f, a + la * (1 - a)));
+                            a = a + la * (1 - a);
+                        }
+                    }
+                    else if (under < 0.5f)
+                    {
+                        float v = Clamp((py - (body - lip - radius * 0.3f)) / Math.Max(1f, lip + radius * 0.3f));
+                        color = c.Lip.Mix(c.LipEdge, Smooth(0.45f, 1f, v) * 0.85f);
+                        color = color.Mix(c.LipEdge, 1 - Smooth(0.6f, 1.6f, -under));
+                        a = Clamp(0.5f - under);
+                    }
+                    else { color = c.Shadow; a = 0f; }
+
+                    if (a < 1f)
+                    {
+                        // The shadow on the page, under the lip.
+                        (float shade, _) = Rounded(px, py, drop * 0.3f, lip + drop * 0.5f, width - drop * 0.3f, height - 0.5f, radius);
+                        float sa = 0.42f * Clamp((-shade + drop * 0.25f) / (drop * 0.75f));
+                        if (sa > 0)
+                        {
+                            color = a > 0 ? color.Mix(c.Shadow, sa * (1 - a) / Math.Max(0.001f, a + sa * (1 - a))) : c.Shadow;
+                            a = a + sa * (1 - a);
+                        }
+                    }
+
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
+            }
+            return pixels;
+        }
+
+        /// <summary>
+        /// A rounded ring of <paramref name="thickness"/> pixels filling the box (the green rim round the badge worn): its colour
+        /// from top to bottom, a highlight along its upper part's middle and darker edges either side. Straight alpha.
+        /// </summary>
+        public static byte[] Ring(int width, int height, float radius, float thickness, ShopBodyDesign.StripColors c)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            radius = Math.Min(radius, Math.Min(width, height) * 0.5f);
+            float edge = Math.Max(1f, thickness * 0.16f);
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    (float d, float ny) = Rounded(px, py, 0, 0, width, height, radius);
+                    float inside = -d;
+                    float a = Clamp(inside + 0.5f) * Clamp(thickness - inside + 0.5f);
+                    if (a <= 0) continue;
+                    float t = inside / thickness;
+                    Rgba color = c.Top.Mix(c.Bottom, Smooth(0.15f, 1f, py / height));
+                    color = color.Mix(c.TopLine, (float)Math.Exp(-Math.Pow((t - 0.42f) / 0.2f, 2)) * (0.3f + 0.6f * Math.Max(0, -ny)));
+                    color = color.Mix(c.BottomLine, 1 - Smooth(edge * 0.5f, edge * 1.5f, Math.Min(inside, thickness - inside)));
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
+            }
+            return pixels;
+        }
+
+        /// <summary>
+        /// A sunk well of the profile's mockup (Edit profile's grid): a rounded box of <paramref name="radius"/> pixels in a
+        /// border of <paramref name="border"/> pixels, its face shaded at the top and lighter <paramref name="shade"/> pixels
+        /// down. Straight alpha.
+        /// </summary>
+        public static byte[] SunkWell(int width, int height, float radius, float border, float shade, ShopBodyDesign.StripColors c)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            radius = Math.Min(radius, Math.Min(width, height) * 0.5f);
+            border = Math.Max(1.2f, border);
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    (float d, _) = Rounded(px, py, 0, 0, width, height, radius);
+                    float a = Clamp(0.5f - d);
+                    if (a <= 0) continue;
+                    Rgba color = c.Top.Mix(c.Bottom, Smooth(0f, 1f, py / Math.Max(1f, shade)));
+                    color = color.Mix(c.Top, 0.6f * (1 - Smooth(0f, border * 4f, -d)));
+                    color = color.Mix(c.TopLine, 1 - Smooth(border - 0.6f, border + 0.6f, -d));
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * width + x) * 4, red, green, blue, alpha);
+            }
+            return pixels;
+        }
+
+        /// <summary>
+        /// A round button of the profile's mockup filling the square (the blue arrows, the green pencil): a ring of
+        /// <paramref name="ring"/> colours (light at the top, warmer at the bottom, its outer edge) round a glossy face of
+        /// <paramref name="face"/> colours (light at the top to deep at the bottom, a soft gloss over its top, its inner edge).
+        /// Straight alpha.
+        /// </summary>
+        public static byte[] RoundButton(int size, float ringShare, ShopBodyDesign.StripColors ring, ShopBodyDesign.StripColors face)
+        {
+            byte[] pixels = new byte[size * size * 4];
+            float r = size * 0.5f - 0.5f, band = Math.Max(2f, size * ringShare), c0 = size * 0.5f;
+            for (int y = 0; y < size; y++) for (int x = 0; x < size; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    float dx = px - c0, dy = py - c0, d = (float)Math.Sqrt(dx * dx + dy * dy) - r;
+                    float a = Clamp(0.5f - d);
+                    if (a <= 0) continue;
+                    float v = py / size, inside = -d;
+                    Rgba color;
+                    if (inside < band)
+                    {
+                        color = ring.Top.Mix(ring.Bottom, Smooth(0.3f, 0.95f, v));
+                        color = color.Mix(ring.TopLine, 0.6f * Smooth(0.3f, 0.9f, -dy / r) * (float)Math.Exp(-Math.Pow((inside / band - 0.45f) / 0.3f, 2)));
+                        color = color.Mix(ring.BottomLine, 1 - Smooth(0.4f, 1.6f, inside));
+                    }
+                    else
+                    {
+                        float fr = r - band, fy = dy / fr;
+                        color = face.Top.Mix(face.Bottom, Smooth(-0.7f, 0.9f, fy));
+                        float gloss = (float)Math.Exp(-Math.Pow((fy + 0.52f) / 0.22f, 2) - Math.Pow(dx / fr / 0.62f, 2));
+                        color = color.Mix(face.TopLine, 0.55f * gloss);
+                        color = color.Mix(face.BottomLine, 1 - Smooth(0.4f, 1.8f, inside - band));
+                    }
+
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                Store(pixels, (y * size + x) * 4, red, green, blue, alpha);
+            }
+            return pixels;
+        }
+
+        /// <summary>The signed distance from a rounded box and the vertical share of its outward normal there (−1 up, 1 down).</summary>
+        private static (float Distance, float NormalY) Rounded(float px, float py, float left, float top, float right, float bottom, float radius)
+        {
+            float cx = (left + right) * 0.5f, cy = (top + bottom) * 0.5f;
+            float qx = Math.Abs(px - cx) - ((right - left) * 0.5f - radius), qy = Math.Abs(py - cy) - ((bottom - top) * 0.5f - radius);
+            float ox = Math.Max(0, qx), oy = Math.Max(0, qy), outside = (float)Math.Sqrt(ox * ox + oy * oy);
+            float distance = outside + Math.Min(Math.Max(qx, qy), 0) - radius;
+            float ny = outside > 0.001f ? Math.Sign(py - cy) * oy / outside : qy >= qx ? Math.Sign(py - cy) : 0;
+            return (distance, ny);
+        }
+
+        /// <summary>Across a polyline: the signed distance from it (negative on its upper side) and how far past its end square the point lies.</summary>
+        private static (float Across, float Beyond) Across((float X, float Y)[] points, float px, float py, float ex, float ey)
+        {
+            float best = float.MaxValue, sign = 1;
+            for (int i = 0; i < points.Length - 1; i++)
+            {
+                (float ax, float ay) = points[i];
+                (float bx, float by) = points[i + 1];
+                float dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+                float t = l2 > 0 ? Math.Max(0, Math.Min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+                float qx = ax + dx * t - px, qy = ay + dy * t - py, dist = qx * qx + qy * qy;
+                if (dist < best) { best = dist; sign = (dx * (py - ay) - dy * (px - ax)) >= 0 ? 1 : -1; }
+            }
+
+            (float lx, float ly) = points[points.Length - 1];
+            return ((float)Math.Sqrt(best) * sign, (px - lx) * ex + (py - ly) * ey);
+        }
+
+        private static float ShadowAt(float distance, float pad) => 0.14f * (float)Math.Exp(-Math.Max(0, distance) * Math.Max(0, distance) / Math.Max(1f, pad * pad));
+
+        private static void Store(byte[] pixels, int i, float red, float green, float blue, float alpha)
+        {
+            if (alpha > 0.001f) { pixels[i] = (byte)(red / alpha); pixels[i + 1] = (byte)(green / alpha); pixels[i + 2] = (byte)(blue / alpha); }
+            pixels[i + 3] = (byte)Math.Min(255, 255 * alpha * 0.25f);
         }
 
         private static float Side(float px, float py, float ax, float ay, float bx, float by) => (bx - ax) * (py - ay) - (by - ay) * (px - ax);
