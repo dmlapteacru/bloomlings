@@ -915,7 +915,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   are unchanged (the mockup's differ), the header keeps no back and the coins without "+" (2026-12-16). Since the owner's
   "come as close as you can to the mockups' layout and plaques" of that day the cards are the mockup's raised plaques
   (`ShopBodyRaster.Plaque`, `Band`, `RaisedWell`, `Ribbon`, `Rod`, the colours `ShopBodyDesign.PlaqueColors`,
-  `StripColors`), the page's margins and tabs measured on it (`ReferenceStoreRegions`). The profile page (the kit's
+  `StripColors`), the page's margins and tabs measured on it (`ReferenceStoreRegions`). Since the owner's word of that day ("the purchase buttons must be bigger, about 25 %"; a gap from the big box's edge to the small one; "the small boxes have a shadow all round") the price buttons are a quarter taller than the mockup's (`ShopBodyDesign.FeaturedBuy`, `PlainBuy`, `SlimBuy`, `CoinBuy`, their letters with them; the bundles and coin packs a little taller for them) and the booster wells stand clear of the card's edges and band (`WellTopGap`, `WellRightGap`, `WellBandGap`) in a soft warm shadow all round (`WellShadow`, `WellPicture`). The profile page (the kit's
   `ProfilePageLook`, measured on the mockup in shares of the width, the gaps then the tiles giving way on a short screen; the
   playtest's `ProfileScreen`): back and the "Profile" sign; the player's card a raised cream slab (`ShopBodyRaster.Slab`,
   `ShopBodyDesign.ProfileCard`) with the avatar in its frame inside it, the name in maroon with a round green pencil in a gold
