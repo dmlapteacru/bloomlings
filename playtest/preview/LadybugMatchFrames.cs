@@ -131,7 +131,9 @@ namespace Bloomlings.Playtest.Preview
                 TapCard(p, app, a);
                 Run(app, p, 0.3f);
                 TapCard(p, app, b);
-                Run(app, p, 0.9f);
+                Run(app, p, 0.05f);
+                Expect(s.Busy(app.Now), "no attempt starts while the golden pair turns up, before the show");
+                Run(app, p, 0.85f);
                 Expect(s.RevealAt >= 0f && LadybugMatchLook.Revealing(app.Now - s.RevealAt) && s.Busy(app.Now), "the show plays, taps wait");
                 Expect(Shows(p, PlaytestText.T("minigame.ladybug.remember")) && p.Slots.Contains("ui.minigame.ladybug.reveal"), "Remember them!");
                 Expect(p.DrawnSprites.Contains(LadybugMatchScreen.Gold) == p.HasSprite(LadybugMatchScreen.Gold), "the gold faces");

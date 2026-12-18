@@ -68,10 +68,10 @@ namespace Bloomlings.Playtest.Design
             return t < end ? t : -1f;
         }
 
-        /// <summary>Whether a tap on the cards waits: a miss held up, the golden pair's show, the passage.</summary>
+        /// <summary>Whether a tap on the cards waits: a miss held up, the golden pair's show (from its match on), the passage.</summary>
         public bool Busy(float now) =>
             (Game.Missed.A >= 0 && MissAt >= 0f && now - MissAt < LadybugMatchLook.MissHold)
-            || (RevealAt >= 0f && LadybugMatchLook.Revealing(now - RevealAt))
+            || (RevealAt >= 0f && now - RevealAt >= -LadybugMatchLook.TurnSeconds && now - RevealAt < LadybugMatchLook.RevealSeconds)
             || Passage(now) >= 0f;
 
         /// <summary>Turns a miss back once it was held long enough (the page's clock).</summary>
