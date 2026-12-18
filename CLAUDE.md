@@ -923,7 +923,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   bottom the red "Level N" button with N in a heart. The season's levels are the Valentine series
   (`content/events/valentine/published`, a dev pack of its `game/`, the APK's `season/` assets, `EventPack.ReadSet`), cut
   into the map's 10 chests (`HeartWeekTrail`: chest k at round((k+1)·levels/10) wins); a season level (`RoundBrowse.Season`)
-  has the sign "Heart Week N / M", back and Next return to the page and a win counts once; after a chest is reached the map
+  has the sign "Heart Week N / M", back and Next return to the page and a win counts once; an event level's bar has the
+  speed pill as a main level's (the owner, 2026-12-18: it ran at ×2 from the saved speed-up with no button); after a chest is reached the map
   glides on to the next (`GlideDelay`, `GlideSeconds`). A tap on a chest opens its tooltip with its prizes
   (`HeartWeekLook.Prizes`, stand-ins, shown, not credited; since the owner's word of 2026-12-15, "softer", a cream bubble in a
   thin rose line with a faint shadow, no wooden frame, `ui.heartweek.tip_*`). The progress lives in memory only (`HeartWeekSession`); the
