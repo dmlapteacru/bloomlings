@@ -123,37 +123,39 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// A raised cream well (the boosters' panel on the mockup's bundles): a rounded box of <paramref name="radius"/> pixels, a
-        /// white line along its top, the face from its top colour to its bottom one and a soft warm shadow under its foot. Straight
+        /// A raised cream well (the boosters' panel on the mockup's bundles): a rounded box whose corners are
+        /// <paramref name="radiusShare"/> of its width, set <see cref="ShopBodyDesign.WellShadow"/> of the picture's width in from
+        /// its sides (<see cref="ShopBodyDesign.WellPicture"/>), with a white line along its top, the face from its top colour to
+        /// its bottom one, a thin warm edge all round, and a soft warm shadow round its whole edge, lighter over its top and fuller
+        /// under its foot (the owner's word of 2026-12-18: "the small boxes have a shadow on the mockup, all round"). Straight
         /// alpha.
         /// </summary>
-        public static byte[] RaisedWell(int width, int height, float radius, ShopBodyDesign.StripColors c)
+        public static byte[] RaisedWell(int width, int height, float radiusShare, ShopBodyDesign.StripColors c)
         {
             byte[] pixels = new byte[width * height * 4];
-            float drop = Math.Max(2f, height * 0.025f);
-            radius = Math.Min(radius, Math.Min(width, height - drop) * 0.5f);
-            float line = Math.Max(1.5f, height * 0.012f);
+            float spread = Math.Max(2f, width * ShopBodyDesign.WellShadow / (1f + 2f * ShopBodyDesign.WellShadow));
+            float left = spread, top = spread * ShopBodyDesign.WellShadowTop, right = width - spread, bottom = height - spread * ShopBodyDesign.WellShadowBottom;
+            float shapeH = bottom - top, radius = Math.Min((right - left) * radiusShare, Math.Min(right - left, shapeH) * 0.5f);
+            float line = Math.Max(1.5f, shapeH * 0.012f), edge = Math.Max(1f, shapeH * 0.007f), drop = spread * 0.28f;
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
                 float red = 0, green = 0, blue = 0, alpha = 0;
                 for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
                 {
                     float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
-                    (float d, float ny) = Rounded(px, py, 0, 0, width, height - drop, radius);
-                    float a = Clamp(0.5f - d);
-                    Rgba color;
-                    if (a > 0)
-                    {
-                        color = c.Top.Mix(c.Bottom, Smooth(0.15f, 1f, py / (height - drop)));
-                        if (ny < 0) color = color.Mix(c.TopLine, (1 - Smooth(line * 0.5f, line * 1.6f, -d)) * Smooth(0.3f, 0.8f, -ny));
-                        color = color.Mix(c.BottomLine, 0.25f * (1 - Smooth(0f, drop * 1.6f, -d)) * Math.Max(0, ny));
-                    }
-                    else
-                    {
-                        (float sd, _) = Rounded(px, py, 0, drop, width, height, radius);
-                        color = c.BottomLine;
-                        a = 0.75f * Clamp(0.5f - sd);
-                    }
+                    (float d, float ny) = Rounded(px, py, left, top, right, bottom, radius);
+                    float cover = Clamp(0.5f - d);
+                    Rgba color = c.Top.Mix(c.Bottom, Smooth(0.15f, 1f, (py - top) / shapeH));
+                    if (ny < 0) color = color.Mix(c.TopLine, (1 - Smooth(line * 0.5f, line * 1.6f, -d)) * Smooth(0.3f, 0.8f, -ny));
+                    color = color.Mix(c.BottomLine, 0.25f * (1 - Smooth(0f, drop * 1.6f, -d)) * Math.Max(0, ny));
+                    color = color.Mix(c.BottomLine, (0.3f + 0.4f * Math.Max(0, ny)) * (1 - Smooth(edge * 0.5f, edge * 1.8f, -d)));
+                    // The shadow: the well's own shape a little lower, its edge fading out over the spread.
+                    (float sd, _) = Rounded(px, py, left, top + drop, right, bottom + drop, radius);
+                    float fall = 1 - Smooth(-spread * 0.2f, spread, sd);
+                    float shade = 0.8f * fall * (float)Math.Sqrt(fall);
+                    float a = cover + shade * (1 - cover);
+                    if (a <= 0) continue;
+                    color = c.BottomLine.Darken(0.06f).Mix(color, cover / a);
                     red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
                 }
                 Store(pixels, (y * width + x) * 4, red, green, blue, alpha);

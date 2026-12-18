@@ -51,7 +51,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A bundle's name on its band (the mockup's big white letters).</summary>
         public static readonly TypeStyle BandType = new TypeStyle("type.shop.band", 80, true, false, 0, 24);
         /// <summary>The price on a purchase button of the Packs tab (the mockup's big white letters in a green outline).</summary>
-        public static readonly TypeStyle BuyType = new TypeStyle("type.shop.buy", 74, true, false, 0, 24);
+        public static readonly TypeStyle BuyType = new TypeStyle("type.shop.buy", 80, true, false, 0, 24);
         public static TextLook Letters => new TextLook(Rgba.White, Cream, Ink, 0.075f, 0.035f, 0.12f);
         public static TextLook DarkLetters => TextLook.Plain(Ink);
         public static readonly Rgba MoneyInk = Rgba.FromHex("#205B0D");
@@ -176,12 +176,35 @@ namespace Bloomlings.Client.UI.Design
             return nodes;
         }
 
-        /// <summary>The cards' heights in shares of the column's width, and the gaps (the owner's mockup of 2026-12-18).</summary>
-        public const float FeaturedShare = 0.497f, PlainShare = 0.358f, SlimShare = 0.209f, SectionShare = 0.075f, CardGap = 0.0225f;
+        /// <summary>The cards' heights in shares of the column's width, and the gaps (the owner's mockup of 2026-12-18; the bundles
+        /// a little taller than its since the owner's word of that day for their taller price buttons and the room round their
+        /// wells).</summary>
+        public const float FeaturedShare = 0.526f, PlainShare = 0.401f, SlimShare = 0.209f, SectionShare = 0.075f, CardGap = 0.0225f;
+        /// <summary>The price buttons' heights in shares of the column's width: the featured bundles', the cream bundles', Remove
+        /// Ads' and the coin packs' (the owner's word of 2026-12-18: "the purchase buttons must be bigger, they are too narrow in
+        /// height, about 25 %": a quarter taller than the mockup's measures).</summary>
+        public const float FeaturedBuy = 0.12f, PlainBuy = 0.107f, SlimBuy = 0.1136f, CoinBuy = 0.113f;
+        /// <summary>The booster well's room inside a bundle (the owner's word of 2026-12-18: "inner padding in the big box, so
+        /// there is a gap from its edge to the small box"): from the card's outer edge to the well's top and right side, and from
+        /// the well's foot to the band, in shares of the column's width.</summary>
+        public const float WellTopGap = 0.04f, WellRightGap = 0.046f, WellBandGap = 0.024f;
+        /// <summary>The booster well's shadow all round it (the owner's word of 2026-12-18, "the small boxes have a shadow on the
+        /// mockup, all round"): how far it reaches past the well's sides in shares of the well's width, and over its top and under
+        /// its foot in shares of that reach.</summary>
+        public const float WellShadow = 0.04f, WellShadowTop = 0.75f, WellShadowBottom = 1.3f;
+        /// <summary>The picture of the well <paramref name="well"/>: the well with its shadow's reach round it
+        /// (<see cref="ShopBodyRaster.RaisedWell"/>).</summary>
+        public static Box WellPicture(Box well)
+        {
+            float s = well.Width * WellShadow;
+            return new Box(well.Left - s, well.Top - s * WellShadowTop, well.Right + s, well.Bottom + s * WellShadowBottom);
+        }
         public const int CoinColumns = 3;
         /// <summary>The coin packs' grid: its inset from the column's sides, the gaps between the cards and between the rows,
         /// and a card's height over its width.</summary>
-        public const float CoinInset = 0.006f, CoinGap = 0.0133f, CoinRowGap = 0.0164f, CoinAspect = 1.205f;
+        public const float CoinInset = 0.006f, CoinGap = 0.0133f, CoinRowGap = 0.0164f, CoinAspect = 1.275f;
+        /// <summary>A coin pack card's width in shares of the column's width.</summary>
+        public static float CoinColumnShare => (1f - (CoinInset * 2f) - (CoinGap * (CoinColumns - 1))) / CoinColumns;
         /// <summary>The ribbon arched round a featured card's top-left corner (the mockup's POPULAR and BEST VALUE): its box in
         /// shares of the column's width from the card's left edge and from over the card's top, its thickness, and the arch, a
         /// curve from the left end (cut flush with the card's edge, rising at 40°) to the right end (rising at 11°), in shares of
@@ -250,10 +273,10 @@ namespace Bloomlings.Client.UI.Design
         private static void Featured(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text, float column)
         {
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: o.Look));
-            Art(n, Fit(In(b, 0.046f, 0.031f, 0.541f, 0.74f), ArtAspect(o.Art)), o.Art);
-            Label(n, In(b, 0.10f, 0.555f, 0.56f, 0.775f), NumberText.Group(o.Petals), BigAmount, AmountLetters);
-            RewardPanel(n, In(b, 0.568f, 0.072f, 0.958f, 0.72f), o.Boosters!, o.Look);
-            Band(n, b, o, text, 0.753f, 0.967f, BandType, BuyType);
+            Art(n, Fit(In(b, 0.046f, 0.029f, 0.541f, 0.72f), ArtAspect(o.Art)), o.Art);
+            Label(n, In(b, 0.10f, 0.546f, 0.56f, 0.753f), NumberText.Group(o.Petals), BigAmount, AmountLetters);
+            Box band = Band(n, b, o, text, 0.732f, 0.9696f, BandType, BuyType, column * FeaturedBuy);
+            RewardPanel(n, WellBox(b, band, 0.568f, column), o.Boosters!, o.Look);
             Box corner = new Box(b.Left, b.Top - column * CornerOver, b.Left + column * CornerWidth, b.Top - column * CornerOver + column * CornerHeight);
             n.Add(new ShopVisual(ShopVisualKind.Corner, corner, Group: o.Look));
             (float mx, float my) = CornerAt(0.5f);
@@ -268,22 +291,26 @@ namespace Bloomlings.Client.UI.Design
         private static void Plain(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text)
         {
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: o.Look));
-            Art(n, Fit(In(b, 0.06f, 0.012f, 0.494f, 0.736f), ArtAspect(o.Art)), o.Art);
-            Label(n, In(b, 0.08f, 0.48f, 0.52f, 0.75f), NumberText.Group(o.Petals), Amount, AmountLetters);
-            RewardPanel(n, In(b, 0.563f, 0.04f, 0.958f, 0.73f), o.Boosters!, o.Look);
-            Band(n, b, o, text, 0.745f, 0.966f, BandSmallType, BuySmallType);
+            Art(n, Fit(In(b, 0.06f, 0.015f, 0.494f, 0.726f), ArtAspect(o.Art)), o.Art);
+            Label(n, In(b, 0.08f, 0.497f, 0.52f, 0.738f), NumberText.Group(o.Petals), Amount, AmountLetters);
+            Box band = Band(n, b, o, text, 0.733f, 0.970f, BandSmallType, BuyType, b.Width * PlainBuy);
+            RewardPanel(n, WellBox(b, band, 0.563f, b.Width), o.Boosters!, o.Look);
         }
 
-        /// <summary>The band along a bundle's foot between the card's rims, in its colour: the name at the left, the green price at
-        /// the right filling the band's height.</summary>
-        private static void Band(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text, float top, float bottom, TypeStyle name, TypeStyle price)
+        /// <summary>The band along a bundle's foot between the card's rims, in its colour: the name at the left, the green price
+        /// at the right, <paramref name="buy"/> tall on the band's middle. Returns the band.</summary>
+        private static Box Band(List<ShopVisual> n, Box b, ShopOffer o, Func<string, string> text, float top, float bottom, TypeStyle name, TypeStyle price, float buy)
         {
             Box band = new Box(b.Left + b.Width * 0.0135f, b.Top + b.Height * top, b.Right - b.Width * 0.0135f, b.Top + b.Height * bottom);
             n.Add(new ShopVisual(ShopVisualKind.Ribbon, band, Group: o.Look));
             n.Add(new ShopVisual(ShopVisualKind.Text, new Box(b.Left + b.Width * (o.Look == ShopGroup.Plain ? 0.093f : 0.087f), band.Top, b.Left + b.Width * 0.62f, band.Bottom), text(o.NameKey), Type: name, Look: BandLetters(o.Look), Left: true));
-            float over = o.Look == ShopGroup.Plain ? band.Height * 0.04f : -band.Height * 0.05f;
-            Buy(n, new Box(b.Left + b.Width * (o.Look == ShopGroup.Plain ? 0.645f : 0.637f), band.Top - over, b.Right - b.Width * 0.026f, band.Bottom + over), o.Price, o.Id, price);
+            Buy(n, new Box(b.Left + b.Width * (o.Look == ShopGroup.Plain ? 0.645f : 0.637f), band.CenterY - buy / 2f, b.Right - b.Width * 0.026f, band.CenterY + buy / 2f), o.Price, o.Id, price);
+            return band;
         }
+
+        /// <summary>A bundle's booster well: from <paramref name="left"/> of the card's width to <see cref="WellRightGap"/> short
+        /// of its right edge, <see cref="WellTopGap"/> under its top, <see cref="WellBandGap"/> over its band.</summary>
+        private static Box WellBox(Box b, Box band, float left, float column) => new Box(b.Left + b.Width * left, b.Top + column * WellTopGap, b.Right - column * WellRightGap, band.Top - column * WellBandGap);
 
         /// <summary>The slim mint Remove Ads: its picture filling the card's height, the title and two lines under it (the key's
         /// <c>|</c> breaks them), the price.</summary>
@@ -295,7 +322,8 @@ namespace Bloomlings.Client.UI.Design
             string[] lines = text("store.remove_ads_details").Split('|');
             for (int i = 0; i < lines.Length && i < 2; i++)
                 Label(n, In(b, 0.31f, 0.525f + (i * 0.18f), 0.69f, 0.745f + (i * 0.18f)), lines[i], Small, DetailLetters);
-            Buy(n, In(b, 0.692f, 0.315f, 0.985f, 0.75f), o.Price, o.Id, BuyType);
+            float buy = b.Width * SlimBuy, middle = b.Top + b.Height * 0.5325f;
+            Buy(n, new Box(b.Left + b.Width * 0.692f, middle - buy / 2f, b.Left + b.Width * 0.985f, middle + buy / 2f), o.Price, o.Id, BuyType);
         }
 
         /// <summary>The coin packs' title between two lines, the box's middle on the lines' middle.</summary>
@@ -312,14 +340,15 @@ namespace Bloomlings.Client.UI.Design
         {
             n.Add(new ShopVisual(ShopVisualKind.Card, b, Group: ShopGroup.Coins));
             Art(n, CoinArt(b, o.Art), o.Art);
-            Label(n, In(b, 0.04f, 0.505f, 0.96f, 0.705f), NumberText.Group(o.Petals), CoinAmount, CoinLetters);
-            Buy(n, In(b, 0.041f, 0.719f, 0.959f, 0.953f), o.Price, o.Id, BuySmallType);
+            Label(n, In(b, 0.04f, 0.477f, 0.96f, 0.666f), NumberText.Group(o.Petals), CoinAmount, CoinLetters);
+            float buy = b.Width * CoinBuy / CoinColumnShare, foot = b.Bottom - b.Width * 0.0565f;
+            Buy(n, new Box(b.Left + b.Width * 0.041f, foot - buy, b.Left + b.Width * 0.959f, foot), o.Price, o.Id, BuySmallType);
         }
 
         /// <summary>The boosters in a raised cream well, two by two, each its icon with its count over the icon's foot.</summary>
         private static void RewardPanel(List<ShopVisual> n, Box b, BoosterGrant g, ShopGroup group)
         {
-            n.Add(new ShopVisual(ShopVisualKind.RewardBox, b, Group: group));
+            n.Add(new ShopVisual(ShopVisualKind.RewardBox, group >= ShopGroup.Popular ? WellPicture(b) : b, Group: group));
             float padX = b.Width * 0.05f, padY = b.Height * 0.035f;
             float cellW = (b.Width - padX * 2) / 2f, cellH = (b.Height - padY * 2) / 2f;
             float side = Math.Min(cellW * 0.84f, cellH * 0.86f);
@@ -413,7 +442,7 @@ namespace Bloomlings.Client.UI.Design
         public static readonly TypeStyle BigAmount = new TypeStyle("type.shop.amount_big", 88, true, false, 0, 24);
         public static readonly TypeStyle CoinAmount = new TypeStyle("type.shop.amount_coin", 66, true, false, 0, 20);
         public static readonly TypeStyle BandSmallType = new TypeStyle("type.shop.band_small", 56, true, false, 0, 20);
-        public static readonly TypeStyle BuySmallType = new TypeStyle("type.shop.buy_small", 46, true, false, 0, 18);
+        public static readonly TypeStyle BuySmallType = new TypeStyle("type.shop.buy_small", 54, true, false, 0, 18);
         public static readonly TypeStyle SlimTitleType = new TypeStyle("type.shop.slim_title", 60, true, false, 0, 20);
         public static readonly TypeStyle SectionType = new TypeStyle("type.shop.section", 84, true, false, 0, 24);
         /// <summary>The amounts under the bundles' pictures: white in a dark brown outline.</summary>
@@ -427,7 +456,7 @@ namespace Bloomlings.Client.UI.Design
             : group == ShopGroup.Royal ? new TextLook(Rgba.White, Rgba.FromHex("#EAE1F4"), Rgba.FromHex("#1C004D"), 0.095f, 0.05f, 0.12f)
             : new TextLook(Rgba.White, Rgba.FromHex("#EEF2FF"), Rgba.FromHex("#05228C"), 0.065f, 0.09f, 0.12f);
         /// <summary>A price: white in a dark green outline, the smaller price's outline relatively thicker.</summary>
-        public static TextLook BuyLetters(TypeStyle type) => new TextLook(Rgba.White, Rgba.White, Rgba.FromHex("#003D00"), type.Size < 50 ? 0.088f : 0.07f, type.Size < 50 ? 0.088f : 0.07f, 0.1f);
+        public static TextLook BuyLetters(TypeStyle type) => new TextLook(Rgba.White, Rgba.White, Rgba.FromHex("#003D00"), type.Size < 60 ? 0.088f : 0.07f, type.Size < 60 ? 0.088f : 0.07f, 0.1f);
         /// <summary>The ribbon's word: white in a dark red outline on the red ribbon, brown on the gold one.</summary>
         public static TextLook CornerLetters(ShopGroup group) => group == ShopGroup.Royal ? new TextLook(Rgba.FromHex("#572502"), Rgba.FromHex("#4E1803"), Rgba.FromHex("#4E1803"), 0, 0, 0) : new TextLook(Rgba.White, Rgba.White, Rgba.FromHex("#690401"), 0.11f, 0.02f, 0.08f);
         /// <summary>Remove Ads' title: white in a dark brown outline, as every other title.</summary>
@@ -447,7 +476,7 @@ namespace Bloomlings.Client.UI.Design
             ShopVisualKind.Corner => ShopBodyRaster.Ribbon(w, h, CornerColors(group)),
             ShopVisualKind.Line => ShopBodyRaster.Rod(w, h, SectionLine),
             ShopVisualKind.Well => ShopBodyRaster.Framed(w, h, 0.48f, InsetBorder, Well, 0.08f, true, 0.18f),
-            ShopVisualKind.RewardBox when group >= ShopGroup.Popular => ShopBodyRaster.RaisedWell(w, h, w * 0.118f, group == ShopGroup.Royal ? RoyalWell : CreamWell),
+            ShopVisualKind.RewardBox when group >= ShopGroup.Popular => ShopBodyRaster.RaisedWell(w, h, 0.118f, group == ShopGroup.Royal ? RoyalWell : CreamWell),
             ShopVisualKind.RewardBox => ShopBodyRaster.Framed(w, h, 0.18f, InsetBorder, Card, 0.03f, true),
             ShopVisualKind.Card when group >= ShopGroup.Popular => NewCard(w, h, group),
             _ => ShopBodyRaster.Framed(w, h, group == ShopGroup.Boosters ? 0.20f : 0.16f, Border(group), Card, 0.038f),
