@@ -780,10 +780,6 @@ minigame.lucky.saved,Saved +{0}
 minigame.lucky.lost,Lost {0}
 minigame.lucky.plus,+{0}
 minigame.lucky.empty,"No baskets left: win levels to get more"
-minigame.lucky.mushrooms,{0} mushrooms
-minigame.lucky.snails,{0} snails
-minigame.lucky.snails_one,1 snail
-minigame.lucky.entry,Entry
 minigame.lucky.explain.risk,"*Snails* hide under the mushrooms:|one comes out, the basket is ^lost^"
 minigame.lucky.explain.baskets,"One *basket* opens a glade,|its mushrooms are free"
 minigame.lucky.explain.crystal,"A *crystal* multiplies|the basket's coins"

@@ -391,7 +391,7 @@ teal glow, plain purple walls, the title on the wooden sign and coloured discs s
 | O5 | `lucky-coins.png`, `lucky-crystals.png`, `lucky-snail.png` | 384 × 317, 320 × 378, 384 × 324 | the finds: coins with +N, crystals with their factor (×2, ×3, ×5), the snail | `ui.minigame.lucky.find` |
 | O6 | `lucky-coin.png` | 192 × 192 | a coin: the saved coins' pill and the coins flying into it | `ui.minigame.lucky.saved` |
 | O7 | `lucky-ticket.png` | 256 × 228 | a basket with a handle: the baskets' pill, the entry on the button and the sign, the bubbles' token | `ui.minigame.lucky.ticket` |
-| O8 | `lucky-basket.png`, `lucky-plate.png` | 1024 × 248, 640 × 169 | the long basket holding the finds, and the cream plate of what it holds (also the walls' sign, stretched by its middle) | `ui.minigame.lucky.basket` |
+| O8 | `lucky-basket.png`, `lucky-plate.png` | 1024 × 248, 640 × 169 | the long basket holding the finds, and the cream plate of what it holds (also the walls' sign, as a 9-slice) | `ui.minigame.lucky.basket` |
 | O9 | `lucky-twig-idle.png`, `lucky-twig-joy.png`, `lucky-twig-sad.png` | 320 × 413 | Twig's head over the basket: calm, laughing once saved, sad once lost | `ui.minigame.lucky.twig` |
 | O10 | `bubble-lucky.png` | 445 × 488 | a red mushroom with a snail and two coins on a mossy stone: Home's Mushrooms bubble | `ui.home.bubble.lucky` |
 

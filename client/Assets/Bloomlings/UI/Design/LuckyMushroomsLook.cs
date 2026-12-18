@@ -233,21 +233,36 @@ namespace Bloomlings.Client.UI.Design
             return (a, 0.7f + (0.3f * a));
         }
 
+        /// <summary>The sign's sizes in reference units: the snail's icon, each reward's, the gap between them, the plate's padding, and the rewards a row.</summary>
+        public const float SignSnail = 230f, SignIcon = 190f, SignGap = 34f, SignPad = 56f;
+
+        public const int SignColumns = 3;
+
         /// <summary>
-        /// The sign on the closed walls (reference units over <paramref name="safe"/>): the owner's plate holding the next glade's
-        /// title, a row with its mushrooms and its snails, a row of its possible finds, and its entry (one basket), round the
-        /// page's middle.
+        /// The next glade's sign on the closed walls (reference units over <paramref name="safe"/>; the owner's word of 2026-12-18:
+        /// "only icons, a bit bigger, with ×1, ×2 or the coins' amount; the snail alone at the very top, it is the antagonist, how
+        /// many there are, then the rewards in a few rows and columns"): the owner's plate round the page's middle, its snail at
+        /// the top, and <paramref name="rewards"/> icons under it, <see cref="SignColumns"/> a row, a short last row in the middle.
         /// </summary>
-        public static (Box Plate, Box Title, Box Counts, Box Finds, Box Entry) SignCard(Box safe, float u)
+        public static (Box Plate, Box Snail, Box[] Rewards) SignCard(Box safe, float u, int rewards)
         {
-            float w = Math.Min(safe.Width * 0.86f, 860f * u), h = 620f * u;
+            int columns = Math.Max(1, Math.Min(SignColumns, rewards)), rows = (rewards + SignColumns - 1) / SignColumns;
+            float icon = SignIcon * u, gap = SignGap * u, pad = SignPad * u, snail = SignSnail * u;
+            float w = Math.Max((columns * icon) + ((columns - 1) * gap), snail * 1.6f) + (2f * pad);
+            float h = pad + snail + (gap * 1.4f) + (rows * icon) + (Math.Max(0, rows - 1) * gap) + pad;
             Box plate = Box.FromCenter(safe.CenterX, safe.Top + (safe.Height * 0.46f), w, h);
-            float inner = plate.Width * 0.84f, x = plate.CenterX;
-            Box title = Box.FromCenter(x, plate.Top + (110f * u), inner, 120f * u);
-            Box counts = Box.FromCenter(x, title.Bottom + (70f * u), inner, 96f * u);
-            Box finds = Box.FromCenter(x, counts.Bottom + (90f * u), inner, 120f * u);
-            Box entry = Box.FromCenter(x, finds.Bottom + (80f * u), inner, 90f * u);
-            return (plate, title, counts, finds, entry);
+            Box snailBox = Box.FromCenter(plate.CenterX, plate.Top + pad + (snail / 2f), snail, snail);
+            var boxes = new Box[rewards];
+            float top = snailBox.Bottom + (gap * 1.4f);
+            for (int i = 0; i < rewards; i++)
+            {
+                int row = i / SignColumns, inRow = Math.Min(SignColumns, rewards - (row * SignColumns)), x = i % SignColumns;
+                float rowW = (inRow * icon) + ((inRow - 1) * gap), left = plate.CenterX - (rowW / 2f) + (x * (icon + gap));
+                float y = top + (row * (icon + gap));
+                boxes[i] = new Box(left, y, left + icon, y + icon);
+            }
+
+            return (plate, snailBox, boxes);
         }
     }
 }

@@ -329,6 +329,62 @@ namespace Bloomlings.Client.Meta.MiniGames
             return all;
         }
 
+        /// <summary>
+        /// What glade <paramref name="number"/> holds besides its snails, as the walls' sign shows it ahead (the owner's word of
+        /// 2026-12-18: "only icons, ×1, ×2 or the coins' amount"): all its coins as one find with their total, each kind of booster
+        /// with its count, then each crystal with its factor, smallest first.
+        /// </summary>
+        public static IReadOnlyList<LuckyFind> Loot(int number)
+        {
+            LuckyFind[] finds = Layout(number);
+            var loot = new List<LuckyFind>();
+            int coins = 0;
+            foreach (LuckyFind f in finds)
+            {
+                if (f.Kind == LuckyFindKind.Coins)
+                {
+                    coins += f.Amount;
+                }
+            }
+
+            if (coins > 0)
+            {
+                loot.Add(new LuckyFind(LuckyFindKind.Coins, coins));
+            }
+
+            var boosters = new List<string>();
+            foreach (LuckyFind f in finds)
+            {
+                if (f.Kind == LuckyFindKind.Booster && !boosters.Contains(f.Booster ?? "shuffle"))
+                {
+                    boosters.Add(f.Booster ?? "shuffle");
+                }
+            }
+
+            foreach (string id in boosters)
+            {
+                int n = 0;
+                foreach (LuckyFind f in finds)
+                {
+                    if (f.Kind == LuckyFindKind.Booster && (f.Booster ?? "shuffle") == id)
+                    {
+                        n++;
+                    }
+                }
+
+                loot.Add(new LuckyFind(LuckyFindKind.Booster, n, id));
+            }
+
+            var factors = new List<int>(LuckyGlades.Of(number).Multipliers);
+            factors.Sort();
+            foreach (int m in factors)
+            {
+                loot.Add(new LuckyFind(LuckyFindKind.Multiplier, m));
+            }
+
+            return loot;
+        }
+
         private int SafeClosed()
         {
             int n = 0;

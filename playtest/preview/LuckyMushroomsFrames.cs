@@ -129,7 +129,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(game.Closed > 0 && game.State == LuckyState.Lost, "nothing opens after the snail");
             });
 
-            yield return new Fixture(625, "lucky-walls", "Next glade: the owner's rock walls closed over the page with the next glade's sign: Glade 2, 9 mushrooms, 1 snail, its finds (coins, a booster, crystals ×3) and its entry, one basket", (p, data) =>
+            yield return new Fixture(625, "lucky-walls", "Next glade: the owner's rock walls closed over the page with the next glade's sign, icons only (the owner's word): the snail alone at the top with ×1, under it the glade's coins with their total, its booster ×1 and its crystal ×3", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 LuckyMushroomsSession s = app.Lucky;
@@ -138,8 +138,11 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, LuckyMushroomsLook.CloseSeconds * 0.5f);
                 Expect(p.Slots.Contains("ui.minigame.lucky.wall") && s.Busy(app.Now), "closing over the glade left behind, taps waiting");
                 Run(app, p, LuckyMushroomsLook.ClosedAt + 0.6f - (app.Now - s.PassageAt));
-                Expect(Shows(p, PlaytestText.F("minigame.lucky.glade", 2)) && Shows(p, PlaytestText.F("minigame.lucky.mushrooms", 9)) && Shows(p, PlaytestText.T("minigame.lucky.snails_one")), "the next glade's sign");
-                Expect(Shows(p, PlaytestText.T("minigame.lucky.entry")), "its entry");
+                IReadOnlyList<LuckyFind> loot = LuckyMushroomsGame.Loot(1);
+                p.Texts.Clear();
+                Run(app, p, Frame);
+                Expect(loot.Count == 3 && loot[0].Kind == LuckyFindKind.Coins, "the coins, the booster, the crystal");
+                Expect(Shows(p, PlaytestText.F("offer.times", 1)) && Shows(p, NumberText.Group(loot[0].Amount)) && Shows(p, PlaytestText.F("offer.times", 3)), "the snail's and the boosters' ×1, the coins' total, the crystal's ×3");
                 string left = LuckyMushroomsScreen.WallLeft;
                 Expect(p.DrawnSprites.Contains(left) == p.HasSprite(left), "the owner's walls when the build carries them");
                 Expect(!p.Slots.Contains("ui.card"), "no popup between glades");
@@ -223,6 +226,25 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, r.Info);
                 Run(app, p, 4.5f);
                 Expect(app.IsOpen(Overlay.Explainer) && p.Slots.Contains("ui.explainer"), "the (i) opens the explainer");
+            });
+
+            yield return new Fixture(630, "lucky-walls-big", "The walls before the glade of sixteen: the snail with ×3 at the top, under it the coins' total, two boosters ×1 and the crystals ×3 and ×5 in rows of three", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                LuckyMushroomsSession s = app.Lucky;
+                s.Game.AddBaskets(5);
+                for (int k = 0; k < 3; k++)
+                {
+                    TapAction(p, app);
+                    Run(app, p, 0.1f);
+                    TapCell(p, app, FirstFind(s.Game, LuckyFindKind.Snail));
+                    Run(app, p, 0.6f);
+                    TapAction(p, app);
+                    Run(app, p, k < 2 ? LuckyMushroomsLook.PassageSeconds + 0.1f : LuckyMushroomsLook.ClosedAt + 0.6f);
+                }
+
+                Expect(s.Game.Glade.Mushrooms == 16 && LuckyMushroomsGame.Loot(s.Game.Number).Count == 5, "five rewards ahead");
+                Expect(Shows(p, PlaytestText.F("offer.times", 3)) && Shows(p, PlaytestText.F("offer.times", 5)), "the snails' ×3 and the crystals' factors");
             });
         }
 

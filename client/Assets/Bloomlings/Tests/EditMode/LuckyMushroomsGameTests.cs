@@ -31,6 +31,23 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheLootAhead_IsTheCoinsTotal_EachBoosterKind_ThenTheCrystals()
+        {
+            for (int n = 0; n < 8; n++)
+            {
+                LuckyGlade glade = LuckyGlades.Of(n);
+                LuckyFind[] finds = LuckyMushroomsGame.Layout(n);
+                var loot = LuckyMushroomsGame.Loot(n);
+                Assert.That(loot[0].Kind, Is.EqualTo(LuckyFindKind.Coins));
+                Assert.That(loot[0].Amount, Is.EqualTo(finds.Where(f => f.Kind == LuckyFindKind.Coins).Sum(f => f.Amount)), "the coins' total");
+                Assert.That(loot.Where(f => f.Kind == LuckyFindKind.Booster).Sum(f => f.Amount), Is.EqualTo(glade.Boosters.Count));
+                Assert.That(loot.Where(f => f.Kind == LuckyFindKind.Booster).Select(f => f.Booster).Distinct().Count(), Is.EqualTo(loot.Count(f => f.Kind == LuckyFindKind.Booster)), "one a kind");
+                Assert.That(loot.Where(f => f.Kind == LuckyFindKind.Multiplier).Select(f => f.Amount), Is.EqualTo(glade.Multipliers.OrderBy(m => m)), "the crystals, smallest first");
+                Assert.That(loot.Any(f => f.Kind == LuckyFindKind.Snail), Is.False, "the snails apart");
+            }
+        }
+
+        [Test]
         public void ABasket_OpensTheGlade_AndTheMushroomsAreFree()
         {
             var game = new LuckyMushroomsGame();

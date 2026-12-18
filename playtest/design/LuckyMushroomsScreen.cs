@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Feedback;
@@ -630,81 +631,67 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The next glade's sign on the closed walls (the addendum: "the sign of the next glade with its mushrooms, snails and
-        /// possible multiplier"): the owner's plate stretched by its middle, "Glade N", its mushrooms and its snails, its possible
-        /// finds, and its entry, one basket.
+        /// The next glade's sign on the closed walls (the addendum: "the sign of the next glade with its snails and possible
+        /// finds"; the owner's word of 2026-12-18: "remove the text, leave only the icons, a bit bigger, with ×1, ×2 or the coins'
+        /// amount; the snail alone at the very top, it is the antagonist, how many there are, then the rewards in a few rows and
+        /// columns"): the owner's plate, the snail with "×N", and under it the glade's loot (<see cref="LuckyMushroomsGame.Loot"/>):
+        /// the coins with their total, each booster with its count, each crystal with its factor.
         /// </summary>
         private static void SignCard(IPainter p, Box safe, LuckyMushroomsGame game, float alpha, float scale)
         {
-            (Box plate, Box title, Box counts, Box finds, Box entry) = LuckyMushroomsLook.SignCard(safe, p.U(1f));
-            LuckyGlade glade = game.Glade;
+            IReadOnlyList<LuckyFind> loot = LuckyMushroomsGame.Loot(game.Number);
+            (Box plate, Box snail, Box[] rewards) = LuckyMushroomsLook.SignCard(safe, p.U(1f), loot.Count);
             p.PushAlpha(alpha);
             p.PushTransform(0f, 0f, scale, plate.CenterX, plate.CenterY);
             p.Mark("ui.minigame.lucky.passage");
-            p.FillRound(plate.Offset(0f, plate.Height * 0.025f), plate.Height * 0.12f, C.GardenShadow.WithAlpha(0.35f));
+            p.FillRound(plate.Offset(0f, plate.Height * 0.02f), Math.Min(plate.Width, plate.Height) * 0.2f, C.GardenShadow.WithAlpha(0.35f));
             PlateSlices(p, plate);
-            p.Mark("font.shop");
-            p.Text(PlaytestText.F("minigame.lucky.glade", game.Number + 1), title.CenterX, title.CenterY, NavigationSkin.Balance, C.InkTitle, title.Width, title.Height * 0.7f / p.U(NavigationSkin.Balance.Size));
+            SnailIcon(p, snail);
+            Count(p, snail, PlaytestText.F("offer.times", game.Glade.Snails));
+            for (int i = 0; i < loot.Count; i++)
+            {
+                LuckyFind find = loot[i];
+                Box box = rewards[i];
+                switch (find.Kind)
+                {
+                    case LuckyFindKind.Coins:
+                        Fit(p, Coins, box.Inset(box.Width * 0.04f), C.MedalGold);
+                        Count(p, box, NumberText.Group(find.Amount));
+                        break;
+                    case LuckyFindKind.Booster:
+                        Kit.BoosterIcon(p, find.Booster ?? "shuffle", box.Inset(box.Width * 0.1f));
+                        Count(p, box, PlaytestText.F("offer.times", find.Amount));
+                        break;
+                    default:
+                        Fit(p, Crystals, box.Inset(box.Width * 0.02f), C.ProgressBlueTop);
+                        Count(p, box, PlaytestText.F("offer.times", find.Amount));
+                        break;
+                }
+            }
 
-            // Its mushrooms and its snails, each after its picture.
-            float h = counts.Height;
-            string mushrooms = PlaytestText.F("minigame.lucky.mushrooms", glade.Mushrooms);
-            string snails = glade.Snails == 1 ? PlaytestText.T("minigame.lucky.snails_one") : PlaytestText.F("minigame.lucky.snails", glade.Snails);
-            float half = counts.Width / 2f;
-            Fit(p, Mushroom, new Box(counts.Left, counts.Top, counts.Left + h, counts.Bottom), C.BubbleRed);
-            p.TextLeft(mushrooms, counts.Left + (h * 1.1f), counts.CenterY, NavigationSkin.Balance, C.InkBrown, half - (h * 1.2f), h * 0.48f / p.U(NavigationSkin.Balance.Size));
-            SnailIcon(p, new Box(counts.Left + half, counts.Top, counts.Left + half + h, counts.Bottom));
-            p.TextLeft(snails, counts.Left + half + (h * 1.1f), counts.CenterY, NavigationSkin.Balance, C.InkBrown, half - (h * 1.2f), h * 0.48f / p.U(NavigationSkin.Balance.Size));
-
-            FindsSign(p, finds, glade);
-
-            // Its entry: one basket.
-            float eh = entry.Height;
-            string label = PlaytestText.T("minigame.lucky.entry");
-            p.TextLeft(label, entry.CenterX - (eh * 2.6f), entry.CenterY, NavigationSkin.Balance, C.InkBrown, eh * 2.6f, eh * 0.5f / p.U(NavigationSkin.Balance.Size));
-            TicketIcon(p, new Box(entry.CenterX + (eh * 0.1f), entry.Top, entry.CenterX + (eh * 1.1f), entry.Bottom));
-            p.TextLeft(PlaytestText.F("offer.times", 1), entry.CenterX + (eh * 1.2f), entry.CenterY, NavigationSkin.Balance, C.InkBrown, eh * 1.6f, eh * 0.5f / p.U(NavigationSkin.Balance.Size));
             p.PopTransform();
             p.PopAlpha();
         }
 
-        /// <summary>The possible finds on the sign: coins, the boosters, the crystals with their factors.</summary>
-        private static void FindsSign(IPainter p, Box row, LuckyGlade glade)
-        {
-            float h = row.Height, gap = h * 0.25f;
-            string factors = string.Join(" ", glade.Multipliers.Select(m => PlaytestText.F("offer.times", m)));
-            int icons = 2 + (glade.Boosters.Count > 0 ? 1 : 0);
-            float textW = h * 0.36f * factors.Length;
-            float x = row.CenterX - (((icons * h) + ((icons - 1) * gap) + textW) / 2f);
-            Fit(p, Coins, new Box(x, row.Top, x + h, row.Bottom), C.MedalGold);
-            x += h + gap;
-            if (glade.Boosters.Count > 0)
-            {
-                Kit.BoosterIcon(p, glade.Boosters[0], new Box(x, row.Top, x + h, row.Bottom).Inset(h * 0.06f));
-                x += h + gap;
-            }
-
-            Fit(p, Crystals, new Box(x, row.Top, x + h, row.Bottom), C.ProgressBlueTop);
-            x += h + (gap * 0.4f);
-            p.TextLeft(factors, x, row.CenterY, NavigationSkin.Balance, C.InkTitle, textW + h, h * 0.42f / p.U(NavigationSkin.Balance.Size));
-        }
-
-        /// <summary>The owner's plate stretched to <paramref name="box"/> by its middle (its rounded ends and gold rim kept).</summary>
+        /// <summary>
+        /// The owner's plate stretched to <paramref name="box"/> as a 9-slice: its corners at one scale (a fifth of the box's
+        /// shorter side), its middle row a single line of the picture, so a tall sign has no seams.
+        /// </summary>
         private static void PlateSlices(IPainter p, Box box)
         {
             if (p.SpriteSize(Plate) is not (int Width, int Height) size || size.Width <= 0)
             {
-                p.FillRound(box, box.Height * 0.1f, C.MedalGold);
-                p.FillRound(box.Inset(box.Height * 0.02f), box.Height * 0.09f, C.CreamFace);
+                p.FillRound(box, Math.Min(box.Width, box.Height) * 0.2f, C.MedalGold);
+                p.FillRound(box.Inset(Math.Min(box.Width, box.Height) * 0.02f), Math.Min(box.Width, box.Height) * 0.18f, C.CreamFace);
                 return;
             }
 
-            // Halves of the plate's height as the corners (no stretched middle row, so no seams), its middle column stretched.
-            float b = size.Height / 2f, d = Math.Min(box.Height / 2f, box.Width / 2.5f);
-            float sw = size.Width, sh = size.Height;
+            float sw = size.Width, sh = size.Height, b = (sh / 2f) - 0.5f, d = Math.Min(box.Width, box.Height) * 0.2f;
             float[] sx = { 0f, b, sw - b, sw }, sy = { 0f, b, sh - b, sh };
-            float[] dx = { box.Left, box.Left + d, box.Right - d, box.Right }, dy = { box.Top, box.Top + (box.Height / 2f), box.Bottom - (box.Height / 2f), box.Bottom };
-            for (int yy = 0; yy < 3; yy += 2)
+            // On whole pixels, so two slices never share a half-covered row (a seam).
+            float R(float v) => (float)Math.Round(v);
+            float[] dx = { R(box.Left), R(box.Left + d), R(box.Right - d), R(box.Right) }, dy = { R(box.Top), R(box.Top + d), R(box.Bottom - d), R(box.Bottom) };
+            for (int yy = 0; yy < 3; yy++)
             {
                 for (int xx = 0; xx < 3; xx++)
                 {

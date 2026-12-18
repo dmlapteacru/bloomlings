@@ -97,10 +97,24 @@ namespace Bloomlings.Client.Tests
             Assert.That(LuckyMushroomsLook.Sign(LuckyMushroomsLook.OpenAt).Alpha, Is.EqualTo(0f));
             foreach ((LuckyRegions _, Box safe, float u, int _) in Pages())
             {
-                (Box plate, Box title, Box counts, Box finds, Box entry) = LuckyMushroomsLook.SignCard(safe, u);
-                Assert.That(plate.Within(safe), Is.True, safe + ": the sign in the safe area");
-                Assert.That(new[] { title, counts, finds, entry }.All(b => b.Within(plate)), Is.True, safe + ": its rows on it");
-                Assert.That(title.Bottom <= counts.Top && counts.Bottom <= finds.Top && finds.Bottom <= entry.Top, Is.True, safe + ": in order");
+                for (int n = 1; n <= 6; n++)
+                {
+                    (Box plate, Box snail, Box[] rewards) = LuckyMushroomsLook.SignCard(safe, u, n);
+                    string at = safe + " " + n;
+                    Assert.That(plate.Within(safe), Is.True, at + ": the sign in the safe area");
+                    Assert.That(rewards.Length, Is.EqualTo(n));
+                    Assert.That(snail.Within(plate) && rewards.All(b => b.Within(plate)), Is.True, at + ": on the plate");
+                    Assert.That(rewards.All(b => b.Top > snail.Bottom), Is.True, at + ": the snail alone at the top");
+                    Assert.That(snail.CenterX, Is.EqualTo(plate.CenterX).Within(0.5f), at);
+                    Assert.That(rewards.Select(b => b.Top).Distinct().Count(), Is.EqualTo((n + LuckyMushroomsLook.SignColumns - 1) / LuckyMushroomsLook.SignColumns), at + ": rows of three");
+                    for (int i = 0; i < n; i++)
+                    {
+                        for (int j = i + 1; j < n; j++)
+                        {
+                            Assert.That(rewards[i].Right <= rewards[j].Left + 0.5f || rewards[j].Right <= rewards[i].Left + 0.5f || rewards[i].Bottom <= rewards[j].Top + 0.5f || rewards[j].Bottom <= rewards[i].Top + 0.5f, Is.True, at + ": apart");
+                        }
+                    }
+                }
             }
         }
 
