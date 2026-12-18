@@ -78,6 +78,27 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheGrandChest_OffersTwoAvatars_PickedOnceTheTerraceIsDone()
+        {
+            Assert.That(RooftopPlan.Avatars.Count, Is.EqualTo(2), "one or the other (the owner's)");
+            Assert.That(RooftopPlan.Avatars.All(id => Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(id) != null), Is.True, "the profile's avatars");
+            var game = new RooftopRomanceGame(18, 10);
+            Assert.That(game.ChoosesAvatar, Is.False, "not before the terrace is done");
+            Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False);
+            game.Buy();
+            Assert.That(game.Finished && game.ChoosesAvatar, Is.True, "the surprise bought: pick one");
+            Assert.That(game.ChooseAvatar("avatar.bloom_default"), Is.False, "only one of the two");
+            Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[1]), Is.True);
+            Assert.That(game.Avatar == RooftopPlan.Avatars[1] && !game.ChoosesAvatar, Is.True);
+            Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False, "only once");
+            RooftopRomanceGame back = RooftopRomanceGame.Parse(game.Format());
+            Assert.That(back.Avatar, Is.EqualTo(RooftopPlan.Avatars[1]), "kept with the progress");
+            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=7", "avatar=" + RooftopPlan.Avatars[0] }).Avatar, Is.Null, "no avatar before the end");
+            game.Restart();
+            Assert.That(game.Avatar == null && game.Progress == 0, Is.True, "the prototype's start over clears it");
+        }
+
+        [Test]
         public void AWin_GivesHearts_TheSeventhToken()
         {
             Assert.That(MiniGameTokens.Prototype.Last(), Is.EqualTo(MiniGameToken.Heart));

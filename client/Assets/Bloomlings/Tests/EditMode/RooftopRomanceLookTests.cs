@@ -185,6 +185,27 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheAvatarChoice_ShowsTheTwoSideBySide_OverItsButton_InTheCard()
+        {
+            foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 72f, 0f), (1536f, 2048f, 48f, 32f) })
+            {
+                var insets = new Insets(top, bottom);
+                float u = DesignTokens.ScaleFor(w, h);
+                CardRegions card = ScreenLayout.Card(w, h, insets, RooftopRomanceLook.ChoiceUnits);
+                RooftopChoiceRegions c = RooftopRomanceLook.Choice(card.Body, u);
+                string at = w + "x" + h;
+                Assert.That(c.Avatars.Length == 2 && c.Names.Length == 2, Is.True);
+                Assert.That(c.Avatars[0].Right < c.Avatars[1].Left && c.Avatars[0].Top == c.Avatars[1].Top, Is.True, at + ": side by side");
+                Assert.That(c.Line.Bottom <= c.Avatars[0].Top && c.Names[0].Top >= c.Avatars[0].Bottom && c.Names[0].Bottom <= c.Button.Top, Is.True, at + ": the line, the avatars, their names, the button");
+                Assert.That(new[] { c.Line, c.Avatars[0], c.Avatars[1], c.Button }.All(b => b.Within(card.Body.Inset(-1f))), Is.True, at + ": in the card's body");
+                Assert.That(c.Avatars[0].Width, Is.GreaterThan(200f * u), at + ": big enough to see and tap");
+            }
+
+            (Box back, Box front) = RooftopRomanceLook.AvatarPair(new Box(0f, 0f, 100f, 100f));
+            Assert.That(back.Left == 0f && back.Top == 0f && front.Right == 100f && front.Bottom == 100f && front.Left < back.Right, Is.True, "one over the other's corner");
+        }
+
+        [Test]
         public void TheOwnersPictures_AreInTheDecorFolder_WithTheirSlotsAndRecords()
         {
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder);

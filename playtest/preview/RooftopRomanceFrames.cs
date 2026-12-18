@@ -11,7 +11,7 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Rooftop Romance (the owner's scene of 2026-12-18; the plan's Bloom Makeover, catalogue game 23; frames 640–650): Home's
+    /// Rooftop Romance (the owner's scene of 2026-12-18; the plan's Bloom Makeover, catalogue game 23; frames 640–651): Home's
     /// dinner-for-two bubble opening the page, the empty terrace with the lanterns' sketch, the piano appearing, the first chapter's
     /// chest, the linen fading in over the table, the night fading in, too few hearts, the terrace done, the explainer and the
     /// chests' tooltips; <c>--rooftop-motion</c> writes the whole assembly's video frames.
@@ -152,15 +152,28 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.rooftop.empty")), "Win levels to earn hearts!");
             });
 
-            yield return new Fixture(647, "rooftop-done", "The terrace done by night: the surprise on the table, The terrace is ready!, the grand chest reached, the prototype's cream Start over; opened again it shows at once as it was left", (p, data) =>
+            yield return new Fixture(647, "rooftop-done", "The terrace done by night after the grand chest's avatar was picked (Heart King, now the profile's avatar): the surprise on the table, The terrace is ready!, the grand chest reached, the prototype's cream Start over; opened again it shows at once as it was left", (p, data) =>
             {
                 DesignApp app = Open(p, data, 18, 5);
                 Buy(p, app);
-                Run(app, p, RooftopRomanceLook.AppearSeconds + ProgressMotion.Seconds + 0.6f);
-                Expect(app.Rooftop.Game.Finished, "the surprise finishes the terrace");
+                Run(app, p, 0.1f);
+                Expect(!app.Rooftop.Choosing(app.Now), "the choice waits for the gift and the grand chest");
+                Run(app, p, RooftopRomanceLook.AppearSeconds + ProgressMotion.Seconds + RooftopRomanceLook.ChoiceDelay + 0.4f);
+                Expect(app.Rooftop.Game.Finished && app.Rooftop.Choosing(app.Now), "the surprise finishes the terrace, the avatar to pick");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.choice_title")) && !Shows(p, PlaytestText.T("minigame.rooftop.again")), "the choice before Start over");
+                RooftopChoiceRegions c = RooftopRomanceScreen.ChoiceRegions(p);
+                Tap(p, c.Button);
+                Run(app, p, 0.1f);
+                Expect(app.Rooftop.Game.ChoosesAvatar, "Choose waits for a pick");
+                Tap(p, c.Avatars[1]);
+                Run(app, p, 0.1f);
+                Tap(p, c.Button);
+                Run(app, p, 0.6f);
+                string king = RooftopPlan.Avatars[1];
+                Expect(app.Rooftop.Game.Avatar == king && app.Meta.Profile.Avatar.Id == king, "the Heart King picked, on the profile");
                 Expect(Shows(p, PlaytestText.T("minigame.rooftop.ready")) && Shows(p, PlaytestText.T("minigame.rooftop.again")), "The terrace is ready!, Start over");
                 DesignApp again = App(data);
-                Expect(again.Rooftop.Game.Progress == RooftopPlan.LastStep && again.Rooftop.BoughtAt < 0f, "the progress kept in the data folder, shown at once");
+                Expect(again.Rooftop.Game.Progress == RooftopPlan.LastStep && again.Rooftop.Game.Avatar == king && again.Rooftop.BoughtAt < 0f, "the progress and the pick kept in the data folder, shown at once");
             });
 
             yield return new Fixture(648, "rooftop-explainer", "Rooftop Romance's explainer: the bar lit (every chapter opens a chest), the hand lit where the next piece goes (tap it to build), the hearts' plaque lit (win levels to earn hearts)", (p, data) =>
@@ -217,7 +230,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, "+50") && Shows(p, PlaytestText.F("offer.times", 1)), "its prizes");
             });
 
-            yield return new Fixture(650, "rooftop-grand-tip", "The grand chest's tooltip twelve pieces in: 7 more pieces to finish the terrace and to earn:, over its five prizes joined by + (coins +500 and four boosters ×2)", (p, data) =>
+            yield return new Fixture(650, "rooftop-grand-tip", "The grand chest's tooltip twelve pieces in: 7 more pieces to finish the terrace and to earn:, over its five prizes joined by + (coins +500 and four boosters ×2) and the two avatars, 1 of 2", (p, data) =>
             {
                 DesignApp app = Open(p, data, 12, 3);
                 var chests = RooftopRomanceScreen.ChestsOf(p, app.Rooftop, app.Now);
@@ -227,14 +240,31 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Rooftop.TipChest == RooftopPlan.Chapters.Count - 1, "the grand chest's tooltip");
                 string[] lines = PlaytestText.F("minigame.rooftop.tip_final", 7).Split('|');
                 Expect(lines.All(l => Shows(p, l)) && Shows(p, "+500"), "7 more pieces to finish the terrace, its prizes");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.one_of_two")) && p.Slots.Contains("ui.minigame.rooftop.choice"), "and the two avatars, 1 of 2");
+            });
+
+            yield return new Fixture(651, "rooftop-avatar-choice", "The grand chest's avatar to pick once the terrace is done (the owner's word: one or the other for 14 February): the card over the night terrace, the Heart Princess and the Heart King, the princess tapped in a green ring with the check, Choose", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 18, 5);
+                Buy(p, app);
+                Run(app, p, RooftopRomanceLook.AppearSeconds + ProgressMotion.Seconds + RooftopRomanceLook.ChoiceDelay + 0.5f);
+                RooftopChoiceRegions c = RooftopRomanceScreen.ChoiceRegions(p);
+                Tap(p, c.Avatars[0]);
+                p.Slots.Clear();
+                Run(app, p, 0.4f);
+                Expect(app.Rooftop.Picked == 0 && app.Rooftop.Game.ChoosesAvatar, "the princess picked, not taken yet");
+                Expect(p.Slots.Contains("ui.minigame.rooftop.choice") && Shows(p, PlaytestText.T("minigame.rooftop.avatar.bloom_heart_princess_motion")) && Shows(p, PlaytestText.T("minigame.rooftop.avatar.sprig_heart_king_motion")), "both avatars with their names");
+                Tap(p, new Box(4f, 4f, 40f, 40f));
+                Run(app, p, 0.1f);
+                Expect(app.Rooftop.Choosing(app.Now), "a tap beside the card does not close it: one must be taken");
             });
         }
 
         private static bool Overlap(Box a, Box b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 
         /// <summary>
-        /// The whole assembly's video (<c>--rooftop-motion</c>): the empty terrace, then every step bought in turn as each one's
-        /// objects land (the night's longer), to the surprise, as half-size PNG frames at 30 a second into <paramref name="folder"/>.
+        /// The whole assembly's video (<c>--rooftop-motion</c>): the empty terrace and the first chest's tooltip, then every step
+        /// bought in turn as each one's objects land (the night's longer), to the surprise, and the grand chest's avatar picked, as half-size PNG frames at 30 a second into <paramref name="folder"/>.
         /// </summary>
         public static void RooftopMotionVideo(ContentSet content, string folder)
         {
@@ -271,12 +301,25 @@ namespace Bloomlings.Playtest.Preview
             }
 
             Shoot(1.2f);
+            // The first chest's tooltip, then a tap anywhere closing it.
+            Tap(p, RooftopRomanceScreen.ChestsOf(p, app.Rooftop, app.Now)[0].Box);
+            Shoot(1.6f);
+            Tap(p, new Box(20f, p.Height * 0.8f, 80f, p.Height * 0.8f + 60f));
+            Shoot(0.4f);
             for (int step = 1; step <= RooftopPlan.LastStep; step++)
             {
                 Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
-                Shoot(step == RooftopScene.NightStep ? 1.6f : RooftopPlan.Closes(step) ? 1.8f : 0.9f);
+                Shoot(step == RooftopScene.NightStep ? 1.6f : RooftopPlan.Closes(step) ? 1.9f : 0.9f);
             }
 
+            // The grand chest's avatar: the princess tapped, then the king, then Choose.
+            Shoot(0.6f);
+            RooftopChoiceRegions c = RooftopRomanceScreen.ChoiceRegions(p);
+            Tap(p, c.Avatars[0]);
+            Shoot(0.7f);
+            Tap(p, c.Avatars[1]);
+            Shoot(0.7f);
+            Tap(p, c.Button);
             Shoot(2f);
         }
     }

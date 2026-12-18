@@ -52,6 +52,31 @@ namespace Bloomlings.Playtest.Design
 
         public float TipAt { get; private set; } = -1f;
 
+        /// <summary>The avatar tapped on the choice's card (−1 none yet).</summary>
+        public int Picked { get; set; } = -1;
+
+        /// <summary>When the avatar choice opens: after the surprise's objects land and the grand chest pops; at once when the page opens on a done terrace with none picked.</summary>
+        public float ChoiceAt => BoughtStep == RooftopPlan.LastStep && BoughtAt >= 0f
+            ? BoughtAt + RooftopRomanceLook.Seconds(RooftopPlan.LastStep) + ProgressMotion.Seconds + RooftopRomanceLook.ChoiceDelay
+            : -10f;
+
+        /// <summary>Whether the avatar choice shows at <paramref name="now"/>.</summary>
+        public bool Choosing(float now) => Game.ChoosesAvatar && now >= ChoiceAt;
+
+        /// <summary>Takes the picked avatar: the grand chest's, kept with the progress and shown on the profile.</summary>
+        public bool TakeAvatar(Bloomlings.Client.Meta.Profile.ProfileService profile)
+        {
+            if (Picked < 0 || Picked >= RooftopPlan.Avatars.Count || !Game.ChooseAvatar(RooftopPlan.Avatars[Picked]))
+            {
+                return false;
+            }
+
+            profile.Choose(Game.Avatar!);
+            Picked = -1;
+            Save();
+            return true;
+        }
+
         /// <summary>Opens chest <paramref name="chapter"/>'s tooltip (a tap on it).</summary>
         public void OpenTip(int chapter, float now)
         {
@@ -135,6 +160,7 @@ namespace Bloomlings.Playtest.Design
         {
             Game.Restart();
             TipChest = -1;
+            Picked = -1;
             BoughtAt = -1f;
             BoughtStep = -1;
             ShortAt = -1f;
@@ -150,6 +176,7 @@ namespace Bloomlings.Playtest.Design
         {
             Game = new RooftopRomanceGame(progress, hearts);
             TipChest = -1;
+            Picked = -1;
             BoughtAt = -1f;
             BoughtStep = -1;
             ShortAt = -1f;
@@ -221,6 +248,11 @@ namespace Bloomlings.Playtest.Design
             if (s.TipChest >= 0)
             {
                 Tip(p, r, s, now);
+            }
+
+            if (s.Choosing(now))
+            {
+                Choice(p, app, s, now);
             }
 
             _ = since;
@@ -520,7 +552,8 @@ namespace Bloomlings.Playtest.Design
                 titleW = Math.Max(titleW, p.MeasureText(line, type, letters));
             }
 
-            RooftopTipRegions t = RooftopRomanceLook.Tip(r, chest, prizes.Count, lines.Length, titleW);
+            bool avatars = grand;
+            RooftopTipRegions t = RooftopRomanceLook.Tip(r, chest, prizes.Count + (avatars ? 1 : 0), lines.Length, titleW);
             Box b = t.Bubble;
             p.PushTransform(0f, 0f, HeartWeekLook.TipPop(now - s.TipAt), t.TailX, b.Top - t.Tail);
             float radius = RooftopRomanceLook.TipRadius * u, stroke = RooftopRomanceLook.TipStroke * u;
@@ -560,6 +593,24 @@ namespace Bloomlings.Playtest.Design
                 string amount = prize.Coins ? "+" + NumberText.Group(prize.Amount) : PlaytestText.F("offer.times", prize.Amount);
                 Box c = t.Counts[i];
                 p.Text(amount, c.CenterX, c.CenterY, OfferLook.CountType, count.FillTop, c.Width, c.Height * 0.86f / p.U(OfferLook.CountType.Size), count);
+            }
+
+            if (avatars)
+            {
+                Box cell = t.Icons[prizes.Count];
+                p.Mark("ui.minigame.rooftop.choice");
+                if (s.Game.Avatar is string chosen && Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(chosen) is { } item)
+                {
+                    Kit.AvatarPicture(p, cell.Inset(cell.Width * 0.06f), item);
+                }
+                else
+                {
+                    (Box back, Box front) = RooftopRomanceLook.AvatarPair(cell);
+                    Kit.AvatarPicture(p, back, Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(RooftopPlan.Avatars[0])!);
+                    Kit.AvatarPicture(p, front, Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(RooftopPlan.Avatars[1])!);
+                    Box c = t.Counts[prizes.Count];
+                    p.Text(PlaytestText.T("minigame.rooftop.one_of_two"), c.CenterX, c.CenterY, OfferLook.CountType, count.FillTop, c.Width, c.Height * 0.8f / p.U(OfferLook.CountType.Size), count);
+                }
             }
 
             foreach (Box plus in t.Pluses)
@@ -860,10 +911,66 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The marker's touch box for step <paramref name="step"/> on this page (the preview's taps).</summary>
         internal static Box MarkerTouch(IPainter p, int step) => RooftopRomanceLook.Marker(Regions(p), step).Touch;
 
+        /// <summary>The avatar choice's card parts on this page (the preview's taps).</summary>
+        internal static RooftopChoiceRegions ChoiceRegions(IPainter p) =>
+            RooftopRomanceLook.Choice(ScreenLayout.Card(p.Width, p.Height, p.Insets, RooftopRomanceLook.ChoiceUnits).Body, p.U(1f));
+
+        /// <summary>
+        /// The grand chest's avatar, picked once the terrace is done (the owner's word of 2026-12-18: "at the end the player has to
+        /// choose one or the other avatar for 14 February"): the popups' card over the page, no close (one must be taken), its line
+        /// over the two avatars side by side with their names, a tap marking one in a green ring with the check, and Choose
+        /// taking it (kept with the progress and shown on the profile).
+        /// </summary>
+        private static void Choice(IPainter p, DesignApp app, RooftopRomanceSession s, float now)
+        {
+            p.Mark("ui.minigame.rooftop.choice");
+            CardRegions card = Kit.Card(p, RooftopRomanceLook.ChoiceUnits, PlaytestText.T("minigame.rooftop.choice_title"), null, Kit.Pop(now - Math.Max(0f, s.ChoiceAt)));
+            RooftopChoiceRegions c = RooftopRomanceLook.Choice(card.Body, p.U(1f));
+            p.Mark("font.shop");
+            var ink = TextLook.Plain(C.InkBrown);
+            p.Text(PlaytestText.T("minigame.rooftop.choice_line"), c.Line.CenterX, c.Line.CenterY, NavigationSkin.Balance, C.InkBrown, c.Line.Width, c.Line.Height * 0.62f / p.U(NavigationSkin.Balance.Size), ink);
+            for (int i = 0; i < c.Avatars.Length; i++)
+            {
+                int k = i;
+                string id = RooftopPlan.Avatars[i];
+                Bloomlings.Client.Meta.Profile.AvatarItem avatar = Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(id)!;
+                Box tile = c.Avatars[i];
+                bool picked = s.Picked == i;
+                float radius = tile.Width * 0.16f;
+                if (picked)
+                {
+                    p.FillRound(tile.Inset(-p.U(12f)), radius + p.U(12f), C.ButtonPrimary);
+                }
+
+                Kit.AvatarPicture(p, tile, avatar, ring: true, radius: radius);
+                if (picked)
+                {
+                    float check = tile.Width * 0.26f;
+                    Kit.CheckBadge(p, tile.Right - (check * 0.25f), tile.Top + (check * 0.25f), check);
+                }
+
+                p.Text(PlaytestText.T("minigame.rooftop.avatar." + avatar.Picture), c.Names[i].CenterX, c.Names[i].CenterY, NavigationSkin.Balance, C.InkBrown, c.Names[i].Width, c.Names[i].Height * 0.7f / p.U(NavigationSkin.Balance.Size), ink);
+                p.Hit(Kit.Touch(p, tile), () =>
+                {
+                    s.Picked = k;
+                    app.Sound.Play(SoundCue.Click);
+                });
+            }
+
+            Kit.PrimaryButton(p, c.Button, PlaytestText.T("minigame.rooftop.choose"), s.Picked < 0 ? null : () =>
+            {
+                if (s.TakeAvatar(app.Meta.Profile))
+                {
+                    app.Sound.Play(SoundCue.Win);
+                }
+            });
+            Kit.EndCard(p);
+        }
+
         /// <summary>Once the terrace is done: the prototype's start over, the cream button at the page's foot (no green button).</summary>
         private static void Again(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
         {
-            if (!s.Game.Finished || s.Busy(now))
+            if (!s.Game.Finished || s.Busy(now) || s.Game.ChoosesAvatar)
             {
                 return;
             }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Bloomlings.Client.Meta.Profile;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
@@ -47,6 +48,16 @@ namespace Bloomlings.Client.Meta.MiniGames
         public static IReadOnlyList<RooftopChapter> Chapters { get; } = new[]
         {
             new RooftopChapter(5), new RooftopChapter(10), new RooftopChapter(15), new RooftopChapter(LastStep),
+        };
+
+        /// <summary>
+        /// The grand chest's avatars, one of which the player picks once the terrace is done (the owner's word of 2026-12-18: "the
+        /// final chest gives avatars too, to choose: at the end the player picks one or the other avatar for 14 February"): the
+        /// profile's Heart Princess (Bloom) and Heart King (Sprig).
+        /// </summary>
+        public static IReadOnlyList<string> Avatars { get; } = new[]
+        {
+            AvatarCatalog.Prefix + "bloom_heart_princess_motion", AvatarCatalog.Prefix + "sprig_heart_king_motion",
         };
 
         /// <summary>The hearts step <paramref name="step"/> (1–19) costs; 0 outside them.</summary>
@@ -136,17 +147,50 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// surprise; the owner's README: "keep an integer progress from 0 to 19") and the hearts in hand. One purchase buys the next step
     /// for its price (<see cref="RooftopPlan.Price"/>), every layer of that step appearing at once; nothing else changes the
     /// progress but starting over (the prototype's). A won level gives hearts (<see cref="MiniGameToken.Heart"/>), and the empty
-    /// hearts give ten more on a tap (the prototype's test, <see cref="TestHearts"/>).
+    /// hearts give ten more on a tap (the prototype's test, <see cref="TestHearts"/>). Once the terrace is done the player picks
+    /// one of the grand chest's two avatars (<see cref="RooftopPlan.Avatars"/>), once.
     /// </summary>
     public sealed class RooftopRomanceGame
     {
         /// <summary>The hearts to start with (enough for the first steps), and what the prototype's test tap adds.</summary>
         public const int StartHearts = 5, TestHearts = 10;
 
-        public RooftopRomanceGame(int progress = 0, int hearts = StartHearts)
+        public RooftopRomanceGame(int progress = 0, int hearts = StartHearts, string? avatar = null)
         {
             Progress = Math.Max(0, Math.Min(RooftopPlan.LastStep, progress));
             Hearts = Math.Max(0, hearts);
+            Avatar = Finished && avatar != null && IsChoice(avatar) ? avatar : null;
+        }
+
+        /// <summary>The grand chest's avatar the player picked (one of <see cref="RooftopPlan.Avatars"/>), null until then.</summary>
+        public string? Avatar { get; private set; }
+
+        /// <summary>Whether the player has still to pick the grand chest's avatar: the terrace is done and none is picked.</summary>
+        public bool ChoosesAvatar => Finished && Avatar == null;
+
+        /// <summary>Picks the grand chest's avatar <paramref name="avatarId"/>: only once the terrace is done, only one of the two, only once.</summary>
+        public bool ChooseAvatar(string avatarId)
+        {
+            if (!ChoosesAvatar || !IsChoice(avatarId))
+            {
+                return false;
+            }
+
+            Avatar = avatarId;
+            return true;
+        }
+
+        private static bool IsChoice(string avatarId)
+        {
+            foreach (string id in RooftopPlan.Avatars)
+            {
+                if (id == avatarId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>The last step bought (0: the empty terrace).</summary>
@@ -198,27 +242,43 @@ namespace Bloomlings.Client.Meta.MiniGames
         public void Restart()
         {
             Progress = 0;
+            Avatar = null;
             Hearts = Math.Max(Hearts, StartHearts);
         }
 
-        /// <summary>The state as the playtest saves it ("progress=7", "hearts=3").</summary>
-        public string[] Format() => new[] { "progress=" + Progress, "hearts=" + Hearts };
+        /// <summary>The state as the playtest saves it ("progress=7", "hearts=3", and once picked "avatar=avatar.…").</summary>
+        public string[] Format() => Avatar == null
+            ? new[] { "progress=" + Progress, "hearts=" + Hearts }
+            : new[] { "progress=" + Progress, "hearts=" + Hearts, "avatar=" + Avatar };
 
         /// <summary>A saved state read back (missing or broken lines give a fresh game's values).</summary>
         public static RooftopRomanceGame Parse(IReadOnlyList<string>? lines)
         {
             int progress = 0, hearts = StartHearts;
+            string? avatar = null;
             if (lines != null)
             {
                 foreach (string line in lines)
                 {
                     int eq = line.IndexOf('=');
-                    if (eq <= 0 || !int.TryParse(line.Substring(eq + 1).Trim(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int value))
+                    if (eq <= 0)
                     {
                         continue;
                     }
 
-                    switch (line.Substring(0, eq).Trim())
+                    string key = line.Substring(0, eq).Trim(), text = line.Substring(eq + 1).Trim();
+                    if (key == "avatar")
+                    {
+                        avatar = text;
+                        continue;
+                    }
+
+                    if (!int.TryParse(text, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int value))
+                    {
+                        continue;
+                    }
+
+                    switch (key)
                     {
                         case "progress":
                             progress = value;
@@ -230,7 +290,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            return new RooftopRomanceGame(progress, hearts);
+            return new RooftopRomanceGame(progress, hearts, avatar);
         }
     }
 }
