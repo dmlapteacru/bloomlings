@@ -79,8 +79,8 @@ namespace Bloomlings.Playtest.Design
             tabs.Add("store.tab_animations");
             int tab = Math.Max(0, Math.Min(tabs.Count - 1, app.StoreTab));
             ReferenceStoreRegions r = ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets, hasCosmetics: true);
-            if (p.HasSprite("shop/background")) ShopBodyPainter.Background(p);
-            else DesignApp.DrawBackdrop(p, BackdropScene.Home, meta.CurrentLevel, OwnerPictures.Wardrobe);
+            // The owner's blue page with rows of sprouts, as the Leaderboard (the owner's mockup of 2026-12-18).
+            Kit.SproutBackdrop(p);
 
             // The parchment panel, its bottom corners below the screen's edge.
             float radius = r.PanelRadius(p.Scale);
@@ -101,12 +101,12 @@ namespace Bloomlings.Playtest.Design
 
             // The bottom menu, the Shop in its medallion (FR-030); the header last, as on the Wardrobe.
             p.BlockInput(r.Tabs);
-            Kit.Tabs(p, r.Tabs, tabs.ConvertAll(PlaytestText.T).ToArray(), tab, i =>
+            Kit.PillTabs(p, r.Tabs, tabs.ConvertAll(PlaytestText.T).ToArray(), tab, i =>
             {
                 app.StoreTab = i;
                 app.StorePage = 0;
                 app.ShopScrollOffset = 0f;
-            }, tabs);
+            });
             Kit.BottomNav(p, HomeScreen.Nav(p, NavPlace.Shop), look, app.Navigate);
 
             Kit.PageHeader(p, r.Header, PlaytestText.T("store.title"), coins: app.ShownPetals);

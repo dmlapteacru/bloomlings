@@ -125,9 +125,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.HasSprite(PainterBase.DecorPrefix + LeaderboardLeagueLook.BackgroundFile) && p.Slots.Contains("ui.leaderboard.background"),
                     "the Leaderboard draws the owner's blue sprouts (2026-12-16)");
                 Scene(OwnerPictures.Collection, app.OpenCollection);
-                Scene(OwnerPictures.Profile, app.OpenProfile);
+                app.OpenProfile(); CloseAll(app); p.Slots.Clear(); Run(app, p, .1f);
+                Expect(p.HasSprite(PainterBase.DecorPrefix + LeaderboardLeagueLook.BackgroundFile) && p.Slots.Contains("ui.leaderboard.background"),
+                    "the profile draws the owner's blue sprouts (the mockup of 2026-12-18)");
                 app.OpenProfileEdit(ProfileTab.Avatar); p.Slots.Clear(); Run(app, p, .1f);
-                Expect(p.Slots.Contains("bg.profile"), "the editor shares the profile's pond terrace");
+                Expect(p.Slots.Contains("ui.leaderboard.background"), "Edit profile pops up over the profile's page");
                 foreach (string picture in new[] { "gameplay-daylight", "gameplay-pond", "gameplay-orchard", "gameplay-moonlit", "gameplay-fern", "gameplay-willow", "gameplay-pear", "gameplay-citrus", "gameplay-plum", OwnerPictures.Win })
                     Expect(p.HasSprite(PainterBase.BackgroundPrefix + picture), "theme and victory assets are bundled: " + picture);
 
@@ -188,8 +190,8 @@ namespace Bloomlings.Playtest.Preview
                 foreach (var hero in Core.Progression.HeroMilestones.All)
                     app.Meta.Save.Collection.Add(new CollectionEntry(hero.PictureId, 1, "preview", hero.Level));
                 app.OpenProfile(); Run(app, p, .1f);
-                var r = ProfileGameDesign.Page(p.Width, p.Height, p.Insets);
-                Tap(p, r.Achievements[1]); Run(app, p, .1f);
+                var r = ProfilePage(p);
+                Tap(p, r.Tiles[1]); Run(app, p, .1f);
                 Expect(app.Meta.Wardrobe.Profile.Badge?.Id == "badge.achievement.hero_sprig", "the completed hero medal can be worn");
             });
 
@@ -756,7 +758,7 @@ namespace Bloomlings.Playtest.Preview
                 app.OpenStore();
                 ReferenceStoreRegions r = ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets, hasCosmetics: true);
                 Box area = ShopBodyDesign.Bounds(r);
-                app.ShopScrollOffset = ShopBodyDesign.Build(area, PlaytestText.T, _ => true).First(n => n.Kind == ShopVisualKind.Card && n.Group == ShopGroup.Petals).Box.Top - area.Top;
+                app.ShopScrollOffset = ShopBodyDesign.Build(area, PlaytestText.T, _ => true).First(n => n.Kind == ShopVisualKind.Card && n.Group == ShopGroup.Coins).Box.Top - area.Top - p.Width * 0.12f;
                 Run(app, p, 0.5f);
             });
 
@@ -769,10 +771,11 @@ namespace Bloomlings.Playtest.Preview
                 ReferenceStoreRegions r = ScreenLayout.ReferenceStore(p.Width, p.Height, p.Insets, hasCosmetics: true);
                 Box area = ShopBodyDesign.Bounds(r);
                 List<ShopVisual> nodes = ShopBodyDesign.Build(area, PlaytestText.T, _ => true);
-                Box featured = nodes.First(n => n.Value == "shop/hero-card-v2").Box;
-                Box inset = ShopBodyDesign.FeaturedInset(featured);
-                Expect(nodes.Where(n => n.Kind == ShopVisualKind.Sprite && n.Value.StartsWith("shop/boost-", StringComparison.Ordinal)).Take(4).All(n => n.Box.Within(inset)), "all featured reward icons stay inside the asset's inset at this screen shape");
-                Expect(nodes.First(n => n.Id == "garden_small").Box.Within(ShopBodyDesign.FeaturedFooter(featured)), "featured price button stays inside the red footer");
+                Box featured = nodes.First(n => n.Kind == ShopVisualKind.Card && n.Group == ShopGroup.Popular).Box;
+                Box inset = nodes.First(n => n.Kind == ShopVisualKind.RewardBox && n.Group == ShopGroup.Popular).Box;
+                Expect(inset.Within(featured) && nodes.Where(n => n.Kind == ShopVisualKind.Sprite && n.Value.StartsWith("shop/boost-", StringComparison.Ordinal)).Take(4).All(n => n.Box.Within(inset)), "all featured reward icons stay inside the card's cream well");
+                Box band = nodes.First(n => n.Kind == ShopVisualKind.Ribbon && n.Group == ShopGroup.Popular).Box;
+                Expect(nodes.First(n => n.Id == "garden_small").Box.Within(band.Inset(-p.Width * 0.01f)), "featured price button stays on the card's orange band");
                 Box Button(string id) => nodes.First(n => n.Kind == ShopVisualKind.Button && n.Id == id).Box.Offset(0, -app.ShopScrollOffset);
                 int petals = app.Meta.Economy.Petals;
                 Tap(p, Button("remove_ads"));
@@ -1141,9 +1144,9 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Screen == Design.Screen.Profile, "Home's avatar opens the profile page");
                 Run(app, p, 0.4f);
                 Expect(p.Slots.Contains(OwnerPictures.AvatarSlot) && p.Slots.Contains("cosmetic.frame.orange") && app.Meta.Wardrobe.Profile.Frame?.Id == "frame.orange", "the avatar's picture in the standard orange frame until another is picked");
-                Tap(p, ScreenLayout.ReferenceProfile(p.Width, p.Height, p.Insets).Avatar);
+                Tap(p, ProfilePage(p).Avatar);
                 Run(app, p, 0.5f);
-                ProfileGameEditRegions edit = ProfileGameDesign.Edit(p.Width, p.Height, p.Insets);
+                ProfileEditPopupRegions edit = ProfileEditPopup(p);
                 Tap(p, Box.FromCenter(edit.Tabs.Left + (edit.Tabs.Width * 1.5f / ProfileEditor.Tabs.Count), edit.Tabs.CenterY, 1f, 1f));
                 Run(app, p, 0.1f);
                 ProfileEditor editor = app.ProfileEditor!;
@@ -1151,7 +1154,7 @@ namespace Bloomlings.Playtest.Preview
                 PickProfileCell(app,p,4,frames:true);Run(app,p,.1f);
                 Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 8 && ProfileFrameMotion.Standard.All(f => p.Slots.Contains(ProfileFrameMotion.Slot(f))), "the owner's four standard frames, each drawn, and his four animated ones");
                 app.ProfileScrollOffset=0;Run(app,p,.1f);
-                Tap(p, edit.Cell(1,true));
+                Tap(p, ProfileCell(edit, 1, true));
                 Run(app, p, 0.1f);
                 Expect(editor.FrameId == "frame.pink", "the Pink Frame picked");
                 Tap(p, edit.Button);
@@ -1175,10 +1178,10 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 Tap(p, HomeAvatar(p));
                 Run(app, p, 0.1f);
-                Tap(p, ScreenLayout.ReferenceProfile(p.Width, p.Height, p.Insets).Avatar);
+                Tap(p, ProfilePage(p).Avatar);
                 Expect(app.IsOpen(Overlay.ProfileEdit) && app.ProfileEditor!.Tab == ProfileTab.Avatar, "the avatar opens the card on Avatar");
                 Run(app, p, 0.5f);
-                ProfileGameEditRegions r = ProfileGameDesign.Edit(p.Width, p.Height, p.Insets);
+                ProfileEditPopupRegions r = ProfileEditPopup(p);
                 PickProfileCell(app,p,AvatarCatalog.All.ToList().FindIndex(a => a.Id == "avatar.sprig_flower_crown_3d"));
                 Run(app, p, 0.1f);
                 Expect(Shows(p, PlaytestText.F("profile.buy", NumberText.Group(600))), "a 600 avatar to buy");
@@ -1213,11 +1216,11 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 Tap(p, HomeAvatar(p));
                 Run(app, p, 0.1f);
-                ReferenceProfileRegions page = ScreenLayout.ReferenceProfile(p.Width, p.Height, p.Insets);
+                ProfilePageRegions page = ProfilePage(p);
                 Tap(p, page.Edit);
                 Expect(app.IsOpen(Overlay.ProfileEdit) && app.ProfileEditor!.Tab == ProfileTab.Name, "the pencil opens the card on Name");
                 Run(app, p, 0.5f);
-                ProfileGameEditRegions r = ProfileGameDesign.Edit(p.Width, p.Height, p.Insets);
+                ProfileEditPopupRegions r = ProfileEditPopup(p);
                 Tap(p, r.NameField);
                 Run(app, p, 0.1f);
                 Expect(app.Meta.Profile.Name == null && Shows(p, "Rosie"), "the typed name waits for Save");
@@ -1234,7 +1237,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 10, "the owner's four standard and four animated frames and the two owned ones at Level 45");
                 Expect(editor.FrameId == "frame.ivy", "the newest owned frame is shown by default before the standard one");
                 Expect(p.Slots.Contains("cosmetic.frame"), "visible frame cards and the fixed profile preview");
-                Tap(p, r.Cell(1,true));
+                Tap(p, ProfileCell(r, 1, true));
                 Run(app, p, 0.2f);
                 Expect(editor.FrameId == "frame.pink", "a tap picks the Pink Frame");
             });
@@ -1254,17 +1257,17 @@ namespace Bloomlings.Playtest.Preview
                 var editor=app.ProfileEditor!;string avatar=editor.AvatarId,frame=editor.FrameId!,badge=editor.BadgeId!,name=editor.Name!;
                 foreach(var tab in ProfileEditor.Tabs){editor.Tab=tab;Run(app,p,.1f);Expect(editor.AvatarId==avatar&&editor.FrameId==frame&&editor.BadgeId==badge&&editor.Name==name,"switching tabs preserves the exact pending profile");}
                 editor.Tab=ProfileTab.Avatar;Run(app,p,.1f);
-                var r=ProfileGameDesign.Edit(p.Width,p.Height,p.Insets);int petals=app.Meta.Economy.Petals;
+                var r=ProfileEditPopup(p);int petals=app.Meta.Economy.Petals;
                 Drag(p,r.Grid.CenterX,r.Grid.CenterY,r.Grid.CenterX,r.Grid.CenterY-180);Run(app,p,.1f);
                 Expect(app.ProfileScrollOffset>0&&app.Overlays.Count==1&&app.Meta.Economy.Petals==petals,"drag never buys an avatar");
                 Drag(p,r.Grid.CenterX,r.Grid.CenterY,r.Grid.CenterX,r.Grid.CenterY+6000);Run(app,p,.1f);Expect(app.ProfileScrollOffset==0,"catalog returns to initial viewport");
-                Tap(p,NavigationSkin.Segment(r.Tabs,3,4));Run(app,p,.1f);Expect(app.ProfileEditor!.Tab==ProfileTab.Name,"fixed tabs still respond after a scroll");
-                Tap(p,r.NameField);Run(app,p,.1f);Tap(p,NavigationSkin.Segment(r.Tabs,0,4));Run(app,p,.1f);
+                Tap(p,PageTabs.Segment(r.Tabs,3,4));Run(app,p,.1f);Expect(app.ProfileEditor!.Tab==ProfileTab.Name,"fixed tabs still respond after a scroll");
+                Tap(p,r.NameField);Run(app,p,.1f);Tap(p,PageTabs.Segment(r.Tabs,0,4));Run(app,p,.1f);
             });
             yield return new Fixture(58,"profile-game-badge","Game profile: compact owned badge selector",(p,data)=>
             {
-                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);var r=ProfileGameDesign.Edit(p.Width,p.Height,p.Insets);
-                int petals=app.Meta.Economy.Petals;Tap(p,r.Cell(0));Run(app,p,.1f);Expect(app.ProfileEditor!.BadgeId==null&&app.Meta.Wardrobe.Profile.Badge!=null,"No badge is pending until Save");
+                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);var r=ProfileEditPopup(p);
+                int petals=app.Meta.Economy.Petals;Tap(p,ProfileCell(r,0));Run(app,p,.1f);Expect(app.ProfileEditor!.BadgeId==null&&app.Meta.Wardrobe.Profile.Badge!=null,"No badge is pending until Save");
                 Tap(p,r.Button);Run(app,p,.1f);Expect(app.Meta.Wardrobe.Profile.Badge==null&&app.Meta.Economy.Petals==petals,"No badge saves without spending");
                 app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);
                 int sprout=app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Badge).ToList().FindIndex(i=>i.Id=="badge.sprout")+1;PickProfileCell(app,p,sprout);Run(app,p,.1f);
@@ -1272,7 +1275,7 @@ namespace Bloomlings.Playtest.Preview
             });
             yield return new Fixture(59,"profile-game-name","Game profile: direct name field",(p,data)=>
             {
-                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Name);Run(app,p,.1f);var r=ProfileGameDesign.Edit(p.Width,p.Height,p.Insets);
+                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Name);Run(app,p,.1f);var r=ProfileEditPopup(p);
                 Expect(!app.ProfileEditor!.EnterName(" !!! "),"invalid names remain rejected");Tap(p,r.NameField);Run(app,p,.1f);
                 Expect(app.ProfileEditor.Name=="Rosie","the field opens the native host prompt");
                 Tap(p,r.Button);Run(app,p,.1f);Expect(app.Meta.Profile.Name=="Rosie"&&!app.IsOpen(Overlay.ProfileEdit),"Save keeps the name and returns to Profile");app.OpenProfileEdit(ProfileTab.Name);Run(app,p,.1f);
@@ -1280,25 +1283,26 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(60,"profile-game","Game profile: approved landing composition",(p,data)=>{var app=Ready(data);Run(app,p,.1f);});
             yield return new Fixture(61,"profile-game-avatar-buy","Game profile: purchase button and cancellation",(p,data)=>
             {
-                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Avatar);Run(app,p,.1f);var r=ProfileGameDesign.Edit(p.Width,p.Height,p.Insets);
-                int paid=app.Meta.Profile.Avatars.ToList().FindIndex(a=>a.Tier!=AvatarTier.Free);Box card=r.Cell(paid);app.ProfileScrollOffset=Math.Max(0,card.Bottom-r.Grid.Bottom+r.W*.025f);Run(app,p,.1f);card=card.Offset(0,-app.ProfileScrollOffset);
-                int petals=app.Meta.Economy.Petals;Tap(p,ProfileGameDesign.CellPrice(card));Run(app,p,.2f);
-                Expect(app.IsOpen(Overlay.Purchase)&&app.Meta.Economy.Petals==petals,"green card price asks before buying");app.Back();Run(app,p,.1f);
+                var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Avatar);Run(app,p,.1f);var r=ProfileEditPopup(p);
+                int paid=app.Meta.Profile.Avatars.ToList().FindIndex(a=>a.Tier!=AvatarTier.Free);PickProfileCell(app,p,paid);Run(app,p,.1f);
+                Expect(app.ProfileEditor!.NeedsBuying&&Shows(p,PlaytestText.F("profile.buy",NumberText.Group(app.ProfileEditor.Price))),"a picked avatar not owned turns Save into its purchase");
+                int petals=app.Meta.Economy.Petals;Tap(p,r.Button);Run(app,p,.2f);
+                Expect(app.IsOpen(Overlay.Purchase)&&app.Meta.Economy.Petals==petals,"Buy asks before buying");app.Back();Run(app,p,.1f);
                 Expect(app.Meta.Economy.Petals==petals&&!app.Meta.Profile.Owns(app.Meta.Profile.Avatars[paid]),"Cancel buys nothing");
-                Tap(p,ProfileGameDesign.CellPrice(card));Run(app,p,.3f);
+                Tap(p,r.Button);Run(app,p,.3f);
             });
             yield return new Fixture(62,"profile-game-badges-scroll","Game profile: all earned badges remain reachable",(p,data)=>
             {
                 var app=Ready(data);app.Meta.Save.Progression.HighestCompletedLevel=5000;
                 foreach(var def in Achievements.All)if(def.Kind==AchievementKind.WinFact)app.Meta.Save.Stats.Groups[Achievements.FactPrefix+def.Id]=new SortedDictionary<string,long>{{"fixture",1000}};
-                Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);var r=ProfileGameDesign.Edit(p.Width,p.Height,p.Insets);int count=app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Badge).Count+1;
+                Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);var r=ProfileEditPopup(p);int count=app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Badge).Count+1;
                 Expect(count>14,"more than the old fixed grid's capacity");PickProfileCell(app,p,count-1);Run(app,p,.1f);Expect(app.ProfileScrollOffset>0&&app.ProfileEditor.BadgeId!=null,"final earned badge remains selectable after scrolling");
                 string shown=app.Meta.Wardrobe.Profile.Badge!.Id;Expect(app.Back()&&app.Meta.Wardrobe.Profile.Badge!.Id==shown,"back discards pending edits");
                 app.OpenProfileEdit(ProfileTab.Badge);Run(app,p,.1f);PickProfileCell(app,p,count-1);Run(app,p,.1f);
             });
             yield return new Fixture(63,"profile-game-achievements-last","Game profile: all achievement pages",(p,data)=>
             {
-                var app=Ready(data);Run(app,p,.1f);var r=ScreenLayout.ReferenceProfile(p.Width,p.Height,p.Insets);Box next=Box.FromCenter(r.AchievementsTitle.Right-r.AchievementsTitle.Height*.5f,r.AchievementsTitle.CenterY,r.AchievementsTitle.Height,r.AchievementsTitle.Height);
+                var app=Ready(data);Run(app,p,.1f);Box next=ProfilePage(p).Next;
                 Tap(p,next);Run(app,p,.1f);Tap(p,next);Run(app,p,.1f);Expect(app.ProfileAchievementPage==2&&Shows(p,PlaytestText.T("profile.achievement.space_garden")),"the final achievement page remains reachable");
             });
             yield return new Fixture(65,"profile-game-frame","Game profile: Frame with the same summary as every other tab",(p,data)=>{var app=Ready(data);Run(app,p,.1f);app.OpenProfileEdit(ProfileTab.Frame);Run(app,p,.1f);});
@@ -1369,13 +1373,23 @@ namespace Bloomlings.Playtest.Preview
         }
         private static void PickProfileCell(DesignApp app,SkiaPainter p,int index,bool frames=false)
         {
-            var r=ProfileGameDesign.Edit(p.Width,p.Height,p.Insets);Box cell=r.Cell(index,frames).Offset(0,-app.ProfileScrollOffset);
+            var r=ProfileEditPopup(p);Box cell=ProfileCell(r,index,frames).Offset(0,-app.ProfileScrollOffset);
             if(cell.Bottom>r.Grid.Bottom)
             {
-                Drag(p,r.Grid.CenterX,r.Grid.CenterY,r.Grid.CenterX,r.Grid.CenterY-(cell.Bottom-r.Grid.Bottom)-r.W*.015f);Run(app,p,.1f);
+                Drag(p,r.Grid.CenterX,r.Grid.CenterY,r.Grid.CenterX,r.Grid.CenterY-(cell.Bottom-r.Grid.Bottom)-r.Grid.Width*.015f);Run(app,p,.1f);
             }
-            cell=r.Cell(index,frames).Offset(0,-app.ProfileScrollOffset);Tap(p,ProfileGameDesign.Picture(cell,frames));
+            cell=ProfileCell(r,index,frames).Offset(0,-app.ProfileScrollOffset);Tap(p,cell);
         }
+
+        /// <summary>The profile page's regions (the kit's <see cref="ProfilePageLook"/>).</summary>
+        internal static ProfilePageRegions ProfilePage(SkiaPainter p) => ProfilePageLook.Page(p.Width,p.Height,p.Insets);
+
+        /// <summary>Edit profile's regions inside its popup card, once the card has popped in.</summary>
+        internal static ProfileEditPopupRegions ProfileEditPopup(SkiaPainter p) =>
+            ProfilePageLook.Edit(ScreenLayout.Card(p.Width,p.Height,p.Insets,ProfilePageLook.EditUnits(p.Width,p.Height,p.Insets)).Body);
+
+        /// <summary>Cell <paramref name="index"/> of Edit profile's grid before any scroll: three framed avatars to a row, else four.</summary>
+        internal static Box ProfileCell(ProfileEditPopupRegions r,int index,bool frames=false) => ProfilePageLook.Cell(r.Grid,index,frames?3:4);
 
         /// <summary>
         /// The Store's Animations tab (spec 005 FR-038): the free style's card (Munchers) and the six bought clearing styles (Blossom first), each with

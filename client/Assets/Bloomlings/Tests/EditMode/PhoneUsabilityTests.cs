@@ -57,7 +57,7 @@ namespace Bloomlings.Client.Tests
             var nodes = ShopBodyDesign.Build(area, key => key, _ => true);
             foreach (var node in nodes)
                 if (node.Kind == ShopVisualKind.Button)
-                    Assert.That(node.Box.Height, Is.GreaterThanOrEqualTo(width * .115f), node.Id);
+                    Assert.That(node.Box.Height, Is.GreaterThanOrEqualTo(width * .07f), node.Id); // the owner's mockup of 2026-12-18: compact buttons, each touch grown to the minimum
             Box cosmetic = ShopCatalogDesign.CosmeticCard(area, 0);
             Box animation = ShopCatalogDesign.AnimationCard(area, 0);
             Assert.That(ShopCatalogDesign.Parts(cosmetic, true).Action.Height, Is.GreaterThan(width * .09f));

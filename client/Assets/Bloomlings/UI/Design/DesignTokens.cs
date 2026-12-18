@@ -363,6 +363,27 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba LeaderboardCaption = Rgba.FromHex("#744D59");
 
             /// <summary>
+            /// The Shop's and the profile's tabs and plaques after the owner's mockups of 2026-12-18: a navy track in a light blue
+            /// rim with the chosen tab a glossy yellow pill (its label brown, the others white); the profile's Level pill in the
+            /// same yellow; the navy pill of the achievements' page note; the green rim round the badge worn; the round blue
+            /// buttons of the achievements' pages.
+            /// </summary>
+            public static readonly Rgba TabsTrack = Rgba.FromHex("#2C45A8");
+            public static readonly Rgba TabsTrackDeep = Rgba.FromHex("#1B2A74");
+            public static readonly Rgba TabsTrackRim = Rgba.FromHex("#7AA3EE");
+            public static readonly Rgba TabsPill = Rgba.FromHex("#FFD33D");
+            public static readonly Rgba TabsPillTop = Rgba.FromHex("#FFF09A");
+            public static readonly Rgba TabsPillLip = Rgba.FromHex("#E9A617");
+            public static readonly Rgba TabsPillLine = Rgba.FromHex("#B5770C");
+            public static readonly Rgba TabsLabelOn = Rgba.FromHex("#5A2A0A");
+            public static readonly Rgba ProfileNote = Rgba.FromHex("#24357F");
+            public static readonly Rgba ProfileWorn = Rgba.FromHex("#7BCB2A");
+            public static readonly Rgba RoundBlue = Rgba.FromHex("#3C8BEF");
+            public static readonly Rgba RoundBlueTop = Rgba.FromHex("#8CC4FF");
+            public static readonly Rgba RoundBlueLip = Rgba.FromHex("#2766C8");
+            public static readonly Rgba RoundBlueLine = Rgba.FromHex("#1A4C9E");
+
+            /// <summary>
             /// The offers' half-transparent panels over a whole-picture popup (<see cref="OfferStyleLook"/>, the owner's word of
             /// 2026-12-15): a deep navy glass, a light sheen fading down from its top, in a soft white line.
             /// </summary>
@@ -699,6 +720,20 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.leaderboard.row_you"] = LeaderboardRowYou,
                 ["ui.leaderboard.timer"] = LeaderboardTimer,
                 ["ui.leaderboard.caption"] = LeaderboardCaption,
+                ["ui.tabs.track"] = TabsTrack,
+                ["ui.tabs.track_deep"] = TabsTrackDeep,
+                ["ui.tabs.track_rim"] = TabsTrackRim,
+                ["ui.tabs.pill"] = TabsPill,
+                ["ui.tabs.pill_top"] = TabsPillTop,
+                ["ui.tabs.pill_lip"] = TabsPillLip,
+                ["ui.tabs.pill_line"] = TabsPillLine,
+                ["ui.tabs.label_on"] = TabsLabelOn,
+                ["ui.profile.note"] = ProfileNote,
+                ["ui.profile.worn"] = ProfileWorn,
+                ["ui.round.blue"] = RoundBlue,
+                ["ui.round.blue_top"] = RoundBlueTop,
+                ["ui.round.blue_lip"] = RoundBlueLip,
+                ["ui.round.blue_line"] = RoundBlueLine,
                 ["ui.offer.glass_top"] = OfferGlassTop,
                 ["ui.offer.glass"] = OfferGlass,
                 ["ui.offer.glass_line"] = OfferGlassLine,

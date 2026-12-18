@@ -42,6 +42,45 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// The pages' tabs after the owner's mockups of 2026-12-18 (the Shop, Edit profile; the kit's <see cref="PageTabs"/>):
+        /// the navy track in its light blue rim, the chosen tab a glossy yellow pill with its label in brown, the others'
+        /// labels white. A tap on a tab calls <paramref name="onSelect"/> with its index.
+        /// </summary>
+        public static void PillTabs(IPainter p, Box box, IReadOnlyList<string> labels, int selected, Action<int> onSelect)
+        {
+            p.Mark("ui.tabs");
+            p.Mark("font.shop");
+            p.Picture("ui.tabs/track", box, (w, h) => UiRaster.TabsTrack(w, h));
+            for (int i = 0; i < labels.Count; i++)
+            {
+                int index = i;
+                Box segment = PageTabs.Segment(box, i, labels.Count);
+                bool on = i == selected;
+                if (on) p.Picture("ui.tabs/pill", PageTabs.PillBox(segment), (w, h) => UiRaster.ButtonFace(w, h, PageTabs.Pill, 0.5f, true));
+                ProfileGamePainter.Label(p, PageTabs.LabelBox(segment), labels[i], PageTabs.Label, on ? PageTabs.On : PageTabs.Off, heightShare: 1f);
+                p.Hit(Touch(p, segment), () => onSelect(index));
+            }
+        }
+
+        /// <summary>
+        /// The owner's blue page with rows of sprouts covering the screen (<c>Decor/leaderboard-background.jpg</c>, the owner's
+        /// pictures of 2026-12-16), or its colour while the picture is missing: the Leaderboard's, and since the owner's mockups
+        /// of 2026-12-18 the Shop's and the profile's.
+        /// </summary>
+        public static void SproutBackdrop(IPainter p)
+        {
+            p.Mark("ui.leaderboard.background");
+            var screen = new Box(0f, 0f, p.Width, p.Height);
+            p.FillRect(screen, C.LeaderboardBackground);
+            string picture = PainterBase.DecorPrefix + LeaderboardLeagueLook.BackgroundFile;
+            if (p.SpriteSize(picture) is (int Width, int Height) size && size.Width > 0 && size.Height > 0)
+            {
+                float scale = Math.Max(screen.Width / size.Width, screen.Height / size.Height);
+                p.Sprite(picture, Box.FromCenter(screen.CenterX, screen.CenterY, size.Width * scale, size.Height * scale));
+            }
+        }
+
+        /// <summary>
         /// A cream ‹ or › button (§4.6: the Wardrobe's arrows; the Store's pages): the icon buttons' rounded square in its
         /// plate (<see cref="RimmedIconFace"/>) with a raised brown chevron (<see cref="UiRaster.RaisedChevron"/>), pointing
         /// right when <paramref name="next"/>. Without an action it is greyed and takes no tap.

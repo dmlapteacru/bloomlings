@@ -77,7 +77,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.1f);
                 app.OpenProfile();
                 Run(app, p, 0.2f);
-                Tap(p, ScreenLayout.ReferenceProfile(p.Width, p.Height, p.Insets).Avatar);
+                Tap(p, ProfilePage(p).Avatar);
                 Run(app, p, 0.4f);
                 Expect(app.IsOpen(Overlay.ProfileEdit) && app.ProfileEditor!.Tab == ProfileTab.Avatar, "the card on Avatar");
                 PickProfileCell(app, p, 4);
