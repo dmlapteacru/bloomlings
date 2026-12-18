@@ -21,7 +21,7 @@ namespace Bloomlings.Client.Tests
         private static readonly DateTime Today = new DateTime(2026, 10, 5, 0, 0, 0, DateTimeKind.Utc);
 
         /// <summary>The five free frames (the owner, 2026-10-06), in the catalog's and the edit card's order.</summary>
-        private static readonly string[] FreeFrames = { "frame.wood_ring", "frame.leaf_ring", "frame.flower_wreath", "frame.stone_ring", "frame.golden_ribbon", "frame.royal_hearts", "frame.egg_trail", "frame.earth_day", "frame.march_8" };
+        private static readonly string[] FreeFrames = { "frame.orange", "frame.pink", "frame.blue", "frame.green", "frame.royal_hearts", "frame.egg_trail", "frame.earth_day", "frame.march_8" };
 
         private static string AvatarFolder => Path.Combine(Application.dataPath, "Bloomlings", "Art", "Avatars", "Resources", "Avatars");
 
@@ -234,7 +234,7 @@ namespace Bloomlings.Client.Tests
         /// <summary>
         /// The owner's request of 2026-10-06: five different free frames from Level 1. They are owned without a save entry
         /// (no migration), listed and picked in the edit card, shown on the profile once
-        /// saved, never shown by default, never sold; the Badge tab remains available for its "No badge" choice.
+        /// saved (the standard orange one worn while none is chosen), never sold; the Badge tab remains available for its "No badge" choice.
         /// </summary>
         [Test]
         public void TheFreeFrames_AreOwnedFromLevelOne_AndCanBePickedAndShown()
@@ -244,48 +244,54 @@ namespace Bloomlings.Client.Tests
             var wardrobe = new WardrobeService(save, catalog, () => { }, economy);
             IReadOnlyList<CosmeticItem> free = catalog.FreeOf(CosmeticKind.Frame);
             Assert.That(free.Select(i => i.Id), Is.EqualTo(FreeFrames));
-            Assert.That(free.Take(5).Select(i => ProfileFrames.StyleOf(i.Shape)), Is.EqualTo(ProfileFrames.All.Cast<ProfileFrameStyle?>()), "five different drawn frames");
-            Assert.That(free.Skip(5).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.All), "then the owner's four animated ones (2026-12-18)");
+            Assert.That(free.Take(4).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.Standard), "the owner's four standard frames (2026-12-18, instead of the five drawn ones)");
+            Assert.That(free.Skip(4).Select(i => ProfileFrameMotion.Of(i.Shape)), Is.EqualTo(ProfileFrameMotion.All), "then the owner's four animated ones (2026-12-18)");
             Assert.That(catalog.Items.Where(i => i.Free).All(i => i.Kind == CosmeticKind.Frame && !i.ForSale), Is.True);
             Assert.That(catalog.Items.Where(i => i.Kind == CosmeticKind.Frame && !i.Free).Select(i => i.Shape).Distinct(), Is.EqualTo(new[] { "frame" }), "the earlier frames keep their plain ring");
 
-            // Level 1: nothing stored, every free frame owned, none shown yet.
+            // Level 1: nothing stored, every free frame owned, the standard orange one worn until the player picks another.
             Assert.That(free.All(wardrobe.Owns), Is.True);
             Assert.That(save.Cosmetics.Owned, Is.Empty, "owned without a save entry");
-            Assert.That(wardrobe.Profile, Is.EqualTo(ProfileLook.None), "no frame until the player picks one");
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.orange"), "the standard frame until the player picks one");
+            Assert.That(wardrobe.Profile.Badge, Is.Null);
+            Assert.That(save.Cosmetics.Equipped.ContainsKey("profile.frame"), Is.False, "nothing stored for it");
             Assert.That(free.Any(wardrobe.IsBuyable) || wardrobe.ForSale.Any(i => i.Free), Is.False, "never sold");
 
             var editor = new ProfileEditor(profile, wardrobe, ProfileTab.Frame);
             Assert.That(editor.IsLocked(CosmeticKind.Frame), Is.False, "the Frame tab is open at Level 1");
             Assert.That(editor.IsLocked(CosmeticKind.Badge), Is.False, "No badge is available from Level 1");
             Assert.That(editor.Owned(CosmeticKind.Badge), Is.Empty);
-            Assert.That(editor.FrameId, Is.Null);
+            Assert.That(editor.FrameId, Is.EqualTo("frame.orange"), "the card opens on the standard frame");
             editor.PickFrame("frame.daisy");
-            Assert.That(editor.FrameId, Is.Null, "not owned: nothing picked");
-            editor.PickFrame("frame.golden_ribbon");
-            Assert.That(editor.Frame!.Name, Is.EqualTo("Golden Ribbon"), "the preview shows the pick");
-            Assert.That(wardrobe.Profile.Frame, Is.Null, "kept only on Save");
+            Assert.That(editor.FrameId, Is.EqualTo("frame.orange"), "not owned: nothing picked");
+            editor.PickFrame("frame.blue");
+            Assert.That(editor.Frame!.Name, Is.EqualTo("Blue Frame"), "the preview shows the pick");
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.orange"), "kept only on Save");
             Assert.That(editor.Confirm(), Is.EqualTo(ProfileOutcome.Saved));
-            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.golden_ribbon"), "shown from Level 1");
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.blue"), "shown from Level 1");
             Assert.That(wardrobe.Profile.Badge, Is.Null);
-            Assert.That(save.Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.golden_ribbon"));
+            Assert.That(save.Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.blue"));
             Assert.That(save.Cosmetics.Owned, Is.Empty, "still nothing stored as owned");
-            Assert.That(SaveSerializer.Read(SaveSerializer.Write(save)).Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.golden_ribbon"), "the save keeps the choice");
+            Assert.That(SaveSerializer.Read(SaveSerializer.Write(save)).Cosmetics.Equipped["profile.frame"], Is.EqualTo("frame.blue"), "the save keeps the choice");
 
             // Another free frame through the editor again; the choice stays once frames are earned.
             editor = new ProfileEditor(profile, wardrobe, ProfileTab.Frame);
-            Assert.That(editor.FrameId, Is.EqualTo("frame.golden_ribbon"), "the card opens on the shown frame");
-            editor.PickFrame("frame.stone_ring");
+            Assert.That(editor.FrameId, Is.EqualTo("frame.blue"), "the card opens on the shown frame");
+            editor.PickFrame("frame.green");
             Assert.That(editor.Confirm(), Is.EqualTo(ProfileOutcome.Saved));
             save.Cosmetics.Owned.Add("frame.daisy");
-            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.stone_ring"), "a chosen free frame stays chosen");
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.green"), "a chosen free frame stays chosen");
             Assert.That(wardrobe.OwnedOf(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(FreeFrames.Concat(new[] { "frame.daisy" })), "the owned frames list them too");
 
-            // Nothing chosen: the default is the newest earned frame, never a free one.
+            // Nothing chosen: the default is the newest earned frame, else the standard orange one.
             save.Cosmetics.Equipped.Remove("profile.frame");
             Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.daisy"));
             save.Cosmetics.Owned.Remove("frame.daisy");
-            Assert.That(wardrobe.Profile.Frame, Is.Null);
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.orange"));
+
+            // A save that chose one of the removed drawn frames wears the standard one.
+            save.Cosmetics.Equipped["profile.frame"] = "frame.golden_ribbon";
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.orange"), "the old drawn frames are gone from the catalog");
         }
 
         [Test]

@@ -413,9 +413,14 @@ a second, 289 frames, 12 s, on blue, Drop's on green): `sprig-planet.mp4` `4301a
 in-betweens, the actions found and each brought to the pose; reports in `tools/home-team/reports/`), then the importer cuts the
 processed take. None has a front picture yet: their badges and cards show their Home Pose.
 
-## The profile's animated frames (the owner's pictures of 2026-12-18)
+## The profile's frames and avatars (the owner's pictures of 2026-12-18)
 
-Four profile frames (two, then two more) the owner sent with their animation notes ("animated avatars; add them to the game and to the profile to
+The owner's standard free frames and avatars of that day ("the standard free frames and avatars: replace all the free ones
+with these, remove the old ones from the game"; originals in `tools/profile-motion/source/standard/`): four still frames,
+glossy rounded squares in orange, pink, blue and green (512 × 512, listed first below, in place of the five drawn frames
+the game made), and four opaque 512 × 512 avatars written at 384 px under the free avatars' ids (`sprig_default.jpg`,
+`bloom_default.jpg`, `drop_default.jpg`, `twig_default.jpg`; source hashes in `tools/profile-motion/motion.json`, they
+replaced the pictures `tools/heroanim/pack-current-heroes.py` published). Then four animated profile frames (two, then two more) the owner sent with their animation notes ("animated avatars; add them to the game and to the profile to
 choose; animate the frames separately, with our own means"): the originals and notes stay in `tools/profile-motion/source/`
 (source data, never APK assets), and `python3 -I tools/profile-motion/prepare.py` writes them as PNG with their faintest
 alpha (≤ 3 of 255) cleared (record `tools/profile-motion/motion.json`). The game moves their parts itself, after the notes
@@ -423,6 +428,10 @@ alpha (≤ 3 of 255) cleared (record `tools/profile-motion/motion.json`). The ga
 
 | File | What | Source | Size | SHA-256 |
 |---|---|---|---|---|
+| `frame-orange.png` | Orange Frame (a standard free frame): a glossy orange rounded square, its opening clear | `frame-orange.png` 512 × 512 `72e2dfdee3d337550c52135fb95e70a15053aa741c6a4394b87c86d9d6753875` (in `standard/`) | 512 × 512 | `fc6828b444f191bfc271f5a3b9b15f41d73d27d532731927781e5fb7b3a3f450` |
+| `frame-pink.png` | Pink Frame (a standard free frame): a glossy pink rounded square, its opening clear | `frame-pink.png` 512 × 512 `53cdb2f1dee69da501b81c5a77aaa5ee718e91a9951bfde6eb71eb7a35307151` (in `standard/`) | 512 × 512 | `838c88da53aca3ba36b40103fac8d9ba3e1648b218017d305ea0ecbe0d72f489` |
+| `frame-blue.png` | Blue Frame (a standard free frame): a glossy blue rounded square, its opening clear | `frame-blue.png` 512 × 512 `bc6aaa4eba0669bece9a9416a6ff30d96ce991b70229273451e6ff0ad029e2e1` (in `standard/`) | 512 × 512 | `29277248b7dfe6a8f7ae4d2a4ddab97d5e7d0c4c190e7006f64772a8c67310e2` |
+| `frame-green.png` | Green Frame (a standard free frame): a glossy green rounded square, its opening clear | `frame-green.png` 512 × 512 `515cb284c306a802e38916da41545e0296eb9318acc9696aecd3551f679fbdf6` (in `standard/`) | 512 × 512 | `17837875292d50b2288f4bc40e8dda2669c0fb25be2356f038e7421cc853e04f` |
 | `frame-royal-hearts.png` | Royal Hearts: a rounded square of gold and pink hearts, a crown on its top | `royal-hearts.webp` 1254 × 1254 `6f024ad8252775bb0f46ac19d536ecb07276adb661a95209ed4d1613f78dbb12` | 1254 × 1254 | `8d09daf241cbbd50b22985e4f9a79719fe18c0c961c127f680504b75f8eab168` |
 | `frame-egg-trail.png` | Bunny Trail: a rounded square of painted eggs and spring flowers, bunny ears over its top | `egg-trail.webp` 1254 × 1254 `b15d408ec738e2bf9f791e1126f259be6198e0c953a73c3814d5346d8e100c3f` | 1254 × 1254 | `cc1c7641fbcba0a94a66e1d794c9f67f0cc179c569ba4083acc141164f9e94ae` |
 | `frame-earth-day.png` | Morning Dew (the owner's Earth Day frame): a wooden frame with a vine, leaves, a daisy and a ladybird | `earth-day.png` 1254 × 1254 `9cb5f05c839b07afec281099b62bc88037b2fc082db02345415e25d55a8e3a10` | 1254 × 1254 | `6701143c8ddab2c3e5018bc958b6a1ba970359ae429376016686f60961e8c27e` |

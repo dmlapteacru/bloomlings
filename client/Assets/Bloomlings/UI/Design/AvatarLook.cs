@@ -3,29 +3,6 @@ using System;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
-    /// The five drawn profile frames (spec 005 FR-037 as amended 2026-10-06, contracts/look.md §6.11), free from Level 1:
-    /// rounded-square frames round the avatar (they were rings while the avatar was round; their catalog ids keep the
-    /// names they had then).
-    /// </summary>
-    public enum ProfileFrameStyle
-    {
-        /// <summary>Wooden Frame: a rounded-square band of honey wood, its grain running round, with four brass nails at its corners.</summary>
-        WoodRing,
-
-        /// <summary>Leaf Frame: a green vine round the avatar, its leaves turning one way, out and in by turns.</summary>
-        LeafRing,
-
-        /// <summary>Flower Wreath: two twisted twigs with small leaves and eight blossoms, pink at the sides and white at the corners.</summary>
-        FlowerWreath,
-
-        /// <summary>Stone Frame: twelve sandy stone blocks on dark mortar, one at each corner, two of them mossy.</summary>
-        StoneRing,
-
-        /// <summary>Golden Ribbon: a gold satin band wound round, a gold star on top and a pink bow at the bottom.</summary>
-        GoldenRibbon,
-    }
-
-    /// <summary>
     /// The profile avatar's geometry in both builds (spec 005 FR-037 as amended 2026-10-06; the playtest's
     /// <c>Kit.Avatar</c>, Unity's <c>ProfileAvatar</c>). The owner's requests of that day: the picture fills the avatar
     /// ("the icon in the profile must be stretched over the whole circle"), the avatar is a rounded square, and its border
@@ -128,60 +105,5 @@ namespace Bloomlings.Client.UI.Design
         public static Box Marker(Box avatar) => Square(avatar, Side(avatar) * MarkerShare, Side(avatar) * MarkerShare, -Side(avatar) * MarkerShare);
 
         private static Box Square(Box avatar, float side, float dx, float dy) => Box.FromCenter(avatar.CenterX + dx, avatar.CenterY + dy, side, side);
-    }
-
-    /// <summary>
-    /// The drawn profile frames (spec 005 FR-037 as amended 2026-10-06): the <c>CosmeticCatalog</c> shape of each free
-    /// frame names its style, its asset slot (<c>cosmetic.frame.{shape}</c>) and its picture
-    /// (<see cref="UiRaster.ProfileFrame"/>), which both builds draw in place of the avatar's wood rim in
-    /// <see cref="AvatarLook.Frame"/> (the playtest with <c>IPainter.Picture</c>, Unity with
-    /// <c>ProceduralSprites.Picture</c>). Any other frame shape is the plain band its tint colors (<c>cosmetic.frame</c>).
-    /// Engine-free.
-    /// </summary>
-    public static class ProfileFrames
-    {
-        /// <summary>The styles in the edit card's order.</summary>
-        public static ProfileFrameStyle[] All { get; } =
-        {
-            ProfileFrameStyle.WoodRing,
-            ProfileFrameStyle.LeafRing,
-            ProfileFrameStyle.FlowerWreath,
-            ProfileFrameStyle.StoneRing,
-            ProfileFrameStyle.GoldenRibbon,
-        };
-
-        /// <summary>The drawn style of a catalog frame shape, or null for the plain tinted ring.</summary>
-        public static ProfileFrameStyle? StyleOf(string shape) => shape switch
-        {
-            "wood_ring" => ProfileFrameStyle.WoodRing,
-            "leaf_ring" => ProfileFrameStyle.LeafRing,
-            "flower_wreath" => ProfileFrameStyle.FlowerWreath,
-            "stone_ring" => ProfileFrameStyle.StoneRing,
-            "golden_ribbon" => ProfileFrameStyle.GoldenRibbon,
-            _ => null,
-        };
-
-        /// <summary>The catalog shape of a style.</summary>
-        public static string ShapeOf(ProfileFrameStyle style) => style switch
-        {
-            ProfileFrameStyle.WoodRing => "wood_ring",
-            ProfileFrameStyle.LeafRing => "leaf_ring",
-            ProfileFrameStyle.FlowerWreath => "flower_wreath",
-            ProfileFrameStyle.StoneRing => "stone_ring",
-            _ => "golden_ribbon",
-        };
-
-        /// <summary>The asset slot of a style (also its picture's cache key): <c>cosmetic.frame.wood_ring</c>, ….</summary>
-        public static string Slot(ProfileFrameStyle style) => style switch
-        {
-            ProfileFrameStyle.WoodRing => "cosmetic.frame.wood_ring",
-            ProfileFrameStyle.LeafRing => "cosmetic.frame.leaf_ring",
-            ProfileFrameStyle.FlowerWreath => "cosmetic.frame.flower_wreath",
-            ProfileFrameStyle.StoneRing => "cosmetic.frame.stone_ring",
-            _ => "cosmetic.frame.golden_ribbon",
-        };
-
-        /// <summary>A style's square picture of <paramref name="size"/> pixels (straight-alpha RGBA rows from the top).</summary>
-        public static byte[] Render(ProfileFrameStyle style, int size) => UiRaster.ProfileFrame(size, style);
     }
 }

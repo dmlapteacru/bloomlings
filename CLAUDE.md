@@ -445,16 +445,22 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
 - The profile page (spec 005 FR-037, the owner, 2026-10-05; after the reference game's): Home's avatar opens it (no
   bottom menu), and its "Edit profile" card picks the avatar, frame, badge and name. The owner's 14 avatar pictures are
   opaque 384 px JPEG in `client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/` (`AvatarCatalog`: four free, ten for
-  Petals at 300 / 600 / 1200, Remote Config `economy.price.avatar*`), shown in a rounded-square clip
+  Petals at 300 / 600 / 1200, Remote Config `economy.price.avatar*`; the four free ones the owner's standard avatars of
+  2026-12-18 under the same ids, written by `tools/profile-motion/prepare.py`, no longer by `tools/heroanim/pack-current-heroes.py`), shown in a rounded-square clip
   (`IPainter.PushClipRound` with a radius, Unity a `Mask` on a `UiKit.RoundRect`) that fills the avatar's whole disc
   inside a thin ring; the avatar has one border, the icon buttons' wooden plate or the shown frame in its place, never
   both (the kit's `AvatarLook`; the owner, 2026-10-06). Every icon button
   (Settings, Pause, close, back, the pencil, ‹ ›, the Daily Challenge) and the speed pill is a rounded square, a cream
   face raised on that wooden plate (`Kit.RimmedIconFace`, `Kit.RaisedPlate` / `UiKit.IconFace(..., rim: true)`,
-  `UiKit.RaisedPlate`; `GardenLook.IconRadiusShare`, `IconRimShare`; FR-044, below); they were circles. Five drawn rounded-square frames (`ProfileFrames`,
-  `UiRaster.ProfileFrame`: Wooden Frame, Leaf Frame, Flower Wreath, Stone Frame, Golden Ribbon; their catalog ids keep
-  the `_ring` names) are the cosmetic catalog's `free` items: everyone's from Level 1 with no save entry
-  (`WardrobeService.Owns`), listed first in the Frame tab, never a default frame. The owner's animated avatars and
+  `UiKit.RaisedPlate`; `GardenLook.IconRadiusShare`, `IconRimShare`; FR-044, below); they were circles. The owner's four
+  standard frames of 2026-12-18 ("the standard free frames and avatars: replace all the free ones with these, remove the
+  old ones from the game"; `frame.orange`, `frame.pink`, `frame.blue`, `frame.green`, `Decor/frame-<colour>.png`, still
+  pictures, the kit's `ProfileFrameMotion.Standard`) are the cosmetic catalog's first `free` items: everyone's from Level 1
+  with no save entry (`WardrobeService.Owns`), listed first in the Frame tab; with none chosen or earned the orange one is
+  worn (`WardrobeService.Shown`, the playtest's `ProfileFrameMotion.Default` on a page's avatar). They replaced the five
+  frames the game drew (Wooden, Leaf, Flower Wreath, Stone, Golden Ribbon: `ProfileFrames`, `UiRaster.ProfileFrame`,
+  removed from the catalog and the code; a save that chose one wears the orange) and the illustrated wooden frame a page
+  showed with none chosen. The owner's animated avatars and
   frames of 2026-12-18 ("animated avatars, add them to the game and to the profile to choose; animate the frames
   separately, with our own means"; `tools/profile-motion/README.md`): four free animated avatars after the four defaults
   (`AvatarCatalog`'s `*_motion`, `MotionFrames` 72: a Kling loop closed seamlessly by `tools/profile-motion/prepare.py`,

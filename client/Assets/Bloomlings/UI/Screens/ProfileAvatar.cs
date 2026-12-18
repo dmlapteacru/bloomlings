@@ -13,8 +13,8 @@ namespace Bloomlings.Client.UI.Screens
     /// <summary>
     /// The player's profile picture (FR-061, FR-063) in the reference look (spec 005 §4.5; the playtest's
     /// <c>Kit.Avatar</c>), placed by the kit's <see cref="AvatarLook"/>: a rounded square whose one border is the icon
-    /// buttons' light wood rim (<see cref="UiKit.IconRim"/>) or, once one is shown, the frame in its place (a drawn frame,
-    /// <see cref="ProfileFrames"/>, or the plain tinted band); the chosen avatar's picture fills the rounded square inside
+    /// buttons' light wood rim (<see cref="UiKit.IconRim"/>) or, once one is shown, the frame in its place (its picture where
+    /// the shop has one, else the plain tinted band; the owner's frames of 2026-12-18 are not ported yet); the chosen avatar's picture fills the rounded square inside
     /// it (spec 005 FR-037, <see cref="OwnerArt.Avatar"/> in a rounded mask inside a thin <c>wood.line</c> ring, with no
     /// gap: the owner, 2026-10-06; it was round, with a cream lip and the frame over the rim; while it is missing, the
     /// avatar's family hero on a soft green middle), the shown badge at its foot and the leaderboard marker
@@ -28,14 +28,12 @@ namespace Bloomlings.Client.UI.Screens
         private readonly BoxLayout _layout;
         private readonly RectTransform _rim;
         private readonly Image _frame;
-        private readonly Image _framePicture;
         private readonly BloomlingFigure _figure;
         private readonly Image _badge;
         private readonly Image _marker;
         private readonly Image _middle;
         private readonly Image _mask;
         private readonly RawImage _picture;
-        private ProfileFrameStyle? _frameStyle;
         private bool _framed;
         private readonly bool _sceneFrame;
 
@@ -70,11 +68,9 @@ namespace Bloomlings.Client.UI.Screens
             _figure.Body.raycastTarget = false;
             _layout.Add(_figure.Rect, b => AvatarLook.Hero(PictureOf(b)));
 
-            // The frame in the rim's place: the plain tinted frame, or a drawn frame's picture.
+            // The frame in the rim's place: its picture or the plain tinted frame.
             _frame = Decoration(root, "Frame");
             _layout.Add(_frame.rectTransform, AvatarLook.ShapeFrame);
-            _framePicture = Decoration(root, "FramePicture");
-            _layout.Add(_framePicture.rectTransform, AvatarLook.Frame);
 
             // The badge at the bottom left, where it moved when Home's avatar carried the Wardrobe's shirt badge (2026-10-04).
             _badge = Decoration(root, "Badge");
@@ -113,30 +109,18 @@ namespace Bloomlings.Client.UI.Screens
             _layout.Apply();
         }
 
-        /// <summary>A drawn frame's picture (<see cref="UiRaster.ProfileFrame"/>, at the rect's pixel size), else the tinted frame.</summary>
+        /// <summary>
+        /// The frame's picture where the shop has one, else the tinted frame (the old drawn frames and the illustrated wooden
+        /// one were removed with the owner's standard frames of 2026-12-18; his own frame pictures are not ported yet).
+        /// </summary>
         private void ShowFrame(CosmeticItem? frame)
         {
-            string? illustrated=_sceneFrame ? GameNavigationDesign.Frame(frame?.Id) : null;
-            if(illustrated!=null&&NavigationArt.Get(illustrated)!=null)
-            {
-                _frame.sprite=NavigationArt.Get(illustrated);_frame.color=Color.white;_frame.gameObject.SetActive(true);_framePicture.gameObject.SetActive(false);_frameStyle=null;return;
-            }
             string? asset=frame==null ? null : ProfileGameDesign.FrameAsset(frame.Id)??ShopCatalogDesign.Accessory(frame.Id);
             if(asset!=null&&ShopArt.Get(asset)!=null)
             {
-                _frame.sprite=ShopArt.Get(asset);_frame.color=Color.white;_frame.gameObject.SetActive(true);_framePicture.gameObject.SetActive(false);_frameStyle=null;return;
+                _frame.sprite=ShopArt.Get(asset);_frame.color=Color.white;_frame.gameObject.SetActive(true);return;
             }
-            ProfileFrameStyle? style = frame == null ? null : ProfileFrames.StyleOf(frame.Shape);
-            Show(_frame, style.HasValue ? null : frame);
-            _framePicture.gameObject.SetActive(style.HasValue);
-            if (style.HasValue && _frameStyle != style)
-            {
-                ProfileFrameStyle drawn = style.Value;
-                string slot = ProfileFrames.Slot(drawn);
-                PictureFit.On(_framePicture, (w, h) => ProceduralSprites.Picture(slot, Mathf.Min(w, h), Mathf.Min(w, h), (pw, ph) => ProfileFrames.Render(drawn, Mathf.Min(pw, ph))), square: true);
-            }
-
-            _frameStyle = style;
+            Show(_frame, frame);
         }
 
         /// <summary>The ring's width round the picture for the avatar's box (at least 2 reference units).</summary>

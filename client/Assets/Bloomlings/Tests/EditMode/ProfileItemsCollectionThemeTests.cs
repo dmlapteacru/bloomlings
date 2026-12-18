@@ -37,7 +37,7 @@ namespace Bloomlings.Client.Tests
             CosmeticCatalog catalog = Catalog;
             Assert.That(catalog.ReadabilityProblems(), Is.Empty);
             Assert.That(catalog.Items.Select(i => i.Kind).Distinct().OrderBy(k => k), Is.EqualTo(new[] { CosmeticKind.Frame, CosmeticKind.Badge, CosmeticKind.Marker }));
-            Assert.That(catalog.FreeOf(CosmeticKind.Frame).Count, Is.EqualTo(9), "the five drawn frames and the owner's four animated ones are everyone's");
+            Assert.That(catalog.FreeOf(CosmeticKind.Frame).Count, Is.EqualTo(8), "the owner's four standard frames and his four animated ones are everyone's");
         }
 
         [Test]
@@ -52,7 +52,7 @@ namespace Bloomlings.Client.Tests
         {
             var catalog = new CosmeticCatalog(new[]
             {
-                new CosmeticItem("frame.wood_ring", CosmeticKind.Frame, "Wooden Frame", "wood_ring", "#F1CD98", Free: true),
+                new CosmeticItem("frame.orange", CosmeticKind.Frame, "Orange Frame", "orange", "#FF7A12", Free: true),
                 new CosmeticItem("frame.sold", CosmeticKind.Frame, "Sold", "frame", "#F1CD98", 100, Free: true),
                 new CosmeticItem("frame.unknown", CosmeticKind.Frame, "Unknown", "lace", "#F1CD98"),
             });
@@ -62,8 +62,8 @@ namespace Bloomlings.Client.Tests
                 "frame.sold: a free item is everyone's from Level 1, not sold",
                 "frame.unknown: shape 'lace' is not a frame shape",
             }));
-            Assert.That(catalog.FreeOf(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(new[] { "frame.wood_ring", "frame.sold" }));
-            Assert.That(CosmeticCatalog.Parse("{\"items\": [{\"id\": \"frame.wood_ring\", \"kind\": \"frame\", \"name\": \"W\", \"shape\": \"wood_ring\", \"tint\": \"#F1CD98\", \"free\": true}]}").Items.Single().Free, Is.True);
+            Assert.That(catalog.FreeOf(CosmeticKind.Frame).Select(i => i.Id), Is.EqualTo(new[] { "frame.orange", "frame.sold" }));
+            Assert.That(CosmeticCatalog.Parse("{\"items\": [{\"id\": \"frame.orange\", \"kind\": \"frame\", \"name\": \"O\", \"shape\": \"orange\", \"tint\": \"#FF7A12\", \"free\": true}]}").Items.Single().Free, Is.True);
         }
 
         [Test]
@@ -104,7 +104,8 @@ namespace Bloomlings.Client.Tests
         {
             PlayerSave save = PlayerSave.CreateNew("p1", DateTime.UtcNow);
             var wardrobe = new WardrobeService(save, Catalog, () => { });
-            Assert.That(wardrobe.Profile, Is.EqualTo(ProfileLook.None));
+            Assert.That(wardrobe.Profile.Frame!.Id, Is.EqualTo("frame.orange"), "the standard frame worn until another is chosen or earned (the owner, 2026-12-18)");
+            Assert.That(wardrobe.Profile.Badge == null && wardrobe.Profile.Marker == null, Is.True);
 
             save.Cosmetics.Owned.Add("frame.daisy");
             save.Cosmetics.Owned.Add("frame.ivy");

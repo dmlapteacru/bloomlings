@@ -35,7 +35,7 @@
     },
     {
       "path": "tools/heroanim/pack-twig-identity.py",
-      "sha256": "b9c4ba82f3c202a771b291f382b7f8a5cd620874e7fdf1c1e63a80bfef803ec0"
+      "sha256": "0166c44fdd6a4f4c91dfdc952ca3b3688511c85915c2e477fe9de94a61114b39"
     },
     {
       "path": "tools/heroanim/bake-twig-blank.mjs",
@@ -51,12 +51,6 @@
     }
   ],
   "outputs": [
-    {
-      "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/twig_default.jpg",
-      "sha256": "8e4bf1d78e8360bc07717cc0331c6df0e4180da77ba640bb32cdfc9e97104d88",
-      "width": 384,
-      "height": 384
-    },
     {
       "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/twig_glasses_scarf_clay.jpg",
       "sha256": "833766c81b6cdd1ab50942dba34ae5c2bb5f019e05f85d21fb1092e4d2619c0c",

@@ -1,5 +1,5 @@
 {
- "note": "The owner's animated avatars and frames of 2026-12-18 (two batches that day); see prepare.py and README.md.",
+ "note": "The owner's animated avatars and frames of 2026-12-18 (two batches that day), then his standard free frames and avatars of that day; see prepare.py and README.md.",
  "avatars": [
   {
    "id": "bloom_golden_egg_motion",
@@ -76,6 +76,60 @@
    "name": "march-8",
    "source": "tools/profile-motion/source/frames/march-8.png",
    "sha256": "f8602ddb1225773d36c9432aa466ed290fa211700671d75cbf3b963a2d9fa7f9"
+  },
+  {
+   "name": "orange",
+   "source": "tools/profile-motion/source/standard/frame-orange.png",
+   "sha256": "72e2dfdee3d337550c52135fb95e70a15053aa741c6a4394b87c86d9d6753875"
+  },
+  {
+   "name": "pink",
+   "source": "tools/profile-motion/source/standard/frame-pink.png",
+   "sha256": "53cdb2f1dee69da501b81c5a77aaa5ee718e91a9951bfde6eb71eb7a35307151"
+  },
+  {
+   "name": "blue",
+   "source": "tools/profile-motion/source/standard/frame-blue.png",
+   "sha256": "bc6aaa4eba0669bece9a9416a6ff30d96ce991b70229273451e6ff0ad029e2e1"
+  },
+  {
+   "name": "green",
+   "source": "tools/profile-motion/source/standard/frame-green.png",
+   "sha256": "515cb284c306a802e38916da41545e0296eb9318acc9696aecd3551f679fbdf6"
+  }
+ ],
+ "stills": [
+  {
+   "id": "sprig_default",
+   "family": "Sprig",
+   "source": "tools/profile-motion/source/standard/avatar-sprig.png",
+   "sha256": "215e28d3c164f220911fcae89c8375da0068478b8096d30ccda39bb78e395f4b",
+   "size": 384,
+   "quality": 90
+  },
+  {
+   "id": "bloom_default",
+   "family": "Bloom",
+   "source": "tools/profile-motion/source/standard/avatar-bloom.png",
+   "sha256": "83cffa47d2b2e71878accd93a522702d4d92a9d47a1ac239c3b4459489a4d00c",
+   "size": 384,
+   "quality": 90
+  },
+  {
+   "id": "drop_default",
+   "family": "Drop",
+   "source": "tools/profile-motion/source/standard/avatar-drop.png",
+   "sha256": "1c23f3080f59b5d23fee8cb9c828236d3961b9f2c14f4a0ffb3496e5853618df",
+   "size": 384,
+   "quality": 90
+  },
+  {
+   "id": "twig_default",
+   "family": "Twig",
+   "source": "tools/profile-motion/source/standard/avatar-twig.png",
+   "sha256": "674ba72a0b2bdd9d01a17dfe40517e0209e1a65058d78704421490998f5af3ba",
+   "size": 384,
+   "quality": 90
   }
  ]
 }

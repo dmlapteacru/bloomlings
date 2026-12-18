@@ -1,44 +1,36 @@
 {
-  "note": "Profile cosmetics: the frames, badges and markers of the profile and the leaderboard row. The five drawn frames are free from Level 1; the others come from milestones (MilestoneTable) or carry a price. The 3D-hero Wardrobe's outfit items (hats, hair, glasses, clothes, scarves and the retired skins, trails and expressions) were removed from the game on 2026-12-09 (the owner) and archived with their catalog in archive/wardrobe-3d/.",
+  "note": "Profile cosmetics: the frames, badges and markers of the profile and the leaderboard row. The owner's four standard frames (2026-12-18, replacing the five drawn ones) and his animated ones are free from Level 1; the others come from milestones (MilestoneTable) or carry a price. The 3D-hero Wardrobe's outfit items (hats, hair, glasses, clothes, scarves and the retired skins, trails and expressions) were removed from the game on 2026-12-09 (the owner) and archived with their catalog in archive/wardrobe-3d/.",
   "items": [
     {
-      "id": "frame.wood_ring",
+      "id": "frame.orange",
       "kind": "frame",
-      "name": "Wooden Frame",
-      "shape": "wood_ring",
-      "tint": "#F1CD98",
+      "name": "Orange Frame",
+      "shape": "orange",
+      "tint": "#FF7A12",
       "free": true
     },
     {
-      "id": "frame.leaf_ring",
+      "id": "frame.pink",
       "kind": "frame",
-      "name": "Leaf Frame",
-      "shape": "leaf_ring",
-      "tint": "#6DBE45",
+      "name": "Pink Frame",
+      "shape": "pink",
+      "tint": "#F0287E",
       "free": true
     },
     {
-      "id": "frame.flower_wreath",
+      "id": "frame.blue",
       "kind": "frame",
-      "name": "Flower Wreath",
-      "shape": "flower_wreath",
-      "tint": "#F7739F",
+      "name": "Blue Frame",
+      "shape": "blue",
+      "tint": "#1E90EE",
       "free": true
     },
     {
-      "id": "frame.stone_ring",
+      "id": "frame.green",
       "kind": "frame",
-      "name": "Stone Frame",
-      "shape": "stone_ring",
-      "tint": "#F1D5A8",
-      "free": true
-    },
-    {
-      "id": "frame.golden_ribbon",
-      "kind": "frame",
-      "name": "Golden Ribbon",
-      "shape": "golden_ribbon",
-      "tint": "#F5C542",
+      "name": "Green Frame",
+      "shape": "green",
+      "tint": "#4CC81E",
       "free": true
     },
     {

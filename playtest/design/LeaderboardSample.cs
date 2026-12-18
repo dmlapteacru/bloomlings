@@ -27,7 +27,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly string[] Frames =
         {
-            "frame.golden_ribbon", "frame.flower_wreath", "frame.leaf_ring", "frame.stone_ring", "frame.wood_ring",
+            "frame.orange", "frame.pink", "frame.blue", "frame.green", "frame.royal_hearts", "frame.egg_trail", "frame.earth_day", "frame.march_8",
         };
 
         private static IReadOnlyList<LeaderboardEntry>? entries;

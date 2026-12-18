@@ -1,8 +1,10 @@
 using System;
+using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.UI.Design;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace Bloomlings.Client.Tests
 {
@@ -32,6 +34,108 @@ namespace Bloomlings.Client.Tests
             Assert.That(clip.Width / canvas.Width, Is.EqualTo(890f / 1254f).Within(0.0001f));
             Assert.That(clip.Height / canvas.Width, Is.EqualTo(866f / 1254f).Within(0.0001f));
             Assert.That(radius / canvas.Width, Is.EqualTo(118f / 1254f).Within(0.0001f));
+        }
+
+        /// <summary>
+        /// The owner's standard frames of 2026-12-18 (they replaced the five drawn free frames): free catalog frames listed
+        /// first, still, each its picture in the Decor folder with a clear opening where the portrait shows, the portrait's
+        /// clip reaching just under the ring (no gap between the picture and the frame), and the orange one worn while none is
+        /// chosen.
+        /// </summary>
+        [Test]
+        public void TheStandardFrames_AreStillPictures_OverThePortrait()
+        {
+            Assert.That(ProfileFrameMotion.Standard, Is.EqualTo(new[] { ProfileFrameMotion.Orange, ProfileFrameMotion.Pink, ProfileFrameMotion.Blue, ProfileFrameMotion.Green }));
+            Assert.That(ProfileFrameMotion.Default, Is.SameAs(ProfileFrameMotion.Orange));
+            string decor = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", "Decor");
+            foreach (OwnerFrame frame in ProfileFrameMotion.Standard)
+            {
+                Assert.That(ProfileFrameMotion.Of(frame.Shape), Is.SameAs(frame));
+                Assert.That(CosmeticCatalog.Shapes[CosmeticKind.Frame], Does.Contain(frame.Shape));
+                Assert.That(frame.Still && frame.Particle == null, Is.True, frame.Shape + " never moves");
+                Assert.That(AssetSlots.Has(ProfileFrameMotion.Slot(frame)), Is.True, ProfileFrameMotion.Slot(frame));
+
+                string path = Path.Combine(decor, frame.Picture + ".png");
+                Assert.That(File.Exists(path), Is.True, path);
+                (int w, int h, byte[] alpha) = PngAlpha(path);
+                Assert.That((w, h), Is.EqualTo((512, 512)));
+                float k = w / ProfileFrameMotion.Canvas;
+
+                // The portrait's square is the clip's width, and the clip lies inside the frame's outer edge.
+                Assert.That(frame.SquareSide, Is.EqualTo(frame.ClipWidth).Within(0.5f));
+                int cx = (int)((frame.ClipX + (frame.ClipWidth / 2f)) * k), cy = (int)((frame.ClipY + (frame.ClipHeight / 2f)) * k);
+                Assert.That(alpha[(cy * w) + cx], Is.EqualTo(0), frame.Shape + ": the portrait shows in the middle");
+
+                // Just inside the clip's sides the ring already covers (the clip reaches under it), and the opening is clear a
+                // little further in.
+                foreach ((float x, float y) in new[] { (frame.ClipX + 4f, frame.ClipY + (frame.ClipHeight / 2f)), (frame.ClipX + frame.ClipWidth - 4f, frame.ClipY + (frame.ClipHeight / 2f)), (frame.ClipX + (frame.ClipWidth / 2f), frame.ClipY + 4f), (frame.ClipX + (frame.ClipWidth / 2f), frame.ClipY + frame.ClipHeight - 4f) })
+                {
+                    Assert.That(alpha[((int)(y * k) * w) + (int)(x * k)], Is.GreaterThan(128), frame.Shape + ": the ring over the clip's edge");
+                }
+
+                foreach ((float x, float y) in new[] { (frame.ClipX + 40f, frame.ClipY + (frame.ClipHeight / 2f)), (frame.ClipX + (frame.ClipWidth / 2f), frame.ClipY + 40f) })
+                {
+                    Assert.That(alpha[((int)(y * k) * w) + (int)(x * k)], Is.EqualTo(0), frame.Shape + ": the opening clear inside the ring");
+                }
+            }
+
+            Assert.That(ProfileFrameMotion.Of("wood_ring"), Is.Null, "the old drawn frames are gone");
+            Assert.That(CosmeticCatalog.Shapes[CosmeticKind.Frame], Does.Not.Contain("wood_ring").And.Not.Contain("golden_ribbon"));
+        }
+
+        private static (int Width, int Height, byte[] Alpha) PngAlpha(string path)
+        {
+            // A plain decoder for the test (RGBA 8-bit PNGs, as prepare.py writes them).
+            byte[] bytes = File.ReadAllBytes(path);
+            int at = 8, width = 0, height = 0;
+            var data = new MemoryStream();
+            while (at < bytes.Length)
+            {
+                int length = (bytes[at] << 24) | (bytes[at + 1] << 16) | (bytes[at + 2] << 8) | bytes[at + 3];
+                string type = System.Text.Encoding.ASCII.GetString(bytes, at + 4, 4);
+                if (type == "IHDR")
+                {
+                    width = (bytes[at + 8] << 24) | (bytes[at + 9] << 16) | (bytes[at + 10] << 8) | bytes[at + 11];
+                    height = (bytes[at + 12] << 24) | (bytes[at + 13] << 16) | (bytes[at + 14] << 8) | bytes[at + 15];
+                    Assert.That(bytes[at + 16], Is.EqualTo(8), "8 bits a channel");
+                    Assert.That(bytes[at + 17], Is.EqualTo(6), "RGBA");
+                }
+                else if (type == "IDAT")
+                {
+                    data.Write(bytes, at + 8, length);
+                }
+
+                at += 12 + length;
+            }
+
+            data.Position = 2;
+            using var inflate = new System.IO.Compression.DeflateStream(data, System.IO.Compression.CompressionMode.Decompress);
+            var raw = new MemoryStream();
+            inflate.CopyTo(raw);
+            byte[] rows = raw.ToArray();
+            int stride = (width * 4) + 1;
+            var pixels = new byte[width * height * 4];
+            for (int y = 0; y < height; y++)
+            {
+                byte filter = rows[y * stride];
+                for (int x = 0; x < width * 4; x++)
+                {
+                    int i = (y * width * 4) + x;
+                    int a = x >= 4 ? pixels[i - 4] : 0, b = y > 0 ? pixels[i - (width * 4)] : 0, c = x >= 4 && y > 0 ? pixels[i - (width * 4) - 4] : 0;
+                    int v = rows[(y * stride) + 1 + x];
+                    int p = a + b - c, pa = Math.Abs(p - a), pb = Math.Abs(p - b), pc = Math.Abs(p - c);
+                    int predictor = filter switch { 1 => a, 2 => b, 3 => (a + b) / 2, 4 => pa <= pb && pa <= pc ? a : pb <= pc ? b : c, _ => 0 };
+                    pixels[i] = (byte)(v + predictor);
+                }
+            }
+
+            var alpha = new byte[width * height];
+            for (int i = 0; i < alpha.Length; i++)
+            {
+                alpha[i] = pixels[(i * 4) + 3];
+            }
+
+            return (width, height, alpha);
         }
 
         [Test]

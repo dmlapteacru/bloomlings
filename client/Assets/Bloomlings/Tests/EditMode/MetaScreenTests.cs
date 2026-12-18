@@ -32,7 +32,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void Appearance_RoundTripsAllIndependentSlots_AndOldRowsHaveNoForcedLook()
         {
-            var appearance=new LeaderboardAppearance("avatar.drop_default","frame.golden_ribbon","badge.sprout","marker.level_250","A gardener with a very long name 👩‍🌾");
+            var appearance=new LeaderboardAppearance("avatar.drop_default","frame.blue","badge.sprout","marker.level_250","A gardener with a very long name 👩‍🌾");
             Assert.That(LeaderboardAppearance.FromMetadata(new JObject{["appearance"]=JObject.Parse(appearance.ToJson())}),Is.EqualTo(appearance));
             Assert.That(LeaderboardAppearance.FromMetadata(null),Is.Null);
             Assert.That(LeaderboardAppearance.FromMetadata("{bad json"),Is.Null);

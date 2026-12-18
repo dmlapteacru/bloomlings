@@ -15,13 +15,16 @@ namespace Bloomlings.Playtest.Design
         /// <see cref="AvatarLook"/> (the owner, 2026-10-06: the picture fills the avatar, a rounded square, and its border is
         /// one: the light wood rim by default, or the chosen frame in its place): with no <paramref name="frame"/>, the wood
         /// plate (<see cref="RaisedPlate"/>, spec 005 FR-044) round the picture filling the rounded square inside it; with one, the picture a little
-        /// larger and the frame over its edge (a drawn frame, <see cref="ProfileFrames"/>, or the plain tinted band); a thin
-        /// <c>wood.line</c> ring on the picture's edge, and the profile badge at the lower left (0.36 of the side). With
-        /// <paramref name="action"/> it presses like an icon button and a tap runs it.
+        /// larger and the frame over its edge (one of the owner's frames, <see cref="ProfileFrameMotion"/>, or the plain tinted
+        /// band); a thin <c>wood.line</c> ring on the picture's edge, and the profile badge at the lower left (0.36 of the side).
+        /// On a page (<paramref name="sceneFrame"/>: Home, the profile, a leaderboard row) an avatar with no frame wears the
+        /// standard one (<see cref="ProfileFrameMotion.Default"/>; the owner's standard frames of 2026-12-18 replaced the old
+        /// free ones and the illustrated wooden frame). With <paramref name="action"/> it presses like an icon button and a tap
+        /// runs it.
         /// </summary>
         public static void Avatar(IPainter p, Box box, AvatarItem avatar, CosmeticItem? frame, CosmeticItem? badge, Action? action, bool sceneFrame=false)
         {
-            OwnerFrame? owner = frame != null ? ProfileFrameMotion.Of(frame.Shape) : null;
+            OwnerFrame? owner = frame != null ? ProfileFrameMotion.Of(frame.Shape) : sceneFrame ? ProfileFrameMotion.Default : null;
             if (owner != null && p.HasSprite(PainterBase.DecorPrefix + owner.Picture))
             {
                 OwnerFramedAvatar(p, box, avatar, owner, badge, action);
@@ -49,17 +52,7 @@ namespace Bloomlings.Playtest.Design
                 p.FillRound(disc, radius, C.GardenShadow.WithAlpha(dark));
             }
 
-            string? illustrated=sceneFrame ? GameNavigationDesign.Frame(frame?.Id) : null;
-            if(illustrated!=null&&p.HasSprite(illustrated))
-            {
-                if(frame!=null)
-                {
-                    ProfileFrameStyle? selected=ProfileFrames.StyleOf(frame.Shape);
-                    p.Mark(selected.HasValue ? ProfileFrames.Slot(selected.Value) : "cosmetic.frame");
-                }
-                p.Sprite(illustrated,AvatarLook.Frame(box));
-            }
-            else if (frame != null)
+            if (frame != null)
             {
                 Frame(p, box, frame);
             }
@@ -77,26 +70,15 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A profile frame in place of an avatar's wood rim: a drawn one (<see cref="ProfileFrames.StyleOf"/> its shape; its
-        /// picture, <see cref="UiRaster.ProfileFrame"/>, in <see cref="AvatarLook.Frame"/>), else the plain
-        /// <c>cosmetic.frame</c> rounded-square band in its tint (<see cref="AvatarLook.ShapeFrame"/>).
+        /// A profile frame in place of an avatar's wood rim that is not one of the owner's (a milestone frame): its picture
+        /// where the shop has one, else the plain <c>cosmetic.frame</c> rounded-square band in its tint
+        /// (<see cref="AvatarLook.ShapeFrame"/>).
         /// </summary>
         public static void Frame(IPainter p, Box avatar, CosmeticItem frame)
         {
             string? asset=ProfileGameDesign.FrameAsset(frame.Id)??ShopCatalogDesign.Accessory(frame.Id);
             if(asset!=null&&p.HasSprite(asset)){p.Mark("cosmetic.frame");p.Sprite(asset,AvatarLook.Frame(avatar));return;}
-            ProfileFrameStyle? style = ProfileFrames.StyleOf(frame.Shape);
-            if (style.HasValue)
-            {
-                ProfileFrameStyle drawn = style.Value;
-                string slot = ProfileFrames.Slot(drawn);
-                p.Mark(slot);
-                p.Picture(slot, AvatarLook.Frame(avatar), (w, h) => ProfileFrames.Render(drawn, Math.Min(w, h)));
-            }
-            else
-            {
-                p.Shape("cosmetic.frame", AvatarLook.ShapeFrame(avatar), Visuals.Tint(frame));
-            }
+            p.Shape("cosmetic.frame", AvatarLook.ShapeFrame(avatar), Visuals.Tint(frame));
         }
 
         /// <summary>
@@ -264,6 +246,12 @@ namespace Bloomlings.Playtest.Design
         {
             string sprite = PainterBase.DecorPrefix + frame.Picture;
             p.Mark(ProfileFrameMotion.Slot(frame));
+            if (frame.Still)
+            {
+                p.Sprite(sprite, canvas);
+                return;
+            }
+
             MotionDrawn = true;
             float k = canvas.Width / ProfileFrameMotion.Canvas;
             if (frame == ProfileFrameMotion.RoyalHearts)

@@ -9,7 +9,11 @@ playtest/herovideo/avatar-<id>-NNN.webp (the hero frames' folder, so both painte
 full-colour frames), with its first frame as the still avatar client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/<id>.jpg
 (the one Unity and a still look show).
 
-Frames: the owner's two frame pictures (1254 × 1254 RGBA, the canvas the owner's animation notes measure in) are written
+Stills: the owner's standard avatars of 2026-12-18 (opaque squares) are written at 384 px as the four free avatars'
+JPEGs (sprig_default, bloom_default, drop_default, twig_default: the save ids kept).
+
+Frames: the owner's frame pictures (the animated ones 1254 × 1254 RGBA, the canvas the owner's animation notes measure in;
+the standard ones 512 × 512) are written
 as client/Assets/Bloomlings/Art/Decor/Resources/Decor/frame-<name>.png, the stray haze of alpha 3 or less cleared. Their
 motion is drawn by the game (the kit's ProfileFrameMotion), not baked.
 
@@ -95,6 +99,20 @@ def frame(item, report):
     print(f"frame-{item['name']}.png: {im.size[0]} x {im.size[1]}, {path.stat().st_size / 1e6:.2f} MB", flush=True)
 
 
+def still(item, report):
+    """A standard avatar (the owner's opaque square picture): scaled to the avatars' size as JPEG, its save id kept."""
+    source = REPO / item['source']
+    if sha256(source) != item['sha256']:
+        sys.exit('source changed: ' + item['source'])
+    im = Image.open(source).convert('RGB')
+    size = item.get('size', 384)
+    small = im.resize((size, size), Image.Resampling.LANCZOS)
+    path = STILLS_OUT / f"{item['id']}.jpg"
+    small.save(path, 'JPEG', quality=item.get('quality', 90), optimize=True)
+    report[item['id']] = {'source': item['source'], 'size': list(im.size), 'jpg': path.name, 'sha256': sha256(path)}
+    print(f"{item['id']}.jpg: {im.size[0]} -> {size} px, {path.stat().st_size / 1e3:.0f} KB", flush=True)
+
+
 def main():
     # --only a,b: just these avatars (by id) and frames (by name), the report keeping the others' entries.
     only = None
@@ -110,6 +128,10 @@ def main():
     for item in config['avatars']:
         if only is None or item['id'] in only:
             avatar(item, report['avatars'])
+    report.setdefault('stills', {})
+    for item in config.get('stills', []):
+        if only is None or item['id'] in only:
+            still(item, report['stills'])
     path.write_text(json.dumps(report, indent=1) + '\n')
 
 

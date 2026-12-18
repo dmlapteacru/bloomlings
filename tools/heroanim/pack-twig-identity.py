@@ -15,7 +15,8 @@ OUT=[]
 def save(image,path,**kwargs):
     image.save(path,**kwargs)
     OUT.append({'path':str(path.relative_to(ROOT)),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'width':image.width,'height':image.height})
-for source,target in [('avatar-default.png','twig_default.jpg'),('avatar-glasses-scarf.png','twig_glasses_scarf_clay.jpg'),('avatar-autumn-wreath.png','twig_autumn_wreath_3d.jpg')]:
+# twig_default.jpg is the owner's standard avatar since 2026-12-18 (tools/profile-motion), no longer published here.
+for source,target in [('avatar-glasses-scarf.png','twig_glasses_scarf_clay.jpg'),('avatar-autumn-wreath.png','twig_autumn_wreath_3d.jpg')]:
     image=Image.open(REF/source).convert('RGB').resize((384,384),Image.Resampling.LANCZOS)
     save(image,ART/'Avatars/Resources/Avatars'/target,quality=92,optimize=True,subsampling=0)
 # Build fallback from exactly the same current baked sprite, preserving logical scale/feet.

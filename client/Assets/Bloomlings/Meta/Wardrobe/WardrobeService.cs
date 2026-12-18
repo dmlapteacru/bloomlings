@@ -194,7 +194,8 @@ namespace Bloomlings.Client.Meta.Wardrobe
 
         /// <summary>
         /// The profile item shown of one kind: the chosen one while owned, else the newest owned one that is neither free
-        /// nor an achievement badge (those show only when chosen); null for none.
+        /// nor an achievement badge (those show only when chosen); for a frame then the first free one (the owner's standard
+        /// orange frame since 2026-12-18, when his standard frames replaced the old free ones); null for none.
         /// </summary>
         public CosmeticItem? Shown(CosmeticKind kind)
         {
@@ -219,6 +220,17 @@ namespace Bloomlings.Client.Meta.Wardrobe
                 if (!owned[i].Free && !owned[i].Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix, StringComparison.Ordinal))
                 {
                     return owned[i];
+                }
+            }
+
+            if (kind == CosmeticKind.Frame)
+            {
+                foreach (CosmeticItem free in owned)
+                {
+                    if (free.Free)
+                    {
+                        return free;
+                    }
                 }
             }
 

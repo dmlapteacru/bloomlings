@@ -116,7 +116,7 @@ namespace Bloomlings.Playtest.Preview
                 LeaderboardEntry you = new LeaderboardEntry(6, "You", 87, true, 2905);
                 for (int rank = 1; rank <= 40; rank++)
                 {
-                    rows.Add(rank == 6 ? you : new LeaderboardEntry(rank, rank == 2 ? "AVeryLongGardenersNameThatMustNotCoverTheBadge" : "Gardener " + rank, 400 - rank, false, 3600 - (rank * 120), new LeaderboardAppearance("avatar.sprig_default", rank % 3 == 0 ? "frame.flower_wreath" : null, null, null)));
+                    rows.Add(rank == 6 ? you : new LeaderboardEntry(rank, rank == 2 ? "AVeryLongGardenersNameThatMustNotCoverTheBadge" : "Gardener " + rank, 400 - rank, false, 3600 - (rank * 120), new LeaderboardAppearance("avatar.sprig_default", rank % 3 == 0 ? "frame.pink" : null, null, null)));
                 }
 
                 app.PreviewLeaderboard = new LeaderboardPage(rows, you);
@@ -140,7 +140,7 @@ namespace Bloomlings.Playtest.Preview
                 for (int rank = 1; rank <= 200; rank++)
                 {
                     double points = 3605 - Math.Round(rank * 9.7);
-                    rows.Add(rank == 184 ? you : new LeaderboardEntry(rank, rank <= names.Length ? names[rank - 1] : "Gardener " + rank, 900 - (rank * 3), false, points, new LeaderboardAppearance(avatars[rank % avatars.Length], rank == 1 ? "frame.flower_wreath" : null, null, null)));
+                    rows.Add(rank == 184 ? you : new LeaderboardEntry(rank, rank <= names.Length ? names[rank - 1] : "Gardener " + rank, 900 - (rank * 3), false, points, new LeaderboardAppearance(avatars[rank % avatars.Length], rank == 1 ? "frame.pink" : null, null, null)));
                 }
 
                 app.PreviewLeaderboard = new LeaderboardPage(rows, you);

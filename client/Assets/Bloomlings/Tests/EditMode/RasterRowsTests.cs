@@ -27,8 +27,6 @@ namespace Bloomlings.Client.Tests
             ("a pod frame", () => UiRaster.Frame(400, 240, 48f, 36f, WoodTone.Dark, 4)),
             ("the pedestal", () => UiRaster.Pedestal(648, 168, 5)),
             ("the medallion", () => UiRaster.NavMedallion(216)),
-            ("the Wooden Frame", () => UiRaster.ProfileFrame(256, ProfileFrameStyle.WoodRing)),
-            ("the Golden Ribbon", () => UiRaster.ProfileFrame(200, ProfileFrameStyle.GoldenRibbon)),
         };
 
         [Test]

@@ -3,11 +3,11 @@
   "sources": [
     {
       "path": "tools/heroanim/pack-current-heroes.py",
-      "sha256": "4d4abef6b4ad8be761f39e4b68a95ecdeeb88734bc0e641d8655743b9477ab81"
+      "sha256": "e0400bc7ceb97324453dd74690afa1daa16e24950fee54e8379e7c4a1fd2ae77"
     },
     {
       "path": "tools/heroanim/twig-identity.json",
-      "sha256": "2614a98ecd25e456b7fdd4124f73b6d3dbc8ef232f13991862f5707afb3a81ae"
+      "sha256": "b4125fc59f6ad93b4426fdc4c3707071fa8ed0e6dbbf7d1a74d9367a87155120"
     },
     {
       "path": "tools/heroanim/current-blanks.json",
@@ -68,12 +68,6 @@
   ],
   "outputs": [
     {
-      "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/sprig_default.jpg",
-      "sha256": "9b6bc8577fae8f0c93b90c72dda3adbf8409ee59bdc207b221ee681a77b072db",
-      "width": 384,
-      "height": 384
-    },
-    {
       "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/sprig_ladybug_watercolor.jpg",
       "sha256": "029a1e372cf7b0e5628beddcbda6c8e59755c853f1907e9ac8538aef4e38e1a2",
       "width": 384,
@@ -92,12 +86,6 @@
       "height": 384
     },
     {
-      "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/bloom_default.jpg",
-      "sha256": "85802727b525176bdc82324763292395c743fafa8ae0004ff957b71dd377ab6c",
-      "width": 384,
-      "height": 384
-    },
-    {
       "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/bloom_ribbon_plush.jpg",
       "sha256": "ee35b49e857173c7d17f56aa6c6ee531487869a43a4098c234bdf89417750ec9",
       "width": 384,
@@ -112,12 +100,6 @@
     {
       "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/bloom_jeweled_crown_magic.jpg",
       "sha256": "98d0c3afbc92e205197eb205447fffdd82ccf626cbf3877c1d5baa98f5127150",
-      "width": 384,
-      "height": 384
-    },
-    {
-      "path": "client/Assets/Bloomlings/Art/Avatars/Resources/Avatars/drop_default.jpg",
-      "sha256": "3db9c05bde048bf234a2bb97689fc9f37b890b03b45895bf1855ef672df28d9c",
       "width": 384,
       "height": 384
     },

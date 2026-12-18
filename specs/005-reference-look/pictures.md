@@ -241,10 +241,10 @@ the playtest `avatar/{name}`), one slot `ui.avatar` (`AvatarCatalog`). Recorded 
 
 | # | File | Size | What | Price |
 |---|---|---|---|---|
-| I1 | `sprig_default.jpg` | 384 × 384 | Sprig | free |
-| I2 | `bloom_default.jpg` | 384 × 384 | Bloom (a new profile's avatar) | free |
-| I3 | `drop_default.jpg` | 384 × 384 | Drop | free |
-| I4 | `twig_default.jpg` | 384 × 384 | Twig | free |
+| I1 | `sprig_default.jpg` | 384 × 384 | Sprig, the owner's standard avatar of 2026-12-18 | free |
+| I2 | `bloom_default.jpg` | 384 × 384 | Bloom (a new profile's avatar), the owner's standard avatar of 2026-12-18 | free |
+| I3 | `drop_default.jpg` | 384 × 384 | Drop, the owner's standard avatar of 2026-12-18 | free |
+| I4 | `twig_default.jpg` | 384 × 384 | Twig, the owner's standard avatar of 2026-12-18 | free |
 | I5 | `sprig_ladybug_watercolor.jpg` | 384 × 384 | Sprig with a ladybug, watercolor | 300 |
 | I6 | `bloom_ribbon_plush.jpg` | 384 × 384 | Bloom with a ribbon, plush | 300 |
 | I7 | `drop_sailor_sticker.jpg` | 384 × 384 | Drop in a sailor cap, sticker | 300 |
@@ -266,12 +266,14 @@ The prices are the owner's tiers (300 / 600 / 1200 Petals, Remote Config `econom
 `avatarSpecial`); which picture is in which tier was proposed by the implementation (the simpler styles at 300, the
 3D and paper-cut ones at 600, the two crowned Blooms at 1200) and is the owner's to change.
 
-I15–I20 are the owner's animated avatars of 2026-12-18 (Kling videos, I19–I20 the second pair of that day): the JPEG is the loop's first frame, shown while
+I1–I4 are the owner's standard avatars of 2026-12-18 ("replace all the free ones with these"; 512 px pictures written at
+384 px by `tools/profile-motion/prepare.py`, the ids kept). I15–I20 are the owner's animated avatars of 2026-12-18 (Kling videos, I19–I20 the second pair of that day): the JPEG is the loop's first frame, shown while
 the frames load and wherever a build plays no frames (Unity, for now); the playtest plays the 3 s loop of 72 frames
 (`playtest/herovideo/avatar-<id>-NNN.webp`, 24 a second, `AvatarItem.MotionFrame`). Free in the prototype, listed after
 the four defaults. With them came four profile frames, Royal Hearts, Bunny Trail, Morning Dew and Spring Breeze
 (`Decor/frame-royal-hearts.png`, `frame-egg-trail.png`, `frame-earth-day.png`, `frame-march-8.png`, 1254 × 1254), free for
-everyone after the five drawn frames, moved by the game after the owner's notes (`ProfileFrameMotion`; `tools/profile-motion/README.md`).
+everyone after the owner's four standard frames (`Decor/frame-orange.png`, `-pink`, `-blue`, `-green`, 512 × 512, still;
+they replaced the five drawn frames), moved by the game after the owner's notes (`ProfileFrameMotion`; `tools/profile-motion/README.md`).
 
 ## J. Slingshot+'s scene (the owner's AI-made pictures of 2026-12-14)
 

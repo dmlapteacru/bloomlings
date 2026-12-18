@@ -6,14 +6,16 @@ namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
     /// One of the owner's profile frame pictures with its own geometry (2026-12-18, his notes in
-    /// <c>tools/profile-motion/source/notes/</c>): the square RGBA picture of <see cref="Canvas"/> pixels, the square the portrait
-    /// fills in it and the rounded rectangle that clips the portrait (the frame itself is never clipped), and its loop.
+    /// <c>tools/profile-motion/source/notes/</c>): the square RGBA picture laid over a canvas of <see cref="Canvas"/> units, the
+    /// square the portrait fills in it and the rounded rectangle that clips the portrait (the frame itself is never clipped),
+    /// and its loop, or none for a still one.
     /// </summary>
     public sealed class OwnerFrame
     {
-        public OwnerFrame(string shape, string picture, float squareX, float squareY, float squareSide, float clipX, float clipY, float clipWidth, float clipHeight, float clipRadius, float loopSeconds, FrameParticle? particle = null)
+        public OwnerFrame(string shape, string picture, float squareX, float squareY, float squareSide, float clipX, float clipY, float clipWidth, float clipHeight, float clipRadius, float loopSeconds, FrameParticle? particle = null, bool still = false)
         {
             Particle = particle;
+            Still = still;
             Shape = shape;
             Picture = picture;
             SquareX = squareX;
@@ -50,6 +52,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>Its one keyed particle over the picture (Morning Dew's drop, Spring Breeze's petal), or null.</summary>
         public FrameParticle? Particle { get; }
+
+        /// <summary>Whether it never moves (the owner's standard frames): drawn as its picture alone, asking for no frames.</summary>
+        public bool Still { get; }
     }
 
     /// <summary>The shape of a frame's particle, drawn by the game: an ellipse (dew) or two cubic curves (a petal).</summary>
@@ -214,12 +219,36 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Spring Breeze (the owner's March 8 frame): lilac in a copper rim, a pink bow and tulips, with its petal.</summary>
         public static readonly OwnerFrame SpringBreeze = new OwnerFrame("march_8", "frame-march-8", 219f, 234f, 790f, 219f, 234f, 790f, 790f, 145f, 8f, Petal);
 
-        /// <summary>All four, in the edit card's order.</summary>
+        /// <summary>All four animated ones, in the edit card's order.</summary>
         public static IReadOnlyList<OwnerFrame> All { get; } = new[] { RoyalHearts, EggTrail, MorningDew, SpringBreeze };
+
+        // The owner's standard frames of 2026-12-18 ("the standard free frames and avatars: replace all the free ones with these,
+        // remove the old ones from the game"): glossy rounded squares in one colour, 512 × 512 pictures, still. Their geometry is
+        // in the same 1254 units as the others' (the picture is laid over the whole canvas box): the portrait square and its
+        // clip reach 6 of the picture's pixels under the ring's inner edge, the clip's corners the opening's plus those 6.
+
+        /// <summary>The orange standard frame, the first of the free frames and the one shown while none is chosen.</summary>
+        public static readonly OwnerFrame Orange = new OwnerFrame("orange", "frame-orange", 183.7f, 182.5f, 881.7f, 183.7f, 186.1f, 881.7f, 874.4f, 171.7f, 1f, still: true);
+
+        public static readonly OwnerFrame Pink = new OwnerFrame("pink", "frame-pink", 183.7f, 198.4f, 881.7f, 183.7f, 205.7f, 881.7f, 867f, 172.6f, 1f, still: true);
+
+        public static readonly OwnerFrame Blue = new OwnerFrame("blue", "frame-blue", 191f, 183.7f, 879.3f, 191f, 186.1f, 879.3f, 874.4f, 170.8f, 1f, still: true);
+
+        public static readonly OwnerFrame Green = new OwnerFrame("green", "frame-green", 188.6f, 198.4f, 881.7f, 188.6f, 205.7f, 881.7f, 867f, 172.8f, 1f, still: true);
+
+        /// <summary>The four standard frames, in the edit card's order (the free frames' first).</summary>
+        public static IReadOnlyList<OwnerFrame> Standard { get; } = new[] { Orange, Pink, Blue, Green };
+
+        /// <summary>The frame an avatar on a page wears while none is chosen (Home, the profile, a leaderboard row).</summary>
+        public static OwnerFrame Default => Orange;
 
         /// <summary>The owner's frame of a catalog shape, or null.</summary>
         public static OwnerFrame? Of(string? shape) => shape switch
         {
+            "orange" => Orange,
+            "pink" => Pink,
+            "blue" => Blue,
+            "green" => Green,
             "royal_hearts" => RoyalHearts,
             "egg_trail" => EggTrail,
             "earth_day" => MorningDew,

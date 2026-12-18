@@ -20,13 +20,16 @@ def save(im,p,**kwargs):
 def cell(atlas,x,y,cols,rows,inset=0):
  return atlas.crop((round(atlas.width*x/cols)+inset,round(atlas.height*y/rows)+inset,round(atlas.width*(x+1)/cols)-inset,round(atlas.height*(y+1)/rows)-inset))
 # Existing eleven avatar choices retain their names, tiers, prices, motif and order.
+# The *_default cells are no longer published: the four free avatars are the owner's standard pictures of 2026-12-18
+# (tools/profile-motion), so their places in the atlas are skipped (None).
 avatars=[
- ['sprig_default','sprig_ladybug_watercolor','sprig_dewdrop_papercut','sprig_flower_crown_3d'],
- ['bloom_default','bloom_ribbon_plush','bloom_pearl_tiara_3d','bloom_jeweled_crown_magic'],
- ['drop_default','drop_sailor_sticker','drop_bubble_shell_3d']]
+ [None,'sprig_ladybug_watercolor','sprig_dewdrop_papercut','sprig_flower_crown_3d'],
+ [None,'bloom_ribbon_plush','bloom_pearl_tiara_3d','bloom_jeweled_crown_magic'],
+ [None,'drop_sailor_sticker','drop_bubble_shell_3d']]
 with Image.open(REF/'avatar-atlas.png') as atlas:
  for y,row in enumerate(avatars):
   for x,name in enumerate(row):
+   if name is None:continue
    im=cell(atlas,x,y,4,4,2).convert('RGB').resize((384,384),Image.Resampling.LANCZOS)
    save(im,ART/'Avatars/Resources/Avatars'/(name+'.jpg'),quality=92,optimize=True,subsampling=0)
 # Only cut the authored isolated objects; transparent margins are retained on the runtime props.

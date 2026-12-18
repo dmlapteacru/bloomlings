@@ -934,12 +934,12 @@ namespace Bloomlings.Playtest.Preview
                 var own=new LeaderboardEntry(248,"You",87,true);
                 var rows=new List<LeaderboardEntry>
                 {
-                    new LeaderboardEntry(1,"AVeryLongGardenersNameThatMustNotCoverTheLevel",50000,false,Appearance:new LeaderboardAppearance("avatar.drop_sailor_sticker","frame.golden_ribbon","badge.sprout",null)),
-                    new LeaderboardEntry(2,"Rosie",49999,false,Appearance:new LeaderboardAppearance("avatar.bloom_default","frame.flower_wreath","badge.achievement.natural_talent",null)),
-                    new LeaderboardEntry(3,"Sprig",49998,false,Appearance:new LeaderboardAppearance("avatar.sprig_default","frame.leaf_ring","badge.achievement.key_keeper",null)),
+                    new LeaderboardEntry(1,"AVeryLongGardenersNameThatMustNotCoverTheLevel",50000,false,Appearance:new LeaderboardAppearance("avatar.drop_sailor_sticker","frame.royal_hearts","badge.sprout",null)),
+                    new LeaderboardEntry(2,"Rosie",49999,false,Appearance:new LeaderboardAppearance("avatar.bloom_default","frame.pink","badge.achievement.natural_talent",null)),
+                    new LeaderboardEntry(3,"Sprig",49998,false,Appearance:new LeaderboardAppearance("avatar.sprig_default","frame.green","badge.achievement.key_keeper",null)),
                     own,
                 };
-                for(int rank=4;rank<=14;rank++)rows.Add(new LeaderboardEntry(rank,rank==4?"GardenerWithAnExtremelyLongDisplayName":"Gardener "+rank,49000-rank,false,Appearance:new LeaderboardAppearance("avatar.twig_default",rank%2==0?"frame.stone_ring":"frame.wood_ring",null,null)));
+                for(int rank=4;rank<=14;rank++)rows.Add(new LeaderboardEntry(rank,rank==4?"GardenerWithAnExtremelyLongDisplayName":"Gardener "+rank,49000-rank,false,Appearance:new LeaderboardAppearance("avatar.twig_default",rank%2==0?"frame.blue":"frame.orange",null,null)));
                 app.PreviewLeaderboard=new LeaderboardPage(rows,own);app.Navigate(NavPlace.Leaderboard);Run(app,p,.1f);
                 Expect(Shows(p,"You")&&Shows(p,"87"),"own row remains visible separately from the neighbour scroll");
                 var r=LeaderboardLeagueLook.Page(p.Width,p.Height,p.Insets);
@@ -1140,7 +1140,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, HomeAvatar(p));
                 Expect(app.Screen == Design.Screen.Profile, "Home's avatar opens the profile page");
                 Run(app, p, 0.4f);
-                Expect(p.Slots.Contains(OwnerPictures.AvatarSlot) && !p.Slots.Contains("cosmetic.frame"), "the avatar's picture, no frame until one is picked");
+                Expect(p.Slots.Contains(OwnerPictures.AvatarSlot) && p.Slots.Contains("cosmetic.frame.orange") && app.Meta.Wardrobe.Profile.Frame?.Id == "frame.orange", "the avatar's picture in the standard orange frame until another is picked");
                 Tap(p, ScreenLayout.ReferenceProfile(p.Width, p.Height, p.Insets).Avatar);
                 Run(app, p, 0.5f);
                 ProfileGameEditRegions edit = ProfileGameDesign.Edit(p.Width, p.Height, p.Insets);
@@ -1149,13 +1149,13 @@ namespace Bloomlings.Playtest.Preview
                 ProfileEditor editor = app.ProfileEditor!;
                 Expect(editor.Tab == ProfileTab.Frame && !editor.IsLocked(Client.Meta.Wardrobe.CosmeticKind.Frame), "the Frame tab is open at Level 15");
                 PickProfileCell(app,p,4,frames:true);Run(app,p,.1f);
-                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 9 && ProfileFrames.All.All(s => p.Slots.Contains(ProfileFrames.Slot(s))), "the five free frames, each drawn, and the owner's four animated ones");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 8 && ProfileFrameMotion.Standard.All(f => p.Slots.Contains(ProfileFrameMotion.Slot(f))), "the owner's four standard frames, each drawn, and his four animated ones");
                 app.ProfileScrollOffset=0;Run(app,p,.1f);
-                Tap(p, edit.Cell(0,true));
+                Tap(p, edit.Cell(1,true));
                 Run(app, p, 0.1f);
-                Expect(editor.FrameId == "frame.wood_ring", "the Wooden Frame picked");
+                Expect(editor.FrameId == "frame.pink", "the Pink Frame picked");
                 Tap(p, edit.Button);
-                Expect(!app.IsOpen(Overlay.ProfileEdit) && app.Meta.Wardrobe.Profile.Frame?.Id == "frame.wood_ring", "Save shows it on the profile at Level 15");
+                Expect(!app.IsOpen(Overlay.ProfileEdit) && app.Meta.Wardrobe.Profile.Frame?.Id == "frame.pink", "Save shows it on the profile at Level 15");
                 Run(app, p, 0.4f);
                 ProfileService profile = app.Meta.Profile;
                 Expect(Shows(p, PlaytestText.F("profile.default_name", profile.DefaultNumber)), "the default name");
@@ -1164,7 +1164,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Achievements.All.Take(3).All(a => Shows(p, PlaytestText.T(a.NameKey))), "the first achievement page by name");
                 Expect(Shows(p, PlaytestText.F("profile.achievement_progress", 0, 1)), "mastery starts with new winning attempts");
                 Expect(p.Slots.Contains(OwnerPictures.AvatarSlot) && p.Slots.Contains("ui.achievement"), "the avatar picture and the achievement tiles");
-                Expect(p.Slots.Contains("cosmetic.frame.wood_ring"), "the page preserves the selected illustrated Wooden Frame");
+                Expect(p.Slots.Contains("cosmetic.frame.pink"), "the page shows the picked Pink Frame");
             });
             yield return new Fixture(40, "profile-edit", "Extra: profile edit card, avatars (spec 005 FR-037)", (p, data) =>
             {
@@ -1200,8 +1200,8 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(41, "profile-frames", "Extra: profile edit card, name and frames (spec 005 FR-037)", (p, data) =>
             {
                 // Level 45, the Wardrobe open: the pencil opens the card on Name, "Change name" asks the host (here "Rosie")
-                // and Save keeps it; the card again on Frame lists the five free frames, then the owned ones, on the avatar;
-                // the shown one (the newest owned, Ivy) is checked until a tap picks the Leaf Frame.
+                // and Save keeps it; the card again on Frame lists the owner's standard and animated frames, then the owned ones,
+                // on the avatar; the shown one (the newest owned, Ivy) is checked until a tap picks the Pink Frame.
                 DesignApp app = Progressed(App(data), content, 44);
                 CloseAll(app);
                 // Two frames and a badge as later milestones give them.
@@ -1231,12 +1231,12 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.ProfileEditor!.Tab == ProfileTab.Frame, "the Frame tab");
                 Run(app, p, 0.5f);
                 ProfileEditor editor = app.ProfileEditor;
-                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 11, "the five free frames, the owner's four animated ones and the two owned ones at Level 45");
-                Expect(editor.FrameId == "frame.ivy", "the newest owned frame is shown by default, never a free one");
+                Expect(editor.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Count == 10, "the owner's four standard and four animated frames and the two owned ones at Level 45");
+                Expect(editor.FrameId == "frame.ivy", "the newest owned frame is shown by default before the standard one");
                 Expect(p.Slots.Contains("cosmetic.frame"), "visible frame cards and the fixed profile preview");
                 Tap(p, r.Cell(1,true));
                 Run(app, p, 0.2f);
-                Expect(editor.FrameId == "frame.leaf_ring", "a tap picks the Leaf Frame");
+                Expect(editor.FrameId == "frame.pink", "a tap picks the Pink Frame");
             });
         }
 
@@ -1246,7 +1246,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 var app=Progressed(new DesignApp(data,content,new Silence(),false){TextPrompt=new FixedPrompt("Rosie")},content,44);CloseAll(app);
                 foreach(string id in new[]{"frame.daisy","frame.ivy","badge.sprout","badge.watering_can"})app.Meta.Save.Cosmetics.Owned.Add(id);
-                app.Meta.Profile.Rename("Rosie");app.Meta.Profile.Choose(AvatarCatalog.DefaultId);app.Meta.Wardrobe.Show("frame.leaf_ring");app.Meta.Wardrobe.Show("badge.sprout");app.OpenProfile();return app;
+                app.Meta.Profile.Rename("Rosie");app.Meta.Profile.Choose(AvatarCatalog.DefaultId);app.Meta.Wardrobe.Show("frame.pink");app.Meta.Wardrobe.Show("badge.sprout");app.OpenProfile();return app;
             }
             yield return new Fixture(57,"profile-game-avatar","Game profile: Avatar, unchanged shared summary",(p,data)=>
             {
@@ -1317,7 +1317,7 @@ namespace Bloomlings.Playtest.Preview
                 var app=Progressed(new DesignApp(data,content,new Silence(),false),content,87);CloseAll(app);
                 app.Meta.Profile.Rename("Rosie");app.Meta.Profile.Choose(AvatarCatalog.DefaultId);app.Meta.Save.Cosmetics.Owned.Add("badge.watering_can");app.Meta.Save.Cosmetics.Owned.Add("badge.sprout");return app;
             }
-            var examples=new[]{(Number:66,Slug:"home-controls-wood",Frame:"frame.wood_ring",Badge:(string?)null),(Number:67,Slug:"home-controls-leaf",Frame:"frame.leaf_ring",Badge:(string?)"badge.sprout"),(Number:68,Slug:"home-controls-gold",Frame:"frame.golden_ribbon",Badge:(string?)"badge.watering_can")};
+            var examples=new[]{(Number:66,Slug:"home-controls-wood",Frame:"frame.orange",Badge:(string?)null),(Number:67,Slug:"home-controls-leaf",Frame:"frame.green",Badge:(string?)"badge.sprout"),(Number:68,Slug:"home-controls-gold",Frame:"frame.royal_hearts",Badge:(string?)"badge.watering_can")};
             foreach(var example in examples)
             {
                 var item=example;

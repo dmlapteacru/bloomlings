@@ -349,11 +349,10 @@ cosmetic.level_badge,Level {0} Badge
 cosmetic.level_marker,Level {0} Marker
 cosmetic.frame.bramble,Bramble Frame
 cosmetic.badge.watering_can,Watering Can Badge
-cosmetic.frame.wood_ring,Wooden Frame
-cosmetic.frame.leaf_ring,Leaf Frame
-cosmetic.frame.flower_wreath,Flower Wreath
-cosmetic.frame.stone_ring,Stone Frame
-cosmetic.frame.golden_ribbon,Golden Ribbon
+cosmetic.frame.orange,Orange Frame
+cosmetic.frame.pink,Pink Frame
+cosmetic.frame.blue,Blue Frame
+cosmetic.frame.green,Green Frame
 cosmetic.frame.royal_hearts,Royal Hearts
 cosmetic.frame.egg_trail,Bunny Trail
 cosmetic.frame.earth_day,Morning Dew

@@ -60,22 +60,6 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheWoodenFrame_IsThePlatesLaminate()
-        {
-            const int s = 200;
-            byte[] frame = UiRaster.ProfileFrame(s, ProfileFrameStyle.WoodRing);
-            Assert.That(frame, Is.EqualTo(UiRaster.ProfileFrame(s, ProfileFrameStyle.WoodRing)), "deterministic");
-            Assert.That(Alpha(frame, s, s / 2, s / 2), Is.Zero, "the avatar shows through its middle");
-
-            // The band's middle on the left side: warm, saturated caramel as the buttons' plates.
-            int x = (int)(s * (0.5f - AvatarLook.FrameEdge));
-            (byte r, byte g, byte b) = Rgb(frame, s, x, s / 2);
-            Assert.That(Alpha(frame, s, x, s / 2), Is.EqualTo(255));
-            Assert.That(r > g && g > b, Is.True);
-            Assert.That((r - b) / (float)r, Is.InRange(0.35f, 0.85f), "caramel, as the buttons' plates");
-        }
-
-        [Test]
         public void ThePageFlowers_SitOverTheFourCorners_FlippedToEach()
         {
             var panel = new Box(40f, 300f, 1040f, 2200f);

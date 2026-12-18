@@ -101,6 +101,84 @@
    "hazeCleared": 94797,
    "png": "frame-march-8.png",
    "sha256": "f9a92683a72a6468199a030110c0d059b5e80a944dec52f51ac2cb13a55a8055"
+  },
+  "orange": {
+   "source": "tools/profile-motion/source/standard/frame-orange.png",
+   "size": [
+    512,
+    512
+   ],
+   "hazeCleared": 109,
+   "png": "frame-orange.png",
+   "sha256": "fc6828b444f191bfc271f5a3b9b15f41d73d27d532731927781e5fb7b3a3f450"
+  },
+  "pink": {
+   "source": "tools/profile-motion/source/standard/frame-pink.png",
+   "size": [
+    512,
+    512
+   ],
+   "hazeCleared": 110,
+   "png": "frame-pink.png",
+   "sha256": "838c88da53aca3ba36b40103fac8d9ba3e1648b218017d305ea0ecbe0d72f489"
+  },
+  "blue": {
+   "source": "tools/profile-motion/source/standard/frame-blue.png",
+   "size": [
+    512,
+    512
+   ],
+   "hazeCleared": 232,
+   "png": "frame-blue.png",
+   "sha256": "29277248b7dfe6a8f7ae4d2a4ddab97d5e7d0c4c190e7006f64772a8c67310e2"
+  },
+  "green": {
+   "source": "tools/profile-motion/source/standard/frame-green.png",
+   "size": [
+    512,
+    512
+   ],
+   "hazeCleared": 80,
+   "png": "frame-green.png",
+   "sha256": "17837875292d50b2288f4bc40e8dda2669c0fb25be2356f038e7421cc853e04f"
+  }
+ },
+ "stills": {
+  "sprig_default": {
+   "source": "tools/profile-motion/source/standard/avatar-sprig.png",
+   "size": [
+    512,
+    512
+   ],
+   "jpg": "sprig_default.jpg",
+   "sha256": "2274effb2e01a103a5bdfef7b46df8428179c05ff4f8d5c8bf6d641c813b6db0"
+  },
+  "bloom_default": {
+   "source": "tools/profile-motion/source/standard/avatar-bloom.png",
+   "size": [
+    512,
+    512
+   ],
+   "jpg": "bloom_default.jpg",
+   "sha256": "ae6890ce75d32d2ed50aba8a5f0e82ff2bb2e21ce77fb5053cafb00524effd2d"
+  },
+  "drop_default": {
+   "source": "tools/profile-motion/source/standard/avatar-drop.png",
+   "size": [
+    512,
+    512
+   ],
+   "jpg": "drop_default.jpg",
+   "sha256": "6877de30634040c2f880790b9065885fb551ee10f5b216a3a7d561bd77e79267"
+  },
+  "twig_default": {
+   "source": "tools/profile-motion/source/standard/avatar-twig.png",
+   "size": [
+    512,
+    512
+   ],
+   "jpg": "twig_default.jpg",
+   "sha256": "6b1c39e0173add93c228576e8722f73f0ce346914e659016eb050aa7439dae32"
   }
  }
 }

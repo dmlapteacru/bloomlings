@@ -122,7 +122,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("cosmetic.frame.egg_trail") && p.DrawnSprites.Contains(PainterBase.DecorPrefix + "frame-egg-trail"), "the owner's frame");
             });
 
-            yield return new Fixture(575, "profile-motion-frames", "The edit card's Frame tab: the five drawn frames, then Royal Hearts and Bunny Trail, each moving on the avatar; Royal Hearts picked", (p, data) =>
+            yield return new Fixture(575, "profile-motion-frames", "The edit card's Frame tab: the owner's four standard frames, then Royal Hearts and Bunny Trail, each moving on the avatar; Royal Hearts picked", (p, data) =>
             {
                 DesignApp app = App(data, "avatar.bloom_heart_princess_motion", null);
                 Run(app, p, 0.1f);
@@ -131,7 +131,7 @@ namespace Bloomlings.Playtest.Preview
                 app.OpenProfileEdit(ProfileTab.Frame);
                 Run(app, p, 0.3f);
                 int royal = app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).ToList().FindIndex(i => i.Id == "frame.royal_hearts");
-                Expect(royal >= 5, "after the five drawn frames");
+                Expect(royal == 4, "after the owner's four standard frames");
                 PickProfileCell(app, p, royal, frames: true);
                 RunToLoop(app, p, 6f, 1.46f);
                 Expect(app.ProfileEditor.FrameId == "frame.royal_hearts", "Royal Hearts picked");
@@ -186,7 +186,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.3f);
                 List<string> owned = app.ProfileEditor!.Owned(Client.Meta.Wardrobe.CosmeticKind.Frame).Select(i => i.Id).ToList();
                 int breeze = owned.IndexOf("frame.march_8");
-                Expect(owned.IndexOf("frame.earth_day") == 7 && breeze == 8, "after the drawn five and the first two of the owner's");
+                Expect(owned.IndexOf("frame.earth_day") == 6 && breeze == 7, "after the four standard frames and the first two animated ones");
                 PickProfileCell(app, p, breeze, frames: true);
                 RunToLoop(app, p, 8f, 1.5f);
                 Expect(app.ProfileEditor.FrameId == "frame.march_8", "Spring Breeze picked");
