@@ -827,11 +827,34 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
 - The pages' headers (the owner's word of 2026-12-16: "remove back from the pages, stretch the wooden title planks a little and
   remove the coins everywhere but the Shop and Home"; "in the Shop the coins' plaque without the plus"): the playtest's pages
   (the Store, the Leaderboard, the Scene Album and All Scenes, the Wardrobe, the Collection, the locked pages) have no back
-  button (the bottom menu and the system back lead off them); the profile and Edit profile keep theirs, having no bottom menu.
+  button (the bottom menu and the system back lead off them); the profile keeps its, having no bottom menu (Edit profile is a
+  popup with the close since 2026-12-18, below).
   The coins' pill shows only on Home and on the Store page, there without its "+". The title's sign (`ui9-sign-flowers`) is as
   long as the room allows up to the picture's own proportions (`PageHeader.Title`, `SignAspect`), so about 0.67 W instead of
   0.47 W. `Kit.PageHeader(p, header, title, back, onBack, coins)`; Unity's `UiKit.PageHeader` keeps back and the coins
   until it is ported.
+- The Shop and the profile after the owner's mockups of 2026-12-18 ("the Shop's and the profile's pages need redoing"; the
+  mockups are not in the repo): both on the Leaderboard's blue page with rows of sprouts (`Kit.SproutBackdrop`), the tabs a
+  navy track in a light blue rim with the chosen tab a glossy yellow pill (the kit's `PageTabs`, `UiRaster.TabsTrack`,
+  `Kit.PillTabs`, tokens `ui.tabs.*`; the Shop's Packs and Animations, Edit profile's Avatar, Frame, Badge and Name). The Shop's
+  Packs (`ShopBodyDesign.Build`, one column, shared with Unity's `ShopBodyView`): each bundle a full-width card with its picture
+  and amount at the left, its boosters two by two in a light well at the right (big icons, "×N" over their feet) and a band
+  along its foot with the name and the green price (`ShopOffer.Look`: Garden Bundle yellow on an orange band with a red
+  "POPULAR" ribbon over its top-left corner, Royal Bundle lavender on a purple band with a gold "BEST VALUE" one,
+  `ShopOffer.Tag`, `ShopBodyRaster.Corner`; the others cream on a blue band, named No Ads Pack, Sprout Bundle and Basket
+  Bundle), Remove Ads a slim mint card ("No ad breaks / between levels": the game has no banners), then "Coins" between two
+  lines and the six coin packs three to a row on cream cards (`ShopGroup.Coins`); the catalog's amounts, prices and boosters
+  are unchanged (the mockup's differ), the header keeps no back and the coins without "+" (2026-12-16). The profile page
+  (the kit's `ProfilePageLook`, the playtest's `ProfileScreen`): back and the "Profile" sign; a cream card with the avatar in
+  its frame, the name with a round green pencil, the yellow "Level N" pill, the ID and the joining month; "Achievements" in
+  white between two round blue arrows (`ui.round.blue*`); the achievements three by three on cream cards, the medallion, the
+  name and a progress pill (sunk cream with "0/1" and the padlock's knob; once complete the green fill with the value and the
+  check), the worn badge's card in a green rim (`ui.profile.worn`); the page's note on a navy pill (`ui.profile.note`). Edit
+  profile is a popup card over the page (`ProfilePageLook.Edit`, the orange frame, the red close kept): the avatar as it will
+  show, the name and the Level pill, the tabs, a cream well with the grid (four avatars to a row with a check on the chosen
+  one and the price on a navy tag over a paid one's foot, three framed avatars, four badges after "none"; the name's field) and
+  Save, which reads "Buy for N" on a picked avatar not owned (the purchase confirmation first). Unity keeps
+  `ProfileGameDesign`'s page and card until it is ported; preview frames 17, 53, 54 (Shop), 39–41, 57–65 (profile).
 - The 9-slice skins (the owner's experiment of 2026-12-13, "make all of these 9-slice and replace the buttons and plaques"):
   the owner's pictures `Decor/ui9-*.png` (`Decor/SOURCE.md`) with borders and content boxes in the kit's `SkinSlices`, drawn
   by the playtest's `Kit.Skin` (a fixed middle for the flowered sign): the green buttons but Play (short, middle, long by

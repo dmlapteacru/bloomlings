@@ -80,6 +80,12 @@ store.remove_ads_bundle,Remove Ads + Garden Pack
 store.starter_pack,Starter pack
 store.booster_bundle,Booster bundle
 store.garden_bundle,Garden Bundle
+store.sprout_bundle,Sprout Bundle
+store.basket_bundle,Basket Bundle
+store.royal_bundle,Royal Bundle
+store.popular,POPULAR
+store.best_value,BEST VALUE
+store.remove_ads_details,No ad breaks|between levels
 store.best_sale,BEST SALE
 store.shop_petals,Coins
 store.shop_boosters,Boosters

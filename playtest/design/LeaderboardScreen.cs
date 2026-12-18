@@ -21,7 +21,6 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public static class LeaderboardScreen
     {
-        private static readonly string Background = PainterBase.DecorPrefix + LeaderboardLeagueLook.BackgroundFile;
 
         public static void Draw(IPainter p, DesignApp app)
         {
@@ -128,18 +127,7 @@ namespace Bloomlings.Playtest.Design
             Kit.EndCard(p);
         }
 
-        /// <summary>The owner's blue page with rows of sprouts covering the screen, or its colour while the picture is missing.</summary>
-        private static void Backdrop(IPainter p)
-        {
-            p.Mark("ui.leaderboard.background");
-            var screen = new Box(0f, 0f, p.Width, p.Height);
-            p.FillRect(screen, C.LeaderboardBackground);
-            if (p.SpriteSize(Background) is (int Width, int Height) size && size.Width > 0 && size.Height > 0)
-            {
-                float scale = Math.Max(screen.Width / size.Width, screen.Height / size.Height);
-                p.Sprite(Background, Box.FromCenter(screen.CenterX, screen.CenterY, size.Width * scale, size.Height * scale));
-            }
-        }
+        private static void Backdrop(IPainter p) => Kit.SproutBackdrop(p);
 
         /// <summary>
         /// One place: the tab in the rank's colour under the slab, the rank on it, the avatar, the name (the player's: "You"),

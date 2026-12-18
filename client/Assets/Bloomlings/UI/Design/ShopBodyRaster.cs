@@ -50,6 +50,81 @@ namespace Bloomlings.Client.UI.Design
             }
             return pixels;
         }
+        /// <summary>
+        /// The ribbon over a featured card's top-left corner (the owner's mockup of 2026-12-18): a band through the box's centre
+        /// rising to the right by <paramref name="angle"/> degrees, lit from above (its top lighter, its foot in the lip colour,
+        /// a thin outline in the set's line), its left end folded down behind the card's edge in the line colour, a soft shadow
+        /// under it; as long as the box holds.
+        /// </summary>
+        public static byte[] Corner(int width, int height, ColorSet set, float angle)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            float phi = angle * (float)Math.PI / 180f, cos = (float)Math.Cos(phi), sin = (float)Math.Sin(phi);
+            float thick = height * ShopBodyDesign.CornerThickness;
+            float half = Math.Min((height * 0.5f - thick * 0.5f * cos) / sin, (width * 0.5f - thick * 0.5f * sin) / cos) * 0.97f;
+            float cx = width * 0.5f, cy = height * 0.5f, edge = Math.Max(1.2f, thick * 0.07f);
+            // The fold: a triangle hanging down from the band's lower left end.
+            float ax = cx - cos * half - sin * thick * 0.5f, ay = cy + sin * half + cos * thick * 0.5f;
+            float bx = ax, by = ay + thick * 0.55f, qx = ax + cos * thick * 0.55f, qy = ay - sin * thick * 0.55f;
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float red = 0, green = 0, blue = 0, alpha = 0;
+                for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
+                {
+                    float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    float along = (px - cx) * cos - (py - cy) * sin, across = (px - cx) * sin + (py - cy) * cos;
+                    float inside = Math.Min(thick * 0.5f - Math.Abs(across), half - Math.Abs(along));
+                    float band = Clamp(inside + 0.5f);
+                    Rgba color;
+                    float a;
+                    if (band > 0)
+                    {
+                        float t = Clamp((across / (thick * 0.5f) + 1f) * 0.5f);
+                        color = set.Top.Mix(set.Face, Smooth(0.05f, 0.45f, t)).Mix(set.Lip, Smooth(0.6f, 1f, t) * 0.8f);
+                        color = color.Mix(set.Line, 1 - Smooth(edge * 0.6f, edge * 1.6f, inside));
+                        a = band;
+                    }
+                    else
+                    {
+                        // Under the band: the fold, else its shadow.
+                        float d1 = Side(px, py, ax, ay, bx, by), d2 = Side(px, py, bx, by, qx, qy), d3 = Side(px, py, qx, qy, ax, ay);
+                        bool fold = (d1 >= 0 && d2 >= 0 && d3 >= 0) || (d1 <= 0 && d2 <= 0 && d3 <= 0);
+                        if (fold) { color = set.Line; a = 1f; }
+                        else
+                        {
+                            float sAlong = (px - cx) * cos - (py - cy - thick * 0.10f) * sin, sAcross = (px - cx) * sin + (py - cy - thick * 0.10f) * cos;
+                            float sInside = Math.Min(thick * 0.5f - Math.Abs(sAcross), half - Math.Abs(sAlong));
+                            color = ShopBodyDesign.Ink;
+                            a = 0.28f * Clamp((sInside + thick * 0.12f) / (thick * 0.24f));
+                        }
+                    }
+                    red += color.R * a; green += color.G * a; blue += color.B * a; alpha += a;
+                }
+                int i = (y * width + x) * 4;
+                if (alpha > 0.001f) { pixels[i] = (byte)(red / alpha); pixels[i + 1] = (byte)(green / alpha); pixels[i + 2] = (byte)(blue / alpha); }
+                pixels[i + 3] = (byte)(255 * alpha * 0.25f);
+            }
+            return pixels;
+        }
+
+        /// <summary>A thin bar of <paramref name="color"/> with round ends filling the box (the lines by the coin packs' title).</summary>
+        public static byte[] Bar(int width, int height, Rgba color)
+        {
+            byte[] pixels = new byte[width * height * 4];
+            float r = height * 0.5f;
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
+            {
+                float px = x + 0.5f, py = y + 0.5f;
+                float qx = Math.Max(0, Math.Abs(px - width * 0.5f) - (width * 0.5f - r));
+                float d = (float)Math.Sqrt(qx * qx + (py - r) * (py - r)) - r;
+                float a = Clamp(0.5f - d) * Clamp(1f - qx / Math.Max(1f, width * 0.5f) * 0.6f);
+                int i = (y * width + x) * 4;
+                pixels[i] = (byte)color.R; pixels[i + 1] = (byte)color.G; pixels[i + 2] = (byte)color.B; pixels[i + 3] = (byte)(255 * a * color.A / 255f);
+            }
+            return pixels;
+        }
+
+        private static float Side(float px, float py, float ax, float ay, float bx, float by) => (bx - ax) * (py - ay) - (by - ay) * (px - ax);
         private static float Clamp(float value) => Math.Max(0, Math.Min(1, value));
         private static float Smooth(float from, float to, float value) { float t = Clamp((value - from) / (to - from)); return t * t * (3 - 2 * t); }
     }
