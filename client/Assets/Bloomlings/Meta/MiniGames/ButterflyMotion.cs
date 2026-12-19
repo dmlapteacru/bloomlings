@@ -294,17 +294,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>How long a netted bee stays angry.</summary>
         public float BeeAngrySeconds { get; set; } = 1.4f;
 
-        /// <summary>How long a caught insect takes to gather into the net's centre: the thrown net's flight.</summary>
-        public float GatherSeconds { get; set; } = ButterflyField.NetFlightSeconds;
+        /// <summary>
+        /// From a capture to the first caught butterfly leaving the closed net (<see cref="ButterflyNetThrow.LeaveAt"/> of 0): the
+        /// catch's animation is the thrown net's timeline, so this is read only, kept for a page still adding it to
+        /// <see cref="FlySeconds"/> for a catch's arrival (<see cref="ButterflyNetThrow.ArriveAt"/> of 0).
+        /// </summary>
+        public float GatherSeconds => ButterflyNetThrow.LeaveAt(0);
 
-        /// <summary>How long a caught insect then takes to fly to its target, shrinking and fading.</summary>
-        public float FlySeconds { get; set; } = 0.6f;
-
-        /// <summary>A caught insect's catch scale at its target.</summary>
-        public float CatchEndScale { get; set; } = 0.35f;
-
-        /// <summary>The last share of the flight to the target over which a caught insect fades out.</summary>
-        public float CatchFadeShare { get; set; } = 0.4f;
+        /// <summary>A caught butterfly's flight from the closed net to its target (<see cref="ButterflyNetThrow.FlySeconds"/>; read only).</summary>
+        public float FlySeconds => ButterflyNetThrow.FlySeconds;
     }
 
     /// <summary>Where an insect of <see cref="ButterflyMotion"/> stands.</summary>
@@ -316,8 +314,11 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Flying its routes over the meadow.</summary>
         Flying,
 
-        /// <summary>In the catch's animation: gathered into the net, then flying to its target.</summary>
+        /// <summary>In the catch's animation: under the closing net, then flying out of it to its target (<see cref="ButterflyNetThrow"/>).</summary>
         Caught,
+
+        /// <summary>Under a net with a bee in it, held there until the net bursts open (<see cref="ButterflyNetThrow.BurstAt"/>), then flying again.</summary>
+        Held,
 
         /// <summary>Gone: never drawn, never caught again.</summary>
         Gone,
@@ -389,11 +390,17 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>A bee: netted, angry for <see cref="ButterflyFlightSettings.BeeAngrySeconds"/>.</summary>
         public bool Angry;
 
-        /// <summary>1 flying; fading out at the end of the catch's animation; 0 once gone.</summary>
+        /// <summary>1 flying or under a net; fading out at the end of the catch's flight to its target; 0 once gone.</summary>
         public float Alpha;
 
-        /// <summary>1 flying; shrinking along the catch's flight to its target.</summary>
+        /// <summary>1 flying; bunched up under the closing net, then popping out and shrinking along the catch's flight to its target.</summary>
         public float CatchScale;
+
+        /// <summary>
+        /// Whether it is under a thrown net: caught, until it leaves the closed net (<see cref="ButterflyNetThrow.LeaveAt"/>), or
+        /// held under a net with a bee until the net bursts. The page draws it under the net's mesh then.
+        /// </summary>
+        public bool InNet;
 
         public ButterflyState State;
 
@@ -424,12 +431,14 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// stays in the hull of its control points); it is flown by arc length at a speed that slows ahead of a tight curve or a
     /// hover. The heading follows the flight, smoothed; the wings flap from each insect's own phase, the inner one narrowed on a
     /// turn; glides and hovers hold the wings open; the altitude scales the whole insect, never its centre. A caught insect is
-    /// taken over by the catch's animation. Time is game time: <see cref="Update"/> with no time changes nothing. The flight is
-    /// flown in fixed steps of exactly 1/120 s whatever the frames are: the time a frame leaves over is carried to the next one,
+    /// taken over by the catch's animation, on the thrown net's timeline (<see cref="ButterflyNetThrow"/>; <see cref="Capture"/>),
+    /// and one under a net with a bee is held until the net bursts (<see cref="Free"/>). Time is game time: <see cref="Update"/>
+    /// with no time changes nothing. The flight is flown in fixed steps of exactly 1/120 s whatever the frames are: the time a frame leaves over is carried to the next one,
     /// and the pose is drawn between the last two steps by that time (one step, 8 ms, behind). So the steps, and with them every
     /// route choice and every place on them, depend only on the game time flown, never on the frame rate or its unevenness: 30,
-    /// 60 or 144 frames a second, steady or not, fly the same meadow. The catch's animation chooses nothing and runs in the
-    /// frames' own time. Nothing is allocated after the construction. Engine-free and deterministic.
+    /// 60 or 144 frames a second, steady or not, fly the same meadow. The catch's animation chooses nothing and is a function of
+    /// the game time since its throw; a held insect goes free on the first step from its net's burst. Nothing is allocated
+    /// after the construction. Engine-free and deterministic.
     /// </summary>
     public sealed class ButterflyMotion
     {
@@ -455,6 +464,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         private const double TurnRateSlack = 1.25;
         private const double StartInset = 20.0;
         private const double Margin = 0.5;
+
+        /// <summary>How long a caught butterfly takes to turn from its kept heading to face along its arc out of the net.</summary>
+        private const double CatchTurnSeconds = 0.12;
 
         private readonly ButterflyInsect[] _insects;
         private readonly Flier[] _fliers;
@@ -532,7 +544,24 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
         }
 
-        /// <summary>How many insects are neither caught nor gone.</summary>
+        /// <summary>Whether some insect is held under a net with a bee, waiting for the net to burst open.</summary>
+        public bool AnyHeld
+        {
+            get
+            {
+                foreach (Flier f in _fliers)
+                {
+                    if (f.State == ButterflyState.Held)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
+        /// <summary>How many insects are flying or entering (neither caught, held nor gone).</summary>
         public int Flying
         {
             get
@@ -564,7 +593,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>
         /// Flies <paramref name="dt"/> game seconds (a hitch over 10 s flies 10 s): as many whole fixed steps of 1/120 s as the
         /// time carried from the last frame and this one make, the rest carried on to the next frame, the pose drawn between the
-        /// last two steps by it; the catch's animations run on by the frame's whole time. No time, a negative or a non-finite one
+        /// last two steps by it; the nets' timelines run on by the frame's whole time. No time, a negative or a non-finite one
         /// changes nothing: a paused game stops every timer of the flight.
         /// </summary>
         public void Update(float dt)
@@ -575,28 +604,22 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             double d = Math.Min(dt, MaxUpdateSeconds);
-            ButterflyFlightSettings s = Settings;
-            double catchSeconds = s.GatherSeconds + (double)s.FlySeconds;
-            foreach (Flier f in _fliers)
-            {
-                if (f.State == ButterflyState.Caught)
-                {
-                    f.CatchTime += d;
-                    if (f.CatchTime >= catchSeconds - 1e-9)
-                    {
-                        f.State = ButterflyState.Gone;
-                    }
-                }
-            }
-
             _carry += d;
             while (_carry >= StepSeconds - StepTolerance)
             {
+                double start = _time;
                 _carry -= StepSeconds;
                 _steps++;
                 _time = _steps / StepsPerSecond;
                 foreach (Flier f in _fliers)
                 {
+                    // A net with a bee bursts open on the first step from its burst on, whatever the frames: the flight goes on
+                    // from the held place, so the routes stay the same at any frame rate.
+                    if (f.State == ButterflyState.Held && start - f.CatchStart >= ButterflyNetThrow.BurstAt - 1e-9)
+                    {
+                        Burst(f);
+                    }
+
                     Keep(f);
                     Step(f, StepSeconds);
                 }
@@ -605,6 +628,15 @@ namespace Bloomlings.Client.Meta.MiniGames
             if (_carry < 0)
             {
                 _carry = 0;
+            }
+
+            double now = Now;
+            foreach (Flier f in _fliers)
+            {
+                if (f.State == ButterflyState.Caught && now - f.CatchStart >= ButterflyNetThrow.ArriveAt(f.CatchOrder) - 1e-9)
+                {
+                    f.State = ButterflyState.Gone;
+                }
             }
 
             for (int i = 0; i < _fliers.Length; i++)
@@ -650,11 +682,16 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The catch's animation takes insect <paramref name="id"/> over (the brief: "after the capture the catch animation drives
-        /// the movement"): it gathers into the net's centre over <see cref="ButterflyFlightSettings.GatherSeconds"/>, eased, then
-        /// flies to (<paramref name="targetX"/>, <paramref name="targetY"/>) over <see cref="ButterflyFlightSettings.FlySeconds"/>,
-        /// shrinking and fading, and is gone. A caught or gone insect is left as it is.
+        /// the movement"), on the thrown net's timeline (<see cref="ButterflyNetThrow"/>, its seconds counted from this call in
+        /// game time, so a pause stops it): under the net (<see cref="ButterflyPose.InNet"/>) it stays where it was while the net
+        /// flies and lands, then is pulled toward the net's centre (<paramref name="netX"/>, <paramref name="netY"/>) as the net
+        /// snaps shut (<see cref="ButterflyNetThrow.InNet"/>), bunched up (<see cref="ButterflyNetThrow.InNetSize"/>), its heading
+        /// kept, its wings struggling at the fast rhythm; at <see cref="ButterflyNetThrow.LeaveAt"/> of its
+        /// <paramref name="order"/> in the catch (0, 1, ...) it flies out along the catch's arc to (<paramref name="targetX"/>,
+        /// <paramref name="targetY"/>) (<see cref="ButterflyNetThrow.Flight"/>, <see cref="ButterflyNetThrow.Arc"/>), turning to
+        /// face along it, and at <see cref="ButterflyNetThrow.ArriveAt"/> it is gone. A caught or gone insect is left as it is.
         /// </summary>
-        public void Capture(int id, float netX, float netY, float targetX, float targetY)
+        public void Capture(int id, float netX, float netY, float targetX, float targetY, int order = 0)
         {
             Flier f = Get(id);
             if (f.State == ButterflyState.Caught || f.State == ButterflyState.Gone)
@@ -662,26 +699,41 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            f.State = ButterflyState.Caught;
-            f.CatchTime = 0;
-            f.FromX = _poses[id].X;
-            f.FromY = _poses[id].Y;
-            f.NetX = netX;
-            f.NetY = netY;
+            Take(f, ButterflyState.Caught, netX, netY);
+            f.CatchOrder = Math.Max(0, order);
             f.ToX = targetX;
             f.ToY = targetY;
-            f.Gliding = false;
-            f.Pausing = false;
-            f.HoverNext = false;
-            f.HasGoal = false;
-            f.PairWith = -1;
+            Refresh(id);
+        }
+
+        /// <summary>
+        /// Insect <paramref name="id"/> under a net with a bee in it (the owner's word: "a bee in the net frees the whole catch"):
+        /// held there at once (<see cref="ButterflyState.Held"/>, <see cref="ButterflyPose.InNet"/>), never hit by a net, pulled
+        /// part way toward the net's centre as it closes (<see cref="ButterflyNetThrow.InNet"/> of
+        /// <see cref="NetThrowKind.Freed"/>), its heading kept, its wings struggling; at <see cref="ButterflyNetThrow.BurstAt"/>
+        /// the net bursts open and it goes free from where it is held: a butterfly flees away from the net's centre as
+        /// <see cref="Startle"/> does, a bee flies on angry as <see cref="Anger"/> makes it (it is angry in the net too). A caught,
+        /// held or gone insect is left as it is.
+        /// </summary>
+        public void Free(int id, float netX, float netY)
+        {
+            Flier f = Get(id);
+            if (f.State == ButterflyState.Caught || f.State == ButterflyState.Held || f.State == ButterflyState.Gone)
+            {
+                return;
+            }
+
+            Take(f, ButterflyState.Held, netX, netY);
+            f.CatchOrder = 0;
+            f.ToX = f.FromX;
+            f.ToY = f.FromY;
             Refresh(id);
         }
 
         /// <summary>
         /// A butterfly freed from a net with a bee in it: it flees away from (<paramref name="fromX"/>, <paramref name="fromY"/>)
         /// at once, fast and at the fast rhythm, for <see cref="ButterflyFlightSettings.StartleSeconds"/>, then calms down. No
-        /// capture; a caught or gone insect is left as it is.
+        /// capture; a caught or gone insect is left as it is, a held one leaves its net at once from where it is held.
         /// </summary>
         public void Startle(int id, float fromX, float fromY)
         {
@@ -691,6 +743,110 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
+            if (f.State == ButterflyState.Held)
+            {
+                Unhold(f, _poses[id].X, _poses[id].Y);
+                Keep(f);
+            }
+
+            Flee(f, fromX, fromY);
+            Refresh(id);
+        }
+
+        /// <summary>
+        /// A bee netted: angry for <see cref="ButterflyFlightSettings.BeeAngrySeconds"/>; it keeps flying (a held one stays held
+        /// until its net bursts). A butterfly is left as it is.
+        /// </summary>
+        public void Anger(int id)
+        {
+            Flier f = Get(id);
+            if (!f.Bee || f.State == ButterflyState.Gone)
+            {
+                return;
+            }
+
+            f.AngryUntil = Now + Settings.BeeAngrySeconds;
+            Refresh(id);
+        }
+
+        /// <summary>The game time now: the steps flown and the time carried past them.</summary>
+        private double Now => _time + _carry;
+
+        /// <summary>A net takes the flier over where it is drawn now: its place, its heading; its route and its pair dropped.</summary>
+        private void Take(Flier f, ButterflyState state, float netX, float netY)
+        {
+            ButterflyPose p = _poses[f.Id];
+            f.State = state;
+            f.CatchStart = Now;
+            f.FromX = p.X;
+            f.FromY = p.Y;
+            f.HeadAngle = p.Angle;
+            f.Angle = p.Angle;
+            f.NetX = netX;
+            f.NetY = netY;
+            f.TurnRate = 0;
+            f.Gliding = false;
+            f.Pausing = false;
+            f.HoverNext = false;
+            f.HasGoal = false;
+            f.PairWith = -1;
+
+            // Struggling at once: the rhythm jumps to the fast one (the phase runs on, so the wings never jump).
+            f.Hz = Math.Max(f.Hz, Settings.FastHz);
+        }
+
+        /// <summary>A held flier's net bursts open (on the step from <see cref="ButterflyNetThrow.BurstAt"/>): it goes free from its held place.</summary>
+        private void Burst(Flier f)
+        {
+            HeldAt(f, ButterflyNetThrow.BurstAt, out double x, out double y);
+            Unhold(f, x, y);
+            if (f.Bee)
+            {
+                f.AngryUntil = f.CatchStart + ButterflyNetThrow.BurstAt + Settings.BeeAngrySeconds;
+                PlanNext(f);
+            }
+            else
+            {
+                Flee(f, f.NetX, f.NetY);
+            }
+        }
+
+        /// <summary>A held flier flies again from (<paramref name="x"/>, <paramref name="y"/>) on its kept heading, slowly at first.</summary>
+        private void Unhold(Flier f, double x, double y)
+        {
+            ButterflyFlightSettings s = Settings;
+            f.State = ButterflyState.Flying;
+            f.X = x;
+            f.Y = y;
+            f.Angle = f.HeadAngle;
+            f.Dx = Math.Sin(f.HeadAngle);
+            f.Dy = -Math.Cos(f.HeadAngle);
+            f.Speed = s.MinSpeed * SpeedScale(f);
+            f.TurnRate = 0;
+
+            // Its old leg is left behind: the new one leaves on the heading, with no last arm to mirror.
+            f.ArmIn = 0;
+        }
+
+        /// <summary>
+        /// Where a held flier stands <paramref name="t"/> seconds after its net's throw: pulled toward the net's centre as the net
+        /// closes part way, and eased over the hold into the flight rectangle (kept <c>StartInset</c> inside), so it bursts free
+        /// where a route can start, never with a jump.
+        /// </summary>
+        private static void HeldAt(Flier f, double t, out double x, out double y)
+        {
+            double share = ButterflyNetThrow.InNet(NetThrowKind.Freed, (float)t);
+            double rx = f.NetX + ((f.FromX - f.NetX) * share), ry = f.NetY + ((f.FromY - f.NetY) * share);
+            double cx = Clamp(rx, ButterflyField.FlightLeft + StartInset, ButterflyField.FlightRight - StartInset);
+            double cy = Clamp(ry, ButterflyField.FlightTop + StartInset, ButterflyField.FlightBottom - StartInset);
+            double k = Smooth(Clamp(t / ButterflyNetThrow.BurstAt, 0, 1));
+            x = Lerp(rx, cx, k);
+            y = Lerp(ry, cy, k);
+        }
+
+        /// <summary>A flee away from (<paramref name="fromX"/>, <paramref name="fromY"/>): fast, at the fast rhythm, for a while.</summary>
+        private void Flee(Flier f, double fromX, double fromY)
+        {
             ButterflyFlightSettings s = Settings;
             f.StartleUntil = _time + s.StartleSeconds;
             f.AwayX = fromX;
@@ -704,20 +860,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             f.ArmIn = 0;
             double speed = s.FastSpeed * SpeedScale(f);
             Plan(f, Move.Flee, ButterflyLeg.Flee, speed, s.FastHz, speed);
-            Refresh(id);
-        }
-
-        /// <summary>A bee netted: angry for <see cref="ButterflyFlightSettings.BeeAngrySeconds"/>; it keeps flying. A butterfly is left as it is.</summary>
-        public void Anger(int id)
-        {
-            Flier f = Get(id);
-            if (!f.Bee || f.State == ButterflyState.Gone)
-            {
-                return;
-            }
-
-            f.AngryUntil = _time + _carry + Settings.BeeAngrySeconds;
-            Refresh(id);
         }
 
         private Flier Get(int id)
@@ -785,9 +927,9 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            if (f.State == ButterflyState.Caught)
+            if (f.State == ButterflyState.Caught || f.State == ButterflyState.Held)
             {
-                // Its place is the catch's animation's (Update runs its clock by the frames' time); the wings struggle on.
+                // Its place is the net's timeline's (a function of the game time); the wings struggle on.
                 f.TurnRate = 0;
                 Wings(f, h);
                 Altitude(f, h);
@@ -852,7 +994,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            bool caught = f.State == ButterflyState.Caught;
+            bool caught = f.State == ButterflyState.Caught || f.State == ButterflyState.Held;
             if (f.Gliding && _time >= f.GlideUntil)
             {
                 f.Gliding = false;
@@ -1745,7 +1887,6 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private void Refresh(int i)
         {
-            ButterflyFlightSettings s = Settings;
             Flier f = _fliers[i];
             ref ButterflyPose p = ref _poses[i];
 
@@ -1764,12 +1905,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             p.RightWidth = (float)Lerp(f.KeptRight, right, a);
             bool flying = f.State == ButterflyState.Flying || f.State == ButterflyState.Entering;
             p.Hovering = flying && f.Leg == ButterflyLeg.Hover;
+            p.InNet = false;
             if (f.Bee)
             {
                 p.Gliding = false;
                 p.FacingLeft = f.FacingLeft;
                 p.WingAngle = (float)Lerp(f.KeptWing, wing, a);
-                p.Angry = _time + _carry < f.AngryUntil;
+                p.Angry = f.State == ButterflyState.Held || Now < f.AngryUntil;
             }
             else
             {
@@ -1784,32 +1926,27 @@ namespace Bloomlings.Client.Meta.MiniGames
                 p.X = (float)f.ToX;
                 p.Y = (float)f.ToY;
                 p.Alpha = 0f;
-                p.CatchScale = s.CatchEndScale;
+                p.CatchScale = ButterflyNetThrow.Flight(1f).Size;
+                p.Speed = 0f;
+                return;
+            }
+
+            if (f.State == ButterflyState.Held)
+            {
+                HeldAt(f, Math.Min(Now - f.CatchStart, ButterflyNetThrow.BurstAt), out double hx, out double hy);
+                p.X = (float)hx;
+                p.Y = (float)hy;
+                p.Angle = (float)f.HeadAngle;
+                p.Alpha = 1f;
+                p.CatchScale = 1f;
+                p.InNet = true;
                 p.Speed = 0f;
                 return;
             }
 
             if (f.State == ButterflyState.Caught)
             {
-                double gather = Math.Max(1e-6, s.GatherSeconds), fly = Math.Max(1e-6, s.FlySeconds);
-                if (f.CatchTime < gather)
-                {
-                    double e = 1 - Math.Pow(1 - (f.CatchTime / gather), 3);
-                    p.X = (float)Lerp(f.FromX, f.NetX, e);
-                    p.Y = (float)Lerp(f.FromY, f.NetY, e);
-                    p.Alpha = 1f;
-                    p.CatchScale = 1f;
-                }
-                else
-                {
-                    double u = Math.Min(1, (f.CatchTime - gather) / fly), e = Smooth(u);
-                    double fade = Clamp(s.CatchFadeShare, 1e-3, 1);
-                    p.X = (float)Lerp(f.NetX, f.ToX, e);
-                    p.Y = (float)Lerp(f.NetY, f.ToY, e);
-                    p.CatchScale = (float)Lerp(1, s.CatchEndScale, e);
-                    p.Alpha = (float)(1 - Smooth(Clamp((u - (1 - fade)) / fade, 0, 1)));
-                }
-
+                CaughtAt(f, ref p);
                 p.Speed = 0f;
                 return;
             }
@@ -1818,6 +1955,43 @@ namespace Bloomlings.Client.Meta.MiniGames
             p.Y = (float)Lerp(f.KeptY, f.Y, a);
             p.Alpha = 1f;
             p.CatchScale = 1f;
+        }
+
+        /// <summary>A caught flier's place, heading, size and opacity on the thrown net's timeline (<see cref="Capture"/>).</summary>
+        private void CaughtAt(Flier f, ref ButterflyPose p)
+        {
+            float t = (float)(Now - f.CatchStart);
+            float leave = ButterflyNetThrow.LeaveAt(f.CatchOrder);
+            if (t < leave)
+            {
+                double share = ButterflyNetThrow.InNet(NetThrowKind.Caught, t);
+                p.X = (float)(f.NetX + ((f.FromX - f.NetX) * share));
+                p.Y = (float)(f.NetY + ((f.FromY - f.NetY) * share));
+                p.Angle = (float)f.HeadAngle;
+                p.Alpha = 1f;
+                p.CatchScale = ButterflyNetThrow.InNetSize(t);
+                p.InNet = true;
+                return;
+            }
+
+            // Out of the closed net along the catch's arc, from its place in the net (its offset there fading along the way).
+            (float way, float size, float alpha) = ButterflyNetThrow.Flight((t - leave) / ButterflyNetThrow.FlySeconds);
+            double kept = ButterflyNetThrow.InNet(NetThrowKind.Caught, leave);
+            double ox = (f.FromX - f.NetX) * kept, oy = (f.FromY - f.NetY) * kept;
+            float nx = (float)f.NetX, ny = (float)f.NetY, tx = (float)f.ToX, ty = (float)f.ToY;
+            (float cx, float cy) = ButterflyNetThrow.ArcControl(nx, ny, tx, ty, f.CatchOrder);
+            (float ax, float ay) = ButterflyNetThrow.Arc(nx, ny, cx, cy, tx, ty, way);
+            p.X = (float)(ax + (ox * (1 - way)));
+            p.Y = (float)(ay + (oy * (1 - way)));
+            p.Alpha = alpha;
+            p.CatchScale = size;
+
+            // Facing along the arc (its tangent by the way), turned there from the kept heading over the first moments.
+            double vx = (2 * (1 - way) * (cx - nx)) + (2 * way * (tx - cx)) - ox;
+            double vy = (2 * (1 - way) * (cy - ny)) + (2 * way * (ty - cy)) - oy;
+            double heading = (vx * vx) + (vy * vy) > 1e-9 ? Math.Atan2(vx, -vy) : f.HeadAngle;
+            double turn = Smooth(Clamp((t - leave) / CatchTurnSeconds, 0, 1));
+            p.Angle = (float)Wrap(f.HeadAngle + (Wrap(heading - f.HeadAngle) * turn));
         }
 
         // ---- Helpers ------------------------------------------------------------------------------------------------
@@ -2000,7 +2174,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             public double PairUntil, PairCooldownUntil, PairX, PairY, OrbitAngle;
             public double StartleUntil, AwayX, AwayY;
 
-            public double CatchTime, FromX, FromY, NetX, NetY, ToX, ToY;
+            /// <summary>A net's hold on it: when the net was thrown (game time), where it stood and faced then, the net's centre, its target, its place in the catch.</summary>
+            public double CatchStart, FromX, FromY, HeadAngle, NetX, NetY, ToX, ToY;
+            public int CatchOrder;
 
             public Flier(ButterflyInsect insect)
             {
