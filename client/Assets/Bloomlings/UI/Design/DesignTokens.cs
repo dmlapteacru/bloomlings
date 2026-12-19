@@ -190,6 +190,24 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba ButterflyVeil = Rgba.FromHex("#140B2E");
 
             /// <summary>
+            /// Butterfly Catch's nets, the game's own since the owner's word of 2026-12-19 ("our own interpretation of the nets"):
+            /// each net's hoop colour (<c>ButterflyNetArt</c>), the circle's, the oval's, the triangle's, the square's and the
+            /// diamond's his (<c>shapes.json</c>), the other seven the game's: <c>minigame.butterfly.net.&lt;shape&gt;</c>.
+            /// </summary>
+            public static readonly Rgba ButterflyNetCircle = Rgba.FromHex("#297CFF");
+            public static readonly Rgba ButterflyNetOval = Rgba.FromHex("#04E7A0");
+            public static readonly Rgba ButterflyNetTriangle = Rgba.FromHex("#AC58FF");
+            public static readonly Rgba ButterflyNetSquare = Rgba.FromHex("#FFBB10");
+            public static readonly Rgba ButterflyNetDiamond = Rgba.FromHex("#FF418F");
+            public static readonly Rgba ButterflyNetHexagon = Rgba.FromHex("#FF8A3D");
+            public static readonly Rgba ButterflyNetCapsule = Rgba.FromHex("#29C8E8");
+            public static readonly Rgba ButterflyNetCorner = Rgba.FromHex("#7BD23C");
+            public static readonly Rgba ButterflyNetCross = Rgba.FromHex("#FF5A5A");
+            public static readonly Rgba ButterflyNetHeart = Rgba.FromHex("#FF5FB8");
+            public static readonly Rgba ButterflyNetStar = Rgba.FromHex("#FFD43B");
+            public static readonly Rgba ButterflyNetFlower = Rgba.FromHex("#C77DFF");
+
+            /// <summary>
             /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
             /// badge's face), a badge's rim (gold when selected, tan else) and its ring, the grey face of a hero off Home, the badge
             /// row's blue glass, the hint's and the toast's dark pills, the title's blue outline, the panel's orange rim, its cream
@@ -849,6 +867,18 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.butterfly.net_glow"] = ButterflyNetGlow,
                 ["minigame.butterfly.plaque"] = ButterflyPlaque,
                 ["minigame.butterfly.veil"] = ButterflyVeil,
+                ["minigame.butterfly.net.circle"] = ButterflyNetCircle,
+                ["minigame.butterfly.net.oval"] = ButterflyNetOval,
+                ["minigame.butterfly.net.triangle"] = ButterflyNetTriangle,
+                ["minigame.butterfly.net.square"] = ButterflyNetSquare,
+                ["minigame.butterfly.net.diamond"] = ButterflyNetDiamond,
+                ["minigame.butterfly.net.hexagon"] = ButterflyNetHexagon,
+                ["minigame.butterfly.net.capsule"] = ButterflyNetCapsule,
+                ["minigame.butterfly.net.corner"] = ButterflyNetCorner,
+                ["minigame.butterfly.net.cross"] = ButterflyNetCross,
+                ["minigame.butterfly.net.heart"] = ButterflyNetHeart,
+                ["minigame.butterfly.net.star"] = ButterflyNetStar,
+                ["minigame.butterfly.net.flower"] = ButterflyNetFlower,
                 ["ui.team.sprig"] = TeamSprig,
                 ["ui.team.sprig_pale"] = TeamSprigPale,
                 ["ui.team.bloom"] = TeamBloom,

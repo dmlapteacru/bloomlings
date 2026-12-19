@@ -8,10 +8,13 @@ cut or resized; only the night meadow (his opaque night.png, kept in source/) be
 backgrounds. The zip's other pictures are not kept twice: the game's copies are his files, their hashes in assets.json.
 
 Kept in tools/butterfly-catch/source/: his README.md, shapes.json, night.png, the A+ brief and preview-code.html (his demo with
-its embedded pictures stripped).
+its embedded pictures stripped), and in source/nets/ his ten net pictures (each shape's net and its net on the handle): since his
+word of 2026-12-19 ("why is the first net at a slant? remove it; many nets of different shapes, our own interpretation") the game
+draws its own nets (ButterflyNetArt in the kit), so his are kept as his source, not shipped; only his handle goes into the game.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/butterfly-*.png, butterfly-background.jpg and bubble-butterfly.png (his
-ui/home.png, "the main icon without the bubble"), and tools/butterfly-catch/assets.json (each picture's source, size and hashes).
+ui/home.png, "the main icon without the bubble"), tools/butterfly-catch/source/nets/butterfly-net-*.png, and
+tools/butterfly-catch/assets.json (each picture's source, size and hashes; a kept net's "kept" path instead of "game").
 
 Usage: python3 -I tools/butterfly-catch/prepare_butterfly.py <the zip's BC folder>
 """
@@ -21,6 +24,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(HERE, 'source')
+NETS_KEPT = os.path.join(SRC, 'nets')
 DECOR = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'Art', 'Decor', 'Resources', 'Decor')
 COLORS = ['orange', 'blue', 'pink', 'violet', 'green', 'gold']
 NETS = ['circle', 'oval', 'triangle', 'square', 'diamond']
@@ -28,7 +32,7 @@ UI = ['header', 'back', 'info', 'chest', 'final', 'fill', 'track', 'pill', 'stoc
 
 
 def copies():
-    """Each copied picture: its path in the zip's BC folder and its name in the game."""
+    """Each copied picture: its path in the zip's BC folder and its name (in the game, or kept in source/nets/ for his nets)."""
     out = [('insects/body.png', 'butterfly-body.png')]
     for c in COLORS:
         out += [(f'insects/{c}.png', f'butterfly-{c}.png'),
@@ -45,6 +49,11 @@ def copies():
     return out
 
 
+def kept_net(name):
+    """Whether a picture is one of his nets (kept as his source, not shipped; his handle stays in the game)."""
+    return name.startswith('butterfly-net-') and name != 'butterfly-net-handle.png'
+
+
 def sha(path):
     with open(path, 'rb') as f:
         return hashlib.sha256(f.read()).hexdigest()
@@ -55,15 +64,18 @@ def main():
         sys.exit(__doc__)
     bc = sys.argv[1]
     record = []
+    os.makedirs(NETS_KEPT, exist_ok=True)
     for rel, name in copies():
         src = os.path.join(bc, rel)
-        dst = os.path.join(DECOR, name)
+        kept = kept_net(name)
+        dst = os.path.join(NETS_KEPT if kept else DECOR, name)
         with open(src, 'rb') as f:
             data = f.read()
         with open(dst, 'wb') as f:
             f.write(data)
         w, h = Image.open(dst).size
-        record.append({'source': 'BC/' + rel, 'game': 'Decor/' + name, 'size': [w, h], 'sha256': sha(dst)})
+        where = {'kept': 'source/nets/' + name} if kept else {'game': 'Decor/' + name}
+        record.append({'source': 'BC/' + rel, **where, 'size': [w, h], 'sha256': sha(dst)})
     night = os.path.join(SRC, 'night.png')
     if not os.path.exists(night):
         night = os.path.join(bc, 'night.png')
@@ -75,7 +87,7 @@ def main():
         json.dump({'zip': 'Butterfly_Catch.zip', 'pictures': record}, f, indent=1)
         f.write('\n')
     for r in record:
-        print(f"{r['game']:44s} {r['size'][0]:>4} x {r['size'][1]:<4} {r['sha256'][:16]}")
+        print(f"{r.get('game', r.get('kept')):44s} {r['size'][0]:>4} x {r['size'][1]:<4} {r['sha256'][:16]}")
 
 
 if __name__ == '__main__':

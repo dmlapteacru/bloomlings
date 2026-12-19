@@ -144,25 +144,31 @@ namespace Bloomlings.Client.Tests
             }
 
             names.AddRange(new[] { "calm", "angry", "calm-body", "angry-body", "wing" }.Select(OwnerPictures.ButterflyBee));
-            foreach (NetShape shape in Enum.GetValues(typeof(NetShape)))
-            {
-                string s = shape.ToString().ToLowerInvariant();
-                names.Add(OwnerPictures.ButterflyNet(s, tool: false));
-                names.Add(OwnerPictures.ButterflyNet(s, tool: true));
-            }
-
-            names.Add(OwnerPictures.ButterflyNet("handle", tool: false));
+            names.Add(OwnerPictures.ButterflyNetHandle);
             names.AddRange(new[] { "header", "back", "info", "chest", "final", "fill", "track", "pill", "stock", "tray" }.Select(OwnerPictures.ButterflyUi));
             pictures.AddRange(names.Select(n => (n, n + ".png")));
 
-            Assert.That(pictures.Count, Is.EqualTo(47), "the owner's 47 pictures");
-            Assert.That(pictures.Select(p => p.Item2).Distinct().Count(), Is.EqualTo(47));
+            Assert.That(pictures.Count, Is.EqualTo(37), "the owner's 47 pictures less his 10 nets (the game draws its own since 2026-12-19)");
+            Assert.That(pictures.Select(p => p.Item2).Distinct().Count(), Is.EqualTo(37));
             foreach ((string picture, string file) in pictures)
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);
                 Assert.That(notices, Does.Contain("| `client/Assets/Bloomlings/Art/Decor/Resources/Decor/" + file + "` |"), file);
                 Assert.That(source, Does.Contain("| `" + file + "` |"), file);
                 Assert.That(AssetSlots.Has(OwnerPictures.SlotOf(picture)), Is.True, picture);
+            }
+
+            Assert.That(OwnerPictures.SlotOf(OwnerPictures.ButterflyNetHandle), Is.EqualTo("ui.minigame.butterfly.net"));
+            string kept = Path.Combine(Application.dataPath, "..", "..", "tools", "butterfly-catch", "source", "nets");
+            foreach (string shape in new[] { "circle", "oval", "triangle", "square", "diamond" })
+            {
+                foreach (string file in new[] { "butterfly-net-" + shape + ".png", "butterfly-net-" + shape + "-tool.png" })
+                {
+                    Assert.That(File.Exists(Path.Combine(folder, file)), Is.False, file + " is not shipped");
+                    Assert.That(File.Exists(Path.Combine(kept, file)), Is.True, file + " is kept as his source");
+                    Assert.That(notices, Does.Not.Contain(file), file);
+                    Assert.That(source, Does.Not.Contain("| `" + file + "` |"), file);
+                }
             }
         }
     }

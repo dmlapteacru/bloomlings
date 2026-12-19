@@ -320,7 +320,8 @@ namespace Bloomlings.Client.UI.Design
         public const string LuckyBubble = "bubble-lucky";
 
         // Butterfly Catch (the owner's Butterfly_Catch.zip of 2026-12-19, tools/butterfly-catch/prepare_butterfly.py): his pictures
-        // as he made them (their transparent margins hold the wings' hinges, the bee's wing pivot and the nets' shapes).
+        // as he made them (their transparent margins hold the wings' hinges and the bee's wing pivot); the nets are the game's own
+        // since 2026-12-19 (ButterflyNetArt), only his handle kept.
 
         /// <summary>The prefix of every Butterfly Catch picture but Home's bubble.</summary>
         public const string ButterflyPrefix = "butterfly-";
@@ -345,8 +346,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A bee's picture: <c>calm</c>, <c>angry</c> (whole), <c>calm-body</c>, <c>angry-body</c>, <c>wing</c>.</summary>
         public static string ButterflyBee(string part) => ButterflyPrefix + "bee-" + part;
 
-        /// <summary>A net: thrown and aimed (<c>butterfly-net-oval</c>) or on the tray (<c>butterfly-net-oval-tool</c>).</summary>
-        public static string ButterflyNet(string shape, bool tool) => ButterflyPrefix + "net-" + shape + (tool ? "-tool" : string.Empty);
+        /// <summary>
+        /// The nets' handle (108 × 307, his orange handle with a gold ferrule): the tray's nets stand on it. The nets themselves
+        /// are the game's since 2026-12-19 (<see cref="ButterflyNetArt"/>); his net pictures are kept in
+        /// <c>tools/butterfly-catch/source/nets/</c>, not shipped.
+        /// </summary>
+        public const string ButterflyNetHandle = "butterfly-net-handle";
 
         /// <summary>The page's own pieces: <c>header</c>, <c>back</c>, <c>info</c>, <c>chest</c>, <c>final</c>, <c>track</c>, <c>fill</c>, <c>pill</c>, <c>stock</c>, <c>tray</c>.</summary>
         public static string ButterflyUi(string piece) => ButterflyPrefix + piece;
@@ -574,7 +579,7 @@ namespace Bloomlings.Client.UI.Design
             LuckyBubble => "ui.home.bubble.lucky",
             ButterflyBackground => "ui.minigame.butterfly.ground",
             ButterflyBubble => "ui.home.bubble.butterfly",
-            _ when picture.StartsWith(ButterflyPrefix + "net-", System.StringComparison.Ordinal) => "ui.minigame.butterfly.net",
+            ButterflyNetHandle => "ui.minigame.butterfly.net",
             _ when picture.StartsWith(ButterflyPrefix + "bee-", System.StringComparison.Ordinal) => "ui.minigame.butterfly.bee",
             _ when ButterflyUiSlot(picture) is string slot => slot,
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",

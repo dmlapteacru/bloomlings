@@ -226,7 +226,12 @@ namespace Bloomlings.Client.Tests
         public void AThrow_SpendsOneNet_AndTheQueueMovesOn()
         {
             var game = new ButterflyCatchGame();
-            var expected = new[] { NetShape.Oval, NetShape.Triangle, NetShape.Circle, NetShape.Square, NetShape.Diamond, NetShape.Oval, NetShape.Triangle };
+            var expected = new[]
+            {
+                NetShape.Circle, NetShape.Capsule, NetShape.Triangle, NetShape.Heart, NetShape.Square, NetShape.Corner, NetShape.Star,
+                NetShape.Oval, NetShape.Cross, NetShape.Hexagon, NetShape.Diamond, NetShape.Flower,
+            };
+            Assert.That(expected.Length, Is.EqualTo(ButterflyCatchGame.StartNets), "a whole round of the queue in the first stock");
             for (int i = 0; i < expected.Length; i++)
             {
                 Assert.That(game.Net, Is.EqualTo(expected[i]));
@@ -236,6 +241,8 @@ namespace Bloomlings.Client.Tests
                 Assert.That(game.Nets, Is.EqualTo(ButterflyCatchGame.StartNets - i - 1), "exactly one net a throw");
                 Assert.That(game.Thrown, Is.EqualTo(i + 1));
             }
+
+            Assert.That((game.Net, game.NextNet), Is.EqualTo((NetShape.Circle, NetShape.Capsule)), "round and round");
         }
 
         [Test]
@@ -422,7 +429,7 @@ namespace Bloomlings.Client.Tests
 
         private static void AssertRestarted(ButterflyCatchGame game, int nets)
         {
-            Assert.That((game.Meadow, game.Current, game.Caught, game.Thrown, game.Net, game.BonusCoins, game.Nets), Is.EqualTo((0, ButterflyMeadows.All[0], 0, 0, NetShape.Oval, 0, nets)), "the nets stay");
+            Assert.That((game.Meadow, game.Current, game.Caught, game.Thrown, game.Net, game.BonusCoins, game.Nets), Is.EqualTo((0, ButterflyMeadows.All[0], 0, 0, NetShape.Circle, 0, nets)), "the nets stay");
             Assert.That(game.Insects.Select(i => (i.X, i.Y, i.Seed)), Is.EqualTo(ButterflyCatchGame.Layout(ButterflyMeadows.All[0]).Select(i => (i.X, i.Y, i.Seed))));
             Assert.That(game.Insects.Select(i => i.Id).Any(game.IsCaught), Is.False, "no catch left over");
             Assert.That((game.ButterfliesLeft, game.MeadowDone, game.CanThrow), Is.EqualTo((4, false, true)));

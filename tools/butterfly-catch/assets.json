@@ -219,7 +219,7 @@
   },
   {
    "source": "BC/nets/circle.png",
-   "game": "Decor/butterfly-net-circle.png",
+   "kept": "source/nets/butterfly-net-circle.png",
    "size": [
     512,
     512
@@ -228,7 +228,7 @@
   },
   {
    "source": "BC/nets/circle_tool.png",
-   "game": "Decor/butterfly-net-circle-tool.png",
+   "kept": "source/nets/butterfly-net-circle-tool.png",
    "size": [
     640,
     640
@@ -237,7 +237,7 @@
   },
   {
    "source": "BC/nets/oval.png",
-   "game": "Decor/butterfly-net-oval.png",
+   "kept": "source/nets/butterfly-net-oval.png",
    "size": [
     640,
     352
@@ -246,7 +246,7 @@
   },
   {
    "source": "BC/nets/oval_tool.png",
-   "game": "Decor/butterfly-net-oval-tool.png",
+   "kept": "source/nets/butterfly-net-oval-tool.png",
    "size": [
     640,
     640
@@ -255,7 +255,7 @@
   },
   {
    "source": "BC/nets/triangle.png",
-   "game": "Decor/butterfly-net-triangle.png",
+   "kept": "source/nets/butterfly-net-triangle.png",
    "size": [
     568,
     486
@@ -264,7 +264,7 @@
   },
   {
    "source": "BC/nets/triangle_tool.png",
-   "game": "Decor/butterfly-net-triangle-tool.png",
+   "kept": "source/nets/butterfly-net-triangle-tool.png",
    "size": [
     640,
     640
@@ -273,7 +273,7 @@
   },
   {
    "source": "BC/nets/square.png",
-   "game": "Decor/butterfly-net-square.png",
+   "kept": "source/nets/butterfly-net-square.png",
    "size": [
     466,
     466
@@ -282,7 +282,7 @@
   },
   {
    "source": "BC/nets/square_tool.png",
-   "game": "Decor/butterfly-net-square-tool.png",
+   "kept": "source/nets/butterfly-net-square-tool.png",
    "size": [
     640,
     640
@@ -291,7 +291,7 @@
   },
   {
    "source": "BC/nets/diamond.png",
-   "game": "Decor/butterfly-net-diamond.png",
+   "kept": "source/nets/butterfly-net-diamond.png",
    "size": [
     620,
     572
@@ -300,7 +300,7 @@
   },
   {
    "source": "BC/nets/diamond_tool.png",
-   "game": "Decor/butterfly-net-diamond-tool.png",
+   "kept": "source/nets/butterfly-net-diamond-tool.png",
    "size": [
     640,
     640
