@@ -29,6 +29,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Butterfly Catch: a net a throw.</summary>
         Net,
+
+        /// <summary>Flower Pop: a watering can a watering (its whole chain).</summary>
+        Can,
     }
 
     /// <summary>
@@ -47,7 +50,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _ => 1,
         };
 
-        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all eight since Butterfly Catch of 2026-12-19).</summary>
-        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net };
+        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all nine since Flower Pop of 2026-12-19).</summary>
+        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can };
     }
 }

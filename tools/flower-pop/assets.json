@@ -1,0 +1,388 @@
+{
+ "pack": "Flower_Pop.zip of 2026-12-19",
+ "pictures": [
+  {
+   "source": "art/back.png",
+   "kept": "source/back.png",
+   "size": [
+    198,
+    201
+   ],
+   "sha256": "1abc34286a63f51620e49530c1bb738fa7f3d7f2c5a05826065aa27d4ac78ec0"
+  },
+  {
+   "source": "art/info.png",
+   "kept": "source/info.png",
+   "size": [
+    200,
+    202
+   ],
+   "sha256": "368ed9f672e69b18120f8dce2e1405340ce60abf84e062238b43334b183bef10"
+  },
+  {
+   "source": "art/pink.png",
+   "kept": "source/pink.png",
+   "size": [
+    448,
+    453
+   ],
+   "sha256": "462e66e3e994334665a196b9a663a33d30e6a4203c914f9bb00889dc4b336487"
+  },
+  {
+   "source": "art/yellow.png",
+   "kept": "source/yellow.png",
+   "size": [
+    393,
+    389
+   ],
+   "sha256": "b95afaa5baba152aca14b70bddc4b78dcd0cd71004e272dc5faf4d4a8b1571de"
+  },
+  {
+   "source": "art/blue.png",
+   "kept": "source/blue.png",
+   "size": [
+    445,
+    215
+   ],
+   "sha256": "064ce8a82271c763ba0127205d2b3f7191ad51023ba00b7ddae98f3b2e19c092"
+  },
+  {
+   "source": "art/violet.png",
+   "kept": "source/violet.png",
+   "size": [
+    209,
+    448
+   ],
+   "sha256": "b01c95683c582dcca1bb7ed8b80a02c5a25da0d55161f237a06c5d13430a946d"
+  },
+  {
+   "source": "art/gold.png",
+   "kept": "source/gold.png",
+   "size": [
+    458,
+    458
+   ],
+   "sha256": "3263ec29e7bbc27f46ef3a8c3321f55a3c8c3421d472954bdd3bf0555cedbc44"
+  },
+  {
+   "source": "art/core_gray.png",
+   "kept": "source/core_gray.png",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "a2f43e50ced10848fe49aea5286f91035674d7d3afc55f63b1761795155e124e"
+  },
+  {
+   "source": "art/blade.png",
+   "kept": "source/blade.png",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "aa5c68322204a7a0f0dcbca8dc7f2afe221778b95ccd2131a1b0c2d92319e3f7"
+  },
+  {
+   "source": "art/blade_slim.png",
+   "kept": "source/blade_slim.png",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "bb7ad8963ef3227753797c0a4d3e03c27ee26afccde41b0eda4da7ab176f26aa"
+  },
+  {
+   "source": "art/shine.png",
+   "kept": "source/shine.png",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "41222bc72d4cfb8fe6fdd555f338664933ddb2617edf0191ab7cb64587c368f6"
+  },
+  {
+   "source": "art/core.png",
+   "kept": "source/core.png",
+   "size": [
+    256,
+    256
+   ],
+   "sha256": "62b88664b0d6a12ec6680cf71379760a864d05460692df8a446153e294d785fa"
+  },
+  {
+   "source": "art/pad.png",
+   "game": "Decor/flowerpop-pad.png",
+   "size": [
+    438,
+    437
+   ],
+   "sha256": "06f30b408ccfdf3216548761f906a356ae2c2f15b2fae0587a99173e91180291"
+  },
+  {
+   "source": "art/ring.png",
+   "game": "Decor/flowerpop-ring.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "da0abbb7398ca3a85c81edad531cea003036ec7e7febfa5d3e92b05a8fa0e0bd"
+  },
+  {
+   "source": "art/arrow.png",
+   "game": "Decor/flowerpop-arrow.png",
+   "size": [
+    128,
+    100
+   ],
+   "sha256": "cb9683aa5102c7228fb7fa8aaba195bba359939ea5ee58ece688164bbd98f222"
+  },
+  {
+   "source": "art/drop.png",
+   "game": "Decor/flowerpop-drop.png",
+   "size": [
+    178,
+    240
+   ],
+   "sha256": "a267fa395615fb8150397ee823120629bace4c91fcd12b3ae5c838247937169c"
+  },
+  {
+   "source": "art/can.png",
+   "game": "Decor/flowerpop-can.png",
+   "size": [
+    436,
+    264
+   ],
+   "sha256": "4cbdc802b8d52d9dc0ead1dc8adea7c572022962f9a0382bbd455b53943a9297"
+  },
+  {
+   "source": "art/petal.png",
+   "game": "Decor/flowerpop-petal.png",
+   "size": [
+    238,
+    208
+   ],
+   "sha256": "872cf0bc86da38772d8f3d177d1623586e65fe42096f3642d1e81be4d0c2a24a"
+  },
+  {
+   "source": "art/pill.png",
+   "game": "Decor/flowerpop-pill.png",
+   "size": [
+    1147,
+    208
+   ],
+   "sha256": "79623d59c5e8242490d1828f67dc7c06c5c9e24a29f3b25682c8a4203cd7f1aa"
+  },
+  {
+   "source": "art/title.png",
+   "game": "Decor/flowerpop-title.png",
+   "size": [
+    731,
+    242
+   ],
+   "sha256": "146a2f8996121a39088da03858b5a8f09994d9465d3d812b7281ead464f61052"
+  },
+  {
+   "source": "art/track.png",
+   "game": "Decor/flowerpop-track.png",
+   "size": [
+    640,
+    66
+   ],
+   "sha256": "55d4561f7150e0adb1c5826c54aeb687b553c81f02b1b5253f2d39095bfc6604"
+  },
+  {
+   "source": "art/fill.png",
+   "game": "Decor/flowerpop-fill.png",
+   "size": [
+    640,
+    66
+   ],
+   "sha256": "77241c311ed25831e8cc530b7bfb274eda3c63fec252414cf6e2f025be57a14b"
+  },
+  {
+   "source": "art/chest.png",
+   "game": "Decor/flowerpop-chest.png",
+   "size": [
+    260,
+    211
+   ],
+   "sha256": "a69cb48d44113abb4abd0c9cedc7d5ea056c69ec666d3ead623a45d7c493c35a"
+  },
+  {
+   "source": "art/royal.png",
+   "game": "Decor/flowerpop-royal.png",
+   "size": [
+    349,
+    295
+   ],
+   "sha256": "b81582eaa827e5df9ac52f29d7e06a4135974d9e0c30365475572fb68ad16ed2"
+  },
+  {
+   "source": "art/koi_a.png",
+   "game": "Decor/flowerpop-koi-a.png",
+   "size": [
+    162,
+    298
+   ],
+   "sha256": "ca81c6d942deef7272675b0aff0ee827571592d1164a08e847135870453b6431"
+  },
+  {
+   "source": "art/koi_b.png",
+   "game": "Decor/flowerpop-koi-b.png",
+   "size": [
+    162,
+    295
+   ],
+   "sha256": "ec59ab10ca349bd79099050a2fbc515b7818861e0c42e2a0b9bb33d2752cb742"
+  },
+  {
+   "source": "art/home.png",
+   "game": "Decor/bubble-flowerpop.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "242283fbc1ce602ec301d3e089e86ae5f73413f2a99d3386c22440b2cc474c7a"
+  },
+  {
+   "source": "art/pond.png",
+   "game": "Decor/flowerpop-pond.jpg",
+   "size": [
+    933,
+    1686
+   ],
+   "sha256": "23fe3c0b0360b7acc1340e4144085ffef50005ecb95e0cf2c5af82fc267a7061"
+  },
+  {
+   "composed": "compose.js type P",
+   "game": "Decor/flowerpop-flower-P.png",
+   "color": "pink",
+   "hex": "#ff4093",
+   "rays": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "9e85502e1532f3f41b5b3169eb9a98975058fe4886a1ed1f842b847054c36211"
+  },
+  {
+   "composed": "compose.js type Y",
+   "game": "Decor/flowerpop-flower-Y.png",
+   "color": "yellow",
+   "hex": "#ffdb22",
+   "rays": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "516bf9e61cc52d45aadc90fe40e7f4a9f8df5b4a71c7b40ffb4714989b813296"
+  },
+  {
+   "composed": "compose.js type B",
+   "game": "Decor/flowerpop-flower-B.png",
+   "color": "blue",
+   "hex": "#1dcfff",
+   "rays": [
+    2,
+    6
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "505ab63de271b5474d789b89bd4c762d442eb0826952f0f35672bdbb456a7eef"
+  },
+  {
+   "composed": "compose.js type V",
+   "game": "Decor/flowerpop-flower-V.png",
+   "color": "violet",
+   "hex": "#b361ff",
+   "rays": [
+    0,
+    4
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "66dea2811c3438554249eb97a5eaabd0b32a03b4bd6456b831ed44dee26b6a08"
+  },
+  {
+   "composed": "compose.js type G",
+   "game": "Decor/flowerpop-flower-G.png",
+   "color": "gold",
+   "hex": "#ffad13",
+   "rays": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "3798333cef137f7a0e33cbea3ffc6384daccbc81b0c12154a678c5be859a2e7d"
+  },
+  {
+   "composed": "compose.js type D",
+   "game": "Decor/flowerpop-flower-D.png",
+   "color": "mint",
+   "hex": "#3ae5ad",
+   "rays": [
+    1,
+    5
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "22bfcbfb9115717d8e005e53bddc06d520a288e6831f741ddfe4a40a6eeac755"
+  },
+  {
+   "composed": "compose.js type L",
+   "game": "Decor/flowerpop-flower-L.png",
+   "color": "orange",
+   "hex": "#ff804c",
+   "rays": [
+    0,
+    2
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "c3181c9576385bb8b23bbe9b57acc45530488144047e161eda6650abcb1f96d9"
+  },
+  {
+   "composed": "compose.js type T",
+   "game": "Decor/flowerpop-flower-T.png",
+   "color": "rose",
+   "hex": "#ff5d68",
+   "rays": [
+    0,
+    2,
+    6
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "001061cc5d23ea8cc5e95ff75903fd3b9768f68f7ee31d56ed5c2110e520a620"
+  }
+ ]
+}
