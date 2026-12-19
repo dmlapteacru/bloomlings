@@ -2216,6 +2216,7 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameFlowerPop:
                         FlowerPopScreen.Draw(p, this, since);
+                        break;
                     case Overlay.MiniGameTreasure:
                         TreasureTrailScreen.Draw(p, this, since);
                         break;

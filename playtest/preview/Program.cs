@@ -218,6 +218,7 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--flowerpop-motion")
     {
         flowerPopMotion = true;
+    }
     else if (args[i] == "--treasure-motion")
     {
         treasureMotion = true;
@@ -510,6 +511,9 @@ if (butterflyMotion)
 if (flowerPopMotion)
 {
     Fixtures.FlowerPopMotionVideo(content, Path.Combine(outDir, "flowerpop-motion"));
+    return 0;
+}
+
 if (treasureMotion)
 {
     Fixtures.TreasureMotionVideo(content, Path.Combine(outDir, "treasure-motion"));

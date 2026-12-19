@@ -89,6 +89,7 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Can:
                     app.FlowerPop.AddCans(count);
+                    break;
                 case MiniGameToken.Die:
                     app.Treasure.AddDice(count);
                     break;
@@ -253,6 +254,7 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Can:
                     Picture(p, FlowerPopScreen.Art("can"), box, C.FlowerPopFoam);
+                    break;
                 case MiniGameToken.Die:
                     Picture(p, TreasureTrailScreen.Die, box, C.TreasureDie);
                     break;

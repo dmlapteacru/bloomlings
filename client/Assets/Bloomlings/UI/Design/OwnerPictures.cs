@@ -408,6 +408,37 @@ namespace Bloomlings.Client.UI.Design
         private static string? FlowerPopSlot(string picture)
         {
             if (!picture.StartsWith(FlowerPopPrefix, System.StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            string piece = picture.Substring(FlowerPopPrefix.Length);
+            if (piece.StartsWith("flower-", System.StringComparison.Ordinal))
+            {
+                return "ui.minigame.flowerpop.flower";
+            }
+
+            switch (piece)
+            {
+                case "pond": return "ui.minigame.flowerpop.ground";
+                case "pad": return "ui.minigame.flowerpop.pad";
+                case "ring":
+                case "arrow": return "ui.minigame.flowerpop.select";
+                case "drop": return "ui.minigame.flowerpop.drop";
+                case "petal": return "ui.minigame.flowerpop.petal";
+                case "can": return "ui.minigame.flowerpop.can";
+                case "pill": return "ui.minigame.flowerpop.pill";
+                case "title": return "ui.minigame.flowerpop.title";
+                case "track":
+                case "fill": return "ui.minigame.flowerpop.bar";
+                case "chest":
+                case "royal": return "ui.minigame.flowerpop.chest";
+                case "koi-a":
+                case "koi-b": return "ui.minigame.flowerpop.koi";
+                default: return null;
+            }
+        }
+
         // Treasure Trail (the owner's pack "Treasure Trail · Pirate Adventure V5 Light" of 2026-12-19,
         // tools/treasure-trail/prepare_treasure.py): his art as he made it (the logo, the fog, the parchment and the shore resized to
         // 1536 px, the seas as JPEGs); the buttons, the coin, the boosters, the check, the popups and the sparkles are the game's.
@@ -456,29 +487,6 @@ namespace Bloomlings.Client.UI.Design
                 return null;
             }
 
-            string piece = picture.Substring(FlowerPopPrefix.Length);
-            if (piece.StartsWith("flower-", System.StringComparison.Ordinal))
-            {
-                return "ui.minigame.flowerpop.flower";
-            }
-
-            switch (piece)
-            {
-                case "pond": return "ui.minigame.flowerpop.ground";
-                case "pad": return "ui.minigame.flowerpop.pad";
-                case "ring":
-                case "arrow": return "ui.minigame.flowerpop.select";
-                case "drop": return "ui.minigame.flowerpop.drop";
-                case "petal": return "ui.minigame.flowerpop.petal";
-                case "can": return "ui.minigame.flowerpop.can";
-                case "pill": return "ui.minigame.flowerpop.pill";
-                case "title": return "ui.minigame.flowerpop.title";
-                case "track":
-                case "fill": return "ui.minigame.flowerpop.bar";
-                case "chest":
-                case "royal": return "ui.minigame.flowerpop.chest";
-                case "koi-a":
-                case "koi-b": return "ui.minigame.flowerpop.koi";
             string rest = picture.Substring(TreasurePrefix.Length);
             if (rest.StartsWith("sea-", System.StringComparison.Ordinal) || rest == "shore") return "ui.minigame.treasure.ground";
             if (rest.StartsWith("island-", System.StringComparison.Ordinal)) return "ui.minigame.treasure.island";
