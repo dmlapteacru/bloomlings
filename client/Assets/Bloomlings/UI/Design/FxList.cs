@@ -44,11 +44,9 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct FxItem
     {
-        public FxItem(FxKind kind, FxLayer layer, string slot, float x, float y, float w, float h, float sx, float sy, float turn, float alpha, Rgba color, VariantId variant, CharacterMood mood, string? shape, float radius, float line, int material = -1, int pose = -1, int facing = 1, bool lifted = false)
+        public FxItem(FxKind kind, FxLayer layer, string slot, float x, float y, float w, float h, float sx, float sy, float turn, float alpha, Rgba color, VariantId variant, CharacterMood mood, string? shape, float radius, float line, int material = -1, bool lifted = false)
         {
             Lifted = lifted;
-            Pose = pose;
-            Facing = facing;
             Material = material;
             Kind = kind;
             Layer = layer;
@@ -114,17 +112,8 @@ namespace Bloomlings.Client.UI.Design
         public int Material { get; }
 
         /// <summary>
-        /// A round walker's pose for a look that draws one (<see cref="WalkerLook.CreatureFamilies"/>): its run frame (0 to
-        /// <see cref="WalkerLook.RunFrames"/> − 1), <see cref="WalkerLook.RunFrames"/> standing, or −1 for the host's own figure.
-        /// </summary>
-        public int Pose { get; }
-
-        /// <summary>Which way a posed walker faces: 1 right, −1 left (a host mirrors the figure).</summary>
-        public int Facing { get; }
-
-        /// <summary>
-        /// A cube a walker lifts or carries (<see cref="WalkerLook.Carry"/>): a host draws these after the layer's other items, so
-        /// another walker never hides a carried cube.
+        /// A cube a walker holds (Head Bonk's act, <see cref="ClearLook.HeldShare"/>) and the effects over it: a host draws these
+        /// after the layer's other items, so another walker never hides a held cube.
         /// </summary>
         public bool Lifted { get; }
 
@@ -162,13 +151,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The round material the next tiles and characters carry (<see cref="FxItem.Material"/>), or -1.</summary>
         public int Material { get; set; } = -1;
 
-        /// <summary>The pose the next characters carry (<see cref="FxItem.Pose"/>), −1 for none.</summary>
-        public int Pose { get; set; } = -1;
-
-        /// <summary>Which way the next posed characters face (<see cref="FxItem.Facing"/>).</summary>
-        public int Facing { get; set; } = 1;
-
-        /// <summary>Whether the next items are lifted or carried, or a held cube's effects and hands (<see cref="FxItem.Lifted"/>).</summary>
+        /// <summary>Whether the next items are a held cube or its effects (<see cref="FxItem.Lifted"/>).</summary>
         public bool Lifted { get; set; }
 
         public void Clear()
@@ -184,8 +167,6 @@ namespace Bloomlings.Client.UI.Design
             _alpha = 1f;
             Layer = FxLayer.Board;
             Material = -1;
-            Pose = -1;
-            Facing = 1;
             Lifted = false;
         }
 
@@ -292,7 +273,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             _items.Add(new FxItem(kind, Layer, Slot, x, y, box.Width, box.Height, sx, sy, turn * 180f / (float)Math.PI, _alpha, color, variant, mood, shape, radius, line, kind == FxKind.Tile || kind == FxKind.Character ? Material : -1,
-                kind == FxKind.Character ? Pose : -1, kind == FxKind.Character ? Facing : 1, Lifted));
+                Lifted));
         }
     }
 }

@@ -123,10 +123,22 @@ namespace Bloomlings.Client.UI.Design
         public const float LiveLinger = 0.6f;
 
         /// <summary>
-        /// The linger the look plays (<see cref="LiveLinger"/> in the game): the walker mock's "in hands" looks lengthen it, set with
-        /// their look (<c>WalkerLook.Current</c>). Presentation only.
+        /// Head Bonk's act after the rules' clear, seconds (presentation only, like <see cref="LiveLinger"/>): its act runs from the
+        /// arrival to the clear plus this (about 1.1 s), long enough for the toss (<c>ClearLook.BonkAct</c>).
+        /// </summary>
+        public const float HandsLinger = 1f;
+
+        /// <summary>
+        /// The linger the look plays now (<see cref="LingerFor"/> of the level's style): the hosts set it with <see cref="Use"/>.
+        /// Presentation only.
         /// </summary>
         public static float Linger { get; set; } = LiveLinger;
+
+        /// <summary>The act's linger after the rules' clear for <paramref name="style"/>: <see cref="HandsLinger"/> for Bonk, else <see cref="LiveLinger"/>.</summary>
+        public static float LingerFor(ClearStyle style) => style == ClearStyle.Bonk ? Math.Max(LiveLinger, HandsLinger) : LiveLinger;
+
+        /// <summary>The hosts' switch for a level: plays <paramref name="style"/>'s linger (<see cref="Linger"/>, <see cref="LingerFor"/>).</summary>
+        public static void Use(ClearStyle style) => Linger = LingerFor(style);
 
         /// <summary>
         /// A round level's walker's size in cubes on the biggest cubes (<see cref="BigCubesAcross"/> or fewer across the board's

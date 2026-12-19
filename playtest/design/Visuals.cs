@@ -58,12 +58,6 @@ namespace Bloomlings.Playtest.Design
         private static readonly (string Slot, string Name)[] WalkerPictures = MakeWalkers();
 
         /// <summary>
-        /// A walking Bloomling of a round level and of the Store's clearing previews (spec 006 FR-048): the 2D character of
-        /// <paramref name="family"/>'s hero (its leaf, flower, drop or log, flat 2D as every in-level picture) washed with
-        /// <paramref name="tint"/>, the material's colour, at <see cref="WalkerTint"/>. Without the picture it is the family
-        /// silhouette in the tint. No new art: the variants' own pictures, recoloured.
-        /// </summary>
-        /// <summary>
         /// A round level's walker in its cube's colour (the owner, 2026-10-31): its family's character drawn with the
         /// material's colour as its body (<see cref="CharacterArt.WalkerPicture"/>, no tint over another colour); without that
         /// picture, the family's character washed with the colour (<see cref="Walker(IPainter, Box, Family, Rgba)"/>).
@@ -82,154 +76,11 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A round walker in <see cref="WalkerLook.Current"/>: the game's look draws it as above; the walker mock's looks add the
-        /// dark outline and the shade off its cubes' colour, or draw the running creature (<paramref name="pose"/>, the run frame
-        /// or <see cref="WalkerLook.RunFrames"/> standing, mirrored when <paramref name="facing"/> is −1).
+        /// A walking Bloomling of a round level and of the Store's clearing previews (spec 006 FR-048): the 2D character of
+        /// <paramref name="family"/>'s hero (its leaf, flower, drop or log, flat 2D as every in-level picture) washed with
+        /// <paramref name="tint"/>, the material's colour, at <see cref="WalkerTint"/>. Without the picture it is the family
+        /// silhouette in the tint. No new art: the variants' own pictures, recoloured.
         /// </summary>
-        public static void Walker(IPainter p, Box box, Bloomlings.Core.Rounds.RoundMaterial material, int pose, int facing)
-        {
-            WalkerLook look = WalkerLook.Current;
-            if (look.IsDefault)
-            {
-                Walker(p, box, material);
-                return;
-            }
-
-            Rgba color = RoundLook.ColorOf(material);
-            Rgba line = DesignTokens.Colors.InkBrown;
-            if (pose >= 0 && look.Heroes)
-            {
-                p.Mark(WalkerLook.HeroSlot);
-                HeroWalker(p, box, material.Family, pose, look.Cue, color);
-                return;
-            }
-
-            if (pose >= 0 && look.DrawsCreature(material.Index))
-            {
-                p.Mark(WalkerLook.CreatureSlot);
-                box = WalkerLook.CreatureBox(box);
-                Rgba body = look.BodyOf(color);
-                Family family = material.Family;
-                bool mirror = facing < 0 && pose <= WalkerLook.PoseSide;
-                if (mirror)
-                {
-                    p.PushSquash(-1f, 1f, box.CenterX, box.CenterY);
-                }
-
-                p.Picture("walker.creature." + material.Code + "." + pose + RoundLook.PaletteTag, box, (w, h) => UiRaster.Creature(w, h, body, line, family, pose));
-                if (mirror)
-                {
-                    p.PopTransform();
-                }
-
-                return;
-            }
-
-            p.Mark(CharacterArt.WalkerSlot);
-            string name = CharacterArt.WalkerPicture(material);
-            if (!p.HasSprite(name))
-            {
-                Walker(p, box, material.Family, color);
-                return;
-            }
-
-            if (look.Outline > 0f)
-            {
-                float r = Math.Max(1.5f, look.Outline * box.Width);
-                for (int i = 0; i < 12; i++)
-                {
-                    double angle = i * Math.PI / 6.0;
-                    float dx = (float)Math.Cos(angle) * r;
-                    float dy = (float)Math.Sin(angle) * r;
-                    p.SpriteTint(name, new Box(box.Left + dx, box.Top + dy, box.Right + dx, box.Bottom + dy), line);
-                }
-            }
-
-            p.Sprite(name, box);
-            (Rgba tint, float amount) = look.ShadeOf(color);
-            if (amount > 0f)
-            {
-                p.SpriteTint(name, box, tint.WithAlpha(amount));
-            }
-        }
-
-        /// <summary>
-        /// The walker mock's experiment (<see cref="WalkerLook.HandsHeroes"/>; not the game's look, see there): <paramref name="family"/>'s
-        /// real modular V2 hero, stock, standing on the walker box's bottom (<see cref="WalkerLook.HeroCellScale"/> of it tall), or
-        /// for <see cref="WalkerLook.PoseHands"/> only his hands, the hero drawn again clipped to his hand discs
-        /// (<see cref="RoundLook.HeroHands"/>, the latch hero's trick) over the cube he holds.
-        /// </summary>
-        public static void HeroWalker(IPainter p, Box box, Family family, int pose, HeroCue cue = HeroCue.None, Rgba color = default)
-        {
-            Box cell = HeroWalkerCell(box);
-            if (pose != WalkerLook.PoseHands)
-            {
-                if (cue == HeroCue.Ring)
-                {
-                    // The colour-cue mock (a): a coloured ring under his feet.
-                    float cx = box.CenterX;
-                    float cy = box.Bottom - (box.Height * 0.04f);
-                    p.PushSquash(1f, 0.32f, cx, cy);
-                    p.FillCircle(cx, cy, box.Width * 0.42f, color.WithAlpha(0.45f));
-                    p.StrokeCircle(cx, cy, box.Width * 0.42f, Math.Max(1.5f, box.Width * 0.07f), color);
-                    p.PopTransform();
-                }
-
-                if (cue == HeroCue.Glow)
-                {
-                    // The heroes' colour cue (the owner's (в) of 2026-11-04): a soft glow in the cube's colour, his silhouette twice
-                    // behind him, scaled up from about his middle (WalkerLook.GlowScales): a faint outer halo, then the inner rim.
-                    (float inner, float outer) = WalkerLook.GlowScales(cell.Width);
-                    float px = cell.CenterX;
-                    float py = cell.Top + (cell.Height * WalkerLook.GlowPivot);
-                    foreach ((float k, float alpha) in new[] { (outer, WalkerLook.GlowOuterAlpha), (inner, WalkerLook.GlowInnerAlpha) })
-                    {
-                        p.PushAlpha(alpha);
-                        p.PushSquash(k, k, px, py);
-                        HeroSilhouette(p, cell, family, color);
-                        p.PopTransform();
-                        p.PopAlpha();
-                    }
-                }
-
-                Hero(p, cell, family);
-                if (cue == HeroCue.Tint)
-                {
-                    // (d): the whole hero washed toward the cube's colour.
-                    p.PushAlpha(0.6f);
-                    HeroSilhouette(p, cell, family, color);
-                    p.PopAlpha();
-                }
-
-                return;
-            }
-
-            (Box left, Box right) = RoundLook.HeroHands(cell, family);
-            foreach (Box hand in new[] { left, right })
-            {
-                p.PushClipRound(hand, hand.Width / 2f);
-                Hero(p, cell, family);
-                if (cue == HeroCue.Tint)
-                {
-                    p.PushAlpha(0.6f);
-                    HeroSilhouette(p, cell, family, color);
-                    p.PopAlpha();
-                }
-
-                p.PopClip();
-            }
-        }
-
-        // A hero's stock picture as one flat silhouette in a colour.
-        private static void HeroSilhouette(IPainter p, Box cell, Family family, Rgba color)
-        {
-            HeroFrame frame = StockHeroArt.Front(family);
-            p.SpriteTint(PainterBase.HeroMotionPrefix + frame.Name, HeroMotion.PictureBox(cell, frame), color);
-        }
-
-        /// <summary>A hero walker's cell on the walker box (<see cref="WalkerLook.HeroCell"/>).</summary>
-        public static Box HeroWalkerCell(Box box) => WalkerLook.HeroCell(box);
-
         public static void Walker(IPainter p, Box box, Family family, Rgba tint)
         {
             p.Mark(ShapeLibrary.SilhouetteId(family));

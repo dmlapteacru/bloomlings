@@ -353,12 +353,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   2026-10-11); Blossom, Fireflies, Bubbles, Pushers, Fireworks, Head Bonk (2026-11-04) and Confetti Parade are board cosmetics bought once for Petals from L40 on the Store's
   Animations tab (`ClearingService`; Remote Config `economy.price.clearing`, the save's `clear.<name>` and
   `cosmetics.equipped.board.clearing`), and a chosen one plays on every level. The rules' clear stays at each trip's
-  end; `LevelAnimator` and `TimelinePlayer` keep the same schedule. Settings' «Walkers» (`settings.walkers`: classic, the
-  default; creatures with arms and legs; heroes — the owner's experiment of 2026-11-04, beyond constitution VII) picks the
-  walker figures (`WalkerLook`, `ClearHands`, `AsideSpots`): creatures and heroes keep one size (5 % of the board), walk two lanes
-  (`TrailLanes`, never over cubes), take the cube into their hands, carry it a little and, in Munchers, eat it in three slow
-  bites on the way home; heroes glow in the target cube's colour (the owner, 2026-11-04); the act after the clear is
-  `ClearStyles.Linger`.
+  end; `LevelAnimator` and `TimelinePlayer` keep the same schedule. The walkers are the classic ones only (the owner,
+  2026-12-19: «оставляем классик», Settings' «Walkers» with its Creatures and Heroes of 2026-11-04 removed, their code and
+  preview mocks too; an older save's `settings.walkers` is read and ignored): Head Bonk alone takes the cube into the
+  walker's hands (`ClearHands`), and the act after the clear is `ClearStyles.Linger` (`ClearStyles.Use`, 1.0 s for Bonk,
+  else 0.6 s).
 - The clearing sounds and haptics (spec 005 FR-042, 2026-10-07; recipe in `contracts/look.md` §6.16): each style plays
   its act's soft textures at the moments its look draws them and its collect with each tile's clear, a pod's collects
   climbing a ladder of ten C-major-pentatonic notes (`ClearSounds`, `ClearLadder`; all synthesized by `ToneSynth.Clear`,

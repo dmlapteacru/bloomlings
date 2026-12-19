@@ -85,8 +85,8 @@ namespace Bloomlings.Playtest.Design
 
         private static void DrawEffects(IPainter p, IReadOnlyList<FxItem> items, FxLayer layer, float ox, float oy, float cell, bool icons, bool symbols, bool heroWalkers)
         {
-            // The lifted and carried cubes, the held cubes' effects and the hands over them come after everything else of the layer
-            // (FxItem.Lifted; none in the game's classic look but Bonk's), so no other walker hides them.
+            // A held cube and its effects (FxItem.Lifted: Head Bonk's act) come after everything else of the layer, so no other
+            // walker hides them.
             string? marked = null;
             for (int pass = 0; pass < 2; pass++)
             foreach (FxItem item in items)
@@ -123,13 +123,13 @@ namespace Bloomlings.Playtest.Design
                 switch (item.Kind)
                 {
                     case FxKind.Character:
-                        if (item.Material >= 0) Visuals.Walker(p, box, RoundMaterial.All[item.Material], item.Pose, item.Facing);
+                        if (item.Material >= 0) Visuals.Walker(p, box, RoundMaterial.All[item.Material]);
                         else if(icons)Visuals.Hero(p,box.Inset(-box.Width*.25f),Visuals.FamilyOf(item.Variant));
                         else if (heroWalkers) Visuals.Walker(p, box, Visuals.FamilyOf(item.Variant), Visuals.ColorOf(item.Variant));
                         else Visuals.Character(p, box, item.Variant, item.Mood);
                         break;
                     case FxKind.Tile:
-                        if (item.Material >= 0 && (item.Lifted || !WalkerLook.Current.IsDefault)) BoardCubeAt(p, x, y, w, RoundMaterial.All[item.Material], symbols);
+                        if (item.Material >= 0 && item.Lifted) BoardCubeAt(p, x, y, w, RoundMaterial.All[item.Material], symbols);
                         else if (item.Material >= 0) Kit.MaterialTile(p, box, RoundMaterial.All[item.Material], RoundLook.CubeStyle, symbols);
                         else Kit.CandyTile(p, box, item.Variant, icons ? TileStyle.MosaicIcon : TileStyle.Mosaic);
                         break;
@@ -174,8 +174,8 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        // The walker mock's looks (WalkerLook): a held or carried cube is the board's own cube picture, w px wide, placed as the
-        // board places a cube in its cell when (x, y) is that cell's middle (its row's middle; the picture from the row's top).
+        // A held cube (Head Bonk's act) is the board's own cube picture, w px wide, placed as the board places a cube in its cell
+        // when (x, y) is that cell's middle (its row's middle; the picture from the row's top).
         private static void BoardCubeAt(IPainter p, float x, float y, float w, RoundMaterial material, bool symbols)
         {
             BoardCubeLook look = BoardCubeLook.Default;

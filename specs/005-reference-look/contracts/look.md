@@ -1549,28 +1549,15 @@ turns by its negative; the SDF circles and rounded boxes are drawn ×`ShapeRaste
 (character, tile, ellipse, ring, rounded box or its outline, shape), its center, size, squash, turn, alpha, color and
 layer: `Board` over the tiles, `Over` above the tray and slots (the flights into the slot). Tokens and slots only.
 
-*The walkers in Settings and Head Bonk (the owner, 2026-11-04; spec 006 FR-048 as amended, FR-038):* `WalkerLook.Use(kind,
-style)` picks the walkers' look (`settings.walkers`: Classic = `WalkerLook.Default`, today's look exactly; Creatures =
-`GameCreatures`; Heroes = `GameHeroes`) and the act's linger (`ClearStyles.Linger`: `HandsLinger` 1.0 s for an "in hands"
-act — Munchers with Creatures or Heroes, and Head Bonk with every kind — else `LiveLinger` 0.6 s). A posed walker item
-carries `FxItem.Pose` (the creature's run frame, `PoseSide`, `PoseFront`, `PoseHold`, `PoseHands`) and `Facing`; the hosts
-draw it as `UiRaster.Creature` (`WalkerLook.CreatureBox`, mirrored for the left from the side) or the V2 hero
-(`WalkerLook.HeroCell`; `PoseHands` = his hands clipped to `RoundLook.HeroHands` discs). Items with `FxItem.Lifted` (a held,
-lifted or carried cube, its effects, the hands over it) are drawn after the layer's other items, and a lifted cube (or any
-round cube while the walkers are not Classic) is the board's own cube picture placed as in its cell. *The Trails (the owner,
-later on 2026-11-04; `WalkerLook.Trails`, the game's Creatures and Heroes):* 5% of the board, heroes 1.15× the walker; a walking
-figure squashed to `TrailSquash` 0.8 and leaning `TrailLean` 7°; lanes `TrailLane` 0.45 walker boxes right of the way going
-out and left coming home, each segment's side only where `TrailLanes.Flags` finds open ground (measured once a walker by each
-host, `ClearWalk.WithLanes`; eased over a cell at segment changes and to the centre near the entry and the cube); a pod's
-line spread to `TrailGap` 1.15 walker boxes by a later, quicker set-off (at most a third of the way). Munchers: the act after
-the clear is `TrailsLinger` 0.25 s (the cube hops into the hands); on the way home it carries the cube for `TrailCarrySeconds`
-0.45 s or `TrailCarryCells` 1.75 cells (the longer, at most half the way), then three bites at `TrailBites` 0.12, 0.5, 0.88 of
-the eating, which ends at `TrailEatEnd` 0.9 of the way home, each bite `TrailBiteShare` 0.08 long, crumbs where it is taken;
-the held cube is `max(1 cell, HeldShare × walker)`, carried on the head when bigger than the hands can hold. The heroes'
-colour cue (`HeroCue.Glow`): two silhouettes in the cube's colour behind the hero, scaled up from `GlowPivot` 0.55 of his
-cell by `GlowScales` (inner at least +0.1 and 2.5 px at his sides, alpha 0.9; outer +0.1 more, alpha 0.35); Unity draws the
-silhouettes with the built-in "GUI/Text Shader" (the picture's alpha in a flat colour). Head Bonk: the jump into the hands
-(0.2; over the head for the flat walkers), then the toss (0.1 of the gag), the bonk (0.6) and the shards and stars.
+*Head Bonk (the owner, 2026-11-04; spec 005 FR-038):* `ClearStyles.Use(style)` sets the act's linger (`ClearStyles.Linger`:
+`HandsLinger` 1.0 s for Head Bonk, else `LiveLinger` 0.6 s). On a round level Bonk's walker stops `ClearLook.StopCells` (0.9
+cells, at most a third of its size) before its cube; the cube jumps into its hands over its head (`JumpEnd` 0.2 of the act,
+growing to `HeldShare` 0.65 of the walker), then the toss (0.1 of the toss), the bonk (0.6) and the shards and stars, a hop at
+`TossEnd` 0.92 and home. Items with `FxItem.Lifted` (the held cube and its effects) are drawn after the layer's other items,
+the held cube as the board's own cube picture placed as in its cell. *Removed by the owner on 2026-12-19:* the walkers'
+choice in Settings (`settings.walkers`, Classic, Creatures, Heroes of 2026-11-04), the Creatures and Heroes walkers, their
+Trails and Munchers' "in hands" and aside acts, the walker mocks of 2026-11-03 and 2026-11-04 and their preview tools; Classic
+is the only walker.
 
 Timing (`ClearStyles`): every trip takes `TripSeconds(n) = 1.1 n / WalkSpeedUp + 1.4 / ActSpeedUp` s for a tile `n`
 cells from its arch: `WalkSpeedUp` = 10, Colony Flow's ants' walk of about 9 cells a second (the owner's video of

@@ -134,6 +134,27 @@ namespace Bloomlings.Client.Tests
             Assert.That(SaveSerializer.Read(document).Settings.Speed2x, Is.True, "an older save with the switch still loads");
         }
 
+        /// <summary>
+        /// The walkers' choice in Settings (Classic, Creatures, Heroes; the owner, 2026-11-04) went with the Creatures and Heroes on
+        /// 2026-12-19: a save no longer writes it, and an older save that chose Creatures or Heroes loads as before (Classic).
+        /// </summary>
+        [Test]
+        public void TheRemovedWalkersChoice_IsNoLongerWritten_ButOlderSavesStillLoad()
+        {
+            PlayerSave save = PlayerSave.CreateNew("local", new DateTime(2026, 12, 19, 12, 0, 0, DateTimeKind.Utc));
+            save.Settings.Symbols = true;
+            JObject document = SaveSerializer.ToJObject(save);
+            var settings = (JObject)document["settings"]!;
+            Assert.That(settings.ContainsKey("walkers"), Is.False, "the choice is gone");
+            foreach (string kind in new[] { "classic", "creatures", "heroes" })
+            {
+                settings["walkers"] = kind;
+                PlayerSave read = SaveSerializer.Read(document);
+                Assert.That(read.Settings.Symbols, Is.True, "an older save with " + kind + " still loads");
+                Assert.That(SaveSerializer.ToJObject(read)["settings"]!.Value<JObject>()!.ContainsKey("walkers"), Is.False, "and is written without it");
+            }
+        }
+
         [Test]
         public void AtomicWrite_SurvivesACrashBetweenTempWriteAndRename()
         {

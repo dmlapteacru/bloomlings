@@ -57,7 +57,6 @@ namespace Bloomlings.Playtest.Design
             Picture = picture;
             Play = new RoundPlay(level);
             Style = app.Meta.Clearing.StyleFor(Level);
-            ApplyWalkers();
             _podKeys = new string[level.Pods.Count];
             _revealReal = new float[level.Pods.Count];
             PodBoxes = new Box?[level.Pods.Count];
@@ -98,17 +97,11 @@ namespace Bloomlings.Playtest.Design
             set
             {
                 _style = value;
-                ApplyWalkers();
+                ClearStyles.Use(value);
             }
         }
 
         private ClearStyle _style;
-
-        /// <summary>
-        /// Draws the walkers the player chose in Settings (<c>settings.walkers</c>, <see cref="WalkerLook.Use(WalkerKind, ClearStyle)"/>)
-        /// with this level's style; again when the choice changes during the level.
-        /// </summary>
-        public void ApplyWalkers() => WalkerLook.Use(WalkerKinds.Parse(_app.Meta.Save.Settings.Walkers), _style);
 
         public PlaytestMeta Meta => _app.Meta;
 

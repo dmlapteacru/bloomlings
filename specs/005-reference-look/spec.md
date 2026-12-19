@@ -1464,12 +1464,12 @@ inventory.
   - **Fireworks**: the tile swells white and pops, its sparkles flying in arcs to the slot.
   - **Confetti Parade**: the tile squashes and stretches and pops into confetti and a ring.
   - **Head Bonk** *(the owner's paid style of 2026-11-04, `clear.bonk`)*: the Bloomling takes the tile into its hands, where it
-    grows (over its head for the flat family walkers, which have no hands), tosses it up spinning; it bonks on the walker's
+    grows (over its head: the flat family walkers have no hands), tosses it up spinning; it bonks on the walker's
     head and shatters, the walker squashed by the knock, stars circling. Bought once for Petals from L40 like the other bought
     styles (`economy.price.clearing`, 3500; its card alone in the middle of its row, the wide Parade under it), with its
     live preview, its sounds (`BonkCrack` collect, `BonkToss`, `BonkHit`, synthesized by `ToneSynth`) and its haptic. Its
-    act after the rules' clear lasts `WalkerLook.HandsLinger` (1.0 s, `ClearStyles.Linger`; presentation only, the rules'
-    clear and every outcome stay). It plays with every walker kind of Settings (spec 006 FR-048 as amended).
+    act after the rules' clear lasts `ClearStyles.HandsLinger` (1.0 s, `ClearStyles.Linger`; presentation only, the rules'
+    clear and every outcome stay).
 
   Blossom and Munchers MUST play by level (Blossom on Levels 1–10 and odd levels, Munchers on even levels from 12)
   while the player has chosen no bought style. A chosen bought style MUST play on every level. The Store MUST show an

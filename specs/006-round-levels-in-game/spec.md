@@ -332,6 +332,9 @@ owner sees the same behaviour as in the playtest app.
 - **FR-048**: The walking Bloomlings of every clearing style MUST show the hero of the material's family (each of the 24
   colours belongs to one of the 4 heroes), tinted in that material's colour. The same holds in the Store's clearing
   previews.
+  *Changed by the owner on 2026-12-19 («оставляем классик, остальные два варианта удаляем»):* the walkers MUST be the look
+  above only (Classic); the choice in Settings, the Creatures and the Heroes below are removed, and an older save's
+  `settings.walkers` is read and ignored. The amendments of 2026-11-04 are kept here as history:
   *Amended by the owner on 2026-11-04 (Settings «Ходоки», `settings.walkers`):* the player MUST be able to choose the walkers in
   Settings: **Classic** (default, and for saves without the key; the look above, byte-identical), **Creatures** (a drawn
   creature of the material's family with arms and legs, `UiRaster.Creature`: leaf, flower, drop or acorn shaded off its

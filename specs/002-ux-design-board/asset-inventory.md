@@ -28,7 +28,7 @@ How to read the columns:
 |---|---|---|---|
 | Brand | 3 | 1 | 4 |
 | Backgrounds | 18 | 0 | 18 |
-| Bloomling characters | 22 | 10 | 32 |
+| Bloomling characters | 22 | 8 | 30 |
 | Variant symbols | 32 | 4 | 36 |
 | Board tiles and overlays | 38 | 8 | 46 |
 | Specials | 7 | 0 | 7 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **365** | **233** | **598** |
+| **All** | **365** | **231** | **596** |
 
 ## Brand
 
@@ -115,8 +115,6 @@ the fallback when a picture is missing.
 | `char.hero3d.motion.bloom` | 3D hero in motion: Bloom (the owner's animated hero as pre-rendered flat frames, 24/s; spec 005 FR-028) | 2, 3, 15, 16 | Home (around the lotus fountain, a tap makes it react); win and milestone (the level's main family) | idle loop (4 s, breathing and sway); reaction (2 s, from and back to the idle's first pose, cross-fading when tapped mid-loop); outfit layers | Large | no | Launch | `HeroMotion/bloom-idle-NN.png` and `bloom-react-NN.png` (tools/heroanim), decoded when first drawn; while they are missing, the still hero `3d/bloom.png` (Home) or `3d/bloom-cheer.png` (win) |
 | `char.hero3d.motion.drop` | 3D hero in motion: Drop (the owner's animated hero as pre-rendered flat frames, 24/s; spec 005 FR-028) | 2, 3, 15, 16 | Home (around the lotus fountain, a tap makes it react); win and milestone (the level's main family) | idle loop (4 s, breathing and sway); reaction (2 s, from and back to the idle's first pose, cross-fading when tapped mid-loop); outfit layers | Large | no | Launch | `HeroMotion/drop-idle-NN.png` and `drop-react-NN.png` (tools/heroanim), decoded when first drawn; while they are missing, the still hero `3d/drop.png` (Home) or `3d/drop-cheer.png` (win) |
 | `char.hero3d.motion.twig` | 3D hero in motion: Twig (the owner's animated hero as pre-rendered flat frames, 24/s; spec 005 FR-028) | 2, 3, 15, 16 | Home (around the lotus fountain, a tap makes it react); win and milestone (the level's main family) | idle loop (4 s, breathing and sway); reaction (2 s, from and back to the idle's first pose, cross-fading when tapped mid-loop); outfit layers | Large | no | Launch | `HeroMotion/twig-idle-NN.png` and `twig-react-NN.png` (tools/heroanim), decoded when first drawn; while they are missing, the still hero `3d/twig.png` (Home) or `3d/twig-cheer.png` (win) |
-| `char.walker.creature` | Round walker as a drawn creature with arms and legs (Settings «Ходоки»: Creatures; the owner, 2026-11-04) | 7 | Round levels while Creatures is chosen in Settings | an 8-frame side run; standing from the side and facing; holding a cube before its belly with its hands over it | Small | yes | Later | UiRaster.Creature: the family's body (leaf with veins, five-petal flower, drop, acorn with its cap) in its cube's colour shaded off it, lit with a gloss spot, a dark outline, eyes, stick arms with round hands and stick legs with feet |
-| `char.walker.hero` | Round walker as the real modular V2 hero (Settings «Ходоки»: Heroes; the owner's experiment of 2026-11-04, beyond constitution VII's mechanic-figure rule) | 7 | Round levels while Heroes is chosen in Settings | a faked walk (a hop each step, stretched in the air, squashed on landing, leaning); holding a cube before his belly, his hands drawn again over it | Small | yes | Later | the owner's V2 frames of the cube's family (stock), WalkerLook.HeroCell on the walker box, his hands clipped to RoundLook.HeroHands discs |
 
 ## Variant symbols
 
@@ -706,7 +704,7 @@ size and inputs give the same pixels. Painted 9-slice art may replace them (spec
 | `fx.clear.pushers` | Clearing style Pushers (bought) | 7, 17 | Board (when chosen); the Store's preview | walk; step behind the tile; push it home tumbling a cell at a time; it hops from the arch into the slot | Medium | yes | Later | the tile turns a quarter and lifts a little on each cell, landing with a squash, its shadow under it; the walker leans in behind |
 | `fx.clear.fireworks` | Clearing style Fireworks (bought) | 7, 17 | Board (when chosen); the Store's preview | walk; the tile swells white; it pops; four sparkles arc to the slot | Medium | yes | Later | a white flash and a ring of dots, then sparkles (fx.sparkle) with a colored glow on arcs to the slot |
 | `fx.clear.parade` | Clearing style Confetti Parade (bought) | 7, 17 | Board (when chosen); the Store's preview | small walkers with a dot trail; two hops on the tile; squash and stretch; a pop into confetti and a ring | Medium | yes | Later | ten rotating confetti strips (gold, the variant color, pink) with a white edge and a white ring |
-| `fx.clear.bonk` | Clearing style Head Bonk (bought; the owner's of 2026-11-04) | 7, 17 | Board (when chosen); the Store's preview | walk; the tile jumps into its hands (over its head for the flat walkers) and grows; a toss, spinning; it bonks on its head and shatters; stars circle; home | Medium | yes | Later | the held tile as the board's own cube, six spinning shards falling, three gold sparkle stars circling the head, the walker squashed by the knock |
+| `fx.clear.bonk` | Clearing style Head Bonk (bought; the owner's of 2026-11-04) | 7, 17 | Board (when chosen); the Store's preview | walk; the tile jumps into its hands (over its head) and grows; a toss, spinning; it bonks on its head and shatters; stars circle; home | Medium | yes | Later | the held tile as the board's own cube, six spinning shards falling, three gold sparkle stars circling the head, the walker squashed by the knock |
 
 ## Typography
 

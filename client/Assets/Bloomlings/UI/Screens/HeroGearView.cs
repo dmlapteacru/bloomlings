@@ -44,16 +44,6 @@ namespace Bloomlings.Client.UI.Screens
             _part.sprite = Picture(Frame.Name);
             Place(Cell);
         }
-        /// <summary>
-        /// Draws the hero as one flat silhouette in <paramref name="color"/> with <paramref name="material"/> (a shader that keeps
-        /// only the picture's alpha, the round heroes' colour glow; the owner, 2026-11-04).
-        /// </summary>
-        public void Silhouette(Material material, Color color)
-        {
-            _part.material = material;
-            _part.color = color;
-        }
-
         private HeroFrame Frame => StockHeroArt.Of(_family, _towardLotus);
         public void Tick(HeroPose pose) => Place(StockHeroArt.PoseCell(Cell, pose, _family));
         private void Place(Box cell)

@@ -227,7 +227,7 @@ namespace Bloomlings.Client.Services.Feedback
                     break;
                 case ClearStyle.Bonk:
                     // The toss as the cube leaves its hands, and the knock on its head: 0.1 and 0.6 of the gag, which runs from 0.2 to
-                    // 0.92 of the act (WalkerLook.JumpEnd, GagEnd; ClearLook's Toss). Literal here: the tester links this file alone.
+                    // 0.92 of the act (ClearLook.JumpEnd, TossEnd; ClearLook's Toss). Literal here: the tester links this file alone.
                     window.Add(act + (0.272f * actShare), ClearSound.BonkToss, variation);
                     window.Add(act + (0.632f * actShare), ClearSound.BonkHit, variation);
                     break;

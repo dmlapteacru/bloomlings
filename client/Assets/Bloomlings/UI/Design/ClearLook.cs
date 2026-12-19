@@ -20,11 +20,8 @@ namespace Bloomlings.Client.UI.Design
         }
 
         private ClearWalk(IReadOnlyList<(float X, float Y)> points, VariantId variant, float start, float arrival, Box? seat, int material, float arriveAt, float clearAt, float doneAt,
-            float liveScale = 1f, float asideX = float.NaN, float asideY = float.NaN, IReadOnlyList<byte>? lanes = null)
+            float liveScale = 1f)
         {
-            Lanes = lanes;
-            AsideX = asideX;
-            AsideY = asideY;
             LiveScale = liveScale;
             Points = points;
             Variant = variant;
@@ -47,34 +44,9 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static ClearWalk Live(IReadOnlyList<(float X, float Y)> points, int material, VariantId variant, float start, float arrive, float clear, float done, Box? seat,
             float cubesAcross = ClearStyles.BigCubesAcross) =>
-            new ClearWalk(points, variant, start, clear - start, seat, material, arrive, clear, done, WalkerLook.Current.WalkerCubes(cubesAcross) / ClearLook.WalkerSize);
+            new ClearWalk(points, variant, start, clear - start, seat, material, arrive, clear, done, ClearStyles.WalkerCubes(cubesAcross) / ClearLook.WalkerSize);
 
         public IReadOnlyList<(float X, float Y)> Points { get; }
-
-        /// <summary>
-        /// Where a live walker steps aside to eat its cube (<see cref="WalkerLook.AsideMunch"/>, <see cref="AsideSpots"/>), a point
-        /// of its way's kind (cell units); NaN for none (it eats where it stands).
-        /// </summary>
-        public float AsideX { get; }
-
-        /// <inheritdoc cref="AsideX"/>
-        public float AsideY { get; }
-
-        public bool HasAside => !float.IsNaN(AsideX) && !float.IsNaN(AsideY);
-
-        /// <summary>This walk stepping aside to <paramref name="spot"/> (null: none).</summary>
-        public ClearWalk WithAside((float X, float Y)? spot) =>
-            new ClearWalk(Points, Variant, Start, Arrival, Seat, Material, ArriveAt, ClearAt, DoneAt, LiveScale, spot?.X ?? float.NaN, spot?.Y ?? float.NaN, Lanes);
-
-        /// <summary>
-        /// Which side of each of its way's segments is free for a lane (<see cref="TrailLanes.Flags"/>: 1 right, 2 left), for the
-        /// Trails walkers (<see cref="WalkerLook.Trails"/>); null: both sides (the mocks).
-        /// </summary>
-        public IReadOnlyList<byte>? Lanes { get; }
-
-        /// <summary>This walk with its lanes' free sides (<see cref="Lanes"/>).</summary>
-        public ClearWalk WithLanes(IReadOnlyList<byte>? lanes) =>
-            new ClearWalk(Points, Variant, Start, Arrival, Seat, Material, ArriveAt, ClearAt, DoneAt, LiveScale, AsideX, AsideY, lanes);
 
         public VariantId Variant { get; }
 
@@ -199,29 +171,15 @@ namespace Bloomlings.Client.UI.Design
             list.Material = walk.Material;
             _pop = walk.IsLive ? walk.LiveScale * spot.GateSize : 1f;
             _liveAct = walk.IsLive;
-            _look = walk.IsLive ? WalkerLook.Current : WalkerLook.Default;
-            _creature = !_look.IsDefault && _look.DrawsCreature(walk.Material);
-            _hero = !_look.IsDefault && _look.Heroes && walk.Material >= 0;
-            _runFrame = spot.Walking ? WalkerLook.RunFrame(spot.Hops / HopsPerCell) : WalkerLook.RunFrames;
             _facing = spot.DirX < -0.1f ? -1 : spot.DirX > 0.1f ? 1 : spot.Leg == Leg.Back ? -1 : 1;
             bool gate = walk.IsLive && spot.GateAlpha < 1f;
             if (gate)
             {
                 list.PushAlpha(spot.GateAlpha);
             }
-            if (walk.IsLive && _look.Trails && !_look.UsesHands(style) && (spot.Leg == Leg.Out || spot.Leg == Leg.Back))
+            if (walk.IsLive && style == ClearStyle.Bonk)
             {
-                // The Trails walkers keep to their lane on the way out and home, whatever the style.
-                float walkerCells = WalkerSize * (_pop > 0f ? _pop : 1f);
-                bool outward = spot.Leg == Leg.Out;
-                (float ox, float oy) = LaneOffset(walk, outward ? spot.U : 1f - spot.U, outward ? 1f : -1f, walkerCells);
-                spot.X += ox;
-                spot.Y += oy;
-            }
-
-            if (walk.IsLive && _look.UsesHands(style))
-            {
-                Hands(list, style, walk, spot, now);
+                BonkLive(list, walk, spot);
                 if (gate)
                 {
                     list.Pop();
@@ -283,41 +241,12 @@ namespace Bloomlings.Client.UI.Design
         {
             _pop = 1f;
             _liveAct = false;
-            _look = WalkerLook.Default;
-            _creature = false;
-            _hero = false;
-            _pose = -1;
             list.Lifted = false;
             list.Material = -1;
-            list.Pose = -1;
-            list.Facing = 1;
             list.Layer = FxLayer.Board;
         }
 
-        // The look of the walker being drawn (WalkerLook.Current for a round level's, else the default), whether it is the drawn
-        // creature, its run frame (WalkerLook.RunFrames standing) and which way it faces.
-        [ThreadStatic]
-        private static WalkerLook? _lookField;
-
-        private static WalkerLook _look
-        {
-            get => _lookField ?? WalkerLook.Default;
-            set => _lookField = value;
-        }
-
-        [ThreadStatic]
-        private static bool _creature;
-
-        // The walker being drawn is a real hero (WalkerLook.Heroes), and a pose the hands act sets for its figure (-1: the run's).
-        [ThreadStatic]
-        private static bool _hero;
-
-        [ThreadStatic]
-        private static int _pose;
-
-        [ThreadStatic]
-        private static int _runFrame;
-
+        // Which way the walker being drawn faces (1 right, −1 left): its cube's turn in Bonk's act follows it.
         [ThreadStatic]
         private static int _facing;
 
@@ -374,9 +303,9 @@ namespace Bloomlings.Client.UI.Design
 
             list.Slot = SlotOf(style);
             list.Layer = FxLayer.Board;
-            if (fade.Material >= 0 && WalkerLook.Current.UsesHands(style))
+            if (fade.Material >= 0 && style == ClearStyle.Bonk)
             {
-                // The "in hands" looks play the style at the walker's hands, not at the cell: only the slot's ring.
+                // A round level's Bonk plays at the walker's hands, not at the cell: only the slot's ring.
                 if (fade.Seat.HasValue)
                 {
                     Landed(list, fade.Seat.Value, t);
@@ -496,12 +425,6 @@ namespace Bloomlings.Client.UI.Design
         // Munchers: it climbs onto the tile, eats it from the top in three bites, and waddles home full.
         private static void Munchers(FxList list, in ClearWalk walk, Spot spot)
         {
-            if (walk.IsLive && _look.Carry)
-            {
-                Carry(list, walk, spot);
-                return;
-            }
-
             float swing = Swing(spot);
             switch (spot.Leg)
             {
@@ -830,138 +753,17 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        // Munchers carrying (WalkerLook.Carry, round levels): it stops at its cube, the cube pops up onto its head (gone from
-        // the board as it lifts), and it runs home with it along its way; the rules' clear and every time stay.
-        private static void Carry(FxList list, in ClearWalk walk, Spot spot)
-        {
-            float walker = WalkerSize * (_pop > 0f ? _pop : 1f);
-            int segments = Math.Max(1, walk.Points.Count - 1);
-            float stop = Math.Min(WalkerLook.CarryStopCells, walker / 3f);
-            float end = Math.Max(0f, 1f - (stop / segments));
-            // The cube keeps at least its size on the board (a column wide, the board's own cube picture), and grows to a size that
-            // reads on small cubes (WalkerLook.CarriedMin of the walker); it never shrinks.
-            float carried = Math.Max(1f, WalkerLook.CarriedMin * walker);
-            Box tile = Box.FromCenter(walk.Target.X, walk.Target.Y, 1f, 1f);
-            switch (spot.Leg)
-            {
-                case Leg.Out:
-                {
-                    (float x, float y) = Along(walk.Points, spot.U * end);
-                    spot.X = x;
-                    spot.Y = y;
-                    Walking(list, walk, spot, WalkerSize);
-                    return;
-                }
-
-                case Leg.Act:
-                {
-                    float u = spot.U;
-                    (float x, float y) = Along(walk.Points, end);
-                    float grab = Clamp01(u / WalkerLook.GrabEnd);
-                    float lift = Smooth((u - WalkerLook.GrabEnd) / (WalkerLook.LiftEnd - WalkerLook.GrabEnd));
-                    float lean = (float)Math.Sin(grab * Math.PI) * 12f * _facing;
-                    float catchSquash = u > WalkerLook.LiftEnd ? (float)Math.Sin(Clamp01((u - WalkerLook.LiftEnd) / 0.16f) * Math.PI) * 0.1f : 0f;
-                    if (u > 0.82f)
-                    {
-                        // It turns for home with its cube.
-                        float home = -Toward(walk.Points, walk.Points.Count - 2).X;
-                        _facing = home > 0.1f ? 1 : home < -0.1f ? -1 : -_facing;
-                    }
-
-                    _runFrame = WalkerLook.RunFrames;
-                    (float hx, float hy) = Head(x, y, walker, 0f);
-                    if (lift <= 0f)
-                    {
-                        // The grab: the cube wiggles in its cell, under the walker.
-                        float wiggle = (float)Math.Sin(grab * Math.PI * 3f) * 7f * (1f - grab);
-                        list.PushTurn(wiggle, tile.CenterX, tile.CenterY);
-                        list.Tile(tile, walk.Variant);
-                        list.Pop();
-                        Body(list, x, y, WalkerSize, 0f, lean, 1f, 1f, 1f, walk.Variant);
-                        return;
-                    }
-
-                    Body(list, x, y, WalkerSize, 0f, lean * (1f - lift), 1f + catchSquash, 1f - catchSquash, 1f, walk.Variant);
-
-                    // A puff where the cube was.
-                    float puff = Clamp01(lift * 1.6f);
-                    if (puff < 1f)
-                    {
-                        list.Ring(tile.CenterX, tile.CenterY, 0.35f + (0.45f * puff), 0.09f * (1f - puff), Rgba.White.WithAlpha(0.85f * (1f - puff)));
-                    }
-
-                    // The cube flies in an arc onto the head, spinning a quarter turn and swelling a little on the way.
-                    float cx = Lerp(tile.CenterX, hx, lift);
-                    float cy = Lerp(tile.CenterY, hy - (catchSquash * walker * 0.3f), lift) - ((float)Math.Sin(lift * Math.PI) * walker * 0.55f);
-                    float side = Lerp(tile.Width, carried, lift) * (1f + (0.18f * (float)Math.Sin(lift * Math.PI)));
-                    list.PushTurn(90f * lift * _facing, cx, cy);
-                    list.Lifted = true;
-                    list.Tile(Box.FromCenter(cx, cy, side, side), walk.Variant);
-                    list.Lifted = false;
-                    list.Pop();
-                    return;
-                }
-
-                default:
-                {
-                    // Home with the cube on its head, bobbing with its step.
-                    (float x, float y) = Along(walk.Points, (1f - spot.U) * end);
-                    spot.X = x;
-                    spot.Y = y;
-                    float swing = Swing(spot);
-                    float hop = _creature ? 0f : Math.Abs(swing) * 0.085f;
-                    Walking(list, walk, spot, WalkerSize);
-                    float bob = _creature ? (float)Math.Abs(Math.Sin(_runFrame * Math.PI * 2.0 / WalkerLook.RunFrames)) * 0.035f * walker : 0f;
-                    (float hx, float hy) = Head(x, y, walker, (hop * walker / WalkerSize) + bob);
-                    list.PushTurn(_creature ? 0f : swing * 7f, hx, hy);
-                    list.Lifted = true;
-                    list.Tile(Box.FromCenter(hx, hy, carried, carried), walk.Variant);
-                    list.Lifted = false;
-                    list.Pop();
-                    return;
-                }
-            }
-
-            // Where the carried cube sits: on the walker's head, a little behind it.
-            (float X, float Y) Head(float x, float y, float size, float up)
-            {
-                float top = y - (size * (_creature ? 0.52f : 0.5f)) - up;
-                // The cube's body reaches this far below its centre (the board cube's top and front under its row's middle), so its
-                // bottom rests a little into the head.
-                BoardCubeLook cube = BoardCubeLook.Default;
-                float below = cube.TopShare + cube.FrontShare - (cube.RowShare / 2f);
-                return (x - (_facing * size * (_creature ? 0.08f : 0.03f)), top + (size * WalkerLook.CarriedSink) - (carried * below));
-            }
-        }
-
         // ---- The pieces ----
 
         private static void Walking(FxList list, in ClearWalk walk, Spot spot, float size, float waddle = 7f, float hopHeight = 0.085f)
         {
             float swing = Swing(spot);
-            float narrow = _look.Trails && spot.Walking ? WalkerLook.TrailSquash : 1f;
-            float into = _look.Trails && spot.Walking ? WalkerLook.TrailLean * _facing : 0f;
-            if (_hero)
-            {
-                // A real hero has no run cycle: a hop each step, stretched in the air and squashed on landing, leaning into it.
-                float air = spot.Walking ? Math.Abs(swing) : 0f;
-                float stretch = spot.Walking ? 0.07f * ((2f * air) - 1f) : 0f;
-                Body(list, spot.X, spot.Y, size, air * hopHeight * 1.4f, (spot.Walking ? swing * 6f : 0f) + into, (1f - (stretch * 0.6f)) * narrow, 1f + stretch, 1f, walk.Variant);
-                return;
-            }
-
-            if (_look.Trails)
-            {
-                Body(list, spot.X, spot.Y, size, 0f, into, narrow, 1f, 1f, walk.Variant);
-                return;
-            }
-
-            float hop = spot.Walking && !_creature ? Math.Abs(swing) * hopHeight : 0f;
-            Body(list, spot.X, spot.Y, size, hop, spot.Walking && !_creature ? swing * waddle : 0f, 1f, 1f, 1f, walk.Variant);
+            float hop = spot.Walking ? Math.Abs(swing) * hopHeight : 0f;
+            Body(list, spot.X, spot.Y, size, hop, spot.Walking ? swing * waddle : 0f, 1f, 1f, 1f, walk.Variant);
         }
 
         /// <summary>A Bloomling standing at (x, y): its shadow, then its character, leaning and squashed about its feet.</summary>
-        private static void Body(FxList list, float x, float y, float size, float hop, float lean, float sx, float sy, float alpha, VariantId variant, bool shadow = true)
+        private static void Body(FxList list, float x, float y, float size, float hop, float lean, float sx, float sy, float alpha, VariantId variant)
         {
             if (alpha <= 0f || size <= 0f)
             {
@@ -972,21 +774,7 @@ namespace Bloomlings.Client.UI.Design
             list.PushAlpha(alpha);
             Box body = Box.FromCenter(x, y - (size * 0.1f) - hop, size, size);
             Box ground = Box.FromCenter(x, y - (size * 0.1f), size * sx * (1f - hop), size);
-            if (_look.IsDefault)
-            {
-                list.Shadow(ground);
-            }
-            else if (shadow)
-            {
-                // A contact shadow: a soft wide ellipse and a darker core right under the feet, on the board and the cubes alike.
-                float w = ground.Width * (_creature ? 0.62f : 0.72f) * (1f - (hop * 1.5f));
-                float cyShadow = ground.Bottom - (ground.Height * 0.06f);
-                list.Ellipse(Box.FromCenter(x, cyShadow, w, w * 0.3f), Rgba.Black.WithAlpha(_look.ShadowAlpha * 0.55f));
-                list.Ellipse(Box.FromCenter(x, cyShadow, w * 0.68f, w * 0.18f), Rgba.Black.WithAlpha(_look.ShadowAlpha * 0.6f));
-            }
-
-            list.Pose = _creature || _hero ? (_pose >= 0 ? _pose : _runFrame) : -1;
-            list.Facing = _creature && _facing < 0 ? -1 : 1;
+            list.Shadow(ground);
             list.PushTurn(lean, x, body.Bottom);
             list.PushSquash(sx, sy, x, body.Bottom);
             list.Character(body, variant);
@@ -1276,28 +1064,12 @@ namespace Bloomlings.Client.UI.Design
         // A live walk: out from its start to its arrival (setting off from a standstill), its act until the clear plus the
         // linger, back at its way out's pace, slowing down into the gate (ClearStyles.LiveLinger, LiveHomeAt, GateEaseShare);
         // it grows and fades in out of the arch and shrinks and fades into it (GateSeconds).
-        // When a live walker is seen to set off: its start, or in the Trails mock (WalkerLook.Trails) a little later where its
-        // figure is longer than the gap its pod's line leaves on the way (ClearStyles.LineGap at the walking pace), so it walks a
-        // little faster and the line spreads to WalkerLook.TrailGap walker boxes (at most a third later); it arrives on time.
-        private static float TrailStart(in ClearWalk walk)
-        {
-            if (!WalkerLook.Current.Trails)
-            {
-                return walk.Start;
-            }
-
-            float walker = walk.LiveScale * WalkerSize;
-            float gap = ClearStyles.LineGap / ClearStyles.PerCell;
-            float factor = Math.Max(1f, Math.Min(1.5f, WalkerLook.TrailGap * walker / Math.Max(0.01f, gap)));
-            return walk.Start + ((walk.ArriveAt - walk.Start) * (1f - (1f / factor)));
-        }
-
         private static Spot LocateLive(in ClearWalk walk, float now)
         {
             int segments = Math.Max(1, walk.Points.Count - 1);
             var spot = new Spot { GateSize = 1f, GateAlpha = 1f };
             float home = ClearStyles.LiveHomeAt(walk.Start, walk.ArriveAt, walk.ClearAt, walk.DoneAt);
-            float start = TrailStart(walk);
+            float start = walk.Start;
             (float X, float Y) at;
             if (now < start)
             {
