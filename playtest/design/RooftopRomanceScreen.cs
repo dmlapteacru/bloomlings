@@ -8,34 +8,74 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
 namespace Bloomlings.Playtest.Design
 {
+    /// <summary>What Rooftop Romance's page shows now (<see cref="RooftopRomanceSession.Stage"/>).</summary>
+    public enum RooftopStage
+    {
+        /// <summary>The terrace: building it, or done with Watch Again.</summary>
+        Terrace,
+
+        /// <summary>The finale's first five seconds: the piece placed, the bar filled, the interface fading, the zoom, the black.</summary>
+        Sequence,
+
+        /// <summary>The finale's video with its sound.</summary>
+        Video,
+
+        /// <summary>The grand chest over the blurred last frame: closed, opening, or open with its rewards and Collect.</summary>
+        Chest,
+
+        /// <summary>After Collect: the chest screen fading back to the done terrace.</summary>
+        Back,
+
+        /// <summary>Watch Again: the black, the video, then back to the terrace.</summary>
+        Watch,
+    }
+
     /// <summary>
     /// Rooftop Romance's game (<see cref="RooftopRomanceGame"/>) with what its page needs beside it: when the last step was bought
     /// (its objects appear from then, and the purchase waits until they have), when a tap found too few hearts, when a chapter's
-    /// chest opened, and the bar's fill in motion. The progress and the hearts are kept in the app's data folder
+    /// chest opened, the bar's fill in motion, and the finale's moments (the owner's Makeover_Finale.md: the sequence from the last
+    /// purchase, the video, the chest's coming on, its opening, Collect, Watch Again). The state is kept in the app's data folder
     /// (<c>rooftop-romance.txt</c>; the owner's README: "keep an integer progress from 0 to 19; on loading show it at once, do not
-    /// play the sequence again").
+    /// play the sequence again"), a purchase counting only once it is written; a restart before the chest opened finds it closed,
+    /// after it the rewards with Collect.
     /// </summary>
     public sealed class RooftopRomanceSession
     {
         private const string FileName = "rooftop-romance.txt";
+
+        /// <summary>The finale video's sound (<c>playtest/audio/rooftop-finale.m4a</c>).</summary>
+        public const string TrackName = "rooftop-finale";
+
         private readonly string? _folder;
 
         public RooftopRomanceSession(string? folder)
         {
             _folder = folder;
-            string[]? lines = null;
+            string[]? lines = folder == null ? null : Read(Path.Combine(folder, FileName)) ?? Read(Path.Combine(folder, FileName + ".bak"));
+            Game = RooftopRomanceGame.Parse(lines);
+        }
+
+        /// <summary>A written state's lines, or null when the file is missing, unreadable or holds no progress (then the backup is read).</summary>
+        private static string[]? Read(string path)
+        {
             try
             {
-                if (folder != null && File.Exists(Path.Combine(folder, FileName)))
+                if (!File.Exists(path))
                 {
-                    lines = File.ReadAllLines(Path.Combine(folder, FileName));
+                    return null;
                 }
+
+                string[] lines = File.ReadAllLines(path);
+                return Array.Exists(lines, l => l.StartsWith("progress=", StringComparison.Ordinal)) ? lines : null;
             }
             catch (IOException)
             {
+                return null;
             }
-
-            Game = RooftopRomanceGame.Parse(lines);
+            catch (UnauthorizedAccessException)
+            {
+                return null;
+            }
         }
 
         public RooftopRomanceGame Game { get; private set; }
@@ -51,31 +91,6 @@ namespace Bloomlings.Playtest.Design
         public int TipChest { get; private set; } = -1;
 
         public float TipAt { get; private set; } = -1f;
-
-        /// <summary>The avatar tapped on the choice's card (−1 none yet).</summary>
-        public int Picked { get; set; } = -1;
-
-        /// <summary>When the avatar choice opens: after the surprise's objects land and the grand chest pops; at once when the page opens on a done terrace with none picked.</summary>
-        public float ChoiceAt => BoughtStep == RooftopPlan.LastStep && BoughtAt >= 0f
-            ? BoughtAt + RooftopRomanceLook.Seconds(RooftopPlan.LastStep) + ProgressMotion.Seconds + RooftopRomanceLook.ChoiceDelay
-            : -10f;
-
-        /// <summary>Whether the avatar choice shows at <paramref name="now"/>.</summary>
-        public bool Choosing(float now) => Game.ChoosesAvatar && now >= ChoiceAt;
-
-        /// <summary>Takes the picked avatar: the grand chest's, kept with the progress and shown on the profile.</summary>
-        public bool TakeAvatar(Bloomlings.Client.Meta.Profile.ProfileService profile)
-        {
-            if (Picked < 0 || Picked >= RooftopPlan.Avatars.Count || !Game.ChooseAvatar(RooftopPlan.Avatars[Picked]))
-            {
-                return false;
-            }
-
-            profile.Choose(Game.Avatar!);
-            Picked = -1;
-            Save();
-            return true;
-        }
 
         /// <summary>Opens chest <paramref name="chapter"/>'s tooltip (a tap on it).</summary>
         public void OpenTip(int chapter, float now)
@@ -118,7 +133,365 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Whether the purchase waits: the last step's objects are still appearing.</summary>
         public bool Busy(float now) => BoughtStep >= 0 && RooftopRomanceLook.Busy(BoughtStep, now - BoughtAt);
 
-        /// <summary>A tap on the button: the next step bought (unless the last is still appearing), or too few hearts noted.</summary>
+        // ---- The finale ----------------------------------------------------------------------------------------------------
+
+        /// <summary>No such moment (the finale's times may be negative: a chest found waiting is dated back to its part's start).</summary>
+        public const float Never = float.MinValue;
+
+        /// <summary>When the live finale began: the last step bought on this page (−1 when the page opened on a done terrace).</summary>
+        public float FinaleAt { get; private set; } = Never;
+
+        /// <summary>When the chest's part began: the video's end, its Skip, a missing video, or the page opened on a waiting chest.</summary>
+        public float ChestAt { get; private set; } = Never;
+
+        /// <summary>Whether the chest's part began from the video's natural end (its last frame then held) rather than the still.</summary>
+        public bool Ended { get; private set; }
+
+        /// <summary>When the chest was tapped open (−1 before; long ago when the page opened on an open chest).</summary>
+        public float OpenAt { get; private set; } = Never;
+
+        /// <summary>When Collect credited the chest (the chest screen fades back to the terrace from then).</summary>
+        public float CollectedAt { get; private set; } = Never;
+
+        /// <summary>When Collect last failed to write (−1 never): its retry takes the same key.</summary>
+        public float FailedAt { get; private set; } = Never;
+
+        /// <summary>Watch Again: its tap, and its video's end or Skip (−1 none).</summary>
+        public float WatchAt { get; private set; } = Never;
+
+        public float WatchEndAt { get; private set; } = Never;
+
+        /// <summary>Whether the video's sound plays.</summary>
+        public bool TrackOn { get; private set; }
+
+        /// <summary>The last video frame drawn (−1 none): shown again while the next one decodes.</summary>
+        public int ShownFrame { get; private set; } = -1;
+
+        /// <summary>When the frame shown last changed (a video stuck on one frame, or never showing one, counts as an error).</summary>
+        public float ShownFrameAt { get; private set; } = Never;
+
+        /// <summary>No frame ready yet at <paramref name="now"/>: the wait for the first one starts (a frame that never comes is an error).</summary>
+        public void Waiting(float now)
+        {
+            if (ShownFrameAt == Never)
+            {
+                ShownFrameAt = now;
+            }
+        }
+
+        /// <summary>A frame drawn at <paramref name="now"/>.</summary>
+        public void Shown(int frame, float now)
+        {
+            if (frame != ShownFrame)
+            {
+                ShownFrame = frame;
+                ShownFrameAt = now;
+            }
+        }
+
+        /// <summary>The seconds a video may show no new frame before it counts as broken (the owner's "a video error": the still then).</summary>
+        public const float StuckSeconds = 1.5f;
+
+        /// <summary>The reward's ledger checked against the terrace's record once, as both were loaded (never after a write that failed in this run).</summary>
+        private bool _reconciled;
+
+        // The page's time at the last tick (a pick's failed write is dated with it).
+        private float _clock;
+
+        /// <summary>The preview's switch for a missing video (the still with the heroes in its place).</summary>
+        public bool VideoMissing { get; set; }
+
+        /// <summary>The seconds into the live finale (−1 when none plays).</summary>
+        public float FinaleTime(float now) => FinaleAt > Never ? now - FinaleAt : -1f;
+
+        /// <summary>What the page shows at <paramref name="now"/>.</summary>
+        public RooftopStage Stage(float now)
+        {
+            if (WatchAt > Never)
+            {
+                return RooftopStage.Watch;
+            }
+
+            switch (Game.Finale)
+            {
+                case RooftopFinale.Closed:
+                case RooftopFinale.Opened:
+                    if (ChestAt == Never && FinaleAt > Never)
+                    {
+                        return now - FinaleAt < RooftopFinaleLook.VideoStart ? RooftopStage.Sequence : RooftopStage.Video;
+                    }
+
+                    return RooftopStage.Chest;
+                case RooftopFinale.Completed:
+                    return CollectedAt > Never && now - CollectedAt < RooftopFinaleLook.BackSeconds ? RooftopStage.Back : RooftopStage.Terrace;
+                default:
+                    return RooftopStage.Terrace;
+            }
+        }
+
+        /// <summary>
+        /// The seconds into the video now playing (the live finale's or Watch Again's), or −1 when none plays: its sound's position
+        /// while the sound plays (the frames follow it, so a slow frame never pulls them apart), else the page's clock.
+        /// </summary>
+        public float VideoTime(float now, ISoundOut? sound = null)
+        {
+            float clock;
+            if (WatchAt > Never)
+            {
+                if (WatchEndAt != Never)
+                {
+                    return -1f;
+                }
+
+                clock = now - WatchAt - RooftopFinaleLook.WatchVideo;
+            }
+            else if (Stage(now) == RooftopStage.Video)
+            {
+                clock = now - FinaleAt - RooftopFinaleLook.VideoStart;
+            }
+            else
+            {
+                return -1f;
+            }
+
+            return TrackOn && clock >= 0f && sound?.TrackSeconds is float heard ? heard : clock;
+        }
+
+        /// <summary>
+        /// Moves the finale on at <paramref name="now"/>: a chest found waiting when the page opened (closed: it comes on over the
+        /// still; open: its rewards shown with Collect); the video's end (or a missing video) starting the chest's part; Watch
+        /// Again's end; a chest already credited under its key (a write that failed after the credit) completed; and the video's
+        /// sound started with its first frame and stopped when it ends.
+        /// </summary>
+        public void Tick(float now, bool video, ISoundOut sound, EventRewards rewards, string playerId)
+        {
+            _clock = now;
+            if (!_reconciled)
+            {
+                _reconciled = true;
+                if (rewards.Credited(RooftopRomanceGame.RewardKey(playerId)) && Game.CompleteCredited())
+                {
+                    Save();
+                }
+            }
+
+            if ((Game.Finale == RooftopFinale.Closed || Game.Finale == RooftopFinale.Opened) && FinaleAt == Never && ChestAt == Never)
+            {
+                ChestAt = now - RooftopFinaleLook.EnterAt;
+                Ended = false;
+                if (Game.Finale == RooftopFinale.Opened)
+                {
+                    ChestAt = now - RooftopFinaleLook.ReadyAt;
+                    OpenAt = now - RooftopFinaleLook.CollectAt(RooftopFinaleLook.Count(Game.Chest ?? RooftopPlan.Grand));
+                }
+            }
+
+            // A video that shows no frame, or no new one, for a while counts as broken (the still then).
+            bool stuck = ShownFrameAt > Never && now - ShownFrameAt > StuckSeconds && ShownFrame < RooftopScene.FinaleFrames - 1;
+            if (Stage(now) == RooftopStage.Video)
+            {
+                float t = VideoTime(now, sound);
+                if (!video || (stuck && t > StuckSeconds))
+                {
+                    ChestAt = now;
+                    Ended = false;
+                }
+                else if (t >= RooftopFinaleLook.VideoSeconds)
+                {
+                    ChestAt = now;
+                    Ended = true;
+                }
+            }
+
+            if (WatchAt > Never)
+            {
+                if (WatchEndAt == Never)
+                {
+                    float t = VideoTime(now, sound);
+                    if ((!video || (stuck && t > StuckSeconds)) && t >= 0f)
+                    {
+                        WatchEndAt = now;
+                    }
+                    else if (t >= RooftopFinaleLook.VideoSeconds)
+                    {
+                        WatchEndAt = now;
+                    }
+                }
+                else if (now - WatchEndAt >= RooftopFinaleLook.BackSeconds)
+                {
+                    WatchAt = Never;
+                    WatchEndAt = Never;
+                }
+            }
+
+            float vt = VideoTime(now);
+            bool playing = video && vt >= 0f && vt < RooftopFinaleLook.VideoSeconds;
+            if (playing != TrackOn)
+            {
+                TrackOn = playing;
+                sound.Track(playing ? TrackName : null);
+            }
+        }
+
+        /// <summary>Skip (after 2 s of the video): the live finale's chest over the still with the heroes, or Watch Again's way back.</summary>
+        public void Skip(float now, ISoundOut sound)
+        {
+            if (WatchAt > Never && WatchEndAt == Never)
+            {
+                WatchEndAt = now;
+            }
+            else if (Stage(now) == RooftopStage.Video)
+            {
+                ChestAt = now;
+                Ended = false;
+            }
+
+            StopTrack(sound);
+        }
+
+        /// <summary>The page closed or the app went to the background: the video's sound stops and the video counts as skipped.</summary>
+        public void Leave(float now, ISoundOut sound)
+        {
+            if (Stage(now) == RooftopStage.Sequence)
+            {
+                // Left before the video: the finale counts as skipped (the chest over the still on return).
+                ChestAt = now;
+                Ended = false;
+            }
+            else if (TrackOn || Stage(now) == RooftopStage.Video || (WatchAt > Never && WatchEndAt == Never))
+            {
+                Skip(now, sound);
+            }
+
+            StopTrack(sound);
+        }
+
+        /// <summary>
+        /// The system back while the page is open: during the finale's first five seconds nothing (they play by themselves, the
+        /// owner's), during a video Skip once it shows; else the page closes (false).
+        /// </summary>
+        public bool Back(float now, ISoundOut sound)
+        {
+            RooftopStage stage = Stage(now);
+            if (stage == RooftopStage.Sequence)
+            {
+                return true;
+            }
+
+            if (stage == RooftopStage.Video || (stage == RooftopStage.Watch && WatchEndAt == Never))
+            {
+                if (VideoTime(now) >= RooftopFinaleLook.SkipAfter)
+                {
+                    Skip(now, sound);
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        private void StopTrack(ISoundOut sound)
+        {
+            if (TrackOn)
+            {
+                TrackOn = false;
+                sound.Track(null);
+            }
+        }
+
+        /// <summary>A tap on the closed chest, once it waits: opened and written (a restart then finds the same rewards).</summary>
+        public bool OpenChest(float now)
+        {
+            string[] before = Game.Format();
+            if (Stage(now) != RooftopStage.Chest || now - ChestAt < RooftopFinaleLook.ReadyAt || !Game.Open())
+            {
+                return false;
+            }
+
+            if (!Save())
+            {
+                Game = RooftopRomanceGame.Parse(before);
+                FailedAt = now;
+                return false;
+            }
+
+            OpenAt = now;
+            return true;
+        }
+
+        /// <summary>Whether Collect shows at <paramref name="now"/>: the chest open, its rewards out.</summary>
+        public bool CollectShown(float now) =>
+            Game.Finale == RooftopFinale.Opened && OpenAt > Never && now - OpenAt >= RooftopFinaleLook.CollectAt(RooftopFinaleLook.Count(Game.Chest ?? RooftopPlan.Grand));
+
+        /// <summary>A tap on an avatar of the open chest: picked (another tap picks the other until Collect) and written.</summary>
+        public bool Pick(int index)
+        {
+            RooftopChest? chest = Game.Chest;
+            string[] before = Game.Format();
+            if (chest == null || index < 0 || index >= chest.Avatars.Count || !Game.ChooseAvatar(chest.Avatars[index]))
+            {
+                return false;
+            }
+
+            if (!Save())
+            {
+                Game = RooftopRomanceGame.Parse(before);
+                FailedAt = _clock;
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Collect: the chest's rewards credited once under its key (<see cref="EventRewards"/>: the ledger entry with the coins, the
+        /// charges and the avatar in one save write), then the event completed and written. A write that fails leaves Collect for a
+        /// retry with the same key; a second tap finds the event completed and does nothing.
+        /// </summary>
+        public EventCredit? Collect(float now, EventRewards rewards, string playerId)
+        {
+            RooftopChest? chest = Game.Chest;
+            if (!Game.CanCollect || chest == null || !CollectShown(now))
+            {
+                return null;
+            }
+
+            EventCredit credit;
+            try
+            {
+                credit = rewards.Credit(RooftopRomanceGame.RewardKey(playerId), RooftopPlan.GrandReward, chest.Coins, chest.Boosters, Game.Avatar);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidDataException)
+            {
+                // The save not written: Collect stays for a retry with the same key (the reward held once in memory).
+                FailedAt = now;
+                return null;
+            }
+
+            // A server economy pays no event rewards yet: the chest is completed here, its rewards shown, not credited.
+            Game.Complete();
+            CollectedAt = now;
+            Save();
+            return credit;
+        }
+
+        /// <summary>Watch Again on the done terrace: the black, the video with its sound, then back to the terrace without the chest.</summary>
+        public void Watch(float now)
+        {
+            if (Game.Finale == RooftopFinale.Completed && Stage(now) == RooftopStage.Terrace)
+            {
+                WatchAt = now;
+                WatchEndAt = Never;
+                ShownFrame = -1;
+                ShownFrameAt = Never;
+            }
+        }
+
+        /// <summary>
+        /// A tap on the button: the next step bought (unless the last is still appearing), or too few hearts noted. A purchase counts
+        /// only once it is written (the owner's "only after a successful save start the finale"); the last one starts the finale.
+        /// </summary>
         public RooftopBuy Buy(float now)
         {
             if (Busy(now))
@@ -126,9 +499,16 @@ namespace Bloomlings.Playtest.Design
                 return RooftopBuy.Done;
             }
 
+            string[] before = Game.Format();
             RooftopBuy result = Game.Buy();
             if (result == RooftopBuy.Bought)
             {
+                if (!Save())
+                {
+                    Game = RooftopRomanceGame.Parse(before);
+                    return RooftopBuy.Done;
+                }
+
                 BoughtAt = now;
                 BoughtStep = Game.Progress;
                 if (RooftopPlan.Closes(Game.Progress))
@@ -138,7 +518,16 @@ namespace Bloomlings.Playtest.Design
                     StageAt = ChapterAt + ProgressMotion.Seconds;
                 }
 
-                Save();
+                if (Game.Finished)
+                {
+                    FinaleAt = now;
+                    ChestAt = Never;
+                    OpenAt = Never;
+                    CollectedAt = Never;
+                    ShownFrame = -1;
+                    ShownFrameAt = Never;
+                ShownFrameAt = Never;
+                }
             }
             else if (result == RooftopBuy.Short)
             {
@@ -155,52 +544,102 @@ namespace Bloomlings.Playtest.Design
             Save();
         }
 
-        /// <summary>The prototype's start over: the empty terrace again.</summary>
+        /// <summary>The prototype's start over once the event is completed: the empty terrace again in the event's next run.</summary>
         public void Restart(float now)
         {
-            Game.Restart();
-            TipChest = -1;
-            Picked = -1;
-            BoughtAt = -1f;
-            BoughtStep = -1;
-            ShortAt = -1f;
-            ChapterAt = -1f;
-            StageAt = now - 10f;
-            StageBefore = now - 10f;
-            Fill = new ProgressMotion();
-            Save();
-        }
-
-        /// <summary>The playtest's own jump (the preview's frames): the terrace at <paramref name="progress"/> with <paramref name="hearts"/>, shown at once.</summary>
-        public void Set(int progress, int hearts, float now)
-        {
-            Game = new RooftopRomanceGame(progress, hearts);
-            TipChest = -1;
-            Picked = -1;
-            BoughtAt = -1f;
-            BoughtStep = -1;
-            ShortAt = -1f;
-            ChapterAt = -1f;
-            StageAt = now - 10f;
-            StageBefore = now - 10f;
-            Fill = new ProgressMotion();
-            Save();
-        }
-
-        private void Save()
-        {
-            if (_folder == null)
+            if (!Game.Restart())
             {
                 return;
             }
 
+            Reset(now);
+            Save();
+        }
+
+        /// <summary>
+        /// The playtest's own jump (the preview's frames): the terrace at <paramref name="progress"/> with <paramref name="hearts"/>,
+        /// shown at once; a done terrace with its chest <paramref name="finale"/> (completed unless said).
+        /// </summary>
+        public void Set(int progress, int hearts, float now, RooftopFinale finale = RooftopFinale.Completed, string? avatar = null)
+        {
+            Game = new RooftopRomanceGame(progress, hearts, Game.Run, finale, null, avatar);
+            Reset(now);
+            Save();
+        }
+
+        private void Reset(float now)
+        {
+            TipChest = -1;
+            BoughtAt = -1f;
+            BoughtStep = -1;
+            ShortAt = -1f;
+            ChapterAt = -1f;
+            StageAt = now - 10f;
+            StageBefore = now - 10f;
+            Fill = new ProgressMotion();
+            FinaleAt = Never;
+            ChestAt = Never;
+            Ended = false;
+            OpenAt = Never;
+            CollectedAt = Never;
+            FailedAt = Never;
+            WatchAt = Never;
+            WatchEndAt = Never;
+            ShownFrame = -1;
+            ShownFrameAt = Never;
+        }
+
+        /// <summary>The preview's broken disk: every write fails while it is on.</summary>
+        public bool FailWrites { get; set; }
+
+        /// <summary>Writes the state (whole, then swapped in); false when it could not be written.</summary>
+        private bool Save()
+        {
+            if (_folder == null)
+            {
+                return true;
+            }
+
             try
             {
+                if (FailWrites)
+                {
+                    throw new IOException("the preview's broken disk");
+                }
+
                 Directory.CreateDirectory(_folder);
-                File.WriteAllLines(Path.Combine(_folder, FileName), Game.Format());
+                string path = Path.Combine(_folder, FileName), part = path + ".part";
+                using (var stream = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None))
+                using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false)))
+                {
+                    foreach (string line in Game.Format())
+                    {
+                        writer.WriteLine(line);
+                    }
+
+                    writer.Flush();
+                    stream.Flush(true);
+                }
+
+                // Swapped in with the last state kept beside it (read back when the main file is lost).
+                if (File.Exists(path))
+                {
+                    File.Replace(part, path, path + ".bak");
+                }
+                else
+                {
+                    File.Move(part, path);
+                }
+
+                return true;
             }
             catch (IOException)
             {
+                return false;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return false;
             }
         }
     }
@@ -209,12 +648,15 @@ namespace Bloomlings.Playtest.Design
     /// Rooftop Romance (the owner's Rooftop_Romance_Full.zip of 2026-12-18, "a terrace for 14 February ready to assemble", and his
     /// README; the plan's Bloom Makeover, catalogue game 23): the owner's terrace scaled as a whole across the screen (the kit's
     /// <see cref="RooftopRomanceLook"/>), each of its layers in z order with its baked contact shadow, shown by the owner's rule;
-    /// over its sky the header (info, the logo, close), the chests' bar with "Stage n/19" and the time left; over its floor the
-    /// hearts' card and one button buying the next step for its hearts. A purchase brings its objects in the owner's way (0.48 s,
-    /// 0.80 → 1.04 → 1.00 about the foot, from 16 px up; the linen fading in over the table, which goes after; the night fading
-    /// in over the day in 0.95 s under every object) and the button waits until they have; the next step's objects stand faint in
-    /// their places, breathing (the plan's sketch of the scene to come). Each chapter's last step opens its chest on the bar; the
-    /// last step finishes the terrace (the heroes' date is a later stage, the owner's README). Rewards are shown, not credited.
+    /// over its sky the header (info, the logo, close), the chests' bar and the hearts' plaque, the time left; where the next piece
+    /// goes the pointing hand with its price. A purchase brings its objects in the owner's way (0.48 s, 0.80 → 1.04 → 1.00 about the
+    /// foot, from 16 px up; the linen fading in over the table, which goes after; the night fading in over the day in 0.95 s under
+    /// every object) and the hand waits until they have; the next step's objects stand faint in their places, breathing (the plan's
+    /// sketch of the scene to come). Each chapter's last step opens its chest on the bar. The last step plays the finale (the
+    /// owner's Makeover_Finale.md and his video, the kit's <see cref="RooftopFinaleLook"/>): the bar filling with a gold glint and
+    /// the grand chest's pulse, the interface fading as the scene zooms in, the black, the video with its sound and Skip, then the
+    /// grand chest over the blurred last frame, opened by a tap, its rewards (the avatars to pick last) and Collect, which credits
+    /// them once; the done terrace then keeps back and Watch Again.
     /// </summary>
     public static class RooftopRomanceScreen
     {
@@ -225,37 +667,553 @@ namespace Bloomlings.Playtest.Design
 
         public static readonly string Night = Picture(OwnerPictures.RooftopNight);
 
+        /// <summary>The finale's still with the heroes (the video's last frame) and its blurred copy, by the painter's names.</summary>
+        public static readonly string Still = Picture(OwnerPictures.RooftopFinaleStill);
+
+        public static readonly string Blurred = Picture(OwnerPictures.RooftopFinaleBlur);
+
+        /// <summary>A video frame by the painter's name (drawn as the heroes' takes, decoded on demand).</summary>
+        public static string FramePicture(int index) => PainterBase.HeroMotionPrefix + RooftopFinaleLook.FrameName(index);
+
         /// <summary>The page's regions.</summary>
         public static RooftopRegions Regions(IPainter p) =>
             RooftopRomanceLook.Page(new Box(0f, 0f, p.Width, p.Height), ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
 
+        /// <summary>The finale's chest screen on this page for <paramref name="chest"/>.</summary>
+        public static RooftopFinaleRegions FinaleRegions(IPainter p, RooftopChest chest) =>
+            RooftopFinaleLook.Layout(new Box(0f, 0f, p.Width, p.Height), ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f),
+                RooftopFinaleLook.Rewards(chest).Count, chest.Avatars.Count);
+
+        /// <summary>Whether this build carries the finale's video (else the still with the heroes stands in).</summary>
+        public static bool VideoReady(IPainter p, RooftopRomanceSession s) => !s.VideoMissing && p.HasSprite(FramePicture(0));
+
         public static void Draw(IPainter p, DesignApp app, float since)
         {
             RooftopRomanceSession s = app.Rooftop;
-            RooftopRomanceGame game = s.Game;
             float now = app.Now;
+            s.Tick(now, VideoReady(p, s), app.Sound, app.Meta.Events, app.Meta.Save.LocalPlayerId);
             p.Mark("ui.minigame.rooftop");
             RooftopRegions r = Regions(p);
             p.Hit(r.Screen, () => { });
+            RooftopStage stage = s.Stage(now);
+            switch (stage)
+            {
+                case RooftopStage.Video:
+                    Video(p, r, s, s.VideoTime(now, app.Sound), now);
+                    Skip(p, app, s, s.VideoTime(now, app.Sound));
+                    return;
+                case RooftopStage.Chest:
+                    ChestScreen(p, app, r, s, now);
+                    return;
+                case RooftopStage.Watch:
+                    WatchScreen(p, app, r, s, now);
+                    return;
+            }
+
+            // The terrace, the finale's first five seconds over it, or the chest screen fading off it after Collect.
+            float t = stage == RooftopStage.Sequence ? s.FinaleTime(now) : -1f;
+            bool live = t < 0f;
+            float ui = live ? 1f : RooftopFinaleLook.UiAlpha(t);
+            float zoom = live ? 1f : RooftopFinaleLook.ZoomAt(t);
+            if (zoom != 1f)
+            {
+                p.PushTransform(0f, 0f, zoom, r.Scene.CenterX, r.Scene.CenterY);
+            }
+
             Scene(p, r, s, now);
-            Header(p, app, r);
-            Progress(p, app, r, s, now);
-            OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(HeartWeekLook.EndsAt(app.LocalNow) - app.LocalNow), prefix: false);
-            HeartsPlaque(p, app, r, s, now);
-            Marker(p, app, r, s, now);
-            Caption(p, r, s, now);
-            Again(p, app, r, s, now);
-            if (s.TipChest >= 0)
+            if (zoom != 1f)
+            {
+                p.PopTransform();
+            }
+
+            if (ui > 0.001f)
+            {
+                if (ui < 1f)
+                {
+                    p.PushAlpha(ui);
+                }
+
+                Header(p, app, r, live);
+                Progress(p, app, r, s, now, t);
+                OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(HeartWeekLook.EndsAt(app.LocalNow) - app.LocalNow), prefix: false);
+                HeartsPlaque(p, app, r, s, now, live);
+                if (live)
+                {
+                    Marker(p, app, r, s, now);
+                    Caption(p, r, s, now);
+                    Again(p, app, r, s, now);
+                }
+
+                if (ui < 1f)
+                {
+                    p.PopAlpha();
+                }
+            }
+
+            if (!live)
+            {
+                Black(p, r, s, t, now);
+            }
+
+            if (stage == RooftopStage.Back)
+            {
+                // The chest screen fading off the done terrace.
+                p.PushAlpha(1f - Math.Max(0f, Math.Min(1f, (now - s.CollectedAt) / RooftopFinaleLook.BackSeconds)));
+                ChestScreen(p, app, r, s, now, fading: true);
+                p.PopAlpha();
+                return;
+            }
+
+            if (live && s.TipChest >= 0)
             {
                 Tip(p, r, s, now);
             }
 
-            if (s.Choosing(now))
+            _ = since;
+        }
+
+        // ---- The finale ----------------------------------------------------------------------------------------------------
+
+        /// <summary>
+        /// The finale's black (the owner's: "fade the screen out in 0.4 s, hold 0.2 s, show the first frame in 0.4 s"): over the
+        /// faded page, then over the video's first frame (the still with the heroes when the video is missing).
+        /// </summary>
+        private static void Black(IPainter p, RooftopRegions r, RooftopRomanceSession s, float t, float now)
+        {
+            float black = RooftopFinaleLook.Black(t);
+            if (t >= RooftopFinaleLook.FillEnd)
             {
-                Choice(p, app, s, now);
+                // The first frames and the still asked for ahead, so the video starts without waiting.
+                Ahead(p, -1);
             }
 
-            _ = since;
+            if (RooftopFinaleLook.VideoUp(t))
+            {
+                Video(p, r, s, 0f, now);
+            }
+
+            if (black > 0f)
+            {
+                p.Mark("ui.minigame.rooftop.finale");
+                p.FillRect(r.Screen, C.RooftopFinaleBlack.WithAlpha(black));
+            }
+        }
+
+        /// <summary>
+        /// The video's frame due <paramref name="videoTime"/> seconds in, covering the screen (its aspect is the scene's): the last
+        /// one drawn while it decodes (the still with the heroes until the first one is ready), the next ones asked for ahead
+        /// without holding the page; the still when the video is missing.
+        /// </summary>
+        private static void Video(IPainter p, RooftopRegions r, RooftopRomanceSession s, float videoTime, float now)
+        {
+            p.Mark("ui.minigame.rooftop.finale");
+            p.FillRect(r.Screen, C.RooftopFinaleBlack);
+            if (!VideoReady(p, s))
+            {
+                Cover(p, r, Still);
+                return;
+            }
+
+            int frame = RooftopFinaleLook.Frame(videoTime);
+            if (frame != s.ShownFrame && !Ready(p, FramePicture(frame)))
+            {
+                if (s.ShownFrame < 0)
+                {
+                    s.Waiting(now);
+                    Cover(p, r, Still);
+                    Ahead(p, frame - 1);
+                    return;
+                }
+
+                frame = s.ShownFrame;
+            }
+
+            s.Shown(frame, now);
+            Cover(p, r, FramePicture(frame));
+            Ahead(p, frame);
+        }
+
+        /// <summary>Whether a picture is decoded, asked for without holding the page when it is not.</summary>
+        private static bool Ready(IPainter p, string picture)
+        {
+            bool ready = true;
+            Transient(p, () => ready = p.SpriteSize(picture) != null);
+            return ready;
+        }
+
+        /// <summary>The video's frames after <paramref name="frame"/> and the chest's pictures asked for ahead, without holding the page.</summary>
+        private static void Ahead(IPainter p, int frame)
+        {
+            Transient(p, () =>
+            {
+                for (int ahead = 1; ahead <= FramesAhead && frame + ahead < RooftopScene.FinaleFrames; ahead++)
+                {
+                    p.SpriteSize(FramePicture(frame + ahead));
+                }
+
+                p.SpriteSize(Still);
+                p.SpriteSize(Blurred);
+            });
+        }
+
+        /// <summary>The video frames asked for ahead of the one shown.</summary>
+        private const int FramesAhead = 8;
+
+        private static void Transient(IPainter p, Action draw)
+        {
+            if (p is ITransientPictures transient)
+            {
+                transient.Transient(draw);
+            }
+            else
+            {
+                draw();
+            }
+        }
+
+        /// <summary>A picture covering the screen about its middle (the video's frames, the still and its blur).</summary>
+        private static void Cover(IPainter p, RooftopRegions r, string picture)
+        {
+            if (p.SpriteSize(picture) is (int Width, int Height) size && size.Width > 0)
+            {
+                p.Sprite(picture, RooftopFinaleLook.Cover(r.Screen, size.Width, size.Height));
+            }
+        }
+
+        /// <summary>The video's Skip, at the top right after its first 2 s (the owner's): a dark pill with "Skip".</summary>
+        private static void Skip(IPainter p, DesignApp app, RooftopRomanceSession s, float videoTime)
+        {
+            if (videoTime < RooftopFinaleLook.SkipAfter)
+            {
+                return;
+            }
+
+            float pop = Kit.Pop(videoTime - RooftopFinaleLook.SkipAfter);
+            Box box = SkipBox(p, s);
+            p.Mark("ui.minigame.rooftop.skip");
+            p.PushTransform(0f, 0f, pop, box.CenterX, box.CenterY);
+            p.Picture("ui.minigame.rooftop.skip", box, (w, h) => UiRaster.HeaderPill(w, h, C.HeaderPill.WithAlpha(0.78f)));
+            p.Mark("font.shop");
+            var letters = new TextLook(C.TextOnColor, C.CreamFace, C.HeaderPill.Darken(0.55f), 0.06f, 0.02f, 0.12f);
+            p.Text(PlaytestText.T("minigame.rooftop.skip"), box.CenterX, box.CenterY, NavigationSkin.Balance, letters.FillTop, box.Width * 0.8f,
+                box.Height * 0.5f / p.U(NavigationSkin.Balance.Size), letters);
+            p.PopTransform();
+            p.Hit(Kit.Touch(p, box), () =>
+            {
+                s.Skip(app.Now, app.Sound);
+                app.Sound.Play(SoundCue.Click);
+            });
+        }
+
+        /// <summary>Skip's box on this page (the preview's taps).</summary>
+        internal static Box SkipBox(IPainter p, RooftopRomanceSession s) => FinaleRegions(p, s.Game.Chest ?? RooftopPlan.Grand).Skip;
+
+        /// <summary>
+        /// The grand chest's screen (the owner's: "hold the last frame 0.5 s; on a skip or a video error the still with the heroes;
+        /// blur the background and darken it by 60 %; in 1 s the closed chest in the middle, gold rays and Event Complete!; Tap to
+        /// Open, waiting for a tap anywhere; on the tap shake and open the chest in 1.5–2 s; the rewards 0.2 s apart, the most
+        /// valuable last; then Collect"). The avatars are the last reward: a tap picks one (the other on a second tap), and Collect
+        /// takes the chest once one is picked.
+        /// </summary>
+        private static void ChestScreen(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now, bool fading = false)
+        {
+            RooftopChest chest = s.Game.Chest ?? RooftopPlan.Grand;
+            RooftopFinaleRegions f = FinaleRegions(p, chest);
+            float c = now - s.ChestAt;
+            p.Mark("ui.minigame.rooftop.finale");
+
+            // The background: the video's last frame held (or the still), then its blurred copy and the dark coming in.
+            p.FillRect(r.Screen, C.RooftopFinaleBlack);
+            if (s.Ended && VideoReady(p, s) && Ready(p, FramePicture(RooftopScene.FinaleFrames - 1)))
+            {
+                Cover(p, r, FramePicture(RooftopScene.FinaleFrames - 1));
+            }
+            else
+            {
+                Cover(p, r, Still);
+            }
+
+            float blur = RooftopFinaleLook.Blur(c);
+            if (blur > 0f)
+            {
+                p.PushAlpha(blur);
+                Cover(p, r, Blurred);
+                p.PopAlpha();
+                p.FillRect(r.Screen, C.RooftopFinaleBlack.WithAlpha(RooftopFinaleLook.Darken * blur));
+            }
+
+            (float enter, float shown) = RooftopFinaleLook.Enter(c);
+            if (shown <= 0f)
+            {
+                return;
+            }
+
+            bool opened = s.Game.Finale != RooftopFinale.Closed && s.OpenAt > RooftopRomanceSession.Never;
+            float o = opened ? now - s.OpenAt : -1f;
+
+            // The rays and the chest (shaking, then bursting into light), the title over them.
+            p.PushAlpha(shown);
+            float raysAlpha = opened ? Math.Max(0.35f, 1f - (o / 2f)) : 1f;
+            p.PushAlpha(raysAlpha);
+            GoldRays(p, f.Chest.CenterX, f.Chest.CenterY, f.RaysRadius * enter, now);
+            p.PopAlpha();
+            (float burstScale, float burstAlpha, float flash) = opened ? RooftopFinaleLook.Burst(o) : (1f, 1f, 0f);
+            if (burstAlpha > 0.01f)
+            {
+                float tilt = opened ? RooftopFinaleLook.Shake(o) : 0f;
+                float breath = opened || c < RooftopFinaleLook.ReadyAt ? 1f : 1f + (0.03f * (float)Math.Sin((c - RooftopFinaleLook.ReadyAt) * Math.PI * 2 / 1.4));
+                p.PushAlpha(burstAlpha);
+                p.PushTransform(0f, 0f, enter * burstScale * breath, f.Chest.CenterX, f.Chest.CenterY);
+                p.PushRotate(tilt, f.Chest.CenterX, f.Chest.Bottom);
+                Chest(p, f.Chest, grand: true);
+                p.PopTransform();
+                p.PopTransform();
+                p.PopAlpha();
+            }
+
+            if (flash > 0f)
+            {
+                p.FillCircle(f.Chest.CenterX, f.Chest.CenterY, f.Chest.Width * (0.35f + (0.6f * flash)), C.RayLight.WithAlpha(0.85f * flash));
+                p.FillCircle(f.Chest.CenterX, f.Chest.CenterY, f.Chest.Width * (0.18f + (0.3f * flash)), Rgba.White.WithAlpha(0.9f * flash));
+            }
+
+            Title(p, f.Title, enter);
+            p.PopAlpha();
+
+            if (!opened)
+            {
+                if (c >= RooftopFinaleLook.ReadyAt)
+                {
+                    float pulse = 1f + (0.05f * (float)Math.Sin((c - RooftopFinaleLook.ReadyAt) * Math.PI * 2 / 1.2));
+                    p.Mark("font.shop");
+                    p.PushTransform(0f, 0f, Kit.Pop(c - RooftopFinaleLook.ReadyAt) * pulse, f.Hint.CenterX, f.Hint.CenterY);
+                    p.Text(PlaytestText.T("minigame.rooftop.tap_open"), f.Hint.CenterX, f.Hint.CenterY, NavigationSkin.Balance, C.TextOnColor,
+                        f.Hint.Width, f.Hint.Height * 0.62f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
+                    p.PopTransform();
+                    if (!fading)
+                    {
+                        p.Hit(r.Screen, () =>
+                        {
+                            if (s.OpenChest(app.Now))
+                            {
+                                app.Sound.Play(SoundCue.Win);
+                            }
+                        });
+                    }
+                }
+
+                return;
+            }
+
+            Rewards(p, app, f, s, chest, o, fading);
+        }
+
+        /// <summary>
+        /// The gold rays behind the chest (the owner's "gold rays"): a warm gold glow and twelve slowly turning wedges of gold, every
+        /// other one shorter, fading toward their ends.
+        /// </summary>
+        private static void GoldRays(IPainter p, float cx, float cy, float radius, float seconds)
+        {
+            p.Mark("ui.minigame.rooftop.finale");
+            for (int k = 6; k >= 0; k--)
+            {
+                p.FillCircle(cx, cy, radius * (0.12f + (0.09f * k)), C.OfferLogoGold.WithAlpha(0.06f));
+            }
+
+            double turn = seconds * 0.06 * 2.0 * Math.PI;
+            var wedge = new float[6];
+            for (int i = 0; i < 12; i++)
+            {
+                double a = turn + (i * Math.PI / 6.0);
+                float reach = radius * (i % 2 == 0 ? 1f : 0.74f), half = i % 2 == 0 ? 0.11f : 0.08f;
+                for (int band = 0; band < 3; band++)
+                {
+                    // Each wedge in three nested bands, brighter toward the middle, so it fades toward its end.
+                    float r = reach * (1f - (band * 0.28f)), w = half * (1f - (band * 0.3f));
+                    wedge[0] = cx;
+                    wedge[1] = cy;
+                    wedge[2] = cx + (r * (float)Math.Cos(a - w));
+                    wedge[3] = cy + (r * (float)Math.Sin(a - w));
+                    wedge[4] = cx + (r * (float)Math.Cos(a + w));
+                    wedge[5] = cy + (r * (float)Math.Sin(a + w));
+                    p.FillPolygon(wedge, 3, (band == 2 ? C.OfferLogoGoldTop : C.OfferLogoGold).WithAlpha(0.16f + (band * 0.08f)));
+                }
+            }
+        }
+
+        /// <summary>"Event Complete!" over the chest: the logo's letters, gold, popping in with it.</summary>
+        private static void Title(IPainter p, Box box, float scale)
+        {
+            p.Mark("font.shop");
+            var gold = new TextLook(C.OfferLogoGoldTop, C.OfferLogoGold, C.RooftopLogoOutline, 0.11f, 0.07f, 0.3f);
+            TypeStyle style = NavigationSkin.Title;
+            p.PushTransform(0f, 0f, Math.Max(0f, scale), box.CenterX, box.CenterY);
+            p.Text(PlaytestText.T("minigame.rooftop.complete"), box.CenterX, box.CenterY, style, gold.FillTop, box.Width, box.Height * 0.62f / p.U(style.Size), gold);
+            p.PopTransform();
+        }
+
+        /// <summary>
+        /// The open chest's rewards coming out 0.2 s apart from where it burst, the most valuable last: each booster's charges and
+        /// the coins (big icons, their counts over their feet), then the line asking for an avatar over the two avatars with their
+        /// names (a tap picks one in a green ring with the check), then Collect (faded until an avatar is picked).
+        /// </summary>
+        private static void Rewards(IPainter p, DesignApp app, RooftopFinaleRegions f, RooftopRomanceSession s, RooftopChest chest, float o, bool fading)
+        {
+            IReadOnlyList<HeartWeekPrize> rewards = RooftopFinaleLook.Rewards(chest);
+            TextLook count = NavigationSkin.TitleLetters;
+            p.Mark("ui.minigame.rooftop.reward");
+            for (int i = 0; i < rewards.Count; i++)
+            {
+                float k = RooftopFinaleLook.RewardIn(i, o);
+                if (k <= 0f)
+                {
+                    continue;
+                }
+
+                Box home = f.Rewards[i];
+                float x = f.Chest.CenterX + ((home.CenterX - f.Chest.CenterX) * RooftopRomanceLook.EaseOut(k));
+                float y = f.Chest.CenterY + ((home.CenterY - f.Chest.CenterY) * RooftopRomanceLook.EaseOut(k));
+                float scale = RooftopFinaleLook.RewardScale(k);
+                p.PushTransform(x - home.CenterX, y - home.CenterY, scale, home.CenterX, home.CenterY);
+                p.FillCircle(home.CenterX, home.CenterY, home.Width * 0.56f, C.RayLight.WithAlpha(0.22f));
+                HeartWeekPrize prize = rewards[i];
+                if (prize.Coins)
+                {
+                    Kit.Petal(p, home.Inset(home.Width * 0.1f));
+                }
+                else
+                {
+                    Kit.BoosterIcon(p, prize.Booster!, home);
+                }
+
+                Box c = f.Counts[i];
+                string amount = prize.Coins ? NumberText.Group(prize.Amount) : PlaytestText.F("offer.times", prize.Amount);
+                p.Text(amount, c.CenterX, c.CenterY, OfferLook.CountType, count.FillTop, c.Width, c.Height * 0.86f / p.U(OfferLook.CountType.Size), count);
+                p.PopTransform();
+            }
+
+            if (chest.Avatars.Count > 0)
+            {
+                float k = RooftopFinaleLook.RewardIn(rewards.Count, o);
+                if (k > 0f)
+                {
+                    p.Mark("ui.minigame.rooftop.choice");
+                    p.PushAlpha(Math.Min(1f, k * 2f));
+                    p.Mark("font.shop");
+                    p.Text(PlaytestText.T("minigame.rooftop.pick"), f.Pick.CenterX, f.Pick.CenterY, NavigationSkin.Balance, C.TextOnColor, f.Pick.Width,
+                        f.Pick.Height * 0.66f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
+                    p.PopAlpha();
+                    for (int i = 0; i < f.Avatars.Length && i < chest.Avatars.Count; i++)
+                    {
+                        int index = i;
+                        Bloomlings.Client.Meta.Profile.AvatarItem? avatar = Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(chest.Avatars[i]);
+                        if (avatar == null)
+                        {
+                            continue;
+                        }
+
+                        Box tile = f.Avatars[i];
+                        bool picked = s.Game.Avatar == chest.Avatars[i];
+                        float radius = tile.Width * 0.16f;
+                        p.PushTransform(0f, 0f, RooftopFinaleLook.RewardScale(k), tile.CenterX, tile.CenterY);
+                        if (picked)
+                        {
+                            p.FillRound(tile.Inset(-p.U(12f)), radius + p.U(12f), C.ButtonPrimary);
+                        }
+
+                        Kit.AvatarPicture(p, tile, avatar, ring: true, radius: radius);
+                        if (picked)
+                        {
+                            float check = tile.Width * 0.26f;
+                            Kit.CheckBadge(p, tile.Right - (check * 0.25f), tile.Top + (check * 0.25f), check);
+                        }
+
+                        p.Text(PlaytestText.T("minigame.rooftop.avatar." + avatar.Picture), f.Names[i].CenterX, f.Names[i].CenterY, NavigationSkin.Balance,
+                            C.TextOnColor, f.Names[i].Width, f.Names[i].Height * 0.7f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
+                        p.PopTransform();
+                        if (!fading && s.Game.Finale == RooftopFinale.Opened)
+                        {
+                            p.Hit(Kit.Touch(p, tile), () =>
+                            {
+                                if (s.Pick(index))
+                                {
+                                    app.Sound.Play(SoundCue.Click);
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+
+            if (!s.CollectShown(app.Now) && !fading)
+            {
+                return;
+            }
+
+            float since = o - RooftopFinaleLook.CollectAt(RooftopFinaleLook.Count(chest));
+            p.PushTransform(0f, 0f, fading ? 1f : Kit.Pop(since), f.Collect.CenterX, f.Collect.CenterY);
+            bool ready = s.Game.CanCollect && !fading;
+            Kit.PrimaryButton(p, f.Collect, PlaytestText.T("minigame.rooftop.collect"), ready ? () =>
+            {
+                EventCredit? credit = s.Collect(app.Now, app.Meta.Events, app.Meta.Save.LocalPlayerId);
+                app.Sound.Play(credit == EventCredit.Credited || credit == EventCredit.Already ? SoundCue.Win : SoundCue.Refused);
+            } : (Action?)null);
+            p.PopTransform();
+            if (s.FailedAt > RooftopRomanceSession.Never && !fading && app.Now - s.FailedAt < 3f)
+            {
+                p.Mark("font.shop");
+                Box note = f.Collect.Offset(0f, f.Collect.Height * 0.9f);
+                p.Text(PlaytestText.T("minigame.rooftop.retry"), note.CenterX, note.CenterY, NavigationSkin.Balance, C.TextOnColor, note.Width * 1.6f,
+                    note.Height * 0.36f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
+            }
+        }
+
+        /// <summary>
+        /// Watch Again (the owner's: "watching again comes back to the terrace without the chest"): the black over the terrace, the
+        /// video with its sound and Skip, then the video fading back to the done terrace.
+        /// </summary>
+        private static void WatchScreen(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
+        {
+            float w = now - s.WatchAt;
+            if (s.WatchEndAt > RooftopRomanceSession.Never)
+            {
+                // Back: the done terrace with its interface (still) under the video's last frame shown, fading.
+                Terrace(p, app, r, s, now);
+                p.PushAlpha(1f - Math.Max(0f, Math.Min(1f, (now - s.WatchEndAt) / RooftopFinaleLook.BackSeconds)));
+                Video(p, r, s, (Math.Max(0, s.ShownFrame) + 0.5f) / RooftopScene.FinaleFps, now);
+                p.PopAlpha();
+                return;
+            }
+
+            if (w < RooftopFinaleLook.BlackIn + RooftopFinaleLook.BlackHold)
+            {
+                Terrace(p, app, r, s, now);
+                Ahead(p, -1);
+            }
+            else
+            {
+                Video(p, r, s, Math.Max(0f, s.VideoTime(now, app.Sound)), now);
+            }
+
+            float black = RooftopFinaleLook.WatchBlack(w);
+            if (black > 0f)
+            {
+                p.FillRect(r.Screen, C.RooftopFinaleBlack.WithAlpha(black));
+            }
+
+            Skip(p, app, s, s.VideoTime(now, app.Sound));
+        }
+
+        /// <summary>The done terrace with its interface, nothing tapping (under Watch Again's black and its fade back).</summary>
+        private static void Terrace(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
+        {
+            Scene(p, r, s, now);
+            Header(p, app, r, interactive: false);
+            Progress(p, app, r, s, now, interactive: false);
+            OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(HeartWeekLook.EndsAt(app.LocalNow) - app.LocalNow), prefix: false);
+            HeartsPlaque(p, app, r, s, now, interactive: false);
+            Caption(p, r, s, now);
+            Again(p, app, r, s, now, interactive: false);
         }
 
         // ---- The scene ---------------------------------------------------------------------------------------------------------
@@ -429,11 +1387,12 @@ namespace Bloomlings.Playtest.Design
 
         // ---- The header and the bar --------------------------------------------------------------------------------------------
 
-        /// <summary>The header: the blue info button (the explainer), the logo, the red round close.</summary>
-        private static void Header(IPainter p, DesignApp app, RooftopRegions r)
+        /// <summary>The header: the blue info button (the explainer), the logo, the red round close (still while the finale plays).</summary>
+        private static void Header(IPainter p, DesignApp app, RooftopRegions r, bool interactive = true)
         {
-            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
-            Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
+            bool taps = interactive && !app.DrawingCovered;
+            Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, taps ? () => app.OpenExplainer(pp => Guide(pp, app)) : (Action?)null);
+            Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", taps ? app.CardClose : null);
             DrawLogo(p, r.Logo);
         }
 
@@ -467,7 +1426,7 @@ namespace Bloomlings.Playtest.Design
         /// over it (the owner's word of 2026-12-18); the fill runs along the chapter's steps once the step's objects are in; a tap
         /// on a chest opens its tooltip (the owner's screenshot of that day).
         /// </summary>
-        private static void Progress(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
+        private static void Progress(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now, float finale = -1f, bool interactive = true)
         {
             RooftopRomanceGame game = s.Game;
             CheckpointTrack track = s.Track;
@@ -481,18 +1440,47 @@ namespace Bloomlings.Playtest.Design
             float target = RooftopPlan.Along(progress);
             int reached = RooftopPlan.ChaptersDone(progress);
             int stage = Math.Min(track.Count - 1, reached);
+            float shown = s.Fill.Shown(target, now);
+            if (finale >= 0f)
+            {
+                // The finale (the owner's 1–2.5 s): the fill runs on to the end, the grand chest still closed (no check yet).
+                float from = RooftopPlan.Along(RooftopPlan.LastStep - 1), end = track.Count - 0.001f;
+                shown = from + ((end - from) * RooftopFinaleLook.Fill(finale));
+                stage = Math.Min(track.Count - 1, RooftopPlan.ChaptersDone(RooftopPlan.LastStep - 1));
+            }
+
             var state = new ProgressBarState
             {
                 Tint = ProgressTints.Pink,
                 Track = track,
                 Label = ProgressLabel.None,
-                Progress = s.Fill.Shown(target, now),
+                Progress = shown,
                 Offset = track.Offset(stage, now - s.StageFor(now), SlingshotPhysicsCheckpoints.ScrollDelay),
-                SinceReached = reached > 0 && s.ChapterAt >= 0f ? s.Fill.SinceReached(reached, now) : -1f,
+                SinceReached = finale < 0f && reached > 0 && s.ChapterAt >= 0f ? s.Fill.SinceReached(reached, now) : -1f,
             };
             p.Mark("ui.minigame.rooftop.progress");
-            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.rooftop.progress", (pp, k, box) => Chest(pp, box, k == track.Final));
-            if (app.DrawingCovered || s.TipChest >= 0)
+            float pulse = finale >= 0f ? RooftopFinaleLook.Pulse(finale) : 1f;
+            ProgressBarParts parts = ProgressBars.Draw(p, r.Bar, state, "ui.minigame.rooftop.progress", (pp, k, box) =>
+            {
+                bool grand = k == track.Final;
+                if (grand && pulse != 1f)
+                {
+                    pp.PushTransform(0f, 0f, pulse, box.CenterX, box.CenterY);
+                    Chest(pp, box, true);
+                    pp.PopTransform();
+                }
+                else
+                {
+                    Chest(pp, box, grand);
+                }
+            });
+            if (finale >= 0f)
+            {
+                Glint(p, parts, track, state, RooftopFinaleLook.Glint(finale));
+                return;
+            }
+
+            if (app.DrawingCovered || s.TipChest >= 0 || !interactive)
             {
                 return;
             }
@@ -505,6 +1493,31 @@ namespace Bloomlings.Playtest.Design
                     app.Sound.Play(SoundCue.Click);
                 });
             }
+        }
+
+        /// <summary>
+        /// The finale's gold glint along the full bar (the owner's "run a gold glint"): a bright slanted band sweeping from the bar's
+        /// start to its end over the fill, clipped to the channel.
+        /// </summary>
+        private static void Glint(IPainter p, ProgressBarParts parts, CheckpointTrack track, ProgressBarState state, float at)
+        {
+            if (at < 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.rooftop.glint");
+            Box channel = parts.Channel;
+            float end = parts.X(track.Fill(state.Progress, state.Offset));
+            var fill = new Box(channel.Left, channel.Top, Math.Max(channel.Left, end), channel.Bottom);
+            float x = fill.Left + ((fill.Width + channel.Height * 2f) * at) - channel.Height;
+            float alpha = (float)Math.Sin(Math.PI * Math.Max(0f, Math.Min(1f, at)));
+            p.PushClipRound(fill, channel.Height / 2f);
+            p.PushRotate(20f, x, channel.CenterY);
+            p.FillRect(Box.FromCenter(x, channel.CenterY, channel.Height * 0.9f, channel.Height * 3f), C.OfferLogoGoldTop.WithAlpha(0.55f * alpha));
+            p.FillRect(Box.FromCenter(x, channel.CenterY, channel.Height * 0.32f, channel.Height * 3f), Rgba.White.WithAlpha(0.8f * alpha));
+            p.PopTransform();
+            p.PopClip();
         }
 
         /// <summary>The chests on the bar now (the preview's taps).</summary>
@@ -674,10 +1687,12 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
+            // Over the start over once the event is completed.
+            Box box = game.Finale == RooftopFinale.Completed ? r.Caption.Offset(0f, RestartBox(r).Top - r.Caption.Bottom - (r.Unit * RooftopRomanceLook.Gap)) : r.Caption;
             p.Mark("font.shop");
-            p.PushTransform(0f, 0f, pop, r.Caption.CenterX, r.Caption.CenterY);
-            p.Text(text, r.Caption.CenterX, r.Caption.CenterY, NavigationSkin.Balance, C.TextOnColor, r.Caption.Width * 0.94f,
-                r.Caption.Height * 0.62f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
+            p.PushTransform(0f, 0f, pop, box.CenterX, box.CenterY);
+            p.Text(text, box.CenterX, box.CenterY, NavigationSkin.Balance, C.TextOnColor, box.Width * 0.94f,
+                box.Height * 0.62f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
             p.PopTransform();
         }
 
@@ -686,7 +1701,7 @@ namespace Bloomlings.Playtest.Design
         /// 2026-12-18: "the number of hearts minimal, a plaque beside the progress bar"); shaking when a tap found too few, a green
         /// "+" at its end while they are short, a tap then giving ten (the prototype's test); a purchase's price drops from it, "−N".
         /// </summary>
-        private static void HeartsPlaque(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
+        private static void HeartsPlaque(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now, bool interactive = true)
         {
             RooftopRomanceGame game = s.Game;
             p.Mark("ui.minigame.rooftop.hearts");
@@ -726,7 +1741,7 @@ namespace Bloomlings.Playtest.Design
                 p.PopAlpha();
             }
 
-            if (!app.DrawingCovered)
+            if (!app.DrawingCovered && interactive)
             {
                 p.Hit(Kit.Touch(p, plaque), () =>
                 {
@@ -911,76 +1926,43 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The marker's touch box for step <paramref name="step"/> on this page (the preview's taps).</summary>
         internal static Box MarkerTouch(IPainter p, int step) => RooftopRomanceLook.Marker(Regions(p), step).Touch;
 
-        /// <summary>The avatar choice's card parts on this page (the preview's taps).</summary>
-        internal static RooftopChoiceRegions ChoiceRegions(IPainter p) =>
-            RooftopRomanceLook.Choice(ScreenLayout.Card(p.Width, p.Height, p.Insets, RooftopRomanceLook.ChoiceUnits).Body, p.U(1f));
-
         /// <summary>
-        /// The grand chest's avatar, picked once the terrace is done (the owner's word of 2026-12-18: "at the end the player has to
-        /// choose one or the other avatar for 14 February"): the popups' card over the page, no close (one must be taken), its line
-        /// over the two avatars side by side with their names, a tap marking one in a green ring with the check, and Choose
-        /// taking it (kept with the progress and shown on the profile).
+        /// Once the event is completed (the owner's: "keep back and Watch Again"): Watch Again, the cream button at the page's foot,
+        /// and the prototype's start over as plain text over it (the event's next run, for testing).
         /// </summary>
-        private static void Choice(IPainter p, DesignApp app, RooftopRomanceSession s, float now)
+        private static void Again(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now, bool interactive = true)
         {
-            p.Mark("ui.minigame.rooftop.choice");
-            CardRegions card = Kit.Card(p, RooftopRomanceLook.ChoiceUnits, PlaytestText.T("minigame.rooftop.choice_title"), null, Kit.Pop(now - Math.Max(0f, s.ChoiceAt)));
-            RooftopChoiceRegions c = RooftopRomanceLook.Choice(card.Body, p.U(1f));
-            p.Mark("font.shop");
-            var ink = TextLook.Plain(C.InkBrown);
-            p.Text(PlaytestText.T("minigame.rooftop.choice_line"), c.Line.CenterX, c.Line.CenterY, NavigationSkin.Balance, C.InkBrown, c.Line.Width, c.Line.Height * 0.62f / p.U(NavigationSkin.Balance.Size), ink);
-            for (int i = 0; i < c.Avatars.Length; i++)
-            {
-                int k = i;
-                string id = RooftopPlan.Avatars[i];
-                Bloomlings.Client.Meta.Profile.AvatarItem avatar = Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(id)!;
-                Box tile = c.Avatars[i];
-                bool picked = s.Picked == i;
-                float radius = tile.Width * 0.16f;
-                if (picked)
-                {
-                    p.FillRound(tile.Inset(-p.U(12f)), radius + p.U(12f), C.ButtonPrimary);
-                }
-
-                Kit.AvatarPicture(p, tile, avatar, ring: true, radius: radius);
-                if (picked)
-                {
-                    float check = tile.Width * 0.26f;
-                    Kit.CheckBadge(p, tile.Right - (check * 0.25f), tile.Top + (check * 0.25f), check);
-                }
-
-                p.Text(PlaytestText.T("minigame.rooftop.avatar." + avatar.Picture), c.Names[i].CenterX, c.Names[i].CenterY, NavigationSkin.Balance, C.InkBrown, c.Names[i].Width, c.Names[i].Height * 0.7f / p.U(NavigationSkin.Balance.Size), ink);
-                p.Hit(Kit.Touch(p, tile), () =>
-                {
-                    s.Picked = k;
-                    app.Sound.Play(SoundCue.Click);
-                });
-            }
-
-            Kit.PrimaryButton(p, c.Button, PlaytestText.T("minigame.rooftop.choose"), s.Picked < 0 ? null : () =>
-            {
-                if (s.TakeAvatar(app.Meta.Profile))
-                {
-                    app.Sound.Play(SoundCue.Win);
-                }
-            });
-            Kit.EndCard(p);
-        }
-
-        /// <summary>Once the terrace is done: the prototype's start over, the cream button at the page's foot (no green button).</summary>
-        private static void Again(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
-        {
-            if (!s.Game.Finished || s.Busy(now) || s.Game.ChoosesAvatar)
+            if (s.Game.Finale != RooftopFinale.Completed || s.Busy(now))
             {
                 return;
             }
 
-            Kit.SecondaryButton(p, r.Again, PlaytestText.T("minigame.rooftop.again"), app.DrawingCovered ? (Action?)null : () =>
+            bool taps = !app.DrawingCovered && interactive;
+            Kit.SecondaryButton(p, r.Again, PlaytestText.T("minigame.rooftop.watch"), taps ? () =>
             {
-                s.Restart(app.Now);
+                s.Watch(app.Now);
                 app.Sound.Play(SoundCue.Click);
-            }, style: PopupDesign.Label);
+            } : (Action?)null, style: PopupDesign.Label);
+            // The start over: plain text in the caption's white letters (the floor under it is dark wood at night).
+            Box test = RestartBox(r);
+            p.Mark("ui.button.text");
+            p.Mark("font.shop");
+            p.Text(PlaytestText.T("minigame.rooftop.again"), test.CenterX, test.CenterY, NavigationSkin.Balance, C.TextOnColor, test.Width,
+                test.Height * 0.36f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
+            if (taps)
+            {
+                p.Hit(Kit.Touch(p, test), () =>
+                {
+                    s.Restart(app.Now);
+                    app.Sound.Play(SoundCue.Click);
+                });
+            }
         }
+
+        /// <summary>The prototype's start over over Watch Again (the preview's taps).</summary>
+        internal static Box RestartBox(RooftopRegions r) =>
+            new Box(r.Again.Left + (r.Again.Width * 0.1f), r.Again.Top - (r.Unit * RooftopRomanceLook.Gap) - r.Again.Height, r.Again.Right - (r.Again.Width * 0.1f),
+                r.Again.Top - (r.Unit * RooftopRomanceLook.Gap));
 
         // ---- The explainer -----------------------------------------------------------------------------------------------------
 

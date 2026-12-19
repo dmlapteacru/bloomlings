@@ -513,6 +513,7 @@ if (luckyMotion)
 if (rooftopMotion)
 {
     Fixtures.RooftopMotionVideo(content, Path.Combine(outDir, "rooftop-motion"));
+    Console.WriteLine("rooftop-motion: the finale's sound from frame " + Fixtures.RooftopMotionSoundFrame + " (30 a second)");
     return 0;
 }
 
@@ -657,5 +658,13 @@ namespace Bloomlings.Playtest.Preview
         public void Collect(Bloomlings.Client.UI.Design.ClearStyle style, int step)
         {
         }
+
+        /// <summary>The tracks asked for, in order (null a stop): the frames check a video's sound starts and stops.</summary>
+        public List<string?> Tracks { get; } = new List<string?>();
+
+        public void Track(string? name) => Tracks.Add(name);
+
+        /// <summary>Silent: the video keeps the page's clock.</summary>
+        public float? TrackSeconds => null;
     }
 }

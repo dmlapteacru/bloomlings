@@ -33,7 +33,7 @@ namespace Bloomlings.Client.Tests
             // Edit profile's raised track (ui.tabs.raised*; the owner's request of 2026-12-18 to come closer to them), and the 12
             // of Rooftop Romance (minigame.rooftop.*: the plum round the scene, the logo's pink and outline, the hearts, the
             // pointing hand's circle, a chest's tooltip; the owner's scene, example and screenshot of 2026-12-18).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(325));
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(326));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

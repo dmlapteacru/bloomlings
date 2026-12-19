@@ -13,6 +13,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The steps, the empty terrace (0) to the surprise (19).</summary>
         public const int Steps = 20;
 
+        /// <summary>The finale video's frames (<c>rooftop-finale-001</c> on) and their rate (frames a second).</summary>
+        public const int FinaleFrames = 241;
+
+        public const float FinaleFps = 24f;
+
         /// <summary>Every layer in z order (the backgrounds first).</summary>
         public static readonly RooftopLayer[] Layers =
         {

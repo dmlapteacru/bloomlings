@@ -17,7 +17,7 @@ namespace Bloomlings.Playtest
         private static readonly string[] Folders =
         {
             "backgrounds", "brand", "icons", "badges", "decor", "album", "avatars", "heromotion", "characters/2d", "characters/3d",
-            "rounds", "rounds/levels", "rounds/pictures", "shop", "navigation", "gameplay", "slingshot",
+            "rounds", "rounds/levels", "rounds/pictures", "shop", "navigation", "gameplay", "slingshot", "audio",
         };
 
         private readonly AssetManager _assets;

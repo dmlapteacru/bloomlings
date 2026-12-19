@@ -296,5 +296,14 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>A tile's clear in the level's style: its collect on the pod's ladder step and its micro haptic.</summary>
         void Collect(Bloomlings.Client.UI.Design.ClearStyle style, int step);
+
+        /// <summary>
+        /// Plays the track <paramref name="name"/> (an audio file the APK carries, <c>audio/name.m4a</c>: a video's sound) from its
+        /// start, stopping the one playing; null stops it. Under the sound effects' toggle; the preview records it.
+        /// </summary>
+        void Track(string? name);
+
+        /// <summary>The seconds into the track now playing, null while none plays (not started yet, stopped, or none): a video's clock.</summary>
+        float? TrackSeconds { get; }
     }
 }

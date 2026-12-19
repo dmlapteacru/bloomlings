@@ -82,6 +82,8 @@
     <AndroidAsset Include="../../client/Assets/Bloomlings/Art/Heroes/Resources/HeroMotion/*.png" Link="Assets/heromotion/%(Filename)%(Extension)" />
     <!-- The owner's hero video looks (the pilot of 2026-12-09, tools/heroanim/import-hero-video.mjs): palette frames found as hero frames. -->
     <AndroidAsset Include="../herovideo/*.png;../herovideo/*.webp" Link="Assets/heromotion/%(Filename)%(Extension)" />
+    <!-- The finale's sound (tools/rooftop-romance/prepare_rooftop.py), played with its video's frames. -->
+    <AndroidAsset Include="../audio/*.m4a" Link="Assets/audio/%(Filename)%(Extension)" />
   </ItemGroup>
   <Import Project="../OptimizeAssets.targets" />
   <Import Project="../OnlineServices.props" />

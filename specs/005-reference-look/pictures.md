@@ -414,6 +414,7 @@ picture is left out; the plum backdrop stands in for the scene.
 | P5 | `rooftop-hand.png` | 256 × 313 | the owner's pointing glove in the circle where the next piece goes | `ui.minigame.rooftop.marker` |
 | P6 | `rooftop-heart.png` | 192 × 167 | the owner's glossy heart: the hearts' plaque, the price, the bubbles' token | `ui.minigame.rooftop.heart` |
 | P7 | `rooftop-chest.png`, `rooftop-grand-chest.png` | 256 × 208, 320 × 307 | the owner's blue chest of a chapter and his crowned grand chest on the bar | `ui.minigame.rooftop.chest` |
+| P8 | `rooftop-finale-still.jpg`, `rooftop-finale-blur.jpg` | 432 × 912 each, JPEG | the owner's finale video's last frame (the heroes' date) and its blurred copy: the grand chest's background, the still standing in for a skipped or missing video; the video's 241 frames are `playtest/herovideo/rooftop-finale-NNN.webp` and its sound `playtest/audio/rooftop-finale.m4a` | `ui.minigame.rooftop.finale` |
 
 The glove, the heart and the chests came the same day after the first look; while one is missing, a drawn glove, a drawn
 heart and Heart Week's chests stand in. The title is drawn until the owner sends a logo.

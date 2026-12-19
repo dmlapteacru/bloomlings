@@ -1,4 +1,5 @@
 using System;
+using Bloomlings.Client.Meta.MiniGames;
 using System.Collections.Generic;
 using System.IO;
 using Bloomlings.Client.App.Progression;
@@ -72,6 +73,7 @@ namespace Bloomlings.Playtest
             Wardrobe = new WardrobeService(Save, Cosmetics, _saves.Save, Economy);
             Profile = new ProfileService(Save, config, clock, _saves.Save, Economy);
             Clearing = new ClearingService(Save, config, _saves.Save, Economy);
+            Events = new EventRewards(Save, Economy, clock, _saves.Save);
             AlbumCatalog album = albumCatalog ?? AlbumCatalog;
             Album = new AlbumService(Save, album, albumLevels ?? AlbumService.PictureLevels(album, null), config, Economy, _saves.Save);
             Progression = new ProgressionService(Save, UnlockRoadmap.Default, _saves.Save);
@@ -117,6 +119,9 @@ namespace Bloomlings.Playtest
 
         /// <summary>The board's clearing styles: the free one (Munchers), the bought ones (spec 005 FR-038).</summary>
         public ClearingService Clearing { get; }
+
+        /// <summary>Events' rewards credited once under their keys (Rooftop Romance's grand chest).</summary>
+        public EventRewards Events { get; }
 
         /// <summary>Unlocks reached by the last win (the Home and win card mention them).</summary>
         public List<UnlockEntry> NewUnlocks { get; } = new List<UnlockEntry>();

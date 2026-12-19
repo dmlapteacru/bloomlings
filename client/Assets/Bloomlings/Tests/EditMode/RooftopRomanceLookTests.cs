@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -185,24 +186,61 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheAvatarChoice_ShowsTheTwoSideBySide_OverItsButton_InTheCard()
+        public void TheFinale_FollowsTheOwnersTable()
         {
-            foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 72f, 0f), (1536f, 2048f, 48f, 32f) })
+            Assert.That(RooftopFinaleLook.Fill(0.9f) == 0f && RooftopFinaleLook.Fill(2.5f) == 1f, Is.True, "the bar fills between 1 and 2.5 s");
+            Assert.That(RooftopFinaleLook.Glint(1f) < 0f && RooftopFinaleLook.Glint(1.8f) >= 0f && RooftopFinaleLook.Glint(2.4f) < 0f, Is.True, "the glint sweeps once");
+            float top = Enumerable.Range(0, 60).Select(i => RooftopFinaleLook.Pulse(1.9f + (i * 0.01f))).Max();
+            Assert.That(top, Is.EqualTo(1.2f).Within(0.01f), "the chest grows to 120 %");
+            Assert.That(RooftopFinaleLook.Pulse(1f) == 1f && RooftopFinaleLook.Pulse(2.6f) == 1f, Is.True, "and back");
+            Assert.That(RooftopFinaleLook.UiAlpha(2.5f) == 1f && RooftopFinaleLook.UiAlpha(3.2f) == 0f, Is.True, "the interface fades from 2.5 s");
+            Assert.That(RooftopFinaleLook.ZoomAt(2.5f), Is.EqualTo(1f));
+            Assert.That(RooftopFinaleLook.ZoomAt(4f), Is.EqualTo(1.04f).Within(1e-4f), "a 4 % zoom by 4 s");
+            Assert.That(RooftopFinaleLook.Black(4f) == 0f && RooftopFinaleLook.Black(4.4f) == 1f && RooftopFinaleLook.Black(4.55f) == 1f && RooftopFinaleLook.Black(5f) == 0f, Is.True,
+                "black in 0.4 s, held 0.2 s, the first frame in 0.4 s");
+            Assert.That(RooftopFinaleLook.VideoUp(4.55f) == false && RooftopFinaleLook.VideoUp(4.65f), Is.True, "the first frame under the black's end");
+            Assert.That(RooftopFinaleLook.VideoSeconds, Is.EqualTo(RooftopScene.FinaleFrames / RooftopScene.FinaleFps).Within(1e-4f));
+            Assert.That(RooftopScene.FinaleFrames == 241 && RooftopScene.FinaleFps == 24f, Is.True, "the owner's 10 s at 24 frames a second");
+            Assert.That(RooftopFinaleLook.Frame(-1f) == 0 && RooftopFinaleLook.Frame(1f) == 24 && RooftopFinaleLook.Frame(99f) == RooftopScene.FinaleFrames - 1, Is.True);
+            Assert.That(RooftopFinaleLook.FrameName(0) == "rooftop-finale-001" && RooftopFinaleLook.FrameName(240) == "rooftop-finale-241", Is.True);
+            Assert.That(RooftopFinaleLook.Blur(0.5f) == 0f && RooftopFinaleLook.Blur(0.9f) == 1f, Is.True, "the last frame held 0.5 s, then blurred");
+            Assert.That(RooftopFinaleLook.Enter(RooftopFinaleLook.EnterAt).Alpha == 0f && RooftopFinaleLook.Enter(RooftopFinaleLook.ReadyAt).Scale == 1f
+                && RooftopFinaleLook.ReadyAt - RooftopFinaleLook.EnterAt == 1f, Is.True, "the chest comes on in 1 s");
+            Assert.That(RooftopFinaleLook.Burst(RooftopFinaleLook.BurstAt + RooftopFinaleLook.BurstSeconds).Alpha, Is.EqualTo(0f).Within(1e-3f), "gone in its light");
+            float opened = RooftopFinaleLook.RewardAt(0);
+            float open = RooftopFinaleLook.BurstAt + RooftopFinaleLook.BurstSeconds;
+            Assert.That(open >= 1.5f && open <= 2f && opened <= open, Is.True, "the chest shaken and opened in 1.5–2 s of the tap, its rewards coming out as it bursts");
+            Assert.That(RooftopFinaleLook.RewardAt(1) - opened, Is.EqualTo(0.2f).Within(1e-5f), "the rewards 0.2 s apart");
+            IReadOnlyList<HeartWeekPrize> rewards = RooftopFinaleLook.Rewards(RooftopPlan.Grand);
+            Assert.That(rewards.Count == 5 && rewards[0].Coins && rewards.Skip(1).All(x => !x.Coins) && rewards.Last().Booster == "bloom_burst", Is.True,
+                "by value: the coins, the boosters, Bloom Burst the dearest");
+            Assert.That(RooftopFinaleLook.Count(RooftopPlan.Grand), Is.EqualTo(6), "the avatars last, the most valuable");
+            Assert.That(RooftopFinaleLook.CollectAt(6), Is.GreaterThan(RooftopFinaleLook.RewardAt(5)), "Collect after them");
+        }
+
+        [Test]
+        public void TheChestScreen_FitsTheTitleTheRewardsTheAvatarsAndCollect()
+        {
+            foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 72f, 0f), (1536f, 2048f, 48f, 32f), (720f, 1280f, 48f, 0f) })
             {
-                var insets = new Insets(top, bottom);
+                var screen = new Box(0f, 0f, w, h);
+                Box safe = ScreenLayout.SafeArea(w, h, new Insets(top, bottom));
                 float u = DesignTokens.ScaleFor(w, h);
-                CardRegions card = ScreenLayout.Card(w, h, insets, RooftopRomanceLook.ChoiceUnits);
-                RooftopChoiceRegions c = RooftopRomanceLook.Choice(card.Body, u);
+                RooftopFinaleRegions f = RooftopFinaleLook.Layout(screen, safe, u, 5, 2);
                 string at = w + "x" + h;
-                Assert.That(c.Avatars.Length == 2 && c.Names.Length == 2, Is.True);
-                Assert.That(c.Avatars[0].Right < c.Avatars[1].Left && c.Avatars[0].Top == c.Avatars[1].Top, Is.True, at + ": side by side");
-                Assert.That(c.Line.Bottom <= c.Avatars[0].Top && c.Names[0].Top >= c.Avatars[0].Bottom && c.Names[0].Bottom <= c.Button.Top, Is.True, at + ": the line, the avatars, their names, the button");
-                Assert.That(new[] { c.Line, c.Avatars[0], c.Avatars[1], c.Button }.All(b => b.Within(card.Body.Inset(-1f))), Is.True, at + ": in the card's body");
-                Assert.That(c.Avatars[0].Width, Is.GreaterThan(200f * u), at + ": big enough to see and tap");
+                var all = f.Rewards.Concat(f.Avatars).Concat(f.Names).Append(f.Title).Append(f.Pick).Append(f.Collect).Append(f.Chest).Append(f.Hint).Append(f.Skip).ToList();
+                Assert.That(all.All(b => b.Within(safe.Inset(-1f))), Is.True, at + ": in the safe area");
+                Assert.That(f.Title.Bottom <= f.Rewards[0].Top && f.Rewards[4].Bottom <= f.Pick.Top && f.Pick.Bottom <= f.Avatars[0].Top
+                    && f.Names[0].Bottom <= f.Collect.Top, Is.True, at + ": the title, the rewards, the line, the avatars and Collect in a column");
+                Assert.That(f.Rewards[0].Top == f.Rewards[2].Top && f.Rewards[3].Top > f.Rewards[0].Bottom, Is.True, at + ": three a row");
+                Assert.That(f.Avatars[0].Right < f.Avatars[1].Left && f.Avatars[0].Width > 150f * u, Is.True, at + ": the two side by side, big enough to tap");
+                Assert.That(f.Title.Bottom <= f.Chest.Top && f.Chest.Bottom <= f.Hint.Top, Is.True, at + ": the title over the closed chest, the hint under it");
+                Assert.That(f.Skip.Right <= safe.Right && f.Skip.Top <= safe.Top + (40f * u), Is.True, at + ": Skip at the top right");
             }
 
             (Box back, Box front) = RooftopRomanceLook.AvatarPair(new Box(0f, 0f, 100f, 100f));
             Assert.That(back.Left == 0f && back.Top == 0f && front.Right == 100f && front.Bottom == 100f && front.Left < back.Right, Is.True, "one over the other's corner");
+            Assert.That(RooftopFinaleLook.Cover(new Box(0f, 0f, 1080f, 2340f), 432, 912).Within(new Box(-60f, -1f, 1140f, 2341f)), Is.True, "the video covers a phone, a sliver lost at its sides");
         }
 
         [Test]
@@ -215,12 +253,14 @@ namespace Bloomlings.Client.Tests
                 .Concat(RooftopScene.Layers.Where(l => l.ShadowPicture != null).Select(l => l.ShadowPicture!))
                 .Append(OwnerPictures.RooftopBubble)
                 .Concat(new[] { OwnerPictures.RooftopHand, OwnerPictures.RooftopHeart, OwnerPictures.RooftopChest, OwnerPictures.RooftopGrandChest })
+                .Concat(new[] { OwnerPictures.RooftopFinaleStill, OwnerPictures.RooftopFinaleBlur })
                 .Distinct()
                 .ToList();
-            Assert.That(pictures.Count, Is.EqualTo(19 + 18 + 1 + 4), "the day, the night, 17 objects, 18 shadows, the bubble, the glove, the heart and the two chests");
+            Assert.That(pictures.Count, Is.EqualTo(19 + 18 + 1 + 4 + 2), "the day, the night, 17 objects, 18 shadows, the bubble, the glove, the heart, the two chests and the finale's still and blur");
             foreach (string picture in pictures)
             {
-                string file = OwnerPictures.RooftopFile(picture) + (picture == OwnerPictures.RooftopDay || picture == OwnerPictures.RooftopNight ? string.Empty : ".png");
+                string file = OwnerPictures.RooftopFile(picture);
+                file += file.EndsWith(".jpg", StringComparison.Ordinal) ? string.Empty : ".png";
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);
                 Assert.That(notices, Does.Contain("| `client/Assets/Bloomlings/Art/Decor/Resources/Decor/" + file + "` |"), file);
                 Assert.That(source, Does.Contain("`" + file + "`"), file);

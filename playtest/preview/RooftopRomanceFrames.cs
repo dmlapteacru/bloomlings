@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
@@ -11,10 +12,13 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Rooftop Romance (the owner's scene of 2026-12-18; the plan's Bloom Makeover, catalogue game 23; frames 640–651): Home's
+    /// Rooftop Romance (the owner's scene of 2026-12-18; the plan's Bloom Makeover, catalogue game 23; frames 640–659): Home's
     /// dinner-for-two bubble opening the page, the empty terrace with the lanterns' sketch, the piano appearing, the first chapter's
-    /// chest, the linen fading in over the table, the night fading in, too few hearts, the terrace done, the explainer and the
-    /// chests' tooltips; <c>--rooftop-motion</c> writes the whole assembly's video frames.
+    /// chest, the linen fading in over the table, the night fading in, too few hearts, the explainer and the chests' tooltips; and
+    /// the finale (the owner's Makeover_Finale.md and his video): the whole of it to the done terrace, the open chest's rewards,
+    /// the bar's fill and glint, the zoom, the black, the video with Skip, the chest waiting, its opening, a missing video with a
+    /// restart before and after the opening, and a double Collect, a write failing after the credit and Watch Again (the reward
+    /// credited once in every case); <c>--rooftop-motion</c> writes the whole assembly's and the finale's video frames.
     /// </summary>
     public static partial class Fixtures
     {
@@ -42,6 +46,35 @@ namespace Bloomlings.Playtest.Preview
             }
 
             void Buy(SkiaPainter p, DesignApp app) => Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
+
+            // The grand chest's reward as the save holds it: the coins, each booster's charges, the ledger's entries for it.
+            (long Coins, int Extra, int Shuffle, int Return, int Burst, int Entries) Wallet(DesignApp app) =>
+                (app.Meta.Economy.Petals, app.Meta.Save.Boosters.Get(BoosterKind.ExtraSlot), app.Meta.Save.Boosters.Get(BoosterKind.Shuffle),
+                    app.Meta.Save.Boosters.Get(BoosterKind.Return), app.Meta.Save.Boosters.Get(BoosterKind.BloomBurst),
+                    app.Meta.Save.Purchases.Ledger.Count(e => e.ProductId == RooftopPlan.GrandReward));
+
+            void CreditedOnce((long Coins, int Extra, int Shuffle, int Return, int Burst, int Entries) before, DesignApp app, string why)
+            {
+                var after = Wallet(app);
+                RooftopChest g = RooftopPlan.Grand;
+                Expect(after.Coins == before.Coins + g.Coins && after.Extra == before.Extra + g.Boosters.ExtraSlot && after.Shuffle == before.Shuffle + g.Boosters.Shuffle
+                    && after.Return == before.Return + g.Boosters.Return && after.Burst == before.Burst + g.Boosters.BloomBurst && after.Entries == before.Entries + 1,
+                    "the grand chest credited exactly once: " + why);
+            }
+
+            // The finale from the gift's purchase on a terrace at 18: the seconds since it.
+            DesignApp Gift(SkiaPainter p, string data)
+            {
+                DesignApp app = Open(p, data, RooftopPlan.LastStep - 1, 10);
+                Buy(p, app);
+                Run(app, p, 0.05f);
+                Expect(app.Rooftop.Game.Finished && app.Rooftop.Game.Finale == RooftopFinale.Closed && app.Rooftop.FinaleAt > RooftopRomanceSession.Never, "the gift bought: the chest's right saved, closed, the finale on");
+                return app;
+            }
+
+            void To(SkiaPainter p, DesignApp app, float seconds) => Run(app, p, Math.Max(0.01f, app.Rooftop.FinaleAt + seconds - app.Now));
+
+            Silence Sound(DesignApp app) => (Silence)app.Sound;
 
             yield return new Fixture(640, "rooftop-home", "Home with Rooftop Romance's bubble (the owner's dinner for two) at the right under Lucky Mushrooms, the time left on it, opening the terrace", (p, data) =>
             {
@@ -152,28 +185,56 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.rooftop.empty")), "Win levels to earn hearts!");
             });
 
-            yield return new Fixture(647, "rooftop-done", "The terrace done by night after the grand chest's avatar was picked (Heart King, now the profile's avatar): the surprise on the table, The terrace is ready!, the grand chest reached, the prototype's cream Start over; opened again it shows at once as it was left", (p, data) =>
+            yield return new Fixture(647, "rooftop-done", "The whole finale to the done terrace (the owner's Makeover_Finale.md): the gift bought, the bar filled with its glint and the chest's pulse, the interface faded and the zoom, the black, his video with its sound to the end, the chest over its last frame blurred, opened, the Heart King picked, Collect (the reward credited once, the avatar on the profile), then the done terrace by night with back and Watch Again", (p, data) =>
             {
-                DesignApp app = Open(p, data, 18, 5);
-                Buy(p, app);
+                DesignApp app = Gift(p, data);
+                var before = Wallet(app);
+                Expect(app.Rooftop.Buy(app.Now) == RooftopBuy.Done && app.Rooftop.Game.Hearts == 10 - RooftopPlan.Price(RooftopPlan.LastStep), "no second purchase");
+                p.Slots.Clear();
+                Run(app, p, 0.05f);
+                Expect(!p.Slots.Contains("ui.minigame.rooftop.marker"), "no hand");
+                To(p, app, 1.9f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Sequence, "the sequence plays");
+                To(p, app, 4.35f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Sequence && RooftopFinaleLook.Black(app.Now - app.Rooftop.FinaleAt) > 0.5f, "going to black");
+                Expect(!Sound(app).Tracks.Contains(RooftopRomanceSession.TrackName), "no sound before the video");
+                To(p, app, 5.3f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Video && Sound(app).Tracks.LastOrDefault() == RooftopRomanceSession.TrackName, "the video from 5 s with its sound");
+                p.Slots.Clear();
+                To(p, app, 6.5f);
+                Expect(!p.Slots.Contains("ui.minigame.rooftop.skip"), "no Skip in its first 2 s");
+                To(p, app, 7.4f);
+                Expect(p.Slots.Contains("ui.minigame.rooftop.skip"), "Skip after 2 s");
+                To(p, app, RooftopFinaleLook.VideoStart + RooftopFinaleLook.VideoSeconds + 0.2f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && app.Rooftop.Ended && Sound(app).Tracks.LastOrDefault() == null, "the video ended: the chest's part, the sound stopped");
+                p.DrawnSprites.Clear();
+                Run(app, p, 0.2f);
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.FramePicture(RooftopScene.FinaleFrames - 1)), "its last frame held");
+                Run(app, p, RooftopFinaleLook.ReadyAt);
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.complete")) && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")), "Event Complete!, Tap to Open");
+                Tap(p, new Box(40f, p.Height * 0.85f, 120f, p.Height * 0.85f + 80f));
                 Run(app, p, 0.1f);
-                Expect(!app.Rooftop.Choosing(app.Now), "the choice waits for the gift and the grand chest");
-                Run(app, p, RooftopRomanceLook.AppearSeconds + ProgressMotion.Seconds + RooftopRomanceLook.ChoiceDelay + 0.4f);
-                Expect(app.Rooftop.Game.Finished && app.Rooftop.Choosing(app.Now), "the surprise finishes the terrace, the avatar to pick");
-                Expect(Shows(p, PlaytestText.T("minigame.rooftop.choice_title")) && !Shows(p, PlaytestText.T("minigame.rooftop.again")), "the choice before Start over");
-                RooftopChoiceRegions c = RooftopRomanceScreen.ChoiceRegions(p);
-                Tap(p, c.Button);
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened, "a tap anywhere opens it");
+                Run(app, p, RooftopFinaleLook.CollectAt(RooftopFinaleLook.Count(RooftopPlan.Grand)) + 0.4f);
+                RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+                Tap(p, f.Collect);
                 Run(app, p, 0.1f);
-                Expect(app.Rooftop.Game.ChoosesAvatar, "Choose waits for a pick");
-                Tap(p, c.Avatars[1]);
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && Wallet(app).Entries == before.Entries, "Collect waits for an avatar");
+                Tap(p, f.Avatars[1]);
                 Run(app, p, 0.1f);
-                Tap(p, c.Button);
-                Run(app, p, 0.6f);
+                Tap(p, f.Collect);
+                Run(app, p, 0.1f);
                 string king = RooftopPlan.Avatars[1];
-                Expect(app.Rooftop.Game.Avatar == king && app.Meta.Profile.Avatar.Id == king, "the Heart King picked, on the profile");
-                Expect(Shows(p, PlaytestText.T("minigame.rooftop.ready")) && Shows(p, PlaytestText.T("minigame.rooftop.again")), "The terrace is ready!, Start over");
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Completed && app.Meta.Profile.Avatar.Id == king, "collected: the Heart King on the profile");
+                CreditedOnce(before, app, "Collect");
+                Run(app, p, RooftopFinaleLook.BackSeconds + 0.3f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Terrace && Shows(p, PlaytestText.T("minigame.rooftop.watch")) && Shows(p, PlaytestText.T("minigame.rooftop.ready")), "the done terrace, Watch Again");
                 DesignApp again = App(data);
-                Expect(again.Rooftop.Game.Progress == RooftopPlan.LastStep && again.Rooftop.Game.Avatar == king && again.Rooftop.BoughtAt < 0f, "the progress and the pick kept in the data folder, shown at once");
+                again.OpenRooftop();
+                Run(again, p, 0.3f);
+                Expect(again.Rooftop.Game.Finale == RooftopFinale.Completed && again.Rooftop.Stage(again.Now) == RooftopStage.Terrace, "opened again: the terrace without the chest");
+                CreditedOnce(before, again, "after a restart");
+                Run(app, p, 0.2f);
             });
 
             yield return new Fixture(648, "rooftop-explainer", "Rooftop Romance's explainer: the bar lit (every chapter opens a chest), the hand lit where the next piece goes (tap it to build), the hearts' plaque lit (win levels to earn hearts)", (p, data) =>
@@ -243,20 +304,192 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("minigame.rooftop.one_of_two")) && p.Slots.Contains("ui.minigame.rooftop.choice"), "and the two avatars, 1 of 2");
             });
 
-            yield return new Fixture(651, "rooftop-avatar-choice", "The grand chest's avatar to pick once the terrace is done (the owner's word: one or the other for 14 February): the card over the night terrace, the Heart Princess and the Heart King, the princess tapped in a green ring with the check, Choose", (p, data) =>
+            yield return new Fixture(651, "rooftop-rewards", "The grand chest open (the page opened on it: the same rewards at once): Event Complete!, the four boosters ×2 and 500 coins, Pick your Valentine's avatar over the Heart Princess (tapped, in a green ring with the check) and the Heart King, Collect", (p, data) =>
             {
-                DesignApp app = Open(p, data, 18, 5);
-                Buy(p, app);
-                Run(app, p, RooftopRomanceLook.AppearSeconds + ProgressMotion.Seconds + RooftopRomanceLook.ChoiceDelay + 0.5f);
-                RooftopChoiceRegions c = RooftopRomanceScreen.ChoiceRegions(p);
-                Tap(p, c.Avatars[0]);
+                DesignApp app = Open(p, data, 0, 5);
+                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, RooftopFinale.Opened);
+                Run(app, p, 0.2f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && app.Rooftop.CollectShown(app.Now), "the open chest's rewards and Collect at once");
+                RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+                Tap(p, f.Avatars[0]);
                 p.Slots.Clear();
                 Run(app, p, 0.4f);
-                Expect(app.Rooftop.Picked == 0 && app.Rooftop.Game.ChoosesAvatar, "the princess picked, not taken yet");
-                Expect(p.Slots.Contains("ui.minigame.rooftop.choice") && Shows(p, PlaytestText.T("minigame.rooftop.avatar.bloom_heart_princess_motion")) && Shows(p, PlaytestText.T("minigame.rooftop.avatar.sprig_heart_king_motion")), "both avatars with their names");
-                Tap(p, new Box(4f, 4f, 40f, 40f));
+                Expect(app.Rooftop.Game.Avatar == RooftopPlan.Avatars[0] && app.Rooftop.Game.CanCollect, "the princess picked, Collect ready");
+                Expect(p.Slots.Contains("ui.minigame.rooftop.choice") && p.Slots.Contains("ui.minigame.rooftop.reward") && Shows(p, "500") && Shows(p, PlaytestText.F("offer.times", 2)), "the rewards");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.avatar.bloom_heart_princess_motion")) && Shows(p, PlaytestText.T("minigame.rooftop.avatar.sprig_heart_king_motion")), "both avatars with their names");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.pick")) && Shows(p, PlaytestText.T("minigame.rooftop.collect")), "the line and Collect");
+                Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+                Expect(f.Rewards.Concat(f.Avatars).Append(f.Collect).Append(f.Title).All(b => b.Within(safe.Inset(-1f))), "in the safe area");
+                Expect(RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt"))).Avatar == RooftopPlan.Avatars[0], "the pick written");
+            });
+
+            yield return new Fixture(652, "rooftop-finale-fill", "The finale at 1.9 s: the gift in place, the bar filled to the end with its gold glint sweeping, the grand chest grown toward 120 %, still closed", (p, data) =>
+            {
+                DesignApp app = Gift(p, data);
+                To(p, app, 1.4f);
+                p.Slots.Clear();
+                To(p, app, 1.9f);
+                Expect(p.Slots.Contains("ui.minigame.rooftop.glint") && p.Slots.Contains("ui.minigame.rooftop.progress"), "the glint along the bar");
+                Expect(RooftopFinaleLook.Pulse(app.Now - app.Rooftop.FinaleAt) >= 1f, "the chest's pulse");
+                Expect(!p.Slots.Contains("ui.minigame.rooftop.marker") && !Shows(p, PlaytestText.T("minigame.rooftop.ready")), "no hand, no caption");
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Closed, "the chest still closed");
+            });
+
+            yield return new Fixture(653, "rooftop-finale-zoom", "The finale at 3.2 s: the interface gone, the done terrace by night zooming in (4 % by 4 s)", (p, data) =>
+            {
+                DesignApp app = Gift(p, data);
+                To(p, app, 3.2f);
+                Expect(RooftopFinaleLook.UiAlpha(app.Now - app.Rooftop.FinaleAt) < 0.01f && RooftopFinaleLook.ZoomAt(app.Now - app.Rooftop.FinaleAt) > 1.01f, "the interface faded, the zoom on");
+                RooftopRegions r = RooftopRomanceScreen.Regions(p);
+                Tap(p, r.Close);
+                Run(app, p, 0.05f);
+                Expect(app.IsOpen(Overlay.MiniGameRooftop), "nothing taps while the finale plays");
+            });
+
+            yield return new Fixture(654, "rooftop-finale-black", "The finale at 4.8 s: the black (in 0.4 s, held 0.2 s) going off the video's first frame", (p, data) =>
+            {
+                DesignApp app = Gift(p, data);
+                To(p, app, 4.4f);
+                p.DrawnSprites.Clear();
+                To(p, app, 4.8f);
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.FramePicture(0)), "the video's first frame under the black");
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Sequence, "before the video plays");
+            });
+
+            yield return new Fixture(655, "rooftop-finale-video", "The owner's video 4 s in (the heroes' date on the done terrace), its sound playing, Skip at the top right", (p, data) =>
+            {
+                DesignApp app = Gift(p, data);
+                To(p, app, 8.6f);
+                p.DrawnSprites.Clear();
+                p.Slots.Clear();
+                To(p, app, 9f);
+                Expect(p.Slots.Contains("ui.minigame.rooftop.skip") && Shows(p, PlaytestText.T("minigame.rooftop.skip")), "Skip");
+                Expect(p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "rooftop-finale-", StringComparison.Ordinal) && n != RooftopRomanceScreen.FramePicture(0)), "the video playing");
+                Expect(app.Rooftop.TrackOn && Sound(app).Tracks.LastOrDefault() == RooftopRomanceSession.TrackName, "its sound");
+            });
+
+            yield return new Fixture(656, "rooftop-finale-chest", "Skipped: the still with the heroes blurred and darkened by 60 %, the closed grand chest in gold rays, Event Complete!, Tap to Open", (p, data) =>
+            {
+                DesignApp app = Gift(p, data);
+                To(p, app, 7.6f);
+                Tap(p, RooftopRomanceScreen.SkipBox(p, app.Rooftop));
+                Run(app, p, 0.05f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && !app.Rooftop.Ended && !app.Rooftop.TrackOn && Sound(app).Tracks.LastOrDefault() == null, "Skip: the chest, the sound stopped");
+                p.DrawnSprites.Clear();
+                Run(app, p, RooftopFinaleLook.ReadyAt + 0.4f);
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Still) == p.HasSprite(RooftopRomanceScreen.Still), "the still with the heroes");
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Blurred) == p.HasSprite(RooftopRomanceScreen.Blurred), "blurred");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.complete")) && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")) && app.Rooftop.Game.Finale == RooftopFinale.Closed, "waiting for a tap");
+                Expect(RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt"))).Finale == RooftopFinale.Closed, "the chest's right written");
+            });
+
+            yield return new Fixture(657, "rooftop-finale-open", "The tap: the grand chest shaken and bursting into light, its first rewards flying out", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 0, 5);
+                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, RooftopFinale.Closed);
+                Run(app, p, RooftopFinaleLook.EnterSeconds + 0.3f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && app.Rooftop.Game.Finale == RooftopFinale.Closed, "the closed chest");
+                Tap(p, new Box(p.Width * 0.5f, p.Height * 0.5f, p.Width * 0.5f + 40f, p.Height * 0.5f + 40f));
+                Run(app, p, 0.05f);
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && app.Rooftop.OpenAt > RooftopRomanceSession.Never, "opened and written");
+                p.Slots.Clear();
+                Run(app, p, RooftopFinaleLook.BurstAt + 0.35f);
+                Expect(p.Slots.Contains("ui.minigame.rooftop.reward"), "the rewards coming out");
+                Expect(!app.Rooftop.CollectShown(app.Now), "Collect after them");
+            });
+
+            yield return new Fixture(658, "rooftop-finale-restore", "No video in the build and a restart before the opening: the still with the heroes in the video's place, the closed chest found again on the next launch (opened, a restart then finds the same rewards with Collect); nothing credited until Collect", (p, data) =>
+            {
+                DesignApp app = Open(p, data, RooftopPlan.LastStep - 1, 10);
+                app.Rooftop.VideoMissing = true;
+                var before = Wallet(app);
+                Buy(p, app);
+                Run(app, p, 0.05f);
+                p.DrawnSprites.Clear();
+                To(p, app, 4.8f);
+                Expect(!p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "rooftop-finale-", StringComparison.Ordinal)), "no video frame");
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Still) == p.HasSprite(RooftopRomanceScreen.Still), "the still in its place");
+                To(p, app, 5.2f);
+                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && !Sound(app).Tracks.Contains(RooftopRomanceSession.TrackName), "straight on to the chest, no sound");
+                // A restart before the opening: the closed chest again.
+                DesignApp next = App(data);
+                next.OpenRooftop();
+                next.Rooftop.VideoMissing = true;
+                Run(next, p, 0.2f);
+                Expect(next.Rooftop.Game.Finale == RooftopFinale.Closed && next.Rooftop.Stage(next.Now) == RooftopStage.Chest, "the closed chest restored");
+                Run(next, p, RooftopFinaleLook.EnterSeconds + 0.2f);
+                Tap(p, new Box(60f, p.Height * 0.3f, 120f, p.Height * 0.3f + 60f));
+                Run(next, p, 0.2f);
+                Expect(next.Rooftop.Game.Finale == RooftopFinale.Opened, "opened");
+                // A restart after the opening: the same rewards with Collect.
+                DesignApp third = App(data);
+                third.OpenRooftop();
+                Run(third, p, 0.2f);
+                Expect(third.Rooftop.Game.Finale == RooftopFinale.Opened && third.Rooftop.Game.Chest == RooftopPlan.Grand && third.Rooftop.CollectShown(third.Now), "the open chest restored with Collect");
+                var now = Wallet(third);
+                Expect(now.Coins == before.Coins && now.Entries == before.Entries, "nothing credited before Collect");
+                // The frame: the restored closed chest.
+                DesignApp shown = App(data);
+                shown.Rooftop.Set(RooftopPlan.LastStep, 0, shown.Now, RooftopFinale.Closed);
+                DesignApp last = App(data);
+                last.OpenRooftop();
+                last.Rooftop.VideoMissing = true;
+                Run(last, p, RooftopFinaleLook.EnterSeconds + 0.6f);
+                Expect(last.Rooftop.Stage(last.Now) == RooftopStage.Chest && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")), "the closed chest waits after a restart");
+            });
+
+            yield return new Fixture(659, "rooftop-finale-once", "Exactly once (the owner's checks): the player save failing to write on Collect (the chest stays open with the retry note, nothing completed off the unsaved credit), the retry with the same key once the save writes, a double tap, the terrace file failing after the credit and a restart (the ledger's entry completes it, nothing paid again); then Watch Again: the black, the video with its sound and Skip", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 0, 5);
+                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, RooftopFinale.Opened);
+                Run(app, p, 0.2f);
+                var before = Wallet(app);
+                RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+                Tap(p, f.Avatars[1]);
                 Run(app, p, 0.1f);
-                Expect(app.Rooftop.Choosing(app.Now), "a tap beside the card does not close it: one must be taken");
+                // The player save cannot be written (its temporary file's place taken by a folder).
+                string blocker = Path.Combine(data, SaveService.FolderName, SaveService.FileName + ".tmp");
+                Directory.CreateDirectory(blocker);
+                Tap(p, f.Collect);
+                Run(app, p, 0.1f);
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && app.Rooftop.FailedAt > RooftopRomanceSession.Never, "the write failed: the chest stays open");
+                Run(app, p, 0.3f);
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && Shows(p, PlaytestText.T("minigame.rooftop.retry")), "never completed off the unsaved credit; the retry note");
+                Tap(p, f.Collect);
+                Run(app, p, 0.1f);
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened, "still not written: still open");
+                CreditedOnce(before, app, "held once in memory across the failed tries");
+                // The save writes again; the terrace's own file fails; Collect tapped twice in one frame.
+                Directory.Delete(blocker);
+                app.Rooftop.FailWrites = true;
+                Tap(p, f.Collect);
+                Tap(p, f.Collect);
+                Run(app, p, 0.05f);
+                Tap(p, f.Collect);
+                Run(app, p, 0.05f);
+                Expect(app.Rooftop.Game.Finale == RooftopFinale.Completed, "the retry with the same key completes it");
+                CreditedOnce(before, app, "a retry and a double Collect");
+                Expect(RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt"))).Finale == RooftopFinale.Opened, "the terrace's file not written (its write failed)");
+                DesignApp next = App(data);
+                CreditedOnce(before, next, "on disk once");
+                next.OpenRooftop();
+                Run(next, p, 0.3f);
+                Expect(next.Rooftop.Game.Finale == RooftopFinale.Completed && next.Rooftop.Stage(next.Now) == RooftopStage.Terrace, "the restart finds the ledger's entry: completed");
+                CreditedOnce(before, next, "after the failed write and a restart");
+                // Watch Again: back to the terrace without the chest.
+                Run(next, p, 0.4f);
+                Tap(p, RooftopRomanceScreen.Regions(p).Again);
+                Run(next, p, 0.1f);
+                Expect(next.Rooftop.Stage(next.Now) == RooftopStage.Watch, "Watch Again");
+                Run(next, p, RooftopFinaleLook.WatchVideo + 0.3f);
+                Expect(Sound(next).Tracks.LastOrDefault() == RooftopRomanceSession.TrackName, "the video with its sound");
+                Run(next, p, RooftopFinaleLook.SkipAfter + 0.2f);
+                Tap(p, RooftopRomanceScreen.SkipBox(p, next.Rooftop));
+                Run(next, p, RooftopFinaleLook.BackSeconds + 0.2f);
+                Expect(next.Rooftop.Stage(next.Now) == RooftopStage.Terrace && next.Rooftop.Game.Finale == RooftopFinale.Completed && Sound(next).Tracks.LastOrDefault() == null, "Skip: back to the terrace, no chest, the sound stopped");
+                CreditedOnce(before, next, "after Watch Again");
+                Tap(p, RooftopRomanceScreen.Regions(p).Again);
+                Run(next, p, RooftopFinaleLook.WatchVideo + RooftopFinaleLook.SkipAfter + 0.6f);
             });
         }
 
@@ -264,8 +497,12 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// The whole assembly's video (<c>--rooftop-motion</c>): the empty terrace and the first chest's tooltip, then every step
-        /// bought in turn as each one's objects land (the night's longer), to the surprise, and the grand chest's avatar picked, as half-size PNG frames at 30 a second into <paramref name="folder"/>.
+        /// bought in turn as each one's objects land (the night's longer), to the surprise, and the finale (the owner's video to its
+        /// end, the chest opened, the Heart King picked, Collect), as half-size PNG frames at 30 a second into <paramref name="folder"/>
+        /// (the finale's sound starts with the frame <see cref="RooftopMotionSoundFrame"/>, for the owner's video file).
         /// </summary>
+        public static int RooftopMotionSoundFrame { get; private set; }
+
         public static void RooftopMotionVideo(ContentSet content, string folder)
         {
             Directory.CreateDirectory(folder);
@@ -306,21 +543,27 @@ namespace Bloomlings.Playtest.Preview
             Shoot(1.6f);
             Tap(p, new Box(20f, p.Height * 0.8f, 80f, p.Height * 0.8f + 60f));
             Shoot(0.4f);
-            for (int step = 1; step <= RooftopPlan.LastStep; step++)
+            for (int step = 1; step < RooftopPlan.LastStep; step++)
             {
                 Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
                 Shoot(step == RooftopScene.NightStep ? 1.6f : RooftopPlan.Closes(step) ? 1.9f : 0.9f);
             }
 
-            // The grand chest's avatar: the princess tapped, then the king, then Choose.
+            Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
+            RooftopMotionSoundFrame = n + (int)Math.Round(RooftopFinaleLook.VideoStart / Frame);
+
+            // The finale: the sequence, the owner's video to its end, the chest, its opening, the king picked, Collect, the done terrace.
+            Shoot(RooftopFinaleLook.VideoStart + RooftopFinaleLook.VideoSeconds - 0.9f);
+            Shoot(RooftopFinaleLook.ReadyAt + 0.6f);
+            Tap(p, new Box(40f, p.Height * 0.85f, 120f, p.Height * 0.85f + 80f));
+            Shoot(RooftopFinaleLook.CollectAt(RooftopFinaleLook.Count(RooftopPlan.Grand)) + 0.5f);
+            RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+            Tap(p, f.Avatars[0]);
             Shoot(0.6f);
-            RooftopChoiceRegions c = RooftopRomanceScreen.ChoiceRegions(p);
-            Tap(p, c.Avatars[0]);
-            Shoot(0.7f);
-            Tap(p, c.Avatars[1]);
-            Shoot(0.7f);
-            Tap(p, c.Button);
-            Shoot(2f);
+            Tap(p, f.Avatars[1]);
+            Shoot(0.8f);
+            Tap(p, f.Collect);
+            Shoot(2.2f);
         }
     }
 }

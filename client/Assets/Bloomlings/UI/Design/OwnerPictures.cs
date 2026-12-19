@@ -340,8 +340,15 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's chests on the bar (sent after the first look): a chapter's blue chest with a heart, and the crowned grand chest.</summary>
         public const string RooftopChest = "rooftop-chest", RooftopGrandChest = "rooftop-grand-chest";
 
-        /// <summary>A layer's picture file in the Decor folder: the day and the night are JPEGs, the objects and shadows PNGs.</summary>
-        public static string RooftopFile(string picture) => picture == RooftopDay || picture == RooftopNight ? picture + ".jpg" : picture;
+        /// <summary>
+        /// The finale's still with the heroes (the owner's video's last frame, opaque, 432 x 912) and its blurred copy: the grand chest's
+        /// background after the video, or in its place when it is skipped or missing.
+        /// </summary>
+        public const string RooftopFinaleStill = "rooftop-finale-still", RooftopFinaleBlur = "rooftop-finale-blur";
+
+        /// <summary>A picture's file in the Decor folder: the day, the night and the finale's still and blur are JPEGs, the objects and shadows PNGs.</summary>
+        public static string RooftopFile(string picture) =>
+            picture == RooftopDay || picture == RooftopNight || picture == RooftopFinaleStill || picture == RooftopFinaleBlur ? picture + ".jpg" : picture;
 
         /// <summary>
         /// Home's team (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>), in the Decor folder: the
@@ -515,6 +522,8 @@ namespace Bloomlings.Client.UI.Design
             RooftopHeart => "ui.minigame.rooftop.heart",
             RooftopChest => "ui.minigame.rooftop.chest",
             RooftopGrandChest => "ui.minigame.rooftop.chest",
+            RooftopFinaleStill => "ui.minigame.rooftop.finale",
+            RooftopFinaleBlur => "ui.minigame.rooftop.finale",
             _ when picture.StartsWith(RooftopShadowPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.shadow",
             _ when picture.StartsWith(RooftopPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.layer",
             LooksBubble => "ui.home.bubble.looks",

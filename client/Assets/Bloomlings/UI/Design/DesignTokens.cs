@@ -168,6 +168,9 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba RooftopTipFace = Rgba.FromHex("#FFF5DE");
             public static readonly Rgba RooftopTipInk = Rgba.FromHex("#2E7DD1");
 
+            /// <summary>Rooftop Romance's finale: the black it fades through and darkens the chest's background with (60 %).</summary>
+            public static readonly Rgba RooftopFinaleBlack = Rgba.FromHex("#0A0508");
+
             /// <summary>
             /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
             /// badge's face), a badge's rim (gold when selected, tan else) and its ring, the grey face of a hero off Home, the badge
@@ -816,6 +819,7 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.rooftop.marker_shade"] = RooftopMarkerShade,
                 ["minigame.rooftop.tip_face"] = RooftopTipFace,
                 ["minigame.rooftop.tip_ink"] = RooftopTipInk,
+                ["minigame.rooftop.finale_black"] = RooftopFinaleBlack,
                 ["ui.team.sprig"] = TeamSprig,
                 ["ui.team.sprig_pale"] = TeamSprigPale,
                 ["ui.team.bloom"] = TeamBloom,

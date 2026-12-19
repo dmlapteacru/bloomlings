@@ -1,5 +1,9 @@
+using System;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.Services.Clock;
+using Bloomlings.Client.Services.Economy;
+using Bloomlings.Client.Services.Save;
 using NUnit.Framework;
 
 namespace Bloomlings.Client.Tests
@@ -62,8 +66,11 @@ namespace Bloomlings.Client.Tests
 
             Assert.That(game.Finished && game.Hearts == 0 && game.Cost == 0, Is.True, "every step bought with the plan's hearts");
             Assert.That(game.Buy(), Is.EqualTo(RooftopBuy.Done));
-            game.Restart();
-            Assert.That(game.Progress == 0 && game.Hearts == RooftopRomanceGame.StartHearts, Is.True, "the prototype's start over");
+            Assert.That(game.Restart(), Is.False, "never while the grand chest waits");
+            Assert.That(game.Open() && game.ChooseAvatar(RooftopPlan.Avatars[0]) && game.Complete(), Is.True);
+            Assert.That(game.Restart(), Is.True);
+            Assert.That(game.Progress == 0 && game.Hearts == RooftopRomanceGame.StartHearts && game.Run == 2 && game.Finale == RooftopFinale.None, Is.True,
+                "the prototype's start over: the next run");
         }
 
         [Test]
@@ -78,24 +85,96 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheGrandChest_OffersTwoAvatars_PickedOnceTheTerraceIsDone()
+        public void TheLastStep_SavesTheChestsRight_WithItsContents_InTheSameState()
         {
             Assert.That(RooftopPlan.Avatars.Count, Is.EqualTo(2), "one or the other (the owner's)");
             Assert.That(RooftopPlan.Avatars.All(id => Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(id) != null), Is.True, "the profile's avatars");
             var game = new RooftopRomanceGame(18, 10);
-            Assert.That(game.ChoosesAvatar, Is.False, "not before the terrace is done");
-            Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False);
-            game.Buy();
-            Assert.That(game.Finished && game.ChoosesAvatar, Is.True, "the surprise bought: pick one");
-            Assert.That(game.ChooseAvatar("avatar.bloom_default"), Is.False, "only one of the two");
-            Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[1]), Is.True);
-            Assert.That(game.Avatar == RooftopPlan.Avatars[1] && !game.ChoosesAvatar, Is.True);
-            Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False, "only once");
+            Assert.That(game.Finale == RooftopFinale.None && game.Chest == null && !game.Open(), Is.True, "no chest before the end");
+            Assert.That(game.Buy(), Is.EqualTo(RooftopBuy.Bought));
+            Assert.That(game.Finished && game.Finale == RooftopFinale.Closed && game.Chest == RooftopPlan.Grand && game.Hearts == 10 - RooftopPlan.Price(19), Is.True,
+                "one purchase: the spend, the last step and the closed chest with its contents");
             RooftopRomanceGame back = RooftopRomanceGame.Parse(game.Format());
-            Assert.That(back.Avatar, Is.EqualTo(RooftopPlan.Avatars[1]), "kept with the progress");
-            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=7", "avatar=" + RooftopPlan.Avatars[0] }).Avatar, Is.Null, "no avatar before the end");
-            game.Restart();
-            Assert.That(game.Avatar == null && game.Progress == 0, Is.True, "the prototype's start over clears it");
+            Assert.That(back.Progress == 19 && back.Hearts == game.Hearts && back.Finale == RooftopFinale.Closed && back.Chest == RooftopPlan.Grand, Is.True,
+                "a restart before the opening finds the closed chest");
+            Assert.That(game.Complete() || game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False, "nothing to take while closed");
+            Assert.That(game.Open() && game.Finale == RooftopFinale.Opened && !game.Open(), Is.True, "opened once");
+            Assert.That(game.ChoosesAvatar && !game.CanCollect && !game.Complete(), Is.True, "an avatar first");
+            Assert.That(game.ChooseAvatar("avatar.bloom_default"), Is.False, "only one of the two");
+            Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[0]) && game.ChooseAvatar(RooftopPlan.Avatars[1]), Is.True, "another pick until Collect");
+            back = RooftopRomanceGame.Parse(game.Format());
+            Assert.That(back.Finale == RooftopFinale.Opened && back.Avatar == RooftopPlan.Avatars[1] && back.Chest == RooftopPlan.Grand, Is.True,
+                "a restart after the opening: the same rewards and pick");
+            Assert.That(game.CanCollect && game.Complete() && game.Finale == RooftopFinale.Completed, Is.True);
+            Assert.That(game.Complete() || game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False, "completed once, the pick kept");
+            Assert.That(RooftopRomanceGame.Parse(game.Format()).Finale, Is.EqualTo(RooftopFinale.Completed));
+            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=19" }).Finale, Is.EqualTo(RooftopFinale.Closed), "a done terrace never loses its chest");
+            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=7", "finale=opened", "avatar=" + RooftopPlan.Avatars[0] }).Finale, Is.EqualTo(RooftopFinale.None));
+            Assert.That(RooftopChest.Parse(RooftopPlan.Grand.Format()) == RooftopPlan.Grand, Is.True, "the contents read back");
+            Assert.That(RooftopPlan.Grand == new RooftopChest(500, RooftopPlan.Grand.Boosters, new[] { RooftopPlan.Avatars[1], RooftopPlan.Avatars[0] }), Is.False, "the avatars in order");
+            Assert.That(RooftopChest.Parse("coins:x") == null && RooftopChest.Parse("gems:3") == null && RooftopChest.Parse("") == null, Is.True);
+        }
+
+        [Test]
+        public void TheRewardKey_NamesThePlayer_TheEventsLaunch_AndTheReward()
+        {
+            string key = RooftopRomanceGame.RewardKey("p1");
+            Assert.That(key.Contains("p1") && key.Contains(RooftopPlan.EventId) && key.StartsWith(RooftopPlan.GrandReward, StringComparison.Ordinal), Is.True);
+            Assert.That(RooftopRomanceGame.RewardKey("p2"), Is.Not.EqualTo(key), "a player's own");
+            var game = new RooftopRomanceGame(19, 0, finale: RooftopFinale.Opened);
+            Assert.That(game.CompleteCredited() && game.Finale == RooftopFinale.Completed, Is.True, "found credited: completed whatever its pick");
+            Assert.That(game.CompleteCredited(), Is.False);
+            Assert.That(new RooftopRomanceGame(19, 0).CompleteCredited(), Is.True, "a closed chest found credited too");
+            Assert.That(new RooftopRomanceGame(7, 0).CompleteCredited(), Is.False, "no chest before the end");
+        }
+
+        private sealed class FixedClock : IClock
+        {
+            public DateTime UtcNow => new DateTime(2027, 2, 14, 20, 0, 0, DateTimeKind.Utc);
+
+            public DateTime UtcToday => UtcNow.Date;
+        }
+
+        [Test]
+        public void Collect_CreditsOnce_UnderItsKey_AndARetryAfterAFailedWriteAddsNothing()
+        {
+            PlayerSave save = PlayerSave.CreateNew("0a1b2c3d4e5f60718293a4b5c6d7e8f9", new DateTime(2027, 2, 14, 0, 0, 0, DateTimeKind.Utc));
+            int writes = 0;
+            bool fail = false;
+            Action persist = () =>
+            {
+                writes++;
+                if (fail)
+                {
+                    throw new System.IO.IOException("disk full");
+                }
+            };
+            var economy = new EconomyService(save, EconomyConfig.Bundled, persist);
+            var rewards = new EventRewards(save, economy, new FixedClock(), persist);
+            RooftopChest chest = RooftopPlan.Grand;
+            int coins = save.Wallet.Petals, extra = save.Boosters.Get(BoosterKind.ExtraSlot), burst = save.Boosters.Get(BoosterKind.BloomBurst);
+            string key = RooftopRomanceGame.RewardKey(save.LocalPlayerId);
+            writes = 0;
+            Assert.That(rewards.Credit(key, RooftopPlan.GrandReward, chest.Coins, chest.Boosters, RooftopPlan.Avatars[1]), Is.EqualTo(EventCredit.Credited));
+            Assert.That(writes, Is.EqualTo(1), "the entry and what it gives in one write");
+            Assert.That(save.Wallet.Petals == coins + 500 && save.Boosters.Get(BoosterKind.ExtraSlot) == extra + 2 && save.Boosters.Get(BoosterKind.BloomBurst) == burst + 2, Is.True);
+            Assert.That(save.Cosmetics.Owned.Contains(RooftopPlan.Avatars[1]) && save.Cosmetics.Equipped["profile.avatar"] == RooftopPlan.Avatars[1], Is.True, "the avatar owned and shown");
+            Assert.That(rewards.Credited(key) && save.Purchases.Ledger.Count(e => e.TransactionId == key) == 1, Is.True);
+            Assert.That(rewards.Credit(key, RooftopPlan.GrandReward, chest.Coins, chest.Boosters, RooftopPlan.Avatars[1]), Is.EqualTo(EventCredit.Already), "a second tap");
+            Assert.That(save.Wallet.Petals, Is.EqualTo(coins + 500), "credited once");
+
+            // A write that fails: the reward is held once in memory; a retry with the same key writes it again, adding nothing.
+            string next = RooftopPlan.GrandReward + ":another-launch:" + save.LocalPlayerId;
+            fail = true;
+            Assert.Throws<System.IO.IOException>(() => rewards.Credit(next, RooftopPlan.GrandReward, 100, null, null));
+            fail = false;
+            writes = 0;
+            Assert.That(rewards.Credit(next, RooftopPlan.GrandReward, 100, null, null), Is.EqualTo(EventCredit.Already));
+            Assert.That(writes == 1 && save.Wallet.Petals == coins + 600, Is.True, "the retry wrote the one credit");
+
+            // What the disk holds after the credit reads back with its entry: a restart finds it and pays nothing again.
+            PlayerSave reread = SaveSerializer.Read(SaveSerializer.Write(save));
+            Assert.That(reread.Purchases.Contains(key) && reread.Wallet.Petals == save.Wallet.Petals, Is.True);
         }
 
         [Test]

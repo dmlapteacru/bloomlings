@@ -281,6 +281,10 @@ namespace Bloomlings.Playtest.Droid
                 _sound.Haptics = App?.Meta.Save.Settings.Haptics ?? true;
                 _sound.Collect(style, step);
             }
+
+            public void Track(string? name) => _sound.Track(name);
+
+            public float? TrackSeconds => _sound.TrackSeconds;
         }
     }
 }

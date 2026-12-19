@@ -796,9 +796,13 @@ minigame.rooftop.tip_final,{0} more pieces to finish|the terrace and to earn:
 minigame.rooftop.tip_final_one,1 more piece to finish|the terrace and to earn:
 minigame.rooftop.tip_done,You earned:
 minigame.rooftop.one_of_two,1 of 2
-minigame.rooftop.choice_title,Valentine's avatar
-minigame.rooftop.choice_line,The grand chest's gift: pick one
-minigame.rooftop.choose,Choose
+minigame.rooftop.skip,Skip
+minigame.rooftop.complete,Event Complete!
+minigame.rooftop.tap_open,Tap to Open
+minigame.rooftop.pick,Pick your Valentine's avatar
+minigame.rooftop.collect,Collect
+minigame.rooftop.retry,Not saved yet: tap Collect again
+minigame.rooftop.watch,Watch Again
 minigame.rooftop.avatar.bloom_heart_princess_motion,Heart Princess
 minigame.rooftop.avatar.sprig_heart_king_motion,Heart King
 minigame.rooftop.explain.chests,"Every chapter opens|a ^chest^: tap one|to see its prizes"

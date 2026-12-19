@@ -34,9 +34,16 @@ namespace Bloomlings.Playtest
         private readonly bool _amplitude;
         private readonly bool _primitives;
         private readonly bool _lowTick;
+        private readonly string _cache;
+        private MediaPlayer? _track;
+        private bool _trackStarted;
+
+        // The tracks copied to the cache in this launch.
+        private static readonly HashSet<string> s_copied = new HashSet<string>(StringComparer.Ordinal);
 
         public PlaytestSound(Context context)
         {
+            _cache = context.CacheDir!.AbsolutePath;
             _policy = new FeedbackPolicy(() => _settings);
             if (OperatingSystem.IsAndroidVersionAtLeast(31))
             {
@@ -116,6 +123,126 @@ namespace Bloomlings.Playtest
             {
                 Vibrate(haptic);
             }
+        }
+
+        /// <summary>
+        /// Plays the track <paramref name="name"/> from its start (<c>audio/name.m4a</c>, the APK's asset: a video's sound, copied to
+        /// the cache once a launch, so an updated APK's track replaces the old one, and played by a media player prepared off the UI
+        /// thread, starting once it is ready), stopping the one playing; null stops it. Silent while the sound effects are off.
+        /// </summary>
+        public void Track(string? name)
+        {
+            StopTrack();
+            if (name == null || !Enabled)
+            {
+                return;
+            }
+
+            try
+            {
+                string folder = Path.Combine(_cache, "tracks");
+                string path = Path.Combine(folder, name + ".m4a");
+                if (!s_copied.Contains(name) || !File.Exists(path))
+                {
+                    using Stream? source = PlaytestFiles.Open("audio/" + name + ".m4a");
+                    if (source == null)
+                    {
+                        return;
+                    }
+
+                    Directory.CreateDirectory(folder);
+                    string part = path + ".part";
+                    using (FileStream file = File.Create(part))
+                    {
+                        source.CopyTo(file);
+                    }
+
+                    File.Move(part, path, overwrite: true);
+                    s_copied.Add(name);
+                }
+
+                var player = new MediaPlayer();
+                _track = player;
+                _trackStarted = false;
+                player.SetAudioAttributes(new AudioAttributes.Builder().SetUsage(AudioUsageKind.Game)!.SetContentType(AudioContentType.Music)!.Build()!);
+                player.SetDataSource(path);
+                player.Prepared += (_, _) =>
+                {
+                    if (_track != player)
+                    {
+                        return;
+                    }
+
+                    try
+                    {
+                        player.Start();
+                        _trackStarted = true;
+                    }
+                    catch (Java.Lang.IllegalStateException)
+                    {
+                        StopTrack();
+                    }
+                };
+                player.Completion += (_, _) =>
+                {
+                    if (_track == player)
+                    {
+                        _trackStarted = false;
+                    }
+                };
+                player.PrepareAsync();
+            }
+            catch (Java.Lang.Exception)
+            {
+                StopTrack();
+            }
+            catch (IOException)
+            {
+                StopTrack();
+            }
+        }
+
+        /// <summary>The seconds into the track now playing, null until it starts and once it stops or ends.</summary>
+        public float? TrackSeconds
+        {
+            get
+            {
+                MediaPlayer? player = _track;
+                if (player == null || !_trackStarted)
+                {
+                    return null;
+                }
+
+                try
+                {
+                    return player.CurrentPosition / 1000f;
+                }
+                catch (Java.Lang.IllegalStateException)
+                {
+                    return null;
+                }
+            }
+        }
+
+        private void StopTrack()
+        {
+            MediaPlayer? player = _track;
+            _track = null;
+            _trackStarted = false;
+            if (player == null)
+            {
+                return;
+            }
+
+            try
+            {
+                player.Stop();
+            }
+            catch (Java.Lang.IllegalStateException)
+            {
+            }
+
+            player.Release();
         }
 
         /// <summary>A clearing sound (a texture of a walker's act, or a collect on ladder step <paramref name="index"/>) if the policy lets it start.</summary>

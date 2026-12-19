@@ -72,9 +72,6 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public sealed record RooftopTipRegions(Box Bubble, float TailX, float Tail, Box Title, Box[] Icons, Box[] Counts, Box[] Pluses);
 
-    /// <summary>The avatar choice's card body (<see cref="RooftopRomanceLook.Choice"/>): its line, the two avatars, their names and the button.</summary>
-    public sealed record RooftopChoiceRegions(Box Line, Box[] Avatars, Box[] Names, Box Button);
-
     /// <summary>
     /// Rooftop Romance's page (the owner's Rooftop_Romance_Full.zip of 2026-12-18 and his README; the plan's Bloom Makeover,
     /// catalogue game 23), engine-free: the scene of 862 × 1825 scaled as a whole (never a layer alone) across the screen's full
@@ -225,7 +222,9 @@ namespace Bloomlings.Client.UI.Design
         /// Chapter <paramref name="chapter"/>'s chest's prizes (stand-ins until the owner sets them, as Heart Week's chests: coins
         /// growing along the chapters and a booster's charge or two, the grand chest the most), shown in its tooltip, not credited.
         /// </summary>
-        public static IReadOnlyList<HeartWeekPrize> Prizes(int chapter) => HeartWeekLook.Prizes(chapter, RooftopPlan.Chapters.Count);
+        public static IReadOnlyList<HeartWeekPrize> Prizes(int chapter) => chapter >= RooftopPlan.Chapters.Count - 1
+            ? RooftopFinaleLook.Rewards(RooftopPlan.Grand)
+            : HeartWeekLook.Prizes(chapter, RooftopPlan.Chapters.Count);
 
         /// <summary>The chapters' chests in view at a time between the bar's start and the grand chest (the owner's word of 2026-12-18: one).</summary>
         public const int ChestsInView = 1;
@@ -303,34 +302,7 @@ namespace Bloomlings.Client.UI.Design
             return new RooftopTipRegions(bubble, tailX, tail, title, icons, counts, pluses);
         }
 
-        // ---- The grand chest's avatar, picked at the end ------------------------------------------------------------------------
-
-        /// <summary>
-        /// The choice's card (the owner's word of 2026-12-18: "the final chest gives avatars too, to choose"): its body's height
-        /// (reference units), when it opens after the surprise's purchase (the gift in, the grand chest popped), and its parts' sizes.
-        /// </summary>
-        public const float ChoiceUnits = 660f, ChoiceDelay = 0.5f, ChoiceTile = 300f, ChoiceGap = 56f, ChoiceLine = 64f,
-            ChoiceName = 60f, ChoiceButtonWidth = 440f, ChoiceButtonHeight = 120f;
-
-        /// <summary>The choice's parts in the card's <paramref name="body"/>: the line over them, the two avatars side by side with their names under them, the button.</summary>
-        public static RooftopChoiceRegions Choice(Box body, float u)
-        {
-            var line = new Box(body.Left, body.Top + (10f * u), body.Right, body.Top + ((10f + ChoiceLine) * u));
-            float gap = ChoiceGap * u, tile = Math.Min(ChoiceTile * u, (body.Width - gap) / 2f);
-            float top = line.Bottom + (28f * u), left = body.CenterX - tile - (gap / 2f);
-            var avatars = new Box[2];
-            var names = new Box[2];
-            for (int i = 0; i < 2; i++)
-            {
-                float x = left + (i * (tile + gap));
-                avatars[i] = new Box(x, top, x + tile, top + tile);
-                names[i] = new Box(x - (gap * 0.45f), top + tile + (10f * u), x + tile + (gap * 0.45f), top + tile + ((10f + ChoiceName) * u));
-            }
-
-            float bh = ChoiceButtonHeight * u, by = Math.Min(body.Bottom - (bh / 2f) - (6f * u), names[0].Bottom + (36f * u) + (bh / 2f));
-            Box button = Box.FromCenter(body.CenterX, by, Math.Min(ChoiceButtonWidth * u, body.Width), bh);
-            return new RooftopChoiceRegions(line, avatars, names, button);
-        }
+        // ---- The grand chest's avatars in its tooltip -------------------------------------------------------------------------
 
         /// <summary>The two avatars in the grand chest's tooltip, one over the other's corner ("1 of 2"): their boxes in the prize's <paramref name="cell"/>.</summary>
         public static (Box Back, Box Front) AvatarPair(Box cell)

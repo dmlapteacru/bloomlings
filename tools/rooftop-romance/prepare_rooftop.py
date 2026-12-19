@@ -7,7 +7,8 @@ owner's assembly rules), scene.json (the 862 x 1825 scene: the 20 steps' names a
 box, flip, contact shadow and z), png/ (17 sprites with a 3 px transparent margin and the two full-scene backgrounds, day.png and
 night.png), Rooftop_Assembly.png (the owner's assembled scene, a reference to check against; never a game layer), and
 owner-hand.png, owner-heart.png, owner-chest.png and owner-grand-chest.png (his pointing glove, heart and two chests sent
-the same day after the first look). The zip's
+the same day after the first look), and finale.mp4 with Makeover_Finale.md (his finale of that night: the heroes' date on the
+done terrace, 10 s, 432 x 912 at 24 frames a second with its sound, and the finale's sequence). The zip's
 two HTML demos and its start and final renders are not kept: they embed the same pictures. Here:
 
 1. each sprite is resized as a whole (Lanczos on premultiplied colour, its transparent margin kept in proportion, since the
@@ -18,16 +19,23 @@ two HTML demos and its start and final renders are not kept: they embed the same
    padded by 3 sigma, blurred, at half opacity in the tint; the page moves it down by r and scales it to each layer's box;
 4. Home's bubble is the owner's dinner for two, drawn from his layers at step 19 (the chairs, the table under its linen, the
    plates, the glasses, the bouquet, the candles and the gift), cut to its box;
-5. RooftopScene.cs (the kit) is written from scene.json: the scene's size and every layer in z order with its picture, step,
-   until, box, flip, shadow and its baked shadow's picture and padding.
+5. the finale's video (ffmpeg decodes finale.mp4) becomes its frames, lossy WebP FINALE_QUALITY at the video's own size
+   (playtest/herovideo/rooftop-finale-NNN.webp, drawn as the heroes' takes are, decoded on demand), its last frame the still with
+   the heroes (rooftop-finale-still.jpg: the chest's background after the video, or in its place when the video is skipped or
+   missing) and a blurred copy (rooftop-finale-blur.jpg, Gaussian sigma FINALE_BLUR; the page darkens it), and its sound the
+   audio track as it came (playtest/audio/rooftop-finale.m4a, the APK's asset, played from the video's first frame);
+6. RooftopScene.cs (the kit) is written from scene.json: the scene's size and every layer in z order with its picture, step,
+   until, box, flip, shadow and its baked shadow's picture and padding, and the finale video's frames and rate.
 
 Writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/rooftop-*.png, rooftop-day.jpg, rooftop-night.jpg,
-rooftop-shadow-*.png, rooftop-hand.png, rooftop-heart.png, rooftop-chest.png, rooftop-grand-chest.png and bubble-rooftop.png, and client/Assets/Bloomlings/UI/Design/RooftopScene.cs, and prints their sizes
-and hashes for the source record.
+rooftop-shadow-*.png, rooftop-hand.png, rooftop-heart.png, rooftop-chest.png, rooftop-grand-chest.png, bubble-rooftop.png,
+rooftop-finale-still.jpg and rooftop-finale-blur.jpg, playtest/herovideo/rooftop-finale-NNN.webp, playtest/audio/rooftop-finale.m4a
+and client/Assets/Bloomlings/UI/Design/RooftopScene.cs, and prints their sizes and hashes for the source record (ffmpeg on the
+PATH).
 
 Usage: python3 -I tools/rooftop-romance/prepare_rooftop.py
 """
-import hashlib, json, math, os
+import glob, hashlib, json, math, os, shutil, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -55,6 +63,11 @@ BUBBLE_LAYERS = ['chair_12', 'chair_13', 'linen_15', 'roses_16', 'glass_17', 'gl
                  'plate_22', 'gift_23']
 BUBBLE_SCALE = 2.0
 BUBBLE_WIDTH = 512
+# The finale's video: its frames' WebP quality (the heroes' takes use 85; the video's 241 opaque frames at 80 are about 11 MB),
+# and the still's blur for the chest's background (pixels of the video's 432 px width).
+FINALE_QUALITY = 80
+FINALE_BLUR = 7
+PLAYTEST = os.path.join(REPO, 'playtest')
 
 
 def sha(path):
@@ -198,7 +211,48 @@ def main():
     print('bubble-rooftop.png', BUBBLE_WIDTH, 'x', bh, 'from', ', '.join(BUBBLE_LAYERS))
     print('  output', sha(path))
 
-    # 5. The kit's scene data.
+    # 5. The finale's video: frames, the still with the heroes and its blurred copy, the sound.
+    video = os.path.join(SRC, 'finale.mp4')
+    frames_dir = os.path.join(PLAYTEST, 'herovideo')
+    # The real rate (the average: a variable-rate take's r_frame_rate can be its timestamps' base), then every frame decoded at
+    # that constant rate into a temporary folder; only once all are made do they replace the old ones.
+    fps = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=avg_frame_rate',
+                                     '-of', 'json', video], check=True, capture_output=True).stdout)['streams'][0]['avg_frame_rate']
+    num, den = (int(x) for x in fps.split('/'))
+    finale_fps = num / den
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-fps_mode', 'cfr', '-r', fps, os.path.join(tmp, 'f%03d.png')], check=True)
+        raw = sorted(glob.glob(os.path.join(tmp, 'f*.png')))
+        if not raw:
+            raise SystemExit('the finale video gave no frames')
+        made = []
+        for i, f in enumerate(raw):
+            out = os.path.join(tmp, 'rooftop-finale-%03d.webp' % (i + 1))
+            Image.open(f).convert('RGB').save(out, 'WEBP', quality=FINALE_QUALITY, method=6)
+            made.append(out)
+        last = Image.open(raw[-1]).convert('RGB')
+        for old in glob.glob(os.path.join(frames_dir, 'rooftop-finale-*.webp')):
+            os.remove(old)
+        for out in made:
+            shutil.move(out, os.path.join(frames_dir, os.path.basename(out)))
+    total = sum(os.path.getsize(p) for p in glob.glob(os.path.join(frames_dir, 'rooftop-finale-*.webp')))
+    print('rooftop-finale-NNN.webp', len(raw), 'frames', last.width, 'x', last.height, 'at', finale_fps, 'fps,', round(total / 1e6, 1), 'MB')
+    print('  source', sha(video))
+    still = os.path.join(DECOR, 'rooftop-finale-still.jpg')
+    last.save(still, quality=90, optimize=True, progressive=False)
+    blur = os.path.join(DECOR, 'rooftop-finale-blur.jpg')
+    last.filter(ImageFilter.GaussianBlur(FINALE_BLUR)).save(blur, quality=88, optimize=True, progressive=False)
+    print('rooftop-finale-still.jpg and rooftop-finale-blur.jpg', last.width, 'x', last.height)
+    print('  output', sha(still), sha(blur))
+    audio_dir = os.path.join(PLAYTEST, 'audio')
+    os.makedirs(audio_dir, exist_ok=True)
+    audio = os.path.join(audio_dir, 'rooftop-finale.m4a')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-vn', '-c:a', 'copy', '-map_metadata', '-1', '-fflags', '+bitexact',
+                    '-flags:a', '+bitexact', audio], check=True)
+    print('rooftop-finale.m4a', os.path.getsize(audio), 'bytes')
+    print('  output', sha(audio))
+
+    # 6. The kit's scene data.
     rows = []
     for l in layers:
         name = name_of(l['asset'])
@@ -227,6 +281,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The steps, the empty terrace (0) to the surprise (%(last)d).</summary>
         public const int Steps = %(steps)d;
 
+        /// <summary>The finale video's frames (<c>rooftop-finale-001</c> on) and their rate (frames a second).</summary>
+        public const int FinaleFrames = %(frames)d;
+
+        public const float FinaleFps = %(fps)s;
+
         /// <summary>Every layer in z order (the backgrounds first).</summary>
         public static readonly RooftopLayer[] Layers =
         {
@@ -235,7 +294,7 @@ namespace Bloomlings.Client.UI.Design
     }
 }
 ''' % {'width': scene['width'], 'height': scene['height'], 'steps': len(scene['steps']), 'last': len(scene['steps']) - 1,
-       'rows': '\n'.join(rows)}
+       'rows': '\n'.join(rows), 'frames': len(raw), 'fps': cs_float(finale_fps)}
     with open(SCENE_CS, 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
     print('RooftopScene.cs', len(layers), 'layers,', len(scene['steps']), 'steps')

@@ -248,8 +248,15 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Every attempt at a round level, kept in the data folder (the owner's word of 2026-12-18; Settings' "Stats" beside Privacy policy).</summary>
         public RoundStatsHost Stats { get; }
 
-        /// <summary>The app goes to the background (the host's lifecycle): the round statistics' clock stops.</summary>
-        public void Suspend() => Stats.Suspend();
+        /// <summary>
+        /// The app goes to the background (the host's lifecycle): the round statistics' clock stops, and Rooftop Romance's finale
+        /// video stops with its sound (it counts as skipped: the chest waits on return).
+        /// </summary>
+        public void Suspend()
+        {
+            Stats.Suspend();
+            Rooftop.Leave(Now, Sound);
+        }
 
         /// <summary>The app is back in front: the round statistics' clock runs on.</summary>
         public void Resume() => Stats.Resume();
@@ -1239,6 +1246,12 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool Back()
         {
+            // Rooftop Romance's finale plays by itself: back does nothing in its first seconds and skips its video once Skip shows.
+            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameRooftop && Rooftop.Back(Now, Sound))
+            {
+                return true;
+            }
+
             if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.HomeTeam)
             {
                 CloseTeam(false);
@@ -1330,6 +1343,7 @@ namespace Bloomlings.Playtest.Design
         {
             if (_overlays.Count > 0)
             {
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameRooftop) Rooftop.Leave(Now, Sound);
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
                 {
