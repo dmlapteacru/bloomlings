@@ -32,7 +32,12 @@ namespace Bloomlings.Client.Tests
                 }
             }
 
-            Assert.That(ButterflyNetThrow.NetAlpha(NetThrowKind.Caught, 3, ButterflyNetThrow.LeaveAt(2)), Is.EqualTo(1f), "the net stays until its last catch has left it");
+            Assert.That(ButterflyNetThrow.NetAlpha(NetThrowKind.Caught, 3, ButterflyNetThrow.ClosedAt), Is.EqualTo(0f).Within(1e-5f), "squeezed to nothing once shut");
+            Assert.That(ButterflyNetThrow.EndAt(NetThrowKind.Caught, 1), Is.GreaterThanOrEqualTo(ButterflyNetThrow.ClosedAt + ButterflyNetThrow.PopSeconds), "a catch's shot lasts through its pop");
+            Assert.That(ButterflyNetThrow.Pop(ButterflyNetThrow.ClosedAt - 0.01f), Is.EqualTo(-1f), "no pop before the net is shut");
+            Assert.That(ButterflyNetThrow.Pop(ButterflyNetThrow.ClosedAt), Is.EqualTo(0f).Within(1e-5f));
+            Assert.That(ButterflyNetThrow.Pop(ButterflyNetThrow.ClosedAt + ButterflyNetThrow.PopSeconds), Is.EqualTo(-1f));
+            Assert.That(ButterflyNetThrow.LeaveAt(0), Is.LessThan(ButterflyNetThrow.ClosedAt + ButterflyNetThrow.PopSeconds), "the butterflies burst out while it pops");
         }
 
         [Test]
@@ -47,16 +52,18 @@ namespace Bloomlings.Client.Tests
             Assert.That(ButterflyNetThrow.FlightScale(ButterflyNetThrow.FlightSeconds), Is.EqualTo(1f).Within(1e-4f), "its full size as it lands");
 
             float prev = float.MaxValue;
-            foreach (float t in Times(ButterflyNetThrow.ClosedAt).Where(x => x >= ButterflyNetThrow.CloseAt))
+            Assert.That(Times(ButterflyNetThrow.ClosedAt).Where(x => x >= ButterflyNetThrow.CloseAt).Max(x => ButterflyNetThrow.NetScale(NetThrowKind.Caught, x)), Is.GreaterThan(1.03f), "it swells a little before it squeezes");
+            foreach (float t in Times(ButterflyNetThrow.ClosedAt).Where(x => x >= ButterflyNetThrow.CloseAt + (ButterflyNetThrow.CloseSeconds * ButterflyNetThrow.SwellShare)))
             {
                 float s = ButterflyNetThrow.NetScale(NetThrowKind.Caught, t);
-                Assert.That(s, Is.LessThanOrEqualTo(prev + 1e-5f), "the net only shrinks as it closes");
+                Assert.That(s, Is.LessThanOrEqualTo(prev + 1e-5f), "the net only shrinks as it squeezes");
                 prev = s;
             }
 
             Assert.That(ButterflyNetThrow.NetScale(NetThrowKind.Caught, ButterflyNetThrow.ClosedAt), Is.EqualTo(ButterflyNetThrow.ClosedScale).Within(1e-4f));
             Assert.That(ButterflyNetThrow.NetScale(NetThrowKind.Empty, ButterflyNetThrow.ClosedAt), Is.EqualTo(ButterflyNetThrow.ClosedScale).Within(1e-4f));
-            Assert.That(ButterflyNetThrow.NetScale(NetThrowKind.Caught, ButterflyNetThrow.ClosedAt + 1f), Is.EqualTo(ButterflyNetThrow.ClosedScale).Within(1e-3f), "the bounce dies out");
+            Assert.That(ButterflyNetThrow.ClosedScale, Is.LessThan(0.06f), "squeezed almost to nothing (the owner's word of 2026-12-19)");
+            Assert.That(ButterflyNetThrow.NetScale(NetThrowKind.Caught, ButterflyNetThrow.ClosedAt + 1f), Is.EqualTo(ButterflyNetThrow.ClosedScale).Within(1e-4f), "and stays so");
             Assert.That(ButterflyNetThrow.Twist(NetThrowKind.Caught, ButterflyNetThrow.ClosedAt), Is.GreaterThan(5f), "a twist as it snaps shut");
 
             Assert.That(ButterflyNetThrow.NetScale(NetThrowKind.Freed, ButterflyNetThrow.BurstAt), Is.EqualTo(ButterflyNetThrow.FreedScale).Within(1e-3f), "a bee's net closes part way");
@@ -74,7 +81,9 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(ButterflyNetThrow.InNet(NetThrowKind.Caught, ButterflyNetThrow.CloseAt - 0.01f), Is.EqualTo(1f), "pinned where it was while the net comes down");
-            Assert.That(ButterflyNetThrow.InNetSize(ButterflyNetThrow.ClosedAt), Is.LessThan(0.6f), "bunched up once shut");
+            Assert.That(ButterflyNetThrow.InNetSize(ButterflyNetThrow.ClosedAt), Is.EqualTo(ButterflyNetThrow.BunchedSize).Within(1e-5f), "squeezed with the net once shut");
+            Assert.That(ButterflyNetThrow.BunchedSize, Is.LessThan(0.2f));
+            Assert.That(ButterflyNetThrow.InNet(NetThrowKind.Caught, ButterflyNetThrow.ClosedAt), Is.EqualTo(ButterflyNetThrow.ClosedScale).Within(1e-5f), "pulled into its dot");
 
             (float w0, float s0, float a0) = ButterflyNetThrow.Flight(0f);
             (float w1, _, float a1) = ButterflyNetThrow.Flight(1f);
@@ -82,7 +91,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(w1, Is.EqualTo(1f).Within(1e-5f));
             Assert.That(a0, Is.EqualTo(1f));
             Assert.That(a1, Is.EqualTo(0f).Within(1e-5f));
-            Assert.That(Times(1f, 0.01f).Select(u => ButterflyNetThrow.Flight(u).Size).Max(), Is.GreaterThan(s0), "at its fullest on the way");
+            Assert.That(s0, Is.EqualTo(ButterflyNetThrow.BunchedSize).Within(1e-5f), "bursting out at the size it was squeezed to");
+            Assert.That(Times(1f, 0.01f).Select(u => ButterflyNetThrow.Flight(u).Size).Max(), Is.GreaterThan(1f), "a little over its own size on the way");
 
             (float cx, float cy) = ButterflyNetThrow.ArcControl(400f, 900f, 300f, 200f, 0);
             (float dx, float dy) = ButterflyNetThrow.ArcControl(400f, 900f, 300f, 200f, 1);

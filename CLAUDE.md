@@ -951,10 +951,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the engine-free `ButterflyNetThrow` (the owner's word of 2026-12-19: "the net flies and on a catch shrinks as if it snapped
   shut, and the butterflies caught fly off into the progress bar"; `ButterflyNetThrowTests`), shared by the flight and the
   page: the net flies out of the tray in an arc (larger near its top, its shadow on the meadow) and lands on its point with a
-  small squash (0.42 s), the insects under it held where they were; a catch snaps it shut with a twist (0.28 s), the
-  butterflies pulled in under its mesh, then they fly out of it one after another along arcs into the bar (0.75 s each, 0.1 s
-  apart), each to the place its arrival fills to, the bar's head glowing and the plaque counting as each lands; an empty net
-  snaps shut on nothing and fades; a bee's net closes part way shaking and bursts open, the butterflies fleeing and the bee
+  small squash (0.42 s), the insects under it held where they were; a catch swells it a little and squeezes it with a
+  twist almost to nothing (0.34 s to 4 % of its size, fading; the owner's word of 2026-12-19, "squeeze the net harder,
+  almost to 0, and then they fly to the progress"), the butterflies squeezed in with it, a mint flash and a ring of
+  sparkles popping where it shut (`ButterflyNetThrow.Pop`, slot `ui.minigame.butterfly.pop`), then they burst out of that
+  point one after another along arcs into the bar (0.75 s each, 0.1 s apart), each to the place its arrival fills to, the bar's head glowing and the plaque counting as each lands; an empty net
+  squeezes to nothing; a bee's net closes part way shaking and bursts open, the butterflies fleeing and the bee
   flying off angry (`ButterflyMotion.Capture`, `Free`, `ButterflyPose.InNet`, `ButterflyState.Held`). The next tap may throw
   once a net has landed. The page (the kit's
   `ButterflyCatchLook`, `ButterflyRegions`) is his demo's: his night valley, the plank with the title, back and (i), the bar
@@ -968,7 +970,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   chest popping and its reward; the end's Play again; its (i) the explainer. A frame builds no string and the flight and the
   insects' drawing allocate nothing. `tools/butterfly-catch/prepare_butterfly.py` copies his pictures as they came (record
   `assets.json`; his README, shapes.json, the brief and the demo's code in `tools/butterfly-catch/source/`);
-  `ButterflyCatchLookTests`; preview frames 670–682 (672 a net in the air, 673 snapped shut, 674 a pair flying to the bar,
+  `ButterflyCatchLookTests`; preview frames 670–682 (672 a net in the air, 673 squeezing shut, 674 a pair bursting out to the bar,
   681 landed, 675 a bee's net bursting, 680 the six colours' wings at their narrowest and on turns, 682 the twelve nets),
   `--butterfly-motion` (a play's video), `--butterfly-bench` (the A+ flight against his demo's periodic loop with fifteen
   insects at 60 and 30 fps: time and bytes a frame, no picture made a frame, 30 against 60 fps with a pause). Unity is not

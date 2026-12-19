@@ -732,6 +732,51 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
             p.PopTransform();
             p.PopAlpha();
+
+            if (shot.Kind == NetThrowKind.Caught)
+            {
+                SnapPop(p, box, ButterflyNetThrow.Pop(t));
+            }
+        }
+
+        /// <summary>
+        /// The pop where a catch's net snapped shut (<see cref="ButterflyNetThrow.Pop"/>, <paramref name="u"/> 0 → 1): a mint
+        /// flash swelling and fading over its point, and a ring of the profile frames' four-pointed sparkles flying out of it,
+        /// growing, then shrinking and fading.
+        /// </summary>
+        private static void SnapPop(IPainter p, Box net, float u)
+        {
+            if (u < 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.butterfly.pop");
+            float reach = Math.Max(net.Width, net.Height) * 0.5f;
+            float flash = reach * (0.5f + (0.9f * (1f - ((1f - u) * (1f - u)))));
+            p.PushAlpha(0.9f * (1f - u) * (1f - u));
+            p.Picture("ui.minigame.butterfly.pop.flash", Box.FromCenter(net.CenterX, net.CenterY, flash, flash), (w, h) => UiRaster.RoundShadow(w, h, w * 0.28f, h * 0.28f, h * 0.22f, h * 0.14f, 1f, C.ButterflyNetGlow));
+            p.PopAlpha();
+
+            const int Count = 10;
+            float far = reach * 0.75f * (1f - ((1f - u) * (1f - u) * (1f - u)));
+            float grow = u < 0.25f ? u / 0.25f : 1f - ((u - 0.25f) / 0.75f * 0.7f);
+            float alpha = u < 0.55f ? 1f : 1f - ((u - 0.55f) / 0.45f);
+            for (int i = 0; i < Count; i++)
+            {
+                double a = 2.0 * Math.PI * ((i + 0.25) / Count);
+                float k = i % 2 == 0 ? 1f : 0.68f;
+                float side = reach * 0.2f * grow * k;
+                if (side <= 0.5f)
+                {
+                    continue;
+                }
+
+                float x = net.CenterX + ((float)Math.Cos(a) * far * k), y = net.CenterY + ((float)Math.Sin(a) * far * k);
+                p.PushAlpha(alpha);
+                p.Picture("frame.sparkle", Box.FromCenter(x, y, side, side * 1.3f), (w, h) => ProfileFrameMotion.Star(w, h));
+                p.PopAlpha();
+            }
         }
 
         /// <summary>A net's picture box on the screen, its centre at (<paramref name="x"/>, <paramref name="y"/>), at the meadow's scale.</summary>

@@ -96,7 +96,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.butterfly.net") && s.LastShot!.Time(s.Clock) >= 0f, "the net in the air");
             });
 
-            yield return new Fixture(673, "butterfly-snap", "A catch: the net landed on a butterfly and snapped shut over it with a twist, the butterfly bunched up under the mesh, struggling", (p, data) =>
+            yield return new Fixture(673, "butterfly-snap", "A catch: the net landed on a butterfly and is squeezing shut over it with a twist, half its size and fading, the butterfly squeezed in under the mesh, struggling", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 1f);
@@ -104,12 +104,12 @@ namespace Bloomlings.Playtest.Preview
                 ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies == 1 && bees == 0));
                 Expect(s.Outcome.Result == ButterflyThrowResult.Caught && s.Game.Caught == 1, "caught");
                 Expect(s.LastShot!.Kind == NetThrowKind.Caught, "a catch's net");
-                RunShot(app, p, s, ButterflyNetThrow.ClosedAt + 0.06f);
+                RunShot(app, p, s, ButterflyNetThrow.ClosedAt - (ButterflyNetThrow.CloseSeconds * 0.15f));
                 int caught = s.LastShot.Ids[0];
-                Expect(s.Motion.Pose(caught).State == ButterflyState.Caught && s.Motion.Pose(caught).InNet, "the butterfly held under the shut net");
+                Expect(s.Motion.Pose(caught).State == ButterflyState.Caught && s.Motion.Pose(caught).InNet, "the butterfly held under the squeezing net");
             });
 
-            yield return new Fixture(674, "butterfly-to-bar", "Two butterflies in one net: the net shut and fading, both flying out of it in arcs to the bar, +10 bonus! over the net", (p, data) =>
+            yield return new Fixture(674, "butterfly-to-bar", "Two butterflies in one net: the net squeezed to nothing with a pop, both burst out of its point in arcs to the bar, +10 bonus! over it", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ButterflyCatchSession s = app.Butterfly;
@@ -426,7 +426,7 @@ namespace Bloomlings.Playtest.Preview
                 int thrown = s.Game.Thrown;
                 p.TouchDown(r.ScreenX(at.Value.X), r.ScreenY(at.Value.Y));
                 p.TouchUp(r.ScreenX(at.Value.X), r.ScreenY(at.Value.Y));
-                Console.WriteLine($"butterfly-motion: {what}: {(s.Game.Thrown > thrown ? s.Outcome.Result + ", caught " + s.Outcome.Caught + ", freed " + s.Outcome.Freed + ", bees " + s.Outcome.Bees : "not thrown")}");
+                Console.WriteLine($"butterfly-motion: {what} (frame {n:0000}): {(s.Game.Thrown > thrown ? s.Outcome.Result + ", caught " + s.Outcome.Caught + ", freed " + s.Outcome.Freed + ", bees " + s.Outcome.Bees : "not thrown")}");
                 Shoot(after);
             }
 
