@@ -446,6 +446,7 @@ namespace Bloomlings.Client.UI.Design
             OfferLook.SignPicture => "ui.offer.banner",
             OfferLook.ScenePicture => "ui.offer.ground",
             OfferLook.SealPicture => "ui.offer.seal",
+            PurchaseConfirmRegions.SignPicture => "ui.card.purchase.sign",
             CurrencyLotus => "ui.card.lotus",
             CurrencyCoin => "currency.petal",
             "gameplay-daylight" => "bg.theme.daylight_garden",

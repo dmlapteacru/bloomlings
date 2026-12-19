@@ -261,7 +261,7 @@ namespace Bloomlings.Playtest.Preview
                         Expect(app.Meta.Economy.Petals == petals && app.Meta.Economy.Charges(booster.Kind) == 0,
                             "opening a refill spends nothing");
                     }
-                    Ask(); Tap(p, confirm.Cancel); Run(app, p, .1f);
+                    Ask(); Tap(p, confirm.Close); Run(app, p, .1f);
                     Expect(app.Meta.Economy.Petals == petals && app.Meta.Economy.Charges(booster.Kind) == 0, "Cancel buys nothing");
                     Ask(); app.Back(); Run(app, p, .1f);
                     Expect(app.Meta.Economy.Petals == petals && app.Meta.Economy.Charges(booster.Kind) == 0, "Back buys nothing");
@@ -1495,7 +1495,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.Purchase) && app.Purchase.Offer!.Petals == price && app.Meta.Economy.Petals == petals && level.Session.BoostersUsed == 0, "a booster without charges asks before buying");
                 Run(app, p, 0.5f);
                 Expect(Shows(p, app.Purchase.Offer!.Name) && Shows(p,PlaytestText.T("purchase.buy")+"  "+NumberText.Group(price)), "item and actual price on the buy action are visible before spending");
-                Tap(p, confirm.Cancel);
+                Tap(p, confirm.Close);
                 Expect(app.Overlays.Count == 0 && app.Meta.Economy.Petals == petals && level.Session.BoostersUsed == 0, "Cancel buys nothing");
                 Run(app, p, 0.1f);
                 level.UseBooster(BoosterKind.BloomBurst, new UseBloomBurst(variant));
@@ -1523,7 +1523,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, bubbles);
                 Expect(app.IsOpen(Overlay.Purchase) && app.Purchase.Offer!.Name == PlaytestText.T("clearing.bubbles") && !app.Meta.Clearing.Owns(ClearStyle.Bubbles), "Bubbles' Buy asks first");
                 Run(app, p, 0.3f);
-                Tap(p, confirm.Cancel);
+                Tap(p, ScreenLayout.PurchaseConfirm(p.Width, p.Height, p.Insets, ShopCatalogDesign.ClearingAreaAspect).Close);
                 Expect(!app.Meta.Clearing.Owns(ClearStyle.Bubbles) && app.Meta.Economy.Petals == petals, "Cancel buys nothing");
                 Run(app, p, 0.1f);
                 Tap(p, Box.FromCenter(bubblesCardBox.CenterX, bubblesCardBox.Top + (bubblesCardBox.Height * 0.3f), 1f, 1f));
@@ -1547,6 +1547,27 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.Purchase), "Pushers' Buy asks");
                 Run(app, p, 2.5f);
                 Expect(p.Slots.Contains("ui.card.purchase") && p.Slots.Contains("fx.clear.pushers"), "the card with the live preview");
+            });
+
+            yield return new Fixture(55, "purchase-booster-pack", "The purchase confirmation after the owner's mockup of 2026-12-18: a pack of Returns, ×N over its picture", (p, data) =>
+            {
+                DesignApp app = Progressed(App(data), content, 87);
+                CloseAll(app);
+                app.Meta.Economy.Grant(20000, null);
+                while (app.Meta.Save.Boosters.TryUse(BoosterKind.Return))
+                {
+                }
+
+                app.LoadLevel(88);
+                LevelScreen level = app.Level!;
+                level.SkipGuide();
+                level.CloseDemo();
+                level.BuyBooster(BoosterKind.Return);
+                Run(app, p, 0.6f);
+                int count = Client.Services.Economy.EconomyService.PurchaseQuantity(BoosterKind.Return);
+                Expect(app.IsOpen(Overlay.Purchase) && app.Purchase.Offer!.Count == count && count > 1, "a pack of the booster");
+                Expect(Shows(p, EndCards.BoosterName(BoosterKind.Return)) && Shows(p, PlaytestText.F("purchase.count", count)), "its own name, and ×N over the picture");
+                Expect(p.Slots.Contains("ui.card.purchase.sign") && p.Slots.Contains("ui.card.purchase.glow") && !Shows(p, PlaytestText.T("common.cancel")), "the owner's sign, the glow, and the close instead of Cancel");
             });
         }
 
@@ -1588,7 +1609,10 @@ namespace Bloomlings.Playtest.Preview
                     if (frame.Item2 == "offline" || frame.Item2 == "loading") Expect(operation.Buys == 0 && !app.Purchase.CanBuy, "Unavailable purchase cannot dispatch");
                     if (frame.Item2 == "pending") Expect(!app.Purchase.CanBuy && app.Purchase.CanCheck, "Unknown result exposes check, not buy");
                     if (frame.Item2 == "reprice") Expect(app.Purchase.Offer!.Petals == 800 && operation.Buys == 1, "New price is shown without a second dispatch");
-                    Expect(Shows(p,PlaytestText.T("common.close")) || Shows(p,PlaytestText.T("common.cancel")), "Every purchase state can be dismissed");
+                    Box close = MetaCards.PurchaseLayout(p, app).Close;
+                    var top = p.Hits.LastOrDefault(h => h.Box.Contains(close.CenterX, close.CenterY));
+                    Expect(top.Box.Width > 0f && top.Box.Width < p.Width / 2f, "Every purchase state can be dismissed: its close takes the tap");
+                    Expect(!Shows(p, PlaytestText.F("purchase.balance", NumberText.Group(app.Meta.Economy.Petals))), "no balance on the card (the owner, 2026-12-18)");
                 });
             }
             yield return new Fixture(255, "purchase-local-safety", "Local purchase: refusal, offline and changed price", (p, data) =>

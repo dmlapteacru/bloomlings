@@ -1509,7 +1509,15 @@ inventory.
   system back) MUST buy nothing. Short Petals MUST say so without asking. For real money the confirmation comes before
   the platform's purchase flow, whose own sheet then confirms the payment once more. Analytics and the economy stay as
   they were: a confirmed purchase does exactly what the tap did before (a booster bought in a level is still a
-  `petals` use).
+  `petals` use). *Amended by the owner on 2026-12-18*: first, a clearing style's live preview takes the card's width and
+  Cancel is plain text ("Cancel without outlines, without anything: a text button"). Then, after the owner's mockup
+  of that day ("like this, only without the coins' pill n → y; our purchase button and the cross instead of Cancel"), the
+  card MUST be the orange popup card with the owner's sign over its top edge (the title arched on it), a glow of rays
+  behind the picture, the item's name with "×N" when the purchase gives more than one, a note only for a state (checking,
+  offline, pending, a changed price, a failure, short Petals, the store's own sheet next; without one the button comes up
+  under the name and the card is lower), and our green purchase button with the price, narrower and taller than the
+  Shop's with bigger letters (the owner's next word that day); no balance and no Cancel button: the red round close over the card's corner (and the system
+  back) MUST buy nothing. "Cancel request" stays as a text action only while a server request is pending.
 - **FR-041** *(the owner's request of 2026-10-06: scrolling the cosmetics bought every cosmetic in a row)*: On a page
   that scrolls (the Store, the Wardrobe, the Collection, the Leaderboard, the profile's edit card) a tap MUST fire only
   when the finger lifts within `touch.slop` (10 dp) of where it went down; a drag farther MUST never tap (nothing looks

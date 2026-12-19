@@ -1273,11 +1273,13 @@ namespace Bloomlings.Client.UI
         /// and the close button over the top-right corner when <paramref name="onClose"/> is given (hidden while a card
         /// opened after it is open: one close button per stack, <see cref="CardStackMember"/>).
         /// <paramref name="contentHeight"/> is in reference units. <paramref name="header"/> is kept for older callers.
+        /// <paramref name="widthShare"/> is the card's width in a share of the safe width (<see cref="ScreenLayout.Card"/>; the
+        /// purchase confirmation's is wider).
         /// </summary>
-        public static CardView Card(string name, Transform parent, string title, float contentHeight, Action? onClose, TypeStyle? titleStyle = null, ColorSet? header = null, SignDecor? sign = null)
+        public static CardView Card(string name, Transform parent, string title, float contentHeight, Action? onClose, TypeStyle? titleStyle = null, ColorSet? header = null, SignDecor? sign = null, float widthShare = 0.84f)
         {
             (float w, float h, Insets insets) = ScreenFrame();
-            CardRegions regions = ScreenLayout.Card(w, h, insets, contentHeight);
+            CardRegions regions = ScreenLayout.Card(w, h, insets, contentHeight, widthShare);
             Box screen = new Box(0f, 0f, w, h);
 
             Image shade = UiFactory.CreateImage(name, parent, null, UiTheme.PanelShade, raycast: true);

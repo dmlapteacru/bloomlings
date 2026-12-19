@@ -60,6 +60,49 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
+        /// The purchase confirmation's glow behind the item's picture (the owner's mockup of 2026-12-18): a soft warm light in
+        /// the square's middle, <paramref name="ray"/> at its heart, and <paramref name="rays"/> soft rays round it, light and
+        /// rays fading out well before the square's edge so it lies on the card's cream with no edge. Straight alpha.
+        /// </summary>
+        public static byte[] PurchaseGlow(int size, Rgba glow, Rgba ray, int rays = 22)
+        {
+            Check(size, size);
+            var pixels = new byte[size * size * 4];
+            float c = size / 2f;
+            for (int py = 0; py < size; py++)
+            {
+                float y = py + 0.5f;
+                for (int px = 0; px < size; px++)
+                {
+                    float x = px + 0.5f;
+                    float dx = x - c, dy = y - c;
+                    float dist = Length(dx, dy) / c;
+                    if (dist >= 1f)
+                    {
+                        continue;
+                    }
+
+                    float fade = Smooth(Clamp01((1f - dist) / 0.75f));
+                    float angle = (float)Math.Atan2(dy, dx);
+                    float rayMask = 0.5f + (0.5f * (float)Math.Cos(rays * angle));
+                    rayMask = Smooth(Clamp01((rayMask - 0.35f) * 2.2f)) * Clamp01((dist - 0.16f) * 5f);
+                    float light = Smooth(Clamp01(1f - (dist / 0.62f)));
+                    float alpha = Clamp01((light * light * 0.9f) + (rayMask * fade * 0.42f));
+                    if (alpha <= 0f)
+                    {
+                        continue;
+                    }
+
+                    var col = new Color(glow);
+                    col.Mix(ray, Clamp01(1f - (dist * 1.6f)));
+                    Put(pixels, size, px, py, col, alpha);
+                }
+            }
+
+            return pixels;
+        }
+
+        /// <summary>
         /// The ground an offer's picture stands on: the sun's rays fanning from a little above the middle
         /// (<paramref name="ray"/> over a <paramref name="glow"/>, fading out toward the edges, so the cream panel shows round
         /// them) and a strip of soft garden hills along the bottom (<paramref name="lawn"/>, darker

@@ -382,7 +382,19 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   clearing style's live preview takes the card's width (`ScreenLayout.PurchaseConfirm(..., pictureAspect)`,
   `PurchaseConfirmRegions.WideShare`, `Units`; `ShopCatalogDesign.ClearingAreaAspect`; the playtest's
   `DesignApp.ConfirmPurchase(..., pictureAspect)`) and Cancel (Close, Cancel request) is plain soft brown text
-  (`Kit.TextAction` / `UiKit.TextAction`, `PopupDesign.TextAction`, slot `ui.button.text`) in both builds.
+  (`Kit.TextAction` / `UiKit.TextAction`, `PopupDesign.TextAction`, slot `ui.button.text`) in both builds. Since the
+  owner's mockup of the same day ("like this, only without the coins' pill n → y; our purchase button and the cross
+  instead of Cancel"; the mockup is not in the repo) the confirmation is the popups' orange card 0.92 of the screen wide
+  (`PurchaseConfirmRegions.WidthShare`; Unity's `UiKit.Card(..., widthShare)`) with the owner's sign over its top edge
+  (`Decor/confirm-sign.png`, slot `ui.card.purchase.sign`, the title arched on it), the red round close over its corner
+  instead of Cancel (it and the system back buy nothing), a glow of rays behind the picture (`UiRaster.PurchaseGlow`, slot
+  `ui.card.purchase.glow`, clipped to the cream panel), the item's plain name with "×N" for a pack (`PurchaseOffer.Count`,
+  `WithCount`, `purchase.count`; a booster's `EconomyService.PurchaseQuantity`), a note only for a state (no balance; without
+  one no row, the button right under the name and the card lower, `PurchaseConfirm(..., note)`), and our green purchase
+  button with the price, narrower, taller and in bigger letters than the Shop's (the owner's next word, "the button shorter,
+  but taller and the text bigger": `ButtonShare` 0.58 of the card, `ButtonUnits` 172 u, `ButtonType` 74 u; Unity builds the
+  card again when the note comes or goes); "Cancel request" stays as the text action only while a server request is pending
+  (`ScreenLayout.PurchaseConfirm(..., link)`, `Link`). Preview frame 55 shows a Return pack "×3" bought in a level.
 - Current hero sources (owner approval, 2026-10-17): TwigHeroV2 is the permanent Twig identity; source ZIP, rig,
   aligned accessories and rebuild: `tools/heroanim/models/twig-v2/README.md`. Modeling / texture references including
   the bald base: `tools/heroanim/references/twig-v2/README.md`. SprigHeroV2 is the new modular Sprig preview:
