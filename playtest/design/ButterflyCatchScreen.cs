@@ -8,12 +8,62 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
+    /// One thrown net of Butterfly Catch (<see cref="ButterflyNetThrow"/>'s timeline from its tap): its shape, where it was
+    /// thrown from and to (screen pixels; the point also in field units), when, what it does once it lands, and the insects
+    /// under it (drawn under its mesh while they are in it). The session keeps a few, reused (a frame makes none).
+    /// </summary>
+    public sealed class NetShot
+    {
+        public NetShape Net { get; internal set; }
+
+        /// <summary>The tray's point it leaves from and the tapped point it lands on, in screen pixels.</summary>
+        public float FromX { get; internal set; }
+
+        public float FromY { get; internal set; }
+
+        public float X { get; internal set; }
+
+        public float Y { get; internal set; }
+
+        /// <summary>The tapped point in field units (the insects' coordinates).</summary>
+        public float FieldX { get; internal set; }
+
+        public float FieldY { get; internal set; }
+
+        /// <summary>The tap, on the page's clock (<see cref="ButterflyCatchSession.Never"/> for a net not thrown).</summary>
+        public float At { get; internal set; } = ButterflyCatchSession.Never;
+
+        public NetThrowKind Kind { get; internal set; }
+
+        /// <summary>The butterflies it caught (they leave it one after another).</summary>
+        public int Caught { get; internal set; }
+
+        /// <summary>The insects under it at the tap (the first <see cref="Count"/>).</summary>
+        public int[] Ids { get; } = new int[ButterflyMeadow.MaxButterflies + ButterflyMeadow.MaxBees];
+
+        public int Count { get; internal set; }
+
+        /// <summary>Its time since the tap at <paramref name="now"/>, or −1 when it is not on the page.</summary>
+        public float Time(float now)
+        {
+            if (At == ButterflyCatchSession.Never)
+            {
+                return -1f;
+            }
+
+            float t = now - At;
+            return t >= 0f && t < ButterflyNetThrow.EndAt(Kind, Caught) ? t : -1f;
+        }
+    }
+
+    /// <summary>
     /// Butterfly Catch's game in the app's memory (<see cref="ButterflyCatchGame"/>, the rules) with its flight
-    /// (<see cref="ButterflyMotion"/>, the A+ brief's) and what the page needs beside them: the finger held on the meadow (the
-    /// aim shows after <see cref="ButterflyField.HoldSeconds"/>), the net in flight, the captions, and the passage to the next
-    /// meadow (the meadow left behind sliding out with its bees as the next slides in). The flight runs on the page's own clock:
-    /// it stops while the page is covered (the explainer) or the app is away, every timer with it. Leaving the page keeps all
-    /// of it (the meadow in play and the nets stay while the app runs).
+    /// (<see cref="ButterflyMotion"/>, the A+ brief's) and what the page needs beside them: the nets thrown and their show
+    /// (<see cref="NetShot"/>, the owner's word of 2026-12-19: a tap throws, the net flies, snaps shut on a catch, and the
+    /// butterflies fly off into the progress bar), the captions, and the passage to the next meadow (the meadow left behind
+    /// sliding out with its bees as the next slides in). Everything runs on the page's own clock: it stops while the page is
+    /// covered (the explainer) or the app is away. Leaving the page keeps all of it (the meadow in play and the nets stay while
+    /// the app runs).
     /// </summary>
     public sealed class ButterflyCatchSession
     {
@@ -23,6 +73,8 @@ namespace Bloomlings.Playtest.Design
         private readonly List<int> _hits = new List<int>(16);
         private readonly List<bool> _bees = new List<bool>(16);
         private readonly List<int> _aim = new List<int>(16);
+        private readonly NetShot[] _shots = { new NetShot(), new NetShot(), new NetShot(), new NetShot(), new NetShot(), new NetShot(), new NetShot(), new NetShot() };
+        private int _nextShot;
         private float _lastNow = float.NaN;
         private float _clock;
 
@@ -31,20 +83,9 @@ namespace Bloomlings.Playtest.Design
             Motion = new ButterflyMotion(Game.Insects);
             Drag = (phase, x, y) =>
             {
-                switch (phase)
+                if (phase == DragPhase.Down)
                 {
-                    case DragPhase.Down:
-                        Down(x, y, _clock);
-                        break;
-                    case DragPhase.Move:
-                        Move(x, y);
-                        break;
-                    case DragPhase.Up:
-                        Up(Layout, x, y, _clock);
-                        break;
-                    default:
-                        Cancel();
-                        break;
+                    Tap(Layout, x, y, _clock);
                 }
             };
         }
@@ -59,24 +100,19 @@ namespace Bloomlings.Playtest.Design
         public ProgressMotion Fill { get; } = new ProgressMotion();
 
         /// <summary>
-        /// The butterflies of the meadow on that have landed in the goal (caught and their catch animation over): the goals'
-        /// count, its colour and the bar follow these, so they change as each catch arrives, not at the release.
+        /// The butterflies of the meadow on that have reached the bar (caught and their flight out of the net over), worked out
+        /// once a frame: the goals' count, its colour and the bar follow these, so they change as each catch arrives.
         /// </summary>
-        public int Landed()
-        {
-            int landed = 0;
-            IReadOnlyList<ButterflyInsect> insects = Game.Insects;
-            for (int i = 0; i < insects.Count; i++)
-            {
-                int id = insects[i].Id;
-                if (Game.IsCaught(id) && Motion.Pose(id).State == ButterflyState.Gone)
-                {
-                    landed++;
-                }
-            }
+        public int Landed { get; private set; }
 
-            return landed;
-        }
+        /// <summary>When a caught butterfly last reached the bar (its head glows, the goal pops).</summary>
+        public float ArrivedAt { get; private set; } = Never;
+
+        /// <summary>The nets thrown (a few, reused; <see cref="NetShot.Time"/> tells which are on the page).</summary>
+        public IReadOnlyList<NetShot> Shots => _shots;
+
+        /// <summary>The last net thrown, or null.</summary>
+        public NetShot? LastShot { get; private set; }
 
         /// <summary>The page's texts, made again only when what they say changes (a frame builds no string).</summary>
         internal readonly CachedText MeadowText = new CachedText("minigame.butterfly.meadow");
@@ -95,28 +131,17 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The meadow left behind, sliding out during the passage (its bees), else null.</summary>
         public ButterflyMotion? Leaving { get; private set; }
 
-        /// <summary>The finger held on the meadow (screen pixels), when it went down, or null.</summary>
-        public (float X, float Y)? Held { get; private set; }
-
-        public float HeldAt { get; private set; } = Never;
-
-        /// <summary>The last throw: its net, its point (screen pixels), its outcome and when.</summary>
-        public float ShotAt { get; private set; } = Never;
-
-        public NetShape ShotNet { get; private set; }
-
-        public float ShotX { get; private set; }
-
-        public float ShotY { get; private set; }
-
+        /// <summary>The last throw's outcome (the rules').</summary>
         public ButterflyThrowOutcome Outcome { get; private set; }
 
-        /// <summary>When a butterfly last reached the goal's plaque (it pops), a tap found no net, and the throw's caption.</summary>
-        public float CaughtAt { get; private set; } = Never;
-
+        /// <summary>When a tap found no net (the stock shakes), and the throw's caption (shown from <see cref="CaptionAt"/>).</summary>
         public float EmptyAt { get; private set; } = Never;
 
         public float CaptionAt { get; private set; } = Never;
+
+        public float CaptionX { get; private set; }
+
+        public float CaptionY { get; private set; }
 
         public string Caption { get; private set; } = string.Empty;
 
@@ -143,17 +168,32 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The page's own clock in seconds: it moves only while the page runs (not under the explainer, not while the page is
-        /// closed or the app away), so the throw, the captions, the passage and the end wait with the flight.
+        /// closed or the app away), so the nets, the captions, the passage and the end wait with the flight.
         /// </summary>
         public float Clock => _clock;
 
         /// <summary>
-        /// Whether a new throw waits: the passage, the end's show, the last net still in the air (his demo's), or a meadow
-        /// already caught whose last catch is still flying to the goal (the passage comes once it lands).
+        /// Whether a tap waits: the passage, the end's show, a meadow already caught whose last catch is still on its way to the
+        /// bar (the passage comes once it lands), or the last net not landed yet (the next may fly once it has).
         /// </summary>
-        public bool Busy(float now) => Passage(now) >= 0f || FinalAt != Never || Game.MeadowDone || (ShotAt != Never && now - ShotAt < ButterflyCatchLook.ThrowEnd);
+        public bool Busy(float now) =>
+            Passage(now) >= 0f || FinalAt != Never || Game.MeadowDone || (LastShot != null && now - LastShot.At < ButterflyNetThrow.NextThrowAt);
 
-        /// <summary>The insects inside the aimed net now (the aim's highlight), filled into a reused list.</summary>
+        /// <summary>Whether a net is still on the page (flying, closing, or its catch leaving it).</summary>
+        public bool AnyShot(float now)
+        {
+            foreach (NetShot shot in _shots)
+            {
+                if (shot.Time(now) >= 0f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The insects a net of <paramref name="net"/> would hold at a field point now, filled into a reused list.</summary>
         public IReadOnlyList<int> AimHits(NetShape net, float fx, float fy)
         {
             Motion.Contains(net, fx, fy, _aim);
@@ -162,8 +202,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// Moves the page's clock (<see cref="Clock"/>) and the flight on by the app's time since the last frame (none while
-        /// <paramref name="running"/> is false: the flight and every timer of the page stop), and runs the passage and the end
-        /// once the last catch has landed. The rest of the session's times are on <see cref="Clock"/>.
+        /// <paramref name="running"/> is false: the flight and every timer of the page stop), counts the catches that reached the
+        /// bar, and runs the passage and the end once the meadow's last catch has landed and its net is gone.
         /// </summary>
         public void Advance(float appNow, bool running)
         {
@@ -178,7 +218,14 @@ namespace Bloomlings.Playtest.Design
             float now = _clock;
             Motion.Update(dt);
             Leaving?.Update(dt);
-            if (Game.MeadowDone && !Motion.AnyCaught && PassageAt == Never && FinalAt == Never)
+            int landed = CountLanded();
+            if (landed > Landed)
+            {
+                ArrivedAt = now;
+            }
+
+            Landed = landed;
+            if (Game.MeadowDone && !Motion.AnyCaught && !AnyShot(now) && PassageAt == Never && FinalAt == Never)
             {
                 if (Game.AllDone)
                 {
@@ -198,6 +245,7 @@ namespace Bloomlings.Playtest.Design
                 Leaving = Motion;
                 Game.NextMeadow();
                 Motion = new ButterflyMotion(Game.Insects);
+                Landed = 0;
             }
 
             if (PassageAt != Never && t < 0f)
@@ -207,10 +255,33 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A finger down on the meadow: held for the aim (a tap with no net nudges the stock).</summary>
-        public void Down(float x, float y, float now)
+        private int CountLanded()
         {
-            if (Busy(now))
+            int landed = 0;
+            IReadOnlyList<ButterflyInsect> insects = Game.Insects;
+            for (int i = 0; i < insects.Count; i++)
+            {
+                int id = insects[i].Id;
+                if (Game.IsCaught(id) && Motion.Pose(id).State == ButterflyState.Gone)
+                {
+                    landed++;
+                }
+            }
+
+            return landed;
+        }
+
+        /// <summary>
+        /// A tap on the meadow throws the current net there at once (the owner's word of 2026-12-19: "the throw by a tap, not a
+        /// hold"); a tap with no net shakes the stock. The catch's make-up is fixed at the tap (the flight's
+        /// <see cref="ButterflyMotion.Throw"/>, the brief's "fixed at the release"); the rules spend the net and say what was
+        /// caught. The insects under it stay there while it flies down onto them: a catch's butterflies are pulled in as it snaps
+        /// shut and then fly out to the bar, each to the place its arrival fills to; a bee in it holds them all until the net
+        /// bursts, then they flee and the bee flies off angry.
+        /// </summary>
+        public void Tap(ButterflyRegions r, float x, float y, float now)
+        {
+            if (!r.Meadow.Contains(x, y) || Busy(now))
             {
                 return;
             }
@@ -225,41 +296,9 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            Held = (x, y);
-            HeldAt = now;
-        }
-
-        public void Move(float x, float y)
-        {
-            if (Held.HasValue)
-            {
-                Held = (x, y);
-            }
-        }
-
-        public void Cancel() => Held = null;
-
-        /// <summary>
-        /// The finger lifts: a release on the meadow throws the current net there (a tap or after holding: the same throw, his
-        /// README), anywhere else it cancels and spends nothing. The catch's make-up is fixed now (the flight's
-        /// <see cref="ButterflyMotion.Throw"/>); the rules spend the net and say what was caught; the caught ones go to the catch
-        /// animation, a bee in the net frees the butterflies in it (they flee) and is angry.
-        /// </summary>
-        public void Up(ButterflyRegions r, float x, float y, float now)
-        {
-            if (!Held.HasValue)
-            {
-                return;
-            }
-
-            Held = null;
-            if (!r.Meadow.Contains(x, y) || Busy(now) || !Game.CanThrow)
-            {
-                return;
-            }
-
             float fx = r.FieldX(x), fy = r.FieldY(y);
             NetShape net = Game.Net;
+            int before = Game.Caught;
             Motion.Throw(net, fx, fy, _hits);
             _bees.Clear();
             foreach (int id in _hits)
@@ -274,40 +313,46 @@ namespace Bloomlings.Playtest.Design
             }
 
             Outcome = outcome;
-            ShotNet = net;
-            ShotX = x;
-            ShotY = y;
-            ShotAt = now;
-            float tx = r.FieldX(r.GoalIcon.CenterX), ty = r.FieldY(r.GoalIcon.CenterY);
-            for (int i = 0; i < _hits.Count; i++)
+            NetShot shot = _shots[_nextShot];
+            _nextShot = (_nextShot + 1) % _shots.Length;
+            (float fromX, float fromY) = r.ThrowFrom;
+            shot.Net = net;
+            shot.FromX = fromX;
+            shot.FromY = fromY;
+            shot.X = x;
+            shot.Y = y;
+            shot.FieldX = fx;
+            shot.FieldY = fy;
+            shot.At = now;
+            shot.Kind = outcome.Bees > 0 ? NetThrowKind.Freed : outcome.Result == ButterflyThrowResult.Caught ? NetThrowKind.Caught : NetThrowKind.Empty;
+            shot.Caught = outcome.Caught;
+            shot.Count = 0;
+            LastShot = shot;
+            int order = 0;
+            for (int i = 0; i < _hits.Count && shot.Count < shot.Ids.Length; i++)
             {
                 int id = _hits[i];
-                if (_bees[i])
+                shot.Ids[shot.Count++] = id;
+                if (shot.Kind == NetThrowKind.Freed)
                 {
-                    Motion.Anger(id);
+                    Motion.Free(id, fx, fy);
                 }
-                else if (outcome.Result == ButterflyThrowResult.Freed)
+                else if (Game.IsCaught(id))
                 {
-                    Motion.Startle(id, fx, fy);
-                }
-                else if (outcome.Result == ButterflyThrowResult.Caught && Game.IsCaught(id))
-                {
-                    Motion.Capture(id, fx, fy, tx, ty);
+                    // Each to the place on the bar its arrival fills to.
+                    float share = ButterflyCatchLook.Progress(Game.Meadow, before + order + 1, Game.Butterflies, Game.Meadows.Count);
+                    float tx = r.FieldX(r.FillSpan.Left + (r.FillSpan.Width * share)), ty = r.FieldY(r.FillSpan.CenterY);
+                    Motion.Capture(id, fx, fy, tx, ty, order++);
                 }
             }
 
-            if (outcome.Result == ButterflyThrowResult.Caught)
+            if (shot.Kind == NetThrowKind.Freed && outcome.Freed > 0)
             {
-                CaughtAt = now + Motion.Settings.GatherSeconds + Motion.Settings.FlySeconds;
-            }
-
-            if (outcome.Result == ButterflyThrowResult.Freed)
-            {
-                Say(PlaytestText.T("minigame.butterfly.bee"), true, now);
+                Say(PlaytestText.T("minigame.butterfly.bee"), true, now + ButterflyNetThrow.BurstAt, x, y);
             }
             else if (outcome.Bonus > 0)
             {
-                Say(PlaytestText.F("minigame.butterfly.bonus", outcome.Bonus), false, now);
+                Say(PlaytestText.F("minigame.butterfly.bonus", outcome.Bonus), false, now + ButterflyNetThrow.ClosedAt, x, y);
             }
         }
 
@@ -321,15 +366,23 @@ namespace Bloomlings.Playtest.Design
             Fill.Shown(0f, _clock);
             Motion = new ButterflyMotion(Game.Insects, enter: true);
             Leaving = null;
-            Held = null;
-            ShotAt = CaughtAt = EmptyAt = CaptionAt = PassageAt = FinalAt = Never;
+            Landed = 0;
+            foreach (NetShot shot in _shots)
+            {
+                shot.At = Never;
+            }
+
+            LastShot = null;
+            EmptyAt = CaptionAt = ArrivedAt = PassageAt = FinalAt = Never;
         }
 
-        private void Say(string text, bool warns, float now)
+        private void Say(string text, bool warns, float at, float x, float y)
         {
             Caption = text;
             CaptionWarns = warns;
-            CaptionAt = now;
+            CaptionAt = at;
+            CaptionX = x;
+            CaptionY = y;
         }
     }
 
@@ -374,15 +427,15 @@ namespace Bloomlings.Playtest.Design
     /// bar with the meadows' chests and the crowned final one; the goals' plaque (the meadow, its butterfly and the catch); the
     /// butterflies and bees in flight seen from above (<see cref="ButterflyMotion"/>: routes, turns, flaps, glides, altitude);
     /// the tray with the nets' stock, the current net glowing and the next one. A tap on the meadow throws the current net
-    /// there; a finger held 0.21 s shows the aim at it (the net at 70 % with the insects inside it lit, a bee in red) and its
-    /// release throws; a release off the meadow cancels. The nets come in his fixed queue. Two or more butterflies in one net
-    /// give a bonus; a bee in it frees the whole catch. The last butterfly caught, the passage slides the next meadow in.
-    /// Rewards are shown, not credited.
+    /// there (the owner's word of 2026-12-19): it flies out of the tray, lands on its point, snaps shut on what it caught and
+    /// the butterflies fly out of it into the bar, which glows and fills as each arrives; a bee in it frees the whole catch
+    /// (the net bursts open). The nets are the game's own, twelve shapes in a fixed queue (<see cref="ButterflyNetArt"/>). Two
+    /// or more butterflies in one net give a bonus. The last butterfly landed, the passage slides the next meadow in. Rewards
+    /// are shown, not credited.
     /// </summary>
     public static class ButterflyCatchScreen
     {
         private static readonly string[] ColorNames = { "orange", "blue", "pink", "violet", "green", "gold" };
-        private static readonly string[] NetNames = { "circle", "oval", "triangle", "square", "diamond" };
 
         public static readonly string Background = PainterBase.DecorPrefix + OwnerPictures.ButterflyBackgroundFile;
 
@@ -392,8 +445,12 @@ namespace Bloomlings.Playtest.Design
         private static readonly string[] Wholes = Array.ConvertAll(ColorNames, c => PainterBase.DecorPrefix + OwnerPictures.ButterflyWhole(c));
         private static readonly string[] LeftWings = Array.ConvertAll(ColorNames, c => PainterBase.DecorPrefix + OwnerPictures.ButterflyWing(c, true));
         private static readonly string[] RightWings = Array.ConvertAll(ColorNames, c => PainterBase.DecorPrefix + OwnerPictures.ButterflyWing(c, false));
-        private static readonly string[] Nets = Array.ConvertAll(NetNames, n => PainterBase.DecorPrefix + OwnerPictures.ButterflyNet(n, false));
-        private static readonly string[] Tools = Array.ConvertAll(NetNames, n => PainterBase.DecorPrefix + OwnerPictures.ButterflyNet(n, true));
+        private static readonly NetShape[] AllNets = (NetShape[])Enum.GetValues(typeof(NetShape));
+        private static readonly string[] NetKeys = Array.ConvertAll(AllNets, n => "ui.minigame.butterfly.net." + n.ToString().ToLowerInvariant());
+        private static readonly Func<int, int, byte[]>[] NetRenders = Array.ConvertAll(AllNets, n => (Func<int, int, byte[]>)((w, h) => ButterflyNetArt.Picture(w, h, n)));
+
+        /// <summary>The owner's net handle (the tray's nets stand on it).</summary>
+        public static readonly string Handle = PainterBase.DecorPrefix + OwnerPictures.ButterflyNetHandle;
         private static readonly Dictionary<string, string> BeeNames = new Dictionary<string, string>(StringComparer.Ordinal);
         private static readonly Dictionary<string, string> UiNames = new Dictionary<string, string>(StringComparer.Ordinal);
 
@@ -411,8 +468,6 @@ namespace Bloomlings.Playtest.Design
 
             return name;
         }
-
-        public static string Net(NetShape shape, bool tool) => tool ? Tools[(int)shape] : Nets[(int)shape];
 
         public static string Ui(string piece)
         {
@@ -458,19 +513,23 @@ namespace Bloomlings.Playtest.Design
             p.PushClip(field);
             if (s.Leaving != null)
             {
-                Insects(p, r, s.Leaving, -pan * span, s.Leaving.Insects, caught: false);
+                Insects(p, r, s.Leaving, -pan * span, s.Leaving.Insects);
             }
 
-            Insects(p, r, s.Motion, s.Leaving != null ? (1f - pan) * span : 0f, game.Insects, caught: false);
+            Insects(p, r, s.Motion, s.Leaving != null ? (1f - pan) * span : 0f, game.Insects);
             p.PopClip();
             Top(p, app, r, s, game, now, t);
             Tray(p, app, r, s, game, now);
 
-            // Over the page's top and tray (his demo draws the nets last): the catches flying to the goal, the aim, the thrown
-            // net and its caption.
-            Insects(p, r, s.Motion, 0f, game.Insects, caught: true);
-            Aim(p, r, s, game, now);
-            Shot(p, r, s, now);
+            // Over the page's top and tray (his demo draws the nets last): the nets thrown with the insects under them, the
+            // catches flying out to the bar, and the throw's caption.
+            p.Mark("ui.minigame.butterfly.net");
+            for (int k = 0; k < s.Shots.Count; k++)
+            {
+                DrawShot(p, r, s, s.Shots[k], now);
+            }
+
+            FlyingOut(p, r, s.Motion, game.Insects);
             Captions(p, r, s, now);
             if (t >= 0f)
             {
@@ -539,8 +598,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The poses of the meadow on, reused frame to frame (no allocation a frame).</summary>
         private static ButterflyPose[] s_poses = new ButterflyPose[16];
 
-        /// <summary>A meadow's insects shifted by <paramref name="dx"/>: their soft shadows and the flying ones, or (<paramref name="caught"/>) those in their catch animation.</summary>
-        private static void Insects(IPainter p, ButterflyRegions r, ButterflyMotion motion, float dx, IReadOnlyList<ButterflyInsect> insects, bool caught)
+        /// <summary>A meadow's free insects shifted by <paramref name="dx"/> (those under a net and those flying out are drawn with their net).</summary>
+        private static void Insects(IPainter p, ButterflyRegions r, ButterflyMotion motion, float dx, IReadOnlyList<ButterflyInsect> insects)
         {
             if (s_poses.Length < insects.Count)
             {
@@ -557,7 +616,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushTransform(dx, 0f, 1f, 0f, 0f);
             }
 
-            DrawPoses(p, r, insects, s_poses, caught);
+            DrawPoses(p, r, insects, s_poses);
             if (dx != 0f)
             {
                 p.PopTransform();
@@ -565,43 +624,170 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Insects drawn from their poses (<paramref name="poses"/>[i] is <paramref name="insects"/>[i]'s): the shadows of those
-        /// flying, then the flying ones; or (<paramref name="caught"/>) those in their catch animation, drawn over the page's top
-        /// and tray as they fly to the goal. The bench draws the demo's loop with it too.
+        /// The free insects drawn from their poses (<paramref name="poses"/>[i] is <paramref name="insects"/>[i]'s): their soft
+        /// shadows, then the insects flying or flying in. The bench draws the demo's loop with it too.
         /// </summary>
-        public static void DrawPoses(IPainter p, ButterflyRegions r, IReadOnlyList<ButterflyInsect> insects, IReadOnlyList<ButterflyPose> poses, bool caught)
+        public static void DrawPoses(IPainter p, ButterflyRegions r, IReadOnlyList<ButterflyInsect> insects, IReadOnlyList<ButterflyPose> poses)
         {
-            if (!caught)
+            p.Mark("ui.minigame.butterfly.shadow");
+            for (int i = 0; i < insects.Count; i++)
             {
-                p.Mark("ui.minigame.butterfly.shadow");
-                for (int i = 0; i < insects.Count; i++)
+                ButterflyPose pose = poses[i];
+                if (pose.State == ButterflyState.Flying || pose.State == ButterflyState.Entering)
                 {
-                    ButterflyPose pose = poses[i];
-                    if (pose.State == ButterflyState.Flying || pose.State == ButterflyState.Entering)
-                    {
-                        Shadow(p, r, insects[i], pose);
-                    }
+                    Shadow(p, r, insects[i], pose);
                 }
             }
 
             for (int i = 0; i < insects.Count; i++)
             {
-                ButterflyInsect insect = insects[i];
                 ButterflyPose pose = poses[i];
-                if (pose.State == ButterflyState.Gone || (pose.State == ButterflyState.Caught) != caught)
+                if (pose.State == ButterflyState.Flying || pose.State == ButterflyState.Entering)
+                {
+                    DrawInsect(p, r, insects[i], pose);
+                }
+            }
+        }
+
+        private static void DrawInsect(IPainter p, ButterflyRegions r, ButterflyInsect insect, ButterflyPose pose)
+        {
+            if (insect.Bee)
+            {
+                DrawBee(p, r, pose);
+            }
+            else
+            {
+                DrawButterfly(p, r, insect.Color, pose);
+            }
+        }
+
+        /// <summary>The caught butterflies on their way out of their net to the bar, over the page's top.</summary>
+        private static void FlyingOut(IPainter p, ButterflyRegions r, ButterflyMotion motion, IReadOnlyList<ButterflyInsect> insects)
+        {
+            for (int i = 0; i < insects.Count; i++)
+            {
+                ButterflyPose pose = motion.Pose(insects[i].Id);
+                if (pose.State == ButterflyState.Caught && !pose.InNet)
+                {
+                    DrawInsect(p, r, insects[i], pose);
+                }
+            }
+        }
+
+        /// <summary>
+        /// A thrown net and the insects under it (<see cref="ButterflyNetThrow"/>): its shadow on the meadow while it flies from
+        /// the tray (an arc, growing as it rises, its full size as it lands with a small squash), then the insects held under its
+        /// mesh, and the net over them: snapping shut with a twist on a catch or on nothing, then fading; a bee's shaking part
+        /// shut and bursting open.
+        /// </summary>
+        private static void DrawShot(IPainter p, ButterflyRegions r, ButterflyCatchSession s, NetShot shot, float now)
+        {
+            float t = shot.Time(now);
+            if (t < 0f)
+            {
+                return;
+            }
+
+            for (int i = 0; i < shot.Count; i++)
+            {
+                int id = shot.Ids[i];
+                if (id < 0 || id >= s.Game.Insects.Count)
                 {
                     continue;
                 }
 
-                if (insect.Bee)
+                ButterflyPose pose = s.Motion.Pose(id);
+                if (pose.InNet)
                 {
-                    DrawBee(p, r, pose);
-                }
-                else
-                {
-                    DrawButterfly(p, r, insect.Color, pose);
+                    DrawInsect(p, r, s.Game.Insects[id], pose);
                 }
             }
+
+            float along = ButterflyNetThrow.Along(t), height = ButterflyNetThrow.Height(t);
+            float gx = shot.FromX + ((shot.X - shot.FromX) * along), gy = shot.FromY + ((shot.Y - shot.FromY) * along);
+            float x = gx, y = gy - (height * 110f * r.K);
+            float scale = ButterflyNetThrow.NetScale(shot.Kind, t);
+            float alpha = ButterflyNetThrow.NetAlpha(shot.Kind, shot.Caught, t);
+            Box box = NetBox(r, shot.Net, shot.X, shot.Y);
+            if (t < ButterflyNetThrow.CloseAt)
+            {
+                // Its shadow on the meadow under it: further and fainter the higher it is.
+                float sh = scale * (1f - (0.25f * height));
+                p.Mark("ui.minigame.butterfly.shadow");
+                p.PushAlpha(0.32f * (1f - (0.5f * height)));
+                p.PushTransform(gx - shot.X + (height * 30f * r.K), gy - shot.Y + (height * 70f * r.K), 1f, 0f, 0f);
+                p.PushTransform(0f, 0f, sh, shot.X, shot.Y);
+                p.Picture("ui.minigame.butterfly.shadow.net", box, (w, h) => UiRaster.RoundShadow(w, h, w * 0.12f, h * 0.12f, Math.Min(w, h) * 0.4f, Math.Min(w, h) * 0.06f, 1f, C.ButterflyShadow));
+                p.PopTransform();
+                p.PopTransform();
+                p.PopAlpha();
+            }
+
+            p.PushAlpha(alpha);
+            p.PushTransform(x - shot.X, y - shot.Y, 1f, 0f, 0f);
+            p.PushTransform(0f, 0f, scale, shot.X, shot.Y);
+            p.PushRotate(ButterflyNetThrow.Twist(shot.Kind, t), shot.X, shot.Y);
+            NetPicture(p, shot.Net, box);
+            p.PopTransform();
+            p.PopTransform();
+            p.PopTransform();
+            p.PopAlpha();
+        }
+
+        /// <summary>A net's picture box on the screen, its centre at (<paramref name="x"/>, <paramref name="y"/>), at the meadow's scale.</summary>
+        private static Box NetBox(ButterflyRegions r, NetShape net, float x, float y)
+        {
+            (float hw, float hh) = ButterflyNetArt.Half(net);
+            return Box.FromCenter(x, y, 2f * hw * r.K, 2f * hh * r.K);
+        }
+
+        /// <summary>
+        /// Every net in the queue's order, three to a row in <paramref name="area"/> at the meadow's scale or smaller (the preview's
+        /// sheet of the nets); the first row's three also as the tray shows them, on the owner's handle.
+        /// </summary>
+        public static void DrawNetSheet(IPainter p, ButterflyRegions r, Box area)
+        {
+            p.Mark("ui.minigame.butterfly.net");
+            int n = ButterflyNets.Queue.Count, rows = ((n + 2) / 3) + 1;
+            float cw = area.Width / 3f, ch = area.Height / rows;
+            for (int i = 0; i < n; i++)
+            {
+                NetShape net = ButterflyNets.At(i);
+                var cell = new Box(area.Left + (cw * (i % 3)), area.Top + (ch * (i / 3)), area.Left + (cw * ((i % 3) + 1)), area.Top + (ch * ((i / 3) + 1)));
+                (float hw, float hh) = ButterflyNetArt.Half(net);
+                float k = Math.Min(r.K, Math.Min(cell.Width * 0.92f / (2f * hw), cell.Height * 0.92f / (2f * hh)));
+                NetPicture(p, net, Box.FromCenter(cell.CenterX, cell.CenterY, 2f * hw * k, 2f * hh * k));
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                var cell = new Box(area.Left + (cw * i), area.Bottom - ch, area.Left + (cw * (i + 1)), area.Bottom);
+                ToolNet(p, ButterflyNets.At(i), cell.Inset(cw * 0.08f, ch * 0.04f));
+            }
+        }
+
+        /// <summary>A net's picture (the game's own: its hoop and its mesh) in <paramref name="box"/>.</summary>
+        private static void NetPicture(IPainter p, NetShape net, Box box) => p.Picture(NetKeys[(int)net], box, NetRenders[(int)net]);
+
+        /// <summary>
+        /// A net on the tray in <paramref name="area"/>: the game's net upright over the owner's handle, the handle standing from
+        /// the hoop's bottom (<see cref="ButterflyNetArt.HandleTop"/>), all fitted in the area.
+        /// </summary>
+        private static void ToolNet(IPainter p, NetShape net, Box area)
+        {
+            (float hw, float hh) = ButterflyNetArt.Half(net);
+            float handleTop = ButterflyNetArt.HandleTop(net);
+            const float handleLength = 150f, handleWidth = 52f;
+            float tall = hh + handleTop + handleLength - ButterflyNetArt.Margin;
+            float k = Math.Min(area.Width * 0.94f / (2f * hw), area.Height * 0.96f / tall);
+            float cy = area.CenterY - ((tall * k) / 2f) + (hh * k);
+            float hx = area.CenterX, hy = cy + ((handleTop - 8f) * k);
+            if (p.HasSprite(Handle))
+            {
+                p.Sprite(Handle, new Box(hx - (handleWidth * k / 2f), hy, hx + (handleWidth * k / 2f), hy + (handleLength * k)));
+            }
+
+            NetPicture(p, net, Box.FromCenter(area.CenterX, cy, 2f * hw * k, 2f * hh * k));
         }
 
         /// <summary>A soft shadow on the meadow under an insect: lower and fainter the higher it flies (its altitude's scale).</summary>
@@ -688,77 +874,19 @@ namespace Bloomlings.Playtest.Design
             return true;
         }
 
-        /// <summary>The aim: the current net at the held finger at 70 %, the insects inside it lit (a bee in red with its "!").</summary>
-        private static void Aim(IPainter p, ButterflyRegions r, ButterflyCatchSession s, ButterflyCatchGame game, float now)
-        {
-            if (!(s.Held is (float X, float Y) held) || now - s.HeldAt < ButterflyField.HoldSeconds || !r.Meadow.Contains(held.X, held.Y))
-            {
-                return;
-            }
-
-            p.Mark("ui.minigame.butterfly.aim");
-            NetShape net = game.Net;
-            float fx = r.FieldX(held.X), fy = r.FieldY(held.Y);
-            IReadOnlyList<int> hits = s.AimHits(net, fx, fy);
-            for (int h = 0; h < hits.Count; h++)
-            {
-                int id = hits[h];
-                ButterflyPose pose = s.Motion.Pose(id);
-                bool bee = game.Insects[id].Bee;
-                float cx = r.ScreenX(pose.X), cy = r.ScreenY(pose.Y), radius = 70f * r.K;
-                p.StrokeCircle(cx, cy, radius, 5f * r.K, bee ? C.ButterflyAimBee : C.ButterflyAimHit);
-                if (bee)
-                {
-                    p.Text("!", cx + (radius * 0.8f), cy - (radius * 0.8f), NavigationSkin.Balance, C.TextOnColor, radius, radius * 0.9f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
-                }
-            }
-
-            p.PushAlpha(ButterflyCatchLook.AimAlpha);
-            NetPicture(p, net, held.X, held.Y, ButterflyNets.AimScale * r.K);
-            p.PopAlpha();
-        }
-
-        /// <summary>The thrown net flying from the tray to its point, holding a moment, then fading (his demo's).</summary>
-        private static void Shot(IPainter p, ButterflyRegions r, ButterflyCatchSession s, float now)
-        {
-            float t = now - s.ShotAt;
-            if (s.ShotAt == ButterflyCatchSession.Never || t >= ButterflyCatchLook.ThrowEnd)
-            {
-                return;
-            }
-
-            p.Mark("ui.minigame.butterfly.net");
-            float a = ButterflyCatchLook.ThrowAlong(t);
-            (float fromX, float fromY) = r.ThrowFrom;
-            float x = fromX + ((s.ShotX - fromX) * a), y = fromY + ((s.ShotY - fromY) * a);
-            p.PushAlpha(ButterflyCatchLook.ThrowAlpha(t));
-            NetPicture(p, s.ShotNet, x, y, ButterflyNets.AimScale * r.K * ButterflyCatchLook.ThrowScale(t));
-            p.PopAlpha();
-        }
-
-        /// <summary>A net picture centred at (x, y) at <paramref name="scale"/> screen pixels a picture pixel (its outline while it loads).</summary>
-        private static void NetPicture(IPainter p, NetShape net, float x, float y, float scale)
-        {
-            Box box = Box.FromCenter(x, y, ButterflyNets.Width(net) * scale, ButterflyNets.Height(net) * scale);
-            if (!Stretch(p, Net(net, false), box))
-            {
-                p.StrokeRound(box.Inset(32f * scale), Math.Min(box.Width, box.Height) * 0.3f, 6f * scale / ButterflyNets.AimScale, C.ButterflyNetGlow);
-            }
-        }
-
         /// <summary>The throw's caption over its point: the group bonus or the bee's warning, rising and fading.</summary>
         private static void Captions(IPainter p, ButterflyRegions r, ButterflyCatchSession s, float now)
         {
             float t = now - s.CaptionAt;
-            if (s.CaptionAt == ButterflyCatchSession.Never || t >= ButterflyCatchLook.CaptionSeconds || s.Caption.Length == 0)
+            if (s.CaptionAt == ButterflyCatchSession.Never || t < 0f || t >= ButterflyCatchLook.CaptionSeconds || s.Caption.Length == 0)
             {
                 return;
             }
 
             p.Mark("ui.minigame.butterfly.caption");
             float alpha = Math.Min(1f, (ButterflyCatchLook.CaptionSeconds - t) / 0.3f);
-            float y = s.ShotY - ((90f + (70f * t)) * r.K);
-            float x = Math.Max(r.Safe.Left + (260f * r.K), Math.Min(r.Safe.Right - (260f * r.K), s.ShotX));
+            float y = Math.Max(r.Goal.Bottom + (60f * r.K), s.CaptionY - ((90f + (70f * t)) * r.K));
+            float x = Math.Max(r.Safe.Left + (260f * r.K), Math.Min(r.Safe.Right - (260f * r.K), s.CaptionX));
             p.PushAlpha(alpha);
             float pop = ButterflyCatchLook.Pop(t, 0.4f);
             p.PushTransform(0f, 0f, pop, x, y);
@@ -808,7 +936,7 @@ namespace Bloomlings.Playtest.Design
             int meadows = game.Meadows.Count;
             int meadow = passage >= 0f && s.Leaving == null ? s.PassageFrom : game.Meadow;
             int total = game.Meadows[meadow].Butterflies;
-            int landed = game.Meadow == meadow ? s.Landed() : total;
+            int landed = game.Meadow == meadow ? s.Landed : total;
             float share = s.Fill.Shown(ButterflyCatchLook.Progress(meadow, landed, total, meadows), now);
             Slice3(p, Ui("track"), r.Track);
             if (share > 0f)
@@ -817,6 +945,18 @@ namespace Bloomlings.Playtest.Design
                 p.PushClip(new Box(fill.Left, fill.Top - r.K, fill.Left + (fill.Width * share), fill.Bottom + r.K));
                 Slice3(p, Ui("fill"), fill);
                 p.PopClip();
+            }
+
+            // A butterfly reaching the bar: a glow at the fill's head, fading.
+            float glowT = now - s.ArrivedAt;
+            if (s.ArrivedAt != ButterflyCatchSession.Never && glowT >= 0f && glowT < ButterflyCatchLook.ArriveGlowSeconds)
+            {
+                p.Mark("ui.minigame.butterfly.glow");
+                Box fill = r.FillSpan;
+                float size = fill.Height * 3.2f * ButterflyCatchLook.Pop(glowT, ButterflyCatchLook.ArriveGlowSeconds);
+                p.PushAlpha(0.85f * (1f - (glowT / ButterflyCatchLook.ArriveGlowSeconds)));
+                p.Picture("ui.minigame.butterfly.glow.bar", Box.FromCenter(fill.Left + (fill.Width * share), fill.CenterY, size, size), (w, h) => UiRaster.RoundShadow(w, h, w * 0.3f, h * 0.3f, h * 0.2f, h * 0.12f, 1f, C.ButterflyNetGlow));
+                p.PopAlpha();
             }
 
             p.Mark("ui.minigame.butterfly.chest");
@@ -835,7 +975,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.butterfly.pill");
             Slice3(p, Ui("pill"), r.Goal);
             Letters(p, r.GoalText, s.MeadowText.For(meadow + 1), 42f * r.K, C.ButterflyPlaqueInk);
-            float goalPop = ButterflyCatchLook.Pop(now - s.CaughtAt, 0.35f);
+            float goalPop = ButterflyCatchLook.Pop(now - s.ArrivedAt, 0.35f);
             p.PushTransform(0f, 0f, goalPop, r.GoalIcon.CenterX, r.GoalIcon.CenterY);
             Kit.OwnerPicture(p, Whole(GoalColor(s, game)), r.GoalIcon);
             p.PopTransform();
@@ -848,7 +988,7 @@ namespace Bloomlings.Playtest.Design
             IReadOnlyList<ButterflyInsect> insects = game.Insects;
             for (int i = 0; i < insects.Count; i++)
             {
-                if (!insects[i].Bee && s.Motion.Pose(insects[i].Id).State == ButterflyState.Caught)
+                if (!insects[i].Bee && s.Motion.Pose(insects[i].Id).State == ButterflyState.Caught && !s.Motion.Pose(insects[i].Id).InNet)
                 {
                     return insects[i].Color;
                 }
@@ -918,20 +1058,19 @@ namespace Bloomlings.Playtest.Design
                     p.PopAlpha();
                 }
 
-                // The net in the hand is gone while it flies.
-                bool flying = s.ShotAt != ButterflyCatchSession.Never && now - s.ShotAt < ButterflyCatchLook.ThrowEnd;
-                if (!flying)
-                {
-                    p.PushTransform(0f, 0f, breath, net.CenterX, net.CenterY);
-                    Kit.OwnerPicture(p, Net(game.Net, true), net);
-                    p.PopTransform();
-                }
-
+                // The next net comes into the hand as the last one leaves it.
+                float since = s.LastShot != null ? now - s.LastShot.At : float.MaxValue;
+                float into = since < ButterflyCatchLook.NetInSeconds ? ButterflyCatchLook.OutCubic(since / ButterflyCatchLook.NetInSeconds) : 1f;
+                p.PushAlpha(into);
+                p.PushTransform(0f, 0f, breath * (0.6f + (0.4f * into)), net.CenterX, net.CenterY);
+                ToolNet(p, game.Net, net);
+                p.PopTransform();
+                p.PopAlpha();
                 if (game.Nets > 1)
                 {
                     Letters(p, r.NextLabel, PlaytestText.T("minigame.butterfly.next"), 36f * r.K, C.TextOnColor);
                     Letters(p, r.NextArrow, "‹", 84f * r.K, C.TextOnColor);
-                    Kit.OwnerPicture(p, Net(game.NextNet, true), r.NextNet);
+                    ToolNet(p, game.NextNet, r.NextNet);
                 }
             }
         }
@@ -1051,13 +1190,19 @@ namespace Bloomlings.Playtest.Design
                 .ArrowTo(r.Goal, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.8f);
             ex.Items.Add(goal);
 
-            var aim = new ExplainItem(PlaytestText.T("minigame.butterfly.explain.aim")) { CaptionUnits = 44f };
+            var aim = new ExplainItem(PlaytestText.T("minigame.butterfly.explain.throw")) { CaptionUnits = 44f };
             float art = p.U(220f);
-            aim.Art(Box.FromCenter(safe.CenterX, r.ScreenY(870f), art, art * 0.55f), (pp, box) =>
+            aim.Art(Box.FromCenter(safe.CenterX, r.ScreenY(870f), art * 1.6f, art * 0.8f), (pp, box) =>
             {
-                NetShape net = ButterflyNets.At(0);
-                float k = Math.Min(box.Width / ButterflyNets.Width(net), box.Height / ButterflyNets.Height(net));
-                NetPicture(pp, net, box.CenterX, box.CenterY, k);
+                // Three of the nets side by side.
+                for (int k = 0; k < 3; k++)
+                {
+                    NetShape net = ButterflyNets.At(k);
+                    (float hw, float hh) = ButterflyNetArt.Half(net);
+                    Box cell = new Box(box.Left + (box.Width * k / 3f), box.Top, box.Left + (box.Width * (k + 1) / 3f), box.Bottom);
+                    float s = Math.Min(cell.Width * 0.9f / (2f * hw), cell.Height * 0.9f / (2f * hh));
+                    NetPicture(pp, net, Box.FromCenter(cell.CenterX, cell.CenterY, 2f * hw * s, 2f * hh * s));
+                }
             });
             ex.Items.Add(aim);
 

@@ -818,6 +818,6 @@ minigame.butterfly.all,All butterflies caught!
 minigame.butterfly.again,Play again
 minigame.butterfly.explain.bar,"Every meadow opens|a ^chest^"
 minigame.butterfly.explain.goal,"Catch every *butterfly*|of the meadow"
-minigame.butterfly.explain.aim,"*Tap* to throw a net,|*hold* to aim it"
+minigame.butterfly.explain.throw,"*Tap* to throw a net:|it snaps shut on the catch"
 minigame.butterfly.explain.nets,"A throw costs a *net*;|the next one waits here"
 minigame.butterfly.explain.bee,"A bee in the net frees|the whole catch!"

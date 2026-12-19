@@ -60,7 +60,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(671, "butterfly-meadow", "Butterfly Catch's first meadow: the owner's night valley, his plank with the title, back and (i), the bar with three chests (the last his crowned one), Meadow 1 with its butterfly and 0/4, four butterflies and a bee in flight, the tray with ×12 nets, the oval net glowing and the triangle next", (p, data) =>
+            yield return new Fixture(671, "butterfly-meadow", "Butterfly Catch's first meadow: the owner's night valley, his plank with the title, back and (i), the bar with three chests (the last his crowned one), Meadow 1 with its butterfly and 0/4, four butterflies and a bee in flight, the tray with ×12 nets, the game's circle net on his handle glowing and the long net next", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 2.5f);
@@ -68,7 +68,7 @@ namespace Bloomlings.Playtest.Preview
                 ButterflyRegions r = ButterflyCatchScreen.Regions(p);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 Expect(new[] { r.Header, r.Back, r.Info, r.Track, r.Goal, r.StockPill, r.Net, r.NextNet }.All(b => b.Within(safe.Inset(-1f))), "the controls in the safe area");
-                foreach (string picture in new[] { ButterflyCatchScreen.Background, ButterflyCatchScreen.Body, ButterflyCatchScreen.Ui("header"), ButterflyCatchScreen.Ui("tray"), ButterflyCatchScreen.Ui("final"), ButterflyCatchScreen.Net(NetShape.Oval, true), ButterflyCatchScreen.Bee("calm-body"), ButterflyCatchScreen.Bee("wing") })
+                foreach (string picture in new[] { ButterflyCatchScreen.Background, ButterflyCatchScreen.Body, ButterflyCatchScreen.Ui("header"), ButterflyCatchScreen.Ui("tray"), ButterflyCatchScreen.Ui("final"), ButterflyCatchScreen.Handle, ButterflyCatchScreen.Bee("calm-body"), ButterflyCatchScreen.Bee("wing") })
                 {
                     Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's " + picture + " when the build carries it");
                 }
@@ -76,7 +76,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(s.Game.Meadow == 0 && s.Game.Butterflies == 4 && s.Game.Insects.Count(i => i.Bee) == 1, "four butterflies and a bee");
                 Expect(Shows(p, PlaytestText.F("minigame.butterfly.meadow", 1)) && Shows(p, PlaytestText.F("minigame.butterfly.count", 0, 4)), "Meadow 1, 0/4");
                 Expect(Shows(p, PlaytestText.F("minigame.butterfly.nets", ButterflyCatchGame.StartNets)) && Shows(p, PlaytestText.T("minigame.butterfly.next")), "×12 nets and the next one");
-                Expect(s.Game.Net == NetShape.Oval && s.Game.NextNet == NetShape.Triangle, "his queue starts with the oval");
+                Expect(s.Game.Net == ButterflyNets.At(0) && s.Game.NextNet == ButterflyNets.At(1) && ButterflyNets.Queue.Count == 12, "the twelve nets' queue");
                 Expect(Enumerable.Range(0, s.Game.Insects.Count).All(id => s.Motion.Pose(id).State == ButterflyState.Flying), "all in flight");
                 Expect(p.Slots.Contains("ui.minigame.butterfly.shadow") && p.Slots.Contains("ui.minigame.butterfly.glow"), "their shadows, the net's glow");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes it");
@@ -85,59 +85,64 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.2f);
             });
 
-            yield return new Fixture(672, "butterfly-aim", "The aim: a finger held on the meadow, after 0.21 s the oval net at 70 % at the finger, the butterfly inside it ringed in mint", (p, data) =>
+            yield return new Fixture(672, "butterfly-throw", "A tap throws at once (the owner's word of 2026-12-19, no hold): the circle net flying up out of the tray in an arc, larger near its top, its shadow on the meadow under it; the long net already in the hand", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 1f);
-                (float fx, float fy) = ButterflyAimAt(p, app, (butterflies, bees) => butterflies >= 1 && bees == 0);
-                ButterflyRegions r = ButterflyCatchScreen.Regions(p);
-                p.TouchDown(r.ScreenX(fx), r.ScreenY(fy));
-                Run(app, p, ButterflyField.HoldSeconds + 0.08f);
-                Expect(app.Butterfly.Held.HasValue && p.Slots.Contains("ui.minigame.butterfly.aim"), "the aim shows while held");
-                Expect(app.Butterfly.Game.Nets == ButterflyCatchGame.StartNets, "aiming spends nothing");
+                ButterflyCatchSession s = app.Butterfly;
+                ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies >= 1 && bees == 0));
+                Expect(s.Game.Thrown == 1 && s.Game.Nets == ButterflyCatchGame.StartNets - 1, "the tap threw a net");
+                RunShot(app, p, s, ButterflyNetThrow.FlightSeconds * 0.55f);
+                Expect(p.Slots.Contains("ui.minigame.butterfly.net") && s.LastShot!.Time(s.Clock) >= 0f, "the net in the air");
             });
 
-            yield return new Fixture(673, "butterfly-catch", "A catch: the oval thrown and faded, the butterfly gathered into the net's middle and flying shrinking to the goal's butterfly; ×11 nets, the triangle current and the circle next", (p, data) =>
+            yield return new Fixture(673, "butterfly-snap", "A catch: the net landed on a butterfly and snapped shut over it with a twist, the butterfly bunched up under the mesh, struggling", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 Run(app, p, 1f);
                 ButterflyCatchSession s = app.Butterfly;
                 ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies == 1 && bees == 0));
                 Expect(s.Outcome.Result == ButterflyThrowResult.Caught && s.Game.Caught == 1, "caught");
-                Expect(s.Game.Nets == ButterflyCatchGame.StartNets - 1 && s.Game.Net == NetShape.Triangle, "a net spent, the next one in hand");
-                // After the thrown net has faded (the triangle back in hand), before the catch lands in the goal.
-                float landAt = s.Motion.Settings.GatherSeconds + s.Motion.Settings.FlySeconds;
-                Run(app, p, Math.Min(ButterflyCatchLook.ThrowEnd + 0.07f, landAt - 0.05f) - (s.Clock - s.ShotAt));
-                Expect(Enumerable.Range(0, s.Game.Insects.Count).Any(id => s.Motion.Pose(id).State == ButterflyState.Caught), "the catch animation drives the caught one");
-                Expect(!s.Busy(s.Clock) || ButterflyCatchLook.ThrowEnd >= landAt, "the next net in hand");
+                Expect(s.LastShot!.Kind == NetThrowKind.Caught, "a catch's net");
+                RunShot(app, p, s, ButterflyNetThrow.ClosedAt + 0.06f);
+                int caught = s.LastShot.Ids[0];
+                Expect(s.Motion.Pose(caught).State == ButterflyState.Caught && s.Motion.Pose(caught).InNet, "the butterfly held under the shut net");
             });
 
-            yield return new Fixture(674, "butterfly-group", "Two butterflies in one net: both caught, +10 bonus! over the net, 2/4 on the goals' plaque", (p, data) =>
+            yield return new Fixture(674, "butterfly-to-bar", "Two butterflies in one net: the net shut and fading, both flying out of it in arcs to the bar, +10 bonus! over the net", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ButterflyCatchSession s = app.Butterfly;
                 ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies == 2 && bees == 0, 90f));
                 Expect(s.Outcome.Result == ButterflyThrowResult.Caught && s.Outcome.Caught == 2 && s.Outcome.Bonus == ButterflyCatchGame.BonusPerExtra, "a pair with its bonus");
                 Expect(s.Game.BonusCoins == s.Outcome.Bonus, "the bonus kept (shown, not credited)");
-
-                // Once both have landed in the goal, the caption still up.
-                Run(app, p, s.Motion.Settings.GatherSeconds + s.Motion.Settings.FlySeconds + 0.1f - (s.Clock - s.ShotAt));
-                Expect(s.Clock - s.CaptionAt < ButterflyCatchLook.CaptionSeconds, "the caption still up");
-                p.Texts.Clear();
-                Run(app, p, Frame);
-                Expect(Shows(p, PlaytestText.F("minigame.butterfly.bonus", s.Outcome.Bonus)) && Shows(p, PlaytestText.F("minigame.butterfly.count", 2, 4)), "+10 bonus! and 2/4");
+                RunShot(app, p, s, ButterflyNetThrow.LeaveAt(1) + (ButterflyNetThrow.FlySeconds * 0.45f));
+                Expect(s.LastShot!.Ids.Take(s.LastShot.Count).All(id => s.Motion.Pose(id).State == ButterflyState.Caught && !s.Motion.Pose(id).InNet), "both on their way to the bar");
+                Expect(Shows(p, PlaytestText.F("minigame.butterfly.bonus", s.Outcome.Bonus)), "+10 bonus!");
             });
 
-            yield return new Fixture(675, "butterfly-bee", "A bee in the net: the whole catch freed (the butterflies startled away), the bee angry, A bee! The catch flew off in red, the net spent", (p, data) =>
+            yield return new Fixture(681, "butterfly-landed", "The pair landed in the bar: its head glowing, the bar filled toward Meadow 1's chest, 2/4 on the goals' plaque, the goal's butterfly popping", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                ButterflyCatchSession s = app.Butterfly;
+                ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies == 2 && bees == 0, 90f));
+                RunShot(app, p, s, ButterflyNetThrow.ArriveAt(1) + 0.08f);
+                Expect(s.Landed == 2 && s.Clock - s.ArrivedAt < ButterflyCatchLook.ArriveGlowSeconds, "both landed, the head glowing");
+                Expect(Shows(p, PlaytestText.F("minigame.butterfly.count", 2, 4)), "2/4");
+            });
+
+            yield return new Fixture(675, "butterfly-bee", "A bee in the net: it closed part way shaking and burst open, the butterflies under it fleeing, the bee angry, A bee! The catch flew off in red, the net spent", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ButterflyCatchSession s = app.Butterfly;
                 ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies >= 1 && bees >= 1, 120f));
-                Expect(s.Outcome.Bees >= 1 && s.Game.Caught == 0 && s.Game.Nets == ButterflyCatchGame.StartNets - 1, "the bee caught in the net, nothing counted, the net spent");
-                Expect(s.Outcome.Result == ButterflyThrowResult.Freed && s.Outcome.Freed >= 1, "a bee frees the catch (his V2 README)");
-                Run(app, p, 0.5f);
-                int bee = s.Game.Insects.First(i => i.Bee).Id;
-                Expect(s.Motion.Pose(bee).Angry, "the bee angry");
+                Expect(s.Outcome.Result == ButterflyThrowResult.Freed && s.Outcome.Freed >= 1 && s.Game.Caught == 0 && s.Game.Nets == ButterflyCatchGame.StartNets - 1, "a bee frees the whole catch (the owner's word), the net spent");
+                Expect(s.LastShot!.Kind == NetThrowKind.Freed, "a bee's net");
+                RunShot(app, p, s, ButterflyNetThrow.BurstAt - 0.1f);
+                Expect(s.LastShot.Ids.Take(s.LastShot.Count).All(id => s.Motion.Pose(id).InNet), "all held under it until it bursts");
+                RunShot(app, p, s, ButterflyNetThrow.BurstAt + 0.14f);
+                int bee = s.LastShot.Ids.Take(s.LastShot.Count).First(id => s.Game.Insects[id].Bee);
+                Expect(s.Motion.Pose(bee).Angry && !s.Motion.Pose(bee).InNet, "the bee out and angry");
                 Expect(Shows(p, PlaytestText.T("minigame.butterfly.bee")), "the bee's warning");
             });
 
@@ -150,7 +155,7 @@ namespace Bloomlings.Playtest.Preview
                     while (s.Game.Nets > 0)
                     {
                         ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies == 0 && bees == 0, 30f));
-                        Run(app, p, ButterflyCatchLook.ThrowEnd + 0.05f);
+                        Run(app, p, ButterflyNetThrow.NextThrowAt + 0.05f);
                     }
                 }
 
@@ -164,7 +169,7 @@ namespace Bloomlings.Playtest.Preview
                 float nudged = s.EmptyAt;
                 p.TouchDown(r.Meadow.CenterX, r.Meadow.CenterY);
                 p.TouchUp(r.Meadow.CenterX, r.Meadow.CenterY);
-                Expect(s.EmptyAt != nudged && s.Game.Nets == 0, "a tap with no net nudges the stock, nothing thrown");
+                Expect(s.EmptyAt != nudged && s.Game.Nets == 0, "a tap with no net shakes the stock, nothing thrown");
                 p.Texts.Clear();
                 Run(app, p, 0.12f);
                 Expect(Shows(p, PlaytestText.T("minigame.butterfly.empty")), "none left");
@@ -251,6 +256,16 @@ namespace Bloomlings.Playtest.Preview
 
                 Expect(p.DrawnSprites.Contains(ButterflyCatchScreen.Body) == p.HasSprite(ButterflyCatchScreen.Body), "the owner's body and wings when the build carries them");
             });
+
+            yield return new Fixture(682, "butterfly-nets", "The game's twelve nets (the owner's word of 2026-12-19: \"many nets of different shapes, our own\"), each flat from straight above, in the queue's order: circle, long, triangle, heart, square, corner, star, oval, cross, hexagon, diamond, flower; the first row also on the tray's handle", (p, data) =>
+            {
+                p.BeginFrame();
+                var screen = new Box(0f, 0f, p.Width, p.Height);
+                p.FillRect(screen, DesignTokens.Colors.ButterflyNightBottom);
+                ButterflyRegions r = ButterflyCatchLook.Page(screen, ScreenLayout.SafeArea(p.Width, p.Height, p.Insets));
+                ButterflyCatchScreen.DrawNetSheet(p, r, new Box(0f, p.Insets.Top, p.Width, p.Height - p.Insets.Bottom));
+                Expect(p.Slots.Contains("ui.minigame.butterfly.net"), "the nets drawn");
+            });
         }
 
         /// <summary>A meadow point (field units) whose net holds what <paramref name="wanted"/> asks for (butterflies, bees), the flight run on until one shows.</summary>
@@ -313,16 +328,25 @@ namespace Bloomlings.Playtest.Preview
             return null;
         }
 
-        /// <summary>A tap on a meadow point (field units): the finger down and lifted there, the net thrown.</summary>
+        /// <summary>A tap on a meadow point (field units): the finger down there throws the net at once, then lifts.</summary>
         private static void ButterflyThrow(SkiaPainter p, DesignApp app, (float X, float Y) at)
         {
             ButterflyRegions r = ButterflyCatchScreen.Regions(p);
             float x = r.ScreenX(at.X), y = r.ScreenY(at.Y);
             int thrown = app.Butterfly.Game.Thrown;
             p.TouchDown(x, y);
+            Expect(app.Butterfly.Game.Thrown == thrown + 1, "a net thrown at the finger's touch");
             p.TouchUp(x, y);
-            Run(app, p, Frame);
-            Expect(app.Butterfly.Game.Thrown == thrown + 1, "a net thrown");
+        }
+
+        /// <summary>Runs the page until the last net is <paramref name="t"/> seconds after its tap.</summary>
+        private static void RunShot(DesignApp app, SkiaPainter p, ButterflyCatchSession s, float t)
+        {
+            float left = t - (s.Clock - s.LastShot!.At);
+            if (left > 0f)
+            {
+                Run(app, p, left);
+            }
         }
 
         /// <summary>Catches every butterfly of the meadow on, one net at a time, never with a bee.</summary>
@@ -338,11 +362,11 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies >= 1 && bees == 0));
-                Run(app, p, ButterflyCatchLook.ThrowEnd + 0.05f);
+                Run(app, p, ButterflyNetThrow.NextThrowAt + 0.05f);
             }
 
             Expect(s.Game.Meadow == meadow && s.Game.MeadowDone, "the meadow cleared");
-            for (int f = 0; f < 120 && s.PassageAt == ButterflyCatchSession.Never && s.FinalAt == ButterflyCatchSession.Never; f++)
+            for (int f = 0; f < 150 && s.PassageAt == ButterflyCatchSession.Never && s.FinalAt == ButterflyCatchSession.Never; f++)
             {
                 Run(app, p, Frame);
             }
@@ -350,8 +374,9 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// A play's video (<c>--butterfly-motion</c>): the first meadow in flight (turns, passes, glides, hovering), a finger
-        /// held over a butterfly and released (the catch flying to the goal), two in one net with the bonus, a bee freeing the
-        /// catch, as half-size PNG frames at 30 a second into <paramref name="folder"/>, every frame of the flight filmed.
+        /// tapped on a butterfly (the net flying, landing, snapping shut, the catch flying out into the bar), two in one net with
+        /// the bonus, a bee's net bursting open, one more catch, as half-size PNG frames at 30 a second into
+        /// <paramref name="folder"/>, every frame of the flight filmed.
         /// </summary>
         public static void ButterflyMotionVideo(ContentSet content, string folder)
         {
@@ -388,76 +413,30 @@ namespace Bloomlings.Playtest.Preview
 
             ButterflyCatchSession s = app.Butterfly;
             ButterflyRegions r = ButterflyCatchScreen.Regions(p);
-            void Throw(string what, Func<int, int, bool> wanted, float hold, float after)
+            void Throw(string what, Func<int, int, bool> wanted, float after)
             {
-                for (int attempt = 0; attempt < 4; attempt++)
+                // The flight is filmed while the place is looked for (no cut in the video); a tap throws at once.
+                (float X, float Y)? at = ButterflyAimAtOrNull(p, app, wanted, 60f, () => Shoot(Frame));
+                if (at == null)
                 {
-                    // The flight is filmed while the place is looked for (no cut in the video).
-                    (float X, float Y)? at = ButterflyAimAtOrNull(p, app, wanted, 60f, () => Shoot(Frame));
-                    if (at == null)
-                    {
-                        Console.WriteLine("butterfly-motion: no place for " + what);
-                        return;
-                    }
-
-                    // The finger follows the insects the net held there (their middle) while it is held, as a player's would,
-                    // and lifts once the net there holds just what was wanted again; if that does not come back within three
-                    // seconds the finger slides off the meadow and lifts there, which throws nothing (and it tries again).
-                    var targets = new List<int>(s.AimHits(s.Game.Net, at.Value.X, at.Value.Y));
-                    float fx = at.Value.X, fy = at.Value.Y;
-                    bool ready = false;
-                    p.TouchDown(r.ScreenX(fx), r.ScreenY(fy));
-                    for (float h = 0f; h < hold + 3f && !ready; h += Frame)
-                    {
-                        Shoot(Frame);
-                        float sx = 0f, sy = 0f;
-                        int n = 0;
-                        foreach (int id in targets)
-                        {
-                            ButterflyPose q = s.Motion.Pose(id);
-                            if (q.State == ButterflyState.Flying)
-                            {
-                                sx += q.X;
-                                sy += q.Y;
-                                n++;
-                            }
-                        }
-
-                        if (n > 0)
-                        {
-                            fx = sx / n;
-                            fy = sy / n;
-                            p.TouchMove(r.ScreenX(fx), r.ScreenY(fy));
-                        }
-
-                        IReadOnlyList<int> hits = s.AimHits(s.Game.Net, fx, fy);
-                        int bees = hits.Count(id => s.Game.Insects[id].Bee);
-                        ready = h >= hold && wanted(hits.Count - bees, bees) && targets.All(id => hits.Contains(id));
-                    }
-
-                    int thrown = s.Game.Thrown;
-                    if (!ready)
-                    {
-                        p.TouchMove(r.Tray.CenterX, r.Tray.CenterY);
-                        p.TouchUp(r.Tray.CenterX, r.Tray.CenterY);
-                        Console.WriteLine($"butterfly-motion: {what}: cancelled off the meadow ({(s.Game.Thrown == thrown ? "nothing thrown" : "THROWN")}), again");
-                        Shoot(0.4f);
-                        continue;
-                    }
-
-                    p.TouchUp(r.ScreenX(fx), r.ScreenY(fy));
-                    Console.WriteLine($"butterfly-motion: {what}: {(s.Game.Thrown > thrown ? s.Outcome.Result + ", caught " + s.Outcome.Caught + ", freed " + s.Outcome.Freed + ", bees " + s.Outcome.Bees : "not thrown")}");
-                    Shoot(after);
+                    Console.WriteLine("butterfly-motion: no place for " + what);
                     return;
                 }
+
+                int thrown = s.Game.Thrown;
+                p.TouchDown(r.ScreenX(at.Value.X), r.ScreenY(at.Value.Y));
+                p.TouchUp(r.ScreenX(at.Value.X), r.ScreenY(at.Value.Y));
+                Console.WriteLine($"butterfly-motion: {what}: {(s.Game.Thrown > thrown ? s.Outcome.Result + ", caught " + s.Outcome.Caught + ", freed " + s.Outcome.Freed + ", bees " + s.Outcome.Bees : "not thrown")}");
+                Shoot(after);
             }
 
-            Shoot(6f);
-            Throw("one butterfly, held and aimed", (butterflies, bees) => butterflies == 1 && bees == 0, 0.5f, 1.6f);
-            Shoot(1.5f);
-            Throw("two in one net", (butterflies, bees) => butterflies >= 2 && bees == 0, 0.35f, 1.8f);
-            Throw("a bee with the catch", (butterflies, bees) => butterflies >= 1 && bees >= 1, 0.35f, 2.2f);
-            Shoot(2f);
+            Shoot(5f);
+            Throw("one butterfly", (butterflies, bees) => butterflies == 1 && bees == 0, 2.2f);
+            Shoot(1f);
+            Throw("two in one net", (butterflies, bees) => butterflies >= 2 && bees == 0, 2.6f);
+            Throw("a bee with the catch", (butterflies, bees) => butterflies >= 1 && bees >= 1, 2.4f);
+            Throw("one more", (butterflies, bees) => butterflies >= 1 && bees == 0, 2.4f);
+            Shoot(1f);
         }
 
         /// <summary>
@@ -720,7 +699,7 @@ namespace Bloomlings.Playtest.Preview
                 long flown = GC.GetAllocatedBytesForCurrentThread();
                 p.Now += dt;
                 p.BeginFrame();
-                ButterflyCatchScreen.DrawPoses(p, r, insects, poses, caught: false);
+                ButterflyCatchScreen.DrawPoses(p, r, insects, poses);
                 long end = Stopwatch.GetTimestamp();
                 long after = GC.GetAllocatedBytesForCurrentThread();
                 var cacheAfter = SkiaPainter.PictureCacheStats;

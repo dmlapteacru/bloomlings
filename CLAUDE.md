@@ -926,11 +926,17 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   pictures, and his brief «Полёт A+» of that day; catalogue game 16, variant B, the shaped nets): Home's butterfly bubble at
   the left under Ladybug Match (`ui.home.bubble.butterfly`, `Decor/bubble-butterfly.png`) opens `ButterflyCatchScreen`
   (`Overlay.MiniGameButterfly`). The field is his demo's 898 × 1751 units (`Meta/MiniGames/ButterflyNets.cs`: the throw area,
-  the flight box with room for open wings, the insects' scales, his five nets' sizes and shapes with `Contains`, the queue oval,
-  triangle, circle, square, diamond). The rules are the engine-free `ButterflyCatchGame.cs` (`ButterflyCatchGameTests`): three
-  meadows of 4, 6 and 8 butterflies with 1, 2 and 3 bees (the addendum's), laid out from their seeds; a throw spends a net and
-  catches the butterflies its net holds at the release (two or more: 10 coins for each beyond the first, shown, not credited);
-  a bee in the net frees the whole catch (his V2 README; the addendum says it only cancels the bonus); twelve nets to start,
+  the flight box with room for open wings, the insects' scales, the nets' outlines with `Contains`). The nets are the game's
+  own since the owner's word of 2026-12-19 ("many nets of different shapes; maybe our own interpretation of the nets?"; his
+  oval was drawn at a slant, his ten net pictures kept in `tools/butterfly-catch/source/nets/`): twelve shapes (his circle,
+  oval, triangle, square and diamond, the addendum's long net, corner and cross, a hexagon, a heart, a star and a flower) in
+  a fixed queue starting with the circle, each flat from straight above, a glossy tube for its hoop along its outline and a
+  white mesh, in its own colour (`minigame.butterfly.net.<shape>`; the kit's `ButterflyNetArt`), on the tray standing on his
+  handle (`Decor/butterfly-net-handle.png`). The rules are the engine-free `ButterflyCatchGame.cs` (`ButterflyCatchGameTests`): three
+  meadows of 4, 6 and 8 butterflies with 1, 2 and 3 bees (the addendum's), laid out from their seeds; a tap throws the current
+  net at once (the owner's word of 2026-12-19, "the throw by a tap, not a hold": no aim) and catches the butterflies it holds
+  at the tap (two or more: 10 coins for each beyond the first, shown, not credited); a bee in the net frees the whole catch
+  (his V2 README, the owner's "yes" of 2026-12-19); twelve nets to start,
   a tap on the empty stock giving ten (the prototype's test), a win's tokens giving nets (`MiniGameToken.Net`, the eighth).
   The flight is the A+ brief's `ButterflyMotion.cs` (`ButterflyMotionTests`), computed apart from the drawing in game seconds
   in fixed steps of 1/120 s (the time left over carried to the next frame, the drawn pose between the last two steps, so
@@ -941,21 +947,29 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the heading with the antennae forward, eased (`1 − e^(−14 dt)`), slowing before a sharp turn, kept when nearly still, never
   turning the long way round ±π; the wings' flaps (1.5–2 Hz calm, up to 3 Hz, each its own phase; width `0.76 + 0.24 cos`,
   the inner wing ×0.85 to ×0.65 on a turn, the right one when the heading grows), glides of 0.3–0.7 s with the wings open,
-  altitude 0.92–1.05 over 4–7 s; `Contains` and `Throw` test the logical centre (the body's middle); a caught one follows the
-  catch animation (gathered into the net, then flying shrinking to the goal's butterfly). The page (the kit's
+  altitude 0.92–1.05 over 4–7 s; `Contains` and `Throw` test the logical centre (the body's middle). A thrown net's show is
+  the engine-free `ButterflyNetThrow` (the owner's word of 2026-12-19: "the net flies and on a catch shrinks as if it snapped
+  shut, and the butterflies caught fly off into the progress bar"; `ButterflyNetThrowTests`), shared by the flight and the
+  page: the net flies out of the tray in an arc (larger near its top, its shadow on the meadow) and lands on its point with a
+  small squash (0.42 s), the insects under it held where they were; a catch snaps it shut with a twist (0.28 s), the
+  butterflies pulled in under its mesh, then they fly out of it one after another along arcs into the bar (0.75 s each, 0.1 s
+  apart), each to the place its arrival fills to, the bar's head glowing and the plaque counting as each lands; an empty net
+  snaps shut on nothing and fades; a bee's net closes part way shaking and bursts open, the butterflies fleeing and the bee
+  flying off angry (`ButterflyMotion.Capture`, `Free`, `ButterflyPose.InNet`, `ButterflyState.Held`). The next tap may throw
+  once a net has landed. The page (the kit's
   `ButterflyCatchLook`, `ButterflyRegions`) is his demo's: his night valley, the plank with the title, back and (i), the bar
   with the meadows' chests and his crowned last one, the goals' plaque (the meadow, its butterfly, n/N), the insects with soft
   shadows (each wing narrowed round the hinge under the body, `SpritePart`; the bees' wings swinging, the bee mirrored flying
-  left; clipped to the demo's field on a wide screen), a tap on the meadow throwing the current net there, a finger held
-  0.21 s showing the aim (the net at 70 %, the insects inside it ringed, a bee's in red), a release off the meadow throwing
-  nothing, the tray with the stock, the current net glowing and the next one; the catches, the aim, the thrown net and its
-  caption drawn over the top and the tray (his demo's order); the plaque's count and colour and the bar's fill (`ProgressMotion`)
-  following the catches as they land in the goal; the last butterfly landed, the passage pans by the picture's width to the
+  left; clipped to the demo's field on a wide screen), a tap on the meadow throwing the current net there, the tray with the
+  stock, the current net glowing and the next one coming into the hand; the nets thrown, the insects under them, the catches
+  flying out and the caption drawn over the top and the tray (his demo's order); the plaque's count and colour and the bar's
+  fill (`ProgressMotion`) following the catches as they reach the bar; the last butterfly landed, the passage pans by the picture's width to the
   next meadow (2.2 s, no popup; every second meadow his night mirrored, so the pan ends on the next one's picture) with the
   chest popping and its reward; the end's Play again; its (i) the explainer. A frame builds no string and the flight and the
   insects' drawing allocate nothing. `tools/butterfly-catch/prepare_butterfly.py` copies his pictures as they came (record
   `assets.json`; his README, shapes.json, the brief and the demo's code in `tools/butterfly-catch/source/`);
-  `ButterflyCatchLookTests`; preview frames 670–680 (680 the six colours' wings at their narrowest and on turns),
+  `ButterflyCatchLookTests`; preview frames 670–682 (672 a net in the air, 673 snapped shut, 674 a pair flying to the bar,
+  681 landed, 675 a bee's net bursting, 680 the six colours' wings at their narrowest and on turns, 682 the twelve nets),
   `--butterfly-motion` (a play's video), `--butterfly-bench` (the A+ flight against his demo's periodic loop with fifteen
   insects at 60 and 30 fps: time and bytes a frame, no picture made a frame, 30 against 60 fps with a pause). Unity is not
   ported.

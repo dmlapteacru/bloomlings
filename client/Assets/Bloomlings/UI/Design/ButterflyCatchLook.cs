@@ -114,8 +114,9 @@ namespace Bloomlings.Client.UI.Design
     /// Butterfly Catch's look (the owner's Butterfly_Catch.zip of 2026-12-19 and his flight brief "Полёт A+" of that day): the
     /// page's layout (<see cref="Page"/>), how an insect's pictures stand round its logical centre (his README's 512 × 512
     /// canvas: the wings at (0, 16) and (256, 16), 256 × 384 each, hinged at (256, 256), the body over them at (178, 43),
-    /// 156 × 333; the bee's wings hinged at (220, 248), its body at (30, 96)), the bar's progress, the thrown net's flight and
-    /// the passage between meadows. Engine-free.
+    /// 156 × 333; the bee's wings hinged at (220, 248), its body at (30, 96)), the bar's progress and the passage between
+    /// meadows; a thrown net's timeline is <see cref="ButterflyNetThrow"/>, the nets' pictures <see cref="ButterflyNetArt"/>.
+    /// Engine-free.
     /// </summary>
     public static class ButterflyCatchLook
     {
@@ -154,15 +155,11 @@ namespace Bloomlings.Client.UI.Design
 
         public const float PanTo = 1.65f;
 
-        /// <summary>A thrown net: reaching its point, then holding a moment and fading (his demo's 0.23 s, 0.28 s and a fade of 1/3 s).</summary>
-        public const float ThrowSeconds = 0.23f;
+        /// <summary>The next net coming into the hand after a throw.</summary>
+        public const float NetInSeconds = 0.25f;
 
-        public const float ThrowHold = 0.28f;
-
-        public const float ThrowEnd = 0.65f;
-
-        /// <summary>The aim's opacity (his demo's 0.7).</summary>
-        public const float AimAlpha = 0.7f;
+        /// <summary>The glow at the bar's head as a caught butterfly reaches it.</summary>
+        public const float ArriveGlowSeconds = 0.45f;
 
         /// <summary>How long a throw's caption ("+20 bonus", "A bee!") shows.</summary>
         public const float CaptionSeconds = 1.1f;
@@ -224,15 +221,6 @@ namespace Bloomlings.Client.UI.Design
             float part = butterflies <= 0 ? 1f : Math.Max(0f, Math.Min(1f, caught / (float)butterflies));
             return from + ((to - from) * part);
         }
-
-        /// <summary>A thrown net's way from the tray to its point (0 → 1, eased out) at <paramref name="t"/> seconds after the release.</summary>
-        public static float ThrowAlong(float t) => OutCubic(Math.Max(0f, Math.Min(1f, t / ThrowSeconds)));
-
-        /// <summary>A thrown net's scale share of the aim's (his demo's 0.4 → 1 along its way).</summary>
-        public static float ThrowScale(float t) => 0.4f + (0.6f * ThrowAlong(t));
-
-        /// <summary>A thrown net's opacity: whole, then fading after <see cref="ThrowHold"/> (gone by <see cref="ThrowEnd"/>).</summary>
-        public static float ThrowAlpha(float t) => Math.Max(0f, Math.Min(1f, 1f - (Math.Max(0f, t - ThrowHold) * 3f)));
 
         /// <summary>The passage's camera pan (0 → 1, eased in and out) at its time <paramref name="t"/>.</summary>
         public static float Pan(float t) => t <= PanFrom ? 0f : t >= PanTo ? 1f : InOutCubic((t - PanFrom) / (PanTo - PanFrom));

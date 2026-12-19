@@ -293,16 +293,6 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>How long a netted bee stays angry.</summary>
         public float BeeAngrySeconds { get; set; } = 1.4f;
-
-        /// <summary>
-        /// From a capture to the first caught butterfly leaving the closed net (<see cref="ButterflyNetThrow.LeaveAt"/> of 0): the
-        /// catch's animation is the thrown net's timeline, so this is read only, kept for a page still adding it to
-        /// <see cref="FlySeconds"/> for a catch's arrival (<see cref="ButterflyNetThrow.ArriveAt"/> of 0).
-        /// </summary>
-        public float GatherSeconds => ButterflyNetThrow.LeaveAt(0);
-
-        /// <summary>A caught butterfly's flight from the closed net to its target (<see cref="ButterflyNetThrow.FlySeconds"/>; read only).</summary>
-        public float FlySeconds => ButterflyNetThrow.FlySeconds;
     }
 
     /// <summary>Where an insect of <see cref="ButterflyMotion"/> stands.</summary>

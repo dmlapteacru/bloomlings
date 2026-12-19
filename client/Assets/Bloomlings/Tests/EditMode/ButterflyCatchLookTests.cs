@@ -103,15 +103,8 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void AThrownNet_ReachesItsPointQuickly_HoldsAndFades_AndThePassagePansOnce()
+        public void ThePassage_PansOnce_AndThePopsSettle()
         {
-            Assert.That(ButterflyCatchLook.ThrowAlong(0f), Is.EqualTo(0f));
-            Assert.That(ButterflyCatchLook.ThrowAlong(ButterflyCatchLook.ThrowSeconds), Is.EqualTo(1f).Within(1e-5f));
-            Assert.That(ButterflyCatchLook.ThrowAlong(ButterflyCatchLook.ThrowSeconds / 2f), Is.GreaterThan(0.5f), "eased out");
-            Assert.That(ButterflyCatchLook.ThrowScale(0f), Is.EqualTo(0.4f).Within(1e-5f));
-            Assert.That(ButterflyCatchLook.ThrowScale(1f), Is.EqualTo(1f).Within(1e-5f));
-            Assert.That(ButterflyCatchLook.ThrowAlpha(ButterflyCatchLook.ThrowHold), Is.EqualTo(1f));
-            Assert.That(ButterflyCatchLook.ThrowAlpha(ButterflyCatchLook.ThrowEnd), Is.EqualTo(0f).Within(0.02f));
             float prev = 0f;
             for (int i = 0; i <= 44; i++)
             {

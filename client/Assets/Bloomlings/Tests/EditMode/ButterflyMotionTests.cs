@@ -70,8 +70,6 @@ namespace Bloomlings.Client.Tests
             Assert.That((s.SoftTurnInner, s.SharpTurnInner, s.WidthMid, s.WidthAmp), Is.EqualTo((0.85f, 0.65f, 0.76f, 0.24f)));
             Assert.That((s.AltitudeMin, s.AltitudeMax, s.AltitudePeriodMin, s.AltitudePeriodMax), Is.EqualTo((0.92f, 1.05f, 4f, 7f)));
             Assert.That((s.BeeWingHz, s.BeeWingSwingDegrees, s.BeeAngrySeconds), Is.EqualTo((9f, 17f, 1.4f)));
-            Assert.That(s.GatherSeconds, Is.EqualTo(ButterflyNetThrow.LeaveAt(0)), "the catch is the net's timeline");
-            Assert.That(s.FlySeconds, Is.EqualTo(ButterflyNetThrow.FlySeconds));
             float across = ButterflyField.Width / ((s.CalmSpeedMin + s.CalmSpeedMax) / 2f);
             Assert.That(across, Is.InRange(4f, 6f), "a calm butterfly crosses the field's width in 4–6 s");
         }
