@@ -133,6 +133,12 @@ namespace Bloomlings.Playtest.Design
         MiniGameRooftop,
 
         /// <summary>
+        /// Butterfly Catch (<see cref="ButterflyCatchScreen"/>; the owner's demo of 2026-12-19 and his flight brief "A+"): nets
+        /// thrown over a night meadow of butterflies and bees; opened from its Home bubble.
+        /// </summary>
+        MiniGameButterfly,
+
+        /// <summary>
         /// Home's team editor, "My Glade" (<see cref="HomeTeamScreen"/>; the owner's mockup of 2026-12-17): everything leaves
         /// Home but the garden and the heroes; opened from the Looks bubble, a hero's card or a long press on a hero.
         /// </summary>
@@ -607,6 +613,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameLadybug)
             || IsOpen(Overlay.MiniGameLucky)
             || IsOpen(Overlay.MiniGameRooftop)
+            || IsOpen(Overlay.MiniGameButterfly)
             || IsOpen(Overlay.HomeTeam)
             || IsOpen(Overlay.HeartWeek)
             || IsOpen(Overlay.Explainer)
@@ -630,7 +637,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1572,11 +1579,45 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Opens Lucky Mushrooms' page from its Home bubble.</summary>
         public void OpenLucky() => OpenOverlay(Overlay.MiniGameLucky);
 
+        /// <summary>
+        /// Whether an open overlay is a page that covers the whole screen with its own picture (the mini-games' pages and Heart
+        /// Week's map): the screen under it is then not drawn at all, a frame's work saved (the owner's lag report of
+        /// 2026-12-19: Home's garden, heroes and bubbles were drawn under every mini-game).
+        /// </summary>
+        public bool PageHidden()
+        {
+            for (int i = 0; i < _overlays.Count; i++)
+            {
+                switch (_overlays[i].Overlay)
+                {
+                    case Overlay.MiniGame:
+                    case Overlay.MiniGamePhysics:
+                    case Overlay.MiniGameGarden:
+                    case Overlay.MiniGameNectar:
+                    case Overlay.MiniGameDroplet:
+                    case Overlay.MiniGameLadybug:
+                    case Overlay.MiniGameLucky:
+                    case Overlay.MiniGameRooftop:
+                    case Overlay.MiniGameButterfly:
+                    case Overlay.HeartWeek:
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>Rooftop Romance (the owner's scene of 2026-12-18): the terrace's progress and hearts, kept in the data folder.</summary>
         public RooftopRomanceSession Rooftop { get; }
 
         /// <summary>Opens Rooftop Romance's page from its Home bubble.</summary>
         public void OpenRooftop() => OpenOverlay(Overlay.MiniGameRooftop);
+
+        /// <summary>Butterfly Catch (the owner's demo of 2026-12-19): its game and flight in memory, played on its page.</summary>
+        public ButterflyCatchSession Butterfly { get; } = new ButterflyCatchSession();
+
+        /// <summary>Opens Butterfly Catch's page from its Home bubble.</summary>
+        public void OpenButterfly() => OpenOverlay(Overlay.MiniGameButterfly);
 
         /// <summary>Home's team (the owner's mockup of 2026-12-17): who stands on Home in which skin, kept in the data folder.</summary>
         public HomeTeamSession Team { get; }
@@ -2011,7 +2052,20 @@ namespace Bloomlings.Playtest.Design
 
             WarmWhileIdle(p, warmer);
 
-            switch (Screen)
+            if (Screen != Screen.Splash && PageHidden())
+            {
+                // A mini-game's page covers the whole screen with its own picture: the screen under it is not drawn (its
+                // level, if any, still runs on).
+                if (Screen == Screen.Level)
+                {
+                    Level!.Advance(dt);
+                }
+                else if (Screen == Screen.RoundLevel)
+                {
+                    Round!.Advance(dt);
+                }
+            }
+            else switch (Screen)
             {
                 case Screen.Splash:
                     SplashScreen.Draw(p, this);
@@ -2053,7 +2107,7 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.HomeTeam && !underExplainer) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameButterfly && overlay != Overlay.HomeTeam && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -2120,6 +2174,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameRooftop:
                         RooftopRomanceScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.MiniGameButterfly:
+                        ButterflyCatchScreen.Draw(p, this, since);
                         break;
                     case Overlay.HomeTeam:
                         HomeTeamScreen.Draw(p, this, since);

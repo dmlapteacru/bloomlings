@@ -55,6 +55,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Leaf => "minigame:ladybug",
             MiniGameToken.Basket => "minigame:lucky",
             MiniGameToken.Heart => "minigame:rooftop",
+            MiniGameToken.Net => "minigame:butterfly",
             _ => "minigame:droplet",
         };
 
@@ -80,6 +81,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Heart:
                     app.Rooftop.AddHearts(count);
+                    break;
+                case MiniGameToken.Net:
+                    app.Butterfly.Game.AddNets(count);
                     break;
                 default:
                     app.Droplet.Game.AddDrops(count);
@@ -236,6 +240,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Heart:
                     RooftopRomanceScreen.Heart(p, box.Inset(box.Width * 0.08f, box.Height * 0.1f));
+                    break;
+                case MiniGameToken.Net:
+                    Picture(p, ButterflyCatchScreen.Ui("stock"), box, C.ButterflyNetGlow);
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

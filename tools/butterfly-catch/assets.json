@@ -1,0 +1,429 @@
+{
+ "zip": "Butterfly_Catch.zip",
+ "pictures": [
+  {
+   "source": "BC/insects/body.png",
+   "game": "Decor/butterfly-body.png",
+   "size": [
+    220,
+    469
+   ],
+   "sha256": "eea7342d778d07d731c7eedea5cd4741956093afa18ae258bf6a296accdf06e0"
+  },
+  {
+   "source": "BC/insects/orange.png",
+   "game": "Decor/butterfly-orange.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "607e0244613d63b5f084200da0808e761654f073bf1a0fd406d1baaa07084f53"
+  },
+  {
+   "source": "BC/insects/orange_left.png",
+   "game": "Decor/butterfly-orange-left.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "456a2665fbe4519d3529638ca9e34073b0eff61bbdbefffb51eaa2cf7bba430c"
+  },
+  {
+   "source": "BC/insects/orange_right.png",
+   "game": "Decor/butterfly-orange-right.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "bc1b23aa53a29a1c00916065c02d98d0f2c8e6c87bb576cdd4f4313cba951f41"
+  },
+  {
+   "source": "BC/insects/blue.png",
+   "game": "Decor/butterfly-blue.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "fbcda0ea3a0d38ee1035ddf25f2171176f8fd4eabee439bb7ad937c86aef00eb"
+  },
+  {
+   "source": "BC/insects/blue_left.png",
+   "game": "Decor/butterfly-blue-left.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "6dc650f4d29629091b1a6b8f3e595a46c09ab432c4e29200f2ea66c9f6ea8d77"
+  },
+  {
+   "source": "BC/insects/blue_right.png",
+   "game": "Decor/butterfly-blue-right.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "ed5ebcef603f5cd4117f532cbc6d79abcd7d8c7444dca46ac967f25441b5740d"
+  },
+  {
+   "source": "BC/insects/pink.png",
+   "game": "Decor/butterfly-pink.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "2ba5be6e98539e2ba3de50ea98dee169f37b5776c2cd76d54121e91957416ef6"
+  },
+  {
+   "source": "BC/insects/pink_left.png",
+   "game": "Decor/butterfly-pink-left.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "bd32fa2ba5bf028e3c2e35c5cca460857a5a032c524c05be060a1176c8d4fcf9"
+  },
+  {
+   "source": "BC/insects/pink_right.png",
+   "game": "Decor/butterfly-pink-right.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "53f7d3d8d718757f5ca06747ddba5689d3f18e5b6daf1f4dd2271f1f1dd28994"
+  },
+  {
+   "source": "BC/insects/violet.png",
+   "game": "Decor/butterfly-violet.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "93e108ca2d234447635a32e5b46f812d7c7d9aa44d0ad1b0479ea9526e125aac"
+  },
+  {
+   "source": "BC/insects/violet_left.png",
+   "game": "Decor/butterfly-violet-left.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "3af6af73e72affa94fa236f14a421f198b0d2a6b650bb81e907aa09f1f32b1d6"
+  },
+  {
+   "source": "BC/insects/violet_right.png",
+   "game": "Decor/butterfly-violet-right.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "7e653d43b931a824c8075dd6f44991bad7cdbf2ca9c15d1287ffe02990235167"
+  },
+  {
+   "source": "BC/insects/green.png",
+   "game": "Decor/butterfly-green.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "58deb2d357ec6a4609e4189ea0a0211634b33ba8713ae01783f1ee60eb03ac96"
+  },
+  {
+   "source": "BC/insects/green_left.png",
+   "game": "Decor/butterfly-green-left.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "dc0de20c28363ed1077fec204d528a47bf7c3c559d8f294ed9eaab29f4589f18"
+  },
+  {
+   "source": "BC/insects/green_right.png",
+   "game": "Decor/butterfly-green-right.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "9259e9fc8c72fc866b69b405e40248b1cc1011dd847e8dc421839698817abc3b"
+  },
+  {
+   "source": "BC/insects/gold.png",
+   "game": "Decor/butterfly-gold.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "ac6b292c0c419f18369e92d17d0942f8f3c5140f83f55f1c1ea2e463a82f4056"
+  },
+  {
+   "source": "BC/insects/gold_left.png",
+   "game": "Decor/butterfly-gold-left.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "d3ba26ebec3f31a46d5282c7e9054bf589653a5183536b7a8a8a2539c9935d62"
+  },
+  {
+   "source": "BC/insects/gold_right.png",
+   "game": "Decor/butterfly-gold-right.png",
+   "size": [
+    256,
+    384
+   ],
+   "sha256": "dc9feeb44f250fdcc122901c1719e40e831b4fe2c70e9b306e4dd1c2e42e2bb9"
+  },
+  {
+   "source": "BC/insects/bee_calm.png",
+   "game": "Decor/butterfly-bee-calm.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "0b28636a080118ca33d62a825ceab92430deec10d5eaea120fbafe13fe6b51ee"
+  },
+  {
+   "source": "BC/insects/bee_angry.png",
+   "game": "Decor/butterfly-bee-angry.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "2cbec65f952540c6924a2fb653344614c93d58abc5c6fad03c31404b90209280"
+  },
+  {
+   "source": "BC/insects/bee_calm_body.png",
+   "game": "Decor/butterfly-bee-calm-body.png",
+   "size": [
+    451,
+    410
+   ],
+   "sha256": "0ad689db7495fa4a6eec0e72469e4fafa761cb6a8c0966bdb90adbc815ce452e"
+  },
+  {
+   "source": "BC/insects/bee_angry_body.png",
+   "game": "Decor/butterfly-bee-angry-body.png",
+   "size": [
+    451,
+    410
+   ],
+   "sha256": "650761334c52e19e65afee8fe4fc82f7340893c34445f79958acc8524eaaad61"
+  },
+  {
+   "source": "BC/insects/bee_wing.png",
+   "game": "Decor/butterfly-bee-wing.png",
+   "size": [
+    282,
+    440
+   ],
+   "sha256": "7c49c5d47ec8b8f7d4f5ffe2d904dc2f0cfd137c9cdea12fc4d1e7024e29ad7e"
+  },
+  {
+   "source": "BC/nets/circle.png",
+   "game": "Decor/butterfly-net-circle.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "faed058bbab2100e1a675507e5709390b20038869ada3360a233053d8f673f52"
+  },
+  {
+   "source": "BC/nets/circle_tool.png",
+   "game": "Decor/butterfly-net-circle-tool.png",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "aca49e9205a58a8991ceaa89cc48681a564dc2a12545c78ed8573962b9cf6b26"
+  },
+  {
+   "source": "BC/nets/oval.png",
+   "game": "Decor/butterfly-net-oval.png",
+   "size": [
+    640,
+    352
+   ],
+   "sha256": "daf80adeeafb1baaad1144c24bcc4b0ccdc9ea1ea0a89106b3106ee71e305a13"
+  },
+  {
+   "source": "BC/nets/oval_tool.png",
+   "game": "Decor/butterfly-net-oval-tool.png",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "ce83e2d84eda84c49406c1f43d03aa82039c425c82f5081a0fbfa884d6a4d53e"
+  },
+  {
+   "source": "BC/nets/triangle.png",
+   "game": "Decor/butterfly-net-triangle.png",
+   "size": [
+    568,
+    486
+   ],
+   "sha256": "ae208360cd7e9c4df292c123e4691aba808ce9f158e340aeb0bc788b2144db98"
+  },
+  {
+   "source": "BC/nets/triangle_tool.png",
+   "game": "Decor/butterfly-net-triangle-tool.png",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "8803bd0714ea64b0090c64a44f417f6202b1020a45baa01ed2c5790d2e824739"
+  },
+  {
+   "source": "BC/nets/square.png",
+   "game": "Decor/butterfly-net-square.png",
+   "size": [
+    466,
+    466
+   ],
+   "sha256": "8a887d1e041b4858d5b527f6367bf0aeee87202575a67f2fc080ced6333547d3"
+  },
+  {
+   "source": "BC/nets/square_tool.png",
+   "game": "Decor/butterfly-net-square-tool.png",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "7caae815658cf0e08acd3021479f206a0f7f283a765634b87e70ec822ce1acfe"
+  },
+  {
+   "source": "BC/nets/diamond.png",
+   "game": "Decor/butterfly-net-diamond.png",
+   "size": [
+    620,
+    572
+   ],
+   "sha256": "1b8ed31fbe4c8b057a8ee3a0e35bfb3b719f926d9c45fde5a2f196edb6c6056c"
+  },
+  {
+   "source": "BC/nets/diamond_tool.png",
+   "game": "Decor/butterfly-net-diamond-tool.png",
+   "size": [
+    640,
+    640
+   ],
+   "sha256": "bdb98bc4462bd997700275167bdfc570780f4efef95803434451c30dcf84681a"
+  },
+  {
+   "source": "BC/nets/handle.png",
+   "game": "Decor/butterfly-net-handle.png",
+   "size": [
+    108,
+    307
+   ],
+   "sha256": "227311406a1732f87602169ad6e5b590850b1c209cd2a4ff553845a1048def0d"
+  },
+  {
+   "source": "BC/ui/header.png",
+   "game": "Decor/butterfly-header.png",
+   "size": [
+    801,
+    260
+   ],
+   "sha256": "eb5bb9fccb6d27e3e48f1f3f41ac876f25d920e4ed5d9691e2b4d40546c5cdfe"
+  },
+  {
+   "source": "BC/ui/back.png",
+   "game": "Decor/butterfly-back.png",
+   "size": [
+    184,
+    186
+   ],
+   "sha256": "60c119070af798ff7d00bdf80fb7c21dbca731cf98622297b37a39e059e68ca9"
+  },
+  {
+   "source": "BC/ui/info.png",
+   "game": "Decor/butterfly-info.png",
+   "size": [
+    187,
+    186
+   ],
+   "sha256": "98a862df3133fd4d194124360bed8fdfe26dcb6c0ffd69e68e758373e2c78eb2"
+  },
+  {
+   "source": "BC/ui/chest.png",
+   "game": "Decor/butterfly-chest.png",
+   "size": [
+    288,
+    240
+   ],
+   "sha256": "33c6221fb831f28b72760eb4017aa5c18ad762376e7680855590930b2a706b7e"
+  },
+  {
+   "source": "BC/ui/final.png",
+   "game": "Decor/butterfly-final.png",
+   "size": [
+    340,
+    300
+   ],
+   "sha256": "71d4470a284fd5e4956b8c6006aaa2676fe7d32dc39c5dc25a59a44873c2e5f4"
+  },
+  {
+   "source": "BC/ui/fill.png",
+   "game": "Decor/butterfly-fill.png",
+   "size": [
+    720,
+    70
+   ],
+   "sha256": "9bad58fde49acaa6219de1ff9c410d359b9f26a55f5dcc3142ea666388f5f24c"
+  },
+  {
+   "source": "BC/ui/track.png",
+   "game": "Decor/butterfly-track.png",
+   "size": [
+    720,
+    70
+   ],
+   "sha256": "2ef862455a46ba47b089600a7bce1c530473587982914f5dcdeb11a1ee7d851d"
+  },
+  {
+   "source": "BC/ui/pill.png",
+   "game": "Decor/butterfly-pill.png",
+   "size": [
+    1193,
+    197
+   ],
+   "sha256": "5d91991de4277aa6444efdde6ac58ec9df147c0959e4f47d722cafb46cb4b59c"
+  },
+  {
+   "source": "BC/ui/stock.png",
+   "game": "Decor/butterfly-stock.png",
+   "size": [
+    364,
+    270
+   ],
+   "sha256": "0faff93ebb9a9574c0e577d50db57e09598b4acdfd800353a398887b11dd2a95"
+  },
+  {
+   "source": "BC/ui/tray.png",
+   "game": "Decor/butterfly-tray.png",
+   "size": [
+    1230,
+    270
+   ],
+   "sha256": "acebe969d14dd1a1a5d0b0a1e2c065cf65db19eb2ac58c69e63365ea59d5b772"
+  },
+  {
+   "source": "BC/ui/home.png",
+   "game": "Decor/bubble-butterfly.png",
+   "size": [
+    512,
+    512
+   ],
+   "sha256": "61bab7f4c3544a3d6caaf970963d9ae8432976108ccd32b213a8954cd0542af9"
+  },
+  {
+   "source": "BC/night.png",
+   "sourceSha256": "48b550d55a9cbcee60148a012c4ee4dd37c305400a86e8ab7d1bc4d02c25a120",
+   "game": "Decor/butterfly-background.jpg",
+   "size": [
+    898,
+    1751
+   ],
+   "sha256": "35edc2e63ef6aca245e74d89a66c928e1d53025a53d852c9b80b5d59c45cddb8"
+  }
+ ]
+}

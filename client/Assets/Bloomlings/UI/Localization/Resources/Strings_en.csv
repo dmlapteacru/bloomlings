@@ -804,3 +804,20 @@ minigame.rooftop.explain.chests,"Every chapter opens|a ^chest^: tap one|to see i
 minigame.rooftop.explain.sketch,"Tap any *hand* to build|that piece there"
 minigame.rooftop.explain.hearts,"Win levels to earn|*hearts*: each piece|costs a few"
 dev.fps,FPS
+minigame.butterfly.title,Butterfly Catch
+minigame.butterfly.bubble,Butterflies
+minigame.butterfly.meadow,Meadow {0}
+minigame.butterfly.count,{0}/{1}
+minigame.butterfly.nets,×{0}
+minigame.butterfly.next,Next
+minigame.butterfly.bonus,+{0} bonus!
+minigame.butterfly.bee,A bee! The catch flew off
+minigame.butterfly.empty,Tap the nets for 10 more (test)
+minigame.butterfly.done,Meadow {0} done!
+minigame.butterfly.all,All butterflies caught!
+minigame.butterfly.again,Play again
+minigame.butterfly.explain.bar,"Every meadow opens|a ^chest^"
+minigame.butterfly.explain.goal,"Catch every *butterfly*|of the meadow"
+minigame.butterfly.explain.aim,"*Tap* to throw a net,|*hold* to aim it"
+minigame.butterfly.explain.nets,"A throw costs a *net*;|the next one waits here"
+minigame.butterfly.explain.bee,"A bee in the net frees|the whole catch!"

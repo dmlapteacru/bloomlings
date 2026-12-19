@@ -724,6 +724,11 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:ladybug", PlaytestText.T("minigame.ladybug.bubble"), OwnerPictures.LadybugBubble, "ui.home.bubble.ladybug",
                 app.OpenLadybug, false, false, left++));
 
+            // Butterfly Catch (the owner's demo of 2026-12-19): at the left under Ladybug Match (the right column holds six, as
+            // many as a 16:9 phone has room for), his butterflies by a net.
+            list.Add(new Bubble("minigame:butterfly", PlaytestText.T("minigame.butterfly.bubble"), OwnerPictures.ButterflyBubble, "ui.home.bubble.butterfly",
+                app.OpenButterfly, false, false, left++));
+
             // The mockup of 2026-12-14: the Daily Challenge under the slingshot at the left, No Ads at the right's top.
             if (mock && look.DailyChallenge)
             {
@@ -812,7 +817,7 @@ namespace Bloomlings.Playtest.Design
             int rows = Rows(bubbles);
             foreach (Bubble b in bubbles)
             {
-                boxes.Add(Kit.Touch(p, HomeBubbles.MockBubble(r, b.Right, b.Row, rows)));
+                boxes.Add(MockTouch(p, HomeBubbles.MockBubble(r, b.Right, b.Row, rows)));
             }
 
             return boxes;
@@ -1107,8 +1112,19 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.PopTransform();
-            p.Hit(Kit.Touch(p, box), b.Open);
+            p.Hit(MockTouch(p, box), b.Open);
             return moving;
+        }
+
+        /// <summary>
+        /// A mockup bubble's touch: the game's touch size, but never past half the way to the bubble above or below it, so a
+        /// column of seven on a short phone keeps its targets apart (their pitch then a little under the touch size).
+        /// </summary>
+        internal static Box MockTouch(IPainter p, Box box)
+        {
+            Box touch = Kit.Touch(p, box);
+            float half = (box.Height / 0.95f / 2f) - 0.5f;
+            return new Box(touch.Left, Math.Max(touch.Top, box.CenterY - half), touch.Right, Math.Min(touch.Bottom, box.CenterY + half));
         }
 
         /// <summary>A mockup pill's text: brown on cream, white in a deep purple outline on purple; fitted to the pill.</summary>

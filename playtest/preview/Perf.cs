@@ -51,7 +51,7 @@ namespace Bloomlings.Playtest.Preview
         public static bool Allocations { get; set; }
 
         /// <summary>Samples the runtime's allocation events (one about every 100 KB) by the type allocated.</summary>
-        private sealed class AllocationSampler : System.Diagnostics.Tracing.EventListener
+        internal sealed class AllocationSampler : System.Diagnostics.Tracing.EventListener
         {
             public Dictionary<string, long> Bytes { get; } = new Dictionary<string, long>(StringComparer.Ordinal);
 

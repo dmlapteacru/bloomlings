@@ -172,6 +172,24 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba RooftopFinaleBlack = Rgba.FromHex("#0A0508");
 
             /// <summary>
+            /// Butterfly Catch (the owner's demo of 2026-12-19): the night's stand-in while his meadow loads, the insects' shadows,
+            /// the aim's rings (a butterfly lit green, a bee red), the title's gold, the plaques' plum letters and the letters'
+            /// outline (his demo's #56214C and #512443), the current net's mint glow (his #83FFBC), the plaques' stand-in and the
+            /// end's veil.
+            /// </summary>
+            public static readonly Rgba ButterflyNightTop = Rgba.FromHex("#3A2A78");
+            public static readonly Rgba ButterflyNightBottom = Rgba.FromHex("#211945");
+            public static readonly Rgba ButterflyShadow = Rgba.FromHex("#201040");
+            public static readonly Rgba ButterflyAimHit = Rgba.FromHex("#7DFFB8");
+            public static readonly Rgba ButterflyAimBee = Rgba.FromHex("#FF4D5E");
+            public static readonly Rgba ButterflyTitle = Rgba.FromHex("#FFF4D2");
+            public static readonly Rgba ButterflyPlaqueInk = Rgba.FromHex("#56214C");
+            public static readonly Rgba ButterflyOutline = Rgba.FromHex("#512443");
+            public static readonly Rgba ButterflyNetGlow = Rgba.FromHex("#83FFBC");
+            public static readonly Rgba ButterflyPlaque = Rgba.FromHex("#FFF1D6");
+            public static readonly Rgba ButterflyVeil = Rgba.FromHex("#140B2E");
+
+            /// <summary>
             /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
             /// badge's face), a badge's rim (gold when selected, tan else) and its ring, the grey face of a hero off Home, the badge
             /// row's blue glass, the hint's and the toast's dark pills, the title's blue outline, the panel's orange rim, its cream
@@ -820,6 +838,17 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.rooftop.tip_face"] = RooftopTipFace,
                 ["minigame.rooftop.tip_ink"] = RooftopTipInk,
                 ["minigame.rooftop.finale_black"] = RooftopFinaleBlack,
+                ["minigame.butterfly.night_top"] = ButterflyNightTop,
+                ["minigame.butterfly.night_bottom"] = ButterflyNightBottom,
+                ["minigame.butterfly.shadow"] = ButterflyShadow,
+                ["minigame.butterfly.aim_hit"] = ButterflyAimHit,
+                ["minigame.butterfly.aim_bee"] = ButterflyAimBee,
+                ["minigame.butterfly.title"] = ButterflyTitle,
+                ["minigame.butterfly.plaque_ink"] = ButterflyPlaqueInk,
+                ["minigame.butterfly.outline"] = ButterflyOutline,
+                ["minigame.butterfly.net_glow"] = ButterflyNetGlow,
+                ["minigame.butterfly.plaque"] = ButterflyPlaque,
+                ["minigame.butterfly.veil"] = ButterflyVeil,
                 ["ui.team.sprig"] = TeamSprig,
                 ["ui.team.sprig_pale"] = TeamSprigPale,
                 ["ui.team.bloom"] = TeamBloom,

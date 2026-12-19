@@ -82,6 +82,11 @@ What changed:
 - The Shop's surfaces take shortcuts, byte for byte the same (`ShopBodyRaster.FastPaths`, `ShopBodyRasterTests`): a card's
   deep inside comes from its row, the corner ribbon skips samples too far from its band to add anything. The Shop tab's
   rasters here went from 1.1 s to 0.5 s; the slot panel, the boosters and the navigation buttons share `Framed`.
+- A page that covers the whole screen with its own picture (every mini-game's page and Heart Week's map) no longer has the
+  screen under it drawn as well (`DesignApp.PageHidden`): Home's garden, heroes, bubbles and bar were drawn every frame under
+  each mini-game. Measured here on the preview's recording canvas (`--butterfly-bench`), a frame of Lucky Mushrooms' or
+  Butterfly Catch's page went from about 0.5 ms (95th 2–3 ms) to 0.1 ms (95th 0.15 ms), and what it allocates from about
+  80 KB to 8–13 KB a frame.
 - Settings has an "FPS" button beside Privacy policy and Stats: the APK's performance meter (`PerfMeter`) over the frames, per second
   the frames drawn, those that waited, the screens' mean and slowest drawing time on the UI thread, the pictures queued and
   the caches against their budgets.

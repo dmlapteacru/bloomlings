@@ -1,0 +1,52 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Butterfly Catch · Bloomlings</title><style>body{margin:0;display:grid;place-items:center;height:100dvh;background:#211945;color:white;font:16px system-ui}canvas{width:min(100vw,51.28dvh);touch-action:none}dialog{background:#39214d;color:white;border:none;border-radius:22px;width:min(84vw,480px)}a{display:inline-block;text-align:center;width:32%;font-size:12px;text-decoration:none;color:white}img{display:block;object-fit:contain;width:100%;height:68px}button{padding:10px;border-radius:12px;border:none}</style><canvas id=c width=898 height=1751></canvas><dialog id=m><button onclick="m.close()">Вернуться</button><p>Тап — бросок. Удерживайте для прицеливания. Уведите палец за поле для отмены. Пчела освобождает весь улов. Стрелка сверху сбрасывает демо.</p><section id=list></section></dialog><script>
+const g=c.getContext('2d'),A={},urls={"night":"DATA","insects/bee_angry":"DATA","insects/bee_angry_body":"DATA","insects/bee_calm":"DATA","insects/bee_calm_body":"DATA","insects/bee_wing":"DATA","insects/blue":"DATA","insects/blue_left":"DATA","insects/blue_right":"DATA","insects/body":"DATA","insects/gold":"DATA","insects/gold_left":"DATA","insects/gold_right":"DATA","insects/green":"DATA","insects/green_left":"DATA","insects/green_right":"DATA","insects/orange":"DATA","insects/orange_left":"DATA","insects/orange_right":"DATA","insects/pink":"DATA","insects/pink_left":"DATA","insects/pink_right":"DATA","insects/violet":"DATA","insects/violet_left":"DATA","insects/violet_right":"DATA","nets/circle":"DATA","nets/circle_tool":"DATA","nets/diamond":"DATA","nets/diamond_tool":"DATA","nets/handle":"DATA","nets/oval":"DATA","nets/oval_tool":"DATA","nets/square":"DATA","nets/square_tool":"DATA","nets/triangle":"DATA","nets/triangle_tool":"DATA","ui/back":"DATA","ui/chest":"DATA","ui/fill":"DATA","ui/final":"DATA","ui/header":"DATA","ui/home":"DATA","ui/info":"DATA","ui/pill":"DATA","ui/stock":"DATA","ui/track":"DATA","ui/tray":"DATA"},S={"circle":[512,512,"#297cff"],"oval":[640,352,"#04e7a0"],"triangle":[568,486,"#ac58ff",[[284,32],[536,454],[32,454]]],"square":[466,466,"#ffbb10",[[32,32],[434,32],[434,434],[32,434]]],"diamond":[620,572,"#ff418f",[[310,32],[588,286],[310,540],[32,286]]]}
+const colors=['orange','blue','pink','violet','green','gold'],queue=['oval','triangle','circle','square','diamond'],bugs=[ [153,470,0],[410,537,1],[695,485,2],[205,729,2],[642,699,6],[392,836,0],[619,876,1],[155,1000,1],[418,1080,3],[720,1140,4],[204,1250,5],[475,1292,6]].map(([x,y,k],i)=>({x,y,k,i}))
+let tick=0,score=0,shot=null,aim=null
+function img(n,x,y,w,h){g.drawImage(A[n],x,y,w,h)}
+function label(s,x,y,z,fill='#fff4d2',stroke=0){g.font='900 '+z+'px "Trebuchet MS",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';if(stroke){g.lineWidth=stroke;g.strokeStyle='#512443';g.strokeText(s,x,y)}g.fillStyle=fill;g.fillText(s,x,y)}
+function inside(dx,dy,key){
+let [w,h,col,pts]=S[key],x=dx/.76+w/2,y=dy/.76+h/2
+if(!pts)return ((x-w/2)/(w/2-32))**2+((y-h/2)/(h/2-32))**2<=1
+return pts.every(([a,b],i)=>{let [c,d]=pts[(i+1)%pts.length];return (c-a)*(y-b)>=(d-b)*(x-a)})
+}
+function draw(t){
+img('night',0,0,898,1751)
+for(let b of bugs){
+let {x,y,k,i}=b,u=t*(k==6?1.12:.61)+i*2.32
+b.X=x+47*Math.sin(u);b.Y=y+55*Math.cos(u*.86)
+g.save();g.translate(b.X,b.Y)
+if(b.until>t&&k!==6){g.restore();continue}
+g.shadowColor='#20104055';g.shadowOffsetY=4;g.shadowBlur=7
+if(k===6){
+g.scale(Math.cos(u)>0?1:-1,1);g.scale(.31,.31);g.translate(-256,-256)
+for(let a of [-.34,-.85]){g.save();g.translate(220,248);g.rotate(a+.30*Math.sin(t*55+i));img('insects/bee_wing',-71,-216,142,222);g.restore()}
+img('insects/bee_'+(b.until>t?'angry':'calm')+'_body',30,96,451,410)
+}else{
+g.rotate(.61*Math.sin(u*1.2));g.scale(.33,.33);let f=.76+.24*Math.sin(t*(10+i*.4)+i)
+g.save();g.scale(f,1);img('insects/'+colors[k]+'_left',-256,-240,256,384);img('insects/'+colors[k]+'_right',0,-240,256,384);g.restore();img('insects/body',-78,-213,156,333)}
+g.restore()}
+img('ui/header',202,0,494,153);label('Butterfly Catch',449,98,52,undefined,10)
+img('ui/back',51,37,92,93);img('ui/info',755,37,92,93)
+g.fillStyle='#412452';g.strokeStyle='#ffc863';g.lineWidth=7;g.beginPath();g.roundRect(147,180,604,42,21);g.fill();g.stroke()
+g.fillStyle='#29dc9f';g.beginPath();g.roundRect(153,186,Math.min(590,50+score*32),30,16);g.fill()
+for(let x of [329,510,708])img(x===708?'ui/final':'ui/chest',x-45,150,90,78)
+img('ui/pill',170,236,558,88);label('Demo',300,282,42,'#56214c');img('insects/orange',425,247,84,84);label('× '+score,580,282,44,'#56214c')
+img('ui/tray',-20,1451,938,318);img('ui/pill',32,1550,276,115);img('ui/stock',50,1572,104,77);label('×'+(12-tick),227,1611,54,'#56214c')
+if(tick<12){g.save();g.shadowColor='#83ffbc';g.shadowBlur=24;img('nets/'+queue[tick%5]+'_tool',286,1404,327,327);g.restore()}
+if(tick<11){label('Next',748,1552,36);label('‹',619,1606,84);img('nets/'+queue[(tick+1)%5]+'_tool',669,1575,158,158)}
+if(tick===12)label('↻',450,1608,94)
+let p=aim||shot;if(p){let [w,h]=S[p.key],a=aim?1:Math.min(1,(t-p.t)/.23),s=.76*(.4+.6*a)
+g.save();g.translate(449+(p.x-449)*a,1550+(p.y-1550)*a);g.globalAlpha=aim?.7:Math.max(0,1-Math.max(0,t-p.t-.28)*3);img('nets/'+p.key,-w*s/2,-h*s/2,w*s,h*s);g.restore()}
+}
+
+let held=null,now=()=>performance.now()/1000
+function pos(e){let r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*898/r.width,y:(e.clientY-r.top)*1751/r.height,key:queue[tick%5]}}
+function valid(p){return p.x>=0&&p.x<=898&&p.y>324&&p.y<1435}
+function reset(){tick=score=0;shot=aim=held=null;bugs.forEach(b=>b.until=0)}
+c.onpointerdown=e=>{if(!e.isPrimary)return;let p=pos(e);if(p.y<146&&p.x>735)return m.showModal();if(p.y<146&&p.x<160||tick===12&&p.y>1440)return reset();if(tick<12&&valid(p)&&!shot){c.setPointerCapture(e.pointerId);held={...p,t:now()}}}
+c.onpointermove=e=>{if(e.isPrimary&&held)Object.assign(held,pos(e))}
+c.onpointercancel=()=>held=aim=null
+c.onpointerup=e=>{if(!held||!e.isPrimary)return;let p=pos(e);held=aim=null;if(!valid(p))return;let t=now(),hits=bugs.filter(b=>!(b.until>t)&&inside(b.X-p.x,b.Y-p.y,p.key)),bad=hits.some(b=>b.k===6);shot={...p,t,hits,bad};tick++}
+function loop(){let t=now();aim=held&&valid(held)&&t-held.t>.21?held:null;if(shot&&t-shot.t>.24&&!shot.done){shot.done=true;for(let b of shot.hits)if(!shot.bad||b.k===6){b.until=t+1.4;if(!shot.bad)score++}}if(shot&&t-shot.t>.65)shot=null;draw(t);requestAnimationFrame(loop)}
+Promise.all(Object.entries(urls).map(async([k,u])=>{let i=A[k]=new Image;i.src=u;let a=document.createElement('a');a.download=k.split('/').pop()+'.png';a.href=u;a.append(i,a.download);list.append(a);await i.decode()})).then(loop)
+</script></html>

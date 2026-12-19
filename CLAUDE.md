@@ -137,7 +137,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   report of 2026-12-19 (`playtest/LOADING.md`, last section) the APK makes pictures on two to four workers, sizes its caches by
   the phone's memory, stands a picture's nearest cached size in while a box grows frame by frame, shows the waiting sign (the
   lotus petals) only after 0.35 s, runs at most about 60 frames a second and Home's idle motion at the calm rate, writes only
-  the paint's changed state, and Settings' "FPS" button (beside Privacy policy and Stats) draws its performance meter (`PerfMeter`);
+  the paint's changed state, draws no screen under a page that covers it whole (every mini-game's page and Heart Week's map,
+  `DesignApp.PageHidden`), and Settings' "FPS" button (beside Privacy policy and Stats) draws its performance meter (`PerfMeter`);
   `ShopBodyRaster.FastPaths` are the Shop surfaces' byte-identical shortcuts. Both APKs carry the
   pictures and the round levels as Android assets, once (`PlaytestFiles`, `AndroidAssetFiles`; embedded resources would
   be packed once for each of the three processors). The APK's pictures are shrunk by `tools/assetpack` (`PhoneTextureProfile`); the owner's
@@ -921,6 +922,43 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   tooltip shows its rewards and the two avatars, "1 of 2"; its (i) the explainer (the chests and the hearts side by side, the
   hand's caption where there is room; frame 648 checks every step). Tokens `minigame.rooftop.*`; `RooftopRomanceGameTests`,
   `RooftopRomanceLookTests`; preview frames 640–660 (660 the choice), `--rooftop-motion`. Unity is not ported.
+- Butterfly Catch, a mini-game (the owner's Butterfly_Catch.zip of 2026-12-19, his demo V2 with its README, shapes.json and
+  pictures, and his brief «Полёт A+» of that day; catalogue game 16, variant B, the shaped nets): Home's butterfly bubble at
+  the left under Ladybug Match (`ui.home.bubble.butterfly`, `Decor/bubble-butterfly.png`) opens `ButterflyCatchScreen`
+  (`Overlay.MiniGameButterfly`). The field is his demo's 898 × 1751 units (`Meta/MiniGames/ButterflyNets.cs`: the throw area,
+  the flight box with room for open wings, the insects' scales, his five nets' sizes and shapes with `Contains`, the queue oval,
+  triangle, circle, square, diamond). The rules are the engine-free `ButterflyCatchGame.cs` (`ButterflyCatchGameTests`): three
+  meadows of 4, 6 and 8 butterflies with 1, 2 and 3 bees (the addendum's), laid out from their seeds; a throw spends a net and
+  catches the butterflies its net holds at the release (two or more: 10 coins for each beyond the first, shown, not credited);
+  a bee in the net frees the whole catch (his V2 README; the addendum says it only cancels the bonus); twelve nets to start,
+  a tap on the empty stock giving ten (the prototype's test), a win's tokens giving nets (`MiniGameToken.Net`, the eighth).
+  The flight is the A+ brief's `ButterflyMotion.cs` (`ButterflyMotionTests`), computed apart from the drawing in game seconds
+  in fixed steps of 1/120 s (the time left over carried to the next frame, the drawn pose between the last two steps, so
+  uneven, 30 and 60 frames a second fly the same meadow), on the page's own clock (`ButterflyCatchSession.Clock`: it stops
+  under the explainer, while the page is closed and the app away): each insect its own timer along cubic Bézier legs, the
+  next leg's first arm the mirror of the last one's when it fits (short arcs, long passes, hovering by an edge, a pair's
+  brief approach, a turning arc first for a target far off the heading), inside the flight box;
+  the heading with the antennae forward, eased (`1 − e^(−14 dt)`), slowing before a sharp turn, kept when nearly still, never
+  turning the long way round ±π; the wings' flaps (1.5–2 Hz calm, up to 3 Hz, each its own phase; width `0.76 + 0.24 cos`,
+  the inner wing ×0.85 to ×0.65 on a turn, the right one when the heading grows), glides of 0.3–0.7 s with the wings open,
+  altitude 0.92–1.05 over 4–7 s; `Contains` and `Throw` test the logical centre (the body's middle); a caught one follows the
+  catch animation (gathered into the net, then flying shrinking to the goal's butterfly). The page (the kit's
+  `ButterflyCatchLook`, `ButterflyRegions`) is his demo's: his night valley, the plank with the title, back and (i), the bar
+  with the meadows' chests and his crowned last one, the goals' plaque (the meadow, its butterfly, n/N), the insects with soft
+  shadows (each wing narrowed round the hinge under the body, `SpritePart`; the bees' wings swinging, the bee mirrored flying
+  left; clipped to the demo's field on a wide screen), a tap on the meadow throwing the current net there, a finger held
+  0.21 s showing the aim (the net at 70 %, the insects inside it ringed, a bee's in red), a release off the meadow throwing
+  nothing, the tray with the stock, the current net glowing and the next one; the catches, the aim, the thrown net and its
+  caption drawn over the top and the tray (his demo's order); the plaque's count and colour and the bar's fill (`ProgressMotion`)
+  following the catches as they land in the goal; the last butterfly landed, the passage pans by the picture's width to the
+  next meadow (2.2 s, no popup; every second meadow his night mirrored, so the pan ends on the next one's picture) with the
+  chest popping and its reward; the end's Play again; its (i) the explainer. A frame builds no string and the flight and the
+  insects' drawing allocate nothing. `tools/butterfly-catch/prepare_butterfly.py` copies his pictures as they came (record
+  `assets.json`; his README, shapes.json, the brief and the demo's code in `tools/butterfly-catch/source/`);
+  `ButterflyCatchLookTests`; preview frames 670–680 (680 the six colours' wings at their narrowest and on turns),
+  `--butterfly-motion` (a play's video), `--butterfly-bench` (the A+ flight against his demo's periodic loop with fifteen
+  insects at 60 and 30 fps: time and bytes a frame, no picture made a frame, 30 against 60 fps with a pause). Unity is not
+  ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

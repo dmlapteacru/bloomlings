@@ -319,6 +319,62 @@ namespace Bloomlings.Client.UI.Design
 
         public const string LuckyBubble = "bubble-lucky";
 
+        // Butterfly Catch (the owner's Butterfly_Catch.zip of 2026-12-19, tools/butterfly-catch/prepare_butterfly.py): his pictures
+        // as he made them (their transparent margins hold the wings' hinges, the bee's wing pivot and the nets' shapes).
+
+        /// <summary>The prefix of every Butterfly Catch picture but Home's bubble.</summary>
+        public const string ButterflyPrefix = "butterfly-";
+
+        /// <summary>His night meadow (898 × 1751, an opaque JPEG): the page's ground.</summary>
+        public const string ButterflyBackground = "butterfly-background";
+
+        public const string ButterflyBackgroundFile = ButterflyBackground + ".jpg";
+
+        /// <summary>The butterflies' shared body (drawn over the wings, 156 × 333 on the 512 canvas).</summary>
+        public const string ButterflyBody = "butterfly-body";
+
+        /// <summary>Home's Butterfly Catch bubble (his <c>ui/home.png</c>, "the main icon without the bubble").</summary>
+        public const string ButterflyBubble = "bubble-butterfly";
+
+        /// <summary>A butterfly whole (an icon: the goal's, a caught one's flight): <c>butterfly-orange</c> …</summary>
+        public static string ButterflyWhole(string color) => ButterflyPrefix + color;
+
+        /// <summary>A butterfly's left or right wing (256 × 384, hinged at its inner edge): <c>butterfly-orange-left</c> …</summary>
+        public static string ButterflyWing(string color, bool left) => ButterflyPrefix + color + (left ? "-left" : "-right");
+
+        /// <summary>A bee's picture: <c>calm</c>, <c>angry</c> (whole), <c>calm-body</c>, <c>angry-body</c>, <c>wing</c>.</summary>
+        public static string ButterflyBee(string part) => ButterflyPrefix + "bee-" + part;
+
+        /// <summary>A net: thrown and aimed (<c>butterfly-net-oval</c>) or on the tray (<c>butterfly-net-oval-tool</c>).</summary>
+        public static string ButterflyNet(string shape, bool tool) => ButterflyPrefix + "net-" + shape + (tool ? "-tool" : string.Empty);
+
+        /// <summary>The page's own pieces: <c>header</c>, <c>back</c>, <c>info</c>, <c>chest</c>, <c>final</c>, <c>track</c>, <c>fill</c>, <c>pill</c>, <c>stock</c>, <c>tray</c>.</summary>
+        public static string ButterflyUi(string piece) => ButterflyPrefix + piece;
+
+        /// <summary>The slot of one of Butterfly Catch's interface pictures (<see cref="ButterflyUi"/>), else null.</summary>
+        private static string? ButterflyUiSlot(string picture)
+        {
+            if (!picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            switch (picture.Substring(ButterflyPrefix.Length))
+            {
+                case "header": return "ui.minigame.butterfly.header";
+                case "back":
+                case "info": return "ui.minigame.butterfly.button";
+                case "chest":
+                case "final": return "ui.minigame.butterfly.chest";
+                case "track":
+                case "fill": return "ui.minigame.butterfly.bar";
+                case "pill": return "ui.minigame.butterfly.pill";
+                case "stock": return "ui.minigame.butterfly.stock";
+                case "tray": return "ui.minigame.butterfly.tray";
+                default: return null;
+            }
+        }
+
         /// <summary>
         /// Rooftop Romance's pictures (the owner's of 2026-12-18, prepared by <c>tools/rooftop-romance/prepare_rooftop.py</c>), in the
         /// Decor folder: the terrace by day and by night (opaque JPEGs, the scene's whole 862 x 1825), the seventeen objects of its
@@ -516,6 +572,12 @@ namespace Bloomlings.Client.UI.Design
             LuckyTwigJoy => "ui.minigame.lucky.twig",
             LuckyTwigSad => "ui.minigame.lucky.twig",
             LuckyBubble => "ui.home.bubble.lucky",
+            ButterflyBackground => "ui.minigame.butterfly.ground",
+            ButterflyBubble => "ui.home.bubble.butterfly",
+            _ when picture.StartsWith(ButterflyPrefix + "net-", System.StringComparison.Ordinal) => "ui.minigame.butterfly.net",
+            _ when picture.StartsWith(ButterflyPrefix + "bee-", System.StringComparison.Ordinal) => "ui.minigame.butterfly.bee",
+            _ when ButterflyUiSlot(picture) is string slot => slot,
+            _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
             RooftopDay => "ui.minigame.rooftop.ground",
             RooftopNight => "ui.minigame.rooftop.ground",
             RooftopBubble => "ui.home.bubble.rooftop",

@@ -235,8 +235,8 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void AWin_GivesHearts_TheSeventhToken()
         {
-            Assert.That(MiniGameTokens.Prototype.Last(), Is.EqualTo(MiniGameToken.Heart));
-            Assert.That(MiniGameTokens.Prototype.Count, Is.EqualTo(7));
+            Assert.That(MiniGameTokens.Prototype[6], Is.EqualTo(MiniGameToken.Heart));
+            Assert.That(MiniGameTokens.Prototype.Count(token => token == MiniGameToken.Heart), Is.EqualTo(1));
         }
     }
 }

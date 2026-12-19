@@ -419,6 +419,28 @@ picture is left out; the plum backdrop stands in for the scene.
 The glove, the heart and the chests came the same day after the first look; while one is missing, a drawn glove, a drawn
 heart and Heart Week's chests stand in. The title is drawn until the owner sends a logo.
 
+## Q. Butterfly Catch (the owner's demo and pictures of 2026-12-19)
+
+Butterfly Catch's page (catalogue game 16 B, the shaped nets; plan `product/plans/minigames-playtest-02-2026-12-18.md` §3; the
+owner's Butterfly_Catch.zip with his README and shapes.json, and his brief of the flight A+), in the Decor folder
+`client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.Butterfly*`; the kit's `ButterflyCatchLook` lays the
+page out, the playtest's `ButterflyCatchScreen` draws it). The originals stay in `tools/butterfly-catch/source/` and the zip
+(source data, never APK assets); `python3 -I tools/butterfly-catch/prepare_butterfly.py <zip>` copies them (record
+`client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`). A missing picture is left out; the
+night's two tokens stand in for the field.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| Q1 | `butterfly-background.jpg` | 898 × 1751, JPEG | the night valley under the moon: the field, panned sideways between meadows | `ui.minigame.butterfly.ground` |
+| Q2 | `butterfly-body.png`, `butterfly-<colour>-left.png`, `-right.png` (6 colours) | 220 × 469; 256 × 384 each | the body and each colour's two wing pairs, hinged at the body: the flight A+ narrows each wing round its hinge as it flaps | `ui.minigame.butterfly.insect` |
+| Q3 | `butterfly-<colour>.png` (6) | 512 × 512 each | each colour whole, wings open: the explainer and the goal's icon | `ui.minigame.butterfly.insect` |
+| Q4 | `butterfly-bee-calm.png`, `-angry.png`, `-calm-body.png`, `-angry-body.png`, `-wing.png` | 512 × 512, 451 × 410, 282 × 440 | the bee calm and cross, whole and without wings, and its wing swung round its hinge | `ui.minigame.butterfly.bee` |
+| Q5 | `butterfly-net-<shape>.png`, `-<shape>-tool.png` (5 shapes), `butterfly-net-handle.png` | up to 640 × 640; 108 × 307 | each net's hoop seen from above (the aim and the throw) and on its handle (the tray), the handle | `ui.minigame.butterfly.net` |
+| Q6 | `butterfly-header.png`, `butterfly-back.png`, `butterfly-info.png` | 801 × 260, 184 × 186, 187 × 186 | the title's flowered plank, back and the explainer's i | `ui.minigame.butterfly.header`, `.button` |
+| Q7 | `butterfly-track.png`, `butterfly-fill.png`, `butterfly-chest.png`, `butterfly-final.png` | 720 × 70 each, 288 × 240, 340 × 300 | the bar's groove and fill, a meadow's chest and the crowned last one | `ui.minigame.butterfly.bar`, `.chest` |
+| Q8 | `butterfly-pill.png`, `butterfly-stock.png`, `butterfly-tray.png` | 1193 × 197, 364 × 270, 1230 × 270 | the goal's plaque, the nets left, the tray under the nets | `ui.minigame.butterfly.pill`, `.stock`, `.tray` |
+| Q9 | `bubble-butterfly.png` | 512 × 512 | two butterflies over a net: Home's Butterfly bubble | `ui.home.bubble.butterfly` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

@@ -26,6 +26,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Rooftop Romance: hearts, a step's price (the terrace's next improvement).</summary>
         Heart,
+
+        /// <summary>Butterfly Catch: a net a throw.</summary>
+        Net,
     }
 
     /// <summary>
@@ -44,7 +47,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _ => 1,
         };
 
-        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all seven since Rooftop Romance of 2026-12-18).</summary>
-        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart };
+        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all eight since Butterfly Catch of 2026-12-19).</summary>
+        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net };
     }
 }
