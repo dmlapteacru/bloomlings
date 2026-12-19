@@ -20,10 +20,10 @@ namespace Bloomlings.Client.Tests
 
         private static int FirstBee(ButterflyCatchGame game) => game.Insects.First(i => i.Bee).Id;
 
-        /// <summary>Catches every butterfly of the meadow one throw each.</summary>
+        /// <summary>Catches every butterfly of the meadow still free, one throw each.</summary>
         private static void CatchAll(ButterflyCatchGame game)
         {
-            foreach (int id in ButterflyIds(game))
+            foreach (int id in ButterflyIds(game).Where(id => !game.IsCaught(id)).ToArray())
             {
                 Assert.That(Throw(game, id).Result, Is.EqualTo(ButterflyThrowResult.Caught));
             }
@@ -60,6 +60,16 @@ namespace Bloomlings.Client.Tests
             }
         }
 
+        /// <summary>Whether an insect stands on one of the fallback grid's places (up to four columns over the flight's box).</summary>
+        private static bool OnGrid(ButterflyMeadow meadow, ButterflyInsect insect)
+        {
+            int n = meadow.Butterflies + meadow.Bees, columns = Math.Min(n, 4), rows = (n + columns - 1) / columns;
+            float width = ButterflyField.FlightRight - ButterflyField.FlightLeft, height = ButterflyField.FlightBottom - ButterflyField.FlightTop;
+            bool column = Enumerable.Range(0, columns).Any(c => Math.Abs(insect.X - (columns == 1 ? ButterflyField.FlightLeft + (width / 2f) : ButterflyField.FlightLeft + (width * c / (columns - 1)))) < 0.01f);
+            bool row = Enumerable.Range(0, rows).Any(r => Math.Abs(insect.Y - (rows == 1 ? ButterflyField.FlightTop + (height / 2f) : ButterflyField.FlightTop + (height * r / (rows - 1)))) < 0.01f);
+            return column && row;
+        }
+
         [Test]
         public void TheMeadows_HoldFourSixAndEightButterflies_WithOneTwoAndThreeBees()
         {
@@ -83,6 +93,25 @@ namespace Bloomlings.Client.Tests
             Assert.Throws<ArgumentNullException>(() => new ButterflyMeadow(1, 0, 1u, null!));
             Assert.That(new ButterflyMeadow(12, 4, 1u, Coins(1)).Insects, Is.EqualTo(16));
             Assert.Throws<ArgumentException>(() => new ButterflyCatchGame(Array.Empty<ButterflyMeadow>()));
+            Assert.Throws<ArgumentException>(() => new ButterflyCatchGame(new[] { new ButterflyMeadow(1, 0, 1u, Coins(1)), null! }), "no meadow missing");
+        }
+
+        [Test]
+        public void TheGame_CopiesACallersMeadows()
+        {
+            var first = new ButterflyMeadow(1, 0, 1u, Coins(1));
+            var second = new ButterflyMeadow(2, 1, 2u, Coins(2));
+            var meadows = new List<ButterflyMeadow> { first, second };
+            var game = new ButterflyCatchGame(meadows);
+            meadows[1] = new ButterflyMeadow(9, 4, 3u, Coins(3));
+            meadows.Add(new ButterflyMeadow(1, 0, 4u, Coins(4)));
+
+            Assert.That(game.Meadows, Is.EqualTo(new[] { first, second }), "a later change to the list changes nothing");
+            CatchAll(game);
+            Assert.That(game.NextMeadow(), Is.True);
+            Assert.That((game.Meadow, game.Current, game.Insects.Count), Is.EqualTo((1, second, 3)));
+            CatchAll(game);
+            Assert.That((game.AllDone, game.NextMeadow()), Is.EqualTo((true, false)));
         }
 
         [Test]
@@ -105,7 +134,10 @@ namespace Bloomlings.Client.Tests
 
             foreach (ButterflyMeadow meadow in ButterflyMeadows.All)
             {
-                Assert.That(ButterflyCatchGame.Layout(meadow).Select(i => (i.X, i.Y)), Is.Not.EqualTo(ButterflyCatchGame.Layout(meadow, 0).Select(i => (i.X, i.Y))), "scattered, not the fallback grid");
+                ButterflyInsect[] laid = ButterflyCatchGame.Lay(meadow, ButterflyCatchGame.LayoutTries, out bool scattered);
+                Assert.That(scattered, Is.True, "the real meadows are scattered, never the fallback grid");
+                Assert.That(laid.Select(i => (i.X, i.Y, i.Seed)), Is.EqualTo(ButterflyCatchGame.Layout(meadow).Select(i => (i.X, i.Y, i.Seed))), "Layout is that scatter");
+                Assert.That(laid.All(i => OnGrid(meadow, i)), Is.False, "not every insect on the grid's places");
             }
 
             IReadOnlyList<ButterflyInsect> a = ButterflyCatchGame.Layout(new ButterflyMeadow(8, 3, 37u, Coins(1)));
@@ -117,13 +149,65 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ALayoutWithoutRoom_FallsBackToASpacedGrid()
         {
-            foreach ((int butterflies, int bees) in new[] { (1, 0), (2, 0), (3, 1), (6, 2), (8, 3), (12, 4) })
+            foreach ((int butterflies, int bees) in new[] { (1, 0), (2, 0), (3, 1), (5, 0), (6, 2), (8, 3), (12, 4) })
             {
                 var meadow = new ButterflyMeadow(butterflies, bees, 99u, Coins(1));
-                IReadOnlyList<ButterflyInsect> grid = ButterflyCatchGame.Layout(meadow, 0);
+                ButterflyInsect[] grid = ButterflyCatchGame.Lay(meadow, 0, out bool scattered);
+                Assert.That(scattered, Is.False, "no try, the grid");
                 AssertLaidOut(meadow, grid);
-                Assert.That(ButterflyCatchGame.Layout(meadow, 0).Select(i => (i.X, i.Y)), Is.EqualTo(grid.Select(i => (i.X, i.Y))), "the grid is deterministic too");
+                Assert.That(grid.All(i => OnGrid(meadow, i)), Is.True, "every insect on a grid's place");
+                Assert.That(grid.Select(i => (i.X, i.Y)).Distinct().Count(), Is.EqualTo(grid.Length), "each its own place");
+                Assert.That(ButterflyCatchGame.Lay(meadow, 0, out _).Select(i => (i.X, i.Y)), Is.EqualTo(grid.Select(i => (i.X, i.Y))), "the grid is deterministic too");
             }
+        }
+
+        [Test]
+        public void ALayout_IsPinned_SoThePreviewFramesKeepTheirMeadows()
+        {
+            // The layout's numbers (the xorshift, its mixes, the order the state is drawn in) are part of the game: the first
+            // meadow and a full 12 + 4 one, as (x, y, colour, seed); a bee's colour is the default.
+            AssertPinned(ButterflyMeadows.All[0], new[]
+            {
+                (204f, 513f, ButterflyColor.Green, 37280277u),
+                (629f, 1277f, ButterflyColor.Blue, 916776317u),
+                (591f, 982f, ButterflyColor.Gold, 4237392931u),
+                (151f, 1138f, ButterflyColor.Orange, 2484105553u),
+                (324f, 1216f, ButterflyColor.Orange, 2201074741u),
+            });
+            AssertPinned(new ButterflyMeadow(12, 4, 7u, Coins(1)), new[]
+            {
+                (473f, 1068f, ButterflyColor.Orange, 794113839u),
+                (499f, 570f, ButterflyColor.Pink, 936987538u),
+                (330f, 894f, ButterflyColor.Green, 1858727777u),
+                (353f, 528f, ButterflyColor.Blue, 1913445066u),
+                (296f, 1072f, ButterflyColor.Violet, 518935079u),
+                (171f, 667f, ButterflyColor.Gold, 4151147154u),
+                (566f, 1275f, ButterflyColor.Orange, 403245406u),
+                (656f, 1087f, ButterflyColor.Pink, 2694861043u),
+                (281f, 1288f, ButterflyColor.Green, 2335473836u),
+                (593f, 714f, ButterflyColor.Blue, 1267290136u),
+                (789f, 541f, ButterflyColor.Violet, 1486751612u),
+                (728f, 1231f, ButterflyColor.Gold, 995469791u),
+                (465f, 414f, ButterflyColor.Orange, 3446863603u),
+                (349f, 725f, ButterflyColor.Orange, 4007159731u),
+                (127f, 1305f, ButterflyColor.Orange, 3150918482u),
+                (133f, 1065f, ButterflyColor.Orange, 2766652189u),
+            });
+        }
+
+        private static void AssertPinned(ButterflyMeadow meadow, (float X, float Y, ButterflyColor Color, uint Seed)[] pinned)
+        {
+            ButterflyCatchGame.Lay(meadow, ButterflyCatchGame.LayoutTries, out bool scattered);
+            Assert.That(scattered, Is.True);
+            Assert.That(ButterflyCatchGame.Layout(meadow).Select(i => (i.X, i.Y, i.Color, i.Seed)), Is.EqualTo(pinned));
+        }
+
+        [Test]
+        public void Layout_StaysAPlainMethodGroup()
+        {
+            // Compiles only while Layout has no overload that Select's indexed form would match too.
+            IReadOnlyList<ButterflyInsect>[] layouts = ButterflyMeadows.All.Select(ButterflyCatchGame.Layout).ToArray();
+            Assert.That(layouts.Select(l => l.Count), Is.EqualTo(new[] { 5, 8, 11 }));
         }
 
         [Test]
@@ -307,16 +391,41 @@ namespace Bloomlings.Client.Tests
         {
             var game = new ButterflyCatchGame();
             CatchAll(game);
-            Throw(game);
-            game.NextMeadow();
+            Assert.That(game.NextMeadow(), Is.True);
             Throw(game, 0, 1);
-            Assert.That((game.Meadow, game.BonusCoins), Is.EqualTo((1, 10)));
+            Assert.That((game.Meadow, game.BonusCoins, game.Caught), Is.EqualTo((1, 10, 2)));
             int nets = game.Nets;
 
             game.Restart();
-            Assert.That((game.Meadow, game.Caught, game.Thrown, game.Net, game.BonusCoins, game.Nets), Is.EqualTo((0, 0, 0, NetShape.Oval, 0, nets)));
-            Assert.That(game.Insects.Select(i => (i.X, i.Y)), Is.EqualTo(ButterflyCatchGame.Layout(ButterflyMeadows.All[0]).Select(i => (i.X, i.Y))));
-            Assert.That((game.IsCaught(0), game.MeadowDone, game.CanThrow), Is.EqualTo((false, false, true)));
+            AssertRestarted(game, nets);
+        }
+
+        [Test]
+        public void Restart_AfterTheLastMeadow_PlaysAgain()
+        {
+            var game = new ButterflyCatchGame();
+            game.AddNets(20);
+            CatchAll(game);
+            Assert.That(game.NextMeadow(), Is.True);
+            CatchAll(game);
+            Assert.That(game.NextMeadow(), Is.True);
+            Assert.That(Throw(game, 0, 1).Bonus, Is.EqualTo(ButterflyCatchGame.BonusPerExtra));
+            CatchAll(game);
+            Assert.That((game.AllDone, game.CanThrow, game.Meadow), Is.EqualTo((true, false, 2)));
+            int nets = game.Nets;
+
+            game.Restart();
+            AssertRestarted(game, nets);
+            Assert.That(game.AllDone, Is.False);
+            Assert.That(Throw(game, 0).Result, Is.EqualTo(ButterflyThrowResult.Caught), "playable again");
+        }
+
+        private static void AssertRestarted(ButterflyCatchGame game, int nets)
+        {
+            Assert.That((game.Meadow, game.Current, game.Caught, game.Thrown, game.Net, game.BonusCoins, game.Nets), Is.EqualTo((0, ButterflyMeadows.All[0], 0, 0, NetShape.Oval, 0, nets)), "the nets stay");
+            Assert.That(game.Insects.Select(i => (i.X, i.Y, i.Seed)), Is.EqualTo(ButterflyCatchGame.Layout(ButterflyMeadows.All[0]).Select(i => (i.X, i.Y, i.Seed))));
+            Assert.That(game.Insects.Select(i => i.Id).Any(game.IsCaught), Is.False, "no catch left over");
+            Assert.That((game.ButterfliesLeft, game.MeadowDone, game.CanThrow), Is.EqualTo((4, false, true)));
         }
 
         [Test]

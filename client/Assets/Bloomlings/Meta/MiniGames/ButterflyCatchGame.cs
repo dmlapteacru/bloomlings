@@ -163,16 +163,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         private bool[] _caught = Array.Empty<bool>();
         private bool[] _seen = Array.Empty<bool>();
 
+        /// <summary>
+        /// A game over <paramref name="meadows"/> (null for <see cref="ButterflyMeadows.All"/>). A caller's list is copied, so
+        /// changing it later changes nothing here; it needs a meadow and none of them missing.
+        /// </summary>
         public ButterflyCatchGame(IReadOnlyList<ButterflyMeadow>? meadows = null)
         {
-            _meadows = meadows ?? ButterflyMeadows.All;
-            if (_meadows.Count == 0)
-            {
-                throw new ArgumentException("A butterfly game needs a meadow.", nameof(meadows));
-            }
-
+            _meadows = meadows == null ? ButterflyMeadows.All : Copy(meadows);
             Nets = StartNets;
-            Begin();
+            Begin(0);
         }
 
         public IReadOnlyList<ButterflyMeadow> Meadows => _meadows;
@@ -300,8 +299,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// After the passage: the next meadow's layout, its catches cleared, at no cost (the nets and the queue's place go on).
-        /// False, changing nothing, while the meadow on still has a butterfly to catch or when there is no next meadow
-        /// (<see cref="AllDone"/>).
+        /// False, changing nothing, when there is no next meadow (<see cref="AllDone"/>) and also while the meadow on still has a
+        /// butterfly to catch, so no meadow is ever skipped (as <c>LuckyMushroomsGame.Next</c> waits for its glade's end). A page
+        /// calls it once <see cref="MeadowDone"/> holds and tells the end by <see cref="AllDone"/>, not by this result.
         /// </summary>
         public bool NextMeadow()
         {
@@ -310,8 +310,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return false;
             }
 
-            Meadow++;
-            Begin();
+            Begin(Meadow + 1);
             return true;
         }
 
@@ -333,10 +332,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Plays again from the first meadow, as the demo's reset: the queue from its start, no bonus yet; the nets in stock stay.</summary>
         public void Restart()
         {
-            Meadow = 0;
+            Begin(0);
             Thrown = 0;
             BonusCoins = 0;
-            Begin();
         }
 
         /// <summary>
@@ -347,16 +345,18 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// butterflies' colours are the six shuffled and dealt in turn, so none repeats while there are fewer than seven and
         /// the counts differ by one at most; each insect has its own seed, mixed from the meadow's and its id.
         /// </summary>
-        public static IReadOnlyList<ButterflyInsect> Layout(ButterflyMeadow meadow) => Layout(meadow, LayoutTries);
-
-        /// <summary>A meadow's insects as <see cref="Layout(ButterflyMeadow)"/>, with <paramref name="tries"/> random places an insect (0 lays out the grid).</summary>
-        public static IReadOnlyList<ButterflyInsect> Layout(ButterflyMeadow meadow, int tries) => Lay(meadow, tries);
+        public static IReadOnlyList<ButterflyInsect> Layout(ButterflyMeadow meadow) => Lay(meadow, LayoutTries, out _);
 
         /// <summary>The butterflies' colours (<see cref="ButterflyColor"/>).</summary>
         private const int Colors = 6;
 
-        /// <summary>The layout itself, as an array the game keeps.</summary>
-        private static ButterflyInsect[] Lay(ButterflyMeadow meadow, int tries)
+        /// <summary>
+        /// The layout itself, as an array the game keeps, with <paramref name="tries"/> random places an insect (0 lays out the
+        /// grid at once); <paramref name="scattered"/> tells whether every insect found its random place (false: the grid).
+        /// Named apart from <see cref="Layout(ButterflyMeadow)"/> so that one stays a plain method group (a second
+        /// <c>Layout(meadow, int)</c> would match <c>Select</c>'s indexed overload too).
+        /// </summary>
+        internal static ButterflyInsect[] Lay(ButterflyMeadow meadow, int tries, out bool scattered)
         {
             if (meadow == null)
             {
@@ -385,7 +385,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             var xs = new float[n];
             var ys = new float[n];
-            if (!Scatter(xs, ys, ref state, tries))
+            scattered = Scatter(xs, ys, ref state, tries);
+            if (!scattered)
             {
                 Grid(xs, ys, ref state);
             }
@@ -509,11 +510,31 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
         }
 
-        private void Begin()
+        /// <summary>A caller's meadows copied, every one there (a missing one would only fail later, half way into a meadow change).</summary>
+        private static ButterflyMeadow[] Copy(IReadOnlyList<ButterflyMeadow> meadows)
         {
-            _insects = Lay(Current, LayoutTries);
-            _caught = new bool[_insects.Length];
-            _seen = new bool[_insects.Length];
+            if (meadows.Count == 0)
+            {
+                throw new ArgumentException("A butterfly game needs a meadow.", nameof(meadows));
+            }
+
+            var copy = new ButterflyMeadow[meadows.Count];
+            for (int i = 0; i < copy.Length; i++)
+            {
+                copy[i] = meadows[i] ?? throw new ArgumentException("Meadow " + i + " is missing.", nameof(meadows));
+            }
+
+            return copy;
+        }
+
+        /// <summary>Puts meadow <paramref name="meadow"/> on, its catches cleared: laid out first, so a failure leaves the game as it was.</summary>
+        private void Begin(int meadow)
+        {
+            ButterflyInsect[] insects = Lay(_meadows[meadow], LayoutTries, out _);
+            Meadow = meadow;
+            _insects = insects;
+            _caught = new bool[insects.Length];
+            _seen = new bool[insects.Length];
             Caught = 0;
         }
     }
