@@ -229,6 +229,25 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba FlowerPopShadow = Rgba.FromHex("#0A092E");
             public static readonly Rgba FlowerPopRipple = Rgba.FromHex("#D8FFF6");
             public static readonly Rgba FlowerPopVeil = Rgba.FromHex("#021122");
+            /// Treasure Trail (the owner's pack "V5 Light" of 2026-12-19): the sea's and the night's stand-ins while his pictures load,
+            /// the board's soft shadows, the warm light behind a chest and over the current island on the map, a fork's glow, the
+            /// fog's stand-in, the wood's and the die's stand-ins, the dark brown of the map's dashed route (his demo's #703315) and
+            /// its letters, the board's shade under the map, and the parchment's stand-in.
+            /// </summary>
+            public static readonly Rgba TreasureSeaTop = Rgba.FromHex("#5FD3F0");
+            public static readonly Rgba TreasureSeaBottom = Rgba.FromHex("#0E8FC0");
+            public static readonly Rgba TreasureNightTop = Rgba.FromHex("#2B2F86");
+            public static readonly Rgba TreasureNightBottom = Rgba.FromHex("#0F1A55");
+            public static readonly Rgba TreasureShadow = Rgba.FromHex("#00374B");
+            public static readonly Rgba TreasureLight = Rgba.FromHex("#FFE88D");
+            public static readonly Rgba TreasureChoice = Rgba.FromHex("#FFF27A");
+            public static readonly Rgba TreasureFog = Rgba.FromHex("#E9F7FB");
+            public static readonly Rgba TreasureWood = Rgba.FromHex("#C98A4B");
+            public static readonly Rgba TreasureDie = Rgba.FromHex("#E8D9F7");
+            public static readonly Rgba TreasureRoute = Rgba.FromHex("#703315");
+            public static readonly Rgba TreasureInk = Rgba.FromHex("#542208");
+            public static readonly Rgba TreasureShade = Rgba.FromHex("#020E1F");
+            public static readonly Rgba TreasureParchment = Rgba.FromHex("#F3D9A2");
 
             /// <summary>
             /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
@@ -917,6 +936,20 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.flowerpop.shadow"] = FlowerPopShadow,
                 ["minigame.flowerpop.ripple"] = FlowerPopRipple,
                 ["minigame.flowerpop.veil"] = FlowerPopVeil,
+                ["minigame.treasure.sea_top"] = TreasureSeaTop,
+                ["minigame.treasure.sea_bottom"] = TreasureSeaBottom,
+                ["minigame.treasure.night_top"] = TreasureNightTop,
+                ["minigame.treasure.night_bottom"] = TreasureNightBottom,
+                ["minigame.treasure.shadow"] = TreasureShadow,
+                ["minigame.treasure.light"] = TreasureLight,
+                ["minigame.treasure.choice"] = TreasureChoice,
+                ["minigame.treasure.fog"] = TreasureFog,
+                ["minigame.treasure.wood"] = TreasureWood,
+                ["minigame.treasure.die"] = TreasureDie,
+                ["minigame.treasure.route"] = TreasureRoute,
+                ["minigame.treasure.ink"] = TreasureInk,
+                ["minigame.treasure.shade"] = TreasureShade,
+                ["minigame.treasure.parchment"] = TreasureParchment,
                 ["ui.team.sprig"] = TeamSprig,
                 ["ui.team.sprig_pale"] = TeamSprigPale,
                 ["ui.team.bloom"] = TeamBloom,

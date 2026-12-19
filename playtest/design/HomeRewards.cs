@@ -57,6 +57,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Heart => "minigame:rooftop",
             MiniGameToken.Net => "minigame:butterfly",
             MiniGameToken.Can => "minigame:flowerpop",
+            MiniGameToken.Die => "minigame:treasure",
             _ => "minigame:droplet",
         };
 
@@ -88,6 +89,8 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Can:
                     app.FlowerPop.AddCans(count);
+                case MiniGameToken.Die:
+                    app.Treasure.AddDice(count);
                     break;
                 default:
                     app.Droplet.Game.AddDrops(count);
@@ -250,6 +253,8 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Can:
                     Picture(p, FlowerPopScreen.Art("can"), box, C.FlowerPopFoam);
+                case MiniGameToken.Die:
+                    Picture(p, TreasureTrailScreen.Die, box, C.TreasureDie);
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

@@ -837,3 +837,25 @@ minigame.flowerpop.explain.bar,"Clear every pond|to reach the ^chests^"
 minigame.flowerpop.explain.pick,"*Tap* a flower to see its rays,|tap it *again* to water it"
 minigame.flowerpop.explain.reach,"The *number* is how far its rays fly:|they set off every flower they meet"
 minigame.flowerpop.explain.can,"One *can* waters the whole chain;|win levels for more"
+minigame.treasure.title,Treasure Trail
+minigame.treasure.bubble,Treasure
+minigame.treasure.roll,Roll
+minigame.treasure.region.bay,Tropical Bay
+minigame.treasure.region.cove,Pirate Cove
+minigame.treasure.region.moon,Moonlight Sea
+minigame.treasure.choose,Choose your path!
+minigame.treasure.empty,"No dice left: win levels to get more"
+minigame.treasure.chest_title,Treasure chest!
+minigame.treasure.final_title,Treasure found!
+minigame.treasure.claim,Claim
+minigame.treasure.map,Treasure Map
+minigame.treasure.progress,{0} / {1}
+minigame.treasure.plus,+{0}
+minigame.treasure.tip,{0} steps to go
+minigame.treasure.tip_one,1 step to go
+minigame.treasure.tip_done,Received
+minigame.treasure.explain.roll,"One *die* a Roll:|Twig hops ^1 to 4^ cells"
+minigame.treasure.explain.path,"A cell pays only|where Twig *stops*"
+minigame.treasure.explain.fork,"At a *fork*: left gives ^coins^,|right gives *boosters*"
+minigame.treasure.explain.chest,"Every region ends|at a ^chest^"
+minigame.treasure.explain.map,"The *map* shows|the whole expedition"

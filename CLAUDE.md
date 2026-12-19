@@ -1005,6 +1005,46 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   turning at the wave's middle; no Next button); out of water his plaque in the middle; the last stage's wave stops in the
   middle for the end (the royal chest with its reward, Play again); its (i) the explainer. `FlowerPopLookTests`; preview frames
   690–699, `--flowerpop-motion`. Unity is not ported.
+- Treasure Trail · Pirate Adventure, a mini-game (the owner's pack "V5 Light" of 2026-12-19: his README, his brief
+  TreasureTrail_Agent.md written for a Unity agent, Config/expedition.json and layout.json, Scenes.png, his motion demo
+  Preview.html with Rotation.html, and 36 pictures; kept in `tools/treasure-trail/source/`; his word with it: "use our navigation
+  buttons", and his README's "the demo's buttons and icons are for the demonstration only, take the shared Bloomlings resources"):
+  Home's treasure bubble at the right under Rooftop Romance (`ui.home.bubble.treasure`, his HomeArt as `Decor/bubble-treasure.png`,
+  the run's time left on it) opens `TreasureTrailScreen` (`Overlay.MiniGameTreasure`). Its rules are the engine-free
+  `Meta/MiniGames/TreasureTrailGame.cs` (`TreasureTrailGameTests`) over the config written by
+  `tools/treasure-trail/prepare_treasure.py` into `TreasureTrailConfig.cs` (and layout.json into the kit's `TreasureTrailLayout.cs`;
+  never edit them by hand): one expedition of three regions (`TreasureExpedition`: the chests at the sums of the steps, no fixed
+  20 / 40 / 60; a rotation moves only a region's look, Small → Medium → Grand stay by position, `Orders`); a Roll spends a die and
+  throws 1–4, equally likely, from the run's seed and the roll's number (`Value`, SplitMix64), written before the first hop; Twig
+  hops cell by cell (`Hop`), a cell paying only where he stops (once, `Earned`, its dice into the stock at once); he stops at
+  every region's chest, whose Claim pays it, the roll's rest going on with no new die but at the last chest, where it is lost and
+  the expedition ends; at a fork (8, 24, 36, 49) the choice opens before the next hop (on the fork itself at once): left coins,
+  right boosters, two cells each, then the merge, the other branch closed for the run; three dice to start, ten on a tap on none
+  (the prototype's test), a win's tokens giving dice (`MiniGameToken.Die`, the ninth), none once over. The run lives in the data
+  folder (`treasure-trail.txt`, written whole with a `.bak`, as Rooftop Romance's; `TreasureTrailSession`): the position, the
+  dice, the branches, the chests, a roll in hand and its phase, restored on reopening (the hops go on, a choice or a Claim waits);
+  every prize is credited once through the engine-free `EventRewards` under `treasure/<player>/<run>/<cell|fork|chest>/<step>/<branch>`
+  (one not written yet tried again on the next open; a server economy pays none, shown only). Its window is 72 h from the first
+  open (a new launch, `NewRun`, a new run id and a clean state, once it is over with no roll in hand, and on the dev row's new
+  profile); after the final's Claim the page goes Home and the bubble is gone until the next launch. The page (the kit's
+  `TreasureTrailLook`) is his Light board: his sea and shore in one transform covering the screen (the camera fixed), the next
+  region's sea cross-fading in over 1.4 s after a chest with its title on the cream pill, his ship bobbing ±2 and rolling ±1.5°
+  over 5.6 s in Bay and Cove; the path by the brief's projection (`Point`: y = 650 − 490 (1 − (1 − k)^2.1) ahead, 650 − 105 d behind,
+  the width min(189, 150 − 10.9 d), his offsets alternating between regions), his platforms and bridges far to near, a fork's two
+  branches side by side, the next six prizes (the game's coin with its amount, his die, the game's booster icons) and his unknown
+  sign beyond, his fog by the distance to the chest, his reward island growing into view; Twig's four poses, a hop of 0.59 s in an
+  arc with a crouch and a landing squash, beside the chest at a region's end; the game's header (the blue info button opening the
+  explainer, his logo, the red round close) and the time left under it; at the bottom his scroll in the game's glossy round
+  button, Roll on the game's green pill with his die (his face of the throw spinning in its place while a roll runs) and the dice
+  left on the cream pill; a stop's prize rising over Twig; a fork lit with the album's green arrows and "Choose your path!"; a chest
+  hops, opens, its prizes fly out, then the game's orange popup with Claim; the final hides the controls and the timer, bursts the
+  game's sparkles, plays Twig's joy, then "Treasure found!" with Claim. The map (the brief's §4): his parchment unfolding from the
+  scroll in 0.25 s over the shaded board, the route dashed along his cubic curves split by arc length (10 drawn, 8 left, 5 wide,
+  round ends, `TreasureTrailLook.Dashes`), each region's mini with its label and chest, the game's check on an opened one, his
+  cross on the last, his marker's tip on the current segment at (step − start) / length, "Treasure Map", the red close and
+  "current / total"; a tap on a chest shows its contents in the game's soft tooltip (no Claim, nothing credited); back closes the
+  preview, then the map, then the page. Tokens `minigame.treasure.*`; `TreasureTrailLookTests`; preview frames 710–729,
+  `--treasure-motion` (a play's video). Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

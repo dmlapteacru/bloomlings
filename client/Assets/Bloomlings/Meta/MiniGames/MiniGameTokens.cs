@@ -32,6 +32,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Flower Pop: a watering can a watering (its whole chain).</summary>
         Can,
+        /// <summary>Treasure Trail: a die a roll (none once the expedition is over).</summary>
+        Die,
     }
 
     /// <summary>
@@ -50,7 +52,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _ => 1,
         };
 
-        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all nine since Flower Pop of 2026-12-19).</summary>
-        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can };
+        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all ten since Flower Pop and Treasure Trail of 2026-12-19).</summary>
+        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die };
     }
 }

@@ -768,6 +768,15 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:rooftop", PlaytestText.T("minigame.rooftop.bubble"), OwnerPictures.RooftopBubble, "ui.home.bubble.rooftop",
                 app.OpenRooftop, false, true, right++, OfferCatalog.TimeLeft(HeartWeekLook.EndsAt(app.LocalNow) - app.LocalNow)));
 
+            // Treasure Trail (the owner's pack "V5 Light" of 2026-12-19): at the right under Rooftop Romance, his Twig the pirate by
+            // an open chest, the run's time left on it; hidden once the expedition is over, until the next launch.
+            app.Treasure.Ensure(app.LocalNow);
+            if (app.Treasure.ShowsBubble)
+            {
+                list.Add(new Bubble("minigame:treasure", PlaytestText.T("minigame.treasure.bubble"), OwnerPictures.TreasureBubble, "ui.home.bubble.treasure",
+                    app.OpenTreasure, false, true, right++, app.Treasure.TimerText(app.LocalNow)));
+            }
+
             // Home's team (the owner's mockup of 2026-12-17: "a button on the screen at the bottom right over the menu, a brush, in a
             // bubble"): the Looks bubble at the right column's bottom opens "My Glade", calling (hopping) until it was opened once
             // (the mockup's first-time tip); the menu's Wardrobe place stays as it is. It is added last, at the bottom row.

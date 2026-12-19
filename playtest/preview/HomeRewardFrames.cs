@@ -116,24 +116,25 @@ namespace Bloomlings.Playtest.Preview
                 Expect(HomeRewards.PlayScale(app) > 1f, "Play popping");
             });
 
-            yield return new Fixture(582, "reward-fan", "Home 2.05 s in: the bar's token landed in the bar's picture with a burst (the bar's fill running to its new count), the mini-games' eight tokens fanned out over Play with their +1", (p, data) =>
+            yield return new Fixture(582, "reward-fan", "Home 0.2 s after the last token popped out (2.19 s in with nine): the bar's token landed in the bar's picture with a burst (the bar's fill running to its new count), every mini-game's token fanned out over Play with its +1", (p, data) =>
             {
-                DesignApp app = HomeAt(p, data, 31, DifficultyClass.Normal, 2.05f);
+                // Timed by the tokens' count (each new mini-game's token pops out 0.08 s later), before the first one takes off.
+                DesignApp app = HomeAt(p, data, 31, DifficultyClass.Normal, HomeRewardFlight.PopAt(MiniGameTokens.Prototype.Count - 1) + 0.2f);
                 Expect(p.Texts.Count(t => t.Text == "+1") == MiniGameTokens.Prototype.Count, "every token hovering, each with its +1");
                 Expect(p.DrawnSprites.Contains(PainterBase.DecorPrefix + OwnerPictures.GardenShovel) || !p.HasSprite(PainterBase.DecorPrefix + OwnerPictures.GardenShovel), "the owner's shovel among them");
             });
 
-            yield return new Fixture(583, "reward-flight", "Home 3.19 s in: the acorn and the shovel landed in the slingshot's and the garden's bubbles (each popping in a burst, a \"+1\" pill beside it), the nectar, the drop, the leaf, the basket, the heart and the net still flying in their arcs", (p, data) =>
+            yield return new Fixture(583, "reward-flight", "Home between the second and the third landing (3.19 s in with eight, 3.27 s with nine): the acorn and the shovel landed in the slingshot's and the garden's bubbles (each popping in a burst, a \"+1\" pill beside it), the nectar, the drop, the leaf, the basket, the heart and the net still flying in their arcs", (p, data) =>
             {
-                DesignApp app = HomeAt(p, data, 31, DifficultyClass.Normal, 3.19f);
-                float t = HomeRewards.Time(app) ?? -1f;
                 int n = MiniGameTokens.Prototype.Count;
+                DesignApp app = HomeAt(p, data, 31, DifficultyClass.Normal, (HomeRewardFlight.LandAt(1, n) + HomeRewardFlight.LandAt(2, n)) / 2f);
+                float t = HomeRewards.Time(app) ?? -1f;
                 Expect(t > HomeRewardFlight.LandAt(1, n) && t < HomeRewardFlight.LandAt(2, n), "two landed, the others in flight");
                 Expect(HomeRewards.BubbleScale(app, "minigame:garden") > 1f, "the garden's bubble popping");
                 Expect(p.Texts.Count(x => x.Text == "+1") >= 2, "a +1 pill beside each of the two landed (the last ones to take off still fading theirs)");
             });
 
-            yield return new Fixture(584, "reward-landed", "Home 3.95 s after a Hard level: every token landed, \"+2\" beside each of the eight mini-games' bubbles, the bar filled to its new count", (p, data) =>
+            yield return new Fixture(584, "reward-landed", "Home 0.1 s after the last token landed after a Hard level (3.95 s with eight, 4.03 s with nine): every token landed, \"+2\" beside each mini-game's bubble, the bar filled to its new count", (p, data) =>
             {
                 string other = data + "-over";
                 if (Directory.Exists(other))
@@ -146,7 +147,7 @@ namespace Bloomlings.Playtest.Preview
                 p.Slots.Clear();
                 Run(over, p, Frame);
                 Expect(over.HomeReward == null && !p.Slots.Contains(HomeRewards.Slot), "the hand-out ends by itself");
-                DesignApp app = HomeAt(p, data, 35, DifficultyClass.Hard, 3.95f);
+                DesignApp app = HomeAt(p, data, 35, DifficultyClass.Hard, HomeRewardFlight.LandAt(MiniGameTokens.Prototype.Count - 1, MiniGameTokens.Prototype.Count) + 0.1f);
                 Expect(p.Texts.Count(t => t.Text == "+2") == MiniGameTokens.Prototype.Count, "+2 beside each bubble");
                 Expect(app.SlingshotPhysics.Game.Acorns == SlingshotPhysicsGame.StartAcorns + 2, "the slingshot got its two acorns");
             });

@@ -408,6 +408,50 @@ namespace Bloomlings.Client.UI.Design
         private static string? FlowerPopSlot(string picture)
         {
             if (!picture.StartsWith(FlowerPopPrefix, System.StringComparison.Ordinal))
+        // Treasure Trail (the owner's pack "Treasure Trail · Pirate Adventure V5 Light" of 2026-12-19,
+        // tools/treasure-trail/prepare_treasure.py): his art as he made it (the logo, the fog, the parchment and the shore resized to
+        // 1536 px, the seas as JPEGs); the buttons, the coin, the boosters, the check, the popups and the sparkles are the game's.
+
+        /// <summary>The prefix of every Treasure Trail picture but Home's bubble.</summary>
+        public const string TreasurePrefix = "treasure-";
+
+        /// <summary>His Home art (HomeArt.png: Twig the pirate by an open chest), on Home's bubble.</summary>
+        public const string TreasureBubble = "bubble-treasure";
+
+        public const string TreasureLogo = "treasure-logo", TreasureShore = "treasure-shore", TreasureShip = "treasure-ship", TreasurePlatform = "treasure-platform",
+            TreasureBridge = "treasure-bridge", TreasureDie = "treasure-die", TreasureFog = "treasure-fog", TreasureScroll = "treasure-scroll", TreasureUnknown = "treasure-unknown",
+            TreasureParchment = "treasure-map-parchment", TreasureMarker = "treasure-map-marker", TreasureCross = "treasure-map-cross";
+
+        /// <summary>A region's sea (an opaque JPEG, 887 × 1774): <c>treasure-sea-bay</c>, <c>-cove</c>, <c>-moon</c>; its file with <c>.jpg</c>.</summary>
+        public static string TreasureSea(string regionId) => TreasurePrefix + "sea-" + regionId.ToLowerInvariant();
+
+        public static string TreasureSeaFile(string regionId) => TreasureSea(regionId) + ".jpg";
+
+        /// <summary>A region's reward island on the board: <c>treasure-island-bay</c> …</summary>
+        public static string TreasureIsland(string regionId) => TreasurePrefix + "island-" + regionId.ToLowerInvariant();
+
+        /// <summary>A region's mini on the map: <c>treasure-map-bay</c> …</summary>
+        public static string TreasureMini(string regionId) => TreasurePrefix + "map-" + regionId.ToLowerInvariant();
+
+        /// <summary>A chest of a tier, closed or open: <c>treasure-chest-small-closed</c> …</summary>
+        public static string TreasureChest(Bloomlings.Client.Meta.MiniGames.TreasureChestTier tier, bool open) =>
+            TreasurePrefix + "chest-" + tier.ToString().ToLowerInvariant() + (open ? "-open" : "-closed");
+
+        /// <summary>The die's face 1–4 (the roll's result): <c>treasure-face-1</c> …</summary>
+        public static string TreasureFace(int face) => TreasurePrefix + "face-" + face.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>Twig's pose: <c>idle</c>, <c>wave</c>, <c>jump</c>, <c>joy</c>.</summary>
+        public static string TreasureTwig(string pose) => TreasurePrefix + "twig-" + pose;
+
+        /// <summary>The slot of a Treasure Trail picture, else null.</summary>
+        private static string? TreasureSlot(string picture)
+        {
+            if (picture == TreasureBubble)
+            {
+                return "ui.home.bubble.treasure";
+            }
+
+            if (!picture.StartsWith(TreasurePrefix, System.StringComparison.Ordinal))
             {
                 return null;
             }
@@ -435,6 +479,22 @@ namespace Bloomlings.Client.UI.Design
                 case "royal": return "ui.minigame.flowerpop.chest";
                 case "koi-a":
                 case "koi-b": return "ui.minigame.flowerpop.koi";
+            string rest = picture.Substring(TreasurePrefix.Length);
+            if (rest.StartsWith("sea-", System.StringComparison.Ordinal) || rest == "shore") return "ui.minigame.treasure.ground";
+            if (rest.StartsWith("island-", System.StringComparison.Ordinal)) return "ui.minigame.treasure.island";
+            if (rest.StartsWith("chest-", System.StringComparison.Ordinal)) return "ui.minigame.treasure.chest";
+            if (rest.StartsWith("map-", System.StringComparison.Ordinal)) return "ui.minigame.treasure.map";
+            if (rest.StartsWith("twig-", System.StringComparison.Ordinal)) return "ui.minigame.treasure.twig";
+            if (rest.StartsWith("face-", System.StringComparison.Ordinal) || rest == "die") return "ui.minigame.treasure.die";
+            switch (rest)
+            {
+                case "ship": return "ui.minigame.treasure.ship";
+                case "platform":
+                case "bridge": return "ui.minigame.treasure.path";
+                case "fog": return "ui.minigame.treasure.fog";
+                case "logo": return "ui.minigame.treasure.logo";
+                case "scroll": return "ui.minigame.treasure.scroll";
+                case "unknown": return "ui.minigame.treasure.prize";
                 default: return null;
             }
         }
@@ -641,6 +701,7 @@ namespace Bloomlings.Client.UI.Design
             ButterflyNetHandle => "ui.minigame.butterfly.net",
             _ when picture.StartsWith(ButterflyPrefix + "bee-", System.StringComparison.Ordinal) => "ui.minigame.butterfly.bee",
             _ when ButterflyUiSlot(picture) is string slot => slot,
+            _ when TreasureSlot(picture) is string treasure => treasure,
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
             FlowerPopBubble => "ui.home.bubble.flowerpop",
             _ when FlowerPopSlot(picture) is string slot => slot,

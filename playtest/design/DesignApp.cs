@@ -143,6 +143,10 @@ namespace Bloomlings.Playtest.Design
         /// watering can at a time, their rays popping the flowers they meet; opened from its Home bubble.
         /// </summary>
         MiniGameFlowerPop,
+        /// Treasure Trail (<see cref="TreasureTrailScreen"/>; the owner's pack "V5 Light" of 2026-12-19): Twig the pirate hops an
+        /// expedition of three regions a die at a time; opened from its Home bubble.
+        /// </summary>
+        MiniGameTreasure,
 
         /// <summary>
         /// Home's team editor, "My Glade" (<see cref="HomeTeamScreen"/>; the owner's mockup of 2026-12-17): everything leaves
@@ -298,6 +302,8 @@ namespace Bloomlings.Playtest.Design
             Team = new HomeTeamSession(dataFolder);
             Rooftop = new RooftopRomanceSession(dataFolder);
             FlowerPop = new FlowerPopSession(dataFolder);
+            Treasure = new TreasureTrailSession(dataFolder);
+            Treasure.Attach(this);
             Content = content;
             Rounds = rounds;
             Events = events ?? Array.Empty<EventPack>();
@@ -622,6 +628,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameRooftop)
             || IsOpen(Overlay.MiniGameButterfly)
             || IsOpen(Overlay.MiniGameFlowerPop)
+            || IsOpen(Overlay.MiniGameTreasure)
             || IsOpen(Overlay.HomeTeam)
             || IsOpen(Overlay.HeartWeek)
             || IsOpen(Overlay.Explainer)
@@ -645,7 +652,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1286,6 +1293,12 @@ namespace Bloomlings.Playtest.Design
                 return true;
             }
 
+            // Treasure Trail: back closes a chest's preview first, then the map, then the page.
+            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure && Treasure.Back())
+            {
+                return true;
+            }
+
             if (_overlays.Count > 0)
             {
                 CloseOverlay();
@@ -1372,6 +1385,7 @@ namespace Bloomlings.Playtest.Design
             if (_overlays.Count > 0)
             {
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameRooftop) Rooftop.Leave(Now, Sound);
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure) Treasure.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
                 {
@@ -1608,6 +1622,7 @@ namespace Bloomlings.Playtest.Design
                     case Overlay.MiniGameRooftop:
                     case Overlay.MiniGameButterfly:
                     case Overlay.MiniGameFlowerPop:
+                    case Overlay.MiniGameTreasure:
                     case Overlay.HeartWeek:
                         return true;
                 }
@@ -1633,6 +1648,11 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Opens Flower Pop's page from its Home bubble.</summary>
         public void OpenFlowerPop() => OpenOverlay(Overlay.MiniGameFlowerPop);
+        /// <summary>Treasure Trail (the owner's pack "V5 Light" of 2026-12-19): the expedition's run, kept in the data folder.</summary>
+        public TreasureTrailSession Treasure { get; }
+
+        /// <summary>Opens Treasure Trail's page from its Home bubble.</summary>
+        public void OpenTreasure() => OpenOverlay(Overlay.MiniGameTreasure);
 
         /// <summary>Home's team (the owner's mockup of 2026-12-17): who stands on Home in which skin, kept in the data folder.</summary>
         public HomeTeamSession Team { get; }
@@ -1975,6 +1995,7 @@ namespace Bloomlings.Playtest.Design
         {
             if (ServerClient != null) return;
             Meta = PlaytestMeta.ResetProfile(_dataFolder, _albumLevels, _album);
+            Treasure.NewRun(LocalNow);
             HomeToast("New profile");
         }
 
@@ -2122,7 +2143,7 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameButterfly && overlay != Overlay.MiniGameFlowerPop && overlay != Overlay.HomeTeam && !underExplainer) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameButterfly && overlay != Overlay.MiniGameFlowerPop && overlay != Overlay.MiniGameTreasure && overlay != Overlay.HomeTeam && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -2195,6 +2216,8 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameFlowerPop:
                         FlowerPopScreen.Draw(p, this, since);
+                    case Overlay.MiniGameTreasure:
+                        TreasureTrailScreen.Draw(p, this, since);
                         break;
                     case Overlay.HomeTeam:
                         HomeTeamScreen.Draw(p, this, since);
