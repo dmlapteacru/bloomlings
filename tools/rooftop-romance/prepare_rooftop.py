@@ -7,8 +7,9 @@ owner's assembly rules), scene.json (the 862 x 1825 scene: the 20 steps' names a
 box, flip, contact shadow and z), png/ (17 sprites with a 3 px transparent margin and the two full-scene backgrounds, day.png and
 night.png), Rooftop_Assembly.png (the owner's assembled scene, a reference to check against; never a game layer), and
 owner-hand.png, owner-heart.png, owner-chest.png and owner-grand-chest.png (his pointing glove, heart and two chests sent
-the same day after the first look), and finale.mp4 with Makeover_Finale.md (his finale of that night: the heroes' date on the
-done terrace, 10 s, 432 x 912 at 24 frames a second with its sound, and the finale's sequence). The zip's
+the same day after the first look), and finale.mp4 with Makeover_Finale.md (his finale: the heroes' date on the done terrace,
+10 s at 24 frames a second with its sound, and the finale's sequence; since his word of 2026-12-19 the take in 988 x 2092, "the
+480p one shows its blur on such a scene", replacing the first one of 432 x 912). The zip's
 two HTML demos and its start and final renders are not kept: they embed the same pictures. Here:
 
 1. each sprite is resized as a whole (Lanczos on premultiplied colour, its transparent margin kept in proportion, since the
@@ -19,11 +20,13 @@ two HTML demos and its start and final renders are not kept: they embed the same
    padded by 3 sigma, blurred, at half opacity in the tint; the page moves it down by r and scales it to each layer's box;
 4. Home's bubble is the owner's dinner for two, drawn from his layers at step 19 (the chairs, the table under its linen, the
    plates, the glasses, the bouquet, the candles and the gift), cut to its box;
-5. the finale's video (ffmpeg decodes finale.mp4) becomes its frames, lossy WebP FINALE_QUALITY at the video's own size
-   (playtest/herovideo/rooftop-finale-NNN.webp, drawn as the heroes' takes are, decoded on demand), its last frame the still with
-   the heroes (rooftop-finale-still.jpg: the chest's background after the video, or in its place when the video is skipped or
-   missing) and a blurred copy (rooftop-finale-blur.jpg, Gaussian sigma FINALE_BLUR; the page darkens it), and its sound the
-   audio track as it came (playtest/audio/rooftop-finale.m4a, the APK's asset, played from the video's first frame);
+5. the finale's video (ffmpeg decodes finale.mp4) becomes its frames, resized with Lanczos to FINALE_WIDTH px wide (the owner's
+   word of 2026-12-19: "make it smaller right away, so it looks fine without loss but weighs less") and saved as lossy WebP
+   FINALE_QUALITY (playtest/herovideo/rooftop-finale-NNN.webp, drawn as the heroes' takes are, decoded on demand), its last
+   frame the still with the heroes (rooftop-finale-still.jpg: the chest's background after the video, or in its place when the
+   video is skipped or missing) and a blurred copy (rooftop-finale-blur.jpg, Gaussian sigma FINALE_BLUR; the page darkens it),
+   both at the frames' size, and its sound the audio track as it came (playtest/audio/rooftop-finale.m4a, the APK's asset,
+   played from the video's first frame);
 6. RooftopScene.cs (the kit) is written from scene.json: the scene's size and every layer in z order with its picture, step,
    until, box, flip, shadow and its baked shadow's picture and padding, and the finale video's frames and rate.
 
@@ -63,10 +66,13 @@ BUBBLE_LAYERS = ['chair_12', 'chair_13', 'linen_15', 'roses_16', 'glass_17', 'gl
                  'plate_22', 'gift_23']
 BUBBLE_SCALE = 2.0
 BUBBLE_WIDTH = 512
-# The finale's video: its frames' WebP quality (the heroes' takes use 85; the video's 241 opaque frames at 80 are about 11 MB),
-# and the still's blur for the chest's background (pixels of the video's 432 px width).
-FINALE_QUALITY = 80
-FINALE_BLUR = 7
+# The finale's video: its frames' width (a phone shows it about 1080 px wide; 720 keeps it sharp at a third of the 988 px
+# take's pixels, about 20 MB for its 241 opaque frames at quality 78, 4.4 MB each decoded, so the APK's 60 MB frame cache holds
+# the 8 asked for ahead), their WebP quality (the heroes' takes use 85), and the still's blur for the chest's background
+# (pixels at that width).
+FINALE_WIDTH = 720
+FINALE_QUALITY = 78
+FINALE_BLUR = 12
 PLAYTEST = os.path.join(REPO, 'playtest')
 
 
@@ -226,11 +232,18 @@ def main():
         if not raw:
             raise SystemExit('the finale video gave no frames')
         made = []
+
+        def sized(path):
+            frame = Image.open(path).convert('RGB')
+            if frame.width > FINALE_WIDTH:
+                frame = frame.resize((FINALE_WIDTH, round(frame.height * FINALE_WIDTH / frame.width)), Image.LANCZOS)
+            return frame
+
         for i, f in enumerate(raw):
             out = os.path.join(tmp, 'rooftop-finale-%03d.webp' % (i + 1))
-            Image.open(f).convert('RGB').save(out, 'WEBP', quality=FINALE_QUALITY, method=6)
+            sized(f).save(out, 'WEBP', quality=FINALE_QUALITY, method=6)
             made.append(out)
-        last = Image.open(raw[-1]).convert('RGB')
+        last = sized(raw[-1])
         for old in glob.glob(os.path.join(frames_dir, 'rooftop-finale-*.webp')):
             os.remove(old)
         for out in made:

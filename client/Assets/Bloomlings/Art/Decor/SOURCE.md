@@ -215,13 +215,14 @@ same numbers).
   512 px wide. The kit's `RooftopScene.cs` is written from scene.json by the same script. The owner's pointing glove, heart
   and two chests sent the same day after the first look (`owner-hand.png`, `owner-heart.png`, `owner-chest.png`,
   `owner-grand-chest.png` in the same folder) cut to their alpha box and resized with Lanczos (premultiplied).
-  The owner's finale of that night (`finale.mp4`, his AI-made video of the heroes' date on the done terrace, 10 s, 432 × 912
-  at 24 frames a second with its sound, and `Makeover_Finale.md`, the finale's sequence, in the same folder): ffmpeg decodes
-  its 241 frames, each saved as lossy WebP 80 at its size (`playtest/herovideo/rooftop-finale-001.webp` to `-241.webp`, about
-  11 MB, drawn as the heroes' takes); its last frame is the still with the heroes (`rooftop-finale-still.jpg`, JPEG 90) and a
-  copy blurred with a Gaussian of sigma 7 px (`rooftop-finale-blur.jpg`, JPEG 88); its sound is copied as it came, AAC in an
-  M4A without its metadata (`playtest/audio/rooftop-finale.m4a`, the APK's asset), source
-  `e0af727d938bb7d365d158908f56c6f41494032c7680ca0e07f1e9bc0c0e7dde`.
+  The owner's finale (`finale.mp4`, his AI-made video of the heroes' date on the done terrace, 10 s at 24 frames a second with
+  its sound, and `Makeover_Finale.md`, the finale's sequence, in the same folder; since his word of 2026-12-19 the take of
+  988 × 2092, `c9191e66fbdbb6b9f910be5c5039414a73e6af2bb91d9dce7e9aa35c6989cacf`, replacing the first one of 432 × 912,
+  `e0af727d938bb7d365d158908f56c6f41494032c7680ca0e07f1e9bc0c0e7dde`, whose blur showed): ffmpeg decodes its 241 frames, each
+  resized with Lanczos to 720 px wide (720 × 1525) and saved as lossy WebP 78 (`playtest/herovideo/rooftop-finale-001.webp` to
+  `-241.webp`, about 20 MB, drawn as the heroes' takes); its last frame at that size is the still with the heroes
+  (`rooftop-finale-still.jpg`, JPEG 90) and a copy blurred with a Gaussian of sigma 12 px (`rooftop-finale-blur.jpg`, JPEG 88);
+  its sound is copied as it came, AAC in an M4A without its metadata (`playtest/audio/rooftop-finale.m4a`, the APK's asset).
 - The sack of acorns (the owner's picture of 2026-12-15, "use this instead of the stack of acorns"), by
   `tools/slingshot-skins/prepare_sack.py`: its black backdrop glows in the object's own colours, so a segmentation model
   cut it out (rembg 2.0.x's isnet-general-use, a tool only; its mask kept as `tools/slingshot-skins/source/scene/acorn-sack.mask.png`),
@@ -339,8 +340,8 @@ same numbers).
 | `rooftop-heart.png` | Rooftop Romance: a glossy red heart in a gold rim (the hearts' icon) | `owner-heart.png` 512 × 512 `02e465d1e0e9f25d0efff51a41f757812e6d5fe3f8026aa11a42861ac4533d5e` | 192 × 167 | `7edbaa4f8881f5dd733cf35e09a0ab3bb33b546ebd19f8f423e6a1eb1f97ab08` |
 | `rooftop-chest.png` | Rooftop Romance: a blue chest with silver bands and a pink heart (a chapter's chest on the bar) | `owner-chest.png` 512 × 512 `25f7980537175097d5ed2bd81634970bcf7b05ed3182db02450c1aeed03b912b` | 256 × 208 | `0bcd380c05b3ca55bd343faa06d765fb69886aee24c68a670e0715e37e949432` |
 | `rooftop-grand-chest.png` | Rooftop Romance: a red and gold chest with a crown and a red heart (the grand chest at the bar's end) | `owner-grand-chest.png` 512 × 512 `4eb17b8474a9f95304409c4b97670ff66437870a67d07545b7721318bb21302a` | 320 × 307 | `2e87bfb952897f7b885914d1361b970fdbcd308014a2e7a01a18cd25e71d72dd` |
-| `rooftop-finale-still.jpg` | Rooftop Romance's finale: Sprig and Bloom at their dinner on the done terrace by night, a glowing heart over the table (the owner's video's last frame: the chest's background) | `finale.mp4` frame 241 `e0af727d938bb7d365d158908f56c6f41494032c7680ca0e07f1e9bc0c0e7dde` | 432 × 912 JPEG | `205b792468c6396e95ce523e44c8247a53ce47bb659b105d233e71232b87c884` |
-| `rooftop-finale-blur.jpg` | Rooftop Romance's finale: the same still blurred (sigma 7 px), the chest's background under its 60 % dark | `finale.mp4` frame 241 | 432 × 912 JPEG | `fe07818586abacb0e39cb235e4c36f6cc84817f58dace3d1ed6c505192bd03ec` |
+| `rooftop-finale-still.jpg` | Rooftop Romance's finale: Sprig and Bloom at their dinner on the done terrace by night (the owner's video's last frame: the chest's background) | `finale.mp4` frame 241 `c9191e66fbdbb6b9f910be5c5039414a73e6af2bb91d9dce7e9aa35c6989cacf` | 720 × 1525 JPEG | `fc4fa02afa3452a4737294adc48add246283363e9f524d42aa547400b00ecc6a` |
+| `rooftop-finale-blur.jpg` | Rooftop Romance's finale: the same still blurred (sigma 12 px), the chest's background under its 60 % dark | `finale.mp4` frame 241 | 720 × 1525 JPEG | `c8085fe6a47374475549f3e08a983374132f93d93b6314bc49b0a1b2ced38816` |
 | `ladybug-item-acorn.png` | Ladybug Match: an acorn (a picture under the cards) | `Items/Acorn.png` 256 × 256 `3bcbcb3f89afe3ae7740ef0e850bd0c274d9920a94add2f3167153e3be5dbab6` | 256 × 256 | `ceebd092f7811b8e42708a69a5b2924071485d64631ed527b6e513fb05d37fda` |
 | `ladybug-item-apple.png` | Ladybug Match: a red apple (a picture under the cards) | `Items/Apple.png` 256 × 256 `8c3c88a71fb016d875bb3a1a344e9fda9ddf6f499af1c582cea8f0ee9f3ba634` | 256 × 256 | `6bda8faa53f8e57a4bdb7ed6a4a7408825542f9238bd7aea969cc1ecb7eda7cb` |
 | `ladybug-item-bee.png` | Ladybug Match: a smiling bee (a picture under the cards) | `Items/Bee.png` 256 × 256 `e7470ba133d93ddec829a84dcfb32b4c64e963a822d7bfd396e6e81e7bb237a0` | 256 × 256 | `410c7f0030ac4b8486db946f8dc1690a5f2fa25877fc9af6e9409b3698a3e70a` |

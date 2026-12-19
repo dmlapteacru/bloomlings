@@ -885,7 +885,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   contents (`RooftopChest`, `RooftopFinale.Closed`) in one write, and only then the finale runs: the piece placed (0–1 s), the
   bar filled with a gold glint and the grand chest growing to 120 % and back, closed (1–2.5 s), the interface fading as the scene
   zooms in by 4 % (2.5–4 s), black in 0.4 s, held 0.2 s, the video's first frame in 0.4 s (4–5 s), then his video (241 WebP
-  frames covering the screen, `playtest/herovideo/rooftop-finale-NNN.webp`) with its sound (`playtest/audio/rooftop-finale.m4a`,
+  frames covering the screen, `playtest/herovideo/rooftop-finale-NNN.webp`; since his word of 2026-12-19 his 988 × 2092 take
+  cut at 720 px wide, about 20 MB) with its sound (`playtest/audio/rooftop-finale.m4a`,
   the APK's asset, `audio/` in `AndroidAssetFiles`; `ISoundOut.Track`, a media player in `PlaytestSound` prepared off the UI
   thread; the frames follow its position, `ISoundOut.TrackSeconds`; the playtest has no music to fade) and Skip at the top
   right after 2 s (the system back does nothing in the first five seconds and skips once Skip shows; leaving the page or the
