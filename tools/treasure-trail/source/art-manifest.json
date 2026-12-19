@@ -1,0 +1,218 @@
+[
+  {
+    "path": "Art/Chests/GrandClosed.png",
+    "width": 470,
+    "height": 430,
+    "alpha": true
+  },
+  {
+    "path": "Art/Chests/GrandOpen.png",
+    "width": 468,
+    "height": 430,
+    "alpha": true
+  },
+  {
+    "path": "Art/Chests/MediumClosed.png",
+    "width": 470,
+    "height": 420,
+    "alpha": true
+  },
+  {
+    "path": "Art/Chests/MediumOpen.png",
+    "width": 468,
+    "height": 420,
+    "alpha": true
+  },
+  {
+    "path": "Art/Chests/SmallClosed.png",
+    "width": 470,
+    "height": 417,
+    "alpha": true
+  },
+  {
+    "path": "Art/Chests/SmallOpen.png",
+    "width": 468,
+    "height": 417,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Bridge.png",
+    "width": 382,
+    "height": 555,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Die.png",
+    "width": 471,
+    "height": 484,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Face1.png",
+    "width": 591,
+    "height": 572,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Face2.png",
+    "width": 591,
+    "height": 572,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Face3.png",
+    "width": 591,
+    "height": 572,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Face4.png",
+    "width": 591,
+    "height": 572,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Fog.png",
+    "width": 2172,
+    "height": 465,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/HomeArt.png",
+    "width": 539,
+    "height": 657,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Logo.png",
+    "width": 1881,
+    "height": 588,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Platform.png",
+    "width": 574,
+    "height": 428,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Scroll.png",
+    "width": 559,
+    "height": 489,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/TwigIdle.png",
+    "width": 569,
+    "height": 577,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/TwigJoy.png",
+    "width": 695,
+    "height": 849,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/TwigJump.png",
+    "width": 734,
+    "height": 849,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/TwigWave.png",
+    "width": 543,
+    "height": 577,
+    "alpha": true
+  },
+  {
+    "path": "Art/Core/Unknown.png",
+    "width": 433,
+    "height": 612,
+    "alpha": true
+  },
+  {
+    "path": "Art/Islands/BayIsland.png",
+    "width": 1218,
+    "height": 645,
+    "alpha": true
+  },
+  {
+    "path": "Art/Islands/CoveIsland.png",
+    "width": 1218,
+    "height": 609,
+    "alpha": true
+  },
+  {
+    "path": "Art/Islands/MoonIsland.png",
+    "width": 1254,
+    "height": 723,
+    "alpha": true
+  },
+  {
+    "path": "Art/Map/BayMini.png",
+    "width": 966,
+    "height": 504,
+    "alpha": true
+  },
+  {
+    "path": "Art/Map/CoveMini.png",
+    "width": 966,
+    "height": 511,
+    "alpha": true
+  },
+  {
+    "path": "Art/Map/Cross.png",
+    "width": 376,
+    "height": 372,
+    "alpha": true
+  },
+  {
+    "path": "Art/Map/Marker.png",
+    "width": 381,
+    "height": 372,
+    "alpha": true
+  },
+  {
+    "path": "Art/Map/MoonMini.png",
+    "width": 966,
+    "height": 521,
+    "alpha": true
+  },
+  {
+    "path": "Art/Map/Parchment.png",
+    "width": 964,
+    "height": 1632,
+    "alpha": true
+  },
+  {
+    "path": "Art/Sea/Bay.png",
+    "width": 887,
+    "height": 1774,
+    "alpha": false
+  },
+  {
+    "path": "Art/Sea/Cove.png",
+    "width": 887,
+    "height": 1774,
+    "alpha": false
+  },
+  {
+    "path": "Art/Sea/Moon.png",
+    "width": 887,
+    "height": 1774,
+    "alpha": false
+  },
+  {
+    "path": "Art/Sea/Ship.png",
+    "width": 384,
+    "height": 395,
+    "alpha": true
+  },
+  {
+    "path": "Art/Sea/Shore.png",
+    "width": 887,
+    "height": 1774,
+    "alpha": true
+  }
+]

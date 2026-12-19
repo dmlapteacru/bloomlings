@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "runId": "pirate-test-001",
+  "theme": "PirateAdventure",
+  "durationHours": 72,
+  "dice": {
+    "faces": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "perWin": 1,
+    "carryOver": false
+  },
+  "revealAhead": 6,
+  "carryStepsAcrossRegions": true,
+  "regions": [
+    {
+      "id": "Bay",
+      "title": "Tropical Bay",
+      "steps": 20,
+      "chest": "Small",
+      "decor": [
+        "Shore",
+        "Ship"
+      ]
+    },
+    {
+      "id": "Cove",
+      "title": "Pirate Cove",
+      "steps": 20,
+      "chest": "Medium",
+      "decor": [
+        "Shore",
+        "Ship"
+      ]
+    },
+    {
+      "id": "Moon",
+      "title": "Moonlight Sea",
+      "steps": 20,
+      "chest": "Grand",
+      "decor": [
+        "Shore"
+      ]
+    }
+  ],
+  "forks": [
+    {
+      "after": 8,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "return": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    },
+    {
+      "after": 24,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "shuffle": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    },
+    {
+      "after": 36,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "extraSlot": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    },
+    {
+      "after": 49,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "bloomBurst": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    }
+  ],
+  "chests": {
+    "Small": {
+      "coin": 50,
+      "return": 1
+    },
+    "Medium": {
+      "coin": 100,
+      "shuffle": 1
+    },
+    "Grand": {
+      "coin": 200,
+      "bloomBurst": 1,
+      "extraSlot": 1
+    }
+  },
+  "limits": {
+    "coin": 1000,
+    "die": 4,
+    "return": 6,
+    "shuffle": 3,
+    "extraSlot": 3,
+    "bloomBurst": 2
+  },
+  "cells": [
+    {
+      "step": 1,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 2,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 3,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 4,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 5,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 6,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 7,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 8,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 11,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 12,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 13,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 14,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 15,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 16,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 17,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 18,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 19,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 21,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 22,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 23,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 24,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 27,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 28,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 29,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 30,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 31,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 32,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 33,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 34,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 35,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 36,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 39,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 41,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 42,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 43,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 44,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 45,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 46,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 47,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 48,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 49,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 52,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 53,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 54,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 55,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 56,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 57,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 58,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 59,
+      "reward": {
+        "coin": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,836 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Treasure Trail · Pirate Adventure</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(ellipse at 42% 40%,#135466,#041924 76%);color:#e5ffff;font:15px system-ui,sans-serif;user-select:none;overflow:hidden}main{display:flex;align-items:center;justify-content:center;gap:36px;height:100dvh}#game{position:relative;height:min(96dvh,200vw);width:min(48dvh,100vw);aspect-ratio:1/2;overflow:hidden;border-radius:24px;box-shadow:0 15px 54px #00151fb0}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}button,select{font:inherit;color:inherit;border:0;cursor:pointer;background:#204658;padding:11px;border-radius:13px;touch-action:manipulation;font-weight:650}button:hover{filter:brightness(1.12)}button:active{transform:scale(.97)}button:disabled{opacity:.44;cursor:default}.on{background:#ffcf67;color:#36220c}aside{width:308px;display:grid;gap:14px}h1{font-size:25px;letter-spacing:-.6px;margin:0}p{line-height:1.5;margin:0;color:#b6d8df;font-size:14px}small{color:#99cad6;letter-spacing:2px;font-size:10px;font-weight:800}nav{display:grid;gap:6px}nav button{text-align:left;padding-left:16px}section{display:flex;gap:5px}section>*{flex:1}label{display:flex;justify-content:space-between;align-items:center}#again{border:1px solid #4fa2aa;background:#0d3949}#close,#fast{display:none}.line{border-top:1px solid #ffffff26;padding-top:12px}#load{position:absolute;inset:0;display:grid;place-items:center;background:#07324a}#load[hidden]{display:none}
+@media(max-width:760px),(max-height:620px){main{gap:0;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#game{height:min(calc(100% - 49px),200vw);width:auto;min-width:0;border-radius:10px}aside{display:none;position:fixed;z-index:3;padding:20px;bottom:0;max-height:95dvh;overflow:auto;width:min(100%,420px);background:#092b3b;box-shadow:0 -10px 50px #0019;border-radius:22px 22px 0 0}aside.show{display:grid}#close{display:block;position:absolute;right:12px;top:10px}#fast{display:flex;gap:4px;padding:5px;max-width:470px;width:100%;height:49px}#fast button{font-size:12px;padding:3px;flex:1}#fast button:nth-child(2){flex:1.4}#fast button:nth-child(n+4){flex:.55;font-size:19px}}
+</style>
+<main><div id="game"><canvas width="768" height="1536" aria-label="Игровая тропа. Бросок — пробел, карта — M"></canvas><div id="load">Открываем бухту…</div></div>
+<div id="fast"><button class="replay" aria-label="Повторить">↻ Повторить</button><button id="settings" aria-label="Настройки">☰ Настройки</button></div>
+<aside id="panel"><button id="close">✕</button><small>PIRATE ADVENTURE</small><h1>Treasure Trail</h1><p>Light · Статичная сцена</p><label>Скорость<select id="speed"><option value=".5">0,5×</option><option value=".75">0,75×</option><option selected value="1">1×</option><option value="1.6">1,6×</option></select></label>
+<section id="faces"><button data-f="0" class="on">Авто</button><button data-f="1">1</button><button data-f="2">2</button><button data-f="3">3</button><button data-f="4">4</button></section>
+<button id="again" class="replay">↻ Повторить бросок</button>
+<small class="line">ПЕРЕЙТИ К ОСТРОВУ</small><section><button data-s="17">Бухта</button><button data-s="37">Пираты</button><button data-s="57">Финал</button></section>
+<button data-s="0">С начала</button><p>Броски безлимитные. Карта открывается нажатием на свиток. Переход к острову оставляет три шага до сундука.</p></aside></main>
+<script>
+const raw={"BayIsland":"","BayMini":"","Bridge":"","Check":"","Coin":"","CoveIsland":"","CoveMini":"","Cross":"","Die":"","Face1":"","Face2":"","Face3":"","Face4":"","Fog":"","GrandClosed":"","GrandOpen":"","Logo":"","Marker":"","MediumClosed":"","MediumOpen":"","MoonIsland":"","MoonMini":"","Parchment":"","Pill":"","Platform":"","Roll":"","Scroll":"","Ship":"","Shore":"","SmallClosed":"","SmallOpen":"","TwigIdle":"","TwigJoy":"","TwigJump":"","TwigWave":"","Unknown":"","Bay":"","Cove":"","Moon":""},cfg={
+  "schemaVersion": 1,
+  "runId": "pirate-test-001",
+  "theme": "PirateAdventure",
+  "durationHours": 72,
+  "dice": {
+    "faces": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "perWin": 1,
+    "carryOver": false
+  },
+  "revealAhead": 6,
+  "carryStepsAcrossRegions": true,
+  "regions": [
+    {
+      "id": "Bay",
+      "title": "Tropical Bay",
+      "steps": 20,
+      "chest": "Small",
+      "decor": [
+        "Shore",
+        "Ship"
+      ]
+    },
+    {
+      "id": "Cove",
+      "title": "Pirate Cove",
+      "steps": 20,
+      "chest": "Medium",
+      "decor": [
+        "Shore",
+        "Ship"
+      ]
+    },
+    {
+      "id": "Moon",
+      "title": "Moonlight Sea",
+      "steps": 20,
+      "chest": "Grand",
+      "decor": [
+        "Shore"
+      ]
+    }
+  ],
+  "forks": [
+    {
+      "after": 8,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "return": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    },
+    {
+      "after": 24,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "shuffle": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    },
+    {
+      "after": 36,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "extraSlot": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    },
+    {
+      "after": 49,
+      "left": [
+        {
+          "coin": 20
+        },
+        {
+          "coin": 20
+        }
+      ],
+      "right": [
+        {
+          "bloomBurst": 1
+        },
+        {
+          "coin": 10
+        }
+      ]
+    }
+  ],
+  "chests": {
+    "Small": {
+      "coin": 50,
+      "return": 1
+    },
+    "Medium": {
+      "coin": 100,
+      "shuffle": 1
+    },
+    "Grand": {
+      "coin": 200,
+      "bloomBurst": 1,
+      "extraSlot": 1
+    }
+  },
+  "limits": {
+    "coin": 1000,
+    "die": 4,
+    "return": 6,
+    "shuffle": 3,
+    "extraSlot": 3,
+    "bloomBurst": 2
+  },
+  "cells": [
+    {
+      "step": 1,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 2,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 3,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 4,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 5,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 6,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 7,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 8,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 11,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 12,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 13,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 14,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 15,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 16,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 17,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 18,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 19,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 21,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 22,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 23,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 24,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 27,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 28,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 29,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 30,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 31,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 32,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 33,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 34,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 35,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 36,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 39,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 41,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 42,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 43,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 44,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 45,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 46,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 47,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 48,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 49,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 52,
+      "reward": {
+        "die": 1
+      }
+    },
+    {
+      "step": 53,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 54,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 55,
+      "reward": {
+        "return": 1
+      }
+    },
+    {
+      "step": 56,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 57,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 58,
+      "reward": {
+        "coin": 10
+      }
+    },
+    {
+      "step": 59,
+      "reward": {
+        "coin": 10
+      }
+    }
+  ]
+}
+,layout={
+  "size": [
+    512,
+    1024
+  ],
+  "trailXYW": [
+    [
+      239,
+      931,
+      169
+    ],
+    [
+      239,
+      829,
+      169
+    ],
+    [
+      242,
+      731,
+      154
+    ],
+    [
+      241,
+      646,
+      150
+    ],
+    [
+      279,
+      490,
+      144
+    ],
+    [
+      180,
+      424,
+      129
+    ],
+    [
+      246,
+      364,
+      121
+    ],
+    [
+      334,
+      311,
+      112
+    ],
+    [
+      257,
+      260,
+      100
+    ],
+    [
+      236,
+      218,
+      82
+    ],
+    [
+      283,
+      187,
+      64
+    ],
+    [
+      252,
+      164,
+      49
+    ]
+  ],
+  "playerIndex": 3,
+  "slots": [
+    [
+      155,
+      690
+    ],
+    [
+      350,
+      475
+    ],
+    [
+      151,
+      281
+    ]
+  ],
+  "curves": [
+    [
+      [
+        393,
+        790
+      ],
+      [
+        424,
+        729
+      ],
+      [
+        339,
+        706
+      ],
+      [
+        258,
+        713
+      ]
+    ],
+    [
+      [
+        258,
+        673
+      ],
+      [
+        440,
+        621
+      ],
+      [
+        76,
+        636
+      ],
+      [
+        235,
+        509
+      ]
+    ],
+    [
+      [
+        235,
+        509
+      ],
+      [
+        56,
+        435
+      ],
+      [
+        404,
+        397
+      ],
+      [
+        231,
+        292
+      ]
+    ]
+  ],
+  "mapXYWH": [
+    256,
+    512,
+    522,
+    861
+  ],
+  "light": {
+    "camera": "fixed",
+    "parallax": false,
+    "background": {
+      "Bay": [
+        256,
+        512,
+        526,
+        1052
+      ],
+      "Cove": [
+        256,
+        512,
+        526,
+        1052
+      ],
+      "Moon": [
+        289,
+        558,
+        590,
+        1116
+      ]
+    },
+    "shore": [
+      256,
+      512,
+      584,
+      1070
+    ],
+    "ship": {
+      "regions": [
+        "Bay",
+        "Cove"
+      ],
+      "xyw": [
+        437,
+        244,
+        55
+      ],
+      "periodSeconds": 5.6,
+      "bobPx": 2,
+      "rollDegrees": 1.5
+    },
+    "crossfadeSeconds": 1.4,
+    "hopSeconds": 0.59,
+    "offsetX": [
+      0,
+      42,
+      -65,
+      -18,
+      81,
+      34,
+      -48,
+      -73,
+      13,
+      69,
+      26,
+      -46,
+      25,
+      80,
+      18,
+      -70,
+      -32,
+      45,
+      56,
+      0
+    ]
+  }
+}
+,A={},$=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),cv=$('canvas'),g=cv.getContext('2d')
+const pi=Math.PI,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>cl(x)**2*(3-2*cl(x)),mix=(a,b,t)=>a+(b-a)*t,mod=(n,m)=>(n%m+m)%m
+let fixed=0,pos=0,reg=0,time=0,wall=0,phase='idle',elapsed=0,roll=0,remain=0,last=null,overlay=false,hint='',focus=-1,opening=0,from=0,got=false,ready=false,banner=0
+function controls(){all('.replay').forEach(b=>b.disabled=!last||!['idle','done'].includes(phase)||overlay)}
+function closePanel(){$('#panel').classList.remove('show')}
+all('[data-f]').forEach(b=>b.onclick=()=>{fixed=+b.dataset.f;all('[data-f]').forEach(q=>q.classList.toggle('on',q===b))})
+all('[data-s]').forEach(b=>b.onclick=()=>{reset(+b.dataset.s);closePanel()})
+$('#settings').onclick=()=>$('#panel').classList.add('show');$('#close').onclick=closePanel
+all('.replay').forEach(b=>b.onclick=()=>{replay();closePanel()})
+function set(p){phase=p;elapsed=0;controls()}
+function reset(n){pos=n;reg=Math.min(2,Math.floor(n/20));last=null;remain=roll=0;overlay=false;focus=-1;banner=0;got=false;set('idle')}
+function start(n){if(!ready||phase!=='idle'||overlay)return;roll=n||fixed||1+Math.floor(Math.random()*4);remain=roll;last={pos,roll};banner=0;set('dice')}
+function replay(){if(!last||overlay||!['idle','done'].includes(phase))return;let v=last;reset(v.pos);start(v.roll)}
+function changeMap(){if(!['idle','done'].includes(phase))return;overlay=!overlay;focus=-1;opening=0;controls()}
+function tick(dt){
+ if(overlay){opening+=dt;return}
+ time+=dt;elapsed+=dt;banner=Math.max(0,banner-dt)
+ if(phase==='dice'&&elapsed>=.65)set('jump')
+ else if(phase==='jump'&&elapsed>=.59){pos++;remain--;if(pos%20===0){got=false;set('chest')}else if(remain)set('jump');else set('idle')}
+ else if(phase==='chest'&&elapsed>1.66){got=true;if(pos===60)set('done');else set('cross')}
+ else if(phase==='cross'&&elapsed>1.4){reg++;banner=1.5;set(remain?'jump':'idle')}
+}
+function img(n,x,y,w,h,alpha=1,angle=0,flip=false){const a=A[n];if(!a||alpha<=0)return;g.save();g.globalAlpha*=cl(alpha);g.translate(x,y);g.rotate(angle);if(flip)g.scale(-1,1);h=h||w*a.height/a.width;g.drawImage(a,-w/2,-h/2,w,h);g.restore()}
+function text(s,x,y,size,col='#542208',stroke=0){g.font='900 '+size+'px "Arial Rounded MT Bold","Arial Black",system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';if(stroke){g.lineJoin='round';g.strokeStyle='#542208';g.lineWidth=stroke;g.strokeText(s,x,y)}g.fillStyle=col;g.fillText(s,x,y)}
+function oval(x,y,w,h,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,0,0,pi*2);g.fill()}
+function pill(s,x,y,w,h=50,size=22){img('Pill',x,y,w,h);text(s,x,y,size)}
+function shade(a){g.fillStyle='rgba(2,14,31,'+a+')';g.fillRect(-150,-150,812,1400)}
+function pathX(n){let k=mod(n,20),z=Math.floor(n/20);return 256+(z%2?-1:1)*[0,42,-65,-18,81,34,-48,-73,13,69,26,-46,25,80,18,-70,-32,45,56,0][k]}
+function point(n,p){
+ const d=n-p,k=cl(d/10),y=d<0?650-d*105:650-490*(1-(1-k)**2.1)
+ return [256+(pathX(n)-256)*(1-.59*k),y,Math.min(189,150-10.9*d)]}
+function scene(r,alpha=1){
+ g.save();g.globalAlpha*=alpha
+ const id=cfg.regions[r].id,box=layout.light.background[id]
+ img(id,...box)
+ const boat=layout.light.ship
+ if(boat.regions.includes(id)){
+  let t=2*pi*time/boat.periodSeconds
+  const [x,y,w]=boat.xyw
+  oval(x,y+w*.39,w*.41,3,'#14476955')
+  img('Ship',x,y+boat.bobPx*Math.sin(t),w,0,1,boat.rollDegrees*pi/180*Math.sin(t+.45))
+ }
+ img('Shore',...layout.light.shore)
+ g.restore()
+}
+function reward(n,x,y,w){
+ if(n-pos>6){img('Unknown',x,y,w*.28);return}
+ const cell=cfg.cells.find(e=>e.step===n)?.reward
+ if(cell?.die){img('Die',x,y,w*.4);return}
+ if(cell?.return){text('↶',x,y,w*.42,'#278bdd',2);return}
+ if(!cell){img('Die',x,y,w*.32);return}
+ img('Coin',x-w*.13,y,w*.35);text(cell.coin,x+w*.14,y,w*.194)
+}
+function island(n,p,x,y){
+ const j=n/20-1,r=cfg.regions[j],d=n-p,scale=.24+.76*ease(1-Math.max(0,d)/7),w=478*scale
+ const show=n<pos||n===pos&&(got||phase!=='chest'||elapsed>.79)
+ const bounce=n===pos&&phase==='chest'?Math.sin(pi*cl((elapsed-.47)/.48)):0
+ g.save();g.globalAlpha*=ease((8-d)/2)*ease((d+3)/1.6)
+ const cy=y-w*.205
+ img(r.id+'Island',x,cy,w)
+ let cx=x+scale*ease((1-d))*42,yy=cy-w*.027-23*bounce
+ let light=g.createRadialGradient(cx,yy,0,cx,yy,w*.31);light.addColorStop(0,'#ffe88df0');light.addColorStop(1,'#ffcf3900');oval(cx,yy,w*.31,w*.31,light)
+ oval(cx,cy+w*.095,w*.14,w*.026,'#86360155')
+ img(r.chest+(show?'Open':'Closed'),cx,yy,w*.32*(1+bounce*.09))
+ if(show&&n===pos&&phase==='chest'){
+ let u=cl((elapsed-.79)/.85)
+ for(let j=0;j<13;j++)img('Coin',cx+Math.sin(j*21)*u*165,yy-Math.sin(pi*u)*(100+75*(j%4)/3)-u*24,29,0,1-u**4,u*7)}
+ g.restore()
+}
+function board(){
+ let jump=phase==='jump',u=jump?cl(elapsed/.59):0,v=ease(u),p=pos+v,lift=4*u*(1-u)
+ let cross=phase==='cross'?ease(elapsed/1.4):0
+ let hx=mix(pathX(pos),pathX(pos+1),v)
+ g.save()
+ scene(reg);if(cross)scene(reg+1,cross)
+ g.save()
+ let end=(reg+1)*20,top=Math.min(60,pos+10+(jump?1:0),end+(cross?10:0)),low=Math.max(-4,pos-4)
+ for(let n=top;n>low;n--){
+ let [x,y,w]=point(n,p),[xx,yy]=point(n-1,p)
+ g.save();g.globalAlpha=(n>end?cross:1)*ease((10-n+p)/2)
+ g.translate((x+xx)/2,(y+yy)/2);g.rotate(-Math.atan2(xx-x,yy-y))
+ img('Bridge',0,0,w*.415,Math.hypot(xx-x,yy-y)+3);g.restore()
+ }
+ for(let n=top;n>=low;n--){
+ let [x,y,w]=point(n,p)
+ if(n>0&&n%20===0){island(n,p,x,y);continue}
+ g.save();g.globalAlpha=(n>end?cross:1)*ease((10-n+p)/2)
+ oval(x,y+w*.17,w*.45,w*.14,'#00374b55')
+ img('Platform',x,y,w,w*.558)
+ if(n>pos){g.globalAlpha*=1-ease(p-n+1);reward(n,x,y-w*.094,w)}
+ g.restore()
+ }
+ let fog=cl((end-p-3)/3)+cross
+ img('Fog',256,182,667,174,.88*fog)
+ img('Fog',256,146,660,137,.53*fog)
+ let off=n=>n>0&&n%20===0?-82:0
+ let tx=hx+mix(off(pos),off(pos+1),v),feet=647-12*mix(!!off(pos)*1,!!off(pos+1)*1,v)
+ oval(tx,feet-1,41-18*lift,9-3*lift,'#73341852')
+ let win=phase==='done'||phase==='chest'&&elapsed>.79
+ let name=jump?'TwigJump':win?'TwigJoy':time%6<1.55?'TwigWave':'TwigIdle'
+ let h=145+Math.sin(time*3.25)*2-9*(phase==='jump'?Math.sin(cl(u*5)*pi):0)
+ img(name,tx,feet-h/2-89*lift,h*A[name].width/A[name].height,h,1,0,jump&&pathX(pos+1)<pathX(pos))
+ g.restore();g.restore()
+}
+function hud(){
+ const r=cfg.regions[reg]
+ if(phase==='done'){shade(.38);img('Parchment',256,496,404,544);text('Treasure Found!',256,294,35);img('GrandOpen',256,451,218);text('60 / 60',256,602,40);img('Roll',256,685,300,91);text('С начала',256,686,31,'ivory',6);return}
+ if(phase==='chest'){pill(elapsed<.8?r.title:'+'+cfg.chests[r.chest].coin+' монет',256,299,303,66,26);return}
+ img('Logo',256,49,344,94)
+ pill(r.title,256,104,202,46,19)
+ if(phase==='cross')pill(cfg.regions[reg+1].title,256,298,300,75,27)
+ if(phase==='dice'||phase==='jump'){
+ const z=phase==='dice'?cl(elapsed/.46):1
+ img('Face'+(z<1?1+Math.floor(z*10)%4:roll),256,897,90,90,1,pi*2*ease(z))
+ }else if(phase==='idle'){
+ oval(81,941,62,62,'#7d3b10');oval(81,938,60,60,'#ffcf55');oval(81,938,55,55,'#008f9c')
+ img('Scroll',81,938,86)
+ img('Roll',270,938,262,101);img('Die',211,938,62);text('Roll',305,937,46,'#fffce4',8)
+ pill('∞',437,938,88,60,34)
+ }
+}
+function treasure(){
+ const a=ease(opening/.26);shade(.58*a);g.save();g.translate(81,938);g.scale(.06+.94*a,.06+.94*a);g.translate(-81,-938)
+ img('Parchment',256,512,522,861);text('Treasure Map',242,171,37)
+ oval(455,151,28,28,'#9e3814');oval(455,148,25,25,'#ed5736');text('×',455,146,38,'white')
+ text(pos+' / 60',256,877,41)
+ g.strokeStyle='#703315';g.lineCap='round';g.setLineDash([10,9]);g.lineWidth=5
+ for(let c of layout.curves){g.beginPath();g.moveTo(...c[0]);g.bezierCurveTo(...c.slice(1).flat());g.stroke()}
+ g.setLineDash([])
+ cfg.regions.forEach((r,j)=>{
+ let [x,y]=layout.slots[j],done=pos>=20*(j+1)
+ img(r.id+'Mini',x,y,267);pill(r.title,x,y+88,221,50,20)
+ img(r.chest+(done?'Open':'Closed'),x,y+18,84)
+ if(done)img('Check',x+66,y+37,48);else if(j===2)img('Cross',x+65,y+35,43)
+ })
+ const t=cl((pos-20*reg)/20),c=layout.curves[reg],pt=k=>(1-t)**3*c[0][k]+3*(1-t)**2*t*c[1][k]+3*(1-t)*t*t*c[2][k]+t**3*c[3][k]
+ img('Marker',pt(0),pt(1)-37,77)
+ if(focus!==-1){
+ shade(.62);let r=cfg.regions[focus],loot=cfg.chests[r.chest]
+ img('Parchment',256,514,426,511);text(r.title,256,341,30);img(r.chest+'Open',256,454,162)
+ text('Монеты ×'+loot.coin,256,570,27)
+ let labels={return:'Return',shuffle:'Shuffle',bloomBurst:'Bloom Burst',extraSlot:'Extra Slot'}
+ text(Object.entries(loot).slice(1).map(([k,v])=>labels[k]+' ×'+v).join('  ·  '),256,612,21)
+ text(pos>=20*(focus+1)?'Получено':'Награда за регион',256,687,23)
+ }
+ g.restore()
+}
+cv.onclick=e=>{
+ const box=cv.getBoundingClientRect(),x=(e.clientX-box.left)*512/box.width,y=(e.clientY-box.top)*1024/box.height
+ if(overlay){
+ if(focus>=0){focus=-1;return}
+ focus=layout.slots.findIndex(([a,b])=>Math.abs(x-a)<110&&Math.abs(y-b)<80)
+ if(focus===-1)changeMap();return
+ }
+ if(phase==='done'){if(y>620&&y<754)reset(0);return}
+ if(y>864&&x<145)changeMap();else if(y>861)start()
+}
+window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='BUTTON')return
+ const k=e.code;if(k==='Space'){e.preventDefault();start()}if(k==='KeyM'||k==='Escape'&&overlay)changeMap();if(k==='KeyR')replay()})
+function frame(now){const dt=wall?Math.min(.055,(now-wall)/1000):0;wall=now
+ tick(dt*Number($('#speed').value));g.setTransform(1.5,0,0,1.5,0,0);board();hud();if(overlay)treasure();requestAnimationFrame(frame)}
+controls()
+Promise.all(Object.entries(raw).map(([name,data])=>new Promise((yes,no)=>{let im=new Image();A[name]=im;im.onload=yes;im.onerror=()=>no(name);im.src='data:image/webp;base64,'+data}))).then(()=>{ready=true;$('#load').hidden=true;requestAnimationFrame(frame)}).catch(n=>$('#load').textContent='Ошибка загрузки '+n)
+</script></html>

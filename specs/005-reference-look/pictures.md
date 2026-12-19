@@ -464,6 +464,31 @@ missing picture is left out; the water's two tokens stand in for the pond.
 | R9 | `flowerpop-koi-a.png`, `flowerpop-koi-b.png` | 162 × 298, 162 × 295 | the two koi under the pads | `ui.minigame.flowerpop.koi` |
 | R10 | `bubble-flowerpop.png` | 512 × 512 | flowers on a pad by a can: Home's Flower Pop bubble | `ui.home.bubble.flowerpop` |
 
+## S. Treasure Trail (the owner's pack "V5 Light" of 2026-12-19)
+
+Treasure Trail · Pirate Adventure's page (the owner's pack with his README, brief TreasureTrail_Agent.md, configs and motion
+demos), in the Decor folder `client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.Treasure*`; the kit's
+`TreasureTrailLook` lays the page out, the playtest's `TreasureTrailScreen` draws it). The originals stay in
+`tools/treasure-trail/source/` and the pack (source data, never APK assets); `python3 -I tools/treasure-trail/prepare_treasure.py
+<pack>` copies them (record `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`) and writes
+the configs as the kit's `TreasureTrailConfig` and `TreasureTrailLayout`. His demo's buttons and icons are not taken: the game's
+info, close, green pill, coin, boosters, check, popups, tooltip and sparkles are used. A missing picture is left out or drawn.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| S1 | `treasure-sea-bay.jpg`, `-cove.jpg`, `-moon.jpg` | 887 × 1774, JPEG | each region's sea, still, cross-faded on a region's change | `ui.minigame.treasure.ground` |
+| S2 | `treasure-shore.png` | 768 × 1536 | the shore over every sea, in the same transform | `ui.minigame.treasure.ground` |
+| S3 | `treasure-ship.png` | 384 × 395 | the ship bobbing in Bay and Cove | `ui.minigame.treasure.ship` |
+| S4 | `treasure-platform.png`, `treasure-bridge.png` | 574 × 428, 382 × 555 | the path's cells and the bridges between them | `ui.minigame.treasure.path` |
+| S5 | `treasure-island-bay.png`, `-cove.png`, `-moon.png` | 1218 × 645, 1218 × 609, 1254 × 723 | each region's reward island at its chest | `ui.minigame.treasure.island` |
+| S6 | `treasure-chest-<small/medium/grand>-closed.png`, `-open.png` | about 470 × 420 each | the chests by the route's position, closed and open | `ui.minigame.treasure.chest` |
+| S7 | `treasure-twig-idle.png`, `-wave.png`, `-jump.png`, `-joy.png` | 569 × 577, 543 × 577, 734 × 849, 695 × 849 | Twig the pirate's four poses | `ui.minigame.treasure.twig` |
+| S8 | `treasure-die.png`, `treasure-face-1.png` … `-4.png` | 471 × 484, 591 × 572 each | the dice's icon and the roll's faces | `ui.minigame.treasure.die` |
+| S9 | `treasure-fog.png`, `treasure-unknown.png` | 1536 × 329, 433 × 612 | the horizon's fog, the sign of a prize not shown yet | `ui.minigame.treasure.fog`, `.prize` |
+| S10 | `treasure-logo.png`, `treasure-scroll.png` | 1536 × 480, 559 × 489 | the logo (whole), the map's button | `ui.minigame.treasure.logo`, `.scroll` |
+| S11 | `treasure-map-parchment.png`, `treasure-map-bay.png`, `-cove.png`, `-moon.png`, `treasure-map-marker.png`, `treasure-map-cross.png` | 907 × 1536, 966 × about 510, 381 × 372, 376 × 372 | the map: the parchment, the islands' minis, the marker, the final's cross | `ui.minigame.treasure.map` |
+| S12 | `bubble-treasure.png` | 539 × 657 | Twig the pirate by an open chest: Home's Treasure bubble | `ui.home.bubble.treasure` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,
