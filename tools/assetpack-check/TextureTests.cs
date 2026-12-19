@@ -20,6 +20,9 @@ public sealed class TextureTests
         Assert.That(PhoneTextureProfile.Size("Assets/decor/ui9-pill-wood.png", 2002, 339, 1024), Is.EqualTo((1536, 260)));
         // Heart Week's map tiles are drawn across the screen's width: kept at the owner's 1080 x 2400.
         Assert.That(PhoneTextureProfile.Size("Assets/decor/heartweek-map-1.jpg", 1080, 2400, 1024), Is.EqualTo((1080, 2400)));
+        // The profile frames show at most about 280 px: shipped at 640 px.
+        Assert.That(PhoneTextureProfile.Size("Assets/decor/frame-royal-hearts.png", 1254, 1254, 1024), Is.EqualTo((640, 640)));
+        Assert.That(PhoneTextureProfile.Size("Assets/decor/frame-orange.png", 512, 512, 1024), Is.EqualTo((512, 512)));
     }
 
     [Test]

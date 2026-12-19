@@ -25,6 +25,10 @@ public static class PhoneTextureProfile
             _ when logical.StartsWith("Assets/decor/twig-sling.", StringComparison.Ordinal) => int.MaxValue,
             // Heart Week's map (the owner's four 1080 x 2400 tiles of 2026-12-15): drawn across the screen's width, kept as made.
             _ when logical.StartsWith("Assets/decor/heartweek-map-", StringComparison.Ordinal) => int.MaxValue,
+            // The profile frames (1254 px pictures laid over a 1254-unit canvas, so their pixel size is free) show at most about
+            // 280 px on a 1080 px screen: 640 keeps them twice as sharp as drawn and takes a quarter of the memory (6 MiB each
+            // decoded before, eight of them on the profile and its edit card).
+            _ when logical.StartsWith("Assets/decor/frame-", StringComparison.Ordinal) => 640,
             // The owner's decor pictures are mostly big pieces of the screens now (every popup's frame, the offers' sign, scene
             // and picture, Home's heroes and bubbles, the green pills, Play's flowers): kept as made up to 1536 px, never
             // squeezed to an icon's 384 and stretched back on the phone (the owner, 2026-12-15: the frame "blurry, a soap box").

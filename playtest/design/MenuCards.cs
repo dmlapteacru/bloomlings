@@ -114,10 +114,14 @@ namespace Bloomlings.Playtest.Design
             Kit.SecondaryButton(p,account,PlaytestText.T("account.panel.title"),()=>app.OpenOverlay(Overlay.Account),style:PopupDesign.Label);
             Box policy=ScreenLayout.CardButton(r.Body,account.Bottom+p.U(18),false,p.Scale);
             // The privacy policy and, beside it, the playtest's round statistics (the owner's word of 2026-12-18; opened over a
-            // level without leaving it, so the attempt goes on).
-            float half=(policy.Width-p.U(16))/2f;
-            Kit.SecondaryButton(p,new Box(policy.Left,policy.Top,policy.Left+half,policy.Bottom),PlaytestText.T("settings.privacy_policy"),()=>app.OpenOverlay(Overlay.PrivacyPolicy),style:PopupDesign.Label);
-            Kit.SecondaryButton(p,new Box(policy.Right-half,policy.Top,policy.Right,policy.Bottom),PlaytestText.T("dev.stats"),()=>{app.StatsPage=0;app.OpenOverlay(Overlay.RoundStats);},style:PopupDesign.Label);
+            // level without leaving it, so the attempt goes on) and the APK's performance meter (the lag of 2026-12-19: the
+            // frames, the drawing time, the waits for pictures; green while it shows).
+            float gap=p.U(16),room=policy.Width-2f*gap,wide=room*.4f,narrow=room*.3f;
+            Kit.SecondaryButton(p,new Box(policy.Left,policy.Top,policy.Left+wide,policy.Bottom),PlaytestText.T("settings.privacy_policy"),()=>app.OpenOverlay(Overlay.PrivacyPolicy),style:PopupDesign.Label);
+            Kit.SecondaryButton(p,new Box(policy.Left+wide+gap,policy.Top,policy.Left+wide+gap+narrow,policy.Bottom),PlaytestText.T("dev.stats"),()=>{app.StatsPage=0;app.OpenOverlay(Overlay.RoundStats);},style:PopupDesign.Label);
+            Box meter=new Box(policy.Right-narrow,policy.Top,policy.Right,policy.Bottom);
+            if(app.PerfMeter)Kit.PrimaryButton(p,meter,PlaytestText.T("dev.fps"),()=>app.PerfMeter=false);
+            else Kit.SecondaryButton(p,meter,PlaytestText.T("dev.fps"),()=>app.PerfMeter=true,style:PopupDesign.Label);
             Kit.EndCard(p);
         }
 

@@ -48,6 +48,40 @@ namespace Bloomlings.Playtest.Check
                 Expect(Finished(faulted) && errors == 1 && faulted.Failed("broken") && faulted.TryTake("valid", out _), "a failed decode is reported and does not strand later work");
             }
 
+            // Several workers: speculative work never takes the last one, so a visible request starts while two idle ones run.
+            using (var release2 = new ManualResetEventSlim())
+            using (var both = new CountdownEvent(2))
+            using (var pool = new PictureWorkQueue<object>(64, _ => { }, workers: 3))
+            {
+                int urgentThread = 0;
+                Func<object> blocked = () => { both.Signal(); release2.Wait(TimeSpan.FromSeconds(5)); return new object(); };
+                pool.Request("idle-1", 4, blocked);
+                pool.Request("idle-2", 4, blocked);
+                pool.Request("idle-3", 4, () => new object());
+                Expect(both.Wait(TimeSpan.FromSeconds(5)), "two idle pictures are made side by side");
+                Thread.Sleep(100);
+                Expect(!pool.Contains("idle-3") || pool.Pending == 3, "a third idle picture waits: the last worker stays free");
+                pool.Request("visible", 4, () => { urgentThread = Environment.CurrentManagedThreadId; return new object(); }, urgent: true);
+                Expect(SpinWait.SpinUntil(() => pool.TryTake("visible", out _), TimeSpan.FromSeconds(5)) && urgentThread != 0,
+                    "a visible picture is made while the idle ones still run");
+                release2.Set();
+                Expect(Finished(pool) && pool.TryTake("idle-3", out _), "the idle pictures finish afterwards");
+            }
+
+            // A stand-in of another size: the nearest cached one within the ratio, none past it, none once evicted.
+            var sized = new PictureCache<object>(1000, _ => { });
+            object bar = new object();
+            sized.Add("fill", 100, 40, bar, 16);
+            Expect(sized.TryGetNear("fill", 108, 40, 1.6f, out object near, out int nw, out int nh) && ReferenceEquals(near, bar) && nw == 100 && nh == 40,
+                "a picture a few pixels off stands in for the size being made");
+            Expect(!sized.TryGetNear("fill", 400, 40, 1.6f, out _, out _, out _) && !sized.TryGetNear("other", 100, 40, 1.6f, out _, out _, out _),
+                "no stand-in from a size far off or another key");
+            Expect(!sized.TryGetNear("fill", 100, 60, 1.6f, out _, out _, out _), "no stand-in of other proportions");
+            sized.NextFrame(); sized.NextFrame(); sized.NextFrame();
+            Expect(!sized.TryGetNear("fill", 108, 40, 1.6f, out _, out _, out _), "no stand-in from a size not drawn lately (a page opening)");
+            sized.TrimUnused();
+            Expect(!sized.TryGetNear("fill", 100, 40, 1.6f, out _, out _, out _), "an evicted size no longer stands in");
+
             var evicted = new List<object>();
             var cache = new PictureCache<object>(100, evicted.Add);
             object previous = new object(), visible = new object();

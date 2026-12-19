@@ -39,6 +39,15 @@ namespace Bloomlings.Playtest
 
             // The pictures, levels and picture library are the APK's assets, kept once (PlaytestFiles), before anything loads.
             PlaytestFiles.Source = new AndroidAssetFiles(Assets!);
+
+            // At most about 60 frames a second: the screens' motion is made for 60, and a phone at 90 or 120 Hz would draw
+            // every animated screen half as often again or twice as often (the heat the owner felt in his hand).
+            Android.Views.WindowManagerLayoutParams? attributes = Window?.Attributes;
+            if (attributes != null)
+            {
+                attributes.PreferredRefreshRate = 60f;
+                Window!.Attributes = attributes;
+            }
 #if ASSET_VERIFY
             if (Intent?.GetBooleanExtra("verify-assets", false) == true)
                 Droid.AssetVerification.Run(PlaytestFiles.Source, CacheDir!.AbsolutePath);

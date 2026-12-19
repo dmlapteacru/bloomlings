@@ -809,3 +809,4 @@ minigame.rooftop.avatar.sprig_heart_king_motion,Heart King
 minigame.rooftop.explain.chests,"Every chapter opens|a ^chest^: tap one|to see its prizes"
 minigame.rooftop.explain.sketch,"Tap any *hand* to build|that piece there"
 minigame.rooftop.explain.hearts,"Win levels to earn|*hearts*: each piece|costs a few"
+dev.fps,FPS

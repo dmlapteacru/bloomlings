@@ -44,3 +44,48 @@ The owner additionally requested 20% smaller actions in Shop Cosmetics and Anima
 ## Home fountain and light (2026-10-15)
 
 The Home courtyard and its three fountain layers now share lighter ivory/mint/jade materials and coherent focus. Home no longer receives the old extra Gaussian blur or 0.86 color multiplier; other scenes keep their existing finish. The opaque background retains atmospheric distance with more readable broad forms. Original canvas sizes, layer boxes, hero feet, shadows and animation cells are unchanged; only four existing images are replaced, adding about 232.5 KB before lossless Android packing. See `product/previews/home-light-v2/before-after.jpg` and the matching art source record.
+
+## The lag of 2026-12-19: workers, memory by the phone, stand-ins, calm Home, fewer calls
+
+The owner saw the waiting ring (the painter's, not the lotus loader) on nearly every screen, the Shop opening slowly and the
+phone warming. What the APK did then, measured on this machine with the preview's pictures and sizes:
+
+- A journey through the screens draws about 180 to 230 of the owner's pictures, 230 to 270 MiB decoded (a 1536 px decor
+  picture is up to 9 MiB, the eight profile frames 6 MiB each). The sprite cache held 64 MiB, so every page pushed the last
+  one out and was decoded again on the way back, and Home's idle warming of the Store, the Wardrobe, the Leaderboard, the
+  Album, the profile and Settings pushed each other out before they were used.
+- One worker made every picture, one after another: the Store's Shop tab alone was 1.1 s of rasters here, several seconds on a
+  phone, behind the ring.
+- A picture whose box changes size frame by frame (a bar's fill running, a card popping) waited for a new raster every 8 px,
+  holding the whole frame back with the ring each time.
+- Home with no card open drew every display frame forever (up to 120 a second on a 120 Hz phone) for motion made at 24 frames
+  a second, and each draw wrote the paint four to five times through Java (Reset and four setters).
+
+What changed:
+
+- Several picture workers (`PictureWorkQueue`, half the phone's cores, two to four); speculative warming never takes the last
+  one, so a visible request starts at once. Each worker keeps its own upload buffer.
+- The caches grow with the phone's memory (`AndroidPainter`, `ActivityManager.MemoryInfo.TotalMem`, nothing above the old
+  budgets on a low-memory phone): sprites 1/24 of it up to 256 MiB, made pictures 1/64 up to 128 MiB, hero and video frames
+  1/96 up to 96 MiB, ready results 1/128 up to 64 MiB; `adb logcat -s Bloomlings` says what this phone got. Twig's 74 slingshot
+  frames live with the hero frames, not with the pages' pictures. The profile frames ship at 640 px (`PhoneTextureProfile`;
+  their geometry is in canvas units, they show at most about 280 px).
+- A picture or mask being made at a new size shows its nearest cached size within 1.6× stretched meanwhile
+  (`PictureCache.TryGetNear`, the painter's `NearMask`), so a growing bar or a popping card never holds the frame.
+- The waiting sign shows only after a frame has waited 0.35 s (most waits end unseen) and is the game's lotus petals on a
+  parchment disc, lit one after another. While a frame waits and no picture has finished, the screens are not drawn again
+  (`DesignView`, `AndroidPainter.DrawRetained`), leaving the cores to the workers.
+- At most about 60 frames a second (`MainActivity`, the window's preferred refresh rate), and Home with no card open draws at
+  the calm rate (about 30 a second) once its bar's fill has run (`DesignApp.HomeSettleSeconds`) and while no reward flies.
+- The painter keeps its paint's state and writes only what changed (colour, style, stroke, shader, path effect, source
+  rectangle; the Java enum constants fetched once); rectangles and rounded boxes are drawn without a `RectF`.
+- The Shop's surfaces take shortcuts, byte for byte the same (`ShopBodyRaster.FastPaths`, `ShopBodyRasterTests`): a card's
+  deep inside comes from its row, the corner ribbon skips samples too far from its band to add anything. The Shop tab's
+  rasters here went from 1.1 s to 0.5 s; the slot panel, the boosters and the navigation buttons share `Framed`.
+- Settings has an "FPS" button beside Privacy policy and Stats: the APK's performance meter (`PerfMeter`) over the frames, per second
+  the frames drawn, those that waited, the screens' mean and slowest drawing time on the UI thread, the pictures queued and
+  the caches against their budgets.
+
+This APK draws with Android's own canvas, which the system renders on the GPU (hardware acceleration is on); what ran on the
+CPU was our own work: the pictures made in C#, the screens' drawing and the waits. None of this was measured on a phone here:
+the meter is there to read it on the owner's.

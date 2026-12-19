@@ -35,6 +35,7 @@
     <Compile Include="../../client/Assets/Bloomlings/Meta/Album/*.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/Profile/*.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/Clearing/*.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/EventRewards.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Services/Save/PlayerSave.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Services/Save/SaveSerializer.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Services/Save/SaveService.cs" />

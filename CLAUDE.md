@@ -132,7 +132,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   launch, `--perf-warm` with the APK's warming). The kit's pictures render big ones row band by row band on several cores
   (`UiRaster.Rows`, byte-identical to one thread); the full playtest keeps them in a 64 MiB cache and on disk between
   launches (`PictureStore`) and makes them ahead (`IPictureWarmer`: the splash warms the first screen while its ring
-  fills, an idle Home the level, Settings, the profile and the Store page, a level its Pause card). Both APKs carry the
+  fills, an idle Home the level, Settings, the profile and the Store page, a level its Pause card). Since the owner's lag
+  report of 2026-12-19 (`playtest/LOADING.md`, last section) the APK makes pictures on two to four workers, sizes its caches by
+  the phone's memory, stands a picture's nearest cached size in while a box grows frame by frame, shows the waiting sign (the
+  lotus petals) only after 0.35 s, runs at most about 60 frames a second and Home's idle motion at the calm rate, writes only
+  the paint's changed state, and Settings' "FPS" button (beside Privacy policy and Stats) draws its performance meter (`PerfMeter`);
+  `ShopBodyRaster.FastPaths` are the Shop surfaces' byte-identical shortcuts. Both APKs carry the
   pictures and the round levels as Android assets, once (`PlaytestFiles`, `AndroidAssetFiles`; embedded resources would
   be packed once for each of the three processors). The APK's pictures are shrunk by `tools/assetpack` (`PhoneTextureProfile`); the owner's
   decor pictures ship as made up to 1536 px since 2026-12-15 (they were squeezed to 384 px and looked blurry on the phone). Since spec 006 the APKs carry round levels only: the published set

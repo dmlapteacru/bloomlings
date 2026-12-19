@@ -492,6 +492,18 @@ namespace Bloomlings.Playtest.Design
         public bool BubbleTuner { get; set; }
 
         /// <summary>
+        /// Whether the APK draws its performance meter over the frames (Settings' "FPS" button beside Privacy policy and Stats; the frames drawn, the
+        /// drawing time, the waits for pictures and the caches, measured on the phone). Kept in memory only.
+        /// </summary>
+        public bool PerfMeter { get; set; }
+
+        /// <summary>
+        /// How long Home keeps every display frame after it shows (its bar's fill runs then) before its idle motion (the heroes'
+        /// breathing and takes, the bubbles' bobbing, the avatar's loop: 24 frames a second at most) is drawn at the calm rate.
+        /// </summary>
+        public const float HomeSettleSeconds = 1.6f;
+
+        /// <summary>
         /// Seconds since Home was last shown (the clock of its promo scenes, spec 005 FR-032, <see cref="HomePromo.Layers"/>):
         /// from Home's first frame, also after the splash.
         /// </summary>
@@ -617,6 +629,7 @@ namespace Bloomlings.Playtest.Design
             && _homeToastUntil <= Now
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
+                || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
                 || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));

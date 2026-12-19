@@ -20,6 +20,15 @@ namespace Bloomlings.Playtest.Droid
         private readonly DesignApp _app;
         private long _lastFrame;
         private long _preparingSince;
+
+        /// <summary>The workers' finished pictures and the time when the screens were last drawn while a frame waited.</summary>
+        private int _triedAtWork = -1;
+        private long _triedAt;
+
+        /// <summary>How long a waiting frame goes without the screens being drawn again when no picture has finished.</summary>
+        private const long RetryMs = 250;
+
+        private readonly PerfMeter _meter = new PerfMeter();
         private readonly long _clockOrigin = SystemClock.UptimeMillis();
         private int _insetTop;
         private int _insetBottom;
@@ -60,6 +69,7 @@ namespace Bloomlings.Playtest.Droid
 
             // The screen's density turns touch.slop and touch.swipe (dp) into pixels (160 dp to the inch).
             _painter.Dpi = (context.Resources?.DisplayMetrics?.Density ?? 0f) * 160f;
+            AndroidPainter.LogBudgets();
         }
 
         private static bool NetworkAvailable(Context context)
@@ -92,6 +102,7 @@ namespace Bloomlings.Playtest.Droid
 #pragma warning restore CA1422, CS0618
                 }
 
+                Retry();
                 Invalidate();
             }
 
@@ -102,6 +113,19 @@ namespace Bloomlings.Playtest.Droid
         {
             base.OnDraw(canvas);
             long now = SystemClock.UptimeMillis();
+            if (_painter.PreparingFrame && AndroidPainter.WorkDone == _triedAtWork && now - _triedAt < RetryMs)
+            {
+                // Nothing was made since the screens were last drawn: the same pictures would still be missing. Show the
+                // kept frame and the waiting sign only, and leave the cores to the picture workers.
+                _lastFrame = now;
+                _painter.DrawRetained(canvas);
+                if (_app.PerfMeter) _meter.Draw(canvas, now, 0, waited: true, _insetTop, Width);
+                PostInvalidateDelayed(33);
+                return;
+            }
+
+            _triedAtWork = AndroidPainter.WorkDone;
+            _triedAt = now;
             float dt = _lastFrame == 0 ? 0f : Math.Min(0.1f, (now - _lastFrame) / 1000f);
             _lastFrame = now;
             // Freeze animation/scroll clocks while retaining an old frame: no skipped promo or hero phases on reveal.
@@ -122,6 +146,11 @@ namespace Bloomlings.Playtest.Droid
                 _preparingSince = 0;
             }
             LogSlowFrame(start, before);
+            if (_app.PerfMeter)
+            {
+                _meter.Draw(canvas, now, PaintStats.Ms(System.Diagnostics.Stopwatch.GetTimestamp() - start), _painter.PreparingFrame, _insetTop, Width);
+            }
+
             if (_painter.PreparingFrame)
             {
                 PostInvalidateDelayed(33);
@@ -194,7 +223,20 @@ namespace Bloomlings.Playtest.Droid
         public void AppResumed()
         {
             _app.Resume();
+            Retry();
             Invalidate();
+        }
+
+        /// <summary>
+        /// The app's state changed by something other than a finished picture (back, a resume, the insets, a finger lifted):
+        /// a waiting frame draws the screens again at once instead of within <see cref="RetryMs"/>.
+        /// </summary>
+        private void Retry() => _triedAtWork = -1;
+
+        protected override void OnSizeChanged(int w, int h, int oldw, int oldh)
+        {
+            base.OnSizeChanged(w, h, oldw, oldh);
+            Retry();
         }
 
         /// <summary>
@@ -207,6 +249,7 @@ namespace Bloomlings.Playtest.Droid
             bool handled = _app.Back();
             if (handled)
             {
+                Retry();
                 Invalidate();
             }
 
@@ -227,6 +270,12 @@ namespace Bloomlings.Playtest.Droid
                     _painter.TouchUp(e.GetX(), e.GetY());
                 else if (e.ActionMasked == MotionEventActions.Up || e.ActionMasked == MotionEventActions.Cancel)
                     _painter.TouchCancel();
+                if (e.ActionMasked == MotionEventActions.Up || e.ActionMasked == MotionEventActions.Cancel)
+                {
+                    Retry();
+                    Invalidate();
+                }
+
                 return true;
             }
 

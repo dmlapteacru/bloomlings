@@ -5,14 +5,37 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>Colored card rims, inset reward panels and price capsules, shared by Unity and the playtest.</summary>
     public static class ShopBodyRaster
     {
+        /// <summary>
+        /// Whether the recipes take their shortcuts (on by default; the playtest's lag of 2026-12-19, the Shop's cards were its
+        /// slowest pictures): <see cref="Framed"/>, <see cref="Plaque"/> and <see cref="RaisedWell"/> take a box's deep inside
+        /// from its row (past the rim, the bevel and the cover's edge every mix of the recipe weighs nothing, so a sample there is
+        /// the row's face colour alone: made once a sample row instead of at every sample, most of a card's pixels), and
+        /// <see cref="Ribbon"/> skips the samples too far from its band and from its shadow to add anything. Byte for byte what
+        /// the whole recipe gives; off, every sample takes the whole recipe (the tests compare the two).
+        /// </summary>
+        public static bool FastPaths { get; set; } = true;
+
+        /// <summary>A margin past the last mix's edge, so a sample taken from its row is clear of every mix's rounding.</summary>
+        private const float DeepMargin = 0.01f;
+
         public static byte[] Framed(int width, int height, float radiusShare, ColorSet border, ColorSet face, float strokeShare, bool cushion = false, float bulge = 0, float paddingShare = 0.016f, float paddingMin = 2)
         {
             float size = Math.Min(width, height), radius = size * radiusShare, stroke = Math.Max(2, size * strokeShare);
             float padding = Math.Max(paddingMin, size * paddingShare), bevel = Math.Max(3, size * (cushion ? 0.16f : 0.05f));
             radius = Math.Min(radius, size * 0.5f - padding);
             byte[] pixels = new byte[width * height * 4];
+            // The deep inside: past the rim's mix, the bevel's and the cover's edge (see FastPaths, read once a picture).
+            bool fast = FastPaths;
+            float deep = Math.Max(stroke + bevel, Math.Max(stroke + 0.8f, 0.75f)) + DeepMargin;
+            Rgba deep0 = default, deep1 = default;
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
+                if (x == 0 && fast)
+                {
+                    deep0 = FramedInterior(face, y + 0.25f, height, cushion, bulge);
+                    deep1 = FramedInterior(face, y + 0.75f, height, cushion, bulge);
+                }
+
                 int i = (y * width + x) * 4;
                 float red = 0, green = 0, blue = 0, alpha = 0;
                 // Supersample both the silhouette and the curved rim; no hard concentric color steps.
@@ -23,6 +46,13 @@ namespace Bloomlings.Client.UI.Design
                     float qx = Math.Abs(dx) - (width * 0.5f - padding - radius), qy = Math.Abs(dy) - (height * 0.5f - padding - radius);
                     float ox = Math.Max(0, qx), oy = Math.Max(0, qy), outside = (float)Math.Sqrt(ox * ox + oy * oy);
                     float distance = outside + Math.Min(Math.Max(qx, qy), 0) - radius;
+                    if (fast && -distance >= deep)
+                    {
+                        Rgba row = sy == 0 ? deep0 : deep1;
+                        red += row.R; green += row.G; blue += row.B; alpha += 1f;
+                        continue;
+                    }
+
                     float nx = outside > 0.001f ? Math.Sign(dx) * ox / outside : qx > qy ? Math.Sign(dx) : 0;
                     float ny = outside > 0.001f ? Math.Sign(dy) * oy / outside : qy >= qx ? Math.Sign(dy) : 0;
                     float across = Clamp(-distance / stroke);
@@ -50,6 +80,20 @@ namespace Bloomlings.Client.UI.Design
             }
             return pixels;
         }
+
+        /// <summary><see cref="Framed"/>'s face at a sample row in its deep inside (its edge mix weighs nothing there).</summary>
+        private static Rgba FramedInterior(ColorSet face, float py, int height, bool cushion, float bulge)
+        {
+            Rgba interior = face.Top.Mix(face.Face, 0.2f + py / height * 0.42f);
+            if (cushion)
+            {
+                float shine = (float)Math.Exp(-Math.Pow((py - height * 0.26f) / (height * 0.18f), 2));
+                interior = interior.Mix(face.Lip, Smooth(0.5f, 0.96f, py / height) * bulge);
+                interior = interior.Mix(face.Top, shine * (0.35f + bulge));
+            }
+
+            return interior;
+        }
         /// <summary>
         /// A card of the owner's mockup of 2026-12-18 (the Shop's bundles and coin packs, the profile's cards): a rounded box of
         /// <paramref name="radius"/> pixels, a thin outer edge, a rim of <paramref name="rim"/> pixels lit at the top and deeper at
@@ -63,14 +107,31 @@ namespace Bloomlings.Client.UI.Design
             radius = Math.Min(radius, Math.Min(width, height) * 0.5f - pad);
             float edge = Math.Max(1.2f, rim * 0.16f), hair = Math.Max(1f, rim * 0.22f);
             rim = Math.Max(rim, edge + 1.5f);
+            // The deep inside: past the hairline's mix, the rim's, the edge's and the cover's (see FastPaths, read once a picture).
+            bool fast = FastPaths;
+            float deep = Math.Max(Math.Max(rim + (hair * 0.5f) + (0.9f * ((hair * 0.5f) + 0.5f)), rim + 0.7f), Math.Max(edge + 0.7f, 0.5f)) + DeepMargin;
+            Rgba deep0 = default, deep1 = default;
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
+                if (x == 0 && fast)
+                {
+                    deep0 = c.FaceTop.Mix(c.FaceBottom, Smooth(0.05f, 0.95f, (y + 0.25f - pad) / Math.Max(1f, height - pad * 2f)));
+                    deep1 = c.FaceTop.Mix(c.FaceBottom, Smooth(0.05f, 0.95f, (y + 0.75f - pad) / Math.Max(1f, height - pad * 2f)));
+                }
+
                 float red = 0, green = 0, blue = 0, alpha = 0;
                 for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
                 {
                     float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
                     (float d, float ny) = Rounded(px, py, pad, pad, width - pad, height - pad, radius);
                     float inside = -d;
+                    if (fast && inside >= deep)
+                    {
+                        Rgba row = sy == 0 ? deep0 : deep1;
+                        red += row.R; green += row.G; blue += row.B; alpha += 1f;
+                        continue;
+                    }
+
                     Rgba color;
                     float a;
                     if (inside > 0)
@@ -137,13 +198,31 @@ namespace Bloomlings.Client.UI.Design
             float left = spread, top = spread * ShopBodyDesign.WellShadowTop, right = width - spread, bottom = height - spread * ShopBodyDesign.WellShadowBottom;
             float shapeH = bottom - top, radius = Math.Min((right - left) * radiusShare, Math.Min(right - left, shapeH) * 0.5f);
             float line = Math.Max(1.5f, shapeH * 0.012f), edge = Math.Max(1f, shapeH * 0.007f), drop = spread * 0.28f;
+            // The deep inside: past the top line's mix, the lower shade's, the edge's and the cover's (see FastPaths); the shadow
+            // under it is covered there.
+            bool fast = FastPaths;
+            float deep = Math.Max(Math.Max(line * 1.6f, drop * 1.6f), Math.Max(edge * 1.8f, 0.5f)) + DeepMargin;
+            Rgba deep0 = default, deep1 = default;
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
+                if (x == 0 && fast)
+                {
+                    deep0 = c.Top.Mix(c.Bottom, Smooth(0.15f, 1f, (y + 0.25f - top) / shapeH));
+                    deep1 = c.Top.Mix(c.Bottom, Smooth(0.15f, 1f, (y + 0.75f - top) / shapeH));
+                }
+
                 float red = 0, green = 0, blue = 0, alpha = 0;
                 for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
                 {
                     float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
                     (float d, float ny) = Rounded(px, py, left, top, right, bottom, radius);
+                    if (fast && -d >= deep)
+                    {
+                        Rgba row = sy == 0 ? deep0 : deep1;
+                        red += row.R; green += row.G; blue += row.B; alpha += 1f;
+                        continue;
+                    }
+
                     float cover = Clamp(0.5f - d);
                     Rgba color = c.Top.Mix(c.Bottom, Smooth(0.15f, 1f, (py - top) / shapeH));
                     if (ny < 0) color = color.Mix(c.TopLine, (1 - Smooth(line * 0.5f, line * 1.6f, -d)) * Smooth(0.3f, 0.8f, -ny));
@@ -189,14 +268,41 @@ namespace Bloomlings.Client.UI.Design
             float el = (float)Math.Sqrt(ex * ex + ey * ey);
             ex /= el; ey /= el;
             float line = Math.Max(1.5f, half * 0.14f);
+            // How far each 8 px cell of the picture (and the rows above it the shadow looks up to) is from the band at least: a
+            // sample farther than the band's half from it and its shadow's half from it adds nothing (see FastPaths).
+            float lift = half * 0.22f;
+            const int cell = 8;
+            int gw = (width + cell - 1) / cell, top = -(int)Math.Ceiling(lift / cell) - 1, gh = ((height + cell - 1) / cell) - top;
+            float[]? near = null;
+            if (FastPaths)
+            {
+                near = new float[gw * gh];
+                for (int gy = 0; gy < gh; gy++) for (int gx = 0; gx < gw; gx++)
+                {
+                    float centre = Math.Abs(Across(points, (gx * cell) + (cell * 0.5f), ((gy + top) * cell) + (cell * 0.5f), ex, ey).Across);
+                    near[(gy * gw) + gx] = centre - (cell * 0.7072f) - 0.5f;
+                }
+            }
+
+            float Near(float px, float py)
+            {
+                int gx = (int)Math.Floor(px / cell), gy = (int)Math.Floor(py / cell) - top;
+                return gx < 0 || gx >= gw || gy < 0 || gy >= gh ? 0f : near![(gy * gw) + gx];
+            }
+
             for (int y = 0; y < height; y++) for (int x = 0; x < width; x++)
             {
                 float red = 0, green = 0, blue = 0, alpha = 0;
                 for (int sy = 0; sy < 2; sy++) for (int sx = 0; sx < 2; sx++)
                 {
                     float px = x + 0.25f + sx * 0.5f, py = y + 0.25f + sy * 0.5f;
+                    if (near != null && Near(px, py) >= half + 0.5f && Near(px, py - lift) >= half)
+                    {
+                        continue;
+                    }
+
                     (float across, float beyond) = Across(points, px, py, ex, ey);
-                    (float shadowAcross, float shadowBeyond) = Across(points, px, py - half * 0.22f, ex, ey);
+                    (float shadowAcross, float shadowBeyond) = Across(points, px, py - lift, ex, ey);
                     float a = Clamp(half - Math.Abs(across) + 0.5f) * Clamp(0.5f - beyond) * Clamp(px + 0.5f);
                     Rgba color;
                     if (a > 0)

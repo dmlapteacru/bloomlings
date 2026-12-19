@@ -26,11 +26,70 @@ namespace Bloomlings.Playtest.Droid
         /// <summary>How many vertical gradients are kept before they are all made again.</summary>
         private const int GradientCacheLimit = 256;
 
-        private static readonly Dictionary<(MaskKind Kind, string Key, int Size), Bitmap> Masks = new Dictionary<(MaskKind, string, int), Bitmap>();
+        private const long MiB = 1024L * 1024;
+
+        /// <summary>
+        /// The phone's memory (<c>ActivityManager.MemoryInfo.TotalMem</c>), 0 on a low-memory phone or when it cannot say: the
+        /// caches below grow with it. A page of the owner's pictures is 20 to 60 MiB decoded now (a 1536 px decor picture alone
+        /// is up to 9 MiB), so the old fixed 64 MiB of sprites dropped every page on the way to the next one and made it again
+        /// on the way back, behind the waiting ring. Must come before the caches (fields start in their order).
+        /// </summary>
+        private static readonly long s_ram = TotalRam();
+
+        /// <summary>A cache's budget: its share of the phone's memory, between its floor (the old fixed budget) and its ceiling.</summary>
+        private static long Budget(long floor, int share, long ceiling) => Math.Max(floor, Math.Min(ceiling, s_ram / share));
+
+        private static long TotalRam()
+        {
+            try
+            {
+                if (Android.App.Application.Context.GetSystemService(Android.Content.Context.ActivityService) is not Android.App.ActivityManager manager || manager.IsLowRamDevice)
+                {
+                    return 0;
+                }
+
+                using var info = new Android.App.ActivityManager.MemoryInfo();
+                manager.GetMemoryInfo(info);
+                return info.TotalMem;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+        }
+
+        private static readonly Dictionary<(MaskKind Kind, string Key, int Size), MaskMade> Masks = new Dictionary<(MaskKind, string, int), MaskMade>();
+
+        /// <summary>The sizes made of each mask, for a stand-in while a new size is made (<see cref="DrawMask"/>).</summary>
+        private static readonly Dictionary<(MaskKind Kind, string Key), List<MaskMade>> MaskSizes = new Dictionary<(MaskKind, string), List<MaskMade>>();
+
+        /// <summary>A made mask, its size and the last published frame that drew it.</summary>
+        private sealed class MaskMade
+        {
+            public MaskMade(Bitmap bitmap, int size)
+            {
+                Bitmap = bitmap;
+                Size = size;
+            }
+
+            public Bitmap Bitmap { get; }
+
+            public int Size { get; }
+
+            public long Drawn { get; set; }
+        }
+
+        /// <summary>How many frames have been published (the masks' clock of <see cref="MaskMade.Drawn"/>).</summary>
+        private static long s_published;
+
+        // The one new size of a picture or a mask being made while its stand-in shows: a bar's fill running asks for a new size
+        // every frame, and making each in turn would fill the workers and the ready results with sizes nobody draws.
+        private static readonly Dictionary<string, (int Width, int Height)> StandIns = new Dictionary<string, (int, int)>(StringComparer.Ordinal);
+        private static readonly Dictionary<(MaskKind Kind, string Key), int> MaskStandIns = new Dictionary<(MaskKind, string), int>();
         private static readonly Dictionary<string, Bitmap> Backdrops = new Dictionary<string, Bitmap>(StringComparer.Ordinal);
-        private static readonly PictureCache<Bitmap> Pictures = new PictureCache<Bitmap>(PictureCacheBytes, bitmap => bitmap.Dispose());
+        private static readonly PictureCache<Bitmap> Pictures = new PictureCache<Bitmap>(Budget(PictureCacheBytes, 64, 128 * MiB), bitmap => bitmap.Dispose());
         private static readonly Dictionary<(int Top, int Bottom, float Height), LinearGradient> Gradients = new Dictionary<(int, int, float), LinearGradient>();
-        private static readonly PictureCache<Bitmap> Sprites = new PictureCache<Bitmap>(64L * 1024 * 1024, bitmap => bitmap.Dispose());
+        private static readonly PictureCache<Bitmap> Sprites = new PictureCache<Bitmap>(Budget(64 * MiB, 24, 256 * MiB), bitmap => bitmap.Dispose());
         private static readonly PictureCache<Bitmap> Illustrations = new PictureCache<Bitmap>(16L * 1024 * 1024, bitmap => bitmap.Dispose());
         private static readonly Dictionary<string, (byte[], int, int)?> Alphas = new Dictionary<string, (byte[], int, int)?>(StringComparer.Ordinal);
         private static readonly HeroFrameStore HeroFrames = new HeroFrameStore(HeroFrameCacheBytes);
@@ -40,7 +99,33 @@ namespace Bloomlings.Playtest.Droid
         /// The hero frames that are not palette PNGs (Home's team, lossy WebP in full colour), decoded as any picture but held
         /// apart from <see cref="Sprites"/>, so four heroes playing never push the pages' pictures out.
         /// </summary>
-        private static readonly PictureCache<Bitmap> HeroSprites = new PictureCache<Bitmap>(HeroFrameCacheBytes, bitmap => bitmap.Dispose());
+        private static readonly PictureCache<Bitmap> HeroSprites = new PictureCache<Bitmap>(Budget(HeroFrameCacheBytes, 96, 96 * MiB), bitmap => bitmap.Dispose());
+
+        /// <summary>How close in size a cached picture or mask must be to stand in for one being made (each side, as a ratio).</summary>
+        private const float NearRatio = 1.6f;
+
+        // The Java enum constants, fetched once (each read of Paint.Style.Fill and the like is a call into Java).
+        private static readonly Paint.Style s_fillStyle = Paint.Style.Fill!;
+        private static readonly Paint.Style s_strokeStyle = Paint.Style.Stroke!;
+        private static readonly Paint.Style s_fillAndStroke = Paint.Style.FillAndStroke!;
+        private static readonly Paint.Cap s_roundCap = Paint.Cap.Round!;
+        private static readonly Paint.Cap s_buttCap = Paint.Cap.Butt!;
+        private static readonly Paint.Join s_roundJoin = Paint.Join.Round!;
+        private static readonly Paint.Join s_miterJoin = Paint.Join.Miter!;
+        private static readonly Shader.TileMode s_clamp = Shader.TileMode.Clamp!;
+        private static readonly Shader.TileMode s_repeat = Shader.TileMode.Repeat!;
+
+        // The paint's state as last written, so a draw writes only what changed: every write is a call into Java, and a
+        // screen draws hundreds to thousands of shapes and pictures a frame (the Reset and four setters each draw made
+        // before were most of a frame's calls). Only Fill, Stroke, Shade and Effect write the paint.
+        private int _paintColor = unchecked((int)0xFF000000);
+        private bool _paintStroke;
+        private float _paintWidth;
+        private Paint.Cap _paintCap = Paint.Cap.Butt!;
+        private Paint.Join _paintJoin = Paint.Join.Miter!;
+        private Shader? _paintShader;
+        private PathEffect? _paintEffect;
+        private int _sourceLeft, _sourceTop, _sourceRight, _sourceBottom;
 
         private readonly Paint _paint = new Paint(PaintFlags.AntiAlias | PaintFlags.FilterBitmap);
         private readonly Paint _text = new Paint(PaintFlags.AntiAlias);
@@ -129,19 +214,61 @@ namespace Bloomlings.Playtest.Droid
             if (published)
             {
                 // A retained display list still references its bitmaps. Do not evict/reuse them while it is displayed.
+                s_published++;
                 Pictures.NextFrame(); Sprites.NextFrame(); Illustrations.NextFrame();
                 HeroFrames.NextFrame(); HeroDraws.NextFrame(); HeroSprites.NextFrame();
             }
             else
             {
-                // This indicator has no assets of its own and cannot recursively wait on the picture worker.
-                float radius = Math.Max(12f, _width * .021f), x = _width * .5f, y = _height * .45f;
-                _paint.Reset(); _paint.AntiAlias = true; _paint.Color = new Color(255, 250, 230, 235);
-                _canvas.DrawCircle(x, y, radius * 1.7f, _paint);
-                _paint.SetStyle(Paint.Style.Stroke); _paint.StrokeWidth = radius * .24f;
-                _paint.StrokeCap = Paint.Cap.Round; _paint.Color = new Color(66, 135, 75);
-                _rect.Set(x - radius, y - radius, x + radius, y + radius);
-                _canvas.DrawArc(_rect, (Android.OS.SystemClock.UptimeMillis() % 1000) * .36f, 270f, false, _paint);
+                Waiting(Android.OS.SystemClock.UptimeMillis());
+            }
+
+            if (published)
+            {
+                _waitingSince = 0;
+            }
+        }
+
+        /// <summary>When the frame started waiting for its pictures (uptime ms), 0 while frames publish.</summary>
+        private long _waitingSince;
+
+        /// <summary>How long a frame waits for its pictures before the waiting sign shows (most waits end sooner, unseen).</summary>
+        private const long WaitingSignDelayMs = 350;
+
+        /// <summary>
+        /// The waiting sign over the kept frame, once it has waited <see cref="WaitingSignDelayMs"/>: the game's lotus petals in
+        /// a ring on a parchment disc, lit one after another (the splash's petals, not a system spinner). Drawn with plain
+        /// shapes: it has no pictures of its own and cannot wait for the picture workers itself.
+        /// </summary>
+        private void Waiting(long now)
+        {
+            if (_waitingSince == 0)
+            {
+                _waitingSince = now;
+            }
+
+            long waited = now - _waitingSince;
+            if (waited < WaitingSignDelayMs)
+            {
+                return;
+            }
+
+            float show = Math.Min(1f, (waited - WaitingSignDelayMs) / 200f);
+            float radius = Math.Max(14f, _width * .032f), x = _width * .5f, y = _height * .45f;
+            _canvas.DrawCircle(x, y, radius * 1.75f, Fill(DesignTokens.Colors.ParchmentTop.WithAlpha(0.94f * show)));
+            _canvas.DrawCircle(x, y, radius * 1.75f, Stroke(DesignTokens.Colors.ParchmentEdge.WithAlpha(show), radius * .12f, s_buttCap, s_miterJoin));
+            const int petals = 8;
+            float head = (now % 960) / 960f * petals;
+            for (int i = 0; i < petals; i++)
+            {
+                // The petal just lit is the brightest; the ones before it fade behind it.
+                float behind = (head - i + petals) % petals;
+                float lit = 0.25f + (0.75f * Math.Max(0f, 1f - (behind / 5f)));
+                _canvas.Save();
+                _canvas.Rotate(i * (360f / petals), x, y);
+                _rect.Set(x - (radius * .22f), y - (radius * 1.05f), x + (radius * .22f), y - (radius * .35f));
+                _canvas.DrawOval(_rect, Fill(DesignTokens.Colors.LotusFill.WithAlpha(show * lit)));
+                _canvas.Restore();
             }
         }
 
@@ -200,14 +327,101 @@ namespace Bloomlings.Playtest.Droid
 
         protected override void RestoreTransform() => _canvas.Restore();
 
+        /// <summary>The paint filling in <paramref name="color"/> (faded by the painter's alpha), with no shader or path effect.</summary>
         private Paint Fill(Rgba color)
         {
-            _paint.Reset();
-            _paint.AntiAlias = true;
-            _paint.FilterBitmap = true;
-            _paint.SetStyle(Paint.Style.Fill);
-            _paint.Color = ToColor(Faded(color, Alpha));
+            Plain();
+            if (_paintStroke)
+            {
+                _paint.SetStyle(s_fillStyle);
+                _paintStroke = false;
+            }
+
+            Ink(color);
             return _paint;
+        }
+
+        /// <summary>The paint stroking in <paramref name="color"/>, <paramref name="width"/> wide, with that cap and join.</summary>
+        private Paint Stroke(Rgba color, float width, Paint.Cap cap, Paint.Join join)
+        {
+            Plain();
+            if (!_paintStroke)
+            {
+                _paint.SetStyle(s_strokeStyle);
+                _paintStroke = true;
+            }
+
+            if (width != _paintWidth)
+            {
+                _paint.StrokeWidth = width;
+                _paintWidth = width;
+            }
+
+            if (!ReferenceEquals(cap, _paintCap))
+            {
+                _paint.StrokeCap = cap;
+                _paintCap = cap;
+            }
+
+            if (!ReferenceEquals(join, _paintJoin))
+            {
+                _paint.StrokeJoin = join;
+                _paintJoin = join;
+            }
+
+            Ink(color);
+            return _paint;
+        }
+
+        /// <summary>No shader and no path effect on the paint (both written only when one was set).</summary>
+        private void Plain()
+        {
+            Shade(null);
+            Effect(null);
+        }
+
+        private void Shade(Shader? shader)
+        {
+            if (!ReferenceEquals(shader, _paintShader))
+            {
+                _paint.SetShader(shader);
+                _paintShader = shader;
+            }
+        }
+
+        private void Effect(PathEffect? effect)
+        {
+            if (!ReferenceEquals(effect, _paintEffect))
+            {
+                _paint.SetPathEffect(effect);
+                _paintEffect = effect;
+            }
+        }
+
+        private void Ink(Rgba color)
+        {
+            Rgba c = Faded(color, Alpha);
+            int argb = (c.A << 24) | (c.R << 16) | (c.G << 8) | c.B;
+            if (argb != _paintColor)
+            {
+                _paint.Color = new Color(argb);
+                _paintColor = argb;
+            }
+        }
+
+        /// <summary>The source rectangle of a bitmap draw, written only when it changed.</summary>
+        private Rect Source(int left, int top, int right, int bottom)
+        {
+            if (left != _sourceLeft || top != _sourceTop || right != _sourceRight || bottom != _sourceBottom)
+            {
+                _source.Set(left, top, right, bottom);
+                _sourceLeft = left;
+                _sourceTop = top;
+                _sourceRight = right;
+                _sourceBottom = bottom;
+            }
+
+            return _source;
         }
 
         private static Color ToColor(Rgba c) => Color.Argb(c.A, c.R, c.G, c.B);
@@ -218,12 +432,12 @@ namespace Bloomlings.Playtest.Droid
             return _rect;
         }
 
-        public override void FillRect(Box box, Rgba color) => _canvas.DrawRect(R(box), Fill(color));
+        public override void FillRect(Box box, Rgba color) => _canvas.DrawRect(box.Left, box.Top, box.Right, box.Bottom, Fill(color));
 
         public override void FillRound(Box box, float radius, Rgba color)
         {
             float r = Math.Min(radius, box.Height / 2f);
-            _canvas.DrawRoundRect(R(box), r, r, Fill(color));
+            _canvas.DrawRoundRect(box.Left, box.Top, box.Right, box.Bottom, r, r, Fill(color));
         }
 
         public override void FillRoundGradient(Box box, float radius, Rgba top, Rgba bottom)
@@ -242,6 +456,7 @@ namespace Bloomlings.Playtest.Droid
             {
                 if (Gradients.Count >= GradientCacheLimit)
                 {
+                    Shade(null);
                     foreach (LinearGradient old in Gradients.Values)
                     {
                         old.Dispose();
@@ -250,50 +465,41 @@ namespace Bloomlings.Playtest.Droid
                     Gradients.Clear();
                 }
 
-                shader = new LinearGradient(0f, 0f, 0f, box.Height, from, to, Shader.TileMode.Clamp!);
+                shader = new LinearGradient(0f, 0f, 0f, box.Height, from, to, s_clamp);
                 Gradients[key] = shader;
             }
 
-            paint.SetShader(shader);
+            Shade(shader);
             float r = Math.Min(radius, box.Height / 2f);
             _canvas.Save();
             _canvas.Translate(0f, box.Top);
-            _rect.Set(box.Left, 0f, box.Right, box.Height);
-            _canvas.DrawRoundRect(_rect, r, r, paint);
+            _canvas.DrawRoundRect(box.Left, 0f, box.Right, box.Height, r, r, paint);
             _canvas.Restore();
-            paint.SetShader(null);
         }
 
         public override void StrokeRound(Box box, float radius, float width, Rgba color, float dashOn = 0f, float dashOff = 0f)
         {
-            Paint paint = Fill(color);
-            paint.SetStyle(Paint.Style.Stroke);
-            paint.StrokeWidth = width;
-            using DashPathEffect? dash = dashOn > 0f ? new DashPathEffect(new[] { dashOn, dashOff }, 0f) : null;
-            paint.SetPathEffect(dash);
+            Paint paint = Stroke(color, width, s_buttCap, s_miterJoin);
             float r = Math.Min(radius, box.Height / 2f);
-            _canvas.DrawRoundRect(R(box), r, r, paint);
-            paint.SetPathEffect(null);
+            if (dashOn > 0f)
+            {
+                using var dash = new DashPathEffect(new[] { dashOn, dashOff }, 0f);
+                Effect(dash);
+                _canvas.DrawRoundRect(box.Left, box.Top, box.Right, box.Bottom, r, r, paint);
+                Effect(null);
+                return;
+            }
+
+            _canvas.DrawRoundRect(box.Left, box.Top, box.Right, box.Bottom, r, r, paint);
         }
 
         public override void FillCircle(float cx, float cy, float r, Rgba color) => _canvas.DrawCircle(cx, cy, r, Fill(color));
 
-        public override void StrokeCircle(float cx, float cy, float r, float width, Rgba color)
-        {
-            Paint paint = Fill(color);
-            paint.SetStyle(Paint.Style.Stroke);
-            paint.StrokeWidth = width;
-            _canvas.DrawCircle(cx, cy, r, paint);
-        }
+        public override void StrokeCircle(float cx, float cy, float r, float width, Rgba color) =>
+            _canvas.DrawCircle(cx, cy, r, Stroke(color, width, s_buttCap, s_miterJoin));
 
-        public override void Line(float x0, float y0, float x1, float y1, float width, Rgba color)
-        {
-            Paint paint = Fill(color);
-            paint.SetStyle(Paint.Style.Stroke);
-            paint.StrokeWidth = width;
-            paint.StrokeCap = Paint.Cap.Round;
-            _canvas.DrawLine(x0, y0, x1, y1, paint);
-        }
+        public override void Line(float x0, float y0, float x1, float y1, float width, Rgba color) =>
+            _canvas.DrawLine(x0, y0, x1, y1, Stroke(color, width, s_roundCap, s_miterJoin));
 
         public override void FillPolygon(float[] points, int first, int count, Rgba color)
         {
@@ -314,12 +520,7 @@ namespace Bloomlings.Playtest.Droid
             }
 
             Polygon(points, first, count, closed);
-            Paint paint = Fill(color);
-            paint.SetStyle(Paint.Style.Stroke);
-            paint.StrokeWidth = width;
-            paint.StrokeJoin = Paint.Join.Round;
-            paint.StrokeCap = Paint.Cap.Round;
-            _canvas.DrawPath(_polygon, paint);
+            _canvas.DrawPath(_polygon, Stroke(color, width, s_roundCap, s_roundJoin));
         }
 
         // ---- Triangles of a picture (Slingshot+'s skins) ----
@@ -361,8 +562,13 @@ namespace Bloomlings.Playtest.Droid
 
             if (!MeshShaders.TryGetValue(key, out (Bitmap Bitmap, BitmapShader Shader) entry) || !ReferenceEquals(entry.Bitmap, bitmap))
             {
-                entry.Shader?.Dispose();
-                entry = (bitmap, new BitmapShader(bitmap, Shader.TileMode.Clamp!, Shader.TileMode.Clamp!));
+                if (entry.Shader != null)
+                {
+                    Shade(null);
+                    entry.Shader.Dispose();
+                }
+
+                entry = (bitmap, new BitmapShader(bitmap, s_clamp, s_clamp));
                 MeshShaders[key] = entry;
             }
 
@@ -381,12 +587,11 @@ namespace Bloomlings.Playtest.Droid
             }
 
             Paint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
-            paint.SetShader(entry.Shader);
+            Shade(entry.Shader);
             s_triangles ??= Canvas.VertexMode.Triangles;
 
             // vertexCount counts the floats of the vertices array (two a vertex), as does the texels'.
             _canvas.DrawVertices(s_triangles!, floats, vertices, 0, texels, 0, null, 0, null, 0, 0, paint);
-            paint.SetShader(null);
         }
 
         /// <summary>
@@ -495,8 +700,13 @@ namespace Bloomlings.Playtest.Droid
             (string, bool) shaderKey = (key, texture.Repeat);
             if (!IndexedShaders.TryGetValue(shaderKey, out (Bitmap Bitmap, BitmapShader Shader) entry) || !ReferenceEquals(entry.Bitmap, bitmap))
             {
-                entry.Shader?.Dispose();
-                Shader.TileMode mode = texture.Repeat ? Shader.TileMode.Repeat! : Shader.TileMode.Clamp!;
+                if (entry.Shader != null)
+                {
+                    Shade(null);
+                    entry.Shader.Dispose();
+                }
+
+                Shader.TileMode mode = texture.Repeat ? s_repeat : s_clamp;
                 if (texture.SpriteName == null && Math.Max(bitmap.Width, bitmap.Height) >= 256 && !bitmap.HasMipMap)
                 {
                     bitmap.HasMipMap = true;
@@ -536,14 +746,13 @@ namespace Bloomlings.Playtest.Droid
                 order[i] = unchecked((short)indices[firstIndex + i]);
             }
 
+            // The paint filters its bitmaps from the start (its flags) and nothing turns that off.
             Paint paint = Fill(Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha))));
-            paint.FilterBitmap = true;
-            paint.SetShader(entry.Shader);
+            Shade(entry.Shader);
             s_triangles ??= Canvas.VertexMode.Triangles;
 
             // vertexCount counts the floats of the vertices array (two a vertex), as does the texels'.
             _canvas.DrawVertices(s_triangles!, floats, vertices, 0, texels, 0, colors, 0, order, 0, indexCount, paint);
-            paint.SetShader(null);
         }
 
         private static T[] Exact<T>(Dictionary<int, T[]> arrays, int length)
@@ -636,32 +845,106 @@ namespace Bloomlings.Playtest.Droid
         private void DrawMask(MaskKind kind, string key, Func<float, float, float>? sdf, Box box, Rgba color)
         {
             int size = ShapeRaster.Quantize(Math.Max(box.Width, box.Height));
-            if (!Masks.TryGetValue((kind, key, size), out Bitmap? bitmap))
+            if (!Masks.TryGetValue((kind, key, size), out MaskMade? mask))
             {
                 string workKey = "mask/" + kind + "/" + key + "/" + size;
                 if (s_pictureWork.TryTake(workKey, out Bitmap ready))
                 {
-                    bitmap = ready;
-                    Masks[(kind, key, size)] = bitmap;
+                    mask = Adopt(kind, key, size, ready);
                 }
                 else
                 {
-                    Func<float, float, float> shape = kind switch
+                    MaskMade? near = _recording ? null : NearMask(kind, key, size);
+                    if (near == null)
                     {
-                        MaskKind.Shape => ShapeLibrary.Get(key),
-                        MaskKind.Skin => ShapeLibrary.SkinPattern(key),
-                        _ => sdf!,
-                    };
-                    Missing(workKey);
-                    s_pictureWork.Request(workKey, size * size, () =>
-                        WarmBitmap(ShapeRaster.Mask(shape, size, topDown: true), size * size, size, size, Bitmap.Config.Alpha8!), urgent: !_recording);
-                    return;
+                        Missing(workKey);
+                        RequestMask(kind, key, sdf, size, urgent: !_recording);
+                        return;
+                    }
+
+                    // A shape growing or shrinking frame by frame shows its nearest made mask while its own is made, one new
+                    // size at a time (as the pictures' stand-ins).
+                    if (MaskStandIns.TryGetValue((kind, key), out int flying))
+                    {
+                        string flyingKey = "mask/" + kind + "/" + key + "/" + flying;
+                        if (s_pictureWork.TryTake(flyingKey, out Bitmap landed))
+                        {
+                            Adopt(kind, key, flying, landed).Drawn = s_published;
+                            MaskStandIns.Remove((kind, key));
+                            near = NearMask(kind, key, size) ?? near;
+                        }
+                        else if (!s_pictureWork.Contains(flyingKey) || s_pictureWork.Failed(flyingKey))
+                        {
+                            MaskStandIns.Remove((kind, key));
+                        }
+                    }
+
+                    if (!MaskStandIns.ContainsKey((kind, key)))
+                    {
+                        MaskStandIns[(kind, key)] = size;
+                        RequestMask(kind, key, sdf, size, urgent: true);
+                    }
+
+                    mask = near;
                 }
             }
+
+            mask.Drawn = s_published;
             if (_recording) return;
 
-            _source.Set(0, 0, size, size);
-            _canvas.DrawBitmap(bitmap, _source, R(box), Fill(color));
+            _canvas.DrawBitmap(mask.Bitmap, Source(0, 0, mask.Size, mask.Size), R(box), Fill(color));
+        }
+
+        /// <summary>Keeps a made mask and lists its size among its shape's.</summary>
+        private static MaskMade Adopt(MaskKind kind, string key, int size, Bitmap bitmap)
+        {
+            var made = new MaskMade(bitmap, size);
+            Masks[(kind, key, size)] = made;
+            if (!MaskSizes.TryGetValue((kind, key), out List<MaskMade>? sizes))
+            {
+                sizes = new List<MaskMade>(1);
+                MaskSizes[(kind, key)] = sizes;
+            }
+
+            sizes.Add(made);
+            return made;
+        }
+
+        /// <summary>Asks the workers for a mask of a shape at a size.</summary>
+        private static void RequestMask(MaskKind kind, string key, Func<float, float, float>? sdf, int size, bool urgent)
+        {
+            Func<float, float, float> shape = kind switch
+            {
+                MaskKind.Shape => ShapeLibrary.Get(key),
+                MaskKind.Skin => ShapeLibrary.SkinPattern(key),
+                _ => sdf!,
+            };
+            s_pictureWork.Request("mask/" + kind + "/" + key + "/" + size, size * size, () =>
+                WarmBitmap(ShapeRaster.Mask(shape, size, topDown: true), size * size, size, size, Bitmap.Config.Alpha8!), urgent);
+        }
+
+        /// <summary>
+        /// The made mask of a shape nearest <paramref name="size"/> within <see cref="NearRatio"/> and drawn in one of the last
+        /// two published frames (a shape changing size on screen, not one first shown), or null.
+        /// </summary>
+        private static MaskMade? NearMask(MaskKind kind, string key, int size)
+        {
+            if (!MaskSizes.TryGetValue((kind, key), out List<MaskMade>? sizes))
+            {
+                return null;
+            }
+
+            MaskMade? best = null;
+            foreach (MaskMade made in sizes)
+            {
+                if (made.Drawn >= s_published - 2 && Math.Max(made.Size, size) <= NearRatio * Math.Min(made.Size, size)
+                    && (best == null || Math.Abs(made.Size - size) < Math.Abs(best.Size - size)))
+                {
+                    best = made;
+                }
+            }
+
+            return best;
         }
 
         private float MeasureAt(string text, TypeStyle style, float size)
@@ -704,14 +987,14 @@ namespace Bloomlings.Playtest.Droid
 
             if (style.Outline > 0f)
             {
-                _text.SetStyle(Paint.Style.Stroke);
+                _text.SetStyle(s_strokeStyle);
                 _text.StrokeWidth = style.Outline * Scale * (size / (style.Size * Scale));
-                _text.StrokeJoin = Paint.Join.Round;
+                _text.StrokeJoin = s_roundJoin;
                 _text.Color = ToColor(Faded(DesignTokens.Colors.TextOutline, Alpha));
                 _canvas.DrawText(shown, left, baseline, _text);
             }
 
-            _text.SetStyle(Paint.Style.Fill);
+            _text.SetStyle(s_fillStyle);
             _text.Color = ToColor(Faded(color, Alpha));
             _canvas.DrawText(shown, left, baseline, _text);
         }
@@ -721,10 +1004,10 @@ namespace Bloomlings.Playtest.Droid
         {
             float stroke = look.OutlineEm * size * 2f;
             (int count, float step) = Extrusion(look, size);
-            _text.StrokeJoin = Paint.Join.Round;
+            _text.StrokeJoin = s_roundJoin;
             if (look.ShadowAlpha > 0f)
             {
-                _text.SetStyle(Paint.Style.FillAndStroke);
+                _text.SetStyle(s_fillAndStroke);
                 _text.StrokeWidth = stroke;
                 _text.Color = ToColor(Faded(DesignTokens.Colors.GardenShadow.WithAlpha(look.ShadowAlpha), Alpha));
                 _text.SetMaskFilter(Blur(Math.Max(1f, 0.06f * size)));
@@ -734,14 +1017,14 @@ namespace Bloomlings.Playtest.Droid
 
             if (look.Emboss.HasValue)
             {
-                _text.SetStyle(Paint.Style.Fill);
+                _text.SetStyle(s_fillStyle);
                 _text.Color = ToColor(Faded(look.Emboss.Value, Alpha));
                 _canvas.DrawText(shown, left, baseline + (0.05f * size), _text);
             }
 
             if (stroke > 0f)
             {
-                _text.SetStyle(Paint.Style.FillAndStroke);
+                _text.SetStyle(s_fillAndStroke);
                 _text.StrokeWidth = stroke;
                 _text.Color = ToColor(Faded(look.Outline, Alpha));
                 for (int k = count; k >= 0; k--)
@@ -750,7 +1033,7 @@ namespace Bloomlings.Playtest.Droid
                 }
             }
 
-            _text.SetStyle(Paint.Style.Fill);
+            _text.SetStyle(s_fillStyle);
             _text.Color = ToColor(Faded(look.FillTop, Alpha));
 
             // The fill's gradient runs from 0 down to the letters' height, kept per colors and height (as the rounded
@@ -782,7 +1065,7 @@ namespace Bloomlings.Playtest.Droid
                     TextGradients.Clear();
                 }
 
-                shader = new LinearGradient(0f, 0f, 0f, height, new[] { top, bottom }, new[] { 0.3f, 1f }, Shader.TileMode.Clamp!);
+                shader = new LinearGradient(0f, 0f, 0f, height, new[] { top, bottom }, new[] { 0.3f, 1f }, s_clamp);
                 TextGradients[(top, bottom, height)] = shader;
             }
 
@@ -837,8 +1120,7 @@ namespace Bloomlings.Playtest.Droid
                 }
             }
             if (_recording) return;
-            _source.Set(0, 0, w, h);
-            _canvas.DrawBitmap(bitmap, _source, R(box), Fill(Rgba.White));
+            _canvas.DrawBitmap(bitmap, Source(0, 0, w, h), R(box), Fill(Rgba.White));
         }
 
         public override void Picture(string key, Box box, Func<int, int, byte[]> render)
@@ -859,6 +1141,38 @@ namespace Bloomlings.Playtest.Droid
                     bitmap = ready;
                     Pictures.Add(key, w, h, bitmap, bytes);
                 }
+                else if (!_recording && Pictures.TryGetNear(key, w, h, NearRatio, out Bitmap near, out int nw, out int nh))
+                {
+                    // A box growing or shrinking frame by frame (a bar's fill, a popping card) shows its nearest made size
+                    // stretched while its own is made, instead of holding the whole frame back every few pixels. One new size
+                    // is made at a time: once it lands it joins the cache (a nearer stand-in) and the size of that moment is next.
+                    if (StandIns.TryGetValue(key, out (int Width, int Height) flying))
+                    {
+                        string flyingKey = UiRaster.CacheKey(key, flying.Width, flying.Height);
+                        if (s_pictureWork.TryTake(flyingKey, out Bitmap landed))
+                        {
+                            Pictures.Add(key, flying.Width, flying.Height, landed, flying.Width * flying.Height * 4);
+                            StandIns.Remove(key);
+                            if (Pictures.TryGetNear(key, w, h, NearRatio, out Bitmap nearer, out int rw, out int rh))
+                            {
+                                (near, nw, nh) = (nearer, rw, rh);
+                            }
+                        }
+                        else if (!s_pictureWork.Contains(flyingKey) || s_pictureWork.Failed(flyingKey))
+                        {
+                            StandIns.Remove(key);
+                        }
+                    }
+
+                    if (!StandIns.ContainsKey(key))
+                    {
+                        StandIns[key] = (w, h);
+                        QueuePicture(key, w, h, render, urgent: true);
+                    }
+
+                    _canvas.DrawBitmap(near, Source(0, 0, nw, nh), R(box), Fill(Rgba.White));
+                    return;
+                }
                 else
                 {
                     Missing(cacheKey);
@@ -868,8 +1182,7 @@ namespace Bloomlings.Playtest.Droid
             }
             if (_recording) return;
 
-            _source.Set(0, 0, w, h);
-            _canvas.DrawBitmap(bitmap, _source, R(box), Fill(Rgba.White));
+            _canvas.DrawBitmap(bitmap, Source(0, 0, w, h), R(box), Fill(Rgba.White));
         }
 
         public void Illustration(string key, Box bounds, Action draw)
@@ -923,20 +1236,68 @@ namespace Bloomlings.Playtest.Droid
                     return;
                 }
             }
-            _source.Set(0, 0, w, h);
-            _canvas.DrawBitmap(bitmap, _source, R(bounds), Fill(Rgba.White));
+            _canvas.DrawBitmap(bitmap, Source(0, 0, w, h), R(bounds), Fill(Rgba.White));
         }
 
         // ---- Warming (IPictureWarmer) ----
 
+        /// <summary>
+        /// The picture workers: as many as half the phone's cores, two to four (one before: a page's 20 to 40 pictures were
+        /// decoded and made one after another, so the Shop waited seconds behind the ring on its first opening). Speculative
+        /// warming never takes the last one (<see cref="PictureWorkQueue{T}"/>).
+        /// </summary>
+        private static readonly int s_workers = Math.Max(2, Math.Min(4, Environment.ProcessorCount / 2));
+
         private static readonly PictureWorkQueue<Bitmap> s_pictureWork = new PictureWorkQueue<Bitmap>(
-            32L * 1024 * 1024, bitmap => bitmap.Dispose(),
-            () => Volatile.Read(ref s_redraw)?.Invoke(),
+            Budget(32 * MiB, 128, 64 * MiB), bitmap => bitmap.Dispose(),
+            () => { Interlocked.Increment(ref s_workDone); Volatile.Read(ref s_redraw)?.Invoke(); },
             error => Android.Util.Log.Warn("Bloomlings", "Picture preparation failed: " + error.Message),
-            bitmap => bitmap.AllocationByteCount);
-        private static Java.Nio.ByteBuffer? s_warmUpload;
-        private static IntPtr s_warmUploadAddress;
-        private static int s_warmUploadBytes;
+            bitmap => bitmap.AllocationByteCount,
+            s_workers);
+
+        private static int s_workDone;
+
+        /// <summary>How many pictures the workers have finished so far: a waiting frame is tried again only once it grew.</summary>
+        public static int WorkDone => Volatile.Read(ref s_workDone);
+
+        /// <summary>The pictures queued or being made.</summary>
+        public static int WorkPending => s_pictureWork.Pending;
+
+        /// <summary>The caches' bytes and budgets (MiB), for the performance meter.</summary>
+        public static (long Sprites, long SpriteBudget, long Made, long MadeBudget, long Heroes) CacheMiB =>
+            (Sprites.Bytes / MiB, Sprites.BudgetBytes / MiB, Pictures.Bytes / MiB, Pictures.BudgetBytes / MiB, HeroSprites.Bytes / MiB);
+
+        /// <summary>
+        /// Draws the kept frame and the waiting sign again without running the screens (<see cref="DesignView"/> while no
+        /// picture has finished since the last try): the screens' drawing is skipped while nothing can have changed, so the
+        /// workers have the cores.
+        /// </summary>
+        public void DrawRetained(Canvas canvas)
+        {
+            Canvas saved = _canvas;
+            _canvas = canvas;
+            try
+            {
+                if (_frames.Current != null) canvas.DrawPicture(_frames.Current);
+                else canvas.DrawColor(new Color(236, 244, 222));
+                Waiting(Android.OS.SystemClock.UptimeMillis());
+            }
+            finally
+            {
+                _canvas = saved;
+            }
+        }
+
+        /// <summary>Says once (<c>adb logcat -s Bloomlings</c>) what the caches and the workers were given on this phone.</summary>
+        public static void LogBudgets() =>
+            Android.Util.Log.Info("Bloomlings", $"pictures: {s_ram / MiB} MiB of memory, {s_workers} workers, sprites {Sprites.BudgetBytes / MiB} MiB, made {Pictures.BudgetBytes / MiB} MiB, hero frames {HeroSprites.BudgetBytes / MiB} MiB");
+
+        // Each worker's own direct upload buffer (several workers make pictures at once); one larger than
+        // UploadKeptBytes is let go after its picture.
+        [ThreadStatic] private static Java.Nio.ByteBuffer? s_warmUpload;
+        [ThreadStatic] private static IntPtr s_warmUploadAddress;
+        [ThreadStatic] private static int s_warmUploadBytes;
+        private const int UploadKeptBytes = 4 * 1024 * 1024;
         private static Bitmap? s_sinkBitmap;
         private static Canvas? s_sink;
         private bool _recording;
@@ -992,6 +1353,13 @@ namespace Bloomlings.Playtest.Droid
             System.Runtime.InteropServices.Marshal.Copy(pixels, 0, s_warmUploadAddress, bytes);
             s_warmUpload.Rewind();
             bitmap.CopyPixelsFromBuffer(s_warmUpload);
+            if (s_warmUploadBytes > UploadKeptBytes)
+            {
+                s_warmUpload.Dispose();
+                s_warmUpload = null;
+                s_warmUploadAddress = IntPtr.Zero;
+                s_warmUploadBytes = 0;
+            }
 
             // Asks the render thread to upload it to the GPU ahead too (from any thread, Android 7 and later).
             bitmap.PrepareToDraw();
@@ -1104,8 +1472,7 @@ namespace Bloomlings.Playtest.Droid
                 return;
             }
 
-            _source.Set((int)Math.Round(source.Left), (int)Math.Round(source.Top), (int)Math.Round(source.Right), (int)Math.Round(source.Bottom));
-            _canvas.DrawBitmap(picture.Value.Bitmap, _source, R(box), Fill(Rgba.White));
+            _canvas.DrawBitmap(picture.Value.Bitmap, Source((int)Math.Round(source.Left), (int)Math.Round(source.Top), (int)Math.Round(source.Right), (int)Math.Round(source.Bottom)), R(box), Fill(Rgba.White));
         }
 
         public override void Sprite(string name, Box box)
@@ -1117,8 +1484,7 @@ namespace Bloomlings.Playtest.Droid
             }
 
             (Bitmap bitmap, int w, int h) = picture.Value;
-            _source.Set(0, 0, w, h);
-            _canvas.DrawBitmap(bitmap, _source, R(Fit(box, w, h)), Fill(Rgba.White));
+            _canvas.DrawBitmap(bitmap, Source(0, 0, w, h), R(Fit(box, w, h)), Fill(Rgba.White));
         }
 
         public override void SpriteSkin(string name, Box box, string skinShape, Rgba tint)
@@ -1137,8 +1503,7 @@ namespace Bloomlings.Playtest.Droid
             using var mask = new Paint(PaintFlags.AntiAlias | PaintFlags.FilterBitmap);
             using var mode = new PorterDuffXfermode(PorterDuff.Mode.DstIn!);
             mask.SetXfermode(mode);
-            _source.Set(0, 0, w, h);
-            _canvas.DrawBitmap(bitmap, _source, R(fitted), mask);
+            _canvas.DrawBitmap(bitmap, Source(0, 0, w, h), R(fitted), mask);
             _canvas.RestoreToCount(layer);
         }
 
@@ -1151,8 +1516,7 @@ namespace Bloomlings.Playtest.Droid
             using var paint=new Paint(PaintFlags.AntiAlias|PaintFlags.FilterBitmap);
             paint.SetColorFilter(filter);
             paint.Alpha=(int)(tint.A*Alpha);
-            _source.Set(0,0,w,h);
-            _canvas.DrawBitmap(bitmap,_source,R(Fit(box,w,h)),paint);
+            _canvas.DrawBitmap(bitmap,Source(0,0,w,h),R(Fit(box,w,h)),paint);
         }
 
         /// <summary>
@@ -1183,7 +1547,7 @@ namespace Bloomlings.Playtest.Droid
         /// <summary>A picture the APK carries (a character or an owner picture, <see cref="PlaytestFiles"/>), decoded once; null (logged once) when it is missing.</summary>
         private Bitmap? LoadSprite(string name)
         {
-            PictureCache<Bitmap> cache = IsHeroFrame(name) ? HeroSprites : Sprites;
+            PictureCache<Bitmap> cache = IsHeroFrame(name) || IsMotionFrame(name) ? HeroSprites : Sprites;
             if (cache.TryGet(name, 0, 0, out Bitmap cached)) return cached;
             if (!SpriteExists(name) || s_pictureWork.Failed("sprite/" + name)) return null;
             if (s_pictureWork.TryTake("sprite/" + name, out Bitmap ready))
@@ -1200,6 +1564,12 @@ namespace Bloomlings.Playtest.Droid
             }, urgent: !_recording);
             return null;
         }
+
+        /// <summary>
+        /// Twig's slingshot frames (<c>decor/twig-sling.NN</c>, 74 of them at about 1.3 MiB decoded): kept with the hero frames,
+        /// so a shot never pushes the page's pictures out of <see cref="Sprites"/>.
+        /// </summary>
+        private static bool IsMotionFrame(string name) => name.StartsWith("decor/twig-sling.", StringComparison.Ordinal);
 
         private static Bitmap? DecodeSprite(string name)
         {
