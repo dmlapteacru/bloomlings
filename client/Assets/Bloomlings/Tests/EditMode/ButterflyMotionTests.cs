@@ -8,9 +8,11 @@ namespace Bloomlings.Client.Tests
 {
     /// <summary>
     /// Butterfly Catch's flight (the owner's A+ brief of 2026-12-19, its checklist): passes both ways and a U-turn through ±π
-    /// without a side slip, a jerk or a full turn round; the flight rectangle kept; the inner wing narrowed on a turn and the
-    /// widths in range; no two butterflies flapping in step; glides open; the altitude in range; the net testing only the logical
-    /// centre; the catch's animation; a pause; 30 and 60 frames a second; nothing allocated.
+    /// without a side slip, a jerk or a full turn round; the flight rectangle kept, after a flight in too; the inner wing narrowed
+    /// on a turn (read off the drawn heading) and the widths in range; no two butterflies flapping in step; glides open; the
+    /// altitude in range; pairs that meet and part; a startle fleeing away, in a corner too; the net testing only the logical
+    /// centre; the catch's animation; a pause; 30, 60, 240 and uneven frames flying the same meadow; odd settings never hanging
+    /// it; nothing allocated.
     /// </summary>
     public class ButterflyMotionTests
     {
@@ -73,22 +75,33 @@ namespace Bloomlings.Client.Tests
             Assert.That(across, Is.InRange(4f, 6f), "a calm butterfly crosses the field's width in 4–6 s");
         }
 
-        [Test]
-        public void EveryInsect_KeepsInsideTheFlightRectangle_ForThreeMinutes()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void EveryInsect_KeepsInsideTheFlightRectangle_ForThreeMinutes(bool enter)
         {
-            var motion = new ButterflyMotion(Meadow(15));
+            var motion = new ButterflyMotion(Meadow(15), null, enter);
+            int entering = 0;
             for (int frame = 0; frame < 3 * 60 * 60; frame++)
             {
                 motion.Update(Frame);
                 for (int i = 0; i < 15; i++)
                 {
                     ButterflyPose p = motion.Pose(i);
+                    if (enter && p.State == ButterflyState.Entering)
+                    {
+                        // Only the flight in may cross the side (and the plaque or the tray on its way).
+                        entering++;
+                        continue;
+                    }
+
                     if (p.State != ButterflyState.Flying || !InFlight(p, 0.01f))
                     {
                         Assert.Fail("insect " + i + " " + p.State + " at " + p.X + ", " + p.Y + " (frame " + frame + "): never under the UI");
                     }
                 }
             }
+
+            Assert.That(entering > 0, Is.EqualTo(enter), "the flight in is skipped only while it lasts");
         }
 
         [Test]
@@ -131,7 +144,7 @@ namespace Bloomlings.Client.Tests
         public void StartlesAnywhere_AndUnevenFrames_KeepTheFlightInsideAndSmooth()
         {
             double worstOut = 0, worstStep = 0, worstJump = 0;
-            int startles = 0;
+            int startles = 0, moving = 0, aligned = 0;
             for (int salt = 1; salt <= 6; salt++)
             {
                 var random = new Random(salt);
@@ -163,6 +176,13 @@ namespace Bloomlings.Client.Tests
                         worstOut = Math.Max(worstOut, Math.Max(Math.Max(ButterflyField.FlightLeft - p.X, p.X - ButterflyField.FlightRight), Math.Max(ButterflyField.FlightTop - p.Y, p.Y - ButterflyField.FlightBottom)));
                         worstStep = Math.Max(worstStep, Math.Abs(Wrap(p.Angle - last[i].Angle)) * Frame / dt);
                         worstJump = Math.Max(worstJump, Math.Max(Math.Abs(p.LeftWidth - last[i].LeftWidth), Math.Abs(p.RightWidth - last[i].RightWidth)) * Frame / dt);
+                        double dx = p.X - last[i].X, dy = p.Y - last[i].Y;
+                        if (Math.Sqrt((dx * dx) + (dy * dy)) / dt > 40)
+                        {
+                            moving++;
+                            aligned += Math.Abs(Wrap(p.Angle - Math.Atan2(dx, -dy))) < 35 * Math.PI / 180 ? 1 : 0;
+                        }
+
                         last[i] = p;
                     }
                 }
@@ -172,6 +192,105 @@ namespace Bloomlings.Client.Tests
             Assert.That(worstOut, Is.LessThanOrEqualTo(0.01), "inside the flight rectangle, fleeing from anywhere");
             Assert.That(worstStep, Is.LessThan(0.35), "no jerk in the heading (per 1/60 s)");
             Assert.That(worstJump, Is.LessThan(0.15), "no jump in the widths (per 1/60 s)");
+            Assert.That(aligned, Is.GreaterThanOrEqualTo(0.95 * moving), "antennae forward after a re-plan mid-leg too: no side slip");
+        }
+
+        [Test]
+        public void AStartle_FleesAwayFromTheNet_ForItsWholeWhile_EvenInACorner()
+        {
+            // A butterfly by a corner of the flight rectangle, the net landing on its meadow side: it flees away the whole time
+            // it is startled (every leg a flight away, none a calm arc toward the middle and the net), then calms down.
+            float[] xs = { ButterflyField.FlightLeft, ButterflyField.FlightRight };
+            float[] ys = { ButterflyField.FlightTop, ButterflyField.FlightBottom };
+            float midX = (ButterflyField.FlightLeft + ButterflyField.FlightRight) / 2, midY = (ButterflyField.FlightTop + ButterflyField.FlightBottom) / 2;
+            int startles = 0, away = 0;
+            double nearest = double.MaxValue;
+            for (uint seed = 1; seed <= 30; seed++)
+            {
+                foreach (float cx in xs)
+                {
+                    foreach (float cy in ys)
+                    {
+                        var motion = new ButterflyMotion(new[] { new ButterflyInsect(0, false, ButterflyColor.Pink, cx, cy, seed) });
+                        ButterflyFlightSettings s = motion.Settings;
+                        for (int frame = 0; frame < 12; frame++)
+                        {
+                            motion.Update(Frame);
+                        }
+
+                        ButterflyPose at = motion.Pose(0);
+                        double tx = midX - at.X, ty = midY - at.Y, tl = Math.Sqrt((tx * tx) + (ty * ty));
+                        float netX = at.X + (float)(tx / tl * 70), netY = at.Y + (float)(ty / tl * 70);
+                        motion.Startle(0, netX, netY);
+                        startles++;
+                        int frames = (int)(s.StartleSeconds / Frame);
+                        for (int frame = 0; frame < frames; frame++)
+                        {
+                            motion.Update(Frame);
+                            ButterflyPose p = motion.Pose(0);
+                            Assert.That(p.Leg, Is.EqualTo(ButterflyLeg.Flee), "seed " + seed + " at " + cx + ", " + cy + ": fleeing while startled");
+                        }
+
+                        ButterflyPose end = motion.Pose(0);
+                        double gone = Math.Sqrt(Math.Pow(end.X - netX, 2) + Math.Pow(end.Y - netY, 2));
+                        nearest = Math.Min(nearest, gone);
+
+                        // Startled 70 units from the net, it ends well over that (a corner first takes a turn round, then the edge).
+                        away += gone > 120 ? 1 : 0;
+                        for (int frame = 0; frame < 3 * 60; frame++)
+                        {
+                            motion.Update(Frame);
+                        }
+
+                        Assert.That(motion.Pose(0).Leg, Is.Not.EqualTo(ButterflyLeg.Flee), "calmed down");
+                    }
+                }
+            }
+
+            Assert.That(away, Is.EqualTo(startles), "well away from the net once the startle is over (nearest " + nearest + ")");
+        }
+
+        [TestCase(0f, 110f)]
+        [TestCase(-5f, 110f)]
+        [TestCase(18f, float.PositiveInfinity)]
+        public void OddTurnSettings_NeverHangTheFlight(float minTurnRadius, float turnArcRadiusMax)
+        {
+            // A tuner may set the tightest turn to nothing or a turning arc's radius to anything while the meadow flies; the
+            // search for a turning arc is bounded, so the flight goes on (startled into the corners, many targets lie behind).
+            var settings = new ButterflyFlightSettings { MinTurnRadius = minTurnRadius, TurnArcRadiusMax = turnArcRadiusMax };
+            Exception? error = null;
+            int flying = 0;
+            var thread = new System.Threading.Thread(() =>
+            {
+                try
+                {
+                    var motion = new ButterflyMotion(Meadow(15), settings);
+                    var random = new Random(5);
+                    for (int frame = 0; frame < 30 * 60; frame++)
+                    {
+                        if (frame % 20 == 0)
+                        {
+                            int id = random.Next(15);
+                            ButterflyPose at = motion.Pose(id);
+                            float toX = at.X < ButterflyField.Width / 2 ? 1 : -1, toY = at.Y < ButterflyField.Height / 2 ? 1 : -1;
+                            motion.Startle(id, at.X + (toX * 60), at.Y + (toY * 60));
+                        }
+
+                        motion.Update(Frame);
+                    }
+
+                    flying = motion.Flying;
+                }
+                catch (Exception e)
+                {
+                    error = e;
+                }
+            })
+            { IsBackground = true };
+            thread.Start();
+            Assert.That(thread.Join(TimeSpan.FromSeconds(60)), Is.True, "the flight never hangs");
+            Assert.That(error, Is.Null);
+            Assert.That(flying, Is.EqualTo(15));
         }
 
         [Test]
@@ -306,20 +425,40 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheInnerWing_NarrowsOnATurn_AndBothComeBackOnAStraight()
         {
+            // The turn is read off the drawn heading itself (delta > 0: the angle growing, clockwise on the screen with y down),
+            // never off the flight's own idea of it, so a turn's sign mixed up anywhere would narrow the wrong wing and fail here.
             var motion = new ButterflyMotion(SixButterflies());
             float soft = motion.Settings.SoftTurnRate, straightRate = motion.Settings.StraightTurnRate;
             var turning = new int[6];
             var straight = new int[6];
-            int clockwise = 0, counter = 0, straights = 0;
+            var open = new int[6];
+            var last = new ButterflyPose[6];
+            for (int i = 0; i < 6; i++)
+            {
+                last[i] = motion.Pose(i);
+            }
+
+            int clockwise = 0, counter = 0, straights = 0, agreeing = 0, signed = 0;
             for (int frame = 0; frame < 120 * 60; frame++)
             {
                 motion.Update(Frame);
                 for (int i = 0; i < 6; i++)
                 {
                     ButterflyPose p = motion.Pose(i);
-                    turning[i] = p.TurnRate > soft ? Math.Max(1, turning[i] + 1) : p.TurnRate < -soft ? Math.Min(-1, turning[i] - 1) : 0;
-                    straight[i] = Math.Abs(p.TurnRate) < straightRate && p.Speed > 20 ? straight[i] + 1 : 0;
-                    if (p.Gliding || p.Hovering)
+                    double d = Wrap(p.Angle - last[i].Angle) / Frame;
+                    last[i] = p;
+                    turning[i] = d > soft ? Math.Max(1, turning[i] + 1) : d < -soft ? Math.Min(-1, turning[i] - 1) : 0;
+                    straight[i] = Math.Abs(d) < straightRate && p.Speed > 20 ? straight[i] + 1 : 0;
+
+                    // The wings held open (a glide, a hover's pause) and the few frames they take to close again are no flap.
+                    open[i] = p.Gliding || p.Hovering ? 12 : Math.Max(0, open[i] - 1);
+                    if (Math.Abs(d) > soft)
+                    {
+                        signed++;
+                        agreeing += Math.Sign(p.TurnRate) == Math.Sign(d) ? 1 : 0;
+                    }
+
+                    if (open[i] > 0)
                     {
                         continue;
                     }
@@ -327,12 +466,12 @@ namespace Bloomlings.Client.Tests
                     if (turning[i] >= 15)
                     {
                         clockwise++;
-                        Assert.That(p.RightWidth, Is.LessThan(p.LeftWidth), "turning clockwise (delta > 0) the right wing is the inner one");
+                        Assert.That(p.RightWidth, Is.LessThan(p.LeftWidth), "the heading turning clockwise (delta > 0): the right wing is the inner one");
                     }
                     else if (turning[i] <= -15)
                     {
                         counter++;
-                        Assert.That(p.LeftWidth, Is.LessThan(p.RightWidth), "turning anticlockwise the left wing is the inner one");
+                        Assert.That(p.LeftWidth, Is.LessThan(p.RightWidth), "the heading turning anticlockwise: the left wing is the inner one");
                     }
                     else if (straight[i] >= 36)
                     {
@@ -345,6 +484,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(clockwise, Is.GreaterThan(100));
             Assert.That(counter, Is.GreaterThan(100));
             Assert.That(straights, Is.GreaterThan(100));
+            Assert.That(agreeing, Is.GreaterThanOrEqualTo(0.98 * signed), "the pose's TurnRate has the drawn heading's sign");
         }
 
         [Test]
@@ -431,15 +571,26 @@ namespace Bloomlings.Client.Tests
         public void AHover_ByAnEdge_AlternatesBurstsWithPauses()
         {
             var motion = new ButterflyMotion(SixButterflies());
-            float edge = motion.Settings.HoverInset + 30f;
+            ButterflyFlightSettings s = motion.Settings;
+            float edge = s.HoverInset + 30f;
             int hovers = 0, open = 0, flapping = 0;
             var was = new bool[6];
+            var lasted = new int[6];
+            double shortest = double.MaxValue, longest = 0;
             for (int frame = 0; frame < 120 * 60; frame++)
             {
                 motion.Update(Frame);
                 for (int i = 0; i < 6; i++)
                 {
                     ButterflyPose p = motion.Pose(i);
+                    lasted[i] = p.Hovering ? lasted[i] + 1 : lasted[i];
+                    if (!p.Hovering && was[i])
+                    {
+                        shortest = Math.Min(shortest, lasted[i] * Frame);
+                        longest = Math.Max(longest, lasted[i] * Frame);
+                        lasted[i] = 0;
+                    }
+
                     if (p.Hovering && !was[i])
                     {
                         hovers++;
@@ -459,6 +610,8 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(hovers, Is.GreaterThan(5));
+            Assert.That(shortest, Is.GreaterThanOrEqualTo(s.HoverMinSeconds - 0.05), "each hover lasts its 0.5-1.5 s");
+            Assert.That(longest, Is.LessThanOrEqualTo(s.HoverMaxSeconds + 0.1), "each hover lasts its 0.5-1.5 s");
             Assert.That(open, Is.GreaterThan(20), "pauses with the wings held open");
             Assert.That(flapping, Is.GreaterThan(20), "bursts of flaps");
         }
@@ -631,8 +784,8 @@ namespace Bloomlings.Client.Tests
             {
                 Assert.That(routes30[i], Is.EqualTo(routes60[i]), "insect " + i + "'s route choices");
                 Assert.That(routes30[i].Count, Is.GreaterThan(5));
-                Assert.That(thirty.Pose(i).X, Is.EqualTo(sixty.Pose(i).X).Within(3f));
-                Assert.That(thirty.Pose(i).Y, Is.EqualTo(sixty.Pose(i).Y).Within(3f));
+                Assert.That(thirty.Pose(i).X, Is.EqualTo(sixty.Pose(i).X).Within(0.01f));
+                Assert.That(thirty.Pose(i).Y, Is.EqualTo(sixty.Pose(i).Y).Within(0.01f));
             }
 
             static void Note(List<(int, ButterflyLeg)> route, ButterflyPose p)
@@ -642,6 +795,95 @@ namespace Bloomlings.Client.Tests
                     route.Add((p.Legs, p.Leg));
                 }
             }
+        }
+
+        [Test]
+        public void UnevenFrames_FlyTheSameMeadow_AsSteadyOnes()
+        {
+            // A phone's frames are never exactly 1/60 s: two in a row of 16.6 and 16.7 ms, say. The flight's fixed steps make the
+            // meadow the same: after every pair of frames that adds up to two steady ones, every insect is where it is at 60
+            // frames a second, and a frame shorter than a step still moves it (drawn between the steps).
+            var steady = new ButterflyMotion(Meadow(15));
+            var uneven = new ButterflyMotion(Meadow(15));
+            var random = new Random(7);
+            var legs = new Dictionary<int, ButterflyLeg>[15];
+            for (int i = 0; i < 15; i++)
+            {
+                legs[i] = new Dictionary<int, ButterflyLeg>();
+            }
+
+            double worst = 0;
+            int changes = 0;
+            for (int pair = 0; pair < 20 * 30; pair++)
+            {
+                float first = pair == 0 ? 0.0166f : (float)((1.0 / 60) + ((random.NextDouble() * 0.004) - 0.002));
+                float second = (float)((2.0 * (1f / 60f)) - first);
+                steady.Update(Frame);
+                steady.Update(Frame);
+                uneven.Update(first);
+                uneven.Update(second);
+                for (int i = 0; i < 15; i++)
+                {
+                    ButterflyPose a = steady.Pose(i), b = uneven.Pose(i);
+                    worst = Math.Max(worst, Math.Max(Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y)));
+                    Assert.That((b.Legs, b.Leg, b.State), Is.EqualTo((a.Legs, a.Leg, a.State)), "insect " + i + "'s route choices");
+                    if (!legs[i].ContainsKey(a.Legs))
+                    {
+                        legs[i][a.Legs] = a.Leg;
+                        changes++;
+                    }
+                }
+            }
+
+            Assert.That(changes, Is.GreaterThan(15 * 6), "the routes went on");
+            Assert.That(worst, Is.LessThan(0.01), "the same places, frame pair by frame pair");
+
+            // Frames anywhere from 240 to 30 a second, mixed, adding up to the steady run's 20 s.
+            var mixed = new ButterflyMotion(Meadow(15));
+            double left = 20 * 60 * (double)Frame;
+            int frames = 0;
+            while (left > 1e-9)
+            {
+                float dt = left < 0.035 ? (float)left : (float)(0.004 + (random.NextDouble() * 0.03));
+                mixed.Update(dt);
+                left -= dt;
+                frames++;
+            }
+
+            Assert.That(frames, Is.GreaterThan(800));
+            for (int i = 0; i < 15; i++)
+            {
+                ButterflyPose a = steady.Pose(i), b = mixed.Pose(i);
+                Assert.That((b.Legs, b.Leg, b.State), Is.EqualTo((a.Legs, a.Leg, a.State)), "insect " + i + "'s routes");
+                Assert.That(b.X, Is.EqualTo(a.X).Within(0.01f));
+                Assert.That(b.Y, Is.EqualTo(a.Y).Within(0.01f));
+            }
+
+            // At 240 frames a second (half a step a frame) a flying insect moves on every frame, evenly.
+            var fast = new ButterflyMotion(Meadow(15));
+            ButterflyPose[] last = Enumerable.Range(0, 15).Select(fast.Pose).ToArray();
+            double[] lastStep = new double[15];
+            int checkedFrames = 0;
+            for (int frame = 0; frame < 5 * 240; frame++)
+            {
+                fast.Update(1f / 240f);
+                for (int i = 0; i < 15; i++)
+                {
+                    ButterflyPose p = fast.Pose(i);
+                    double step = Math.Sqrt(Math.Pow(p.X - last[i].X, 2) + Math.Pow(p.Y - last[i].Y, 2));
+                    if (frame > 2 && p.Speed > 60 && last[i].Speed > 60)
+                    {
+                        checkedFrames++;
+                        Assert.That(step, Is.GreaterThan(0.1), "insect " + i + " moves on every frame (frame " + frame + ")");
+                        Assert.That(step, Is.LessThan((2.5 * lastStep[i]) + 0.2), "and evenly, no step drawn twice in one frame");
+                    }
+
+                    lastStep[i] = step;
+                    last[i] = p;
+                }
+            }
+
+            Assert.That(checkedFrames, Is.GreaterThan(5000));
         }
 
         [Test]
@@ -779,65 +1021,120 @@ namespace Bloomlings.Client.Tests
             int[] bees = Enumerable.Range(0, 15).Where(i => motion.Insects[i].Bee).ToArray();
             Assert.That(bees.Length, Is.EqualTo(3));
             var last = bees.Select(motion.Pose).ToArray();
+            var before = bees.Select(motion.Pose).ToArray();
             var lastFlip = new int[bees.Length];
-            int flips = 0;
+            var flipped = new int[bees.Length];
+            int flips = 0, butterflyPairs = 0;
             for (int frame = 1; frame <= 120 * 60; frame++)
             {
                 motion.Update(Frame);
+                for (int i = 0; i < 15; i++)
+                {
+                    ButterflyPose q = motion.Pose(i);
+                    if (!motion.Insects[i].Bee && q.Partner >= 0)
+                    {
+                        butterflyPairs++;
+                        Assert.That(motion.Insects[q.Partner].Bee, Is.False, "a butterfly never pairs with a bee");
+                    }
+                }
+
                 for (int b = 0; b < bees.Length; b++)
                 {
                     ButterflyPose p = motion.Pose(bees[b]);
                     Assert.That(p.Leg, Is.Not.EqualTo(ButterflyLeg.Pair));
+                    Assert.That(p.Partner, Is.EqualTo(-1), "a bee never pairs");
+                    if (flipped[b] == frame - 1 && frame > 1)
+                    {
+                        // Its velocity across the turn (the frame before it to the frame after; the pose is drawn a step behind).
+                        float vx = (p.X - before[b].X) / (2 * Frame);
+                        Assert.That(p.FacingLeft ? vx < -hysteresis * 0.5f : vx > hysteresis * 0.5f, Is.True, "turned round only flying across that way (" + vx + ")");
+                    }
+
                     if (p.FacingLeft != last[b].FacingLeft)
                     {
                         flips++;
-                        float vx = (p.X - last[b].X) / Frame;
-                        Assert.That(p.FacingLeft ? vx < -hysteresis * 0.5f : vx > hysteresis * 0.5f, Is.True, "turned round only flying across that way");
+                        flipped[b] = frame;
                         Assert.That(frame - lastFlip[b], Is.GreaterThan(6), "no flicker");
                         lastFlip[b] = frame;
                     }
 
+                    before[b] = last[b];
                     last[b] = p;
                 }
             }
 
             Assert.That(flips, Is.GreaterThan(10));
+            Assert.That(butterflyPairs, Is.GreaterThan(0), "the butterflies of the same meadow do pair");
         }
 
         [Test]
         public void TwoButterflies_ComeClose_ForAWhile_ThenPart()
         {
+            // Each pair by its partners (Pose.Partner): they come close, stay together a while, then fly apart, from the moment
+            // the first of them leaves, farther than two dancers on their circles round the meeting point can ever be.
             var motion = new ButterflyMotion(SixButterflies());
-            int pairs = 0;
-            double closest = double.MaxValue;
-            int longest = 0;
-            var paired = new int[6];
-            for (int frame = 0; frame < 120 * 60; frame++)
+            const int After = 4 * 60;
+            double dance = 2 * 1.15 * motion.Settings.PairOrbit;
+            var since = new int[6, 6];
+            var closest = new double[6, 6];
+            var parted = new int[6, 6];
+            var apart = new double[6, 6];
+            int pairs = 0, partings = 0, longest = 0;
+            for (int a = 0; a < 6; a++)
+            {
+                for (int b = 0; b < 6; b++)
+                {
+                    since[a, b] = -1;
+                    parted[a, b] = -1;
+                }
+            }
+
+            for (int frame = 0; frame < 150 * 60; frame++)
             {
                 motion.Update(Frame);
                 for (int a = 0; a < 6; a++)
                 {
                     ButterflyPose p = motion.Pose(a);
-                    paired[a] = p.Leg == ButterflyLeg.Pair ? paired[a] + 1 : 0;
-                    longest = Math.Max(longest, paired[a]);
-                    if (paired[a] == 1)
-                    {
-                        pairs++;
-                    }
-
                     for (int b = a + 1; b < 6; b++)
                     {
                         ButterflyPose q = motion.Pose(b);
-                        if (p.Leg == ButterflyLeg.Pair && q.Leg == ButterflyLeg.Pair)
+                        double distance = Math.Sqrt(Math.Pow(p.X - q.X, 2) + Math.Pow(p.Y - q.Y, 2));
+                        bool together = p.Partner == b && q.Partner == a;
+                        if (together && since[a, b] < 0)
                         {
-                            closest = Math.Min(closest, Math.Sqrt(Math.Pow(p.X - q.X, 2) + Math.Pow(p.Y - q.Y, 2)));
+                            Assert.That(parted[a, b] < 0, Is.True, "the last parting of " + a + " and " + b + " was seen through");
+                            since[a, b] = frame;
+                            closest[a, b] = distance;
+                            pairs++;
+                        }
+                        else if (together)
+                        {
+                            closest[a, b] = Math.Min(closest[a, b], distance);
+                        }
+                        else if (since[a, b] >= 0)
+                        {
+                            longest = Math.Max(longest, frame - since[a, b]);
+                            Assert.That(closest[a, b], Is.LessThan(dance), "butterflies " + a + " and " + b + " come close");
+                            since[a, b] = -1;
+                            parted[a, b] = frame;
+                            apart[a, b] = distance;
+                        }
+                        else if (parted[a, b] >= 0)
+                        {
+                            apart[a, b] = Math.Max(apart[a, b], distance);
+                            if (frame - parted[a, b] >= After)
+                            {
+                                Assert.That(apart[a, b], Is.GreaterThan(dance + 20), "butterflies " + a + " and " + b + " fly apart after their dance");
+                                partings++;
+                                parted[a, b] = -1;
+                            }
                         }
                     }
                 }
             }
 
             Assert.That(pairs, Is.GreaterThanOrEqualTo(4), "pairs come together now and then");
-            Assert.That(closest, Is.LessThan(200), "close");
+            Assert.That(partings, Is.GreaterThanOrEqualTo(3), "and part");
             Assert.That(longest, Is.LessThan(12 * 60), "for a while, then they part");
         }
     }

@@ -350,7 +350,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     /// <summary>
     /// How an insect of <see cref="ButterflyMotion"/> is to be drawn now, seen from above (the A+ brief: "after each update the
-    /// position, the angle, the overall visual scale and the two wings' widths"). A plain struct: reading it allocates nothing.
+    /// position, the angle, the overall visual scale and the two wings' widths"). Its place, heading, scale and wings are drawn
+    /// between the flight's last two fixed steps; its states, leg, speed and turn are the last step's. A plain struct: reading
+    /// it allocates nothing.
     /// </summary>
     public struct ButterflyPose
     {
@@ -406,27 +408,46 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>How many legs it has started (a new number is a new leg).</summary>
         public int Legs;
+
+        /// <summary>A butterfly in a pair: its partner's id, from their approach until they part; −1 otherwise (always for a bee).</summary>
+        public int Partner;
     }
 
     /// <summary>
     /// Butterfly Catch's flight (the owner's A+ brief of 2026-12-19): the six colours of butterflies and the bees seen from above,
     /// the calculation apart from the drawing. Each insect has its own timers and its own random numbers (small xorshifts seeded
-    /// by <see cref="ButterflyInsect.Seed"/>), and flies legs that are cubic Bézier curves joined on a shared tangent, each chosen
+    /// by <see cref="ButterflyInsect.Seed"/>), and flies legs that are cubic Bézier curves joined on a shared tangent (the next
+    /// leg's first arm the mirror of the last one's wherever that makes a good leg, see <see cref="Shape"/>), each chosen
     /// when the last one ends: short arcs, long passes across the meadow, hovers by an edge and, for two butterflies at a time,
     /// an approach and a dance round each other before they part. A leg's every control point lies in the flight rectangle
     /// (<see cref="ButterflyField.FlightLeft"/> to <see cref="ButterflyField.FlightBottom"/>), so its curve does too (a cubic
     /// stays in the hull of its control points); it is flown by arc length at a speed that slows ahead of a tight curve or a
     /// hover. The heading follows the flight, smoothed; the wings flap from each insect's own phase, the inner one narrowed on a
     /// turn; glides and hovers hold the wings open; the altitude scales the whole insect, never its centre. A caught insect is
-    /// taken over by the catch's animation. Time is game time: <see cref="Update"/> with no time changes nothing, and a frame is
-    /// flown in steps of at most 1/120 s, so 30 and 60 frames a second fly the same meadow. Nothing is allocated after the
-    /// construction. Engine-free and deterministic.
+    /// taken over by the catch's animation. Time is game time: <see cref="Update"/> with no time changes nothing. The flight is
+    /// flown in fixed steps of exactly 1/120 s whatever the frames are: the time a frame leaves over is carried to the next one,
+    /// and the pose is drawn between the last two steps by that time (one step, 8 ms, behind). So the steps, and with them every
+    /// route choice and every place on them, depend only on the game time flown, never on the frame rate or its unevenness: 30,
+    /// 60 or 144 frames a second, steady or not, fly the same meadow. The catch's animation chooses nothing and runs in the
+    /// frames' own time. Nothing is allocated after the construction. Engine-free and deterministic.
     /// </summary>
     public sealed class ButterflyMotion
     {
         private const int Samples = 24;
         private const double StepsPerSecond = 120.0;
+        private const double StepSeconds = 1.0 / StepsPerSecond;
+
+        /// <summary>
+        /// How much less than a whole step the carried time may be and still be flown as one (a frame's float seconds round, so
+        /// frames meant to make whole steps may leave the carry a hair short of one; the hair is dropped, never carried on).
+        /// </summary>
+        private const double StepTolerance = 1e-7;
+
         private const double MaxUpdateSeconds = 10.0;
+        private const int RadiusTries = 12;
+
+        /// <summary>The longest a mirrored first arm may be against its leg's chord (longer, the leg would overshoot its target).</summary>
+        private const double MirrorChordShare = 0.6;
         private const double TwoPi = Math.PI * 2.0;
         private const int Tries = 10;
         private const double CuspShare = 0.15;
@@ -438,7 +459,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         private readonly ButterflyInsect[] _insects;
         private readonly Flier[] _fliers;
         private readonly ButterflyPose[] _poses;
+
+        /// <summary>The fixed steps flown so far; <see cref="_time"/> is their time, the flight's own clock.</summary>
+        private long _steps;
+
         private double _time;
+
+        /// <summary>The game time fed in but not flown yet, less than a step: where the pose is drawn between the last two steps.</summary>
+        private double _carry;
 
         /// <summary>
         /// A meadow's flight. With <paramref name="enter"/> every insect starts just outside the field's left or right side (by
@@ -475,6 +503,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             for (int i = 0; i < _fliers.Length; i++)
             {
+                Keep(_fliers[i]);
                 Refresh(i);
             }
         }
@@ -484,7 +513,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public ButterflyFlightSettings Settings { get; }
 
         /// <summary>The game seconds flown so far (it stops while the game is paused).</summary>
-        public float Time => (float)_time;
+        public float Time => (float)(_time + _carry);
 
         /// <summary>Whether some insect is in the catch's animation (caught, not gone yet).</summary>
         public bool AnyCaught
@@ -533,8 +562,10 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Flies <paramref name="dt"/> game seconds (in steps of at most 1/120 s; a hitch over 10 s flies 10 s). No time, a
-        /// negative or a non-finite one changes nothing: a paused game stops every timer of the flight.
+        /// Flies <paramref name="dt"/> game seconds (a hitch over 10 s flies 10 s): as many whole fixed steps of 1/120 s as the
+        /// time carried from the last frame and this one make, the rest carried on to the next frame, the pose drawn between the
+        /// last two steps by it; the catch's animations run on by the frame's whole time. No time, a negative or a non-finite one
+        /// changes nothing: a paused game stops every timer of the flight.
         /// </summary>
         public void Update(float dt)
         {
@@ -544,16 +575,36 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             double d = Math.Min(dt, MaxUpdateSeconds);
-            int n = (int)Math.Ceiling((d * StepsPerSecond) - 1e-4);
-            n = Math.Max(1, n);
-            double h = d / n;
-            for (int k = 0; k < n; k++)
+            ButterflyFlightSettings s = Settings;
+            double catchSeconds = s.GatherSeconds + (double)s.FlySeconds;
+            foreach (Flier f in _fliers)
             {
-                _time += h;
+                if (f.State == ButterflyState.Caught)
+                {
+                    f.CatchTime += d;
+                    if (f.CatchTime >= catchSeconds - 1e-9)
+                    {
+                        f.State = ButterflyState.Gone;
+                    }
+                }
+            }
+
+            _carry += d;
+            while (_carry >= StepSeconds - StepTolerance)
+            {
+                _carry -= StepSeconds;
+                _steps++;
+                _time = _steps / StepsPerSecond;
                 foreach (Flier f in _fliers)
                 {
-                    Step(f, h);
+                    Keep(f);
+                    Step(f, StepSeconds);
                 }
+            }
+
+            if (_carry < 0)
+            {
+                _carry = 0;
             }
 
             for (int i = 0; i < _fliers.Length; i++)
@@ -648,6 +699,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             f.Pausing = false;
             f.HoverNext = false;
             f.PairWith = -1;
+
+            // Mid-leg there is no last arm to mirror: the new leg leaves on the curve's own tangent.
+            f.ArmIn = 0;
             double speed = s.FastSpeed * SpeedScale(f);
             Plan(f, Move.Flee, ButterflyLeg.Flee, speed, s.FastHz, speed);
             Refresh(id);
@@ -662,7 +716,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            f.AngryUntil = _time + Settings.BeeAngrySeconds;
+            f.AngryUntil = _time + _carry + Settings.BeeAngrySeconds;
             Refresh(id);
         }
 
@@ -733,12 +787,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             if (f.State == ButterflyState.Caught)
             {
-                f.CatchTime += h;
-                if (f.CatchTime >= s.GatherSeconds + (double)s.FlySeconds - 1e-9)
-                {
-                    f.State = ButterflyState.Gone;
-                }
-
+                // Its place is the catch's animation's (Update runs its clock by the frames' time); the wings struggle on.
                 f.TurnRate = 0;
                 Wings(f, h);
                 Altitude(f, h);
@@ -955,8 +1004,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             double scale = SpeedScale(f);
             if (_time < f.StartleUntil)
             {
+                // Still startled: on away from the net, never a random arc back toward it.
                 double fast = s.FastSpeed * scale;
-                Plan(f, Move.Arc, ButterflyLeg.Flee, fast, s.FastHz, fast);
+                Plan(f, Move.Flee, ButterflyLeg.Flee, fast, s.FastHz, fast);
                 return;
             }
 
@@ -1076,6 +1126,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             double angle = (Math.Abs(f.X - mx) + Math.Abs(f.Y - my)) > 1 ? Math.Atan2(f.Y - my, f.X - mx) : TwoPi * Route(f);
             Join(f, best.Id, until, mx, my, angle);
             Join(best, f.Id, until, mx, my, angle + Math.PI);
+
+            // The partner turns to the meeting mid-leg: no join there, so no last arm to mirror.
+            best.ArmIn = 0;
             double scale = SpeedScale(f);
             Plan(f, Move.Orbit, ButterflyLeg.Pair, s.CalmSpeedMax * scale, CalmHz(f), s.PairSpeed * scale);
             Plan(best, Move.Orbit, ButterflyLeg.Pair, s.CalmSpeedMax * scale, CalmHz(best), s.PairSpeed * scale);
@@ -1096,7 +1149,10 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>
         /// Shapes the next leg from where the flier is now, on its current tangent: a few candidates of the move, the first that
         /// is acceptable (<see cref="Sample"/>), through a turning arc when it lies behind; else the best of them when it is
-        /// nearly acceptable, else a calm leg toward the meadow's middle.
+        /// nearly acceptable. When none is, the move keeps its intent: a flight in still ends at its start point and a flight
+        /// away still goes away from the net (the best of their candidates, whatever its quality); any other leg flies toward
+        /// the meadow's middle instead with its own kind, speed and rhythm, but a hover's way or drift becomes a calm arc and
+        /// the hover is dropped (a hover belongs by an edge).
         /// </summary>
         private void Plan(Flier f, Move move, ButterflyLeg leg, double speed, double hz, double endSpeed)
         {
@@ -1126,18 +1182,25 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            if (bestQ < BestShare)
+            bool keepsWay = leg == ButterflyLeg.Enter || leg == ButterflyLeg.Flee;
+            if (bestQ < BestShare && !(keepsWay && bestQ >= 0))
             {
-                // Nothing fit: a calm leg toward the meadow's middle instead.
-                double calm = CalmSpeed(f), calmHz = CalmHz(f);
+                // Nothing fit: toward the meadow's middle instead, the leg's own kind, speed and rhythm (a hover's calm).
+                bool hover = leg == ButterflyLeg.Approach || leg == ButterflyLeg.Hover;
+                ButterflyLeg fleg = hover ? ButterflyLeg.Arc : leg;
+                double fspeed = hover ? CalmSpeed(f) : speed, fhz = hover ? CalmHz(f) : hz, fend = hover ? fspeed : endSpeed;
                 Target(f, Move.Centre, 0, out double cx, out double cy, out double cbx, out double cby, out double cj);
-                double q = Try(f, cx, cy, cbx, cby, cj, ButterflyLeg.Arc, calm, calmHz, calm);
+                double q = Try(f, cx, cy, cbx, cby, cj, fleg, fspeed, fhz, fend);
                 if (q >= BestShare || bestQ < 0)
                 {
-                    f.HoverNext = false;
+                    if (hover)
+                    {
+                        f.HoverNext = false;
+                    }
+
                     if (q < 1)
                     {
-                        Commit(f, ButterflyLeg.Arc, calm, calmHz);
+                        Commit(f, fleg, fspeed, fhz);
                     }
 
                     return;
@@ -1202,11 +1265,15 @@ namespace Bloomlings.Client.Meta.MiniGames
             double radius = Lerp(s.TurnArcRadiusMin, s.TurnArcRadiusMax, Route(f));
             double room = InFlight(x0, y0) ? RoomAhead(x0, y0, dx, dy) - Margin : double.MaxValue;
             double arm0 = 4.0 / 3.0 * Math.Tan(sweep / 4);
+
+            // A bounded search whatever the settings (a tightest radius of zero, or a huge drawn one, would never end it).
+            double rMin = Math.Max(1.0, s.MinTurnRadius * 2.0);
             for (int pass = 0; pass < 4; pass++)
             {
                 double turn = pass % 2 == 0 ? first : -first;
                 double ahead = pass < 2 ? s.MinAhead : s.MinAhead * 0.5;
-                for (double r = radius; r >= s.MinTurnRadius * 2; r *= 0.8)
+                double r = radius;
+                for (int j = 0; j < RadiusTries && r >= rMin; j++, r *= 0.8)
                 {
                     double arm = arm0 * r;
                     if (arm > room)
@@ -1239,6 +1306,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     f.P3y = wy;
                     f.Ex = ex;
                     f.Ey = ey;
+                    f.ArmOut = arm;
                     if (Sample(f, speed, speed) >= 1)
                     {
                         return true;
@@ -1253,6 +1321,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             double turn = ((f.P1x - f.P0x) * (f.P3y - f.P2y)) - ((f.P1y - f.P0y) * (f.P3x - f.P2x));
             f.LastTurn = turn >= 0 ? 1 : -1;
+            f.ArmIn = f.ArmOut;
             f.Leg = leg;
             f.Legs++;
             f.LegSpeed = speed;
@@ -1452,9 +1521,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Lays the cubic from the flier's place on its tangent to (<paramref name="tx"/>, <paramref name="ty"/>): the first arm
-        /// on the tangent (the mirror of the last leg's last arm, shortened to stay inside), the arrival turned until the next leg
-        /// has room ahead, the last arm shortened to stay inside; then samples it (<see cref="Sample"/>) and returns its quality.
+        /// Lays the cubic from the flier's place on its tangent to (<paramref name="tx"/>, <paramref name="ty"/>), the arrival
+        /// turned until the next leg has room ahead and the last arm shortened to stay inside, then samples it
+        /// (<see cref="Sample"/>) and returns its quality. The first arm lies on the tangent: at a join it is the mirror of the
+        /// last leg's last arm (its first control point the last one's mirror through the join, so the curve's derivative runs
+        /// on unbroken), shortened if needed to stay inside and to at most 0.6 of the new chord (a longer one would overshoot a
+        /// short leg's target). Only when that leg is not acceptable (an arm too short to turn on after a hover's tiny drift,
+        /// say) is the arm drawn from the leg's own chord instead, still on the same tangent, whichever of the two is better
+        /// kept. Mid-leg (a startle, a partner turning to a pair) and at the start there is no last arm to mirror.
         /// </summary>
         private double Shape(Flier f, double tx, double ty, double bx, double by, double jitter, double speed, double endSpeed)
         {
@@ -1470,20 +1544,38 @@ namespace Bloomlings.Client.Meta.MiniGames
                 chord = 1e-3;
             }
 
-            bool outside = !InFlight(x0, y0);
+            double room = InFlight(x0, y0) ? Math.Max(0, RoomAhead(x0, y0, dx, dy) - Margin) : double.MaxValue;
             double arm = Math.Min(s.MaxArm, chord * s.ArmShare);
             double shortest = Math.Min(s.MinArm, chord * 0.45);
-            double a1 = Math.Max(arm, shortest);
+            double own = Math.Max(arm, shortest);
             if ((dx * cx) + (dy * cy) < 0)
             {
-                a1 = Math.Max(a1, Math.Min(s.UTurnArm, chord * 0.6));
+                own = Math.Max(own, Math.Min(s.UTurnArm, chord * 0.6));
             }
 
-            if (!outside)
+            own = Math.Min(own, room);
+            if (!(f.ArmIn > 1e-6))
             {
-                a1 = Math.Min(a1, Math.Max(0, RoomAhead(x0, y0, dx, dy) - Margin));
+                return Lay(f, own, tx, ty, bx, by, jitter, arm, shortest, speed, endSpeed);
             }
 
+            double mirror = Math.Min(Math.Min(f.ArmIn, room), chord * MirrorChordShare);
+            double q = Lay(f, mirror, tx, ty, bx, by, jitter, arm, shortest, speed, endSpeed);
+            if (q >= 1 || Math.Abs(own - mirror) < 1e-9)
+            {
+                return q;
+            }
+
+            double qOwn = Lay(f, own, tx, ty, bx, by, jitter, arm, shortest, speed, endSpeed);
+            return qOwn >= q ? qOwn : Lay(f, mirror, tx, ty, bx, by, jitter, arm, shortest, speed, endSpeed);
+        }
+
+        /// <summary>Lays the cubic of <see cref="Shape"/> with its first arm <paramref name="a1"/> and samples it.</summary>
+        private double Lay(Flier f, double a1, double tx, double ty, double bx, double by, double jitter, double arm, double shortest, double speed, double endSpeed)
+        {
+            ButterflyFlightSettings s = Settings;
+            double x0 = f.X, y0 = f.Y, dx = f.Dx, dy = f.Dy;
+            double cx = tx - x0, cy = ty - y0, chord = Math.Sqrt((cx * cx) + (cy * cy));
             double x1 = x0 + (dx * a1), y1 = y0 + (dy * a1);
             double ex = bx, ey = by;
             if (ex == 0 && ey == 0)
@@ -1518,6 +1610,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             f.P3y = ty;
             f.Ex = ex;
             f.Ey = ey;
+            f.ArmOut = a2;
             return Sample(f, speed, endSpeed);
         }
 
@@ -1619,37 +1712,67 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         // ---- The pose -----------------------------------------------------------------------------------------------
 
+        /// <summary>Keeps the flier's drawn look as it is before a step: the pose is drawn between it and the step's.</summary>
+        private void Keep(Flier f)
+        {
+            f.KeptX = f.X;
+            f.KeptY = f.Y;
+            f.KeptAngle = f.Angle;
+            Look(f, out f.KeptLeft, out f.KeptRight, out f.KeptScale, out f.KeptWing);
+        }
+
+        /// <summary>The flier's drawn look at its last step: the wings' widths (a bee's are 1), the altitude's scale, a bee's swing.</summary>
+        private void Look(Flier f, out double left, out double right, out double scale, out double wing)
+        {
+            ButterflyFlightSettings s = Settings;
+            double mid = (s.AltitudeMin + (double)s.AltitudeMax) / 2, amp = (s.AltitudeMax - (double)s.AltitudeMin) / 2;
+            scale = mid + (amp * Math.Sin(f.AltPhase));
+            if (f.Bee)
+            {
+                left = 1;
+                right = 1;
+                wing = s.BeeWingSwingDegrees * Math.PI / 180 * Math.Sin(f.WingPhase);
+                return;
+            }
+
+            double gs = Smooth(f.Open);
+            double flap = s.WidthMid + (s.WidthAmp * Math.Cos(f.Phase));
+            double l = flap * f.TurnL, r = flap * f.TurnR;
+            left = l + ((1 - l) * gs);
+            right = r + ((1 - r) * gs);
+            wing = 0;
+        }
+
         private void Refresh(int i)
         {
             ButterflyFlightSettings s = Settings;
             Flier f = _fliers[i];
             ref ButterflyPose p = ref _poses[i];
+
+            // Drawn between the look kept before the last step and the step's own, by the time carried past it.
+            double a = Clamp(_carry / StepSeconds, 0, 1);
+            Look(f, out double left, out double right, out double scale, out double wing);
             p.State = f.State;
             p.Leg = f.Leg;
             p.Legs = f.Legs;
-            p.Angle = (float)f.Angle;
+            p.Angle = (float)Wrap(f.KeptAngle + (Wrap(f.Angle - f.KeptAngle) * a));
             p.Speed = (float)f.Speed;
             p.TurnRate = (float)f.TurnRate;
-            double mid = (s.AltitudeMin + (double)s.AltitudeMax) / 2, amp = (s.AltitudeMax - (double)s.AltitudeMin) / 2;
-            p.Scale = (float)(mid + (amp * Math.Sin(f.AltPhase)));
+            p.Partner = f.PairWith;
+            p.Scale = (float)Lerp(f.KeptScale, scale, a);
+            p.LeftWidth = (float)Lerp(f.KeptLeft, left, a);
+            p.RightWidth = (float)Lerp(f.KeptRight, right, a);
             bool flying = f.State == ButterflyState.Flying || f.State == ButterflyState.Entering;
             p.Hovering = flying && f.Leg == ButterflyLeg.Hover;
             if (f.Bee)
             {
-                p.LeftWidth = 1f;
-                p.RightWidth = 1f;
                 p.Gliding = false;
                 p.FacingLeft = f.FacingLeft;
-                p.WingAngle = (float)(s.BeeWingSwingDegrees * Math.PI / 180 * Math.Sin(f.WingPhase));
-                p.Angry = _time < f.AngryUntil;
+                p.WingAngle = (float)Lerp(f.KeptWing, wing, a);
+                p.Angry = _time + _carry < f.AngryUntil;
             }
             else
             {
-                double gs = Smooth(f.Open);
-                double flap = s.WidthMid + (s.WidthAmp * Math.Cos(f.Phase));
-                double left = flap * f.TurnL, right = flap * f.TurnR;
-                p.LeftWidth = (float)(left + ((1 - left) * gs));
-                p.RightWidth = (float)(right + ((1 - right) * gs));
                 p.Gliding = flying && f.Gliding;
                 p.FacingLeft = false;
                 p.WingAngle = 0f;
@@ -1691,8 +1814,8 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            p.X = (float)f.X;
-            p.Y = (float)f.Y;
+            p.X = (float)Lerp(f.KeptX, f.X, a);
+            p.Y = (float)Lerp(f.KeptY, f.Y, a);
             p.Alpha = 1f;
             p.CatchScale = 1f;
         }
@@ -1848,6 +1971,15 @@ namespace Bloomlings.Client.Meta.MiniGames
             public double Drift;
             public bool HasGoal;
             public double LastTurn = 1;
+
+            /// <summary>The committed leg's arriving arm (the next leg's first arm mirrors it; 0 when there is none to mirror).</summary>
+            public double ArmIn;
+
+            /// <summary>The arriving arm of the leg last laid out (a candidate's, until one is committed).</summary>
+            public double ArmOut;
+
+            /// <summary>The drawn look kept before the last step (see <see cref="Keep"/>).</summary>
+            public double KeptX, KeptY, KeptAngle, KeptLeft, KeptRight, KeptScale, KeptWing;
             public double GoalX, GoalY, GoalBx, GoalBy, GoalJitter, GoalSpeed, GoalHz, GoalEnd;
             public ButterflyLeg GoalLeg;
 
