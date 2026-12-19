@@ -14,7 +14,11 @@ namespace Bloomlings.Client.Meta.MiniGames
         Gold,
     }
 
-    /// <summary>The nets of Butterfly Catch (the owner's <c>BC/nets</c> and <c>shapes.json</c>).</summary>
+    /// <summary>
+    /// The nets of Butterfly Catch: the owner's five (his <c>shapes.json</c>) and, since his word of 2026-12-19 ("many nets of
+    /// different shapes; maybe our own interpretation of the nets?"), the game's own: the addendum's long one, corner and cross
+    /// (plan addendum 02, game 16 B) and a hexagon, a heart, a star and a flower; all drawn by the game (<c>ButterflyNetArt</c>).
+    /// </summary>
     public enum NetShape
     {
         Circle,
@@ -22,6 +26,13 @@ namespace Bloomlings.Client.Meta.MiniGames
         Triangle,
         Square,
         Diamond,
+        Hexagon,
+        Capsule,
+        Corner,
+        Cross,
+        Heart,
+        Star,
+        Flower,
     }
 
     /// <summary>
@@ -189,6 +200,35 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// A net's outline in field units round its centre (x right, y down, clockwise, closed: the last point joins the first),
+        /// the curves sampled finely: what <see cref="Contains"/> tests and what the game draws its hoop along.
+        /// </summary>
+        public static IReadOnlyList<(float X, float Y)> Outline(NetShape shape)
+        {
+            var list = new List<(float X, float Y)>();
+            IReadOnlyList<(float X, float Y)>? points = Points(shape);
+            float w = Width(shape), h = Height(shape);
+            if (points == null)
+            {
+                float ax = ((w / 2f) - EllipseInset) * AimScale, ay = ((h / 2f) - EllipseInset) * AimScale;
+                for (int i = 0; i < 96; i++)
+                {
+                    double a = 2.0 * Math.PI * i / 96.0;
+                    list.Add(((float)(ax * Math.Cos(a)), (float)(ay * Math.Sin(a))));
+                }
+
+                return list;
+            }
+
+            foreach ((float x, float y) in points)
+            {
+                list.Add(((x - (w / 2f)) * AimScale, (y - (h / 2f)) * AimScale));
+            }
+
+            return list;
         }
 
         /// <summary>A net's catching shape in field units round its centre: its half width and half height at <see cref="AimScale"/>.</summary>
