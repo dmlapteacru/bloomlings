@@ -259,6 +259,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   little out over the outline (`HomePromo.BadgeLayers`), the label in white on a pill over its bottom (`BadgePill`); the
   Remove Ads card keeps the stand. Since the owner's mockup of 2026-12-11 the full playtest's Home shows them as bubbles
   (the kit's `HomeBubbles`): each its picture standing free (the owner's bubble pictures of 2026-12-12, `Decor/bubble-noads.png`
+  (since his word of 2026-12-19 his purple TV with a sprout and the crossed-out "AD", `tools/navigation/bubble_noads_2026_12_19.py`)
   and `bubble-daily.png`, `bubble-starter.png` kept for the Starter offer; the challenge board, an event's
   `Decor/bubble-<event>.png`) over the pages' title sign (the owner's
   plank, `navigation/page-sign-v1`, the owner's word of 2026-12-12) in the title's letters, in two columns under the header (the events first, No Ads at the left's bottom, the Daily
@@ -1006,7 +1007,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   0.47 W. `Kit.PageHeader(p, header, title, back, onBack, coins)`; Unity's `UiKit.PageHeader` keeps back and the coins
   until it is ported.
 - The Shop and the profile after the owner's mockups of 2026-12-18 ("the Shop's and the profile's pages need redoing"; the
-  mockups are not in the repo): both on the Leaderboard's blue page with rows of sprouts (`Kit.SproutBackdrop`), the tabs a
+  mockups are not in the repo): both on the Leaderboard's blue page with rows of sprouts (`Kit.SproutBackdrop`; since the
+  owner's word of 2026-12-19 the Scene Album's pages, locked or open, and the Wardrobe's coming-soon page too), the tabs a
   navy track in a light blue rim with the chosen tab a glossy yellow pill (the kit's `PageTabs`, `UiRaster.TabsTrack`,
   `Kit.PillTabs`, tokens `ui.tabs.*`; the Shop's Packs and Animations, Edit profile's Avatar, Frame, Badge and Name). The Shop's
   Packs (`ShopBodyDesign.Build`, one column, shared with Unity's `ShopBodyView`): each bundle a full-width card with its picture

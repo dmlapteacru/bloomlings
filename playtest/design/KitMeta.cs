@@ -65,8 +65,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The owner's blue page with rows of sprouts covering the screen (<c>Decor/leaderboard-background.jpg</c>, the owner's
-        /// pictures of 2026-12-16), or its colour while the picture is missing: the Leaderboard's, and since the owner's mockups
-        /// of 2026-12-18 the Shop's and the profile's.
+        /// pictures of 2026-12-16), or its colour while the picture is missing: the Leaderboard's, since the owner's mockups
+        /// of 2026-12-18 the Shop's and the profile's, and since his word of 2026-12-19 the Scene Album's and the Wardrobe's.
         /// </summary>
         public static void SproutBackdrop(IPainter p)
         {

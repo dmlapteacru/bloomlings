@@ -40,7 +40,8 @@ namespace Bloomlings.Playtest.Design
         {
             HomeLook look = HomeScreen.Look(app);
             AlbumService album = app.Meta.Album;
-            DesignApp.DrawBackdrop(p, BackdropScene.Home, app.Meta.CurrentLevel, OwnerPictures.Collection);
+            // The owner's blue page with rows of sprouts, as the Leaderboard and the Shop (the owner's word of 2026-12-19).
+            Kit.SproutBackdrop(p);
             IReadOnlyList<AlbumScene> shown = album.Shown;
             bool sheetOpen = app.AlbumSheet != null;
             app.AlbumMoving = false;

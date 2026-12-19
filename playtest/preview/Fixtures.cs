@@ -120,7 +120,9 @@ namespace Bloomlings.Playtest.Preview
                 }
                 Scene(OwnerPictures.Home, app.GoHome);
                 Expect(!p.Slots.Contains("bg.home.fountain_back") && !p.Slots.Contains("bg.home.lotus"), "Home is the owner's terrace with no fountain (2026-10-31)");
-                Scene(OwnerPictures.Wardrobe, app.OpenWardrobe);
+                app.OpenWardrobe(); CloseAll(app); p.Slots.Clear(); Run(app, p, .1f);
+                Expect(p.Slots.Contains("ui.leaderboard.background") && !p.Slots.Contains(OwnerPictures.SlotOf(OwnerPictures.Wardrobe)),
+                    "the Wardrobe draws the owner's blue sprouts (2026-12-19)");
                 app.OpenLeaderboard(); CloseAll(app); p.Slots.Clear(); Run(app, p, .1f);
                 Expect(p.HasSprite(PainterBase.DecorPrefix + LeaderboardLeagueLook.BackgroundFile) && p.Slots.Contains("ui.leaderboard.background"),
                     "the Leaderboard draws the owner's blue sprouts (2026-12-16)");

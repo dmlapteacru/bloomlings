@@ -72,8 +72,19 @@ side, PNG32; no other change.
 | File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
 |---|---|---|---|---|---|
 | `bubble-daily.png` | the Daily Reward: a teal gift basket with a yellow bow, the pink lotus and a calendar with the sun | `403b2e69e9385a4a7aa32c2cf1deff235c5b90d831697bb93e7724e152ab6ed2` | (322, 19)–(1226, 999) | 472 × 512 | `5c994b4a17752eb3a37500b6d6bf4d373bf529ca931a9b1719d1ef0e14b3e505` |
-| `bubble-noads.png` | No Ads: Sprig in a pink heart scarf pushing the red crossed "AD" sign | `e5c6cbd9006b9e5c85e203caec6bbd61f9364add9dcc526426b4347c39566ca9` | (25, 45)–(1478, 987) | 512 × 332 | `aac164e3ba356ed7b097b75b3bc4f5d4e56ef452d79d42a12cf732e2a3e0b00d` |
+| `bubble-noads.png` | No Ads: replaced on 2026-12-19 (below); this one was Sprig in a pink heart scarf pushing the red crossed "AD" sign | `e5c6cbd9006b9e5c85e203caec6bbd61f9364add9dcc526426b4347c39566ca9` | (25, 45)–(1478, 987) | 512 × 332 | `aac164e3ba356ed7b097b75b3bc4f5d4e56ef452d79d42a12cf732e2a3e0b00d` |
 | `bubble-starter.png` | the Starter Pack: Twig in the acorn hat with a purple backpack holding the lotus and a gift; kept for the Starter offer, drawn nowhere yet | `958803ac4e9a5a9af515d754ed13064bec4463657a12d8e1e45e039e9586eaf3` | (134, 13)–(1357, 1007) | 512 × 416 | `a97632cd4296831015d3ace9385064cb60e9fe2762fd69c06aec532bc4d41e5a` |
+
+## The No Ads bubble — 2026-12-19
+
+The owner's picture sent in the chat on 2026-12-19 ("Замени no ads пузырь"), a 512 × 512 PNG kept as
+`tools/navigation/source/bubble-noads-2026-12-19.png`, made by `tools/navigation/bubble_noads_2026_12_19.py` the way the
+bubble pictures of 2026-12-12 were: alpha of 8 or less cleared, cut to the drawn content (alpha above 24) with a 6 px margin,
+not resized (its long side already under 512), PNG32.
+
+| File | What | Owner's original (SHA-256) | Crop | Derivative | Derivative SHA-256 |
+|---|---|---|---|---|---|
+| `bubble-noads.png` | No Ads: a purple TV with a green sprout on its top, two yellow knobs and the crossed-out "AD" on its dark screen | `c171ceb0b599341831b3e90b0aad57879c186d756b867cf8070377bcec1a781a` | (32, 3)–(480, 510) | 448 × 507 | `0850d300474c69fd5d4dd496a4e035a77804d0a31b8e2cf1568a51b5ee09f286` |
 
 ## The coin and the shop's coin packs — 2026-12-13
 
