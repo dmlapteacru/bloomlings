@@ -435,7 +435,7 @@ namespace Bloomlings.Playtest.Preview
             rig.Still(tag + "-5-outer", crop);
         }
 
-        /// <summary>The option frames: the routes shown faint before the choice, and the symbols mode is not needed (the channel carries no material).</summary>
+        /// <summary>The option frames: the routes shown faint before the choice.</summary>
         private static void ChannelExtras(Rig rig, RoundLevel src)
         {
             var mock = new ChannelMock { Variant = "A", FaintRoutes = true, InnerCell = CellTop(src, 23, 13), OuterCell = CellTop(src, 37, OuterRow) };
@@ -947,15 +947,6 @@ namespace Bloomlings.Playtest.Preview
 
             rig.Still(tag + "-4-open", crop);
             rig.EndClip();
-
-            // The symbols mode (Settings, off by default): the material's symbol on the counter too.
-            var closed = new ShutterMock { Variant = variant, Cells = mock.Cells, Material = 'G', Start = 30 };
-            RoundPainter.MockOverCubes = (p, s, b) => DrawShutter(p, s, b, closed);
-            rig.App.Meta.Save.Settings.Symbols = true;
-            rig.Open(ShutterLevel(src, 121, tray));
-            rig.Run(0.4f);
-            rig.Still(tag + "-5-symbols", crop);
-            rig.App.Meta.Save.Settings.Symbols = false;
         }
 
         private static void ShutterSizes(Rig rig, RoundContentSet rounds, string variant)
@@ -1090,7 +1081,7 @@ namespace Bloomlings.Playtest.Preview
                 int mat = s.Animator.MaterialAt(c);
                 if (b.KindOf(c) == RoundCellKind.Material && mat >= 0)
                 {
-                    Kit.BoardCube(p, b.CubeBox(c), RoundMaterial.All[mat], s.Symbols, b.Look);
+                    Kit.BoardCube(p, b.CubeBox(c), RoundMaterial.All[mat], b.Look);
                 }
             }
 
@@ -1106,7 +1097,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 float scale = 1f + (0.2f * (float)Math.Sin(pop * Math.PI)) + (open > 0f ? 0.25f * open : 0f);
                 p.PushAlpha(fade);
-                Counter(p, cv, b, counter, m.Variant, material, color, left, scale, s.Symbols, now);
+                Counter(p, cv, b, counter, m.Variant, material, color, left, scale, now);
                 p.PopAlpha();
             }
         }
@@ -1121,7 +1112,7 @@ namespace Bloomlings.Playtest.Preview
                 : Box.FromCenter(top.CenterX, top.Top + (top.Height * 0.56f), d * 0.95f, d * 0.95f);
         }
 
-        private static void Counter(IPainter p, SKCanvas cv, RoundBoardLayout b, Box box, string variant, RoundMaterial material, Rgba color, int left, float scale, bool symbols, float now)
+        private static void Counter(IPainter p, SKCanvas cv, RoundBoardLayout b, Box box, string variant, RoundMaterial material, Rgba color, int left, float scale, float now)
         {
             if (variant == "A")
             {
@@ -1133,12 +1124,6 @@ namespace Bloomlings.Playtest.Preview
                 p.Picture("mock.shutter.ball/" + material.Code, ball, (w, h) => UiRaster.Ball(Math.Min(w, h), color, color.Darken(0.18f), color.Darken(0.3f), color.Darken(0.55f)));
                 Box count = Box.FromCenter(ball.CenterX, ball.CenterY + (ball.Height * 0.02f), ball.Width * 0.86f, ball.Height * 0.5f);
                 Kit.CubeCount(p, count, left, false);
-                if (symbols)
-                {
-                    Box sym = Box.FromCenter(plate.Right - (plate.Width * 0.12f), plate.Top + (plate.Height * 0.12f), plate.Width * 0.36f, plate.Width * 0.36f);
-                    p.Picture("mock.shutter.symbol.disc", sym, (w, h) => UiRaster.ToggleKnob(Math.Min(w, h)));
-                    p.Shape(RoundLook.SymbolOf(material), sym.Inset(sym.Width * 0.2f), color.Darken(0.25f));
-                }
 
                 _ = ps;
             }
@@ -1156,7 +1141,7 @@ namespace Bloomlings.Playtest.Preview
                     cv.DrawLine(nailX, nailY, cube.Right - (cube.Width * 0.3f), cube.Top + (cube.Height * 0.12f), str);
                 }
 
-                Kit.PlacedCube(p, cube, material, left, false, symbols);
+                Kit.PlacedCube(p, cube, material, left, false);
                 p.PopTransform();
                 float nail = Math.Max(3f, b.Cell * 0.16f);
                 cv.DrawCircle(nailX, nailY, nail * 1.2f, Fill(K(C.WoodDarkLine)));

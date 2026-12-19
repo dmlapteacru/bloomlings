@@ -76,8 +76,9 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   any difference; never edit a fixture by hand. The game's round content is `content/game/rounds/` (`levels`,
   `pictures`, `proofs`, `conformance`, `published` for the clients, `transfers.jsonl`). The playtest and Unity play
   round levels only (`RoundPlay`, `RoundAnimator`, `RoundBoardLayout`, `LinkTube` in the kit; Daily off, "new levels
-  soon" after the last level). Cubes have no variant icon; Settings' symbols mode (off by default, `settings.symbols`)
-  shows each material's symbol for colour-blind players. A hidden cell (spec 006 FR-066, `board.hiddenCells`) is the
+  soon" after the last level). Cubes have no variant icon and no symbol: hue alone tells the materials apart (the
+  owner removed Settings' symbols mode for colour-blind players on 2026-12-19, «Символы из настроек тоже убираем и их
+  функционал»; constitution 2.0.0; an older save's `settings.symbols` is read and ignored). A hidden cell (spec 006 FR-066, `board.hiddenCells`) is the
   neutral «?» cube (`UiRaster.HiddenBoardCube`) until its `cellReveal` event, which the rules emit the moment it becomes
   a target. The board is the owner's of 2026-10-28 (spec 006 FR-049,
   `contracts/presentation.md`): one fixed box on every level (`ReferenceGameplayRegions.RoundBoard`) with a frame of
@@ -1099,7 +1100,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v1.5.1**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v2.0.0**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -1129,7 +1130,7 @@ To upgrade Spec Kit templates/skills: install the CLI with
 
 ## Design invariants to respect in any spec or code
 
-Summary of the constitution (`.specify/memory/constitution.md` v1.5.1, principles I–VII). The
+Summary of the constitution (`.specify/memory/constitution.md` v2.0.0, principles I–VII). The
 constitution is authoritative; it adds the Colony Flow structure, fair monetization (no lives,
 no pay-to-win), simplicity/offline-first and the workflow gates.
 
@@ -1139,8 +1140,8 @@ no pay-to-win), simplicity/offline-first and the workflow gates.
   same outcome, independent of animation, fast forward or device. Under the live timeline a command carries its model
   time as an integer (microseconds); device time never enters the rules.
 - Readability: on board cubes a variant is told apart by hue (every palette pair passes CIEDE2000 ≥ 10 under normal
-  vision); a symbols mode (off by default) shows each material's symbol for colour-blind players. Icons on cubes are
-  not required.
+  vision); neither icons nor symbols are required on cubes, pods or places (the symbols mode went on 2026-12-19,
+  constitution 2.0.0).
 - Every gameplay cell is unambiguous: fully one thing, never partially occupied.
 - Difficulty comes from source ordering, dependencies, variants and mechanics, not from tile HP
   or repetitive tapping.

@@ -42,7 +42,7 @@ namespace Bloomlings.Core.Rounds
 
         public string AccessibleHex { get; }
 
-        /// <summary>The symbol shown on cubes, pods and places in the symbols mode (FR-047).</summary>
+        /// <summary>The material's symbol name (catalog data; the game's symbols mode of FR-047 that showed it went on 2026-12-19).</summary>
         public string Symbol { get; }
 
         /// <summary>The 24 materials in channel order.</summary>

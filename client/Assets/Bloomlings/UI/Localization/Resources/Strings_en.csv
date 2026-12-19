@@ -452,8 +452,6 @@ settings.music_label,Music
 settings.sound_label,Sound
 settings.haptics_label,Haptics
 settings.speed_label,Fast forward
-settings.symbols,Symbols: {0}
-settings.symbols_label,Symbols
 daily_reward.watch_claim,Watch & claim
 purchase.price_pending,Price is not available yet.
 settings.privacy_policy,Privacy policy

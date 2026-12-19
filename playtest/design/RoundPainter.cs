@@ -20,7 +20,7 @@ namespace Bloomlings.Playtest.Design
     /// same thickness whatever the picture, the entry arch in the frame; inside it one solid neutral surface (no grid, no
     /// grass); water on the stream (carried on to the frame), a stone wall where the level's overlay laid one, the built
     /// bridge's plank turned to its crossing (a buildable site glows toward its near bank and takes the tap), the cubes in
-    /// the round palette without icons (the symbol only in the symbols mode) at the largest size the picture fits the
+    /// the round palette without icons or symbols at the largest size the picture fits the
     /// surface with, and nothing where a cube was eaten; the clearing style's walkers follow their couriers on the live
     /// timeline, the family hero tinted in the material's colour (FR-042, FR-048), scaled with the cubes.</description></item>
     /// <item><description>The tray (FR-064, the owner's pods of 2026-10-28): the places' cream plates with the material's
@@ -204,7 +204,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The clearing style's items over the tray (fireflies, bubbles and sparkles flying to the places).
-            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Over, board.Grid.Left, board.Grid.Top, board.Cell, symbols: s.Symbols);
+            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Over, board.Grid.Left, board.Grid.Top, board.Cell);
 
             string? toast = s.ToastText;
             if (toast != null)
@@ -312,7 +312,6 @@ namespace Bloomlings.Playtest.Design
         {
             RoundBoardLayout board = cache.Board;
             RoundAnimator a = s.Animator;
-            bool symbols = s.Symbols;
             Kit.RoundBoardFrame(p, board);
             foreach (RoundStripPiece piece in board.StripPieces)
             {
@@ -411,7 +410,7 @@ namespace Bloomlings.Playtest.Design
                                 Box cube = board.CubeBox(cell);
                                 float scale = RoundLook.CellRevealScale(since);
                                 p.PushTransform(0f, 0f, scale, cube.CenterX, cube.CenterY);
-                                Kit.BoardCube(p, cube, RoundMaterial.All[m], symbols, board.Look);
+                                Kit.BoardCube(p, cube, RoundMaterial.All[m], board.Look);
                                 float veil = RoundLook.CellRevealVeil(since);
                                 if (veil > 0f)
                                 {
@@ -424,7 +423,7 @@ namespace Bloomlings.Playtest.Design
                             }
                             else
                             {
-                                Kit.BoardCube(p, board.CubeBox(cell), RoundMaterial.All[m], symbols, board.Look);
+                                Kit.BoardCube(p, board.CubeBox(cell), RoundMaterial.All[m], board.Look);
                             }
                         }
                     }
@@ -530,7 +529,7 @@ namespace Bloomlings.Playtest.Design
                 {
                     long counted = a.ShutterCountedAt(lid.Index);
                     float sinceCount = counted == RoundAnimator.Before ? -1f : (a.Now - counted) / 1_000_000f;
-                    Kit.ShutterOver(p, lid, board, a, a.ShutterLeft(lid.Index), sinceCount, ShutterLook.OpenShare(a.ShutterOpenSince(lid.Index)), shown, symbols);
+                    Kit.ShutterOver(p, lid, board, a, a.ShutterLeft(lid.Index), sinceCount, ShutterLook.OpenShare(a.ShutterOpenSince(lid.Index)), shown);
                 }
             }
 
@@ -540,7 +539,7 @@ namespace Bloomlings.Playtest.Design
                 Kit.EntryArch(p, gate.Arch);
             }
 
-            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Board, board.Grid.Left, board.Grid.Top, board.Cell, symbols: symbols);
+            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Board, board.Grid.Left, board.Grid.Top, board.Cell);
 
             if (bursting)
             {
@@ -579,7 +578,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                Kit.BoardCube(p, cube, RoundMaterial.All[material], false, board.Look);
+                Kit.BoardCube(p, cube, RoundMaterial.All[material], board.Look);
             }
 
             p.PopTransform();
@@ -785,7 +784,7 @@ namespace Bloomlings.Playtest.Design
                         Box tile = ReferenceGameplayRegions.SlotTile(plate);
                         p.PushAlpha(1f - q);
                         p.PushTransform(0f, 0f, 1f + (0.3f * q), tile.CenterX, tile.CenterY);
-                        Kit.PlacedCube(p, tile, RoundMaterial.All[a.MaterialOf(left)], null, false, s.Symbols);
+                        Kit.PlacedCube(p, tile, RoundMaterial.All[a.MaterialOf(left)], null, false);
                         p.PopTransform();
                         p.PopAlpha();
                     }
@@ -808,9 +807,8 @@ namespace Bloomlings.Playtest.Design
                     p.PushAlpha(0.25f + (0.75f * arrival * arrival));
                 }
 
-                bool symbols = s.Symbols;
                 Kit.SlotPlate(p, plate, working ? SlotPlateState.Working : SlotPlateState.Stuck, null, a.Remaining(pod), extra, tile: (box, stuck) =>
-                    Kit.PlacedCube(p, box, material, a.Remaining(pod), stuck, symbols));
+                    Kit.PlacedCube(p, box, material, a.Remaining(pod), stuck));
                 if (arrival < 1f)
                 {
                     p.PopAlpha();
@@ -842,7 +840,7 @@ namespace Bloomlings.Playtest.Design
             RoundMaterial material = RoundMaterial.Of(a.Level.Repair!.Code);
             RepairLook.Sparks(a, plate, cache.Board, RepairSparkBoxes);
             Kit.RepairSparks(p, material, RepairSparkBoxes);
-            Kit.RepairOver(p, plate, material, a.RepairLeft, RepairLook.SinceCount(a), RepairLook.Progress(a.RepairSince()), s.Symbols);
+            Kit.RepairOver(p, plate, material, a.RepairLeft, RepairLook.SinceCount(a), RepairLook.Progress(a.RepairSince()));
         }
 
         /// <summary>The materials with a cube in reach now (a place whose material has none waits, greyed).</summary>
@@ -889,7 +887,7 @@ namespace Bloomlings.Playtest.Design
                 Kit.SoftShadow(p, box.Offset(0f, size * (0.06f + (0.12f * lift))), size * 0.2f, 0.25f * (1f - (0.5f * lift)));
                 float rest = to.Width;
                 p.PushTransform(0f, 0f, size / Math.Max(1f, rest), x, y);
-                Kit.PlacedCube(p, Box.FromCenter(x, y, rest, rest), RoundMaterial.All[a.MaterialOf(pod)], null, false, s.Symbols);
+                Kit.PlacedCube(p, Box.FromCenter(x, y, rest, rest), RoundMaterial.All[a.MaterialOf(pod)], null, false);
                 p.PopTransform();
             }
         }
@@ -1049,7 +1047,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushSquash(drawn.Width / Math.Max(1f, layout.Width), drawn.Height / Math.Max(1f, layout.Height), layout.Left, layout.Top);
                 Kit.Squash(p, layout, press, tile: true);
                 RoundMaterial? material = a.Revealed(pod) ? RoundMaterial.All[a.MaterialOf(pod)] : null;
-                Kit.RoundPod(p, chip, material, a.Remaining(pod), look, depth > 0, s.Symbols);
+                Kit.RoundPod(p, chip, material, a.Remaining(pod), look, depth > 0);
                 p.PopTransform();
                 p.PopTransform();
                 p.PopTransform();
@@ -1233,7 +1231,7 @@ namespace Bloomlings.Playtest.Design
                 }
                 else
                 {
-                    Kit.PlacedCube(p, tile, RoundMaterial.All[a.MaterialOf(pod)], a.Remaining(pod), false, s.Symbols);
+                    Kit.PlacedCube(p, tile, RoundMaterial.All[a.MaterialOf(pod)], a.Remaining(pod), false);
                 }
             }
         }
@@ -1292,11 +1290,11 @@ namespace Bloomlings.Playtest.Design
                 {
                     var left = Box.FromCenter(area.CenterX - ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f);
                     var right = Box.FromCenter(area.CenterX + ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f);
-                    Kit.RoundPod(p, PodChip.Cube(left), null, 0, PodLook.Exposed, false, false);
+                    Kit.RoundPod(p, PodChip.Cube(left), null, 0, PodLook.Exposed, false);
                     p.Shape("ui.chevron", Box.FromCenter(area.CenterX, area.CenterY, h * 0.28f, h * 0.28f), C.InkBrownSoft);
                     PodChip revealed = PodChip.Cube(right);
                     Kit.RevealGlow(p, revealed.Frame, 0.4f + (0.6f * GardenLook.Glow(p.Now)));
-                    Kit.RoundPod(p, revealed, RoundMaterial.All[1], 12, PodLook.Exposed, false, false);
+                    Kit.RoundPod(p, revealed, RoundMaterial.All[1], 12, PodLook.Exposed, false);
                     break;
                 }
 
@@ -1312,7 +1310,7 @@ namespace Bloomlings.Playtest.Design
                     Kit.BoardSurface(p, look.Patch, look.Cell * 0.3f);
                     foreach ((Box cube, int m) in look.Cubes)
                     {
-                        Kit.BoardCube(p, cube, RoundMaterial.All[m], false);
+                        Kit.BoardCube(p, cube, RoundMaterial.All[m]);
                     }
 
                     if (t < 0f)
@@ -1321,7 +1319,7 @@ namespace Bloomlings.Playtest.Design
                     }
                     else
                     {
-                        Kit.RoundPod(p, PodChip.Cube(look.Pod), material, RoundIntroLatch.Count, PodLook.Exposed, false, false);
+                        Kit.RoundPod(p, PodChip.Cube(look.Pod), material, RoundIntroLatch.Count, PodLook.Exposed, false);
                     }
 
                     if (t < RoundLook.LatchOpenSeconds)
@@ -1360,7 +1358,7 @@ namespace Bloomlings.Playtest.Design
                     int gone = RoundIntroShutters.Gone(since);
                     float open = RoundIntroShutters.Open(since);
                     IntroCubes(p, look.Board, cell => Gone(look.Counted, cell, gone), look.Look, open);
-                    Kit.ShutterOver(p, look.Look, look.Board, null, RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(since), open, since, false);
+                    Kit.ShutterOver(p, look.Look, look.Board, null, RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(since), open, since);
                     break;
                 }
 
@@ -1386,7 +1384,7 @@ namespace Bloomlings.Playtest.Design
                     Kit.RepairPlace(p, look.Broken, q);
                     look.Sparks(since, RepairSparkBoxes);
                     Kit.RepairSparks(p, RoundIntroRepair.Material, RepairSparkBoxes);
-                    Kit.RepairOver(p, look.Broken, RoundIntroRepair.Material, RoundIntroRepair.Count - gone, RoundIntroRepair.SinceCount(since), q, false);
+                    Kit.RepairOver(p, look.Broken, RoundIntroRepair.Material, RoundIntroRepair.Count - gone, RoundIntroRepair.SinceCount(since), q);
                     break;
                 }
 
@@ -1395,8 +1393,8 @@ namespace Bloomlings.Playtest.Design
                     PodChip a = PodChip.Cube(Box.FromCenter(area.CenterX - ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f));
                     PodChip b = PodChip.Cube(Box.FromCenter(area.CenterX + ((podW + gap) / 2f), area.CenterY, podW, h * 0.62f));
                     Kit.LinkTubeStepped(p, LinkTube.BetweenCubes(a.Frame, RoundLook.ColorOf(0), b.Frame, RoundLook.ColorOf(8)));
-                    Kit.RoundPod(p, a, RoundMaterial.All[0], 20, PodLook.Exposed, false, false);
-                    Kit.RoundPod(p, b, RoundMaterial.All[8], 14, PodLook.Exposed, false, false);
+                    Kit.RoundPod(p, a, RoundMaterial.All[0], 20, PodLook.Exposed, false);
+                    Kit.RoundPod(p, b, RoundMaterial.All[8], 14, PodLook.Exposed, false);
                     break;
                 }
 
@@ -1460,7 +1458,7 @@ namespace Bloomlings.Playtest.Design
                     int m = board.MaterialOf(cell);
                     if (board.KindOf(cell) == RoundCellKind.Material && m >= 0 && !gone(cell))
                     {
-                        Kit.BoardCube(p, board.CubeBox(cell), RoundMaterial.All[m], false, board.Look);
+                        Kit.BoardCube(p, board.CubeBox(cell), RoundMaterial.All[m], board.Look);
                     }
                 }
 
@@ -1499,7 +1497,7 @@ namespace Bloomlings.Playtest.Design
                     int material = RoundMaterial.IndexOf(c);
                     if (material >= 0)
                     {
-                        Kit.MaterialTile(p, full.Inset(cell * RoundBoardLayout.CubeInset), RoundMaterial.All[material], RoundLook.CubeStyle, s.Symbols);
+                        Kit.MaterialTile(p, full.Inset(cell * RoundBoardLayout.CubeInset), RoundMaterial.All[material], RoundLook.CubeStyle);
                     }
                     else if (c == '#' || c == 'b')
                     {

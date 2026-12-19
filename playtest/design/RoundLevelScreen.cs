@@ -111,9 +111,6 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The screen's real-time clock (cards, toasts, glows: never sped up).</summary>
         public float UiNow => _app.Now;
 
-        /// <summary>The symbols mode (spec 006 FR-047, the save's setting).</summary>
-        public bool Symbols => Meta.Save.Settings.Symbols;
-
         /// <summary>The difficulty class as the game's meta knows it (badge, reward).</summary>
         public DifficultyClass Difficulty => Round.Class switch
         {

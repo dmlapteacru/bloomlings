@@ -340,7 +340,7 @@ namespace Bloomlings.Playtest.Preview
             float heroAlpha = twigIn * sa;
             if (m.Variant == "C" && q < 0f)
             {
-                RingCounter(p, cv, counter, material, color, done, m.Start, left, bump, s.Symbols);
+                RingCounter(p, cv, counter, material, color, done, m.Start, left, bump);
             }
 
             if (heroAlpha > 0f)
@@ -356,7 +356,7 @@ namespace Bloomlings.Playtest.Preview
                 // He holds the counter, the material's cube with the number, like the latch's hero holds his padlock.
                 p.PushAlpha(counterFade);
                 Box held = Box.FromCenter(counter.CenterX, counter.CenterY - counterLift, counter.Width * bump, counter.Height * bump);
-                Kit.PlacedCube(p, held, material, left, false, s.Symbols);
+                Kit.PlacedCube(p, held, material, left, false);
                 p.PopAlpha();
                 if (q < 0.05f)
                 {
@@ -385,7 +385,7 @@ namespace Bloomlings.Playtest.Preview
                     cv.DrawLine(nailX, nailY, cube.Right - (cube.Width * 0.3f), cube.Top + (cube.Height * 0.12f), str);
                 }
 
-                Kit.PlacedCube(p, cube, material, left, false, s.Symbols);
+                Kit.PlacedCube(p, cube, material, left, false);
                 p.PopTransform();
                 float nail = Math.Max(3f, sz * 0.035f);
                 cv.DrawCircle(nailX, nailY, nail * 1.2f, Fill(K(C.WoodDarkLine)));
@@ -549,7 +549,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>Variant C's counter: the material's cube with the number inside a ring that fills with the work done.</summary>
-        private static void RingCounter(IPainter p, SKCanvas cv, Box box, RoundMaterial material, Rgba color, int done, int start, int left, float bump, bool symbols)
+        private static void RingCounter(IPainter p, SKCanvas cv, Box box, RoundMaterial material, Rgba color, int done, int start, int left, float bump)
         {
             float r = box.Width * 0.82f;
             float w = Math.Max(4f, box.Width * 0.16f);
@@ -565,7 +565,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             Box cube = Box.FromCenter(box.CenterX, box.CenterY, box.Width * bump, box.Height * bump);
-            Kit.PlacedCube(p, cube, material, left, false, symbols);
+            Kit.PlacedCube(p, cube, material, left, false);
         }
 
         /// <summary>A small hammer held at (<paramref name="x"/>, <paramref name="y"/>): a wooden handle and a grey stone head.</summary>

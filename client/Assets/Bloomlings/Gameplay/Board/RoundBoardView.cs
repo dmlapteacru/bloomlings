@@ -26,7 +26,7 @@ namespace Bloomlings.Client.Gameplay.Board
     /// overlay laid one (<see cref="RoundSprites.Wall"/>), both carried on to the frame where they close the ring
     /// (<see cref="RoundBoardLayout.StripPieces"/>), the built bridge's plank turned to its crossing (a buildable site glows
     /// toward its near bank and takes the tap, FR-009), and the cubes as the game's soft cubes in the material's colour with
-    /// no icon (the symbol only in the symbols mode, FR-041, FR-047) at the cube size the picture fits the surface with;</description></item>
+    /// no icon (FR-041) at the cube size the picture fits the surface with;</description></item>
     /// <item><description>an eaten cube, or one the clearing style holds (<see cref="RoundFx.Holds"/>, the style drawing it eaten,
     /// FR-042), leaves the surface bare, no imprint; a cube Bloom Burst took swells and fades; while Bloom Burst waits for its
     /// target the cubes it can take carry a pulsing ring and a tap on the grid picks the material;</description></item>
@@ -73,7 +73,6 @@ namespace Bloomlings.Client.Gameplay.Board
         private readonly List<Image> _keyShadows = new List<Image>();
         private readonly List<(Rgba Metal, int Pips)> _keyLooks = new List<(Rgba, int)>();
         private readonly List<bool?> _keyBacks = new List<bool?>();
-        private bool _symbols;
         private bool _bursting;
 
         // The water channel and the wooden shutters (17 §8, FR-069, FR-070; the owner's looks A and B of 2026-11-05).
@@ -128,7 +127,7 @@ namespace Bloomlings.Client.Gameplay.Board
         }
 
         /// <summary>Builds the board of <paramref name="level"/> in <paramref name="layout"/> (screen pixels).</summary>
-        public void Build(RoundLevel level, RoundBoardLayout layout, bool symbols)
+        public void Build(RoundLevel level, RoundBoardLayout layout)
         {
             int cells = level.CellCount;
             // Cells, cubes, arches, bridges and Bloom Burst's rings of an earlier build go.
@@ -155,7 +154,6 @@ namespace Bloomlings.Client.Gameplay.Board
             _channel = null;
             _shutters.Clear();
             List<ShutterLook> lids = ShutterLook.For(layout, level, ShutterLook.TagMin(UiKit.ScreenBox().Width));
-            _symbols = symbols;
             _ground = new Image?[cells];
             _cube = new Image?[cells];
             _side = new Image?[cells];
@@ -367,11 +365,6 @@ namespace Bloomlings.Client.Gameplay.Board
             }
 
             RoundAnimator a = core.Animator;
-            if (core.Symbols != _symbols)
-            {
-                _symbols = core.Symbols;
-                ApplyPictures(force: true);
-            }
 
             long now = core.Play.ClockUs;
             for (int cell = 0; cell < _cube.Length; cell++)
@@ -400,7 +393,7 @@ namespace Bloomlings.Client.Gameplay.Board
                     }
                     else if (shown >= 0)
                     {
-                        cube.sprite = RoundSprites.BoardCube(shown, _symbols, _pixels, CubePixelsTall(), CubeLook);
+                        cube.sprite = RoundSprites.BoardCube(shown, _pixels, CubePixelsTall(), CubeLook);
                     }
 
                     if (!puff)
@@ -505,13 +498,13 @@ namespace Bloomlings.Client.Gameplay.Board
                 int i = view.Look.Index;
                 if (!a.ShutterShown(i))
                 {
-                    view.Show(0, -1f, 1f, seconds, _symbols, null, null);
+                    view.Show(0, -1f, 1f, seconds, null, null);
                     continue;
                 }
 
                 long counted = a.ShutterCountedAt(i);
                 float sinceCount = counted == RoundAnimator.Before ? -1f : (a.Now - counted) / 1_000_000f;
-                view.Show(a.ShutterLeft(i), sinceCount, ShutterLook.OpenShare(a.ShutterOpenSince(i)), seconds, _symbols, a, layout);
+                view.Show(a.ShutterLeft(i), sinceCount, ShutterLook.OpenShare(a.ShutterOpenSince(i)), seconds, a, layout);
             }
         }
 
@@ -788,7 +781,7 @@ namespace Bloomlings.Client.Gameplay.Board
             }
         }
 
-        /// <summary>Every ground and cube picture again (a new size, the symbols mode switched).</summary>
+        /// <summary>Every ground and cube picture again (a new size).</summary>
         private void ApplyPictures(bool force)
         {
             RoundBoardLayout? layout = _layout;

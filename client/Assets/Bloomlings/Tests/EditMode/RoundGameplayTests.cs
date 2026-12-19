@@ -46,8 +46,6 @@ namespace Bloomlings.Client.Tests
 
             public bool SpeedUp { get; set; }
 
-            public bool Symbols { get; set; }
-
             public bool HasSeenDemo(string demoId) => Seen.Contains(demoId);
 
             public void MarkDemoSeen(string demoId) => Seen.Add(demoId);

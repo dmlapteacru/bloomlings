@@ -405,10 +405,10 @@ namespace Bloomlings.Client.UI
         /// <summary>
         /// Shows a round level's pod (spec 006 FR-064, contracts/presentation.md; the playtest's <c>Kit.RoundPod</c>): no frame
         /// or box round it, one soft cube in its material's colour (<see cref="RoundSprites.PodCube"/>), a waiting pod's a
-        /// little lighter, its symbol in the symbols mode, and its count in white on the cube (<see cref="PodChip.Cube"/>); a
+        /// little lighter, and its count in white on the cube (<see cref="PodChip.Cube"/>); a
         /// hidden pod (<paramref name="material"/> -1) is the neutral "?" cube with no count until it reveals (FR-007).
         /// </summary>
-        public void ShowRound(int material, int count, PodLook look, bool waiting, bool symbolsMode, int sideStep = 0)
+        public void ShowRound(int material, int count, PodLook look, bool waiting, int sideStep = 0)
         {
             Look = look;
             _variant = null;
@@ -444,12 +444,12 @@ namespace Bloomlings.Client.UI
 
             // Pods have no side face (the owner, 2026-10-31; the board's cubes keep theirs).
             _side.gameObject.SetActive(false);
-            int key = ((material + 1) * 8) + (symbolsMode ? 4 : 0) + (Waiting ? 2 : 0);
+            int key = ((material + 1) * 8) + (Waiting ? 2 : 0);
             if (key != _round || sideChanged)
             {
                 bool dim = Waiting;
                 RoundPodLook cubeLook = dim ? RoundPodLook.Waiting : RoundPodLook.Top;
-                PictureFit.On(_material, (w, h) => RoundSprites.PodCube(material, cubeLook, symbolsMode, System.Math.Min(w, h)), square: true);
+                PictureFit.On(_material, (w, h) => RoundSprites.PodCube(material, cubeLook, System.Math.Min(w, h)), square: true);
             }
 
             _round = key;

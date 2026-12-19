@@ -8,25 +8,22 @@ namespace Bloomlings.Client.Art
     /// <summary>
     /// The round levels' pictures as cached sprites (spec 006 contracts/presentation.md; the playtest's <c>KitRound</c>),
     /// rendered from the kit's engine-free <see cref="UiRaster"/> with the same keys: material tiles without a variant
-    /// icon (the material's symbol only in the symbols mode), the board's neutral surface, the stream's water, an overlay's stone wall, the round pod's
+    /// icon or symbol, the board's neutral surface, the stream's water, an overlay's stone wall, the round pod's
     /// cube (spec 006 FR-064) and the link tube. Each picture is cached by key and pixel size.
     /// </summary>
     public static class RoundSprites
     {
         /// <summary>
-        /// A round material's tile (FR-040, FR-041, FR-047): a board cube (<see cref="RoundLook.CubeStyle"/>) or a pod's or
-        /// place's tile (<see cref="RoundLook.PodStyle"/>) in the material's colour, with its symbol when
-        /// <paramref name="symbolsMode"/> is on.
+        /// A round material's tile (FR-040, FR-041): a board cube (<see cref="RoundLook.CubeStyle"/>) or a pod's or place's tile
+        /// (<see cref="RoundLook.PodStyle"/>) in the material's colour.
         /// </summary>
-        public static Sprite MaterialTile(int material, TileStyle style, bool symbolsMode, int size, TileState state = TileState.Normal)
+        public static Sprite MaterialTile(int material, TileStyle style, int size, TileState state = TileState.Normal)
         {
             RoundMaterial m = RoundMaterial.All[material];
-            bool symbol = symbolsMode && state != TileState.Mystery;
             Rgba color = RoundLook.ColorOf(m);
-            string? mark = symbol ? RoundLook.SymbolOf(m) : null;
-            string key = "tile.round/" + style + "/" + state + "/" + m.Code + (symbol ? "/symbol" : string.Empty);
+            string key = "tile.round/" + style + "/" + state + "/" + m.Code;
             int s = Math.Max(1, size);
-            return ProceduralSprites.Picture(key, s, s, (w, h) => UiRaster.MaterialTile(Math.Min(w, h), color, mark, style, state));
+            return ProceduralSprites.Picture(key, s, s, (w, h) => UiRaster.MaterialTile(Math.Min(w, h), color, style, state));
         }
 
         /// <summary>A stream cell (<c>board.water</c>), its picture by its column (<see cref="UiRaster.WaterSeed"/>).</summary>
@@ -72,18 +69,16 @@ namespace Bloomlings.Client.Art
         /// <summary>
         /// A round pod (<c>pod.cube</c>, spec 006 FR-064; the playtest's <c>Kit.PodCubePicture</c>): the oblique cube in its
         /// material's colour with no frame round it, in <paramref name="look"/> (the top row's white outline, a waiting pod's
-        /// flatter base, a place's), its symbol in the symbols mode; -1 is the hidden pod's neutral "?" cube; greyed while a
-        /// place is stuck (<see cref="UiRaster.PodCube"/>, the same key as the playtest's).
+        /// flatter base, a place's); -1 is the hidden pod's neutral "?" cube; greyed while a place is stuck
+        /// (<see cref="UiRaster.PodCube"/>, the same key as the playtest's).
         /// </summary>
-        public static Sprite PodCube(int material, RoundPodLook look, bool symbolsMode, int size, bool grey = false)
+        public static Sprite PodCube(int material, RoundPodLook look, int size, bool grey = false)
         {
             bool hidden = material < 0;
             RoundMaterial m = RoundMaterial.All[Math.Max(0, material)];
-            bool symbol = symbolsMode && !hidden;
             Rgba color = grey ? RoundLook.ColorOf(m).Grey() : RoundLook.ColorOf(m);
-            string? mark = symbol ? RoundLook.SymbolOf(m) : null;
             int s = Math.Max(1, size);
-            return ProceduralSprites.Picture(UiRaster.PodCubeKey(m.Code, hidden, look, symbol, grey), s, s, (w, h) => UiRaster.PodCube(Math.Min(w, h), color, mark, hidden, look));
+            return ProceduralSprites.Picture(UiRaster.PodCubeKey(m.Code, hidden, look, grey), s, s, (w, h) => UiRaster.PodCube(Math.Min(w, h), color, hidden, look));
         }
 
         /// <summary>
@@ -107,15 +102,14 @@ namespace Bloomlings.Client.Art
         /// A round board's oblique cube (spec 006 FR-064; the playtest's <c>Kit.BoardCube</c>) at a pixel size of a column wide
         /// and a row's pitch with the front face tall (<see cref="RoundBoardLayout.CubeBox"/>; <see cref="UiRaster.BoardCube"/>).
         /// </summary>
-        public static Sprite BoardCube(int material, bool symbolsMode, int width, int height) => BoardCube(material, symbolsMode, width, height, BoardCubeLook.Default);
+        public static Sprite BoardCube(int material, int width, int height) => BoardCube(material, width, height, BoardCubeLook.Default);
 
-        /// <summary><see cref="BoardCube(int, bool, int, int)"/> in the board's cube look (<see cref="RoundBoardLayout.Look"/>).</summary>
-        public static Sprite BoardCube(int material, bool symbolsMode, int width, int height, BoardCubeLook look)
+        /// <summary><see cref="BoardCube(int, int, int)"/> in the board's cube look (<see cref="RoundBoardLayout.Look"/>).</summary>
+        public static Sprite BoardCube(int material, int width, int height, BoardCubeLook look)
         {
             RoundMaterial m = RoundMaterial.All[material];
             Rgba color = RoundLook.ColorOf(m);
-            string? mark = symbolsMode ? RoundLook.SymbolOf(m) : null;
-            return ProceduralSprites.Picture(UiRaster.BoardCubeKey(m.Code, symbolsMode, look), Math.Max(1, width), Math.Max(1, height), (w, h) => UiRaster.BoardCube(w, h, color, mark, look));
+            return ProceduralSprites.Picture(UiRaster.BoardCubeKey(m.Code, look), Math.Max(1, width), Math.Max(1, height), (w, h) => UiRaster.BoardCube(w, h, color, look));
         }
 
         /// <summary>

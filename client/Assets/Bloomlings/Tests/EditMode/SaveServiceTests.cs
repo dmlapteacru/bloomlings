@@ -142,7 +142,7 @@ namespace Bloomlings.Client.Tests
         public void TheRemovedWalkersChoice_IsNoLongerWritten_ButOlderSavesStillLoad()
         {
             PlayerSave save = PlayerSave.CreateNew("local", new DateTime(2026, 12, 19, 12, 0, 0, DateTimeKind.Utc));
-            save.Settings.Symbols = true;
+            save.Settings.Haptics = false;
             JObject document = SaveSerializer.ToJObject(save);
             var settings = (JObject)document["settings"]!;
             Assert.That(settings.ContainsKey("walkers"), Is.False, "the choice is gone");
@@ -150,7 +150,7 @@ namespace Bloomlings.Client.Tests
             {
                 settings["walkers"] = kind;
                 PlayerSave read = SaveSerializer.Read(document);
-                Assert.That(read.Settings.Symbols, Is.True, "an older save with " + kind + " still loads");
+                Assert.That(read.Settings.Haptics, Is.False, "an older save with " + kind + " still loads");
                 Assert.That(SaveSerializer.ToJObject(read)["settings"]!.Value<JObject>()!.ContainsKey("walkers"), Is.False, "and is written without it");
             }
         }

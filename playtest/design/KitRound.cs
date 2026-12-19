@@ -10,13 +10,12 @@ namespace Bloomlings.Playtest.Design
 {
     /// <summary>
     /// The round levels' pieces (spec 006 contracts/presentation.md), drawn from the kit as cached <see cref="UiRaster"/>
-    /// pictures: the board's fixed stone frame and solid neutral surface, material tiles without a variant icon (the
-    /// material's symbol only in the symbols mode), the stream's water, the built bridge's plank and the link tube. Each marks its asset slots; the level screen only calls them.
+    /// pictures: the board's fixed stone frame and solid neutral surface, material tiles without a variant icon, the stream's water, the built bridge's plank and the link tube. Each marks its asset slots; the level screen only calls them.
     /// </summary>
     public static partial class Kit
     {
-        private static readonly Dictionary<(TileStyle Style, TileState State, int Material, bool Symbol, string Tag), (string, Func<int, int, byte[]>)> MaterialTiles =
-            new Dictionary<(TileStyle, TileState, int, bool, string), (string, Func<int, int, byte[]>)>();
+        private static readonly Dictionary<(TileStyle Style, TileState State, int Material, string Tag), (string, Func<int, int, byte[]>)> MaterialTiles =
+            new Dictionary<(TileStyle, TileState, int, string), (string, Func<int, int, byte[]>)>();
 
         private static readonly string[] WaterKeys = MakeWater(k => RoundBoardLayout.WaterSlot + "/" + k);
 
@@ -27,26 +26,19 @@ namespace Bloomlings.Playtest.Design
         private static readonly Func<int, int, byte[]>[] WallPictures = MakeWall<Func<int, int, byte[]>>(k => (w, h) => UiRaster.WallStone(w, h, k));
 
         /// <summary>
-        /// A round material's tile filling the square in <paramref name="box"/> (spec 006 FR-040, FR-041, FR-047): a board
-        /// cube (<see cref="RoundLook.CubeStyle"/>) or a pod's or place's tile (<see cref="RoundLook.PodStyle"/>) in the
-        /// material's colour, with no variant icon, and its symbol when <paramref name="symbolsMode"/> is on.
+        /// A round material's tile filling the square in <paramref name="box"/> (spec 006 FR-040, FR-041): a board cube
+        /// (<see cref="RoundLook.CubeStyle"/>) or a pod's or place's tile (<see cref="RoundLook.PodStyle"/>) in the material's
+        /// colour, with no variant icon.
         /// </summary>
-        public static void MaterialTile(IPainter p, Box box, RoundMaterial material, TileStyle style, bool symbolsMode, TileState state = TileState.Normal)
+        public static void MaterialTile(IPainter p, Box box, RoundMaterial material, TileStyle style, TileState state = TileState.Normal)
         {
-            bool symbol = symbolsMode && state != TileState.Mystery;
             p.Mark(style == TileStyle.Sticker ? "tile.candy.sticker" : "tile.candy");
-            if (symbol)
-            {
-                p.Mark(RoundLook.SymbolOf(material));
-            }
-
-            (string key, Func<int, int, byte[]> render) = Recipe(MaterialTiles, (Style: style, State: state, Material: material.Index, Symbol: symbol, Tag: RoundLook.PaletteTag), k =>
+            (string key, Func<int, int, byte[]> render) = Recipe(MaterialTiles, (Style: style, State: state, Material: material.Index, Tag: RoundLook.PaletteTag), k =>
             {
                 RoundMaterial m = RoundMaterial.All[k.Material];
                 Rgba color = RoundLook.ColorOf(m);
-                string? mark = k.Symbol ? RoundLook.SymbolOf(m) : null;
-                return ("tile.round/" + k.Style + "/" + k.State + "/" + m.Code + (k.Symbol ? "/symbol" : string.Empty) + k.Tag,
-                    (w, h) => UiRaster.MaterialTile(Math.Min(w, h), color, mark, k.Style, k.State));
+                return ("tile.round/" + k.Style + "/" + k.State + "/" + m.Code + k.Tag,
+                    (w, h) => UiRaster.MaterialTile(Math.Min(w, h), color, k.Style, k.State));
             });
             float s = Math.Min(box.Width, box.Height);
             if (s >= 1f)
@@ -154,39 +146,33 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static readonly Dictionary<(int Material, RoundPodLook Look, bool Symbol, bool Grey, string Tag), (string, Func<int, int, byte[]>)> RoundPods =
-            new Dictionary<(int, RoundPodLook, bool, bool, string), (string, Func<int, int, byte[]>)>();
+        private static readonly Dictionary<(int Material, RoundPodLook Look, bool Grey, string Tag), (string, Func<int, int, byte[]>)> RoundPods =
+            new Dictionary<(int, RoundPodLook, bool, string), (string, Func<int, int, byte[]>)>();
 
-        private static readonly Dictionary<(int Material, bool Symbol, string Look, string Tag), (string, Func<int, int, byte[]>)> BoardCubes =
-            new Dictionary<(int, bool, string, string), (string, Func<int, int, byte[]>)>();
+        private static readonly Dictionary<(int Material, string Look, string Tag), (string, Func<int, int, byte[]>)> BoardCubes =
+            new Dictionary<(int, string, string), (string, Func<int, int, byte[]>)>();
 
         private static readonly Dictionary<string, BoardCubeLook> CubeLooks = new Dictionary<string, BoardCubeLook>();
 
         /// <summary>
-        /// A round board's cube (spec 006 FR-064, the owner's "like Colony Flow" of 2026-10-28) in its picture box
+        /// A round board's cube (spec 006 FR-064, the owner's "like the reference game" of 2026-10-28) in its picture box
         /// <paramref name="box"/> (<see cref="RoundBoardLayout.CubeBox"/>: a column wide, a row's pitch and the front face
-        /// tall): the oblique cube in the material's colour (<see cref="UiRaster.BoardCube"/>), its symbol on its top in the
-        /// symbols mode. Draw the far rows first: a nearer cube hides the front of the one behind it.
+        /// tall): the oblique cube in the material's colour (<see cref="UiRaster.BoardCube"/>). Draw the far rows first: a
+        /// nearer cube hides the front of the one behind it.
         /// </summary>
-        public static void BoardCube(IPainter p, Box box, RoundMaterial material, bool symbolsMode) => BoardCube(p, box, material, symbolsMode, BoardCubeLook.Default);
+        public static void BoardCube(IPainter p, Box box, RoundMaterial material) => BoardCube(p, box, material, BoardCubeLook.Default);
 
-        /// <summary><see cref="BoardCube(IPainter, Box, RoundMaterial, bool)"/> in the board's cube look (<see cref="RoundBoardLayout.Look"/>).</summary>
-        public static void BoardCube(IPainter p, Box box, RoundMaterial material, bool symbolsMode, BoardCubeLook look)
+        /// <summary><see cref="BoardCube(IPainter, Box, RoundMaterial)"/> in the board's cube look (<see cref="RoundBoardLayout.Look"/>).</summary>
+        public static void BoardCube(IPainter p, Box box, RoundMaterial material, BoardCubeLook look)
         {
             p.Mark("tile.candy");
-            if (symbolsMode)
-            {
-                p.Mark(RoundLook.SymbolOf(material));
-            }
-
             CubeLooks[look.Key] = look;
-            (string key, Func<int, int, byte[]> render) = Recipe(BoardCubes, (Material: material.Index, Symbol: symbolsMode, Look: look.Key, Tag: RoundLook.PaletteTag), k =>
+            (string key, Func<int, int, byte[]> render) = Recipe(BoardCubes, (Material: material.Index, Look: look.Key, Tag: RoundLook.PaletteTag), k =>
             {
                 RoundMaterial m = RoundMaterial.All[k.Material];
                 Rgba color = RoundLook.ColorOf(m);
-                string? mark = k.Symbol ? RoundLook.SymbolOf(m) : null;
                 BoardCubeLook shown = CubeLooks[k.Look];
-                return (UiRaster.BoardCubeKey(m.Code, k.Symbol, shown) + k.Tag, (w, h) => UiRaster.BoardCube(w, h, color, mark, shown));
+                return (UiRaster.BoardCubeKey(m.Code, shown) + k.Tag, (w, h) => UiRaster.BoardCube(w, h, color, shown));
             });
             p.Picture(key, box, render);
         }
@@ -262,27 +248,20 @@ namespace Bloomlings.Playtest.Design
         /// <c>pod.cube</c>): <paramref name="material"/> null is the hidden "?" cube; <paramref name="grey"/> greys it. Pods have
         /// no side face (the owner, 2026-10-31; the board's cubes keep theirs).
         /// </summary>
-        public static void PodCubePicture(IPainter p, Box box, RoundMaterial? material, RoundPodLook look, bool symbolsMode, bool grey = false)
+        public static void PodCubePicture(IPainter p, Box box, RoundMaterial? material, RoundPodLook look, bool grey = false)
         {
             p.Mark(RoundLook.PodCubeSlot);
-            bool hidden = material == null;
-            bool symbol = symbolsMode && !hidden;
-            if (hidden)
+            if (material == null)
             {
                 p.Mark("pod.state.mystery");
             }
-            else if (symbol)
-            {
-                p.Mark(RoundLook.SymbolOf(material!));
-            }
 
-            (string key, Func<int, int, byte[]> render) = Recipe(RoundPods, (Material: material?.Index ?? -1, Look: look, Symbol: symbol, Grey: grey, Tag: RoundLook.PaletteTag), k =>
+            (string key, Func<int, int, byte[]> render) = Recipe(RoundPods, (Material: material?.Index ?? -1, Look: look, Grey: grey, Tag: RoundLook.PaletteTag), k =>
             {
                 RoundMaterial m = RoundMaterial.All[Math.Max(0, k.Material)];
                 Rgba color = k.Grey ? RoundLook.ColorOf(m).Grey() : RoundLook.ColorOf(m);
-                string? mark = k.Symbol ? RoundLook.SymbolOf(m) : null;
                 bool none = k.Material < 0;
-                return (UiRaster.PodCubeKey(m.Code, none, k.Look, k.Symbol, k.Grey) + k.Tag, (w, h) => UiRaster.PodCube(Math.Min(w, h), color, mark, none, k.Look));
+                return (UiRaster.PodCubeKey(m.Code, none, k.Look, k.Grey) + k.Tag, (w, h) => UiRaster.PodCube(Math.Min(w, h), color, none, k.Look));
             });
             float s = Math.Min(box.Width, box.Height);
             p.Picture(key, Box.FromCenter(box.CenterX, box.CenterY, s, s), render);
@@ -294,9 +273,9 @@ namespace Bloomlings.Playtest.Design
         /// is given (no corner count). While it waits (<paramref name="stuck"/>: work left, none in reach) it keeps its colour,
         /// paler with its number half clear, as the columns' waiting pods (the owner, 2026-10-31: no neutral grey).
         /// </summary>
-        public static void PlacedCube(IPainter p, Box box, RoundMaterial material, int? count, bool stuck, bool symbolsMode)
+        public static void PlacedCube(IPainter p, Box box, RoundMaterial material, int? count, bool stuck)
         {
-            PodCubePicture(p, box, material, stuck ? RoundPodLook.Waiting : RoundPodLook.Placed, symbolsMode);
+            PodCubePicture(p, box, material, stuck ? RoundPodLook.Waiting : RoundPodLook.Placed);
             if (count.HasValue)
             {
                 CubeCount(p, PodChip.Cube(box, stuck).Count, count.Value, stuck);
@@ -327,18 +306,17 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// A round level's pod in <paramref name="chip"/> (spec 006 FR-064, contracts/presentation.md; the owner's pods of
-        /// 2026-10-28, as Colony Flow's): no frame or box round it, one oblique cube (<see cref="UiRaster.PodCube"/>,
+        /// 2026-10-28, as the reference game's): no frame or box round it, one oblique cube (<see cref="UiRaster.PodCube"/>,
         /// <c>pod.cube</c>) in the material's colour, the top row's in a white outline, a waiting pod's
-        /// (<paramref name="waiting"/>, rows 2 and 3) barely lighter on a flatter base with its number half clear, the
-        /// material's symbol small on its top in the symbols mode, and its number big in the middle of its top
+        /// (<paramref name="waiting"/>, rows 2 and 3) barely lighter on a flatter base with its number half clear, and its number big in the middle of its top
         /// (<see cref="PodChip.Cube"/>, <see cref="PodChip.CubeCountLook"/>); a hidden pod (<paramref name="material"/> null)
         /// is the neutral "?" cube with no number until it reveals (FR-007). A pressed pod sinks a little. Returns its box.
         /// </summary>
-        public static Box RoundPod(IPainter p, PodChip chip, RoundMaterial? material, int count, PodLook look, bool waiting, bool symbolsMode)
+        public static Box RoundPod(IPainter p, PodChip chip, RoundMaterial? material, int count, PodLook look, bool waiting)
         {
             float sink = look == PodLook.Pressed ? chip.Frame.Height * 0.04f : 0f;
             Box cube = chip.Frame.Offset(0f, sink);
-            PodCubePicture(p, cube, material, waiting ? RoundPodLook.Waiting : RoundPodLook.Top, symbolsMode);
+            PodCubePicture(p, cube, material, waiting ? RoundPodLook.Waiting : RoundPodLook.Top);
             if (material != null)
             {
                 CubeCount(p, chip.Count.Offset(0f, sink), count, waiting);

@@ -35,15 +35,14 @@ namespace Bloomlings.Client.UI.Design
         public static float Radius(Box card, float unit) => Math.Max(DesignTokens.Radius.CardMin * unit, card.Width * DesignTokens.Radius.Card);
 
         /// <summary>
-        /// Settings symbols: speaker for Sound, vibrating phone for Haptics, a heart, a diamond and a triangle for the symbols
-        /// mode (spec 006 FR-047), with drawn fallbacks.
+        /// Settings symbols: speaker for Sound, vibrating phone for Haptics, with drawn fallbacks (the symbols mode's row of
+        /// spec 006 FR-047 went on 2026-12-19, the owner).
         /// </summary>
         public static SettingsIcon SettingsIconOf(string key) => key switch
         {
             "settings.sound" => new SettingsIcon(PopupDesign.SoundIcon,null,"ui.sound"),
             "settings.haptics" => new SettingsIcon(PopupDesign.HapticsIcon,null,"ui.haptics"),
             "settings.music" => new SettingsIcon(OwnerPictures.VariantIcon("bud"), null, ShapeLibrary.SymbolId("bud")),
-            "settings.symbols" => new SettingsIcon(null, "ui.symbols", "ui.symbols"),
             _ => new SettingsIcon(null, "ui.fast", "ui.fast"),
         };
 

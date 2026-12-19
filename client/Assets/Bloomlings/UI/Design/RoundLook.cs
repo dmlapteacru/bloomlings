@@ -24,9 +24,6 @@ namespace Bloomlings.Client.UI.Design
     /// <list type="bullet">
     /// <item><description>Board cubes are the game's soft cubes (<see cref="UiRaster.MaterialTile"/>, <see cref="CubeStyle"/>)
     /// in the material's normal palette colour, with no variant icon.</description></item>
-    /// <item><description>The symbols mode (a Settings switch, off by default; the save's <c>settings.symbols</c>) puts the
-    /// material's symbol (<see cref="SymbolIds"/>, the shapes <c>symbol.material.*</c>) on cubes, pods and places, in the
-    /// tile's ink (<see cref="SymbolInk"/>), so colour-blind players can tell the 24 colours apart.</description></item>
     /// <item><description>Pods and places are the same soft cubes (<see cref="PodStyle"/>, <see cref="UiRaster.PodCube"/>); a
     /// waiting pod is only a little lighter (<see cref="WaitingColor"/>).</description></item>
     /// <item><description>A hidden pod that has just revealed glows for <see cref="RevealGlowSeconds"/>
@@ -491,7 +488,7 @@ namespace Bloomlings.Client.UI.Design
             _ => VariantId.Leaf,
         };
 
-        /// <summary>The board's cubes: the soft cube with colour alone (the symbol, when on, is drawn by <see cref="UiRaster.MaterialTile"/>).</summary>
+        /// <summary>The board's cubes: the soft cube with colour alone (<see cref="UiRaster.MaterialTile"/>).</summary>
         public const TileStyle CubeStyle = TileStyle.BoardColor;
 
         /// <summary>
@@ -511,38 +508,6 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>How fast the glow rises to its full strength, in seconds.</summary>
         public const float RevealGlowRise = 0.18f;
-
-        /// <summary>
-        /// The symbol shape (a <see cref="ShapeLibrary"/> id and an asset slot) of each material, in
-        /// <see cref="RoundMaterial.Codes"/> order: ♧ ✿ ◆ ● ◇ ▰ ✦ ☀ ▲ ✚ ♣ ♥ ❀ ▼ ○ ■ ❦ ✕ ★ ☾ ☁ ❄ ⧗ ⬢ (the last 8 the owner's of 2026-11-01).
-        /// </summary>
-        public static IReadOnlyList<string> SymbolIds { get; } = new[]
-        {
-            "symbol.material.leaf",
-            "symbol.material.petal",
-            "symbol.material.water",
-            "symbol.material.amber",
-            "symbol.material.pearl",
-            "symbol.material.earth",
-            "symbol.material.plum",
-            "symbol.material.sun",
-            "symbol.material.pumpkin",
-            "symbol.material.lime",
-            "symbol.material.moss",
-            "symbol.material.berry",
-            "symbol.material.blush",
-            "symbol.material.deep",
-            "symbol.material.sky",
-            "symbol.material.bark",
-            "symbol.material.mint",
-            "symbol.material.olive",
-            "symbol.material.fuchsia",
-            "symbol.material.lavender",
-            "symbol.material.fog",
-            "symbol.material.snow",
-            "symbol.material.sand",
-            "symbol.material.coal",
-        };
 
         private static readonly Rgba[] Colors = BuildColors();
 
@@ -655,18 +620,6 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A waiting pod's colour at <paramref name="lighten"/> toward white (the constructor's <c>inactiveLighten</c>).</summary>
         public static Rgba WaitingColor(Rgba color, float lighten) => color.Lighten(lighten);
-
-        /// <summary>The material's symbol shape (<see cref="SymbolIds"/>).</summary>
-        public static string SymbolOf(RoundMaterial material) => SymbolIds[material.Index];
-
-        /// <summary>The symbol to draw on the material's cube, pod or place: its symbol in the symbols mode, none otherwise (FR-041).</summary>
-        public static string? Mark(RoundMaterial material, bool symbolsMode) => symbolsMode ? SymbolOf(material) : null;
-
-        /// <summary>The symbol's ink on a tile of <paramref name="tile"/> colour: white or the dark ink, whichever reads (<see cref="Rgba.Ink"/>).</summary>
-        public static Rgba SymbolInk(Rgba tile) => tile.Ink;
-
-        /// <summary>The thin halo round the symbol, in the tone opposite its ink, so its edge stays crisp on the cube's light and shade.</summary>
-        public static Rgba SymbolHalo(Rgba tile) => SymbolInk(tile).Luminance > 0.5 ? tile.Darken(0.45f) : tile.Lighten(0.45f);
 
         /// <summary>
         /// The reveal glow's strength <paramref name="seconds"/> after a hidden pod revealed: it rises to 1 over

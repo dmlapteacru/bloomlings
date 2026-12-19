@@ -484,13 +484,6 @@ namespace Bloomlings.Client.UI.Design
                 Shape("symbol." + expansion[i], "Variant symbol: " + expansionNames[i] + " (expansion)", new[] { 7, 8, 9 }, "Tiles; pods; slots; walkers", "tile; pod; slot; small", SizeClass.Icon, readability: true, priority: Later);
             }
 
-            // Spec 006 FR-047: the 24 round materials' symbols, shown only in the symbols mode (RoundLook.SymbolIds).
-            string[] materialNames = { "Leaf ♧", "Petal ✿", "Water ◆", "Amber ●", "Pearl ◇", "Earth ▰", "Plum ✦", "Sun ☀", "Pumpkin ▲", "Lime ✚", "Moss ♣", "Berry ♥", "Blush ❀", "Deep ▼", "Sky ○", "Bark ■", "Mint ❦", "Olive ✕", "Fuchsia ★", "Lavender ☾", "Fog ☁", "Snow ❄", "Sand ⧗", "Coal ⬢" };
-            for (int i = 0; i < RoundLook.SymbolIds.Count; i++)
-            {
-                Shape(RoundLook.SymbolIds[i], "Round material symbol (symbols mode, spec 006 FR-047): " + materialNames[i], new[] { 7, 12, 13 }, "Round levels in the symbols mode: board cubes; pods; places", "cube; pod; place (in the tile's ink, with a thin halo)", SizeClass.Icon, readability: true);
-            }
-
             // ---- Board tiles and overlays ----
             Add("tile.base", "Board tile (a target cell's top layer)", Gameplay, "Board", "normal; mystery; clearing (shrinks and fades)", SizeClass.Small, true, Launch, PlaceholderKind.Procedural, "the candy tile `tile.candy` (board style) nearly filling its cell, parted from its neighbors by the dark board gap");
             Add("tile.layer_peek", "Layered tile: the next layer peeking", Gameplay, "Board", "2 layers; 3 layers", SizeClass.Small, true, Launch, PlaceholderKind.Procedural, "a small candy tile of the next layer in a cream ring with a dark rim, in the tile's top-right corner");
@@ -670,7 +663,6 @@ namespace Bloomlings.Client.UI.Design
             Shape("ui.grid", "Scene Album glyph (the bottom menu's stand-in; the switched-off Collection's too)", new[] { 3 }, "Bottom menu (while `Icons/nav-album.png` is missing)", "normal");
             Shape("ui.sun", "Daily Challenge glyph", new[] { 3 }, "Home Daily Challenge card", "normal; done", SizeClass.Small);
             Shape("ui.person", "Player avatar placeholder", new[] { 5 }, "Leaderboard page; profile", "any tint", SizeClass.Small);
-            Shape("ui.symbols", "Symbols mode glyph (a heart, a diamond and a triangle) of its Settings row (spec 006 FR-047)", new[] { 19 }, "Settings", "normal", SizeClass.Small);
             Shape("ui.lock", "Padlock", new[] { 9, 12, 13, 14 }, "Locked pods, slots and cells; locked boosters", "closed; opening", readability: true);
             Shape("ui.star", "Star (Hard label, badge)", new[] { 8 }, "Difficulty intro; badges", "normal");
             Shape("ui.star.full", "Full star (the Daily Reward track's next stop)", new[] { 4 }, "Daily Reward card", "normal");

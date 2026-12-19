@@ -146,9 +146,9 @@ namespace Bloomlings.Client.Tests.EditMode
             {
                 string at = material.Code.ToString();
                 Rgba color = RoundLook.ColorOf(material);
-                byte[] top = UiRaster.PodCube(size, color, null, false, RoundPodLook.Top);
-                byte[] placed = UiRaster.PodCube(size, color, null, false, RoundPodLook.Placed);
-                byte[] waiting = UiRaster.PodCube(size, color, null, false, RoundPodLook.Waiting);
+                byte[] top = UiRaster.PodCube(size, color, false, RoundPodLook.Top);
+                byte[] placed = UiRaster.PodCube(size, color, false, RoundPodLook.Placed);
+                byte[] waiting = UiRaster.PodCube(size, color, false, RoundPodLook.Waiting);
                 Assert.That(Pixel(top, size, 0, 0).A, Is.EqualTo(0), at + ": a clear corner, no box");
                 Assert.That(Pixel(placed, size, 0, 0).A, Is.EqualTo(0), at);
 
@@ -168,10 +168,10 @@ namespace Bloomlings.Client.Tests.EditMode
                 Assert.That(Chroma(front), Is.GreaterThanOrEqualTo(Chroma(face) * 0.6f), at + ": never grey");
             }
 
-            byte[] hidden = UiRaster.PodCube(size, RoundLook.ColorOf(0), null, true, RoundPodLook.Top);
-            Assert.That(hidden, Is.EqualTo(UiRaster.PodCube(size, RoundLook.ColorOf(5), null, true, RoundPodLook.Top)), "a hidden pod tells nothing of its colour");
-            Assert.That(UiRaster.PodCubeKey('G', true, RoundPodLook.Top, false), Is.EqualTo(UiRaster.PodCubeKey('B', true, RoundPodLook.Top, false)));
-            Assert.That(UiRaster.PodCubeKey('G', false, RoundPodLook.Waiting, false), Is.Not.EqualTo(UiRaster.PodCubeKey('G', false, RoundPodLook.Top, false)));
+            byte[] hidden = UiRaster.PodCube(size, RoundLook.ColorOf(0), true, RoundPodLook.Top);
+            Assert.That(hidden, Is.EqualTo(UiRaster.PodCube(size, RoundLook.ColorOf(5), true, RoundPodLook.Top)), "a hidden pod tells nothing of its colour");
+            Assert.That(UiRaster.PodCubeKey('G', true, RoundPodLook.Top), Is.EqualTo(UiRaster.PodCubeKey('B', true, RoundPodLook.Top)));
+            Assert.That(UiRaster.PodCubeKey('G', false, RoundPodLook.Waiting), Is.Not.EqualTo(UiRaster.PodCubeKey('G', false, RoundPodLook.Top)));
 
             // The number big in the middle of the top face, on the top row and below it.
             var place = new Box(100f, 200f, 196f, 296f);
@@ -198,8 +198,8 @@ namespace Bloomlings.Client.Tests.EditMode
             foreach (RoundMaterial material in RoundMaterial.All)
             {
                 string at = material.Code.ToString();
-                byte[] cube = UiRaster.BoardCube(w, h, RoundLook.ColorOf(material), null);
-                Assert.That(cube, Is.EqualTo(UiRaster.BoardCube(w, h, RoundLook.ColorOf(material), null)), "deterministic");
+                byte[] cube = UiRaster.BoardCube(w, h, RoundLook.ColorOf(material));
+                Assert.That(cube, Is.EqualTo(UiRaster.BoardCube(w, h, RoundLook.ColorOf(material))), "deterministic");
                 (byte R, byte G, byte B, byte A) top = Pixel(cube, w, w / 2, h / 3);
                 (byte R, byte G, byte B, byte A) edge = Pixel(cube, w, w - 1, h / 3);
                 Assert.That(Pixel(cube, w, 0, h / 3).A, Is.GreaterThan(250), at + ": no gap at the side, the cubes touch (the owner's look E3 of 2026-11-03)");
@@ -212,7 +212,7 @@ namespace Bloomlings.Client.Tests.EditMode
             }
 
             // The specular dot stands at the top's lower right.
-            byte[] green = UiRaster.BoardCube(w, h, RoundLook.ColorOf('G'), null);
+            byte[] green = UiRaster.BoardCube(w, h, RoundLook.ColorOf('G'));
             int bestX = 0;
             int bestY = 0;
             float best = 0f;
@@ -266,7 +266,7 @@ namespace Bloomlings.Client.Tests.EditMode
             byte[] rightFace = UiRaster.SideFace(8, 40, orange, false, 0.7f);
             Assert.That(Luma(Pixel(leftFace, 8, 3, 10)), Is.GreaterThan(Luma(Pixel(rightFace, 8, 4, 10))));
             int tall = (int)Math.Round(34 * BoardCubeLook.Default.PictureShare);
-            byte[] cube = UiRaster.BoardCube(34, tall, orange, null);
+            byte[] cube = UiRaster.BoardCube(34, tall, orange);
             float topLuma = Luma(Pixel(cube, 34, 17, 12));
             float frontLuma = Luma(Pixel(cube, 34, 17, tall - 8));
             Assert.That(Luma(Pixel(leftFace, 8, 3, 10)), Is.LessThan(topLuma).And.GreaterThan(frontLuma), "between the top and the front");

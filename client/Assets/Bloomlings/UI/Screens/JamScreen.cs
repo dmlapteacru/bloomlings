@@ -22,8 +22,8 @@ namespace Bloomlings.Client.UI.Screens
     /// (<see cref="SlotPlateState.Empty"/>) or a locked one (<see cref="SlotPlateState.Locked"/>).
     /// </summary>
     /// <param name="Material">A round level's pod material (spec 006, <c>RoundMaterial.Index</c>): its plain tile shows
-    /// instead of the variant's, with its symbol when <paramref name="Symbols"/>; -1 for a legacy pod.</param>
-    public sealed record JamSlot(SlotPlateState State, VariantId? Variant, int Count, int Material = -1, bool Symbols = false);
+    /// instead of the variant's; -1 for a legacy pod.</param>
+    public sealed record JamSlot(SlotPlateState State, VariantId? Variant, int Count, int Material = -1);
 
     /// <summary>Compact jam window: actual slot snapshot, eligible recoveries on one divided tray, secondary Restart.</summary>
     public sealed class JamScreen : MonoBehaviour
@@ -216,12 +216,11 @@ namespace Bloomlings.Client.UI.Screens
                 {
                     if (slot.Material >= 0)
                     {
-                        // A round pod: its material's plain tile (spec 006 FR-041, FR-047).
+                        // A round pod: its material's plain tile (spec 006 FR-041).
                         int material = slot.Material;
-                        bool symbols = slot.Symbols;
                         Image round = UiFactory.CreateImage("Tile" + index, well, null, Color.white);
                         UiKit.PlaceBox(round.rectTransform, tileBox, r.Well);
-                        PictureFit.On(round, (w, h) => RoundSprites.PodCube(material, RoundPodLook.Placed, symbols, Math.Min(w, h)), square: true);
+                        PictureFit.On(round, (w, h) => RoundSprites.PodCube(material, RoundPodLook.Placed, Math.Min(w, h)), square: true);
                     }
                     else
                     {

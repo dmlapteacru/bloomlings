@@ -1212,10 +1212,10 @@ namespace Bloomlings.Client.UI
 
         /// <summary>
         /// Shows a round level's place (spec 006 T059): a filled place holds the pod's material tile with no variant icon
-        /// (greyed while it waits, its symbol only in the symbols mode, FR-047) and its count; the other states as
+        /// (paler while it waits) and its count; the other states as
         /// <see cref="Show"/>.
         /// </summary>
-        public void ShowMaterial(SlotPlateState state, int material, int count, bool extra, bool symbolsMode, int sideStep = 0)
+        public void ShowMaterial(SlotPlateState state, int material, int count, bool extra, int sideStep = 0)
         {
             Show(state, null, count, extra);
             _sideStep = sideStep;
@@ -1236,12 +1236,12 @@ namespace Bloomlings.Client.UI
 
             _material.gameObject.SetActive(true);
             bool stuck = state == SlotPlateState.Stuck;
-            int key = (material * 4) + (stuck ? 2 : 0) + (symbolsMode ? 1 : 0);
+            int key = (material * 4) + (stuck ? 2 : 0);
             if (key != _materialKey)
             {
                 _materialKey = key;
                 // A waiting pod keeps its colour, paler, as the columns' waiting pods (the owner, 2026-10-31: no neutral grey).
-                PictureFit.On(_material, (w, h) => RoundSprites.PodCube(material, stuck ? RoundPodLook.Waiting : RoundPodLook.Placed, symbolsMode, Math.Min(w, h)), square: true);
+                PictureFit.On(_material, (w, h) => RoundSprites.PodCube(material, stuck ? RoundPodLook.Waiting : RoundPodLook.Placed, Math.Min(w, h)), square: true);
             }
 
             // Pods have no side face (the owner, 2026-10-31; the board's cubes keep theirs).

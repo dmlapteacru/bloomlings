@@ -311,7 +311,7 @@ owner sees the same behaviour as in the playtest app.
 - **FR-040**: The board MUST use the game's existing frame and the game's existing cube drawing, coloured from the
   round palette.
 - **FR-041**: Board cubes MUST NOT show variant icons (leaves, flowers and the like). Hero icons on cubes are a later
-  feature. The only exception is the symbols mode of FR-047, which the player turns on.
+  feature. (The symbols mode of FR-047, once the only exception, went on 2026-12-19.)
 - **FR-042**: The cubes' clearing ("eating") animation MUST be kept and play at each cell's clear moment on the live
   timeline.
 - **FR-043**: Linked pods MUST be joined by a tube attached to their front faces, in the columns and in the places. Half
@@ -329,6 +329,11 @@ owner sees the same behaviour as in the playtest app.
   smallest CIEDE2000 is at least 10. Settings MUST offer a symbols mode, off by default, that shows each material's
   symbol on board cubes, pods and places, so colour-blind players can tell materials apart. Levels need not avoid colour
   pairs.
+  *Changed by the owner on 2026-12-19 («Символы из настроек тоже убираем и их функционал»; constitution 2.0.0, II):*
+  there is no symbols mode: no Settings switch and no symbol on cubes, pods or places; hue alone tells the materials
+  apart, and the normal-vision readability gate above stays. Why: the owner's call, taken knowing that colour-blind
+  players lose this aid (the simulated deficiencies stay in the readability report). Migration: no level, picture or
+  palette changes; the save's `settings.symbols` written by older saves is read and ignored and no longer written.
 - **FR-048**: The walking Bloomlings of every clearing style MUST show the hero of the material's family (each of the 24
   colours belongs to one of the 4 heroes), tinted in that material's colour. The same holds in the Store's clearing
   previews.
@@ -642,8 +647,7 @@ owner sees the same behaviour as in the playtest app.
 - **SC-003**: The owner plays the transferred L1–L20 on the phone and reports no difference in rules or difficulty from
   pilot v12. Presentation remarks are allowed and are handled separately.
 - **SC-004**: Each owner decision of 2026-10-27 is met on 100 % of the round levels:
-  - no variant icons on board cubes while the symbols mode is off, and every material's symbol on cubes, pods and
-    places when it is on;
+  - no variant icons on board cubes (and, since the owner's change of FR-047 on 2026-12-19, no symbols either);
   - front link tubes with split colours on every link;
   - the HUD hidden whenever Auto runs;
   - introduction popups and reminders on all six introduction levels.
@@ -681,7 +685,7 @@ owner sees the same behaviour as in the playtest app.
     normal vision, with the symbols mode for colour-blind players. Hero icons on cubes come later.
   - **Constitution III** and doc 15 say explicitly that a command carries model time in whole microseconds.
   - Both changes ship in constitution 1.1.0, through its amendment process.
-  - **Readability**: under normal vision the palette passes. Colour-blind players get the symbols mode (FR-047). The
-    palette and the levels stay.
+  - **Readability**: under normal vision the palette passes. Colour-blind players got the symbols mode (FR-047) until
+    the owner removed it on 2026-12-19 (constitution 2.0.0). The palette and the levels stay.
   - **Locked docs**: doc 01 (rules), 02 (queue and buffer), 03 (tiles and variants) and 15 (architecture) describe
     today's rules. They change through the owner, with this spec as the reason.

@@ -142,12 +142,12 @@ namespace Bloomlings.Client.UI.Tutorial
                         cube.raycastTarget = false;
                         BoxLayout.Place(cube.rectTransform, box);
                         int material = m;
-                        PictureFit.On(cube, (w, ph) => RoundSprites.BoardCube(material, false, w, ph));
+                        PictureFit.On(cube, (w, ph) => RoundSprites.BoardCube(material, w, ph));
                     }
 
                     GridPodView pod = UiKit.GridPod("Pod", holder);
                     BoxLayout.Place((RectTransform)pod.transform, look.Pod);
-                    pod.ShowRound(RoundIntroLatch.Material, RoundIntroLatch.Count, PodLook.Exposed, false, false);
+                    pod.ShowRound(RoundIntroLatch.Material, RoundIntroLatch.Count, PodLook.Exposed, false);
                     holder.gameObject.AddComponent<LatchIntroLoop>().Build(holder, look, pod.gameObject);
                     break;
                 }
@@ -224,7 +224,7 @@ namespace Bloomlings.Client.UI.Tutorial
         {
             GridPodView pod = UiKit.GridPod("Pod", holder);
             BoxLayout.Place((RectTransform)pod.transform, box);
-            pod.ShowRound(material, count, PodLook.Exposed, false, false);
+            pod.ShowRound(material, count, PodLook.Exposed, false);
         }
     }
 
@@ -379,7 +379,7 @@ namespace Bloomlings.Client.UI.Tutorial
                         continue;
                     }
 
-                    Image cube = UiFactory.CreateImage("Cube", grid, RoundSprites.BoardCube(m, false, px, tall, board.Look), Color.white);
+                    Image cube = UiFactory.CreateImage("Cube", grid, RoundSprites.BoardCube(m, px, tall, board.Look), Color.white);
                     cube.raycastTarget = false;
                     UiKit.PlaceBox(cube.rectTransform, board.CubeBox(cell), board.Grid);
                     _cubes[cell] = cube;
@@ -453,7 +453,7 @@ namespace Bloomlings.Client.UI.Tutorial
                     }
                 }
 
-                _shutterView.Show(RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(seconds), RoundIntroShutters.Open(seconds), seconds, false, null, null);
+                _shutterView.Show(RoundIntroShutters.Count - gone, RoundIntroShutters.SinceCount(seconds), RoundIntroShutters.Open(seconds), seconds, null, null);
             }
 
             if (_repair != null && _repairView != null)
@@ -480,7 +480,7 @@ namespace Bloomlings.Client.UI.Tutorial
                 }
 
                 _repair.Sparks(seconds, _sparks);
-                _repairView.Show(_repair.Broken, _area, RoundIntroRepair.Material, RoundIntroRepair.Count - gone, RoundIntroRepair.SinceCount(seconds), q, seconds, false, true, _sparks);
+                _repairView.Show(_repair.Broken, _area, RoundIntroRepair.Material, RoundIntroRepair.Count - gone, RoundIntroRepair.SinceCount(seconds), q, seconds, true, _sparks);
             }
         }
     }

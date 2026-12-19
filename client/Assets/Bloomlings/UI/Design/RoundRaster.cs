@@ -272,18 +272,17 @@ namespace Bloomlings.Client.UI.Design
         /// <paramref name="color"/>, in the owner's look "E3" of 2026-11-03 (<see cref="BoardCubeLook.Default"/>): its top
         /// <see cref="RoundScreenLook.BoardCubeTopShare"/> of the width tall, its front <see cref="RoundScreenLook.BoardFrontShare"/>,
         /// filling its column (<see cref="RoundScreenLook.BoardCubeFill"/>) so neighbours touch, parted only by each cube's own
-        /// darker edge (<see cref="RoundScreenLook.BoardEdge"/>), a soft shadow under its foot, and the material's symbol on its
-        /// top in the symbols mode. Drawn from the far row to the near one, a nearer cube hides all of the front behind it but its
+        /// darker edge (<see cref="RoundScreenLook.BoardEdge"/>) and a soft shadow under its foot. Drawn from the far row to the near one, a nearer cube hides all of the front behind it but its
         /// top band (<see cref="RoundScreenLook.BoardRowShare"/> − <see cref="RoundScreenLook.BoardCubeTopShare"/>).
         /// </summary>
-        public static byte[] BoardCube(int width, int height, Rgba color, string? symbolId) => BoardCube(width, height, color, symbolId, BoardCubeLook.Default);
+        public static byte[] BoardCube(int width, int height, Rgba color) => BoardCube(width, height, color, BoardCubeLook.Default);
 
         /// <summary>
-        /// <see cref="BoardCube(int, int, Rgba, string?)"/> in the cube look <paramref name="look"/> (its proportions, hairline and
+        /// <see cref="BoardCube(int, int, Rgba)"/> in the cube look <paramref name="look"/> (its proportions, hairline and
         /// shading, <see cref="BoardCubeLook"/>; the picture <see cref="BoardCubeLook.PictureShare"/> of its width tall), with
         /// the look's soft shadow on the surface under the foot and in the gap at its sides where it has one.
         /// </summary>
-        public static byte[] BoardCube(int width, int height, Rgba color, string? symbolId, BoardCubeLook look)
+        public static byte[] BoardCube(int width, int height, Rgba color, BoardCubeLook look)
         {
             Check(width, height);
             var pixels = new byte[width * height * 4];
@@ -293,11 +292,6 @@ namespace Bloomlings.Client.UI.Design
             float front = look.FrontShare / (look.TopShare + look.FrontShare);
             float bevel = w * look.BevelShare;
             float shadow = h * look.ShadowShare / look.PictureShare;
-            Func<float, float, float>? mark = symbolId != null ? ShapeLibrary.Get(symbolId) : null;
-            float topBottom = (h - shadow) - ((h - m - shadow) * front);
-            float markUnit = Math.Min(w, topBottom) * MaterialSymbolShare(TileStyle.BoardColor) / 2f / ShapeRaster.Margin;
-            Rgba ink = RoundLook.SymbolInk(color);
-            Rgba halo = RoundLook.SymbolHalo(color);
             for (int py = 0; py < height; py++)
             {
                 float y = py + 0.5f;
@@ -305,11 +299,6 @@ namespace Bloomlings.Client.UI.Design
                 {
                     float x = px + 0.5f;
                     (Color c, float cover, float _) = ObliqueCube(x, y, w, h, color, front, m, shadow, bevel, look.Gloss, look);
-                    if (cover > 0f && mark != null)
-                    {
-                        MaterialMark(ref c, x, y, w / 2f, (m + topBottom) / 2f, markUnit, mark, ink, halo, Math.Max(0.8f, markUnit * 0.1f));
-                    }
-
                     PutOverShadow(pixels, width, px, py, x, y, w, h, c, cover, m, shadow, look.CornerShare, look.ShadowAlpha, look.ShadowSides);
                 }
             }
@@ -397,10 +386,10 @@ namespace Bloomlings.Client.UI.Design
             RoundLook.SideSlot + "/" + code + "/" + (left ? "left" : "right") + "/" + ((int)Math.Round(topShare * 100f)).ToString(System.Globalization.CultureInfo.InvariantCulture) + (grey ? "/grey" : string.Empty);
 
         /// <summary>The cache key of a board cube's picture (<see cref="BoardCube"/>), the same in both builds.</summary>
-        public static string BoardCubeKey(char code, bool symbol) => "tile.round/oblique/" + code + (symbol ? "/symbol" : string.Empty);
+        public static string BoardCubeKey(char code) => "tile.round/oblique/" + code;
 
         /// <summary>The cache key of a board cube's picture in <paramref name="look"/>: the game's key for <see cref="BoardCubeLook.Default"/>.</summary>
-        public static string BoardCubeKey(char code, bool symbol, in BoardCubeLook look) => BoardCubeKey(code, symbol) + (look.Key.Length > 0 ? "/" + look.Key : string.Empty);
+        public static string BoardCubeKey(char code, in BoardCubeLook look) => BoardCubeKey(code) + (look.Key.Length > 0 ? "/" + look.Key : string.Empty);
 
         /// <summary>
         /// A round level's pod (<c>pod.cube</c>, spec 006 FR-064, the owner's pods of 2026-10-28, as the reference game's): no frame or
@@ -410,10 +399,9 @@ namespace Bloomlings.Client.UI.Design
         /// <see cref="RoundScreenLook.CubeDepthShare"/>; a waiting one (rows 2 and 3) a little lighter
         /// (<see cref="RoundLook.WaitingColor"/>) with a flatter base (<see cref="RoundScreenLook.WaitingDepthShare"/>); one in
         /// a place as the top row's without the outline. Its number is text the hosts centre on its top
-        /// (<see cref="PodChip.Cube"/>); in the symbols mode the material's symbol <paramref name="symbolId"/> stands small in
-        /// the top's upper left. A hidden pod (<paramref name="hidden"/>) is the neutral mystery cube with its white "?".
+        /// (<see cref="PodChip.Cube"/>). A hidden pod (<paramref name="hidden"/>) is the neutral mystery cube with its white "?".
         /// </summary>
-        public static byte[] PodCube(int size, Rgba color, string? symbolId, bool hidden, RoundPodLook look)
+        public static byte[] PodCube(int size, Rgba color, bool hidden, RoundPodLook look)
         {
             Check(size, size);
             var pixels = new byte[size * size * 4];
@@ -427,10 +415,6 @@ namespace Bloomlings.Client.UI.Design
             float topBottom = (s - m) - ((s - (2f * m)) * front);
             Func<float, float, float>? mystery = hidden ? ShapeLibrary.Get("tile.mystery") : null;
             float mysteryUnit = (s * 0.5f) / 2f / ShapeRaster.Margin;
-            Func<float, float, float>? mark = symbolId != null && !hidden ? ShapeLibrary.Get(symbolId) : null;
-            float markUnit = s * 0.22f / 2f / ShapeRaster.Margin;
-            Rgba ink = RoundLook.SymbolInk(col);
-            Rgba halo = RoundLook.SymbolHalo(col);
             float radius = Math.Max(1f, s * RoundScreenLook.PodCornerShare);
             for (int py = 0; py < size; py++)
             {
@@ -442,11 +426,6 @@ namespace Bloomlings.Client.UI.Design
                     if (mystery != null && cover > 0f)
                     {
                         MysteryMarks(ref c, x, y, s / 2f, (m + topBottom) / 2f, (s - (2f * m)) * 0.3f, (topBottom - m) * 0.32f, mysteryUnit, mystery);
-                    }
-
-                    if (mark != null && cover > 0f)
-                    {
-                        MaterialMark(ref c, x, y, m + (s * 0.2f), m + ((topBottom - m) * 0.3f), markUnit, mark, ink, halo, Math.Max(0.8f, markUnit * 0.1f));
                     }
 
                     if (look == RoundPodLook.Top)
@@ -549,8 +528,8 @@ namespace Bloomlings.Client.UI.Design
             RoundLook.HiddenCellSlot + "/side/" + (left ? "left" : "right") + "/" + ((int)Math.Round(topShare * 100f)).ToString(System.Globalization.CultureInfo.InvariantCulture);
 
         /// <summary>The cache key of a pod cube's picture (<see cref="PodCube"/>), the same in both builds.</summary>
-        public static string PodCubeKey(char code, bool hidden, RoundPodLook look, bool symbol, bool grey = false) =>
-            RoundLook.PodCubeSlot + "/" + (hidden ? "hidden" : code.ToString()) + "/" + look + (symbol && !hidden ? "/symbol" : string.Empty) + (grey ? "/grey" : string.Empty);
+        public static string PodCubeKey(char code, bool hidden, RoundPodLook look, bool grey = false) =>
+            RoundLook.PodCubeSlot + "/" + (hidden ? "hidden" : code.ToString()) + "/" + look + (grey ? "/grey" : string.Empty);
 
         /// <summary>
         /// A round level's board surface (<c>board.surface</c>, the owner's board of 2026-10-28, "like the reference game"): one

@@ -48,7 +48,8 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Settings: sound, haptics and the symbols mode (spec 006 FR-047, off by default), each a cream row with a garden toggle; the
+        /// Settings: sound and haptics, each a cream row with a garden toggle (the symbols mode of spec 006 FR-047 went on
+        /// 2026-12-19, the owner); the
         /// playtest's dev row under them wherever the card opens (not the product; it lay at Home's bottom before the bottom
         /// menu, spec 005 FR-030; the owner, 2026-10-04: "put the dev level up in Settings").
         /// </summary>
@@ -68,12 +69,6 @@ namespace Bloomlings.Playtest.Design
                 ("settings.haptics", save.Haptics, () =>
                 {
                     save.Haptics = !save.Haptics;
-                    app.Meta.Persist();
-                }),
-                ("settings.symbols", save.Symbols, () =>
-                {
-                    // The symbols mode (spec 006 FR-047): every round material's symbol on cubes, pods and places.
-                    save.Symbols = !save.Symbols;
                     app.Meta.Persist();
                 }),
             };

@@ -11,7 +11,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
 {
     /// <summary>
     /// What a round level needs from the game around it (the Unity client's services, or a test's stand-in): the demos
-    /// seen, the boosters' unlocks and charges, the speed-up and symbols settings, and the sounds. Presentation and meta
+    /// seen, the boosters' unlocks and charges, the speed-up setting, and the sounds. Presentation and meta
     /// only; the rules never ask for any of it.
     /// </summary>
     public interface IRoundLevelHost
@@ -31,9 +31,6 @@ namespace Bloomlings.Client.Gameplay.Rounds
 
         /// <summary>The speed-up (the save's <c>settings.speed2x</c>).</summary>
         bool SpeedUp { get; set; }
-
-        /// <summary>The symbols mode (spec 006 FR-047, the save's <c>settings.symbols</c>).</summary>
-        bool Symbols { get; }
 
         void Sound(SoundCue cue);
 
@@ -167,8 +164,6 @@ namespace Bloomlings.Client.Gameplay.Rounds
 
         /// <summary>Real seconds since the level opened (cards, toasts, glows: never sped up).</summary>
         public float UiNow { get; private set; }
-
-        public bool Symbols => _host.Symbols;
 
         /// <summary>The difficulty class as the game's meta knows it (badge, reward).</summary>
         public DifficultyClass Difficulty => Round.Class switch

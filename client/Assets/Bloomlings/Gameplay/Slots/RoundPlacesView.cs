@@ -14,8 +14,7 @@ namespace Bloomlings.Client.Gameplay.Slots
 {
     /// <summary>
     /// A round level's places (spec 006 T059, contracts/presentation.md; the playtest's <c>RoundPainter.Places</c>): the
-    /// game's cream plates, each holding its pod's material tile with no variant icon (the symbol only in the symbols mode)
-    /// and its count; the last free place in danger; a pod with work left and no cube of its material in reach greyed with
+    /// game's cream plates, each holding its pod's material tile with no variant icon and its count; the last free place in danger; a pod with work left and no cube of its material in reach greyed with
     /// the hourglass; a pod flying in fades in as it lands and a finished one puffs away; while Return waits, the places it
     /// can take back glow and take the tap; the link tubes between linked places, under the plates (FR-043). It reads the
     /// round level's state each frame (<see cref="Show"/>). Presentation only.
@@ -75,18 +74,18 @@ namespace Bloomlings.Client.Gameplay.Slots
                     place.ShowEmpty(look == RoundPlaceLook.Danger, extra);
                     (int left, long leftAt) = a.Leaving(k);
                     float q = left >= 0 && now >= leftAt ? (now - leftAt) / (float)RoundAnimator.ExitUs : 1f;
-                    place.Puff(left >= 0 && q < 1f ? a.MaterialOf(left) : -1, q, core.Symbols);
+                    place.Puff(left >= 0 && q < 1f ? a.MaterialOf(left) : -1, q);
                     place.SetTarget(false, false);
                     continue;
                 }
 
-                place.Puff(-1, 1f, core.Symbols);
+                place.Puff(-1, 1f);
                 float arrival = core.Arrival(pod);
                 // The side face by the place across the bar, which is centred on the screen and nearly as wide (constitution 1.2.0 VII).
                 float middle = (cells[0].Left + cells[count - 1].Right) / 2f;
                 float reach = (cells[count - 1].Right - cells[0].Left) / 2f / RoundScreenLook.BoardWidthShare;
                 int side = RoundLook.SideStep(cells[k].CenterX - middle, reach);
-                place.ShowPod(a.MaterialOf(pod), a.Remaining(pod), look == RoundPlaceLook.Stuck, extra, core.Symbols, 0.25f + (0.75f * arrival * arrival), side);
+                place.ShowPod(a.MaterialOf(pod), a.Remaining(pod), look == RoundPlaceLook.Stuck, extra, 0.25f + (0.75f * arrival * arrival), side);
                 bool target = returning && core.CanReturn(pod);
                 place.SetTarget(target, target && core.HudLive);
             }
@@ -130,7 +129,7 @@ namespace Bloomlings.Client.Gameplay.Slots
             private readonly Button _touch;
             private Box _box;
             private (bool Danger, bool Extra)? _empty;
-            private (int Material, int Count, bool Stuck, bool Extra, bool Symbols, int Side)? _pod;
+            private (int Material, int Count, bool Stuck, bool Extra, int Side)? _pod;
             private int _puffKey = -1;
 
             private Place(SlotPlateView basePlate, SlotPlateView podPlate, CanvasGroup podFade, Image glow, Image puff, Button touch)
@@ -197,7 +196,7 @@ namespace Bloomlings.Client.Gameplay.Slots
                 }
             }
 
-            public void ShowPod(int material, int count, bool stuck, bool extra, bool symbols, float alpha, int side = 0)
+            public void ShowPod(int material, int count, bool stuck, bool extra, float alpha, int side = 0)
             {
                 Base.gameObject.SetActive(alpha < 1f);
                 if (alpha < 1f && (!_empty.HasValue || _empty.Value.Danger || _empty.Value.Extra != extra))
@@ -213,16 +212,16 @@ namespace Bloomlings.Client.Gameplay.Slots
                     _podFade.alpha = fade;
                 }
 
-                var pod = (material, count, stuck, extra, symbols, side);
+                var pod = (material, count, stuck, extra, side);
                 if (!_pod.HasValue || !_pod.Value.Equals(pod))
                 {
                     _pod = pod;
-                    Pod.ShowMaterial(stuck ? SlotPlateState.Stuck : SlotPlateState.Working, material, count, extra, symbols, side);
+                    Pod.ShowMaterial(stuck ? SlotPlateState.Stuck : SlotPlateState.Working, material, count, extra, side);
                 }
             }
 
             /// <summary>A finished pod's tile puffing off the plate (<paramref name="material"/> -1: none) at <paramref name="q"/> of its puff.</summary>
-            public void Puff(int material, float q, bool symbols)
+            public void Puff(int material, float q)
             {
                 bool on = material >= 0 && q < 1f;
                 _puff.gameObject.SetActive(on);
@@ -231,11 +230,11 @@ namespace Bloomlings.Client.Gameplay.Slots
                     return;
                 }
 
-                int key = (material * 2) + (symbols ? 1 : 0);
+                int key = material;
                 if (key != _puffKey)
                 {
                     _puffKey = key;
-                    PictureFit.On(_puff, (w, h) => RoundSprites.PodCube(material, RoundPodLook.Placed, symbols, Math.Min(w, h)), square: true);
+                    PictureFit.On(_puff, (w, h) => RoundSprites.PodCube(material, RoundPodLook.Placed, Math.Min(w, h)), square: true);
                 }
 
                 _puff.color = new Color(1f, 1f, 1f, 1f - q);

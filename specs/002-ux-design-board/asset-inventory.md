@@ -29,12 +29,12 @@ How to read the columns:
 | Brand | 3 | 1 | 4 |
 | Backgrounds | 18 | 0 | 18 |
 | Bloomling characters | 22 | 8 | 30 |
-| Variant symbols | 32 | 4 | 36 |
+| Variant symbols | 8 | 4 | 12 |
 | Board tiles and overlays | 38 | 8 | 46 |
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 166 | 186 | 352 |
+| UI kit | 165 | 186 | 351 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **365** | **231** | **596** |
+| **All** | **340** | **231** | **571** |
 
 ## Brand
 
@@ -132,30 +132,6 @@ the fallback when a picture is missing.
 | `symbol.berry` | Variant symbol: Berry (expansion) | 7, 8, 9 | Tiles; pods; slots; walkers | tile; pod; slot; small | Icon | yes | Later | shape `symbol.berry` |
 | `symbol.mist` | Variant symbol: Mist (expansion) | 7, 8, 9 | Tiles; pods; slots; walkers | tile; pod; slot; small | Icon | yes | Later | shape `symbol.mist` |
 | `symbol.bark` | Variant symbol: Bark (expansion) | 7, 8, 9 | Tiles; pods; slots; walkers | tile; pod; slot; small | Icon | yes | Later | shape `symbol.bark` |
-| `symbol.material.leaf` | Round material symbol (symbols mode, spec 006 FR-047): Leaf ♧ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.leaf` |
-| `symbol.material.petal` | Round material symbol (symbols mode, spec 006 FR-047): Petal ✿ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.petal` |
-| `symbol.material.water` | Round material symbol (symbols mode, spec 006 FR-047): Water ◆ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.water` |
-| `symbol.material.amber` | Round material symbol (symbols mode, spec 006 FR-047): Amber ● | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.amber` |
-| `symbol.material.pearl` | Round material symbol (symbols mode, spec 006 FR-047): Pearl ◇ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.pearl` |
-| `symbol.material.earth` | Round material symbol (symbols mode, spec 006 FR-047): Earth ▰ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.earth` |
-| `symbol.material.plum` | Round material symbol (symbols mode, spec 006 FR-047): Plum ✦ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.plum` |
-| `symbol.material.sun` | Round material symbol (symbols mode, spec 006 FR-047): Sun ☀ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.sun` |
-| `symbol.material.pumpkin` | Round material symbol (symbols mode, spec 006 FR-047): Pumpkin ▲ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.pumpkin` |
-| `symbol.material.lime` | Round material symbol (symbols mode, spec 006 FR-047): Lime ✚ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.lime` |
-| `symbol.material.moss` | Round material symbol (symbols mode, spec 006 FR-047): Moss ♣ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.moss` |
-| `symbol.material.berry` | Round material symbol (symbols mode, spec 006 FR-047): Berry ♥ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.berry` |
-| `symbol.material.blush` | Round material symbol (symbols mode, spec 006 FR-047): Blush ❀ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.blush` |
-| `symbol.material.deep` | Round material symbol (symbols mode, spec 006 FR-047): Deep ▼ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.deep` |
-| `symbol.material.sky` | Round material symbol (symbols mode, spec 006 FR-047): Sky ○ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.sky` |
-| `symbol.material.bark` | Round material symbol (symbols mode, spec 006 FR-047): Bark ■ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.bark` |
-| `symbol.material.mint` | Round material symbol (symbols mode, spec 006 FR-047): Mint ❦ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.mint` |
-| `symbol.material.olive` | Round material symbol (symbols mode, spec 006 FR-047): Olive ✕ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.olive` |
-| `symbol.material.fuchsia` | Round material symbol (symbols mode, spec 006 FR-047): Fuchsia ★ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.fuchsia` |
-| `symbol.material.lavender` | Round material symbol (symbols mode, spec 006 FR-047): Lavender ☾ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.lavender` |
-| `symbol.material.fog` | Round material symbol (symbols mode, spec 006 FR-047): Fog ☁ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.fog` |
-| `symbol.material.snow` | Round material symbol (symbols mode, spec 006 FR-047): Snow ❄ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.snow` |
-| `symbol.material.sand` | Round material symbol (symbols mode, spec 006 FR-047): Sand ⧗ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.sand` |
-| `symbol.material.coal` | Round material symbol (symbols mode, spec 006 FR-047): Coal ⬢ | 7, 12, 13 | Round levels in the symbols mode: board cubes; pods; places | cube; pod; place (in the tile's ink, with a thin halo) | Icon | yes | Launch | shape `symbol.material.coal` |
 
 ## Board tiles and overlays
 
@@ -563,7 +539,6 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.grid` | Scene Album glyph (the bottom menu's stand-in; the switched-off Collection's too) | 3 | Bottom menu (while `Icons/nav-album.png` is missing) | normal | Icon | no | Launch | shape `ui.grid` |
 | `ui.sun` | Daily Challenge glyph | 3 | Home Daily Challenge card | normal; done | Small | no | Launch | shape `ui.sun` |
 | `ui.person` | Player avatar placeholder | 5 | Leaderboard page; profile | any tint | Small | no | Launch | shape `ui.person` |
-| `ui.symbols` | Symbols mode glyph (a heart, a diamond and a triangle) of its Settings row (spec 006 FR-047) | 19 | Settings | normal | Small | no | Launch | shape `ui.symbols` |
 | `ui.lock` | Padlock | 9, 12, 13, 14 | Locked pods, slots and cells; locked boosters | closed; opening | Icon | yes | Launch | shape `ui.lock` |
 | `ui.star` | Star (Hard label, badge) | 8 | Difficulty intro; badges | normal | Icon | no | Launch | shape `ui.star` |
 | `ui.star.full` | Full star (the Daily Reward track's next stop) | 4 | Daily Reward card | normal | Icon | no | Launch | shape `ui.star.full` |

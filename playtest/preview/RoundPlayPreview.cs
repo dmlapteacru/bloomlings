@@ -17,7 +17,7 @@ namespace Bloomlings.Playtest.Preview
     /// <c>--rounds</c>: the level screen on the round rules, driven as a player would, its frames written as
     /// <c>rounds-play-*.png</c> and checked from the asset slots each frame draws:
     /// <list type="bullet">
-    /// <item><description>no icon on the cubes with the symbols mode off, the materials' symbols with it on;</description></item>
+    /// <item><description>no icon and no symbol on the cubes;</description></item>
     /// <item><description>a link tube on a linked pair in the columns and in the places;</description></item>
     /// <item><description>no HUD under Auto (no Pause, speed pill, tray, places, boosters or columns), the board kept;</description></item>
     /// <item><description>the explanation cards on L6, L11, L16 and the reminders on L8, L13, L18;</description></item>
@@ -82,8 +82,6 @@ namespace Bloomlings.Playtest.Preview
                     return app.Round!;
                 }
 
-                bool Symbols(HashSet<string> slots) => slots.Any(s => s.StartsWith("symbol.material.", StringComparison.Ordinal));
-
                 // ---- Level 1: the entry, the guided first tap (through the screen's own touch target), the walkers ----
                 RoundLevelScreen s = Open(1);
                 expect(s.Guide?.Kind == GuideKind.Entry, "Level 1 opens on the entry's spotlight");
@@ -98,11 +96,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(2.2f);
                 slots = Shot("01-walkers");
                 expect(s.Animator.Walkers.Count > 0 && slots.Contains("fx.clear.munchers"), "the walkers set off from the gate in the clearing style (Munchers)");
-                expect(slots.Contains("tile.candy") && !Symbols(slots), "the cubes show no icon with the symbols mode off (FR-041)");
-                app.Meta.Save.Settings.Symbols = true;
-                slots = Shot("01-symbols");
-                expect(Symbols(slots), "the symbols mode shows the materials' symbols (FR-047)");
-                app.Meta.Save.Settings.Symbols = false;
+                expect(slots.Contains("tile.candy") && !slots.Any(x => x.StartsWith("symbol.", StringComparison.Ordinal)), "the cubes show no icon and no symbol (FR-041, FR-047)");
 
                 // The rest of the solution, the patient player's: Auto hides the HUD, then the win.
                 bool autoShot = false;

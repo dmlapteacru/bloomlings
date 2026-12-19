@@ -227,7 +227,7 @@ namespace Bloomlings.Playtest.Design
         /// and the tag on its nail with <paramref name="left"/> still to go, swaying and popping <paramref name="sinceCount"/>
         /// seconds after the last counted cube.
         /// </summary>
-        public static void ShutterOver(IPainter p, ShutterLook look, RoundBoardLayout board, RoundAnimator? a, int left, float sinceCount, float open, float seconds, bool symbols)
+        public static void ShutterOver(IPainter p, ShutterLook look, RoundBoardLayout board, RoundAnimator? a, int left, float sinceCount, float open, float seconds)
         {
             Rgba color = RoundLook.ColorOf(look.Material);
             if (a != null && open <= 0f)
@@ -279,7 +279,7 @@ namespace Bloomlings.Playtest.Design
             p.PushAlpha(fade);
             p.PushRotate(ShutterLook.Sway(seconds), nx, ny);
             p.Picture(UiRaster.ShutterHangerKey, look.Hanger, UiRaster.ShutterHanger);
-            PlacedCube(p, Box.FromCenter(tag.CenterX, tag.CenterY, tag.Width * scale, tag.Height * scale), look.Material, left, false, symbols);
+            PlacedCube(p, Box.FromCenter(tag.CenterX, tag.CenterY, tag.Width * scale, tag.Height * scale), look.Material, left, false);
             p.PopTransform();
             p.PopAlpha();
         }

@@ -49,7 +49,7 @@ namespace Bloomlings.Client.Gameplay.Tray
         private Box _box;
         private Box _visual;
         private Vector2 _shake;
-        private (int Material, int Count, bool Symbols)? _round;
+        private (int Material, int Count)? _round;
         private int _sideStep;
 
         public string PodId { get; private set; } = string.Empty;
@@ -119,17 +119,17 @@ namespace Bloomlings.Client.Gameplay.Tray
         /// <summary>
         /// Shows a round level's pod (spec 006 T059): pod <paramref name="pod"/> of <paramref name="material"/> (-1 while it
         /// is hidden: the "?"), its count, whether it takes the tap (the column's top pod, FR-011) and whether it waits under
-        /// the top pod; the symbols mode puts the material's symbol on its tile (FR-047); <paramref name="locked"/> draws the pod
+        /// the top pod; <paramref name="locked"/> draws the pod
         /// a closed latch holds (17 §8, FR-068: a little darker, under its padlock). Redraws only what changed.
         /// </summary>
-        public void ShowRound(int pod, int material, int count, bool interactive, bool waiting, bool symbolsMode, int sideStep = 0, bool locked = false)
+        public void ShowRound(int pod, int material, int count, bool interactive, bool waiting, int sideStep = 0, bool locked = false)
         {
             bool sideChanged = sideStep != _sideStep;
             _sideStep = sideStep;
             gameObject.SetActive(true);
             _button.interactable = interactive;
             _touch.raycastTarget = interactive;
-            var round = (material, count, symbolsMode);
+            var round = (material, count);
             if (RoundPod == pod && _round.HasValue && _round.Value.Equals(round) && _waiting == waiting && _locked == locked && !sideChanged)
             {
                 return;
@@ -218,7 +218,7 @@ namespace Bloomlings.Client.Gameplay.Tray
         {
             if (_round.HasValue)
             {
-                _pod.ShowRound(_round.Value.Material, _count, Look, _waiting, _round.Value.Symbols, _sideStep);
+                _pod.ShowRound(_round.Value.Material, _count, Look, _waiting, _sideStep);
             }
             else
             {

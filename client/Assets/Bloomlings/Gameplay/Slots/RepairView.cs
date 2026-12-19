@@ -129,7 +129,7 @@ namespace Bloomlings.Client.Gameplay.Slots
 
             RepairLook.Sparks(a, plate, board, _sparkBoxes);
             bool boarded = !(place < a.PlaceCount && a.PodIn(place) >= 0);
-            Show(plate, UiKit.ScreenBox(), RoundMaterial.Of(a.Level.Repair.Code), a.RepairLeft, RepairLook.SinceCount(a), RepairLook.Progress(a.RepairSince()), seconds, core.Symbols, boarded, _sparkBoxes);
+            Show(plate, UiKit.ScreenBox(), RoundMaterial.Of(a.Level.Repair.Code), a.RepairLeft, RepairLook.SinceCount(a), RepairLook.Progress(a.RepairSince()), seconds, boarded, _sparkBoxes);
         }
 
         /// <summary>
@@ -138,7 +138,7 @@ namespace Bloomlings.Client.Gameplay.Slots
         /// showing <paramref name="left"/>, <paramref name="sinceCount"/> seconds after a counted cube, at <paramref name="q"/> of the
         /// repair (-1 before it), the <paramref name="sparks"/> flying to the tag; the introduction card's loop uses it too.
         /// </summary>
-        public void Show(Box plate, Box screen, RoundMaterial material, int left, float sinceCount, float q, float seconds, bool symbols, bool boarded, IReadOnlyList<Box> sparks)
+        public void Show(Box plate, Box screen, RoundMaterial material, int left, float sinceCount, float q, float seconds, bool boarded, IReadOnlyList<Box> sparks)
         {
             _root.gameObject.SetActive(true);
             Rgba color = RoundLook.ColorOf(material);
@@ -194,11 +194,11 @@ namespace Bloomlings.Client.Gameplay.Slots
             // The counted cubes' sparks flying to the tag.
             Pool(_sparks, sparks.Count, "Spark", (image, i) =>
                 Picture(image, sparks[i], screen, RepairLook.SparkKey(material.Code), (w, h) => UiRaster.ShutterSpark(Math.Min(w, h), color)));
-            ShowTag(plate, screen, material, left, sinceCount, q, seconds, symbols);
+            ShowTag(plate, screen, material, left, sinceCount, q, seconds);
             ShowTwig(plate, screen, q);
         }
 
-        private void ShowTag(Box plate, Box screen, RoundMaterial material, int left, float sinceCount, float q, float seconds, bool symbols)
+        private void ShowTag(Box plate, Box screen, RoundMaterial material, int left, float sinceCount, float q, float seconds)
         {
             float fade = RepairLook.TagAlpha(q);
             bool on = fade > 0f;
@@ -223,11 +223,11 @@ namespace Bloomlings.Client.Gameplay.Slots
             Line(_string0, nx, ny, cube.Left + (cube.Width * 0.3f), cube.Top + (cube.Height * 0.12f), sw, holder);
             Line(_string1, nx, ny, cube.Right - (cube.Width * 0.3f), cube.Top + (cube.Height * 0.12f), sw, holder);
             UiKit.PlaceBox(_cube.rectTransform, cube, holder);
-            int key = (material.Index * 2) + (symbols ? 1 : 0);
+            int key = material.Index;
             if (_cubeKey != key)
             {
                 _cubeKey = key;
-                _cube.sprite = RoundSprites.PodCube(material.Index, RoundPodLook.Placed, symbols, UiRaster.Quantize(rest.Width));
+                _cube.sprite = RoundSprites.PodCube(material.Index, RoundPodLook.Placed, UiRaster.Quantize(rest.Width));
                 _cube.type = Image.Type.Simple;
             }
 

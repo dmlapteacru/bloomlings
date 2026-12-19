@@ -168,8 +168,6 @@ namespace Bloomlings.Client.Gameplay.Rounds
             }
         }
 
-        public bool Symbols => Service<PlayerSave>()?.Settings.Symbols ?? false;
-
         public void Sound(SoundCue cue) => Feedback?.Play(cue);
 
         public void Collect(ClearStyle style, int step) => Feedback?.Collect(style, step);
@@ -309,7 +307,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             if (_layout == null || force)
             {
                 _layout = board;
-                _board.Build(core.Round, board, core.Symbols);
+                _board.Build(core.Round, board);
                 _fx.Reset();
             }
             else if (resized)
@@ -433,8 +431,6 @@ namespace Bloomlings.Client.Gameplay.Rounds
             float ppu = Mathf.Max(0.0001f, UiKit.PixelsPerUnit);
             float cell = layout.Cell / ppu;
             float rows = layout.Grid.Height / Mathf.Max(0.0001f, layout.Cell); // the grid's height in column pitches (oblique rows, FR-064)
-            _fxBoard.Symbols = _core!.Symbols;
-            _fxOver.Symbols = _core.Symbols;
             _fxBoard.Cell = cell;
             _fxBoard.Map = (x, y) => new Vector2(x * cell, (rows - y) * cell);
             _fxBoard.Render(_fx.List.Items, FxLayer.Board);
@@ -502,10 +498,9 @@ namespace Bloomlings.Client.Gameplay.Rounds
                 return null;
             }
 
-            bool symbols = Symbols;
             return slot =>
             {
-                UnityEngine.UI.Image tile = UiFactory.CreateImage("Tile", slot, RoundSprites.PodCube(material, RoundPodLook.Placed, symbols, 128), Color.white);
+                UnityEngine.UI.Image tile = UiFactory.CreateImage("Tile", slot, RoundSprites.PodCube(material, RoundPodLook.Placed, 128), Color.white);
                 tile.preserveAspect = true;
                 UiFactory.Stretch(tile.rectTransform);
             };
@@ -634,7 +629,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             }
 
             RoundPicture picture = attempt.Picture;
-            return new RoundWinPicture(attempt.LevelNumber, picture.Width, picture.Height, picture.RowsTopFirst, colors, Symbols);
+            return new RoundWinPicture(attempt.LevelNumber, picture.Width, picture.Height, picture.RowsTopFirst, colors);
         }
 
         /// <summary>
@@ -655,7 +650,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             for (int k = 0; k < a.PlaceCount; k++)
             {
                 int pod = a.PodIn(k);
-                slots.Add(pod < 0 ? new JamSlot(SlotPlateState.Empty, null, 0) : new JamSlot(SlotPlateState.Working, null, a.Remaining(pod), a.MaterialOf(pod), core.Symbols));
+                slots.Add(pod < 0 ? new JamSlot(SlotPlateState.Empty, null, 0) : new JamSlot(SlotPlateState.Working, null, a.Remaining(pod), a.MaterialOf(pod)));
             }
 
             _jam.Show(core.Play.Status == RoundStatus.Stuck, recoveries, RecoveryCost, slots, RescueOffer());
@@ -1070,7 +1065,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
             _pause.Show();
         }
 
-        /// <summary>Settings from the pause card (spec 002 FR-018): the same toggles as on Home, the symbols mode among them.</summary>
+        /// <summary>Settings from the pause card (spec 002 FR-018): the same toggles as on Home.</summary>
         private void OpenSettings()
         {
             if (_settings == null && Service<PlayerSave>() is PlayerSave save && Service<SaveService>() is SaveService saves)

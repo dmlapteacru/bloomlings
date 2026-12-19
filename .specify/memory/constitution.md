@@ -1,25 +1,22 @@
 <!--
-Sync Impact Report (1.5.0 -> 1.5.1, 2026-12-15)
-- Changed: VII. Simplicity, Readability and Offline-First, the weekly mini-games' bullet: the product owner's pictures on
-  the volumes' faces are "lit in the same light as the volumes" instead of "in the same toon steps". PATCH: wording and a clarification;
-  the volumes stay flat 2D polygons (now textured triangles) from one fixed tilted viewpoint without perspective, with no
-  3D engine, model file, scene or free camera.
-- Why: the product owner's request of 2026-12-15 ("more volumetric, cartoon realistic, natural textures, no black
-  outline", after the owner's reference): the volumes are lit smoothly through small light pictures the game makes per
-  material and colour, so there are no toon steps left for the pictures to follow.
-- Also clarified in the same bullet: that light MAY come from small flat light pictures the game makes once per material
-  and colour, looked up by the direction each surface faces, and the surfaces MAY carry flat repeating detail pictures
-  the game makes (pits, grain, pores, moss, strands), with no dark outline round a volume. Still flat 2D pictures drawn
-  from one fixed viewpoint; no shader program, model file or 3D engine.
-- Not affected: III (Deterministic Simulation) and the rest of VII; levels, Home and navigation unchanged.
-- Status: APPROVED by the product owner on 2026-12-15 ("Да", in the session, after seeing the before / after sheets and
-  this wording described).
-- Templates and docs: CLAUDE.md (version, the "Flat 2D" invariant, the mini-games paragraph) updated; no spec template
-  change.
+Sync Impact Report (1.5.1 -> 2.0.0, 2026-12-19)
+- Changed: II. Exact Matching on an Unambiguous Board (NON-NEGOTIABLE): the rule "For colour-vision deficiencies the
+  game MUST offer a symbols mode, off by default, that shows each material's symbol on cubes, pods and places" is
+  removed. Materials are told apart by hue alone (every palette pair CIEDE2000 >= 10 under normal vision, unchanged);
+  neither icons nor symbols are required on cubes, pods or places. MAJOR: a NON-NEGOTIABLE principle loses a MUST.
+- Why: the product owner's word of 2026-12-19 in the session, after the walkers' Settings row went: «Символы из настроек
+  тоже убираем и их функционал» (remove the symbols from Settings and their function too). The owner was told that this
+  removes the only aid for colour-blind players that this principle required.
+- Migration (spec 006 FR-047 as changed on 2026-12-19): no level or picture changes (the palette and its readability
+  gate stay); the save's settings key "symbols" written by older saves is read and ignored, and is no longer written.
+- Not affected: exact matching, per-variant accounting, unambiguous cells, the readability gate under normal vision,
+  and every other principle.
+- Status: decided by the product owner on 2026-12-19 (the request above, in the session).
+- Templates and docs: CLAUDE.md (version, the readability invariant, the spec 006 paragraph), spec 006 FR-047 updated;
+  no spec template change.
 
-Previous: 1.4.0 -> 1.5.0 (2026-12-14): the volumes' faces may carry the product owner's flat pictures, a broken piece may
-be cut from its item's drawn picture, the page may show the owner's background, table and Twig's frames; the player
-shoots by tapping a thing.
+Previous: 1.5.0 -> 1.5.1 (2026-12-15): the owner's pictures on the mini-games' volumes are lit in the same light as the
+volumes (smooth light pictures the game makes) instead of toon steps, with no dark outline.
 -->
 # Bloomlings Constitution
 
@@ -61,9 +58,7 @@ owning a distinct identity.
 - Every gameplay cell MUST be exactly one thing at any moment and MUST never look partially occupied.
 - On board cubes a variant MUST be identifiable by hue. Every pair of the palette MUST pass the readability test under
   normal vision (smallest CIEDE2000 at least 10). Two variants of the same family MUST be as easy to tell apart as two
-  unrelated colors.
-- For colour-vision deficiencies the game MUST offer a symbols mode, off by default, that shows each material's symbol
-  on cubes, pods and places. Icons on cubes are not required.
+  unrelated colors. Neither icons nor symbols are required on cubes, pods or places.
 - No pair of variants may share a level before it passes the readability tests.
 
 Rationale: Colony Flow-like depth comes from many exact colors. Readability is what keeps that depth fair.
@@ -278,4 +273,4 @@ existing content migrates.
 
 Non-compliant changes MUST NOT be merged.
 
-**Version**: 1.5.1 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-15
+**Version**: 2.0.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-19

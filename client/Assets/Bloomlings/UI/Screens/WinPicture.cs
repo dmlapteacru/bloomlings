@@ -134,11 +134,11 @@ namespace Bloomlings.Client.UI.Screens
 
         /// <summary>
         /// Builds a round level's finished picture (spec 006 FR-046; the playtest's <c>RoundPainter.FinishedPicture</c>):
-        /// each cell of <paramref name="rowsTopFirst"/> as the board's soft cube in its material's colour (no variant icon;
-        /// its symbol only in the symbols mode), the stream as water, empty cells as the board's neutral surface, in the
+        /// each cell of <paramref name="rowsTopFirst"/> as the board's soft cube in its material's colour (no variant icon),
+        /// the stream as water, empty cells as the board's neutral surface, in the
         /// same thin stone frame and placement as <see cref="Show"/>.
         /// </summary>
-        public void ShowRound(IReadOnlyList<string> rowsTopFirst, int width, int height, bool symbolsMode, Box box, Box parent, float scale, bool alignTop = false)
+        public void ShowRound(IReadOnlyList<string> rowsTopFirst, int width, int height, Box box, Box parent, float scale, bool alignTop = false)
         {
             UiKit.PlaceBox(_root, box, parent);
             if (_grid != null)
@@ -187,7 +187,7 @@ namespace Bloomlings.Client.UI.Screens
                     Image image;
                     if (material >= 0)
                     {
-                        image = UiFactory.CreateImage("Cube", _grid, RoundSprites.MaterialTile(material, RoundLook.CubeStyle, symbolsMode, pixels), Color.white);
+                        image = UiFactory.CreateImage("Cube", _grid, RoundSprites.MaterialTile(material, RoundLook.CubeStyle, pixels), Color.white);
                         UiKit.PlaceBox(image.rectTransform, full.Inset(cell * TileInset), _gridBox);
                     }
                     else if (c == '#' || c == 'b')

@@ -3599,5 +3599,5 @@
   "thresholds": {
     "minDeltaE2000Normal": 10
   },
-  "what": "Round palette readability (spec 006 FR-047): the gate is normal vision; simulated deficiencies are reported only (the symbols mode covers them)."
+  "what": "Round palette readability (spec 006 FR-047): the gate is normal vision; simulated deficiencies are reported only (the symbols mode was removed on 2026-12-19)."
 }

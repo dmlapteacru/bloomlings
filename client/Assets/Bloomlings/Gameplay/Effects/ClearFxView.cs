@@ -19,8 +19,7 @@ namespace Bloomlings.Client.Gameplay.Effects
     /// circles, rings, rounded boxes and the shape library's shapes. Each item is placed by its center, turned and
     /// squashed about it; the items keep the list's order. <see cref="Map"/> turns the kit's cell units into this
     /// layer's coordinates (from its bottom left), <see cref="Cell"/> is a cell's size in them. A round level's items
-    /// (<see cref="FxItem.Material"/>, spec 006 FR-048) are the material's plain cube (its symbol only in the symbols mode,
-    /// <see cref="Symbols"/>) and the hero of the material's family tinted in its colour; with <see cref="HeroWalkers"/>
+    /// (<see cref="FxItem.Material"/>, spec 006 FR-048) are the material's plain cube and the hero of the material's family tinted in its colour; with <see cref="HeroWalkers"/>
     /// (the Store's previews) a variant's walker is its family's hero tinted in the variant's colour too.
     /// </summary>
     public sealed class ClearFxView : MonoBehaviour
@@ -41,9 +40,6 @@ namespace Bloomlings.Client.Gameplay.Effects
         /// round item (<see cref="FxItem.Material"/>) always is.
         /// </summary>
         public bool HeroWalkers { get; set; }
-
-        /// <summary>A round level's symbols mode (spec 006 FR-047): the held cubes show their material's symbol.</summary>
-        public bool Symbols { get; set; }
 
         public static ClearFxView Create(Transform parent, string name)
         {
@@ -80,7 +76,7 @@ namespace Bloomlings.Client.Gameplay.Effects
                     float top = item.Y - (edge * cubeLook.RowShare / 2f);
                     float height = edge * cubeLook.PictureShare;
                     float width = edge * (1f + (2f * cubeLook.Overlap));
-                    cube.sprite = RoundSprites.BoardCube(item.Material, Symbols, CubePixels, UiRaster.Quantize(CubePixels * cubeLook.PictureShare / (1f + (2f * cubeLook.Overlap))), cubeLook);
+                    cube.sprite = RoundSprites.BoardCube(item.Material, CubePixels, UiRaster.Quantize(CubePixels * cubeLook.PictureShare / (1f + (2f * cubeLook.Overlap))), cubeLook);
                     cube.color = new Color(1f, 1f, 1f, item.Alpha);
                     Place(cube.rectTransform, Map(item.X, top + (height / 2f)), width * Cell, height * Cell, item);
                     cube.rectTransform.SetSiblingIndex(order++);
@@ -144,7 +140,7 @@ namespace Bloomlings.Client.Gameplay.Effects
             {
                 case FxKind.Tile:
                     return (item.Material >= 0
-                        ? RoundSprites.MaterialTile(item.Material, RoundLook.CubeStyle, Symbols, 128)
+                        ? RoundSprites.MaterialTile(item.Material, RoundLook.CubeStyle, 128)
                         : ProceduralSprites.CandyTile(item.Variant, CatalogIcons ? TileStyle.MosaicIcon : TileStyle.Mosaic), 0f);
                 case FxKind.Ring:
                     return (Ring(item.Line / Math.Max(0.001f, item.W / 2f)), 0f);

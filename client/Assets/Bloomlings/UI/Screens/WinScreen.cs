@@ -253,7 +253,7 @@ namespace Bloomlings.Client.UI.Screens
             }
             else if (_round != null)
             {
-                _picture.ShowRound(_round.RowsTopFirst, _round.Width, _round.Height, _round.Symbols, r.Picture, screen, u, alignTop: true);
+                _picture.ShowRound(_round.RowsTopFirst, _round.Width, _round.Height, r.Picture, screen, u, alignTop: true);
                 frame = _picture.Frame;
             }
 
@@ -342,8 +342,8 @@ namespace Bloomlings.Client.UI.Screens
 
     /// <summary>
     /// A won round level as the win screen shows it (spec 006 FR-046): its number (the celebrant), its finished picture's
-    /// cells (material codes, <c>.</c> for grass and <c>#</c> for water, the top row first), the confetti's colours (its
-    /// materials') and the symbols mode.
+    /// cells (material codes, <c>.</c> for grass and <c>#</c> for water, the top row first) and the confetti's colours (its
+    /// materials').
     /// </summary>
-    public sealed record RoundWinPicture(int LevelNumber, int Width, int Height, IReadOnlyList<string> RowsTopFirst, IReadOnlyList<Rgba> Confetti, bool Symbols);
+    public sealed record RoundWinPicture(int LevelNumber, int Width, int Height, IReadOnlyList<string> RowsTopFirst, IReadOnlyList<Rgba> Confetti);
 }

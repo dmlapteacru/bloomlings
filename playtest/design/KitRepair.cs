@@ -86,7 +86,7 @@ namespace Bloomlings.Playtest.Design
         /// <paramref name="sinceCount"/> seconds after a counted cube), and during the repair (<paramref name="q"/> 0–1) Twig with
         /// his hammer.
         /// </summary>
-        public static void RepairOver(IPainter p, Box plate, RoundMaterial material, int left, float sinceCount, float q, bool symbols)
+        public static void RepairOver(IPainter p, Box plate, RoundMaterial material, int left, float sinceCount, float q)
         {
             float fade = RepairLook.TagAlpha(q);
             if (fade > 0f)
@@ -100,7 +100,7 @@ namespace Bloomlings.Playtest.Design
                 p.PushRotate(RepairLook.Sway(p.Now), nx, ny);
                 p.Line(nx, ny, tag.Left + (tag.Width * 0.3f), tag.Top + (tag.Height * 0.12f), sw, C.WoodDarkLine);
                 p.Line(nx, ny, tag.Right - (tag.Width * 0.3f), tag.Top + (tag.Height * 0.12f), sw, C.WoodDarkLine);
-                PlacedCube(p, tag, material, left, false, symbols);
+                PlacedCube(p, tag, material, left, false);
                 p.PopTransform();
                 float n = RepairLook.NailSize(plate);
                 p.FillCircle(nx, ny, n * 1.2f, C.WoodDarkLine);

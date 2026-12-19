@@ -247,8 +247,5 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The count's type size on a pod cube, as a share of the cube's side.</summary>
         public const float CountShare = 0.42f;
 
-        /// <summary>The count's type size on a pod cube in the symbols mode (the symbol takes the top's middle), as a share of the side.</summary>
-        public const float SymbolCountShare = 0.3f;
-
     }
 }

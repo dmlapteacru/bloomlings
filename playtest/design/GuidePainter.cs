@@ -102,7 +102,7 @@ namespace Bloomlings.Playtest.Design
                     return false;
                 }
 
-                Kit.PlacedCube(p, box, Bloomlings.Core.Rounds.RoundMaterial.All[material], null, false, s.Symbols);
+                Kit.PlacedCube(p, box, Bloomlings.Core.Rounds.RoundMaterial.All[material], null, false);
                 return true;
             });
             if (step.Forced)

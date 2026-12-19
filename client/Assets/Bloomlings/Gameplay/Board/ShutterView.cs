@@ -41,7 +41,6 @@ namespace Bloomlings.Client.Gameplay.Board
         private ShutterLook _look;
         private Box _grid;
         private int _left = -1;
-        private bool _symbols;
         private bool _cubeSet;
 
         private ShutterView(Transform lidParent, Transform overParent, ShutterLook look, Box grid)
@@ -84,7 +83,7 @@ namespace Bloomlings.Client.Gameplay.Board
         /// counted cube (negative: none), at <paramref name="open"/> of its opening (0 closed, 1 gone), at
         /// <paramref name="seconds"/>; <paramref name="a"/> and <paramref name="layout"/> give the sparks (null: none).
         /// </summary>
-        public void Show(int left, float sinceCount, float open, float seconds, bool symbols, RoundAnimator? a, RoundBoardLayout? layout)
+        public void Show(int left, float sinceCount, float open, float seconds, RoundAnimator? a, RoundBoardLayout? layout)
         {
             ShutterLook look = _look;
             bool gone = open >= 1f;
@@ -158,12 +157,11 @@ namespace Bloomlings.Client.Gameplay.Board
             float scale = ShutterLook.TagScale(sinceCount, open);
             Box cube = Box.FromCenter(tag.CenterX, tag.CenterY, tag.Width * scale, tag.Height * scale);
             UiKit.PlaceBox(_cube.rectTransform, cube, holder);
-            if (!_cubeSet || symbols != _symbols)
+            if (!_cubeSet)
             {
                 _cubeSet = true;
-                _symbols = symbols;
                 int material = look.Material.Index;
-                _cube.sprite = RoundSprites.PodCube(material, RoundPodLook.Placed, symbols, UiRaster.Quantize(tag.Width));
+                _cube.sprite = RoundSprites.PodCube(material, RoundPodLook.Placed, UiRaster.Quantize(tag.Width));
                 _cube.type = Image.Type.Simple;
             }
 

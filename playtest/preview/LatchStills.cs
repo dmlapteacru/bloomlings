@@ -292,7 +292,7 @@ namespace Bloomlings.Playtest.Preview
             for (int i = 0; i < times.Length; i++)
             {
                 var place = new Box(30f + (i * 180f), 760f, 30f + (i * 180f) + 130f, 760f + 130f);
-                Kit.RoundPod(painter, PodChip.Cube(place), RoundMaterial.All[2], 28, PodLook.Exposed, false, false);
+                Kit.RoundPod(painter, PodChip.Cube(place), RoundMaterial.All[2], 28, PodLook.Exposed, false);
                 Kit.LatchHero(painter, place, Family.Drop, RoundLook.KeyMetal(2), 0, times[i], 1, false);
                 var keyCell = new Box(place.Left + 60f, 1100f, place.Left + 100f, 1135f);
                 Kit.FlyingKey(painter, RoundLook.KeyBox(keyCell), RoundLook.HeroLock(RoundLook.HeroCell(place), Family.Drop), RoundLook.KeyMetal(2), 0, times[i], 0f);
@@ -314,7 +314,7 @@ namespace Bloomlings.Playtest.Preview
                         }
 
                         var top = new Box(x + (c * cell), y, x + ((c + 1) * cell), y + (cell * RoundBoardLayout.RowShare));
-                        Kit.BoardCube(painter, BoardCubeLook.Default.PictureBox(top, cell), RoundMaterial.All[((c + row) * 7) % 24], false);
+                        Kit.BoardCube(painter, BoardCubeLook.Default.PictureBox(top, cell), RoundMaterial.All[((c + row) * 7) % 24]);
                     }
 
                     var keyCell = new Box(x + cell, y, x + (2 * cell), y + (cell * RoundBoardLayout.RowShare));

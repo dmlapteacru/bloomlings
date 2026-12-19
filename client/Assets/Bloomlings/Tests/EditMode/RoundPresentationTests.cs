@@ -16,7 +16,7 @@ namespace Bloomlings.Client.Tests
     /// <summary>
     /// The engine-free presentation of round levels (spec 006 FR-040–FR-047, contracts/presentation.md): the board layout
     /// from the rows (frame, gate, stream, bridge; up to 48 × 48), the link tube on the pods' fronts, cubes without a
-    /// variant icon and the symbols mode, and the introduction cards.
+    /// variant icon or symbol (the symbols mode went on 2026-12-19), and the introduction cards.
     /// </summary>
     public class RoundPresentationTests
     {
@@ -528,53 +528,35 @@ namespace Bloomlings.Client.Tests
             return (pixels[i], pixels[i + 1], pixels[i + 2]);
         }
 
-        // ---- Cubes, symbols and the reveal glow ----
+        // ---- Cubes and the reveal glow ----
 
         [Test]
-        public void ACube_HasNoVariantIcon_UnlessTheSymbolsModeIsOn()
+        public void ACube_HasNoVariantIcon_OrSymbol()
         {
             foreach (RoundMaterial m in RoundMaterial.All)
             {
                 Rgba color = RoundLook.ColorOf(m);
                 Assert.That(color, Is.EqualTo(Rgba.FromHex(m.ColorHex)));
-                byte[] plain = UiRaster.MaterialTile(48, color, RoundLook.Mark(m, false), RoundLook.CubeStyle);
+                byte[] plain = UiRaster.MaterialTile(48, color, RoundLook.CubeStyle);
                 Assert.That(plain, Is.EqualTo(UiRaster.Tile(48, color, "leaf", TileStyle.BoardColor)), m.Code + ": the plain soft cube, no icon");
-                byte[] symbol = UiRaster.MaterialTile(48, color, RoundLook.Mark(m, true), RoundLook.CubeStyle);
-                Assert.That(symbol, Is.Not.EqualTo(plain), m.Code + ": its symbol in the symbols mode");
-                Assert.That(Rgba.Contrast(RoundLook.SymbolInk(color), color), Is.GreaterThanOrEqualTo(3.0), m.Code + ": the symbol reads");
-                byte[] pod = UiRaster.MaterialTile(40, color, RoundLook.Mark(m, true), RoundLook.PodStyle);
-                Assert.That(pod, Is.Not.EqualTo(UiRaster.MaterialTile(40, color, null, RoundLook.PodStyle)), m.Code + ": on pods and places too");
             }
-
-            Rgba leaf = RoundLook.ColorOf('G');
-            Assert.That(UiRaster.MaterialTile(48, leaf, RoundLook.SymbolIds[0], RoundLook.CubeStyle, TileState.Mystery),
-                Is.EqualTo(UiRaster.MaterialTile(48, leaf, null, RoundLook.CubeStyle, TileState.Mystery)), "a mystery shows no symbol");
         }
 
+        /// <summary>
+        /// The symbols mode (spec 006 FR-047) went on 2026-12-19 (the owner): no Settings row, no material symbol shapes or
+        /// slots, no strings; colours alone tell the materials apart.
+        /// </summary>
         [Test]
-        public void TheRoundSymbols_AreRegisteredShapes_AllDifferent()
+        public void TheSymbolsMode_IsGone_WithItsShapesSlotsAndRow()
         {
-            Assert.That(RoundLook.SymbolIds.Count, Is.EqualTo(RoundMaterial.Codes.Length));
-            var masks = new List<byte[]>();
-            foreach (string id in RoundLook.SymbolIds)
+            foreach (string name in new[] { "leaf", "petal", "water", "amber", "sky", "coal" })
             {
-                Assert.That(ShapeLibrary.Has(id), Is.True, id);
-                Assert.That(AssetSlots.Find(id)?.Kind, Is.EqualTo(PlaceholderKind.Shape), id);
-                byte[] mask = ShapeRaster.Mask(id, 48, true);
-                Assert.That(ShapeRaster.Coverage(mask), Is.GreaterThan(0.08f), id + " has some ink");
-                masks.Add(mask);
+                Assert.That(ShapeLibrary.Has("symbol.material." + name) || AssetSlots.Has("symbol.material." + name), Is.False, name);
             }
 
-            for (int a = 0; a < masks.Count; a++)
-            {
-                for (int b = a + 1; b < masks.Count; b++)
-                {
-                    Assert.That(ShapeRaster.Difference(masks[a], masks[b]), Is.GreaterThan(0.05f), RoundLook.SymbolIds[a] + " vs " + RoundLook.SymbolIds[b]);
-                }
-            }
-
-            Assert.That(ShapeLibrary.Has("ui.symbols") && AssetSlots.Has("ui.symbols"), Is.True);
-            Assert.That(CardLook.SettingsIconOf("settings.symbols").Glyph, Is.EqualTo("ui.symbols"));
+            Assert.That(ShapeLibrary.Has("ui.symbols") || AssetSlots.Has("ui.symbols"), Is.False);
+            Assert.That(PopupDesign.SettingsRows, Is.EqualTo(2), "Sound and Haptics");
+            Assert.That(UiRaster.BoardCubeKey('G'), Is.EqualTo("tile.round/oblique/G"), "the cube pictures keep their keys");
         }
 
         [Test]
@@ -610,7 +592,7 @@ namespace Bloomlings.Client.Tests
             const int w = 48;
             const int h = 60;
             byte[] hidden = UiRaster.HiddenBoardCube(w, h);
-            byte[] plain = UiRaster.BoardCube(w, h, RoundLook.HiddenPodColor, null);
+            byte[] plain = UiRaster.BoardCube(w, h, RoundLook.HiddenPodColor);
             int differ = 0;
             int white = 0;
             for (int i = 0; i < w * h; i++)
@@ -817,12 +799,13 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void EveryIntroductionAndSymbolsString_IsInTheEnglishTable()
+        public void EveryIntroductionString_IsInTheEnglishTable()
         {
             string csv = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "UI", "Localization", "Resources", Loc.EnglishResource + ".csv"));
             Dictionary<string, string> english = Loc.ParseCsv(csv);
-            var keys = RoundIntroCards.Keys().Concat(new[] { "settings.symbols", "settings.symbols_label" }).ToList();
+            var keys = RoundIntroCards.Keys().ToList();
             Assert.That(keys.Where(k => !english.ContainsKey(k)), Is.Empty);
+            Assert.That(english.ContainsKey("settings.symbols_label"), Is.False, "the symbols mode's row is gone");
             foreach (string mechanic in RoundIntroCards.Mechanics)
             {
                 foreach (bool second in new[] { false, true })
@@ -833,21 +816,20 @@ namespace Bloomlings.Client.Tests
             }
         }
 
-        // ---- The symbols mode in the save ----
+        // ---- The removed symbols mode in the save ----
 
+        /// <summary>An older save written while the symbols mode was on still loads; the key is read, ignored and not written back.</summary>
         [Test]
-        public void TheSymbolsMode_IsOffByDefault_OptionalInTheSave_AndPersists()
+        public void TheRemovedSymbolsMode_IsNoLongerWritten_ButOlderSavesStillLoad()
         {
-            PlayerSave save = PlayerSave.CreateNew("p", new DateTime(2026, 10, 27, 12, 0, 0, DateTimeKind.Utc));
-            Assert.That(save.Settings.Symbols, Is.False);
-            string off = SaveSerializer.Write(save);
-            Assert.That(off, Does.Not.Contain("\"symbols\""), "an old save's shape while off");
-            Assert.That(SaveSerializer.Read(off).Settings.Symbols, Is.False);
-
-            save.Settings.Symbols = true;
-            string on = SaveSerializer.Write(save);
-            Assert.That(on, Does.Contain("\"symbols\""));
-            Assert.That(SaveSerializer.Read(on).Settings.Symbols, Is.True);
+            PlayerSave save = PlayerSave.CreateNew("p", new DateTime(2026, 12, 19, 12, 0, 0, DateTimeKind.Utc));
+            save.Settings.Haptics = false;
+            Assert.That(SaveSerializer.Write(save), Does.Not.Contain("\"symbols\""));
+            Newtonsoft.Json.Linq.JObject older = SaveSerializer.ToJObject(save);
+            ((Newtonsoft.Json.Linq.JObject)older["settings"]!)["symbols"] = true;
+            PlayerSave read = SaveSerializer.Read(older);
+            Assert.That(read.Settings.Haptics, Is.False, "it loads as before");
+            Assert.That(SaveSerializer.Write(read), Does.Not.Contain("\"symbols\""), "and is written without it");
         }
     }
 }

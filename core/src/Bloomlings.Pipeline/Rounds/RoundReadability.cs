@@ -20,8 +20,8 @@ namespace Bloomlings.Pipeline.Rounds
     /// <summary>
     /// The readability gate of the round palette (spec 006 FR-047, research R6, T038), with the game's own colour math
     /// (<see cref="ColorScience"/>): under normal vision every pair of the 24 normal colours must have CIEDE2000 ≥ 10. The
-    /// simulated protanopia, deuteranopia and tritanopia numbers are written to the report only: colour-blind players get
-    /// the symbols mode, and levels need not avoid colour pairs.
+    /// simulated protanopia, deuteranopia and tritanopia numbers are written to the report only, and levels need not avoid
+    /// colour pairs (the symbols mode for colour-blind players went on 2026-12-19, the owner).
     /// </summary>
     public static class RoundReadability
     {
@@ -85,7 +85,7 @@ namespace Bloomlings.Pipeline.Rounds
             RoundColourPair smallest = pairs.OrderBy(p => p.Normal).First();
             return CanonicalJson.Write(new JObject
             {
-                ["what"] = "Round palette readability (spec 006 FR-047): the gate is normal vision; simulated deficiencies are reported only (the symbols mode covers them).",
+                ["what"] = "Round palette readability (spec 006 FR-047): the gate is normal vision; simulated deficiencies are reported only (the symbols mode was removed on 2026-12-19).",
                 ["thresholds"] = new JObject { ["minDeltaE2000Normal"] = new JValue((decimal)MinDeltaE) },
                 ["smallestNormal"] = new JObject { ["a"] = smallest.A.Code.ToString(), ["b"] = smallest.B.Code.ToString(), ["deltaE2000"] = new JValue((decimal)smallest.Normal) },
                 ["passes"] = pairs.All(p => p.Normal >= MinDeltaE),

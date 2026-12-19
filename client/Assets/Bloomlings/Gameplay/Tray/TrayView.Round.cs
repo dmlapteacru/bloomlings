@@ -75,7 +75,6 @@ namespace Bloomlings.Client.Gameplay.Tray
             bool force = !ReferenceEquals(grid, _roundGrid);
             _roundGrid = grid;
             RoundAnimator a = core.Animator;
-            bool symbols = core.Symbols;
             float touchMin = UiKit.Units(DesignTokens.Size.TouchMin);
             int columns = Mathf.Min(a.ColumnCount, grid.Columns.Count);
             _roundShown.Clear();
@@ -150,7 +149,7 @@ namespace Bloomlings.Client.Gameplay.Tray
                     bool wasShown = view.IsShown;
                     int material = a.Revealed(pod) ? a.MaterialOf(pod) : -1;
                     bool exposed = item.Depth == 0 && !held;
-                    view.ShowRound(pod, material, a.Remaining(pod), interactive && exposed, !exposed, symbols, RoundSide(grid, s));
+                    view.ShowRound(pod, material, a.Remaining(pod), interactive && exposed, !exposed, RoundSide(grid, s));
                     Box box = grid.Pod(s, depth);
                     bool moved = !_roundPlaced.TryGetValue(pod, out (int Stack, int Depth, Box Box) placed) || placed.Stack != s || placed.Depth != depth;
                     if (force || moved || !wasShown)
