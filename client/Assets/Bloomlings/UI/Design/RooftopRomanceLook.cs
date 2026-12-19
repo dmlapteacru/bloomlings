@@ -18,7 +18,13 @@ namespace Bloomlings.Client.UI.Design
         /// Whether the layer shows at <paramref name="progress"/>: the owner's rule, "show it when step &lt;= progress and (until is
         /// null or progress &lt; until)".
         /// </summary>
-        public bool Visible(int progress) => Step <= progress && (Until is not int until || progress < until);
+        public bool Visible(int progress) => Shows(RooftopPlan.FirstPieces(progress));
+
+        /// <summary>
+        /// Whether the layer shows with the pieces <paramref name="built"/> (a set of bits, <see cref="RooftopPlan.Bit"/>) since the
+        /// player chooses the order: its piece built (the empty terrace always) and the piece it goes at (the linen over the table) not.
+        /// </summary>
+        public bool Shows(int built) => (Step == 0 || (built & RooftopPlan.Bit(Step)) != 0) && (Until is not int until || (built & RooftopPlan.Bit(until)) == 0);
 
         /// <summary>Whether it covers the whole scene (the day or the night).</summary>
         public bool Background => X <= 0f && Y <= 0f && W >= RooftopScene.Width && H >= RooftopScene.Height;
@@ -193,7 +199,14 @@ namespace Bloomlings.Client.UI.Design
         /// the table kept under the linen while the linen appears (his "keep the table while the linen appears over it, then hide it").
         /// </summary>
         public static bool Shown(RooftopLayer l, int progress, float since) =>
-            l.Visible(progress) || (l.Until == progress && l.Step < progress && since >= 0f && since < Seconds(progress));
+            Shown(l, RooftopPlan.FirstPieces(progress), progress, since);
+
+        /// <summary>
+        /// Whether a layer shows with the pieces <paramref name="built"/>, piece <paramref name="bought"/> bought <paramref name="since"/>
+        /// seconds ago: its own rule, and the table kept under the linen while the linen appears.
+        /// </summary>
+        public static bool Shown(RooftopLayer l, int built, int bought, float since) =>
+            l.Shows(built) || (l.Until == bought && (l.Step == 0 || (built & RooftopPlan.Bit(l.Step)) != 0) && since >= 0f && since < Seconds(bought));
 
         // ---- The next step's sketch and the chapter's end ----------------------------------------------------------------------
 
@@ -383,9 +396,18 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static (Box Circle, Box Pill, bool PillLeft, Box Touch) Marker(RooftopRegions r, int step)
         {
-            float u = r.Unit, d = MarkerSize * u, ph = PillHeight * u, run = PillRun * u;
             (float ax, float ay) = Anchor(step);
             (float x, float y) = At(r, ax, ay);
+            return Place(r, x, y);
+        }
+
+        /// <summary>
+        /// One marker on the page: its circle centred at (<paramref name="x"/>, <paramref name="y"/>) (page pixels) kept in the safe
+        /// area, under the bar's row and over the caption, its price's pill at its right, or at its left near the right edge.
+        /// </summary>
+        private static (Box Circle, Box Pill, bool PillLeft, Box Touch) Place(RooftopRegions r, float x, float y)
+        {
+            float u = r.Unit, d = MarkerSize * u, ph = PillHeight * u, run = PillRun * u;
             float margin = 16f * u, floor = Math.Max(r.Timer.Bottom, r.Hearts.Bottom) + (24f * u) + (d / 2f);
             float roof = r.Caption.Top - (d / 2f);
             y = Math.Max(floor, Math.Min(roof, y));
@@ -399,6 +421,81 @@ namespace Bloomlings.Client.UI.Design
                 : new Box(circle.CenterX, y - (ph / 2f), circle.Right + run, y + (ph / 2f));
             var touch = new Box(Math.Min(circle.Left, pill.Left), circle.Top, Math.Max(circle.Right, pill.Right), circle.Bottom);
             return (circle, pill, left, touch);
+        }
+
+        /// <summary>The gap kept between two markers (reference units).</summary>
+        public const float MarkerGap = 14f;
+
+        /// <summary>
+        /// The markers of the pieces that can be built now, one each (the owner's word of 2026-12-19: "several hands at once, the
+        /// player chooses what to build"): each on its piece's anchor, and where two would touch the later one moved to the nearest
+        /// free place round its anchor (half a marker at a time, down, up, then sideways), in <paramref name="steps"/>' order.
+        /// </summary>
+        public static List<(int Step, Box Circle, Box Pill, bool PillLeft, Box Touch)> Markers(RooftopRegions r, IReadOnlyList<int> steps)
+        {
+            var placed = new List<(int Step, Box Circle, Box Pill, bool PillLeft, Box Touch)>();
+            float u = r.Unit, step = MarkerSize * u * 0.5f, gap = MarkerGap * u;
+            bool Clear(Box touch)
+            {
+                foreach (var other in placed)
+                {
+                    Box o = other.Touch.Inset(-gap);
+                    if (touch.Left < o.Right && o.Left < touch.Right && touch.Top < o.Bottom && o.Top < touch.Bottom)
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            foreach (int piece in steps)
+            {
+                (float ax, float ay) = Anchor(piece);
+                (float x, float y) = At(r, ax, ay);
+                var best = Place(r, x, y);
+                if (!Clear(best.Touch))
+                {
+                    bool found = false;
+                    for (int k = 1; k <= 6 && !found; k++)
+                    {
+                        float o = k * step;
+                        foreach ((float dx, float dy) in new[] { (0f, o), (0f, -o), (o, 0f), (-o, 0f), (o, o), (-o, o), (o, -o), (-o, -o) })
+                        {
+                            var candidate = Place(r, x + dx, y + dy);
+                            if (Clear(candidate.Touch))
+                            {
+                                best = candidate;
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    // Crowded round its anchor (against the bar's row on a wide screen): the free place nearest it anywhere on the page.
+                    if (!found)
+                    {
+                        float bestD = float.MaxValue;
+                        for (float gy = r.Safe.Top; gy <= r.Safe.Bottom; gy += step * 0.5f)
+                        {
+                            for (float gx = r.Safe.Left; gx <= r.Safe.Right; gx += step * 0.5f)
+                            {
+                                var candidate = Place(r, gx, gy);
+                                float cx = candidate.Circle.CenterX - x, cy = candidate.Circle.CenterY - y, d2 = (cx * cx) + (cy * cy);
+                                if (d2 < bestD && Clear(candidate.Touch))
+                                {
+                                    bestD = d2;
+                                    best = candidate;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                placed.Add((piece, best.Circle, best.Pill, best.PillLeft, best.Touch));
+            }
+
+            return placed;
         }
 
         /// <summary>The price's pill's parts: the heart and the count, in the part of the pill outside the circle.</summary>

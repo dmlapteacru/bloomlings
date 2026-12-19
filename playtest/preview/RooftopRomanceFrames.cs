@@ -12,7 +12,7 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Rooftop Romance (the owner's scene of 2026-12-18; the plan's Bloom Makeover, catalogue game 23; frames 640–659): Home's
+    /// Rooftop Romance (the owner's scene of 2026-12-18; the plan's Bloom Makeover, catalogue game 23; frames 640–660): Home's
     /// dinner-for-two bubble opening the page, the empty terrace with the lanterns' sketch, the piano appearing, the first chapter's
     /// chest, the linen fading in over the table, the night fading in, too few hearts, the explainer and the chests' tooltips; and
     /// the finale (the owner's Makeover_Finale.md and his video): the whole of it to the done terrace, the open chest's rewards,
@@ -45,7 +45,7 @@ namespace Bloomlings.Playtest.Preview
                 return app;
             }
 
-            void Buy(SkiaPainter p, DesignApp app) => Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
+            void Buy(SkiaPainter p, DesignApp app) => Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, app.Rooftop.Game.Next));
 
             // The grand chest's reward as the save holds it: the coins, each booster's charges, the ledger's entries for it.
             (long Coins, int Extra, int Shuffle, int Return, int Burst, int Entries) Wallet(DesignApp app) =>
@@ -491,6 +491,46 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, RooftopRomanceScreen.Regions(p).Again);
                 Run(next, p, RooftopFinaleLook.WatchVideo + RooftopFinaleLook.SkipAfter + 0.6f);
             });
+
+            yield return new Fixture(660, "rooftop-choice", "The player picks what to build (the owner's word of 2026-12-19): five hands on the empty terrace (the lanterns, the piano's rug, the arch, the big rug, the cake cart), the arch built first, then the big rug: the trees and the petals by the arch, the chairs, the table and the balloons on the rug get their hands, the table's linen not yet", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 0, 30);
+                RooftopRomanceGame game = app.Rooftop.Game;
+                Expect(game.Available.SequenceEqual(new[] { 1, 2, 5, 7, 14 }), "the lanterns, both rugs, the arch and the cart from the start");
+                var markers = RooftopRomanceLook.Markers(RooftopRomanceScreen.Regions(p), game.Available);
+                Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+                for (int i = 0; i < markers.Count; i++)
+                {
+                    Expect(markers[i].Touch.Within(safe.Inset(-1f)), "hand " + markers[i].Step + " in the safe area");
+                    for (int j = i + 1; j < markers.Count; j++)
+                    {
+                        Expect(!Overlap(markers[i].Touch, markers[j].Touch), "hands " + markers[i].Step + " and " + markers[j].Step + " apart");
+                    }
+                }
+
+                Expect(app.Rooftop.Buy(app.Now, 9) == RooftopBuy.Locked && game.Hearts == 30, "the table waits for its rug");
+                Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, 5));
+                Run(app, p, RooftopRomanceLook.AppearSeconds + 0.5f);
+                Expect(game.IsBuilt(5) && !game.IsBuilt(1) && game.Progress == 1 && game.Hearts == 30 - RooftopPlan.Price(5), "the arch built first, for its price");
+                Expect(game.Available.Contains(6) && game.Available.Contains(16), "the trees and the petals by the arch now");
+                Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, 7));
+                Run(app, p, RooftopRomanceLook.AppearSeconds + 0.6f);
+                Expect(game.IsBuilt(7) && new[] { 8, 9, 15 }.All(game.Available.Contains) && !game.Available.Contains(10), "the chairs, the table and the balloons on the rug; the linen waits for the table");
+                RooftopRomanceGame back = RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt")));
+                Expect(back.Built == game.Built && back.Progress == 2, "the pieces built kept");
+                markers = RooftopRomanceLook.Markers(RooftopRomanceScreen.Regions(p), game.Available);
+                for (int i = 0; i < markers.Count; i++)
+                {
+                    for (int j = i + 1; j < markers.Count; j++)
+                    {
+                        Expect(!Overlap(markers[i].Touch, markers[j].Touch), "hands " + markers[i].Step + " and " + markers[j].Step + " apart");
+                    }
+                }
+
+                p.Slots.Clear();
+                Run(app, p, 0.4f);
+                Expect(p.Slots.Contains("ui.minigame.rooftop.marker") && p.Slots.Contains("ui.minigame.rooftop.sketch"), "the hands and the pieces' sketches");
+            });
         }
 
         private static bool Overlap(Box a, Box b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
@@ -545,11 +585,11 @@ namespace Bloomlings.Playtest.Preview
             Shoot(0.4f);
             for (int step = 1; step < RooftopPlan.LastStep; step++)
             {
-                Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
+                Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, app.Rooftop.Game.Next));
                 Shoot(step == RooftopScene.NightStep ? 1.6f : RooftopPlan.Closes(step) ? 1.9f : 0.9f);
             }
 
-            Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop.Game.Next));
+            Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, app.Rooftop.Game.Next));
             RooftopMotionSoundFrame = n + (int)Math.Round(RooftopFinaleLook.VideoStart / Frame);
 
             // The finale: the sequence, the owner's video to its end, the chest, its opening, the king picked, Collect, the done terrace.

@@ -186,6 +186,40 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheHands_OfEveryBuildablePiece_StandApart_InTheSafeArea()
+        {
+            var random = new System.Random(11);
+            foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 72f, 0f), (1536f, 2048f, 48f, 32f) })
+            {
+                var screen = new Box(0f, 0f, w, h);
+                Box safe = ScreenLayout.SafeArea(w, h, new Insets(top, bottom));
+                RooftopRegions r = RooftopRomanceLook.Page(screen, safe, DesignTokens.ScaleFor(w, h));
+                for (int run = 0; run < 30; run++)
+                {
+                    var game = new RooftopRomanceGame(0, RooftopPlan.Total);
+                    while (!game.Finished)
+                    {
+                        var markers = RooftopRomanceLook.Markers(r, game.Available);
+                        Assert.That(markers.Select(m => m.Step), Is.EqualTo(game.Available), "one hand a buildable piece");
+                        for (int i = 0; i < markers.Count; i++)
+                        {
+                            Assert.That(markers[i].Touch.Within(safe.Inset(-1f)), Is.True, w + "x" + h + ": hand " + markers[i].Step + " in the safe area");
+                            for (int j = i + 1; j < markers.Count; j++)
+                            {
+                                Box a = markers[i].Touch, b = markers[j].Touch;
+                                Assert.That(a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom, Is.False,
+                                    w + "x" + h + ": hands " + markers[i].Step + " and " + markers[j].Step + " apart: " + a + " " + b);
+                            }
+                        }
+
+                        IReadOnlyList<int> open = game.Available;
+                        game.Buy(open[random.Next(open.Count)]);
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void TheFinale_FollowsTheOwnersTable()
         {
             Assert.That(RooftopFinaleLook.Fill(0.9f) == 0f && RooftopFinaleLook.Fill(2.5f) == 1f, Is.True, "the bar fills between 1 and 2.5 s");

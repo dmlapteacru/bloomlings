@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Clock;
@@ -71,6 +72,60 @@ namespace Bloomlings.Client.Tests
             Assert.That(game.Restart(), Is.True);
             Assert.That(game.Progress == 0 && game.Hearts == RooftopRomanceGame.StartHearts && game.Run == 2 && game.Finale == RooftopFinale.None, Is.True,
                 "the prototype's start over: the next run");
+        }
+
+        [Test]
+        public void ThePlayer_PicksWhatToBuild_AmongThePiecesWhoseNeedsAreBuilt()
+        {
+            var game = new RooftopRomanceGame(0, 100);
+            Assert.That(game.Available, Is.EqualTo(new[] { 1, 2, 5, 7, 14 }), "the lanterns, both rugs, the arch and the cake cart from the start (the owner's)");
+            Assert.That(game.Buy(9), Is.EqualTo(RooftopBuy.Locked), "the table stands on the big rug");
+            Assert.That(game.Buy(19), Is.EqualTo(RooftopBuy.Locked), "the surprise last");
+            Assert.That(game.Hearts, Is.EqualTo(100));
+            Assert.That(game.Buy(14), Is.EqualTo(RooftopBuy.Bought), "the cart first, as the player likes");
+            Assert.That(game.IsBuilt(14) && game.Progress == 1 && game.Hearts == 100 - RooftopPlan.Price(14), Is.True);
+            Assert.That(game.Buy(14), Is.EqualTo(RooftopBuy.Locked), "built once");
+            Assert.That(game.Buy(7) == RooftopBuy.Bought && game.Buy(9) == RooftopBuy.Bought, Is.True, "the rug, then the table on it");
+            Assert.That(game.Available.Contains(10) && !game.Available.Contains(11), Is.True, "the linen on the table, the desserts on the linen");
+            for (int step = 1; step <= RooftopPlan.LastStep; step++)
+            {
+                foreach (int need in RooftopPlan.Requires(step))
+                {
+                    Assert.That(need, Is.LessThan(step), "the owner's order keeps every piece after what it needs (an old count reads back)");
+                }
+            }
+
+            // Every order the needs allow ends on the surprise with the plan's hearts.
+            var random = new System.Random(7);
+            for (int run = 0; run < 50; run++)
+            {
+                var g = new RooftopRomanceGame(0, RooftopPlan.Total);
+                while (!g.Finished)
+                {
+                    IReadOnlyList<int> open = g.Available;
+                    Assert.That(open.Count, Is.GreaterThan(0), "never stuck");
+                    int pick = open[random.Next(open.Count)];
+                    Assert.That(g.Buy(pick), Is.EqualTo(RooftopBuy.Bought));
+                    Assert.That(pick != RooftopPlan.LastStep || g.Finished, Is.True, "the surprise only as the last piece");
+                }
+
+                Assert.That(g.Hearts == 0 && g.Finale == RooftopFinale.Closed, Is.True, "all of it for the plan's hearts, the grand chest's right saved");
+            }
+
+            game = new RooftopRomanceGame(0, 1);
+            Assert.That(game.CanBuy && game.CanAfford(1) && !game.CanAfford(5), Is.True, "one heart builds the lanterns, not the arch");
+            Assert.That(game.Buy(5), Is.EqualTo(RooftopBuy.Short));
+        }
+
+        [Test]
+        public void ThePiecesBuilt_AreKept_AndAnOldCountReadsBackInTheOwnersOrder()
+        {
+            RooftopRomanceGame game = RooftopRomanceGame.FromBuilt(new[] { 5, 7, 9, 14, 10 }, 3);
+            RooftopRomanceGame back = RooftopRomanceGame.Parse(game.Format());
+            Assert.That(back.Built == game.Built && back.Progress == 5 && back.Hearts == 3, Is.True);
+            Assert.That(RooftopRomanceGame.FromBuilt(new[] { 9, 10, 3 }).Progress, Is.EqualTo(0), "pieces without what they stand on are dropped");
+            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=4", "hearts=2" }).Built, Is.EqualTo(RooftopPlan.FirstPieces(4)), "a count written before the choice");
+            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=4", "built=7,14" }).Progress, Is.EqualTo(2), "the pieces win over the count");
         }
 
         [Test]

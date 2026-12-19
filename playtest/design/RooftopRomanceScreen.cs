@@ -115,6 +115,9 @@ namespace Bloomlings.Playtest.Design
 
         public float ChapterAt { get; private set; } = -1f;
 
+        /// <summary>The piece whose tap found too few hearts (its hand shakes).</summary>
+        public int ShortStep { get; private set; } = -1;
+
         /// <summary>When the chapter on came on (its checkpoint's scroll waits from here), and when the one before it did.</summary>
         public float StageAt { get; private set; } = -10f;
 
@@ -125,7 +128,10 @@ namespace Bloomlings.Playtest.Design
         /// appearing the bar shows the chapter before it, whose scroll began at <see cref="StageBefore"/> (else the window would
         /// jump back for that moment).
         /// </summary>
-        public float StageFor(float now) => Busy(now) && RooftopPlan.Closes(BoughtStep) ? StageBefore : StageAt;
+        public float StageFor(float now) => Busy(now) && RooftopPlan.Closes(BoughtCount) ? StageBefore : StageAt;
+
+        /// <summary>How many pieces were built with the last purchase (its chapter's chest opens when that count closes one).</summary>
+        public int BoughtCount { get; private set; } = -1;
 
         /// <summary>The seconds since step <paramref name="step"/> was bought at <paramref name="now"/>, or −1 when it was not just bought.</summary>
         public float Since(int step, float now) => BoughtStep == step && BoughtAt >= 0f ? now - BoughtAt : -1f;
@@ -488,11 +494,15 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>A tap building the first piece that can be built (the preview's frames and the motion video).</summary>
+        public RooftopBuy Buy(float now) => Buy(now, Game.Next);
+
         /// <summary>
-        /// A tap on the button: the next step bought (unless the last is still appearing), or too few hearts noted. A purchase counts
-        /// only once it is written (the owner's "only after a successful save start the finale"); the last one starts the finale.
+        /// A tap on piece <paramref name="step"/>'s hand: built (unless the last piece is still appearing), or too few hearts noted. A
+        /// purchase counts only once it is written (the owner's "only after a successful save start the finale"); the last one starts
+        /// the finale.
         /// </summary>
-        public RooftopBuy Buy(float now)
+        public RooftopBuy Buy(float now, int step)
         {
             if (Busy(now))
             {
@@ -500,7 +510,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             string[] before = Game.Format();
-            RooftopBuy result = Game.Buy();
+            RooftopBuy result = Game.Buy(step);
             if (result == RooftopBuy.Bought)
             {
                 if (!Save())
@@ -510,10 +520,11 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 BoughtAt = now;
-                BoughtStep = Game.Progress;
+                BoughtStep = step;
+                BoughtCount = Game.Progress;
                 if (RooftopPlan.Closes(Game.Progress))
                 {
-                    ChapterAt = now + RooftopRomanceLook.Seconds(Game.Progress);
+                    ChapterAt = now + RooftopRomanceLook.Seconds(step);
                     StageBefore = StageAt;
                     StageAt = ChapterAt + ProgressMotion.Seconds;
                 }
@@ -526,12 +537,12 @@ namespace Bloomlings.Playtest.Design
                     CollectedAt = Never;
                     ShownFrame = -1;
                     ShownFrameAt = Never;
-                ShownFrameAt = Never;
                 }
             }
             else if (result == RooftopBuy.Short)
             {
                 ShortAt = now;
+                ShortStep = step;
             }
 
             return result;
@@ -572,6 +583,7 @@ namespace Bloomlings.Playtest.Design
             TipChest = -1;
             BoughtAt = -1f;
             BoughtStep = -1;
+            BoughtCount = -1;
             ShortAt = -1f;
             ChapterAt = -1f;
             StageAt = now - 10f;
@@ -1228,8 +1240,8 @@ namespace Bloomlings.Playtest.Design
         {
             p.Mark("ui.minigame.rooftop.ground");
             p.FillRect(r.Screen, C.RooftopBackdrop);
-            int progress = s.Game.Progress;
-            float night = progress < RooftopScene.NightStep ? 0f : s.Since(RooftopScene.NightStep, now) is float t && t >= 0f ? RooftopRomanceLook.Fade(t, RooftopRomanceLook.NightSeconds) : 1f;
+            RooftopRomanceGame game = s.Game;
+            float night = !game.IsBuilt(RooftopScene.NightStep) ? 0f : s.Since(RooftopScene.NightStep, now) is float t && t >= 0f ? RooftopRomanceLook.Fade(t, RooftopRomanceLook.NightSeconds) : 1f;
             if (r.Scene.Top > r.Screen.Top + 0.5f)
             {
                 var band = new Box(r.Scene.Left, r.Screen.Top, r.Scene.Right, r.Scene.Top + 1f);
@@ -1257,15 +1269,16 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.PushClip(r.Scene);
-            float since = s.Since(progress, now);
-            bool sketch = !s.Game.Finished && !s.Busy(now);
+            int built = game.Built, bought = s.BoughtStep;
+            float since = s.Since(bought, now);
+            bool sketch = !game.Finished && !s.Busy(now);
             float faint = RooftopRomanceLook.Sketch(now);
             foreach (RooftopLayer l in RooftopScene.Layers)
             {
-                if (!RooftopRomanceLook.Shown(l, progress, since))
+                if (!RooftopRomanceLook.Shown(l, built, bought, since))
                 {
-                    // The next step's objects faint in their places, breathing, in their own order among the others.
-                    if (sketch && l.Step == s.Game.Next && !l.Background)
+                    // The objects of every piece that can be built now faint in their places, breathing, in their own order.
+                    if (sketch && game.CanBuild(l.Step) && !l.Background)
                     {
                         p.Mark("ui.minigame.rooftop.sketch");
                         Layer(p, r, l, faint, 1f, 0f, shadow: false);
@@ -1274,13 +1287,13 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                if (l.Step == progress && since >= 0f)
+                if (l.Step == bought && since >= 0f)
                 {
                     if (l.Background)
                     {
                         Layer(p, r, l, RooftopRomanceLook.Fade(since, RooftopRomanceLook.NightSeconds), 1f, 0f);
                     }
-                    else if (progress == RooftopScene.LinenStep)
+                    else if (bought == RooftopScene.LinenStep)
                     {
                         // The owner's Rooftop_Romance.html fades the linen in place over the table (as the night), with no
                         // grow: the two tables share their foot (his README), so the linen covers the table exactly.
@@ -1784,10 +1797,12 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Where the next piece goes (the owner's example of 2026-12-18: "where I can build something, a hand pointing its finger
-        /// in a circle"; no green button): a white circle in a blue ring with the pointing hand, breathing and tapping, and a dark
-        /// pill beside it with the heart and the price; a tap buys the step (the price's heart and count dimmed while the hearts
-        /// are short, a tap then shaking the plaque). Hidden while a step appears; it pops in once the last one is in.
+        /// Where a piece can be built (the owner's example of 2026-12-18: "where I can build something, a hand pointing its finger in
+        /// a circle"; no green button; and his word of 2026-12-19: "several hands at once, the player chooses what to build"): one
+        /// marker for each piece that can be built now (<see cref="RooftopRomanceLook.Markers"/>), a white circle in a blue ring with
+        /// the pointing hand, breathing and tapping each in its own turn, and a dark pill beside it with the heart and that piece's
+        /// price; a tap builds that piece (its price dimmed while the hearts are short of it, a tap then shaking it and the plaque).
+        /// Hidden while a piece appears; they pop in once it is in.
         /// </summary>
         private static void Marker(IPainter p, DesignApp app, RooftopRegions r, RooftopRomanceSession s, float now)
         {
@@ -1805,17 +1820,37 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.Mark("ui.minigame.rooftop.marker");
-            (Box circle, Box pill, bool left, Box touch) = RooftopRomanceLook.Marker(r, game.Next);
-            float shake = s.ShortAt >= 0f && now - s.ShortAt < RooftopRomanceLook.ShakeSeconds
-                ? (float)Math.Sin((now - s.ShortAt) / RooftopRomanceLook.ShakeSeconds * Math.PI * 6) * (1f - ((now - s.ShortAt) / RooftopRomanceLook.ShakeSeconds)) * circle.Width * 0.06f
-                : 0f;
-            float scale = pop * RooftopRomanceLook.MarkerBreath(now);
-            p.PushTransform(shake, 0f, scale, circle.CenterX, circle.CenterY);
+            var markers = RooftopRomanceLook.Markers(r, game.Available);
+            for (int i = 0; i < markers.Count; i++)
+            {
+                (int step, Box circle, Box pill, bool left, Box touch) = markers[i];
+                bool shaking = s.ShortAt >= 0f && s.ShortStep == step && now - s.ShortAt < RooftopRomanceLook.ShakeSeconds;
+                float shake = shaking
+                    ? (float)Math.Sin((now - s.ShortAt) / RooftopRomanceLook.ShakeSeconds * Math.PI * 6) * (1f - ((now - s.ShortAt) / RooftopRomanceLook.ShakeSeconds)) * circle.Width * 0.06f
+                    : 0f;
+                float phase = i * 0.37f;
+                float scale = pop * RooftopRomanceLook.MarkerBreath(now + phase);
+                p.PushTransform(shake, 0f, scale, circle.CenterX, circle.CenterY);
+                Hand(p, game, step, circle, pill, left, now + phase);
+                p.PopTransform();
+                if (!app.DrawingCovered)
+                {
+                    int piece = step;
+                    p.Hit(Kit.Touch(p, touch), () =>
+                    {
+                        RooftopBuy result = s.Buy(app.Now, piece);
+                        app.Sound.Play(result == RooftopBuy.Bought ? (s.Game.Finished ? SoundCue.Win : SoundCue.PodDone) : SoundCue.Refused);
+                    });
+                }
+            }
+        }
 
-            // The pill behind the circle: the heart and the price, faded while the hearts are short.
+        /// <summary>One marker: the pill with the heart and the piece's price (faded while the hearts are short of it), the circle and the hand tapping.</summary>
+        private static void Hand(IPainter p, RooftopRomanceGame game, int step, Box circle, Box pill, bool left, float now)
+        {
             p.Picture("ui.minigame.rooftop.pill", pill, (w, h) => UiRaster.HeaderPill(w, h, C.HeaderPill.WithAlpha(0.82f)));
             (Box heart, Box count) = RooftopRomanceLook.PillParts(circle, pill, left);
-            bool short_ = !game.CanBuy;
+            bool short_ = !game.CanAfford(step);
             if (short_)
             {
                 p.PushAlpha(0.55f);
@@ -1824,7 +1859,7 @@ namespace Bloomlings.Playtest.Design
             Heart(p, heart);
             p.Mark("font.shop");
             var letters = new TextLook(C.TextOnColor, C.CreamFace, C.HeaderPill.Darken(0.55f), 0.06f, 0.02f, 0.12f);
-            p.Text(game.Cost.ToString(System.Globalization.CultureInfo.InvariantCulture), count.CenterX, count.CenterY, NavigationSkin.Balance, letters.FillTop, count.Width * 1.3f, pill.Height * 0.56f / p.U(NavigationSkin.Balance.Size), letters);
+            p.Text(RooftopPlan.Price(step).ToString(System.Globalization.CultureInfo.InvariantCulture), count.CenterX, count.CenterY, NavigationSkin.Balance, letters.FillTop, count.Width * 1.3f, pill.Height * 0.56f / p.U(NavigationSkin.Balance.Size), letters);
             if (short_)
             {
                 p.PopAlpha();
@@ -1853,17 +1888,6 @@ namespace Bloomlings.Playtest.Design
                 p.PushRotate(-20f, hand.CenterX, hand.CenterY);
                 Hand(p, hand);
                 p.PopTransform();
-            }
-
-            p.PopTransform();
-
-            if (!app.DrawingCovered)
-            {
-                p.Hit(Kit.Touch(p, touch), () =>
-                {
-                    RooftopBuy result = s.Buy(app.Now);
-                    app.Sound.Play(result == RooftopBuy.Bought ? (s.Game.Finished ? SoundCue.Win : SoundCue.PodDone) : SoundCue.Refused);
-                });
             }
         }
 
@@ -1924,7 +1948,18 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>The marker's touch box for step <paramref name="step"/> on this page (the preview's taps).</summary>
-        internal static Box MarkerTouch(IPainter p, int step) => RooftopRomanceLook.Marker(Regions(p), step).Touch;
+        internal static Box MarkerTouch(IPainter p, RooftopRomanceSession s, int step)
+        {
+            foreach (var m in RooftopRomanceLook.Markers(Regions(p), s.Game.Available))
+            {
+                if (m.Step == step)
+                {
+                    return m.Touch;
+                }
+            }
+
+            return new Box(0f, 0f, 0f, 0f);
+        }
 
         /// <summary>
         /// Once the event is completed (the owner's: "keep back and Watch Again"): Watch Again, the cream button at the page's foot,
@@ -1988,7 +2023,10 @@ namespace Bloomlings.Playtest.Design
             (_, _, Box heartsBlock) = Explainers.Caption(p, hearts);
             float bandH = Math.Max(chestsBlock.Height, heartsBlock.Height);
             bool hand = !game.Finished && !s.Busy(app.Now);
-            Box marker = hand ? RooftopRomanceLook.Marker(r, game.Next).Touch : new Box(0f, 0f, 0f, 0f);
+            // The first of the hands (each piece that can be built has one).
+            var markers = hand ? RooftopRomanceLook.Markers(r, game.Available) : null;
+            Box marker = markers != null && markers.Count > 0 ? markers[0].Touch : new Box(0f, 0f, 0f, 0f);
+            hand = hand && markers != null && markers.Count > 0;
 
             // The two side by side under the timer, or under the hand when the hand stands there (it is lit: no caption on it).
             float bandTop = r.Timer.Bottom + arrow;
