@@ -140,19 +140,61 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheHandle_MeetsTheHoop_UnderTheCentre()
+        public void TheHandle_MeetsTheHoop_WithHoopToBothSides()
         {
             foreach (NetShape shape in Shapes)
             {
-                float top = ButterflyNetArt.HandleTop(shape);
+                float x = ButterflyNetArt.HandleX(shape), top = ButterflyNetArt.HandleTop(shape);
                 Assert.That(top, Is.GreaterThan(60f), shape.ToString());
-                Assert.That(ButterflyNets.Contains(shape, 0f, top - 1f), Is.True, shape + ": just above it is the net");
-                Assert.That(ButterflyNets.Contains(shape, 0f, top + 1f), Is.False, shape + ": just below it is the handle");
-                Assert.That(Distance(ButterflyNets.Outline(shape), 0f, top), Is.LessThan(0.01f), shape + ": on the hoop's middle line");
+                Assert.That(ButterflyNets.Contains(shape, x, top - 1f), Is.True, shape + ": just above it is the net");
+                Assert.That(ButterflyNets.Contains(shape, x, top + 1f), Is.False, shape + ": just below it is the handle");
+                Assert.That(Distance(ButterflyNets.Outline(shape), x, top), Is.LessThan(0.01f), shape + ": on the hoop's middle line");
+
+                // The handle's foot (the owner's ferrule, about 78 units wide) has the hoop over it on both sides.
+                foreach (float side in new[] { -ButterflyNetArt.HandleClearance, ButterflyNetArt.HandleClearance })
+                {
+                    Assert.That(ButterflyNets.Contains(shape, x + side, top - 100f), Is.True, $"{shape}: the hoop {side} units beside the handle");
+                }
             }
 
+            Assert.That(ButterflyNetArt.HandleX(NetShape.Circle), Is.EqualTo(0f));
             Assert.That(ButterflyNetArt.HandleTop(NetShape.Circle), Is.EqualTo(168f).Within(0.01f));
+            Assert.That(ButterflyNetArt.HandleX(NetShape.Star), Is.EqualTo(0f));
             Assert.That(ButterflyNetArt.HandleTop(NetShape.Star), Is.EqualTo(105f).Within(0.5f), "the notch between its lower points");
+            Assert.That(ButterflyNetArt.HandleX(NetShape.Cross), Is.EqualTo(0f));
+            Assert.That(ButterflyNetArt.HandleX(NetShape.Triangle), Is.EqualTo(0f).Within(0.01f));
+
+            // The corner's upright arm runs from 119.3 left of the centre to 10.7 right of it: the handle stands under its middle.
+            Assert.That(ButterflyNetArt.HandleX(NetShape.Corner), Is.EqualTo(-54.26f).Within(0.05f));
+            Assert.That(ButterflyNetArt.HandleTop(NetShape.Corner), Is.EqualTo(180.74f).Within(0.05f));
+        }
+
+        [Test]
+        public void TheGamesShapes_FollowTheirFormulas()
+        {
+            // The flower: r(θ) = 160 + 28 cos 6θ, a petal's tip at 188 on the right, a notch at 132 straight down.
+            Assert.That(ButterflyNets.Contains(NetShape.Flower, 187.5f, 0f), Is.True);
+            Assert.That(ButterflyNets.Contains(NetShape.Flower, 188.5f, 0f), Is.False);
+            Assert.That(ButterflyNets.Contains(NetShape.Flower, 0f, 131.5f), Is.True, "the notch");
+            Assert.That(ButterflyNets.Contains(NetShape.Flower, 0f, 132.5f), Is.False, "the notch");
+
+            // The heart: about 360 × 330.
+            (float hw, float hh) = ButterflyNets.Extent(NetShape.Heart);
+            Assert.That(hw, Is.EqualTo(180f).Within(2f));
+            Assert.That(hh, Is.EqualTo(165f).Within(2f));
+
+            // The star: its inner notches at radius 105 (at 18° below the right and straight down, between its lower points).
+            Assert.That(ButterflyNets.Contains(NetShape.Star, 0f, 104.5f), Is.True);
+            Assert.That(ButterflyNets.Contains(NetShape.Star, 0f, 105.5f), Is.False);
+            double notch = Math.PI * 18.0 / 180.0;
+            Assert.That(ButterflyNets.Contains(NetShape.Star, (float)(104.5 * Math.Cos(notch)), (float)(104.5 * Math.Sin(notch))), Is.True);
+            Assert.That(ButterflyNets.Contains(NetShape.Star, (float)(105.5 * Math.Cos(notch)), (float)(105.5 * Math.Sin(notch))), Is.False);
+
+            // The corner: its bend at the top left, nothing at the bottom right.
+            Assert.That(ButterflyNets.Contains(NetShape.Corner, -119f, -119f), Is.True);
+            Assert.That(ButterflyNets.Contains(NetShape.Corner, 100f, 100f), Is.False);
+            Assert.That(ButterflyNets.Contains(NetShape.Corner, 170f, -50f), Is.True, "the arm along the top");
+            Assert.That(ButterflyNets.Contains(NetShape.Corner, -50f, 170f), Is.True, "the arm down the left");
         }
 
         [Test]
@@ -181,7 +223,7 @@ namespace Bloomlings.Client.Tests
                     Assert.That(Alpha((p.X + q.X) / 2f, (p.Y + q.Y) / 2f), Is.EqualTo(255), $"{shape}: the hoop over edge {i}");
                 }
 
-                Assert.That(Alpha(0f, ButterflyNetArt.HandleTop(shape)), Is.EqualTo(255), shape + ": the hoop where the handle meets it");
+                Assert.That(Alpha(ButterflyNetArt.HandleX(shape), ButterflyNetArt.HandleTop(shape)), Is.EqualTo(255), shape + ": the hoop where the handle meets it");
                 Assert.That(Alpha(-hw + 0.5f, -hh + 0.5f) == 0 || ButterflyNets.Contains(shape, -hw + 18f, -hh + 18f), Is.True, shape + ": a clear corner");
 
                 int outside = 0, lines = 0, fill = 0;

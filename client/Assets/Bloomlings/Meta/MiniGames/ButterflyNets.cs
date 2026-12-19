@@ -114,15 +114,18 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// interpretation of the nets?"): twelve catching shapes in field units round the throw point (x right, y down, each outline
     /// clockwise and closed), drawn by the game (<c>ButterflyNetArt</c>). The circle and the oval are ellipses (the oval's half
     /// axes his, 219 × 109); the triangle, the square and the diamond keep his corners from <c>shapes.json</c> at his
-    /// <see cref="AimScale"/> about his picture's centre, so they catch exactly as before; the hexagon, the long capsule (the
+    /// scale (0.76) about his picture's centre, so they catch exactly as before; the hexagon, the long capsule (the
     /// addendum's), the corner, the cross, the heart, the star and the flower are the game's. Every net catches between
     /// 55 000 and 95 000 square units (<see cref="Area"/>) and stays within 290 × 260 units of its centre. The queue mixes all
     /// twelve, the generous circle first. Engine-free; <see cref="Contains"/> allocates nothing.
     /// </summary>
     public static class ButterflyNets
     {
-        /// <summary>His nets' picture pixels to field units (his demo's 0.76): the scale his three polygon nets keep.</summary>
-        public const float AimScale = 0.76f;
+        /// <summary>
+        /// His nets' picture pixels to field units (his demo's 0.76): the scale his three polygon nets' corners keep. Private: the
+        /// game's own pictures (<c>ButterflyNetArt</c>) map <c>ButterflyNetArt.Half</c>'s box, never his picture pixels.
+        /// </summary>
+        private const float OwnerPolygonScale = 0.76f;
 
         /// <summary>The fixed queue the nets come in, round and round: all twelve mixed, the generous circle first.</summary>
         public static IReadOnlyList<NetShape> Queue { get; } = Array.AsReadOnly(new[]
@@ -382,7 +385,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             var list = new List<(float X, float Y)>();
             foreach ((float x, float y) in corners)
             {
-                list.Add(((x - (w / 2f)) * AimScale, (y - (h / 2f)) * AimScale));
+                list.Add(((x - (w / 2f)) * OwnerPolygonScale, (y - (h / 2f)) * OwnerPolygonScale));
             }
 
             return list;

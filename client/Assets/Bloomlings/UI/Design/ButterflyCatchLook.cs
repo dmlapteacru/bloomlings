@@ -97,7 +97,7 @@ namespace Bloomlings.Client.UI.Design
 
         public Box StockCount => Bottom(160f, 1575f, 134f, 72f);
 
-        /// <summary>The current net (the owner's <c>_tool</c> picture, glowing while it waits) and the next one with "Next" and "‹".</summary>
+        /// <summary>The current net (<c>ButterflyNetArt</c> on the owner's handle, glowing while it waits) and the next one with "Next" and "‹".</summary>
         public Box Net => Bottom(286f, 1404f, 327f, 327f);
 
         public Box NextLabel => Bottom(688f, 1526f, 120f, 52f);

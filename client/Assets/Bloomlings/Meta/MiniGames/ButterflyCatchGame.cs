@@ -134,8 +134,8 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// Butterfly Catch's rules, variant B, the shaped nets (the owner's V2 demo and README of 2026-12-19; the plan's addendum 02
     /// §3, game 16), engine-free and deterministic. Each meadow lays out its butterflies and bees from its seed
     /// (<see cref="Layout(ButterflyMeadow)"/>); the flight (<c>ButterflyMotion</c>) moves them and tells which are in the
-    /// net at the release. The nets come in the demo's fixed queue (<see cref="ButterflyNets.Queue"/>: no turning, no Catch
-    /// button); a throw (<see cref="Throw(IReadOnlyList{int}, IReadOnlyList{bool})"/>) spends one net from the stock, a release
+    /// net at the release. The nets come in their fixed queue (<see cref="ButterflyNets.Queue"/>: the game's twelve, the circle first;
+    /// no turning, no Catch button); a throw (<see cref="Throw(IReadOnlyList{int}, IReadOnlyList{bool})"/>) spends one net from the stock, a release
     /// outside the field cancels and spends nothing (the page never calls it). The butterflies in the net are caught, two or more
     /// at once giving a group bonus; a bee in the net frees them all (the V2 README), and a bee is never caught. The meadow's last
     /// butterfly caught, the meadow is done and waits for the page's passage (<see cref="NextMeadow"/>): the outcome is fixed

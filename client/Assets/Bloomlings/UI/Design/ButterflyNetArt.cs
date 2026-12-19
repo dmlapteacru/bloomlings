@@ -61,43 +61,78 @@ namespace Bloomlings.Client.UI.Design
             return (hw + Margin, hh + Margin);
         }
 
+        /// <summary>How much hoop the handle needs on each side of it along a flat bottom edge, in field units.</summary>
+        public const float HandleClearance = 40f;
+
         /// <summary>
-        /// Where the handle meets the hoop on the tray's net, in field units below the net's centre: the lowest point where the
-        /// outline crosses the vertical through the centre (the bottom point nearest x = 0, on the hoop's middle line, so the
-        /// handle always meets the tube; the corner's is the bottom of its upright arm, the star's the notch between its lower
-        /// points). The owner's handle stands from there.
+        /// Where the handle stands across the net, in field units right of its centre: 0 (under the centre) unless the outline's
+        /// lowest edge under the centre is a flat edge too short there to hold the handle's foot, as the corner's upright arm,
+        /// whose bottom runs only 10.7 units right of the centre; then the middle of that edge, so the handle stands under the
+        /// arm with hoop to both sides (the corner's −54.3). The tray stands the owner's handle at (<see cref="HandleX"/>,
+        /// <see cref="HandleTop"/>).
         /// </summary>
-        public static float HandleTop(NetShape shape)
+        public static float HandleX(NetShape shape) => Handle(shape).X;
+
+        /// <summary>
+        /// Where the handle meets the hoop on the tray's net, in field units below the net's centre: the lowest point of the
+        /// outline on the vertical through <see cref="HandleX"/> (on the hoop's middle line, so the handle always meets the tube;
+        /// the corner's is the bottom of its upright arm, the star's the notch between its lower points). The owner's handle
+        /// stands from there.
+        /// </summary>
+        public static float HandleTop(NetShape shape) => Handle(shape).Y;
+
+        private static (float X, float Y) Handle(NetShape shape)
         {
             IReadOnlyList<(float X, float Y)> o = ButterflyNets.Outline(shape);
+            (float Y, int Edge) low = Lowest(o, 0f);
+            if (low.Edge < 0)
+            {
+                // No crossing (never for the game's nets, whose centre is inside): the lowest point nearest the middle.
+                (float X, float Y) best = o[0];
+                foreach ((float x, float y) in o)
+                {
+                    if (Math.Abs(x) < Math.Abs(best.X) - 1f || (Math.Abs(Math.Abs(x) - Math.Abs(best.X)) <= 1f && y > best.Y))
+                    {
+                        best = (x, y);
+                    }
+                }
+
+                return best;
+            }
+
+            (float ax, float ay) = o[(low.Edge + o.Count - 1) % o.Count];
+            (float bx, float by) = o[low.Edge];
+            float left = Math.Min(ax, bx), right = Math.Max(ax, bx);
+            bool flat = Math.Abs(by - ay) < 0.5f && right - left >= 2f * HandleClearance;
+            if (flat && (0f - left < HandleClearance || right - 0f < HandleClearance))
+            {
+                return ((left + right) / 2f, Math.Max(ay, by));
+            }
+
+            return (0f, low.Y);
+        }
+
+        /// <summary>The lowest point where the outline crosses the vertical at <paramref name="x"/>, and the edge (its end's index).</summary>
+        private static (float Y, int Edge) Lowest(IReadOnlyList<(float X, float Y)> o, float x)
+        {
             float low = float.MinValue;
+            int edge = -1;
             for (int i = 0, j = o.Count - 1; i < o.Count; j = i++)
             {
                 (float ax, float ay) = o[j];
                 (float bx, float by) = o[i];
-                if ((ax <= 0f && bx >= 0f) || (bx <= 0f && ax >= 0f))
+                if ((ax <= x && bx >= x) || (bx <= x && ax >= x))
                 {
-                    float y = Math.Abs(bx - ax) < 1e-6f ? Math.Max(ay, by) : ay + ((by - ay) * (0f - ax) / (bx - ax));
-                    low = Math.Max(low, y);
+                    float y = Math.Abs(bx - ax) < 1e-6f ? Math.Max(ay, by) : ay + ((by - ay) * (x - ax) / (bx - ax));
+                    if (y > low)
+                    {
+                        low = y;
+                        edge = i;
+                    }
                 }
             }
 
-            if (low > float.MinValue)
-            {
-                return low;
-            }
-
-            // No crossing (never for the game's nets, whose centre is inside): the lowest point nearest the middle.
-            (float X, float Y) best = o[0];
-            foreach ((float x, float y) in o)
-            {
-                if (Math.Abs(x) < Math.Abs(best.X) - 1f || (Math.Abs(Math.Abs(x) - Math.Abs(best.X)) <= 1f && y > best.Y))
-                {
-                    best = (x, y);
-                }
-            }
-
-            return best.Y;
+            return (low, edge);
         }
 
         /// <summary>
