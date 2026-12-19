@@ -353,13 +353,27 @@ namespace Bloomlings.Client.UI.Design
         public static float MockScale(ReferenceHomeRegions r, int rows)
         {
             float s = Tune.Size / SizeShare;
+            rows = Math.Min(rows, MockFit(r));
             if (rows > 0)
             {
                 float room = r.Play.Top - MockFirst(r) - (r.W * 0.02f);
                 s = Math.Min(s, room / (rows * r.W * MockPitchShare));
             }
 
-            return Math.Max(0.5f, s);
+            return Math.Max(MockLeast, s);
+        }
+
+        /// <summary>The smallest the mockup bubbles shrink to (half their size): below it a bubble's touch box would no longer fit its pitch.</summary>
+        public const float MockLeast = 0.5f;
+
+        /// <summary>
+        /// How many bubbles a column holds above Play at the smallest size (<see cref="MockLeast"/>); a longer column goes on in a
+        /// second column inside it (the mini-games of 2026-12-19 made seven a side, more than a 16:9 phone holds in one).
+        /// </summary>
+        public static int MockFit(ReferenceHomeRegions r)
+        {
+            float room = r.Play.Top - MockFirst(r) - (r.W * 0.02f);
+            return Math.Max(1, (int)Math.Floor(room / (r.W * MockPitchShare * MockLeast)));
         }
 
         /// <summary>Mockup bubble <paramref name="index"/> of a column: its whole touch box (the disc, the label and a timer's pill under it).</summary>
@@ -369,6 +383,14 @@ namespace Bloomlings.Client.UI.Design
             float pitch = r.W * MockPitchShare * s;
             float width = r.W * MockLabelWidthShare * s;
             float cx = right ? r.Safe.Right - (r.W * MockColumnShare) : r.Safe.Left + (r.W * MockColumnShare);
+            int fit = MockFit(r);
+            if (index >= fit)
+            {
+                // Past what the column holds: on in a second column inside it, from the top.
+                cx += (right ? -1f : 1f) * width * 1.32f;
+                index -= fit;
+            }
+
             float top = MockFirst(r) + (index * pitch);
             return new Box(cx - (width / 2f), top, cx + (width / 2f), top + (pitch * 0.95f));
         }
