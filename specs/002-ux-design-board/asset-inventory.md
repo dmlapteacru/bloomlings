@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 165 | 204 | 369 |
+| UI kit | 165 | 205 | 370 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **340** | **249** | **589** |
+| **All** | **340** | **250** | **590** |
 
 ## Brand
 
@@ -398,8 +398,9 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.butterfly.insect` | Butterfly Catch's butterflies (`Decor/butterfly-<colour>-left.png`, `-right.png` and the shared `butterfly-body.png`, his six colours; the whole `butterfly-<colour>.png` as an icon) from their flight's pose: the wings narrowed round the hinge by their own widths (the inner one narrower on a turn, open while gliding), the body over them, turned round the logical centre by the heading, at the altitude's scale | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 680, 681 | Butterfly Catch (the owner's demo of 2026-12-19) | flapping; turning; gliding; hovering; caught | Small | no | Later | the whole butterfly, else a coloured disc |
 | `ui.minigame.butterfly.bee` | Butterfly Catch's bees (`Decor/butterfly-bee-calm-body.png`, `-angry-body.png` and two `butterfly-bee-wing.png` swinging +-17 deg at 9 Hz behind the body from its hinge; the whole calm and angry bees as stand-ins), mirrored while flying left, angry for 1.4 s once netted | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 681 | Butterfly Catch (the owner's demo of 2026-12-19) | calm; angry | Small | no | Later | the whole bee |
 | `ui.minigame.butterfly.shadow` | Butterfly Catch's soft shadows on the meadow (`minigame.butterfly.shadow`): under each insect, lower and fainter the higher it flies, and under a thrown net, further and fainter the higher it is | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 681 | Butterfly Catch (the owner's demo of 2026-12-19) | by altitude | Small | no | Later | drawn (`UiRaster.RoundShadow` in a colour) |
-| `ui.minigame.butterfly.net` | Butterfly Catch's nets, the game's own twelve since the owner's word of 2026-12-19 (`ButterflyNetArt`: circle, oval, triangle, square, diamond, hexagon, capsule, corner, cross, heart, star and flower, each a glossy tube in its colour `minigame.butterfly.net.<shape>` round a white mesh, seen from straight above, in a mixed queue), standing on the owner's handle on the tray (`Decor/butterfly-net-handle.png`): the current one breathing and glowing on the tray, the next one beside it, a thrown one flying from the tray to its point, snapping shut and fading | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 681, 682 | Butterfly Catch (the owner's demo of 2026-12-19) | waiting; aimed; thrown | Medium | no | Later | the net's outline in its colour |
+| `ui.minigame.butterfly.net` | Butterfly Catch's nets, the game's own twelve since the owner's word of 2026-12-19 (`ButterflyNetArt`: circle, oval, triangle, square, diamond, hexagon, capsule, corner, cross, heart, star and flower, each a glossy tube in its colour `minigame.butterfly.net.<shape>` round a white mesh, seen from straight above, in a mixed queue), standing on the owner's handle on the tray (`Decor/butterfly-net-handle.png`): the current one breathing and glowing on the tray, the next one beside it, a thrown one flying from the tray to its point, then on a catch or on nothing swelling a little and squeezing with a twist down to almost nothing, fading as it goes | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 681, 682 | Butterfly Catch (the owner's demo of 2026-12-19) | waiting; aimed; thrown | Medium | no | Later | the net's outline in its colour |
 | `ui.minigame.butterfly.glow` | Butterfly Catch's mint glows (`minigame.butterfly.net_glow`, his demo's #83FFBC): round the current net on the tray while it waits, and at the bar's head as a caught butterfly reaches it | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 681 | Butterfly Catch (the owner's demo of 2026-12-19) | waiting | Medium | no | Later | drawn |
+| `ui.minigame.butterfly.pop` | Butterfly Catch's pop where a catch's net squeezed shut to a dot (the owner's word of 2026-12-19: "squeeze the net harder, almost to 0, and then they fly to the progress"): a mint flash (`minigame.butterfly.net_glow`) swelling and fading and a ring of the profile frames' four-pointed sparkles flying out, 0.5 s, the butterflies bursting out of it to the bar | 674, 681 | Butterfly Catch (the owner's demo of 2026-12-19) | popping | Medium | no | Later | drawn |
 | `ui.minigame.butterfly.caption` | Butterfly Catch's throw caption over its net: the group bonus ("+10 bonus!") as the net shuts, or the bee's warning in red as its net bursts, popping, rising and fading over 1.1 s | 674, 675 | Butterfly Catch (the owner's demo of 2026-12-19) | bonus; bee | Medium | no | Later | drawn letters |
 | `ui.minigame.butterfly.header` | Butterfly Catch's header plank (`Decor/butterfly-header.png`) with the title in gold letters over it | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 681 | Butterfly Catch (the owner's demo of 2026-12-19) | idle | Large | no | Later | the wooden sign |
 | `ui.minigame.butterfly.button` | Butterfly Catch's back (`Decor/butterfly-back.png`, closes the page) and (i) (`butterfly-info.png`, the explainer) | 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 681 | Butterfly Catch (the owner's demo of 2026-12-19) | idle | Small | no | Later | the round close |
