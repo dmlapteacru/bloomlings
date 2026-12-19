@@ -144,7 +144,7 @@ namespace Bloomlings.Playtest
                 string path = Path.Combine(folder, name + ".m4a");
                 if (!s_copied.Contains(name) || !File.Exists(path))
                 {
-                    using Stream? source = PlaytestFiles.Open("audio/" + name + ".m4a");
+                    using System.IO.Stream? source = PlaytestFiles.Open("audio/" + name + ".m4a");
                     if (source == null)
                     {
                         return;
