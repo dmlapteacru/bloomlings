@@ -776,6 +776,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private void Take(Flier f, ButterflyState state, float netX, float netY)
         {
             ButterflyPose p = _poses[f.Id];
+            f.HeldFrom = f.State;
             f.State = state;
             f.CatchStart = Now;
             f.FromX = p.X;
@@ -811,11 +812,16 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
         }
 
-        /// <summary>A held flier flies again from (<paramref name="x"/>, <paramref name="y"/>) on its kept heading, slowly at first.</summary>
+        /// <summary>
+        /// A held flier flies again from (<paramref name="x"/>, <paramref name="y"/>) on its kept heading, slowly at first: entering
+        /// again when it was entering before its net or is held outside the flight rectangle (a net by the field's side), so its
+        /// next leg brings it in and its end makes it a flier of the meadow (<see cref="EndLeg"/>), as for an entering insect
+        /// startled before.
+        /// </summary>
         private void Unhold(Flier f, double x, double y)
         {
             ButterflyFlightSettings s = Settings;
-            f.State = ButterflyState.Flying;
+            f.State = f.HeldFrom == ButterflyState.Entering || !InFlight(x, y) ? ButterflyState.Entering : ButterflyState.Flying;
             f.X = x;
             f.Y = y;
             f.Angle = f.HeadAngle;
@@ -829,19 +835,16 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Where a held flier stands <paramref name="t"/> seconds after its net's throw: pulled toward the net's centre as the net
-        /// closes part way, and eased over the hold into the flight rectangle (kept <c>StartInset</c> inside), so it bursts free
-        /// where a route can start, never with a jump.
+        /// Where a held flier stands <paramref name="t"/> seconds after its net's throw: exactly the contract's place, pulled toward
+        /// the net's centre as the net closes part way (<see cref="ButterflyNetThrow.InNet"/> of <see cref="NetThrowKind.Freed"/>),
+        /// so it never slides out from under its mesh; one held outside the flight rectangle comes back in by entering again
+        /// (<see cref="Unhold"/>).
         /// </summary>
         private static void HeldAt(Flier f, double t, out double x, out double y)
         {
             double share = ButterflyNetThrow.InNet(NetThrowKind.Freed, (float)t);
-            double rx = f.NetX + ((f.FromX - f.NetX) * share), ry = f.NetY + ((f.FromY - f.NetY) * share);
-            double cx = Clamp(rx, ButterflyField.FlightLeft + StartInset, ButterflyField.FlightRight - StartInset);
-            double cy = Clamp(ry, ButterflyField.FlightTop + StartInset, ButterflyField.FlightBottom - StartInset);
-            double k = Smooth(Clamp(t / ButterflyNetThrow.BurstAt, 0, 1));
-            x = Lerp(rx, cx, k);
-            y = Lerp(ry, cy, k);
+            x = f.NetX + ((f.FromX - f.NetX) * share);
+            y = f.NetY + ((f.FromY - f.NetY) * share);
         }
 
         /// <summary>A flee away from (<paramref name="fromX"/>, <paramref name="fromY"/>): fast, at the fast rhythm, for a while.</summary>
@@ -2134,6 +2137,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             public uint RouteRng;
             public uint RhythmRng;
             public ButterflyState State;
+
+            /// <summary>The state a net took the flier over from (<see cref="Take"/>): an entering one enters again when let go.</summary>
+            public ButterflyState HeldFrom;
 
             public double P0x, P0y, P1x, P1y, P2x, P2y, P3x, P3y, Ex, Ey;
             public double Length, Along;

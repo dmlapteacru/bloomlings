@@ -932,6 +932,136 @@ namespace Bloomlings.Client.Tests
             }
         }
 
+        // An insect under a bee's net by the field's side: (a) one still entering, inside the field but outside the flight
+        // rectangle, the net 30 units toward the meadow; (b) one flying within 20 units of the rectangle's side, the net at the
+        // field's side, so its held place at the burst lies outside the rectangle. Held exactly at the contract's place (never
+        // eased in from under its mesh), then free and back in the meadow; also startled while still held.
+        [TestCase(false, false, false)]
+        [TestCase(false, true, false)]
+        [TestCase(false, false, true)]
+        [TestCase(true, false, false)]
+        [TestCase(true, true, false)]
+        [TestCase(true, false, true)]
+        public void AnInsectFreedByTheFieldsSide_IsHeldAtTheContractsPlace_ThenComesBackIntoTheMeadow(bool edge, bool bee, bool startle)
+        {
+            // A hover by the edge stops 8 units in, so a flier soon comes within 20 units of a side.
+            var motion = new ButterflyMotion(Meadow(15), edge ? new ButterflyFlightSettings { HoverInset = 8 } : null, enter: !edge);
+            int id = -1;
+            ButterflyPose from = default;
+            for (int frame = 0; frame < 180 * 60 && id < 0; frame++)
+            {
+                motion.Update(Frame);
+                for (int i = 0; i < motion.Insects.Count && id < 0; i++)
+                {
+                    ButterflyPose p = motion.Pose(i);
+                    bool wanted = edge
+                        ? p.State == ButterflyState.Flying && p.Y > ButterflyField.FlightTop + 60 && p.Y < ButterflyField.FlightBottom - 60
+                            && (p.X - ButterflyField.FlightLeft < 20 || ButterflyField.FlightRight - p.X < 20)
+                        : p.State == ButterflyState.Entering && p.X >= 0 && p.X <= ButterflyField.Width
+                            && (p.X < ButterflyField.FlightLeft - 30 || p.X > ButterflyField.FlightRight + 30);
+                    if (wanted && motion.Insects[i].Bee == bee)
+                    {
+                        id = i;
+                        from = p;
+                    }
+                }
+            }
+
+            Assert.That(id, Is.GreaterThanOrEqualTo(0), "an insect by the side");
+            bool left = from.X < ButterflyField.Width / 2;
+            float netX = edge ? (left ? 0f : ButterflyField.Width) : from.X + (left ? 30f : -30f), netY = from.Y;
+            Assert.That(ButterflyField.InThrowArea(netX, netY), Is.True, "a net the player can throw");
+            var hits = new List<int>(16);
+            if (!edge)
+            {
+                Assert.That(motion.Contains(NetShape.Circle, netX, netY, hits), Is.GreaterThan(0));
+                Assert.That(hits, Does.Contain(id), "the net does hit it");
+            }
+
+            motion.Free(id, netX, netY);
+            ButterflyPose last = motion.Pose(id);
+            Assert.That((last.X, last.Y, last.State), Is.EqualTo((from.X, from.Y, ButterflyState.Held)));
+            double t = 0;
+            float stopAt = startle ? ButterflyNetThrow.BurstAt - 0.1f : ButterflyNetThrow.BurstAt;
+            while (t + Frame < stopAt - 1e-4)
+            {
+                motion.Update(Frame);
+                t += Frame;
+                ButterflyPose p = motion.Pose(id);
+                Assert.That(p.State, Is.EqualTo(ButterflyState.Held), "held at " + t);
+                Assert.That(p.InNet, Is.True);
+                double share = ButterflyNetThrow.InNet(NetThrowKind.Freed, (float)t);
+                Assert.That(p.X, Is.EqualTo(netX + ((from.X - netX) * share)).Within(0.05), "held at the contract's place at " + t);
+                Assert.That(p.Y, Is.EqualTo(netY + ((from.Y - netY) * share)).Within(0.05));
+                motion.Contains(NetShape.Circle, p.X, p.Y, hits);
+                Assert.That(hits, Does.Not.Contain(id), "never hit while held");
+                last = p;
+            }
+
+            if (!startle)
+            {
+                double atBurst = netX + ((from.X - netX) * ButterflyNetThrow.InNet(NetThrowKind.Freed, ButterflyNetThrow.BurstAt));
+                Assert.That(atBurst < ButterflyField.FlightLeft || atBurst > ButterflyField.FlightRight, Is.True, "held outside the flight rectangle at the burst");
+            }
+            else
+            {
+                motion.Startle(id, netX, netY);
+                ButterflyPose s = motion.Pose(id);
+                Assert.That((s.State, s.InNet), Is.EqualTo((InFlight(s, 0) ? ButterflyState.Flying : ButterflyState.Entering, false)), "out of its net at once");
+                Assert.That(Math.Sqrt(Math.Pow(s.X - last.X, 2) + Math.Pow(s.Y - last.Y, 2)), Is.LessThan(0.5), "from where it was held");
+                Assert.That(s.Leg, Is.EqualTo(ButterflyLeg.Flee));
+                last = s;
+            }
+
+            double heldDistance = Math.Sqrt(Math.Pow(last.X - netX, 2) + Math.Pow(last.Y - netY, 2)), farthest = 0;
+            bool free = false, backIn = false;
+            for (int frame = 0; frame < 6 * 60; frame++)
+            {
+                motion.Update(Frame);
+                t += Frame;
+                ButterflyPose p = motion.Pose(id);
+                if (p.State == ButterflyState.Held)
+                {
+                    Assert.That(t, Is.LessThan(ButterflyNetThrow.BurstAt + Frame), "bursts on time");
+                    Assert.That(startle, Is.False, "startled out of its net at once");
+                    last = p;
+                    continue;
+                }
+
+                if (!free)
+                {
+                    free = true;
+                    Assert.That(p.InNet, Is.False);
+                    Assert.That(Math.Sqrt(Math.Pow(p.X - last.X, 2) + Math.Pow(p.Y - last.Y, 2)), Is.LessThan(8), "no jump out of the net");
+                }
+
+                Assert.That(p.State, Is.EqualTo(ButterflyState.Entering).Or.EqualTo(ButterflyState.Flying), "free at " + t);
+                if (p.State == ButterflyState.Flying)
+                {
+                    Assert.That(InFlight(p, 1), Is.True, "a flier of the meadow flies in the flight rectangle (" + p.X + ", " + p.Y + ")");
+                    backIn = true;
+                }
+
+                if (bee && !startle && t < ButterflyNetThrow.BurstAt + motion.Settings.BeeAngrySeconds - 0.05)
+                {
+                    Assert.That(p.Angry, Is.True, "flying on angry");
+                }
+
+                farthest = Math.Max(farthest, Math.Sqrt(Math.Pow(p.X - netX, 2) + Math.Pow(p.Y - netY, 2)));
+            }
+
+            ButterflyPose after = motion.Pose(id);
+            Assert.That(free && backIn, Is.True, "free and back in the meadow");
+            Assert.That(after.State, Is.EqualTo(ButterflyState.Flying));
+            Assert.That(motion.AnyHeld, Is.False);
+            Assert.That(motion.Contains(NetShape.Circle, after.X, after.Y, hits), Is.GreaterThan(0));
+            Assert.That(hits, Does.Contain(id), "a net can catch it again");
+            if (!bee)
+            {
+                Assert.That(farthest, Is.GreaterThan(heldDistance + 80), "a butterfly flees away from the net");
+            }
+        }
+
         [Test]
         public void APause_FreezesCapturesAndFrees_AndThirtyAndSixtyFramesAgree()
         {
