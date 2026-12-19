@@ -107,7 +107,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public static float EndAt(NetThrowKind kind, int caught) => kind switch
         {
-            NetThrowKind.Caught => Math.Max(ClosedAt + PopSeconds, LeaveAt(Math.Max(1, caught) - 1)),
+            NetThrowKind.Caught => Math.Max(ClosedAt + PopSeconds, LeaveAt(Math.Max(1, caught) - 1) + 0.1f),
             NetThrowKind.Freed => BurstAt + BurstSeconds,
             _ => ClosedAt,
         };

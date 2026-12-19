@@ -34,6 +34,7 @@ namespace Bloomlings.Client.Tests
 
             Assert.That(ButterflyNetThrow.NetAlpha(NetThrowKind.Caught, 3, ButterflyNetThrow.ClosedAt), Is.EqualTo(0f).Within(1e-5f), "squeezed to nothing once shut");
             Assert.That(ButterflyNetThrow.EndAt(NetThrowKind.Caught, 1), Is.GreaterThanOrEqualTo(ButterflyNetThrow.ClosedAt + ButterflyNetThrow.PopSeconds), "a catch's shot lasts through its pop");
+            Assert.That(ButterflyNetThrow.EndAt(NetThrowKind.Caught, 8), Is.GreaterThan(ButterflyNetThrow.LeaveAt(7) + 0.05f), "and a little past its last butterfly leaving, whatever the catch");
             Assert.That(ButterflyNetThrow.Pop(ButterflyNetThrow.ClosedAt - 0.01f), Is.EqualTo(-1f), "no pop before the net is shut");
             Assert.That(ButterflyNetThrow.Pop(ButterflyNetThrow.ClosedAt), Is.EqualTo(0f).Within(1e-5f));
             Assert.That(ButterflyNetThrow.Pop(ButterflyNetThrow.ClosedAt + ButterflyNetThrow.PopSeconds), Is.EqualTo(-1f));

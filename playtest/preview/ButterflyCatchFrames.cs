@@ -116,7 +116,7 @@ namespace Bloomlings.Playtest.Preview
                 ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies == 2 && bees == 0, 90f));
                 Expect(s.Outcome.Result == ButterflyThrowResult.Caught && s.Outcome.Caught == 2 && s.Outcome.Bonus == ButterflyCatchGame.BonusPerExtra, "a pair with its bonus");
                 Expect(s.Game.BonusCoins == s.Outcome.Bonus, "the bonus kept (shown, not credited)");
-                RunShot(app, p, s, ButterflyNetThrow.LeaveAt(1) + (ButterflyNetThrow.FlySeconds * 0.45f));
+                RunShot(app, p, s, ButterflyNetThrow.LeaveAt(1) + 0.12f);
                 Expect(s.LastShot!.Ids.Take(s.LastShot.Count).All(id => s.Motion.Pose(id).State == ButterflyState.Caught && !s.Motion.Pose(id).InNet), "both on their way to the bar");
                 Expect(Shows(p, PlaytestText.F("minigame.butterfly.bonus", s.Outcome.Bonus)), "+10 bonus!");
             });
