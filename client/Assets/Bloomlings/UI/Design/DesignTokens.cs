@@ -208,6 +208,29 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba ButterflyNetFlower = Rgba.FromHex("#C77DFF");
 
             /// <summary>
+            /// Flower Pop (the owner's Flower_Pop.zip of 2026-12-19): the pond's stand-in while his picture loads, the title's
+            /// cream and its brown outline (his demo's #fff6d3 and #742e19), the plaques' plum letters (his #4b2135) and the cut
+            /// between the stage and the count (#ce8548), the numbers on the cores (#4d1f21 in #ffe690), the sakura wave's foam
+            /// from its leading edge to its tail (his #96fff8, #6affed, #fefedf, #42e4da), the pads' and the flowers' soft
+            /// shadows (his #0a092e), the drop's ripple, and the end's veil.
+            /// </summary>
+            public static readonly Rgba FlowerPopWater = Rgba.FromHex("#0E6A6E");
+            public static readonly Rgba FlowerPopWaterDeep = Rgba.FromHex("#063239");
+            public static readonly Rgba FlowerPopTitle = Rgba.FromHex("#FFF6D3");
+            public static readonly Rgba FlowerPopOutline = Rgba.FromHex("#742E19");
+            public static readonly Rgba FlowerPopInk = Rgba.FromHex("#4B2135");
+            public static readonly Rgba FlowerPopCut = Rgba.FromHex("#CE8548");
+            public static readonly Rgba FlowerPopDigit = Rgba.FromHex("#4D1F21");
+            public static readonly Rgba FlowerPopDigitOutline = Rgba.FromHex("#FFE690");
+            public static readonly Rgba FlowerPopFoamEdge = Rgba.FromHex("#96FFF8");
+            public static readonly Rgba FlowerPopFoam = Rgba.FromHex("#6AFFED");
+            public static readonly Rgba FlowerPopFoamCrest = Rgba.FromHex("#FEFEDF");
+            public static readonly Rgba FlowerPopFoamTail = Rgba.FromHex("#42E4DA");
+            public static readonly Rgba FlowerPopShadow = Rgba.FromHex("#0A092E");
+            public static readonly Rgba FlowerPopRipple = Rgba.FromHex("#D8FFF6");
+            public static readonly Rgba FlowerPopVeil = Rgba.FromHex("#021122");
+
+            /// <summary>
             /// Home's team and its editor, "My Glade" (the owner's mockup of 2026-12-17): each hero's colour and its pale end (the
             /// badge's face), a badge's rim (gold when selected, tan else) and its ring, the grey face of a hero off Home, the badge
             /// row's blue glass, the hint's and the toast's dark pills, the title's blue outline, the panel's orange rim, its cream
@@ -879,6 +902,21 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.butterfly.net.heart"] = ButterflyNetHeart,
                 ["minigame.butterfly.net.star"] = ButterflyNetStar,
                 ["minigame.butterfly.net.flower"] = ButterflyNetFlower,
+                ["minigame.flowerpop.water"] = FlowerPopWater,
+                ["minigame.flowerpop.water_deep"] = FlowerPopWaterDeep,
+                ["minigame.flowerpop.title"] = FlowerPopTitle,
+                ["minigame.flowerpop.outline"] = FlowerPopOutline,
+                ["minigame.flowerpop.ink"] = FlowerPopInk,
+                ["minigame.flowerpop.cut"] = FlowerPopCut,
+                ["minigame.flowerpop.digit"] = FlowerPopDigit,
+                ["minigame.flowerpop.digit_outline"] = FlowerPopDigitOutline,
+                ["minigame.flowerpop.foam_edge"] = FlowerPopFoamEdge,
+                ["minigame.flowerpop.foam"] = FlowerPopFoam,
+                ["minigame.flowerpop.foam_crest"] = FlowerPopFoamCrest,
+                ["minigame.flowerpop.foam_tail"] = FlowerPopFoamTail,
+                ["minigame.flowerpop.shadow"] = FlowerPopShadow,
+                ["minigame.flowerpop.ripple"] = FlowerPopRipple,
+                ["minigame.flowerpop.veil"] = FlowerPopVeil,
                 ["ui.team.sprig"] = TeamSprig,
                 ["ui.team.sprig_pale"] = TeamSprigPale,
                 ["ui.team.bloom"] = TeamBloom,

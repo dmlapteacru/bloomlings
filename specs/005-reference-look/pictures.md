@@ -441,6 +441,29 @@ night's two tokens stand in for the field.
 | Q8 | `butterfly-pill.png`, `butterfly-stock.png`, `butterfly-tray.png` | 1193 × 197, 364 × 270, 1230 × 270 | the goal's plaque, the nets left, the tray under the nets | `ui.minigame.butterfly.pill`, `.stock`, `.tray` |
 | Q9 | `bubble-butterfly.png` | 512 × 512 | two butterflies over a net: Home's Butterfly bubble | `ui.home.bubble.butterfly` |
 
+## R. Flower Pop (the owner's pack of 2026-12-19)
+
+Flower Pop's page (catalogue game 10; the owner's Flower_Pop.zip with his Flower_Pop.md, configs, logic.js and compose.js), in the
+Decor folder `client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.FlowerPop*`; the kit's `FlowerPopLook`
+lays the page out, the playtest's `FlowerPopScreen` draws it). The originals stay in `tools/flower-pop/source/` and the zip
+(source data, never APK assets); `python3 -I tools/flower-pop/prepare_flowerpop.py <his FlowerPop folder> <boards.json>` copies
+them and composes the flowers (record `client/Assets/Bloomlings/Art/Decor/SOURCE.md`, notices `client/THIRD_PARTY_NOTICES.md`).
+His back and info are not shipped: the game's own (i) and red round close stand in their places (his word of 2026-12-19). A
+missing picture is left out; the water's two tokens stand in for the pond.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| R1 | `flowerpop-pond.jpg` | 933 × 1686, JPEG | the pond under sakura with the bridge and lanterns: the page's ground | `ui.minigame.flowerpop.ground` |
+| R2 | `flowerpop-flower-<letter>.png` (8) | 512 × 512 each | the eight flower types composed from his blade, slim blade, shine and core by his compose.js | `ui.minigame.flowerpop.flower` |
+| R3 | `flowerpop-pad.png` | 438 × 437 | a lily pad, a cell of the pond | `ui.minigame.flowerpop.pad` |
+| R4 | `flowerpop-ring.png`, `flowerpop-arrow.png` | 512 × 512, 128 × 100 | the chosen flower's ring and its rays' arrows | `ui.minigame.flowerpop.select` |
+| R5 | `flowerpop-drop.png`, `flowerpop-petal.png` | 178 × 240, 238 × 208 | the water's drop; the rays', the bursts' and the wave's petals | `ui.minigame.flowerpop.drop`, `.petal` |
+| R6 | `flowerpop-can.png`, `flowerpop-pill.png` | 436 × 264, 1147 × 208 | the watering can; the plaques | `ui.minigame.flowerpop.can`, `.pill` |
+| R7 | `flowerpop-title.png`, `flowerpop-track.png`, `flowerpop-fill.png` | 731 × 242, 640 × 66 each | the title's plank, the bar's groove and fill | `ui.minigame.flowerpop.title`, `.bar` |
+| R8 | `flowerpop-chest.png`, `flowerpop-royal.png` | 260 × 211, 349 × 295 | a stage's chest and the royal one | `ui.minigame.flowerpop.chest` |
+| R9 | `flowerpop-koi-a.png`, `flowerpop-koi-b.png` | 162 × 298, 162 × 295 | the two koi under the pads | `ui.minigame.flowerpop.koi` |
+| R10 | `bubble-flowerpop.png` | 512 × 512 | flowers on a pad by a can: Home's Flower Pop bubble | `ui.home.bubble.flowerpop` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

@@ -821,3 +821,19 @@ minigame.butterfly.explain.goal,"Catch every *butterfly*|of the meadow"
 minigame.butterfly.explain.throw,"*Tap* to throw a net:|it snaps shut on the catch"
 minigame.butterfly.explain.nets,"A throw costs a *net*;|the next one waits here"
 minigame.butterfly.explain.bee,"A bee in the net frees|the whole catch!"
+minigame.flowerpop.title,Flower Pop
+minigame.flowerpop.bubble,Flowers
+minigame.flowerpop.stage,Stage {0}/{1}
+minigame.flowerpop.count,{0}
+minigame.flowerpop.cans,×{0}
+minigame.flowerpop.next,Stage {0}
+minigame.flowerpop.coins,{0}
+minigame.flowerpop.out,Out of water!
+minigame.flowerpop.out_hint,Win levels to fill the can
+minigame.flowerpop.empty,Tap the can for 10 more (test)
+minigame.flowerpop.done,The pond is in bloom!
+minigame.flowerpop.again,Play again
+minigame.flowerpop.explain.bar,"Clear every pond|to reach the ^chests^"
+minigame.flowerpop.explain.pick,"*Tap* a flower to see its rays,|tap it *again* to water it"
+minigame.flowerpop.explain.reach,"The *number* is how far its rays fly:|they set off every flower they meet"
+minigame.flowerpop.explain.can,"One *can* waters the whole chain;|win levels for more"

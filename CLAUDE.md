@@ -975,6 +975,36 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `--butterfly-motion` (a play's video), `--butterfly-bench` (the A+ flight against his demo's periodic loop with fifteen
   insects at 60 and 30 fps: time and bytes a frame, no picture made a frame, 30 against 60 fps with a pause). Unity is not
   ported.
+- Flower Pop, a mini-game (the owner's Flower_Pop.zip of 2026-12-19, "Bloomlings · Flower Pop · Японский пруд": his Flower_Pop.md,
+  art, configs, logic.js, compose.js, test.js and his HTML demo; catalogue game 10; his word "use our navigation buttons from the
+  game"): Home's Flowers bubble at the left under Butterfly Catch (`ui.home.bubble.flowerpop`, his `Decor/bubble-flowerpop.png`)
+  opens `FlowerPopScreen` (`Overlay.MiniGameFlowerPop`). The rules are the engine-free `Meta/MiniGames/FlowerPopGame.cs`
+  (`FlowerPopGameTests`, his test.js's cases): five by five pads, a flower his code (a type's letter and its reach 1–3, "." an
+  empty pad), each type a byte mask of its rays (bit d for direction d, 0 up and clockwise by 45°; duplicates, an empty mask and
+  directions outside 0–7 refused), his `plan` ported as `FlowerPopRules.Plan` (the water lands at 320 ms, a hit flower pops in
+  170 ms and its rays leave 95 ms later, 120 ms a cell, through empty pads and flowers to their reach or the edge, a flower met
+  popping with its own mask and number, hits taken by (time, cell), a popped one passed over); the first tap on a flower chooses
+  it (free), the second waters it for one can, the whole chain for that can; six stages (`FlowerPopData`, written with his
+  types and timing by `tools/flower-pop/prepare_flowerpop.py`: his play board, his mix and four more drawn by his rules in
+  `tools/flower-pop/boards.py`, each cleared in no fewer than 3–5 waterings, no first tap clearing one), a chest at stages 2
+  and 4 and the royal one at 6 (test data: coins and boosters, credited once under its key through `EventRewards` before the
+  wave shows it), five cans to start, a win's tokens giving cans (`MiniGameToken.Can`, the ninth), the empty can's tap giving ten
+  (the prototype's test); the state written to `flower-pop.txt` in the data folder before a watering's show (with a `.bak`, as
+  Rooftop Romance's), a restart showing the saved pond. The flowers are his parts composed by his compose.js's steps (blades
+  turned d × 45°, slim ones for more than four rays, the colour multiplied in, the shine, the core with its shadow) into
+  `Decor/flowerpop-flower-<letter>.png`, the number drawn by the game; his back and info are kept in `tools/flower-pop/source/`,
+  the game's (i) and red round close in their places. The page (the kit's `FlowerPopLook`, `FlowerPopRegions`: his 900 × 1800
+  units scaled evenly, the top hanging from the safe area, the can on its bottom, the pond between): his pond covering the
+  screen, his title plank, his bar with the chests (his places at 303 and 488, the royal at 704) filling as stages clear
+  (`ProgressMotion`), his plaque "Stage n/6 | flower | left", his pads with soft shadows and his two koi gliding under them, the
+  chosen flower swelling in his breathing ring with his arrows along its rays, his can tipping as it waters; his drop arcs from
+  the spout (320 ms, 270 units up), a hit flower swells and is gone with a ripple and a burst of his petals, his petals fly along
+  the rays cell by cell, the count follows the pops; a cleared pond brings the sakura wave 0.42 s after the last ray (2.1 s from
+  the top down, slowing in the pond's middle: turquoise foam on a rippling line, his petals along it, his plaque with the chest
+  just won and its reward or the next stage and its chest; the next pond's buds opening row by row behind it, the top's plaque
+  turning at the wave's middle; no Next button); out of water his plaque in the middle; the last stage's wave stops in the
+  middle for the end (the royal chest with its reward, Play again); its (i) the explainer. `FlowerPopLookTests`; preview frames
+  690–699, `--flowerpop-motion`. Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

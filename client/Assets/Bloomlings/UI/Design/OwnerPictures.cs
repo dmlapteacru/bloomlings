@@ -380,6 +380,65 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        // Flower Pop (the owner's Flower_Pop.zip of 2026-12-19, tools/flower-pop/prepare_flowerpop.py): his pictures as he made
+        // them, but back and info (the game's own buttons, his word of 2026-12-19) and his ready flowers (kept in source/); the
+        // eight flowers composed from his parts by his compose.js, one a type.
+
+        /// <summary>The prefix of every Flower Pop picture but Home's bubble.</summary>
+        public const string FlowerPopPrefix = "flowerpop-";
+
+        /// <summary>His pond with the bridge, lanterns and blossom (933 × 1686, an opaque JPEG): the page's ground, covering the screen.</summary>
+        public const string FlowerPopPond = "flowerpop-pond";
+
+        public const string FlowerPopPondFile = FlowerPopPond + ".jpg";
+
+        /// <summary>Home's Flower Pop bubble (his <c>art/home.png</c>, "home for the main screen").</summary>
+        public const string FlowerPopBubble = "bubble-flowerpop";
+
+        /// <summary>A flower type composed from his parts (512 × 512, the number drawn by the game): <c>flowerpop-flower-P</c> …</summary>
+        public static string FlowerPopFlower(char letter) => FlowerPopPrefix + "flower-" + letter;
+
+        /// <summary>
+        /// The page's own pieces: <c>pad</c>, <c>ring</c>, <c>arrow</c>, <c>drop</c>, <c>can</c>, <c>petal</c>, <c>pill</c>,
+        /// <c>title</c>, <c>track</c>, <c>fill</c>, <c>chest</c>, <c>royal</c>, <c>koi-a</c>, <c>koi-b</c>.
+        /// </summary>
+        public static string FlowerPopUi(string piece) => FlowerPopPrefix + piece;
+
+        /// <summary>The slot of one of Flower Pop's pictures (<see cref="FlowerPopUi"/>, <see cref="FlowerPopFlower"/>), else null.</summary>
+        private static string? FlowerPopSlot(string picture)
+        {
+            if (!picture.StartsWith(FlowerPopPrefix, System.StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            string piece = picture.Substring(FlowerPopPrefix.Length);
+            if (piece.StartsWith("flower-", System.StringComparison.Ordinal))
+            {
+                return "ui.minigame.flowerpop.flower";
+            }
+
+            switch (piece)
+            {
+                case "pond": return "ui.minigame.flowerpop.ground";
+                case "pad": return "ui.minigame.flowerpop.pad";
+                case "ring":
+                case "arrow": return "ui.minigame.flowerpop.select";
+                case "drop": return "ui.minigame.flowerpop.drop";
+                case "petal": return "ui.minigame.flowerpop.petal";
+                case "can": return "ui.minigame.flowerpop.can";
+                case "pill": return "ui.minigame.flowerpop.pill";
+                case "title": return "ui.minigame.flowerpop.title";
+                case "track":
+                case "fill": return "ui.minigame.flowerpop.bar";
+                case "chest":
+                case "royal": return "ui.minigame.flowerpop.chest";
+                case "koi-a":
+                case "koi-b": return "ui.minigame.flowerpop.koi";
+                default: return null;
+            }
+        }
+
         /// <summary>
         /// Rooftop Romance's pictures (the owner's of 2026-12-18, prepared by <c>tools/rooftop-romance/prepare_rooftop.py</c>), in the
         /// Decor folder: the terrace by day and by night (opaque JPEGs, the scene's whole 862 x 1825), the seventeen objects of its
@@ -583,6 +642,8 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith(ButterflyPrefix + "bee-", System.StringComparison.Ordinal) => "ui.minigame.butterfly.bee",
             _ when ButterflyUiSlot(picture) is string slot => slot,
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
+            FlowerPopBubble => "ui.home.bubble.flowerpop",
+            _ when FlowerPopSlot(picture) is string slot => slot,
             RooftopDay => "ui.minigame.rooftop.ground",
             RooftopNight => "ui.minigame.rooftop.ground",
             RooftopBubble => "ui.home.bubble.rooftop",

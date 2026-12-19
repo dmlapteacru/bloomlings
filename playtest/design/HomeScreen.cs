@@ -729,6 +729,10 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble("minigame:butterfly", PlaytestText.T("minigame.butterfly.bubble"), OwnerPictures.ButterflyBubble, "ui.home.bubble.butterfly",
                 app.OpenButterfly, false, false, left++));
 
+            // Flower Pop (the owner's Flower_Pop.zip of 2026-12-19): at the left under Butterfly Catch, his pond's flowers.
+            list.Add(new Bubble("minigame:flowerpop", PlaytestText.T("minigame.flowerpop.bubble"), OwnerPictures.FlowerPopBubble, "ui.home.bubble.flowerpop",
+                app.OpenFlowerPop, false, false, left++));
+
             // The mockup of 2026-12-14: the Daily Challenge under the slingshot at the left, No Ads at the right's top.
             if (mock && look.DailyChallenge)
             {
