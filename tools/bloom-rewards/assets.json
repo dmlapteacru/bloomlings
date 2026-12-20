@@ -1,0 +1,74 @@
+[
+  {
+    "file": "bloomrewards-chip-active.png",
+    "source": "Chip_Active.png",
+    "how": "as sent",
+    "width": 624,
+    "height": 480,
+    "sourceSha256": "8d13a9a984538f7859c9456f4b4b2c2a335fece91fba00d7d83e9e4e58041df2",
+    "sha256": "8d13a9a984538f7859c9456f4b4b2c2a335fece91fba00d7d83e9e4e58041df2"
+  },
+  {
+    "file": "bloomrewards-chip-claimed.png",
+    "source": "Chip_Claimed.png",
+    "how": "as sent",
+    "width": 624,
+    "height": 480,
+    "sourceSha256": "dd9973581bea66a065ecf646b8b4f4cf14f7336c2eb8c705b6c6608292cb71cf",
+    "sha256": "dd9973581bea66a065ecf646b8b4f4cf14f7336c2eb8c705b6c6608292cb71cf"
+  },
+  {
+    "file": "bloomrewards-chip-locked.png",
+    "source": "Chip_Locked.png",
+    "how": "as sent",
+    "width": 624,
+    "height": 480,
+    "sourceSha256": "0da5b81a38e53cb36c76e1e77f7a9e733ea3a3ff7078300b05bf1e51fcf4d176",
+    "sha256": "0da5b81a38e53cb36c76e1e77f7a9e733ea3a3ff7078300b05bf1e51fcf4d176"
+  },
+  {
+    "file": "bloomrewards-reward-active.png",
+    "source": "Reward_Active.png",
+    "how": "as sent",
+    "width": 1120,
+    "height": 368,
+    "sourceSha256": "a11a4d538a34337294e96921200448e5c4dc595df90677d65c3ef4228ce0f973",
+    "sha256": "a11a4d538a34337294e96921200448e5c4dc595df90677d65c3ef4228ce0f973"
+  },
+  {
+    "file": "bloomrewards-reward-claimed.png",
+    "source": "Reward_Claimed.png",
+    "how": "as sent",
+    "width": 1120,
+    "height": 368,
+    "sourceSha256": "ff5bbada1010d763a8a1cb46b6649f7b482f495494f8200f79305eb5c0b5d89d",
+    "sha256": "ff5bbada1010d763a8a1cb46b6649f7b482f495494f8200f79305eb5c0b5d89d"
+  },
+  {
+    "file": "bloomrewards-reward-locked.png",
+    "source": "Reward_Locked.png",
+    "how": "as sent",
+    "width": 1120,
+    "height": 368,
+    "sourceSha256": "6ff13f2429eae3f370846fc38a9aab3dc9bc9a231d870b413240763a2447382f",
+    "sha256": "6ff13f2429eae3f370846fc38a9aab3dc9bc9a231d870b413240763a2447382f"
+  },
+  {
+    "file": "bloomrewards-well.jpg",
+    "source": "Track_Green.png",
+    "how": "JPEG 90 at its size",
+    "width": 1122,
+    "height": 1402,
+    "sourceSha256": "bb38ce5a3f54e435da0ec09d49ab4422557d446c5f1084406a7e7d3a0052cb42",
+    "sha256": "d70d65a212116b0060ec15a9e881a7f77709d966c5194bdee04015befd86e28e"
+  },
+  {
+    "file": "bloomrewards-card.png",
+    "source": "card.webp",
+    "how": "specks under alpha 8 cleared, cut to its box",
+    "width": 966,
+    "height": 1452,
+    "sourceSha256": "06dbc8f1a5bd763be538b49635be05b75626c07e99cf9afeb52179b5e995c8ab",
+    "sha256": "d909d948ceccbf09c9e15a7e49a4954fe4ca1d622587d44cb1c6642a69323a91"
+  }
+]

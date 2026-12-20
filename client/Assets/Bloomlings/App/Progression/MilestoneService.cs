@@ -74,7 +74,32 @@ namespace Bloomlings.Client.App.Progression
             return (level.Value, _table.CadenceFor(level.Value)!, level.Value - highestCompleted);
         }
 
-        private MilestoneGrant Preview(int level, MilestoneCadence cadence)
+        /// <summary>
+        /// The next <paramref name="count"/> milestones after <paramref name="highestCompleted"/> with what each would grant now
+        /// (the Home bar's rewards popup): in order, so a cadence's items go one to each of its coming milestones (an item an
+        /// earlier one of the list takes is not shown again), and the booster with the fewest charges now. Grants nothing.
+        /// </summary>
+        public System.Collections.Generic.IReadOnlyList<MilestoneGrant> Upcoming(int highestCompleted, int count)
+        {
+            var list = new System.Collections.Generic.List<MilestoneGrant>();
+            var taken = new System.Collections.Generic.HashSet<string>();
+            int after = Math.Max(0, highestCompleted);
+            while (list.Count < count && _table.NextMilestoneLevel(after) is int level)
+            {
+                MilestoneGrant grant = Preview(level, _table.CadenceFor(level)!, taken);
+                if (grant.Item != null)
+                {
+                    taken.Add(grant.Item);
+                }
+
+                list.Add(grant);
+                after = level;
+            }
+
+            return list;
+        }
+
+        private MilestoneGrant Preview(int level, MilestoneCadence cadence, System.Collections.Generic.ISet<string>? taken = null)
         {
             int extraSlot = cadence.EachBooster;
             int shuffle = cadence.EachBooster;
@@ -103,7 +128,7 @@ namespace Bloomlings.Client.App.Progression
             string? item = null;
             foreach (string id in cadence.Items)
             {
-                if (!_save.Cosmetics.Owned.Contains(id))
+                if (!_save.Cosmetics.Owned.Contains(id) && (taken == null || !taken.Contains(id)))
                 {
                     item = id;
                     break;

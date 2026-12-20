@@ -380,6 +380,50 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        // Bloom Rewards, the popup of Home's progress bar (the owner's BloomRewards_Sprites.zip, mockup and cream card of
+        // 2026-12-19, tools/bloom-rewards/prepare_bloomrewards.py): his nodes and cards as they came, his well as a JPEG, his card
+        // cleaned of specks.
+
+        /// <summary>The prefix of every Bloom Rewards picture.</summary>
+        public const string BloomRewardsPrefix = "bloomrewards-";
+
+        /// <summary>His cream card (966 × 1452, a PNG stretched by its middle).</summary>
+        public const string BloomRewardsCard = "bloomrewards-card";
+
+        /// <summary>His green well with faint leaves (1122 × 1402, an opaque JPEG).</summary>
+        public const string BloomRewardsWell = "bloomrewards-well";
+
+        public const string BloomRewardsWellFile = BloomRewardsWell + ".jpg";
+
+        private static string BloomState(BloomRowState state) => state switch
+        {
+            BloomRowState.Claimed => "claimed",
+            BloomRowState.Current => "active",
+            _ => "locked",
+        };
+
+        /// <summary>His node of a row's state (624 × 480, the circle in the middle; the next one's with leaves): <c>bloomrewards-chip-active</c> …</summary>
+        public static string BloomRewardsChip(BloomRowState state) => BloomRewardsPrefix + "chip-" + BloomState(state);
+
+        /// <summary>His card of a row's state (1120 × 368; the next one's gold with rays): <c>bloomrewards-reward-active</c> …</summary>
+        public static string BloomRewardsReward(BloomRowState state) => BloomRewardsPrefix + "reward-" + BloomState(state);
+
+        /// <summary>The slot of a Bloom Rewards picture (named without its extension), else null.</summary>
+        private static string? BloomRewardsSlot(string picture)
+        {
+            if (!picture.StartsWith(BloomRewardsPrefix, System.StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            string rest = picture.Substring(BloomRewardsPrefix.Length);
+            return rest == "card" ? "ui.bloomrewards.card"
+                : rest == "well" || rest == "well.jpg" ? "ui.bloomrewards.well"
+                : rest.StartsWith("chip-", System.StringComparison.Ordinal) ? "ui.bloomrewards.node"
+                : rest.StartsWith("reward-", System.StringComparison.Ordinal) ? "ui.bloomrewards.row"
+                : null;
+        }
+
         // Flower Pop (the owner's Flower_Pop.zip of 2026-12-19, tools/flower-pop/prepare_flowerpop.py): his pictures as he made
         // them, but back and info (the game's own buttons, his word of 2026-12-19) and his ready flowers (kept in source/); the
         // eight flowers composed from his parts by his compose.js, one a type.
@@ -711,6 +755,7 @@ namespace Bloomlings.Client.UI.Design
             _ when ButterflyUiSlot(picture) is string slot => slot,
             _ when TreasureSlot(picture) is string treasure => treasure,
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
+            _ when BloomRewardsSlot(picture) is string bloom => bloom,
             FlowerPopBubble => "ui.home.bubble.flowerpop",
             _ when FlowerPopSlot(picture) is string slot => slot,
             RooftopDay => "ui.minigame.rooftop.ground",

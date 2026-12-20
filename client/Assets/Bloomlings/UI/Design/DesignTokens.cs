@@ -229,6 +229,13 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba FlowerPopShadow = Rgba.FromHex("#0A092E");
             public static readonly Rgba FlowerPopRipple = Rgba.FromHex("#D8FFF6");
             public static readonly Rgba FlowerPopVeil = Rgba.FromHex("#021122");
+            /// <summary>
+            /// Bloom Rewards, the popup of Home's bar (the owner's mockup of 2026-12-19): his well's green (its stand-in), the
+            /// track's lime green (his line, #A9E502) and its deeper green ahead of the next milestone.
+            /// </summary>
+            public static readonly Rgba BloomRewardsWell = Rgba.FromHex("#125B42");
+            public static readonly Rgba BloomRewardsTrack = Rgba.FromHex("#A9E502");
+            public static readonly Rgba BloomRewardsTrackDeep = Rgba.FromHex("#2F7A3B");
             /// Treasure Trail (the owner's pack "V5 Light" of 2026-12-19): the sea's and the night's stand-ins while his pictures load,
             /// the board's soft shadows, the warm light behind a chest and over the current island on the map, a fork's glow, the
             /// fog's stand-in, the wood's and the die's stand-ins, the dark brown of the map's dashed route (his demo's #703315) and
@@ -936,6 +943,9 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.flowerpop.shadow"] = FlowerPopShadow,
                 ["minigame.flowerpop.ripple"] = FlowerPopRipple,
                 ["minigame.flowerpop.veil"] = FlowerPopVeil,
+                ["ui.bloomrewards.well"] = BloomRewardsWell,
+                ["ui.bloomrewards.track"] = BloomRewardsTrack,
+                ["ui.bloomrewards.track_deep"] = BloomRewardsTrackDeep,
                 ["minigame.treasure.sea_top"] = TreasureSeaTop,
                 ["minigame.treasure.sea_bottom"] = TreasureSeaBottom,
                 ["minigame.treasure.night_top"] = TreasureNightTop,

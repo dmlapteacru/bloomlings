@@ -489,6 +489,24 @@ info, close, green pill, coin, boosters, check, popups, tooltip and sparkles are
 | S11 | `treasure-map-parchment.png`, `treasure-map-bay.png`, `-cove.png`, `-moon.png`, `treasure-map-marker.png`, `treasure-map-cross.png` | 907 × 1536, 966 × about 510, 381 × 372, 376 × 372 | the map: the parchment, the islands' minis, the marker, the final's cross | `ui.minigame.treasure.map` |
 | S12 | `bubble-treasure.png` | 539 × 657 | Twig the pirate by an open chest: Home's Treasure bubble | `ui.home.bubble.treasure` |
 
+## T. Bloom Rewards (the owner's sprites of 2026-12-19)
+
+The popup of Home's progress bar (the owner's mockup "Bloom Rewards" with BloomRewards_Sprites.zip and his cream card, "Home has a
+progress bar; implement its opening, like the mockup; the buttons and some things from our game; the title"), in the Decor folder
+`client/Assets/Bloomlings/Art/Decor/Resources/Decor/` (names `OwnerPictures.BloomRewards*`; the kit's `BloomRewardsLook` lays it
+out, the playtest's `BloomRewardsCard` draws it). The originals and the mockup stay in `tools/bloom-rewards/source/`;
+`python3 -I tools/bloom-rewards/prepare_bloomrewards.py` copies them (record `client/Assets/Bloomlings/Art/Decor/SOURCE.md`,
+notices `client/THIRD_PARTY_NOTICES.md`). The mockup's own title plank, (i), close, fire "×2", gift, clock and reward icons are
+not taken: the game's wooden sign, blue (i), red round close, Home's bar with its end pictures, cream pill, coin heaps, boosters,
+check and the album's padlock are used. A missing picture is drawn.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| T1 | `bloomrewards-card.png` | 966 × 1452 | his cream card, stretched by its middle | `ui.bloomrewards.card` |
+| T2 | `bloomrewards-well.jpg` | 1122 × 1402, JPEG | his green well with faint leaves, covering the well's box | `ui.bloomrewards.well` |
+| T3 | `bloomrewards-chip-claimed.png`, `-active.png`, `-locked.png` | 624 × 480 each | the nodes: granted, the next (with leaves), ahead | `ui.bloomrewards.node` |
+| T4 | `bloomrewards-reward-claimed.png`, `-active.png`, `-locked.png` | 1120 × 368 each | the cards: granted, the next (gold with rays), ahead | `ui.bloomrewards.row` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

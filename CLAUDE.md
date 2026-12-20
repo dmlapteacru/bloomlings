@@ -1055,6 +1055,22 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   "current / total"; a tap on a chest shows its contents in the game's soft tooltip (no Claim, nothing credited); back closes the
   preview, then the map, then the page. Tokens `minigame.treasure.*`; `TreasureTrailLookTests`; preview frames 710–729,
   `--treasure-motion` (a play's video). Unity is not ported.
+- Bloom Rewards, the popup of Home's progress bar (the owner's mockup and BloomRewards_Sprites.zip of 2026-12-19: "Home has a
+  progress bar; implement its opening, like the mockup; the buttons and some things from our game; the title"): in the full
+  playtest a tap on Home's bar (`HomeBubbles.Bar`) opens `BloomRewardsCard` (`Overlay.BloomRewards`, `DesignApp.OpenBloomRewards`)
+  over Home, laid out by the kit's `BloomRewardsLook` in units of his card (850 wide, 0.903 of the screen; it fills the room between
+  Home's header and the bottom menu, so a taller phone shows more rows): his cream card (`Decor/bloomrewards-card.png`, 9-slice)
+  under the game's wooden title sign "Bloom Rewards" with the blue (i) and the red round close over its top corners, Home's bar
+  (the same channel, green fill, end pictures and "n/25", the fill running from empty as it opens), the wins to go on the cream
+  pill, and his green well (`bloomrewards-well.jpg`, covering) with the track and the milestones (`MilestoneTable`, every 25
+  levels) from the oldest at the bottom: the last two granted (his green node and pale green card with the game's check), the
+  next one (his gold node with leaves and gold card, breathing) and eight ahead in all (his cream node and card with the album's
+  padlock), each card the milestone's rewards as the win grants them (`MilestoneService.Upcoming`: the coin heap, each booster,
+  the item; a cadence's items one to each coming milestone; grants nothing) with "×N"; the track's lime green climbs to the next
+  node as it opens, the granted nodes popping; the rows scroll (`DesignApp.BloomRewardsScroll`); its (i) the explainer (the bar,
+  the next card). The mockup's fire "×2", gift and timer are not taken: the game has no such multiplier or deadline (the pill
+  says the wins to go). Pictures by `tools/bloom-rewards/prepare_bloomrewards.py` (originals and the mockup in
+  `tools/bloom-rewards/source/`); tokens `ui.bloomrewards.*`; `BloomRewardsLookTests`; preview frames 730–735. Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

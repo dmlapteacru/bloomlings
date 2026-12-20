@@ -157,6 +157,8 @@ namespace Bloomlings.Playtest.Design
             if (mock && next.HasValue)
             {
                 ProgressBar(p, r, meta, next.Value.Level, next.Value.WinsToGo, HomeRewards.BarDelay(app, HomeFillDelay));
+                // A tap on the bar opens its rewards (the owner's mockup "Bloom Rewards" of 2026-12-19).
+                p.Hit(Kit.Touch(p, HomeBubbles.Bar(r)), app.OpenBloomRewards);
             }
 
             // The bubbles under the header (the owner's mockup of 2026-12-11, HomeBubbles): the events, No Ads, the Daily

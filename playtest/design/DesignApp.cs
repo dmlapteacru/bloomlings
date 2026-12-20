@@ -167,6 +167,12 @@ namespace Bloomlings.Playtest.Design
         MiniGameStages,
 
         /// <summary>
+        /// The popup of Home's progress bar (<see cref="BloomRewardsCard"/>; the owner's mockup "Bloom Rewards" of 2026-12-19):
+        /// the milestones' rewards, over Home.
+        /// </summary>
+        BloomRewards,
+
+        /// <summary>
         /// Heart Week's map page (<see cref="HeartWeekScreen"/>; the owner's word of 2026-12-15, after Squeeze Pop's Rail Rush
         /// map), opened from its Home bubble and again after each of its levels.
         /// </summary>
@@ -632,6 +638,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameTreasure)
             || IsOpen(Overlay.HomeTeam)
             || IsOpen(Overlay.HeartWeek)
+            || IsOpen(Overlay.BloomRewards)
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
             || (IsOpen(Overlay.RoundStats) && Now - StatsClearAt < RoundStatsCard.ClearSeconds + 0.1f)
@@ -653,7 +660,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1703,6 +1710,16 @@ namespace Bloomlings.Playtest.Design
             OpenOverlay(Overlay.MiniGameStages);
         }
 
+        /// <summary>Opens the popup of Home's progress bar (a tap on the bar), its rows on the next milestone.</summary>
+        public void OpenBloomRewards()
+        {
+            BloomRewardsScroll = null;
+            OpenOverlay(Overlay.BloomRewards);
+        }
+
+        /// <summary>How far the player has scrolled the rewards popup's rows up (pixels), or null while it shows the next milestone.</summary>
+        public float? BloomRewardsScroll { get; set; }
+
         /// <summary>How far the player has scrolled the stages popup's list up (pixels), or null while the view follows the green to the current stage.</summary>
         public float? StagesScroll { get; set; }
 
@@ -2236,6 +2253,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameStages:
                         MiniGameStagesCard.Draw(p, this, since);
+                        break;
+                    case Overlay.BloomRewards:
+                        BloomRewardsCard.Draw(p, this, since);
                         break;
                     case Overlay.HeartWeek:
                         HeartWeekScreen.Draw(p, this, since);
