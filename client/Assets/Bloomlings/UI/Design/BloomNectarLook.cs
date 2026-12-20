@@ -29,7 +29,7 @@ namespace Bloomlings.Client.UI.Design
         /// and height, the timer's pill, the jar's height (and its least on a short screen), the frame's side margin, the tray's
         /// side margin and height, Mix's size, the drops' badge, and the gaps.
         /// </summary>
-        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 210f, BarSide = 40f, BarHeight = 150f,
+        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 192f, BarSide = 14f, BarHeight = 164f,
             TimerWidth = 210f, TimerHeight = 60f, JarHeight = 200f, JarLeast = 120f, FrameSide = 34f, TraySide = 18f,
             TrayHeight = 190f, MixWidth = 470f, MixHeight = 136f, DropsSize = 150f, DropsSide = 26f, Gap = 14f, BottomGap = 24f;
 

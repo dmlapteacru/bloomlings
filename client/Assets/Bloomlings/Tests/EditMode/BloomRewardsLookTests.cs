@@ -147,18 +147,29 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ARowsRewards_StayOnTheCard_ClearOfThePadlock()
         {
-            var row = new Box(100f, 100f, 580f, 272f);
+            var row = new Box(100f, 100f, 580f, 312f);
             for (int n = 0; n <= 6; n++)
             {
                 BloomRowParts parts = BloomRewardsLook.Row(row, n);
                 Assert.That(parts.Slots.Count, Is.EqualTo(n));
                 Assert.That(parts.Check.Within(row), Is.True);
                 Assert.That(parts.Padlock.Within(row), Is.True);
+                for (int a = 0; a < parts.Slots.Count; a++)
+                {
+                    for (int b = a + 1; b < parts.Slots.Count; b++)
+                    {
+                        Assert.That(parts.Slots[a].Icon.Overlaps(parts.Slots[b].Icon), Is.False, n + ": icons " + a + " and " + b + " apart");
+                    }
+                }
+
+                Assert.That(parts.Slots.Select(sl => Math.Round(sl.Icon.CenterY)).Distinct().Count(), Is.EqualTo(n >= 3 ? 2 : Math.Min(n, 1)), n + ": two rows from three rewards");
                 foreach ((Box icon, Box count) in parts.Slots)
                 {
                     Assert.That(icon.Within(row.Inset(-0.5f)), Is.True, n + ": icon " + icon);
                     Assert.That(icon.Right, Is.LessThan(parts.Padlock.Left + 1f), n + ": clear of the padlock");
                     Assert.That(count.Height, Is.GreaterThanOrEqualTo(row.Height * 0.2f - 0.5f), n + ": a readable count");
+                    Assert.That(icon.Height, Is.GreaterThanOrEqualTo(row.Height * 0.3f), n + ": a big enough icon");
+                    Assert.That(count.Left, Is.GreaterThanOrEqualTo(icon.Right - (icon.Width * 0.1f)), n + ": its count beside it");
                 }
             }
         }

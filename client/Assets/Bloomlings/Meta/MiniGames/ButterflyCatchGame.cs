@@ -236,14 +236,38 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>A throw whose net held the insects <paramref name="hits"/> at the release (see <see cref="Throw(IReadOnlyList{int}, IReadOnlyList{bool})"/>).</summary>
         public ButterflyThrowOutcome Throw(IReadOnlyList<int> hits)
         {
-            if (!CanThrow)
+            if (!Release(out NetShape net))
             {
                 return new ButterflyThrowOutcome(ButterflyThrowResult.Refused, Net, 0, 0, 0, 0, MeadowDone, AllDone);
             }
 
-            NetShape net = Net;
+            return Land(net, hits);
+        }
+
+        /// <summary>
+        /// A net leaves the hand (the owner's word of 2026-12-20: "a bit of dynamics", so the catch is decided where the net lands,
+        /// not at the tap): the net of the queue is spent and the queue moves on, <paramref name="net"/> the one thrown. False,
+        /// spending nothing, without a net or once the meadow is done. <see cref="Land"/> then says what it caught.
+        /// </summary>
+        public bool Release(out NetShape net)
+        {
+            net = Net;
+            if (!CanThrow)
+            {
+                return false;
+            }
+
             Nets--;
             Thrown++;
+            return true;
+        }
+
+        /// <summary>
+        /// A released net (<see cref="Release"/>) landed holding the insects <paramref name="hits"/>: as <see cref="Throw(IReadOnlyList{int})"/>
+        /// says, without spending a net.
+        /// </summary>
+        public ButterflyThrowOutcome Land(NetShape net, IReadOnlyList<int> hits)
+        {
 
             int bees = 0, butterflies = 0;
             int count = hits?.Count ?? 0;

@@ -12,20 +12,24 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public sealed class ButterflyFlightSettings
     {
-        /// <summary>A new instance holding every starting value of the brief (changing it changes no other motion's).</summary>
+        /// <summary>
+        /// A new instance holding every starting value (changing it changes no other motion's): the brief's, livelier since the
+        /// owner's word of 2026-12-20 ("a bit of dynamics; improve the flight's pattern a little, and the bees'"): faster legs and
+        /// flaps, more fast arcs, shorter and rarer hovers and glides, quicker turns, and bees faster with fewer hovers.
+        /// </summary>
         public static ButterflyFlightSettings Default => new ButterflyFlightSettings();
 
         /// <summary>The calm flight's flaps a second: each leg draws its own rate between these (the brief: 1.5–2 Hz).</summary>
-        public float CalmHzMin { get; set; } = 1.5f;
+        public float CalmHzMin { get; set; } = 1.8f;
 
         /// <summary>The calm flight's fastest rate (see <see cref="CalmHzMin"/>).</summary>
-        public float CalmHzMax { get; set; } = 2f;
+        public float CalmHzMax { get; set; } = 2.4f;
 
         /// <summary>A long pass's rate, between the calm and the fast rhythm.</summary>
-        public float PassHz { get; set; } = 2.4f;
+        public float PassHz { get; set; } = 2.7f;
 
         /// <summary>The fast rhythm: fast legs, fleeing, struggling in the net (the brief: "speeding up to 3 Hz").</summary>
-        public float FastHz { get; set; } = 3f;
+        public float FastHz { get; set; } = 3.4f;
 
         /// <summary>How quickly the rhythm moves to a new rate, per second (the phase runs on, so a new rate never jumps the wings).</summary>
         public float HzEaseRate { get; set; } = 4f;
@@ -52,16 +56,16 @@ namespace Bloomlings.Client.Meta.MiniGames
         public int GlideAfterFlapsMax { get; set; } = 6;
 
         /// <summary>How often such a chance becomes a glide ("sometimes").</summary>
-        public float GlideChance { get; set; } = 0.5f;
+        public float GlideChance { get; set; } = 0.35f;
 
         /// <summary>The slowest a butterfly glides at (slower, on a hover's approach or a tight turn, it keeps flapping).</summary>
         public float GlideMinSpeed { get; set; } = 60f;
 
         /// <summary>A hover's shortest length (the brief: "while hovering 0.5–1.5 s").</summary>
-        public float HoverMinSeconds { get; set; } = 0.5f;
+        public float HoverMinSeconds { get; set; } = 0.45f;
 
         /// <summary>A hover's longest length.</summary>
-        public float HoverMaxSeconds { get; set; } = 1.5f;
+        public float HoverMaxSeconds { get; set; } = 0.9f;
 
         /// <summary>The rate of a hover's short bursts of flaps.</summary>
         public float HoverBurstHz { get; set; } = 2.5f;
@@ -82,7 +86,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float HoverDriftMin { get; set; } = 10f;
 
         /// <summary>The longest drift of a hover.</summary>
-        public float HoverDriftMax { get; set; } = 26f;
+        public float HoverDriftMax { get; set; } = 20f;
 
         /// <summary>How far inside the flight rectangle's edge a hover by the edge stops.</summary>
         public float HoverInset { get; set; } = 34f;
@@ -133,40 +137,40 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float AltitudePeriodMax { get; set; } = 7f;
 
         /// <summary>The calm flight's slowest speed: each leg draws its own (about 4.7–6 s across the field's width).</summary>
-        public float CalmSpeedMin { get; set; } = 150f;
+        public float CalmSpeedMin { get; set; } = 180f;
 
         /// <summary>The calm flight's fastest speed.</summary>
-        public float CalmSpeedMax { get; set; } = 190f;
+        public float CalmSpeedMax { get; set; } = 235f;
 
         /// <summary>A long pass's speed (about 4.3 s across the field's width).</summary>
-        public float PassSpeed { get; set; } = 210f;
+        public float PassSpeed { get; set; } = 265f;
 
         /// <summary>The fast speed: fleeing, and the odd fast arc.</summary>
-        public float FastSpeed { get; set; } = 320f;
+        public float FastSpeed { get; set; } = 380f;
 
         /// <summary>How often a short arc is a fast one (fast speed and rhythm).</summary>
-        public float FastArcChance { get; set; } = 0.15f;
+        public float FastArcChance { get; set; } = 0.28f;
 
         /// <summary>The speed of a pair's dance round each other.</summary>
-        public float PairSpeed { get; set; } = 125f;
+        public float PairSpeed { get; set; } = 135f;
 
         /// <summary>The speed of the flight in from the side.</summary>
-        public float EnterSpeed { get; set; } = 210f;
+        public float EnterSpeed { get; set; } = 250f;
 
         /// <summary>The slowest a curve slows a flight to (a hover's drift is slower).</summary>
         public float MinSpeed { get; set; } = 35f;
 
         /// <summary>How quickly a flight speeds up, in field units a second each second.</summary>
-        public float Acceleration { get; set; } = 420f;
+        public float Acceleration { get; set; } = 560f;
 
         /// <summary>How quickly a flight slows down ahead of a turn or a hover.</summary>
-        public float Deceleration { get; set; } = 520f;
+        public float Deceleration { get; set; } = 640f;
 
         /// <summary>
         /// The fastest a flight turns (radians a second): a curve of radius r is flown at no more than r times this, so a flight
         /// slows down before a sharp turn and takes it along an arc (the brief's point 2).
         /// </summary>
-        public float TurnRateMax { get; set; } = 3.2f;
+        public float TurnRateMax { get; set; } = 3.5f;
 
         /// <summary>The tightest radius a turning arc may shrink to, twice this, when it has no room for its drawn one.</summary>
         public float MinTurnRadius { get; set; } = 18f;
@@ -181,7 +185,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float TurnArcRadiusMax { get; set; } = 110f;
 
         /// <summary>The bees' speed against the butterflies' ("a bit faster").</summary>
-        public float BeeSpeedScale { get; set; } = 1.15f;
+        public float BeeSpeedScale { get; set; } = 1.3f;
 
         /// <summary>A short arc's shortest reach.</summary>
         public float ArcMin { get; set; } = 150f;
@@ -223,25 +227,25 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float MinAhead { get; set; } = 100f;
 
         /// <summary>A butterfly's share of short arcs among its moves.</summary>
-        public float ArcWeight { get; set; } = 0.48f;
+        public float ArcWeight { get; set; } = 0.56f;
 
         /// <summary>A butterfly's share of long passes across the meadow.</summary>
         public float PassWeight { get; set; } = 0.22f;
 
         /// <summary>A butterfly's share of hovers by an edge.</summary>
-        public float HoverWeight { get; set; } = 0.2f;
+        public float HoverWeight { get; set; } = 0.12f;
 
         /// <summary>A butterfly's share of pair approaches (a short arc when no partner is free).</summary>
         public float PairWeight { get; set; } = 0.1f;
 
         /// <summary>A bee's share of short arcs.</summary>
-        public float BeeArcWeight { get; set; } = 0.35f;
+        public float BeeArcWeight { get; set; } = 0.5f;
 
         /// <summary>A bee's share of long passes.</summary>
-        public float BeePassWeight { get; set; } = 0.2f;
+        public float BeePassWeight { get; set; } = 0.25f;
 
         /// <summary>A bee's share of hovers, by an edge or anywhere ("more hovering").</summary>
-        public float BeeHoverWeight { get; set; } = 0.45f;
+        public float BeeHoverWeight { get; set; } = 0.25f;
 
         /// <summary>How far apart two butterflies may be to start a pair.</summary>
         public float PairReach { get; set; } = 520f;
@@ -289,7 +293,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float BeeWingSwingDegrees { get; set; } = 17f;
 
         /// <summary>How fast across a bee must fly before it turns round (so it never flickers flying straight up or down).</summary>
-        public float BeeFacingHysteresis { get; set; } = 20f;
+        public float BeeFacingHysteresis { get; set; } = 36f;
 
         /// <summary>How long a netted bee stays angry.</summary>
         public float BeeAngrySeconds { get; set; } = 1.4f;
@@ -664,6 +668,38 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
+        /// The insects a net of <paramref name="shape"/> at (<paramref name="x"/>, <paramref name="y"/>) would hold in
+        /// <paramref name="seconds"/> if each flew straight on at its speed (a rough look ahead, as a player aims ahead of a
+        /// butterfly; the flight's own curve decides where it really is), filled into <paramref name="into"/> (cleared first).
+        /// </summary>
+        public int ContainsAhead(NetShape shape, float x, float y, float seconds, List<int> into)
+        {
+            if (into == null)
+            {
+                throw new ArgumentNullException(nameof(into));
+            }
+
+            into.Clear();
+            for (int i = 0; i < _poses.Length; i++)
+            {
+                ButterflyPose p = _poses[i];
+                (float ax, float ay) = Ahead(p, seconds);
+                bool catchable = p.State == ButterflyState.Flying
+                    || (p.State == ButterflyState.Entering && ax >= 0f && ax <= ButterflyField.Width && ay >= 0f && ay <= ButterflyField.Height);
+                if (catchable && ButterflyNets.Contains(shape, ax - x, ay - y))
+                {
+                    into.Add(i);
+                }
+            }
+
+            return into.Count;
+        }
+
+        /// <summary>Where a pose would be in <paramref name="seconds"/> flying straight on (its heading clockwise from up, y down).</summary>
+        public static (float X, float Y) Ahead(ButterflyPose p, float seconds) =>
+            (p.X + ((float)Math.Sin(p.Angle) * p.Speed * seconds), p.Y - ((float)Math.Cos(p.Angle) * p.Speed * seconds));
+
+        /// <summary>
         /// The moment of a throw's release (the owner's README: "the catch is fixed at the release"): the same test as
         /// <see cref="Contains"/>, which fixes the catch's make-up. It changes nothing by itself; the rules decide what follows
         /// (<see cref="Capture"/>, <see cref="Startle"/>, <see cref="Anger"/>).
@@ -681,7 +717,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <paramref name="targetY"/>) (<see cref="ButterflyNetThrow.Flight"/>, <see cref="ButterflyNetThrow.Arc"/>), turning to
         /// face along it, and at <see cref="ButterflyNetThrow.ArriveAt"/> it is gone. A caught or gone insect is left as it is.
         /// </summary>
-        public void Capture(int id, float netX, float netY, float targetX, float targetY, int order = 0)
+        public void Capture(int id, float netX, float netY, float targetX, float targetY, int order = 0, float since = 0f)
         {
             Flier f = Get(id);
             if (f.State == ButterflyState.Caught || f.State == ButterflyState.Gone)
@@ -689,7 +725,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            Take(f, ButterflyState.Caught, netX, netY);
+            Take(f, ButterflyState.Caught, netX, netY, since);
             f.CatchOrder = Math.Max(0, order);
             f.ToX = targetX;
             f.ToY = targetY;
@@ -705,7 +741,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <see cref="Startle"/> does, a bee flies on angry as <see cref="Anger"/> makes it (it is angry in the net too). A caught,
         /// held or gone insect is left as it is.
         /// </summary>
-        public void Free(int id, float netX, float netY)
+        public void Free(int id, float netX, float netY, float since = 0f)
         {
             Flier f = Get(id);
             if (f.State == ButterflyState.Caught || f.State == ButterflyState.Held || f.State == ButterflyState.Gone)
@@ -713,7 +749,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            Take(f, ButterflyState.Held, netX, netY);
+            Take(f, ButterflyState.Held, netX, netY, since);
             f.CatchOrder = 0;
             f.ToX = f.FromX;
             f.ToY = f.FromY;
@@ -762,13 +798,16 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The game time now: the steps flown and the time carried past them.</summary>
         private double Now => _time + _carry;
 
-        /// <summary>A net takes the flier over where it is drawn now: its place, its heading; its route and its pair dropped.</summary>
-        private void Take(Flier f, ButterflyState state, float netX, float netY)
+        /// <summary>
+        /// A net takes the flier over where it is drawn now: its place, its heading; its route and its pair dropped. The net's
+        /// timeline started <paramref name="since"/> seconds ago (a net that landed: its flight is behind it).
+        /// </summary>
+        private void Take(Flier f, ButterflyState state, float netX, float netY, float since = 0f)
         {
             ButterflyPose p = _poses[f.Id];
             f.HeldFrom = f.State;
             f.State = state;
-            f.CatchStart = Now;
+            f.CatchStart = Now - Math.Max(0f, since);
             f.FromX = p.X;
             f.FromY = p.Y;
             f.HeadAngle = p.Angle;

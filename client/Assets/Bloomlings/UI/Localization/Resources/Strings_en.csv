@@ -865,3 +865,5 @@ bloomrewards.togo,{0} wins to go
 bloomrewards.togo_one,1 win to go
 bloomrewards.explain.bar,"Win levels to|*fill the bar*"
 bloomrewards.explain.next,"Reach the level|for its ^rewards^"
+minigame.treasure.left,{0} steps left
+minigame.treasure.left_one,1 step left

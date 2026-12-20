@@ -25,7 +25,7 @@ namespace Bloomlings.Client.UI.Design
         /// over the buttons, the round buttons, the logo's height (its aspect <see cref="LogoAspect"/>), the bar's side margin
         /// and height (its plaque rising over it), the time left's pill, the board's side margin, the drops' card, and the gaps.
         /// </summary>
-        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 200f, BarSide = 40f, BarHeight = 150f,
+        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 200f, BarSide = 14f, BarHeight = 176f,
             TimerWidth = 210f, PillHeight = 60f, BoardSide = 24f, CardWidth = 236f, CardHeight = 200f, Gap = 14f, BottomGap = 24f;
 
         /// <summary>The owner's pictures' aspects (<c>tools/droplet-drop/prepare_droplet.py</c>): the logo, the branch, the drop, the leaf, the pot, the plank.</summary>

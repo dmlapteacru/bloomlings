@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 166 | 249 | 415 |
+| UI kit | 166 | 251 | 417 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **341** | **294** | **635** |
+| **All** | **341** | **296** | **637** |
 
 ## Brand
 
@@ -429,6 +429,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.flowerpop.select` | Flower Pop's chosen flower: his ring (`Decor/flowerpop-ring.png`, 190 units) breathing round it and his arrows (`flowerpop-arrow.png`) along its rays, turned d x 45 degrees | 692 | Flower Pop (the owner's Flower_Pop.zip of 2026-12-19) | chosen | Small | no | Later | none (not in the game yet) |
 | `ui.minigame.flowerpop.drop` | Flower Pop's water drop (`Decor/flowerpop-drop.png`, his 65 units) arcing from the can's spout to the watered flower in 0.32 s | 693 | Flower Pop (the owner's Flower_Pop.zip of 2026-12-19) | flying | Small | no | Later | none (not in the game yet) |
 | `ui.minigame.flowerpop.petal` | Flower Pop's sakura petals (`Decor/flowerpop-petal.png`): a ray's petal flying cell by cell (his 48 units, turned (d - 1) x 45 degrees, 0.12 s a cell), five bursting out of a popped flower, his 46 along the wave's foam | 694, 695, 696 | Flower Pop (the owner's Flower_Pop.zip of 2026-12-19) | a ray; a burst; the wave | Small | no | Later | none (not in the game yet) |
+| `ui.minigame.flowerpop.chain` | Flower Pop's chain count (the owner's word of 2026-12-20, "spectacular, beautiful, addictive"): from the second flower popped on, "×N" rising over each popped flower and fading (`minigame.flowerpop.title` in `outline`), the watering played twice as slow as his times with the drop's trail and splash, the pads glowing as a ray reaches them and each pop's flash | 694 | Flower Pop (the owner's Flower_Pop.zip of 2026-12-19) | rising; fading | Small | no | Later | none (not in the game yet) |
 | `ui.minigame.flowerpop.koi` | Flower Pop's two koi (`Decor/flowerpop-koi-a.png`, `-b.png`, his 47 units wide) gliding slowly round the pond under the pads | 691, 692, 693, 694, 695, 696, 697, 698, 699 | Flower Pop (the owner's Flower_Pop.zip of 2026-12-19) | gliding | Small | no | Later | none (not in the game yet) |
 | `ui.minigame.flowerpop.can` | Flower Pop's watering can (`Decor/flowerpop-can.png`, his 345 units round (405, 1588)) tipping as it waters, the cans left on his plaque; with none the game's green plus gives ten (the prototype's test) | 691, 692, 693, 694, 695, 696, 697, 698, 699 | Flower Pop (the owner's Flower_Pop.zip of 2026-12-19) | full; watering; empty | Medium | no | Later | none (not in the game yet) |
 | `ui.minigame.flowerpop.wave` | Flower Pop's sakura wave between stages: 0.42 s after the last ray, one pass from the top down in 2.1 s, slowing in the pond's middle, its turquoise foam (`minigame.flowerpop.foam_edge`, `foam`, `foam_crest`, `foam_tail`) on a rippling line carrying his plaque with the chest just won and its reward, or the next stage and its chest; the last stage's stops in the middle for the end | 695, 696, 698 | Flower Pop (the owner's Flower_Pop.zip of 2026-12-19) | passing; carrying the reward; stopping | Screen | no | Later | drawn |
@@ -455,6 +456,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.minigame.treasure.final` | Treasure Trail's final (the brief's §5): the controls and the timer hidden, the grand chest's hop and opening with the game's sparkle bursts, its prizes flying out, Twig's joy, then the reward window | 725 | Treasure Trail (the owner's pack V5 Light of 2026-12-19) | opening | Large | no | Later | drawn |
 | `ui.minigame.treasure.banner` | Treasure Trail's next region's title on the cream pill while its sea cross-fades in (the demo's banner) | 719 | Treasure Trail (the owner's pack V5 Light of 2026-12-19) | fading in and out | Medium | no | Later | drawn |
 | `ui.minigame.treasure.caption` | Treasure Trail's stop: the cell's prize rising over Twig (its icon and "+N") and fading in 0.9 s | 714 | Treasure Trail (the owner's pack V5 Light of 2026-12-19) | rising | Small | no | Later | drawn letters |
+| `ui.minigame.treasure.steps` | Treasure Trail's steps in hand (the owner's word of 2026-12-20: "show while hopping how many are left, especially at the forks"): the game's cream pill with "N steps left" over Twig's head while a roll runs, at a fork's choice and at a chest with steps left, popping as each hop takes one | 713, 715 | Treasure Trail (the owner's pack "V5 Light" of 2026-12-19) | counting down; popping | Small | no | Later | a cream capsule |
 | `ui.home.bubble.treasure` | Home's Treasure Trail bubble (`Decor/bubble-treasure.png`, his Home art: Twig the pirate by an open chest) at the right under Rooftop Romance, the time left on it, opening Treasure Trail; hidden once the expedition is over until the next launch | 2, 3, 710 | Home's right column | idle; pressed; hidden after the final | Medium | no | Later | the bubble's drawn stand-in |
 | `ui.minigame.rooftop` | Rooftop Romance's page (the owner's Rooftop_Romance_Full.zip of 2026-12-18 and his README; the plan's Bloom Makeover, catalogue game 23): the owner's terrace for 14 February scaled as a whole across the screen, over its sky the header (info, the logo, close), the chests' bar with the hearts' plaque beside it and the time left; in the scene the pointing hand where the next piece goes, a tap on it buying the piece for its hearts (the owner's example of 2026-12-18: no green button) | 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660 | Rooftop Romance (the owner's scene of 2026-12-18) | empty; appearing; a chapter's chest; the linen; the night; no hearts; done; the finale | Screen | no | Later | the parts' own stand-ins |
 | `ui.minigame.rooftop.ground` | Rooftop Romance's terrace by day and by night (`Decor/rooftop-day.jpg`, `rooftop-night.jpg`, the scene's whole 862 x 1825): the scene as wide as the screen on its bottom, the sky's top row carried up over the free height; whole in the middle on a wider screen, the plum `minigame.rooftop.backdrop` round it; at step 17 the night fades in over the day in 0.95 s under every object | 641, 642, 643, 644, 645, 646, 647, 648, 649, 650 | Rooftop Romance (the owner's scene of 2026-12-18) | day; the night fading in; night | Screen | no | Later | the plum backdrop |

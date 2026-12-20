@@ -67,13 +67,16 @@ namespace Bloomlings.Client.UI.Design
 
         public Box Info => Top(755f, 37f, 92f, 93f);
 
-        /// <summary>The progress bar's track (the owner's <c>ui/track</c>) and its fill's span.</summary>
-        public Box Track => Top(147f, 180f, 604f, 42f);
+        /// <summary>
+        /// The progress bar's track (the owner's <c>ui/track</c>; his 604 × 42 made wider and taller by the owner's word of
+        /// 2026-12-20, "the progress bar in the mini-games a bit taller and wider") and its fill's span.
+        /// </summary>
+        public Box Track => Top(94f, 171f, 710f, 56f);
 
-        public Box FillSpan => Top(153f, 186f, 590f, 30f);
+        public Box FillSpan => Top(102f, 179f, 694f, 40f);
 
         /// <summary>A meadow's chest over the bar (the last one the owner's crowned final chest), at its share of the fill's span.</summary>
-        public Box Chest(float share, bool final) => Box.FromCenter(FillSpan.Left + (FillSpan.Width * share), TopShift + (189f * K), (final ? 96f : 90f) * K, (final ? 84f : 78f) * K);
+        public Box Chest(float share, bool final) => Box.FromCenter(FillSpan.Left + (FillSpan.Width * share), TopShift + (190f * K), (final ? 104f : 98f) * K, (final ? 91f : 85f) * K);
 
         /// <summary>The goals' plaque (the owner's <c>ui/pill</c>): the meadow on its left, the butterfly and the catch on its right.</summary>
         public Box Goal => Top(170f, 236f, 558f, 88f);
