@@ -80,6 +80,30 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheRiders_AreTheFourHeroes_ThePlayersTheAvatars_AndThePlayerRidesTheMiddleLane()
+        {
+            foreach (string hero in GardenRacePlan.Heroes)
+            {
+                for (ulong seed = 1; seed <= 20; seed++)
+                {
+                    string[] riders = GardenRacePlan.Riders(seed, hero);
+                    Assert.That(riders.Length, Is.EqualTo(5));
+                    Assert.That(riders[0], Is.EqualTo(hero), "the player's the avatar's hero");
+                    Assert.That(riders.All(r => GardenRacePlan.Heroes.Contains(r)), Is.True, "only the four heroes");
+                    Assert.That(GardenRacePlan.Heroes.All(h => riders.Contains(h)), Is.True, "every hero rides");
+                    Assert.That(riders.Skip(1).Count(r => r == hero), Is.EqualTo(0), "no other racer rides the player's hero");
+                    Assert.That(GardenRacePlan.Riders(seed, hero), Is.EqualTo(riders), "the same for the race");
+                    int[] lanes = GardenRacePlan.Lanes(seed);
+                    Assert.That(lanes[0], Is.EqualTo(GardenRacePlan.PlayerLane), "the player in the middle");
+                    Assert.That(lanes.OrderBy(l => l), Is.EqualTo(new[] { 0, 1, 2, 3, 4 }), "one racer a lane");
+                }
+            }
+
+            Assert.That(GardenRacePlan.Riders(1UL, "unknown")[0], Is.EqualTo("sprig"), "Sprig for an unknown hero");
+            Assert.That(Enumerable.Range(1, 30).Select(i => string.Join(",", GardenRacePlan.Lanes((ulong)i))).Distinct().Count(), Is.GreaterThan(5), "the others' lanes vary from race to race");
+        }
+
+        [Test]
         public void ThePrizes_AreTheFirstThrees_AndTheStateRoundTrips()
         {
             Assert.That(GardenRacePlan.Prize(1)!.Coins, Is.EqualTo(300));
@@ -124,7 +148,10 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Streak.Count, Is.EqualTo(4));
                 Assert.That(GardenRaceLook.RacerX(r, 0, 0), Is.EqualTo(GardenRaceLook.RacerStart * r.K).Within(0.01f));
                 Assert.That(GardenRaceLook.RacerX(r, 50, 50), Is.EqualTo((GardenRaceLook.RacerStart + GardenRaceLook.RacerSpan) * r.K).Within(0.01f));
-                Assert.That(GardenRaceLook.Racer(r, GardenRaceLook.RacerX(r, 50, 50), r.Rows[0]).Right, Is.LessThan(GardenRaceLook.Chest(r, 0).Right), "the leader short of the chest's far side");
+                Assert.That(GardenRaceLook.Racer(r, GardenRaceLook.RacerX(r, 50, 50), r.Rows[0]).Right, Is.LessThanOrEqualTo(GardenRaceLook.Finish(r).Left + (4f * r.K)), "the leader rides up to the finish line");
+                Assert.That(GardenRaceLook.Finish(r).Right, Is.LessThan(GardenRaceLook.Chest(r, 0).Left + (30f * r.K)), "the finish line before the chests");
+                Assert.That(GardenRaceLook.Plaque(r, r.Rows[1]).Top, Is.GreaterThan(GardenRaceLook.Plaque(r, r.Rows[0]).Bottom - (2f * r.K)), "the plaques apart");
+                Assert.That(GardenRaceLook.Plaque(r, r.Rows[0]).Right, Is.LessThan(GardenRaceLook.Racer(r, GardenRaceLook.RacerX(r, 0, 1), r.Rows[0]).Left + (30f * r.K)), "the racers start clear of the plaques");
             }
 
             Assert.That(GardenRaceLook.Move(0f), Is.EqualTo(0f));

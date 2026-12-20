@@ -33,6 +33,9 @@ namespace Bloomlings.Playtest.Design
         private DesignApp? _app;
         private int _timerSeconds = -1;
         private string _timerText = string.Empty, _bubbleText = string.Empty;
+        private int[]? _lanes;
+        private string? _lanesOf, _ridersOf;
+        private string[]? _riders;
 
         public GardenRaceSession(string? folder)
         {
@@ -177,6 +180,36 @@ namespace Bloomlings.Playtest.Design
             Game.Set(score, streak, Math.Max(0d, ago.TotalSeconds - 60d));
             _moves.Clear();
             Save();
+        }
+
+        /// <summary>Each racer's lane by id (the player's the middle one), fixed for the race.</summary>
+        public int[] Lanes
+        {
+            get
+            {
+                string id = Game?.RaceId ?? string.Empty;
+                if (_lanes == null || _lanesOf != id)
+                {
+                    _lanes = GardenRacePlan.Lanes(Game?.Seed ?? 0UL);
+                    _lanesOf = id;
+                }
+
+                return _lanes;
+            }
+        }
+
+        /// <summary>Each racer's hero by id: the player's the hero of their avatar, the others the game's other heroes (one twice).</summary>
+        public string[] Riders(DesignApp app)
+        {
+            string hero = app.Meta.Profile.Avatar.Family.ToString().ToLowerInvariant();
+            string key = (Game?.RaceId ?? string.Empty) + "/" + hero;
+            if (_riders == null || _ridersOf != key)
+            {
+                _riders = GardenRacePlan.Riders(Game?.Seed ?? 0UL, hero);
+                _ridersOf = key;
+            }
+
+            return _riders;
         }
 
         /// <summary>Opens or closes a chest's tooltip (a tap on the same one, or anywhere else, closes it).</summary>
@@ -378,7 +411,7 @@ namespace Bloomlings.Playtest.Design
             Footer(p, app, r, g, live);
             if (s.Tip >= 0 && s.Tip < 3)
             {
-                Tooltip(p, r, s.Tip);
+                Tooltip(p, r, s.Tip, r.Rows[s.Lanes[standings[s.Tip].Racer.Id]]);
             }
 
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, !app.DrawingCovered ? () => app.OpenExplainer(pp => Guide(pp, app)) : (Action?)null);
@@ -446,40 +479,37 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The five rows by place: the name plaque with the medal and the snails, the racer riding by its share of the leader's score
-        /// (the player drawn last and its pointer), the three chests (the player's place glowing).
+        /// The five lanes: the player always on the middle one, the others on the rest in the race's own order (the owner's word of
+        /// 2026-12-20), each racer riding by its share of the leader's score, its name plaque with its place's medal; the chests of
+        /// places 1 to 3 at the ends of those racers' lanes (moving with an overtake), the player's glowing; the player drawn last.
         /// </summary>
         private static void Rows(IPainter p, DesignApp app, GardenRaceRegions r, GardenStanding[] standings, bool live)
         {
             GardenRaceSession s = app.Race;
             float k = r.K, now = app.Now;
             int leader = Math.Max(1, standings[0].Score);
-            int playerPlace = 0;
-            var shown = new (float X, float Y)[standings.Length];
-            for (int i = 0; i < standings.Length; i++)
-            {
-                GardenStanding st = standings[i];
-                shown[i] = s.Shown(st.Racer.Id, GardenRaceLook.RacerX(r, st.Score, leader), r.Rows[i], now);
-                if (st.Racer.Id == 0)
-                {
-                    playerPlace = st.Place;
-                }
-            }
+            int[] lanes = s.Lanes;
+            string[] riders = s.Riders(app);
 
-            // The chests first (the racers ride over them), the player's place glowing.
+            Finish(p, r);
+
+            // The chests first (the racers ride over them): each at the end of the lane of the racer at its place.
             p.Mark("ui.gardenrace.chest");
-            for (int i = 0; i < 3; i++)
+            for (int place = 1; place <= 3; place++)
             {
-                Box chest = GardenRaceLook.Chest(r, i);
-                if (playerPlace == i + 1)
+                GardenStanding st = standings[place - 1];
+                float foot = r.Rows[lanes[st.Racer.Id]];
+                (_, float y) = s.Shown(100 + place, 0f, foot, now);
+                Box chest = GardenRaceLook.ChestAt(r, y);
+                if (st.Racer.Id == 0)
                 {
                     p.Picture("ui.gardenrace.glow", Box.FromCenter(chest.CenterX, chest.CenterY, chest.Width * 1.4f, chest.Width * 1.4f), (w, h) => UiRaster.PurchaseGlow(Math.Max(w, h), C.GardenRaceGlow, C.CreamTop));
                 }
 
-                Picture(p, s_chests[i], chest);
+                Picture(p, s_chests[place - 1], chest);
                 if (live)
                 {
-                    int tip = i;
+                    int tip = place - 1;
                     p.Hit(chest, () => s.ToggleTip(tip));
                 }
             }
@@ -487,38 +517,43 @@ namespace Bloomlings.Playtest.Design
             // The others first, the player last (over them while overtaking).
             for (int pass = 0; pass < 2; pass++)
             {
-                for (int i = 0; i < standings.Length; i++)
+                foreach (GardenStanding st in standings)
                 {
-                    bool me = standings[i].Racer.Id == 0;
+                    bool me = st.Racer.Id == 0;
                     if (me != (pass == 1))
                     {
                         continue;
                     }
 
-                    Row(p, r, standings[i], shown[i].X, shown[i].Y, k);
+                    float foot = r.Rows[lanes[st.Racer.Id]];
+                    (float x, _) = s.Shown(st.Racer.Id, GardenRaceLook.RacerX(r, st.Score, leader), foot, now);
+                    Row(p, r, st, riders[st.Racer.Id], x, foot, k);
                 }
             }
         }
 
-        private static void Row(IPainter p, GardenRaceRegions r, GardenStanding st, float x, float foot, float k)
+        private static void Row(IPainter p, GardenRaceRegions r, GardenStanding st, string rider, float x, float foot, float k)
         {
             bool me = st.Racer.Id == 0;
             p.Mark("ui.gardenrace.row");
             Box plaque = GardenRaceLook.Plaque(r, foot);
             Picture(p, D(OwnerPictures.GardenRace(me ? "you" : "player")), plaque);
             string name = me ? PlaytestText.T("gardenrace.you") : st.Racer.Name;
-            Box nameLine = new Box(plaque.Left + (plaque.Width * 0.18f), foot - (98f * k), plaque.Right - (plaque.Width * 0.08f), foot - (54f * k));
+            float w = plaque.Width, h = plaque.Height;
+            Box nameLine = new Box(plaque.Left + (w * 0.2f), plaque.Top + (h * 0.1f), plaque.Right - (w * 0.06f), plaque.Top + (h * 0.45f));
+            float nameSize = 46f * k;
             if (me)
             {
-                p.Text(name, nameLine.CenterX, nameLine.CenterY, NavigationSkin.Balance, C.CreamTop, nameLine.Width, 39f * k / p.U(NavigationSkin.Balance.Size), new TextLook(C.CreamTop, C.CreamTop, C.GardenRaceYouOutline, 0.16f, 0f, 0f));
+                p.Text(name, nameLine.CenterX, nameLine.CenterY, NavigationSkin.Balance, C.CreamTop, nameLine.Width, nameSize / p.U(NavigationSkin.Balance.Size), new TextLook(C.CreamTop, C.CreamTop, C.GardenRaceYouOutline, 0.16f, 0f, 0f));
             }
             else
             {
-                Letters(p, name, nameLine, 36f * k, false);
+                Letters(p, name, nameLine, nameSize * 0.93f, false);
             }
 
-            Picture(p, Snail, Box.FromCenter(87f * k, foot - (20f * k), 39f * k, 32f * k));
-            Letters(p, NumberText.Group(st.Score), new Box(105f * k, foot - (40f * k), 175f * k, foot + (2f * k)), 31f * k, false);
+            float countY = plaque.Top + (h * 0.73f);
+            Picture(p, Snail, Box.FromCenter(plaque.Left + (w * 0.36f), countY, 47f * k, 38f * k));
+            Letters(p, NumberText.Group(st.Score), new Box(plaque.Left + (w * 0.46f), countY - (h * 0.17f), plaque.Right - (w * 0.1f), countY + (h * 0.17f)), 37f * k, false);
 
             p.Mark("ui.gardenrace.medal");
             Box medal = GardenRaceLook.Medal(r, foot);
@@ -533,12 +568,12 @@ namespace Bloomlings.Playtest.Design
                 p.FillCircle(disc.CenterX, disc.CenterY, disc.Width / 2f - (5f * k), C.GardenRaceMedal);
             }
 
-            Letters(p, s_numbers[Math.Min(s_numbers.Length - 1, st.Place)], medal.Offset(0f, 2f * k), 34f * k, false);
+            Letters(p, s_numbers[Math.Min(s_numbers.Length - 1, st.Place)], medal.Offset(0f, 2f * k), 40f * k, false);
 
             p.Mark("ui.gardenrace.racer");
             Shadow(p, x, foot - (1f * k), 149f * k);
             Picture(p, D(OwnerPictures.GardenRace("dust")), Box.FromCenter(x - (67f * k), foot - (12f * k), 43f * k, 26f * k));
-            Picture(p, Racer(st.Racer.Rider), GardenRaceLook.Racer(r, x, foot));
+            Picture(p, Racer(rider), GardenRaceLook.Racer(r, x, foot));
             if (me)
             {
                 Picture(p, D(OwnerPictures.GardenRace("pointer")), GardenRaceLook.Pointer(r, x, foot));
@@ -593,12 +628,63 @@ namespace Bloomlings.Playtest.Design
             app.StartLevel();
         }
 
+        /// <summary>
+        /// The finish line before the chests (the owner's word of 2026-12-20, "make a finish line, before the chests"; not in his pack):
+        /// a chequered band across the lanes, two squares wide, in a thin white rim with a soft shadow, the racers riding up to it.
+        /// </summary>
+        private static void Finish(IPainter p, GardenRaceRegions r)
+        {
+            p.Mark("ui.gardenrace.finish");
+            Box band = GardenRaceLook.Finish(r);
+            p.FillRect(band.Offset(4f * r.K, 0f).Inset(0f, 2f * r.K), C.GardenRaceShadow.WithAlpha(0.22f));
+            p.Picture("ui.gardenrace.finish", band, FinishRender);
+        }
+
+        /// <summary>The finish band's picture: two columns of squares, dark and light in turn, rimmed in white.</summary>
+        private static byte[] FinishRender(int w, int h)
+        {
+            var pixels = new byte[Math.Max(1, w) * Math.Max(1, h) * 4];
+            int rim = Math.Max(1, w / 12);
+            float square = Math.Max(1f, (w - (2f * rim)) / 2f);
+            Rgba dark = C.GardenRaceFinishDark, light = C.GardenRaceFinishLight, white = C.CreamTop;
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    Rgba c;
+                    if (x < rim || x >= w - rim)
+                    {
+                        c = white;
+                    }
+                    else
+                    {
+                        int col = (int)((x - rim) / square), row = (int)(y / square);
+                        c = ((col + row) & 1) == 0 ? dark : light;
+                    }
+
+                    int i = ((y * w) + x) * 4;
+                    pixels[i] = c.R;
+                    pixels[i + 1] = c.G;
+                    pixels[i + 2] = c.B;
+                    pixels[i + 3] = 255;
+                }
+            }
+
+            return pixels;
+        }
+
         /// <summary>His tooltip under a chest with its prize: the coins and each booster with ×N.</summary>
-        private static void Tooltip(IPainter p, GardenRaceRegions r, int chest)
+        private static void Tooltip(IPainter p, GardenRaceRegions r, int chest, float foot)
         {
             float k = r.K;
             p.Mark("ui.gardenrace.tooltip");
-            Box box = Box.FromCenter(824f * k, r.Rows[chest] + (83f * k), 222f * k, 129f * k);
+            Box box = Box.FromCenter(824f * k, foot + (83f * k), 222f * k, 129f * k);
+            if (box.Bottom > r.Lanes.Bottom + (60f * k))
+            {
+                // Under the bottom lane's chest the tooltip opens over it instead.
+                box = Box.FromCenter(824f * k, foot - (190f * k), 222f * k, 129f * k);
+            }
+
             Picture(p, D(OwnerPictures.GardenRace("tooltip")), box, stretch: true);
             GardenRacePrize prize = GardenRacePlan.Prizes[chest];
             Box row = new Box(box.Left + (box.Width * 0.08f), box.Top + (box.Height * 0.22f), box.Right - (box.Width * 0.08f), box.Bottom - (box.Height * 0.12f));
@@ -654,7 +740,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                Picture(p, Racer("sprig"), art);
+                Picture(p, Racer(app.Race.Riders(app)[0]), art);
             }
 
             y += chestH + p.U(24f);
@@ -688,7 +774,7 @@ namespace Bloomlings.Playtest.Design
             ex.Items.Add(goal);
 
             Box chests = GardenRaceLook.Chest(r, 0);
-            chests = new Box(chests.Left, chests.Top, chests.Right, GardenRaceLook.Chest(r, 2).Bottom);
+            chests = new Box(chests.Left, chests.Top, chests.Right, GardenRaceLook.Chest(r, r.Rows.Count - 1).Bottom);
             var prize = new ExplainItem(PlaytestText.T("gardenrace.explain.chests")) { CaptionUnits = 42f };
             (_, float prizeLine, _) = Explainers.Caption(p, prize);
             prize.At(p.Width * 0.42f, chests.CenterY)

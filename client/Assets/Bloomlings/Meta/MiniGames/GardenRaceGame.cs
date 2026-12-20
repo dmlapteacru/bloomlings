@@ -6,8 +6,8 @@ using Bloomlings.Core.Definitions;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
-    /// <summary>One of the race's five: its id (0 the player), its name and the hero it rides as (his racer picture's name).</summary>
-    public sealed record GardenRacer(int Id, string Name, string Rider);
+    /// <summary>One of the race's five: its id (0 the player) and its name (the player's is "You" on the page).</summary>
+    public sealed record GardenRacer(int Id, string Name);
 
     /// <summary>A racer's standing: its score, when it reached that score (seconds from the start, for ties) and its place (1 first).</summary>
     public readonly struct GardenStanding
@@ -46,15 +46,96 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The streak's multipliers, by the wins in a row before this one (the last for three or more).</summary>
         public static IReadOnlyList<int> Multipliers { get; } = new[] { 1, 2, 5, 10 };
 
-        /// <summary>The racers: the player (Sprig, his "You") and his demo's four, in his demo's riders.</summary>
+        /// <summary>The racers: the player and his demo's four names.</summary>
         public static IReadOnlyList<GardenRacer> Racers { get; } = new[]
         {
-            new GardenRacer(0, string.Empty, "sprig"),
-            new GardenRacer(1, "Mia", "bloom"),
-            new GardenRacer(2, "Lily", "drop"),
-            new GardenRacer(3, "Leo", "twig"),
-            new GardenRacer(4, "Max", "berry"),
+            new GardenRacer(0, string.Empty),
+            new GardenRacer(1, "Mia"),
+            new GardenRacer(2, "Lily"),
+            new GardenRacer(3, "Leo"),
+            new GardenRacer(4, "Max"),
         };
+
+        /// <summary>The game's four heroes, the only riders (the owner's word of 2026-12-20: "only the 4 heroes we have").</summary>
+        public static IReadOnlyList<string> Heroes { get; } = new[] { "sprig", "bloom", "drop", "twig" };
+
+        /// <summary>The middle lane, always the player's (the owner's word of 2026-12-20: "the player who sees the race always in the middle").</summary>
+        public const int PlayerLane = 2;
+
+        /// <summary>
+        /// Each racer's hero by id: the player's <paramref name="playerHero"/> (the hero of their avatar, the owner's word of
+        /// 2026-12-20), the others the other three heroes and one of them again, shuffled from the race's seed.
+        /// </summary>
+        public static string[] Riders(ulong seed, string playerHero)
+        {
+            string player = Index(Heroes, playerHero) >= 0 ? playerHero : Heroes[0];
+            var others = new List<string>();
+            foreach (string hero in Heroes)
+            {
+                if (hero != player)
+                {
+                    others.Add(hero);
+                }
+            }
+
+            ulong state = seed ^ 0xA0761D6478BD642FUL;
+            others.Add(others[(int)(Next(ref state) % (ulong)others.Count)]);
+            Shuffle(others, ref state);
+            var riders = new string[Racers.Count];
+            riders[0] = player;
+            for (int i = 1; i < riders.Length; i++)
+            {
+                riders[i] = others[i - 1];
+            }
+
+            return riders;
+        }
+
+        /// <summary>Each racer's lane by id (0 the top): the player's the middle one, the others the rest in an order shuffled from the race's seed.</summary>
+        public static int[] Lanes(ulong seed)
+        {
+            var free = new List<int>();
+            for (int lane = 0; lane < Racers.Count; lane++)
+            {
+                if (lane != PlayerLane)
+                {
+                    free.Add(lane);
+                }
+            }
+
+            ulong state = seed ^ 0xE7037ED1A0B428DBUL;
+            Shuffle(free, ref state);
+            var lanes = new int[Racers.Count];
+            lanes[0] = PlayerLane;
+            for (int i = 1; i < lanes.Length; i++)
+            {
+                lanes[i] = free[i - 1];
+            }
+
+            return lanes;
+        }
+
+        private static void Shuffle<TItem>(List<TItem> list, ref ulong state)
+        {
+            for (int i = list.Count - 1; i > 0; i--)
+            {
+                int j = (int)(Next(ref state) % (ulong)(i + 1));
+                (list[i], list[j]) = (list[j], list[i]);
+            }
+        }
+
+        private static int Index(IReadOnlyList<string> list, string value)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i] == value)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
 
         /// <summary>The prizes of places 1 to 3 (his demo's tooltip: 300 coins and Bloom Burst ×2, 150 and Shuffle ×1, 50 and Return ×1).</summary>
         public static IReadOnlyList<GardenRacePrize> Prizes { get; } = new[]

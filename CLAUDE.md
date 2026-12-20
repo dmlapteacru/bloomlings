@@ -1137,10 +1137,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   minutes on (the prototype's test). The page (the kit's `GardenRaceLook`, his 941 × 1672 layout): his backdrop, lanes and grass one
   under the other, a tall phone's extra height to the meadow (0.55) and the footer (hanging from the safe area's bottom); the game's
   blue (i) and red round close, his logo, his Sprig on the snail, his timer pill (HH:MM:SS), his goal plaque "Collect the most snails!";
-  the five rows by place (his name plaques, "You" green, his medals 1–3 and a cream circle for 4 and 5, the snails' count, the racer at
-  268 + 355 × score / the leader's with his dust and a soft shadow, his pointer over the player, his chests of places 1–3, the player's
-  place's chest glowing, a tap showing its prize in his tooltip), a change of places gliding 0.6 s with the player drawn over the
-  others; his footer with the fire, "Win Streak", his four slots (done, the current one ×1.12, next) and the game's green Play (the next
+  the five lanes (the owner's word of 2026-12-20: "only the 4 heroes we have, the player's matching the hero on their avatar; the name
+  plaque bigger, higher; the player who sees the race always in the middle, the others at random, so the race looks livelier"; "make a
+  finish line, before the chests"): the player always on the middle lane, the others on the rest in an order drawn from the race's seed
+  (`GardenRacePlan.Lanes`), each riding the game's heroes only (`GardenRacePlan.Riders`: the player the hero of their avatar, the others
+  the other three and one of them again; his racer pictures of Sprig, Bloom, Drop and Twig), his name plaques a fifth bigger ("You"
+  green) with the place's medal over their corner (his medals 1–3, a cream circle for 4 and 5) and the snails' count, the racer at
+  300 + 330 × score / the leader's with his dust and a soft shadow up to the game's chequered finish line before the chests
+  (`GardenRaceLook.Finish`, `ui.gardenrace.finish`), his pointer over the player, his chests of places 1–3 at the ends of those racers'
+  lanes (moving with an overtake), the player's glowing, a tap showing its prize in his tooltip; a racer's move glides 0.6 s, the
+  player drawn over the others; his footer with the fire, "Win Streak", his four slots (done, the current one ×1.12, next) and the game's green Play (the next
   level of the main run); its (i) the explainer (the goal, the chests, the streak). Pictures by `tools/garden-race/prepare_gardenrace.py`;
   tokens `ui.gardenrace.*`; preview frames 760–767. Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;

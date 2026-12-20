@@ -262,6 +262,8 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba GardenRaceGlow = Rgba.FromHex("#FFFB02");
             public static readonly Rgba GardenRaceShadow = Rgba.FromHex("#55260B");
             public static readonly Rgba GardenRaceDone = Rgba.FromHex("#24650E");
+            public static readonly Rgba GardenRaceFinishDark = Rgba.FromHex("#3A2A20");
+            public static readonly Rgba GardenRaceFinishLight = Rgba.FromHex("#FFF8E6");
             /// Treasure Trail (the owner's pack "V5 Light" of 2026-12-19): the sea's and the night's stand-ins while his pictures load,
             /// the board's soft shadows, the warm light behind a chest and over the current island on the map, a fork's glow, the
             /// fog's stand-in, the wood's and the die's stand-ins, the dark brown of the map's dashed route (his demo's #703315) and
@@ -986,6 +988,8 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.gardenrace.glow"] = GardenRaceGlow,
                 ["ui.gardenrace.shadow"] = GardenRaceShadow,
                 ["ui.gardenrace.done"] = GardenRaceDone,
+                ["ui.gardenrace.finish_dark"] = GardenRaceFinishDark,
+                ["ui.gardenrace.finish_light"] = GardenRaceFinishLight,
                 ["minigame.treasure.sea_top"] = TreasureSeaTop,
                 ["minigame.treasure.sea_bottom"] = TreasureSeaBottom,
                 ["minigame.treasure.night_top"] = TreasureNightTop,

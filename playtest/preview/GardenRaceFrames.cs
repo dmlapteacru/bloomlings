@@ -64,6 +64,12 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Expect(p.Slots.Contains("ui.gardenrace.chest") && p.Slots.Contains("ui.gardenrace.racer") && p.Slots.Contains("ui.gardenrace.streak"), "the chests, the racers and the streak");
+                Expect(p.Slots.Contains("ui.gardenrace.finish"), "the finish line before the chests");
+                Expect(app.Race.Lanes[0] == GardenRacePlan.PlayerLane, "the player on the middle lane");
+                string[] riders = app.Race.Riders(app);
+                Expect(riders[0] == app.Meta.Profile.Avatar.Family.ToString().ToLowerInvariant(), "the player's racer the avatar's hero: " + riders[0]);
+                Expect(riders.All(x => GardenRacePlan.Heroes.Contains(x)), "only the four heroes");
+                Expect(p.DrawnSprites.Contains(GardenRaceScreen.Racer(riders[0])) || !p.HasSprite(GardenRaceScreen.Racer(riders[0])), "the player's hero drawn");
                 Expect(Shows(p, PlaytestText.T("gardenrace.streak")) && Shows(p, PlaytestText.F("offer.times", 10)), "Win Streak with ×1 to ×10");
                 Expect(Shows(p, PlaytestText.T("common.play")), "Play");
                 Expect(Shows(p, NumberText.Group(g.Score)), "the player's snails: " + g.Score);
@@ -107,11 +113,12 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Race.Game.Place(app.LocalNow.ToUniversalTime()) <= before, "no lower than before");
             });
 
-            yield return new Fixture(764, "gardenrace-tooltip", "Mid-race, the first chest tapped: his tooltip under it with the prize (300 coins, Bloom Burst ×2)", (p, data) =>
+            yield return new Fixture(764, "gardenrace-tooltip", "Mid-race, the leader's chest tapped: his tooltip under it with the prize (300 coins, Bloom Burst ×2)", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0.6f, TimeSpan.FromMinutes(35), 74, 2);
                 GardenRaceRegions r = GardenRaceLook.Layout(p.Width, p.Height, p.Insets);
-                Tap(p, GardenRaceLook.Chest(r, 0));
+                GardenStanding first = app.Race.Game!.Standings(app.LocalNow.ToUniversalTime())[0];
+                Tap(p, GardenRaceLook.Chest(r, app.Race.Lanes[first.Racer.Id]));
                 Run(app, p, 0.1f);
                 Expect(app.Race.Tip == 0 && p.Slots.Contains("ui.gardenrace.tooltip"), "the chest's tooltip");
                 Expect(Shows(p, NumberText.Group(GardenRacePlan.Prizes[0].Coins)) && Shows(p, PlaytestText.F("offer.times", 2)), "300 and ×2");

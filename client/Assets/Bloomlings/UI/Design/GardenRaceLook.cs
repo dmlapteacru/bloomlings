@@ -34,7 +34,7 @@ namespace Bloomlings.Client.UI.Design
 
         public Box Goal { get; init; }
 
-        /// <summary>The rows' foot lines (his opening Y of each lane), first place first.</summary>
+        /// <summary>The lanes' foot lines (his Y of each lane), the top lane first.</summary>
         public IReadOnlyList<float> Rows { get; init; } = Array.Empty<float>();
 
         /// <summary>The footer panel (anchored to the screen's bottom).</summary>
@@ -74,10 +74,10 @@ namespace Bloomlings.Client.UI.Design
         public static IReadOnlyList<float> RowYs { get; } = new[] { 644f, 791f, 956f, 1120f, 1268f };
 
         /// <summary>The racer's x: 268 + 355 × score / the leader's (his demo's formula).</summary>
-        public const float RacerStart = 268f, RacerSpan = 355f, RacerSize = 141f, RacerLift = 68f;
+        public const float RacerStart = 300f, RacerSpan = 330f, RacerSize = 141f, RacerLift = 68f;
 
         /// <summary>The name plaque, the medal and the chest of a row, relative to its foot line.</summary>
-        public const float PlaqueX = 114f, PlaqueLift = 48f, PlaqueWidth = 195f, PlaqueHeight = 121f, MedalX = 40f, MedalLift = 95f, MedalSize = 62f,
+        public const float PlaqueX = 132f, PlaqueLift = 60f, PlaqueWidth = 234f, PlaqueHeight = 145f, MedalSize = 74f,
             ChestX = 838f, ChestLift = 54f, ChestWidth = 181f, ChestHeight = 139f;
 
         /// <summary>The pointer over the player's racer, from its foot.</summary>
@@ -144,11 +144,24 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>A row's name plaque.</summary>
         public static Box Plaque(GardenRaceRegions r, float foot) => Box.FromCenter(PlaqueX * r.K, foot - (PlaqueLift * r.K), PlaqueWidth * r.K, PlaqueHeight * r.K);
 
-        /// <summary>A row's place medal.</summary>
-        public static Box Medal(GardenRaceRegions r, float foot) => Box.FromCenter(MedalX * r.K, foot - (MedalLift * r.K), MedalSize * r.K, MedalSize * r.K);
+        /// <summary>A row's place medal over the plaque's top left corner.</summary>
+        public static Box Medal(GardenRaceRegions r, float foot)
+        {
+            Box plaque = Plaque(r, foot);
+            return Box.FromCenter(plaque.Left + (plaque.Width * 0.12f), plaque.Top + (plaque.Height * 0.11f), MedalSize * r.K, MedalSize * r.K);
+        }
 
-        /// <summary>A row's chest (places 1 to 3).</summary>
-        public static Box Chest(GardenRaceRegions r, int row) => Box.FromCenter(ChestX * r.K, r.Rows[row] - (ChestLift * r.K), ChestWidth * r.K, ChestHeight * r.K);
+        /// <summary>The finish line's x (its middle) and width: before the chests, the leader's snail reaching it.</summary>
+        public const float FinishX = 722f, FinishWidth = 26f;
+
+        /// <summary>The finish band across the lanes (from the top lane's grass to the bottom one's).</summary>
+        public static Box Finish(GardenRaceRegions r) => new Box((FinishX - (FinishWidth / 2f)) * r.K, r.Rows[0] - (118f * r.K), (FinishX + (FinishWidth / 2f)) * r.K, r.Rows[r.Rows.Count - 1] + (12f * r.K));
+
+        /// <summary>The chest at the end of the lane whose foot line is <paramref name="foot"/> (the lane of a racer at places 1 to 3).</summary>
+        public static Box ChestAt(GardenRaceRegions r, float foot) => Box.FromCenter(ChestX * r.K, foot - (ChestLift * r.K), ChestWidth * r.K, ChestHeight * r.K);
+
+        /// <summary>The chest at the end of lane <paramref name="lane"/>.</summary>
+        public static Box Chest(GardenRaceRegions r, int lane) => ChestAt(r, r.Rows[lane]);
 
         /// <summary>A racer standing on <paramref name="foot"/> at <paramref name="x"/> (his pivot: 6 px of 448 over the picture's bottom).</summary>
         public static Box Racer(GardenRaceRegions r, float x, float foot)

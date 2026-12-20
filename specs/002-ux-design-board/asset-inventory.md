@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 166 | 278 | 444 |
+| UI kit | 166 | 279 | 445 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **341** | **323** | **664** |
+| **All** | **341** | **324** | **665** |
 
 ## Brand
 
@@ -279,6 +279,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.gardenrace.racer` | Garden Race's racers (`Decor/gardenrace-racer-*.png`, a hero riding a snail) at 268 + 355 × score / the leader's, a puff of his dust behind, the player's pointer over it; gliding 0.6 s to a new place, the player over the others | 761, 762, 763, 764, 765, 766, 767 | Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20) | idle; gliding | Medium | no | Later | none (not in the game yet) |
 | `ui.gardenrace.shadow` | Garden Race's soft brown contact shadow under each racer | 761, 762, 763, 764, 765, 766, 767 | Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20) | idle | Small | no | Later | none (not in the game yet) |
 | `ui.gardenrace.chest` | Garden Race's chests of places 1 to 3 (`Decor/gardenrace-chest-gold.png`, `-silver.png`, `-bronze.png`) at the lanes' ends; a tap shows the prize | 761, 762, 763, 764, 765, 766, 767 | Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20) | idle; the player's place | Medium | no | Later | none (not in the game yet) |
+| `ui.gardenrace.finish` | Garden Race's finish line before the chests (the owner's word of 2026-12-20; not in his pack): a chequered band across the five lanes, two squares wide (`ui.gardenrace.finish_dark` and `finish_light`), in a thin white rim with a soft shadow; the leader's snail reaches it | 761, 762, 763, 764, 765, 766, 767 | Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20) | idle | Medium | no | Later | none (not in the game yet) |
 | `ui.gardenrace.glow` | Garden Race's yellow glow behind the chest of the player's place and the result's chest | 761, 762, 763, 764, 765, 766, 767 | Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20) | idle | Medium | no | Later | none (not in the game yet) |
 | `ui.gardenrace.tooltip` | Garden Race's tooltip (`Decor/gardenrace-tooltip.png`) under a tapped chest with its prize: the coins and each booster ×N | 761, 762, 763, 764, 765, 766, 767 | Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20) | open | Small | no | Later | none (not in the game yet) |
 | `ui.gardenrace.footer` | Garden Race's footer (`Decor/gardenrace-footer.png`, hanging from the screen's bottom) with his fire and "Win Streak" | 761, 762, 763, 764, 765, 766, 767 | Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20) | idle | Large | no | Later | none (not in the game yet) |
