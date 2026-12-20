@@ -1161,8 +1161,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   falling away with "−1" on Home; a restart, a loss or a win costs none; with no life left Level N (and Heart Week's Level button)
   opens "Out of lives" (`Overlay.NoLives`: his broken heart rocking, "Next life in m:ss", the note, OK) instead of the level;
   a tap on the empty pill gives every life back (the prototype's test). Pictures by `tools/lives/prepare_lives.py`; preview frames
-  770–774. The constitution (v2.0.0, "no lives or energy gates") does not have them yet: its amendment waits for the owner.
-  Unity is not ported.
+  770–774. The constitution has them since v3.0.0 (VI, the owner's approval of 2026-12-20). Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always
@@ -1343,7 +1342,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v2.0.0**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v3.0.0**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -1373,9 +1372,9 @@ To upgrade Spec Kit templates/skills: install the CLI with
 
 ## Design invariants to respect in any spec or code
 
-Summary of the constitution (`.specify/memory/constitution.md` v2.0.0, principles I–VII). The
-constitution is authoritative; it adds the Colony Flow structure, fair monetization (no lives,
-no pay-to-win), simplicity/offline-first and the workflow gates.
+Summary of the constitution (`.specify/memory/constitution.md` v3.0.0, principles I–VII). The
+constitution is authoritative; it adds the Colony Flow structure, fair monetization (lives only lost by
+leaving a round mid-way, back in 25 minutes; no pay-to-win), simplicity/offline-first and the workflow gates.
 
 - Exact matching: a pod clears only its exact target variant. A family (Sprig, Bloom, Drop,
   Twig) is never a wildcard.

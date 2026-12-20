@@ -1,22 +1,23 @@
 <!--
-Sync Impact Report (1.5.1 -> 2.0.0, 2026-12-19)
-- Changed: II. Exact Matching on an Unambiguous Board (NON-NEGOTIABLE): the rule "For colour-vision deficiencies the
-  game MUST offer a symbols mode, off by default, that shows each material's symbol on cubes, pods and places" is
-  removed. Materials are told apart by hue alone (every palette pair CIEDE2000 >= 10 under normal vision, unchanged);
-  neither icons nor symbols are required on cubes, pods or places. MAJOR: a NON-NEGOTIABLE principle loses a MUST.
-- Why: the product owner's word of 2026-12-19 in the session, after the walkers' Settings row went: «Символы из настроек
-  тоже убираем и их функционал» (remove the symbols from Settings and their function too). The owner was told that this
-  removes the only aid for colour-blind players that this principle required.
-- Migration (spec 006 FR-047 as changed on 2026-12-19): no level or picture changes (the palette and its readability
-  gate stay); the save's settings key "symbols" written by older saves is read and ignored, and is no longer written.
-- Not affected: exact matching, per-variant accounting, unambiguous cells, the readability gate under normal vision,
-  and every other principle.
-- Status: decided by the product owner on 2026-12-19 (the request above, in the session).
-- Templates and docs: CLAUDE.md (version, the readability invariant, the spec 006 paragraph), spec 006 FR-047 updated;
-  no spec template change.
+Sync Impact Report (2.0.0 -> 3.0.0, 2026-12-20)
+- Changed: VI. Fair Monetization, No Power Creep: the rule "There are no lives or energy gates: a failed or abandoned
+  attempt costs nothing" is replaced by the lives rule: at most 5 lives, each coming back by itself 25 minutes after the
+  one before; a life spent only when the player leaves a round level himself in its middle (after its first tap, before
+  it is won or lost); a lost, won or restarted round costs none; a round already started is never stopped for want of a
+  life; with no life left a new level waits for the next one, and waiting alone is always enough (no level requires
+  money or ads). MAJOR: a principle's guarantee is redefined in a backward-incompatible way.
+- Why: the product owner's word of 2026-12-20 in the session: «Вводим понятие жизней у нас в игре ... по дефолту 5
+  жизней, они восстанавливаются в течение 25 минут ... Ты теряешь именно при выходе из раунда. Именно сам, когда
+  игрок сам это делает» (at a loss no life is lost); the amendment approved the same day: «Да, правь конституцию».
+- Migration: no level, picture or save migrates; a save without lives starts with all 5 (the playtest's lives.txt,
+  the engine-free Meta/Lives/Lives.cs). Unity does not have lives yet.
+- Not affected: no pay-to-win, optional boosters and rewarded ads, the ad placements, exact matching, determinism,
+  validated content and every other principle (VI is not NON-NEGOTIABLE, so no spec change is required).
+- Status: decided by the product owner on 2026-12-20 (the words above, in the session).
+- Templates and docs: CLAUDE.md (version, the invariants' summary, the lives paragraph); no spec template change.
 
-Previous: 1.5.0 -> 1.5.1 (2026-12-15): the owner's pictures on the mini-games' volumes are lit in the same light as the
-volumes (smooth light pictures the game makes) instead of toon steps, with no dark outline.
+Previous: 1.5.1 -> 2.0.0 (2026-12-19): the symbols mode for colour-blind players removed from II; materials are told
+apart by hue alone.
 -->
 # Bloomlings Constitution
 
@@ -139,7 +140,11 @@ Rationale: Planning-based difficulty keeps the game relaxing and fair across tho
 - Boosters are optional tools for recovering from mistakes. No level may require spending money or watching ads.
 - Nothing may change the exact-matching rule or give Bloomlings extra power. This applies to boosters, cosmetics,
   rewards and progression. Cosmetics MUST NOT reduce readability.
-- There are no lives or energy gates: a failed or abandoned attempt costs nothing.
+- Lives (the product owner, 2026-12-20): the player has at most 5 lives, and each comes back by itself 25 minutes
+  after the one before. A life is spent only when the player leaves a round level himself in its middle, after its
+  first tap and before it is won or lost. A lost, won or restarted round costs none, and a round already started is
+  never stopped for want of a life. With no life left, a new level waits for the next life to come back; waiting alone
+  MUST always be enough, so no level requires spending money or watching ads to be started or finished.
 - Interstitial ads never appear during a level, right after a fail, or in onboarding.
 - Rewarded ads are always optional and started by the player.
 - Personal data is used for ads or analytics only after the consent that the platforms and the law require.
@@ -273,4 +278,4 @@ existing content migrates.
 
 Non-compliant changes MUST NOT be merged.
 
-**Version**: 2.0.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-19
+**Version**: 3.0.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-20
