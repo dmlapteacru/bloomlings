@@ -1,0 +1,73 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+// Place alongside EarthDayPark on the v5 park root. Assign PondFlow.shader.
+[DisallowMultipleComponent]
+[RequireComponent(typeof(EarthDayPark))]
+public sealed class PondFlow : MonoBehaviour
+{
+    [SerializeField] Shader waterShader;
+    [Range(0f,1.8f)] public float speed = 1f;
+    [Range(0f,1.5f)] public float stream = 1f;
+    [Range(0f,1.5f)] public float ripples = .85f;
+    public bool paused;
+    static readonly int Phase = Shader.PropertyToID("_Phase");
+    static readonly int Flow = Shader.PropertyToID("_Flow");
+    static readonly int Waves = Shader.PropertyToID("_Ripples");
+    Image target;
+    Material runtime, previous;
+    float phase;
+    void Start()
+    {
+        if (!waterShader || !waterShader.isSupported)
+        {
+            Debug.LogWarning("PondFlow needs a supported PondFlow.shader. Keeping the still image.",this);
+            enabled=false;
+            return;
+        }
+        EarthDayPark park=GetComponent<EarthDayPark>();
+        RectTransform part;
+        try { part=park.Part("pool_wet"); }
+        catch (System.Collections.Generic.KeyNotFoundException) {
+            Debug.LogWarning("PondFlow requires the pool_wet layer from Earth Day v5.",this);
+            enabled=false; return;
+        }
+        target=part.GetComponentInChildren<Image>(true);
+        if (!target || !target.sprite || target.sprite.name!="pond" || target.sprite.packed)
+        {
+            Debug.LogWarning("Use the original pond sprite, Single / Full Rect, outside Sprite Atlases.",this);
+            enabled=false; return;
+        }
+        previous=target.material;
+        runtime=new Material(waterShader){name="EarthDay Pond (instance)"};
+        UpdateWater(runtime);
+        target.material=runtime;
+    }
+    void UpdateWater(Material m)
+    {
+        m.SetFloat(Phase,phase);
+        m.SetFloat(Flow,stream);
+        m.SetFloat(Waves,ripples);
+    }
+    void LateUpdate()
+    {
+        if (!runtime || !target || !target.isActiveAndEnabled || target.material!=runtime) return;
+        if (!paused) phase=Mathf.Repeat(phase+Time.unscaledDeltaTime*speed/6f,1f);
+        UpdateWater(runtime);
+        // A stencil Mask can cause uGUI to render a derived instance.
+        var visible=target.canvasRenderer.GetMaterial();
+        if (visible && visible!=runtime && visible.shader==waterShader) UpdateWater(visible);
+    }
+    void OnDisable()
+    {
+        if (target && runtime && target.material==runtime) target.material=previous;
+    }
+    void OnEnable()
+    {
+        if (target && runtime) target.material=runtime;
+    }
+    void OnDestroy()
+    {
+        if (runtime) Destroy(runtime);
+    }
+}

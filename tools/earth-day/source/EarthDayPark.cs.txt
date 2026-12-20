@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Attach to an empty 1:2 RectTransform. All scene coordinates are top-left pixels.
+[RequireComponent(typeof(RectTransform))]
+public sealed class EarthDayPark : MonoBehaviour
+{
+    [Serializable] public class Layout {
+        public int width, height;
+        public Layer[] layers;
+        public string[] cleanup;
+        public static Layout Read(string json) {
+            var layout = JsonUtility.FromJson<Layout>(json);
+            if (layout == null || layout.width < 1 || layout.height < 1 || layout.layers == null)
+                throw new ArgumentException("Invalid park layout");
+            Array.Sort(layout.layers, (a,b) => a.z.CompareTo(b.z));
+            return layout;
+        }
+    }
+    [Serializable] public class Layer {
+        public string id, file, group;
+        public int step, until, x, y, w, h, z, delay;
+        public float px, py;
+        public bool flip;
+        public bool Visible(int progress) { return step <= progress && progress < until; }
+    }
+    public TextAsset scene;
+    public Sprite[] art;
+    [Range(0,19)] public int initialStep;
+    readonly Dictionary<string,RectTransform> parts = new Dictionary<string,RectTransform>();
+    Layout layout;
+    public RectTransform Part(string id) { return parts[id]; }
+    void Awake() { Show(initialStep); }
+    void Build() {
+        if (!scene || art == null) throw new InvalidOperationException("Assign scene.json and all Art sprites");
+        var parsed = Layout.Read(scene.text);
+        var sprites = new Dictionary<string,Sprite>();
+        foreach (var s in art) if (s) sprites.Add(s.name,s);
+        foreach (var layer in parsed.layers)
+            if (!sprites.ContainsKey(System.IO.Path.GetFileNameWithoutExtension(layer.file)))
+                throw new InvalidOperationException("Missing sprite " + layer.file);
+        foreach (var l in parsed.layers) {
+            var go = new GameObject(l.id,typeof(RectTransform));
+            var rt = go.GetComponent<RectTransform>();
+            rt.SetParent(transform,false);
+            rt.anchorMin = new Vector2((float)l.x/parsed.width,1f-(float)(l.y+l.h)/parsed.height);
+            rt.anchorMax = new Vector2((float)(l.x+l.w)/parsed.width,1f-(float)l.y/parsed.height);
+            rt.pivot = new Vector2(l.px,1f-l.py);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            var visual = new GameObject("Art", typeof(RectTransform), typeof(Image));
+            var child = visual.GetComponent<RectTransform>();
+            child.SetParent(rt,false);
+            child.anchorMin = Vector2.zero;
+            child.anchorMax = new Vector2(1,1);
+            child.pivot = new Vector2(.5f,.5f);
+            child.offsetMin = child.offsetMax = Vector2.zero;
+            if (l.flip) child.localScale = new Vector3(-1,1,1);
+            var im = visual.GetComponent<Image>();
+            im.sprite = sprites[System.IO.Path.GetFileNameWithoutExtension(l.file)];
+            im.raycastTarget = false;
+            parts.Add(l.id,rt);
+        }
+        layout = parsed;
+    }
+    readonly HashSet<string> collected = new HashSet<string>();
+    int shown;
+    public int CollectedCount {get {return collected.Count;}}
+    public bool TryCollect(string id) {
+        if (layout == null) Show(initialStep);
+        if (shown != 0 || Array.IndexOf(layout.cleanup,id)<0 || !collected.Add(id)) return false;
+        foreach (var layer in layout.layers) if(layer.group == id) parts[layer.id].gameObject.SetActive(false);
+        return true;
+    }
+    public void ResetCleanup() {
+        collected.Clear();
+        Show(0);
+    }
+    public string[] CleanupIds {get {if (layout==null) Show(initialStep); return (string[])layout.cleanup.Clone();}}
+    public void Show(int progress) {
+        if (layout == null) Build();
+        progress = Mathf.Clamp(progress,0,19);
+        shown = progress;
+        foreach (var l in layout.layers) parts[l.id].gameObject.SetActive(l.Visible(progress) && !collected.Contains(l.group));
+    }
+    // Translate every layer of the group, including its shadow and later variants.
+    public void OffsetGroup(string group, float dx, float dy) {
+        if (layout == null) Build();
+        foreach (var l in layout.layers) if (l.group == group) {
+            var rt = parts[l.id];
+            rt.anchorMin = new Vector2((l.x+dx)/layout.width,1f-(l.y+l.h+dy)/layout.height);
+            rt.anchorMax = new Vector2((l.x+l.w+dx)/layout.width,1f-(l.y+dy)/layout.height);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+        }
+    }
+}
