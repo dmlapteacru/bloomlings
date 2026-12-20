@@ -322,7 +322,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.ShopScrollOffset > waitingOffset, "coasting resumes after the ready page is revealed");
                 p.TouchCancel();
                 app.StoreTab = 1; app.CloseStore(); Run(app, p, .1f);
-                Tap(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets).Petals);
+                Tap(p, HomeCoins(p));
                 Expect(app.Screen == Design.Screen.Store && app.StoreTab == 0, "Home Petals always opens the Shop tab");
                 Run(app, p, .1f);
             });
@@ -740,8 +740,8 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Progressed(App(data), content, 49);
                 CloseAll(app);
                 Run(app, p, 0.1f);
-                // The pill stands centered in the header row's box (the owner's request of 2026-10-04), so its middle is on it.
-                Tap(p, ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)).Petals);
+                // The coins' pill: centered in the header row's box (the owner's request of 2026-10-04), right of the lives' since 2026-12-20.
+                Tap(p, HomeCoins(p));
                 Expect(app.Screen == Design.Screen.Store && app.StoreReturn == Design.Screen.Home, "Home's Petals \"+\" opens the Store page");
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Home));
@@ -2297,6 +2297,13 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>Whether the last drawn frame shows <paramref name="text"/> as one of its texts.</summary>
         private static bool Shows(SkiaPainter p, string text) => p.Texts.Any(t => t.Text == text);
+
+        /// <summary>Home's coins' pill as the screen draws it (the mockup's header: right of the lives' pill since 2026-12-20).</summary>
+        private static Box HomeCoins(SkiaPainter p)
+        {
+            ReferenceHomeRegions r = ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
+            return HomeScreen.Mock(p) ? HomeScreen.CoinPillBox(r) : r.Petals;
+        }
 
         /// <summary>The touch box of a place of the bottom menu as the app's screen draws it.</summary>
         private static Box NavTouch(SkiaPainter p, DesignApp app, NavPlace place)

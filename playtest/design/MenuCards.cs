@@ -26,7 +26,7 @@ namespace Bloomlings.Playtest.Design
             Box[] cells=ScreenLayout.Row(tray,3,0,float.MaxValue,false);
             string[] labels={PlaytestText.T("common.restart"),PlaytestText.T("pause.settings"),PlaytestText.T("pause.home")};
             string[] icons={"ui.restart","ui.settings","ui.home"};
-            Action[] actions={()=>{app.CloseOverlay();app.Level?.Restart();app.Round?.Restart();},()=>app.OpenOverlay(Overlay.Settings),app.GoHome};
+            Action[] actions={()=>{app.CloseOverlay();app.Level?.Restart();app.Round?.Restart();},()=>app.OpenOverlay(Overlay.Settings),()=>{if(app.Round!=null)app.LeaveRound();else app.GoHome();}};
             // The owner's blue buttons (2026-12-16: "apply the new buttons"), each over its name; the cream tray with the old
             // glyphs stays the stand-in while a picture is missing.
             bool blue=true;foreach(string icon in icons)blue&=p.HasSprite(GameNavigationDesign.Control(icon)!);

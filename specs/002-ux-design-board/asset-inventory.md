@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 166 | 279 | 445 |
+| UI kit | 166 | 283 | 449 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **341** | **324** | **665** |
+| **All** | **341** | **328** | **669** |
 
 ## Brand
 
@@ -486,6 +486,10 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.home.bubble.treasure` | Home's Treasure Trail bubble (`Decor/bubble-treasure.png`, his Home art: Twig the pirate by an open chest) at the right under Rooftop Romance, the time left on it, opening Treasure Trail; hidden once the expedition is over until the next launch | 2, 3, 710 | Home's right column | idle; pressed; hidden after the final | Medium | no | Later | the bubble's drawn stand-in |
 | `ui.home.bubble.bloompass` | Home's Bloom Pass bubble (`Decor/bubble-bloompass.png`, his golden ticket with the winged heart) at the right under Treasure Trail, the season's time left on it and the "!" while a reward waits, opening the pass' full page | 2, 3, 750 | Home's right column | idle; pressed; a reward waiting | Medium | no | Later | the bubble's drawn stand-in |
 | `ui.home.bubble.gardenrace` | Home's Garden Race bubble (`Decor/bubble-gardenrace.png`, his Home icon: Sprig on the snail with the chequered flag) at the right under the Bloom Pass, the race's time left on it, calling once its result waits; opening the race | 2, 3, 760 | Home's right column | idle; pressed; result waiting | Medium | no | Later | the bubble's drawn stand-in |
+| `ui.home.lives` | Home's lives pill beside the coins' (the owner's word of 2026-12-20, "next to the coins' plaque another one the same, with hearts, with lives"): the same dark pill, his heart (`Decor/life-heart.png`) over its left end with the count on it, the time to the next life (m:ss) or "Full"; a tap on the empty pill gives every life back (the prototype's test) | 2, 3, 770, 771, 772, 773, 774 | The lives (the owner's word and hearts of 2026-12-20) | full; coming back; none | Medium | no | Later | the Rooftop heart |
+| `ui.lives.heart` | The lives' hearts: his whole heart (`Decor/life-heart.png`, a life) and his broken one (`Decor/life-heart-broken.png`, a life lost, out of lives), 512 px at most | 770, 771, 772, 773, 774 | The lives (the owner's word and hearts of 2026-12-20) | idle | Small | no | Later | the Rooftop heart |
+| `ui.lives.lost` | A life lost (a round left in its middle): back on Home his broken heart pops over the pill's heart and falls away fading, "−1" beside it, 1.6 s | 772 | The lives (the owner's word and hearts of 2026-12-20) | popping; falling | Small | no | Later | none (not in the game yet) |
+| `ui.lives.none` | The out-of-lives card: Play tapped with no life left opens the popup card with his broken heart rocking, the time to the next life, the note on the 25 minutes, and OK | 773 | The lives (the owner's word and hearts of 2026-12-20) | idle | Large | no | Later | none (not in the game yet) |
 | `ui.minigame.rooftop` | Rooftop Romance's page (the owner's Rooftop_Romance_Full.zip of 2026-12-18 and his README; the plan's Bloom Makeover, catalogue game 23): the owner's terrace for 14 February scaled as a whole across the screen, over its sky the header (info, the logo, close), the chests' bar with the hearts' plaque beside it and the time left; in the scene the pointing hand where the next piece goes, a tap on it buying the piece for its hearts (the owner's example of 2026-12-18: no green button) | 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660 | Rooftop Romance (the owner's scene of 2026-12-18) | empty; appearing; a chapter's chest; the linen; the night; no hearts; done; the finale | Screen | no | Later | the parts' own stand-ins |
 | `ui.minigame.rooftop.ground` | Rooftop Romance's terrace by day and by night (`Decor/rooftop-day.jpg`, `rooftop-night.jpg`, the scene's whole 862 x 1825): the scene as wide as the screen on its bottom, the sky's top row carried up over the free height; whole in the middle on a wider screen, the plum `minigame.rooftop.backdrop` round it; at step 17 the night fades in over the day in 0.95 s under every object | 641, 642, 643, 644, 645, 646, 647, 648, 649, 650 | Rooftop Romance (the owner's scene of 2026-12-18) | day; the night fading in; night | Screen | no | Later | the plum backdrop |
 | `ui.minigame.rooftop.layer` | Rooftop Romance's objects (`Decor/rooftop-<object>.png`: lanterns, the piano's rug, the piano, its stool, the rose arch, the little trees, the big rug, the chairs, the table, the linen, the desserts, the glasses, the bouquet, the cake cart, the balloons and gifts, the petals, the candles, the surprise), each stretched to its layer's box of the owner's scene.json in z order, mirrored where flipped, shown by his rule (step <= progress and progress < until); a step's objects appear together in 0.48 s (0.80 -> 1.04 -> 1.00 about their foot, from 16 px up), the linen fading in over the table, which goes after | 641, 642, 643, 644, 645, 646, 647, 648, 649, 650 | Rooftop Romance (the owner's scene of 2026-12-18) | in place; appearing | Large | no | Later | none (a missing picture is left out) (not in the game yet) |

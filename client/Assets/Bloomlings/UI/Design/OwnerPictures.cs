@@ -423,6 +423,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>His golden ticket with the winged heart (640 × 415): the Home bubble's picture.</summary>
         public const string BloomPassBubble = "bubble-bloompass";
 
+        // The lives (the owner's two hearts of 2026-12-20, tools/lives/prepare_lives.py): cleaned of specks, 512 px at most.
+
+        /// <summary>His whole red heart: a life (Home's lives pill).</summary>
+        public const string LifeHeart = "life-heart";
+
+        /// <summary>His broken heart: a life lost, out of lives.</summary>
+        public const string LifeHeartBroken = "life-heart-broken";
+
         // Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20, tools/garden-race/prepare_gardenrace.py): his sprites
         // as they came, his logo and Home icon fitted, his three scene parts as JPEGs.
 
@@ -814,6 +822,8 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
             _ when BloomRewardsSlot(picture) is string bloom => bloom,
             _ when GardenRaceSlot(picture) is string race => race,
+            LifeHeart => "ui.lives.heart",
+            LifeHeartBroken => "ui.lives.heart",
             GardenRaceBubble => "ui.home.bubble.gardenrace",
             BloomPassLogo => "ui.bloompass.logo",
             BloomPassHeader or BloomPassHeaderFile => "ui.bloompass.header",

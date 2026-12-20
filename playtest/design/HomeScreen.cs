@@ -142,6 +142,9 @@ namespace Bloomlings.Playtest.Design
             {
                 Box coin = CoinPill(p, r, app.ShownPetals, look.Store ? app.OpenStore : (Action?)null);
                 Kit.SparkleBurst(p, coin.CenterX, coin.CenterY, coin.Height, app.SinceRewardBurst);
+
+                // The lives (the owner's word of 2026-12-20): a pill like the coins' beside it, at its left.
+                LivesUi.Pill(p, app, LivesPillBox(r));
             }
             else
             {
@@ -866,7 +869,8 @@ namespace Bloomlings.Playtest.Design
             var boxes = new List<Box>
             {
                 Kit.Touch(p, MockAvatar(r)),
-                Kit.Touch(p, r.Petals),
+                Kit.Touch(p, CoinPillBox(r)),
+                Kit.Touch(p, LivesPillBox(r)),
                 Kit.Touch(p, MockSettings(r)),
                 Kit.Touch(p, HomeBubbles.Bar(r)),
                 Kit.Touch(p, MockPlay(r)),
@@ -1064,6 +1068,23 @@ namespace Bloomlings.Playtest.Design
             p.PopTransform();
         }
 
+        /// <summary>The header's pills (the owner's word of 2026-12-20, the lives beside the coins): each this share of the width, this far apart.</summary>
+        public const float HeaderPillShare = 0.25f, HeaderPillGap = 0.075f;
+
+        /// <summary>The coins' pill in the mockup's header: the right of the two pills.</summary>
+        public static Box CoinPillBox(ReferenceHomeRegions r)
+        {
+            float h = r.W * 0.078f;
+            return Box.FromCenter(r.Petals.CenterX + (r.W * (HeaderPillShare + HeaderPillGap) / 2f) + (h * 0.3f), r.Petals.CenterY, r.W * HeaderPillShare, h);
+        }
+
+        /// <summary>The lives' pill in the mockup's header: the left of the two pills.</summary>
+        public static Box LivesPillBox(ReferenceHomeRegions r)
+        {
+            float h = r.W * 0.078f;
+            return Box.FromCenter(r.Petals.CenterX - (r.W * (HeaderPillShare + HeaderPillGap) / 2f) + (h * 0.3f), r.Petals.CenterY, r.W * HeaderPillShare, h);
+        }
+
         /// <summary>
         /// The mockup's Coins in the header (2026-12-14): a dark pill (<see cref="UiRaster.HeaderPill"/>) with the coin over its
         /// left end, the "+" badge on the coin while the Store is open, the amount in white. Returns the coin's box.
@@ -1073,7 +1094,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.pill.petals");
             p.Mark("ui.home.coins");
             float h = r.W * 0.078f;
-            Box pill = Box.FromCenter(r.Petals.CenterX + (h * 0.3f), r.Petals.CenterY, r.W * 0.30f, h);
+            Box pill = CoinPillBox(r);
             p.Picture("ui.home.coins.pill", pill, (w, hh) => UiRaster.HeaderPill(w, hh, C.HeaderPill));
             Box coin = Box.FromCenter(pill.Left + (h * 0.1f), pill.CenterY, h * 1.45f, h * 1.45f);
             Kit.Petal(p, coin);

@@ -184,6 +184,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         GardenRace,
 
+        /// <summary>"Out of lives" (<see cref="LivesUi.OutOfLives"/>; the owner's word of 2026-12-20): Play tapped with no life left.</summary>
+        NoLives,
+
         /// <summary>
         /// Heart Week's map page (<see cref="HeartWeekScreen"/>; the owner's word of 2026-12-15, after Squeeze Pop's Rail Rush
         /// map), opened from its Home bubble and again after each of its levels.
@@ -327,6 +330,7 @@ namespace Bloomlings.Playtest.Design
             Pass.Attach(this);
             Race = new GardenRaceSession(dataFolder);
             Race.Attach(this);
+            Lives = new LivesSession(dataFolder);
             // A level of the main run ended without a win after a tap (restarted, left): the race's streak ends.
             Stats.Ended = a => { if (a.Set == "main" && a.Outcome != Bloomlings.Client.Meta.Stats.RoundOutcome.Won && (a.Taps > 0 || a.Jams > 0)) Race.Lose(); };
             Content = content;
@@ -410,6 +414,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The page's Level button: the season's next level (its levels play in order, a loss replays it).</summary>
         public void PlayHeartWeek()
         {
+            if (Lives.Count(LocalNow) <= 0)
+            {
+                OpenOverlay(Overlay.NoLives);
+                return;
+            }
+
             if (HeartWeek != null && !HeartWeek.Trail.Done(HeartWeek.Wins))
             {
                 OpenEvent(HeartWeek.Pack, HeartWeek.Trail.NextLevel(HeartWeek.Wins), season: true);
@@ -659,6 +669,8 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.BloomRewards)
             || IsOpen(Overlay.BloomPass)
             || IsOpen(Overlay.GardenRace)
+            || IsOpen(Overlay.NoLives)
+            || (Screen == Screen.Home && LivesUi.Moving(this))
             || IsOpen(Overlay.Explainer)
             || Now - _explainerClosedAt < ExplainerClock.AfterCloseSeconds
             || (IsOpen(Overlay.RoundStats) && Now - StatsClearAt < RoundStatsCard.ClearSeconds + 0.1f)
@@ -680,7 +692,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -722,6 +734,13 @@ namespace Bloomlings.Playtest.Design
 
         public void StartLevel()
         {
+            // No life left (the owner's word of 2026-12-20): "Out of lives" with the time to the next one instead.
+            if (Lives.Count(LocalNow) <= 0)
+            {
+                OpenOverlay(Overlay.NoLives);
+                return;
+            }
+
             if (NewLevelsSoon(Meta.CurrentLevel)) ShowNewLevelsSoon();
             else if (_runtimePreparation) NextLevel(); else LoadLevel(Meta.CurrentLevel);
         }
@@ -1379,15 +1398,7 @@ namespace Bloomlings.Playtest.Design
                     CloseProfile();
                     return true;
                 case Screen.RoundLevel:
-                    if (Round?.Browse?.Season == true)
-                    {
-                        ReturnToHeartWeek();
-                    }
-                    else
-                    {
-                        GoHome();
-                    }
-
+                    LeaveRound();
                     return true;
                 default:
                     return false;
@@ -1723,6 +1734,34 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The pass page's rows' scroll (pixels), or null for the one that shows the tier being earned.</summary>
         public float? PassScroll { get; set; }
+
+        /// <summary>The player's lives (the owner's word of 2026-12-20), kept in the data folder.</summary>
+        public LivesSession Lives { get; }
+
+        /// <summary>
+        /// Whether leaving the round level now would leave it in its middle (the owner's word of 2026-12-20: "you lose a life when
+        /// you leave a round yourself, in the middle, not finished; a lost round costs none"): a round level after its first tap,
+        /// neither won nor lost (jammed or stuck).
+        /// </summary>
+        public bool InMidRound => Screen == Screen.RoundLevel && Round != null && Round.Play.Status == Bloomlings.Core.Rounds.RoundStatus.Playing && Round.Play.Inputs.Count > 0;
+
+        /// <summary>The player leaves the round level himself (the pause card's Home, the system back): a life lost when it is in its middle.</summary>
+        public void LeaveRound()
+        {
+            if (InMidRound)
+            {
+                Lives.Lose(LocalNow, Now);
+            }
+
+            if (Round?.Browse?.Season == true)
+            {
+                ReturnToHeartWeek();
+            }
+            else
+            {
+                GoHome();
+            }
+        }
 
         /// <summary>Garden Race (the owner's pack of 2026-12-20): the race, kept in the data folder.</summary>
         public GardenRaceSession Race { get; }
@@ -2343,6 +2382,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.GardenRace:
                         GardenRaceScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.NoLives:
+                        LivesUi.OutOfLives(p, this, since);
                         break;
                     case Overlay.HeartWeek:
                         HeartWeekScreen.Draw(p, this, since);

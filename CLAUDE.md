@@ -1149,6 +1149,20 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   player drawn over the others; his footer with the fire, "Win Streak", his four slots (done, the current one ×1.12, next) and the game's green Play (the next
   level of the main run); its (i) the explainer (the goal, the chests, the streak). Pictures by `tools/garden-race/prepare_gardenrace.py`;
   tokens `ui.gardenrace.*`; preview frames 760–767. Unity is not ported.
+- Lives (the owner's word and two hearts of 2026-12-20: "we bring in lives; beside the coins' plaque on Home another such plaque
+  with hearts; 5 by default, each comes back in 25 minutes, with a timer; a life is spent when the player leaves a round himself,
+  in its middle, not finished; a lost round costs none"): in the full playtest the engine-free `Meta/Lives/Lives.cs` (`LivesTests`:
+  `Max` 5, `RegenMinutes` 25, each life back 25 minutes after the one before, the clock starting when the first is spent from
+  full, a clock going back restarting the wait; `Format` / `Parse`), kept in the data folder (`lives.txt`, the playtest's
+  `LivesSession`); Home's header shows a pill like the coins' at their left (`HomeScreen.LivesPillBox`, `CoinPillBox`, the dark
+  pill, his heart `Decor/life-heart.png` over its left end with the count, the time to the next life as m:ss or "Full", slot
+  `ui.home.lives`); leaving a round level after its first tap while it is still playing (the pause card's Home, the system back;
+  `DesignApp.InMidRound`, `LeaveRound`) spends a life, his broken heart (`life-heart-broken.png`) popping under the pill's and
+  falling away with "−1" on Home; a restart, a loss or a win costs none; with no life left Level N (and Heart Week's Level button)
+  opens "Out of lives" (`Overlay.NoLives`: his broken heart rocking, "Next life in m:ss", the note, OK) instead of the level;
+  a tap on the empty pill gives every life back (the prototype's test). Pictures by `tools/lives/prepare_lives.py`; preview frames
+  770–774. The constitution (v2.0.0, "no lives or energy gates") does not have them yet: its amendment waits for the owner.
+  Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "life-heart.png",
+    "source": "heart.png",
+    "how": "specks 6 px off its solid part cleared, cut to its box, 512 px at most",
+    "width": 512,
+    "height": 440,
+    "sourceSha256": "dd4d06eb6bb03c0ff831d4c76505054f661fc465121b7204cbe1e8b9ac78400a",
+    "sha256": "00d544ec1ed722b570c8a788d866ae537d96ad98192b2db1bc9f1c6a52ff009c"
+  },
+  {
+    "file": "life-heart-broken.png",
+    "source": "heart-broken.png",
+    "how": "specks 6 px off its solid part cleared, cut to its box, 512 px at most",
+    "width": 512,
+    "height": 434,
+    "sourceSha256": "92d76c0cb92c473bb06bc33839ef995145923d6e7116b525e8baee13d4ecc0dd",
+    "sha256": "ecda62d42a18096b73acc1c7da4df28b8e4d97f392cb6c3c6ae785e22add8ed1"
+  }
+]

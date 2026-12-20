@@ -544,6 +544,17 @@ says, the demo's Play, (i), × and lettering are not taken: the game's green Pla
 | V8 | `gardenrace-goal.png`, `-timer.png`, `-tooltip.png`, `-pointer.png`, `-dust.png` | as sent | the goal plaque, the timer pill, the tooltip, the pointer, the dust | their slots |
 | V9 | `bubble-gardenrace.png` | 638 × 640 | his Home icon: Home's bubble | `ui.home.bubble.gardenrace` |
 
+## W. Lives (the owner's hearts of 2026-12-20)
+
+The player's lives (the owner's word of 2026-12-20: five, each coming back in 25 minutes, one lost when the player leaves a round in
+its middle himself), in the Decor folder (names `OwnerPictures.LifeHeart`, `LifeHeartBroken`; drawn by the playtest's `LivesUi`). The
+originals stay in `tools/lives/source/`; `python3 -I tools/lives/prepare_lives.py` cleans them.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| W1 | `life-heart.png` | 512 × 440 | the red heart over the lives pill's left end, the count on it | `ui.lives.heart` |
+| W2 | `life-heart-broken.png` | 512 × 434 | the broken heart: a life lost (falling on Home with "−1") and the Out of lives card | `ui.lives.heart` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,
