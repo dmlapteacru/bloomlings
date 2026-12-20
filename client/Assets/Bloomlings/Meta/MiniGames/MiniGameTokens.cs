@@ -34,6 +34,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         Can,
         /// <summary>Treasure Trail: a die a roll (none once the expedition is over).</summary>
         Die,
+
+        /// <summary>The Bloom Pass: its hearts, <see cref="BloomPassPlan.HeartsPerToken"/> a token, filling its tiers.</summary>
+        PassHeart,
     }
 
     /// <summary>
@@ -52,7 +55,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             _ => 1,
         };
 
-        /// <summary>The mini-games a win pays in the prototype, in the Home bubbles' order (all ten since Flower Pop and Treasure Trail of 2026-12-19).</summary>
-        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die };
+        /// <summary>
+        /// The mini-games a win pays in the prototype, in the Home bubbles' order (all ten since Flower Pop and Treasure Trail of
+        /// 2026-12-19, and the Bloom Pass' hearts since 2026-12-20).
+        /// </summary>
+        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die, MiniGameToken.PassHeart };
+
+        /// <summary>What <paramref name="tokens"/> of a win come to for <paramref name="token"/>: the pass' hearts three a token, the others one.</summary>
+        public static int Amount(MiniGameToken token, int tokens) => token == MiniGameToken.PassHeart ? tokens * BloomPassPlan.HeartsPerToken : tokens;
     }
 }

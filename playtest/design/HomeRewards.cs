@@ -58,6 +58,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Net => "minigame:butterfly",
             MiniGameToken.Can => "minigame:flowerpop",
             MiniGameToken.Die => "minigame:treasure",
+            MiniGameToken.PassHeart => BloomPassScreen.BubbleKey,
             _ => "minigame:droplet",
         };
 
@@ -92,6 +93,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Die:
                     app.Treasure.AddDice(count);
+                    break;
+                case MiniGameToken.PassHeart:
+                    app.Pass.AddHearts(count);
                     break;
                 default:
                     app.Droplet.Game.AddDrops(count);
@@ -210,7 +214,7 @@ namespace Bloomlings.Playtest.Design
 
                 (float X, float Y) hover = HomeRewardFlight.FanSpot(i, n, from, unit * HomeRewardFlight.FanSpread(n));
                 (float X, float Y) to = (bubble.CenterX, bubble.Top + (bubble.Height * 0.38f));
-                string label = "+" + reward.Tokens;
+                string label = "+" + MiniGameTokens.Amount(token, reward.Tokens);
                 if (HomeRewardFlight.Token(i, n, t, from, hover, to) is FlightPose pose)
                 {
                     Flier(p, pose, size, box => TokenArt(p, token, box), label);
@@ -257,6 +261,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Die:
                     Picture(p, TreasureTrailScreen.Die, box, C.TreasureDie);
+                    break;
+                case MiniGameToken.PassHeart:
+                    RooftopRomanceScreen.Heart(p, box.Inset(box.Width * 0.08f, box.Height * 0.1f));
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

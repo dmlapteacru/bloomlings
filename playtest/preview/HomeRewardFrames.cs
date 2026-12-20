@@ -120,7 +120,8 @@ namespace Bloomlings.Playtest.Preview
             {
                 // Timed by the tokens' count (each new mini-game's token pops out 0.08 s later), before the first one takes off.
                 DesignApp app = HomeAt(p, data, 31, DifficultyClass.Normal, HomeRewardFlight.PopAt(MiniGameTokens.Prototype.Count - 1) + 0.2f);
-                Expect(p.Texts.Count(t => t.Text == "+1") == MiniGameTokens.Prototype.Count, "every token hovering, each with its +1");
+                Expect(p.Texts.Count(t => t.Text == "+1") == MiniGameTokens.Prototype.Count(g => MiniGameTokens.Amount(g, 1) == 1) && Shows(p, "+" + MiniGameTokens.Amount(MiniGameToken.PassHeart, 1)),
+                    "every token hovering, each with its +1 (the pass' hearts with their +3)");
                 Expect(p.DrawnSprites.Contains(PainterBase.DecorPrefix + OwnerPictures.GardenShovel) || !p.HasSprite(PainterBase.DecorPrefix + OwnerPictures.GardenShovel), "the owner's shovel among them");
             });
 
@@ -148,7 +149,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(over, p, Frame);
                 Expect(over.HomeReward == null && !p.Slots.Contains(HomeRewards.Slot), "the hand-out ends by itself");
                 DesignApp app = HomeAt(p, data, 35, DifficultyClass.Hard, HomeRewardFlight.LandAt(MiniGameTokens.Prototype.Count - 1, MiniGameTokens.Prototype.Count) + 0.1f);
-                Expect(p.Texts.Count(t => t.Text == "+2") == MiniGameTokens.Prototype.Count, "+2 beside each bubble");
+                Expect(p.Texts.Count(t => t.Text == "+2") == MiniGameTokens.Prototype.Count(g => MiniGameTokens.Amount(g, 2) == 2) && Shows(p, "+" + MiniGameTokens.Amount(MiniGameToken.PassHeart, 2)),
+                    "+2 beside each bubble (+6 beside the pass')");
                 Expect(app.SlingshotPhysics.Game.Acorns == SlingshotPhysicsGame.StartAcorns + 2, "the slingshot got its two acorns");
             });
         }

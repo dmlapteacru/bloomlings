@@ -812,6 +812,12 @@ namespace Bloomlings.Playtest.Design
                     app.OpenTreasure, false, true, right++, app.Treasure.TimerText(app.LocalNow)));
             }
 
+            // The Bloom Pass (the owner's mockup of 2026-12-20, "through a bubble, the bubble opens the pass's full page"): at the
+            // right under Treasure Trail, his golden ticket, the season's time left on it and the "!" while a reward waits.
+            app.Pass.Ensure(app.LocalNow);
+            list.Add(new Bubble(BloomPassScreen.BubbleKey, PlaytestText.T("bloompass.bubble"), OwnerPictures.BloomPassBubble, "ui.home.bubble.bloompass",
+                app.OpenPass, app.Pass.Game.Claimable > 0, true, right++, app.Pass.TimerText(app.LocalNow)));
+
             // Home's team (the owner's mockup of 2026-12-17: "a button on the screen at the bottom right over the menu, a brush, in a
             // bubble"): the Looks bubble at the right column's bottom opens "My Glade", calling (hopping) until it was opened once
             // (the mockup's first-time tip). It is added last, at the bottom row. Since the owner's word of 2026-12-20 the menu's

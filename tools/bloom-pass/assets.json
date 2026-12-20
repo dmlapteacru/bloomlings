@@ -1,0 +1,38 @@
+[
+  {
+    "file": "bloompass-logo.png",
+    "source": "logo.png",
+    "how": "specks 6 px off its solid part cleared, cut to its box, 1024 px at most",
+    "width": 1024,
+    "height": 516,
+    "sourceSha256": "9d23c8740198d5fdfc136f8cdbb392e778179e8b4ab40930c8782c78a0ceff67",
+    "sha256": "e8606ea7664d2c180704ac86dcb79be3f42dc7a78d309d0cfc19654d0ede9699"
+  },
+  {
+    "file": "bubble-bloompass.png",
+    "source": "ticket.png",
+    "how": "specks 6 px off its solid part cleared, cut to its box, 640 px at most",
+    "width": 640,
+    "height": 415,
+    "sourceSha256": "545b4d85001e1d89e8764d6d19c6f3337298f0e113b05daec55ef888ccd94528",
+    "sha256": "f3bdb30c43c4985999b29942a536353a019bcb419a5cd034a465457bd433cf2f"
+  },
+  {
+    "file": "bloompass-header.jpg",
+    "source": "header.png",
+    "how": "JPEG 88 at its size",
+    "width": 1860,
+    "height": 845,
+    "sourceSha256": "47cdca93df2f04393b072760f476fcf613c1547ae3e0b8fa4139fd640a26c996",
+    "sha256": "ce42086a554b61a0abc535d8b281514acc6796dfd316c97004c565fa66b205ba"
+  },
+  {
+    "file": "bloompass-well.jpg",
+    "source": "hearts-background.png",
+    "how": "JPEG 88 at its size",
+    "width": 1122,
+    "height": 1402,
+    "sourceSha256": "b4813bb8d24cd9d29acf488ac7109d950b236943d50e1cd24ae2a909b0c6883f",
+    "sha256": "7f3ee0913f3989df694d6f1d23af37a34c9a05331227ff5a39b2633e8d876cd4"
+  }
+]

@@ -507,6 +507,23 @@ check and the album's padlock are used. A missing picture is drawn.
 | T3 | `bloomrewards-chip-claimed.png`, `-active.png`, `-locked.png` | 624 × 480 each | the nodes: granted, the next (with leaves), ahead | `ui.bloomrewards.node` |
 | T4 | `bloomrewards-reward-claimed.png`, `-active.png`, `-locked.png` | 1120 × 368 each | the cards: granted, the next (gold with rays), ahead | `ui.bloomrewards.row` |
 
+## U. Bloom Pass (the owner's pictures of 2026-12-20)
+
+The pass' full page opened from its Home bubble (the owner's mockup "Bloom Pass · Sweet Hearts" and his four pictures, "we need a
+golden pass; through a bubble, the bubble opens the pass's full page"), in the Decor folder (names `OwnerPictures.BloomPass*`; the
+kit's `BloomPassLook` lays it out, the playtest's `BloomPassScreen` draws it). The originals and the mockup stay in
+`tools/bloom-pass/source/`; `python3 -I tools/bloom-pass/prepare_bloompass.py` prepares them (records in `SOURCE.md` and the
+notices). The mockup's own (i), close, nodes, cards, buttons, check, padlock and reward icons are not taken: the game's blue (i),
+red round close, Bloom Rewards' nodes and cards, green pill, check, the album's padlock, coin heaps, boosters, Rooftop Romance's
+heart and chest and the profile's avatars are used. A missing picture is drawn.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| U1 | `bloompass-header.jpg` | 1860 × 845, JPEG | Bloom as a cupid with a letter in the blossoming garden, covering the page's top | `ui.bloompass.header` |
+| U2 | `bloompass-logo.png` | 1024 × 516 | "Bloom Pass" on the wooden sign with roses, "Sweet Hearts" on the ribbon | `ui.bloompass.logo` |
+| U3 | `bloompass-well.jpg` | 1122 × 1402, JPEG | the deep red background with faint hearts, covering the rows' well | `ui.bloompass.well` |
+| U4 | `bubble-bloompass.png` | 640 × 415 | the golden ticket with the winged heart: Home's bubble and the purchase's picture | `ui.home.bubble.bloompass` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

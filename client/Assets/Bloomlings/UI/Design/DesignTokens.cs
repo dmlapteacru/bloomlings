@@ -236,6 +236,19 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba BloomRewardsWell = Rgba.FromHex("#125B42");
             public static readonly Rgba BloomRewardsTrack = Rgba.FromHex("#A9E502");
             public static readonly Rgba BloomRewardsTrackDeep = Rgba.FromHex("#2F7A3B");
+
+            /// <summary>
+            /// The Bloom Pass page (the owner's mockup of 2026-12-20): the cream panel under the scene and its warm rim, his well's
+            /// deep red (its stand-in), the track's pale rose ahead and its gold over the reached tiers, the gold line under the last
+            /// reached tier, and the soft gold glow round a reward that can be claimed.
+            /// </summary>
+            public static readonly Rgba BloomPassPanel = Rgba.FromHex("#FFF3DE");
+            public static readonly Rgba BloomPassPanelRim = Rgba.FromHex("#E9C892");
+            public static readonly Rgba BloomPassWell = Rgba.FromHex("#7B0325");
+            public static readonly Rgba BloomPassTrack = Rgba.FromHex("#E79AA8");
+            public static readonly Rgba BloomPassTrackFill = Rgba.FromHex("#F7C548");
+            public static readonly Rgba BloomPassLine = Rgba.FromHex("#F9B931");
+            public static readonly Rgba BloomPassGlow = Rgba.FromHex("#FFE27A");
             /// Treasure Trail (the owner's pack "V5 Light" of 2026-12-19): the sea's and the night's stand-ins while his pictures load,
             /// the board's soft shadows, the warm light behind a chest and over the current island on the map, a fork's glow, the
             /// fog's stand-in, the wood's and the die's stand-ins, the dark brown of the map's dashed route (his demo's #703315) and
@@ -946,6 +959,13 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.bloomrewards.well"] = BloomRewardsWell,
                 ["ui.bloomrewards.track"] = BloomRewardsTrack,
                 ["ui.bloomrewards.track_deep"] = BloomRewardsTrackDeep,
+                ["ui.bloompass.panel"] = BloomPassPanel,
+                ["ui.bloompass.panel_rim"] = BloomPassPanelRim,
+                ["ui.bloompass.well"] = BloomPassWell,
+                ["ui.bloompass.track"] = BloomPassTrack,
+                ["ui.bloompass.track_fill"] = BloomPassTrackFill,
+                ["ui.bloompass.line"] = BloomPassLine,
+                ["ui.bloompass.glow"] = BloomPassGlow,
                 ["minigame.treasure.sea_top"] = TreasureSeaTop,
                 ["minigame.treasure.sea_bottom"] = TreasureSeaBottom,
                 ["minigame.treasure.night_top"] = TreasureNightTop,

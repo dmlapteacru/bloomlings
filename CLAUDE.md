@@ -1093,6 +1093,32 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the next card). The mockup's fire "×2", gift and timer are not taken: the game has no such multiplier or deadline (the pill
   says the wins to go). Pictures by `tools/bloom-rewards/prepare_bloomrewards.py` (originals and the mockup in
   `tools/bloom-rewards/source/`); tokens `ui.bloomrewards.*`; `BloomRewardsLookTests`; preview frames 730–735. Unity is not ported.
+- Bloom Pass, the season's golden pass (the owner's mockup "Bloom Pass · Sweet Hearts" and his four pictures of 2026-12-20: "we need a
+  golden pass"; "through a bubble, the bubble opens the pass's full page"): in the full playtest Home's pass bubble at the right under
+  Treasure Trail (`ui.home.bubble.bloompass`, his golden ticket `Decor/bubble-bloompass.png`, the season's time left on it, calling
+  while a reward waits) opens `BloomPassScreen` (`Overlay.BloomPass`, `DesignApp.OpenPass`), a full page. Its rules are the
+  engine-free `Meta/MiniGames/BloomPassGame.cs` (`BloomPassTests`): twenty tiers of ten hearts (`BloomPassPlan`, test data: the
+  mockup's tiers 7–10 as it shows them, coins, booster charges, a booster without limit for some minutes (shown, the save has no timed
+  boosters, so it credits nothing), the gift chest of coins and boosters, the profile's Heart Princess and Heart King avatars at tiers
+  10 and 20), each a free and a premium reward; a won level's token gives the pass three hearts (`MiniGameToken.PassHeart`, the
+  eleventh, `MiniGameTokens.Amount`: Normal 3, Hard 6, Super Hard 9), flying into its bubble with "+3"; a reached tier's free reward is
+  claimed by its green Claim, its premium one once the premium pass is unlocked (the green "$9.99", no purchase confirmation of
+  the game's: the owner's word of 2026-12-20, "it is paid through Google, which shows its own popup"; the playtest unlocks at once),
+  each once: credited first through `EventRewards` under `bloompass/<player>/<season>/
+  <tier>/<free|premium>` (coins, charges, the avatar owned and shown), then marked claimed; the season fourteen days from the first
+  open, a new launch once it is over (and on the dev row's new profile); the state in the data folder (`bloom-pass.txt`, written whole
+  with a `.bak`, `BloomPassSession`). The page (the kit's `BloomPassLook`, in units of his 935-wide mockup): his header scene (Bloom
+  as a cupid with a letter, `Decor/bloompass-header.jpg`) covering the top with the game's blue (i) and red round close, his logo
+  (`bloompass-logo.png`) and the time left on the cream pill; a cream panel with the hearts bar (Rooftop Romance's heart, a tap adding
+  ten, the prototype's test; the game's channel in pink with "n/10", its fill running from empty on opening; the next tier's gold node);
+  his red well with hearts (`bloompass-well.jpg`) with "Free" on the cream pill, "Premium" with the crown over the green "$9.99" pill
+  ("Unlocked" with the check after), the track down the middle (gold over the reached tiers) and the gold line under the last reached
+  one, each tier Bloom Rewards' node (green reached, gold with leaves and breathing being earned, cream ahead) between a cream free card
+  and a gold premium card (Bloom Rewards' cards, 9-sliced), the reward with "×N" (minutes for one without limit), a soft glow and Claim
+  while it can be claimed (a claim pops and the check pops in), the album's padlock while premium is locked (springing open after the
+  purchase); the rows scroll, opening on the tier being earned with two above (`PassScroll`); its (i) the explainer (the bar, the free
+  card, the price). Pictures by `tools/bloom-pass/prepare_bloompass.py` (originals and the mockup in `tools/bloom-pass/source/`); tokens
+  `ui.bloompass.*`; preview frames 750–757. Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

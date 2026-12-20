@@ -408,6 +408,21 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>His card of a row's state (1120 × 368; the next one's gold with rays): <c>bloomrewards-reward-active</c> …</summary>
         public static string BloomRewardsReward(BloomRowState state) => BloomRewardsPrefix + "reward-" + BloomState(state);
 
+        // The Bloom Pass (the owner's mockup "Bloom Pass · Sweet Hearts" and his four pictures of 2026-12-20,
+        // tools/bloom-pass/prepare_bloompass.py): his logo and ticket cleaned of specks, his header scene and hearts well as JPEGs.
+
+        /// <summary>His logo: "Bloom Pass" on the wooden sign with roses and a heart, "Sweet Hearts" on the red ribbon (1024 × 516).</summary>
+        public const string BloomPassLogo = "bloompass-logo";
+
+        /// <summary>His header scene: Bloom as a cupid with a letter in the blossoming garden (1860 × 845, an opaque JPEG).</summary>
+        public const string BloomPassHeader = "bloompass-header", BloomPassHeaderFile = BloomPassHeader + ".jpg";
+
+        /// <summary>His deep red background with faint hearts (1122 × 1402, an opaque JPEG): the rows' well.</summary>
+        public const string BloomPassWell = "bloompass-well", BloomPassWellFile = BloomPassWell + ".jpg";
+
+        /// <summary>His golden ticket with the winged heart (640 × 415): the Home bubble's picture.</summary>
+        public const string BloomPassBubble = "bubble-bloompass";
+
         /// <summary>The slot of a Bloom Rewards picture (named without its extension), else null.</summary>
         private static string? BloomRewardsSlot(string picture)
         {
@@ -756,6 +771,10 @@ namespace Bloomlings.Client.UI.Design
             _ when TreasureSlot(picture) is string treasure => treasure,
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
             _ when BloomRewardsSlot(picture) is string bloom => bloom,
+            BloomPassLogo => "ui.bloompass.logo",
+            BloomPassHeader or BloomPassHeaderFile => "ui.bloompass.header",
+            BloomPassWell or BloomPassWellFile => "ui.bloompass.well",
+            BloomPassBubble => "ui.home.bubble.bloompass",
             FlowerPopBubble => "ui.home.bubble.flowerpop",
             _ when FlowerPopSlot(picture) is string slot => slot,
             RooftopDay => "ui.minigame.rooftop.ground",

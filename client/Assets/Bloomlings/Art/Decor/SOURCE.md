@@ -236,6 +236,11 @@ same numbers).
   his seven sprites, the card and the mockup): his nodes and cards copied byte for byte, his opaque well saved as a JPEG 90 at its
   size, his card's near-clear specks (alpha under 8) cleared and the card cut to its box; `tools/bloom-rewards/assets.json`
   records each one's source and SHA-256.
+- The Bloom Pass (the owner's mockup "Bloom Pass · Sweet Hearts" and his four pictures of 2026-12-20, "we need a golden pass;
+  through a bubble, the bubble opens the pass's full page"), by `tools/bloom-pass/prepare_bloompass.py` (kept in `tools/bloom-pass/source/`:
+  his logo, ticket, header scene, hearts background and the mockup): the logo and the ticket cleaned of the faint specks round them
+  and cut to their boxes, the scene and the background saved as JPEG 88 at their sizes; `tools/bloom-pass/assets.json` records each
+  one's source and SHA-256.
 - Butterfly Catch (the owner's Butterfly_Catch.zip of 2026-12-19, his demo V2 with its README, shapes.json and pictures; the plan's
   addendum 02, game 16 B, the shaped nets; with his brief Butterfly_Catch_A_Plus.md, the flight A+), by
   `tools/butterfly-catch/prepare_butterfly.py` (kept in `tools/butterfly-catch/source/`: his README, shapes.json, the brief,
@@ -493,6 +498,10 @@ same numbers).
 | `bloomrewards-reward-locked.png` | Bloom Rewards: a cream rounded card (a milestone ahead) | `Reward_Locked.png` `6ff13f2429eae3f370846fc38a9aab3dc9bc9a231d870b413240763a2447382f` | as sent | `6ff13f2429eae3f370846fc38a9aab3dc9bc9a231d870b413240763a2447382f` |
 | `bloomrewards-well.jpg` | Bloom Rewards: a deep green panel with faint leaves at its sides (the well behind the track and the cards) | `Track_Green.png` `bb38ce5a3f54e435da0ec09d49ab4422557d446c5f1084406a7e7d3a0052cb42` | 1122 × 1402 JPEG | `d70d65a212116b0060ec15a9e881a7f77709d966c5194bdee04015befd86e28e` |
 | `bloomrewards-card.png` | Bloom Rewards: a cream rounded card with a raised rim (the popup's card) | `card.webp` `06dbc8f1a5bd763be538b49635be05b75626c07e99cf9afeb52179b5e995c8ab` | near-clear specks cleared, cut to its box, 966 × 1452 | `d909d948ceccbf09c9e15a7e49a4954fe4ca1d622587d44cb1c6642a69323a91` |
+| `bloompass-logo.png` | Bloom Pass: "Bloom Pass" on a wooden sign with two red roses and a cream heart, "Sweet Hearts" on a red ribbon (the pass' logo) | `logo.png` `9d23c8740198d5fdfc136f8cdbb392e778179e8b4ab40930c8782c78a0ceff67` | specks off its solid part cleared, cut to its box, 1024 × 516 | `e8606ea7664d2c180704ac86dcb79be3f42dc7a78d309d0cfc19654d0ede9699` |
+| `bubble-bloompass.png` | Bloom Pass: a golden ticket with a red heart with white wings (Home's pass bubble) | `ticket.png` `545b4d85001e1d89e8764d6d19c6f3337298f0e113b05daec55ef888ccd94528` | specks off its solid part cleared, cut to its box, 640 × 415 | `f3bdb30c43c4985999b29942a536353a019bcb419a5cd034a465457bd433cf2f` |
+| `bloompass-header.jpg` | Bloom Pass: Bloom as a cupid with white wings holding a letter with a heart, in a blossoming garden with a heart arch at sunset (the page's header scene) | `header.png` `47cdca93df2f04393b072760f476fcf613c1547ae3e0b8fa4139fd640a26c996` | 1860 × 845 JPEG | `ce42086a554b61a0abc535d8b281514acc6796dfd316c97004c565fa66b205ba` |
+| `bloompass-well.jpg` | Bloom Pass: a deep red panel with faint hearts (the well behind the rows) | `hearts-background.png` `b4813bb8d24cd9d29acf488ac7109d950b236943d50e1cd24ae2a909b0c6883f` | 1122 × 1402 JPEG | `7f3ee0913f3989df694d6f1d23af37a34c9a05331227ff5a39b2633e8d876cd4` |
 | `slingshot-acorn-sack.png` | a burlap sack full of acorns tied with an orange rope, an acorn drawn on its front (the owner's picture of 2026-12-15, without its two leaves) | `acorn-sack.png` 1536 × 1024 `d5e5d7de46007eaf3835bfd9ed37282597cb27c944dd8aebc99f4367f75ca9fc` | 512 × 493 | `ecde2ea23afcfa8d2097b71a20285334b2e50a32a0a2c4a68344f34a3ef9750e` |
 | `twig-sling.00.png` … `twig-sling.73.png` | Twig seen from behind with his slingshot: at rest, drawing the band back and holding it, the release with sparks at the fork's tips, the follow-through and back to rest (the video's frames 1–6 left out; frames 67–73 interpolated back to frame 0) (the owner's video of 2026-12-16) | `twig-slingshot.mp4` 724 × 1284, 24 fps, 73 frames `06bc36bd169b9a996f7312b0145b38bfbfa9ddd042316a9c1d8429286ddeea4e` | 74 × 560 × 600 | frame 00 `6302abcd9e5409db02d47b0b83c1261b3e09d3b1e12ac88213c705e6bfa50a91` |
 
