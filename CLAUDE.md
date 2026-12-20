@@ -296,7 +296,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `PrimaryActionDesign.MockPlayLetters`), no plaque (so no Hard / Super Hard colour on Home there); every other green button on
   the owner's green pill (`SkinSlices.PillGreen`). The bottom menu (both builds) is the owner's wooden pill with the selected
   place on the green tile with leaves (`Navigation/wood-bar-v2.png`, `green-tile-v1.png`) and the owner's new icons, in the
-  order Store, Leaderboard, Home, Album, Wardrobe (`BottomNav.Order`). The mockup's lives are not taken (the game has none).
+  order Store, Leaderboard, Home, Album, Wardrobe (`BottomNav.Order`). The mockup's lives came in on 2026-12-20 (the lives' pill at the coins' left, below).
   Unity keeps the round badges until it is ported. The offer bubble (liveops plan §4.6, the owner's mockups of
   2026-12-12; kit `OfferCatalog`, `OfferLook`; playtest `OfferCards`; on Home the owner's `Decor/bubble-offer-bloom-chest.png` of 2026-12-14) opens the offer's card, built from the owner's pictures
   of 2026-12-12 ("use this", `Decor/offer-*.png`): the orange frame with flowers at its bottom corners round a cream panel
