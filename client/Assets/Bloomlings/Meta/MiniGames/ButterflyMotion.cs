@@ -295,6 +295,34 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>How fast across a bee must fly before it turns round (so it never flickers flying straight up or down).</summary>
         public float BeeFacingHysteresis { get; set; } = 36f;
 
+        /// <summary>
+        /// A dart (the owner's word of 2026-12-20: "with the levels, sudden moves: a butterfly stands, then suddenly flies fast
+        /// to the side; the bee too; a bit of chaos"): its speed, how fast it gets there, and how often one comes with the
+        /// meadow's chaos (<see cref="ButterflyMotion.Chaos"/>, 0 none): instead of a leg, and after a hover (a standing still).
+        /// </summary>
+        public float DartSpeed { get; set; } = 640f;
+
+        public float DartAcceleration { get; set; } = 4200f;
+
+        public float DartChance { get; set; } = 0.3f;
+
+        public float DartAfterHover { get; set; } = 0.85f;
+
+        /// <summary>
+        /// A net thrown near a bee (the owner's word of 2026-12-20: "so the bee flies into the net; a player never taps a bee"): a
+        /// bee within this reach of where the net lands darts at it, with this chance at full chaos, at this speed.
+        /// </summary>
+        public float LureReach { get; set; } = 320f;
+
+        public float LureChance { get; set; } = 0.8f;
+
+        public float LureSpeed { get; set; } = 900f;
+
+        /// <summary>A butterfly within this reach of where a net lands may dodge away (this chance at full chaos).</summary>
+        public float DodgeReach { get; set; } = 210f;
+
+        public float DodgeChance { get; set; } = 0.35f;
+
         /// <summary>How long a netted bee stays angry.</summary>
         public float BeeAngrySeconds { get; set; } = 1.4f;
     }
@@ -517,6 +545,69 @@ namespace Bloomlings.Client.Meta.MiniGames
         public IReadOnlyList<ButterflyInsect> Insects => _insects;
 
         public ButterflyFlightSettings Settings { get; }
+
+        /// <summary>
+        /// The meadow's chaos, 0 to 1 (the owner's word of 2026-12-20: "with the levels ... a bit of chaos";
+        /// <see cref="ChaosFor"/>): how often insects dart (<see cref="ButterflyFlightSettings.DartChance"/>), how likely a bee near
+        /// a thrown net darts into it and a butterfly near it dodges (<see cref="React"/>). 0, the brief's flight, draws nothing
+        /// more.
+        /// </summary>
+        public float Chaos { get; set; }
+
+        /// <summary>The chaos of meadow <paramref name="meadow"/> of <paramref name="meadows"/>: a third more each meadow, full on the last.</summary>
+        public static float ChaosFor(int meadow, int meadows) => meadows <= 0 ? 0f : Math.Max(0f, Math.Min(1f, (meadow + 1) / (float)meadows));
+
+        /// <summary>
+        /// A net was thrown at (<paramref name="x"/>, <paramref name="y"/>) (field units, where it lands): with the meadow's chaos
+        /// each flying bee within <see cref="ButterflyFlightSettings.LureReach"/> may dart straight at it, and each butterfly within
+        /// <see cref="ButterflyFlightSettings.DodgeReach"/> may flee from it, darting. The net still decides where it lands what it
+        /// holds. Returns how many bees darted at it. Nothing happens at no chaos.
+        /// </summary>
+        public int React(float x, float y)
+        {
+            if (Chaos <= 0f)
+            {
+                return 0;
+            }
+
+            ButterflyFlightSettings s = Settings;
+            int lured = 0;
+            foreach (Flier f in _fliers)
+            {
+                if (f.State != ButterflyState.Flying)
+                {
+                    continue;
+                }
+
+                double dx = f.X - x, dy = f.Y - y, d = Math.Sqrt((dx * dx) + (dy * dy));
+                double roll = Unit(ref f.ChaosRng);
+                if (f.Bee)
+                {
+                    if (d < s.LureReach && roll < s.LureChance * Chaos)
+                    {
+                        f.AwayX = x;
+                        f.AwayY = y;
+                        f.Gliding = false;
+                        f.Pausing = false;
+                        f.HoverNext = false;
+                        f.ArmIn = 0;
+                        double speed = s.LureSpeed * SpeedScale(f);
+                        Plan(f, Move.Toward, ButterflyLeg.Arc, speed, s.FastHz, speed * 0.5);
+                        f.Darting = true;
+                        Refresh(f.Id);
+                        lured++;
+                    }
+                }
+                else if (d < s.DodgeReach && roll < s.DodgeChance * Chaos)
+                {
+                    Flee(f, x, y);
+                    f.Darting = true;
+                    Refresh(f.Id);
+                }
+            }
+
+            return lured;
+        }
 
         /// <summary>The game seconds flown so far (it stops while the game is paused).</summary>
         public float Time => (float)(_time + _carry);
@@ -971,7 +1062,8 @@ namespace Bloomlings.Client.Meta.MiniGames
             Locate(f, out int c, out double u);
             double cap = f.Cap[c] + ((f.Cap[c + 1] - f.Cap[c]) * u);
             double want = Math.Min(f.LegSpeed, cap);
-            f.Speed = f.Speed < want ? Math.Min(want, f.Speed + (s.Acceleration * h)) : Math.Max(want, f.Speed - (s.Deceleration * 1.5 * h));
+            double acceleration = f.Darting ? s.DartAcceleration : s.Acceleration;
+            f.Speed = f.Speed < want ? Math.Min(want, f.Speed + (acceleration * h)) : Math.Max(want, f.Speed - (s.Deceleration * 1.5 * h));
             f.Along += f.Speed * h;
             if (f.Along >= f.Length)
             {
@@ -1137,6 +1229,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             Enter,
             Centre,
             Goal,
+            Toward,
         }
 
         private void EndLeg(Flier f)
@@ -1150,9 +1243,17 @@ namespace Bloomlings.Client.Meta.MiniGames
                 f.State = ButterflyState.Flying;
             }
 
-            if (f.Leg == ButterflyLeg.Hover)
+            bool stood = f.Leg == ButterflyLeg.Hover;
+            if (stood)
             {
                 f.Pausing = false;
+            }
+
+            if (stood && !f.HasGoal && !f.HoverNext && Chaos > 0f && Unit(ref f.ChaosRng) < Settings.DartAfterHover * Chaos)
+            {
+                // It stood still, then suddenly darts off to the side.
+                Dart(f);
+                return;
             }
 
             if (f.HasGoal)
@@ -1199,6 +1300,12 @@ namespace Bloomlings.Client.Meta.MiniGames
                 f.PairWith = -1;
                 double part = CalmSpeed(f);
                 Plan(f, Move.Part, ButterflyLeg.Arc, part, CalmHz(f), part);
+                return;
+            }
+
+            if (Chaos > 0f && Unit(ref f.ChaosRng) < s.DartChance * Chaos)
+            {
+                Dart(f);
                 return;
             }
 
@@ -1250,6 +1357,17 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             double calm = CalmSpeed(f);
             Plan(f, Move.Arc, ButterflyLeg.Arc, calm, CalmHz(f), calm);
+        }
+
+        /// <summary>A dart: a short arc to the side at <see cref="ButterflyFlightSettings.DartSpeed"/>, reached almost at once, at the fast rhythm.</summary>
+        private void Dart(Flier f)
+        {
+            ButterflyFlightSettings s = Settings;
+            f.Gliding = false;
+            f.Pausing = false;
+            double speed = s.DartSpeed * SpeedScale(f);
+            Plan(f, Move.Arc, ButterflyLeg.Arc, speed, s.FastHz, speed * 0.6);
+            f.Darting = true;
         }
 
         private void StartHover(Flier f)
@@ -1496,6 +1614,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             double turn = ((f.P1x - f.P0x) * (f.P3y - f.P2y)) - ((f.P1y - f.P0y) * (f.P3x - f.P2x));
             f.LastTurn = turn >= 0 ? 1 : -1;
             f.ArmIn = f.ArmOut;
+            f.Darting = false;
             f.Leg = leg;
             f.Legs++;
             f.LegSpeed = speed;
@@ -1663,6 +1782,20 @@ namespace Bloomlings.Client.Meta.MiniGames
 
                     jitter = f.GoalJitter + (k == 0 ? 0 : (k % 2 == 1 ? 1 : -1) * 0.25 * ((k + 1) / 2));
                     return true;
+                }
+
+                case Move.Toward:
+                {
+                    // Straight at a point (a net about to land), a little past it so it arrives on its way.
+                    dx = f.AwayX - f.X;
+                    dy = f.AwayY - f.Y;
+                    double len = Math.Sqrt((dx * dx) + (dy * dy));
+                    double past = len < 1e-6 ? 0 : 60.0 / len;
+                    tx = Clamp(f.AwayX + (dx * past), l, r);
+                    ty = Clamp(f.AwayY + (dy * past), t, b);
+                    jitter = 0;
+                    double gx = tx - f.X, gy = ty - f.Y;
+                    return k == 0 || (gx * gx) + (gy * gy) >= 40.0 * 40.0;
                 }
 
                 case Move.Centre:
@@ -2209,6 +2342,10 @@ namespace Bloomlings.Client.Meta.MiniGames
             public double PairUntil, PairCooldownUntil, PairX, PairY, OrbitAngle;
             public double StartleUntil, AwayX, AwayY;
 
+            /// <summary>The chaos's own random numbers (so a meadow without chaos flies exactly the brief's flight), and a dart on.</summary>
+            public uint ChaosRng;
+            public bool Darting;
+
             /// <summary>A net's hold on it: when the net was thrown (game time), where it stood and faced then, the net's centre, its target, its place in the catch.</summary>
             public double CatchStart, FromX, FromY, HeadAngle, NetX, NetY, ToX, ToY;
             public int CatchOrder;
@@ -2220,6 +2357,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 Bee = insect.Bee;
                 RouteRng = Mix(insect.Seed, 0x632BE5ABu);
                 RhythmRng = Mix(insect.Seed, 0x1B873593u);
+                ChaosRng = Mix(insect.Seed, 0x9E3779B9u);
             }
         }
     }

@@ -964,7 +964,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   next leg's first arm the mirror of the last one's when it fits (short arcs, long passes, hovering by an edge, a pair's
   brief approach, a turning arc first for a target far off the heading), inside the flight box;
   livelier than the brief since the owner's word of 2026-12-20 (faster legs and flaps, more fast arcs, shorter and rarer
-  hovers and glides, bees faster with fewer hovers; `ButterflyFlightSettings`);
+  hovers and glides, bees faster with fewer hovers; `ButterflyFlightSettings`), and a meadow's chaos growing meadow by meadow
+  (`ButterflyMotion.Chaos`, `ChaosFor`: a third, two thirds, full; the owner's word of 2026-12-20, "no chance to lose; the bee must
+  fly into the net, a player never taps a bee; with the levels sudden moves, a butterfly stands then suddenly flies off fast, the
+  bee too; a bit of chaos"): darts (a leg or the end of a hover turned into a short fast arc, reached almost at once), and at a
+  throw (`React`) a bee near where the net lands darting straight at it, a butterfly near it dodging away (its own random numbers,
+  so no chaos leaves the brief's flight as it was);
   the heading with the antennae forward, eased (`1 − e^(−14 dt)`), slowing before a sharp turn, kept when nearly still, never
   turning the long way round ±π; the wings' flaps (1.5–2 Hz calm, up to 3 Hz, each its own phase; width `0.76 + 0.24 cos`,
   the inner wing ×0.85 to ×0.65 on a turn, the right one when the heading grows), glides of 0.3–0.7 s with the wings open,

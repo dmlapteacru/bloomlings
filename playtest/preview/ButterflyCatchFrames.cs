@@ -453,6 +453,25 @@ namespace Bloomlings.Playtest.Preview
             Throw("a bee with the catch", (butterflies, bees) => butterflies >= 1 && bees >= 1, 2.4f);
             Throw("one more", (butterflies, bees) => butterflies >= 1 && bees == 0, 2.4f);
             Shoot(1f);
+
+            // The last meadow's chaos on this meadow (the owner's word of 2026-12-20): sudden darts, a bee darting into a net
+            // thrown near it, butterflies dodging.
+            s.Motion.Chaos = 1f;
+            s.Game.AddNets(5);
+            Shoot(5f);
+            ButterflyPose beePose = s.Motion.Pose(s.Game.Insects.First(i => i.Bee).Id);
+            (float bx, float by) = ButterflyMotion.Ahead(beePose, 0.45f);
+            bx = Math.Max(ButterflyField.FlightLeft + 80f, Math.Min(ButterflyField.FlightRight - 80f, bx));
+            by = Math.Max(ButterflyField.FlightTop + 80f, Math.Min(ButterflyField.FlightBottom - 80f, by));
+            int thrownBee = s.Game.Thrown;
+            p.TouchDown(r.ScreenX(bx), r.ScreenY(by));
+            p.TouchUp(r.ScreenX(bx), r.ScreenY(by));
+            int tappedBee = n;
+            Shoot(ButterflyNetThrow.FlightSeconds + (2f * Frame));
+            Console.WriteLine($"butterfly-motion: full chaos, a net ahead of a bee (frame {tappedBee:0000}): {(s.Game.Thrown > thrownBee ? s.Outcome.Result + ", caught " + s.Outcome.Caught + ", freed " + s.Outcome.Freed + ", bees " + s.Outcome.Bees : "not thrown")}");
+            Shoot(2.4f);
+            Throw("full chaos: one more", (butterflies, bees) => butterflies >= 1 && bees == 0, 2.4f);
+            Shoot(1f);
         }
 
         /// <summary>

@@ -1574,5 +1574,94 @@ namespace Bloomlings.Client.Tests
             Assert.That(partings, Is.GreaterThanOrEqualTo(3), "and part");
             Assert.That(longest, Is.LessThan(12 * 60), "for a while, then they part");
         }
+
+        [Test]
+        public void Chaos_GrowsMeadowByMeadow_AndNoneLeavesTheBriefsFlight()
+        {
+            Assert.That(ButterflyMotion.ChaosFor(0, 3), Is.GreaterThan(0f), "a little chaos from the first meadow");
+            Assert.That(ButterflyMotion.ChaosFor(1, 3), Is.GreaterThan(ButterflyMotion.ChaosFor(0, 3)));
+            Assert.That(ButterflyMotion.ChaosFor(2, 3), Is.EqualTo(1f), "full on the last");
+            var calm = new ButterflyMotion(Meadow(15));
+            var same = new ButterflyMotion(Meadow(15)) { Chaos = 0f };
+            Assert.That(same.React(400f, 900f), Is.Zero, "no chaos: a throw startles nothing");
+            for (int frame = 0; frame < 20 * 60; frame++)
+            {
+                calm.Update(Frame);
+                same.Update(Frame);
+            }
+
+            for (int i = 0; i < 15; i++)
+            {
+                Assert.That((same.Pose(i).X, same.Pose(i).Y), Is.EqualTo((calm.Pose(i).X, calm.Pose(i).Y)), "the brief's flight untouched at no chaos");
+            }
+        }
+
+        [Test]
+        public void FullChaos_Darts_ButKeepsEveryInsideTheFlightRectangle()
+        {
+            var motion = new ButterflyMotion(Meadow(15)) { Chaos = 1f };
+            ButterflyFlightSettings s = motion.Settings;
+            int darting = 0, beeDarts = 0;
+            var last = new ButterflyPose[15];
+            for (int frame = 0; frame < 3 * 60 * 60; frame++)
+            {
+                motion.Update(Frame);
+                for (int i = 0; i < 15; i++)
+                {
+                    ButterflyPose p = motion.Pose(i);
+                    Assert.That(p.State == ButterflyState.Flying && InFlight(p, 0.01f), Is.True, "insect " + i + " at " + p.X + ", " + p.Y + " (frame " + frame + ")");
+                    if (p.Speed > s.DartSpeed * 0.85f && last[i].Speed <= s.DartSpeed * 0.85f)
+                    {
+                        darting++;
+                        beeDarts += motion.Insects[i].Bee ? 1 : 0;
+                    }
+
+                    last[i] = p;
+                }
+            }
+
+            Assert.That(darting, Is.GreaterThan(40), "sudden darts all over the meadow in three minutes (" + darting + ")");
+            Assert.That(beeDarts, Is.GreaterThan(0), "the bees dart too");
+        }
+
+        [Test]
+        public void ANetThrownNearABee_DrawsItIn_AtFullChaos()
+        {
+            int tried = 0, lured = 0, arrived = 0;
+            for (uint salt = 1; salt <= 12; salt++)
+            {
+                var motion = new ButterflyMotion(Meadow(15, salt)) { Chaos = 1f };
+                for (int frame = 0; frame < 90; frame++)
+                {
+                    motion.Update(Frame);
+                }
+
+                int bee = Enumerable.Range(0, 15).First(i => motion.Insects[i].Bee);
+                ButterflyPose b = motion.Pose(bee);
+                // A throw 150 units ahead of where the bee flies.
+                float x = b.X + ((float)Math.Sin(b.Angle) * 150f), y = b.Y - ((float)Math.Cos(b.Angle) * 150f);
+                x = Math.Max(ButterflyField.FlightLeft + 60f, Math.Min(ButterflyField.FlightRight - 60f, x));
+                y = Math.Max(ButterflyField.FlightTop + 60f, Math.Min(ButterflyField.FlightBottom - 60f, y));
+                double before = Math.Sqrt(((b.X - x) * (b.X - x)) + ((b.Y - y) * (b.Y - y)));
+                tried++;
+                if (motion.React(x, y) == 0)
+                {
+                    continue;
+                }
+
+                lured++;
+                for (int frame = 0; frame < 12; frame++)
+                {
+                    motion.Update(Frame);
+                }
+
+                ButterflyPose a = motion.Pose(bee);
+                double after = Math.Sqrt(((a.X - x) * (a.X - x)) + ((a.Y - y) * (a.Y - y)));
+                arrived += after < before - 60 ? 1 : 0;
+            }
+
+            Assert.That(lured, Is.GreaterThanOrEqualTo(tried / 2), "most bees near a net dart at it (" + lured + " of " + tried + ")");
+            Assert.That(arrived, Is.GreaterThanOrEqualTo((lured * 2) / 3), "and close in on it within the net's flight (" + arrived + " of " + lured + ")");
+        }
     }
 }

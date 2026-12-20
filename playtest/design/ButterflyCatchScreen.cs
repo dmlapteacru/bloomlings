@@ -83,7 +83,7 @@ namespace Bloomlings.Playtest.Design
 
         public ButterflyCatchSession()
         {
-            Motion = new ButterflyMotion(Game.Insects);
+            Motion = new ButterflyMotion(Game.Insects) { Chaos = ButterflyMotion.ChaosFor(Game.Meadow, Game.Meadows.Count) };
             Drag = (phase, x, y) =>
             {
                 if (phase == DragPhase.Down)
@@ -261,7 +261,7 @@ namespace Bloomlings.Playtest.Design
                 // The camera starts to pan: the next meadow is laid out and slides in; the one left (its bees) slides out.
                 Leaving = Motion;
                 Game.NextMeadow();
-                Motion = new ButterflyMotion(Game.Insects);
+                Motion = new ButterflyMotion(Game.Insects) { Chaos = ButterflyMotion.ChaosFor(Game.Meadow, Game.Meadows.Count) };
                 Landed = 0;
             }
 
@@ -311,6 +311,8 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
+            // The meadow's chaos: a bee near where it lands may dart into it, a butterfly near it may dodge (the owner's word of 2026-12-20).
+            Motion.React(r.FieldX(x), r.FieldY(y));
             NetShot shot = _shots[_nextShot];
             _nextShot = (_nextShot + 1) % _shots.Length;
             (float fromX, float fromY) = r.ThrowFrom;
@@ -387,7 +389,7 @@ namespace Bloomlings.Playtest.Design
         {
             Game.Restart();
             Fill.Shown(0f, _clock);
-            Motion = new ButterflyMotion(Game.Insects, enter: true);
+            Motion = new ButterflyMotion(Game.Insects, enter: true) { Chaos = ButterflyMotion.ChaosFor(Game.Meadow, Game.Meadows.Count) };
             Leaving = null;
             Landed = 0;
             foreach (NetShot shot in _shots)
