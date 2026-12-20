@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 166 | 243 | 409 |
+| UI kit | 166 | 249 | 415 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **341** | **288** | **629** |
+| **All** | **341** | **294** | **635** |
 
 ## Brand
 
@@ -253,6 +253,12 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.home.bubble.mock` | Home's bubble of the owner's mockup of 2026-12-14: the owner's blue disc in its cream rim with the picture standing in it | 2, 3 | Home: the bubbles | idle; pressed | Medium | no | Later | `Decor/bubble-disc.png` (the owner's) |
 | `ui.skin.pill` | The owner's pills of the Home mockup of 2026-12-14 (green, purple, cream, wooden, the green with leaves and daisies), round ends kept whole | 2, 3 | Home: Play, the bubbles' labels and timers, the progress bar; every green button | idle; pressed | Medium | no | Later | `Decor/ui9-pill-*.png`, `Decor/ui9-play-flowers.png` (the owner's) |
 | `ui.home.progress` | Home's progress bar under the header (the owner's word of 2026-12-14): a channel in a thick outline with a cream rim, the fill a volumetric green tube growing with the wins toward the next milestone, the count over it | 2, 3 | Home | idle | Medium | no | Later | drawn: `UiRaster.ProgressChannel`, `ProgressFill` |
+| `ui.bloomrewards` | The popup of Home's progress bar (the owner's mockup "Bloom Rewards" of 2026-12-19, "implement its opening, like the mockup; the buttons and some things from our game; the title"): a tap on Home's bar opens it over Home; the game's wooden title sign with the blue (i) and the red round close, Home's bar, the wins to go on the cream pill, and the milestones' rewards in his green well, the oldest at the bottom; the rows scroll | 730, 731, 732, 733, 734, 735 | Bloom Rewards (the owner's mockup and BloomRewards_Sprites.zip of 2026-12-19) | opening; idle; scrolled; the explainer | Screen | no | Later | the parts' own stand-ins |
+| `ui.bloomrewards.card` | Bloom Rewards' card: his cream card (`Decor/bloomrewards-card.png`, 966 × 1452, stretched by its middle) with a soft shadow | 730, 731, 732, 733, 734, 735 | Bloom Rewards (the owner's mockup and BloomRewards_Sprites.zip of 2026-12-19) | idle | Large | no | Later | the game's card frame |
+| `ui.bloomrewards.well` | Bloom Rewards' well: his green panel with faint leaves (`Decor/bloomrewards-well.jpg`, 1122 × 1402) with round corners, the rows scrolling in it | 730, 731, 732, 733, 734, 735 | Bloom Rewards (the owner's mockup and BloomRewards_Sprites.zip of 2026-12-19) | idle | Large | no | Later | a flat `ui.bloomrewards.well` panel |
+| `ui.bloomrewards.track` | Bloom Rewards' track down the well behind the nodes: `ui.bloomrewards.track_deep` the whole way, his lime green (`ui.bloomrewards.track`) climbing to the next milestone's node as the popup opens | 730, 731, 732, 733, 734, 735 | Bloom Rewards (the owner's mockup and BloomRewards_Sprites.zip of 2026-12-19) | climbing; idle | Small | no | Later | none (not in the game yet) |
+| `ui.bloomrewards.node` | Bloom Rewards' nodes (`Decor/bloomrewards-chip-claimed.png`, `-active.png` with leaves, `-locked.png`; 624 × 480) with the milestone's level: green once granted (popping as the green passes), gold and breathing for the next one, cream further on | 730, 731, 732, 733, 734, 735 | Bloom Rewards (the owner's mockup and BloomRewards_Sprites.zip of 2026-12-19) | granted; next; ahead | Small | no | Later | a circle in the state's colour |
+| `ui.bloomrewards.row` | Bloom Rewards' cards (`Decor/bloomrewards-reward-claimed.png`, `-active.png` with rays, `-locked.png`; 1120 × 368): the game's check once granted; else the milestone's rewards (the coin heap, the boosters, the item) with "×N", the next one breathing, the ones further on with the album's padlock | 730, 731, 732, 733, 734, 735 | Bloom Rewards (the owner's mockup and BloomRewards_Sprites.zip of 2026-12-19) | granted; next; ahead | Medium | no | Later | a raised cream row |
 | `ui.home.progress.end` | The pictures at the progress bar's two ends: placeholders until each bar has its own (booster icons for now, `HomeBubbles.ProgressLeftIcon`, `ProgressRightIcon`) | 2, 3 | Home | idle | Small | no | Later | the boosters' icons |
 | `ui.home.reward` | A win's rewards handed out on Home (the owner's word and video of 2026-12-18): Play's level turning with a burst of sparkles, the bar's token with "+1" flying into the bar's picture, each mini-game's tokens (the acorn, the shovel, the nectar, the drop) with "+k" fanning out over Play and flying in arcs into their bubbles, a bubble popping in a burst with a "+k" purple pill beside it (`HomeRewardFlight`, the playtest's `HomeRewards`) | 581, 582, 583, 584 | Home after a win, over everything but the cards | popping out; hovering; flying; landed (a burst, the pill) | Small | no | Later | the tokens' own pictures (the mini-games'), the profile frames' sparkle, the owner's purple pill |
 | `ui.stats` | The playtest's round statistics card (Settings' "Stats" beside Privacy policy, the owner's word of 2026-12-18; not the product): the totals, every attempt newest first as a raised row (the level, its class and ending, its time; the try, the playing time, taps and jams; the boosters by kind and x2), a page at a time, Share and Clear | 590, 591 | Over Settings, from Home or a level | a page; the last page; Clear armed | Large | no | Later | the popups' card and raised rows |
