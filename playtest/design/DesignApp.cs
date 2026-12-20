@@ -300,6 +300,7 @@ namespace Bloomlings.Playtest.Design
             _dataFolder = dataFolder;
             Stats = new RoundStatsHost(dataFolder);
             Team = new HomeTeamSession(dataFolder);
+            BubbleSwitches = new HomeBubbleSwitches(dataFolder);
             Rooftop = new RooftopRomanceSession(dataFolder);
             FlowerPop = new FlowerPopSession(dataFolder);
             Treasure = new TreasureTrailSession(dataFolder);
@@ -1376,6 +1377,7 @@ namespace Bloomlings.Playtest.Design
         public void OpenOverlay(Overlay overlay)
         {
             if (overlay == Overlay.Account) Account.Open();
+            if (overlay == Overlay.Settings) SettingsScroll = 0f;
             Sound.Play(SoundCue.Click);
             _overlays.Add((overlay, Now));
         }
@@ -1656,6 +1658,12 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Home's team (the owner's mockup of 2026-12-17): who stands on Home in which skin, kept in the data folder.</summary>
         public HomeTeamSession Team { get; }
+
+        /// <summary>Which of Home's bubbles are switched off in Settings (the owner's word of 2026-12-19), kept in the data folder.</summary>
+        public HomeBubbleSwitches BubbleSwitches { get; }
+
+        /// <summary>How far the Settings card's rows are scrolled up, in pixels (0 when it opens).</summary>
+        public float SettingsScroll { get; set; }
 
         /// <summary>Opens "My Glade" on <paramref name="hero"/> (a hero's card or long press) or on the first hero on Home.</summary>
         public void OpenTeam(int? hero)

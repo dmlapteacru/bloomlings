@@ -859,3 +859,4 @@ minigame.treasure.explain.path,"A cell pays only|where Twig *stops*"
 minigame.treasure.explain.fork,"At a *fork*: left gives ^coins^,|right gives *boosters*"
 minigame.treasure.explain.chest,"Every region ends|at a ^chest^"
 minigame.treasure.explain.map,"The *map* shows|the whole expedition"
+settings.bubbles,Bubbles on Home

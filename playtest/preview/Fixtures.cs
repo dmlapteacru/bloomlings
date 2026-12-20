@@ -369,7 +369,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app=Progressed(App(data),content,14);CloseAll(app);app.OpenOverlay(Overlay.Settings);Run(app,p,.5f);
                 Expect(!Shows(p,PlaytestText.T("settings.restore")),"Restore Purchases is absent from Settings");
-                Box body=ScreenLayout.Card(p.Width,p.Height,p.Insets,PopupDesign.SettingsContent).Body;
+                Box body=ScreenLayout.Card(p.Width,p.Height,p.Insets,MenuCards.SettingsUnits(app)).Body;
                 Box[] rows=ScreenLayout.Column(new Box(body.Left,body.Top+p.U(12),body.Right,body.Bottom),PopupDesign.SettingsRows,p.U(126),p.U(12));
                 bool music=app.Meta.Save.Settings.Music,sound=app.Meta.Save.Settings.Sfx,haptics=app.Meta.Save.Settings.Haptics,speed=app.Meta.Save.Settings.Speed2x;
                 for(int i=0;i<PopupDesign.SettingsRows;i++){Tap(p,CardLook.SettingsToggleBox(rows[i],p.Scale));Run(app,p,.1f);}
@@ -380,6 +380,72 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p,p.Texts.First(t=>t.Text=="−1").Box);Run(app,p,.1f);Expect(app.Meta.CurrentLevel==level+9,"minus returns one level");
                 Tap(p,p.Texts.First(t=>t.Text=="+1").Box);Run(app,p,.1f);Expect(app.Meta.CurrentLevel==level+10,"plus advances one level");
                 Tap(p,p.Texts.First(t=>t.Text=="Reset").Box);Run(app,p,.1f);Expect(app.Meta.CurrentLevel==1 && app.Meta.Progression.HighestCompletedLevel==0,"the retained playtest Reset starts from level one");
+            });
+
+            // Home's bubbles in Settings (the owner's word of 2026-12-19: "many bubbles, I'd like to control which to switch on;
+            // in Settings a list with a switch, not in small letters; Settings may scroll"): a row a bubble under the buttons.
+            Box SettingsBody(SkiaPainter p,DesignApp app)=>ScreenLayout.Card(p.Width,p.Height,p.Insets,MenuCards.SettingsUnits(app)).Body;
+            void SwitchBubble(SkiaPainter p,DesignApp app,string key)
+            {
+                // Scrolls the bubble's row to the body's middle, then taps the row's name.
+                int index=MenuCards.BubbleChoices(app).ToList().FindIndex(b=>b.Key==key);Expect(index>=0,"Settings lists "+key);
+                Box body=SettingsBody(p,app),row=MenuCards.BubbleRow(body,p.Scale,index);
+                app.SettingsScroll=Math.Max(0f,row.CenterY-body.CenterY);Run(app,p,.1f);
+                row=MenuCards.BubbleRow(body,p.Scale,index,app.SettingsScroll);
+                Expect(row.Top>=body.Top && row.Bottom<=body.Bottom,key+"'s row in view");
+                bool on=app.BubbleSwitches.IsOn(key);Tap(p,row);Run(app,p,.1f);
+                Expect(app.BubbleSwitches.IsOn(key)!=on,"a tap on "+key+"'s row switches it");
+            }
+            yield return new Fixture(740,"settings-bubbles","Settings scrolled to Home's bubbles: a big row a bubble with its picture, its name and its switch; Garden and Nectar switched off",(p,data)=>
+            {
+                DesignApp app=Progressed(App(data),content,14);CloseAll(app);app.OpenOverlay(Overlay.Settings);Run(app,p,.5f);
+                IReadOnlyList<HomeScreen.Bubble> choices=MenuCards.BubbleChoices(app);
+                Expect(choices.Count>=10 && choices.Select(b=>b.Key).Distinct().Count()==choices.Count,"every bubble once ("+choices.Count+")");
+                Expect(choices.All(b=>app.BubbleSwitches.IsOn(b.Key)),"every bubble on at first");
+                Box body=SettingsBody(p,app);
+                Expect(!Shows(p,PlaytestText.T("settings.bubbles")) || p.Texts.First(t=>t.Text==PlaytestText.T("settings.bubbles")).Box.Top>=body.Top,"the list under the buttons");
+                // A finger moving up the body scrolls it.
+                Drag(p,body.CenterX,body.Bottom-p.U(60),body.CenterX,body.Top+p.U(200));Run(app,p,.1f);
+                Expect(app.SettingsScroll>0f,"a drag up scrolls Settings ("+app.SettingsScroll+")");
+                Expect(app.BubbleSwitches.OffCount==0,"a drag switches nothing");
+                SwitchBubble(p,app,"minigame:garden");SwitchBubble(p,app,"minigame:nectar");
+                Expect(!new DesignApp(data,content,new Silence(),false).BubbleSwitches.IsOn("minigame:garden"),"the switches are kept for the next launch");
+                // The heading near the body's top.
+                Box heading=MenuCards.BubbleRow(body,p.Scale,0);
+                app.SettingsScroll=Math.Max(0f,heading.Top-body.Top-p.U(140));Run(app,p,.4f);
+                Expect(Shows(p,PlaytestText.T("settings.bubbles")),"the heading");
+                Expect(p.Slots.Contains("ui.settings.bubble") && p.Slots.Contains("ui.scrollbar"),"the bubbles' pictures and the scroll bar");
+            });
+            yield return new Fixture(741,"settings-bubbles-end","Settings scrolled to its end: the last bubbles, No Ads switched off; a tap over the title switches nothing",(p,data)=>
+            {
+                DesignApp app=Progressed(App(data),content,14);CloseAll(app);app.OpenOverlay(Overlay.Settings);Run(app,p,.5f);
+                SwitchBubble(p,app,"noads");
+                Box body=SettingsBody(p,app);
+                // The dev row scrolled half under the title takes no tap there.
+                app.SettingsScroll=p.U(12+PopupDesign.SettingsRowsHeight+20+DesignTokens.Size.TouchMin/2+30);Run(app,p,.1f);
+                Box plus=p.Texts.First(t=>t.Text=="+10").Box;
+                Expect(plus.CenterY<body.Top,"the dev row half under the title");
+                int level=app.Meta.CurrentLevel;Tap(p,plus);Run(app,p,.1f);
+                Expect(app.Meta.CurrentLevel==level && app.IsOpen(Overlay.Settings),"a tap over the title does nothing");
+                app.SettingsScroll=float.MaxValue;Run(app,p,.4f);
+                IReadOnlyList<HomeScreen.Bubble> choices=MenuCards.BubbleChoices(app);
+                Box last=MenuCards.BubbleRow(body,p.Scale,choices.Count-1,app.SettingsScroll);
+                Expect(Math.Abs(last.Bottom+p.U(30)-body.Bottom)<2f,"the last row at the body's bottom");
+            });
+            yield return new Fixture(742,"home-bubbles-off","Home without the bubbles switched off in Settings: Garden, Nectar and No Ads gone, the columns closed up",(p,data)=>
+            {
+                DesignApp app=Progressed(App(data),content,14);CloseAll(app);
+                IReadOnlyList<HomeScreen.Bubble> before=HomeScreen.Bubbles(app,HomeScreen.Look(app));
+                foreach(string key in new[]{"minigame:garden","minigame:nectar","noads"})app.BubbleSwitches.Toggle(key);
+                app.GoHome();Run(app,p,1f);
+                IReadOnlyList<HomeScreen.Bubble> after=HomeScreen.Bubbles(app,HomeScreen.Look(app));
+                Expect(after.Count==before.Count-3 && !after.Any(b=>b.Key=="minigame:garden"||b.Key=="minigame:nectar"||b.Key=="noads"),"the three bubbles gone");
+                foreach(bool right in new[]{false,true})
+                {
+                    int[] rows=after.Where(b=>b.Right==right && b.Key!="looks").Select(b=>b.Row).OrderBy(r=>r).ToArray();
+                    Expect(rows.SequenceEqual(Enumerable.Range(0,rows.Length)),"the "+(right?"right":"left")+" column closed up");
+                }
+                Expect(!Shows(p,PlaytestText.T("minigame.garden.bubble")) && Shows(p,PlaytestText.T("minigame.slingshot.bubble")),"Home shows what is on");
             });
             yield return new Fixture(76,"daily-challenge","Separate Daily Challenge window",(p,data)=>
             {
@@ -2067,7 +2133,7 @@ namespace Bloomlings.Playtest.Preview
                     if (frame.Item1 == 240)
                     {
                         Run(app, p, .6f);
-                        var card = ScreenLayout.Card(p.Width, p.Height, p.Insets, PopupDesign.SettingsContent);
+                        var card = ScreenLayout.Card(p.Width, p.Height, p.Insets, MenuCards.SettingsUnits(app));
                         // The new account row is a reachable native button, including on the short phone.
                         float top = card.Body.Top + p.U(12 + PopupDesign.SettingsRowsHeight + 20 + DesignTokens.Size.TouchMin + 12 + DesignTokens.Size.TouchMin + 24);
                         Tap(p, ScreenLayout.CardButton(card.Body, top, false, p.Scale));

@@ -650,6 +650,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the x2 button's presses. Settings' "Stats" beside Privacy policy opens its card (`RoundStatsCard`, `Overlay.RoundStats`, slot
   `ui.stats`): the totals, every attempt newest first a page at a time, Share (the whole CSV through the phone's share sheet,
   `IShareText`, the APK's `ShareText`) and Clear (a second tap within 3 s). Unity does not record them yet.
+- Home's bubbles in Settings (the owner's word of 2026-12-19: "many bubbles, I'd like to control what to switch on, which
+  bubble; in Settings a list with a switch, not in small letters; Settings may scroll"): in the full playtest the Settings card
+  grows to the screen and its body scrolls (`DesignApp.SettingsScroll`, 0 on opening; the scroll bar `ui.scrollbar` at its
+  right; what scrolls out of the body takes no tap), and under its buttons "Bubbles on Home" lists every bubble Home would
+  show now (`MenuCards.BubbleChoices`, `HomeScreen.AllBubbles`: the left column from the top, then the right), each a row as
+  big as Sound's with its picture on the bubbles' disc (slot `ui.settings.bubble`), its name and a switch, the whole row
+  taking the tap. A bubble switched off leaves Home (`HomeScreen.Bubbles`), its column closing up (the Looks bubble kept at
+  the right's bottom); a win's tokens for it fly nowhere. The switches live in the data folder's `home-bubbles.txt` (the
+  keys switched off, a line each; `HomeBubbleSwitches`), every bubble on until switched off. Preview frames 740–742. Unity
+  keeps its Settings until it is ported.
 - The plan for the mini-games, events and the main game's pace (the owner's v0.1 of 2026-12-18, Russian, "our plans for the
   future, how the mini-games should work in concept; we will come back to it and carry it out bit by bit"):
   `product/plans/minigames-events-and-pace-2026-12-18.md` (the four mini-games, ideas 05–24, the big seasonal events, the

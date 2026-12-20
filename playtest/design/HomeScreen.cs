@@ -666,9 +666,39 @@ namespace Bloomlings.Playtest.Design
         /// Home's bubbles in their columns (the owner's mockup of 2026-12-11): the events split between the columns, the
         /// first half at the left, then No Ads at the left's bottom (while Remove Ads is not owned) and the Daily Challenge
         /// (once unlocked) and the Daily Reward (from its unlock) at the right's. An event shows its own picture
-        /// <c>Decor/bubble-&lt;id&gt;.png</c> once the owner's file is in.
+        /// <c>Decor/bubble-&lt;id&gt;.png</c> once the owner's file is in. Only the bubbles switched on in Settings
+        /// (<see cref="HomeBubbleSwitches"/>, the owner's word of 2026-12-19), each column closing up over a switched-off one.
         /// </summary>
         public static IReadOnlyList<Bubble> Bubbles(DesignApp app, HomeLook look)
+        {
+            IReadOnlyList<Bubble> all = AllBubbles(app, look);
+            if (app.BubbleSwitches.OffCount == 0)
+            {
+                return all;
+            }
+
+            var shown = new List<Bubble>();
+            int left = 0, right = 0;
+            foreach (Bubble b in all)
+            {
+                if (!app.BubbleSwitches.IsOn(b.Key))
+                {
+                    continue;
+                }
+
+                // The Looks bubble keeps its place at the right column's bottom (it is the list's last).
+                int row = b.Key == "looks" ? Math.Max(right, left - 1) : b.Right ? right++ : left++;
+                shown.Add(b with { Row = row });
+            }
+
+            return shown;
+        }
+
+        /// <summary>
+        /// Every bubble Home would show now, switched off in Settings or not (Settings lists them, <see cref="Bubbles(DesignApp, HomeLook)"/>
+        /// leaves out the ones switched off).
+        /// </summary>
+        public static IReadOnlyList<Bubble> AllBubbles(DesignApp app, HomeLook look)
         {
             var list = new List<Bubble>();
             bool looksRow = false;

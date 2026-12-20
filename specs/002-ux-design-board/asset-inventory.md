@@ -34,7 +34,7 @@ How to read the columns:
 | Specials | 7 | 0 | 7 |
 | Pods and slots | 21 | 0 | 21 |
 | Booster icons | 11 | 0 | 11 |
-| UI kit | 165 | 243 | 408 |
+| UI kit | 166 | 243 | 409 |
 | Materials | 3 | 0 | 3 |
 | Currency and rewards | 5 | 0 | 5 |
 | Collection frames | 2 | 0 | 2 |
@@ -42,7 +42,7 @@ How to read the columns:
 | Visual effects | 12 | 6 | 18 |
 | Typography | 3 | 0 | 3 |
 | Audio | 11 | 3 | 14 |
-| **All** | **340** | **288** | **628** |
+| **All** | **341** | **288** | **629** |
 
 ## Brand
 
@@ -547,6 +547,7 @@ signs, parchment cards with a brown outline, and sentence-case labels in Nunito.
 | `ui.account` | Account and progress | 240 | Settings | local, pending, cloud, unavailable, conflict | Large | no | Launch | Existing popup kit with profile summary, save status and one main action |
 | `ui.account.restore` | Cloud restoration comparison | 244 | Settings / Account | explicit confirmation | Large | no | Launch | Device and cloud profiles shown separately; restore or keep device |
 | `ui.settings.icon` | Settings row icon | 11 | Settings: Sound, Haptics | normal | Icon | no | Launch | Recognizable speaker and vibrating phone from Navigation/settings-controls-v1.png; semantic ui.sound / ui.haptics placeholders when art is absent |
+| `ui.settings.bubble` | A Home bubble's picture in its Settings row (the owner's word of 2026-12-19: a switch for each of Home's bubbles) | 740, 741 | Settings: Bubbles on Home | on; off | Icon | no | Launch | the bubble's own Decor picture on Decor/bubble-disc.png, as Home shows it; its drawn stand-in while the picture is missing |
 | `ui.tabs` | The pages' tabs and the profile's yellow Level pill (the owner's mockups of 2026-12-18) | 17, 53, 57, 60 | Shop; Edit profile; Profile's Level pill | chosen; other | Small | no | Launch | a navy track in a light blue rim (`UiRaster.TabsTrack`, `ui.tabs.track*`; Edit profile's the raised blue track in a thin navy line, `ui.tabs.raised*`), the chosen tab a glossy yellow pill (`ui.tabs.pill*`) with its label in brown (`ui.tabs.label_on`), the others' labels white; no icons |
 | `ui.profile.card` | The profile page's raised slabs (the owner's mockup of 2026-12-18): the player's card, each achievement's and the note's | 2, 60 | Profile | idle | Medium | no | Launch | drawn: `ShopBodyRaster.Slab`, a cream face with a white top line, thin sides, a tan lip under it and a navy shadow on the page (`ShopBodyDesign.ProfileCard`, `ProfileTile`, the note's navy `ProfileNote`) |
 | `ui.profile.pill` | An achievement's progress pill (the owner's mockup of 2026-12-18) | 60 | Profile, along each achievement's foot | progress; complete | Small | no | Launch | drawn: sunk cream in a hairline (`ShopBodyDesign.ProfilePill`), complete the green in a thin white rim (`ProfilePillDone`) |
