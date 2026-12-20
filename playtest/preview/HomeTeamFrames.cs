@@ -12,8 +12,9 @@ namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
     /// Home's team and "My Glade" (the owner's mockup and skin takes of 2026-12-17; frames 560–570): the four heroes on Home
-    /// resting on their poses with the Looks bubble calling, a hero's card, the heroes playing (an idle, a Joy), the editor
-    /// opened from the bubble, a hero selected, a hero removed, the team saved on Home, and the last hero alone.
+    /// resting on their poses with the menu's Wardrobe calling (the owner's word of 2026-12-20; the Looks bubble hidden until
+    /// switched on in Settings), a hero's card, the heroes playing (an idle, a Joy), the editor opened from the menu's
+    /// Wardrobe, a hero selected, a hero removed, the team saved on Home, and the last hero alone.
     /// </summary>
     public static partial class Fixtures
     {
@@ -37,24 +38,30 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
-                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "looks"));
+                Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
                 Run(app, p, 0.5f);
-                Expect(app.IsOpen(Overlay.HomeTeam), "the Looks bubble opens My Glade");
+                Expect(app.IsOpen(Overlay.HomeTeam) && app.Screen == Design.Screen.Home, "the menu's Wardrobe opens My Glade");
                 return app;
             }
 
-            yield return new Fixture(560, "team-home", "Home's team: the four heroes by the mockup's diamond on Play's top, each on its Home Pose, the Looks bubble at the right's bottom, calling", (p, data) =>
+            yield return new Fixture(560, "team-home", "Home's team: the four heroes by the mockup's diamond on Play's top, each on its Home Pose, the menu's Wardrobe with its \"!\" (the Looks bubble hidden)", (p, data) =>
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
                 Expect(HomeTeamScreen.Ready(p), "the takes are in");
                 Expect(p.Slots.Contains("ui.home.team") && !p.DrawnSprites.Contains(PainterBase.DecorPrefix + "home-heroes"), "the team instead of the four heroes' picture");
                 Expect(Enumerable.Range(0, 4).All(h => p.DrawnSprites.Contains(Pose(h))), "each hero on its pose");
-                Expect(Shows(p, PlaytestText.T("team.bubble")), "the Looks bubble");
-                Expect(HomeScreen.Bubbles(app, HomeScreen.Look(app)).Single(b => b.Key == "looks").Calling, "it calls until the editor was opened once");
+                // The owner's word of 2026-12-20: the menu's Wardrobe opens My Glade, the Looks bubble hidden until switched on.
+                Expect(!Shows(p, PlaytestText.T("team.bubble")) && !HomeScreen.Bubbles(app, HomeScreen.Look(app)).Any(b => b.Key == "looks"), "no Looks bubble");
+                Expect(MenuCards.BubbleChoices(app).Any(b => b.Key == "looks"), "Settings lists it, to switch it on");
+                Expect(HomeScreen.Look(app).WardrobeNews && p.Slots.Contains("ui.badge.alert"), "the menu's Wardrobe calls until the editor was opened once");
+                app.BubbleSwitches.Toggle("looks");
+                Run(app, p, 0.1f);
                 IReadOnlyList<HomeScreen.Bubble> bubbles = HomeScreen.Bubbles(app, HomeScreen.Look(app));
                 HomeScreen.Bubble looks = bubbles.Single(b => b.Key == "looks");
-                Expect(looks.Right && looks.Row == bubbles.Max(b => b.Row), "at the right column's bottom");
+                Expect(looks.Right && looks.Row == bubbles.Max(b => b.Row) && looks.Calling, "switched on, it stands at the right column's bottom, calling");
+                app.BubbleSwitches.Toggle("looks");
+                Run(app, p, 0.1f);
                 Box play = HomeScreen.MockPlay(Regions(p));
                 Expect(app.Team.Drawn.Count == 4 && app.Team.Drawn.Values.All(d => d.Y <= play.Top + 1f && d.Box.Top > HomeBubbles.Bar(Regions(p)).Bottom), "standing between the bar and Play");
             });
@@ -67,7 +74,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.4f);
                 Expect(app.Team.Menu == 0, "Sprig's card");
                 Expect(Shows(p, PlaytestText.T("family.sprig")) && Shows(p, PlaytestText.T("team.act.sprig.bag")) && Shows(p, PlaytestText.T("team.act.joy")), "his name, his Special and his Joy");
-                Expect(!Shows(p, "Change look") && !app.IsOpen(Overlay.HomeTeam), "no way into the editor but the Looks bubble (the owner's word of 2026-12-17)");
+                Expect(!Shows(p, "Change look") && !app.IsOpen(Overlay.HomeTeam), "no way into the editor but the menu's Wardrobe (the owner's words of 2026-12-17 and 2026-12-20)");
                 Expect(p.Slots.Contains("ui.home.team.menu"), "the card's slot");
             });
 
@@ -139,7 +146,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.45f);
                 Expect(!app.IsOpen(Overlay.HomeTeam) && !app.Team.Saved.IsOn(1), "the team kept");
                 Expect(Shows(p, PlaytestText.T("team.saved")), "Glade saved");
-                Expect(app.Team.Drawn.Count == 3 && !HomeScreen.Bubbles(app, HomeScreen.Look(app)).Single(b => b.Key == "looks").Calling, "three heroes, the Looks bubble calls no more");
+                Expect(app.Team.Drawn.Count == 3 && !HomeScreen.Look(app).WardrobeNews, "three heroes, the menu's Wardrobe calls no more");
                 Expect(new HomeTeamSession(data).Saved.Equals(app.Team.Saved), "read back from the data folder");
 
                 // Cancel drops the edits.
@@ -202,14 +209,14 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("team.act.bloom.bouquet")), "her card offers the bouquet's own Special");
                 app.Team.Menu = -1;
                 Run(app, p, HomeTeamLook.ToastSeconds);
-                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "looks"));
+                Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
                 Run(app, p, 0.5f);
                 Tap(p, Editor(p).Badges[1]);
                 Run(app, p, 0.6f);
                 Expect(app.IsOpen(Overlay.HomeTeam) && app.Team.Editor!.Team.SkinOf(1) == 1, "back in My Glade, Bloom in her bouquet");
             });
 
-            yield return new Fixture(567, "team-solo", "Drop alone: a finger resting on him opens nothing (only the Looks bubble opens My Glade), \"Keep at least one\" instead of Remove; on Home he stands alone in the middle", (p, data) =>
+            yield return new Fixture(567, "team-solo", "Drop alone: a finger resting on him opens nothing (only the menu's Wardrobe opens My Glade), \"Keep at least one\" instead of Remove; on Home he stands alone in the middle", (p, data) =>
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
@@ -219,9 +226,9 @@ namespace Bloomlings.Playtest.Preview
                 p.Finger = null;
                 Run(app, p, 0.1f);
                 Expect(!app.IsOpen(Overlay.HomeTeam), "a long press opens nothing");
-                Tap(p, HomeScreen.BubbleBox(Regions(p), app, "looks"));
+                Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
                 Run(app, p, 0.4f);
-                Expect(app.IsOpen(Overlay.HomeTeam), "the Looks bubble opens My Glade");
+                Expect(app.IsOpen(Overlay.HomeTeam), "the menu's Wardrobe opens My Glade");
                 foreach (int hero in new[] { 0, 1, 2 })
                 {
                     Tap(p, Editor(p).Badges[hero]);
@@ -395,7 +402,7 @@ namespace Bloomlings.Playtest.Preview
             Film(5.2f);
             app.Team.Player(2, app.Now)!.Play(HeroVideoAction.Joy, app.Now);
             Film(3.4f);
-            Tap(p, HomeScreen.BubbleBox(r, app, "looks"));
+            Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
             Film(1.6f);
             Tap(p, g().Swap);
             Film(1.4f);

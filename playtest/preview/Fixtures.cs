@@ -401,13 +401,13 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app=Progressed(App(data),content,14);CloseAll(app);app.OpenOverlay(Overlay.Settings);Run(app,p,.5f);
                 IReadOnlyList<HomeScreen.Bubble> choices=MenuCards.BubbleChoices(app);
                 Expect(choices.Count>=10 && choices.Select(b=>b.Key).Distinct().Count()==choices.Count,"every bubble once ("+choices.Count+")");
-                Expect(choices.All(b=>app.BubbleSwitches.IsOn(b.Key)),"every bubble on at first");
+                Expect(choices.All(b=>app.BubbleSwitches.IsOn(b.Key)==(b.Key!="looks")) && choices.Any(b=>b.Key=="looks"),"every bubble on at first but the Looks bubble, listed off (the menu's Wardrobe opens My Glade, 2026-12-20)");
                 Box body=SettingsBody(p,app);
                 Expect(!Shows(p,PlaytestText.T("settings.bubbles")) || p.Texts.First(t=>t.Text==PlaytestText.T("settings.bubbles")).Box.Top>=body.Top,"the list under the buttons");
                 // A finger moving up the body scrolls it.
                 Drag(p,body.CenterX,body.Bottom-p.U(60),body.CenterX,body.Top+p.U(200));Run(app,p,.1f);
                 Expect(app.SettingsScroll>0f,"a drag up scrolls Settings ("+app.SettingsScroll+")");
-                Expect(app.BubbleSwitches.OffCount==0,"a drag switches nothing");
+                Expect(app.BubbleSwitches.ChangedCount==0,"a drag switches nothing");
                 SwitchBubble(p,app,"minigame:garden");SwitchBubble(p,app,"minigame:nectar");
                 Expect(!new DesignApp(data,content,new Silence(),false).BubbleSwitches.IsOn("minigame:garden"),"the switches are kept for the next launch");
                 // The heading near the body's top.
@@ -432,7 +432,7 @@ namespace Bloomlings.Playtest.Preview
                 Box last=MenuCards.BubbleRow(body,p.Scale,choices.Count-1,app.SettingsScroll);
                 Expect(Math.Abs(last.Bottom+p.U(30)-body.Bottom)<2f,"the last row at the body's bottom");
             });
-            yield return new Fixture(742,"home-bubbles-off","Home without the bubbles switched off in Settings: Garden, Nectar and No Ads gone, the columns closed up",(p,data)=>
+            yield return new Fixture(742,"home-bubbles-off","Home without the bubbles switched off in Settings: Garden, Nectar and No Ads gone, the columns closed up; the Looks bubble switched on at the right's bottom",(p,data)=>
             {
                 DesignApp app=Progressed(App(data),content,14);CloseAll(app);
                 IReadOnlyList<HomeScreen.Bubble> before=HomeScreen.Bubbles(app,HomeScreen.Look(app));
@@ -446,6 +446,13 @@ namespace Bloomlings.Playtest.Preview
                     Expect(rows.SequenceEqual(Enumerable.Range(0,rows.Length)),"the "+(right?"right":"left")+" column closed up");
                 }
                 Expect(!Shows(p,PlaytestText.T("minigame.garden.bubble")) && Shows(p,PlaytestText.T("minigame.slingshot.bubble")),"Home shows what is on");
+                // The Looks bubble, hidden from the start (2026-12-20), comes back when switched on, at the right column's bottom.
+                Expect(!after.Any(b=>b.Key=="looks"),"no Looks bubble at first");
+                app.BubbleSwitches.Toggle("looks");Run(app,p,.5f);
+                IReadOnlyList<HomeScreen.Bubble> back=HomeScreen.Bubbles(app,HomeScreen.Look(app));
+                HomeScreen.Bubble looks=back.Single(b=>b.Key=="looks");
+                Expect(looks.Right && looks.Row==back.Max(b=>b.Row) && Shows(p,PlaytestText.T("team.bubble")),"the Looks bubble back at the right's bottom");
+                Expect(new DesignApp(data,content,new Silence(),false).BubbleSwitches.IsOn("looks"),"kept for the next launch");
             });
             yield return new Fixture(76,"daily-challenge","Separate Daily Challenge window",(p,data)=>
             {
@@ -1032,17 +1039,22 @@ namespace Bloomlings.Playtest.Preview
                     Expect(Shows(p,PlaytestText.T("settings.petals_label")+" "+NumberText.Group(1000)),"label refreshes on the same card");
                 });
             }
-            yield return new Fixture(27, "wardrobe", "Extra: Wardrobe's coming-soon page (the 3D Wardrobe removed on 2026-12-09)", (p, data) =>
+            yield return new Fixture(27, "wardrobe", "Extra: Wardrobe's coming-soon page (the 3D Wardrobe removed on 2026-12-09), shown while Home's team is not in", (p, data) =>
             {
-                // From the bottom menu's Wardrobe (FR-030): the "new looks are coming soon" page in the locked page's look,
-                // with no padlock. Its Shop opens the Store page over it (whose back returns here), its Leaderboard the
-                // Leaderboard page, whose Album opens the Scene Album page.
+                // The bottom menu's Wardrobe opens "My Glade" over Home (the owner's word of 2026-12-20, frames 560–570); the "new
+                // looks are coming soon" page in the locked page's look, with no padlock, is its place while Home's team is not in.
+                // Its Shop opens the Store page over it (whose back returns here), its Leaderboard the Leaderboard page, whose Album
+                // opens the Scene Album page.
                 DesignApp app = Progressed(App(data), content, 87);
                 CloseAll(app);
                 Run(app, p, 0.1f);
                 Expect(Nav(p, app).Places.Count == 5, "every place shows on a progressed Home");
                 Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
-                Expect(app.Screen == Design.Screen.Wardrobe, "the bottom menu's Wardrobe opens the Wardrobe page");
+                Expect(app.TeamReady && app.Screen == Design.Screen.Home && app.IsOpen(Overlay.HomeTeam), "the bottom menu's Wardrobe opens My Glade over Home");
+                Run(app, p, 0.1f);
+                app.CloseTeam(keep: false);
+                app.OpenWardrobe();
+                Expect(app.Screen == Design.Screen.Wardrobe, "the Wardrobe page");
                 Run(app, p, 0.1f);
                 Expect(Shows(p, PlaytestText.T("wardrobe.soon_message")), "the Wardrobe page says new looks are coming soon");
                 Tap(p, NavTouch(p, app, NavPlace.Shop));
@@ -1057,7 +1069,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Screen == Design.Screen.Album && app.Overlays.Count == 0, "the Leaderboard page's Album opens the Scene Album page");
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
-                Expect(app.Screen == Design.Screen.Wardrobe, "the Scene Album page's Wardrobe opens the Wardrobe again");
+                Expect(app.Screen == Design.Screen.Home && app.IsOpen(Overlay.HomeTeam), "the Scene Album page's Wardrobe opens My Glade over Home");
+                Run(app, p, 0.1f);
+                app.CloseTeam(keep: false);
+                app.OpenWardrobe();
                 Run(app, p, 0.5f);
             });
             yield return new Fixture(28, "home-heroes", "Extra: Home's animated heroes in their stock look (spec 005 FR-028)", (p, data) =>
@@ -1101,14 +1116,18 @@ namespace Bloomlings.Playtest.Preview
             });
             yield return new Fixture(30, "wardrobe-early", "Extra: the Wardrobe's coming-soon page at Level 15", (p, data) =>
             {
-                // Level 15: the Store, the Leaderboard and the Collection are open; the Wardrobe place shows its coming-soon
-                // page (no padlock, no level). Its Shop opens the open Store page over it, whose back returns here, and so
-                // does its Petals "+".
+                // Level 15: the Store, the Leaderboard and the Collection are open; the Wardrobe place opens My Glade (the owner's
+                // word of 2026-12-20), its coming-soon page (no padlock, no level) while Home's team is not in. Its Shop opens the
+                // open Store page over it, whose back returns here, and so does its Petals "+".
                 DesignApp app = Progressed(App(data), content, 14);
                 CloseAll(app);
                 Run(app, p, 0.1f);
                 Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
-                Expect(app.Screen == Design.Screen.Wardrobe && app.PlaceOpen(NavPlace.Wardrobe), "the Wardrobe place is open and shows its page");
+                Expect(app.PlaceOpen(NavPlace.Wardrobe) && app.IsOpen(Overlay.HomeTeam), "the Wardrobe place is open and opens My Glade");
+                Run(app, p, 0.1f);
+                app.CloseTeam(keep: false);
+                app.OpenWardrobe();
+                Expect(app.Screen == Design.Screen.Wardrobe, "the Wardrobe page");
                 Run(app, p, 0.1f);
                 Expect(Shows(p, PlaytestText.T("wardrobe.soon_message")) && !Shows(p, "Available from level 44"), "the Wardrobe page says new looks are coming soon, with no level");
                 Tap(p, NavTouch(p, app, NavPlace.Shop));

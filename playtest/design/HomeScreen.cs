@@ -99,11 +99,11 @@ namespace Bloomlings.Playtest.Design
             bool heroes;
             app.HomeMoving = false;
             s_hasDecor = name => p.HasSprite(PainterBase.DecorPrefix + name);
-            s_teamReady = HomeTeamScreen.Ready(p);
             if (Mock(p) && HomeTeamScreen.Ready(p))
             {
                 // Home's team (the owner's mockup and skin takes of 2026-12-17): the heroes the player set, each resting on its
-                // Home Pose and playing its idle now and then; a tap opens its card (only the Looks bubble opens the editor).
+                // Home Pose and playing its idle now and then; a tap opens its card (the menu's Wardrobe opens the editor, and the
+                // Looks bubble once switched on in Settings).
                 HomeTeamScreen.Home(p, r, app, MockUiBoxes(p, r, app));
                 app.HomeMoving = true;
                 heroes = true;
@@ -133,9 +133,10 @@ namespace Bloomlings.Playtest.Design
 
             // The header row (the owner's request of 2026-10-04): Settings at the left; the large Petals pill in the middle
             // with its flowered corners, its "+" to the Store once unlocked; the profile avatar at the right. Since the owner's
-            // Home mockup of 2026-12-14 the avatar at the left, the Coins on a dark pill and Settings at the right.
+            // Home mockup of 2026-12-14 the avatar at the left, the Coins on a dark pill and Settings at the right; since the
+            // owner's word of 2026-12-20 Settings a little smaller and the avatar a little bigger (MockSettings, MockAvatar).
             bool mock = Mock(p);
-            Box settingsBox = mock ? r.Avatar : r.Settings, avatarBox = mock ? r.Settings : r.Avatar;
+            Box settingsBox = mock ? MockSettings(r) : r.Settings, avatarBox = mock ? MockAvatar(r) : r.Avatar;
             Kit.RoundButton(p, settingsBox.CenterX, settingsBox.CenterY, settingsBox.Width, "ui.settings", () => app.OpenOverlay(Overlay.Settings));
             if (mock)
             {
@@ -369,8 +370,14 @@ namespace Bloomlings.Playtest.Design
             bool hasNext = meta.Milestones.Next(meta.Progression.HighestCompletedLevel).HasValue;
             // The Daily Challenge stays off with round content (spec 006 FR-063) until it has round levels of its own.
             HomeLook look = HomeLook.From(meta.Progression.IsUnlocked, meta.Collection.Count, hasNext, dailyChallengeAvailable: app.DailyChallengeAvailable, freeBoosterOffer: false);
-            // The Scene Album (spec 007): open from L27; its "!" while a reveal or a reward is new.
-            return look with { Collection = look.Collection || meta.CurrentLevel >= BottomNav.CollectionLevel, AlbumNews = meta.Album.HasNews };
+            // The Scene Album (spec 007): open from L27; its "!" while a reveal or a reward is new. The Wardrobe's "!" until
+            // "My Glade" was opened once from it (the owner's word of 2026-12-20).
+            return look with
+            {
+                Collection = look.Collection || meta.CurrentLevel >= BottomNav.CollectionLevel,
+                AlbumNews = meta.Album.HasNews,
+                WardrobeNews = app.TeamReady && !app.Team.TipSeen,
+            };
         }
 
         /// <summary>The bottom menu's regions with its five places (<see cref="BottomNav.Order"/>) and <paramref name="active"/> in the medallion.</summary>
@@ -669,16 +676,12 @@ namespace Bloomlings.Playtest.Design
         /// first half at the left, then No Ads at the left's bottom (while Remove Ads is not owned) and the Daily Challenge
         /// (once unlocked) and the Daily Reward (from its unlock) at the right's. An event shows its own picture
         /// <c>Decor/bubble-&lt;id&gt;.png</c> once the owner's file is in. Only the bubbles switched on in Settings
-        /// (<see cref="HomeBubbleSwitches"/>, the owner's word of 2026-12-19), each column closing up over a switched-off one.
+        /// (<see cref="HomeBubbleSwitches"/>, the owner's word of 2026-12-19), each column closing up over a switched-off one;
+        /// the Looks bubble only once switched on there (the menu's Wardrobe opens "My Glade", the owner's word of 2026-12-20).
         /// </summary>
         public static IReadOnlyList<Bubble> Bubbles(DesignApp app, HomeLook look)
         {
             IReadOnlyList<Bubble> all = AllBubbles(app, look);
-            if (app.BubbleSwitches.OffCount == 0)
-            {
-                return all;
-            }
-
             var shown = new List<Bubble>();
             int left = 0, right = 0;
             foreach (Bubble b in all)
@@ -811,8 +814,9 @@ namespace Bloomlings.Playtest.Design
 
             // Home's team (the owner's mockup of 2026-12-17: "a button on the screen at the bottom right over the menu, a brush, in a
             // bubble"): the Looks bubble at the right column's bottom opens "My Glade", calling (hopping) until it was opened once
-            // (the mockup's first-time tip); the menu's Wardrobe place stays as it is. It is added last, at the bottom row.
-            if (mock && s_teamReady)
+            // (the mockup's first-time tip). It is added last, at the bottom row. Since the owner's word of 2026-12-20 the menu's
+            // Wardrobe opens "My Glade" and the bubble is hidden until switched on in Settings (HomeBubbleSwitches).
+            if (mock && app.TeamReady)
             {
                 looksRow = true;
             }
@@ -840,8 +844,6 @@ namespace Bloomlings.Playtest.Design
             return list;
         }
 
-        /// <summary>Whether Home's team is in (its takes' poses), so Home shows the Looks bubble (set as Home draws).</summary>
-        private static bool s_teamReady;
 
         /// <summary>
         /// Home's buttons in the mockup's look (the header, the bar, the bubbles, Play and the bottom menu), grown to the touch
@@ -851,9 +853,9 @@ namespace Bloomlings.Playtest.Design
         {
             var boxes = new List<Box>
             {
-                Kit.Touch(p, r.Settings),
+                Kit.Touch(p, MockAvatar(r)),
                 Kit.Touch(p, r.Petals),
-                Kit.Touch(p, r.Avatar),
+                Kit.Touch(p, MockSettings(r)),
                 Kit.Touch(p, HomeBubbles.Bar(r)),
                 Kit.Touch(p, MockPlay(r)),
                 new Box(0f, r.NavTop, p.Width, p.Height),
@@ -982,8 +984,34 @@ namespace Bloomlings.Playtest.Design
             return moving;
         }
 
-        /// <summary>Home's avatar box: at the left in the owner's mockup of 2026-12-14 (Settings' place), else at the right.</summary>
-        public static Box AvatarBox(IPainter p, ReferenceHomeRegions r) => Mock(p) ? r.Settings : r.Avatar;
+        /// <summary>Home's avatar box: at the left in the owner's mockup of 2026-12-14 (<see cref="MockAvatar"/>), else at the right.</summary>
+        public static Box AvatarBox(IPainter p, ReferenceHomeRegions r) => Mock(p) ? MockAvatar(r) : r.Avatar;
+
+        /// <summary>The mockup's avatar to the header's side button (the owner's word of 2026-12-20: "the avatar a little bigger").</summary>
+        public const float MockAvatarScale = 1.18f;
+
+        /// <summary>The mockup's Settings to the header's side button (the owner's word of 2026-12-20: "Settings a little smaller").</summary>
+        public const float MockSettingsScale = 0.84f;
+
+        /// <summary>
+        /// The mockup's avatar (2026-12-14, at the left in Settings' old place): <see cref="MockAvatarScale"/> of the side button,
+        /// its left edge on the button's, on the header's middle line.
+        /// </summary>
+        public static Box MockAvatar(ReferenceHomeRegions r)
+        {
+            float side = r.Settings.Width * MockAvatarScale;
+            return new Box(r.Settings.Left, r.Settings.CenterY - (side / 2f), r.Settings.Left + side, r.Settings.CenterY + (side / 2f));
+        }
+
+        /// <summary>
+        /// The mockup's Settings (2026-12-14, at the right in the avatar's old place): <see cref="MockSettingsScale"/> of the side
+        /// button, its right edge on the button's, on the header's middle line.
+        /// </summary>
+        public static Box MockSettings(ReferenceHomeRegions r)
+        {
+            float side = r.Avatar.Width * MockSettingsScale;
+            return new Box(r.Avatar.Right - side, r.Avatar.CenterY - (side / 2f), r.Avatar.Right, r.Avatar.CenterY + (side / 2f));
+        }
 
         /// <summary>Whether a Decor picture is in this build: set by <see cref="Draw"/>, read by <see cref="Bubbles(DesignApp, HomeLook)"/>.</summary>
         private static Func<string, bool>? s_hasDecor;

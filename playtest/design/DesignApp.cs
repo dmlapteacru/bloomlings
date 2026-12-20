@@ -934,8 +934,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// A tap on a place of the bottom menu (spec 005 FR-030), with the click, straight from any page: the Shop opens the
-        /// Store page (<see cref="OpenStore"/>, its back returning to the page it was opened from), the Wardrobe the
-        /// Wardrobe, Home returns to Home, the Leaderboard and the Collection open their pages (<see cref="OpenLeaderboard"/>,
+        /// Store page (<see cref="OpenStore"/>, its back returning to the page it was opened from), the Wardrobe "My Glade" over
+        /// Home (<see cref="OpenTeam"/>, what the Looks bubble did, the owner's word of 2026-12-20; its coming-soon page while
+        /// Home's team is not in, <see cref="TeamReady"/>), Home returns to Home, the Leaderboard and the Collection open their pages (<see cref="OpenLeaderboard"/>,
         /// <see cref="OpenCollection"/>; the owner's request of 2026-10-04: "All the menu's places must be a separate page.
         /// Not popups."). The active place does nothing. A locked place opens its page all the same, which then shows the
         /// locked notice instead of its content (<see cref="PlaceOpen"/>; the owner's request of 2026-10-04).
@@ -953,7 +954,24 @@ namespace Bloomlings.Playtest.Design
                     OpenStore();
                     break;
                 case NavPlace.Wardrobe:
-                    OpenWardrobe();
+                    if (TeamReady)
+                    {
+                        if (Screen == Screen.Home)
+                        {
+                            Sound.Play(SoundCue.Click);
+                        }
+                        else
+                        {
+                            EnterHome(click: true);
+                        }
+
+                        OpenTeam(null);
+                    }
+                    else
+                    {
+                        OpenWardrobe();
+                    }
+
                     break;
                 case NavPlace.Leaderboard:
                     OpenLeaderboard();
@@ -1672,6 +1690,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>How far the Settings card's rows are scrolled up, in pixels (0 when it opens).</summary>
         public float SettingsScroll { get; set; }
 
+        /// <summary>
+        /// Whether Home shows the player's team (the mockup's Home with every take's pose in, set each frame by <see cref="Draw"/>):
+        /// then the menu's Wardrobe opens "My Glade" and Settings lists the Looks bubble.
+        /// </summary>
+        public bool TeamReady { get; private set; }
+
         /// <summary>Opens "My Glade" on <paramref name="hero"/> (a hero's card or long press) or on the first hero on Home.</summary>
         public void OpenTeam(int? hero)
         {
@@ -2032,6 +2056,7 @@ namespace Bloomlings.Playtest.Design
             OnlineRoutines.Tick();
             Now += Math.Max(0f, Math.Min(0.1f, dt));
             Kit.MotionDrawn = false;
+            TeamReady = HomeScreen.Mock(p) && HomeTeamScreen.Ready(p);
             IPictureWarmer? warmer = p is IPictureWarmer w && w.WarmsPictures ? w : null;
             _runtimePreparation = warmer != null;
             if (Screen == Screen.Splash && warmer != null)

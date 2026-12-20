@@ -282,7 +282,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Since the owner's Home mockup of 2026-12-14 ("bring Home to the mockup, use all these elements"; pictures in
   `Decor/SOURCE.md`, cut by `tools/navigation/mock_home_2026_12_14.py`) the playtest's Home (`HomeScreen.Mock`,
   `BubbleStyle.Mock` the default) has the avatar at the left, the Coins on a dark pill (`UiRaster.HeaderPill`,
-  `ui.header.pill`) and Settings at the right; under them a progress bar (the wins toward the
+  `ui.header.pill`) and Settings at the right (since the owner's word of 2026-12-20 the avatar 1.18 and Settings 0.84 of the
+  header's side button, `HomeScreen.MockAvatar`, `MockSettings`); under them a progress bar (the wins toward the
   next milestone, `HomeBubbles.Bar`; since the owner's word of 2026-12-14 no wooden plank: a channel in a thick outline with
   a cream rim and a volumetric green tube filling it, `UiRaster.ProgressChannel`, `ProgressFill`, the `ui.progress.*` tokens,
   and a picture at each end, booster icons as placeholders, `HomeBubbles.ProgressLeftIcon` / `ProgressRightIcon`, to be
@@ -413,7 +414,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   bakes are in `archive/wardrobe-3d/` (its README says what bringing it back needs). Heroes always show their stock look:
   the eight frames of `tools/heroanim/stock-heroes.json` (a front and a Home view per family; the kit's `StockHeroArt`),
   stock Twig in the Acorn Hat; the bald base is for modeling only. The bottom menu keeps its Wardrobe place, a "New
-  looks are coming soon!" page in the locked page's look (`wardrobe.soon_message`); the profile's frames and badges stay
+  looks are coming soon!" page in the locked page's look (`wardrobe.soon_message`; in the full playtest since 2026-12-20 the
+  place opens Home's "My Glade", below, the page only while the team is not in); the profile's frames and badges stay
   (`WardrobeService` / `CosmeticCatalog` now hold profile items only). `node tools/heroanim/bake.mjs` refuses; the
   models, references and family bake records stay as provenance. Sprig modular-base generation reference:
   `tools/heroanim/references/sprig-v2/README.md`. Warm brown eyewear / Panama materials: `tools/heroanim/twig-v2-look.json`.
@@ -452,9 +454,13 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `HomeTeamLineup`, `HomeTeamLook`, `TeamHeroPlayer`, `HomeTeamWin`; saved in the data folder's `home-team.txt`) by the
   mockup's schemes on Play's top, each on its take's Home Pose, its Idle by itself every 6–11 s, a tap opening its card
   (its Special and its Joy on the dark glass with two blue pills, the owner's choice E1 of five card looks and four button
-  looks kept as a library, `HomeTeamScreen.CardLook` / `ButtonLook`, the sheet of all of them `--team-cards`); only the Looks bubble (`Decor/bubble-looks.png`) at the right
-  column's bottom opens "My Glade" (the owner's word of 2026-12-17: "remove Change look, changes only through the
-  bubble"), calling until opened once (the menu's Wardrobe place untouched): everything
+  looks kept as a library, `HomeTeamScreen.CardLook` / `ButtonLook`, the sheet of all of them `--team-cards`); the bottom
+  menu's Wardrobe opens "My Glade" over Home from any page (the owner's word of 2026-12-20: "what the Looks bubble does,
+  do on the menu's Wardrobe button, and hide the bubble, but keep in Settings a way to bring it back"; `DesignApp.Navigate`,
+  `TeamReady`; the coming-soon page only while the team's takes are missing), wearing the "!" until opened once
+  (`HomeLook.WardrobeNews`); the Looks bubble (`Decor/bubble-looks.png`, the right column's bottom, calling the same way;
+  the owner's word of 2026-12-17: "remove Change look, changes only through the bubble") is hidden until switched on in
+  Settings (`HomeBubbleSwitches.HiddenByDefault`): everything
   leaves Home but the garden, the badges, the heroes larger with the selected one in its glow and ring, the panel with Swap
   (then a tap on the hero to swap places with; the team keeps each hero's place in the diamond, `HomeTeam.PlaceOf`, fewer
   heroes standing nearest their own places), Remove (never the last), the skins, Cancel and Done, every button Done's pill
@@ -658,8 +664,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   big as Sound's with its picture on the bubbles' disc (slot `ui.settings.bubble`), its name and a switch, the whole row
   taking the tap. A bubble switched off leaves Home (`HomeScreen.Bubbles`), its column closing up (the Looks bubble kept at
   the right's bottom); a win's tokens for it fly nowhere. The switches live in the data folder's `home-bubbles.txt` (the
-  keys switched off, a line each; `HomeBubbleSwitches`), every bubble on until switched off. Preview frames 740–742. Unity
-  keeps its Settings until it is ported.
+  keys switched off, a line each; `HomeBubbleSwitches`), every bubble on until switched off but the Looks bubble, off until
+  switched on (its line "+looks"; the owner's word of 2026-12-20, the menu's Wardrobe opening "My Glade"). Preview frames
+  740–742. Unity keeps its Settings until it is ported.
 - The plan for the mini-games, events and the main game's pace (the owner's v0.1 of 2026-12-18, Russian, "our plans for the
   future, how the mini-games should work in concept; we will come back to it and carry it out bit by bit"):
   `product/plans/minigames-events-and-pace-2026-12-18.md` (the four mini-games, ideas 05–24, the big seasonal events, the

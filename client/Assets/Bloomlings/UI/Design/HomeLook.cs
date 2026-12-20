@@ -36,6 +36,12 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public bool AlbumNews { get; init; }
 
+        /// <summary>
+        /// Whether the bottom menu's Wardrobe wears the "!" badge (<c>ui.badge.alert</c>): in the full playtest, where it opens
+        /// "My Glade" (the owner's word of 2026-12-20), until "My Glade" was opened once, as the Looks bubble called before.
+        /// </summary>
+        public bool WardrobeNews { get; init; }
+
         /// <summary>The early look of frame 2: nothing beyond the essentials.</summary>
         public static HomeLook Early { get; } = new HomeLook(false, false, false, false, false, false);
 
