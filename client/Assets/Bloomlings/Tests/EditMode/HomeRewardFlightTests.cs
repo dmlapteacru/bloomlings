@@ -15,7 +15,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.Normal), Is.EqualTo(1));
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.Hard), Is.EqualTo(2));
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.SuperHard), Is.EqualTo(3));
-            Assert.That(MiniGameTokens.Prototype, Is.EqualTo(new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die, MiniGameToken.PassHeart }), "the prototype has all ten open and the pass");
+            Assert.That(MiniGameTokens.Prototype, Is.EqualTo(new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die, MiniGameToken.PassHeart, MiniGameToken.Snail }), "the prototype has all ten open, the pass and the race");
             for (int n = 1; n <= 9; n++)
             {
                 float outer = HomeRewardFlight.FanSpread(n) * (n - 1) / 2f;

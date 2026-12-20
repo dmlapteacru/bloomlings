@@ -249,6 +249,19 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba BloomPassTrackFill = Rgba.FromHex("#F7C548");
             public static readonly Rgba BloomPassLine = Rgba.FromHex("#F9B931");
             public static readonly Rgba BloomPassGlow = Rgba.FromHex("#FFE27A");
+
+            /// <summary>
+            /// Garden Race (the owner's pack of 2026-12-20, his demo's colours): the grass under his scene (its stand-in), the green
+            /// outline of "You", the cream circle and its rim of places 4 and 5, the player's chest's yellow glow, the racers' brown
+            /// contact shadow and the done multipliers' green.
+            /// </summary>
+            public static readonly Rgba GardenRaceGrass = Rgba.FromHex("#7CB342");
+            public static readonly Rgba GardenRaceYouOutline = Rgba.FromHex("#2E6C05");
+            public static readonly Rgba GardenRaceMedal = Rgba.FromHex("#FFDF9E");
+            public static readonly Rgba GardenRaceMedalRim = Rgba.FromHex("#FFF5D6");
+            public static readonly Rgba GardenRaceGlow = Rgba.FromHex("#FFFB02");
+            public static readonly Rgba GardenRaceShadow = Rgba.FromHex("#55260B");
+            public static readonly Rgba GardenRaceDone = Rgba.FromHex("#24650E");
             /// Treasure Trail (the owner's pack "V5 Light" of 2026-12-19): the sea's and the night's stand-ins while his pictures load,
             /// the board's soft shadows, the warm light behind a chest and over the current island on the map, a fork's glow, the
             /// fog's stand-in, the wood's and the die's stand-ins, the dark brown of the map's dashed route (his demo's #703315) and
@@ -966,6 +979,13 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.bloompass.track_fill"] = BloomPassTrackFill,
                 ["ui.bloompass.line"] = BloomPassLine,
                 ["ui.bloompass.glow"] = BloomPassGlow,
+                ["ui.gardenrace.grass"] = GardenRaceGrass,
+                ["ui.gardenrace.you_outline"] = GardenRaceYouOutline,
+                ["ui.gardenrace.medal"] = GardenRaceMedal,
+                ["ui.gardenrace.medal_rim"] = GardenRaceMedalRim,
+                ["ui.gardenrace.glow"] = GardenRaceGlow,
+                ["ui.gardenrace.shadow"] = GardenRaceShadow,
+                ["ui.gardenrace.done"] = GardenRaceDone,
                 ["minigame.treasure.sea_top"] = TreasureSeaTop,
                 ["minigame.treasure.sea_bottom"] = TreasureSeaBottom,
                 ["minigame.treasure.night_top"] = TreasureNightTop,

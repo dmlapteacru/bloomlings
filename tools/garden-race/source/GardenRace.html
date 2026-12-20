@@ -1,0 +1,94 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garden Race · Demo</title><style>body{margin:0;background:#203632;display:grid;place-items:center;height:100vh;height:100dvh}canvas{width:min(100vw,56.28dvh);height:auto;touch-action:manipulation;cursor:pointer}</style><canvas width="941" height="1672"></canvas><script>
+function startDemo(c,a){
+const g=c.getContext('2d'), Y=[644,791,956,1120,1268], scores=[86,74,59,42,23],
+names=['Mia','You','Lily','Leo','Max'],riders=['Bloom','Sprig','Drop','Twig','Berry'],
+reward=['Gold','Silver','Bronze'],mult=[1,2,5,10],brown='#602c0b'
+let score=scores.slice(),wins=2,modal='',tip=-1,start=Date.now(),seq=[0,1,2,3,4],steps=5
+const timeLeft=()=>Math.max(0,5076-Math.floor((Date.now()-start)/1000))
+const order=()=>[0,1,2,3,4].sort((i,j)=>score[j]-score[i]||seq[i]-seq[j])
+function drawImage(k,x,y,w,h=w*a[k].height/a[k].width,d=0,clr='#48210866'){
+g.save();if(d){g.shadowColor=clr;g.shadowBlur=d;g.shadowOffsetY=d/2}g.drawImage(a[k],x-w/2,y-h/2,w,h);g.restore()}
+function txt(s,x,y,size,color=brown,stroke=color,w=1.7){
+g.save();g.font='bold '+size+'px Nunito, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=w;g.strokeStyle=stroke;g.strokeText(s,x,y);g.fillStyle=color;g.fillText(s,x,y);g.restore()}
+function rect(x,y,w,h,r,col,edge,b=3){
+g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,r);g.fillStyle=col;g.fill();if(edge){g.lineWidth=b;g.strokeStyle=edge;g.stroke()}}
+function grad(y,h,colors){let p=g.createLinearGradient(0,y-h/2,0,y+h/2);colors.forEach((v,i)=>p.addColorStop(i/(colors.length-1),v));return p}
+function shadow(x,y,w){g.save();g.translate(x,y);g.scale(1,.16);let fill=g.createRadialGradient(0,0,0,0,0,w/2);fill.addColorStop(0,'#55260b80');fill.addColorStop(1,'#55260b00');g.fillStyle=fill;g.fillRect(-w/2,-w/2,w,w);g.restore()}
+function positions(){return order().map((j,i)=>({j,i,x:268+355*score[j]/Math.max(...score,1),y:Y[i]})).sort((u,v)=>u.j-v.j)}
+let prev=positions(),changed=0
+function render(){
+const p=Math.min(1,(Date.now()-changed)/600),ease=p*p*(3-2*p),loc=positions(),rank=loc[1].i
+drawImage('Garden',470.5,836,941,1672)
+shadow(673,382,359);drawImage('Dust',511,366,108,55)
+drawImage('Sprig',663,207,365,365,5)
+drawImage('GardenRace',277,196,365,246,7)
+drawImage('Timer',285,350,256,82,4)
+rect(195,349,43,43,22,'#fff7dd','#dc8011',6)
+g.strokeStyle=brown;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(195,338);g.lineTo(195,349);g.lineTo(204,352);g.stroke()
+txt(new Date(timeLeft()*1000).toISOString().slice(11,19),307,353,39)
+for(const [x,s,colors] of [[72,'i',['#53d8ff','#107eff','#0050c1']],[869,'×',['#ff9683','#ff433a','#c61519']]]){
+rect(x,73,89,89,46,grad(73,90,colors),'#fff1c9',7);txt(s,x,75,66,'#fff5dc','#73302388',4)}
+drawImage('Goal',470,441,670,109,5);drawImage('Snail',233,440,80,70);txt('Collect the most snails!',511,444,41)
+loc.slice().sort((u,v)=>(u.j===1)-(v.j===1)).forEach(({j,i,x,y})=>{
+let old=prev[j];x=old.x+(x-old.x)*ease;y=old.y+(y-old.y)*ease
+let me=j===1
+drawImage(me?'You':'Player',114,y-48,195,121,6)
+txt(names[j],115,y-76,me?39:36,me?'white':brown,me?'#2e6c05':brown,me?7:2)
+drawImage('Snail',87,y-20,39,32);txt(score[j],135,y-18,31)
+if(i<3)drawImage('Place'+(i+1),40,y-95,62,62,4)
+else rect(40,y-95,51,51,26,'#ffdf9e','#fff5d6',5)
+txt(i+1,40,y-93,34)
+shadow(x,y-1,149)
+drawImage('Dust',x-67,y-12,43,26)
+drawImage(riders[j],x,y-68,141,141,4)
+if(me)drawImage('Pointer',x-31,y-151,34,24,4)
+})
+reward.forEach((k,i)=>{if(i===rank)drawImage(k,838,Y[i]-54,181,139,21,'#fffb02');drawImage(k,838,Y[i]-54,181,139,6,i===rank?'#fff8a1':'#48210877')})
+drawImage('Footer',470,1543,1090,436)
+drawImage('Fire',327,1371,44,55);txt('Win Streak',501,1376,44)
+let active=[]
+mult.forEach((m,i)=>{let x=157+209*i,s=i===wins?1.12:1;
+let f=()=>{drawImage('Streak'+(i===wins?'Current':i<wins?'Done':'Next'),x,1463,236*s,112*s,6);let clr=i===wins?'white':i<wins?'#24650e':brown;txt('×'+m,x+3,1465,55*s,clr,i===wins?brown:clr,i===wins?10:2)}
+if(i===wins)active.push(f);else f()});active.forEach(f=>f())
+rect(470,1598,490,126,64,'#a96e2c')
+rect(470,1592,490,126,64,grad(1592,124,['#e2ff6c','#8adb00','#51bf00','#369800']),'#fff1cd',11)
+txt('Play',470,1598,77,'white','#1e5200',10)
+if(tip>=0){let t=Y[tip]+83;drawImage('Tooltip',824,t,222,129,7);txt(['300 coins','150 coins','50 coins'][tip],824,t-6,28);txt(['Burst ×2','Shuffle ×1','Return ×1'][tip],824,t+33,26)}
+if(modal){
+rect(470,836,960,1700,0,'#112b27b8');rect(470,836,786,810,70,'#fff1cf','#fffced',9)
+txt({win:'Результат уровня',help:'Garden Race',menu:'Демо',end:'Место '+(rank+1)}[modal],470,522,58)
+if(modal==='win'){
+;['Normal','Hard','Super Hard','Поражение'].forEach((label,i)=>{
+let t=675+124*i;rect(470,t,596,98,50,i===3?'#99502f':'#468904');txt(label+(i===3?'':'  +'+(i+1)*mult[wins]),470,t+3,42,'white')})
+}else if(modal==='help'){
+;['Собери больше улиток за 2 часа.','Призы получат первые три игрока.','Normal +1 · Hard +2 · Super Hard +3','Множитель за серию побед','×1 → ×2 → ×5 → ×10','Поражение сбрасывает множитель.','Улитки сохраняются.'].forEach((s,i)=>txt(s,470,644+i*66,36))
+}else{drawImage('HomeIcon',470,762,310,310);rect(470,1030,540,94,48,'#429400');txt('Сбросить демо',470,1033,41,'white')}
+txt('Закрыть',470,1160,37)
+}}
+function input(x,y){
+if(Date.now()-changed<600)return
+if(modal){if(modal==='win'&&timeLeft()>0&&x>171&&x<769&&y>617&&y<1100){
+let n=Math.round((y-675)/124)
+if(n<3){prev=positions();score[1]+=(n+1)*mult[wins];seq[1]=steps++;wins=Math.min(3,wins+1);changed=Date.now()}else wins=0
+}
+if((modal==='menu'||modal==='end')&&y>968&&y<1090){score=scores.slice();wins=2;seq[1]=1;prev=positions();start=Date.now()}
+modal=''
+}else{
+let i=Y.slice(0,3).findIndex(v=>Math.abs(y-v+54)<70)
+tip=x>730&&i>=0&&tip!==i?i:-1
+if(y<140&&x<135)modal='help'
+if(y<140&&x>810)modal='menu'
+if(y>1525&&x>220&&x<725)modal=timeLeft()?'win':'end'
+}
+render()}
+render()
+return {input,render,state:()=>({score:score[1],rank:order().indexOf(1)+1,wins,modal,tip}),moving:()=>Date.now()-changed<650}
+}
+let c=document.querySelector('canvas'),a={},ref={"Sprig":"Assets/Racers/Sprig.png","Bloom":"Assets/Racers/Bloom.png","Drop":"Assets/Racers/Drop.png","Twig":"Assets/Racers/Twig.png","Berry":"Assets/Racers/Berry.png","Gold":"Assets/Rewards/Gold.png","Silver":"Assets/Rewards/Silver.png","Bronze":"Assets/Rewards/Bronze.png","GardenRace":"Assets/Scene/GardenRace.png","HomeIcon":"Assets/UI/HomeIcon.png","Snail":"Assets/UI/Snail.png","Fire":"Assets/UI/Fire.png","Pointer":"Assets/UI/Pointer.png","Dust":"Assets/FX/Dust.png","Player":"Assets/UI/Player.png","You":"Assets/UI/You.png","Place1":"Assets/UI/Place1.png","Place2":"Assets/UI/Place2.png","Place3":"Assets/UI/Place3.png","Goal":"Assets/UI/Goal.png","StreakDone":"Assets/UI/StreakDone.png","StreakCurrent":"Assets/UI/StreakCurrent.png","StreakNext":"Assets/UI/StreakNext.png","Footer":"Assets/UI/Footer.png","Timer":"Assets/UI/Timer.png","Tooltip":"Assets/UI/Tooltip.png","Garden":"Assets/Scene/Garden.png"}
+Promise.all(Object.entries(ref).map(([id,p])=>new Promise((ok,fail)=>{let i=a[id]=new Image;i.onload=ok;i.onerror=fail;i.src=p}))).then(()=>{
+let demo=startDemo(c,a)
+c.addEventListener('click',e=>{let r=c.getBoundingClientRect();demo.input((e.clientX-r.left)*941/r.width,(e.clientY-r.top)*1672/r.height);if(demo.moving())requestAnimationFrame(loop)})
+function loop(){demo.render();if(demo.moving())requestAnimationFrame(loop)}
+setInterval(demo.render,1000)
+})
+</script></html>

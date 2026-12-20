@@ -13,12 +13,13 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public sealed class HomeReward
     {
-        public HomeReward(int fromLevel, int toLevel, int tokens, IReadOnlyList<MiniGameToken> games)
+        public HomeReward(int fromLevel, int toLevel, int tokens, IReadOnlyList<MiniGameToken> games, IReadOnlyList<int>? amounts = null)
         {
             FromLevel = fromLevel;
             ToLevel = toLevel;
             Tokens = tokens;
             Games = games;
+            Amounts = amounts;
         }
 
         public int FromLevel { get; }
@@ -28,6 +29,12 @@ namespace Bloomlings.Playtest.Design
         public int Tokens { get; }
 
         public IReadOnlyList<MiniGameToken> Games { get; }
+
+        /// <summary>What each of <see cref="Games"/> got, as credited (the pass' hearts three a token, the race's snails times its multiplier), or null.</summary>
+        public IReadOnlyList<int>? Amounts { get; }
+
+        /// <summary>What game <paramref name="index"/> got: as credited, else <see cref="MiniGameTokens.Amount"/>.</summary>
+        public int AmountOf(int index) => Amounts != null && index < Amounts.Count ? Amounts[index] : MiniGameTokens.Amount(Games[index], Tokens);
 
         /// <summary>When the hand-out starts on the app's clock (Home fully shown), or below 0 while it waits for Home.</summary>
         public float StartAt { get; set; } = -1f;
@@ -59,12 +66,18 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Can => "minigame:flowerpop",
             MiniGameToken.Die => "minigame:treasure",
             MiniGameToken.PassHeart => BloomPassScreen.BubbleKey,
+            MiniGameToken.Snail => GardenRaceScreen.BubbleKey,
             _ => "minigame:droplet",
         };
 
-        /// <summary>Gives a mini-game its tokens (the playtest's in-memory games).</summary>
-        public static void Credit(DesignApp app, MiniGameToken token, int count)
+        /// <summary>Gives a mini-game its tokens (the playtest's in-memory games); returns what it got (the race's snails with its multiplier, none once it is over).</summary>
+        public static int Credit(DesignApp app, MiniGameToken token, int count)
         {
+            if (token == MiniGameToken.Snail)
+            {
+                return app.Race.Win(count, app.LocalNow);
+            }
+
             switch (token)
             {
                 case MiniGameToken.Acorn:
@@ -101,6 +114,8 @@ namespace Bloomlings.Playtest.Design
                     app.Droplet.Game.AddDrops(count);
                     break;
             }
+
+            return count;
         }
 
         /// <summary>The hand-out's time now on the app's clock, or null when none plays (none pending, not started, or over).</summary>
@@ -214,7 +229,7 @@ namespace Bloomlings.Playtest.Design
 
                 (float X, float Y) hover = HomeRewardFlight.FanSpot(i, n, from, unit * HomeRewardFlight.FanSpread(n));
                 (float X, float Y) to = (bubble.CenterX, bubble.Top + (bubble.Height * 0.38f));
-                string label = "+" + MiniGameTokens.Amount(token, reward.Tokens);
+                string label = "+" + reward.AmountOf(i);
                 if (HomeRewardFlight.Token(i, n, t, from, hover, to) is FlightPose pose)
                 {
                     Flier(p, pose, size, box => TokenArt(p, token, box), label);
@@ -264,6 +279,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.PassHeart:
                     RooftopRomanceScreen.Heart(p, box.Inset(box.Width * 0.08f, box.Height * 0.1f));
+                    break;
+                case MiniGameToken.Snail:
+                    Picture(p, GardenRaceScreen.Snail, box, C.MedalGold);
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

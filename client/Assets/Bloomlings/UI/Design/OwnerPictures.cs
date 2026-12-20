@@ -423,6 +423,48 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>His golden ticket with the winged heart (640 × 415): the Home bubble's picture.</summary>
         public const string BloomPassBubble = "bubble-bloompass";
 
+        // Garden Race (the owner's GardenRace_Unity_Assets.zip of 2026-12-20, tools/garden-race/prepare_gardenrace.py): his sprites
+        // as they came, his logo and Home icon fitted, his three scene parts as JPEGs.
+
+        /// <summary>The prefix of every Garden Race picture.</summary>
+        public const string GardenRacePrefix = "gardenrace-";
+
+        /// <summary>A Garden Race picture by its name (<c>gardenrace-racer-sprig</c>, <c>gardenrace-chest-gold</c>, <c>gardenrace-snail</c>, …).</summary>
+        public static string GardenRace(string name) => GardenRacePrefix + name;
+
+        /// <summary>His logo: "Garden Race" on the wooden sign with a flower and the chequered flag (1024 × 692).</summary>
+        public const string GardenRaceLogo = "gardenrace-logo";
+
+        /// <summary>His scene in three parts laid one under the other (941 wide; 506, 806 and 360 high; opaque JPEGs).</summary>
+        public const string GardenRaceBackdropFile = "gardenrace-backdrop.jpg", GardenRaceLanesFile = "gardenrace-lanes.jpg", GardenRaceGrassFile = "gardenrace-grass.jpg";
+
+        /// <summary>His Home icon (Sprig on the snail with the chequered flag, 638 × 640): the Home bubble's picture.</summary>
+        public const string GardenRaceBubble = "bubble-gardenrace";
+
+        /// <summary>The slot of a Garden Race picture, else null.</summary>
+        private static string? GardenRaceSlot(string picture)
+        {
+            if (!picture.StartsWith(GardenRacePrefix, System.StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            string rest = picture.Substring(GardenRacePrefix.Length);
+            static bool S(string r, string p) => r.StartsWith(p, System.StringComparison.Ordinal);
+            return S(rest, "racer-") || S(rest, "dust") || S(rest, "pointer") ? "ui.gardenrace.racer"
+                : S(rest, "chest-") ? "ui.gardenrace.chest"
+                : S(rest, "place") ? "ui.gardenrace.medal"
+                : S(rest, "streak-") ? "ui.gardenrace.streak"
+                : S(rest, "player") || S(rest, "you") || S(rest, "snail") ? "ui.gardenrace.row"
+                : S(rest, "footer") || S(rest, "fire") ? "ui.gardenrace.footer"
+                : S(rest, "goal") ? "ui.gardenrace.goal"
+                : S(rest, "timer") ? "ui.gardenrace.timer"
+                : S(rest, "tooltip") ? "ui.gardenrace.tooltip"
+                : S(rest, "logo") ? "ui.gardenrace.header"
+                : S(rest, "backdrop") || S(rest, "lanes") || S(rest, "grass") ? "ui.gardenrace.scene"
+                : null;
+        }
+
         /// <summary>The slot of a Bloom Rewards picture (named without its extension), else null.</summary>
         private static string? BloomRewardsSlot(string picture)
         {
@@ -771,6 +813,8 @@ namespace Bloomlings.Client.UI.Design
             _ when TreasureSlot(picture) is string treasure => treasure,
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
             _ when BloomRewardsSlot(picture) is string bloom => bloom,
+            _ when GardenRaceSlot(picture) is string race => race,
+            GardenRaceBubble => "ui.home.bubble.gardenrace",
             BloomPassLogo => "ui.bloompass.logo",
             BloomPassHeader or BloomPassHeaderFile => "ui.bloompass.header",
             BloomPassWell or BloomPassWellFile => "ui.bloompass.well",

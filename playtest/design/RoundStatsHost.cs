@@ -109,6 +109,9 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>Told of every attempt that ended (written to the log), whatever its outcome.</summary>
+        public Action<RoundAttempt>? Ended { get; set; }
+
         /// <summary>The attempt in play, or null.</summary>
         public RoundAttempt? Current => _recorder?.Attempt;
 
@@ -241,6 +244,7 @@ namespace Bloomlings.Playtest.Design
             Log.Add(a);
             Append(a);
             Delete(RoundStatsLog.OpenFileName);
+            Ended?.Invoke(a);
         }
 
         private void Append(RoundAttempt a)

@@ -1119,6 +1119,30 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   purchase); the rows scroll, opening on the tier being earned with two above (`PassScroll`); its (i) the explainer (the bar, the free
   card, the price). Pictures by `tools/bloom-pass/prepare_bloompass.py` (originals and the mockup in `tools/bloom-pass/source/`); tokens
   `ui.bloompass.*`; preview frames 750–757. Unity is not ported.
+- Garden Race, a race of five for snails (the owner's GardenRace_Unity_Assets.zip of 2026-12-20: his README_RU.md with the layers,
+  anchors and rules, Docs/Sprites.json, the demo GardenRace.html and 31 PNG; kept in `tools/garden-race/source/`): in the full playtest
+  Home's race bubble at the right under the Bloom Pass (`ui.home.bubble.gardenrace`, his Home icon `Decor/bubble-gardenrace.png`, the
+  race's time left on it, calling once its result waits) opens `GardenRaceScreen` (`Overlay.GardenRace`, `DesignApp.OpenRace`). Its rules
+  are the engine-free `Meta/MiniGames/GardenRaceGame.cs` (`GardenRaceTests`; his README's): five racers, two hours from the group's start,
+  the most snails winning (no finish line, no limit); a won level gives 1, 2 or 3 snails by its class times the streak's multiplier
+  taken before the streak grows (×1, ×2, ×5, ×10 after 0, 1, 2, 3 or more wins in a row, `GardenRacePlan.Multipliers`), a lost level
+  keeps the snails and ends only the streak (a level of the main run restarted or left after a tap, `RoundStatsHost.Ended`); the order
+  by snails, then who reached them earlier, then the id; the prizes of places 1 to 3 his demo's (300 coins and Bloom Burst ×2, 150 and
+  Shuffle ×1, 50 and Return ×1). The prototype has no server: a race starts at the first open, the four others (Mia, Lily, Leo, Max on
+  his Bloom, Drop, Twig and Berry racers) play simulated from the race's seed (`GardenRacePlan.Bot`: a level every 1.5–5.5 minutes, each
+  its own win chance), the state in the data folder (`garden-race.txt`, with a `.bak`, `GardenRaceSession`); a win's snails come with
+  the hand-out on Home (`MiniGameToken.Snail`, the twelfth; `HomeReward.Amounts`, `HomeRewards.Credit` returning what each got, none once
+  the race is over); once the two hours are over the result's card (the place, its chest and prize, Claim credited once through
+  `EventRewards` under `gardenrace/<player>/<race>/prize`, or Next race), then the next race starts; a tap on the timer moves the race 15
+  minutes on (the prototype's test). The page (the kit's `GardenRaceLook`, his 941 × 1672 layout): his backdrop, lanes and grass one
+  under the other, a tall phone's extra height to the meadow (0.55) and the footer (hanging from the safe area's bottom); the game's
+  blue (i) and red round close, his logo, his Sprig on the snail, his timer pill (HH:MM:SS), his goal plaque "Collect the most snails!";
+  the five rows by place (his name plaques, "You" green, his medals 1–3 and a cream circle for 4 and 5, the snails' count, the racer at
+  268 + 355 × score / the leader's with his dust and a soft shadow, his pointer over the player, his chests of places 1–3, the player's
+  place's chest glowing, a tap showing its prize in his tooltip), a change of places gliding 0.6 s with the player drawn over the
+  others; his footer with the fire, "Win Streak", his four slots (done, the current one ×1.12, next) and the game's green Play (the next
+  level of the main run); its (i) the explainer (the goal, the chests, the streak). Pictures by `tools/garden-race/prepare_gardenrace.py`;
+  tokens `ui.gardenrace.*`; preview frames 760–767. Unity is not ported.
 - The game's progress bar (the owner's word of 2026-12-15, after the reference game's "Cannon Fest": "the bar we have is good;
   make sure it can be of different colours, show a progress plaque instead of the numbers on the bar, and carry checkpoints;
   a checkpoint reached in the middle, if it is not the last, shifts left like a scroll after its animation; the last one always

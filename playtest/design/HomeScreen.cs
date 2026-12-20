@@ -818,6 +818,12 @@ namespace Bloomlings.Playtest.Design
             list.Add(new Bubble(BloomPassScreen.BubbleKey, PlaytestText.T("bloompass.bubble"), OwnerPictures.BloomPassBubble, "ui.home.bubble.bloompass",
                 app.OpenPass, app.Pass.Game.Claimable > 0, true, right++, app.Pass.TimerText(app.LocalNow)));
 
+            // Garden Race (the owner's pack of 2026-12-20): at the right under the Bloom Pass, his Sprig on the snail, the race's time
+            // left on it, calling once its result waits.
+            app.Race.Ensure(app.LocalNow);
+            list.Add(new Bubble(GardenRaceScreen.BubbleKey, PlaytestText.T("gardenrace.bubble"), OwnerPictures.GardenRaceBubble, "ui.home.bubble.gardenrace",
+                app.OpenRace, app.Race.ResultWaits(app.LocalNow), true, right++, app.Race.BubbleText(app.LocalNow)));
+
             // Home's team (the owner's mockup of 2026-12-17: "a button on the screen at the bottom right over the menu, a brush, in a
             // bubble"): the Looks bubble at the right column's bottom opens "My Glade", calling (hopping) until it was opened once
             // (the mockup's first-time tip). It is added last, at the bottom row. Since the owner's word of 2026-12-20 the menu's

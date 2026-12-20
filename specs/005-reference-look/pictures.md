@@ -524,6 +524,26 @@ heart and chest and the profile's avatars are used. A missing picture is drawn.
 | U3 | `bloompass-well.jpg` | 1122 × 1402, JPEG | the deep red background with faint hearts, covering the rows' well | `ui.bloompass.well` |
 | U4 | `bubble-bloompass.png` | 640 × 415 | the golden ticket with the winged heart: Home's bubble and the purchase's picture | `ui.home.bubble.bloompass` |
 
+## V. Garden Race (the owner's pack of 2026-12-20)
+
+The race's full page opened from its Home bubble (the owner's GardenRace_Unity_Assets.zip: his README_RU.md with the layers,
+anchors and rules, Docs/Sprites.json, the demo and the preview), in the Decor folder (names `OwnerPictures.GardenRace*`; the kit's
+`GardenRaceLook` lays it out in his 941 × 1672 layout, the playtest's `GardenRaceScreen` draws it). The originals, the demo and the
+preview stay in `tools/garden-race/source/`; `python3 -I tools/garden-race/prepare_gardenrace.py` prepares them. As his README
+says, the demo's Play, (i), × and lettering are not taken: the game's green Play, blue (i), red round close and letters are used.
+
+| # | File | Size | What | Slot |
+|---|---|---|---|---|
+| V1 | `gardenrace-backdrop.jpg`, `-lanes.jpg`, `-grass.jpg` | 941 × 506, 806, 360, JPEG | the meadow, the five lanes, the grass, one under the other | `ui.gardenrace.scene` |
+| V2 | `gardenrace-logo.png` | 1024 × 692 | "Garden Race" on the wooden sign | `ui.gardenrace.header` |
+| V3 | `gardenrace-racer-sprig.png`, `-bloom`, `-drop`, `-twig`, `-berry`, `-blueberry` | 448 × 448 each | a hero riding a snail, standing 6 px over the bottom | `ui.gardenrace.racer` |
+| V4 | `gardenrace-chest-gold.png`, `-silver`, `-bronze` | 656 × 506 each | the prizes of places 1 to 3 | `ui.gardenrace.chest` |
+| V5 | `gardenrace-player.png`, `-you.png`, `-snail.png` | 532 × 300, 473 × 420 | the name plaques and the snail | `ui.gardenrace.row` |
+| V6 | `gardenrace-place1.png` to `-place3.png` | 328 × 328 | the medals | `ui.gardenrace.medal` |
+| V7 | `gardenrace-streak-done.png`, `-current`, `-next`; `-footer.png`, `-fire.png` | 844 × 392; 1230 × 512 | the win streak's slots, the footer | `ui.gardenrace.streak`, `.footer` |
+| V8 | `gardenrace-goal.png`, `-timer.png`, `-tooltip.png`, `-pointer.png`, `-dust.png` | as sent | the goal plaque, the timer pill, the tooltip, the pointer, the dust | their slots |
+| V9 | `bubble-gardenrace.png` | 638 × 640 | his Home icon: Home's bubble | `ui.home.bubble.gardenrace` |
+
 ## E. Optional painted UI (only if the code-drawn versions should be replaced)
 
 All of these are drawn in code today (contracts/look.md) and need no picture: the wooden sign plank (9-slice,

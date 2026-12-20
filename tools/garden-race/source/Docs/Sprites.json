@@ -1,0 +1,157 @@
+{
+  "Sprig": {
+    "src": "Assets/Racers/Sprig.png",
+    "w": 448,
+    "h": 448
+  },
+  "Bloom": {
+    "src": "Assets/Racers/Bloom.png",
+    "w": 448,
+    "h": 448
+  },
+  "Drop": {
+    "src": "Assets/Racers/Drop.png",
+    "w": 448,
+    "h": 448
+  },
+  "Twig": {
+    "src": "Assets/Racers/Twig.png",
+    "w": 448,
+    "h": 448
+  },
+  "Berry": {
+    "src": "Assets/Racers/Berry.png",
+    "w": 448,
+    "h": 448
+  },
+  "Blueberry": {
+    "src": "Assets/Racers/Blueberry.png",
+    "w": 448,
+    "h": 448
+  },
+  "Gold": {
+    "src": "Assets/Rewards/Gold.png",
+    "w": 656,
+    "h": 506
+  },
+  "Silver": {
+    "src": "Assets/Rewards/Silver.png",
+    "w": 656,
+    "h": 506
+  },
+  "Bronze": {
+    "src": "Assets/Rewards/Bronze.png",
+    "w": 656,
+    "h": 506
+  },
+  "GardenRace": {
+    "src": "Assets/Scene/GardenRace.png",
+    "w": 1399,
+    "h": 946
+  },
+  "HomeIcon": {
+    "src": "Assets/UI/HomeIcon.png",
+    "w": 1106,
+    "h": 1109
+  },
+  "Snail": {
+    "src": "Assets/UI/Snail.png",
+    "w": 473,
+    "h": 420
+  },
+  "Fire": {
+    "src": "Assets/UI/Fire.png",
+    "w": 383,
+    "h": 463
+  },
+  "Pointer": {
+    "src": "Assets/UI/Pointer.png",
+    "w": 391,
+    "h": 299
+  },
+  "Dust": {
+    "src": "Assets/FX/Dust.png",
+    "w": 425,
+    "h": 271
+  },
+  "Player": {
+    "src": "Assets/UI/Player.png",
+    "w": 532,
+    "h": 300
+  },
+  "You": {
+    "src": "Assets/UI/You.png",
+    "w": 532,
+    "h": 300
+  },
+  "Place1": {
+    "src": "Assets/UI/Place1.png",
+    "w": 328,
+    "h": 328
+  },
+  "Place2": {
+    "src": "Assets/UI/Place2.png",
+    "w": 328,
+    "h": 328
+  },
+  "Place3": {
+    "src": "Assets/UI/Place3.png",
+    "w": 328,
+    "h": 328
+  },
+  "Goal": {
+    "src": "Assets/UI/Goal.png",
+    "w": 1179,
+    "h": 198
+  },
+  "StreakDone": {
+    "src": "Assets/UI/StreakDone.png",
+    "w": 844,
+    "h": 392
+  },
+  "StreakCurrent": {
+    "src": "Assets/UI/StreakCurrent.png",
+    "w": 844,
+    "h": 392
+  },
+  "StreakNext": {
+    "src": "Assets/UI/StreakNext.png",
+    "w": 844,
+    "h": 392
+  },
+  "Footer": {
+    "src": "Assets/UI/Footer.png",
+    "w": 1230,
+    "h": 512
+  },
+  "Timer": {
+    "src": "Assets/UI/Timer.png",
+    "w": 577,
+    "h": 207
+  },
+  "Tooltip": {
+    "src": "Assets/UI/Tooltip.png",
+    "w": 547,
+    "h": 318
+  },
+  "Garden": {
+    "src": "Assets/Scene/Garden.png",
+    "w": 941,
+    "h": 1672
+  },
+  "Backdrop": {
+    "src": "Assets/Scene/Backdrop.png",
+    "w": 941,
+    "h": 506
+  },
+  "Lanes": {
+    "src": "Assets/Scene/Lanes.png",
+    "w": 941,
+    "h": 806
+  },
+  "Grass": {
+    "src": "Assets/Scene/Grass.png",
+    "w": 941,
+    "h": 360
+  }
+}

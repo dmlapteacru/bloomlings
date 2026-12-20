@@ -878,3 +878,16 @@ bloompass.explain.bar,"Win levels to earn *hearts*|Every 10 hearts open a tier"
 bloompass.explain.free,"Claim the ^free reward^|of every tier you reach"
 bloompass.explain.premium,"Unlock *Premium*|for a second reward on every tier"
 bloompass.not_saved,Not saved yet: tap Claim again
+gardenrace.bubble,Garden Race
+gardenrace.goal,Collect the most snails!
+gardenrace.you,You
+gardenrace.streak,Win Streak
+gardenrace.over,Race over!
+gardenrace.place,Place {0}
+gardenrace.claim,Claim
+gardenrace.next,Next race
+gardenrace.no_prize,The top three win a chest
+gardenrace.not_saved,Not saved yet: tap Claim again
+gardenrace.explain.goal,"Win levels to collect *snails*|Normal 1 · Hard 2 · Super Hard 3"
+gardenrace.explain.chests,"The top three win ^chests^|when the time runs out"
+gardenrace.explain.streak,"Win in a row: *×2, ×5, ×10*|A lost level ends the streak"

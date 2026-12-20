@@ -1,0 +1,272 @@
+[
+  {
+    "file": "gardenrace-racer-sprig.png",
+    "source": "Racers/Sprig.png",
+    "how": "as sent",
+    "width": 448,
+    "height": 448,
+    "sourceSha256": "52a334e1dcbc6bf59594b34d4908bbc7a5e3dea3cbd31c1f5478b1f022a50aa5",
+    "sha256": "52a334e1dcbc6bf59594b34d4908bbc7a5e3dea3cbd31c1f5478b1f022a50aa5"
+  },
+  {
+    "file": "gardenrace-racer-bloom.png",
+    "source": "Racers/Bloom.png",
+    "how": "as sent",
+    "width": 448,
+    "height": 448,
+    "sourceSha256": "9cda8e156966278fbfc9c2a9f956127b7610fc4118bd79b3350dd1890d660093",
+    "sha256": "9cda8e156966278fbfc9c2a9f956127b7610fc4118bd79b3350dd1890d660093"
+  },
+  {
+    "file": "gardenrace-racer-drop.png",
+    "source": "Racers/Drop.png",
+    "how": "as sent",
+    "width": 448,
+    "height": 448,
+    "sourceSha256": "762d29e58c66e9104fe37ff790221d40f0a3dc4503022325e354e990b4982b17",
+    "sha256": "762d29e58c66e9104fe37ff790221d40f0a3dc4503022325e354e990b4982b17"
+  },
+  {
+    "file": "gardenrace-racer-twig.png",
+    "source": "Racers/Twig.png",
+    "how": "as sent",
+    "width": 448,
+    "height": 448,
+    "sourceSha256": "80624904f022dfbe913e7fa20fbc6dcc4e988ff35b81ab0f364b5cfa7142381e",
+    "sha256": "80624904f022dfbe913e7fa20fbc6dcc4e988ff35b81ab0f364b5cfa7142381e"
+  },
+  {
+    "file": "gardenrace-racer-berry.png",
+    "source": "Racers/Berry.png",
+    "how": "as sent",
+    "width": 448,
+    "height": 448,
+    "sourceSha256": "9b1ac9bb5dea0885b783c775e88474032adbe4038247eb894b98a5fbedb24445",
+    "sha256": "9b1ac9bb5dea0885b783c775e88474032adbe4038247eb894b98a5fbedb24445"
+  },
+  {
+    "file": "gardenrace-racer-blueberry.png",
+    "source": "Racers/Blueberry.png",
+    "how": "as sent",
+    "width": 448,
+    "height": 448,
+    "sourceSha256": "e5ca00814c488a091b0b36d49ab9cbcd18143342f03f18ca4c8bb14f43458417",
+    "sha256": "e5ca00814c488a091b0b36d49ab9cbcd18143342f03f18ca4c8bb14f43458417"
+  },
+  {
+    "file": "gardenrace-chest-gold.png",
+    "source": "Rewards/Gold.png",
+    "how": "as sent",
+    "width": 656,
+    "height": 506,
+    "sourceSha256": "ee27ac025dd539639c8e528665bf09cc498b7baf0599558fb4d6a44be7d7ff65",
+    "sha256": "ee27ac025dd539639c8e528665bf09cc498b7baf0599558fb4d6a44be7d7ff65"
+  },
+  {
+    "file": "gardenrace-chest-silver.png",
+    "source": "Rewards/Silver.png",
+    "how": "as sent",
+    "width": 656,
+    "height": 506,
+    "sourceSha256": "9560dd58bcc5b77e481439372df556aa98a18eb6ca7c11a01775886ae943a6d1",
+    "sha256": "9560dd58bcc5b77e481439372df556aa98a18eb6ca7c11a01775886ae943a6d1"
+  },
+  {
+    "file": "gardenrace-chest-bronze.png",
+    "source": "Rewards/Bronze.png",
+    "how": "as sent",
+    "width": 656,
+    "height": 506,
+    "sourceSha256": "f3a7ed4fe20b58bbf3859034471d5396a11560eb2e238bae57f675c30cadd57f",
+    "sha256": "f3a7ed4fe20b58bbf3859034471d5396a11560eb2e238bae57f675c30cadd57f"
+  },
+  {
+    "file": "gardenrace-snail.png",
+    "source": "UI/Snail.png",
+    "how": "as sent",
+    "width": 473,
+    "height": 420,
+    "sourceSha256": "a875cc5f774b0d565cb33f707061a4f4950094907419bf13666a49ebcc550a53",
+    "sha256": "a875cc5f774b0d565cb33f707061a4f4950094907419bf13666a49ebcc550a53"
+  },
+  {
+    "file": "gardenrace-fire.png",
+    "source": "UI/Fire.png",
+    "how": "as sent",
+    "width": 383,
+    "height": 463,
+    "sourceSha256": "0f4ebf2b2316ec2d7251f1d38408acf3c4e0ed953328494eef8b83ea816a5cf1",
+    "sha256": "0f4ebf2b2316ec2d7251f1d38408acf3c4e0ed953328494eef8b83ea816a5cf1"
+  },
+  {
+    "file": "gardenrace-pointer.png",
+    "source": "UI/Pointer.png",
+    "how": "as sent",
+    "width": 391,
+    "height": 299,
+    "sourceSha256": "f1dd057b94216d1189fe546eea9cb87409620a172c4ea26d6c438254867fdfd1",
+    "sha256": "f1dd057b94216d1189fe546eea9cb87409620a172c4ea26d6c438254867fdfd1"
+  },
+  {
+    "file": "gardenrace-dust.png",
+    "source": "FX/Dust.png",
+    "how": "as sent",
+    "width": 425,
+    "height": 271,
+    "sourceSha256": "367ccaac497a136d50212f2d64ccd485abeb1ee330380f4c0b6c71cb21830cce",
+    "sha256": "367ccaac497a136d50212f2d64ccd485abeb1ee330380f4c0b6c71cb21830cce"
+  },
+  {
+    "file": "gardenrace-player.png",
+    "source": "UI/Player.png",
+    "how": "as sent",
+    "width": 532,
+    "height": 300,
+    "sourceSha256": "583274630cd552ae5f90c1ce354e21f7257cf2678017cd2de86e6b61aef160ea",
+    "sha256": "583274630cd552ae5f90c1ce354e21f7257cf2678017cd2de86e6b61aef160ea"
+  },
+  {
+    "file": "gardenrace-you.png",
+    "source": "UI/You.png",
+    "how": "as sent",
+    "width": 532,
+    "height": 300,
+    "sourceSha256": "bb2f3e33bf99ecca5652c3b3f7c24ca585705108440204fc5ff9fd5ef6d5adc2",
+    "sha256": "bb2f3e33bf99ecca5652c3b3f7c24ca585705108440204fc5ff9fd5ef6d5adc2"
+  },
+  {
+    "file": "gardenrace-place1.png",
+    "source": "UI/Place1.png",
+    "how": "as sent",
+    "width": 328,
+    "height": 328,
+    "sourceSha256": "88a296cacee8be4b1166d0f4ab09df138a2b8e96cd6d9250ec19170a14f148ff",
+    "sha256": "88a296cacee8be4b1166d0f4ab09df138a2b8e96cd6d9250ec19170a14f148ff"
+  },
+  {
+    "file": "gardenrace-place2.png",
+    "source": "UI/Place2.png",
+    "how": "as sent",
+    "width": 328,
+    "height": 328,
+    "sourceSha256": "dcdb6c63cba00a6ccf88fc6b77a7d1c84f51178c632cf0457d3d327242304957",
+    "sha256": "dcdb6c63cba00a6ccf88fc6b77a7d1c84f51178c632cf0457d3d327242304957"
+  },
+  {
+    "file": "gardenrace-place3.png",
+    "source": "UI/Place3.png",
+    "how": "as sent",
+    "width": 328,
+    "height": 328,
+    "sourceSha256": "721964812ef080b56acc090291b3034750c97d77dd9f6b8a8eb943006fd0568a",
+    "sha256": "721964812ef080b56acc090291b3034750c97d77dd9f6b8a8eb943006fd0568a"
+  },
+  {
+    "file": "gardenrace-goal.png",
+    "source": "UI/Goal.png",
+    "how": "as sent",
+    "width": 1179,
+    "height": 198,
+    "sourceSha256": "9e67d760eae65e2be86c936fc4a68b804846be04504a6152394b44fdad8006bf",
+    "sha256": "9e67d760eae65e2be86c936fc4a68b804846be04504a6152394b44fdad8006bf"
+  },
+  {
+    "file": "gardenrace-streak-done.png",
+    "source": "UI/StreakDone.png",
+    "how": "as sent",
+    "width": 844,
+    "height": 392,
+    "sourceSha256": "2ac79334c48280b83e2a00b01b100e39a1afec608b8d9b793fa5aa33fa6901e7",
+    "sha256": "2ac79334c48280b83e2a00b01b100e39a1afec608b8d9b793fa5aa33fa6901e7"
+  },
+  {
+    "file": "gardenrace-streak-current.png",
+    "source": "UI/StreakCurrent.png",
+    "how": "as sent",
+    "width": 844,
+    "height": 392,
+    "sourceSha256": "12b141cadb4c78238020cd5eda28cf9696c78e2f311b9f8061533512f6a2e9f7",
+    "sha256": "12b141cadb4c78238020cd5eda28cf9696c78e2f311b9f8061533512f6a2e9f7"
+  },
+  {
+    "file": "gardenrace-streak-next.png",
+    "source": "UI/StreakNext.png",
+    "how": "as sent",
+    "width": 844,
+    "height": 392,
+    "sourceSha256": "0b4ca04aabfb7d5746f348194fe48b022b8e7c49922e3dbef13f6644f3c9e63e",
+    "sha256": "0b4ca04aabfb7d5746f348194fe48b022b8e7c49922e3dbef13f6644f3c9e63e"
+  },
+  {
+    "file": "gardenrace-footer.png",
+    "source": "UI/Footer.png",
+    "how": "as sent",
+    "width": 1230,
+    "height": 512,
+    "sourceSha256": "851a02c2131dde184f0c097dd17aedc0e13330323746e88b51b1b2458a63fb0a",
+    "sha256": "851a02c2131dde184f0c097dd17aedc0e13330323746e88b51b1b2458a63fb0a"
+  },
+  {
+    "file": "gardenrace-timer.png",
+    "source": "UI/Timer.png",
+    "how": "as sent",
+    "width": 577,
+    "height": 207,
+    "sourceSha256": "e537c765b5f81c20cf64a4bf70ec3e38154b4a8968cb2d7e4d53ce3c4fb5d683",
+    "sha256": "e537c765b5f81c20cf64a4bf70ec3e38154b4a8968cb2d7e4d53ce3c4fb5d683"
+  },
+  {
+    "file": "gardenrace-tooltip.png",
+    "source": "UI/Tooltip.png",
+    "how": "as sent",
+    "width": 547,
+    "height": 318,
+    "sourceSha256": "6cd5f5a32c0344c46377cb6514b67f2641b4b738b3c0930c5f3d83f8f3fbd901",
+    "sha256": "6cd5f5a32c0344c46377cb6514b67f2641b4b738b3c0930c5f3d83f8f3fbd901"
+  },
+  {
+    "file": "gardenrace-backdrop.jpg",
+    "source": "Scene/Backdrop.png",
+    "how": "JPEG 88 at its size",
+    "width": 941,
+    "height": 506,
+    "sourceSha256": "bb254625e97f8608df0f6a9ebd5305f0e70b63a8c79e695fc0609a325cb5a564",
+    "sha256": "6b87b2c6787b0ed1596a0fc82e0297bd205d596ba7cae3df8f9963b6781ae6b8"
+  },
+  {
+    "file": "gardenrace-lanes.jpg",
+    "source": "Scene/Lanes.png",
+    "how": "JPEG 88 at its size",
+    "width": 941,
+    "height": 806,
+    "sourceSha256": "6288bab5d19c093fe350e85ff054fe63ffa710fb8dd3403d3c10bfbc9f9dcf30",
+    "sha256": "eae1d4cfd34b8c04aa5fcd6b2ec43d70a502d00fceb02e986028b5e60d299cf0"
+  },
+  {
+    "file": "gardenrace-grass.jpg",
+    "source": "Scene/Grass.png",
+    "how": "JPEG 88 at its size",
+    "width": 941,
+    "height": 360,
+    "sourceSha256": "555614d1479a121168d3a21ffad8af4bf526350931ebc96cef83936d576b5a0a",
+    "sha256": "96f7cdfc09c485975f9da8b201c2bf891835ea0297138046304128e6f7bb5a63"
+  },
+  {
+    "file": "gardenrace-logo.png",
+    "source": "Scene/GardenRace.png",
+    "how": "1024 px at most",
+    "width": 1024,
+    "height": 692,
+    "sourceSha256": "fe996ba0c534b89328eff7bd86300a5bcefccab48ed75cca0ce9aa80cbc49933",
+    "sha256": "56028d32b4e7669b38af439430012c582fd41fbc0e9de6665ae4bfd6f97a86cc"
+  },
+  {
+    "file": "bubble-gardenrace.png",
+    "source": "UI/HomeIcon.png",
+    "how": "640 px at most",
+    "width": 638,
+    "height": 640,
+    "sourceSha256": "d31b9d2ed8c9fbfe2b3c70836f84704a93f88101f543e05f3e7bcd37672ad733",
+    "sha256": "bc0f3c87b4911d3e03a82828f54018a10cedec5be1d2db1c4db0c1eca4bcfe14"
+  }
+]
