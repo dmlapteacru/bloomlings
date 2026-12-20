@@ -142,6 +142,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The texts the page shows, made again only when what they say changes (a frame builds no string).</summary>
         internal readonly CachedText CountText = new CachedText("offer.times");
 
+        /// <summary>"N steps left" over Twig while a roll's steps are in hand.</summary>
+        internal readonly CachedText StepsText = new CachedText("minigame.treasure.left");
+
         internal readonly CachedText ProgressText = new CachedText("minigame.treasure.progress");
 
         internal readonly CachedText LandText = new CachedText("minigame.treasure.plus");
@@ -865,7 +868,8 @@ namespace Bloomlings.Playtest.Design
                 p.PopAlpha();
             }
 
-            TwigOnBoard(p, s, wd, route, pp, now);
+            Box twig = TwigOnBoard(p, s, wd, route, pp, now);
+            StepsLeft(p, s, twig, now);
             LandCaption(p, s, wd, now);
         }
 
@@ -929,6 +933,9 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
         }
 
+        /// <summary>His bridge's end caps (the rope posts), a share of its picture's length, kept whole as it stretches.</summary>
+        private const float BridgeCap = 0.1f;
+
         private static void BridgeBetween(IPainter p, TreasureWorld wd, TreasureExpedition route, int n, TreasureBranch bn, int m, TreasureBranch bm, float pp, float alpha)
         {
             if (alpha <= 0.01f)
@@ -945,9 +952,13 @@ namespace Bloomlings.Playtest.Design
             p.PushAlpha(alpha);
             p.PushRotate(degrees, cx, cy);
             Box box = Box.FromCenter(cx, cy, width, length);
-            if (p.HasSprite(Bridge))
+            if (p.SpriteSize(Bridge) is (int bw, int bh) && bw > 0 && bh > 0)
             {
-                p.Sprite(Bridge, box);
+                // Stretched along its length, its two ends (the rope posts) kept whole (the owner's word of 2026-12-20: "some
+                // islands are badly joined, as if the bridge must be longer": a whole picture kept its proportions, so a long gap
+                // got a short bridge floating between the platforms).
+                float cap = width * (bh * BridgeCap) / bw;
+                Kit.SlicedSprite(p, Bridge, box, 0f, BridgeCap, Math.Min(0.45f, cap / Math.Max(1f, length)));
             }
             else
             {
@@ -1134,7 +1145,7 @@ namespace Bloomlings.Playtest.Design
         /// mirrored when he hops left), crouching to take off and squashing on landing, waving now and then, his joy at an open
         /// chest; beside a chest he stands left of it.
         /// </summary>
-        private static void TwigOnBoard(IPainter p, TreasureTrailSession s, TreasureWorld wd, TreasureExpedition route, float pp, float now)
+        private static Box TwigOnBoard(IPainter p, TreasureTrailSession s, TreasureWorld wd, TreasureExpedition route, float pp, float now)
         {
             p.Mark("ui.minigame.treasure.twig");
             TreasureTrailGame game = s.Game;
@@ -1169,11 +1180,37 @@ namespace Bloomlings.Playtest.Design
                 {
                     p.PopTransform();
                 }
+
+                return box;
             }
-            else
+
+            p.FillCircle(wd.X(x), wd.Y(feet - (h / 2f) - (TreasureTrailLook.Lift * lift)), h * 0.3f * wd.Scale, C.TreasureWood);
+            return wd.Box(x, feet - (h / 2f) - (TreasureTrailLook.Lift * lift), h * 0.6f, h);
+        }
+
+        /// <summary>
+        /// The steps still in hand over Twig's head while a roll runs, at a fork's choice and at a chest with steps left (the
+        /// owner's word of 2026-12-20: "show while hopping how many are left, especially useful at the forks"): the game's cream
+        /// pill with "N steps left", popping each time a hop takes one (at a fork's choice under "Choose your path!").
+        /// </summary>
+        private static void StepsLeft(IPainter p, TreasureTrailSession s, Box twig, float now)
+        {
+            TreasureTrailGame game = s.Game;
+            int left = game.Remaining;
+            // At a fork's choice the count stands under "Choose your path!" instead (over the branches' glow).
+            bool rolling = game.Phase == TreasurePhase.Moving || (game.Phase == TreasurePhase.Chest && left > 0);
+            if (!rolling || left <= 0 || game.Finished)
             {
-                p.FillCircle(wd.X(x), wd.Y(feet - (h / 2f) - (TreasureTrailLook.Lift * lift)), h * 0.3f * wd.Scale, C.TreasureWood);
+                return;
             }
+
+            p.Mark("ui.minigame.treasure.steps");
+            float since = s.HopAt != TreasureTrailSession.Never ? now - s.HopAt : 1f;
+            float pop = since < 0.25f ? 1f + (0.18f * (float)Math.Sin(Math.PI * since / 0.25f)) : 1f;
+            float h = p.U(64f) * pop, w = p.U(300f) * pop;
+            Box pill = Box.FromCenter(twig.CenterX, twig.Top - (h * 0.5f) - p.U(8f), w, h);
+            string text = left == 1 ? PlaytestText.T("minigame.treasure.left_one") : s.StepsText.For(left);
+            CreamPill(p, pill, text, h * 0.52f);
         }
 
         /// <summary>A stop's prize rising over Twig ("+10" with its icon), 0.9 s from the landing.</summary>
@@ -1275,6 +1312,13 @@ namespace Bloomlings.Playtest.Design
 
             Box pill = Box.FromCenter(r.Safe.CenterX, Math.Max(r.Timer.Bottom + p.U(70f), bandTop - p.U(70f)), p.U(560f), p.U(92f));
             CreamPill(p, pill, PlaytestText.T("minigame.treasure.choose"), p.U(46f));
+            if (s.Game.Remaining > 0)
+            {
+                // The steps still in hand, so the player sees how far each branch takes him (the owner's word of 2026-12-20).
+                p.Mark("ui.minigame.treasure.steps");
+                Box steps = Box.FromCenter(pill.CenterX, pill.Bottom + p.U(46f), p.U(320f), p.U(68f));
+                CreamPill(p, steps, s.Game.Remaining == 1 ? PlaytestText.T("minigame.treasure.left_one") : s.StepsText.For(s.Game.Remaining), p.U(36f));
+            }
 
             if (interactive)
             {

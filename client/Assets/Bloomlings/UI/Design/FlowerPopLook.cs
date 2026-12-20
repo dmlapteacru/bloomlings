@@ -62,16 +62,19 @@ namespace Bloomlings.Client.UI.Design
 
         public Box Close => Top(765f, 44f, 94f, 94f);
 
-        /// <summary>The bar's track (his 580 × 48 round (450, 205)) and its fill's span (560 × 30 from x 170).</summary>
-        public Box Track => Top(160f, 181f, 580f, 48f);
+        /// <summary>
+        /// The bar's track (his 580 × 48 round (450, 205), wider and taller since the owner's word of 2026-12-20, "the progress
+        /// bar in the mini-games a bit taller and wider": 680 × 60 round (450, 207)) and its fill's span.
+        /// </summary>
+        public Box Track => Top(110f, 177f, 680f, 60f);
 
-        public Box FillSpan => Top(170f, 190f, 560f, 30f);
+        public Box FillSpan => Top(122f, 188f, 656f, 38f);
 
-        /// <summary>A chest over the bar at its share of the fill's span (his chests at x 303 and 488 a little above the bar, the royal at 704).</summary>
+        /// <summary>A chest over the bar at its share of the fill's span (his chests a little above the bar, the royal at its end), a tenth bigger with the bar.</summary>
         public Box Chest(float share, bool royal)
         {
-            float w = royal ? 94f : 76f, h = w * (royal ? 295f / 349f : 211f / 260f);
-            return Box.FromCenter(ScreenX(170f + (560f * share)), TopShift + ((royal ? 193f : 199f) * K), w * K, h * K);
+            float w = royal ? 104f : 84f, h = w * (royal ? 295f / 349f : 211f / 260f);
+            return Box.FromCenter(ScreenX(122f + (656f * share)), TopShift + ((royal ? 195f : 201f) * K), w * K, h * K);
         }
 
         /// <summary>The plaque (his pill, 460 × 76 round (450, 287)): the stage, his cut, the flower and the flowers left.</summary>
@@ -263,6 +266,35 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The wave's wait after the last ray lands, its pass, and a bud's opening once the foam has gone over its row.</summary>
         public const float PassageDelay = 0.42f, PassageSeconds = 2.1f, BloomSeconds = 0.42f;
+
+        /// <summary>
+        /// How much slower than his model times a watering plays on the page (the owner's word of 2026-12-20: "the drop's and the
+        /// chain reaction's animation must be slower, else it isn't clear what happened; spectacular, beautiful, addictive"): each
+        /// of the rules' milliseconds takes this many on the page. The rules and their times stay his.
+        /// </summary>
+        public const float ShowSlow = 2f;
+
+        /// <summary>The page seconds a watering's model time <paramref name="ms"/> plays at.</summary>
+        public static float ShowSeconds(int ms) => ms * ShowSlow / 1000f;
+
+        /// <summary>The model milliseconds a watering has reached <paramref name="showSeconds"/> into its show.</summary>
+        public static float PlanMs(float showSeconds) => showSeconds * 1000f / ShowSlow;
+
+        /// <summary>The drop's trail: ghosts behind it, each this share of its arc earlier.</summary>
+        public const int DropTrail = 5;
+
+        public const float DropTrailStep = 0.055f;
+
+        /// <summary>The splash where the drop lands (model ms) and the glow a ray leaves on a pad it reaches (model ms).</summary>
+        public const float SplashMs = 260f, PadGlowMs = 380f;
+
+        /// <summary>A pop's flash (model ms) and the chain's "×N" rising over a popped flower (model ms).</summary>
+        public const float FlashMs = 150f, ChainMs = 560f;
+
+        /// <summary>The petals trailing a ray's leading petal, each this share of its cell behind.</summary>
+        public const int RayTrail = 3;
+
+        public const float RayTrailStep = 0.22f;
 
         /// <summary>His petals along the foam and the foam's half height (his ±240 units).</summary>
         public const int WavePetals = 46;

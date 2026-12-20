@@ -75,7 +75,7 @@ namespace Bloomlings.Playtest.Design
         internal readonly CachedText CoinsText = new CachedText("minigame.flowerpop.coins");
 
         /// <summary>The watering's time on the page's clock (−1 when none plays).</summary>
-        public float Playing(float now) => Plan != null && now >= PlayAt && now - PlayAt < (Plan.EndMs / 1000f) ? now - PlayAt : -1f;
+        public float Playing(float now) => Plan != null && now >= PlayAt && now - PlayAt < FlowerPopLook.ShowSeconds(Plan.EndMs) ? now - PlayAt : -1f;
 
         /// <summary>The wave's time (−1 when it does not run). The last stage's wave stops in the middle (the end shows over it).</summary>
         public float Passage(float now)
@@ -112,7 +112,7 @@ namespace Bloomlings.Playtest.Design
 
             _lastApp = appNow;
             float now = _clock;
-            if (Plan != null && now - PlayAt >= Plan.EndMs / 1000f)
+            if (Plan != null && now - PlayAt >= FlowerPopLook.ShowSeconds(Plan.EndMs))
             {
                 Plan = null;
                 PlayAt = Never;
@@ -467,13 +467,14 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 float scale = 1f;
-                float ms = play * 1000f;
+                float ms = FlowerPopLook.PlanMs(play);
                 if (plan != null)
                 {
                     int hit = plan.HitAt(i);
                     if (hit >= 0 && ms >= hit)
                     {
                         float pop = (ms - hit) / FlowerPopData.PopMs;
+                        Flash(p, r, i, ms - hit);
                         Ripple(p, r, i, (ms - hit) / 1000f);
                         Burst(p, r, i, (ms - hit) / 1000f);
                         if (pop >= 1f)
@@ -512,7 +513,8 @@ namespace Bloomlings.Playtest.Design
 
             if (plan != null)
             {
-                Water(p, r, plan, play);
+                Water(p, r, plan, FlowerPopLook.PlanMs(play));
+                Chain(p, r, plan, FlowerPopLook.PlanMs(play));
             }
         }
 
@@ -609,18 +611,63 @@ namespace Bloomlings.Playtest.Design
             p.PopAlpha();
         }
 
-        /// <summary>The watering's drop arcing from the can's spout to the tapped flower, and the rays' petals flying cell by cell.</summary>
-        private static void Water(IPainter p, FlowerPopRegions r, FlowerPopPlan plan, float t)
+        /// <summary>
+        /// The watering at model time <paramref name="ms"/> (played <see cref="FlowerPopLook.ShowSlow"/> times slower than his): the
+        /// drop arcing from the can's spout to the tapped flower with a trail of fading ghosts behind it, its splash where it lands
+        /// (a ring and droplets thrown out), each pad a ray reaches glowing a moment, and the rays' petals flying cell by cell, each
+        /// with smaller petals trailing it (the owner's word of 2026-12-20: "spectacular, beautiful, addictive").
+        /// </summary>
+        private static void Water(IPainter p, FlowerPopRegions r, FlowerPopPlan plan, float ms)
         {
-            float ms = t * 1000f;
-            if (ms < FlowerPopData.WaterMs && plan.Hits.Count > 0)
+            if (plan.Hits.Count > 0)
             {
-                p.Mark("ui.minigame.flowerpop.drop");
                 (float sx, float sy) = r.Spout;
                 (float fx, float fy) = r.Cell(plan.Hits[0].Cell);
-                (float x, float y) = FlowerPopLook.Drop(sx, sy, fx, fy, ms / FlowerPopData.WaterMs, r.K);
                 float w = FlowerPopLook.DropSize * r.K;
-                Kit.OwnerPicture(p, Art("drop"), Box.FromCenter(x, y, w, w * 240f / 178f));
+                if (ms < FlowerPopData.WaterMs)
+                {
+                    p.Mark("ui.minigame.flowerpop.drop");
+                    float u = ms / FlowerPopData.WaterMs;
+                    for (int k = FlowerPopLook.DropTrail; k >= 1; k--)
+                    {
+                        float back = u - (k * FlowerPopLook.DropTrailStep);
+                        if (back <= 0f)
+                        {
+                            continue;
+                        }
+
+                        (float gx, float gy) = FlowerPopLook.Drop(sx, sy, fx, fy, back, r.K);
+                        float fade = 1f - (k / (float)(FlowerPopLook.DropTrail + 1));
+                        p.PushAlpha(0.45f * fade);
+                        float gw = w * (0.45f + (0.45f * fade));
+                        Kit.OwnerPicture(p, Art("drop"), Box.FromCenter(gx, gy, gw, gw * 240f / 178f));
+                        p.PopAlpha();
+                    }
+
+                    (float x, float y) = FlowerPopLook.Drop(sx, sy, fx, fy, u, r.K);
+                    Kit.OwnerPicture(p, Art("drop"), Box.FromCenter(x, y, w, w * 240f / 178f));
+                }
+                else if (ms < FlowerPopData.WaterMs + FlowerPopLook.SplashMs)
+                {
+                    // The splash: a ring and droplets thrown out round the flower.
+                    p.Mark("ui.minigame.flowerpop.drop");
+                    float u = (ms - FlowerPopData.WaterMs) / FlowerPopLook.SplashMs;
+                    float out1 = 1f - ((1f - u) * (1f - u));
+                    p.PushAlpha(0.8f * (1f - u));
+                    p.StrokeCircle(fx, fy, (50f + (90f * out1)) * r.K, (9f - (6f * u)) * r.K, C.FlowerPopRipple);
+                    p.PopAlpha();
+                    p.PushAlpha(1f - (u * u));
+                    for (int k = 0; k < 8; k++)
+                    {
+                        double a = (2.0 * Math.PI * k / 8.0) + 0.3;
+                        float far = (40f + (120f * out1)) * r.K, lift = 60f * r.K * (float)Math.Sin(Math.PI * u);
+                        float dx = fx + ((float)Math.Cos(a) * far), dy = fy + ((float)Math.Sin(a) * far * 0.7f) - lift;
+                        float dw = w * 0.32f * (1f - (0.5f * u));
+                        Kit.OwnerPicture(p, Art("drop"), Box.FromCenter(dx, dy, dw, dw * 240f / 178f));
+                    }
+
+                    p.PopAlpha();
+                }
             }
 
             p.Mark("ui.minigame.flowerpop.petal");
@@ -628,20 +675,105 @@ namespace Bloomlings.Playtest.Design
             for (int k = 0; k < plan.Rays.Count; k++)
             {
                 FlowerRay ray = plan.Rays[k];
-                if (ms < ray.StartMs || ms >= ray.EndMs)
+                if (ms >= ray.EndMs && ms < ray.EndMs + FlowerPopLook.PadGlowMs)
+                {
+                    // The pad the ray reached glows a moment.
+                    (float gx, float gy) = r.Cell(ray.To);
+                    float g = (ms - ray.EndMs) / FlowerPopLook.PadGlowMs;
+                    p.PushAlpha(0.55f * (1f - g));
+                    p.FillCircle(gx, gy, FlowerPopLook.PadSize * r.K * (0.42f + (0.12f * g)), C.FlowerPopFoamCrest);
+                    p.PopAlpha();
+                }
+
+                if (ms < ray.StartMs || ms >= ray.EndMs + ((ray.EndMs - ray.StartMs) * FlowerPopLook.RayTrailStep * FlowerPopLook.RayTrail))
                 {
                     continue;
                 }
 
-                float u = (ms - ray.StartMs) / (ray.EndMs - ray.StartMs);
                 (float ax, float ay) = r.Cell(ray.From);
                 (float bx, float by) = r.Cell(ray.To);
-                float x = ax + ((bx - ax) * u), y = ay + ((by - ay) * u);
-                p.PushRotate(FlowerPopLook.PetalDegrees(ray.Direction), x, y);
-                Kit.OwnerPicture(p, Art("petal"), Box.FromCenter(x, y, size, size * 208f / 238f));
-                p.PopTransform();
+                float lead = (ms - ray.StartMs) / (ray.EndMs - ray.StartMs);
+                for (int t = FlowerPopLook.RayTrail; t >= 0; t--)
+                {
+                    float u = lead - (t * FlowerPopLook.RayTrailStep);
+                    if (u < 0f || u >= 1f)
+                    {
+                        continue;
+                    }
+
+                    float x = ax + ((bx - ax) * u), y = ay + ((by - ay) * u);
+                    float fade = 1f - (t / (float)(FlowerPopLook.RayTrail + 1));
+                    float sz = size * (t == 0 ? 1f : 0.45f + (0.35f * fade));
+                    p.PushAlpha(t == 0 ? 1f : 0.6f * fade);
+                    p.PushRotate(FlowerPopLook.PetalDegrees(ray.Direction) + (t * 25f), x, y);
+                    Kit.OwnerPicture(p, Art("petal"), Box.FromCenter(x, y, sz, sz * 208f / 238f));
+                    p.PopTransform();
+                    p.PopAlpha();
+                }
             }
         }
+
+        /// <summary>A pop's flash: a pale disc swelling out of the flower and fading (model ms since its hit).</summary>
+        private static void Flash(IPainter p, FlowerPopRegions r, int i, float since)
+        {
+            if (since >= FlowerPopLook.FlashMs)
+            {
+                return;
+            }
+
+            (float x, float y) = r.Cell(i);
+            float u = since / FlowerPopLook.FlashMs;
+            p.PushAlpha(0.75f * (1f - u));
+            p.FillCircle(x, y, FlowerPopLook.FlowerSize * r.K * (0.35f + (0.4f * u)), C.FlowerPopFoamCrest);
+            p.PopAlpha();
+        }
+
+        /// <summary>
+        /// The chain's count: from the second flower popped on, "×N" rising over each popped flower and fading (N its place in
+        /// the chain), so a long chain reads as it grows.
+        /// </summary>
+        private static void Chain(IPainter p, FlowerPopRegions r, FlowerPopPlan plan, float ms)
+        {
+            bool marked = false;
+            for (int k = 1; k < plan.Hits.Count; k++)
+            {
+                FlowerHit hit = plan.Hits[k];
+                float since = ms - hit.AtMs;
+                if (since < 0f || since >= FlowerPopLook.ChainMs)
+                {
+                    continue;
+                }
+
+                if (!marked)
+                {
+                    p.Mark("ui.minigame.flowerpop.chain");
+                    p.Mark("font.shop");
+                    marked = true;
+                }
+
+                (float x, float y) = r.Cell(hit.Cell);
+                float u = since / FlowerPopLook.ChainMs;
+                float rise = 90f * r.K * (1f - ((1f - u) * (1f - u)));
+                float pop = u < 0.2f ? 0.6f + (2f * u * 1.2f) : 1.08f - (0.08f * Math.Min(1f, (u - 0.2f) / 0.2f));
+                float h = 64f * r.K * pop;
+                p.PushAlpha(u < 0.75f ? 1f : 1f - ((u - 0.75f) / 0.25f));
+                p.Text(ChainText(k + 1), x, y - (40f * r.K) - rise, NavigationSkin.Balance, C.FlowerPopTitle, h * 3f, h / p.U(NavigationSkin.Balance.Size), s_titleLook);
+                p.PopAlpha();
+            }
+        }
+
+        /// <summary>"×N" for the chain's count (made once each).</summary>
+        private static string ChainText(int n)
+        {
+            if (n >= s_chain.Length)
+            {
+                return PlaytestText.F("offer.times", n);
+            }
+
+            return s_chain[n] ??= PlaytestText.F("offer.times", n);
+        }
+
+        private static readonly string?[] s_chain = new string?[FlowerPopRules.Cells + 1];
 
         /// <summary>
         /// The sakura wave: its turquoise foam from the top down (his edge, crest and tail colours over a rippling line), his
@@ -830,7 +962,7 @@ namespace Bloomlings.Playtest.Design
                 return game.Finished || game.Cleared ? 0 : game.Flowers;
             }
 
-            int left = FlowerPopRules.Flowers(s.Before), ms = (int)(play * 1000f);
+            int left = FlowerPopRules.Flowers(s.Before), ms = (int)FlowerPopLook.PlanMs(play);
             foreach (FlowerHit hit in s.Plan.Hits)
             {
                 if (hit.AtMs <= ms)
@@ -847,7 +979,7 @@ namespace Bloomlings.Playtest.Design
         {
             p.Mark("ui.minigame.flowerpop.can");
             float nudge = now - s.EmptyAt < 0.5f ? (float)Math.Sin((now - s.EmptyAt) * 40f) * 8f * r.K : 0f;
-            float tilt = s.Plan != null && s.Playing(now) is float t && t >= 0f && t < 0.4f ? -14f * (float)Math.Sin(t / 0.4f * Math.PI) : 0f;
+            float tilt = s.Plan != null && s.Playing(now) is float t && t >= 0f && t < 0.7f ? -14f * (float)Math.Sin(t / 0.7f * Math.PI) : 0f;
             p.PushTransform(nudge, 0f, 1f, 0f, 0f);
             Slice3(p, Art("pill"), r.CanPill);
             Letters(p, r.CanCount, s.CansText.For(game.Cans), 54f * r.K, C.FlowerPopInk);

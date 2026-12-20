@@ -34,11 +34,11 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public static class ButterflyNetThrow
     {
-        /// <summary>From the tap to the net's landing on its point.</summary>
-        public const float FlightSeconds = 0.32f;
+        /// <summary>From the tap to the net's landing on its point (0.32 s until the owner's word of 2026-12-20: "the net must be thrown faster, for dynamics").</summary>
+        public const float FlightSeconds = 0.2f;
 
         /// <summary>The landing's squash, before the net closes.</summary>
-        public const float LandSeconds = 0.1f;
+        public const float LandSeconds = 0.08f;
 
         /// <summary>
         /// The net snapping shut: a short swell (<see cref="SwellShare"/> of it), then squeezing faster and faster down to

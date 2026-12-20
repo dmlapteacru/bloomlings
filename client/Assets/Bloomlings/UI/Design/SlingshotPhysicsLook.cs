@@ -192,7 +192,7 @@ namespace Bloomlings.Client.UI.Design
         /// owner's word of 2026-12-15) and gaps, and the row under it that holds the timer and the test button.
         /// </summary>
         public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 210f, LogoGap = 16f,
-            TimerWidth = 210f, TimerHeight = 56f, TimerOverLogo = 0.1f, BarSide = 30f, BarHeight = 168f, BarGap = 8f,
+            TimerWidth = 210f, TimerHeight = 56f, TimerOverLogo = 0.1f, BarSide = 12f, BarHeight = 184f, BarGap = 8f,
             AcornsGap = 6f, AcornsHeight = 84f;
 
         /// <summary>

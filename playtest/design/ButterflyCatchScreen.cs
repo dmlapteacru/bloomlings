@@ -35,6 +35,9 @@ namespace Bloomlings.Playtest.Design
 
         public NetThrowKind Kind { get; internal set; }
 
+        /// <summary>Whether it has landed and its catch is decided (until then it flies, the insects flying on under it).</summary>
+        public bool Landed { get; internal set; } = true;
+
         /// <summary>The butterflies it caught (they leave it one after another).</summary>
         public int Caught { get; internal set; }
 
@@ -193,6 +196,15 @@ namespace Bloomlings.Playtest.Design
             return false;
         }
 
+        /// <summary>The insects a net of <paramref name="net"/> would hold where it lands, flying straight on (<see cref="ButterflyMotion.ContainsAhead"/>).</summary>
+        public IReadOnlyList<int> AimHitsAtLanding(NetShape net, float fx, float fy)
+        {
+            Motion.ContainsAhead(net, fx, fy, ButterflyNetThrow.FlightSeconds, _ahead);
+            return _ahead;
+        }
+
+        private readonly List<int> _ahead = new List<int>();
+
         /// <summary>The insects a net of <paramref name="net"/> would hold at a field point now, filled into a reused list.</summary>
         public IReadOnlyList<int> AimHits(NetShape net, float fx, float fy)
         {
@@ -218,6 +230,11 @@ namespace Bloomlings.Playtest.Design
             float now = _clock;
             Motion.Update(dt);
             Leaving?.Update(dt);
+            if (LastShot != null && !LastShot.Landed && LastShot.At != Never && now - LastShot.At >= ButterflyNetThrow.FlightSeconds)
+            {
+                Land(LastShot, now);
+            }
+
             int landed = CountLanded();
             if (landed > Landed)
             {
@@ -273,11 +290,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// A tap on the meadow throws the current net there at once (the owner's word of 2026-12-19: "the throw by a tap, not a
-        /// hold"); a tap with no net shakes the stock. The catch's make-up is fixed at the tap (the flight's
-        /// <see cref="ButterflyMotion.Throw"/>, the brief's "fixed at the release"); the rules spend the net and say what was
-        /// caught. The insects under it stay there while it flies down onto them: a catch's butterflies are pulled in as it snaps
-        /// shut and then fly out to the bar, each to the place its arrival fills to; a bee in it holds them all until the net
-        /// bursts, then they flee and the bee flies off angry.
+        /// hold"); a tap with no net shakes the stock. The net is spent at the tap (<see cref="ButterflyCatchGame.Release"/>) and
+        /// flies down onto the point; the insects fly on meanwhile, and what it holds is decided where it lands
+        /// (<see cref="Land"/>; the owner's word of 2026-12-20: "a bit of dynamics", so a throw can miss).
         /// </summary>
         public void Tap(ButterflyRegions r, float x, float y, float now)
         {
@@ -286,7 +301,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            if (!Game.CanThrow)
+            if (!Game.Release(out NetShape net))
             {
                 if (Game.Nets <= 0)
                 {
@@ -296,23 +311,6 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            float fx = r.FieldX(x), fy = r.FieldY(y);
-            NetShape net = Game.Net;
-            int before = Game.Caught;
-            Motion.Throw(net, fx, fy, _hits);
-            _bees.Clear();
-            foreach (int id in _hits)
-            {
-                _bees.Add(id >= 0 && id < Game.Insects.Count && Game.Insects[id].Bee);
-            }
-
-            ButterflyThrowOutcome outcome = Game.Throw(_hits, _bees);
-            if (outcome.Result == ButterflyThrowResult.Refused)
-            {
-                return;
-            }
-
-            Outcome = outcome;
             NetShot shot = _shots[_nextShot];
             _nextShot = (_nextShot + 1) % _shots.Length;
             (float fromX, float fromY) = r.ThrowFrom;
@@ -321,13 +319,35 @@ namespace Bloomlings.Playtest.Design
             shot.FromY = fromY;
             shot.X = x;
             shot.Y = y;
-            shot.FieldX = fx;
-            shot.FieldY = fy;
+            shot.FieldX = r.FieldX(x);
+            shot.FieldY = r.FieldY(y);
             shot.At = now;
+            shot.Kind = NetThrowKind.Empty;
+            shot.Caught = 0;
+            shot.Count = 0;
+            shot.Landed = false;
+            LastShot = shot;
+            _landing = r;
+        }
+
+        /// <summary>
+        /// The net in the air landed (<see cref="ButterflyNetThrow.FlightSeconds"/> after its tap, on the first frame past it): the
+        /// insects under it now are its catch (<see cref="ButterflyMotion.Throw"/>), the rules say what it caught
+        /// (<see cref="ButterflyCatchGame.Land"/>), and the catch's show runs on the net's timeline from its tap: a catch's
+        /// butterflies are pulled in as it snaps shut and then fly out to the bar, each to the place its arrival fills to; a bee in
+        /// it holds them all until the net bursts, then they flee and the bee flies off angry.
+        /// </summary>
+        private void Land(NetShot shot, float now)
+        {
+            shot.Landed = true;
+            ButterflyRegions r = _landing;
+            float fx = shot.FieldX, fy = shot.FieldY, since = now - shot.At;
+            int before = Game.Caught;
+            Motion.Throw(shot.Net, fx, fy, _hits);
+            ButterflyThrowOutcome outcome = Game.Land(shot.Net, _hits);
+            Outcome = outcome;
             shot.Kind = outcome.Bees > 0 ? NetThrowKind.Freed : outcome.Result == ButterflyThrowResult.Caught ? NetThrowKind.Caught : NetThrowKind.Empty;
             shot.Caught = outcome.Caught;
-            shot.Count = 0;
-            LastShot = shot;
             int order = 0;
             for (int i = 0; i < _hits.Count && shot.Count < shot.Ids.Length; i++)
             {
@@ -335,26 +355,29 @@ namespace Bloomlings.Playtest.Design
                 shot.Ids[shot.Count++] = id;
                 if (shot.Kind == NetThrowKind.Freed)
                 {
-                    Motion.Free(id, fx, fy);
+                    Motion.Free(id, fx, fy, since);
                 }
                 else if (Game.IsCaught(id))
                 {
                     // Each to the place on the bar its arrival fills to.
                     float share = ButterflyCatchLook.Progress(Game.Meadow, before + order + 1, Game.Butterflies, Game.Meadows.Count);
                     float tx = r.FieldX(r.FillSpan.Left + (r.FillSpan.Width * share)), ty = r.FieldY(r.FillSpan.CenterY);
-                    Motion.Capture(id, fx, fy, tx, ty, order++);
+                    Motion.Capture(id, fx, fy, tx, ty, order++, since);
                 }
             }
 
             if (shot.Kind == NetThrowKind.Freed && outcome.Freed > 0)
             {
-                Say(PlaytestText.T("minigame.butterfly.bee"), true, now + ButterflyNetThrow.BurstAt, x, y);
+                Say(PlaytestText.T("minigame.butterfly.bee"), true, shot.At + ButterflyNetThrow.BurstAt, shot.X, shot.Y);
             }
             else if (outcome.Bonus > 0)
             {
-                Say(PlaytestText.F("minigame.butterfly.bonus", outcome.Bonus), false, now + ButterflyNetThrow.ClosedAt, x, y);
+                Say(PlaytestText.F("minigame.butterfly.bonus", outcome.Bonus), false, shot.At + ButterflyNetThrow.ClosedAt, shot.X, shot.Y);
             }
         }
+
+        /// <summary>Where the net in the air was thrown from (the layout at its tap), for its landing.</summary>
+        private ButterflyRegions _landing;
 
         /// <summary>The prototype's test refill: ten nets when none is left.</summary>
         public void Refill() => Game.Refill();

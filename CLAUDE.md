@@ -951,8 +951,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   white mesh, in its own colour (`minigame.butterfly.net.<shape>`; the kit's `ButterflyNetArt`), on the tray standing on his
   handle (`Decor/butterfly-net-handle.png`). The rules are the engine-free `ButterflyCatchGame.cs` (`ButterflyCatchGameTests`): three
   meadows of 4, 6 and 8 butterflies with 1, 2 and 3 bees (the addendum's), laid out from their seeds; a tap throws the current
-  net at once (the owner's word of 2026-12-19, "the throw by a tap, not a hold": no aim) and catches the butterflies it holds
-  at the tap (two or more: 10 coins for each beyond the first, shown, not credited); a bee in the net frees the whole catch
+  net at once (the owner's word of 2026-12-19, "the throw by a tap, not a hold": no aim), spent at the tap
+  (`ButterflyCatchGame.Release`), and catches the butterflies it holds where it lands (`Land`; since the owner's word of
+  2026-12-20, "everything slows down on a throw and you can't miss; a bit of dynamics": the insects fly on while it flies,
+  0.2 s, so a throw can miss) (two or more: 10 coins for each beyond the first, shown, not credited); a bee in the net frees the whole catch
   (his V2 README, the owner's "yes" of 2026-12-19); twelve nets to start,
   a tap on the empty stock giving ten (the prototype's test), a win's tokens giving nets (`MiniGameToken.Net`, the eighth).
   The flight is the A+ brief's `ButterflyMotion.cs` (`ButterflyMotionTests`), computed apart from the drawing in game seconds
@@ -961,6 +963,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   under the explainer, while the page is closed and the app away): each insect its own timer along cubic Bézier legs, the
   next leg's first arm the mirror of the last one's when it fits (short arcs, long passes, hovering by an edge, a pair's
   brief approach, a turning arc first for a target far off the heading), inside the flight box;
+  livelier than the brief since the owner's word of 2026-12-20 (faster legs and flaps, more fast arcs, shorter and rarer
+  hovers and glides, bees faster with fewer hovers; `ButterflyFlightSettings`);
   the heading with the antennae forward, eased (`1 − e^(−14 dt)`), slowing before a sharp turn, kept when nearly still, never
   turning the long way round ±π; the wings' flaps (1.5–2 Hz calm, up to 3 Hz, each its own phase; width `0.76 + 0.24 cos`,
   the inner wing ×0.85 to ×0.65 on a turn, the right one when the heading grows), glides of 0.3–0.7 s with the wings open,
@@ -968,7 +972,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the engine-free `ButterflyNetThrow` (the owner's word of 2026-12-19: "the net flies and on a catch shrinks as if it snapped
   shut, and the butterflies caught fly off into the progress bar"; `ButterflyNetThrowTests`), shared by the flight and the
   page: the net flies out of the tray in an arc (larger near its top, its shadow on the meadow) and lands on its point with a
-  small squash (0.42 s), the insects under it held where they were; a catch swells it a little and squeezes it with a
+  small squash (0.28 s since 2026-12-20), the insects under it then held where they are; a catch swells it a little and squeezes it with a
   twist almost to nothing (0.34 s to 4 % of its size, fading; the owner's word of 2026-12-19, "squeeze the net harder,
   almost to 0, and then they fly to the progress"), the butterflies squeezed in with it, a mint flash and a ring of
   sparkles popping where it shut (`ButterflyNetThrow.Pop`, slot `ui.minigame.butterfly.pop`), then they burst out of that
@@ -1016,7 +1020,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (`ProgressMotion`), his plaque "Stage n/6 | flower | left", his pads with soft shadows and his two koi gliding under them, the
   chosen flower swelling in his breathing ring with his arrows along its rays, his can tipping as it waters; his drop arcs from
   the spout (320 ms, 270 units up), a hit flower swells and is gone with a ripple and a burst of his petals, his petals fly along
-  the rays cell by cell, the count follows the pops; a cleared pond brings the sakura wave 0.42 s after the last ray (2.1 s from
+  the rays cell by cell, the count follows the pops; since the owner's word of 2026-12-20 ("slower, else it isn't clear what
+  happened; spectacular, beautiful, addictive") a watering plays twice as slow as his times (`FlowerPopLook.ShowSlow`, the rules'
+  times unchanged) with the drop's trail and splash, each pop's flash, the pads glowing as a ray reaches them, trailing petals and
+  the chain's "×N" rising over each popped flower from the second on (slot `ui.minigame.flowerpop.chain`); a cleared pond brings the sakura wave 0.42 s after the last ray (2.1 s from
   the top down, slowing in the pond's middle: turquoise foam on a rippling line, his petals along it, his plaque with the chest
   just won and its reward or the next stage and its chest; the next pond's buds opening row by row behind it, the top's plaque
   turning at the wave's middle; no Next button); out of water his plaque in the middle; the last stage's wave stops in the
@@ -1049,12 +1056,14 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   over 5.6 s in Bay and Cove; the path by the brief's projection (`Point`: y = 650 − 490 (1 − (1 − k)^2.1) ahead, 650 − 105 d behind,
   the width min(189, 150 − 10.9 d), his offsets alternating between regions), his platforms and bridges far to near, a fork's two
   branches side by side, the next six prizes (the game's coin with its amount, his die, the game's booster icons) and his unknown
-  sign beyond, his fog by the distance to the chest, his reward island growing into view; Twig's four poses, a hop of 0.59 s in an
+  sign beyond (his bridge stretched along each gap with its rope posts kept, so a long gap is bridged whole, the owner's word of
+  2026-12-20), his fog by the distance to the chest, his reward island growing into view; Twig's four poses, a hop of 0.59 s in an
   arc with a crouch and a landing squash, beside the chest at a region's end; the game's header (the blue info button opening the
   explainer, his logo, the red round close) and the time left under it; at the bottom his scroll in the game's glossy round
   button, Roll on the game's green pill with his die (his face of the throw spinning in its place while a roll runs) and the dice
   left on the cream pill; a stop's prize rising over Twig; a fork lit with the album's green arrows and "Choose your path!"; a chest
-  hops, opens, its prizes fly out, then the game's orange popup with Claim; the final hides the controls and the timer, bursts the
+  hops, opens, its prizes fly out, then the game's orange popup with Claim; the steps still in hand on the cream pill over Twig
+  while a roll runs, and under "Choose your path!" at a fork (the owner's word of 2026-12-20; slot `ui.minigame.treasure.steps`); the final hides the controls and the timer, bursts the
   game's sparkles, plays Twig's joy, then "Treasure found!" with Claim. The map (the brief's §4): his parchment unfolding from the
   scroll in 0.25 s over the shaded board, the route dashed along his cubic curves split by arc length (10 drawn, 8 left, 5 wide,
   round ends, `TreasureTrailLook.Dashes`), each region's mini with its label and chest, the game's check on an opened one, his
@@ -1070,7 +1079,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   under the game's wooden title sign "Bloom Rewards" with the blue (i) and the red round close over its top corners, Home's bar
   (the same channel, green fill, end pictures and "n/25", the fill running from empty as it opens), the wins to go on the cream
   pill, and his green well (`bloomrewards-well.jpg`, covering) with the track and the milestones (`MilestoneTable`, every 25
-  levels) from the oldest at the bottom: the last two granted (his green node and pale green card with the game's check), the
+  levels) from the oldest at the bottom (his cards taller since the owner's word of 2026-12-20, three rewards or more in two rows,
+  the well's corners rounder so they stay inside the card's rim): the last two granted (his green node and pale green card with the game's check), the
   next one (his gold node with leaves and gold card, breathing) and eight ahead in all (his cream node and card with the album's
   padlock), each card the milestone's rewards as the win grants them (`MilestoneService.Upcoming`: the coin heap, each booster,
   the item; a cadence's items one to each coming milestone; grants nothing) with "×N"; the track's lime green climbs to the next
@@ -1090,7 +1100,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `ProgressBarLook` from a `ProgressBarState` and drawn by the playtest's `ProgressBars.Draw`; Home's bar and Slingshot+'s
   draw through it; preview frames 440–442 and `--progress-motion`. Since the owner's word of 2026-12-16 ("the plaque stage n/y
   is missing on every bar, to know how many levels are left to the final prize"; "the filling animated everywhere") the four
-  mini-games' bars show "Stage n/y" on the plaque (`minigame.stage`, `SlingshotPhysicsScreen.StageText`) and their fill runs to
+  mini-games' bars (taller and wider since the owner's word of 2026-12-20, `BarHeight` 176 (Nectar's 164, its logo 192 so its places keep their size; Slingshot+'s 184), `BarSide` 14;
+  Butterfly Catch's and Flower Pop's tracks 710 × 56 and 680 × 60 of their units) show "Stage n/y" on the plaque (`minigame.stage`, `SlingshotPhysicsScreen.StageText`) and their fill runs to
   each new place over 0.6 s, quick then settling (the kit's `ProgressMotion`, one a session), a checkpoint popping and taking its
   check once the fill gets there (`ProgressMotion.SinceReached`); Home's bar too (the owner's "yes" of that day): once Home
   shows, after `HomeScreen.HomeFillDelay` (0.35 s), its fill runs to the wins brought back and its count follows it, a passed

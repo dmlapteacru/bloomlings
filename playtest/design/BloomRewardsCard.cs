@@ -59,7 +59,7 @@ namespace Bloomlings.Playtest.Design
             Kit.Scrim(p);
             p.Mark("ui.bloomrewards");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
-            Card(p, r.Card);
+            Card(p, r.Card, r.K);
             p.Hit(r.Card, () => { });
             Bar(p, app, r, since);
             Pill(p, app, r);
@@ -78,7 +78,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>His cream card, stretched by its middle; the game's card frame while it is missing.</summary>
-        private static void Card(IPainter p, Box card)
+        private static void Card(IPainter p, Box card, float k)
         {
             p.Mark("ui.bloomrewards.card");
             if (!p.HasSprite(CardPicture))
@@ -88,7 +88,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.FillRound(card.Offset(0f, p.U(14f)).Inset(p.U(10f), p.U(4f)), card.Width * 0.12f, C.GardenShadow.WithAlpha(0.3f));
-            Kit.SlicedSprite(p, CardPicture, card, BloomRewardsLook.CardSliceX, BloomRewardsLook.CardSliceY, Math.Min(0.2f, card.Width * BloomRewardsLook.CardSliceX * 1.2f / Math.Max(1f, card.Height)));
+            Kit.SlicedSprite(p, CardPicture, card, BloomRewardsLook.CardSliceX, BloomRewardsLook.CardSliceY, Math.Min(0.45f, BloomRewardsLook.CardBorderUnits * k / Math.Max(1f, card.Height)));
         }
 
         /// <summary>The game's wooden title sign (the pages' plank) with "Bloom Rewards".</summary>

@@ -124,8 +124,12 @@ namespace Bloomlings.Client.UI.Design
 
         public const float WellFoot = 35f;
 
-        /// <summary>The well's corner radius (units).</summary>
-        public const float WellRadius = 46f;
+        /// <summary>
+        /// The well's corner radius (units): round enough to stay inside the card's inner corner (the owner's word of
+        /// 2026-12-20: "the inner green box covers the outer one at the bottom, the corners"), with his card's corner drawn
+        /// <see cref="CardBorderUnits"/> big.
+        /// </summary>
+        public const float WellRadius = 60f;
 
         /// <summary>The track's middle from the well's left, and its width (units).</summary>
         public const float TrackX = 135f;
@@ -145,9 +149,9 @@ namespace Bloomlings.Client.UI.Design
 
         public const float RowWidth = 480f;
 
-        public const float RowHeight = 172f;
+        public const float RowHeight = 212f;
 
-        public const float RowPitch = 196f;
+        public const float RowPitch = 238f;
 
         /// <summary>The first row's gap over the well's foot and the last one's under its top (units).</summary>
         public const float RowFoot = 30f;
@@ -158,6 +162,12 @@ namespace Bloomlings.Client.UI.Design
         public const float CardSliceX = 0.16f;
 
         public const float CardSliceY = 0.107f;
+
+        /// <summary>
+        /// How big his card's corner piece (155 of its pixels) is drawn (units): its outer corner about 105 units round, its
+        /// cream bevel about 24 units, so the well's corners at <see cref="WellSide"/> and <see cref="WellRadius"/> stay inside.
+        /// </summary>
+        public const float CardBorderUnits = 125f;
 
         /// <summary>His node's circle across the chip's canvas (about 456 of its 624 pixels).</summary>
         public const float ChipCircleShare = 0.73f;
@@ -302,53 +312,57 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// A card's parts for <paramref name="rewards"/> rewards (his card is 480 × 172 units): one reward big at the card's
-        /// middle left with its "×N" beside it, as his; two or three side by side, each with its "×N" beside it; more in a row,
-        /// each with its "×N" over its foot; the check in the middle; the padlock at the bottom right.
+        /// A card's parts for <paramref name="rewards"/> rewards: one reward big at the card's middle left with its "×N" beside
+        /// it, as his; two side by side, each with its "×N" beside it; three or more in two rows (the owner's word of 2026-12-20,
+        /// "the rewards in two rows if they don't fit"), the top row the longer, each its icon with its "×N" beside it; the check
+        /// in the middle; the padlock at the bottom right.
         /// </summary>
         public static BloomRowParts Row(Box row, int rewards)
         {
             float w = row.Width, h = row.Height;
-            Box check = Box.FromCenter(row.CenterX, row.CenterY, h * 0.62f, h * 0.62f);
-            Box padlock = Box.FromCenter(row.Left + (w * 0.906f), row.Top + (h * 0.756f), h * 0.3f, h * 0.33f);
+            Box check = Box.FromCenter(row.CenterX, row.CenterY, h * 0.56f, h * 0.56f);
+            Box padlock = Box.FromCenter(row.Left + (w * 0.912f), row.Top + (h * 0.78f), h * 0.25f, h * 0.275f);
             var slots = new List<(Box Icon, Box Count)>();
+            float left = row.Left + (w * 0.05f), right = row.Left + (w * 0.86f);
             if (rewards == 1)
             {
                 // His one big reward with its "×N" beside it.
-                float side = h * 0.66f;
+                float side = h * 0.62f;
                 slots.Add((Box.FromCenter(row.Left + (w * 0.4f), row.CenterY, side, side),
-                    new Box(row.Left + (w * 0.55f), row.CenterY - (h * 0.21f), row.Left + (w * 0.86f), row.CenterY + (h * 0.21f))));
+                    new Box(row.Left + (w * 0.55f), row.CenterY - (h * 0.2f), row.Left + (w * 0.86f), row.CenterY + (h * 0.2f))));
             }
-            else if (rewards > 1)
+            else if (rewards == 2)
             {
-                float left = row.Left + (w * 0.05f), right = row.Left + (w * 0.85f);
-                float cell = (right - left) / rewards;
-                if (rewards <= 3)
-                {
-                    // Two or three side by side, each its icon with its "×N" beside it.
-                    float side = Math.Min(h * 0.56f, cell * 0.5f);
-                    for (int i = 0; i < rewards; i++)
-                    {
-                        float x = left + (cell * i);
-                        Box icon = Box.FromCenter(x + (cell * 0.3f), row.CenterY, side, side);
-                        slots.Add((icon, new Box(icon.Right - (side * 0.04f), row.CenterY - (h * 0.17f), x + (cell * 0.98f), row.CenterY + (h * 0.17f))));
-                    }
-                }
-                else
-                {
-                    // More: their icons in a row, each with its "×N" over its foot.
-                    float side = Math.Min(cell * 0.9f, h * 0.5f);
-                    for (int i = 0; i < rewards; i++)
-                    {
-                        float cx = left + (cell * (i + 0.5f));
-                        Box icon = Box.FromCenter(cx, row.CenterY - (h * 0.06f), side, side);
-                        float countHeight = Math.Max(side * 0.46f, h * 0.22f);
-                        slots.Add((icon, Box.FromCenter(cx, icon.Bottom, cell * 1.02f, countHeight)));
-                    }
-                }
+                Line(slots, left, right, row.CenterY, h * 0.56f, h * 0.36f, 2);
+            }
+            else if (rewards > 2)
+            {
+                int top = (rewards + 1) / 2;
+                float band = h * 0.42f;
+                Line(slots, left, right, row.Top + (h * 0.27f), band * 0.86f, band * 0.66f, top);
+                Line(slots, left, right, row.Top + (h * 0.71f), band * 0.86f, band * 0.66f, rewards - top, top);
             }
 
             return new BloomRowParts(row, slots, check, padlock);
+        }
+
+        /// <summary>
+        /// <paramref name="count"/> rewards side by side between <paramref name="left"/> and <paramref name="right"/> on the line
+        /// <paramref name="cy"/>, centred in cells as wide as a line of <paramref name="cells"/> (so a shorter second row lines
+        /// up under the first), each its icon at most <paramref name="iconMax"/> with its "×N" beside it.
+        /// </summary>
+        private static void Line(List<(Box Icon, Box Count)> slots, float left, float right, float cy, float iconMax, float countHeight, int count, int cells = 0)
+        {
+            int across = Math.Max(count, cells);
+            float cell = (right - left) / across;
+            float side = Math.Min(iconMax, cell * 0.52f);
+            float start = left + ((right - left) - (cell * count)) / 2f;
+            for (int i = 0; i < count; i++)
+            {
+                float x = start + (cell * i);
+                Box icon = Box.FromCenter(x + (cell * 0.3f), cy, side, side);
+                slots.Add((icon, new Box(icon.Right - (side * 0.04f), cy - (countHeight / 2f), x + (cell * 0.98f), cy + (countHeight / 2f))));
+            }
         }
 
         /// <summary>How long the green takes to climb the track to the next milestone's node when the popup opens (seconds).</summary>

@@ -97,8 +97,8 @@ namespace Bloomlings.Client.UI.Design
         /// plaque at the bar's right (the owner's example: a small cream plaque with the icon and the count) and its gap, the
         /// timer's pill, the caption's line, the start over's button, and the gaps.
         /// </summary>
-        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 190f, LogoAspect = 2.3f, BarSide = 32f,
-            BarHeight = 150f, HeartsWidth = 156f, HeartsHeight = 80f, HeartsGap = 50f, TimerWidth = 210f, TimerHeight = 60f,
+        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 190f, LogoAspect = 2.3f, BarSide = 16f,
+            BarHeight = 176f, HeartsWidth = 156f, HeartsHeight = 80f, HeartsGap = 50f, TimerWidth = 210f, TimerHeight = 60f,
             CaptionHeight = 76f, AgainWidth = 460f, AgainHeight = 120f, Gap = 14f, BottomGap = 40f, BarGap = 6f;
 
         /// <summary>

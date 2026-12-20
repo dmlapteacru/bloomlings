@@ -26,7 +26,7 @@ namespace Bloomlings.Client.UI.Design
         /// and height, the timer's pill, the "Find:" panel's side margin and height, the shovel's tile, and the gaps between the
         /// rows.
         /// </summary>
-        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 236f, BarSide = 40f, BarHeight = 150f,
+        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 236f, BarSide = 14f, BarHeight = 176f,
             TimerWidth = 210f, TimerHeight = 60f, FindSide = 60f, FindHeight = 196f, ToolWidth = 236f, ToolHeight = 214f,
             Gap = 14f, BottomGap = 26f;
 

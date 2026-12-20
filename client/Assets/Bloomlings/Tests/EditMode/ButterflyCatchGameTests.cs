@@ -451,5 +451,38 @@ namespace Bloomlings.Client.Tests
             Assert.That((flagsIgnored.Result, flagsIgnored.Freed, flagsIgnored.Bees), Is.EqualTo((ButterflyThrowResult.Freed, 1, 1)), "the bee is known from the meadow");
             Assert.That(game.Throw(new[] { 1 }, new[] { true }).Result, Is.EqualTo(ButterflyThrowResult.Caught), "a wrong flag makes no bee");
         }
+
+        [Test]
+        public void ARelease_SpendsTheNetAtTheTap_AndItsLanding_DecidesTheCatch()
+        {
+            var game = new ButterflyCatchGame();
+            int nets = game.Nets, thrown = game.Thrown;
+            NetShape first = game.Net;
+            Assert.That(game.Release(out NetShape net), Is.True);
+            Assert.That(net, Is.EqualTo(first), "the queue's net leaves the hand");
+            Assert.That((game.Nets, game.Thrown), Is.EqualTo((nets - 1, thrown + 1)), "spent at the tap, the queue on");
+            Assert.That(game.Caught, Is.Zero, "nothing caught in the air");
+            int butterfly = game.Insects.First(i => !i.Bee).Id;
+            ButterflyThrowOutcome landed = game.Land(net, new[] { butterfly });
+            Assert.That(landed.Result, Is.EqualTo(ButterflyThrowResult.Caught));
+            Assert.That((game.Nets, game.Thrown, game.Caught), Is.EqualTo((nets - 1, thrown + 1, 1)), "the landing spends nothing more");
+            ButterflyThrowOutcome missed = game.Throw(Array.Empty<int>());
+            Assert.That(missed.Result, Is.EqualTo(ButterflyThrowResult.Missed), "a net landing on nothing misses");
+            Assert.That(game.Nets, Is.EqualTo(nets - 2));
+        }
+
+        [Test]
+        public void NoNet_IsReleased_WithoutStock()
+        {
+            var game = new ButterflyCatchGame();
+            while (game.Nets > 0)
+            {
+                Assert.That(game.Release(out _), Is.True);
+            }
+
+            int thrown = game.Thrown;
+            Assert.That(game.Release(out _), Is.False);
+            Assert.That(game.Thrown, Is.EqualTo(thrown), "nothing spent");
+        }
     }
 }

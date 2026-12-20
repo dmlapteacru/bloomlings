@@ -26,7 +26,7 @@ namespace Bloomlings.Client.UI.Design
         /// margin and the gap over the buttons, the round buttons, the logo's height (its aspect <see cref="LogoAspect"/>), the
         /// bar's side margin and height, the timer's pill, the caption's line, the leaves' card, and the gaps.
         /// </summary>
-        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 236f, BarSide = 40f, BarHeight = 150f,
+        public const float HeaderSide = 24f, HeaderTop = 12f, ButtonSize = 112f, LogoHeight = 236f, BarSide = 14f, BarHeight = 176f,
             TimerWidth = 210f, TimerHeight = 60f, CaptionHeight = 72f, LeavesWidth = 236f, LeavesHeight = 214f, Gap = 14f, BottomGap = 26f;
 
         /// <summary>The owner's logo's aspect (768 × 310, <c>tools/ladybug-match/prepare_ladybug.py</c>).</summary>

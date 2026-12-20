@@ -64,14 +64,14 @@ namespace Bloomlings.Client.Tests
         {
             ButterflyFlightSettings s = ButterflyFlightSettings.Default;
             Assert.That(ButterflyFlightSettings.Default, Is.Not.SameAs(s), "a new instance each time");
-            Assert.That((s.CalmHzMin, s.CalmHzMax, s.FastHz), Is.EqualTo((1.5f, 2f, 3f)));
+            Assert.That((s.CalmHzMin, s.CalmHzMax, s.FastHz), Is.EqualTo((1.8f, 2.4f, 3.4f)), "livelier than the brief's 1.5–2 and 3 Hz (the owner's word of 2026-12-20)");
             Assert.That((s.GlideMinSeconds, s.GlideMaxSeconds, s.GlideEaseSeconds), Is.EqualTo((0.3f, 0.7f, 0.12f)));
-            Assert.That((s.HoverMinSeconds, s.HoverMaxSeconds, s.HeadingRate), Is.EqualTo((0.5f, 1.5f, 14f)));
+            Assert.That((s.HoverMinSeconds, s.HoverMaxSeconds, s.HeadingRate), Is.EqualTo((0.45f, 0.9f, 14f)));
             Assert.That((s.SoftTurnInner, s.SharpTurnInner, s.WidthMid, s.WidthAmp), Is.EqualTo((0.85f, 0.65f, 0.76f, 0.24f)));
             Assert.That((s.AltitudeMin, s.AltitudeMax, s.AltitudePeriodMin, s.AltitudePeriodMax), Is.EqualTo((0.92f, 1.05f, 4f, 7f)));
             Assert.That((s.BeeWingHz, s.BeeWingSwingDegrees, s.BeeAngrySeconds), Is.EqualTo((9f, 17f, 1.4f)));
             float across = ButterflyField.Width / ((s.CalmSpeedMin + s.CalmSpeedMax) / 2f);
-            Assert.That(across, Is.InRange(4f, 6f), "a calm butterfly crosses the field's width in 4–6 s");
+            Assert.That(across, Is.InRange(3.2f, 4.6f), "a calm butterfly crosses the field's width in 3.2–4.6 s (livelier since 2026-12-20)");
         }
 
         [TestCase(false)]

@@ -90,8 +90,9 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 Run(app, p, 1f);
                 ButterflyCatchSession s = app.Butterfly;
-                ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies >= 1 && bees == 0));
+                ButterflyThrow(p, app, ButterflyAimAt(p, app, (butterflies, bees) => butterflies >= 1 && bees == 0), land: false);
                 Expect(s.Game.Thrown == 1 && s.Game.Nets == ButterflyCatchGame.StartNets - 1, "the tap threw a net");
+                Expect(!s.LastShot!.Landed, "its catch decided only where it lands");
                 RunShot(app, p, s, ButterflyNetThrow.FlightSeconds * 0.55f);
                 Expect(p.Slots.Contains("ui.minigame.butterfly.net") && s.LastShot!.Time(s.Clock) >= 0f, "the net in the air");
             });
@@ -282,12 +283,14 @@ namespace Bloomlings.Playtest.Preview
                 {
                     candidates.Clear();
                     var flying = Enumerable.Range(0, s.Game.Insects.Count).Select(id => s.Motion.Pose(id)).Where(q => q.State == ButterflyState.Flying).ToList();
-                    foreach (ButterflyPose a in flying)
+                    // Aimed ahead (the owner's word of 2026-12-20: the net decides where it lands, so a player leads a butterfly).
+                    var ahead = flying.Select(q => ButterflyMotion.Ahead(q, ButterflyNetThrow.FlightSeconds)).ToList();
+                    foreach ((float ax, float ay) in ahead)
                     {
-                        candidates.Add((a.X, a.Y));
-                        foreach (ButterflyPose b in flying)
+                        candidates.Add((ax, ay));
+                        foreach ((float bx, float by) in ahead)
                         {
-                            candidates.Add(((a.X + b.X) / 2f, (a.Y + b.Y) / 2f));
+                            candidates.Add(((ax + bx) / 2f, (ay + by) / 2f));
                         }
                     }
 
@@ -306,9 +309,12 @@ namespace Bloomlings.Playtest.Preview
                             continue;
                         }
 
-                        IReadOnlyList<int> hits = s.AimHits(s.Game.Net, x, y);
+                        // What it holds now and where it lands both as wanted (the curve may turn away from the straight look ahead).
+                        IReadOnlyList<int> hits = s.AimHitsAtLanding(s.Game.Net, x, y);
                         int bees = hits.Count(id => s.Game.Insects[id].Bee);
-                        if (wanted(hits.Count - bees, bees))
+                        IReadOnlyList<int> now = s.AimHits(s.Game.Net, x, y);
+                        int beesNow = now.Count(id => s.Game.Insects[id].Bee);
+                        if (wanted(hits.Count - bees, bees) && wanted(now.Count - beesNow, beesNow))
                         {
                             return (x, y);
                         }
@@ -328,8 +334,11 @@ namespace Bloomlings.Playtest.Preview
             return null;
         }
 
-        /// <summary>A tap on a meadow point (field units): the finger down there throws the net at once, then lifts.</summary>
-        private static void ButterflyThrow(SkiaPainter p, DesignApp app, (float X, float Y) at)
+        /// <summary>
+        /// A tap on a meadow point (field units): the finger down there throws the net at once (spent at the tap), then lifts;
+        /// with <paramref name="land"/> the page runs on until the net has landed and its catch is decided.
+        /// </summary>
+        private static void ButterflyThrow(SkiaPainter p, DesignApp app, (float X, float Y) at, bool land = true)
         {
             ButterflyRegions r = ButterflyCatchScreen.Regions(p);
             float x = r.ScreenX(at.X), y = r.ScreenY(at.Y);
@@ -337,6 +346,11 @@ namespace Bloomlings.Playtest.Preview
             p.TouchDown(x, y);
             Expect(app.Butterfly.Game.Thrown == thrown + 1, "a net thrown at the finger's touch");
             p.TouchUp(x, y);
+            if (land)
+            {
+                RunShot(app, p, app.Butterfly, ButterflyNetThrow.FlightSeconds + (2f * Frame));
+                Expect(app.Butterfly.LastShot!.Landed, "the net landed and its catch decided");
+            }
         }
 
         /// <summary>Runs the page until the last net is <paramref name="t"/> seconds after its tap.</summary>
@@ -426,8 +440,10 @@ namespace Bloomlings.Playtest.Preview
                 int thrown = s.Game.Thrown;
                 p.TouchDown(r.ScreenX(at.Value.X), r.ScreenY(at.Value.Y));
                 p.TouchUp(r.ScreenX(at.Value.X), r.ScreenY(at.Value.Y));
-                Console.WriteLine($"butterfly-motion: {what} (frame {n:0000}): {(s.Game.Thrown > thrown ? s.Outcome.Result + ", caught " + s.Outcome.Caught + ", freed " + s.Outcome.Freed + ", bees " + s.Outcome.Bees : "not thrown")}");
-                Shoot(after);
+                int tapped = n;
+                Shoot(ButterflyNetThrow.FlightSeconds + (2f * Frame));
+                Console.WriteLine($"butterfly-motion: {what} (frame {tapped:0000}): {(s.Game.Thrown > thrown ? s.Outcome.Result + ", caught " + s.Outcome.Caught + ", freed " + s.Outcome.Freed + ", bees " + s.Outcome.Bees : "not thrown")}");
+                Shoot(after - ButterflyNetThrow.FlightSeconds);
             }
 
             Shoot(5f);

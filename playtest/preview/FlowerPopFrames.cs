@@ -122,7 +122,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data);
                 Run(app, p, 0.5f);
                 FlowerPopSession s = app.FlowerPop;
-                FlowerPopWater(p, app, 12, 0.72f);
+                FlowerPopWater(p, app, 12, FlowerPopLook.ShowSeconds(720));
                 Expect(s.Plan != null && p.Slots.Contains("ui.minigame.flowerpop.petal"), "the rays' petals");
                 FlowerPopPlan plan = s.Plan!;
                 int popped = plan.Hits.Count(h => h.AtMs <= 720);
@@ -137,10 +137,10 @@ namespace Bloomlings.Playtest.Preview
                 FlowerPopSession s = app.FlowerPop;
                 foreach (int cell in new[] { 21, 4, 19 })
                 {
-                    FlowerPopWater(p, app, cell, 3f);
+                    FlowerPopWater(p, app, cell, FlowerPopSettled);
                 }
 
-                FlowerPopWater(p, app, 5, (FlowerPopRules.Plan(s.Game.Board, 5).EndMs / 1000f) + FlowerPopLook.PassageDelay + 0.95f);
+                FlowerPopWater(p, app, 5, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 5).EndMs) + FlowerPopLook.PassageDelay + 0.95f);
                 Expect(s.PassageAt != FlowerPopSession.Never && s.Game.Stage == 1, "the wave, the next pond laid out");
                 Expect(s.PassageReward == null, "the first stage has no chest");
                 Expect(Shows(p, PlaytestText.F("minigame.flowerpop.next", 2)), "the plaque: Stage 2");
@@ -155,7 +155,7 @@ namespace Bloomlings.Playtest.Preview
                 s.AddCans(5);
                 foreach (int cell in new[] { 21, 4, 19, 5 })
                 {
-                    FlowerPopWater(p, app, cell, 3f);
+                    FlowerPopWater(p, app, cell, FlowerPopSettled);
                 }
 
                 Run(app, p, FlowerPopLook.PassageSeconds + FlowerPopLook.BloomSeconds + 0.3f);
@@ -163,10 +163,10 @@ namespace Bloomlings.Playtest.Preview
                 int coins = app.Meta.Save.Wallet.Petals;
                 foreach (int cell in new[] { 0, 23 })
                 {
-                    FlowerPopWater(p, app, cell, 3f);
+                    FlowerPopWater(p, app, cell, FlowerPopSettled);
                 }
 
-                FlowerPopWater(p, app, 24, (FlowerPopRules.Plan(s.Game.Board, 24).EndMs / 1000f) + FlowerPopLook.PassageDelay + 1.0f);
+                FlowerPopWater(p, app, 24, FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(s.Game.Board, 24).EndMs) + FlowerPopLook.PassageDelay + 1.0f);
                 Expect(s.PassageReward != null && s.PassageReward.Coins == 50, "the chest won rides the wave");
                 Expect(app.Meta.Events.Credited(FlowerPopGame.RewardKey(1, app.Meta.Save.LocalPlayerId)), "credited once under its key");
                 Expect(app.Meta.Save.Wallet.Petals == coins + 50, "its coins in the wallet");
@@ -181,7 +181,7 @@ namespace Bloomlings.Playtest.Preview
                 {
                     FlowerCell[] board = s.Game.Board.ToArray();
                     int weakest = Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderBy(i => FlowerPopRules.Plan(board, i).Hits.Count).First();
-                    FlowerPopWater(p, app, weakest, 2.5f);
+                    FlowerPopWater(p, app, weakest, FlowerPopSettled);
                 }
 
                 Expect(s.Game.Cans == 0 && s.Game.Flowers > 0, "no can, flowers left");
@@ -208,7 +208,7 @@ namespace Bloomlings.Playtest.Preview
                 for (int k = 0; k < FlowerPopPlanData.StartCans; k++)
                 {
                     FlowerCell[] board = s.Game.Board.ToArray();
-                    FlowerPopWater(p, app, Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderBy(i => FlowerPopRules.Plan(board, i).Hits.Count).First(), 2.5f);
+                    FlowerPopWater(p, app, Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderBy(i => FlowerPopRules.Plan(board, i).Hits.Count).First(), FlowerPopSettled);
                 }
 
                 Expect(s.Game.Cans == 0, "dry");
@@ -222,7 +222,7 @@ namespace Bloomlings.Playtest.Preview
                     {
                         FlowerCell[] board = s.Game.Board.ToArray();
                         int best = Enumerable.Range(0, 25).Where(i => board[i].IsFlower).OrderByDescending(i => FlowerPopRules.Plan(board, i).Hits.Count).First();
-                        FlowerPopWater(p, app, best, 2.5f);
+                        FlowerPopWater(p, app, best, FlowerPopSettled);
                     }
 
                     if (stage < FlowerPopPlanData.Stages - 1)
@@ -250,14 +250,28 @@ namespace Bloomlings.Playtest.Preview
             });
         }
 
-        /// <summary>Chooses and waters the flower on <paramref name="cell"/>, then runs <paramref name="after"/> seconds.</summary>
+        /// <summary>For <see cref="FlowerPopWater"/>: run until the watering's show has ended (played slower than his times), then a moment.</summary>
+        private const float FlowerPopSettled = -1f;
+
+        /// <summary>Chooses and waters the flower on <paramref name="cell"/>, then runs <paramref name="after"/> seconds (or until its show ends).</summary>
         private static void FlowerPopWater(SkiaPainter p, DesignApp app, int cell, float after)
         {
             FlowerPopRegions r = FlowerPopScreen.Regions(p);
             Tap(p, r.Hit(cell));
             Run(app, p, 0.05f);
             Tap(p, r.Hit(cell));
-            Run(app, p, after);
+            if (after >= 0f)
+            {
+                Run(app, p, after);
+                return;
+            }
+
+            for (int guard = 0; guard < 600 && app.FlowerPop.Plan != null; guard++)
+            {
+                Run(app, p, Frame);
+            }
+
+            Run(app, p, 0.3f);
         }
 
         /// <summary>
@@ -302,7 +316,7 @@ namespace Bloomlings.Playtest.Preview
             FlowerPopRegions r = FlowerPopScreen.Regions(p);
             void Water(int cell)
             {
-                float end = FlowerPopRules.Plan(app.FlowerPop.Game.Board, cell).EndMs / 1000f;
+                float end = FlowerPopLook.ShowSeconds(FlowerPopRules.Plan(app.FlowerPop.Game.Board, cell).EndMs);
                 Tap(p, r.Hit(cell));
                 Shoot(0.7f);
                 Tap(p, r.Hit(cell));
