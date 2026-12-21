@@ -12,7 +12,7 @@ namespace Bloomlings.Client.Tests
     /// <summary>Rooftop Romance's page (the owner's scene and README of 2026-12-18): his layers and their rule, the scene scaled as a whole, the appearance, the night, the page's parts, the pictures.</summary>
     public class RooftopRomanceLookTests
     {
-        private static IEnumerable<(RooftopRegions R, Box Screen, Box Safe, float U)> Pages()
+        private static IEnumerable<(MakeoverRegions R, Box Screen, Box Safe, float U)> Pages()
         {
             foreach ((float w, float h, float top, float bottom) in new[] { (1080f, 2340f, 110f, 63f), (1080f, 1920f, 72f, 0f), (1080f, 2520f, 120f, 70f), (1536f, 2048f, 48f, 32f) })
             {
@@ -68,26 +68,26 @@ namespace Bloomlings.Client.Tests
         public void AnObject_Appears_InTheOwners480ms_FromHisKeys()
         {
             Assert.That(RooftopRomanceLook.AppearSeconds == 0.48f && RooftopRomanceLook.NightSeconds == 0.95f, Is.True);
-            (float a0, float s0, float up0) = RooftopRomanceLook.Appear(0f);
+            (float a0, float s0, float up0) = MakeoverLook.Appear(0f);
             Assert.That(a0 == 0f && s0 == 0.8f && up0 == 16f, Is.True, "from nothing, 0.80, 16 px up");
-            Assert.That(RooftopRomanceLook.Appear(RooftopRomanceLook.AppearSeconds), Is.EqualTo((1f, 1f, 0f)), "settled");
-            float peak = Enumerable.Range(0, 49).Select(i => RooftopRomanceLook.Appear(i * 0.01f).Scale).Max();
+            Assert.That(MakeoverLook.Appear(RooftopRomanceLook.AppearSeconds), Is.EqualTo((1f, 1f, 0f)), "settled");
+            float peak = Enumerable.Range(0, 49).Select(i => MakeoverLook.Appear(i * 0.01f).Scale).Max();
             Assert.That(peak, Is.EqualTo(1.04f).Within(0.005f), "over to 1.04 on the way");
-            Assert.That(RooftopRomanceLook.EaseOut(0.5f), Is.GreaterThan(0.5f), "eased out");
-            (float px, float py) = RooftopRomanceLook.Pivot(new Box(100f, 200f, 300f, 400f));
+            Assert.That(MakeoverLook.EaseOut(0.5f), Is.GreaterThan(0.5f), "eased out");
+            (float px, float py) = MakeoverLook.Pivot(new Box(100f, 200f, 300f, 400f));
             Assert.That(px == 200f && py == 392f, Is.True, "about (0.5, 0.96) of its box");
             Assert.That(RooftopRomanceLook.Busy(3, 0.3f) && !RooftopRomanceLook.Busy(3, 0.5f), Is.True, "the purchase waits 0.48 s");
             Assert.That(RooftopRomanceLook.Busy(RooftopScene.NightStep, 0.9f) && !RooftopRomanceLook.Busy(RooftopScene.NightStep, 1f), Is.True, "the night's 0.95 s");
-            Assert.That(RooftopRomanceLook.Fade(0f, 1f) == 0f && RooftopRomanceLook.Fade(1f, 1f) == 1f, Is.True);
-            float low = Enumerable.Range(0, 40).Select(i => RooftopRomanceLook.Sketch(i * 0.05f)).Min();
-            float high = Enumerable.Range(0, 40).Select(i => RooftopRomanceLook.Sketch(i * 0.05f)).Max();
-            Assert.That(low >= RooftopRomanceLook.SketchLow - 1e-4f && high <= RooftopRomanceLook.SketchHigh + 1e-4f && high - low > 0.1f, Is.True, "the sketch breathing");
+            Assert.That(MakeoverLook.Fade(0f, 1f) == 0f && MakeoverLook.Fade(1f, 1f) == 1f, Is.True);
+            float low = Enumerable.Range(0, 40).Select(i => MakeoverLook.Sketch(i * 0.05f)).Min();
+            float high = Enumerable.Range(0, 40).Select(i => MakeoverLook.Sketch(i * 0.05f)).Max();
+            Assert.That(low >= MakeoverLook.SketchLow - 1e-4f && high <= MakeoverLook.SketchHigh + 1e-4f && high - low > 0.1f, Is.True, "the sketch breathing");
         }
 
         [Test]
         public void TheScene_IsScaledAsAWhole_FullWidthOnAPhone_AndThePagesPartsFitTheSafeArea()
         {
-            foreach ((RooftopRegions r, Box screen, Box safe, float u) in Pages())
+            foreach ((MakeoverRegions r, Box screen, Box safe, float u) in Pages())
             {
                 string at = screen.ToString();
                 Assert.That(r.Scene.Width / r.Scene.Height, Is.EqualTo(RooftopScene.Width / RooftopScene.Height).Within(1e-4f), at + ": never stretched");
@@ -102,13 +102,13 @@ namespace Bloomlings.Client.Tests
                     Assert.That(r.Scene.Height, Is.EqualTo(screen.Height).Within(0.5f), at + ": whole on a wider one");
                 }
 
-                foreach (Box b in new[] { r.Info, r.Close, r.Logo, r.Bar, r.Hearts, r.Timer, r.Caption, r.Again })
+                foreach (Box b in new[] { r.Info, r.Close, r.Logo, r.Bar, r.Plaque, r.Timer, r.Caption, r.Again })
                 {
                     Assert.That(b.Within(safe), Is.True, at + " " + b);
                 }
 
                 Assert.That(r.Info.Right < r.Logo.Left && r.Logo.Right < r.Close.Left && r.Logo.Bottom < r.Bar.Top && r.Bar.Bottom < r.Timer.Top, Is.True, at + ": the header, the bar, the time");
-                Assert.That(r.Hearts.Left > r.Bar.Right && System.Math.Abs(r.Hearts.CenterY - r.Bar.CenterY) < 0.5f, Is.True, at + ": the hearts' plaque beside the bar (the owner's)");
+                Assert.That(r.Plaque.Left > r.Bar.Right && System.Math.Abs(r.Plaque.CenterY - r.Bar.CenterY) < 0.5f, Is.True, at + ": the hearts' plaque beside the bar (the owner's)");
                 Assert.That(r.Caption.Bottom < r.Again.Top, Is.True, at + ": the caption over the start over");
 
                 // The hand where each step's piece goes: in the safe area, under the bar's row, over the caption.
@@ -116,10 +116,10 @@ namespace Bloomlings.Client.Tests
                 {
                     (Box circle, Box pill, bool left, Box touch) = RooftopRomanceLook.Marker(r, step);
                     Assert.That(touch.Within(safe), Is.True, at + " step " + step + ": " + touch);
-                    Assert.That(circle.Top > System.Math.Max(r.Timer.Bottom, r.Hearts.Bottom) && circle.Bottom <= r.Caption.Top + 0.5f, Is.True, at + " step " + step);
-                    Assert.That(circle.Width, Is.EqualTo(RooftopRomanceLook.MarkerSize * u).Within(0.01f));
+                    Assert.That(circle.Top > System.Math.Max(r.Timer.Bottom, r.Plaque.Bottom) && circle.Bottom <= r.Caption.Top + 0.5f, Is.True, at + " step " + step);
+                    Assert.That(circle.Width, Is.EqualTo(MakeoverLook.MarkerSize * u).Within(0.01f));
                     Assert.That(left ? pill.Right <= circle.CenterX + 0.5f : pill.Left >= circle.CenterX - 0.5f, Is.True, at + ": the price beside it");
-                    (Box heart, Box count) = RooftopRomanceLook.PillParts(circle, pill, left);
+                    (Box heart, Box count) = MakeoverLook.PillParts(circle, pill, left);
                     Assert.That(heart.Within(pill.Inset(-1f)) && count.Left >= heart.Right, Is.True, at + " step " + step + ": the heart, then the price");
                 }
 
@@ -143,33 +143,33 @@ namespace Bloomlings.Client.Tests
             RooftopLayer table = Layer("table_14");
             Assert.That(tx == table.X + (table.W / 2f) && ty == table.Y + (table.H / 2f), Is.True, "the table's middle");
             Assert.That(RooftopRomanceLook.Anchor(RooftopScene.NightStep), Is.EqualTo(RooftopRomanceLook.NightAnchor), "the night over the town");
-            Assert.That(RooftopRomanceLook.MarkerPop(-0.1f), Is.EqualTo(0f));
-            Assert.That(Enumerable.Range(0, 32).Select(i => RooftopRomanceLook.MarkerPop(i * 0.01f)).Max(), Is.GreaterThan(1f), "a little past full");
-            Assert.That(RooftopRomanceLook.MarkerPop(1f), Is.EqualTo(1f));
-            Assert.That(Enumerable.Range(0, 120).Select(i => RooftopRomanceLook.FingerTap(i * 0.01f)).Max(), Is.GreaterThan(0.03f), "the finger taps");
-            (Box icon, Box count, Box plus) = RooftopRomanceLook.Hearts(new Box(800f, 400f, 1014f, 486f));
+            Assert.That(MakeoverLook.MarkerPop(-0.1f), Is.EqualTo(0f));
+            Assert.That(Enumerable.Range(0, 32).Select(i => MakeoverLook.MarkerPop(i * 0.01f)).Max(), Is.GreaterThan(1f), "a little past full");
+            Assert.That(MakeoverLook.MarkerPop(1f), Is.EqualTo(1f));
+            Assert.That(Enumerable.Range(0, 120).Select(i => MakeoverLook.FingerTap(i * 0.01f)).Max(), Is.GreaterThan(0.03f), "the finger taps");
+            (Box icon, Box count, Box plus) = MakeoverLook.PlaqueParts(new Box(800f, 400f, 1014f, 486f));
             Assert.That(icon.CenterX < count.Left && plus.Right > count.Right, Is.True, "the plaque: the heart, the count, the plus at its end");
         }
 
         [Test]
         public void TheBar_HoldsOnlyChests_AndAChestsTooltip_HangsUnderIt_WithItsPrizesInARow()
         {
-            foreach ((RooftopRegions r, Box screen, Box safe, float u) in Pages())
+            foreach ((MakeoverRegions r, Box screen, Box safe, float u) in Pages())
             {
                 CheckpointTrack track = RooftopRomanceLook.Track();
                 ProgressBarParts parts = ProgressBarLook.Parts(r.Bar);
-                var chests = RooftopRomanceLook.Chests(parts, track, track.Offset(0, 10f));
+                var chests = MakeoverLook.Chests(parts, track, track.Offset(0, 10f));
                 Assert.That(chests.Select(c => c.Chapter), Is.EqualTo(new[] { 0, 3 }), screen + ": the next chapter's chest alone and the grand chest (the owner's one in view)");
                 Assert.That(chests[0].Box.CenterX, Is.EqualTo(parts.X(0.5f)).Within(0.5f), screen + ": in the middle of the bar");
-                Assert.That(RooftopRomanceLook.Chests(parts, track, track.Offset(1, 10f)).Select(c => c.Chapter), Is.EqualTo(new[] { 1, 3 }), screen + ": the opened one gone left, the next in its place");
-                Assert.That(RooftopRomanceLook.Chests(parts, track, track.Offset(3, 10f)).Select(c => c.Chapter), Is.EqualTo(new[] { 2, 3 }), screen + ": the last chapter's chest stays by the grand one");
+                Assert.That(MakeoverLook.Chests(parts, track, track.Offset(1, 10f)).Select(c => c.Chapter), Is.EqualTo(new[] { 1, 3 }), screen + ": the opened one gone left, the next in its place");
+                Assert.That(MakeoverLook.Chests(parts, track, track.Offset(3, 10f)).Select(c => c.Chapter), Is.EqualTo(new[] { 2, 3 }), screen + ": the last chapter's chest stays by the grand one");
                 Assert.That(chests.Last().Box.Right, Is.EqualTo(parts.Final.Right).Within(0.01f));
                 for (int chapter = 0; chapter < RooftopPlan.Chapters.Count; chapter++)
                 {
                     int prizes = RooftopRomanceLook.Prizes(chapter).Count;
                     Assert.That(prizes, Is.GreaterThan(0));
                     Box chest = chests.Last().Box;
-                    RooftopTipRegions t = RooftopRomanceLook.Tip(r, chest, prizes, chapter == 3 ? 2 : 1, 500f * u);
+                    MakeoverTipRegions t = MakeoverLook.Tip(r, chest, prizes, chapter == 3 ? 2 : 1, 500f * u);
                     string at = screen + " chest " + chapter;
                     Assert.That(t.Bubble.Within(safe), Is.True, at + ": in the safe area");
                     Assert.That(t.Bubble.Top > chest.CenterY && t.TailX >= t.Bubble.Left && t.TailX <= t.Bubble.Right, Is.True, at + ": under the chest, its tail on it");
@@ -193,7 +193,7 @@ namespace Bloomlings.Client.Tests
             {
                 var screen = new Box(0f, 0f, w, h);
                 Box safe = ScreenLayout.SafeArea(w, h, new Insets(top, bottom));
-                RooftopRegions r = RooftopRomanceLook.Page(screen, safe, DesignTokens.ScaleFor(w, h));
+                MakeoverRegions r = RooftopRomanceLook.Page(screen, safe, DesignTokens.ScaleFor(w, h));
                 for (int run = 0; run < 30; run++)
                 {
                     var game = new RooftopRomanceGame(0, RooftopPlan.Total);
@@ -222,34 +222,34 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheFinale_FollowsTheOwnersTable()
         {
-            Assert.That(RooftopFinaleLook.Fill(0.9f) == 0f && RooftopFinaleLook.Fill(2.5f) == 1f, Is.True, "the bar fills between 1 and 2.5 s");
-            Assert.That(RooftopFinaleLook.Glint(1f) < 0f && RooftopFinaleLook.Glint(1.8f) >= 0f && RooftopFinaleLook.Glint(2.4f) < 0f, Is.True, "the glint sweeps once");
-            float top = Enumerable.Range(0, 60).Select(i => RooftopFinaleLook.Pulse(1.9f + (i * 0.01f))).Max();
+            Assert.That(MakeoverFinaleLook.Fill(0.9f) == 0f && MakeoverFinaleLook.Fill(2.5f) == 1f, Is.True, "the bar fills between 1 and 2.5 s");
+            Assert.That(MakeoverFinaleLook.Glint(1f) < 0f && MakeoverFinaleLook.Glint(1.8f) >= 0f && MakeoverFinaleLook.Glint(2.4f) < 0f, Is.True, "the glint sweeps once");
+            float top = Enumerable.Range(0, 60).Select(i => MakeoverFinaleLook.Pulse(1.9f + (i * 0.01f))).Max();
             Assert.That(top, Is.EqualTo(1.2f).Within(0.01f), "the chest grows to 120 %");
-            Assert.That(RooftopFinaleLook.Pulse(1f) == 1f && RooftopFinaleLook.Pulse(2.6f) == 1f, Is.True, "and back");
-            Assert.That(RooftopFinaleLook.UiAlpha(2.5f) == 1f && RooftopFinaleLook.UiAlpha(3.2f) == 0f, Is.True, "the interface fades from 2.5 s");
-            Assert.That(RooftopFinaleLook.ZoomAt(2.5f), Is.EqualTo(1f));
-            Assert.That(RooftopFinaleLook.ZoomAt(4f), Is.EqualTo(1.04f).Within(1e-4f), "a 4 % zoom by 4 s");
-            Assert.That(RooftopFinaleLook.Black(4f) == 0f && RooftopFinaleLook.Black(4.4f) == 1f && RooftopFinaleLook.Black(4.55f) == 1f && RooftopFinaleLook.Black(5f) == 0f, Is.True,
+            Assert.That(MakeoverFinaleLook.Pulse(1f) == 1f && MakeoverFinaleLook.Pulse(2.6f) == 1f, Is.True, "and back");
+            Assert.That(MakeoverFinaleLook.UiAlpha(2.5f) == 1f && MakeoverFinaleLook.UiAlpha(3.2f) == 0f, Is.True, "the interface fades from 2.5 s");
+            Assert.That(MakeoverFinaleLook.ZoomAt(2.5f), Is.EqualTo(1f));
+            Assert.That(MakeoverFinaleLook.ZoomAt(4f), Is.EqualTo(1.04f).Within(1e-4f), "a 4 % zoom by 4 s");
+            Assert.That(MakeoverFinaleLook.Black(4f) == 0f && MakeoverFinaleLook.Black(4.4f) == 1f && MakeoverFinaleLook.Black(4.55f) == 1f && MakeoverFinaleLook.Black(5f) == 0f, Is.True,
                 "black in 0.4 s, held 0.2 s, the first frame in 0.4 s");
-            Assert.That(RooftopFinaleLook.VideoUp(4.55f) == false && RooftopFinaleLook.VideoUp(4.65f), Is.True, "the first frame under the black's end");
+            Assert.That(MakeoverFinaleLook.VideoUp(4.55f) == false && MakeoverFinaleLook.VideoUp(4.65f), Is.True, "the first frame under the black's end");
             Assert.That(RooftopFinaleLook.VideoSeconds, Is.EqualTo(RooftopScene.FinaleFrames / RooftopScene.FinaleFps).Within(1e-4f));
             Assert.That(RooftopScene.FinaleFrames == 241 && RooftopScene.FinaleFps == 24f, Is.True, "the owner's 10 s at 24 frames a second");
             Assert.That(RooftopFinaleLook.Frame(-1f) == 0 && RooftopFinaleLook.Frame(1f) == 24 && RooftopFinaleLook.Frame(99f) == RooftopScene.FinaleFrames - 1, Is.True);
             Assert.That(RooftopFinaleLook.FrameName(0) == "rooftop-finale-001" && RooftopFinaleLook.FrameName(240) == "rooftop-finale-241", Is.True);
-            Assert.That(RooftopFinaleLook.Blur(0.5f) == 0f && RooftopFinaleLook.Blur(0.9f) == 1f, Is.True, "the last frame held 0.5 s, then blurred");
-            Assert.That(RooftopFinaleLook.Enter(RooftopFinaleLook.EnterAt).Alpha == 0f && RooftopFinaleLook.Enter(RooftopFinaleLook.ReadyAt).Scale == 1f
-                && RooftopFinaleLook.ReadyAt - RooftopFinaleLook.EnterAt == 1f, Is.True, "the chest comes on in 1 s");
-            Assert.That(RooftopFinaleLook.Burst(RooftopFinaleLook.BurstAt + RooftopFinaleLook.BurstSeconds).Alpha, Is.EqualTo(0f).Within(1e-3f), "gone in its light");
-            float opened = RooftopFinaleLook.RewardAt(0);
-            float open = RooftopFinaleLook.BurstAt + RooftopFinaleLook.BurstSeconds;
+            Assert.That(MakeoverFinaleLook.Blur(0.5f) == 0f && MakeoverFinaleLook.Blur(0.9f) == 1f, Is.True, "the last frame held 0.5 s, then blurred");
+            Assert.That(MakeoverFinaleLook.Enter(MakeoverFinaleLook.EnterAt).Alpha == 0f && MakeoverFinaleLook.Enter(MakeoverFinaleLook.ReadyAt).Scale == 1f
+                && MakeoverFinaleLook.ReadyAt - MakeoverFinaleLook.EnterAt == 1f, Is.True, "the chest comes on in 1 s");
+            Assert.That(MakeoverFinaleLook.Burst(MakeoverFinaleLook.BurstAt + MakeoverFinaleLook.BurstSeconds).Alpha, Is.EqualTo(0f).Within(1e-3f), "gone in its light");
+            float opened = MakeoverFinaleLook.RewardAt(0);
+            float open = MakeoverFinaleLook.BurstAt + MakeoverFinaleLook.BurstSeconds;
             Assert.That(open >= 1.5f && open <= 2f && opened <= open, Is.True, "the chest shaken and opened in 1.5–2 s of the tap, its rewards coming out as it bursts");
-            Assert.That(RooftopFinaleLook.RewardAt(1) - opened, Is.EqualTo(0.2f).Within(1e-5f), "the rewards 0.2 s apart");
-            IReadOnlyList<HeartWeekPrize> rewards = RooftopFinaleLook.Rewards(RooftopPlan.Grand);
+            Assert.That(MakeoverFinaleLook.RewardAt(1) - opened, Is.EqualTo(0.2f).Within(1e-5f), "the rewards 0.2 s apart");
+            IReadOnlyList<HeartWeekPrize> rewards = MakeoverFinaleLook.Rewards(RooftopPlan.Grand);
             Assert.That(rewards.Count == 5 && rewards[0].Coins && rewards.Skip(1).All(x => !x.Coins) && rewards.Last().Booster == "bloom_burst", Is.True,
                 "by value: the coins, the boosters, Bloom Burst the dearest");
-            Assert.That(RooftopFinaleLook.Count(RooftopPlan.Grand), Is.EqualTo(6), "the avatars last, the most valuable");
-            Assert.That(RooftopFinaleLook.CollectAt(6), Is.GreaterThan(RooftopFinaleLook.RewardAt(5)), "Collect after them");
+            Assert.That(MakeoverFinaleLook.Count(RooftopPlan.Grand), Is.EqualTo(6), "the avatars last, the most valuable");
+            Assert.That(MakeoverFinaleLook.CollectAt(6), Is.GreaterThan(MakeoverFinaleLook.RewardAt(5)), "Collect after them");
         }
 
         [Test]
@@ -260,7 +260,7 @@ namespace Bloomlings.Client.Tests
                 var screen = new Box(0f, 0f, w, h);
                 Box safe = ScreenLayout.SafeArea(w, h, new Insets(top, bottom));
                 float u = DesignTokens.ScaleFor(w, h);
-                RooftopFinaleRegions f = RooftopFinaleLook.Layout(screen, safe, u, 5, 2);
+                MakeoverFinaleRegions f = MakeoverFinaleLook.Layout(screen, safe, u, 5, 2);
                 string at = w + "x" + h;
                 var all = f.Rewards.Concat(f.Avatars).Concat(f.Names).Append(f.Title).Append(f.Pick).Append(f.Collect).Append(f.Chest).Append(f.Hint).Append(f.Skip).ToList();
                 Assert.That(all.All(b => b.Within(safe.Inset(-1f))), Is.True, at + ": in the safe area");
@@ -272,9 +272,9 @@ namespace Bloomlings.Client.Tests
                 Assert.That(f.Skip.Right <= safe.Right && f.Skip.Top <= safe.Top + (40f * u), Is.True, at + ": Skip at the top right");
             }
 
-            (Box back, Box front) = RooftopRomanceLook.AvatarPair(new Box(0f, 0f, 100f, 100f));
+            (Box back, Box front) = MakeoverLook.AvatarPair(new Box(0f, 0f, 100f, 100f));
             Assert.That(back.Left == 0f && back.Top == 0f && front.Right == 100f && front.Bottom == 100f && front.Left < back.Right, Is.True, "one over the other's corner");
-            Assert.That(RooftopFinaleLook.Cover(new Box(0f, 0f, 1080f, 2340f), 432, 912).Within(new Box(-60f, -1f, 1140f, 2341f)), Is.True, "the video covers a phone, a sliver lost at its sides");
+            Assert.That(MakeoverFinaleLook.Cover(new Box(0f, 0f, 1080f, 2340f), 432, 912).Within(new Box(-60f, -1f, 1140f, 2341f)), Is.True, "the video covers a phone, a sliver lost at its sides");
         }
 
         [Test]

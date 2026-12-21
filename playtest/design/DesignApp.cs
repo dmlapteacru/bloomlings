@@ -1353,8 +1353,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public bool Back()
         {
-            // Rooftop Romance's finale plays by itself: back does nothing in its first seconds and skips its video once Skip shows.
-            if (_overlays.Count > 0 && _overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameRooftop && Rooftop.Back(Now, Sound))
+            // A makeover's finale plays by itself: back does nothing in its first seconds and skips its video once Skip shows (and
+            // the event's own overlay closes first).
+            if (_overlays.Count > 0 && MakeoverOn(_overlays[_overlays.Count - 1].Overlay) is MakeoverSession makeover && makeover.Back(Now, Sound))
             {
                 return true;
             }
@@ -1449,7 +1450,7 @@ namespace Bloomlings.Playtest.Design
         {
             if (_overlays.Count > 0)
             {
-                if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameRooftop) Rooftop.Leave(Now, Sound);
+                MakeoverOn(_overlays[_overlays.Count - 1].Overlay)?.Leave(Now, Sound);
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure) Treasure.Leave();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
@@ -1701,8 +1702,18 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Rooftop Romance (the owner's scene of 2026-12-18): the terrace's progress and hearts, kept in the data folder.</summary>
         public RooftopRomanceSession Rooftop { get; }
 
+        /// <summary>
+        /// The makeover event whose page <paramref name="overlay"/> is (<see cref="MakeoverSession"/>; Rooftop Romance's), or null:
+        /// the system back and closing the page go through it. A second makeover adds its overlay here.
+        /// </summary>
+        public MakeoverSession? MakeoverOn(Overlay overlay) => overlay == Overlay.MiniGameRooftop ? Rooftop : null;
+
         /// <summary>Opens Rooftop Romance's page from its Home bubble.</summary>
-        public void OpenRooftop() => OpenOverlay(Overlay.MiniGameRooftop);
+        public void OpenRooftop()
+        {
+            OpenOverlay(Overlay.MiniGameRooftop);
+            Rooftop.Entered(Now);
+        }
 
         /// <summary>Butterfly Catch (the owner's demo of 2026-12-19): its game and flight in memory, played on its page.</summary>
         public ButterflyCatchSession Butterfly { get; } = new ButterflyCatchSession();

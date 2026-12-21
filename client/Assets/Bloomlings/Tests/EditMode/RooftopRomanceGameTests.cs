@@ -50,11 +50,11 @@ namespace Bloomlings.Client.Tests
         {
             var game = new RooftopRomanceGame();
             Assert.That(game.Progress == 0 && game.Hearts == RooftopRomanceGame.StartHearts && game.Next == 1, Is.True, "the empty terrace");
-            Assert.That(game.Buy(), Is.EqualTo(RooftopBuy.Bought));
+            Assert.That(game.Buy(), Is.EqualTo(MakeoverBuy.Bought));
             Assert.That(game.Progress == 1 && game.Hearts == RooftopRomanceGame.StartHearts - RooftopPlan.Price(1), Is.True, "the lanterns for their price");
             game = new RooftopRomanceGame(6, 2);
             Assert.That(game.CanBuy, Is.False);
-            Assert.That(game.Buy(), Is.EqualTo(RooftopBuy.Short));
+            Assert.That(game.Buy(), Is.EqualTo(MakeoverBuy.Short));
             Assert.That(game.Progress == 6 && game.Hearts == 2, Is.True, "nothing changes when short");
             game.AddHearts(10);
             game.AddHearts(-3);
@@ -62,15 +62,15 @@ namespace Bloomlings.Client.Tests
             game = new RooftopRomanceGame(0, RooftopPlan.Total);
             for (int i = 1; i <= RooftopPlan.LastStep; i++)
             {
-                Assert.That(game.Buy(), Is.EqualTo(RooftopBuy.Bought), "step " + i);
+                Assert.That(game.Buy(), Is.EqualTo(MakeoverBuy.Bought), "step " + i);
             }
 
             Assert.That(game.Finished && game.Hearts == 0 && game.Cost == 0, Is.True, "every step bought with the plan's hearts");
-            Assert.That(game.Buy(), Is.EqualTo(RooftopBuy.Done));
+            Assert.That(game.Buy(), Is.EqualTo(MakeoverBuy.Done));
             Assert.That(game.Restart(), Is.False, "never while the grand chest waits");
             Assert.That(game.Open() && game.ChooseAvatar(RooftopPlan.Avatars[0]) && game.Complete(), Is.True);
             Assert.That(game.Restart(), Is.True);
-            Assert.That(game.Progress == 0 && game.Hearts == RooftopRomanceGame.StartHearts && game.Run == 2 && game.Finale == RooftopFinale.None, Is.True,
+            Assert.That(game.Progress == 0 && game.Hearts == RooftopRomanceGame.StartHearts && game.Run == 2 && game.Finale == MakeoverFinale.None, Is.True,
                 "the prototype's start over: the next run");
         }
 
@@ -79,13 +79,13 @@ namespace Bloomlings.Client.Tests
         {
             var game = new RooftopRomanceGame(0, 100);
             Assert.That(game.Available, Is.EqualTo(new[] { 1, 2, 5, 7, 14 }), "the lanterns, both rugs, the arch and the cake cart from the start (the owner's)");
-            Assert.That(game.Buy(9), Is.EqualTo(RooftopBuy.Locked), "the table stands on the big rug");
-            Assert.That(game.Buy(19), Is.EqualTo(RooftopBuy.Locked), "the surprise last");
+            Assert.That(game.Buy(9), Is.EqualTo(MakeoverBuy.Locked), "the table stands on the big rug");
+            Assert.That(game.Buy(19), Is.EqualTo(MakeoverBuy.Locked), "the surprise last");
             Assert.That(game.Hearts, Is.EqualTo(100));
-            Assert.That(game.Buy(14), Is.EqualTo(RooftopBuy.Bought), "the cart first, as the player likes");
+            Assert.That(game.Buy(14), Is.EqualTo(MakeoverBuy.Bought), "the cart first, as the player likes");
             Assert.That(game.IsBuilt(14) && game.Progress == 1 && game.Hearts == 100 - RooftopPlan.Price(14), Is.True);
-            Assert.That(game.Buy(14), Is.EqualTo(RooftopBuy.Locked), "built once");
-            Assert.That(game.Buy(7) == RooftopBuy.Bought && game.Buy(9) == RooftopBuy.Bought, Is.True, "the rug, then the table on it");
+            Assert.That(game.Buy(14), Is.EqualTo(MakeoverBuy.Locked), "built once");
+            Assert.That(game.Buy(7) == MakeoverBuy.Bought && game.Buy(9) == MakeoverBuy.Bought, Is.True, "the rug, then the table on it");
             Assert.That(game.Available.Contains(10) && !game.Available.Contains(11), Is.True, "the linen on the table, the desserts on the linen");
             for (int step = 1; step <= RooftopPlan.LastStep; step++)
             {
@@ -105,16 +105,16 @@ namespace Bloomlings.Client.Tests
                     IReadOnlyList<int> open = g.Available;
                     Assert.That(open.Count, Is.GreaterThan(0), "never stuck");
                     int pick = open[random.Next(open.Count)];
-                    Assert.That(g.Buy(pick), Is.EqualTo(RooftopBuy.Bought));
+                    Assert.That(g.Buy(pick), Is.EqualTo(MakeoverBuy.Bought));
                     Assert.That(pick != RooftopPlan.LastStep || g.Finished, Is.True, "the surprise only as the last piece");
                 }
 
-                Assert.That(g.Hearts == 0 && g.Finale == RooftopFinale.Closed, Is.True, "all of it for the plan's hearts, the grand chest's right saved");
+                Assert.That(g.Hearts == 0 && g.Finale == MakeoverFinale.Closed, Is.True, "all of it for the plan's hearts, the grand chest's right saved");
             }
 
             game = new RooftopRomanceGame(0, 1);
             Assert.That(game.CanBuy && game.CanAfford(1) && !game.CanAfford(5), Is.True, "one heart builds the lanterns, not the arch");
-            Assert.That(game.Buy(5), Is.EqualTo(RooftopBuy.Short));
+            Assert.That(game.Buy(5), Is.EqualTo(MakeoverBuy.Short));
         }
 
         [Test]
@@ -145,29 +145,29 @@ namespace Bloomlings.Client.Tests
             Assert.That(RooftopPlan.Avatars.Count, Is.EqualTo(2), "one or the other (the owner's)");
             Assert.That(RooftopPlan.Avatars.All(id => Bloomlings.Client.Meta.Profile.AvatarCatalog.Get(id) != null), Is.True, "the profile's avatars");
             var game = new RooftopRomanceGame(18, 10);
-            Assert.That(game.Finale == RooftopFinale.None && game.Chest == null && !game.Open(), Is.True, "no chest before the end");
-            Assert.That(game.Buy(), Is.EqualTo(RooftopBuy.Bought));
-            Assert.That(game.Finished && game.Finale == RooftopFinale.Closed && game.Chest == RooftopPlan.Grand && game.Hearts == 10 - RooftopPlan.Price(19), Is.True,
+            Assert.That(game.Finale == MakeoverFinale.None && game.Chest == null && !game.Open(), Is.True, "no chest before the end");
+            Assert.That(game.Buy(), Is.EqualTo(MakeoverBuy.Bought));
+            Assert.That(game.Finished && game.Finale == MakeoverFinale.Closed && game.Chest == RooftopPlan.Grand && game.Hearts == 10 - RooftopPlan.Price(19), Is.True,
                 "one purchase: the spend, the last step and the closed chest with its contents");
             RooftopRomanceGame back = RooftopRomanceGame.Parse(game.Format());
-            Assert.That(back.Progress == 19 && back.Hearts == game.Hearts && back.Finale == RooftopFinale.Closed && back.Chest == RooftopPlan.Grand, Is.True,
+            Assert.That(back.Progress == 19 && back.Hearts == game.Hearts && back.Finale == MakeoverFinale.Closed && back.Chest == RooftopPlan.Grand, Is.True,
                 "a restart before the opening finds the closed chest");
             Assert.That(game.Complete() || game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False, "nothing to take while closed");
-            Assert.That(game.Open() && game.Finale == RooftopFinale.Opened && !game.Open(), Is.True, "opened once");
+            Assert.That(game.Open() && game.Finale == MakeoverFinale.Opened && !game.Open(), Is.True, "opened once");
             Assert.That(game.ChoosesAvatar && !game.CanCollect && !game.Complete(), Is.True, "an avatar first");
             Assert.That(game.ChooseAvatar("avatar.bloom_default"), Is.False, "only one of the two");
             Assert.That(game.ChooseAvatar(RooftopPlan.Avatars[0]) && game.ChooseAvatar(RooftopPlan.Avatars[1]), Is.True, "another pick until Collect");
             back = RooftopRomanceGame.Parse(game.Format());
-            Assert.That(back.Finale == RooftopFinale.Opened && back.Avatar == RooftopPlan.Avatars[1] && back.Chest == RooftopPlan.Grand, Is.True,
+            Assert.That(back.Finale == MakeoverFinale.Opened && back.Avatar == RooftopPlan.Avatars[1] && back.Chest == RooftopPlan.Grand, Is.True,
                 "a restart after the opening: the same rewards and pick");
-            Assert.That(game.CanCollect && game.Complete() && game.Finale == RooftopFinale.Completed, Is.True);
+            Assert.That(game.CanCollect && game.Complete() && game.Finale == MakeoverFinale.Completed, Is.True);
             Assert.That(game.Complete() || game.ChooseAvatar(RooftopPlan.Avatars[0]), Is.False, "completed once, the pick kept");
-            Assert.That(RooftopRomanceGame.Parse(game.Format()).Finale, Is.EqualTo(RooftopFinale.Completed));
-            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=19" }).Finale, Is.EqualTo(RooftopFinale.Closed), "a done terrace never loses its chest");
-            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=7", "finale=opened", "avatar=" + RooftopPlan.Avatars[0] }).Finale, Is.EqualTo(RooftopFinale.None));
-            Assert.That(RooftopChest.Parse(RooftopPlan.Grand.Format()) == RooftopPlan.Grand, Is.True, "the contents read back");
-            Assert.That(RooftopPlan.Grand == new RooftopChest(500, RooftopPlan.Grand.Boosters, new[] { RooftopPlan.Avatars[1], RooftopPlan.Avatars[0] }), Is.False, "the avatars in order");
-            Assert.That(RooftopChest.Parse("coins:x") == null && RooftopChest.Parse("gems:3") == null && RooftopChest.Parse("") == null, Is.True);
+            Assert.That(RooftopRomanceGame.Parse(game.Format()).Finale, Is.EqualTo(MakeoverFinale.Completed));
+            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=19" }).Finale, Is.EqualTo(MakeoverFinale.Closed), "a done terrace never loses its chest");
+            Assert.That(RooftopRomanceGame.Parse(new[] { "progress=7", "finale=opened", "avatar=" + RooftopPlan.Avatars[0] }).Finale, Is.EqualTo(MakeoverFinale.None));
+            Assert.That(MakeoverChest.Parse(RooftopPlan.Grand.Format()) == RooftopPlan.Grand, Is.True, "the contents read back");
+            Assert.That(RooftopPlan.Grand == new MakeoverChest(500, RooftopPlan.Grand.Boosters, new[] { RooftopPlan.Avatars[1], RooftopPlan.Avatars[0] }), Is.False, "the avatars in order");
+            Assert.That(MakeoverChest.Parse("coins:x") == null && MakeoverChest.Parse("gems:3") == null && MakeoverChest.Parse("") == null, Is.True);
         }
 
         [Test]
@@ -176,8 +176,8 @@ namespace Bloomlings.Client.Tests
             string key = RooftopRomanceGame.RewardKey("p1");
             Assert.That(key.Contains("p1") && key.Contains(RooftopPlan.EventId) && key.StartsWith(RooftopPlan.GrandReward, StringComparison.Ordinal), Is.True);
             Assert.That(RooftopRomanceGame.RewardKey("p2"), Is.Not.EqualTo(key), "a player's own");
-            var game = new RooftopRomanceGame(19, 0, finale: RooftopFinale.Opened);
-            Assert.That(game.CompleteCredited() && game.Finale == RooftopFinale.Completed, Is.True, "found credited: completed whatever its pick");
+            var game = new RooftopRomanceGame(19, 0, finale: MakeoverFinale.Opened);
+            Assert.That(game.CompleteCredited() && game.Finale == MakeoverFinale.Completed, Is.True, "found credited: completed whatever its pick");
             Assert.That(game.CompleteCredited(), Is.False);
             Assert.That(new RooftopRomanceGame(19, 0).CompleteCredited(), Is.True, "a closed chest found credited too");
             Assert.That(new RooftopRomanceGame(7, 0).CompleteCredited(), Is.False, "no chest before the end");
@@ -206,7 +206,7 @@ namespace Bloomlings.Client.Tests
             };
             var economy = new EconomyService(save, EconomyConfig.Bundled, persist);
             var rewards = new EventRewards(save, economy, new FixedClock(), persist);
-            RooftopChest chest = RooftopPlan.Grand;
+            MakeoverChest chest = RooftopPlan.Grand;
             int coins = save.Wallet.Petals, extra = save.Boosters.Get(BoosterKind.ExtraSlot), burst = save.Boosters.Get(BoosterKind.BloomBurst);
             string key = RooftopRomanceGame.RewardKey(save.LocalPlayerId);
             writes = 0;

@@ -56,7 +56,7 @@ namespace Bloomlings.Playtest.Preview
             void CreditedOnce((long Coins, int Extra, int Shuffle, int Return, int Burst, int Entries) before, DesignApp app, string why)
             {
                 var after = Wallet(app);
-                RooftopChest g = RooftopPlan.Grand;
+                MakeoverChest g = RooftopPlan.Grand;
                 Expect(after.Coins == before.Coins + g.Coins && after.Extra == before.Extra + g.Boosters.ExtraSlot && after.Shuffle == before.Shuffle + g.Boosters.Shuffle
                     && after.Return == before.Return + g.Boosters.Return && after.Burst == before.Burst + g.Boosters.BloomBurst && after.Entries == before.Entries + 1,
                     "the grand chest credited exactly once: " + why);
@@ -68,7 +68,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data, RooftopPlan.LastStep - 1, 10);
                 Buy(p, app);
                 Run(app, p, 0.05f);
-                Expect(app.Rooftop.Game.Finished && app.Rooftop.Game.Finale == RooftopFinale.Closed && app.Rooftop.FinaleAt > RooftopRomanceSession.Never, "the gift bought: the chest's right saved, closed, the finale on");
+                Expect(app.Rooftop.Game.Finished && app.Rooftop.Game.Finale == MakeoverFinale.Closed && app.Rooftop.FinaleAt > RooftopRomanceSession.Never, "the gift bought: the chest's right saved, closed, the finale on");
                 return app;
             }
 
@@ -96,10 +96,10 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(641, "rooftop-empty", "The empty terrace: the owner's day scene across the screen, the logo, the pink bar with only the chapters' chests and no plaque, the hearts' cream plaque beside it (5), the time left; the lanterns faint in their places and the pointing hand in its circle on the middle one with ♥1", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, RooftopRomanceGame.StartHearts);
-                RooftopRegions r = RooftopRomanceScreen.Regions(p);
+                MakeoverRegions r = RooftopRomanceScreen.Regions(p);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-                Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Caption, r.Hearts, r.Again }.All(b => b.Within(safe)), "the page's parts in the safe area");
-                Expect(r.Hearts.Left > r.Bar.Right && Math.Abs(r.Hearts.CenterY - r.Bar.CenterY) < 1f, "the hearts' plaque beside the bar");
+                Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Caption, r.Plaque, r.Again }.All(b => b.Within(safe)), "the page's parts in the safe area");
+                Expect(r.Plaque.Left > r.Bar.Right && Math.Abs(r.Plaque.CenterY - r.Bar.CenterY) < 1f, "the hearts' plaque beside the bar");
                 Expect((Math.Abs(r.Scene.Width - p.Width) < 1f || Math.Abs(r.Scene.Height - p.Height) < 1f) && Math.Abs(r.Scene.Bottom - p.Height) < 1f, "the scene as a whole across the screen's width (whole and as tall on a wider screen), on its bottom");
                 Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Day) == p.HasSprite(RooftopRomanceScreen.Day), "the owner's day");
                 Expect(!p.Texts.Any(t => t.Text.StartsWith("Stage", StringComparison.Ordinal)), "no stage plaque on the bar");
@@ -120,14 +120,14 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data, 2, 6);
                 Buy(p, app);
                 Run(app, p, 0.04f);
-                Expect(app.Rooftop.Game.Progress == 3 && app.Rooftop.Game.Hearts == 4, "the piano bought for two hearts");
+                Expect(app.Rooftop.Game.Progress == 3 && app.Rooftop.Game.Currency == 4, "the piano bought for two hearts");
                 Expect(app.Rooftop.Busy(app.Now), "the purchase waits while it appears");
-                Expect(app.Rooftop.Buy(app.Now) == RooftopBuy.Done && app.Rooftop.Game.Progress == 3 && app.Rooftop.Game.Hearts == 4, "a second purchase while it appears does nothing (the owner's rule)");
+                Expect(app.Rooftop.Buy(app.Now) == MakeoverBuy.Done && app.Rooftop.Game.Progress == 3 && app.Rooftop.Game.Currency == 4, "a second purchase while it appears does nothing (the owner's rule)");
                 p.Slots.Clear();
                 Run(app, p, 0.05f);
                 Expect(p.Slots.Contains("ui.minigame.rooftop.shadow") && !p.Slots.Contains("ui.minigame.rooftop.sketch"), "the shadows, no sketch while it appears");
                 Expect(!p.Slots.Contains("ui.minigame.rooftop.marker"), "no hand while it appears");
-                Expect(RooftopRomanceLook.Appear(app.Rooftop.Since(3, app.Now)).Scale < 1f, "the piano still growing");
+                Expect(MakeoverLook.Appear(app.Rooftop.Since(3, app.Now)).Scale < 1f, "the piano still growing");
             });
 
             yield return new Fixture(643, "rooftop-chapter", "The rose arch closing the first chapter: the bar's first chest reached with its check, Chapter 1 complete!, the next step's little trees faint by the arch", (p, data) =>
@@ -173,10 +173,10 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(646, "rooftop-short", "Too few hearts for the big rug: its price dimmed by the hand, the plaque and the hand shaking, a green plus on the plaque, Win levels to earn hearts!", (p, data) =>
             {
                 DesignApp app = Open(p, data, 6, 1);
-                RooftopRegions r = RooftopRomanceScreen.Regions(p);
-                Tap(p, r.Hearts);
+                MakeoverRegions r = RooftopRomanceScreen.Regions(p);
+                Tap(p, r.Plaque);
                 Run(app, p, 0.1f);
-                Expect(app.Rooftop.Game.Hearts == 1 + RooftopRomanceGame.TestHearts, "a tap on the short hearts gives ten (the prototype's test)");
+                Expect(app.Rooftop.Game.Currency == 1 + RooftopRomanceGame.TestHearts, "a tap on the short hearts gives ten (the prototype's test)");
                 app.Rooftop.Set(6, 1, app.Now);
                 Run(app, p, 0.1f);
                 Buy(p, app);
@@ -189,50 +189,50 @@ namespace Bloomlings.Playtest.Preview
             {
                 DesignApp app = Gift(p, data);
                 var before = Wallet(app);
-                Expect(app.Rooftop.Buy(app.Now) == RooftopBuy.Done && app.Rooftop.Game.Hearts == 10 - RooftopPlan.Price(RooftopPlan.LastStep), "no second purchase");
+                Expect(app.Rooftop.Buy(app.Now) == MakeoverBuy.Done && app.Rooftop.Game.Currency == 10 - RooftopPlan.Price(RooftopPlan.LastStep), "no second purchase");
                 p.Slots.Clear();
                 Run(app, p, 0.05f);
                 Expect(!p.Slots.Contains("ui.minigame.rooftop.marker"), "no hand");
                 To(p, app, 1.9f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Sequence, "the sequence plays");
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Sequence, "the sequence plays");
                 To(p, app, 4.35f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Sequence && RooftopFinaleLook.Black(app.Now - app.Rooftop.FinaleAt) > 0.5f, "going to black");
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Sequence && MakeoverFinaleLook.Black(app.Now - app.Rooftop.FinaleAt) > 0.5f, "going to black");
                 Expect(!Sound(app).Tracks.Contains(RooftopRomanceSession.TrackName), "no sound before the video");
                 To(p, app, 5.3f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Video && Sound(app).Tracks.LastOrDefault() == RooftopRomanceSession.TrackName, "the video from 5 s with its sound");
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Video && Sound(app).Tracks.LastOrDefault() == RooftopRomanceSession.TrackName, "the video from 5 s with its sound");
                 p.Slots.Clear();
                 To(p, app, 6.5f);
                 Expect(!p.Slots.Contains("ui.minigame.rooftop.skip"), "no Skip in its first 2 s");
                 To(p, app, 7.4f);
                 Expect(p.Slots.Contains("ui.minigame.rooftop.skip"), "Skip after 2 s");
-                To(p, app, RooftopFinaleLook.VideoStart + RooftopFinaleLook.VideoSeconds + 0.2f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && app.Rooftop.Ended && Sound(app).Tracks.LastOrDefault() == null, "the video ended: the chest's part, the sound stopped");
+                To(p, app, MakeoverFinaleLook.VideoStart + RooftopFinaleLook.VideoSeconds + 0.2f);
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Chest && app.Rooftop.Ended && Sound(app).Tracks.LastOrDefault() == null, "the video ended: the chest's part, the sound stopped");
                 p.DrawnSprites.Clear();
                 Run(app, p, 0.2f);
                 Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.FramePicture(RooftopScene.FinaleFrames - 1)), "its last frame held");
-                Run(app, p, RooftopFinaleLook.ReadyAt);
+                Run(app, p, MakeoverFinaleLook.ReadyAt);
                 Expect(Shows(p, PlaytestText.T("minigame.rooftop.complete")) && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")), "Event Complete!, Tap to Open");
                 Tap(p, new Box(40f, p.Height * 0.85f, 120f, p.Height * 0.85f + 80f));
                 Run(app, p, 0.1f);
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened, "a tap anywhere opens it");
-                Run(app, p, RooftopFinaleLook.CollectAt(RooftopFinaleLook.Count(RooftopPlan.Grand)) + 0.4f);
-                RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Opened, "a tap anywhere opens it");
+                Run(app, p, MakeoverFinaleLook.CollectAt(MakeoverFinaleLook.Count(RooftopPlan.Grand)) + 0.4f);
+                MakeoverFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
                 Tap(p, f.Collect);
                 Run(app, p, 0.1f);
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && Wallet(app).Entries == before.Entries, "Collect waits for an avatar");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Opened && Wallet(app).Entries == before.Entries, "Collect waits for an avatar");
                 Tap(p, f.Avatars[1]);
                 Run(app, p, 0.1f);
                 Tap(p, f.Collect);
                 Run(app, p, 0.1f);
                 string king = RooftopPlan.Avatars[1];
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Completed && app.Meta.Profile.Avatar.Id == king, "collected: the Heart King on the profile");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Completed && app.Meta.Profile.Avatar.Id == king, "collected: the Heart King on the profile");
                 CreditedOnce(before, app, "Collect");
-                Run(app, p, RooftopFinaleLook.BackSeconds + 0.3f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Terrace && Shows(p, PlaytestText.T("minigame.rooftop.watch")) && Shows(p, PlaytestText.T("minigame.rooftop.ready")), "the done terrace, Watch Again");
+                Run(app, p, MakeoverFinaleLook.BackSeconds + 0.3f);
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Terrace && Shows(p, PlaytestText.T("minigame.rooftop.watch")) && Shows(p, PlaytestText.T("minigame.rooftop.ready")), "the done terrace, Watch Again");
                 DesignApp again = App(data);
                 again.OpenRooftop();
                 Run(again, p, 0.3f);
-                Expect(again.Rooftop.Game.Finale == RooftopFinale.Completed && again.Rooftop.Stage(again.Now) == RooftopStage.Terrace, "opened again: the terrace without the chest");
+                Expect(again.Rooftop.Game.Finale == MakeoverFinale.Completed && again.Rooftop.Stage(again.Now) == MakeoverStage.Terrace, "opened again: the terrace without the chest");
                 CreditedOnce(before, again, "after a restart");
                 Run(app, p, 0.2f);
             });
@@ -307,10 +307,10 @@ namespace Bloomlings.Playtest.Preview
             yield return new Fixture(651, "rooftop-rewards", "The grand chest open (the page opened on it: the same rewards at once): Event Complete!, the four boosters ×2 and 500 coins, Pick your Valentine's avatar over the Heart Princess (tapped, in a green ring with the check) and the Heart King, Collect", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, 5);
-                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, RooftopFinale.Opened);
+                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, MakeoverFinale.Opened);
                 Run(app, p, 0.2f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && app.Rooftop.CollectShown(app.Now), "the open chest's rewards and Collect at once");
-                RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Chest && app.Rooftop.CollectShown(app.Now), "the open chest's rewards and Collect at once");
+                MakeoverFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
                 Tap(p, f.Avatars[0]);
                 p.Slots.Clear();
                 Run(app, p, 0.4f);
@@ -330,17 +330,17 @@ namespace Bloomlings.Playtest.Preview
                 p.Slots.Clear();
                 To(p, app, 1.9f);
                 Expect(p.Slots.Contains("ui.minigame.rooftop.glint") && p.Slots.Contains("ui.minigame.rooftop.progress"), "the glint along the bar");
-                Expect(RooftopFinaleLook.Pulse(app.Now - app.Rooftop.FinaleAt) >= 1f, "the chest's pulse");
+                Expect(MakeoverFinaleLook.Pulse(app.Now - app.Rooftop.FinaleAt) >= 1f, "the chest's pulse");
                 Expect(!p.Slots.Contains("ui.minigame.rooftop.marker") && !Shows(p, PlaytestText.T("minigame.rooftop.ready")), "no hand, no caption");
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Closed, "the chest still closed");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Closed, "the chest still closed");
             });
 
             yield return new Fixture(653, "rooftop-finale-zoom", "The finale at 3.2 s: the interface gone, the done terrace by night zooming in (4 % by 4 s)", (p, data) =>
             {
                 DesignApp app = Gift(p, data);
                 To(p, app, 3.2f);
-                Expect(RooftopFinaleLook.UiAlpha(app.Now - app.Rooftop.FinaleAt) < 0.01f && RooftopFinaleLook.ZoomAt(app.Now - app.Rooftop.FinaleAt) > 1.01f, "the interface faded, the zoom on");
-                RooftopRegions r = RooftopRomanceScreen.Regions(p);
+                Expect(MakeoverFinaleLook.UiAlpha(app.Now - app.Rooftop.FinaleAt) < 0.01f && MakeoverFinaleLook.ZoomAt(app.Now - app.Rooftop.FinaleAt) > 1.01f, "the interface faded, the zoom on");
+                MakeoverRegions r = RooftopRomanceScreen.Regions(p);
                 Tap(p, r.Close);
                 Run(app, p, 0.05f);
                 Expect(app.IsOpen(Overlay.MiniGameRooftop), "nothing taps while the finale plays");
@@ -353,7 +353,7 @@ namespace Bloomlings.Playtest.Preview
                 p.DrawnSprites.Clear();
                 To(p, app, 4.8f);
                 Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.FramePicture(0)), "the video's first frame under the black");
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Sequence, "before the video plays");
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Sequence, "before the video plays");
             });
 
             yield return new Fixture(655, "rooftop-finale-video", "The owner's video 4 s in (the heroes' date on the done terrace), its sound playing, Skip at the top right", (p, data) =>
@@ -374,26 +374,26 @@ namespace Bloomlings.Playtest.Preview
                 To(p, app, 7.6f);
                 Tap(p, RooftopRomanceScreen.SkipBox(p, app.Rooftop));
                 Run(app, p, 0.05f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && !app.Rooftop.Ended && !app.Rooftop.TrackOn && Sound(app).Tracks.LastOrDefault() == null, "Skip: the chest, the sound stopped");
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Chest && !app.Rooftop.Ended && !app.Rooftop.TrackOn && Sound(app).Tracks.LastOrDefault() == null, "Skip: the chest, the sound stopped");
                 p.DrawnSprites.Clear();
-                Run(app, p, RooftopFinaleLook.ReadyAt + 0.4f);
+                Run(app, p, MakeoverFinaleLook.ReadyAt + 0.4f);
                 Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Still) == p.HasSprite(RooftopRomanceScreen.Still), "the still with the heroes");
                 Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Blurred) == p.HasSprite(RooftopRomanceScreen.Blurred), "blurred");
-                Expect(Shows(p, PlaytestText.T("minigame.rooftop.complete")) && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")) && app.Rooftop.Game.Finale == RooftopFinale.Closed, "waiting for a tap");
-                Expect(RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt"))).Finale == RooftopFinale.Closed, "the chest's right written");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.complete")) && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")) && app.Rooftop.Game.Finale == MakeoverFinale.Closed, "waiting for a tap");
+                Expect(RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt"))).Finale == MakeoverFinale.Closed, "the chest's right written");
             });
 
             yield return new Fixture(657, "rooftop-finale-open", "The tap: the grand chest shaken and bursting into light, its first rewards flying out", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, 5);
-                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, RooftopFinale.Closed);
-                Run(app, p, RooftopFinaleLook.EnterSeconds + 0.3f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && app.Rooftop.Game.Finale == RooftopFinale.Closed, "the closed chest");
+                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, MakeoverFinale.Closed);
+                Run(app, p, MakeoverFinaleLook.EnterSeconds + 0.3f);
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Chest && app.Rooftop.Game.Finale == MakeoverFinale.Closed, "the closed chest");
                 Tap(p, new Box(p.Width * 0.5f, p.Height * 0.5f, p.Width * 0.5f + 40f, p.Height * 0.5f + 40f));
                 Run(app, p, 0.05f);
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && app.Rooftop.OpenAt > RooftopRomanceSession.Never, "opened and written");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Opened && app.Rooftop.OpenAt > RooftopRomanceSession.Never, "opened and written");
                 p.Slots.Clear();
-                Run(app, p, RooftopFinaleLook.BurstAt + 0.35f);
+                Run(app, p, MakeoverFinaleLook.BurstAt + 0.35f);
                 Expect(p.Slots.Contains("ui.minigame.rooftop.reward"), "the rewards coming out");
                 Expect(!app.Rooftop.CollectShown(app.Now), "Collect after them");
             });
@@ -410,41 +410,41 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "rooftop-finale-", StringComparison.Ordinal)), "no video frame");
                 Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.Still) == p.HasSprite(RooftopRomanceScreen.Still), "the still in its place");
                 To(p, app, 5.2f);
-                Expect(app.Rooftop.Stage(app.Now) == RooftopStage.Chest && !Sound(app).Tracks.Contains(RooftopRomanceSession.TrackName), "straight on to the chest, no sound");
+                Expect(app.Rooftop.Stage(app.Now) == MakeoverStage.Chest && !Sound(app).Tracks.Contains(RooftopRomanceSession.TrackName), "straight on to the chest, no sound");
                 // A restart before the opening: the closed chest again.
                 DesignApp next = App(data);
                 next.OpenRooftop();
                 next.Rooftop.VideoMissing = true;
                 Run(next, p, 0.2f);
-                Expect(next.Rooftop.Game.Finale == RooftopFinale.Closed && next.Rooftop.Stage(next.Now) == RooftopStage.Chest, "the closed chest restored");
-                Run(next, p, RooftopFinaleLook.EnterSeconds + 0.2f);
+                Expect(next.Rooftop.Game.Finale == MakeoverFinale.Closed && next.Rooftop.Stage(next.Now) == MakeoverStage.Chest, "the closed chest restored");
+                Run(next, p, MakeoverFinaleLook.EnterSeconds + 0.2f);
                 Tap(p, new Box(60f, p.Height * 0.3f, 120f, p.Height * 0.3f + 60f));
                 Run(next, p, 0.2f);
-                Expect(next.Rooftop.Game.Finale == RooftopFinale.Opened, "opened");
+                Expect(next.Rooftop.Game.Finale == MakeoverFinale.Opened, "opened");
                 // A restart after the opening: the same rewards with Collect.
                 DesignApp third = App(data);
                 third.OpenRooftop();
                 Run(third, p, 0.2f);
-                Expect(third.Rooftop.Game.Finale == RooftopFinale.Opened && third.Rooftop.Game.Chest == RooftopPlan.Grand && third.Rooftop.CollectShown(third.Now), "the open chest restored with Collect");
+                Expect(third.Rooftop.Game.Finale == MakeoverFinale.Opened && third.Rooftop.Game.Chest == RooftopPlan.Grand && third.Rooftop.CollectShown(third.Now), "the open chest restored with Collect");
                 var now = Wallet(third);
                 Expect(now.Coins == before.Coins && now.Entries == before.Entries, "nothing credited before Collect");
                 // The frame: the restored closed chest.
                 DesignApp shown = App(data);
-                shown.Rooftop.Set(RooftopPlan.LastStep, 0, shown.Now, RooftopFinale.Closed);
+                shown.Rooftop.Set(RooftopPlan.LastStep, 0, shown.Now, MakeoverFinale.Closed);
                 DesignApp last = App(data);
                 last.OpenRooftop();
                 last.Rooftop.VideoMissing = true;
-                Run(last, p, RooftopFinaleLook.EnterSeconds + 0.6f);
-                Expect(last.Rooftop.Stage(last.Now) == RooftopStage.Chest && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")), "the closed chest waits after a restart");
+                Run(last, p, MakeoverFinaleLook.EnterSeconds + 0.6f);
+                Expect(last.Rooftop.Stage(last.Now) == MakeoverStage.Chest && Shows(p, PlaytestText.T("minigame.rooftop.tap_open")), "the closed chest waits after a restart");
             });
 
             yield return new Fixture(659, "rooftop-finale-once", "Exactly once (the owner's checks): the player save failing to write on Collect (the chest stays open with the retry note, nothing completed off the unsaved credit), the retry with the same key once the save writes, a double tap, the terrace file failing after the credit and a restart (the ledger's entry completes it, nothing paid again); then Watch Again: the black, the video with its sound and Skip", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, 5);
-                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, RooftopFinale.Opened);
+                app.Rooftop.Set(RooftopPlan.LastStep, 5, app.Now, MakeoverFinale.Opened);
                 Run(app, p, 0.2f);
                 var before = Wallet(app);
-                RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+                MakeoverFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
                 Tap(p, f.Avatars[1]);
                 Run(app, p, 0.1f);
                 // The player save cannot be written (its temporary file's place taken by a folder).
@@ -452,12 +452,12 @@ namespace Bloomlings.Playtest.Preview
                 Directory.CreateDirectory(blocker);
                 Tap(p, f.Collect);
                 Run(app, p, 0.1f);
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && app.Rooftop.FailedAt > RooftopRomanceSession.Never, "the write failed: the chest stays open");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Opened && app.Rooftop.FailedAt > RooftopRomanceSession.Never, "the write failed: the chest stays open");
                 Run(app, p, 0.3f);
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened && Shows(p, PlaytestText.T("minigame.rooftop.retry")), "never completed off the unsaved credit; the retry note");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Opened && Shows(p, PlaytestText.T("minigame.rooftop.retry")), "never completed off the unsaved credit; the retry note");
                 Tap(p, f.Collect);
                 Run(app, p, 0.1f);
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Opened, "still not written: still open");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Opened, "still not written: still open");
                 CreditedOnce(before, app, "held once in memory across the failed tries");
                 // The save writes again; the terrace's own file fails; Collect tapped twice in one frame.
                 Directory.Delete(blocker);
@@ -467,35 +467,35 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.05f);
                 Tap(p, f.Collect);
                 Run(app, p, 0.05f);
-                Expect(app.Rooftop.Game.Finale == RooftopFinale.Completed, "the retry with the same key completes it");
+                Expect(app.Rooftop.Game.Finale == MakeoverFinale.Completed, "the retry with the same key completes it");
                 CreditedOnce(before, app, "a retry and a double Collect");
-                Expect(RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt"))).Finale == RooftopFinale.Opened, "the terrace's file not written (its write failed)");
+                Expect(RooftopRomanceGame.Parse(File.ReadAllLines(Path.Combine(data, "rooftop-romance.txt"))).Finale == MakeoverFinale.Opened, "the terrace's file not written (its write failed)");
                 DesignApp next = App(data);
                 CreditedOnce(before, next, "on disk once");
                 next.OpenRooftop();
                 Run(next, p, 0.3f);
-                Expect(next.Rooftop.Game.Finale == RooftopFinale.Completed && next.Rooftop.Stage(next.Now) == RooftopStage.Terrace, "the restart finds the ledger's entry: completed");
+                Expect(next.Rooftop.Game.Finale == MakeoverFinale.Completed && next.Rooftop.Stage(next.Now) == MakeoverStage.Terrace, "the restart finds the ledger's entry: completed");
                 CreditedOnce(before, next, "after the failed write and a restart");
                 // Watch Again: back to the terrace without the chest.
                 Run(next, p, 0.4f);
                 Tap(p, RooftopRomanceScreen.Regions(p).Again);
                 Run(next, p, 0.1f);
-                Expect(next.Rooftop.Stage(next.Now) == RooftopStage.Watch, "Watch Again");
-                Run(next, p, RooftopFinaleLook.WatchVideo + 0.3f);
+                Expect(next.Rooftop.Stage(next.Now) == MakeoverStage.Watch, "Watch Again");
+                Run(next, p, MakeoverFinaleLook.WatchVideo + 0.3f);
                 Expect(Sound(next).Tracks.LastOrDefault() == RooftopRomanceSession.TrackName, "the video with its sound");
-                Run(next, p, RooftopFinaleLook.SkipAfter + 0.2f);
+                Run(next, p, MakeoverFinaleLook.SkipAfter + 0.2f);
                 Tap(p, RooftopRomanceScreen.SkipBox(p, next.Rooftop));
-                Run(next, p, RooftopFinaleLook.BackSeconds + 0.2f);
-                Expect(next.Rooftop.Stage(next.Now) == RooftopStage.Terrace && next.Rooftop.Game.Finale == RooftopFinale.Completed && Sound(next).Tracks.LastOrDefault() == null, "Skip: back to the terrace, no chest, the sound stopped");
+                Run(next, p, MakeoverFinaleLook.BackSeconds + 0.2f);
+                Expect(next.Rooftop.Stage(next.Now) == MakeoverStage.Terrace && next.Rooftop.Game.Finale == MakeoverFinale.Completed && Sound(next).Tracks.LastOrDefault() == null, "Skip: back to the terrace, no chest, the sound stopped");
                 CreditedOnce(before, next, "after Watch Again");
                 Tap(p, RooftopRomanceScreen.Regions(p).Again);
-                Run(next, p, RooftopFinaleLook.WatchVideo + RooftopFinaleLook.SkipAfter + 0.6f);
+                Run(next, p, MakeoverFinaleLook.WatchVideo + MakeoverFinaleLook.SkipAfter + 0.6f);
             });
 
             yield return new Fixture(660, "rooftop-choice", "The player picks what to build (the owner's word of 2026-12-19): five hands on the empty terrace (the lanterns, the piano's rug, the arch, the big rug, the cake cart), the arch built first, then the big rug: the trees and the petals by the arch, the chairs, the table and the balloons on the rug get their hands, the table's linen not yet", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, 30);
-                RooftopRomanceGame game = app.Rooftop.Game;
+                MakeoverGame game = app.Rooftop.Game;
                 Expect(game.Available.SequenceEqual(new[] { 1, 2, 5, 7, 14 }), "the lanterns, both rugs, the arch and the cart from the start");
                 var markers = RooftopRomanceLook.Markers(RooftopRomanceScreen.Regions(p), game.Available);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
@@ -508,10 +508,10 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
 
-                Expect(app.Rooftop.Buy(app.Now, 9) == RooftopBuy.Locked && game.Hearts == 30, "the table waits for its rug");
+                Expect(app.Rooftop.Buy(app.Now, 9) == MakeoverBuy.Locked && game.Currency == 30, "the table waits for its rug");
                 Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, 5));
                 Run(app, p, RooftopRomanceLook.AppearSeconds + 0.5f);
-                Expect(game.IsBuilt(5) && !game.IsBuilt(1) && game.Progress == 1 && game.Hearts == 30 - RooftopPlan.Price(5), "the arch built first, for its price");
+                Expect(game.IsBuilt(5) && !game.IsBuilt(1) && game.Progress == 1 && game.Currency == 30 - RooftopPlan.Price(5), "the arch built first, for its price");
                 Expect(game.Available.Contains(6) && game.Available.Contains(16), "the trees and the petals by the arch now");
                 Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, 7));
                 Run(app, p, RooftopRomanceLook.AppearSeconds + 0.6f);
@@ -590,14 +590,14 @@ namespace Bloomlings.Playtest.Preview
             }
 
             Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, app.Rooftop.Game.Next));
-            RooftopMotionSoundFrame = n + (int)Math.Round(RooftopFinaleLook.VideoStart / Frame);
+            RooftopMotionSoundFrame = n + (int)Math.Round(MakeoverFinaleLook.VideoStart / Frame);
 
             // The finale: the sequence, the owner's video to its end, the chest, its opening, the king picked, Collect, the done terrace.
-            Shoot(RooftopFinaleLook.VideoStart + RooftopFinaleLook.VideoSeconds - 0.9f);
-            Shoot(RooftopFinaleLook.ReadyAt + 0.6f);
+            Shoot(MakeoverFinaleLook.VideoStart + RooftopFinaleLook.VideoSeconds - 0.9f);
+            Shoot(MakeoverFinaleLook.ReadyAt + 0.6f);
             Tap(p, new Box(40f, p.Height * 0.85f, 120f, p.Height * 0.85f + 80f));
-            Shoot(RooftopFinaleLook.CollectAt(RooftopFinaleLook.Count(RooftopPlan.Grand)) + 0.5f);
-            RooftopFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
+            Shoot(MakeoverFinaleLook.CollectAt(MakeoverFinaleLook.Count(RooftopPlan.Grand)) + 0.5f);
+            MakeoverFinaleRegions f = RooftopRomanceScreen.FinaleRegions(p, RooftopPlan.Grand);
             Tap(p, f.Avatars[0]);
             Shoot(0.6f);
             Tap(p, f.Avatars[1]);

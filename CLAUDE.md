@@ -939,6 +939,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   tooltip shows its rewards and the two avatars, "1 of 2"; its (i) the explainer (the chests and the hearts side by side, the
   hand's caption where there is room; frame 648 checks every step). Tokens `minigame.rooftop.*`; `RooftopRomanceGameTests`,
   `RooftopRomanceLookTests`; preview frames 640–660 (660 the choice), `--rooftop-motion`. Unity is not ported.
+  Since 2026-12-20 (the owner's second makeover, Earth Day, "reuse Rooftop Romance's functionality and logic") it is the first
+  instance of a makeover framework: the engine-free `MakeoverPlan` (steps, prices, requirements on earlier steps, chapters with
+  their own chests, the grand chest, the currency's start, test amount and save key, an optional cleanup step of item ids) and
+  `MakeoverGame` (`Meta/MiniGames/MakeoverGame.cs`; `RooftopPlan` / `RooftopRomanceGame` its facades; a cleanup's first cleared
+  item pays the step once, each tap clears one by id, the last builds the step, saved as `cleared=` and `cleanup=paid` only when
+  non-empty, so Rooftop's file is unchanged), the kit's `MakeoverLook`, `MakeoverFinaleLook` (`MakeoverVideo`: a frame prefix,
+  count and rate) and `MakeoverText` (the texts every event needs under its prefix, checked by `MakeoverGameTests`), and the
+  playtest's `MakeoverEvent` (an event's data and hooks: its scene and its taps, anchors, logo, currency, chests, header extras,
+  an overlay, back, first entry), `MakeoverSession` and `MakeoverScreen`; `RooftopEvent` and `RooftopRomanceSession` in
+  `RooftopRomanceScreen.cs`.
 - Butterfly Catch, a mini-game (the owner's Butterfly_Catch.zip of 2026-12-19, his demo V2 with its README, shapes.json and
   pictures, and his brief «Полёт A+» of that day; catalogue game 16, variant B, the shaped nets): Home's butterfly bubble at
   the left under Ladybug Match (`ui.home.bubble.butterfly`, `Decor/bubble-butterfly.png`) opens `ButterflyCatchScreen`

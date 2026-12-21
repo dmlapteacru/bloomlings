@@ -96,7 +96,7 @@ namespace Bloomlings.Playtest.Design
                     app.Lucky.Game.AddBaskets(count);
                     break;
                 case MiniGameToken.Heart:
-                    app.Rooftop.AddHearts(count);
+                    app.Rooftop.AddCurrency(count);
                     break;
                 case MiniGameToken.Net:
                     app.Butterfly.Game.AddNets(count);
