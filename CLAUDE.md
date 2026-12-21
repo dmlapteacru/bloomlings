@@ -1155,12 +1155,18 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   under the game's wooden title sign "Bloom Rewards" with the blue (i) and the red round close over its top corners, Home's bar
   (the same channel, green fill, end pictures and "n/25", the fill running from empty as it opens), the wins to go on the cream
   pill, and his green well (`bloomrewards-well.jpg`, covering) with the track and the milestones (`MilestoneTable`, every 25
-  levels) from the oldest at the bottom (his cards taller since the owner's word of 2026-12-20, three rewards or more in two rows,
-  the well's corners rounder so they stay inside the card's rim): the last two granted (his green node and pale green card with the game's check), the
-  next one (his gold node with leaves and gold card, breathing) and eight ahead in all (his cream node and card with the album's
-  padlock), each card the milestone's rewards as the win grants them (`MilestoneService.Upcoming`: the coin heap, each booster,
-  the item; a cadence's items one to each coming milestone; grants nothing) with "×N"; the track's lime green climbs to the next
-  node as it opens, the granted nodes popping; the rows scroll (`DesignApp.BloomRewardsScroll`); its (i) the explainer (the bar,
+  levels) from the oldest at the bottom, the last two granted, the next one and eight ahead in all. Since the owner's word of
+  2026-12-21 ("we made excellent reward cards in the pass, this is the ideal; go through the game and bring the popups that a progress
+  bar with rewards opens to this format, the cream popup and the same cards as in the pass, in texture and structure") the well is
+  drawn as the pass' by the playtest's `RewardCards.Road`, shared with the mini-games' stages popup and its parts with the pass
+  itself: the pass' cards in the well's colour (`RewardTheme`: Leaf, Berry, Dew; `Decor/bloomrewards-card-leaf.png`, `-card-dew.png`,
+  the berry one the pass' crimson, the wells `bloomrewards-well-berry.jpg`, `-dew.jpg`, all by `tools/bloom-pass/recolour_cards.py`),
+  the pass' gold card with its shimmer, beam and motes for the next milestone and every 100th (`BloomRewardsLook.Gold`), each reward's
+  icon big with its count right under it (coins "+N", the rest "×N"; four rewards or more in two rows), a granted milestone keeping
+  what is known of its rewards (`MilestoneService.Past`) with the check over the card's corner, the padlock over a later one's, the
+  gold divider with the padlock disc over the last granted row and the rows past it dimmed (the whole well while none is), the gold
+  climbing the track to it as the popup opens, the granted nodes popping, then the disc popping in and the line growing; the
+  rewards are those the win grants (`MilestoneService.Upcoming`; a cadence's items one to each coming milestone; grants nothing); the rows scroll (`DesignApp.BloomRewardsScroll`); its (i) the explainer (the bar,
   the next card). The mockup's fire "×2", gift and timer are not taken: the game has no such multiplier or deadline (the pill
   says the wins to go). Pictures by `tools/bloom-rewards/prepare_bloomrewards.py` (originals and the mockup in
   `tools/bloom-rewards/source/`); tokens `ui.bloomrewards.*`; `BloomRewardsLookTests`; preview frames 730–735. Unity is not ported.
@@ -1299,18 +1305,16 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   milestone starting the new span from its start; `--bars-motion` writes the video's frames, Home's first. A tap on a mini-game's
   bar (and its plaque) opens its stages popup (the owner's word of 2026-12-16, "a popup on tapping the progress bar, say in the
   mini-games, showing all the stages of that mini-game", after the reference game's event card, "adapted to our design"; the kit's
-  `MiniGameStagesLook`, the playtest's `MiniGameStagesCard`, `Overlay.MiniGameStages`, `DesignApp.OpenStages`): the popups' card
-  with the game's title on its sign, the time left on the dark pill and a well of the stages from the first at the bottom to the
-  chest at the top along the Daily Reward's track (a done stage's green ball and its row faded with the check, the one being played
-  a bigger green ball breathing in a warm glow, a later one's cream knob; each stage the Store's card (the coin packs' gold
-  border, `ShopBodyDesign.Surface`, the current one's the green border) clear of the well's side and the dots, its reward big in
-  the middle on a soft light and the amount under it, a claimed one's the check instead of its reward, a later one's the album's
-  gold padlock on its bottom right corner (`AlbumNotebook.PadlockPicture`), no points ("do not show the points in this
-  popup"); the owner's words of that day: "big cards and the reward big in the middle", "with an outline, gaps
+  `MiniGameStagesLook`, the playtest's `MiniGameStagesCard`, `Overlay.MiniGameStages`, `DesignApp.OpenStages`): every stage from the first at the
+  bottom to the chest at the top, no points ("do not show the points in this popup"). Since the owner's word of 2026-12-21 it is in the
+  pass' format (Bloom Rewards, below): its cream card laid out by `BloomRewardsLook.Layout` without the bar, the game's title on the
+  wooden sign, the red round close, the time left on the cream pill, and `RewardCards.Road` in the game's colours (leaf Slingshot+ and
+  Sprig's Garden, berry Bloom's Nectar and Ladybug Match, dew Droplet Drop): a claimed stage keeps its reward under the check at the
+  corner, the current stage's and the chest's cards gold; before that the owner's words of that day: "big cards and the reward big in the middle", "with an outline, gaps
   from the edge and the progress dots", "a check instead of the reward", "the padlock asset from the new album on the card's
   bottom right corner", "the boxes of the Store's cards"); the popup three quarters of the screen's height (`ScreenShare`), the
-  cards scrolling, about four a screen (`VisibleCards` 4.3; "they must scroll, about 4 on one full screen"), and on opening the green climbs the groove to the current stage, each done node popping as it passes, the view
-  following it there (`MiniGameStagesLook.Following`, `Focus`) until the player drags (`DesignApp.StagesScroll`); preview frames
+  cards scrolling, about four a screen ("they must scroll, about 4 on one full screen"), and on opening the gold climbs the track to the
+  divider, each done node popping as it passes, the view following it there (`MiniGameStagesLook.Following`, `Focus`) until the player drags (`DesignApp.StagesScroll`); preview frames
   530–536, `MiniGameStagesLookTests`. Unity is not ported.
 - The explainer (the owner's word of 2026-12-15: Squeeze Pop's (i), "the info that shows how a screen or a feature works;
   copy the whole mechanic, we will make such explanations on certain screens"): a page's (i) opens it over the page

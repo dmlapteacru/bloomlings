@@ -61,7 +61,7 @@ namespace Bloomlings.Client.Tests
             IReadOnlyList<BloomStep> deep = BloomRewardsLook.Steps(_milestones, 160);
             Assert.That(deep.Select(s => s.Level).Take(3), Is.EqualTo(new[] { 125, 150, 175 }));
             Assert.That(deep[0].State, Is.EqualTo(BloomRowState.Claimed));
-            Assert.That(deep[0].Grant, Is.Null, "a granted milestone shows the check only");
+            Assert.That(deep[0].Grant!.Petals, Is.GreaterThan(0), "a granted milestone keeps its rewards under the check");
             Assert.That(deep[2].State, Is.EqualTo(BloomRowState.Current));
             Assert.That(BloomRewardsLook.CurrentIndex(deep), Is.EqualTo(2));
             Assert.That(deep.Count, Is.EqualTo(BloomRewardsLook.ClaimedShown + BloomRewardsLook.AheadShown));
@@ -145,15 +145,18 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ARowsRewards_StayOnTheCard_ClearOfThePadlock()
+        public void ARowsRewards_StayOnTheCard_EachCountRightUnderItsIcon_ClearOfThePadlockOverTheCorner()
         {
-            var row = new Box(100f, 100f, 580f, 312f);
+            var row = new Box(100f, 100f, 100f + BloomRewardsLook.RowWidth, 100f + BloomRewardsLook.RowHeight);
             for (int n = 0; n <= 6; n++)
             {
                 BloomRowParts parts = BloomRewardsLook.Row(row, n);
                 Assert.That(parts.Slots.Count, Is.EqualTo(n));
-                Assert.That(parts.Check.Within(row), Is.True);
-                Assert.That(parts.Padlock.Within(row), Is.True);
+                foreach (Box badge in new[] { parts.Check, parts.Padlock })
+                {
+                    Assert.That(badge.Contains(row.Right - 1f, row.Bottom - 1f), Is.True, "over the card's bottom right corner, as the pass'");
+                }
+
                 for (int a = 0; a < parts.Slots.Count; a++)
                 {
                     for (int b = a + 1; b < parts.Slots.Count; b++)
@@ -162,29 +165,82 @@ namespace Bloomlings.Client.Tests
                     }
                 }
 
-                Assert.That(parts.Slots.Select(sl => Math.Round(sl.Icon.CenterY)).Distinct().Count(), Is.EqualTo(n >= 3 ? 2 : Math.Min(n, 1)), n + ": two rows from three rewards");
+                Assert.That(parts.Slots.Select(sl => Math.Round(sl.Icon.CenterY)).Distinct().Count(), Is.EqualTo(n >= 4 ? 2 : Math.Min(n, 1)), n + ": two rows from four rewards");
                 foreach ((Box icon, Box count) in parts.Slots)
                 {
                     Assert.That(icon.Within(row.Inset(-0.5f)), Is.True, n + ": icon " + icon);
+                    Assert.That(count.Within(row), Is.True, n + ": count " + count);
                     Assert.That(icon.Right, Is.LessThan(parts.Padlock.Left + 1f), n + ": clear of the padlock");
-                    Assert.That(count.Height, Is.GreaterThanOrEqualTo(row.Height * 0.2f - 0.5f), n + ": a readable count");
                     Assert.That(icon.Height, Is.GreaterThanOrEqualTo(row.Height * 0.3f), n + ": a big enough icon");
-                    Assert.That(count.Left, Is.GreaterThanOrEqualTo(icon.Right - (icon.Width * 0.1f)), n + ": its count beside it");
+                    Assert.That(count.CenterX, Is.EqualTo(icon.CenterX).Within(0.5f), n + ": its count under it");
+                    Assert.That(count.Top, Is.LessThanOrEqualTo(icon.Bottom + 1f), n + ": touching it");
+                    Assert.That(count.CenterY, Is.GreaterThan(icon.Bottom - (icon.Height * 0.1f)), n + ": below it");
                 }
             }
+
+            BloomPassCardParts pass = BloomPassLook.Card(row, true);
+            Assert.That(BloomRewardsLook.Row(row, 1).Slots[0], Is.EqualTo((pass.Icon, pass.Count)), "one reward laid out as on the pass' card");
         }
 
         [Test]
-        public void TheClimb_EndsOnTheNextNode_AndPassesTheGrantedOnesInTurn()
+        public void TheGold_ClimbsToTheDivider_AndPassesTheGrantedNodesInTurn()
         {
             (BloomRewardsRegions r, _, _) = Popups(10).First();
+            float line = BloomRewardsLook.LineAt(r.Rows, 2)!.Value;
+            Assert.That(line, Is.LessThan(r.Rows[1].Top).And.GreaterThan(r.Rows[2].Bottom), "half way over the gap");
             Assert.That(BloomRewardsLook.Fill(r, 2, 0f), Is.Null);
-            Box end = BloomRewardsLook.Fill(r, 2, BloomRewardsLook.ClimbSeconds)!.Value;
-            Assert.That(end.Top, Is.EqualTo(r.Nodes[2].CenterY).Within(0.5f));
+            Assert.That(BloomRewardsLook.Fill(r, 0, 5f), Is.Null, "none while nothing is granted");
+            Assert.That(BloomRewardsLook.Fill(r, 2, BloomRewardsLook.ClimbSeconds)!.Value.Top, Is.EqualTo(line).Within(0.5f));
             Assert.That(BloomRewardsLook.PassedAt(r, 0, 2), Is.LessThan(BloomRewardsLook.PassedAt(r, 1, 2)));
             Assert.That(BloomRewardsLook.PassedAt(r, 1, 2), Is.LessThanOrEqualTo(BloomRewardsLook.ClimbSeconds));
             Box at = BloomRewardsLook.Fill(r, 2, BloomRewardsLook.PassedAt(r, 1, 2))!.Value;
-            Assert.That(at.Top, Is.EqualTo(r.Nodes[1].CenterY).Within(1f), "the green at node 1 when its pop starts");
+            Assert.That(at.Top, Is.EqualTo(r.Nodes[1].CenterY).Within(1f), "the gold at node 1 when its pop starts");
+        }
+
+        [Test]
+        public void TheDivider_StandsOnlyBetweenGrantedAndAhead_TheRowsPastItDimmed()
+        {
+            (BloomRewardsRegions r, _, _) = Popups(10).First();
+            Assert.That(BloomRewardsLook.LineAt(r.Rows, 0), Is.Null);
+            Assert.That(BloomRewardsLook.LineAt(r.Rows, 10), Is.Null);
+            Assert.That(BloomRewardsLook.DimTo(r, 0), Is.EqualTo(r.Well.Bottom), "nothing granted: the whole well dimmed");
+            Assert.That(BloomRewardsLook.DimTo(r, 2), Is.EqualTo(BloomRewardsLook.LineAt(r.Rows, 2)));
+            Assert.That(BloomRewardsLook.DimTo(r, 10), Is.Null, "all granted: nothing dimmed");
+
+            float y = BloomRewardsLook.LineAt(r.Rows, 2)!.Value;
+            (Box none, Box disc) = BloomRewardsLook.Divider(r, y, 0f);
+            Assert.That(none.Width, Is.EqualTo(0f).Within(0.01f), "the line grows out of the disc");
+            Assert.That(disc.CenterX, Is.EqualTo(r.Track.CenterX).Within(0.01f), "the disc on the track");
+            (Box full, _) = BloomRewardsLook.Divider(r, y, 1f);
+            Assert.That(full.Left, Is.GreaterThan(r.Well.Left));
+            Assert.That(full.Right, Is.LessThan(r.Well.Right));
+            Assert.That(full.Right, Is.GreaterThan(r.Rows[2].Right), "across the well");
+
+            Assert.That(BloomRewardsLook.DiscScale(0f), Is.EqualTo(0f));
+            Assert.That(BloomRewardsLook.DiscScale(3f), Is.EqualTo(1f).Within(1e-3f));
+            Assert.That(BloomRewardsLook.LineGrowth(BloomRewardsLook.ClimbSeconds * 0.8f), Is.EqualTo(0f));
+            Assert.That(BloomRewardsLook.LineGrowth(3f), Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void TheNextMilestonesCard_AndTheMajorOnes_AreGold()
+        {
+            IReadOnlyList<BloomStep> steps = BloomRewardsLook.Steps(_milestones, 160);
+            Assert.That(steps.Where(BloomRewardsLook.Gold).Select(s => s.Level), Is.EqualTo(new[] { 175, 200, 300 }));
+        }
+
+        [Test]
+        public void AGrantedMilestone_KeepsWhatIsKnownOfItsRewards()
+        {
+            Assert.That(_milestones.Past(30), Is.Null, "no milestone");
+            MilestoneGrant bundle = _milestones.Past(25)!;
+            Assert.That(bundle.Petals, Is.EqualTo(_milestones.Upcoming(0, 1)[0].Petals), "its coins");
+            Assert.That(bundle.Boosters, Is.Null, "which booster it gave was not recorded");
+            Assert.That(_milestones.Past(100)!.Boosters, Is.Not.Null, "a charge of every booster");
+            Assert.That(_milestones.Past(50)!.Item, Is.Null, "not owned: not shown as given");
+            _save.Cosmetics.Owned.Add("frame.daisy");
+            Assert.That(_milestones.Past(50)!.Item, Is.EqualTo("frame.daisy"));
+            Assert.That(_milestones.Past(150)!.Item, Is.Null);
         }
 
         [Test]
@@ -197,10 +253,19 @@ namespace Bloomlings.Client.Tests
             foreach (BloomRowState state in new[] { BloomRowState.Claimed, BloomRowState.Current, BloomRowState.Later })
             {
                 pictures.Add((OwnerPictures.BloomRewardsChip(state), OwnerPictures.BloomRewardsChip(state) + ".png"));
-                pictures.Add((OwnerPictures.BloomRewardsReward(state), OwnerPictures.BloomRewardsReward(state) + ".png"));
             }
 
-            Assert.That(pictures.Count, Is.EqualTo(8));
+            foreach (RewardTheme theme in new[] { RewardTheme.Leaf, RewardTheme.Berry, RewardTheme.Dew })
+            {
+                pictures.Add((OwnerPictures.RewardCard(theme), OwnerPictures.RewardCard(theme) + ".png"));
+                if (theme != RewardTheme.Leaf)
+                {
+                    pictures.Add((OwnerPictures.RewardWell(theme), OwnerPictures.RewardWell(theme)));
+                }
+            }
+
+            Assert.That(OwnerPictures.RewardWell(RewardTheme.Leaf), Is.EqualTo(OwnerPictures.BloomRewardsWellFile));
+            Assert.That(pictures.Count, Is.EqualTo(10));
             foreach ((string picture, string file) in pictures)
             {
                 Assert.That(File.Exists(Path.Combine(folder, file)), Is.True, file);

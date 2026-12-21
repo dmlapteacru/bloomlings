@@ -99,6 +99,33 @@ namespace Bloomlings.Client.App.Progression
             return list;
         }
 
+        /// <summary>
+        /// What is known of milestone <paramref name="level"/>'s grant once it paid (the Home bar's rewards popup): its coins, a
+        /// charge of every booster where it gives them, and its item where the player owns it (a cadence hands its list out in
+        /// order). Which booster got a bundle's single charge was not recorded, so it is left out. Null when the level is no milestone.
+        /// </summary>
+        public MilestoneGrant? Past(int level)
+        {
+            MilestoneCadence? cadence = _table.CadenceFor(level);
+            if (cadence == null)
+            {
+                return null;
+            }
+
+            int before = 0;
+            for (int l = cadence.Every; l < level; l += cadence.Every)
+            {
+                if (_table.CadenceFor(l) == cadence)
+                {
+                    before++;
+                }
+            }
+
+            string? item = before < cadence.Items.Count ? cadence.Items[before] : null;
+            int each = cadence.EachBooster;
+            return new MilestoneGrant(level, cadence, cadence.Petals, each > 0 ? new BoosterGrant(each, each, each, each) : null, item != null && _save.Cosmetics.Owned.Contains(item) ? item : null);
+        }
+
         private MilestoneGrant Preview(int level, MilestoneCadence cadence, System.Collections.Generic.ISet<string>? taken = null)
         {
             int extraSlot = cadence.EachBooster;

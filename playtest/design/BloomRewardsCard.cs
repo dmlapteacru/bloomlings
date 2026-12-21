@@ -14,22 +14,15 @@ namespace Bloomlings.Playtest.Design
     /// bar; implement its opening, like the mockup; the buttons and some things from our game; the title"; the kit's
     /// <see cref="BloomRewardsLook"/>): a tap on the bar opens it over Home. His cream card, the game's wooden title sign with the
     /// blue (i) and the red round close over its corners, Home's bar (the wins toward the next milestone, its fill running from
-    /// empty as it opens), the wins to go on the cream pill, and his green well with the milestones from the oldest at the bottom:
-    /// the last two granted (his green node, his pale green card with the game's check), the next one (his gold node with leaves
-    /// and gold card, breathing) and the ones further on (his cream node and card with the game's padlock), each card the
-    /// milestone's rewards as the win's milestone card grants them (the coins, the boosters, the item) with "×N". The rows scroll;
-    /// the track's green climbs to the next node as it opens. Nothing is granted here: the milestones pay on the win, as before.
+    /// empty as it opens), the wins to go on the cream pill, and his green well with the milestones from the oldest at the bottom,
+    /// drawn as the Bloom Pass' rows since his word of 2026-12-21 (<see cref="RewardCards.Road"/>): the last two granted (his green
+    /// node, the check over the card's corner), the next one (his gold node with leaves and the pass' gold card, breathing) and the
+    /// ones further on (his cream node, the padlock over the corner; the major ones gold), each card the milestone's rewards as the
+    /// win's milestone card grants them, the coins "+N", the boosters and the item "×N". The rows scroll. Nothing is granted here:
+    /// the milestones pay on the win, as before.
     /// </summary>
     public static class BloomRewardsCard
     {
-        public static readonly string CardPicture = PainterBase.DecorPrefix + OwnerPictures.BloomRewardsCard;
-
-        public static readonly string WellPicture = PainterBase.DecorPrefix + OwnerPictures.BloomRewardsWellFile;
-
-        private static readonly string[] s_chips = Array.ConvertAll(new[] { BloomRowState.Claimed, BloomRowState.Current, BloomRowState.Later }, st => PainterBase.DecorPrefix + OwnerPictures.BloomRewardsChip(st));
-
-        private static readonly string[] s_rewards = Array.ConvertAll(new[] { BloomRowState.Claimed, BloomRowState.Current, BloomRowState.Later }, st => PainterBase.DecorPrefix + OwnerPictures.BloomRewardsReward(st));
-
         /// <summary>The room the popup takes on Home: between the header row and the bottom menu.</summary>
         public static Box Area(IPainter p)
         {
@@ -59,11 +52,11 @@ namespace Bloomlings.Playtest.Design
             Kit.Scrim(p);
             p.Mark("ui.bloomrewards");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
-            Card(p, r.Card, r.K);
+            RewardCards.Panel(p, r.Card, r.K);
             p.Hit(r.Card, () => { });
             Bar(p, app, r, since);
             Pill(p, app, r);
-            Well(p, r, steps, current, since);
+            RewardCards.Road(p, r, RewardTheme.Leaf, current, since, app.Now, i => BloomRewardsLook.Gold(steps[i]), i => NumberText.Group(steps[i].Level), (i, row) => Row(p, steps[i], row));
             Title(p, r);
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
@@ -75,20 +68,6 @@ namespace Bloomlings.Playtest.Design
             {
                 p.VerticalScroll(r.View, dy => app.BloomRewardsScroll = Math.Max(0f, Math.Min(max, (app.BloomRewardsScroll ?? scroll) + dy)));
             }
-        }
-
-        /// <summary>His cream card, stretched by its middle; the game's card frame while it is missing.</summary>
-        private static void Card(IPainter p, Box card, float k)
-        {
-            p.Mark("ui.bloomrewards.card");
-            if (!p.HasSprite(CardPicture))
-            {
-                Kit.CardFrame(p, card);
-                return;
-            }
-
-            p.FillRound(card.Offset(0f, p.U(14f)).Inset(p.U(10f), p.U(4f)), card.Width * 0.12f, C.GardenShadow.WithAlpha(0.3f));
-            Kit.SlicedSprite(p, CardPicture, card, BloomRewardsLook.CardSliceX, BloomRewardsLook.CardSliceY, Math.Min(0.45f, BloomRewardsLook.CardBorderUnits * k / Math.Max(1f, card.Height)));
         }
 
         /// <summary>The game's wooden title sign (the pages' plank) with "Bloom Rewards".</summary>
@@ -147,98 +126,21 @@ namespace Bloomlings.Playtest.Design
             p.Text(words, pill.CenterX, pill.CenterY, NavigationSkin.Balance, C.InkBrown, text.Width * 0.94f, pill.Height * 0.5f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
         }
 
-        /// <summary>His green well (its corners rounded) with the track, the rows and their nodes, clipped to it.</summary>
-        private static void Well(IPainter p, BloomRewardsRegions r, IReadOnlyList<BloomStep> steps, int current, float since)
-        {
-            p.Mark("ui.bloomrewards.well");
-            float radius = BloomRewardsLook.WellRadius * r.K;
-            p.PushClipRound(r.Well, radius);
-            // His well covers the box (its middle kept, cut by the round corners), its colour under it at the edges.
-            p.FillRound(r.Well, radius, C.BloomRewardsWell);
-            if (p.SpriteSize(WellPicture) is (int Width, int Height) size)
-            {
-                float cover = Math.Max(r.Well.Width / size.Width, r.Well.Height / size.Height);
-                p.Sprite(WellPicture, Box.FromCenter(r.Well.CenterX, r.Well.CenterY, size.Width * cover, size.Height * cover));
-            }
-
-            // The track: the deeper green the whole way, the bright green climbing to the next node.
-            p.Mark("ui.bloomrewards.track");
-            p.FillRound(r.Track, r.Track.Width / 2f, C.BloomRewardsTrackDeep);
-            if (BloomRewardsLook.Fill(r, current, since) is Box fill)
-            {
-                p.FillRound(fill, fill.Width / 2f, C.BloomRewardsTrack);
-            }
-
-            float breath = BloomRewardsLook.Breath(since);
-            for (int i = 0; i < steps.Count; i++)
-            {
-                if (r.Rows[i].Bottom < r.View.Top || r.Rows[i].Top > r.View.Bottom)
-                {
-                    continue;
-                }
-
-                BloomStep step = steps[i];
-                Box row = step.State == BloomRowState.Current ? r.Rows[i].Scale(breath, breath) : r.Rows[i];
-                Row(p, step, row);
-            }
-
-            for (int i = 0; i < steps.Count; i++)
-            {
-                if (r.Nodes[i].Bottom < r.View.Top || r.Nodes[i].Top > r.View.Bottom)
-                {
-                    continue;
-                }
-
-                BloomStep step = steps[i];
-                float scale = step.State switch
-                {
-                    BloomRowState.Claimed => BloomRewardsLook.NodePop(since - BloomRewardsLook.PassedAt(r, i, current)),
-                    BloomRowState.Current => BloomRewardsLook.CurrentNodeScale * breath,
-                    _ => 1f,
-                };
-                Node(p, r.Nodes[i].Scale(scale, scale), step);
-            }
-
-            p.PopClip();
-        }
-
-        /// <summary>
-        /// A milestone's card: his pale green card with the game's check once granted; else his gold card (the next) or cream card
-        /// (further on, with the game's padlock at its bottom right) with the rewards and their counts.
-        /// </summary>
+        /// <summary>A milestone's rewards on its card, each with its count right under it: the coins "+N", the rest "×N" (as the pass').</summary>
         private static void Row(IPainter p, BloomStep step, Box row)
         {
-            p.Mark("ui.bloomrewards.row");
-            string picture = s_rewards[(int)step.State];
-            if (p.HasSprite(picture))
+            if (step.Grant == null)
             {
-                p.Sprite(picture, row);
-            }
-            else
-            {
-                Kit.RaisedRow(p, row, row.Height * 0.2f);
-            }
-
-            if (step.State == BloomRowState.Claimed || step.Grant == null)
-            {
-                BloomRowParts claimed = BloomRewardsLook.Row(row, 0);
-                Kit.CheckBadge(p, claimed.Check.CenterX, claimed.Check.CenterY, claimed.Check.Width);
                 return;
             }
 
-            List<(Action<IPainter, Box> Icon, int Count)> rewards = Rewards(step.Grant);
+            List<(Action<IPainter, Box> Icon, string Count)> rewards = Rewards(step.Grant);
             BloomRowParts parts = BloomRewardsLook.Row(row, rewards.Count);
-            TextLook letters = NavigationSkin.TitleLetters;
             for (int k = 0; k < rewards.Count; k++)
             {
                 (Box icon, Box count) = parts.Slots[k];
                 rewards[k].Icon(p, icon);
-                p.Text(PlaytestText.F("offer.times", NumberText.Group(rewards[k].Count)), count.CenterX, count.CenterY, OfferLook.CountType, letters.FillTop, count.Width, count.Height * 0.86f / p.U(OfferLook.CountType.Size), letters);
-            }
-
-            if (step.State == BloomRowState.Later)
-            {
-                Padlock(p, parts.Padlock);
+                RewardCards.Count(p, rewards[k].Count, count);
             }
         }
 
@@ -246,13 +148,13 @@ namespace Bloomlings.Playtest.Design
         /// A milestone's rewards as the win's milestone card grants them: the coins (the coin heap that fits the amount), each
         /// booster with charges, and the item (its shape in its tint).
         /// </summary>
-        public static List<(Action<IPainter, Box> Icon, int Count)> Rewards(MilestoneGrant grant)
+        public static List<(Action<IPainter, Box> Icon, string Count)> Rewards(MilestoneGrant grant)
         {
-            var list = new List<(Action<IPainter, Box> Icon, int Count)>();
+            var list = new List<(Action<IPainter, Box> Icon, string Count)>();
             if (grant.Petals > 0)
             {
                 int coins = grant.Petals;
-                list.Add(((p, box) => Coins(p, box, coins), coins));
+                list.Add(((p, box) => RewardCards.Coins(p, box, coins), PlaytestText.F("bloompass.plus", NumberText.Group(coins))));
             }
 
             if (grant.Boosters is BoosterGrant b)
@@ -262,7 +164,7 @@ namespace Bloomlings.Playtest.Design
                     if (count > 0)
                     {
                         string booster = id;
-                        list.Add(((p, box) => Kit.BoosterIcon(p, booster, box), count));
+                        list.Add(((p, box) => Kit.BoosterIcon(p, booster, box), PlaytestText.F("offer.times", count)));
                     }
                 }
             }
@@ -270,7 +172,7 @@ namespace Bloomlings.Playtest.Design
             if (grant.Item != null)
             {
                 CosmeticItem? item = PlaytestMeta.Cosmetics.TryGet(grant.Item, out CosmeticItem? found) ? found : null;
-                list.Add(((p, box) => Item(p, box, item), 1));
+                list.Add(((p, box) => Item(p, box, item), PlaytestText.F("offer.times", 1)));
             }
 
             return list;
@@ -298,59 +200,6 @@ namespace Bloomlings.Playtest.Design
 
             string shape = item != null ? ShapeLibrary.CosmeticId(item.Shape) : "ui.star";
             p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", box, item != null ? Visuals.Tint(item) : C.MedalGold);
-        }
-
-        /// <summary>The coins: the owner's coin heap that fits the amount, or the coin while it is missing.</summary>
-        private static void Coins(IPainter p, Box box, int coins)
-        {
-            p.Mark("ui.offer.lead");
-            string heap = ShopBodyDesign.CoinPack(OfferStyleLook.CoinPicture(coins));
-            if (p.SpriteSize(heap) is (int Width, int Height) size)
-            {
-                float scale = Math.Min(box.Width / size.Width, box.Height / size.Height);
-                p.Sprite(heap, Box.FromCenter(box.CenterX, box.CenterY, size.Width * scale, size.Height * scale));
-                return;
-            }
-
-            Kit.Petal(p, box.Scale(0.85f, 0.85f));
-        }
-
-        /// <summary>The album's gold padlock fitted in <paramref name="box"/>; the drawn one while it is missing.</summary>
-        private static void Padlock(IPainter p, Box box)
-        {
-            p.Mark("ui.album.padlock");
-            string picture = PainterBase.AlbumPrefix + AlbumNotebook.PadlockPicture;
-            if (p.HasSprite(picture))
-            {
-                (int Width, int Height)? size = p.SpriteSize(picture);
-                p.Sprite(picture, AlbumLook.Fit(box, size?.Width ?? 1, size?.Height ?? 1));
-            }
-            else
-            {
-                p.Shape("ui.lock", box, C.MedalGold);
-            }
-        }
-
-        /// <summary>A milestone's node: his chip of its state with the milestone's level on it (white in the dark outline, brown on the cream one).</summary>
-        private static void Node(IPainter p, Box node, BloomStep step)
-        {
-            p.Mark("ui.bloomrewards.node");
-            string picture = s_chips[(int)step.State];
-            float circle = node.Width * BloomRewardsLook.ChipCircleShare;
-            if (p.HasSprite(picture))
-            {
-                p.Sprite(picture, node);
-            }
-            else
-            {
-                p.FillCircle(node.CenterX, node.CenterY, circle / 2f, step.State == BloomRowState.Later ? C.CreamFace : step.State == BloomRowState.Current ? C.MedalGold : C.BloomRewardsTrack);
-            }
-
-            p.Mark("font.shop");
-            string text = NumberText.Group(step.Level);
-            TextLook look = step.State == BloomRowState.Later ? TextLook.Plain(C.InkBrown) : NavigationSkin.TitleLetters;
-            float height = circle * (text.Length > 3 ? 0.34f : 0.44f);
-            p.Text(text, node.CenterX, node.CenterY, NavigationSkin.Balance, look.FillTop, circle * 0.78f, height / p.U(NavigationSkin.Balance.Size), look);
         }
 
         /// <summary>The popup's explainer (its (i)): the bar, then the next milestone's card under it.</summary>

@@ -11,7 +11,7 @@ namespace Bloomlings.Playtest.Preview
     /// <summary>
     /// The mini-games' stages popup (the owner's word of 2026-12-16; frames 530–536): a tap on a game's progress bar opens it
     /// over the page, with every stage from the first at the bottom to the chest at the top; the garden two stages in, the
-    /// green climbing on opening, the nectar fresh, the drip with its points a stage, Slingshot+'s, every stage done, and the
+    /// gold climbing on opening, the nectar fresh, the drip with its points a stage, Slingshot+'s, every stage done, and the
     /// list scrolled up to the chest and back.
     /// </summary>
     public static partial class Fixtures
@@ -69,17 +69,12 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.IsOpen(Overlay.MiniGameStages), "a tap on the bar opens the stages popup");
             }
 
-            // The popup's regions as drawn now: the view following the green, or where the player scrolled it.
-            MiniGameStagesRegions Drawn(DesignApp app, SkiaPainter p, int reached)
-            {
-                Box body = ScreenLayout.Card(p.Width, p.Height, p.Insets, MiniGameStagesLook.ContentUnits(p.Width, p.Height, p.Insets)).Body;
-                MiniGameStagesRegions unscrolled = MiniGameStagesLook.Layout(body, p.U(1f), 6);
-                float scroll = app.StagesScroll ?? MiniGameStagesLook.Focus(unscrolled, MiniGameStagesLook.FillTo(reached, 6));
-                return MiniGameStagesLook.Layout(body, p.U(1f), 6, scroll);
-            }
+            // The popup's regions as drawn now: the view following the gold, or where the player scrolled it.
+            BloomRewardsRegions Drawn(DesignApp app, SkiaPainter p, int reached) => MiniGameStagesCard.Regions(p, app, 6, reached, 10f);
 
-            // The popup's parts, the game's title on its sign, and each card in the view: a claimed stage's check instead of its
-            // reward, the others' reward with its amount (a padlock ahead), its number on its node; the current stage in view.
+            // The popup's parts, the game's title on its sign, and each card in the view as the Bloom Pass': its reward with its
+            // amount, a claimed stage's check over its corner, a padlock ahead, its number on its node; the divider between; the
+            // current stage in view.
             void ExpectStages(DesignApp app, SkiaPainter p, string titleKey, int reached)
             {
                 p.Slots.Clear();
@@ -87,15 +82,15 @@ namespace Bloomlings.Playtest.Preview
                 MiniGameStagesView view = MiniGameStagesCard.View(app, app.StagesGame, app.Now);
                 Expect(view.Reached == reached, "the popup counts " + reached + " stages done (" + view.Reached + ")");
                 Expect(Shows(p, PlaytestText.T(titleKey)), "the game's title on the popup's sign");
-                Expect(p.Slots.Contains("ui.minigame.stages") && p.Slots.Contains("ui.minigame.stages.row") && p.Slots.Contains("ui.minigame.stages.node"), "the popup, its cards and its nodes");
-                Expect(p.Slots.Contains("ui.offer.timer"), "the time left on its pill");
-                MiniGameStagesRegions r = Drawn(app, p, reached);
+                Expect(p.Slots.Contains("ui.minigame.stages") && p.Slots.Contains("ui.bloomrewards.card") && p.Slots.Contains("ui.bloomrewards.well") && p.Slots.Contains("ui.minigame.stages.row") && p.Slots.Contains("ui.bloomrewards.node"), "the cream popup, its well, its cards and its nodes");
+                Expect(p.Slots.Contains("ui.offer.timer"), "the time left on its cream pill");
+                Expect(p.Slots.Contains("ui.bloompass.divider") == (reached > 0 && reached < 6), "the gold divider between the claimed stages and the rest");
+                BloomRewardsRegions r = Drawn(app, p, reached);
                 Expect(r.MaxScroll > 0f, "the stages scroll");
-                Expect(r.Rows[0].Height * 3.8f < r.View.Height && r.Rows[0].Height * 5f > r.View.Height, "about four cards a screen");
-                CardRegions popup = ScreenLayout.Card(p.Width, p.Height, p.Insets, MiniGameStagesLook.ContentUnits(p.Width, p.Height, p.Insets));
-                Expect(Math.Abs(popup.Card.Height - (p.Height * MiniGameStagesLook.ScreenShare)) < 2f, "the popup three quarters of the screen (" + popup.Card.Height / p.Height + ")");
-                int current = MiniGameStagesLook.FillTo(reached, 6);
-                Expect(r.Rows[current].Top >= r.View.Top && r.Rows[current].Bottom <= r.View.Bottom, "the current stage in view");
+                Expect(r.Rows[0].Height * 3.3f < r.View.Height && r.Rows[0].Height * 7f > r.View.Height, "about four cards a screen (" + (r.View.Height / r.Rows[0].Height) + ")");
+                Expect(Math.Abs(r.Card.Height - (p.Height * MiniGameStagesLook.ScreenShare)) < 2f, "the popup three quarters of the screen (" + (r.Card.Height / p.Height) + ")");
+                int current = Math.Min(5, reached);
+                Expect(app.StagesScroll != null || (r.Rows[current].Top >= r.View.Top && r.Rows[current].Bottom <= r.View.Bottom), "the current stage in view until the player drags");
                 int shown = 0;
                 bool done = false, later = false;
                 for (int i = 0; i < 6; i++)
@@ -108,16 +103,12 @@ namespace Bloomlings.Playtest.Preview
                     shown++;
                     SlingshotCheckpoint checkpoint = view.Checkpoints.All[i];
                     Expect(Shows(p, (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)), "stage " + (i + 1) + "'s number on its node");
-                    StageRowState state = MiniGameStagesLook.State(i, reached);
-                    done |= state == StageRowState.Done;
-                    later |= state == StageRowState.Later;
-                    if (state != StageRowState.Done)
-                    {
-                        string amount = MiniGameStagesCard.AmountText(checkpoint.Reward);
-                        Expect(Shows(p, amount), "stage " + (i + 1) + "'s reward: " + amount);
-                    }
-
-                    if (i == 5 && state != StageRowState.Done)
+                    BloomRowState state = MiniGameStagesLook.State(i, reached);
+                    done |= state == BloomRowState.Claimed;
+                    later |= state == BloomRowState.Later;
+                    string amount = MiniGameStagesCard.AmountText(checkpoint.Reward);
+                    Expect(Shows(p, amount), "stage " + (i + 1) + "'s reward: " + amount);
+                    if (i == 5)
                     {
                         Expect(p.Slots.Contains("ui.minigame.chest"), "the chest on the final prize's card");
                     }
@@ -125,20 +116,19 @@ namespace Bloomlings.Playtest.Preview
 
                 Expect(shown >= 3, "at least three whole cards in view (" + shown + ")");
                 Expect(!later || p.Slots.Contains("ui.album.padlock"), "the album's padlock on the stages ahead");
-                Expect(!done || p.Slots.Contains("ui.check.round") || p.Slots.Contains("ui.badge.ball/green"), "the check instead of the reward on the stages claimed");
+                Expect(!done || p.Slots.Contains("ui.check.round") || p.Slots.Contains("ui.badge.ball/green"), "the check on the stages claimed");
             }
 
             // The popup's close (over its card's top-right corner) shuts it and leaves the page.
             void Close(DesignApp app, SkiaPainter p, Overlay page)
             {
-                CardRegions card = ScreenLayout.Card(p.Width, p.Height, p.Insets, MiniGameStagesLook.ContentUnits(p.Width, p.Height, p.Insets));
-                float shift = card.Close.Width * 0.3f;
-                Tap(p, Box.FromCenter(card.Close.CenterX + shift, card.Close.CenterY - shift, card.Close.Width * 0.5f, card.Close.Height * 0.5f));
+                BloomRewardsRegions r = Drawn(app, p, 0);
+                Tap(p, r.Close.Scale(0.5f, 0.5f));
                 Run(app, p, 0.3f);
                 Expect(!app.IsOpen(Overlay.MiniGameStages) && app.IsOpen(page), "the close shuts the popup and leaves the page");
             }
 
-            yield return new Fixture(530, "stages-garden", "Sprig's Garden two gardens in, its bar tapped: the stages popup with the time left, scrolled to the third stage, the first two claimed (the check instead of the reward), the third the current one in green breathing in a glow, the rest with padlocks", (p, data) =>
+            yield return new Fixture(530, "stages-garden", "Sprig's Garden two gardens in, its bar tapped: the cream stages popup with the time left on its pill and the pass' cards on the green well, scrolled to the third stage: the first two claimed (the check over the corner), the divider, the third gold and breathing, the rest dimmed with padlocks", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
                 Gardens(app, p, 2);
@@ -151,28 +141,27 @@ namespace Bloomlings.Playtest.Preview
                 ExpectStages(app, p, "minigame.garden.title", 2);
             });
 
-            yield return new Fixture(531, "stages-opening", "The stages popup opening on the garden four gardens in: the green climbing the groove to the fifth stage, the nodes it passed popping", (p, data) =>
+            yield return new Fixture(531, "stages-opening", "The stages popup opening on the garden four gardens in: the gold climbing the track to the divider under the fifth stage, the nodes it passed popping", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
                 Gardens(app, p, 4);
                 SprigGardenGame game = app.Garden.Game;
                 SprigGardenRegions r = SprigGardenLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), game.Width, game.Height, game.FitColumns, game.FitRows);
-                TapBar(app, p, r.Bar, MiniGameStagesLook.FillDelay + (MiniGameStagesLook.FillSeconds * 0.3f));
-                Expect(p.Slots.Contains("ui.minigame.stages.track"), "the track's groove");
-                float share = MiniGameStagesLook.FillShare(MiniGameStagesLook.FillDelay + (MiniGameStagesLook.FillSeconds * 0.3f));
-                Expect(share > 0.3f && share < 1f, "the green on its way up (" + share + ")");
+                TapBar(app, p, r.Bar, BloomRewardsLook.ClimbSeconds * 0.3f);
+                Expect(p.Slots.Contains("ui.bloomrewards.track"), "the track");
+                float share = BloomRewardsLook.ClimbShare(BloomRewardsLook.ClimbSeconds * 0.3f);
+                Expect(share > 0.3f && share < 1f, "the gold on its way up (" + share + ")");
             });
 
-            yield return new Fixture(532, "stages-nectar", "Bloom's Nectar fresh, its bar tapped: nothing done yet, the first recipe the current stage, the green not started", (p, data) =>
+            yield return new Fixture(532, "stages-nectar", "Bloom's Nectar fresh, its bar tapped: nothing done yet, the berry well dimmed whole without a divider, the first recipe the gold current card", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:nectar", Overlay.MiniGameNectar);
                 TapBar(app, p, BloomNectarScreen.Regions(p, app.Nectar.Game).Bar, 1.4f);
                 ExpectStages(app, p, "minigame.nectar.title", 0);
-                MiniGameStagesRegions r = MiniGameStagesLook.Layout(ScreenLayout.Card(p.Width, p.Height, p.Insets, MiniGameStagesLook.ContentUnits(p.Width, p.Height, p.Insets)).Body, p.U(1f), 6);
-                Expect(MiniGameStagesLook.Fill(r, 0, 2f) == null, "no green while nothing is done");
+                Expect(BloomRewardsLook.Fill(Drawn(app, p, 0), 0, 2f) == null, "no gold while nothing is done");
             });
 
-            yield return new Fixture(533, "stages-droplet", "Droplet Drop two milestones in, its bar tapped: each stage's reward, no points", (p, data) =>
+            yield return new Fixture(533, "stages-droplet", "Droplet Drop two milestones in, its bar tapped: the pass' cards in the dew blue, each stage's reward, no points", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:droplet", Overlay.MiniGameDroplet);
                 DropletDropSession s = app.Droplet;
@@ -210,7 +199,7 @@ namespace Bloomlings.Playtest.Preview
                 ExpectStages(app, p, "minigame.slingshot_physics.title", 0);
             });
 
-            yield return new Fixture(535, "stages-all-done", "Every garden done: the view up at the chest, every stage claimed with the check, the green up to the top, no padlock", (p, data) =>
+            yield return new Fixture(535, "stages-all-done", "Every garden done: the view up at the chest, every stage claimed with the check, the gold up to the top, no divider and no padlock", (p, data) =>
             {
                 DesignApp app = Open(p, data, "minigame:garden", Overlay.MiniGameGarden);
                 Gardens(app, p, 6);
@@ -219,7 +208,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 1.5f);
                 ExpectStages(app, p, "minigame.garden.title", 6);
                 Expect(!p.Slots.Contains("ui.album.padlock"), "no padlock once every stage is done");
-                MiniGameStagesRegions r = Drawn(app, p, 6);
+                BloomRewardsRegions r = Drawn(app, p, 6);
                 Expect(r.Rows[5].Top >= r.View.Top && r.Rows[5].Bottom <= r.View.Bottom, "scrolled up to the chest's card");
             });
 
@@ -229,8 +218,8 @@ namespace Bloomlings.Playtest.Preview
                 Gardens(app, p, 2);
                 app.OpenStages(MiniGameKind.Garden);
                 Run(app, p, 1.5f);
-                Expect(app.StagesScroll == null, "the view follows the green until it is dragged");
-                MiniGameStagesRegions r = Drawn(app, p, 2);
+                Expect(app.StagesScroll == null, "the view follows the gold until it is dragged");
+                BloomRewardsRegions r = Drawn(app, p, 2);
                 float x = r.Rows[2].CenterX, y = r.View.Top + (r.View.Height * 0.3f);
                 p.TouchDown(x, y); p.Now += 0.05f;
                 p.TouchMove(x, y + (r.View.Height * 0.3f)); p.Now += 0.05f;

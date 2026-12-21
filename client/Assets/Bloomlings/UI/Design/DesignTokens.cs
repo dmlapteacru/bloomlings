@@ -272,12 +272,18 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba FlowerPopRipple = Rgba.FromHex("#D8FFF6");
             public static readonly Rgba FlowerPopVeil = Rgba.FromHex("#021122");
             /// <summary>
-            /// Bloom Rewards, the popup of Home's bar (the owner's mockup of 2026-12-19): his well's green (its stand-in), the
-            /// track's lime green (his line, #A9E502) and its deeper green ahead of the next milestone.
+            /// Bloom Rewards, the popup of Home's bar (the owner's mockup of 2026-12-19): his well's green (its stand-in), his
+            /// lime green (a granted node's stand-in), and, since his word of 2026-12-21 (the pass' look), the track's pale green ahead
+            /// and the dim over the rows not reached yet; then the same three for the dew blue well (Droplet Drop's stages). The berry
+            /// red well's are the pass'.
             /// </summary>
             public static readonly Rgba BloomRewardsWell = Rgba.FromHex("#125B42");
             public static readonly Rgba BloomRewardsTrack = Rgba.FromHex("#A9E502");
-            public static readonly Rgba BloomRewardsTrackDeep = Rgba.FromHex("#2F7A3B");
+            public static readonly Rgba BloomRewardsTrackPale = Rgba.FromHex("#9FD3A2");
+            public static readonly Rgba BloomRewardsDim = Rgba.FromHex("#01231A");
+            public static readonly Rgba RewardsDewWell = Rgba.FromHex("#0D437A");
+            public static readonly Rgba RewardsDewTrack = Rgba.FromHex("#9CC8EA");
+            public static readonly Rgba RewardsDewDim = Rgba.FromHex("#04182F");
 
             /// <summary>
             /// The Bloom Pass page (the owner's mockup of 2026-12-20): the cream panel under the scene and its warm rim, his well's
@@ -1067,7 +1073,11 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.flowerpop.veil"] = FlowerPopVeil,
                 ["ui.bloomrewards.well"] = BloomRewardsWell,
                 ["ui.bloomrewards.track"] = BloomRewardsTrack,
-                ["ui.bloomrewards.track_deep"] = BloomRewardsTrackDeep,
+                ["ui.bloomrewards.track_pale"] = BloomRewardsTrackPale,
+                ["ui.bloomrewards.dim"] = BloomRewardsDim,
+                ["ui.bloomrewards.dew_well"] = RewardsDewWell,
+                ["ui.bloomrewards.dew_track"] = RewardsDewTrack,
+                ["ui.bloomrewards.dew_dim"] = RewardsDewDim,
                 ["ui.bloompass.panel"] = BloomPassPanel,
                 ["ui.bloompass.panel_rim"] = BloomPassPanelRim,
                 ["ui.bloompass.well"] = BloomPassWell,

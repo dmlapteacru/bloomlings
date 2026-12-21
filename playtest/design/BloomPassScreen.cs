@@ -277,10 +277,6 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly string s_freeCard = PainterBase.DecorPrefix + OwnerPictures.BloomPassFreeCard;
 
-        private static readonly string s_premiumCard = PainterBase.DecorPrefix + OwnerPictures.BloomPassPremiumCard;
-
-        private static readonly string[] s_chips = Array.ConvertAll(new[] { BloomRowState.Claimed, BloomRowState.Current, BloomRowState.Later }, st => PainterBase.DecorPrefix + OwnerPictures.BloomRewardsChip(st));
-
         private static readonly string s_gift = PainterBase.DecorPrefix + OwnerPictures.RooftopChest;
 
         /// <summary>The page laid out now: its rows scrolled where the player left them, or to the tier being earned.</summary>
@@ -480,21 +476,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.Mark("ui.bloompass.timer");
-            Box pill = r.Timer;
-            p.FillRound(pill.Offset(0f, pill.Height * 0.08f), pill.Height / 2f, C.GardenShadow.WithAlpha(0.25f));
-            Box content = Kit.HasSkin(p, SkinSlices.PillCream) ? Kit.Skin(p, SkinSlices.PillCream, pill) : pill;
-            if (!Kit.HasSkin(p, SkinSlices.PillCream))
-            {
-                p.FillRound(pill, pill.Height / 2f, C.CreamFace);
-            }
-
-            float icon = pill.Height * 0.74f;
-            Box watch = Box.FromCenter(pill.Left + (pill.Height * 0.62f), pill.CenterY, icon, icon);
-            p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
-            var text = new Box(watch.Right + (pill.Height * 0.1f), content.Top, content.Right, content.Bottom);
-            p.Mark("font.shop");
-            p.Text(app.Pass.TimerText(app.LocalNow), text.CenterX, pill.CenterY, NavigationSkin.Balance, C.InkBrown, text.Width * 0.94f,
-                pill.Height * 0.48f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
+            RewardCards.Timer(p, r.Timer, app.Pass.TimerText(app.LocalNow));
         }
 
         /// <summary>
@@ -543,8 +525,16 @@ namespace Bloomlings.Playtest.Design
 
             float now = app.Now;
             float breath = BloomPassLook.Breath(since);
-            Beams(p, r, now);
-            Motes(p, r, now);
+            for (int i = 0; i < count; i++)
+            {
+                RewardCards.Beam(p, r.Premium[i], r.View, i + 1, now);
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                RewardCards.Motes(p, r.Premium[i], r.View, i + 1, now);
+            }
+
             for (int i = 0; i < count; i++)
             {
                 if (r.Free[i].Bottom < r.View.Top || r.Free[i].Top > r.View.Bottom)
@@ -599,88 +589,11 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>
-        /// The soft gold beams behind the gold cards (the owner's word of 2026-12-21, "as in the video"): each rising from inside
-        /// its card's top up through the gap above it, breathing; drawn before the cards, so only the part over the gap shows.
-        /// </summary>
-        private static void Beams(IPainter p, BloomPassRegions r, float now)
-        {
-            p.Mark("ui.bloompass.fx");
-            for (int i = 0; i < r.Premium.Count; i++)
-            {
-                Box beam = BloomPassLook.Beam(r.Premium[i]);
-                if (beam.Bottom < r.View.Top || beam.Top > r.View.Bottom)
-                {
-                    continue;
-                }
-
-                p.PushAlpha(BloomPassLook.BeamAlpha(now, i + 1));
-                p.Picture(UiRaster.PassBeamKey, beam, (w, h) => UiRaster.PassBeam(w, h));
-                p.PopAlpha();
-            }
-        }
-
-        /// <summary>
-        /// The gold motes rising smoothly out of each gold card (the owner's word of 2026-12-21, "golden particles flying smoothly
-        /// out of the cards, as in the video"): drawn behind the cards with the beams, so they come out from behind a card's top
-        /// edge and fade as they reach the row above; one picture at the largest size, each mote scaled down from it.
-        /// </summary>
-        private static void Motes(IPainter p, BloomPassRegions r, float now)
-        {
-            p.Mark("ui.bloompass.fx");
-            for (int i = 0; i < r.Premium.Count; i++)
-            {
-                Box card = r.Premium[i];
-                if (card.Bottom < r.View.Top || card.Top - (card.Height * BloomPassLook.MoteRise) > r.View.Bottom)
-                {
-                    continue;
-                }
-
-                float side = card.Height * BloomPassLook.MoteSize;
-                for (int m = 0; m < BloomPassLook.Motes; m++)
-                {
-                    if (!(BloomPassLook.Mote(i + 1, m, now) is BloomPassMote mote))
-                    {
-                        continue;
-                    }
-
-                    float x = card.Left + (card.Width * mote.X), y = card.Top - (card.Height * mote.Y);
-                    p.PushAlpha(mote.Alpha);
-                    p.PushTransform(0f, 0f, mote.Scale, x, y);
-                    p.Picture(UiRaster.PassMoteKey, Box.FromCenter(x, y, side, side), (w, h) => UiRaster.PassMote(w, h));
-                    p.PopTransform();
-                    p.PopAlpha();
-                }
-            }
-        }
-
         /// <summary>The divider at <paramref name="y"/>: the gold line grown to <paramref name="growth"/> and the padlock disc at <paramref name="disc"/> of its size.</summary>
         private static void Divider(IPainter p, BloomPassRegions r, float y, float growth, float disc, float alpha)
         {
-            p.Mark("ui.bloompass.divider");
-            float k = r.K;
             (Box line, Box discBox) = BloomPassLook.Divider(r, y, growth);
-            p.PushAlpha(alpha);
-            if (line.Width > line.Height)
-            {
-                float rim = 2.5f * k;
-                p.FillRound(line.Offset(0f, 3f * k), line.Height / 2f, C.GardenShadow.WithAlpha(0.3f));
-                p.FillRound(line.Inset(-rim), (line.Height / 2f) + rim, C.BloomPassDiscRim);
-                p.FillRoundGradient(line, line.Height / 2f, C.BloomPassGlow, C.BloomPassLine);
-            }
-
-            if (disc > 0.01f)
-            {
-                Box d = discBox.Scale(disc, disc);
-                float rim = d.Width * 0.08f;
-                p.FillCircle(d.CenterX, d.CenterY + (3f * k * disc), d.Width / 2f, C.GardenShadow.WithAlpha(0.35f));
-                p.FillCircle(d.CenterX, d.CenterY, d.Width / 2f, C.BloomPassDiscRim);
-                Box face = d.Inset(rim);
-                p.FillRoundGradient(face, face.Width / 2f, C.BloomPassGlow, C.BloomPassLine);
-                p.Shape("ui.lock", face.Scale(0.62f, 0.62f).Offset(0f, -face.Height * 0.02f), C.BloomPassDiscRim);
-            }
-
-            p.PopAlpha();
+            RewardCards.Divider(p, line, discBox, r.K, disc, alpha);
         }
 
         /// <summary>
@@ -756,29 +669,6 @@ namespace Bloomlings.Playtest.Design
             Kit.PrimaryButton(p, r.Unlock, BloomPassPlan.PriceText, live ? () => Buy(app) : (Action?)null);
         }
 
-        /// <summary>
-        /// A gold card's shimmer at <paramref name="at"/> (0 to 1, negative between sweeps): a soft gold band with a white core,
-        /// slanted, sweeping from the card's left to its right, clipped to the card and fading in and out.
-        /// </summary>
-        private static void Shimmer(IPainter p, Box card, float at)
-        {
-            if (at < 0f)
-            {
-                return;
-            }
-
-            p.Mark("ui.bloompass.fx");
-            float h = card.Height;
-            float x = card.Left - h + ((card.Width + (2f * h)) * at);
-            float alpha = (float)Math.Sin(Math.PI * at);
-            p.PushClipRound(card.Inset(h * 0.05f), h * 0.18f);
-            p.PushRotate(22f, x, card.CenterY);
-            p.FillRect(Box.FromCenter(x, card.CenterY, h * 0.42f, h * 2.4f), C.OfferLogoGoldTop.WithAlpha(0.35f * alpha));
-            p.FillRect(Box.FromCenter(x, card.CenterY, h * 0.14f, h * 2.4f), Rgba.White.WithAlpha(0.55f * alpha));
-            p.PopTransform();
-            p.PopClip();
-        }
-
         /// <summary>The crown and "Premium" centred in <paramref name="label"/>.</summary>
         private static void PremiumLabel(IPainter p, Box label, TextLook letters)
         {
@@ -850,25 +740,10 @@ namespace Bloomlings.Playtest.Design
                 p.FillRound(box.Inset(-glow), box.Height * 0.2f + glow, C.BloomPassGlow.WithAlpha(0.45f + (0.25f * (breath - 1f) / 0.04f)));
             }
 
-            string picture = track == BloomPassTrack.Free ? s_freeCard : s_premiumCard;
-            if (p.HasSprite(picture))
-            {
-                Kit.SlicedSprite(p, picture, box, BloomPassLook.CardSliceX, BloomPassLook.CardSliceY, BloomPassLook.CardBorderShare);
-            }
-            else
-            {
-                Kit.RaisedRow(p, box, box.Height * 0.2f, track == BloomPassTrack.Premium ? GardenLook.Orange : null);
-            }
-
-            if (track == BloomPassTrack.Premium)
-            {
-                Shimmer(p, box, BloomPassLook.Shimmer(now, tier));
-            }
-
+            RewardCards.Face(p, box, track == BloomPassTrack.Free ? s_freeCard : RewardCards.Gold, track == BloomPassTrack.Premium, BloomPassLook.Shimmer(now, tier));
             bool counted = reward.Kind == BloomPassRewardKind.Coins || reward.Kind == BloomPassRewardKind.Booster || reward.Kind == BloomPassRewardKind.Unlimited;
             BloomPassCardParts parts = BloomPassLook.Card(box, counted);
             Reward(p, reward, parts.Icon);
-            TextLook letters = NavigationSkin.TitleLetters;
             if (counted && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
                 // Coins "+N", boosters "×N" (the owner's word of 2026-12-21).
@@ -879,7 +754,7 @@ namespace Bloomlings.Playtest.Design
                     _ => PlaytestText.F("offer.times", NumberText.Group(reward.Amount)),
                 };
                 Box count = claimable ? Box.FromCenter(parts.Icon.Right, parts.Icon.Bottom - (parts.Icon.Height * 0.12f), parts.Icon.Width * 0.9f, parts.Count.Height * 0.8f) : parts.Count;
-                p.Text(amount, count.CenterX, count.CenterY, OfferLook.CountType, letters.FillTop, count.Width, count.Height * 0.86f / p.U(OfferLook.CountType.Size), letters);
+                RewardCards.Count(p, amount, count);
             }
 
             // While the opening plays a Claim's tap only skips it to its end (the next tap claims).
@@ -901,7 +776,7 @@ namespace Bloomlings.Playtest.Design
                 float lockScale = g.Premium ? BloomPassLook.PadlockScale(now - s.UnlockAt) : 1f;
                 if (lockScale > 0.01f)
                 {
-                    Padlock(p, parts.Padlock.Scale(lockScale * BloomPassLook.PadlockScaleUp, lockScale * BloomPassLook.PadlockScaleUp));
+                    RewardCards.Padlock(p, parts.Padlock.Scale(lockScale * BloomPassLook.PadlockScaleUp, lockScale * BloomPassLook.PadlockScaleUp));
                 }
             }
         }
@@ -912,15 +787,14 @@ namespace Bloomlings.Playtest.Design
             switch (reward.Kind)
             {
                 case BloomPassRewardKind.Coins:
-                    Coins(p, box, reward.Amount);
+                    RewardCards.Coins(p, box, reward.Amount);
                     break;
                 case BloomPassRewardKind.Booster:
                     Kit.BoosterIcon(p, reward.Booster ?? BloomPassPlan.Return, box.Scale(0.92f, 0.92f));
                     break;
                 case BloomPassRewardKind.Unlimited:
                     Kit.BoosterIcon(p, reward.Booster ?? BloomPassPlan.Return, box.Scale(0.92f, 0.92f));
-                    float w = box.Width * 0.42f;
-                    p.Picture("ui.offer.stopwatch", Box.FromCenter(box.Right - (w * 0.3f), box.Top + (w * 0.4f), w, w), (pw, ph) => UiRaster.Stopwatch(Math.Max(pw, ph), C.MedalGold, C.CreamFace, C.InkBrown));
+                    RewardCards.Stopwatch(p, box);
                     break;
                 case BloomPassRewardKind.Gift:
                     if (!Kit.OwnerPicture(p, s_gift, box))
@@ -943,61 +817,12 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The coins: the owner's coin heap that fits the amount, or the coin while it is missing.</summary>
-        private static void Coins(IPainter p, Box box, int coins)
-        {
-            p.Mark("ui.offer.lead");
-            string heap = ShopBodyDesign.CoinPack(OfferStyleLook.CoinPicture(coins));
-            if (p.SpriteSize(heap) is (int Width, int Height) size)
-            {
-                float scale = Math.Min(box.Width / size.Width, box.Height / size.Height);
-                p.Sprite(heap, Box.FromCenter(box.CenterX, box.CenterY, size.Width * scale, size.Height * scale));
-                return;
-            }
-
-            Kit.Petal(p, box.Scale(0.85f, 0.85f));
-        }
-
-        /// <summary>The album's gold padlock fitted in <paramref name="box"/>; the drawn one while it is missing.</summary>
-        private static void Padlock(IPainter p, Box box)
-        {
-            p.Mark("ui.album.padlock");
-            string picture = PainterBase.AlbumPrefix + AlbumNotebook.PadlockPicture;
-            if (p.SpriteSize(picture) is (int Width, int Height) size)
-            {
-                p.Sprite(picture, AlbumLook.Fit(box, size.Width, size.Height));
-            }
-            else
-            {
-                p.Shape("ui.lock", box, C.MedalGold);
-            }
-        }
-
-        /// <summary>A tier's node: Bloom Rewards' chip of its state with the tier's number (white in the dark outline, brown on the cream one).</summary>
+        /// <summary>A tier's node: Bloom Rewards' chip of its state with the tier's number.</summary>
         private static void Node(IPainter p, Box node, int tier, BloomPassRowState state, bool label = true)
         {
             p.Mark("ui.bloompass.node");
-            string picture = s_chips[(int)state];
-            float circle = node.Width * BloomPassLook.ChipCircleShare;
-            if (p.HasSprite(picture))
-            {
-                p.Sprite(picture, node);
-            }
-            else
-            {
-                p.FillCircle(node.CenterX, node.CenterY, circle / 2f, state == BloomPassRowState.Later ? C.CreamFace : state == BloomPassRowState.Current ? C.MedalGold : C.BloomRewardsTrack);
-            }
-
-            if (!label)
-            {
-                return;
-            }
-
-            p.Mark("font.shop");
             string text = tier.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            TextLook look = state == BloomPassRowState.Later ? TextLook.Plain(C.InkBrown) : NavigationSkin.TitleLetters;
-            float height = circle * (text.Length > 1 ? 0.4f : 0.46f);
-            p.Text(text, node.CenterX, node.CenterY, NavigationSkin.Balance, look.FillTop, circle * 0.78f, height / p.U(NavigationSkin.Balance.Size), look);
+            RewardCards.Node(p, node, text, (BloomRowState)(int)state, text.Length > 1 ? 0.4f : 0.46f, label);
         }
 
         /// <summary>The page's explainer (its (i)): the bar, the tier being earned's free card, and the Unlock pill while premium is locked.</summary>

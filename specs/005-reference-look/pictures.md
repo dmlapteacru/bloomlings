@@ -498,14 +498,19 @@ out, the playtest's `BloomRewardsCard` draws it). The originals and the mockup s
 `python3 -I tools/bloom-rewards/prepare_bloomrewards.py` copies them (record `client/Assets/Bloomlings/Art/Decor/SOURCE.md`,
 notices `client/THIRD_PARTY_NOTICES.md`). The mockup's own title plank, (i), close, fire "×2", gift, clock and reward icons are
 not taken: the game's wooden sign, blue (i), red round close, Home's bar with its end pictures, cream pill, coin heaps, boosters,
-check and the album's padlock are used. A missing picture is drawn.
+check and the album's padlock are used. A missing picture is drawn. Since the owner's word of 2026-12-21 ("bring the popups that a
+progress bar with rewards opens to the pass' format: the cream popup, the same cards") the cards are the pass' in the well's colour,
+his gold card (`Reward_Active.png`) and green well (`Track_Green.png`) recoloured by `tools/bloom-pass/recolour_cards.py`, and the
+mini-games' stages popup uses them too: leaf for Slingshot+ and Sprig's Garden, berry (the pass' crimson card) for Bloom's Nectar
+and Ladybug Match, dew for Droplet Drop. His three reward cards stay in `tools/bloom-rewards/source/`.
 
 | # | File | Size | What | Slot |
 |---|---|---|---|---|
 | T1 | `bloomrewards-card.png` | 966 × 1452 | his cream card, stretched by its middle | `ui.bloomrewards.card` |
 | T2 | `bloomrewards-well.jpg` | 1122 × 1402, JPEG | his green well with faint leaves, covering the well's box | `ui.bloomrewards.well` |
 | T3 | `bloomrewards-chip-claimed.png`, `-active.png`, `-locked.png` | 624 × 480 each | the nodes: granted, the next (with leaves), ahead | `ui.bloomrewards.node` |
-| T4 | `bloomrewards-reward-claimed.png`, `-active.png`, `-locked.png` | 1120 × 368 each | the cards: granted, the next (gold with rays), ahead | `ui.bloomrewards.row` |
+| T4 | `bloomrewards-card-leaf.png`, `bloomrewards-card-dew.png` | 1120 × 368 each | the cards on the green and the blue well (gold and berry: the pass' `bloompass-card-premium.png`, `-free.png`) | `ui.bloomrewards.row` |
+| T5 | `bloomrewards-well-berry.jpg`, `bloomrewards-well-dew.jpg` | 1122 × 1402, JPEG | his well in berry red and dew blue | `ui.bloomrewards.well` |
 
 ## U. Bloom Pass (the owner's pictures of 2026-12-20)
 

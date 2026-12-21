@@ -381,8 +381,9 @@ namespace Bloomlings.Client.UI.Design
         }
 
         // Bloom Rewards, the popup of Home's progress bar (the owner's BloomRewards_Sprites.zip, mockup and cream card of
-        // 2026-12-19, tools/bloom-rewards/prepare_bloomrewards.py): his nodes and cards as they came, his well as a JPEG, his card
-        // cleaned of specks.
+        // 2026-12-19, tools/bloom-rewards/prepare_bloomrewards.py): his nodes as they came, his well as a JPEG, his card cleaned of
+        // specks; the rows' cards are the Bloom Pass' since his word of 2026-12-21, tone on tone with their wells
+        // (tools/bloom-pass/recolour_cards.py).
 
         /// <summary>The prefix of every Bloom Rewards picture.</summary>
         public const string BloomRewardsPrefix = "bloomrewards-";
@@ -405,8 +406,21 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>His node of a row's state (624 × 480, the circle in the middle; the next one's with leaves): <c>bloomrewards-chip-active</c> …</summary>
         public static string BloomRewardsChip(BloomRowState state) => BloomRewardsPrefix + "chip-" + BloomState(state);
 
-        /// <summary>His card of a row's state (1120 × 368; the next one's gold with rays): <c>bloomrewards-reward-active</c> …</summary>
-        public static string BloomRewardsReward(BloomRowState state) => BloomRewardsPrefix + "reward-" + BloomState(state);
+        /// <summary>A reward popup's card in its theme's colour (1120 × 368; the pass' crimson one for <see cref="RewardTheme.Berry"/>).</summary>
+        public static string RewardCard(RewardTheme theme) => theme switch
+        {
+            RewardTheme.Berry => BloomPassFreeCard,
+            RewardTheme.Dew => BloomRewardsPrefix + "card-dew",
+            _ => BloomRewardsPrefix + "card-leaf",
+        };
+
+        /// <summary>A reward popup's well with faint leaves in its theme's colour (1122 × 1402, an opaque JPEG, named with its extension).</summary>
+        public static string RewardWell(RewardTheme theme) => theme switch
+        {
+            RewardTheme.Berry => BloomRewardsPrefix + "well-berry.jpg",
+            RewardTheme.Dew => BloomRewardsPrefix + "well-dew.jpg",
+            _ => BloomRewardsWellFile,
+        };
 
         // The Bloom Pass (the owner's mockup "Bloom Pass · Sweet Hearts" and his four pictures of 2026-12-20,
         // tools/bloom-pass/prepare_bloompass.py): his logo and ticket cleaned of specks, his header scene and hearts well as JPEGs.
@@ -527,9 +541,9 @@ namespace Bloomlings.Client.UI.Design
 
             string rest = picture.Substring(BloomRewardsPrefix.Length);
             return rest == "card" ? "ui.bloomrewards.card"
-                : rest == "well" || rest == "well.jpg" ? "ui.bloomrewards.well"
+                : rest.StartsWith("well", System.StringComparison.Ordinal) ? "ui.bloomrewards.well"
                 : rest.StartsWith("chip-", System.StringComparison.Ordinal) ? "ui.bloomrewards.node"
-                : rest.StartsWith("reward-", System.StringComparison.Ordinal) ? "ui.bloomrewards.row"
+                : rest.StartsWith("card-", System.StringComparison.Ordinal) ? "ui.bloomrewards.row"
                 : null;
         }
 

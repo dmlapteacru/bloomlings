@@ -27,33 +27,6 @@
     "sha256": "0da5b81a38e53cb36c76e1e77f7a9e733ea3a3ff7078300b05bf1e51fcf4d176"
   },
   {
-    "file": "bloomrewards-reward-active.png",
-    "source": "Reward_Active.png",
-    "how": "as sent",
-    "width": 1120,
-    "height": 368,
-    "sourceSha256": "a11a4d538a34337294e96921200448e5c4dc595df90677d65c3ef4228ce0f973",
-    "sha256": "a11a4d538a34337294e96921200448e5c4dc595df90677d65c3ef4228ce0f973"
-  },
-  {
-    "file": "bloomrewards-reward-claimed.png",
-    "source": "Reward_Claimed.png",
-    "how": "as sent",
-    "width": 1120,
-    "height": 368,
-    "sourceSha256": "ff5bbada1010d763a8a1cb46b6649f7b482f495494f8200f79305eb5c0b5d89d",
-    "sha256": "ff5bbada1010d763a8a1cb46b6649f7b482f495494f8200f79305eb5c0b5d89d"
-  },
-  {
-    "file": "bloomrewards-reward-locked.png",
-    "source": "Reward_Locked.png",
-    "how": "as sent",
-    "width": 1120,
-    "height": 368,
-    "sourceSha256": "6ff13f2429eae3f370846fc38a9aab3dc9bc9a231d870b413240763a2447382f",
-    "sha256": "6ff13f2429eae3f370846fc38a9aab3dc9bc9a231d870b413240763a2447382f"
-  },
-  {
     "file": "bloomrewards-well.jpg",
     "source": "Track_Green.png",
     "how": "JPEG 90 at its size",

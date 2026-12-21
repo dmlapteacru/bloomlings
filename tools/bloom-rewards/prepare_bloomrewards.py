@@ -2,8 +2,9 @@
 "Home has a progress bar; implement its opening, like the mockup; the buttons and some things from our game; the title").
 
 His sprites go into the game as they came (Decor/bloomrewards-*.png): the three track nodes (Chip_Active with its leaves,
-Chip_Claimed, Chip_Locked; one 624 x 480 canvas each, so their circles line up) and the three reward cards (Reward_Active with
-its rays, Reward_Claimed, Reward_Locked; 1120 x 368). His opaque green well (Track_Green.png, 1122 x 1402) becomes an opaque
+Chip_Claimed, Chip_Locked; one 624 x 480 canvas each, so their circles line up). His three reward cards (Reward_Active with its
+rays, Reward_Claimed, Reward_Locked; 1120 x 368) stay in source/ since his word of 2026-12-21: the cards are the Bloom Pass'
+(tools/bloom-pass/recolour_cards.py makes them from Reward_Active). His opaque green well (Track_Green.png, 1122 x 1402) becomes an opaque
 JPEG like the other backgrounds. His cream card (sent as a picture in the chat, 1024 x 1536 WebP) is cleaned of its near-clear
 specks (alpha under 8 made clear) and cut to its box. His mockup and the originals stay in source/.
 
@@ -23,9 +24,6 @@ AS_SENT = {
     'Chip_Active.png': 'bloomrewards-chip-active.png',
     'Chip_Claimed.png': 'bloomrewards-chip-claimed.png',
     'Chip_Locked.png': 'bloomrewards-chip-locked.png',
-    'Reward_Active.png': 'bloomrewards-reward-active.png',
-    'Reward_Claimed.png': 'bloomrewards-reward-claimed.png',
-    'Reward_Locked.png': 'bloomrewards-reward-locked.png',
 }
 
 
