@@ -386,16 +386,17 @@ namespace Bloomlings.Client.UI.Design
                     return (k - 1f) * Math.Min(s.Hx, Math.Min(s.Hy, s.Hz));
                 }
 
-                case PhysicsPartShape.Cylinder:
-                case PhysicsPartShape.Frustum:
+                default:
                 {
+                    // Every body round about its own axis (a cylinder, a frustum, one turned by an outline): its foot to its width.
                     float t = Math.Max(0f, Math.Min(1f, (b + s.Hy) / (2f * s.Hy)));
                     float r = MathF.Sqrt((a * a) + (c * c)) - (s.Hx * (s.Foot + ((1f - s.Foot) * t))), h = Math.Abs(b) - s.Hy;
                     float ro = Math.Max(r, 0f), ho = Math.Max(h, 0f);
                     return MathF.Sqrt((ro * ro) + (ho * ho)) + Math.Min(Math.Max(r, h), 0f);
                 }
 
-                default:
+                case PhysicsPartShape.Box:
+                case PhysicsPartShape.Roof:
                 {
                     float wide = s.Shape == PhysicsPartShape.Roof ? s.Hx * Math.Max(0f, Math.Min(1f, 0.5f - (0.5f * b / s.Hy))) : s.Hx;
                     float qa = Math.Abs(a) - wide, qb = Math.Abs(b) - s.Hy, qc = Math.Abs(c) - s.Hz;
