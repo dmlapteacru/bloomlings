@@ -163,7 +163,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The video's frame due <paramref name="videoTime"/> seconds in, covering the screen (its aspect is the scene's): the last
+        /// The video's frame due <paramref name="videoTime"/> seconds in, at the screen's width between black bars (<see cref="Fitted"/>): the last
         /// one drawn while it decodes (the still with the heroes until the first one is ready), the next ones asked for ahead
         /// without holding the page; the still when the video is missing.
         /// </summary>
@@ -174,7 +174,7 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (!VideoReady(p, s))
             {
-                Cover(p, r, e.Still);
+                Fitted(p, r, e, e.Still);
                 return;
             }
 
@@ -184,7 +184,7 @@ namespace Bloomlings.Playtest.Design
                 if (s.ShownFrame < 0)
                 {
                     s.Waiting(now);
-                    Cover(p, r, e.Still);
+                    Fitted(p, r, e, e.Still);
                     Ahead(p, e, frame - 1);
                     return;
                 }
@@ -193,8 +193,22 @@ namespace Bloomlings.Playtest.Design
             }
 
             s.Shown(frame, now);
-            Cover(p, r, e.FramePicture(frame));
+            Fitted(p, r, e, e.FramePicture(frame));
             Ahead(p, e, frame);
+        }
+
+        /// <summary>
+        /// The frame <paramref name="sharp"/> as a cutscene (the owner's word of 2026-12-21: "darken the top and bottom fully, like the
+        /// cutscenes in games with black bars"): whole at the screen's width, never enlarged past it nor cut
+        /// (<see cref="MakeoverFinaleLook.Fit"/>), on black, so a 9:16 video on a taller phone has a black bar above and under it.
+        /// </summary>
+        private static void Fitted(IPainter p, MakeoverRegions r, MakeoverEvent e, string sharp)
+        {
+            if (p.SpriteSize(sharp) is (int Width, int Height) size && size.Width > 0)
+            {
+                p.FillRect(r.Screen, e.Colors.FinaleBlack);
+                p.Sprite(sharp, MakeoverFinaleLook.Fit(r.Screen, size.Width, size.Height));
+            }
         }
 
         /// <summary>Whether a picture is decoded, asked for without holding the page when it is not.</summary>
@@ -292,11 +306,11 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (s.Ended && VideoReady(p, s) && Ready(p, e.FramePicture(e.Video.Frames - 1)))
             {
-                Cover(p, r, e.FramePicture(e.Video.Frames - 1));
+                Fitted(p, r, e, e.FramePicture(e.Video.Frames - 1));
             }
             else
             {
-                Cover(p, r, e.Still);
+                Fitted(p, r, e, e.Still);
             }
 
             float blur = MakeoverFinaleLook.Blur(c);

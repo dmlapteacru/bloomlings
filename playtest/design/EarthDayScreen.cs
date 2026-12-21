@@ -61,10 +61,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Three hands at most (the owner's word of 2026-12-21: "too many to choose from, limit it to 3–4").</summary>
         public override int MaxHands => 3;
 
-        /// <summary>The footer with the red back, the time, (i) and the magnifier, and a solid header (the owner's word of 2026-12-21).</summary>
+        /// <summary>
+        /// The footer with the red back, the time, (i) and the magnifier (the owner's word of 2026-12-21); no band over the header since
+        /// the owner's taller parks of that day ("didn't the green header have to go once the pictures got taller?"): the bar and the
+        /// shovels stand on the park's sky.
+        /// </summary>
         public override bool HasFooter => true;
-
-        public override bool HeaderBand => true;
 
         /// <summary>The owner's sketch of the park done (the magnifier's, and the first entry's once).</summary>
         public override string? SketchPicture => EarthDayScreen.SketchPicture;
@@ -279,7 +281,7 @@ namespace Bloomlings.Playtest.Design
 
             // The park's light round the scene (the one showing; the new one fading over it while it appears).
             (int under, int over, float fade) = Park(built, bought, since, appearing);
-            if (r.Scene.Top > r.Header.Bottom + 0.5f)
+            if (r.Scene.Top > r.Screen.Top + 0.5f)
             {
                 var band = new Box(r.Scene.Left, r.Screen.Top, r.Scene.Right, r.Scene.Top + 1f);
                 Around(p, LayerPictures[under], band, null);

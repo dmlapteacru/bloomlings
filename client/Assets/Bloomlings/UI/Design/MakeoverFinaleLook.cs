@@ -324,5 +324,16 @@ namespace Bloomlings.Client.UI.Design
             float k = Math.Max(screen.Width / Math.Max(1, width), screen.Height / Math.Max(1, height));
             return Box.FromCenter(screen.CenterX, screen.CenterY, width * k, height * k);
         }
+
+        /// <summary>
+        /// The video's box, as a cutscene (the owner's words of 2026-12-21: "full width without zooming", then "darken the top and
+        /// bottom fully, like the cutscenes in games with black bars"): the whole frame in the screen about its middle, as wide as
+        /// the screen on a phone, never cut; a 9:16 video on a taller phone leaves a black bar above and under it.
+        /// </summary>
+        public static Box Fit(Box screen, int width, int height)
+        {
+            float k = Math.Min(screen.Width / Math.Max(1, width), screen.Height / Math.Max(1, height));
+            return Box.FromCenter(screen.CenterX, screen.CenterY, width * k, height * k);
+        }
     }
 }
