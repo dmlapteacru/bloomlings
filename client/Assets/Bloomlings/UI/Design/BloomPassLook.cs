@@ -144,7 +144,7 @@ namespace Bloomlings.Client.UI.Design
             UnlockY = 104f, UnlockWidth = 390f, UnlockHeight = 82f, HeadHeight = 162f;
 
         /// <summary>The rows: the cards' x, width and height, the pitch, the gaps over the first and under the last.</summary>
-        public const float FreeLeft = 40f, PremiumLeft = 523f, CardWidth = 372f, CardHeight = 196f, RowPitch = 218f, RowHead = 14f, RowFoot = 20f;
+        public const float FreeLeft = 40f, PremiumLeft = 523f, CardWidth = 372f, CardHeight = 216f, RowPitch = 260f, RowHead = 14f, RowFoot = 20f;
 
         /// <summary>The track's x (the page's middle) and width, the nodes' size (Bloom Rewards' chip canvas) and the one being earned's scale.</summary>
         public const float TrackX = Units / 2f, TrackWidth = 12f, NodeWidth = 118f, NodeHeight = 91f, CurrentNodeScale = 1.2f, ChipCircleShare = 0.73f;
@@ -192,6 +192,25 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A claim's flight (s): the reward's copy jumping up out of the card with little stars and fading above it.</summary>
         public const float ClaimFlySeconds = 0.75f;
+
+        /// <summary>
+        /// The gold cards' shimmer (the owner's word of 2026-12-21 with the reference pass's recording, "a light golden animation on
+        /// the cards"): every <see cref="ShimmerLoop"/> s a light band sweeps across each gold card in <see cref="ShimmerSeconds"/>,
+        /// each tier <see cref="ShimmerStagger"/> s after the one above, so it ripples down the column.
+        /// </summary>
+        public const float ShimmerLoop = 3.4f, ShimmerSeconds = 0.85f, ShimmerStagger = 0.18f;
+
+        /// <summary>Where tier <paramref name="tier"/>'s shimmer is at <paramref name="t"/> (0 to 1 across the card), or -1 between sweeps.</summary>
+        public static float Shimmer(float t, int tier)
+        {
+            float u = (t - (tier * ShimmerStagger)) % ShimmerLoop;
+            if (u < 0f)
+            {
+                u += ShimmerLoop;
+            }
+
+            return u >= ShimmerSeconds ? -1f : u / ShimmerSeconds;
+        }
 
         /// <summary>How high the copy rises (a share of the card's height) and how much it grows.</summary>
         public const float ClaimFlyRise = 0.95f, ClaimFlyGrow = 0.25f;

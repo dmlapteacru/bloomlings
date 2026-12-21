@@ -174,6 +174,13 @@ namespace Bloomlings.Client.Tests
             Assert.That(BloomPassLook.State(9, 8, 20), Is.EqualTo(BloomPassRowState.Current));
             Assert.That(BloomPassLook.State(10, 8, 20), Is.EqualTo(BloomPassRowState.Later));
 
+            // The gold cards' shimmer sweeps across each card in turn down the column, then rests until the next loop.
+            Assert.That(BloomPassLook.Shimmer(0f, 0), Is.EqualTo(0f));
+            Assert.That(BloomPassLook.Shimmer(BloomPassLook.ShimmerSeconds * 0.5f, 0), Is.EqualTo(0.5f).Within(1e-4f));
+            Assert.That(BloomPassLook.Shimmer(BloomPassLook.ShimmerSeconds + 0.01f, 0), Is.EqualTo(-1f));
+            Assert.That(BloomPassLook.Shimmer(BloomPassLook.ShimmerStagger, 1), Is.EqualTo(0f).Within(1e-4f), "the next tier a little later");
+            Assert.That(BloomPassLook.Shimmer(BloomPassLook.ShimmerLoop + 0.1f, 0), Is.EqualTo(BloomPassLook.Shimmer(0.1f, 0)).Within(1e-4f), "a loop");
+
             // A claim's copy leaps up, grows a little and fades out above the card; its stars twinkle out with it.
             Assert.That(BloomPassLook.ClaimFly(-0.01f), Is.Null);
             Assert.That(BloomPassLook.ClaimFly(BloomPassLook.ClaimFlySeconds), Is.Null);
@@ -328,6 +335,8 @@ namespace Bloomlings.Client.Tests
                 (OwnerPictures.BloomPassBubble, OwnerPictures.BloomPassBubble + ".png"),
                 (OwnerPictures.BloomPassHeaderFile, OwnerPictures.BloomPassHeaderFile),
                 (OwnerPictures.BloomPassWellFile, OwnerPictures.BloomPassWellFile),
+                (OwnerPictures.BloomPassFreeCard, OwnerPictures.BloomPassFreeCard + ".png"),
+                (OwnerPictures.BloomPassPremiumCard, OwnerPictures.BloomPassPremiumCard + ".png"),
             };
             foreach ((string picture, string file) in pictures)
             {

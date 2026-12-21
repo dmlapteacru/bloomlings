@@ -423,6 +423,12 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>His golden ticket with the winged heart (640 × 415): the Home bubble's picture.</summary>
         public const string BloomPassBubble = "bubble-bloompass";
 
+        /// <summary>
+        /// Bloom Rewards' gold card recoloured (the owner's word of 2026-12-21, "can the Free cards be red? and the gold ones more
+        /// golden", then "less orange"; tools/bloom-pass/recolour_cards.py): the free row's crimson card and the premium row's gold one.
+        /// </summary>
+        public const string BloomPassFreeCard = "bloompass-card-free", BloomPassPremiumCard = "bloompass-card-premium";
+
         // The lives (the owner's two hearts of 2026-12-20, tools/lives/prepare_lives.py): cleaned of specks, 512 px at most.
 
         /// <summary>His whole red heart: a life (Home's lives pill).</summary>
@@ -866,6 +872,7 @@ namespace Bloomlings.Client.UI.Design
             BloomPassHeader or BloomPassHeaderFile => "ui.bloompass.header",
             BloomPassWell or BloomPassWellFile => "ui.bloompass.well",
             BloomPassBubble => "ui.home.bubble.bloompass",
+            BloomPassFreeCard or BloomPassPremiumCard => "ui.bloompass.card",
             FlowerPopBubble => "ui.home.bubble.flowerpop",
             _ when FlowerPopSlot(picture) is string slot => slot,
             EarthDayMorning or EarthDayDay or EarthDaySunset => "ui.minigame.earthday.ground",

@@ -324,7 +324,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   frames 460–466. The owner's buttons of 2026-12-14 ("change the buttons", `tools/navigation/buttons_2026_12_14.py`): back and Settings
   are blue rounded squares (`Navigation/control-back-v4.png`, `control-settings-v4.png`), the Coins' plus a green round
   one (`plus-v3.png`), the check badge a green round check (`Decor/check-round.png`, `OwnerPictures.CheckRound`, slot
-  `ui.check.round`; the glossy ball stays the stand-in); since the owner's word of 2026-12-16 ("pause, restart, the popup's
+  `ui.check.round`; the glossy ball stays the stand-in; since the owner's word of 2026-12-21, "put this check on the claimed rewards,
+  change it everywhere", his glossy green check on its own, no disc, `tools/navigation/check_2026_12_21.py`, drawn by `Kit.CheckBadge`
+  on every claimed reward); since the owner's word of 2026-12-16 ("pause, restart, the popup's
   settings and fast forward are still the old ones; apply the new buttons") the level's Pause, fast forward (blue off, green
   on, "2x" drawn by the game) and the pause card's Restart, Settings and Home (no cream tray, each its button over its name,
   `PopupDesign.ControlIcon`, Unity's `UiKit.ControlCell`) are in that look too, Restart also the Leaderboard's Refresh
@@ -1197,7 +1199,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   (Claims take taps only once it is done), its end, a skip or closing the page writes the hearts as seen, and a tap on the bar's heart
   plays its ten in; a claim's copy of the reward leaps up out of its card with little stars and fades above it (`ClaimFly`, 0.75 s), the
   check popping in, the credit unchanged; the same day's next words: each reward's icon 15 % larger with its count right under it,
-  touching it (`BloomPassLook.Card`), and a drag over the rows moves them with the finger (it ran the other way). Pictures by `tools/bloom-pass/prepare_bloompass.py` (originals and the mockup in
+  touching it (`BloomPassLook.Card`), and a drag over the rows moves them with the finger (it ran the other way); then the coins'
+  count "+N", the boosters' "×N" (`bloompass.plus`) and the cards 10 % taller (`CardHeight` 216), the gap between the rows doubled (`RowPitch` 260); then, with a second recording
+  ("the Free cards red, the gold ones more golden", "less orange"; "after the purchase no Unlocked, just Premium"; "a light golden
+  animation on the cards"), Bloom Rewards' gold card recoloured by `tools/bloom-pass/recolour_cards.py` into a crimson free card and a
+  yellower gold premium card (`Decor/bloompass-card-free.png`, `bloompass-card-premium.png`), "Premium" with the crown alone, larger, in
+  the price's place once bought, and a light band sweeping across each gold card every 3.4 s, rippling down the column (`BloomPassLook.Shimmer`). Pictures by `tools/bloom-pass/prepare_bloompass.py` (originals and the mockup in
   `tools/bloom-pass/source/`); tokens `ui.bloompass.*`; preview frames 750–759 and 800–801 (758 a burst, 759 the divider growing, 800 a
   claim's leap, 801 a skip), `--pass-motion` writing the opening's and a claim's video frames. Unity is not ported.
 - Garden Race, a race of five for snails (the owner's GardenRace_Unity_Assets.zip of 2026-12-20: his README_RU.md with the layers,

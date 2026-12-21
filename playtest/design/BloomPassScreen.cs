@@ -275,9 +275,9 @@ namespace Bloomlings.Playtest.Design
 
         public static readonly string Ticket = PainterBase.DecorPrefix + OwnerPictures.BloomPassBubble;
 
-        private static readonly string s_freeCard = PainterBase.DecorPrefix + OwnerPictures.BloomRewardsReward(BloomRowState.Later);
+        private static readonly string s_freeCard = PainterBase.DecorPrefix + OwnerPictures.BloomPassFreeCard;
 
-        private static readonly string s_premiumCard = PainterBase.DecorPrefix + OwnerPictures.BloomRewardsReward(BloomRowState.Current);
+        private static readonly string s_premiumCard = PainterBase.DecorPrefix + OwnerPictures.BloomPassPremiumCard;
 
         private static readonly string[] s_chips = Array.ConvertAll(new[] { BloomRowState.Claimed, BloomRowState.Current, BloomRowState.Later }, st => PainterBase.DecorPrefix + OwnerPictures.BloomRewardsChip(st));
 
@@ -667,7 +667,10 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>"Free" on the cream pill, "Premium" with the crown, and the green price pill ("Unlocked" with the check once bought).</summary>
+        /// <summary>
+        /// "Free" on the cream pill, "Premium" with the crown over the green price pill; once bought "Premium" with the crown alone,
+        /// larger, in the price's place (the owner's word of 2026-12-21: "after the purchase do not show Unlocked, just Premium").
+        /// </summary>
         private static void Head(IPainter p, DesignApp app, BloomPassRegions r, bool live)
         {
             BloomPassSession s = app.Pass;
@@ -683,7 +686,45 @@ namespace Bloomlings.Playtest.Design
             p.Mark("font.shop");
             p.Text(PlaytestText.T("bloompass.free"), free.CenterX, free.CenterY, NavigationSkin.Balance, C.InkBrown, freeText.Width * 0.9f, free.Height * 0.5f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
 
-            Box label = r.PremiumLabel;
+            if (s.Game.Premium)
+            {
+                p.Mark("ui.bloompass.unlock");
+                Box place = r.Unlock;
+                PremiumLabel(p, new Box(place.Left, place.Top + (place.Height * 0.1f), place.Right, place.Bottom - (place.Height * 0.1f)), letters);
+                return;
+            }
+
+            PremiumLabel(p, r.PremiumLabel, letters);
+            p.Mark("ui.bloompass.unlock");
+            Kit.PrimaryButton(p, r.Unlock, BloomPassPlan.PriceText, live ? () => Buy(app) : (Action?)null);
+        }
+
+        /// <summary>
+        /// A gold card's shimmer at <paramref name="at"/> (0 to 1, negative between sweeps): a soft gold band with a white core,
+        /// slanted, sweeping from the card's left to its right, clipped to the card and fading in and out.
+        /// </summary>
+        private static void Shimmer(IPainter p, Box card, float at)
+        {
+            if (at < 0f)
+            {
+                return;
+            }
+
+            p.Mark("ui.bloompass.fx");
+            float h = card.Height;
+            float x = card.Left - h + ((card.Width + (2f * h)) * at);
+            float alpha = (float)Math.Sin(Math.PI * at);
+            p.PushClipRound(card.Inset(h * 0.05f), h * 0.18f);
+            p.PushRotate(22f, x, card.CenterY);
+            p.FillRect(Box.FromCenter(x, card.CenterY, h * 0.42f, h * 2.4f), C.OfferLogoGoldTop.WithAlpha(0.35f * alpha));
+            p.FillRect(Box.FromCenter(x, card.CenterY, h * 0.14f, h * 2.4f), Rgba.White.WithAlpha(0.55f * alpha));
+            p.PopTransform();
+            p.PopClip();
+        }
+
+        /// <summary>The crown and "Premium" centred in <paramref name="label"/>.</summary>
+        private static void PremiumLabel(IPainter p, Box label, TextLook letters)
+        {
             float crown = label.Height * 1.05f;
             string premium = PlaytestText.T("bloompass.premium");
             float scale = label.Height * 0.78f / p.U(NavigationSkin.Balance.Size);
@@ -691,29 +732,6 @@ namespace Bloomlings.Playtest.Design
             float left = label.CenterX - ((crown + width) / 2f);
             p.Shape("cosmetic.crown", Box.FromCenter(left + (crown / 2f), label.CenterY - (label.Height * 0.08f), crown, crown), C.MedalGold);
             p.Text(premium, left + crown + (width / 2f), label.CenterY, NavigationSkin.Balance, letters.FillTop, width, scale, letters);
-
-            p.Mark("ui.bloompass.unlock");
-            if (!s.Game.Premium)
-            {
-                Kit.PrimaryButton(p, r.Unlock, BloomPassPlan.PriceText, live ? () => Buy(app) : (Action?)null);
-                return;
-            }
-
-            Box pill = r.Unlock.Scale(0.86f, 0.86f);
-            Box content = Kit.HasSkin(p, SkinSlices.PillCream) ? Kit.Skin(p, SkinSlices.PillCream, pill) : pill;
-            if (!Kit.HasSkin(p, SkinSlices.PillCream))
-            {
-                Kit.RaisedRow(p, pill, pill.Height / 2f);
-            }
-
-            float check = pill.Height * 0.62f;
-            string unlocked = PlaytestText.T("bloompass.unlocked");
-            float textScale = pill.Height * 0.48f / p.U(NavigationSkin.Balance.Size);
-            float textWidth = Math.Min(content.Width - check, p.MeasureText(unlocked, NavigationSkin.Balance, textScale));
-            float x = pill.CenterX - ((check + textWidth + (pill.Height * 0.12f)) / 2f);
-            Kit.CheckBadge(p, x + (check / 2f), pill.CenterY, check);
-            p.Mark("font.shop");
-            p.Text(unlocked, x + check + (pill.Height * 0.12f) + (textWidth / 2f), pill.CenterY, NavigationSkin.Balance, C.InkBrown, textWidth, textScale, TextLook.Plain(C.InkBrown));
         }
 
         /// <summary>
@@ -785,13 +803,24 @@ namespace Bloomlings.Playtest.Design
                 Kit.RaisedRow(p, box, box.Height * 0.2f, track == BloomPassTrack.Premium ? GardenLook.Orange : null);
             }
 
+            if (track == BloomPassTrack.Premium)
+            {
+                Shimmer(p, box, BloomPassLook.Shimmer(now, tier));
+            }
+
             bool counted = reward.Kind == BloomPassRewardKind.Coins || reward.Kind == BloomPassRewardKind.Booster || reward.Kind == BloomPassRewardKind.Unlimited;
             BloomPassCardParts parts = BloomPassLook.Card(box, counted);
             Reward(p, reward, parts.Icon);
             TextLook letters = NavigationSkin.TitleLetters;
             if (counted && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
-                string amount = reward.Kind == BloomPassRewardKind.Unlimited ? PlaytestText.F("bloompass.minutes", reward.Amount) : PlaytestText.F("offer.times", NumberText.Group(reward.Amount));
+                // Coins "+N", boosters "×N" (the owner's word of 2026-12-21).
+                string amount = reward.Kind switch
+                {
+                    BloomPassRewardKind.Unlimited => PlaytestText.F("bloompass.minutes", reward.Amount),
+                    BloomPassRewardKind.Coins => PlaytestText.F("bloompass.plus", NumberText.Group(reward.Amount)),
+                    _ => PlaytestText.F("offer.times", NumberText.Group(reward.Amount)),
+                };
                 Box count = claimable ? Box.FromCenter(parts.Icon.Right, parts.Icon.Bottom - (parts.Icon.Height * 0.12f), parts.Icon.Width * 0.9f, parts.Count.Height * 0.8f) : parts.Count;
                 p.Text(amount, count.CenterX, count.CenterY, OfferLook.CountType, letters.FillTop, count.Width, count.Height * 0.86f / p.U(OfferLook.CountType.Size), letters);
             }

@@ -92,7 +92,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.bloompass.bar") && Shows(p, g.InTier + "/" + BloomPassPlan.PointsPerTier), "the hearts bar with " + g.InTier + "/10");
                 Expect(p.Slots.Contains("ui.bloompass.well") && p.Slots.Contains("ui.bloompass.card") && p.Slots.Contains("ui.bloompass.node"), "the well, the cards and the nodes");
                 Expect(Shows(p, PlaytestText.T("bloompass.free")) && Shows(p, PlaytestText.T("bloompass.premium")), "Free and Premium over the rows");
-                Expect(g.Premium ? Shows(p, PlaytestText.T("bloompass.unlocked")) : Shows(p, BloomPassPlan.PriceText), "the Unlock pill (Unlocked once bought)");
+                Expect(g.Premium ? !Shows(p, BloomPassPlan.PriceText) : Shows(p, BloomPassPlan.PriceText), "the price pill (just Premium once bought)");
                 Expect(p.Slots.Contains("ui.info.round"), "the game's blue (i)");
                 Expect(p.Slots.Contains("ui.close.round") || p.Slots.Contains("ui.close"), "the game's red round close");
                 BloomPassRegions r = BloomPassScreen.Regions(p, app);
@@ -109,7 +109,7 @@ namespace Bloomlings.Playtest.Preview
                     int tier = i + 1;
                     Expect(Shows(p, tier.ToString(System.Globalization.CultureInfo.InvariantCulture)), "tier " + tier + " on its node");
                     BloomPassReward free = BloomPassPlan.Tiers[i].Free;
-                    Expect(free.Kind != BloomPassRewardKind.Coins || Shows(p, PlaytestText.F("offer.times", NumberText.Group(free.Amount))), "tier " + tier + "'s free coins ×" + free.Amount);
+                    Expect(free.Kind != BloomPassRewardKind.Coins || Shows(p, PlaytestText.F("bloompass.plus", NumberText.Group(free.Amount))), "tier " + tier + "'s free coins +" + free.Amount);
                     padlock |= !g.Premium;
                     check |= g.IsClaimed(tier, BloomPassTrack.Free) || g.IsClaimed(tier, BloomPassTrack.Premium);
                 }
@@ -181,7 +181,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Pass.Game.Premium, "the premium pass unlocked by the tap");
                 Run(app, p, Math.Max(0f, (BloomPassLook.UnlockSeconds * 0.4f) - (app.Now - app.Pass.UnlockAt)));
                 Expect(p.Slots.Contains("ui.album.padlock"), "the padlocks springing open");
-                Expect(Shows(p, PlaytestText.T("bloompass.unlocked")), "Unlocked over the premium row");
+                Expect(Shows(p, PlaytestText.T("bloompass.premium")) && !Shows(p, BloomPassPlan.PriceText), "just Premium over the premium row");
             });
 
             yield return new Fixture(755, "bloompass-unlocked", "Premium unlocked a second ago with 30 hearts: the padlocks gone, the three reached tiers' free and premium cards glowing with Claim; tier 2's premium claimed (its two Returns credited)", (p, data) =>

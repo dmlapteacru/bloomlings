@@ -894,9 +894,9 @@ bloompass.bubble,Bloom Pass
 bloompass.title,Bloom Pass
 bloompass.free,Free
 bloompass.premium,Premium
-bloompass.unlocked,Unlocked
 bloompass.claim,Claim
 bloompass.minutes,{0}m
+bloompass.plus,+{0}
 bloompass.explain.bar,"Win levels to earn *hearts*|Every 10 hearts open a tier"
 bloompass.explain.free,"Claim the ^free reward^|of every tier you reach"
 bloompass.explain.premium,"Unlock *Premium*|for a second reward on every tier"
