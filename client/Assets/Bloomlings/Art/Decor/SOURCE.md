@@ -869,3 +869,13 @@ moving one particle the game draws: Morning Dew's dew drop and Spring Breeze's p
 loops of the same kind, cut the same way (`prepare.py --only`): `drop_earth_sprout_motion.mp4`
 `319d4d047de28a85eb4c1801daea8dcf2a6e0629b531c88d1b3c2cc621134401` (Drop in a straw hat holding a sprout) and
 `sprig_bouquet_motion.mp4` `5ef107b99d814caea1121b81fbad903a634d03439714eee99f36fb7927d65ce4` (Sprig with a bouquet).
+
+## Home's event bubbles: Easter and the summer (2026-12-21)
+
+The owner's word of 2026-12-21 («Добавить Пасху и лето»). Both cut by `tools/event-bubbles/prepare.py` from the owner's event
+scene packs of 2026-12-10 (the Scene Album's objects), standing in until the events have bubble pictures of their own.
+
+| File | What | Source | Size | SHA-256 |
+|---|---|---|---|---|
+| `bubble-easter.png` | the hen with the painted egg: Home's Egg Trail (Easter) bubble | `content/events/easter/scenes/easter-egg_trail_parade-hen.png` | 424 × 466 | `cf69d2c73058733be68943c3279416f1f28dd22b5a7e406f12aebe9774c0fadd` |
+| `bubble-summer-fest.png` | the festival tent without its side cloths and ropes: Home's Summer Fest bubble | `content/events/summer-fest/scenes/summer-fest-festival_meadow-tent.png` | 399 × 413 | `951f2f76851922b55c349f7cc9048d23787147b08261a961a79ed7fe5e5daae9` |

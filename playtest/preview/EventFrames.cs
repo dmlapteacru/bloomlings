@@ -15,7 +15,7 @@ namespace Bloomlings.Playtest.Preview
     /// Home's event bubbles (the owner, 2026-12-09 / 2026-12-10; frames 310–315): Home with a bubble a pack in a row across
     /// the sky, each opening its pack's first level; each pack's first level as it opens (‹ › round
     /// "Title N / M", back to Home in Pause's place) in its picture's own colours; and a level a few taps in, counting no
-    /// progress. The packs are <c>content/experiments/events.json</c>'s (its README); without them the frames are skipped.
+    /// progress. The packs are <c>content/events/events.json</c>'s (its README: Easter and the summer since the owner's word of 2026-12-21); without them the frames are skipped.
     /// </summary>
     public static partial class Fixtures
     {
@@ -27,7 +27,7 @@ namespace Bloomlings.Playtest.Preview
                 return File.Exists(file) ? File.ReadAllBytes(file) : null;
             });
 
-            string folder = Path.Combine(root, "content", "experiments");
+            string folder = Path.Combine(root, "content", "events");
             IReadOnlyList<EventPack> packs = EventPack.Read(path =>
             {
                 string file = Path.Combine(folder, path);
@@ -38,11 +38,19 @@ namespace Bloomlings.Playtest.Preview
                 yield break;
             }
 
+            // Heart Week's set too, so Home shows the bubbles of the APK.
+            string season = Path.Combine(folder, "valentine");
+            EventPack? heartWeek = EventPack.ReadSet("heartweek", "heartweek.title", path =>
+            {
+                string file = Path.Combine(season, path == "palette.json" ? "game/palette.json" : path);
+                return File.Exists(file) ? File.ReadAllBytes(file) : null;
+            });
+
             DesignApp Open(string data)
             {
                 var empty = new ContentSet(0, 0, Array.Empty<LevelDefinition>(), Array.Empty<BasePicture>());
                 var app = new DesignApp(data, empty, new Silence(), false,
-                    rounds: Read(Path.Combine(root, "content", "game", "rounds", "published")), events: packs);
+                    rounds: Read(Path.Combine(root, "content", "game", "rounds", "published")), events: packs, heartWeek: heartWeek);
                 app.Meta.Save.Progression.HighestCompletedLevel = 30;
                 return app;
             }
@@ -57,9 +65,9 @@ namespace Bloomlings.Playtest.Preview
                 for (int i = 0; i < packs.Count; i++)
                 {
                     bool pictured = p.HasSprite(PainterBase.DecorPrefix + "bubble-" + packs[i].Id);
-                    Expect(Shows(p, PlaytestText.T(packs[i].TitleKey)) == pictured, "Home shows bubble " + (i + 1) + " only with its picture");
                     app.GoHome();
                     RunTo(app, p, 0.5f);
+                    Expect(Shows(p, PlaytestText.T(packs[i].TitleKey)) == pictured, "Home shows bubble " + (i + 1) + " only with its picture");
                     if (pictured)
                     {
                         Tap(p, HomeScreen.BubbleBox(r, app, "event:" + packs[i].Id));
@@ -78,7 +86,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            for (int i = 0; i < packs.Count && i < 4; i++)
+            for (int i = 0; i < packs.Count && i < 2; i++)
             {
                 EventPack pack = packs[i];
                 yield return new Fixture(311 + i, "events-" + pack.Id, "Events: " + pack.Id + "'s first level in its picture's own colours", (p, data) =>
@@ -93,6 +101,32 @@ namespace Bloomlings.Playtest.Preview
                     {
                         Expect(palette.All(c => RoundLook.ColorOf(c.Key).Hex.Equals(Rgba.FromHex(c.Value).Hex, StringComparison.OrdinalIgnoreCase)), "its materials show the picture's own colours");
                     }
+                });
+            }
+
+            // The biggest large scene of each event (59 × 59 cells) on the bigger board, and the bubble coming back to the place.
+            for (int i = 0; i < packs.Count && i < 2; i++)
+            {
+                EventPack pack = packs[i];
+                yield return new Fixture(313 + i, "events-" + pack.Id + "-large", "Events: " + pack.Id + "'s biggest large scene, left and opened again from its bubble", (p, data) =>
+                {
+                    int biggest = 1, cells = 0;
+                    for (int n = 1; n <= pack.Rounds.LevelCount; n++)
+                    {
+                        RoundPicture picture = pack.Rounds.GetPicture(pack.Rounds.GetLevel(n));
+                        if (picture.Width * picture.Height > cells)
+                        {
+                            (biggest, cells) = (n, picture.Width * picture.Height);
+                        }
+                    }
+
+                    Open(data).OpenEvent(pack, biggest);
+                    DesignApp app = Open(data);
+                    app.GoHome();
+                    RunTo(app, p, 0.5f);
+                    Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, "event:" + pack.Id));
+                    Run(app, p, 1.2f);
+                    Expect(app.Round?.Browse?.Index == biggest, "a new launch's bubble opens the level the pack was left on");
                 });
             }
 

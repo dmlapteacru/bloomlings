@@ -333,6 +333,8 @@ sky, a drawn chest stand-in or the title in letters shows.
 | K13 | `heartweek-hearts.png` | 492 × 640 | the heart balloons bobbing in five places | `ui.heartweek.hearts` |
 | K14 | `heartweek-logo.png` | 1200 × 348 | "Heart Week": the page's title | `ui.heartweek.logo` |
 | K15 | `bubble-heartweek.png` | 583 × 512 | the winged chest: Home's Heart Week bubble | `ui.home.bubble.event` |
+| K16 | `bubble-easter.png` | 424 × 466 | the hen with the painted egg: Home's Egg Trail (Easter) bubble | `ui.home.bubble.event` |
+| K17 | `bubble-summer-fest.png` | 399 × 413 | the festival tent without its side cloths and ropes: Home's Summer Fest bubble | `ui.home.bubble.event` |
 
 ## L. Home's team, "My Glade" (the owner's mockup and takes of 2026-12-17)
 
