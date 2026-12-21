@@ -25,6 +25,13 @@ namespace Bloomlings.Client.UI.Design
         public string FrameName(int index) =>
             Prefix + (Math.Max(0, Math.Min(Frames - 1, index)) + 1).ToString("000", System.Globalization.CultureInfo.InvariantCulture);
 
+        /// <summary>
+        /// A frame's backdrop (the prefix, <c>bg-</c> and the frame's number): the same frame small and blurred
+        /// (<c>tools/makeover/finale_backdrops.py</c>), stretched round the video shown at the screen's width (<see cref="MakeoverFinaleLook.Fit"/>).
+        /// </summary>
+        public string BackdropName(int index) =>
+            Prefix + "bg-" + (Math.Max(0, Math.Min(Frames - 1, index)) + 1).ToString("000", System.Globalization.CultureInfo.InvariantCulture);
+
         /// <summary>The frame due <paramref name="videoTime"/> seconds into the video (the first before it, the last after it).</summary>
         public int Frame(float videoTime) => Math.Max(0, Math.Min(Frames - 1, (int)Math.Floor(videoTime * Fps)));
     }
@@ -323,6 +330,38 @@ namespace Bloomlings.Client.UI.Design
         {
             float k = Math.Max(screen.Width / Math.Max(1, width), screen.Height / Math.Max(1, height));
             return Box.FromCenter(screen.CenterX, screen.CenterY, width * k, height * k);
+        }
+
+        /// <summary>
+        /// The video's box (the owner's word of 2026-12-21: "full width without zooming; then darken the top, so it is not much seen
+        /// that it is cut to the screen"): the whole frame in the screen about its middle, as wide as the screen on a phone (a 9:16
+        /// video on a taller phone leaves a band above and under it), never cut. Round it the same frame blurred
+        /// (<see cref="MakeoverVideo.BackdropName"/>) covers the screen darkened by <see cref="BackdropDarken"/>, and the video's
+        /// edges facing a band fade into it over <see cref="FeatherShare"/> of its size.
+        /// </summary>
+        public static Box Fit(Box screen, int width, int height)
+        {
+            float k = Math.Min(screen.Width / Math.Max(1, width), screen.Height / Math.Max(1, height));
+            return Box.FromCenter(screen.CenterX, screen.CenterY, width * k, height * k);
+        }
+
+        /// <summary>How dark the blurred backdrop round the video is (the black's alpha over it).</summary>
+        public const float BackdropDarken = 0.45f;
+
+        /// <summary>The further shade at the screen's top and bottom edge, fading out toward the video (the owner: "darken the top").</summary>
+        public const float EdgeDarken = 0.5f;
+
+        /// <summary>How far the video's edge fades into the backdrop (a share of its height, or width at its sides).</summary>
+        public const float FeatherShare = 0.08f;
+
+        /// <summary>The fade's rows (pixels): two, so its steps of opacity stay under 1.5 % and draw no line where they meet.</summary>
+        public const int FeatherRow = 2;
+
+        /// <summary>The video's opacity at <paramref name="t"/> (0 at its edge, 1 inside the fade): eased, so no step shows.</summary>
+        public static float Feather(float t)
+        {
+            float x = Math.Max(0f, Math.Min(1f, t));
+            return x * x * (3f - (2f * x));
         }
     }
 }

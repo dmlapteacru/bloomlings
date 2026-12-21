@@ -142,7 +142,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(first.EarthDay.SketchOpen, "a fresh park shows it again");
             });
 
-            yield return new Fixture(782, "earthday-start", "The littered park between the solid header (the green bar with the chapters' chests and the shovels' plaque, 5) and the footer ((i), the magnifier, the time left, the red close; the owner's word of 2026-12-21, no logo), the park standing on the footer, its sky under the header; the bin on the lawn; the hand over a piece of litter with its shovel price, the hint ring breathing round it after a quiet moment", (p, data) =>
+            yield return new Fixture(782, "earthday-start", "The littered park under the green bar with the chapters' chests and the shovels' plaque (5) standing on its sky, no band since the owner's word of 2026-12-21, over the footer ((i), the magnifier, the time left, the red close; the owner's word of 2026-12-21, no logo), the park standing on the footer, its sky under the header; the bin on the lawn; the hand over a piece of litter with its shovel price, the hint ring breathing round it after a quiet moment", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, EarthDayPlan.StartShovels);
                 MakeoverRegions r = EarthDayScreen.Regions(p);
@@ -154,9 +154,9 @@ namespace Bloomlings.Playtest.Preview
                 Expect(new[] { r.Bar, r.Plaque }.All(b => b.Bottom <= r.Header.Bottom), "only the bar and the shovels in the header");
                 Expect(r.Close.Right < r.Timer.Left && r.Timer.Right < r.Info.Left && r.Info.Right < EarthDayLook.Magnifier(r).Left, "the red back, the time, (i) and the magnifier in a row");
                 Expect(p.Slots.Contains("ui.minigame.earthday.back") && !p.Slots.Contains("ui.close.round"), "the red back, no cross");
-                Expect(r.Scene.Top <= r.Header.Bottom && Math.Abs(r.Scene.Bottom - r.Footer.Top) < 1f, "the park on the footer, its top under the header");
+                Expect(r.Scene.Top <= r.Screen.Top + 0.5f && Math.Abs(r.Scene.Bottom - r.Footer.Top) < 1f, "the park on the footer, its sky up to the screen's top under the bar");
                 Expect(r.Header.Bottom - r.Scene.Top <= ((EarthDayScene.Sky + ((EarthDayScene.Height - EarthDayScene.Sky) * EarthDayLook.MaxHidden)) * r.Scale) + 1f, "at most the added sky and a little of the park hidden");
-                Expect(p.Slots.Contains("ui.minigame.earthday.band") && !p.Slots.Contains("ui.minigame.earthday.logo"), "the solid bands, no logo");
+                Expect(p.Slots.Contains("ui.minigame.earthday.band") && !p.Slots.Contains("ui.minigame.earthday.logo"), "the footer's band, no logo");
                 Expect(p.Slots.Contains("ui.minigame.earthday.bin"), "the bin on the lawn");
                 string morning = EarthDayScreen.Picture(OwnerPictures.EarthDayMorning);
                 Expect(p.DrawnSprites.Contains(morning) == p.HasSprite(morning), "the owner's morning");

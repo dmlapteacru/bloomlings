@@ -163,7 +163,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The video's frame due <paramref name="videoTime"/> seconds in, covering the screen (its aspect is the scene's): the last
+        /// The video's frame due <paramref name="videoTime"/> seconds in, at the screen's width round its blurred backdrop (<see cref="Fitted"/>): the last
         /// one drawn while it decodes (the still with the heroes until the first one is ready), the next ones asked for ahead
         /// without holding the page; the still when the video is missing.
         /// </summary>
@@ -174,7 +174,7 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (!VideoReady(p, s))
             {
-                Cover(p, r, e.Still);
+                Fitted(p, r, e, e.Still, e.Blurred);
                 return;
             }
 
@@ -184,7 +184,7 @@ namespace Bloomlings.Playtest.Design
                 if (s.ShownFrame < 0)
                 {
                     s.Waiting(now);
-                    Cover(p, r, e.Still);
+                    Fitted(p, r, e, e.Still, e.Blurred);
                     Ahead(p, e, frame - 1);
                     return;
                 }
@@ -193,8 +193,123 @@ namespace Bloomlings.Playtest.Design
             }
 
             s.Shown(frame, now);
-            Cover(p, r, e.FramePicture(frame));
+            Fitted(p, r, e, e.FramePicture(frame), Backdrop(p, e, frame));
             Ahead(p, e, frame);
+        }
+
+        /// <summary>
+        /// The frame <paramref name="sharp"/> at the screen's width, never enlarged past it nor cut (the owner's word of 2026-12-21,
+        /// <see cref="MakeoverFinaleLook.Fit"/>): round it <paramref name="backdrop"/> (the same frame blurred) covering the screen and
+        /// darkened, the video's edges facing it fading into it, so its bands do not read as cut off.
+        /// </summary>
+        private static void Fitted(IPainter p, MakeoverRegions r, MakeoverEvent e, string sharp, string backdrop)
+        {
+            if (!(p.SpriteSize(sharp) is (int Width, int Height) size) || size.Width <= 0)
+            {
+                return;
+            }
+
+            Box box = MakeoverFinaleLook.Fit(r.Screen, size.Width, size.Height);
+            float fy = box.Top > r.Screen.Top + 0.5f ? box.Height * MakeoverFinaleLook.FeatherShare : 0f;
+            float fx = box.Left > r.Screen.Left + 0.5f ? box.Width * MakeoverFinaleLook.FeatherShare : 0f;
+            if (fx <= 0f && fy <= 0f)
+            {
+                p.Sprite(sharp, box);
+                return;
+            }
+
+            p.Mark(e.Slots.Finale);
+            if (p.SpriteSize(backdrop) is (int, int) back && back.Width > 0)
+            {
+                p.Sprite(backdrop, MakeoverFinaleLook.Cover(r.Screen, back.Width, back.Height));
+            }
+            else
+            {
+                p.Sprite(sharp, MakeoverFinaleLook.Cover(r.Screen, size.Width, size.Height));
+            }
+
+            Rgba black = e.Colors.FinaleBlack;
+            p.FillRect(r.Screen, black.WithAlpha(MakeoverFinaleLook.BackdropDarken));
+            // Darker still toward the screen's edges (the owner: "darken the top"), in whole-pixel rows so no seam shows.
+            if (fy > 0f)
+            {
+                EdgeShade(p, black, r.Screen.Left, r.Screen.Right, r.Screen.Top, box.Top + fy, true);
+                EdgeShade(p, black, r.Screen.Left, r.Screen.Right, box.Bottom - fy, r.Screen.Bottom, false);
+            }
+
+            // The video, its edges facing a band fading into the backdrop in whole-pixel steps (strips at fractions of a pixel
+            // would each leave a faint line where they meet).
+            int top = (int)Math.Round(box.Top), bottom = (int)Math.Round(box.Bottom), left = (int)Math.Round(box.Left), right = (int)Math.Round(box.Right);
+            int featherY = (int)Math.Round(fy), featherX = (int)Math.Round(fx);
+            var inner = new Box(left + featherX, top + featherY, right - featherX, bottom - featherY);
+            p.PushClip(inner);
+            p.Sprite(sharp, box);
+            p.PopClip();
+            int steps = Math.Max(1, Math.Max(featherY, featherX) / MakeoverFinaleLook.FeatherRow);
+            for (int k = 0; k < steps; k++)
+            {
+                p.PushAlpha(MakeoverFinaleLook.Feather((k + 0.5f) / steps));
+                if (featherY > 0)
+                {
+                    int y0 = top + (featherY * k / steps), y1 = top + (featherY * (k + 1) / steps);
+                    FeatherStrip(p, sharp, box, new Box(inner.Left, y0, inner.Right, y1));
+                    int b0 = bottom - (featherY * (k + 1) / steps), b1 = bottom - (featherY * k / steps);
+                    FeatherStrip(p, sharp, box, new Box(inner.Left, b0, inner.Right, b1));
+                }
+
+                if (featherX > 0)
+                {
+                    int x0 = left + (featherX * k / steps), x1 = left + (featherX * (k + 1) / steps);
+                    FeatherStrip(p, sharp, box, new Box(x0, inner.Top, x1, inner.Bottom));
+                    int r0 = right - (featherX * (k + 1) / steps), r1 = right - (featherX * k / steps);
+                    FeatherStrip(p, sharp, box, new Box(r0, inner.Top, r1, inner.Bottom));
+                }
+
+                p.PopAlpha();
+            }
+        }
+
+        /// <summary>
+        /// A band's shade growing toward the screen's edge (at <paramref name="from"/> when <paramref name="towardTop"/>, else at
+        /// <paramref name="to"/>), up to <see cref="MakeoverFinaleLook.EdgeDarken"/>, in rows of whole pixels.
+        /// </summary>
+        private static void EdgeShade(IPainter p, Rgba black, float left, float right, float from, float to, bool towardTop)
+        {
+            int y0 = (int)Math.Round(from), y1 = (int)Math.Round(to);
+            int span = Math.Max(1, y1 - y0);
+            const int row = MakeoverFinaleLook.FeatherRow;
+            for (int y = y0; y < y1; y += row)
+            {
+                float t = (y + (row / 2f) - y0) / span;
+                float edge = towardTop ? 1f - t : t;
+                float a = MakeoverFinaleLook.EdgeDarken * edge * edge;
+                if (a > 0.004f)
+                {
+                    p.FillRect(new Box(left, y, right, Math.Min(y1, y + row)), black.WithAlpha(a));
+                }
+            }
+        }
+
+        private static void FeatherStrip(IPainter p, string sharp, Box box, Box strip)
+        {
+            p.PushClip(strip);
+            p.Sprite(sharp, box);
+            p.PopClip();
+        }
+
+        /// <summary>The backdrop of <paramref name="frame"/>, or of the nearest frame before it already decoded (the still's blur at first).</summary>
+        private static string Backdrop(IPainter p, MakeoverEvent e, int frame)
+        {
+            for (int k = 0; k <= FramesAhead && frame - k >= 0; k++)
+            {
+                string name = e.BackdropPicture(frame - k);
+                if (Ready(p, name))
+                {
+                    return name;
+                }
+            }
+
+            return e.Blurred;
         }
 
         /// <summary>Whether a picture is decoded, asked for without holding the page when it is not.</summary>
@@ -213,6 +328,7 @@ namespace Bloomlings.Playtest.Design
                 for (int ahead = 1; ahead <= FramesAhead && frame + ahead < e.Video.Frames; ahead++)
                 {
                     p.SpriteSize(e.FramePicture(frame + ahead));
+                    p.SpriteSize(e.BackdropPicture(frame + ahead));
                 }
 
                 p.SpriteSize(e.Still);
@@ -292,11 +408,11 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (s.Ended && VideoReady(p, s) && Ready(p, e.FramePicture(e.Video.Frames - 1)))
             {
-                Cover(p, r, e.FramePicture(e.Video.Frames - 1));
+                Fitted(p, r, e, e.FramePicture(e.Video.Frames - 1), Backdrop(p, e, e.Video.Frames - 1));
             }
             else
             {
-                Cover(p, r, e.Still);
+                Fitted(p, r, e, e.Still, e.Blurred);
             }
 
             float blur = MakeoverFinaleLook.Blur(c);

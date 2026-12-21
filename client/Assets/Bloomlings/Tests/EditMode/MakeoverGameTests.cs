@@ -236,6 +236,18 @@ namespace Bloomlings.Client.Tests
             Assert.That(video.FrameName(0), Is.EqualTo("earthday-finale-001"));
             Assert.That(video.FrameName(288), Is.EqualTo("earthday-finale-289"));
             Assert.That(video.FrameName(500), Is.EqualTo("earthday-finale-289"), "clamped to the last");
+            Assert.That(video.BackdropName(0) == "earthday-finale-bg-001" && video.BackdropName(500) == "earthday-finale-bg-289", Is.True, "each frame's blurred backdrop");
+            string frames = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "playtest", "herovideo"));
+            if (Directory.Exists(frames))
+            {
+                foreach (MakeoverVideo v in new[] { video, RooftopFinaleLook.Video })
+                {
+                    for (int i = 0; i < v.Frames; i++)
+                    {
+                        Assert.That(File.Exists(Path.Combine(frames, v.BackdropName(i) + ".webp")), Is.True, v.BackdropName(i) + " (tools/makeover/finale_backdrops.py)");
+                    }
+                }
+            }
             Assert.That(video.Frame(-1f) == 0 && video.Frame(1f) == 24 && video.Frame(100f) == 288, Is.True);
             Assert.That(video.Seconds, Is.EqualTo(289f / 24f).Within(1e-5f));
             Assert.That(RooftopFinaleLook.FrameName(0), Is.EqualTo("rooftop-finale-001"), "Rooftop's frames unchanged");

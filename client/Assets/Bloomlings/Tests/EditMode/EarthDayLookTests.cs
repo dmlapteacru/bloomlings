@@ -254,7 +254,7 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ThePage_HasASolidHeaderWithTheBarAndShovels_AndAFooterWithTheButtons()
+        public void ThePage_HasTheBarAndShovelsOverTheSky_AndAFooterWithTheButtons()
         {
             foreach ((MakeoverRegions r, Box screen, Box safe) in Pages())
             {
@@ -268,7 +268,7 @@ namespace Bloomlings.Client.Tests
 
                 Assert.That(r.Logo.Width, Is.EqualTo(0f), "no logo");
                 Assert.That(r.Scene.Bottom, Is.EqualTo(r.Footer.Top).Within(0.5f), "the park on the footer");
-                Assert.That(r.Scene.Top, Is.LessThanOrEqualTo(r.Header.Bottom + 0.5f), "no gap under the header");
+                Assert.That(r.Scene.Top, Is.LessThanOrEqualTo(screen.Top + 0.5f), "the park's sky up to the screen's top, under the bar (no band)");
                 Assert.That(r.Header.Bottom - r.Scene.Top, Is.LessThanOrEqualTo(((EarthDayScene.Sky + ((EarthDayScene.Height - EarthDayScene.Sky) * EarthDayLook.MaxHidden)) * r.Scale) + 1f), "at most the added sky and a little of the park hidden");
                 Assert.That(r.Scene.Width <= screen.Width + 0.5f && Math.Abs(r.Scene.CenterX - screen.CenterX) < 0.5f, Is.True);
                 Assert.That(r.Caption.Bottom <= r.Footer.Top && r.Again.Bottom <= r.Footer.Top, Is.True, "the caption over the footer");
@@ -276,8 +276,12 @@ namespace Bloomlings.Client.Tests
 
             (MakeoverRegions phone, Box s1, _) = Pages().First();
             Assert.That(phone.Scene.Width, Is.EqualTo(s1.Width).Within(0.5f), "a usual phone: the park as wide as the screen");
-            Box video = MakeoverFinaleLook.Cover(new Box(0f, 0f, 1080f, 2340f), 1080, 1916);
-            Assert.That(video.Height == 2340f && video.Width > 1080f && video.CenterX == 540f, Is.True, "the video covering the screen, its sides cut (the owner's choice of 2026-12-21)");
+            Box video = MakeoverFinaleLook.Fit(new Box(0f, 0f, 1080f, 2340f), 1080, 1916);
+            Assert.That(video.Width == 1080f && video.Height == 1916f && video.CenterY == 1170f, Is.True,
+                "the video at the screen's width, not enlarged and not cut, a band above and under it (the owner's word of 2026-12-21)");
+            Box tablet = MakeoverFinaleLook.Fit(new Box(0f, 0f, 1536f, 2048f), 1080, 1916);
+            Assert.That(tablet.Height == 2048f && tablet.Width < 1536f, Is.True, "a wide screen: the whole height, bands at its sides");
+            Assert.That(MakeoverFinaleLook.Feather(0f) == 0f && MakeoverFinaleLook.Feather(1f) == 1f && MakeoverFinaleLook.Feather(0.5f) == 0.5f, Is.True, "the edge fading in, eased");
         }
 
         [Test]
