@@ -1,0 +1,6 @@
+<svg viewBox="0 0 28 31"><path d="M9 9L4 14L2 24H6L8 20V30H20V20L22 24H26L24 14L19 9Z" fill="{Y}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/>
+<rect x="0" y="24" width="1" height="1" fill="none"/><path d="M20 11l4 4l2 8h-2l-3-7zM17 16h3v14h-3z" fill="{O}"/><path d="M1 22h5v2H1zM22 22h5v2h-5zM8 28h12v2H8z" fill="{O}"/><path d="M7 15h1v6H7zM20 15h1v6h-1z" fill="{E}"/>
+<path d="M14 1C8 1 6 5 6.5 9C7 12 10 14 14 14C18 14 21 12 21.5 9C22 5 20 1 14 1Z" fill="{Y}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><path d="M9 3h3v1h-2v1H9v2H8V4h1z" fill="{W}"/><path d="M19 4h1v2h1v4h-1v2h-2v1h-2v-1h2v-2h1z" fill="{O}"/>
+<path d="M14 5C10 5 9 7 9 9C9 11 11 12 14 12C17 12 19 11 19 9C19 7 18 5 14 5Z" fill="{N}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><path d="M11 12h2v5h-1v2h-1zM17 12h-2v5h1v2h1z" fill="{W}"/>
+<rect x="13" y="14" width="2" height="16" fill="{O}"/><rect x="13" y="16" width="2" height="2" fill="{N}"/><rect x="13" y="20" width="2" height="2" fill="{N}"/><rect x="13" y="24" width="2" height="2" fill="{N}"/>
+<rect x="9" y="23" width="3" height="4" fill="{R}"/><rect x="16" y="23" width="3" height="4" fill="{R}"/><rect x="9" y="23" width="3" height="1" fill="{E}"/><rect x="16" y="23" width="3" height="1" fill="{E}"/></svg>

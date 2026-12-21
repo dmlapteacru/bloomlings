@@ -1,0 +1,7 @@
+<svg viewBox="0 0 40 44"><circle cx="20" cy="15" r="14" fill="{A}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><circle cx="20" cy="15" r="12.4" fill="{G}"/><circle cx="20" cy="15" r="9.8" fill="{L}"/><circle cx="20" cy="15" r="6" fill="{G}"/>
+<path d="M19 5h2v2h-2zM12 7h2v2h-2zM26 7h2v2h-2zM9 14h2v2H9zM29 14h2v2h-2zM11 20h2v2h-2zM27 20h2v2h-2z" fill="{J}"/>
+<ellipse cx="20" cy="14.5" rx="3.6" ry="4.4" fill="{C}"/><path d="M19 9h2v2h-2zM14 14h2v1h-2zM24 14h2v1h-2z" fill="{L}"/>
+<path d="M2 27C2 38 9 43 20 43C31 43 38 38 38 27Z" fill="{A}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><path d="M38 28C38 38 31 43 20 43C15 43 11 42 8 40C24 42 32 38 34 28z" fill="{E}"/><path d="M4 33h2v2h1v2h2v2H7v-1H5v-2H4z" fill="{O}"/>
+<ellipse cx="20" cy="27" rx="18" ry="5.4" fill="{G}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><ellipse cx="20" cy="27" rx="13.6" ry="3.6" fill="{L}"/><path d="M5 26h2v2H5zM33 26h2v2h-2zM10 23h2v2h-2zM28 23h2v2h-2zM10 29h2v2h-2zM28 29h2v2h-2zM19 22h2v2h-2z" fill="{J}"/><ellipse cx="20" cy="27" rx="6" ry="1.8" fill="{C}"/>
+<path d="M15 29h10v4h1v6h-1v1H15v-1h-1v-6h1z" fill="{Y}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><path d="M14 37h12v2h-1v1H15v-1h-1z" fill="{O}"/><rect x="18" y="30" width="4" height="2" fill="{E}"/><rect x="19" y="34" width="2" height="4" fill="{E}"/><rect x="15" y="32" width="1" height="4" fill="{W}"/>
+<path d="M6 32l5 2v5l-3-2zM34 32l-5 2v5l3-2z" fill="{Y}"/></svg>

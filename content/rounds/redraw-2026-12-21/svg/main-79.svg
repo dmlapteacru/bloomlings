@@ -1,0 +1,13 @@
+<svg viewBox="0 0 34 34"><path d="M3 14Q3 2 17 2Q31 2 31 14V32H29L26.5 29L24 32H22L19.5 29L17 32L14.5 29L12 32H10L7.5 29L5 32H3Z" fill="{W}" stroke="{N}" stroke-width="2" stroke-linejoin="round" paint-order="stroke" />
+<clipPath id="c8"><path d="M3 14Q3 2 17 2Q31 2 31 14V32H29L26.5 29L24 32H22L19.5 29L17 32L14.5 29L12 32H10L7.5 29L5 32H3Z"/></clipPath><g clip-path="url(#c8)"><path d="M25 0Q29 8 27 18Q27 28 22 34H34V0Z" fill="{S}" /></g>
+<rect x="10" y="8" width="3" height="1" fill="{N}"/><rect x="10" y="9" width="3" height="1" fill="{N}"/><rect x="10" y="10" width="3" height="1" fill="{N}"/><rect x="10" y="11" width="3" height="1" fill="{N}"/><rect x="10" y="12" width="3" height="1" fill="{N}"/><rect x="7" y="14" width="3" height="1" fill="{P}"/><rect x="7" y="15" width="3" height="1" fill="{P}"/><g transform="matrix(-1 0 0 1 34 0)"><rect x="10" y="8" width="3" height="1" fill="{N}"/><rect x="10" y="9" width="3" height="1" fill="{N}"/><rect x="10" y="10" width="3" height="1" fill="{N}"/><rect x="10" y="11" width="3" height="1" fill="{N}"/><rect x="10" y="12" width="3" height="1" fill="{N}"/><rect x="7" y="14" width="3" height="1" fill="{P}"/><rect x="7" y="15" width="3" height="1" fill="{P}"/></g>
+<rect x="11" y="9" width="1" height="1" fill="{W}"/>
+<rect x="20" y="9" width="1" height="1" fill="{W}"/>
+
+<rect x="15" y="13" width="1" height="1" fill="{N}"/><rect x="18" y="13" width="1" height="1" fill="{N}"/><rect x="15" y="14" width="4" height="1" fill="{N}"/><rect x="16" y="15" width="2" height="1" fill="{R}"/>
+<rect x="22" y="20" width="6" height="7" rx="0" fill="{R}"/><rect x="23" y="21" width="4" height="5" rx="0" fill="{W}"/>
+<rect x="10" y="18" width="14" height="11" rx="3" fill="{R}"/><rect x="11" y="19" width="12" height="9" rx="2" fill="{P}"/>
+<rect x="10" y="17" width="14" height="5" rx="2" fill="{R}"/><rect x="11" y="18" width="12" height="3" rx="1" fill="{A}"/>
+<rect x="14" y="23" width="2" height="1" fill="{K}"/><rect x="18" y="23" width="2" height="1" fill="{K}"/><rect x="14" y="24" width="6" height="1" fill="{K}"/><rect x="14" y="25" width="6" height="1" fill="{K}"/><rect x="15" y="26" width="4" height="1" fill="{K}"/><rect x="16" y="27" width="2" height="1" fill="{K}"/>
+<rect x="5" y="21" width="7" height="5" rx="2.5" fill="{N}"/><rect x="6" y="22" width="5" height="3" rx="1.5" fill="{W}"/>
+<rect x="22" y="21" width="7" height="5" rx="2.5" fill="{N}"/><rect x="23" y="22" width="5" height="3" rx="1.5" fill="{W}"/></svg>
