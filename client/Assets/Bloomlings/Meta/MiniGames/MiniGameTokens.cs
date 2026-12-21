@@ -40,6 +40,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>Garden Race: snails, a won level's 1, 2 or 3 times the streak's multiplier (the race's score, not a move's price).</summary>
         Snail,
+
+        /// <summary>Earth Day: shovels, a step's price (the park's next piece; the cleanup's price paid with its first item).</summary>
+        EarthShovel,
     }
 
     /// <summary>
@@ -62,7 +65,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// The mini-games a win pays in the prototype, in the Home bubbles' order (all ten since Flower Pop and Treasure Trail of
         /// 2026-12-19, the Bloom Pass' hearts and Garden Race's snails since 2026-12-20).
         /// </summary>
-        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die, MiniGameToken.PassHeart, MiniGameToken.Snail };
+        public static IReadOnlyList<MiniGameToken> Prototype { get; } = new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die, MiniGameToken.PassHeart, MiniGameToken.Snail, MiniGameToken.EarthShovel };
 
         /// <summary>What <paramref name="tokens"/> of a win come to for <paramref name="token"/>: the pass' hearts three a token, the others one.</summary>
         public static int Amount(MiniGameToken token, int tokens) => token == MiniGameToken.PassHeart ? tokens * BloomPassPlan.HeartsPerToken : tokens;

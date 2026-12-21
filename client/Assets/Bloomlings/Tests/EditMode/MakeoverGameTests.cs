@@ -261,7 +261,7 @@ namespace Bloomlings.Client.Tests
         /// Every makeover event's prefix with its plan (the playtest's <c>MakeoverEvent.TextPrefix</c> and <c>Plan</c>): a new event
         /// adds its line here, so its texts are checked as the localization test checks literal keys.
         /// </summary>
-        private static readonly (string Prefix, MakeoverPlan Plan)[] Events = { ("minigame.rooftop", RooftopPlan.Plan) };
+        private static readonly (string Prefix, MakeoverPlan Plan)[] Events = { ("minigame.rooftop", RooftopPlan.Plan), ("minigame.earthday", EarthDayPlan.Plan) };
 
         [Test]
         public void EveryEventsTexts_AreInTheEnglishTable()

@@ -192,6 +192,12 @@ namespace Bloomlings.Playtest.Design
         /// map), opened from its Home bubble and again after each of its levels.
         /// </summary>
         HeartWeek,
+
+        /// <summary>
+        /// Earth Day (<see cref="EarthDayScreen"/>; the owner's park of 2026-12-20): the shovels won in levels clear a littered park
+        /// and bring it back to life step by step; opened from its Home bubble.
+        /// </summary>
+        MiniGameEarthDay,
     }
 
     /// <summary>
@@ -293,6 +299,7 @@ namespace Bloomlings.Playtest.Design
         {
             Stats.Suspend();
             Rooftop.Leave(Now, Sound);
+            EarthDay.Leave(Now, Sound);
         }
 
         /// <summary>The app is back in front: the round statistics' clock runs on.</summary>
@@ -323,6 +330,7 @@ namespace Bloomlings.Playtest.Design
             Team = new HomeTeamSession(dataFolder);
             BubbleSwitches = new HomeBubbleSwitches(dataFolder);
             Rooftop = new RooftopRomanceSession(dataFolder);
+            EarthDay = new EarthDaySession(dataFolder);
             FlowerPop = new FlowerPopSession(dataFolder);
             Treasure = new TreasureTrailSession(dataFolder);
             Treasure.Attach(this);
@@ -661,6 +669,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.MiniGameLadybug)
             || IsOpen(Overlay.MiniGameLucky)
             || IsOpen(Overlay.MiniGameRooftop)
+            || IsOpen(Overlay.MiniGameEarthDay)
             || IsOpen(Overlay.MiniGameButterfly)
             || IsOpen(Overlay.MiniGameFlowerPop)
             || IsOpen(Overlay.MiniGameTreasure)
@@ -692,7 +701,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -1686,6 +1695,7 @@ namespace Bloomlings.Playtest.Design
                     case Overlay.MiniGameLadybug:
                     case Overlay.MiniGameLucky:
                     case Overlay.MiniGameRooftop:
+                    case Overlay.MiniGameEarthDay:
                     case Overlay.MiniGameButterfly:
                     case Overlay.MiniGameFlowerPop:
                     case Overlay.MiniGameTreasure:
@@ -1706,7 +1716,18 @@ namespace Bloomlings.Playtest.Design
         /// The makeover event whose page <paramref name="overlay"/> is (<see cref="MakeoverSession"/>; Rooftop Romance's), or null:
         /// the system back and closing the page go through it. A second makeover adds its overlay here.
         /// </summary>
-        public MakeoverSession? MakeoverOn(Overlay overlay) => overlay == Overlay.MiniGameRooftop ? Rooftop : null;
+        public MakeoverSession? MakeoverOn(Overlay overlay) =>
+            overlay == Overlay.MiniGameRooftop ? Rooftop : overlay == Overlay.MiniGameEarthDay ? EarthDay : (MakeoverSession?)null;
+
+        /// <summary>Earth Day (the owner's park of 2026-12-20): the park's progress, cleanup, shovels and marks, kept in the data folder.</summary>
+        public EarthDaySession EarthDay { get; }
+
+        /// <summary>Opens Earth Day's page from its Home bubble (its sketch shown on the first entry).</summary>
+        public void OpenEarthDay()
+        {
+            OpenOverlay(Overlay.MiniGameEarthDay);
+            EarthDay.Entered(Now);
+        }
 
         /// <summary>Opens Rooftop Romance's page from its Home bubble.</summary>
         public void OpenRooftop()
@@ -2299,7 +2320,7 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameButterfly && overlay != Overlay.MiniGameFlowerPop && overlay != Overlay.MiniGameTreasure && overlay != Overlay.BloomPass && overlay != Overlay.GardenRace && overlay != Overlay.HomeTeam && !underExplainer) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameEarthDay && overlay != Overlay.MiniGameButterfly && overlay != Overlay.MiniGameFlowerPop && overlay != Overlay.MiniGameTreasure && overlay != Overlay.BloomPass && overlay != Overlay.GardenRace && overlay != Overlay.HomeTeam && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -2366,6 +2387,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.MiniGameRooftop:
                         RooftopRomanceScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.MiniGameEarthDay:
+                        EarthDayScreen.Draw(p, this, since);
                         break;
                     case Overlay.MiniGameButterfly:
                         ButterflyCatchScreen.Draw(p, this, since);

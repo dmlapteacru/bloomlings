@@ -67,6 +67,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.Die => "minigame:treasure",
             MiniGameToken.PassHeart => BloomPassScreen.BubbleKey,
             MiniGameToken.Snail => GardenRaceScreen.BubbleKey,
+            MiniGameToken.EarthShovel => EarthDayScreen.BubbleKey,
             _ => "minigame:droplet",
         };
 
@@ -109,6 +110,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.PassHeart:
                     app.Pass.AddHearts(count);
+                    break;
+                case MiniGameToken.EarthShovel:
+                    app.EarthDay.AddCurrency(count);
                     break;
                 default:
                     app.Droplet.Game.AddDrops(count);
@@ -227,7 +231,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                (float X, float Y) hover = HomeRewardFlight.FanSpot(i, n, from, unit * HomeRewardFlight.FanSpread(n));
+                (float X, float Y) hover = HomeRewardFlight.FanPlace(i, n, from, unit);
                 (float X, float Y) to = (bubble.CenterX, bubble.Top + (bubble.Height * 0.38f));
                 string label = "+" + reward.AmountOf(i);
                 if (HomeRewardFlight.Token(i, n, t, from, hover, to) is FlightPose pose)
@@ -282,6 +286,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.Snail:
                     Picture(p, GardenRaceScreen.Snail, box, C.MedalGold);
+                    break;
+                case MiniGameToken.EarthShovel:
+                    EarthDayScreen.Shovel(p, box);
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

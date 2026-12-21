@@ -15,7 +15,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.Normal), Is.EqualTo(1));
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.Hard), Is.EqualTo(2));
             Assert.That(MiniGameTokens.ForWin(DifficultyClass.SuperHard), Is.EqualTo(3));
-            Assert.That(MiniGameTokens.Prototype, Is.EqualTo(new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die, MiniGameToken.PassHeart, MiniGameToken.Snail }), "the prototype has all ten open, the pass and the race");
+            Assert.That(MiniGameTokens.Prototype, Is.EqualTo(new[] { MiniGameToken.Acorn, MiniGameToken.Shovel, MiniGameToken.Nectar, MiniGameToken.Drop, MiniGameToken.Leaf, MiniGameToken.Basket, MiniGameToken.Heart, MiniGameToken.Net, MiniGameToken.Can, MiniGameToken.Die, MiniGameToken.PassHeart, MiniGameToken.Snail, MiniGameToken.EarthShovel }), "the prototype has all ten open, the pass, the race and Earth Day");
             for (int n = 1; n <= 9; n++)
             {
                 float outer = HomeRewardFlight.FanSpread(n) * (n - 1) / 2f;
@@ -23,6 +23,32 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(HomeRewardFlight.FanSpread(4), Is.EqualTo(0.15f), "the old spread while they fit");
+        }
+
+        [Test]
+        public void ManyTokens_StandInTwoRows_ApartAndOnThePage()
+        {
+            (float X, float Y) from = (500f, 1800f);
+            const float unit = 1000f, token = 0.13f * unit;
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.That(HomeRewardFlight.FanPlace(i, 4, from, unit), Is.EqualTo(HomeRewardFlight.FanSpot(i, 4, from, unit * HomeRewardFlight.FanSpread(4))), "one row while they fit");
+            }
+
+            for (int n = HomeRewardFlight.FanRow + 1; n <= MiniGameTokens.Prototype.Count + 3; n++)
+            {
+                var spots = Enumerable.Range(0, n).Select(i => HomeRewardFlight.FanPlace(i, n, from, unit)).ToList();
+                for (int i = 0; i < n; i++)
+                {
+                    Assert.That(System.Math.Abs(spots[i].X - from.X) + (token / 2f), Is.LessThan(unit / 2f), n + " tokens: on the page");
+                    Assert.That(spots[i].Y, Is.LessThan(from.Y), "over Play");
+                    for (int j = i + 1; j < n; j++)
+                    {
+                        float dx = System.Math.Abs(spots[i].X - spots[j].X), dy = System.Math.Abs(spots[i].Y - spots[j].Y);
+                        Assert.That(dx >= 0.1f * unit || dy >= 0.18f * unit, Is.True, n + " tokens: " + i + " and " + j + " apart with their labels");
+                    }
+                }
+            }
         }
 
         [Test]

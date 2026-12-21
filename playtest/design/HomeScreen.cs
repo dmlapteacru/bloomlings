@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Meta.Profile;
 using Bloomlings.Client.Meta.Wardrobe;
 using Bloomlings.Client.UI.Design;
@@ -849,6 +850,13 @@ namespace Bloomlings.Playtest.Design
                     () => app.OpenOffer(offer, entry.Ends), true, onRight, onRight ? right++ : left++,
                     OfferCatalog.TimeLeft(entry.Ends - app.LocalNow), offer.Picture));
             }
+
+            // Earth Day (the owner's park of 2026-12-20: "for the bubble use the planet in leaves"): at the left column's bottom, under
+            // Flower Pop, the time left to the week's end on it, calling while the shovels in hand build a piece. Listed after the
+            // others, so their places in the list (and their bobbing's phases) stay as they were.
+            MakeoverGame earth = app.EarthDay.Game;
+            list.Add(new Bubble(EarthDayScreen.BubbleKey, PlaytestText.T("minigame.earthday.bubble"), OwnerPictures.EarthDayBubble, "ui.home.bubble.earthday",
+                app.OpenEarthDay, earth.CanBuy && !earth.Finished, false, left++, OfferCatalog.TimeLeft(EarthDayLook.EndsAt(app.LocalNow) - app.LocalNow)));
 
             if (looksRow)
             {

@@ -155,6 +155,30 @@ namespace Bloomlings.Client.UI.Design
             return (from.X + (k * spread), from.Y - (spread * 0.9f) + (Math.Abs(k) * spread * 0.22f));
         }
 
+        /// <summary>The most tokens the fan holds in one row; more go in two rows (<see cref="FanPlace"/>).</summary>
+        public const int FanRow = 7;
+
+        /// <summary>How far the upper row stands over the lower one, a share of the page's width (a token and its "+k" under it).</summary>
+        public const float FanRowLift = 0.22f;
+
+        /// <summary>
+        /// Where token <paramref name="i"/> of <paramref name="n"/> hovers over <paramref name="from"/> on a page
+        /// <paramref name="unit"/> wide: one fan (<see cref="FanSpot"/>, <see cref="FanSpread"/>) while they fit in a row, else two
+        /// fans, the first half (the larger) <see cref="FanRowLift"/> over the rest, so their "+k" never run together.
+        /// </summary>
+        public static (float X, float Y) FanPlace(int i, int n, (float X, float Y) from, float unit)
+        {
+            if (n <= FanRow)
+            {
+                return FanSpot(i, n, from, unit * FanSpread(n));
+            }
+
+            int top = (n + 1) / 2;
+            return i < top
+                ? FanSpot(i, top, (from.X, from.Y - (unit * FanRowLift)), unit * FanSpread(top))
+                : FanSpot(i - top, n - top, from, unit * FanSpread(n - top));
+        }
+
         /// <summary>
         /// Token <paramref name="i"/> of <paramref name="n"/> at <paramref name="t"/>, or null before it pops out and once it
         /// landed: it pops out at Play's top <paramref name="from"/> and springs to its place in the fan (<paramref name="hover"/>),

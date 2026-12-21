@@ -21,6 +21,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The items to clear at step 1, in the owner's order (each with its shadow, the layer <c>id_shadow</c>).</summary>
         public static readonly string[] Cleanup = { "clean_one", "clean_two", "clean_three", "clean_four", "clean_five", "clean_six", "clean_seven", "clean_eight", "clean_nine", "clean_ten", "clean_eleven", "clean_twelve" };
 
+        /// <summary>Each step's own length in milliseconds (the owner's <c>durationMs</c>), step 0 first (0).</summary>
+        public static readonly int[] StepMs = { 0, 480, 1100, 480, 480, 480, 480, 480, 1100, 1100, 480, 480, 480, 480, 480, 480, 480, 950, 480, 960 };
+
         /// <summary>Every layer in z order (the parks first).</summary>
         public static readonly MakeoverLayer[] Layers =
         {

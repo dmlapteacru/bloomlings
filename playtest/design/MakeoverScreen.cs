@@ -963,10 +963,12 @@ namespace Bloomlings.Playtest.Design
                     int piece = step;
                     if (piece == s.Plan.CleanupStep)
                     {
-                        // The cleanup's hand stands on one of its items: a tap clears that one (the first pays the step's price).
-                        p.Hit(Kit.Touch(p, touch), () =>
+                        // The cleanup's hand stands on one of its items: a tap clears that one (the first pays the step's price), or
+                        // the item under the tap where the hand covers another.
+                        p.Hit(Kit.Touch(p, game.CleanupPaid ? circle : touch), () =>
                         {
-                            string? item = e.CleanupTarget(s);
+                            (float tx, float ty) = p.TapPoint;
+                            string? item = e.CleanupAt(r, s, tx, ty) ?? e.CleanupTarget(s);
                             MakeoverClear cleared = item == null ? MakeoverClear.Locked : s.Clear(app.Now, item);
                             app.Sound.Play(cleared == MakeoverClear.Built || cleared == MakeoverClear.Cleared
                                 ? (s.Game.Finished ? SoundCue.Win : SoundCue.PodDone) : SoundCue.Refused);
@@ -986,21 +988,25 @@ namespace Bloomlings.Playtest.Design
         /// <summary>One marker: the pill with the heart and the piece's price (faded while the hearts are short of it), the circle and the hand tapping.</summary>
         private static void Hand(IPainter p, MakeoverEvent e, MakeoverGame game, int step, Box circle, Box pill, bool left, float now)
         {
-            p.Picture(e.Slots.Pill, pill, (w, h) => UiRaster.HeaderPill(w, h, C.HeaderPill.WithAlpha(0.82f)));
-            (Box heart, Box count) = MakeoverLook.PillParts(circle, pill, left);
-            bool short_ = !game.CanAfford(step);
-            if (short_)
+            // The price only while there is one to pay: the cleanup's hand loses its pill once its first item paid the step.
+            if (!(step == game.Plan.CleanupStep && game.CleanupPaid))
             {
-                p.PushAlpha(0.55f);
-            }
+                p.Picture(e.Slots.Pill, pill, (w, h) => UiRaster.HeaderPill(w, h, C.HeaderPill.WithAlpha(0.82f)));
+                (Box heart, Box count) = MakeoverLook.PillParts(circle, pill, left);
+                bool short_ = !game.CanAfford(step);
+                if (short_)
+                {
+                    p.PushAlpha(0.55f);
+                }
 
-            e.DrawCurrency(p, heart);
-            p.Mark("font.shop");
-            var letters = new TextLook(C.TextOnColor, C.CreamFace, C.HeaderPill.Darken(0.55f), 0.06f, 0.02f, 0.12f);
-            p.Text(game.PriceOf(step).ToString(System.Globalization.CultureInfo.InvariantCulture), count.CenterX, count.CenterY, NavigationSkin.Balance, letters.FillTop, count.Width * 1.3f, pill.Height * 0.56f / p.U(NavigationSkin.Balance.Size), letters);
-            if (short_)
-            {
-                p.PopAlpha();
+                e.DrawCurrency(p, heart);
+                p.Mark("font.shop");
+                var letters = new TextLook(C.TextOnColor, C.CreamFace, C.HeaderPill.Darken(0.55f), 0.06f, 0.02f, 0.12f);
+                p.Text(game.PriceOf(step).ToString(System.Globalization.CultureInfo.InvariantCulture), count.CenterX, count.CenterY, NavigationSkin.Balance, letters.FillTop, count.Width * 1.3f, pill.Height * 0.56f / p.U(NavigationSkin.Balance.Size), letters);
+                if (short_)
+                {
+                    p.PopAlpha();
+                }
             }
 
             // The circle: a dark edge, the blue ring, the white face with a soft shade at its foot, and the hand.
@@ -1150,7 +1156,14 @@ namespace Bloomlings.Playtest.Design
         /// hand where the next piece goes, its caption on the side of the hand with room, clear of the two (left out once the
         /// terrace is done or while a piece appears: no hand shows then); "Tap to continue" under all of them.
         /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app, MakeoverSession s)
+        public static Explainer Guide(IPainter p, DesignApp app, MakeoverSession s) => Guide(p, app, s, null, new Box(0f, 0f, 0f, 0f));
+
+        /// <summary>
+        /// The explainer with <paramref name="first"/> of the event's own first (Earth Day's magnifier): at the left under the
+        /// timer, lit and pointed at <paramref name="part"/>, the currency at the right beside it and the chests in the middle under
+        /// the two.
+        /// </summary>
+        public static Explainer Guide(IPainter p, DesignApp app, MakeoverSession s, ExplainItem? first, Box part)
         {
             MakeoverEvent e = s.Event;
             MakeoverGame game = s.Game;
@@ -1178,15 +1191,46 @@ namespace Bloomlings.Playtest.Design
                 bandTop = Math.Max(bandTop, marker.Bottom + gap);
             }
 
-            float bandBottom = bandTop + bandH;
-            chests.At(safe.Left + margin + (chestsBlock.Width / 2f), bandTop + (chestsBlock.Height / 2f))
-                .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
-                .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.3f);
-            ex.Items.Add(chests);
-            currency.At(safe.Right - margin - (currencyBlock.Width / 2f), bandTop + (currencyBlock.Height / 2f))
-                .Spot(r.Plaque, 8f, (r.Plaque.Height / 2f / u) + 8f)
-                .ArrowTo(r.Plaque, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
-            ex.Items.Add(currency);
+            float bandBottom;
+            if (first != null)
+            {
+                // Two rows: the event's own first at the left and the currency at the right, each under its part; the chests in the
+                // middle under them, its arrow rising between the two onto the bar.
+                (_, _, Box firstBlock) = Explainers.Caption(p, first);
+                float rowH = Math.Max(firstBlock.Height, currencyBlock.Height);
+                first.At(safe.Left + margin + (firstBlock.Width / 2f), bandTop + (firstBlock.Height / 2f))
+                    .SpotCircle(part.CenterX, part.CenterY, part.Width / 2f, 8f)
+                    .ArrowTo(part, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
+                ex.Items.Add(first);
+                currency.At(safe.Right - margin - (currencyBlock.Width / 2f), bandTop + (currencyBlock.Height / 2f))
+                    .Spot(r.Plaque, 8f, (r.Plaque.Height / 2f / u) + 8f)
+                    .ArrowTo(r.Plaque, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
+                float second = bandTop + rowH + gap;
+                if (hand && marker.Top < second + chestsBlock.Height + gap && marker.Bottom > second - gap)
+                {
+                    second = Math.Max(second, marker.Bottom + gap);
+                }
+
+                float along = Math.Max(0.1f, Math.Min(0.9f, (safe.CenterX - r.Bar.Left) / Math.Max(1f, r.Bar.Width)));
+                chests.At(safe.CenterX, second + (chestsBlock.Height / 2f))
+                    .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
+                    .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, along);
+                ex.Items.Add(chests);
+                ex.Items.Add(currency);
+                bandBottom = second + chestsBlock.Height;
+            }
+            else
+            {
+                bandBottom = bandTop + bandH;
+                chests.At(safe.Left + margin + (chestsBlock.Width / 2f), bandTop + (chestsBlock.Height / 2f))
+                    .Spot(r.Bar, 8f, (r.Bar.Height / 2f / u) + 8f)
+                    .ArrowTo(r.Bar, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.3f);
+                ex.Items.Add(chests);
+                currency.At(safe.Right - margin - (currencyBlock.Width / 2f), bandTop + (currencyBlock.Height / 2f))
+                    .Spot(r.Plaque, 8f, (r.Plaque.Height / 2f / u) + 8f)
+                    .ArrowTo(r.Plaque, ExplainerEdge.Bottom, ExplainerEdge.Top, 0.5f);
+                ex.Items.Add(currency);
+            }
 
             float lowest = bandBottom;
             if (hand)
@@ -1204,7 +1248,7 @@ namespace Bloomlings.Playtest.Design
                 }
                 else
                 {
-                    float under = Math.Max(marker.Bottom + arrow, marker.Bottom < bandTop ? bandBottom + gap : 0f);
+                    float under = Math.Max(marker.Bottom + arrow, marker.Bottom < (first != null ? bandBottom : bandTop) ? bandBottom + gap : 0f);
                     cy = under + (block.Height / 2f);
                     above = false;
                 }

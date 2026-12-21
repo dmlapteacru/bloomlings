@@ -172,6 +172,32 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba RooftopFinaleBlack = Rgba.FromHex("#0A0508");
 
             /// <summary>
+            /// Earth Day (the owner's park of 2026-12-20): the deep green round the scene on a wider screen (his demo's page), the
+            /// logo's first word in leaf green and its second in sky blue (lighter at their tops) in a deep forest outline, the shovels'
+            /// spent price in warm wood tones, the pointing hand's circle (a forest edge, a leaf green ring, a soft green shade), a
+            /// chest's tooltip's pale face and green letters, the finale's black, the hint ring's cream line in its orange glow
+            /// (his Preview.html's), and the paper round his sketch: <c>minigame.earthday.*</c>.
+            /// </summary>
+            public static readonly Rgba EarthDayBackdrop = Rgba.FromHex("#0C2825");
+            public static readonly Rgba EarthDayLogoGreenTop = Rgba.FromHex("#E2FAA8");
+            public static readonly Rgba EarthDayLogoGreen = Rgba.FromHex("#62BE2C");
+            public static readonly Rgba EarthDayLogoBlueTop = Rgba.FromHex("#D2F1FF");
+            public static readonly Rgba EarthDayLogoBlue = Rgba.FromHex("#2F9DE2");
+            public static readonly Rgba EarthDayLogoOutline = Rgba.FromHex("#173021");
+            public static readonly Rgba EarthDayShovel = Rgba.FromHex("#D8963A");
+            public static readonly Rgba EarthDayShovelTop = Rgba.FromHex("#FFE3A6");
+            public static readonly Rgba EarthDayShovelDeep = Rgba.FromHex("#663F16");
+            public static readonly Rgba EarthDayMarkerEdge = Rgba.FromHex("#173021");
+            public static readonly Rgba EarthDayMarkerRing = Rgba.FromHex("#58B42E");
+            public static readonly Rgba EarthDayMarkerShade = Rgba.FromHex("#DCEFD0");
+            public static readonly Rgba EarthDayTipFace = Rgba.FromHex("#F7FFEE");
+            public static readonly Rgba EarthDayTipInk = Rgba.FromHex("#2E7A2F");
+            public static readonly Rgba EarthDayFinaleBlack = Rgba.FromHex("#050A07");
+            public static readonly Rgba EarthDayHint = Rgba.FromHex("#FFF7AE");
+            public static readonly Rgba EarthDayHintGlow = Rgba.FromHex("#FFA000");
+            public static readonly Rgba EarthDaySketchPaper = Rgba.FromHex("#F3EEE2");
+
+            /// <summary>
             /// Butterfly Catch (the owner's demo of 2026-12-19): the night's stand-in while his meadow loads, the insects' shadows,
             /// the aim's rings (a butterfly lit green, a bee red), the title's gold, the plaques' plum letters and the letters'
             /// outline (his demo's #56214C and #512443), the current net's mint glow (his #83FFBC), the plaques' stand-in and the
@@ -936,6 +962,24 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.rooftop.tip_face"] = RooftopTipFace,
                 ["minigame.rooftop.tip_ink"] = RooftopTipInk,
                 ["minigame.rooftop.finale_black"] = RooftopFinaleBlack,
+                ["minigame.earthday.backdrop"] = EarthDayBackdrop,
+                ["minigame.earthday.logo_green_top"] = EarthDayLogoGreenTop,
+                ["minigame.earthday.logo_green"] = EarthDayLogoGreen,
+                ["minigame.earthday.logo_blue_top"] = EarthDayLogoBlueTop,
+                ["minigame.earthday.logo_blue"] = EarthDayLogoBlue,
+                ["minigame.earthday.logo_outline"] = EarthDayLogoOutline,
+                ["minigame.earthday.shovel"] = EarthDayShovel,
+                ["minigame.earthday.shovel_top"] = EarthDayShovelTop,
+                ["minigame.earthday.shovel_deep"] = EarthDayShovelDeep,
+                ["minigame.earthday.marker_edge"] = EarthDayMarkerEdge,
+                ["minigame.earthday.marker_ring"] = EarthDayMarkerRing,
+                ["minigame.earthday.marker_shade"] = EarthDayMarkerShade,
+                ["minigame.earthday.tip_face"] = EarthDayTipFace,
+                ["minigame.earthday.tip_ink"] = EarthDayTipInk,
+                ["minigame.earthday.finale_black"] = EarthDayFinaleBlack,
+                ["minigame.earthday.hint"] = EarthDayHint,
+                ["minigame.earthday.hint_glow"] = EarthDayHintGlow,
+                ["minigame.earthday.sketch_paper"] = EarthDaySketchPaper,
                 ["minigame.butterfly.night_top"] = ButterflyNightTop,
                 ["minigame.butterfly.night_bottom"] = ButterflyNightBottom,
                 ["minigame.butterfly.shadow"] = ButterflyShadow,

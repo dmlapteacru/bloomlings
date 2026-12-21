@@ -212,6 +212,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Where step <paramref name="step"/>'s marker stands in the scene (scene pixels); for the cleanup step, on <see cref="CleanupTarget"/>.</summary>
         public abstract (float X, float Y) Anchor(MakeoverSession s, int step);
 
+        /// <summary>
+        /// The cleanup item under the page point (<paramref name="x"/>, <paramref name="y"/>), if any: a tap on the cleanup's hand
+        /// where it covers another item clears that one rather than the hand's (none by default).
+        /// </summary>
+        public virtual string? CleanupAt(MakeoverRegions r, MakeoverSession s, float x, float y) => null;
+
         /// <summary>The cleanup item the cleanup step's marker points at and its tap clears: the first one remaining (null: none).</summary>
         public virtual string? CleanupTarget(MakeoverSession s)
         {

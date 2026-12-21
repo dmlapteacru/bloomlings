@@ -634,6 +634,21 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The page opened from its bubble at <paramref name="now"/> (the event's own first-entry show, <see cref="MakeoverEvent.Entered"/>).</summary>
         public void Entered(float now) => Event.Entered(this, now);
 
+        /// <summary>
+        /// Sets the event's mark <paramref name="flag"/> (<see cref="MakeoverGame.SetFlag"/>, e.g. Earth Day's sketch shown on the first
+        /// entry) and writes it; false when it was set already.
+        /// </summary>
+        public bool Mark(string flag)
+        {
+            if (!Game.SetFlag(flag))
+            {
+                return false;
+            }
+
+            Save();
+            return true;
+        }
+
         /// <summary>The event's currency given (a win's, or the prototype's test tap).</summary>
         public void AddCurrency(int count)
         {
@@ -659,7 +674,9 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public void Set(int progress, int currency, float now, MakeoverFinale finale = MakeoverFinale.Completed, string? avatar = null)
         {
-            Game = new MakeoverGame(Plan, progress, currency, Game.Run, finale, null, avatar);
+            var next = new MakeoverGame(Plan, progress, currency, Game.Run, finale, null, avatar);
+            next.KeepFlags(Game);
+            Game = next;
             Reset(now);
             Save();
         }

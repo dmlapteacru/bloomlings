@@ -803,6 +803,29 @@ minigame.rooftop.avatar.sprig_heart_king_motion,Heart King
 minigame.rooftop.explain.chests,"Every chapter opens|a ^chest^: tap one|to see its prizes"
 minigame.rooftop.explain.hand,"Tap any *hand* to build|that piece there"
 minigame.rooftop.explain.currency,"Win levels to earn|*hearts*: each piece|costs a few"
+minigame.earthday.title,Earth Day
+minigame.earthday.bubble,Earth Day
+minigame.earthday.ready,The park is green again!
+minigame.earthday.chapter,Chapter {0} complete!
+minigame.earthday.empty,Win levels to earn shovels!
+minigame.earthday.again,Start over
+minigame.earthday.tip,{0} more pieces to earn:
+minigame.earthday.tip_one,1 more piece to earn:
+minigame.earthday.tip_final,{0} more pieces to finish|the park and to earn:
+minigame.earthday.tip_final_one,1 more piece to finish|the park and to earn:
+minigame.earthday.tip_done,You earned:
+minigame.earthday.skip,Skip
+minigame.earthday.complete,Event Complete!
+minigame.earthday.tap_open,Tap to Open
+minigame.earthday.collect,Collect
+minigame.earthday.retry,Not saved yet: tap Collect again
+minigame.earthday.watch,Watch Again
+minigame.earthday.sketch,How the park will look
+minigame.earthday.sketch_close,Tap to return to the park
+minigame.earthday.explain.chests,"Every chapter opens|a ^chest^: tap one|to see its prizes"
+minigame.earthday.explain.hand,"Tap litter to clear it,|then any *hand* to build|that piece there"
+minigame.earthday.explain.currency,"Win levels to earn|*shovels*: each piece|costs a few"
+minigame.earthday.explain.magnifier,"Tap the *magnifier*|to see the park|as it will be"
 dev.fps,FPS
 minigame.butterfly.title,Butterfly Catch
 minigame.butterfly.bubble,Butterflies

@@ -257,7 +257,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>The saved lines' own keys (<see cref="MakeoverGame.Format"/>), which the currency's key may not take.</summary>
-        private static readonly string[] ReservedKeys = { "progress", "built", "run", "finale", "chest", "avatar", "cleared", "cleanup" };
+        private static readonly string[] ReservedKeys = { "progress", "built", "run", "finale", "chest", "avatar", "cleared", "cleanup", "flags" };
 
         /// <summary>
         /// Every step's requirements are earlier steps (1 up to the step before it; step 0 none), so the plan's order builds them all
@@ -492,6 +492,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     public class MakeoverGame
     {
         private readonly List<string> _cleared = new List<string>();
+        private readonly List<string> _flags = new List<string>();
 
         /// <summary>A makeover with its first <paramref name="progress"/> pieces built in the plan's order (the playtest's jumps, the tests).</summary>
         public MakeoverGame(MakeoverPlan plan, int progress = 0, int? currency = null, int run = 1, MakeoverFinale finale = MakeoverFinale.None,
@@ -524,6 +525,56 @@ namespace Bloomlings.Client.Meta.MiniGames
             Avatar = state.Avatar;
             CleanupPaid = state.CleanupPaid;
             _cleared.AddRange(state._cleared);
+            _flags.AddRange(state._flags);
+        }
+
+        /// <summary>
+        /// The event's own marks, kept with its state and through a start over (e.g. Earth Day's sketch shown on the first entry):
+        /// names of letters, digits and "_" only, sorted, saved as "flags=a,b" only when there is one.
+        /// </summary>
+        public IReadOnlyList<string> Flags => _flags;
+
+        /// <summary>Whether the mark <paramref name="flag"/> is set.</summary>
+        public bool HasFlag(string flag) => _flags.Contains(flag);
+
+        /// <summary>Sets the mark <paramref name="flag"/> (false when it was set already or is no valid name).</summary>
+        public bool SetFlag(string flag)
+        {
+            if (!IsFlagName(flag) || _flags.Contains(flag))
+            {
+                return false;
+            }
+
+            _flags.Add(flag);
+            _flags.Sort(StringComparer.Ordinal);
+            return true;
+        }
+
+        /// <summary>Copies <paramref name="other"/>'s marks into this game (a session's state replaced by the playtest's jumps keeps them).</summary>
+        public void KeepFlags(MakeoverGame other)
+        {
+            foreach (string flag in other._flags)
+            {
+                SetFlag(flag);
+            }
+        }
+
+        private static bool IsFlagName(string? flag)
+        {
+            if (string.IsNullOrEmpty(flag))
+            {
+                return false;
+            }
+
+            foreach (char c in flag!)
+            {
+                if (!(c == '_' || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>A makeover with the pieces <paramref name="steps"/> built (those whose needs are among them; the rest dropped).</summary>
@@ -865,8 +916,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>
         /// The state as the playtest saves it ("progress=7" the count built, "built=1,2,5,…" the pieces, the currency under its key
         /// ("hearts=3"), "run=1", and once the makeover is done "finale=opened", "chest=coins:500;…" and once picked
-        /// "avatar=avatar.…"); while the cleanup step is under way also "cleared=a,b" (its items cleared) and "cleanup=paid", each
-        /// written only when it holds something, so a makeover without a cleanup writes what Rooftop Romance always wrote.
+        /// "avatar=avatar.…"); while the cleanup step is under way also "cleared=a,b" (its items cleared) and "cleanup=paid", and the
+        /// event's marks "flags=a,b" (<see cref="Flags"/>), each written only when it holds something, so a makeover without a cleanup writes what Rooftop Romance always wrote.
         /// </summary>
         public string[] Format()
         {
@@ -909,6 +960,11 @@ namespace Bloomlings.Client.Meta.MiniGames
                 lines.Add("cleanup=paid");
             }
 
+            if (_flags.Count > 0)
+            {
+                lines.Add("flags=" + string.Join(",", _flags));
+            }
+
             return lines.ToArray();
         }
 
@@ -927,6 +983,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             string? avatar = null;
             bool paid = false;
             var cleared = new List<string>();
+            var flags = new List<string>();
             if (lines != null)
             {
                 foreach (string line in lines)
@@ -980,6 +1037,13 @@ namespace Bloomlings.Client.Meta.MiniGames
                         case "cleanup":
                             paid = text == "paid";
                             continue;
+                        case "flags":
+                            foreach (string part in text.Split(','))
+                            {
+                                flags.Add(part.Trim());
+                            }
+
+                            continue;
                     }
 
                     if (!int.TryParse(text, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int value))
@@ -1006,6 +1070,11 @@ namespace Bloomlings.Client.Meta.MiniGames
                 ? FromBuilt(plan, built, currency, run, finale, chest, avatar)
                 : new MakeoverGame(plan, progress, currency, run, finale, chest, avatar);
             game.RestoreCleanup(paid, cleared);
+            foreach (string flag in flags)
+            {
+                game.SetFlag(flag);
+            }
+
             return game;
         }
 

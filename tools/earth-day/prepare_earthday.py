@@ -288,6 +288,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The items to clear at step 1, in the owner's order (each with its shadow, the layer <c>id_shadow</c>).</summary>
         public static readonly string[] Cleanup = { %(cleanup)s };
 
+        /// <summary>Each step's own length in milliseconds (the owner's <c>durationMs</c>), step 0 first (0).</summary>
+        public static readonly int[] StepMs = { 0, %(step_ms)s };
+
         /// <summary>Every layer in z order (the parks first).</summary>
         public static readonly MakeoverLayer[] Layers =
         {
@@ -311,6 +314,7 @@ namespace Bloomlings.Client.UI.Design
 }
 ''' % {'width': scene['width'], 'height': scene['height'], 'last': len(scene['steps']),
        'frames': len(raw), 'fps': cs_float(finale_fps), 'cleanup': ', '.join(cs_string(c) for c in scene['cleanup']),
+       'step_ms': ', '.join(str(int(st['durationMs'])) for st in sorted(scene['steps'], key=lambda st: st['step'])),
        'rows': '\n'.join(rows), 'water_layer': WATER_LAYER, 'nw': cs_float(water['picture'][0]), 'nh': cs_float(water['picture'][1]),
        'cx': cs_float(cx), 'cy': cs_float(cy), 'cw': cs_float(cw), 'ch': cs_float(ch), 'water_frames': water['frames'],
        'water_seconds': cs_float(water['seconds'])}

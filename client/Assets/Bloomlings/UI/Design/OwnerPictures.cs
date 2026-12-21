@@ -648,6 +648,34 @@ namespace Bloomlings.Client.UI.Design
             picture == RooftopDay || picture == RooftopNight || picture == RooftopFinaleStill || picture == RooftopFinaleBlur ? picture + ".jpg" : picture;
 
         /// <summary>
+        /// Earth Day's pictures (the owner's pack of 2026-12-20, prepared by <c>tools/earth-day/prepare_earthday.py</c>), in the Decor
+        /// folder: the park in the morning, by day and at sunset (opaque JPEGs, the scene's whole 887 x 1774), its objects and the
+        /// litter (<c>earthday-&lt;object&gt;</c>, drawn stretched to their layers' boxes), their soft shadows
+        /// (<c>earthday-shadow-&lt;kind&gt;</c>), the chapters' chests closed and open (<c>earthday-chest-&lt;name&gt;[-open]</c>),
+        /// his shovel (the event's currency), magnifier, sketch (a JPEG aligned with the scene), the finale's still and its blur, and
+        /// Home's bubble, the planet in leaves. The layers' names come from <see cref="EarthDayScene.Layers"/>.
+        /// </summary>
+        public const string EarthDayMorning = "earthday-morning", EarthDayDay = "earthday-day", EarthDaySunset = "earthday-sunset";
+
+        public const string EarthDayPrefix = "earthday-", EarthDayShadowPrefix = "earthday-shadow-", EarthDayChestPrefix = "earthday-chest-";
+
+        public const string EarthDayBubble = "bubble-earthday";
+
+        /// <summary>The owner's shovel (the event's currency), his magnifier (the sketch's button) and his sketch of the park done.</summary>
+        public const string EarthDayShovel = "earthday-shovel", EarthDayZoom = "earthday-zoom", EarthDaySketch = "earthday-sketch";
+
+        /// <summary>The finale's still with the heroes (the owner's video's last frame, opaque) and its blurred copy.</summary>
+        public const string EarthDayFinaleStill = "earthday-finale-still", EarthDayFinaleBlur = "earthday-finale-blur";
+
+        /// <summary>A chapter's chest by its name (sprout, tulip, butterfly, earth), closed or open.</summary>
+        public static string EarthDayChest(string name, bool open) => EarthDayChestPrefix + name + (open ? "-open" : string.Empty);
+
+        /// <summary>A picture's file in the Decor folder: the parks, the sketch and the finale's still and blur are JPEGs, the rest PNGs.</summary>
+        public static string EarthDayFile(string picture) =>
+            picture == EarthDayMorning || picture == EarthDayDay || picture == EarthDaySunset || picture == EarthDaySketch
+            || picture == EarthDayFinaleStill || picture == EarthDayFinaleBlur ? picture + ".jpg" : picture;
+
+        /// <summary>
         /// Home's team (the owner's mockup of 2026-12-17, <c>tools/home-team/source/mockup/</c>), in the Decor folder: the
         /// Looks bubble's T-shirt with a brush, and each skin's Wardrobe V3 picture, <c>team-&lt;hero&gt;-&lt;skin&gt;</c>
         /// (<see cref="HomeTeamCatalog"/>: the editor's badges and skin cards).
@@ -831,6 +859,15 @@ namespace Bloomlings.Client.UI.Design
             BloomPassBubble => "ui.home.bubble.bloompass",
             FlowerPopBubble => "ui.home.bubble.flowerpop",
             _ when FlowerPopSlot(picture) is string slot => slot,
+            EarthDayMorning or EarthDayDay or EarthDaySunset => "ui.minigame.earthday.ground",
+            EarthDayBubble => "ui.home.bubble.earthday",
+            EarthDayShovel => "ui.minigame.earthday.shovel",
+            EarthDayZoom => "ui.minigame.earthday.magnifier",
+            EarthDaySketch => "ui.minigame.earthday.sketch",
+            EarthDayFinaleStill or EarthDayFinaleBlur => "ui.minigame.earthday.finale",
+            _ when picture.StartsWith(EarthDayChestPrefix, System.StringComparison.Ordinal) => "ui.minigame.earthday.chest",
+            _ when picture.StartsWith(EarthDayShadowPrefix, System.StringComparison.Ordinal) => "ui.minigame.earthday.shadow",
+            _ when picture.StartsWith(EarthDayPrefix, System.StringComparison.Ordinal) => "ui.minigame.earthday.layer",
             RooftopDay => "ui.minigame.rooftop.ground",
             RooftopNight => "ui.minigame.rooftop.ground",
             RooftopBubble => "ui.home.bubble.rooftop",
