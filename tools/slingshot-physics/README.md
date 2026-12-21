@@ -53,3 +53,10 @@ simple bot nothing, a thing in the lower storey an acorn each, so the casual bot
 simple one; a front row packed tight costs more than the same things spread (a shoved thing drags its neighbours). The
 numbers of 2026-12-14: simple 4, 5, 6, 7, 8, 9; greedy at least 4 on every table; casual 8.7 to 11.7 a table, 61.8 in all,
 which the physics game's 75 starting acorns cover with a fifth to spare. `--first` shows which strikes take the most at once.
+
+Packs (the owner's word of 2026-12-21: "stacked in packs, in several levels, layers, rows"): `PhysicsItems.Block`, `Steps`,
+`Courses`, `Shelf`, `Lying` with `Stops`, and `Pile` give their pieces from the bottom up; `PhysicsVolumes` lists the storeys
+(whole courses of 0.32, so different things of one storey carry one level shelf) and how many rows of each kind the 2.2 deep
+table takes. `Place` sets every piece down touching exactly what its solids meet, so a cup's handle that overlaps its
+neighbour by a hair lifts the cup onto it: use the helpers' pitches. A pack three by two by three of any kind strays under
+0.01 cells in four seconds, a stall of five storeys about 0.015 (`EveryKindsPack_StandsRockStill_AndSurvivesAKnockOnTheTable`).

@@ -913,7 +913,7 @@ namespace Bloomlings.Client.UI.Design
         {
             PhysicsRotation turn = part.Tilt != 0f ? rotation.After(PhysicsRotation.About(0f, 0f, 1f, part.Tilt)) : rotation;
             (float ox, float oy, float oz) = rotation.Rotate(part.X, part.Y, part.Z);
-            node.Set(part.Shape, x + ox, y + oy, z + oz, part.Width, part.Height, part.Depth, part.Foot, turn);
+            node.Set(part.Shape, x + ox, y + oy, z + oz, part.Width, part.Height, part.Depth, part.Foot, turn, part.Profile);
         }
 
         /// <summary>Adds a free solid (the table's parts, the acorn's).</summary>
@@ -1542,7 +1542,7 @@ namespace Bloomlings.Client.UI.Design
                     // A round solid under it: the touch on the line from its middle (across its axis for a lying round part).
                     float dx = cx - other.Cx, dy = cy - other.Cy, dz = cz - other.Cz;
                     float along = 0f;
-                    if (other.Shape == PhysicsPartShape.Cylinder || other.Shape == PhysicsPartShape.Frustum)
+                    if (IsTurned(other.Shape))
                     {
                         float middle = (dx * other.Bx) + (dy * other.By) + (dz * other.Bz);
                         dx -= middle * other.Bx;
@@ -1633,7 +1633,7 @@ namespace Bloomlings.Client.UI.Design
         {
             axis = 0;
             top = 0f;
-            int from = node.Shape == PhysicsPartShape.Box ? 0 : node.Shape == PhysicsPartShape.Cylinder || node.Shape == PhysicsPartShape.Frustum ? 1 : -1;
+            int from = node.Shape == PhysicsPartShape.Box ? 0 : IsTurned(node.Shape) ? 1 : -1;
             int to = node.Shape == PhysicsPartShape.Box ? 2 : from;
             for (int k = Math.Max(0, from); from >= 0 && k <= to; k++)
             {
@@ -1661,7 +1661,7 @@ namespace Bloomlings.Client.UI.Design
             radius = 0f;
             if (node.Shape != PhysicsPartShape.Box)
             {
-                radius = axis > 0 ? node.Hx : node.Hx * node.Foot;
+                radius = node.Hx * (axis > 0 ? node.Head : node.Foot);
                 a = 0;
                 b = 2;
             }
@@ -1792,6 +1792,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How high over the table an item's foot may be and still cast a blob shadow on it (cells).</summary>
         public const float ShadowReach = 1.2f;
 
+        /// <summary>Whether a solid is round about its own axis with flat ends: a cylinder, a frustum or one turned by a half outline.</summary>
+        internal static bool IsTurned(PhysicsPartShape shape) => shape == PhysicsPartShape.Cylinder || shape == PhysicsPartShape.Frustum || shape == PhysicsPartShape.Turned;
+
         /// <summary>One solid placed in the world: its shape, middle, frame (three unit axes), half sizes and its page bounds.</summary>
         internal struct Node
         {
@@ -1799,6 +1802,10 @@ namespace Bloomlings.Client.UI.Design
             public float Cx, Cy, Cz;
             public float Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz;
             public float Hx, Hy, Hz, Foot;
+
+            /// <summary>A turned solid's half outline (<see cref="PhysicsPartShape.Turned"/>), else null; its top's radius as a share of its widest.</summary>
+            public PhysicsProfile? Profile;
+            public float Head;
             public int Item, Part, Tag;
 
             /// <summary>The item's stable id (<see cref="VolumeItem.Id"/>, else its place in the order added); −1 for a free solid.</summary>
@@ -1810,7 +1817,7 @@ namespace Bloomlings.Client.UI.Design
             public bool Ghost;
             public float Depth, MinU, MaxU, MinV, MaxV;
 
-            public void Set(PhysicsPartShape shape, float x, float y, float z, float width, float height, float depth, float foot, PhysicsRotation turn)
+            public void Set(PhysicsPartShape shape, float x, float y, float z, float width, float height, float depth, float foot, PhysicsRotation turn, PhysicsProfile? profile = null)
             {
                 Shape = shape;
                 Cx = x;
@@ -1821,13 +1828,15 @@ namespace Bloomlings.Client.UI.Design
                 (Wx, Wy, Wz) = turn.Rotate(0f, 0f, 1f);
                 Hx = width / 2f;
                 Hy = height / 2f;
-                Hz = (shape == PhysicsPartShape.Cylinder || shape == PhysicsPartShape.Frustum || shape == PhysicsPartShape.Sphere ? width : depth) / 2f;
+                Hz = (IsTurned(shape) || shape == PhysicsPartShape.Sphere ? width : depth) / 2f;
                 if (shape == PhysicsPartShape.Sphere)
                 {
                     Hy = Hx;
                 }
 
-                Foot = shape == PhysicsPartShape.Frustum ? foot : 1f;
+                Profile = profile;
+                Foot = profile != null ? profile.Foot : shape == PhysicsPartShape.Frustum || shape == PhysicsPartShape.Ellipsoid ? foot : 1f;
+                Head = profile != null ? profile.Top : 1f;
             }
 
             public void Axis(int index, out float x, out float y, out float z)
@@ -1855,7 +1864,14 @@ namespace Bloomlings.Client.UI.Design
                         return;
                     case PhysicsPartShape.Ellipsoid:
                     {
-                        float e = (float)Math.Sqrt((Hx * a * Hx * a) + (Hy * b * Hy * b) + (Hz * w * Hz * w));
+                        // A whole ball's extent, or past its flat (cut at Hy) the flat's rim.
+                        float whole = Hy / Foot, level = (float)Math.Sqrt((Hx * a * Hx * a) + (Hz * w * Hz * w));
+                        float e = (float)Math.Sqrt((level * level) + (whole * b * whole * b));
+                        if (whole * whole * Math.Abs(b) > Hy * e)
+                        {
+                            e = (Hy * Math.Abs(b)) + (level * (float)Math.Sqrt(Math.Max(0f, 1f - (Foot * Foot))));
+                        }
+
                         low = c - e;
                         high = c + e;
                         return;
@@ -1868,6 +1884,23 @@ namespace Bloomlings.Client.UI.Design
                         float top = Hy * b, rTop = Hx * radial, rFoot = Hx * Foot * radial;
                         low = c + Math.Min(top - rTop, -top - rFoot);
                         high = c + Math.Max(top + rTop, -top + rFoot);
+                        return;
+                    }
+
+                    case PhysicsPartShape.Turned:
+                    {
+                        float radial = Hx * (float)Math.Sqrt((a * a) + (w * w)), up = Hy * b;
+                        low = float.MaxValue;
+                        high = float.MinValue;
+                        for (int i = 0; i < Profile!.Count; i++)
+                        {
+                            float at = up * Profile.Y(i), reach = radial * Profile.Radius(i);
+                            low = Math.Min(low, at - reach);
+                            high = Math.Max(high, at + reach);
+                        }
+
+                        low += c;
+                        high += c;
                         return;
                     }
 

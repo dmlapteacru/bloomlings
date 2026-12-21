@@ -584,10 +584,13 @@ namespace Bloomlings.Client.Tests
                 {
                     case PhysicsPartShape.Cylinder:
                     case PhysicsPartShape.Frustum:
+                    case PhysicsPartShape.Turned:
                         inside = Math.Abs(y) <= hy + Slack && Math.Sqrt((x * x) + (z * z)) <= b.Radius(y) + Slack;
                         break;
                     case PhysicsPartShape.Ellipsoid:
-                        inside = Math.Sqrt(((x / hx) * (x / hx)) + ((y / hy) * (y / hy)) + ((z / hz) * (z / hz))) <= 1f + (Slack / Math.Min(hx, Math.Min(hy, hz)));
+                        // Under its flats, and inside the whole ball they cut.
+                        float whole = hy / b.Foot;
+                        inside = Math.Abs(y) <= hy + Slack && Math.Sqrt(((x / hx) * (x / hx)) + ((y / whole) * (y / whole)) + ((z / hz) * (z / hz))) <= 1f + (Slack / Math.Min(hx, Math.Min(hy, hz)));
                         break;
                     case PhysicsPartShape.Roof:
                         // Under both slopes from the eaves (y = −hy at x = ±hx) to the ridge (y = hy at x = 0).

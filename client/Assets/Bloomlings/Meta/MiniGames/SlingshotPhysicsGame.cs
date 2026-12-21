@@ -311,8 +311,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Every body slows a little in the air (a second): falls stay lively, but nothing slides for ever.</summary>
         public const float LinearDamping = 0.1f;
 
-        /// <summary>The table's friction, and how near the floor (cells) an item's lowest point counts as landed.</summary>
-        public const float TableFriction = 0.45f, FloorTouch = 0.05f;
+        /// <summary>
+        /// Every body's spin slows a little in the air too (a second); what stops a rolling thing is the ground's rolling
+        /// resistance (<see cref="PhysicsItemSpec.Rolling"/>), not this.
+        /// </summary>
+        public const float AngularDamping = 0.35f;
+
+        /// <summary>How near the floor (cells) an item's lowest point counts as landed.</summary>
+        public const float FloorTouch = 0.05f;
 
         /// <summary>Steps the stage may take to settle before the first shot (it rests sooner).</summary>
         public const int SettleSteps = 240;
@@ -594,6 +600,26 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             return most;
+        }
+
+        /// <summary>
+        /// The tests' push on the whole table: every item set moving at (<paramref name="vx"/>, <paramref name="vz"/>) cells a
+        /// second along it, as if the table had been knocked under them, then <paramref name="seconds"/> of the world without
+        /// damage. The table is no longer the game's after it.
+        /// </summary>
+        internal void Nudge(float vx, float vz, float seconds)
+        {
+            foreach (PhysicsItem item in _items)
+            {
+                item.Body.SetActivationState(true);
+                item.Body.Velocity = new JVector(vx, 0f, vz);
+            }
+
+            _damage = false;
+            for (int i = 0; i < StepsOf(seconds); i++)
+            {
+                _world.Step(Step, false);
+            }
         }
 
         /// <summary>Whether everything stands still: every item slower than <see cref="CalmSpeed"/> (or asleep).</summary>
@@ -1025,20 +1051,25 @@ namespace Bloomlings.Client.Meta.MiniGames
                 NarrowPhaseFilter = _impacts,
             };
 
+            // Things resting on each other may sink this little into each other (cells), so five storeys do not settle by a hair each.
+            _world.ContactSettings.AllowedPenetration = 0.004f;
+            _world.PostSubStep += _ => PhysicsBodies.Roll(_items);
             RigidBody table = _world.CreateRigidBody();
             table.AddShape(new BoxShape(PhysicsView.TableWidth, PhysicsView.TableThickness, PhysicsView.TableDepth));
             table.Position = new JVector(PhysicsView.TableWidth / 2f, -PhysicsView.TableThickness / 2f, 0f);
             table.MotionType = MotionType.Static;
-            table.Friction = TableFriction;
+            table.Friction = PhysicsItems.ClothFriction;
+            table.Restitution = PhysicsItems.ClothRestitution;
             table.Tag = TableTag;
             RigidBody floor = _world.CreateRigidBody();
             floor.AddShape(new BoxShape(PhysicsView.TableWidth + (4f * OffX), 1f, 4f * OffZ));
             floor.Position = new JVector(PhysicsView.TableWidth / 2f, PhysicsView.FloorY - 0.5f, 0f);
             floor.MotionType = MotionType.Static;
-            floor.Friction = TableFriction;
+            floor.Friction = PhysicsItems.ClothFriction;
+            floor.Restitution = PhysicsItems.ClothRestitution;
             floor.Tag = FloorTag;
 
-            foreach (PhysicsPlacement place in PhysicsItems.Place(_stages[stage].Pieces))
+            foreach (PhysicsPlacement place in _stages[stage].Placements)
             {
                 _items.Add(CreateItem(place));
             }
@@ -1057,40 +1088,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             Freeze();
         }
 
-        /// <summary>A body for a placed piece: its solids from <see cref="PhysicsVolumes.Parts"/> round its centre of mass, its mass density × volume.</summary>
+        /// <summary>A body for a placed piece (<see cref="PhysicsBodies.Create"/>).</summary>
         private PhysicsItem CreateItem(PhysicsPlacement place)
         {
             PhysicsItemSpec spec = PhysicsItems.Of(place.Kind);
             IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(place.Kind, place.Span);
-
-            // The centre of mass of the solids, in the item's frame: the body turns about it.
-            var solids = new List<RigidBodyShape>();
-            JVector com = JVector.Zero;
-            float volume = 0f;
-            foreach (PhysicsPart part in parts)
-            {
-                RigidBodyShape shape = Solid(part, JVector.Zero);
-                shape.CalculateMassInertia(out _, out JVector c, out float m);
-                com += c * m;
-                volume += m;
-            }
-
-            com *= 1f / volume;
-            foreach (PhysicsPart part in parts)
-            {
-                solids.Add(Solid(part, -com));
-            }
-
-            RigidBody body = _world.CreateRigidBody();
-            body.AddShapes(solids);
-            body.SetMassInertia(spec.Density * volume);
-            PhysicsRotation turn = place.Rotation;
-            var orientation = new JQuaternion(turn.X, turn.Y, turn.Z, turn.W);
-            body.Orientation = orientation;
-            body.Position = new JVector(place.X, place.Y, place.Z) + JVector.Transform(com, orientation);
-            body.Friction = spec.Friction;
-            body.Restitution = spec.Restitution;
-            body.Damping = (PerStep(LinearDamping), PerStep(spec.AngularDamping));
+            RigidBody body = PhysicsBodies.Create(_world, spec, place, parts, out JVector com);
+            body.Damping = (PerStep(LinearDamping), PerStep(AngularDamping));
             var item = new PhysicsItem(_nextId++, spec, place, parts, body, com);
             body.Tag = item;
             return item;
@@ -1098,59 +1102,6 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>A damping rate a second as the share of velocity lost each step.</summary>
         private static float PerStep(float rate) => 1f - (float)Math.Exp(-rate * Step);
-
-        /// <summary>One solid of an item as a collider, moved by <paramref name="shift"/> (the item's frame round its centre of mass).</summary>
-        private static RigidBodyShape Solid(PhysicsPart part, JVector shift)
-        {
-            JMatrix turn = part.Tilt != 0f ? JMatrix.CreateRotationZ(part.Tilt) : JMatrix.Identity;
-            RigidBodyShape shape;
-            switch (part.Shape)
-            {
-                case PhysicsPartShape.Cylinder:
-                    shape = new CylinderShape(part.Height, part.Width / 2f);
-                    break;
-                case PhysicsPartShape.Sphere:
-                    shape = new SphereShape(part.Width / 2f);
-                    break;
-                case PhysicsPartShape.Ellipsoid:
-                    shape = new SphereShape(0.5f);
-                    turn = turn * JMatrix.CreateScale(part.Width, part.Height, part.Depth);
-                    break;
-                case PhysicsPartShape.Frustum:
-                {
-                    // Two rings: the top's diameter is the width, the foot's a share of it.
-                    var points = new List<JVector>();
-                    const int Sides = 16;
-                    for (int i = 0; i < Sides; i++)
-                    {
-                        double a = 2.0 * Math.PI * i / Sides;
-                        float c = (float)Math.Cos(a), s = (float)Math.Sin(a);
-                        points.Add(new JVector(c * part.Width / 2f, part.Height / 2f, s * part.Depth / 2f));
-                        points.Add(new JVector(c * part.Width * part.Foot / 2f, -part.Height / 2f, s * part.Depth * part.Foot / 2f));
-                    }
-
-                    shape = new PointCloudShape((IEnumerable<JVector>)points);
-                    break;
-                }
-
-                case PhysicsPartShape.Roof:
-                {
-                    float w = part.Width / 2f, h = part.Height / 2f, d = part.Depth / 2f;
-                    shape = new PointCloudShape((IEnumerable<JVector>)new[]
-                    {
-                        new JVector(-w, -h, -d), new JVector(w, -h, -d), new JVector(0f, h, -d),
-                        new JVector(-w, -h, d), new JVector(w, -h, d), new JVector(0f, h, d),
-                    });
-                    break;
-                }
-
-                default:
-                    shape = new BoxShape(part.Width, part.Height, part.Depth);
-                    break;
-            }
-
-            return new TransformedShape(shape, new JVector(part.X, part.Y, part.Z) + shift, turn);
-        }
 
         /// <summary>A point as a solid (a cast's hit, for its distance from the solid it hit).</summary>
         private readonly struct PointSupport : ISupportMappable

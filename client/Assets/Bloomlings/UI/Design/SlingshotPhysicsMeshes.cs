@@ -93,6 +93,11 @@ namespace Bloomlings.Client.UI.Design
 
         public float Radius(float y)
         {
+            if (_node.Profile != null)
+            {
+                return _node.Hx * _node.Profile.At(y / _node.Hy);
+            }
+
             if (_node.Shape != PhysicsPartShape.Frustum)
             {
                 return _node.Hx;
@@ -170,6 +175,7 @@ namespace Bloomlings.Client.UI.Design
                     break;
                 case PhysicsPartShape.Cylinder:
                 case PhysicsPartShape.Frustum:
+                case PhysicsPartShape.Turned:
                     RoundProfile();
                     break;
             }
@@ -204,6 +210,7 @@ namespace Bloomlings.Client.UI.Design
                     break;
                 case PhysicsPartShape.Cylinder:
                 case PhysicsPartShape.Frustum:
+                case PhysicsPartShape.Turned:
                     RoundBody();
                     break;
                 case PhysicsPartShape.Sphere:
@@ -1562,7 +1569,7 @@ namespace Bloomlings.Client.UI.Design
 
         // ================= Cylinders and frustums =================
 
-        private bool IsRound() => _node.Shape == PhysicsPartShape.Cylinder || _node.Shape == PhysicsPartShape.Frustum;
+        private bool IsRound() => VolumeRenderer.IsTurned(_node.Shape);
 
         private static readonly float[] RingCos = Trig(N + 1, 0.0, true), RingSin = Trig(N + 1, 0.0, false);
         private static readonly float[] MidCos = Trig(N, 0.5, true), MidSin = Trig(N, 0.5, false);
@@ -1587,14 +1594,21 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         private void RoundProfile()
         {
-            float rt = _node.Hx, rf = _node.Hx * _node.Foot, h = _node.Hy;
-            VolumeTurn turn = _node.Skin.Turn;
+            float rt = _node.Hx * _node.Head, rf = _node.Hx * _node.Foot, h = _node.Hy;
+            PhysicsProfile? profile = _node.Profile;
+            VolumeTurn turn = profile != null ? default : _node.Skin.Turn;
             float e0 = Turned(turn, 0f), e1 = Turned(turn, 1f);
             float rho = Math.Min(0.11f, RoundShare * 2f * Math.Min(h, Math.Min(rf * e0, rt * e1)));
             _rho = rho;
             float lean = (rt - rf) / (2f * h);
             SideNormal(turn, rf, lean, h, 0f, out float fnr, out float fny);
             SideNormal(turn, rf, lean, h, 1f, out float tnr, out float tny);
+
+            if (profile != null)
+            {
+                RingNormal(profile, 0, 1, out fnr, out fny);
+                RingNormal(profile, profile.Count - 2, profile.Count - 1, out tnr, out tny);
+            }
 
             // The foot: the corner (rf, −h) between the cap's normal (0, −1) and the side's; the top's the same way.
             Fillet(rf * e0, -h, 0f, -1f, fnr, fny, rho, FootFlat, false);
@@ -1621,6 +1635,11 @@ namespace Bloomlings.Client.UI.Design
                 SideNormal(turn, rf, lean, h, tt, out _pnr[row], out _pny[row]);
             }
 
+            if (profile != null)
+            {
+                ProfileSide(profile, y0, y1);
+            }
+
             // The side bends a little toward its ends (its pillow): lighter up top, darker toward its foot.
             for (int row = FootSide; row <= TopSide; row++)
             {
@@ -1643,6 +1662,65 @@ namespace Bloomlings.Client.UI.Design
             World(0f, 1f, 0f, out float tx, out float ty, out float tz);
             _faceSeen[3] = SlingshotPhysicsVolume.Facing(tx, ty, tz);
             _faceSeen[2] = SlingshotPhysicsVolume.Facing(-tx, -ty, -tz);
+        }
+
+        /// <summary>
+        /// A half outline's side between its rounded ends: a row on each of its inner rings (the solid's own corners, their normals
+        /// between their two slopes, so it shades as one smooth curve), the rows left over halving the widest gaps.
+        /// </summary>
+        private void ProfileSide(PhysicsProfile profile, float y0, float y1)
+        {
+            float h = _node.Hy;
+            int row = FootSide + 1;
+            for (int i = 1; i + 1 < profile.Count && row < TopSide; i++)
+            {
+                float y = h * profile.Y(i);
+                if (y > y0 + 1e-3f && y < y1 - 1e-3f)
+                {
+                    _py[row++] = y;
+                }
+            }
+
+            for (; row < TopSide; row++)
+            {
+                int widest = FootSide;
+                float gap = -1f;
+                for (int k = FootSide; k < row; k++)
+                {
+                    float to = k + 1 < row ? _py[k + 1] : y1;
+                    if (to - _py[k] > gap)
+                    {
+                        gap = to - _py[k];
+                        widest = k;
+                    }
+                }
+
+                for (int k = row; k > widest + 1; k--)
+                {
+                    _py[k] = _py[k - 1];
+                }
+
+                _py[widest + 1] = _py[widest] + (gap / 2f);
+            }
+
+            for (row = FootSide + 1; row < TopSide; row++)
+            {
+                float y = _py[row], near = 0.08f;
+                _pr[row] = Radius(y);
+                float a = _node.Hx * profile.At((y / h) - near), b = _node.Hx * profile.At((y / h) + near);
+                float up = (Math.Min(1f, (y / h) + near) - Math.Max(-1f, (y / h) - near)) * h, l = (float)Math.Sqrt((up * up) + ((b - a) * (b - a)));
+                _pnr[row] = up / l;
+                _pny[row] = (a - b) / l;
+            }
+        }
+
+        /// <summary>The outward normal (radial, up) of a half outline between two of its rings.</summary>
+        private void RingNormal(PhysicsProfile profile, int from, int to, out float nr, out float ny)
+        {
+            float dr = _node.Hx * (profile.Radius(to) - profile.Radius(from)), dy = _node.Hy * (profile.Y(to) - profile.Y(from));
+            float l = (float)Math.Sqrt((dr * dr) + (dy * dy));
+            nr = dy / l;
+            ny = -dr / l;
         }
 
         /// <summary>
@@ -2213,7 +2291,7 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 MeshBegin();
-                float share = pictures.CapShare, rt = top ? _node.Hx : _node.Hx * _node.Foot;
+                float share = pictures.CapShare, rt = _node.Hx * (top ? _node.Head : _node.Foot);
                 int centre = CapPicVertex(top, 0f, 0f, rt, share);
                 int start = _pn;
                 const int rings = 3;
@@ -2577,7 +2655,8 @@ namespace Bloomlings.Client.UI.Design
             int start = _pn;
             // The rock's shape at unit width, scaled (the flying acorn's cap at any size is one shape).
             float k = Math.Max(1e-4f, _node.Hx);
-            float[] rock = Rock(1f, _node.Hy / k, _node.Hz / k, _node.Skin.UpperFrom);
+            float lumps = _node.Skin.Family == VolumeFamily.Fruit ? 0.15f : 1f;
+            float[] rock = Rock(1f, _node.Hy / k, _node.Hz / k, _node.Skin.UpperFrom, _node.Foot, lumps);
             for (int i = 0; i < rock.Length; i += 8)
             {
                 MV(rock[i] * k, rock[i + 1] * k, rock[i + 2] * k, rock[i + 3], rock[i + 4], rock[i + 5], rock[i + 6] * k, rock[i + 7] * k);
@@ -2605,12 +2684,16 @@ namespace Bloomlings.Client.UI.Design
         }
 
         // The rocks' lumpy meshes in their own frame by their size and moss line (made once each: x, y, z, the normal, s, t).
-        private readonly System.Collections.Generic.Dictionary<(float, float, float, float), float[]> _rocks = new System.Collections.Generic.Dictionary<(float, float, float, float), float[]>();
+        private readonly System.Collections.Generic.Dictionary<(float, float, float, float, float, float), float[]> _rocks = new System.Collections.Generic.Dictionary<(float, float, float, float, float, float), float[]>();
 
-        /// <summary>A rock's vertices in its frame: a latitude-longitude mesh pulled in by its lumps, its normals averaged.</summary>
-        private float[] Rock(float hx, float hy, float hz, float upperFrom)
+        /// <summary>
+        /// A rock's vertices in its frame: a latitude-longitude mesh pulled in by its lumps (a share <paramref name="lumps"/> of them: an
+        /// apple hardly any), cut flat at its foot and top (<paramref name="cut"/>: its height as a share of the whole ball's), its
+        /// normals averaged.
+        /// </summary>
+        private float[] Rock(float hx, float hy, float hz, float upperFrom, float cut, float lumps)
         {
-            if (_rocks.TryGetValue((hx, hy, hz, upperFrom), out float[]? made))
+            if (_rocks.TryGetValue((hx, hy, hz, upperFrom, cut, lumps), out float[]? made))
             {
                 return made;
             }
@@ -2628,11 +2711,11 @@ namespace Bloomlings.Client.UI.Design
                     // The seam's last column is its first, to the bit (no hairline crack down the rock).
                     float lon = TwoPi * (j % RockSlices) / RockSlices;
                     float lat = RockLat(i, lon, moss, latM);
-                    float pull = Lump(i, j % RockSlices, lat, lon);
+                    float pull = 1f - (lumps * (1f - Lump(i, j % RockSlices, lat, lon)));
                     float sn = (float)Math.Sin(lat);
                     int at = (i * (RockSlices + 1)) + j;
                     lx[at] = hx * sn * (float)Math.Cos(lon) * pull;
-                    ly[at] = hy * (float)Math.Cos(lat) * pull;
+                    ly[at] = Math.Max(-hy, Math.Min(hy, hy / cut * (float)Math.Cos(lat) * pull));
                     lz[at] = hz * sn * (float)Math.Sin(lon) * pull;
                 }
             }
@@ -2687,7 +2770,7 @@ namespace Bloomlings.Client.UI.Design
                 _rocks.Clear();
             }
 
-            _rocks[(hx, hy, hz, upperFrom)] = made;
+            _rocks[(hx, hy, hz, upperFrom, cut, lumps)] = made;
             return made;
         }
 
@@ -3102,7 +3185,7 @@ namespace Bloomlings.Client.UI.Design
         private static bool Same(ref VolumeRenderer.Node a, ref VolumeRenderer.Node b) =>
             a.Shape == b.Shape
             && a.Ax == b.Ax && a.Ay == b.Ay && a.Az == b.Az && a.Bx == b.Bx && a.By == b.By && a.Bz == b.Bz && a.Wx == b.Wx && a.Wy == b.Wy && a.Wz == b.Wz
-            && a.Hx == b.Hx && a.Hy == b.Hy && a.Hz == b.Hz && a.Foot == b.Foot
+            && a.Hx == b.Hx && a.Hy == b.Hy && a.Hz == b.Hz && a.Foot == b.Foot && ReferenceEquals(a.Profile, b.Profile)
             && a.Item == b.Item && a.Seed == b.Seed && a.Part == b.Part && a.Tag == b.Tag && a.Shadow == b.Shadow && a.Alpha == b.Alpha && a.Flash == b.Flash
             && a.Ghost == b.Ghost && a.Skin.Same(b.Skin) && a.Pictures.Same(b.Pictures);
 

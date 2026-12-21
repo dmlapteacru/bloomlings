@@ -344,6 +344,17 @@ static IEnumerable<(float, float, float)> Samples(PhysicsPart part)
             yield return (0f, h, 0f);
             yield return (0f, -h, 0f);
             break;
+        case PhysicsPartShape.Turned:
+            // Its half outline's rings.
+            for (int i = 0; i < part.Profile!.Count; i++)
+            for (int a = 0; a < 16; a++)
+            {
+                double t = a * Math.PI / 8;
+                float r = w * part.Profile.Radius(i);
+                yield return ((float)Math.Cos(t) * r, h * part.Profile.Y(i), (float)Math.Sin(t) * r);
+            }
+
+            break;
         default:
             // Cylinder and frustum: two rings.
             float foot = part.Shape == PhysicsPartShape.Frustum ? part.Foot : 1f;
