@@ -743,7 +743,9 @@ namespace Bloomlings.Playtest.Design
             RewardCards.Face(p, box, track == BloomPassTrack.Free ? s_freeCard : RewardCards.Gold, track == BloomPassTrack.Premium, BloomPassLook.Shimmer(now, tier));
             bool counted = reward.Kind == BloomPassRewardKind.Coins || reward.Kind == BloomPassRewardKind.Booster || reward.Kind == BloomPassRewardKind.Unlimited;
             BloomPassCardParts parts = BloomPassLook.Card(box, counted);
-            Reward(p, reward, parts.Icon);
+            // The count lies a little over the picture's foot, as in the reward popups (the owner's word of 2026-12-21).
+            (Box icon, Box amountBox) = counted && !claimable ? BloomRewardsLook.Settle(box, new[] { (parts.Icon, parts.Count) }, new[] { Seen(p, reward) })[0] : (parts.Icon, parts.Count);
+            Reward(p, reward, icon);
             if (counted && box.Bottom <= r.View.Bottom && box.Top >= r.View.Top)
             {
                 // Coins "+N", boosters "×N" (the owner's word of 2026-12-21).
@@ -753,7 +755,7 @@ namespace Bloomlings.Playtest.Design
                     BloomPassRewardKind.Coins => PlaytestText.F("bloompass.plus", NumberText.Group(reward.Amount)),
                     _ => PlaytestText.F("offer.times", NumberText.Group(reward.Amount)),
                 };
-                Box count = claimable ? Box.FromCenter(parts.Icon.Right, parts.Icon.Bottom - (parts.Icon.Height * 0.12f), parts.Icon.Width * 0.9f, parts.Count.Height * 0.8f) : parts.Count;
+                Box count = claimable ? Box.FromCenter(parts.Icon.Right, parts.Icon.Bottom - (parts.Icon.Height * 0.12f), parts.Icon.Width * 0.9f, parts.Count.Height * 0.8f) : amountBox;
                 RewardCards.Count(p, amount, count);
             }
 
@@ -779,6 +781,13 @@ namespace Bloomlings.Playtest.Design
                     RewardCards.Padlock(p, parts.Padlock.Scale(lockScale * BloomPassLook.PadlockScaleUp, lockScale * BloomPassLook.PadlockScaleUp));
                 }
             }
+        }
+
+        /// <summary>Where a counted reward's picture shows in its box (top and bottom, as shares).</summary>
+        private static (float Head, float Foot) Seen(IPainter p, BloomPassReward reward)
+        {
+            RewardCards.Item item = reward.Kind == BloomPassRewardKind.Coins ? RewardCards.CoinsItem(p, reward.Amount) : RewardCards.BoosterItem(reward.Booster ?? BloomPassPlan.Return, reward.Amount).Scaled(0.92f);
+            return (item.Head, item.Foot);
         }
 
         /// <summary>A reward's picture: the coin heap that fits the amount, a booster, a booster without limit (its icon and the stopwatch), the gift chest, an avatar.</summary>

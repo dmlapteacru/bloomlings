@@ -10,14 +10,14 @@ namespace Bloomlings.Client.UI.Design
     /// texture and structure") it is Bloom Rewards' cream card, laid out by <see cref="BloomRewardsLook.Layout"/> without its bar:
     /// the game's title on the wooden sign, the red round close, the time left on the cream pill, and a well with the pass' rows, in
     /// the game's own colours (<see cref="RewardTheme"/>): a stage's card with its reward big in the middle and the amount right under
-    /// it, the check over a claimed one's corner (it keeps its reward, as the pass'), the padlock over a later one's, the current
+    /// it, only the check in a claimed one's middle, the padlock over a later one's corner, the current
     /// stage's and the chest's gold with the shimmer and the rising motes; the gold divider with the padlock disc over the last claimed
     /// stage and the stages past it dimmed. On opening the gold climbs the track to the divider, each claimed node popping as it
     /// passes, the view following it (<see cref="Following"/>) until the player drags.
     /// </summary>
     public static class MiniGameStagesLook
     {
-        /// <summary>The popup's card's height as a share of the screen's (the owner's word of 2026-12-16: "the popup itself at 75 % of the screen").</summary>
+        /// <summary>The popup's card's height as a share of the screen's, less where its stages need less (the owner's word of 2026-12-16: "the popup itself at 75 % of the screen").</summary>
         public const float ScreenShare = 0.75f;
 
         /// <summary>The room the popup takes: the screen's width, its card <see cref="ScreenShare"/> of the height in the safe area's middle, the sign rising over it.</summary>

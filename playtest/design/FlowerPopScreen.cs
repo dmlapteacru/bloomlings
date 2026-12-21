@@ -901,7 +901,7 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.flowerpop.bar");
             int stages = FlowerPopPlanData.Stages;
             // A cleared pond counts once its chain's show is over (the pond is laid out anew when the wave starts).
-            int done = s.Plan != null && game.Cleared ? game.StagesDone - 1 : game.StagesDone;
+            int done = Done(s);
 
             float share = s.Fill.Shown(FlowerPopLook.Progress(done, stages), now);
             Slice3(p, Art("track"), r.Track);
@@ -935,6 +935,8 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            MiniGameStagesCard.TrackHit(p, app, new Box(r.Track.Left, Kit.Touch(p, r.Close).Bottom + r.K, r.Track.Right, r.Pill.Bottom), MiniGameKind.FlowerPop);
+
             // The plaque: the stage of the pond on show (the next one from the wave's middle), his cut, the flower and the count.
             p.Mark("ui.minigame.flowerpop.pill");
             Slice3(p, Art("pill"), r.Pill);
@@ -947,6 +949,34 @@ namespace Bloomlings.Playtest.Design
         }
 
         private static float[]? s_shares;
+
+        /// <summary>The stages done as the bar counts them: a cleared pond once its chain's show is over.</summary>
+        private static int Done(FlowerPopSession s) => s.Plan != null && s.Game.Cleared ? s.Game.StagesDone - 1 : s.Game.StagesDone;
+
+        /// <summary>
+        /// The stages popup of the page's bar (the owner's word of 2026-12-21: "make such a popup for Butterfly Catch and Flower
+        /// Pop too"): a row for each stage with a chest, its node the stage's number, its card what the chest gives, on the berry
+        /// red well.
+        /// </summary>
+        internal static MiniGameStagesView Stages(IPainter p, FlowerPopSession s)
+        {
+            int stages = FlowerPopPlanData.Stages, done = Done(s), reached = 0;
+            var rows = new List<MiniGameStageRow>();
+            for (int i = 0; i < stages; i++)
+            {
+                if (!(FlowerPopPlanData.Reward(i) is FlowerPopReward reward))
+                {
+                    continue;
+                }
+
+                var items = new List<RewardCards.Item> { RewardCards.CoinsItem(p, reward.Coins) };
+                items.AddRange(RewardCards.BoosterItems(reward.Boosters));
+                rows.Add(new MiniGameStageRow(i + 1, items));
+                reached += done > i ? 1 : 0;
+            }
+
+            return new MiniGameStagesView("minigame.flowerpop.title", rows, reached, RewardTheme.Berry, PlaytestText.F("minigame.stage", Math.Min(stages, done + 1), stages));
+        }
 
         /// <summary>The flowers left on show: the pond before a watering minus those already hit, the cleared pond's none until the wave's middle.</summary>
         private static int Left(FlowerPopSession s, FlowerPopGame game, float now, bool waveBefore)

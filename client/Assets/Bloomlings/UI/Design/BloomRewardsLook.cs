@@ -25,7 +25,7 @@ namespace Bloomlings.Client.UI.Design
         Dew,
     }
 
-    /// <summary>One row of the rewards popup: the milestone's level, its state and what it grants (for one already granted what is known of it, <see cref="MilestoneService.Past"/>).</summary>
+    /// <summary>One row of the rewards popup: the milestone's level, its state and what it grants (null for one already granted: its card shows only the check).</summary>
     public sealed record BloomStep(int Level, BloomRowState State, MilestoneGrant? Grant);
 
     /// <summary>The parts of one reward card: its card, the reward slots (each an icon and its count), the check and the padlock.</summary>
@@ -93,7 +93,8 @@ namespace Bloomlings.Client.UI.Design
     /// this is the ideal; bring the popups that a progress bar with rewards opens to this format, the cream popup and the same cards
     /// as in the pass, in texture and structure") the rows are the Bloom Pass': its cards (leaf green on the green well, gold for the
     /// next milestone and the major ones, with their shimmer, beams and motes), each reward's icon big with its count right under it
-    /// (coins "+N", boosters "×N"), the check or the padlock big over the card's bottom right corner, the gold divider with the padlock
+    /// (coins "+N", boosters "×N") overlapping its foot a little, the padlock big over the card's bottom right corner, a granted one's card with only the
+    /// check in its middle (his word of that day: "for the claimed rewards just the check in the middle, without the reward"), the gold divider with the padlock
     /// disc over the last granted row and the rows past it dimmed. The mini-games' stages popup (<see cref="MiniGameStagesLook"/>) is
     /// laid out by the same <see cref="Layout"/> without the bar. Measured on his mockup (941 × 1672) in units of his card,
     /// <see cref="CardUnits"/> wide. Engine-free.
@@ -238,7 +239,7 @@ namespace Bloomlings.Client.UI.Design
 
             for (int i = Math.Max(0, claimed.Count - ClaimedShown); i < claimed.Count; i++)
             {
-                steps.Add(new BloomStep(claimed[i], BloomRowState.Claimed, milestones.Past(claimed[i])));
+                steps.Add(new BloomStep(claimed[i], BloomRowState.Claimed, null));
             }
 
             IReadOnlyList<MilestoneGrant> ahead = milestones.Upcoming(highestCompleted, AheadShown);
@@ -276,6 +277,14 @@ namespace Bloomlings.Client.UI.Design
             float wellTop = bar ? WellTop : PlainWellTop;
             float k = Math.Min(screenWidth * WidthShare, area.Width) / CardUnits;
             float least = wellTop + RowHead + RowHeight + RowFoot + WellFoot;
+            if (!bar)
+            {
+                // The stages popup is no taller than its stages need (Butterfly Catch and Flower Pop have three).
+                float needs = SignRise + wellTop + RowHead + RowFoot + (count * RowHeight) + (Math.Max(0, count - 1) * (RowPitch - RowHeight)) + WellFoot;
+                float spare = Math.Max(0f, area.Height - (needs * k));
+                area = new Box(area.Left, area.Top + (spare / 2f), area.Right, area.Bottom - (spare / 2f));
+            }
+
             float room = area.Height - (SignRise * k);
             if (room < least * k)
             {
@@ -343,8 +352,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// A card's parts for <paramref name="rewards"/> rewards, after the pass' card (<see cref="BloomPassLook.Card"/>): one reward
         /// big in the middle with its count right under it; two or three side by side, each with its count under it; four or more in
-        /// two rows (the owner's word of 2026-12-20, "the rewards in two rows if they don't fit"), the top row the longer; the check
-        /// and the padlock big over the bottom right corner, the rewards clear of them.
+        /// two rows (the owner's word of 2026-12-20, "the rewards in two rows if they don't fit"), the top row the longer; the
+        /// padlock big over the bottom right corner, the rewards clear of it; a claimed card's check big in its middle.
         /// </summary>
         public static BloomRowParts Row(Box row, int rewards)
         {
@@ -367,7 +376,42 @@ namespace Bloomlings.Client.UI.Design
                 Line(slots, left, right, row.Top + (h * 0.5f), h * 0.33f, h * 0.17f, rewards - top, top);
             }
 
-            return new BloomRowParts(row, slots, pass.Check, pass.Padlock.Scale(BloomPassLook.PadlockScaleUp, BloomPassLook.PadlockScaleUp));
+            return new BloomRowParts(row, slots, Box.FromCenter(row.CenterX, row.CenterY, h * CheckShare, h * CheckShare), pass.Padlock.Scale(BloomPassLook.PadlockScaleUp, BloomPassLook.PadlockScaleUp));
+        }
+
+        /// <summary>A claimed card's check in its middle, of the card's height.</summary>
+        public const float CheckShare = 0.62f;
+
+        /// <summary>Where a count's letters show in its box, over and under its middle, and how far a reward's picture reaches under their top (shares of the box's height).</summary>
+        public const float CountHead = 0.35f, CountFoot = 0.38f, CountOverlap = 0.2f;
+
+        /// <summary>
+        /// The rewards settled so that each count overlaps its picture a little (the owner's word of 2026-12-21: "the text must
+        /// lie slightly over the rewards' icons"), whatever clear room a picture has in its box: each icon moved down onto its
+        /// count by where the picture shows in the box (<paramref name="seen"/>: its top and bottom as shares of the box), the
+        /// counts of a line staying on one line; then all of them moved together so what shows is centred on <paramref name="card"/>.
+        /// </summary>
+        public static IReadOnlyList<(Box Icon, Box Count)> Settle(Box card, IReadOnlyList<(Box Icon, Box Count)> slots, IReadOnlyList<(float Head, float Foot)> seen)
+        {
+            var settled = new (Box Icon, Box Count)[slots.Count];
+            float top = float.MaxValue, bottom = float.MinValue;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                (Box icon, Box count) = slots[i];
+                float foot = count.CenterY + ((CountOverlap - CountHead) * count.Height);
+                Box moved = icon.Offset(0f, foot - (icon.Top + (seen[i].Foot * icon.Height)));
+                settled[i] = (moved, count);
+                top = Math.Min(top, moved.Top + (seen[i].Head * moved.Height));
+                bottom = Math.Max(bottom, count.CenterY + (CountFoot * count.Height));
+            }
+
+            float shift = slots.Count == 0 ? 0f : card.CenterY - ((top + bottom) / 2f);
+            for (int i = 0; i < settled.Length; i++)
+            {
+                settled[i] = (settled[i].Icon.Offset(0f, shift), settled[i].Count.Offset(0f, shift));
+            }
+
+            return settled;
         }
 
         /// <summary>

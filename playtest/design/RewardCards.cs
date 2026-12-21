@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.UI.Design;
 using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
@@ -173,6 +176,78 @@ namespace Bloomlings.Playtest.Design
             Kit.Petal(p, box.Scale(0.85f, 0.85f));
         }
 
+        /// <summary>
+        /// A reward on a card: how its picture is drawn in a square box, its count's text, and where the picture shows in the box
+        /// (its top and bottom as shares of it), so the count can lie on it (<see cref="BloomRewardsLook.Settle"/>).
+        /// </summary>
+        internal sealed record Item(Action<IPainter, Box> Draw, string Count, float Head, float Foot)
+        {
+            /// <summary>The same reward drawn <paramref name="scale"/> big about its box's middle.</summary>
+            public Item Scaled(float scale) => new Item((p, box) => Draw(p, box.Scale(scale, scale)), Count, 0.5f + ((Head - 0.5f) * scale), 0.5f + ((Foot - 0.5f) * scale));
+        }
+
+        /// <summary>The coins as a reward: the heap that fits the amount, "+N".</summary>
+        internal static Item CoinsItem(IPainter p, int coins)
+        {
+            (float head, float foot) = Seen(p, ShopBodyDesign.CoinPack(OfferStyleLook.CoinPicture(coins)));
+            return new Item((pp, box) => Coins(pp, box, coins), PlaytestText.F("bloompass.plus", NumberText.Group(coins)), head, foot);
+        }
+
+        /// <summary>A booster's charges as a reward: its icon, "×N" (Extra Slot's picture lies low in its square, the others fill theirs).</summary>
+        internal static Item BoosterItem(string booster, int count)
+        {
+            float clear = booster == "extra_slot" ? 0.18f : 0.02f;
+            return new Item((p, box) => Kit.BoosterIcon(p, booster, box), PlaytestText.F("offer.times", NumberText.Group(count)), clear, 1f - clear);
+        }
+
+        /// <summary>Each booster of a grant with charges, as rewards.</summary>
+        internal static IEnumerable<Item> BoosterItems(BoosterGrant grant)
+        {
+            foreach ((string id, int count) in new[] { ("extra_slot", grant.ExtraSlot), ("shuffle", grant.Shuffle), ("return", grant.Return), ("bloom_burst", grant.BloomBurst) })
+            {
+                if (count > 0)
+                {
+                    yield return BoosterItem(id, count);
+                }
+            }
+        }
+
+        /// <summary>One of the owner's pictures as a reward (a chest) with its words.</summary>
+        internal static Item PictureItem(IPainter p, string picture, string count)
+        {
+            (float head, float foot) = Seen(p, picture);
+            return new Item((pp, box) =>
+            {
+                if (!Kit.OwnerPicture(pp, picture, box))
+                {
+                    Kit.Petal(pp, box.Scale(0.8f, 0.8f));
+                }
+            }, count, head, foot);
+        }
+
+        /// <summary>Where a picture trimmed to its figure shows in a square box it is fitted into: its top and bottom as shares of the box.</summary>
+        private static (float Head, float Foot) Seen(IPainter p, string picture)
+        {
+            float half = p.SpriteSize(picture) is (int Width, int Height) size && size.Width > 0 ? Math.Min(1f, size.Height / (float)size.Width) / 2f : 0.42f;
+            return (0.5f - half, 0.5f + half);
+        }
+
+        /// <summary>A card's rewards, each with its count lying a little over its foot.</summary>
+        internal static void Rewards(IPainter p, Box row, IReadOnlyList<Item> rewards)
+        {
+            if (rewards.Count == 0)
+            {
+                return;
+            }
+
+            IReadOnlyList<(Box Icon, Box Count)> slots = BloomRewardsLook.Settle(row, BloomRewardsLook.Row(row, rewards.Count).Slots, rewards.Select(i => (i.Head, i.Foot)).ToArray());
+            for (int i = 0; i < rewards.Count; i++)
+            {
+                rewards[i].Draw(p, slots[i].Icon);
+                Count(p, rewards[i].Count, slots[i].Count);
+            }
+        }
+
         /// <summary>The stopwatch at the top right corner of a reward that lasts some minutes (<paramref name="box"/> its icon).</summary>
         public static void Stopwatch(IPainter p, Box box)
         {
@@ -207,8 +282,8 @@ namespace Bloomlings.Playtest.Design
             p.Text(text, node.CenterX, node.CenterY, NavigationSkin.Balance, look.FillTop, circle * 0.78f, circle * share / p.U(NavigationSkin.Balance.Size), look);
         }
 
-        /// <summary>The time left on the cream pill with the stopwatch.</summary>
-        public static void Timer(IPainter p, Box pill, string left)
+        /// <summary>The time left on the cream pill with the stopwatch (other words without it).</summary>
+        public static void Timer(IPainter p, Box pill, string left, bool stopwatch = true)
         {
             p.FillRound(pill.Offset(0f, pill.Height * 0.08f), pill.Height / 2f, C.GardenShadow.WithAlpha(0.25f));
             Box content = Kit.HasSkin(p, SkinSlices.PillCream) ? Kit.Skin(p, SkinSlices.PillCream, pill) : pill;
@@ -219,8 +294,12 @@ namespace Bloomlings.Playtest.Design
 
             float icon = pill.Height * 0.74f;
             Box watch = Box.FromCenter(pill.Left + (pill.Height * 0.62f), pill.CenterY, icon, icon);
-            p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
-            var text = new Box(watch.Right + (pill.Height * 0.1f), content.Top, content.Right, content.Bottom);
+            if (stopwatch)
+            {
+                p.Picture("ui.offer.stopwatch", watch, (w, h) => UiRaster.Stopwatch(Math.Max(w, h), C.MedalGold, C.CreamFace, C.InkBrown));
+            }
+
+            Box text = stopwatch ? new Box(watch.Right + (pill.Height * 0.1f), content.Top, content.Right, content.Bottom) : content;
             p.Mark("font.shop");
             p.Text(left, text.CenterX, pill.CenterY, NavigationSkin.Balance, C.InkBrown, text.Width * 0.94f,
                 pill.Height * 0.48f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
@@ -259,8 +338,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// A reward popup's well as the pass' (<see cref="BloomRewardsRegions"/>, the rows running up): the theme's well with round
         /// corners, the rows not reached yet dimmed, the track with its gold climbing to the divider, the beams and motes of the gold
-        /// cards, each card with its shimmer, its contents (<paramref name="content"/>), the check over a reached one's corner and
-        /// the padlock over a later one's, the nodes (a reached one popping as the gold passes, the current one bigger and breathing
+        /// cards, each card with its shimmer, a reached one's only the check in its middle, the others' rewards (<paramref name="content"/>)
+        /// and the padlock over a later one's corner, the nodes (a reached one popping as the gold passes, the current one bigger and breathing
         /// with its card), and the divider: the disc popping in as the gold reaches it, the line growing out of it.
         /// </summary>
         /// <param name="reached">How many rows from the bottom are reached (the next one is the current one).</param>
@@ -316,13 +395,16 @@ namespace Bloomlings.Playtest.Design
                 Box row = i == reached ? r.Rows[i].Scale(breath, breath) : r.Rows[i];
                 p.Mark("ui.bloomrewards.row");
                 Face(p, row, golden ? Gold : s_cards[(int)theme], golden, golden ? BloomPassLook.Shimmer(now, i) : -1f);
-                content(i, row);
                 BloomRowParts parts = BloomRewardsLook.Row(row, 0);
                 if (i < reached)
                 {
+                    // The rewards taken: only the check, big in the middle (the owner's word of 2026-12-21; the pass keeps its rewards).
                     Kit.CheckBadge(p, parts.Check.CenterX, parts.Check.CenterY, parts.Check.Width);
+                    continue;
                 }
-                else if (i > reached)
+
+                content(i, row);
+                if (i > reached)
                 {
                     Padlock(p, parts.Padlock);
                 }

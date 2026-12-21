@@ -16,7 +16,7 @@ namespace Bloomlings.Playtest.Design
     /// blue (i) and the red round close over its corners, Home's bar (the wins toward the next milestone, its fill running from
     /// empty as it opens), the wins to go on the cream pill, and his green well with the milestones from the oldest at the bottom,
     /// drawn as the Bloom Pass' rows since his word of 2026-12-21 (<see cref="RewardCards.Road"/>): the last two granted (his green
-    /// node, the check over the card's corner), the next one (his gold node with leaves and the pass' gold card, breathing) and the
+    /// node, only the check in the card's middle), the next one (his gold node with leaves and the pass' gold card, breathing) and the
     /// ones further on (his cream node, the padlock over the corner; the major ones gold), each card the milestone's rewards as the
     /// win's milestone card grants them, the coins "+N", the boosters and the item "×N". The rows scroll. Nothing is granted here:
     /// the milestones pay on the win, as before.
@@ -56,7 +56,13 @@ namespace Bloomlings.Playtest.Design
             p.Hit(r.Card, () => { });
             Bar(p, app, r, since);
             Pill(p, app, r);
-            RewardCards.Road(p, r, RewardTheme.Leaf, current, since, app.Now, i => BloomRewardsLook.Gold(steps[i]), i => NumberText.Group(steps[i].Level), (i, row) => Row(p, steps[i], row));
+            RewardCards.Road(p, r, RewardTheme.Leaf, current, since, app.Now, i => BloomRewardsLook.Gold(steps[i]), i => NumberText.Group(steps[i].Level), (i, row) =>
+            {
+                if (steps[i].Grant is { } grant)
+                {
+                    RewardCards.Rewards(p, row, Rewards(p, grant));
+                }
+            });
             Title(p, r);
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", app.CardClose);
@@ -126,53 +132,27 @@ namespace Bloomlings.Playtest.Design
             p.Text(words, pill.CenterX, pill.CenterY, NavigationSkin.Balance, C.InkBrown, text.Width * 0.94f, pill.Height * 0.5f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.InkBrown));
         }
 
-        /// <summary>A milestone's rewards on its card, each with its count right under it: the coins "+N", the rest "×N" (as the pass').</summary>
-        private static void Row(IPainter p, BloomStep step, Box row)
-        {
-            if (step.Grant == null)
-            {
-                return;
-            }
-
-            List<(Action<IPainter, Box> Icon, string Count)> rewards = Rewards(step.Grant);
-            BloomRowParts parts = BloomRewardsLook.Row(row, rewards.Count);
-            for (int k = 0; k < rewards.Count; k++)
-            {
-                (Box icon, Box count) = parts.Slots[k];
-                rewards[k].Icon(p, icon);
-                RewardCards.Count(p, rewards[k].Count, count);
-            }
-        }
-
         /// <summary>
         /// A milestone's rewards as the win's milestone card grants them: the coins (the coin heap that fits the amount), each
         /// booster with charges, and the item (its shape in its tint).
         /// </summary>
-        public static List<(Action<IPainter, Box> Icon, string Count)> Rewards(MilestoneGrant grant)
+        internal static List<RewardCards.Item> Rewards(IPainter p, MilestoneGrant grant)
         {
-            var list = new List<(Action<IPainter, Box> Icon, string Count)>();
+            var list = new List<RewardCards.Item>();
             if (grant.Petals > 0)
             {
-                int coins = grant.Petals;
-                list.Add(((p, box) => RewardCards.Coins(p, box, coins), PlaytestText.F("bloompass.plus", NumberText.Group(coins))));
+                list.Add(RewardCards.CoinsItem(p, grant.Petals));
             }
 
             if (grant.Boosters is BoosterGrant b)
             {
-                foreach ((string id, int count) in new[] { ("extra_slot", b.ExtraSlot), ("shuffle", b.Shuffle), ("return", b.Return), ("bloom_burst", b.BloomBurst) })
-                {
-                    if (count > 0)
-                    {
-                        string booster = id;
-                        list.Add(((p, box) => Kit.BoosterIcon(p, booster, box), PlaytestText.F("offer.times", count)));
-                    }
-                }
+                list.AddRange(RewardCards.BoosterItems(b));
             }
 
             if (grant.Item != null)
             {
                 CosmeticItem? item = PlaytestMeta.Cosmetics.TryGet(grant.Item, out CosmeticItem? found) ? found : null;
-                list.Add(((p, box) => Item(p, box, item), PlaytestText.F("offer.times", 1)));
+                list.Add(new RewardCards.Item((pp, box) => Item(pp, box, item), PlaytestText.F("offer.times", 1), 0.05f, 0.95f));
             }
 
             return list;

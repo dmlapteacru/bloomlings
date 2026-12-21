@@ -53,6 +53,26 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ThreeStages_MakeTheCardOnlyAsTallAsTheyNeed_WithNoScroll()
+        {
+            foreach ((float width, float height, Insets insets) in Phones)
+            {
+                string at = width + "×" + height;
+                BloomRewardsRegions r = MiniGameStagesLook.Layout(width, height, insets, 3);
+                Assert.That(r.Card.Height, Is.LessThan((height * MiniGameStagesLook.ScreenShare) + 1f), at);
+                if (height / width > 1.7f)
+                {
+                    Assert.That(r.MaxScroll, Is.EqualTo(0f).Within(0.01f), at + ": a phone shows all three (a squat tablet scrolls)");
+                    Assert.That(r.Rows[2].Top, Is.GreaterThan(r.View.Top - 0.5f), at + ": the chest's card whole");
+                }
+
+                Assert.That(r.Rows[0].Bottom, Is.LessThan(r.View.Bottom + 0.5f), at + ": and the first");
+                Assert.That(r.Sign.Top, Is.GreaterThanOrEqualTo(insets.Top), at);
+                Assert.That(r.Card.Bottom, Is.LessThanOrEqualTo(height - insets.Bottom), at);
+            }
+        }
+
+        [Test]
         public void AScroll_MovesTheStagesDown_UpToTheChestAtTheTop()
         {
             var insets = new Insets(110f, 63f);

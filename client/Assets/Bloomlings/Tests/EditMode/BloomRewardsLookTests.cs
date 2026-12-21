@@ -61,7 +61,7 @@ namespace Bloomlings.Client.Tests
             IReadOnlyList<BloomStep> deep = BloomRewardsLook.Steps(_milestones, 160);
             Assert.That(deep.Select(s => s.Level).Take(3), Is.EqualTo(new[] { 125, 150, 175 }));
             Assert.That(deep[0].State, Is.EqualTo(BloomRowState.Claimed));
-            Assert.That(deep[0].Grant!.Petals, Is.GreaterThan(0), "a granted milestone keeps its rewards under the check");
+            Assert.That(deep[0].Grant, Is.Null, "a granted milestone shows only its check");
             Assert.That(deep[2].State, Is.EqualTo(BloomRowState.Current));
             Assert.That(BloomRewardsLook.CurrentIndex(deep), Is.EqualTo(2));
             Assert.That(deep.Count, Is.EqualTo(BloomRewardsLook.ClaimedShown + BloomRewardsLook.AheadShown));
@@ -152,10 +152,9 @@ namespace Bloomlings.Client.Tests
             {
                 BloomRowParts parts = BloomRewardsLook.Row(row, n);
                 Assert.That(parts.Slots.Count, Is.EqualTo(n));
-                foreach (Box badge in new[] { parts.Check, parts.Padlock })
-                {
-                    Assert.That(badge.Contains(row.Right - 1f, row.Bottom - 1f), Is.True, "over the card's bottom right corner, as the pass'");
-                }
+                Assert.That(parts.Padlock.Contains(row.Right - 1f, row.Bottom - 1f), Is.True, "over the card's bottom right corner, as the pass'");
+                Assert.That((parts.Check.CenterX, parts.Check.CenterY), Is.EqualTo((row.CenterX, row.CenterY)), "a claimed card's check in its middle");
+                Assert.That(parts.Check.Within(row), Is.True);
 
                 for (int a = 0; a < parts.Slots.Count; a++)
                 {
@@ -230,17 +229,32 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void AGrantedMilestone_KeepsWhatIsKnownOfItsRewards()
+        public void SettledRewards_HaveTheirCountsOverTheirFeet_OnOneLine_InTheCardsMiddle()
         {
-            Assert.That(_milestones.Past(30), Is.Null, "no milestone");
-            MilestoneGrant bundle = _milestones.Past(25)!;
-            Assert.That(bundle.Petals, Is.EqualTo(_milestones.Upcoming(0, 1)[0].Petals), "its coins");
-            Assert.That(bundle.Boosters, Is.Null, "which booster it gave was not recorded");
-            Assert.That(_milestones.Past(100)!.Boosters, Is.Not.Null, "a charge of every booster");
-            Assert.That(_milestones.Past(50)!.Item, Is.Null, "not owned: not shown as given");
-            _save.Cosmetics.Owned.Add("frame.daisy");
-            Assert.That(_milestones.Past(50)!.Item, Is.EqualTo("frame.daisy"));
-            Assert.That(_milestones.Past(150)!.Item, Is.Null);
+            var card = new Box(0f, 0f, BloomRewardsLook.RowWidth, BloomRewardsLook.RowHeight);
+            var seen = new (float Head, float Foot)[] { (0.1f, 0.88f), (0.18f, 0.82f), (0.02f, 0.98f) };
+            for (int n = 1; n <= 3; n++)
+            {
+                IReadOnlyList<(Box Icon, Box Count)> slots = BloomRewardsLook.Settle(card, BloomRewardsLook.Row(card, n).Slots, seen.Take(n).ToList());
+                Assert.That(slots.Count, Is.EqualTo(n));
+                float top = float.MaxValue, bottom = float.MinValue;
+                for (int i = 0; i < n; i++)
+                {
+                    (Box icon, Box count) = slots[i];
+                    float foot = icon.Top + (seen[i].Foot * icon.Height);
+                    float letters = count.CenterY - (BloomRewardsLook.CountHead * count.Height);
+                    Assert.That(foot - letters, Is.EqualTo(BloomRewardsLook.CountOverlap * count.Height).Within(0.01f), n + ": the count over the picture's foot a little");
+                    Assert.That(count.CenterY, Is.EqualTo(slots[0].Count.CenterY).Within(0.01f), n + ": the counts on one line");
+                    top = Math.Min(top, icon.Top + (seen[i].Head * icon.Height));
+                    bottom = Math.Max(bottom, count.CenterY + (BloomRewardsLook.CountFoot * count.Height));
+                }
+
+                Assert.That((top + bottom) / 2f, Is.EqualTo(card.CenterY).Within(0.01f), n + ": in the card's middle");
+                Assert.That(top, Is.GreaterThan(card.Top));
+                Assert.That(bottom, Is.LessThan(card.Bottom));
+            }
+
+            Assert.That(BloomRewardsLook.Settle(card, new List<(Box, Box)>(), new List<(float, float)>()), Is.Empty);
         }
 
         [Test]

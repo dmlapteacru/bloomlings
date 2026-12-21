@@ -77,7 +77,7 @@ namespace Bloomlings.Playtest.Preview
                 return r;
             }
 
-            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (its rewards kept, the check over the corner), the gold divider, Level 50 next on the gold card breathing (its coins and the Daisy Frame), the ones further on dimmed with padlocks, all on the pass' cards in leaf green", (p, data) =>
+            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (only the check in its middle), the gold divider, Level 50 next on the gold card breathing (its coins and the Daisy Frame), the ones further on dimmed with padlocks, all on the pass' cards in leaf green", (p, data) =>
             {
                 DesignApp app = Open(p, data, 29, 0.4f);
                 BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, BloomRewardsCard.Steps(app).Count, 1);
@@ -112,7 +112,7 @@ namespace Bloomlings.Playtest.Preview
                     Expect(r.Rows[i].Top >= r.View.Top && r.Rows[i].Bottom <= r.View.Bottom, "row " + i + " in view, the granted ones under the next");
                 }
 
-                Expect(BloomRewardsCard.Rewards(steps[current + 1].Grant!).Count >= 5, "Level 200's coins, boosters and item side by side");
+                Expect(BloomRewardsCard.Rewards(p, steps[current + 1].Grant!).Count >= 5, "Level 200's coins, boosters and item side by side");
             });
 
             yield return new Fixture(733, "bloomrewards-opening", "Bloom Rewards opening at Level 161: the card popping in, the bar's fill and the track's gold on their way up, a granted node popping as the gold passes", (p, data) =>
