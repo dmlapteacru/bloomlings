@@ -89,7 +89,8 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, bubble);
                 Run(app, p, 0.3f);
                 Expect(app.IsOpen(Overlay.MiniGameRooftop), "the bubble opens the terrace");
-                Expect(app.Back() && app.Overlays.Count == 0, "back to Home");
+                Expect(app.Back() && app.IsOpen(Overlay.MiniGameRooftop) && !app.Rooftop.SketchOpen, "back closes the first entry's sketch first");
+                Expect(app.Back() && app.Overlays.Count == 0, "then back to Home");
                 RunTo(app, p, 1.5f);
             });
 
@@ -246,7 +247,7 @@ namespace Bloomlings.Playtest.Preview
                     app.Rooftop.Set(progress, 8, app.Now);
                     Explainer guide = RooftopRomanceScreen.Guide(p, app);
                     var blocks = guide.Items.Select(item => Explainers.Caption(p, item).Block).ToList();
-                    Expect(guide.Items.Count == (progress == RooftopPlan.LastStep ? 2 : 3), "the hand's item only while a hand shows (" + progress + ")");
+                    Expect(guide.Items.Count == (progress == RooftopPlan.LastStep ? 3 : 4), "the magnifier's, and the hand's item only while a hand shows (" + progress + ")");
                     for (int i = 0; i < blocks.Count; i++)
                     {
                         for (int j = i + 1; j < blocks.Count; j++)
@@ -258,7 +259,7 @@ namespace Bloomlings.Playtest.Preview
                         {
                             foreach ((Box part, _, _, _) in item.Spots)
                             {
-                                Expect(!Overlap(blocks[i], part), "caption " + i + " clear of the lit parts at progress " + progress);
+                                Expect(!Overlap(blocks[i], part), "caption " + i + " clear of the lit parts at progress " + progress + " " + blocks[i] + " vs " + part + " n" + guide.Items.Count);
                             }
                         }
 
@@ -530,6 +531,55 @@ namespace Bloomlings.Playtest.Preview
                 p.Slots.Clear();
                 Run(app, p, 0.4f);
                 Expect(p.Slots.Contains("ui.minigame.rooftop.marker") && p.Slots.Contains("ui.minigame.rooftop.sketch"), "the hands and the pieces' sketches");
+            });
+
+            yield return new Fixture(661, "rooftop-sketch-first", "The first entry (the owner's word and sketch of 2026-12-21): the page darkened, the owner's pencil sketch of the finished terrace in the light wooden frame with the cream mat and the red pin, the note under it; shown once (the mark written in rooftop-romance.txt); back closes it, the page staying", (p, data) =>
+            {
+                DesignApp app = App(data);
+                RunTo(app, p, 1.5f);
+                Tap(p, HomeScreen.BubbleBox(Home(p), app, "minigame:rooftop"));
+                Run(app, p, 0.2f);
+                Expect(app.Rooftop.SketchOpen, "the sketch on the first entry");
+                Expect(app.Rooftop.Game.HasFlag(MakeoverLook.SketchSeen), "the mark written");
+                Expect(app.Back() && app.IsOpen(Overlay.MiniGameRooftop) && !app.Rooftop.SketchOpen, "back closes it first");
+                Run(app, p, 0.4f);
+                Expect(app.Back() && app.Overlays.Count == 0, "then back to Home");
+                RunTo(app, p, 1.5f);
+                Tap(p, HomeScreen.BubbleBox(Home(p), app, "minigame:rooftop"));
+                Run(app, p, 0.3f);
+                Expect(app.IsOpen(Overlay.MiniGameRooftop) && !app.Rooftop.SketchOpen, "the next entry opens on the terrace");
+                // The frame: a fresh terrace's first entry again.
+                File.Delete(Path.Combine(data, "rooftop-romance.txt"));
+                File.Delete(Path.Combine(data, "rooftop-romance.txt.bak"));
+                DesignApp first = App(data);
+                RunTo(first, p, 1.5f);
+                Tap(p, HomeScreen.BubbleBox(Home(p), first, "minigame:rooftop"));
+                p.Slots.Clear();
+                p.Texts.Clear();
+                Run(first, p, 0.6f);
+                Expect(first.Rooftop.SketchOpen && p.Slots.Contains("ui.minigame.rooftop.preview"), "the card");
+                Expect(p.DrawnSprites.Contains(RooftopRomanceScreen.SketchPicture) == p.HasSprite(RooftopRomanceScreen.SketchPicture), "the owner's sketch");
+                Expect(Shows(p, PlaytestText.T("minigame.rooftop.sketch_note").Split('|')[0]), "the note under it");
+            });
+
+            yield return new Fixture(662, "rooftop-magnifier", "The footer (the owner's word of 2026-12-21, as Earth Day's): the red back at the left, the time in the middle, (i) and the magnifier at the right; the magnifier on a terrace half built opens the sketch's card, a tap anywhere closes it, building nothing", (p, data) =>
+            {
+                DesignApp app = Open(p, data, 9, 8);
+                MakeoverRegions r = RooftopRomanceScreen.Regions(p);
+                Expect(new[] { r.Close, r.Timer, r.Info, MakeoverLook.Magnifier(r) }.All(b => b.Top >= r.Footer.Top), "the back, the time, (i) and the magnifier in the footer");
+                Expect(r.Close.Right < r.Timer.Left && r.Timer.Right < r.Info.Left && r.Info.Right < MakeoverLook.Magnifier(r).Left, "in a row");
+                Expect(p.Slots.Contains("ui.minigame.rooftop.back") && p.Slots.Contains("ui.minigame.rooftop.band") && p.Slots.Contains("ui.minigame.rooftop.magnifier"), "the red back, the band and the magnifier");
+                int built = app.Rooftop.Game.Built;
+                Tap(p, MakeoverLook.Magnifier(r));
+                Run(app, p, 0.5f);
+                Expect(app.Rooftop.SketchOpen, "the magnifier opens the sketch");
+                Tap(p, RooftopRomanceScreen.MarkerTouch(p, app.Rooftop, app.Rooftop.Game.Next));
+                Run(app, p, 0.1f);
+                Expect(!app.Rooftop.SketchOpen && app.Rooftop.Game.Built == built, "a tap closes it, building nothing");
+                Tap(p, MakeoverLook.Magnifier(r));
+                p.Slots.Clear();
+                Run(app, p, 0.6f);
+                Expect(app.Rooftop.SketchOpen && p.Slots.Contains("ui.minigame.rooftop.preview"), "open again");
             });
         }
 

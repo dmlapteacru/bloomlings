@@ -15,13 +15,13 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>
         /// The names every makeover needs: the title, the finale's Skip, "Tap to Open", "Event Complete!", Collect and its retry
         /// note, the chests' tooltips (more pieces to a chapter's chest, to the grand one, one piece, done), the page's foot (the scene
-        /// ready, a chapter complete, the currency short), Watch Again, the prototype's start over and the explainer's three items
-        /// (the chests, the currency, the hand).
+        /// ready, a chapter complete, the currency short), Watch Again, the prototype's start over, the sketch card's note and the explainer's
+        /// four items (the magnifier, the chests, the currency, the hand).
         /// </summary>
         public static readonly IReadOnlyList<string> Names = new[]
         {
             "title", "skip", "tap_open", "complete", "collect", "retry", "tip", "tip_one", "tip_final", "tip_final_one", "tip_done", "ready",
-            "chapter", "empty", "watch", "again", "explain.chests", "explain.currency", "explain.hand",
+            "chapter", "empty", "watch", "again", "sketch_note", "explain.magnifier", "explain.chests", "explain.currency", "explain.hand",
         };
 
         /// <summary>The names a grand chest with avatars adds: the pick's line, and "1 of 2" in its tooltip with two or more.</summary>

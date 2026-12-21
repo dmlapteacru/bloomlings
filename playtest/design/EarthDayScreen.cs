@@ -17,7 +17,7 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public sealed class EarthDayEvent : MakeoverEvent
     {
-        private static readonly MakeoverSlots EarthSlots = new MakeoverSlots("ui.minigame.earthday", "shovels", "shovel");
+        private static readonly MakeoverSlots EarthSlots = new MakeoverSlots("ui.minigame.earthday", "shovels", "shovel", "sketch");
 
         private static readonly MakeoverColors EarthColors = new MakeoverColors(C.EarthDayLogoOutline, C.EarthDayShovelTop, C.EarthDayShovel,
             C.EarthDayShovelDeep, C.EarthDayMarkerEdge, C.EarthDayMarkerRing, C.EarthDayMarkerShade, C.EarthDayTipFace, C.EarthDayTipInk,
@@ -61,25 +61,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Three hands at most (the owner's word of 2026-12-21: "too many to choose from, limit it to 3–4").</summary>
         public override int MaxHands => 3;
 
-        /// <summary>The red round back (the owner's word of 2026-12-21: "instead of the cross, the red back button we made", Butterfly Catch's) at the footer's left.</summary>
-        public override void DrawClose(IPainter p, Box box, Action? onTap)
-        {
-            p.Mark("ui.minigame.earthday.back");
-            float press = onTap != null && p.Pressed(box) ? 0.92f : 1f;
-            p.PushTransform(0f, 0f, press, box.CenterX, box.CenterY);
-            bool drawn = Kit.OwnerPicture(p, EarthDayScreen.BackPicture, box);
-            p.PopTransform();
-            if (!drawn)
-            {
-                Kit.RoundButton(p, box.CenterX, box.CenterY, box.Width, "ui.close", onTap);
-                return;
-            }
+        /// <summary>The footer with the red back, the time, (i) and the magnifier, and a solid header (the owner's word of 2026-12-21).</summary>
+        public override bool HasFooter => true;
 
-            if (onTap != null)
-            {
-                p.Hit(Kit.Touch(p, box), onTap);
-            }
-        }
+        public override bool HeaderBand => true;
+
+        /// <summary>The owner's sketch of the park done (the magnifier's, and the first entry's once).</summary>
+        public override string? SketchPicture => EarthDayScreen.SketchPicture;
 
         /// <summary>No logo in the header (the owner's word of 2026-12-21).</summary>
         public override bool ShowsLogo => false;
@@ -120,10 +108,6 @@ namespace Bloomlings.Playtest.Design
 
         public override TimeSpan TimeLeft(DesignApp app) => EarthDayLook.EndsAt(app.LocalNow) - app.LocalNow;
 
-        public override void HeaderExtras(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, bool taps) => EarthDayScreen.Magnifier(p, app, r, s, taps);
-
-        public override bool DrawOverlay(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, float now) => EarthDayScreen.Sketch(p, app, r, s, now);
-
         /// <summary>The cleanup's hand on the litter nearest the park's path (<see cref="EarthDayLook.CleanupHand"/>).</summary>
         public override string? CleanupTarget(MakeoverSession s) => EarthDayLook.CleanupHand(s.Game.Remaining);
 
@@ -131,23 +115,11 @@ namespace Bloomlings.Playtest.Design
         public override string? CleanupAt(MakeoverRegions r, MakeoverSession s, float x, float y) =>
             EarthDayLook.HitItem((x - r.Scene.Left) / r.Scale, (y - r.Scene.Top) / r.Scale, s.Game.Remains);
 
-        /// <summary>The system back closes the sketch first.</summary>
-        public override bool Back(MakeoverSession s, float now) => s is EarthDaySession e && e.CloseSketch(now);
-
         /// <summary>The first entry shows the owner's sketch (his README: "on the first entry show the sketch, then through the magnifier"), once.</summary>
         public override void Entered(MakeoverSession s, float now)
         {
-            if (!(s is EarthDaySession e))
-            {
-                return;
-            }
-
-            e.Quiet(now);
-            if (!s.Game.HasFlag(EarthDayPlan.SketchSeen))
-            {
-                e.OpenSketch(now);
-                s.Mark(EarthDayPlan.SketchSeen);
-            }
+            (s as EarthDaySession)?.Quiet(now);
+            base.Entered(s, now);
         }
 
         public override void Reset(MakeoverSession s, float now)
@@ -156,25 +128,6 @@ namespace Bloomlings.Playtest.Design
             {
                 e.ForgetPage(now);
             }
-        }
-
-        /// <summary>The (i)'s explainer: the magnifier first, then the chests, the shovels and the hand.</summary>
-        public override Explainer Guide(IPainter p, DesignApp app, MakeoverSession s)
-        {
-            MakeoverRegions r = MakeoverScreen.Regions(p, this);
-            Explainer ex = MakeoverScreen.Guide(p, app, s);
-            // The magnifier in the footer (since 2026-12-21): its caption over it at the left, its arrow down onto it, first.
-            var magnifier = new ExplainItem(PlaytestText.T("minigame.earthday.explain.magnifier")) { CaptionUnits = 44f };
-            (_, _, Box block) = Explainers.Caption(p, magnifier);
-            Box part = EarthDayLook.Magnifier(r);
-            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
-            float margin = p.U(ExplainerLook.MarginUnits), arrow = p.U(120f);
-            magnifier.At(Math.Max(safe.Left + margin + (block.Width / 2f), Math.Min(safe.Right - margin - (block.Width / 2f), part.CenterX)), part.Top - arrow - (block.Height / 2f))
-                .SpotCircle(part.CenterX, part.CenterY, part.Width / 2f, 8f)
-                .ArrowTo(part, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
-            ex.Items.Insert(0, magnifier);
-            ex.TapY = Math.Min(ex.TapY, part.Top - arrow - block.Height - p.U(70f));
-            return ex;
         }
     }
 
@@ -194,37 +147,20 @@ namespace Bloomlings.Playtest.Design
         {
         }
 
-        /// <summary>When the sketch opened (−1: not open) and when it began to close (−1: not closing).</summary>
-        public float SketchAt { get; private set; } = -1f;
-
-        public float SketchClosedAt { get; private set; } = -1f;
-
-        /// <summary>Whether the sketch is up (open, not closing).</summary>
-        public bool SketchOpen => SketchAt >= 0f && SketchClosedAt < 0f;
-
         /// <summary>When the player last did something on the page (opening it, closing the sketch, a tap on the scene).</summary>
         public float QuietSince { get; private set; }
 
         /// <summary>The water's frame last drawn (−1: none yet), shown again while the next one decodes.</summary>
         public int WaterShown { get; set; } = -1;
 
-        /// <summary>Opens the owner's sketch over the scene (the first entry, the magnifier).</summary>
-        public void OpenSketch(float now)
+        /// <summary>Starts closing the sketch (a quiet moment for the hint ring); false when it was not open.</summary>
+        public override bool CloseSketch(float now)
         {
-            SketchAt = now;
-            SketchClosedAt = -1f;
-            CloseTip();
-        }
-
-        /// <summary>Starts closing the sketch; false when it was not open.</summary>
-        public bool CloseSketch(float now)
-        {
-            if (!SketchOpen)
+            if (!base.CloseSketch(now))
             {
                 return false;
             }
 
-            SketchClosedAt = now;
             QuietSince = now;
             return true;
         }
@@ -235,8 +171,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The page's own state forgotten (the session's jump or start over).</summary>
         public void ForgetPage(float now)
         {
-            SketchAt = -1f;
-            SketchClosedAt = -1f;
+            ForgetSketch();
             QuietSince = now;
         }
     }
@@ -439,35 +374,9 @@ namespace Bloomlings.Playtest.Design
             Sweep(p, r, s, now);
             Hint(p, r, s, now);
             p.PopClip();
-            Bands(p, r);
-        }
-
-        // ---- The bands (the owner's word of 2026-12-21) -------------------------------------------------------------------------
-
-        /// <summary>The solid header and footer over the scene's top and foot, each with a leaf-green line along its edge and a soft shade on the scene.</summary>
-        private static void Bands(IPainter p, MakeoverRegions r)
-        {
-            p.Mark("ui.minigame.earthday.band");
-            float line = p.U(4f), shade = p.U(EarthDayLook.BandShade);
-            p.FillRect(r.Header, C.EarthDayBand);
-            p.FillRect(r.Footer, C.EarthDayBand);
-            const int strips = 6;
-            for (int k = 0; k < strips; k++)
-            {
-                float a = 0.22f * (1f - (k / (float)strips));
-                float h = shade / strips;
-                p.FillRect(new Box(r.Header.Left, r.Header.Bottom + (k * h), r.Header.Right, r.Header.Bottom + ((k + 1) * h)), C.EarthDayFinaleBlack.WithAlpha(a));
-                p.FillRect(new Box(r.Footer.Left, r.Footer.Top - ((k + 1) * h), r.Footer.Right, r.Footer.Top - (k * h)), C.EarthDayFinaleBlack.WithAlpha(a));
-            }
-
-            p.FillRect(new Box(r.Header.Left, r.Header.Bottom - line, r.Header.Right, r.Header.Bottom), C.EarthDayBandEdge);
-            p.FillRect(new Box(r.Footer.Left, r.Footer.Top, r.Footer.Right, r.Footer.Top + line), C.EarthDayBandEdge);
         }
 
         // ---- The sweep (the owner's word and pictures of 2026-12-21) -----------------------------------------------------------
-
-        /// <summary>The red round back (the owner's, Butterfly Catch's <c>Decor/butterfly-back.png</c>).</summary>
-        public static readonly string BackPicture = PainterBase.DecorPrefix + OwnerPictures.ButterflyUi("back");
 
         /// <summary>The broom's and the bin's pictures (the owner's).</summary>
         public static readonly string BroomPicture = Picture(OwnerPictures.EarthDayBroom), BinPicture = Picture(OwnerPictures.EarthDayBin);
@@ -985,84 +894,6 @@ namespace Bloomlings.Playtest.Design
         {
             (float cx, float cy) = EarthDayLook.ItemCentre(id);
             return MakeoverLook.At(r, cx, cy);
-        }
-
-        // ---- The magnifier and the sketch --------------------------------------------------------------------------------------
-
-        /// <summary>The magnifier beside the info button (the owner's picture): a tap opens his sketch over the scene.</summary>
-        internal static void Magnifier(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, bool taps)
-        {
-            Box box = EarthDayLook.Magnifier(r);
-            p.Mark("ui.minigame.earthday.magnifier");
-            float press = p.Pressed(box) ? 0.92f : 1f;
-            p.PushTransform(0f, 0f, press, box.CenterX, box.CenterY);
-            if (!Kit.OwnerPicture(p, ZoomPicture, box))
-            {
-                // A drawn magnifier while the owner's picture is missing: a cream lens in a dark ring with its handle.
-                p.FillCircle(box.CenterX - (box.Width * 0.08f), box.CenterY - (box.Height * 0.08f), box.Width * 0.3f, C.HeaderPill);
-                p.FillCircle(box.CenterX - (box.Width * 0.08f), box.CenterY - (box.Height * 0.08f), box.Width * 0.22f, C.CreamFace);
-                p.FillRect(Box.FromCenter(box.CenterX + (box.Width * 0.26f), box.CenterY + (box.Height * 0.26f), box.Width * 0.16f, box.Height * 0.16f), C.HeaderPill);
-            }
-
-            p.PopTransform();
-            if (taps && s is EarthDaySession e)
-            {
-                p.Hit(Kit.Touch(p, box), () =>
-                {
-                    e.OpenSketch(app.Now);
-                    app.Sound.Play(SoundCue.Click);
-                });
-            }
-        }
-
-        /// <summary>
-        /// The owner's sketch of the park done over the scene (his drawing is the scene's whole, aligned with it), the paper round it,
-        /// fading in and out in 0.3 s; the logo and the red close over it and a short caption at its foot; a tap anywhere (or back)
-        /// closes it. True while it shows.
-        /// </summary>
-        internal static bool Sketch(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, float now)
-        {
-            if (!(s is EarthDaySession e) || e.SketchAt < 0f)
-            {
-                return false;
-            }
-
-            float alpha = EarthDayLook.SketchAlpha(now - e.SketchAt, e.SketchClosedAt >= 0f ? now - e.SketchClosedAt : -1f);
-            if (e.SketchClosedAt >= 0f && alpha <= 0f)
-            {
-                return false;
-            }
-
-            p.Mark(Slots.Sketch);
-            p.PushAlpha(alpha);
-            p.FillRect(r.Screen, C.EarthDaySketchPaper);
-            if (p.SpriteSize(SketchPicture) is (int Width, int Height) size && size.Width > 0)
-            {
-                p.SpritePart(SketchPicture, new Box(0f, 0f, size.Width, size.Height), EarthDayLook.SketchBox(r));
-            }
-
-            // The page has no logo since 2026-12-21; the sketch keeps it where the header showed it.
-            EarthDayEvent.Instance.DrawLogo(p, MakeoverLook.Page(r.Screen, r.Safe, r.Unit, EarthDayScene.Width, EarthDayScene.Height - EarthDayScene.Sky).Logo);
-            EarthDayEvent.Instance.DrawClose(p, r.Close, null);
-            Box caption = EarthDayLook.SketchCaption(r);
-            Box pill = caption.Inset(caption.Width * 0.08f, -caption.Height * 0.45f);
-            p.Picture("ui.minigame.earthday.sketch_pill", pill, (w, h) => UiRaster.HeaderPill(w, h, C.HeaderPill.WithAlpha(0.84f)));
-            p.Mark("font.shop");
-            p.Text(PlaytestText.T("minigame.earthday.sketch"), pill.CenterX, pill.Top + (pill.Height * 0.36f), NavigationSkin.Balance, C.TextOnColor,
-                pill.Width * 0.9f, pill.Height * 0.36f / p.U(NavigationSkin.Balance.Size), NavigationSkin.TitleLetters);
-            p.Text(PlaytestText.T("minigame.earthday.sketch_close"), pill.CenterX, pill.Top + (pill.Height * 0.72f), NavigationSkin.Balance, C.CreamFace,
-                pill.Width * 0.9f, pill.Height * 0.22f / p.U(NavigationSkin.Balance.Size), TextLook.Plain(C.CreamFace));
-            p.PopAlpha();
-            if (e.SketchOpen && !app.DrawingCovered)
-            {
-                p.Hit(r.Screen, () =>
-                {
-                    e.CloseSketch(app.Now);
-                    app.Sound.Play(SoundCue.Click);
-                });
-            }
-
-            return true;
         }
 
         // ---- The logo, the shovel and the chests -------------------------------------------------------------------------------

@@ -67,6 +67,79 @@ namespace Bloomlings.Client.UI.Design
             return day;
         }
 
+        // ---- Home's globe (the owner's word of 2026-12-21: "make it a bubble, with a small bounce and spin") ------------------
+
+        /// <summary>
+        /// The globe's size (share of the bubble's disc; the owner's word of 2026-12-21, "the globe is too big in the bubble": a
+        /// round picture with no room round it fills the disc otherwise) and its middle (share of the disc from its top: in the
+        /// part the label leaves free).
+        /// </summary>
+        public const float GlobeShare = 0.6f, GlobeMiddle = 0.42f;
+
+        /// <summary>The globe's box in the bubble's <paramref name="disc"/>.</summary>
+        public static Box GlobeBox(Box disc) =>
+            Box.FromCenter(disc.CenterX, disc.Top + (disc.Height * GlobeMiddle), disc.Width * GlobeShare, disc.Width * GlobeShare);
+
+        /// <summary>Seconds between the globe's bounces: calmer at rest, more often while a piece can be built.</summary>
+        public const float GlobeEvery = 5f, GlobeCallingEvery = 3f;
+
+        /// <summary>One bounce: a crouch, the hop with a whole turn, the landing's squash and a small rebound.</summary>
+        public const float GlobeSeconds = 1.1f;
+
+        /// <summary>The share of <see cref="GlobeSeconds"/> each part ends at.</summary>
+        public const float GlobeCrouch = 0.12f, GlobeLand = 0.66f, GlobeSettle = 0.8f;
+
+        /// <summary>The hop's height and the rebound's (shares of the picture's height), the squash's depth.</summary>
+        public const float GlobeHop = 0.16f, GlobeRebound = 0.035f, GlobeSquash = 0.1f;
+
+        /// <summary>
+        /// The globe's life at <paramref name="seconds"/> (each bubble on its own <paramref name="phase"/>): the bubbles' slow bob,
+        /// and every <see cref="GlobeEvery"/> (<see cref="GlobeCallingEvery"/> while <paramref name="calling"/>) seconds a bounce:
+        /// it crouches, hops while it turns once round (eased in and out, so it starts and lands still), squashes on landing and
+        /// rebounds a little. Returns the lift (share of its height, up positive), the squash about its feet and the spin in
+        /// degrees about its middle (clockwise).
+        /// </summary>
+        public static (float Lift, float ScaleX, float ScaleY, float Spin) Globe(float seconds, float phase, bool calling)
+        {
+            float bob = 0.015f * (float)Math.Sin((seconds + phase) * Math.PI * 2 / 3.2);
+            float every = calling ? GlobeCallingEvery : GlobeEvery;
+            float t = (seconds + (phase * 1.7f)) % every;
+            if (t < 0f)
+            {
+                t += every;
+            }
+
+            if (t >= GlobeSeconds)
+            {
+                return (bob, 1f, 1f, 0f);
+            }
+
+            float u = t / GlobeSeconds;
+            if (u < GlobeCrouch)
+            {
+                float c = (float)Math.Sin(u / GlobeCrouch * Math.PI);
+                return (bob, 1f + (GlobeSquash * 0.6f * c), 1f - (GlobeSquash * c), 0f);
+            }
+
+            if (u < GlobeLand)
+            {
+                float k = (u - GlobeCrouch) / (GlobeLand - GlobeCrouch);
+                float eased = k * k * (3f - (2f * k));
+                // Stretched a little rising and falling, round at the top and on the ground.
+                float stretch = 0.05f * Math.Abs((float)Math.Sin(k * Math.PI * 2));
+                return (bob + (GlobeHop * (float)Math.Sin(k * Math.PI)), 1f - stretch, 1f + stretch, 360f * eased);
+            }
+
+            if (u < GlobeSettle)
+            {
+                float s = (float)Math.Sin((u - GlobeLand) / (GlobeSettle - GlobeLand) * Math.PI);
+                return (bob, 1f + (GlobeSquash * 0.8f * s), 1f - (GlobeSquash * s), 0f);
+            }
+
+            float r = (u - GlobeSettle) / (1f - GlobeSettle);
+            return (bob + (GlobeRebound * (float)Math.Sin(r * Math.PI)), 1f, 1f, 0f);
+        }
+
         // ---- The page (the owner's word of 2026-12-21) ---------------------------------------------------------------------
 
         /// <summary>
@@ -74,7 +147,7 @@ namespace Bloomlings.Client.UI.Design
         /// bar, the footer's gap over its buttons and under them, and how much of the park under the added sky may hide under the
         /// header before the scene is made smaller (its own sky; on a short phone the rest is kept and the sides are mirrored).
         /// </summary>
-        public const float BandBarTop = 14f, BandUnder = 18f, FooterOver = 20f, FooterUnder = 18f, MaxHidden = 0.18f;
+        public const float BandBarTop = 14f, BandUnder = 18f, MaxHidden = 0.18f;
 
         /// <summary>
         /// Earth Day's page (the owner's word of 2026-12-21: "the picture is not tall enough, so the header is stretched; put a solid
@@ -95,14 +168,8 @@ namespace Bloomlings.Client.UI.Design
             Box plaque = Box.FromCenter((plaqueLeft + plaqueRight) / 2f, bar.CenterY, MakeoverLook.PlaqueWidth * u, MakeoverLook.PlaqueHeight * u);
             var header = new Box(screen.Left, screen.Top, screen.Right, bar.Bottom + (BandUnder * u));
 
-            float button = MakeoverLook.ButtonSize * u, buttonTop = safe.Bottom - ((FooterUnder * u) + button);
-            float edge = MakeoverLook.HeaderSide * u;
-            // The red back at the left; (i) and the magnifier at the right (the owner's word of 2026-12-21).
-            var close = new Box(safe.Left + edge, buttonTop, safe.Left + edge + button, buttonTop + button);
-            float infoLeft = safe.Right - edge - (2f * button) - edge;
-            var info = new Box(infoLeft, buttonTop, infoLeft + button, buttonTop + button);
-            Box timer = Box.FromCenter(safe.CenterX, info.CenterY, MakeoverLook.TimerWidth * u, MakeoverLook.TimerHeight * u);
-            var footer = new Box(screen.Left, buttonTop - (FooterOver * u), screen.Right, screen.Bottom);
+            // The red back at the left, the time, (i) and the magnifier at the right (the owner's word of 2026-12-21).
+            (Box footer, Box close, Box timer, Box info) = MakeoverLook.Footer(screen, safe, u);
 
             float room = Math.Max(1f, footer.Top - header.Bottom);
             float scale = Math.Min(screen.Width / sceneWidth, room / ((sceneHeight - sky) * (1f - MaxHidden)));
@@ -630,11 +697,7 @@ namespace Bloomlings.Client.UI.Design
             MakeoverLook.SceneBox(r, 0f, EarthDayScene.Sky, EarthDayScene.Width, EarthDayScene.Height - EarthDayScene.Sky);
 
         /// <summary>The magnifier: the info button's size, at its right (the footer's right corner).</summary>
-        public static Box Magnifier(MakeoverRegions r)
-        {
-            float gap = MakeoverLook.HeaderSide * r.Unit;
-            return r.Info.Offset(r.Info.Width + gap, 0f);
-        }
+        public static Box Magnifier(MakeoverRegions r) => MakeoverLook.Magnifier(r);
 
         /// <summary>The sketch's caption, a pill over the scene's foot (over the caption's place, above the page's bottom).</summary>
         public static Box SketchCaption(MakeoverRegions r) => r.Caption;

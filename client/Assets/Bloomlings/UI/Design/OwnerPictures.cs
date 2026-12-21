@@ -643,9 +643,15 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const string RooftopFinaleStill = "rooftop-finale-still", RooftopFinaleBlur = "rooftop-finale-blur";
 
+        /// <summary>The owner's pencil sketch of the finished terrace (2026-12-21, 862 x 1825, a JPEG), shown in the sketch's card.</summary>
+        public const string RooftopSketch = "rooftop-sketch";
+
+        /// <summary>The owner's red round back with a curved arrow (2026-12-21): the makeovers' footer back.</summary>
+        public const string BackRed = "back-red";
+
         /// <summary>A picture's file in the Decor folder: the day, the night and the finale's still and blur are JPEGs, the objects and shadows PNGs.</summary>
         public static string RooftopFile(string picture) =>
-            picture == RooftopDay || picture == RooftopNight || picture == RooftopFinaleStill || picture == RooftopFinaleBlur ? picture + ".jpg" : picture;
+            picture == RooftopDay || picture == RooftopNight || picture == RooftopFinaleStill || picture == RooftopFinaleBlur || picture == RooftopSketch ? picture + ".jpg" : picture;
 
         /// <summary>
         /// Earth Day's pictures (the owner's pack of 2026-12-20, prepared by <c>tools/earth-day/prepare_earthday.py</c>), in the Decor
@@ -882,6 +888,8 @@ namespace Bloomlings.Client.UI.Design
             RooftopGrandChest => "ui.minigame.rooftop.chest",
             RooftopFinaleStill => "ui.minigame.rooftop.finale",
             RooftopFinaleBlur => "ui.minigame.rooftop.finale",
+            RooftopSketch => "ui.minigame.rooftop.preview",
+            BackRed => "ui.back.red",
             _ when picture.StartsWith(RooftopShadowPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.shadow",
             _ when picture.StartsWith(RooftopPrefix, System.StringComparison.Ordinal) => "ui.minigame.rooftop.layer",
             LooksBubble => "ui.home.bubble.looks",

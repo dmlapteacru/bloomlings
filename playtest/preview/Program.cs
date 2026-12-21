@@ -52,6 +52,7 @@ bool butterflyBench = false;
 bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
+bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
 bool twigMotion = false;
@@ -235,6 +236,10 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--earthday-motion")
     {
         earthDayMotion = true;
+    }
+    else if (args[i] == "--globe-motion")
+    {
+        globeMotion = true;
     }
     else if (args[i] == "--bars-motion")
     {
@@ -534,6 +539,13 @@ if (rooftopMotion)
 {
     Fixtures.RooftopMotionVideo(content, Path.Combine(outDir, "rooftop-motion"));
     Console.WriteLine("rooftop-motion: the finale's sound from frame " + Fixtures.RooftopMotionSoundFrame + " (30 a second)");
+    return 0;
+}
+
+if (globeMotion)
+{
+    Fixtures.GlobeMotionVideo(content, Path.Combine(outDir, "globe-motion"));
+    Console.WriteLine("globe-motion: Home's globe, 30 frames a second");
     return 0;
 }
 

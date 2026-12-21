@@ -18,6 +18,12 @@ namespace Bloomlings.Client.UI.Design
     /// A chest's tooltip (<see cref="MakeoverLook.Tip"/>): the bubble, where its tail meets the chest and how tall the tail is,
     /// the title's lines, each prize's icon and its count's line over the icon's foot, and the "+" between two prizes.
     /// </summary>
+    /// <summary>
+    /// The sketch's card over the darkened page (<see cref="MakeoverLook.SketchCard"/>, the owner's example of 2026-12-21): the
+    /// card's frame, its cream mat, the sketch in it, the red pin over its top edge (centre and radius), and the caption under it.
+    /// </summary>
+    public sealed record MakeoverSketchRegions(Box Card, Box Mat, Box Picture, float PinX, float PinY, float PinRadius, Box Caption);
+
     public sealed record MakeoverTipRegions(Box Bubble, float TailX, float Tail, Box Title, Box[] Icons, Box[] Counts, Box[] Pluses);
 
     /// <summary>
@@ -75,6 +81,96 @@ namespace Bloomlings.Client.UI.Design
             var header = new Box(screen.Left, screen.Top, screen.Right, Math.Max(timer.Bottom, plaque.Bottom));
             var footer = new Box(screen.Left, screen.Bottom, screen.Right, screen.Bottom);
             return new MakeoverRegions(screen, safe, scene, scale, u, info, close, logo, bar, plaque, timer, caption, again, header, footer);
+        }
+
+        // ---- The footer (the owner's word of 2026-12-21, Earth Day's first, then Rooftop Romance's) ---------------------------
+
+        /// <summary>The footer's gap over its buttons and under them (reference units).</summary>
+        public const float FooterOver = 20f, FooterUnder = 18f;
+
+        /// <summary>
+        /// The footer at the screen's foot (the owner's word of 2026-12-21: "move info, the magnifier and the close to the footer",
+        /// "instead of the cross the red back; info and the magnifier to the right"): its band to the screen's bottom, the red back at
+        /// its left, the time left in its middle, (i) at the right with the magnifier beside it (<see cref="Magnifier"/>).
+        /// </summary>
+        public static (Box Footer, Box Back, Box Timer, Box Info) Footer(Box screen, Box safe, float u)
+        {
+            float button = ButtonSize * u, buttonTop = safe.Bottom - ((FooterUnder * u) + button), edge = HeaderSide * u;
+            var back = new Box(safe.Left + edge, buttonTop, safe.Left + edge + button, buttonTop + button);
+            float infoLeft = safe.Right - edge - (2f * button) - edge;
+            var info = new Box(infoLeft, buttonTop, infoLeft + button, buttonTop + button);
+            Box timer = Box.FromCenter(safe.CenterX, info.CenterY, TimerWidth * u, TimerHeight * u);
+            var footer = new Box(screen.Left, buttonTop - (FooterOver * u), screen.Right, screen.Bottom);
+            return (footer, back, timer, info);
+        }
+
+        /// <summary>
+        /// <paramref name="r"/> (<see cref="Page"/>) with its buttons and time in the footer (<see cref="Footer"/>): the header keeps the
+        /// logo, the bar and the plaque over the scene's top, the caption and the start over stand over the footer.
+        /// </summary>
+        public static MakeoverRegions WithFooter(MakeoverRegions r)
+        {
+            float u = r.Unit;
+            (Box footer, Box back, Box timer, Box info) = Footer(r.Screen, r.Safe, u);
+            float gap = Gap * u;
+            Box again = Box.FromCenter(r.Safe.CenterX, footer.Top - gap - (AgainHeight * u / 2f), AgainWidth * u, AgainHeight * u);
+            var caption = new Box(r.Caption.Left, again.Top - gap - (CaptionHeight * u), r.Caption.Right, again.Top - gap);
+            var header = new Box(r.Screen.Left, r.Screen.Top, r.Screen.Right, Math.Max(r.Bar.Bottom, r.Plaque.Bottom));
+            return r with { Info = info, Close = back, Timer = timer, Caption = caption, Again = again, Header = header, Footer = footer };
+        }
+
+        /// <summary>The magnifier that opens the sketch: the info button's size, at its right.</summary>
+        public static Box Magnifier(MakeoverRegions r) => r.Info.Offset(r.Info.Width + (HeaderSide * r.Unit), 0f);
+
+        // ---- The sketch's card (the owner's example of 2026-12-21) ----------------------------------------------------------
+
+        /// <summary>
+        /// The sketch card's sizes in reference units: the card's share of the width, its frame and mat, their corners, the gaps
+        /// over it and under the caption, the caption's lines and the pin's radius.
+        /// </summary>
+        public const float SketchCardShare = 0.86f, SketchFrame = 26f, SketchMat = 34f, SketchCorner = 40f, SketchTop = 70f, SketchBottom = 40f,
+            SketchCaptionLine = 66f, SketchCaptionGap = 36f, SketchPin = 26f;
+
+        /// <summary>The caption's lines under the card.</summary>
+        public const int SketchCaptionLines = 3;
+
+        /// <summary>The game's mark that the sketch was shown on the first entry (written once).</summary>
+        public const string SketchSeen = "sketch_seen";
+
+        /// <summary>The sketch's cross-fade in and out (seconds).</summary>
+        public const float SketchSeconds = 0.3f;
+
+        /// <summary>The sketch's opacity <paramref name="sinceOpen"/> seconds after it opened, or <paramref name="sinceClose"/> after it closed (−1: not closing).</summary>
+        public static float SketchAlpha(float sinceOpen, float sinceClose) =>
+            sinceClose >= 0f ? 1f - Math.Max(0f, Math.Min(1f, sinceClose / SketchSeconds)) : Math.Max(0f, Math.Min(1f, sinceOpen / SketchSeconds));
+
+        /// <summary>
+        /// The sketch's card on the page (the owner's example: the page darkened, the sketch in a light wooden frame with a cream mat
+        /// and a red pin, a big caption under it): as wide as <see cref="SketchCardShare"/> of the screen for a sketch of
+        /// <paramref name="pictureWidth"/> × <paramref name="pictureHeight"/>, smaller when the card and the caption would not fit
+        /// the safe area's height, the two centred together.
+        /// </summary>
+        public static MakeoverSketchRegions SketchCard(MakeoverRegions r, float pictureWidth, float pictureHeight)
+        {
+            float u = r.Unit, pad = (SketchFrame + SketchMat) * u;
+            float captionH = ((SketchCaptionLine * SketchCaptionLines) + SketchCaptionGap) * u;
+            float room = r.Safe.Height - ((SketchTop + SketchBottom) * u) - captionH;
+            float aspect = pictureHeight / Math.Max(1f, pictureWidth);
+            float cardW = r.Screen.Width * SketchCardShare;
+            float picW = cardW - (2f * pad), cardH = (picW * aspect) + (2f * pad);
+            if (cardH > room)
+            {
+                picW = Math.Max(1f, (room - (2f * pad)) / aspect);
+                cardW = picW + (2f * pad);
+                cardH = room;
+            }
+
+            float top = r.Safe.Top + (SketchTop * u) + Math.Max(0f, (room - cardH) / 2f);
+            var card = new Box(r.Screen.CenterX - (cardW / 2f), top, r.Screen.CenterX + (cardW / 2f), top + cardH);
+            Box mat = card.Inset(SketchFrame * u);
+            Box picture = card.Inset(pad);
+            var caption = new Box(r.Safe.Left + (BarSide * u), card.Bottom + (SketchCaptionGap * u), r.Safe.Right - (BarSide * u), card.Bottom + captionH);
+            return new MakeoverSketchRegions(card, mat, picture, card.CenterX, card.Top + (SketchFrame * u * 0.5f), SketchPin * u, caption);
         }
 
         /// <summary>A scene point (scene pixels) on the page.</summary>

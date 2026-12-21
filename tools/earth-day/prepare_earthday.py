@@ -61,12 +61,16 @@ CHEST_WIDTH = 256
 GRAND_CHEST_WIDTH = 320
 # The event's pictures: its source, its output and its width.
 ICONS = [
-    ('Extras/bubble.png', 'bubble-earthday.png', 512),
+    # Home's bubble: the owner's globe of 2026-12-21 ("make it a bubble, with a small bounce and spin"), in place of the
+    # pack's planet in leaves (Extras/bubble.png, scene.json's ui.event, kept in the source).
+    ('owner-globe.png', 'bubble-earthday.png', 512),
     ('Extras/zoom.png', 'earthday-zoom.png', 192),
     ('owner-shovel.png', 'earthday-shovel.png', 192),
     # The owner's broom and bin of 2026-12-21 (the cleanup swept into the bin in three taps).
     ('owner-broom.png', 'earthday-broom.png', 384),
     ('owner-bin.png', 'earthday-bin.png', 384),
+    # The owner's red round back with a curved arrow of 2026-12-21 (the page's back at the footer's left).
+    ('owner-back.png', 'back-red.png', 192),
 ]
 # Alpha under this is the faint noise round an icon.
 FAINT = 8
@@ -218,7 +222,7 @@ def main():
         width = GRAND_CHEST_WIDTH if i == len(scene['rewards']) - 1 else CHEST_WIDTH
         icon(os.path.join(SRC, reward['closed']), 'earthday-chest-%s.png' % reward['name'], width)
         icon(os.path.join(SRC, reward['open']), 'earthday-chest-%s-open.png' % reward['name'], width)
-    if scene['ui']['event'] != ICONS[0][0] or scene['ui']['view'] != ICONS[1][0]:
+    if scene['ui']['event'] != 'Extras/bubble.png' or scene['ui']['view'] != ICONS[1][0]:
         raise SystemExit("scene.json's bubble or magnifier moved")
     for src_name, out_name, width in ICONS:
         icon(os.path.join(SRC, src_name), out_name, width)

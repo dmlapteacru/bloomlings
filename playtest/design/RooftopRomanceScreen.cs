@@ -48,6 +48,16 @@ namespace Bloomlings.Playtest.Design
 
         public override float Seconds(int step) => RooftopRomanceLook.Seconds(step);
 
+        /// <summary>The footer with the red back, the time, (i) and the magnifier (the owner's word of 2026-12-21, as Earth Day's); the header keeps the logo and the bar.</summary>
+        public override bool HasFooter => true;
+
+        public override Rgba BandColor => C.RooftopBand;
+
+        public override Rgba BandEdgeColor => C.RooftopBandEdge;
+
+        /// <summary>The owner's pencil sketch of the finished terrace (2026-12-21).</summary>
+        public override string? SketchPicture => RooftopRomanceScreen.SketchPicture;
+
         public override void DrawScene(IPainter p, MakeoverRegions r, MakeoverSession s, float now) => RooftopRomanceScreen.Scene(p, r, s, now);
 
         public override (float X, float Y) Anchor(MakeoverSession s, int step) => RooftopRomanceLook.Anchor(step);
@@ -89,6 +99,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The finale's still with the heroes (the video's last frame) and its blurred copy, by the painter's names.</summary>
         public static readonly string Still = Picture(OwnerPictures.RooftopFinaleStill);
+
+        /// <summary>The owner's pencil sketch of the finished terrace (the magnifier's card).</summary>
+        public static readonly string SketchPicture = Picture(OwnerPictures.RooftopSketch);
 
         public static readonly string Blurred = Picture(OwnerPictures.RooftopFinaleBlur);
 

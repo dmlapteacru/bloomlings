@@ -74,6 +74,13 @@ namespace Bloomlings.Playtest.Design
                 p.PopTransform();
             }
 
+            if (ui > 0.001f)
+            {
+                p.PushAlpha(ui);
+                Bands(p, r, e);
+                p.PopAlpha();
+            }
+
             // The scene's own taps (the cleanup's items), under the header's and the hands'.
             if (live && !app.DrawingCovered)
             {
@@ -119,7 +126,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The event's own overlay over the live page (its own taps), else a chest's tooltip.
-            if (live && !e.DrawOverlay(p, app, r, s, now) && s.TipChest >= 0)
+            if (live && !SketchCard(p, app, r, s, now) && !e.DrawOverlay(p, app, r, s, now) && s.TipChest >= 0)
             {
                 Tip(p, r, s, now);
             }
@@ -570,6 +577,7 @@ namespace Bloomlings.Playtest.Design
         {
             MakeoverEvent e = s.Event;
             e.DrawScene(p, r, s, now);
+            Bands(p, r, e);
             Header(p, app, r, s, interactive: false);
             Progress(p, app, r, s, now, interactive: false);
             OfferCards.Timer(p, r.Timer, OfferCatalog.TimeLeft(e.TimeLeft(app)), prefix: false);
@@ -593,6 +601,167 @@ namespace Bloomlings.Playtest.Design
             }
 
             e.HeaderExtras(p, app, r, s, taps);
+            if (e.SketchPicture != null)
+            {
+                Magnifier(p, app, r, s, taps);
+            }
+        }
+
+        // ---- The footer, the back, the magnifier and the sketch (the owner's word of 2026-12-21) ------------------------------
+
+        /// <summary>The owner's red round back with a curved arrow (2026-12-21).</summary>
+        public static readonly string BackPicture = PainterBase.DecorPrefix + OwnerPictures.BackRed;
+
+        /// <summary>The owner's magnifier (Earth Day's pack).</summary>
+        public static readonly string ZoomPicture = PainterBase.DecorPrefix + OwnerPictures.EarthDayZoom;
+
+        /// <summary>
+        /// The solid bands of an event with a footer (<see cref="MakeoverEvent.HasFooter"/>): the footer's, and the header's when it
+        /// has one, each with a line in the edge colour along its edge over the scene and a soft shade on the scene.
+        /// </summary>
+        private static void Bands(IPainter p, MakeoverRegions r, MakeoverEvent e)
+        {
+            if (!e.HasFooter)
+            {
+                return;
+            }
+
+            p.Mark(e.Slots.Band);
+            float line = p.U(4f), shade = p.U(26f);
+            const int strips = 6;
+            float h = shade / strips;
+            p.FillRect(r.Footer, e.BandColor);
+            if (e.HeaderBand)
+            {
+                p.FillRect(r.Header, e.BandColor);
+            }
+
+            for (int k = 0; k < strips; k++)
+            {
+                Rgba dark = e.Colors.FinaleBlack.WithAlpha(0.22f * (1f - (k / (float)strips)));
+                p.FillRect(new Box(r.Footer.Left, r.Footer.Top - ((k + 1) * h), r.Footer.Right, r.Footer.Top - (k * h)), dark);
+                if (e.HeaderBand)
+                {
+                    p.FillRect(new Box(r.Header.Left, r.Header.Bottom + (k * h), r.Header.Right, r.Header.Bottom + ((k + 1) * h)), dark);
+                }
+            }
+
+            p.FillRect(new Box(r.Footer.Left, r.Footer.Top, r.Footer.Right, r.Footer.Top + line), e.BandEdgeColor);
+            if (e.HeaderBand)
+            {
+                p.FillRect(new Box(r.Header.Left, r.Header.Bottom - line, r.Header.Right, r.Header.Bottom), e.BandEdgeColor);
+            }
+        }
+
+        /// <summary>The red back in <paramref name="box"/> (the red close while its picture is missing), a tap on it <paramref name="onTap"/>.</summary>
+        internal static void BackButton(IPainter p, MakeoverEvent e, Box box, Action? onTap)
+        {
+            p.Mark(e.Slots.Back);
+            p.Mark("ui.back.red");
+            float press = onTap != null && p.Pressed(box) ? 0.92f : 1f;
+            p.PushTransform(0f, 0f, press, box.CenterX, box.CenterY);
+            bool drawn = Kit.OwnerPicture(p, BackPicture, box);
+            p.PopTransform();
+            if (!drawn)
+            {
+                Kit.RoundButton(p, box.CenterX, box.CenterY, box.Width, "ui.close", onTap);
+                return;
+            }
+
+            if (onTap != null)
+            {
+                p.Hit(Kit.Touch(p, box), onTap);
+            }
+        }
+
+        /// <summary>The magnifier beside (i) (the owner's picture): a tap opens the sketch.</summary>
+        private static void Magnifier(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, bool taps)
+        {
+            Box box = MakeoverLook.Magnifier(r);
+            p.Mark(s.Event.Slots.Magnifier);
+            float press = p.Pressed(box) ? 0.92f : 1f;
+            p.PushTransform(0f, 0f, press, box.CenterX, box.CenterY);
+            if (!Kit.OwnerPicture(p, ZoomPicture, box))
+            {
+                // A drawn magnifier while the owner's picture is missing: a cream lens in a dark ring with its handle.
+                p.FillCircle(box.CenterX - (box.Width * 0.08f), box.CenterY - (box.Height * 0.08f), box.Width * 0.3f, C.HeaderPill);
+                p.FillCircle(box.CenterX - (box.Width * 0.08f), box.CenterY - (box.Height * 0.08f), box.Width * 0.22f, C.CreamFace);
+                p.FillRect(Box.FromCenter(box.CenterX + (box.Width * 0.26f), box.CenterY + (box.Height * 0.26f), box.Width * 0.16f, box.Height * 0.16f), C.HeaderPill);
+            }
+
+            p.PopTransform();
+            if (taps)
+            {
+                p.Hit(Kit.Touch(p, box), () =>
+                {
+                    s.OpenSketch(app.Now);
+                    app.Sound.Play(SoundCue.Click);
+                });
+            }
+        }
+
+        /// <summary>
+        /// The sketch (the owner's example of 2026-12-21): the page darkened, the owner's sketch of the finished scene in a light
+        /// wooden frame with a cream mat and a red pin over its top, the event's note in big outlined letters under it; fading in and
+        /// out in 0.3 s; a tap anywhere (or back) closes it. True while it shows.
+        /// </summary>
+        private static bool SketchCard(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, float now)
+        {
+            MakeoverEvent e = s.Event;
+            if (e.SketchPicture == null || s.SketchAt < 0f)
+            {
+                return false;
+            }
+
+            float alpha = MakeoverLook.SketchAlpha(now - s.SketchAt, s.SketchClosedAt >= 0f ? now - s.SketchClosedAt : -1f);
+            if (s.SketchClosedAt >= 0f && alpha <= 0f)
+            {
+                return false;
+            }
+
+            p.Mark(e.Slots.Preview);
+            (int Width, int Height) size = p.SpriteSize(e.SketchPicture) ?? (1, 2);
+            MakeoverSketchRegions k = MakeoverLook.SketchCard(r, size.Width, size.Height);
+            float u = p.U(1f), corner = MakeoverLook.SketchCorner * u;
+            p.PushAlpha(alpha);
+            p.FillRect(r.Screen, C.SketchVeil.WithAlpha(0.74f));
+            p.FillRound(k.Card.Offset(0f, 10f * u), corner, C.SketchVeil.WithAlpha(0.45f));
+            p.FillRound(k.Card, corner, C.SketchFrameEdge);
+            p.FillRoundGradient(k.Card.Inset(4f * u), corner - (4f * u), C.SketchFrameTop, C.SketchFrame);
+            p.FillRound(k.Mat, corner * 0.6f, C.SketchMat);
+            if (p.SpriteSize(e.SketchPicture) is (int Width, int Height) pic && pic.Width > 0)
+            {
+                p.SpritePart(e.SketchPicture, new Box(0f, 0f, pic.Width, pic.Height), k.Picture);
+            }
+
+            // The red pin over the frame's top.
+            p.FillCircle(k.PinX, k.PinY + (k.PinRadius * 0.3f), k.PinRadius * 1.05f, C.SketchVeil.WithAlpha(0.35f));
+            p.FillCircle(k.PinX, k.PinY, k.PinRadius, C.SketchPinDeep);
+            p.FillCircle(k.PinX, k.PinY - (k.PinRadius * 0.12f), k.PinRadius * 0.82f, C.SketchPin);
+            p.FillCircle(k.PinX - (k.PinRadius * 0.28f), k.PinY - (k.PinRadius * 0.4f), k.PinRadius * 0.24f, C.SketchPinLight);
+
+            // The note, a line at a time, white over cream in a deep brown outline.
+            p.Mark("font.shop");
+            var look = new TextLook(C.TextOnColor, C.CreamFace, C.SketchInk, 0.16f, 0.02f, 0.12f);
+            string[] lines = e.T("sketch_note").Split('|');
+            float lineH = MakeoverLook.SketchCaptionLine * u, y = k.Caption.Top + (lineH / 2f);
+            foreach (string line in lines)
+            {
+                p.Text(line, k.Caption.CenterX, y, NavigationSkin.Balance, look.FillTop, k.Caption.Width, lineH * 0.8f / p.U(NavigationSkin.Balance.Size), look);
+                y += lineH;
+            }
+
+            p.PopAlpha();
+            if (s.SketchOpen && !app.DrawingCovered)
+            {
+                p.Hit(r.Screen, () =>
+                {
+                    s.CloseSketch(app.Now);
+                    app.Sound.Play(SoundCue.Click);
+                });
+            }
+
+            return true;
         }
 
         /// <summary>
@@ -1142,7 +1311,8 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            bool taps = !app.DrawingCovered && interactive;
+            // Not while the chest screen still fades off it (a quick second tap on Collect must not land on them).
+            bool taps = !app.DrawingCovered && interactive && s.Stage(now) == MakeoverStage.Terrace;
             Kit.SecondaryButton(p, r.Again, e.T("watch"), taps ? () =>
             {
                 s.Watch(app.Now);
@@ -1177,7 +1347,63 @@ namespace Bloomlings.Playtest.Design
         /// hand where the next piece goes, its caption on the side of the hand with room, clear of the two (left out once the
         /// terrace is done or while a piece appears: no hand shows then); "Tap to continue" under all of them.
         /// </summary>
-        public static Explainer Guide(IPainter p, DesignApp app, MakeoverSession s) => Guide(p, app, s, null, new Box(0f, 0f, 0f, 0f));
+        public static Explainer Guide(IPainter p, DesignApp app, MakeoverSession s)
+        {
+            Explainer ex = Guide(p, app, s, null, new Box(0f, 0f, 0f, 0f));
+            MakeoverEvent e = s.Event;
+            if (e.SketchPicture == null)
+            {
+                return ex;
+            }
+
+            // The magnifier in the footer (since 2026-12-21): its caption over it, its arrow down onto it, first.
+            MakeoverRegions r = Regions(p, e);
+            var magnifier = new ExplainItem(e.T("explain.magnifier")) { CaptionUnits = 44f };
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            (_, _, Box block) = Explainers.Caption(p, magnifier.At(safe.CenterX, safe.CenterY));
+            Box part = MakeoverLook.Magnifier(r);
+            float margin = p.U(ExplainerLook.MarginUnits), arrow = p.U(120f);
+            // Over the magnifier, else at the left (its arrow slanting onto it) when a lit hand or a caption stands there.
+            float cy = part.Top - arrow - (block.Height / 2f);
+            float over = Math.Max(safe.Left + margin + (block.Width / 2f), Math.Min(safe.Right - margin - (block.Width / 2f), part.CenterX));
+            float left = safe.Left + margin + (block.Width / 2f);
+            foreach (float x in new[] { over, left })
+            {
+                magnifier.At(x, cy);
+                if (Clear(Explainers.Caption(p, magnifier).Block, p, ex))
+                {
+                    break;
+                }
+            }
+
+            magnifier
+                .SpotCircle(part.CenterX, part.CenterY, part.Width / 2f, 8f)
+                .ArrowTo(part, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
+            ex.Items.Insert(0, magnifier);
+            ex.TapY = Math.Min(ex.TapY, part.Top - arrow - block.Height - p.U(70f));
+            return ex;
+        }
+
+        static bool Clear(Box box, IPainter p, Explainer ex)
+        {
+            foreach (ExplainItem item in ex.Items)
+            {
+                if (box.Overlaps(Explainers.Caption(p, item).Block))
+                {
+                    return false;
+                }
+
+                foreach ((Box spot, _, _, _) in item.Spots)
+                {
+                    if (box.Overlaps(spot))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
 
         /// <summary>
         /// The explainer with <paramref name="first"/> of the event's own first (Earth Day's magnifier): at the left under the

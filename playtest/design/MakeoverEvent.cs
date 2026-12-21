@@ -13,8 +13,12 @@ namespace Bloomlings.Playtest.Design
     /// </summary>
     public sealed class MakeoverSlots
     {
-        public MakeoverSlots(string prefix, string plaque, string icon)
+        public MakeoverSlots(string prefix, string plaque, string icon, string preview = "preview")
         {
+            Band = prefix + ".band";
+            Back = prefix + ".back";
+            Magnifier = prefix + ".magnifier";
+            Preview = prefix + "." + preview;
             Page = prefix;
             Ground = prefix + ".ground";
             Layer = prefix + ".layer";
@@ -36,6 +40,15 @@ namespace Bloomlings.Playtest.Design
         }
 
         public string Page { get; }
+
+        /// <summary>The solid header's and footer's bands, the red back, the magnifier and the sketch's card (the owner's word of 2026-12-21).</summary>
+        public string Band { get; }
+
+        public string Back { get; }
+
+        public string Magnifier { get; }
+
+        public string Preview { get; }
 
         public string Ground { get; }
 
@@ -199,10 +212,45 @@ namespace Bloomlings.Playtest.Design
         /// The page's regions on <paramref name="screen"/> (<see cref="MakeoverLook.Page"/>: the header, the bar and the plaque over
         /// the scene's top); Earth Day's puts the scene between a solid header and a footer (<see cref="EarthDayLook.Page"/>).
         /// </summary>
-        public virtual MakeoverRegions Layout(Box screen, Box safe, float u) => MakeoverLook.Page(screen, safe, u, SceneWidth, SceneHeight);
+        public virtual MakeoverRegions Layout(Box screen, Box safe, float u)
+        {
+            MakeoverRegions r = MakeoverLook.Page(screen, safe, u, SceneWidth, SceneHeight);
+            return HasFooter ? MakeoverLook.WithFooter(r) : r;
+        }
+
+        /// <summary>
+        /// Whether the page's buttons stand in a footer at its foot (the owner's word of 2026-12-21: the red back at the left, the time
+        /// in the middle, (i) and the magnifier at the right; <see cref="MakeoverLook.Footer"/>), on a solid band.
+        /// </summary>
+        public virtual bool HasFooter => false;
+
+        /// <summary>Whether a solid band stands behind the header too (Earth Day's: its bar and plaque only).</summary>
+        public virtual bool HeaderBand => false;
+
+        /// <summary>The bands' colour and the line along their edge over the scene.</summary>
+        public virtual Rgba BandColor => DesignTokens.Colors.EarthDayBand;
+
+        public virtual Rgba BandEdgeColor => DesignTokens.Colors.EarthDayBandEdge;
+
+        /// <summary>
+        /// The owner's sketch of the finished scene by the painter's name (none: no magnifier): shown on the first entry once and from
+        /// the magnifier, in a card over the darkened page (<see cref="MakeoverLook.SketchCard"/>), its caption the event's
+        /// <c>sketch_note</c> and the magnifier's explainer <c>explain.magnifier</c>.
+        /// </summary>
+        public virtual string? SketchPicture => null;
 
         /// <summary>The page's close in <paramref name="box"/> (the red round close; Earth Day's red back since 2026-12-21), a tap on it <paramref name="onTap"/> (none: drawn only).</summary>
-        public virtual void DrawClose(IPainter p, Box box, Action? onTap) => Kit.RoundButton(p, box.CenterX, box.CenterY, box.Width, "ui.close", onTap);
+        public virtual void DrawClose(IPainter p, Box box, Action? onTap)
+        {
+            if (HasFooter)
+            {
+                MakeoverScreen.BackButton(p, this, box, onTap);
+            }
+            else
+            {
+                Kit.RoundButton(p, box.CenterX, box.CenterY, box.Width, "ui.close", onTap);
+            }
+        }
 
         /// <summary>At most this many hands at once (the first pieces that can be built, in the steps' order); all by default.</summary>
         public virtual int MaxHands => int.MaxValue;
@@ -276,11 +324,16 @@ namespace Bloomlings.Playtest.Design
         public virtual bool DrawOverlay(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, float now) => false;
 
         /// <summary>The system back while the page is open: true when the event's overlay took it (it closes).</summary>
-        public virtual bool Back(MakeoverSession s, float now) => false;
+        public virtual bool Back(MakeoverSession s, float now) => s.CloseSketch(now);
 
         /// <summary>The page opened from its bubble (the first entry's own show).</summary>
         public virtual void Entered(MakeoverSession s, float now)
         {
+            if (SketchPicture != null && !s.Game.HasFlag(MakeoverLook.SketchSeen))
+            {
+                s.OpenSketch(now);
+                s.Mark(MakeoverLook.SketchSeen);
+            }
         }
 
         /// <summary>The session's jump or start over: the event's own state of the page forgotten.</summary>

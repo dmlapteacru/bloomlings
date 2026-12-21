@@ -919,3 +919,6 @@ lives.lost,−1
 lives.none.title,Out of lives
 lives.none.next,Next life in {0}
 lives.none.note,A life comes back every {0} minutes
+minigame.earthday.sketch_note,"Finish the park before|the event ends to keep it|and win amazing rewards!"
+minigame.rooftop.sketch_note,"Finish the terrace before|the event ends to keep it|and win amazing rewards!"
+minigame.rooftop.explain.magnifier,"Tap the *magnifier*|to see the terrace|as it will be"

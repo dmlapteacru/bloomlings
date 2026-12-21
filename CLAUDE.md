@@ -933,7 +933,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   key; a terrace file left at "opened" is completed from the ledger as loaded, once a launch); a server economy pays no event
   rewards yet, so there the chest completes with its rewards shown, not credited; then back to the done terrace with back and
   Watch Again (black, the video, back without the chest) and the prototype's Start over (the terrace built again; the launch's
-  key kept, so its chest pays once). The terrace's file is written whole, flushed and swapped in with a `.bak` read back when it
+  key kept, so its chest pays once; both take taps only once the chest screen has faded). Since the owner's word of 2026-12-21
+  («даю скетч для руфтоп; там тоже добавь и поменяй кнопки навигации как у earth day») the page has Earth Day's footer (the red
+  round back at the left, the time left in the middle, (i) and the magnifier at the right, `MakeoverEvent.HasFooter`, a dark rose
+  band, `minigame.rooftop.band`) and his pencil sketch of the done terrace (`Decor/rooftop-sketch.jpg`,
+  `tools/rooftop-romance/prepare_sketch.py`) in the same sketch card from the magnifier and on the first entry (frames 661, 662). The terrace's file is written whole, flushed and swapped in with a `.bak` read back when it
   is lost; a pick or an opening counts only once written. A restart before the opening finds the closed chest, after it the
   same rewards with Collect. The grand chest's
   tooltip shows its rewards and the two avatars, "1 of 2"; its (i) the explainer (the chests and the hearts side by side, the
@@ -951,9 +955,11 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `RooftopRomanceScreen.cs`.
 - Earth Day, the second makeover event (the owner's packs of 2026-12-20, «это механика мейковера, мы делали со свиданием на
   крыше; переиспользуй функционал и логику, с новой идеей и ассетами»: the park for 22 April in 19 steps, his scene.json,
-  Preview.html, Start / Steps / Final pictures and a sketch; `tools/earth-day/source/`): Home's planet-in-leaves bubble at the
-  left under Flower Pop (`ui.home.bubble.earthday`, `Decor/bubble-earthday.png`, the time left on it, calling while a piece can
-  be built) opens `EarthDayScreen` (`Overlay.MiniGameEarthDay`, `DesignApp.OpenEarthDay`), the makeover framework's second
+  Preview.html, Start / Steps / Final pictures and a sketch; `tools/earth-day/source/`): Home's globe bubble at the
+  left under Flower Pop (`ui.home.bubble.earthday`, `Decor/bubble-earthday.png`, the owner's globe of 2026-12-21 «сделай это пузырьком
+  и добавь мелкую анимацию баунса и раскрутки», 0.6 of the disc, `EarthDayLook.GlobeBox`, every 5 s, 3 s while calling, crouching,
+  hopping while it turns once round and squashing on landing, `EarthDayLook.Globe`, `--globe-motion`; the time left on it, calling
+  while a piece can be built) opens `EarthDayScreen` (`Overlay.MiniGameEarthDay`, `DesignApp.OpenEarthDay`), the makeover framework's second
   instance: `EarthDayEvent`, `EarthDaySession` (`earth-day.txt` with its `.bak`, the finale's sound `earthday-finale`) and the
   engine-free `EarthDayPlan` (`Meta/MiniGames/EarthDayGame.cs`, test data: 1–5 shovels a step, what each stands on (the fence, the
   lawn and the water on the clean park, everything else on the lawn, the can and the lilies by the water, up to twelve hands
@@ -981,12 +987,14 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   Since the owner's word of 2026-12-21 («шапка растянута ... поставить сплошной фон, убрать лого, наверху только прогресс и
   лопатки, инфо, лупу и крестик в футер ... ограничить до 3–4») the page is the kit's `EarthDayLook.Page` (`MakeoverEvent.Layout`):
   a solid deep green header with only the bar and the shovels' plaque, a footer with the red round back at the left instead of the
-  red close (Butterfly Catch's `Decor/butterfly-back.png`, `MakeoverEvent.DrawClose`, slot `ui.minigame.earthday.back`; the owner's
-  next word of that day), the time left in the middle and (i) and the magnifier at the right (`band`, `band_edge` and a soft shade
+  red close (the owner's red round back with a curved arrow, `Decor/back-red.png`, `OwnerPictures.BackRed`, slot `ui.back.red`,
+  `MakeoverScreen.BackButton`, `MakeoverEvent.DrawClose`; the owner's next words of that day), the time left in the middle and (i) and the magnifier at the right (`band`, `band_edge` and a soft shade
   on the scene, slot `ui.minigame.earthday.band`), no logo (`ShowsLogo`), the park as
   wide as the screen standing on the footer with at most 18 % of it (its sky) under the header (`MaxHidden`, else smaller with its
-  sides mirrored), and at most three hands, the first pieces in the steps' order (`MaxHands`). The magnifier beside (i) (the owner's `Decor/earthday-zoom.png`) shows his sketch of the park done over the scene
-  (`Decor/earthday-sketch.jpg`, cross-faded in 0.3 s, a caption on the dark pill; a tap or back closes it), shown by itself on
+  sides mirrored), and at most three hands, the first pieces in the steps' order (`MaxHands`). The magnifier beside (i) (the owner's `Decor/earthday-zoom.png`) shows his sketch of the park done
+  (`Decor/earthday-sketch.jpg`) in the owner's format of 2026-12-21: the page darkened, the sketch in a card of a wooden frame with a
+  cream mat and a red pin on its top, a big outlined note under it (`MakeoverLook.SketchCard`, `MakeoverScreen.SketchCard`, tokens
+  `ui.sketch.*`; fading in 0.3 s; a tap or back closes it), shown by itself on
   the first entry once (the game's mark `flags=sketch_seen`, `MakeoverGame.Flags`, written only when set, so Rooftop's file is
   unchanged). The title's logo (Earth leaf green over Day sky blue) stays for the bubble's sheet but not the page; the bar green; the explainer lights the magnifier (its caption over the footer), the
   chests, the shovels and the hand. The last piece plays the framework's finale with his video (289 frames at 24 a second,

@@ -359,5 +359,37 @@ namespace Bloomlings.Client.Tests
             Assert.That(OwnerPictures.SlotOf("earthday-shadow-bench"), Is.EqualTo("ui.minigame.earthday.shadow"));
             Assert.That(OwnerPictures.SlotOf(OwnerPictures.EarthDayChest("earth", true)), Is.EqualTo("ui.minigame.earthday.chest"));
         }
+
+        [Test]
+        public void HomesGlobe_BouncesAndTurnsOnceRound_ThenRests()
+        {
+            float step = 1f / 240f;
+            float last = 0f, top = 0f;
+            for (float t = 0f; t < EarthDayLook.GlobeSeconds; t += step)
+            {
+                (float lift, float sx, float sy, float spin) = EarthDayLook.Globe(t, 0f, false);
+                bool hop = t > EarthDayLook.GlobeSeconds * EarthDayLook.GlobeCrouch && t < EarthDayLook.GlobeSeconds * EarthDayLook.GlobeLand;
+                Assert.That(spin, hop ? Is.GreaterThanOrEqualTo(last - 0.001f) : Is.EqualTo(0f), "the turn only goes on, upright on the ground");
+                Assert.That(sx, Is.InRange(0.9f, 1.1f));
+                Assert.That(sy, Is.InRange(0.88f, 1.1f));
+                last = hop ? spin : 0f;
+                top = Math.Max(top, lift);
+            }
+
+            Assert.That(top, Is.InRange(EarthDayLook.GlobeHop, EarthDayLook.GlobeHop + 0.02f));
+            (float restLift, float rsx, float rsy, float restSpin) = EarthDayLook.Globe(EarthDayLook.GlobeSeconds + 0.5f, 0f, false);
+            Assert.That((rsx, rsy, restSpin), Is.EqualTo((1f, 1f, 0f)), "at rest between bounces");
+            Assert.That(Math.Abs(restLift), Is.LessThanOrEqualTo(0.016f));
+            // The spin is whole turns at every moment the hop starts and ends, so the picture never jumps.
+            float lo = EarthDayLook.GlobeSeconds * EarthDayLook.GlobeCrouch, hi = EarthDayLook.GlobeSeconds * EarthDayLook.GlobeLand;
+            Assert.That(EarthDayLook.Globe(lo + 0.0005f, 0f, false).Spin, Is.LessThan(1f));
+            Assert.That(EarthDayLook.Globe(hi - 0.0005f, 0f, false).Spin, Is.GreaterThan(359f));
+            Assert.That(EarthDayLook.Globe(EarthDayLook.GlobeCallingEvery + 0.5f, 0f, true).Spin, Is.GreaterThan(0f), "more often while calling");
+            Assert.That(EarthDayLook.Globe(EarthDayLook.GlobeCallingEvery + 0.5f, 0f, false).Spin, Is.EqualTo(0f));
+            // Inside the disc with room round it, over the label's part of the disc.
+            var disc = new Box(0f, 0f, 200f, 200f);
+            Box globe = EarthDayLook.GlobeBox(disc);
+            Assert.That(globe.Within(disc) && globe.Width < disc.Width * 0.8f && globe.Bottom < disc.Bottom - (disc.Height * 0.1f), Is.True, globe.ToString());
+        }
     }
 }

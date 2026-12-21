@@ -114,6 +114,41 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Closes the tooltip (a tap anywhere).</summary>
         public void CloseTip() => TipChest = -1;
 
+        /// <summary>When the sketch opened (−1: not open) and when it began to close (−1: not closing).</summary>
+        public float SketchAt { get; private set; } = -1f;
+
+        public float SketchClosedAt { get; private set; } = -1f;
+
+        /// <summary>Whether the sketch is up (open, not closing).</summary>
+        public bool SketchOpen => SketchAt >= 0f && SketchClosedAt < 0f;
+
+        /// <summary>Opens the owner's sketch over the page (the first entry, the magnifier).</summary>
+        public void OpenSketch(float now)
+        {
+            SketchAt = now;
+            SketchClosedAt = -1f;
+            CloseTip();
+        }
+
+        /// <summary>Starts closing the sketch; false when it was not open.</summary>
+        public virtual bool CloseSketch(float now)
+        {
+            if (!SketchOpen)
+            {
+                return false;
+            }
+
+            SketchClosedAt = now;
+            return true;
+        }
+
+        /// <summary>The sketch forgotten (the page's jump or start over).</summary>
+        protected void ForgetSketch()
+        {
+            SketchAt = -1f;
+            SketchClosedAt = -1f;
+        }
+
         /// <summary>The bar's fill in motion (<see cref="ProgressMotion"/>).</summary>
         public ProgressMotion Fill { get; private set; } = new ProgressMotion();
 
@@ -725,6 +760,7 @@ namespace Bloomlings.Playtest.Design
 
         private void Reset(float now)
         {
+            ForgetSketch();
             TipChest = -1;
             BoughtAt = -1f;
             BoughtStep = -1;

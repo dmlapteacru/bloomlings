@@ -90,12 +90,12 @@ namespace Bloomlings.Playtest.Preview
 
             MakeoverGame Saved(string data) => MakeoverGame.Parse(EarthDayPlan.Plan, File.ReadAllLines(Path.Combine(data, "earth-day.txt")));
 
-            yield return new Fixture(780, "earthday-home", "Home with Earth Day's bubble (the owner's planet in leaves) at the left under Flower Pop (on a short screen first in the column beside it), the time left on it, opening the park; back closes the first entry's sketch, then the page", (p, data) =>
+            yield return new Fixture(780, "earthday-home", "Home with Earth Day's bubble (the owner's globe, bouncing and turning once round every few seconds) at the left under Flower Pop (on a short screen first in the column beside it), the time left on it, opening the park; back closes the first entry's sketch, then the page", (p, data) =>
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
                 string picture = PainterBase.DecorPrefix + OwnerPictures.EarthDayBubble;
-                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's planet when the build carries it");
+                Expect(p.DrawnSprites.Contains(picture) == p.HasSprite(picture), "the owner's globe when the build carries it");
                 Expect(p.Slots.Contains("ui.home.bubble.earthday"), "the bubble's slot");
                 Box bubble = HomeScreen.BubbleBox(Home(p), app, EarthDayScreen.BubbleKey);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
@@ -119,7 +119,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.5f);
                 Expect(app.EarthDay.SketchOpen && p.Slots.Contains("ui.minigame.earthday.sketch"), "the sketch on the first entry");
                 Expect(p.DrawnSprites.Contains(EarthDayScreen.SketchPicture) == p.HasSprite(EarthDayScreen.SketchPicture), "the owner's sketch");
-                Expect(Shows(p, PlaytestText.T("minigame.earthday.sketch")) && Shows(p, PlaytestText.T("minigame.earthday.sketch_close")), "its caption");
+                Expect(Shows(p, PlaytestText.T("minigame.earthday.sketch_note").Split('|')[0]), "its note under the card");
                 Expect(Saved(data).HasFlag(EarthDayPlan.SketchSeen), "the mark written");
                 Tap(p, new Box(p.Width * 0.5f, p.Height * 0.5f, p.Width * 0.5f + 20f, p.Height * 0.5f + 20f));
                 Run(app, p, 0.4f);
@@ -455,7 +455,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!app.EarthDay.SketchOpen && app.EarthDay.Game.Built == built, "a tap on it closes it, building nothing");
                 Tap(p, EarthDayLook.Magnifier(r));
                 Run(app, p, 0.6f);
-                Expect(app.EarthDay.SketchOpen && Shows(p, PlaytestText.T("minigame.earthday.sketch")), "the sketch up");
+                Expect(app.EarthDay.SketchOpen && Shows(p, PlaytestText.T("minigame.earthday.sketch_note").Split('|')[0]), "the sketch up");
             });
 
             yield return new Fixture(799, "earthday-hands", "The player picks what to build: three hands once the litter is gone (the fence, the lawn, the pond); the lawn brings everything that stands on it and the pond the can and the lilies, up to twelve pieces, but only three hands at once (the owner's word of 2026-12-21: \"too many to choose from\"), the first in the steps' order, apart and in the safe area", (p, data) =>
@@ -498,6 +498,44 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>The finale's sound starts with this frame of <c>--earthday-motion</c> (30 a second).</summary>
         public static int EarthDayMotionSoundFrame { get; private set; }
+
+        /// <summary>
+        /// Home's globe (<c>--globe-motion</c>): Home for six seconds at 30 frames a second, each frame cut round Earth Day's bubble
+        /// at full size into <paramref name="folder"/>, so its bounce and turn can be looked at.
+        /// </summary>
+        public static void GlobeMotionVideo(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "globe-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            CloseAll(app);
+            Run(app, p, 0.5f);
+            Box bubble = HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, EarthDayScreen.BubbleKey);
+            var cut = SKRectI.Round(new SKRect(Math.Max(0f, bubble.Left - 60f), Math.Max(0f, bubble.Top - 140f), Math.Min(p.Width, bubble.Right + 60f), Math.Min(p.Height, bubble.Bottom + 40f)));
+            int n = 0;
+            for (float t = 0f; t < 6f; t += Frame)
+            {
+                Run(app, p, Frame);
+                using SKImage image = p.Snapshot();
+                using SKBitmap full = SKBitmap.FromImage(image);
+                using var part = new SKBitmap();
+                full.ExtractSubset(part, cut);
+                using SKData png = part.Encode(SKEncodedImageFormat.Png, 90);
+                File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+            }
+        }
 
         /// <summary>
         /// The whole park's video (<c>--earthday-motion</c>): the first entry's sketch, the litter tapped away piece by piece, the

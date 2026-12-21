@@ -1189,10 +1189,18 @@ namespace Bloomlings.Playtest.Design
             }
 
             (float lift, float sx, float sy, float turn) = HomeBubbles.Motion(app.PromoSeconds, i * 0.37f, b.Calling);
+            float spin = 0f;
+            if (b.Key == EarthDayScreen.BubbleKey)
+            {
+                // Earth Day's globe bounces and turns once round (the owner's word of 2026-12-21).
+                (lift, sx, sy, spin) = EarthDayLook.Globe(app.PromoSeconds, i * 0.37f, b.Calling);
+                turn = 0f;
+            }
+
             Box? art = null;
             if (b.Picture != null && p.SpriteSize(picture) is (int Width, int Height) size)
             {
-                art = HomeBubbles.MockPicture(box, size.Width / (float)Math.Max(1, size.Height));
+                art = b.Key == EarthDayScreen.BubbleKey ? EarthDayLook.GlobeBox(disc) : HomeBubbles.MockPicture(box, size.Width / (float)Math.Max(1, size.Height));
             }
             else if (b.Prop != null)
             {
@@ -1203,8 +1211,11 @@ namespace Bloomlings.Playtest.Design
             {
                 p.PushRotate(turn, a.CenterX, a.Bottom);
                 p.PushSquash(sx, sy, a.CenterX, a.Bottom);
-                if (b.Picture != null && p.HasSprite(picture)) p.Sprite(picture, a.Offset(0f, -lift * a.Height));
-                else b.Prop!(p, a.Offset(0f, -lift * a.Height));
+                Box lifted = a.Offset(0f, -lift * a.Height);
+                p.PushRotate(spin, lifted.CenterX, lifted.CenterY);
+                if (b.Picture != null && p.HasSprite(picture)) p.Sprite(picture, lifted);
+                else b.Prop!(p, lifted);
+                p.PopTransform();
                 p.PopTransform();
                 p.PopTransform();
                 moving = true;

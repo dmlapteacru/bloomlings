@@ -199,6 +199,19 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba EarthDayBand = Rgba.FromHex("#1E4A2C");
             public static readonly Rgba EarthDayBandEdge = Rgba.FromHex("#6DBE45");
             public static readonly Rgba EarthDayDust = Rgba.FromHex("#EADFC5");
+            public static readonly Rgba RooftopBand = Rgba.FromHex("#3A1530");
+            public static readonly Rgba RooftopBandEdge = Rgba.FromHex("#F27BA8");
+            /// The makeovers' sketch card (the owner's example of 2026-12-21): the veil over the page, the light wooden frame, its
+            /// edge and top, the cream mat, the red pin and its light and shade, and the note's outline.
+            public static readonly Rgba SketchVeil = Rgba.FromHex("#0E0A10");
+            public static readonly Rgba SketchFrame = Rgba.FromHex("#E9A458");
+            public static readonly Rgba SketchFrameTop = Rgba.FromHex("#F6C886");
+            public static readonly Rgba SketchFrameEdge = Rgba.FromHex("#A9632A");
+            public static readonly Rgba SketchMat = Rgba.FromHex("#FCEBDD");
+            public static readonly Rgba SketchPin = Rgba.FromHex("#D9374B");
+            public static readonly Rgba SketchPinDeep = Rgba.FromHex("#8E1C2B");
+            public static readonly Rgba SketchPinLight = Rgba.FromHex("#FFA3A8");
+            public static readonly Rgba SketchInk = Rgba.FromHex("#4E2410");
 
             /// <summary>
             /// Butterfly Catch (the owner's demo of 2026-12-19): the night's stand-in while his meadow loads, the insects' shadows,
@@ -986,6 +999,17 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.earthday.band"] = EarthDayBand,
                 ["minigame.earthday.band_edge"] = EarthDayBandEdge,
                 ["minigame.earthday.dust"] = EarthDayDust,
+                ["minigame.rooftop.band"] = RooftopBand,
+                ["minigame.rooftop.band_edge"] = RooftopBandEdge,
+                ["ui.sketch.veil"] = SketchVeil,
+                ["ui.sketch.frame"] = SketchFrame,
+                ["ui.sketch.frame_top"] = SketchFrameTop,
+                ["ui.sketch.frame_edge"] = SketchFrameEdge,
+                ["ui.sketch.mat"] = SketchMat,
+                ["ui.sketch.pin"] = SketchPin,
+                ["ui.sketch.pin_deep"] = SketchPinDeep,
+                ["ui.sketch.pin_light"] = SketchPinLight,
+                ["ui.sketch.ink"] = SketchInk,
                 ["minigame.butterfly.night_top"] = ButterflyNightTop,
                 ["minigame.butterfly.night_bottom"] = ButterflyNightBottom,
                 ["minigame.butterfly.shadow"] = ButterflyShadow,
