@@ -1,0 +1,10 @@
+<svg viewBox="0 0 44 36"><clipPath id="a"><rect width="22" height="40"/></clipPath><clipPath id="b"><rect x="22" width="22" height="40"/></clipPath><clipPath id="c"><path d="M22 17C19 12 12 10 2 11C1 18 3 29 10 33C16 35 19 31 22 27C25 31 28 35 34 33C41 29 43 18 42 11C32 10 25 12 22 17Z"/></clipPath>
+<path d="M21 17C13 14 9 8 10 2C17 3 21 9 22 16Z" fill="{O}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><path d="M23 17C31 14 35 8 34 2C27 3 23 9 22 16Z" fill="{V}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/>
+<path d="M22 18C17 12 17 5 22 1C27 5 27 12 22 18Z" fill="{R}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><path d="M21 5h2v11h-2z" fill="{P}"/><path d="M12 4h2v2h2v3h2v3h-2v-2h-2V7h-2z" fill="{Y}"/><path d="M32 4h-2v2h-2v3h-2v3h2v-2h2V7h2z" fill="{H}"/>
+<path d="M22 17C19 12 12 10 2 11C1 18 3 29 10 33C16 35 19 31 22 27C25 31 28 35 34 33C41 29 43 18 42 11C32 10 25 12 22 17Z" fill="{S}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><g clip-path="url(#c)"><rect x="22" width="22" height="40" fill="{N}"/>
+<path d="M2 27c4-3 8 2 10 4s8-2 10-2v8H0z" fill="{B}"/>
+<g fill="{O}"><path d="M10 13h4v18h-4zM3 20h18v4H3z"/><path d="M5 14h3v2h2v2h-2v-1H6v-1H5zM19 14h-3v2h-2v2h2v-1h2v-1h1zM5 30h3v-2h2v-2h-2v1H6v1H5zM19 30h-3v-2h-2v-2h2v1h2v1h1z"/></g>
+<circle cx="12" cy="22" r="6.6" fill="{Y}"/><circle cx="32" cy="22" r="7.6" fill="{C}"/><circle cx="34.5" cy="20.2" r="6.2" fill="{N}"/></g>
+<path d="M8 21h1v-1h2v-1h2v1h2v1h1v2h-1v1h-2v1h-2v-1H9v-1H8z" fill="{E}"/><path d="M36 21h-1v-1h-2v-1h-2v1h-2v1h-1v2h1v1h2v1h2v-1h2v-1h1z" fill="{E}"/>
+<path d="M39 14h1v1h1v1h-1v1h-1v-1h-1v-1h1zM36 28h1v1h1v1h-1v1h-1v-1h-1v-1h1zM25 16h1v1h1v1h-1v1h-1v-1h-1v-1h1z" fill="{Y}"/>
+<path d="M21 14h2v1h1v1h1v2h-1v1h-1v1h-2v-1h-1v-1h-1v-2h1v-1h1z" fill="{R}" stroke="{E}" stroke-width="2.3" paint-order="stroke" stroke-linejoin="round"/><path d="M21 15h1v2h-1z" fill="{P}"/></svg>

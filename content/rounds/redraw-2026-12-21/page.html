@@ -1,0 +1,110 @@
+<title>Картинки уровней: было и стало</title>
+<meta name="claude:search" content="Страница выбора картинок для уровней Bloomlings: 417 клеточных картинок, у каждой старый вид рядом с новыми вариантами. Нажмите на вариант, чтобы выбрать его, оставьте старый или попросите переделать, потом скопируйте итог одним текстом. Галерея сравнения до и после в виде игровых кубиков.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d2430);--ink:light-dark(#12303d,#eaf6fa);--soft:light-dark(#e6f6fb,#16384a);--line:light-dark(#b9dfea,#2b5468);--dim:light-dark(#4b6a76,#a5c3cf);--go:light-dark(#2f8a1f,#7fd45c);--goink:light-dark(#fff,#0b2408);--sky:light-dark(#2aa7cd,#0f5c78);--bad:light-dark(#b3372c,#ff9c8d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sky);z-index:5}
+.in{max-width:1240px;margin:auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--sky);color:#fff;padding-block:28px 24px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:62ch}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 14px;cursor:pointer;font-weight:500}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);border-bottom:2px solid var(--line);padding-block:10px}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 10px;font-size:16px;flex:0 1 auto;max-width:100%}
+.main{background:var(--go);border-color:var(--go);color:var(--goink);font-weight:700}
+#done{margin-left:auto;font-weight:700}
+#track{flex:1 0 100%;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}#track i{display:block;height:100%;background:var(--go)}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px 4px}
+article{padding-block:22px;border-bottom:2px solid var(--line)}
+article h2{font-size:20px;line-height:1.2;margin:0 0 2px;font-weight:700}
+.why{color:var(--dim);margin:0 0 12px;font-size:15px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.v{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:16px;background:var(--soft);border:4px solid transparent;text-align:left;font-weight:400;cursor:pointer;min-height:0;align-items:stretch;justify-content:flex-start}
+.v[aria-pressed=true]{border-color:var(--go)}
+.v canvas{width:100%;aspect-ratio:1;border-radius:8px;display:block}
+.v b{font-weight:700}.v span{font-size:14px;color:var(--dim);line-height:1.35}
+.v .pick{margin-top:auto;border-radius:10px;padding:9px 6px;text-align:center;border:2px solid var(--line);background:var(--bg);font-weight:700;color:var(--ink);font-size:15px}
+.v[aria-pressed=true] .pick{background:var(--go);border-color:var(--go);color:var(--goink)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.act input{flex:1 1 240px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg);font-size:16px}
+.redo[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+#more{display:block;margin:24px auto}
+dialog{width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;margin:0;background:var(--bg);color:var(--ink)}
+.one{height:100%;display:flex;flex-direction:column;gap:10px;padding-block:calc(env(safe-area-inset-top,0px) + 12px) calc(env(safe-area-inset-bottom,0px) + 12px)}
+.top{display:flex;gap:10px;align-items:center}.top h2{font-size:19px;line-height:1.2;margin:0;flex:1}
+#big{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}#big canvas{max-width:100%;max-height:100%}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;font-size:14px}.seg canvas{height:clamp(60px,13vh,130px);max-width:100%}.seg button[aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
+.nav{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}
+#out{width:100%;height:46vh;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--soft);font-size:14px;line-height:1.45}
+@media(max-width:620px){.row[style*="3"]{grid-template-columns:1fr 1fr}.row[style*="3"] .v:first-child{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.row[style*="3"] .v:first-child canvas{width:45%}.row[style*="3"] .v:first-child .txt{flex:1}.row[style*="3"] .v:first-child .pick{flex:1 0 100%}#done{margin-left:0;order:9;font-size:14px;flex:1 0 100%}#track{order:10;height:6px}.bar{padding-block:6px}.bar .in{gap:6px}select,.bar button{flex:1 1 calc(50% - 6px);padding-inline:8px;font-size:16px;white-space:nowrap}#copy{font-size:15px}}
+</style>
+<header><div class="in"><h1>Картинки уровней: было и стало</h1><p id="lead"></p></div></header>
+<div class="bar"><div class="in">
+<select id="fset" aria-label="Набор"><option value="">Все наборы</option><option value="main">Основные уровни</option><option value="valentine">Валентин</option><option value="easter">Пасха</option><option value="summer-fest">Лето</option></select>
+<select id="fst" aria-label="Что показать"><option value="var">Есть варианты</option><option value="todo">Ещё не решено</option><option value="new">Выбрано новое</option><option value="old">Оставлено старое</option><option value="redo">Переделать</option><option value="same">Без изменений</option><option value="">Все картинки</option></select>
+<button id="walk">Листать по одной</button><span id="done"></span><button id="copy" class="main">Скопировать итог</button><div id="track"><i></i></div></div></div>
+<main class="in"><div class="bulk"><button id="allnew">Взять новое для всех нерешённых</button><button id="undo" disabled>Отменить последнее</button></div><div id="list"></div><button id="more">Показать ещё</button></main>
+<dialog id="d1" aria-labelledby="t1"><div class="in one"><div class="top"><h2 id="t1"></h2><button id="x1">Закрыть</button></div><div id="big"></div><div class="seg" id="seg"></div><div class="nav"><button id="prev">Назад</button><button id="take" class="main"></button><button id="next">Дальше</button></div></div></dialog>
+<dialog id="d2" aria-labelledby="t2"><div class="in one"><div class="top"><h2 id="t2">Результат</h2><button id="x2">Закрыть</button></div><p id="msg" style="margin:0"></p><textarea id="out" readonly></textarea></div></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),P=D.pal,L=D.items,$=i=>document.getElementById(i),K='bloomlings-pictures-1';
+const SETS={main:'Уровень',valentine:'Валентин',easter:'Пасха','summer-fest':'Лето'};
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{};}catch{}
+let shown=20,cur=[],past=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));}catch{}};
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e;};
+const key=o=>o.s+'-'+o.n,st=o=>S[key(o)]||{};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),sh=(c,k)=>`rgb(${c.map(v=>v*k|0)})`;
+function draw(cv,v,size){const r=v.r,h=r.length,w=r[0].length,p=Math.max(3,Math.floor(size/Math.max(w,h))),q=v.sq?Math.max(w,h):0,W=q||w,H=q||h,ox=(W-w)*p>>1,oy=(H-h)*p>>1;
+ cv.width=W*p;cv.height=H*p;const g=cv.getContext('2d');g.fillStyle='#ddd4c4';g.fillRect(0,0,cv.width,cv.height);const C={},f=Math.max(1,p/6|0),e=p>5?1:0;
+ r.forEach((row,y)=>{for(let x=0;x<w;x++){const c=row[x];if(c==='.')continue;const z=C[c]??=rgb(c==='#'?'#a0a0a0':c==='b'?'#5a96c8':(v.p||P)[c]);const X=ox+x*p,Y=oy+y*p;g.fillStyle=sh(z,.78);g.fillRect(X,Y,p,p);g.fillStyle=sh(z,.9);g.fillRect(X,Y,p,p-f);g.fillStyle=sh(z,1);g.fillRect(X,Y,p-e,p-f);}});}
+const look=new IntersectionObserver(a=>a.forEach(i=>{if(i.isIntersecting&&!i.target.ok){i.target.ok=1;draw(i.target,{...i.target.v,sq:1},i.target.clientWidth*Math.min(2,devicePixelRatio||1)||600);}}),{rootMargin:'600px'});
+const NAME=['Было','Вариант А','Вариант Б'],CODE=['0','A','B'],PICK=['Оставить старое','Взять А','Взять Б'];
+const pick=(o,c)=>{past.push([[key(o),S[key(o)]]]);const s={...st(o)};s.c=s.c===c?undefined:c;S[key(o)]=s;save();};
+const match=o=>{const s=st(o),f=$('fst').value,q=$('fset').value;if(q&&o.s!==q)return false;const v=o.v.length>1;
+ return f==='var'?v:f==='todo'?v&&!s.c:f==='new'?s.c==='A'||s.c==='B':f==='old'?s.c==='0':f==='redo'?s.c==='R':f==='same'?!v:true;};
+const title=o=>`${SETS[o.s]} ${o.n}. ${o.t}`,facts=v=>`${v.r[0].length}×${v.r.length}, ${v.n} кубиков, ${v.k} цв.`;
+function card(o){const a=el('article'),paint=()=>{const s=st(o);a.querySelectorAll('.v').forEach((b,i)=>{const on=s.c===CODE[i];b.setAttribute('aria-pressed',on);b.querySelector('.pick').textContent=on?'Выбрано':PICK[i];});a.querySelector('.redo').setAttribute('aria-pressed',s.c==='R');};
+ const row=el('div',{className:'row'});row.style.setProperty('--n',Math.max(2,o.v.length));
+ o.v.forEach((v,i)=>{const c=el('canvas',{v});c.setAttribute('role','img');c.setAttribute('aria-label',NAME[i]+': '+o.t);const b=el('button',{className:'v',type:'button'},c,el('div',{className:'txt'},el('b',{textContent:NAME[i]+(v.l?': '+v.l:'')}),el('br'),el('span',{textContent:facts(v)})),el('div',{className:'pick'}));
+  b.onclick=()=>{pick(o,CODE[i]);paint();count();};row.append(b);look.observe(c);});
+ const redo=el('button',{className:'redo',type:'button',textContent:o.v.length>1?'Переделать иначе':'Попросить переделать'});redo.onclick=()=>{pick(o,'R');paint();count();};
+ const note=el('input',{id:'n-'+key(o),placeholder:'Комментарий, если нужен',value:st(o).m||''});note.setAttribute('aria-label','Комментарий: '+o.t);note.oninput=()=>{S[key(o)]={...st(o),m:note.value};save();};
+ a.append(el('h2',{textContent:title(o)}),el('p',{className:'why',textContent:o.w}),row,el('div',{className:'act'},redo,note));paint();return a;}
+function list(){look.disconnect();cur=L.filter(match);const box=$('list');box.replaceChildren(...cur.slice(0,shown).map(card));if(!cur.length)box.append(el('p',{textContent:'Здесь пусто. Выберите другой набор или другой список.'}));$('more').hidden=cur.length<=shown;$('more').textContent=`Показать ещё (${cur.length-shown})`;$('walk').disabled=!cur.length;count();}
+function count(){const v=L.filter(o=>o.v.length>1),d=v.filter(o=>st(o).c).length;$('done').textContent=`Решено ${d} из ${v.length}`;$('track').firstChild.style.width=100*d/v.length+'%';$('undo').disabled=!past.length;$('allnew').disabled=!L.some(o=>(!$('fset').value||o.s===$('fset').value)&&o.v.length>1&&!st(o).c);}
+$('more').onclick=()=>{const a=shown;shown+=20;$('list').append(...cur.slice(a,shown).map(card));$('more').hidden=cur.length<=shown;$('more').textContent=`Показать ещё (${cur.length-shown})`;};
+for(const i of ['fset','fst'])$(i).onchange=()=>{shown=20;list();};
+$('allnew').onclick=()=>{const q=$('fset').value,b=[];L.forEach(o=>{if((!q||o.s===q)&&o.v.length>1&&!st(o).c){b.push([key(o),S[key(o)]]);S[key(o)]={...st(o),c:'A'};}});past.push(b);save();list();};
+$('undo').onclick=()=>{(past.pop()||[]).forEach(([k,v])=>{if(v)S[k]=v;else delete S[k];});save();list();};
+// one by one
+let at=0,vi=0,walk=[];
+function one(){const o=walk[at],c=el('canvas');$('seg').replaceChildren(...o.v.map((v,i)=>{const m=el('canvas'),t=el('button',{},m,NAME[i]);draw(m,{...v,sq:1},220);t.setAttribute('aria-pressed',i===vi);t.onclick=()=>{vi=i;one();};return t;}));$('t1').textContent=`${title(o)} (${at+1} из ${walk.length})`;const b=$('big');b.replaceChildren(c);draw(c,o.v[vi],Math.min(b.clientWidth,b.clientHeight)*Math.min(2,devicePixelRatio||1));const k=Math.min(b.clientWidth/c.width,b.clientHeight/c.height);c.style.width=c.width*k+'px';c.style.height=c.height*k+'px';
+ $('take').textContent=st(o).c===CODE[vi]?'Выбрано':PICK[vi];$('prev').disabled=!at;$('next').disabled=at===walk.length-1;}
+const go=d=>{const n=at+d;if(n<0||n>=walk.length)return;at=n;vi=walk[at].v.length>1?1:0;one();};
+$('walk').onclick=()=>{walk=cur.slice();at=0;vi=walk[0].v.length>1?1:0;$('d1').showModal();one();};
+$('take').onclick=()=>{const o=walk[at];if(st(o).c!==CODE[vi])pick(o,CODE[vi]);if(at<walk.length-1)go(1);else one();count();};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('x1').onclick=()=>$('d1').close();$('d1').onclose=list;
+$('d1').onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);};
+let tx=null;$('big').onpointerdown=e=>{tx=e.clientX;};$('big').onpointerup=e=>{if(tx===null)return;const d=e.clientX-tx;tx=null;if(Math.abs(d)>60)go(d<0?1:-1);};$('big').style.touchAction='pan-y';
+addEventListener('resize',()=>{if($('d1').open)one();});
+// result
+function result(){const out=['Картинки Bloomlings, выбор (0 = старое, A / B = вариант, R = переделать)'];for(const s of Object.keys(SETS)){const a=L.filter(o=>o.s===s&&st(o).c);if(a.length)out.push(`${s}: ${a.map(o=>o.n+'='+st(o).c).join(' ')}`);}
+ const m=L.filter(o=>(st(o).m||'').trim());if(m.length)out.push('Комментарии:',...m.map(o=>`${key(o)}: ${st(o).m.trim()}`));const v=L.filter(o=>o.v.length>1&&!st(o).c).length;out.push(`Не решено: ${v}`);return out.join('\n');}
+$('copy').onclick=async()=>{const t=result();$('out').value=t;$('d2').showModal();let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch{$('out').focus();$('out').select();try{ok=document.execCommand('copy');}catch{}}
+ $('msg').textContent=ok?'Скопировано. Вставьте этот текст в чат.':'Скопировать само не вышло: выделите текст ниже и скопируйте его.';};
+$('x2').onclick=()=>$('d2').close();
+const nv=L.filter(o=>o.v.length>1).length;$('lead').textContent=`Просмотрено ${L.length} картинок, новые варианты есть у ${nv}. Нажмите на картинку, которую берём. Выбор сохраняется в этом браузере. В конце нажмите «Скопировать итог» и вставьте текст в чат.`;
+list();
+}
+</script>
