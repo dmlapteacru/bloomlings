@@ -155,7 +155,7 @@ namespace Bloomlings.Client.UI.Design
             return (from.X + (k * spread), from.Y - (spread * 0.9f) + (Math.Abs(k) * spread * 0.22f));
         }
 
-        /// <summary>The most tokens the fan holds in one row; more go in two rows (<see cref="FanPlace"/>).</summary>
+        /// <summary>The most tokens the fan holds in one row; more go in more rows (<see cref="FanPlace"/>).</summary>
         public const int FanRow = 7;
 
         /// <summary>How far the upper row stands over the lower one, a share of the page's width (a token and its "+k" under it).</summary>
@@ -163,8 +163,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// Where token <paramref name="i"/> of <paramref name="n"/> hovers over <paramref name="from"/> on a page
-        /// <paramref name="unit"/> wide: one fan (<see cref="FanSpot"/>, <see cref="FanSpread"/>) while they fit in a row, else two
-        /// fans, the first half (the larger) <see cref="FanRowLift"/> over the rest, so their "+k" never run together.
+        /// <paramref name="unit"/> wide: one fan (<see cref="FanSpot"/>, <see cref="FanSpread"/>) while they fit in a row, else as many
+        /// rows of at most <see cref="FanRow"/> as it takes, the first (the larger) on top, each <see cref="FanRowLift"/> over the next,
+        /// so their "+k" never run together.
         /// </summary>
         public static (float X, float Y) FanPlace(int i, int n, (float X, float Y) from, float unit)
         {
@@ -173,10 +174,21 @@ namespace Bloomlings.Client.UI.Design
                 return FanSpot(i, n, from, unit * FanSpread(n));
             }
 
-            int top = (n + 1) / 2;
-            return i < top
-                ? FanSpot(i, top, (from.X, from.Y - (unit * FanRowLift)), unit * FanSpread(top))
-                : FanSpot(i - top, n - top, from, unit * FanSpread(n - top));
+            // As many rows as it takes (at most FanRow a row), the larger ones on top, each FanRowLift over the one under it.
+            int rows = (n + FanRow - 1) / FanRow, start = 0;
+            for (int row = 0; row < rows; row++)
+            {
+                int count = (n - start + (rows - row) - 1) / (rows - row);
+                if (i < start + count)
+                {
+                    float lift = unit * FanRowLift * (rows - 1 - row);
+                    return FanSpot(i - start, count, (from.X, from.Y - lift), unit * FanSpread(count));
+                }
+
+                start += count;
+            }
+
+            return from;
         }
 
         /// <summary>

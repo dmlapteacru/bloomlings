@@ -1,0 +1,128 @@
+[
+  {
+    "file": "balloonbattle-balloon-lime.png",
+    "source": "Balloons/Lime.png",
+    "how": "cut to its alpha box, 512 px at most",
+    "width": 383,
+    "height": 484,
+    "sourceSha256": "3d4202448648f8af10517f59f5a804d2891059cc8272369fbeeb3279f64466ad",
+    "sha256": "2ad22375c535b2965ae1f9f117e93c0b7b5ef2a4c09751b00e134a2b26e0a115"
+  },
+  {
+    "file": "balloonbattle-balloon-gold.png",
+    "source": "Balloons/Gold.png",
+    "how": "cut to its alpha box, 512 px at most",
+    "width": 383,
+    "height": 484,
+    "sourceSha256": "9577db69cb437fc812c5850179cff3b40298ac0ead45f37c9140776a0482d331",
+    "sha256": "7d2ba7a888a9016a1bdeac45c19a56b47fb941a40a7278a744ebb876370be04c"
+  },
+  {
+    "file": "balloonbattle-balloon-coral.png",
+    "source": "Balloons/Coral.png",
+    "how": "cut to its alpha box, 512 px at most",
+    "width": 383,
+    "height": 484,
+    "sourceSha256": "476dc06dcc3327de526ed6e0285c7aa6dd7be63ceb6944fd3836596acad0dd99",
+    "sha256": "38f18409c0ecff36c74be85f6cc7d8d4407f656619c5ea909374e39626528ae7"
+  },
+  {
+    "file": "balloonbattle-balloon-violet.png",
+    "source": "Balloons/Violet.png",
+    "how": "cut to its alpha box, 512 px at most",
+    "width": 383,
+    "height": 484,
+    "sourceSha256": "77ea86d9aa15b28fac0c8520bf44246f005dc8bcc7697eca8d4a90fb13a34e28",
+    "sha256": "10cb4d51995c32b14c2f086bd1067e6078f96c65de0915b3df12c9f3bfa8c6e5"
+  },
+  {
+    "file": "balloonbattle-balloon-blue.png",
+    "source": "Balloons/Blue.png",
+    "how": "cut to its alpha box, 512 px at most",
+    "width": 383,
+    "height": 484,
+    "sourceSha256": "d07925f4aa7716aa4d7284d7e3c365590405ffa8ed1332a031fad090455635da",
+    "sha256": "f138f408762ffcf693edec54a47d5cb747e293cf9592962dad616ccc120899d6"
+  },
+  {
+    "file": "balloonbattle-chest-1.png",
+    "source": "Chests/1_Red.png",
+    "how": "cut to its alpha box, 384 px at most",
+    "width": 353,
+    "height": 279,
+    "sourceSha256": "51f2abf434856020d534e241dd85d3bbce89ee5b54c77f9db5a727f679a04d5a",
+    "sha256": "054a5050b1db39946f3dee93bedf758b7ebff31c3576ab4c1b25b13f4dd4d4b5"
+  },
+  {
+    "file": "balloonbattle-chest-2.png",
+    "source": "Chests/2_Blue.png",
+    "how": "cut to its alpha box, 384 px at most",
+    "width": 353,
+    "height": 279,
+    "sourceSha256": "a173e1e7d651ad3082e3b0f54b11e8243e3a309d951352b7f5b5418cea003bae",
+    "sha256": "2d73f2beba367de350ec1c1be0b8fd4541a5f3c635f7d2a2c591a814231d507f"
+  },
+  {
+    "file": "balloonbattle-chest-3.png",
+    "source": "Chests/3_Purple.png",
+    "how": "cut to its alpha box, 384 px at most",
+    "width": 353,
+    "height": 279,
+    "sourceSha256": "3dd730557353dc9e9febff69324aa6eb3fb4f13619ab389df2c913f20e0ace2e",
+    "sha256": "6f8241a14a7aaf7d114e5e63db4fdccb462d08e3db01f85021902903205090f4"
+  },
+  {
+    "file": "balloonbattle-cloud-tall.png",
+    "source": "Clouds/Tall.png",
+    "how": "cut to its alpha box, 640 px at most",
+    "width": 488,
+    "height": 299,
+    "sourceSha256": "ab1c294d40bcdb0002fda2b80deb5e1d243978fb1fb44fe0d925b11be7d987d3",
+    "sha256": "67f013cb158c054b82bdd22505c914eca1b901bdee440f70884419af095942bf"
+  },
+  {
+    "file": "balloonbattle-cloud-wide.png",
+    "source": "Clouds/Wide.png",
+    "how": "cut to its alpha box, 640 px at most",
+    "width": 529,
+    "height": 197,
+    "sourceSha256": "8b36d984e4b1f94e23fa433843a3713dbcef4df5457d4132ef13ec3771300bb1",
+    "sha256": "cba0cb40c0df42ad12139caa5a44bf2c3dee77690f8570f4bbc8de4aef26f197"
+  },
+  {
+    "file": "balloonbattle-logo.png",
+    "source": "Balloon_Battle.png",
+    "how": "cut to its alpha box, 1024 px at most",
+    "width": 1024,
+    "height": 260,
+    "sourceSha256": "e4fad72a0fb3debc8e95a13926b9df3cca05497da1d74c940260ae66486eed62",
+    "sha256": "b97f2d7337f01ee54c6c11db3cc127dc384cf14eb1c568f9633f531553ce7980"
+  },
+  {
+    "file": "bubble-balloonbattle.png",
+    "source": "Balloons/Lime.png",
+    "how": "cut to its alpha box, 512 px at most",
+    "width": 383,
+    "height": 484,
+    "sourceSha256": "3d4202448648f8af10517f59f5a804d2891059cc8272369fbeeb3279f64466ad",
+    "sha256": "2ad22375c535b2965ae1f9f117e93c0b7b5ef2a4c09751b00e134a2b26e0a115"
+  },
+  {
+    "file": "balloonbattle-sky.jpg",
+    "source": "Backgrounds/Sky.png",
+    "how": "JPEG 90 at its size",
+    "width": 865,
+    "height": 1819,
+    "sourceSha256": "71ca37c7fe3f96e63f312cff214ea4f217eecc41b35f08e61641433bd58dd17a",
+    "sha256": "ffef30922699e3ec94b8f370f36fd9fc5913cdf02231c087807cf04c3321f543"
+  },
+  {
+    "file": "balloonbattle-meadow.png",
+    "source": "Backgrounds/Ground.png",
+    "how": "its lower 42% (from row 1055 of 1819), alpha rising over 291 rows",
+    "width": 865,
+    "height": 764,
+    "sourceSha256": "86ec633ab118900a701cf16d4922b4ed9e61b79b3a8e45666f03a308c1a95b07",
+    "sha256": "0b3fb92c7bb7de24a91a3d372f98ab03c97830e61efff7f097429bfd4e847f7b"
+  }
+]

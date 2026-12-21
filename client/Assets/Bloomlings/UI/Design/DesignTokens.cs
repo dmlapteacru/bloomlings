@@ -313,6 +313,16 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba GardenRaceDone = Rgba.FromHex("#24650E");
             public static readonly Rgba GardenRaceFinishDark = Rgba.FromHex("#3A2A20");
             public static readonly Rgba GardenRaceFinishLight = Rgba.FromHex("#FFF8E6");
+            public static readonly Rgba BalloonBattleSky = Rgba.FromHex("#8FD0F5");
+            public static readonly Rgba BalloonBattleOutline = Rgba.FromHex("#6B3A1E");
+            public static readonly Rgba BalloonBattleGlow = Rgba.FromHex("#FFF06A");
+            public static readonly Rgba BalloonBattleYou = Rgba.FromHex("#46A21F");
+            public static readonly Rgba BalloonBattleYouDeep = Rgba.FromHex("#2A6C10");
+            public static readonly Rgba BalloonBattleRing = Rgba.FromHex("#FFF3D6");
+            public static readonly Rgba BalloonBattleRingLine = Rgba.FromHex("#C78B4E");
+            public static readonly Rgba BalloonBattleTimer = Rgba.FromHex("#FFF1D2");
+            public static readonly Rgba BalloonBattleTimerRim = Rgba.FromHex("#C98E4E");
+            public static readonly Rgba BalloonBattleSpeed = Rgba.FromHex("#F4FBFF");
 
             /// <summary>The lives (the owner's word of 2026-12-20): the deep red outline of the count on his heart and of "−1".</summary>
             public static readonly Rgba LivesHeartInk = Rgba.FromHex("#8E0F1D");
@@ -1076,6 +1086,16 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.gardenrace.done"] = GardenRaceDone,
                 ["ui.gardenrace.finish_dark"] = GardenRaceFinishDark,
                 ["ui.gardenrace.finish_light"] = GardenRaceFinishLight,
+                ["ui.balloonbattle.sky"] = BalloonBattleSky,
+                ["ui.balloonbattle.outline"] = BalloonBattleOutline,
+                ["ui.balloonbattle.glow"] = BalloonBattleGlow,
+                ["ui.balloonbattle.you"] = BalloonBattleYou,
+                ["ui.balloonbattle.you_deep"] = BalloonBattleYouDeep,
+                ["ui.balloonbattle.ring"] = BalloonBattleRing,
+                ["ui.balloonbattle.ring_line"] = BalloonBattleRingLine,
+                ["ui.balloonbattle.timer"] = BalloonBattleTimer,
+                ["ui.balloonbattle.timer_rim"] = BalloonBattleTimerRim,
+                ["ui.balloonbattle.speed"] = BalloonBattleSpeed,
                 ["ui.lives.heart_ink"] = LivesHeartInk,
                 ["minigame.treasure.sea_top"] = TreasureSeaTop,
                 ["minigame.treasure.sea_bottom"] = TreasureSeaBottom,

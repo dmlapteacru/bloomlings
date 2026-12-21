@@ -68,6 +68,7 @@ namespace Bloomlings.Playtest.Design
             MiniGameToken.PassHeart => BloomPassScreen.BubbleKey,
             MiniGameToken.Snail => GardenRaceScreen.BubbleKey,
             MiniGameToken.EarthShovel => EarthDayScreen.BubbleKey,
+            MiniGameToken.Balloon => BalloonBattleScreen.BubbleKey,
             _ => "minigame:droplet",
         };
 
@@ -77,6 +78,11 @@ namespace Bloomlings.Playtest.Design
             if (token == MiniGameToken.Snail)
             {
                 return app.Race.Win(count, app.LocalNow);
+            }
+
+            if (token == MiniGameToken.Balloon)
+            {
+                return app.Balloon.Race.Win(count, app.LocalNow);
             }
 
             switch (token)
@@ -289,6 +295,9 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case MiniGameToken.EarthShovel:
                     EarthDayScreen.Shovel(p, box);
+                    break;
+                case MiniGameToken.Balloon:
+                    Picture(p, BalloonBattleScreen.PlayerBalloon, box, C.BalloonBattleYou);
                     break;
                 default:
                     Picture(p, PainterBase.DecorPrefix + OwnerPictures.DropletDrop, box, C.ProgressBlue);

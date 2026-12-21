@@ -914,6 +914,12 @@ gardenrace.not_saved,Not saved yet: tap Claim again
 gardenrace.explain.goal,"Win levels to collect *snails*|Normal 1 · Hard 2 · Super Hard 3"
 gardenrace.explain.chests,"The top three win ^chests^|when the time runs out"
 gardenrace.explain.streak,"Win in a row: *×2, ×5, ×10*|A lost level ends the streak"
+balloonbattle.bubble,Balloon Battle
+balloonbattle.you,YOU
+balloonbattle.timer,{0}h {1}m
+balloonbattle.explain.goal,"Win levels to fly *higher*|Normal 1 · Hard 2 · Super Hard 3"
+balloonbattle.explain.chests,"The top three win ^chests^|when the time runs out"
+balloonbattle.explain.streak,"Win in a row: *×2, ×5, ×10*|A lost level ends the streak"
 lives.full,Full
 lives.lost,−1
 lives.none.title,Out of lives

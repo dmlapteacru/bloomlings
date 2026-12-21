@@ -37,10 +37,18 @@ namespace Bloomlings.Playtest.Design
         private string? _lanesOf, _ridersOf;
         private string[]? _riders;
 
-        public GardenRaceSession(string? folder)
+        private readonly string _file, _prefix;
+
+        /// <summary>
+        /// The race kept in <paramref name="folder"/>'s <paramref name="file"/>, its ids <paramref name="prefix"/> and a number
+        /// (Garden Race's by default; Balloon Battle runs the same race in its own file, <see cref="BalloonBattleSession"/>).
+        /// </summary>
+        public GardenRaceSession(string? folder, string file = FileName, string prefix = RacePrefix)
         {
             _folder = folder;
-            string[]? lines = folder == null ? null : Read(Path.Combine(folder, FileName)) ?? Read(Path.Combine(folder, FileName + ".bak"));
+            _file = file;
+            _prefix = prefix;
+            string[]? lines = folder == null ? null : Read(Path.Combine(folder, file)) ?? Read(Path.Combine(folder, file + ".bak"));
             Game = lines != null ? GardenRaceGame.Parse(lines) : null;
         }
 
@@ -71,12 +79,12 @@ namespace Bloomlings.Playtest.Design
         public void NewRace(DateTime localNow)
         {
             int n = 0;
-            if (Game != null && Game.RaceId.StartsWith(RacePrefix, StringComparison.Ordinal))
+            if (Game != null && Game.RaceId.StartsWith(_prefix, StringComparison.Ordinal))
             {
-                int.TryParse(Game.RaceId.Substring(RacePrefix.Length), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out n);
+                int.TryParse(Game.RaceId.Substring(_prefix.Length), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out n);
             }
 
-            string id = RacePrefix + (n + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            string id = _prefix + (n + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
             Game = new GardenRaceGame(id, TreasureTrailSession.Seed(id), localNow.ToUniversalTime().Ticks);
             _moves.Clear();
             Tip = -1;
@@ -322,7 +330,7 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 Directory.CreateDirectory(_folder);
-                string path = Path.Combine(_folder, FileName), part = path + ".part";
+                string path = Path.Combine(_folder, _file), part = path + ".part";
                 using (var stream = new FileStream(part, FileMode.Create, FileAccess.Write, FileShare.None))
                 using (var writer = new StreamWriter(stream, new System.Text.UTF8Encoding(false)))
                 {
@@ -692,7 +700,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>A prize's items in a row: the game's coin with its amount, each booster's icon with ×N.</summary>
-        private static void PrizeRow(IPainter p, GardenRacePrize prize, Box row)
+        internal static void PrizeRow(IPainter p, GardenRacePrize prize, Box row)
         {
             var items = new List<(string? Booster, string Text)> { (null, NumberText.Group(prize.Coins)) };
             foreach ((string id, int n) in new[] { ("extra_slot", prize.Boosters.ExtraSlot), ("shuffle", prize.Boosters.Shuffle), ("return", prize.Boosters.Return), ("bloom_burst", prize.Boosters.BloomBurst) })

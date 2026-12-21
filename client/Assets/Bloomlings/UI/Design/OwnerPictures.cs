@@ -479,6 +479,44 @@ namespace Bloomlings.Client.UI.Design
                 : null;
         }
 
+        // Balloon Battle (the owner's BalloonBattle_Assets.zip and mockup of 2026-12-21, tools/balloon-battle/prepare_balloonbattle.py):
+        // his balloons cut to one shared box, his chests, clouds and title plank to their boxes, his sky as a JPEG and his meadow's lower part with a faded top.
+
+        /// <summary>The prefix of every Balloon Battle picture.</summary>
+        public const string BalloonBattlePrefix = "balloonbattle-";
+
+        /// <summary>A Balloon Battle picture by its name (<c>balloonbattle-balloon-lime</c>, <c>balloonbattle-chest-1</c>, …).</summary>
+        public static string BalloonBattle(string name) => BalloonBattlePrefix + name;
+
+        /// <summary>His balloons' colours: the player's lime, the others' by their racer (gold, coral, violet, blue).</summary>
+        public static readonly string[] BalloonColours = { "lime", "gold", "coral", "violet", "blue" };
+
+        /// <summary>
+        /// His sky (865 × 1819, opaque) and his meadow (the lower part of his ground picture, its top fading out, 865 × 764): the
+        /// meadow is drawn over the sky's bottom at the race's start and slides away as the race climbs.
+        /// </summary>
+        public const string BalloonBattleMeadow = "balloonbattle-meadow", BalloonBattleSkyFile = "balloonbattle-sky.jpg";
+
+        /// <summary>His lime balloon: the Home bubble's picture.</summary>
+        public const string BalloonBattleBubble = "bubble-balloonbattle";
+
+        /// <summary>The slot of a Balloon Battle picture, else null.</summary>
+        private static string? BalloonBattleSlot(string picture)
+        {
+            if (!picture.StartsWith(BalloonBattlePrefix, System.StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            string rest = picture.Substring(BalloonBattlePrefix.Length);
+            static bool S(string r, string p) => r.StartsWith(p, System.StringComparison.Ordinal);
+            return S(rest, "balloon-") ? "ui.balloonbattle.balloon"
+                : S(rest, "chest-") ? "ui.balloonbattle.chest"
+                : S(rest, "cloud-") || S(rest, "meadow") || S(rest, "sky") ? "ui.balloonbattle.sky"
+                : S(rest, "logo") ? "ui.balloonbattle.header"
+                : null;
+        }
+
         /// <summary>The slot of a Bloom Rewards picture (named without its extension), else null.</summary>
         private static string? BloomRewardsSlot(string picture)
         {
@@ -865,6 +903,8 @@ namespace Bloomlings.Client.UI.Design
             _ when picture.StartsWith(ButterflyPrefix, System.StringComparison.Ordinal) => "ui.minigame.butterfly.insect",
             _ when BloomRewardsSlot(picture) is string bloom => bloom,
             _ when GardenRaceSlot(picture) is string race => race,
+            _ when BalloonBattleSlot(picture) is string balloon => balloon,
+            BalloonBattleBubble => "ui.home.bubble.balloonbattle",
             LifeHeart => "ui.lives.heart",
             LifeHeartBroken => "ui.lives.heart",
             GardenRaceBubble => "ui.home.bubble.gardenrace",

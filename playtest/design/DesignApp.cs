@@ -184,6 +184,12 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         GardenRace,
 
+        /// <summary>
+        /// Balloon Battle (<see cref="BalloonBattleScreen"/>; the owner's pack and mockup of 2026-12-21): Garden Race's race flown on
+        /// balloons, its entry playing the change since the last look; a full page opened from its Home bubble.
+        /// </summary>
+        BalloonBattle,
+
         /// <summary>"Out of lives" (<see cref="LivesUi.OutOfLives"/>; the owner's word of 2026-12-20): Play tapped with no life left.</summary>
         NoLives,
 
@@ -338,9 +344,11 @@ namespace Bloomlings.Playtest.Design
             Pass.Attach(this);
             Race = new GardenRaceSession(dataFolder);
             Race.Attach(this);
+            Balloon = new BalloonBattleSession(dataFolder);
+            Balloon.Race.Attach(this);
             Lives = new LivesSession(dataFolder);
             // A level of the main run ended without a win after a tap (restarted, left): the race's streak ends.
-            Stats.Ended = a => { if (a.Set == "main" && a.Outcome != Bloomlings.Client.Meta.Stats.RoundOutcome.Won && (a.Taps > 0 || a.Jams > 0)) Race.Lose(); };
+            Stats.Ended = a => { if (a.Set == "main" && a.Outcome != Bloomlings.Client.Meta.Stats.RoundOutcome.Won && (a.Taps > 0 || a.Jams > 0)) { Race.Lose(); Balloon.Race.Lose(); } };
             Content = content;
             Rounds = rounds;
             Events = events ?? Array.Empty<EventPack>();
@@ -678,6 +686,7 @@ namespace Bloomlings.Playtest.Design
             || IsOpen(Overlay.BloomRewards)
             || IsOpen(Overlay.BloomPass)
             || IsOpen(Overlay.GardenRace)
+            || IsOpen(Overlay.BalloonBattle)
             || IsOpen(Overlay.NoLives)
             || (Screen == Screen.Home && LivesUi.Moving(this))
             || IsOpen(Overlay.Explainer)
@@ -701,7 +710,7 @@ namespace Bloomlings.Playtest.Design
             && ((Screen == Screen.Level && Level != null && Level.OnlyCelebrating)
                 || (Screen == Screen.RoundLevel && Round != null && Round.OnlyCelebrating)
                 || (Screen == Screen.Home && _overlays.Count == 0 && HomeReward == null && !BubbleTuner && !Transitioning && !SplashOpening && Now - _promoOpenedAt >= HomeSettleSeconds)
-                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
+                || (Screen == Screen.Home && _overlays.Count > 0 && !IsOpen(Overlay.DailyReward) && !IsOpen(Overlay.BloomRewards) && !IsOpen(Overlay.BloomPass) && !IsOpen(Overlay.GardenRace) && !IsOpen(Overlay.BalloonBattle) && !IsOpen(Overlay.NoLives) && !IsOpen(Overlay.MiniGame) && !IsOpen(Overlay.MiniGamePhysics) && !IsOpen(Overlay.MiniGameGarden) && !IsOpen(Overlay.MiniGameNectar) && !IsOpen(Overlay.MiniGameDroplet) && !IsOpen(Overlay.MiniGameLadybug) && !IsOpen(Overlay.MiniGameLucky) && !IsOpen(Overlay.MiniGameRooftop) && !IsOpen(Overlay.MiniGameEarthDay) && !IsOpen(Overlay.MiniGameButterfly) && !IsOpen(Overlay.MiniGameFlowerPop) && !IsOpen(Overlay.MiniGameTreasure) && !IsOpen(Overlay.HomeTeam) && !IsOpen(Overlay.HeartWeek) && !IsOpen(Overlay.Explainer))
                 || (Screen == Screen.Store && StoreMoving && _overlays.Count == 0)
                 || (Kit.MotionDrawn && (Screen == Screen.Profile || Screen == Screen.Leaderboard)));
 
@@ -797,7 +806,7 @@ namespace Bloomlings.Playtest.Design
             var amounts = new List<int>();
             foreach (MiniGameToken game in MiniGameTokens.Prototype)
             {
-                int amount = HomeRewards.Credit(this, game, game == MiniGameToken.Snail ? tokens : MiniGameTokens.Amount(game, tokens));
+                int amount = HomeRewards.Credit(this, game, game == MiniGameToken.Snail || game == MiniGameToken.Balloon ? tokens : MiniGameTokens.Amount(game, tokens));
                 if (amount > 0)
                 {
                     games.Add(game);
@@ -1703,6 +1712,7 @@ namespace Bloomlings.Playtest.Design
                     case Overlay.MiniGameTreasure:
                     case Overlay.BloomPass:
                     case Overlay.GardenRace:
+                    case Overlay.BalloonBattle:
                     case Overlay.HeartWeek:
                         return true;
                 }
@@ -1809,6 +1819,17 @@ namespace Bloomlings.Playtest.Design
             Race.Ensure(LocalNow);
             Race.CloseTip();
             OpenOverlay(Overlay.GardenRace);
+        }
+
+        /// <summary>Balloon Battle (the owner's pack of 2026-12-21): the race on balloons, kept in the data folder.</summary>
+        public BalloonBattleSession Balloon { get; }
+
+        /// <summary>Opens Balloon Battle's page from its Home bubble: its entry plays the change since the last look.</summary>
+        public void OpenBalloon()
+        {
+            Balloon.Race.Ensure(LocalNow);
+            Balloon.Enter(LocalNow, Now);
+            OpenOverlay(Overlay.BalloonBattle);
         }
 
         /// <summary>Home's team (the owner's mockup of 2026-12-17): who stands on Home in which skin, kept in the data folder.</summary>
@@ -2177,6 +2198,7 @@ namespace Bloomlings.Playtest.Design
             Treasure.NewRun(LocalNow);
             Pass.NewSeason(LocalNow);
             Race.NewRace(LocalNow);
+            Balloon.Race.NewRace(LocalNow);
             HomeToast("New profile");
         }
 
@@ -2325,7 +2347,7 @@ namespace Bloomlings.Playtest.Design
                 float since = Now - openedAt;
                 DrawingCovered = i < _overlays.Count - 1;
                 bool underExplainer = i + 1 < _overlays.Count && _overlays[i + 1].Overlay == Overlay.Explainer;
-                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameEarthDay && overlay != Overlay.MiniGameButterfly && overlay != Overlay.MiniGameFlowerPop && overlay != Overlay.MiniGameTreasure && overlay != Overlay.BloomPass && overlay != Overlay.GardenRace && overlay != Overlay.HomeTeam && !underExplainer) continue;
+                if(DrawingCovered && overlay != Overlay.ProfileEdit && overlay != Overlay.MiniGamePhysics && overlay != Overlay.MiniGameGarden && overlay != Overlay.MiniGameNectar && overlay != Overlay.MiniGameDroplet && overlay != Overlay.MiniGameLadybug && overlay != Overlay.MiniGameLucky && overlay != Overlay.MiniGameRooftop && overlay != Overlay.MiniGameEarthDay && overlay != Overlay.MiniGameButterfly && overlay != Overlay.MiniGameFlowerPop && overlay != Overlay.MiniGameTreasure && overlay != Overlay.BloomPass && overlay != Overlay.GardenRace && overlay != Overlay.BalloonBattle && overlay != Overlay.HomeTeam && !underExplainer) continue;
                 switch (overlay)
                 {
                     case Overlay.Pause:
@@ -2422,6 +2444,9 @@ namespace Bloomlings.Playtest.Design
                         break;
                     case Overlay.GardenRace:
                         GardenRaceScreen.Draw(p, this, since);
+                        break;
+                    case Overlay.BalloonBattle:
+                        BalloonBattleScreen.Draw(p, this, since);
                         break;
                     case Overlay.NoLives:
                         LivesUi.OutOfLives(p, this, since);
