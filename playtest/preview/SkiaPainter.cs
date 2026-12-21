@@ -14,7 +14,7 @@ namespace Bloomlings.Playtest.Preview
     /// heroes' frames (spec 005 FR-028) take the device's path: decoded on first use into palette pictures in a cache
     /// bounded by bytes (<see cref="HeroFrameStore"/>), then expanded to premultiplied RGBA for the frames drawn.
     /// </summary>
-    public sealed class SkiaPainter : PainterBase, IDisposable, IPictureWarmer, ICachedIllustration, IPurchaseSizePreview
+    public sealed class SkiaPainter : PainterBase, IDisposable, IPictureWarmer, ICachedIllustration, IPurchaseSizePreview, IRetainedDrawings
     {
         public float PurchaseSize { get; set; } = ProfileGameDesign.PurchaseScale;
         private static readonly Dictionary<(MaskKind Kind, string Key, int Size), SKImage> Masks = new Dictionary<(MaskKind, string, int), SKImage>();
@@ -366,7 +366,7 @@ namespace Bloomlings.Playtest.Preview
         /// <paramref name="vertexAlpha"/> white vertex colours of each vertex's alpha, combined with the picture by
         /// <see cref="SKBlendMode.Modulate"/>, so a feathered skirt fades).
         /// </summary>
-        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null)
+        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null, uint[]? vertexTints = null)
         {
             indexCount -= indexCount % 3;
             if (indexCount < 3 || vertexCount < 3)
@@ -388,7 +388,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             SKPoint[] points = Exact(_indexedPositions, vertexCount), texels = Exact(_indexedTexels, vertexCount);
-            SKColor[]? colors = vertexAlpha != null ? Exact(_indexedColors, vertexCount) : null;
+            SKColor[]? colors = vertexAlpha != null || vertexTints != null ? Exact(_indexedColors, vertexCount) : null;
             ushort[] order = Exact(_indexedIndices, indexCount);
             float w = image.Width, h = image.Height;
             for (int i = 0; i < vertexCount; i++)
@@ -398,7 +398,7 @@ namespace Bloomlings.Playtest.Preview
                 texels[i] = new SKPoint(uvs[at] * w, uvs[at + 1] * h);
                 if (colors != null)
                 {
-                    colors[i] = new SKColor(255, 255, 255, vertexAlpha![firstVertex + i]);
+                    colors[i] = vertexTints != null ? new SKColor(vertexTints[firstVertex + i]) : new SKColor(255, 255, 255, vertexAlpha![firstVertex + i]);
                 }
             }
 
@@ -412,6 +412,67 @@ namespace Bloomlings.Playtest.Preview
             paint.Shader = shader;
             Canvas.DrawVertices(vertices, SKBlendMode.Modulate, paint);
             paint.Shader = null;
+        }
+
+        // The drawings kept (IRetainedDrawings): their recordings, and the slots they mark.
+        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept> _kept = new System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept>();
+
+        private sealed class Kept
+        {
+            public long Version = long.MinValue;
+            public float Alpha;
+            public SKPicture? Picture;
+            public HashSet<string> Slots = new HashSet<string>(StringComparer.Ordinal);
+            public HashSet<string> Sprites = new HashSet<string>(StringComparer.Ordinal);
+        }
+
+        public void Retained(object owner, long version, Action draw)
+        {
+            if (_sink != null || _recording == null)
+            {
+                draw();
+                return;
+            }
+
+            Kept kept = _kept.GetOrCreateValue(owner);
+            if (kept.Version != version || kept.Alpha != Alpha)
+            {
+                // The first frame of a version is only drawn: a moving scene keeps nothing.
+                kept.Version = version;
+                kept.Alpha = Alpha;
+                kept.Picture?.Dispose();
+                kept.Picture = null;
+                draw();
+                return;
+            }
+
+            if (kept.Picture == null)
+            {
+                SKCanvas canvas = _recording;
+                HashSet<string> slots = new HashSet<string>(Slots, StringComparer.Ordinal), sprites = new HashSet<string>(DrawnSprites, StringComparer.Ordinal);
+                Slots.Clear();
+                DrawnSprites.Clear();
+                using var recorder = new SKPictureRecorder();
+                try
+                {
+                    _recording = recorder.BeginRecording(new SKRect(0f, 0f, _width, _height));
+                    draw();
+                }
+                finally
+                {
+                    _recording = canvas;
+                    kept.Picture = recorder.EndRecording();
+                    kept.Slots = new HashSet<string>(Slots, StringComparer.Ordinal);
+                    kept.Sprites = new HashSet<string>(DrawnSprites, StringComparer.Ordinal);
+                    Slots.UnionWith(slots);
+                    DrawnSprites.UnionWith(sprites);
+                }
+            }
+
+            Slots.UnionWith(kept.Slots);
+            DrawnSprites.UnionWith(kept.Sprites);
+            PaintStats.Drew();
+            _recording.DrawPicture(kept.Picture);
         }
 
         private void RecordMade(MeshTexture texture)

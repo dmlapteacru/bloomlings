@@ -44,8 +44,8 @@ namespace Bloomlings.Client.UI.Design
         private Source[] _sources = new Source[16];
         private int _sourceCount;
 
-        // The pieces' cells (convex polygons on the page, u, v pairs) and the clipped triangles (u, v, s, t, alpha, piece a vertex).
-        private const int Stride = 6;
+        // The pieces' cells (convex polygons on the page, u, v pairs) and the clipped triangles (u, v, s, t, alpha, red, green, blue, piece a vertex).
+        private const int Stride = 9;
         private float[] _cells = new float[2 * MaxCell * 12];
         private float[] _tris = new float[Stride * 3 * 1024];
         private int _triVerts;
@@ -53,7 +53,8 @@ namespace Bloomlings.Client.UI.Design
         // Scratch: the hull, the seeds, the clips.
         private float[] _hull = new float[2 * 256];
         private float[] _seeds = new float[2 * 16];
-        private readonly float[] _clipA = new float[5 * MaxCell], _clipB = new float[5 * MaxCell];
+        private const int Carried = Stride - 1;
+        private readonly float[] _clipA = new float[Carried * MaxCell], _clipB = new float[Carried * MaxCell];
         private readonly float[] _cellA = new float[2 * MaxCell], _cellB = new float[2 * MaxCell];
         private int[] _hullOrder = new int[256];
         private double[] _hullKeys = new double[256];
@@ -87,6 +88,9 @@ namespace Bloomlings.Client.UI.Design
             public int Texture, Part, Face, First, Count;
             public VolumeRole Role;
             public byte Alpha;
+
+            /// <summary>Whether it is a form's (its vertices carry their light).</summary>
+            public bool Tinted;
         }
 
         /// <summary>
@@ -183,7 +187,7 @@ namespace Bloomlings.Client.UI.Design
                 int first = _list.PointCount, indexFirst = _list.IndexTotal, count = 0;
                 for (int v = source.First; v < source.First + source.Count; v += 3)
                 {
-                    int p = (int)_tris[(v * Stride) + 5];
+                    int p = (int)_tris[(v * Stride) + Carried];
                     if (alpha[p] == 0)
                     {
                         continue;
@@ -193,14 +197,20 @@ namespace Bloomlings.Client.UI.Design
                     {
                         int at = (v + k) * Stride;
                         Move(_pieces[p], _tris[at], _tris[at + 1], cos[p], sin[p], ou[p], ov[p], out float u, out float w);
-                        _list.Point(u, w, _tris[at + 2], _tris[at + 3], (byte)Math.Round(alpha[p] * source.Alpha * _tris[at + 4] / (255f * 255f)));
+                        byte shown = (byte)Math.Round(alpha[p] * source.Alpha * _tris[at + 4] / (255f * 255f));
+                        int point = _list.Point(u, w, _tris[at + 2], _tris[at + 3], shown);
+                        if (source.Tinted)
+                        {
+                            _list.Tints[point] = ((uint)shown << 24) | ((uint)_tris[at + 5] << 16) | ((uint)_tris[at + 6] << 8) | (uint)_tris[at + 7];
+                        }
+
                         _list.Index(count++);
                     }
                 }
 
                 if (count > 0)
                 {
-                    _list.Add(new VolumeCommand(VolumeOp.Mesh, source.Role, source.Face, 0, 0, source.Part, first, count, 0f, 0f, Rgba.White, source.Texture, indexFirst, count, true));
+                    _list.Add(new VolumeCommand(VolumeOp.Mesh, source.Role, source.Face, 0, 0, source.Part, first, count, 0f, 0f, Rgba.White, source.Texture, indexFirst, count, !source.Tinted, source.Tinted));
                 }
             }
 
@@ -546,6 +556,7 @@ namespace Bloomlings.Client.UI.Design
             source.Face = command.Face;
             source.Role = command.Role;
             source.Alpha = command.Color.A;
+            source.Tinted = command.Tinted;
             source.First = _triVerts;
             for (int t = command.IndexFirst; t + 2 < command.IndexFirst + command.IndexCount; t += 3)
             {
@@ -563,11 +574,16 @@ namespace Bloomlings.Client.UI.Design
                             s = x - (float)Math.Floor(Math.Min(x, tiles - 1e-4f));
                         }
 
-                        _clipA[k * 5] = drawn.Points[vertex * 2];
-                        _clipA[(k * 5) + 1] = drawn.Points[(vertex * 2) + 1];
-                        _clipA[(k * 5) + 2] = s;
-                        _clipA[(k * 5) + 3] = tt;
-                        _clipA[(k * 5) + 4] = drawn.Alphas[vertex];
+                        int c = k * Carried;
+                        uint tint = command.Tinted ? drawn.Tints[vertex] : ((uint)drawn.Alphas[vertex] << 24) | 0xFFFFFFu;
+                        _clipA[c] = drawn.Points[vertex * 2];
+                        _clipA[c + 1] = drawn.Points[(vertex * 2) + 1];
+                        _clipA[c + 2] = s;
+                        _clipA[c + 3] = tt;
+                        _clipA[c + 4] = tint >> 24;
+                        _clipA[c + 5] = (tint >> 16) & 0xFF;
+                        _clipA[c + 6] = (tint >> 8) & 0xFF;
+                        _clipA[c + 7] = tint & 0xFF;
                     }
 
                     float[] from = _clipA, to = _clipB;
@@ -601,35 +617,31 @@ namespace Bloomlings.Client.UI.Design
             }
 
             int at = _triVerts * Stride;
-            _tris[at] = from[i * 5];
-            _tris[at + 1] = from[(i * 5) + 1];
-            _tris[at + 2] = from[(i * 5) + 2];
-            _tris[at + 3] = from[(i * 5) + 3];
-            _tris[at + 4] = from[(i * 5) + 4];
-            _tris[at + 5] = piece;
+            Array.Copy(from, i * Carried, _tris, at, Carried);
+            _tris[at + Carried] = piece;
             _triVerts++;
         }
 
-        /// <summary>A convex polygon of mesh vertices (u, v, s, t, alpha) clipped to a·u + b·v + c ≥ 0, its picture coordinates carried along.</summary>
+        /// <summary>A convex polygon of mesh vertices (u, v, s, t, alpha, its colour) clipped to a·u + b·v + c ≥ 0, its picture coordinates carried along.</summary>
         private static int ClipVertices(float[] from, int count, float[] to, float a, float b, float c)
         {
             int kept = 0;
             for (int i = 0; i < count; i++)
             {
-                int p = i * 5, q = ((i + 1) % count) * 5;
+                int p = i * Carried, q = ((i + 1) % count) * Carried;
                 float dp = (a * from[p]) + (b * from[p + 1]) + c, dq = (a * from[q]) + (b * from[q + 1]) + c;
                 if (dp >= 0f && kept < MaxCell)
                 {
-                    Array.Copy(from, p, to, kept * 5, 5);
+                    Array.Copy(from, p, to, kept * Carried, Carried);
                     kept++;
                 }
 
                 if ((dp >= 0f) != (dq >= 0f) && kept < MaxCell)
                 {
                     float t = dp / (dp - dq);
-                    for (int k = 0; k < 5; k++)
+                    for (int k = 0; k < Carried; k++)
                     {
-                        to[(kept * 5) + k] = from[p + k] + ((from[q + k] - from[p + k]) * t);
+                        to[(kept * Carried) + k] = from[p + k] + ((from[q + k] - from[p + k]) * t);
                     }
 
                     kept++;

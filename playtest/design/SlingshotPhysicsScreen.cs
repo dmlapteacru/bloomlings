@@ -727,7 +727,7 @@ namespace Bloomlings.Playtest.Design
             VolumeDrawList list = renderer.Build();
             VolumeViewport view = SlingshotPhysicsLook.View(r);
             s.Breaks.Begin(p, view, game.Time);
-            SlingshotPhysicsVolumeArt.Paint(p, list, view, s.Breaks.Anchor, table);
+            SlingshotPhysicsVolumeArt.PaintKept(p, renderer, view, s.Breaks.Anchor, table);
             return list;
         }
 

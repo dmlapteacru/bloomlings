@@ -3201,14 +3201,14 @@ namespace Bloomlings.Client.UI.Design
         }
 
         // The inputs but where it stands: the same solid drawn the same, anywhere.
-        private static bool Same(ref VolumeRenderer.Node a, ref VolumeRenderer.Node b) =>
+        internal static bool Same(ref VolumeRenderer.Node a, ref VolumeRenderer.Node b) =>
             a.Shape == b.Shape
             && a.Ax == b.Ax && a.Ay == b.Ay && a.Az == b.Az && a.Bx == b.Bx && a.By == b.By && a.Bz == b.Bz && a.Wx == b.Wx && a.Wy == b.Wy && a.Wz == b.Wz
             && a.Hx == b.Hx && a.Hy == b.Hy && a.Hz == b.Hz && a.Foot == b.Foot && ReferenceEquals(a.Profile, b.Profile)
             && a.Item == b.Item && a.Seed == b.Seed && a.Part == b.Part && a.Tag == b.Tag && a.Shadow == b.Shadow && a.Alpha == b.Alpha && a.Flash == b.Flash
             && a.Ghost == b.Ghost && a.Skin.Same(b.Skin) && a.Pictures.Same(b.Pictures);
 
-        private static bool Same(in VolumeItem a, in VolumeItem b) =>
+        internal static bool Same(in VolumeItem a, in VolumeItem b) =>
             a.Kind == b.Kind && a.Rotation.X == b.Rotation.X && a.Rotation.Y == b.Rotation.Y
             && a.Rotation.Z == b.Rotation.Z && a.Rotation.W == b.Rotation.W && a.Span == b.Span && a.Damage == b.Damage && a.Struck == b.Struck
             && a.Flash == b.Flash && a.Alpha == b.Alpha && a.Design == b.Design && a.Id == b.Id;

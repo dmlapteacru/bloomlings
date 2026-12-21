@@ -1,3 +1,4 @@
+using Bloomlings.Client.Meta.MiniGames;
 // Renders the full playtest's designed screens for each design board frame, checks them, and writes the asset inventory.
 // See the project file. Usage: dotnet run --project playtest/preview [-- --out <dir>] [--inventory] [--frames 7,8,9]
 // [--shape 19.5x9] (one screen shape only, for a quick look; the checks then cover that shape alone)
@@ -99,6 +100,17 @@ for (int i = 0; i < args.Length; i++)
         // --slingshot-time [frames]: the biggest Slingshot+ table's renderer, painting and raster times (SlingshotPhysicsTiming)
         bool counted = i + 1 < args.Length && !args[i + 1].StartsWith("--", StringComparison.Ordinal);
         return SlingshotPhysicsTiming.Run(counted ? int.Parse(args[i + 1], System.Globalization.CultureInfo.InvariantCulture) : 200);
+    }
+    else if (args[i] == "--slingshot-lineup" && i + 1 < args.Length)
+    {
+        // --slingshot-lineup <out.png> [kind,kind…]: every Slingshot+ kind large and at the game's size, in seven turns (SlingshotReview)
+        PhysicsItemKind[]? kindsAsked = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? Array.ConvertAll(args[i + 2].Split(','), k => Enum.Parse<PhysicsItemKind>(k, true)) : null;
+        return SlingshotReview.Lineup(args[i + 1], kindsAsked);
+    }
+    else if (args[i] == "--slingshot-forms" && i + 1 < args.Length)
+    {
+        // --slingshot-forms <out.png>: the forms' engine's samples in the same turns, and on a table beside it (<out>-table.png)
+        return SlingshotReview.Forms(args[i + 1]);
     }
     else if (args[i] == "--board-compare" && i + 7 < args.Length)
     {

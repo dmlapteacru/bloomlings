@@ -363,6 +363,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The edge strip round a silhouette in the surface's own shaded hue (a mesh), and the edge of a region in another colour (a ball's yellow half).</summary>
         Edge,
+
+        /// <summary>A whole form's surfaces (<see cref="IVolumeForms"/>) in its sheet's picture, lit by its vertices' colours.</summary>
+        Form,
     }
 
     /// <summary>
@@ -375,8 +378,9 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct VolumeCommand
     {
-        public VolumeCommand(VolumeOp op, VolumeRole role, int face, int node, int item, int part, int first, int count, float width, float radius, Rgba color, int texture = -1, int indexFirst = 0, int indexCount = 0, bool vertexAlpha = false)
+        public VolumeCommand(VolumeOp op, VolumeRole role, int face, int node, int item, int part, int first, int count, float width, float radius, Rgba color, int texture = -1, int indexFirst = 0, int indexCount = 0, bool vertexAlpha = false, bool tinted = false)
         {
+            Tinted = tinted;
             Op = op;
             Role = role;
             Face = face;
@@ -427,9 +431,15 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Whether a mesh's vertices carry their own alphas (<see cref="VolumeDrawList.Alphas"/>: a feathered skirt fades to 0).</summary>
         public bool VertexAlpha { get; }
 
+        /// <summary>Whether a mesh's vertices carry a colour each, multiplied with the picture (<see cref="VolumeDrawList.Tints"/>, their alphas in them): a form's light.</summary>
+        public bool Tinted { get; }
+
+        /// <summary>The <see cref="Face"/> of a form's outline: a tap inside it is settled by the form's own triangles.</summary>
+        internal const int FormFace = -3;
+
         /// <summary>The same command moved in its list (a cached solid's replayed at another place in the order).</summary>
         internal VolumeCommand Moved(int node, int pointShift, int indexShift) =>
-            new VolumeCommand(Op, Role, Face, node, Item, Part, First + pointShift, Count, Width, Radius, Color, Texture, IndexFirst + indexShift, IndexCount, VertexAlpha);
+            new VolumeCommand(Op, Role, Face, node, Item, Part, First + pointShift, Count, Width, Radius, Color, Texture, IndexFirst + indexShift, IndexCount, VertexAlpha, Tinted);
     }
 
     /// <summary>The renderer's output, reused frame to frame: the commands in drawing order (far to near) over one point buffer.</summary>
@@ -438,6 +448,7 @@ namespace Bloomlings.Client.UI.Design
         private float[] _points = new float[8192];
         private float[] _texels = new float[8192];
         private byte[] _alphas = new byte[4096];
+        private uint[] _tints = new uint[4096];
         private ushort[] _indices = new ushort[16384];
         private VolumeCommand[] _commands = new VolumeCommand[1024];
 
@@ -449,6 +460,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>A mesh vertex's alpha (0–255 at its point's index; a feathered skirt's 0), for <see cref="VolumeCommand.VertexAlpha"/>.</summary>
         public byte[] Alphas => _alphas;
+
+        /// <summary>A form's vertices' colours (alpha, red, green, blue from the high byte), at their points' indices, for <see cref="VolumeCommand.Tinted"/> meshes only.</summary>
+        public uint[] Tints => _tints;
 
         /// <summary>The meshes' triangles: vertex numbers counted from each mesh's first point.</summary>
         public ushort[] Indices => _indices;
@@ -466,6 +480,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The free solids' tags drawn (bit t for tag t below 32).</summary>
         public int Tags { get; private set; }
+
+        /// <summary>Whether the list holds a place the page fills itself (<see cref="VolumeOp.Anchor"/>).</summary>
+        public bool Anchored { get; private set; }
 
         /// <summary>
         /// The item drawn on top at the view-plane point (u, v) (its index in the order added), or −1: the nearest whose
@@ -494,11 +511,43 @@ namespace Bloomlings.Client.UI.Design
 
                 if (Inside(command.First, command.Count, u, v))
                 {
+                    if (command.Face == VolumeCommand.FormFace && !OnForm(c, u, v))
+                    {
+                        continue;
+                    }
+
                     return command.Item;
                 }
             }
 
             return -1;
+        }
+
+        /// <summary>Whether a point is on one of the triangles of the form whose outline is command <paramref name="outline"/> (its meshes come right after it).</summary>
+        private bool OnForm(int outline, float u, float v)
+        {
+            for (int c = outline + 1; c < Count && _commands[c].Item == _commands[outline].Item; c++)
+            {
+                VolumeCommand command = _commands[c];
+                if (command.Role != VolumeRole.Form)
+                {
+                    continue;
+                }
+
+                for (int i = command.IndexFirst; i < command.IndexFirst + command.IndexCount; i += 3)
+                {
+                    int a = (command.First + _indices[i]) * 2, b = (command.First + _indices[i + 1]) * 2, d = (command.First + _indices[i + 2]) * 2;
+                    float s0 = ((_points[b] - _points[a]) * (v - _points[a + 1])) - ((_points[b + 1] - _points[a + 1]) * (u - _points[a]));
+                    float s1 = ((_points[d] - _points[b]) * (v - _points[b + 1])) - ((_points[d + 1] - _points[b + 1]) * (u - _points[b]));
+                    float s2 = ((_points[a] - _points[d]) * (v - _points[d + 1])) - ((_points[a + 1] - _points[d + 1]) * (u - _points[d]));
+                    if ((s0 >= 0f && s1 >= 0f && s2 >= 0f) || (s0 <= 0f && s1 <= 0f && s2 <= 0f))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         /// <summary>Whether a point is inside a convex outline (on the same side of every edge).</summary>
@@ -536,6 +585,7 @@ namespace Bloomlings.Client.UI.Design
             Count = 0;
             Kinds = 0;
             Tags = 0;
+            Anchored = false;
         }
 
         internal void Note(int item, int kind, int tag)
@@ -566,6 +616,7 @@ namespace Bloomlings.Client.UI.Design
             Array.Resize(ref _points, size);
             Array.Resize(ref _texels, size);
             Array.Resize(ref _alphas, size / 2);
+            Array.Resize(ref _tints, size / 2);
         }
 
         internal int Point(float u, float v)
@@ -607,7 +658,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 VolumeCommand last = _commands[Count - 1];
                 if (last.Op == VolumeOp.Mesh && last.Texture == command.Texture && last.Role == command.Role && last.Node == command.Node
-                    && last.Item == command.Item && last.Part == command.Part && last.Face == command.Face && last.VertexAlpha == command.VertexAlpha
+                    && last.Item == command.Item && last.Part == command.Part && last.Face == command.Face && last.VertexAlpha == command.VertexAlpha && !last.Tinted && !command.Tinted
                     && last.Color.Equals(command.Color) && last.First + last.Count == command.First && last.IndexFirst + last.IndexCount == command.IndexFirst
                     && last.Count + command.Count <= ushort.MaxValue)
                 {
@@ -627,6 +678,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             _commands[Count++] = command;
+            Anchored |= command.Op == VolumeOp.Anchor;
         }
 
         /// <summary>Copies a run of the list (points, texels, alphas, indices and commands from the given starts) into a cache entry.</summary>
@@ -681,6 +733,73 @@ namespace Bloomlings.Client.UI.Design
             {
                 Add(commands[c].Moved(node, pointShift, indexShift));
             }
+        }
+
+        /// <summary>Appends a form (<see cref="VolumeFormEntry"/>) with its middle at (<paramref name="cu"/>, <paramref name="cv"/>): its outline, its meshes, its glints, a flash.</summary>
+        internal void Append(VolumeFormEntry e, int node, int item, float cu, float cv, float alpha, float flash)
+        {
+            Room(PointCount + (e.PointCount * (flash > 0f ? 2 : 1)) + e.HullCount);
+            int hull = PointCount;
+            for (int i = 0; i < e.HullCount; i++)
+            {
+                Point(cu + e.Hull[i * 2], cv + e.Hull[(i * 2) + 1]);
+            }
+
+            Add(new VolumeCommand(VolumeOp.Path, VolumeRole.Outline, VolumeCommand.FormFace, node, item, 0, hull, e.HullCount, 0f, 0f, default));
+            int first = PointCount, index = IndexTotal;
+            Copy(e, cu, cv);
+            Array.Copy(e.Tints, 0, _tints, first, e.PointCount);
+            Rgba shown = Rgba.White.WithAlpha(Math.Max(0f, Math.Min(1f, alpha)));
+            for (int k = 0; k < e.MeshCount; k++)
+            {
+                VolumeFormEntry.Mesh m = e.Meshes[k];
+                Add(new VolumeCommand(VolumeOp.Mesh, m.Glint ? VolumeRole.Gloss : VolumeRole.Form, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, shown, m.Texture, index + m.IndexFirst, m.IndexCount, false, true));
+            }
+
+            if (flash <= 0f)
+            {
+                return;
+            }
+
+            // The whole form again in white.
+            first = PointCount;
+            index = IndexTotal;
+            Copy(e, cu, cv);
+            for (int i = 0; i < e.PointCount; i++)
+            {
+                _tints[first + i] = ((uint)e.Alpha[i] << 24) | 0xFFFFFFu;
+                _texels[(first + i) * 2] = 0.5f;
+                _texels[((first + i) * 2) + 1] = 0.5f;
+            }
+
+            for (int k = 0; k < e.MeshCount; k++)
+            {
+                VolumeFormEntry.Mesh m = e.Meshes[k];
+                if (!m.Glint)
+                {
+                    Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Flash, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, Rgba.White.WithAlpha(0.55f * Math.Min(1f, flash) * Math.Min(1f, alpha)), VolumeSheet.White.Texture, index + m.IndexFirst, m.IndexCount, false, true));
+                }
+            }
+        }
+
+        private void Copy(VolumeFormEntry e, float cu, float cv)
+        {
+            int at = PointCount * 2, n = e.PointCount * 2;
+            for (int i = 0; i < n; i += 2)
+            {
+                _points[at + i] = e.Points[i] + cu;
+                _points[at + i + 1] = e.Points[i + 1] + cv;
+            }
+
+            Array.Copy(e.Texels, 0, _texels, at, n);
+            while (IndexTotal + e.IndexCount > _indices.Length)
+            {
+                Array.Resize(ref _indices, _indices.Length * 2);
+            }
+
+            Array.Copy(e.Indices, 0, _indices, IndexTotal, e.IndexCount);
+            PointCount += e.PointCount;
+            IndexTotal += e.IndexCount;
         }
 
         private static void Fit<T>(ref T[] array, int length)
@@ -807,9 +926,28 @@ namespace Bloomlings.Client.UI.Design
         private int _edges;
         private readonly VolumeMeshCache _cache = new VolumeMeshCache();
 
+        // The forms (IVolumeForms): drawn whole, at their first solid's place in the order.
+        private readonly IVolumeForms? _forms;
+        private readonly VolumeFormDrawer _drawer = new VolumeFormDrawer();
+        private readonly VolumeOcclusion _near = new VolumeOcclusion();
+        private readonly Dictionary<int, VolumeFormEntry> _entries = new Dictionary<int, VolumeFormEntry>();
+        private VolumeFormEntry?[] _formOf = new VolumeFormEntry?[64];
+        private readonly byte[] _covered = new byte[CoverAcross * CoverUp];
+
+        // The frame before: a table at rest is the same list again.
+        private VolumeItem[] _itemsBefore = new VolumeItem[32];
+        private Node[] _nodesBefore = new Node[64];
+        private int _itemCountBefore = -1, _nodeCountBefore = -1;
+
+        /// <summary>The view plane's squares that tell what is hidden: from (<see cref="CoverU"/>, <see cref="CoverV"/>), each <see cref="CoverPitch"/> cells.</summary>
+        private const int CoverAcross = 192, CoverUp = 184;
+
+        private const float CoverU = -0.55f, CoverV = -1.4f, CoverPitch = 0.04f;
+
         public VolumeRenderer(IVolumeLook look)
         {
             _look = look;
+            _forms = look as IVolumeForms;
             _pictures = look as IVolumePictures;
             _brush = new VolumeBrush(_list);
         }
@@ -819,6 +957,19 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>How many solids the last build copied from the frame before.</summary>
         public int Reused { get; private set; }
+
+        /// <summary>How many forms the last build turned again (the others were copied or moved), only lit again, and skipped behind nearer things.</summary>
+        public int Turned { get; private set; }
+
+        public int Relit { get; private set; }
+
+        public int Hidden { get; private set; }
+
+        /// <summary>
+        /// A number that changes whenever the list does: the same number, the very same list (a table at rest), so a page may draw
+        /// it again from its painter's memory (<c>IPainter.Retained</c>).
+        /// </summary>
+        public int Version { get; private set; }
 
         public int ItemCount { get; private set; }
 
@@ -848,10 +999,14 @@ namespace Bloomlings.Client.UI.Design
 
             _items[ItemCount] = item;
             IReadOnlyList<PhysicsPart> parts = Parts(item.Kind, item.Span);
+            long form = _forms?.FormKey(item) ?? -1;
+            VolumeModel? model = form >= 0 ? VolumeModels.Get(_forms!, form, item) : null;
             for (int p = 0; p < parts.Count; p++)
             {
                 ref Node node = ref NewNode();
                 Place(ref node, parts[p], item.X, item.Y, item.Z, item.Rotation);
+                node.Model = model;
+                node.Follows = model != null ? p : 0;
                 node.Item = ItemCount;
                 node.Seed = item.Id >= 0 ? item.Id : ItemCount;
                 node.Part = p;
@@ -887,6 +1042,8 @@ namespace Bloomlings.Client.UI.Design
             node.Skin = default;
             node.Pictures = default;
             node.Ghost = true;
+            node.Model = null;
+            node.Follows = 0;
         }
 
         /// <summary>
@@ -937,32 +1094,35 @@ namespace Bloomlings.Client.UI.Design
             node.Skin = solid.Skin;
             node.Pictures = default;
             node.Ghost = false;
+            node.Model = null;
+            node.Follows = 0;
             SolidCount++;
         }
 
-        /// <summary>Orders the solids far to near and paints them into <see cref="List"/>.</summary>
+        /// <summary>Orders the solids far to near and paints them into <see cref="List"/> (the list of the frame before when nothing changed).</summary>
         public VolumeDrawList Build()
         {
-            _list.Clear();
             int n = NodeCount;
+            if (Caches && Unchanged(n))
+            {
+                Reused = n;
+                Turned = 0;
+                Relit = 0;
+                return _list;
+            }
+
+            Version++;
+            _list.Clear();
             SortRoom(n);
 
             ItemBounds();
             _edges = 0;
             Reused = 0;
-            float margin = SlingshotPhysicsVolume.AwayWidth * 2f;
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < n; i += Group(i))
             {
-                for (int j = i + 1; j < n; j++)
+                for (int j = i + Group(i); j < n; j += Group(j))
                 {
-                    ref Node a = ref _nodes[i];
-                    ref Node b = ref _nodes[j];
-                    if (a.MaxU + margin < b.MinU || b.MaxU + margin < a.MinU || a.MaxV + margin < b.MinV || b.MaxV + margin < a.MinV)
-                    {
-                        continue;
-                    }
-
-                    int order = Order(ref a, ref b);
+                    int order = OrderGroups(i, j);
                     if (order > 0)
                     {
                         Edge(i, j);
@@ -976,9 +1136,16 @@ namespace Bloomlings.Client.UI.Design
 
             Sort(n);
             Supports();
+            Forms(n);
             for (int k = 0; k < n; k++)
             {
                 int index = _order[k];
+                if (index < 0)
+                {
+                    // An item's solids after its first: its form is drawn at the first's place.
+                    continue;
+                }
+
                 ref Node node = ref _nodes[index];
                 if (node.Ghost)
                 {
@@ -987,7 +1154,15 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 _list.Note(node.Item, node.Item >= 0 ? (int)_items[node.Item].Kind : 0, node.Tag);
-                if (Caches && _cache.Replay(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, k))
+                if (node.Model != null)
+                {
+                    if (_formOf[index] is { } form)
+                    {
+                        VolumeItem item = _items[node.Item];
+                        _list.Append(form, k, node.Item, form.Cx, (form.Cy * SlingshotPhysicsVolume.Cos) + (form.Cz * SlingshotPhysicsVolume.Sin), item.Alpha, item.Flash);
+                    }
+                }
+                else if (Caches && _cache.Replay(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, k))
                 {
                     Reused++;
                 }
@@ -1016,7 +1191,278 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
+            Remember(n);
             return _list;
+        }
+
+        // ---- Forms ----
+
+        /// <summary>How many solids the one at <paramref name="i"/> leads: a form's all, any other its own.</summary>
+        private int Group(int i)
+        {
+            if (_nodes[i].Model == null)
+            {
+                return 1;
+            }
+
+            int count = 1;
+            while (i + count < NodeCount && _nodes[i + count].Follows > 0 && _nodes[i + count].Item == _nodes[i].Item)
+            {
+                count++;
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Which of two groups of solids that overlap on the page is drawn first (<see cref="Order"/>): two solids of their own as
+        /// they say; a form's solids by all their pairs, each by how much of the page it shares.
+        /// </summary>
+        private int OrderGroups(int i, int j)
+        {
+            float margin = SlingshotPhysicsVolume.AwayWidth * 2f, sum = 0f;
+            int na = Group(i), nb = Group(j), only = 0;
+            for (int p = i; p < i + na; p++)
+            {
+                for (int q = j; q < j + nb; q++)
+                {
+                    ref Node a = ref _nodes[p];
+                    ref Node b = ref _nodes[q];
+                    float u = Math.Min(a.MaxU, b.MaxU) - Math.Max(a.MinU, b.MinU) + margin, v = Math.Min(a.MaxV, b.MaxV) - Math.Max(a.MinV, b.MinV) + margin;
+                    if (u < 0f || v < 0f)
+                    {
+                        continue;
+                    }
+
+                    only = Order(ref a, ref b);
+                    sum += only * ((u * v) + 1e-6f);
+                }
+            }
+
+            return na == 1 && nb == 1 ? only : Math.Sign(sum);
+        }
+
+        /// <summary>
+        /// Readies the forms, near to far: one wholly behind nearer ones is skipped; one that did not turn is kept (moved, or lit
+        /// again when its neighbours changed); the others are turned again.
+        /// </summary>
+        private void Forms(int n)
+        {
+            Turned = Relit = Hidden = 0;
+            if (_forms == null)
+            {
+                return;
+            }
+
+            if (_formOf.Length < n)
+            {
+                _formOf = new VolumeFormEntry?[n * 2];
+            }
+
+            if (_entries.Count > 400)
+            {
+                _entries.Clear();
+            }
+
+            Array.Clear(_covered, 0, _covered.Length);
+            for (int k = n - 1; k >= 0; k--)
+            {
+                int index = _order[k];
+                if (index < 0 || _nodes[index].Model is not { } model)
+                {
+                    continue;
+                }
+
+                ref Node node = ref _nodes[index];
+                VolumeItem item = _items[node.Item];
+                _formOf[index] = null;
+                if (item.Alpha <= 0.004f)
+                {
+                    continue;
+                }
+
+                if (Behind(index))
+                {
+                    Hidden++;
+                    continue;
+                }
+
+                int key = Caches ? (item.Id >= 0 ? item.Id : -1 - node.Item) : index;
+                if (!_entries.TryGetValue(key, out VolumeFormEntry? entry))
+                {
+                    _entries[key] = entry = new VolumeFormEntry();
+                }
+
+                bool held = Caches && VolumeFormDrawer.Holds(entry, model, node), moved = false;
+                if (!held)
+                {
+                    _drawer.Build(entry, model, item.X, item.Y, item.Z, node);
+                    Turned++;
+                }
+                else
+                {
+                    // A hair's tremble of a thing at rest is no move.
+                    moved = Math.Abs(entry.Cx - item.X) + Math.Abs(entry.Cy - item.Y) + Math.Abs(entry.Cz - item.Z) > 8e-4f;
+                    if (moved)
+                    {
+                        (entry.Cx, entry.Cy, entry.Cz) = (item.X, item.Y, item.Z);
+                    }
+
+                    Reused += Group(index);
+                }
+
+                bool cast = !item.Moving;
+                Neighbours(index, cast);
+                if (!held || moved || entry.Near != _near.Key || entry.Cast != cast)
+                {
+                    VolumeFormDrawer.Light(entry, _near, cast);
+                    Relit += held ? 1 : 0;
+                }
+
+                _formOf[index] = entry;
+                if (item.Alpha >= 0.99f)
+                {
+                    Cover(entry);
+                }
+            }
+        }
+
+        /// <summary>The solids near enough to a form's item to keep light from it: other items' and the table's.</summary>
+        private void Neighbours(int index, bool cast)
+        {
+            _near.Clear();
+            int item = _nodes[index].Item, at = item * 6;
+            const float C = VolumeOcclusion.Contact;
+            float reach = cast ? VolumeOcclusion.Cast : 0f;
+
+            // The light comes from the upper left and the front: shadows are cast from there.
+            float x0 = _itemBounds[at] - Math.Max(C, reach * 0.5f), x1 = _itemBounds[at + 1] + C, y0 = _itemBounds[at + 2] - C, y1 = _itemBounds[at + 3] + Math.Max(C, reach), z0 = _itemBounds[at + 4] - Math.Max(C, reach * 0.6f), z1 = _itemBounds[at + 5] + C;
+            for (int i = 0; i < NodeCount; i++)
+            {
+                ref Node node = ref _nodes[i];
+                if (node.Item == item || node.Ghost || (node.Item < 0 && (node.Shadow & VolumeShadow.Catches) == 0) || node.Alpha < 0.5f)
+                {
+                    continue;
+                }
+
+                if (node.X1 < x0 || node.X0 > x1 || node.Y1 < y0 || node.Y0 > y1 || node.Z1 < z0 || node.Z0 > z1)
+                {
+                    continue;
+                }
+
+                _near.Add(node);
+            }
+        }
+
+        /// <summary>Whether everything of a form's solids' page box is already covered by the nearer forms.</summary>
+        private bool Behind(int index)
+        {
+            float minU = float.MaxValue, minV = float.MaxValue, maxU = float.MinValue, maxV = float.MinValue;
+            int count = Group(index);
+            for (int p = index; p < index + count; p++)
+            {
+                ref Node node = ref _nodes[p];
+                minU = Math.Min(minU, node.MinU);
+                maxU = Math.Max(maxU, node.MaxU);
+                minV = Math.Min(minV, node.MinV);
+                maxV = Math.Max(maxV, node.MaxV);
+            }
+
+            // Inside its colliders its own middle tells quickly that it is not.
+            int x0 = (int)MathF.Floor((minU - CoverU) / CoverPitch), x1 = (int)MathF.Ceiling((maxU - CoverU) / CoverPitch), y0 = (int)MathF.Floor((minV - CoverV) / CoverPitch), y1 = (int)MathF.Ceiling((maxV - CoverV) / CoverPitch);
+            if (x0 < 0 || y0 < 0 || x1 >= CoverAcross || y1 >= CoverUp || _covered[((y0 + y1) / 2 * CoverAcross) + ((x0 + x1) / 2)] == 0)
+            {
+                return false;
+            }
+
+            for (int y = y0; y <= y1; y++)
+            {
+                for (int x = x0; x <= x1; x++)
+                {
+                    if (_covered[(y * CoverAcross) + x] == 0)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        private void Cover(VolumeFormEntry e)
+        {
+            float cu = e.Cx, cv = (e.Cy * SlingshotPhysicsVolume.Cos) + (e.Cz * SlingshotPhysicsVolume.Sin);
+            float u0 = cu + e.MinU, v0 = cv + e.MinV, inv = 1f / e.Pitch;
+            int x0 = Math.Max(0, (int)MathF.Ceiling((u0 - CoverU) / CoverPitch)), x1 = Math.Min(CoverAcross - 1, (int)((u0 + (e.CoverW * e.Pitch) - CoverU) / CoverPitch));
+            int y0 = Math.Max(0, (int)MathF.Ceiling((v0 - CoverV) / CoverPitch)), y1 = Math.Min(CoverUp - 1, (int)((v0 + (e.CoverH * e.Pitch) - CoverV) / CoverPitch));
+            for (int y = y0; y <= y1; y++)
+            {
+                int row = Math.Min(e.CoverH - 1, Math.Max(0, (int)((CoverV + (y * CoverPitch) - v0) * inv))) * e.CoverW;
+                for (int x = x0; x <= x1; x++)
+                {
+                    int column = Math.Min(e.CoverW - 1, Math.Max(0, (int)((CoverU + (x * CoverPitch) - u0) * inv)));
+                    if (e.Cover[row + column] != 0)
+                    {
+                        _covered[(y * CoverAcross) + x] = 1;
+                    }
+                }
+            }
+        }
+
+        // ---- The frame before ----
+
+        private bool Unchanged(int n)
+        {
+            if (n != _nodeCountBefore || ItemCount != _itemCountBefore)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < ItemCount; i++)
+            {
+                ref VolumeItem a = ref _items[i];
+                ref VolumeItem b = ref _itemsBefore[i];
+                if (a.X != b.X || a.Y != b.Y || a.Z != b.Z || a.Moving != b.Moving || !VolumeMeshCache.Same(a, b))
+                {
+                    return false;
+                }
+            }
+
+            for (int i = 0; i < n; i++)
+            {
+                ref Node a = ref _nodes[i];
+                ref Node b = ref _nodesBefore[i];
+                if (a.Cx != b.Cx || a.Cy != b.Cy || a.Cz != b.Cz || !ReferenceEquals(a.Model, b.Model) || !VolumeMeshCache.Same(ref a, ref b))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private void Remember(int n)
+        {
+            if (!Caches)
+            {
+                _nodeCountBefore = -1;
+                return;
+            }
+
+            if (_nodesBefore.Length < n)
+            {
+                _nodesBefore = new Node[_nodes.Length];
+            }
+
+            if (_itemsBefore.Length < ItemCount)
+            {
+                _itemsBefore = new VolumeItem[_items.Length];
+            }
+
+            Array.Copy(_nodes, _nodesBefore, n);
+            Array.Copy(_items, _itemsBefore, ItemCount);
+            _nodeCountBefore = n;
+            _itemCountBefore = ItemCount;
         }
 
         /// <summary>One solid through the brush: its body, the look's decorations under, on and over it, its edge, its flash.</summary>
@@ -1109,7 +1555,7 @@ namespace Bloomlings.Client.UI.Design
             for (int i = 0; i < n; i++)
             {
                 _indegree[i] = 0;
-                _done[i] = false;
+                _done[i] = _nodes[i].Follows > 0;
             }
 
             for (int e = 0; e < _edges; e++)
@@ -1134,6 +1580,12 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 _order[k] = best;
+                if (best < 0)
+                {
+                    // Only what follows a form's first solid is left.
+                    continue;
+                }
+
                 _done[best] = true;
                 for (int e = 0; e < _edges; e++)
                 {
@@ -1247,7 +1699,9 @@ namespace Bloomlings.Client.UI.Design
             Begin();
             for (int i = 0; i < depths.Length; i++)
             {
-                NewNode().Depth = depths[i];
+                ref Node node = ref NewNode();
+                node.Depth = depths[i];
+                node.Follows = 0;
             }
 
             SortRoom(depths.Length);
@@ -1367,15 +1821,16 @@ namespace Bloomlings.Client.UI.Design
             {
                 ref Node node = ref _nodes[i];
                 node.Bounds();
+                node.Extent(1f, 0f, 0f, out float lx, out float hx);
+                node.Extent(0f, 1f, 0f, out float ly, out float hy);
+                node.Extent(0f, 0f, 1f, out float lz, out float hz);
+                (node.X0, node.X1, node.Y0, node.Y1, node.Z0, node.Z1) = (lx, hx, ly, hy, lz, hz);
                 if (node.Item < 0)
                 {
                     continue;
                 }
 
                 int at = node.Item * 6;
-                node.Extent(1f, 0f, 0f, out float lx, out float hx);
-                node.Extent(0f, 1f, 0f, out float ly, out float hy);
-                node.Extent(0f, 0f, 1f, out float lz, out float hz);
                 _itemBounds[at] = Math.Min(_itemBounds[at], lx);
                 _itemBounds[at + 1] = Math.Max(_itemBounds[at + 1], hx);
                 _itemBounds[at + 2] = Math.Min(_itemBounds[at + 2], ly);
@@ -1517,7 +1972,8 @@ namespace Bloomlings.Client.UI.Design
                 for (int i = 0; i < NodeCount; i++)
                 {
                     ref Node other = ref _nodes[i];
-                    if (other.Item < 0 || other.Item == item || other.Ghost || other.Alpha <= 0.05f)
+                    // A form carries its neighbours' shade in its own colours.
+                    if (other.Item < 0 || other.Item == item || other.Ghost || other.Alpha <= 0.05f || other.Model != null)
                     {
                         continue;
                     }
@@ -1816,6 +2272,13 @@ namespace Bloomlings.Client.UI.Design
             public VolumePictures Pictures;
             public bool Ghost;
             public float Depth, MinU, MaxU, MinV, MaxV;
+
+            /// <summary>Its world box.</summary>
+            public float X0, X1, Y0, Y1, Z0, Z1;
+
+            /// <summary>The form its item is drawn as (<see cref="IVolumeForms"/>), and its number among that item's solids (0: the first, or no form).</summary>
+            public VolumeModel? Model;
+            public int Follows;
 
             public void Set(PhysicsPartShape shape, float x, float y, float z, float width, float height, float depth, float foot, PhysicsRotation turn, PhysicsProfile? profile = null)
             {

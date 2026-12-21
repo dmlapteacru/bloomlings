@@ -398,6 +398,15 @@ namespace Bloomlings.Client.UI.Design
         private static int MakeDetail(string name, Rgba albedo) =>
             Register("detail/" + name + "/" + Hex(albedo), DetailSize, DetailSize, (w, h) => DetailPixels(name, albedo, w, h), true, -1);
 
+        /// <summary>A form's own picture (<see cref="VolumeSheet"/>) or the forms' glints: made once, by a key of its own.</summary>
+        internal static int Sheet(string key, int width, int height, Func<int, int, byte[]> render)
+        {
+            lock (Gate)
+            {
+                return Register(key, width, height, render, false, -1);
+            }
+        }
+
         /// <summary>The soft shadow blob in a colour: dark to about two thirds of its radius, then a soft penumbra to nothing.</summary>
         public static int Blob(Rgba color)
         {

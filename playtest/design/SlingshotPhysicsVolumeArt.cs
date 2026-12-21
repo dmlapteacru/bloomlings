@@ -282,7 +282,7 @@ namespace Bloomlings.Playtest.Design
                         p.StrokeCircle(screen[command.First * 2], screen[(command.First * 2) + 1], command.Radius * view.Scale, width, command.Color);
                         break;
                     case VolumeOp.Mesh:
-                        Mesh(p, list, command, screen);
+                        c = Mesh(p, list, c, screen);
                         break;
                     case VolumeOp.Anchor:
                         if (anchor != null && s_depth == 0)
@@ -328,12 +328,20 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static bool VertexAlpha { get; set; } = true;
 
-        /// <summary>One indexed mesh through the painter with its picture: a made light, detail or shadow picture, or the owner's.</summary>
-        private static void Mesh(IPainter p, VolumeDrawList list, in VolumeCommand command, float[] screen)
+        // Consecutive forms' triangles over one picture, their vertex numbers counted from the first one's.
+        [ThreadStatic]
+        private static ushort[]? s_joined;
+
+        /// <summary>
+        /// One indexed mesh through the painter with its picture: a made light, detail or shadow picture, a form's sheet, or the
+        /// owner's. Forms that follow one another over the same sheet (a wall of bricks) go in one call. The last command drawn.
+        /// </summary>
+        private static int Mesh(IPainter p, VolumeDrawList list, int at, float[] screen)
         {
+            VolumeCommand command = list[at];
             if (command.Texture < 0 || command.IndexCount < 3)
             {
-                return;
+                return at;
             }
 
             VolumeTexture texture = SlingshotPhysicsMatcaps.Get(command.Texture);
@@ -349,10 +357,68 @@ namespace Bloomlings.Playtest.Design
             else
             {
                 picture = MeshTexture.Made(texture.Key, texture.Width, texture.Height, texture.Render!, texture.Repeat);
-                p.Mark(texture.Repeat ? DetailSlot : command.Role == VolumeRole.Shadow || command.Role == VolumeRole.Contact ? ShadowSlot : MatcapSlot);
+                p.Mark(texture.Repeat || command.Role == VolumeRole.Form ? DetailSlot : command.Role == VolumeRole.Shadow || command.Role == VolumeRole.Contact ? ShadowSlot : MatcapSlot);
             }
 
-            p.Triangles(picture, screen, list.Texels, list.Indices, command.First, command.Count, command.IndexFirst, command.IndexCount, command.Color.A / 255f, command.VertexAlpha && VertexAlpha ? list.Alphas : null);
+            ushort[] indices = list.Indices;
+            int vertices = command.Count, first = command.IndexFirst, count = command.IndexCount, last = at;
+            if (command.Tinted)
+            {
+                for (int n = at + 1; n < list.Count; n++)
+                {
+                    VolumeCommand next = list[n];
+                    if (next.Op == VolumeOp.Path)
+                    {
+                        continue;
+                    }
+
+                    int shift = next.First - command.First;
+                    if (next.Op != VolumeOp.Mesh || !next.Tinted || next.Texture != command.Texture || !next.Color.Equals(command.Color) || shift + next.Count > ushort.MaxValue)
+                    {
+                        break;
+                    }
+
+                    ushort[] joined = s_joined != null && s_joined.Length >= count + next.IndexCount ? s_joined : new ushort[(count + next.IndexCount) * 2];
+                    if (last == at || !ReferenceEquals(joined, s_joined))
+                    {
+                        Array.Copy(indices, first, joined, 0, count);
+                    }
+
+                    s_joined = joined;
+                    for (int i = 0; i < next.IndexCount; i++)
+                    {
+                        joined[count + i] = (ushort)(list.Indices[next.IndexFirst + i] + shift);
+                    }
+
+                    indices = joined;
+                    first = 0;
+                    count += next.IndexCount;
+                    vertices = shift + next.Count;
+                    last = n;
+                }
+            }
+
+            p.Triangles(picture, screen, list.Texels, indices, command.First, vertices, first, count, command.Color.A / 255f, command.VertexAlpha && VertexAlpha ? list.Alphas : null, command.Tinted ? list.Tints : null);
+            return last;
+        }
+
+        /// <summary>
+        /// Paints a renderer's list (<see cref="Paint"/>) from the painter's memory while nothing in it moves
+        /// (<see cref="IRetainedDrawings"/>; <see cref="VolumeRenderer.Version"/>): a table at rest costs one call. A list with a
+        /// place the page fills itself (a break's pieces) is painted every time.
+        /// </summary>
+        public static void PaintKept(IPainter p, VolumeRenderer renderer, VolumeViewport view, Action<int>? anchor = null, TablePicture? table = null)
+        {
+            VolumeDrawList list = renderer.List;
+            bool still = p is IRetainedDrawings && !list.Anchored;
+            if (!still)
+            {
+                Paint(p, list, view, anchor, table);
+                return;
+            }
+
+            long version = HashCode.Combine(renderer.Version, view.OriginX, view.OriginY, view.Scale, table?.Name) & 0x7FFFFFFFL | ((long)renderer.Version << 32);
+            ((IRetainedDrawings)p).Retained(renderer, version, () => Paint(p, list, view, anchor, table));
         }
 
         /// <summary>The asset slots of the volumes' made pictures: their light pictures, their detail pictures, their soft shadows.</summary>

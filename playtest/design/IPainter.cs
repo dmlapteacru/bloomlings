@@ -73,10 +73,11 @@ namespace Bloomlings.Playtest.Design
         /// <see cref="MeshTexture.Repeat"/>) at their own indices of <paramref name="positions"/> and <paramref name="uvs"/>,
         /// sampled with linear filtering and drawn at <paramref name="alpha"/> times the alpha stack, and with
         /// <paramref name="vertexAlpha"/> each vertex's own alpha (0–255 at its index; a mesh's feathered skirt fades to 0)
-        /// multiplying the picture's. The mesh's own edges are not smoothed. It follows the clip and transform stacks. A
+        /// multiplying the picture's, or with <paramref name="vertexTints"/> each vertex's own colour (alpha, red, green and blue
+        /// from the high byte, at its index), which the picture's colour and alpha are multiplied with (a form's light). The mesh's own edges are not smoothed. It follows the clip and transform stacks. A
         /// picture still being made draws nothing (the frame waits for it on a device).
         /// </summary>
-        void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null);
+        void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null, uint[]? vertexTints = null);
 
         /// <summary>A <see cref="ShapeLibrary"/> shape fitted into <paramref name="box"/> and tinted.</summary>
         void Shape(string id, Box box, Rgba color);

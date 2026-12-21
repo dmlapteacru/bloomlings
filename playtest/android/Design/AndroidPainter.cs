@@ -21,7 +21,7 @@ namespace Bloomlings.Playtest.Droid
     /// (<see cref="HeroBitmaps"/>), never all 576 at once. The gameplay lawn renders on a worker thread; until it is ready
     /// the lawn's flat gradient shows, then the view redraws.
     /// </summary>
-    public sealed class AndroidPainter : PainterBase, IPictureWarmer, ICachedIllustration, ITransientPictures
+    public sealed class AndroidPainter : PainterBase, IPictureWarmer, ICachedIllustration, ITransientPictures, IRetainedDrawings
     {
         /// <summary>How many vertical gradients are kept before they are all made again.</summary>
         private const int GradientCacheLimit = 256;
@@ -683,7 +683,7 @@ namespace Bloomlings.Playtest.Droid
         /// made bitmap of 256 pixels or more keeps mipmaps (a repeating detail picture drawn small). Hardware canvases draw vertices
         /// from Android 10 (API 29), the playtest's minimum.
         /// </summary>
-        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null)
+        public override void Triangles(MeshTexture texture, float[] positions, float[] uvs, ushort[] indices, int firstVertex, int vertexCount, int firstIndex, int indexCount, float alpha, byte[]? vertexAlpha = null, uint[]? vertexTints = null)
         {
             indexCount -= indexCount % 3;
             if (indexCount < 3 || vertexCount < 3)
@@ -720,7 +720,7 @@ namespace Bloomlings.Playtest.Droid
 
             int floats = vertexCount * 2;
             float[] vertices = Exact(_indexedVertices, floats), texels = Exact(_indexedTexels, floats);
-            int[]? colors = vertexAlpha != null ? Exact(_indexedColors, vertexCount) : null;
+            int[]? colors = vertexAlpha != null || vertexTints != null ? Exact(_indexedColors, vertexCount) : null;
             short[] order = Exact(_indexedIndices, indexCount);
             float w = bitmap.Width, h = bitmap.Height;
             int from = firstVertex * 2;
@@ -732,7 +732,14 @@ namespace Bloomlings.Playtest.Droid
                 texels[i + 1] = uvs[from + i + 1] * h;
             }
 
-            if (colors != null)
+            if (vertexTints != null)
+            {
+                for (int i = 0; i < vertexCount; i++)
+                {
+                    colors![i] = unchecked((int)vertexTints[firstVertex + i]);
+                }
+            }
+            else if (colors != null)
             {
                 for (int i = 0; i < vertexCount; i++)
                 {
@@ -753,6 +760,111 @@ namespace Bloomlings.Playtest.Droid
 
             // vertexCount counts the floats of the vertices array (two a vertex), as does the texels'.
             _canvas.DrawVertices(s_triangles!, floats, vertices, 0, texels, 0, colors, 0, order, 0, indexCount, paint);
+        }
+
+        // The drawings kept (IRetainedDrawings): the canvas's own recordings, each with the mesh pictures it samples.
+        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept> _kept = new System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept>();
+        private HashSet<MeshTexture>? _keeping;
+
+        private sealed class Kept
+        {
+            public long Version = long.MinValue;
+            public float Alpha;
+            public Android.Graphics.Picture? Picture;
+            public readonly List<(MeshTexture Texture, Bitmap Bitmap)> Used = new List<(MeshTexture, Bitmap)>();
+        }
+
+        /// <summary>
+        /// Draws a scene again from the recording of its last drawing (<see cref="IRetainedDrawings"/>): one call for thousands.
+        /// Every frame it still asks the cache for each picture the recording samples, so none is let go while it shows, and
+        /// draws anew when one was made again.
+        /// </summary>
+        public void Retained(object owner, long version, Action draw)
+        {
+            if (_recording)
+            {
+                draw();
+                return;
+            }
+
+            Kept kept = _kept.GetOrCreateValue(owner);
+            if (kept.Version != version || kept.Alpha != Alpha)
+            {
+                kept.Version = version;
+                kept.Alpha = Alpha;
+                Drop(kept);
+                draw();
+                return;
+            }
+
+            if (kept.Picture != null)
+            {
+                bool whole = true;
+                foreach ((MeshTexture texture, Bitmap bitmap) in kept.Used)
+                {
+                    Bitmap? now = MeshBitmap(texture, out string key);
+                    whole &= ReferenceEquals(now, bitmap);
+                    IndexedShaderUsed[(key, texture.Repeat)] = s_meshFrame;
+                }
+
+                if (!whole)
+                {
+                    Drop(kept);
+                    draw();
+                    return;
+                }
+
+                _canvas.DrawPicture(kept.Picture);
+                return;
+            }
+
+            // The second frame of a version: its commands go into a recording of their own, drawn at once.
+            int missing = _frames.MissingCount;
+            Canvas canvas = _canvas;
+            var picture = new Android.Graphics.Picture();
+            var used = new HashSet<MeshTexture>();
+            bool done = false;
+            try
+            {
+                _canvas = picture.BeginRecording((int)_width, (int)_height)!;
+                _keeping = used;
+                draw();
+                done = true;
+            }
+            finally
+            {
+                _keeping = null;
+                _canvas = canvas;
+                picture.EndRecording();
+                if (!done)
+                {
+                    picture.Dispose();
+                }
+            }
+
+            _canvas.DrawPicture(picture);
+            if (_frames.MissingCount != missing)
+            {
+                // Something it needs is still being made: this frame waits, and the next records again.
+                picture.Dispose();
+                return;
+            }
+
+            kept.Picture = picture;
+            foreach (MeshTexture texture in used)
+            {
+                if (MeshBitmap(texture, out _) is { } bitmap)
+                {
+                    kept.Used.Add((texture, bitmap));
+                }
+            }
+        }
+
+        private static void Drop(Kept kept)
+        {
+            kept.Picture?.Dispose();
+            kept.Picture = null;
+            kept.Used.Clear();
         }
 
         private static T[] Exact<T>(Dictionary<int, T[]> arrays, int length)
@@ -790,6 +902,7 @@ namespace Bloomlings.Playtest.Droid
         private Bitmap? MeshBitmap(MeshTexture texture, out string key)
         {
             // The shaders' key: the sprite's name or the made picture's key (a made picture has one size), no string built a frame.
+            _keeping?.Add(texture);
             if (texture.SpriteName != null)
             {
                 key = texture.SpriteName;
