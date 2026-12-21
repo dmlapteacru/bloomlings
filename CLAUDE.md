@@ -916,7 +916,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   contents (`RooftopChest`, `RooftopFinale.Closed`) in one write, and only then the finale runs: the piece placed (0–1 s), the
   bar filled with a gold glint and the grand chest growing to 120 % and back, closed (1–2.5 s), the interface fading as the scene
   zooms in by 4 % (2.5–4 s), black in 0.4 s, held 0.2 s, the video's first frame in 0.4 s (4–5 s), then his video (241 WebP
-  frames, `playtest/herovideo/rooftop-finale-NNN.webp`, since 2026-12-21 at the screen's width over their blurred backdrop as Earth Day's; since his word of 2026-12-19 his 988 × 2092 take
+  frames, `playtest/herovideo/rooftop-finale-NNN.webp`, since 2026-12-21 at the screen's width between black bars as Earth Day's; since his word of 2026-12-19 his 988 × 2092 take
   cut at 720 px wide, about 20 MB) with its sound (`playtest/audio/rooftop-finale.m4a`,
   the APK's asset, `audio/` in `AndroidAssetFiles`; `ISoundOut.Track`, a media player in `PlaytestSound` prepared off the UI
   thread; the frames follow its position, `ISoundOut.TrackSeconds`; the playtest has no music to fade) and Skip at the top
@@ -1000,12 +1000,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   unchanged). The title's logo (Earth leaf green over Day sky blue) stays for the bubble's sheet but not the page; the bar green; the explainer lights the magnifier (its caption over the footer), the
   chests, the shovels and the hand. The last piece plays the framework's finale with his video (289 frames at 24 a second,
   `playtest/herovideo/earthday-finale-NNN.webp`, since the owner's word of 2026-12-21 at its own 1080 × 1916, about 36 MB: it had
-  looked soft cut to 720 px and scaled 1.83 times; since his next word «в ширину без увеличения, но затемнить верх, чтоб не сильно
-  заметно было, что обрезано» both events' videos show whole at the screen's width, never enlarged past it nor cut
-  (`MakeoverFinaleLook.Fit`, the playtest's `MakeoverScreen.Fitted`): round them the same frame small and blurred
-  (`<prefix>bg-NNN.webp`, `MakeoverVideo.BackdropName`, made by `tools/makeover/finale_backdrops.py`) covering the screen, darkened
-  (`BackdropDarken`) and darker toward the screen's top and bottom (`EdgeDarken`), the video's edges fading into it over 8 % in
-  two-pixel rows (`FeatherShare`, `FeatherRow`, `Feather`); `playtest/audio/earthday-finale.m4a`) and the grand chest credited once
+  looked soft cut to 720 px and scaled 1.83 times; since his next words «в ширину без увеличения» and «лучше фулл затемнять, как в играх в кат сценах с черными барами сверху
+  снизу» both events' videos play as a cutscene: whole at the screen's width, never enlarged past it nor cut, on black, a black
+  bar above and under a 9:16 video on a taller phone (`MakeoverFinaleLook.Fit`, the playtest's `MakeoverScreen.Fitted`); `playtest/audio/earthday-finale.m4a`) and the grand chest credited once
   through `EventRewards`. Tokens `minigame.earthday.*`, slots `ui.minigame.earthday.*`; `EarthDayGameTests`, `EarthDayLookTests`;
   preview frames 780–799, `--earthday-motion`. Unity is not ported.
 - Butterfly Catch, a mini-game (the owner's Butterfly_Catch.zip of 2026-12-19, his demo V2 with its README, shapes.json and

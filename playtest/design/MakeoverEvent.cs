@@ -206,9 +206,6 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A finale video frame by the painter's name (drawn as the heroes' takes, decoded on demand).</summary>
         public string FramePicture(int index) => PainterBase.HeroMotionPrefix + Video.FrameName(index);
 
-        /// <summary>A video frame's blurred backdrop (<see cref="MakeoverVideo.BackdropName"/>).</summary>
-        public string BackdropPicture(int index) => PainterBase.HeroMotionPrefix + Video.BackdropName(index);
-
         // ---- The hooks -------------------------------------------------------------------------------------------------------
 
         /// <summary>

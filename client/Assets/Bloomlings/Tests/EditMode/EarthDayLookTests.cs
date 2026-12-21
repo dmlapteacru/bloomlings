@@ -278,10 +278,9 @@ namespace Bloomlings.Client.Tests
             Assert.That(phone.Scene.Width, Is.EqualTo(s1.Width).Within(0.5f), "a usual phone: the park as wide as the screen");
             Box video = MakeoverFinaleLook.Fit(new Box(0f, 0f, 1080f, 2340f), 1080, 1916);
             Assert.That(video.Width == 1080f && video.Height == 1916f && video.CenterY == 1170f, Is.True,
-                "the video at the screen's width, not enlarged and not cut, a band above and under it (the owner's word of 2026-12-21)");
+                "the video at the screen's width, not enlarged and not cut, a black bar above and under it (the owner's words of 2026-12-21)");
             Box tablet = MakeoverFinaleLook.Fit(new Box(0f, 0f, 1536f, 2048f), 1080, 1916);
             Assert.That(tablet.Height == 2048f && tablet.Width < 1536f, Is.True, "a wide screen: the whole height, bands at its sides");
-            Assert.That(MakeoverFinaleLook.Feather(0f) == 0f && MakeoverFinaleLook.Feather(1f) == 1f && MakeoverFinaleLook.Feather(0.5f) == 0.5f, Is.True, "the edge fading in, eased");
         }
 
         [Test]
