@@ -94,7 +94,7 @@ namespace Bloomlings.Playtest.Preview
         private static readonly SheetLayout JarL = new SheetLayout(512);
         private static readonly VolumeRegion JarJam = JarL.Take(420, 150), JarLabel = JarL.Take(300, 92), JarLidTop = JarL.Take(140, 140), JarLidSide = JarL.Take(440, 30), JarGlass = JarL.Take(48, 190);
 
-        private static readonly Rgba Strawberry = C.BadgeHard.Mix(C.LotusFill, 0.12f), Paper = C.CreamTop.Mix(Rgba.White, 0.45f);
+        private static readonly Rgba Strawberry = C.BadgeHard.Darken(0.08f), Paper = C.CreamTop.Mix(Rgba.White, 0.45f);
 
         private static readonly VolumeSheet JarSheet = JarL.Sheet("demo/jar", s =>
         {
@@ -142,7 +142,7 @@ namespace Bloomlings.Playtest.Preview
             m.Lathe(new VolumeProfile().Paint(VolumePaint.Of(VolumeFamily.Honey, JarJam, 0f)).To(0f, -0.415f).Round(0.352f, -0.415f, 0.09f).Round(0.352f, 0.215f, 0.05f).To(0f, 0.225f), 28);
             var glass = VolumePaint.Of(VolumeFamily.Glass, JarGlass, 1f, 4, clear: true);
             m.Lathe(new VolumeProfile().Paint(glass).To(0f, -0.47f).To(0.31f, -0.478f).Round(0.4f, -0.478f, 0.085f).To(0.4f, 0.13f).Curve(0.4f, 0.27f, 0.335f, 0.315f).To(0.33f, 0.36f), 32);
-            m.Band(0.4f, -0.3f, 0.4f, 0.08f, 0.62f, VolumePaint.Of(VolumeFamily.Matte, JarLabel), lift: 0.003f, segments: 32);
+            m.Band(0.4f, -0.3f, 0.4f, 0.08f, 0.62f, VolumePaint.Of(VolumeFamily.Porcelain, JarLabel, 0f), lift: 0.003f, segments: 32);
             m.Lathe(new VolumeProfile().Paint(VolumePaint.Of(VolumeFamily.Matte, JarLidSide)).To(0.3f, 0.318f).Round(0.372f, 0.322f, 0.012f).Curve(0.36f, 0.39f, 0.352f, 0.455f, 3)
                 .Round(0.34f, 0.478f, 0.02f).Paint(VolumePaint.Of(VolumeFamily.Matte, JarLidTop)).To(0f, 0.48f), 32);
             m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Matte, C.MedalGold)).To(0.35f, 0.372f).Curve(0.392f, 0.385f, 0.35f, 0.4f, 4), 32);
@@ -214,10 +214,10 @@ namespace Bloomlings.Playtest.Preview
             var rubber = VolumePaint.Of(VolumeFamily.Satin, BootSkin);
             m.Loft(new[]
             {
-                new LoftSection(0.39f, -0.3f, 0f, 0.09f, 0.1f, 2.2f), new LoftSection(0.335f, -0.285f, 0f, 0.165f, 0.155f, 2.4f), new LoftSection(0.24f, -0.265f, 0f, 0.195f, 0.182f, 2.6f),
-                new LoftSection(0.1f, -0.24f, 0f, 0.192f, 0.205f, 2.7f), new LoftSection(-0.03f, -0.2f, 0f, 0.182f, 0.235f, 2.6f), new LoftSection(-0.13f, -0.11f, 0f, 0.176f, 0.236f, 2.5f),
-                new LoftSection(-0.178f, 0.02f, 0f, 0.176f, 0.2f, 2.4f), new LoftSection(-0.186f, 0.18f, 0f, 0.182f, 0.196f, 2.4f), new LoftSection(-0.186f, 0.36f, 0f, 0.192f, 0.212f, 2.4f), new LoftSection(-0.186f, 0.488f, 0f, 0.196f, 0.216f, 2.4f),
-            }, rubber, LoftEnd.Round, LoftEnd.Open, 20, wall: 0.028f, depth: 0.16f, insidePaint: VolumePaint.Of(VolumeFamily.Matte, BootLining), fillPaint: new VolumePaint(VolumeFamily.Matte, C.WoodDark.Darken(0.3f)));
+                new LoftSection(0.4f, -0.318f, 0f, 0.05f, 0.05f, 2f), new LoftSection(0.386f, -0.312f, 0f, 0.118f, 0.098f, 2.1f), new LoftSection(0.34f, -0.3f, 0f, 0.168f, 0.14f, 2.3f), new LoftSection(0.25f, -0.284f, 0f, 0.196f, 0.17f, 2.5f),
+                new LoftSection(0.12f, -0.262f, 0f, 0.192f, 0.19f, 2.6f), new LoftSection(-0.01f, -0.222f, 0f, 0.18f, 0.222f, 2.6f), new LoftSection(-0.115f, -0.13f, 0f, 0.176f, 0.236f, 2.5f),
+                new LoftSection(-0.174f, 0.01f, 0f, 0.176f, 0.2f, 2.4f), new LoftSection(-0.186f, 0.17f, 0f, 0.18f, 0.192f, 2.4f), new LoftSection(-0.186f, 0.34f, 0f, 0.19f, 0.208f, 2.4f), new LoftSection(-0.186f, 0.488f, 0f, 0.196f, 0.216f, 2.4f),
+            }, rubber, LoftEnd.Round, LoftEnd.Open, 20, steps: 2, wall: 0.028f, depth: 0.16f, insidePaint: VolumePaint.Of(VolumeFamily.Matte, BootLining), fillPaint: new VolumePaint(VolumeFamily.Matte, C.WoodDark.Darken(0.3f)));
 
             // The rim's roll and the ridge over the foot.
             var trim = new VolumePaint(VolumeFamily.Satin, Yellow.Mix(C.ButtonOrange, 0.55f));
@@ -387,7 +387,7 @@ namespace Bloomlings.Playtest.Preview
 
         private static readonly VolumeSheet HoneySheet = HoneyL.Sheet("demo/honey-pot", s =>
         {
-            Rgba glaze = C.ButtonOrange.Mix(C.WoodDarkTop, 0.38f), clay = C.WoodLight.Mix(C.ButtonOrange, 0.28f), honey = C.MedalGold.Mix(C.ButtonOrange, 0.32f);
+            Rgba glaze = C.ButtonOrange.Mix(C.WoodDarkTop, 0.38f), clay = C.WoodLight.Mix(C.ButtonOrange, 0.28f), honey = C.MedalGold.Mix(C.ButtonOrange, 0.62f);
             s.Clay(HoneySide, glaze, 5, 0f);
             s.Each(HoneySide, (ref Texel px) =>
             {
@@ -422,7 +422,7 @@ namespace Bloomlings.Playtest.Preview
         {
             // Its box 0.88 each way: a round belly, a neck with a rope, a thick lip with honey running over it, a dipper.
             m.Sheet(HoneySheet);
-            Rgba glaze = C.ButtonOrange.Mix(C.WoodDarkTop, 0.38f), honey = C.MedalGold.Mix(C.ButtonOrange, 0.32f);
+            Rgba glaze = C.ButtonOrange.Mix(C.WoodDarkTop, 0.38f), honey = C.MedalGold.Mix(C.ButtonOrange, 0.62f);
             var lip = new VolumePaint(VolumeFamily.Honey, honey);
             m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Clay, C.WoodLight.Mix(C.ButtonOrange, 0.28f))).To(0f, -0.42f).To(0.2f, -0.42f).To(0.21f, -0.435f)
                 .Paint(VolumePaint.Of(VolumeFamily.Glaze, HoneySide)).Round(0.245f, -0.435f, 0.02f).Curve(0.45f, -0.33f, 0.425f, -0.02f, 7).Curve(0.4f, 0.17f, 0.268f, 0.232f, 5)

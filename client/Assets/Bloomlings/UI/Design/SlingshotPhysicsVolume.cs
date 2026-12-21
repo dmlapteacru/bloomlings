@@ -939,6 +939,9 @@ namespace Bloomlings.Client.UI.Design
         private Node[] _nodesBefore = new Node[64];
         private int _itemCountBefore = -1, _nodeCountBefore = -1;
 
+        // A form's shadow is still fading back to rest: the next frame differs though nothing moves.
+        private bool _settling;
+
         /// <summary>The view plane's squares that tell what is hidden: from (<see cref="CoverU"/>, <see cref="CoverV"/>), each <see cref="CoverPitch"/> cells.</summary>
         private const int CoverAcross = 192, CoverUp = 184;
 
@@ -1249,6 +1252,7 @@ namespace Bloomlings.Client.UI.Design
         private void Forms(int n)
         {
             Turned = Relit = Hidden = 0;
+            _settling = false;
             if (_forms == null)
             {
                 return;
@@ -1296,7 +1300,9 @@ namespace Bloomlings.Client.UI.Design
                 bool held = Caches && VolumeFormDrawer.Holds(entry, model, node), moved = false;
                 if (!held)
                 {
+                    bool fresh = !entry.Valid;
                     _drawer.Build(entry, model, item.X, item.Y, item.Z, node);
+                    entry.Stir = fresh || !item.Moving ? 0f : Math.Min(1f, entry.Stir + 0.12f);
                     Turned++;
                 }
                 else
@@ -1308,14 +1314,15 @@ namespace Bloomlings.Client.UI.Design
                         (entry.Cx, entry.Cy, entry.Cz) = (item.X, item.Y, item.Z);
                     }
 
+                    entry.Stir = moved && item.Moving ? Math.Min(1f, entry.Stir + 0.12f) : Math.Max(0f, entry.Stir - 0.08f);
                     Reused += Group(index);
                 }
 
-                bool cast = !item.Moving;
-                Neighbours(index, cast);
-                if (!held || moved || entry.Near != _near.Key || entry.Cast != cast)
+                _settling |= entry.Stir > 0f;
+                Neighbours(index);
+                if (!held || moved || entry.Near != _near.Key)
                 {
-                    VolumeFormDrawer.Light(entry, _near, cast);
+                    VolumeFormDrawer.Light(entry, _near);
                     Relit += held ? 1 : 0;
                 }
 
@@ -1328,15 +1335,15 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>The solids near enough to a form's item to keep light from it: other items' and the table's.</summary>
-        private void Neighbours(int index, bool cast)
+        private void Neighbours(int index)
         {
             _near.Clear();
             int item = _nodes[index].Item, at = item * 6;
             const float C = VolumeOcclusion.Contact;
-            float reach = cast ? VolumeOcclusion.Cast : 0f;
+            const float Reach = VolumeOcclusion.Cast;
 
             // The light comes from the upper left and the front: shadows are cast from there.
-            float x0 = _itemBounds[at] - Math.Max(C, reach * 0.5f), x1 = _itemBounds[at + 1] + C, y0 = _itemBounds[at + 2] - C, y1 = _itemBounds[at + 3] + Math.Max(C, reach), z0 = _itemBounds[at + 4] - Math.Max(C, reach * 0.6f), z1 = _itemBounds[at + 5] + C;
+            float x0 = _itemBounds[at] - (Reach * 0.5f), x1 = _itemBounds[at + 1] + C, y0 = _itemBounds[at + 2] - C, y1 = _itemBounds[at + 3] + Reach, z0 = _itemBounds[at + 4] - (Reach * 0.6f), z1 = _itemBounds[at + 5] + C;
             for (int i = 0; i < NodeCount; i++)
             {
                 ref Node node = ref _nodes[i];
@@ -1413,7 +1420,7 @@ namespace Bloomlings.Client.UI.Design
 
         private bool Unchanged(int n)
         {
-            if (n != _nodeCountBefore || ItemCount != _itemCountBefore)
+            if (n != _nodeCountBefore || ItemCount != _itemCountBefore || _settling)
             {
                 return false;
             }
@@ -1889,6 +1896,24 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 float fade = 1f - (Math.Max(0f, height) / ShadowReach);
+                if (node.Model != null)
+                {
+                    // Forms stand on one another in packs: what rests on another leaves the ground's shadow to it, and what stands
+                    // on the ground throws a longer, softer one away from the light; what falls brings its own along.
+                    float stir = _formOf[i] is { } form ? form.Stir : 0f, rest = Math.Max(0f, 1f - (Math.Max(0f, height) / 0.12f));
+                    fade *= rest + ((1f - rest) * stir * fade);
+                    if (fade < 0.01f)
+                    {
+                        continue;
+                    }
+
+                    if (rest > 0f)
+                    {
+                        float tall = Math.Min(1.1f, _itemBounds[(node.Item * 6) + 3] - top), lean = 0.26f * tall;
+                        Blob(cx + (lean * 0.9f), top, cz + lean, ((x1 - x0) * 0.5f) + (0.3f * tall), ((z1 - z0) * 0.5f) + (0.3f * tall), left, right, front, back, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * 0.42f * fade * rest * alpha));
+                    }
+                }
+
                 float grow = 1.15f + (0.3f * (1f - fade));
                 float rx = (x1 - x0) * 0.5f * grow, rz = (z1 - z0) * 0.5f * grow;
                 Blob(cx, top, cz, rx, rz, left, right, front, back, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * fade * alpha));

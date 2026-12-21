@@ -280,8 +280,8 @@ namespace Bloomlings.Client.UI.Design
                     float x = (u + 0.45f) / 0.17f, y = (h - 0.72f) / 0.19f;
                     float pane = Window(Math.Abs(x), 0.1f, 0.92f, 0.07f) * Window(Math.Abs(y), 0.09f, 0.92f, 0.06f);
                     float tail = Bump(u, -0.52f, 0.05f) * Window(h, 0.08f, 0.44f, 0.04f);
-                    white = (0.8f * pane) + (0.45f * tail) + (0.14f * Bump(u, -0.4f, 0.26f)) + (0.5f * Bump(u, 0.82f, 0.05f) * Window(h, 0.07f, 0.9f, 0.05f)) + (0.12f * Bump(u, 0.62f, 0.16f));
-                    dark = 0.3f * SheetPainter.Smooth(0.9f, 1f, Math.Abs(u));
+                    white = (0.8f * pane) + (0.45f * tail) + (0.07f * Bump(u, -0.4f, 0.26f)) + (0.55f * Bump(u, 0.84f, 0.045f) * Window(h, 0.07f, 0.9f, 0.05f)) + (0.05f * Bump(u, 0.62f, 0.16f));
+                    dark = 0.34f * SheetPainter.Smooth(0.88f, 1f, Math.Abs(u));
                     break;
                 }
 
@@ -402,8 +402,8 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The share of its light a surface point keeps among the neighbours; without <paramref name="cast"/> only their contact.</summary>
-        public float At(float x, float y, float z, float nx, float ny, float nz, bool cast)
+        /// <summary>The share of its light a surface point keeps among the neighbours.</summary>
+        public float At(float x, float y, float z, float nx, float ny, float nz)
         {
             float keep = 1f, shadow = 0f;
             float facing = (nx * SlingshotPhysicsVolume.LightX) + (ny * SlingshotPhysicsVolume.LightY) + (nz * SlingshotPhysicsVolume.LightZ);
@@ -423,14 +423,16 @@ namespace Bloomlings.Client.UI.Design
                     }
                 }
 
-                if (cast && facing > 0.05f)
+                // Only what lies toward the light from the point can stand in it.
+                float toward = -((dx * SlingshotPhysicsVolume.LightX) + (dy * SlingshotPhysicsVolume.LightY) + (dz * SlingshotPhysicsVolume.LightZ));
+                if (facing > 0.05f && toward > -s.Reach)
                 {
                     reach = s.Reach + Cast;
-                    if (far < reach * reach)
+                    if (far < reach * reach && far - (toward * toward) < (s.Reach + 0.2f) * (s.Reach + 0.2f))
                     {
-                        for (int k = 0; k < 3; k++)
+                        for (int k = 0; k < 2 && shadow < 0.95f; k++)
                         {
-                            float t = k == 0 ? 0.16f : k == 1 ? 0.42f : 0.85f, soft = 0.03f + (0.2f * t);
+                            float t = k == 0 ? 0.24f : 0.68f, soft = 0.03f + (0.2f * t);
                             float d = Away(s, x + (nx * 0.03f) + (SlingshotPhysicsVolume.LightX * t), y + (ny * 0.03f) + (SlingshotPhysicsVolume.LightY * t), z + (nz * 0.03f) + (SlingshotPhysicsVolume.LightZ * t));
                             if (d < soft)
                             {

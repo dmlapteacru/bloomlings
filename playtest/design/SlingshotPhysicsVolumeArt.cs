@@ -152,6 +152,31 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
+        /// Builds the forms (<see cref="IVolumeForms"/>) of every table's items on a worker thread, each whole and after a hit, so
+        /// the first frame of a table never builds them on the drawing thread (a few milliseconds each on a computer); the page
+        /// calls it once as it opens. A form asked for meanwhile is waited for or built where it is asked for.
+        /// </summary>
+        public static void Prepare(IReadOnlyList<VolumeItem> items)
+        {
+            if (!(Look is IVolumeForms) || items.Count == 0)
+            {
+                return;
+            }
+
+            var copy = new List<VolumeItem>(items);
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                for (int damage = 0; damage < 2; damage++)
+                {
+                    foreach (VolumeItem item in copy)
+                    {
+                        VolumeForms.Of(Look, item.With(damage, damage, 0f));
+                    }
+                }
+            });
+        }
+
+        /// <summary>
         /// Makes ahead every picture a table's items will ask for (a warming painter's, <see cref="IPictureWarmer"/>: the APK's):
         /// each item whole and after a hit, lying too, the table, the acorn, a jar's pieces. A made picture missing on a device
         /// holds the frame until it is made, so the page calls this when a table comes on (it draws nothing on its own).

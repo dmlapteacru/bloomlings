@@ -114,6 +114,65 @@ namespace Bloomlings.Playtest.Preview
             return 0;
         }
 
+        /// <summary>
+        /// Twelve moments of one shot on table <paramref name="table"/> (1–6) at the view-plane point (u, v) (cells: u from the
+        /// table's left end, v up from its middle line), as the page draws them: before it, in flight, at the strike and after.
+        /// </summary>
+        public static int Film(int table, float u, float v, string output)
+        {
+            float[] at = { 0f, 0.3f, 0.43f, 0.5f, 0.6f, 0.75f, 0.95f, 1.2f, 1.5f, 2f, 2.8f, 4f };
+            const int Columns = 4;
+            const float Shrink = 0.62f;
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+            VolumeViewport view = SlingshotPhysicsLook.View(r);
+            var session = new SlingshotPhysicsSession();
+            session.Show(Math.Max(1, Math.Min(PhysicsItems.Stages.Count, table)) - 1);
+
+            float now = 0f, fired = -1f;
+            session.Update(now);
+            for (int i = 0; i < 30; i++)
+            {
+                session.Update(now += 1f / 30f);
+            }
+
+            int top = Math.Max(0, (int)view.Y(5.2f)), height = (int)view.Y(-3f) - top, w = (int)(1080 * Shrink), h = (int)(height * Shrink), rows = (at.Length + Columns - 1) / Columns;
+            using SKSurface sheet = SKSurface.Create(new SKImageInfo((w * Columns) + 8, ((h + 34) * rows) + 8));
+            sheet.Canvas.Clear(SKColors.White);
+            using var ink = new SKPaint { Color = SKColors.Black, IsAntialias = true };
+            using var font = new SKFont(SKTypeface.Default, 22f);
+            int before = session.Game.Items.Count;
+            for (int k = 0; k < at.Length; k++)
+            {
+                if (k == 1)
+                {
+                    fired = now;
+                    if (!session.FireAt(u, v))
+                    {
+                        Console.Error.WriteLine("the shot was not taken");
+                    }
+                }
+
+                while (fired >= 0f && now + 1e-4f < fired + at[k])
+                {
+                    session.Update(now += Math.Min(1f / 60f, fired + at[k] - now));
+                }
+
+                p.BeginFrame();
+                SlingshotPhysicsScreen.Moment(p, r, session);
+                using SKImage image = p.Snapshot();
+                int x = 4 + ((k % Columns) * w), y = 4 + ((k / Columns) * (h + 34));
+                sheet.Canvas.DrawImage(image, new SKRect(0, top, 1080, top + height), new SKRect(x, y, x + w - 4, y + h), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                sheet.Canvas.DrawText($"{at[k]:0.00} s, {session.Game.Items.Count} left of {before}", x + 8, y + h + 24, font, ink);
+            }
+
+            using SKImage film = sheet.Snapshot();
+            using SKData data = film.Encode(SKEncodedImageFormat.Png, 90);
+            File.WriteAllBytes(output, data.ToArray());
+            Console.WriteLine(output);
+            return 0;
+        }
+
         private static IEnumerable<VolumeItem> Scene()
         {
             VolumeItem On(PhysicsItemKind kind, float x, float z, float floor = 0f, PhysicsPose pose = PhysicsPose.Upright) => VolumeItem.Resting(kind, pose, x, z, floor);

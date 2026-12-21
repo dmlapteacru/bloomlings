@@ -382,6 +382,18 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
+            // A long side gets rings along it: its vertices carry its neighbours' shade.
+            for (int i = points.Count - 1; i > 0; i--)
+            {
+                Turned a = points[i - 1], b = points[i];
+                int cuts = (int)(MathF.Sqrt(Sq(a.R - b.R) + Sq(a.Y - b.Y)) / 0.17f);
+                for (int k = cuts; k >= 1; k--)
+                {
+                    float t = k / (cuts + 1f);
+                    points.Insert(i, new Turned { R = a.R + ((b.R - a.R) * t), Y = a.Y + ((b.Y - a.Y) * t), Paint = b.Paint });
+                }
+            }
+
             // Points on top of each other go (a fillet that takes a whole side).
             for (int i = points.Count - 1; i > 0; i--)
             {
@@ -587,12 +599,17 @@ namespace Bloomlings.Client.UI.Design
         /// spine there, its half width along (<paramref name="sideX"/>, <paramref name="sideY"/>, <paramref name="sideZ"/>), the
         /// direction out of the bend's plane (z unless given), its half height in the plane. The paint's region goes once round
         /// (its middle on the outer side of the plane's turn: up for a spine running right) and along from the first section to the
-        /// last. An open end gets a lip <paramref name="wall"/> thick, its inside <paramref name="depth"/> deep in
+        /// last. With <paramref name="steps"/> above 1 so many smooth steps run between two sections. An open end gets a lip <paramref name="wall"/> thick, its inside <paramref name="depth"/> deep in
         /// <paramref name="insidePaint"/> and what is in it in <paramref name="fillPaint"/>.
         /// </summary>
         public void Loft(IReadOnlyList<LoftSection> sections, VolumePaint paint, LoftEnd start = LoftEnd.Flat, LoftEnd end = LoftEnd.Flat, int segments = 16,
-            float sideX = 0f, float sideY = 0f, float sideZ = 1f, float wall = 0.03f, float depth = 0.12f, VolumePaint? insidePaint = null, VolumePaint? fillPaint = null)
+            float sideX = 0f, float sideY = 0f, float sideZ = 1f, float wall = 0.03f, float depth = 0.12f, VolumePaint? insidePaint = null, VolumePaint? fillPaint = null, int steps = 1)
         {
+            if (steps > 1 && sections.Count > 2)
+            {
+                sections = Between(sections, steps);
+            }
+
             int n = sections.Count;
             if (n < 2)
             {
@@ -736,6 +753,31 @@ namespace Bloomlings.Client.UI.Design
             _paint = keep;
         }
 
+        /// <summary>The sections with <paramref name="steps"/> smooth steps between each two.</summary>
+        private static List<LoftSection> Between(IReadOnlyList<LoftSection> sections, int steps)
+        {
+            int n = sections.Count;
+            var all = new List<LoftSection>((n * steps) + 1);
+            var p = new float[n * 6];
+            for (int i = 0; i < n; i++)
+            {
+                LoftSection s = sections[i];
+                (p[i * 6], p[(i * 6) + 1], p[(i * 6) + 2], p[(i * 6) + 3], p[(i * 6) + 4], p[(i * 6) + 5]) = (s.X, s.Y, s.Z, s.HalfWidth, s.HalfHeight, s.Square);
+            }
+
+            for (int k = 0; k < n - 1; k++)
+            {
+                for (int j = 0; j < steps; j++)
+                {
+                    float f = j / (float)steps;
+                    all.Add(new LoftSection(Spline(p, n, k, f, 0, 6), Spline(p, n, k, f, 1, 6), Spline(p, n, k, f, 2, 6), Math.Max(0.002f, Spline(p, n, k, f, 3, 6)), Math.Max(0.002f, Spline(p, n, k, f, 4, 6)), Math.Max(1f, Spline(p, n, k, f, 5, 6))));
+                }
+            }
+
+            all.Add(sections[n - 1]);
+            return all;
+        }
+
         /// <summary>A section's rim at a share of its way round (from under it, by the far end of its side axis, over its top): its place and normal along the side and up directions.</summary>
         private static void Oval(float share, in LoftSection s, out float w, out float h, out float nw, out float nh)
         {
@@ -869,10 +911,10 @@ namespace Bloomlings.Client.UI.Design
         private static float Ease(float a, float b, float t) => a + ((b - a) * t * t * (3f - (2f * t)));
 
         /// <summary>A smooth curve through points: one coordinate at a share of a stretch (Catmull and Rom's, its ends' tangents along their stretches).</summary>
-        private static float Spline(float[] p, int n, int k, float f, int c)
+        private static float Spline(float[] p, int n, int k, float f, int c, int stride = 3)
         {
-            float b = p[(k * 3) + c], d = p[((k + 1) * 3) + c];
-            float a = k > 0 ? p[((k - 1) * 3) + c] : b - (d - b), e = k + 2 < n ? p[((k + 2) * 3) + c] : d + (d - b);
+            float b = p[(k * stride) + c], d = p[((k + 1) * stride) + c];
+            float a = k > 0 ? p[((k - 1) * stride) + c] : b - (d - b), e = k + 2 < n ? p[((k + 2) * stride) + c] : d + (d - b);
             return 0.5f * ((2f * b) + ((d - a) * f) + (((2f * a) - (5f * b) + (4f * d) - e) * f * f) + (((3f * b) - a - (3f * d) + e) * f * f * f));
         }
 
@@ -1487,6 +1529,11 @@ namespace Bloomlings.Client.UI.Design
                 m.Glossy |= m.Gloss[i] > 0 && SlingshotPhysicsFormLight.Glossy((VolumeFamily)m.Family[i]);
             }
 
+            for (int p = 0; p < m.PieceCount; p++)
+            {
+                m.Sheets += m.Picture[m.Pieces[p].First] >= 0 ? 2 : 0;
+            }
+
             m.Reach = MathF.Sqrt(reach);
             Openness(m);
             return m;
@@ -1559,12 +1606,12 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// How open each vertex is to the sky among the form's own parts (a crate's inside, under a lid, where a handle meets a
-        /// cup): the form's depth from 32 directions round it, and the share of those a vertex faces that reach it, by how squarely
+        /// cup): the form's depth from 26 directions round it, and the share of those a vertex faces that reach it, by how squarely
         /// it faces them.
         /// </summary>
         private static void Openness(VolumeModel m)
         {
-            const int Directions = 32, Side = 56;
+            const int Directions = 26, Side = 44;
             int n = m.Vertices;
             if (n == 0 || m.Triangles == 0)
             {

@@ -52,6 +52,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The table whose volumes' pictures were made ahead (<see cref="SlingshotPhysicsVolumeArt.Warm"/>; −1 none yet).</summary>
         public int WarmedStage { get; set; } = -1;
 
+        /// <summary>Whether the tables' forms were asked for ahead (<see cref="SlingshotPhysicsVolumeArt.Prepare"/>).</summary>
+        public bool Prepared { get; set; }
+
         /// <summary>
         /// The owner's frame of Twig drawn last (−1 none yet): a phone decodes the frames on its picture thread, so a frame not
         /// ready yet leaves this one on the page rather than none (<see cref="SlingshotPhysicsScreen"/>'s Sling).
@@ -117,6 +120,14 @@ namespace Bloomlings.Playtest.Design
             Tuned = false;
             StageAt = now;
             ReachedAt = -1f;
+        }
+
+        /// <summary>A round that starts at table <paramref name="stage"/> (from 0), for the review tools.</summary>
+        internal void Show(int stage)
+        {
+            Game.Dispose();
+            Game = new SlingshotPhysicsGame(PhysicsItems.Stages, stage);
+            WindUp.Reset();
         }
 
         /// <summary>The next table at the screen clock <paramref name="now"/>: the bar scrolls on from it when more checkpoints wait.</summary>
@@ -212,6 +223,22 @@ namespace Bloomlings.Playtest.Design
                 SlingshotPhysicsVolumeArt.Warm(p, items);
             }
 
+            if (!s.Prepared)
+            {
+                // Every table's forms built on a worker while the first one shows.
+                s.Prepared = true;
+                var all = new List<VolumeItem>();
+                foreach (PhysicsStage stage in game.Stages)
+                {
+                    foreach (PhysicsPiece piece in stage.Pieces)
+                    {
+                        all.Add(new VolumeItem(piece.Kind, 0f, 0f, 0f, PhysicsRotation.Identity, piece.Span, id: all.Count));
+                    }
+                }
+
+                SlingshotPhysicsVolumeArt.Prepare(all);
+            }
+
             p.Mark("ui.minigame.slingshot_physics");
             Box screen = new Box(0f, 0f, p.Width, p.Height);
             p.Hit(screen, () => { });
@@ -278,6 +305,22 @@ namespace Bloomlings.Playtest.Design
         /// between them, bigger than the old title place's (the wooden sign with the title while it is missing), and the time
         /// left to Friday's end on a pill under it.
         /// </summary>
+        /// <summary>The scene alone as the page shows it at this moment, without the page's controls (the review film's).</summary>
+        internal static void Moment(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s)
+        {
+            SlingshotPhysicsGame game = s.Game;
+            SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
+            (float dx, float dy) = Shake(game);
+            p.PushTransform(dx * r.Cell, dy * r.Cell, 1f, 0f, 0f);
+            SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
+            Scene(p, r, s);
+            Puffs(p, r, game);
+            Debris(p, r, game);
+            Pop(p, r, game);
+            p.PopTransform();
+            Combo(p, r, game);
+        }
+
         private static void Header(IPainter p, DesignApp app, SlingshotRegions r)
         {
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, app.DrawingCovered ? (Action?)null : () => app.OpenExplainer(pp => Guide(pp, app)));

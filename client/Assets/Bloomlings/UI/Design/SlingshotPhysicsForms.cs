@@ -282,6 +282,9 @@ namespace Bloomlings.Client.UI.Design
         internal int Edges;
         internal bool Glossy;
 
+        /// <summary>How many runs of one picture its triangles come in at most (its sheet between the owner's pictures).</summary>
+        internal int Sheets = 1;
+
         /// <summary>The picture its surfaces are cut from.</summary>
         public VolumeSheet Sheet { get; internal set; } = VolumeSheet.White;
 
@@ -332,35 +335,46 @@ namespace Bloomlings.Client.UI.Design
     internal static class VolumeModels
     {
         private static readonly object Gate = new object();
-        private static readonly Dictionary<(IVolumeForms Look, long Key), VolumeModel> Made = new Dictionary<(IVolumeForms, long), VolumeModel>();
+        private static readonly Dictionary<(IVolumeForms Look, long Key), Lazy<VolumeModel>> Made = new Dictionary<(IVolumeForms, long), Lazy<VolumeModel>>();
 
         /// <summary>The most forms kept (a page uses a few dozen).</summary>
         private const int Kept = 512;
 
         public static VolumeModel Get(IVolumeForms look, long key, in VolumeItem item)
         {
+            Lazy<VolumeModel>? made;
             lock (Gate)
             {
-                if (Made.TryGetValue((look, key), out VolumeModel? model))
+                if (!Made.TryGetValue((look, key), out made))
                 {
-                    return model;
+                    if (Made.Count >= Kept)
+                    {
+                        Made.Clear();
+                    }
+
+                    // Built outside the gate, once: another thread that asks meanwhile waits for this form alone.
+                    VolumeItem of = item;
+                    Made[(look, key)] = made = new Lazy<VolumeModel>(() =>
+                    {
+                        var builder = new VolumeModelBuilder();
+                        look.Form(builder, of);
+                        return builder.Build();
+                    });
                 }
             }
 
-            var builder = new VolumeModelBuilder();
-            look.Form(builder, item);
-            VolumeModel built = builder.Build();
-            lock (Gate)
-            {
-                if (Made.Count >= Kept)
-                {
-                    Made.Clear();
-                }
+            return made.Value;
+        }
+    }
 
-                Made[(look, key)] = built;
-            }
-
-            return built;
+    /// <summary>Building forms ahead of their first frame.</summary>
+    public static class VolumeForms
+    {
+        /// <summary>The form a look gives an item (built now when it was not yet), or null when it is drawn from its solids.</summary>
+        public static VolumeModel? Of(IVolumeLook look, in VolumeItem item)
+        {
+            long key = look is IVolumeForms forms ? forms.FormKey(item) : -1;
+            return key < 0 ? null : VolumeModels.Get((IVolumeForms)look, key, item);
         }
     }
 }
