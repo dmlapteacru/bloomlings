@@ -3,14 +3,22 @@
 Cuts the owner's app icon picture (`source/app-icon.png`, spec 005 pictures.md C3) into the launcher icons of both builds.
 Dev-only; it never ships.
 
-The picture: the owner's of 2026-12-16 («Поменяй launch icon»), Sprig as an angel with a golden halo, white wings and a
-pink bow with a heart, 1024 × 1024 on purple, full-bleed (no white corners), the owner's to use (the owner's statement of
-2026-10-06 for the pictures they send). It replaced the owner's picture of 2026-10-06 (Bloom in a lotus with Sprig, Drop
-and Twig, a 1254 × 1254 rounded square on white), which stays in Git history.
+The pictures (the owner's of 2026-12-21: «две иконки launch icon. одна дефолтная, одна на 14 февраля. поставь дефолтную
+сейчас. вторую сохрани в коде тоже»), both 1254 × 1254, full-bleed, the owner's to use (the owner's statement of 2026-10-06
+for the pictures they send):
+
+- `source/app-icon.png`, the default: Sprig and Bloom cheek to cheek on yellow;
+- `source/app-icon-valentine.png`, for 14 February: a postman hero with a heart letter on pink.
+
+They replaced Sprig as an angel (2026-12-16) and Bloom in a lotus with Sprig, Drop and Twig (2026-10-06), both in Git history.
 
 ```
-dotnet run --project tools/appicon
+dotnet run --project tools/appicon               # the default icon
+dotnet run --project tools/appicon -- valentine  # the Valentine's icon, source/app-icon-<name>.png
 ```
+
+Both cut into the same files below, so the icon shown is the one cut last: cut the Valentine's for the season's build and the
+default again after it, and commit the outputs each time.
 
 It writes:
 

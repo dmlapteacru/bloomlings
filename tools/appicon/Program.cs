@@ -46,7 +46,9 @@ namespace Bloomlings.AppIcon
         public static int Main(string[] args)
         {
             string root = FindRoot();
-            string source = Path.Combine(root, "tools", "appicon", "source", "app-icon.png");
+            // The default icon, or a season's (the owner's of 2026-12-21: "-- valentine" for 14 February).
+            string name = args.Length > 0 ? "app-icon-" + args[0] + ".png" : "app-icon.png";
+            string source = Path.Combine(root, "tools", "appicon", "source", name);
             using SKImage original = SKImage.FromEncodedData(source) ?? throw new FileNotFoundException(source);
             using SKImage full = FullBleed(original);
             float share = WhiteCorners(original) ? AdaptiveShare : WholeShare;
