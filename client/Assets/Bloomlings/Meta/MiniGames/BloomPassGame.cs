@@ -160,6 +160,21 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Whether the premium pass is unlocked.</summary>
         public bool Premium { get; private set; }
 
+        /// <summary>
+        /// The hearts the player last saw on the page (the owner's word of 2026-12-21, after the reference game's pass: the page
+        /// opens on them and the bar fills from them to <see cref="Points"/>, tier by tier); never more than <see cref="Points"/>.
+        /// </summary>
+        public int Seen { get; private set; }
+
+        /// <summary>Whether hearts came in since the page last showed them (its opening plays them).</summary>
+        public bool Unseen => Seen < Points;
+
+        /// <summary>The tiers reached as the player last saw them.</summary>
+        public int SeenReached => Math.Min(BloomPassPlan.Tiers.Count, Seen / BloomPassPlan.PointsPerTier);
+
+        /// <summary>The page has shown every heart (its opening played, or the page closed).</summary>
+        public void MarkSeen() => Seen = Points;
+
         /// <summary>The tiers reached.</summary>
         public int Reached => Math.Min(BloomPassPlan.Tiers.Count, Points / BloomPassPlan.PointsPerTier);
 
@@ -257,16 +272,28 @@ namespace Bloomlings.Client.Meta.MiniGames
         public string RewardKey(string playerId, int tier, BloomPassTrack track) =>
             "bloompass/" + playerId + "/" + Season + "/" + tier.ToString(CultureInfo.InvariantCulture) + "/" + (track == BloomPassTrack.Free ? "free" : "premium");
 
-        /// <summary>The state as lines of text.</summary>
-        public IReadOnlyList<string> Format() => new[]
+        /// <summary>
+        /// The state as lines of text; <c>seen=</c> only while some hearts are unseen, so a file without it (an older one, or
+        /// everything seen) reads as everything seen.
+        /// </summary>
+        public IReadOnlyList<string> Format()
         {
-            "season=" + Season,
-            "ends=" + EndsUtcTicks.ToString(CultureInfo.InvariantCulture),
-            "points=" + Points.ToString(CultureInfo.InvariantCulture),
-            "premium=" + (Premium ? "1" : "0"),
-            "free=" + _free.ToString(CultureInfo.InvariantCulture),
-            "paid=" + _premium.ToString(CultureInfo.InvariantCulture),
-        };
+            var lines = new List<string>(7)
+            {
+                "season=" + Season,
+                "ends=" + EndsUtcTicks.ToString(CultureInfo.InvariantCulture),
+                "points=" + Points.ToString(CultureInfo.InvariantCulture),
+                "premium=" + (Premium ? "1" : "0"),
+                "free=" + _free.ToString(CultureInfo.InvariantCulture),
+                "paid=" + _premium.ToString(CultureInfo.InvariantCulture),
+            };
+            if (Unseen)
+            {
+                lines.Add("seen=" + Seen.ToString(CultureInfo.InvariantCulture));
+            }
+
+            return lines;
+        }
 
         /// <summary>A state from its lines, or null when they do not hold one (no season).</summary>
         public static BloomPassGame? Parse(IEnumerable<string> lines)
@@ -293,6 +320,9 @@ namespace Bloomlings.Client.Meta.MiniGames
                 game.AddPoints(points);
             }
 
+            game.Seen = values.TryGetValue("seen", out string? sn) && int.TryParse(sn, NumberStyles.Integer, CultureInfo.InvariantCulture, out int seen)
+                ? Math.Max(0, Math.Min(game.Points, seen))
+                : game.Points;
             game.Premium = values.TryGetValue("premium", out string? pr) && pr == "1";
             ulong mask = BloomPassPlan.Tiers.Count >= 64 ? ulong.MaxValue : (1UL << BloomPassPlan.Tiers.Count) - 1UL;
             game._free = values.TryGetValue("free", out string? f) && ulong.TryParse(f, NumberStyles.None, CultureInfo.InvariantCulture, out ulong fm) ? fm & mask : 0UL;

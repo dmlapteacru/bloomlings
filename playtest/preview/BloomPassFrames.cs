@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.Services.Save;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Content.Packs;
 using Bloomlings.Playtest.Design;
+using SkiaSharp;
 
 namespace Bloomlings.Playtest.Preview
 {
@@ -21,7 +23,8 @@ namespace Bloomlings.Playtest.Preview
         {
             ReferenceHomeRegions Home(SkiaPainter p) => ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p));
 
-            // A player at Level 40 on Home with <hearts> in the pass and the free rewards of tiers up to <claimed> claimed.
+            // A player at Level 40 on Home with <hearts> in the pass (seen on the page before, so no opening plays) and the free
+            // rewards of tiers up to <claimed> claimed.
             DesignApp OnHome(SkiaPainter p, string data, int hearts, int claimed = 0, bool premium = false)
             {
                 DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 39);
@@ -38,6 +41,7 @@ namespace Bloomlings.Playtest.Preview
                     Expect(app.Pass.Claim(tier, BloomPassTrack.Free, -10f), "tier " + tier + "'s free reward claimed");
                 }
 
+                app.Pass.SeenAll();
                 RunTo(app, p, 1.5f);
                 return app;
             }
@@ -51,6 +55,29 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, bubble);
                 Run(app, p, settle);
                 Expect(app.IsOpen(Overlay.BloomPass), "the bubble opens the pass' page");
+                return app;
+            }
+
+            // The owner's word of 2026-12-21: 36 hearts seen on the page (tiers 1 to 3 reached and their free rewards claimed), then
+            // three wins' 21 more on Home; the page opened from its bubble with the opening <at> seconds in (tier 4 from 6/10
+            // bursting, tier 5 bursting, 7/10 toward tier 6, the rows scrolling two tiers down).
+            DesignApp Opening(SkiaPainter p, string data, Func<BloomPassOpening, float> at)
+            {
+                DesignApp app = OnHome(p, data, 36, claimed: 3);
+                app.Pass.AddHearts(21);
+                Expect(app.Pass.Game.Unseen && app.Pass.Game.Seen == 36, "21 hearts not seen yet");
+                Expect(File.ReadAllLines(Path.Combine(data, BloomPassSession.FileName)).Contains("seen=36"), "the seen hearts written with the state");
+                Box bubble = HomeScreen.BubbleBox(Home(p), app, BloomPassScreen.BubbleKey);
+                Tap(p, bubble);
+                Expect(app.IsOpen(Overlay.BloomPass) && app.Pass.Opening is BloomPassOpening, "the page opens on its opening");
+                BloomPassOpening o = app.Pass.Opening!;
+                Expect((o.From, o.To, o.FromReached, o.ToReached) == (36, 57, 3, 5), "from 36 to 57 hearts, two tiers reached");
+                float target = at(o);
+                while (app.Now - app.Pass.OpeningAt < target - 1e-3f)
+                {
+                    Run(app, p, Math.Min(1f / 30f, target - (app.Now - app.Pass.OpeningAt)));
+                }
+
                 return app;
             }
 
@@ -197,6 +224,129 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Texts.Any(t => t.Text.Contains("hearts", StringComparison.Ordinal)), "the bar's caption");
                 Expect(Shows(p, PlaytestText.T("explainer.tap")), "Tap to continue");
             });
+
+            yield return new Fixture(758, "bloompass-opening-burst", "The owner's word of 2026-12-21: 36 hearts seen (tiers 1 to 3 claimed), 21 more from three wins; the page opened from its bubble plays them in: the bar started on 6/10 toward tier 4, filled it to its end and burst 0.1 s ago (a white flash, glints and stars along it), empty at 0/10 with its node popping to 5; the rows still as last seen (the divider under tier 3, the rows past it dimmed), no Claim", (p, data) =>
+            {
+                DesignApp app = Opening(p, data, o => o.Fills[0].End + 0.1f);
+                BloomPassBarPose pose = app.Pass.Opening!.Bar(app.Now - app.Pass.OpeningAt);
+                Expect(pose.Node == 5 && pose.Hearts == 0 && pose.BurstAge > 0f && pose.BurstAge < BloomPassLook.SparkleSeconds, "burst: empty, its node on tier 5");
+                p.Slots.Clear();
+                Run(app, p, 1f / 30f);
+                Expect(p.Slots.Contains("ui.bloompass.fx"), "the burst's sparkles");
+                Expect(Shows(p, "0/" + BloomPassPlan.PointsPerTier), "0/10 on the bar");
+                Expect(!Shows(p, PlaytestText.T("bloompass.claim")), "no Claim until the divider moves");
+                Expect(app.Pass.Game.Seen == 36, "not seen until the opening ends");
+                BloomPassRegions r = BloomPassScreen.Regions(p, app);
+                Expect(r.Line is float line && line > r.Free[2].Bottom && line < r.Free[3].Top, "the divider still under tier 3");
+            });
+
+            yield return new Fixture(759, "bloompass-opening-divider", "The same opening later: the bar burst twice and filled to 7/10 toward tier 6, the rows scrolled two tiers down, the old divider gone and the dim moved under tier 5, the gold disc with the padlock popped in on the track between tiers 5 and 6 and the gold line growing out of it both ways, the new Claims on tiers 4 and 5 popped in with the disc", (p, data) =>
+            {
+                DesignApp app = Opening(p, data, o => o.LineStart + (BloomPassLook.LineSeconds * 0.4f));
+                BloomPassOpening o = app.Pass.Opening!;
+                float t = app.Now - app.Pass.OpeningAt;
+                Expect(o.RowsReached(t) == 5 && o.LineGrowth(t) > 0.1f && o.LineGrowth(t) < 0.95f, "the line growing: " + o.LineGrowth(t));
+                p.Slots.Clear();
+                Run(app, p, 1f / 30f);
+                Expect(p.Slots.Contains("ui.bloompass.divider"), "the divider");
+                Expect(Shows(p, "7/" + BloomPassPlan.PointsPerTier) && Shows(p, PlaytestText.T("bloompass.claim")), "7/10 and the new Claims");
+                BloomPassRegions r = BloomPassScreen.Regions(p, app);
+                Expect(r.Line is float line && line > r.Free[4].Bottom && line < r.Free[5].Top, "the divider under tier 5");
+                Expect(r.Scroll > r.K * 300f, "the rows scrolled down");
+            });
+
+            yield return new Fixture(800, "bloompass-opening-claim", "The opening done (the hearts written as seen, no line left in the state's file), then tier 4's free Claim tapped 0.25 s ago: its Return credited once, a copy of the Return leaping up out of the card with little stars, the check popping in big over its bottom right corner; the premium cards' big padlocks over their corners", (p, data) =>
+            {
+                DesignApp app = Opening(p, data, o => o.Total + 0.1f);
+                Run(app, p, 0.1f);
+                Expect(app.Pass.Opening == null && app.Pass.Game.Seen == 57, "seen once the opening played");
+                Expect(!File.ReadAllLines(Path.Combine(data, BloomPassSession.FileName)).Any(l => l.StartsWith("seen=", StringComparison.Ordinal)), "everything seen: no line written");
+                BloomPassRegions r = BloomPassScreen.Regions(p, app);
+                Expect(r.Free[3].Top >= r.View.Top && r.Free[3].Bottom <= r.View.Bottom, "tier 4 in view");
+                int before = app.Meta.Save.Boosters.Get(BoosterKind.Return);
+                float breath = BloomPassLook.Breath(app.Now - app.Pass.OpeningAt);
+                Tap(p, BloomPassLook.Card(r.Free[3].Scale(breath, breath), true).Claim);
+                Expect(app.Pass.Game.IsClaimed(4, BloomPassTrack.Free) && app.Meta.Save.Boosters.Get(BoosterKind.Return) == before + 1, "its Return credited");
+                p.Slots.Clear();
+                Run(app, p, 0.25f);
+                Expect(p.Slots.Contains("ui.bloompass.fx"), "the copy leaping up with its stars");
+                Expect(p.Slots.Contains("ui.album.padlock") && p.Slots.Contains("ui.bloompass.divider"), "the padlocks and the divider");
+            });
+
+            yield return new Fixture(801, "bloompass-opening-skip", "The same opening tapped 0.5 s in, as the bar fills: the tap skips it to its end, the rows on tier 6 being earned with the divider under tier 5, 7/10 on the bar, the Claims of tiers 4 and 5 at once, the hearts written as seen; an older state's file without the seen line opens with no opening", (p, data) =>
+            {
+                DesignApp app = Opening(p, data, o => 0.5f);
+                Expect(app.Pass.Playing(app.Now), "playing");
+                BloomPassRegions r = BloomPassScreen.Regions(p, app);
+                Tap(p, new Box(r.View.CenterX - 2f, r.View.Bottom - 40f, r.View.CenterX + 2f, r.View.Bottom - 36f));
+                Expect(app.Pass.Opening == null && app.Pass.Game.Seen == 57, "skipped: everything seen");
+                p.Slots.Clear();
+                Run(app, p, 0.3f);
+                Expect(Shows(p, "7/" + BloomPassPlan.PointsPerTier) && Shows(p, PlaytestText.T("bloompass.claim")), "the end state at once");
+                r = BloomPassScreen.Regions(p, app);
+                Expect(r.Line is float line && line > r.Free[4].Bottom && line < r.Free[5].Top, "the divider under tier 5");
+
+                // An older file (no seen line): its first open plays nothing.
+                BloomPassGame? old = BloomPassGame.Parse(new[] { "season=sweet-hearts.1", "ends=1", "points=57" });
+                Expect(old != null && !old.Unseen, "an older file reads as everything seen");
+            });
+        }
+
+        /// <summary>
+        /// The Bloom Pass' opening (<c>--pass-motion</c>; the owner's word of 2026-12-21): 36 hearts seen (tiers 1 to 3 claimed), 21
+        /// more from wins; the page opened from Home's bubble plays them in (the bar bursting at tiers 4 and 5, filling to 7/10, the rows scrolling, the old
+        /// dim moving, the disc popping in and the line growing out of it, the Claims), then tier 4's free Claim is tapped (the
+        /// copy leaping up with its stars, the check popping in), as half-size PNG frames at 30 a second into <paramref name="folder"/>.
+        /// </summary>
+        public static void PassMotionVideo(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "pass-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 39);
+            CloseAll(app);
+            app.Pass.Ensure(app.LocalNow);
+            app.Pass.AddHearts(36);
+            for (int tier = 1; tier <= 3; tier++)
+            {
+                app.Pass.Claim(tier, BloomPassTrack.Free, -10f);
+            }
+
+            app.Pass.SeenAll();
+            app.Pass.AddHearts(21);
+            RunTo(app, p, 1.5f);
+            int n = 0;
+            void Shoot(float seconds)
+            {
+                for (float t = 0f; t < seconds; t += Frame)
+                {
+                    Run(app, p, Frame);
+                    using SKImage image = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(image);
+                    using SKBitmap half = full.Resize(new SKImageInfo(540, 1170), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            Shoot(0.4f);
+            Tap(p, HomeScreen.BubbleBox(ScreenLayout.ReferenceHome(p.Width, p.Height, p.Insets, HomeScreen.DevReserve(p)), app, BloomPassScreen.BubbleKey));
+            Shoot(app.Pass.Opening!.Total + 0.6f);
+            BloomPassRegions r = BloomPassScreen.Regions(p, app);
+            float breath = BloomPassLook.Breath(app.Now - app.Pass.OpeningAt);
+            Tap(p, BloomPassLook.Card(r.Free[3].Scale(breath, breath), true).Claim);
+            Shoot(1.3f);
         }
     }
 }

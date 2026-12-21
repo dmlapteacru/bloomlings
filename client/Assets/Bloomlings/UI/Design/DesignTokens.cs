@@ -293,6 +293,13 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba BloomPassGlow = Rgba.FromHex("#FFE27A");
 
             /// <summary>
+            /// The pass' divider (the owner's word of 2026-12-21): the deep gold rim of its line and of the padlock disc on the track
+            /// (the padlock drawn in it), and the dim laid over the rows not reached yet.
+            /// </summary>
+            public static readonly Rgba BloomPassDiscRim = Rgba.FromHex("#B8680E");
+            public static readonly Rgba BloomPassDim = Rgba.FromHex("#2E0010");
+
+            /// <summary>
             /// Garden Race (the owner's pack of 2026-12-20, his demo's colours): the grass under his scene (its stand-in), the green
             /// outline of "You", the cream circle and its rim of places 4 and 5, the player's chest's yellow glow, the racers' brown
             /// contact shadow and the done multipliers' green.
@@ -1058,6 +1065,8 @@ namespace Bloomlings.Client.UI.Design
                 ["ui.bloompass.track_fill"] = BloomPassTrackFill,
                 ["ui.bloompass.line"] = BloomPassLine,
                 ["ui.bloompass.glow"] = BloomPassGlow,
+                ["ui.bloompass.disc_rim"] = BloomPassDiscRim,
+                ["ui.bloompass.dim"] = BloomPassDim,
                 ["ui.gardenrace.grass"] = GardenRaceGrass,
                 ["ui.gardenrace.you_outline"] = GardenRaceYouOutline,
                 ["ui.gardenrace.medal"] = GardenRaceMedal,

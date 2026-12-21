@@ -1461,6 +1461,7 @@ namespace Bloomlings.Playtest.Design
             {
                 MakeoverOn(_overlays[_overlays.Count - 1].Overlay)?.Leave(Now, Sound);
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.MiniGameTreasure) Treasure.Leave();
+                if (_overlays[_overlays.Count - 1].Overlay == Overlay.BloomPass) Pass.SeenAll();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Account) Account.Close();
                 if (_overlays[_overlays.Count - 1].Overlay == Overlay.Explainer)
                 {
@@ -1483,6 +1484,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Closes presentation; sent online purchases remain in their durable owner-scoped outbox.</summary>
         private void ClearOverlays()
         {
+            if (IsOpen(Overlay.BloomPass)) Pass.SeenAll();
             _overlays.Clear();
             Purchase.Close();
             PurchasePicture = null;
@@ -1762,6 +1764,9 @@ namespace Bloomlings.Playtest.Design
             PassScroll = null;
             Pass.Ensure(LocalNow);
             OpenOverlay(Overlay.BloomPass);
+
+            // The hearts that came in since the page last showed them play in (the owner's word of 2026-12-21).
+            Pass.Open(Now);
         }
 
         /// <summary>The pass page's rows' scroll (pixels), or null for the one that shows the tier being earned.</summary>

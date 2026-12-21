@@ -38,8 +38,9 @@ namespace Bloomlings.Client.Tests
             // wave's foam, the shadows, the ripple and the veil; the owner's pack of 2026-12-19), and the 14 of Treasure Trail
             // (minigame.treasure.*; the owner's pack "V5 Light" of 2026-12-19), and the 18 of Earth Day (minigame.earthday.*: the
             // green round the scene, the logo, the shovels' letters, the hand's circle, the tooltip, the finale's black, the hint
-            // ring and the sketch's paper; the owner's park of 2026-12-20).
-            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(430));
+            // ring and the sketch's paper; the owner's park of 2026-12-20), and the 2 of the Bloom Pass' divider (ui.bloompass.disc_rim,
+            // dim; the owner's word of 2026-12-21).
+            Assert.That(DesignTokens.Colors.All.Count, Is.EqualTo(432));
             Assert.That(DesignTokens.Colors.All.Keys, Has.Member("wood.light").And.Member("stone.face").And.Member("parchment.line").And.Member("ray.light").And.Member("foliage.deep"));
             Assert.That(DesignTokens.Type.All.Select(t => t.Name).Distinct().Count(), Is.EqualTo(DesignTokens.Type.All.Count));
             Assert.That(DesignTokens.Type.All.All(t => t.Min > 0f && t.Min <= t.Size), Is.True);

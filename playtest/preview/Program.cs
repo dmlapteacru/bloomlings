@@ -52,6 +52,7 @@ bool butterflyBench = false;
 bool treasureMotion = false;
 bool rooftopMotion = false;
 bool earthDayMotion = false;
+bool passMotion = false;
 bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
@@ -240,6 +241,10 @@ for (int i = 0; i < args.Length; i++)
     else if (args[i] == "--globe-motion")
     {
         globeMotion = true;
+    }
+    else if (args[i] == "--pass-motion")
+    {
+        passMotion = true;
     }
     else if (args[i] == "--bars-motion")
     {
@@ -539,6 +544,13 @@ if (rooftopMotion)
 {
     Fixtures.RooftopMotionVideo(content, Path.Combine(outDir, "rooftop-motion"));
     Console.WriteLine("rooftop-motion: the finale's sound from frame " + Fixtures.RooftopMotionSoundFrame + " (30 a second)");
+    return 0;
+}
+
+if (passMotion)
+{
+    Fixtures.PassMotionVideo(content, Path.Combine(outDir, "pass-motion"));
+    Console.WriteLine("pass-motion: the Bloom Pass' opening over two tiers and a claim, 30 frames a second");
     return 0;
 }
 
