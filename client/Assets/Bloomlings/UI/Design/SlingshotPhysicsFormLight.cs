@@ -128,7 +128,7 @@ namespace Bloomlings.Client.UI.Design
 
                         // The shade's hue: red-brown on warm things, blue on cool ones (a surface facing the viewer is neutral).
                         float shade = Math.Max(0f, 0.88f - m) * 1.1f;
-                        float r = m * (1f + (shade * (0.36f - (0.56f * cool)))), g = m * (1f - (shade * (0.16f - (0.1f * cool)))), b = m * (1f + (shade * (-0.05f + (0.36f * cool))));
+                        float r = m * (1f + (shade * (0.42f - (0.62f * cool)))), g = m * (1f - (shade * (0.26f - (0.2f * cool)))), b = m * (1f + (shade * (-0.05f + (0.36f * cool))));
                         int at = ((y * Side) + x) * 3;
                         table[at] = Math.Min(1f, r);
                         table[at + 1] = Math.Min(1f, g);
@@ -243,7 +243,7 @@ namespace Bloomlings.Client.UI.Design
                     white = (0.9f * SheetPainter.Smooth(0.15f, 0.08f, d)) + (0.26f * Bump(d, 0f, 0.34f)) + (0.22f * rim * away) + (0.1f * sky);
                     break;
                 case VolumeFamily.Fruit:
-                    white = (0.85f * SheetPainter.Smooth(0.17f, 0.07f, d)) + (0.34f * Bump(d, 0f, 0.3f)) + (0.2f * rim * away);
+                    white = (0.7f * SheetPainter.Smooth(0.2f, 0.05f, d)) + (0.34f * Bump(d, 0f, 0.3f)) + (0.2f * rim * away);
                     break;
                 case VolumeFamily.Honey:
                     white = (0.9f * SheetPainter.Smooth(0.15f, 0.07f, d)) + (0.3f * Bump(d, 0f, 0.3f)) + (0.34f * rim * away);
@@ -322,6 +322,9 @@ namespace Bloomlings.Client.UI.Design
         {
             public PhysicsPartShape Shape;
             public float Cx, Cy, Cz, Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz, Hx, Hy, Hz, Foot, Reach;
+
+            /// <summary>Whether it stands near enough to darken the item where they meet, and toward the light so its shadow may fall on it.</summary>
+            public bool Meets, Throws;
         }
 
         /// <summary>How far a neighbour's contact darkens (cells) and how far its shadow is looked for.</summary>
@@ -343,7 +346,7 @@ namespace Bloomlings.Client.UI.Design
             Key = 17;
         }
 
-        public void Add(in VolumeRenderer.Node node)
+        public void Add(in VolumeRenderer.Node node, bool meets, bool throws)
         {
             if (Count == _near.Length)
             {
@@ -354,7 +357,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 Shape = node.Shape, Cx = node.Cx, Cy = node.Cy, Cz = node.Cz, Ax = node.Ax, Ay = node.Ay, Az = node.Az, Bx = node.Bx, By = node.By, Bz = node.Bz,
                 Wx = node.Wx, Wy = node.Wy, Wz = node.Wz, Hx = node.Hx, Hy = node.Hy, Hz = node.Hz, Foot = node.Foot,
-                Reach = MathF.Sqrt((node.Hx * node.Hx) + (node.Hy * node.Hy) + (node.Hz * node.Hz)),
+                Reach = MathF.Sqrt((node.Hx * node.Hx) + (node.Hy * node.Hy) + (node.Hz * node.Hz)), Meets = meets, Throws = throws,
             };
             unchecked
             {
@@ -413,7 +416,7 @@ namespace Bloomlings.Client.UI.Design
                 ref Solid s = ref _near[i];
                 float dx = x - s.Cx, dy = y - s.Cy, dz = z - s.Cz, far = (dx * dx) + (dy * dy) + (dz * dz);
                 float reach = s.Reach + (2f * Contact);
-                if (far < reach * reach)
+                if (s.Meets && far < reach * reach)
                 {
                     float d = Away(s, ox, oy, oz);
                     if (d < Contact)
@@ -424,8 +427,13 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 // Only what lies toward the light from the point can stand in it.
+                if (!s.Throws || facing <= 0.05f)
+                {
+                    continue;
+                }
+
                 float toward = -((dx * SlingshotPhysicsVolume.LightX) + (dy * SlingshotPhysicsVolume.LightY) + (dz * SlingshotPhysicsVolume.LightZ));
-                if (facing > 0.05f && toward > -s.Reach)
+                if (toward > -s.Reach)
                 {
                     reach = s.Reach + Cast;
                     if (far < reach * reach && far - (toward * toward) < (s.Reach + 0.2f) * (s.Reach + 0.2f))

@@ -12,6 +12,12 @@ namespace Bloomlings.Client.UI.Design
     internal sealed class VolumeFormEntry
     {
         public bool Valid;
+
+        /// <summary>Whether it was never built before the build it waits for.</summary>
+        public bool Fresh;
+
+        /// <summary>The build it was last used in.</summary>
+        public int Frame = -1;
         public VolumeModel? Model;
         public float Cx, Cy, Cz, Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz;
         public int Near;
@@ -223,7 +229,7 @@ namespace Bloomlings.Client.UI.Design
                 float open = m.Open[i] / 255f, keep = 0.4f + (0.6f * open);
                 Rgba c = m.Color[i];
                 e.R[i] = r * c.R * (keep + (0.12f * (1f - open)));
-                e.G[i] = g * c.G * (keep - (0.03f * (1f - open)));
+                e.G[i] = g * c.G * (keep - (0.06f * (1f - open)));
                 e.B[i] = b * c.B * (keep + (0.02f * (1f - open)));
                 e.Seen[seen++] = i;
             }
@@ -892,7 +898,7 @@ namespace Bloomlings.Client.UI.Design
                     }
 
                     float dark = 1f - keep;
-                    uint r = Byte(e.R[v] * gain * (keep + (0.13f * dark))), g = Byte(e.G[v] * gain * (keep - (0.05f * dark))), b = Byte(e.B[v] * gain * keep);
+                    uint r = Byte(e.R[v] * gain * (keep + (0.13f * dark))), g = Byte(e.G[v] * gain * (keep - (0.08f * dark))), b = Byte(e.B[v] * gain * keep);
                     e.Tints[i] = ((uint)e.Alpha[i] << 24) | (r << 16) | (g << 8) | b;
                 }
             }

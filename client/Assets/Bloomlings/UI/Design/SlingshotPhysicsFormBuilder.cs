@@ -462,8 +462,19 @@ namespace Bloomlings.Client.UI.Design
                     rowB[i] = next;
                     if (!flat && Math.Abs(nr[i]) > 0.86f)
                     {
-                        // A straight side: its reflections run along it.
-                        float low = minY, high = Math.Max(1e-4f, maxY - minY);
+                        // A straight side: its reflections run along it, from the end of its straight part to the other.
+                        int below = i, above = i;
+                        while (below > start && Math.Abs(nr[below - 1]) > 0.86f)
+                        {
+                            below--;
+                        }
+
+                        while (above < end && Math.Abs(nr[above + 1]) > 0.86f)
+                        {
+                            above++;
+                        }
+
+                        float low = Math.Min(p[below - 1].Y, p[above].Y), high = Math.Max(1e-4f, Math.Abs(p[above].Y - p[below - 1].Y));
                         for (int c = 0; c < stride; c++)
                         {
                             _m.Tall[previous + c] = (p[i - 1].Y - low) / high;
@@ -1621,6 +1632,34 @@ namespace Bloomlings.Client.UI.Design
             var seen = new float[n];
             var all = new float[n];
             var depth = new float[Side * Side];
+
+            // Each vertex asks from a little inside its own surface: one where tea meets the cup asks from the tea.
+            var ix = new float[n];
+            var iy = new float[n];
+            var iz = new float[n];
+            var times = new int[n];
+            for (int t = 0; t < m.Triangles; t++)
+            {
+                int a = m.Tri[t * 3], b = m.Tri[(t * 3) + 1], c = m.Tri[(t * 3) + 2];
+                float cx = (m.X[a] + m.X[b] + m.X[c]) / 3f, cy = (m.Y[a] + m.Y[b] + m.Y[c]) / 3f, cz = (m.Z[a] + m.Z[b] + m.Z[c]) / 3f;
+                for (int k = 0; k < 3; k++)
+                {
+                    int v = m.Tri[(t * 3) + k];
+                    ix[v] += cx;
+                    iy[v] += cy;
+                    iz[v] += cz;
+                    times[v]++;
+                }
+            }
+
+            for (int i = 0; i < n; i++)
+            {
+                float share = times[i] > 0 ? 0.45f / times[i] : 0f, own = times[i] > 0 ? 0.55f : 1f;
+                ix[i] = (m.X[i] * own) + (ix[i] * share);
+                iy[i] = (m.Y[i] * own) + (iy[i] * share);
+                iz[i] = (m.Z[i] * own) + (iz[i] * share);
+            }
+
             var pu = new float[n];
             var pv = new float[n];
             var pd = new float[n];
@@ -1691,13 +1730,14 @@ namespace Bloomlings.Client.UI.Design
                     }
 
                     // Looked up a step out along its normal, so a flat side never shades itself.
-                    float ou = pu[i] + (((m.Nx[i] * ex) + (m.Ny[i] * ey) + (m.Nz[i] * ez)) * 1.5f), ov = pv[i] + (((m.Nx[i] * gx) + (m.Ny[i] * gy) + (m.Nz[i] * gz)) * 1.5f);
+                    float iu = ((ix[i] * ex) + (iy[i] * ey) + (iz[i] * ez) + half) * scale, iv = ((ix[i] * gx) + (iy[i] * gy) + (iz[i] * gz) + half) * scale, id = (ix[i] * dx) + (iy[i] * dy) + (iz[i] * dz);
+                    float ou = iu + (((m.Nx[i] * ex) + (m.Ny[i] * ey) + (m.Nz[i] * ez)) * 1.5f), ov = iv + (((m.Nx[i] * gx) + (m.Ny[i] * gy) + (m.Nz[i] * gz)) * 1.5f);
                     int x = Math.Max(0, Math.Min(Side - 1, (int)ou)), y = Math.Max(0, Math.Min(Side - 1, (int)ov));
 
                     // Light mostly comes from above.
                     float weight = facing * (0.65f + (0.35f * dy));
                     all[i] += weight;
-                    seen[i] += depth[(y * Side) + x] <= pd[i] + bias ? weight : 0f;
+                    seen[i] += depth[(y * Side) + x] <= id + bias ? weight : 0f;
                 }
             }
 
@@ -1709,7 +1749,7 @@ namespace Bloomlings.Client.UI.Design
             // Evened out between neighbours on one surface (the directions are few).
             var sum = new float[n];
             var shares = new float[n];
-            for (int pass = 0; pass < 2; pass++)
+            for (int pass = 0; pass < 5; pass++)
             {
                 for (int i = 0; i < n; i++)
                 {

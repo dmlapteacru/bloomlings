@@ -207,6 +207,12 @@ the kit's animations draw the pictures of their first frame and that the picture
 For a quick desktop comparison of the three oversized boards, run
 `dotnet run --project playtest/preview -- --frames 50,51,52 --shape 19.5x9`.
 
+Slingshot+'s things have review tools of their own (`playtest/preview/SlingshotReview.cs`, `SlingshotPhysicsTiming.cs`):
+`--slingshot-lineup <out.png> [Kind,Kind]` every kind large and at the game's size in seven turns, with each form's numbers;
+`--slingshot-forms <out.png>` the sample forms, a table of them (`-table.png`) and every painted material (`-materials.png`);
+`--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
+`--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things.
+
 Both APKs play the Unity client's synthesized sounds (`ToneSynth`, linked) through a SoundPool and its haptic patterns
 on the vibrator (`PlaytestSound`), as the client's `FeedbackPolicy` decides: each clearing style's act sounds and its
 collect climbing the pod's pentatonic ladder, and one micro haptic a tile (composed transients from Android 11, the

@@ -928,8 +928,6 @@ namespace Bloomlings.Client.UI.Design
 
         // The forms (IVolumeForms): drawn whole, at their first solid's place in the order.
         private readonly IVolumeForms? _forms;
-        private readonly VolumeFormDrawer _drawer = new VolumeFormDrawer();
-        private readonly VolumeOcclusion _near = new VolumeOcclusion();
         private readonly Dictionary<int, VolumeFormEntry> _entries = new Dictionary<int, VolumeFormEntry>();
         private VolumeFormEntry?[] _formOf = new VolumeFormEntry?[64];
         private readonly byte[] _covered = new byte[CoverAcross * CoverUp];
@@ -1245,9 +1243,25 @@ namespace Bloomlings.Client.UI.Design
             return na == 1 && nb == 1 ? only : Math.Sign(sum);
         }
 
+        /// <summary>One worker's tools: the forms are readied on several cores when many turn at once, each on its own.</summary>
+        private sealed class Bench
+        {
+            public readonly VolumeFormDrawer Drawer = new VolumeFormDrawer();
+            public readonly VolumeOcclusion Near = new VolumeOcclusion();
+        }
+
+        /// <summary>The most cores a frame's forms take, and the least turning forms worth more than one.</summary>
+        private const int Benches = 4, Worth = 5;
+
+        private readonly Bench?[] _benches = new Bench?[Benches];
+        private int[] _jobs = new int[32];
+        private int _jobCount, _nextJob, _relit;
+        private Action<int>? _work;
+
         /// <summary>
-        /// Readies the forms, near to far: one wholly behind nearer ones is skipped; one that did not turn is kept (moved, or lit
-        /// again when its neighbours changed); the others are turned again.
+        /// Readies the forms: one that did not turn is kept (moved, or lit again when its neighbours changed), the others are turned
+        /// again, on several cores when there are many (each form is its own work, so the result never depends on them); then, near
+        /// to far, one wholly behind nearer ones is left out.
         /// </summary>
         private void Forms(int n)
         {
@@ -1263,87 +1277,154 @@ namespace Bloomlings.Client.UI.Design
                 _formOf = new VolumeFormEntry?[n * 2];
             }
 
+            if (_jobs.Length < n)
+            {
+                _jobs = new int[n * 2];
+            }
+
             if (_entries.Count > 400)
             {
                 _entries.Clear();
             }
 
-            Array.Clear(_covered, 0, _covered.Length);
-            for (int k = n - 1; k >= 0; k--)
+            _jobCount = 0;
+            for (int i = 0; i < n; i++)
             {
-                int index = _order[k];
-                if (index < 0 || _nodes[index].Model is not { } model)
+                _formOf[i] = null;
+                ref Node node = ref _nodes[i];
+                if (node.Model == null || node.Follows > 0 || _items[node.Item].Alpha <= 0.004f)
                 {
                     continue;
                 }
 
-                ref Node node = ref _nodes[index];
                 VolumeItem item = _items[node.Item];
-                _formOf[index] = null;
-                if (item.Alpha <= 0.004f)
-                {
-                    continue;
-                }
-
-                if (Behind(index))
-                {
-                    Hidden++;
-                    continue;
-                }
-
-                int key = Caches ? (item.Id >= 0 ? item.Id : -1 - node.Item) : index;
+                int key = Caches ? (item.Id >= 0 ? item.Id : -1 - node.Item) : i;
                 if (!_entries.TryGetValue(key, out VolumeFormEntry? entry))
                 {
                     _entries[key] = entry = new VolumeFormEntry();
                 }
 
-                bool held = Caches && VolumeFormDrawer.Holds(entry, model, node), moved = false;
-                if (!held)
+                if (entry.Frame == Version)
                 {
-                    bool fresh = !entry.Valid;
-                    _drawer.Build(entry, model, item.X, item.Y, item.Z, node);
-                    entry.Stir = fresh || !item.Moving ? 0f : Math.Min(1f, entry.Stir + 0.12f);
+                    // Two items with one id: the second gets its own (never two workers on one).
+                    entry = new VolumeFormEntry();
+                }
+
+                entry.Frame = Version;
+                _formOf[i] = entry;
+                _jobs[_jobCount++] = i;
+                if (!Caches || !VolumeFormDrawer.Holds(entry, node.Model, node))
+                {
+                    entry.Fresh = !entry.Valid;
+                    entry.Valid = false;
                     Turned++;
                 }
                 else
                 {
-                    // A hair's tremble of a thing at rest is no move.
-                    moved = Math.Abs(entry.Cx - item.X) + Math.Abs(entry.Cy - item.Y) + Math.Abs(entry.Cz - item.Z) > 8e-4f;
-                    if (moved)
-                    {
-                        (entry.Cx, entry.Cy, entry.Cz) = (item.X, item.Y, item.Z);
-                    }
+                    Reused += Group(i);
+                }
+            }
 
-                    entry.Stir = moved && item.Moving ? Math.Min(1f, entry.Stir + 0.12f) : Math.Max(0f, entry.Stir - 0.08f);
-                    Reused += Group(index);
+            _nextJob = 0;
+            _relit = 0;
+            int benches = Turned >= Worth ? Math.Min(Benches, Environment.ProcessorCount) : 1;
+            if (benches > 1)
+            {
+                System.Threading.Tasks.Parallel.For(0, benches, _work ??= Work);
+            }
+            else
+            {
+                Work(0);
+            }
+
+            Relit = _relit;
+
+            // Near to far: what is wholly behind the forms before it is not drawn.
+            Array.Clear(_covered, 0, _covered.Length);
+            for (int k = n - 1; k >= 0; k--)
+            {
+                int index = _order[k];
+                if (index < 0 || _formOf[index] is not { } form)
+                {
+                    continue;
                 }
 
-                _settling |= entry.Stir > 0f;
-                Neighbours(index);
-                if (!held || moved || entry.Near != _near.Key)
+                _settling |= form.Stir > 0f;
+                if (Behind(index))
                 {
-                    VolumeFormDrawer.Light(entry, _near);
-                    Relit += held ? 1 : 0;
+                    _formOf[index] = null;
+                    Hidden++;
+                }
+                else if (_items[_nodes[index].Item].Alpha >= 0.99f)
+                {
+                    Cover(form);
+                }
+            }
+        }
+
+        /// <summary>One worker: takes the next form until none is left.</summary>
+        private void Work(int worker)
+        {
+            Bench bench = _benches[worker] ??= new Bench();
+            int job;
+            while ((job = System.Threading.Interlocked.Increment(ref _nextJob) - 1) < _jobCount)
+            {
+                Ready(_jobs[job], bench);
+            }
+        }
+
+        private void Ready(int index, Bench bench)
+        {
+            ref Node node = ref _nodes[index];
+            VolumeItem item = _items[node.Item];
+            VolumeFormEntry entry = _formOf[index]!;
+            bool held = entry.Valid, moved = false;
+            if (!held)
+            {
+                bench.Drawer.Build(entry, node.Model!, item.X, item.Y, item.Z, node);
+                entry.Stir = entry.Fresh || !item.Moving ? 0f : Math.Min(1f, entry.Stir + 0.12f);
+            }
+            else
+            {
+                // A hair's tremble of a thing at rest is no move.
+                moved = Math.Abs(entry.Cx - item.X) + Math.Abs(entry.Cy - item.Y) + Math.Abs(entry.Cz - item.Z) > 8e-4f;
+                if (moved)
+                {
+                    (entry.Cx, entry.Cy, entry.Cz) = (item.X, item.Y, item.Z);
                 }
 
-                _formOf[index] = entry;
-                if (item.Alpha >= 0.99f)
+                entry.Stir = moved && item.Moving ? Math.Min(1f, entry.Stir + 0.12f) : Math.Max(0f, entry.Stir - 0.08f);
+            }
+
+            Neighbours(index, bench.Near);
+            if (!held || moved || entry.Near != bench.Near.Key)
+            {
+                VolumeFormDrawer.Light(entry, bench.Near);
+                if (held)
                 {
-                    Cover(entry);
+                    System.Threading.Interlocked.Increment(ref _relit);
                 }
             }
         }
 
         /// <summary>The solids near enough to a form's item to keep light from it: other items' and the table's.</summary>
-        private void Neighbours(int index)
+        private void Neighbours(int index, VolumeOcclusion near)
         {
-            _near.Clear();
+            near.Clear();
             int item = _nodes[index].Item, at = item * 6;
             const float C = VolumeOcclusion.Contact;
             const float Reach = VolumeOcclusion.Cast;
 
             // The light comes from the upper left and the front: shadows are cast from there.
             float x0 = _itemBounds[at] - (Reach * 0.5f), x1 = _itemBounds[at + 1] + C, y0 = _itemBounds[at + 2] - C, y1 = _itemBounds[at + 3] + Reach, z0 = _itemBounds[at + 4] - (Reach * 0.6f), z1 = _itemBounds[at + 5] + C;
+            float bx0 = _itemBounds[at] - C, bx1 = _itemBounds[at + 1] + C, by0 = _itemBounds[at + 2] - C, by1 = _itemBounds[at + 3] + C, bz0 = _itemBounds[at + 4] - C, bz1 = _itemBounds[at + 5] + C;
+            float low = float.MaxValue;
+            for (int i = index; i < index + Group(index); i++)
+            {
+                _nodes[i].Extent(SlingshotPhysicsVolume.LightX, SlingshotPhysicsVolume.LightY, SlingshotPhysicsVolume.LightZ, out float l, out _);
+                low = Math.Min(low, l);
+            }
+
             for (int i = 0; i < NodeCount; i++)
             {
                 ref Node node = ref _nodes[i];
@@ -1357,7 +1438,17 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                _near.Add(node);
+                bool meets = node.X1 > bx0 && node.X0 < bx1 && node.Y1 > by0 && node.Y0 < by1 && node.Z1 > bz0 && node.Z0 < bz1, throws = false;
+                if (node.Item >= 0)
+                {
+                    node.Extent(SlingshotPhysicsVolume.LightX, SlingshotPhysicsVolume.LightY, SlingshotPhysicsVolume.LightZ, out _, out float light);
+                    throws = light > low + 0.1f;
+                }
+
+                if (meets || throws)
+                {
+                    near.Add(node, meets, throws);
+                }
             }
         }
 

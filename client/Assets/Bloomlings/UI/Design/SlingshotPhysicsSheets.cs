@@ -225,7 +225,14 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>A colour as a picture keeps it: brighter by the exposure, its lights rolled off softly toward white.</summary>
-        public static Rgba Expose(Rgba c) => new Rgba(SlingshotPhysicsMatcaps.B8(Exposed(c.R / 255f)), SlingshotPhysicsMatcaps.B8(Exposed(c.G / 255f)), SlingshotPhysicsMatcaps.B8(Exposed(c.B / 255f)), c.A);
+        public static Rgba Expose(Rgba c)
+        {
+            float gain = Gain(Math.Max(c.R, Math.Max(c.G, c.B)) / 255f);
+            return new Rgba(SlingshotPhysicsMatcaps.B8(c.R / 255f * gain), SlingshotPhysicsMatcaps.B8(c.G / 255f * gain), SlingshotPhysicsMatcaps.B8(c.B / 255f * gain), c.A);
+        }
+
+        /// <summary>The gain of a colour whose strongest channel is <paramref name="most"/>: all three take it, so a light orange never turns yellow.</summary>
+        private static float Gain(float most) => most < 1e-4f ? Exposure : Exposed(most) / most;
 
         private static float Exposed(float c)
         {
@@ -239,9 +246,10 @@ namespace Bloomlings.Client.UI.Design
             for (int i = 0; i < _r.Length; i++)
             {
                 bool plain = i % _w < VolumeSheet.PlainSize && i / _w < VolumeSheet.PlainSize;
-                bytes[i * 4] = plain ? (byte)255 : SlingshotPhysicsMatcaps.B8(Exposed(_r[i]));
-                bytes[(i * 4) + 1] = plain ? (byte)255 : SlingshotPhysicsMatcaps.B8(Exposed(_g[i]));
-                bytes[(i * 4) + 2] = plain ? (byte)255 : SlingshotPhysicsMatcaps.B8(Exposed(_b[i]));
+                float gain = Gain(Math.Max(_r[i], Math.Max(_g[i], _b[i])));
+                bytes[i * 4] = plain ? (byte)255 : SlingshotPhysicsMatcaps.B8(_r[i] * gain);
+                bytes[(i * 4) + 1] = plain ? (byte)255 : SlingshotPhysicsMatcaps.B8(_g[i] * gain);
+                bytes[(i * 4) + 2] = plain ? (byte)255 : SlingshotPhysicsMatcaps.B8(_b[i] * gain);
                 bytes[(i * 4) + 3] = plain ? (byte)255 : SlingshotPhysicsMatcaps.B8(_a[i]);
             }
 
@@ -437,7 +445,7 @@ namespace Bloomlings.Client.UI.Design
                 px.Light((fine * 0.07f) + (line * 0.022f));
                 float dust = Smooth(0.1f, 0.62f, Noise.Fbm(px.Dx * 3.2f, px.Dy * 6f, px.Dz * 3.2f, seed + 11, 4) + (0.55f * Smooth(0.45f, 1f, px.T)) - 0.12f);
                 px.Mix(chalk, dust * 0.5f * bloom);
-                Pores(ref px, seed + 13, 30f, 0.24f, 0.3f);
+                Pores(ref px, seed + 13, 30f, 0.07f, 0.26f);
             });
         }
 
@@ -579,7 +587,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 px.Set(color);
                 px.A = 1f;
-                px.Light(0.05f * Noise.Fbm(px.X * 4f, px.Y * 4f, 1f, seed, 3));
+                px.Light((0.09f * Noise.Fbm(px.X * 4f, px.Y * 4f, 1f, seed, 3)) + (0.03f * Noise.Fbm(px.X * 60f, px.Y * 60f, 2f, seed + 1, 2)));
                 float scuff = Smooth(0.3f, 0.75f, Noise.Fbm(px.X * 6f, px.Y * 6f, 4f, seed + 3, 3)) * Smooth(-0.1f, 0.6f, Noise.Value(px.X * 50f, px.Y * 14f, 2f, seed + 5));
                 px.Light(0.16f * scuff * scuffs);
                 if (seam)
@@ -635,7 +643,7 @@ namespace Bloomlings.Client.UI.Design
             px.Light(fine * 0.1f);
             if (veins > 0f)
             {
-                float v = Math.Abs(Noise.Fbm((x * 1.3f) + 4f, (y * 2.1f) + (0.5f * x), z * 1.3f, seed + 11, 3));
+                float v = Math.Abs(Noise.Fbm((x * 0.8f) + 4f, (y * 1.5f) + (0.5f * x), z * 0.8f, seed + 11, 3));
                 px.Light(veins * 0.42f * Smooth(0.035f, 0.004f, v) * Smooth(-0.2f, 0.35f, cloud + (0.4f * fine)));
             }
 
@@ -704,20 +712,29 @@ namespace Bloomlings.Client.UI.Design
 
         private static void MossTexel(ref Texel px, float x, float y, float z, Rgba color, int seed, float cover, float thick)
         {
-            // Cushions, and tufts on them: how far a tuft's tip leans to the light says how bright it is.
-            float cushion = Noise.Fbm(x * 5f, y * 5f, z * 5f, seed, 3);
-            Noise.Cells(x * 22f, y * 22f, z * 22f, seed + 3, out float near, out float next, out float id);
-            Noise.Cells((x * 22f) + 0.16f, (y * 22f) + 0.2f, z * 22f, seed + 3, out float toward, out _, out _);
-            float relief = near - toward, gap = Smooth(0.16f, 0.02f, next - near);
-            Rgba deep = SlingshotPhysicsMatcaps.Tone(color, 0.55f, 0.1f, 12f), bright = SlingshotPhysicsMatcaps.Tone(color, 1.28f, -0.08f, -14f);
+            // A height of cushions, clumps and short blades leaning this way and that, lit from the upper left: what rises toward
+            // the light is bright, what falls from it dark, the hollows deep.
+            float cushion = Noise.Fbm(x * 4.5f, y * 4.5f, z * 4.5f, seed, 3), here = Height(x, y, z), toward = Height(x - 0.012f, y - 0.018f, z);
+            float relief = here - toward;
+            Rgba deep = SlingshotPhysicsMatcaps.Tone(color, 0.5f, 0.1f, 14f), bright = SlingshotPhysicsMatcaps.Tone(color, 1.3f, -0.06f, -16f);
             var moss = new Texel();
             moss.Set(color);
-            moss.Mix(bright, Smooth(-0.1f, 0.6f, cushion) * 0.5f);
-            moss.Mix(deep, Smooth(0f, 0.6f, -cushion) * 0.45f);
-            moss.Light(relief * -1.5f);
-            moss.Mix(deep, gap * 0.6f);
-            moss.Mix(bright, id > 0.74f ? Smooth(0.22f, 0.08f, near) * 0.7f : 0f);
+            moss.Mix(bright, Smooth(-0.1f, 0.6f, cushion) * 0.4f);
+            moss.Mix(deep, Smooth(0f, 0.6f, -cushion) * 0.4f);
+            moss.Mix(deep, Smooth(0.05f, 0.5f, -here) * 0.6f);
+            moss.Mix(bright, Smooth(0.06f, 0.42f, relief) * 0.8f);
+            moss.Mix(deep, Smooth(0.06f, 0.5f, -relief) * 0.55f);
             moss.Light(-0.22f * Smooth(0.16f, 0f, thick));
+
+            float Height(float hx, float hy, float hz)
+            {
+                // Blades standing, leaning left and leaning right, in patches of each.
+                float patch = Noise.Value(hx * 7f, hy * 7f, hz * 7f, seed + 61);
+                float up = Noise.Value(hx * 60f, hy * 24f, hz * 44f, seed + 5), left = Noise.Value((hx + (0.8f * hy)) * 48f, (hy - (0.8f * hx)) * 19f, hz * 44f, seed + 6), right = Noise.Value((hx - (0.8f * hy)) * 48f, (hy + (0.8f * hx)) * 19f, hz * 44f, seed + 8);
+                float blade = patch > 0f ? up + ((left - up) * Smooth(0.05f, 0.3f, patch)) : up + ((right - up) * Smooth(0.05f, 0.3f, -patch));
+                return (0.42f * Noise.Fbm(hx * 13f, hy * 13f, hz * 13f, seed + 7, 2)) + (0.5f * blade) + (0.2f * Noise.Value(hx * 90f, hy * 60f, hz * 90f, seed + 9));
+            }
+
             px.R += (moss.R - px.R) * cover;
             px.G += (moss.G - px.G) * cover;
             px.B += (moss.B - px.B) * cover;
@@ -729,7 +746,7 @@ namespace Bloomlings.Client.UI.Design
         /// Yarn wound into a ball (its region a ball's): windings in several directions laid over one another, each a band of
         /// strands with a twist in them, dark where one band dives under the next.
         /// </summary>
-        public void Wool(VolumeRegion region, Rgba color, int seed, int windings = 9, float strands = 26f)
+        public void Wool(VolumeRegion region, Rgba color, int seed, int windings = 10, float strands = 15f)
         {
             var axis = new (float X, float Y, float Z, float Offset, float Half, float Tone)[windings];
             for (int i = 0; i < windings; i++)
@@ -766,10 +783,10 @@ namespace Bloomlings.Client.UI.Design
                 float strand = (across * strands) + (0.25f * Noise.Value(px.Dx * 5f, px.Dy * 5f, px.Dz * 5f, seed + top)), f = strand - MathF.Floor(strand);
                 float round = MathF.Sin(f * MathF.PI), twist = MathF.Sin(((around * 30f) + (f * 5f)) * 2f);
                 px.Light(tone + (0.05f * Noise.Fbm(px.Dx * 4f, px.Dy * 4f, px.Dz * 4f, seed + 77, 2)));
-                px.Mix(deep, 0.62f * Smooth(0.5f, 0.02f, round));
-                px.Light(0.17f * Smooth(0.6f, 1f, round) * (0.75f + (0.45f * twist)));
+                px.Mix(deep, 0.7f * Smooth(0.5f, 0.02f, round));
+                px.Light(0.2f * Smooth(0.6f, 1f, round) * (0.75f + (0.45f * twist)));
                 px.Light(-0.09f * Smooth(0.2f, -0.9f, twist) * round);
-                px.Mix(deep, 0.5f * (1f - shadow));
+                px.Mix(deep, 0.66f * (1f - shadow));
                 px.Light(0.1f * Smooth(0.05f, 0.012f, edge));
             });
         }
@@ -823,7 +840,7 @@ namespace Bloomlings.Client.UI.Design
                 float ripe = 0.86f + (0.34f * blush) + (0.42f * streak) + (0.24f * fine) - (0.95f * pole);
                 px.Set(yellow);
                 px.A = 1f;
-                px.Mix(red, Smooth(0.2f, 0.78f, ripe));
+                px.Mix(red, Smooth(0.05f, 0.95f, ripe));
                 px.Mix(SlingshotPhysicsMatcaps.Tone(red, 0.74f, 0.06f, -4f), 0.5f * Smooth(0.95f, 1.35f, ripe));
                 px.Mix(green, px.Dy > 0f ? Smooth(0.34f, 0.08f, flat) * 0.8f : Smooth(0.2f, 0.05f, flat) * 0.7f);
                 Noise.Cells(px.Dx * 9f, px.Dy * 9f, px.Dz * 9f, seed + 9, out float near, out _, out float id);
@@ -892,7 +909,7 @@ namespace Bloomlings.Client.UI.Design
                     honey.Set(color);
                     honey.Mix(glow, 0.7f * Smooth(0.03f, 0.004f, d));
                     honey.Mix(deep, 0.45f * Smooth(0.02f, 0.07f, d));
-                    honey.Light(0.75f * highlight);
+                    honey.Light(0.55f * highlight);
                     px.R += (honey.R - px.R) * cover;
                     px.G += (honey.G - px.G) * cover;
                     px.B += (honey.B - px.B) * cover;
@@ -911,11 +928,17 @@ namespace Bloomlings.Client.UI.Design
         {
             px.Set(color);
             px.A = 1f;
-            Noise.Cells(px.X * 19f, px.Y * 19f, 2f, seed, out float near, out float next, out float id);
-            Noise.Cells((px.X * 19f) + 0.2f, (px.Y * 19f) + 0.24f, 2f, seed, out float toward, out _, out _);
-            px.Light(((toward - near) * 1.1f) + ((id - 0.5f) * 0.24f));
-            px.Light(-0.4f * Smooth(0.14f, 0f, next - near));
-            px.Mix(C.StoneFace, id > 0.93f ? 0.7f : 0f);
+            // Round crumbs of three sizes, each lit on its upper left, over dark earth.
+            for (int k = 0; k < 3; k++)
+            {
+                float size = k == 0 ? 11f : k == 1 ? 19f : 31f;
+                Noise.Cells(px.X * size, px.Y * size, k * 3f, seed + k, out float near, out _, out float id);
+                Noise.Cells((px.X * size) + 0.17f, (px.Y * size) + 0.22f, k * 3f, seed + k, out float toward, out _, out _);
+                float r = 0.24f + (0.2f * id), crumb = Smooth(r, r - 0.12f, near);
+                px.Light(-0.3f * Smooth(r + 0.16f, r, near) * (1f - crumb));
+                px.Light(crumb * (((toward - near) * 0.9f) + (0.16f * id)));
+                px.Mix(C.StoneFace, k == 2 && id > 0.86f ? crumb * 0.75f : 0f);
+            }
         });
 
         /// <summary>A leaf's blade, its stem at the region's bottom: a pale midrib and side veins, its edge deeper.</summary>
@@ -1054,20 +1077,37 @@ namespace Bloomlings.Client.UI.Design
             px.Light(strength * Smooth(rough, rough * 0.35f, d));
         }
 
-        /// <summary>Little pits: about <paramref name="density"/> places a cell for one, <paramref name="share"/> of them taken, dark with a lit far lip.</summary>
+        /// <summary>
+        /// Little pits: about <paramref name="density"/> places a cell for one, <paramref name="share"/> of them taken: an uneven
+        /// hollow, its wall toward the light in the shade, its far wall and lip lit.
+        /// </summary>
         private static void Pores(ref Texel px, int seed, float density, float share, float strength)
         {
-            float x = px.X * density, y = px.Y * density;
-            Noise.Cells(x, y, 0.5f, seed, out float near, out _, out float id);
+            float x = px.X * density, y = px.Y * density, best = 9f, dx = 0f, dy = 0f, id = 1f;
+            int x0 = (int)MathF.Floor(x), y0 = (int)MathF.Floor(y);
+            for (int j = -1; j <= 1; j++)
+            {
+                for (int i = -1; i <= 1; i++)
+                {
+                    int cell = ((x0 + i) * 7919) + ((y0 + j) * 104729);
+                    float cx = x0 + i + 0.2f + (0.6f * VolumeModelBuilder.Rand(seed, cell)), cy = y0 + j + 0.2f + (0.6f * VolumeModelBuilder.Rand(seed + 1, cell)), d = ((x - cx) * (x - cx)) + ((y - cy) * (y - cy));
+                    if (d < best)
+                    {
+                        (best, dx, dy, id) = (d, x - cx, y - cy, VolumeModelBuilder.Rand(seed + 2, cell));
+                    }
+                }
+            }
+
             if (id > share)
             {
                 return;
             }
 
-            float r = 0.16f + (0.5f * id);
-            Noise.Cells(x - 0.12f, y - 0.14f, 0.5f, seed, out float lip, out _, out _);
-            px.Light(strength * 0.6f * Smooth(r, r - 0.08f, lip) * Smooth(r - 0.06f, r, near));
-            px.Light(-strength * Smooth(r, r - 0.12f, near));
+            float r = 0.15f + (0.26f * id / share), around = MathF.Atan2(dy, dx);
+            r *= 1f + (0.22f * MathF.Sin((around * 2f) + (id * 40f))) + (0.12f * MathF.Sin((around * 3f) - (id * 70f)));
+            float t = MathF.Sqrt(best) / r, lit = ((dx * 0.56f) + (dy * 0.83f)) / Math.Max(1e-4f, MathF.Sqrt(best));
+            px.Light(-strength * (0.62f - (0.5f * lit * Smooth(0.2f, 0.9f, t))) * Smooth(1.08f, 0.8f, t));
+            px.Light(strength * 0.7f * Math.Max(0f, lit) * Smooth(0.92f, 1.06f, t) * Smooth(1.5f, 1.12f, t));
         }
 
         private static void Scratches(ref Texel px, int seed, float strength)
@@ -1077,7 +1117,7 @@ namespace Bloomlings.Client.UI.Design
                 float a = 0.5f + (i * 1.1f) + VolumeModelBuilder.Rand(seed, i), c = MathF.Cos(a), s = MathF.Sin(a);
                 float u = (px.X * c) + (px.Y * s), v = (-px.X * s) + (px.Y * c);
                 float line = Math.Abs(Noise.Value(u * 1.4f, v * 42f, i * 5f, seed + i)), broken = Smooth(0.3f, 0.7f, Noise.Value(u * 4f, v * 9f, i * 3f, seed + 9 + i));
-                px.Light(strength * Smooth(0.03f, 0.005f, line) * broken);
+                px.Light(strength * Smooth(0.07f, 0.01f, line) * broken);
             }
         }
 

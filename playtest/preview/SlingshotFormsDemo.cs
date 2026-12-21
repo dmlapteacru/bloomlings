@@ -69,7 +69,7 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>Fresh sawn pine: the wood tokens' honey, a little more orange.</summary>
-        private static readonly Rgba Pine = C.WoodLight.Mix(C.ButtonOrange, 0.3f);
+        private static readonly Rgba Pine = C.WoodMid.Mix(C.ButtonOrange, 0.34f).Lighten(0.12f);
 
         // ---- Shapes ----
 
@@ -214,8 +214,8 @@ namespace Bloomlings.Playtest.Preview
             var rubber = VolumePaint.Of(VolumeFamily.Satin, BootSkin);
             m.Loft(new[]
             {
-                new LoftSection(0.4f, -0.318f, 0f, 0.05f, 0.05f, 2f), new LoftSection(0.386f, -0.312f, 0f, 0.118f, 0.098f, 2.1f), new LoftSection(0.34f, -0.3f, 0f, 0.168f, 0.14f, 2.3f), new LoftSection(0.25f, -0.284f, 0f, 0.196f, 0.17f, 2.5f),
-                new LoftSection(0.12f, -0.262f, 0f, 0.192f, 0.19f, 2.6f), new LoftSection(-0.01f, -0.222f, 0f, 0.18f, 0.222f, 2.6f), new LoftSection(-0.115f, -0.13f, 0f, 0.176f, 0.236f, 2.5f),
+                new LoftSection(0.33f, -0.306f, 0f, 0.158f, 0.13f, 2.2f), new LoftSection(0.26f, -0.294f, 0f, 0.186f, 0.158f, 2.4f),
+                new LoftSection(0.13f, -0.266f, 0f, 0.194f, 0.186f, 2.6f), new LoftSection(-0.01f, -0.222f, 0f, 0.18f, 0.222f, 2.6f), new LoftSection(-0.115f, -0.13f, 0f, 0.176f, 0.236f, 2.5f),
                 new LoftSection(-0.174f, 0.01f, 0f, 0.176f, 0.2f, 2.4f), new LoftSection(-0.186f, 0.17f, 0f, 0.18f, 0.192f, 2.4f), new LoftSection(-0.186f, 0.34f, 0f, 0.19f, 0.208f, 2.4f), new LoftSection(-0.186f, 0.488f, 0f, 0.196f, 0.216f, 2.4f),
             }, rubber, LoftEnd.Round, LoftEnd.Open, 20, steps: 2, wall: 0.028f, depth: 0.16f, insidePaint: VolumePaint.Of(VolumeFamily.Matte, BootLining), fillPaint: new VolumePaint(VolumeFamily.Matte, C.WoodDark.Darken(0.3f)));
 

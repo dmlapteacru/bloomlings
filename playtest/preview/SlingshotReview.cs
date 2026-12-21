@@ -66,7 +66,7 @@ namespace Bloomlings.Playtest.Preview
                         SlingshotPhysicsVolumeArt.Paint(p, r.Build(), new VolumeViewport(x + (wide / 2f), y + ((heights[k] - label) / 2f), cell));
                         if (cell == large)
                         {
-                            p.Text(kinds[k] + ", " + name, x + (wide / 2f), y + heights[k] - (label * 0.6f), DesignTokens.Type.Caption, C.InkBrownSoft, wide * 0.5f);
+                            p.Text(kinds[k] + ", " + name, x + (wide / 2f), y + heights[k] - (label * 0.6f), DesignTokens.Type.Caption, C.InkBrownSoft, wide * 0.36f);
                         }
 
                         x += wide;
@@ -74,11 +74,34 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 y += heights[k];
+                Tell(r, look ?? SlingshotPhysicsVolumeArt.Look, kinds[k]);
             }
 
             File.WriteAllBytes(output, p.Png());
             Console.WriteLine(output);
             return 0;
+        }
+
+        /// <summary>A form's numbers, for its artist: how much there is of it, whether it is closed, and how far it reaches past its colliders' box.</summary>
+        private static void Tell(VolumeRenderer renderer, IVolumeLook look, PhysicsItemKind kind)
+        {
+            var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.Identity, Span(kind));
+            if (VolumeForms.Of(look, item) is not { } m)
+            {
+                return;
+            }
+
+            (float w, float h, float d) = PhysicsVolumes.Size(kind, Span(kind));
+            float px = 0f, py = 0f, pz = 0f;
+            for (int i = 0; i < m.VertexCount; i++)
+            {
+                (float x, float y, float z) = m.Vertex(i);
+                px = Math.Max(px, Math.Abs(x) - (w / 2f));
+                py = Math.Max(py, Math.Abs(y) - (h / 2f));
+                pz = Math.Max(pz, Math.Abs(z) - (d / 2f));
+            }
+
+            Console.WriteLine($"{kind}: {m.VertexCount} vertices, {m.TriangleCount} triangles, {m.Parts} pieces, {m.OpenEdges} open edges, sheet {m.Sheet.Width} x {m.Sheet.Height}, past its box by {px:0.000}, {py:0.000}, {pz:0.000} cells");
         }
 
         private static float Span(PhysicsItemKind kind) => PhysicsVolumes.Spans(kind) ? 1.4f : 0f;
@@ -92,6 +115,7 @@ namespace Bloomlings.Playtest.Preview
                 PhysicsItemKind.Jar, PhysicsItemKind.Cup, PhysicsItemKind.Boot, PhysicsItemKind.WateringCan, PhysicsItemKind.Crate, PhysicsItemKind.HoneyPot, PhysicsItemKind.Birdhouse, PhysicsItemKind.Plate, PhysicsItemKind.Brick,
             };
             Lineup(output, kinds, look);
+            Materials(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(output))!, Path.GetFileNameWithoutExtension(output) + "-materials.png"));
             string scene = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(output))!, Path.GetFileNameWithoutExtension(output) + "-table.png");
             using var p = new SkiaPainter(2100, 1560, new Insets(0, 0));
             p.BeginFrame();
@@ -171,6 +195,61 @@ namespace Bloomlings.Playtest.Preview
             File.WriteAllBytes(output, data.ToArray());
             Console.WriteLine(output);
             return 0;
+        }
+
+        /// <summary>Every whole material of the sheets' painter as a swatch (1 × 0.6 cells, twice the size it is kept at), for choosing one.</summary>
+        private static void Materials(string output)
+        {
+            var layout = new SheetLayout(860);
+            var paints = new (string Name, Action<SheetPainter, VolumeRegion> Paint, bool Ball)[]
+            {
+                ("Wood", (s, r) => s.Wood(r, C.WoodMid.Mix(C.ButtonOrange, 0.34f).Lighten(0.12f), 3), false),
+                ("Wood, dark", (s, r) => s.Wood(r, C.WoodDarkTop, 8, 0.6f), false),
+                ("EndGrain", (s, r) => s.EndGrain(r, C.WoodMid.Mix(C.ButtonOrange, 0.34f).Lighten(0.12f), 5), false),
+                ("Clay", (s, r) => s.Clay(r, C.ButtonOrange.Mix(C.BadgeHard, 0.4f), 3), false),
+                ("Porcelain + Bands", (s, r) => { s.Porcelain(r, Rgba.White.Mix(C.CreamTop, 0.2f), 3); s.Bands(r, 5, (0.1f, 0.2f, C.LotusFill), (0.25f, 0.28f, C.MedalGold), (0.85f, 1f, C.ButtonBlue)); }, false),
+                ("Tin", (s, r) => s.Tin(r, C.MedalSilver, 3), false),
+                ("Tin, spangled", (s, r) => s.Tin(r, C.MedalSilver, 3, 1f), false),
+                ("Enamel", (s, r) => s.Enamel(r, C.ButtonBlue, 3), false),
+                ("Rubber, seam", (s, r) => s.Rubber(r, C.MedalGold, 3, 1f, true), false),
+                ("Masonry", (s, r) => s.Masonry(r, C.StoneFace, 3), false),
+                ("Masonry + MossFringe", (s, r) => { s.Masonry(r, C.StoneFace, 5); s.MossFringe(r, C.StoneMoss, 3, 0.18f); }, false),
+                ("Moss", (s, r) => s.Moss(r, C.StoneMoss, 3), false),
+                ("Brick", (s, r) => s.Brick(r, C.BadgeHard.Mix(C.WoodDark, 0.35f), 3), false),
+                ("Cloth", (s, r) => s.Cloth(r, Rgba.White, C.BadgeHard, 3), false),
+                ("Rope", (s, r) => s.Rope(r.Part(0f, 0.4f, 1f, 0.55f), C.WoodLight, 3), false),
+                ("Jam", (s, r) => s.Jam(r, C.BadgeHard, 3, C.MedalGold), false),
+                ("Drips", (s, r) => { s.Clay(r, C.ButtonOrange.Mix(C.WoodDarkTop, 0.4f), 3, 0f); s.Drips(r, C.MedalGold.Mix(C.ButtonOrange, 0.5f), 3, 0.4f, 5); }, false),
+                ("Soil", (s, r) => s.Soil(r, C.WoodDark.Darken(0.35f), 3), false),
+                ("LeafBlade", (s, r) => s.LeafBlade(r.Part(0.3f, 0f, 0.7f, 1f), C.StoneMoss, 3), false),
+                ("Wood + Crack, Nail, Groove", (s, r) => { s.Wood(r, C.WoodMid.Mix(C.ButtonOrange, 0.34f).Lighten(0.12f), 9); s.Groove(r, 0f, 0.7f, 1f, 0.7f); s.Nail(r, 0.1f, 0.85f); s.Nail(r, 0.9f, 0.85f); s.Crack(r, 0.05f, 0.1f, 0.85f, 0.6f, 4); }, false),
+                ("Stone (ball)", (s, r) => s.Stone(r, C.TileStone, 3), true),
+                ("Stone + moss (ball)", (s, r) => s.Stone(r, C.TileStone, 3, 1f, 0.45f), true),
+                ("Apple (ball)", (s, r) => s.Apple(r, C.BadgeHard, C.MedalGold, C.StoneMoss.Lighten(0.2f), 3), true),
+                ("Wool (ball)", (s, r) => s.Wool(r, C.LotusFill, 3), true),
+            };
+            VolumeRegion[] regions = Array.ConvertAll(paints, _ => layout.Take(192, 116));
+            VolumeSheet sheet = layout.Sheet("review/materials", s =>
+            {
+                for (int i = 0; i < paints.Length; i++)
+                {
+                    paints[i].Paint(s, regions[i]);
+                }
+            });
+            using var p = new SkiaPainter(1720, 2 * (((paints.Length + 3) / 4 * 150) + 10), new Insets(0, 0));
+            p.BeginFrame();
+            p.FillRect(new Box(0f, 0f, p.Width, p.Height), C.CreamTop);
+            MeshTexture picture = MeshTexture.Made("sheet/review/materials", sheet.Width, sheet.Height, sheet.Pixels);
+            for (int i = 0; i < paints.Length; i++)
+            {
+                VolumeRegion r = regions[i];
+                float x = 24f + ((i % 4) * 424f), y = 16f + ((i / 4) * 300f), w = r.Width * 2f, h = r.Height * 2f, u0 = r.X / (float)sheet.Width, v0 = r.Y / (float)sheet.Height, u1 = (r.X + r.Width) / (float)sheet.Width, v1 = (r.Y + r.Height) / (float)sheet.Height;
+                p.Triangles(picture, new[] { x, y, x + w, y, x + w, y + h, x, y, x + w, y + h, x, y + h }, new[] { u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1 }, 0, 6, 1f);
+                p.Text(paints[i].Name, x + (w / 2f), y + h + 24f, DesignTokens.Type.Caption, C.InkBrown, w * 0.9f);
+            }
+
+            File.WriteAllBytes(output, p.Png());
+            Console.WriteLine(output);
         }
 
         private static IEnumerable<VolumeItem> Scene()
