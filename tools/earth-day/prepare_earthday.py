@@ -165,6 +165,25 @@ def main():
     if set(art) != used:
         raise SystemExit('Art and scene.json differ: %s' % sorted(set(art) ^ used))
 
+    # The owner's taller parks of 2026-12-21 (EarthDay_v6_Art.zip: the same park with sky added over it, "so their height is
+    # enough"): scene.json still describes the 887 x 1774 park, so the scene grows by the added sky and every layer moves down by it.
+    sizes = {Image.open(os.path.join(SRC, 'Art', name + '.png')).size for name in PARKS}
+    if len(sizes) != 1:
+        raise SystemExit('the parks differ in size: %s' % sorted(sizes))
+    park_w, park_h = sizes.pop()
+    if park_w != scene['width'] or park_h < scene['height']:
+        raise SystemExit('the parks are %d x %d, the scene %d x %d' % (park_w, park_h, scene['width'], scene['height']))
+    sky = park_h - scene['height']
+    for l in layers:
+        if stem_of(l['file']) in PARKS:
+            if (l['x'], l['y'], l['w'], l['h']) != (0, 0, scene['width'], scene['height']):
+                raise SystemExit('a park layer does not cover the scene: %s' % l['id'])
+            l['h'] = park_h
+        else:
+            l['y'] += sky
+    scene['height'] = park_h
+    print('the parks', park_w, 'x', park_h, ': the scene grows by', sky, 'of sky over it')
+
     # 1. The sprites and the soft shadows, each at most RESOLUTION times its biggest box.
     for name in art:
         if name in PARKS:
@@ -281,6 +300,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The scene's size in its own pixels, scaled as a whole on the page.</summary>
         public const float Width = %(width)sf, Height = %(height)sf;
 
+        /// <summary>The sky the owner's taller parks add over the park of his scene.json (every layer moved down by it); his sketch covers the scene under it.</summary>
+        public const float Sky = %(sky)sf;
+
         /// <summary>The last step, the lotus in flower (the start, the littered park, is step 0).</summary>
         public const int LastStep = %(last)d;
 
@@ -316,7 +338,7 @@ namespace Bloomlings.Client.UI.Design
         public const float WaterSeconds = %(water_seconds)s;
     }
 }
-''' % {'width': scene['width'], 'height': scene['height'], 'last': len(scene['steps']),
+''' % {'width': scene['width'], 'height': scene['height'], 'sky': sky, 'last': len(scene['steps']),
        'frames': len(raw), 'fps': cs_float(finale_fps), 'cleanup': ', '.join(cs_string(c) for c in scene['cleanup']),
        'step_ms': ', '.join(str(int(st['durationMs'])) for st in sorted(scene['steps'], key=lambda st: st['step'])),
        'rows': '\n'.join(rows), 'water_layer': WATER_LAYER, 'nw': cs_float(water['picture'][0]), 'nh': cs_float(water['picture'][1]),

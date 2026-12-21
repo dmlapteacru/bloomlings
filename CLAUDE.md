@@ -961,7 +961,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   chests, the grand chest 500 coins and two of each booster, no avatars). The player collects and spends shovels (the owner's
   `Decor/earthday-shovel.png`): five to start, a win's tokens (`MiniGameToken.EarthShovel`, flying into the bubble), ten on a
   tap on none (the prototype's test). The scene is the kit's `EarthDayScene` (written by `tools/earth-day/prepare_earthday.py`
-  from his scene.json, never by hand: 887 × 1774, the morning, day and sunset parks, the objects and their shadows in z order,
+  from his scene.json, never by hand: 887 × 2260 since his taller parks of 2026-12-21 (EarthDayArt v6: the same park with 486 of
+  sky added over it, every layer of scene.json moved down by it, `EarthDayScene.Sky`; his sketch keeps the park's 887 × 1774 under it), the morning, day and sunset parks, the objects and their shadows in z order,
   each step's `durationMs`) drawn by his Preview.html (`EarthDayLook`): step 1 is the cleanup, since the owner's word and his broom
   and bin of 2026-12-21 («слишком много тапать, лучше тапнуть 2-3 раза чтоб убрать все ... метла ... в мусорку») twelve pieces of
   litter in three piles by height (`EarthDayLook.Piles`), a tap on a piece (his ellipse of radii max(74, w × 0.72), max(66, h ×
@@ -979,17 +980,19 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   earthday-water-NNN.webp`), drawn over the wet pond's crop two neighbours cross-faded, asked for without holding the page.
   Since the owner's word of 2026-12-21 («шапка растянута ... поставить сплошной фон, убрать лого, наверху только прогресс и
   лопатки, инфо, лупу и крестик в футер ... ограничить до 3–4») the page is the kit's `EarthDayLook.Page` (`MakeoverEvent.Layout`):
-  a solid deep green header with only the bar and the shovels' plaque, a footer with (i), the magnifier, the time left and the red
-  close (`band`, `band_edge` and a soft shade on the scene, slot `ui.minigame.earthday.band`), no logo (`ShowsLogo`), the park as
+  a solid deep green header with only the bar and the shovels' plaque, a footer with the red round back at the left instead of the
+  red close (Butterfly Catch's `Decor/butterfly-back.png`, `MakeoverEvent.DrawClose`, slot `ui.minigame.earthday.back`; the owner's
+  next word of that day), the time left in the middle and (i) and the magnifier at the right (`band`, `band_edge` and a soft shade
+  on the scene, slot `ui.minigame.earthday.band`), no logo (`ShowsLogo`), the park as
   wide as the screen standing on the footer with at most 18 % of it (its sky) under the header (`MaxHidden`, else smaller with its
   sides mirrored), and at most three hands, the first pieces in the steps' order (`MaxHands`). The magnifier beside (i) (the owner's `Decor/earthday-zoom.png`) shows his sketch of the park done over the scene
   (`Decor/earthday-sketch.jpg`, cross-faded in 0.3 s, a caption on the dark pill; a tap or back closes it), shown by itself on
   the first entry once (the game's mark `flags=sketch_seen`, `MakeoverGame.Flags`, written only when set, so Rooftop's file is
   unchanged). The title's logo (Earth leaf green over Day sky blue) stays for the bubble's sheet but not the page; the bar green; the explainer lights the magnifier (its caption over the footer), the
   chests, the shovels and the hand. The last piece plays the framework's finale with his video (289 frames at 24 a second,
-  `playtest/herovideo/earthday-finale-NNN.webp`, since the owner's word of 2026-12-21 at its own 1080 × 1916, about 36 MB, drawn
-  across the screen's width whole over a copy of itself darkened by 84 %, `VideoFitsWidth`, `MakeoverFinaleLook.FitWidth`;
-  `playtest/audio/earthday-finale.m4a`) and the grand chest credited once
+  `playtest/herovideo/earthday-finale-NNN.webp`, since the owner's word of 2026-12-21 at its own 1080 × 1916, about 36 MB: it had
+  looked soft cut to 720 px and scaled 1.83 times; covering the screen, its sides cut, the owner's choice over the whole video with
+  black strips; `playtest/audio/earthday-finale.m4a`) and the grand chest credited once
   through `EventRewards`. Tokens `minigame.earthday.*`, slots `ui.minigame.earthday.*`; `EarthDayGameTests`, `EarthDayLookTests`;
   preview frames 780–799, `--earthday-motion`. Unity is not ported.
 - Butterfly Catch, a mini-game (the owner's Butterfly_Catch.zip of 2026-12-19, his demo V2 with its README, shapes.json and

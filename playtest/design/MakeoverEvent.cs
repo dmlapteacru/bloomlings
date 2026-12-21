@@ -201,18 +201,14 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public virtual MakeoverRegions Layout(Box screen, Box safe, float u) => MakeoverLook.Page(screen, safe, u, SceneWidth, SceneHeight);
 
+        /// <summary>The page's close in <paramref name="box"/> (the red round close; Earth Day's red back since 2026-12-21), a tap on it <paramref name="onTap"/> (none: drawn only).</summary>
+        public virtual void DrawClose(IPainter p, Box box, Action? onTap) => Kit.RoundButton(p, box.CenterX, box.CenterY, box.Width, "ui.close", onTap);
+
         /// <summary>At most this many hands at once (the first pieces that can be built, in the steps' order); all by default.</summary>
         public virtual int MaxHands => int.MaxValue;
 
         /// <summary>Whether the page shows the title as a logo in its header (Earth Day's does not since 2026-12-21).</summary>
         public virtual bool ShowsLogo => true;
-
-        /// <summary>
-        /// Whether the finale's video is drawn across the screen's width as it is, whole, over a strongly darkened copy of itself
-        /// (Earth Day's since the owner's word of 2026-12-21, "keep the original size, darken the header and the footer"), rather
-        /// than covering the screen.
-        /// </summary>
-        public virtual bool VideoFitsWidth => false;
 
         /// <summary>The cleanup items one tap on <paramref name="item"/> clears together (Earth Day's: its pile, swept into the bin); the item alone by default.</summary>
         public virtual IReadOnlyList<string> CleanupGroup(MakeoverSession s, string item) => new[] { item };

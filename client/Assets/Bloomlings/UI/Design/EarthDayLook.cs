@@ -71,20 +71,22 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The header's and the footer's sizes in reference units: the bar's gap under the safe area's top and the band's under the
-        /// bar, the footer's gap over its buttons and under them, and how much of the scene's top may hide under the header before the
-        /// scene is made smaller (its sky; on a short phone the rest is kept and the sides are mirrored).
+        /// bar, the footer's gap over its buttons and under them, and how much of the park under the added sky may hide under the
+        /// header before the scene is made smaller (its own sky; on a short phone the rest is kept and the sides are mirrored).
         /// </summary>
         public const float BandBarTop = 14f, BandUnder = 18f, FooterOver = 20f, FooterUnder = 18f, MaxHidden = 0.18f;
 
         /// <summary>
         /// Earth Day's page (the owner's word of 2026-12-21: "the picture is not tall enough, so the header is stretched; put a solid
         /// background there, remove the logo, keep only the progress and the shovels at the top, move info, the magnifier and the
-        /// close to the footer"): a solid header with the chests' bar and the shovels' plaque only, a solid footer with (i), the
-        /// magnifier, the time left and the red close, and between them the scene as wide as the screen standing on the footer, its
-        /// sky hidden under the header (at most <see cref="MaxHidden"/> of it, else the scene is made smaller and its sides mirrored).
-        /// No logo (an empty box under the header). The caption and the start over stand over the footer.
+        /// close to the footer"; then "instead of the cross, the red back; info and the magnifier to the right"): a solid header with
+        /// the chests' bar and the shovels' plaque only, a solid footer with the red back at the left, the time left in the middle and
+        /// (i) and the magnifier at the right, and between them the scene as wide as the screen standing on the footer, its
+        /// sky hidden under the header: the sky <paramref name="sky"/> the owner's taller parks of 2026-12-21 add, and at most
+        /// <see cref="MaxHidden"/> of the park under it (else the scene is made smaller and its sides mirrored). No logo (an empty box
+        /// under the header). The caption and the start over stand over the footer.
         /// </summary>
-        public static MakeoverRegions Page(Box screen, Box safe, float u, float sceneWidth, float sceneHeight)
+        public static MakeoverRegions Page(Box screen, Box safe, float u, float sceneWidth, float sceneHeight, float sky = 0f)
         {
             float side = MakeoverLook.BarSide * u;
             float barTop = safe.Top + (BandBarTop * u);
@@ -95,13 +97,15 @@ namespace Bloomlings.Client.UI.Design
 
             float button = MakeoverLook.ButtonSize * u, buttonTop = safe.Bottom - ((FooterUnder * u) + button);
             float edge = MakeoverLook.HeaderSide * u;
-            var info = new Box(safe.Left + edge, buttonTop, safe.Left + edge + button, buttonTop + button);
-            var close = new Box(safe.Right - edge - button, buttonTop, safe.Right - edge, buttonTop + button);
+            // The red back at the left; (i) and the magnifier at the right (the owner's word of 2026-12-21).
+            var close = new Box(safe.Left + edge, buttonTop, safe.Left + edge + button, buttonTop + button);
+            float infoLeft = safe.Right - edge - (2f * button) - edge;
+            var info = new Box(infoLeft, buttonTop, infoLeft + button, buttonTop + button);
             Box timer = Box.FromCenter(safe.CenterX, info.CenterY, MakeoverLook.TimerWidth * u, MakeoverLook.TimerHeight * u);
             var footer = new Box(screen.Left, buttonTop - (FooterOver * u), screen.Right, screen.Bottom);
 
             float room = Math.Max(1f, footer.Top - header.Bottom);
-            float scale = Math.Min(screen.Width / sceneWidth, room / (sceneHeight * (1f - MaxHidden)));
+            float scale = Math.Min(screen.Width / sceneWidth, room / ((sceneHeight - sky) * (1f - MaxHidden)));
             float sw = sceneWidth * scale, sh = sceneHeight * scale;
             var scene = new Box(screen.CenterX - (sw / 2f), footer.Top - sh, screen.CenterX + (sw / 2f), footer.Top);
 
@@ -219,7 +223,7 @@ namespace Bloomlings.Client.UI.Design
         // ---- The hands ---------------------------------------------------------------------------------------------------------
 
         /// <summary>Where the lawn's hand stands (step 3 has no object of its own, only the day's park): on the grass under the pond (scene pixels).</summary>
-        public static readonly (float X, float Y) LawnAnchor = (444f, 1420f);
+        public static readonly (float X, float Y) LawnAnchor = (444f, EarthDayScene.Sky + 1420f);
 
         /// <summary>A step's objects spread wider than this (scene pixels) count as a spread group (<see cref="Anchor"/>).</summary>
         public const float SpreadWide = 420f;
@@ -285,7 +289,7 @@ namespace Bloomlings.Client.UI.Design
         /// three taps for all of it; a broom sweeping, or the wind carrying it all into the bin"): its box in the scene (scene pixels),
         /// on the lawn at the path's right, standing on its foot; the litter drops into its mouth.
         /// </summary>
-        public static readonly Box BinBox = Box.FromCenter(775f, 1575f - (BinHeight / 2f), BinWidth, BinHeight);
+        public static readonly Box BinBox = Box.FromCenter(775f, EarthDayScene.Sky + 1575f - (BinHeight / 2f), BinWidth, BinHeight);
 
         /// <summary>The bin's size in the scene (its picture's 384 × 437).</summary>
         public const float BinWidth = 150f, BinHeight = 150f * 437f / 384f;
@@ -516,7 +520,7 @@ namespace Bloomlings.Client.UI.Design
             Layer(id) is MakeoverLayer l ? (l.X + (l.W / 2f), l.Y - HandOver) : ItemCentre(id);
 
         /// <summary>The point the cleanup's hand starts nearest to (scene pixels): the path in the park's middle, clear of the header.</summary>
-        public static readonly (float X, float Y) CleanupStart = (EarthDayScene.Width / 2f, EarthDayScene.Height * 0.68f);
+        public static readonly (float X, float Y) CleanupStart = (EarthDayScene.Width / 2f, EarthDayScene.Sky + ((EarthDayScene.Height - EarthDayScene.Sky) * 0.68f));
 
         /// <summary>
         /// Which of the <paramref name="remaining"/> litter the cleanup's hand points at: the one whose hand stands nearest
@@ -621,10 +625,11 @@ namespace Bloomlings.Client.UI.Design
         public static float SketchAlpha(float sinceOpen, float sinceClose) =>
             sinceClose >= 0f ? 1f - Clamp01(sinceClose / SketchSeconds) : Clamp01(sinceOpen / SketchSeconds);
 
-        /// <summary>The owner's sketch over the scene: his drawing is the scene's whole 887 × 1774, aligned with it.</summary>
-        public static Box SketchBox(MakeoverRegions r) => r.Scene;
+        /// <summary>The owner's sketch over the scene: his drawing is the park of his scene.json (887 × 1774), aligned with it under the sky his taller parks add.</summary>
+        public static Box SketchBox(MakeoverRegions r) =>
+            MakeoverLook.SceneBox(r, 0f, EarthDayScene.Sky, EarthDayScene.Width, EarthDayScene.Height - EarthDayScene.Sky);
 
-        /// <summary>The magnifier in the header: the info button's size, beside it towards the logo.</summary>
+        /// <summary>The magnifier: the info button's size, at its right (the footer's right corner).</summary>
         public static Box Magnifier(MakeoverRegions r)
         {
             float gap = MakeoverLook.HeaderSide * r.Unit;

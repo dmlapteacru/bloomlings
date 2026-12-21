@@ -150,11 +150,12 @@ namespace Bloomlings.Playtest.Preview
                 Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Caption, r.Plaque, EarthDayLook.Magnifier(r) }.All(b => b.Within(safe)), "the page's parts in the safe area");
                 p.Slots.Clear();
                 Run(app, p, 0.1f);
-                Expect(new[] { r.Info, r.Close, r.Timer, EarthDayLook.Magnifier(r) }.All(b => b.Top >= r.Footer.Top && b.Bottom <= r.Footer.Bottom), "(i), the magnifier, the time and close in the footer");
+                Expect(new[] { r.Info, r.Close, r.Timer, EarthDayLook.Magnifier(r) }.All(b => b.Top >= r.Footer.Top && b.Bottom <= r.Footer.Bottom), "the back, the time, (i) and the magnifier in the footer");
                 Expect(new[] { r.Bar, r.Plaque }.All(b => b.Bottom <= r.Header.Bottom), "only the bar and the shovels in the header");
-                Expect(EarthDayLook.Magnifier(r).Left > r.Info.Right && EarthDayLook.Magnifier(r).Right < r.Timer.Left && r.Timer.Right < r.Close.Left, "(i), the magnifier, the time and close in a row");
+                Expect(r.Close.Right < r.Timer.Left && r.Timer.Right < r.Info.Left && r.Info.Right < EarthDayLook.Magnifier(r).Left, "the red back, the time, (i) and the magnifier in a row");
+                Expect(p.Slots.Contains("ui.minigame.earthday.back") && !p.Slots.Contains("ui.close.round"), "the red back, no cross");
                 Expect(r.Scene.Top <= r.Header.Bottom && Math.Abs(r.Scene.Bottom - r.Footer.Top) < 1f, "the park on the footer, its top under the header");
-                Expect(r.Header.Bottom - r.Scene.Top <= r.Scene.Height * EarthDayLook.MaxHidden + 1f, "at most its sky hidden");
+                Expect(r.Header.Bottom - r.Scene.Top <= ((EarthDayScene.Sky + ((EarthDayScene.Height - EarthDayScene.Sky) * EarthDayLook.MaxHidden)) * r.Scale) + 1f, "at most the added sky and a little of the park hidden");
                 Expect(p.Slots.Contains("ui.minigame.earthday.band") && !p.Slots.Contains("ui.minigame.earthday.logo"), "the solid bands, no logo");
                 Expect(p.Slots.Contains("ui.minigame.earthday.bin"), "the bin on the lawn");
                 string morning = EarthDayScreen.Picture(OwnerPictures.EarthDayMorning);

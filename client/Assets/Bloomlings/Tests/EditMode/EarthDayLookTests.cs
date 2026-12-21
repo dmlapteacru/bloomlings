@@ -22,7 +22,7 @@ namespace Bloomlings.Client.Tests
             {
                 var screen = new Box(0f, 0f, w, h);
                 var safe = new Box(0f, top, w, h - bottom);
-                yield return (EarthDayLook.Page(screen, safe, DesignTokens.ScaleFor(w, h), EarthDayScene.Width, EarthDayScene.Height), screen, safe);
+                yield return (EarthDayLook.Page(screen, safe, DesignTokens.ScaleFor(w, h), EarthDayScene.Width, EarthDayScene.Height, EarthDayScene.Sky), screen, safe);
             }
         }
 
@@ -31,7 +31,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheScene_IsTheOwners_EveryStepBringingSomething()
         {
-            Assert.That(EarthDayScene.Width == 887f && EarthDayScene.Height == 1774f, Is.True, "the owner's 887 x 1774");
+            Assert.That(EarthDayScene.Width == 887f && EarthDayScene.Height == 2260f && EarthDayScene.Sky == 486f, Is.True, "the owner's 887 x 1774 park under the 486 of sky his parks of 2026-12-21 add");
             Assert.That(EarthDayScene.StepMs.Length, Is.EqualTo(EarthDayPlan.LastStep + 1), "a length for every step");
             Assert.That(EarthDayScene.Layers.Take(3).All(l => l.Group == EarthDayLook.ParkGroup), Is.True, "the park's three lights under everything");
             for (int step = 2; step <= EarthDayPlan.LastStep; step++)
@@ -213,7 +213,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void ASweptPiece_FliesInAnArcIntoTheBin_AfterItsStroke()
         {
-            const float x = 200f, y = 900f;
+            const float x = 200f, y = EarthDayScene.Sky + 900f;
             var before = EarthDayLook.Flight(2, EarthDayLook.FlightStart(2) - 0.01f, x, y)!.Value;
             Assert.That(before.X == x && before.Y == y && before.Scale == 1f && !before.Into, Is.True, "in place before its stroke");
             var mid = EarthDayLook.Flight(2, EarthDayLook.FlightStart(2) + (EarthDayLook.FlightSeconds / 2f), x, y)!.Value;
@@ -269,15 +269,15 @@ namespace Bloomlings.Client.Tests
                 Assert.That(r.Logo.Width, Is.EqualTo(0f), "no logo");
                 Assert.That(r.Scene.Bottom, Is.EqualTo(r.Footer.Top).Within(0.5f), "the park on the footer");
                 Assert.That(r.Scene.Top, Is.LessThanOrEqualTo(r.Header.Bottom + 0.5f), "no gap under the header");
-                Assert.That(r.Header.Bottom - r.Scene.Top, Is.LessThanOrEqualTo((r.Scene.Height * EarthDayLook.MaxHidden) + 1f), "at most its sky hidden");
+                Assert.That(r.Header.Bottom - r.Scene.Top, Is.LessThanOrEqualTo(((EarthDayScene.Sky + ((EarthDayScene.Height - EarthDayScene.Sky) * EarthDayLook.MaxHidden)) * r.Scale) + 1f), "at most the added sky and a little of the park hidden");
                 Assert.That(r.Scene.Width <= screen.Width + 0.5f && Math.Abs(r.Scene.CenterX - screen.CenterX) < 0.5f, Is.True);
                 Assert.That(r.Caption.Bottom <= r.Footer.Top && r.Again.Bottom <= r.Footer.Top, Is.True, "the caption over the footer");
             }
 
             (MakeoverRegions phone, Box s1, _) = Pages().First();
             Assert.That(phone.Scene.Width, Is.EqualTo(s1.Width).Within(0.5f), "a usual phone: the park as wide as the screen");
-            Box fitted = MakeoverFinaleLook.FitWidth(new Box(0f, 0f, 1080f, 2340f), 1080, 1916);
-            Assert.That(fitted.Width == 1080f && fitted.Height == 1916f && fitted.CenterY == 1170f, Is.True, "the video at its own size, whole");
+            Box video = MakeoverFinaleLook.Cover(new Box(0f, 0f, 1080f, 2340f), 1080, 1916);
+            Assert.That(video.Height == 2340f && video.Width > 1080f && video.CenterX == 540f, Is.True, "the video covering the screen, its sides cut (the owner's choice of 2026-12-21)");
         }
 
         [Test]
@@ -291,8 +291,8 @@ namespace Bloomlings.Client.Tests
             foreach ((MakeoverRegions r, Box screen, Box safe) in Pages())
             {
                 Box magnifier = EarthDayLook.Magnifier(r);
-                Assert.That(EarthDayLook.SketchBox(r), Is.EqualTo(r.Scene), "the sketch aligned with the scene");
-                Assert.That(magnifier.Width == r.Info.Width && magnifier.Left > r.Info.Right && magnifier.Right < r.Timer.Left, Is.True, "beside info, before the time");
+                Assert.That(EarthDayLook.SketchBox(r), Is.EqualTo(MakeoverLook.SceneBox(r, 0f, EarthDayScene.Sky, EarthDayScene.Width, EarthDayScene.Height - EarthDayScene.Sky)), "the sketch aligned with the park under the added sky");
+                Assert.That(magnifier.Width == r.Info.Width && magnifier.Left > r.Info.Right && r.Info.Left > r.Timer.Right && r.Close.Right < r.Timer.Left, Is.True, "the back at the left, (i) and the magnifier at the right");
                 Assert.That(magnifier.Within(safe), Is.True, "in the safe area");
                 Assert.That(EarthDayLook.SketchCaption(r).Within(safe), Is.True);
             }

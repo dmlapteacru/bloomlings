@@ -167,7 +167,7 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (!VideoReady(p, s))
             {
-                Frame(p, r, e, e.Still);
+                Cover(p, r, e.Still);
                 return;
             }
 
@@ -177,7 +177,7 @@ namespace Bloomlings.Playtest.Design
                 if (s.ShownFrame < 0)
                 {
                     s.Waiting(now);
-                    Frame(p, r, e, e.Still);
+                    Cover(p, r, e.Still);
                     Ahead(p, e, frame - 1);
                     return;
                 }
@@ -186,7 +186,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             s.Shown(frame, now);
-            Frame(p, r, e, e.FramePicture(frame));
+            Cover(p, r, e.FramePicture(frame));
             Ahead(p, e, frame);
         }
 
@@ -226,23 +226,6 @@ namespace Bloomlings.Playtest.Design
             {
                 draw();
             }
-        }
-
-        /// <summary>
-        /// A frame of the video (or the still) as the event shows it: covering the screen, or (<see cref="MakeoverEvent.VideoFitsWidth"/>)
-        /// across the screen's width as it is, whole and centred, over a strongly darkened copy of itself covering the screen (the
-        /// owner's word of 2026-12-21: "keep the original size, darken the header and the footer strongly").
-        /// </summary>
-        private static void Frame(IPainter p, MakeoverRegions r, MakeoverEvent e, string picture)
-        {
-            Cover(p, r, picture);
-            if (!e.VideoFitsWidth || !(p.SpriteSize(picture) is (int Width, int Height) size) || size.Width <= 0)
-            {
-                return;
-            }
-
-            p.FillRect(r.Screen, e.Colors.FinaleBlack.WithAlpha(MakeoverFinaleLook.BandDarken));
-            p.Sprite(picture, MakeoverFinaleLook.FitWidth(r.Screen, size.Width, size.Height));
         }
 
         /// <summary>A picture covering the screen about its middle (the video's frames, the still and its blur).</summary>
@@ -302,11 +285,11 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (s.Ended && VideoReady(p, s) && Ready(p, e.FramePicture(e.Video.Frames - 1)))
             {
-                Frame(p, r, e, e.FramePicture(e.Video.Frames - 1));
+                Cover(p, r, e.FramePicture(e.Video.Frames - 1));
             }
             else
             {
-                Frame(p, r, e, e.Still);
+                Cover(p, r, e.Still);
             }
 
             float blur = MakeoverFinaleLook.Blur(c);
@@ -603,7 +586,7 @@ namespace Bloomlings.Playtest.Design
             MakeoverEvent e = s.Event;
             bool taps = interactive && !app.DrawingCovered;
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, taps ? () => app.OpenExplainer(pp => e.Guide(pp, app, s)) : (Action?)null);
-            Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", taps ? app.CardClose : null);
+            e.DrawClose(p, r.Close, taps ? app.CardClose : null);
             if (e.ShowsLogo)
             {
                 e.DrawLogo(p, r.Logo);

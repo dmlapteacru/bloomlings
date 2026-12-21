@@ -56,16 +56,33 @@ namespace Bloomlings.Playtest.Design
         public override float Seconds(int step) => EarthDayLook.Seconds(step);
 
         /// <summary>The scene between a solid header (the bar and the shovels) and a footer ((i), the magnifier, the time, close; the owner's word of 2026-12-21).</summary>
-        public override MakeoverRegions Layout(Box screen, Box safe, float u) => EarthDayLook.Page(screen, safe, u, SceneWidth, SceneHeight);
+        public override MakeoverRegions Layout(Box screen, Box safe, float u) => EarthDayLook.Page(screen, safe, u, SceneWidth, SceneHeight, EarthDayScene.Sky);
 
         /// <summary>Three hands at most (the owner's word of 2026-12-21: "too many to choose from, limit it to 3–4").</summary>
         public override int MaxHands => 3;
 
+        /// <summary>The red round back (the owner's word of 2026-12-21: "instead of the cross, the red back button we made", Butterfly Catch's) at the footer's left.</summary>
+        public override void DrawClose(IPainter p, Box box, Action? onTap)
+        {
+            p.Mark("ui.minigame.earthday.back");
+            float press = onTap != null && p.Pressed(box) ? 0.92f : 1f;
+            p.PushTransform(0f, 0f, press, box.CenterX, box.CenterY);
+            bool drawn = Kit.OwnerPicture(p, EarthDayScreen.BackPicture, box);
+            p.PopTransform();
+            if (!drawn)
+            {
+                Kit.RoundButton(p, box.CenterX, box.CenterY, box.Width, "ui.close", onTap);
+                return;
+            }
+
+            if (onTap != null)
+            {
+                p.Hit(Kit.Touch(p, box), onTap);
+            }
+        }
+
         /// <summary>No logo in the header (the owner's word of 2026-12-21).</summary>
         public override bool ShowsLogo => false;
-
-        /// <summary>The finale at the video's own size over its darkened copy (the owner's word of 2026-12-21).</summary>
-        public override bool VideoFitsWidth => true;
 
         /// <summary>A tap on a piece of litter sweeps its whole pile into the bin (<see cref="EarthDayLook.Piles"/>).</summary>
         public override IReadOnlyList<string> CleanupGroup(MakeoverSession s, string item)
@@ -448,6 +465,9 @@ namespace Bloomlings.Playtest.Design
         }
 
         // ---- The sweep (the owner's word and pictures of 2026-12-21) -----------------------------------------------------------
+
+        /// <summary>The red round back (the owner's, Butterfly Catch's <c>Decor/butterfly-back.png</c>).</summary>
+        public static readonly string BackPicture = PainterBase.DecorPrefix + OwnerPictures.ButterflyUi("back");
 
         /// <summary>The broom's and the bin's pictures (the owner's).</summary>
         public static readonly string BroomPicture = Picture(OwnerPictures.EarthDayBroom), BinPicture = Picture(OwnerPictures.EarthDayBin);
@@ -1022,8 +1042,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The page has no logo since 2026-12-21; the sketch keeps it where the header showed it.
-            EarthDayEvent.Instance.DrawLogo(p, MakeoverLook.Page(r.Screen, r.Safe, r.Unit, EarthDayScene.Width, EarthDayScene.Height).Logo);
-            Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", null);
+            EarthDayEvent.Instance.DrawLogo(p, MakeoverLook.Page(r.Screen, r.Safe, r.Unit, EarthDayScene.Width, EarthDayScene.Height - EarthDayScene.Sky).Logo);
+            EarthDayEvent.Instance.DrawClose(p, r.Close, null);
             Box caption = EarthDayLook.SketchCaption(r);
             Box pill = caption.Inset(caption.Width * 0.08f, -caption.Height * 0.45f);
             p.Picture("ui.minigame.earthday.sketch_pill", pill, (w, h) => UiRaster.HeaderPill(w, h, C.HeaderPill.WithAlpha(0.84f)));
