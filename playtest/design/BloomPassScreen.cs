@@ -543,6 +543,8 @@ namespace Bloomlings.Playtest.Design
 
             float now = app.Now;
             float breath = BloomPassLook.Breath(since);
+            Beams(p, r, now);
+            Motes(p, r, now);
             for (int i = 0; i < count; i++)
             {
                 if (r.Free[i].Bottom < r.View.Top || r.Free[i].Top > r.View.Bottom)
@@ -594,6 +596,61 @@ namespace Bloomlings.Playtest.Design
             {
                 ClaimFlight(p, app, r, i + 1, BloomPassTrack.Free, r.Free[i], now);
                 ClaimFlight(p, app, r, i + 1, BloomPassTrack.Premium, r.Premium[i], now);
+            }
+        }
+
+        /// <summary>
+        /// The soft gold beams behind the gold cards (the owner's word of 2026-12-21, "as in the video"): each rising from inside
+        /// its card's top up through the gap above it, breathing; drawn before the cards, so only the part over the gap shows.
+        /// </summary>
+        private static void Beams(IPainter p, BloomPassRegions r, float now)
+        {
+            p.Mark("ui.bloompass.fx");
+            for (int i = 0; i < r.Premium.Count; i++)
+            {
+                Box beam = BloomPassLook.Beam(r.Premium[i]);
+                if (beam.Bottom < r.View.Top || beam.Top > r.View.Bottom)
+                {
+                    continue;
+                }
+
+                p.PushAlpha(BloomPassLook.BeamAlpha(now, i + 1));
+                p.Picture(UiRaster.PassBeamKey, beam, (w, h) => UiRaster.PassBeam(w, h));
+                p.PopAlpha();
+            }
+        }
+
+        /// <summary>
+        /// The gold motes rising smoothly out of each gold card (the owner's word of 2026-12-21, "golden particles flying smoothly
+        /// out of the cards, as in the video"): drawn behind the cards with the beams, so they come out from behind a card's top
+        /// edge and fade as they reach the row above; one picture at the largest size, each mote scaled down from it.
+        /// </summary>
+        private static void Motes(IPainter p, BloomPassRegions r, float now)
+        {
+            p.Mark("ui.bloompass.fx");
+            for (int i = 0; i < r.Premium.Count; i++)
+            {
+                Box card = r.Premium[i];
+                if (card.Bottom < r.View.Top || card.Top - (card.Height * BloomPassLook.MoteRise) > r.View.Bottom)
+                {
+                    continue;
+                }
+
+                float side = card.Height * BloomPassLook.MoteSize;
+                for (int m = 0; m < BloomPassLook.Motes; m++)
+                {
+                    if (!(BloomPassLook.Mote(i + 1, m, now) is BloomPassMote mote))
+                    {
+                        continue;
+                    }
+
+                    float x = card.Left + (card.Width * mote.X), y = card.Top - (card.Height * mote.Y);
+                    p.PushAlpha(mote.Alpha);
+                    p.PushTransform(0f, 0f, mote.Scale, x, y);
+                    p.Picture(UiRaster.PassMoteKey, Box.FromCenter(x, y, side, side), (w, h) => UiRaster.PassMote(w, h));
+                    p.PopTransform();
+                    p.PopAlpha();
+                }
             }
         }
 

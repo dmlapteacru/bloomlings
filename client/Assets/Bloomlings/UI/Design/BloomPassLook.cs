@@ -37,6 +37,29 @@ namespace Bloomlings.Client.UI.Design
         public Box Padlock { get; }
     }
 
+    /// <summary>
+    /// A gold card's rising mote (<see cref="BloomPassLook.Mote"/>): across the card (0 left, 1 right), how high over its top (card
+    /// heights, negative inside it), its size (of <see cref="BloomPassLook.MoteSize"/>) and alpha.
+    /// </summary>
+    public readonly struct BloomPassMote
+    {
+        public BloomPassMote(float x, float y, float scale, float alpha)
+        {
+            X = x;
+            Y = y;
+            Scale = scale;
+            Alpha = alpha;
+        }
+
+        public float X { get; }
+
+        public float Y { get; }
+
+        public float Scale { get; }
+
+        public float Alpha { get; }
+    }
+
     /// <summary>The pass page's boxes (screen pixels): see <see cref="BloomPassLook.Layout"/>.</summary>
     public sealed class BloomPassRegions
     {
@@ -211,6 +234,66 @@ namespace Bloomlings.Client.UI.Design
 
             return u >= ShimmerSeconds ? -1f : u / ShimmerSeconds;
         }
+
+        /// <summary>
+        /// The gold cards' rising motes (the owner's word of 2026-12-21 with the reference pass's recording, "golden particles
+        /// flying smoothly out of the cards, as in the video"): over each gold card <see cref="Motes"/> soft gold motes, each on
+        /// its own loop of about <see cref="MoteLoop"/> s, come out from behind the card's top edge and rise slowly up through
+        /// the gap above it, swaying a little and twinkling, fading out as they reach the row above (drawn behind the cards, as the
+        /// soft gold beam rising from the card's top, <see cref="Beam"/>, breathing, <see cref="BeamAlpha"/>).
+        /// </summary>
+        public const int Motes = 10;
+
+        /// <summary>A mote's loop (s, ±20 % each), where it starts and how high it rises (card heights over the card's top, negative inside it), its largest size (a card height's share).</summary>
+        public const float MoteLoop = 3.2f, MoteStart = -0.04f, MoteRise = 0.34f, MoteSize = 0.2f;
+
+        /// <summary>Mote <paramref name="index"/> of tier <paramref name="tier"/>'s gold card at <paramref name="t"/>, or null while it is unseen.</summary>
+        public static BloomPassMote? Mote(int tier, int index, float t)
+        {
+            float loop = MoteLoop * (0.8f + (0.4f * Hash(tier, index, 1)));
+            float u = (t + (Hash(tier, index, 2) * loop)) % loop;
+            if (u < 0f)
+            {
+                u += loop;
+            }
+
+            u /= loop;
+            float alpha = Smooth(Math.Min(1f, u / 0.12f)) * (1f - Smooth(Math.Max(0f, (u - 0.6f) / 0.4f)));
+            if (alpha <= 0.01f)
+            {
+                return null;
+            }
+
+            float twinkle = 0.78f + (0.22f * (float)Math.Sin(2.0 * Math.PI * ((u * 3f) + Hash(tier, index, 3))));
+            float rise = MoteRise * (0.75f + (0.25f * Hash(tier, index, 4)));
+            float y = MoteStart + ((rise - MoteStart) * u * (1.4f - (0.4f * u)));
+            float x = 0.14f + (0.72f * Hash(tier, index, 5)) + (0.035f * (float)Math.Sin(2.0 * Math.PI * ((u * 1.3f) + Hash(tier, index, 6))));
+            float scale = (0.45f + (0.55f * Hash(tier, index, 7))) * (1f - (0.3f * u));
+            return new BloomPassMote(x, y, scale, alpha * twinkle);
+        }
+
+        /// <summary>The soft gold beam behind <paramref name="card"/>: from inside its top up through the gap above it.</summary>
+        public static Box Beam(Box card) =>
+            new Box(card.Left + (card.Width * 0.06f), card.Top - (card.Height * 0.6f), card.Right - (card.Width * 0.06f), card.Top + (card.Height * 0.35f));
+
+        /// <summary>The beam's alpha at <paramref name="t"/> (s), breathing on its own phase per tier.</summary>
+        public static float BeamAlpha(float t, int tier) => 0.7f + (0.3f * (float)Math.Sin(2.0 * Math.PI * ((t / 2.6f) + (tier * 0.21f))));
+
+        private static float Hash(int a, int b, int c)
+        {
+            unchecked
+            {
+                uint h = ((uint)a * 0x9E3779B1u) ^ ((uint)b * 0x85EBCA77u) ^ ((uint)c * 0xC2B2AE3Du);
+                h ^= h >> 15;
+                h *= 0x2C1B3C6Du;
+                h ^= h >> 12;
+                h *= 0x297A2D39u;
+                h ^= h >> 15;
+                return (h & 0xFFFFFF) / 16777216f;
+            }
+        }
+
+        private static float Smooth(float x) => x * x * (3f - (2f * x));
 
         /// <summary>How high the copy rises (a share of the card's height) and how much it grows.</summary>
         public const float ClaimFlyRise = 0.95f, ClaimFlyGrow = 0.25f;

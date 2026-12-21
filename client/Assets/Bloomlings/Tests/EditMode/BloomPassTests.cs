@@ -198,6 +198,28 @@ namespace Bloomlings.Client.Tests
             Assert.That(BloomPassLook.PopIn(0f, 0.2f), Is.EqualTo(0f));
             Assert.That(BloomPassLook.PopIn(0.14f, 0.2f), Is.GreaterThan(1f), "an overshoot");
             Assert.That(BloomPassLook.PopIn(0.2f, 0.2f), Is.EqualTo(1f));
+
+            // The gold cards' motes rise out from behind the card's top edge, over its width, a few seen at any time, each its own loop.
+            var motes = new List<BloomPassMote>();
+            for (float at = 0f; at < 10f; at += 0.05f)
+            {
+                for (int m = 0; m < BloomPassLook.Motes; m++)
+                {
+                    if (BloomPassLook.Mote(3, m, at) is BloomPassMote mote)
+                    {
+                        motes.Add(mote);
+                    }
+                }
+
+                int seen = Enumerable.Range(0, BloomPassLook.Motes).Count(m => BloomPassLook.Mote(3, m, at) != null);
+                Assert.That(seen, Is.GreaterThanOrEqualTo(2), "always a few in the air");
+            }
+
+            Assert.That(motes.All(m => m.X > 0.05f && m.X < 0.95f), Is.True, "over the card's width");
+            Assert.That(motes.All(m => m.Y >= BloomPassLook.MoteStart - 1e-3f && m.Y <= BloomPassLook.MoteRise + 1e-3f), Is.True);
+            Assert.That(motes.All(m => m.Alpha > 0f && m.Alpha <= 1f && m.Scale > 0f && m.Scale <= 1f), Is.True);
+            Assert.That(motes.Max(m => m.Y), Is.GreaterThan(0.2f), "up through the gap above the card");
+            Assert.That(BloomPassLook.Mote(3, 0, 1.7f)?.Y, Is.Not.EqualTo(BloomPassLook.Mote(4, 0, 1.7f)?.Y), "each card its own motes");
         }
 
         [Test]

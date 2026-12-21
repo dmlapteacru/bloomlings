@@ -1204,7 +1204,10 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   ("the Free cards red, the gold ones more golden", "less orange"; "after the purchase no Unlocked, just Premium"; "a light golden
   animation on the cards"), Bloom Rewards' gold card recoloured by `tools/bloom-pass/recolour_cards.py` into a crimson free card and a
   yellower gold premium card (`Decor/bloompass-card-free.png`, `bloompass-card-premium.png`), "Premium" with the crown alone, larger, in
-  the price's place once bought, and a light band sweeping across each gold card every 3.4 s, rippling down the column (`BloomPassLook.Shimmer`). Pictures by `tools/bloom-pass/prepare_bloompass.py` (originals and the mockup in
+  the price's place once bought, and a light band sweeping across each gold card every 3.4 s, rippling down the column (`BloomPassLook.Shimmer`); then ("golden
+  particles flying smoothly out of the cards, as in the video") ten soft gold motes behind each gold card rising slowly out from behind its top edge
+  through the gap above, swaying and twinkling, each on its own loop, and a soft gold beam breathing behind it (`BloomPassLook.Mote`,
+  `Beam`, `UiRaster.PassMote`, `PassBeam`). Pictures by `tools/bloom-pass/prepare_bloompass.py` (originals and the mockup in
   `tools/bloom-pass/source/`); tokens `ui.bloompass.*`; preview frames 750–759 and 800–801 (758 a burst, 759 the divider growing, 800 a
   claim's leap, 801 a skip), `--pass-motion` writing the opening's and a claim's video frames. Unity is not ported.
 - Garden Race, a race of five for snails (the owner's GardenRace_Unity_Assets.zip of 2026-12-20: his README_RU.md with the layers,
