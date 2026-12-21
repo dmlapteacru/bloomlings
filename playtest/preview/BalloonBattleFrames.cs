@@ -110,11 +110,12 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, app.Balloon.Race.BubbleText(app.LocalNow)), "the race's time left on it");
             });
 
-            yield return new Fixture(811, "balloonbattle-open", "The race opened fresh: 2h 0m left, all five at 0 points, You first by the order, settled in the sky after the entry, the chests of places 1 to 3 at their baskets, the streak at ×1", (p, data) =>
+            yield return new Fixture(811, "balloonbattle-open", "The race opened fresh: 2h 0m left, all five at 0 points, You first by the order, nothing changed so no entry, resting in the sky, the chests of places 1 to 3 at their baskets, the streak at ×1", (p, data) =>
             {
                 DesignApp app = Open(p, data, BalloonBattleLook.EntrySeconds + 0.5f, mid: false);
                 ExpectPage(app, p);
                 Expect(app.Balloon.Race.Game!.Score == 0, "a fresh race");
+                Expect(app.Balloon.Show == BalloonShow.None, "nothing changed: no whoosh, no rise");
             });
 
             yield return new Fixture(812, "balloonbattle-slowing", "Mid-race, the page opened 0.7 s ago: last time You were 4th, now 2nd after two wins in a row; still on the meadow, everything slowing down almost to a stop and dipping before the whoosh", (p, data) =>
@@ -166,7 +167,7 @@ namespace Bloomlings.Playtest.Preview
                 DesignApp app = Open(p, data, 3.2f);
                 BalloonRegions r = BalloonBattleScreen.Regions(p);
                 int leader = Enumerable.Range(0, 5).First(id => app.Balloon.ToPlace(id) == 1);
-                Box chest = BalloonBattleLook.Chest(BalloonBattleScreen.BalloonBox(r, app.Balloon, leader, app.Now - app.Balloon.At, BalloonBattleLook.BobClock(app.Now - app.Balloon.At)));
+                Box chest = BalloonBattleLook.Chest(BalloonBattleScreen.BalloonBox(r, app.Balloon, leader, app.Now - app.Balloon.At, BalloonBattleScreen.Clock(app.Balloon, app.Now - app.Balloon.At)));
                 Tap(p, chest);
                 p.Slots.Clear();
                 Run(app, p, 0.1f);
@@ -196,6 +197,26 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 1f);
             });
 
+            yield return new Fixture(819, "balloonbattle-rise", "Mid-race, the places as the player saw them last but everyone 3 points further on (the owner's word of 2026-12-21: no whoosh when the places did not change, just a smooth flight a little up): 0.8 s into the rise, no meadow, the balloons lifted a little, the scores counting up", (p, data) =>
+            {
+                DesignApp app = OnHome(p, data);
+                MidRace(app);
+                GardenStanding[] now = app.Balloon.Race.Game!.Standings(app.LocalNow.ToUniversalTime());
+                var seen = new int[5];
+                foreach (GardenStanding st in now)
+                {
+                    seen[st.Racer.Id] = st.Score - 3;
+                }
+
+                app.Balloon.SetSeen(seen);
+                Tap(p, HomeScreen.BubbleBox(Home(p), app, BalloonBattleScreen.BubbleKey));
+                Run(app, p, 0.8f);
+                Expect(app.Balloon.Show == BalloonShow.Rise, "only points changed: the rise, not the whoosh (" + app.Balloon.Show + ")");
+                Expect(BalloonBattleLook.Rise(app.Now - app.Balloon.At) < 0f, "the balloons lifted a little");
+                Run(app, p, BalloonBattleLook.RiseSeconds);
+                ExpectPage(app, p);
+            });
+
             yield return new Fixture(818, "balloonbattle-explainer", "The (i) mid-race: the explainer over the page, the player's balloon lit (win levels to fly higher), the leader's chest, the win streak; Tap to continue", (p, data) =>
             {
                 DesignApp app = Open(p, data, 3.2f);
@@ -209,7 +230,8 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// Balloon Battle on video (<c>--balloon-motion</c>, 19.5×9 at 30 frames a second, written at half size): the page opened
-        /// mid-race (the entry from 4th to 2nd: slowing, the whoosh, settled), then a Super Hard win's glide to first.
+        /// mid-race (the entry from 4th to 2nd: slowing, the whoosh, settled), then a Super Hard win's glide, then the page opened again
+        /// with the places as seen and only points earned (the gentle rise).
         /// </summary>
         public static void BalloonMotion(ContentSet content, string folder)
         {
@@ -249,6 +271,20 @@ namespace Bloomlings.Playtest.Preview
             Film(BalloonBattleLook.EntrySeconds + 1.2f);
             app.Balloon.Race.Win(3, app.LocalNow);
             Film(2f);
+
+            // Closed and opened again with the places as seen but everyone a few points on: the gentle rise.
+            app.CloseOverlay();
+            Run(app, p, 0.5f);
+            GardenStanding[] now = app.Balloon.Race.Game!.Standings(app.LocalNow.ToUniversalTime());
+            var seen = new int[5];
+            foreach (GardenStanding st in now)
+            {
+                seen[st.Racer.Id] = st.Score - 4;
+            }
+
+            app.Balloon.SetSeen(seen);
+            app.OpenBalloon();
+            Film(BalloonBattleLook.RiseSeconds + 0.8f);
         }
     }
 }

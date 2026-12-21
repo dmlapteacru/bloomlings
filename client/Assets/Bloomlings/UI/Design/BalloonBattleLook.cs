@@ -307,6 +307,22 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How far the clouds have streamed down at <paramref name="t"/> (shares of the screen's height), slow drift after.</summary>
         public static float CloudTravel(float t) => (Climb(t) * 2.4f) + (Math.Max(0f, t - SettleAt) * 0.004f);
 
+        /// <summary>
+        /// A change of points without a change of places (the owner's word of 2026-12-21: "if the places did not change but the data
+        /// did, people earned points, just a smooth flight, a little up"): the race rises gently (the balloons lift a little and settle,
+        /// the clouds drift down a little), the scores counting up; no meadow and no whoosh.
+        /// </summary>
+        public const float RiseSeconds = 1.6f, RiseLift = 0.07f, RiseClouds = 0.14f;
+
+        /// <summary>A balloon's lift in the rise at <paramref name="t"/> (shares of its height, up negative): up and back, eased.</summary>
+        public static float Rise(float t) => t <= 0f || t >= RiseSeconds ? 0f : -RiseLift * (float)Math.Sin(Math.PI * Smooth(t / RiseSeconds));
+
+        /// <summary>How far a score has counted in the rise at <paramref name="t"/> (0 to 1).</summary>
+        public static float RiseCount(float t) => Smooth((t - 0.15f) / (RiseSeconds - 0.45f));
+
+        /// <summary>How far the clouds have drifted down in the rise at <paramref name="t"/> (shares of the screen's height).</summary>
+        public static float RiseTravel(float t) => RiseClouds * Smooth(t / RiseSeconds);
+
         /// <summary>A change of places while the page is open (another racer's level): a quick glide without the whoosh.</summary>
         public const float GlideSeconds = 0.9f;
 

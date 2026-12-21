@@ -19,6 +19,22 @@ namespace Bloomlings.Playtest.Design
     /// whoosh, the race shoots up into the sky, the balloons swap into their new places and the chests are dealt again
     /// (<see cref="BalloonBattleLook"/>). A change while the page is open glides without the whoosh.
     /// </summary>
+    /// <summary>How a change of the standings plays on Balloon Battle's page.</summary>
+    public enum BalloonShow
+    {
+        /// <summary>Nothing changed: the race rests in the sky.</summary>
+        None,
+
+        /// <summary>The entry with a change of places: slowing on the meadow, then the whoosh up with the swap.</summary>
+        Whoosh,
+
+        /// <summary>Only points changed: a gentle rise, the scores counting up.</summary>
+        Rise,
+
+        /// <summary>Places changed while the page is open: a quick glide.</summary>
+        Glide,
+    }
+
     public sealed class BalloonBattleSession
     {
         /// <summary>The race's file, its seen snapshot's file and the race's id prefix.</summary>
@@ -47,8 +63,36 @@ namespace Bloomlings.Playtest.Design
         /// <summary>When the shown change started (the app's clock), or below zero before the page opened.</summary>
         public float At { get; private set; } = -100f;
 
-        /// <summary>Whether the shown change is the entry's whoosh (else a glide).</summary>
-        public bool Entry { get; private set; }
+        /// <summary>How the shown change plays: the entry's whoosh (places changed since the last look), a gentle rise (only points changed), a glide (places changed while open), or none.</summary>
+        public BalloonShow Show { get; private set; }
+
+        /// <summary>Whether the shown change is the entry's whoosh.</summary>
+        public bool Entry => Show == BalloonShow.Whoosh;
+
+        /// <summary>When the page opened (the app's clock) and whether it opened with the whoosh (the bob's clock slows with it).</summary>
+        public float EnteredAt { get; private set; }
+
+        public bool EnteredWithWhoosh { get; private set; }
+
+        /// <summary>How far the clouds had drifted (shares of the screen's height) before the shown change, so they never jump.</summary>
+        public float CloudBase { get; private set; }
+
+        /// <summary>How long the shown change lasts.</summary>
+        public float ShowSeconds => Show switch
+        {
+            BalloonShow.Whoosh => BalloonBattleLook.EntrySeconds,
+            BalloonShow.Rise => BalloonBattleLook.RiseSeconds,
+            BalloonShow.Glide => BalloonBattleLook.GlideSeconds,
+            _ => 0f,
+        };
+
+        /// <summary>How far the clouds have drifted in the shown change at <paramref name="t"/> (shares of the screen's height).</summary>
+        public float ShowTravel(float t) => Show switch
+        {
+            BalloonShow.Whoosh => BalloonBattleLook.Climb(t) * 2.4f,
+            BalloonShow.Rise => BalloonBattleLook.RiseTravel(t),
+            _ => 0f,
+        };
 
         /// <summary>The chest whose tooltip is open (0 to 2), or −1.</summary>
         public int Tip { get; private set; } = -1;
@@ -78,8 +122,10 @@ namespace Bloomlings.Playtest.Design
             }
 
             Take(standings);
-            At = now;
-            Entry = true;
+            CloudBase = 0f;
+            Begin(Kind(), now);
+            EnteredAt = now;
+            EnteredWithWhoosh = Show == BalloonShow.Whoosh;
             Tip = -1;
             WriteSeen(g.RaceId);
         }
@@ -90,7 +136,7 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public void Follow(GardenStanding[] standings, string raceId, float now)
         {
-            if (At < -50f || now - At < (Entry ? BalloonBattleLook.EntrySeconds : BalloonBattleLook.GlideSeconds))
+            if (At < -50f || now - At < ShowSeconds)
             {
                 return;
             }
@@ -110,9 +156,38 @@ namespace Bloomlings.Playtest.Design
             Array.Copy(_toScore, _fromScore, Count);
             Array.Copy(_toPlace, _fromPlace, Count);
             Take(standings);
-            At = now;
-            Entry = false;
+            BalloonShow kind = Kind();
+            Begin(kind == BalloonShow.Whoosh ? BalloonShow.Glide : kind, now);
             WriteSeen(raceId);
+        }
+
+        /// <summary>The whoosh when a place changed, the rise when only points did, none when nothing did.</summary>
+        private BalloonShow Kind()
+        {
+            bool points = false;
+            for (int id = 0; id < Count; id++)
+            {
+                if (_fromPlace[id] != _toPlace[id])
+                {
+                    return BalloonShow.Whoosh;
+                }
+
+                points |= _fromScore[id] != _toScore[id];
+            }
+
+            return points ? BalloonShow.Rise : BalloonShow.None;
+        }
+
+        /// <summary>Starts a shown change at <paramref name="now"/>, the clouds keeping where the last one left them.</summary>
+        private void Begin(BalloonShow show, float now)
+        {
+            if (At > -50f)
+            {
+                CloudBase += ShowTravel(float.MaxValue / 4f);
+            }
+
+            Show = show;
+            At = now;
         }
 
         /// <summary>The preview's test: what the player saw last (each racer's score, places from them).</summary>
@@ -353,10 +428,15 @@ namespace Bloomlings.Playtest.Design
             Box from = r.Slots[s.FromPlace(id) - 1], to = r.Slots[s.ToPlace(id) - 1];
             int gained = s.FromPlace(id) - s.ToPlace(id);
             float k, lift;
-            if (s.Entry)
+            if (s.Show == BalloonShow.Whoosh)
             {
                 k = BalloonBattleLook.Swap(t);
                 lift = BalloonBattleLook.SwapLift(t, gained) + BalloonBattleLook.DipAt(t);
+            }
+            else if (s.Show != BalloonShow.Glide)
+            {
+                k = 1f;
+                lift = s.Show == BalloonShow.Rise ? BalloonBattleLook.Rise(t) : 0f;
             }
             else
             {
@@ -385,7 +465,7 @@ namespace Bloomlings.Playtest.Design
                 p.PopAlpha();
             }
 
-            float travel = BalloonBattleLook.CloudTravel(s.Entry ? t : BalloonBattleLook.EntrySeconds + t);
+            float travel = s.CloudBase + s.ShowTravel(t) + (Math.Max(0f, s.At - s.EnteredAt + t) * 0.004f);
             float loop = r.Screen.Height * 1.6f;
             foreach (var c in s_cloudPlaces)
             {
@@ -430,10 +510,17 @@ namespace Bloomlings.Playtest.Design
             return k;
         }
 
+        /// <summary>The bob's clock at <paramref name="t"/> into the shown change: the page's time, slowed in the entry's whoosh.</summary>
+        public static float Clock(BalloonBattleSession s, float t)
+        {
+            float since = s.At - s.EnteredAt + t;
+            return s.EnteredWithWhoosh ? BalloonBattleLook.BobClock(since) : since;
+        }
+
         /// <summary>The five balloons and the chests: the lower places first, the player last; the chests flying to their new holders.</summary>
         private static void Balloons(IPainter p, DesignApp app, BalloonRegions r, BalloonBattleSession s, float t, bool live)
         {
-            float clock = s.Entry ? BalloonBattleLook.BobClock(t) : BalloonBattleLook.BobClock(BalloonBattleLook.EntrySeconds + 1f) + t;
+            float clock = Clock(s, t);
             string[] riders = s.Race.Riders(app);
             for (int id = 0; id < 5; id++)
             {
@@ -443,7 +530,13 @@ namespace Bloomlings.Playtest.Design
 
             // Far (higher on the page) first; the player over everyone.
             Array.Sort(s_order, (a, b) => a == 0 ? 1 : b == 0 ? -1 : s_drawn[a].CenterY.CompareTo(s_drawn[b].CenterY));
-            float swap = s.Entry ? BalloonBattleLook.Swap(t) : BalloonBattleLook.Glide(t);
+            float swap = s.Show switch
+            {
+                BalloonShow.Whoosh => BalloonBattleLook.Swap(t),
+                BalloonShow.Glide => BalloonBattleLook.Glide(t),
+                BalloonShow.Rise => BalloonBattleLook.RiseCount(t),
+                _ => 1f,
+            };
             (float sx, float sy) = s.Entry ? BalloonBattleLook.Stretch(t) : (1f, 1f);
             foreach (int id in s_order)
             {
@@ -452,7 +545,8 @@ namespace Bloomlings.Playtest.Design
 
             // The chests of places 1 to 3: each from the balloon that held that place to the one that holds it now.
             p.Mark("ui.balloonbattle.chest");
-            (float along, float arc) = s.Entry ? BalloonBattleLook.ChestFlight(t) : (BalloonBattleLook.Glide(t), -0.3f * BalloonBattleLook.GlideArc(t));
+            (float along, float arc) = s.Show == BalloonShow.Whoosh ? BalloonBattleLook.ChestFlight(t)
+                : s.Show == BalloonShow.Glide ? (BalloonBattleLook.Glide(t), -0.3f * BalloonBattleLook.GlideArc(t)) : (1f, 0f);
             float pop = s.Entry ? BalloonBattleLook.ChestPop(t) : 1f;
             for (int place = 1; place <= 3; place++)
             {

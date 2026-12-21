@@ -1260,9 +1260,9 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   off the sky without a seam) everything slows almost to a stop and dips (0.35–0.85 s), then whoosh: the race climbs (the meadow
   falling away, the clouds and speed lines rushing down, the balloons stretched), the balloons swap into their new places (a gainer
   rising past the others), the scores count up and the chests fly in arcs to their new holders, popping as they land (to 2.15 s),
-  settling with a small overshoot in the sky (2.8 s); a change while the page is open glides 0.9 s without the whoosh. Once the two
+  settling with a small overshoot in the sky (2.8 s). The whoosh plays only when a place changed (the owner's word of that day): with the places as seen and only points earned the race rises gently instead (`BalloonShow.Rise`: the balloons lift a little and settle, the clouds drift down a little, the scores counting up, 1.6 s, no meadow), and with nothing changed it rests in the sky; a change of places while the page is open glides 0.9 s, a change of points rises. Once the two
   hours are over the result's card (Claim credited once, or Next race). Tokens `ui.balloonbattle.*`; `BalloonBattleLookTests`;
-  preview frames 810–818, `--balloon-motion`. Unity is not ported.
+  preview frames 810–819, `--balloon-motion`. Unity is not ported.
 - Lives (the owner's word and two hearts of 2026-12-20: "we bring in lives; beside the coins' plaque on Home another such plaque
   with hearts; 5 by default, each comes back in 25 minutes, with a timer; a life is spent when the player leaves a round himself,
   in its middle, not finished; a lost round costs none"): in the full playtest the engine-free `Meta/Lives/Lives.cs` (`LivesTests`:

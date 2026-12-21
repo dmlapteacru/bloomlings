@@ -81,6 +81,18 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ARiseWithoutAChangeOfPlaces_LiftsALittleAndSettles_CountingUp()
+        {
+            Assert.That(BalloonBattleLook.Rise(0f), Is.EqualTo(0f));
+            Assert.That(BalloonBattleLook.Rise(BalloonBattleLook.RiseSeconds), Is.EqualTo(0f), "back in its place");
+            Assert.That(BalloonBattleLook.Rise(BalloonBattleLook.RiseSeconds / 2f), Is.EqualTo(-BalloonBattleLook.RiseLift).Within(1e-4f), "a little up in the middle");
+            Assert.That(BalloonBattleLook.RiseLift, Is.LessThan(BalloonBattleLook.GainLift), "gentler than a swap");
+            Assert.That(BalloonBattleLook.RiseCount(0f), Is.EqualTo(0f));
+            Assert.That(BalloonBattleLook.RiseCount(BalloonBattleLook.RiseSeconds), Is.EqualTo(1f), "the scores counted");
+            Assert.That(BalloonBattleLook.RiseTravel(BalloonBattleLook.RiseSeconds), Is.EqualTo(BalloonBattleLook.RiseClouds).Within(1e-5f), "the clouds a little down");
+        }
+
+        [Test]
         public void TheOwnersPictures_AreInTheDecorFolder_WithTheirSlotsAndRecords()
         {
             string folder = Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "Resources", OwnerPictures.DecorFolder);
