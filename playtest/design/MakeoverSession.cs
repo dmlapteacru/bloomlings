@@ -560,17 +560,55 @@ namespace Bloomlings.Playtest.Design
         /// last). Nothing while a piece is still appearing (<see cref="MakeoverClear.Busy"/>) or when the write fails
         /// (<see cref="MakeoverClear.NotSaved"/>, the item back in place).
         /// </summary>
-        public MakeoverClear Clear(float now, string id)
+        public MakeoverClear Clear(float now, string id) => ClearGroup(now, new[] { id });
+
+        /// <summary>
+        /// One tap clearing the cleanup items <paramref name="ids"/> together (Earth Day's pile swept into the bin, the owner's word of
+        /// 2026-12-21: "two or three taps to clear it all"), as <see cref="Clear(float, string)"/> clears one: the first of them pays
+        /// the step's price if it is not paid yet, the last item of the cleanup builds the step, and it is written once (all or none:
+        /// a failed write puts every one back). Items no longer there are passed over; nothing while the event's cleanup still shows
+        /// its last tap (<see cref="MakeoverEvent.CleanupBusy"/>).
+        /// </summary>
+        public MakeoverClear ClearGroup(float now, IReadOnlyList<string> ids)
         {
-            if (Busy(now))
+            if (Busy(now) || Event.CleanupBusy(this, now))
             {
                 return MakeoverClear.Busy;
             }
 
             string[] before = Game.Format();
             int currency = Game.Currency;
-            MakeoverClear result = Game.Clear(id);
-            if (result == MakeoverClear.Cleared || result == MakeoverClear.Built)
+            MakeoverClear result = MakeoverClear.Locked;
+            var cleared = new List<string>(ids.Count);
+            foreach (string id in ids)
+            {
+                if (!Game.Remains(id))
+                {
+                    continue;
+                }
+
+                MakeoverClear one = Game.Clear(id);
+                if (one == MakeoverClear.Cleared || one == MakeoverClear.Built)
+                {
+                    cleared.Add(id);
+                    result = one;
+                    if (one == MakeoverClear.Built)
+                    {
+                        break;
+                    }
+                }
+                else
+                {
+                    if (cleared.Count == 0)
+                    {
+                        result = one;
+                    }
+
+                    break;
+                }
+            }
+
+            if (cleared.Count > 0)
             {
                 if (!Save())
                 {
@@ -579,7 +617,11 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 Paid(now, currency - Game.Currency);
-                _clearedAt[id] = now;
+                foreach (string id in cleared)
+                {
+                    _clearedAt[id] = now;
+                }
+
                 if (result == MakeoverClear.Built)
                 {
                     Built(now, Plan.CleanupStep);

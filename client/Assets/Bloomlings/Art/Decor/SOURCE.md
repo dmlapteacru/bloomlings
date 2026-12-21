@@ -244,8 +244,8 @@ same numbers).
   WebP 95 with lossless alpha (`playtest/herovideo/earthday-water-001.webp` to `-096.webp`, about 3.3 MB). The owner's finale
   (`finale.mp4`, his Kling video of Sprig in the finished park, 12 s at 24 frames a second with its sound,
   `b0410e6dd3ea8014f18998635eae872ba06d66f64d51f650aee1972d2f9724b9`, and Film_RU.md, its script): ffmpeg decodes its 289 frames,
-  each resized with Lanczos to 720 px wide (720 × 1277) and saved as lossy WebP 78 (`playtest/herovideo/earthday-finale-001.webp`
-  to `-289.webp`, about 23 MB); its last frame at that size is the still (`earthday-finale-still.jpg`, JPEG 90) and a copy blurred
+  since the owner's word of 2026-12-21 ("keep the original size") kept at its own 1080 × 1916 and saved as lossy WebP 78 (`playtest/herovideo/earthday-finale-001.webp`
+  to `-289.webp`, about 36 MB); its last frame at that size is the still (`earthday-finale-still.jpg`, JPEG 90) and a copy blurred
   with a Gaussian of sigma 12 px (`earthday-finale-blur.jpg`, JPEG 88); its sound is copied as it came, AAC in an M4A without its
   metadata (`playtest/audio/earthday-finale.m4a`, `c33f5880ee6b4982c1324d924d00614551e9d1a21ba3ba8fad0ac2bfdae821a3`).
 - Treasure Trail (the owner's pack "Treasure Trail · Pirate Adventure V5 Light" of 2026-12-19: 36 PNG, his README, the brief
@@ -455,8 +455,10 @@ same numbers).
 | `bubble-earthday.png` | Earth Day: the Earth in green leaves with a daisy (Home's bubble) | `Extras/bubble.png` 510 × 489 `3e7a50166c32502b081c5cb3e18e0933cb0a7f4744704b716f7f0c2b899d529e` | 504 × 483 | `d5aea3d2da44e6c8b80fe04aaa3b6467e2d28a7a05633696b16c424bccbfa715` |
 | `earthday-zoom.png` | Earth Day: a magnifier with a wooden handle (the button that shows the sketch) | `Extras/zoom.png` 493 × 511 `58fdc6d7a41e32b3c501ad5e0ea624d840b7df507071e3d2c7d6c407284a42df` | 192 × 199 | `5d2a75f04f2c5fea2d5a15709ced9679008bad7f525339704fd7d33fb010d7ae` |
 | `earthday-shovel.png` | Earth Day: a steel trowel on a green handle with a flower (the event's currency, shovels) | `owner-shovel.png` 1254 × 1254 `6e5731bfabf96a145109192391d8ab0e5c1006b2f374d993a192c8ae596290ad` | 192 × 192 | `bd17cf59dfc7e6ec88d47f1260dbff1d411218cbb6543299593fffeb4b13cd80` |
-| `earthday-finale-still.jpg` | Earth Day's finale: Sprig holding the Earth in the finished park at sunset (the owner's video's last frame: the chest's background) | `finale.mp4` frame 289 `b0410e6dd3ea8014f18998635eae872ba06d66f64d51f650aee1972d2f9724b9` | 720 × 1277 JPEG | `7090adb17f3c2abb04ce8ff3613ef65e1bb0b176fa7fa0840be03689b4fb9cb7` |
-| `earthday-finale-blur.jpg` | Earth Day's finale: the same still blurred (sigma 12 px), the chest's background | `finale.mp4` frame 289 | 720 × 1277 JPEG | `0772fd9c0b06472c7196867ae9a7295cb5ab524fbec5f42c96d7cf0dac31d8cf` |
+| `earthday-broom.png` | Earth Day: a straw broom with a green band and leaves (it sweeps the litter into the bin) | `owner-broom.png` 1254 × 1254 `609124a31725d8d8c18fd4c1d6d8796e2892e1050d41394adf679370af636797` | 384 × 405 | `771e347fe13d11af1fec91cbe6bfa5e186ce1191a7afb8df3fc9633f3a1934c9` |
+| `earthday-bin.png` | Earth Day: a green recycling bin with yellow handles (the cleanup's litter falls into it) | `owner-bin.png` 1254 × 1254 `01f79591eb37333a1b5eedd66626f236a33d263377d07f0aec3f32a122c22cb2` | 384 × 437 | `4454243041ddd27a4a4c9454c4d56695d7cff165f464d38e23f6430f6565f1d3` |
+| `earthday-finale-still.jpg` | Earth Day's finale: Sprig holding the Earth in the finished park at sunset (the owner's video's last frame: the chest's background) | `finale.mp4` frame 289 `b0410e6dd3ea8014f18998635eae872ba06d66f64d51f650aee1972d2f9724b9` | 1080 × 1916 JPEG | `20aecb658da8e6a53d1cb7b0a02fba3de1fe2dafecc188c3984e08cc76df2f09` |
+| `earthday-finale-blur.jpg` | Earth Day's finale: the same still blurred (sigma 12 px), the chest's background | `finale.mp4` frame 289 | 1080 × 1916 JPEG | `f20ead2b4377a58946f31ea8d49de4e779b459ce6bc5dc3e440579080b3dc073` |
 | `ladybug-item-acorn.png` | Ladybug Match: an acorn (a picture under the cards) | `Items/Acorn.png` 256 × 256 `3bcbcb3f89afe3ae7740ef0e850bd0c274d9920a94add2f3167153e3be5dbab6` | 256 × 256 | `ceebd092f7811b8e42708a69a5b2924071485d64631ed527b6e513fb05d37fda` |
 | `ladybug-item-apple.png` | Ladybug Match: a red apple (a picture under the cards) | `Items/Apple.png` 256 × 256 `8c3c88a71fb016d875bb3a1a344e9fda9ddf6f499af1c582cea8f0ee9f3ba634` | 256 × 256 | `6bda8faa53f8e57a4bdb7ed6a4a7408825542f9238bd7aea969cc1ecb7eda7cb` |
 | `ladybug-item-bee.png` | Ladybug Match: a smiling bee (a picture under the cards) | `Items/Bee.png` 256 × 256 `e7470ba133d93ddec829a84dcfb32b4c64e963a822d7bfd396e6e81e7bb237a0` | 256 × 256 | `410c7f0030ac4b8486db946f8dc1690a5f2fa25877fc9af6e9409b3698a3e70a` |

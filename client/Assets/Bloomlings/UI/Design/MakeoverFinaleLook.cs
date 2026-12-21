@@ -324,5 +324,18 @@ namespace Bloomlings.Client.UI.Design
             float k = Math.Max(screen.Width / Math.Max(1, width), screen.Height / Math.Max(1, height));
             return Box.FromCenter(screen.CenterX, screen.CenterY, width * k, height * k);
         }
+
+        /// <summary>
+        /// The video's box when it is shown whole (Earth Day's, the owner's word of 2026-12-21: "keep the original size"): across the
+        /// screen's width, centred, never taller than the screen (then as tall as it).
+        /// </summary>
+        public static Box FitWidth(Box screen, int width, int height)
+        {
+            float k = Math.Min(screen.Width / Math.Max(1, width), screen.Height / Math.Max(1, height));
+            return Box.FromCenter(screen.CenterX, screen.CenterY, width * k, height * k);
+        }
+
+        /// <summary>How dark the darkened copy round a whole video is (the owner's "darken strongly").</summary>
+        public const float BandDarken = 0.84f;
     }
 }

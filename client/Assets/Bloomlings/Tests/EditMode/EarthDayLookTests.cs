@@ -22,7 +22,7 @@ namespace Bloomlings.Client.Tests
             {
                 var screen = new Box(0f, 0f, w, h);
                 var safe = new Box(0f, top, w, h - bottom);
-                yield return (MakeoverLook.Page(screen, safe, DesignTokens.ScaleFor(w, h), EarthDayScene.Width, EarthDayScene.Height), screen, safe);
+                yield return (EarthDayLook.Page(screen, safe, DesignTokens.ScaleFor(w, h), EarthDayScene.Width, EarthDayScene.Height), screen, safe);
             }
         }
 
@@ -84,7 +84,7 @@ namespace Bloomlings.Client.Tests
         {
             Assert.That(EarthDayLook.Seconds(2), Is.EqualTo(Math.Max(1.1f, 0.61f + 0.36f)).Within(1e-4f), "the fence's 1.1 s");
             Assert.That(EarthDayLook.Seconds(19), Is.EqualTo(0.96f).Within(1e-4f), "the lotus's");
-            Assert.That(EarthDayLook.Seconds(1), Is.GreaterThanOrEqualTo(EarthDayLook.RemovalSeconds), "the last item's removal");
+            Assert.That(EarthDayLook.Seconds(1), Is.EqualTo(EarthDayLook.CleanupSeconds).Within(1e-4f), "the last sweep and the bin leaving");
             for (int step = 2; step <= EarthDayPlan.LastStep; step++)
             {
                 foreach (MakeoverLayer l in EarthDayScene.Layers.Where(l => l.Step == step))
@@ -112,14 +112,6 @@ namespace Bloomlings.Client.Tests
             Assert.That(EarthDayLook.HitItem(cx, cy, id => id != cup.Id), Is.Not.EqualTo(cup.Id), "a cleared item takes no tap");
             Assert.That(EarthDayLook.HitItem(EarthDayScene.Width / 2f, 10f, all), Is.Null, "the sky");
 
-            var start = EarthDayLook.Removal(0f, false)!.Value;
-            Assert.That(start.Alpha == 1f && start.Up == 0f && start.Scale == 1f, Is.True);
-            var half = EarthDayLook.Removal(EarthDayLook.RemovalSeconds / 2f, false)!.Value;
-            Assert.That(half.Alpha, Is.EqualTo(0.5f).Within(1e-4f));
-            Assert.That(half.Up, Is.EqualTo(78f * 0.25f).Within(1e-3f), "78 u²");
-            Assert.That(half.Scale, Is.EqualTo(1f - (0.85f * 0.5f)).Within(1e-4f));
-            Assert.That(EarthDayLook.Removal(EarthDayLook.RemovalSeconds / 2f, true)!.Value.Up, Is.EqualTo(0f), "a shadow stays on the ground");
-            Assert.That(EarthDayLook.Removal(EarthDayLook.RemovalSeconds, false), Is.Null, "gone");
 
             (float hx, float hy) = EarthDayLook.HandAt(cup.Id);
             Assert.That(hx == cx && hy < cup.Y, Is.True, "the hand just over its item");
@@ -191,6 +183,104 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void TheLitter_IsThreePiles_EachSweptIntoTheBin()
+        {
+            Assert.That(EarthDayLook.Piles.Length, Is.EqualTo(3), "the owner's two or three taps");
+            Assert.That(EarthDayLook.Piles.SelectMany(p => p).OrderBy(x => x), Is.EqualTo(EarthDayScene.Cleanup.OrderBy(x => x)), "every piece in one pile");
+            Assert.That(EarthDayLook.Piles.All(p => p.Length == 4), Is.True);
+            for (int k = 1; k < EarthDayLook.Piles.Length; k++)
+            {
+                float above = EarthDayLook.Piles[k - 1].Max(id => EarthDayLook.ItemCentre(id).Y), below = EarthDayLook.Piles[k].Min(id => EarthDayLook.ItemCentre(id).Y);
+                Assert.That(above, Is.LessThanOrEqualTo(below), "the piles from the top of the path down");
+            }
+
+            (float mx, float my) = EarthDayLook.Mouth;
+            foreach (string[] pile in EarthDayLook.Piles)
+            {
+                float Dist(string id) => (float)Math.Sqrt(Math.Pow(EarthDayLook.ItemCentre(id).X - mx, 2) + Math.Pow(EarthDayLook.ItemCentre(id).Y - my, 2));
+                for (int i = 1; i < pile.Length; i++)
+                {
+                    Assert.That(Dist(pile[i - 1]), Is.GreaterThanOrEqualTo(Dist(pile[i])), "the broom takes the farthest first");
+                }
+
+                Assert.That(EarthDayLook.Pile(pile[0]), Is.EqualTo(pile));
+            }
+
+            Assert.That(EarthDayLook.Pile("bench"), Is.Empty);
+            Assert.That(EarthDayLook.BinBox.Left >= 0f && EarthDayLook.BinBox.Right <= EarthDayScene.Width && EarthDayLook.BinBox.Bottom <= EarthDayScene.Height, Is.True, "the bin in the park");
+        }
+
+        [Test]
+        public void ASweptPiece_FliesInAnArcIntoTheBin_AfterItsStroke()
+        {
+            const float x = 200f, y = 900f;
+            var before = EarthDayLook.Flight(2, EarthDayLook.FlightStart(2) - 0.01f, x, y)!.Value;
+            Assert.That(before.X == x && before.Y == y && before.Scale == 1f && !before.Into, Is.True, "in place before its stroke");
+            var mid = EarthDayLook.Flight(2, EarthDayLook.FlightStart(2) + (EarthDayLook.FlightSeconds / 2f), x, y)!.Value;
+            (float mx, float my) = EarthDayLook.Mouth;
+            Assert.That(mid.Y, Is.LessThan(Math.Min(y, my)), "up over both in an arc");
+            Assert.That(mid.Scale < 1f && mid.Scale > 0.6f && !mid.Into && mid.Shadow == 0f, Is.True);
+            var late = EarthDayLook.Flight(2, EarthDayLook.Landing(2) - 0.02f, x, y)!.Value;
+            Assert.That(late.Into && Math.Abs(late.X - mx) < 20f && Math.Abs(late.Y - my) < 60f, Is.True, "dropping into the mouth under the rim");
+            Assert.That(EarthDayLook.Flight(2, EarthDayLook.Landing(2), x, y), Is.Null, "in the bin");
+            Assert.That(EarthDayLook.FlightStart(1), Is.GreaterThan(EarthDayLook.FlightStart(0)), "one after another");
+            Assert.That(EarthDayLook.SweepSeconds(4), Is.EqualTo(EarthDayLook.Landing(3) + EarthDayLook.BumpSeconds).Within(1e-5f));
+            Assert.That(EarthDayLook.SweepSeconds(4), Is.LessThan(2f), "a sweep under two seconds");
+        }
+
+        [Test]
+        public void TheBroom_PopsIn_MovesOntoEachPiece_ThenFades_AndTheBinBumpsAndLeaves()
+        {
+            var points = new[] { (100f, 800f), (300f, 820f), (500f, 900f) };
+            Assert.That(EarthDayLook.Broom(points, -0.1f), Is.Null);
+            var first = EarthDayLook.Broom(points, EarthDayLook.BroomIn / 2f)!.Value;
+            Assert.That(first.X == 100f && first.Alpha > 0f && first.Alpha < 1f, Is.True, "popping in on the first");
+            for (int k = 0; k < points.Length; k++)
+            {
+                var on = EarthDayLook.Broom(points, EarthDayLook.BroomIn + (k * EarthDayLook.Stroke) + (EarthDayLook.Stroke * 0.6f))!.Value;
+                Assert.That(on.X, Is.EqualTo(points[k].Item1).Within(0.01f), "on piece " + k);
+                Assert.That(on.Alpha, Is.EqualTo(1f));
+            }
+
+            float end = EarthDayLook.BroomIn + (points.Length * EarthDayLook.Stroke);
+            Assert.That(EarthDayLook.Broom(points, end + 0.15f)!.Value.Alpha, Is.LessThan(1f), "fading");
+            Assert.That(EarthDayLook.Broom(points, end + 0.31f), Is.Null, "gone");
+            Assert.That(EarthDayLook.Bump(-0.1f), Is.EqualTo((1f, 1f)));
+            Assert.That(EarthDayLook.Bump(EarthDayLook.BumpSeconds / 3f).Y, Is.LessThan(1f), "squashed by a landing");
+            Assert.That(EarthDayLook.Leave(0f), Is.EqualTo((1f, 1f)));
+            Assert.That(EarthDayLook.Leave(EarthDayLook.BinLeave).Alpha, Is.EqualTo(0f), "gone once the last is in");
+            Assert.That(EarthDayLook.Puff(0.1f)!.Value.Alpha, Is.GreaterThan(0f));
+            Assert.That(EarthDayLook.Puff(1f), Is.Null);
+        }
+
+        [Test]
+        public void ThePage_HasASolidHeaderWithTheBarAndShovels_AndAFooterWithTheButtons()
+        {
+            foreach ((MakeoverRegions r, Box screen, Box safe) in Pages())
+            {
+                Assert.That(r.Header.Top, Is.EqualTo(screen.Top), "the header from the screen's top");
+                Assert.That(r.Bar.Bottom <= r.Header.Bottom && r.Plaque.Bottom <= r.Header.Bottom && r.Bar.Top >= safe.Top, Is.True, "the bar and the shovels in it");
+                Assert.That(r.Footer.Bottom, Is.EqualTo(screen.Bottom), "the footer to the screen's bottom");
+                foreach (Box b in new[] { r.Info, r.Close, r.Timer, EarthDayLook.Magnifier(r) })
+                {
+                    Assert.That(b.Top >= r.Footer.Top && b.Bottom <= safe.Bottom && b.Within(safe), Is.True, "(i), the magnifier, the time and close in the footer");
+                }
+
+                Assert.That(r.Logo.Width, Is.EqualTo(0f), "no logo");
+                Assert.That(r.Scene.Bottom, Is.EqualTo(r.Footer.Top).Within(0.5f), "the park on the footer");
+                Assert.That(r.Scene.Top, Is.LessThanOrEqualTo(r.Header.Bottom + 0.5f), "no gap under the header");
+                Assert.That(r.Header.Bottom - r.Scene.Top, Is.LessThanOrEqualTo((r.Scene.Height * EarthDayLook.MaxHidden) + 1f), "at most its sky hidden");
+                Assert.That(r.Scene.Width <= screen.Width + 0.5f && Math.Abs(r.Scene.CenterX - screen.CenterX) < 0.5f, Is.True);
+                Assert.That(r.Caption.Bottom <= r.Footer.Top && r.Again.Bottom <= r.Footer.Top, Is.True, "the caption over the footer");
+            }
+
+            (MakeoverRegions phone, Box s1, _) = Pages().First();
+            Assert.That(phone.Scene.Width, Is.EqualTo(s1.Width).Within(0.5f), "a usual phone: the park as wide as the screen");
+            Box fitted = MakeoverFinaleLook.FitWidth(new Box(0f, 0f, 1080f, 2340f), 1080, 1916);
+            Assert.That(fitted.Width == 1080f && fitted.Height == 1916f && fitted.CenterY == 1170f, Is.True, "the video at its own size, whole");
+        }
+
+        [Test]
         public void TheSketch_FadesInAndOut_OverTheScene_AndTheMagnifierStandsBesideInfo()
         {
             Assert.That(EarthDayLook.SketchAlpha(0f, -1f), Is.EqualTo(0f));
@@ -202,7 +292,7 @@ namespace Bloomlings.Client.Tests
             {
                 Box magnifier = EarthDayLook.Magnifier(r);
                 Assert.That(EarthDayLook.SketchBox(r), Is.EqualTo(r.Scene), "the sketch aligned with the scene");
-                Assert.That(magnifier.Width == r.Info.Width && magnifier.Left > r.Info.Right && magnifier.Right < r.Logo.Left + (r.Logo.Width * 0.25f), Is.True, "beside info");
+                Assert.That(magnifier.Width == r.Info.Width && magnifier.Left > r.Info.Right && magnifier.Right < r.Timer.Left, Is.True, "beside info, before the time");
                 Assert.That(magnifier.Within(safe), Is.True, "in the safe area");
                 Assert.That(EarthDayLook.SketchCaption(r).Within(safe), Is.True);
             }
@@ -250,7 +340,7 @@ namespace Bloomlings.Client.Tests
             string notices = File.ReadAllText(Path.Combine(Application.dataPath, "..", "THIRD_PARTY_NOTICES.md"));
             string source = File.ReadAllText(Path.Combine(Application.dataPath, "Bloomlings", "Art", "Decor", "SOURCE.md"));
             var pictures = EarthDayScene.Layers.Select(l => l.Picture)
-                .Concat(new[] { OwnerPictures.EarthDayBubble, OwnerPictures.EarthDayShovel, OwnerPictures.EarthDayZoom, OwnerPictures.EarthDaySketch })
+                .Concat(new[] { OwnerPictures.EarthDayBubble, OwnerPictures.EarthDayShovel, OwnerPictures.EarthDayZoom, OwnerPictures.EarthDaySketch, OwnerPictures.EarthDayBroom, OwnerPictures.EarthDayBin })
                 .Concat(new[] { OwnerPictures.EarthDayFinaleStill, OwnerPictures.EarthDayFinaleBlur })
                 .Concat(EarthDayPlan.ChestNames.SelectMany(name => new[] { OwnerPictures.EarthDayChest(name, false), OwnerPictures.EarthDayChest(name, true) }))
                 .Distinct()

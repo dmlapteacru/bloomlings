@@ -962,21 +962,34 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Decor/earthday-shovel.png`): five to start, a win's tokens (`MiniGameToken.EarthShovel`, flying into the bubble), ten on a
   tap on none (the prototype's test). The scene is the kit's `EarthDayScene` (written by `tools/earth-day/prepare_earthday.py`
   from his scene.json, never by hand: 887 × 1774, the morning, day and sunset parks, the objects and their shadows in z order,
-  each step's `durationMs`) drawn by his Preview.html (`EarthDayLook`): step 1 is the cleanup, twelve pieces of litter tapped
-  away one by one (the first pays the step's price, the others free, the hand's price pill gone once it is paid; his ellipse of radii max(74, w × 0.72), max(66, h × 0.71);
-  each lifting by 78 u², shrinking by 85 % and fading in 0.33 s; the hand over the piece nearest the path's middle (`EarthDayLook.CleanupHand`) and, after a quiet 1.2 s and every
+  each step's `durationMs`) drawn by his Preview.html (`EarthDayLook`): step 1 is the cleanup, since the owner's word and his broom
+  and bin of 2026-12-21 («слишком много тапать, лучше тапнуть 2-3 раза чтоб убрать все ... метла ... в мусорку») twelve pieces of
+  litter in three piles by height (`EarthDayLook.Piles`), a tap on a piece (his ellipse of radii max(74, w × 0.72), max(66, h ×
+  0.71)) sweeping its whole pile in one write (`MakeoverEvent.CleanupGroup`, `MakeoverSession.ClearGroup`; the first pile pays the
+  step's price, the hand's price pill gone once it is paid): his broom (`Decor/earthday-broom.png`) popping in on the piece
+  farthest from his bin (`Decor/earthday-bin.png`, on the lawn at the path's right, `BinBox`), moving onto each in turn with a
+  swing and dust puffs, each piece flying in an arc into the bin, which bumps as it lands (`Broom`, `Flight`, `Bump`, `Puff`;
+  under 2 s a pile, `SweepSeconds`, no tap and no hand meanwhile, `CleanupBusy`), the bin hopping away after the last pile
+  (`Leave`, the step's appearance `CleanupSeconds`); the hand over the piece nearest the path's middle (`EarthDayLook.CleanupHand`) and, after a quiet 1.2 s and every
   3.2 s, his hint ring round it, cream in an orange glow); every other step's objects after their delays fading in over their
   first third while they grow from their pivots with a 9 % overshoot, the fence's boards dropping in and its rails stretching,
   the park's light and the wet pond fading over what they replace, the bud fading as the lotus opens. The pond's water from
   step 4 is his PondFlow shader baked offline into 96 overlay frames of a 6 s loop (`tools/water-flow/`, its README the
   principle kept for other animations: a shader's `lerp(c, W, v)` / `c (1 + v)` is exactly an alpha overlay; `playtest/herovideo/
   earthday-water-NNN.webp`), drawn over the wet pond's crop two neighbours cross-faded, asked for without holding the page.
-  The magnifier beside (i) (the owner's `Decor/earthday-zoom.png`) shows his sketch of the park done over the scene
+  Since the owner's word of 2026-12-21 («шапка растянута ... поставить сплошной фон, убрать лого, наверху только прогресс и
+  лопатки, инфо, лупу и крестик в футер ... ограничить до 3–4») the page is the kit's `EarthDayLook.Page` (`MakeoverEvent.Layout`):
+  a solid deep green header with only the bar and the shovels' plaque, a footer with (i), the magnifier, the time left and the red
+  close (`band`, `band_edge` and a soft shade on the scene, slot `ui.minigame.earthday.band`), no logo (`ShowsLogo`), the park as
+  wide as the screen standing on the footer with at most 18 % of it (its sky) under the header (`MaxHidden`, else smaller with its
+  sides mirrored), and at most three hands, the first pieces in the steps' order (`MaxHands`). The magnifier beside (i) (the owner's `Decor/earthday-zoom.png`) shows his sketch of the park done over the scene
   (`Decor/earthday-sketch.jpg`, cross-faded in 0.3 s, a caption on the dark pill; a tap or back closes it), shown by itself on
   the first entry once (the game's mark `flags=sketch_seen`, `MakeoverGame.Flags`, written only when set, so Rooftop's file is
-  unchanged). The title is a logo (Earth leaf green over Day sky blue), the bar green; the explainer lights the magnifier, the
+  unchanged). The title's logo (Earth leaf green over Day sky blue) stays for the bubble's sheet but not the page; the bar green; the explainer lights the magnifier (its caption over the footer), the
   chests, the shovels and the hand. The last piece plays the framework's finale with his video (289 frames at 24 a second,
-  `playtest/herovideo/earthday-finale-NNN.webp`, `playtest/audio/earthday-finale.m4a`) and the grand chest credited once
+  `playtest/herovideo/earthday-finale-NNN.webp`, since the owner's word of 2026-12-21 at its own 1080 × 1916, about 36 MB, drawn
+  across the screen's width whole over a copy of itself darkened by 84 %, `VideoFitsWidth`, `MakeoverFinaleLook.FitWidth`;
+  `playtest/audio/earthday-finale.m4a`) and the grand chest credited once
   through `EventRewards`. Tokens `minigame.earthday.*`, slots `ui.minigame.earthday.*`; `EarthDayGameTests`, `EarthDayLookTests`;
   preview frames 780–799, `--earthday-motion`. Unity is not ported.
 - Butterfly Catch, a mini-game (the owner's Butterfly_Catch.zip of 2026-12-19, his demo V2 with its README, shapes.json and

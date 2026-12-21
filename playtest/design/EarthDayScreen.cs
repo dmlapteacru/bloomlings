@@ -55,6 +55,32 @@ namespace Bloomlings.Playtest.Design
 
         public override float Seconds(int step) => EarthDayLook.Seconds(step);
 
+        /// <summary>The scene between a solid header (the bar and the shovels) and a footer ((i), the magnifier, the time, close; the owner's word of 2026-12-21).</summary>
+        public override MakeoverRegions Layout(Box screen, Box safe, float u) => EarthDayLook.Page(screen, safe, u, SceneWidth, SceneHeight);
+
+        /// <summary>Three hands at most (the owner's word of 2026-12-21: "too many to choose from, limit it to 3–4").</summary>
+        public override int MaxHands => 3;
+
+        /// <summary>No logo in the header (the owner's word of 2026-12-21).</summary>
+        public override bool ShowsLogo => false;
+
+        /// <summary>The finale at the video's own size over its darkened copy (the owner's word of 2026-12-21).</summary>
+        public override bool VideoFitsWidth => true;
+
+        /// <summary>A tap on a piece of litter sweeps its whole pile into the bin (<see cref="EarthDayLook.Piles"/>).</summary>
+        public override IReadOnlyList<string> CleanupGroup(MakeoverSession s, string item)
+        {
+            IReadOnlyList<string> pile = EarthDayLook.Pile(item);
+            return pile.Count > 0 ? pile : new[] { item };
+        }
+
+        /// <summary>While the broom sweeps a pile no other tap is taken and no hand shows.</summary>
+        public override bool CleanupBusy(MakeoverSession s, float now)
+        {
+            (float at, int count) = EarthDayScreen.LastSweep(s);
+            return at >= 0f && now - at < EarthDayLook.SweepSeconds(count);
+        }
+
         public override void DrawScene(IPainter p, MakeoverRegions r, MakeoverSession s, float now) => EarthDayScreen.Scene(p, r, s, now);
 
         public override void SceneTaps(IPainter p, DesignApp app, MakeoverRegions r, MakeoverSession s, float now) => EarthDayScreen.SceneTaps(p, app, r, s, now);
@@ -119,8 +145,19 @@ namespace Bloomlings.Playtest.Design
         public override Explainer Guide(IPainter p, DesignApp app, MakeoverSession s)
         {
             MakeoverRegions r = MakeoverScreen.Regions(p, this);
+            Explainer ex = MakeoverScreen.Guide(p, app, s);
+            // The magnifier in the footer (since 2026-12-21): its caption over it at the left, its arrow down onto it, first.
             var magnifier = new ExplainItem(PlaytestText.T("minigame.earthday.explain.magnifier")) { CaptionUnits = 44f };
-            return MakeoverScreen.Guide(p, app, s, magnifier, EarthDayLook.Magnifier(r));
+            (_, _, Box block) = Explainers.Caption(p, magnifier);
+            Box part = EarthDayLook.Magnifier(r);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            float margin = p.U(ExplainerLook.MarginUnits), arrow = p.U(120f);
+            magnifier.At(Math.Max(safe.Left + margin + (block.Width / 2f), Math.Min(safe.Right - margin - (block.Width / 2f), part.CenterX)), part.Top - arrow - (block.Height / 2f))
+                .SpotCircle(part.CenterX, part.CenterY, part.Width / 2f, 8f)
+                .ArrowTo(part, ExplainerEdge.Top, ExplainerEdge.Bottom, 0.5f);
+            ex.Items.Insert(0, magnifier);
+            ex.TapY = Math.Min(ex.TapY, part.Top - arrow - block.Height - p.U(70f));
+            return ex;
         }
     }
 
@@ -290,7 +327,7 @@ namespace Bloomlings.Playtest.Design
 
             // The park's light round the scene (the one showing; the new one fading over it while it appears).
             (int under, int over, float fade) = Park(built, bought, since, appearing);
-            if (r.Scene.Top > r.Screen.Top + 0.5f)
+            if (r.Scene.Top > r.Header.Bottom + 0.5f)
             {
                 var band = new Box(r.Scene.Left, r.Screen.Top, r.Scene.Right, r.Scene.Top + 1f);
                 Around(p, LayerPictures[under], band, null);
@@ -323,14 +360,15 @@ namespace Bloomlings.Playtest.Design
                 MakeoverLayer l = layers[i];
                 if (EarthDayLook.IsCleanup(l.Group))
                 {
-                    // A cleanup item and its shadow: in place until tapped, then lifted away (also once its step is built).
+                    // A cleanup item and its shadow: in place until swept (the item then flies into the bin, drawn after the
+                    // park; its shadow fades where it lay as it leaves).
                     if (!game.IsCleared(l.Group))
                     {
                         Layer(p, r, l, i, 1f, 1f, 1f, 0f, centre: true);
                     }
-                    else if (s.ClearedAt(l.Group) is float at && at >= 0f && EarthDayLook.Removal(now - at, l.Shadow) is { } gone)
+                    else if (l.Shadow && Swept(s, l.Group, now) is { } flight && flight.Shadow > 0f)
                     {
-                        Layer(p, r, l, i, gone.Alpha, gone.Scale, gone.Scale, gone.Up, centre: true);
+                        Layer(p, r, l, i, flight.Shadow, 1f, 1f, 0f, centre: true);
                     }
 
                     continue;
@@ -381,8 +419,261 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            Sweep(p, r, s, now);
             Hint(p, r, s, now);
             p.PopClip();
+            Bands(p, r);
+        }
+
+        // ---- The bands (the owner's word of 2026-12-21) -------------------------------------------------------------------------
+
+        /// <summary>The solid header and footer over the scene's top and foot, each with a leaf-green line along its edge and a soft shade on the scene.</summary>
+        private static void Bands(IPainter p, MakeoverRegions r)
+        {
+            p.Mark("ui.minigame.earthday.band");
+            float line = p.U(4f), shade = p.U(EarthDayLook.BandShade);
+            p.FillRect(r.Header, C.EarthDayBand);
+            p.FillRect(r.Footer, C.EarthDayBand);
+            const int strips = 6;
+            for (int k = 0; k < strips; k++)
+            {
+                float a = 0.22f * (1f - (k / (float)strips));
+                float h = shade / strips;
+                p.FillRect(new Box(r.Header.Left, r.Header.Bottom + (k * h), r.Header.Right, r.Header.Bottom + ((k + 1) * h)), C.EarthDayFinaleBlack.WithAlpha(a));
+                p.FillRect(new Box(r.Footer.Left, r.Footer.Top - ((k + 1) * h), r.Footer.Right, r.Footer.Top - (k * h)), C.EarthDayFinaleBlack.WithAlpha(a));
+            }
+
+            p.FillRect(new Box(r.Header.Left, r.Header.Bottom - line, r.Header.Right, r.Header.Bottom), C.EarthDayBandEdge);
+            p.FillRect(new Box(r.Footer.Left, r.Footer.Top, r.Footer.Right, r.Footer.Top + line), C.EarthDayBandEdge);
+        }
+
+        // ---- The sweep (the owner's word and pictures of 2026-12-21) -----------------------------------------------------------
+
+        /// <summary>The broom's and the bin's pictures (the owner's).</summary>
+        public static readonly string BroomPicture = Picture(OwnerPictures.EarthDayBroom), BinPicture = Picture(OwnerPictures.EarthDayBin);
+
+        /// <summary>The broom's size in the scene (scene pixels across; its picture's 384 × 405), its bristles' middle and its grip in its picture.</summary>
+        private const float BroomWidth = 230f, BristleX = 0.3f, BristleY = 0.76f, GripX = 0.88f, GripY = 0.08f;
+
+        /// <summary>The last tap's sweep on this page: when, and how many items it swept (−1, 0: none).</summary>
+        internal static (float At, int Count) LastSweep(MakeoverSession s)
+        {
+            float last = -1f;
+            int count = 0;
+            foreach (string id in EarthDayScene.Cleanup)
+            {
+                float at = s.ClearedAt(id);
+                if (at > last)
+                {
+                    last = at;
+                    count = 1;
+                }
+                else if (at >= 0f && at == last)
+                {
+                    count++;
+                }
+            }
+
+            return (last, count);
+        }
+
+        /// <summary>A swept item's place in its sweep (its index among the items cleared by the same tap, in the broom's order), or −1.</summary>
+        private static int SweepIndex(MakeoverSession s, string id, float at)
+        {
+            int k = 0;
+            foreach (string other in EarthDayLook.Pile(id))
+            {
+                if (other == id)
+                {
+                    return k;
+                }
+
+                if (s.ClearedAt(other) == at)
+                {
+                    k++;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>Item <paramref name="id"/>'s flight if a tap on this page swept it (null: never swept here, or in the bin).</summary>
+        private static (float X, float Y, float Scale, float Turn, bool Into, float Shadow)? Swept(MakeoverSession s, string id, float now)
+        {
+            float at = s.ClearedAt(id);
+            int k = at >= 0f ? SweepIndex(s, id, at) : -1;
+            if (k < 0)
+            {
+                return null;
+            }
+
+            (float x, float y) = EarthDayLook.ItemCentre(id);
+            return EarthDayLook.Flight(k, now - at, x, y);
+        }
+
+        /// <summary>
+        /// The sweep (the owner's word of 2026-12-21: "a broom sweeping, the wind carrying it all into the bin"): his bin on the lawn
+        /// while litter remains (bumping as each item lands, hopping away once the last is in), the swept items flying into it (under
+        /// it once they drop past its rim), the dust of each stroke and his broom moving from item to item, flicking each.
+        /// </summary>
+        private static void Sweep(IPainter p, MakeoverRegions r, MakeoverSession s, float now)
+        {
+            MakeoverGame game = s.Game;
+            int step = s.Plan.CleanupStep;
+            (float at, int count) = LastSweep(s);
+            float t = at >= 0f ? now - at : -1f;
+            bool built = game.IsBuilt(step);
+            bool leaving = built && s.BoughtStep == step && t >= 0f && t < EarthDayLook.CleanupSeconds;
+            if (built && !leaving)
+            {
+                return;
+            }
+
+            // The items flying, those dropping in under the bin.
+            if (t >= 0f && t < EarthDayLook.SweepSeconds(count))
+            {
+                FlyingItems(p, r, s, now, into: true);
+            }
+
+            // The bin: bumping as each item lands; leaving once the last one is in.
+            float sx = 1f, sy = 1f, alpha = 1f;
+            if (t >= 0f)
+            {
+                for (int k = 0; k < count; k++)
+                {
+                    (float bx, float by) = EarthDayLook.Bump(t - EarthDayLook.Landing(k));
+                    sx = Math.Max(sx, bx);
+                    sy = Math.Min(sy, by);
+                }
+
+                if (leaving)
+                {
+                    (float scale, float a) = EarthDayLook.Leave(t - EarthDayLook.Landing(count - 1) - (EarthDayLook.BumpSeconds * 0.5f));
+                    sx *= scale;
+                    sy *= scale;
+                    alpha = a;
+                }
+            }
+
+            if (alpha > 0.001f && sx > 0.001f)
+            {
+                p.Mark("ui.minigame.earthday.bin");
+                Box bin = MakeoverLook.SceneBox(r, EarthDayLook.BinBox.Left, EarthDayLook.BinBox.Top, EarthDayLook.BinBox.Width, EarthDayLook.BinBox.Height);
+                p.PushAlpha(alpha);
+                float foot = bin.Bottom - (bin.Height * 0.02f), shadowR = bin.Width * 0.46f * sx;
+                p.PushSquash(1f, 0.16f, bin.CenterX, foot);
+                p.FillCircle(bin.CenterX, foot, shadowR, C.EarthDayFinaleBlack.WithAlpha(0.22f));
+                p.PopTransform();
+                p.PushSquash(sx, sy, bin.CenterX, bin.Bottom);
+                if (!Kit.OwnerPicture(p, BinPicture, bin))
+                {
+                    p.FillRect(bin.Inset(bin.Width * 0.12f), C.EarthDayMarkerRing);
+                }
+
+                p.PopTransform();
+                p.PopAlpha();
+            }
+
+            if (t < 0f || t >= EarthDayLook.SweepSeconds(count))
+            {
+                return;
+            }
+
+            FlyingItems(p, r, s, now, into: false);
+
+            // The broom over the swept items, the dust of each stroke under it.
+            var points = new List<(float X, float Y)>(count);
+            foreach (string[] pile in EarthDayLook.Piles)
+            {
+                foreach (string id in pile)
+                {
+                    if (s.ClearedAt(id) == at)
+                    {
+                        points.Add(EarthDayLook.ItemCentre(id));
+                    }
+                }
+            }
+
+            p.Mark("ui.minigame.earthday.sweep");
+            for (int k = 0; k < points.Count; k++)
+            {
+                float start = EarthDayLook.BroomIn + (k * EarthDayLook.Stroke);
+                for (int j = 0; j < 3; j++)
+                {
+                    if (EarthDayLook.Puff(t - start - (j * 0.06f)) is { } puff)
+                    {
+                        (float x, float y) = MakeoverLook.At(r, points[k].X + ((j - 1) * 26f), points[k].Y + 18f - puff.Up);
+                        p.FillCircle(x, y, 26f * puff.Size * r.Scale, C.EarthDayDust.WithAlpha(puff.Alpha));
+                    }
+                }
+            }
+
+            if (EarthDayLook.Broom(points, t) is { } broom && p.SpriteSize(BroomPicture) is (int Width, int Height) size && size.Width > 0)
+            {
+                p.Mark("ui.minigame.earthday.broom");
+                float w = BroomWidth * r.Scale * broom.Scale, h = w * size.Height / size.Width;
+                (float bx, float by) = MakeoverLook.At(r, broom.X, broom.Y);
+                bool flip = broom.X > EarthDayLook.Mouth.X;
+                float dir = flip ? -1f : 1f;
+                // The bristles' middle on the item, a little behind it (away from the bin), the handle up.
+                float left = bx - (w * (flip ? 1f - BristleX : BristleX)) - (dir * w * 0.08f), top = by - (h * BristleY);
+                var box = new Box(left, top, left + w, top + h);
+                float gx = box.Left + (w * (flip ? 1f - GripX : GripX)), gy = box.Top + (h * GripY);
+                p.PushAlpha(broom.Alpha);
+                p.PushRotate(broom.Swing * dir, gx, gy);
+                if (flip)
+                {
+                    p.PushSquash(-1f, 1f, box.CenterX, box.CenterY);
+                }
+
+                p.Sprite(BroomPicture, box);
+                if (flip)
+                {
+                    p.PopTransform();
+                }
+
+                p.PopTransform();
+                p.PopAlpha();
+            }
+        }
+
+        /// <summary>The items in flight: <paramref name="into"/> those dropping past the bin's rim (drawn under it), else those still over it.</summary>
+        private static void FlyingItems(IPainter p, MakeoverRegions r, MakeoverSession s, float now, bool into)
+        {
+            MakeoverLayer[] layers = EarthDayScene.Layers;
+            for (int i = 0; i < layers.Length; i++)
+            {
+                MakeoverLayer l = layers[i];
+                if (l.Shadow || !EarthDayLook.IsCleanup(l.Group) || l.Id != l.Group || !(Swept(s, l.Id, now) is { } f) || f.Into != into)
+                {
+                    continue;
+                }
+
+                string picture = LayerPictures[i];
+                if (!(p.SpriteSize(picture) is (int Width, int Height) size) || size.Width <= 0)
+                {
+                    continue;
+                }
+
+                p.Mark(Slots.Layer);
+                Box box = MakeoverLook.SceneBox(r, l.X, l.Y, l.W, l.H);
+                (float x, float y) = MakeoverLook.At(r, f.X, f.Y);
+                p.PushTransform(x - box.CenterX, y - box.CenterY, f.Scale, box.CenterX, box.CenterY);
+                p.PushRotate(f.Turn, box.CenterX, box.CenterY);
+                if (l.Flip)
+                {
+                    p.PushSquash(-1f, 1f, box.CenterX, box.CenterY);
+                }
+
+                p.SpritePart(picture, new Box(0f, 0f, size.Width, size.Height), box);
+                if (l.Flip)
+                {
+                    p.PopTransform();
+                }
+
+                p.PopTransform();
+                p.PopTransform();
+            }
         }
 
         /// <summary>
@@ -664,7 +955,7 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            MakeoverClear cleared = s.Clear(app.Now, item);
+            MakeoverClear cleared = s.ClearGroup(app.Now, EarthDayEvent.Instance.CleanupGroup(s, item));
             (s as EarthDaySession)?.Quiet(app.Now);
             app.Sound.Play(cleared == MakeoverClear.Built || cleared == MakeoverClear.Cleared ? SoundCue.PodDone : SoundCue.Refused);
         }
@@ -730,7 +1021,8 @@ namespace Bloomlings.Playtest.Design
                 p.SpritePart(SketchPicture, new Box(0f, 0f, size.Width, size.Height), EarthDayLook.SketchBox(r));
             }
 
-            EarthDayEvent.Instance.DrawLogo(p, r.Logo);
+            // The page has no logo since 2026-12-21; the sketch keeps it where the header showed it.
+            EarthDayEvent.Instance.DrawLogo(p, MakeoverLook.Page(r.Screen, r.Safe, r.Unit, EarthDayScene.Width, EarthDayScene.Height).Logo);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", null);
             Box caption = EarthDayLook.SketchCaption(r);
             Box pill = caption.Inset(caption.Width * 0.08f, -caption.Height * 0.45f);

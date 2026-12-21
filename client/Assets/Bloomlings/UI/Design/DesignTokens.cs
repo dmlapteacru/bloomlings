@@ -196,6 +196,9 @@ namespace Bloomlings.Client.UI.Design
             public static readonly Rgba EarthDayHint = Rgba.FromHex("#FFF7AE");
             public static readonly Rgba EarthDayHintGlow = Rgba.FromHex("#FFA000");
             public static readonly Rgba EarthDaySketchPaper = Rgba.FromHex("#F3EEE2");
+            public static readonly Rgba EarthDayBand = Rgba.FromHex("#1E4A2C");
+            public static readonly Rgba EarthDayBandEdge = Rgba.FromHex("#6DBE45");
+            public static readonly Rgba EarthDayDust = Rgba.FromHex("#EADFC5");
 
             /// <summary>
             /// Butterfly Catch (the owner's demo of 2026-12-19): the night's stand-in while his meadow loads, the insects' shadows,
@@ -980,6 +983,9 @@ namespace Bloomlings.Client.UI.Design
                 ["minigame.earthday.hint"] = EarthDayHint,
                 ["minigame.earthday.hint_glow"] = EarthDayHintGlow,
                 ["minigame.earthday.sketch_paper"] = EarthDaySketchPaper,
+                ["minigame.earthday.band"] = EarthDayBand,
+                ["minigame.earthday.band_edge"] = EarthDayBandEdge,
+                ["minigame.earthday.dust"] = EarthDayDust,
                 ["minigame.butterfly.night_top"] = ButterflyNightTop,
                 ["minigame.butterfly.night_bottom"] = ButterflyNightBottom,
                 ["minigame.butterfly.shadow"] = ButterflyShadow,

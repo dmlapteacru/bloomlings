@@ -64,10 +64,14 @@ ICONS = [
     ('Extras/bubble.png', 'bubble-earthday.png', 512),
     ('Extras/zoom.png', 'earthday-zoom.png', 192),
     ('owner-shovel.png', 'earthday-shovel.png', 192),
+    # The owner's broom and bin of 2026-12-21 (the cleanup swept into the bin in three taps).
+    ('owner-broom.png', 'earthday-broom.png', 384),
+    ('owner-bin.png', 'earthday-bin.png', 384),
 ]
 # Alpha under this is the faint noise round an icon.
 FAINT = 8
-FINALE_WIDTH = 720
+# The video at its own width (the owner's word of 2026-12-21: "keep the original size", it looked soft cut to 720 px).
+FINALE_WIDTH = 1080
 FINALE_QUALITY = 78
 FINALE_BLUR = 12
 

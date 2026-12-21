@@ -142,13 +142,21 @@ namespace Bloomlings.Playtest.Preview
                 Expect(first.EarthDay.SketchOpen, "a fresh park shows it again");
             });
 
-            yield return new Fixture(782, "earthday-start", "The littered park: the owner's morning across the screen, the logo, the green bar with the chapters' chests, the shovels' plaque (5), the time left, the magnifier beside (i); the hand over the first piece of litter with its shovel price, the hint ring breathing round it after a quiet moment", (p, data) =>
+            yield return new Fixture(782, "earthday-start", "The littered park between the solid header (the green bar with the chapters' chests and the shovels' plaque, 5) and the footer ((i), the magnifier, the time left, the red close; the owner's word of 2026-12-21, no logo), the park standing on the footer, its sky under the header; the bin on the lawn; the hand over a piece of litter with its shovel price, the hint ring breathing round it after a quiet moment", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, EarthDayPlan.StartShovels);
                 MakeoverRegions r = EarthDayScreen.Regions(p);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 Expect(new[] { r.Info, r.Close, r.Logo, r.Bar, r.Timer, r.Caption, r.Plaque, EarthDayLook.Magnifier(r) }.All(b => b.Within(safe)), "the page's parts in the safe area");
-                Expect(EarthDayLook.Magnifier(r).Right < r.Logo.Left + (r.Logo.Width * 0.2f), "the magnifier beside (i), clear of the logo");
+                p.Slots.Clear();
+                Run(app, p, 0.1f);
+                Expect(new[] { r.Info, r.Close, r.Timer, EarthDayLook.Magnifier(r) }.All(b => b.Top >= r.Footer.Top && b.Bottom <= r.Footer.Bottom), "(i), the magnifier, the time and close in the footer");
+                Expect(new[] { r.Bar, r.Plaque }.All(b => b.Bottom <= r.Header.Bottom), "only the bar and the shovels in the header");
+                Expect(EarthDayLook.Magnifier(r).Left > r.Info.Right && EarthDayLook.Magnifier(r).Right < r.Timer.Left && r.Timer.Right < r.Close.Left, "(i), the magnifier, the time and close in a row");
+                Expect(r.Scene.Top <= r.Header.Bottom && Math.Abs(r.Scene.Bottom - r.Footer.Top) < 1f, "the park on the footer, its top under the header");
+                Expect(r.Header.Bottom - r.Scene.Top <= r.Scene.Height * EarthDayLook.MaxHidden + 1f, "at most its sky hidden");
+                Expect(p.Slots.Contains("ui.minigame.earthday.band") && !p.Slots.Contains("ui.minigame.earthday.logo"), "the solid bands, no logo");
+                Expect(p.Slots.Contains("ui.minigame.earthday.bin"), "the bin on the lawn");
                 string morning = EarthDayScreen.Picture(OwnerPictures.EarthDayMorning);
                 Expect(p.DrawnSprites.Contains(morning) == p.HasSprite(morning), "the owner's morning");
                 Expect(p.Slots.Contains("ui.minigame.earthday.marker") && Shows(p, EarthDayPlan.Plan.Price(EarthDayPlan.CleanupStep).ToString(System.Globalization.CultureInfo.InvariantCulture)), "the hand with the cleanup's price");
@@ -158,39 +166,42 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.earthday.hint"), "the hint ring after a quiet moment");
             });
 
-            yield return new Fixture(783, "earthday-cleanup", "Clearing the litter: the first piece tapped pays one shovel (5 → 4), the next ones free; a piece lifting, shrinking and fading 0.15 s after its tap, the hand moved on to the next one", (p, data) =>
+            yield return new Fixture(783, "earthday-cleanup", "Sweeping the litter in three taps (the owner's word of 2026-12-21): the first pile tapped pays one shovel (5 → 4) and his broom sweeps it into his bin, no other tap meanwhile; the second pile free; the third builds the step; the frame 0.55 s into the last sweep: the broom on its second piece with its dust, the pieces flying into the bin", (p, data) =>
             {
                 DesignApp app = Open(p, data, 0, EarthDayPlan.StartShovels);
                 MakeoverRegions r = EarthDayScreen.Regions(p);
+                MakeoverGame game = app.EarthDay.Game;
+                Expect(EarthDayLook.Piles.Length == 3 && EarthDayLook.Piles.Sum(x => x.Length) == EarthDayPlan.CleanupItems.Count, "three piles of the twelve pieces");
                 Tap(p, Item(p, "clean_three"));
                 Run(app, p, 0.05f);
-                MakeoverGame game = app.EarthDay.Game;
-                Expect(game.IsCleared("clean_three") && game.Currency == EarthDayPlan.StartShovels - EarthDayPlan.Plan.Price(EarthDayPlan.CleanupStep) && game.CleanupPaid, "the first piece pays the price");
+                IReadOnlyList<string> first = EarthDayLook.Pile("clean_three");
+                Expect(first.All(game.IsCleared) && game.Remaining.Count == EarthDayPlan.CleanupItems.Count - first.Count, "one tap sweeps its whole pile");
+                Expect(game.Currency == EarthDayPlan.StartShovels - EarthDayPlan.Plan.Price(EarthDayPlan.CleanupStep) && game.CleanupPaid, "the first pile pays the price");
                 Expect(app.EarthDay.SpentAt >= 0f, "the price dropping from the plaque");
-                Run(app, p, EarthDayLook.RemovalSeconds + 0.1f);
-                foreach (string id in new[] { "clean_one", "clean_seven", "clean_eleven" })
-                {
-                    (float x, float y) = EarthDayScreen.ItemOnPage(r, id);
-                    EarthDayScreen.TapScene(app, r, app.EarthDay, x, y);
-                    Run(app, p, 0.1f);
-                    Expect(game.IsCleared(id), id + " cleared");
-                }
-
-                Expect(game.Currency == EarthDayPlan.StartShovels - EarthDayPlan.Plan.Price(EarthDayPlan.CleanupStep), "the next ones free");
-                Expect(Saved(data).Remaining.Count == EarthDayPlan.CleanupItems.Count - 4, "written");
-                EarthDayScreen.TapScene(app, r, app.EarthDay, r.Scene.Left + 2f, r.Scene.Top + 2f);
-                Expect(game.Remaining.Count == EarthDayPlan.CleanupItems.Count - 4, "a tap on the sky clears nothing");
-                // A tap on a piece the hand's pill covers (the paper under the next leaf's hand on a tall page) clears that piece.
-                string? hand = app.EarthDay.Event.CleanupTarget(app.EarthDay);
-                Tap(p, Item(p, "clean_eight"));
+                Expect(Saved(data).Remaining.Count == EarthDayPlan.CleanupItems.Count - first.Count, "written once");
+                string other = EarthDayLook.Piles.First(x => !x.Contains("clean_three"))[0];
+                (float ox, float oy) = EarthDayScreen.ItemOnPage(r, other);
+                EarthDayScreen.TapScene(app, r, app.EarthDay, ox, oy);
+                Expect(!game.IsCleared(other), "no other tap while the broom sweeps");
+                p.Slots.Clear();
+                Run(app, p, 0.4f);
+                Expect(p.Slots.Contains("ui.minigame.earthday.broom") == p.HasSprite(EarthDayScreen.BroomPicture) && p.Slots.Contains("ui.minigame.earthday.sweep"), "the broom and its dust");
+                Expect(!p.Slots.Contains("ui.minigame.earthday.marker"), "no hand while it sweeps");
+                Run(app, p, EarthDayLook.SweepSeconds(first.Count));
+                Expect(p.Slots.Contains("ui.minigame.earthday.marker"), "the hand back on the next pile");
+                EarthDayScreen.TapScene(app, r, app.EarthDay, ox, oy);
                 Run(app, p, 0.05f);
-                Expect(game.IsCleared("clean_eight") && hand != null && hand != "clean_eight" && !game.IsCleared(hand), "the tapped piece cleared, not the hand's");
-                Run(app, p, EarthDayLook.RemovalSeconds + 0.1f);
-                (float tx, float ty) = EarthDayScreen.ItemOnPage(r, "clean_five");
-                EarthDayScreen.TapScene(app, r, app.EarthDay, tx, ty);
-                Run(app, p, 0.15f);
-                Expect(EarthDayLook.Removal(app.Now - app.EarthDay.ClearedAt("clean_five"), false) is { } pose && pose.Alpha < 1f && pose.Alpha > 0f, "a piece mid-way off");
-                Expect(p.Slots.Contains("ui.minigame.earthday.marker"), "the hand on the next piece");
+                Expect(EarthDayLook.Pile(other).All(game.IsCleared) && game.Currency == EarthDayPlan.StartShovels - EarthDayPlan.Plan.Price(EarthDayPlan.CleanupStep), "the second pile free");
+                Run(app, p, EarthDayLook.SweepSeconds(4));
+                Expect(!game.IsBuilt(EarthDayPlan.CleanupStep) && game.Remaining.Count == 4, "one pile left");
+                string last = game.Remaining[0];
+                Tap(p, Item(p, last));
+                Run(app, p, 0.05f);
+                Expect(game.IsBuilt(EarthDayPlan.CleanupStep) && app.EarthDay.BoughtStep == EarthDayPlan.CleanupStep, "the third tap builds the step");
+                Expect(app.EarthDay.Busy(app.Now) && EarthDayLook.Seconds(EarthDayPlan.CleanupStep) >= EarthDayLook.SweepSeconds(4) + EarthDayLook.BinLeave, "the sweep and the bin leaving are the step's appearance");
+                p.Slots.Clear();
+                Run(app, p, 0.5f);
+                Expect(p.Slots.Contains("ui.minigame.earthday.bin") && p.Slots.Contains("ui.minigame.earthday.sweep"), "the last sweep into the bin");
             });
 
             yield return new Fixture(784, "earthday-short", "No shovel for the first piece: nothing cleared, the shovels' plaque and the hand shaking, Win levels to earn shovels!", (p, data) =>
@@ -446,14 +457,16 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.EarthDay.SketchOpen && Shows(p, PlaytestText.T("minigame.earthday.sketch")), "the sketch up");
             });
 
-            yield return new Fixture(799, "earthday-hands", "The player picks what to build: three hands once the litter is gone (the fence, the lawn, the pond), the lawn bringing everything that stands on it, then the pond the can and the lilies: twelve hands, every hand apart and in the safe area", (p, data) =>
+            yield return new Fixture(799, "earthday-hands", "The player picks what to build: three hands once the litter is gone (the fence, the lawn, the pond); the lawn brings everything that stands on it and the pond the can and the lilies, up to twelve pieces, but only three hands at once (the owner's word of 2026-12-21: \"too many to choose from\"), the first in the steps' order, apart and in the safe area", (p, data) =>
             {
                 DesignApp app = Open(p, data, 1, 30);
                 Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
                 void Apart()
                 {
                     var markers = MakeoverScreen.Markers(EarthDayScreen.Regions(p), app.EarthDay);
-                    Expect(markers.Count == app.EarthDay.Game.Available.Count, "a hand on every piece that can be built");
+                    IReadOnlyList<int> available = app.EarthDay.Game.Available;
+                    Expect(markers.Count == Math.Min(EarthDayEvent.Instance.MaxHands, available.Count) && markers.Select(m => m.Step).SequenceEqual(available.Take(markers.Count)),
+                        "a hand on each of the first three pieces that can be built");
                     for (int i = 0; i < markers.Count; i++)
                     {
                         Expect(markers[i].Touch.Within(safe.Inset(-1f)), "hand " + markers[i].Step + " in the safe area");
@@ -473,7 +486,7 @@ namespace Bloomlings.Playtest.Preview
                 Apart();
                 Buy(p, app, 4);
                 Run(app, p, EarthDayLook.Seconds(4) + 0.6f);
-                Expect(app.EarthDay.Game.Available.SequenceEqual(new[] { 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }), "the water: the can and the lilies too, twelve hands");
+                Expect(app.EarthDay.Game.Available.SequenceEqual(new[] { 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 }), "the water: the can and the lilies too, twelve pieces, three hands");
                 Apart();
                 Expect(MakeoverGame.Parse(EarthDayPlan.Plan, File.ReadAllLines(Path.Combine(data, "earth-day.txt"))).Built == app.EarthDay.Game.Built, "the pieces built kept");
                 p.Slots.Clear();

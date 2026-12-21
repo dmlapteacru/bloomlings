@@ -664,6 +664,9 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The owner's shovel (the event's currency), his magnifier (the sketch's button) and his sketch of the park done.</summary>
         public const string EarthDayShovel = "earthday-shovel", EarthDayZoom = "earthday-zoom", EarthDaySketch = "earthday-sketch";
 
+        /// <summary>The owner's broom and bin of 2026-12-21: the cleanup's piles swept into the bin.</summary>
+        public const string EarthDayBroom = "earthday-broom", EarthDayBin = "earthday-bin";
+
         /// <summary>The finale's still with the heroes (the owner's video's last frame, opaque) and its blurred copy.</summary>
         public const string EarthDayFinaleStill = "earthday-finale-still", EarthDayFinaleBlur = "earthday-finale-blur";
 
@@ -863,6 +866,8 @@ namespace Bloomlings.Client.UI.Design
             EarthDayBubble => "ui.home.bubble.earthday",
             EarthDayShovel => "ui.minigame.earthday.shovel",
             EarthDayZoom => "ui.minigame.earthday.magnifier",
+            EarthDayBroom => "ui.minigame.earthday.broom",
+            EarthDayBin => "ui.minigame.earthday.bin",
             EarthDaySketch => "ui.minigame.earthday.sketch",
             EarthDayFinaleStill or EarthDayFinaleBlur => "ui.minigame.earthday.finale",
             _ when picture.StartsWith(EarthDayChestPrefix, System.StringComparison.Ordinal) => "ui.minigame.earthday.chest",

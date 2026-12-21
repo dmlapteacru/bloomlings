@@ -24,7 +24,7 @@ namespace Bloomlings.Playtest.Design
     {
         /// <summary>The page's regions.</summary>
         public static MakeoverRegions Regions(IPainter p, MakeoverEvent e) =>
-            MakeoverLook.Page(new Box(0f, 0f, p.Width, p.Height), ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f), e.SceneWidth, e.SceneHeight);
+            e.Layout(new Box(0f, 0f, p.Width, p.Height), ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
 
         /// <summary>The finale's chest screen on this page for <paramref name="chest"/>.</summary>
         public static MakeoverFinaleRegions FinaleRegions(IPainter p, MakeoverChest chest) =>
@@ -167,7 +167,7 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (!VideoReady(p, s))
             {
-                Cover(p, r, e.Still);
+                Frame(p, r, e, e.Still);
                 return;
             }
 
@@ -177,7 +177,7 @@ namespace Bloomlings.Playtest.Design
                 if (s.ShownFrame < 0)
                 {
                     s.Waiting(now);
-                    Cover(p, r, e.Still);
+                    Frame(p, r, e, e.Still);
                     Ahead(p, e, frame - 1);
                     return;
                 }
@@ -186,7 +186,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             s.Shown(frame, now);
-            Cover(p, r, e.FramePicture(frame));
+            Frame(p, r, e, e.FramePicture(frame));
             Ahead(p, e, frame);
         }
 
@@ -226,6 +226,23 @@ namespace Bloomlings.Playtest.Design
             {
                 draw();
             }
+        }
+
+        /// <summary>
+        /// A frame of the video (or the still) as the event shows it: covering the screen, or (<see cref="MakeoverEvent.VideoFitsWidth"/>)
+        /// across the screen's width as it is, whole and centred, over a strongly darkened copy of itself covering the screen (the
+        /// owner's word of 2026-12-21: "keep the original size, darken the header and the footer strongly").
+        /// </summary>
+        private static void Frame(IPainter p, MakeoverRegions r, MakeoverEvent e, string picture)
+        {
+            Cover(p, r, picture);
+            if (!e.VideoFitsWidth || !(p.SpriteSize(picture) is (int Width, int Height) size) || size.Width <= 0)
+            {
+                return;
+            }
+
+            p.FillRect(r.Screen, e.Colors.FinaleBlack.WithAlpha(MakeoverFinaleLook.BandDarken));
+            p.Sprite(picture, MakeoverFinaleLook.FitWidth(r.Screen, size.Width, size.Height));
         }
 
         /// <summary>A picture covering the screen about its middle (the video's frames, the still and its blur).</summary>
@@ -285,11 +302,11 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(r.Screen, e.Colors.FinaleBlack);
             if (s.Ended && VideoReady(p, s) && Ready(p, e.FramePicture(e.Video.Frames - 1)))
             {
-                Cover(p, r, e.FramePicture(e.Video.Frames - 1));
+                Frame(p, r, e, e.FramePicture(e.Video.Frames - 1));
             }
             else
             {
-                Cover(p, r, e.Still);
+                Frame(p, r, e, e.Still);
             }
 
             float blur = MakeoverFinaleLook.Blur(c);
@@ -587,7 +604,11 @@ namespace Bloomlings.Playtest.Design
             bool taps = interactive && !app.DrawingCovered;
             Kit.InfoButton(p, r.Info.CenterX, r.Info.CenterY, r.Info.Width, taps ? () => app.OpenExplainer(pp => e.Guide(pp, app, s)) : (Action?)null);
             Kit.RoundButton(p, r.Close.CenterX, r.Close.CenterY, r.Close.Width, "ui.close", taps ? app.CardClose : null);
-            e.DrawLogo(p, r.Logo);
+            if (e.ShowsLogo)
+            {
+                e.DrawLogo(p, r.Logo);
+            }
+
             e.HeaderExtras(p, app, r, s, taps);
         }
 
@@ -932,7 +953,7 @@ namespace Bloomlings.Playtest.Design
         {
             MakeoverEvent e = s.Event;
             MakeoverGame game = s.Game;
-            if (game.Finished || s.Busy(now))
+            if (game.Finished || s.Busy(now) || e.CleanupBusy(s, now))
             {
                 return;
             }
@@ -969,7 +990,7 @@ namespace Bloomlings.Playtest.Design
                         {
                             (float tx, float ty) = p.TapPoint;
                             string? item = e.CleanupAt(r, s, tx, ty) ?? e.CleanupTarget(s);
-                            MakeoverClear cleared = item == null ? MakeoverClear.Locked : s.Clear(app.Now, item);
+                            MakeoverClear cleared = item == null ? MakeoverClear.Locked : s.ClearGroup(app.Now, e.CleanupGroup(s, item));
                             app.Sound.Play(cleared == MakeoverClear.Built || cleared == MakeoverClear.Cleared
                                 ? (s.Game.Finished ? SoundCue.Win : SoundCue.PodDone) : SoundCue.Refused);
                         });
@@ -1093,7 +1114,24 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The hands on this page: one for each piece that can be built now, at the event's anchor for it.</summary>
         internal static List<(int Step, Box Circle, Box Pill, bool PillLeft, Box Touch)> Markers(MakeoverRegions r, MakeoverSession s) =>
-            MakeoverLook.Markers(r, s.Game.Available, s.Anchors);
+            MakeoverLook.Markers(r, First(s.Game.Available, s.Event.MaxHands), s.Anchors);
+
+        /// <summary>The first <paramref name="count"/> of <paramref name="steps"/> (all of them when there are no more).</summary>
+        private static IReadOnlyList<int> First(IReadOnlyList<int> steps, int count)
+        {
+            if (steps.Count <= count)
+            {
+                return steps;
+            }
+
+            var first = new List<int>(count);
+            for (int i = 0; i < count; i++)
+            {
+                first.Add(steps[i]);
+            }
+
+            return first;
+        }
 
         /// <summary>The marker's touch box for step <paramref name="step"/> on this page (the preview's taps).</summary>
         internal static Box MarkerTouch(IPainter p, MakeoverSession s, int step)
@@ -1170,7 +1208,7 @@ namespace Bloomlings.Playtest.Design
             float u = p.U(1f);
             Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
             MakeoverRegions r = Regions(p, e);
-            var ex = new Explainer { Logo = e.DrawLogo, LogoBox = r.Logo };
+            var ex = new Explainer { Logo = e.ShowsLogo ? e.DrawLogo : (Action<IPainter, Box>?)null, LogoBox = r.Logo };
             float margin = p.U(ExplainerLook.MarginUnits), arrow = p.U(120f), gap = p.U(36f);
 
             var chests = new ExplainItem(e.T("explain.chests")) { CaptionUnits = 44f };
@@ -1185,7 +1223,7 @@ namespace Bloomlings.Playtest.Design
             hand = hand && markers != null && markers.Count > 0;
 
             // The two side by side under the timer, or under the hand when the hand stands there (it is lit: no caption on it).
-            float bandTop = r.Timer.Bottom + arrow;
+            float bandTop = r.Header.Bottom + arrow;
             if (hand && marker.Top < bandTop + bandH + gap)
             {
                 bandTop = Math.Max(bandTop, marker.Bottom + gap);

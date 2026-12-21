@@ -7,10 +7,12 @@ namespace Bloomlings.Client.UI.Design
     /// <summary>
     /// A makeover's page regions (<see cref="MakeoverLook.Page"/>): the scene (its box on the page and its scale), the
     /// header (info, close, the logo), the chests' bar with the currency's plaque at its right and the time left under them, the
-    /// caption over the page's foot and the prototype's start over at it.
+    /// caption over the page's foot and the prototype's start over at it; the header's band (everything the page shows over the
+    /// scene's top: the hands stay under it) and the footer's (an event that puts its buttons at the foot, Earth Day's since
+    /// 2026-12-21: the hands and the caption stay over it; an empty box at the screen's bottom when there is none).
     /// </summary>
     public sealed record MakeoverRegions(Box Screen, Box Safe, Box Scene, float Scale, float Unit, Box Info, Box Close, Box Logo, Box Bar,
-        Box Plaque, Box Timer, Box Caption, Box Again);
+        Box Plaque, Box Timer, Box Caption, Box Again, Box Header, Box Footer);
 
     /// <summary>
     /// A chest's tooltip (<see cref="MakeoverLook.Tip"/>): the bubble, where its tail meets the chest and how tall the tail is,
@@ -70,7 +72,9 @@ namespace Bloomlings.Client.UI.Design
             float againBottom = safe.Bottom - (BottomGap * u);
             Box again = Box.FromCenter(safe.CenterX, againBottom - (AgainHeight * u / 2f), AgainWidth * u, AgainHeight * u);
             var caption = new Box(safe.Left + (BarSide * u), again.Top - ((Gap + CaptionHeight) * u), safe.Right - (BarSide * u), again.Top - (Gap * u));
-            return new MakeoverRegions(screen, safe, scene, scale, u, info, close, logo, bar, plaque, timer, caption, again);
+            var header = new Box(screen.Left, screen.Top, screen.Right, Math.Max(timer.Bottom, plaque.Bottom));
+            var footer = new Box(screen.Left, screen.Bottom, screen.Right, screen.Bottom);
+            return new MakeoverRegions(screen, safe, scene, scale, u, info, close, logo, bar, plaque, timer, caption, again, header, footer);
         }
 
         /// <summary>A scene point (scene pixels) on the page.</summary>
@@ -262,8 +266,8 @@ namespace Bloomlings.Client.UI.Design
         public static (Box Circle, Box Pill, bool PillLeft, Box Touch) Place(MakeoverRegions r, float x, float y)
         {
             float u = r.Unit, d = MarkerSize * u, ph = PillHeight * u, run = PillRun * u;
-            float margin = 16f * u, floor = Math.Max(r.Timer.Bottom, r.Plaque.Bottom) + (24f * u) + (d / 2f);
-            float roof = r.Caption.Top - (d / 2f);
+            float margin = 16f * u, floor = r.Header.Bottom + (24f * u) + (d / 2f);
+            float roof = Math.Min(r.Caption.Top, r.Footer.Top) - (d / 2f);
             y = Math.Max(floor, Math.Min(roof, y));
             bool left = x + (d / 2f) + run > r.Safe.Right - margin;
             x = left

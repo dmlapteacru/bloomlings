@@ -67,6 +67,54 @@ namespace Bloomlings.Client.UI.Design
             return day;
         }
 
+        // ---- The page (the owner's word of 2026-12-21) ---------------------------------------------------------------------
+
+        /// <summary>
+        /// The header's and the footer's sizes in reference units: the bar's gap under the safe area's top and the band's under the
+        /// bar, the footer's gap over its buttons and under them, and how much of the scene's top may hide under the header before the
+        /// scene is made smaller (its sky; on a short phone the rest is kept and the sides are mirrored).
+        /// </summary>
+        public const float BandBarTop = 14f, BandUnder = 18f, FooterOver = 20f, FooterUnder = 18f, MaxHidden = 0.18f;
+
+        /// <summary>
+        /// Earth Day's page (the owner's word of 2026-12-21: "the picture is not tall enough, so the header is stretched; put a solid
+        /// background there, remove the logo, keep only the progress and the shovels at the top, move info, the magnifier and the
+        /// close to the footer"): a solid header with the chests' bar and the shovels' plaque only, a solid footer with (i), the
+        /// magnifier, the time left and the red close, and between them the scene as wide as the screen standing on the footer, its
+        /// sky hidden under the header (at most <see cref="MaxHidden"/> of it, else the scene is made smaller and its sides mirrored).
+        /// No logo (an empty box under the header). The caption and the start over stand over the footer.
+        /// </summary>
+        public static MakeoverRegions Page(Box screen, Box safe, float u, float sceneWidth, float sceneHeight)
+        {
+            float side = MakeoverLook.BarSide * u;
+            float barTop = safe.Top + (BandBarTop * u);
+            float plaqueRight = safe.Right - side, plaqueLeft = plaqueRight - (MakeoverLook.PlaqueWidth * u);
+            var bar = new Box(safe.Left + side, barTop, plaqueLeft - (MakeoverLook.PlaqueGap * u), barTop + (MakeoverLook.BarHeight * u));
+            Box plaque = Box.FromCenter((plaqueLeft + plaqueRight) / 2f, bar.CenterY, MakeoverLook.PlaqueWidth * u, MakeoverLook.PlaqueHeight * u);
+            var header = new Box(screen.Left, screen.Top, screen.Right, bar.Bottom + (BandUnder * u));
+
+            float button = MakeoverLook.ButtonSize * u, buttonTop = safe.Bottom - ((FooterUnder * u) + button);
+            float edge = MakeoverLook.HeaderSide * u;
+            var info = new Box(safe.Left + edge, buttonTop, safe.Left + edge + button, buttonTop + button);
+            var close = new Box(safe.Right - edge - button, buttonTop, safe.Right - edge, buttonTop + button);
+            Box timer = Box.FromCenter(safe.CenterX, info.CenterY, MakeoverLook.TimerWidth * u, MakeoverLook.TimerHeight * u);
+            var footer = new Box(screen.Left, buttonTop - (FooterOver * u), screen.Right, screen.Bottom);
+
+            float room = Math.Max(1f, footer.Top - header.Bottom);
+            float scale = Math.Min(screen.Width / sceneWidth, room / (sceneHeight * (1f - MaxHidden)));
+            float sw = sceneWidth * scale, sh = sceneHeight * scale;
+            var scene = new Box(screen.CenterX - (sw / 2f), footer.Top - sh, screen.CenterX + (sw / 2f), footer.Top);
+
+            var logo = new Box(safe.CenterX, header.Bottom, safe.CenterX, header.Bottom);
+            float gap = MakeoverLook.Gap * u;
+            Box again = Box.FromCenter(safe.CenterX, footer.Top - gap - (MakeoverLook.AgainHeight * u / 2f), MakeoverLook.AgainWidth * u, MakeoverLook.AgainHeight * u);
+            var caption = new Box(safe.Left + side, again.Top - gap - (MakeoverLook.CaptionHeight * u), safe.Right - side, again.Top - gap);
+            return new MakeoverRegions(screen, safe, scene, scale, u, info, close, logo, bar, plaque, timer, caption, again, header, footer);
+        }
+
+        /// <summary>How tall the soft shade each band casts on the scene is (reference units).</summary>
+        public const float BandShade = 26f;
+
         // ---- The steps' appearance -------------------------------------------------------------------------------------------
 
         /// <summary>The fence (step 2, its boards and rails one after another) and the lotus (step 19, the last): their own lengths.</summary>
@@ -96,7 +144,7 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            return Math.Max(seconds, step == EarthDayPlan.CleanupStep ? RemovalSeconds : 0f);
+            return Math.Max(seconds, step == EarthDayPlan.CleanupStep ? CleanupSeconds : 0f);
         }
 
         /// <summary>Whether <paramref name="l"/> fades in over the picture it replaces (the park's light, the wet pond) rather than grows.</summary>
@@ -232,22 +280,193 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- The cleanup -----------------------------------------------------------------------------------------------------
 
-        /// <summary>An item's removal (the owner's 330 ms): it lifts by <see cref="RemovalLift"/> × u², shrinks by 85 % and fades.</summary>
-        public const float RemovalSeconds = 0.33f, RemovalLift = 78f, RemovalShrink = 0.85f;
+        /// <summary>
+        /// The bin the litter is swept into (the owner's word and pictures of 2026-12-21: "too many taps to clear the litter; two or
+        /// three taps for all of it; a broom sweeping, or the wind carrying it all into the bin"): its box in the scene (scene pixels),
+        /// on the lawn at the path's right, standing on its foot; the litter drops into its mouth.
+        /// </summary>
+        public static readonly Box BinBox = Box.FromCenter(775f, 1575f - (BinHeight / 2f), BinWidth, BinHeight);
+
+        /// <summary>The bin's size in the scene (its picture's 384 × 437).</summary>
+        public const float BinWidth = 150f, BinHeight = 150f * 437f / 384f;
+
+        /// <summary>The point inside the bin's rim the litter falls into (scene pixels).</summary>
+        public static (float X, float Y) Mouth => (BinBox.CenterX, BinBox.Top + (BinBox.Height * 0.14f));
+
+        /// <summary>The litter in three piles (the owner's "two or three taps"), each swept by one tap, the farthest from the bin first.</summary>
+        public const int PileCount = 3;
 
         /// <summary>
-        /// A cleanup item's layer <paramref name="since"/> seconds after its tap: its opacity, its lift (scene pixels; a shadow stays
-        /// on the ground) and its scale about its box's middle; null once it is gone.
+        /// The cleanup's piles: its items by height in the park (the top, the middle and the bottom of the path, four each), each in
+        /// the order the broom takes them, the farthest from the bin first.
         /// </summary>
-        public static (float Alpha, float Up, float Scale)? Removal(float since, bool shadow)
+        public static readonly string[][] Piles = MakePiles();
+
+        private static string[][] MakePiles()
         {
-            float u = Clamp01(since / RemovalSeconds);
+            var items = new List<string>(EarthDayScene.Cleanup);
+            items.Sort((a, b) => ItemCentre(a).Y.CompareTo(ItemCentre(b).Y));
+            var piles = new string[PileCount][];
+            int per = (items.Count + PileCount - 1) / PileCount;
+            for (int k = 0; k < PileCount; k++)
+            {
+                int from = Math.Min(items.Count, k * per), to = Math.Min(items.Count, from + per);
+                var pile = items.GetRange(from, to - from);
+                pile.Sort((a, b) => DistanceToBin(b).CompareTo(DistanceToBin(a)));
+                piles[k] = pile.ToArray();
+            }
+
+            return piles;
+        }
+
+        private static float DistanceToBin(string id)
+        {
+            (float x, float y) = ItemCentre(id);
+            (float mx, float my) = Mouth;
+            return (float)Math.Sqrt(((x - mx) * (x - mx)) + ((y - my) * (y - my)));
+        }
+
+        /// <summary>The pile holding <paramref name="id"/> (an empty one for an id that is no litter).</summary>
+        public static IReadOnlyList<string> Pile(string id)
+        {
+            foreach (string[] pile in Piles)
+            {
+                if (Array.IndexOf(pile, id) >= 0)
+                {
+                    return pile;
+                }
+            }
+
+            return Array.Empty<string>();
+        }
+
+        /// <summary>
+        /// The sweep's timing (seconds): the broom coming in, each stroke (the broom moving onto the next item and flicking it), the
+        /// item's flight in an arc into the bin after its stroke begins, the bin's bump on each landing, and the bin leaving once the
+        /// last item is in.
+        /// </summary>
+        public const float BroomIn = 0.18f, Stroke = 0.2f, FlickAt = 0.06f, FlightSeconds = 0.55f, BumpSeconds = 0.25f, BinLeave = 0.45f;
+
+        /// <summary>When item <paramref name="k"/> of a sweep leaves the ground (seconds after the tap).</summary>
+        public static float FlightStart(int k) => BroomIn + (k * Stroke) + FlickAt;
+
+        /// <summary>When item <paramref name="k"/> of a sweep lands in the bin.</summary>
+        public static float Landing(int k) => FlightStart(k) + FlightSeconds;
+
+        /// <summary>How long a sweep of <paramref name="count"/> items shows (taps and hands wait meanwhile).</summary>
+        public static float SweepSeconds(int count) => Landing(Math.Max(1, count) - 1) + BumpSeconds;
+
+        /// <summary>How long the cleanup's last tap shows: its sweep, then the bin leaving (the cleanup step's appearance).</summary>
+        public static float CleanupSeconds => SweepSeconds(Piles[0].Length) + BinLeave;
+
+        /// <summary>
+        /// Item <paramref name="k"/> of a sweep <paramref name="t"/> seconds after its tap: in place before its flight (null: gone in
+        /// the bin), else on an arc from (<paramref name="x"/>, <paramref name="y"/>) up and into the bin's mouth, turning and
+        /// shrinking to 60 %; <c>Into</c> once it drops past the rim (drawn under the bin then).
+        /// </summary>
+        public static (float X, float Y, float Scale, float Turn, bool Into, float Shadow)? Flight(int k, float t, float x, float y)
+        {
+            float u = (t - FlightStart(k)) / FlightSeconds;
+            if (u <= 0f)
+            {
+                return (x, y, 1f, 0f, false, 1f);
+            }
+
             if (u >= 1f)
             {
                 return null;
             }
 
-            return (1f - u, shadow ? 0f : RemovalLift * u * u, 1f - (RemovalShrink * u));
+            (float mx, float my) = Mouth;
+            float dx = mx - x, dy = my - y, dist = (float)Math.Sqrt((dx * dx) + (dy * dy));
+            float cx = (x + mx) / 2f, cy = Math.Min(y, my) - Math.Max(130f, dist * 0.38f);
+            float e = u * u * (3f - (2f * u)) * 0.35f + (u * 0.65f);
+            float a = 1f - e;
+            float px = (a * a * x) + (2f * a * e * cx) + (e * e * mx), py = (a * a * y) + (2f * a * e * cy) + (e * e * my);
+            float turn = (dx >= 0f ? 1f : -1f) * 300f * e;
+            return (px, py, 1f - (0.4f * e), turn, u > 0.84f, Math.Max(0f, 1f - (u * 5f)));
+        }
+
+        /// <summary>
+        /// The broom during a sweep of the items at <paramref name="points"/> (scene pixels, the broom's order) <paramref name="t"/>
+        /// seconds after the tap: where its bristles are, its swing (degrees), its opacity and its size share (it pops in, moves onto
+        /// each item in turn flicking it, then fades out on its way to the bin); null once it is gone.
+        /// </summary>
+        public static (float X, float Y, float Swing, float Alpha, float Scale)? Broom(IReadOnlyList<(float X, float Y)> points, float t)
+        {
+            int n = points.Count;
+            if (n == 0 || t < 0f)
+            {
+                return null;
+            }
+
+            float end = BroomIn + (n * Stroke), fade = 0.3f;
+            if (t >= end + fade)
+            {
+                return null;
+            }
+
+            if (t < BroomIn)
+            {
+                float a = t / BroomIn;
+                return (points[0].X, points[0].Y, -18f * (1f - a), a, 0.7f + (0.3f * a));
+            }
+
+            if (t >= end)
+            {
+                float f = (t - end) / fade;
+                (float mx, float my) = Mouth;
+                (float lx, float ly) = points[n - 1];
+                return (lx + ((mx - lx) * 0.25f * f), ly + ((my - ly) * 0.25f * f), 10f * f, 1f - f, 1f);
+            }
+
+            float st = (t - BroomIn) / Stroke;
+            int k = Math.Min(n - 1, (int)st);
+            float frac = st - k;
+            (float fx, float fy) = k == 0 ? points[0] : points[k - 1];
+            (float tx, float ty) = points[k];
+            float m = Math.Min(1f, frac / 0.45f);
+            m = m * m * (3f - (2f * m));
+            float swing = -26f * (float)Math.Sin(frac * Math.PI * 2d) * (frac < 0.5f ? 1f : 0.6f);
+            return (fx + ((tx - fx) * m), fy + ((ty - fy) * m), swing, 1f, 1f);
+        }
+
+        /// <summary>The bin's squash after a landing <paramref name="since"/> seconds ago: its width and height shares about its foot.</summary>
+        public static (float X, float Y) Bump(float since)
+        {
+            if (since < 0f || since >= BumpSeconds)
+            {
+                return (1f, 1f);
+            }
+
+            float b = (float)Math.Sin(Math.PI * since / BumpSeconds) * (1f - (since / BumpSeconds));
+            return (1f + (0.1f * b), 1f - (0.12f * b));
+        }
+
+        /// <summary>The bin leaving <paramref name="since"/> seconds after its last item landed: its scale and opacity (a little hop, then gone).</summary>
+        public static (float Scale, float Alpha) Leave(float since)
+        {
+            if (since <= 0f)
+            {
+                return (1f, 1f);
+            }
+
+            float f = Clamp01(since / BinLeave);
+            float scale = f < 0.3f ? 1f + (0.12f * (f / 0.3f)) : 1.12f * (1f - ((f - 0.3f) / 0.7f));
+            return (Math.Max(0f, scale), 1f - (f * f));
+        }
+
+        /// <summary>A dust puff behind the broom's stroke <paramref name="since"/> seconds after it began: its rise (scene pixels), size share and opacity.</summary>
+        public static (float Up, float Size, float Alpha)? Puff(float since)
+        {
+            const float seconds = 0.42f;
+            if (since < 0f || since >= seconds)
+            {
+                return null;
+            }
+
+            float f = since / seconds;
+            return (26f * f, 0.5f + (0.8f * f), 0.55f * (1f - f));
         }
 
         /// <summary>The tap's ellipse round an item: at least these radii (scene pixels), else these shares of its box.</summary>
