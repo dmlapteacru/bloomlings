@@ -12,10 +12,13 @@ namespace Bloomlings.Client.UI.Design
         /// as the box, the booster row, and the pods' columns of cubes (<see cref="RoundScreenLook.PodRows"/> rows of square
         /// cubes one after another with a small gap, never overlapping: <see cref="ReferenceGameplayRegions.Pod"/>);
         /// <paramref name="stackCount"/> columns centred <see cref="RoundScreenLook.ColumnGap"/> cubes apart, their cubes
-        /// narrower only where they would not fit across. Before the boosters unlock the pods follow the places at once. All of
-        /// it shrinks by one factor where the safe area is shorter than the owner's stack (<see cref="RoundFit"/>). The board box
-        /// and the places stand where the fullest layout (a badge and the booster row) puts them, so the box is the same on
-        /// every level of the screen.
+        /// narrower only where they would not fit across. Before the boosters unlock the pods follow the places at once. The
+        /// tray (the places, the boosters, the pods) shrinks by one factor where the safe area is shorter than the owner's stack
+        /// (<see cref="RoundFit"/>); the board box does not (the owner's "variant 2" of 2026-12-21): nearly the screen wide, from
+        /// right under the top bar down to the gap over the places. The box and the places stand where the fullest layout (the
+        /// booster row) puts them, so the box is the same on every level of the screen. <paramref name="badgeRoom"/> keeps the Hard
+        /// badge's room free under the bar on every level, for a host that shows the badge (<paramref name="hasBadge"/>; the
+        /// Unity client; the playtest colours the level's sign instead).
         /// </summary>
         public static ReferenceGameplayRegions RoundGameplay(
             float width,
@@ -24,7 +27,8 @@ namespace Bloomlings.Client.UI.Design
             int stackCount,
             int slotCount,
             bool hasBoosters = true,
-            bool hasBadge = false)
+            bool hasBadge = false,
+            bool badgeRoom = false)
         {
             Box safe = SafeArea(width, height, insets);
             float w = safe.Width;
@@ -39,25 +43,28 @@ namespace Bloomlings.Client.UI.Design
             var badgeBox = new Box(safe.CenterX - (0.18f * w), bar.Bottom + (0.004f * w), safe.CenterX + (0.18f * w), bar.Bottom + (0.056f * w));
             Box badge = hasBadge ? badgeBox : new Box(safe.CenterX, bar.Bottom, safe.CenterX, bar.Bottom);
 
-            (float top, float s) = RoundFit(safe, badgeBox.Bottom);
+            float s = RoundFit(safe, badgeBox.Bottom);
             float h = RoundReferenceHeight(w);
 
-            // The board box: the owner's width and height, both by the fit's factor, centred.
-            float boxWidth = RoundScreenLook.BoardWidthShare * w * s;
-            float boxHeight = RoundScreenLook.BoardHeightShare * h * s;
+            // The board box: the owner's width, and all the height the tray leaves under the top bar, centred.
+            float top = (badgeRoom ? badgeBox.Bottom : bar.Bottom) + (RoundScreenLook.BarGapShare * w);
+            float left = safe.Bottom - (RoundScreenLook.BottomShare * w) - top - (RoundTrayHeight(w) * s);
+            float boxHeight = Math.Min(left, RoundScreenLook.BoardWidthShare * w * RoundScreenLook.BoardTallest);
+            float boxWidth = Math.Min(RoundScreenLook.BoardWidthShare * w, boxHeight * ReferenceGameplayRegions.RoundBoardMaxAspect);
             var roundBoard = new Box(safe.CenterX - (boxWidth / 2f), top, safe.CenterX + (boxWidth / 2f), top + boxHeight);
 
             // The places' bar (its cream panel is the row's box: GameplaySkin.SlotPanel adds 0.012 W round the plates' row).
             float pad = 0.012f * w;
             float slotTop = roundBoard.Bottom + (RoundScreenLook.GapAfterBoardShare * h * s);
             float slotBottom = slotTop + (RoundScreenLook.SlotsRowShare * h * s);
-            var slotRow = new Box(roundBoard.Left + (0.02f * w), slotTop + pad, roundBoard.Right - (0.02f * w), slotBottom - pad);
+            Box bench = RoundTray(roundBoard, w);
+            var slotRow = new Box(bench.Left + (0.02f * w), slotTop + pad, bench.Right - (0.02f * w), slotBottom - pad);
 
             // The booster row right under the places, its tiles BoosterTileShare of it.
             float boosterHeight = RoundScreenLook.BoostersRowShare * h * s;
             float tile = boosterHeight * RoundScreenLook.BoosterTileShare;
             Box boosterRow = hasBoosters
-                ? new Box(roundBoard.Left, slotBottom + ((boosterHeight - tile) / 2f), roundBoard.Right, slotBottom + ((boosterHeight + tile) / 2f))
+                ? new Box(bench.Left, slotBottom + ((boosterHeight - tile) / 2f), bench.Right, slotBottom + ((boosterHeight + tile) / 2f))
                 : new Box(safe.CenterX, slotBottom, safe.CenterX, slotBottom);
 
             // The pods: 1.5 gaps under the boosters (or the places), one pod row of three full cubes whatever the columns.
@@ -80,7 +87,7 @@ namespace Bloomlings.Client.UI.Design
             int slots = Math.Max(1, slotCount);
             Box[] slotBoxes = Spread(slotRow, slots, slotRow.Width, 0.012f * w, 0.012f * w);
             Box[] boosterBoxes = hasBoosters
-                ? Spread(Box.FromCenter(safe.CenterX, boosterRow.CenterY, boxWidth, tile), 4, tile, 0.014f * w)
+                ? Spread(Box.FromCenter(safe.CenterX, boosterRow.CenterY, bench.Width, tile), 4, tile, 0.014f * w)
                 : Array.Empty<Box>();
 
             // The columns: a cube wide, ColumnGap cubes apart, centred; the cubes from the pod row's top.
@@ -98,31 +105,40 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The reference phone's height for a safe width <paramref name="w"/>: shares of H are of this (<see cref="RoundScreenLook.ReferenceHeight"/>).</summary>
         public static float RoundReferenceHeight(float w) => w * RoundScreenLook.ReferenceHeight / RoundScreenLook.ReferenceWidth;
 
+        /// <summary>The tray at the owner's sizes for a safe width <paramref name="w"/>: the gap under the board, the places, the booster row and three pod cubes with their gaps.</summary>
+        public static float RoundTrayHeight(float w) =>
+            ((RoundScreenLook.GapAfterBoardShare + RoundScreenLook.SlotsRowShare + RoundScreenLook.BoostersRowShare) * RoundReferenceHeight(w))
+            + (((RoundScreenLook.PodRows * RoundScreenLook.PodCubeShare) + ((RoundScreenLook.PodRows - 1 + 1.5f) * RoundScreenLook.PodGapShare)) * w);
+
+        /// <summary>The box the places' bar and the boosters spread across: <see cref="RoundScreenLook.TrayWidthShare"/> of <paramref name="w"/>, never wider than the board <paramref name="board"/>.</summary>
+        private static Box RoundTray(Box board, float w) =>
+            board.Inset(Math.Max(0f, (board.Width - (RoundScreenLook.TrayWidthShare * w)) / 2f), 0f);
+
         /// <summary>
-        /// Where the round board box starts and the factor the owner's stack shrinks by on this screen: the box from
-        /// <see cref="RoundScreenLook.BoardTopShare"/> of H below the screen's top, but never above
-        /// <see cref="RoundScreenLook.BarGapShare"/> under <paramref name="underBar"/> (the Hard badge's bottom under the top
-        /// bar); then the box, the gap, the places, the booster row and three pod cubes with their gaps at their owner's sizes,
-        /// shrunk together by one factor (at most 1) until they end above the bottom inset.
+        /// The factor the tray shrinks by on this screen (at most 1), kept from the owner's stack of 2026-10-28, so the places,
+        /// the boosters and the pods stay the size they were when the board grew (2026-12-21): a board of
+        /// <see cref="RoundScreenLook.BoardHeightShare"/> of H from <see cref="RoundScreenLook.BoardTopShare"/> of H, but never
+        /// above <see cref="RoundScreenLook.BarGapShare"/> under <paramref name="underBar"/> (the Hard badge's place under the top
+        /// bar), then <see cref="RoundTrayHeight"/>, shrunk together until they end above the bottom inset.
         /// </summary>
-        public static (float Top, float Scale) RoundFit(Box safe, float underBar)
+        public static float RoundFit(Box safe, float underBar)
         {
             float w = safe.Width;
             float h = RoundReferenceHeight(w);
             float top = Math.Max(RoundScreenLook.BoardTopShare * h, underBar + (RoundScreenLook.BarGapShare * w));
-            float stack = ((RoundScreenLook.BoardHeightShare + RoundScreenLook.GapAfterBoardShare + RoundScreenLook.SlotsRowShare + RoundScreenLook.BoostersRowShare) * h)
-                + (((RoundScreenLook.PodRows * RoundScreenLook.PodCubeShare) + ((RoundScreenLook.PodRows - 1 + 1.5f) * RoundScreenLook.PodGapShare)) * w);
+            float stack = (RoundScreenLook.BoardHeightShare * h) + RoundTrayHeight(w);
             float room = safe.Bottom - (RoundScreenLook.BottomShare * w) - top;
-            return (top, Math.Max(0.1f, Math.Min(1f, room / Math.Max(1f, stack))));
+            return Math.Max(0.1f, Math.Min(1f, room / Math.Max(1f, stack)));
         }
 
         /// <summary>
-        /// The round screen's controls aligned to the board box <paramref name="outer"/> (the owner's places bar, 2026-10-28):
-        /// the places spread across the bar as wide as the box (each plate as wide as fits, at most as tall as the row), the
-        /// four boosters across the box's width.
+        /// The round screen's controls centred under the board box <paramref name="outer"/> (the owner's places bar, 2026-10-28):
+        /// the places spread across their bar (each plate as wide as fits, at most as tall as the row), the four boosters
+        /// across its width (<see cref="RoundScreenLook.TrayWidthShare"/>).
         /// </summary>
         public static ReferenceGameplayRegions AlignRound(ReferenceGameplayRegions r, Box outer)
         {
+            outer = RoundTray(outer, r.W);
             float gap = r.W * 0.012f;
             int n = r.Slots.Count;
             var slots = new Box[n];

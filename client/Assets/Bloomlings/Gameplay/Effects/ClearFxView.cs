@@ -35,6 +35,9 @@ namespace Bloomlings.Client.Gameplay.Effects
         /// <summary>A cell's size in this layer's units.</summary>
         public float Cell { get; set; } = 1f;
 
+        /// <summary>The board's cube look (<see cref="RoundBoardLayout.Look"/>), so a cube in a walker's hands is the board's own.</summary>
+        public BoardCubeLook CubeLook { get; set; } = BoardCubeLook.Default;
+
         /// <summary>
         /// The walkers are the family hero tinted in their colour (spec 006 FR-048: round levels and the Store's previews); a
         /// round item (<see cref="FxItem.Material"/>) always is.
@@ -71,7 +74,7 @@ namespace Bloomlings.Client.Gameplay.Effects
                 {
                     // A held cube (Head Bonk's act): the board's own cube picture, placed as the board places one in its cell.
                     Image cube = ImageAt(images++);
-                    BoardCubeLook cubeLook = BoardCubeLook.Default;
+                    BoardCubeLook cubeLook = CubeLook;
                     float edge = item.W;
                     float top = item.Y - (edge * cubeLook.RowShare / 2f);
                     float height = edge * cubeLook.PictureShare;

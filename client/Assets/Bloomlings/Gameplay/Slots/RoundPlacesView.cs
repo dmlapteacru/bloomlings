@@ -83,7 +83,7 @@ namespace Bloomlings.Client.Gameplay.Slots
                 float arrival = core.Arrival(pod);
                 // The side face by the place across the bar, which is centred on the screen and nearly as wide (constitution 1.2.0 VII).
                 float middle = (cells[0].Left + cells[count - 1].Right) / 2f;
-                float reach = (cells[count - 1].Right - cells[0].Left) / 2f / RoundScreenLook.BoardWidthShare;
+                float reach = (cells[count - 1].Right - cells[0].Left) / 2f / RoundScreenLook.TrayWidthShare;
                 int side = RoundLook.SideStep(cells[k].CenterX - middle, reach);
                 place.ShowPod(a.MaterialOf(pod), a.Remaining(pod), look == RoundPlaceLook.Stuck, extra, 0.25f + (0.75f * arrival * arrival), side);
                 bool target = returning && core.CanReturn(pod);

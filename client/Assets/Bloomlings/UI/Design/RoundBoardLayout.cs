@@ -273,7 +273,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How much a cube picture is inset into its column (each side, in cells): none (the picture keeps the gap itself, <see cref="RoundScreenLook.BoardCubeFill"/>).</summary>
         public const float CubeInset = 0f;
 
-        /// <summary>A row's pitch as a share of the column pitch (<see cref="RoundScreenLook.BoardRowShare"/>).</summary>
+        /// <summary>A row's least pitch as a share of the column pitch (<see cref="RoundScreenLook.BoardRowShare"/>; a board's own is <see cref="RowPitch"/>).</summary>
         public const float RowShare = RoundScreenLook.BoardRowShare;
 
         /// <summary>A cube's front face as a share of the column pitch (<see cref="RoundScreenLook.BoardFrontShare"/>).</summary>
@@ -284,6 +284,9 @@ namespace Bloomlings.Client.UI.Design
         /// rows carry), counted when the cube size is fitted.
         /// </summary>
         public const int ExtraPad = RoundScreenLook.PadCells > 1 ? RoundScreenLook.PadCells - 1 : 0;
+
+        /// <summary>How much of the open ring lies over the frame, both sides together, in cells (<see cref="RoundScreenLook.RingShare"/>).</summary>
+        public const float RingOver = 2f * (1f - RoundScreenLook.RingShare);
 
         /// <summary>
         /// How far a bridge reaches beyond its site onto each bank, in cells (the owner, 2026-10-31: "make the bridges bigger,
@@ -357,7 +360,6 @@ namespace Bloomlings.Client.UI.Design
         private RoundBoardLayout(Box outer, int width, int height, RoundCellKind[] kinds, sbyte[] materials, int[] entries, IReadOnlyList<RoundBridgeChoice> bridge, bool[] stone, float maxCell, BoardCubeLook look)
         {
             _maxCell = maxCell;
-            Look = look;
             Outer = outer;
             Width = width;
             Height = height;
@@ -374,8 +376,14 @@ namespace Bloomlings.Client.UI.Design
             // The oblique cubes (FR-064, the owner's cubes of 2026-10-28): a column pitch of Cell, a row pitch of
             // RowShare cells, and the nearest row's front face below the last row (the look's overhang: its front, the part of
             // its top beyond the row, and its shadow).
-            float tall = ((rows + (2 * ExtraPad)) * look.RowShare) + look.Overhang;
-            Cell = Math.Max(1f, Math.Min(maxCell, Math.Min(Surface.Width / (columns + (2 * ExtraPad)), Surface.Height / tall)));
+            // The ring round the picture keeps RingShare of a cell inside the frame; the rest of it lies over the frame (the
+            // owner's "variant 2" of 2026-12-21).
+            float across = columns + (2 * ExtraPad) - RingOver;
+            float down = rows + (2 * ExtraPad) - RingOver;
+            look = Opened(look, across, down, maxCell);
+            Look = look;
+            float tall = (down * look.RowShare) + look.Overhang;
+            Cell = Math.Max(1f, Math.Min(maxCell, Math.Min(Surface.Width / across, Surface.Height / tall)));
             Grid = Box.FromCenter(Surface.CenterX, Surface.CenterY, Cell * columns, (Cell * look.RowShare * rows) + (Cell * look.Overhang));
 
             var gates = new List<RoundGate>();
@@ -395,7 +403,7 @@ namespace Bloomlings.Client.UI.Design
 
                 EntrySide side = SideOf(x, y);
                 (float X, float Y) door = DoorAt(x, y);
-                gates.Add(new RoundGate(cell, side, InnerBox(x, y), door, BoardLayout.ArchAt(door, side, Unit)));
+                gates.Add(new RoundGate(cell, side, InnerBox(x, y), door, BoardLayout.ArchAt(door, side, Unit * RoundScreenLook.ArchScale)));
             }
 
             Gates = gates;
@@ -413,6 +421,18 @@ namespace Bloomlings.Client.UI.Design
             Bridges = sites;
             StripPieces = Pieces();
             Banks = BanksOf();
+        }
+
+        /// <summary>
+        /// The look with its rows opened up where the picture's width decides the cube and the surface has height left: up to
+        /// <see cref="RoundScreenLook.BoardRowMax"/> of a column, in hundredths (few pictures), never taller than the surface.
+        /// </summary>
+        private BoardCubeLook Opened(BoardCubeLook look, float across, float down, float maxCell)
+        {
+            float cell = Math.Min(maxCell, Surface.Width / across);
+            float row = Math.Min(RoundScreenLook.BoardRowMax, ((Surface.Height / cell) - look.Overhang) / down);
+            row = (float)Math.Floor((row + 1e-4f) * 100f) / 100f;
+            return row > look.RowShare + 1e-4f ? look.WithRow(row) : look;
         }
 
         /// <summary>The rows' width, the wall included.</summary>
@@ -442,10 +462,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>One cell's side (the cube size), in pixels: the largest that fits the cells inside the wall on <see cref="Surface"/>.</summary>
         public float Cell { get; }
 
-        /// <summary>The cube look this board was laid out in (<see cref="BoardCubeLook.Current"/> when it was built; the game's <see cref="BoardCubeLook.Default"/>).</summary>
+        /// <summary>The cube look this board was laid out in (<see cref="BoardCubeLook.Current"/> when it was built; the game's <see cref="BoardCubeLook.Default"/>), its rows opened to the box (<see cref="BoardCubeLook.WithRow"/>).</summary>
         public BoardCubeLook Look { get; }
 
-        /// <summary>One row's pitch on screen, in pixels: <see cref="RowShare"/> of <see cref="Cell"/> (a cube's top is wider than tall).</summary>
+        /// <summary>One row's pitch on screen, in pixels: <see cref="RowShare"/> of <see cref="Cell"/>, up to a whole one where the box has the height (<see cref="RoundScreenLook.BoardRowMax"/>).</summary>
         public float RowPitch => Cell * Look.RowShare;
 
         /// <summary>A cube's top face on screen, in pixels (<see cref="BoardCubeLook.TopShare"/>): shorter than the row, so a band of its front shows under it.</summary>
@@ -457,7 +477,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>Where a side face turns from the top's shade to the front's (<see cref="BoardCubeLook.TopOfBody"/>; <see cref="TopShare"/> in the game's look).</summary>
         public float SideTopShare => Look.TopOfBody;
 
-        /// <summary>The cells inside the wall, centred on <see cref="Surface"/>.</summary>
+        /// <summary>The cells inside the wall, centred on <see cref="Surface"/>; its outer ring may reach half a cell over the frame (<see cref="RingOver"/>).</summary>
         public Box Grid { get; }
 
         /// <summary>The gates in the wall, in the level's <c>entries</c> order.</summary>
@@ -605,7 +625,7 @@ namespace Bloomlings.Client.UI.Design
                         continue;
                     }
 
-                    Box b = CellBox(cell);
+                    Box b = GroundBox(cell);
                     // Up on screen is the row above (y + 1), down the row below (y - 1).
                     if (IsShore(x, y + 1))
                     {
@@ -673,6 +693,24 @@ namespace Bloomlings.Client.UI.Design
             float top = Grid.Top + ((Height - 2 - y) * RowPitch);
             return new Box(left, top, left + Cell, top + RowPitch);
         }
+
+        /// <summary>
+        /// Where a strip cell's ground (water, a stone wall, a bridge site's) is drawn: its cell, cut at the surface's edge, so a
+        /// strip that closes the ring ends at the frame and never lies over it.
+        /// </summary>
+        public Box GroundBox(int cell) => OnSurface(CellBox(cell));
+
+        /// <summary>
+        /// <paramref name="box"/> moved (never cut) to lie inside the board box: a well's ring or a touch target of a cell at the
+        /// picture's side, which since 2026-12-21 stands close to the screen's edge.
+        /// </summary>
+        public Box Inside(Box box) => box.Offset(
+            Math.Max(0f, Outer.Left - box.Left) - Math.Max(0f, box.Right - Outer.Right),
+            Math.Max(0f, Outer.Top - box.Top) - Math.Max(0f, box.Bottom - Outer.Bottom));
+
+        private Box OnSurface(Box box) => new Box(
+            Math.Max(box.Left, Math.Min(Surface.Left, box.Right)), Math.Max(box.Top, Math.Min(Surface.Top, box.Bottom)),
+            Math.Min(box.Right, Math.Max(Surface.Right, box.Left)), Math.Min(box.Bottom, Math.Max(Surface.Bottom, box.Top)));
 
         /// <summary>A cube's picture box in its cell (<see cref="CubeInset"/>): a column wide, <see cref="BoardCubeLook.PictureShare"/> of it tall from the cell's top.</summary>
         public Box CubeBox(int cell)
@@ -776,6 +814,7 @@ namespace Bloomlings.Client.UI.Design
                         continue;
                     }
 
+                    // The run starts at the ring cell; where the ring already reaches the frame there is nothing to carry on.
                     Box box = CellBox(x, y);
                     Steps(across, box.Left, x == 1 ? Surface.Left : x == Width - 2 ? Surface.Right : box.Left, x == 1 ? -1 : 1, Cell);
                     Steps(down, box.Top, y == 1 ? Surface.Bottom : y == Height - 2 ? Surface.Top : box.Top, y == 1 ? 1 : -1, RowPitch);
@@ -786,7 +825,7 @@ namespace Bloomlings.Client.UI.Design
                         {
                             if (sx != 0 || sy != 0)
                             {
-                                pieces.Add(new RoundStripPiece(cell, x + sx, y - sy, new Box(left, top, left + Cell, top + RowPitch)));
+                                pieces.Add(new RoundStripPiece(cell, x + sx, y - sy, OnSurface(new Box(left, top, left + Cell, top + RowPitch))));
                             }
                         }
                     }

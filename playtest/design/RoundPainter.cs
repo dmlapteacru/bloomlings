@@ -204,7 +204,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             // The clearing style's items over the tray (fireflies, bubbles and sparkles flying to the places).
-            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Over, board.Grid.Left, board.Grid.Top, board.Cell);
+            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Over, board.Grid.Left, board.Grid.Top, board.Cell, cubes: board.Look);
 
             string? toast = s.ToastText;
             if (toast != null)
@@ -339,19 +339,19 @@ namespace Bloomlings.Playtest.Design
                     switch (board.KindOf(cell))
                     {
                         case RoundCellKind.Stream:
-                            Kit.Water(p, full, x);
+                            Kit.Water(p, board.GroundBox(cell), x);
                             break;
                         case RoundCellKind.Wall:
-                            Kit.Wall(p, full, x, y);
+                            Kit.Wall(p, board.GroundBox(cell), x, y);
                             break;
                         case RoundCellKind.BridgeSite:
                             if (board.IsStone(cell))
                             {
-                                Kit.Wall(p, full, x, y);
+                                Kit.Wall(p, board.GroundBox(cell), x, y);
                             }
                             else
                             {
-                                Kit.Water(p, full, x);
+                                Kit.Water(p, board.GroundBox(cell), x);
                             }
 
                             break;
@@ -490,7 +490,7 @@ namespace Bloomlings.Playtest.Design
                     int choice = site.Index;
                     if (s.HudAlpha >= 1f)
                     {
-                        p.Hit(Kit.Touch(p, board.BridgeOutline(site, 1f)), () => s.BuildBridge(choice));
+                        p.Hit(board.Inside(Kit.Touch(p, board.BridgeOutline(site, 1f))), () => s.BuildBridge(choice));
                     }
                 }
                 else if (a.Bridge < 0 && site.Shown)
@@ -539,7 +539,7 @@ namespace Bloomlings.Playtest.Design
                 Kit.EntryArch(p, gate.Arch);
             }
 
-            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Board, board.Grid.Left, board.Grid.Top, board.Cell);
+            ClearPainter.DrawItems(p, s.Fx.Items, FxLayer.Board, board.Grid.Left, board.Grid.Top, board.Cell, cubes: board.Look);
 
             if (bursting)
             {

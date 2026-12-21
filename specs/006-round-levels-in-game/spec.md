@@ -370,6 +370,12 @@ owner sees the same behaviour as in the playtest app.
     the board box 0.953 W × 0.44 H from 0.1 H, frame 0.042, places row 0.085 H after a 0.03 H gap, boosters 0.075 H,
     pod cubes 0.15 W with 0.02 W gaps; H is the 1080 × 2340 reference phone's), the box the same on every level. Where a
     phone is shorter, everything MUST shrink by one factor until it fits.
+  - As amended by the owner on 2026-12-21 ("the cubes look small when there are many; enlarge the board, make its borders
+    smaller, stretch the picture over it, closer to the edges"; "variant 2" of three): the board box MUST be 0.985 W on every
+    phone, never shrinking with the tray, from right under the top bar to the gap over the places, its frame 0.018 thick;
+    half of the walkway ring lies over the frame; where the width decides the cube, the rows open from 0.88 up to 1.0 of a
+    column to fill the height. The places, the boosters and the pods keep their sizes. Over the 250 levels a cube's area
+    grows by about 50 % on a 19.5:9 phone and 72 % on a 16:9 one (the median).
   - The board's cubes, the pods and the cubes in the places MUST be drawn as seen from one fixed tilted viewpoint, as flat
     pictures: tops wider than tall, and a side face (at most 0.10 of a cube at the outermost column, none in the
     middle) only where the neighbour on the side facing away from the middle is empty. Hit areas follow the cells; the

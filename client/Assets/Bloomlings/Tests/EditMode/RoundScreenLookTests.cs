@@ -276,14 +276,16 @@ namespace Bloomlings.Client.Tests.EditMode
         public void TheBoardsCells_AreObliqueRows_WiderThanTall_TheNearestFrontUnderTheLastRow()
         {
             RoundLevel level = Square(14);
-            RoundBoardLayout board = RoundBoardLayout.Fit(new Box(0f, 0f, 1000f, 1000f), level);
+            // A box no taller than the rows need: they stay at BoardRowShare.
+            RoundBoardLayout board = RoundBoardLayout.Fit(new Box(0f, 0f, 1000f, 900f), level);
             Assert.That(board.RowPitch, Is.EqualTo(board.Cell * RoundScreenLook.BoardRowShare).Within(1e-3));
             Assert.That(board.Front, Is.EqualTo(board.Cell * RoundScreenLook.BoardFrontShare).Within(1e-3));
             Assert.That(board.TopFace, Is.EqualTo(board.Cell * RoundScreenLook.BoardCubeTopShare).Within(1e-3));
             Assert.That(board.RowPitch - board.TopFace, Is.GreaterThan(board.Front * 0.3f).And.LessThan(board.Front), "every cube shows a band of its front under its top (the owner's look E2)");
             Assert.That(board.Grid.Height, Is.EqualTo((board.Rows * board.RowPitch) + (board.Cell * BoardCubeLook.Default.Overhang)).Within(1e-2), "the rows and the nearest cube's overhang");
             Assert.That(board.Grid.Width, Is.EqualTo(board.Columns * board.Cell).Within(1e-2));
-            Assert.That(board.Grid.Within(board.Surface), Is.True);
+            Assert.That(board.CubeBox((2 * level.Width) + 2).Within(board.Surface), Is.True, "the picture's nearest corner stands on the surface");
+            Assert.That(board.CubeBox(((level.Height - 3) * level.Width) + level.Width - 3).Within(board.Surface), Is.True, "and its far one");
             for (int y = 1; y < level.Height - 1; y++)
             {
                 for (int x = 1; x < level.Width - 1; x++)
@@ -300,6 +302,30 @@ namespace Bloomlings.Client.Tests.EditMode
                     Assert.That(picture.Height, Is.EqualTo(board.TopFace + board.Front + (board.Cell * RoundScreenLook.BoardShadowShare)).Within(1e-3), "the picture is the top, its front and its shadow");
                 }
             }
+        }
+
+        [Test]
+        public void TheRows_OpenUpToSquareCells_WhereTheBoxHasHeightLeft_AndNeverPastIt()
+        {
+            RoundLevel level = Square(30);
+            float last = 0f;
+            foreach (float height in new[] { 850f, 900f, 950f, 1000f, 1100f, 1400f })
+            {
+                RoundBoardLayout board = RoundBoardLayout.Fit(new Box(0f, 0f, 1000f, height), level);
+                float row = board.RowPitch / board.Cell;
+                Assert.That(row, Is.InRange(RoundScreenLook.BoardRowShare - 1e-4f, RoundScreenLook.BoardRowMax + 1e-4f), height + ": between the oblique row and a square one");
+                Assert.That(row, Is.GreaterThanOrEqualTo(last - 1e-4f), height + ": more height, taller rows");
+                Assert.That((board.TopFace / board.Cell) - row, Is.EqualTo(RoundScreenLook.BoardCubeTopShare - RoundScreenLook.BoardRowShare).Within(1e-4), height + ": every cube keeps its band of front");
+                Assert.That(board.CubeBox((2 * level.Width) + 2).Within(board.Surface), Is.True, height + ": the nearest row on the surface");
+                Assert.That(board.CubeBox(((level.Height - 3) * level.Width) + level.Width - 3).Within(board.Surface), Is.True, height + ": the farthest too");
+                Assert.That(UiRaster.BoardCubeKey('G', board.Look) == UiRaster.BoardCubeKey('G', BoardCubeLook.Default), Is.EqualTo(row < RoundScreenLook.BoardRowShare + 1e-4f), height + ": its own pictures");
+                last = row;
+            }
+
+            Assert.That(last, Is.EqualTo(RoundScreenLook.BoardRowMax).Within(1e-4f), "square cells in a tall box");
+            BoardCubeLook twice = BoardCubeLook.Default.WithRow(0.93f).WithRow(0.97f);
+            Assert.That(twice.Key, Is.EqualTo(BoardCubeLook.Default.WithRow(0.97f).Key));
+            Assert.That(twice.TopShare, Is.EqualTo(BoardCubeLook.Default.WithRow(0.97f).TopShare).Within(1e-5f));
         }
 
         [Test]
@@ -367,28 +393,28 @@ namespace Bloomlings.Client.Tests.EditMode
         // ---- The board box ----
 
         [Test]
-        public void TheBoardBox_IsBiggerThanBefore_SquareWhereItFits_AndTheSameOnEveryLevel()
+        public void TheBoardBox_IsNearlyTheScreenWide_OnEveryPhone_AndTheSameOnEveryLevel()
         {
             foreach ((float w, float h) in Screens)
             {
                 ReferenceGameplayRegions first = ScreenLayout.RoundGameplay(w, h, InsetsOf(h), 3, 5);
                 Box box = first.RoundBoard;
                 string at = w + "x" + h;
-                (float top, float scale) = ScreenLayout.RoundFit(first.Safe, ScreenLayout.RoundGameplay(w, h, InsetsOf(h), 3, 5, true, true).Badge.Bottom);
-                Assert.That(box.Top, Is.EqualTo(top).Within(0.01f), at);
-                Assert.That(box.Width, Is.EqualTo(first.W * RoundScreenLook.BoardWidthShare * scale).Within(0.01f), at + ": the owner's width");
-                Assert.That(box.Height, Is.EqualTo(ScreenLayout.RoundReferenceHeight(first.W) * RoundScreenLook.BoardHeightShare * scale).Within(0.01f), at + ": the owner's height");
+                float scale = ScreenLayout.RoundFit(first.Safe, ScreenLayout.RoundGameplay(w, h, InsetsOf(h), 3, 5, true, true).Badge.Bottom);
+                Assert.That(box.Top, Is.EqualTo(first.TopBar.Bottom + (first.W * RoundScreenLook.BarGapShare)).Within(0.01f), at + ": right under the bar");
+                Assert.That(box.Width, Is.EqualTo(first.W * RoundScreenLook.BoardWidthShare).Within(0.01f), at + ": the owner's width of 2026-12-21, whatever the tray's fit");
+                Assert.That(box.Height, Is.InRange(box.Width / ReferenceGameplayRegions.RoundBoardMaxAspect, box.Width * RoundScreenLook.BoardTallest + 0.01f), at + ": all the height left, up to a little taller than wide");
+                Assert.That(first.Pod(0, 0).Width, Is.EqualTo(first.W * RoundScreenLook.PodCubeShare * scale).Within(0.01f), at + ": the pods keep the size they had beside the smaller board");
                 Assert.That(box.Top, Is.GreaterThanOrEqualTo(first.TopBar.Bottom), at + ": under the top bar");
                 Assert.That(first.PodRow.Bottom, Is.LessThanOrEqualTo(first.Safe.Bottom + 0.01f), at + ": the pods fit above the bottom inset");
-                if (h / w >= 2.1f)
-                {
-                    Assert.That(box.Width, Is.GreaterThan(first.W * 0.86f), at + ": wider than the 0.86 W box before 2026-10-28");
-                }
 
-                // The places' bar is as wide as the box.
+                // The places' bar keeps its own width, centred under the box.
                 Box panel = GameplaySkin.SlotPanel(ScreenLayout.AlignRound(first, box));
-                Assert.That(panel.Left, Is.EqualTo(box.Left).Within(0.5f), at);
-                Assert.That(panel.Right, Is.EqualTo(box.Right).Within(0.5f), at);
+                Assert.That(panel.Width, Is.EqualTo(first.W * RoundScreenLook.TrayWidthShare).Within(1f), at);
+                Assert.That(panel.CenterX, Is.EqualTo(box.CenterX).Within(0.5f), at);
+
+                // A host that shows the Hard badge keeps its room on every level.
+                Box roomy = ScreenLayout.RoundGameplay(w, h, InsetsOf(h), 3, 5, badgeRoom: true).RoundBoard;
 
                 foreach (int stacks in new[] { 1, 2, 4, 6 })
                 {
@@ -396,8 +422,8 @@ namespace Bloomlings.Client.Tests.EditMode
                     {
                         foreach (bool badge in new[] { false, true })
                         {
-                            ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(w, h, InsetsOf(h), stacks, 6, boosters, badge);
-                            Assert.That(r.RoundBoard, Is.EqualTo(box), $"{at}, {stacks} columns, boosters {boosters}, badge {badge}");
+                            ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(w, h, InsetsOf(h), stacks, 6, boosters, badge, badge);
+                            Assert.That(r.RoundBoard, Is.EqualTo(badge ? roomy : box), $"{at}, {stacks} columns, boosters {boosters}, badge {badge}");
                             Assert.That(r.RoundBoard.Top, Is.GreaterThanOrEqualTo((badge ? r.Badge.Bottom : r.TopBar.Bottom) - 0.01f), at);
                         }
                     }
@@ -412,11 +438,10 @@ namespace Bloomlings.Client.Tests.EditMode
                 Assert.That(small.FrameThickness, Is.EqualTo(Math.Min(box.Width, box.Height) * RoundScreenLook.FrameShare).Within(1e-2), at + ": the owner's frame");
             }
 
-            // On the owner's own phone (1080 x 2340, no insets) the box and the pods are exactly the constructor's.
+            // On the owner's own phone (1080 x 2340, no insets) the pods are exactly the constructor's.
             ReferenceGameplayRegions owner = ScreenLayout.RoundGameplay(1080f, 2340f, Insets.None, 3, 5);
             Assert.That(owner.RoundBoard.Width, Is.EqualTo(1080f * RoundScreenLook.BoardWidthShare).Within(0.5f));
-            Assert.That(owner.RoundBoard.Height, Is.EqualTo(2340f * RoundScreenLook.BoardHeightShare).Within(0.5f));
-            Assert.That(owner.RoundBoard.Top, Is.EqualTo(2340f * RoundScreenLook.BoardTopShare).Within(0.5f));
+            Assert.That(owner.RoundBoard.Height, Is.GreaterThan(2340f * RoundScreenLook.BoardHeightShare), "taller than the constructor's 0.44 H");
             Assert.That(owner.Pod(0, 0).Width, Is.EqualTo(1080f * RoundScreenLook.PodCubeShare).Within(0.5f));
         }
 

@@ -82,7 +82,10 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   neutral «?» cube (`UiRaster.HiddenBoardCube`) until its `cellReveal` event, which the rules emit the moment it becomes
   a target. The board is the owner's of 2026-10-28 (spec 006 FR-049,
   `contracts/presentation.md`): one fixed box on every level (`ReferenceGameplayRegions.RoundBoard`) with a frame of
-  one thickness, a solid neutral surface (`board.surface`, no grass, no grid, no imprint of eaten cubes), and the cube
+  one thickness (since the owner's "variant 2" of 2026-12-21, "the cubes look small when there are many": 0.985 W on every phone, no
+  longer shrinking with the tray, `RoundFit` the tray's alone, all the height from under the top bar, the frame 0.018 instead of 0.042, half
+  the walkway ring over the frame, `RingShare`, and the rows opening from 0.88 to 1.0 of a column where there is height, `BoardRowMax`,
+  `BoardCubeLook.WithRow`; water on the ring cut at the frame, `GroundBox`; Unity keeps the Hard badge's room, `badgeRoom`), a solid neutral surface (`board.surface`, no grass, no grid, no imprint of eaten cubes), and the cube
   size fitted to the picture (`RoundBoardLayout.Cell`). The level screen is the owner's of 2026-10-28 (spec 006 FR-064): every size is a
   constant of `RoundScreenLook` (the board constructor's values), laid out by `ScreenLayout.RoundGameplay`; the board's
   cubes, pods and places are oblique cubes from one fixed viewpoint (`UiRaster.BoardCube`, `PodCube`, `SideFace`; rows

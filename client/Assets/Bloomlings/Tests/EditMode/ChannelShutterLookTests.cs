@@ -139,7 +139,8 @@ namespace Bloomlings.Client.Tests
             for (int e = 0; e < 2; e++)
             {
                 Box touch = look.Touch(e, min);
-                Assert.That(touch.Width >= min && touch.Height >= min, Is.True);
+                Assert.That(touch.Width >= min - 1e-3f && touch.Height >= min - 1e-3f, Is.True);
+                Assert.That(touch.Within(board.Outer) && look.GlowRing(e, 1f).Within(board.Outer), Is.True, "a well at the picture's side stays whole and tappable inside the board");
                 (float x, float y) = look.ExitPoint(e);
                 Assert.That(look.ExitAt(x, y, min), Is.EqualTo(e));
             }

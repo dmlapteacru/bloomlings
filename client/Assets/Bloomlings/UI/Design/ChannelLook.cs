@@ -362,8 +362,11 @@ namespace Bloomlings.Client.UI.Design
 
         private (float X, float Y) WellAt(int cell)
         {
+            // A well at the picture's very side stands far enough in for its whole glow ring.
             Box box = _board.CellBox(cell);
-            return (box.CenterX, box.CenterY - (_board.Cell * 0.05f));
+            float ring = _board.Cell * GlowCells * 2.1f;
+            Box at = _board.Inside(Box.FromCenter(box.CenterX, box.CenterY - (_board.Cell * 0.05f), ring, ring));
+            return (at.CenterX, at.CenterY);
         }
 
         /// <summary>The spring well's picture box (<see cref="UiRaster.ChannelSpring"/>) at its middle, <paramref name="scale"/> of its size.</summary>
@@ -410,12 +413,12 @@ namespace Bloomlings.Client.UI.Design
             return Box.FromCenter(x, y, r * 2f, r * 2f);
         }
 
-        /// <summary>Exit <paramref name="exit"/>'s touch target: <see cref="TouchCells"/> square round it, at least <paramref name="minPixels"/> a side.</summary>
+        /// <summary>Exit <paramref name="exit"/>'s touch target: <see cref="TouchCells"/> square round it, at least <paramref name="minPixels"/> a side, inside the board box.</summary>
         public Box Touch(int exit, float minPixels)
         {
             (float x, float y) = ExitPoint(exit);
             float side = Math.Max(minPixels, _board.Cell * TouchCells);
-            return Box.FromCenter(x, y, side, side);
+            return _board.Inside(Box.FromCenter(x, y, side, side));
         }
 
         /// <summary>The exit whose touch target holds the screen point (<paramref name="x"/>, <paramref name="y"/>), the nearer first, or -1.</summary>

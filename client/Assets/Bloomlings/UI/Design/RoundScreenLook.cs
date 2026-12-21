@@ -11,11 +11,12 @@ namespace Bloomlings.Client.UI.Design
     /// <item><description>The constructor draws a 1080 × 2340 phone (<see cref="ReferenceWidth"/>, <see cref="ReferenceHeight"/>):
     /// widths and cubes are shares of the screen's width W, heights shares of its height H. The game takes H as the
     /// reference phone's (W × 2340 / 1080), so the owner's proportions hold on every phone.</description></item>
-    /// <item><description>Where the safe area is shorter than that stack (a 16:9 phone, or the insets of a notch), the board
-    /// box, the rows and the pod cubes all shrink by one factor until they fit (<c>ScreenLayout.RoundFit</c>); a taller
-    /// phone keeps the owner's sizes and the room is left at the bottom.</description></item>
-    /// <item><description>The board box is one fixed box on every level of a screen, from the fullest layout (the Hard badge
-    /// and the booster row).</description></item>
+    /// <item><description>Where the safe area is shorter than that stack (a 16:9 phone, or the insets of a notch), the places,
+    /// the boosters and the pod cubes shrink by one factor until they fit (<c>ScreenLayout.RoundFit</c>). The board no longer
+    /// shrinks with them (the owner's choice "variant 2" of 2026-12-21, "the cubes look small when there are many"): it keeps its
+    /// width and takes all the height between the top bar and the places.</description></item>
+    /// <item><description>The board box is one fixed box on every level of a screen, from the fullest layout (the booster
+    /// row, and the Hard badge's room where the host shows one).</description></item>
     /// </list>
     /// No dependency beyond the language: the level tester links this file alone for its minimal look.
     /// </summary>
@@ -29,16 +30,27 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- The board box ----
 
-        /// <summary>The board box's width, as a share of W (constructor <c>boardWidthShare</c>; 0.86 before 2026-10-28).</summary>
-        public const float BoardWidthShare = 0.953f;
+        /// <summary>
+        /// The board box's width, as a share of W, on every phone (the owner's "variant 2" of 2026-12-21: nearly to the edges;
+        /// 0.953 times the stack's shrink before, 0.90 of a 19.5:9 phone and 0.75 of a 16:9 one).
+        /// </summary>
+        public const float BoardWidthShare = 0.985f;
 
-        /// <summary>The board box's height, as a share of H (constructor <c>boardHeightShare</c>); not capped to a square.</summary>
+        /// <summary>The tallest the board box may be, as a share of its width: it takes the height left over the places up to this.</summary>
+        public const float BoardTallest = 1.08f;
+
+        /// <summary>The places' bar's and the boosters' width, as a share of W (the board box's own until 2026-12-21).</summary>
+        public const float TrayWidthShare = 0.953f;
+
+        /// <summary>
+        /// The board's height the tray's sizes are fitted with, as a share of H (constructor <c>boardHeightShare</c>): the
+        /// places, the boosters and the pods stay the size they had beside a board this tall (<c>ScreenLayout.RoundFit</c>).
+        /// </summary>
         public const float BoardHeightShare = 0.44f;
 
         /// <summary>
-        /// Where the board box starts, from the screen's top, as a share of H (constructor <c>boardTopShare</c>); never
-        /// higher than <see cref="BarGapShare"/> under the top bar's buttons and the Hard badge, which stand under the
-        /// phone's top inset.
+        /// The room over the board the tray's sizes are fitted with, from the screen's top, as a share of H (constructor
+        /// <c>boardTopShare</c>). The box itself starts <see cref="BarGapShare"/> under the top bar.
         /// </summary>
         public const float BoardTopShare = 0.1f;
 
@@ -49,14 +61,25 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public const float TopBarShare = 0.105f;
 
-        /// <summary>The least air between the top bar's buttons (or the Hard badge under them) and the board box, as a share of W.</summary>
+        /// <summary>The air between the top bar's buttons (or the Hard badge's room under them) and the board box, as a share of W.</summary>
         public const float BarGapShare = 0.015f;
 
         /// <summary>
         /// The stone frame's thickness, as a share of the box's shorter side (constructor <c>frameShare</c>), the same on every
-        /// level; the frame's unit is <c>RoundBoardLayout.FrameUnits</c> = <c>BoardLayout.Rim</c> / this.
+        /// level; the frame's unit is <c>RoundBoardLayout.FrameUnits</c> = <c>BoardLayout.Rim</c> / this. The owner's "smaller
+        /// borders" of 2026-12-21 (0.042 before).
         /// </summary>
-        public const float FrameShare = 0.042f;
+        public const float FrameShare = 0.018f;
+
+        /// <summary>The entry arch in frame units over the frame's own (the arch keeps about its size in the thinner frame).</summary>
+        public const float ArchScale = 1.9f;
+
+        /// <summary>
+        /// How much of the open ring round the picture the cube size leaves inside the frame, in cells (the owner's "the picture
+        /// closer to the edges" of 2026-12-21; a whole cell before): the ring's other half lies over the frame, where the walkers
+        /// pass along the picture's sides.
+        /// </summary>
+        public const float RingShare = 0.5f;
 
         /// <summary>
         /// The walkway ring round the picture, in cubes (constructor <c>padCells</c>): the level's rows carry one open ring
@@ -86,6 +109,13 @@ namespace Bloomlings.Client.UI.Design
         /// (the reference game's 30 px rows on 34 px columns).
         /// </summary>
         public const float BoardRowShare = 0.88f;
+
+        /// <summary>
+        /// The most a row's pitch opens up to, as a share of the column pitch (the owner's "stretch the picture over the board" of
+        /// 2026-12-21): where the picture's width decides the cube and the box has height left, the rows open from
+        /// <see cref="BoardRowShare"/> up to square cells (<see cref="BoardCubeLook.WithRow"/>), never past the box.
+        /// </summary>
+        public const float BoardRowMax = 1f;
 
         /// <summary>
         /// A board cube's top face, from its cell's top to its front, as a share of the cube's width (the owner's look "E2"/"E3" of

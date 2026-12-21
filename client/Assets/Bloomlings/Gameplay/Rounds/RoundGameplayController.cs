@@ -284,7 +284,7 @@ namespace Bloomlings.Client.Gameplay.Rounds
 
             bool resized = _layout == null || key.w != _layoutKey.W || key.h != _layoutKey.H;
             _layoutKey = key;
-            ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(w, h, insets, Math.Max(1, core.Round.Tray.Count), places, _hasBoosters, _labelled);
+            ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(w, h, insets, Math.Max(1, core.Round.Tray.Count), places, _hasBoosters, _labelled, badgeRoom: true);
             RoundBoardLayout board = RoundBoardLayout.In(r, core.Round);
             _regions = ScreenLayout.AlignRound(r, board.Outer);
 
@@ -432,12 +432,14 @@ namespace Bloomlings.Client.Gameplay.Rounds
             float cell = layout.Cell / ppu;
             float rows = layout.Grid.Height / Mathf.Max(0.0001f, layout.Cell); // the grid's height in column pitches (oblique rows, FR-064)
             _fxBoard.Cell = cell;
+            _fxBoard.CubeLook = layout.Look;
             _fxBoard.Map = (x, y) => new Vector2(x * cell, (rows - y) * cell);
             _fxBoard.Render(_fx.List.Items, FxLayer.Board);
             (float _, float h, Insets _) = UiKit.ScreenFrame();
             Box grid = layout.Grid;
             float px = layout.Cell;
             _fxOver.Cell = cell;
+            _fxOver.CubeLook = layout.Look;
             _fxOver.Map = (x, y) => new Vector2((grid.Left + (x * px)) / ppu, (h - (grid.Top + (y * px))) / ppu);
             _fxOver.Render(_fx.List.Items, FxLayer.Over);
         }

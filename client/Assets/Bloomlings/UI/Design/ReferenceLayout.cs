@@ -72,9 +72,10 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The widest the round board's fixed box may be for its height (the owner's board of 2026-10-28: "roughly square"): on
-        /// a short screen the box is a little wider than tall, never more (the owner's box of 2026-10-28, <see cref="RoundScreenLook.BoardWidthShare"/> W by <see cref="RoundScreenLook.BoardHeightShare"/> H, is about square).
+        /// a short screen the box is wider than tall, never more than this (1.12 before the owner's "variant 2" of 2026-12-21, whose
+        /// box keeps nearly the whole width on a 16:9 phone).
         /// </summary>
-        public const float RoundBoardMaxAspect = 1.12f;
+        public const float RoundBoardMaxAspect = 1.25f;
 
         /// <summary>
         /// The lawn from the board's top to the entry strip's bottom across the safe width: the area the board is fitted

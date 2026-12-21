@@ -139,6 +139,23 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static readonly BoardCubeLook Previous = new BoardCubeLook("lookA", 0.98f, 0.88f, 0.88f, 0.38f, RoundScreenLook.PodBevelShare, RoundScreenLook.TileGloss, RoundScreenLook.PodCornerShare);
 
+        /// <summary>
+        /// This look with its rows <paramref name="row"/> of a column apart (the owner's "variant 2" of 2026-12-21,
+        /// <see cref="RoundScreenLook.BoardRowMax"/>): the top grows with the row, so every cube keeps the same band of its front.
+        /// The key names the row in hundredths, so the pictures of two rows never mix.
+        /// </summary>
+        public BoardCubeLook WithRow(float row) => new BoardCubeLook(BaseKey + "row" + (int)System.Math.Round(row * 100f), Fill, row, TopShare + (row - RowShare), FrontShare, BevelShare, Gloss, CornerShare,
+            Rim, TopLift, BevelDark, FrontLight, FrontDeep, Seam, GlossSize, ShadowShare, ShadowAlpha, Edge, Overlap, ShadowSides);
+
+        private string BaseKey
+        {
+            get
+            {
+                int at = Key.IndexOf("row", System.StringComparison.Ordinal);
+                return at < 0 ? Key : Key.Substring(0, at);
+            }
+        }
+
         /// <summary>The cube picture box of a cell whose top is <paramref name="cellTop"/>, <paramref name="cell"/> px wide: from its top, <see cref="PictureShare"/> of the width tall.</summary>
         public Box PictureBox(Box cellTop, float cell) => new Box(cellTop.Left, cellTop.Top, cellTop.Right, cellTop.Top + (cell * PictureShare));
 

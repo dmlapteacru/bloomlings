@@ -104,7 +104,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(y, Is.EqualTo(gate.Door.Y).Within(1e-3));
             Assert.That(y, Is.GreaterThan(layout.Surface.Bottom).And.LessThan(layout.Outer.Bottom), "in the middle of the stone frame");
             Assert.That(y, Is.EqualTo(layout.Outer.Bottom - (BoardLayout.Stone / 2f * layout.Unit)).Within(1e-3));
-            Assert.That(gate.Arch.Box.Width, Is.EqualTo(BoardLayout.ArchWidth * layout.Unit).Within(1e-3), "the arch is sized by the frame, not the cubes");
+            Assert.That(gate.Arch.Box.Width, Is.EqualTo(BoardLayout.ArchWidth * layout.Unit * RoundScreenLook.ArchScale).Within(1e-3), "the arch is sized by the frame, not the cubes");
             Assert.That(gate.Arch.Degrees, Is.EqualTo(0f), "a bottom arch opens upward");
 
             (float cx, float cy) = layout.Point(2 + (2 * level.Width));
@@ -308,13 +308,14 @@ namespace Bloomlings.Client.Tests
                     Assert.That(layout.Outer, Is.EqualTo(r.RoundBoard), at + ": the fixed box");
                     Assert.That(layout.Outer.Within(r.BoardArea), Is.True, at + ": " + layout.Outer + " in " + r.BoardArea);
                     Assert.That(layout.Outer.Width, Is.LessThanOrEqualTo((r.W * RoundScreenLook.BoardWidthShare) + 0.5f), at);
-                    ReferenceGameplayRegions fullest = ScreenLayout.RoundGameplay(w, h, new Insets(h * 0.03f, h * 0.02f), 1, 5, true, true);
+                    ReferenceGameplayRegions fullest = ScreenLayout.RoundGameplay(w, h, new Insets(h * 0.03f, h * 0.02f), 1, 5, true);
                     Assert.That(layout.Outer, Is.EqualTo(fullest.RoundBoard), at + ": the fullest layout's box");
                     // 1.2 % of the width up to 48 cells; the event large scenes (64 with the frame, 17 §2 as amended on 2026-12-10) take 1.05 %.
                     Assert.That(layout.Cell, Is.GreaterThanOrEqualTo(r.W * 0.0105f), at + ": " + layout.Cell + " px a cell");
                     Box corner = layout.CellBox(level.Width - 2, level.Height - 2);
                     Assert.That(corner.Within(layout.Grid), Is.True, at);
-                    Assert.That(layout.Grid.Within(layout.Surface), Is.True, at);
+                    Assert.That(layout.Grid.Within(layout.Surface.Inset(-layout.Cell * (RoundBoardLayout.RingOver / 2f) - 0.01f)), Is.True, at + ": half the ring at most over the frame");
+                    Assert.That(layout.CubeBox((2 * level.Width) + 2).Within(layout.Surface), Is.True, at + ": the picture on the surface");
                 }
             }
         }
@@ -331,16 +332,17 @@ namespace Bloomlings.Client.Tests
                 var insets = new Insets(h * 0.03f, h * 0.02f);
                 Box box = ScreenLayout.RoundGameplay(w, h, insets, 3, 5).RoundBoard;
                 Assert.That(ScreenLayout.ReferenceGameplay(w, h, insets, 3, 5).RoundBoard, Is.EqualTo(box), "the legacy regions name the same box");
+                Box roomy = ScreenLayout.RoundGameplay(w, h, insets, 3, 5, badgeRoom: true).RoundBoard;
                 Assert.That(box.IsEmpty, Is.False);
-                Assert.That(box.Width / box.Height, Is.InRange(1f - 1e-3f, ReferenceGameplayRegions.RoundBoardMaxAspect + 1e-3f), "roughly square");
+                Assert.That(box.Width / box.Height, Is.InRange((1f / RoundScreenLook.BoardTallest) - 1e-3f, ReferenceGameplayRegions.RoundBoardMaxAspect + 1e-3f), "roughly square");
                 foreach (int stacks in new[] { 1, 2, 4, 6 })
                 {
                     foreach (bool boosters in new[] { false, true })
                     {
                         foreach (bool badge in new[] { false, true })
                         {
-                            ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(w, h, insets, stacks, 6, boosters, badge);
-                            Assert.That(r.RoundBoard, Is.EqualTo(box), $"{w}x{h}, {stacks} stacks, boosters {boosters}, badge {badge}");
+                            ReferenceGameplayRegions r = ScreenLayout.RoundGameplay(w, h, insets, stacks, 6, boosters, badge, badge);
+                            Assert.That(r.RoundBoard, Is.EqualTo(badge ? roomy : box), $"{w}x{h}, {stacks} stacks, boosters {boosters}, badge {badge}");
                             Assert.That(r.RoundBoard.Bottom, Is.LessThanOrEqualTo(r.Slots[0].Top), "above the places");
                             Assert.That(r.RoundBoard.Top, Is.GreaterThanOrEqualTo(r.Board.Top - 0.5f), "under the top bar and badge");
                         }
@@ -370,26 +372,28 @@ namespace Bloomlings.Client.Tests
                 RoundBoardLayout layout = RoundBoardLayout.In(r, Square(side));
                 string at = side + "x" + side;
                 Assert.That(layout.Outer, Is.EqualTo(r.RoundBoard), at);
-                Assert.That(layout.Grid.Within(layout.Surface), Is.True, at + ": the picture fits the surface");
-                float fill = Math.Max(layout.Grid.Width / layout.Surface.Width, layout.Grid.Height / layout.Surface.Height);
+                Assert.That(layout.CubeBox((2 * side) + 2).Within(layout.Surface), Is.True, at + ": the picture fits the surface");
+                // Half the ring round the picture lies over the frame (the owner, 2026-12-21).
+                float over = layout.Cell * RoundBoardLayout.RingOver;
+                float fill = Math.Max((layout.Grid.Width - over) / layout.Surface.Width, (layout.Grid.Height - (over * layout.Look.RowShare)) / layout.Surface.Height);
                 Assert.That(fill, Is.EqualTo(1f).Within(1e-3), at + ": as large as fits");
-                // The oblique rows (FR-064): a row's pitch is BoardRowShare of a column, the nearest cube's overhang under the last row.
-                float rowsTall = ((side - 2) * RoundBoardLayout.RowShare) + BoardCubeLook.Default.Overhang;
-                Assert.That(layout.Cell, Is.EqualTo(Math.Min(layout.Surface.Width / (side - 2), layout.Surface.Height / rowsTall)).Within(1e-3), at);
+                // The oblique rows (FR-064): a row's pitch is at least BoardRowShare of a column, the nearest cube's overhang under the last row.
+                float rowsTall = ((side - 2 - RoundBoardLayout.RingOver) * RoundBoardLayout.RowShare) + BoardCubeLook.Default.Overhang;
+                Assert.That(layout.Cell, Is.EqualTo(Math.Min(layout.Surface.Width / (side - 2 - RoundBoardLayout.RingOver), layout.Surface.Height / rowsTall)).Within(1e-3), at);
                 Assert.That(layout.Cell, Is.LessThan(last), at + ": a bigger matrix takes smaller cubes");
                 last = layout.Cell;
                 Assert.That(layout.Grid.CenterX, Is.EqualTo(layout.Surface.CenterX).Within(1e-3), at + ": centred");
                 Assert.That(layout.Grid.CenterY, Is.EqualTo(layout.Surface.CenterY).Within(1e-3), at + ": centred");
                 Box cube = layout.CubeBox(level(side));
                 Assert.That(cube.Width, Is.EqualTo(layout.Cell * (1f + (2f * RoundScreenLook.BoardCubeOverlap))).Within(1e-3), at + ": the cube follows the cell, reaching a little into its neighbours");
-                Assert.That(cube.Height, Is.EqualTo(layout.Cell * BoardCubeLook.Default.PictureShare).Within(1e-3), at + ": its top, its front and its shadow");
+                Assert.That(cube.Height, Is.EqualTo(layout.Cell * layout.Look.PictureShare).Within(1e-3), at + ": its top, its front and its shadow");
             }
 
             static int level(int side) => (2 * side) + 2;
 
             // A tall picture keeps its proportions: the height fills the surface, the width is centred in it.
             RoundBoardLayout tall = RoundBoardLayout.In(r, BoardOf(Enumerable.Repeat(new string('G', 20), 40).ToArray()));
-            Assert.That(tall.Grid.Height, Is.EqualTo(tall.Surface.Height).Within(1e-3));
+            Assert.That(tall.Grid.Height - (tall.RowPitch * RoundBoardLayout.RingOver), Is.EqualTo(tall.Surface.Height).Within(1e-2));
             Assert.That(tall.Grid.Width / tall.Grid.Height, Is.EqualTo(22f / ((42f * RoundBoardLayout.RowShare) + BoardCubeLook.Default.Overhang)).Within(1e-3));
             Assert.That(tall.Grid.CenterX, Is.EqualTo(tall.Surface.CenterX).Within(1e-3));
         }
@@ -398,8 +402,8 @@ namespace Bloomlings.Client.Tests
         public void AStripOnTheRing_RunsOnToTheFrame_InCellSizedPieces()
         {
             // A tall picture with a stream across it: the stream's ring cells carry on over the surface to the frame.
-            var picture = Enumerable.Repeat(new string('G', 6), 9).ToList();
-            picture.Insert(4, new string('#', 6));
+            var picture = Enumerable.Repeat(new string('G', 4), 9).ToList();
+            picture.Insert(4, new string('#', 4));
             RoundLevel level = BoardOf(picture.ToArray());
             RoundBoardLayout layout = RoundBoardLayout.Fit(new Box(0f, 0f, 900f, 900f), level);
             Assert.That(layout.Grid.Left, Is.GreaterThan(layout.Surface.Left + layout.Cell), "a narrow picture leaves the surface beside it");
@@ -412,6 +416,23 @@ namespace Bloomlings.Client.Tests
             Assert.That(pieces.Max(piece => piece.Box.Right), Is.EqualTo(layout.Surface.Right).Within(1e-3), "to the right frame");
             Assert.That(pieces.Select(piece => piece.Box.Top).Distinct().Count(), Is.EqualTo(1), "along its row only");
             Assert.That(RoundBoardLayout.Fit(new Box(0f, 0f, 900f, 900f), Square(12)).StripPieces, Is.Empty, "a board without strips has none");
+
+            // A picture as wide as the board: its ring lies half over the frame, the stream's ground ends at the frame.
+            var wide = Enumerable.Repeat(new string('G', 14), 9).ToList();
+            wide.Insert(4, new string('#', 14));
+            RoundLevel broad = BoardOf(wide.ToArray());
+            RoundBoardLayout full = RoundBoardLayout.Fit(new Box(0f, 0f, 900f, 900f), broad);
+            Assert.That(full.Grid.Left, Is.LessThan(full.Surface.Left));
+            for (int cell = 0; cell < broad.Width * broad.Height; cell++)
+            {
+                if (full.KindOf(cell) == RoundCellKind.Stream)
+                {
+                    Assert.That(full.GroundBox(cell).Within(full.Surface), Is.True, "water never over the frame");
+                    Assert.That(full.GroundBox(cell).Width, Is.GreaterThan(0f));
+                }
+            }
+
+            Assert.That(full.Banks.All(bank => bank.Band.Within(full.Surface)), Is.True, "nor its banks");
         }
 
         [Test]

@@ -176,7 +176,7 @@ namespace Bloomlings.Client.Gameplay.Board
                     {
                         Image ground = UiFactory.CreateImage("Strip", _cells, null, Color.white);
                         ground.raycastTarget = false;
-                        PlaceInGrid(ground.rectTransform, layout.CellBox(cell));
+                        PlaceInGrid(ground.rectTransform, layout.GroundBox(cell));
                         _ground[cell] = ground;
                     }
                 }
@@ -777,7 +777,7 @@ namespace Bloomlings.Client.Gameplay.Board
                 Box bounds = site.PlankBounds;
                 PlaceInGrid(ring.rectTransform, layout.BridgeOutline(site, 0f));
                 Box reach = layout.BridgeOutline(site, 1f);
-                PlaceInGrid((RectTransform)touch.transform, Box.FromCenter(bounds.CenterX, bounds.CenterY, Mathf.Max(reach.Width, min), Mathf.Max(reach.Height, min)));
+                PlaceInGrid((RectTransform)touch.transform, layout.Inside(Box.FromCenter(bounds.CenterX, bounds.CenterY, Mathf.Max(reach.Width, min), Mathf.Max(reach.Height, min))));
             }
         }
 
