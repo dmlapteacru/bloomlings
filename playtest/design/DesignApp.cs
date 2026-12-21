@@ -335,6 +335,7 @@ namespace Bloomlings.Playtest.Design
             Stats = new RoundStatsHost(dataFolder);
             Team = new HomeTeamSession(dataFolder);
             BubbleSwitches = new HomeBubbleSwitches(dataFolder);
+            EventPlaces = new EventPlaces(dataFolder);
             Rooftop = new RooftopRomanceSession(dataFolder);
             EarthDay = new EarthDaySession(dataFolder);
             FlowerPop = new FlowerPopSession(dataFolder);
@@ -453,6 +454,11 @@ namespace Bloomlings.Playtest.Design
         {
             int count = pack.Rounds.LevelCount;
             int number = Math.Max(1, Math.Min(count, index));
+            if (!season)
+            {
+                EventPlaces.Set(pack.Id, number);
+            }
+
             Bloomlings.Core.Rounds.RoundLevel level = pack.Rounds.GetLevel(number);
             RoundPicture? picture = null;
             try
@@ -1837,6 +1843,9 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>Which of Home's bubbles are switched off in Settings (the owner's word of 2026-12-19), kept in the data folder.</summary>
         public HomeBubbleSwitches BubbleSwitches { get; }
+
+        /// <summary>The level each event bubble opens on: the one its pack was left on.</summary>
+        public EventPlaces EventPlaces { get; }
 
         /// <summary>How far the Settings card's rows are scrolled up, in pixels (0 when it opens).</summary>
         public float SettingsScroll { get; set; }

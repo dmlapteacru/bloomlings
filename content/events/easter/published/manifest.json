@@ -1,0 +1,707 @@
+{
+  "contentVersion": 1,
+  "engine": {
+    "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e",
+    "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+    "rules": "ec8112e551c61d034a9d40c1a3a8a4573f12250a292028735f10b8d91ebacda3",
+    "timeline": "e07412da4e294971c2efced807ad558783a67416b5e31d33caf209e6b7de8002"
+  },
+  "format": "round-content-manifest.v1",
+  "levels": [
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 1,
+      "picture": {
+        "id": "P9305",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 2,
+      "picture": {
+        "id": "P9301",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 3,
+      "picture": {
+        "id": "P9331",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 4,
+      "picture": {
+        "id": "P9303",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 5,
+      "picture": {
+        "id": "P9304",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 6,
+      "picture": {
+        "id": "P9302",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 7,
+      "picture": {
+        "id": "P9306",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 8,
+      "picture": {
+        "id": "P9333",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 9,
+      "picture": {
+        "id": "P9307",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 10,
+      "picture": {
+        "id": "P9308",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 11,
+      "picture": {
+        "id": "P9332",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 12,
+      "picture": {
+        "id": "P9309",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 13,
+      "picture": {
+        "id": "P9334",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 14,
+      "picture": {
+        "id": "P9311",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 15,
+      "picture": {
+        "id": "P9317",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 16,
+      "picture": {
+        "id": "P9335",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 17,
+      "picture": {
+        "id": "P9338",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 18,
+      "picture": {
+        "id": "P9313",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 19,
+      "picture": {
+        "id": "P9340",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 20,
+      "picture": {
+        "id": "P9315",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 21,
+      "picture": {
+        "id": "P9319",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 22,
+      "picture": {
+        "id": "P9339",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 23,
+      "picture": {
+        "id": "P9320",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 24,
+      "picture": {
+        "id": "P9343",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 25,
+      "picture": {
+        "id": "P9322",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 26,
+      "picture": {
+        "id": "P9316",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 27,
+      "picture": {
+        "id": "P9341",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 28,
+      "picture": {
+        "id": "P9337",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 29,
+      "picture": {
+        "id": "P9321",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 30,
+      "picture": {
+        "id": "P9314",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 31,
+      "picture": {
+        "id": "P9345",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 32,
+      "picture": {
+        "id": "P9310",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 33,
+      "picture": {
+        "id": "P9347",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 34,
+      "picture": {
+        "id": "P9323",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 35,
+      "picture": {
+        "id": "P9324",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 36,
+      "picture": {
+        "id": "P9344",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 37,
+      "picture": {
+        "id": "P9325",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 38,
+      "picture": {
+        "id": "P9349",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 39,
+      "picture": {
+        "id": "P9312",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 40,
+      "picture": {
+        "id": "P9326",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 41,
+      "picture": {
+        "id": "P9352",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 42,
+      "picture": {
+        "id": "P9348",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 43,
+      "picture": {
+        "id": "P9327",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 44,
+      "picture": {
+        "id": "P9350",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 45,
+      "picture": {
+        "id": "P9318",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 46,
+      "picture": {
+        "id": "P9329",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 47,
+      "picture": {
+        "id": "P9351",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 48,
+      "picture": {
+        "id": "P9330",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 49,
+      "picture": {
+        "id": "P9354",
+        "version": 1
+      }
+    },
+    {
+      "class": "Hard",
+      "definitionVersion": 1,
+      "number": 50,
+      "picture": {
+        "id": "P9328",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 51,
+      "picture": {
+        "id": "P9353",
+        "version": 1
+      }
+    },
+    {
+      "class": "Normal",
+      "definitionVersion": 1,
+      "number": 52,
+      "picture": {
+        "id": "P9355",
+        "version": 1
+      }
+    }
+  ],
+  "packs": [
+    {
+      "bytes": 46010,
+      "id": "round_levels_0001_0052",
+      "kind": "levels",
+      "levelRange": [1, 52],
+      "path": "levels/round_levels_0001_0052.jsonl.gz",
+      "sha256": "873d3eac7bfffb75da118b07b5b371ef3da374455c8df087d4b30ed2eb8f69aa"
+    },
+    {
+      "bytes": 32360,
+      "id": "round_pictures",
+      "kind": "pictures",
+      "path": "pictures/round_pictures.jsonl.gz",
+      "sha256": "ee962c72c8313ea5955193d11d9ee7d5bba223b52998950723274b6be3746a22"
+    }
+  ],
+  "pictures": [
+    {
+      "id": "P9301",
+      "version": 1
+    },
+    {
+      "id": "P9302",
+      "version": 1
+    },
+    {
+      "id": "P9303",
+      "version": 1
+    },
+    {
+      "id": "P9304",
+      "version": 1
+    },
+    {
+      "id": "P9305",
+      "version": 1
+    },
+    {
+      "id": "P9306",
+      "version": 1
+    },
+    {
+      "id": "P9307",
+      "version": 1
+    },
+    {
+      "id": "P9308",
+      "version": 1
+    },
+    {
+      "id": "P9309",
+      "version": 1
+    },
+    {
+      "id": "P9310",
+      "version": 1
+    },
+    {
+      "id": "P9311",
+      "version": 1
+    },
+    {
+      "id": "P9312",
+      "version": 1
+    },
+    {
+      "id": "P9313",
+      "version": 1
+    },
+    {
+      "id": "P9314",
+      "version": 1
+    },
+    {
+      "id": "P9315",
+      "version": 1
+    },
+    {
+      "id": "P9316",
+      "version": 1
+    },
+    {
+      "id": "P9317",
+      "version": 1
+    },
+    {
+      "id": "P9318",
+      "version": 1
+    },
+    {
+      "id": "P9319",
+      "version": 1
+    },
+    {
+      "id": "P9320",
+      "version": 1
+    },
+    {
+      "id": "P9321",
+      "version": 1
+    },
+    {
+      "id": "P9322",
+      "version": 1
+    },
+    {
+      "id": "P9323",
+      "version": 1
+    },
+    {
+      "id": "P9324",
+      "version": 1
+    },
+    {
+      "id": "P9325",
+      "version": 1
+    },
+    {
+      "id": "P9326",
+      "version": 1
+    },
+    {
+      "id": "P9327",
+      "version": 1
+    },
+    {
+      "id": "P9328",
+      "version": 1
+    },
+    {
+      "id": "P9329",
+      "version": 1
+    },
+    {
+      "id": "P9330",
+      "version": 1
+    },
+    {
+      "id": "P9331",
+      "version": 1
+    },
+    {
+      "id": "P9332",
+      "version": 1
+    },
+    {
+      "id": "P9333",
+      "version": 1
+    },
+    {
+      "id": "P9334",
+      "version": 1
+    },
+    {
+      "id": "P9335",
+      "version": 1
+    },
+    {
+      "id": "P9337",
+      "version": 1
+    },
+    {
+      "id": "P9338",
+      "version": 1
+    },
+    {
+      "id": "P9339",
+      "version": 1
+    },
+    {
+      "id": "P9340",
+      "version": 1
+    },
+    {
+      "id": "P9341",
+      "version": 1
+    },
+    {
+      "id": "P9343",
+      "version": 1
+    },
+    {
+      "id": "P9344",
+      "version": 1
+    },
+    {
+      "id": "P9345",
+      "version": 1
+    },
+    {
+      "id": "P9347",
+      "version": 1
+    },
+    {
+      "id": "P9348",
+      "version": 1
+    },
+    {
+      "id": "P9349",
+      "version": 1
+    },
+    {
+      "id": "P9350",
+      "version": 1
+    },
+    {
+      "id": "P9351",
+      "version": 1
+    },
+    {
+      "id": "P9352",
+      "version": 1
+    },
+    {
+      "id": "P9353",
+      "version": 1
+    },
+    {
+      "id": "P9354",
+      "version": 1
+    },
+    {
+      "id": "P9355",
+      "version": 1
+    }
+  ]
+}

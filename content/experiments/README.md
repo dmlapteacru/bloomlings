@@ -1,5 +1,8 @@
 # Event packs (experiment, 2026-12-09 / 2026-12-10)
 
+**No longer in the APK since 2026-12-21:** Home's event bubbles carry the full event series of `content/events/` (its
+README), which hold every picture of these packs. The packs stay as the sheets' sources and colours.
+
 The owner's picture sheets as round levels behind Home's event bubbles in the full playtest: a row of empty round badges
 under the header, one a pack (`events.json`, in its order). A bubble opens its pack's first level; ‹ › browse the pack,
 the back button returns Home, and nothing is counted (no progress, rewards, guides or intros). Not calendar content and
@@ -44,5 +47,5 @@ dotnet run --project playtest/check -- --publish-dev $PWD/content/experiments/<i
 ```
 
 A new pack: add it to `events.json` (id, a `Strings_en.csv` title key, a picture number base) and its title to
-`Strings_en.csv`. Preview frames 310–315 (`playtest/preview/EventFrames.cs`): Home's bubbles, each pack's first level,
-a level being played.
+`Strings_en.csv`. Preview frames 310–315 (`playtest/preview/EventFrames.cs`) show
+`content/events/` now.

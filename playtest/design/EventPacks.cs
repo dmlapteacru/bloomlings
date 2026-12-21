@@ -7,8 +7,8 @@ using Bloomlings.Content.Rounds;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// One of Home's event bubbles (the owner, 2026-12-09 / 2026-12-10): the owner's picture sheet as a browse-only round set
-    /// (<c>content/experiments/events.json</c> and its README): its levels, its title's string key and each picture's own
+    /// One of Home's event bubbles (the owner, 2026-12-09 / 2026-12-10): the owner's event as a browse-only round set
+    /// (<c>content/events/events.json</c> and its README): its levels, its title's string key and each picture's own
     /// colours (material code → hex), shown in its levels instead of the round palette (<see cref="Client.UI.Design.RoundLook.UsePalette"/>).
     /// </summary>
     public sealed class EventPack
@@ -36,7 +36,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The packs of <c>events.json</c> in its order, each from <c>&lt;id&gt;/published/</c> (the round set) and
-        /// <c>&lt;id&gt;/palette.json</c>, all read through <paramref name="read"/> (a path under the events folder → its bytes,
+        /// <c>&lt;id&gt;/palette.json</c> or <c>&lt;id&gt;/game/palette.json</c>, all read through <paramref name="read"/> (a path under the events folder → its bytes,
         /// null when missing); a pack without its published set is left out. Empty without <c>events.json</c>.
         /// </summary>
         public static IReadOnlyList<EventPack> Read(Func<string, byte[]?> read)
@@ -62,7 +62,7 @@ namespace Bloomlings.Playtest.Design
                 RoundContentSet rounds = RoundContentSet.Read(path => read(prefix + path));
                 if (rounds.LevelCount > 0)
                 {
-                    packs.Add(new EventPack(id, title, rounds, Palettes(read(id + "/palette.json"))));
+                    packs.Add(new EventPack(id, title, rounds, Palettes(read(id + "/palette.json") ?? read(id + "/game/palette.json"))));
                 }
             }
 

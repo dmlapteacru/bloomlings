@@ -1,0 +1,8 @@
+{
+ "format": "bloomlings-events-1",
+ "note": "The event series on Home's event bubbles of the full playtest (the owner, 2026-12-21: \"add Easter and summer\"), in this order; Valentine's plays on Heart Week's page instead (playtest/Catalog.props SeasonDir). title is a Strings_en.csv key. README.md.",
+ "events": [
+  {"id": "easter", "title": "event.egg_trail"},
+  {"id": "summer-fest", "title": "event.summer_fest"}
+ ]
+}

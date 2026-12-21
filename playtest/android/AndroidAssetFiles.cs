@@ -45,8 +45,8 @@ namespace Bloomlings.Playtest
                 _folders[folder + "/"] = files;
             }
 
-            // Home's event packs (playtest/Catalog.props): events/events.json and events/<id>/{palette.json, published/…},
-            // listed folder by folder down the tree, since their folders come from content/experiments/events.json.
+            // Home's event packs (playtest/Catalog.props): events/events.json and events/<id>/{game/palette.json, published/…},
+            // listed folder by folder down the tree, since their folders come from content/events/events.json.
             Walk(EventsRoot);
 
             // Heart Week's season set (playtest/Catalog.props): season/palette.json and season/published/…

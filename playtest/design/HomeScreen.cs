@@ -730,7 +730,7 @@ namespace Bloomlings.Playtest.Design
                 EventPack pack = events[i];
                 bool onRight = i >= half;
                 list.Add(new Bubble("event:" + pack.Id, PlaytestText.T(pack.TitleKey), "bubble-" + pack.Id, "ui.home.bubble.event",
-                    () => app.OpenEvent(pack, 1), false, onRight, onRight ? right++ : left++));
+                    () => app.OpenEvent(pack, app.EventPlaces.Of(pack.Id)), false, onRight, onRight ? right++ : left++));
             }
 
             // Heart Week (the owner's word of 2026-12-15: "the winged chest is the bubble icon"): its map page, at the left's top,
