@@ -1009,12 +1009,12 @@ namespace Bloomlings.Client.UI.Design
 
                     case "acorn":
                     {
-                        float cap = ShapeLibrary.Toadstool(u, v);
+                        float cap = ShapeLibrary.AcornCap(u, v);
                         if (cap < 2f * px)
                         {
                             var capColor = new Color(_detail.Lighten(0.12f).Mix(_detail.Darken(0.1f), Clamp01((0.7f - v) / 0.7f)));
                             fill.Mix(capColor.ToRgba(), Coverage(cap / px));
-                            float edge = Math.Abs(v - (ShapeLibrary.ToadstoolY + 0.02f)) - 0.035f;
+                            float edge = Math.Abs(v - (ShapeLibrary.AcornCapY + 0.02f)) - 0.035f;
                             fill.Mix(_second, Coverage(Math.Max(edge, cap) / px));
                         }
 

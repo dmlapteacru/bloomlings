@@ -566,7 +566,7 @@ namespace Bloomlings.Client.UI.Design
             "leaf" => (x, y) => MathF.Max(Segment(x, y, -0.36f, -0.36f, 0.42f, 0.42f) - 0.045f, GemLeaf(x, y) + 0.18f),
             "flower" => (x, y) => MathF.Abs(Length(x, y) - 0.25f) - 0.05f,
             "log" => (x, y) => MathF.Max(MathF.Abs(GemEllipse(x, y - GemStumpTopY, 0.58f, 0.26f)) - 0.045f, y - GemStumpTopY),
-            "acorn" => (x, y) => MathF.Max(MathF.Abs(y - (ToadstoolY - 0.02f)) - 0.045f, AcornSolid(x, y) + 0.06f),
+            "acorn" => (x, y) => MathF.Max(MathF.Abs(y - (AcornCapY - 0.02f)) - 0.045f, AcornSolid(x, y) + 0.06f),
             _ => null,
         };
 
@@ -582,7 +582,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The part of a gem drawn a shade darker (the acorn's cap), or null.</summary>
         public static Func<float, float, float>? GemDark(string iconId) => iconId switch
         {
-            "acorn" => Toadstool,
+            "acorn" => AcornCap,
             _ => null,
         };
 
@@ -659,7 +659,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>An acorn: a wide cap with a short stem over a round nut softly pointed below.</summary>
         private static float GemAcorn(float x, float y) => Min(
-            SmoothMin(Max(GemEllipse(x, y - 0.18f, 0.8f, 0.44f), ToadstoolY - y), RoundedBox(x, y, 0f, ToadstoolY + 0.06f, 0.8f, 0.08f, 0.08f), 0.04f),
+            SmoothMin(Max(GemEllipse(x, y - 0.18f, 0.8f, 0.44f), AcornCapY - y), RoundedBox(x, y, 0f, AcornCapY + 0.06f, 0.8f, 0.08f, 0.08f), 0.04f),
             RoundedBox(x, y, 0.04f, 0.7f, 0.08f, 0.14f, 0.07f),
             Teardrop(x, -y, 0f, 0.26f, 0.44f, 0.88f) - 0.04f);
 
@@ -694,7 +694,7 @@ namespace Bloomlings.Client.UI.Design
         internal const float StumpTopY = 0.32f, StumpRx = 0.7f, StumpRy = 0.3f;
 
         /// <summary>The height of the acorn cap's lower edge.</summary>
-        internal const float ToadstoolY = 0.04f;
+        internal const float AcornCapY = 0.04f;
 
         /// <summary>A broad almond (about 1.5:1) with a round base, tilted toward the upper right, and a barely visible stem.</summary>
         private static float LeafSymbol(float x, float y)
@@ -759,16 +759,16 @@ namespace Bloomlings.Client.UI.Design
             Min(Segment(x, y, -0.34f, -0.08f, -0.34f, -0.42f), Segment(x, y, 0.3f, -0.02f, 0.3f, -0.36f)) - 0.035f);
 
         /// <summary>The acorn's cap: a dome above the cap line, its rounded rim and a short stem.</summary>
-        internal static float Toadstool(float x, float y) => Min(
-            Max(Ellipse(x, y - 0.2f, 0.7f, 0.42f), ToadstoolY + 0.04f - y),
-            RoundedBox(x, y, 0f, ToadstoolY + 0.08f, 0.68f, 0.08f, 0.08f),
+        internal static float AcornCap(float x, float y) => Min(
+            Max(Ellipse(x, y - 0.2f, 0.7f, 0.42f), AcornCapY + 0.04f - y),
+            RoundedBox(x, y, 0f, AcornCapY + 0.08f, 0.68f, 0.08f, 0.08f),
             RoundedBox(x, y, 0.06f, 0.74f, 0.07f, 0.15f, 0.06f));
 
         /// <summary>An acorn: the cap over a round nut with a soft point below.</summary>
-        internal static float AcornSolid(float x, float y) => Min(Toadstool(x, y), Teardrop(x, -y, 0f, 0.26f, 0.5f, 0.86f) - 0.04f);
+        internal static float AcornSolid(float x, float y) => Min(AcornCap(x, y), Teardrop(x, -y, 0f, 0.26f, 0.5f, 0.86f) - 0.04f);
 
         /// <summary>The thin cut between the cap and the nut that makes the one-color acorn read.</summary>
-        private static float AcornGroove(float x, float y) => Max(MathF.Abs(y - (ToadstoolY - 0.03f)) - 0.03f, MathF.Abs(x) - 0.62f);
+        private static float AcornGroove(float x, float y) => Max(MathF.Abs(y - (AcornCapY - 0.03f)) - 0.03f, MathF.Abs(x) - 0.62f);
 
         /// <summary>The lotus bud's front: a tall almond center petal, two side petals curving out, and its base.</summary>
         private static float LotusFront(float x, float y) => Min(
