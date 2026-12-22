@@ -177,6 +177,7 @@ namespace Bloomlings.Playtest.Droid
             Illustrations.TrimUnused();
             HeroFrames.TrimUnused();
             HeroSprites.TrimUnused();
+            SweepKept(2);
         }
 
         /// <summary>What a cached mask was made from.</summary>
@@ -621,6 +622,7 @@ namespace Bloomlings.Playtest.Droid
             if (s_meshFrame % 120 == 0)
             {
                 SweepMeshShaders();
+                SweepKept(ShaderIdleFrames);
             }
         }
 
@@ -763,9 +765,11 @@ namespace Bloomlings.Playtest.Droid
             _canvas.DrawVertices(s_triangles!, floats, vertices, 0, texels, 0, colors, 0, order, 0, indexCount, paint);
         }
 
-        // The drawings kept (IRetainedDrawings): the canvas's own recordings, each with the mesh pictures it samples.
-        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept> _kept = new System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept>();
+        // The drawings kept (IRetainedDrawings): the canvas's own recordings, each with the mesh pictures and the sprites it samples.
+        // Static, as the picture caches: ReleaseUnused lets go of them too.
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept> KeptDrawings = new System.Runtime.CompilerServices.ConditionalWeakTable<object, Kept>();
         private HashSet<MeshTexture>? _keeping;
+        private HashSet<string>? _keepingSprites;
 
         private sealed class Kept
         {
@@ -773,6 +777,25 @@ namespace Bloomlings.Playtest.Droid
             public float Alpha;
             public Android.Graphics.Picture? Picture;
             public readonly List<(MeshTexture Texture, Bitmap Bitmap)> Used = new List<(MeshTexture, Bitmap)>();
+            public readonly List<(string Name, Bitmap Bitmap)> Sprites = new List<(string, Bitmap)>();
+
+            /// <summary>The frame it was last drawn in.</summary>
+            public int Drawn;
+        }
+
+        /// <summary>
+        /// Lets go of the recordings not drawn for some frames: a page left behind would hold every bitmap they sample, past the
+        /// picture caches' budgets, for as long as the app lives.
+        /// </summary>
+        private static void SweepKept(int idle)
+        {
+            foreach (KeyValuePair<object, Kept> kept in KeptDrawings)
+            {
+                if (s_meshFrame - kept.Value.Drawn > idle)
+                {
+                    Drop(kept.Value);
+                }
+            }
         }
 
         /// <summary>
@@ -788,7 +811,8 @@ namespace Bloomlings.Playtest.Droid
                 return;
             }
 
-            Kept kept = _kept.GetOrCreateValue(owner);
+            Kept kept = KeptDrawings.GetOrCreateValue(owner);
+            kept.Drawn = s_meshFrame;
             if (kept.Version != version || kept.Alpha != Alpha)
             {
                 kept.Version = version;
@@ -808,6 +832,11 @@ namespace Bloomlings.Playtest.Droid
                     IndexedShaderUsed[(key, texture.Repeat)] = s_meshFrame;
                 }
 
+                foreach ((string name, Bitmap bitmap) in kept.Sprites)
+                {
+                    whole &= ReferenceEquals(LoadSprite(name), bitmap);
+                }
+
                 if (!whole)
                 {
                     Drop(kept);
@@ -824,17 +853,20 @@ namespace Bloomlings.Playtest.Droid
             Canvas canvas = _canvas;
             var picture = new Android.Graphics.Picture();
             var used = new HashSet<MeshTexture>();
+            var sprites = new HashSet<string>(StringComparer.Ordinal);
             bool done = false;
             try
             {
                 _canvas = picture.BeginRecording((int)_width, (int)_height)!;
                 _keeping = used;
+                _keepingSprites = sprites;
                 draw();
                 done = true;
             }
             finally
             {
                 _keeping = null;
+                _keepingSprites = null;
                 _canvas = canvas;
                 picture.EndRecording();
                 if (!done)
@@ -859,6 +891,14 @@ namespace Bloomlings.Playtest.Droid
                     kept.Used.Add((texture, bitmap));
                 }
             }
+
+            foreach (string name in sprites)
+            {
+                if (LoadSprite(name) is { } bitmap)
+                {
+                    kept.Sprites.Add((name, bitmap));
+                }
+            }
         }
 
         private static void Drop(Kept kept)
@@ -866,6 +906,7 @@ namespace Bloomlings.Playtest.Droid
             kept.Picture?.Dispose();
             kept.Picture = null;
             kept.Used.Clear();
+            kept.Sprites.Clear();
         }
 
         /// <summary>An array with room for so many numbers (what is past them is left from before: never read).</summary>
@@ -1651,6 +1692,7 @@ namespace Bloomlings.Playtest.Droid
         /// <summary>A picture the APK carries (a character or an owner picture, <see cref="PlaytestFiles"/>), decoded once; null (logged once) when it is missing.</summary>
         private Bitmap? LoadSprite(string name)
         {
+            _keepingSprites?.Add(name);
             PictureCache<Bitmap> cache = IsHeroFrame(name) || IsMotionFrame(name) ? HeroSprites : Sprites;
             if (cache.TryGet(name, 0, 0, out Bitmap cached)) return cached;
             if (!SpriteExists(name) || s_pictureWork.Failed("sprite/" + name)) return null;
