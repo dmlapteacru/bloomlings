@@ -1028,7 +1028,7 @@ namespace Bloomlings.Playtest.Design
         {
             s.Wool(YarnBall, Rgba.White, 12, 13, 13f);
             s.Rope(YarnCord, Rgba.White, 3, 17f);
-            s.Ball(YarnBall, (ref Texel px) => px.Light(0.4f));
+            s.Ball(YarnBall, (ref Texel px) => px.Light(0.2f));
             s.Each(YarnCord, (ref Texel px) => px.Light(0.36f));
         });
 
@@ -1442,7 +1442,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly VolumeSheet RockSheet = RockL.Sheet("yard/rock", s =>
         {
-            Rgba stone = C.TileStone.Lighten(0.45f), grey = stone.Mix(C.MinigameStoneWarm, 0.18f), warm = stone.Mix(C.WoodEdge, 0.36f), blue = stone.Mix(C.MinigameStoneCool, 0.2f);
+            Rgba stone = C.TileStone.Lighten(0.36f), grey = stone.Mix(C.MinigameStoneWarm, 0.18f), warm = stone.Mix(C.WoodEdge, 0.36f), blue = stone.Mix(C.MinigameStoneCool, 0.2f);
             Rgba[] colors = { grey, warm, blue.Lighten(0.06f), stone.Mix(C.CreamLip, 0.42f), grey, warm.Mix(grey, 0.5f) };
             float[] moss = { 2f, 0.62f, 2f, 0.86f, 0.42f, 0.5f };
             Rgba lichen = C.MedalGold.Mix(C.CreamTop, 0.42f), pale = C.CreamTop.Mix(C.StoneMoss, 0.22f);
