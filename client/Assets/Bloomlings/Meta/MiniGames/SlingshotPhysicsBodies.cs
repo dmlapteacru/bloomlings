@@ -66,12 +66,13 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             RigidBody a = arbiter.Body1, b = arbiter.Body2;
             ref ContactData data = ref arbiter.Handle.Data;
-            float bounce = PhysicsItems.Between(a.Restitution, b.Restitution);
+            float bounce = a.Tag is PhysicsAcorn && b.Tag is PhysicsItem struck ? PhysicsItems.Rebound(struck.Spec.Material)
+                : b.Tag is PhysicsAcorn && a.Tag is PhysicsItem hit ? PhysicsItems.Rebound(hit.Spec.Material) : PhysicsItems.Between(a.Restitution, b.Restitution);
             data.Friction = PhysicsItems.Between(a.Friction, b.Friction);
-            if (data.Restitution > bounce)
+            if (data.Restitution != bounce)
             {
-                // The first touch's bounce is already worked out with the larger one.
-                float share = bounce / data.Restitution;
+                // The first touch's bounce is already worked out with the larger one of the two.
+                float share = data.Restitution > 0f ? bounce / data.Restitution : 0f;
                 data.Contact0.Bias *= share;
                 data.Contact1.Bias *= share;
                 data.Contact2.Bias *= share;
@@ -564,6 +565,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     internal sealed class PhysicsRolling
     {
         private readonly IReadOnlyList<PhysicsItem> _items;
+        private readonly IReadOnlyList<PhysicsAcorn>? _acorns;
 
         /// <summary>The shot's acorn while it is in the world: it rolls to a stop as the items do.</summary>
         public PhysicsAcorn? Acorn { get; set; }
@@ -573,10 +575,17 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private Dictionary<ArbiterKey, JVector> _held = new Dictionary<ArbiterKey, JVector>(), _next = new Dictionary<ArbiterKey, JVector>();
 
-        public PhysicsRolling(IReadOnlyList<PhysicsItem> items)
+        /// <param name="items">The things of the world.</param>
+        /// <param name="acorns">Its acorns, when it may hold more than the shot's one (the ground's).</param>
+        public PhysicsRolling(IReadOnlyList<PhysicsItem> items, IReadOnlyList<PhysicsAcorn>? acorns = null)
         {
             _items = items;
+            _acorns = acorns;
         }
+
+        private int Count => _items.Count + (_acorns?.Count ?? (Acorn != null ? 1 : 0));
+
+        private RigidBody? BodyAt(int i) => i < _items.Count ? _items[i].Body : _acorns != null ? _acorns[i - _items.Count].Body : Acorn!.Body;
 
         /// <summary>Its hooks round a world's substeps.</summary>
         public void Join(World world)
@@ -593,9 +602,13 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            for (int i = 0; i < _items.Count + (Acorn != null ? 1 : 0); i++)
+            for (int i = 0; i < Count; i++)
             {
-                RigidBody body = i < _items.Count ? _items[i].Body : Acorn!.Body;
+                if (BodyAt(i) is not { } body)
+                {
+                    continue;
+                }
+
                 bool awake = body.IsActive;
                 if (!awake && !after)
                 {

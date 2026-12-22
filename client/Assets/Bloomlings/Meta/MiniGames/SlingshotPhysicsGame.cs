@@ -13,12 +13,16 @@ using Jitter2.LinearMath;
 
 namespace Bloomlings.Client.Meta.MiniGames
 {
-    /// <summary>Why an item broke or took a hit: the acorn hit it, it struck something or was struck too hard, or it fell off the table.</summary>
+    /// <summary>
+    /// Why an item broke or took a hit: the acorn hit it, it struck something or was struck too hard, it left the table (whole: it goes
+    /// on over the ground), or it broke on the ground.
+    /// </summary>
     public enum PhysicsBreakCause
     {
         Acorn,
         Impact,
         Fall,
+        Ground,
     }
 
     /// <summary>
@@ -102,7 +106,19 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>When it last took a hit, in the game's clock (the screen's white flash), or −1.</summary>
         public float HitAt { get; internal set; } = -1f;
 
-        internal RigidBody Body { get; }
+        /// <summary>How much of it shows: 1 on the table and as it falls, toward 0 as it goes after lying on the ground.</summary>
+        public float Shown { get; internal set; } = 1f;
+
+        /// <summary>Its body, in the table's world, then (off the table) in the ground's.</summary>
+        internal RigidBody Body { get; set; }
+
+        /// <summary>The steps since it first touched the ground (−1: not yet), and since it left the table.</summary>
+        internal int Lain { get; set; } = -1;
+
+        internal int Away { get; set; }
+
+        /// <summary>The shot step the acorn last struck it (−1: not in this shot).</summary>
+        internal int LastTouch { get; set; } = -1;
 
         /// <summary>The lever arm of its rolling resistance (cells): <see cref="PhysicsItemSpec.Rolling"/> of its round body's radius.</summary>
         internal float Arm { get; }
@@ -187,6 +203,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float Span { get; }
 
         public bool Broke => HpAfter <= 0;
+
+        /// <summary>Whether it took the item off the table: broken there, or gone over an edge (what breaks on the ground was gone before).</summary>
+        public bool Took => Cause == PhysicsBreakCause.Fall || (Broke && Cause != PhysicsBreakCause.Ground);
     }
 
     /// <summary>A hard knock that did no harm (a crate landing, a keg against a pot): where, when and how hard, for the page's dust and shake.</summary>
@@ -282,7 +301,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float OffX = 4f, OffZ = 5f, FarZ = 9f;
 
         /// <summary>The acorn's flight from the pouch into the scene, to the point it strikes.</summary>
-        public const float FlightSeconds = 0.42f;
+        public const float FlightSeconds = 0.2f;
 
         /// <summary>
         /// The pouch the acorn flies from: under the table's middle, in front of it and below its top, so the acorn's way runs
@@ -291,20 +310,13 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float PouchX = PhysicsView.Mid, PouchY = -1.5f, PouchZ = -(PhysicsView.TableDepth / 2f) - 6f;
 
         /// <summary>
-        /// The highest a push lands on what it strikes, as a share of the height of its centre of percussion over its foot: a push
-        /// there would tip it without its foot sliding at all, one a good way under it tips it over its back edge and never swings
-        /// it off the table (a boot has it low, over its heavy foot; a post high). A strike higher up lands here.
-        /// </summary>
-        public const float SweetSpot = 0.7f;
-
-        /// <summary>
         /// A shot ends once everything has stood still for <see cref="StillSeconds"/> and at least <see cref="MinShotSeconds"/>
         /// passed after the strike. Still is judged by the way a thing goes, never by its speed
         /// (<see cref="PhysicsItem.StillSteps"/>): it has not left where it stood by more than <see cref="StillMove"/> (cells, or
         /// radians) in that time. (A thing just past its balance starts to topple slower than any speed that would do for a pile
         /// at rest, and used to be frozen leaning.)
         /// </summary>
-        public const float StillSeconds = 0.5f, MinShotSeconds = 0.5f, StillMove = 0.005f;
+        public const float StillSeconds = 0.4f, MinShotSeconds = 0.4f, StillMove = 0.005f;
 
         /// <summary>
         /// A shot this long after the strike ends as soon as nothing is faster than <see cref="CapSpeed"/> (a pile that still
@@ -314,12 +326,11 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const float CapSeconds = 7f, CapSpeed = 0.1f, LastSeconds = 11f;
 
         /// <summary>
-        /// The page need not wait out a slow end: from <see cref="HurryFrom"/> seconds after the strike, once the acorn is gone and
-        /// all that still moves is slower than <see cref="HurrySpeed"/> (cells a second, its rim's turn counted in), the world takes
-        /// its steps up to <see cref="Hurry"/> times as fast, the more so the slower it all is, so what teeters or creeps looks like
-        /// something that makes up its mind. The steps themselves are the same ones: only the page's clock hurries.
+        /// The fastest a thing rises (cells a second): as high as half a building thing (0.32 cells) in the air. The one hand-made limit
+        /// left (the owner's word of 2026-12-14: "it jumps"): without it one shot in a hundred at a pack of light things throws one of
+        /// them up by a cell and more, wedged up by the acorn or by what falls on its rim; nine shots in ten never come near it.
         /// </summary>
-        public const float HurryFrom = 0.8f, HurrySpeed = 0.5f, Hurry = 3f;
+        public const float MostRise = 2.4f;
 
         /// <summary>Slower than this (cells a second, its rim's turn counted in) a thing is calm: a stage's settling, the tests.</summary>
         public const float CalmSpeed = 0.06f;
@@ -361,10 +372,11 @@ namespace Bloomlings.Client.Meta.MiniGames
         private readonly Impacts _impacts;
         private readonly PhysicsRolling _rolling;
         private World _world;
-        private RigidBody? _target;
+        private readonly List<RigidBody> _boards = new List<RigidBody>();
+        private float _low, _left, _right, _front, _back;
         private JVector _targetPoint;
         private bool _striking;
-        private float _accumulator, _pace = Step;
+        private float _accumulator;
         private int _shotSteps;
         private bool _damage;
         private int _nextId;
@@ -380,7 +392,10 @@ namespace Bloomlings.Client.Meta.MiniGames
             _stages = stages;
             _impacts = new Impacts(this);
             _rolling = new PhysicsRolling(_items);
+            _groundImpacts = new GroundImpacts(this);
+            _groundRolling = new PhysicsRolling(_fallen, _spent);
             _world = new World();
+            _ground = new World();
             Acorns = StartAcorns;
             Load(stage);
         }
@@ -388,6 +403,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         ~SlingshotPhysicsGame()
         {
             _world.Dispose();
+            _ground.Dispose();
         }
 
         /// <summary>The stage on the table (0-based), and whether the last one is won.</summary>
@@ -405,6 +421,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         public bool StageCleared { get; private set; }
 
         public PhysicsStage Current => _stages[Stage];
+
+        /// <summary>The tables the stage stands on, one or two.</summary>
+        public IReadOnlyList<PhysicsBoard> Boards => _stages[Stage].Boards;
 
         /// <summary>The game's clock in seconds: it runs on through <see cref="Advance"/> between shots too (the debris' time), while the world stands still.</summary>
         public float Time { get; private set; }
@@ -424,7 +443,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The harmless hard knocks of the current or last shot (the screen's dust and shake).</summary>
         public IReadOnlyList<PhysicsThud> Thuds => _thuds;
 
-        /// <summary>The items the current or last shot took off the table (broke, or knocked off).</summary>
+        /// <summary>The items the current or last shot took off the table (broken on it, or gone over an edge).</summary>
         public int Broken
         {
             get
@@ -432,7 +451,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 int n = 0;
                 foreach (PhysicsHit hit in _hits)
                 {
-                    n += hit.Broke ? 1 : 0;
+                    n += hit.Took ? 1 : 0;
                 }
 
                 return n;
@@ -486,38 +505,29 @@ namespace Bloomlings.Client.Meta.MiniGames
             _hits.Clear();
             _thuds.Clear();
             _accumulator = 0f;
-            _pace = Step;
             _shotSteps = 0;
             StruckId = -1;
             _touches.Clear();
-            AcornPuff = null;
             foreach (PhysicsItem item in _items)
             {
                 item.LastDamage = -1;
                 item.LastThud = -1;
+                item.LastTouch = -1;
                 item.Unsettle();
             }
 
             // Nothing moves between shots, so the line finds now what the acorn strikes when it lands.
-            (JVector Middle, float Along)? brushed = Brushed(u, v);
             if (Cast(u, v) is { } found)
             {
-                _target = found.Item.Body;
                 _targetPoint = found.At;
-                _targetNormal = found.Normal;
-
-                // The acorn comes down the viewer's line until it touches: the thing itself, or what stands close before it.
-                (float dx, float dy, float dz) = PhysicsView.Direction;
-                float lead = brushed is { } b ? Math.Min(found.Along - b.Along, MostLead) : AcornRadius;
-                _acornFrom = _targetPoint - (new JVector(dx, dy, dz) * Math.Max(lead, 0f));
+                (_acornFrom, _acornWay) = Approach(_targetPoint, found.Item);
             }
             else
             {
-                _target = null;
-                _targetNormal = JVector.Zero;
-                (float bx, float by, float bz) = PhysicsView.Unproject(u, v, Math.Max(0f, (PhysicsView.Back - (v * Sin)) / Cos));
-                _targetPoint = brushed is { } b ? b.Middle : new JVector(bx, by, bz);
-                _acornFrom = _targetPoint;
+                // At nothing: through the point of the line over the nearest table's middle, where it may still brush something.
+                (float bx, float by, float bz) = PhysicsView.Unproject(u, v, ((Nearest(u).Z - (v * Sin)) / Cos));
+                _targetPoint = new JVector(bx, by, bz);
+                (_acornFrom, _acornWay) = Approach(_targetPoint, null);
             }
 
             Strike = (u, v, _targetPoint.X, _targetPoint.Y, _targetPoint.Z, Time, Time + FlightSeconds, false);
@@ -529,8 +539,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Moves the game's clock on by <paramref name="seconds"/> of the screen's time: during a shot the world takes the fixed
-        /// steps that fit (at most <see cref="MaxStepsPerAdvance"/>, the rest carried over; closer together at a shot's slow end,
-        /// <see cref="Hurry"/>), between shots it stands still. A
+        /// steps that fit (at most <see cref="MaxStepsPerAdvance"/>, the rest carried over), between shots the table stands still and only what
+        /// rolls or lies on the ground goes on. A
         /// time that is not a finite positive number moves nothing (a NaN would stop the clock for good).
         /// </summary>
         public void Advance(float seconds)
@@ -540,24 +550,35 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            if (!Busy)
+            if (!Busy && !GroundBusy)
             {
-                Time += seconds;
+                Time += seconds + _accumulator;
+                _accumulator = 0f;
                 return;
             }
 
             _accumulator += seconds;
             int steps = 0;
-            while (Busy && _accumulator >= _pace && steps < MaxStepsPerAdvance)
+            while ((Busy || GroundBusy) && _accumulator >= Step && steps < MaxStepsPerAdvance)
             {
-                _accumulator -= _pace;
-                StepOnce();
+                _accumulator -= Step;
+                if (Busy)
+                {
+                    StepOnce();
+                }
+                else
+                {
+                    // Between shots only what is off the table goes on.
+                    Time += Step;
+                    StepGround();
+                }
+
                 steps++;
             }
 
-            if (!Busy)
+            if (!Busy && !GroundBusy)
             {
-                // The shot ended inside this frame: the rest of the frame is the clock's, not the world's.
+                // It ended inside this frame: the rest of the frame is the clock's, not the world's.
                 Time += _accumulator;
                 _accumulator = 0f;
             }
@@ -583,6 +604,18 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public (PhysicsItem Item, float X, float Y, float Z)? ItemAt(float u, float v) =>
             Cast(u, v) is { } hit ? (hit.Item, hit.At.X, hit.At.Y, hit.At.Z) : null;
+
+        /// <summary>The table nearest to a place along the page.</summary>
+        internal PhysicsBoard Nearest(float x)
+        {
+            PhysicsBoard nearest = Boards[0];
+            foreach (PhysicsBoard board in Boards)
+            {
+                nearest = Math.Abs(x - board.X) < Math.Abs(x - nearest.X) ? board : nearest;
+            }
+
+            return nearest;
+        }
 
         /// <summary><see cref="ItemAt"/> with the way its surface faces there (out of the item) and how far along the viewer's line it is.</summary>
         private (PhysicsItem Item, JVector At, JVector Normal, float Along)? Cast(float u, float v)
@@ -733,6 +766,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public void Dispose()
         {
             _world.Dispose();
+            _ground.Dispose();
             GC.SuppressFinalize(this);
         }
 
@@ -796,65 +830,31 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             Steps++;
             _shotSteps++;
-            Time += _pace;
+            Time += Step;
+            StepGround();
             if (_striking)
             {
                 if (Strike is { } strike && _shotSteps >= StepsOf(FlightSeconds))
                 {
                     // The page's clock for the flash: the strike happens now, whatever rounding the clock carries.
-                    StrikeNow();
+                    ReleaseAcorn();
                     Strike = (strike.U, strike.V, strike.X, strike.Y, strike.Z, strike.FiredAt, Time, true);
                     _striking = false;
                 }
-
-                // The acorn is still in the air: the table waits for it.
-                return;
+                else
+                {
+                    // The acorn is still in the air: the table waits for it.
+                    return;
+                }
             }
 
             MoveAcorn();
-            Jolt();
             _world.Step(Step, false);
             if (_damage)
             {
                 TrackAcorn();
                 AfterStep();
-                _pace = Step / Hurried();
             }
-        }
-
-        /// <summary>How many times as fast as its own time the world goes on now (<see cref="Hurry"/>): by its steps and bodies alone, so any device plays the same shot.</summary>
-        private float Hurried()
-        {
-            if (Acorn != null || _shotSteps < StepsOf(FlightSeconds) + StepsOf(HurryFrom))
-            {
-                return 1f;
-            }
-
-            float most = 0f;
-            foreach (PhysicsItem item in _items)
-            {
-                if (item.Body.IsActive)
-                {
-                    most = Math.Max(most, Speed(item));
-                }
-            }
-
-            return 1f + ((Hurry - 1f) * Math.Max(0f, 1f - (most / HurrySpeed)));
-        }
-
-        /// <summary>The acorn's flight is over: it strikes what it was aimed at, or flies on through where nothing stood (<see cref="ReleaseAcorn"/>).</summary>
-        private void StrikeNow()
-        {
-            PhysicsItem? struck = _target?.Tag as PhysicsItem;
-            if (struck == null || !_items.Contains(struck))
-            {
-                StruckId = -1;
-                ReleaseAcorn(null);
-                return;
-            }
-
-            StruckId = struck.Id;
-            ReleaseAcorn(struck);
         }
 
         private void AfterStep()
@@ -866,25 +866,25 @@ namespace Bloomlings.Client.Meta.MiniGames
                     continue;
                 }
 
-                Calmed(item.Body);
-
-                // Off the table: down on the floor (it lands and breaks where it lands), or flown far off.
-                float lowest = float.MaxValue;
-                foreach (RigidBodyShape shape in item.Body.Shapes)
+                JVector v = item.Body.Velocity;
+                if (v.Y > MostRise)
                 {
-                    lowest = Math.Min(lowest, shape.WorldBoundingBox.Min.Y);
+                    item.Body.Velocity = new JVector(v.X, MostRise, v.Z);
                 }
 
-                float x = item.X, z = item.Z;
-                if (lowest <= PhysicsView.FloorY + FloorTouch || x < -OffX || x > PhysicsView.TableWidth + OffX || Math.Abs(z) > FarZ)
+                // Off the table: its weight lower than any table's top, where nothing holds it up any more.
+                if (item.Body.Position.Y < _low)
                 {
-                    item.Hp = 0;
-                    JVector v = item.Body.Velocity;
-                    _hits.Add(HitOf(item, v.Length(), PhysicsBreakCause.Fall));
-                    _pending.Add(item);
+                    _off.Add(item);
                 }
             }
 
+            foreach (PhysicsItem item in _off)
+            {
+                Drop(item);
+            }
+
+            _off.Clear();
             ApplyPending();
             // Counted in whole steps from the strike (see StepsOf).
             int shot = _shotSteps - StepsOf(FlightSeconds);
@@ -901,6 +901,8 @@ namespace Bloomlings.Client.Meta.MiniGames
                 EndShot(last);
             }
         }
+
+        private readonly List<PhysicsItem> _off = new List<PhysicsItem>();
 
         private PhysicsHit HitOf(PhysicsItem item, float strength, PhysicsBreakCause cause)
         {
@@ -922,14 +924,21 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Whether an item is on its way off the table: its centre of mass past an edge (beyond either end, past the front or the
-        /// back, or under the top's plane), where the table no longer holds it up, and still moving.
+        /// Whether an item is on its way off its table: its centre of mass past the edges of every one, where nothing holds it up, and
+        /// still moving.
         /// </summary>
-        private static bool GoingOff(PhysicsItem item)
+        private bool GoingOff(PhysicsItem item)
         {
             JVector c = item.Body.Position;
-            bool off = c.X < 0f || c.X > PhysicsView.TableWidth || Math.Abs(c.Z) > PhysicsView.TableDepth / 2f || c.Y < 0f;
-            return off && item.Body.IsActive && item.StillSteps < StepsOf(StillSeconds);
+            foreach (PhysicsBoard board in Boards)
+            {
+                if (board.Over(c.X, c.Z) && c.Y >= board.Y)
+                {
+                    return false;
+                }
+            }
+
+            return item.Body.IsActive && item.StillSteps < StepsOf(StillSeconds);
         }
 
         /// <summary>
@@ -938,22 +947,25 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         private void EndShot(bool last)
         {
-            RemoveAcorn(true);
-            Jolt(ends: true);
+            RestAcorn();
 
-            // What the end caught on its way off the table (its middle under the table's top, or still going over an edge at the
-            // cap) has fallen: the floor takes it, so nothing is left hanging off the table.
+            // What the end caught on its way over an edge falls on by itself, so nothing is left hanging off the table.
             foreach (PhysicsItem item in _items)
             {
-                if (item.Hp > 0 && (item.Y < 0f || GoingOff(item)))
+                if (item.Hp > 0 && GoingOff(item))
                 {
-                    item.Hp = 0;
-                    _hits.Add(HitOf(item, item.Body.Velocity.Length(), PhysicsBreakCause.Fall));
-                    _pending.Add(item);
+                    _off.Add(item);
                 }
             }
 
-            if (ApplyPending() && !last)
+            foreach (PhysicsItem item in _off)
+            {
+                Drop(item);
+            }
+
+            bool loosened = _off.Count > 0;
+            _off.Clear();
+            if ((ApplyPending() | loosened) && !last)
             {
                 return;
             }
@@ -997,26 +1009,33 @@ namespace Bloomlings.Client.Meta.MiniGames
                     continue;
                 }
 
-                RigidBody body = item.Body;
-                foreach (Arbiter arbiter in body.Contacts)
-                {
-                    RigidBody other = arbiter.Body1 == body ? arbiter.Body2 : arbiter.Body1;
-                    if (other.MotionType == MotionType.Dynamic)
-                    {
-                        other.SetActivationState(true);
-                    }
-
-                    if (other.Tag is PhysicsItem neighbour && neighbour.Hp > 0)
-                    {
-                        neighbour.Unsettle();
-                        loosened = true;
-                    }
-                }
-
-                _world.Remove(body);
+                loosened |= Loosen(item.Body);
+                _world.Remove(item.Body);
             }
 
             _pending.Clear();
+            return loosened;
+        }
+
+        /// <summary>What touches a body that is about to leave the table's world wakes, and has to come to rest anew. True when something did.</summary>
+        private static bool Loosen(RigidBody body)
+        {
+            bool loosened = false;
+            foreach (Arbiter arbiter in body.Contacts)
+            {
+                RigidBody other = arbiter.Body1 == body ? arbiter.Body2 : arbiter.Body1;
+                if (other.MotionType == MotionType.Dynamic)
+                {
+                    other.SetActivationState(true);
+                }
+
+                if (other.Tag is PhysicsItem neighbour && neighbour.Hp > 0)
+                {
+                    neighbour.Unsettle();
+                    loosened = true;
+                }
+            }
+
             return loosened;
         }
 
@@ -1042,16 +1061,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             if (a.Tag is PhysicsAcorn || b.Tag is PhysicsAcorn)
             {
                 JVector mid = (pointA + pointB) * 0.5f;
-                return AcornContact(a.Tag is PhysicsAcorn ? b : a, mid, -JVector.Dot(VelocityAt(b, mid) - VelocityAt(a, mid), normal));
+                return AcornContact(a.Tag is PhysicsAcorn ? a : b, a.Tag is PhysicsAcorn ? b : a, mid, -JVector.Dot(VelocityAt(b, mid) - VelocityAt(a, mid), normal));
             }
 
             PhysicsItem? ia = a.Tag as PhysicsItem, ib = b.Tag as PhysicsItem;
             if ((ia != null && ia.Hp <= 0) || (ib != null && ib.Hp <= 0))
-            {
-                return false;
-            }
-
-            if (ia != null && ib != null && Snags(shapeA, shapeB, normal))
             {
                 return false;
             }
@@ -1070,11 +1084,6 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return true;
             }
 
-            if (_jolted.Count > 0 && approach >= JoltFrom && ia != null && ib != null && _jolted.Contains(ia) != _jolted.Contains(ib))
-            {
-                _jolted.Add(_jolted.Contains(ia) ? ib : ia);
-            }
-
             float ma = a.MotionType == MotionType.Dynamic ? a.Mass : float.PositiveInfinity;
             float mb = b.MotionType == MotionType.Dynamic ? b.Mass : float.PositiveInfinity;
             bool broke = false;
@@ -1090,25 +1099,6 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             return !broke;
         }
-
-        /// <summary>
-        /// Whether a contact is only a snag: one thing slides over what it stands on and meets, side on, the next thing of the same
-        /// storey under it, whose top is level with its foot but for the hair they sink into each other. Kept, it would stop a
-        /// crate dead on a floor of crates; once the thing is over the next one, that one carries it.
-        /// </summary>
-        private static bool Snags(RigidBodyShape a, RigidBodyShape b, in JVector normal)
-        {
-            if (Math.Abs(normal.Y) > 0.5f)
-            {
-                return false;
-            }
-
-            JBoundingBox one = a.WorldBoundingBox, other = b.WorldBoundingBox;
-            return Math.Min(one.Max.Y, other.Max.Y) - Math.Max(one.Min.Y, other.Min.Y) < SnagDepth;
-        }
-
-        /// <summary>How deep two things' heights overlap (cells) for the one to stand on the other's storey, not beside it.</summary>
-        private const float SnagDepth = 0.03f;
 
         private static JVector VelocityAt(RigidBody body, JVector point) =>
             body.MotionType == MotionType.Dynamic ? body.Velocity + JVector.Cross(body.AngularVelocity, point - body.Position) : JVector.Zero;
@@ -1167,40 +1157,32 @@ namespace Bloomlings.Client.Meta.MiniGames
             _thuds.Clear();
             _pending.Clear();
             _touches.Clear();
-            _jolted.Clear();
+            _fallen.Clear();
+            _spent.Clear();
+            _groundHits.Clear();
+            _groundThuds.Clear();
+            _boards.Clear();
             Acorn = null;
-            AcornPuff = null;
             _rolling.Acorn = null;
-            _target = null;
             Strike = null;
             StruckId = -1;
             _world.Dispose();
-            _world = new World
+            _ground.Dispose();
+            _world = NewWorld(_impacts, _rolling);
+            _ground = NewWorld(_groundImpacts, _groundRolling);
+            (_low, _left, _right, _front, _back) = (float.MaxValue, float.MaxValue, float.MinValue, float.MaxValue, float.MinValue);
+            foreach (PhysicsBoard board in Boards)
             {
-                Gravity = new JVector(0f, -Gravity, 0f),
-                SolveMode = SolveMode.Deterministic,
-                SubstepCount = Substeps,
-                SolverIterations = (Iterations, Relaxations),
-                NarrowPhaseFilter = _impacts,
-            };
-
-            // Things resting on each other may sink this little into each other (cells), so five storeys do not settle by a hair each.
-            _world.ContactSettings.AllowedPenetration = 0.004f;
-            _rolling.Join(_world);
-            RigidBody table = _world.CreateRigidBody();
-            table.AddShape(new BoxShape(PhysicsView.TableWidth, PhysicsView.TableThickness, PhysicsView.TableDepth));
-            table.Position = new JVector(PhysicsView.TableWidth / 2f, -PhysicsView.TableThickness / 2f, 0f);
-            table.MotionType = MotionType.Static;
-            table.Friction = PhysicsItems.ClothFriction;
-            table.Restitution = PhysicsItems.ClothRestitution;
-            table.Tag = TableTag;
-            RigidBody floor = _world.CreateRigidBody();
-            floor.AddShape(new BoxShape(PhysicsView.TableWidth + (4f * OffX), 1f, 4f * OffZ));
-            floor.Position = new JVector(PhysicsView.TableWidth / 2f, PhysicsView.FloorY - 0.5f, 0f);
-            floor.MotionType = MotionType.Static;
-            floor.Friction = PhysicsItems.ClothFriction;
-            floor.Restitution = PhysicsItems.ClothRestitution;
-            floor.Tag = FloorTag;
+                _boards.Add(Stand(_world, board));
+                Stand(_ground, board);
+                float cos = Math.Abs((float)Math.Cos(board.Turn)), sin = Math.Abs((float)Math.Sin(board.Turn));
+                float halfX = ((board.Width * cos) + (board.Depth * sin)) / 2f, halfZ = ((board.Width * sin) + (board.Depth * cos)) / 2f;
+                _low = Math.Min(_low, board.Y);
+                _left = Math.Min(_left, board.X - halfX);
+                _right = Math.Max(_right, board.X + halfX);
+                _front = Math.Min(_front, board.Z - halfZ);
+                _back = Math.Max(_back, board.Z + halfZ);
+            }
 
             foreach (PhysicsPlacement place in _stages[stage].Placements)
             {
@@ -1219,6 +1201,54 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             Freeze();
+        }
+
+        /// <summary>A world of the game's: its gravity and solver, with the ground under the tables.</summary>
+        private static World NewWorld(INarrowPhaseFilter filter, PhysicsRolling rolling)
+        {
+            var world = new World
+            {
+                Gravity = new JVector(0f, -Gravity, 0f),
+                SolveMode = SolveMode.Deterministic,
+                SubstepCount = Substeps,
+                SolverIterations = (Iterations, Relaxations),
+                NarrowPhaseFilter = filter,
+            };
+
+            // Things resting on each other may sink this little into each other (cells), so five storeys do not settle by a hair each.
+            world.ContactSettings.AllowedPenetration = 0.004f;
+            rolling.Join(world);
+            RigidBody floor = Fixed(world, new BoxShape(60f, 1f, 60f), new JVector(PhysicsView.Mid, PhysicsView.FloorY - 0.5f, 0f), FloorTag);
+            floor.Friction = GroundFriction;
+            floor.Restitution = GroundBounce;
+            return world;
+        }
+
+        /// <summary>A table: its thick top where the stage has it, on one round leg.</summary>
+        private static RigidBody Stand(World world, PhysicsBoard board)
+        {
+            const float thick = PhysicsView.TableThickness;
+            RigidBody top = Fixed(world, new BoxShape(board.Width, thick, board.Depth), new JVector(board.X, board.Y - (thick / 2f), board.Z), TableTag);
+            top.Orientation = JQuaternion.CreateRotationY(board.Turn);
+            float tall = board.Y - thick - PhysicsView.FloorY;
+            if (tall > 0f)
+            {
+                Fixed(world, new CylinderShape(tall, LegRadius), new JVector(board.X, PhysicsView.FloorY + (tall / 2f), board.Z), TableTag);
+            }
+
+            return top;
+        }
+
+        private static RigidBody Fixed(World world, RigidBodyShape shape, JVector at, object tag)
+        {
+            RigidBody body = world.CreateRigidBody();
+            body.AddShape(shape);
+            body.Position = at;
+            body.MotionType = MotionType.Static;
+            body.Friction = PhysicsItems.ClothFriction;
+            body.Restitution = PhysicsItems.ClothRestitution;
+            body.Tag = tag;
+            return body;
         }
 
         /// <summary>A body for a placed piece (<see cref="PhysicsBodies.Create"/>).</summary>

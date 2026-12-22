@@ -1,9 +1,12 @@
 {
   "frames": 74,
-  "fps": 36,
+  "fps": 60,
+  "entryFrame": 6,
+  "holdFrom": 22,
+  "holdTo": 37,
   "releaseFrame": 40,
   "pouchX": 603.9,
   "pouchY": 696.0,
   "feetY": 1150,
-  "note": "The owner's video of 2026-12-16 (73 frames, its frames 1-6 left out) and 7 frames back to rest, played at 36 a second; the canvas written at half size."
+  "note": "The owner's video of 2026-12-16 (73 frames, its frames 1-6 left out) and 7 frames back to rest, played at 60 a second from frame 6, the held draw (22 to 36) left out, so the release comes 0.32 s after the tap (2026-12-22); the canvas written at half size."
 }

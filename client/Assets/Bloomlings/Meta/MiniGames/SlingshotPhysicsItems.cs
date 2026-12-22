@@ -315,7 +315,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private IReadOnlyList<PhysicsPlacement>? _placements;
 
         /// <summary>Where the pieces stand (<see cref="PhysicsItems.Place"/>), worked out once: the same stage is loaded many times over.</summary>
-        public IReadOnlyList<PhysicsPlacement> Placements => _placements ??= PhysicsItems.Place(Pieces);
+        public IReadOnlyList<PhysicsPlacement> Placements => _placements ??= PhysicsItems.Place(Pieces, Boards);
 
         /// <summary>The reward (the precomputed version's stage of the same number: its reward, amount and booster).</summary>
         public SlingshotStage Reward { get; }
@@ -381,6 +381,21 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public static float Between(float a, float b) => (float)Math.Sqrt(a * b);
 
+        /// <summary>
+        /// How the acorn, hard and round, springs back off a material (the share of the speed between them that comes back): off stone
+        /// so much that it comes away at a walking pace from what weighs three or four times as much, off wood and clay little.
+        /// </summary>
+        public static float Rebound(PhysicsMaterial material) => material switch
+        {
+            PhysicsMaterial.Stone => 0.5f,
+            PhysicsMaterial.Moss => 0.5f,
+            PhysicsMaterial.Rubber => 0.5f,
+            PhysicsMaterial.Tin => 0.35f,
+            PhysicsMaterial.Wool => 0.05f,
+            PhysicsMaterial.Fruit => 0.1f,
+            _ => 0.25f,
+        };
+
         /// <summary>The table's cloth: how it grips what stands on it and how little it lets things bounce.</summary>
         public const float ClothFriction = 0.6f, ClothRestitution = 0.4f;
 
@@ -431,11 +446,11 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Where a stage puts its pieces, in order: each comes down from straight above onto whatever earlier pieces it meets, or
-        /// the table (y = 0), and stands touching it exactly. It is the solids that meet (<see cref="PhysicsVolumes.Parts"/>, the
+        /// the table under it (<paramref name="boards"/>; the usual one's top, y = 0, when none is given), and stands touching it exactly. It is the solids that meet (<see cref="PhysicsVolumes.Parts"/>, the
         /// colliders' own), so a can lying on two cans settles into their groove, a plate on a plate sits in its dish, a cup beside
         /// a bottle's shoulder passes it by, and nothing is ever set into anything else.
         /// </summary>
-        public static List<PhysicsPlacement> Place(IReadOnlyList<PhysicsPiece> pieces)
+        public static List<PhysicsPlacement> Place(IReadOnlyList<PhysicsPiece> pieces, IReadOnlyList<PhysicsBoard>? boards = null)
         {
             var placed = new List<PhysicsPlacement>();
             var solids = new List<PhysicsSolid[]>();
@@ -458,6 +473,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     middle = Math.Max(middle, solid.Reach(0.0, -1.0, 0.0));
                 }
 
+                middle += Under(piece.X, piece.Z, boards);
                 for (int i = 0; i < placed.Count; i++)
                 {
                     PhysicsPlacement under = placed[i];
@@ -483,6 +499,20 @@ namespace Bloomlings.Client.Meta.MiniGames
             return placed;
         }
 
+        /// <summary>The height of the table's top under a place: the table it lies over, the higher of two; else the nearest one's.</summary>
+        private static float Under(float x, float z, IReadOnlyList<PhysicsBoard>? boards)
+        {
+            float top = float.MinValue, near = 0f, nearest = float.MaxValue;
+            foreach (PhysicsBoard board in boards ?? PhysicsBoard.One)
+            {
+                float dx = x - board.X, dz = z - board.Z, away = (dx * dx) + (dz * dz);
+                top = board.Over(x, z) ? Math.Max(top, board.Y) : top;
+                (nearest, near) = away < nearest ? (away, board.Y) : (nearest, near);
+            }
+
+            return top > float.MinValue ? top : near;
+        }
+
         /// <summary>The least of a thing that has to stand over what carries it (cells; <see cref="Lifted"/>).</summary>
         public const float LeastBearing = 0.1f;
 
@@ -491,7 +521,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <see cref="LeastBearing"/> holds them higher than all they really stand on would (a cup on the edge of the next one's
         /// handle, a pile of plates on a jar's shoulder), so they seem to hang. A stage has none: move them apart, or over it.
         /// </summary>
-        public static List<int> Lifted(IReadOnlyList<PhysicsPlacement> placed)
+        public static List<int> Lifted(IReadOnlyList<PhysicsPlacement> placed, IReadOnlyList<PhysicsBoard>? boards = null)
         {
             var lifted = new List<int>();
             var solids = new List<PhysicsSolid[]>();
@@ -505,7 +535,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 double drop = double.MinValue;
                 foreach (PhysicsSolid solid in own)
                 {
-                    drop = Math.Max(drop, solid.Reach(0.0, -1.0, 0.0));
+                    drop = Math.Max(drop, solid.Reach(0.0, -1.0, 0.0) + Under(at.X, at.Z, boards));
                 }
 
                 for (int j = 0; j < i && drop < -Hanging; j++)

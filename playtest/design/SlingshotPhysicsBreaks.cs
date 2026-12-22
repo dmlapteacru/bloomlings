@@ -97,10 +97,11 @@ namespace Bloomlings.Playtest.Design
                 _shown[i] = shown;
             }
 
-            IReadOnlyList<PhysicsHit> hits = game.Hits;
-            for (int h = 0; h < hits.Count; h++)
+            // The shot's breaks on the table, then those under it on the ground.
+            IReadOnlyList<PhysicsHit> hits = game.Hits, ground = game.GroundHits;
+            for (int h = 0; h < hits.Count + ground.Count; h++)
             {
-                PhysicsHit hit = hits[h];
+                PhysicsHit hit = h < hits.Count ? hits[h] : ground[h - hits.Count];
                 float since = game.Time - hit.At;
                 if (!Cuts(hit) || since < 0f || since > VolumeShards.Seconds)
                 {

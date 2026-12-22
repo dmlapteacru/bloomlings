@@ -45,7 +45,10 @@ POUCH = (395, 785)
 # The video's frames a second, and the game's (the owner's word of 2026-12-17 after the phone: "the shots clearly must be
 # faster"): played half as fast again, the release 1.1 s after the tap instead of 1.9 s.
 FPS = 24
-PLAY_FPS = 36
+PLAY_FPS = 60
+# Since the owner's word of 2026-12-22 (a shot answers at once): a tap enters at frame ENTRY and leaves out the held draw, the frames
+# from HOLD_FROM to before HOLD_TO, so the release comes 0.32 s after the tap. The frames are all kept; only their playing changes.
+ENTRY, HOLD_FROM, HOLD_TO = 6, 22, 37
 # The video's frames after frame 0 left out: Twig hardly moves in them (each less than one level from the last), so a tap
 # answers at once.
 SKIP_START = 6
@@ -154,11 +157,14 @@ def main():
     data = {
         "frames": len(frames),
         "fps": PLAY_FPS,
+        "entryFrame": ENTRY,
+        "holdFrom": HOLD_FROM,
+        "holdTo": HOLD_TO,
         "releaseFrame": RELEASE - SKIP_START,
         "pouchX": round(x0 + POUCH[0] * k, 1),
         "pouchY": round(y0 + POUCH[1] * k, 1),
         "feetY": still.FEET_Y,
-        "note": "The owner's video of 2026-12-16 (%d frames, its frames 1-%d left out) and %d frames back to rest, played at %d a second; the canvas written at half size." % (shot, SKIP_START, RETURN, PLAY_FPS),
+        "note": "The owner's video of 2026-12-16 (%d frames, its frames 1-%d left out) and %d frames back to rest, played at %d a second from frame %d, the held draw (%d to %d) left out, so the release comes %.2f s after the tap (2026-12-22); the canvas written at half size." % (shot, SKIP_START, RETURN, PLAY_FPS, ENTRY, HOLD_FROM, HOLD_TO - 1, (HOLD_FROM - ENTRY + RELEASE - SKIP_START - HOLD_TO) / PLAY_FPS),
     }
     path = os.path.join(DECOR, 'twig-sling.json')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:

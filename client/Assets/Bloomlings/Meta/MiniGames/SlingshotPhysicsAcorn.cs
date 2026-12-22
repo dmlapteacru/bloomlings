@@ -2,6 +2,7 @@
 #if BLOOMLINGS_PHYSICS3D
 using System;
 using System.Collections.Generic;
+using Jitter2;
 using Jitter2.Collision;
 using Jitter2.Collision.Shapes;
 using Jitter2.Dynamics;
@@ -10,15 +11,20 @@ using Jitter2.LinearMath;
 namespace Bloomlings.Client.Meta.MiniGames
 {
     /// <summary>
-    /// The shot's acorn once it has struck: a ball of <see cref="SlingshotPhysicsGame.AcornRadius"/> in the world, where it is, how
-    /// it is turned and how it moves (world cells, <see cref="PhysicsView"/>). The page draws it at its pose, among the items.
-    /// It is no item: it is never counted, and it is gone before the shot ends.
+    /// The shot's acorn once it has struck: a plain heavy ball of <see cref="SlingshotPhysicsGame.AcornRadius"/> in the world, where it
+    /// is, how it is turned and how it moves (world cells, <see cref="PhysicsView"/>). The page draws it at its pose, among the items.
+    /// It is no item: it is never counted. Once it is off the table (it goes on over the ground, <see cref="SlingshotPhysicsGame.SpentAcorns"/>),
+    /// or has lain still on it, the shot no longer waits for it, and it fades (<see cref="Shown"/>).
     /// </summary>
     public sealed class PhysicsAcorn
     {
+        private RigidBody? _body;
+        private JVector _at, _velocity;
+        private JQuaternion _turn;
+
         internal PhysicsAcorn(RigidBody body, float at)
         {
-            Body = body;
+            _body = body;
             At = at;
             Still.Reset(body);
         }
@@ -27,34 +33,59 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float At { get; }
 
         /// <summary>Its middle.</summary>
-        public float X => Body.Position.X;
+        public float X => Position.X;
 
-        public float Y => Body.Position.Y;
+        public float Y => Position.Y;
 
-        public float Z => Body.Position.Z;
+        public float Z => Position.Z;
 
         /// <summary>Its turn: upright (its stem up) at the strike, tumbling on from there.</summary>
         public PhysicsRotation Rotation
         {
             get
             {
-                JQuaternion q = Body.Orientation;
+                JQuaternion q = _body?.Orientation ?? _turn;
                 return new PhysicsRotation(q.X, q.Y, q.Z, q.W);
             }
         }
 
         /// <summary>Its velocity, cells a second.</summary>
-        public float Vx => Body.Velocity.X;
+        public float Vx => Velocity.X;
 
-        public float Vy => Body.Velocity.Y;
+        public float Vy => Velocity.Y;
 
-        public float Vz => Body.Velocity.Z;
+        public float Vz => Velocity.Z;
 
-        public float Speed => Body.Velocity.Length();
+        public float Speed => Velocity.Length();
 
-        internal RigidBody Body { get; }
+        /// <summary>How much of it shows (1; toward 0 as it fades at its end).</summary>
+        public float Shown { get; internal set; } = 1f;
+
+        /// <summary>The body in the world it is in: the table's, then the ground's; none once it fades where it lay on the table.</summary>
+        internal RigidBody? Body
+        {
+            get => _body;
+            set
+            {
+                if (value == null && _body != null)
+                {
+                    (_at, _turn, _velocity) = (_body.Position, _body.Orientation, JVector.Zero);
+                }
+
+                _body = value;
+            }
+        }
+
+        /// <summary>The ground's steps since it first touched the ground, or since it was taken off the table where it lay (−1: not yet), and since it left the table.</summary>
+        internal int Lain { get; set; } = -1;
+
+        internal int Away { get; set; }
 
         internal PhysicsStill Still;
+
+        private JVector Position => _body?.Position ?? _at;
+
+        private JVector Velocity => _body?.Velocity ?? _velocity;
     }
 
     /// <summary>
@@ -129,500 +160,314 @@ namespace Bloomlings.Client.Meta.MiniGames
 
     public sealed partial class SlingshotPhysicsGame
     {
-        // ---- The acorn as a body ----
+        // ---- The acorn: a heavy ball the engine collides ----
 
         /// <summary>
-        /// The acorn's radius where it strikes (cells) and its mass: a heavy slingshot stone, four fifths of a crate
-        /// (0.75), so it springs back off a post or a boulder, shoves a keg along and a can or a cup out of its way.
+        /// The acorn's radius (cells) and its mass. It is three quarters of a building thing's unit (0.64) across, as the ball in the
+        /// owner's recordings of 2026-12-22 (0.15 cells before: a pea beside what it felled), and weighs 1: twice or three times a hollow thing, a
+        /// quarter of a stone beam.
         /// </summary>
-        public const float AcornRadius = 0.15f, AcornMass = 0.6f;
+        public const float AcornRadius = 0.24f;
+
+        public const float AcornMass = 1f;
 
         /// <summary>
-        /// How fast it strikes (cells a second; the page's flight goes in at about 17, so it does not jump there), level into the scene
-        /// but for this much of a dip, and its tumble in flight and at the strike (radians a second), head over heels.
+        /// How fast it strikes (cells a second), how much it still rises then (a share of its way into the scene: it comes up to the
+        /// table from below), and its topspin (radians a second), which rubs what it strikes down onto what it stands on.
         /// </summary>
-        public const float StrikeSpeed = 18f, AcornDip = 0.08f, AcornSpin = 14f;
+        public const float StrikeSpeed = 12.5f, AcornClimb = 0.06f, AcornSpin = 10f;
 
-        /// <summary>
-        /// What breaks takes the acorn's way by this share of what a dead stop between them would (a small jar an eighth of it, a
-        /// large one two fifths): the rest carries it on into what stood behind. No more than <see cref="AcornPops"/> things
-        /// break on the acorn itself in one shot; past the first it breaks what pops from <see cref="PopFrom"/> cells a second
-        /// and what cracks from <see cref="CrackFrom"/>.
-        /// </summary>
-        public const float PopShare = 0.6f, PopFrom = 3f, CrackFrom = 4.5f;
-
-        public const int AcornPops = 3;
-
-        /// <summary>
-        /// The fastest a blow sets a thing going (cells a second; the acorn loses the rest: a dent): one of a pack, which has the
-        /// others to shove along, and one that stands alone, which slides or tips off the back from the table's middle and never
-        /// shoots away (at 3.5 what lay in front took two shots, and a table's end was a chore); the fastest anything goes along
-        /// the table (what is squeezed out of a pile would shoot off); and how fast it may rise, whatever levered it: a hand's
-        /// breadth, no hop (the owner's word of 2026-12-14: "it jumps").
-        /// </summary>
-        public const float MostShove = 8f, AloneShove = 5f, MostSpeed = 9f, MostRise = 1.6f;
-
-        /// <summary>
-        /// The lowest a blow lands on what it strikes, as a share of its middle's height (lower down it would kick the foot away and
-        /// spin the thing on the spot), and how much of its way off the middle sideways counts.
-        /// </summary>
-        public const float LowSpot = 0.75f, SideArm = 0.2f;
-
-        /// <summary>
-        /// A blow jolts loose what it strikes and what that knocks on: for this long they grip by this share of their grip, so a
-        /// packed row is shoved however much stands on it; a knock from this fast (cells a second) passes the jolt on. What stands
-        /// alone keeps its grip: its foot holds while its top goes over.
-        /// </summary>
-        public const float JoltSeconds = 0.5f, JoltGrip = 0.05f, JoltFrom = 0.6f;
-
-        /// <summary>How the acorn springs up off what throws it back (a share of its speed, off the hardest stone).</summary>
-        private const float Rise = 0.16f;
-
-        /// <summary>
-        /// Its own grip and bounce, and its rolling resistance (a share of its radius): an acorn is no marble, it rolls a cell or two
-        /// and lies.
-        /// </summary>
-        private const float AcornFriction = 0.5f, AcornBounce = 0.3f, AcornRolling = 0.3f;
+        /// <summary>Its own grip and bounce (off a thing it is the thing's <see cref="PhysicsItems.Rebound"/>), and its rolling resistance (a share of its radius): it rolls a few cells and lies.</summary>
+        private const float AcornFriction = 0.5f, AcornBounce = 0.4f, AcornRolling = 0.12f;
 
         /// <summary>The lever arm of its rolling resistance (cells).</summary>
         internal const float AcornArm = AcornRolling * AcornRadius;
 
-        /// <summary>It vanishes with a puff once it has lain still this long, or this long after the strike whatever it does.</summary>
+        /// <summary>It fades once it has lain still on the table this long, or this long after the strike whatever it does there.</summary>
         public const float AcornRest = 0.35f, AcornSeconds = 4f;
 
-        /// <summary>Slower than this toward a thing, the engine's own contacts carry on (cells a second); from this fast a touch is seen on the page.</summary>
-        private const float AcornFast = 1.2f, TouchFrom = 2f, LandFrom = 1.5f;
+        /// <summary>From this closing speed the acorn's touch is a strike (cells a second), and from these one is seen on the page, on a thing and on the table.</summary>
+        private const float StrikeFrom = 1f, TouchFrom = 2f, LandFrom = 1.5f;
 
-        /// <summary>
-        /// The farthest before what it strikes the acorn's flight may end (cells along the viewer's line; seen through a slit far
-        /// in front of it, it pushes in between what stands there).
-        /// </summary>
-        private const float MostLead = 0.75f;
-
-        /// <summary>The most things the acorn meets in one step.</summary>
-        private const int Meetings = 6;
+        /// <summary>How deep the acorn is set into what it meets, so the engine finds the contact in the very step it gets there (cells).</summary>
+        private const float Kiss = 2e-3f;
 
         private readonly List<PhysicsTouch> _touches = new List<PhysicsTouch>();
-        private readonly List<PhysicsItem> _met = new List<PhysicsItem>();
-        private JVector _acornFrom, _targetNormal;
-        private int _acornPops, _acornSteps, _acornTouched;
+        private readonly List<(float Mass, JVector Into)> _through = new List<(float, JVector)>();
+        private JVector _acornFrom, _acornWay;
+        private int _acornSteps, _acornTouched;
 
-        /// <summary>The acorn as a body from the strike until it is gone; null before the strike and after.</summary>
+        /// <summary>The shot's acorn as a body from the strike until it leaves the table or has lain still on it; null before the strike and after.</summary>
         public PhysicsAcorn? Acorn { get; private set; }
 
         /// <summary>Where the acorn's middle is when it strikes (the end of the page's flight), for the current or last shot.</summary>
         public (float X, float Y, float Z) AcornFrom => (_acornFrom.X, _acornFrom.Y, _acornFrom.Z);
 
-        /// <summary>Where and when the acorn came to rest or landed and vanished (the page's small puff); null while it goes, or when it flew off.</summary>
-        public (float X, float Y, float Z, float At)? AcornPuff { get; private set; }
-
         /// <summary>What the acorn touched hard in the current or last shot, in time order.</summary>
         public IReadOnlyList<PhysicsTouch> Touches => _touches;
 
-        /// <summary>The way the acorn goes at the strike: level into the scene (dipping a little), sideways as the aim is from the pouch.</summary>
+        /// <summary>The way the acorn goes at the strike: into the scene, rising a little, sideways as the aim is from the pouch.</summary>
         private static JVector AcornWay(in JVector to)
         {
             JVector level = JVector.Normalize(new JVector(to.X - PouchX, 0f, to.Z - PouchZ));
-            return JVector.Normalize(new JVector(level.X, -AcornDip, level.Z));
+            return JVector.Normalize(new JVector(level.X, AcornClimb, level.Z));
         }
 
         /// <summary>
         /// How the acorn is turned <paramref name="before"/> seconds before it strikes, tumbling as it does then: the page's flight
         /// ends upright, as the body starts.
         /// </summary>
-        public PhysicsRotation AcornTurn(float before)
+        public PhysicsRotation AcornTurn(float before) => PhysicsRotation.About(_acornWay.Z, 0f, -_acornWay.X, -AcornSpin * before);
+
+        /// <summary>
+        /// Where the acorn, a ball, comes to touch the thing tapped before anything else: its middle there and its way. It comes the way
+        /// of the shot (<see cref="AcornWay"/>) through the point tapped; when something beside or before that point is in the ball's way, by as
+        /// little beside it as lets it past (within its own radius); and when nothing does (the top of what stands behind something as
+        /// tall), down along the viewer's line. What is seen only through a slit no ball gets through leaves it to what it meets.
+        /// Null <paramref name="target"/>: a shot at nothing, which may brush something on its way.
+        /// </summary>
+        private (JVector At, JVector Way) Approach(in JVector point, PhysicsItem? target)
         {
-            JVector way = AcornWay(_acornFrom);
-            return PhysicsRotation.About(way.Z, 0f, -way.X, -AcornSpin * before);
+            (float dx, float dy, float dz) = PhysicsView.Direction;
+            JVector shot = AcornWay(point), seen = new JVector(dx, dy, dz);
+            (JVector At, JVector Way)? first = null, close = null;
+            for (int from = 0; from < 2; from++)
+            {
+                JVector way = from == 0 ? shot : seen, right = JVector.Normalize(new JVector(way.Z, 0f, -way.X)), up = JVector.Cross(way, right);
+                for (int ring = 0; ring <= Rings; ring++)
+                {
+                    for (int k = 0; k < (ring == 0 ? 1 : Around); k++)
+                    {
+                        // Straight up first: over what stands before it.
+                        double turn = 2.0 * Math.PI * k / Around;
+                        float off = AcornRadius * ring / Rings;
+                        JVector through = point + (right * (off * (float)Math.Sin(turn))) + (up * (off * (float)Math.Cos(turn)));
+                        JVector start = Clear(through, way) - (way * RunUp);
+                        (PhysicsItem? met, float along, float next) = Met(start, way, RunUp + Beyond);
+                        JVector at = start + (way * (met != null ? along + Kiss : RunUp));
+                        first ??= (at, way);
+                        if (met == target)
+                        {
+                            if (target == null || next - along > Alone)
+                            {
+                                return (at, way);
+                            }
+
+                            // It touches a neighbour as soon: good enough only when nothing better is found.
+                            close ??= (at, way);
+                        }
+                    }
+                }
+
+                if (target == null)
+                {
+                    break;
+                }
+            }
+
+            return close ?? first!.Value;
         }
 
-        /// <summary>The acorn becomes a body where its flight ends, touching what it strikes, and strikes it.</summary>
-        private void ReleaseAcorn(PhysicsItem? struck)
+        /// <summary>The offsets the acorn's way to the thing tapped is tried at (<see cref="Approach"/>), how far before the point it is followed from, and how far past it.</summary>
+        private const int Rings = 3, Around = 8;
+
+        private const float RunUp = 3f, Beyond = 1.5f;
+
+        /// <summary>How much sooner than anything else the acorn has to get to the thing tapped (cells) to strike it alone.</summary>
+        private const float Alone = 0.02f;
+
+        /// <summary>A point on the acorn's way, raised so the ball clears the table's top it is aimed over.</summary>
+        private JVector Clear(JVector point, in JVector way)
         {
-            RigidBody body = _world.CreateRigidBody();
+            foreach (PhysicsBoard board in Boards)
+            {
+                float over = board.Y + AcornRadius + Kiss;
+                if (point.Y < over && point.Y > board.Y - AcornRadius && board.Over(point.X, point.Z, -AcornRadius))
+                {
+                    // It comes in rising: over the front edge already as high as it must be.
+                    point.Y = over + Math.Max(0f, way.Y * board.Depth);
+                }
+            }
+
+            return point;
+        }
+
+        /// <summary>
+        /// The first thing the acorn touches going from <paramref name="from"/> along <paramref name="way"/> within
+        /// <paramref name="reach"/> cells, how far on, and how far on the next one is; null: none.
+        /// </summary>
+        private (PhysicsItem? Item, float Along, float Next) Met(in JVector from, in JVector way, float reach)
+        {
+            PhysicsItem? met = null;
+            float first = reach, next = reach;
+            foreach (PhysicsItem item in _items)
+            {
+                float its = next;
+                foreach (RigidBodyShape shape in item.Body.Shapes)
+                {
+                    its = Meets(shape, from, way, JVector.Zero, its) ?? its;
+                }
+
+                if (its < first)
+                {
+                    (met, first, next) = (item, its, first);
+                }
+                else
+                {
+                    next = Math.Min(next, its);
+                }
+            }
+
+            return (met, first, next);
+        }
+
+        /// <summary>
+        /// When the acorn going from <paramref name="from"/> at <paramref name="velocity"/> gets to a solid going at <paramref name="its"/>
+        /// (exactly, whatever their speeds) within <paramref name="within"/>; 0 when it touches it and still goes into it; null: it does not.
+        /// </summary>
+        private static float? Meets(RigidBodyShape shape, in JVector from, in JVector velocity, in JVector its, float within)
+        {
+            JVector to = from + ((velocity - its) * within), pad = new JVector(AcornRadius + 0.01f);
+            JVector low = JVector.Min(from, to) - pad, high = JVector.Max(from, to) + pad;
+            JBoundingBox box = shape.WorldBoundingBox;
+            if (low.X > box.Max.X || low.Y > box.Max.Y || low.Z > box.Max.Z || high.X < box.Min.X || high.Y < box.Min.Y || high.Z < box.Min.Z)
+            {
+                return null;
+            }
+
+            RigidBody body = shape.RigidBody;
+            if (NarrowPhase.MprEpa(s_ball, shape, JQuaternion.Identity, body.Orientation, from, body.Position, out _, out _, out JVector into, out _))
+            {
+                return JVector.Dot(velocity - its, into) > 0.05f ? 0f : (float?)null;
+            }
+
+            if (!NarrowPhase.Sweep(s_ball, shape, JQuaternion.Identity, body.Orientation, from, body.Position, velocity, its, out _, out _, out _, out float at) || at > within)
+            {
+                return null;
+            }
+
+            // The sweep (as the cast) may give up on a solid it only grazes: it counts where the ball really touches.
+            JVector there = from + (velocity * at), moved = body.Position + (its * at);
+            return !NarrowPhase.Distance(new PointSupport(), shape, JQuaternion.Identity, body.Orientation, there, moved, out _, out _, out _, out float away) || away <= AcornRadius + (2f * RayPad)
+                ? at
+                : (float?)null;
+        }
+
+        private static readonly SphereShape s_ball = new SphereShape(AcornRadius);
+
+        /// <summary>A ball of the acorn's weight in a world.</summary>
+        private static RigidBody AcornBody(World world)
+        {
+            RigidBody body = world.CreateRigidBody();
             body.AddShape(new SphereShape(AcornRadius), MassInertiaUpdateMode.Preserve);
             float turn = 0.4f * AcornMass * AcornRadius * AcornRadius;
             body.SetMassInertia(new JSymmetricMatrix { M11 = turn, M22 = turn, M33 = turn }, AcornMass);
-            body.Position = _acornFrom;
-            JVector way = AcornWay(_acornFrom);
-            body.Velocity = way * StrikeSpeed;
-            body.AngularVelocity = new JVector(way.Z, 0f, -way.X) * AcornSpin;
             body.Friction = AcornFriction;
             body.Restitution = AcornBounce;
             body.Damping = (PerStep(LinearDamping), PerStep(AngularDamping));
             body.DeactivationVelocity = (SleepSpeed, SleepSpeed);
             PhysicsBodies.Pairs(body);
+            return body;
+        }
+
+        /// <summary>The acorn becomes a body where its flight ends, touching what it strikes: the world's next step is the blow.</summary>
+        private void ReleaseAcorn()
+        {
+            RigidBody body = AcornBody(_world);
+            body.Position = _acornFrom;
+            body.Velocity = _acornWay * StrikeSpeed;
+            body.AngularVelocity = JVector.Normalize(new JVector(_acornWay.Z, 0f, -_acornWay.X)) * AcornSpin;
             var acorn = new PhysicsAcorn(body, Time);
             body.Tag = acorn;
             Acorn = acorn;
             _rolling.Acorn = acorn;
-            _acornPops = 0;
             _acornSteps = 0;
             _acornTouched = -1;
-            _met.Clear();
-            if (struck != null)
-            {
-                // The world has not moved yet when the acorn first goes on: one blow, not two.
-                _met.Add(struck);
-                Meet(struck, _targetPoint, _targetNormal, true);
-                ApplyPending();
-            }
+            _through.Clear();
         }
 
         /// <summary>
-        /// Where the acorn, its middle on the viewer's line through (<paramref name="u"/>, <paramref name="v"/>), first touches an
-        /// item: its middle there and how far along the line; null: it touches nothing. A shot at nothing (through a gap narrower
-        /// than the acorn, close by a thing's edge) goes on from there as a body, and so does one at something among others, which
-        /// would stick in them at the very point tapped.
+        /// Before each step of the world: a fast acorn goes just as far as the first thing in its way in the step, so it passes through
+        /// nothing and the engine works the blow out where they touch, not half a ball deep. Slower, the engine's own contacts do.
         /// </summary>
-        private (JVector Middle, float Along)? Brushed(float u, float v)
+        private void MoveAcorn()
         {
-            (float ox, float oy, float oz) = PhysicsView.Unproject(u, v, -RayStart);
-            (float dx, float dy, float dz) = PhysicsView.Direction;
-            JVector origin = new JVector(ox, oy, oz), way = new JVector(dx, dy, dz);
-            var ball = new SphereShape(AcornRadius);
-            float first = float.MaxValue;
+            if (Acorn?.Body is not { } body)
+            {
+                return;
+            }
+
+            JVector v = body.Velocity;
+            float speed = v.Length();
+            if (speed * Step < 0.25f * AcornRadius)
+            {
+                return;
+            }
+
+            float first = Step;
             foreach (PhysicsItem item in _items)
             {
                 foreach (RigidBodyShape shape in item.Body.Shapes)
                 {
-                    if (NarrowPhase.Sweep(ball, shape, JQuaternion.Identity, item.Body.Orientation, origin, item.Body.Position, way, JVector.Zero, out _, out _, out _, out float at)
-                        && at < first && at <= RayReach && Grazes(shape, origin + (way * at)))
-                    {
-                        first = at;
-                    }
+                    first = Meets(shape, body.Position, v, item.Body.Velocity, first) ?? first;
                 }
             }
 
-            return first < float.MaxValue ? (origin + (way * (first - RayPad)), first - RayPad) : null;
-        }
+            foreach (RigidBody board in _boards)
+            {
+                foreach (RigidBodyShape shape in board.Shapes)
+                {
+                    first = Meets(shape, body.Position, v, JVector.Zero, first) ?? first;
+                }
+            }
 
-        /// <summary>Whether the acorn with its middle at <paramref name="at"/> touches a solid (a sweep may give up on one far off, as a cast does).</summary>
-        private static bool Grazes(RigidBodyShape shape, JVector at) =>
-            !NarrowPhase.Distance(new PointSupport(), shape, JQuaternion.Identity, shape.RigidBody.Orientation, at, shape.RigidBody.Position, out _, out _, out _, out float away) || away <= AcornRadius + (2f * RayPad);
+            if (first > 0f && first < Step)
+            {
+                body.Position += v * (first + (Kiss / speed));
+            }
+        }
 
         /// <summary>
-        /// Before each step of the world: what the acorn meets on its way in the step, one after another, each dealt with by
-        /// <see cref="Meet"/> (swept, so a fast acorn passes through nothing).
+        /// A contact of the acorn's the narrow phase found. Its first strike costs what it strikes a hit whatever it took, later ones by
+        /// the thing's own threshold as any knock; what breaks lets it through, and takes from it what a dead stop between the two would
+        /// (<see cref="PassThrough"/>). The blow itself is the engine's.
         /// </summary>
-        private void MoveAcorn()
-        {
-            if (Acorn is not { } acorn)
-            {
-                return;
-            }
-
-            RigidBody body = acorn.Body;
-            if (_acornSteps > 0)
-            {
-                _met.Clear();
-            }
-
-            float left = Step;
-            for (int i = 0; i < Meetings && left > 0f; i++)
-            {
-                JVector v = body.Velocity;
-                if (v.LengthSquared() < AcornFast * AcornFast)
-                {
-                    return;
-                }
-
-                PhysicsItem? first = null;
-                float when = left;
-                JVector point = default, normal = default;
-                foreach (PhysicsItem item in _items)
-                {
-                    if (_met.Contains(item))
-                    {
-                        continue;
-                    }
-
-                    JVector rel = v - item.Body.Velocity, from = body.Position, to = from + (rel * left);
-                    JVector low = JVector.Min(from, to) - new JVector(AcornRadius + 0.01f), high = JVector.Max(from, to) + new JVector(AcornRadius + 0.01f);
-                    foreach (RigidBodyShape shape in item.Body.Shapes)
-                    {
-                        JBoundingBox box = shape.WorldBoundingBox;
-                        if (low.X > box.Max.X || low.Y > box.Max.Y || low.Z > box.Max.Z || high.X < box.Min.X || high.Y < box.Min.Y || high.Z < box.Min.Z)
-                        {
-                            continue;
-                        }
-
-                        if (!NarrowPhase.Sweep(body.Shapes[0], shape, body.Orientation, item.Body.Orientation, from, item.Body.Position, v, item.Body.Velocity, out _, out JVector on, out JVector n, out float at) || at > when)
-                        {
-                            continue;
-                        }
-
-                        if (at <= 0f && !NarrowPhase.MprEpa(body.Shapes[0], shape, body.Orientation, item.Body.Orientation, from, item.Body.Position, out _, out on, out n, out _))
-                        {
-                            continue;
-                        }
-
-                        // Its own way into the thing makes a blow; what falls on it or carries it along is a contact as any other.
-                        if (JVector.Dot(rel, n) <= 0.05f || JVector.Dot(v, n) < AcornFast)
-                        {
-                            continue;
-                        }
-
-                        when = at;
-                        first = item;
-                        point = on + (item.Body.Velocity * at);
-                        normal = -n;
-                    }
-                }
-
-                if (first == null)
-                {
-                    return;
-                }
-
-                left -= when;
-                if (when > 0f)
-                {
-                    body.Position += v * when;
-                }
-
-                _met.Add(first);
-                Meet(first, point, normal, false);
-                ApplyPending();
-            }
-        }
-
-        /// <summary>From this share of its speed level into a thing on, the acorn has met it head on.</summary>
-        private const float HeadOn = 0.5f;
-
-        /// <summary>A first blow with less than this share of the acorn's speed in the way its face points goes the acorn's own way instead.</summary>
-        private const float EdgeOn = 0.15f;
-
-        /// <summary>The least the hardest stone throws the acorn back (a share of its speed).</summary>
-        private const float HardBack = 0.14f;
-
-        /// <summary>How a thing's material throws the acorn back: how springy the knock is, and the least it comes back at off what is heavier than it (shares of its speed).</summary>
-        private static (float Spring, float Back) Rebound(PhysicsMaterial material) => material switch
-        {
-            PhysicsMaterial.Moss => (0.35f, 0.12f),
-            PhysicsMaterial.Stone => (0.4f, HardBack),
-            PhysicsMaterial.Tin => (0.3f, 0.1f),
-            PhysicsMaterial.Rubber => (0.4f, 0.1f),
-            PhysicsMaterial.Wool => (0f, 0f),
-            _ => (0.12f, 0.06f),
-        };
-
-        /// <summary>Whether nothing but the table touches a thing.</summary>
-        private static bool Alone(RigidBody body)
-        {
-            foreach (Arbiter arbiter in body.Contacts)
-            {
-                if ((arbiter.Body1 == body ? arbiter.Body2 : arbiter.Body1).Tag is PhysicsItem)
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>The acorn meets a thing at a point of its surface (<paramref name="normal"/> out of it, toward the acorn).</summary>
-        private void Meet(PhysicsItem item, JVector at, JVector normal, bool first)
-        {
-            RigidBody body = Acorn!.Body, its = item.Body;
-            JVector v = body.Velocity, rel = v - VelocityAt(its, at);
-            float hit = -JVector.Dot(rel, normal);
-            if (hit <= 0f && !first)
-            {
-                return;
-            }
-
-            JVector push = new JVector(-normal.X, 0f, -normal.Z), level = new JVector(v.X, 0f, v.Z);
-            level = level.LengthSquared() > 1e-4f ? JVector.Normalize(level) : new JVector(0f, 0f, 1f);
-            push = JVector.Normalize(push + (level * 0.35f));
-            if (first && JVector.Dot(rel, push) < EdgeOn * rel.Length())
-            {
-                // The side of a turned thing near an end, seen past its edge, faces away from the acorn's way: shoved along that, it
-                // would come back toward the acorn. The acorn takes it along its own way.
-                push = level;
-            }
-
-            float speed = first ? Math.Max(hit, JVector.Dot(rel, push)) : hit;
-            float onIt = speed * Share(AcornMass, its.Mass);
-            if (speed >= TouchFrom)
-            {
-                _touches.Add(new PhysicsTouch(at.X, at.Y, at.Z, speed, item.Kind, Time));
-            }
-
-            item.Struck += speed >= AcornFast ? 1 : 0;
-            StruckId = StruckId < 0 ? item.Id : StruckId;
-            if (item.Spec.Breakable)
-            {
-                bool pops = item.Hp <= 1;
-                if (first || (speed >= (item.Spec.Class == PhysicsClass.Pops ? PopFrom : CrackFrom) && (!pops || _acornPops < AcornPops)))
-                {
-                    Damage(item, PhysicsBreakCause.Acorn, onIt);
-                    if (item.Hp <= 0)
-                    {
-                        // Through what broke: it took only its share of the acorn's way.
-                        _acornPops++;
-                        body.Velocity = v - (rel * (PopShare * Share(its.Mass, AcornMass)));
-                        return;
-                    }
-                }
-            }
-            else if (first || speed >= CrackFrom)
-            {
-                item.HitAt = Time;
-                _hits.Add(HitOf(item, onIt, PhysicsBreakCause.Acorn));
-            }
-
-            // The shove: along the level way out of the acorn, no higher than its sweet spot.
-            float low = float.MaxValue;
-            foreach (RigidBodyShape shape in its.Shapes)
-            {
-                low = Math.Min(low, shape.WorldBoundingBox.Min.Y);
-            }
-
-            JVector across = new JVector(push.Z, 0f, -push.X);
-            float h = Math.Max(0.01f, its.Position.Y - low), turn = 1f / JVector.Dot(across, JVector.Transform(across, its.Data.InverseInertiaWorld));
-            at.Y = Math.Max(low + (h * LowSpot), Math.Min(at.Y, low + (SweetSpot * (h + (turn / (its.Mass * h))))));
-            at.X = its.Position.X + ((at.X - its.Position.X) * SideArm);
-            JVector arm = JVector.Cross(at - its.Position, push);
-            float ease = (1f / its.Mass) + JVector.Dot(arm, JVector.Transform(arm, its.Data.InverseInertiaWorld));
-            (float spring, float back) = Rebound(item.Spec.Material);
-            bool alone = Alone(its), headOn = -((v.X * normal.X) + (v.Z * normal.Z)) > HeadOn * v.Length();
-            if (!alone && (first || headOn) && !_jolted.Contains(item))
-            {
-                _jolted.Add(item);
-            }
-
-            _joltEnds = _shotSteps + StepsOf(JoltSeconds);
-
-            // What was tapped takes the whole blow wherever it was tapped; later on a thing met from above is pressed, not shoved.
-            float share = first ? 1f : (float)Math.Sqrt((normal.X * normal.X) + (normal.Z * normal.Z));
-            float impulse = share * Math.Min((1f + spring) * speed / ((1f / AcornMass) + ease), (alone ? AloneShove : MostShove) * its.Mass);
-            its.ApplyImpulse(push * impulse, at, true);
-
-            // The acorn: what the shove cost it; met head on, no faster than the thing goes, and back off what is heavier. Over a
-            // thing's top or past its side it goes on with what it has left.
-            float along = JVector.Dot(v, push), after = along - (impulse / AcornMass);
-            if (headOn)
-            {
-                after = Math.Min(after, JVector.Dot(VelocityAt(its, at), push));
-                after = its.Mass > AcornMass ? Math.Min(after, -back * speed) : after;
-            }
-
-            v += push * (after - along);
-            float into = JVector.Dot(v - VelocityAt(its, at), normal);
-            v -= into < 0f ? normal * into : JVector.Zero;
-            if (headOn && speed > CrackFrom)
-            {
-                v.Y = Math.Max(v.Y, Rise * speed * (back / HardBack));
-            }
-
-            body.Velocity = v;
-            body.AngularVelocity *= 0.5f;
-        }
-
-        private readonly List<PhysicsItem> _jolted = new List<PhysicsItem>();
-        private int _joltEnds;
-
-        /// <summary>
-        /// What the acorn has just struck, and what that knocks on, grips less for a moment (<see cref="JoltSeconds"/>): a blow
-        /// jolts a loaded thing loose, so a packed row is shoved however much stands on it.
-        /// </summary>
-        private void Jolt(bool ends = false)
-        {
-            if (_jolted.Count == 0)
-            {
-                return;
-            }
-
-            bool over = ends || _shotSteps >= _joltEnds;
-            foreach (PhysicsItem item in _jolted)
-            {
-                if (item.Hp <= 0 || !_items.Contains(item))
-                {
-                    continue;
-                }
-
-                // Two things rub with the root of their grips' product, so its own drops by the square; the contacts it makes
-                // from here on take it from the body, the ones it has are told.
-                item.Body.Friction = item.Spec.Friction * (over ? 1f : JoltGrip * JoltGrip);
-                foreach (Arbiter arbiter in item.Body.Contacts)
-                {
-                    arbiter.Handle.Data.Friction = PhysicsItems.Between(arbiter.Body1.Friction, arbiter.Body2.Friction);
-                }
-            }
-
-            if (over)
-            {
-                _jolted.Clear();
-            }
-        }
-
-        /// <summary>After each step of the world: no thing goes faster along the table than <see cref="MostSpeed"/>, nor up than <see cref="MostRise"/>.</summary>
-        private static void Calmed(RigidBody body)
-        {
-            JVector v = body.Velocity;
-            float level = (float)Math.Sqrt((v.X * v.X) + (v.Z * v.Z)), share = level > MostSpeed ? MostSpeed / level : 1f;
-            if (share < 1f || v.Y > MostRise)
-            {
-                body.Velocity = new JVector(v.X * share, Math.Min(v.Y, MostRise), v.Z * share);
-            }
-        }
-
-        /// <summary>After each step of the world: the acorn is gone once it lands, flies off, has lain still, or has gone on too long.</summary>
-        private void TrackAcorn()
-        {
-            if (Acorn is not { } acorn)
-            {
-                return;
-            }
-
-            _acornSteps++;
-            acorn.Still.Track(acorn.Body);
-            float x = acorn.X, y = acorn.Y, z = acorn.Z;
-            if (y - AcornRadius <= PhysicsView.FloorY + FloorTouch)
-            {
-                RemoveAcorn(true);
-            }
-            else if (x < -OffX || x > PhysicsView.TableWidth + OffX || Math.Abs(z) > OffZ)
-            {
-                RemoveAcorn(false);
-            }
-            else if (acorn.Still.Steps >= StepsOf(AcornRest) || _acornSteps >= StepsOf(AcornSeconds))
-            {
-                RemoveAcorn(true);
-            }
-        }
-
-        /// <summary>The acorn leaves the world; what leaned on it wakes, and the shot waits for it.</summary>
-        private void RemoveAcorn(bool puff)
-        {
-            if (Acorn is not { } acorn)
-            {
-                return;
-            }
-
-            AcornPuff = puff ? (acorn.X, acorn.Y, acorn.Z, Time) : null;
-            foreach (Arbiter arbiter in acorn.Body.Contacts)
-            {
-                RigidBody other = arbiter.Body1 == acorn.Body ? arbiter.Body2 : arbiter.Body1;
-                if (other.Tag is PhysicsItem item)
-                {
-                    other.SetActivationState(true);
-                    item.Unsettle();
-                }
-            }
-
-            _world.Remove(acorn.Body);
-            Acorn = null;
-            _rolling.Acorn = null;
-        }
-
-        /// <summary>A contact of the acorn's the narrow phase found: none with what has broken, dust where it lands on the table.</summary>
-        private bool AcornContact(RigidBody other, JVector point, float approach)
+        private bool AcornContact(RigidBody acorn, RigidBody other, JVector point, float approach)
         {
             if (other.Tag is PhysicsItem item)
             {
-                return item.Hp > 0;
+                if (item.Hp <= 0)
+                {
+                    return false;
+                }
+
+                if (approach < StrikeFrom || (item.LastTouch >= 0 && _shotSteps - item.LastTouch < StepsOf(HitCooldown)))
+                {
+                    return true;
+                }
+
+                item.LastTouch = _shotSteps;
+                item.Struck++;
+                bool first = StruckId < 0;
+                StruckId = first ? item.Id : StruckId;
+                float took = approach * Share(AcornMass, item.Mass);
+                if (approach >= TouchFrom)
+                {
+                    _touches.Add(new PhysicsTouch(point.X, point.Y, point.Z, approach, item.Kind, Time));
+                }
+
+                if (!item.Spec.Breakable)
+                {
+                    item.HitAt = Time;
+                    _hits.Add(HitOf(item, took, PhysicsBreakCause.Acorn));
+                }
+                else if ((first || took >= item.Spec.Threshold) && Damage(item, PhysicsBreakCause.Acorn, took) && item.Hp <= 0)
+                {
+                    _through.Add((item.Mass, acorn.Velocity - item.Body.Velocity));
+                    return false;
+                }
+
+                return true;
             }
 
             if (other.Tag == TableTag && approach >= LandFrom && (_acornTouched < 0 || _shotSteps - _acornTouched >= StepsOf(HitCooldown)))
@@ -632,6 +477,63 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             return true;
+        }
+
+        /// <summary>What broke on the acorn took its share of the acorn's way: as much as it takes to carry the pieces along.</summary>
+        private void PassThrough()
+        {
+            if (_through.Count > 0 && Acorn?.Body is { } body)
+            {
+                foreach ((float mass, JVector into) in _through)
+                {
+                    body.Velocity -= into * Share(mass, AcornMass);
+                }
+            }
+
+            _through.Clear();
+        }
+
+        /// <summary>After each step of the world: the acorn is done with the table once it is off it (it goes on over the ground), has lain still, or has gone on too long.</summary>
+        private void TrackAcorn()
+        {
+            if (Acorn is not { Body: { } body } acorn)
+            {
+                return;
+            }
+
+            PassThrough();
+            _acornSteps++;
+            acorn.Still.Track(body);
+            if (acorn.Y < _low)
+            {
+                DropAcorn(acorn);
+            }
+            else if (acorn.Still.Steps >= StepsOf(AcornRest) || _acornSteps >= StepsOf(AcornSeconds))
+            {
+                RestAcorn();
+            }
+        }
+
+        /// <summary>The acorn is taken out of the table's world where it is, to fade there; what leaned on it comes to rest anew, and the shot waits for it.</summary>
+        private void RestAcorn()
+        {
+            if (Acorn is not { Body: { } body } acorn)
+            {
+                return;
+            }
+
+            Loosen(body);
+            acorn.Body = null;
+            _world.Remove(body);
+            acorn.Lain = StepsOf(GroundSeconds);
+            Spend(acorn);
+        }
+
+        private void Spend(PhysicsAcorn acorn)
+        {
+            _spent.Add(acorn);
+            Acorn = null;
+            _rolling.Acorn = null;
         }
     }
 }

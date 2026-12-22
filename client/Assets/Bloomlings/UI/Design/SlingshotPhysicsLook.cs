@@ -63,7 +63,7 @@ namespace Bloomlings.Client.UI.Design
         /// acorn leaves the pouch, and the band's snap forward after it, past the fork and back to rest. With the owner's frames
         /// their own times rule (<see cref="TwigSlingAnimation"/>).
         /// </summary>
-        public const float WindUpSeconds = 0.4f, SnapSeconds = 0.18f;
+        public const float WindUpSeconds = 0.32f, SnapSeconds = 0.18f;
 
         /// <summary>
         /// How far the drawn pouch goes back by the release (cells on the page): down toward the viewer and a little across
@@ -143,8 +143,11 @@ namespace Bloomlings.Client.UI.Design
 
         public const float ComboSeconds = 1.1f;
 
-        /// <summary>The acorn's size in the pouch (cells: Twig's, <see cref="PageScale"/>) and its size where it strikes, as a share of it (the game's acorn).</summary>
-        public const float AcornCells = 0.42f * PageScale, AcornFar = 0.3f / AcornCells;
+        /// <summary>
+        /// The acorn's size as it leaves the pouch (cells) and its size where it strikes, as a share of it: the game's acorn, 0.48 across
+        /// (<c>SlingshotPhysicsGame.AcornRadius</c>, three quarters of a building thing), a little larger while it is nearer.
+        /// </summary>
+        public const float AcornCells = 0.55f, AcornFar = 0.48f / AcornCells;
 
         private static readonly float PitchCos = (float)Math.Cos(PhysicsView.Pitch), PitchSin = (float)Math.Sin(PhysicsView.Pitch);
 
@@ -358,25 +361,24 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The acorn's flight into the scene at <paramref name="t"/> (0–1), as a world point: on the page it runs from the pouch
-        /// (the view-plane point (u0, v0)) to the point it strikes (x1, y1, z1) in a gentle arc rising over the straight line,
+        /// (the view-plane point (u0, v0)) to the point it strikes (x1, y1, z1), nearly straight (it is there in a fifth of a second),
         /// while it goes into the scene from <paramref name="depth0"/> (the game's pouch's depth, in front of everything) to the
-        /// strike's depth; and its size as a share of its size in the pouch (shrinking a little as it goes in). It climbs the page
-        /// slower and slower, so at the strike it moves there about as fast as the acorn that flies on into the scene.
+        /// strike's depth; and its size as a share of its size in the pouch (shrinking a little as it goes in).
         /// </summary>
         public static (float X, float Y, float Z, float Scale) Flight(float u0, float v0, float depth0, float x1, float y1, float z1, float t)
         {
             t = Math.Max(0f, Math.Min(1f, t));
             (float u1, float v1, float depth1) = PhysicsView.Project(x1, y1, z1);
-            float rise = Rise(v0, v1), up = t * (1.5f - (0.5f * t));
+            float rise = Rise(v0, v1);
             float u = u0 + ((u1 - u0) * t);
-            float v = v0 + ((v1 - v0) * up) + (rise * 4f * t * (1f - t));
+            float v = v0 + ((v1 - v0) * t) + (rise * 4f * t * (1f - t));
             float depth = depth0 + ((depth1 - depth0) * t);
             (float x, float y, float z) = PhysicsView.Unproject(u, v, depth);
             return (x, y, z, 1f - ((1f - AcornFar) * t));
         }
 
         /// <summary>How far the flight's arc rises over its straight line on the page, from the pouch's height to the point's.</summary>
-        private static float Rise(float v0, float v1) => Math.Max(0.25f, Math.Abs(v1 - v0) * 0.06f);
+        private static float Rise(float v0, float v1) => Math.Abs(v1 - v0) * 0.03f;
 
         /// <summary>
         /// The acorn's trail in flight: how many soft puffs follow it, how far apart (seconds of its flight), and the first one's
@@ -761,8 +763,13 @@ namespace Bloomlings.Client.UI.Design
         private static readonly Regex Field = new Regex("\"(\\w+)\"\\s*:\\s*(-?[0-9]+(?:\\.[0-9]+)?)", RegexOptions.CultureInvariant);
 
         /// <exception cref="ArgumentException">A value out of its range (<see cref="Parse"/> gives null instead).</exception>
-        public TwigSlingAnimation(int frames, float fps, int releaseFrame, float pouchX, float pouchY, float feetY)
+        public TwigSlingAnimation(int frames, float fps, int releaseFrame, float pouchX, float pouchY, float feetY, int entryFrame = 0, int holdFrom = 0, int holdTo = 0)
         {
+            if (entryFrame < 0 || entryFrame > releaseFrame || (holdTo != holdFrom && (holdFrom < entryFrame || holdTo < holdFrom || holdTo > releaseFrame)))
+            {
+                throw new ArgumentException("Not a wind-up: from frame " + entryFrame + ", over " + holdFrom + " to " + holdTo + ", release " + releaseFrame + ".");
+            }
+
             if (frames < 1 || frames > MaxFrames || !(fps > 0f) || fps > MaxFps || releaseFrame < 0 || releaseFrame >= frames
                 || !(pouchX >= 0f) || pouchX > CanvasWidth || !(pouchY >= 0f) || pouchY > CanvasHeight
                 || !(feetY > 0f) || feetY > CanvasHeight || pouchY > feetY)
@@ -776,7 +783,24 @@ namespace Bloomlings.Client.UI.Design
             PouchX = pouchX;
             PouchY = pouchY;
             FeetY = feetY;
+            EntryFrame = entryFrame;
+            HoldFrom = holdFrom;
+            HoldTo = holdTo;
         }
+
+        /// <summary>
+        /// The frame a tap starts at, and the frames the wind-up leaves out (from <see cref="HoldFrom"/> to before <see cref="HoldTo"/>;
+        /// equal: none): since the owner's word of 2026-12-22 a shot answers at once, so Twig draws the band back and lets go, without
+        /// the pause he aims in. The frames themselves are the owner's, and the release frame stays the release.
+        /// </summary>
+        public int EntryFrame { get; }
+
+        public int HoldFrom { get; }
+
+        public int HoldTo { get; }
+
+        /// <summary>How many frames of the wind-up are played before the release frame.</summary>
+        private int WindUpFrames => ReleaseFrame - EntryFrame - (HoldTo - HoldFrom);
 
         /// <summary>How many frames, from <c>twig-sling.00</c>.</summary>
         public int Frames { get; }
@@ -803,13 +827,13 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The feet line on the canvas (px from its top), the same on every frame: it stands on the page's bottom line.</summary>
         public float FeetY { get; }
 
-        /// <summary>From the first frame to the release frame's start (seconds): the wind-up.</summary>
-        public float ReleaseSeconds => ReleaseFrame / Fps;
+        /// <summary>From the tap to the release frame's start (seconds): the wind-up.</summary>
+        public float ReleaseSeconds => WindUpFrames / Fps;
 
         /// <summary>The whole animation (seconds); after it Twig rests on frame 0.</summary>
-        public float Seconds => Frames / Fps;
+        public float Seconds => (WindUpFrames + Frames - ReleaseFrame) / Fps;
 
-        /// <summary>The frame <paramref name="since"/> seconds after the tap: each for 1 / <see cref="Fps"/> from the first, frame 0 before the tap and after the last.</summary>
+        /// <summary>The frame <paramref name="since"/> seconds after the tap: each for 1 / <see cref="Fps"/> from <see cref="EntryFrame"/> on, frame 0 before the tap and after the last.</summary>
         public int FrameAt(float since)
         {
             if (!(since >= 0f) || Reached(since, Seconds))
@@ -818,15 +842,20 @@ namespace Bloomlings.Client.UI.Design
             }
 
             // With the clock's slack, so the release frame's own time shows the release frame.
-            return Math.Min(Frames - 1, (int)Math.Floor((since + Slack) * Fps));
+            int frame = EntryFrame + (int)Math.Floor((since + Slack) * Fps);
+            return Math.Min(Frames - 1, frame < HoldFrom || HoldTo == HoldFrom ? frame : frame + HoldTo - HoldFrom);
         }
+
+        /// <summary>The <paramref name="next"/>th frame (from 1) after the one <paramref name="since"/> seconds after the tap (at rest: of a shot about to be): what to have ready.</summary>
+        public int Ahead(float since, int next) => since >= 0f && !Reached(since, Seconds) ? FrameAt(since + (next / Fps)) : FrameAt((next - 1) / Fps);
 
         /// <summary>Whether <paramref name="since"/> has reached the moment <paramref name="at"/>, within <see cref="Slack"/>.</summary>
         public static bool Reached(float since, float at) => since + Slack >= at;
 
         /// <summary>
         /// The animation from its <c>twig-sling.json</c>: one object with the numbers <c>frames</c>, <c>fps</c>,
-        /// <c>releaseFrame</c>, <c>pouchX</c>, <c>pouchY</c> and <c>feetY</c> (px on the canvas); other fields are ignored.
+        /// <c>releaseFrame</c>, <c>pouchX</c>, <c>pouchY</c> and <c>feetY</c> (px on the canvas), and, when the wind-up is shortened,
+        /// <c>entryFrame</c>, <c>holdFrom</c> and <c>holdTo</c>; other fields are ignored.
         /// Null when the text is missing, a field is missing or out of range: the page then keeps its drawn stand-in.
         /// </summary>
         public static TwigSlingAnimation? Parse(string? json)
@@ -850,9 +879,10 @@ namespace Bloomlings.Client.UI.Design
                 return null;
             }
 
+            float Or(string name) => values.TryGetValue(name, out float value) ? value : 0f;
             try
             {
-                return new TwigSlingAnimation((int)frames, fps, (int)release, pouchX, pouchY, feetY);
+                return new TwigSlingAnimation((int)frames, fps, (int)release, pouchX, pouchY, feetY, (int)Or("entryFrame"), (int)Or("holdFrom"), (int)Or("holdTo"));
             }
             catch (ArgumentException)
             {

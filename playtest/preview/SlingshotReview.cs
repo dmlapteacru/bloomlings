@@ -186,7 +186,7 @@ namespace Bloomlings.Playtest.Preview
         /// </summary>
         public static int Film(string table, float u, float v, string output)
         {
-            float[] at = { 0f, 0.3f, 0.43f, 0.47f, 0.52f, 0.6f, 0.72f, 0.9f, 1.15f, 1.5f, 2.1f, 3.2f };
+            float[] at = { 0f, 0.1f, 0.2f, 0.25f, 0.32f, 0.42f, 0.55f, 0.75f, 1f, 1.4f, 2f, 3f };
             const int Columns = 4;
             const float Shrink = 0.62f;
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
