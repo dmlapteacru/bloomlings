@@ -26,7 +26,7 @@ took, `greedy` the greedy bot (points on every item tried on a replay, the strik
 `good` a good player's mean (the best of four of the casual bot's shots, tried on a replay); `broken/shot` items gone a shot, `>=3` the share of shots taking three or more,
 `max` the most in one shot, `fallen` items knocked off the table a run, `moved/shot` items set moving a shot (gone, moved a
 third of a cell or turned 20 degrees), and the median and slowest shot in fixed steps of 1/60 s (the acorn's flight
-included). The second line gives each stage's height and the simple and greedy bots' items gone per shot. The same
+included; what then rolls on the ground is not). The second line gives each stage's height and the simple and greedy bots' items gone per shot. The same
 numbers are held by `SlingshotPhysicsGameTests` (`EveryStage_IsClearedByTheBots_OnTheBudget`,
 `EveryStage_StandsStillWhenPlaced_OnTheTable_UnderThePagesHeight`).
 
@@ -35,6 +35,10 @@ pantry and the castle. They took the place of the six slabs on two jars of 2026-
 same day they were made bigger and fuller: the table is 5.4 cells long instead of 6.6, at the same width on the page, so every
 thing is drawn 1.2 times larger, and the packs cover 59 to 85 in a hundred of it (`tools/slingshot-skins/prepare_scene.py` fits
 the owner's table pictures to it).
+
+**Since the round of 2026-12-22 (below: "The engine decides a shot") these six tables are only kept playable until the building
+set's take their place.** With the new acorn (forty seeds) a new player takes 6.7, 6.7, 9.4, 8.9, 13.2 and 11.7 acorns, 56.5 in all, a good
+one about 40; 3.0 to 4.1 things go a shot. The two tables of numbers here and what was learnt from them are the acorn's before it:
 
 | table | things | length, of the table | storeys | height | casual (400 seeds) | good (24) | perfect play | gone a casual shot |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,7 +77,7 @@ Designing a table, what the trials showed (some hundred layouts):
   three files it stood as if nothing had happened.
 - Three rows of small things (cups, small jars, bottles) are the best show: nine shots in ten move three or more.
 - A single low thing in front costs a whole acorn. What stands near the back edge goes over it.
-- Constants matter little next to layouts: twice the acorn's mass, a slippery cloth, softer glass or a faster acorn each moved the
+- (Of `AloneShove` and `JoltGrip` nothing is left since.) Constants matter little next to layouts: twice the acorn's mass, a slippery cloth, softer glass or a faster acorn each moved the
   totals by a few hundredths. What helped (each about 5 to 10 in a hundred): `AloneShove` 3.5 to 5, so what is left alone goes
   in one shot; the keg, the crate and the honey pot lighter (1.26, 1.10 and 0.94 to 0.49, 0.75 and 0.67), so two rows of them go
   over together; `JoltGrip` 0.15 to 0.05, so a loaded thing is shoved farther.
@@ -103,49 +107,83 @@ settles by at most about 0.01 cells and then does not move at all, however long 
 at 0.3 cells a second or tilted by 5 degrees (`EveryKindsPack_StandsRockStill_AndSurvivesAKnockOnTheTable`; every stage is held
 to the tilt too).
 
-What keeps it still (2026-12-21): the rolling resistance (`PhysicsRolling`) is given again before each substep, as the engine
+## The engine decides a shot (2026-12-22)
+
+The owner's recordings of another game's knock-down event showed what felt unreal in ours: the hand-made limits and pushes round the
+engine, a small slow acorn, no ground. So the shot was built anew (`SlingshotPhysicsAcorn.cs`): the acorn is a plain ball, 0.48 cells
+across (three quarters of a building thing's unit 0.64; it was 0.30), of mass 1, that strikes at 12.5 cells a second, a little upward, with some
+topspin, and from then on only collides. What it takes from the engine: the blow, where and how hard, the shove, the spin, what the
+others do, its own way back.
+
+First each of the old rules was switched off alone (ten tables: the six and the four trial packs, 480 shots of the casual bot):
+
+| switched off | things gone / moved a shot | shots that move nothing | rises over 0.4 cells | shot's length after the strike, half / 95 % |
+| --- | --- | --- | --- | --- |
+| nothing (the old shot) | 4.15 / 5.38 | 0 % | 0 % | 1.2 / 3.5 s |
+| `MostSpeed` | 4.14 / 5.37 | 0 % | 0 % | 1.1 / 3.5 |
+| `MostRise` | 4.12 / 5.31 | 0 % | 2 % (most 0.9) | 1.2 / 3.6 |
+| `MostShove` | 4.29 / 5.50 | 0 % | 1 % | 1.1 / 3.5 |
+| `AloneShove` | 4.25 / 5.50 | 0 % | 0 % | 1.1 / 3.5 |
+| those four together | 4.31 / 5.45 | 0 % | 10 % (most 3.4) | 1.1 / 3.6 |
+| `SweetSpot` | 4.20 / 5.37 | 0 % | 0 % | 1.2 / 3.7 |
+| `LowSpot` | 4.27 / 5.48 | 0 % | 0 % | 1.2 / 3.8 |
+| `SideArm` | 4.00 / 5.33 | 0 % | 1 % | 1.2 / 3.6 |
+| `PopShare` at the whole share | 4.05 / 5.29 | 0 % | 0 % | 1.2 / 3.6 |
+| `JoltGrip` | 3.65 / 4.58 | 3 % | 0 % | 1.1 / 3.8 |
+| `Snags` | 4.16 / 5.39 | 0 % | 1 % | 1.1 / 3.6 |
+| `HeadOn` | 4.08 / 5.35 | 1 % | 0 % | 1.2 / 3.7 |
+| `Hurry` | the same steps | | | 1.3 / 3.9 |
+| all of them | 3.97 / 4.91 | 3 % | 14 % (most 1.6) | 1.3 / 3.9 |
+
+So hardly any of them did what it was made for, and together they hid one another. The first blow worked by hand (`Meet`) went with them.
+With the engine's own collision the same tables give 4.41 gone, 5.41 moved, 1 % duds, 1.4 / 4.1 s. What is left, and why:
+
+- `MostRise` 2.4 cells a second (it was 1.6): half a unit in the air. Without it one shot in a hundred throws a light thing up by 0.8 to
+  1.6 cells (wedged up by the acorn, or something fell on its rim); with it the highest of a thousand shots was 0.8, a long thing
+  tipping. Nine shots in ten rise under 0.37 either way.
+- The acorn's step to what it meets (`MoveAcorn`): a fast ball goes 0.2 cells a step, nearly its radius; it is set down exactly where it
+  first touches, and the engine works the blow out there. No force, only no tunnelling. (The engine's own continuous collision
+  was read and not used: it leaves the contact a gap, and asks the filter about things the ball never reaches.) When it already
+  touches something it still goes into, it stays: moved on past that, it struck a sixth of the things from inside a neighbour.
+- What breaks takes from the acorn what a dead stop between the two would (`PassThrough`): momentum, no chosen share, no limit on
+  how many: three or four small jars, two large ones.
+- The first strike costs a hit whatever it took (glass always pops, wood always cracks), later ones by the thing's own threshold.
+- `PhysicsItems.Rebound`: the bounce of the pair acorn and material, 0.5 off stone, 0.35 tin, 0.25 wood, clay, glass. With 0.5 it comes
+  back off a beam three times its weight at 1 to 2 cells a second, a walking pace, drops off the front edge and rolls toward the viewer.
+
+**Weights** go by the acorn's 1: a hollow thing a third to a half of it, a stone beam 2.5 to 4 times. The mossy stones and river stones
+were doubled for it (a post 2.6, the boulder 2.7, a slab 2.5 a cell of its length): at 1.3 the acorn went on past a struck post.
+The set's beam, tried on its eight drafts (384 shots each): mass 1.4: 4.2 gone a shot, 1 % duds, the acorn hardly comes back; 2.0: 3.9, 2 %; 2.5: 3.7, 3 %,
+back at 1.6; 3.0: 3.6, 7 to 9 %, back at 2.1. 2.5 (density 3.2) reads as stone and still falls.
+
+**The tapped thing first** (`Approach`): the ball is brought through the point tapped the way it flies; when a neighbour is in its way, up
+to its own radius beside it; when nothing does (the top of what stands behind something as tall), down the viewer's line. Of 384 shots at the
+drafts none struck another thing first, of 180 taps all over the trial packs five, all at slits no ball gets through.
+
+**The answer**: 0.32 s of Twig's own frames (from frame 6, the held draw 22 to 36 left out, 60 a second; `twig-sling.json`) and
+0.2 s of flight: 0.52 s from the tap to the strike (it was 1.53).
+
+**The ground** (`SlingshotPhysicsGround.cs`): what sinks under the lowest table's top (its centre of mass) leaves the tables' world for one of its own, with
+the ground, the tables' tops, legs and feet, and what fell before. It no longer counts. What can break breaks there at its first knock over 2.4 cells a second (a fall lands
+at about six), the rest lies a second from its first touch and fades in 0.3 s; 3.5 s after leaving the table everything goes, and
+over 24 things the longest there go first. Two worlds, so that nothing under the table can touch what stands on it: a player who shoots while things
+still roll and one who waits get the same table, bit for bit. Between shots only the ground's world steps.
+
+**Still.** The rolling resistance (`PhysicsRolling`) is given again before each substep, as the engine
 does with its contacts; braking the spin only afterwards let gravity turn every round thing a hair each substep, and piles
-crept for ever. A shot ends when nothing has left its place by 0.005 cells in half a second, not when everything is slow: at
-packed tables 35 of 1440 seeded shots used to leave something leaning that fell at the next one, now 4, and the median shot
-lasts about a second after the strike. What a break leaves without a foot has to come to rest anew, so a shot whose last knock pops a
-thing goes on until what stood on it is down. What goes over the back flies on to 9 cells behind the table (`FarZ`; the acorn to
-5), so it lands and sinks out of sight behind it: at 5, one fall in six vanished in the air over the meadow. What teeters or creeps at a shot's end is played up to three times as fast (`Hurry`: the
-page's clock, never the steps; from 0.8 s after the strike, once the acorn is gone and everything is slower than half a cell a
-second): one shot in ten used to last over 3.8 to 4.9 s at the last four tables, now over 3.3 to 4.2. On the tables of 5.4 cells one
-shot in two is over 1.1 to 1.7 s after the tap's release, one in ten lasts 1.6 to 3.8 s, and of a casual player's shots at the house
-and the pantry one or two in a hundred last over 5 s by the page's clock (the longest of 26 000 shots 8.4 s): the big collapses, with tins and
-bricks still rolling.
+crept for ever. A shot ends when nothing on the tables has left its place by 0.005 cells in 0.4 s, not when everything is slow, and the acorn is
+gone or has lain for 0.35 s: over 36 replays woken for three seconds nothing fell that the shot's end had left. What a break leaves without a foot has to come to rest anew. The page's
+clock no longer hurries the slow end: a tower that leans for two seconds before it goes is the best of it.
 
-Tried and dropped (2026-12-22): a lower kinetic grip, a thing that slides at over 0.08 or 0.3 cells a second gripping by 0.7 or 0.5 of
-its friction until it stops, so nothing would creep down a tilted board. Over 1300 shots of the six tables it moved the
-long ones about without shortening them (over 5 s: 8 to 4 in a hundred at the pantry, but 2 to 4 at the castle, 4 to 5 at the
-house), and the ninetieth percentile stayed where it was. Lighter bricks (2.1 to 1.3) and bricks with less grip (0.8 to 0.55)
-changed nothing either.
+**Length and cost.** From the release: half the shots are over in 1.6 s on the six tables and 2.1 s on the set's drafts, nineteen in twenty in
+4.3 s (the longest of 1400: 9.2 s, a shelf that took its time; `CapSeconds` 7 ends what only creeps). A step of both worlds takes 0.14 ms in the median, 0.4 at
+the 95th percentile, 6 ms at the most (26 000 steps on the drafts), the search at the tap 0.03 ms.
 
-The acorn as a body (2026-12-21; `SlingshotPhysicsAcorn.cs`): it flies its scripted arc, and where it ends it is a ball of
-radius 0.15 and mass 0.6 at 18 cells a second. The tapped thing is struck first, always (on a side that faces away from the acorn's
-way, the outer one of a turned crate near an end, it is shoved along that way). Every meeting of a fast acorn
-with a thing is worked out by `Meet`, swept before the world's step (no tunnelling): what breaks takes its share of the
-speed (a small jar leaves about 16 of 18, a medium one 13, a large one less) and the acorn goes on, at most three breaks a
-shot; what does not is shoved along the level way out of the acorn, between 0.75 of its middle's height and its sweet
-spot, at most at 8 cells a second in a pack and 5 alone, and stone, tin and a crate throw the acorn back. Under
-1.2 cells a second the engine's own contacts take over. A blow jolts a pack: what is struck, and what that knocks on,
-keeps 0.05 of its grip for half a second, else a crate under forty things would not budge. Nothing rises faster than 1.6
-or goes faster than 9 cells a second. The acorn vanishes once it lies still, lands on the ground, flies off, or after 4 s,
-and the shot ends only after that.
+**Tables by the stage** (`PhysicsStage.Boards`): one or two tops wherever, turned as they say, each on its leg; pieces come down onto the top they are over
+(`PhysicsItems.Place`, the higher of two). A thing going over the edge of the higher table may still land on the lower one, and then it counts.
 
-Its flight ends on the viewer's line through the point tapped, where the acorn first touches anything (at most 0.75 cells
-before the thing tapped), so it never starts inside a neighbour. Only its own way into a thing makes a blow: what falls on
-it or carries it along is an ordinary contact, and over a thing's top it goes on with the speed it has left. A contact side on
-between two things of storeys one over the other (their heights overlapping by less than 0.03 cells) is dropped
-(`Snags`): the next crate's top edge used to stop a shoved upper crate dead.
-
-What it did to packed trial tables (2026-12-21, casual bot, six seeds, tables of 25 to 80 things): 1.5 to 3.2 things a shot, 8 to 34 in the
-best, no table cleared by a chain; a shot's length after the strike 1.2 to 1.6 s in the middle, 3 s at the ninetieth
-percentile. What to know when building tables: the page looks along the depth, so a row shoved back shows little until
-the back row goes over the edge: a pack that stands near the back edge answers a blow best. Two rows of glass let the
-acorn through to whatever is third. A thing deep under a heavy load (posts under slabs, the lowest bricks of a tall wall)
-hardly moves; the ones at a pack's ends and in its upper half bring things down.
+Tried and dropped: a faster acorn (14: every fifth shot lifts something by half a unit), a slower one (9: 6 % fewer things go), a heavier one (1.3 to 1.4:
+as 14), more or no topspin, a flatter or a dipping way (all within a few hundredths), light things half as heavy again (15 % fewer go, no fewer rises).
 
 `--slingshot-film stall|cans|bricks|jars <u> <v> <out.png>` (playtest/preview) shows a shot at a trial table (or
 a table of the game, `1` to `6`) as twelve moments; `--slingshot-tables <dir>` draws all six as placed.
