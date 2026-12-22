@@ -36,9 +36,6 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public const float GroundBreaks = 2.4f, GroundReach = 9f, GroundFront = 5f;
 
-        /// <summary>A table's one leg, an obstacle for what falls: its radius (cells).</summary>
-        public const float LegRadius = 0.22f;
-
         private readonly List<PhysicsItem> _fallen = new List<PhysicsItem>();
         private readonly List<PhysicsAcorn> _spent = new List<PhysicsAcorn>();
         private readonly List<PhysicsHit> _groundHits = new List<PhysicsHit>();

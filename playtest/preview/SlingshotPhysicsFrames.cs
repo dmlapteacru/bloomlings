@@ -316,7 +316,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.SlingshotPhysics.FireAt(u, v), "the shot is fired");
                 RunPastHit(app, p, after);
                 Expect(game.Hits.Count > 0 && game.Items.Count(i => i.Moving) >= 3, "the shot brings things down");
-                int broken = game.Hits.Count(h => h.Broke);
+                int broken = game.Hits.Count(h => h.Took);
                 Expect(broken >= SlingshotPhysicsLook.ComboFrom, "three or more gone in one shot");
                 Expect(Shows(p, PlaytestText.F("minigame.slingshot_physics.combo", broken)), "the combo pops over the table");
                 ExpectWindow(app, p, Math.Max(0, app.SlingshotPhysics.Checkpoints.Steps - SlingshotPhysicsCheckpoints.Window));
@@ -446,7 +446,7 @@ namespace Bloomlings.Playtest.Preview
         {
             int broken = 0;
             float lastBreak = float.MinValue;
-            foreach (PhysicsHit hit in game.Hits.Where(h => h.Broke))
+            foreach (PhysicsHit hit in game.Hits.Where(h => h.Took))
             {
                 broken++;
                 lastBreak = Math.Max(lastBreak, hit.At);
@@ -471,7 +471,7 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            float broke = game.Hits.Count(h => h.Broke && game.Time - h.At < 0.5f);
+            float broke = game.Hits.Count(h => h.Took && game.Time - h.At < 0.5f);
             return moving + broke + (after >= 0.5f && after <= 1.4f ? 2f : 0f) - (broken < BigCollapse ? 50f : 0f);
         }
 

@@ -34,6 +34,20 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public float Turn { get; }
 
+        /// <summary>
+        /// Its one leg and the round foot it stands on, under the top's middle (cells): the foot's and the leg's radius and the
+        /// foot's height, a smaller top's a little slimmer. The page draws them inside these, and what lands on the ground may
+        /// lean on them.
+        /// </summary>
+        public float FootRadius => 0.74f * Girth;
+
+        public float LegRadius => 0.25f * Girth;
+
+        public const float FootHeight = 0.34f;
+
+        /// <summary>How stout the leg is, a share of the widest table's.</summary>
+        public float Girth => 0.8f + (0.2f * Math.Max(0f, Math.Min(1f, (Width - 2.4f) / 3f)));
+
         /// <summary>The one table every stage had until now.</summary>
         public static readonly PhysicsBoard Usual = new PhysicsBoard(PhysicsView.Mid, 0f, 0f, PhysicsView.TableWidth, PhysicsView.TableDepth);
 

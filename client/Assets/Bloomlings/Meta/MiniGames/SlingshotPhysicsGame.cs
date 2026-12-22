@@ -240,29 +240,32 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// <summary>
     /// Twig's Slingshot with real 3D rigid bodies (Jitter2, pure C#), the owner's comparison prototype of 2026-12-13, reworked
     /// to the owner's words and videos (plan §4.5–4.6, the owner's word of 2026-12-14: "realistic physics, in all four
-    /// directions"): one table with big structures of twenty-two kinds of things on it (<see cref="PhysicsItems"/>), the acorn flying
-    /// into the scene and striking the first thing on its line, struck things tipping back off the table, toppling forward off
-    /// its front or sliding off its ends, slow heavy collapses, and the goal an empty table.
+    /// directions"; since his recordings of 2026-12-22 the engine alone decides a shot): big structures of things
+    /// (<see cref="PhysicsItems"/>) on one table or two, a heavy acorn flying into the scene and striking the thing tapped, and the
+    /// goal empty tables.
     /// <list type="bullet">
-    /// <item><description>World cells as <see cref="PhysicsView"/> defines them: the table's top is y = 0 over x from 0 to
-    /// <see cref="PhysicsView.TableWidth"/> and z within ±<see cref="PhysicsView.TableDepth"/>/2, the floor at
-    /// <see cref="PhysicsView.FloorY"/>. Each item's solids are <see cref="PhysicsVolumes.Parts"/>, the same the page draws.</description></item>
+    /// <item><description>World cells as <see cref="PhysicsView"/> defines them: x along the tables, y up from the usual table's top,
+    /// z away from the viewer, the ground at <see cref="PhysicsView.FloorY"/>. The stage names its tables
+    /// (<see cref="PhysicsStage.Boards"/>): a thick top each, wherever, as wide and turned as it says, on one leg. Each item's
+    /// solids are <see cref="PhysicsVolumes.Parts"/>, the same the page draws.</description></item>
     /// <item><description>A shot aims at a point of the view plane (<see cref="FireAt"/>): the acorn flies for
-    /// <see cref="FlightSeconds"/> to the front-most item surface on the viewer's line through it (<see cref="ItemAt"/>), and
-    /// there becomes a body of the world (<see cref="Acorn"/>, SlingshotPhysicsAcorn.cs): heavy and fast, it strikes that item
-    /// first, always, pops it where it stands (no blast, the owner's word of 2026-12-14), cracks it or shoves it with all it
-    /// leans on, and goes on with the speed it has left into what stood behind, springs back off stone, drops, rolls and is gone
-    /// before the shot ends. Struck high a tall thing goes over backwards, struck low it slides back; nothing hops.</description></item>
-    /// <item><description>Knocks between items, and against the table, cost hits by the item's material
+    /// <see cref="FlightSeconds"/> to where it, a ball, first touches the front-most thing on the viewer's line through it
+    /// (<see cref="ItemAt"/>, <see cref="Approach"/>), and there becomes a body of the world (<see cref="Acorn"/>,
+    /// SlingshotPhysicsAcorn.cs). From then on it only collides: nothing pushes, holds or clamps anything but
+    /// <see cref="MostRise"/>. Its first strike costs what it strikes a hit; what breaks pops where it stands (no blast, the
+    /// owner's word of 2026-12-14) and lets it through, slower by the pieces' share.</description></item>
+    /// <item><description>Knocks between items, and against the tables, cost hits by the item's material
     /// (<see cref="PhysicsItemSpec.Threshold"/>); what an impact breaks lets the other body through (a falling boulder crushes
-    /// a stack of cups). An item that touches the floor, or flies far off, is gone (a fall), and so is one the shot's end finds
-    /// with its middle under the table's top (on its way over an edge). The stage is clear when nothing at all is left on the
-    /// table.</description></item>
-    /// <item><description>The world steps only during a shot, in fixed steps of <see cref="Step"/> seconds, single-threaded, in
-    /// Jitter2's deterministic mode; the rules count whole steps. A shot ends when everything has stood still for
-    /// <see cref="StillSeconds"/> (nothing has left its place, however slowly it goes), so what falls, topples or rolls
-    /// plays on to its end; <see cref="CapSeconds"/> and <see cref="LastSeconds"/> are the last resorts. Then every body stops
-    /// and sleeps, so waiting changes nothing, and nothing is left frozen in the air or half way over.</description></item>
+    /// a stack of cups).</description></item>
+    /// <item><description>What sinks under the lowest table's top is off the table: it no longer counts and goes on in the ground's
+    /// world (SlingshotPhysicsGround.cs), where it lands, breaks or lies for a second and fades. A stage is clear when nothing at
+    /// all is left on its tables.</description></item>
+    /// <item><description>The tables' world steps only during a shot, the ground's as long as anything is there, both in fixed
+    /// steps of <see cref="Step"/> seconds, single-threaded, in Jitter2's deterministic mode; the rules count whole steps. A shot
+    /// ends when everything on the tables has stood still for <see cref="StillSeconds"/> (nothing has left its place, however
+    /// slowly it goes) and the acorn is done with them, so what topples plays on to its end; <see cref="CapSeconds"/> and
+    /// <see cref="LastSeconds"/> are the last resorts. Then every body on them stops and sleeps, so waiting changes nothing, and
+    /// nothing is left frozen in the air or half way over.</description></item>
     /// </list>
     /// Engine-free; the same build and the same shots give the same table, bit for bit. Dispose it (or let the finalizer) to
     /// free the physics world's memory.
@@ -293,12 +296,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The solver: substeps a step, and its iterations and relaxation sweeps a substep (stacks stand rock still).</summary>
         public const int Substeps = 4, Iterations = 6, Relaxations = 2;
 
-        /// <summary>
-        /// How far the acorn may fly off before it is gone (x past either end, z past either edge), cells; and how far into the scene
-        /// a thing may: what goes over the back in a high arc comes down seven or eight cells behind the table, and has sunk out of
-        /// sight behind it by then. (At the acorn's 5 one fall in six vanished in the air over the meadow.)
-        /// </summary>
-        public const float OffX = 4f, OffZ = 5f, FarZ = 9f;
+        /// <summary>How far into the scene (z) an acorn that flies past everything is gone from the page: as far as anything goes (<see cref="GroundReach"/>).</summary>
+        public const float OffZ = GroundReach;
 
         /// <summary>The acorn's flight from the pouch into the scene, to the point it strikes.</summary>
         public const float FlightSeconds = 0.2f;
@@ -1227,17 +1226,15 @@ namespace Bloomlings.Client.Meta.MiniGames
             return world;
         }
 
-        /// <summary>A table: its thick top where the stage has it, on one round leg.</summary>
+        /// <summary>A table: its thick top where the stage has it, on one round leg and its foot.</summary>
         private static RigidBody Stand(World world, PhysicsBoard board)
         {
             const float thick = PhysicsView.TableThickness;
             RigidBody top = Fixed(world, new BoxShape(board.Width, thick, board.Depth), new JVector(board.X, board.Y - (thick / 2f), board.Z), TableTag);
             top.Orientation = JQuaternion.CreateRotationY(board.Turn);
             float tall = board.Y - thick - PhysicsView.FloorY;
-            if (tall > 0f)
-            {
-                Fixed(world, new CylinderShape(tall, LegRadius), new JVector(board.X, PhysicsView.FloorY + (tall / 2f), board.Z), TableTag);
-            }
+            Fixed(world, new CylinderShape(tall, board.LegRadius), new JVector(board.X, PhysicsView.FloorY + (tall / 2f), board.Z), TableTag);
+            Fixed(world, new CylinderShape(PhysicsBoard.FootHeight, board.FootRadius), new JVector(board.X, PhysicsView.FloorY + (PhysicsBoard.FootHeight / 2f), board.Z), TableTag);
 
             return top;
         }

@@ -164,6 +164,7 @@ namespace Bloomlings.Playtest.Design
             Checkpoints = SlingshotPhysicsCheckpoints.Of(Game.Stages);
             WindUp.Reset();
             Sounded = 0;
+            GroundSounded = -1f;
             Tuned = false;
             StageAt = now;
             ReachedAt = -1f;
@@ -832,7 +833,7 @@ namespace Bloomlings.Playtest.Design
 
         private static void AddAcorn(VolumeRenderer renderer, PhysicsAcorn acorn)
         {
-            float alpha = acorn.Shown * SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.GroundReach);
+            float alpha = acorn.Shown * SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ);
             if (alpha > 0.01f)
             {
                 SlingshotPhysicsVolumeArt.AddAcorn(renderer, acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsLook.AcornCells * SlingshotPhysicsLook.AcornFar, acorn.Rotation, alpha);
