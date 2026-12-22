@@ -62,10 +62,12 @@ namespace Bloomlings.Client.UI.Design
         public const int PlainSize = 8;
 
         private readonly Action<SheetPainter> _paint;
+        private readonly (VolumeFamily Family, VolumeRegion ByNormal, VolumeRegion Along)[] _glints;
         private int _texture = -1;
 
-        public VolumeSheet(string name, int width, int height, Action<SheetPainter> paint)
+        public VolumeSheet(string name, int width, int height, Action<SheetPainter> paint, params (VolumeFamily Family, VolumeRegion ByNormal, VolumeRegion Along)[] glints)
         {
+            _glints = glints;
             Name = name;
             Width = width;
             Height = height;
@@ -87,7 +89,39 @@ namespace Bloomlings.Client.UI.Design
         {
             var painter = new SheetPainter(Width, Height);
             _paint(painter);
-            return painter.Bytes();
+            byte[] bytes = painter.Bytes();
+            foreach ((VolumeFamily family, VolumeRegion byNormal, VolumeRegion along) in _glints)
+            {
+                SlingshotPhysicsFormLight.PaintTile(bytes, Width, byNormal.X, byNormal.Y, byNormal.Width, family, false);
+                SlingshotPhysicsFormLight.PaintTile(bytes, Width, along.X, along.Y, along.Width, family, true);
+            }
+
+            return bytes;
+        }
+
+        /// <summary>Whether the sheet carries a material's glints itself: then the forms that wear it are drawn with one picture, their glints in their places among the surfaces.</summary>
+        public bool Glints(VolumeFamily family) => GlintAt(family) >= 0;
+
+        private int GlintAt(VolumeFamily family)
+        {
+            for (int i = 0; i < _glints.Length; i++)
+            {
+                if (_glints[i].Family == family)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
+        /// <summary>A place on a material's glint tile (<see cref="SlingshotPhysicsFormLight.ByNormal"/>, <see cref="SlingshotPhysicsFormLight.AlongSide"/>) on this sheet.</summary>
+        internal void Place(VolumeFamily family, bool along, float u, float v, out float s, out float t)
+        {
+            ref readonly var glints = ref _glints[GlintAt(family)];
+            VolumeRegion r = along ? glints.Along : glints.ByNormal;
+            s = (r.X + (u * r.Width)) / Width;
+            t = (r.Y + (v * r.Height)) / Height;
         }
 
         /// <summary>A sheet of nothing but white: a form in plain colours.</summary>
@@ -285,6 +319,12 @@ namespace Bloomlings.Client.UI.Design
         internal int Edges;
         internal bool Glossy;
 
+        /// <summary>Whether its sheet carries the glints of every material it glints with.</summary>
+        internal bool OwnGlints;
+
+        /// <summary>Whether it needs no picture of glints beside its sheet: it glints nowhere, or its sheet carries them.</summary>
+        public bool GlintsOnSheet => !Glossy || OwnGlints;
+
         /// <summary>The picture its surfaces are cut from.</summary>
         public VolumeSheet Sheet { get; internal set; } = VolumeSheet.White;
 
@@ -296,6 +336,9 @@ namespace Bloomlings.Client.UI.Design
         public int TriangleCount => Triangles;
 
         public int Parts => PieceCount;
+
+        /// <summary>What its arrays hold (bytes).</summary>
+        public long Bytes => (4L * (X.Length + Y.Length + Z.Length + Nx.Length + Ny.Length + Nz.Length + S.Length + T.Length + Color.Length + Tall.Length + Tri.Length + Fx.Length + Fy.Length + Fz.Length + Picture.Length + Weld.Length + EdgeA0.Length + EdgeB0.Length + EdgeA1.Length + EdgeB1.Length + EdgeT0.Length + EdgeT1.Length)) + Family.Length + Gloss.Length + Open.Length + (20L * Pieces.Length);
 
         /// <summary>A vertex's place in the item's frame (the tests').</summary>
         public (float X, float Y, float Z) Vertex(int i) => (X[i], Y[i], Z[i]);

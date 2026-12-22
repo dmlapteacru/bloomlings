@@ -128,6 +128,11 @@ for (int i = 0; i < args.Length; i++)
         // --slingshot-table <out.png>: every look of the laid table's things, and three trial tables packed with them (SlingshotFormsGallery)
         return SlingshotFormsGallery.Run(args[i + 1]);
     }
+    else if (args[i] == "--slingshot-breaks" && i + 1 < args.Length)
+    {
+        // --slingshot-breaks <out.png> [Kind:look[:shut],..]: how things break, eight moments each, at twice the game's size and at it (SlingshotFormsGallery)
+        return SlingshotFormsGallery.Breaks(args[i + 1], i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : null);
+    }
     else if (args[i] == "--slingshot-film" && i + 4 < args.Length)
     {
         // --slingshot-film <table 1-6, or a trial pack: stall, cans, bricks, jars> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)

@@ -1995,7 +1995,7 @@ namespace Bloomlings.Client.UI.Design
         private void Blob(float cx, float y, float cz, float rx, float rz, float left, float right, float front, float back, VolumeRole role, int order, int item, int part, Rgba color)
         {
             const int points = 24;
-            int texture = SlingshotPhysicsMatcaps.Blob(color.WithAlpha(1f));
+            int texture = SlingshotPhysicsMatcaps.Blob(Rgba.White);
             (float cu, float cv, _) = PhysicsView.Project(cx, y, cz);
             int first = _list.Point(cu, cv, 0.5f, 0.5f);
             for (int k = 0; k < points; k++)
@@ -2015,7 +2015,14 @@ namespace Bloomlings.Client.UI.Design
                 _list.Index(1 + ((k + 1) % points));
             }
 
-            _list.Add(new VolumeCommand(VolumeOp.Mesh, role, -1, order, item, part, first, points + 1, 0f, 0f, color, texture, indexFirst, points * 3));
+            // Its colour in its vertices over the one white blob: a table's shadows, one after another, go in one call.
+            uint tint = ((uint)color.A << 24) | ((uint)color.R << 16) | ((uint)color.G << 8) | color.B;
+            for (int k = 0; k <= points; k++)
+            {
+                _list.Tints[first + k] = tint;
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Mesh, role, -1, order, item, part, first, points + 1, 0f, 0f, Rgba.White, texture, indexFirst, points * 3, false, true));
         }
 
         private static readonly float[] BlobCos = Ring(24, true), BlobSin = Ring(24, false);

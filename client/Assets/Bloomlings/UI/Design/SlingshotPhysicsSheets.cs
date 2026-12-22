@@ -136,8 +136,18 @@ namespace Bloomlings.Client.UI.Design
             return Take(side * 3, side * 2);
         }
 
-        /// <summary>The sheet that holds every region taken so far.</summary>
-        public VolumeSheet Sheet(string name, Action<SheetPainter> paint) => new VolumeSheet(name, _width, (_y + _row + Gap + 3) / 4 * 4, paint);
+        /// <summary>The sheet that holds every region taken so far, and the glints of the materials named (<see cref="VolumeSheet.Glints"/>).</summary>
+        public VolumeSheet Sheet(string name, Action<SheetPainter> paint, params VolumeFamily[] glints)
+        {
+            var tiles = new (VolumeFamily, VolumeRegion, VolumeRegion)[glints.Length];
+            for (int i = 0; i < glints.Length; i++)
+            {
+                const int Tile = SlingshotPhysicsFormLight.SheetTile;
+                tiles[i] = (glints[i], Take(Tile, Tile), Take(Tile, Tile));
+            }
+
+            return new VolumeSheet(name, _width, (_y + _row + Gap + 3) / 4 * 4, paint, tiles);
+        }
     }
 
     /// <summary>One texel being painted: its colour so far (sRGB, 0–1) and alpha, where it is in its region and, on a ball, which way it faces.</summary>

@@ -6,8 +6,8 @@ using Bloomlings.Client.UI.Design;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The breaks of the laid table's things on Slingshot+'s page (<see cref="SlingshotFormsTable"/>: jars, bottles, cups, plates,
-    /// vases, apples, pots, honey pots): each break in sight is cut once into pieces of the thing as it was drawn
+    /// The breaks on Slingshot+'s page (<see cref="SlingshotFormsTable"/>: jars, bottles, cups, plates, vases, apples, pots, honey
+    /// pots; <see cref="SlingshotFormsYard"/>: crates, planks, birdhouses, kegs, bricks): each break in sight is cut once into pieces of the thing as it was drawn
     /// (<see cref="VolumeShards"/>, a jar's label and lid on them) and, for the breaks' time, set into the
     /// scene's drawing order where it stood (<see cref="VolumeRenderer.AddAnchor"/>), so pieces of a jar that held up a slab
     /// stay under it. The page keeps one, beside its renderer; the cuts are reused.
@@ -62,13 +62,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The design of a stage's piece with the id it gets as the stage is set: a jar's owner pictures, another thing's look and whether it stands open.</summary>
         public static int Design(in PhysicsPlacement piece, int id, IReadOnlyList<PhysicsPlacement> stage) =>
             piece.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(SlingshotPhysicsSkins.Theme, SlingshotFormsTable.Look(piece, stage), SlingshotPhysicsSkins.ThemeLid(id))
-            : SlingshotFormsTable.Draws(piece.Kind) ? SlingshotFormsTable.Design(piece, stage) : 0;
+            : SlingshotFormsTable.Design(piece, stage);
 
         private readonly Dictionary<int, int> _designs = new Dictionary<int, int>();
 
-        /// <summary>Whether a hit's break is drawn as pieces cut from the item (one of the table's things, broken in sight), not as the debris' shards.</summary>
+        /// <summary>Whether a hit's break is drawn as pieces cut from the item (what breaks, in sight), not as the debris' shards.</summary>
         public static bool Cuts(in PhysicsHit hit) =>
-            hit.Broke && SlingshotFormsTable.Draws(hit.Kind) && !SlingshotPhysicsLook.BehindTable(hit.X, hit.Y, hit.Z);
+            hit.Broke && !SlingshotPhysicsDebris.IsLanding(PhysicsItems.Of(hit.Kind).Break) && !SlingshotPhysicsLook.BehindTable(hit.X, hit.Y, hit.Z);
 
         /// <summary>
         /// The breaks of the game's shot still showing, each cut once (seeded by its item's id) and anchored in the renderer

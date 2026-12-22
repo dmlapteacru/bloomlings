@@ -26,6 +26,9 @@ namespace Bloomlings.Client.UI.Design
             VolumeFamily.Metal, VolumeFamily.Lacquer, VolumeFamily.Honey, VolumeFamily.Glaze, VolumeFamily.Shard,
         };
 
+        /// <summary>A glint tile's side on a form's own sheet (<see cref="VolumeSheet"/>): as much as a thing is wide on a phone.</summary>
+        public const int SheetTile = 96;
+
         private static readonly sbyte[] TileOf = Tiles();
         private static readonly float[][] Tables = Make();
         private static int s_glints = -1;
@@ -48,8 +51,8 @@ namespace Bloomlings.Client.UI.Design
             return tiles;
         }
 
-        /// <summary>Where a direction's glint is on the picture: a view normal (x right, y up).</summary>
-        internal static void ByNormal(VolumeFamily family, float nx, float ny, float nz, out float s, out float t)
+        /// <summary>Where a direction's glint is on its material's first tile (shares of it): a view normal (x right, y up).</summary>
+        internal static void ByNormal(float nx, float ny, float nz, out float u, out float v)
         {
             if (nz < 0f)
             {
@@ -61,15 +64,21 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            Place(TileOf[(int)family], 0.5f + (0.48f * nx), 0.5f - (0.48f * ny), out s, out t);
+            u = 0.5f + (0.48f * nx);
+            v = 0.5f - (0.48f * ny);
         }
 
-        /// <summary>Where a turned body's reflection is: how far round it from the viewer (−1 its lit side's silhouette, 1 the other) and how far up its side.</summary>
-        internal static void AlongSide(VolumeFamily family, float across, float up, out float s, out float t) =>
-            Place(TileOf[(int)family] + Glints_.Length, 0.5f + (0.48f * Math.Max(-1f, Math.Min(1f, across))), 0.98f - (0.96f * up), out s, out t);
-
-        private static void Place(int tile, float u, float v, out float s, out float t)
+        /// <summary>Where a turned body's reflection is on its material's second tile: how far round it from the viewer (−1 its lit side's silhouette, 1 the other) and how far up its side.</summary>
+        internal static void AlongSide(float across, float up, out float u, out float v)
         {
+            u = 0.5f + (0.48f * Math.Max(-1f, Math.Min(1f, across)));
+            v = 0.98f - (0.96f * up);
+        }
+
+        /// <summary>A place on a material's tile (its first, or its second: <paramref name="along"/>) on the shared picture of glints.</summary>
+        internal static void Place(VolumeFamily family, bool along, float u, float v, out float s, out float t)
+        {
+            int tile = TileOf[(int)family] + (along ? Glints_.Length : 0);
             s = ((tile % Across) + u) / Across;
             t = ((tile / Across) + v) / Down;
         }
@@ -187,15 +196,24 @@ namespace Bloomlings.Client.UI.Design
         private static byte[] GlintPixels(int w, int h)
         {
             var rgba = new byte[w * h * 4];
-            for (int y = 0; y < h; y++)
+            for (int tile = 0; tile < 2 * Glints_.Length; tile++)
             {
-                for (int x = 0; x < w; x++)
+                PaintTile(rgba, w, (tile % Across) * Tile, (tile / Across) * Tile, Tile, Glints_[tile % Glints_.Length], tile >= Glints_.Length);
+            }
+
+            return rgba;
+        }
+
+        /// <summary>One tile of glints (a material's by direction, or along a turned side) painted at (<paramref name="x0"/>, <paramref name="y0"/>) of a picture <paramref name="w"/> texels wide.</summary>
+        internal static void PaintTile(byte[] rgba, int w, int x0, int y0, int side, VolumeFamily family, bool along)
+        {
+            for (int y = 0; y < side; y++)
+            {
+                for (int x = 0; x < side; x++)
                 {
-                    int tile = ((y / Tile) * Across) + (x / Tile);
-                    VolumeFamily family = Glints_[tile % Glints_.Length];
-                    float u = (((x % Tile) + 0.5f) / Tile - 0.5f) / 0.48f, v = (((y % Tile) + 0.5f) / Tile - 0.5f) / 0.48f;
+                    float u = ((x + 0.5f) / side - 0.5f) / 0.48f, v = ((y + 0.5f) / side - 0.5f) / 0.48f;
                     float white, dark;
-                    if (tile < Glints_.Length)
+                    if (!along)
                     {
                         float nx = u, ny = -v, d = (nx * nx) + (ny * ny);
                         if (d > 1f)
@@ -216,7 +234,7 @@ namespace Bloomlings.Client.UI.Design
                     white = Math.Min(0.96f, Math.Max(0f, white));
                     dark = Math.Min(0.8f, Math.Max(0f, dark)) * (1f - white);
                     float a = white + dark, c = a > 1e-4f ? white / a : 1f;
-                    int at = ((y * w) + x) * 4;
+                    int at = (((y0 + y) * w) + x0 + x) * 4;
 
                     // The dark is a deep cool one (what tin and glass mirror of the ground).
                     rgba[at] = SlingshotPhysicsMatcaps.B8(c + ((1f - c) * 0.16f));
@@ -225,8 +243,6 @@ namespace Bloomlings.Client.UI.Design
                     rgba[at + 3] = SlingshotPhysicsMatcaps.B8(a);
                 }
             }
-
-            return rgba;
         }
 
         /// <summary>What a material mirrors at a view normal: white (the light, the sky) and dark (the ground).</summary>

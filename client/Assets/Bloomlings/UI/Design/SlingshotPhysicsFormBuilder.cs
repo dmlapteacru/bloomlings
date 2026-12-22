@@ -1732,6 +1732,7 @@ namespace Bloomlings.Client.UI.Design
             Weld(m);
             FindEdges(m);
             float reach = 0f;
+            bool own = true;
             for (int i = 0; i < m.Vertices; i++)
             {
                 reach = Math.Max(reach, (m.X[i] * m.X[i]) + (m.Y[i] * m.Y[i]) + (m.Z[i] * m.Z[i]));
@@ -1746,13 +1747,52 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 m.Glossy |= piece.Glossy;
+                for (int k = piece.First * 3; k < (piece.First + piece.Count) * 3 && piece.Glossy; k++)
+                {
+                    int v = m.Tri[k];
+                    own &= m.Gloss[v] == 0 || !SlingshotPhysicsFormLight.Glossy((VolumeFamily)m.Family[v]) || m.Sheet.Glints((VolumeFamily)m.Family[v]);
+                }
             }
 
             m.Reach = MathF.Sqrt(reach);
             Openness(m);
             EvenRings(m);
             Unfold(m);
+            m.OwnGlints = m.Glossy && own;
+            Trim(m);
             return m;
+        }
+
+        /// <summary>Gives back the room the arrays grew past what the form took: a hundred forms are kept for a page.</summary>
+        private static void Trim(VolumeModel m)
+        {
+            int v = m.Vertices, t = m.Triangles;
+            Array.Resize(ref m.X, v);
+            Array.Resize(ref m.Y, v);
+            Array.Resize(ref m.Z, v);
+            Array.Resize(ref m.Nx, v);
+            Array.Resize(ref m.Ny, v);
+            Array.Resize(ref m.Nz, v);
+            Array.Resize(ref m.S, v);
+            Array.Resize(ref m.T, v);
+            Array.Resize(ref m.Color, v);
+            Array.Resize(ref m.Family, v);
+            Array.Resize(ref m.Gloss, v);
+            Array.Resize(ref m.Open, v);
+            Array.Resize(ref m.Tall, v);
+            Array.Resize(ref m.Weld, v);
+            Array.Resize(ref m.Tri, t * 3);
+            Array.Resize(ref m.Fx, t);
+            Array.Resize(ref m.Fy, t);
+            Array.Resize(ref m.Fz, t);
+            Array.Resize(ref m.Picture, t);
+            Array.Resize(ref m.EdgeA0, m.Edges);
+            Array.Resize(ref m.EdgeB0, m.Edges);
+            Array.Resize(ref m.EdgeA1, m.Edges);
+            Array.Resize(ref m.EdgeB1, m.Edges);
+            Array.Resize(ref m.EdgeT0, m.Edges);
+            Array.Resize(ref m.EdgeT1, m.Edges);
+            Array.Resize(ref m.Pieces, m.PieceCount);
         }
 
         /// <summary>

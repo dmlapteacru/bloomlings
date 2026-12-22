@@ -86,7 +86,13 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static int Look(in PhysicsPlacement piece, IReadOnlyList<PhysicsPlacement> stage)
         {
+            // A list a tool changes is dressed again.
             int[] looks = s_worn.GetValue(stage, Dress);
+            if (looks.Length != stage.Count)
+            {
+                looks = Dress(stage);
+            }
+
             for (int i = 0; i < stage.Count; i++)
             {
                 PhysicsPlacement q = stage[i];
@@ -116,7 +122,7 @@ namespace Bloomlings.Playtest.Design
             {
                 int i = order[o];
                 PhysicsPlacement piece = stage[i];
-                int count = piece.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Fruits : Looks(piece.Kind);
+                int count = piece.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Fruits : Math.Max(Looks(piece.Kind), SlingshotFormsYard.Looks(piece.Kind));
                 for (int k = 0; k < count; k++)
                 {
                     cost[k] = 0.22f * VolumeModelBuilder.Rand(41 + (int)piece.Kind, (i * 8) + k + (stage.Count * 512));
@@ -131,7 +137,10 @@ namespace Bloomlings.Playtest.Design
                         // Nearness in pieces of its size; behind another counts less than beside or on it.
                         float x = 2f * (q.X - piece.X) / (q.Width + piece.Width), y = 2f * (q.Y - piece.Y) / (q.Height + piece.Height), z = 2f * (q.Z - piece.Z) / (q.Depth + piece.Depth);
                         float near = (x * x) + (y * y) + (2.5f * z * z);
-                        cost[looks[j]] += 0.06f + (1.6f / (0.4f + near));
+                        for (int k = 0; k < count; k++)
+                        {
+                            cost[k] += SlingshotFormsYard.Alike(piece.Kind, k, looks[j]) * (0.06f + (1.6f / (0.4f + near)));
+                        }
                     }
                 }
 
@@ -457,7 +466,7 @@ namespace Bloomlings.Playtest.Design
                 px.Light(-0.42f * Smooth(0.055f, 0.02f, MathF.Abs(px.T - 0.74f)));
                 px.Light(0.3f * Smooth(0.1f, 0.03f, MathF.Abs(px.T - 0.88f)));
             });
-        });
+        }, VolumeFamily.Glass, VolumeFamily.Honey, VolumeFamily.Porcelain, VolumeFamily.Lacquer);
 
         private static void Jar(VolumeModelBuilder m, in VolumeItem item)
         {
@@ -562,7 +571,7 @@ namespace Bloomlings.Playtest.Design
                     px.Light(id > 0.5f ? -0.45f * Smooth(0.3f, 0.14f, near) : 0f);
                 });
             }
-        });
+        }, VolumeFamily.Glass, VolumeFamily.Honey, VolumeFamily.Porcelain);
 
         private static void Bottle(VolumeModelBuilder m, int look, float turn)
         {
@@ -664,7 +673,7 @@ namespace Bloomlings.Playtest.Design
                 px.Mix(C.MedalGold, 0.55f * Smooth(0.8f, 0.98f, d));
                 px.Light(-0.16f * Smooth(0.8f, 0f, d));
             });
-        });
+        }, VolumeFamily.Porcelain, VolumeFamily.Honey);
 
         private static void Cup(VolumeModelBuilder m, int look, bool tea)
         {
@@ -752,7 +761,7 @@ namespace Bloomlings.Playtest.Design
                     Bloom(s, r, 0.5f, 0.5f, 0.1f, 0f, ink, C.StoneMoss);
                 }
             }
-        });
+        }, VolumeFamily.Porcelain);
 
         private static void Plate(VolumeModelBuilder m, int look)
         {
@@ -842,7 +851,7 @@ namespace Bloomlings.Playtest.Design
                     px.Light(0.2f * Smooth(0.3f, 0.9f, px.Dy));
                 });
             }
-        });
+        }, VolumeFamily.Porcelain, VolumeFamily.Satin);
 
         /// <summary>A glaze that ran: lighter where it is thin (its top and what stands out), deep where it pooled, a few pinholes.</summary>
         private static void Glazed(SheetPainter s, VolumeRegion r, Rgba glaze, Rgba deep, int seed) => s.Each(r, (ref Texel px) =>
@@ -936,7 +945,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             s.LeafBlade(AppleLeaf, C.GardenLeaf3, 5);
-        });
+        }, VolumeFamily.Fruit, VolumeFamily.Satin);
 
         private static void Apple(VolumeModelBuilder m, int look)
         {
@@ -1027,7 +1036,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             Crack(s, PotCrack, Terracotta, 5);
-        });
+        }, VolumeFamily.Glaze, VolumeFamily.Porcelain, VolumeFamily.Satin);
 
         /// <summary>
         /// A crack on a region of its own, clear but for the crack (laid over a body as a band): a walk down it as wide as the
@@ -1229,7 +1238,7 @@ namespace Bloomlings.Playtest.Design
             s.Stamp(HoneyLidTop, Flower, 0.5f, 0.5f, 0.17f, 0f, C.WoodDark, 0.018f);
             s.Stamp(HoneyLidTop, Round, 0.5f, 0.5f, 0.05f, 0f, C.WoodDark, 0.016f);
             s.Wood(HoneyLidSide, pine, 8, 0f);
-        });
+        }, VolumeFamily.Honey, VolumeFamily.Porcelain, VolumeFamily.Glaze);
 
         /// <summary>A bee on a cream round.</summary>
         private static void Bee(SheetPainter s, VolumeRegion r, float x, float y, float size)
@@ -1353,7 +1362,7 @@ namespace Bloomlings.Playtest.Design
                 float a = i * 2.4f, ro = 0.36f * MathF.Sqrt(i / 13f);
                 s.Stamp(WaterRose, Round, 0.5f + (ro * MathF.Cos(a)), 0.5f + (ro * MathF.Sin(a)), 0.011f, 0f, C.WoodDark.Darken(0.4f));
             }
-        });
+        }, VolumeFamily.Lacquer, VolumeFamily.Metal, VolumeFamily.Honey);
 
         private static void WateringCan(VolumeModelBuilder m, int look)
         {
@@ -1478,7 +1487,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             s.Tin(CanRim, C.MedalSilver.Lighten(0.2f), 8);
-        });
+        }, VolumeFamily.Metal, VolumeFamily.Porcelain);
 
         private static void Can(VolumeModelBuilder m, int look, float turn)
         {

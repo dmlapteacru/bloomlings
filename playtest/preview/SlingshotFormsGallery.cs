@@ -92,19 +92,36 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>Each kind that breaks at seven moments after it did, at twice the game's size.</summary>
-        private static void Breaks(string output)
+        private static void Breaks(string output) =>
+            Breaks(output, Kinds.Where(k => PhysicsItems.Of(k).Breakable).Select(k => (k, 0, true)).ToArray(), 294f);
+
+        /// <summary>
+        /// Breaks at eight moments (<c>--slingshot-breaks &lt;out.png&gt; [Kind:look[:shut],..]</c>; every look of what is made of wood and
+        /// brick, turned a little, when none is named), at twice the game's size and, in a file beside it, at the game's.
+        /// </summary>
+        public static int Breaks(string output, string? named)
         {
-            const float Cell = 294f, Wide = 1.75f * Cell, Tall = 1.9f * Cell;
-            float[] moments = { 0f, 0.04f, 0.09f, 0.16f, 0.24f, 0.34f, 0.46f };
-            PhysicsItemKind[] kinds = Kinds.Where(k => PhysicsItems.Of(k).Breakable).ToArray();
-            using var p = new SkiaPainter((int)(moments.Length * Wide), (int)(kinds.Length * Tall), new Insets(0, 0));
+            (PhysicsItemKind, int, bool)[] what = named != null
+                ? named.Split(',').Select(n => n.Split(':')).Select(n => (Enum.Parse<PhysicsItemKind>(n[0], true), n.Length > 1 ? int.Parse(n[1], System.Globalization.CultureInfo.InvariantCulture) : 0, n.Length < 3)).ToArray()
+                : new[] { (PhysicsItemKind.Crate, 0, true), (PhysicsItemKind.Crate, 1, true), (PhysicsItemKind.Crate, 2, false), (PhysicsItemKind.Crate, 7, false), (PhysicsItemKind.Keg, 0, true), (PhysicsItemKind.Birdhouse, 1, true), (PhysicsItemKind.Plank, 0, true), (PhysicsItemKind.Brick, 0, true) };
+            Breaks(output, what, 294f);
+            Breaks(Path.ChangeExtension(output, null) + "-game.png", what, 147f);
+            return 0;
+        }
+
+        private static void Breaks(string output, (PhysicsItemKind Kind, int Look, bool Open)[] what, float cell)
+        {
+            float[] moments = { 0f, 0.04f, 0.09f, 0.16f, 0.24f, 0.34f, 0.46f, 0.6f };
+            float tall = 1.9f * cell;
+            float Wide(int k) => (what[k].Kind == PhysicsItemKind.Plank ? 2.6f : 1.75f) * cell;
+            using var p = new SkiaPainter((int)(moments.Length * Enumerable.Range(0, what.Length).Max(Wide)), (int)(what.Length * tall), new Insets(0, 0));
             p.BeginFrame();
             p.FillRoundGradient(new Box(0f, 0f, p.Width, p.Height), 0f, C.LawnLight.Lighten(0.35f), C.LawnLight);
-            for (int k = 0; k < kinds.Length; k++)
+            for (int k = 0; k < what.Length; k++)
             {
-                PhysicsItemKind kind = kinds[k];
+                (PhysicsItemKind kind, int look, bool open) = what[k];
                 int damage = PhysicsItems.Of(kind).Hits - 1;
-                var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.2f), 0f, damage, damage, design: kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 3, false) : SlingshotFormsTable.DesignOf(0, true), id: 1);
+                var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.2f), kind == PhysicsItemKind.Plank ? 2.2f : 0f, damage, damage, design: kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 3, false) : SlingshotFormsTable.DesignOf(look, open), id: 1);
                 var shards = new VolumeShards(SlingshotPhysicsVolumeArt.Look);
                 shards.Cut(item, 11 + k);
                 var clock = System.Diagnostics.Stopwatch.StartNew();
@@ -112,8 +129,8 @@ namespace Bloomlings.Playtest.Preview
                 double cut = clock.Elapsed.TotalMilliseconds;
                 for (int i = 0; i < moments.Length; i++)
                 {
-                    float x = (i + 0.5f) * Wide, y = (k + 0.5f) * Tall;
-                    SlingshotPhysicsVolumeArt.Paint(p, shards.At(moments[i]), new VolumeViewport(x, y, Cell));
+                    float x = (i + 0.5f) * Wide(k), y = (k + 0.42f) * tall;
+                    SlingshotPhysicsVolumeArt.Paint(p, shards.At(moments[i]), new VolumeViewport(x, y, cell));
                 }
 
                 Console.WriteLine($"  {kind}: {shards.Count} pieces, cut in {cut:0.0} ms, {shards.At(0.1f).PointCount} points a frame");

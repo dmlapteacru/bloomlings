@@ -21,6 +21,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The <see cref="VolumeItem.Design"/> of the acorn among the things that are no item (<see cref="VolumeItem.NoKind"/>).</summary>
         public const int Acorn = 1;
 
+        /// <summary>And of what tumbles out of a broken thing (<see cref="VolumeThing"/>).</summary>
+        private const int AppleThing = 2, EggThing = 3, CarrotThing = 4, StrawThing = 5, HoopThing = 6, LowHoopThing = 7;
+
+        /// <summary>Added to a design for a break (<see cref="VolumeBreak.Bare"/>): the thing without what tumbles out of it.</summary>
+        private const int BareDesign = 1000;
+
         /// <summary>How many looks each kind comes in.</summary>
         public static int Looks(PhysicsItemKind kind) => kind switch
         {
@@ -39,19 +45,33 @@ namespace Bloomlings.Playtest.Design
             _ => 1,
         };
 
-        /// <summary>Which of its kind's looks a piece wears: by its id, scattered, so neighbours differ; the first for a piece with none.</summary>
+        /// <summary>
+        /// Which of its kind's looks a piece wears: its design's (<see cref="SlingshotFormsTable.Design(in PhysicsPlacement, IReadOnlyList{PhysicsPlacement})"/>:
+        /// chosen among its neighbours'), else by its id, scattered; the first for a piece with neither.
+        /// </summary>
         public static int Look(in VolumeItem item)
         {
-            int looks = Looks(item.Kind);
+            int looks = Looks(item.Kind), design = item.Design % BareDesign;
+            if (design > 0)
+            {
+                return ((design - 1) / 2) % looks;
+            }
+
             return item.Id < 0 ? 0 : Math.Min(looks - 1, (int)(VolumeModelBuilder.Rand(((int)item.Kind * 31) + 7, item.Id) * looks));
         }
+
+        /// <summary>Whether a crate stands open, what is in it showing: one with a design says so (a crate that carries something has a lid); one without does.</summary>
+        private static bool Open(in VolumeItem item) => item.Design % BareDesign is int design && (design == 0 || (design & 1) == 0);
+
+        /// <summary>How much two of a kind's looks are alike to the eye (1 the same): two crates of apples of another age are near enough.</summary>
+        public static float Alike(PhysicsItemKind kind, int a, int b) => a == b ? 1f : kind == PhysicsItemKind.Crate && Holds(a) == Holds(b) ? 0.7f : 0f;
 
         /// <summary>A form's key (<see cref="IVolumeForms.FormKey"/>), or −1 for a kind that is not the yard's.</summary>
         public static long Key(in VolumeItem item)
         {
             if (item.Kind == VolumeItem.NoKind)
             {
-                return item.Design == Acorn ? 1L << 40 : -1;
+                return item.Design >= Acorn && item.Design <= LowHoopThing ? ((long)item.Design + 1L) << 40 : -1;
             }
 
             if (Looks(item.Kind) < 2)
@@ -61,7 +81,96 @@ namespace Bloomlings.Playtest.Design
 
             long span = PhysicsVolumes.TakesSpan(item.Kind) ? (long)MathF.Round(PhysicsVolumes.Size(item.Kind, item.Span).Width * 200f) : 0;
             bool breaks = item.Damage > 0 && item.Kind is PhysicsItemKind.Crate or PhysicsItemKind.Plank or PhysicsItemKind.Birdhouse or PhysicsItemKind.Keg or PhysicsItemKind.Brick;
-            return (((long)item.Kind + 1L) << 32) | (span << 8) | ((long)Look(item) << 1) | (breaks && item.Damage > 0 ? 1L : 0L);
+            return (((long)item.Kind + 1L) << 32) | (span << 8) | (item.Design >= BareDesign ? 1L << 6 : 0L) | (item.Kind == PhysicsItemKind.Crate && !Open(item) ? 1L << 5 : 0L) | ((long)Look(item) << 1) | (breaks && item.Damage > 0 ? 1L : 0L);
+        }
+
+        /// <summary>Builds a piece's other forms ahead: its break's.</summary>
+        public static void Prepare(IVolumeLook look, in VolumeItem item)
+        {
+            VolumeBreak broken = Break(item);
+            if (broken.Bare > 0)
+            {
+                VolumeForms.Of(look, item.With(1, 1, 0f).Wearing(broken.Bare));
+            }
+
+            for (int i = 0; broken.Things != null && i < broken.Things.Count; i++)
+            {
+                VolumeForms.Of(look, new VolumeItem(VolumeItem.NoKind, 0f, 0f, 0f, PhysicsRotation.Identity, design: broken.Things[i].Design));
+            }
+        }
+
+        // ---- How they break ----
+
+        private static VolumeThing[] Fruits(params float[] at)
+        {
+            var things = new VolumeThing[at.Length / 4];
+            for (int i = 0; i < things.Length; i++)
+            {
+                things[i] = new VolumeThing(AppleThing, at[i * 4], at[(i * 4) + 1], at[(i * 4) + 2], PhysicsRotation.About(0.4f, 0.2f, 1f, at[(i * 4) + 3]));
+            }
+
+            return things;
+        }
+
+        private static readonly VolumeThing[] Apples = Fruits(-0.27f, 0.24f, -0.22f, 0.5f, 0f, 0.26f, -0.25f, -0.4f, 0.27f, 0.23f, -0.2f, 0.9f, -0.16f, -0.02f, -0.2f, -0.8f, 0.17f, -0.05f, -0.2f, 0.2f, 0.02f, -0.24f, -0.2f, 1.2f);
+
+        private static readonly VolumeThing[] Eggs =
+        {
+            new VolumeThing(StrawThing, -0.2f, 0.1f, -0.1f, PhysicsRotation.About(0f, 0f, 1f, 0.3f)), new VolumeThing(StrawThing, 0.2f, 0.02f, -0.1f, PhysicsRotation.About(0f, 0f, 1f, -0.5f)), new VolumeThing(StrawThing, 0f, -0.2f, -0.1f, PhysicsRotation.About(0f, 0f, 1f, 1.4f)),
+            new VolumeThing(EggThing, -0.16f, 0.3f, -0.17f, PhysicsRotation.About(0f, 0f, 1f, 0.4f)), new VolumeThing(EggThing, 0.12f, 0.31f, -0.2f, PhysicsRotation.About(0f, 0f, 1f, -0.5f)), new VolumeThing(EggThing, 0.03f, 0.1f, -0.2f, PhysicsRotation.About(0f, 0f, 1f, 1f)),
+        };
+
+        private static readonly VolumeThing[] Carrots =
+        {
+            new VolumeThing(CarrotThing, -0.06f, 0.26f, -0.2f, PhysicsRotation.About(0f, 0f, 1f, 0.12f)), new VolumeThing(CarrotThing, 0.08f, 0.1f, -0.2f, PhysicsRotation.About(0f, 0f, 1f, 2.9f)),
+            new VolumeThing(CarrotThing, -0.04f, -0.06f, -0.2f, PhysicsRotation.About(0f, 0f, 1f, -0.3f)), new VolumeThing(CarrotThing, 0.05f, -0.22f, -0.2f, PhysicsRotation.About(0f, 0f, 1f, 3.4f)),
+        };
+
+        // A keg's three hoops as they hang when it is struck (the fourth has sprung off): the outer two are a little narrower.
+        private static readonly VolumeThing[] Hoops =
+        {
+            new VolumeThing(LowHoopThing, 0f, -0.42f, 0f, PhysicsRotation.Identity, 1f, true), new VolumeThing(HoopThing, 0f, -0.215f, 0f, PhysicsRotation.Identity, 1f, true), new VolumeThing(LowHoopThing, 0f, 0.42f, 0f, PhysicsRotation.Identity, 1f, true),
+        };
+
+        /// <summary>How each splits (made after the sheets their insides are cut from).</summary>
+        private static class Grains
+        {
+            public static readonly VolumeGrain Slats = new VolumeGrain(false, new[] { -0.185f, 0.145f, 0.45f }, 0.5f, 0.065f, CrateSheet, CrateBoard, Shade(0.96f), around: true);
+            public static readonly VolumeGrain Shut = new VolumeGrain(false, new[] { -0.33f, -0.02f, 0.29f, 0.45f }, 0.5f, 0.065f, CrateSheet, CrateBoard, Shade(0.96f), around: true);
+            public static readonly VolumeGrain[] Planks = Array.ConvertAll(new[] { 0, 1, 2 }, k => new VolumeGrain(false, new[] { 0.21f }, 0.62f, 0.12f, PlankSheet, PlankTop[k == 2 ? 0 : k], Shade(0.94f)));
+            public static readonly VolumeGrain House = new VolumeGrain(true, new[] { -0.13f, 0.13f }, 0.4f, 0.07f, HouseSheet, HouseBoard, SlingshotPhysicsMatcaps.Tone(Fresh, 0.92f, 0.08f), cap: (1.12f / 2f) - (1.12f * PhysicsVolumes.RoofShare));
+            public static readonly VolumeGrain Keg = new VolumeGrain(true, Array.ConvertAll(new[] { -60f, -36f, -12f, 12f, 36f, 60f }, a => 0.5f * PhysicsVolumes.Size(PhysicsItemKind.Keg).Width * MathF.Sin(a * Pi / 180f)), 0.62f, 0.09f, KegSheet, KegInside, Rgba.White, round: true, cap: 0.44f);
+        }
+
+        /// <summary>What each is inside when it breaks for good: pale splintered wood along its boards and what was in it, or a brick's red halves and crumbs.</summary>
+        public static VolumeBreak Break(in VolumeItem item)
+        {
+            if (item.Kind == VolumeItem.NoKind)
+            {
+                return default;
+            }
+
+            int look = Look(item), bare = BareDesign + SlingshotFormsTable.DesignOf(look, Open(item));
+            Rgba dust = C.WoodLight.Mix(C.WoodMid, 0.4f);
+            switch (item.Kind)
+            {
+                case PhysicsItemKind.Crate:
+                    return new VolumeBreak(Fresh, 0.055f, dust, 10, wet: false, bare: bare, grain: Holds(look) == 3 ? Grains.Shut : Grains.Slats, things: Holds(look) switch { 1 => Eggs, 2 => Carrots, _ => Apples });
+                case PhysicsItemKind.Plank:
+                    return new VolumeBreak(Fresh, 0.07f, dust, 14, wet: false, grain: Grains.Planks[look % PlankLooks]);
+                case PhysicsItemKind.Birdhouse:
+                    return new VolumeBreak(Fresh, 0.05f, dust, 10, wet: false, grain: Grains.House);
+                case PhysicsItemKind.Keg:
+                    return new VolumeBreak(Fresh, 0.045f, Juice, 18, bare: bare, grain: Grains.Keg, things: Hoops);
+                case PhysicsItemKind.Brick:
+                {
+                    Rgba red = SlingshotPhysicsMatcaps.Tone(BrickRed, 1.18f, -0.1f, 6f);
+                    return new VolumeBreak(red, 0.11f, SlingshotPhysicsMatcaps.Tone(red, 0.95f), 26, wet: false, seeds: 5);
+                }
+
+                default:
+                    return default;
+            }
         }
 
         /// <summary>Builds a form (<see cref="IVolumeForms.Form"/>): once a key.</summary>
@@ -69,17 +178,17 @@ namespace Bloomlings.Playtest.Design
         {
             if (item.Kind == VolumeItem.NoKind)
             {
-                AcornForm(m);
+                Thing(m, item.Design);
                 return;
             }
 
             int look = Look(item);
-            bool cracked = item.Damage > 0;
+            bool cracked = item.Damage > 0, bare = item.Design >= BareDesign;
             (float w, float h, float d) = PhysicsVolumes.Size(item.Kind, item.Span);
             switch (item.Kind)
             {
                 case PhysicsItemKind.Crate:
-                    Crate(m, look, cracked);
+                    Crate(m, look, cracked, Open(item), bare);
                     break;
                 case PhysicsItemKind.Plank:
                     Plank(m, w, h, d, look, cracked);
@@ -88,7 +197,7 @@ namespace Bloomlings.Playtest.Design
                     Birdhouse(m, look, cracked);
                     break;
                 case PhysicsItemKind.Keg:
-                    Keg(m, look, cracked);
+                    Keg(m, look, cracked, bare);
                     break;
                 case PhysicsItemKind.Ball:
                     Ball(m, w / 2f, look);
@@ -113,6 +222,54 @@ namespace Bloomlings.Playtest.Design
                     break;
                 case PhysicsItemKind.Brick:
                     Brick(m, w, h, d, look, cracked);
+                    break;
+            }
+        }
+
+        /// <summary>A thing that is no item: the acorn, or what tumbles out of a crate or off a keg.</summary>
+        private static void Thing(VolumeModelBuilder m, int design)
+        {
+            switch (design)
+            {
+                case AppleThing:
+                    m.Sheet(CrateSheet);
+                    Fruit(m, 0.158f, VolumePaint.Of(VolumeFamily.Fruit, CrateApple), 4);
+                    break;
+                case EggThing:
+                    m.Sheet(CrateSheet);
+                    m.Ball(0.1f, 0.118f, 0.1f, VolumePaint.Of(VolumeFamily.Satin, CrateEgg, 0.6f), null, 4);
+                    break;
+                case CarrotThing:
+                    m.Sheet(CrateSheet);
+                    Carrot(m, 2);
+                    break;
+                case StrawThing:
+                {
+                    // A handful of stalks lying across one another.
+                    m.Sheet(CrateSheet);
+                    for (int i = 0; i < 7; i++)
+                    {
+                        float a = 1.1f * (Rand(5, i) - 0.5f), c = MathF.Cos(a) * (0.13f + (0.08f * Rand(9, i))), s = MathF.Sin(a) * 0.17f, y = 0.09f * (Rand(6, i) - 0.5f);
+                        var stalk = new VolumePaint(VolumeFamily.Matte, SlingshotPhysicsMatcaps.Tone(C.MedalGold.Mix(C.WoodMid, 0.45f), 0.9f + (0.2f * Rand(7, i))));
+                        m.Tube(new[] { -c, -s + y, 0.01f * i, 0.02f, (0.12f * (Rand(8, i) - 0.5f)) + y, 0.01f * i, c, s + y, 0.01f * i }, 0.012f, 0.009f, stalk, -1f, 4, 2, LoftEnd.Flat, LoftEnd.Flat);
+                    }
+
+                    break;
+                }
+
+                case HoopThing:
+                case LowHoopThing:
+                {
+                    m.Sheet(KegSheet);
+                    float r = (0.5f * PhysicsVolumes.Size(PhysicsItemKind.Keg).Width * (design == HoopThing ? 0.995f : 0.88f)) - 0.002f;
+                    VolumePaint hoop = VolumePaint.Of(VolumeFamily.Metal, KegHoop, 0.5f);
+                    var inside = new VolumePaint(VolumeFamily.Metal, C.TileStoneEdge.Darken(0.35f), default, 0.2f);
+                    m.Lathe(new VolumeProfile().Paint(hoop).To(r, -0.036f).To(r, 0.036f).To(r - 0.014f, 0.036f).Paint(inside).To(r - 0.014f, -0.036f).To(r, -0.036f), 26);
+                    break;
+                }
+
+                default:
+                    AcornForm(m);
                     break;
             }
         }
@@ -287,7 +444,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             s.LeafBlade(CrateTip, C.Foliage.Mix(C.IvyLeaf, 0.3f), 3);
-        });
+        }, VolumeFamily.Fruit, VolumeFamily.Satin);
 
         /// <summary>A heap of round things seen through a crate's gaps: each a little ball in the shade, dark between them.</summary>
         private static void Heap(SheetPainter s, VolumeRegion r, Rgba color, Rgba dark, int seed) => s.Each(r, (ref Texel px) =>
@@ -325,12 +482,15 @@ namespace Bloomlings.Playtest.Design
             });
         }
 
-        private static void Crate(VolumeModelBuilder m, int look, bool cracked)
+        /// <summary>What a look's crate holds: 0 apples (three in eight), 1 eggs in straw (two), 2 carrots, 3 nobody sees (two nailed shut).</summary>
+        private static int Holds(int look) => look switch { 0 or 3 or 6 => 0, 1 or 5 => 1, 2 => 2, _ => 3 };
+
+        /// <summary>A crate; one that carries something (not <paramref name="open"/>) has three boards for a lid; <paramref name="bare"/>, as it breaks, nothing in it.</summary>
+        private static void Crate(VolumeModelBuilder m, int look, bool cracked, bool open, bool bare)
         {
             const float W = 1.04f, H = 0.96f, D = 1f, T = 0.055f, Post = 0.11f, High = 0.26f, Top = 0.44f, Bottom = -H / 2f;
 
-            // Three in eight apples, two eggs in straw, one carrots, two nailed shut.
-            int holds = look switch { 0 or 3 or 6 => 0, 1 or 5 => 1, 2 => 2, _ => 3 };
+            int holds = Holds(look);
             m.Sheet(CrateSheet);
             VolumePaint Of(VolumeRegion r, Rgba tone) => VolumePaint.Of(VolumeFamily.Wood, r).With(tone);
 
@@ -416,18 +576,23 @@ namespace Bloomlings.Playtest.Design
                     Board(at, Top - (F / 2f), 0f, In, F, deep, Side(look + 1), 0.95f);
                 }
 
+                Lid();
+                return;
+            }
+
+            // Three boards across its top.
+            void Lid()
+            {
                 for (int i = 0; i < 3; i++)
                 {
                     Board(0f, (Top + (H / 2f)) / 2f, (i - 1) * (D / 3f), W, (H / 2f) - Top - 0.002f, (D / 3f) - 0.012f, Front(look + i), 1.02f);
                 }
-
-                return;
             }
 
             // The corner posts, a little taller than the slats (the next crate stands on them), then the slats with gaps between.
             for (int i = 0; i < 4; i++)
             {
-                Board(((i & 1) == 0 ? -1f : 1f) * ((W / 2f) - T - (Post / 2f)), 0f, ((i & 2) == 0 ? -1f : 1f) * ((D / 2f) - T - (Post / 2f)), Post, H - 0.002f, Post, CrateBoard, 0.94f, 0f, true);
+                Board(((i & 1) == 0 ? -1f : 1f) * ((W / 2f) - T - (Post / 2f)), open ? 0f : (Top + Bottom) / 2f, ((i & 2) == 0 ? -1f : 1f) * ((D / 2f) - T - (Post / 2f)), Post, open ? H - 0.002f : Top - Bottom, Post, CrateBoard, 0.94f, 0f, true);
             }
 
             VolumeRegion within = holds == 0 ? CrateApples : holds == 1 ? CrateStraw : CrateCarrots;
@@ -436,8 +601,12 @@ namespace Bloomlings.Playtest.Design
             m.Pop();
             float inner = W - (2f * T) - 0.03f, deepIn = D - (2f * T) - 0.03f;
             var stuff = VolumePaint.Of(VolumeFamily.Matte, within);
-            m.Push().At(0f, (Bottom + 0.046f + Full) / 2f, 0f).Slat(inner, Full - Bottom - 0.046f, deepIn, 0.01f, stuff, stuff, 3, 0.9f);
-            m.Pop();
+            if (!bare)
+            {
+                m.Push().At(0f, (Bottom + 0.046f + Full) / 2f, 0f).Slat(inner, Full - Bottom - 0.046f, deepIn, 0.01f, stuff, stuff, 3, 0.9f);
+                m.Pop();
+            }
+
             for (int r = 0; r < 3; r++)
             {
                 float y = Bottom + (High / 2f) + (r * ((Top - Bottom - High) / 2f));
@@ -456,6 +625,16 @@ namespace Bloomlings.Playtest.Design
 
                 Board(-x, y, 0f, T, High, D - (2f * T) - 0.004f, Side(look + r), 0.95f);
                 Board(x, y, 0f, T, High, D - (2f * T) - 0.004f, Side(look + r + 1), 0.95f);
+            }
+
+            if (!open)
+            {
+                Lid();
+            }
+
+            if (bare || !open)
+            {
+                return;
             }
 
             if (holds == 0)
@@ -492,20 +671,24 @@ namespace Bloomlings.Playtest.Design
             else
             {
                 // Carrots side by side, their greens at one end and the other.
-                var skin = VolumePaint.Of(VolumeFamily.Matte, CrateCarrot);
                 for (int i = 0; i < 4; i++)
                 {
                     // Four of them, their greens fewer once the crate is broken.
                     float side = (i & 1) == 0 ? 1f : -1f, z = -0.3f + (i * 0.2f), y = 0.275f + (0.02f * (i & 1));
                     m.Push().At(0f, y, z).Turn(0f, 1f, 0f, (side < 0f ? Pi : 0f) + (0.09f * (i - 1.5f)));
-                    m.Tube(new[] { -0.41f, -0.045f, 0f, -0.1f, -0.01f, 0f, 0.2f, 0f, 0f }, 0.02f, 0.1f, skin, 0.074f, 8, 2, LoftEnd.Round, LoftEnd.Round);
-                    for (int k = 0; k < (cracked ? 1 : 2); k++)
-                    {
-                        m.Leaf(0.27f, 0.01f, 0f, 1f, 0.5f - (0.35f * k), 0.35f - (0.7f * k), -0.4f, 1f, 0f, 0.17f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, CrateTip), 0.05f);
-                    }
-
+                    Carrot(m, cracked ? 1 : 2);
                     m.Pop();
                 }
+            }
+        }
+
+        /// <summary>A carrot lying along x, its greens at the right.</summary>
+        private static void Carrot(VolumeModelBuilder m, int greens)
+        {
+            m.Tube(new[] { -0.41f, -0.045f, 0f, -0.1f, -0.01f, 0f, 0.2f, 0f, 0f }, 0.02f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, CrateCarrot), 0.074f, 8, 2, LoftEnd.Round, LoftEnd.Round);
+            for (int k = 0; k < greens; k++)
+            {
+                m.Leaf(0.27f, 0.01f, 0f, 1f, 0.5f - (0.35f * k), 0.35f - (0.7f * k), -0.4f, 1f, 0f, 0.17f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, CrateTip), 0.05f);
             }
         }
 
@@ -704,7 +887,7 @@ namespace Bloomlings.Playtest.Design
                 px.Mix(C.InkBrown, Smooth(0.17f, 0.13f, eye));
                 px.Mix(Rgba.White, Smooth(0.07f, 0.04f, MathF.Sqrt(Sq(ex + (px.Dx < 0f ? -0.05f : 0.05f)) + Sq(ey - 0.05f))) * (px.Dy > 0f ? 1f : 0f));
             });
-        });
+        }, VolumeFamily.Satin);
 
         /// <summary>A sawn board (<see cref="SheetPainter.Wood"/>), as bright as its colour: its rings and pores take a sixth of its light, given back here (the fair's own wood behind it glows).</summary>
         private static void Wood(SheetPainter s, VolumeRegion r, Rgba color, int seed, float knots = 1f, float contrast = 1f, float worn = 1f)
@@ -813,7 +996,10 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Its hoops, from its foot up: each one's lower and upper edge.</summary>
         private static readonly (float Low, float High)[] KegHoops = { (-0.455f, -0.385f), (-0.25f, -0.18f), (0.18f, 0.25f), (0.385f, 0.455f) };
         private static readonly SheetLayout KegL = new SheetLayout(512);
-        private static readonly VolumeRegion KegSide = KegL.Take(495, 184), KegBroken = KegL.Take(495, 184), KegHead = KegL.Take(130, 130), KegHoop = KegL.Take(300, 16), KegChime = KegL.Take(300, 16);
+        private static readonly VolumeRegion KegSide = KegL.Take(495, 184), KegBroken = KegL.Take(495, 184), KegHead = KegL.Take(130, 130), KegHoop = KegL.Take(300, 16), KegChime = KegL.Take(300, 16), KegInside = KegL.Take(170, 60);
+
+        /// <summary>What was in a keg.</summary>
+        private static readonly Rgba Juice = C.BadgeHard.Mix(C.LotusLine, 0.55f);
 
         private static readonly VolumeSheet KegSheet = KegL.Sheet("yard/keg", s =>
         {
@@ -854,7 +1040,7 @@ namespace Bloomlings.Playtest.Design
 
             // Stove in on each side of it: three staves broken through, dark behind them with the far staves faint
             // in it, the wood's pale thickness along its lower and its right edges; what was in it runs out over the hoop.
-            Rgba juice = C.BadgeHard.Mix(C.LotusLine, 0.55f), inner = C.WoodDarkLine.Mix(C.WoodDark, 0.4f);
+            Rgba juice = Juice, inner = C.WoodDarkLine.Mix(C.WoodDark, 0.4f);
             s.Each(KegBroken, (ref Texel px) =>
             {
                 float at = px.S * Staves, near = 99f;
@@ -907,6 +1093,9 @@ namespace Bloomlings.Playtest.Design
                 }
             });
 
+            // A stave from within, darker with what stood against it.
+            Wood(s, KegInside, SlingshotPhysicsMatcaps.Tone(Oak, 0.86f, 0.04f), 9, 0.4f, 1.1f, 0f);
+
             // The head: boards across, an acorn burnt into them.
             Wood(s, KegHead, Oak.Lighten(0.12f), 8, 0.5f, 1.1f, 0f);
             foreach (float y in new[] { 0.2f, 0.4f, 0.6f, 0.8f })
@@ -934,9 +1123,9 @@ namespace Bloomlings.Playtest.Design
             {
                 s.EndGrain(KegChime.Part(i / (float)Staves, 0f, (i + 1f) / Staves, 1f), Oak.Lighten(0.08f), 50 + i);
             }
-        });
+        }, VolumeFamily.Metal);
 
-        private static void Keg(VolumeModelBuilder m, int look, bool cracked)
+        private static void Keg(VolumeModelBuilder m, int look, bool cracked, bool bare)
         {
             m.Sheet(KegSheet);
             (float w, float h, _) = PhysicsVolumes.Size(PhysicsItemKind.Keg);
@@ -962,15 +1151,15 @@ namespace Bloomlings.Playtest.Design
             float from = -half;
             for (int i = 0; i <= hoops.Length; i++)
             {
-                if (cracked && i == 2)
+                if ((cracked && i == 2) || (bare && i < hoops.Length))
                 {
-                    // This hoop has sprung.
+                    // This hoop has sprung (all of them as it breaks).
                     continue;
                 }
 
                 float to = i < hoops.Length ? hoops[i].Low : half;
                 p.Paint(VolumePaint.Of(VolumeFamily.Wood, side.Part(0f, 0.5f - (to / h), 1f, 0.5f - (from / h))).With(tone));
-                int steps = to - from > 0.3f ? 4 : to - from > 0.15f ? 1 : 0;
+                int steps = to - from > 0.6f ? 9 : to - from > 0.3f ? 4 : to - from > 0.15f ? 1 : 0;
                 for (int k = 1; k <= steps; k++)
                 {
                     float y = from + ((to - from) * k / (steps + 1f));
@@ -1051,7 +1240,7 @@ namespace Bloomlings.Playtest.Design
                     px.Mix(C.WoodLight, 0.4f * scuff);
                 });
             }
-        });
+        }, VolumeFamily.Lacquer);
 
         /// <summary>How much of a star of so big a radius covers a point (y up).</summary>
         private static float StarAt(float x, float y, float r)
@@ -1168,7 +1357,7 @@ namespace Bloomlings.Playtest.Design
             s.Rubber(BootTread, gum, 7);
             s.Each(BootTread, (ref Texel px) => px.Light(-0.45f * Smooth(0.2f, 0.8f, MathF.Sin((px.X + (0.5f * MathF.Abs(px.Y))) * 70f))));
             s.Cloth(BootLining, C.CreamFace, C.WoodMid, 5, 12f);
-        });
+        }, VolumeFamily.Satin);
 
         /// <summary>The boot's level outline at a height: how far back and forward it reaches, its half width, how square it is, and how much it is a foot (1) or a shaft (0).</summary>
         private static readonly (float Y, float Back, float Front, float Half, float Square, float Foot)[] BootRings =
@@ -1673,13 +1862,14 @@ namespace Bloomlings.Playtest.Design
 
         // ================= A brick =================
 
+        private static readonly Rgba BrickRed = C.BadgeHard.Mix(C.WoodDark, 0.12f).Mix(C.ButtonOrange, 0.34f).Lighten(0.08f);
         private static readonly SheetLayout BrickL = new SheetLayout(512);
         private static readonly VolumeRegion[] BrickLong = Take(BrickL, 3, 176, 64), BrickEnd = Take(BrickL, 2, 88, 64);
         private static readonly VolumeRegion BrickTop = BrickL.Take(176, 88), BrickStamp = BrickL.Take(176, 88), BrickCore = BrickL.Take(88, 64), BrickTorn = BrickL.Take(176, 64), BrickTornTop = BrickL.Take(176, 88);
 
         private static readonly VolumeSheet BrickSheet = BrickL.Sheet("yard/brick", s =>
         {
-            Rgba red = C.BadgeHard.Mix(C.WoodDark, 0.12f).Mix(C.ButtonOrange, 0.34f).Lighten(0.08f);
+            Rgba red = BrickRed;
             for (int i = 0; i < 3; i++)
             {
                 s.Brick(BrickLong[i], red, 3 + (i * 4));
@@ -1785,7 +1975,7 @@ namespace Bloomlings.Playtest.Design
                 px.Light(0.08f * Noise.Fbm(px.X * 40f, px.Y * 40f, 1f, 6, 2));
             });
             s.Fill(AcornUnder, C.WoodDark.Mix(C.WoodDarkLine, 0.4f));
-        });
+        }, VolumeFamily.Glaze);
 
         /// <summary>The acorn, one cell across, its middle its frame's: a glossy nut with a tip, its cap of scales, a bent stalk.</summary>
         private static void AcornForm(VolumeModelBuilder m)

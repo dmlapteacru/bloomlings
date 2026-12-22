@@ -29,7 +29,7 @@ namespace Bloomlings.Client.UI.Design
         public int[] Seen = Array.Empty<int>();
         public int SeenCount;
 
-        // The page's vertices: place, picture coordinates, colour, the model's vertex and the alpha's share.
+        // The page's vertices: place, picture coordinates, colour, the model's vertex (~ of it: its glint) and the alpha's share.
         public float[] Points = new float[1024], Texels = new float[1024];
         public uint[] Tints = new uint[512];
         public int[] Source = new int[512];
@@ -155,10 +155,10 @@ namespace Bloomlings.Client.UI.Design
                 _outT = new float[size];
             }
 
-            if (_map.Length < n * 3)
+            if (_map.Length < n * 5)
             {
-                _map = new int[n * 4];
-                _mapStamp = new int[n * 4];
+                _map = new int[n * 6];
+                _mapStamp = new int[n * 6];
                 _stamp = 0;
             }
 
@@ -515,8 +515,7 @@ namespace Bloomlings.Client.UI.Design
                 if (Bares(_order[k], m.PieceCount))
                 {
                     // It stands before a glossy piece: that one's glints first.
-                    Glints(e, m);
-                    mesh = -1;
+                    mesh = Glints(e, m, mesh, ref picture);
                 }
 
                 bool back = (piece.Ax * tx) + (piece.Ay * ty) + (piece.Az * tz) < 0f;
@@ -562,7 +561,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             Close(e, mesh);
-            Glints(e, m);
+            Glints(e, m, mesh, ref picture);
         }
 
         /// <summary>Whether a piece about to be drawn stands before a glossy one whose glints are not laid yet.</summary>
@@ -730,15 +729,28 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The glossy pieces that wait for them again, over the glints' picture.</summary>
-        private void Glints(VolumeFormEntry e, VolumeModel m)
+        /// <summary>
+        /// The glossy pieces that wait for them again, over the glints' picture: the sheet's own (<see cref="VolumeSheet.Glints"/>:
+        /// the mesh goes on, one call for the whole form) or the shared one. The mesh the surfaces go on in, or −1 for a new one.
+        /// </summary>
+        private int Glints(VolumeFormEntry e, VolumeModel m, int mesh, ref int picture)
         {
             if (_bareCount == 0)
             {
-                return;
+                return mesh;
             }
 
-            int mesh = Begin(e, SlingshotPhysicsFormLight.Glints, true);
+            bool own = m.OwnGlints;
+            if (!own)
+            {
+                mesh = Begin(e, SlingshotPhysicsFormLight.Glints, true);
+            }
+            else if (mesh < 0 || e.Meshes[mesh].Texture != m.Sheet.Texture)
+            {
+                mesh = Begin(e, m.Sheet.Texture, false);
+                picture = -1;
+            }
+
             for (int k = 0; k < _bareCount; k++)
             {
                 VolumeModel.Piece piece = m.Pieces[_bare[k]];
@@ -790,10 +802,17 @@ namespace Bloomlings.Client.UI.Design
 
             _bareCount = 0;
             Close(e, mesh);
+            if (own)
+            {
+                return mesh;
+            }
+
             if (e.Meshes[mesh].IndexCount == 0)
             {
                 e.MeshCount--;
             }
+
+            return -1;
         }
 
         /// <summary>A triangle's glints: by direction (<paramref name="way"/> 0, or 2 where they share the place with those along the side) or along its side (1), at a share.</summary>
@@ -808,7 +827,7 @@ namespace Bloomlings.Client.UI.Design
 
         private int Glint(VolumeFormEntry e, VolumeModel m, int mesh, int v, int way, float share, float eu, float ev)
         {
-            int key = v + (way * m.Vertices);
+            int key = v + ((2 + way) * m.Vertices);
             if (_mapStamp[key] == _stamp)
             {
                 return _map[key];
@@ -818,18 +837,27 @@ namespace Bloomlings.Client.UI.Design
             var family = (VolumeFamily)m.Family[v];
             if (way == 1)
             {
-                SlingshotPhysicsFormLight.AlongSide(family, -((_nx[v] * eu) + (_ny[v] * ev)), m.Tall[v], out s, out t);
+                SlingshotPhysicsFormLight.AlongSide(-((_nx[v] * eu) + (_ny[v] * ev)), m.Tall[v], out s, out t);
             }
             else
             {
-                SlingshotPhysicsFormLight.ByNormal(family, _nx[v], _ny[v], _nz[v], out s, out t);
+                SlingshotPhysicsFormLight.ByNormal(_nx[v], _ny[v], _nz[v], out s, out t);
+            }
+
+            if (m.OwnGlints)
+            {
+                m.Sheet.Place(family, way == 1, s, t, out s, out t);
+            }
+            else
+            {
+                SlingshotPhysicsFormLight.Place(family, way == 1, s, t, out s, out t);
             }
 
             // A flat face has one direction, a straight side one place across: a hair of the page's keeps its triangles from having no size on the picture.
             s += 2e-5f * _u[v];
             t += 2e-5f * _v[v];
             float open = m.Open[v] / 255f;
-            return Add(e, mesh, key, v, _u[v], _v[v], s, t, (byte)(m.Gloss[v] * share * (0.25f + (0.75f * open))));
+            return Add(e, mesh, key, ~v, _u[v], _v[v], s, t, (byte)(m.Gloss[v] * share * (0.25f + (0.75f * open))));
         }
 
         // ---- The outline ----
@@ -903,8 +931,8 @@ namespace Bloomlings.Client.UI.Design
                 for (int i = mesh.First; i < mesh.First + mesh.Count; i++)
                 {
                     int v = e.Source[i];
-                    float keep = e.Keep[v];
-                    if (mesh.Glint)
+                    float keep = e.Keep[v < 0 ? ~v : v];
+                    if (v < 0)
                     {
                         e.Tints[i] = ((uint)(e.Alpha[i] * (0.3f + (0.7f * keep))) << 24) | 0xFFFFFFu;
                         continue;

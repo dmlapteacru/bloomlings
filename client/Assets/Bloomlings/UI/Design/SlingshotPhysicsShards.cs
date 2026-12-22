@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Bloomlings.Client.Meta.MiniGames;
 using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
@@ -10,8 +11,11 @@ namespace Bloomlings.Client.UI.Design
     /// </summary>
     public readonly struct VolumeBreak
     {
-        public VolumeBreak(Rgba core, float thick, Rgba spill = default, int drops = 0, bool wet = true, Rgba pip = default, int bare = 0, int loose = 0)
+        public VolumeBreak(Rgba core, float thick, Rgba spill = default, int drops = 0, bool wet = true, Rgba pip = default, int bare = 0, int loose = 0, VolumeGrain? grain = null, IReadOnlyList<VolumeThing>? things = null, int seeds = 0)
         {
+            Grain = grain;
+            Things = things;
+            Seeds = seeds;
             Bare = bare;
             Loose = loose;
             Core = core;
@@ -44,6 +48,96 @@ namespace Bloomlings.Client.UI.Design
         public int Bare { get; }
 
         public int Loose { get; }
+
+        /// <summary>How it splits when it is made of boards or staves (null: into shards).</summary>
+        public VolumeGrain? Grain { get; }
+
+        /// <summary>What tumbles out of it, each thing whole: a crate's apples, a keg's hoops.</summary>
+        public IReadOnlyList<VolumeThing>? Things { get; }
+
+        /// <summary>How many shards it breaks into (0: nine to twelve).</summary>
+        public int Seeds { get; }
+    }
+
+    /// <summary>
+    /// A thing that falls out of a broken one, whole: the look's form of a thing that is no item
+    /// (<see cref="VolumeItem.NoKind"/>, its <see cref="VolumeItem.Design"/>), its place and its turn in the broken thing's frame, its size
+    /// (<see cref="VolumeRenderer.AddForm"/>), and whether it was round the outside (a hoop: it shows over the pieces from the
+    /// first moment; what was inside comes out from behind them).
+    /// </summary>
+    public readonly struct VolumeThing
+    {
+        public VolumeThing(int design, float x, float y, float z, PhysicsRotation turn, float size = 1f, bool outside = false)
+        {
+            Design = design;
+            X = x;
+            Y = y;
+            Z = z;
+            Turn = turn;
+            Size = size;
+            Outside = outside;
+        }
+
+        public int Design { get; }
+
+        public float X { get; }
+
+        public float Y { get; }
+
+        public float Z { get; }
+
+        public PhysicsRotation Turn { get; }
+
+        public float Size { get; }
+
+        public bool Outside { get; }
+    }
+
+    /// <summary>
+    /// How a wooden thing breaks: along its boards and across them with splintered ends (<see cref="VolumeBreak.Grain"/>). Its rows
+    /// are its boards' edges in its own frame (cells from its middle, low to high), across the grain.
+    /// </summary>
+    public sealed class VolumeGrain
+    {
+        public VolumeGrain(bool upright, float[] rows, float length, float jag, VolumeSheet sheet, VolumeRegion back, Rgba tone, bool round = false, bool around = false, float cap = 0f)
+        {
+            Upright = upright;
+            Rows = rows;
+            Length = length;
+            Jag = jag;
+            Sheet = sheet;
+            Back = back;
+            Tone = tone;
+            Round = round;
+            Around = around;
+            Cap = cap;
+        }
+
+        /// <summary>Whether its boards stand (a keg's staves, a house's front) rather than lie along its width.</summary>
+        public bool Upright { get; }
+
+        public float[] Rows { get; }
+
+        /// <summary>About how long a broken bit of board is, and how long its splinters are (cells).</summary>
+        public float Length { get; }
+
+        public float Jag { get; }
+
+        /// <summary>The sheet and the board on it (its grain along its width) that a piece shows on its back, and its tone.</summary>
+        public VolumeSheet Sheet { get; }
+
+        public VolumeRegion Back { get; }
+
+        public Rgba Tone { get; }
+
+        /// <summary>Whether it is round about its grain: its rows lie across what is seen of it.</summary>
+        public bool Round { get; }
+
+        /// <summary>Whether its boards run round it: along its depth where its side is seen.</summary>
+        public bool Around { get; }
+
+        /// <summary>Where its top begins, along upright boards (a keg's head, a house's roof), which breaks for itself; 0: nowhere.</summary>
+        public float Cap { get; }
     }
 
     /// <summary>A look that knows what its things are inside (<see cref="VolumeShards"/>).</summary>
@@ -74,7 +168,7 @@ namespace Bloomlings.Client.UI.Design
     /// </list>
     /// Keep one for each break being shown: it reuses its buffers. Engine-free.
     /// </summary>
-    public sealed class VolumeShards
+    public sealed partial class VolumeShards
     {
         /// <summary>The pieces' fall (cells a second squared) and the air's drag on them (a second), as the debris'.</summary>
         private const float Gravity = SlingshotPhysicsDebris.Gravity, Drag = 0.8f;
@@ -125,11 +219,15 @@ namespace Bloomlings.Client.UI.Design
         public int Count { get; private set; }
 
         /// <summary>The longest a piece shows.</summary>
-        public const float Seconds = 0.68f;
+        public const float Seconds = 0.82f;
+
+        /// <summary>How long what was in a thing shows from behind its pieces before it is out among them.</summary>
+        private const float Inside = 0.09f;
 
         private struct Piece
         {
-            public int CellFirst, CellCount;
+            /// <summary>Its outline (counter-clockwise), the same with the hole in it cut in from its edge (a cup's handle; one polygon to fill), and that in triangles.</summary>
+            public int CellFirst, CellCount, FillFirst, FillCount, EarFirst, EarCount;
             public float Cu, Cv;
 
             /// <summary>The cell's bounds on the page (a triangle clear of them is not cut to it).</summary>
@@ -138,8 +236,8 @@ namespace Bloomlings.Client.UI.Design
             /// <summary>The seed its cell lies round.</summary>
             public float SeedU, SeedV;
 
-            /// <summary>What stood in the thing, whole (<see cref="VolumeBreak.Loose"/>).</summary>
-            public bool Loose;
+            /// <summary>What was in the thing, whole (<see cref="VolumeBreak.Loose"/>, <see cref="VolumeBreak.Things"/>), and whether it was round its outside.</summary>
+            public bool Loose, Outside;
         }
 
         /// <summary>One mesh of the item as drawn, its triangles cut into the pieces: its picture, its role, its alpha.</summary>
@@ -149,9 +247,20 @@ namespace Bloomlings.Client.UI.Design
             public VolumeRole Role;
             public byte Alpha;
 
-            /// <summary>Whether it is a form's (its vertices carry their light).</summary>
+            /// <summary>Whether it is a form's (its vertices carry their light), and the loose thing it is all of (−1: the pieces').</summary>
             public bool Tinted;
+            public int Loose;
         }
+
+        /// <summary>A convex part of a piece, which the thing's triangles are cut to: a shard is one, a bit of board one for each of its splinters.</summary>
+        private struct Cell
+        {
+            public int First, Count, Piece;
+            public float U0, V0, U1, V1;
+        }
+
+        private Cell[] _parts = new Cell[64];
+        private int _partCount;
 
         /// <summary>
         /// Cuts <paramref name="item"/> as it stood at the break (its design, its turn; no flash) into pieces of its drawn meshes,
@@ -162,6 +271,8 @@ namespace Bloomlings.Client.UI.Design
             Count = 0;
             _sourceCount = 0;
             _triVerts = 0;
+            _partCount = 0;
+            _earCount = 0;
             _seed = seed;
             _kind = item.Kind;
             (_cu, _cv, _) = PhysicsView.Project(item.X, item.Y, item.Z);
@@ -178,7 +289,12 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
-            Cells();
+            _grained = _break.Grain is { } grain && Boards(shown, grain);
+            if (!_grained)
+            {
+                Cells();
+            }
+
             for (int c = 0; c < drawn.Count; c++)
             {
                 VolumeCommand command = drawn[c];
@@ -200,28 +316,42 @@ namespace Bloomlings.Client.UI.Design
                 Trim();
             }
 
+            Fills();
             if (_break.Loose > 0)
             {
                 _renderer.Begin();
                 _renderer.Add(shown.Wearing(_break.Loose));
-                Whole(_renderer.Build());
+                Whole(_renderer.Build(), false);
+            }
+
+            for (int i = 0; _break.Things != null && i < _break.Things.Count; i++)
+            {
+                VolumeThing thing = _break.Things[i];
+                (float x, float y, float z) = shown.Rotation.Rotate(thing.X, thing.Y, thing.Z);
+                _renderer.Begin();
+                var whole = new VolumeItem(VolumeItem.NoKind, shown.X + x, shown.Y + y, shown.Z + z, shown.Rotation.After(thing.Turn), design: thing.Design);
+                if (_renderer.AddForm(whole, new PhysicsPart(PhysicsPartShape.Sphere, 0f, 0f, 0f, thing.Size, thing.Size, thing.Size), thing.Size, 0, VolumeShadow.None))
+                {
+                    Whole(_renderer.Build(), thing.Outside);
+                }
             }
         }
 
-        /// <summary>What stood in the thing as one more piece, uncut and without an outline: it falls and turns on the page, never over.</summary>
-        private void Whole(VolumeDrawList drawn)
+        /// <summary>What was in the thing as one more piece, uncut and without an outline: it falls and turns on the page, never over.</summary>
+        private void Whole(VolumeDrawList drawn, bool outside)
         {
             int index = Count, first = _triVerts;
             NewPiece();
             for (int c = 0; c < drawn.Count; c++)
             {
                 VolumeCommand command = drawn[c];
-                if (command.Op != VolumeOp.Mesh || command.Item < 0 || !command.Tinted)
+                if (command.Op != VolumeOp.Mesh || !command.Tinted)
                 {
                     continue;
                 }
 
                 ref Source source = ref NewSource();
+                source.Loose = index;
                 source.Texture = command.Texture;
                 source.Part = command.Part;
                 source.Face = command.Face;
@@ -256,6 +386,7 @@ namespace Bloomlings.Client.UI.Design
 
             ref Piece piece = ref _pieces[index];
             piece.Loose = true;
+            piece.Outside = outside;
             piece.Cu = cu / Math.Max(1, _triVerts - first);
             piece.Cv = cv / Math.Max(1, _triVerts - first);
         }
@@ -273,7 +404,7 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The finest a piece's outline is found (squares along the thing's longer side).</summary>
         private const int Fine = 168;
 
-        private byte[] _mask = Array.Empty<byte>();
+        private byte[] _mask = Array.Empty<byte>(), _walked = Array.Empty<byte>();
         private float[] _trace = new float[2 * 512], _kept = new float[2 * 128];
         private int[] _spans = new int[2 * 64];
         private bool[] _stays = new bool[512];
@@ -302,7 +433,8 @@ namespace Bloomlings.Client.UI.Design
                 end = Math.Max(end, _pieces[p].CellFirst + _pieces[p].CellCount);
             }
 
-            float square = Math.Max(maxU - minU, maxV - minV) / Fine;
+            // A long board as finely as a crate.
+            float size = Math.Max(maxU - minU, maxV - minV), square = size / Math.Max(Fine, Math.Min(3 * Fine, size * 150f));
             if (_triVerts < 3 || !(square > 0f) || Count > 254)
             {
                 return;
@@ -314,9 +446,11 @@ namespace Bloomlings.Client.UI.Design
             if (_mask.Length < wide * tall)
             {
                 _mask = new byte[wide * tall];
+                _walked = new byte[wide * tall];
             }
 
             Array.Clear(_mask, 0, wide * tall);
+            Array.Clear(_walked, 0, wide * tall);
             for (int v = 0; v + 2 < _triVerts; v += 3)
             {
                 // What is there to see, but not the soft border round it (it fades across itself).
@@ -330,8 +464,9 @@ namespace Bloomlings.Client.UI.Design
             for (int p = 0; p < Count; p++)
             {
                 ref Piece piece = ref _pieces[p];
-                int cell = piece.CellFirst, corners = piece.CellCount, best = 0;
-                float most = 0f;
+                int cell = piece.CellFirst, corners = _grained ? 0 : piece.CellCount, best = 0;
+                float most = 0f, hollow = -60f;
+                _holeCount = 0;
                 piece.CellFirst = end;
                 int x0 = Math.Max(1, (int)((piece.U0 - minU) / square) - 1), x1 = Math.Min(wide - 2, (int)((piece.U1 - minU) / square) + 1);
                 int y0 = Math.Max(1, (int)((piece.V0 - minV) / square) - 1), y1 = Math.Min(tall - 2, (int)((piece.V1 - minV) / square) + 1);
@@ -340,8 +475,8 @@ namespace Bloomlings.Client.UI.Design
                 {
                     for (int x = x0; x <= x1; x++)
                     {
-                        // A square with nothing of the patch at its left or below it starts a walk (its lowest one gives the outer edge; the largest area wins).
-                        if (_mask[(y * wide) + x] != own || _mask[(y * wide) + x - 1] == own || _mask[((y - 1) * wide) + x] == own)
+                        // A square of the patch with nothing of it below, its foot not walked yet, starts a walk: every edge of every patch once, the holes' too.
+                        if (_mask[(y * wide) + x] != own || _mask[((y - 1) * wide) + x] == own || _walked[(y * wide) + x] == own)
                         {
                             continue;
                         }
@@ -359,10 +494,16 @@ namespace Bloomlings.Client.UI.Design
                             most = area;
                             best = Straighten(n);
                         }
+                        else if (area < hollow)
+                        {
+                            // The largest hole in it (walked the other way round).
+                            hollow = area;
+                            Hollow(n);
+                        }
                     }
                 }
 
-                piece.CellCount = 0;
+                piece.CellCount = piece.FillCount = 0;
                 if (best < 3 || most * square * square < 0.0004f)
                 {
                     continue;
@@ -404,10 +545,15 @@ namespace Bloomlings.Client.UI.Design
 
                 if (whole > 1e-6f)
                 {
-                    piece.CellCount = best;
+                    piece.CellCount = piece.FillCount = best;
+                    piece.FillFirst = piece.CellFirst;
                     piece.Cu = cu / (3f * whole);
                     piece.Cv = cv / (3f * whole);
                     end += best;
+                    if (_holeCount >= 3)
+                    {
+                        end += Holed(ref piece, end, minU, minV, square);
+                    }
                 }
             }
         }
@@ -451,6 +597,11 @@ namespace Bloomlings.Client.UI.Design
             {
                 // One step along, then where the patch goes on: past its corner to the left, straight, or round to the right.
                 int from = way;
+                if (way == 0)
+                {
+                    _walked[(y * wide) + x] = own;
+                }
+
                 (x, y) = way == 0 ? (x + 1, y) : way == 1 ? (x, y + 1) : way == 2 ? (x - 1, y) : (x, y - 1);
                 bool left = way == 0 ? Own(x, y) : way == 1 ? Own(x - 1, y) : way == 2 ? Own(x - 1, y - 1) : Own(x, y - 1);
                 bool right = way == 0 ? Own(x, y - 1) : way == 1 ? Own(x, y) : way == 2 ? Own(x - 1, y) : Own(x - 1, y - 1);
@@ -569,7 +720,8 @@ namespace Bloomlings.Client.UI.Design
             for (int i = 0; i < Count; i++)
             {
                 ref Piece piece = ref _pieces[i];
-                float life = 0.42f + (Hash(i, 3) * 0.26f);
+                bool board = _grained && !piece.Loose;
+                float life = (piece.Loose ? 0.6f : board ? 0.54f : 0.42f) + (Hash(i, 3) * (piece.Loose ? 0.2f : 0.26f));
                 float a = since > life ? 0f : Math.Max(0f, Math.Min(1f, (life - since) / 0.22f));
                 alpha[i] = (byte)Math.Round(a * 255f);
 
@@ -582,24 +734,27 @@ namespace Bloomlings.Client.UI.Design
                     length = 1f;
                 }
 
-                float burst = 0.25f + (Hash(i, 1) * 0.45f);
+                float burst = (0.25f + (Hash(i, 1) * 0.45f)) * (board ? 0.75f : piece.Loose ? 1.5f : 1f);
                 float startU = (du / length * burst) + ((Hash(i, 2) - 0.5f) * 0.3f) + iu;
-                float startV = (dv / length * burst * 0.6f) + 0.15f + (Hash(i, 4) * 0.55f) + iv;
+                float startV = (dv / length * burst * 0.6f) + 0.15f + (Hash(i, 4) * (piece.Loose ? 1.1f : 0.55f)) + iv;
                 float slow = (1f - (float)Math.Exp(-Drag * since)) / Drag, terminal = Gravity / Drag;
                 ou[i] = startU * slow;
                 ov[i] = (startV * slow) - ((terminal * since) - (terminal * slow));
-                float turn = ((Hash(i, 8) < 0.5f ? -1f : 1f) * (piece.Loose ? 70f : 160f + (Hash(i, 9) * 220f)) * since) * (float)Math.PI / 180f;
+                float turn = ((Hash(i, 8) < 0.5f ? -1f : 1f) * (piece.Loose ? 70f + (60f * Hash(i, 9)) : board ? 40f + (Hash(i, 9) * 130f) : 160f + (Hash(i, 9) * 220f)) * since) * (float)Math.PI / 180f;
                 cos[i] = (float)Math.Cos(turn);
                 sin[i] = (float)Math.Sin(turn);
 
                 // A piece with a wall turns over about a line across it.
-                float flip = _break.Thick > 0f && !piece.Loose ? (3.2f + (Hash(i, 11) * 4.2f)) * since : 0f, axis = Hash(i, 12) * (float)Math.PI * 2f;
+                float flip = _break.Thick > 0f && !piece.Loose ? (3.2f + (Hash(i, 11) * 4.2f)) * (_break.Thick > 0.1f ? 0.4f : 1f) * since : 0f, axis = board ? _along + ((Hash(i, 12) - 0.5f) * 0.7f) : Hash(i, 12) * (float)Math.PI * 2f;
                 over[i] = (float)Math.Cos(flip);
                 tip[i] = (float)Math.Sin(flip);
                 axisCos[i] = (float)Math.Cos(axis);
                 axisSin[i] = (float)Math.Sin(axis);
                 glint[i] = (float)Math.Pow(Math.Abs(Math.Sin((turn * 2f) + (Hash(i, 7) * 3f))), 10.0);
             }
+
+            // What was in it, still behind the pieces.
+            Things(since, false, alpha, cos, sin, ou, ov);
 
             // The broken edges under the pieces: each piece's outline again, off by its wall as it tips.
             if (_break.Thick > 0f)
@@ -617,6 +772,11 @@ namespace Bloomlings.Client.UI.Design
             for (int m = 0; m < _sourceCount; m++)
             {
                 ref Source source = ref _sources[m];
+                if (source.Loose >= 0)
+                {
+                    continue;
+                }
+
                 int first = _list.PointCount, indexFirst = _list.IndexTotal, count = 0;
                 for (int v = source.First; v < source.First + source.Count; v += 3)
                 {
@@ -647,23 +807,10 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
-            // The pieces that lie over show their raw inside.
-            for (int i = 0; i < Count && _break.Thick > 0f; i++)
+            // The pieces that lie over show their raw inside: shaded across as a hollow is, or the board's own grain.
+            if (_break.Thick > 0f)
             {
-                if (alpha[i] == 0 || over[i] > 0f)
-                {
-                    continue;
-                }
-
-                float a = alpha[i] / 255f;
-                var turned = new Turn(cos[i], sin[i], ou[i], ov[i], over[i], 0f, axisCos[i], axisSin[i]);
-                Outline(i, turned, _break.Core.WithAlpha(_break.Core.A / 255f * a));
-                if (_break.Pip.A > 0 && i % 3 == 0)
-                {
-                    ref Piece piece = ref _pieces[i];
-                    Move(piece, piece.Cu, piece.Cv, turned, out float u, out float v);
-                    _list.Add(new VolumeCommand(VolumeOp.Disc, VolumeRole.Decal, -1, 0, 0, 0, _list.Point(u, v), 1, 0f, 0.022f, _break.Pip.WithAlpha(a)));
-                }
+                Backs(alpha, cos, sin, ou, ov, over, axisCos, axisSin);
             }
 
             // Each piece's border in the glass's own hue, a pixel wide (the painters smooth strokes, never the triangles' edges).
@@ -694,6 +841,7 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
+            Things(since, true, alpha, cos, sin, ou, ov);
             Spill(since, iu, iv);
             return _list;
         }
@@ -751,21 +899,21 @@ namespace Bloomlings.Client.UI.Design
         private void Outline(int i, in Turn turn, Rgba color)
         {
             ref Piece piece = ref _pieces[i];
-            if (piece.CellCount < 3)
+            if (piece.FillCount < 3)
             {
                 return;
             }
 
             int first = -1;
-            for (int k = 0; k < piece.CellCount; k++)
+            for (int k = 0; k < piece.FillCount; k++)
             {
-                int at = (piece.CellFirst + k) * 2;
+                int at = (piece.FillFirst + k) * 2;
                 Move(piece, _cells[at], _cells[at + 1], turn, out float u, out float v);
                 int index = _list.Point(u, v);
                 first = first < 0 ? index : first;
             }
 
-            _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Base, -1, 0, 0, 0, first, piece.CellCount, 0f, 0f, color));
+            _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Base, -1, 0, 0, 0, first, piece.FillCount, 0f, 0f, color));
         }
 
         /// <summary>Where a piece is: its turn on the page, its way, and how far over it lies (its height across its axis foreshortened, <see cref="Off"/> of its wall off it).</summary>
@@ -1013,7 +1161,7 @@ namespace Bloomlings.Client.UI.Design
                 maxV = Math.Max(maxV, _cellA[(i * 2) + 1]);
             }
 
-            int seeds = 9 + (int)(Hash(900, 1) * 4f);
+            int seeds = _break.Seeds > 0 ? _break.Seeds : 9 + (int)(Hash(900, 1) * 4f);
             int placed = 0;
             for (int attempt = 0; attempt < 200 && placed < seeds; attempt++)
             {
@@ -1070,8 +1218,8 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 ref Piece piece = ref NewPiece();
-                piece.CellFirst = cellAt;
-                piece.CellCount = n;
+                piece.CellFirst = piece.FillFirst = cellAt;
+                piece.CellCount = piece.FillCount = n;
                 (piece.SeedU, piece.SeedV) = (su, sv);
                 float cu = 0f, cv = 0f;
                 (piece.U0, piece.V0, piece.U1, piece.V1) = (float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
@@ -1089,6 +1237,7 @@ namespace Bloomlings.Client.UI.Design
 
                 piece.Cu = cu / n;
                 piece.Cv = cv / n;
+                NewPart(new Cell { First = cellAt, Count = n, Piece = Count - 1, U0 = piece.U0, V0 = piece.V0, U1 = piece.U1, V1 = piece.V1 });
                 cellAt += n;
             }
         }
@@ -1158,6 +1307,7 @@ namespace Bloomlings.Client.UI.Design
             source.Role = command.Role;
             source.Alpha = command.Color.A;
             source.Tinted = command.Tinted;
+            source.Loose = -1;
             source.First = _triVerts;
             for (int t = command.IndexFirst; t + 2 < command.IndexFirst + command.IndexCount; t += 3)
             {
@@ -1165,10 +1315,10 @@ namespace Bloomlings.Client.UI.Design
                 float[] points = drawn.Points;
                 float u0 = Math.Min(points[ta], Math.Min(points[tb], points[tc])), u1 = Math.Max(points[ta], Math.Max(points[tb], points[tc]));
                 float v0 = Math.Min(points[ta + 1], Math.Min(points[tb + 1], points[tc + 1])), v1 = Math.Max(points[ta + 1], Math.Max(points[tb + 1], points[tc + 1]));
-                for (int p = 0; p < Count; p++)
+                for (int p = 0; p < _partCount; p++)
                 {
-                    ref Piece piece = ref _pieces[p];
-                    if (u1 < piece.U0 || u0 > piece.U1 || v1 < piece.V0 || v0 > piece.V1)
+                    ref Cell cell = ref _parts[p];
+                    if (u1 < cell.U0 || u0 > cell.U1 || v1 < cell.V0 || v0 > cell.V1)
                     {
                         continue;
                     }
@@ -1197,9 +1347,9 @@ namespace Bloomlings.Client.UI.Design
                     }
 
                     float[] from = _clipA, to = _clipB;
-                    for (int e = 0; e < piece.CellCount && n >= 3; e++)
+                    for (int e = 0; e < cell.Count && n >= 3; e++)
                     {
-                        int a = (piece.CellFirst + e) * 2, b = (piece.CellFirst + ((e + 1) % piece.CellCount)) * 2;
+                        int a = (cell.First + e) * 2, b = (cell.First + ((e + 1) % cell.Count)) * 2;
                         float eu = _cells[b] - _cells[a], ev = _cells[b + 1] - _cells[a + 1];
 
                         // Inside a counter-clockwise cell: left of each edge.
@@ -1209,9 +1359,9 @@ namespace Bloomlings.Client.UI.Design
 
                     for (int f = 1; f + 1 < n; f++)
                     {
-                        TriVertex(from, 0, p);
-                        TriVertex(from, f, p);
-                        TriVertex(from, f + 1, p);
+                        TriVertex(from, 0, cell.Piece);
+                        TriVertex(from, f, cell.Piece);
+                        TriVertex(from, f + 1, cell.Piece);
                     }
                 }
             }

@@ -30,19 +30,196 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, biggest);
-            game.Advance(0.5f);
-            var items = new List<VolumeItem>();
-            foreach (PhysicsItem item in game.Items)
-            {
-                items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsSkins.Design(item.Kind, item.Id), id: item.Id));
-            }
-
+            FirstFrames();
+            List<VolumeItem> items = Table(biggest);
             Time("stage " + (biggest + 1), items, SlingshotPhysicsVolumeArt.Look, frames);
+            Breaks("stage " + (biggest + 1), items, frames);
             List<VolumeItem> packed = Packed();
             Time("packed, as the page draws the kinds", packed, SlingshotPhysicsVolumeArt.Look, frames);
             Time("packed, the sample forms", packed, new SlingshotFormsDemo(), frames);
+            Memory();
             return 0;
+        }
+
+        /// <summary>A table's things as its game sets them, in the looks they wear.</summary>
+        private static List<VolumeItem> Table(int stage)
+        {
+            using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, stage);
+            game.Advance(0.5f);
+            return game.Items.Select(item => new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: SlingshotPhysicsBreaks.Design(item.Placed, item.Id, game.Stages[stage].Placements), id: item.Id)).ToList();
+        }
+
+        /// <summary>Each table's first frame with nothing made ahead but the forms (the page prepares them on a worker, the first table's first), and what those forms take to build.</summary>
+        private static void FirstFrames()
+        {
+            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                List<VolumeItem> items = Table(s);
+                long t0 = Stopwatch.GetTimestamp();
+                foreach (VolumeItem item in items)
+                {
+                    VolumeForms.Of(SlingshotPhysicsVolumeArt.Look, item);
+                }
+
+                long t1 = Stopwatch.GetTimestamp();
+                var renderer = SlingshotPhysicsVolumeArt.NewRenderer();
+                renderer.Begin();
+                items.ForEach(item => renderer.Add(item));
+                VolumeDrawList list = renderer.Build();
+                long t2 = Stopwatch.GetTimestamp();
+                Console.WriteLine($"slingshot+ table {s + 1}: {items.Count} things, its forms built in {Ms(t1 - t0):0} ms (ahead, on the worker), then its first frame's drawing {Ms(t2 - t1):0.0} ms; {Calls(list, out string roles)} calls ({roles})");
+            }
+        }
+
+        /// <summary>
+        /// The dearest moment of a shot: six things break in one frame while everything else tumbles. The frame that cuts them, then
+        /// the frames their pieces show.
+        /// </summary>
+        private static void Breaks(string name, List<VolumeItem> items, int frames)
+        {
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            VolumeViewport view = SlingshotPhysicsLook.View(SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f)));
+            List<VolumeItem> broken = items.Where(i => PhysicsItems.Of(i.Kind).Hits > 0 && SlingshotFormsBreaks(i)).OrderBy(i => i.Id * 7 % items.Count).Take(6).ToList();
+            List<VolumeItem> rest = items.Where(i => !broken.Any(b => b.Id == i.Id)).ToList();
+            var renderer = SlingshotPhysicsVolumeArt.NewRenderer();
+            var shards = broken.Select(_ => new VolumeShards(SlingshotPhysicsVolumeArt.Look)).ToList();
+            var cuts = new List<double>();
+            var frame = new List<double>();
+            int most = 0;
+            for (int f = 0; f < Math.Max(60, frames); f++)
+            {
+                float since = f % 40 / 60f;
+                p.BeginFrame();
+                long t0 = Stopwatch.GetTimestamp();
+                if (f % 40 == 0)
+                {
+                    for (int b = 0; b < broken.Count; b++)
+                    {
+                        shards[b].Cut(broken[b].With(PhysicsItems.Of(broken[b].Kind).Hits - 1, 0, 0f), broken[b].Id + f);
+                    }
+                }
+
+                renderer.Begin();
+                for (int i = 0; i < rest.Count; i++)
+                {
+                    VolumeItem item = rest[i];
+                    renderer.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, PhysicsRotation.About(i % 3 - 1f, 0.4f, i % 5 - 2f, f * 0.05f).After(item.Rotation), item.Span, design: item.Design, id: item.Id, moving: true));
+                }
+
+                for (int b = 0; b < broken.Count; b++)
+                {
+                    renderer.AddAnchor(broken[b], 64 + b);
+                }
+
+                VolumeDrawList list = renderer.Build();
+                int calls = Jni(list);
+                SlingshotPhysicsVolumeArt.Paint(p, list, view, tag =>
+                {
+                    VolumeDrawList pieces = shards[tag - 64].At(since);
+                    calls += Jni(pieces);
+                    SlingshotPhysicsVolumeArt.Paint(p, pieces, view);
+                });
+                double ms = Ms(Stopwatch.GetTimestamp() - t0);
+                most = Math.Max(most, calls);
+                if (f >= 40)
+                {
+                    (f % 40 == 0 ? cuts : frame).Add(ms);
+                }
+            }
+
+            Console.WriteLine($"slingshot+ {name}, six breaks at once ({string.Join(", ", broken.Select(b => b.Kind))}) while the rest tumbles: the frame that cuts them {cuts.Average():0.0} ms (most {cuts.Max():0.0}), the frames after it median {Median(frame):0.0} ms p95 {High(frame):0.0} ms, on Android at most about {most} JNI calls");
+
+            static bool SlingshotFormsBreaks(VolumeItem item) => PhysicsItems.Of(item.Kind).Hits is 1 or 2;
+        }
+
+        /// <summary>What the pictures and the forms of all six tables hold: the sheets and light pictures as bitmaps, the forms' arrays.</summary>
+        private static void Memory()
+        {
+            var textures = new HashSet<int>();
+            var forms = new HashSet<VolumeModel>();
+            for (int s = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                var renderer = SlingshotPhysicsVolumeArt.NewRenderer();
+                var own = new HashSet<int>();
+                foreach (VolumeItem item in Table(s))
+                {
+                    for (int damage = 0; damage < PhysicsItems.Of(item.Kind).Hits || damage == 0; damage++)
+                    {
+                        renderer.Begin();
+                        renderer.Add(item.With(damage, damage, 0f));
+                        SlingshotPhysicsVolumeArt.AddAcorn(renderer, 1f, 3f, 0f, 0.4f, PhysicsRotation.Identity);
+                        VolumeDrawList list = renderer.Build();
+                        for (int c = 0; c < list.Count; c++)
+                        {
+                            if (list[c].Op == VolumeOp.Mesh)
+                            {
+                                own.Add(list[c].Texture);
+                            }
+                        }
+
+                        if (VolumeForms.Of(SlingshotPhysicsVolumeArt.Look, item.With(damage, damage, 0f)) is { } form)
+                        {
+                            forms.Add(form);
+                        }
+                    }
+                }
+
+                Console.WriteLine($"slingshot+ table {s + 1}'s pictures: {own.Count}, {Bytes(own) / 1048576.0:0.0} MB");
+                textures.UnionWith(own);
+            }
+
+            foreach (VolumeTexture made in textures.Select(SlingshotPhysicsMatcaps.Get).Where(t => t.Picture < 0 && t.Width * t.Height > 64 * 64).OrderByDescending(t => t.Width * t.Height))
+            {
+                Console.Write($"{made.Key} {made.Width}x{made.Height}; ");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"slingshot+ all six tables: {textures.Count} made pictures {Bytes(textures) / 1048576.0:0.0} MB, {forms.Count} forms {forms.Sum(f => f.Bytes) / 1048576.0:0.0} MB");
+            static long Bytes(IEnumerable<int> ids) => ids.Select(SlingshotPhysicsMatcaps.Get).Where(t => t.Picture < 0).Sum(t => 4L * t.Width * t.Height);
+        }
+
+        /// <summary>The mesh calls of a list as the page's painter joins them, and what they draw.</summary>
+        private static int Calls(VolumeDrawList list, out string roles)
+        {
+            int calls = 0;
+            var by = new SortedDictionary<string, int>();
+            VolumeCommand? last = null;
+            for (int c = 0; c < list.Count; c++)
+            {
+                VolumeCommand command = list[c];
+                if (command.Op == VolumeOp.Path)
+                {
+                    continue;
+                }
+
+                if (command.Op == VolumeOp.Mesh && !(last is { } before && SlingshotPhysicsVolumeArt.Joins(before, command)))
+                {
+                    calls++;
+                    string role = command.Role.ToString();
+                    by[role] = (by.TryGetValue(role, out int n) ? n : 0) + 1;
+                }
+
+                last = command.Op == VolumeOp.Mesh ? command : null;
+            }
+
+            roles = string.Join(", ", by.Select(r => r.Key + " " + r.Value));
+            return calls;
+        }
+
+        /// <summary>The APK painter's calls into the system for a list: 15 a mesh, one a path point and six a path.</summary>
+        private static int Jni(VolumeDrawList list)
+        {
+            int jni = Calls(list, out _) * 15;
+            for (int c = 0; c < list.Count; c++)
+            {
+                VolumeCommand command = list[c];
+                if (command.Op != VolumeOp.Mesh && command.Op != VolumeOp.Anchor && command.Op != VolumeOp.Path)
+                {
+                    jni += 6 + (command.Op == VolumeOp.Disc || command.Op == VolumeOp.Ring ? 1 : command.Count);
+                }
+            }
+
+            return jni;
         }
 
         /// <summary>A packed table of 44 things two rows deep and four layers high, of the kinds the sample forms draw too.</summary>
@@ -123,29 +300,24 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
 
-                int calls = 0, vertices = 0, indices = 0, paths = 0, pathPoints = 0;
-                (int Texture, bool Tinted) last = (-1, false);
+                int calls = Calls(list, out string roles), vertices = 0, indices = 0, paths = 0, pathPoints = 0;
                 for (int c = 0; c < list.Count; c++)
                 {
                     VolumeCommand command = list[c];
                     if (command.Op == VolumeOp.Mesh)
                     {
-                        // Forms after one another over one sheet go in one call (SlingshotPhysicsVolumeArt).
-                        calls += command.Tinted && last == (command.Texture, true) ? 0 : 1;
-                        last = (command.Texture, command.Tinted);
                         vertices += command.Count;
                         indices += command.IndexCount;
                     }
                     else if (command.Op != VolumeOp.Anchor && command.Op != VolumeOp.Path)
                     {
-                        last = (-1, false);
                         paths++;
                         pathPoints += command.Op == VolumeOp.Disc || command.Op == VolumeOp.Ring ? 1 : command.Count;
                     }
                 }
 
-                int jni = (calls * 15) + pathPoints + (paths * 6);
-                Console.WriteLine($"slingshot+ {name} ({(moving ? "every item tumbling" : "at rest")}): {items.Count} items, {list.Count} commands, {calls} mesh calls ({vertices} vertices, {indices} indices), {paths} paths ({pathPoints} points), {renderer.Reused} solids reused, {renderer.Turned} forms turned");
+                int jni = Jni(list);
+                Console.WriteLine($"slingshot+ {name} ({(moving ? "every item tumbling" : "at rest")}): {items.Count} items, {list.Count} commands, {calls} mesh calls ({roles}; {vertices} vertices, {indices} indices), {paths} paths ({pathPoints} points), {renderer.Reused} solids reused, {renderer.Turned} forms turned");
                 Console.WriteLine($"  renderer  median {Median(build):0.000} ms  mean {build.Average():0.000} ms  p95 {High(build):0.000} ms  (first frame {first:0.0} ms)");
                 Console.WriteLine($"  painting  median {Median(paint):0.000} ms  mean {paint.Average():0.000} ms (recording the draw calls; at rest the kept drawing)");
                 Console.WriteLine($"  raster    median {Median(raster):0.000} ms (the recording into 1080 x 2340 pixels)");

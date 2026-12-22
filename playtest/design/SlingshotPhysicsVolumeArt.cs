@@ -354,6 +354,10 @@ namespace Bloomlings.Playtest.Design
         [ThreadStatic]
         private static ushort[]? s_joined;
 
+        /// <summary>Whether a mesh goes in one call with the one before it: both carry their colours in their vertices, over one picture.</summary>
+        internal static bool Joins(in VolumeCommand before, in VolumeCommand next) =>
+            before.Op == VolumeOp.Mesh && next.Op == VolumeOp.Mesh && before.Tinted && next.Tinted && next.Texture == before.Texture && next.Color.Equals(before.Color);
+
         /// <summary>
         /// One indexed mesh through the painter with its picture: a made light, detail or shadow picture, a form's sheet, or the
         /// owner's. Forms that follow one another over the same sheet (a wall of bricks) go in one call. The last command drawn.
@@ -395,7 +399,7 @@ namespace Bloomlings.Playtest.Design
                     }
 
                     int shift = next.First - command.First;
-                    if (next.Op != VolumeOp.Mesh || !next.Tinted || next.Texture != command.Texture || !next.Color.Equals(command.Color) || shift + next.Count > ushort.MaxValue)
+                    if (!Joins(command, next) || shift + next.Count > ushort.MaxValue)
                     {
                         break;
                     }
@@ -486,8 +490,8 @@ namespace Bloomlings.Playtest.Design
             // The soft shadows: a warm, saturated darkening (the owner's reference), at most 0.38 dark.
             public Rgba Shadow => C.MinigameShadow.WithAlpha(0.38f);
 
-            /// <summary>What a thing is inside when it breaks: the table's things (<see cref="SlingshotFormsTable"/>).</summary>
-            public VolumeBreak Break(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Break(item) : default;
+            /// <summary>What a thing is inside when it breaks: the table's things (<see cref="SlingshotFormsTable"/>), the yard's (<see cref="SlingshotFormsYard"/>).</summary>
+            public VolumeBreak Break(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Break(item) : SlingshotFormsYard.Break(item);
 
             /// <summary>Every kind is a whole form: the laid table's things and the yard's (with the acorn), each in a file of its own.</summary>
             public long FormKey(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
