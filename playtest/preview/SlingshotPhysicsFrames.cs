@@ -139,7 +139,7 @@ namespace Bloomlings.Playtest.Preview
                 RunTo(app, p, 1.5f);
             });
 
-            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the header (info, close, the owner's logo bigger, the timer under it), the checkpoints' bar (three boosters, the chest at its end), the first table across the page as placed, its structure in volumes, the garden's ground in front, the owner's Twig with his slingshot and the owner's sack of acorns (2) on the bottom, no reward card", (p, data) =>
+            yield return new Fixture(368, "slingshot-physics-page", "Twig's Slingshot+: the header (info, close, the owner's logo bigger, the timer under it), the checkpoints' bar (three boosters, the chest at its end), the first table, the jam shop, as placed, two rows of jars deep, in volumes, the garden's ground in front, the owner's Twig with his slingshot and the owner's sack of acorns (2) on the bottom, no reward card", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotRegions r = Page(p);
@@ -169,8 +169,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
                 Expect(SlingshotPhysicsGame.StartAcorns == 2 && Shows(p, PlaytestText.F("minigame.slingshot_physics.acorns", SlingshotPhysicsGame.StartAcorns)), "two acorns to start, their count on the stack");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
-                Expect(game.Items.Any(i => i.Spec.Material == PhysicsMaterial.Moss), "the mossy slab holds the rest up");
-                Expect(game.Items.Any(i => i.Kind == PhysicsItemKind.Stone) && game.Items.Where(i => i.Kind == PhysicsItemKind.Jar).Select(i => i.Width).Distinct().Count() == 3, "stones and jars of three sizes");
+                Expect(game.Items.Where(i => i.Kind == PhysicsItemKind.Jar).Select(i => i.Width).Distinct().Count() == 2 && game.Items.Select(i => MathF.Round(i.Z, 1)).Distinct().Count() >= 2, "the jam shop: large jars under medium ones, two rows deep");
                 Expect(Math.Abs((r.Cell * SlingshotPhysicsLook.PaintedCells) - (p.Width * SlingshotPhysicsLook.PaintedShare)) < p.Width * 0.02f, "the painted table takes 80 % of the page's width");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);
@@ -230,7 +229,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(game.StruckId == target.Id && game.Hits.Count > 0 && game.Hits[0].Id == target.Id, "the acorn strikes the item it was aimed at");
             });
 
-            yield return new Fixture(371, "slingshot-physics-knock", "Twig's Slingshot+: the third table caving in mid-shot, things tumbling in depth and one going over the table's back", (p, data) =>
+            yield return new Fixture(371, "slingshot-physics-knock", "Twig's Slingshot+: the third table, the keg cellar, caving in mid-shot, things tumbling in depth and one going over the table's back", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
@@ -289,7 +288,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.4f);
             });
 
-            yield return new Fixture(374, "slingshot-physics-last", "Twig's Slingshot+: the last table as placed, its big structure in volumes", (p, data) =>
+            yield return new Fixture(374, "slingshot-physics-last", "Twig's Slingshot+: the last table, the castle, as placed: the wall of cups between its towers", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 ToStage(app, p, PhysicsItems.Stages.Count - 1);
@@ -299,7 +298,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.Slots.Contains("ui.minigame.chest") && !p.Slots.Contains("ui.minigame.reward"), "the chest at the bar's end, no reward card");
             });
 
-            yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, its stone coming down on what it held, and its combo popping over the table", (p, data) =>
+            yield return new Fixture(375, "slingshot-physics-collapse", "Twig's Slingshot+: a big collapse on the last table mid-shot, the castle's wall coming down with what stood on it, and its combo popping over the table", (p, data) =>
             {
                 DesignApp app = Open(p, data);
                 SlingshotPhysicsGame game = app.SlingshotPhysics.Game;
@@ -432,8 +431,8 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// A big collapse with its combo showing (three or more gone, the last of them still popping in full): the things moving,
-        /// more for those already far from where they stood (the structure coming down, not one cup tipping), the breaks of the
-        /// last half second, best a little after the strike.
+        /// more for those already far from where they stood (the structure coming down, not one cup tipping), the breaks
+        /// of the last half second, at least <see cref="BigCollapse"/> gone in all, best a little after the strike.
         /// </summary>
         private static float Collapse(SlingshotPhysicsGame game, float after)
         {
@@ -465,7 +464,10 @@ namespace Bloomlings.Playtest.Preview
             }
 
             float broke = game.Hits.Count(h => h.Broke && game.Time - h.At < 0.5f);
-            return moving + broke + (after >= 0.5f && after <= 1.4f ? 2f : 0f);
+            return moving + broke + (after >= 0.5f && after <= 1.4f ? 2f : 0f) - (broken < BigCollapse ? 50f : 0f);
         }
+
+        /// <summary>The things gone from which a collapse is a big one (the packed tables' best shots take fifteen and more).</summary>
+        private const int BigCollapse = 8;
     }
 }

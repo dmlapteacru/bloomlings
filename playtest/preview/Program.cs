@@ -118,6 +118,11 @@ for (int i = 0; i < args.Length; i++)
         System.Globalization.CultureInfo plain = System.Globalization.CultureInfo.InvariantCulture;
         return SlingshotReview.Film(args[i + 1], float.Parse(args[i + 2], plain), float.Parse(args[i + 3], plain), args[i + 4]);
     }
+    else if (args[i] == "--slingshot-tables" && i + 1 < args.Length)
+    {
+        // --slingshot-tables <out dir> [name]: every Slingshot+ table as placed, on the page's scene, a picture each (<name>-1.png …) and all on one sheet (SlingshotReview.Tables)
+        return SlingshotReview.Tables(args[i + 1], i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : "table");
+    }
     else if (args[i] == "--slingshot-forms" && i + 1 < args.Length)
     {
         // --slingshot-forms <out.png>: the forms' engine's samples in the same turns, and on a table beside it (<out>-table.png)

@@ -141,6 +141,45 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>
+        /// Every table as placed (<see cref="PhysicsItems.Stages"/>), as the page draws it: a picture each in
+        /// <paramref name="folder"/> (<paramref name="name"/>-1.png to -6.png) and all of them side by side (-all.png).
+        /// </summary>
+        public static int Tables(string folder, string name)
+        {
+            const int Columns = 3;
+            Directory.CreateDirectory(folder);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+            VolumeViewport view = SlingshotPhysicsLook.View(r);
+            int top = Math.Max(0, (int)view.Y(5.1f)), height = (int)view.Y(-1.2f) - top, count = PhysicsItems.Stages.Count, w = 720, h = height * w / 1080;
+            using SKSurface sheet = SKSurface.Create(new SKImageInfo(w * Columns, h * ((count + Columns - 1) / Columns)));
+            for (int s = 0; s < count; s++)
+            {
+                var session = new SlingshotPhysicsSession();
+                session.Show(s);
+                for (int i = 0; i < 30; i++)
+                {
+                    session.Update(i / 30f);
+                }
+
+                p.BeginFrame();
+                SlingshotPhysicsScreen.Moment(p, r, session);
+                using SKImage page = p.Snapshot();
+                using SKImage table = page.Subset(new SKRectI(0, top, 1080, top + height));
+                using SKData data = table.Encode(SKEncodedImageFormat.Png, 90);
+                File.WriteAllBytes(Path.Combine(folder, name + "-" + (s + 1) + ".png"), data.ToArray());
+                sheet.Canvas.DrawImage(table, SKRect.Create(s % Columns * w, s / Columns * h, w, h), new SKSamplingOptions(SKCubicResampler.Mitchell));
+            }
+
+            using SKImage all = sheet.Snapshot();
+            using SKData sheetData = all.Encode(SKEncodedImageFormat.Png, 90);
+            string output = Path.Combine(folder, name + "-all.png");
+            File.WriteAllBytes(output, sheetData.ToArray());
+            Console.WriteLine(output);
+            return 0;
+        }
+
+        /// <summary>
         /// Twelve moments of one shot on table <paramref name="table"/> (1–6, or a trial pack's name, <see cref="TrialPacks"/>) at
         /// the view-plane point (u, v) (cells: u from the table's left end, v up from its middle line), as the page draws them:
         /// before it, in flight, at the strike and after.
