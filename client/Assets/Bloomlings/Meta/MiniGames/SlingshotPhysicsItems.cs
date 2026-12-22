@@ -410,14 +410,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             new PhysicsItemSpec(PhysicsItemKind.Stone, 'q', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.52f, 0.38f, 0.1f, 5.6f, 0.85f, 0.05f, rolling: 0.19f),
             new PhysicsItemSpec(PhysicsItemKind.Brick, 'k', PhysicsMaterial.Clay, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.72f, 0.26f, 0.03f, 2.1f, 0.8f, 0.02f),
 
-            // The building set: a block 0.29, a beam 1.42, a barrel 0.23, a churn 0.44, a jar 0.24, a pot 0.21, a toadstool 0.12, a gable 0.51.
+            // The building set: a block 0.29, a beam 1.42, a barrel 0.23, a churn 0.44, a jar 0.24, a pot 0.25, a toadstool 0.13, a gable 0.51.
             new PhysicsItemSpec(PhysicsItemKind.Block, 'B', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.64f, 0.64f, 0f, 1.1f, 0.7f, 0.08f),
             new PhysicsItemSpec(PhysicsItemKind.Beam, 'I', PhysicsMaterial.Stone, PhysicsShape.Box, PhysicsFall.Beam, 0.42f, 1.26f, 0f, 1.8f, 0.85f, 0.02f),
             new PhysicsItemSpec(PhysicsItemKind.Barrel, 'K', PhysicsMaterial.Wood, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.64f, 0.64f, 0.05f, 1.2f, 0.65f, 0.08f, rolling: 0.12f, wall: 0.06f, fill: 0.4f, level: 0.9f),
             new PhysicsItemSpec(PhysicsItemKind.Churn, 'T', PhysicsMaterial.Tin, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.04f, 0.72f, 0.5f, 0.2f, rolling: 0.12f, wall: 0.04f, fill: 0.3f, level: 0.5f),
             new PhysicsItemSpec(PhysicsItemKind.Preserve, 'J', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.64f, 0.08f, 1.2f, 0.45f, 0.05f, rolling: 0.12f),
-            new PhysicsItemSpec(PhysicsItemKind.Planter, 'P', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.64f, 0.64f, 0.46f, 1.25f, 0.7f, 0.02f, rolling: 0.12f, wall: 0.06f, fill: 0.5f, level: 0.9f),
-            new PhysicsItemSpec(PhysicsItemKind.Toadstool, 'A', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Stable, 0.64f, 0.64f, 0f, 0.8f, 0.65f, 0.1f, rolling: 0.14f),
+            new PhysicsItemSpec(PhysicsItemKind.Planter, 'P', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.64f, 0.64f, 0.5f, 1.4f, 0.7f, 0.02f, rolling: 0.12f, wall: 0.06f, fill: 0.5f, level: 0.9f),
+            new PhysicsItemSpec(PhysicsItemKind.Toadstool, 'A', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Stable, 0.64f, 0.64f, 0f, 0.95f, 0.65f, 0.1f, rolling: 0.14f),
             new PhysicsItemSpec(PhysicsItemKind.Gable, 'M', PhysicsMaterial.Clay, PhysicsShape.Box, PhysicsFall.Stable, 1.26f, 0.42f, 0f, 1.3f, 0.75f, 0.02f),
         };
 

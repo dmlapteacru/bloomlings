@@ -50,9 +50,9 @@ namespace Bloomlings.Playtest.Design
 
         private sealed class Palette
         {
-            public Palette(Rgba block, Rgba stone, Rgba leaf, Rgba bright, Rgba cap, Rgba tile)
+            public Palette(Rgba block, Rgba stone, Rgba leaf, Rgba bright, Rgba cap, Rgba tile, Rgba petals)
             {
-                (Block, Stone, Leaf, Bright, Cap, Tile) = (block, stone, leaf, bright, cap, tile);
+                (Block, Stone, Leaf, Bright, Cap, Tile, Petals) = (block, stone, leaf, bright, cap, tile, petals);
             }
 
             /// <summary>The blocks' paint.</summary>
@@ -69,6 +69,9 @@ namespace Bloomlings.Playtest.Design
             /// <summary>The toadstools.</summary>
             public Rgba Cap { get; }
 
+            /// <summary>What blooms in an open pot.</summary>
+            public Rgba Petals { get; }
+
             /// <summary>The gables' tiles.</summary>
             public Rgba Tile { get; }
         }
@@ -77,13 +80,13 @@ namespace Bloomlings.Playtest.Design
         private static readonly Rgba Teal = Vivid(C.StateLink.Mix(C.GardenGemI, 0.5f));
 
         /// <summary>A paint as bright as paint on a toy: fuller, so it stands out from the fair's green in the shade too.</summary>
-        private static Rgba Vivid(Rgba c) => SlingshotPhysicsMatcaps.Tone(c, 1.06f, 0.1f);
+        private static Rgba Vivid(Rgba c) => SlingshotPhysicsMatcaps.Tone(c, 1.06f, 0.03f);
 
         private static readonly Palette[] Palettes =
         {
-            new Palette(Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.3f)), Ivory.Mix(C.MinigameStoneWarm, 0.12f), Teal, Teal, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f)), Teal),
-            new Palette(Vivid(C.GardenGemS), Rgba.White.Mix(C.BackdropBlossom, 0.3f), Vivid(C.GardenGemS), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.4f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f))),
-            new Palette(Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Ivory.Mix(C.MedalGold, 0.14f), Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Vivid(C.GardenGemO), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.35f))),
+            new Palette(Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.24f)), Ivory.Mix(C.MinigameStoneWarm, 0.42f), Teal, Teal, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f)), Teal, C.PetalFill.Lighten(0.25f)),
+            new Palette(Vivid(C.GardenGemS), Rgba.White.Mix(C.BackdropBlossom, 0.3f), Vivid(C.GardenGemS), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.4f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), C.PetalCenter.Lighten(0.15f)),
+            new Palette(Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Ivory.Mix(C.MinigameStoneWarm, 0.3f).Mix(C.MedalGold, 0.14f), Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), C.PetalCenter, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.35f)), C.PetalFill.Lighten(0.2f)),
         };
 
         // ---- The emblems (x, y pairs round the middle, y up, counter-clockwise) ----
@@ -101,10 +104,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A drop of water: a round foot drawn up to a point.</summary>
         private static float[] MakeDrop(int n)
         {
-            var p = new float[n * 2];
-            for (int i = 0; i < n; i++)
+            // Its point is one corner, the next ones well down its sides, so its edge slopes evenly up to it.
+            var p = new float[(n - 2) * 2];
+            for (int i = 0; i < n - 2; i++)
             {
-                float a = i * 2f * Pi / n, half = MathF.Sin(a / 2f);
+                float a = (i == 0 ? 0f : i + 1f) * 2f * Pi / n, half = MathF.Sin(a / 2f);
                 (p[i * 2], p[(i * 2) + 1]) = (-0.82f * MathF.Sin(a) * MathF.Pow(half, 1.35f), (0.98f * MathF.Cos(a)) + 0.06f);
             }
 
@@ -136,7 +140,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly VolumeRegion BeamSide = L.Take(180, 540), BeamSide2 = L.Take(180, 540), ChurnSide = L.Take(190, 340), BarrelSide = L.Take(190, 128);
         private static readonly VolumeRegion BlockSide = L.Take(180, 180), BlockSide2 = L.Take(180, 180), BeamEnd = L.Take(130, 130), BarrelLid = L.Take(130, 130);
         private static readonly VolumeRegion[] Emblems = { L.Take(150, 150), L.Take(130, 160), L.Take(130, 160), L.Take(140, 170) };
-        private static readonly VolumeRegion CarvedLeaf = L.Take(130, 160);
+        private static readonly VolumeRegion CarvedLeaf = L.Take(130, 160), Cracks = L.Take(150, 150), Split = L.Take(220, 110);
         private static readonly VolumeRegion Wave = L.Take(300, 48), CapSide = L.Take(200, 128), TileFace = L.Take(64, 130), GableFace = L.Take(240, 160), LidSide = L.Take(150, 28);
         private static readonly VolumeRegion[] JamSide = { L.Take(150, 110), L.Take(150, 110), L.Take(150, 110), L.Take(150, 110) };
         private static readonly VolumeRegion GlassSide = L.Take(40, 120), PotSide = L.Take(120, 90), SoilTop = L.Take(100, 100), LeafBlade = L.Take(40, 80);
@@ -158,6 +162,7 @@ namespace Bloomlings.Playtest.Design
             Roof(s);
             Jam(s);
             Pot(s);
+            Broken(s);
         }, VolumeFamily.Lacquer, VolumeFamily.Glass, VolumeFamily.Honey, VolumeFamily.Porcelain, VolumeFamily.Glaze);
 
         private static float Smooth(float a, float b, float x) => SheetPainter.Smooth(a, b, x);
@@ -435,6 +440,38 @@ namespace Bloomlings.Playtest.Design
             s.LeafBlade(LeafBlade, C.Foliage.Mix(C.LawnLight, 0.35f), 5);
         }
 
+        /// <summary>The cracks a struck thing shows, dark with a light lip, the rest clear; and wood freshly split.</summary>
+        private static void Broken(SheetPainter s)
+        {
+            (float X0, float Y0, float X1, float Y1, float Wide)[] lines =
+            {
+                (-0.5f, -0.2f, -0.2f, -0.12f, 0.028f), (-0.2f, -0.12f, 0.02f, 0.06f, 0.036f), (0.02f, 0.06f, 0.2f, 0.04f, 0.034f), (0.2f, 0.04f, 0.5f, 0.24f, 0.026f),
+                (0.02f, 0.06f, -0.06f, 0.28f, 0.026f), (-0.06f, 0.28f, 0.02f, 0.5f, 0.018f), (0.2f, 0.04f, 0.24f, -0.24f, 0.024f), (0.24f, -0.24f, 0.36f, -0.44f, 0.014f), (-0.2f, -0.12f, -0.14f, -0.36f, 0.018f),
+            };
+            Rgba dark = C.WoodDarkLine.Darken(0.15f);
+            s.Each(Cracks, (ref Texel px) =>
+            {
+                float x = px.S - 0.5f, y = px.T - 0.5f, rough = 0.014f * Noise.Fbm(x * 16f, y * 16f, 1f, 5, 2);
+                float cut = Far(x + rough, y + rough), lip = Far(x + rough - 0.018f, y + rough - 0.022f);
+                px.Set(cut < lip + 0.004f ? dark : Rgba.White);
+                px.A = Math.Max(0.92f * Smooth(0.007f, -0.004f, cut), 0.55f * Smooth(0.004f, -0.005f, lip));
+            });
+            s.Wood(Split, C.WoodLight.Mix(C.MedalGold, 0.2f).Lighten(0.1f), 6, 0.3f, 1.2f, 0f);
+
+            // How far a point is from the nearest crack's edge: each tapers toward its end.
+            float Far(float x, float y)
+            {
+                float best = 1f;
+                foreach ((float x0, float y0, float x1, float y1, float wide) in lines)
+                {
+                    float ex = x1 - x0, ey = y1 - y0, t = Math.Clamp((((x - x0) * ex) + ((y - y0) * ey)) / ((ex * ex) + (ey * ey)), 0f, 1f);
+                    best = Math.Min(best, MathF.Sqrt(Sq(x - x0 - (ex * t)) + Sq(y - y0 - (ey * t))) - (wide / 2f * (1f - (0.3f * t))));
+                }
+
+                return best;
+            }
+        }
+
         // ---- The forms ----
 
         /// <summary>Builds the form (<see cref="IVolumeForms.Form"/>): once a key.</summary>
@@ -443,6 +480,12 @@ namespace Bloomlings.Playtest.Design
             int look = Look(item);
             bool cracked = item.Damage > 0;
             m.Sheet(Sheet);
+            if (item.Design >= LooseDesign)
+            {
+                Bloom(m, Palettes[look]);
+                return;
+            }
+
             switch (item.Kind)
             {
                 case PhysicsItemKind.Block:
@@ -461,7 +504,7 @@ namespace Bloomlings.Playtest.Design
                     Preserve(m, look);
                     break;
                 case PhysicsItemKind.Planter:
-                    Planter(m, Palettes[look], cracked);
+                    Planter(m, Palettes[look], cracked, Open(item) && item.Design < BareDesign);
                     break;
                 case PhysicsItemKind.Toadstool:
                     Toadstool(m, Palettes[look]);
@@ -491,17 +534,33 @@ namespace Bloomlings.Playtest.Design
                 m.Push().Turn(0f, 1f, 0f, k * Pi / 2f).At(0f, 0f, -H + Sunk);
                 Mark(m, emblem, 0.38f, 0.024f, Rgba.White);
                 m.Pop();
+                if (cracked)
+                {
+                    // Turned a quarter on each side, so two that show are not a stamp.
+                    m.Push().Turn(0f, 1f, 0f, k * Pi / 2f).At(0f, 0f, -H - 0.001f).Turn(0f, 0f, 1f, k * Pi / 2f);
+                    m.Patch(U - 0.06f, U - 0.06f, CrackPaint);
+                    m.Pop();
+                }
             }
+        }
+
+        private static VolumePaint CrackPaint => new VolumePaint(VolumeFamily.Matte, Rgba.White, Cracks, 0f, 1, clear: true);
+
+        /// <summary>Cracks round a turned body's front and back, over whatever stands on it.</summary>
+        private static void CrackRound(VolumeModelBuilder m, float r0, float y0, float r1, float y1, float share)
+        {
+            m.Band(r0, y0, r1, y1, share, CrackPaint, 0.15f, -1, 0.001f, 18);
+            m.Band(r0, y0, r1, y1, share, CrackPaint, Pi, -1, 0.001f, 18);
         }
 
         private static void Beam(VolumeModelBuilder m, Palette c)
         {
-            VolumePaint side = VolumePaint.Of(VolumeFamily.Wood, BeamSide).With(c.Stone), other = VolumePaint.Of(VolumeFamily.Wood, BeamSide2).With(c.Stone), end = VolumePaint.Of(VolumeFamily.Wood, BeamEnd).With(c.Stone);
+            VolumePaint side = VolumePaint.Of(VolumeFamily.Porcelain, BeamSide, 0f).With(c.Stone), other = VolumePaint.Of(VolumeFamily.Porcelain, BeamSide2, 0f).With(c.Stone), end = VolumePaint.Of(VolumeFamily.Porcelain, BeamEnd, 0f).With(c.Stone);
             m.Coffer(U, 3f * U, U, 0.075f, 0.05f, 0.018f, new VolumeFaces { Front = side, Back = side, Left = other, Right = other, Top = end, Bottom = end }, 0.32f);
             for (int k = 0; k < 4; k++)
             {
                 m.Push().Turn(0f, 1f, 0f, k * Pi / 2f).At(0f, 0f, -H + 0.018f);
-                Mark(m, 1, 0.36f, 0.018f, c.Leaf, carved: true);
+                Mark(m, 1, 0.42f, 0.018f, c.Leaf, carved: true);
                 m.Pop();
             }
         }
@@ -522,6 +581,11 @@ namespace Bloomlings.Playtest.Design
                 m.Push().Turn(1f, 0f, 0f, k == 0 ? Pi / 2f : -Pi / 2f).At(0f, 0f, -H + In);
                 Mark(m, 3, 0.36f, 0.018f, Rgba.White);
                 m.Pop();
+            }
+
+            if (cracked)
+            {
+                CrackRound(m, 0.319f, -0.3f, 0.319f, 0.3f, 0.36f);
             }
         }
 
@@ -561,12 +625,17 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static void Planter(VolumeModelBuilder m, Palette c, bool cracked)
+        private static void Planter(VolumeModelBuilder m, Palette c, bool cracked, bool blooms)
         {
-            float rim = H - (U * PhysicsVolumes.SetRimShare), top = U * 0.46f, foot = top * 0.78f;
+            float rim = H - (U * PhysicsVolumes.SetRimShare), top = U * 0.46f, foot = top * 0.84f;
             VolumePaint glaze = VolumePaint.Of(VolumeFamily.Porcelain, PotSide, 0.7f, 2).With(c.Bright), light = new VolumePaint(VolumeFamily.Porcelain, Ivory, default, 0.7f), soil = VolumePaint.Of(VolumeFamily.Matte, SoilTop);
-            m.Lathe(new VolumeProfile().Paint(glaze).To(0f, -H).To(foot - 0.03f, -H).Round(foot, -H, 0.02f).To(top, rim).Paint(light).Round(0.317f, rim, 0.022f).Round(0.317f, H, 0.03f).Round(0.258f, H, 0.02f).To(0.25f, H - 0.06f)
-                .Paint(soil).To(0f, H - 0.045f), 18);
+            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Porcelain, c.Bright, default, 0f)).To(0f, -H).To(foot - 0.03f, -H).Paint(glaze).Round(foot, -H, 0.02f).To(top, rim).Paint(light).Round(0.317f, rim, 0.026f).Round(0.317f, H, 0.03f).Round(0.258f, H, 0.02f).To(0.25f, H - 0.06f)
+                .Paint(soil).To(0.249f, H - 0.0598f).To(0f, H - 0.045f), 18);
+            if (blooms)
+            {
+                Bloom(m, c);
+            }
+
             float At(float y) => foot + ((top - foot) * (y - 0.055f + H - 0.045f) / (rim + H)) - 0.002f;
             for (int k = 0; k < 2; k++)
             {
@@ -574,18 +643,40 @@ namespace Bloomlings.Playtest.Design
                 Mark(m, 0, 0.32f, 0.018f, Ivory, VolumeFamily.Porcelain, y => At(y), 0.6f);
                 m.Pop();
             }
+
+            if (cracked)
+            {
+                CrackRound(m, At(-0.3f) + 0.03f, -0.3f, At(rim) + 0.026f, rim, 0.36f);
+            }
+        }
+
+        /// <summary>What grows in an open pot: one plump flower on its stem, two leaves.</summary>
+        private static void Bloom(VolumeModelBuilder m, Palette c)
+        {
+            var stem = new VolumePaint(VolumeFamily.Matte, C.Foliage.Mix(C.LawnLight, 0.3f));
+            m.Tube(new[] { 0f, H - 0.05f, 0f, 0.012f, H + 0.08f, 0.01f, 0f, H + 0.2f, 0.02f }, 0.022f, 0.018f, stem, -1f, 6, 3, LoftEnd.Flat, LoftEnd.Flat);
+            VolumePaint leaf = VolumePaint.Of(VolumeFamily.Matte, LeafBlade);
+            m.Leaf(0f, H - 0.03f, 0f, 0.8f, 0.6f, -0.25f, -0.3f, 0.5f, -0.8f, 0.27f, 0.14f, leaf, 0.05f);
+            m.Leaf(0f, H - 0.03f, 0f, -0.8f, 0.5f, -0.3f, 0.3f, 0.5f, -0.8f, 0.25f, 0.13f, leaf, 0.05f);
+
+            // Its head looks at the viewer and a little up; its back is petals too.
+            m.Push().At(0f, H + 0.21f, 0f).Turn(1f, 0f, 0f, 0.35f);
+            m.Emblem(Flower, 0.17f, 0.045f, 0.06f, VolumePaint.Of(VolumeFamily.Porcelain, Emblems[0], 0f).With(c.Petals));
+            m.Turn(0f, 1f, 0f, Pi);
+            m.Emblem(Flower, 0.17f, 0.02f, 0.05f, new VolumePaint(VolumeFamily.Porcelain, c.Petals, default, 0f));
+            m.Pop();
         }
 
         /// <summary>A toadstool's cap: a plump dome over its pale gills, its spots raised on it.</summary>
         private static void Toadstool(VolumeModelBuilder m, Palette c)
         {
-            VolumePaint skin = VolumePaint.Of(VolumeFamily.Porcelain, CapSide, 0.7f, 2).With(c.Cap), light = new VolumePaint(VolumeFamily.Porcelain, Ivory, default, 0f);
-            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Matte, C.CreamFace)).To(0f, -H).To(0.24f, -H).Paint(light).Round(0.272f, -H, 0.02f).To(0.29f, -0.25f)
-                .Paint(skin).Curve(0.325f, -0.236f, 0.316f, -0.16f, 3).Curve(0.3f, 0.06f, 0.2f, 0.215f, 5).Curve(0.12f, 0.32f, 0f, H, 4), 18);
+            VolumePaint skin = VolumePaint.Of(VolumeFamily.Porcelain, CapSide, 0.7f, 2).With(c.Cap), light = new VolumePaint(VolumeFamily.Porcelain, Ivory, default, 0f), gills = new VolumePaint(VolumeFamily.Matte, C.CreamFace.Mix(C.MinigameStoneWarm, 0.4f));
+            m.Lathe(new VolumeProfile().Paint(light).To(0f, -H).To(0.17f, -H).Round(0.2f, -H, 0.03f).Curve(0.165f, -0.2f, 0.175f, -0.1f, 3).Paint(gills).To(0.29f, -0.112f)
+                .Paint(skin).Curve(0.32f, -0.105f, 0.317f, -0.05f, 3).Curve(0.305f, 0.13f, 0.2f, 0.24f, 5).Curve(0.12f, 0.32f, 0f, H, 4), 18);
 
             // The dome's radius at a height, for the spots to lie on it.
-            static float At(float y) => y < 0.06f ? 0.314f - (0.35f * Sq(Math.Max(0f, y + 0.16f))) : 0.297f - (1.06f * (y - 0.06f) * (0.45f + (1.6f * (y - 0.06f))));
-            foreach ((float turn, float y, float size) in new[] { (-0.1f, -0.03f, 0.105f), (1.12f, -0.1f, 0.08f), (2.1f, 0.0f, 0.1f), (3.3f, -0.08f, 0.09f), (4.25f, 0.02f, 0.085f), (5.25f, -0.1f, 0.095f), (0.75f, 0.13f, 0.06f), (2.95f, 0.15f, 0.06f), (5.0f, 0.15f, 0.055f) })
+            static float At(float y) => 0.317f * MathF.Sqrt(Math.Max(0.02f, 1f - MathF.Pow(Math.Max(0f, y + 0.05f) / 0.375f, 2.15f)));
+            foreach ((float turn, float y, float size) in new[] { (-0.12f, 0.06f, 0.1f), (0.98f, -0.02f, 0.07f), (2.05f, 0.06f, 0.095f), (3.2f, 0.0f, 0.08f), (4.2f, 0.07f, 0.085f), (5.3f, -0.01f, 0.08f), (0.8f, 0.2f, 0.055f), (3.0f, 0.2f, 0.055f), (5.2f, 0.19f, 0.05f) })
             {
                 float r = At(y), lean = MathF.Atan2(At(y - 0.03f) - At(y + 0.03f), 0.06f);
                 m.Push().Turn(0f, 1f, 0f, turn).At(0f, y, -r + 0.004f).Turn(1f, 0f, 0f, lean);
@@ -603,12 +694,22 @@ namespace Bloomlings.Playtest.Design
 
             // The wall under the tiles, its flower on both faces.
             float inX = Half - (Thick * slope / U), inY = H - (Thick * slope / Half);
-            m.Panel(new[] { -inX, -H, inX, -H, 0f, inY }, U - 0.09f, 0.012f, VolumePaint.Of(VolumeFamily.Wood, GableFace).With(c.Stone), new VolumePaint(VolumeFamily.Wood, c.Stone), 0f, -0.12f);
+            m.Panel(new[] { -inX, -H, inX, -H, 0f, inY }, U - 0.09f, 0.012f, VolumePaint.Of(VolumeFamily.Porcelain, GableFace, 0f).With(c.Stone), new VolumePaint(VolumeFamily.Wood, c.Stone), 0f, -0.12f);
             for (int k = 0; k < 2; k++)
             {
                 m.Push().Turn(0f, 1f, 0f, k * Pi).At(0f, -0.1f, -H + 0.045f);
                 Mark(m, 0, 0.31f, 0.022f, c.Block, VolumeFamily.Wood);
                 m.Pop();
+            }
+
+            if (cracked)
+            {
+                for (int k = 0; k < 2; k++)
+                {
+                    m.Push().Turn(0f, 1f, 0f, k * Pi).At(0.02f, -0.07f, -H + 0.02f);
+                    m.Patch(0.62f, 0.44f, CrackPaint);
+                    m.Pop();
+                }
             }
 
             // The courses from the eaves up, each lying on the one under it.
@@ -627,7 +728,7 @@ namespace Bloomlings.Playtest.Design
                     if (row == Rows - 1)
                     {
                         // Cut upright at the ridge.
-                        b = (0f, H - 0.04f);
+                        b = (0f, H);
                         inner1 = (0f, inY);
                     }
 
@@ -635,6 +736,13 @@ namespace Bloomlings.Playtest.Design
                         (a.X + b.X + inner1.X + inner0.X) / 4f, (a.Y + b.Y + inner1.Y + inner0.Y) / 4f, 0f, (x, y) => ((side * x * ay) + (y * ax)) > ((a.X + b.X) * side * ay / 2f) + ((a.Y + b.Y) * ax / 2f) - 0.03f ? tile : tileEnd);
                 }
             }
+        }
+
+        /// <summary>How the wooden ones split (made after the sheet their insides are cut from).</summary>
+        private static class Grains
+        {
+            public static readonly VolumeGrain Block = new VolumeGrain(true, new[] { -0.12f, 0.1f }, 0.42f, 0.06f, Sheet, Split, Rgba.White);
+            public static readonly VolumeGrain Staves = new VolumeGrain(true, new[] { -0.21f, -0.08f, 0.07f, 0.2f }, 0.5f, 0.07f, Sheet, Split, Rgba.White, round: true, cap: H - 0.02f);
         }
 
         /// <summary>What each is inside when it breaks.</summary>
@@ -649,12 +757,13 @@ namespace Bloomlings.Playtest.Design
                 case PhysicsItemKind.Toadstool:
                     return new VolumeBreak(Ivory, 0.08f, Ivory.Mix(c.Cap, 0.25f), 12, wet: false);
                 case PhysicsItemKind.Block:
+                    return new VolumeBreak(fresh, 0.08f, C.WoodLight.Mix(C.WoodMid, 0.4f), 12, wet: false, grain: Grains.Block);
                 case PhysicsItemKind.Barrel:
-                    return new VolumeBreak(fresh, 0.07f, C.WoodLight.Mix(C.WoodMid, 0.4f), 12, wet: false);
+                    return new VolumeBreak(fresh, 0.05f, C.WoodLight.Mix(C.WoodMid, 0.4f), 12, wet: false, grain: Grains.Staves);
                 case PhysicsItemKind.Planter:
-                    return new VolumeBreak(C.CreamFace.Mix(C.ButtonOrange, 0.3f), 0.055f, C.WoodDark.Darken(0.2f), 22, wet: false);
+                    return new VolumeBreak(C.CreamFace.Mix(C.ButtonOrange, 0.3f), 0.055f, C.WoodDark.Darken(0.2f), 22, wet: false, bare: Open(item) ? item.Design + BareDesign : 0, loose: Open(item) ? item.Design + LooseDesign : 0);
                 case PhysicsItemKind.Gable:
-                    return new VolumeBreak(c.Tile.Lighten(0.25f), 0.08f, c.Tile.Lighten(0.1f), 20, wet: false);
+                    return new VolumeBreak(C.ButtonOrange.Mix(C.CreamFace, 0.45f), 0.08f, C.ButtonOrange.Mix(C.CreamFace, 0.3f), 20, wet: false);
                 default:
                     return default;
             }

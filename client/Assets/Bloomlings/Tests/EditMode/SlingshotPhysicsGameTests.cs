@@ -189,7 +189,7 @@ namespace Bloomlings.Client.Tests
         {
             // The owner's twenty of 2026-12-14 (plan §4.6) and the stone and the brick of the owner's word later that day ("round;
             // jars of different sizes, stones, bricks"): four classes read from the material, at most two hits, no counters.
-            Assert.That(PhysicsItems.All.Count, Is.EqualTo(22));
+            Assert.That(PhysicsItems.All.Count, Is.EqualTo(30), "and the building set's eight of 2026-12-22");
             Assert.That(PhysicsItems.All.Select(s => s.Kind), Is.EqualTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()), "one spec a kind, in order");
             foreach (PhysicsItemSpec spec in PhysicsItems.All)
             {
@@ -213,10 +213,10 @@ namespace Bloomlings.Client.Tests
                 Assert.That(spec.Rolling, flat ? Is.EqualTo(0f) : Is.GreaterThan(0f), spec.Kind + ": what is round is held back as it rolls, what is flat never rolls");
             }
 
-            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Pops), Is.EqualTo(6));
-            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Cracks), Is.EqualTo(7));
-            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Shoves), Is.EqualTo(5));
-            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Stone), Is.EqualTo(4));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Pops), Is.EqualTo(8));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Cracks), Is.EqualTo(11));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Shoves), Is.EqualTo(6));
+            Assert.That(PhysicsItems.All.Count(s => s.Class == PhysicsClass.Stone), Is.EqualTo(5));
             Assert.That(PhysicsItems.Of(PhysicsItemKind.Can).Breakable, Is.False, "tin cans are knocked off, never broken (the owner)");
 
             // Thresholds rise from glass to wood; the mossy stone is the densest.
@@ -777,7 +777,7 @@ namespace Bloomlings.Client.Tests
         public void EveryKind_StandsOnTheTableInSomeStage()
         {
             var used = PhysicsItems.Stages.SelectMany(s => s.Pieces).Select(p => p.Kind).ToHashSet();
-            Assert.That(used, Is.EquivalentTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>()));
+            Assert.That(used, Is.EquivalentTo(Enum.GetValues(typeof(PhysicsItemKind)).Cast<PhysicsItemKind>().Where(k => !PhysicsSet.Has(k))), "the building set stands on its own drafts (SlingshotPhysicsSetTests)");
         }
 
         [Test]

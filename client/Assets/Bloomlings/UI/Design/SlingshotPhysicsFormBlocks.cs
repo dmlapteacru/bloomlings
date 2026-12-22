@@ -211,5 +211,18 @@ namespace Bloomlings.Client.UI.Design
                 return V((r + lift) * sin, y, -(r + lift) * cos, (nx * cos) + (nz * sin), ny, -(nz * cos) + (nx * sin), s, t);
             }
         }
+
+        /// <summary>A flat picture <paramref name="width"/> by <paramref name="height"/> facing −z round the frame's origin (cracks laid over a side: its region mostly clear).</summary>
+        public void Patch(float width, float height, VolumePaint paint)
+        {
+            VolumePaint keep = _paint;
+            _paint = paint;
+            Begin();
+            int a = V(-width / 2f, height / 2f, 0f, 0f, 0f, -1f, 0f, 0f), b = V(width / 2f, height / 2f, 0f, 0f, 0f, -1f, 1f, 0f);
+            int c = V(width / 2f, -height / 2f, 0f, 0f, 0f, -1f, 1f, 1f), d = V(-width / 2f, -height / 2f, 0f, 0f, 0f, -1f, 0f, 1f);
+            Quad(a, b, c, d);
+            End();
+            _paint = keep;
+        }
     }
 }

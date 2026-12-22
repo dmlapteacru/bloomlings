@@ -844,7 +844,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>Whether its pieces glint along their edges (glass and glaze; never clay or fruit).</summary>
-        private bool Shiny => _kind == PhysicsItemKind.Jar || _kind == PhysicsItemKind.Bottle || _kind == PhysicsItemKind.Cup || _kind == PhysicsItemKind.Plate || _kind == PhysicsItemKind.Vase;
+        private bool Shiny => _kind == PhysicsItemKind.Jar || _kind == PhysicsItemKind.Bottle || _kind == PhysicsItemKind.Cup || _kind == PhysicsItemKind.Plate || _kind == PhysicsItemKind.Vase || _kind == PhysicsItemKind.Preserve;
 
         /// <summary>What was in it: round drops with a light on each, or crumbs, dropping from among the pieces.</summary>
         private void Spill(float since, float iu, float iv)

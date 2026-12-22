@@ -458,7 +458,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             BarrelStaves = new PhysicsProfile((0.9f, -1f), (1f, -0.42f), (1f, 0.42f), (0.9f, 1f)),
             ChurnBody = new PhysicsProfile((0.95f, -1f), (1f, -0.96f), (1f, 0.96f), (0.95f, 1f)),
             PreserveGlass = new PhysicsProfile((0.9f, -1f), (1f, -0.82f), (1f, 0.74f), (0.93f, 1f)),
-            CapDome = new PhysicsProfile((0.86f, -1f), (1f, -0.74f), (0.97f, -0.2f), (0.8f, 0.36f), (0.48f, 0.8f), (0.2f, 1f));
+            CapDome = new PhysicsProfile((0.62f, -1f), (1f, -0.2f), (0.97f, 0.16f), (0.8f, 0.55f), (0.46f, 0.88f), (0.18f, 1f));
 
         /// <summary>Whether a stage gives the kind its length along its width (a plank, a slab).</summary>
         public static bool Spans(PhysicsItemKind kind) => kind == PhysicsItemKind.Plank || kind == PhysicsItemKind.Slab;
@@ -675,7 +675,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     float rim = h * SetRimShare;
                     return new[]
                     {
-                        new PhysicsPart(PhysicsPartShape.Frustum, 0f, bottom + ((h - rim) / 2f), 0f, w * 0.92f, h - rim, w * 0.92f, 0.78f),
+                        new PhysicsPart(PhysicsPartShape.Frustum, 0f, bottom + ((h - rim) / 2f), 0f, w * 0.92f, h - rim, w * 0.92f, 0.84f),
                         Disc(0f, (h / 2f) - rim, w, rim),
                     };
                 }

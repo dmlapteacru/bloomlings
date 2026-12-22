@@ -470,6 +470,12 @@ namespace Bloomlings.Playtest.Design
             PhysicsItemKind.Boot => (BootYellow, C.WoodDark, C.CreamTop),
             PhysicsItemKind.Boulder => (BoulderStone, SlingshotPhysicsMatcaps.Deepen(BoulderStone, 0.8f, 0.1f), C.CreamFace.Mix(C.TileStone, 0.35f)),
             PhysicsItemKind.Stone => (RiverStone, C.TileStoneEdge, C.CreamFace.Mix(C.TileStone, 0.35f)),
+            PhysicsItemKind.Preserve => (C.MinigameShardLilac.Mix(C.MinigameShardBlue, 0.4f), Jam, C.MinigameShardPink.Mix(Rgba.White, 0.4f)),
+            PhysicsItemKind.Planter or PhysicsItemKind.Gable => (Clay, C.WoodDark.Darken(0.2f), C.CreamFace.Mix(Clay, 0.3f)),
+            PhysicsItemKind.Churn => (CanBlue, C.CreamTop, Rgba.White),
+            PhysicsItemKind.Beam => (C.CreamFace.Mix(C.TileStone, 0.3f), C.TileStoneEdge, C.CreamTop),
+            PhysicsItemKind.Toadstool => (C.CreamTop, C.BadgeHard, Rgba.White),
+            PhysicsItemKind.Block or PhysicsItemKind.Barrel => (C.WoodMid, C.WoodDarkTop, C.WoodLight),
             PhysicsItemKind.Brick => (BrickRed, C.CreamLip.Mix(C.StoneTop, 0.5f), C.CreamFace.Mix(BrickRed, 0.3f)),
             _ => (C.StoneFace, C.StoneLip, C.CreamFace),
         };

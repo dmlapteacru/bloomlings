@@ -26,6 +26,8 @@
     <!-- Slingshot+'s things as whole forms: engine-free recipes of the playtest's, checked here against the physics' colliders. -->
     <Compile Include="../../playtest/design/SlingshotFormsYard.cs" />
     <Compile Include="SlingshotFormsYardTests.cs" />
+    <Compile Include="../../playtest/design/SlingshotFormsSet.cs" />
+    <Compile Include="SlingshotFormsSetTests.cs" />
     <!-- Unity's test framework ships NUnit 3; NUnit 4 has no netstandard build. -->
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

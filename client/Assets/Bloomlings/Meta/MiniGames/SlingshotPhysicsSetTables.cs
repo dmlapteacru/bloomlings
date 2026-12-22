@@ -109,15 +109,18 @@ namespace Bloomlings.Client.Meta.MiniGames
             /// <summary>Lying along the table, on both rows.</summary>
             public Layout Laid(PhysicsItemKind kind, params float[] at) => Rows(kind, PhysicsPose.LyingX, 0, 2, at);
 
+            /// <summary>One alone, astride the two rows: what crowns a tower.</summary>
+            public Layout Crown(PhysicsItemKind kind, params float[] at) => Rows(kind, PhysicsPose.Upright, 0.5f, 1, at);
+
             /// <summary>In one row only (−1: before the two).</summary>
             public Layout In(int row, PhysicsItemKind kind, params float[] at) => Rows(kind, PhysicsPose.Upright, row, 1, at);
 
             /// <summary>Lying with their lids to the viewer, on both rows.</summary>
             public Layout Ends(PhysicsItemKind kind, params float[] at) => Rows(kind, PhysicsPose.LyingZ, 0, 2, at);
 
-            private Layout Rows(PhysicsItemKind kind, PhysicsPose pose, int from, int count, float[] at)
+            private Layout Rows(PhysicsItemKind kind, PhysicsPose pose, float from, int count, float[] at)
             {
-                for (int row = from + count - 1; row >= from; row--)
+                for (float row = from + count - 1; row >= from; row--)
                 {
                     foreach (float x in at)
                     {
@@ -141,13 +144,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             .Both(Block, -3f, -1f, 1f, 3f).Ends(Barrel, -2f, 0f, 2f)
             .Both(Block, -2f, 0f, 2f).Ends(Barrel, -1f, 1f)
             .Both(Block, -1f, 1f).Ends(Barrel, 0f)
-            .Both(Pot, 0f);
+            .Crown(Pot, 0f);
 
         // 3. A door under a gable, a tower at each side.
         private static Layout Gate() => new Layout(PhysicsSetPalette.Fair, PhysicsSetEmblem.Leaf)
             .Both(Churn, -3f, 3f).Both(Block, -2f, 2f).Both(Beam, -1f, 1f).Both(Block, -2f, 2f).Both(Block, -2f, 2f)
             .Laid(Beam, 0f).Both(Barrel, -3f, 3f).Both(Jar, -2f, 2f)
-            .Both(Gable, 0f).Both(Cap, -3f, 3f);
+            .Both(Gable, 0f).Crown(Cap, -3f, 3f);
 
         // 4. A wall with three windows, a flower pot in each, barrels for its battlements.
         private static Layout Wall() => new Layout(PhysicsSetPalette.Berry, PhysicsSetEmblem.Flower)
@@ -160,7 +163,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private static Layout Bridge() => new Layout(PhysicsSetPalette.Sky, PhysicsSetEmblem.Acorn)
             .Both(Churn, -3f, 3f).Both(Block, -2f, 2f).Both(Beam, -1f, 1f).Both(Barrel, -2f, 2f).Both(Block, -2f, 2f)
             .Laid(Beam, 0f).Both(Block, -3f, -2f, 2f, 3f)
-            .Both(Jar, -1f, 0f, 1f).Both(Cap, -3f, 3f);
+            .Both(Jar, -1f, 0f, 1f).Crown(Cap, -3f, 3f);
 
         // 6. A tower on each table.
         private static Layout TwinTowers()
@@ -176,14 +179,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             .Laid(Beam, -1.5f, 1.5f)
             .Both(Churn, -2.5f, -0.5f, 0.5f, 2.5f).Both(Block, -1.5f, 1.5f).Both(Pot, -1.5f, 1.5f)
             .Laid(Beam, -1.5f, 1.5f)
-            .Both(Gable, 0f).Both(Cap, -2.5f, 2.5f);
+            .Both(Gable, 0f).Crown(Cap, -2.5f, 2.5f);
 
         // 8. Towers, walls, a keep with a gate full of jam, and a low wall before it.
         private static Layout Castle() => new Layout(PhysicsSetPalette.Berry, PhysicsSetEmblem.Acorn, 0.32f)
             .Both(Churn, -3f, 3f).Both(Beam, -1f, 1f).Both(Block, -2f, 2f).Both(Jar, 0f).Both(Block, -2f, 2f).Both(Jar, 0f).Both(Block, -2f, 2f).Both(Jar, 0f)
             .Laid(Beam, 0f).Both(Barrel, -3f, -2f, 2f, 3f)
             .Both(Block, -1f, 0f, 1f).Both(Barrel, -3f, 3f)
-            .Both(Gable, 0f).Both(Cap, -3f, 3f)
+            .Both(Gable, 0f).Crown(Cap, -3f, 3f)
             .In(-1, Barrel, -3f, -2f, 2f, 3f);
     }
 }
