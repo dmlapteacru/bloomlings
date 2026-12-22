@@ -21,7 +21,7 @@ namespace Bloomlings.Playtest.Design
     public static class SlingshotPhysicsVolumeArt
     {
         /// <summary>The free solids' tags: the table's top (it catches the blob shadows), its apron and legs, the acorn.</summary>
-        public const int TableTop = 1, TableApron = 2, TableLeg = 3, Acorn = 4;
+        public const int TableTop = SlingshotFormsBoards.TopTag, TableApron = 2, TableLeg = SlingshotFormsBoards.LegTag, Acorn = 4;
 
         /// <summary>The table's legs and apron (cells), the legs set in from the ends and the edges.</summary>
         public const float LegSize = 0.3f, LegInsetX = 0.42f, LegInsetZ = 0.3f, ApronHeight = 0.22f;
@@ -164,12 +164,17 @@ namespace Bloomlings.Playtest.Design
         /// (<paramref name="next"/>), so a table's first frame finds its forms made. What only earlier tables wore is let go. A form asked for
         /// meanwhile is waited for or built where it is asked for.
         /// </summary>
-        public static System.Threading.Tasks.Task Prepare(IReadOnlyList<VolumeItem> now, Func<IReadOnlyList<VolumeItem>> next)
+        public static System.Threading.Tasks.Task Prepare(IReadOnlyList<VolumeItem> now, Func<IReadOnlyList<VolumeItem>> next, IReadOnlyList<(IReadOnlyList<PhysicsBoard> Boards, int Look)>? tables = null)
         {
             int table = VolumeForms.NewTable();
             return System.Threading.Tasks.Task.Run(() =>
             {
                 var few = new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Math.Min(3, Environment.ProcessorCount - 1)) };
+                foreach ((IReadOnlyList<PhysicsBoard> boards, int look) in tables ?? Array.Empty<(IReadOnlyList<PhysicsBoard>, int)>())
+                {
+                    SlingshotFormsBoards.Prepare(Look, boards, look);
+                }
+
                 for (int t = 0; t < 2; t++)
                 {
                     IReadOnlyList<VolumeItem> items = t == 0 ? now : next();
@@ -235,6 +240,8 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 Ask(SlingshotFormsYard.SheetOf(VolumeItem.NoKind).Texture);
+                Ask(SlingshotFormsBoards.Sheet.Texture);
+                Ask(SlingshotFormsBoards.Earth);
                 Ask(VolumeSheet.White.Texture);
                 Ask(SlingshotPhysicsMatcaps.Blob(Rgba.White));
                 SlingshotPhysicsArt.WarmCrumbs(p);
@@ -354,7 +361,7 @@ namespace Bloomlings.Playtest.Design
 
             for (int k = 0; k < KindCount; k++)
             {
-                if ((list.Kinds & (1 << k)) != 0)
+                if ((list.Kinds & (1L << k)) != 0)
                 {
                     p.Mark(Slot((PhysicsItemKind)k));
                 }
@@ -523,11 +530,17 @@ namespace Bloomlings.Playtest.Design
             public VolumeBreak Break(in VolumeItem item) => SlingshotFormsSet.Draws(item.Kind) ? SlingshotFormsSet.Break(item) : SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Break(item) : SlingshotFormsYard.Break(item);
 
             /// <summary>Every kind is a whole form: the laid table's things and the yard's (with the acorn), each in a file of its own.</summary>
-            public long FormKey(in VolumeItem item) => SlingshotFormsSet.Draws(item.Kind) ? SlingshotFormsSet.Key(item) : SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
+            public long FormKey(in VolumeItem item) => SlingshotFormsBoards.Draws(item) ? SlingshotFormsBoards.Key(item)
+                : SlingshotFormsSet.Draws(item.Kind) ? SlingshotFormsSet.Key(item)
+                : SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
 
             public void Form(VolumeModelBuilder m, in VolumeItem item)
             {
-                if (SlingshotFormsSet.Draws(item.Kind))
+                if (SlingshotFormsBoards.Draws(item))
+                {
+                    SlingshotFormsBoards.Form(m, item);
+                }
+                else if (SlingshotFormsSet.Draws(item.Kind))
                 {
                     SlingshotFormsSet.Build(m, item);
                 }

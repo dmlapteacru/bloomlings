@@ -140,6 +140,11 @@ for (int i = 0; i < args.Length; i++)
         // --slingshot-breaks <out.png> [Kind:look[:shut],..]: how things break, eight moments each, at twice the game's size and at it (SlingshotFormsGallery)
         return SlingshotFormsGallery.Breaks(args[i + 1], i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : null);
     }
+    else if (args[i] == "--slingshot-camera" && i + 1 < args.Length)
+    {
+        // --slingshot-camera <degrees>, before one of Slingshot+'s review tools: its pictures through a camera of so many degrees (PhysicsView.CameraDegrees)
+        PhysicsView.CameraDegrees = float.Parse(args[++i], System.Globalization.CultureInfo.InvariantCulture);
+    }
     else if (args[i] == "--slingshot-film" && i + 4 < args.Length)
     {
         // --slingshot-film <table 1-6, a trial pack: stall, cans, bricks, jars, or draft-1 to draft-8, the building set's> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)
@@ -156,6 +161,22 @@ for (int i = 0; i < args.Length; i++)
     {
         // --slingshot-textures <out.png> [folder] [pixels]: the building set painted by the game and in flat pictures on the templates, side by side (SlingshotSetReview)
         return SlingshotSetReview.Textures(args[i + 1], i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : null, i + 3 < args.Length && int.TryParse(args[i + 3], out int side) ? side : 512);
+    }
+    else if (args[i] == "--slingshot-stage" && i + 1 < args.Length)
+    {
+        // --slingshot-stage <out dir> [scene,scene…|all] [degrees]: Slingshot+'s scene, its tables, ground and shadows, and through a camera of so many degrees (SlingshotStageReview)
+        string? scenesAsked = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) && args[i + 2] != "all" ? args[i + 2] : null;
+        return SlingshotStageReview.Run(args[i + 1], scenesAsked, i + 3 < args.Length && float.TryParse(args[i + 3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float degrees) ? degrees : 0f);
+    }
+    else if (args[i] == "--slingshot-scene")
+    {
+        // --slingshot-scene [degrees]: the tables and what stands, falls and lies round them, drawn in the renderer's order against a true depth picture (SlingshotSceneCheck)
+        return SlingshotSceneCheck.Run(i + 1 < args.Length && float.TryParse(args[i + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float seen) ? seen : 0f);
+    }
+    else if (args[i] == "--slingshot-view" && i + 1 < args.Length)
+    {
+        // --slingshot-view <out.png>: three moments of Slingshot+ without perspective and through a gentle camera, for the owner (SlingshotStageReview)
+        return SlingshotStageReview.Compare(args[i + 1]);
     }
     else if (args[i] == "--slingshot-forms" && i + 1 < args.Length)
     {

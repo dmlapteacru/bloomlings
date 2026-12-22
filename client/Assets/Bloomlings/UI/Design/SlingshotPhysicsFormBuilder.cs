@@ -145,8 +145,8 @@ namespace Bloomlings.Client.UI.Design
 
         // ---- Vertices, triangles, pieces ----
 
-        /// <summary>A vertex at a point of the present frame with its normal, at (s, t) of the present paint's region (0–1 each).</summary>
-        private int V(float x, float y, float z, float nx, float ny, float nz, float s, float t)
+        /// <summary>Room for one more vertex: its number.</summary>
+        private int Room()
         {
             VolumeModel m = _m;
             if (m.Vertices == m.X.Length)
@@ -167,7 +167,14 @@ namespace Bloomlings.Client.UI.Design
                 Array.Resize(ref m.Tall, n);
             }
 
-            int i = m.Vertices++;
+            return m.Vertices++;
+        }
+
+        /// <summary>A vertex at a point of the present frame with its normal, at (s, t) of the present paint's region (0–1 each).</summary>
+        private int V(float x, float y, float z, float nx, float ny, float nz, float s, float t)
+        {
+            VolumeModel m = _m;
+            int i = Room();
             y = Math.Max(y, _floor);
             Along(_f, x, y, z, out m.X[i], out m.Y[i], out m.Z[i]);
             m.X[i] += _f.Ox;
@@ -1729,6 +1736,7 @@ namespace Bloomlings.Client.UI.Design
         internal VolumeModel Build()
         {
             VolumeModel m = _m;
+            Divide();
             Weld(m);
             FindEdges(m);
             float reach = 0f;
@@ -1761,6 +1769,190 @@ namespace Bloomlings.Client.UI.Design
             m.OwnGlints = m.Glossy && own;
             Trim(m);
             return m;
+        }
+
+        /// <summary>
+        /// The longest a triangle's side may be (cells): the sun's shadows are asked at the vertices (<see cref="VolumeSun"/>), so a tin's
+        /// long side or a slab's front needs some between its ends, or an acorn's shadow would fall through. A form of
+        /// many long thin parts (a crate of slats) is cut only on its outside, where shadows fall, and in longer steps if that is
+        /// still too much, so that it has no more than about <see cref="Enough"/> triangles (or a few more than it was made of).
+        /// </summary>
+        private const float Longest = 0.18f;
+
+        private const int Enough = 2100;
+
+        /// <summary>
+        /// Cuts every triangle with a longer side than <see cref="Longest"/> at the middles of its long sides, until none is left. A side is
+        /// cut the same in both the triangles it belongs to, so nothing opens; the pieces stay in their triangles' order.
+        /// </summary>
+        private void Divide()
+        {
+            VolumeModel m = _m;
+            float longest = Longest;
+            bool shell = false;
+            (float X0, float X1, float Y0, float Y1, float Z0, float Z1) box = Bounds();
+            shell = Cut(longest) > Math.Max(Enough, m.Triangles);
+            while (longest < 4f && Cut(longest) > Math.Max(Enough, m.Triangles + 300))
+            {
+                longest *= 1.25f;
+            }
+
+            var middles = new Dictionary<(int, int), int>();
+            for (int pass = 0; pass < 5; pass++)
+            {
+                bool any = false;
+                for (int k = 0; k < m.Triangles * 3 && !any; k++)
+                {
+                    int t = k / 3 * 3;
+                    any = Long(m.Tri[k], m.Tri[t + ((k + 1) % 3)]);
+                }
+
+                if (!any)
+                {
+                    return;
+                }
+
+                int count = m.Triangles, was = 0;
+                int[] tri = m.Tri, picture = m.Picture;
+                m.Tri = new int[tri.Length * 2];
+                m.Fx = new float[tri.Length];
+                m.Fy = new float[tri.Length];
+                m.Fz = new float[tri.Length];
+                m.Picture = new int[tri.Length];
+                m.Triangles = 0;
+                middles.Clear();
+                for (int p = 0; p < m.PieceCount; p++)
+                {
+                    ref VolumeModel.Piece piece = ref m.Pieces[p];
+                    int first = m.Triangles;
+                    for (int t = piece.First; t < piece.First + piece.Count; t++)
+                    {
+                        _picture = picture[t];
+                        int a = tri[t * 3], b = tri[(t * 3) + 1], c = tri[(t * 3) + 2];
+                        int ab = Long(a, b) ? Middle(a, b) : -1, bc = Long(b, c) ? Middle(b, c) : -1, ca = Long(c, a) ? Middle(c, a) : -1;
+                        if (ab < 0 && bc >= 0)
+                        {
+                            // Turned so the first cut side comes first.
+                            (a, b, c, ab, bc, ca) = (b, c, a, bc, ca, ab);
+                        }
+                        else if (ab < 0 && ca >= 0)
+                        {
+                            (a, b, c, ab, bc, ca) = (c, a, b, ca, ab, bc);
+                        }
+
+                        if (ab < 0)
+                        {
+                            Tri(a, b, c);
+                        }
+                        else if (bc < 0 && ca < 0)
+                        {
+                            Tri(a, ab, c);
+                            Tri(ab, b, c);
+                        }
+                        else if (bc >= 0 && ca >= 0)
+                        {
+                            Tri(a, ab, ca);
+                            Tri(ab, b, bc);
+                            Tri(ca, bc, c);
+                            Tri(ab, bc, ca);
+                        }
+                        else if (bc >= 0)
+                        {
+                            Tri(ab, b, bc);
+                            Quad(a, ab, bc, c);
+                        }
+                        else
+                        {
+                            Tri(a, ab, ca);
+                            Quad(ab, b, c, ca);
+                        }
+                    }
+
+                    piece.First = first;
+                    piece.Count = m.Triangles - first;
+                    was += piece.Count;
+                }
+
+                _picture = -1;
+                if (was < count)
+                {
+                    throw new InvalidOperationException("a form's triangles belong to its pieces");
+                }
+            }
+
+            // About how many triangles there would be with no side longer than this.
+            float Cut(float most)
+            {
+                float sum = 0f;
+                for (int t = 0; t < m.Triangles; t++)
+                {
+                    float p = Halves(m.Tri[t * 3], m.Tri[(t * 3) + 1], most), q = Halves(m.Tri[(t * 3) + 1], m.Tri[(t * 3) + 2], most), r = Halves(m.Tri[(t * 3) + 2], m.Tri[t * 3], most), least = Math.Min(p, Math.Min(q, r)), long1 = Math.Max(p, Math.Max(q, r)), long2 = p + q + r - least - long1;
+                    sum += least < 1.5f ? long1 + long2 - 1f : long1 * long2;
+                }
+
+                return sum;
+            }
+
+            float Halves(int a, int b, float most)
+            {
+                if (shell && !Outside(a, b))
+                {
+                    return 1f;
+                }
+
+                float l = MathF.Sqrt(Sq(m.X[a] - m.X[b]) + Sq(m.Y[a] - m.Y[b]) + Sq(m.Z[a] - m.Z[b])), n = 1f;
+                for (; l > most; l /= 2f)
+                {
+                    n *= 2f;
+                }
+
+                return n;
+            }
+
+            (float, float, float, float, float, float) Bounds()
+            {
+                float x0 = float.MaxValue, x1 = float.MinValue, y0 = float.MaxValue, y1 = float.MinValue, z0 = float.MaxValue, z1 = float.MinValue;
+                for (int i = 0; i < m.Vertices; i++)
+                {
+                    (x0, x1) = (Math.Min(x0, m.X[i]), Math.Max(x1, m.X[i]));
+                    (y0, y1) = (Math.Min(y0, m.Y[i]), Math.Max(y1, m.Y[i]));
+                    (z0, z1) = (Math.Min(z0, m.Z[i]), Math.Max(z1, m.Z[i]));
+                }
+
+                return (x0, x1, y0, y1, z0, z1);
+            }
+
+            // Whether a side lies on one of its box's six sides: what the sun and other things' shadows reach.
+            bool Outside(int a, int b)
+            {
+                const float Near = 0.06f;
+                return Math.Max(m.X[a], m.X[b]) < box.X0 + Near || Math.Min(m.X[a], m.X[b]) > box.X1 - Near || Math.Max(m.Y[a], m.Y[b]) < box.Y0 + Near || Math.Min(m.Y[a], m.Y[b]) > box.Y1 - Near
+                    || Math.Max(m.Z[a], m.Z[b]) < box.Z0 + Near || Math.Min(m.Z[a], m.Z[b]) > box.Z1 - Near;
+            }
+
+            bool Long(int a, int b) => (!shell || Outside(a, b)) && Sq(m.X[a] - m.X[b]) + Sq(m.Y[a] - m.Y[b]) + Sq(m.Z[a] - m.Z[b]) > longest * longest;
+
+            int Middle(int a, int b)
+            {
+                (int, int) key = a < b ? (a, b) : (b, a);
+                if (middles.TryGetValue(key, out int made))
+                {
+                    return made;
+                }
+
+                int i = Room();
+                float nx = m.Nx[a] + m.Nx[b], ny = m.Ny[a] + m.Ny[b], nz = m.Nz[a] + m.Nz[b];
+                Unit(ref nx, ref ny, ref nz);
+                (m.X[i], m.Y[i], m.Z[i]) = ((m.X[a] + m.X[b]) / 2f, (m.Y[a] + m.Y[b]) / 2f, (m.Z[a] + m.Z[b]) / 2f);
+                (m.Nx[i], m.Ny[i], m.Nz[i]) = (nx, ny, nz);
+                (m.S[i], m.T[i]) = ((m.S[a] + m.S[b]) / 2f, (m.T[a] + m.T[b]) / 2f);
+                m.Color[i] = m.Color[a].Equals(m.Color[b]) ? m.Color[a] : m.Color[a].Mix(m.Color[b], 0.5f);
+                m.Family[i] = m.Family[a];
+                m.Gloss[i] = (byte)((m.Gloss[a] + m.Gloss[b]) / 2);
+                m.Tall[i] = m.Tall[a] >= 0f && m.Tall[b] >= 0f ? (m.Tall[a] + m.Tall[b]) / 2f : -1f;
+                m.Open[i] = 255;
+                return middles[key] = i;
+            }
         }
 
         /// <summary>Gives back the room the arrays grew past what the form took: a hundred forms are kept for a page.</summary>

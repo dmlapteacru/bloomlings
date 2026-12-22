@@ -634,8 +634,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return null;
             }
 
-            (float ox, float oy, float oz) = PhysicsView.Unproject(u, v, -RayStart);
-            (float dx, float dy, float dz) = PhysicsView.Direction;
+            ((float ox, float oy, float oz), (float dx, float dy, float dz)) = PhysicsView.Ray(u, v, RayStart);
             JVector origin = new JVector(ox, oy, oz), direction = new JVector(dx, dy, dz);
             PhysicsItem? best = null;
             float nearest = float.MaxValue;

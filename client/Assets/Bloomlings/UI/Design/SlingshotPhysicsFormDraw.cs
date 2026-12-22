@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Bloomlings.Client.Meta.MiniGames;
 
 namespace Bloomlings.Client.UI.Design
 {
@@ -18,14 +19,19 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The build it was last used in.</summary>
         public int Frame = -1;
         public VolumeModel? Model;
+        /// <summary>Where it stood, and through what camera, when it was turned last.</summary>
+        public float BuiltX, BuiltY, BuiltZ, Degrees;
         public float Cx, Cy, Cz, Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz, Size = 1f;
         public int Near;
+
+        /// <summary>What stood between the sun and it when it was lit last (<see cref="VolumeSun.Seen"/>).</summary>
+        public int Sun;
 
         /// <summary>How much it has been moving of late (0 at rest, 1 in full motion): its shadow on the ground follows, never jumping when a pack stirs.</summary>
         public float Stir;
 
         // The model's vertices toward the viewer: how squarely lit (a colour), and what the neighbours keep from them.
-        public float[] R = Array.Empty<float>(), G = Array.Empty<float>(), B = Array.Empty<float>(), Keep = Array.Empty<float>();
+        public float[] R = Array.Empty<float>(), G = Array.Empty<float>(), B = Array.Empty<float>(), Keep = Array.Empty<float>(), Shade = Array.Empty<float>();
         public int[] Seen = Array.Empty<int>();
         public int SeenCount;
 
@@ -80,8 +86,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The squares a piece must share with a glossy one behind it for that one's glints to be laid before it.</summary>
         private const int Spills = 2;
 
-        /// <summary>How far past a silhouette the soft border's far corners look on the sheet (a share of it: a tenth of a texel): a triangle with no size on the picture is not drawn at all.</summary>
-        private const float Aside = 3e-4f;
+        /// <summary>How far past a silhouette the soft border's far corners look on the sheet (a share of it: a part of a texel): a triangle with no size on the picture is not drawn at all.</summary>
+        private const float Aside = 5e-4f;
 
         private static readonly float Cos = SlingshotPhysicsVolume.Cos, Sin = SlingshotPhysicsVolume.Sin;
 
@@ -111,10 +117,17 @@ namespace Bloomlings.Client.UI.Design
         private int _w, _h;
 
         /// <summary>Whether form <paramref name="e"/> can be drawn where <paramref name="node"/> stands with no more than a move (it did not turn).</summary>
-        public static bool Holds(VolumeFormEntry e, VolumeModel model, in VolumeRenderer.Node node)
+        public static bool Holds(VolumeFormEntry e, VolumeModel model, in VolumeRenderer.Node node, in VolumeItem item)
         {
             const float Turn = 5e-4f;
-            return e.Valid && ReferenceEquals(e.Model, model) && Math.Abs(e.Size - node.Size) < Turn
+
+            // A camera sees more of another side as a thing moves: it is turned again, but for a hair's move.
+            if (PhysicsView.Camera && (item.X != e.BuiltX || item.Y != e.BuiltY || item.Z != e.BuiltZ) && Math.Abs(item.X - e.BuiltX) + Math.Abs(item.Y - e.BuiltY) + Math.Abs(item.Z - e.BuiltZ) > 2e-3f)
+            {
+                return false;
+            }
+
+            return e.Valid && e.Degrees == PhysicsView.CameraDegrees && ReferenceEquals(e.Model, model) && Math.Abs(e.Size - node.Size) < Turn
                 && Math.Abs(e.Ax - node.Ax) < Turn && Math.Abs(e.Ay - node.Ay) < Turn && Math.Abs(e.Az - node.Az) < Turn
                 && Math.Abs(e.Bx - node.Bx) < Turn && Math.Abs(e.By - node.By) < Turn && Math.Abs(e.Bz - node.Bz) < Turn;
         }
@@ -124,7 +137,9 @@ namespace Bloomlings.Client.UI.Design
         {
             e.Model = m;
             e.Valid = true;
+            e.Degrees = PhysicsView.CameraDegrees;
             (e.Cx, e.Cy, e.Cz) = (x, y, z);
+            (e.BuiltX, e.BuiltY, e.BuiltZ) = (x, y, z);
             e.Size = node.Size;
             (e.Ax, e.Ay, e.Az, e.Bx, e.By, e.Bz, e.Wx, e.Wy, e.Wz) = (node.Ax, node.Ay, node.Az, node.Bx, node.By, node.Bz, node.Wx, node.Wy, node.Wz);
             e.Near = 0;
@@ -190,18 +205,59 @@ namespace Bloomlings.Client.UI.Design
                 e.G = new float[n];
                 e.B = new float[n];
                 e.Keep = new float[n];
+                e.Shade = new float[n];
                 e.Seen = new int[n];
             }
         }
 
+        /// <summary>Toward the viewer from the form's middle, in the form's frame (with a camera the eye's way, not the view plane's).</summary>
+        private static void Toward(VolumeFormEntry e, out float tx, out float ty, out float tz)
+        {
+            (float x, float y, float z) = PhysicsView.Toward(e.Cx, e.Cy, e.Cz);
+            tx = (x * e.Ax) + (y * e.Ay) + (z * e.Az);
+            ty = (x * e.Bx) + (y * e.By) + (z * e.Bz);
+            tz = (x * e.Wx) + (y * e.Wy) + (z * e.Wz);
+        }
+
+        /// <summary>How far a glint moves on a form the camera sees aslant: half the way the eye's direction leans on the page.</summary>
+        private static (float U, float V) Glance(VolumeFormEntry e)
+        {
+            (float x, float y, float z) = PhysicsView.Toward(e.Cx, e.Cy, e.Cz);
+            return (x / 2f, ((y * Cos) + (z * Sin)) / 2f);
+        }
+
+        private float _glanceU, _glanceV;
+
         private void Turned(VolumeFormEntry e, VolumeModel m)
         {
             // Toward the viewer, in the form's frame.
-            float tx = (e.Ay * Sin) - (e.Az * Cos), ty = (e.By * Sin) - (e.Bz * Cos), tz = (e.Wy * Sin) - (e.Wz * Cos);
+            Toward(e, out float tx, out float ty, out float tz);
             Array.Clear(_used, 0, m.Vertices);
+            bool camera = PhysicsView.Camera;
+            float ex = 0f, ey = 0f, ez = 0f;
+            if (camera)
+            {
+                // The eye in the form's frame, in the size it was built: a side shows when the eye is on its outside.
+                (float wx, float wy, float wz) = PhysicsView.Eye;
+                (wx, wy, wz) = ((wx - e.Cx) / e.Size, (wy - e.Cy) / e.Size, (wz - e.Cz) / e.Size);
+                ex = (wx * e.Ax) + (wy * e.Ay) + (wz * e.Az);
+                ey = (wx * e.Bx) + (wy * e.By) + (wz * e.Bz);
+                ez = (wx * e.Wx) + (wy * e.Wy) + (wz * e.Wz);
+            }
+
             for (int t = 0; t < m.Triangles; t++)
             {
-                bool front = (m.Fx[t] * tx) + (m.Fy[t] * ty) + (m.Fz[t] * tz) > 1e-4f;
+                bool front;
+                if (camera)
+                {
+                    int at = m.Tri[t * 3];
+                    front = (m.Fx[t] * (ex - m.X[at])) + (m.Fy[t] * (ey - m.Y[at])) + (m.Fz[t] * (ez - m.Z[at])) > 1e-3f;
+                }
+                else
+                {
+                    front = (m.Fx[t] * tx) + (m.Fy[t] * ty) + (m.Fz[t] * tz) > 1e-4f;
+                }
+
                 _front[t] = front;
                 if (front)
                 {
@@ -210,6 +266,13 @@ namespace Bloomlings.Client.UI.Design
                     _used[m.Tri[(t * 3) + 2]] = true;
                 }
             }
+
+            // Straight at the view plane (what depth is measured along), whatever the camera.
+            (tx, ty, tz) = ((e.Ay * Sin) - (e.Az * Cos), (e.By * Sin) - (e.Bz * Cos), (e.Wy * Sin) - (e.Wz * Cos));
+            (float cu, float cv, float cd) = PhysicsView.Project(e.Cx, e.Cy, e.Cz);
+            float pu = e.Cx - PhysicsView.Mid, pv = (e.Cy * Cos) + (e.Cz * Sin) - PhysicsView.EyeV;
+            cu -= PhysicsView.Mid;
+            cv -= PhysicsView.EyeV;
 
             // The page's right, up and toward-the-viewer, in the form's frame.
             float rx = e.Ax, ry = e.Bx, rz = e.Wx;
@@ -225,9 +288,17 @@ namespace Bloomlings.Client.UI.Design
 
                 float x = m.X[i] * e.Size, y = m.Y[i] * e.Size, z = m.Z[i] * e.Size;
                 float u = (x * rx) + (y * ry) + (z * rz), v = (x * ux) + (y * uy) + (z * uz);
+                float near = (x * tx) + (y * ty) + (z * tz);
+                if (camera)
+                {
+                    float k = PhysicsView.ScaleAt(cd - near);
+                    u = ((pu + u) * k) - cu;
+                    v = ((pv + v) * k) - cv;
+                }
+
                 _u[i] = u;
                 _v[i] = v;
-                _near[i] = (x * tx) + (y * ty) + (z * tz);
+                _near[i] = near;
                 minU = u < minU ? u : minU;
                 maxU = u > maxU ? u : maxU;
                 minV = v < minV ? v : minV;
@@ -507,7 +578,8 @@ namespace Bloomlings.Client.UI.Design
             // At most every front triangle once and twice again with its glints, and two triangles an edge.
             Reserve(e, e.SeenCount * 2, (fronts * (m.Glossy ? 9 : 3)) + (_edges * 6));
             _bareCount = 0;
-            float tx = (e.Ay * Sin) - (e.Az * Cos), ty = (e.By * Sin) - (e.Bz * Cos), tz = (e.Wy * Sin) - (e.Wz * Cos);
+            Toward(e, out float tx, out float ty, out float tz);
+            (_glanceU, _glanceV) = PhysicsView.Camera ? Glance(e) : (0f, 0f);
             int picture = int.MinValue, mesh = -1, sheet = m.Sheet.Texture;
             for (int k = 0; k < m.PieceCount; k++)
             {
@@ -841,7 +913,7 @@ namespace Bloomlings.Client.UI.Design
             }
             else
             {
-                SlingshotPhysicsFormLight.ByNormal(_nx[v], _ny[v], _nz[v], out s, out t);
+                SlingshotPhysicsFormLight.ByNormal(_nx[v] - _glanceU, _ny[v] - _glanceV, _nz[v], out s, out t);
             }
 
             if (m.OwnGlints)
@@ -901,26 +973,39 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// Lights the form among its neighbours and packs its vertices' colours: each vertex's own tint times what the neighbours
-        /// keep from it (<paramref name="near"/>; its item's middle at (x, y, z)).
+        /// it meets keep from it (<paramref name="near"/>) and, where it faces the sun, what stands between them
+        /// (<paramref name="sun"/>, asked as thing <paramref name="own"/>; null: no shadows).
         /// </summary>
-        public static void Light(VolumeFormEntry e, VolumeOcclusion near)
+        public static void Light(VolumeFormEntry e, VolumeOcclusion near, VolumeSun? sun, int own)
         {
             VolumeModel m = e.Model!;
             bool alone = near.Count == 0;
             for (int i = 0; i < e.SeenCount; i++)
             {
                 int v = e.Seen[i];
-                if (alone)
+                e.Keep[v] = 1f;
+                e.Shade[v] = 0f;
+                if (alone && sun == null)
                 {
-                    e.Keep[v] = 1f;
                     continue;
                 }
 
                 float x = m.X[v] * e.Size, y = m.Y[v] * e.Size, z = m.Z[v] * e.Size, nx = m.Nx[v], ny = m.Ny[v], nz = m.Nz[v];
-                float shut = near.At(
-                    e.Cx + (x * e.Ax) + (y * e.Bx) + (z * e.Wx), e.Cy + (x * e.Ay) + (y * e.By) + (z * e.Wy), e.Cz + (x * e.Az) + (y * e.Bz) + (z * e.Wz),
-                    (nx * e.Ax) + (ny * e.Bx) + (nz * e.Wx), (nx * e.Ay) + (ny * e.By) + (nz * e.Wy), (nx * e.Az) + (ny * e.Bz) + (nz * e.Wz));
-                e.Keep[v] = 1f - ((1f - shut) * SlingshotPhysicsFormLight.Shut((VolumeFamily)m.Family[v]));
+                float wx = e.Cx + (x * e.Ax) + (y * e.Bx) + (z * e.Wx), wy = e.Cy + (x * e.Ay) + (y * e.By) + (z * e.Wy), wz = e.Cz + (x * e.Az) + (y * e.Bz) + (z * e.Wz);
+                float ax = (nx * e.Ax) + (ny * e.Bx) + (nz * e.Wx), ay = (nx * e.Ay) + (ny * e.By) + (nz * e.Wy), az = (nx * e.Az) + (ny * e.Bz) + (nz * e.Wz);
+                float shut = SlingshotPhysicsFormLight.Shut((VolumeFamily)m.Family[v]);
+                if (!alone)
+                {
+                    e.Keep[v] = 1f - ((1f - near.At(wx, wy, wz, ax, ay, az)) * shut);
+                }
+
+                float facing = (ax * SlingshotPhysicsVolume.LightX) + (ay * SlingshotPhysicsVolume.LightY) + (az * SlingshotPhysicsVolume.LightZ);
+                if (sun != null && facing > 0.02f)
+                {
+                    // From a little off its surface: what lies flat on it shades it all the same.
+                    VolumeSun.At(wx + (ax * 0.02f), wy + (ay * 0.02f), wz + (az * 0.02f), out float a, out float b, out float h);
+                    e.Shade[v] = sun.Shade(a, b, h, own, SunSoft, 0.03f) * Math.Min(1f, facing * 3.5f) * (0.5f + (0.5f * shut));
+                }
             }
 
             e.Near = near.Key;
@@ -931,19 +1016,23 @@ namespace Bloomlings.Client.UI.Design
                 for (int i = mesh.First; i < mesh.First + mesh.Count; i++)
                 {
                     int v = e.Source[i];
-                    float keep = e.Keep[v < 0 ? ~v : v];
+                    float keep = e.Keep[v < 0 ? ~v : v], shade = e.Shade[v < 0 ? ~v : v];
                     if (v < 0)
                     {
-                        e.Tints[i] = ((uint)(e.Alpha[i] * (0.3f + (0.7f * keep))) << 24) | 0xFFFFFFu;
+                        e.Tints[i] = ((uint)(e.Alpha[i] * (0.3f + (0.7f * keep)) * (1f - (0.75f * shade))) << 24) | 0xFFFFFFu;
                         continue;
                     }
 
+                    // Shut in it is darker and warmer; in the sun's shade darker and cooler, lit by the sky.
                     float dark = 1f - keep;
-                    uint r = Byte(e.R[v] * gain * (keep + (0.13f * dark))), g = Byte(e.G[v] * gain * (keep - (0.08f * dark))), b = Byte(e.B[v] * gain * keep);
+                    uint r = Byte(e.R[v] * gain * (keep + (0.13f * dark)) * (1f - (SunR * shade))), g = Byte(e.G[v] * gain * (keep - (0.08f * dark)) * (1f - (SunG * shade))), b = Byte(e.B[v] * gain * keep * (1f - (SunB * shade)));
                     e.Tints[i] = ((uint)e.Alpha[i] << 24) | (r << 16) | (g << 8) | b;
                 }
             }
         }
+
+        /// <summary>How far round it a vertex asks for the sun (texels of its picture: as far as the next vertex, <see cref="VolumeModelBuilder"/>'s longest side, so a shadow glides from one to the next and never falls between them), and how much of each colour the sun's shade takes.</summary>
+        private const float SunSoft = 4f, SunR = 0.46f, SunG = 0.44f, SunB = 0.33f;
 
         private static uint Byte(float x) => x >= 255f ? 255u : x <= 0f ? 0u : (uint)(x + 0.5f);
     }

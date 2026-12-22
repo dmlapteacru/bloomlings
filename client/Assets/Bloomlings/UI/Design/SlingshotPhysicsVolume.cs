@@ -169,6 +169,9 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>It casts a blob shadow on what catches them (the acorn's nut).</summary>
         Casts = 2,
+
+        /// <summary>It takes no sun shadow (a table's leg, always in its top's shade: its own paint says so, and it stays as clear as its foot).</summary>
+        Lit = 4,
     }
 
     /// <summary>A solid that is no item: the table's parts and the acorn's, each with its own skin and a tag its look decorates by.</summary>
@@ -480,7 +483,7 @@ namespace Bloomlings.Client.UI.Design
         public VolumeCommand this[int index] => _commands[index];
 
         /// <summary>The kinds drawn (bit k for <see cref="PhysicsItemKind"/> k), for the asset slots the painter marks.</summary>
-        public int Kinds { get; private set; }
+        public long Kinds { get; private set; }
 
         /// <summary>The free solids' tags drawn (bit t for tag t below 32).</summary>
         public int Tags { get; private set; }
@@ -596,7 +599,7 @@ namespace Bloomlings.Client.UI.Design
         {
             if (item >= 0)
             {
-                Kinds |= 1 << kind;
+                Kinds |= 1L << kind;
             }
             else if (tag >= 0 && tag < 32)
             {
@@ -739,8 +742,8 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>Appends a form (<see cref="VolumeFormEntry"/>) with its middle at (<paramref name="cu"/>, <paramref name="cv"/>): its outline, its meshes, its glints, a flash.</summary>
-        internal void Append(VolumeFormEntry e, int node, int item, float cu, float cv, float alpha, float flash)
+        /// <summary>Appends a form (<see cref="VolumeFormEntry"/>) with its middle at (<paramref name="cu"/>, <paramref name="cv"/>): its outline, its meshes, its glints, a flash; <paramref name="part"/> the tag of a thing that is no item.</summary>
+        internal void Append(VolumeFormEntry e, int node, int item, int part, float cu, float cv, float alpha, float flash)
         {
             Room(PointCount + (e.PointCount * (flash > 0f ? 2 : 1)) + e.HullCount);
             int hull = PointCount;
@@ -749,7 +752,7 @@ namespace Bloomlings.Client.UI.Design
                 Point(cu + e.Hull[i * 2], cv + e.Hull[(i * 2) + 1]);
             }
 
-            Add(new VolumeCommand(VolumeOp.Path, VolumeRole.Outline, VolumeCommand.FormFace, node, item, 0, hull, e.HullCount, 0f, 0f, default));
+            Add(new VolumeCommand(VolumeOp.Path, VolumeRole.Outline, VolumeCommand.FormFace, node, item, part, hull, e.HullCount, 0f, 0f, default));
             int first = PointCount, index = IndexTotal;
             Copy(e, cu, cv);
             Array.Copy(e.Tints, 0, _tints, first, e.PointCount);
@@ -757,7 +760,7 @@ namespace Bloomlings.Client.UI.Design
             for (int k = 0; k < e.MeshCount; k++)
             {
                 VolumeFormEntry.Mesh m = e.Meshes[k];
-                Add(new VolumeCommand(VolumeOp.Mesh, m.Glint ? VolumeRole.Gloss : VolumeRole.Form, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, shown, m.Texture, index + m.IndexFirst, m.IndexCount, false, true));
+                Add(new VolumeCommand(VolumeOp.Mesh, m.Glint ? VolumeRole.Gloss : VolumeRole.Form, -1, node, item, part, first + m.First, m.Count, 0f, 0f, shown, m.Texture, index + m.IndexFirst, m.IndexCount, false, true));
             }
 
             if (flash <= 0f)
@@ -798,7 +801,7 @@ namespace Bloomlings.Client.UI.Design
                 VolumeFormEntry.Mesh m = e.Meshes[k];
                 if (!m.Glint)
                 {
-                    Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Flash, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, Rgba.White.WithAlpha(FlashLight * lit * Math.Min(1f, alpha)), VolumeSheet.White.Texture, index + m.IndexFirst, m.IndexCount, false, true));
+                    Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Flash, -1, node, item, part, first + m.First, m.Count, 0f, 0f, Rgba.White.WithAlpha(FlashLight * lit * Math.Min(1f, alpha)), VolumeSheet.White.Texture, index + m.IndexFirst, m.IndexCount, false, true));
                 }
             }
         }
@@ -916,6 +919,62 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
+    /// The ground of the scene (<see cref="VolumeRenderer.Ground"/>): a flat patch of a picture on the plane y =
+    /// <see cref="Y"/> (its picture's top at the back), drawn first, and over it and round it the shadows of everything the sun
+    /// sees, on a grid of <see cref="Step"/> cells from (<see cref="X0"/>, <see cref="Z0"/>) to (<see cref="X1"/>, <see cref="Z1"/>).
+    /// </summary>
+    public readonly struct VolumeGround : IEquatable<VolumeGround>
+    {
+        public VolumeGround(float y, float x0, float x1, float z0, float z1, int texture, float patchX0, float patchX1, float patchZ0, float patchZ1, Rgba shade, float step = 0.12f)
+        {
+            Y = y;
+            X0 = x0;
+            X1 = x1;
+            Z0 = z0;
+            Z1 = z1;
+            Texture = texture;
+            PatchX0 = patchX0;
+            PatchX1 = patchX1;
+            PatchZ0 = patchZ0;
+            PatchZ1 = patchZ1;
+            Shade = shade;
+            Step = step;
+        }
+
+        public float Y { get; }
+
+        public float X0 { get; }
+
+        public float X1 { get; }
+
+        public float Z0 { get; }
+
+        public float Z1 { get; }
+
+        /// <summary>The patch's picture (<see cref="SlingshotPhysicsMatcaps.Get"/>; below 0: none, the shadows alone).</summary>
+        public int Texture { get; }
+
+        public float PatchX0 { get; }
+
+        public float PatchX1 { get; }
+
+        public float PatchZ0 { get; }
+
+        public float PatchZ1 { get; }
+
+        /// <summary>The shadows' colour, its alpha their darkest.</summary>
+        public Rgba Shade { get; }
+
+        public float Step { get; }
+
+        public bool Equals(VolumeGround o) => Y == o.Y && X0 == o.X0 && X1 == o.X1 && Z0 == o.Z0 && Z1 == o.Z1 && Texture == o.Texture && PatchX0 == o.PatchX0 && PatchX1 == o.PatchX1 && PatchZ0 == o.PatchZ0 && PatchZ1 == o.PatchZ1 && Shade.Equals(o.Shade) && Step == o.Step;
+
+        public override bool Equals(object? obj) => obj is VolumeGround o && Equals(o);
+
+        public override int GetHashCode() => HashCode.Combine(Y, X0, X1, Z0, Z1, Texture, Shade, Step);
+    }
+
+    /// <summary>
     /// Draws Slingshot+'s world as flat 2D triangles and polygons of shaded volumes from the one fixed viewpoint
     /// (<see cref="PhysicsView"/>, a parallel projection; the owner's request of 2026-12-15): each item's solids
     /// (<see cref="PhysicsVolumes.Parts"/>, the physics' colliders) as rounded meshes inside them (<see cref="VolumeBrush"/>),
@@ -1003,7 +1062,28 @@ namespace Bloomlings.Client.UI.Design
             ItemCount = 0;
             SolidCount = 0;
             NodeCount = 0;
+            _ground = null;
         }
+
+        // The sun (VolumeSun) and the ground under everything.
+        private VolumeSun? _sunMade;
+
+        /// <summary>Made with the first scene drawn (a megabyte): one that only asks for forms ahead has none.</summary>
+        private VolumeSun _sun => _sunMade ??= new VolumeSun();
+        private VolumeGround? _ground, _groundBefore;
+        private bool _sunBefore;
+        private float _cameraBefore;
+        private float[] _groundPoints = Array.Empty<float>(), _groundTexels = Array.Empty<float>(), _groundWhite = Array.Empty<float>(), _groundSun = Array.Empty<float>();
+        private byte[] _groundShade = Array.Empty<byte>();
+        private int _groundAcross, _groundDeep;
+        private VolumeGround _groundMade;
+        private float _groundCamera = -1f;
+
+        /// <summary>Whether things cast the sun's shadows on each other, on what catches them and on the ground (on by default; the timing and the tests turn it off).</summary>
+        public bool Sun { get; set; } = true;
+
+        /// <summary>The ground of this frame: a patch and the shadows on it, before (farther than) everything else.</summary>
+        public void Ground(in VolumeGround ground) => _ground = ground;
 
         /// <summary>Adds an item (its parts from <see cref="PhysicsVolumes.Parts"/>); its index is the order added.</summary>
         public void Add(in VolumeItem item)
@@ -1024,7 +1104,7 @@ namespace Bloomlings.Client.UI.Design
                 Place(ref node, parts[p], item.X, item.Y, item.Z, item.Rotation);
                 node.Model = model;
                 node.Follows = model != null ? p : 0;
-                node.Item = ItemCount;
+                node.Item = node.Whole = ItemCount;
                 node.Seed = item.Id >= 0 ? item.Id : ItemCount;
                 node.Part = p;
                 node.Tag = -1;
@@ -1044,9 +1124,10 @@ namespace Bloomlings.Client.UI.Design
         /// <paramref name="thing"/> (its <see cref="IVolumeForms.FormKey"/>; <see cref="VolumeItem.NoKind"/>, its
         /// <see cref="VolumeItem.Design"/> says which), drawn <paramref name="size"/> times as big as it was built, in the order as
         /// the solid <paramref name="body"/> (already that big) would be; a tap goes through it. False, and nothing added, when the
-        /// look has no such form.
+        /// look has no such form. With <paramref name="with"/> (what <see cref="ItemCount"/> was when its first part was added) it is
+        /// one more part of that thing: the two keep no sun from each other (a table's leg stands in its top's shade by its own paint).
         /// </summary>
-        public bool AddForm(in VolumeItem thing, in PhysicsPart body, float size, int tag, VolumeShadow shadow = VolumeShadow.Casts)
+        public bool AddForm(in VolumeItem thing, in PhysicsPart body, float size, int tag, VolumeShadow shadow = VolumeShadow.Casts, int with = -1)
         {
             long form = _forms?.FormKey(thing) ?? -1;
             if (form < 0)
@@ -1067,6 +1148,7 @@ namespace Bloomlings.Client.UI.Design
             node.Model = VolumeModels.Get(_forms!, form, thing);
             node.Follows = 0;
             node.Item = ItemCount;
+            node.Whole = with >= 0 ? with : ItemCount;
             node.Seed = thing.Id;
             node.Part = 0;
             node.Tag = tag;
@@ -1174,6 +1256,8 @@ namespace Bloomlings.Client.UI.Design
             SortRoom(n);
 
             ItemBounds();
+            Shine(n);
+            DrawGround();
             _edges = 0;
             Reused = 0;
             for (int i = 0; i < n; i += Group(i))
@@ -1218,7 +1302,8 @@ namespace Bloomlings.Client.UI.Design
                     if (_formOf[index] is { } form)
                     {
                         VolumeItem item = _items[node.Item];
-                        _list.Append(form, k, whose, form.Cx, (form.Cy * SlingshotPhysicsVolume.Cos) + (form.Cz * SlingshotPhysicsVolume.Sin), item.Alpha, item.Flash);
+                        (float cu, float cv, _) = PhysicsView.Project(form.Cx, form.Cy, form.Cz);
+                        _list.Append(form, k, whose, whose < 0 ? node.Tag : 0, cu, cv, item.Alpha, item.Flash);
                     }
                 }
                 else if (Caches && _cache.Replay(index, ref node, node.Item >= 0 ? _items[node.Item] : default, _list, k))
@@ -1252,6 +1337,189 @@ namespace Bloomlings.Client.UI.Design
 
             Remember(n);
             return _list;
+        }
+
+        // ---- The sun and the ground ----
+
+        /// <summary>The scene as the sun sees it: every thing's solids (a thing that hardly shows casts nothing).</summary>
+        private void Shine(int n)
+        {
+            if (!Sun)
+            {
+                return;
+            }
+
+            _sun.Clear();
+            for (int i = 0; i < n; i++)
+            {
+                ref Node node = ref _nodes[i];
+                if (node.Item >= 0 && !node.Ghost && node.Alpha > 0.03f)
+                {
+                    _sun.Cast(ref node, node.Whole, node.Alpha);
+                }
+            }
+        }
+
+        /// <summary>The patch, then the shadows on the ground as one mesh: a corner of the grid each its shade, nothing where none falls.</summary>
+        private void DrawGround()
+        {
+            if (_ground is not { } g)
+            {
+                return;
+            }
+
+            if (!g.Equals(_groundMade) || _groundCamera != PhysicsView.CameraDegrees)
+            {
+                MakeGround(g);
+            }
+
+            int across = _groundAcross, deep = _groundDeep, count = across * deep;
+            if (g.Texture >= 0)
+            {
+                int patch = _list.PointCount, from = _list.IndexTotal;
+                for (int i = 0; i < count; i++)
+                {
+                    int at = _list.Point(_groundPoints[i * 2], _groundPoints[(i * 2) + 1], _groundTexels[i * 2], _groundTexels[(i * 2) + 1]);
+                    _list.Tints[at] = 0xFFFFFFFFu;
+                }
+
+                for (int j = 0; j + 1 < deep; j++)
+                {
+                    for (int i = 0; i + 1 < across; i++)
+                    {
+                        int a = (j * across) + i;
+                        if (_groundTexels[a * 2] < 1f && _groundTexels[(a + 1) * 2] > 0f && _groundTexels[(a * 2) + 1] > 0f && _groundTexels[((a + across) * 2) + 1] < 1f)
+                        {
+                            GroundQuad(a, across);
+                        }
+                    }
+                }
+
+                _list.Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Form, -1, -1, -1, GroundTag, patch, count, 0f, 0f, Rgba.White, g.Texture, from, _list.IndexTotal - from, false, true));
+            }
+
+            if (!Sun)
+            {
+                return;
+            }
+
+            GroundFeet(g);
+            // Row by row on several cores (each its own).
+            System.Threading.Tasks.Parallel.For(0, deep, _groundRow ??= GroundRow);
+            int any = 0;
+            for (int i = 0; i < count; i++)
+            {
+                any |= _groundShade[i];
+            }
+
+            if (any == 0)
+            {
+                return;
+            }
+
+            Rgba color = g.Shade;
+            uint rgb = ((uint)color.R << 16) | ((uint)color.G << 8) | color.B;
+            int first = _list.PointCount, indices = _list.IndexTotal;
+            for (int i = 0; i < count; i++)
+            {
+                int at = _list.Point(_groundPoints[i * 2], _groundPoints[(i * 2) + 1], _groundWhite[i * 2], _groundWhite[(i * 2) + 1]);
+                _list.Tints[at] = (uint)(_groundShade[i] * color.A / 255) << 24 | rgb;
+            }
+
+            for (int j = 0; j + 1 < deep; j++)
+            {
+                for (int i = 0; i + 1 < across; i++)
+                {
+                    int a = (j * across) + i;
+                    if ((_groundShade[a] | _groundShade[a + 1] | _groundShade[a + across] | _groundShade[a + across + 1]) > 1)
+                    {
+                        GroundQuad(a, across);
+                    }
+                }
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Shadow, -1, -1, -1, GroundTag, first, count, 0f, 0f, Rgba.White, VolumeSheet.White.Texture, indices, _list.IndexTotal - indices, false, true));
+        }
+
+        private Action<int>? _groundRow;
+
+        private void GroundRow(int j)
+        {
+            float away = j / (_groundDeep - 1f);
+            for (int i = j * _groundAcross; i < (j + 1) * _groundAcross; i++)
+            {
+                // A tall stack's shadow melts into the lawn far behind it, past the tables' own.
+                float shade = away >= 1f ? 0f : _sun.Softly(_groundSun[i * 3], _groundSun[(i * 3) + 1], _groundSun[(i * 3) + 2]) * Math.Min(1f, (1f - away) * 4.5f);
+                _groundShade[i] = (byte)(shade * 255f);
+            }
+        }
+
+        /// <summary>What lies on the ground or is about to darkens it all round its foot, as it does a table's top (<see cref="Shadows"/>).</summary>
+        private void GroundFeet(in VolumeGround g)
+        {
+            var plane = new Node { Ax = 1f, Wz = 1f, Hx = 99f, Hz = 99f };
+            for (int i = 0; i < NodeCount; i++)
+            {
+                ref Node node = ref _nodes[i];
+                int at = node.Item * 6;
+                if (node.Item < 0 || node.Part != 0 || node.Ghost || node.Whole != node.Item || (_itemBounds[at + 2] - g.Y) is not (< GroundNear and > -0.3f))
+                {
+                    continue;
+                }
+
+                float x0 = _itemBounds[at], x1 = _itemBounds[at + 1], z0 = _itemBounds[at + 4], z1 = _itemBounds[at + 5], near = 1f - (Math.Max(0f, _itemBounds[at + 2] - g.Y) / GroundNear);
+                Blob((x0 + x1) / 2f, g.Y, (z0 + z1) / 2f, (x1 - x0) * 0.56f, (z1 - z0) * 0.56f, ref plane, VolumeRole.Shadow, -1, -1, GroundTag, _look.Shadow.WithAlpha(_look.Shadow.A / 255f * near * near * node.Alpha));
+            }
+        }
+
+        /// <summary>How near the ground a thing's foot darkens it (cells).</summary>
+        private const float GroundNear = 0.5f;
+
+        /// <summary>The ground's commands' tag.</summary>
+        public const int GroundTag = 30;
+
+        private void GroundQuad(int a, int across)
+        {
+            _list.Index(a);
+            _list.Index(a + 1);
+            _list.Index(a + across + 1);
+            _list.Index(a);
+            _list.Index(a + across + 1);
+            _list.Index(a + across);
+        }
+
+        private void MakeGround(in VolumeGround g)
+        {
+            _groundMade = g;
+            _groundCamera = PhysicsView.CameraDegrees;
+            _groundAcross = Math.Max(2, (int)MathF.Ceiling((g.X1 - g.X0) / g.Step) + 1);
+            _groundDeep = Math.Max(2, (int)MathF.Ceiling((g.Z1 - g.Z0) / g.Step) + 1);
+            int count = _groundAcross * _groundDeep;
+            if (_groundShade.Length < count)
+            {
+                _groundPoints = new float[count * 2];
+                _groundTexels = new float[count * 2];
+                _groundWhite = new float[count * 2];
+                _groundSun = new float[count * 3];
+                _groundShade = new byte[count];
+            }
+
+            for (int j = 0; j < _groundDeep; j++)
+            {
+                for (int i = 0; i < _groundAcross; i++)
+                {
+                    int at = (j * _groundAcross) + i;
+                    float x = g.X0 + ((g.X1 - g.X0) * i / (_groundAcross - 1)), z = g.Z0 + ((g.Z1 - g.Z0) * j / (_groundDeep - 1));
+                    (_groundPoints[at * 2], _groundPoints[(at * 2) + 1], _) = PhysicsView.Project(x, g.Y, z);
+                    _groundTexels[at * 2] = (x - g.PatchX0) / (g.PatchX1 - g.PatchX0);
+                    _groundTexels[(at * 2) + 1] = (g.PatchZ1 - z) / (g.PatchZ1 - g.PatchZ0);
+
+                    // On the white picture it has a size too: a canvas leaves out a triangle with none.
+                    _groundWhite[at * 2] = 0.2f + (0.6f * i / (_groundAcross - 1));
+                    _groundWhite[(at * 2) + 1] = 0.2f + (0.6f * j / (_groundDeep - 1));
+                    VolumeSun.At(x, g.Y, z, out _groundSun[at * 3], out _groundSun[(at * 3) + 1], out _groundSun[(at * 3) + 2]);
+                }
+            }
         }
 
         // ---- Forms ----
@@ -1374,7 +1642,7 @@ namespace Bloomlings.Client.UI.Design
                 entry.Frame = Version;
                 _formOf[i] = entry;
                 _jobs[_jobCount++] = i;
-                if (!Caches || !VolumeFormDrawer.Holds(entry, node.Model, node))
+                if (!Caches || !VolumeFormDrawer.Holds(entry, node.Model, node, item))
                 {
                     entry.Fresh = !entry.Valid;
                     entry.Valid = false;
@@ -1405,6 +1673,9 @@ namespace Bloomlings.Client.UI.Design
                 _settling |= _formOf[_jobs[j]]!.Stir > 0f;
             }
         }
+
+        /// <summary>The thing added as number <paramref name="item"/> (the checks').</summary>
+        internal VolumeItem ItemAt(int item) => _items[item];
 
         /// <summary>The form an item was last drawn as, or null when it was drawn from its solids (the review tools').</summary>
         internal VolumeFormEntry? FormAt(int item)
@@ -1454,10 +1725,35 @@ namespace Bloomlings.Client.UI.Design
                 entry.Stir = moved && item.Moving ? Math.Min(1f, entry.Stir + 0.12f) : Math.Max(0f, entry.Stir - 0.08f);
             }
 
-            Neighbours(index, bench.Near);
-            if (!held || moved || entry.Near != bench.Near.Key)
+            bool catches = (node.Shadow & VolumeShadow.Catches) != 0;
+            if (catches)
             {
-                VolumeFormDrawer.Light(entry, bench.Near);
+                // A table's top takes its things' foot shadows as blobs (Shadows).
+                bench.Near.Clear();
+            }
+            else
+            {
+                Neighbours(index, bench.Near);
+            }
+
+            int sun = VolumeSun.Unshaded;
+            bool shaded = Sun && (node.Shadow & VolumeShadow.Lit) == 0;
+            if (shaded)
+            {
+                float a0 = float.MaxValue, a1 = float.MinValue, b0 = float.MaxValue, b1 = float.MinValue, low = float.MaxValue;
+                for (int i = index; i < index + Group(index); i++)
+                {
+                    VolumeSun.Box(ref _nodes[i], ref a0, ref a1, ref b0, ref b1, ref low);
+                }
+
+                sun = _sun.Seen(a0, a1, b0, b1, low, node.Whole);
+            }
+
+            if (!held || moved || entry.Near != bench.Near.Key || entry.Sun != sun)
+            {
+                entry.Sun = sun;
+                // Nothing between the sun and it: it need not ask.
+                VolumeFormDrawer.Light(entry, bench.Near, shaded && sun != VolumeSun.Unshaded ? _sun : null, node.Whole);
                 if (held)
                 {
                     System.Threading.Interlocked.Increment(ref _relit);
@@ -1465,24 +1761,13 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The solids near enough to a form's item to keep light from it: other items' and the table's.</summary>
+        /// <summary>The solids near enough to a form's item to darken it where they meet: other items' and the table's.</summary>
         private void Neighbours(int index, VolumeOcclusion near)
         {
             near.Clear();
             int item = _nodes[index].Item, at = item * 6;
             const float C = VolumeOcclusion.Contact;
-            const float Reach = VolumeOcclusion.Cast;
-
-            // The light comes from the upper left and the front: shadows are cast from there.
-            float x0 = _itemBounds[at] - (Reach * 0.5f), x1 = _itemBounds[at + 1] + C, y0 = _itemBounds[at + 2] - C, y1 = _itemBounds[at + 3] + Reach, z0 = _itemBounds[at + 4] - (Reach * 0.6f), z1 = _itemBounds[at + 5] + C;
-            float bx0 = _itemBounds[at] - C, bx1 = _itemBounds[at + 1] + C, by0 = _itemBounds[at + 2] - C, by1 = _itemBounds[at + 3] + C, bz0 = _itemBounds[at + 4] - C, bz1 = _itemBounds[at + 5] + C;
-            float low = float.MaxValue;
-            for (int i = index; i < index + Group(index); i++)
-            {
-                _nodes[i].Extent(SlingshotPhysicsVolume.LightX, SlingshotPhysicsVolume.LightY, SlingshotPhysicsVolume.LightZ, out float l, out _);
-                low = Math.Min(low, l);
-            }
-
+            float x0 = _itemBounds[at] - C, x1 = _itemBounds[at + 1] + C, y0 = _itemBounds[at + 2] - C, y1 = _itemBounds[at + 3] + C, z0 = _itemBounds[at + 4] - C, z1 = _itemBounds[at + 5] + C;
             for (int i = 0; i < NodeCount; i++)
             {
                 ref Node node = ref _nodes[i];
@@ -1491,21 +1776,9 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                if (node.X1 < x0 || node.X0 > x1 || node.Y1 < y0 || node.Y0 > y1 || node.Z1 < z0 || node.Z0 > z1)
+                if (node.X1 > x0 && node.X0 < x1 && node.Y1 > y0 && node.Y0 < y1 && node.Z1 > z0 && node.Z0 < z1)
                 {
-                    continue;
-                }
-
-                bool meets = node.X1 > bx0 && node.X0 < bx1 && node.Y1 > by0 && node.Y0 < by1 && node.Z1 > bz0 && node.Z0 < bz1, throws = false;
-                if (node.Item >= 0)
-                {
-                    node.Extent(SlingshotPhysicsVolume.LightX, SlingshotPhysicsVolume.LightY, SlingshotPhysicsVolume.LightZ, out _, out float light);
-                    throws = light > low + 0.1f;
-                }
-
-                if (meets || throws)
-                {
-                    near.Add(node, meets, throws);
+                    near.Add(node);
                 }
             }
         }
@@ -1514,7 +1787,7 @@ namespace Bloomlings.Client.UI.Design
 
         private bool Unchanged(int n)
         {
-            if (n != _nodeCountBefore || ItemCount != _itemCountBefore || _settling)
+            if (n != _nodeCountBefore || ItemCount != _itemCountBefore || _settling || Sun != _sunBefore || _cameraBefore != PhysicsView.CameraDegrees || !Nullable.Equals(_ground, _groundBefore))
             {
                 return false;
             }
@@ -1564,6 +1837,9 @@ namespace Bloomlings.Client.UI.Design
             Array.Copy(_items, _itemsBefore, ItemCount);
             _nodeCountBefore = n;
             _itemCountBefore = ItemCount;
+            _groundBefore = _ground;
+            _sunBefore = Sun;
+            _cameraBefore = PhysicsView.CameraDegrees;
         }
 
         /// <summary>One solid through the brush: its body, the look's decorations under, on and over it, its edge, its flash.</summary>
@@ -1830,7 +2106,15 @@ namespace Bloomlings.Client.UI.Design
         {
             float best = float.MaxValue, sunk = float.MaxValue;
             int result = 0, sunkResult = 0;
-            bool sideways = false;
+            bool sideways = false, camera = PhysicsView.Camera;
+            float ex = 0f, ey = 0f, ez = 0f, far = 1f;
+            if (camera)
+            {
+                (ex, ey, ez) = PhysicsView.Eye;
+                float mx = ((a.Cx + b.Cx) / 2f) - ex, my = ((a.Cy + b.Cy) / 2f) - ey, mz = ((a.Cz + b.Cz) / 2f) - ez;
+                far = (float)Math.Sqrt((mx * mx) + (my * my) + (mz * mz));
+            }
+
             for (int k = 0; k < 19; k++)
             {
                 float nx, ny, nz;
@@ -1870,6 +2154,13 @@ namespace Bloomlings.Client.UI.Design
                 b.Extent(nx, ny, nz, out float lb, out float hb);
                 float overlap = Math.Min(ha, hb) - Math.Max(la, lb);
                 float toward = (ny * -SlingshotPhysicsVolume.Sin) + (nz * SlingshotPhysicsVolume.Cos);
+                if (camera)
+                {
+                    // On which side of the plane between them the eye is, by how squarely it looks at it.
+                    float plane = (Math.Max(la, lb) + Math.Min(ha, hb)) / 2f;
+                    toward = (plane - ((nx * ex) + (ny * ey) + (nz * ez))) / far;
+                }
+
                 bool aNear = ((la + ha) < (lb + hb)) == (toward > 0f);
                 if (overlap >= SlingshotPhysicsVolume.Touch)
                 {
@@ -1942,14 +2233,13 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>
-        /// The blob shadows on a catcher's top (the table): one soft ellipse under each item (and each solid that casts one)
+        /// The foot shadows on a catcher's top (a table's): one soft ellipse under each item (and each solid that casts one)
         /// whose middle is over the top and whose foot is less than <see cref="ShadowReach"/> over it, smaller and fainter the
-        /// higher it is, clipped to the top.
+        /// higher it is, cut off at the top's edges however it is turned. What the sun's own shadow does not do: a thing darkens
+        /// what it stands on all round.
         /// </summary>
         private void Shadows(ref Node catcher, int order)
         {
-            catcher.Extent(1f, 0f, 0f, out float left, out float right);
-            catcher.Extent(0f, 0f, 1f, out float front, out float back);
             catcher.Extent(0f, 1f, 0f, out _, out float top);
             Rgba color = _look.Shadow;
             for (int i = 0; i < NodeCount; i++)
@@ -1958,7 +2248,7 @@ namespace Bloomlings.Client.UI.Design
                 ref Node node = ref _nodes[i];
                 if (node.Item >= 0)
                 {
-                    if (node.Part != 0)
+                    if (node.Part != 0 || node.Item == catcher.Item || (node.Shadow & VolumeShadow.Casts) == 0)
                     {
                         continue;
                     }
@@ -1984,7 +2274,8 @@ namespace Bloomlings.Client.UI.Design
                 }
 
                 float cx = (x0 + x1) / 2f, cz = (z0 + z1) / 2f, height = y0 - top;
-                if (cx < left || cx > right || cz < front || cz > back || height < -0.2f || height > ShadowReach)
+                float dx = cx - catcher.Cx, dz = cz - catcher.Cz;
+                if (Math.Abs((dx * catcher.Ax) + (dz * catcher.Az)) > catcher.Hx || Math.Abs((dx * catcher.Wx) + (dz * catcher.Wz)) > catcher.Hz || height < -0.2f || height > ShadowReach)
                 {
                     continue;
                 }
@@ -1992,30 +2283,23 @@ namespace Bloomlings.Client.UI.Design
                 float fade = 1f - (Math.Max(0f, height) / ShadowReach);
                 if (node.Model != null)
                 {
-                    // Forms stand on one another in packs: what rests on another leaves the ground's shadow to it, and what stands
-                    // on the ground throws a longer, softer one away from the light; what falls brings its own along.
+                    // Forms stand on one another in packs: what rests on another leaves the top's shadow to it; what falls brings its own along.
                     float stir = _formOf[i] is { } form ? form.Stir : 0f, rest = Math.Max(0f, 1f - (Math.Max(0f, height) / 0.12f));
                     fade *= rest + ((1f - rest) * stir * fade);
                     if (fade < 0.01f)
                     {
                         continue;
                     }
-
-                    if (rest > 0f)
-                    {
-                        float tall = Math.Min(1.1f, _itemBounds[(node.Item * 6) + 3] - top), lean = 0.26f * tall;
-                        Blob(cx + (lean * 0.9f), top, cz + lean, ((x1 - x0) * 0.5f) + (0.3f * tall), ((z1 - z0) * 0.5f) + (0.3f * tall), left, right, front, back, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * 0.42f * fade * rest * alpha));
-                    }
                 }
 
                 float grow = 1.15f + (0.3f * (1f - fade));
                 float rx = (x1 - x0) * 0.5f * grow, rz = (z1 - z0) * 0.5f * grow;
-                Blob(cx, top, cz, rx, rz, left, right, front, back, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * fade * alpha));
+                Blob(cx, top, cz, rx, rz, ref catcher, VolumeRole.Shadow, order, node.Item, node.Part, color.WithAlpha(color.A / 255f * fade * alpha * (Sun ? 0.8f : 1f)));
             }
         }
 
-        /// <summary>A soft shadow ellipse on the plane y = <paramref name="y"/> (an indexed fan over the blob picture), clamped to a rectangle.</summary>
-        private void Blob(float cx, float y, float cz, float rx, float rz, float left, float right, float front, float back, VolumeRole role, int order, int item, int part, Rgba color)
+        /// <summary>A soft shadow ellipse on the plane y = <paramref name="y"/> (an indexed fan over the blob picture), cut off at a level box's edges.</summary>
+        private void Blob(float cx, float y, float cz, float rx, float rz, ref Node on, VolumeRole role, int order, int item, int part, Rgba color)
         {
             const int points = 24;
             int texture = SlingshotPhysicsMatcaps.Blob(Rgba.White);
@@ -2023,9 +2307,16 @@ namespace Bloomlings.Client.UI.Design
             int first = _list.Point(cu, cv, 0.5f, 0.5f);
             for (int k = 0; k < points; k++)
             {
-                float c = BlobCos[k], sn = BlobSin[k];
-                float x = Math.Max(left, Math.Min(right, cx + (rx * c)));
-                float z = Math.Max(front, Math.Min(back, cz + (rz * sn)));
+                float x = cx + (rx * BlobCos[k]), z = cz + (rz * BlobSin[k]), dx = x - on.Cx, dz = z - on.Cz;
+                float p = (dx * on.Ax) + (dz * on.Az), q = (dx * on.Wx) + (dz * on.Wz);
+                if (Math.Abs(p) > on.Hx || Math.Abs(q) > on.Hz)
+                {
+                    p = Math.Max(-on.Hx, Math.Min(on.Hx, p));
+                    q = Math.Max(-on.Hz, Math.Min(on.Hz, q));
+                    x = on.Cx + (p * on.Ax) + (q * on.Wx);
+                    z = on.Cz + (p * on.Az) + (q * on.Wz);
+                }
+
                 (float u, float v, _) = PhysicsView.Project(x, y, z);
                 _list.Point(u, v, 0.5f + (0.5f * (x - cx) / Math.Max(1e-4f, rx)), 0.5f - (0.5f * (z - cz) / Math.Max(1e-4f, rz)));
             }
@@ -2390,6 +2681,9 @@ namespace Bloomlings.Client.UI.Design
             public float Head;
             public int Item, Part, Tag;
 
+            /// <summary>The item it casts the sun's shadow as and never takes it from (its own, or the first part's of a thing of several forms).</summary>
+            public int Whole;
+
             /// <summary>The item's stable id (<see cref="VolumeItem.Id"/>, else its place in the order added); −1 for a free solid.</summary>
             public int Seed;
             public VolumeShadow Shadow;
@@ -2522,6 +2816,17 @@ namespace Bloomlings.Client.UI.Design
                 Extent(1f, 0f, 0f, out MinU, out MaxU);
                 Extent(0f, SlingshotPhysicsVolume.Cos, SlingshotPhysicsVolume.Sin, out MinV, out MaxV);
                 Depth = (Cz * SlingshotPhysicsVolume.Cos) - (Cy * SlingshotPhysicsVolume.Sin);
+                if (PhysicsView.Camera)
+                {
+                    // Its box along the view, nearer end and farther: no smaller than it shows.
+                    Extent(0f, -SlingshotPhysicsVolume.Sin, SlingshotPhysicsVolume.Cos, out float near, out float away);
+                    float kn = PhysicsView.ScaleAt(near), ka = PhysicsView.ScaleAt(away);
+                    const float m = PhysicsView.Mid, e = PhysicsView.EyeV;
+                    MinU = m + Math.Min((MinU - m) * kn, (MinU - m) * ka);
+                    MaxU = m + Math.Max((MaxU - m) * kn, (MaxU - m) * ka);
+                    MinV = e + Math.Min((MinV - e) * kn, (MinV - e) * ka);
+                    MaxV = e + Math.Max((MaxV - e) * kn, (MaxV - e) * ka);
+                }
             }
         }
     }

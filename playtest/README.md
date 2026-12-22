@@ -226,6 +226,11 @@ picture's materials with a raised emblem, and what each costs (`tools/slingshot-
 them (`-1.png` to `-3.png`), what each breaks into at seven moments (`-breaks.png`), and each look against its colliders
 (exit code 1 when one stands out of them or falls short) and how many touching pieces of a kind look the same; `--slingshot-check` takes a design too (`Pot:2`, hit `Pot:2:1`);
 `--slingshot-forms <out.png>` the sample forms, a table of them (`-table.png`) and every painted material (`-materials.png`);
+`--slingshot-stage <out dir> [scene,…|all] [degrees]` the scene of the tables as objects (full, collapse, ground, narrow, ball,
+pair, tables, shadows: sixteen moments of shadows on their way; the ground, the sun's shadows, two tables), with `degrees` through a camera of that angle (the game has none:
+`PhysicsView.CameraDegrees` is 0); `--slingshot-view <out.png>` three moments without perspective and through a gentle camera side by side;
+`--slingshot-scene [degrees]` things strewn round every kind of table and the six stages in mid-collapse, drawn in the renderer's order
+against a true depth picture (how many places show the farther of two things, and which two), and whether taps strike what they show;
 `--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
 `--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things, each table's first frame and
 picture calls by what they draw, six breaks in one frame while the rest tumbles, what each kind's cut costs, and what the

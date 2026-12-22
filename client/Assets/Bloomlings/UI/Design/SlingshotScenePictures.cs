@@ -54,8 +54,14 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The canvas's left edge on the view plane (U, cells): 0.4 cell left of the physics top's left end.</summary>
         public const float CanvasU = -0.4f;
 
+        /// <summary>
+        /// The view the pictures were fitted to (16° from above) and the ground their feet are on: the table as an object of 2026-12-22
+        /// stands lower and is seen from 10°, so the pictures, kept to compare, stand a little off it.
+        /// </summary>
+        public const float MadePitch = 0.28f, MadeFloorY = -2.15f;
+
         /// <summary>The canvas's top edge on the view plane (V, cells): 0.1 cell over the top's back edge.</summary>
-        public static readonly float CanvasV = (PhysicsView.TableDepth / 2f * (float)Math.Sin(PhysicsView.Pitch)) + 0.1f;
+        public static readonly float CanvasV = (PhysicsView.TableDepth / 2f * (float)Math.Sin(MadePitch)) + 0.1f;
 
         /// <summary>Where the front legs' front faces stand (z): a little inside the top's front edge (−1.1); their feet are on the floor there.</summary>
         public const float LegFrontZ = -1.0f;

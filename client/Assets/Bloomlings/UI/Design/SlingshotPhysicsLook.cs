@@ -84,40 +84,36 @@ namespace Bloomlings.Client.UI.Design
         public const float TableWidth = PhysicsView.TableWidth, TableThickness = PhysicsView.TableThickness, FloorY = PhysicsView.FloorY;
 
         /// <summary>
-        /// How wide the table shows (the owner's word of 2026-12-14: "make it 80% of the screen's width"): its widest picture,
-        /// the tablecloth's <see cref="PaintedCells"/> cells (<c>SlingshotScenePictures</c>), takes <see cref="PaintedShare"/> of
-        /// the page's width.
+        /// How wide the widest table shows, a share of the page's width: the table as an object has no cloth hanging past its
+        /// top, so it takes a little more than the owner's 80 % of 2026-12-14, and every thing on it with it.
         /// </summary>
-        public const float PaintedShare = 0.8f, PaintedCells = 5.8f;
+        public const float TableShare = 0.86f;
 
         /// <summary>
         /// The size of what stands on the page's bottom (Twig, the slingshot, the acorns in the pouch), a share of what it was in
-        /// cells while the painted table was 7 of them wide: the things on the table are drawn a fifth bigger since the packs of
-        /// 2026-12-22, Twig as big as ever.
+        /// cells while the table was 7 of them wide and took 80 % of the page: the things on the table have grown since, Twig is as
+        /// big as ever.
         /// </summary>
-        public const float PageScale = PaintedCells / 7f;
-
-        /// <summary>The physics table's share of the page's width (x from 0 to <see cref="TableWidth"/>), so the painted table takes <see cref="PaintedShare"/>.</summary>
-        public const float TableShare = PaintedShare * TableWidth / PaintedCells;
+        public const float PageScale = 0.8f / 7f * TableWidth / TableShare;
 
         /// <summary>
-        /// The view plane's top kept clear over the table, in cells: the tallest stage (up to 3.9 high; its back row shows a
-        /// little higher, <see cref="PhysicsView.Back"/> · sin of the pitch) and a breath of sky over it.
+        /// The view plane's top kept clear over the table, in cells: the tallest stage (seven units of 0.64: 4.5; its back row
+        /// shows a little higher, <see cref="PhysicsView.Back"/> · sin of the pitch) and a breath of sky over it.
         /// </summary>
-        public const float SkyTop = 4.3f;
+        public const float SkyTop = 4.95f;
 
         /// <summary>
-        /// The least of the page under the table's top line, in cells: the table's legs down to the ground in front of it (about
-        /// 2.35), the near edge of the ground where things land, and the slingshot standing in front of it.
+        /// The least of the page under the table's top line, in cells: the table's leg down to its foot on the ground (about 2),
+        /// and under the foot the ground where things land, Twig's fork standing before it.
         /// </summary>
-        public const float MinBelow = 5f * PageScale;
+        public const float MinBelow = 2f + (2.75f * PageScale);
 
         /// <summary>
         /// The share of the page's spare height (on a taller phone) the sky takes, and at most how much (cells); the ground takes
         /// the rest. Most of it goes over the table, so the table stands low, near the player (the owner's word of 2026-12-14:
         /// "the table closer to the user's screen").
         /// </summary>
-        public const float SkyShare = 0.8f, MaxExtraSky = 3.6f * PageScale;
+        public const float SkyShare = 0.8f, MaxExtraSky = 3f * PageScale;
 
         /// <summary>The slingshot's height and Twig's, in cells, standing on the page's bottom.</summary>
         public const float SlingCells = 1.9f * PageScale, HeroCells = 2.3f * PageScale;
@@ -401,9 +397,11 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static float AcornShown(float x, float y, float z, float gone)
         {
-            float far = 1f - ((z - FarFrom) / (gone - FarFrom));
-            return Math.Max(0f, Math.Min(1f, far)) * Shown(AcornParts, x, y, z, PhysicsRotation.Identity);
+            return Far(z, gone) * Shown(AcornParts, x, y, z, PhysicsRotation.Identity);
         }
+
+        /// <summary>How much of an acorn that flies on past everything shows (z cells into the scene; gone at <paramref name="gone"/>).</summary>
+        public static float Far(float z, float gone) => Math.Max(0f, Math.Min(1f, 1f - ((z - FarFrom) / (gone - FarFrom))));
 
         /// <summary>From how far into the scene (z) a stray acorn starts to fade.</summary>
         public const float FarFrom = 2.4f;
@@ -453,11 +451,38 @@ namespace Bloomlings.Client.UI.Design
         public const float BehindFade = 0.25f;
 
         /// <summary>
-        /// Whether a world point is hidden behind the table on the page (past its back edge, under its top's plane, in its length,
-        /// and under the table's back edge on the page): a break or a fall there shows no debris.
+        /// Whether a world point is behind the owner's table picture on the page (past its back edge, under its top's plane, in its
+        /// length, and under its back edge there): its picture hides all of it, down to the ground. Of a table as an object
+        /// <see cref="Hidden"/> tells.
         /// </summary>
         public static bool BehindTable(float x, float y, float z) =>
             z > PhysicsView.Back && y < 0f && x >= -0.05f && x <= TableWidth + 0.05f && (y * PitchCos) + (z * PitchSin) < BackV;
+
+        /// <summary>
+        /// Whether a world point is hidden behind a table's top on the page: the viewer's line to it goes through one of the
+        /// <paramref name="boards"/> on its way (a break or a knock there shows no debris; under a top, beside its leg, it shows).
+        /// </summary>
+        public static bool Hidden(IReadOnlyList<PhysicsBoard> boards, float x, float y, float z)
+        {
+            (float dx, float dy, float dz) = PhysicsView.Toward(x, y, z);
+            for (int i = 0; i < boards.Count; i++)
+            {
+                PhysicsBoard b = boards[i];
+
+                // Where the line on toward the viewer crosses the levels of the top and of its foot side, and its length between them.
+                float t0 = (b.Y - TableThickness - y) / dy, t1 = (b.Y - y) / dy;
+                for (int k = 0; k <= 4; k++)
+                {
+                    float t = t0 + ((t1 - t0) * k / 4f);
+                    if (t > 1e-3f && b.Over(x + (dx * t), z + (dz * t)))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
 
         /// <summary>How far from an item's outline (cells) a tap still aims at it.</summary>
         public const float TapReach = 0.3f;

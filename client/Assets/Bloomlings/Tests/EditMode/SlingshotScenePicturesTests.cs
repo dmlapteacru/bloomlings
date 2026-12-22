@@ -53,9 +53,9 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryTableCanvas_PutsItsTopOnThePhysicsTop_AndItsFeetOnTheFloor()
         {
-            float sin = (float)Math.Sin(PhysicsView.Pitch), cos = (float)Math.Cos(PhysicsView.Pitch);
+            float sin = (float)Math.Sin(SlingshotScenePictures.MadePitch), cos = (float)Math.Cos(SlingshotScenePictures.MadePitch);
             float back = PhysicsView.Back * sin, front = PhysicsView.Front * sin;
-            float floor = (PhysicsView.FloorY * cos) + (SlingshotScenePictures.LegFrontZ * sin);
+            float floor = (SlingshotScenePictures.MadeFloorY * cos) + (SlingshotScenePictures.LegFrontZ * sin);
             float cell = SlingshotScenePictures.CanvasCell;
 
             // The canvas holds the whole table: past both ends of the top, over its back edge, under the feet.

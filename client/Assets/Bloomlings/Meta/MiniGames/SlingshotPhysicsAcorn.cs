@@ -234,7 +234,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         private (JVector At, JVector Way) Approach(in JVector point, PhysicsItem? target)
         {
-            (float dx, float dy, float dz) = PhysicsView.Direction;
+            // The viewer's line through the point (the same everywhere without a camera's perspective).
+            (float u, float v, _) = PhysicsView.Project(point.X, point.Y, point.Z);
+            (_, (float dx, float dy, float dz)) = PhysicsView.Ray(u, v, RayStart);
             JVector shot = AcornWay(point), seen = new JVector(dx, dy, dz);
             (JVector At, JVector Way)? first = null, close = null;
             for (int from = 0; from < 2; from++)

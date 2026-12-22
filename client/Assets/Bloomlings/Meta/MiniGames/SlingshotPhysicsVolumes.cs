@@ -286,8 +286,12 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public static class PhysicsView
     {
-        /// <summary>How far the viewer looks down, radians (16°): the table's top shows as a band, the back row stands over the front one.</summary>
-        public const float Pitch = 0.28f;
+        /// <summary>
+        /// How far the viewer looks down, radians (10°; 16° until 2026-12-22): low enough that a stack shows its fronts, storey on
+        /// storey, as one looks at a fair's table from before it, and high enough that the table's top shows as a band, the back row
+        /// peeps over the front one and the ground is wide enough to see things land on.
+        /// </summary>
+        public const float Pitch = 0.17f;
 
         /// <summary>
         /// The table: its length along x, its depth along z, the thickness of its top. Its length is a little more than the widest
@@ -295,16 +299,17 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// draws every thing as big as it can (the owner's word of 2026-12-14: "elements must be bigger"; 6.6 cells until the
         /// packs of 2026-12-22, which filled a half of it and looked small on the phone).
         /// </summary>
-        public const float TableWidth = 5.4f, TableDepth = 2.2f, TableThickness = 0.3f;
+        public const float TableWidth = 5.4f, TableDepth = 2.2f, TableThickness = 0.42f;
 
         /// <summary>The table's middle along x: every stage stands round it, and the slingshot under it.</summary>
         public const float Mid = TableWidth / 2f;
 
         /// <summary>
-        /// The ground under the table (y), where what falls off lands and is gone: as far under the top as the owner's tables
-        /// stand high beside their length (<c>tools/slingshot-skins/prepare_scene.py</c>).
+        /// The ground under the tables (y), where what falls off lands: a table is a third as high as the widest is long, so the
+        /// page has room for seven storeys of a unit over it and for the ground before it (2.15 while the owner's table
+        /// pictures were drawn).
         /// </summary>
-        public const float FloorY = -2.15f;
+        public const float FloorY = -1.8f;
 
         private static readonly float Cos = (float)Math.Cos(Pitch), Sin = (float)Math.Sin(Pitch);
 
@@ -313,14 +318,102 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         public static float Back => TableDepth / 2f;
 
+        /// <summary>
+        /// The one switch of the camera's perspective: its angle of view (degrees) over <see cref="CameraSpan"/> cells of the
+        /// view plane's height, 0 (the game's: constitution VII allows none until the owner says so) for the parallel projection.
+        /// 25 to 30 is a gentle one. Everything goes by it: <see cref="Project"/>, <see cref="Unproject"/>, a tap's ray
+        /// (<see cref="Ray"/>), which sides show, what stands before what, the light. The view plane goes through the world's
+        /// origin (the table's front to back middle), so what stands in the table's middle keeps its size and its place on the page.
+        /// </summary>
+        public static float CameraDegrees
+        {
+            get => s_degrees;
+            set
+            {
+                s_degrees = Math.Max(0f, Math.Min(60f, value));
+                s_eye = s_degrees > 0f ? CameraSpan / 2f / (float)Math.Tan(s_degrees * Math.PI / 360.0) : float.PositiveInfinity;
+            }
+        }
+
+        /// <summary>The page's scene is about so many cells high; the camera looks at the view-plane point (<see cref="Mid"/>, <see cref="EyeV"/>).</summary>
+        public const float CameraSpan = 9.5f, EyeV = -0.9f;
+
+        /// <summary>A gentle camera's angle, for the comparison pictures and the tests.</summary>
+        public const float GentleCamera = 28f;
+
+        private static float s_degrees, s_eye = float.PositiveInfinity;
+
+        /// <summary>Whether the camera's perspective is on.</summary>
+        public static bool Camera => s_degrees > 0f;
+
+        /// <summary>How far before the view plane the camera's eye is (cells; without perspective infinitely far).</summary>
+        public static float EyeDepth => s_eye;
+
+        /// <summary>The camera's eye in the world (only with perspective).</summary>
+        public static (float X, float Y, float Z) Eye => Parallel(Mid, EyeV, -s_eye);
+
+        /// <summary>How big a thing <paramref name="depth"/> into the scene is drawn, as a share of its size on the view plane (1 without perspective).</summary>
+        public static float ScaleAt(float depth) => s_degrees > 0f ? s_eye / Math.Max(0.5f, s_eye + depth) : 1f;
+
         /// <summary>Where a world point shows on the view plane, and how far into the scene it lies.</summary>
-        public static (float U, float V, float Depth) Project(float x, float y, float z) => (x, (y * Cos) + (z * Sin), (z * Cos) - (y * Sin));
+        public static (float U, float V, float Depth) Project(float x, float y, float z)
+        {
+            float v = (y * Cos) + (z * Sin), depth = (z * Cos) - (y * Sin);
+            if (s_degrees <= 0f)
+            {
+                return (x, v, depth);
+            }
+
+            float k = ScaleAt(depth);
+            return (Mid + ((x - Mid) * k), EyeV + ((v - EyeV) * k), depth);
+        }
 
         /// <summary>The world point at the view-plane point (u, v), <paramref name="depth"/> into the scene.</summary>
-        public static (float X, float Y, float Z) Unproject(float u, float v, float depth) => (u, (v * Cos) - (depth * Sin), (v * Sin) + (depth * Cos));
+        public static (float X, float Y, float Z) Unproject(float u, float v, float depth)
+        {
+            if (s_degrees <= 0f)
+            {
+                return Parallel(u, v, depth);
+            }
 
-        /// <summary>The direction the viewer looks in (into the scene and a little down), a unit vector.</summary>
+            float k = ScaleAt(depth);
+            return Parallel(Mid + ((u - Mid) / k), EyeV + ((v - EyeV) / k), depth);
+        }
+
+        private static (float X, float Y, float Z) Parallel(float u, float v, float depth) => (u, (v * Cos) - (depth * Sin), (v * Sin) + (depth * Cos));
+
+        /// <summary>The direction the viewer looks in (into the scene and a little down), a unit vector: the middle of the view, with perspective.</summary>
         public static (float X, float Y, float Z) Direction => (0f, -Sin, Cos);
+
+        /// <summary>
+        /// The viewer's line through the view-plane point (<paramref name="u"/>, <paramref name="v"/>): a point on it
+        /// <paramref name="before"/> cells before the view plane (with perspective never behind the eye), and its direction into
+        /// the scene, a unit vector. What a tap strikes first lies on it.
+        /// </summary>
+        public static ((float X, float Y, float Z) From, (float X, float Y, float Z) Way) Ray(float u, float v, float before)
+        {
+            if (s_degrees <= 0f)
+            {
+                return (Parallel(u, v, -before), Direction);
+            }
+
+            (float X, float Y, float Z) from = Unproject(u, v, -Math.Min(before, s_eye * 0.8f)), on = Unproject(u, v, 0f);
+            float dx = on.X - from.X, dy = on.Y - from.Y, dz = on.Z - from.Z, l = (float)Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
+            return (from, (dx / l, dy / l, dz / l));
+        }
+
+        /// <summary>The direction from a world point toward the viewer, a unit vector.</summary>
+        public static (float X, float Y, float Z) Toward(float x, float y, float z)
+        {
+            if (s_degrees <= 0f)
+            {
+                return (0f, Sin, -Cos);
+            }
+
+            (float ex, float ey, float ez) = Eye;
+            float dx = ex - x, dy = ey - y, dz = ez - z, l = Math.Max(1e-6f, (float)Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz)));
+            return (dx / l, dy / l, dz / l);
+        }
     }
 
     /// <summary>
