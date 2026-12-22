@@ -226,7 +226,7 @@ them (`-1.png` to `-3.png`), what each breaks into at seven moments (`-breaks.pn
 `--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things, each table's first frame and
 picture calls by what they draw, six breaks in one frame while the rest tumbles, what each kind's cut costs, and what the
 pictures and the forms hold in memory, table by table, with each sheet's time to paint on every core and on one (`0`: only these last);
-`--slingshot-ahead` plays every table and lists the pictures a shot asks for that were not made before it (each would hold a
+`--slingshot-ahead` plays every table and lists the pictures and forms a shot asks for that were not made before it (each would hold a
 phone's frame in the middle of the shot; the exit code is 1 when there is one).
 
 Both APKs play the Unity client's synthesized sounds (`ToneSynth`, linked) through a SoundPool and its haptic patterns

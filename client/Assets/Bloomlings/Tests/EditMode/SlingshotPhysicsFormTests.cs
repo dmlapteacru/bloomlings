@@ -574,6 +574,17 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void WhatNeverBreaks_IsNeverCutIntoPieces()
+        {
+            // The page cuts what a hit broke unless its end is a landing (SlingshotPhysicsBreaks.Cuts): a can on the grass clanks and stays a can.
+            foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
+            {
+                PhysicsItemSpec spec = PhysicsItems.Of(kind);
+                Assert.That(SlingshotPhysicsDebris.IsLanding(spec.Break), Is.EqualTo(!spec.Breakable), kind.ToString());
+            }
+        }
+
+        [Test]
         public void ABrokenPiecesWall_FillsTheWayToItsFarFace_EvenSeenEdgeOn()
         {
             // Drawn as its outline twice, a piece seen edge on was two thin lines with the air between them.

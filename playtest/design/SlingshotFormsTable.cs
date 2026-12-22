@@ -197,7 +197,8 @@ namespace Bloomlings.Playtest.Design
             }
 
             Of(item, out int look, out bool open);
-            bool cracked = item.Damage > 0 && (item.Kind == PhysicsItemKind.Pot || item.Kind == PhysicsItemKind.HoneyPot);
+            // What stands in it alone (LooseDesign) is the same whether the pot round it is cracked or not: the one made ahead is found.
+            bool cracked = item.Damage > 0 && item.Design < LooseDesign && (item.Kind == PhysicsItemKind.Pot || item.Kind == PhysicsItemKind.HoneyPot);
             int aside = item.Kind == PhysicsItemKind.Can || item.Kind == PhysicsItemKind.Bottle ? Aside(item.Id) : 0;
             return key | (uint)(look << 8) | (uint)(aside << 5) | (item.Design >= BareDesign ? (uint)(item.Design / BareDesign) << 2 : 0u) | (open ? 2u : 0u) | (cracked ? 1u : 0u);
         }

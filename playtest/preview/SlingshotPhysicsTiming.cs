@@ -158,7 +158,7 @@ namespace Bloomlings.Playtest.Preview
         /// <summary>
         /// What a shot asks for that was not made before it (<c>--slingshot-ahead</c>): a phone holds the whole frame until a missing picture is
         /// made, so at the release or the strike the page would freeze. Each table is warmed as the page does and drawn at rest, then played
-        /// by the casual bot, every picture asked for noted. The exit code is 1 when a shot met one for the first time.
+        /// by the casual bot, every picture asked for noted, and every form built that the table's preparation left out. The exit code is 1 when a shot met one for the first time.
         /// </summary>
         public static int Ahead()
         {
@@ -178,7 +178,8 @@ namespace Bloomlings.Playtest.Preview
                 session.Warm(p);
                 p.BeginFrame();
                 SlingshotPhysicsScreen.Moment(p, r, session);
-                int shots = 0, asked = ahead.Count;
+                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, session.Game.Items[0].Id), () => Array.Empty<VolumeItem>()).Wait();
+                int shots = 0, asked = ahead.Count, forms = VolumeForms.Held().Count;
                 for (; shots < 20 && session.Game.Items.Count > 0; shots++)
                 {
                     session.Game.AddAcorns(1);
@@ -197,6 +198,11 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
 
+                if (VolumeForms.Held().Count is int held && held > forms)
+                {
+                    late[$"{held - forms} forms of table {s + 1}"] = "built on the drawing thread, never by the table's preparation";
+                }
+
                 Console.WriteLine($"slingshot+ table {s + 1}: {asked} pictures so far made before its shots, {shots} shots played, {session.Game.Items.Count} things left");
             }
 
@@ -205,7 +211,7 @@ namespace Bloomlings.Playtest.Preview
                 Console.WriteLine("WRONG: " + one.Key + " first asked for in play: " + one.Value);
             }
 
-            Console.WriteLine(late.Count == 0 ? "slingshot+: every picture of a shot is made before it" : $"slingshot+: {late.Count} pictures would hold a phone's frame in the middle of a shot");
+            Console.WriteLine(late.Count == 0 ? "slingshot+: every picture and form of a shot is made before it" : $"slingshot+: {late.Count} things would hold a phone's frame in the middle of a shot");
             return late.Count == 0 ? 0 : 1;
         }
 
