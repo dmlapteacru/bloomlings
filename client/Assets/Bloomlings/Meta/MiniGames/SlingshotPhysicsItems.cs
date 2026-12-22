@@ -112,6 +112,33 @@ namespace Bloomlings.Client.Meta.MiniGames
         Boulder,
         Stone,
         Brick,
+
+        // The building set of the owner's word of 2026-12-22 ("revise our things, or stack them more logically, so it looks
+        // organic"): eight kinds in whole units (PhysicsVolumes.Unit), one material and one big emblem each, of the four families.
+
+        /// <summary>A painted wooden block, one unit, its emblem raised in a sunk panel on every side.</summary>
+        Block,
+
+        /// <summary>A pale stone beam, three units, a leaf on it: standing a pillar, lying a lintel.</summary>
+        Beam,
+
+        /// <summary>A small oak barrel, one unit, an acorn on it.</summary>
+        Barrel,
+
+        /// <summary>A tall enamel churn, three units, a drop on it.</summary>
+        Churn,
+
+        /// <summary>A jar of jam, one unit, a big fruit on it.</summary>
+        Preserve,
+
+        /// <summary>A glazed flower pot, one unit, a flower on it.</summary>
+        Planter,
+
+        /// <summary>A toadstool's cap for a tower's roof, one unit: soft, it pops as fruit does.</summary>
+        Toadstool,
+
+        /// <summary>A tiled roof, three units long, a flower in its gable.</summary>
+        Gable,
     }
 
     /// <summary>
@@ -234,8 +261,9 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public readonly struct PhysicsPiece
     {
-        public PhysicsPiece(PhysicsItemKind kind, float x, float z, PhysicsPose pose = PhysicsPose.Upright, float span = 0f)
+        public PhysicsPiece(PhysicsItemKind kind, float x, float z, PhysicsPose pose = PhysicsPose.Upright, float span = 0f, int look = 0)
         {
+            Look = look;
             Kind = kind;
             X = x;
             Z = z;
@@ -252,6 +280,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         public PhysicsPose Pose { get; }
 
         public float Span { get; }
+
+        /// <summary>Which of its kind's looks it wears, from 1 (<see cref="PhysicsSet.Wear"/>); 0: the page chooses among its neighbours'. The rules never ask.</summary>
+        public int Look { get; }
     }
 
     /// <summary>
@@ -260,8 +291,9 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// </summary>
     public readonly struct PhysicsPlacement
     {
-        public PhysicsPlacement(PhysicsItemKind kind, PhysicsPose pose, float span, float x, float y, float z, float width, float height, float depth)
+        public PhysicsPlacement(PhysicsItemKind kind, PhysicsPose pose, float span, float x, float y, float z, float width, float height, float depth, int look = 0)
         {
+            Look = look;
             Kind = kind;
             Pose = pose;
             Span = span;
@@ -293,6 +325,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float Depth { get; }
 
         public float Top => Y + (Height / 2f);
+
+        /// <summary>The look its stage gives it (<see cref="PhysicsPiece.Look"/>).</summary>
+        public int Look { get; }
 
         public PhysicsRotation Rotation => PhysicsRotation.Of(Pose);
     }
@@ -374,6 +409,16 @@ namespace Bloomlings.Client.Meta.MiniGames
             // rough and steady in a wall.
             new PhysicsItemSpec(PhysicsItemKind.Stone, 'q', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.52f, 0.38f, 0.1f, 5.6f, 0.85f, 0.05f, rolling: 0.19f),
             new PhysicsItemSpec(PhysicsItemKind.Brick, 'k', PhysicsMaterial.Clay, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.72f, 0.26f, 0.03f, 2.1f, 0.8f, 0.02f),
+
+            // The building set: a block 0.29, a beam 1.42, a barrel 0.23, a churn 0.44, a jar 0.24, a pot 0.21, a toadstool 0.12, a gable 0.51.
+            new PhysicsItemSpec(PhysicsItemKind.Block, 'B', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.64f, 0.64f, 0f, 1.1f, 0.7f, 0.08f),
+            new PhysicsItemSpec(PhysicsItemKind.Beam, 'I', PhysicsMaterial.Stone, PhysicsShape.Box, PhysicsFall.Beam, 0.42f, 1.26f, 0f, 1.8f, 0.85f, 0.02f),
+            new PhysicsItemSpec(PhysicsItemKind.Barrel, 'K', PhysicsMaterial.Wood, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.64f, 0.64f, 0.05f, 1.2f, 0.65f, 0.08f, rolling: 0.12f, wall: 0.06f, fill: 0.4f, level: 0.9f),
+            new PhysicsItemSpec(PhysicsItemKind.Churn, 'T', PhysicsMaterial.Tin, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.04f, 0.72f, 0.5f, 0.2f, rolling: 0.12f, wall: 0.04f, fill: 0.3f, level: 0.5f),
+            new PhysicsItemSpec(PhysicsItemKind.Preserve, 'J', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.64f, 0.08f, 1.2f, 0.45f, 0.05f, rolling: 0.12f),
+            new PhysicsItemSpec(PhysicsItemKind.Planter, 'P', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.64f, 0.64f, 0.46f, 1.25f, 0.7f, 0.02f, rolling: 0.12f, wall: 0.06f, fill: 0.5f, level: 0.9f),
+            new PhysicsItemSpec(PhysicsItemKind.Toadstool, 'A', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Stable, 0.64f, 0.64f, 0f, 0.8f, 0.65f, 0.1f, rolling: 0.14f),
+            new PhysicsItemSpec(PhysicsItemKind.Gable, 'M', PhysicsMaterial.Clay, PhysicsShape.Box, PhysicsFall.Stable, 1.26f, 0.42f, 0f, 1.3f, 0.75f, 0.02f),
         };
 
         /// <summary>
@@ -493,7 +538,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     }
                 }
 
-                var at = new PhysicsPlacement(piece.Kind, piece.Pose, piece.Span, piece.X, (float)middle, piece.Z, w, h, d);
+                var at = new PhysicsPlacement(piece.Kind, piece.Pose, piece.Span, piece.X, (float)middle, piece.Z, w, h, d, piece.Look);
                 placed.Add(at);
                 solids.Add(Solids(parts, turn, at.X, at.Y, at.Z));
             }

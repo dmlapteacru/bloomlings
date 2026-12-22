@@ -146,8 +146,9 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-tables" && i + 1 < args.Length)
     {
-        // --slingshot-tables <out dir> [name]: every Slingshot+ table as placed, on the page's scene, a picture each (<name>-1.png …) and all on one sheet (SlingshotReview.Tables)
-        return SlingshotReview.Tables(args[i + 1], i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : "table");
+        // --slingshot-tables <out dir> [name]: every Slingshot+ table as placed, on the page's scene, a picture each (<name>-1.png …) and all on one sheet; the name "draft": the building set's draft tables (SlingshotReview.Tables)
+        string tables = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : "table";
+        return SlingshotReview.Tables(args[i + 1], tables, tables == "draft" ? PhysicsSetTables.Drafts : null);
     }
     else if (args[i] == "--slingshot-forms" && i + 1 < args.Length)
     {

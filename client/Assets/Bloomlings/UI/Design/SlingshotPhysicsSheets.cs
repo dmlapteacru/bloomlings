@@ -556,7 +556,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>The distance from (x, y) to a closed polygon, below 0 inside.</summary>
-        private static float Distance(float[] p, float x, float y)
+        internal static float Distance(float[] p, float x, float y)
         {
             int n = p.Length / 2;
             float best = float.MaxValue;

@@ -393,6 +393,19 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>A boot's round shaft, its diameter as a share of its depth (at the back, the left as drawn upright); its round toe cap's, as a share of its depth.</summary>
         public const float ShaftShare = 1f, ToeShare = 0.94f;
 
+        /// <summary>
+        /// The building set's unit (the owner's word of 2026-12-22: "stacked more logically, so it looks organic"): every piece of
+        /// the set is one or three of it along each side, exactly, so any mix of them stands touching, without a gap and with every
+        /// top level. Two courses, so the set's storeys meet the older things' too.
+        /// </summary>
+        public const float Unit = Storey2;
+
+        /// <summary>A gable's length and a beam's: three units.</summary>
+        public const float LongUnit = 3f * Unit;
+
+        /// <summary>The set's jam jar's lid and its flower pot's rim, as shares of their height: broad, to be read small.</summary>
+        public const float SetLidShare = 0.2f, SetRimShare = 0.3f;
+
         /// <summary>A cup's handle past its round body (cells).</summary>
         public const float CupHandle = 0.12f;
 
@@ -421,6 +434,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             (1.06f, 0.76f, 0.96f), // Boulder
             (Cobble, Cobble * 0.72f, Cobble * 0.88f), // Stone: a flattened round river stone (its size from the stage)
             (0.9f, Course, 0.45f), // Brick: twice as long as deep, a course tall
+            (Unit, Unit, Unit), // Block: the building set from here on, whole units
+            (Unit, LongUnit, Unit), // Beam: standing a pillar, lying a lintel
+            (Unit, Unit, Unit), // Barrel, as long as wide: it stands and lies in the same place
+            (Unit, LongUnit, Unit), // Churn
+            (Unit, Unit, Unit), // Preserve
+            (Unit, Unit, Unit), // Planter
+            (Unit, Unit, Unit), // Toadstool
+            (LongUnit, Unit, Unit), // Gable
         };
 
         // The turned bodies' half outlines (convex, foot to top; PhysicsProfile).
@@ -433,7 +454,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             HoneyBelly = new PhysicsProfile((0.66f, -1f), (0.92f, -0.6f), (1f, -0.1f), (0.94f, 0.45f), (0.66f, 1f)),
             KegStaves = new PhysicsProfile((0.85f, -1f), (0.95f, -0.62f), (1f, -0.3f), (1f, 0.3f), (0.95f, 0.62f), (0.85f, 1f)),
             CanBody = new PhysicsProfile((0.94f, -1f), (1f, -0.88f), (0.94f, 1f)),
-            BootShaft = new PhysicsProfile((0.92f, -1f), (0.98f, 0f), (1f, 1f));
+            BootShaft = new PhysicsProfile((0.92f, -1f), (0.98f, 0f), (1f, 1f)),
+            BarrelStaves = new PhysicsProfile((0.9f, -1f), (1f, -0.42f), (1f, 0.42f), (0.9f, 1f)),
+            ChurnBody = new PhysicsProfile((0.95f, -1f), (1f, -0.96f), (1f, 0.96f), (0.95f, 1f)),
+            PreserveGlass = new PhysicsProfile((0.9f, -1f), (1f, -0.82f), (1f, 0.74f), (0.93f, 1f)),
+            CapDome = new PhysicsProfile((0.86f, -1f), (1f, -0.74f), (0.97f, -0.2f), (0.8f, 0.36f), (0.48f, 0.8f), (0.2f, 1f));
 
         /// <summary>Whether a stage gives the kind its length along its width (a plank, a slab).</summary>
         public static bool Spans(PhysicsItemKind kind) => kind == PhysicsItemKind.Plank || kind == PhysicsItemKind.Slab;
@@ -480,6 +505,8 @@ namespace Bloomlings.Client.Meta.MiniGames
             PhysicsItemKind.Yarn => false,
             PhysicsItemKind.Birdhouse => false,
             PhysicsItemKind.WateringCan => false,
+            PhysicsItemKind.Toadstool => false,
+            PhysicsItemKind.Gable => false,
             _ => true,
         };
 
@@ -487,7 +514,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// How many of a hollow kind's solids, from part 0 on, its hollow runs through (<see cref="PhysicsItemSpec.Wall"/>): only
         /// the body's, but a flower pot's goes up through its rim, soil and all.
         /// </summary>
-        public static int Hollows(PhysicsItemKind kind) => kind == PhysicsItemKind.Pot ? 2 : 1;
+        public static int Hollows(PhysicsItemKind kind) => kind == PhysicsItemKind.Pot || kind == PhysicsItemKind.Planter ? 2 : 1;
 
         private static PhysicsPart Round(PhysicsProfile profile, float x, float bottom, float width, float height) =>
             new PhysicsPart(PhysicsPartShape.Turned, x, bottom + (height / 2f), 0f, width, height, width, profile: profile);
@@ -508,7 +535,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// jar 0 glass with its shoulder, 1 lid; bottle 0 body and shoulder, 1 neck with its cork; cup 0 body, 1 handle; plate 0 dish
         /// (to the height the next plate, or anything on it, rests at; the rim over it is only drawn); vase 0 belly, 1 neck and lip;
         /// flower pot 0 body, 1 rim; honey pot 0 belly, 1 neck and lid; birdhouse 0 body, 1 roof; watering can 0 body, 1 spout, 2 rose,
-        /// 3 the handle's front half, 4 its back half; boot 0 shaft, 1 foot, 2 toe cap; every other kind one solid.
+        /// 3 the handle's front half, 4 its back half; boot 0 shaft, 1 foot, 2 toe cap; the set's preserve 0 glass, 1 lid, its
+        /// planter 0 body, 1 rim; every other kind one solid.
         /// </summary>
         public static IReadOnlyList<PhysicsPart> Parts(PhysicsItemKind kind, float span = 0f)
         {
@@ -630,8 +658,36 @@ namespace Bloomlings.Client.Meta.MiniGames
                     };
                 }
 
+                case PhysicsItemKind.Barrel:
+                    return new[] { Round(BarrelStaves, 0f, bottom, w, h) };
+
+                case PhysicsItemKind.Churn:
+                    return new[] { Round(ChurnBody, 0f, bottom, w, h) };
+
+                case PhysicsItemKind.Preserve:
+                {
+                    float lid = h * SetLidShare;
+                    return new[] { Round(PreserveGlass, 0f, bottom, w, h - lid), Disc(0f, (h / 2f) - lid, w * 0.96f, lid) };
+                }
+
+                case PhysicsItemKind.Planter:
+                {
+                    float rim = h * SetRimShare;
+                    return new[]
+                    {
+                        new PhysicsPart(PhysicsPartShape.Frustum, 0f, bottom + ((h - rim) / 2f), 0f, w * 0.92f, h - rim, w * 0.92f, 0.78f),
+                        Disc(0f, (h / 2f) - rim, w, rim),
+                    };
+                }
+
+                case PhysicsItemKind.Toadstool:
+                    return new[] { Round(CapDome, 0f, bottom, w, h) };
+
+                case PhysicsItemKind.Gable:
+                    return new[] { new PhysicsPart(PhysicsPartShape.Roof, 0f, 0f, 0f, w, h, d) };
+
                 default:
-                    // Crate, plank, slab, post, brick.
+                    // Crate, plank, slab, post, brick, block, beam.
                     return new[] { new PhysicsPart(PhysicsPartShape.Box, 0f, 0f, 0f, w, h, d) };
             }
         }

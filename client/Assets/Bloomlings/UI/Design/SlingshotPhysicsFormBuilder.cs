@@ -25,7 +25,7 @@ namespace Bloomlings.Client.UI.Design
     /// what each hides of the others is found when the form is drawn. A form is built once and kept, so it may be rich:
     /// about 500 to 1500 vertices an item. Engine-free, deterministic.
     /// </summary>
-    public sealed class VolumeModelBuilder
+    public sealed partial class VolumeModelBuilder
     {
         private const float TwoPi = (float)(2.0 * Math.PI);
 

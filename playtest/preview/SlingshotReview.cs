@@ -144,26 +144,44 @@ namespace Bloomlings.Playtest.Preview
         /// Every table as placed (<see cref="PhysicsItems.Stages"/>), as the page draws it: a picture each in
         /// <paramref name="folder"/> (<paramref name="name"/>-1.png to -6.png) and all of them side by side (-all.png).
         /// </summary>
-        public static int Tables(string folder, string name)
+        public static int Tables(string folder, string name, IReadOnlyList<PhysicsStage>? drafts = null)
         {
-            const int Columns = 3;
+            // Drafts (the building set's, <see cref="PhysicsSetTables"/>) stand on the tables they name.
+            int Columns = drafts == null ? 3 : 4;
+            IReadOnlyList<PhysicsStage> stages = drafts ?? PhysicsItems.Stages;
             Directory.CreateDirectory(folder);
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
             SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
             VolumeViewport view = SlingshotPhysicsLook.View(r);
-            int top = Math.Max(0, (int)view.Y(5.1f)), height = (int)view.Y(-1.2f) - top, count = PhysicsItems.Stages.Count, w = 720, h = height * w / 1080;
+            int top = Math.Max(0, (int)view.Y(5.1f)), height = (int)view.Y(-1.2f) - top, count = stages.Count, w = 720, h = height * w / 1080;
             using SKSurface sheet = SKSurface.Create(new SKImageInfo(w * Columns, h * ((count + Columns - 1) / Columns)));
             for (int s = 0; s < count; s++)
             {
                 var session = new SlingshotPhysicsSession();
-                session.Show(s);
+                if (drafts == null)
+                {
+                    session.Show(s);
+                }
+                else
+                {
+                    session.Show(s, drafts);
+                }
+
                 for (int i = 0; i < 30; i++)
                 {
                     session.Update(i / 30f);
                 }
 
                 p.BeginFrame();
-                SlingshotPhysicsScreen.Moment(p, r, session);
+                if (stages[s].Boards.Count == 1)
+                {
+                    SlingshotPhysicsScreen.Moment(p, r, session);
+                }
+                else
+                {
+                    OnBoards(p, r, view, stages[s]);
+                }
+
                 using SKImage page = p.Snapshot();
                 using SKImage table = page.Subset(new SKRectI(0, top, 1080, top + height));
                 using SKData data = table.Encode(SKEncodedImageFormat.Png, 90);
@@ -177,6 +195,26 @@ namespace Bloomlings.Playtest.Preview
             File.WriteAllBytes(output, sheetData.ToArray());
             Console.WriteLine(output);
             return 0;
+        }
+
+        /// <summary>A stage on more tables than one as placed, over the page's scene: a drawn table for each of its boards (until the page draws them itself).</summary>
+        private static void OnBoards(SkiaPainter p, SlingshotRegions r, VolumeViewport view, PhysicsStage stage)
+        {
+            SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
+            VolumeRenderer renderer = SlingshotPhysicsVolumeArt.NewRenderer();
+            renderer.Begin();
+            foreach (PhysicsBoard board in stage.Boards)
+            {
+                SlingshotPhysicsVolumeArt.AddTable(renderer, board.X - (board.Width / 2f), board.Width, board.Depth);
+            }
+
+            for (int i = 0; i < stage.Placements.Count; i++)
+            {
+                PhysicsPlacement at = stage.Placements[i];
+                renderer.Add(new VolumeItem(at.Kind, at.X, at.Y, at.Z, at.Rotation, at.Span, design: SlingshotPhysicsBreaks.Design(at, i, stage.Placements), id: i));
+            }
+
+            SlingshotPhysicsVolumeArt.Paint(p, renderer.Build(), view);
         }
 
         /// <summary>

@@ -180,6 +180,7 @@ namespace Bloomlings.Playtest.Design
                         int damage = PhysicsItems.Of(item.Kind).Breakable ? PhysicsItems.Of(item.Kind).Hits - 1 : 0;
                         VolumeForms.Of(Look, item.With(damage, damage, 0f));
                         SlingshotFormsTable.Prepare(Look, item, damage);
+                        SlingshotFormsSet.Prepare(Look, item, damage);
                         SlingshotFormsYard.Prepare(Look, item);
                     });
                 }
@@ -220,7 +221,7 @@ namespace Bloomlings.Playtest.Design
                 for (int i = 0; i < items.Count; i++)
                 {
                     VolumeItem item = items[i];
-                    Ask((SlingshotFormsTable.SheetOf(item.Kind) ?? SlingshotFormsYard.SheetOf(item.Kind)).Texture);
+                    Ask((SlingshotFormsSet.Draws(item.Kind) ? SlingshotFormsSet.SheetOf(item.Kind) : SlingshotFormsTable.SheetOf(item.Kind) ?? SlingshotFormsYard.SheetOf(item.Kind)).Texture);
                     if (item.Kind == PhysicsItemKind.Jar)
                     {
                         Ask(SlingshotPhysicsMatcaps.Picture(SlingshotPhysicsSkins.JarPictures(item.Design, 0).Side));
@@ -499,6 +500,7 @@ namespace Bloomlings.Playtest.Design
             PhysicsItemKind.Post => "ui.minigame.post",
             PhysicsItemKind.Stone => "ui.minigame.stone",
             PhysicsItemKind.Brick => "ui.minigame.brick",
+            >= PhysicsItemKind.Block => "ui.minigame.set",
             _ => "ui.minigame.boulder",
         };
 
@@ -513,14 +515,18 @@ namespace Bloomlings.Playtest.Design
             public Rgba Shadow => C.MinigameShadow.WithAlpha(0.38f);
 
             /// <summary>What a thing is inside when it breaks: the table's things (<see cref="SlingshotFormsTable"/>), the yard's (<see cref="SlingshotFormsYard"/>).</summary>
-            public VolumeBreak Break(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Break(item) : SlingshotFormsYard.Break(item);
+            public VolumeBreak Break(in VolumeItem item) => SlingshotFormsSet.Draws(item.Kind) ? SlingshotFormsSet.Break(item) : SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Break(item) : SlingshotFormsYard.Break(item);
 
             /// <summary>Every kind is a whole form: the laid table's things and the yard's (with the acorn), each in a file of its own.</summary>
-            public long FormKey(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
+            public long FormKey(in VolumeItem item) => SlingshotFormsSet.Draws(item.Kind) ? SlingshotFormsSet.Key(item) : SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
 
             public void Form(VolumeModelBuilder m, in VolumeItem item)
             {
-                if (SlingshotFormsTable.Draws(item.Kind))
+                if (SlingshotFormsSet.Draws(item.Kind))
+                {
+                    SlingshotFormsSet.Build(m, item);
+                }
+                else if (SlingshotFormsTable.Draws(item.Kind))
                 {
                     SlingshotFormsTable.Build(m, item);
                 }

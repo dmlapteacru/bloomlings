@@ -2006,7 +2006,7 @@ namespace Bloomlings.Playtest.Design
         // ================= The acorn =================
 
         private static readonly SheetLayout AcornL = new SheetLayout(512);
-        private static readonly VolumeRegion AcornNut = AcornL.Take(300, 130), AcornCap = AcornL.Take(360, 110), AcornUnder = AcornL.Take(60, 60);
+        private static readonly VolumeRegion AcornNut = AcornL.Take(300, 130), Toadstool = AcornL.Take(360, 110), AcornUnder = AcornL.Take(60, 60);
 
         private static readonly VolumeSheet AcornSheet = AcornL.Sheet("yard/acorn", s =>
         {
@@ -2023,7 +2023,7 @@ namespace Bloomlings.Playtest.Design
             });
 
             // Scales lapping one another in rows, their tips toward the rim.
-            s.Each(AcornCap, (ref Texel px) =>
+            s.Each(Toadstool, (ref Texel px) =>
             {
                 const float Rows = 5f, Along = 12f;
                 float y = px.T * Rows, row = MathF.Floor(y), f = y - row, x = (px.S * Along) + (((int)row & 1) * 0.5f), column = MathF.Floor(x), g = (2f * (x - column)) - 1f;
@@ -2052,7 +2052,7 @@ namespace Bloomlings.Playtest.Design
             VolumePaint nut = VolumePaint.Of(VolumeFamily.Glaze, AcornNut), under = VolumePaint.Of(VolumeFamily.Matte, AcornUnder);
             m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Wood, C.WoodDark)).To(0f, -0.62f).Curve(0.03f, -0.6f, 0.05f, -0.545f, 2)
                 .Paint(nut).Curve(0.17f, -0.52f, 0.29f, -0.38f, 4).Curve(0.43f, -0.2f, 0.42f, Seat, 5).Paint(under).To(0f, Seat), 24);
-            m.Lathe(new VolumeProfile().Paint(under).To(0f, Seat).To(0.43f, Seat).Paint(VolumePaint.Of(VolumeFamily.Wood, AcornCap)).Curve(0.52f, Seat, 0.5f, 0.15f, 3).Curve(0.46f, 0.35f, 0.2f, 0.42f, 5).To(0f, 0.445f), 24);
+            m.Lathe(new VolumeProfile().Paint(under).To(0f, Seat).To(0.43f, Seat).Paint(VolumePaint.Of(VolumeFamily.Wood, Toadstool)).Curve(0.52f, Seat, 0.5f, 0.15f, 3).Curve(0.46f, 0.35f, 0.2f, 0.42f, 5).To(0f, 0.445f), 24);
             m.Tube(new[] { 0f, 0.41f, 0f, 0.01f, 0.52f, 0f, 0.07f, 0.62f, 0f }, 0.055f, 0.06f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), 0.045f, 8, 2, LoftEnd.None, LoftEnd.Flat);
         }
     }

@@ -64,7 +64,8 @@ namespace Bloomlings.Playtest.Design
         /// The design a stage's piece keeps however it turns: its look among its neighbours' (<see cref="Look(in PhysicsPlacement, IReadOnlyList{PhysicsPlacement})"/>)
         /// and whether it stands open: set down upright with nothing on it, so it may hold flowers, tea or a honey dipper (<see cref="IsOpen"/>).
         /// </summary>
-        public static int Design(in PhysicsPlacement piece, IReadOnlyList<PhysicsPlacement> stage) => DesignOf(Look(piece, stage), IsOpen(piece, stage));
+        public static int Design(in PhysicsPlacement piece, IReadOnlyList<PhysicsPlacement> stage) =>
+            SlingshotFormsSet.Draws(piece.Kind) ? SlingshotFormsSet.Design(piece, stage) : DesignOf(Look(piece, stage), IsOpen(piece, stage));
 
         /// <summary>The design of a look (0 up to <see cref="Looks"/>).</summary>
         public static int DesignOf(int look, bool open) => SlingshotFormsYard.DesignOf(look, open);
