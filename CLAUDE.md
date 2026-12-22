@@ -698,20 +698,25 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   directions", big dense stacks in the middle, bigger elements; the owner chose "volumetric shapes", constitution 1.4.0):
   `Meta/MiniGames/SlingshotPhysicsGame.cs` on Jitter2 2.15.1 (MIT, `SolveMode.Deterministic`, single-threaded fixed
   steps), only under `BLOOMLINGS_PHYSICS3D` (preview, client check, Android playtest, the balance tool; Unity would use
-  its own 3D physics). The contract `SlingshotPhysicsVolumes.cs` holds the axes (cells; x along the 6.6-cell table, y up,
+  its own 3D physics). The contract `SlingshotPhysicsVolumes.cs` holds the axes (cells; x along the 5.4-cell table, y up,
   z away from the viewer), the one fixed view (`PhysicsView`: 16° from above, no perspective, the view plane U, V), each
-  kind's size and solids (`PhysicsVolumes.Parts`: box, cylinder, frustum, sphere, ellipsoid, roof; the physics' colliders
-  and the drawing are the same solids) and the stage poses (upright, lying along, lying end on with the top to the
+  kind's size and solids (`PhysicsVolumes.Parts`: box, cylinder, frustum, sphere, ellipsoid, roof and, since 2026-12-21, turned
+  profiles and ellipsoids cut flat; the physics' colliders) and the stage poses (upright, lying along, lying end on with the top to the
   viewer, turned). 22 kinds in four classes (`SlingshotPhysicsItems`: glass, porcelain and fruit pop at one hit, clay (pots
   and bricks) and wood crack at two, tin, rubber and wool never break, stone (mossy slab, post, boulder and grey stones)
   neither; the owner's word of 2026-12-14 "round; jars of different sizes, stones, bricks": jars in three sizes and stones
   from a pebble to a big one, a piece's span being a plank's or slab's length or a jar's or stone's size, the boot with a
   round toe), no number on an item, the table done once it is empty; stages are piece lists round the table's middle
-  (`PhysicsItems.Place`: dropped in order, round things nesting in grooves): six dense structures nearly as wide as the
-  table, a mossy slab on jars of mixed sizes with pyramids of things lying end on, stones as wedges, bricks as shelves
-  and courses, and under and in front of the slab a lower storey that grows table by table (the owner's word of 2026-12-14:
-  every kind on some table, packed tighter so three acorns never clear one, about ten at most; only what breaks stands
-  under a slab); the physics game starts with two acorns (`SlingshotPhysicsGame.StartAcorns`; the owner's word of 2026-12-15:
+  (`PhysicsItems.Place`: each set down touching what it stands on), since the owner's word of 2026-12-21 ("improve the
+  physics much more, the things, their texture, so they look like themselves; the things must be stacked in packs, as the levels
+  go on, in several levels, layers, rows; not one row with an unclear stack where they barely hold") six packed tables
+  (`SlingshotPhysicsTables.cs`): the jam shop (20 things, two storeys), the can wall (28), the keg cellar (29), the brick house
+  with a doorway and a gable (37), the pantry with two full shelves (46) and the castle (48), two to three rows deep, 59 to 85 % of
+  the table's length, each held to stand awake without moving, on a tilt and after a knock, with nothing caught on a neighbour's
+  edge (`PhysicsItems.Lifted`), bottles, boots and round things only on top (`PhysicsVolumes.Carries`); the pack helpers `Block`,
+  `Steps`, `Courses`, `Shelf`, `Lying`, `Pile`; about 7 acorns on the first table to 14 on the last for a casual player, never three
+  (the measured balance and what makes a good table: `tools/slingshot-physics/README.md`; any change to a table, a collider or a shot
+  constant is measured again there); the physics game starts with two acorns (`SlingshotPhysicsGame.StartAcorns`; the owner's word of 2026-12-15:
   levels are to pay more later, the test button adds ten). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
   winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`;
   since 2026-12-16 the owner's video of Twig from behind shooting it, 74 frames (the video's 73 but its still frames 1–6,
@@ -722,9 +727,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   missing), a frame not decoded yet leaving the last one on the page (`SlingshotPhysicsSession.TwigShown`); the
   still of 2026-12-15 (`TwigSlingAnimation.Still`, `prepare_twig.py`) is pulled back a little over `WindUpSeconds`; without
   either his stock frame and a drawn band), taps do nothing meanwhile, and at the release the
-  acorn leaves the pouch; it strikes the front-most item on the view's line and pushes it along its way from the pouch,
-  so mostly into the scene (a pop bursts in place, no blast; the push lands at most 0.6 of the item's height up, so a
-  tall thing tips back rather than hops). Something is gone once it
+  acorn leaves the pouch and from the strike on is a body of the world (`SlingshotPhysicsAcorn.cs`): it always strikes the
+  tapped, front-most thing on the view's line first, then goes on with what it has left into the next row (three pops at the
+  most), springs back off stone and tin, rolls and is gone; a pop bursts in place, no blast; hard knocks between things break glass
+  and crack clay; pushes land low enough that nothing hops (`SweetSpot`); hollow things weigh as shells, round ones have a rolling
+  resistance (`PhysicsRolling`), friction and bounce go by pair; a shot ends once nothing has left its place for half a second, its
+  slow end played up to three times as fast (`Hurry`, the page's clock, never the steps). Something is gone once it
   touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) has its own header
   (the owner's blue info button at the top left opening its explainer, below, since 2026-12-15; the How to play card,
   `Overlay.MiniGameInfo`, is kept for comparison, frame 377; the owner's red round
@@ -741,28 +749,30 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
   and legs squeezed to the floor, drawn in slices at the physics pieces' turns; the kit's `SlingshotScenePictures`; the
   drawn garden and table stand in); since the owner's request of 2026-12-15 ("more volumetric, cartoon realistic,
-  natural textures", no black outline; the owner's reference measured) the kit's `SlingshotPhysicsVolume` builds each
-  solid as a smooth mesh inside its collider (`SlingshotPhysicsMeshes`' `VolumeBrush`: rounded, pillowed boxes, filleted
-  and turned cylinders (a keg's bulge, a jar's shoulder), exact sphere discs, lumpy rocks pulled in) and its decorations
-  as geometry on the same surface, turns, projects, culls and orders them far to near into indexed textured triangles
-  (`IPainter.Triangles` with indices and vertex alphas; Skia's vertices, Android's `drawVertices`, so the playtest needs
-  Android 10) lit smoothly by light pictures ("matcaps") made once per material family and colour and looked up by the
-  view normal (`SlingshotPhysicsMatcaps`: glass's streak and rim light, porcelain's gloss, tin's bands, sky on tops, warm
-  or cool shade; repeating detail pictures: stone pits, wood grain, clay pores, flecks, moss, yarn strands; the soft blob
-  and contact shadows: an item at rest on a flat top or a round solid, drawn right after what holds it), with one soft edge
-  strip round each silhouette in the surface's own shaded light (the edge light picture, at most −12 L*, under the
-  decorations) instead of an outline; engraved grooves and seeded random-walk cracks (`FaceGroove`, `FaceCrack`); the
-  detail's place seeded by the piece's id (`VolumeItem.Id`); a solid drawn as the frame before (or only moved) is copied from its output; the skins plan's pilot
-  (product/plans/slingshot-skins-2026-12-14.md) puts the owner's jar labels (a front banner round the body's front) and
-  lids (`Art/MiniGames/Resources/Slingshot/`, themes Spring and Valentine, `SlingshotPhysicsSkins`) on the jars with the
-  same light laid over them gently (a label 0.35 of it, a lid 0.55), and a popped jar's pieces are cut on the page from it
-  as drawn, its glass shards of its own colour with a touch of pastel, each with a pixel's border (`SlingshotPhysicsShards`, `SlingshotPhysicsBreaks`); a table coming on
-  warms its pictures (`SlingshotPhysicsVolumeArt.Warm`); `--slingshot-time` times the biggest table at rest and turning; the playtest's `SlingshotPhysicsVolumeArt` paints each kind's
-  recipe, the table and the acorn; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt` (playtest); bots
+  natural textures", no black outline; the owner's reference measured) everything is drawn as textured
+  triangles from the one fixed view, turned, culled and ordered far to near (`SlingshotPhysicsVolume`, `IPainter.Triangles`; Android's
+  `drawVertices`, so the playtest needs Android 10). Since 2026-12-21 every kind is a whole form (`IVolumeForms`): turned profiles,
+  lofts, bent tubes, slats, boxes and balls (`VolumeModelBuilder`, `SlingshotPhysicsFormBuilder.cs`) in painted sheets of true
+  materials (`SheetPainter`, `SlingshotPhysicsSheets.cs`: grain and end grain, clay, porcelain, tin, rubber, stone, brick, moss, wool,
+  jam), their light in the vertices with the neighbours' shade (`SlingshotPhysicsFormLight.cs`), soft edges in the surface's own
+  colour and no outline (`SlingshotPhysicsFormDraw.cs`), one mesh a form; the recipes are the playtest's `SlingshotFormsTable.cs`
+  (jar, bottle, cup, plate, vase, apple, pot, honey pot, watering can, can) and `SlingshotFormsYard.cs` (crate, plank, birdhouse, keg,
+  ball, yarn, boot, slab, post, boulder, stone, brick, the acorn), each kind in several looks: a table's things take the look
+  their neighbours wear least, a thing that carries is closed (a lid on a crate, no flowers in a pot), a struck one shows its damage;
+  the owner's jar labels and lids (`Art/MiniGames/Resources/Slingshot/`, themes Spring and Valentine, `SlingshotPhysicsSkins`, the
+  skins plan product/plans/slingshot-skins-2026-12-14.md) stay on the jars under the same light. What breaks is cut from the form as
+  drawn (`SlingshotPhysicsShards.cs`, wood along its boards with splintered ends in `SlingshotPhysicsShardBoards.cs`,
+  `SlingshotPhysicsBreaks`), what was in it tumbling out. While nothing moves the picture is kept (`IRetainedDrawings`). A picture or a
+  form first asked for in a shot would hold the phone's frame, so a table's are made while the one before is played (`Session.Warm`,
+  `Prepare`; the first one's on an idle Home) and an effect's colour goes in the vertices of the one white picture
+  (`SlingshotPhysicsArt.SoftBlob`): after changing forms, tables or effects `--slingshot-ahead` must exit 0. Review tools
+  (playtest/README.md): `--slingshot-tables`, `--slingshot-film` (u from 0 to 5.4), `--slingshot-lineup`, `--slingshot-check`,
+  `--slingshot-looks`, `--slingshot-breaks`, `--slingshot-time`; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt`
+  (playtest); bots
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
-  `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
+  `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsFormTests`, `SlingshotFormsYardTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
   `SlingshotPhysicsCheckpointsTests`; preview frames 367–377 (373 the volumes sheet, 376 the jars' pictures, 377 the How
-  to play card), `--twig-motion` writing two shots' video frames.
+  to play card), `--twig-motion` writing two shots' video frames and `--slingshot-motion` two shots at each of the six tables.
 - Sprig's Garden, the second weekly mini-game (the owner's mockup and pictures of 2026-12-15: "the logic as in Battleship: the
   player opens the beds, and under them are shapes, gems; for now as in Tetris; collect shovels and dig by tapping a bed";
   plan §4.9): Home's garden bubble under the slingshot's (`ui.home.bubble.garden`, the owner's `Decor/bubble-garden.png`) opens

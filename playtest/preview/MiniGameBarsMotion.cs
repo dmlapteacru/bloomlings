@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
@@ -125,6 +126,75 @@ namespace Bloomlings.Playtest.Preview
                 }
 
                 Film(0.6f);
+            }
+        }
+
+        /// <summary>
+        /// Slingshot+'s six packed tables on video (<c>--slingshot-motion</c>, 19.5×9, written at half size; the owner's word of
+        /// 2026-12-21): two shots of a good player at each.
+        /// </summary>
+        public static void SlingshotMotion(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "slingshot-motion");
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            int n = 0;
+            void Film(float seconds)
+            {
+                for (int i = 0; i < (int)Math.Round(seconds / Frame); i++)
+                {
+                    Run(app, p, Frame);
+                    using SKImage frame = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(frame);
+                    using SKBitmap half = full.Resize(new SKImageInfo((int)(p.Width / 2f), (int)(p.Height / 2f)), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            app.OpenSlingshotPhysics();
+            Run(app, p, 0.4f);
+            SlingshotPhysicsSession s = app.SlingshotPhysics;
+            SlingshotRegions r = SlingshotPhysicsLook.Page(safe, p.U(1f));
+            for (int stage = 0; stage < s.Game.StageCount; stage++)
+            {
+                if (stage > 0)
+                {
+                    s.Show(stage);
+                    s.Game.AddAcorns(10);
+                }
+
+                var history = new List<(float U, float V)>();
+                Run(app, p, 0.2f);
+                Film(0.5f);
+                for (int shot = 0; shot < 2 && s.Game.Items.Count > 0; shot++)
+                {
+                    (float u, float v) = SlingshotPhysicsBot.Good(s.Game, history, new Random(stage + (7 * shot)));
+                    history.Add((u, v));
+                    (float x, float y) = SlingshotPhysicsLook.ToScreen(r, u, v);
+                    Tap(p, Box.FromCenter(x, y, 2f, 2f));
+                    for (int f = 0; f < 240 && (s.Game.Busy || s.WindUp.Playing(app.Now)); f++)
+                    {
+                        Film(Frame);
+                    }
+
+                    Film(0.3f);
+                }
             }
         }
 

@@ -117,15 +117,14 @@ namespace Bloomlings.Playtest.Preview
                         Put(PhysicsItemKind.Crate, 0.75f + (i * 1.06f), z, 0f, damage: i == 1 && z < 0f ? 1 : 0);
                     }
 
-                    Put(PhysicsItemKind.Keg, 4.4f, z * 0.85f, 0f, damage: z < 0f ? 1 : 0);
-                    Put(PhysicsItemKind.Keg, 5.28f, z * 0.85f, 0f);
-                    Put(PhysicsItemKind.Keg, 6.1f, z * 0.85f, 0f, pose: PhysicsPose.LyingZ);
+                    Put(PhysicsItemKind.Keg, 3.95f, z * 0.85f, 0f, damage: z < 0f ? 1 : 0);
+                    Put(PhysicsItemKind.Keg, 4.88f, z * 0.85f, 0f, pose: PhysicsPose.LyingZ);
                 }
 
                 foreach (float z in new[] { 0.71f, 0f, -0.71f })
                 {
                     Put(PhysicsItemKind.Plank, 1.81f, z, S3, 3.2f);
-                    Put(PhysicsItemKind.Plank, 4.85f, z, S3, 1.8f, damage: z < 0f ? 1 : 0);
+                    Put(PhysicsItemKind.Plank, 4.45f, z, S3, 1.8f, damage: z < 0f ? 1 : 0);
                 }
 
                 float up = S3 + Board;
@@ -140,7 +139,7 @@ namespace Bloomlings.Playtest.Preview
                 Put(PhysicsItemKind.Boot, 2.9f, -0.6f, up, turn: 0.3f);
                 Put(PhysicsItemKind.Boot, 2.95f, 0.2f, up);
                 Put(PhysicsItemKind.Birdhouse, 1.4f, 0f, up + S3);
-                Put(PhysicsItemKind.Stone, 5.6f, -0.4f, up, PhysicsVolumes.Pebble);
+                Put(PhysicsItemKind.Stone, 5.1f, -0.4f, up, PhysicsVolumes.Pebble);
                 return items;
             }
 

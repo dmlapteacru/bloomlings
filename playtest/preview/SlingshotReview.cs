@@ -337,9 +337,9 @@ namespace Bloomlings.Playtest.Preview
 
             yield return On(PhysicsItemKind.Cup, 3.3f, -0.5f, 0.41f);
             yield return Turned(PhysicsItemKind.Boot, 4.5f, -0.55f, 0f, 0.3f);
-            yield return On(PhysicsItemKind.HoneyPot, 5.6f, 0.2f);
+            yield return On(PhysicsItemKind.HoneyPot, 4.7f, 0.2f);
             yield return Turned(PhysicsItemKind.Cup, 5.35f, -0.75f, 0f, -0.5f);
-            yield return On(PhysicsItemKind.Cup, 6.1f, -0.7f, 0f, PhysicsPose.LyingZ);
+            yield return On(PhysicsItemKind.Cup, 4.95f, -0.7f, 0f, PhysicsPose.LyingZ);
         }
     }
 }
