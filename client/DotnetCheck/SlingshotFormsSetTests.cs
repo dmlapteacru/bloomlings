@@ -21,7 +21,7 @@ namespace Bloomlings.Client.Tests
     /// <summary>
     /// The building set's whole forms (<see cref="SlingshotFormsSet"/>): every look, whole and struck, keeps inside its unit box
     /// and reaches its sides, so what stands touching is seen touching; none is too heavy; a key tells the looks apart; a block's
-    /// sunk sides and its emblem are drawn in the right order.
+    /// sunk sides, its emblem and a roof's courses are drawn in the right order.
     /// </summary>
     public class SlingshotFormsSetTests
     {
@@ -123,6 +123,35 @@ namespace Bloomlings.Client.Tests
             {
                 (float x, _, float z) = b.Vertex(i);
                 Assert.That(MathF.Sqrt((x * x) + (z * z)), Is.InRange(0.2999f, 0.3301f));
+            }
+        }
+
+        [Test]
+        public void ARoofsTwoSlopes_CloseIt_EachWithItsCoursesInOnePart_FromTheEavesUp()
+        {
+            var builder = new VolumeModelBuilder();
+            var tile = new VolumePaint(VolumeFamily.Clay, Rgba.White);
+            foreach (int side in new[] { -1, 1 })
+            {
+                builder.Shingles(side, 0.96f, -0.32f, 0.32f, 0.64f, 0.115f, 4, 0.036f, tile, tile);
+            }
+
+            VolumeModel m = builder.Build();
+            Assert.That(m.OpenEdges, Is.Zero, "a closed body: no turn looks into it");
+            Assert.That(m.Parts, Is.EqualTo(4), "a slope's courses, and its ends with its under side");
+
+            // The first part is the left slope's courses: in the order they are made each lies higher up (its axis), a course's edge over the one under it.
+            float last = float.MinValue;
+            for (int t = 0; t < 4 * 18; t++)
+            {
+                (int a, int b, int c) = m.Triangle(t);
+                float up = m.Vertex(a).Y + m.Vertex(b).Y + m.Vertex(c).Y;
+                Assert.That(m.Vertex(a).X, Is.LessThanOrEqualTo(1e-4f));
+                if (t % 18 == 0)
+                {
+                    Assert.That(up, Is.GreaterThan(last));
+                    last = up;
+                }
             }
         }
 

@@ -295,12 +295,13 @@ namespace Bloomlings.Client.UI.Design
                 float z = face == 0 ? -hz : hz, nz = face == 0 ? -1f : 1f;
                 for (int row = 0; row < rows; row++)
                 {
-                    (float X, float Y) low = Inner(row), high = Inner(row + 1);
-                    int first = V(low.X, low.Y, z, 0f, 0f, nz, 0.1f, 0.2f), last = -1;
-                    for (int k = row == 0 ? 1 : 0; k < 5; k++)
+                    // Round the nose: a course's step and what it lies on are in one line.
+                    (float X, float Y) low = Inner(row), high = Inner(row + 1), round = Edge(row, 2);
+                    int first = V(round.X, round.Y, z, 0f, 0f, nz, 0.1f, 0.13f), last = -1;
+                    for (int k = 0; k < (row == 0 ? 4 : 5); k++)
                     {
-                        (float x, float y) = k == 4 ? high : Edge(row, k);
-                        int next = V(x, y, z, 0f, 0f, nz, k >= 3 ? 1f : 0.1f, k == 4 ? 0.2f : 0.13f);
+                        (float x, float y) = k switch { 0 => Edge(row, 3), 1 => high, 2 => low, 3 => Edge(row, 0), _ => Edge(row, 1) };
+                        int next = V(x, y, z, 0f, 0f, nz, k < 2 ? 1f : 0.1f, k == 1 || k == 2 ? 0.2f : 0.13f);
                         if (last >= 0)
                         {
                             Tri(first, last, next);
@@ -312,13 +313,24 @@ namespace Bloomlings.Client.UI.Design
             }
 
             _paint = new VolumePaint(end.Family, end.Color);
-            for (int row = 0; row <= rows; row++)
+            int back = V(side * inner, foot, -hz, 0f, -1f, 0f, 1f, 0f), front = V(side * inner, foot, hz, 0f, -1f, 0f, 1f, 1f), before = -1;
+            foreach (float z in zs)
             {
-                // The foot first, then its under side course by course.
-                (float X, float Y) from = row == 0 ? (side * half, foot) : Inner(row - 1), to = Inner(row == 0 ? 0 : row);
-                (float nx, float ny) = row == 0 ? (0f, -1f) : (-ox, -oy);
-                int a = V(from.X, from.Y, -hz, nx, ny, 0f, 0f, 0f), b = V(from.X, from.Y, hz, nx, ny, 0f, 0f, 1f);
-                int c = V(to.X, to.Y, hz, nx, ny, 0f, 1f, 1f), d = V(to.X, to.Y, -hz, nx, ny, 0f, 1f, 0f);
+                int next = V(side * half, foot, z, 0f, -1f, 0f, 0f, 0.5f);
+                if (before >= 0)
+                {
+                    Tri(back, before, next);
+                }
+
+                before = next;
+            }
+
+            Tri(back, before, front);
+            for (int row = 0; row < rows; row++)
+            {
+                (float X, float Y) from = Inner(row), to = Inner(row + 1);
+                int a = V(from.X, from.Y, -hz, -ox, -oy, 0f, 0f, 0f), b = V(from.X, from.Y, hz, -ox, -oy, 0f, 0f, 1f);
+                int c = V(to.X, to.Y, hz, -ox, -oy, 0f, 1f, 1f), d = V(to.X, to.Y, -hz, -ox, -oy, 0f, 1f, 0f);
                 Quad(a, b, c, d);
             }
 
