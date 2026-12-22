@@ -30,23 +30,36 @@ included). The second line gives each stage's height and the simple and greedy b
 numbers are held by `SlingshotPhysicsGameTests` (`EveryStage_IsClearedByTheBots_OnTheBudget`,
 `EveryStage_StandsStillWhenPlaced_OnTheTable_UnderThePagesHeight`).
 
-The six tables (2026-12-22; `SlingshotPhysicsTables.cs`): the jam shop, the can wall, the keg cellar, the brick house, the
-pantry and the castle. They took the place of the six slabs on two jars of 2026-12-14 (14 to 22 things, one row deep).
+The six tables (2026-12-22, `SlingshotPhysicsTables.cs`): the jam shop, the can wall, the keg cellar, the brick house, the
+pantry and the castle. They took the place of the six slabs on two jars of 2026-12-14 (14 to 22 things, one row deep). On the
+same day they were made bigger and fuller: the table is 5.4 cells long instead of 6.6, at the same width on the page, so every
+thing is drawn 1.2 times larger, and the packs cover 59 to 85 in a hundred of it (`tools/slingshot-skins/prepare_scene.py` fits
+the owner's table pictures to it).
 
-| table | things | storeys | casual (100 seeds) | good (24) | perfect play | gone a casual shot |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 jam shop | 18 | 3 | 6.3 | 5.0 | 4 | 2.9 |
-| 2 can wall | 24 | 4 | 8.5 | 5.8 | 5 | 2.8 |
-| 3 keg cellar | 27 | 4 | 9.7 | 7.1 | 4 | 2.8 |
-| 4 brick house | 35 | 8 (4 of bricks) | 9.9 | 6.5 | 6 | 3.5 |
-| 5 pantry | 42 | 7 (3 of plates) | 12.3 | 8.2 | 6 | 3.4 |
-| 6 castle | 44 | 5 | 13.1 | 9.3 | 8 | 3.4 |
+| table | things | length, of the table | storeys | height | casual (200 seeds) | good (40) | perfect play | gone a casual shot |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 jam shop | 20 | 59 % | 2 | 1.9 | 6.9 | 5.6 | 4 | 2.9 |
+| 2 can wall | 28 | 60 % | 3 + plates | 2.2 | 8.9 | 6.1 | 4 | 3.2 |
+| 3 keg cellar | 29 | 81 % | 3 | 3.2 | 10.6 | 7.6 | 5 | 2.7 |
+| 4 brick house | 37 | 76 % | 7 (3 courses, beams, 2 of the gable, the roof) | 2.9 | 12.1 | 8.8 | 5 | 3.1 |
+| 5 pantry | 46 | 76 % | 5 with the shelves | 3.6 | 12.7 | 8.2 | 5 | 3.6 |
+| 6 castle | 48 | 85 % | 7 (3 of cups, the walk, the keep's 3) | 3.8 | 13.6 | 8.7 | 5 | 3.5 |
 
-About 60 acorns a run for a new player, 42 for a good one. A lucky run now and then clears the brick house in three (one casual run in a
-hundred), no other table. The simple bot (7, 10, 18, 15, 14, 13) strikes what holds the most
-up, which is no plan for kegs. Of a casual player's first three shots at a table 47 to 73 in a hundred move three things or
-more, 8 to 29 hardly one (a single thing on top, a brick of a loaded pier that only cracks and shifts). A cast of the numbers
-with other seeds moves the casual means by a few tenths.
+About 65 acorns a run for a new player, 45 for a good one; the longest of the 1200 casual tables took 20, the shortest 4: none was
+cleared in three. The simple bot (6, 15, 13, 19, 9, 13) strikes what holds the most up, which is no plan for tins and bricks.
+
+What a casual player's first three shots at a table do (200 seeds, 600 shots a table; "moved": gone, a third of a cell or 20 degrees):
+
+| table | three or more moved | one or none | ten or more | the best shot takes |
+| --- | --- | --- | --- | --- |
+| 1 | 86 % | 4 % | 0 % | 9 of 20 |
+| 2 | 76 % | 14 % | 30 % | 17 of 28 |
+| 3 | 82 % | 6 % | 10 % | 14 of 29 |
+| 4 | 70 % | 10 % | 21 % | 25 of 37 |
+| 5 | 74 % | 9 % | 28 % | 33 of 46 |
+| 6 | 80 % | 7 % | 17 % | 28 of 48 |
+
+A cast of the numbers with other seeds moves the casual means by a few tenths and the shares by two or three in a hundred.
 
 Designing a table, what the trials showed (some hundred layouts):
 
@@ -64,8 +77,16 @@ Designing a table, what the trials showed (some hundred layouts):
   totals by a few hundredths. What helped (each about 5 to 10 in a hundred): `AloneShove` 3.5 to 5, so what is left alone goes
   in one shot; the keg, the crate and the honey pot lighter (1.26, 1.10 and 0.94 to 0.49, 0.75 and 0.67), so two rows of them go
   over together; `JoltGrip` 0.15 to 0.05, so a loaded thing is shoved farther.
-- Perfect play sees through every table in 4 to 6 (it tries each point on a replay); a table where three taps on three files
-  empty it needs one thing more that does not pop (the jam shop's honey pot).
+- Perfect play sees through every table in 4 or 5 (it tries each point on a replay); a table where three taps on three files
+  empty it needs one thing more that does not pop (the jam shop's flower pots; the pantry with apples for tins fell in three).
+- The most lively first shots come from things that carry and can go: the two vases at the back of the brick house's doorway carry
+  its beams with the walls, the pantry's end jars both shelves. A table that balances on its walls alone (their load behind
+  the bricks' middle) takes a third fewer acorns but falls over on a table tilted by five degrees; one that stands on walls two
+  bricks deep takes three to five acorns more. A mossy slab for a lintel kills the house (55 shots in a hundred move three).
+- What stands alone on top is the dull shot (a birdhouse, a pot, an apple, a ball): each of them in sight costs two or three in
+  a hundred. Three of a kind behind one another on top make the same place a good one.
+- Kegs a little apart (0.14 cells): with the middle ones shoved out what stood in their grooves slips into the gap; kegs that
+  touch stand as an arch, as if nothing had happened.
 
 Packs (the owner's word of 2026-12-21: "stacked in packs, in several levels, layers, rows"): `PhysicsItems.Block`, `Steps`,
 `Courses`, `Shelf`, `Lying` with `Stops`, and `Pile` give their pieces from the bottom up; `PhysicsVolumes` lists the storeys
@@ -84,7 +105,16 @@ crept for ever. A shot ends when nothing has left its place by 0.005 cells in ha
 packed tables 35 of 1440 seeded shots used to leave something leaning that fell at the next one, now 4, and the median shot
 lasts about a second after the strike. What teeters or creeps at a shot's end is played up to three times as fast (`Hurry`: the
 page's clock, never the steps; from 0.8 s after the strike, once the acorn is gone and everything is slower than half a cell a
-second): one shot in ten used to last over 3.8 to 4.9 s at the last four tables, now over 3.3 to 4.2.
+second): one shot in ten used to last over 3.8 to 4.9 s at the last four tables, now over 3.3 to 4.2. On the tables of 5.4 cells one
+shot in two is over 1.1 to 1.7 s after the tap's release, one in ten lasts 1.6 to 3.8 s, and of a casual player's shots at the house
+and the pantry three or four in a hundred last over 5 s by the page's clock (the longest 7 s): the big collapses, with tins and
+bricks still rolling.
+
+Tried and dropped (2026-12-22): a lower kinetic grip, a thing that slides at over 0.08 or 0.3 cells a second gripping by 0.7 or 0.5 of
+its friction until it stops, so nothing would creep down a tilted board. Over 1300 shots of the six tables it moved the
+long ones about without shortening them (over 5 s: 8 to 4 in a hundred at the pantry, but 2 to 4 at the castle, 4 to 5 at the
+house), and the ninetieth percentile stayed where it was. Lighter bricks (2.1 to 1.3) and bricks with less grip (0.8 to 0.55)
+changed nothing either.
 
 The acorn as a body (2026-12-21; `SlingshotPhysicsAcorn.cs`): it flies its scripted arc, and where it ends it is a ball of
 radius 0.15 and mass 0.6 at 18 cells a second. The tapped thing is struck first, always. Every meeting of a fast acorn

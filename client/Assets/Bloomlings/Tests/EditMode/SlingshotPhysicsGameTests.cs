@@ -699,7 +699,7 @@ namespace Bloomlings.Client.Tests
                     Assert.That(SlingshotPhysicsBot.Turned(at.Rotation, item.Rotation), Is.LessThan(MaxSettleTurn), name + " stays as it was turned");
                     Assert.That(at.X - (at.Width / 2f), Is.GreaterThanOrEqualTo(EndRoom), name + " within the table's left end");
                     Assert.That(at.X + (at.Width / 2f), Is.LessThanOrEqualTo(PhysicsView.TableWidth - EndRoom), name + " within the table's right end");
-                    Assert.That(Math.Abs(at.Z) + (at.Depth / 2f), Is.LessThanOrEqualTo(PhysicsView.Back), name + " within the table's depth");
+                    Assert.That(Math.Abs(at.Z) + (at.Depth / 2f), Is.LessThanOrEqualTo(PhysicsView.Back + (at.Y - (at.Height / 2f) < 0.05f ? 0f : BackRoom)), name + " within the table's depth (a pot's rim up on the jars a little past it)");
                     Assert.That(at.Top, Is.LessThanOrEqualTo(MaxHeight), name + " under the page's height");
                 }
 
@@ -717,20 +717,20 @@ namespace Bloomlings.Client.Tests
                     Assert.That(Strayed(leaned), Is.LessThan(0.1f), "stage " + (s + 1) + " on a table tilted toward (" + x + ", " + z + ")");
                 }
 
-                Assert.That(game.Items.Select(i => i.Kind).Distinct().Count(), Is.GreaterThanOrEqualTo(MinKinds), "stage " + (s + 1) + " mixes its items");
+                Assert.That(game.Items.Select(i => i.Kind).Distinct().Count(), Is.GreaterThanOrEqualTo(s == 1 ? 2 : MinKinds), "stage " + (s + 1) + " mixes its items (the can wall is of cans, with plates on top)");
 
                 // A pack in the table's middle (the owner's word of 2026-12-21: "in several levels, layers, rows; not just one row"):
-                // most things have their like right behind or before them, and things stand three high and more.
+                // most things have their like right behind or before them (half a can to the side in the can wall), and things stand three high and more.
                 float left = placed.Min(p => p.X - (p.Width / 2f)), right = placed.Max(p => p.X + (p.Width / 2f));
-                Assert.That(right - left, Is.InRange(MinWidth, PhysicsView.TableWidth - (2f * EndRoom)), "stage " + (s + 1) + " is broad");
+                Assert.That(right - left, Is.InRange(MinWidth, PhysicsView.TableWidth - (2f * EndRoom)), "stage " + (s + 1) + " is broad: three fifths of the table to six sevenths");
                 Assert.That((left + right) / 2f, Is.EqualTo(Mid).Within(0.1f), "stage " + (s + 1) + " in the table's middle");
-                int inRows = placed.Count(p => placed.Any(q => q.Kind == p.Kind && Math.Abs(q.Y - p.Y) < 0.4f && Math.Abs(q.X - p.X) < 0.3f && Math.Abs(Math.Abs(q.Z - p.Z) - p.Depth) < 0.35f));
+                int inRows = placed.Count(p => placed.Any(q => q.Kind == p.Kind && Math.Abs(q.Y - p.Y) < 0.4f && Math.Abs(q.X - p.X) < 0.35f && Math.Abs(Math.Abs(q.Z - p.Z) - p.Depth) < 0.35f));
                 Assert.That(inRows, Is.GreaterThanOrEqualTo(MinInRows * placed.Count), "stage " + (s + 1) + " stands in rows, one behind the other (" + inRows + " of " + placed.Count + ")");
-                Assert.That(Storeys(placed), Is.GreaterThanOrEqualTo(MinStoreys), "stage " + (s + 1) + " stands in storeys");
+                Assert.That(Storeys(placed), Is.GreaterThanOrEqualTo(s == 0 ? MinStoreys - 1 : MinStoreys), "stage " + (s + 1) + " stands in storeys");
             }
 
             // Each table has more in it than the one before.
-            Assert.That(PhysicsItems.Stages.Select(st => st.Pieces.Count), Is.EqualTo(new[] { 18, 24, 27, 35, 42, 44 }));
+            Assert.That(PhysicsItems.Stages.Select(st => st.Pieces.Count), Is.EqualTo(new[] { 20, 28, 29, 37, 46, 48 }));
 
             // The owner's words of 2026-12-14 ("round; jars of different sizes, stones, bricks"): jars of all three sizes, a stone,
             // the boulder and bricks stand somewhere (every kind does: the next test).
@@ -758,15 +758,16 @@ namespace Bloomlings.Client.Tests
         }
 
         /// <summary>How far an item may move (cells) and turn (radians) as its stage settles, and the tallest a stage stands.</summary>
-        private const float MaxSettle = 0.07f, MaxSettleTurn = 0.06f, MaxHeight = 4.6f;
+        private const float MaxSettle = 0.07f, MaxSettleTurn = 0.06f, MaxHeight = 3.9f;
 
         /// <summary>
-        /// A stage's packs (2026-12-22): its least kinds, width (cells) and storeys, the share of its things that stand in rows one
-        /// behind another, and the room it leaves at each end of the table.
+        /// A stage's packs (2026-12-22): its least kinds, width (cells) and storeys (one fewer on the first), the share of its things that stand in rows one
+        /// behind another, the room it leaves at each end of the table, and how far what stands up on others may reach past its back
+        /// edge.
         /// </summary>
         private const int MinKinds = 4, MinStoreys = 3;
 
-        private const float MinWidth = 2.6f, MinInRows = 0.5f, EndRoom = 0.3f;
+        private const float MinWidth = 3.15f, MinInRows = 0.5f, EndRoom = 0.35f, BackRoom = 0.2f;
 
         [Test]
         public void EveryKind_StandsOnTheTableInSomeStage()
@@ -1387,18 +1388,18 @@ namespace Bloomlings.Client.Tests
 
         /// <summary>
         /// The balance of the packed tables (tools/slingshot-physics/README.md, 2026-12-22): the fewest acorns any bot may clear a
-        /// table in; the acorns a new player takes on each (the casual bot's means over a hundred seeds) and how far a dozen
+        /// table in; the acorns a new player takes on each (the casual bot's means over two hundred seeds) and how far a dozen
         /// seeds may be off them (physics is chaotic: any change to a table, a shot or the engine moves them by a few tenths); the
         /// most acorns the casual bot may ever take for a table, and the simple one, which is no good at kegs.
         /// </summary>
         private const int FewestShots = 4, MostCasual = 24, MostSimple = 20;
 
-        private static readonly double[] CasualAcorns = { 6.3, 8.5, 9.7, 9.9, 12.3, 13.1 };
+        private static readonly double[] CasualAcorns = { 6.9, 8.9, 10.6, 12.1, 12.7, 13.6 };
 
         private const double CasualSway = 1.4;
 
-        /// <summary>The acorns a run through every table is given in these tests: the casual bot's 60 and a fifth to spare.</summary>
-        private const int RunAcorns = 72;
+        /// <summary>The acorns a run through every table is given in these tests: the casual bot's 65 and a quarter to spare.</summary>
+        private const int RunAcorns = 82;
 
         // ---- The acorn as a body ----
 

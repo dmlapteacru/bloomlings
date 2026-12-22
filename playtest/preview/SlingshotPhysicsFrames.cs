@@ -169,7 +169,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(SlingshotPhysicsScreen.TablePicture(p, game.Stage) is not { } table || p.DrawnSprites.Contains(table.Name), "the first table's picture when the build carries it");
                 Expect(SlingshotPhysicsGame.StartAcorns == 2 && Shows(p, PlaytestText.F("minigame.slingshot_physics.acorns", SlingshotPhysicsGame.StartAcorns)), "two acorns to start, their count on the stack");
                 Expect(game.Items.Count == PhysicsItems.Stages[0].Pieces.Count && !game.Busy, "the first table's items stand at rest");
-                Expect(game.Items.Where(i => i.Kind == PhysicsItemKind.Jar).Select(i => i.Width).Distinct().Count() == 2 && game.Items.Select(i => MathF.Round(i.Z, 1)).Distinct().Count() >= 2, "the jam shop: large jars under medium ones, two rows deep");
+                Expect(game.Items.Count(i => i.Kind == PhysicsItemKind.Jar) == 8 && game.Items.Select(i => MathF.Round(i.Z, 1)).Distinct().Count() >= 4, "the jam shop: two rows of jars, cups and flowers on them, row behind row");
                 Expect(Math.Abs((r.Cell * SlingshotPhysicsLook.PaintedCells) - (p.Width * SlingshotPhysicsLook.PaintedShare)) < p.Width * 0.02f, "the painted table takes 80 % of the page's width");
                 Expect(app.Back() && app.Overlays.Count == 0, "the system back closes the page");
                 Run(app, p, 0.2f);

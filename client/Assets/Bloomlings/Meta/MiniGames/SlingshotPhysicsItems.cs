@@ -569,14 +569,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>
         /// Things standing in a stepped wall, each layer one column fewer and each thing over the joint of two under it (a wall of
         /// cans or cups at a fair), <paramref name="rows"/> deep. For things with a flat top wide enough: cans, cups and pots
-        /// (upside down best), jars, crates, kegs, honey pots.
+        /// (upside down best), jars, crates, kegs, honey pots; <paramref name="gap"/> cells between columns (under a half of a thing's
+        /// top).
         /// </summary>
-        public static IEnumerable<PhysicsPiece> Steps(PhysicsItemKind kind, float x, float z, int bottom, int rows, int layers, PhysicsPose pose = PhysicsPose.Upright, float size = 0f)
+        public static IEnumerable<PhysicsPiece> Steps(PhysicsItemKind kind, float x, float z, int bottom, int rows, int layers, PhysicsPose pose = PhysicsPose.Upright, float size = 0f, float gap = 0f)
         {
             Stacks(kind, pose, layers);
             for (int layer = 0; layer < layers && layer < bottom; layer++)
             {
-                foreach (PhysicsPiece piece in Block(kind, x, z, bottom - layer, rows, 1, pose, size))
+                foreach (PhysicsPiece piece in Block(kind, x, z, bottom - layer, rows, 1, pose, size, gap))
                 {
                     yield return piece;
                 }
