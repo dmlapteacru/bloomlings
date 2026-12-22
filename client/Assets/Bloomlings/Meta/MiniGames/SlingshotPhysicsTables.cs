@@ -7,7 +7,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// 2026-12-21: "stacked in packs, as the levels go on, in several levels, layers, rows; not just one row with an unclear stack
     /// where things barely hold"). Each is one structure somebody built, of like things two or three rows deep, and each has more
     /// in it than the one before: the jam shop (18 things), the can wall (24), the keg cellar (27), the brick house (35), the
-    /// pantry (40) and the castle (42). Every one of the twenty-two kinds stands on some table.
+    /// pantry (42) and the castle (44). Every one of the twenty-two kinds stands on some table.
     /// <para>
     /// What the balance came to (tools/slingshot-physics/README.md has the numbers): a shot takes a file of things, front to back
     /// (the acorn goes on through what breaks) and all that stands on it, so the acorns a table costs go by its files and its
@@ -63,20 +63,23 @@ namespace Bloomlings.Client.Meta.MiniGames
                 Block(Vase, 0f, 0.38f, 5, 2, gap: 0.05f), One(Slab, 0f, 0.38f, span: 3.9f),
                 One(Birdhouse, 0f, 0.38f), Pair(Pot, 1f, 0.38f), Pair(Stone, 1.7f, 0.38f, PhysicsVolumes.Pebble)),
 
-            // 5. The pantry: two full shelves over three pairs of jam jars. On the lower one small jars and cups three deep, on the
-            // upper one the good plates with a cup on each pile and four rubber boots put away between them.
+            // 5. The pantry: two full shelves on a pair of large jam jars at each end, with four lower jars put away between them. On
+            // the lower shelf small jars and cups three deep, on the upper one the good plates with a cup on each pile and four
+            // rubber boots. Only the large jars carry: pop an end's and both shelves come down on what is under them.
             Table(5,
-                Block(Jar, 0f, 0.3f, 3, 2, gap: 0.7f), Shelf(0f, 0.3f, 4.5f),
-                Block(Jar, -1.5f, 0.28f, 2, 3, size: Small), Block(Jar, 1.5f, 0.28f, 2, 3, size: Small), Block(Cup, 0f, 0.14f, 2, 3),
-                Shelf(0f, 0.3f, 4.5f),
-                Pile(Plate, -1.35f, 0.3f, 3), Pile(Plate, 1.35f, 0.3f, 3), Pair(Cup, 1.35f, 0.3f),
+                Block(Jar, 0f, 0.03f, 2, 2, size: Large, gap: 1.73f), Block(Jar, 0f, 0.3f, 2, 2), Shelf(0f, 0.3f, 3.9f),
+                Block(Jar, -1.36f, 0.28f, 2, 3, size: Small), Block(Jar, 1.36f, 0.28f, 2, 3, size: Small), Block(Cup, 0f, 0.14f, 2, 3),
+                Shelf(0f, 0.3f, 3.9f),
+                Pile(Plate, -1.4f, 0.3f, 3), Pile(Plate, 1.4f, 0.3f, 3), Pair(Cup, 1.4f, 0.3f),
                 Block(Boot, 0f, 0.3f, 2, 2)),
 
             // 6. The castle: a white wall of cups upside down, three wide, three deep and three high, between two towers of crates,
-            // each with a mossy post for a turret and a vase at its foot; on the wall the boulder between bottles for flags.
+            // each with a mossy post for a turret and a vase at its foot; along the wall's top a walk of two boards with the boulder on
+            // it between bottles for flags. The boards tie the wall's files together, so what goes takes its neighbours along.
             Table(6,
                 Block(Crate, -1.75f, 0.58f, 1, 1, 2), Block(Crate, 1.75f, 0.58f, 1, 1, 2), Pair(Post, 1.75f, 0.58f), Pair(Vase, 1.75f, -0.3f),
-                Block(Cup, 0f, 0.1f, 3, 3, 3, Inverted), One(Boulder, 0f, 0.1f), Block(Bottle, -0.8f, 0.1f, 1, 3), Block(Bottle, 0.8f, 0.1f, 1, 3)),
+                Block(Cup, 0f, 0.1f, 3, 3, 3, Inverted), Shelf(0f, 0.1f, 2.4f),
+                One(Boulder, 0f, 0.1f), Block(Bottle, -0.85f, 0.1f, 1, 3), Block(Bottle, 0.85f, 0.1f, 1, 3)),
         };
 
         // ---- Packs round the table's middle: x is counted from it. The pieces of a table drop onto those listed before them.
