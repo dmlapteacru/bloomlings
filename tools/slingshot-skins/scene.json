@@ -2,15 +2,15 @@
  "note": "Written by tools/slingshot-skins/prepare_scene.py; the kit reads the same numbers (SlingshotScenePictures).",
  "physics": {
   "pitch": 0.28,
-  "tableWidth": 6.6,
+  "tableWidth": 5.4,
   "tableDepth": 2.2,
-  "floorY": -2.6,
+  "floorY": -2.15,
   "legFrontZ": -1.0
  },
  "canvas": {
-  "width": 1184,
-  "height": 518,
-  "cell": 160,
+  "width": 1190,
+  "height": 539,
+  "cell": 192,
   "u0": -0.4,
   "v0": 0.404,
   "overhang": 0.08,
@@ -53,21 +53,21 @@
    },
    "droppedNoisePixels": 17066,
    "fitted": {
-    "legsTop": 351,
-    "clothScale": 0.8,
-    "legScale": 0.8,
-    "topScale": 0.901,
+    "legsTop": 372,
+    "clothScale": 0.802,
+    "legScale": 0.802,
+    "topScale": 1.095,
     "legLeft": [
-     0.467,
-     1.158
+     0.37,
+     0.938
     ],
     "legRight": [
-     5.428,
-     6.125
+     4.45,
+     5.023
     ]
    },
-   "sha256": "f1a29b48fa133289f53048afd32db602d40ab0ed0b14e26b992610afe94091a9",
-   "bytes": 421030
+   "sha256": "469edb9be0bd72d283615558a5ac32aa0c95207edac9c9b257234e45f1986a30",
+   "bytes": 433992
   },
   {
    "picture": "slingshot-table-red",
@@ -104,21 +104,21 @@
    },
    "droppedNoisePixels": 5476,
    "fitted": {
-    "legsTop": 295,
-    "clothScale": 0.83,
-    "legScale": 0.83,
-    "topScale": 0.679,
+    "legsTop": 316,
+    "clothScale": 0.833,
+    "legScale": 0.833,
+    "topScale": 0.825,
     "legLeft": [
-     0.347,
-     0.985
+     0.271,
+     0.796
     ],
     "legRight": [
-     5.593,
-     6.244
+     4.586,
+     5.121
     ]
    },
-   "sha256": "a1611ea3468d6b7c3b4d155bfabd92580eb88fae1afe903b1462e820221154ee",
-   "bytes": 460764
+   "sha256": "df4b83e5f06dcf870a722c1d34f48bc1e567c2f8e2bf46f8a42c7fcb661a8cbb",
+   "bytes": 479139
   },
   {
    "picture": "slingshot-table-pink",
@@ -155,21 +155,21 @@
    },
    "droppedNoisePixels": 16687,
    "fitted": {
-    "legsTop": 309,
-    "clothScale": 0.767,
-    "legScale": 0.767,
-    "topScale": 0.694,
+    "legsTop": 329,
+    "clothScale": 0.769,
+    "legScale": 0.769,
+    "topScale": 0.844,
     "legLeft": [
-     0.389,
-     0.995
+     0.306,
+     0.804
     ],
     "legRight": [
-     5.574,
-     6.185
+     4.57,
+     5.073
     ]
    },
-   "sha256": "ea73adb31f2726e106e6986cad76cbe4a96830a1f636d8c6fe3bd32ac0eeebd7",
-   "bytes": 440134
+   "sha256": "e5e94e93c48caef93a8e9b51bcf73e1464fd26cbfbf6c24a616e773613704443",
+   "bytes": 453684
   },
   {
    "picture": "slingshot-table-blue",
@@ -206,21 +206,21 @@
    },
    "droppedNoisePixels": 10801,
    "fitted": {
-    "legsTop": 307,
-    "clothScale": 0.853,
-    "legScale": 0.853,
-    "topScale": 0.646,
+    "legsTop": 328,
+    "clothScale": 0.856,
+    "legScale": 0.856,
+    "topScale": 0.786,
     "legLeft": [
-     0.383,
-     1.023
+     0.301,
+     0.827
     ],
     "legRight": [
-     5.562,
-     6.207
+     4.56,
+     5.091
     ]
    },
-   "sha256": "01230d7ffe729c45f794082044d7ae35cd69e8b545b61b1330dfd649140d487a",
-   "bytes": 411676
+   "sha256": "c57a12195a9b846ff6c04a72db8b28144cf30bee71eeb2c6bac4647bdd7acef2",
+   "bytes": 425111
   }
  ],
  "background": {

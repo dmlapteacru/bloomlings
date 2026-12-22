@@ -41,15 +41,15 @@ namespace Bloomlings.Client.UI.Design
     /// numbers here are the fitting tool's (<c>tools/slingshot-skins/prepare_scene.py</c>), the page draws them.
     /// <para>Every table lies on one canvas of <see cref="CanvasWidth"/> × <see cref="CanvasHeight"/> px at
     /// <see cref="CanvasCell"/> px a cell whose top-left corner is the view-plane point (<see cref="CanvasU"/>,
-    /// <see cref="CanvasV"/>): its top face is the physics top's projected rectangle (U from 0 to 6.6 with a small overhang,
-    /// V from +0.30 to −0.30), and its front legs' feet are on the floor (y −2.6) at z −1.0.</para>
+    /// <see cref="CanvasV"/>): its top face is the physics top's projected rectangle (U from 0 to 5.4 with a small overhang,
+    /// V from +0.30 to −0.30), and its front legs' feet are on the floor (y −2.15) at z −1.0.</para>
     /// </summary>
     public static class SlingshotScenePictures
     {
         /// <summary>The fitted tables' canvas (master px) and its scale.</summary>
-        public const int CanvasWidth = 1184, CanvasHeight = 518;
+        public const int CanvasWidth = 1190, CanvasHeight = 539;
 
-        public const float CanvasCell = 160f;
+        public const float CanvasCell = 192f;
 
         /// <summary>The canvas's left edge on the view plane (U, cells): 0.4 cell left of the physics top's left end.</summary>
         public const float CanvasU = -0.4f;
@@ -64,13 +64,13 @@ namespace Bloomlings.Client.UI.Design
         public const float LegDepth = 0.3f;
 
         /// <summary>The four tables (the fitting tool's numbers).</summary>
-        public static readonly SlingshotTablePicture Yellow = new SlingshotTablePicture("yellow", 351, 0.467f, 1.158f, 5.428f, 6.125f);
+        public static readonly SlingshotTablePicture Yellow = new SlingshotTablePicture("yellow", 372, 0.370f, 0.938f, 4.450f, 5.023f);
 
-        public static readonly SlingshotTablePicture Red = new SlingshotTablePicture("red", 295, 0.347f, 0.985f, 5.593f, 6.244f);
+        public static readonly SlingshotTablePicture Red = new SlingshotTablePicture("red", 316, 0.271f, 0.796f, 4.586f, 5.121f);
 
-        public static readonly SlingshotTablePicture Pink = new SlingshotTablePicture("pink", 309, 0.389f, 0.995f, 5.574f, 6.185f);
+        public static readonly SlingshotTablePicture Pink = new SlingshotTablePicture("pink", 329, 0.306f, 0.804f, 4.570f, 5.073f);
 
-        public static readonly SlingshotTablePicture Blue = new SlingshotTablePicture("blue", 307, 0.383f, 1.023f, 5.562f, 6.207f);
+        public static readonly SlingshotTablePicture Blue = new SlingshotTablePicture("blue", 328, 0.301f, 0.827f, 4.560f, 5.091f);
 
         /// <summary>Every table picture.</summary>
         public static readonly SlingshotTablePicture[] Tables = { Yellow, Red, Pink, Blue };

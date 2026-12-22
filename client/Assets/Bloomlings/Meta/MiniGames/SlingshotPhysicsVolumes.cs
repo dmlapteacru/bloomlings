@@ -291,16 +291,20 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The table: its length along x, its depth along z, the thickness of its top. Its length is a little more than the widest
-        /// stage's (about six cells) with a breath at each end, so the page, which fits the whole table to its width, draws every
-        /// thing as big as it can (the owner's word of 2026-12-14: "elements must be bigger").
+        /// stage's (about four cells and a half) with a breath at each end, so the page, which fits the whole table to its width,
+        /// draws every thing as big as it can (the owner's word of 2026-12-14: "elements must be bigger"; 6.6 cells until the
+        /// packs of 2026-12-22, which filled a half of it and looked small on the phone).
         /// </summary>
-        public const float TableWidth = 6.6f, TableDepth = 2.2f, TableThickness = 0.3f;
+        public const float TableWidth = 5.4f, TableDepth = 2.2f, TableThickness = 0.3f;
 
         /// <summary>The table's middle along x: every stage stands round it, and the slingshot under it.</summary>
         public const float Mid = TableWidth / 2f;
 
-        /// <summary>The ground under the table (y), where what falls off lands and is gone.</summary>
-        public const float FloorY = -2.6f;
+        /// <summary>
+        /// The ground under the table (y), where what falls off lands and is gone: as far under the top as the owner's tables
+        /// stand high beside their length (<c>tools/slingshot-skins/prepare_scene.py</c>).
+        /// </summary>
+        public const float FloorY = -2.15f;
 
         private static readonly float Cos = (float)Math.Cos(Pitch), Sin = (float)Math.Sin(Pitch);
 

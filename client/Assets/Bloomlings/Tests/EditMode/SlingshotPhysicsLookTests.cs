@@ -30,7 +30,7 @@ namespace Bloomlings.Client.Tests
         };
 
         /// <summary>The tallest a stage may stand (the stage tests' bound), its back row's top at the table's back edge.</summary>
-        private const float TallestStage = 4.6f;
+        private const float TallestStage = 3.9f;
 
         /// <summary>
         /// The least of a phone's width the physics table takes: the painted table at 80 % of the page (the owner's word of
@@ -294,7 +294,7 @@ namespace Bloomlings.Client.Tests
                 string shape = safe.ToString();
                 Box box = SlingshotPhysicsLook.TwigFrameBox(r, twig);
                 float k = box.Width / TwigSlingAnimation.CanvasWidth;
-                Assert.That(k, Is.EqualTo(r.Cell / TwigSlingAnimation.CanvasCell).Within(1e-5f), shape + ": the template's scale");
+                Assert.That(k, Is.EqualTo(r.Cell * SlingshotPhysicsLook.PageScale / TwigSlingAnimation.CanvasCell).Within(1e-5f), shape + ": the template's scale");
                 Assert.That(box.Height / box.Width, Is.EqualTo(TwigSlingAnimation.CanvasHeight / TwigSlingAnimation.CanvasWidth).Within(1e-4f), shape + ": the whole canvas");
                 Assert.That(box.Top + (twig.FeetY * k), Is.EqualTo(SlingshotPhysicsLook.Floor(r)).Within(Close), shape + ": the feet on the page's bottom line");
                 (float px, float py) = SlingshotPhysicsLook.ReleasePouch(r, twig);
@@ -325,7 +325,7 @@ namespace Bloomlings.Client.Tests
             foreach ((SlingshotRegions r, Box safe, _, _) in Pages())
             {
                 string shape = safe.ToString();
-                float k = r.Cell / TwigSlingAnimation.CanvasCell, floor = SlingshotPhysicsLook.Floor(r);
+                float k = r.Cell * SlingshotPhysicsLook.PageScale / TwigSlingAnimation.CanvasCell, floor = SlingshotPhysicsLook.Floor(r);
                 Box rest = SlingshotPhysicsLook.TwigFrameBox(r, still);
                 Box pulled = SlingshotPhysicsLook.TwigFrameBox(r, still, 1f);
                 Assert.That(rest.Height, Is.EqualTo(TwigSlingAnimation.CanvasHeight * k).Within(Close), shape + ": at rest the template's scale");

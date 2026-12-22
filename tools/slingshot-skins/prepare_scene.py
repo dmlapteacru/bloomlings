@@ -4,8 +4,8 @@ product/previews/slingshot-skins-2026-12-14/templates/README.md "The scene").
 
 The tables are drawn with mild perspective (the top's back edge narrower than its front, the cloth hanging well below
 the top, the back legs inside the front ones); the game's view is a parallel projection from 16 degrees above
-(PhysicsView): the physics top is a rectangle 6.6 cells wide and 2.2 * sin 16 = 0.61 cells deep on the page, its front
-face 0.3 cell, the floor 2.6 cells under it. Each table is fitted to that:
+(PhysicsView): the physics top is a rectangle 5.4 cells wide (6.6 until the packs of 2026-12-22, drawn a fifth larger) and 2.2 * sin 16 = 0.61 cells deep on the page, its front
+face 0.3 cell, the floor 2.15 cells under it. Each table is fitted to that:
 
 1. its alpha is cleaned: the table's own connected shape is kept (with its antialiased rim), the noise specks and the
    fringe round it go, and near-opaque alpha (248+) is made opaque;
@@ -14,7 +14,7 @@ face 0.3 cell, the floor 2.6 cells under it. Each table is fitted to that:
    the same lines), and its rows squeezed into the projected 0.61-cell top;
 3. below the top's front edge the picture is not stretched across; the front face, the cloth, the apron and the legs
    are squeezed down by one scale (--cloth uniform, 0.77-0.85 of their scale across) so the front legs' feet stand on
-   the physics floor (y -2.6) at z -1.0. (Tried: the cloth at its own proportions, --cloth 1, left the legs at 0.50-0.71
+   the physics floor (y -2.15) at z -1.0. (Tried: the cloth at its own proportions, --cloth 1, left the legs at 0.50-0.71
    and the tables looked like squat benches; --cloth 0.9 in between. One scale reads as the same table seen from a
    little higher.);
 4. every table lands on one canvas of the same size and origin (CELL px a cell, the physics top's left end and the
@@ -43,22 +43,22 @@ DECOR = os.path.join(REPO, 'client', 'Assets', 'Bloomlings', 'Art', 'Decor', 'Re
 
 # The physics (client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsVolumes.cs, PhysicsView): never changed here.
 PITCH = 0.28
-TABLE_WIDTH, TABLE_DEPTH, FLOOR_Y = 6.6, 2.2, -2.6
+TABLE_WIDTH, TABLE_DEPTH, FLOOR_Y = 5.4, 2.2, -2.15
 COS, SIN = math.cos(PITCH), math.sin(PITCH)
 TOP_BACK_V = (TABLE_DEPTH / 2) * SIN       # +0.304: the top's back edge on the view plane
 TOP_FRONT_V = -(TABLE_DEPTH / 2) * SIN     # -0.304: its front edge
 LEG_FRONT_Z = -1.0                         # the front legs' front faces, a little inside the top's front edge (-1.1)
-FLOOR_V = FLOOR_Y * COS + LEG_FRONT_Z * SIN  # -2.775: the front legs' feet
+FLOOR_V = FLOOR_Y * COS + LEG_FRONT_Z * SIN  # -2.343: the front legs' feet
 
-# The fitted canvas: CELL px a cell (the owner's tables come at about 158 px a cell across), the view plane from
+# The fitted canvas: CELL px a cell (the owner's tables come at about 195 px a cell across), the view plane from
 # U = CANVAS_U0 (left) and V = CANVAS_V0 (top), CANVAS_W x CANVAS_H px. The top's front edge spans the physics top
 # plus OVERHANG cells at each end; the back outline sits BACK_RIM cells past the physics back edge.
-CELL = 160
+CELL = 192
 OVERHANG = 0.08
 BACK_RIM = 0.02
 CANVAS_U0, CANVAS_V0 = -0.4, TOP_BACK_V + 0.1
-CANVAS_W = int(round((TABLE_WIDTH + 0.8) * CELL))   # 1184
-CANVAS_H = int(round((CANVAS_V0 - (FLOOR_V - 0.06)) * CELL))  # 518
+CANVAS_W = int(round((TABLE_WIDTH + 0.8) * CELL))   # 1190
+CANVAS_H = int(round((CANVAS_V0 - (FLOOR_V - 0.06)) * CELL))
 
 # Measured on the owner's originals (1122 x 1402 each; px from the top). y_front is the top's front edge: on the wooden
 # tops (yellow, pink) the board's lit front edge; on the cloth-covered ones (red, blue) the fold, where the pattern's

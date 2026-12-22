@@ -69,7 +69,7 @@ namespace Bloomlings.Client.UI.Design
         /// How far the drawn pouch goes back by the release (cells on the page): down toward the viewer and a little across
         /// toward Twig at the left, as the owner's template pulls it (product/previews/slingshot-skins-2026-12-14/templates).
         /// </summary>
-        public const float DrawDown = 1.05f, DrawAcross = 0.15f;
+        public const float DrawDown = 1.05f * PageScale, DrawAcross = 0.15f * PageScale;
 
         /// <summary>The share of the wind-up the band takes to reach its full draw; it holds still there until the release.</summary>
         public const float DrawShare = 0.85f;
@@ -88,39 +88,46 @@ namespace Bloomlings.Client.UI.Design
         /// the tablecloth's <see cref="PaintedCells"/> cells (<c>SlingshotScenePictures</c>), takes <see cref="PaintedShare"/> of
         /// the page's width.
         /// </summary>
-        public const float PaintedShare = 0.8f, PaintedCells = 7f;
+        public const float PaintedShare = 0.8f, PaintedCells = 5.8f;
+
+        /// <summary>
+        /// The size of what stands on the page's bottom (Twig, the slingshot, the acorns in the pouch), a share of what it was in
+        /// cells while the painted table was 7 of them wide: the things on the table are drawn a fifth bigger since the packs of
+        /// 2026-12-22, Twig as big as ever.
+        /// </summary>
+        public const float PageScale = PaintedCells / 7f;
 
         /// <summary>The physics table's share of the page's width (x from 0 to <see cref="TableWidth"/>), so the painted table takes <see cref="PaintedShare"/>.</summary>
         public const float TableShare = PaintedShare * TableWidth / PaintedCells;
 
         /// <summary>
-        /// The view plane's top kept clear over the table, in cells: the tallest stage (about 4.6 high; its back row shows a
-        /// little higher, <see cref="PhysicsView.Back"/> · sin of the pitch) and a breath of sky under the acorns.
+        /// The view plane's top kept clear over the table, in cells: the tallest stage (up to 3.9 high; its back row shows a
+        /// little higher, <see cref="PhysicsView.Back"/> · sin of the pitch) and a breath of sky over it.
         /// </summary>
-        public const float SkyTop = 5.2f;
+        public const float SkyTop = 4.3f;
 
         /// <summary>
         /// The least of the page under the table's top line, in cells: the table's legs down to the ground in front of it (about
-        /// 2.8), the near edge of the ground where things land, and the slingshot standing in front of it.
+        /// 2.35), the near edge of the ground where things land, and the slingshot standing in front of it.
         /// </summary>
-        public const float MinBelow = 5f;
+        public const float MinBelow = 5f * PageScale;
 
         /// <summary>
         /// The share of the page's spare height (on a taller phone) the sky takes, and at most how much (cells); the ground takes
         /// the rest. Most of it goes over the table, so the table stands low, near the player (the owner's word of 2026-12-14:
         /// "the table closer to the user's screen").
         /// </summary>
-        public const float SkyShare = 0.8f, MaxExtraSky = 3.6f;
+        public const float SkyShare = 0.8f, MaxExtraSky = 3.6f * PageScale;
 
         /// <summary>The slingshot's height and Twig's, in cells, standing on the page's bottom.</summary>
-        public const float SlingCells = 1.9f, HeroCells = 2.3f;
+        public const float SlingCells = 1.9f * PageScale, HeroCells = 2.3f * PageScale;
 
         /// <summary>
         /// The acorns on the page's bottom line at the slingshot's right (the owner's sack, <see cref="AcornSack"/>, else the
         /// drawn <see cref="AcornStack"/>; the owner's words of 2026-12-15): their box's width (cells) and how far its left is
         /// from the pouch's middle (cells: past the fork's right tip).
         /// </summary>
-        public const float StackCells = 1.7f, StackFromPouch = 0.9f;
+        public const float StackCells = 1.7f * PageScale, StackFromPouch = 0.9f * PageScale;
 
         /// <summary>The garden's horizon behind the table (the far edge of its lawn), as a height of the view plane.</summary>
         public const float HorizonV = 1.5f;
@@ -136,8 +143,8 @@ namespace Bloomlings.Client.UI.Design
 
         public const float ComboSeconds = 1.1f;
 
-        /// <summary>The acorn's size in the pouch (cells, as <c>SlingshotScreen.AcornSize</c>) and its size where it strikes, as a share of it.</summary>
-        public const float AcornCells = 0.42f, AcornFar = 0.72f;
+        /// <summary>The acorn's size in the pouch (cells: Twig's, <see cref="PageScale"/>) and its size where it strikes, as a share of it (the game's acorn).</summary>
+        public const float AcornCells = 0.42f * PageScale, AcornFar = 0.3f / AcornCells;
 
         private static readonly float PitchCos = (float)Math.Cos(PhysicsView.Pitch), PitchSin = (float)Math.Sin(PhysicsView.Pitch);
 
@@ -307,7 +314,7 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         public static Box TwigFrameBox(SlingshotRegions r, TwigSlingAnimation twig, float draw = 0f)
         {
-            float k = r.Cell / TwigSlingAnimation.CanvasCell;
+            float k = r.Cell * PageScale / TwigSlingAnimation.CanvasCell;
             float kx = k, ky = k;
             if (twig.Still)
             {

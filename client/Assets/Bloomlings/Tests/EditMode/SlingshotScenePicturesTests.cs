@@ -71,7 +71,7 @@ namespace Bloomlings.Client.Tests
             foreach (SlingshotTablePicture table in SlingshotScenePictures.Tables)
             {
                 Assert.That(table.LegsTop, Is.GreaterThan(frontRow + (0.3f * cell)), table.Picture + ": its legs start under the cloth");
-                Assert.That(table.LegsTop, Is.LessThan(SlingshotScenePictures.CanvasHeight - cell), table.Picture + ": over its feet");
+                Assert.That(table.LegsTop, Is.LessThan(SlingshotScenePictures.CanvasHeight - (0.8f * cell)), table.Picture + ": over its feet");
                 foreach ((float from, float to) in new[] { table.LeftLeg, table.RightLeg })
                 {
                     Assert.That(from, Is.GreaterThan(0f).And.LessThan(to), table.Picture);
@@ -110,8 +110,8 @@ namespace Bloomlings.Client.Tests
             }
 
             // A smaller stored picture is cut in its own pixels.
-            Box half = SlingshotScenePictures.Scaled(new Box(0f, 100f, 592f, 518f), 592, 259);
-            Assert.That((half.Left, half.Top, half.Right, half.Bottom), Is.EqualTo((0f, 50f, 296f, 259f)));
+            Box half = SlingshotScenePictures.Scaled(new Box(0f, 100f, 592f, SlingshotScenePictures.CanvasHeight), SlingshotScenePictures.CanvasWidth / 2, SlingshotScenePictures.CanvasHeight);
+            Assert.That((half.Left, half.Top, half.Right, half.Bottom), Is.EqualTo((0f, 100f, 296f, (float)SlingshotScenePictures.CanvasHeight)));
         }
 
         [Test]
