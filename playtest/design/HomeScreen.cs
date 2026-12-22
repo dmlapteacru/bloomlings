@@ -604,10 +604,11 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The largest part of <paramref name="box"/> clear of every obstacle: for each one it overlaps, the larger of the
-        /// parts left of, right of, above and below it.
+        /// parts left of, right of, above and below it; one at least <paramref name="min"/> wide and tall before one that is not.
         /// </summary>
-        internal static Box Clear(Box box, IReadOnlyList<Box> obstacles)
+        internal static Box Clear(Box box, IReadOnlyList<Box> obstacles, float min = 0f)
         {
+            bool Fits(Box part) => part.Width >= min && part.Height >= min;
             foreach (Box o in obstacles)
             {
                 if (!box.Overlaps(o))
@@ -625,7 +626,7 @@ namespace Bloomlings.Playtest.Design
                 Box best = parts[0];
                 foreach (Box part in parts)
                 {
-                    if (part.Width * part.Height > best.Width * best.Height)
+                    if (Fits(part) == Fits(best) ? part.Width * part.Height > best.Width * best.Height : Fits(part))
                     {
                         best = part;
                     }

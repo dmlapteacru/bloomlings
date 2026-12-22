@@ -11,7 +11,7 @@ using SkiaSharp;
 namespace Bloomlings.Playtest.Preview
 {
     /// <summary>
-    /// Home's team and "My Glade" (the owner's mockup and skin takes of 2026-12-17; frames 560–570): the four heroes on Home
+    /// Home's team and "My Glade" (the owner's mockup and skin takes of 2026-12-17; frames 560–570, and 555–557 the 3D Sprig): the heroes on Home
     /// resting on their poses with the menu's Wardrobe calling (the owner's word of 2026-12-20; the Looks bubble hidden until
     /// switched on in Settings), a hero's card, the heroes playing (an idle, a Joy), the editor opened from the menu's
     /// Wardrobe, a hero selected, a hero removed, the team saved on Home, and the last hero alone.
@@ -44,13 +44,13 @@ namespace Bloomlings.Playtest.Preview
                 return app;
             }
 
-            yield return new Fixture(560, "team-home", "Home's team: the four heroes by the mockup's diamond on Play's top, each on its Home Pose, the menu's Wardrobe with its \"!\" (the Looks bubble hidden)", (p, data) =>
+            yield return new Fixture(560, "team-home", "Home's team: the four heroes and the fifth, the owner's 3D model of Sprig, beside the video Sprig (his comparison of 2026-12-22), each on its Home Pose, the menu's Wardrobe with its \"!\" (the Looks bubble hidden)", (p, data) =>
             {
                 DesignApp app = App(data);
                 RunTo(app, p, 1.5f);
                 Expect(HomeTeamScreen.Ready(p), "the takes are in");
                 Expect(p.Slots.Contains("ui.home.team") && !p.DrawnSprites.Contains(PainterBase.DecorPrefix + "home-heroes"), "the team instead of the four heroes' picture");
-                Expect(Enumerable.Range(0, 4).All(h => p.DrawnSprites.Contains(Pose(h))), "each hero on its pose");
+                Expect(Enumerable.Range(0, HomeTeamCatalog.Count).All(h => p.DrawnSprites.Contains(Pose(h))), "each hero on its pose");
                 // The owner's word of 2026-12-20: the menu's Wardrobe opens My Glade, the Looks bubble hidden until switched on.
                 Expect(!Shows(p, PlaytestText.T("team.bubble")) && !HomeScreen.Bubbles(app, HomeScreen.Look(app)).Any(b => b.Key == "looks"), "no Looks bubble");
                 Expect(MenuCards.BubbleChoices(app).Any(b => b.Key == "looks"), "Settings lists it, to switch it on");
@@ -63,7 +63,7 @@ namespace Bloomlings.Playtest.Preview
                 app.BubbleSwitches.Toggle("looks");
                 Run(app, p, 0.1f);
                 Box play = HomeScreen.MockPlay(Regions(p));
-                Expect(app.Team.Drawn.Count == 4 && app.Team.Drawn.Values.All(d => d.Y <= play.Top + 1f && d.Box.Top > HomeBubbles.Bar(Regions(p)).Bottom), "standing between the bar and Play");
+                Expect(app.Team.Drawn.Count == 5 && app.Team.Drawn.Values.All(d => d.Y <= play.Top + 1f && d.Box.Top > HomeBubbles.Bar(Regions(p)).Bottom), "standing between the bar and Play");
             });
 
             yield return new Fixture(561, "team-card", "A tap on Sprig: his card over his head in the owner's choice E1 (the dark glass, two blue pills) with his Special (Peek in the bag) and Celebrate", (p, data) =>
@@ -91,7 +91,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(p.DrawnSprites.Any(n => n.StartsWith(PainterBase.HeroMotionPrefix + "team-twig-scarf-", StringComparison.Ordinal) && n != Pose(2)), "Twig's Joy frames");
             });
 
-            yield return new Fixture(563, "team-editor", "My Glade from the Looks bubble: everything off Home but the garden, the title, the four badges in their glass, the hint, the heroes larger with Sprig selected in his glow and ring, the panel with his name, Remove, his skin, Cancel and Done", (p, data) =>
+            yield return new Fixture(563, "team-editor", "My Glade from the Looks bubble: everything off Home but the garden, the title, the five badges in their glass, the hint, the heroes larger with Sprig selected in his glow and ring, the panel with his name, Remove, his skin, Cancel and Done", (p, data) =>
             {
                 DesignApp app = OpenEditor(p, data);
                 TeamEditorRegions g = Editor(p);
@@ -103,7 +103,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("common.cancel")) && Shows(p, PlaytestText.T("team.done")), "Cancel and Done");
                 Expect(!Shows(p, PlaytestText.T("team.bubble")) && !Shows(p, PlaytestText.F("common.level", "30")), "Home's bubbles and Play are gone");
                 Expect(new[] { "ui.team.badge", "ui.team.card", "ui.team.selected", "ui.team.panel" }.All(p.Slots.Contains), "the editor's parts");
-                IEnumerable<string> shown = HomeTeamCatalog.Heroes.Select(h => h.Skins[0].Wardrobe!).Concat(HomeTeamCatalog.Heroes[0].Skins.Select(s => s.Wardrobe).OfType<string>());
+                IEnumerable<string> shown = HomeTeamCatalog.Heroes.Select(h => h.Skins[0].Wardrobe).OfType<string>().Concat(HomeTeamCatalog.Heroes[0].Skins.Select(s => s.Wardrobe).OfType<string>());
                 Expect(shown.All(n => p.DrawnSprites.Contains(PainterBase.DecorPrefix + n) == p.HasSprite(PainterBase.DecorPrefix + n)), "each badge's skin and Sprig's skin cards in their Wardrobe pictures when the build carries them");
                 Expect(app.Team.TipSeen, "the tip is seen once the editor opened");
                 Expect(app.Team.Drawn.Values.All(d => d.Box.Top >= g.Field.Top - 1f && d.Y <= g.Field.Bottom + 1f), "the heroes in the field");
@@ -119,7 +119,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(Shows(p, PlaytestText.T("family.bloom")) && Shows(p, PlaytestText.T("team.skin.bloom.bow")), "her name and her skin");
             });
 
-            yield return new Fixture(565, "team-removed", "Remove on Bloom: her badge greyed with the plus, the hint to bring her back, the toast, the three left gliding to the triangle", (p, data) =>
+            yield return new Fixture(565, "team-removed", "Remove on Bloom: her badge greyed with the plus, the hint to bring her back, the toast, the four left standing, the two Sprigs still side by side", (p, data) =>
             {
                 DesignApp app = OpenEditor(p, data);
                 Run(app, p, 0.2f);
@@ -131,10 +131,10 @@ namespace Bloomlings.Playtest.Preview
                 Expect(!editor.Team.IsOn(1) && editor.Selected == 0 && app.Team.Saved.IsOn(1), "Bloom off the edited team, not yet the saved one");
                 Expect(Shows(p, PlaytestText.F("team.removed", PlaytestText.T("family.bloom"))) && Shows(p, PlaytestText.T("team.hint.plus")), "the toast and the hint");
                 Run(app, p, 0.3f);
-                Expect(app.Team.Drawn.Count == 3, "three heroes");
+                Expect(app.Team.Drawn.Count == 4, "four heroes");
             });
 
-            yield return new Fixture(566, "team-saved", "Done: Home with the three heroes in the triangle and \"Glade saved\"; the team kept in the data folder", (p, data) =>
+            yield return new Fixture(566, "team-saved", "Done: Home with the four heroes left and \"Glade saved\"; the team kept in the data folder", (p, data) =>
             {
                 DesignApp app = OpenEditor(p, data);
                 Run(app, p, 0.2f);
@@ -146,7 +146,7 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.45f);
                 Expect(!app.IsOpen(Overlay.HomeTeam) && !app.Team.Saved.IsOn(1), "the team kept");
                 Expect(Shows(p, PlaytestText.T("team.saved")), "Glade saved");
-                Expect(app.Team.Drawn.Count == 3 && !HomeScreen.Look(app).WardrobeNews, "three heroes, the menu's Wardrobe calls no more");
+                Expect(app.Team.Drawn.Count == 4 && !HomeScreen.Look(app).WardrobeNews, "four heroes, the menu's Wardrobe calls no more");
                 Expect(new HomeTeamSession(data).Saved.Equals(app.Team.Saved), "read back from the data folder");
 
                 // Cancel drops the edits.
@@ -157,7 +157,7 @@ namespace Bloomlings.Playtest.Preview
                 Expect(app.Team.Editor!.Team.IsOn(1), "the plus brings Bloom back");
                 Tap(p, Editor(p).Cancel);
                 Run(app, p, 0.45f);
-                Expect(!app.Team.Saved.IsOn(1) && app.Team.Drawn.Count == 3, "Cancel keeps the saved team");
+                Expect(!app.Team.Saved.IsOn(1) && app.Team.Drawn.Count == 4, "Cancel keeps the saved team");
                 Run(app, p, HomeTeamLook.ToastSeconds);
             });
 
@@ -229,7 +229,7 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
                 Run(app, p, 0.4f);
                 Expect(app.IsOpen(Overlay.HomeTeam), "the menu's Wardrobe opens My Glade");
-                foreach (int hero in new[] { 0, 1, 2 })
+                foreach (int hero in new[] { 0, 1, 2, 4 })
                 {
                     Tap(p, Editor(p).Badges[hero]);
                     Run(app, p, 0.1f);
@@ -242,6 +242,77 @@ namespace Bloomlings.Playtest.Preview
                 Tap(p, Editor(p).Done);
                 Run(app, p, 0.6f);
                 Expect(app.Team.Drawn.Count == 1 && Math.Abs(app.Team.Drawn[3].X - (p.Width / 2f)) < p.Width * 0.02f, "Drop alone in the middle");
+            });
+
+            // The owner's comparison of 2026-12-22: his 3D model of Sprig as the fifth hero, handled as the video heroes.
+            const int Model = 4;
+            string modelFrames = PainterBase.HeroMotionPrefix + "team-sprig-3d-";
+
+            yield return new Fixture(555, "team-3d-card", "A tap on the 3D Sprig: his card with his three animations, Peek in the bag, Celebrate and Wave; each plays from its button", (p, data) =>
+            {
+                DesignApp app = App(data);
+                RunTo(app, p, 1.5f);
+                foreach ((string key, HeroVideoAction action) in new[] { ("team.act.sprig.bag", HeroVideoAction.Special), ("team.act.joy", HeroVideoAction.Joy), ("team.act.wave", HeroVideoAction.Wave) })
+                {
+                    Tap(p, app.Team.Parts[Model]);
+                    Run(app, p, 0.4f);
+                    Expect(app.Team.Menu == Model && Shows(p, PlaytestText.T("team.hero.sprig3d")), "the 3D Sprig's card");
+                    Expect(Shows(p, PlaytestText.T(key)), key);
+                    Tap(p, p.Texts.Last(t => t.Text == PlaytestText.T(key)).Box);
+                    TeamHeroPlayer player = app.Team.Player(Model, app.Now)!;
+                    Expect(player.Playing == action && app.Team.Menu == -1, action + " plays from its button");
+                    p.DrawnSprites.Clear();
+                    Run(app, p, 1f);
+                    Expect(p.DrawnSprites.Count(n => n.StartsWith(modelFrames, StringComparison.Ordinal)) > 10, "its frames follow one another");
+                    Run(app, p, player.EndsAt(app.Now) - app.Now + 0.3f);
+                    Expect(!player.Busy || player.Playing == HeroVideoAction.Idle, "and end on the pose");
+                }
+
+                Run(app, p, 6f);
+                while (app.Team.Player(Model, app.Now)!.Busy)
+                {
+                    Run(app, p, 0.1f);
+                }
+
+                Tap(p, app.Team.Parts[Model]);
+                Run(app, p, 0.4f);
+            });
+
+            yield return new Fixture(556, "team-3d-both", "The two Sprigs side by side in the same moment of Celebrate: the video one at the left, the 3D one at the right", (p, data) =>
+            {
+                DesignApp app = App(data);
+                RunTo(app, p, 1.5f);
+                Expect(app.Team.Player(0, app.Now)!.Play(HeroVideoAction.Joy, app.Now) && app.Team.Player(Model, app.Now)!.Play(HeroVideoAction.Joy, app.Now), "both play");
+                Run(app, p, 1.05f);
+                TeamPlace video = app.Team.Drawn[0], model = app.Team.Drawn[Model];
+                Expect(Math.Abs(video.Y - model.Y) < 1f && Math.Abs(video.Height - model.Height) < 1f && model.X > video.X, "on one line, the same height");
+            });
+
+            yield return new Fixture(557, "team-3d-editor", "My Glade: the 3D Sprig taken off by Remove, brought back by his badge's plus, selected with his one skin; Done keeps him", (p, data) =>
+            {
+                DesignApp app = OpenEditor(p, data);
+                Run(app, p, 0.2f);
+                Tap(p, Editor(p).Badges[Model]);
+                Run(app, p, 0.2f);
+                Tap(p, Editor(p).Remove);
+                Run(app, p, 0.4f);
+                Expect(!app.Team.Editor!.Team.IsOn(Model) && app.Team.Drawn.Count == 4, "off");
+                Tap(p, Editor(p).Done);
+                Run(app, p, 0.5f);
+                Expect(!app.Team.Saved.IsOn(Model) && !new HomeTeamSession(data).Saved.IsOn(Model), "Home without him, kept");
+                Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
+                Run(app, p, 0.5f);
+                Tap(p, Editor(p).Badges[Model]);
+                Run(app, p, 0.4f);
+                Expect(app.Team.Editor!.Team.IsOn(Model) && app.Team.Drawn.Count == 5 && Shows(p, PlaytestText.T("team.skin.sprig3d")), "back, with his skin card");
+                Tap(p, Editor(p).Done);
+                Run(app, p, 0.5f);
+                Expect(new HomeTeamSession(data).Saved.IsOn(Model) && app.Team.Drawn.Count == 5, "kept on Home");
+                Run(app, p, HomeTeamLook.ToastSeconds);
+                Tap(p, NavTouch(p, app, NavPlace.Wardrobe));
+                Run(app, p, 0.5f);
+                Tap(p, Editor(p).Badges[Model]);
+                Run(app, p, 0.5f);
             });
         }
 
@@ -272,7 +343,7 @@ namespace Bloomlings.Playtest.Preview
                     Expect(recent.Count < 3 || !(recent[^1] == recent[^2] && recent[^2] == recent[^3]), "never three wins running");
                 }
 
-                Expect(Enumerable.Range(0, 4).All(h => recent.Count(x => x == h) > 30), "each of four heroes of the same release comes out about as often");
+                Expect(Enumerable.Range(0, 5).All(h => recent.Count(x => x == h) > 25), "each of five heroes of the same release comes out about as often");
             });
         }
 

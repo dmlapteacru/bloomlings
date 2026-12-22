@@ -830,6 +830,10 @@ a second, 289 frames, 12 s, on blue, Drop's on green): `sprig-planet.mp4` `4301a
 in-betweens, the actions found and each brought to the pose; reports in `tools/home-team/reports/`), then the importer cuts the
 processed take. None has a front picture yet: their badges and cards show their Home Pose.
 
+The owner's 3D model of Sprig, sent on 2026-12-22 to compare with the video one ("put it in the game on Home as the fifth"),
+kept as sent in `tools/home-team/model3d/source/`: `SprigDefault.fbx` `a7af5f20b04e01a2860496a107900243d839da651ee65d0529ace6f3e92cbf83`, `SprigDefault.manifest.json` `502d0933f695f065ad8d8806f0f38a3c3cc4d6aeb39f0dfbc5df3e07f731b193`, `SprigDefault@Anims.fbx` `5b23bf5ce5f5bc075f3c25b30f010f3af64e1db59e34afe27987a5a39e907133`, `SprigDefault_Satchel.fbx` `2a612dcb3ff5c1fd35b2c1ba8a8cb8f1d602ea1821a026af80a892d15f496d30`. `tools/home-team/model3d/`
+renders its four clips offline to `playtest/herovideo/team-sprig-3d-*.webp`; no model goes into the game.
+
 ## The profile's frames and avatars (the owner's pictures of 2026-12-18)
 
 The owner's standard free frames and avatars of that day ("the standard free frames and avatars: replace all the free ones

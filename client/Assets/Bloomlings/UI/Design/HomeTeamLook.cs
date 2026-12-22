@@ -128,9 +128,13 @@ namespace Bloomlings.Client.UI.Design
             var title = new Box(screen.Left, Top(122f - 40f), screen.Right, Top(122f + 40f));
             Box glass = Page(38f, 193f, 608f, 156f, false);
             var badges = new List<Box>(HomeTeamCatalog.Count);
-            for (int i = 0; i < HomeTeamCatalog.Count; i++)
+            int count = HomeTeamCatalog.Count;
+
+            // The mockup's four, 150 apart; more share the same glass closer together and a little smaller.
+            float step = Math.Min(150f, 600f / count), size = Math.Min(112f, step - 22f);
+            for (int i = 0; i < count; i++)
             {
-                badges.Add(Box.FromCenter(X(117f + (i * 150f)), Top(269f), 112f * k, 112f * k));
+                badges.Add(Box.FromCenter(X(342f + ((i - ((count - 1) / 2f)) * step)), Top(269f), size * k, size * k));
             }
 
             float panelTop = Bottom(EditPanel);
