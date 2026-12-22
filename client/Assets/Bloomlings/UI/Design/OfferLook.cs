@@ -19,8 +19,8 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// The offer popups after the owner's mockups of 2026-12-12 ("Bloom Pack", "Bloom Deals") and the owner's pictures of
-    /// the same day ("use this"): the card is the owner's orange frame with its flowers at the bottom corners
-    /// (<see cref="FramePicture"/>, stretched by its middle) round a cream panel, its title on the owner's wooden sign with
+    /// the same day ("use this"): the card is every popup's cream card since the owner's word of
+    /// 2026-12-22 (<see cref="PopupDesign.CardUnit"/>; the owner's orange frame, <see cref="FramePicture"/>, until then), its title on the owner's wooden sign with
     /// pink ribbons over its top edge (<see cref="SignPicture"/>), the round close over its top-right corner, the time left
     /// on a dark pill, the offer's picture on the owner's scene of the sun's rays over bushes and a cream floor
     /// (<see cref="ScenePicture"/>), then
@@ -32,7 +32,7 @@ namespace Bloomlings.Client.UI.Design
     /// behind it), each its name, three rows, the crossed-out price, the price button and its discount seal.</item>
     /// </list>
     /// "Maybe later" is a plain label under the card (as Squeeze Pop's). Without the owner's pictures the drawn stand-ins
-    /// show (the orange box, the game's wooden sign, the rays and hills, the drawn seal). Sizes are reference units; the
+    /// show (the wooden card, the game's wooden sign, the rays and hills, the drawn seal). Sizes are reference units; the
     /// page is laid out in the safe area and shrinks to fit a short one. Engine-free.
     /// </summary>
     public static class OfferLook
@@ -75,11 +75,8 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>How far the title's sign rises over the card's top edge (its plank's middle on the edge).</summary>
         public const float BannerOver = SignWidthShare * MaxWidth / SignAspect * SignPlankMiddle;
 
-        /// <summary>
-        /// The drawn stand-in card's corners (the top ones rounder, as the owner's mockup), the rim (the panel's inset, the
-        /// owner's frame's own) and the panel's corners (the frame's inner corners).
-        /// </summary>
-        public const float CardTopRadius = 130f, CardRadius = 70f, CardRim = 40f, PanelTopRadius = 56f, PanelRadius = 56f;
+        /// <summary>How far the card's contents stand in from its edge.</summary>
+        public const float CardRim = 40f;
 
         /// <summary>The timer pill: its top under the card's top, its width and height.</summary>
         public const float TimerTop = 96f, TimerWidth = 420f, TimerHeight = 64f;

@@ -33,6 +33,22 @@ namespace Bloomlings.Client.Tests
             Assert.That(Luma(card, w, w / 2, (int)panel.Top + 2), Is.LessThan(Luma(card, w, w / 2, (int)panel.Top + (int)(border * 4f))), "the frame's soft shadow");
         }
 
+        /// <summary>The owner, 2026-12-22, "change it to the cream one everywhere": one cream card for every popup, in proportion.</summary>
+        [TestCase(1000f, 1500f)]
+        [TestCase(420f, 640f)]
+        [TestCase(900f, 180f)]
+        public void EveryPopupsCreamCard_KeepsItsCornersInProportion_AndAPanelInsideItsRim(float width, float height)
+        {
+            var card = new Box(40f, 60f, 40f + width, 60f + height);
+            float unit = PopupDesign.CardUnit(card);
+            Assert.That(unit * BloomRewardsLook.CardUnits, Is.EqualTo(width).Within(1e-2), "sized as Bloom Rewards' card");
+            Assert.That(PopupDesign.CardCorner(card), Is.LessThanOrEqualTo(height * 0.45f), "the corners never meet");
+            Box panel = PopupDesign.Panel(card);
+            Assert.That(panel.Left - card.Left, Is.EqualTo(PopupDesign.CardRim * unit).Within(1e-2));
+            Assert.That(card.Bottom - panel.Bottom, Is.EqualTo(PopupDesign.CardRim * unit).Within(1e-2));
+            Assert.That(PopupDesign.PanelRadius(card), Is.LessThan(BloomRewardsLook.CardBorderUnits * unit), "the panel's corner inside the picture's corner piece");
+        }
+
         [Test]
         public void TheLaminateSign_IsLitOnTopOverItsFrontSide_WithTwoNails()
         {

@@ -18,7 +18,29 @@ namespace Bloomlings.Client.UI.Design
         public const string Header="navigation/popup-title-v1";
         public static (int Left,int Top,int Width,int Height) HeaderCrop(int w,int h)=>((int)(14f*w/2172),(int)(136f*h/724),(int)(2144f*w/2172),(int)(431f*h/724));
         /// <summary>
-        /// Every popup's frame since the owner's word of 2026-12-13 ("use it for this popup and for all the others"): the
+        /// Every popup's card since the owner's word of 2026-12-22 ("change it to the cream one everywhere"): his cream card of
+        /// Bloom Rewards (<see cref="OwnerPictures.BloomRewardsCard"/>, a cream slab with a raised rim), stretched by its middle
+        /// (<see cref="BloomRewardsLook.CardSliceX"/>, <see cref="BloomRewardsLook.CardSliceY"/>), its corners scaled with the
+        /// card's width (<see cref="BloomRewardsLook.CardUnits"/> units across). This is one unit of it on
+        /// <paramref name="card"/>.
+        /// </summary>
+        public static float CardUnit(Box card) => card.Width / BloomRewardsLook.CardUnits;
+
+        /// <summary>The cream card's raised rim and the corner radius of the flat panel inside it (units, <see cref="CardUnit"/>).</summary>
+        public const float CardRim = 24f, CardPanelRadius = 82f;
+
+        /// <summary>The flat panel inside the cream card's rim, where a scene or a glow may lie.</summary>
+        public static Box Panel(Box card) => card.Inset(CardRim * CardUnit(card));
+
+        /// <summary>The corner radius of <see cref="Panel"/>.</summary>
+        public static float PanelRadius(Box card) => CardPanelRadius * CardUnit(card);
+
+        /// <summary>The height the picture's corner piece is drawn at on <paramref name="card"/>, never past the card's middle.</summary>
+        public static float CardCorner(Box card) => Math.Min(card.Height * 0.45f, BloomRewardsLook.CardBorderUnits * CardUnit(card));
+
+        /// <summary>
+        /// The orange frame every popup had from the owner's word of 2026-12-13 to 2026-12-22, kept for the mini-games' small
+        /// cards (the garden's shovel and its like, <see cref="OwnerPictures.GardenCard"/>) and the design lab: the
         /// owner's orange frame made for the offers (<see cref="OfferLook.FramePicture"/>, 1093 × 1356, the owner's file at its own size, a thin gold inner
         /// line, flowers at its bottom corners), stretched by its middle round a cream panel drawn under it. Its corners
         /// keep <see cref="OfferLook.FrameSliceX"/> / <see cref="OfferLook.FrameSliceY"/> of the picture and scale with the
@@ -62,7 +84,7 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The orange popup frame's sizes on one card (<see cref="PopupDesign.OrangeFrame"/>): its corners' width and height
+    /// The orange frame's sizes on one card (<see cref="PopupDesign.OrangeFrame"/>): its corners' width and height
     /// (kept whole when it stretches), its rim and its inner corner's radius.
     /// </summary>
     public sealed record PopupFrameParts(float CornerX, float CornerY, float Rim, float InnerRadius);

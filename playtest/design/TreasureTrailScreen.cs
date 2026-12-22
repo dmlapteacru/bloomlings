@@ -1525,7 +1525,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The chest's reward in the game's popup (the orange card): its open chest, its prizes (the game's coin and boosters with
+        /// The chest's reward in the game's popup (the cream card): its open chest, its prizes (the game's coin and boosters with
         /// their amounts) and the green Claim; at the final "Treasure found!" and the count of the route.
         /// </summary>
         private static void RewardPopup(IPainter p, TreasureTrailSession s, float now, bool interactive)

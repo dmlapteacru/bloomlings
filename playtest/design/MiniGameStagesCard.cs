@@ -107,7 +107,7 @@ namespace Bloomlings.Playtest.Design
             Kit.Scrim(p);
             p.Mark("ui.minigame.stages");
             p.PushTransform(0f, 0f, Kit.Pop(since), r.Card.CenterX, r.Card.CenterY);
-            RewardCards.Panel(p, r.Card, r.K);
+            RewardCards.Panel(p, r.Card);
             p.Hit(r.Card, () => { });
             p.Mark("ui.offer.timer");
             RewardCards.Timer(p, r.Pill, view.Pill ?? OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), view.Pill == null);

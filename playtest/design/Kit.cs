@@ -998,7 +998,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// A popup card (FR-007; spec 005 FR-045, the owner's mockup of 2026-10-08, contracts/look.md §6.19): the scrim, the
-        /// card's wooden frame round its cream panel (<see cref="CardFrame"/>; no sprigs over its corners since FR-049), the
+        /// owner's cream card (<see cref="PopupFrame"/>; no sprigs over its corners since FR-049), the
         /// title on a wooden sign over the frame's top edge (with <paramref name="sign"/>'s
         /// decoration, the ivy by default) with a pink lotus behind it (<see cref="CardLook"/>), and the close button over
         /// the top-right corner when <paramref name="onClose"/> is set. <paramref name="contentHeight"/> is in reference units.
@@ -1045,46 +1045,25 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Every popup's surface since the owner's word of 2026-12-13: a soft shadow, the cream panel and over it the owner's
-        /// orange frame made for the offers (<see cref="OfferLook.FramePicture"/>, its flowers at the bottom corners), stretched
-        /// by its middle (<see cref="PopupDesign.OrangeFrame"/>); without that picture the wooden <see cref="CardFrame"/>.
-        /// Pages, toasts and the guides' bubbles keep <see cref="CardFrame"/>.
+        /// Every popup's surface since the owner's word of 2026-12-22 ("change it to the cream one everywhere"): a soft shadow
+        /// and the owner's cream card of Bloom Rewards, stretched by its middle (<see cref="PopupDesign.CardCorner"/>); without
+        /// that picture the wooden <see cref="CardFrame"/>. A card with a scene or a glow draws it next, inside
+        /// <see cref="PopupDesign.Panel"/>. Pages, toasts and the guides' bubbles keep <see cref="CardFrame"/>.
         /// </summary>
         public static void PopupFrame(IPainter p, Box box)
         {
-            if (PopupBack(p, box))
-            {
-                PopupRim(p, box);
-            }
-        }
-
-        /// <summary>
-        /// The orange popup's back: its soft shadow and the cream panel (<see cref="PopupDesign.OrangePanel"/>, <c>cream.top</c>
-        /// to <c>cream.face</c> down it), for a card that draws something between the panel and the frame (the offer's scene,
-        /// so the frame's inner gold line runs round it too). False when the owner's frame is missing: then the wooden
-        /// <see cref="CardFrame"/> is drawn whole instead and there is no rim to draw.
-        /// </summary>
-        public static bool PopupBack(IPainter p, Box box)
-        {
-            if (!p.HasSprite(PainterBase.DecorPrefix + OfferLook.FramePicture))
+            p.Mark("ui.popup.frame");
+            if (!p.HasSprite(s_popupCard))
             {
                 CardFrame(p, box);
-                return false;
+                return;
             }
 
-            PopupFrameParts parts = PopupDesign.OrangeFrame(box);
-            p.FillRound(box.Offset(0f, p.U(16f)).Inset(p.U(12f), p.U(4f)), parts.InnerRadius * 1.6f, C.GardenShadow.WithAlpha(0.35f));
-            p.FillRoundGradient(PopupDesign.OrangePanel(box, parts), PopupDesign.OrangePanelRadius(parts), C.CreamTop, C.CreamFace);
-            return true;
+            p.FillRound(box.Offset(0f, p.U(14f)).Inset(p.U(10f), p.U(4f)), box.Width * 0.12f, C.GardenShadow.WithAlpha(0.3f));
+            SlicedSprite(p, s_popupCard, box, BloomRewardsLook.CardSliceX, BloomRewardsLook.CardSliceY, PopupDesign.CardCorner(box) / Math.Max(1f, box.Height));
         }
 
-        /// <summary>The owner's orange frame over <see cref="PopupBack"/>, stretched by its middle, its corners (and the flowers at the bottom ones) whole.</summary>
-        public static void PopupRim(IPainter p, Box box)
-        {
-            p.Mark("ui.popup.frame");
-            PopupFrameParts parts = PopupDesign.OrangeFrame(box);
-            SlicedSprite(p, PainterBase.DecorPrefix + OfferLook.FramePicture, box, OfferLook.FrameSliceX, OfferLook.FrameSliceY, parts.CornerY / Math.Max(1f, box.Height));
-        }
+        private static readonly string s_popupCard = PainterBase.DecorPrefix + OwnerPictures.BloomRewardsCard;
 
         /// <summary>The pink lotus behind a card's title sign (spec 005 FR-045; the owner's lotus picture, or its drawn stand-in).</summary>
         private static void CardLotus(IPainter p, Box box)

@@ -876,7 +876,7 @@ namespace Bloomlings.Playtest.Design
             p.FillRect(new Box(0f, 0f, p.Width, p.Height), C.SurfaceScrim.WithAlpha(.3f * Math.Min(1f, rise)));
             p.Hit(new Box(0f, 0f, p.Width, p.Height), app.CloseAlbumSheet);
             p.PushTransform(0f, (1f - rise) * (p.Height - s.Top), 1f, 0f, 0f);
-            Kit.CardFrame(p, s.Panel);
+            Kit.PopupFrame(p, s.Panel);
             p.Hit(s.Panel, () => { });
             p.Scroll(s.Panel, app.CloseAlbumSheet, null);
             p.FillRound(s.Grip, s.Grip.Height / 2f, C.ParchmentEdge.Darken(.12f));

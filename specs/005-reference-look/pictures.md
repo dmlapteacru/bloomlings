@@ -508,7 +508,7 @@ popup, whose well is his green one (`Track_Green.png`) in neutral sand (`tools/b
 
 | # | File | Size | What | Slot |
 |---|---|---|---|---|
-| T1 | `bloomrewards-card.png` | 966 × 1452 | his cream card, stretched by its middle | `ui.bloomrewards.card` |
+| T1 | `bloomrewards-card.png` | 966 × 1452 | his cream card, stretched by its middle; every popup's card since 2026-12-22 | `ui.bloomrewards.card`, `ui.popup.frame` |
 | T2 | `bloomrewards-well.jpg` | 1122 × 1402, JPEG | his green well with faint leaves, covering the well's box | `ui.bloomrewards.well` |
 | T3 | `bloomrewards-chip-claimed.png`, `-active.png`, `-locked.png` | 624 × 480 each | the nodes: granted, the next (with leaves), ahead | `ui.bloomrewards.node` |
 | T4 | `bloomrewards-card-cream.png`, `bloomrewards-card-claimed.png` | 1120 × 368 each | the cards: cream, light green once claimed (gold and crimson only in the pass: `bloompass-card-premium.png`, `-free.png`) | `ui.bloomrewards.row` |

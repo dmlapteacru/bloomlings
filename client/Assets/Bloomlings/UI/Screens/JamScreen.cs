@@ -153,7 +153,7 @@ namespace Bloomlings.Client.UI.Screens
             float k = Mathf.Min(1f, r.Scale);
             Box cardBox = r.Card;
 
-            // The popups' frame (the owner's orange frame since 2026-12-13, UiKit.PopupFrame) that pops in (motion.pop);
+            // The popups' frame (the owner's cream card since 2026-12-22, UiKit.PopupFrame) that pops in (motion.pop);
             // everything on it pops with it.
             Image card = UiKit.PopupFrame("Card", _host);
             UiKit.PlaceScreen(card.rectTransform, cardBox);

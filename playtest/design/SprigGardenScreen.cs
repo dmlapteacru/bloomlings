@@ -625,7 +625,7 @@ namespace Bloomlings.Playtest.Design
         /// <summary>
         /// A garden card under the shovel or a shape (the offers' purchase card, the owner's word of 2026-12-15: "a proper plate,
         /// the popups have many new ones", then "remove the little flower from the plate"): a soft shadow, the cream panel, the
-        /// orange frame without its flowers (<see cref="CardPicture"/>, stretched by its middle as the popups'; the offers' frame
+        /// orange frame without its flowers (<see cref="CardPicture"/>, stretched by its middle; the orange frame with them
         /// while it is missing, the wooden card frame without both) and a light well inside it, which it returns.
         /// </summary>
         internal static Box Card(IPainter p, Box card)
@@ -636,14 +636,8 @@ namespace Bloomlings.Playtest.Design
                 PopupFrameParts parts = PopupDesign.OrangeFrame(card);
                 p.FillRound(card.Offset(0f, card.Height * 0.06f).Inset(card.Width * 0.04f, card.Height * 0.015f), parts.InnerRadius * 1.6f, C.GardenShadow.WithAlpha(0.3f));
                 p.FillRoundGradient(PopupDesign.OrangePanel(card, parts), PopupDesign.OrangePanelRadius(parts), C.CreamTop, C.CreamFace);
-                if (p.HasSprite(CardPicture))
-                {
-                    Kit.SlicedSprite(p, CardPicture, card, OfferLook.FrameSliceX, OfferLook.FrameSliceY, parts.CornerY / Math.Max(1f, card.Height));
-                }
-                else
-                {
-                    Kit.PopupRim(p, card);
-                }
+                string frame = p.HasSprite(CardPicture) ? CardPicture : PainterBase.DecorPrefix + OfferLook.FramePicture;
+                Kit.SlicedSprite(p, frame, card, OfferLook.FrameSliceX, OfferLook.FrameSliceY, parts.CornerY / Math.Max(1f, card.Height));
             }
             else
             {

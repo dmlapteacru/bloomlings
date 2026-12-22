@@ -89,13 +89,13 @@ namespace Bloomlings.Client.UI
             Transform at = card.Body;
             float u = DesignTokens.ScaleFor(UiKit.ScreenBox().Width, UiKit.ScreenBox().Height);
 
-            // The glow of rays kept on the cream panel, under the orange frame where the card has one (its "Frame" child).
-            Box panel = PopupDesign.OrangePanel(cardBox, PopupDesign.OrangeFrame(cardBox));
+            // The glow of rays kept on the flat panel inside the cream card's rim, over the card's picture (its "Frame" child).
+            Box panel = PopupDesign.Panel(cardBox);
             RectTransform glowClip = UiFactory.CreateRect("GlowClip", card.CardRect);
             glowClip.gameObject.AddComponent<RectMask2D>();
             UiKit.PlaceBox(glowClip, panel, cardBox);
             Transform? frame = card.CardRect.Find("Frame");
-            glowClip.SetSiblingIndex(frame != null ? frame.GetSiblingIndex() : 0);
+            glowClip.SetSiblingIndex(frame != null ? frame.GetSiblingIndex() + 1 : 0);
             int side = Mathf.Max(1, Mathf.RoundToInt(r.Glow.Width));
             Sprite glowSprite = ProceduralSprites.Picture("ui.card.purchase.glow", side, side, (gw, gh) => UiRaster.PurchaseGlow(Math.Min(gw, gh), C.GardenGlow, C.RayLight));
             Image glow = UiFactory.CreateImage("Glow", glowClip, glowSprite, Color.white);

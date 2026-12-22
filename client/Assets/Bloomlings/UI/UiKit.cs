@@ -1318,14 +1318,15 @@ namespace Bloomlings.Client.UI
         }
 
         /// <summary>
-        /// Every popup's surface since the owner's word of 2026-12-13 (the playtest's <c>Kit.PopupFrame</c>): a root that takes
-        /// the taps on the card, a soft shadow, the cream panel and over it the owner's orange frame made for the offers
-        /// (<see cref="OfferLook.FramePicture"/>, its flowers at the bottom corners) sliced by <see cref="PopupDesign.OrangeFrame"/>;
-        /// without that picture the wooden <see cref="CardFrame"/>. Pages, toasts and the guides' bubbles keep <see cref="CardFrame"/>.
+        /// Every popup's surface since the owner's word of 2026-12-22 (the playtest's <c>Kit.PopupFrame</c>): a root that takes
+        /// the taps on the card, a soft shadow and the owner's cream card of Bloom Rewards
+        /// (<see cref="OwnerPictures.BloomRewardsCard"/>, the child "Frame"), sliced so its corners scale with the card
+        /// (<see cref="PopupDesign.CardCorner"/>); without that picture the wooden <see cref="CardFrame"/>. Pages, toasts and the
+        /// guides' bubbles keep <see cref="CardFrame"/>.
         /// </summary>
         public static Image PopupFrame(string name, Transform parent, bool raycast = true)
         {
-            Sprite? skin = OwnerArt.SlicedDecor(OfferLook.FramePicture, OfferLook.FrameSliceX, OfferLook.FrameSliceY);
+            Sprite? skin = OwnerArt.SlicedDecor(OwnerPictures.BloomRewardsCard, BloomRewardsLook.CardSliceX, BloomRewardsLook.CardSliceY);
             if (skin == null)
             {
                 return CardFrame(name, parent, raycast);
@@ -1333,24 +1334,22 @@ namespace Bloomlings.Client.UI
 
             Image root = UiFactory.CreateImage(name, parent, null, Color.clear, raycast);
             BoxLayout layout = BoxLayout.On(root.rectTransform);
-            PopupFrameParts parts = PopupDesign.OrangeFrame(new Box(0f, 0f, 1f, 1f));
-            Image shadow = RoundRect("Shadow", root.transform, UiTheme.Of(C.GardenShadow.WithAlpha(0.35f)), _ => parts.InnerRadius * 1.6f);
-            Image panel = RoundRect("Panel", root.transform, UiTheme.Of(C.CreamTop.Mix(C.CreamFace, 0.5f)), _ => PopupDesign.OrangePanelRadius(parts));
+            float radius = 0f, corner = 1f;
+            Image shadow = RoundRect("Shadow", root.transform, UiTheme.Of(C.GardenShadow.WithAlpha(0.3f)), _ => radius);
             Image frame = UiFactory.CreateImage("Frame", root.transform, skin, Color.white);
             frame.type = Image.Type.Sliced;
             frame.raycastTarget = false;
             layout.Add(shadow.rectTransform, b =>
             {
-                parts = PopupDesign.OrangeFrame(b);
-                return b.Offset(0f, Units(16f)).Inset(Units(12f), Units(4f));
+                radius = b.Width * 0.12f;
+                corner = PopupDesign.CardCorner(b);
+                return b.Offset(0f, Units(14f)).Inset(Units(10f), Units(4f));
             });
-            layout.Add(panel.rectTransform, b => PopupDesign.OrangePanel(b, parts));
             layout.Add(frame.rectTransform, b => b);
             layout.Then(_ =>
             {
                 shadow.GetComponent<RoundShape>().Apply();
-                panel.GetComponent<RoundShape>().Apply();
-                frame.pixelsPerUnitMultiplier = skin.border.y / Mathf.Max(0.01f, parts.CornerY);
+                frame.pixelsPerUnitMultiplier = skin.border.y / Mathf.Max(0.01f, corner);
             });
             return root;
         }

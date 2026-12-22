@@ -88,8 +88,8 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.6f);
             }
 
-            yield return new Fixture(460, "offer-full-single", "Offer look: the picture over the whole card in the orange frame, one purchase on a half-transparent panel", (p, data) => Look(p, data, OfferStyle.FullArt, "bloom_pack"));
-            yield return new Fixture(461, "offer-full-pair", "Offer look: the picture over the whole card in the orange frame, two purchases on half-transparent panels", (p, data) => Look(p, data, OfferStyle.FullArt, "bloom_deals"));
+            yield return new Fixture(460, "offer-full-single", "Offer look: the picture over the whole cream card, one purchase on a half-transparent panel", (p, data) => Look(p, data, OfferStyle.FullArt, "bloom_pack"));
+            yield return new Fixture(461, "offer-full-pair", "Offer look: the picture over the whole cream card, two purchases on half-transparent panels", (p, data) => Look(p, data, OfferStyle.FullArt, "bloom_deals"));
             yield return new Fixture(462, "offer-light-single", "Offer look: the picture over the whole card in a thin cream rim, the title as a logo, one purchase", (p, data) => Look(p, data, OfferStyle.FullArtLight, "bloom_pack"));
             yield return new Fixture(463, "offer-light-pair", "Offer look: the picture over the whole card in a thin cream rim, the title as a logo, two purchases", (p, data) => Look(p, data, OfferStyle.FullArtLight, "bloom_deals"));
             yield return new Fixture(464, "offer-bare-single", "Offer look: no outer card, the logo and the picture over one purchase's own card", (p, data) => Look(p, data, OfferStyle.Frameless, "bloom_pack"));

@@ -9,9 +9,9 @@ namespace Bloomlings.Playtest.Design
     /// <summary>
     /// The offer popup's other looks (<see cref="OfferStyle"/>, <see cref="OfferStyleLook"/>; the owner's word of 2026-12-15,
     /// after Squeeze Pop's sale popups: "a few more kinds of popups, so we can later choose among them by the goal"): the
-    /// picture over the whole card with the purchases on half-transparent panels, in the owner's orange frame with the
+    /// picture over the whole card with the purchases on half-transparent panels, in the popups' cream card with the
     /// wooden sign or in a thin cream rim with a logo; and no outer card, only the logo, the picture and each purchase's own
-    /// small orange card. One purchase or two in each. The playtest's switch under the popup turns through the looks.
+    /// small cream card. One purchase or two in each. The playtest's switch under the popup turns through the looks.
     /// </summary>
     public static partial class OfferCards
     {
@@ -44,7 +44,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The whole-picture popup: the scene over the whole card under its rim (the owner's orange frame, or the thin cream
+        /// The whole-picture popup: the scene over the whole card inside its rim (the popups' cream card, or the thin cream
         /// rim), the offer's figure, the purchases on half-transparent panels, the title on the wooden sign or as a logo, the
         /// round close, the time left under the card.
         /// </summary>
@@ -64,15 +64,10 @@ namespace Bloomlings.Playtest.Design
                 FullScene(p, pack, r.Card, radius);
                 LightRim(p, r.Card, radius, p.U(OfferStyleLook.LightRim) * k);
             }
-            else if (Kit.PopupBack(p, r.Card))
-            {
-                PopupFrameParts parts = PopupDesign.OrangeFrame(r.Card);
-                FullScene(p, pack, PopupDesign.OrangePanel(r.Card, parts), PopupDesign.OrangePanelRadius(parts));
-                Kit.PopupRim(p, r.Card);
-            }
             else
             {
-                FullScene(p, pack, r.Inner, p.U(OfferLook.PanelRadius) * k);
+                Kit.PopupFrame(p, r.Card);
+                FullScene(p, pack, r.Inner, PopupDesign.PanelRadius(r.Card));
             }
 
             Picture(p, pack, r.Picture);
@@ -216,8 +211,8 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The popup without an outer card: the time left, the logo, the offer's figure, each purchase its own small orange
-        /// card (the owner's frame round a cream panel, a light well holding its items) and "Maybe later" under them.
+        /// The popup without an outer card: the time left, the logo, the offer's figure, each purchase its own small cream
+        /// card ( a light well holding its items) and "Maybe later" under them.
         /// </summary>
         private static void Frameless(IPainter p, DesignApp app, float since, OfferPack pack, Box safe, string left)
         {
@@ -253,7 +248,7 @@ namespace Bloomlings.Playtest.Design
             p.Hit(Box.FromCenter(r.Later.CenterX, r.Later.CenterY, r.Later.Width + p.U(48f), Math.Max(r.Later.Height + p.U(40f), p.U(DesignTokens.Size.TouchMin))), app.CardClose);
         }
 
-        /// <summary>One purchase's own card: the owner's orange frame round a cream panel, a light well under its items, the price and the seal at the button's right end.</summary>
+        /// <summary>One purchase's own cream card: a light well under its items, the price and the seal at the button's right end.</summary>
         private static void DealCard(IPainter p, DesignApp app, OfferDealRegions d, OfferPurchase buy, float k, bool single)
         {
             p.Mark("ui.offer.deal");
