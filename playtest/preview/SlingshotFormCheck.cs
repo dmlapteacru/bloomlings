@@ -33,21 +33,30 @@ namespace Bloomlings.Playtest.Preview
 
         private static readonly Rgba Green = new Rgba(0, 255, 0);
 
+        // The piece asked for: its id (its look), its damage, its name on the files.
+        private static int s_id = 1, s_damage;
+        private static string s_name = string.Empty;
+
         public static int Run(IVolumeLook? samples, string folder, string? only)
         {
             IVolumeLook look = samples ?? SlingshotPhysicsVolumeArt.Look;
             Directory.CreateDirectory(folder);
-            IEnumerable<PhysicsItemKind> kinds = only == null ? (PhysicsItemKind[])Enum.GetValues(typeof(PhysicsItemKind)) : only.Split(',').Select(k => Enum.Parse<PhysicsItemKind>(k, true));
-            foreach (PhysicsItemKind kind in kinds)
+            foreach (string asked in only?.Split(',') ?? Enum.GetNames(typeof(PhysicsItemKind)))
             {
-                float span = PhysicsVolumes.Spans(kind) ? 1.4f : 0f;
-                var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.Identity, span, id: 1);
+                // Kind[:look[:damage[:span]]], or Acorn.
+                string[] told = asked.Split(':');
+                PhysicsItemKind kind = told[0] == "Acorn" ? VolumeItem.NoKind : Enum.Parse<PhysicsItemKind>(told[0], true);
+                s_id = told.Length > 1 ? SlingshotLooksReview.IdOf(kind, int.Parse(told[1])) : 1;
+                s_damage = told.Length > 2 ? int.Parse(told[2]) : 0;
+                float span = told.Length > 3 ? float.Parse(told[3], System.Globalization.CultureInfo.InvariantCulture) : kind != VolumeItem.NoKind && PhysicsVolumes.Spans(kind) ? 1.4f : 0f;
+                s_name = asked.Replace(':', '-');
+                var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.Identity, span, s_damage, id: s_id, design: kind == VolumeItem.NoKind ? SlingshotFormsYard.Acorn : 0);
                 if (VolumeForms.Of(look, item) is not { } model)
                 {
                     continue;
                 }
 
-                Console.WriteLine($"{kind}: {model.VertexCount} vertices, {model.Parts} pieces{Warnings(model)}");
+                Console.WriteLine($"{asked}: {model.VertexCount} vertices, {model.Parts} pieces{Warnings(model)}");
                 Orders(look, kind, span, folder);
                 Holes(look, kind, span);
                 Jumps(look, kind, span, folder);
@@ -193,7 +202,15 @@ namespace Bloomlings.Playtest.Preview
         private static VolumeFormEntry Draw(VolumeRenderer r, PhysicsItemKind kind, float span, PhysicsRotation turn)
         {
             r.Begin();
-            r.Add(new VolumeItem(kind, 0f, 0f, 0f, turn, span, id: 1, moving: true));
+            if (kind == VolumeItem.NoKind)
+            {
+                SlingshotPhysicsVolumeArt.AddAcorn(r, 0f, 0f, 0f, 1f, turn);
+            }
+            else
+            {
+                r.Add(new VolumeItem(kind, 0f, 0f, 0f, turn, span, s_damage, id: s_id, moving: true));
+            }
+
             r.Build();
             return r.FormAt(0)!;
         }
@@ -275,7 +292,7 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            File.WriteAllBytes(Path.Combine(folder, kind + "-order.png"), p.Png());
+            File.WriteAllBytes(Path.Combine(folder, s_name + "-order.png"), p.Png());
         }
 
         /// <summary>The painter's own picture over pure green: where the page shows through the form's triangles, and how soft its outline is.</summary>
@@ -384,7 +401,7 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsVolumeArt.Paint(sheet, renderer.List, new VolumeViewport((k + 0.5f) * Side, Side / 2f, Cell));
             }
 
-            File.WriteAllBytes(Path.Combine(folder, kind + "-jumps.png"), sheet.Png());
+            File.WriteAllBytes(Path.Combine(folder, s_name + "-jumps.png"), sheet.Png());
         }
 
         /// <summary>Forty turns on a sheet: round each axis, and round two axes tipped.</summary>
@@ -410,7 +427,7 @@ namespace Bloomlings.Playtest.Preview
                 SlingshotPhysicsVolumeArt.Paint(p, renderer.List, new VolumeViewport(((k % Columns) + 0.5f) * Wide, ((k / Columns) + 0.5f) * Wide, Cell));
             }
 
-            File.WriteAllBytes(Path.Combine(folder, kind + "-turns.png"), p.Png());
+            File.WriteAllBytes(Path.Combine(folder, s_name + "-turns.png"), p.Png());
         }
     }
 }

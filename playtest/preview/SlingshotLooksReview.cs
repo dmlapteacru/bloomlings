@@ -18,7 +18,7 @@ namespace Bloomlings.Playtest.Preview
         private const float Large = 300f, Game = 147f;
 
         /// <summary>The first id that wears a look.</summary>
-        private static int IdOf(PhysicsItemKind kind, int look)
+        public static int IdOf(PhysicsItemKind kind, int look)
         {
             for (int id = 0; id < 500; id++)
             {

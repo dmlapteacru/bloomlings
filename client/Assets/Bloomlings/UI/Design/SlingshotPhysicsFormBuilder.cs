@@ -1001,9 +1001,10 @@ namespace Bloomlings.Client.UI.Design
         /// foot growing into its shaft). Its normals are the surface's own; <paramref name="inside"/> turns it to face its rings'
         /// middles (a lining). The paint's region goes once round from each ring's first point and from the first ring (its bottom
         /// edge) to the last; the rings run along (<paramref name="ax"/>, <paramref name="ay"/>, <paramref name="az"/>), the way
-        /// its triangles are ordered. A ring whose points all lie in one place closes it.
+        /// its triangles are ordered. A ring whose points all lie in one place closes it. From ring <paramref name="cut"/> on it is a
+        /// piece of its own in the drawing order, smooth all the same (a boot's shaft round its lining, over its foot).
         /// </summary>
-        public void Skin(IReadOnlyList<float[]> rings, VolumePaint paint, bool inside = false, float ax = 0f, float ay = 1f, float az = 0f)
+        public void Skin(IReadOnlyList<float[]> rings, VolumePaint paint, bool inside = false, float ax = 0f, float ay = 1f, float az = 0f, int cut = 0)
         {
             int n = rings.Count, count = n > 0 ? rings[0].Length / 3 : 0;
             if (n < 2 || count < 3)
@@ -1071,6 +1072,12 @@ namespace Bloomlings.Client.UI.Design
 
             for (int i = 0; i < n - 1; i++)
             {
+                if (i > 0 && i == cut)
+                {
+                    SortAlong(_pieceFrom, ax, ay, az);
+                    End(ax, ay, az);
+                }
+
                 for (int j = 0; j < count; j++)
                 {
                     int o = first + (i * (count + 1)) + j;

@@ -188,6 +188,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly VolumeRegion CrateBoard = CrateL.Take(400, 130), CrateEnds = CrateL.Take(90, 60);
         private static readonly VolumeRegion CrateApples = CrateL.Take(180, 170), CrateStraw = CrateL.Take(230, 210), CrateCarrots = CrateL.Take(180, 170);
         private static readonly VolumeRegion CrateApple = CrateL.Take(192, 128), CrateCarrot = CrateL.Take(110, 90), CrateEgg = CrateL.Take(96, 64), CratePanel = CrateL.Take(200, 184), CrateTip = CrateL.Take(40, 80);
+        private static readonly VolumeRegion[] CratePale = Take(CrateL, 3, 200, 52), CratePaleSide = Take(CrateL, 2, 170, 52);
 
         private static VolumeRegion[] Take(SheetLayout layout, int count, int width, int height)
         {
@@ -214,12 +215,27 @@ namespace Bloomlings.Playtest.Design
                 }
             }
 
+            // Boards painted white (a crate's colour is laid over them), one with an egg.
+            foreach (VolumeRegion r in new[] { CratePale[0], CratePale[1], CratePale[2], CratePaleSide[0], CratePaleSide[1] })
+            {
+                Painted(s, r, Rgba.White.Mix(C.CreamTop, 0.4f).Darken(0.03f), 70 + r.X + r.Y);
+                foreach (float x in new[] { 0.055f, 0.945f })
+                {
+                    s.Nail(r, x, 0.27f, 0.014f);
+                    s.Nail(r, x, 0.75f, 0.014f);
+                }
+            }
+
             // What is in it, burnt and painted on its middle board.
             Rgba ink = C.WoodDark.Darken(0.1f);
             s.Stamp(CrateMark[0], AppleShape, 0.5f, 0.54f, 0.092f, 0f, C.BadgeHard.Mix(C.WoodDark, 0.18f));
             s.Stamp(CrateMark[0], LeafShape, 0.535f, 0.17f, 0.045f, 0.6f, C.Foliage);
-            s.Stamp(CrateMark[1], EggShape, 0.5f, 0.52f, 0.1f, 0f, C.CreamTop);
-            s.Stamp(CrateMark[1], EggShape, 0.5f, 0.52f, 0.1f, 0f, ink, 0.01f);
+            foreach (VolumeRegion r in new[] { CrateMark[1], CratePale[2] })
+            {
+                s.Stamp(r, EggShape, 0.5f, 0.52f, 0.1f, 0f, r.Y == CratePale[2].Y && r.X == CratePale[2].X ? Rgba.White : C.WoodMid.Mix(C.CreamTop, 0.4f).Mix(C.MedalGold, 0.12f));
+                s.Stamp(r, EggShape, 0.5f, 0.52f, 0.1f, 0f, ink, 0.011f);
+            }
+
             s.Stamp(CrateMark[2], CarrotShape, 0.49f, 0.56f, 0.15f, 0.12f, C.ButtonOrange.Mix(C.BadgeHard, 0.42f));
             foreach (float a in new[] { 0.7f, 0.15f, -0.4f })
             {
@@ -317,15 +333,23 @@ namespace Bloomlings.Playtest.Design
             m.Sheet(CrateSheet);
             VolumePaint Of(VolumeRegion r, Rgba tone) => VolumePaint.Of(VolumeFamily.Wood, r).With(tone);
 
-            // Each crate its own age: fresh, honey, a little grey.
+            // Each crate its own age: fresh, honey, a little grey; and two of them painted, one mint for its eggs, one blue nailed shut.
             Rgba age = (look % 3) switch { 0 => Rgba.White, 1 => C.WoodMid.Mix(Rgba.White, 0.62f), _ => C.MedalSilver.Mix(Rgba.White, 0.5f).Mix(C.WoodMid, 0.16f) };
+            bool painted = look is 1 or 7;
+            if (painted)
+            {
+                age = look == 1 ? C.StateLink.Mix(Rgba.White, 0.34f) : C.StateLink2.Mix(Rgba.White, 0.24f);
+            }
+
+            VolumeRegion Front(int i) => painted ? CratePale[i % 2] : CrateFront[i % Boards];
+            VolumeRegion Side(int i) => painted ? CratePaleSide[i % 2] : CrateSide[i % 3];
             int seed = 1 + (look * 40);
             Rgba Tone(float shade) => SlingshotPhysicsMatcaps.Tone(age, shade * (0.9f + (0.1f * Rand(seed, 3))));
-            void Board(float x, float y, float z, float w, float h, float d, VolumeRegion region, float shade = 1f, float tilt = 0f)
+            void Board(float x, float y, float z, float w, float h, float d, VolumeRegion region, float shade = 1f, float tilt = 0f, bool bare = false)
             {
                 m.Push().At(x, y, z).Turn(0f, 0f, 1f, tilt);
-                Rgba tone = Tone(shade);
-                m.Slat(w, h, d, 0.013f, Of(region, tone), Of(CrateEnds, tone), seed++, 0.6f);
+                Rgba tone = bare && painted ? Shade(shade) : Tone(shade);
+                m.Slat(w, h, d, 0.013f, Of(region, tone), painted && !bare ? new VolumePaint(VolumeFamily.Wood, tone) : Of(CrateEnds, tone), seed++, z < -0.3f && w > 0.5f ? 0.6f : 1.1f);
                 m.Pop();
             }
 
@@ -350,17 +374,17 @@ namespace Bloomlings.Playtest.Design
             {
                 // Nailed shut: boards within, a frame round each side, a brace across the front and the back, three boards on top.
                 const float F = 0.15f, In = 0.045f;
-                m.Push().At(0f, -0.02f, 0f).Slat(W - (2f * T) + 0.02f, H - 0.09f, D - (2f * T) + 0.02f, 0.01f, Of(CratePanel, Tone(0.86f)), Of(CratePanel, Tone(0.86f)), seed++, 0.9f);
+                m.Push().At(0f, -0.02f, 0f).Slat(W - (2f * T) + 0.02f, H - 0.09f, D - (2f * T) + 0.02f, 0.01f, Of(CratePanel, painted ? Shade(0.86f) : Tone(0.86f)), Of(CratePanel, painted ? Shade(0.86f) : Tone(0.86f)), seed++, 0.9f);
                 m.Pop();
                 foreach (float z in new[] { -1f, 1f })
                 {
                     float at = z * ((D / 2f) - (In / 2f));
-                    Board(0f, Bottom + (F / 2f), at, W, F, In, CrateFront[look % Boards]);
-                    Board(0f, Top - (F / 2f), at, W, F, In, CrateFront[(look + 1) % Boards]);
+                    Board(0f, Bottom + (F / 2f), at, W, F, In, Front(look));
+                    Board(0f, Top - (F / 2f), at, W, F, In, Front(look + 1));
                     float tall = Top - Bottom - (2f * F) - 0.004f, mid = (Top + Bottom) / 2f;
                     foreach (float x in new[] { -1f, 1f })
                     {
-                        Board(x * ((W / 2f) - (F / 2f)), mid, at, F, tall, In, CrateBoard, 0.98f);
+                        Board(x * ((W / 2f) - (F / 2f)), mid, at, F, tall, In, painted ? CratePale[0].Part(0.12f, 0f, 0.88f, 1f) : CrateBoard, 0.98f);
                     }
 
                     // The brace from corner to corner of the frame.
@@ -369,16 +393,16 @@ namespace Bloomlings.Playtest.Design
                     if (cracked)
                     {
                         float[] a = { -half, -h, -half + (wide * 0.7f), -h, -0.09f, -0.12f, -0.12f, -0.05f, -0.02f, -0.06f, -0.07f, 0.02f, -0.17f, 0.0f, -half, -h + wide };
-                        m.Panel(a, In, 0.007f, Of(CrateBoard.Part(0f, 0.1f, 0.5f, 0.9f), Tone(1.02f)), new VolumePaint(VolumeFamily.Wood, Fresh), -half * 0.6f, -h * 0.55f);
+                        m.Panel(a, In, 0.007f, Of(painted ? CratePale[1].Part(0.12f, 0f, 0.5f, 1f) : CrateBoard.Part(0f, 0.1f, 0.5f, 0.9f), Tone(1.02f)), new VolumePaint(VolumeFamily.Wood, Fresh), -half * 0.6f, -h * 0.55f);
                         m.Push().Turn(0f, 0f, 1f, 0.16f);
                         float[] b = { half, h, half - (wide * 0.7f), h, 0.12f, 0.14f, 0.17f, 0.07f, 0.06f, 0.06f, 0.13f, -0.01f, 0.2f, 0.02f, half, h - wide };
-                        m.Panel(b, In, 0.007f, Of(CrateBoard.Part(0.5f, 0.1f, 1f, 0.9f), Tone(1.02f)), new VolumePaint(VolumeFamily.Wood, Fresh), half * 0.6f, h * 0.55f);
+                        m.Panel(b, In, 0.007f, Of(painted ? CratePale[1].Part(0.5f, 0f, 0.88f, 1f) : CrateBoard.Part(0.5f, 0.1f, 1f, 0.9f), Tone(1.02f)), new VolumePaint(VolumeFamily.Wood, Fresh), half * 0.6f, h * 0.55f);
                         m.Pop();
                     }
                     else
                     {
                         float[] brace = { -half, -h, -half + (wide * 0.7f), -h, half, h - wide, half, h, half - (wide * 0.7f), h, -half, -h + wide };
-                        m.Panel(brace, In, 0.009f, Of(CrateBoard.Part(0f, 0.1f, 0.8f, 0.9f), Tone(1.02f)), Of(CrateBoard.Part(0f, 0f, 1f, 0.3f), Tone(0.9f)));
+                        m.Panel(brace, In, 0.009f, Of(painted ? CratePale[1].Part(0.12f, 0f, 0.88f, 1f) : CrateBoard.Part(0f, 0.1f, 0.8f, 0.9f), Tone(1.02f)), Of(painted ? CratePale[1].Part(0.12f, 0f, 0.88f, 0.4f) : CrateBoard.Part(0f, 0f, 1f, 0.3f), Tone(0.9f)));
                     }
 
                     m.Pop();
@@ -387,13 +411,13 @@ namespace Bloomlings.Playtest.Design
                 foreach (float x in new[] { -1f, 1f })
                 {
                     float at = x * ((W / 2f) - (In / 2f)), deep = D - (2f * In) - 0.004f;
-                    Board(at, Bottom + (F / 2f), 0f, In, F, deep, CrateSide[look % 3], 0.95f);
-                    Board(at, Top - (F / 2f), 0f, In, F, deep, CrateSide[(look + 1) % 3], 0.95f);
+                    Board(at, Bottom + (F / 2f), 0f, In, F, deep, Side(look), 0.95f);
+                    Board(at, Top - (F / 2f), 0f, In, F, deep, Side(look + 1), 0.95f);
                 }
 
                 for (int i = 0; i < 3; i++)
                 {
-                    Board(0f, (Top + (H / 2f)) / 2f, (i - 1) * (D / 3f), W, (H / 2f) - Top - 0.002f, (D / 3f) - 0.012f, CrateFront[(look + i) % Boards], 1.02f);
+                    Board(0f, (Top + (H / 2f)) / 2f, (i - 1) * (D / 3f), W, (H / 2f) - Top - 0.002f, (D / 3f) - 0.012f, Front(look + i), 1.02f);
                 }
 
                 return;
@@ -402,12 +426,12 @@ namespace Bloomlings.Playtest.Design
             // The corner posts, a little taller than the slats (the next crate stands on them), then the slats with gaps between.
             for (int i = 0; i < 4; i++)
             {
-                Board(((i & 1) == 0 ? -1f : 1f) * ((W / 2f) - T - (Post / 2f)), 0f, ((i & 2) == 0 ? -1f : 1f) * ((D / 2f) - T - (Post / 2f)), Post, H - 0.002f, Post, CrateBoard, 0.94f);
+                Board(((i & 1) == 0 ? -1f : 1f) * ((W / 2f) - T - (Post / 2f)), 0f, ((i & 2) == 0 ? -1f : 1f) * ((D / 2f) - T - (Post / 2f)), Post, H - 0.002f, Post, CrateBoard, 0.94f, 0f, true);
             }
 
             VolumeRegion within = holds == 0 ? CrateApples : holds == 1 ? CrateStraw : CrateCarrots;
             const float Full = 0.14f;
-            m.Push().At(0f, Bottom + 0.022f, 0f).Slat(W - (2f * T) - 0.004f, 0.044f, D - (2f * T) - 0.004f, 0.006f, Of(CrateBoard, Tone(0.7f)), Of(CrateBoard, Tone(0.7f)), 40, 0.9f);
+            m.Push().At(0f, Bottom + 0.022f, 0f).Slat(W - (2f * T) - 0.004f, 0.044f, D - (2f * T) - 0.004f, 0.006f, Of(CratePanel, Shade(0.84f)), Of(CrateBoard, Shade(0.84f)), 40, 0.9f);
             m.Pop();
             float inner = W - (2f * T) - 0.03f, deepIn = D - (2f * T) - 0.03f;
             var stuff = VolumePaint.Of(VolumeFamily.Matte, within);
@@ -416,7 +440,7 @@ namespace Bloomlings.Playtest.Design
             for (int r = 0; r < 3; r++)
             {
                 float y = Bottom + (High / 2f) + (r * ((Top - Bottom - High) / 2f));
-                VolumeRegion front = r == 1 ? CrateMark[holds] : CrateFront[(look + r) % Boards], back = CrateFront[(look + r + 1) % Boards];
+                VolumeRegion front = r != 1 ? Front(look + r) : painted ? CratePale[2] : CrateMark[holds], back = Front(look + r + 1);
                 float z = (D / 2f) - (T / 2f), x = (W / 2f) - (T / 2f);
                 if (cracked && r == 1)
                 {
@@ -429,8 +453,8 @@ namespace Bloomlings.Playtest.Design
                     Board(0f, y, z, W, High, T, back);
                 }
 
-                Board(-x, y, 0f, T, High, D - (2f * T) - 0.004f, CrateSide[(look + r) % 3], 0.95f);
-                Board(x, y, 0f, T, High, D - (2f * T) - 0.004f, CrateSide[(look + r + 1) % 3], 0.95f);
+                Board(-x, y, 0f, T, High, D - (2f * T) - 0.004f, Side(look + r), 0.95f);
+                Board(x, y, 0f, T, High, D - (2f * T) - 0.004f, Side(look + r + 1), 0.95f);
             }
 
             if (holds == 0)
@@ -439,7 +463,7 @@ namespace Bloomlings.Playtest.Design
                 for (int i = 0; i < at.Length / 3; i++)
                 {
                     m.Push().At(at[i * 3], at[(i * 3) + 1], at[(i * 3) + 2]).Turn(0.3f, 0.2f * i, 1f, 0.4f * (i - 2)).Turn(0f, 1f, 0f, (i * 1.7f) + look);
-                    Fruit(m, 0.158f, VolumePaint.Of(VolumeFamily.Fruit, CrateApple));
+                    Fruit(m, 0.158f, VolumePaint.Of(VolumeFamily.Fruit, CrateApple), i == 0 || (i < 3 && !cracked) ? 4 : 3);
                     m.Pop();
                 }
             }
@@ -472,10 +496,10 @@ namespace Bloomlings.Playtest.Design
                 {
                     float side = (i & 1) == 0 ? 1f : -1f, z = -0.3f + (i * 0.2f), y = 0.275f + (0.02f * (i & 1));
                     m.Push().At(0f, y, z).Turn(0f, 1f, 0f, (side < 0f ? Pi : 0f) + (0.09f * (i - 1.5f)));
-                    m.Tube(new[] { -0.41f, -0.045f, 0f, -0.1f, -0.01f, 0f, 0.2f, 0f, 0f }, 0.02f, 0.1f, skin, 0.074f, 9, 3, LoftEnd.Round, LoftEnd.Round);
-                    for (int k = 0; k < 3; k++)
+                    m.Tube(new[] { -0.41f, -0.045f, 0f, -0.1f, -0.01f, 0f, 0.2f, 0f, 0f }, 0.02f, 0.1f, skin, 0.074f, 8, 2, LoftEnd.Round, LoftEnd.Round);
+                    for (int k = 0; k < 2; k++)
                     {
-                        m.Leaf(0.27f, 0.01f, 0f, 1f, 0.55f - (0.3f * k), 0.5f * (k - 1), -0.4f, 1f, 0f, 0.17f, 0.085f, VolumePaint.Of(VolumeFamily.Matte, CrateTip), 0.05f);
+                        m.Leaf(0.27f, 0.01f, 0f, 1f, 0.5f - (0.35f * k), 0.35f - (0.7f * k), -0.4f, 1f, 0f, 0.17f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, CrateTip), 0.05f);
                     }
 
                     m.Pop();
@@ -483,14 +507,14 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        private static void Fruit(VolumeModelBuilder m, float r, VolumePaint skin)
+        private static void Fruit(VolumeModelBuilder m, float r, VolumePaint skin, int grid)
         {
             m.Ball(r, r, r, skin, (x, y, z) =>
             {
                 float flat = MathF.Sqrt((x * x) + (z * z));
                 float dimple = y > 0f ? 0.26f * Smooth(0.5f, 0f, flat) : 0.12f * Smooth(0.4f, 0f, flat);
                 return 0.98f - dimple - (y < 0f ? 0.05f * -y : 0f);
-            }, 4);
+            }, grid);
             m.Tube(new[] { 0f, r * 0.62f, 0f, r * 0.05f, r * 0.9f, 0f, r * 0.16f, r * 1.12f, 0f }, r * 0.05f, r * 0.08f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), -1f, 5, 1, LoftEnd.None, LoftEnd.Flat);
         }
 
@@ -680,17 +704,17 @@ namespace Bloomlings.Playtest.Design
                 px.Light(-0.22f * Smooth(0.25f, 0f, f));
             });
 
-            // The bird's head: a blue cap, a white face, two bright eyes.
+            // The bird's head, lying on its back as it is built (its front up, its cap toward +z): a blue cap, a white face, two bright eyes.
             s.Ball(HouseBird, (ref Texel px) =>
             {
                 px.Set(C.ButtonBlue.Mix(C.StateLink2, 0.3f));
                 px.A = 1f;
                 px.Light(0.1f * Noise.Fbm(px.Dx * 12f, px.Dy * 5f, px.Dz * 12f, 4, 2));
-                float face = -px.Dz - 0.45f - (0.9f * Math.Max(0f, px.Dy - 0.12f)) + (0.16f * MathF.Abs(px.Dx));
+                float up = px.Dz, face = px.Dy - 0.3f - (1.25f * Math.Max(0f, up - 0.12f)) + (0.3f * MathF.Abs(px.Dx)) + (0.3f * Math.Max(0f, -up));
                 px.Mix(C.CreamTop.Mix(C.MedalGold, 0.16f), Smooth(-0.03f, 0.05f, face));
-                float ex = MathF.Abs(px.Dx) - 0.44f, ey = px.Dy - 0.16f, eye = px.Dz < 0f ? MathF.Sqrt((ex * ex) + (ey * ey)) : 1f;
+                float ex = MathF.Abs(px.Dx) - 0.46f, ey = up - 0.14f, eye = px.Dy > 0f ? MathF.Sqrt((ex * ex) + (ey * ey)) : 1f;
                 px.Mix(C.InkBrown, Smooth(0.17f, 0.13f, eye));
-                px.Mix(Rgba.White, Smooth(0.07f, 0.04f, MathF.Sqrt(Sq(ex + (px.Dx < 0f ? -0.05f : 0.05f)) + Sq(ey - 0.05f))) * (px.Dz < 0f ? 1f : 0f));
+                px.Mix(Rgba.White, Smooth(0.07f, 0.04f, MathF.Sqrt(Sq(ex + (px.Dx < 0f ? -0.05f : 0.05f)) + Sq(ey - 0.05f))) * (px.Dy > 0f ? 1f : 0f));
             });
         });
 
@@ -718,13 +742,13 @@ namespace Bloomlings.Playtest.Design
 
             // Bare wood under a red roof; mint walls; a cream house under a blue one.
             bool bare = look == 0;
-            Rgba wall = look switch { 1 => C.StateLink.Mix(C.StoneMoss, 0.12f).Mix(Rgba.White, 0.5f), 2 => C.LotusTip.Mix(C.LotusFill, 0.14f).Mix(C.WoodMid, 0.12f), _ => Rgba.White };
+            Rgba wall = look switch { 1 => C.StateLink.Mix(Rgba.White, 0.4f), 2 => C.LotusTip.Mix(C.LotusFill, 0.14f).Mix(C.WoodMid, 0.12f), _ => Rgba.White };
             Rgba tiles = look switch { 1 => C.ButtonOrange.Mix(C.BadgeHard, 0.5f), 2 => C.ButtonBlue.Mix(C.MinigameStoneCool, 0.35f), _ => C.BadgeHard.Mix(C.WoodDark, 0.18f) };
             VolumePaint front = VolumePaint.Of(VolumeFamily.Wood, bare ? (cracked ? HouseBroken : HouseFront) : cracked ? HousePaleBroken : HousePale).With(wall), back = VolumePaint.Of(VolumeFamily.Wood, bare ? HouseFront : HousePale).With(wall);
             VolumePaint board = VolumePaint.Of(VolumeFamily.Wood, bare ? HouseBoard : HousePaleBoard).With(wall), ends = bare ? VolumePaint.Of(VolumeFamily.Wood, HouseEnds) : new VolumePaint(VolumeFamily.Wood, wall.Mix(C.CreamTop, 0.2f));
             float peak = (h / 2f) - 0.12f;
             float[] gable = { -wide, bottom, wide, bottom, wide, eaves + 0.02f, 0f, peak, -wide, eaves + 0.02f };
-            m.Push().At(0f, 0f, -deep + (T / 2f)).Panel(gable, T, 0.008f, front, ends, 0f, HoleY, Hole);
+            m.Push().At(0f, 0f, -deep + (T / 2f)).Panel(gable, T, 0.008f, front, ends, 0f, HoleY);
             m.Pop();
             m.Push().At(0f, 0f, deep - (T / 2f)).Panel(gable, T, 0.008f, back, ends, 0f, HoleY);
             m.Pop();
@@ -737,20 +761,21 @@ namespace Bloomlings.Playtest.Design
             m.Push().At(0f, bottom + 0.03f, 0f).Slat((2f * wide) - (2f * T), 0.05f, (2f * deep) - (2f * T), 0.006f, board, ends, 9, 0.6f);
             m.Pop();
 
-            // The dark room behind the hole, its ring, the perch, and the bird looking out while its house is whole.
-            m.Push().At(0f, HoleY, -deep + T + 0.03f).Turn(1f, 0f, 0f, -Pi / 2f).Disc(Hole + 0.05f, 0f, new VolumePaint(VolumeFamily.Matte, Dark), segments: 16);
-            m.Pop();
-            m.Push().At(0f, HoleY, -deep - 0.002f).Turn(1f, 0f, 0f, -Pi / 2f);
-            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Wood, look == 0 ? C.WoodLight : Rgba.White.Mix(C.CreamTop, 0.4f))).To(Hole + 0.034f, 0f).Curve(Hole + 0.03f, 0.026f, Hole + 0.012f, 0.026f, 2).Curve(Hole - 0.004f, 0.024f, Hole - 0.004f, 0f, 2), 24);
-            m.Pop();
-            m.Tube(new[] { 0f, HoleY - 0.235f, -deep + 0.01f, 0f, HoleY - 0.23f, -deep - 0.13f }, 0.02f, 0.022f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), -1f, 8);
+            // The dark of its hole, a ring round it, the perch, and the bird looking out while its house is whole: each before the
+            // other from the wall out, so every turn knows which is in front.
+            m.Push().At(0f, HoleY, -deep - 0.004f).Turn(1f, 0f, 0f, -Pi / 2f);
+            m.Disc(Hole + 0.004f, 0f, new VolumePaint(VolumeFamily.Matte, Dark), segments: 20);
+            m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Wood, bare ? C.WoodLight : C.CreamTop.Mix(C.MedalGold, 0.08f))).To(Hole + 0.034f, 0f).Curve(Hole + 0.034f, 0.034f, Hole + 0.012f, 0.034f, 2).Curve(Hole - 0.004f, 0.034f, Hole - 0.004f, 0.002f, 2), 24);
             if (!cracked)
             {
-                m.Push().At(0f, HoleY - 0.015f, -deep + 0.015f);
-                m.Ball(0.105f, 0.105f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, HouseBird), null, 4);
-                m.Tube(new[] { 0f, -0.004f, -0.088f, 0f, -0.014f, -0.15f }, 0.026f, 0.004f, new VolumePaint(VolumeFamily.Satin, C.ButtonOrange), -1f, 7, 1, LoftEnd.None, LoftEnd.Flat);
+                m.Push().At(0f, 0.005f, -0.012f).Floor(0f);
+                m.Ball(0.1f, 0.088f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, HouseBird), null, 5);
+                m.NoFloor().Tube(new[] { 0f, 0.08f, -0.012f, 0f, 0.145f, -0.026f }, 0.026f, 0.004f, new VolumePaint(VolumeFamily.Satin, C.ButtonOrange), -1f, 7, 1, LoftEnd.None, LoftEnd.Flat);
                 m.Pop();
             }
+
+            m.Pop();
+            m.Tube(new[] { 0f, HoleY - 0.235f, -deep + 0.01f, 0f, HoleY - 0.23f, -deep - 0.13f }, 0.02f, 0.022f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), -1f, 8);
 
             // The roof: two slabs of shingles meeting at a ridge.
             float run = w / 2f, slope = MathF.Atan2(roof, run), length = MathF.Sqrt((run * run) + (roof * roof));
@@ -995,13 +1020,13 @@ namespace Bloomlings.Playtest.Design
         {
             m.Sheet(YarnSheet);
             Rgba dye = look switch { 1 => C.BadgeSuperHard.Mix(Rgba.White, 0.38f), 2 => C.StateLink.Mix(C.StateLink2, 0.3f).Lighten(0.12f), 3 => C.ButtonOrange.Lighten(0.12f), _ => C.LotusFill.Lighten(0.08f) };
-            const float Cord = 0.021f;
-            float core = r - (Cord * 1.05f);
+            const float Cord = 0.02f;
+            float core = r - Cord - 0.016f;
             m.Ball(core, core, core, VolumePaint.Of(VolumeFamily.Wool, YarnBall).With(dye), null, 7);
             VolumePaint cord = VolumePaint.Of(VolumeFamily.Wool, YarnCord).With(dye);
 
-            // The last turns of the yarn standing off it: side by side in threes, then its end.
-            (float X, float Y, float Z, float Off)[] turns = { (0.25f, 1f, 0.3f, -0.05f), (0.25f, 1f, 0.3f, 0.055f), (1f, 0.35f, -0.3f, 0.02f), (1f, 0.35f, -0.3f, 0.125f), (-0.55f, 0.6f, 0.8f, 0.06f) };
+            // The last turns of the yarn standing off it: side by side in pairs, one pair over the other, then its end.
+            (float X, float Y, float Z, float Off)[] turns = { (0.25f, 1f, 0.3f, -0.05f), (0.25f, 1f, 0.3f, 0.055f), (1f, 0.35f, -0.3f, 0.02f), (1f, 0.35f, -0.3f, 0.125f) };
             const int Around = 18;
             for (int i = 0; i < turns.Length; i++)
             {
@@ -1011,7 +1036,7 @@ namespace Bloomlings.Playtest.Design
                 float ux = -ay, uy = ax, uz = 0f, ul = MathF.Sqrt((ux * ux) + (uy * uy));
                 (ux, uy) = (ux / ul, uy / ul);
                 float vx = (ay * uz) - (az * uy), vy = (az * ux) - (ax * uz), vz = (ax * uy) - (ay * ux);
-                float ring = MathF.Sqrt((core * core) - (off * off));
+                float over = core + (0.016f * (i / 2)), ring = MathF.Sqrt((over * over) - (off * off));
                 var p = new float[(Around + 1) * 3];
                 for (int k = 0; k <= Around; k++)
                 {
@@ -1022,7 +1047,7 @@ namespace Bloomlings.Playtest.Design
                 m.Tube(p, Cord, Cord, cord, -1f, 6, 1, LoftEnd.None, LoftEnd.None);
             }
 
-            m.Tube(new[] { 0.16f, -0.24f, -0.14f, 0.24f, -0.27f, -0.2f, 0.33f, -0.305f, -0.16f, 0.36f, -0.305f, -0.05f, 0.31f, -0.305f, 0.03f }, Cord, Cord * 0.9f, cord, -1f, 6, 3, LoftEnd.None, LoftEnd.Round);
+            m.Tube(new[] { 0.15f, -0.23f, -0.14f, 0.21f, -0.275f, -0.19f, 0.29f, -0.305f, -0.16f, 0.315f, -0.305f, -0.06f, 0.265f, -0.305f, 0.01f }, Cord, Cord * 0.9f, cord, -1f, 6, 3, LoftEnd.None, LoftEnd.Round);
         }
 
         // ================= A rubber boot =================
@@ -1134,13 +1159,13 @@ namespace Bloomlings.Playtest.Design
             rings.Add(BootRing(Top, b + 0.01f, f - 0.01f, wide - 0.01f, 2f, 0f, Count));
             rings.Add(BootRing(Top, b + Wall - 0.01f, f - Wall + 0.01f, wide - Wall + 0.01f, 2f, 0f, Count));
             rings.Add(BootRing(Top - 0.014f, b + Wall, f - Wall, wide - Wall, 2f, 0f, Count));
-            m.Skin(rings, rubber);
+            m.Skin(rings, rubber, cut: 8);
             m.Skin(new[] { BootRing(Top - 0.014f, b + Wall, f - Wall, wide - Wall, 2f, 0f, Count), BootRing(0.2f, b + Wall + 0.012f, f - Wall - 0.006f, wide - Wall - 0.006f, 2f, 0f, Count) }, VolumePaint.Of(VolumeFamily.Matte, BootLining), true);
             float cx = (b + f) / 2f;
             var dark = new float[Count * 3];
             for (int i = 0; i < Count; i++)
             {
-                (dark[i * 3], dark[(i * 3) + 1], dark[(i * 3) + 2]) = (cx, 0.2f, 0f);
+                (dark[i * 3], dark[(i * 3) + 1], dark[(i * 3) + 2]) = (cx, 0.188f, 0f);
             }
 
             m.Skin(new[] { BootRing(0.2f, b + Wall + 0.012f, f - Wall - 0.006f, wide - Wall - 0.006f, 2f, 0f, Count), dark }, new VolumePaint(VolumeFamily.Matte, Dark), true);
@@ -1173,7 +1198,7 @@ namespace Bloomlings.Playtest.Design
 
         // ================= Hewn stone: the slab and the post =================
 
-        private static readonly Rgba Sand = C.StoneFace.Mix(C.MedalGold, 0.1f).Mix(C.CreamTop, 0.16f);
+        private static readonly Rgba Sand = C.StoneFace.Mix(C.MedalGold, 0.16f).Mix(C.CreamTop, 0.24f);
         private static readonly Rgba Moss = C.StoneMoss.Mix(C.WoodGrain, 0.2f).Mix(C.Foliage, 0.28f);
         private static readonly SheetLayout HewnL = new SheetLayout(1024);
         private static readonly VolumeRegion HewnTop = HewnL.Take(1000, 165), HewnFront = HewnL.Take(1000, 100), HewnPlain = HewnL.Take(1000, 100), HewnFoot = HewnL.Take(500, 165);
@@ -1227,7 +1252,12 @@ namespace Bloomlings.Playtest.Design
                 float mark = Smooth(-0.15f, 0.3f, Noise.Value(px.X * 9f, MathF.Floor(k) * 3.3f, 4f, seed + 3));
                 px.Light(within * mark * ((-0.17f * Smooth(0.5f, 0.1f, f)) + (0.13f * Smooth(0.55f, 0.95f, f))));
                 px.Light(-0.2f * Smooth(0.045f, 0.054f, edge) * Smooth(0.066f, 0.056f, edge));
-                px.Light(-0.13f * Smooth(0.55f, 1f, px.T));
+                px.Light(-0.09f * Smooth(0.7f, 1f, px.T));
+
+                // Honey in its shade, not mauve.
+                px.R = Math.Min(1f, px.R * 1.04f);
+                px.G = Math.Min(1f, px.G * 1.018f);
+                px.B *= 0.93f;
             });
         }
 
@@ -1413,7 +1443,7 @@ namespace Bloomlings.Playtest.Design
                     // Each face its own tone, its edges worn pale with a dark hair beside them, chips along them.
                     px.Light(0.13f * (Rand(shape.Seed, 200 + plane) - 0.5f));
                     float sharp = which == 2 ? 0.3f : 1f, wear = Smooth(-0.25f, 0.45f, Noise.Fbm(px.Dx * 5f, px.Dy * 5f, px.Dz * 5f, shape.Seed + 21, 3));
-                    px.Light(sharp * 0.3f * wear * Smooth(0.034f, 0.004f, edge + rough));
+                    px.Light(sharp * 0.22f * wear * Smooth(0.034f, 0.004f, edge + rough));
                     px.Light(-sharp * 0.1f * Smooth(0.1f, 0.05f, edge + rough) * Smooth(0.02f, 0.05f, edge + rough));
 
                     // Broken away along its layers: short steps, each lit on its upper lip.
@@ -1473,7 +1503,7 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly SheetLayout BrickL = new SheetLayout(512);
         private static readonly VolumeRegion[] BrickLong = Take(BrickL, 3, 176, 64), BrickEnd = Take(BrickL, 2, 88, 64);
-        private static readonly VolumeRegion BrickTop = BrickL.Take(176, 88), BrickStamp = BrickL.Take(176, 88), BrickCore = BrickL.Take(64, 64);
+        private static readonly VolumeRegion BrickTop = BrickL.Take(176, 88), BrickStamp = BrickL.Take(176, 88), BrickCore = BrickL.Take(88, 64), BrickTorn = BrickL.Take(176, 64), BrickTornTop = BrickL.Take(176, 88);
 
         private static readonly VolumeSheet BrickSheet = BrickL.Sheet("yard/brick", s =>
         {
@@ -1488,6 +1518,11 @@ namespace Bloomlings.Playtest.Design
             s.Brick(BrickTop, red, 7, 1.3f);
             s.Brick(BrickStamp, red, 9, 0.8f);
 
+            s.Brick(BrickTorn, red, 3);
+            s.Brick(BrickTornTop, red, 7, 1.3f);
+            Split(s, BrickTorn, red, 5);
+            Split(s, BrickTornTop, red, 9);
+
             // Three holes right through it.
             for (int i = -1; i <= 1; i++)
             {
@@ -1497,6 +1532,22 @@ namespace Bloomlings.Playtest.Design
 
             s.Brick(BrickCore, SlingshotPhysicsMatcaps.Tone(red, 1.02f, 0f, 2f), 21, 0f);
         });
+
+        /// <summary>A brick broken across its middle: a jagged dark gap, its lips chipped to the pale red inside, a hair of a crack running off.</summary>
+        private static void Split(SheetPainter s, VolumeRegion r, Rgba red, int seed)
+        {
+            Rgba inside = SlingshotPhysicsMatcaps.Tone(red, 1.3f, -0.16f, 8f);
+            s.Crack(r, 0.52f, 0.45f, 0.86f, 0.1f + (0.07f * (seed % 3)), seed + 3, 0.02f, 1);
+            s.Each(r, (ref Texel px) =>
+            {
+                float zig = (px.Y * 9f) + (seed * 0.37f), k = MathF.Floor(zig), a = Rand(seed, (int)k + 50) - 0.5f, b = Rand(seed, (int)k + 51) - 0.5f;
+                float bend = 0.13f * (a + ((b - a) * (zig - k))), off = MathF.Abs(px.X - bend) + (0.008f * Noise.Fbm(px.X * 30f, px.Y * 30f, 1f, seed, 2));
+                float lip = 0.05f + (0.05f * Noise.Fbm(px.X * 9f, px.Y * 9f, 2f, seed + 1, 2));
+                px.Mix(inside, 0.8f * Smooth(lip, lip * 0.75f, off));
+                px.Light(0.14f * Smooth(lip, lip * 0.9f, off) * Smooth(lip * 0.7f, lip * 0.85f, off));
+                px.Mix(Dark.Darken(0.2f), Smooth(0.027f, 0.019f, off));
+            });
+        }
 
         private static void Brick(VolumeModelBuilder m, float w, float h, float d, int look, bool cracked)
         {
@@ -1512,15 +1563,15 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            // Cracked right through, the halves a finger apart, a corner gone.
-            float at = -0.03f, half = w / 2f, low = -h / 2f, high = h / 2f;
-            float[] left = { -half, low, at - 0.05f, low, at + 0.02f, low + 0.09f, at - 0.045f, low + 0.17f, at + 0.03f, low + 0.25f, at - 0.02f, high, -half, high };
-            float[] right = { half - 0.13f, high, at + 0.035f, high, at + 0.085f, low + 0.245f, at + 0.01f, low + 0.165f, at + 0.075f, low + 0.085f, at + 0.005f, low, half, low, half, high - 0.12f, half - 0.06f, high - 0.09f };
-            VolumeRegion face = BrickLong[look % 3];
-            m.Panel(left, d, 0.014f, P(face.Part(0f, 0f, 0.5f, 1f)), P(BrickCore), -0.25f, 0f);
-            m.Panel(right, d, 0.014f, P(face.Part(0.45f, 0f, 1f, 1f)), P(BrickCore), 0.24f, -0.02f);
-            m.Push().At(at + 0.02f, -0.02f, 0f).Slat(0.1f, h - 0.07f, d - 0.05f, 0.01f, new VolumePaint(VolumeFamily.Clay, Dark), new VolumePaint(VolumeFamily.Clay, Dark), 1, 1f);
-            m.Pop();
+            // Broken in two, the halves slipped a little from each other.
+            foreach (float side in new[] { -1f, 1f })
+            {
+                float s0 = side < 0f ? 0f : 0.5f, s1 = s0 + 0.5f;
+                VolumePaint end = P(BrickEnd[look & 1]), inner = P(BrickCore), torn = P(BrickTornTop.Part(s0, 0f, s1, 1f));
+                m.Push().At(side * w / 4f, side < 0f ? 0f : -0.002f, side * 0.004f).Turn(0f, 0f, 1f, side * 0.022f).Turn(0f, 1f, 0f, side * 0.025f);
+                m.Box((w / 2f) - 0.012f, h - 0.014f, d - 0.02f, 0.024f, new VolumeFaces { Front = P(BrickTorn.Part(s0, 0f, s1, 1f)), Back = P(BrickTorn.Part(1f - s1, 0f, 1f - s0, 1f)), Left = side < 0f ? end : inner, Right = side < 0f ? inner : end, Top = torn, Bottom = torn }, 0.24f, 0.016f, 3 + look + (int)side);
+                m.Pop();
+            }
         }
 
         // ================= The acorn =================
