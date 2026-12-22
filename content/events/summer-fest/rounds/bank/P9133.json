@@ -26,6 +26,8 @@
   "Normal|latch|regular": {
    "offset": -0.11
   },
-  "Normal|latch+links|regular": {}
+  "Normal|latch+links|regular": {
+   "trap": true
+  }
  }
 }

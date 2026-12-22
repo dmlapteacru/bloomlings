@@ -2474,10 +2474,10 @@
  ],
  "tune": {
   "Normal|shutters+cells|regular": {
-   "t": 0.86,
+   "t": 1,
    "cols": 3,
-   "offset": 2.39,
-   "quick": 0.575,
+   "offset": 2.41,
+   "quick": 0.65,
    "at": "2026-12-22"
   }
  },

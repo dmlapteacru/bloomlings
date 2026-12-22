@@ -1,0 +1,42 @@
+{
+ "format": "round-picture.v1",
+ "id": "P0006",
+ "version": 6,
+ "title": "Кроссовок",
+ "family": "Одежда и аксессуары",
+ "subject": "кроссовок",
+ "source": "оригинальный",
+ "w": 38,
+ "h": 23,
+ "rows": [
+  "......................................",
+  "..............NNNNNN..................",
+  ".............NNSSSSNN.................",
+  "..NNNNNNNNNNNNBSSSSSN.................",
+  "..NNNNNNNNNNNBSSSSWWSN................",
+  "..NNNNNNNNNNNBSSSWWSSSN...............",
+  "..NNNNNNNNNNNNSSWWSSSSWN..............",
+  "..NBNNNNNNNNBBBWWSSSSWWWN.............",
+  "..NBBBBBBBBBBBBBBSSSWWSSSN............",
+  "..NRRRRRBBBBBYYYYBWWWSSSSWWN..........",
+  "..NRRRRRBBBBYYYYBBWWBSSSWWWNN.........",
+  "..NRRRRRBBBYYYYBBBBBBBSWWWSSNNN.......",
+  "..NRRRRRBBYYYYYYYBBBBBWWSSSSSNWNNN....",
+  "..NRRRRRBYYYYYYYBBBBBBBBBBSSNWWWWWN...",
+  ".NRRRRRRBBBBYYYBBBBBBBBBBBBBNWWWWWWN..",
+  ".NRRRRRRBBBBYYBBBBBBBBBBBBBNWWWWWWWNN.",
+  ".NRRRRRRBNNYYNNNNNNNNNNNNNNNWWWWWWWWN.",
+  ".NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.",
+  "NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
+  "NRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRN",
+  "NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
+  ".NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.",
+  "......................................"
+ ],
+ "approval": {
+  "status": "approved",
+  "by": "owner",
+  "decidedAt": "2026-10-26"
+ },
+ "rights": "own"
+}
