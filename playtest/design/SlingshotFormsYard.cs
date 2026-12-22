@@ -748,6 +748,19 @@ namespace Bloomlings.Playtest.Design
             VolumePaint front = VolumePaint.Of(VolumeFamily.Wood, cracked ? HouseBroken : HouseFront).With(wall), back = VolumePaint.Of(VolumeFamily.Wood, HouseFront).With(wall);
             VolumePaint board = VolumePaint.Of(VolumeFamily.Wood, HouseBoard).With(wall), ends = new VolumePaint(VolumeFamily.Wood, wall.Mix(C.CreamTop, 0.2f));
             float peak = (h / 2f) - 0.12f;
+            const float Plinth = 0.1f;
+
+            // Its walls stand on a plinth, which takes the shade of what it stands on (a wall's few corners would draw it all the way up).
+            var plinth = new VolumePaint(VolumeFamily.Wood, look == 0 ? C.WoodGrain.Mix(C.ButtonOrange, 0.4f) : C.CreamTop);
+            foreach (float z in new[] { -1f, 1f })
+            {
+                m.Push().At(0f, bottom + (Plinth / 2f), z * (deep - (T / 2f))).Slat((2f * wide) + 0.04f, Plinth, T + 0.02f, 0.01f, plinth, plinth, 5, 0.4f);
+                m.Pop();
+                m.Push().At(z * (wide - (T / 2f) + 0.01f), bottom + (Plinth / 2f), 0f).Slat(T + 0.02f, Plinth, (2f * deep) - (2f * T) - 0.022f, 0.01f, plinth, plinth, 6, 0.4f);
+                m.Pop();
+            }
+
+            bottom += Plinth;
             float[] gable = { -wide, bottom, wide, bottom, wide, eaves + 0.02f, 0f, peak, -wide, eaves + 0.02f };
             m.Push().At(0f, 0f, -deep + (T / 2f)).Panel(gable, T, 0.008f, front, ends, 0f, HoleY);
             m.Pop();
@@ -755,11 +768,11 @@ namespace Bloomlings.Playtest.Design
             m.Pop();
             foreach (float side in new[] { -1f, 1f })
             {
-                m.Push().At(side * (wide - (T / 2f)), (bottom + eaves) / 2f, 0f).Slat(T, eaves - bottom, (2f * deep) - (2f * T) - 0.002f, 0.008f, board, ends, side < 0f ? 3 : 4, 0.6f);
+                m.Push().At(side * (wide - (T / 2f)), (bottom + eaves) / 2f, 0f).Slat(T, eaves - bottom, (2f * deep) - (2f * T) - 0.002f, 0.008f, board, ends, side < 0f ? 3 : 4, 0.4f);
                 m.Pop();
             }
 
-            m.Push().At(0f, bottom + 0.03f, 0f).Slat((2f * wide) - (2f * T), 0.05f, (2f * deep) - (2f * T), 0.006f, board, ends, 9, 0.6f);
+            m.Push().At(0f, bottom - Plinth + 0.03f, 0f).Slat((2f * wide) - (2f * T) - 0.022f, 0.05f, (2f * deep) - (2f * T) - 0.022f, 0.006f, board, ends, 9, 0.6f);
             m.Pop();
 
             // The dark of its hole, a ring round it, the perch, and the bird looking out while its house is whole: each before the
@@ -1063,10 +1076,10 @@ namespace Bloomlings.Playtest.Design
         // White wool, dyed by its look.
         private static readonly VolumeSheet YarnSheet = YarnL.Sheet("yard/yarn", s =>
         {
-            s.Wool(YarnBall, Rgba.White, 12, 13, 13f);
-            s.Rope(YarnCord, Rgba.White, 3, 17f);
-            s.Ball(YarnBall, (ref Texel px) => px.Light(0.2f));
-            s.Each(YarnCord, (ref Texel px) => px.Light(0.36f));
+            s.Wool(YarnBall, Rgba.White, 12, 13, 9f);
+            s.Rope(YarnCord, Rgba.White, 3, 13f);
+            s.Ball(YarnBall, (ref Texel px) => px.Light(0.4f));
+            s.Each(YarnCord, (ref Texel px) => px.Light(0.5f));
         });
 
         private static void Yarn(VolumeModelBuilder m, float r, int look)
@@ -1504,7 +1517,7 @@ namespace Bloomlings.Playtest.Design
             const float Foot = 0.24f, Head = 0.2f, In = 0.035f;
             int seed = 3 + look;
             VolumePaint low = P(PostBlock[0]), high = P(PostBlock[1]), shaft = P(PostSide[look == 0 ? 0 : 1]), side = P(PostSide[1]), flat = new VolumePaint(VolumeFamily.Stone, Sand);
-            m.Push().At(0f, (-h / 2f) + (Foot / 2f), 0f).Box(w, Foot, d, 0.035f, VolumeFaces.Of(low, flat, flat), 0.4f, 0.02f, seed);
+            m.Push().At(0f, (-h / 2f) + (Foot / 2f), 0f).Box(w, Foot, d, 0.035f, VolumeFaces.Of(low, flat, P(VolumeModelBuilder.Cut(HewnFoot, w, d, seed))), 0.4f, 0.02f, seed);
             m.Pop();
             m.Push().At(0f, (Foot - Head) / 2f, 0f).Box(w - (2f * In), h - Foot - Head, d - (2f * In), 0.03f, new VolumeFaces { Front = shaft, Back = shaft, Left = side, Right = side, Top = flat, Bottom = flat }, 0.24f, 0.018f, seed + 1);
             m.Pop();
