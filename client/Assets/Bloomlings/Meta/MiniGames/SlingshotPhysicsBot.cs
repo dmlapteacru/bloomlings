@@ -51,8 +51,9 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// The physics slingshot's bots, for its balance (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4–4.6), all
     /// aiming at points of the view plane (<see cref="PhysicsView"/>) as a player's finger does: a simple one that strikes the
     /// item holding the most up (high on its face, so it goes over backwards), a casual one that strikes any item it sees with a
-    /// shaky aim (a new player), and a greedy one that tries points on every item on a replay of the stage and takes the strike
-    /// that leaves the fewest on the table (a good player). Every item counts: the goal is an empty table. All deterministic for a seed.
+    /// shaky aim (a new player), a good one that takes the best of a few such shots, and a greedy one that tries points on every
+    /// item on a replay of the stage and takes the strike that leaves the fewest on the table (perfect play). Every item
+    /// counts: the goal is an empty table. All deterministic for a seed.
     /// </summary>
     public static class SlingshotPhysicsBot
     {
@@ -157,6 +158,34 @@ namespace Bloomlings.Client.Meta.MiniGames
             float dv = (float)((random.NextDouble() * 2.0) - 1.0) * Shake * (top - bottom);
             return (u + du, v + dv);
         }
+
+        /// <summary>
+        /// A good player: of <see cref="Ideas"/> shots a new player would take, the one that leaves the fewest items, tried on a
+        /// replay of the stage's shots so far (no perfect aim, no perfect plan: the greedy bot's).
+        /// </summary>
+        public static (float U, float V) Good(SlingshotPhysicsGame game, IReadOnlyList<(float U, float V)> history, Random random)
+        {
+            (float U, float V) best = default;
+            int fewest = int.MaxValue;
+            for (int i = 0; i < Ideas; i++)
+            {
+                (float u, float v) = Casual(game, random);
+                using SlingshotPhysicsGame copy = Replay(game.Stages, game.Stage, history);
+                copy.AddAcorns(1);
+                copy.FireAt(u, v);
+                copy.RunShot();
+                if (copy.Items.Count < fewest)
+                {
+                    best = (u, v);
+                    fewest = copy.Items.Count;
+                }
+            }
+
+            return best;
+        }
+
+        /// <summary>The shots a good player (<see cref="Good"/>) weighs before each.</summary>
+        public const int Ideas = 4;
 
         /// <summary>
         /// The greedy bot: every item's middle, its top and its foot, and its sides, tried on a replay of the stage's shots so

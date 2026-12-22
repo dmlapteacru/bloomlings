@@ -339,9 +339,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             // The masses that come of it (density x the volume of its solids), as in life but squeezed so that light things carry
             // heavy ones and heavy ones light in one stack (about 12 to 1 from the boulder to a pebble):
             //   pebble 0.10, plate 0.13, plank 0.14 a cell of its length, apple, ball and yarn 0.15, small jar 0.16, cup 0.17,
-            //   can 0.20, vase 0.26, brick 0.27, cobble 0.28, bottle 0.29, watering can 0.32, boot 0.35, pot 0.49, jar 0.55,
-            //   big stone and birdhouse 0.67, honey pot 0.94, crate 1.10, slab 1.25 a cell of its length, keg 1.26, post 1.29,
-            //   large jar 1.31, boulder 1.33. (A slab over a cell long is the one heavier thing: a lintel, not a shelf.)
+            //   can 0.20, vase 0.26, brick 0.27, cobble 0.28, bottle 0.29, watering can 0.32, boot 0.35, keg (an empty one, for the
+            //   show) and pot 0.49, jar 0.55, big stone, birdhouse and honey pot 0.67, crate 0.75, slab 1.25 a cell of its length,
+            //   post 1.29, large jar 1.31, boulder 1.33. (A slab over a cell long is the one heavier thing: a lintel, not a shelf.)
+            // The keg, the crate and the honey pot weighed 1.26, 1.10 and 0.94 until the packed tables (2026-12-22): one such
+            // thing was then a shot of its own, two rows of them never went over together.
             new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.78f, 0.08f, 1.2f, 0.4f, 0.05f, rolling: 0.12f),
             new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.38f, 1.14f, 0.17f, 1.95f, 0.4f, 0.05f, rolling: 0.12f, wall: 0.045f, fill: 0.45f, level: 0.45f),
             new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.44f, 0.36f, 1f, 0.45f, 0.05f, rolling: 0.12f, wall: 0.06f, fill: 0.25f, level: 0.8f),
@@ -349,11 +351,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             new PhysicsItemSpec(PhysicsItemKind.Vase, 'v', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Tippy, 0.46f, 0.86f, 0.26f, 1.5f, 0.45f, 0.05f, rolling: 0.12f, wall: 0.06f, fill: 0.3f, level: 0.4f),
             new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1.5f, 0.55f, 0.12f, rolling: 0.12f),
             new PhysicsItemSpec(PhysicsItemKind.Pot, 'c', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.74f, 0.72f, 0.46f, 1.15f, 0.75f, 0.02f, rolling: 0.12f, wall: 0.08f, fill: 0.45f, level: 0.9f),
-            new PhysicsItemSpec(PhysicsItemKind.HoneyPot, 'h', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Stable, 0.72f, 0.72f, 0f, 1.95f, 0.65f, 0.03f, rolling: 0.12f, wall: 0.08f, fill: 0.7f, level: 0.9f),
-            new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.76f, 0f, 1.1f, 0.7f, 0.08f, wall: 0.08f, fill: 0.4f, level: 0.85f),
+            new PhysicsItemSpec(PhysicsItemKind.HoneyPot, 'h', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Stable, 0.72f, 0.72f, 0f, 1.4f, 0.65f, 0.03f, rolling: 0.12f, wall: 0.08f, fill: 0.7f, level: 0.9f),
+            new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.76f, 0f, 0.75f, 0.7f, 0.08f, wall: 0.08f, fill: 0.4f, level: 0.85f),
             new PhysicsItemSpec(PhysicsItemKind.Plank, '=', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Beam, 1f, 0.18f, 0f, 0.9f, 0.7f, 0.08f),
             new PhysicsItemSpec(PhysicsItemKind.Birdhouse, 'n', PhysicsMaterial.Wood, PhysicsShape.House, PhysicsFall.Tippy, 0.82f, 0.9f, 0.64f, 1.1f, 0.7f, 0.08f, wall: 0.08f),
-            new PhysicsItemSpec(PhysicsItemKind.Keg, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 2.6f, 0.7f, 0.05f, rolling: 0.12f, wall: 0.08f, fill: 0.8f, level: 0.95f),
+            new PhysicsItemSpec(PhysicsItemKind.Keg, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 1f, 0.7f, 0.05f, rolling: 0.12f, wall: 0.08f, fill: 0.8f, level: 0.95f),
             new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Chamfer, PhysicsFall.Bouncer, 0.44f, 0.58f, 0.05f, 1.36f, 0.4f, 0.25f, rolling: 0.12f, wall: 0.03f, fill: 0.35f, level: 1f),
             new PhysicsItemSpec(PhysicsItemKind.WateringCan, 'l', PhysicsMaterial.Tin, PhysicsShape.Spout, PhysicsFall.Tippy, 0.96f, 0.7f, 0.58f, 1.75f, 0.45f, 0.15f, rolling: 0.12f, wall: 0.04f, fill: 0.25f, level: 0.35f),
             new PhysicsItemSpec(PhysicsItemKind.Ball, 'm', PhysicsMaterial.Rubber, PhysicsShape.Circle, PhysicsFall.Bouncer, 0.48f, 0.48f, 0f, 1.2f, 0.9f, 0.55f, rolling: 0.1f, wall: 0.06f),
@@ -674,167 +676,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The place of the <paramref name="i"/>th of <paramref name="count"/> in a row round its middle, in pitches.</summary>
         private static float Off(int i, int count) => i - ((count - 1) / 2f);
 
-        private static PhysicsPiece P(PhysicsItemKind kind, float x, float z = 0f, PhysicsPose pose = PhysicsPose.Upright, float span = 0f) =>
-            new PhysicsPiece(kind, x, z, pose, span);
+        private static PhysicsPiece P(PhysicsItemKind kind, float x, float z, PhysicsPose pose, float span = 0f) => new PhysicsPiece(kind, x, z, pose, span);
 
-        /// <summary>A jar or a stone of a size (its width: <see cref="PhysicsVolumes.SmallJar"/>, <see cref="PhysicsVolumes.Pebble"/>).</summary>
-        private static PhysicsPiece S(PhysicsItemKind kind, float size, float x, float z = 0f, PhysicsPose pose = PhysicsPose.Upright) =>
-            new PhysicsPiece(kind, x, z, pose, size);
-
-        /// <summary>The pieces of a stage in order (each drops onto those before it), from runs of pieces.</summary>
-        private static PhysicsPiece[] Pieces(params IEnumerable<PhysicsPiece>[] parts)
-        {
-            var list = new List<PhysicsPiece>();
-            foreach (IEnumerable<PhysicsPiece> part in parts)
-            {
-                list.AddRange(part);
-            }
-
-            return list.ToArray();
-        }
-
-        /// <summary>A row of <paramref name="count"/> things round <paramref name="x"/>, <paramref name="pitch"/> apart.</summary>
-        private static IEnumerable<PhysicsPiece> Row(PhysicsItemKind kind, float x, float z, int count, float pitch, PhysicsPose pose = PhysicsPose.Upright, float size = 0f)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                yield return P(kind, x + ((i - ((count - 1) / 2f)) * pitch), z, pose, size);
-            }
-        }
-
-        /// <summary>
-        /// Things side by side round <paramref name="x"/>, each touching the next (their widths as posed): a row packed tight.
-        /// A piece's own z, when it has one, places it (a plate or a watering can a little forward); else <paramref name="z"/>.
-        /// </summary>
-        private static IEnumerable<PhysicsPiece> Touching(float x, float z, params PhysicsPiece[] pieces)
-        {
-            float total = 0f;
-            foreach (PhysicsPiece piece in pieces)
-            {
-                total += PhysicsVolumes.Posed(piece.Kind, piece.Pose, piece.Span).Width;
-            }
-
-            float at = x - (total / 2f);
-            foreach (PhysicsPiece piece in pieces)
-            {
-                float width = PhysicsVolumes.Posed(piece.Kind, piece.Pose, piece.Span).Width;
-                yield return new PhysicsPiece(piece.Kind, at + (width / 2f), piece.Z != 0f ? piece.Z : z, piece.Pose, piece.Span);
-                at += width;
-            }
-        }
-
-        private const PhysicsItemKind Jar = PhysicsItemKind.Jar, Bottle = PhysicsItemKind.Bottle, Cup = PhysicsItemKind.Cup, Plate = PhysicsItemKind.Plate,
-            Vase = PhysicsItemKind.Vase, Apple = PhysicsItemKind.Apple, Pot = PhysicsItemKind.Pot, Honey = PhysicsItemKind.HoneyPot, Crate = PhysicsItemKind.Crate,
-            Plank = PhysicsItemKind.Plank, Birdhouse = PhysicsItemKind.Birdhouse, Keg = PhysicsItemKind.Keg, Can = PhysicsItemKind.Can,
-            WateringCan = PhysicsItemKind.WateringCan, Ball = PhysicsItemKind.Ball, Yarn = PhysicsItemKind.Yarn, Boot = PhysicsItemKind.Boot,
-            Slab = PhysicsItemKind.Slab, Post = PhysicsItemKind.Post, Boulder = PhysicsItemKind.Boulder, Stone = PhysicsItemKind.Stone,
-            Brick = PhysicsItemKind.Brick;
-
-        private const PhysicsPose Upright = PhysicsPose.Upright, LyingX = PhysicsPose.LyingX, LyingZ = PhysicsPose.LyingZ, Turned = PhysicsPose.Turned;
-
-        /// <summary>The jars' and the stones' sizes (<see cref="PhysicsVolumes"/>).</summary>
-        private const float Sm = PhysicsVolumes.SmallJar, L = PhysicsVolumes.LargeJar, Pebble = PhysicsVolumes.Pebble, Cobble = PhysicsVolumes.Cobble, Big = PhysicsVolumes.BigStone;
-
-        /// <summary>The table's middle (x): every stage stands round it (<see cref="PhysicsView.Mid"/>).</summary>
-        private const float Mid = PhysicsView.Mid;
-
-        /// <summary>
-        /// The structure's row (z): toward the table's back, its deepest pieces (a slab, a keg lying end on) ending at its back
-        /// edge, so what a strike or a collapse tips back falls behind the table; and the front row before it.
-        /// </summary>
-        private const float Back = 0.54f, Front = -0.55f;
-
-        /// <summary>
-        /// The six stages (the owner's words of 2026-12-14 and the owner's video: big, dense structures right in the middle of the
-        /// table, 4 to 4.4 cells tall and 5.8 wide, nearly as wide as the table; "round; jars of different sizes, stones, bricks";
-        /// then "every object on the table, so I can try them all", the things stacking "more and more as the levels go on,
-        /// tightly against each other, so they cannot be knocked off with 3 acorns, but don't overdo it: about 10 at most"): a
-        /// long mossy slab on two jam jars at the table's back row with the stage's structure on it (a pyramid of round things
-        /// lying end on between two stops, cups on brick shelves, a tin stand on crates, kegs, the boulder between kegs), and
-        /// under it and in front of it a lower storey of things that each want an acorn of their own: small jars lying end on
-        /// packed under the slab, and a front row that grows from one thing to five, the fifth stage's packed side by side.
-        /// Under a slab stand only things that break (a slab that comes down on tin or rubber would pin it for good); what never
-        /// breaks stands up on the slab, where a strike sends it over the back, or alone in the front row. Every one of the
-        /// twenty-two kinds stands on some table, jars in three sizes and stones from a pebble to a big one, most tables showing
-        /// seven to ten kinds. One shot on the slab or a jar still brings the big structure down (the show), but the lower storey
-        /// stays: no bot clears a table in three acorns, the simple bot takes 4, 5, 6, 7, 8 and 9, a new player about 9 to 12
-        /// (tools/slingshot-physics has the numbers). Everything stands still when placed.
-        /// </summary>
-        public static readonly IReadOnlyList<PhysicsStage> Stages = new[]
-        {
-            // 1. The jam gate: a mossy slab on two large jam jars over two small jars lying end on, on it a pyramid of six jars
-            // lying end on (their gingham lids to the viewer) wedged between two big stones, a mossy post at each end like a
-            // gatepost; two bottles in front. Pop a large jar and the slab comes down on the small ones while the pyramid rolls off
-            // and shatters; knock a stone away and the pyramid rolls apart; the bottles and what lands on the table stay.
-            new PhysicsStage(Pieces(
-                new[] { S(Jar, L, Mid - 2.42f, Back), S(Jar, L, Mid + 2.42f, Back) },
-                new[] { S(Jar, Sm, Mid - 0.9f, Back - 0.05f, LyingZ), S(Jar, Sm, Mid + 0.9f, Back - 0.05f, LyingZ) },
-                new[] { P(Slab, Mid, Back, span: 5.8f) },
-                Stops(Stone, Jar, Mid, Back, 3, 1, 0f, Big),
-                Lying(Jar, Mid, Back, 3, 1, 3),
-                new[] { P(Post, Mid - 2.6f, Back), P(Post, Mid + 2.6f, Back) },
-                new[] { P(Bottle, Mid - 0.9f, -0.4f), P(Bottle, Mid + 0.9f, -0.4f) }), SlingshotGame.Stages[0]),
-
-            // 2. The tea stall: a mossy slab on two large jars over two small jars lying end on, on it a stack of cups on brick
-            // shelves (three cups, two bricks across them, two cups, a brick) crowned with a stone, a vase at each end; a flower
-            // pot in front. The clay cracks first and breaks at its second knock; a brick knocked from under a cup drops it.
-            new PhysicsStage(Pieces(
-                new[] { S(Jar, L, Mid - 2.42f, Back), S(Jar, L, Mid + 2.42f, Back) },
-                new[] { S(Jar, Sm, Mid - 0.9f, Back - 0.05f, LyingZ), S(Jar, Sm, Mid + 0.9f, Back - 0.05f, LyingZ) },
-                new[] { P(Slab, Mid, Back, span: 5.8f) },
-                Row(Cup, Mid, Back, 3, 0.9f), Row(Brick, Mid, Back, 2, 0.9f), Row(Cup, Mid, Back, 2, 0.9f), Row(Brick, Mid, Back, 1, 0.9f),
-                new[] { S(Stone, Cobble, Mid, Back), P(Vase, Mid - 2.45f, Back), P(Vase, Mid + 2.45f, Back) },
-                new[] { P(Pot, Mid, -0.5f) }), SlingshotGame.Stages[1]),
-
-            // 3. The tin stand: two storeys, the mossy slab on two jars over four small jars lying end on side by side, with a
-            // brick standing on end at each of its ends, and a plank on two crates over it; on the plank a pyramid of six tin cans
-            // lying end on between two bottles; a tin can in front. Tin is knocked off, never broken.
-            new PhysicsStage(Pieces(
-                new[] { P(Jar, Mid - 2.4f, Back), P(Jar, Mid + 2.4f, Back) },
-                Row(Jar, Mid, Back - 0.05f, 4, Sm, LyingZ, Sm),
-                new[] { P(Slab, Mid, Back, span: 5.8f) },
-                new[] { P(Crate, Mid - 1.85f, Back), P(Crate, Mid + 1.85f, Back), P(Plank, Mid, Back, span: 4.5f) },
-                Stops(Bottle, Can, Mid, Back, 3, 1),
-                Lying(Can, Mid, Back, 3, 1, 3),
-                new[] { P(Brick, Mid - 2.62f, Back, LyingX), P(Brick, Mid + 2.62f, Back, LyingX) },
-                new[] { P(Can, Mid, -0.5f) }), SlingshotGame.Stages[2]),
-
-            // 4. The rollers' stall: a mossy slab on two large jars, on it five kegs lying end on wedged between two big stones, a
-            // honey pot in their groove, a small jar at each end carrying a ball and a ball of yarn; in front a keg standing
-            // between an apple and a ball. Pop a jar or knock a stone away and the kegs roll off the end.
-            new PhysicsStage(Pieces(
-                new[] { S(Jar, L, Mid - 2.42f, Back), S(Jar, L, Mid + 2.42f, Back), P(Slab, Mid, Back, span: 5.8f) },
-                Stops(Stone, Keg, Mid, Back, 3, 1, 0f, Big),
-                Lying(Keg, Mid, Back, 3, 1, 2),
-                new[] { P(Honey, Mid, Back), S(Jar, Sm, Mid - 2.6f, Back), S(Jar, Sm, Mid + 2.6f, Back) },
-                new[] { P(Ball, Mid - 2.6f, Back), P(Yarn, Mid + 2.6f, Back) },
-                new[] { P(Keg, Mid, -0.5f), P(Apple, Mid - 1f, -0.6f), P(Ball, Mid + 1f, -0.6f) }), SlingshotGame.Stages[3]),
-
-            // 5. The keystone: a mossy slab on two large jars over two small jars lying end on, on it the boulder between two kegs
-            // lying end on, a birdhouse and a boot pointing at the viewer at its ends; in front a row packed side by side, a
-            // watering can, two jars round a cup and a plate. Strike the slab and the boulder goes over the back with it; the
-            // row in front takes an acorn a thing.
-            new PhysicsStage(Pieces(
-                new[] { S(Jar, L, Mid - 2.42f, Back), S(Jar, L, Mid + 2.42f, Back) },
-                Row(Jar, Mid, Back - 0.05f, 2, Sm, LyingZ, Sm),
-                new[] { P(Slab, Mid, Back, span: 5.8f) },
-                new[] { P(Boulder, Mid, Back), P(Keg, Mid - 1.01f, Back, LyingZ), P(Keg, Mid + 1.01f, Back, LyingZ) },
-                new[] { P(Birdhouse, Mid - 2.35f, Back), P(Boot, Mid + 2.35f, Back, Turned) },
-                Touching(Mid, -0.5f, P(WateringCan, 0f, -0.55f), P(Jar, 0f), P(Cup, 0f), P(Jar, 0f), P(Plate, 0f, -0.55f))), SlingshotGame.Stages[4]),
-
-            // 6. The castle, all of them together: a mossy slab on two large jars over two small jars lying end on, on it five
-            // kegs lying end on between two big stones with a plank across the top two carrying two cups and a pebble, a vase
-            // and a bottle at its ends; in front two large jars round a plate, a ball of yarn and an apple.
-            new PhysicsStage(Pieces(
-                new[] { S(Jar, L, Mid - 2.42f, Back), S(Jar, L, Mid + 2.42f, Back) },
-                new[] { S(Jar, Sm, Mid - 0.9f, Back - 0.05f, LyingZ), S(Jar, Sm, Mid + 0.9f, Back - 0.05f, LyingZ) },
-                new[] { P(Slab, Mid, Back, span: 5.8f) },
-                Stops(Stone, Keg, Mid, Back, 3, 1, 0f, Big),
-                Lying(Keg, Mid, Back, 3, 1, 2),
-                new[] { P(Plank, Mid, Back, span: 2.4f) },
-                Row(Cup, Mid - 0.23f, Back, 2, 0.8f),
-                new[] { S(Stone, Pebble, Mid + 0.92f, Back), P(Vase, Mid - 2.6f, Back), P(Bottle, Mid + 2.6f, Back) },
-                new[] { S(Jar, L, Mid - 1.3f, Front), P(Plate, Mid, Front), S(Jar, L, Mid + 1.3f, Front), P(Yarn, Mid - 2.4f, -0.6f), P(Apple, Mid + 2.4f, -0.6f) }), SlingshotGame.Stages[5]),
-        };
+        /// <summary>The six tables, packs that grow from one to the next (<see cref="PhysicsTables"/>).</summary>
+        public static IReadOnlyList<PhysicsStage> Stages => PhysicsTables.Stages;
     }
 }

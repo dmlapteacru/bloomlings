@@ -8,16 +8,18 @@ using System.Text;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Tools.SlingshotPhysics;
 
-// The physics slingshot's numbers for each stage: the acorns the simple, greedy and casual bots take, what a shot breaks,
-// and whether the stage stands still when it is placed. `dotnet run -c Release -- [--casual N] [--stage S]`; README.md.
+// The physics slingshot's numbers for each stage: the acorns the simple, greedy, casual and good bots take, what a shot breaks,
+// and whether the stage stands still when it is placed. `dotnet run -c Release -- [--casual N] [--good N] [--stage S]`; README.md.
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 int casualRuns = 12;
 int only = -1;
+int goodRuns = 6;
 bool noGreedy = false;
 for (int i = 0; i < args.Length; i++)
 {
     if (args[i] == "--casual") casualRuns = int.Parse(args[++i]);
+    if (args[i] == "--good") goodRuns = int.Parse(args[++i]);
     if (args[i] == "--stage") only = int.Parse(args[++i]) - 1;
     if (args[i] == "--no-greedy") noGreedy = true;
 }
@@ -220,9 +222,9 @@ if (trace >= 0)
     return;
 }
 
-Console.WriteLine("stage | items | settle | simple | greedy | casual mean/p90/max (n) | broken/shot | >=3 | max | fallen | moved/shot | steps median/slowest");
+Console.WriteLine("stage | items | settle | simple | greedy | casual mean/p90/max (n) | good mean | broken/shot | >=3 | max | fallen | moved/shot | steps median/slowest");
 int totalSimple = 0, totalGreedy = 0;
-double totalCasual = 0;
+double totalCasual = 0, totalGood = 0;
 for (int s = 0; s < stages.Count; s++)
 {
     if (only >= 0 && s != only) continue;
@@ -251,6 +253,14 @@ for (int s = 0; s < stages.Count; s++)
         casual.Add(SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Casual(g, random)));
     }
 
+    double good = 0;
+    for (int seed = 1; seed <= goodRuns; seed++)
+    {
+        var random = new Random((seed * 7919) + s);
+        good += SlingshotPhysicsBot.Play(stages, s, (g, h) => SlingshotPhysicsBot.Good(g, h, random)).Shots / (double)goodRuns;
+    }
+
+    totalGood += good;
     var all = casual.Append(simple).Append(greedy).ToList();
     var shots = all.SelectMany(r => r.Broken).ToList();
     var cs = casual.Select(r => r.Cleared ? r.Shots : 99).OrderBy(n => n).ToList();
@@ -259,7 +269,7 @@ for (int s = 0; s < stages.Count; s++)
     totalSimple += simple.Shots;
     totalGreedy += greedy.Shots;
     totalCasual += mean;
-    Console.WriteLine($"{s + 1,5} | {targets,2}+{placed.Count - targets,-2} | {(broke > 0 ? "BROKE " + broke : moved.ToString("0.000")),6} | {simple.Shots,2}{(simple.Cleared ? "" : "!"),-4} | {greedy.Shots,2}{(greedy.Cleared ? "" : "!"),-4} | {mean,5:0.0} / {p90,2} / {cs.Max(),2} ({casualRuns}) | {shots.Average(),11:0.00} | {shots.Count(n => n >= 3) * 100.0 / shots.Count,3:0}% | {shots.Max(),3} | {all.Sum(r => r.Fallen.Sum()) / (double)all.Count,6:0.0} | {all.SelectMany(r => r.Moved).Average(),10:0.0} | {Median(all.SelectMany(r => r.Steps)),6} / {all.SelectMany(r => r.Steps).Max(),4}");
+    Console.WriteLine($"{s + 1,5} | {targets,2}+{placed.Count - targets,-2} | {(broke > 0 ? "BROKE " + broke : moved.ToString("0.000")),6} | {simple.Shots,2}{(simple.Cleared ? "" : "!"),-4} | {greedy.Shots,2}{(greedy.Cleared ? "" : "!"),-4} | {mean,5:0.0} / {p90,2} / {cs.Max(),2} ({casualRuns}) | {good,9:0.0} | {shots.Average(),11:0.00} | {shots.Count(n => n >= 3) * 100.0 / shots.Count,3:0}% | {shots.Max(),3} | {all.Sum(r => r.Fallen.Sum()) / (double)all.Count,6:0.0} | {all.SelectMany(r => r.Moved).Average(),10:0.0} | {Median(all.SelectMany(r => r.Steps)),6} / {all.SelectMany(r => r.Steps).Max(),4}");
     foreach (int i in PhysicsItems.Lifted(placed))
     {
         Console.WriteLine($"        LIFTED #{i} {placed[i].Kind} at ({placed[i].X:0.00}, {placed[i].Y:0.00}, {placed[i].Z:0.00}): it stands on the edge of a neighbour, above what should carry it");
@@ -268,7 +278,7 @@ for (int s = 0; s < stages.Count; s++)
     Console.WriteLine($"        height {height:0.00}; simple per shot: {string.Join(" ", simple.Broken)}   greedy: {string.Join(" ", greedy.Broken)}");
 }
 
-Console.WriteLine($"total | simple {totalSimple} | greedy {totalGreedy} | casual mean {totalCasual:0.0}");
+Console.WriteLine($"total | simple {totalSimple} | greedy {totalGreedy} | casual mean {totalCasual:0.0} | good mean {totalGood:0.0}");
 
 static int Median(IEnumerable<int> values)
 {

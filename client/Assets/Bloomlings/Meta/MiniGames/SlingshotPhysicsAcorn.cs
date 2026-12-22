@@ -132,8 +132,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         // ---- The acorn as a body ----
 
         /// <summary>
-        /// The acorn's radius where it strikes (cells) and its mass: a heavy slingshot stone, a little over half a crate
-        /// (1.10), so it stops dead and springs back off a keg or a post and shoves a can or a cup out of its way.
+        /// The acorn's radius where it strikes (cells) and its mass: a heavy slingshot stone, four fifths of a crate
+        /// (0.75), so it springs back off a post or a boulder, shoves a keg along and a can or a cup out of its way.
         /// </summary>
         public const float AcornRadius = 0.15f, AcornMass = 0.6f;
 
@@ -155,11 +155,12 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The fastest a blow sets a thing going (cells a second; the acorn loses the rest: a dent): one of a pack, which has the
-        /// others to shove along, and one that stands alone, which tips or slides off the back
-        /// and never shoots away; the fastest anything goes along the table (what is squeezed out of a pile would shoot off); and how
-        /// fast it may rise, whatever levered it: a hand's breadth, no hop (the owner's word of 2026-12-14: "it jumps").
+        /// others to shove along, and one that stands alone, which slides or tips off the back from the table's middle and never
+        /// shoots away (at 3.5 what lay in front took two shots, and a table's end was a chore); the fastest anything goes along
+        /// the table (what is squeezed out of a pile would shoot off); and how fast it may rise, whatever levered it: a hand's
+        /// breadth, no hop (the owner's word of 2026-12-14: "it jumps").
         /// </summary>
-        public const float MostShove = 8f, AloneShove = 3.5f, MostSpeed = 9f, MostRise = 1.6f;
+        public const float MostShove = 8f, AloneShove = 5f, MostSpeed = 9f, MostRise = 1.6f;
 
         /// <summary>
         /// The lowest a blow lands on what it strikes, as a share of its middle's height (lower down it would kick the foot away and
@@ -172,7 +173,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// packed row is shoved however much stands on it; a knock from this fast (cells a second) passes the jolt on. What stands
         /// alone keeps its grip: its foot holds while its top goes over.
         /// </summary>
-        public const float JoltSeconds = 0.5f, JoltGrip = 0.15f, JoltFrom = 0.6f;
+        public const float JoltSeconds = 0.5f, JoltGrip = 0.05f, JoltFrom = 0.6f;
 
         /// <summary>How the acorn springs up off what throws it back (a share of its speed, off the hardest stone).</summary>
         private const float Rise = 0.16f;
