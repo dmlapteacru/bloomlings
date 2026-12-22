@@ -1,5 +1,39 @@
 {
  "picture": "P1022",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+repair+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.91,
+    "attempts": 9,
+    "quick": 30,
+    "evaluated": 8,
+    "seconds": 324
+   },
+   "tried": 9,
+   "found": 1,
+   "reasons": {
+    "evaluate: ниже 5 %": 4,
+    "evaluate: нет решения": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "быстрая оценка вне зоны после поправок": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+repair+hidden|Super Hard": {
+   "t": 0.91,
+   "cols": 4,
+   "offset": -2.67,
+   "quick": 0.175,
+   "at": "2026-12-22"
+  }
+ },
+ "placed": [
+  "P1022-Slinks+repair+hidden-g1213-a-8"
+ ]
 }

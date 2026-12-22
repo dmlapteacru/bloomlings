@@ -19,11 +19,30 @@
     "быстрая оценка вне зоны после поправок": 5,
     "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
    }
+  },
+  {
+   "combo": "Hard|links+shutters+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": null,
+    "attempts": 2,
+    "quick": 2,
+    "evaluated": 1,
+    "seconds": 44
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 1
+   }
   }
  ],
  "tune": {
   "Hard|links+shutters+hidden|Hard": {
    "offset": -6.01
   }
- }
+ },
+ "placed": [
+  "P0407-Hlinks+shutters+hidden-g1213-a-s3-1"
+ ]
 }

@@ -7898,6 +7898,24 @@
     "акценты: под створками (строим без них)": 3,
     "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 2
    }
+  },
+  {
+   "combo": "Super Hard|links+canal+shutters||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": null,
+    "attempts": 6,
+    "quick": 10,
+    "evaluated": 5,
+    "seconds": 212
+   },
+   "tried": 6,
+   "found": 0,
+   "reasons": {
+    "evaluate: канал: выигрывают не оба выхода (better)": 4,
+    "evaluate: канал: выходы различаются на 5 пунктов, нужно 10+ (better)": 1,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
   }
  ],
  "tune": {
@@ -7905,6 +7923,16 @@
    "t": 0.49,
    "cols": 5,
    "offset": 1.22,
+   "quick": 0.65,
+   "at": "2026-12-22"
+  },
+  "Super Hard|links+canal+shutters|Super Hard": {
+   "offset": -5.12
+  },
+  "Normal|canal+links|regular": {
+   "t": 0.11,
+   "cols": 3,
+   "offset": -0.94,
    "quick": 0.65,
    "at": "2026-12-22"
   }

@@ -2,7 +2,7 @@
  "code": "P0018",
  "state": "used",
  "usedBy": "L0010",
- "version": 1,
+ "version": 2,
  "title": "Облако спит в кресле",
  "theme": "batch-0011",
  "family": "Мебель и уютные уголки",
@@ -15,80 +15,92 @@
   "25–60",
   "61+"
  ],
- "w": 33,
- "h": 32,
- "N": 865,
- "colours": 7,
+ "w": 36,
+ "h": 34,
+ "N": 982,
+ "colours": 9,
  "volumes": {
-  "C": {
-   "cells": 311,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
   "O": {
-   "cells": 233,
+   "cells": 266,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
-  "A": {
-   "cells": 202,
-   "name": "Янтарь",
-   "hex": "#A45F28"
-  },
-  "S": {
-   "cells": 92,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+  "W": {
+   "cells": 244,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
   "E": {
-   "cells": 12,
+   "cells": 168,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
   },
-  "D": {
-   "cells": 11,
-   "name": "Земля",
-   "hex": "#334B48"
+  "N": {
+   "cells": 87,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
-  "K": {
-   "cells": 4,
-   "name": "Румянец",
-   "hex": "#F9C6D6"
+  "A": {
+   "cells": 64,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "V": {
+   "cells": 51,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "S": {
+   "cells": 50,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 30,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "C": {
+   "cells": 22,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   }
  },
  "approvedAt": "2026-10-26",
  "rows": [
-  "......OOOOOOOOOOOOOOOOOOOOO......",
-  ".....OOOOOOOOOOOOOOOOOOOOOOO.....",
-  "....OOOOOOOCCCCCOOOOOOOOOOOOO....",
-  "....OOOOOOCCCCCCCOOOOOOOOOOOO....",
-  "...OOOOOOCCCCCCCCCOOCCCOOOOOOO...",
-  "...OOOOOOCCCCCCCCCOCCCCCOOOOOO...",
-  "...OOOOOOCCCCCCCCCOCCCCCCOOOOO...",
-  "...OOOCCOCCCCCCCCCCCCCCCCOCCOO...",
-  "...OOCCCOCCCCCCCCCCCCCCCCOCCOO...",
-  "...OOCCCCCCCCCCCCCCCCCCCCCCCOO...",
-  "...OOCCCCCCCCCCCCCCCCCCCCCCCOO...",
-  "...OOCCCCCCCCCCCCCCCCCCCCCCCOO...",
-  "..AACCCCCCCCCCCCCCCCCCCCCCCCCAA..",
-  "AAAACCCCCCDCCDCCCCCDCCDCCCCCCAAAA",
-  "AAAACCCCCCCDDCCCCCCCDDCCCCCCCAAAA",
-  "AAAACCCCKKCCCCCCCCCCCCCKKCCCCAAAA",
-  "AAAACCCCCCCCCCCDDDCCCCCCCCCCCAAAA",
-  "AAAASSCCCCCCCCCCCCCCCCCCCCCSSAAAA",
-  "AAAASSSSCCCCCCCCCCCCCCCCCSSSSAAAA",
-  "AAAASSSSSSSSSSSSSSSSSSSSSSSSSAAAA",
-  "AAAAASSSSSSSSSSSSSSSSSSSSSSSAAAAA",
-  "AAAAASSSSSOOSSSSSSSSOOSSSSSSAAAAA",
-  "AAAAAASSSOOOOSSSSSSOOOOSSSSAAAAAA",
-  "AAAAAAAAOOOOOOOOOOOOOOOOOAAAAAAAA",
-  "AAAAAAAAOOOOOOOOOOOOOOOOOAAAAAAAA",
-  ".AAAAAAOOOOOOOOOOOOOOOOOOOAAAAAA.",
-  "..AAAAOOOOOOOOOOOOOOOOOOOOOAAAA..",
-  "..AAAAAAAAAAAAAAAAAAAAAAAAAAAAA..",
-  "..AAAAAAAAAAAAAAAAAAAAAAAAAAAAA..",
-  "...EE.......................EE...",
-  "...EE.......................EE...",
-  "...EE.......................EE..."
+  ".........EEEEEEEEEEEEEEEEEE.........",
+  ".......EEEOOOOOONNNNNNNOOOEEE.......",
+  "......EEOOOOOONNVVVVVVVNNOOOEE......",
+  ".....EEOOOOYONVVVVVVVVVVVNOOOEE.....",
+  ".....EOOOYYONVVVVVVVVVVVVVNOOOE.....",
+  "....EEOOYOONVVVVVVVVVVVVVVVNOOEE....",
+  "....EOOOYOONCCCCCCCCCCCVVVVNOOOE....",
+  "....EOOYOOONCCCCCCCCCCCNVNNNNOOE....",
+  "....EOOYOONWWWWWWWWWWWWWNNYYNNOE....",
+  "....EOOYONNWWWWWWWWWWWWWNYYYYNOE....",
+  "....EOONNWWWWWWWWWWWWWWWNYYYYNOE....",
+  "....EONWWWWWWWWWWWWWWWWWNNYYNNOE....",
+  "....EONWWWWWWWWWWWWWWWWWWNNNNNOE....",
+  "....ENWWWWWWWWWWWWWWWWWWWWWWWWNE....",
+  "....ENWWWWWWWWWWWWWWWWWWWWWWWWNE....",
+  "....ENWWWWWNWWNWWWWWWNWWNWWWWWNE....",
+  "..EEEEWWWWWWNNWWWWWWWWNNWWWWWWEEEE..",
+  ".EOOOOEWWOOWWWWWWWWWWWWWWOOWWEOOOOE.",
+  "EOOOOOOEWOOWWWWWNWWNWWWWWOOWEOOOOOOE",
+  "EOYOOOOEWWWWWWWWWNNWWWWWWWWWEOOOOYOE",
+  "EOYOOOOEWWWWWWWWWWWWWWWWWWWWEOOOOYOE",
+  "EOYOOAAESSSSSWWWWWWWWWWSSSSSEAAOOYOE",
+  "EOYOOAAESSSSSSSSSSSSSSSSSSSSEAAOOYOE",
+  "EOYOOAAESSSSSSSSSSSSSSSSSSSSEAAOOYOE",
+  "EOOOOAAENNNNNNNNNNNNNNNNNNNNEAAOOOOE",
+  "EOOOOAAEOOOOOOOOOOOOOOOOOOOOEAAOOOOE",
+  "EOOOOAAEOOOOOOOOOOOOOOOOOOOOEAAOOOOE",
+  "EOOOOAAEOOOOOOOOOOOOOOOOOOOOEAAOOOOE",
+  "EOOOOAAEAAAAAAAAAAAAAAAAAAAAEAAOOOOE",
+  ".EOOOOEOOOOOOOOOOOOOOOOOOOOOOEOOOOE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  "...EAAAE....................EAAAE...",
+  "...EAAAE....................EAAAE...",
+  "...EEEEE....................EEEEE..."
  ]
 }

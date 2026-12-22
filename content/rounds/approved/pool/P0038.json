@@ -23,27 +23,27 @@
   "D": {
    "cells": 646,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "G": {
    "cells": 84,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
   "L": {
    "cells": 83,
    "name": "Лайм",
-   "hex": "#CDEB5E"
+   "hex": "#C3EF2F"
   },
   "A": {
    "cells": 38,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
   "V": {
    "cells": 22,
    "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#6C489B"
   }
  },
  "approvedAt": "2026-10-26",

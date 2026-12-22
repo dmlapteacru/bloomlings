@@ -21,32 +21,32 @@
   "V": {
    "cells": 162,
    "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#6C489B"
   },
   "Y": {
    "cells": 94,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "P": {
    "cells": 68,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   },
   "A": {
    "cells": 21,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
   "K": {
    "cells": 15,
    "name": "Румянец",
-   "hex": "#F9C6D6"
+   "hex": "#FFC3E0"
   },
   "R": {
    "cells": 14,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   }
  },
  "approvedAt": "2026-10-26",

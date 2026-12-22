@@ -24,47 +24,47 @@
   "L": {
    "cells": 268,
    "name": "Лайм",
-   "hex": "#CDEB5E"
+   "hex": "#C3EF2F"
   },
   "E": {
    "cells": 159,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
   },
   "G": {
    "cells": 130,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
   "Y": {
    "cells": 94,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "R": {
    "cells": 65,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "C": {
    "cells": 63,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
   "O": {
    "cells": 49,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "D": {
    "cells": 48,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "P": {
    "cells": 46,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   }
  },
  "approvedAt": "2026-11-01",

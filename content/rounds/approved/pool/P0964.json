@@ -24,32 +24,32 @@
   "P": {
    "cells": 525,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   },
   "N": {
    "cells": 235,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "B": {
    "cells": 139,
    "name": "Вода",
-   "hex": "#36B7DA"
+   "hex": "#00AAD2"
   },
   "Y": {
    "cells": 38,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "R": {
    "cells": 15,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "E": {
    "cells": 12,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
   }
  },
  "approvedAt": "2026-11-01",

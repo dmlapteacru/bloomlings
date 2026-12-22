@@ -1,5 +1,42 @@
 {
  "picture": "P0337",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+latch+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.14,
+    "attempts": 18,
+    "quick": 27,
+    "evaluated": 14,
+    "seconds": 825
+   },
+   "tried": 18,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 3,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 4,
+    "evaluate: нет решения": 3,
+    "evaluate: ниже 5 %": 4,
+    "evaluate: честность скрытых клеток не подтверждена": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 3,
+    "evaluate: спокойная игра: Super Hard выигрывается в 34 % (не больше 25 %, §5)": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+latch+cells|Super Hard": {
+   "t": 0.14,
+   "cols": 5,
+   "offset": -1.96,
+   "quick": 0.1,
+   "at": "2026-12-22"
+  }
+ },
+ "placed": [
+  "P0337-Slinks+latch+cells-g1213-a-17"
+ ]
 }

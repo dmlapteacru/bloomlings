@@ -1,8 +1,8 @@
 {
  "code": "P0935",
- "state": "used",
- "usedBy": "L0189",
- "version": 1,
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
  "title": "Кубик с овощными гранями",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Игрушки и настольные игры",
@@ -12,97 +12,100 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "10–24",
   "25–60",
   "61+"
  ],
- "w": 33,
- "h": 36,
- "N": 1033,
+ "w": 35,
+ "h": 38,
+ "N": 986,
  "colours": 9,
  "volumes": {
-  "R": {
-   "cells": 326,
-   "name": "Ягода",
-   "hex": "#D8394B"
+  "C": {
+   "cells": 210,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
-  "G": {
-   "cells": 215,
-   "name": "Лист",
-   "hex": "#6DBE45"
+  "E": {
+   "cells": 200,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
-  "Y": {
-   "cells": 212,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
-  },
-  "D": {
-   "cells": 106,
-   "name": "Земля",
-   "hex": "#334B48"
+  "B": {
+   "cells": 161,
+   "name": "Вода",
+   "hex": "#00AAD2"
   },
   "L": {
-   "cells": 60,
+   "cells": 94,
    "name": "Лайм",
-   "hex": "#CDEB5E"
+   "hex": "#C3EF2F"
   },
-  "S": {
-   "cells": 35,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+  "R": {
+   "cells": 80,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "Y": {
+   "cells": 70,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
   "M": {
-   "cells": 34,
+   "cells": 67,
    "name": "Мох",
-   "hex": "#2F7D45"
+   "hex": "#2B793D"
+  },
+  "G": {
+   "cells": 64,
+   "name": "Лист",
+   "hex": "#5AB64C"
   },
   "O": {
-   "cells": 27,
+   "cells": 40,
    "name": "Тыква",
-   "hex": "#EF8A32"
-  },
-  "C": {
-   "cells": 18,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FC7F00"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "...................MMMMM.........",
-  "..........MMMM...MMGGGGGGG.......",
-  ".........MGGGGG..MGGGGGGGGMMM....",
-  ".........MGGGGGMMGGGGGGGGGGGM....",
-  ".........MMGGGGMGGGGGGGGGGGG.....",
-  "......DDGMMGGGGMGGGGGGGGGGDD.....",
-  "...DDGGGGGGMMMMGGMGGGGGGRRRRRRR..",
-  ".DDLLGGGGGGDDYYMMMDYYRRRRRRRRRRR.",
-  "DGGDLLLLGGDYYYYYYYYYYYRRRRRRRRRRR",
-  "DGGGGDDDYYYYYYOOOYYYYYYYRRRRRRRRR",
-  "DGGGGGDDDYYYYYCYYYYYYYYRRRRRRRRRR",
-  "DGCLLGDGGGDDYYYYYYYYRRRRRRRRRRRRR",
-  "DGLLLGDGGGGDDYYYYYYYRRRRRRRRRRRRR",
-  "DGLLLGDGCCGGYYYYYYYYRRRRRRRRRRRRR",
-  "DGLLCGDGCLGGYYYOYYYYRRRRRRRRRRRRR",
-  ".DGGGGDGLLLGYYYOYYYYRRRRRRRRRRRR.",
-  "DDDDGGDGLLCGDYYOYYYYRRRRRRRRRRRRR",
-  "DGGGGDDGCCGGYOOOOYYYRRRRRRRRRRRRR",
-  "DGGGGGDDGGGGYYYOYYYYRRRRRRRRRRRRR",
-  "DGCCLGDGDDGGYYYYYYYYRRRRRRRRRRRRR",
-  "DGLLLGGGGGDDDYYOYYYYRRRRRRRRRRRRR",
-  "DGLLLGDGGGGDDYYOYYYYRRRRRRRRRRRRR",
-  ".DLLLGDGCCGGYYYOYYYYRRRRRRRRRRRR.",
-  ".DDGGGDGLLLGYYYOYYYYRRRRRRRRRRRRR",
-  "DGGDDDDGLLLGYYYOYYYYRRRRRRDRRRRRR",
-  "DGGGGDDGLLCGYYYOYYYYRRRRRDDRRRRRR",
-  "DGLLGGDDGLGGYYYOYYYYRRRRRRRRRRRRR",
-  "DGCLLGDGGDGDYYYYYYYYRRRRRRRRRRRRR",
-  "DGLLLGDGGGDDYYYYYYYYRRRRRRRRRRRRR",
-  "DGLLCGDGLLGGDYYYYYYYRRRRRRRRRRRRR",
-  "SDDLGGDGCLGGYYYOYYYYRRRRRRRRRRRR.",
-  "SSSDDDDGLLCGYYYOYYYYRRRRRRRRRRSSS",
-  "..SSSDDGLLLGYYYOYYYYRRRRRRRSSSSS.",
-  "....SSSDDLGGYYYOYYYYRRRRSSSSSS...",
-  ".......DDDDDYYOOOYYYRRRSSSS......",
-  ".........SSSYYOOYYYYSSSS........."
+  ".................E.................",
+  "...............EEYEE...............",
+  ".............EEYYYYYEE.............",
+  "...........EEYMMMMMMMYEE...........",
+  ".........EEMMMMMLLLMMMMMEE.........",
+  ".......EEMMLLLLLLLLLLLLLMMEE.......",
+  ".....EEYMMLLLLLLLLLLLLLLLMMYEE.....",
+  "...EEYYMMLLLLGGGGCGGGGLLLLMMYYEE...",
+  ".EEYYYYMLLLLGGCCGGGGCCGLLLLMYYYYEE.",
+  "ECEYYYYMLLLLGGGGGGGGGGGLLLLMYYYYEBE",
+  "ECCCEYYMMLLLLGCCGCGGCCLLLLMMYYEBBBE",
+  "ECCCCCEYMMLLLLLLLLLLLLLLLMMYEBBBBBE",
+  "ECCCCCCCEMMLLLLLLLLLLLLLMMEBBBBBBBE",
+  "ECCCCGCCCCEMMMMMLLLMMMMMEBBBBBBBBBE",
+  "ECCCCGCCCCCCEYMMMMMMMYEBBBBBBBBBBBE",
+  "ECCCCCGCGGCCCCEYYYYYEBBBBBMBMBBBBBE",
+  "ECCCCEGGGGCCCCCCEYEBBBBBBMMGGEEEBBE",
+  "ECCCEOEGGGCGGCCCCEBBBBBBMGGGRREEBBE",
+  "ECCCEYOOGGGGGCCCCEBBBBBGGGGRRRREBBE",
+  "ECCCEYOOGGGECCCCCEBBBBBRGGGRRRREBBE",
+  "ECCCEYOOOOOOECCCCEBBBEERRRRRRRREBBE",
+  "ECCCCEOOOOOOOECCCEBBBERCRRRRRRREBBE",
+  "ECCCCEYYOOYYYECCCEBBERCRRRRRRRREBBE",
+  "ECCCCCOOOOOOYECCCEBBERCRRRRRRRYEBBE",
+  "ECCCCCEOOOOOYECCCEBBERCRRRRRRYYBBBE",
+  "ECCCCCEOOYOYECCCCEBBERRRRRRRRYEBBBE",
+  "ECCCCCEYOOYEECCCCEBBERRRRRRRYEEBBBE",
+  "ECCCCCCEOOYECCCCCEBBERRRRRRYYBBBBBE",
+  ".ECCCCCEOYYECCCCCEBBERRRRRYEEBBBBE.",
+  "...ECCCCOYECCCCCCEBBEERRREEBBBBE...",
+  ".....ECCEEECCCCCCEBBBEEEEBBBBE.....",
+  "......EECCCCCCCCCEBBBBBBBBBEE......",
+  "........EECCCCCCCEBBBBBBBEE........",
+  "..........EECCCCCEBBBBBEE..........",
+  "............EECCCEBBBEE............",
+  "..............EECEBEE..............",
+  "...............EEEEE...............",
+  ".................E................."
  ]
 }

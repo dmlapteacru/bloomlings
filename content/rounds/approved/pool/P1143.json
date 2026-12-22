@@ -22,22 +22,22 @@
   "D": {
    "cells": 210,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "C": {
    "cells": 176,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
   "R": {
    "cells": 51,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "P": {
    "cells": 8,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   }
  },
  "approvedAt": "2026-11-01",

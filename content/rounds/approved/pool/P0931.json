@@ -2,7 +2,7 @@
  "code": "P0931",
  "state": "used",
  "usedBy": "L0080",
- "version": 1,
+ "version": 2,
  "title": "Перевёрнутый водопад в сапоге",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Одежда и аксессуары",
@@ -14,102 +14,102 @@
  "stages": [
   "61+"
  ],
- "w": 44,
+ "w": 43,
  "h": 44,
- "N": 1320,
+ "N": 1244,
  "colours": 9,
  "volumes": {
-  "Y": {
-   "cells": 379,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "W": {
+   "cells": 296,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
-  "A": {
-   "cells": 214,
-   "name": "Янтарь",
-   "hex": "#A45F28"
+  "E": {
+   "cells": 170,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "Y": {
+   "cells": 155,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
   "N": {
-   "cells": 206,
+   "cells": 144,
    "name": "Глубина",
-   "hex": "#2C5AA8"
-  },
-  "K": {
-   "cells": 198,
-   "name": "Румянец",
-   "hex": "#F9C6D6"
-  },
-  "S": {
-   "cells": 131,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+   "hex": "#085FA9"
   },
   "B": {
-   "cells": 93,
+   "cells": 110,
    "name": "Вода",
-   "hex": "#36B7DA"
+   "hex": "#00AAD2"
   },
   "O": {
-   "cells": 73,
+   "cells": 109,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
-  "C": {
-   "cells": 21,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "A": {
+   "cells": 90,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
   },
-  "D": {
-   "cells": 5,
-   "name": "Земля",
-   "hex": "#334B48"
+  "R": {
+   "cells": 87,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 83,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "......................KK..KKKKKKKK..........",
-  "....................KKKKKKKCCKKKKKK.........",
-  "...................KKKKKKKKCKKKKKKKKKK......",
-  ".................KKKKKKKKKKKKKKKKKKKKKKK....",
-  "................KKKCKKKKKKKKKKKKKKKKKKKKK...",
-  "...............KKKKKKKKKKKKKKKKKKKKKKKKKKK..",
-  "...............KKKKKKKKKKKKKKKKKKKKKKKKKKK..",
-  "................KKKKKKKKKKKKKKKKKKKKKKKKKKK.",
-  ".................AAAAKKKKKKKKKKKKKKKKKKKAYYA",
-  ".................YYAAAAKNNNKKKKKKKKKNNAAAYYA",
-  ".................YYYYYAANNNNNBBBBBNNNYYYYYYA",
-  ".................YYYYYYAAANNNBBBBBNNNYYYYYY.",
-  ".................YYYCYYAAANNSBBSBBNNNYYOOOA.",
-  ".................YYYCYYAAAANSBSSSBNNAYOOOOA.",
-  "..................YYYYYAAANNSSSSSBNAAYYOOYA.",
-  "..................YYYYYAAANNSSSSSSNAAYYOOY..",
-  "..................YYYYYAAAAASSSBSSNAAYYOOY..",
-  "..................YYYYYYAAAASSBBSSNAAYOOOY..",
-  "..................YYYYYYAAAASSBBBSNAAYOOOA..",
-  "..................YYYYYYAAAASSBBBSNAAYOOYA..",
-  ".................YYYYYYYAAAASSSBBSNAAYYOYA..",
-  ".................YYYYYYYAAAASSSBSSNAAAYYYA..",
-  "................YYYCYYYYAAAASSSBSSNNAAYYYA..",
-  "...............YYYCCYYYAAAANSSSSSSNNAAYYYY..",
-  ".............YYYYCCYYYYAAANNSSSSSSNNAAYYYY..",
-  "........AAAYYYYYCCYYYYYNNNNNSSSSSSNNAAYYYY..",
-  ".....YYYYYYYYYYYCYYYYYNNNNNNSSSSSSNNNNYYYYA.",
-  "....YYYCYYYYYYYYYYYYYYNNNNNNSSSSSSNNNNNYOYA.",
-  "...YYCCCYYYYYYYYYYYYNNNNNN.SSSSSSSNNNNNYOOA.",
-  "..YYYCYYYYYYYYYYYYYNNNNSS..SSSSSSS.SNNNYYOY.",
-  ".AYYYYYYYYYYYYYYYNNNNSSSSSS..SSS..SSSNNNYOY.",
-  ".AYYYYYYYNNNNNNNNNNNNSSSSS..S.....SS.SSNYOY.",
-  ".AYYYYYNNNNNNNBNBBBBBBBBSS.SS...SSSSSSSYYOO.",
-  "AYYYYYYNNNBBBBBBBBBBBBBBBBNNNSSSSNNNNNNOOOO.",
-  "AYCYYYYNNNNBBBBBBBBBBBBBBBBBBBBSBBBBBDDOOOO.",
-  "AYYCYYYNNNNNNNNNBBBBBBBBBBBBBNNNNNNNDDDOOOO.",
-  "AYYYYYYNNNNNNNNNNNNNNNNNNNNNNNYYYYYYYOOOOOO.",
-  "AAAYYYYYYYNNNNNNNNNNNNNNNNNNYYYYYYYYYYYYOOO.",
-  ".AAAYYYYYYYYYYNNNNNNNNNNNYYYYYYYOYYYYYOOOOO.",
-  "..AAAAAYYYYYYYYYYYYYYYYYYOYYAAYYOOYYYYOOOAA.",
-  "...AAAAAAAYYYYYYYYYYYOOOOOAAAAAYOOYYYYOAAAA.",
-  ".....AAAAAAAAAAYYYYYYOOAAAA.AAAAAAAAAAAAAA..",
-  "........AAAAAAAAAAAAAAAAA.....AAAAAAAAAAA...",
-  "............AA.AAAAAAAAA...................."
+  ".......................NNNN................",
+  "................NNNN.NNWWWWNN..NNNN........",
+  "..............NNWWWWNWWWWWWWWNNWWWWNN......",
+  ".............NWWWWWWWWWWWWWWWWWWWWWWWN.....",
+  ".........NNNNNWWWWWWWWWWWWWWWWWWWWWWWN.....",
+  ".......NNWWWWWWWWWWWWWWWWWWWWWWWWWWWWWNNN..",
+  ".......NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN.",
+  "......NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
+  "......NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
+  "......NWWWWWWWWWWSSSWWWWWWWWWWSSSWWWWWWWWWN",
+  "......NWWWWWWWSSSSSSSSNSSSSNNSSSSSSWWWWWWWN",
+  ".......NSSSSSSNNSSSSNNBNNNNBBNNSSSSNNSSSNN.",
+  ".......NNSSSSNN.NNNNBBBBWWBBNBBNNNN..NNNN..",
+  ".........NNNN...NBSSBBBBWWBBNBBBBBN........",
+  "................NBSSBBBBWWBBNBBSSBN........",
+  "............N...NBSSBBBBWWBBNBBSSBN........",
+  "...........NBN..NBSSBBBBWWBBNBBSSBN........",
+  "......N.....N...NBSSBBBBWWBBNBBSSNN.....N..",
+  ".....NBN........NBSSBBNBWWBBNBBSSNN....NBN.",
+  ".....NBN........NBSSBBNBWWBBNBBSSNN....NBN.",
+  "......N.........NBSSBBNBWWBBNBBSSNN.....N..",
+  "...........N....NBSSBBNBWWBBBBBSSNN........",
+  "..........NBN...NBSSBBNBWWBBBBBSSNN........",
+  "...........N..EEEEEEEEEEEEEEEEEEEEEEE......",
+  ".............ERRRRRRRRRRRRRRRRRRRRRRRE.....",
+  ".............ERRWWWWWRRRRRRRRRRRRRRRRE.....",
+  ".............ERRRRRRRRRRRRRRRRRRRRRRRE.....",
+  ".............ERRRRRRRRRRRRRRRRRRRRRRRE.....",
+  "..............EEEEEEEEEEEEEEEEEEEEEEE......",
+  "..............EYYWWYYYYYYYYYYYOOOOOOE......",
+  ".............EYYYWWYYYYYYYYYYYOOOOOOE......",
+  "..........EEEYYYYWYYYYYYYYYYYYOOOOOOE......",
+  "....EEEEEEYYYYYYWWYYYYYYYYYYYOOOOOOOE......",
+  "...EEYYYYYYYYYWWWYYYYYYYYYYYYOOOOOOOE......",
+  "..EYYYYYWWWWWWWYYYYYYYYYYYYYOOOOOOOOE......",
+  ".EYYYWWWWWWWWYYYYYYYYYYYYYYOOOOOOOOOE......",
+  ".EYYWWWYYYYYYYYYYYYYYYYYYOOOOOOOOOOOE......",
+  ".EYYYYYYYYYYYYYYYYYYYOOOOOOOOOOOOOOOE......",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE......",
+  ".EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE......",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE......",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE......",
+  ".EAAEEAAAEEAAAEEAAAEEAAAEEAAAEEAAAAAE......",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE......."
  ]
 }

@@ -2,7 +2,7 @@
  "code": "P0995",
  "state": "used",
  "usedBy": "L0049",
- "version": 1,
+ "version": 2,
  "title": "Пара рукавиц для кактуса",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Одежда и аксессуары",
@@ -15,97 +15,98 @@
   "25–60",
   "61+"
  ],
- "w": 41,
- "h": 39,
- "N": 1037,
+ "w": 42,
+ "h": 40,
+ "N": 1183,
  "colours": 9,
  "volumes": {
   "G": {
-   "cells": 349,
+   "cells": 292,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
-  "C": {
-   "cells": 259,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
-  "N": {
-   "cells": 102,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
-  },
-  "D": {
-   "cells": 101,
-   "name": "Земля",
-   "hex": "#334B48"
-  },
-  "P": {
-   "cells": 97,
-   "name": "Лепесток",
-   "hex": "#EB799C"
+  "E": {
+   "cells": 227,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "R": {
-   "cells": 37,
+   "cells": 166,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
+  },
+  "O": {
+   "cells": 150,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   },
   "M": {
-   "cells": 36,
+   "cells": 139,
    "name": "Мох",
-   "hex": "#2F7D45"
+   "hex": "#2B793D"
+  },
+  "W": {
+   "cells": 109,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
   "A": {
-   "cells": 30,
+   "cells": 54,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
-  "B": {
+  "P": {
    "cells": 26,
-   "name": "Вода",
-   "hex": "#36B7DA"
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "J": {
+   "cells": 20,
+   "name": "Уголь",
+   "hex": "#1E181E"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "....................CC...................",
-  "...................CCCC..................",
-  "..................DDCCDD.................",
-  "............CC..GGGGGGGGGD..C............",
-  "............CCDGGGGGGGGGGGDCCC...........",
-  "............CCCGGGGGGGGGGGGCCC...........",
-  "............GGGGGGGGGGGGGGGGDD...........",
-  ".....PP....DGGGGGGGGGGGGGGGGGD...........",
-  "...PPPPPP.DGGGGDDGGGGGGDDGGGGGD...NNN....",
-  "..PPPPPPPDDGGGGGGGGGGGGGGDGGGGG.NNNBBNN..",
-  ".RPPPPPPPPGGGGGGGGGGGGGGGGGGGGGDNNBBBBNN.",
-  ".RPPPPPPPPGGGGCCCGGGGGGCCCGGGGGNNNNBBBBN.",
-  "ARPPPPPPPPGGGCCDDGGGGGCDDCCGGGDNNNNNBBBBN",
-  "ARPPPPPPPPPPCCDDDGGGGGDDDCCGGDBBNNNNNBBNN",
-  "ARRPPPPPPPCCDCDDDGGGGGDDDCCGGDCBNNNNNNNNN",
-  "ARRPPPPCCPPPCCCDDGGGGGDDDCCGGNCCNNCNNNNNN",
-  "ARRCCPCPCCPPGGCCGDDDDDGCCCGGDNNCCCCNNNNN.",
-  ".PPPPCCPPPPRGGGGGDDDDDGGGGGGDNNNNNNCCCNN.",
-  ".PRRPPPPPPRRGGGGGDRRRGGGGGGGDNNNNNNCCCCN.",
-  "..RRRPPPPPPPGGGGGGGRGGGGGGGGDNNNNNNNNNC..",
-  "..RRRRRRPPPPGGGGGGGGGGGGGGGGNNBNNNNNNND..",
-  "...DRRRPPPPDMGGGGGGGGGGGGGGMDNBBBNNNNN...",
-  "....RRRRRGDDMGGGGGGGGGGGGGGMDDBBBNNNN....",
-  "....DRDDDGGGMGCGGGGGGGGGGGGMGGGDNNNND....",
-  ".......DDGGGGGCCGMGGGGGGGGGMGGGGDDDD.....",
-  "........DGGGGMGGGMGGGGGGGGGMGGGGD........",
-  ".........DDDMMGGGMGGGGGGGCMMMDD..........",
-  ".........DDDMMGGGGGGGGMGGGMMDDD..........",
-  "........CCCDMMMGGGGGGGMGGMMMDCCC.........",
-  ".......ACCCDDMMMGGGGGMMMMAAACCCC.........",
-  ".......ACCCCCCCCCCDDCCDCCCCCCCCC.........",
-  ".......ACCCCCCC..C.....CCCCCCCCC.........",
-  ".......ACCCCCCCCCCCCCCCCCCCCCCCC.........",
-  ".......ACCCCCCCCCCCCCCCCCCCCCCCC.........",
-  ".......CCCCCCCCCCCCCCCCCCCCCCCC..........",
-  "........CCCCCCCCCCCCCCCCCCCCCCC..........",
-  "........CCCCCCCCCCCCCCCCCCCCCC...........",
-  "...........AAACCCCCCCCCCAAAA.............",
-  "..............AAAAAAAAAA................."
+  "...EEEEEEE......................EEEEEEE...",
+  "..ERRRRRRREE......PPP.PPP.....EERRRRRRRE..",
+  ".ERRRRRRRRRE......PPPPPPP.....ERRRRRRRRRE.",
+  ".ERRRRRRRRRRE......PPWPP.....ERRRRRRRRRRE.",
+  ".ERRRWWRWWRRE.....MPWWWP.....ERRWWRWWRRRE.",
+  ".ERRWWWWWWWREEE.MMGGPPPGMM.EEERWWWWWWWRRE.",
+  ".ERRWWWWWWWRRREEMGGGMGGGGMEERRRWWWWWWWRRE.",
+  ".ERRRWWWWWRRRRREMGGGMGGGGMERRRRRWWWWWRRRE.",
+  ".ERRRRWWWRRRRRREWGGGMGGGGMERRRRRRWWWRRRRE.",
+  ".ERRRRRWRRRRRRREGGGGMGGGGMERRRRRRRWRRRRRE.",
+  ".ERRRRRRRRRRRREEGGGGMGGGGMMERRRRRRRRRRRRE.",
+  ".EEEEEEEEEEEREEWGGGGMGGGGMMEEREEEEEEEEEEE.",
+  ".EWWWWWWWWWWEGGWGGGGGGGGGMMMMEWWWWWWWWWWE.",
+  ".EWWWWWWWWWWEGGGJJJGGGGJJJMMMEWWWWWWWWWWE.",
+  "..EEEEEEEEEEMGGGJWJGGGGJWJMMMMEEEEEEEEEE..",
+  "....MGGGGGM.MGGGJJJGGGGJJJMMMM..MGGGGGM...",
+  "....MGGGGGM.MGGGGGGGGGGGGMMMMM..MGGGGGM...",
+  "....MGGGGGM.MGGPPGGJGGJGGPPMMM..MGGGGGM...",
+  "....MGGGGGM.MGGGGGGGJJGGGMMMMM.MMGGGGGM...",
+  "....MGGGGGGMMGGGGGGGGGGGGMMMMMMGGGGGGM....",
+  "....MGGGGGGGMGGGGGGGGGGGGMMMMMGGGGGGGM....",
+  "....MGGGGGGGMGGGGGGGGGGGGMMMMMGGGGGGGM....",
+  "....MMGGGGGGMGGGWWGGGGGGGMMMMMGGGGGGMM....",
+  ".....MMGGGGGMGGGGGGGGGGGGMMMMMGGGGGMM.....",
+  ".......MMMMGMGGGGGGGGGWWGMMMMMGMMMM.......",
+  "...........MMGGGGGGWWGGGGMMMMMM...........",
+  ".........EEEEEEEEEEEEEEEEEEEEEEEE.........",
+  "........EOOOOOOOOOOOOOOOOOOOOOOOOE........",
+  "........EOOOOOOOOOOOOOOOOOOOOOOOOE........",
+  "........EOOOOOOOOOOOOOOOOOOOOOOOOE........",
+  "........EAAAAAAAAAAAAAAAAAAAAAAAAE........",
+  ".........EEEEEEEEEEEEEEEEEEEEEEEE.........",
+  "..........EEEEEEEEEEEEEEEEEEEEEE..........",
+  "..........EOOOOOOOOOOOOOOOAAAAAE..........",
+  "..........EOOOOOOOOOOOOOOAAAAAEE..........",
+  "...........EOOOOOOOOOOOOOAAAAAE...........",
+  "...........EOOOOOOOOOOOOOAAAAAE...........",
+  "...........EOOOOOOOOOOOOAAAAAEE...........",
+  "............EOOOOOOOOOOOAAAAAE............",
+  "............EEEEEEEEEEEEEEEEEE............"
  ]
 }

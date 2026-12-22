@@ -2,7 +2,7 @@
  "code": "P0271",
  "state": "used",
  "usedBy": "L0184",
- "version": 1,
+ "version": 2,
  "title": "Катушка радужной нити",
  "theme": "50 новых невозможных предметов и миров — 2026-11-01",
  "family": "Рисование и ремёсла",
@@ -12,99 +12,98 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 36,
+ "w": 37,
  "h": 37,
- "N": 884,
+ "N": 1092,
  "colours": 9,
  "volumes": {
   "E": {
-   "cells": 142,
+   "cells": 293,
    "name": "Кора",
-   "hex": "#6A3A1E"
-  },
-  "V": {
-   "cells": 139,
-   "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#5E3019"
   },
   "A": {
-   "cells": 132,
+   "cells": 210,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
+  },
+  "V": {
+   "cells": 138,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "O": {
+   "cells": 100,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "X": {
+   "cells": 100,
+   "name": "Туман",
+   "hex": "#8D8D93"
   },
   "Y": {
-   "cells": 119,
+   "cells": 64,
    "name": "Солнце",
-   "hex": "#F6CB3E"
-  },
-  "B": {
-   "cells": 79,
-   "name": "Вода",
-   "hex": "#36B7DA"
-  },
-  "C": {
-   "cells": 74,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
-  "P": {
-   "cells": 69,
-   "name": "Лепесток",
-   "hex": "#EB799C"
-  },
-  "R": {
-   "cells": 68,
-   "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#EDBC29"
   },
   "G": {
-   "cells": 62,
+   "cells": 64,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 64,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "R": {
+   "cells": 59,
+   "name": "Ягода",
+   "hex": "#D1283C"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "..........EEEEE.....................",
-  ".....EEEEEEEEEEEEEEE................",
-  "...AAAAAAAAAAAAAAAAAAA..............",
-  ".EEAAAAAAAEEEEEAAAAAAAEE............",
-  ".EAAAAAAAEEEEEEEAAAAAAAE............",
-  "EEAAAAAAAAEEEEEAAAAAAAAEE...........",
-  "EEACCCCCCCCCCCCCCCCCCCAE............",
-  ".ECCCCCCCCCCCCCCCCCCCCCE............",
-  ".EECRRRRRRRRRRRRRRRRRCE.............",
-  ".EECRRRRRRRRRRRRRRRRRCE.............",
-  ".EECRRRRRRRRRRRRRRRRRCE.............",
-  ".EECRRRRRRRRRRRRRRRRRCE.............",
-  ".EECYYYYYYYYYYYYYYYYYCE.............",
-  ".EECYYYYYYYYYYYYYYYYYCE.............",
-  ".EECYYYYYYYYYYYYYYYYYCE.............",
-  ".EECYYYYYYYYYYYYYYYYYCE.............",
-  ".EECYYYYYYYYYYYYYYYYYCE.............",
-  ".EECGGGGGGGGGGGGGGGGGCE.............",
-  ".EECGGGGGGGGGGGGGGGVPPPPPPPPPP......",
-  ".EECGGGGGGGGGGGGGGGVPPPPPPPPPPPP....",
-  ".EECGGGGGGGGGGGGGGGVVVVVVVVVVPPPP...",
-  ".EECBBBBBBBBBBBBBBBVVVVVVVVVVVVPPP..",
-  ".EECBBBBBBBBBBBBBBBVVVVVVVVVVVVVPPP.",
-  ".EECBBBBBBBBBBBBBBBVVVVVVVVVVVVVVPP.",
-  ".EECBBBBBBBBBBBBBBBBBCE......VVVVPP.",
-  ".EECBBBBBBBBBBBBBBBBBCE.......VVVPP.",
-  ".EECVVVVVVVVVVVVVVVVVCE.......VVVPPP",
-  ".EECVVVVVVVVVVVVVVVVVCEE......VVVPPP",
-  ".EAAVVVVVVVVVVVVVVVVVAAE......VVVPPP",
-  "EEAAAAAAAAAAAAAAAAAAAAAE......VVVPPP",
-  "EEAAYYYYYYYYYYYYYYYYYAAEE.....VVVPPP",
-  ".EAAYYYYYYYYYYYYYYYYYAAE......VVVPPP",
-  "..AAAAAAAAAAAAAAAAAAAAA.......VVVPPP",
-  "...EEEAAAAAAAAAAAAAEEE........VVVPPP",
-  ".....EEEEEEEEEEEEEEE..........VVVPPP",
-  "...........EEE................VVVPPP",
-  "..................................P."
+  "..EEEEEEEEEEEEEEEEEEEEEEE............",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAE...........",
+  "EAAOOOOOOOOOOAAAAAAAAAAAAAE..........",
+  "EAAAAAAAAAEEEEEEAAAAAAAAAAE.......E..",
+  "EAAAAAAAAAEEEEEEAAAAAAAAAAE......EXE.",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAE......EXXXE",
+  "..EEEEEEEEEEEEEEEEEEEEEEE.......EXEXE",
+  "..ERRXXXXRRRRRRRRRRRRRRRE......EEEVEE",
+  "..ERRRRRRRRRRRRRRRRRRRRRE...EEEVVVVVE",
+  "..ERREEEEEEEEEEEEEEREERRE..EVVVVVVVEE",
+  "..EOOOOOOOOOOOOOOOOOOOOOE..EVVVEEEEXE",
+  "..EOOXXXXOOOOOOOOOOOOOOOE..EVVE.EXXXE",
+  "..EOOOOOOOOOOOOOOOOOOOOOE..EVVE.EXXXE",
+  "..EOORRRRRRRRRRRRRRORROOE..EVVE.EXXE.",
+  "..EYYYYYYYYYYYYYYYYYYYYYE..EVVE.EXXE.",
+  "..EYYXXXXYYYYYYYYYYYYYYYE..EVVE.EXXE.",
+  "..EYYYYYYYYYYYYYYYYYYYYYE..EVVE.EXXE.",
+  "..EYYOOOOOOOOOOOOOOYOOYYE..EVVE.EXXE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGE..EVVE.EXXE.",
+  "..EGGXXXXGGGGGGGGGGGGGGGE..EVVE.EXXE.",
+  "..EGGGGGGGGGGGGGGGGGGGGGE...EVVEEXXE.",
+  "..EGGXXXXXXXXXXXXXXGXXGGE...EVVEEXXE.",
+  "..EBBBBBBBBBBBBBBBBBBBBBE...EVVEEXXE.",
+  "..EBBXXXXBBBBBBBBBBBBBBBE...EVVEEXXE.",
+  "..EBBBBBBBBBBBBBBBBBBBBBE...EVVEEXXE.",
+  "..EBBXXXXXXXXXXXXXXBXXBBE..EVVE..EXE.",
+  "..EVVVVVVVVVVVVVVVVVVVVVEEEEVVE..EXE.",
+  "..EVVXXXXVVVVVVVVVVVVVVVVVVVVE...EXE.",
+  "..EVVVVVVVVVVVVVVVVVVVVVVVVVVE...EXE.",
+  "..EVVVVVVVVVVVVVVVVVVVVVEEEEE....EXE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEE........EXE.",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAE.......EXE.",
+  "EAAOOOOOOOOOOAAAAAAAAAAAAAE.......E..",
+  "EAAAAAAAAAAAAAAAAAAAAAAAAAE..........",
+  "EAAAAAAAAAAAAAAAAAAAAAAAAAE..........",
+  ".EAAAAAAAAAAAAAAAAAAAAAAAE...........",
+  "..EEEEEEEEEEEEEEEEEEEEEEE............"
  ]
 }

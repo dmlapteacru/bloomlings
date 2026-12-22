@@ -2,7 +2,7 @@
  "code": "P0412",
  "state": "used",
  "usedBy": "L0083",
- "version": 1,
+ "version": 2,
  "title": "Гирлянда из маленьких дверей",
  "theme": "Праздники и карнавал",
  "family": "Ярмарки и праздники",
@@ -12,90 +12,95 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 41,
- "h": 33,
- "N": 870,
- "colours": 8,
+ "w": 43,
+ "h": 34,
+ "N": 1048,
+ "colours": 9,
  "volumes": {
-  "N": {
-   "cells": 167,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
-  },
-  "B": {
-   "cells": 141,
-   "name": "Вода",
-   "hex": "#36B7DA"
+  "E": {
+   "cells": 391,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "C": {
-   "cells": 139,
+   "cells": 195,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
-  "G": {
-   "cells": 133,
-   "name": "Лист",
-   "hex": "#6DBE45"
-  },
-  "P": {
-   "cells": 129,
-   "name": "Лепесток",
-   "hex": "#EB799C"
-  },
-  "E": {
-   "cells": 71,
-   "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#FFF5C7"
   },
   "R": {
-   "cells": 50,
+   "cells": 81,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
-  "Y": {
-   "cells": 40,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "P": {
+   "cells": 75,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "G": {
+   "cells": 75,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 75,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "S": {
+   "cells": 66,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "M": {
+   "cells": 45,
+   "name": "Мох",
+   "hex": "#2B793D"
+  },
+  "N": {
+   "cells": 45,
+   "name": "Глубина",
+   "hex": "#085FA9"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "EE.....................................EE",
-  "EEEE.................................EEEE",
-  ".EEEEE..Y.......................Y..EEEEE.",
-  "...EEEEYY.......................YYEEEE...",
-  ".....EEYYEE...................EEYYEE.....",
-  ".......YYEEEEEEE....Y....EEEEEEEYY.......",
-  "...NNNNYYNNNNEEEEEEEYYEEEEEENNNNYYNNNN...",
-  "..NNPPPPPPPPPN..EEEYYYEEE..NGGGGGGGGGNN..",
-  "..NPPPPPPPPPPN......YY.....NGGGGGGGGGGN..",
-  "..NPPPPPPPPPPN......YY.....NGGGGGGGGGGN..",
-  "..NPPPCCCCCPPN..NNNYYYNNN..NGGCCCCCGGGN..",
-  "..NPPCCCCCCPPNNNBBBYYYBBBNNNGGCCCCCCGGN..",
-  "..NPPCCCCCCPPNNBBBBBBBBBBBNNGGCCCCCCGGN..",
-  "..NPPCCCCCCPPNNBBBBBBBBBBBNNGGCCCCCCGGN..",
-  "..NPPCCCCCCPPNNBBBBBBBBBBBNNGGCCCCCCGGN..",
-  "..NPPCCCCCCPPNNBBCCCCCCCBBNNGGCCCCCCGGN..",
-  "..NPPCCCCCCPPNNBBCCCCCCCBBNNGGCCCCCCGGN..",
-  "..NPPPCCCCCPPNNBBCCCCCCCBBNNGGCCCCCGGGN..",
-  "..NPPPPPPPPPPNNBBCCCCCCCBBNNGGGGGGGGGGN..",
-  "..NPPPPPPYYPPNNBBCCCCCCCBBNNGGGGGGGGGGN..",
-  "..NPPPPPPPYPPNNBBCCCCCCCBBNNGGGGGGGGGGN..",
-  "..NPPPPPPPPPPNNBBBCCCCCBBBNNGGGGGGGGGGN..",
-  "..NPPPPPPPPPPNNBBBBBBBBBBBNNGGGGGGGGGGN..",
-  "..NPPPPPPPPPPNNBBBBBBBYYBBNNGGGGGGGGGGN..",
-  "..NNPPPPPPPPPNNBBBBBBBYBBBNNGGGGGGGGGGN..",
-  "...NNNNNNNNNN.NBBBBBBBBBBBN.NNNNNNNNNN...",
-  "..............NBBBBBBBBBBBN..............",
-  "..............NBBBBBBBBBBBN..............",
-  "..RRRR.........NBBBBBBBBBNN........RRRR..",
-  "..RRRRRRRRR....NNNNNNNNNNN......RRRRRRR..",
-  "......RRRRRRR...............RRRRRRRR.....",
-  "..........RRR.............RRRRRR.........",
-  "..........................RR............."
+  "...........................................",
+  "EE.......................................EE",
+  "RREEE.................................EEERR",
+  "ERRRREEEEE.......................EEEEERRRRE",
+  ".EEERECCCEEEEE...............EEEEECCCEREEE.",
+  "....EECCCERRRRREEEEEEEEEEEEERRRRRECCCEE....",
+  ".....ECCCEEEERRRRRRECCCERRRRRREEEECCCE.....",
+  "....EECCCEE...EEEEEECCCEEEEEE...EECCCEE....",
+  "...EEECCCEEE.......ECCCE.......EEECCCEEE...",
+  "..ECCEEEEECCE.....EECCCEE.....ECCEEEEECCE..",
+  ".ECCPEEEEEPCCE...EEECCCEEE...ECCGEEEEEGCCE.",
+  ".ECPEESESEEPCE..ECCEEEEECCE..ECGEESESEEGCE.",
+  ".ECPESSESSEPCE.ECCBEEEEEBCCE.ECGESSESSEGCE.",
+  ".ECPESSESSERCE.ECBEESESEEBCE.ECGESSESSEMCE.",
+  ".ECPESSESSERCE.ECBESSESSEBCE.ECGESSESSEMCE.",
+  ".ECPESSESSERCE.ECBESSESSENCE.ECGESSESSEMCE.",
+  ".ECPESSESSERCE.ECBESSESSENCE.ECGESSESSEMCE.",
+  ".ECPEEEEEEERCE.ECBESSESSENCE.ECGEEEEEEEMCE.",
+  ".ECPPPPPPPPRCE.ECBESSESSENCE.ECGGGGGGGGMCE.",
+  ".ECPPPPPPPPRCE.ECBEEEEEEENCE.ECGGGGGGGGMCE.",
+  ".ECPPRRRRRPRCE.ECBBBBBBBBNCE.ECGGMMMMMGMCE.",
+  ".ECPPRRRRRCCCE.ECBBBBBBBBNCE.ECGGMMMMMCCCE.",
+  ".ECPPRRRRRCCCE.ECBBNNNNNBNCE.ECGGMMMMMCCCE.",
+  ".ECPPPPPPPPRCE.ECBBNNNNNCCCE.ECGGGGGGGGMCE.",
+  ".ECPPPPPPPPRCE.ECBBNNNNNCCCE.ECGGGGGGGGMCE.",
+  ".ECPPRRRRRPRCE.ECBBBBBBBBNCE.ECGGMMMMMGMCE.",
+  ".ECPPRRRRRPRCE.ECBBBBBBBBNCE.ECGGMMMMMGMCE.",
+  ".ECPPRRRRRPRCE.ECBBNNNNNBNCE.ECGGMMMMMGMCE.",
+  ".ECPPPPPPPPRCE.ECBBNNNNNBNCE.ECGGGGGGGGMCE.",
+  ".ECPPPPPPPPRCE.ECBBNNNNNBNCE.ECGGGGGGGGMCE.",
+  ".EEEEEEEEEEEEE.ECBBBBBBBBNCE.EEEEEEEEEEEEE.",
+  "...............ECBBBBBBBBNCE...............",
+  "...............EEEEEEEEEEEEE...............",
+  "..........................................."
  ]
 }

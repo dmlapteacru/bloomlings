@@ -1,5 +1,42 @@
 {
  "picture": "P0850",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Super Hard|links+shutters+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.82,
+    "attempts": 10,
+    "quick": 29,
+    "evaluated": 10,
+    "seconds": 857
+   },
+   "tried": 10,
+   "found": 1,
+   "reasons": {
+    "акценты: нет места в картинке (строим без них)": 10,
+    "evaluate: ниже 5 %": 3,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "evaluate: створки: створки 1 (P 40): открылись при 81 % W на сохранённом решении, нужно до 80 % (§8)": 1,
+    "evaluate: створки: створки 1 (P 40): открылись при 87 % W на сохранённом решении, нужно до 80 % (§8)": 1,
+    "evaluate: спокойная игра: Super Hard выигрывается в 55 % (не больше 25 %, §5)": 1,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  }
+ ],
+ "tune": {
+  "Super Hard|links+shutters+cells|Super Hard": {
+   "t": 0.82,
+   "cols": 4,
+   "offset": -2.04,
+   "quick": 0.175,
+   "at": "2026-12-22"
+  }
+ },
+ "placed": [
+  "P0850-Slinks+shutters+cells-g1213-9"
+ ]
 }

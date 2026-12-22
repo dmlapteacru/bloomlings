@@ -23,32 +23,32 @@
   "Y": {
    "cells": 250,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "O": {
    "cells": 201,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "J": {
    "cells": 58,
    "name": "Уголь",
-   "hex": "#1F1F26"
+   "hex": "#1E181E"
   },
   "A": {
    "cells": 24,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
   "S": {
    "cells": 22,
    "name": "Небо",
-   "hex": "#A8E2F5"
+   "hex": "#ACF0FF"
   },
   "D": {
    "cells": 14,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   }
  },
  "approvedAt": "2026-12-13",

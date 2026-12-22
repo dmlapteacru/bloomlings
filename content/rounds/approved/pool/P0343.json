@@ -2,7 +2,7 @@
  "code": "P0343",
  "state": "used",
  "usedBy": "L0214",
- "version": 1,
+ "version": 2,
  "title": "Следы динозавра на куске Луны",
  "theme": "Доисторические находки",
  "family": "Доисторический мир",
@@ -17,74 +17,71 @@
   "61+"
  ],
  "w": 34,
- "h": 32,
- "N": 869,
- "colours": 6,
+ "h": 34,
+ "N": 904,
+ "colours": 5,
  "volumes": {
-  "S": {
-   "cells": 587,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+  "W": {
+   "cells": 439,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
-  "N": {
-   "cells": 88,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
+  "S": {
+   "cells": 169,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   },
   "M": {
-   "cells": 71,
+   "cells": 120,
    "name": "Мох",
-   "hex": "#2F7D45"
+   "hex": "#2B793D"
   },
-  "C": {
-   "cells": 63,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "N": {
+   "cells": 114,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
-  "B": {
-   "cells": 54,
-   "name": "Вода",
-   "hex": "#36B7DA"
-  },
-  "Y": {
-   "cells": 6,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "X": {
+   "cells": 62,
+   "name": "Туман",
+   "hex": "#8D8D93"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "............NNNNNNNNNN............",
-  "..........SSSSSSSSSSSSNNN.........",
-  "........SSSSSSYYYYSSSSSSNN........",
-  "......NNSSSSSSSYYSSSSSSSSSNN......",
-  ".....NNSSSSSSSSSSSSSSSSCCSSNN.....",
-  "....CCCCCCSSSSSSSSSSSSCCCCSSSS....",
-  "...CCCCCCCCSSSSSSSSSSCCCCCSSSSN...",
-  "...CCCCCCCCSSSSSSSSSSSCCMCSSSSNN..",
-  "..SSCCCCCCCSSSSSSSSSSSSCMMSSSSSN..",
-  ".NSSCCCCCCCSSSSSSSSSSSSMMMSSSSSSN.",
-  ".NSSCCCCCCCSSSSSSSSSSMMMMMMMSSSSN.",
-  ".NSSSCCCCCSSSSSSSSSSSSMMMMMSSSSSN.",
-  "NSSSSSSSSSSSSSSSMMSSSSSMMMSSSSSSSN",
-  "NSSSSSSSSSSSSSSSMMSSSSSSMMSSSSSSSN",
-  "NSSSSSSSSSSSSSSMMMMSSSSSMSSSSSSSSN",
-  "NSSSSSSSSSSSSSMMMMMMSSSSSSSSSSSSSN",
-  "NSSSSSSSSSSSSSSMMMMSSSSSSSSSSSSSSN",
-  "NSSSSSSSSSSSSSSSMMMSSSSSSSSSSSSSSN",
-  "NSSSSSSSSSSSSSSSMMSSSSSSSSSSSSSSSN",
-  "NSSSSSSSMSSSSSSSSSSSSSSBBBBBSSSSSN",
-  ".NSSSSSSMSSSSSSSSSSSSSBBBBBBBSSSN.",
-  ".NSSSSSMMMSSSSSSSSSSSBBBBBBBBBSSN.",
-  ".NSSSMMMMMMMSSSSSSSSSBBBBBBBBBSSN.",
-  "..SSSSMMMMMSSSSSSSSSSBBBBBBBBBSN..",
-  "...NSSSMMMSSSSSSSSSSSBBBBBBBBBNN..",
-  "...NNSSMMMSSSSSSSSSSSSSBBBBBBNN...",
-  "....NSSSMSSSSSSSSSSSSSSSSSSSSS....",
-  ".....NNSSSSSSSSSSSSSSSSSSSSSS.....",
-  "......NNSSSSSSSSSSSSSSSSSSSS......",
-  "........NNSSSSSSSSSSSSSSNN........",
-  ".........NNNSSSSSSSSSSNNN.........",
-  "............NNNNNNNNNN............"
+  ".............NNNNNNNN.............",
+  "..........NNNNWWWWWWNNNN..........",
+  "........NNNWWWWWWWWWWWWNNN........",
+  ".......NNWWWWWWWWWWWWWWWWNN.......",
+  "......NWWWWWWWWWXXXXWWWWWWNN......",
+  ".....NWWWWWWWWWXXXXXXWWWMMSSN.....",
+  "....NWWWWWWWWWWWXXXXWWWWMMWSWN....",
+  "...NWWWWWWWWWWWWWWWWWMMWMMWMMWN...",
+  "..NNWWWWWWWWWWWWWWWWWMMWMMWMMSNN..",
+  "..NWWWWWWWWWWWWWWWWWWWMMMMMMSSWN..",
+  ".NNWWWWWWWWWWWWWWWWWWWMMMMMMSSSNN.",
+  ".NWWWWWXXXXWWWWWWWWWWWWMMMMWSSSWN.",
+  ".NWWWWXXXSXXWWWWWMMWWWWMMMMWSSSWN.",
+  "NNWWWXXSSSSSXWWWWMMWWWWWMMWWSXXXNN",
+  "NWWWWXSSSSSSSWMMWMMWMMWWMMWSSXXXWN",
+  "NWWWWWXSSSSSWWMMWMMWMMWWWWWSSSSSWN",
+  "NWWWWWWXSSSWWWWMMMMMMWWWWWWSSSSSWN",
+  "NWWWWWWWWWWWWWWMMMMMMWWWWWWSSSSSWN",
+  "NWWWWWWWWWWWWWWWMMMMWWWWWWWSSSSSWN",
+  "NWWWWWWWWWWWWWWWMMMMWWWXXXXSSSSSWN",
+  "NNWWWWWWWMMWWWWWWMMWWWXXXXXXSSSSNN",
+  ".NWWWWWWWMMWWWWWWMMWWXXWWWWXXSSSN.",
+  ".NWWWWMMWMMWMMWWWWWWWXWWWWWWXSSWN.",
+  ".NNWWWMMWMMWMMWWWWWWWWWWWWWWSSSNN.",
+  "..NWWWWMMMMMMWWWWWWWWWWWWWWSSSSN..",
+  "..NNWWWMMMMMMWWWWWWWWWSSSSSSSSNN..",
+  "...NWWWWMMMMWWWWWWWWSSSSSSSSSSN...",
+  "....NWWWMMMMWWWWWWSSSSSSSSSSSN....",
+  ".....NSSWMMWWWXSSSSSSSSSSSSSN.....",
+  "......NSSMMSXXXXXSSSSSSSSSSN......",
+  ".......NSSSSXXXXXSSSSSSSSNN.......",
+  "........NNSSSSSSSSSSSSSNNN........",
+  "..........NNNSSSSSSSNNNN..........",
+  ".............NNNNNNNN............."
  ]
 }

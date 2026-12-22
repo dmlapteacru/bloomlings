@@ -6,7 +6,7 @@
  "theme": "objects",
  "forLevel": 6,
  "w": 38,
- "h": 24,
+ "h": 23,
  "rows": [
   "......................................",
   "..............NNNNNN..................",
@@ -27,13 +27,12 @@
   ".NRRRRRRBNNYYNNNNNNNNNNNNNNNWWWWWWWWN.",
   ".NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.",
   "NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
-  "NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
   "NRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRN",
   "NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
   ".NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.",
   "......................................"
  ],
- "N": 621,
+ "N": 583,
  "colours": 6,
  "volumes": {
   "N": 146,
@@ -183,5 +182,6 @@
  "family": "Одежда и аксессуары",
  "subject": "кроссовок",
  "source": "оригинальный",
- "redrawn": "2026-12-22"
+ "redrawn": "2026-12-22",
+ "usedBy": "L0008"
 }

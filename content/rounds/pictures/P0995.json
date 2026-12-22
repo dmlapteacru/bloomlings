@@ -11,7 +11,7 @@
  "source": "оригинальный",
  "forLevel": 25,
  "w": 42,
- "h": 41,
+ "h": 40,
  "rows": [
   "...EEEEEEE......................EEEEEEE...",
   "..ERRRRRRREE......PPP.PPP.....EERRRRRRRE..",
@@ -25,7 +25,6 @@
   ".ERRRRRWRRRRRRREGGGGMGGGGMERRRRRRRWRRRRRE.",
   ".ERRRRRRRRRRRREEGGGGMGGGGMMERRRRRRRRRRRRE.",
   ".EEEEEEEEEEEREEWGGGGMGGGGMMEEREEEEEEEEEEE.",
-  ".EWWWWWWWWWWEGGWGGGGGGGGGMMMMEWWWWWWWWWWE.",
   ".EWWWWWWWWWWEGGWGGGGGGGGGMMMMEWWWWWWWWWWE.",
   ".EWWWWWWWWWWEGGGJJJGGGGJJJMMMEWWWWWWWWWWE.",
   "..EEEEEEEEEEMGGGJWJGGGGJWJMMMMEEEEEEEEEE..",
@@ -55,7 +54,7 @@
   "............EOOOOOOOOOOOAAAAAE............",
   "............EEEEEEEEEEEEEEEEEE............"
  ],
- "N": 1223,
+ "N": 1183,
  "colours": 9,
  "volumes": {
   "C": 259,
@@ -74,5 +73,6 @@
  "history": [],
  "note": null,
  "decidedAt": "2026-11-01",
- "redrawn": "2026-12-22"
+ "redrawn": "2026-12-22",
+ "usedBy": "L0049"
 }

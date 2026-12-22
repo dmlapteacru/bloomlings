@@ -1,8 +1,8 @@
 {
  "code": "P1181",
  "state": "used",
- "usedBy": "L0029",
- "version": 1,
+ "usedBy": "L0026",
+ "version": 2,
  "title": "Синий мешочек с золотой застёжкой",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Магические предметы",
@@ -16,77 +16,84 @@
   "25–60",
   "61+"
  ],
- "w": 28,
- "h": 29,
- "N": 603,
- "colours": 7,
+ "w": 30,
+ "h": 31,
+ "N": 692,
+ "colours": 8,
  "volumes": {
+  "B": {
+   "cells": 263,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
   "N": {
-   "cells": 212,
+   "cells": 129,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "Y": {
-   "cells": 93,
+   "cells": 109,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
-  "B": {
-   "cells": 77,
-   "name": "Вода",
-   "hex": "#36B7DA"
+  "E": {
+   "cells": 92,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
-  "V": {
-   "cells": 71,
-   "name": "Слива",
-   "hex": "#7851A5"
+  "W": {
+   "cells": 58,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "S": {
+   "cells": 16,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   },
   "O": {
-   "cells": 60,
+   "cells": 15,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "C": {
-   "cells": 60,
+   "cells": 10,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
-  "R": {
-   "cells": 30,
-   "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#FFF5C7"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "............OOOO............",
-  "........OOOOYYYYYOOO........",
-  "......YOOOYYYOOYYYYYYY......",
-  "....YYYOOOOOOOOOOOOOOYYY....",
-  "....YYYYCCCOOOOOOOOCYYYY....",
-  "....YYYYYYCCCCCCOOCYYYYY....",
-  ".....OOOOYYYYYYYYYYYOOO.....",
-  "......OOOYYYYYYYYYYNOO......",
-  "......ONNNNNYRRRYYNNNO......",
-  "......YYYNNYRRRRRYYYYY......",
-  "......YYYYOYRCRRROYYYNN.....",
-  "....NNBNNOOYRRRRROOCNNNN....",
-  "....NBBNNNNYRRRRRNCCCNNNN...",
-  "...NBBBNBNNYRRRRNNNCCCNNNN..",
-  "..NNBBBBBNNYRRRRNNNNCCNNNN..",
-  ".NNBBBBBBBNNYYYYNNNNNCNNNNN.",
-  ".NNBBNBBBBNNNNNNNNNNNCYNNNN.",
-  "NNNBBNBBBBNNBBBBNNNNNYYNNNNN",
-  "NNNBNNBBBBBBBBBBNNNNNCCCNNNN",
-  "NNNNNNBBBBBBBBBBNNNNNCCCCNNN",
-  "NVVNNNNBBBBBBBBBNNNNCCCCCNNN",
-  "VVVNNNNBBBBBBBBNNNNNCCCCCCNN",
-  ".VVVNNNNNBBBBNNNNNNNCCCCCCC.",
-  ".VVVNNNNNNNNNNNNNNNNCCCCCCC.",
-  "..VVVVVNNNNNNNNNNNNNCCCCCV..",
-  "...VVVVVNNNNNNNNNNNNNNNNVV..",
-  "....VVVVVVVVVVVNNVVVVVVVV...",
-  ".....VVVVVVVVVVVVVVVVVV.....",
-  ".........VVVVVVVVVV........."
+  "...........EEE..EEE...........",
+  "..........EYYYEEYYYE..........",
+  ".........EYYCCEYYCCYE.........",
+  ".........EYYYYEYYYYYE.........",
+  ".........EYYYYEYYYYYE.........",
+  ".........EEYYOEEYOOEE.........",
+  ".......EEEYEEEYYEEEYEEE.......",
+  ".....EEYYCCCYYYYYYYYYYYEE.....",
+  "....EEYYCCYYYYYOOOOYYYYYEE....",
+  "...EEYYCYYEEEEEEEEEOOOYYYEE...",
+  "...EYYYYEEEBBBBBBBBEEEOYYYE...",
+  "..EYYYYEBBBBBBBBBBBBBBEOYYYE..",
+  "..EYYYEBBBBNBBBBBBNBBBBEOYYE..",
+  "..EYYYEBBBBNBBBBBBNBBBBEOYYE..",
+  "..EYYYENBBBNBBBBBBNBBBNEOYYE..",
+  "..EEEEENBBBNBBBBBBNBBBNEEEEE..",
+  "..NBBBNBBBBBBBBBBBBBBBBNBNNN..",
+  "..NBBBNBBBBBBWWWWBBBBBBNBNNN..",
+  ".NBBBBBBBBBBBWWWWBBBBBBBBNNNN.",
+  ".NBBSSBBBBWWWBWWBWWWBBBBBNNNN.",
+  ".NBBSSBBBBWWWWYYWWWWBBBBBNNNN.",
+  ".NBSSBBBBBWWWYYYYWWWBBBBBNNNN.",
+  ".NBSSBBBBBBBBYYYYBBBBBBBNNNNN.",
+  ".NBSSBBBBBBWWWYYWWWBBBBBNNNNN.",
+  ".NBSSBBBBBWWWWWWWWWWBBBNNNNNN.",
+  ".NBBBBBBBBWWWWBBWWWWBBNNNNNNN.",
+  "..NBSSBBBBBWWBBBBWWBBNNNNNNN..",
+  "..NBSSBBBBBBBBBBBBBBNNNNNNNN..",
+  "...NNBBBBBBBBBBBBBNNNNNNNNN...",
+  "....NNBBBBBBBBBBNNNNNNNNNN....",
+  "......NNNNNNNNNNNNNNNNNN......"
  ]
 }

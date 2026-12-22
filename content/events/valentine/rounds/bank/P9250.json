@@ -1,5 +1,9 @@
 {
  "picture": "P9250",
  "candidates": [],
- "rejected": []
+ "rejected": [
+  {
+   "reason": "минимум подов 40 больше бюджета 25–39 по W=1521"
+  }
+ ]
 }

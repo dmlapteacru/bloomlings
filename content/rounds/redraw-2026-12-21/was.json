@@ -88,7 +88,7 @@
   "stuck": 0.63
  },
  "26": {
-  "picture": "P1014",
+  "picture": "P1181",
   "cls": "Normal",
   "recipe": "links+hidden",
   "intro": null,
@@ -107,10 +107,11 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.32,
-  "stuck": 0.53
+  "stuck": 0.53,
+  "swapped": true
  },
  "29": {
-  "picture": "P1181",
+  "picture": "P1014",
   "cls": "Normal",
   "recipe": "links+hidden",
   "intro": null,
@@ -129,7 +130,8 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.32,
-  "stuck": 1.64
+  "stuck": 1.64,
+  "swapped": true
  },
  "34": {
   "picture": "P0043",
@@ -1479,7 +1481,7 @@
   "stuck": 0.8
  },
  "180": {
-  "picture": "P0983",
+  "picture": "P0364",
   "cls": "Super Hard",
   "recipe": "links+latch+hidden",
   "intro": null,
@@ -1498,7 +1500,8 @@
   "channelKind": null,
   "greedyLoses": true,
   "forced": 0.18,
-  "stuck": 1.36
+  "stuck": 1.36,
+  "swapped": true
  },
  "183": {
   "picture": "P0947",
@@ -1634,7 +1637,7 @@
   "stuck": 1.5
  },
  "196": {
-  "picture": "P0364",
+  "picture": "P0983",
   "cls": "Normal",
   "recipe": "links",
   "intro": null,
@@ -1653,7 +1656,8 @@
   "channelKind": null,
   "greedyLoses": true,
   "forced": 0.27,
-  "stuck": 0.55
+  "stuck": 0.55,
+  "swapped": true
  },
  "203": {
   "picture": "P0282",
@@ -2121,7 +2125,7 @@
   "stuck": 0.95
  },
  "239": {
-  "picture": "P0980",
+  "picture": "P0988",
   "cls": "Normal",
   "recipe": "canal+links",
   "intro": null,
@@ -2140,10 +2144,11 @@
   "channelKind": null,
   "greedyLoses": false,
   "forced": 0.08,
-  "stuck": 1.71
+  "stuck": 1.71,
+  "swapped": true
  },
  "240": {
-  "picture": "P0988",
+  "picture": "P0980",
   "cls": "Super Hard",
   "recipe": "links+canal+shutters",
   "intro": null,

@@ -8,7 +8,6 @@
    "cls": "Normal",
    "intro": false,
    "recipe": "links",
-   "gen": "2026-12-13",
    "level": {
     "id": 1,
     "title": "Дом-гармошка",
@@ -262,8 +261,6 @@
    "columns": 4,
    "linked": 8,
    "hidden": 0,
-   "slot": "after-hard",
-   "inZone": true,
    "random": {
     "runs": 100,
     "wins": 77,
@@ -462,30 +459,7 @@
     "seconds": 468.2
    },
    "dosePos": 0.8,
-   "blend": 0.2,
-   "tune": {
-    "steps": [
-     {
-      "t": 0.11,
-      "q": 0.975
-     },
-     {
-      "t": 0.27,
-      "q": 0.525
-     },
-     {
-      "t": 0.2,
-      "q": 0.8
-     }
-    ],
-    "links": {
-     "pairs": 4,
-     "traps": 3,
-     "forced": 0.28,
-     "greedy": null
-    },
-    "seconds": 9
-   },
+   "gen": "2026-12-13",
    "checks": {
     "forced": 0.28,
     "opening": null,
@@ -539,9 +513,7 @@
      }
     }
    },
-   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
-   "seed": 1,
-   "attempt": 1
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)"
   }
  ],
  "rejected": [],
@@ -570,6 +542,8 @@
    "offset": 0.77,
    "quick": 0.8,
    "at": "2026-12-22"
-  }
- }
+  },
+  "Super Hard|links+latch+hidden|Super Hard": {}
+ },
+ "placed": []
 }

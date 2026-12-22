@@ -22,47 +22,47 @@
   "A": {
    "cells": 379,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
   "O": {
    "cells": 220,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "C": {
    "cells": 174,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
   "N": {
    "cells": 173,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "B": {
    "cells": 163,
    "name": "Вода",
-   "hex": "#36B7DA"
+   "hex": "#00AAD2"
   },
   "E": {
    "cells": 88,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
   },
   "P": {
    "cells": 33,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   },
   "D": {
    "cells": 6,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "R": {
    "cells": 3,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   }
  },
  "approvedAt": "2026-11-01",

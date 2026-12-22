@@ -27,27 +27,27 @@
   "C": {
    "cells": 459,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
   "S": {
    "cells": 405,
    "name": "Небо",
-   "hex": "#A8E2F5"
+   "hex": "#ACF0FF"
   },
   "N": {
    "cells": 245,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "D": {
    "cells": 66,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "P": {
    "cells": 41,
    "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#F96B91"
   }
  },
  "approvedAt": "2026-11-01",

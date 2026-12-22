@@ -2,7 +2,7 @@
  "code": "P0404",
  "state": "used",
  "usedBy": "L0130",
- "version": 1,
+ "version": 2,
  "title": "Город в раскрытом веере",
  "theme": "Невозможная архитектура",
  "family": "Дома и архитектура",
@@ -12,102 +12,102 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "25–60",
   "61+"
  ],
- "w": 42,
- "h": 41,
- "N": 1166,
+ "w": 44,
+ "h": 42,
+ "N": 1216,
  "colours": 9,
  "volumes": {
   "E": {
-   "cells": 338,
+   "cells": 310,
    "name": "Кора",
-   "hex": "#6A3A1E"
-  },
-  "S": {
-   "cells": 254,
-   "name": "Небо",
-   "hex": "#A8E2F5"
-  },
-  "B": {
-   "cells": 129,
-   "name": "Вода",
-   "hex": "#36B7DA"
-  },
-  "R": {
-   "cells": 104,
-   "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#5E3019"
   },
   "Y": {
-   "cells": 97,
+   "cells": 205,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
-  "P": {
-   "cells": 64,
-   "name": "Лепесток",
-   "hex": "#EB799C"
+  "N": {
+   "cells": 191,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "S": {
+   "cells": 128,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "B": {
+   "cells": 106,
+   "name": "Вода",
+   "hex": "#00AAD2"
   },
   "G": {
-   "cells": 62,
+   "cells": 78,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
-  "O": {
-   "cells": 60,
-   "name": "Тыква",
-   "hex": "#EF8A32"
+  "R": {
+   "cells": 72,
+   "name": "Ягода",
+   "hex": "#D1283C"
   },
   "C": {
-   "cells": 58,
+   "cells": 69,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
+  },
+  "P": {
+   "cells": 57,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  ".................EEEEEEEE.................",
-  ".............EEEEESSSSEEEEEEE.............",
-  "...........EEEEEESSSSSERREESEEE...........",
-  ".........EEEEEEREESSSEERRRESSSSEE.........",
-  "........EESSEERRREESEERRRRRSSSSSEE........",
-  ".......EESSSERRRRREEERRRRRRRESSSSEE.......",
-  "......EESSSERRRRRRRERRRRRRRREESSSSEE......",
-  ".....EESSSEERRRRRRREEGGGGGGGEEBSSSSEE.....",
-  ".....EEESSEEYYYYYYYEEGGGGGGGEBBSEESSE.....",
-  "....EEREESSEYYYYYYYEEGGGGGGGEBEEERESSE....",
-  "....EERRESSEYYYYYYYEEGGCCCGGEBEERREESEE...",
-  "...EERRRRESEYYCCCYYEEGGCCCGGEBRRRRREEEE...",
-  "...ERRRRREEEYYCCCYYEEGGCCCGGEERRRRRREEE...",
-  "..ERRRRRRREEYYCCCYYEEGGCCCGGEERRRRRRREEE..",
-  ".EERRRRRRRREYYCCCYYEEGGCCCGGERRRRRRRREEE..",
-  ".EEPPPPPPPEEYYCCCYYEEGGGGGGGEEOOOOOOOESEE.",
-  ".EEPPPPPPPEEYYYYYYYEEGGGGGGGEEOOOOOOOESSE.",
-  ".EEPPPPPPPEEYYYYYYYEEGGGGGGGEEOOOOOOOESSE.",
-  ".EEPPCCCPPEEYYYYYYYEEEEEEEEEEEOCCCCOOESSE.",
-  ".EEPPCCCPPEEEEEEEEEEBBSSSSBBSEOCCCCOOESSE.",
-  ".EEPPCCCPPESSSSBBSSSBBSSSBBSSEOCCCCOOESSSE",
-  "ESEPPCCCPPESSSSBBSSSBBSSSBBSSEOCCCCOOESSSE",
-  "ESEPPPPPPPESSSSBBSSSBBSSSBBSSEOOOOOOOESSSE",
-  "ESEPPPPPPPESSSSSBBSSBBSSBBSSSEOOOOOOOESSSE",
-  ".EEPPPPPPPESSSSSBBSSBBSSBBSSSEOOOOOOOESSS.",
-  "..EEPPPPPPESSSSSBBSSBBSSBBSSSEOOOOOOEEEE..",
-  "...EEEEEEEBBSSSSBBBSBBSBBBSSSEEEEEEEEEE...",
-  ".....ESSSSBBBSSSSBBSBBSBBSSSSBBBSSSSEE....",
-  "......SSSSSBBBSSSBBSBBSBBSSSBBBSSSSS......",
-  ".......EESSSBBBSSBBSBBSBBSSBBBSSSEE.......",
-  "........EESSSBBBSSBBBBBBSSSBBSSSEE........",
-  ".........EESSSBBSSBBBBBBSSBBSSSEE.........",
-  "..........EESSSBBSBEEEEBSBBBSSEE..........",
-  "............SSSBBBEEYYEEBBBSSS............",
-  ".............EEBBEEYYYYYEBEEE.............",
-  "..............EEEEYYYYYYEEEE..............",
-  "...............EEEYYYYYYEEE...............",
-  "................EEYYYYYYEE................",
-  ".................EYYYYYYE.................",
-  "..................EEYYYY..................",
-  "...................EEEE..................."
+  ".................EEEEEEEEEE.................",
+  "..............EEEYYYYYYYYYYEEE..............",
+  "............EEYYYYYYYYYYYYYYYYEE............",
+  "..........EEYYYYYYNNNNNNNNYYYYYYEE..........",
+  ".........EYYYYYNNNNNNNNNNNNNNYYYYYE.........",
+  "........EYYYYNNNNNNNNENNNNNNNNNYYYYE........",
+  ".......EYYYNCCNNNNNNERENNNNNNNNNNYYYE.......",
+  "......EYYYNCCCCNNNNERRRENNNNNNCCNNYYYE......",
+  ".....EYYYNNCCCCNNNERRRRRENNNNNNNNNNYYYE.....",
+  "....EYYYNNNNCENNNERRRRRRRENNNENNNNNNYYYE....",
+  "...EYYYNNNNNENENERRRRRRRRRENENENNNNNNYYYE...",
+  "...EYYNNNNNENNNENECCCCCCCCEENNNENNCCNNYYE...",
+  "..EYYYNNCCENNNNNEECCCCCCCCENNNNNENNNNNYYYE..",
+  "..EYYNNNNENNNNNNNECYYCCYYCENNNNNNENNNNNYYE..",
+  ".EYYYNEENNEGGGGGGECYYCCYYCEGGGGGGENEENNYYYE.",
+  ".EYYNERRENEGGGGGGECYYCCYYCEGGGGGGEERRENNYYE.",
+  ".EYYERRRREEGGYYGGECCCCCCCCEGGYYGGERRRRENYYE.",
+  "EYYYRRRRRREGGYYGGECCCCCCCCEGGYYGGERRRRREYYYE",
+  "EYYNEPPPPPEGGYYGGECYYCCYYCEGGYYGGEPPPPPENYYE",
+  "EYYNEPPPPPEGGGGGGECYYCCYYCEGGGGGGEPPPPPENYYE",
+  "EYYNEPYYPPEGGGGGGEEEEEEEEEEGGGGGGEPYYPPENYYE",
+  "EYYNEPYYPPEGGYEEEEEEESSEEEEEEEYGGEPYYPPENYYE",
+  "EYYNEPYYPPEGEEESBBBBESSEBBBBSEEEGEPYYPPENYYE",
+  ".EYYEPPPPPEEESSSSBBBESSEBBBSSSSEEEPPPPPEYYE.",
+  "..EYYPPPPEEBEESSSBBBESSEBBBSSSEEBEEPPPPYYE..",
+  "...EYYYYEEBBBESSSBBBESSEBBBSSSEBBBEEYPYYE...",
+  "....EEYEESBBBBESSSBBESSEBBSSSEBBBBSEEYEE....",
+  "......EESSSBBBESSSBBESSEBBSSSEBBBSSSEE......",
+  ".......ESSSSBBBESSBBESSEBBSSEBBBSSSSE.......",
+  "........ESSSSBBEESSBESSEBSSEEBBSSSSE........",
+  ".........ESSSBBBESSBEEEEBSSEBBBSSSE.........",
+  "..........ESSSBBEESBBEEBBSEEBBSSSE..........",
+  "...........EESSBBESSBEEBSSEBBSSEE...........",
+  ".............ESSBBESBEEBSEBBSSE.............",
+  "..............ESSBEEBEEBEEBSSE..............",
+  "...............ESSBEEEEEEBSSE...............",
+  "................ESSERRRRESSE................",
+  ".................EERRRRRREE.................",
+  "..................ERRYYRRE..................",
+  "..................ERRRRRRE..................",
+  "...................ERRRRE...................",
+  "....................EEEE...................."
  ]
 }

@@ -1,8 +1,8 @@
 {
  "code": "P1014",
  "state": "used",
- "usedBy": "L0026",
- "version": 1,
+ "usedBy": "L0029",
+ "version": 2,
  "title": "Кресло-радуга из шарфа",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Мебель и уютные уголки",
@@ -16,91 +16,91 @@
   "25–60",
   "61+"
  ],
- "w": 35,
+ "w": 36,
  "h": 33,
- "N": 963,
+ "N": 946,
  "colours": 9,
  "volumes": {
-  "P": {
-   "cells": 294,
-   "name": "Лепесток",
-   "hex": "#EB799C"
-  },
-  "N": {
-   "cells": 150,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
-  },
-  "C": {
-   "cells": 143,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
-  "G": {
-   "cells": 105,
-   "name": "Лист",
-   "hex": "#6DBE45"
-  },
-  "Y": {
-   "cells": 83,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
-  },
-  "B": {
-   "cells": 59,
-   "name": "Вода",
-   "hex": "#36B7DA"
-  },
-  "D": {
-   "cells": 54,
-   "name": "Земля",
-   "hex": "#334B48"
-  },
-  "O": {
-   "cells": 43,
-   "name": "Тыква",
-   "hex": "#EF8A32"
+  "E": {
+   "cells": 234,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "R": {
-   "cells": 32,
+   "cells": 146,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
+  },
+  "P": {
+   "cells": 132,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "O": {
+   "cells": 98,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "K": {
+   "cells": 78,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "C": {
+   "cells": 78,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "Y": {
+   "cells": 74,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "G": {
+   "cells": 60,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "B": {
+   "cells": 46,
+   "name": "Вода",
+   "hex": "#00AAD2"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  ".....PPPBBBBBNNNNYYYYYPPPPP........",
-  "....PPPPPBBBNNNNNNYYYYPPPPP........",
-  "...PPPPPPPNNNNNNNNOOOOPDPPPP.......",
-  "..PPPPPPPPNNNNNNNNOODGGGDPPP.......",
-  "..PPPPPPPPDDDDNNNDGGGGGGDPPPPP.....",
-  ".PPPPBPPPPDGGGGGGGGGGGGGDPPPPPP....",
-  ".PPBBBBNNPDGGGGGGGGGGGGGGPPPYYYYY..",
-  ".PNBBBBNNPDGGGGGGGGGGGGGGPPYYYYBBB.",
-  ".NNBBBYYYYDGGGGGGGGGGGGGGDYYYYBBBBB",
-  "NNNNYYYYYYYYGGGGGGGGGGGGGDOYYBBBNNN",
-  "NNNNYYYYYYPPPPGGGGGGGGGGGGOONNBNNNP",
-  "NNNYYYYYPPPPPPPGGGGGGGGGGGDONNNNPPP",
-  "NNNYYYYPPPPPPPPPGGGGGDDDDPPPPPNPPPP",
-  "NNOOYYPPPPPPPPPPPDDDBYYYYYPPPPPPPPP",
-  "NNOOOYPPPPPPRPPPPBBBBBYYYYYPPPPPPPP",
-  "NNOOOOPPPPRRRRPPPDBBBBBYYYYYPPPPPPP",
-  ".NOOORPPPPRRPPPPPDBBBBBBYYYYPPPPPPP",
-  ".DOOORPPPPRRPPPPPDBBBBBBYYYYRPPPPP.",
-  "..OOORPPPPPPPPPPPNBBNNNNYYYYRPRPP..",
-  "..DOORPPPPPPPPPPPNBBNNNNYYOORRRPPP.",
-  "..NNOOPPPPDDDPPPNNNNNNNNOOOORCCPPP.",
-  "..NNNNPPPCCCCPPPNNNNNNNNOOOOCCCCD..",
-  "..NNNNPPPCCCCDDNNNNNNNNNONNNCCCCDD.",
-  "..NNNNNNNDDDCDPPPPPPPPPPPNNNDCCCCCC",
-  "..NNNNNNNCCCCCPPPPPPPPPPPNNNCCCCCCC",
-  "...NNNNCCCCCCCCPPPPPPPPPPPNCCCCCCCC",
-  "....NNCCCCCCCCCCDPPPPPPPPPNCCCCCCCC",
-  "......CCCCCCCCCCDPPPPPPRPNNCCCCCCCC",
-  "......CCCCCCCCCCDPPPRRRRRNNCCCCCCCC",
-  "......CCCCCCCCCCDPPRRRRRR..CCCCCCCC",
-  "......CCCCCCCCCC.............DDDD..",
-  ".......CCCCCCCC....................",
-  ".........DDDD......................"
+  "....................................",
+  "..............EEEEEEEE..............",
+  "...........EEERRRRRRRREEE...........",
+  ".........EERRRRRRRRRRRRRREE.........",
+  "........EERRRRRROOOORRRRRREE........",
+  ".......ERRRRROOOOOOOOOORRRRRE.......",
+  "......ERRRROOOOOOOOOOOOOORRRRE......",
+  ".....ERRRROOOOYYYYYYYYOOOORRRRE.....",
+  "....EERRROOOYYYYYYYYYYYYOOORRREE....",
+  "....ERRROOOYYYYGGGGGGYYYYOOORRRE....",
+  "...ERRROOOYYYGGGGGGGGGGYYYOOORRRE...",
+  "...ERRROOYYYGGGGBBBBGGGGYYYOORRRE...",
+  "...ERROOOYYGGGBBBBBBBBGGGYYOOORRE...",
+  "..ERRROOYYYGGBBBBRRBBBBGGYYYOORRRE..",
+  "..ERRROOYYGGGBBRRRRRRBBGGGYYOORRRE..",
+  "..EEEEEOYYGGBBBRRRRRRBBBGGYYOEEEEE..",
+  ".EEPPPPEEEEEEEEEEEEEEEEEEEEEEPPPPEE.",
+  ".EPKKKKPEEEEEEEEEEEEEEEEEEEEPKKKKPE.",
+  "EPKPPPPKPEEEEEEEEEEEEEEEEEEPKPPPPKPE",
+  "EPKPKKPKPEEEEEEEEEEEEEEEEEEPKPKKPKPE",
+  "EPKPPKPKPECCCCCCCCCCCCCCCCEPKPKPPKPE",
+  "EPPKPPPKPECCCCCCCCCCCCCCCCEPKPPPKPPE",
+  "EEPPKKKPECOOCCOOCCOOCCOOCCCEPKKKPPEE",
+  "EEEPPPPEECCCCCCCCCCCCCCCCCCEEPPPPEEE",
+  "EKKKKKKKECCCCCCCCCCCCCCCCCCEKKKKKKKE",
+  "EPPPPPPPEEEEEEEEEEEEEEEEEEEEPPPPPPPE",
+  "EPPPPPPPERRROOOYYYGGGBBBRRREPPPPPPPE",
+  "EKKKKKKKERRROOOYYYGGGBBBRRREKKKKKKKE",
+  "EPPPPPPPERRROOOYYYGGGBBBRRREPPPPPPPE",
+  "EPPPPPPPERRROOOYYYGGGBBBRRREPPPPPPPE",
+  "EKKKKKKKEREROEOYEYGEGBEBREREKKKKKKKE",
+  "EPEPEPEPEREROEOYEYGEGBEBREREPEPEPEPE",
+  "...................................."
  ]
 }

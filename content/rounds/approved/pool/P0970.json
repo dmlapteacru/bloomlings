@@ -2,7 +2,7 @@
  "code": "P0970",
  "state": "used",
  "usedBy": "L0221",
- "version": 1,
+ "version": 2,
  "title": "Скамейка из двух абрикосов",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Мебель и уютные уголки",
@@ -12,94 +12,98 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "25–60",
   "61+"
  ],
- "w": 41,
- "h": 33,
- "N": 1014,
+ "w": 42,
+ "h": 38,
+ "N": 1292,
  "colours": 9,
  "volumes": {
-  "O": {
-   "cells": 455,
-   "name": "Тыква",
-   "hex": "#EF8A32"
-  },
-  "P": {
-   "cells": 142,
-   "name": "Лепесток",
-   "hex": "#EB799C"
-  },
-  "M": {
-   "cells": 93,
-   "name": "Мох",
-   "hex": "#2F7D45"
-  },
-  "G": {
-   "cells": 89,
-   "name": "Лист",
-   "hex": "#6DBE45"
-  },
-  "Y": {
-   "cells": 85,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "E": {
+   "cells": 304,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "A": {
-   "cells": 83,
+   "cells": 222,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
+  },
+  "O": {
+   "cells": 208,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "Z": {
+   "cells": 170,
+   "name": "Песок",
+   "hex": "#DCB49B"
   },
   "R": {
-   "cells": 34,
+   "cells": 154,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
-  "D": {
-   "cells": 27,
-   "name": "Земля",
-   "hex": "#334B48"
+  "P": {
+   "cells": 146,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   },
-  "C": {
-   "cells": 6,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "K": {
+   "cells": 38,
+   "name": "Румянец",
+   "hex": "#FFC3E0"
+  },
+  "G": {
+   "cells": 26,
+   "name": "Лист",
+   "hex": "#5AB64C"
+  },
+  "M": {
+   "cells": 24,
+   "name": "Мох",
+   "hex": "#2B793D"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "........AAAAAAA..........................",
-  "......OYYYYYOOOOO...........AAAAAA.......",
-  ".....OOYYYOOOOOOOOO......CYYYYYOOOOO.....",
-  "...OOOYYOOOOOOOOOOOO....YYYYYYOYYYOOOO...",
-  "..COOYYOOOOOOOOOOOOO..CYYYYOOOOOOYYOOOO..",
-  "..OOOYOOOOOOOOOOOOOOOAYYYOOOOOOOOOOOOOO..",
-  ".OOOYYOOOOAOOOOOOOOOOAYYOOOOOOOOOOOOYOOO.",
-  ".OOOYYOOOAAAAOOOOOOOOAYOOOOOOOOOOOOOYYOO.",
-  ".OOOYOOOOAAAAOOOOOOOOOOOOOOOOAAAOOOOOYOOA",
-  "AOOOYOOOOAAAAAOOOOOOOOAOOOOOAAAAOOOOOYOOA",
-  "AOOOYOOOOAAAOOOOOOOOOOAOOOOAAAAAOOOOOYOOA",
-  "AOOOYOOOOAAOOOOOOOOOOOAOOOOAAAAOOOOOOYOOA",
-  "AOOOYOOOOAAAOORRRRRRRRRRRRRAAAOOOOOOOYOOA",
-  "AOOOYYOOOAAPPPRPPPPPPPPPPPPPPRRROOOOOYOOA",
-  "AOOOOYOOPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOOOA",
-  ".OOOOYOPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOOO.",
-  ".OOOOOOPPPPPPPPPPPPPPPPPPPPPPPPPPPPPOOOO.",
-  "..OOOOORRRPPPPPPPPPPPPPPPPPPPPPPPPPPOAA..",
-  "..GGGGDOYYYRRRRPPPPPPPPPPPPPPPRRRRROOAGG.",
-  "..DGGGDOOOOYYYYRRRRROOOOYYYYYYYYYYYOOAGG.",
-  "..GGGMMOOOOOOOOYYYOOOOOOOOOYYYOOOOOOMMGG.",
-  "..GGGMMDOOOOOOOOOOOOOOOOOOOOOOOOOOOOMMGG.",
-  "..GGMMMGGGOOOOOOOOOOOOOOOOOOOOOOOOOGMMGM.",
-  "..GGMMMGGGGOOOOOOOOOOOOOOOOOOOOOMMGGGMMM.",
-  "...MMMMGGGMMDAAAAOOCDDDDDMMMDCDDMMGGGMM..",
-  "....MDGGGGMMD...........MMMMD..DMMGGGM...",
-  ".....GGGGGMMM...........MMMM...MMMGGGG...",
-  ".....GGGGMMMD...........DMMD....MMMGGGM..",
-  "....GGGGGMMMD............DC.....MMMGGGM..",
-  "....GGGGGMMM....................MMMMGGM..",
-  "....GGGGMMMM......................MMMGM..",
-  "....GGGMMMD........................DMD...",
-  ".....DMMD................................"
+  "....EEEEEE......................EEEEEE....",
+  "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+  "EZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZE",
+  "EZZZZZEEZZZZZZZZZZZZZZZZZZZZZZZZZZEEZZZZZE",
+  "EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+  "EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+  "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+  "....EAAAAE......................EAAAAE....",
+  "....EAAAAE......................EAAAAE....",
+  "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+  "EZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZE",
+  "EZZZZZEEZZZZZZZZZZZZZZZZZZZZZZZZZZEEZZZZZE",
+  "EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+  "EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE",
+  "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+  "....EAAAAE......................EAAAAE....",
+  "....EAAAAE......................EAAAAE....",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "RPKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKPR",
+  "RPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPR",
+  "RPPPPPPPRRPPPPPPRRPPPPPPRRPPPPPPRRPPPPPPPR",
+  "RPPPPPPPRRPPPPPPRRPPPPPPRRPPPPPPRRPPPPPPPR",
+  "RPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPR",
+  "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+  "...EEOOOOAOMMGGGGGGGMMGGGGGGGMMOAOOOOEE...",
+  "...EOOZZAAOOMMGGGGGGMMGGGGGGMMOOAAZZOOE...",
+  "..EEOZZZAOOOOOMMMMMM..MMMMMMOOOOOAZZZOEE..",
+  "..EOOZZOAOOOOOORROE....EORROOOOOOAOZZOOE..",
+  "..EOOZOOAOOOOOORROE....EORROOOOOOAOOZOOE..",
+  "..EOOZOOAOOOOOORROE....EORROOOOOOAOOZOOE..",
+  "..EOOOOOAOOOOOORROE....EORROOOOOOAOOOOOE..",
+  "..EOOOOOAOOOOORRROE....EORRROOOOOAOOOOOE..",
+  "..EEOOOOAOOOOORROEE....EEORROOOOOAOOOOEE..",
+  "...EOOOOAOOOORRROE......EORRROOOOAOOOOE...",
+  "...EEOOOAAOORRROEE......EEORRROOAAOOOEE...",
+  "....EEOOOAORROOEE........EEOORROAOOOEE....",
+  ".....EEEOAROOEEE..........EEEOORAOEEE.....",
+  ".......EEEEEEE..............EEEEEEE......."
  ]
 }

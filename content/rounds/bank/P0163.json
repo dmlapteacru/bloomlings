@@ -424,6 +424,18 @@
      "links": 3,
      "traps": 2,
      "top": 2
+    },
+    "calm": {
+     "runs": 400,
+     "wins": 97,
+     "share": 0.243,
+     "wilson95": [
+      0.203,
+      0.287
+     ],
+     "borderline": true,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
     }
    },
    "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
@@ -1287,6 +1299,23 @@
     "pressure": {
      "stuck": 1.13,
      "tight": 0.87
+    },
+    "calm": {
+     "runs": 200,
+     "wins": 136,
+     "share": 0.68,
+     "wilson95": [
+      0.612,
+      0.741
+     ],
+     "borderline": false,
+     "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+     "seedBase": 3
+    },
+    "traps": {
+     "links": 3,
+     "traps": 3,
+     "top": 1
     }
    },
    "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)"

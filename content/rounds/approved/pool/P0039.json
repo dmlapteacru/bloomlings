@@ -2,7 +2,7 @@
  "code": "P0039",
  "state": "used",
  "usedBy": "L0079",
- "version": 1,
+ "version": 2,
  "title": "Привидение с чашкой",
  "theme": "batch-0011",
  "family": "Волшебные существа",
@@ -15,74 +15,82 @@
   "25–60",
   "61+"
  ],
- "w": 36,
- "h": 31,
- "N": 745,
- "colours": 6,
+ "w": 34,
+ "h": 34,
+ "N": 876,
+ "colours": 7,
  "volumes": {
-  "C": {
-   "cells": 549,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "W": {
+   "cells": 427,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "N": {
+   "cells": 193,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
   "S": {
-   "cells": 99,
+   "cells": 86,
    "name": "Небо",
-   "hex": "#A8E2F5"
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 58,
+   "name": "Ягода",
+   "hex": "#D1283C"
   },
   "P": {
-   "cells": 72,
+   "cells": 54,
    "name": "Лепесток",
-   "hex": "#EB799C"
-  },
-  "D": {
-   "cells": 13,
-   "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#F96B91"
   },
   "A": {
-   "cells": 8,
+   "cells": 36,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
   "K": {
-   "cells": 4,
+   "cells": 22,
    "name": "Румянец",
-   "hex": "#F9C6D6"
+   "hex": "#FFC3E0"
   }
  },
  "approvedAt": "2026-10-26",
  "rows": [
-  ".........CCCSSS.....................",
-  "......CCCCCCCCCSSS..................",
-  ".....CCCCCCCCCCCSSS.................",
-  "....CCCCCCCCCCCCCSSS................",
-  "...CCCCCCCCCCCCCCCSSS...............",
-  "..CCCCCCCCCCCCCCCCCSSS..............",
-  ".CCCCCCCCCCCCCCCCCCCSSS.............",
-  ".CCCCCCCCCCCCCCCCCCCSSS.............",
-  ".CCCCCCCCCCCCCCCCCCCSSS.............",
-  "CCCCCCCCCCCCCCCCCCCCCSSS..SS........",
-  "CCCCCCCCCCCCCCCCCCCCCSSS.SS.........",
-  "CCCCCCCDDCCCCCDDCCCCCSSS.SS...SS....",
-  "CCCCCCCDDCCCCCDDCCCCCSSS..SS..SS....",
-  "CCCCCCCCCCCCCCCCCCCCCSSS..SS...SS...",
-  "CCCCCKKCCCCCCCCCKKCCCSSS...SS..SS...",
-  "CCCCCCCCCDCCCDCCCCCCCSSS...SS..SS...",
-  "CCCCCCCCCCDDDCCCCCCCCSSS..SS..SS....",
-  "CCCCCCCCCCCCCCCCCCCCCSSS............",
-  "CCCCCCCCCCCCCCCCCCCCCSSS.AAAAAAAA...",
-  "CCCCCCCCCCCCCCCCCCCCCSSS.PPPPPPPP...",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCPPPPPPPPPP.",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCPPPPPPPPPP",
-  "CCCCCCCCCCCCCCCCCCCCCCCCCCPPPPPPP..P",
-  "CCCCCCCCCCCCCCCCCCCCCSSCCCPPPPPPPPPP",
-  "CCCCCCCCCCCCCCCCCCCCCSSS.PPPPPPPPPP.",
-  "CCCCCCCCCCCCCCCCCCCCCSSS.PPPPPPPP...",
-  "CCCCCCCCCCCCCCCCCCCCCSSS.PPPPPPPP...",
-  "CCC..CCCCCC..CCCCCC..CCC............",
-  "CC....CCCC....CCCC....CC............",
-  "CC....CCCC....CCCC....CC............",
-  ".......CC......CC..................."
+  "..................................",
+  "............NNNNNNNNNN............",
+  ".........NNNWWWWWWWWWWNNN.........",
+  ".......NNWWWWWWWWWWWWWWWWNN.......",
+  "......NWWWWWWWWWWWWWWWWWWWWN......",
+  ".....NWWWWWWWWWWWWWWWWWWWWWSN.....",
+  "....NWWWWWWWWWWWWWWWWWWWWWWSSN....",
+  "...NWWWWWWWWWWWWWWWWWWWWWWWSSSN...",
+  "...NWWWWWWNNNWWWWWWWWNNNWWWSSSN...",
+  "...NWWWWWWNWNWWWWWWWWNNNWWWWSSN...",
+  "..NWWWWWWWNNNWWWWWWWWNNNWWWWSSSN..",
+  "..NWWWWWWWNNNWWWWWWWWNNNWWWWSSSN..",
+  "..NWWWWWWWNNNWWWWWWWWNNNWWWWSSSN..",
+  "..NWWWWWWWWWWWWNWWNWWWWWWWWWSSSN..",
+  "..NWWWWPPPWWWWWNNNNWWWWWPPPWSSSN..",
+  "..NWWWWPPPWWWWWWRRWWWWWWPPPSSSSN..",
+  "..NWWWWWWWWWWWWWWWWWWWWWWWWSSSSN..",
+  "..NWWWWWWWWRRRRRRRRRRRRWWWWSSSSN..",
+  "..NWWWWWWWRAAAAAAAAAAAARWWWSSSSN..",
+  "..NWWWWWWWRAAAAAAAAAAAARWWWSSSSN..",
+  "..NWWWWWWWRAAAAAAAAAAAARRRRRSSSN..",
+  "..NWWWNNNNNRRRRRRRRRRRRNNNNNSSSN..",
+  "..NWWNWWWWWNPPPPPPPPPPNWWWWWNSSN..",
+  "..NWWNWWWWWNPPKKPPKKPPNWWWWWNSSN..",
+  "..NWWNWWWWWNPPKKKKKKPPNWWWWWNSSN..",
+  "..NWWWNNNNNPPPKKKKKKPPPNNNNNSSSN..",
+  "..NWWWWWWWRPPPPKKKKPPPPRRRRRSSSN..",
+  "..NWWWWWWWRRPPPPKKPPPPRRWWSSSSSN..",
+  "..NWWWWWWWWRRRRRRRRRRRRWWSSSSSSN..",
+  "..NWWWWNWWWWWWNWWWWNWWWWWSNSSSSN..",
+  "..NWWWNNNWWWWNNNWWNNNWWWSNNNSSSN..",
+  "..NWWNN.NNWWNN.NNNN.NNWWNN.NNSSN..",
+  "..NNNN...NNNN...NN...NNNN...NNNN..",
+  ".................................."
  ]
 }

@@ -1,8 +1,8 @@
 {
  "code": "P0368",
- "state": "used",
- "usedBy": "L0167",
- "version": 1,
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
  "title": "Стеклодувная мастерская в бусине",
  "theme": "Миниатюрные мастерские",
  "family": "Кафе и мастерские",
@@ -16,90 +16,91 @@
   "25–60",
   "61+"
  ],
- "w": 34,
- "h": 32,
- "N": 885,
+ "w": 36,
+ "h": 33,
+ "N": 868,
  "colours": 9,
  "volumes": {
   "P": {
-   "cells": 285,
+   "cells": 256,
    "name": "Лепесток",
-   "hex": "#EB799C"
-  },
-  "C": {
-   "cells": 145,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
-  },
-  "N": {
-   "cells": 98,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#F96B91"
   },
   "V": {
-   "cells": 91,
+   "cells": 155,
    "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#6C489B"
+  },
+  "N": {
+   "cells": 127,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
   "E": {
-   "cells": 91,
+   "cells": 114,
    "name": "Кора",
-   "hex": "#6A3A1E"
-  },
-  "A": {
-   "cells": 90,
-   "name": "Янтарь",
-   "hex": "#A45F28"
-  },
-  "B": {
-   "cells": 42,
-   "name": "Вода",
-   "hex": "#36B7DA"
-  },
-  "G": {
-   "cells": 35,
-   "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5E3019"
   },
   "O": {
-   "cells": 8,
+   "cells": 71,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
+  },
+  "S": {
+   "cells": 38,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "R": {
+   "cells": 37,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
+  "B": {
+   "cells": 37,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "Y": {
+   "cells": 33,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "............NNNNNNNNNN............",
-  ".........NNNPPPPPPPPPPNNN.........",
-  "........NNPPPPPPPPPPPPPPPP........",
-  "......PPPPPPPPPPPPPPPPPPPPPP......",
-  ".....PPPPPPPPPPVVVVPPPPPPPPPP.....",
-  "....PPPPPPPPVVVVVVVVVVPPPPPPPP....",
-  "...PPPPPPPVVVVCCCCCCVVVVPPPPPPN...",
-  "...PPPPPVVVVCCCCCCCCCCVVBBBPPPNN..",
-  "..PPPPPVVVCCCCCCCCCCCCCBBBBBPPPN..",
-  ".NPPPPPVVCCCCCCCCCCCCCBBBBBBPPPPN.",
-  ".NPPPPVVCCCCCCCCCCCCCCCBBBBBPPPPN.",
-  ".NNNNNVCCCCCCCCCCCCCCCCBBBBVVPPPN.",
-  "NPPNNNNNCCCCCCCCCCCEEEEECCCVVPPPPN",
-  "NPPPPVNNNNNNNCCCCCCEGGGECCCVVPPPPN",
-  "NPPPPVCCNNNNNNCCCCCEGGGECCCCVVPPPN",
-  "NPPPVVCCBBBBNNNNNCCEGGGGCCCCVVPPPN",
-  "NPPPVVCCBBBBBECNNNNNGGGGCCCCVVPPPN",
-  "NPPPPVCCBBBBBECCOONNNNGGGECCVVPPPN",
-  "NPPPPVVCBBBBBECCOOGGGNGGGECVVPPPPN",
-  "NPPPPVVEEEEEECCCOOGGGGGGGECVVPPPPN",
-  ".NPPPVVEEEEEECCCOOGGGGGEEEEVVPPPP.",
-  ".NPPPPAAAAAAAAAAAAAAEEEAAAAEEPPPP.",
-  ".NPPPPAAAAAAAAAAAAAAAAAAAAAAEPPPP.",
-  "..NPPPAAAAAAAAAAAAAAAAAAAAAAEPPP..",
-  "..NNPPEEAAEEEEEEEEEEEEEEAAEEPPPP..",
-  "...NPPPEAAEVVVCCCCCCVVVEAAEPPPP...",
-  "....PPPEAAEVVVVVVVVVVVVEAAEPPP....",
-  ".....PPEAAEPPPPVVVVPPPPEAAEPP.....",
-  "......EEAAEPPPPPPPPPPPPEAAEE......",
-  ".......EAAEPPPPPPPPPPPPEAAE.......",
-  ".......EAAEPPPPPPPPPPPPEAAE.......",
-  ".......EEEE.NNNNNNNNNN.EEEE......."
+  "..............VVVVVVVV..............",
+  "...........VVVPPPPPPPPVVV...........",
+  ".........VVPPPPPPPPPPPPPPVV.........",
+  "........VPPPPPPPPPPPPPPPPPPV........",
+  ".......VPPPPPPVVVVVVVVPPPPPPV.......",
+  "......VPPPSSEENNNNNNNNVVPPPPPV......",
+  ".....VPPPSSERRENNNNNNNNNVVPPPPV.....",
+  "....VPPPSSERRRENNNNNNNNNNVBPPPPV....",
+  "....VPPSSERRRRENNNNNNNNNNBBVPPPV....",
+  "...VPPPSVERRRRENNNNNNNNNBBBVPPPPV...",
+  "...VPPPVNERRRRENNNNNNNNNBBNNVPPPV...",
+  "..VPPPVVNERRRRENNNNNNNNBBBNNVVPPPV..",
+  "..VPPPVNEERRRREEENNNNEEEBNNNNVPPPV..",
+  "..VPPPVEOOOOOOOOOENNEBBSENNNNVPPPV..",
+  "EEVPPPVERRREEERRRENNEBBBENNNNVPPPVEE",
+  "YVPPPVNERREOOOERRENEBBBBSENNNNVPPPVY",
+  "YVPPPVNEREOOOOOEREEBBSBBSSENNNVPPPVY",
+  "YVPPPVNEEOOOYOOOEEEBSBBBSSENNNVPPPVY",
+  "EEVPPPVEEOOOYOOOEEEBSBBBSSENNVPPPVEE",
+  "..VPPPVEEOOYYYOOEEEBBBBSSSENNVPPPV..",
+  "..VPPPVEEOYYYYYOEEESSSSSSSENNVPPPV..",
+  "..VPPPVEEOYYYYYOEENESSSSSENNVVPPPV..",
+  "...VPPPEEOYYSYYOEENNEEEEENNNVPPPV...",
+  "...VPPPPEOYYSYYOEENNNNNNNNNVPPPPV...",
+  "....VPPPEOYYSYYOEEEEEEEEEEVVPPPV....",
+  "....VPPPPEEEEEEEEOOOOOOOOVVPPPPV....",
+  ".....VPPPPVVOOOOOOOOOOOOVVPPPPV.....",
+  "......VPPPPPVVOOOOOOOOVVPPPPPV......",
+  ".......VPPPPPPVVVVVVVVPPPPPPV.......",
+  "........VPPPPPPPPPPPPPPPPPPV........",
+  ".........VVPPPPPPPPPPPPPPVV.........",
+  "...........VVVPPPPPPPPVVV...........",
+  "..............VVVVVVVV.............."
  ]
 }

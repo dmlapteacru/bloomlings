@@ -25,32 +25,32 @@
   "R": {
    "cells": 350,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "C": {
    "cells": 86,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
   "N": {
    "cells": 75,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "G": {
    "cells": 37,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
   "D": {
    "cells": 16,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "M": {
    "cells": 10,
    "name": "Мох",
-   "hex": "#2F7D45"
+   "hex": "#2B793D"
   }
  },
  "approvedAt": "2026-11-01",

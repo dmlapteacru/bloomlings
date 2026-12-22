@@ -5929,7 +5929,6 @@
    "cls": "Normal",
    "intro": false,
    "recipe": "latch+links+hidden",
-   "gen": "2026-12-13",
    "level": {
     "id": 1,
     "title": "Пирожное-парашют для ягоды",
@@ -6173,8 +6172,6 @@
    "linked": 2,
    "hidden": 2,
    "latches": 1,
-   "slot": "regular",
-   "inZone": true,
    "random": {
     "runs": 400,
     "wins": 227,
@@ -6388,26 +6385,7 @@
     "seconds": 666.4
    },
    "dosePos": 1,
-   "blend": 0.81,
-   "tune": {
-    "steps": [
-     {
-      "t": 0.46,
-      "q": 0.975
-     },
-     {
-      "t": 0.81,
-      "q": 0.575
-     }
-    ],
-    "links": {
-     "pairs": 1,
-     "traps": 1,
-     "forced": 0.1,
-     "greedy": null
-    },
-    "seconds": 117
-   },
+   "gen": "2026-12-13",
    "checks": {
     "forced": 0.1,
     "opening": null,
@@ -6476,9 +6454,7 @@
      "notes": []
     }
    },
-   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)",
-   "seed": 1,
-   "attempt": 18
+   "engine": "tools/rounds/engine.mjs (pilot v9 + §8 link rule)"
   }
  ],
  "rejected": [],
@@ -6511,5 +6487,6 @@
    "quick": 0.575,
    "at": "2026-12-22"
   }
- }
+ },
+ "placed": []
 }

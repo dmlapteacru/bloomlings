@@ -2,7 +2,7 @@
  "code": "P0283",
  "state": "used",
  "usedBy": "L0149",
- "version": 1,
+ "version": 2,
  "title": "Тапочки с лунными кратерами",
  "theme": "50 новых невозможных предметов и миров — 2026-11-01",
  "family": "Одежда и аксессуары",
@@ -18,75 +18,80 @@
  ],
  "w": 34,
  "h": 34,
- "N": 893,
- "colours": 6,
+ "N": 904,
+ "colours": 7,
  "volumes": {
   "Y": {
-   "cells": 336,
+   "cells": 298,
    "name": "Солнце",
-   "hex": "#F6CB3E"
-  },
-  "V": {
-   "cells": 197,
-   "name": "Слива",
-   "hex": "#7851A5"
-  },
-  "A": {
-   "cells": 132,
-   "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#EDBC29"
   },
   "N": {
-   "cells": 131,
+   "cells": 182,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
+  },
+  "V": {
+   "cells": 166,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "O": {
+   "cells": 118,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   },
   "C": {
-   "cells": 56,
+   "cells": 82,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
-  "S": {
-   "cells": 41,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+  "A": {
+   "cells": 34,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "E": {
+   "cells": 24,
+   "name": "Кора",
+   "hex": "#5E3019"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  ".....NNN..........................",
-  "...NNVVVVV...............NNNN.....",
-  "..NNVVVVVVV.............NNVVVNN...",
-  "..NVVVVVVVVN...........VVVVVVVNN..",
-  ".NVVVVVVVVVNN.........VVVVVVVVVN..",
-  ".NVVVVVVVVVVNN.......VVVVVVVVVVVN.",
-  ".NVVVVVVVVVVYN......NYVVVVVVVVVVN.",
-  "NYVVVVVVVVVVYNN....NNYVVVVVVVVVVN.",
-  "NYVVVVVVVVVVYYNN...NYYVVVVVVVVVVNN",
-  "NYVVVVVVVVVVYYNN..AYYYVVVVVVVVVVYN",
-  "NYYVVVVVVVVYYYYN..AYYYVVVVVVVVVYYN",
-  "NYYYVVVVVVVYYYYANNAYYYYVVVVVVVVYYN",
-  "NYYYYVVVVVYYYYYANNAYYYYVVVVVVVYYYN",
-  "NYYYYYYYYYYYYYYANNAYYYYYYVVVVYYYYN",
-  "NYYYYYYYYYYYYYYYNAYYYYYYYYYYYYYYYN",
-  "NAYYYYYYYYYYYYYYNAYYYYYYYYYYYYYYAN",
-  "NAYYCCCCYYYYYYYYNAYYYYYYYYYYYYYYAN",
-  "NAYYCCCCCYYYYYYYNAYYCCCYYYYYYYYYAN",
-  "NAYCCCCCCYYYYYYYNAYCCCCCYYYYYYYYAN",
-  "NAACCCCCCYYYYYYYNACCCCCCYYYYYYYYAN",
-  ".NAYCCCCCYYYYYYYAACCCCCCYYYYYYYAN.",
-  ".NAYYCCYYYYSSSYYAAYCCCCCYYYYYYYAN.",
-  ".NAAYYYYYYSSSSSYAAYYCCCYYYYYYYAAN.",
-  "..AAYYYYYYSSSSSAAAYYYYYYYYYYYYANN.",
-  "..AAAYYYYYSSSSSNNAYYYYYYSSSSYAAN..",
-  "...AAAYYYYYSSSAANAAYYYYYSSSSSAAN..",
-  "...AAAYYYYYYYYAANAAYYYYYSSSSSAA...",
-  "....NAAYYYYYYYAANAAAYYYYSSSSAAA...",
-  "....NNAAAYYYAAAANNAAYYYYYSSAAA....",
-  ".....NNAAAAAAAAN.NAAAAYYAAAAN.....",
-  "......NNAAAAAANN..NAAAAAAAANN.....",
-  ".......NNNAAANN...NNAAAAAAA.......",
-  ".........NNNN......NNNANNN........",
-  "......................NN.........."
+  "......NNNNN............NNNNN......",
+  "....NNYYYYYNN........NNYYYYYNN....",
+  "...NYYYYYYYYYN......NYYYYYYYYYN...",
+  "..NYYAAYYYYYYON....NOYYYYYYAAYYN..",
+  ".NYYAAOOYYYYYYN....NYYYYYYOOAAYYN.",
+  ".NYAAOOOOYYYYYON..NOYYYYYOOOOAAYN.",
+  ".NYAOOOOOCYYYYON..NOYYYYCOOOOOAYN.",
+  "NYYYOOOOCCYYYYYN..NYYYYYCCOOOOYYYN",
+  "NYYYYOOCCYYYYYYONNOYYYYYYCCOOYYYYN",
+  "NYYYYYCCYYYYYYYONNOYYYYYYYCCYYYYYN",
+  "NYYYYYYYYYAAAYYONNOYYAAAYYYYYYYYYN",
+  "NYYYAYYYYAAOOOYONNOYOOOAAYYYYAYYYN",
+  "NYYAAOYYYAOOOOCONNOCOOOOAYYYOAAYYN",
+  ".NYAOOCYYYOOOCCN..NCCOOOYYYCOOAYN.",
+  ".NYYOCCYYYYCCCON..NOCCCYYYYCCOYYN.",
+  ".NYYYCYYYYYYYYON..NOYYYYYYYYCYYYN.",
+  ".NYYYYYYYYYYYYON..NOYYYYYYYYYYYYN.",
+  ".NYYYOOOOOOYYYON..NOYYYOOOOOOYYYN.",
+  ".NYYOOEEEEEEYYON..NOYYEEEEEEOOYYN.",
+  ".NYOOECCCCCCEYON..NOYECCCCCCEOOYN.",
+  ".NOOECCCCCCCCEON..NOECCCCCCCCEOON.",
+  ".NOECCVVVVVVCCEN..NECCVVVVVVCCEON.",
+  "..NCCVVVVVVVVCCN..NCCVVVVVVVVCCN..",
+  "..NCVVVVVVVVVVCN..NCVVVVVVVVVVCN..",
+  "..NVVVVVVVVVVVNN..NNVVVVVVVVVVVN..",
+  "..NVVVVVYVVVVVNN..NNVVVVVYVVVVVN..",
+  "..NVVVVYYVVVVVNN..NNVVVVVYYVVVVN..",
+  "..NVVVVYYYYVVNNN..NNNVVYYYYVVVVN..",
+  "...NVVVVYYVVVNN....NNVVVYYVVVVN...",
+  "...NVVVVVVVVNNN....NNNVVVVVVVVN...",
+  "....NVVVVVVNNN......NNNVVVVVVN....",
+  ".....NNVVNNNN........NNNNVVNN.....",
+  "......NNNNNN..........NNNNNN......",
+  "........NN..............NN........"
  ]
 }

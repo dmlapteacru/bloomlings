@@ -1,8 +1,8 @@
 {
  "code": "P0968",
  "state": "used",
- "usedBy": "L0187",
- "version": 1,
+ "usedBy": "L0174",
+ "version": 2,
  "title": "Сливовая крепость",
  "theme": "100 новых картинок основной кампании — 2026-11-01",
  "family": "Фрукты и ягоды",
@@ -16,91 +16,96 @@
   "25–60",
   "61+"
  ],
- "w": 33,
- "h": 33,
- "N": 886,
+ "w": 35,
+ "h": 38,
+ "N": 934,
  "colours": 9,
  "volumes": {
-  "V": {
-   "cells": 454,
-   "name": "Слива",
-   "hex": "#7851A5"
+  "E": {
+   "cells": 252,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "C": {
-   "cells": 149,
+   "cells": 213,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
+  },
+  "V": {
+   "cells": 187,
+   "name": "Слива",
+   "hex": "#6C489B"
+  },
+  "N": {
+   "cells": 84,
+   "name": "Глубина",
+   "hex": "#085FA9"
   },
   "O": {
-   "cells": 123,
+   "cells": 82,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
   "Y": {
-   "cells": 53,
+   "cells": 44,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "G": {
-   "cells": 24,
+   "cells": 30,
    "name": "Лист",
-   "hex": "#6DBE45"
+   "hex": "#5AB64C"
   },
   "M": {
-   "cells": 24,
+   "cells": 28,
    "name": "Мох",
-   "hex": "#2F7D45"
+   "hex": "#2B793D"
   },
-  "A": {
-   "cells": 22,
-   "name": "Янтарь",
-   "hex": "#A45F28"
-  },
-  "D": {
-   "cells": 20,
-   "name": "Земля",
-   "hex": "#334B48"
-  },
-  "E": {
-   "cells": 17,
-   "name": "Кора",
-   "hex": "#6A3A1E"
+  "Z": {
+   "cells": 14,
+   "name": "Песок",
+   "hex": "#DCB49B"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "............EEE...DGGGGGGGGGGM...",
-  ".............EED..DDGGGGGGGGMMD..",
-  "..........VVVDEEVVVVVGGGGGGMMMM..",
-  ".......VVVVVVDEEVVVVVVDMMMMMMMM..",
-  "......VVVVVVVVVVVVVVVVVVVDMMMMMM.",
-  "....VVVVVVVVVVCCCVVVVCCCCVVDDMMM.",
-  "...VVVVVVVVVCCCCCVVVCCCCCCVVD..D.",
-  "...VVVVVVVVVCCCCCVVVCCCCCCVVV....",
-  "..VVVVVCCCVVCCCCCVVVCCCCCCVCCC...",
-  "..VVVCCCCCVVCCCCCVVVCCCCCVVCCCC..",
-  ".VVVVCCCCCCCCCCCCCCCCCCCCCCCCCC..",
-  ".VVVVVCCCCCCCCCCCCCCCCCCCCCCCCCV.",
-  ".VVVVVCCCCCCCCCCVVVVVVVCCCCCCCCV.",
-  "DVVVVVCCCCCCVVVVVEEEEVVVVVCCCCVV.",
-  ".VVVVVVVCVVVVVVVYYYEOOVVVVVVVVVVV",
-  ".VVVVVVVVVVVVVVYYYYYAOOVVVVVVVVVV",
-  ".VVVVVVVVVVVVVOYYYYYAOOOVVVVVVVVV",
-  ".VVVVVVVVVVVVOOYYYYYAOOOVVVVVVVVV",
-  ".VVVVVVVYVVVVOYYYYYOAAOOOVVVVVAVV",
-  ".VVVVVVVYYVVOOYYYYYOOAOOOVVVVVAVV",
-  ".VVVVVVVYYVVOYYYYYOOOAOOOVVVVVAVV",
-  ".VVVVVVVYYVVOYYYYYOOOAOOOEVVVVAVV",
-  ".VVVVVCCYYVVOOYYYYOOOAOOOEVVVCCVV",
-  "..VVVVVVVVVVOOYOYOOOOAOOOEVVVVVV.",
-  "..VVVVVVVVVVOOOOOOOOOAOOOVVVVVVV.",
-  "...VVVVVVVVVOOOOOOOOOAOOOVVVVVVV.",
-  "...DVVVVVVVVOOOOOOOOAAOOOVVVVVV..",
-  "....VVVVVVVVVOOOOOOOAOOOVVVVVVV..",
-  ".....VVVVVVVVVOOOOOOAOOOVVVVVV...",
-  "......VVVVVVVVOOOOOOAOOVVVVVV....",
-  ".......VVVVVVVVVOOOOAVVVVVVD.....",
-  ".........DVVVVVVVVDDDVVVV........",
-  "............VVVVV................"
+  "......................MMMMMMMM.....",
+  ".................EE..MGGGGGGGGM....",
+  ".................EE.MGGGGMMMGM.....",
+  ".................EEMGGMMMGGGM......",
+  ".................EMMMMGGGGGM.......",
+  ".................EEMGGGGGGM........",
+  ".......EEEE..EEE.EEEEEGMEEEE.......",
+  "......ECCCCEECCCEEECCCEECCCCE......",
+  "......ECCCCEECCCEEECCCEECCCCE......",
+  "......ECCCCEECCCEEECCCEECCCCE......",
+  "......ECCCCCCCCCCCCCCCCCCCCCE......",
+  "......ECCCCCCCCCCCCCCCCCCCCCE......",
+  ".....EECCCCCCCCCCCCCCCCZZZZCEE.....",
+  "....EVECCCCCCCCZZZZCCCCCCCCCENE....",
+  "...EVVECZZZZCCCCCCCCCCCCCCCCEVNE...",
+  "..EVVNNEEEEEEEEEEEEEEEEEEEEEVVNNE..",
+  "..EVVNNVVVVVVVVVVVVVVVVVVVVVVVNNE..",
+  ".EVVVNNVVVVVVVVVVEVVVVVVVVVVVVNNNE.",
+  ".EVVVNVVVVVVVVEEECEEEVVVVVVVVVNNNE.",
+  ".EVVVVVVVVVVVECCCCCCCEVVVVVVVVVNNE.",
+  ".EVVVVEEVVVVECCCCECCCCEVVVVEEVNNNE.",
+  ".EVVVEYYEVVVZCCOOEOOCCZVVVEYYENNNE.",
+  "EVVVEYYYYEVECCOOOEOOOCCEVEYYYYENNNE",
+  ".EVVEYYYYEVECCOOOEOOOCCEVEYYYYENNE.",
+  ".EVVEYOOYEVECCOOOEOOOCCEVEYOOYENNE.",
+  ".EVVEYYYYEVECCOOOEOOOCCEVEYYYYENNE.",
+  ".EVVEYYYYEVECCEEEEEEECCEVEYYYYENNE.",
+  ".EVVVEEEEVVECCOOOEOOOCCEVVEEEENNNE.",
+  "..EVVVVVVVVECCOYOEOYOCCEVVVNNNNNE..",
+  "..EVVVVVVVVECCOYOEOYOCCEVVNNNNNNE..",
+  "...EVVVVVVVECCOOOEOOOCCEVNNNNNNE...",
+  "....ENVVVVVECCEEEEEEECCENNNNNNE....",
+  ".....ENVVVVECCOOOEOOOCCENNNNNE.....",
+  "......ENNNVECCOOOEOOOCCENNNNE......",
+  ".......EENNECCOOOEOOOCCENNEE.......",
+  ".........ENECCOOOEOOOCCENE.........",
+  "..........EEECOOOEOOOCEEE..........",
+  ".............EEEEEEEEE............."
  ]
 }

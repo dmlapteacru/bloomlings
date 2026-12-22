@@ -2,7 +2,7 @@
  "code": "P1129",
  "state": "used",
  "usedBy": "L0229",
- "version": 1,
+ "version": 2,
  "title": "Жёлтая куртка-дождевик",
  "theme": "100 простых читаемых картинок — 2026-11-02",
  "family": "Одежда и аксессуары",
@@ -12,68 +12,79 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
+  "4–9",
+  "10–24",
+  "25–60",
   "61+"
  ],
- "w": 26,
- "h": 28,
- "N": 488,
- "colours": 5,
+ "w": 28,
+ "h": 31,
+ "N": 582,
+ "colours": 6,
  "volumes": {
+  "E": {
+   "cells": 177,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "Y": {
-   "cells": 329,
+   "cells": 165,
    "name": "Солнце",
-   "hex": "#F6CB3E"
-  },
-  "N": {
-   "cells": 63,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
-  },
-  "R": {
-   "cells": 54,
-   "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#EDBC29"
   },
   "O": {
-   "cells": 32,
+   "cells": 122,
    "name": "Тыква",
-   "hex": "#EF8A32"
+   "hex": "#FC7F00"
   },
-  "C": {
-   "cells": 10,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "N": {
+   "cells": 70,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "W": {
+   "cells": 30,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "R": {
+   "cells": 18,
+   "name": "Ягода",
+   "hex": "#D1283C"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "...........OOOO...........",
-  ".........YYYYYYYY.........",
-  "........YYYYYYYYYY........",
-  ".......YYYYYYYYYYYY.......",
-  "......YYYYNNNNNNNYYY......",
-  ".....YYYNNNNNNNNNNYYY.....",
-  ".....YYNNNNNNNNNNNNYY.....",
-  ".....YYNNNNNNNNNNNNYY.....",
-  ".....YYNNNNNNNNNNNNYY.....",
-  "......YYYNNNNNNNNYYYY.....",
-  "......YYYYYYNNYYYYYYY.....",
-  ".....YYYYYYYYYYOYYYYYY....",
-  "....YYYYYYYYYYYOYYYYYY....",
-  "...YYYYYYYYYCCYOYYYYYYY...",
-  "..YYYYYYYYYYYCYOYYYYYYYY..",
-  "..YYYYYYYYYYYYYOYYYYYYYY..",
-  ".YYYYYYYYYYYYCYOYYYYYYYYY.",
-  ".YYYYYYYYYYYCCYOYYYYYYYYY.",
-  "YYYYOYRRRRYYYYYORRRRYYYYYY",
-  "YYYYORRRRRYYYYYORRRRRYYYYY",
-  ".YYYORRRRRYYYYYORRRRRYYYY.",
-  "...OORRRRRYYCCYORRRRRYYY..",
-  "...OYRRRRRYYCCYOYRRRRYY...",
-  "...YYYRRRYYYYYYOYRRRRYY...",
-  "...YYYYYYYYYYYYOYYYYYYY...",
-  "...YYYYYYYYYYYYOYYYYYYY...",
-  ".....YYYYYYYYYYOYYYYY.....",
-  "..........OOOOOO.........."
+  "..........EEEEEEEE..........",
+  "........EEEYYYYYYEEE........",
+  ".......EEYYYYYYYYYYEE.......",
+  "......EEYWWWYYYYYYYYEE......",
+  "......EYWWYEEEEEEYYOYE......",
+  "......EYWEENNNNNNEEOYE......",
+  ".....EEYEENNNNNNNNEEOEE.....",
+  ".....EYYENNNNNNNNNNEOYE.....",
+  ".....EYYENNNNNNNNNNEOYE.....",
+  ".....EEYENNNNNNNNNNEOEE.....",
+  "......EYEENNNNNNNNEEYE......",
+  ".....EEEYEENNNNNNEEOEEE.....",
+  "....EEYEEYEWWEEWWEYEEOYE....",
+  "...EEYYYEEEWWYYWWEEEOOOYE...",
+  "...EYYYYYYEWWOOWWEYYYOOOE...",
+  "...EYYYEYYYWWOOWWYYYEOOOE...",
+  "..EYYYYEYYYWWNNWWOOOEOOOEE..",
+  "..EYYYYEYYYWYNNYWOOOEYOOOE..",
+  "..EYYYYEYYYWYOOYWOOOEYOOOE..",
+  "..EYYYYEYYYYYOOYYOOOEYOOOE..",
+  "..EYYYYEYYYYYNNYYOOOEYYOOE..",
+  ".EYYYYYEYYYYYNNYYOOOEYYOOOE.",
+  ".OOOOOYEYYYYYOOYYOOOEYOOOOO.",
+  ".OOOOOEEYEEEYOOYEEEOEEOOOOO.",
+  ".EEEEEEEYRRRYNNYRRROEEEEEEE.",
+  ".......EYRRRYNNYRRROE.......",
+  ".......EYRRRYOOYRRROE.......",
+  ".......EYYYYYOOYYOOOE.......",
+  ".......EOOOOOOOOOOOOE.......",
+  ".......EOOOOOOOOOOOOE.......",
+  ".......EEEEEEEEEEEEEE......."
  ]
 }

@@ -30,22 +30,22 @@
   "C": {
    "cells": 165,
    "name": "Жемчуг",
-   "hex": "#F5E6BD"
+   "hex": "#FFF5C7"
   },
   "D": {
    "cells": 112,
    "name": "Земля",
-   "hex": "#334B48"
+   "hex": "#394D47"
   },
   "N": {
    "cells": 57,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
   "S": {
    "cells": 39,
    "name": "Небо",
-   "hex": "#A8E2F5"
+   "hex": "#ACF0FF"
   }
  },
  "approvedAt": "2026-11-01",

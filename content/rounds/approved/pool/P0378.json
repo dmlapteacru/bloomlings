@@ -2,7 +2,7 @@
  "code": "P0378",
  "state": "used",
  "usedBy": "L0084",
- "version": 1,
+ "version": 2,
  "title": "Мастерская ключей в навесном замке",
  "theme": "Миниатюрные мастерские",
  "family": "Кафе и мастерские",
@@ -16,95 +16,98 @@
   "25–60",
   "61+"
  ],
- "w": 29,
- "h": 37,
- "N": 881,
+ "w": 31,
+ "h": 40,
+ "N": 995,
  "colours": 9,
  "volumes": {
   "Y": {
-   "cells": 231,
+   "cells": 204,
    "name": "Солнце",
-   "hex": "#F6CB3E"
-  },
-  "S": {
-   "cells": 172,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+   "hex": "#EDBC29"
   },
   "E": {
-   "cells": 131,
+   "cells": 199,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
   },
   "V": {
-   "cells": 118,
+   "cells": 184,
    "name": "Слива",
-   "hex": "#7851A5"
+   "hex": "#6C489B"
   },
-  "A": {
-   "cells": 75,
-   "name": "Янтарь",
-   "hex": "#A45F28"
+  "X": {
+   "cells": 137,
+   "name": "Туман",
+   "hex": "#8D8D93"
   },
-  "C": {
-   "cells": 66,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "O": {
+   "cells": 105,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   },
   "N": {
-   "cells": 49,
+   "cells": 54,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
-  "B": {
-   "cells": 25,
-   "name": "Вода",
-   "hex": "#36B7DA"
+  "W": {
+   "cells": 47,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
-  "R": {
-   "cells": 14,
-   "name": "Ягода",
-   "hex": "#D8394B"
+  "A": {
+   "cells": 42,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 23,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "...........NNNNNNN...........",
-  "........NNNSSSSSSSSSS........",
-  ".......SSSSSSSSSSSSSSS.......",
-  "......SSSSSSSSSSSSSSSSS......",
-  ".....NSSSSSSSSSSSSSSSSSN.....",
-  ".....NSSSSSSSSSSSSSSSSSN.....",
-  ".....NSSSSSSNNNNNSSSSSSN.....",
-  "....NSSSSSSN.....NSSSSSSN....",
-  "....NSSSSSSN.....NSSSSSSN....",
-  "....NSSSSSSN.....NSSSSSSN....",
-  "....NSSSSSSN.....NSSSSSSN....",
-  "....NSSSSSSN.....NSSSSSSN....",
-  "....NSSSSSSN.....NSSSSSSN....",
-  "....NSSSSSSN.....NSSSSSSN....",
-  "..EEEEEEEEEEEEEEEEEEEEEEEEEE.",
-  "EEYYYYYYYYYYYYYYYYYYYYYYYYYEE",
-  "EYYYYYYYYYYYYYYYYYYYYYYYYYYYE",
-  "EYYYYYYYYYYYYYYYYYYYYYYYYYYYE",
-  "EYYYVVVVCCVVVVVVVVCCVVVVVYYYE",
-  "EYYYVVVCCCCVVVVVVCCCCVVVVYYYE",
-  "EYYYVVCCVVCCVVVVCCVVCCVVVYYYE",
-  "EYYYVVCCVVCCVVVVCCVVVCVVVYYYE",
-  "EYYYVVCCCCCCVVVVVCCCCCVVVYYYE",
-  "EYYYVVVCCCCVVVVVVCCCCVVVVYYYE",
-  "EYYYVVVVCCVVVVVVVVCCVVVVVYYYE",
-  "EYYYVVVVCCVVVVVVVBBBVVVVVYYYE",
-  "EYYYVVVVCCCCBBBBBBBBCCCCVYYYE",
-  "EYYEEEEEBBBBBBBBBBCCCCCCAAYYE",
-  "EYYERRRRBBBBAAAAAAAAAAAAAAYYE",
-  "EYYRRRRRAAAAAAAAAAAAAAAAAAYYE",
-  "EYYRRRRRAAAAAAAAAAAAAAAAAYYYE",
-  "EYYYEAAEEEEEEEEEEEEEEEAAEYYYE",
-  "EYYYEAAEYYYYYYYYYYYYYEAAEYYYE",
-  "EYYYEAAEYYYYYYYYYYYYYEAAEYYYE",
-  "EYYYEAAEYYYYYYYYYYYYYEAAEYYYE",
-  ".YYYEAAEYYYYYYYYYYYYYEAAEYYEE",
-  "..EEEAAEEEEEEEEEEEEEEEAAEEEE."
+  "............NNNNNNN............",
+  "..........NNXXXXXXXNN..........",
+  ".........NXXXXXXXXXXXN.........",
+  "........NXXXWWXXXXXXXXN........",
+  ".......NXXXWWXXXXXXXXXXN.......",
+  "......NXXXWWXXXXXXXXXXXXN......",
+  "......NXXWWXXNNNNNXXXXXXN......",
+  ".....NXXXWXXN.....NXXXXXXN.....",
+  ".....NXXWWXN.......NXXXXXN.....",
+  ".....NXXWXXN.......NXXXXXN.....",
+  ".....NXXWXXN.......NXXXXXN.....",
+  ".....NXXWXXN.......NXXXXXN.....",
+  ".....NXXWXXN.......NXXXXXN.....",
+  ".....NXXWXXN.......NXXXXXN.....",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEE..",
+  ".EYYYYYYYYYYYYYYYYYYYYYYYYYYOE.",
+  "EYYYYYYYYYYYYYYYYYYYYYYYYYYYOOE",
+  "EYWWWWWWYYYYYYYYYYYYYYYYYYYYOOE",
+  "EYWWEEEEEEEEEEEEEEEEEEEEEEEYOOE",
+  "EYWWEVVVVVVVVVVVVVVVVVVVVVEYOOE",
+  "EYWWEVVYYYVVVVPPPVVVVWWWVVEYOOE",
+  "EYWWEVYVVVYVVPVVVPVVWVVVWVEYOOE",
+  "EYYYEVYVVVYVVPVVVPVVWVVVWVEYOOE",
+  "EYYYEVVYYYVVVVPPPVVVVWWWVVEYOOE",
+  "EYYYEVVVYVVVVVVPVVVVVVWVVVEYOOE",
+  "EYYYEVVVYVVVVVVPVVVVVVWVVVEYOOE",
+  "EYYYEVVVYYVVVVVPPVVVVVWWVVEYOOE",
+  "EYYYEVVVYVVVVVVPVVVVVVWVVVEYOOE",
+  "EYYYEVVVYYVVVVVPPVVVVVWWVVEYOOE",
+  "EYYYEVVPPVVVVVVVVXXXVVVVVVEYOOE",
+  "EYYYEVPPPPVVVVVVVXXXOOOOOVEYOOE",
+  "EYYYEAAAAAAAAAAAAAAAAAAAAAEYOOE",
+  "EYYYEAAAAAAAAAAAAAAAAAAAAAEYOOE",
+  "EYYYEEEEEEEEEEEEEEEEEEEEEEEYOOE",
+  "EYYYEEEEEEEEEEEEEEEEEEEEEEEYOOE",
+  "EYYYYYYYYYYYYYYYYYYYYYYYYYYYOOE",
+  "EYYYYYYYYYYYYYYYYYYYYYYYYYYOOOE",
+  "EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOOOE.",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEEEE.."
  ]
 }

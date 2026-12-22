@@ -2,7 +2,7 @@
  "code": "P0247",
  "state": "used",
  "usedBy": "L0247",
- "version": 1,
+ "version": 2,
  "title": "Облако бегает в кроссовках",
  "theme": "Смешные и абсурдные герои",
  "family": "Времена года и погода",
@@ -11,68 +11,75 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "25–60",
   "61+"
  ],
  "w": 28,
- "h": 22,
- "N": 389,
- "colours": 6,
+ "h": 25,
+ "N": 463,
+ "colours": 7,
  "volumes": {
-  "C": {
-   "cells": 204,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "W": {
+   "cells": 201,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
-  "S": {
-   "cells": 95,
-   "name": "Небо",
-   "hex": "#A8E2F5"
+  "N": {
+   "cells": 72,
+   "name": "Глубина",
+   "hex": "#085FA9"
+  },
+  "E": {
+   "cells": 65,
+   "name": "Кора",
+   "hex": "#5E3019"
   },
   "R": {
-   "cells": 36,
+   "cells": 52,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
-  "D": {
-   "cells": 28,
-   "name": "Земля",
-   "hex": "#334B48"
+  "S": {
+   "cells": 45,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   },
-  "B": {
-   "cells": 18,
-   "name": "Вода",
-   "hex": "#36B7DA"
+  "J": {
+   "cells": 16,
+   "name": "Уголь",
+   "hex": "#1E181E"
   },
-  "K": {
-   "cells": 8,
-   "name": "Румянец",
-   "hex": "#F9C6D6"
+  "P": {
+   "cells": 12,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "...............SSSSSS.......",
-  ".............SSSCCCCSSS.....",
-  "..........SSSSCCCCCCCCS.....",
-  "BB......SSSSSSCCCCCCCCSS....",
-  "BB.....SSCCCCCCCCCCCCCCSSSS.",
-  "BB.....SCCCCCCCCCCCCCCCCCSSS",
-  "......SSCCCCCCCCCCCCCCCCCCCS",
-  ".....SSSCCCCCCCCCCCCCCCCCCCS",
-  ".BB.SSCCCCCCCCCCCCCCCCCCCCCS",
-  ".BB.SCCCCCCCCCDDCCCDDCCCCCCS",
-  ".BB.SCCCCCCCCCDDCCCDDCCCCCCS",
-  "....SCCCCCCCCCDDCCCDDCCCCCCS",
-  "....SCCCCCCCKKCCCCCCCCKKCSSS",
-  "BB..SSCCCCCCKKCCDDDCCCKKCSS.",
-  "BB...SSSSCCCCCCCDDDCCCCCSS..",
-  "BB.....SSSSSSSSSSSSSSSSSSS..",
-  ".........SSSDDSSSSSDDSSS....",
-  "...........DD.......DD......",
-  "..........DD.........RRRRRR.",
-  "......RRRRRR.........RRRRRR.",
-  "......RRRRRR.........RRRRRR.",
-  "......RRRRRR................"
+  "..........NNNNN.............",
+  "........NNWWWWWNN...........",
+  ".......NWWWWWWWWNNNNNN......",
+  "......NNWWWWWWWWWWWWWNN.....",
+  "....NNNWWWWWWWWWWWWWWWNN....",
+  "...NWWWWWWWWWWWWWWWWWWWN....",
+  "..NWWWWWWWWWWWWWWWWWWWWWN...",
+  "..NWWWWWWWWWJJWWWWJJWWWWN...",
+  ".NWWWWWWWWWWJJWWWWJJWWWWNN..",
+  ".NWWWWWWWWWWJJWWWWJJWWWWWN..",
+  ".NWWWWWWWPPPJJWRRWJJPPPWWNN.",
+  ".NWSWWWWWPPPWWWRRWWWPPPWWNN.",
+  "..NSSSSWWWWWWWWWWWWWWWSSSN..",
+  "...NSSSSSSSSWWWWWWSSSSSSNN..",
+  "....NNSSSSSSSSSSSSSSSNNNN...",
+  "......NNNNSSSSSSSSNN.NN.....",
+  ".EEEEEENNN.NNNN...NN........",
+  ".ERRRREEE..........NN.......",
+  ".ERRRWWREEE.......EEEEEE....",
+  ".ERRRRRRRRE......EERRRREEE..",
+  ".ERRRRRRRRE......EERRRWWREEE",
+  ".EWWWWWWWWE......EERRRRRRRRE",
+  ".EEEEEEEEEE......EERRRRRRRRE",
+  ".................EEWWWWWWWWE",
+  "..................EEEEEEEEEE"
  ]
 }

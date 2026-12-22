@@ -2,7 +2,7 @@
  "code": "P0006",
  "state": "used",
  "usedBy": "L0008",
- "version": 5,
+ "version": 6,
  "title": "Кроссовок",
  "theme": "objects",
  "family": "Одежда и аксессуары",
@@ -15,65 +15,66 @@
   "25–60",
   "61+"
  ],
- "w": 35,
- "h": 22,
- "N": 554,
+ "w": 38,
+ "h": 23,
+ "N": 583,
  "colours": 6,
  "volumes": {
-  "B": {
-   "cells": 220,
-   "name": "Вода",
-   "hex": "#36B7DA"
-  },
   "N": {
-   "cells": 146,
+   "cells": 193,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
   },
-  "C": {
-   "cells": 117,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "W": {
+   "cells": 128,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
-  "D": {
-   "cells": 36,
-   "name": "Земля",
-   "hex": "#334B48"
-  },
-  "Y": {
-   "cells": 23,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "B": {
+   "cells": 97,
+   "name": "Вода",
+   "hex": "#00AAD2"
   },
   "R": {
-   "cells": 12,
+   "cells": 79,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
+  },
+  "S": {
+   "cells": 53,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "Y": {
+   "cells": 33,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   }
  },
  "approvedAt": "2026-10-26",
  "rows": [
-  ".NNNDDDDDDDDDDB....................",
-  ".NNNDDDDDDDDDDB....................",
-  ".NNNNDDDDDDDDBB....................",
-  ".NNNNNNNBBBBBBBB...................",
-  "RRRNNNNNBBBBBBBB...................",
-  "RRRNNNNNBBBBBBBB...................",
-  "RRRNNNNNBBCCCCCCB..................",
-  "RRRNNNNNBBBBBCCCCB.................",
-  ".NNNNNNYYYBBBBBBBBBB...............",
-  ".NNNNNNYYYBBBCCCCCBBBB.............",
-  ".NNNNNNYYYBBBBCCCCCCCCBBBB.........",
-  ".NNNNNNYYYBBBBBBBBBBBBBBBBBBBBBB...",
-  ".NNNNNNYYYBBBBBBCCCCBBBBBBBBBBBBBB.",
-  ".NNNNNNYYYBBBBBBCCCCCCCCCCBBCCCCBB.",
-  ".NNNNNNYYYBBBBBBBBBBBBBBCCCCCCCCCCB",
-  ".NNNNNBBYYBBBBBBBBBBBBBBBCCCCCCCCCC",
-  ".NNBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCC.",
-  "NBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCC.",
-  ".BBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCBB.",
-  ".CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.",
-  ".NNNNDNNNNNNDNNNNNDNNNNNNDNNNNNNNN.",
-  ".NNNNDNNNNNNDNNNNNDNNNNNNDNNNNNNNNN"
+  "......................................",
+  "..............NNNNNN..................",
+  ".............NNSSSSNN.................",
+  "..NNNNNNNNNNNNBSSSSSN.................",
+  "..NNNNNNNNNNNBSSSSWWSN................",
+  "..NNNNNNNNNNNBSSSWWSSSN...............",
+  "..NNNNNNNNNNNNSSWWSSSSWN..............",
+  "..NBNNNNNNNNBBBWWSSSSWWWN.............",
+  "..NBBBBBBBBBBBBBBSSSWWSSSN............",
+  "..NRRRRRBBBBBYYYYBWWWSSSSWWN..........",
+  "..NRRRRRBBBBYYYYBBWWBSSSWWWNN.........",
+  "..NRRRRRBBBYYYYBBBBBBBSWWWSSNNN.......",
+  "..NRRRRRBBYYYYYYYBBBBBWWSSSSSNWNNN....",
+  "..NRRRRRBYYYYYYYBBBBBBBBBBSSNWWWWWN...",
+  ".NRRRRRRBBBBYYYBBBBBBBBBBBBBNWWWWWWN..",
+  ".NRRRRRRBBBBYYBBBBBBBBBBBBBNWWWWWWWNN.",
+  ".NRRRRRRBNNYYNNNNNNNNNNNNNNNWWWWWWWWN.",
+  ".NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.",
+  "NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
+  "NRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRN",
+  "NWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWN",
+  ".NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.",
+  "......................................"
  ]
 }

@@ -1,5 +1,92 @@
 {
  "picture": "P9130",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|none||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 12,
+    "evaluated": 0,
+    "seconds": 9
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 12,
+    "evaluated": 0,
+    "seconds": 7
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|latch||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 12,
+    "evaluated": 0,
+    "seconds": 12
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Hard|links+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": null,
+    "attempts": 2,
+    "quick": 8,
+    "evaluated": 0,
+    "seconds": 253
+   },
+   "tried": 2,
+   "found": 0,
+   "reasons": {
+    "акценты: цветов уже предел (строим без них)": 2,
+    "быстрая оценка вне зоны после поправок": 2
+   }
+  }
+ ],
+ "tune": {
+  "Normal|none|regular": {
+   "offset": -2.83
+  },
+  "Normal|hidden|regular": {
+   "offset": -2.83
+  },
+  "Normal|latch|regular": {
+   "offset": -2.21
+  },
+  "Hard|links+hidden|Hard": {
+   "offset": -1.96
+  }
+ }
 }

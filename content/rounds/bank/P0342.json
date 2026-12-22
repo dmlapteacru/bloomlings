@@ -2,14 +2,60 @@
  "picture": "P0342",
  "candidates": [],
  "rejected": [],
- "searched": [],
+ "searched": [
+  {
+   "combo": "Hard|links+shutters+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.13,
+    "attempts": 21,
+    "quick": 38,
+    "evaluated": 13,
+    "seconds": 743
+   },
+   "tried": 21,
+   "found": 0,
+   "reasons": {
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 5,
+    "быстрая оценка вне зоны после поправок": 8,
+    "evaluate: дозы не подходят фактическому классу: связанных 8 вне 12–14 для Super Hard": 1,
+    "evaluate: дебют + цвета: больше 35 % после трёх запусков (§5)": 2,
+    "evaluate: жадная стратегия выигрывает (§5)": 2,
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 4–6 для Normal": 1,
+    "evaluate: спокойная игра: Hard выигрывается в 89 % (не больше 50 %, §5)": 1
+   }
+  },
+  {
+   "combo": "Hard|links+shutters+cells||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.14,
+    "attempts": 8,
+    "quick": 19,
+    "evaluated": 3,
+    "seconds": 268
+   },
+   "tried": 8,
+   "found": 1,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 5,
+    "акценты: под створками (строим без них)": 1,
+    "evaluate: дозы не подходят фактическому классу: связанных 10 вне 4–6 для Normal": 1,
+    "evaluate: жадная стратегия выигрывает (§5)": 1
+   }
+  }
+ ],
  "tune": {
   "Hard|links+shutters+cells|Hard": {
-   "t": 0,
-   "cols": 5,
-   "offset": -4.65,
-   "quick": 0.425,
+   "t": 0.14,
+   "cols": 4,
+   "offset": -1.33,
+   "quick": 0.35,
    "at": "2026-12-22"
   }
- }
+ },
+ "placed": [
+  "P0342-Hlinks+shutters+cells-g1213-a-s3-7"
+ ]
 }

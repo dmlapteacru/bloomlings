@@ -2,7 +2,7 @@
  "code": "P0320",
  "state": "used",
  "usedBy": "L0166",
- "version": 1,
+ "version": 2,
  "title": "Виолончель с приливом внутри",
  "theme": "Музыка",
  "family": "Музыка",
@@ -16,95 +16,101 @@
   "25–60",
   "61+"
  ],
- "w": 31,
- "h": 42,
- "N": 895,
- "colours": 8,
+ "w": 29,
+ "h": 43,
+ "N": 801,
+ "colours": 9,
  "volumes": {
-  "O": {
-   "cells": 283,
-   "name": "Тыква",
-   "hex": "#EF8A32"
-  },
   "E": {
-   "cells": 158,
+   "cells": 225,
    "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#5E3019"
   },
-  "S": {
-   "cells": 140,
-   "name": "Небо",
-   "hex": "#A8E2F5"
-  },
-  "B": {
-   "cells": 110,
-   "name": "Вода",
-   "hex": "#36B7DA"
-  },
-  "Y": {
-   "cells": 87,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
+  "O": {
+   "cells": 176,
+   "name": "Тыква",
+   "hex": "#FC7F00"
   },
   "A": {
-   "cells": 41,
+   "cells": 132,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
-  "C": {
-   "cells": 40,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "B": {
+   "cells": 76,
+   "name": "Вода",
+   "hex": "#00AAD2"
   },
   "N": {
-   "cells": 36,
+   "cells": 54,
    "name": "Глубина",
-   "hex": "#2C5AA8"
+   "hex": "#085FA9"
+  },
+  "Y": {
+   "cells": 54,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "C": {
+   "cells": 48,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
+  },
+  "S": {
+   "cells": 19,
+   "name": "Небо",
+   "hex": "#ACF0FF"
+  },
+  "W": {
+   "cells": 17,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "............EEEEEE.............",
-  "...........ENNNNNNE............",
-  "...........ENNNNNNE............",
-  "...........ENNNNNNE............",
-  "...........ENNNNNNE............",
-  "...........EYNNNNYE............",
-  "...........EYYAAYYE............",
-  "...........EYYAAAYE............",
-  "...........EYYAAAYE............",
-  "...........EYYAAAYE............",
-  "...........EYYAAAYE............",
-  "......EEEEEEYYAAAYEEEEEE.......",
-  "...EEEOOOOEEYYAAAYEEOOOOEEE....",
-  "..EEOOOOOOOEYYAAAYEOOOOOOOEE...",
-  ".EEOOOOOOOOEYYAAAYEOOOOOOOOEE..",
-  ".EOOOOOOOOOEYYAAAYEOOOOOOOOOE..",
-  ".EOOOOOOOOOEYYAAAYEOOOOOOOOOE..",
-  "EOOOOOOOOOOEYYAAAYEOOOOOOOOOOE.",
-  "EOOOOOOOOOOEYYAAAYEOOOOOOOOOOE.",
-  "EOOOOOOOOOOEYYAAAYEOOOOOOOOOOE.",
-  "EOOOOOOOOOOOYYEEEYEOOOOOOOOOOE.",
-  ".OOOOOOOOOOOYYOOOYOOOOOOOOOOEE.",
-  "..OOOOOOOOOBYYBBBYBOOOOOOOOO...",
-  "...EOOOOBBBBYYBBBYBBBBOOOOE....",
-  "...EEOBBBBBBYYBBBYBBBBBBOOE....",
-  "...EEBBBBBBBYYBBBYBBBBBBBOE....",
-  "...EBBBSSSBBYYBBBYBBBBBBBBE....",
-  "..BBBSSSSSSSYYBBBYBBBBBBBBBB...",
-  ".OOSSSSSSSSSYYBBBYBBBBBBBBBSS..",
-  "EOOSSSSSSSSSYYBBBYBBBBBBBBSSOE.",
-  "EOSSSSSCCCCCYYCCCYCBBBBBBSSSOE.",
-  "EOOSCCCCCCCCYYCCCYCCCCBSSSSSOE.",
-  "EOOSCCCCSSSSYYSSSYCCCCCCSSSOOEE",
-  "EOOSCSSSSSSSYYSSSYSSSCCCCSSOOEE",
-  "EOOOSSSSSSSSEEEEEESSSSSSCSOOOE.",
-  "EOOOOSSSSSSSEEEEEESSSSSSSOOOOE.",
-  ".EOOOOSSSSSSSSSSSSSSSSSSOOOOEE.",
-  ".EEOOOOOSSSSSSSSSSSSSSOOOOOEE..",
-  "...EEOOOOOOSSSNNSSSOOOOOOEEE...",
-  "....EEEEOOOOOONNOOOOOOEEEE.....",
-  "........EEEEEENNEEEEEE.........",
-  "..............NN..............."
+  "...........EEEEEEE...........",
+  "..........EAAAAAAAE..........",
+  "..........EAAEEEAAE..........",
+  ".......NNNEAEEYEEAENNN.......",
+  ".......NNNEAEEYEEAENNN.......",
+  "..........EAAEEEAAE..........",
+  ".......NNNEAAAAAAAENNN.......",
+  ".......NNN.EAAAAAE.NNN.......",
+  "...........EECECEE...........",
+  "...........EACECAE...........",
+  ".........EEEACECAEEE.........",
+  ".......EEYYEACECAEOOEE.......",
+  "......EYYYOEACECAEOOOOE......",
+  ".....EYYOOOEACECAEOOOOOE.....",
+  "....EYYOOOOEACECAEOOOOOAE....",
+  "....EYOOOOOEACECAEOOOOOOE....",
+  "...EYYOOEEOEACECAEOEEOOOAE...",
+  "...EYOOOEOOEACECAEOOEOOOAE...",
+  "...EYOOOEOOEACECAEOOEOOOAE...",
+  "...EYOOOEOOEACECAEOOEOOOAE...",
+  "...EYOOOOEOEACECAEOEOOOAAE...",
+  "....EOOOOEOEACECAEOEOOAAE....",
+  ".....EOOEEOEACECAEOEEOAE.....",
+  ".....EYOOOOEACECAEOOOOAE.....",
+  ".....EYOOOOEACECAEOOOOAE.....",
+  "..EEEEYOOOOEACACAEOOOOOEEEE..",
+  ".EYYYYYOOOOEECECEEOOOOOOOOOE.",
+  "EYYOOOWWOOOWWCOCOWWWOOOOOOOAE",
+  "EYOWWSSSWWWSSCWCWSSSWWWSSSOAE",
+  "EYOSSBBBSSSEEEEEEEBBSSSBBBOAE",
+  "EYOBBBBBBBBBBCBCBBBBBBBBBBOAE",
+  "EYOBBBBBBBBBBCBCBBBBBBBBBBOAE",
+  "EYOBBYBYYBBBECECEBBBBYYBYBOAE",
+  "EYOBBYYYEYBEAAAAAEBBYEYYYBAAE",
+  ".EOOBYBYYBBEAAAAAEBBBYYBYAAE.",
+  "..EOONNNNNNEAAAAAENNNNNNAAE..",
+  "...EOOONNNNNEAAAENNNNNOAAE...",
+  "....EAOOONNNEAAAENNNOAAAE....",
+  ".....EEAOOOOEAAAEOOAAAEE.....",
+  ".......EEAAAAEEEAAAAEE.......",
+  ".........EEEEEEEEEEE.........",
+  "..............N..............",
+  "..............N.............."
  ]
 }

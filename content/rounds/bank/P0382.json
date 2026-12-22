@@ -1112,6 +1112,22 @@
    "reasons": {
     "быстрая оценка вне зоны после поправок": 1
    }
+  },
+  {
+   "combo": "Normal|canal+links||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": 0.46,
+    "attempts": 2,
+    "quick": 7,
+    "evaluated": 2,
+    "seconds": 60
+   },
+   "tried": 2,
+   "found": 1,
+   "reasons": {
+    "evaluate: канал: родник открыт при 20 % W на сохранённом решении, нужно 20–30 % (§8 «Остров за водой»)": 1
+   }
   }
  ],
  "tune": {
@@ -1121,6 +1137,16 @@
    "offset": 4.35,
    "quick": 0.6,
    "at": "2026-12-22"
+  },
+  "Normal|canal+links|regular": {
+   "t": 0.46,
+   "cols": 4,
+   "offset": 2.91,
+   "quick": 0.575,
+   "at": "2026-12-22"
   }
- }
+ },
+ "placed": [
+  "P0382-Ncanal+links-g1213-a-s2-1"
+ ]
 }

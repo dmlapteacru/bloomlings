@@ -37,12 +37,53 @@
     "быстрая оценка вне зоны после поправок": 2,
     "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
    }
+  },
+  {
+   "combo": "Normal|links+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 3,
+    "evaluated": 0,
+    "seconds": 7
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links+hidden||tune|after-hard|2026-12-13",
+   "tune": {
+    "slot": "after-hard",
+    "t": 0.66,
+    "attempts": 1,
+    "quick": 1,
+    "evaluated": 1,
+    "seconds": 4
+   },
+   "tried": 1,
+   "found": 1,
+   "reasons": {}
   }
  ],
  "tune": {
   "Normal|links+hidden|regular": {
    "trap": true,
-   "offset": 3.07
+   "offset": 2.78
+  },
+  "Normal|links+hidden|after-hard": {
+   "t": 0.66,
+   "cols": 3,
+   "offset": -0.26,
+   "quick": 0.85,
+   "at": "2026-12-22"
   }
- }
+ },
+ "placed": [
+  "P1181-Nlinks+hidden-g1213-s2-0"
+ ]
 }

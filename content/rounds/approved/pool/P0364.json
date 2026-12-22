@@ -1,8 +1,8 @@
 {
  "code": "P0364",
- "state": "used",
- "usedBy": "L0196",
- "version": 1,
+ "state": "free",
+ "usedBy": null,
+ "version": 2,
  "title": "Дом-гармошка",
  "theme": "Невозможная архитектура",
  "family": "Дома и архитектура",
@@ -12,89 +12,97 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 34,
- "h": 32,
- "N": 876,
- "colours": 8,
+ "w": 36,
+ "h": 36,
+ "N": 1084,
+ "colours": 9,
  "volumes": {
-  "C": {
-   "cells": 356,
-   "name": "Жемчуг",
-   "hex": "#F5E6BD"
+  "E": {
+   "cells": 314,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
+  "V": {
+   "cells": 174,
+   "name": "Слива",
+   "hex": "#6C489B"
   },
   "R": {
-   "cells": 164,
+   "cells": 166,
    "name": "Ягода",
-   "hex": "#D8394B"
-  },
-  "Y": {
-   "cells": 121,
-   "name": "Солнце",
-   "hex": "#F6CB3E"
-  },
-  "E": {
-   "cells": 117,
-   "name": "Кора",
-   "hex": "#6A3A1E"
-  },
-  "P": {
-   "cells": 77,
-   "name": "Лепесток",
-   "hex": "#EB799C"
+   "hex": "#D1283C"
   },
   "A": {
-   "cells": 18,
+   "cells": 142,
    "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#A15B0F"
   },
-  "B": {
-   "cells": 12,
-   "name": "Вода",
-   "hex": "#36B7DA"
+  "C": {
+   "cells": 92,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   },
-  "N": {
-   "cells": 11,
-   "name": "Глубина",
-   "hex": "#2C5AA8"
+  "P": {
+   "cells": 90,
+   "name": "Лепесток",
+   "hex": "#F96B91"
+  },
+  "W": {
+   "cells": 48,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "Y": {
+   "cells": 42,
+   "name": "Солнце",
+   "hex": "#EDBC29"
+  },
+  "S": {
+   "cells": 16,
+   "name": "Небо",
+   "hex": "#ACF0FF"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  ".....R.....................R......",
-  "....RRR..........R.........RR.....",
-  "....RRRR........RRR.......RRR.....",
-  "...RRRRRR......RRRRR......RRRR....",
-  "...RRRRRRR....RRRRRRR....RRRRR....",
-  "..RRRRRRRR...RRRRRRRRR...RRRRRR...",
-  ".RRRRRRRRRR.RRRRRRRRRRR.RRRRRRRR..",
-  ".RRRRRRRCYRRRRRRRRRRRRRRRCPRRRRR..",
-  "RRRRRCCCCYYYRRRRRRRRRRRCCCPPPRRRR.",
-  "RRRCCCCCCYYYYYRRRRRRRCCCCCPPPPPRR.",
-  "ECCCCCCCCYYYYYYYYRCCCCCCCCPPPPPPEE",
-  "ECCCCCCCCYYYYYYYYYCCCCCCCCPPPPPPE.",
-  "ECCCCCCCCYYYYYYYYYCCCCCCCCPPPPPPE.",
-  "ECCCCCCCCYYYYYYYYYCCCCCCCCPPPPPPE.",
-  "ECCCCCCCCYYYYYYYYYCCCCCCCCPPPPPPE.",
-  "ECEECEECCYYEECCYYYCCCCCEECPECCEPE.",
-  "ECECCEECCYYECCNNYYCCCCCEECPECCEPE.",
-  "ECECCEECCYYECCNNYYCCCCCEECPECCEPE.",
-  "ECCCCCCCCYYCCCCCYYCCCCCCCCPCCCCPE.",
-  "ECEBCBECCYYENCCNYYCEBCCBECPECCEPE.",
-  "ECEBCBECCYYENCNNYYCEBCCBECPECCEPE.",
-  "ECEBCBECCYYENCNEYYCEBCCBECPECCEPE.",
-  "ECCCCCCCCYYYYCEEYYCCEEEECCPPEEEPE.",
-  "ECCCCCCCCYYYYYYYYYCCCCCCCCPPPPPPE.",
-  "ECCCCCCCCYYYYYYYYYCCCCCCCCPPPPPPE.",
-  "ECCCCAAACCCYYYYYYYCCCCCCCCCPPPPPE.",
-  "ECCCCAAACCCCCYYYYYCCCCCCCCCCCPPPE.",
-  "ECCCCAAACCCCCCCYYYCCCCCCCCCCCCCPE.",
-  ".EECCAAACCCCCEEEEECCCCCCCCCCCCCCE.",
-  "..EEAAAACCCCC.....CCCCCCCCCCCEEE..",
-  "....AACCCCC.........CCCCCCEEE.....",
-  "......EEE.............EEEE........"
+  ".................EE.................",
+  "................ERRE......EEEE......",
+  "...............ERRRRE....EEEEEE.....",
+  ".............EERRRRRREE..EEEEEE.....",
+  "............ERRRRRRRRRRE.EAAAAE.....",
+  "...........ERRRRRRRRRRRREEAAAAE.....",
+  ".........EERAARRAEERAARRAEEAAAE.....",
+  "........ERAARRAAESSERRAARRAEAAE.....",
+  ".......ERRRRRRRESSSSERRRRRRREAE.....",
+  "......EARRAARRAESSSSERAARRAAREE.....",
+  "....EERRAARRAARESSSSEARRAARRAAEE....",
+  "...ERRRRRRRRRRRRESSERRRRRRRRRRRRE...",
+  "..ERAARRAARRAARRAEERAARRAARRAARRAE..",
+  ".EAARRAARRAARRAARRAARRAARRAARRAARRE.",
+  "ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE",
+  ".EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.",
+  "EVVVVVVVVECPPCCPPCCPPCCPPCEVVVVVVVVE",
+  "EVVVVVVVVECPPCCPPCCPPCCPPCEVVVVVVVVE",
+  "EVWWWWWWVECPPCCPPCCPPCCPPCEVYYVVYYVE",
+  "EVWWWEEEVECPPCCPPCCPPCCPPCEVYYVVYYVE",
+  "EVEEEEEEVECPPCCPPCCPPCCPPCEVVVVVVVVE",
+  "EVWWWWWWVECPPCCPEEEEPCCPPCEVYYVVYYVE",
+  "EVWWWEEEVECPPCCEAAAAECCPPCEVYYVVYYVE",
+  "EVEEEEEEVECPPCEAAAAAAECPPCEVVVVVVVVE",
+  "EVWWWWWWVECPPCEAAAAAAECPPCEVYYVVYYVE",
+  "EVWWWEEEVECPPCEAAAAAAECPPCEVYYVVYYVE",
+  "EVEEEEEEVECPPCEAAAAAAECPPCEVVVVVVVVE",
+  "EVWWWWWWVECPPCEAAAAAAECPPCEVYYVVYYVE",
+  "EVWWWEEEVECPPCEAAAAAAECPPCEVYYVVYYVE",
+  "EVEEEEEEVECPPCEAAAAYAECPPCEVVVVVVVVE",
+  "EVWWWWWWVECPPCEAAAAYAECPPCEVYYVVYYVE",
+  "EVWWWWWWVECPPCEAAAAAAECPPCEVYYVVYYVE",
+  "EVEEEEEEVECPPCEAAAAAAECPPCEVVVVVVVVE",
+  "EVVVVVVVVEEEEEEAAAAAAEEEEEEVVVVVVVVE",
+  "EVVVVVVVVEEEEEEEEEEEEEEEEEEVVVVVVVVE",
+  "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
  ]
 }

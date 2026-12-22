@@ -1,5 +1,99 @@
 {
  "picture": "P9350",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [
+  {
+   "combo": "Normal|none||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 11,
+    "evaluated": 0,
+    "seconds": 11
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Normal|links+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 5,
+    "quick": 15,
+    "evaluated": 2,
+    "seconds": 78
+   },
+   "tried": 5,
+   "found": 0,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает измеренный класс (§5)": 1,
+    "акценты: цветов уже предел (строим без них)": 2,
+    "быстрая оценка вне зоны после поправок": 2,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1,
+    "картинка слишком трудная для зоны: ниже даже в порядке доступа (t = 0)": 1
+   }
+  },
+  {
+   "combo": "Normal|hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "regular",
+    "t": null,
+    "attempts": 3,
+    "quick": 11,
+    "evaluated": 0,
+    "seconds": 8
+   },
+   "tried": 3,
+   "found": 0,
+   "reasons": {
+    "быстрая оценка вне зоны после поправок": 2,
+    "акценты: цветов уже предел (строим без них)": 1,
+    "картинка слишком лёгкая для зоны: выше даже с обратным порядком (t = 1)": 1
+   }
+  },
+  {
+   "combo": "Hard|latch+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.61,
+    "attempts": 16,
+    "quick": 45,
+    "evaluated": 5,
+    "seconds": 32
+   },
+   "tried": 16,
+   "found": 0,
+   "reasons": {
+    "акценты: цветов уже предел (строим без них)": 16,
+    "быстрая оценка вне зоны после поправок": 11,
+    "evaluate: жадная стратегия выигрывает (§5)": 5
+   }
+  }
+ ],
+ "tune": {
+  "Normal|none|regular": {
+   "offset": -3.75
+  },
+  "Normal|links+hidden|regular": {
+   "offset": -2.07
+  },
+  "Normal|hidden|regular": {
+   "offset": -3.75
+  },
+  "Hard|latch+hidden|Hard": {
+   "t": 0.61,
+   "cols": 4,
+   "offset": -4.64,
+   "quick": 0.2,
+   "at": "2026-12-22"
+  }
+ }
 }

@@ -2,7 +2,7 @@
  "code": "P0337",
  "state": "used",
  "usedBy": "L0090",
- "version": 1,
+ "version": 2,
  "title": "Зеркало отражает другую осень",
  "theme": "Уютная мистика",
  "family": "Свет и домашний декор",
@@ -14,95 +14,101 @@
  "stages": [
   "61+"
  ],
- "w": 41,
- "h": 42,
- "N": 1214,
- "colours": 8,
+ "w": 40,
+ "h": 43,
+ "N": 1332,
+ "colours": 9,
  "volumes": {
+  "E": {
+   "cells": 337,
+   "name": "Кора",
+   "hex": "#5E3019"
+  },
   "Y": {
-   "cells": 305,
+   "cells": 225,
    "name": "Солнце",
-   "hex": "#F6CB3E"
+   "hex": "#EDBC29"
   },
   "S": {
-   "cells": 249,
+   "cells": 186,
    "name": "Небо",
-   "hex": "#A8E2F5"
+   "hex": "#ACF0FF"
   },
   "O": {
-   "cells": 165,
+   "cells": 159,
    "name": "Тыква",
-   "hex": "#EF8A32"
-  },
-  "E": {
-   "cells": 143,
-   "name": "Кора",
-   "hex": "#6A3A1E"
+   "hex": "#FC7F00"
   },
   "R": {
-   "cells": 134,
+   "cells": 144,
    "name": "Ягода",
-   "hex": "#D8394B"
+   "hex": "#D1283C"
   },
   "G": {
-   "cells": 92,
+   "cells": 120,
    "name": "Лист",
-   "hex": "#6DBE45"
-  },
-  "A": {
-   "cells": 68,
-   "name": "Янтарь",
-   "hex": "#A45F28"
+   "hex": "#5AB64C"
   },
   "M": {
-   "cells": 58,
+   "cells": 92,
    "name": "Мох",
-   "hex": "#2F7D45"
+   "hex": "#2B793D"
+  },
+  "A": {
+   "cells": 53,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "C": {
+   "cells": 16,
+   "name": "Жемчуг",
+   "hex": "#FFF5C7"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  ".....................EEEEEE..............",
-  "..................EEEEYYYYYEEE...........",
-  ".................EEYYYYYYYYYYYEE.........",
-  "...............EEYYYYYYYYYYYYYYEE........",
-  "..............EEYYYYYYYYYYYYYYYYYY.......",
-  ".............EEYYYYYSSSRRRRRYYYYYYY......",
-  "............EEYYYYYSSSRRRRRRRRYYYYYE.....",
-  "............EYYYYSSSSRRRRRRRRRYYYYYEE....",
-  "...........EYYYYSSSSSRRRRRRRROOOYYYYE....",
-  "..........EEYYYYSSSRRRRRRRRRROOOOYYYYE...",
-  "..........EYYYYSSRRRRRRRRRRROOOOOOYYYEE..",
-  "..........EYYYSSRRRRRRRRRROOOOOOOOYYYYE..",
-  ".........EYYYYSRRRRRRRRRAAOOOOOOOOOYYYE..",
-  ".........EYYYYRRRRRRRRRRAOOOOOOOOOOYYYEE.",
-  ".........EYYYRRRRRRRRRRRAOOOOOOOOOOYYYYE.",
-  ".......EEYYYYRRRRRRRRRRRAOOOOOOOOOSSYYYE.",
-  "......EEEYYYYRRRRRRRRRRAAOOOOOOOSSSSYYYE.",
-  "......EEEYYYSRRRRRRRRRAAAOOOOSSSSSSSYYYEE",
-  "......GGGGGYSRRRRRRRRAAAAAAASSSSSSSSYYYEE",
-  "...GGGGGGGGYSRRRRRSSSAAAAAASSSSSSSSSYYYYE",
-  "..GGGGGGGGGYSSSSSSSSSSAAAAASSSSSSSSSYYYYE",
-  ".GGGGGGGGGGYSSSSSSSSSSSAAAASSSSSSSSSYYYYE",
-  ".GGGGGGGGGGYSSSSSSSSSSSSAAASSSSSSSSSYYYYE",
-  "GGGGGGGGGGGYSSSSSSSSSSSSAAASSSSSSSSSYYYYE",
-  "GGGGGGGGGGYYSSSSSSSSSSSSAAASSSSSSSSSYYYEE",
-  "GGGGGGGGGGYYYSSSSSSSSSSSAAASSSSSSSSSYYYE.",
-  "GGGGGGGGGYYYYSSSSSSSSSSSAAASSSSSSSSSYYYE.",
-  "GGGGGGG..MMMMMMMSSSSSSSSAAASSSSSSSSYYYYE.",
-  "GGG..EE..MMMMMMMSSSSSSSSAAASSSSSSSSYYYYE.",
-  ".....EE.MMMMMMMMSSSSSSSSAAASSSSSSSSYYYE..",
-  "....EEEMMMMMMMMOOOOOOOOOAAAOOOOOOOYYYYE..",
-  "....EEEMMMMMMMMOOOOOOOOOAAAOOOOOOOYYYEE..",
-  "....EEEMMMMMMMYYOOOOOOOOAAAOOOOOOYYYYE...",
-  "....EEMMMMMMMMYYOOOOOOOOAAAOOOOOYYYYEE...",
-  "....EEEMMMMMEYYYYOOOOOOOOOOOOOOYYYYYE....",
-  "....EE......EEYYYYOOOOOOOOOOOOYYYYYY.....",
-  "....EE.......EEYYYYYOOOOOOOOOYYYYYY......",
-  "...EEE........EEYYYYYYYYOYYYYYYYYY.......",
-  "...EEE.........EEYYYYYYYYYYYYYYEE........",
-  "...EEE..........EEEYYYYYYYYYYYEE.........",
-  "...EE.............EEEYYYYYYEEE...........",
-  ".....................EEEEEEE............."
+  "................EEEEEEEE................",
+  ".............EEEYYYYYYYYEEE.............",
+  "...........EEYYYYYYYYYYYYYYEE...........",
+  "..........EYYCCYYYYYYYYYYYYYYE..........",
+  ".........EYYCCYYEEEEEEEEYYYYYYE.........",
+  "........EYYCCYEEERRRRRREEEYYYYYE........",
+  ".......EYYCCEEOORRRRRRROOREEYYYYE.......",
+  "......EYYCCEEOOOORRRRROOOOREEYYYOE......",
+  ".....EYYCYEROOOOORRRRROOOORREEYYYOE.....",
+  ".....EYYCESROOOOORRRRROOOORRESEYYOE.....",
+  "....EYYCEESRROOOORRRRRROORRRESEEYYOE....",
+  "....EYYCESSRRRRRRRRRRRRRRRRRRSSEYYOE....",
+  "...EYYCESROOOORRRRRRRRRRRROOORESEYOOE...",
+  "...EYYCESROOOORRRRREERRRROOOORESEYYOE...",
+  "...EYYYESROOOORRRRREERRRROOOORESEYYOE...",
+  "..EYYYESSROOOERRRRREERRRRREOORESSEYOOE..",
+  "..EYYYESSRRREEERRRREERRRREEERRESSEYOOE..",
+  "..EYYYESSERRREEEERREEEEEEEEREEESSEYOOE..",
+  "..EYYYESSSSEEEEEESEEEESEEEEEESSSSEYOOE..",
+  "..EYYYESSSSSSSSEEESEESEEESSSSSSSSEYOOE..",
+  "..EYYYESSSSSSSSSEEEAEEEESSSSSSSSSEYOOE..",
+  "..EYYYESSSSSSSSSSEEAEEESSSSSSRRSSEOOOE..",
+  "..EYYYESSRRSSSSSSSEAEESSSSSSSRRSSEOOOE..",
+  "...EYYYESRRSSSSSSSEAEESSSSSSSSSSEYOOE...",
+  "...EYYYESSSSSSOOSSEAEESSSSSSSSSSEOOOE...",
+  "...EYYYESSSSSSOOSSEAEESSSOOSSSSSEOOOE...",
+  "....EYYYESSSSSSSSSEAEESSSOOSSSSEOOOE....",
+  "....EYYYEESSSSSYYYEAEEYYYSSSSSEEOOOE....",
+  ".MMMMMMYYEYYYYYYYYEAEEYYYYYYYYEOOMMMMMM.",
+  "MGGGGGGMYYEYYYYYEEEEEEEEYYYYYEOOMGGGGGGM",
+  "MGGGGGGGMYYEERRYYYYYYYYYYRREEOOMGGGGGGGM",
+  ".MGMGGGGGMYYEEYYYOOOYYYYYYEEOOMGGGGGMGM.",
+  ".MGGMMGGGGMYYYEEEYYYYYYEEEYOOMGGGGMMGGM.",
+  ".MGGGMMGGGGMYYYYEEEEEEEEYOOOMGGGGMMGGGM.",
+  "..MGGGMMGGGMOOYYYYYYYYOOOOOOMGGGMMGGGM..",
+  "..MGGGGMMGGMEOOOOOOOOOOOOOOEMGGMMGGGGM..",
+  "...MGGGGMMGGMEEEOOOOOOOOEEEMGGMMGGGGM...",
+  "....MGGGGMMGM...EEEEEEEE...MGMMGGGGM....",
+  ".....MGGGGGMMEEEEAAAAAAEEEEMMGGGGGM.....",
+  "......MMMMMMAAAAAAAAAAAAAAAAMMMMMM......",
+  "........EAAAAAAAAAAAAAAAAAAAAAAE........",
+  "........EEEEEEEEEEEEEEEEEEEEEEEE........",
+  ".........EEEEEEEEEEEEEEEEEEEEEE........."
  ]
 }
