@@ -199,6 +199,78 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>
+        /// The building set's drafts on video (<c>--slingshot-drafts</c>, after <c>--slingshot-camera</c> too, 19.5×9, written at half size):
+        /// the same shots at the same things whatever the view, for the owner to choose it by.
+        /// </summary>
+        public static void SlingshotDraftMotion(ContentSet content, string folder)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string old in Directory.GetFiles(folder, "*.png"))
+            {
+                File.Delete(old);
+            }
+
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "slingshot-drafts-" + (int)PhysicsView.CameraDegrees);
+            if (Directory.Exists(data))
+            {
+                Directory.Delete(data, recursive: true);
+            }
+
+            Directory.CreateDirectory(data);
+            using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+            DesignApp app = Progressed(new DesignApp(data, content, new Silence(), false), content, 29);
+            Box safe = ScreenLayout.SafeArea(p.Width, p.Height, p.Insets);
+            int n = 0;
+            void Film(float seconds)
+            {
+                for (int i = 0; i < (int)Math.Round(seconds / Frame); i++)
+                {
+                    Run(app, p, Frame);
+                    using SKImage frame = p.Snapshot();
+                    using SKBitmap full = SKBitmap.FromImage(frame);
+                    using SKBitmap half = full.Resize(new SKImageInfo((int)(p.Width / 2f), (int)(p.Height / 2f)), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    using SKData png = half.Encode(SKEncodedImageFormat.Png, 90);
+                    File.WriteAllBytes(Path.Combine(folder, (n++).ToString("0000") + ".png"), png.ToArray());
+                }
+            }
+
+            CloseAll(app);
+            RunTo(app, p, 1.5f);
+            app.OpenSlingshotPhysics();
+            Run(app, p, 0.4f);
+            SlingshotPhysicsSession s = app.SlingshotPhysics;
+            SlingshotRegions r = SlingshotPhysicsLook.Page(safe, p.U(1f));
+            // A draft and where on it (x from the tables' middle, y up, cells): the front-most thing there is struck in its middle.
+            (int Draft, (float X, float Y)[] Aims)[] shots =
+            {
+                (2, new[] { (0.64f, 0.9f), (-1.92f, 0.9f) }), (4, new[] { (-0.64f, 0.9f), (1.3f, 0.9f) }), (5, new[] { (-1.3f, 0.3f), (1.95f, 0.9f) }), (7, new[] { (0f, 0.9f), (-1.95f, 0.3f), (0.64f, 1.2f) }),
+            };
+            foreach ((int draft, (float X, float Y)[] aims) in shots)
+            {
+                s.Show(draft, PhysicsSetTables.Drafts);
+                s.Game.AddAcorns(10);
+                Run(app, p, 0.2f);
+                Film(0.7f);
+                foreach ((float ax, float ay) in aims)
+                {
+                    PhysicsItem? at = s.Game.Items.Where(i => Math.Abs(i.X - PhysicsView.Mid - ax) < 0.5f && Math.Abs(i.Y - ay) < 1f).OrderBy(i => i.Z).ThenBy(i => Math.Abs(i.X - PhysicsView.Mid - ax) + Math.Abs(i.Y - ay)).FirstOrDefault();
+                    if (at == null)
+                    {
+                        continue;
+                    }
+
+                    (float u, float v, _) = PhysicsView.Project(at.X, at.Y, at.Z - 0.3f);
+                    (float x, float y) = SlingshotPhysicsLook.ToScreen(r, u, v);
+                    Tap(p, Box.FromCenter(x, y, 2f, 2f));
+                    for (int f = 0; f < 150 && (f < 100 || s.Game.Busy || s.WindUp.Playing(app.Now)); f++)
+                    {
+                        Film(Frame);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         /// The bars on video (<c>--bars-motion</c>, 19.5×9 at 30 frames a second, written at half size; the owner's word of
         /// 2026-12-16: "Stage n/y on every bar, two goals instead of three, the filling animated everywhere"): Home's bar filling
         /// to two wins brought back; Sprig's

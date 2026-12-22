@@ -58,7 +58,7 @@ bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
 bool balloonMotion = false;
-bool twigMotion = false, slingshotMotion = false;
+bool twigMotion = false, slingshotMotion = false, slingshotDrafts = false;
 bool teamMotion = false;
 bool profileMotion = false;
 bool rewardMotion = false;
@@ -371,6 +371,10 @@ for (int i = 0; i < args.Length; i++)
     {
         slingshotMotion = true;
     }
+    else if (args[i] == "--slingshot-drafts")
+    {
+        slingshotDrafts = true;
+    }
     else if (args[i] == "--album-motion")
     {
         albumMotion = true;
@@ -588,6 +592,12 @@ if (profileMotion)
 if (teamMotion)
 {
     Fixtures.TeamMotion(content, Path.Combine(outDir, "team-motion"));
+    return 0;
+}
+
+if (slingshotDrafts)
+{
+    Fixtures.SlingshotDraftMotion(content, Path.Combine(outDir, "slingshot-drafts-" + (int)PhysicsView.CameraDegrees));
     return 0;
 }
 
