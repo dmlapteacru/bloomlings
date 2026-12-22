@@ -1,5 +1,5 @@
 {
-  "contentVersion": 14,
+  "contentVersion": 15,
   "engine": {
     "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e",
     "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
@@ -91,7 +91,7 @@
     },
     {
       "class": "Hard",
-      "definitionVersion": 2,
+      "definitionVersion": 3,
       "number": 10,
       "picture": {
         "id": "P0018",
@@ -2261,12 +2261,12 @@
   ],
   "packs": [
     {
-      "bytes": 132243,
+      "bytes": 132198,
       "id": "round_levels_0001_0250",
       "kind": "levels",
       "levelRange": [1, 250],
       "path": "levels/round_levels_0001_0250.jsonl.gz",
-      "sha256": "42eee700a4ce082b86c54163ea448e0e93221c5a21ece579a050192214084cba"
+      "sha256": "d43747c28f1e82cc2cef0ad5022bce686a3b1fec791be88415e3bad81247ff87"
     },
     {
       "bytes": 88989,

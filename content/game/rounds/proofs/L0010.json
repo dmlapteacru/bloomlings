@@ -1,12 +1,12 @@
 {
  "format": "round-proof.v1",
  "number": 10,
- "definitionVersion": 2,
+ "definitionVersion": 3,
  "solution": {
   "commands": [
    {
     "type": "tap",
-    "pod": 24,
+    "pod": 10,
     "atUs": 0
    },
    {
@@ -16,162 +16,157 @@
    },
    {
     "type": "tap",
-    "pod": 22,
+    "pod": 0,
     "atUs": 0
    },
    {
     "type": "tap",
     "pod": 12,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 1,
-    "atUs": 0
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 22525000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 22525000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 40700000
-   },
-   {
-    "type": "tap",
-    "pod": 3,
-    "atUs": 81400000
-   },
-   {
-    "type": "tap",
-    "pod": 2,
-    "atUs": 115300000
-   },
-   {
-    "type": "tap",
-    "pod": 15,
-    "atUs": 182425000
-   },
-   {
-    "type": "tap",
-    "pod": 27,
-    "atUs": 211925000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 223100000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 223100000
-   },
-   {
-    "type": "tap",
-    "pod": 7,
-    "atUs": 243200000
-   },
-   {
-    "type": "tap",
-    "pod": 11,
-    "atUs": 276425000
+    "atUs": 18575000
    },
    {
     "type": "tap",
     "pod": 17,
-    "atUs": 324725000
+    "atUs": 18575000
    },
    {
     "type": "tap",
-    "pod": 19,
-    "atUs": 345450000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 363250000
-   },
-   {
-    "type": "tap",
-    "pod": 23,
-    "atUs": 387675000
-   },
-   {
-    "type": "tap",
-    "pod": 25,
-    "atUs": 396700000
+    "pod": 2,
+    "atUs": 18575000
    },
    {
     "type": "tap",
     "pod": 9,
-    "atUs": 406875000
+    "atUs": 89725000
    },
    {
     "type": "tap",
-    "pod": 5,
-    "atUs": 433650000
+    "pod": 4,
+    "atUs": 198075000
    },
    {
     "type": "tap",
-    "pod": 21,
-    "atUs": 458850000
-   },
-   {
-    "type": "tap",
-    "pod": 16,
-    "atUs": 476800000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 492350000
-   },
-   {
-    "type": "tap",
-    "pod": 26,
-    "atUs": 510675000
+    "pod": 24,
+    "atUs": 216000000
    },
    {
     "type": "tap",
     "pod": 18,
-    "atUs": 520625000
+    "atUs": 223725000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 253150000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 274700000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 294100000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 320275000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 337400000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 346700000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 368525000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 387250000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 407600000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 433225000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 446825000
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 471950000
+   },
+   {
+    "type": "tap",
+    "pod": 8,
+    "atUs": 508500000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 524950000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 535425000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 545850000
+   },
+   {
+    "type": "tap",
+    "pod": 26,
+    "atUs": 568075000
    }
   ],
   "outcome": "Won",
-  "endUs": 538625000
+  "endUs": 577850000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
   "seedBase": 1,
-  "runs": 100,
-  "wins": 37,
-  "share": 0.37,
+  "runs": 400,
+  "wins": 122,
+  "share": 0.305,
   "wilson95": [
-   0.282,
-   0.468
+   0.262,
+   0.352
   ],
   "classOfShare": "Hard",
   "borderline": false
  },
  "checks": {
-  "forced": 0.02,
+  "forced": 0.05,
   "opening": {
    "first": {
-    "openings": 4,
+    "openings": 3,
     "wins": 0
    },
    "three": {
-    "openings": 64,
-    "wins": 20,
-    "share": 0.31
+    "openings": 27,
+    "wins": 8,
+    "share": 0.3
    },
    "ok": true,
    "strategies": [
@@ -181,53 +176,47 @@
   "hold": true,
   "greedyLoses": true,
   "hiddenMatters": {
-   "ok": false,
+   "ok": true,
    "pods": [
     {
-     "pod": 11,
-     "revealAt": 15,
+     "pod": 14,
+     "revealAt": 1,
      "gap": 0,
      "newColour": true
     },
     {
-     "pod": 8,
-     "revealAt": 5,
-     "gap": 13,
-     "newColour": false
-    },
-    {
-     "pod": 25,
-     "revealAt": 20,
+     "pod": 24,
+     "revealAt": 8,
      "gap": 0,
      "newColour": true
     },
     {
      "pod": 21,
+     "revealAt": 15,
+     "gap": 0,
+     "newColour": false
+    },
+    {
+     "pod": 15,
      "revealAt": 23,
      "gap": 0,
      "newColour": true
-    },
-    {
-     "pod": 16,
-     "revealAt": 10,
-     "gap": 14,
-     "newColour": false
     }
    ]
   },
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 2.18,
-   "tight": 0.94
+   "stuck": 2.07,
+   "tight": 0.93
   },
   "calm": {
-   "runs": 200,
-   "wins": 77,
-   "share": 0.385,
+   "runs": 400,
+   "wins": 124,
+   "share": 0.31,
    "wilson95": [
-    0.32,
-    0.454
+    0.267,
+    0.357
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
@@ -237,39 +226,15 @@
    "links": 0,
    "traps": 0,
    "top": 0
-  },
-  "accents": {
-   "materials": [
-    {
-     "code": "R",
-     "name": "Ягода",
-     "from": "W",
-     "cells": 3,
-     "clusters": 1,
-     "pods": [
-      {
-       "pod": 22,
-       "count": 3,
-       "row": 2
-      }
-     ]
-    }
-   ],
-   "cells": 3,
-   "pressure": {
-    "with": 2.18,
-    "without": 1.73
-   }
   }
  },
  "audit": {
   "result": "OK",
   "report": "content/rounds/audit-L0001-L0020.md",
   "notes": [
-   "опасных развилок 6 (ориентир 2–5, §5)",
-   "после 80 % W запусков 5 (ориентир 1–4, §10)",
-   "последний запуск при 95 % W (ориентир 80–92 %, §10)",
-   "время быстрых нажатий 234.4 с (ориентир 70–160 с, §12)"
+   "после 80 % W запусков 6 (ориентир 1–4, §10)",
+   "последний запуск при 97 % W (ориентир 80–92 %, §10)",
+   "время быстрых нажатий 160.4 с (ориентир 70–160 с, §12)"
   ]
  },
  "engine": {

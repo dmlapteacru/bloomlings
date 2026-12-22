@@ -1,7 +1,7 @@
 {
  "format": "round-level.v1",
  "number": 10,
- "definitionVersion": 2,
+ "definitionVersion": 3,
  "class": "Hard",
  "picture": {
   "id": "P0018",
@@ -36,8 +36,8 @@
    "#.....ENWWWWWWWWWWWWWWWWWWWWWWWWNE.....#",
    "#.....EONWWWWWWWWWWWWWWWWWWNNNNNOE.....#",
    "#.....EONWWWWWWWWWWWWWWWWWNNYYNNOE.....#",
-   "#.....EOONNWWWWRRWWWWWWWWWNYYYYNOE.....#",
-   "#.....EOOYONNWWWRWWWWWWWWWNYYYYNOE.....#",
+   "#.....EOONNWWWWWWWWWWWWWWWNYYYYNOE.....#",
+   "#.....EOOYONNWWWWWWWWWWWWWNYYYYNOE.....#",
    "#.....EOOYOONWWWWWWWWWWWWWNNYYNNOE.....#",
    "#.....EOOYOOONCCCCCCCCCCCNVNNNNOOE.....#",
    "#.....EOOOYOONCCCCCCCCCCCVVVVNOOOE.....#",
@@ -52,23 +52,6 @@
   ],
   "entries": [
    20
-  ],
-  "recolor": [
-   [
-    14,
-    9,
-    "R"
-   ],
-   [
-    13,
-    10,
-    "R"
-   ],
-   [
-    14,
-    10,
-    "R"
-   ]
   ]
  },
  "capacity": 5,
@@ -107,8 +90,7 @@
   },
   {
    "code": "N",
-   "count": 29,
-   "mystery": "depth"
+   "count": 29
   },
   {
    "code": "N",
@@ -120,8 +102,7 @@
   },
   {
    "code": "V",
-   "count": 26,
-   "mystery": "depth"
+   "count": 26
   },
   {
    "code": "V",
@@ -133,11 +114,8 @@
   },
   {
    "code": "Y",
-   "count": 15
-  },
-  {
-   "code": "C",
-   "count": 11
+   "count": 15,
+   "mystery": "depth"
   },
   {
    "code": "C",
@@ -145,29 +123,29 @@
    "mystery": "depth"
   },
   {
+   "code": "C",
+   "count": 11
+  },
+  {
    "code": "W",
    "count": 49
   },
   {
    "code": "W",
-   "count": 48
+   "count": 49
   },
   {
    "code": "W",
-   "count": 48
+   "count": 49
   },
   {
    "code": "W",
-   "count": 48
+   "count": 49
   },
   {
    "code": "W",
    "count": 48,
    "mystery": "depth"
-  },
-  {
-   "code": "R",
-   "count": 3
   },
   {
    "code": "A",
@@ -193,40 +171,37 @@
  ],
  "tray": [
   [
-   24,
-   14,
-   22,
-   12,
    10,
-   15,
-   27
-  ],
-  [
-   4,
-   13,
-   6,
-   7,
-   11,
-   17,
-   19
-  ],
-  [
-   1,
-   8,
-   23,
-   25,
+   14,
    9,
-   5,
-   21
+   4,
+   24,
+   18,
+   19,
+   16,
+   25
   ],
   [
    0,
-   3,
+   12,
+   17,
    2,
-   16,
+   6,
+   23,
+   21,
+   7,
+   3
+  ],
+  [
    20,
-   26,
-   18
+   13,
+   1,
+   11,
+   8,
+   15,
+   22,
+   5,
+   26
   ]
  ],
  "mechanics": [

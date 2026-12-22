@@ -18,18 +18,36 @@
    "reasons": {
     "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 1
    }
+  },
+  {
+   "combo": "Hard|hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Hard",
+    "t": 0.47,
+    "attempts": 21,
+    "quick": 48,
+    "evaluated": 21,
+    "seconds": 14
+   },
+   "tried": 21,
+   "found": 1,
+   "reasons": {
+    "evaluate: жадная стратегия выигрывает (§5)": 15,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 4,
+    "evaluate: дозы не подходят фактическому классу: скрытых 5 вне 2–4 для Normal": 1
+   }
   }
  ],
  "tune": {
   "Hard|hidden|Hard": {
-   "t": 0,
-   "cols": 4,
-   "offset": -3.33,
-   "quick": 0.375,
+   "t": 0.47,
+   "cols": 3,
+   "offset": 2.1,
+   "quick": 0.275,
    "at": "2026-12-22"
   }
  },
  "placed": [
-  "P0018-Hhidden-g1213-a-1"
+  "P0018-Hhidden-g1213-s2-20"
  ]
 }
