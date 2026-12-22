@@ -1,65 +1,67 @@
 {
  "format": "round-level.v1",
  "number": 23,
- "definitionVersion": 1,
+ "definitionVersion": 2,
  "class": "Normal",
  "picture": {
   "id": "P0155",
-  "version": 2
+  "version": 3
  },
  "board": {
-  "w": 36,
-  "h": 34,
+  "w": 38,
+  "h": 36,
   "rowsBottomFirst": [
-   "##################.#################",
-   "#..................................#",
-   "#.GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.#",
-   "#.AARRRRGGGGGGGGGGGGGGGGGGGGRRRRGG.#",
-   "#.AAAARRRGGGGGG##############RRRRG.#",
-   "#.GAAAARGGGGGG#CCCCCCCCCCCCCC#RRGG.#",
-   "#.GGAAAAAGGGGG#CCACCACCACCACC#GGGG.#",
-   "#.GGGGAAAAGGG#CCCCCCCCCCCCCCCC#GGG.#",
-   "#.GGGGGGAAAAA#BBBBBYYBBBBBBYYB#GGG.#",
-   "#.GGGGGGGAAAA#BBYYBBBBBBYYBBBB#GGG.#",
-   "#.GGGGGGGGGAA#BBBBBBBBBBBBBBBB#GGG.#",
-   "#.GGGGGGGGGGGG#####GCCCCG#####GGGG.#",
-   "#.GGGGGEEGGGGGGGGGG#CCCC#GGGGGGGGG.#",
-   "#.SSSSSEESSSSSSSSSS#CCCC#SSSSSSSSS.#",
-   "#.SSSSSEESSSSSSSSSS#CCCC#SSSSSSSSS.#",
-   "#.SSSSSEESSSSSSSSSS#CCCC#SSSSSSSSS.#",
-   "#.SSSSSEESSSSSSSSSS#CCCC#SSSSSSSSS.#",
-   "#.SSSSSMMMMMSSSSSSS#CCCC#SSSSSSSSS.#",
-   "#.SSSMMMMMMMMMSSSS#SCCCCS#SSSSSSSS.#",
-   "#.SSMMMMMMMMMMMM##CCCCCCCC#SSSSSSS.#",
-   "#.SMMMMMMMMMMMMM#CCCCCCCCCC#SSSSSS.#",
-   "#.SMMMMMMMMMMMM#BBBBBBBBBBBB#SSSSS.#",
-   "#.SMMMMMMMMMMMMM####SSSS####SSSSSS.#",
-   "#.SMMMMMMMMMMMMMSSSS#SS#SSSSSSSSSS.#",
-   "#.SSMMMMMMMMMMMMSSSS#SS#SSSSSSSSSS.#",
-   "#.SSMMMMMMMMMMMMSSSS#SS#SSSSSSSSSS.#",
-   "#.SSSSMMMMMMMMSSSSSS#SS#SSSSSSSSSS.#",
-   "#.SSSSSSMMMSSSSSSSS#SYYS#SSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSS####SSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.#",
-   "#..................................#",
-   "####################################"
+   "###################.##################",
+   "#....................................#",
+   "#.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.#",
+   "#.AAAAAAAAAAA################AAAAAAA.#",
+   "#.LLLLLLLLLL#DDDDDDDDDDDDDDDD#LLLLLL.#",
+   "#.ALLLLLLLL#DCCXCCCCXCCCCXXXXD#LLLLL.#",
+   "#.AAAAAAAAL#DCCXCCCCXCCCCXXXXD#LLLLL.#",
+   "#.AAAAAAAAA#DCCXCCCCXCCCCXXXXD#LLLLL.#",
+   "#.AAAAAAAAA#DCCXCCCCXCCCCXXXXD#LLLLL.#",
+   "#.LLLLLLLLL#DCCCCCCCCCCCCCXXXD#LLLLL.#",
+   "#.LLEEELLL#DBBBBBBBBBBBBBBBBBBD#EELL.#",
+   "#.LLEEELLL#DBBCCCBBBBBBBCCCBBBD#EELL.#",
+   "#.SSEEESSS#BDDDDDDDDDDDDDDDDDDB#EESS.#",
+   "#.SSEEESSSS#BSSSSSDCCCXDSSSSSB#GGGGS.#",
+   "#.SSEGGSSSS#BBDDDDDDDDDDDDDDBB#GGGGG.#",
+   "#.GGGGGGGGS#BDCCCCCCCCXXXXXXDB#GGGGG.#",
+   "#.GGGGGGGG##BDCCCCCCCCXXXXXXDB#GGGGG.#",
+   "#.GGGGGGGG#DDCCCCCCCCCCCCCCCCDD#GGGG.#",
+   "#.GGGGGGG#DBBBBBBBBBBBBBBBBBBBBD#GGG.#",
+   "#.GGGGGGGG#DDDDDDDDDDDDDDDDDDDD#GGGG.#",
+   "#.GGGGGGGGG#####BBDCCCXDBB#####GGGGG.#",
+   "#.GGGGGGGGGGSSSS#DDDDDDDD#SSSSSGGGGS.#",
+   "#.GGGGGGGGGGSSS#DCCCCCXXXD#SSSSSSSSS.#",
+   "#.GGGGGGGGGSSS#DCCCCCCXXXXD#SSSSSSSS.#",
+   "#.GGGGGGGGGSS#DCCCCCCCCCCCCD#SSSSSSS.#",
+   "#.GGGGGGGSSS#DBBBBBBBBBBBBBBD#SSSSSS.#",
+   "#.SGGGGSSSSSS#DDDDDDDDDDDDDD#SSSSSSS.#",
+   "#.SSSSSSSSSSSS##BBSSCBSSBB##CCCCSSSS.#",
+   "#.SSSSSSSSSSSSSS#BBSCBSBB#CCCCCCCCSS.#",
+   "#.SSSSSSSSSSSSSS#BBBCBBBB#CCCCCCCCCS.#",
+   "#.SSSSSSSSSSSSSSS##BCBB##SCCCCCCCCCS.#",
+   "#.SSSSSSSSSSSSSSSSS#CB#SSSSSSCCCCCSS.#",
+   "#.SSSSSSSSSSSSSSSSS#CB#SSSSSSSSCSSSS.#",
+   "#.SSSSSSSSSSSSSSSSSS##SSSSSSSSSSSSSS.#",
+   "#...................##...............#",
+   "######################################"
   ],
   "entries": [
-   18
+   19
   ],
   "hero": {
    "id": "sprig-bridge",
    "choices": [
     {
-     "cell": 736,
-     "anchor": 735,
+     "cell": 656,
+     "anchor": 655,
      "label": "Мостик вправо в центре"
     },
     {
-     "cell": 337,
-     "anchor": 336,
+     "cell": 277,
+     "anchor": 276,
      "label": "Мостик вправо снизу"
     }
    ]
@@ -69,150 +71,145 @@
  "pods": [
   {
    "code": "A",
-   "count": 17
-  },
-  {
-   "code": "A",
-   "count": 17
-  },
-  {
-   "code": "M",
-   "count": 38
-  },
-  {
-   "code": "M",
-   "count": 37
-  },
-  {
-   "code": "M",
-   "count": 37
-  },
-  {
-   "code": "B",
    "count": 26
   },
   {
-   "code": "B",
-   "count": 26
-  },
-  {
-   "code": "Y",
-   "count": 10
+   "code": "S",
+   "count": 51
   },
   {
    "code": "S",
-   "count": 39
+   "count": 50
+  },
+  {
+   "code": "X",
+   "count": 24
   },
   {
    "code": "S",
-   "count": 39
+   "count": 50
   },
   {
-   "code": "S",
-   "count": 39
-  },
-  {
-   "code": "G",
-   "count": 33
-  },
-  {
-   "code": "S",
-   "count": 39
-  },
-  {
-   "code": "C",
-   "count": 45
-  },
-  {
-   "code": "S",
-   "count": 39,
+   "code": "X",
+   "count": 24,
    "mystery": "depth"
   },
   {
    "code": "C",
-   "count": 45
+   "count": 54
   },
   {
-   "code": "S",
-   "count": 39
+   "code": "B",
+   "count": 34
   },
   {
-   "code": "R",
-   "count": 18
+   "code": "B",
+   "count": 34
   },
   {
-   "code": "S",
-   "count": 39
+   "code": "L",
+   "count": 24
+  },
+  {
+   "code": "B",
+   "count": 34
   },
   {
    "code": "G",
-   "count": 32,
+   "count": 46
+  },
+  {
+   "code": "G",
+   "count": 46
+  },
+  {
+   "code": "G",
+   "count": 46
+  },
+  {
+   "code": "D",
+   "count": 42
+  },
+  {
+   "code": "D",
+   "count": 42
+  },
+  {
+   "code": "S",
+   "count": 50,
    "mystery": "depth"
   },
   {
-   "code": "S",
-   "count": 39
+   "code": "L",
+   "count": 25
   },
   {
-   "code": "G",
-   "count": 33
-  },
-  {
-   "code": "G",
-   "count": 33
-  },
-  {
-   "code": "S",
-   "count": 39
-  },
-  {
-   "code": "S",
-   "count": 40
-  },
-  {
-   "code": "G",
-   "count": 33
+   "code": "C",
+   "count": 54
   },
   {
    "code": "E",
-   "count": 10
+   "count": 19
+  },
+  {
+   "code": "D",
+   "count": 42
+  },
+  {
+   "code": "L",
+   "count": 24
+  },
+  {
+   "code": "C",
+   "count": 54
+  },
+  {
+   "code": "A",
+   "count": 27
+  },
+  {
+   "code": "S",
+   "count": 51
+  },
+  {
+   "code": "A",
+   "count": 26
   }
  ],
  "tray": [
   [
-   0,
-   4,
-   8,
-   12,
-   16,
    20,
-   24
-  ],
-  [
-   1,
-   5,
-   9,
-   13,
-   17,
-   21,
-   25
-  ],
-  [
-   2,
-   6,
-   10,
-   14,
-   18,
-   22,
-   26
-  ],
-  [
-   3,
-   7,
-   11,
-   15,
    19,
-   23
+   5,
+   17,
+   8,
+   9
+  ],
+  [
+   24,
+   11,
+   21,
+   13,
+   6,
+   7
+  ],
+  [
+   0,
+   12,
+   25,
+   22,
+   14,
+   15,
+   16
+  ],
+  [
+   23,
+   3,
+   1,
+   2,
+   4,
+   18,
+   10
   ]
  ],
  "mechanics": [
