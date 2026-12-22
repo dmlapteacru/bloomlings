@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 
 namespace Bloomlings.Client.UI.Design
@@ -1338,9 +1339,13 @@ namespace Bloomlings.Client.UI.Design
                 _jobs = new int[n * 2];
             }
 
-            if (_entries.Count > 400)
+            if (_entries.Count > 400 || _entries.Count > (2 * n) + 40)
             {
-                _entries.Clear();
+                // Things gone for good (a table cleared): their turned forms are let go.
+                foreach (int gone in _entries.Where(e => e.Value.Frame < Version - 1).Select(e => e.Key).ToArray())
+                {
+                    _entries.Remove(gone);
+                }
             }
 
             _jobCount = 0;

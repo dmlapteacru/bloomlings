@@ -19,6 +19,7 @@ namespace Bloomlings.Playtest.Design
 
         private readonly List<Shown> _shown = new List<Shown>();
         private readonly Stack<VolumeShards> _spare = new Stack<VolumeShards>();
+        private readonly List<(VolumeShards Shards, VolumeItem Item)> _toCut = new List<(VolumeShards, VolumeItem)>();
         private IPainter? _painter;
         private VolumeViewport _view;
         private float _now;
@@ -64,6 +65,19 @@ namespace Bloomlings.Playtest.Design
             piece.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(SlingshotPhysicsSkins.Theme, SlingshotFormsTable.Look(piece, stage), SlingshotPhysicsSkins.ThemeLid(id))
             : SlingshotFormsTable.Design(piece, stage);
 
+        /// <summary>A stage's things as they will stand on it, for what is made ahead (<see cref="SlingshotPhysicsVolumeArt.Prepare"/>), their ids from <paramref name="firstId"/> on; none past the last stage.</summary>
+        public static List<VolumeItem> Things(IReadOnlyList<PhysicsStage> stages, int stage, int firstId)
+        {
+            var things = new List<VolumeItem>();
+            for (int i = 0; stage < stages.Count && i < stages[stage].Placements.Count; i++)
+            {
+                PhysicsPlacement piece = stages[stage].Placements[i];
+                things.Add(new VolumeItem(piece.Kind, 0f, 0f, 0f, PhysicsRotation.Identity, piece.Span, design: Design(piece, firstId + i, stages[stage].Placements), id: firstId + i));
+            }
+
+            return things;
+        }
+
         private readonly Dictionary<int, int> _designs = new Dictionary<int, int>();
 
         /// <summary>Whether a hit's break is drawn as pieces cut from the item (what breaks, in sight), not as the debris' shards.</summary>
@@ -99,7 +113,7 @@ namespace Bloomlings.Playtest.Design
                     int design = _designs.TryGetValue(hit.Id, out int worn) ? worn : SlingshotPhysicsSkins.Design(hit.Kind, hit.Id), damage = PhysicsItems.Of(hit.Kind).Hits - 1;
                     var item = new VolumeItem(hit.Kind, hit.X, hit.Y, hit.Z, hit.Rotation, hit.Span, damage, damage, design: design, id: hit.Id);
                     VolumeShards shards = _spare.Count > 0 ? _spare.Pop() : new VolumeShards(SlingshotPhysicsVolumeArt.Look);
-                    shards.Cut(item, hit.Id);
+                    _toCut.Add((shards, item));
                     float vv = (hit.Vy * PitchCos) + (hit.Vz * PitchSin);
                     _shown.Add(new Shown { Id = hit.Id, At = hit.At, Vu = hit.Vx, Vv = vv, Item = item, Shards = shards });
                     at = _shown.Count - 1;
@@ -109,6 +123,18 @@ namespace Bloomlings.Playtest.Design
                 entry.Seen = true;
                 _shown[at] = entry;
             }
+
+            // A chain breaks several at once: each cut is its own work, so they go on several cores.
+            if (_toCut.Count == 1)
+            {
+                _toCut[0].Shards.Cut(_toCut[0].Item, _toCut[0].Item.Id);
+            }
+            else if (_toCut.Count > 1)
+            {
+                System.Threading.Tasks.Parallel.ForEach(_toCut, cut => cut.Shards.Cut(cut.Item, cut.Item.Id));
+            }
+
+            _toCut.Clear();
 
             // The breaks over (or of an earlier shot) give their cuts back for the next ones; then each one showing takes its
             // place in the order, tagged by where it is in the list.

@@ -159,37 +159,41 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// Builds the forms (<see cref="IVolumeForms"/>) of every table's items on a worker thread, each whole and after a hit, so
-        /// the first frame of a table never builds them on the drawing thread (a few milliseconds each on a computer); the page
-        /// calls it once as it opens. A form asked for meanwhile is waited for or built where it is asked for.
+        /// Builds a table's forms (<see cref="IVolumeForms"/>) on worker threads as it comes on, in the order they are needed: every
+        /// thing whole, then as it is after a hit and what it breaks into, then the same of the table after it
+        /// (<paramref name="next"/>), so a table's first frame finds its forms made. What only earlier tables wore is let go. A form asked for
+        /// meanwhile is waited for or built where it is asked for.
         /// </summary>
-        public static void Prepare(IReadOnlyList<VolumeItem> items)
+        public static System.Threading.Tasks.Task Prepare(IReadOnlyList<VolumeItem> now, Func<IReadOnlyList<VolumeItem>> next)
         {
-            if (!(Look is IVolumeForms) || items.Count == 0)
+            int table = VolumeForms.NewTable();
+            return System.Threading.Tasks.Task.Run(() =>
             {
-                return;
-            }
-
-            var copy = new List<VolumeItem>(items);
-            System.Threading.Tasks.Task.Run(() =>
-            {
-                for (int damage = 0; damage < 2; damage++)
+                var few = new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Math.Min(3, Environment.ProcessorCount - 1)) };
+                for (int t = 0; t < 2; t++)
                 {
-                    foreach (VolumeItem item in copy)
+                    IReadOnlyList<VolumeItem> items = t == 0 ? now : next();
+                    System.Threading.Tasks.Parallel.For(0, items.Count, few, i => VolumeForms.Of(Look, items[i].With(0, 0, 0f)));
+                    System.Threading.Tasks.Parallel.For(0, items.Count, few, i =>
                     {
+                        VolumeItem item = items[i];
+                        int damage = PhysicsItems.Of(item.Kind).Breakable ? PhysicsItems.Of(item.Kind).Hits - 1 : 0;
                         VolumeForms.Of(Look, item.With(damage, damage, 0f));
-
-                        // The table's things by the look each piece wears, and what one breaks into (SlingshotFormsTable).
                         SlingshotFormsTable.Prepare(Look, item, damage);
-                    }
+                        SlingshotFormsYard.Prepare(Look, item);
+                    });
                 }
+
+                VolumeForms.Of(Look, new VolumeItem(VolumeItem.NoKind, 0f, 0f, 0f, PhysicsRotation.Identity, design: SlingshotFormsYard.Acorn));
+                VolumeForms.Forget(table);
             });
         }
 
         /// <summary>
-        /// Makes ahead every picture a table's items will ask for (a warming painter's, <see cref="IPictureWarmer"/>: the APK's):
-        /// each item whole and after a hit, lying too, the table, the acorn, a jar's pieces. A made picture missing on a device
-        /// holds the frame until it is made, so the page calls this when a table comes on (it draws nothing on its own).
+        /// Makes ahead every picture a table's items will ask for (a warming painter's, <see cref="IPictureWarmer"/>: the APK's): its
+        /// kinds' sheets, the acorn's, its jars' labels and lids, the soft shadow. A made
+        /// picture missing on a device holds the frame until it is made, so the page calls this when a table comes on (it draws
+        /// nothing on its own, and builds no form: that is <see cref="Prepare"/>'s, on the workers).
         /// </summary>
         public static void Warm(IPainter p, IReadOnlyList<VolumeItem> items)
         {
@@ -200,29 +204,33 @@ namespace Bloomlings.Playtest.Design
 
             warmer.Warm(() =>
             {
-                VolumeRenderer r = NewRenderer();
-                r.Caches = false;
-                r.Begin();
-                AddTable(r);
-                VolumeItem? jar = null;
+                float[] points = { 0f, 0f, 8f, 0f, 0f, 8f }, texels = { 0f, 0f, 0.1f, 0f, 0f, 0.1f };
+                var asked = new HashSet<int>();
+                void Ask(int id)
+                {
+                    if (!asked.Add(id))
+                    {
+                        return;
+                    }
+
+                    VolumeTexture texture = SlingshotPhysicsMatcaps.Get(id);
+                    p.Triangles(texture.Picture >= 0 ? SlingshotPhysicsSkins.Texture(p, texture.Picture) : MeshTexture.Made(texture.Key, texture.Width, texture.Height, texture.Render!, texture.Repeat), points, texels, new ushort[] { 0, 1, 2 }, 0, 3, 0, 3, 1f);
+                }
+
                 for (int i = 0; i < items.Count; i++)
                 {
                     VolumeItem item = items[i];
-                    float x = 0.5f + (i % 6);
-                    r.Add(new VolumeItem(item.Kind, x, 0.6f, -1f, item.Rotation, item.Span, design: item.Design, id: item.Id));
-                    r.Add(new VolumeItem(item.Kind, x, 0.6f, 1f, PhysicsRotation.Of(PhysicsPose.LyingZ), item.Span, 1, 1, 0f, 1f, item.Design, item.Id));
-                    jar = item.Kind == PhysicsItemKind.Jar ? item : jar;
+                    Ask((SlingshotFormsTable.SheetOf(item.Kind) ?? SlingshotFormsYard.SheetOf(item.Kind)).Texture);
+                    if (item.Kind == PhysicsItemKind.Jar)
+                    {
+                        Ask(SlingshotPhysicsMatcaps.Picture(SlingshotPhysicsSkins.JarPictures(item.Design, 0).Side));
+                        Ask(SlingshotPhysicsMatcaps.Picture(SlingshotPhysicsSkins.JarPictures(item.Design, 1).Top));
+                    }
                 }
 
-                AddAcorn(r, 3f, 2f, 0f, 0.4f, PhysicsRotation.Identity);
-                var view = new VolumeViewport(0f, 0f, 100f);
-                Paint(p, r.Build(), view);
-                if (jar is { } broken)
-                {
-                    var shards = new VolumeShards(Look);
-                    shards.Cut(broken, 1);
-                    Paint(p, shards.At(0.1f), view);
-                }
+                Ask(SlingshotFormsYard.SheetOf(VolumeItem.NoKind).Texture);
+                Ask(VolumeSheet.White.Texture);
+                Ask(SlingshotPhysicsMatcaps.Blob(Rgba.White));
             });
         }
 

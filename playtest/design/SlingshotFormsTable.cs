@@ -44,6 +44,22 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Whether a form is one of these.</summary>
         public static bool Draws(PhysicsItemKind kind) => kind == PhysicsItemKind.Jar || Looks(kind) > 1;
 
+        /// <summary>The sheet a kind wears, or null for one that is not one of these.</summary>
+        public static VolumeSheet? SheetOf(PhysicsItemKind kind) => kind switch
+        {
+            PhysicsItemKind.Jar => JarSheet,
+            PhysicsItemKind.Bottle => BottleSheet,
+            PhysicsItemKind.Cup => CupSheet,
+            PhysicsItemKind.Plate => PlateSheet,
+            PhysicsItemKind.Vase => VaseSheet,
+            PhysicsItemKind.Apple => AppleSheet,
+            PhysicsItemKind.Pot => PotSheet,
+            PhysicsItemKind.HoneyPot => HoneySheet,
+            PhysicsItemKind.WateringCan => WaterSheet,
+            PhysicsItemKind.Can => CanSheet,
+            _ => null,
+        };
+
         /// <summary>
         /// The design a stage's piece keeps however it turns: its look among its neighbours' (<see cref="Look(in PhysicsPlacement, IReadOnlyList{PhysicsPlacement})"/>)
         /// and whether it stands open: set down upright with nothing on it, so it may hold flowers, tea or a honey dipper (<see cref="IsOpen"/>).

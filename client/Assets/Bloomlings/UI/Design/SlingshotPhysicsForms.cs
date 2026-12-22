@@ -404,14 +404,73 @@ namespace Bloomlings.Client.UI.Design
     internal static class VolumeModels
     {
         private static readonly object Gate = new object();
-        private static readonly Dictionary<(IVolumeForms Look, long Key), Lazy<VolumeModel>> Made = new Dictionary<(IVolumeForms, long), Lazy<VolumeModel>>();
+        private static readonly Dictionary<(IVolumeForms Look, long Key), Entry> Made = new Dictionary<(IVolumeForms, long), Entry>();
+
+        /// <summary>A form, made when it is first asked for, and the table it was last asked for at.</summary>
+        private sealed class Entry
+        {
+            public Entry(Lazy<VolumeModel> model) => Model = model;
+
+            public Lazy<VolumeModel> Model { get; }
+
+            public int Table;
+        }
+
+        private static int s_table;
+
+        /// <summary>A new table comes on: what is asked for from now on is its own (<see cref="Forget"/>). Its number.</summary>
+        public static int NewTable()
+        {
+            lock (Gate)
+            {
+                return ++s_table;
+            }
+        }
+
+        /// <summary>Lets go of the forms not asked for since table <paramref name="table"/> came on, unless another came on since.</summary>
+        public static void Forget(int table)
+        {
+            lock (Gate)
+            {
+                if (table != s_table)
+                {
+                    return;
+                }
+
+                var old = new List<(IVolumeForms, long)>();
+                foreach (KeyValuePair<(IVolumeForms Look, long Key), Entry> made in Made)
+                {
+                    if (made.Value.Table < table)
+                    {
+                        old.Add(made.Key);
+                    }
+                }
+
+                old.ForEach(key => Made.Remove(key));
+            }
+        }
+
+        /// <summary>What the forms kept now hold (bytes), and how many there are.</summary>
+        public static (int Count, long Bytes) Held()
+        {
+            lock (Gate)
+            {
+                long bytes = 0;
+                foreach (Entry entry in Made.Values)
+                {
+                    bytes += entry.Model.IsValueCreated ? entry.Model.Value.Bytes : 0;
+                }
+
+                return (Made.Count, bytes);
+            }
+        }
 
         /// <summary>The most forms kept (a page uses a few dozen).</summary>
         private const int Kept = 512;
 
         public static VolumeModel Get(IVolumeForms look, long key, in VolumeItem item)
         {
-            Lazy<VolumeModel>? made;
+            Entry? made;
             lock (Gate)
             {
                 if (!Made.TryGetValue((look, key), out made))
@@ -423,22 +482,33 @@ namespace Bloomlings.Client.UI.Design
 
                     // Built outside the gate, once: another thread that asks meanwhile waits for this form alone.
                     VolumeItem of = item;
-                    Made[(look, key)] = made = new Lazy<VolumeModel>(() =>
+                    Made[(look, key)] = made = new Entry(new Lazy<VolumeModel>(() =>
                     {
                         var builder = new VolumeModelBuilder();
                         look.Form(builder, of);
                         return builder.Build();
-                    });
+                    }));
                 }
+
+                made.Table = s_table;
             }
 
-            return made.Value;
+            return made.Model.Value;
         }
     }
 
     /// <summary>Building forms ahead of their first frame.</summary>
     public static class VolumeForms
     {
+        /// <summary>A new table comes on: the forms asked for from now on are its own. Its number, for <see cref="Forget"/>.</summary>
+        public static int NewTable() => VolumeModels.NewTable();
+
+        /// <summary>Lets go of the forms nothing asked for since table <paramref name="table"/> came on (nothing, when another came on since).</summary>
+        public static void Forget(int table) => VolumeModels.Forget(table);
+
+        /// <summary>How many forms are kept now and what they hold (bytes).</summary>
+        public static (int Count, long Bytes) Held() => VolumeModels.Held();
+
         /// <summary>The form a look gives an item (built now when it was not yet), or null when it is drawn from its solids.</summary>
         public static VolumeModel? Of(IVolumeLook look, in VolumeItem item)
         {

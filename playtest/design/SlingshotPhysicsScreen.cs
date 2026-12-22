@@ -52,8 +52,22 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The table whose volumes' pictures were made ahead (<see cref="SlingshotPhysicsVolumeArt.Warm"/>; −1 none yet).</summary>
         public int WarmedStage { get; set; } = -1;
 
-        /// <summary>Whether the tables' forms were asked for ahead (<see cref="SlingshotPhysicsVolumeArt.Prepare"/>).</summary>
-        public bool Prepared { get; set; }
+        /// <summary>The table whose forms, and the next one's, were asked for ahead (<see cref="Prepare"/>; −1 none yet).</summary>
+        private int _preparedStage = -1;
+
+        /// <summary>Builds the forms of the table on now and of the one after it on workers, once a table (an idle Home asks for the first one's before the page is opened).</summary>
+        public void Prepare()
+        {
+            if (_preparedStage == Game.Stage || Game.Items.Count == 0)
+            {
+                return;
+            }
+
+            _preparedStage = Game.Stage;
+            int first = Game.Items[0].Id, stage = Game.Stage;
+            IReadOnlyList<PhysicsStage> stages = Game.Stages;
+            SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(stages, stage, first), () => SlingshotPhysicsBreaks.Things(stages, stage + 1, first + stages[stage].Placements.Count));
+        }
 
         /// <summary>
         /// The owner's frame of Twig drawn last (−1 none yet): a phone decodes the frames on its picture thread, so a frame not
@@ -228,21 +242,8 @@ namespace Bloomlings.Playtest.Design
                 SlingshotPhysicsVolumeArt.Warm(p, items);
             }
 
-            if (!s.Prepared)
-            {
-                // Every table's forms built on a worker while the first one shows.
-                s.Prepared = true;
-                var all = new List<VolumeItem>();
-                foreach (PhysicsStage stage in game.Stages)
-                {
-                    foreach (PhysicsPlacement piece in stage.Placements)
-                    {
-                        all.Add(new VolumeItem(piece.Kind, 0f, 0f, 0f, PhysicsRotation.Identity, piece.Span, design: SlingshotPhysicsBreaks.Design(piece, all.Count, stage.Placements), id: all.Count));
-                    }
-                }
-
-                SlingshotPhysicsVolumeArt.Prepare(all);
-            }
+            // This table's forms and the next one's built on workers.
+            s.Prepare();
 
             p.Mark("ui.minigame.slingshot_physics");
             Box screen = new Box(0f, 0f, p.Width, p.Height);

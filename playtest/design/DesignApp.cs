@@ -2580,6 +2580,13 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
+            if (_warmStep == WarmSteps && Now - _homeIdleSince >= 1f)
+            {
+                // Then the slingshot's first table is built on workers, so its page opens at once.
+                _warmStep++;
+                SlingshotPhysics.Prepare();
+            }
+
             if (_warmStep < WarmSteps && Now - _homeIdleSince >= .6f + (.45f * _warmStep) && warmer.WarmProgress >= 1f)
             {
                 int step = _warmStep++;

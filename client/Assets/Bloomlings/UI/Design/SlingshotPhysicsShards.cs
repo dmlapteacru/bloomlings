@@ -402,7 +402,7 @@ namespace Bloomlings.Client.UI.Design
         }
 
         /// <summary>The finest a piece's outline is found (squares along the thing's longer side).</summary>
-        private const int Fine = 168;
+        private const int Fine = 128;
 
         private byte[] _mask = Array.Empty<byte>(), _walked = Array.Empty<byte>();
         private float[] _trace = new float[2 * 512], _kept = new float[2 * 128];
@@ -434,7 +434,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             // A long board as finely as a crate.
-            float size = Math.Max(maxU - minU, maxV - minV), square = size / Math.Max(Fine, Math.Min(3 * Fine, size * 150f));
+            float size = Math.Max(maxU - minU, maxV - minV), square = size / Math.Max(Fine, Math.Min(3 * Fine, size * 110f));
             if (_triVerts < 3 || !(square > 0f) || Count > 254)
             {
                 return;
@@ -1323,6 +1323,22 @@ namespace Bloomlings.Client.UI.Design
                         continue;
                     }
 
+                    // Clear of one of its edges: nothing of it is in; inside them all: it goes in whole, and is in no other.
+                    bool clear = false, within = true;
+                    for (int e = 0; e < cell.Count && !clear; e++)
+                    {
+                        int a = (cell.First + e) * 2, b = (cell.First + ((e + 1) % cell.Count)) * 2;
+                        float eu = _cells[b] - _cells[a], ev = _cells[b + 1] - _cells[a + 1], c = (ev * _cells[a]) - (eu * _cells[a + 1]);
+                        float da = (eu * points[ta + 1]) - (ev * points[ta]) + c, db = (eu * points[tb + 1]) - (ev * points[tb]) + c, dc = (eu * points[tc + 1]) - (ev * points[tc]) + c;
+                        clear = da < 0f && db < 0f && dc < 0f;
+                        within &= da >= 0f && db >= 0f && dc >= 0f;
+                    }
+
+                    if (clear)
+                    {
+                        continue;
+                    }
+
                     int n = 3;
                     for (int k = 0; k < 3; k++)
                     {
@@ -1344,6 +1360,14 @@ namespace Bloomlings.Client.UI.Design
                         _clipA[c + 5] = (tint >> 16) & 0xFF;
                         _clipA[c + 6] = (tint >> 8) & 0xFF;
                         _clipA[c + 7] = tint & 0xFF;
+                    }
+
+                    if (within)
+                    {
+                        TriVertex(_clipA, 0, cell.Piece);
+                        TriVertex(_clipA, 1, cell.Piece);
+                        TriVertex(_clipA, 2, cell.Piece);
+                        break;
                     }
 
                     float[] from = _clipA, to = _clipB;

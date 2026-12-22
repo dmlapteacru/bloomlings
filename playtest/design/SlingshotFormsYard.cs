@@ -45,6 +45,24 @@ namespace Bloomlings.Playtest.Design
             _ => 1,
         };
 
+        /// <summary>The sheet a kind wears (what is no item: the acorn's).</summary>
+        public static VolumeSheet SheetOf(PhysicsItemKind kind) => kind switch
+        {
+            PhysicsItemKind.Crate => CrateSheet,
+            PhysicsItemKind.Plank => PlankSheet,
+            PhysicsItemKind.Birdhouse => HouseSheet,
+            PhysicsItemKind.Keg => KegSheet,
+            PhysicsItemKind.Ball => BallSheet,
+            PhysicsItemKind.Yarn => YarnSheet,
+            PhysicsItemKind.Boot => BootSheet,
+            PhysicsItemKind.Slab => HewnSheet,
+            PhysicsItemKind.Post => HewnSheet,
+            PhysicsItemKind.Boulder => RockSheet,
+            PhysicsItemKind.Stone => RockSheet,
+            PhysicsItemKind.Brick => BrickSheet,
+            _ => AcornSheet,
+        };
+
         /// <summary>
         /// Which of its kind's looks a piece wears: its design's (<see cref="SlingshotFormsTable.Design(in PhysicsPlacement, IReadOnlyList{PhysicsPlacement})"/>:
         /// chosen among its neighbours'), else by its id, scattered; the first for a piece with neither.

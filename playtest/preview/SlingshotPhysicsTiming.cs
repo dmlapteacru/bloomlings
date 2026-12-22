@@ -79,24 +79,40 @@ namespace Bloomlings.Playtest.Preview
         {
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
             VolumeViewport view = SlingshotPhysicsLook.View(SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f)));
+            // What each kind's cut costs on one core, once warm.
+            var alone = new VolumeShards(SlingshotPhysicsVolumeArt.Look);
+            Console.WriteLine("slingshot+ a cut on one core: " + string.Join(", ", Enum.GetValues<PhysicsItemKind>().Where(k => PhysicsItems.Of(k).Hits is 1 or 2).Select(k =>
+            {
+                int damage = PhysicsItems.Of(k).Hits - 1;
+                var item = new VolumeItem(k, 3f, 1f, 0f, PhysicsRotation.About(0.2f, 1f, 0.1f, 0.4f), 0f, damage, damage, design: k == PhysicsItemKind.Jar ? 3 : 2, id: 7);
+                var times = new List<double>();
+                for (int i = 0; i < 60; i++)
+                {
+                    long t0 = Stopwatch.GetTimestamp();
+                    alone.Cut(item, i);
+                    times.Add(Ms(Stopwatch.GetTimestamp() - t0));
+                }
+
+                return $"{k} {Median(times.Skip(20).ToList()):0.0}";
+            })) + " ms");
+
             List<VolumeItem> broken = items.Where(i => PhysicsItems.Of(i.Kind).Hits > 0 && SlingshotFormsBreaks(i)).OrderBy(i => i.Id * 7 % items.Count).Take(6).ToList();
             List<VolumeItem> rest = items.Where(i => !broken.Any(b => b.Id == i.Id)).ToList();
             var renderer = SlingshotPhysicsVolumeArt.NewRenderer();
             var shards = broken.Select(_ => new VolumeShards(SlingshotPhysicsVolumeArt.Look)).ToList();
             var cuts = new List<double>();
+            var cutting = new List<double>();
             var frame = new List<double>();
             int most = 0;
-            for (int f = 0; f < Math.Max(60, frames); f++)
+            for (int f = 0; f < Math.Max(240, frames); f++)
             {
                 float since = f % 40 / 60f;
                 p.BeginFrame();
                 long t0 = Stopwatch.GetTimestamp();
                 if (f % 40 == 0)
                 {
-                    for (int b = 0; b < broken.Count; b++)
-                    {
-                        shards[b].Cut(broken[b].With(PhysicsItems.Of(broken[b].Kind).Hits - 1, 0, 0f), broken[b].Id + f);
-                    }
+                    System.Threading.Tasks.Parallel.For(0, broken.Count, b => shards[b].Cut(broken[b].With(PhysicsItems.Of(broken[b].Kind).Hits - 1, 0, 0f), broken[b].Id));
+                    cutting.Add(Ms(Stopwatch.GetTimestamp() - t0));
                 }
 
                 renderer.Begin();
@@ -127,7 +143,7 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            Console.WriteLine($"slingshot+ {name}, six breaks at once ({string.Join(", ", broken.Select(b => b.Kind))}) while the rest tumbles: the frame that cuts them {cuts.Average():0.0} ms (most {cuts.Max():0.0}), the frames after it median {Median(frame):0.0} ms p95 {High(frame):0.0} ms, on Android at most about {most} JNI calls");
+            Console.WriteLine($"slingshot+ {name}, six breaks at once ({string.Join(", ", broken.Select(b => b.Kind))}) while the rest tumbles: the frame that cuts them {cuts.Average():0.0} ms (most {cuts.Max():0.0}; the six cuts {Median(cutting):0.0}), the frames after it median {Median(frame):0.0} ms p95 {High(frame):0.0} ms, on Android at most about {most} JNI calls");
 
             static bool SlingshotFormsBreaks(VolumeItem item) => PhysicsItems.Of(item.Kind).Hits is 1 or 2;
         }
@@ -175,6 +191,18 @@ namespace Bloomlings.Playtest.Preview
 
             Console.WriteLine();
             Console.WriteLine($"slingshot+ all six tables: {textures.Count} made pictures {Bytes(textures) / 1048576.0:0.0} MB, {forms.Count} forms {forms.Sum(f => f.Bytes) / 1048576.0:0.0} MB");
+
+            // As the page goes through them: a table's forms and the next one's, what only earlier tables wore let go.
+            for (int s = 0, first = 0; s < PhysicsItems.Stages.Count; s++)
+            {
+                int next = first + PhysicsItems.Stages[s].Placements.Count, stage = s, from = first;
+                long t0 = Stopwatch.GetTimestamp();
+                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, first), () => SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, stage + 1, next)).Wait();
+                (int count, long bytes) = VolumeForms.Held();
+                Console.WriteLine($"slingshot+ on table {s + 1} the page keeps {count} forms (its own and the next one's, whole, struck and broken), {bytes / 1048576.0:0.0} MB, made in {Ms(Stopwatch.GetTimestamp() - t0):0} ms");
+                first = next;
+            }
+
             static long Bytes(IEnumerable<int> ids) => ids.Select(SlingshotPhysicsMatcaps.Get).Where(t => t.Picture < 0).Sum(t => 4L * t.Width * t.Height);
         }
 
