@@ -47,6 +47,13 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public int Design(SlingshotPhysicsGame game, PhysicsItem item)
         {
+            if (!ReferenceEquals(game, _designed))
+            {
+                // Another round counts its things from the first again.
+                _designs.Clear();
+                _designed = game;
+            }
+
             if (!_designs.TryGetValue(item.Id, out int design))
             {
                 if (_designs.Count > 512)
@@ -79,6 +86,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         private readonly Dictionary<int, int> _designs = new Dictionary<int, int>();
+        private SlingshotPhysicsGame? _designed;
 
         /// <summary>Whether a hit's break is drawn as pieces cut from the item (what breaks, wherever: a table's top hides them as it does the item), not as the debris' shards.</summary>
         public static bool Cuts(in PhysicsHit hit) =>

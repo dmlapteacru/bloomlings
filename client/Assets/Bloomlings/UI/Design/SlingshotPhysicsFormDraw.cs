@@ -867,7 +867,9 @@ namespace Bloomlings.Client.UI.Design
 
                     if (along < 0.996f)
                     {
-                        Glint(e, m, mesh, a, b, c, along > 0.004f ? 2 : 0, 1f - along, eu, ev);
+                        // A glass's flat end faces one way all over: its whole face would flash white at once, so it only gleams.
+                        bool flat = (VolumeFamily)m.Family[a] is VolumeFamily.Glass or VolumeFamily.ClearGlass && (_nx[a] * _nx[b]) + (_ny[a] * _ny[b]) + (_nz[a] * _nz[b]) > 0.9999f && (_nx[a] * _nx[c]) + (_ny[a] * _ny[c]) + (_nz[a] * _nz[c]) > 0.9999f;
+                        Glint(e, m, mesh, a, b, c, along > 0.004f ? 2 : 0, (1f - along) * (flat ? 0.38f : 1f), eu, ev);
                     }
                 }
             }

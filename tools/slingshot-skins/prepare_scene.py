@@ -79,7 +79,29 @@ JPEG_QUALITY = 90       # as the backgrounds (specs/005-reference-look/pictures.
 # The background's horizon (px of the owner's meadow of 2026-12-22, 802 x 1961, measured on its rows), where the open lawn begins;
 # the game puts it on its camera's horizon. The fairs before it, background-spring-fair-2.png (in the game until then: its big
 # tents and target stood right behind the things) and background-spring-fair.png, are kept as sources.
-BACKGROUND_HORIZON_ROW = 780
+# On tall phones the picture must reach higher over its horizon than it is painted, so its sky, plain at the top, goes on for
+# BACKGROUND_SKY rows more (each column of the blurred top row, going on with the sky's own slope down the first rows).
+BACKGROUND_SKY = 200
+BACKGROUND_HORIZON_ROW = 780 + BACKGROUND_SKY
+
+
+def more_sky(picture, rows):
+    """The picture with `rows` rows of its own plain sky added on its top, dithered so the gradient shows no bands."""
+    a = np.asarray(picture, np.float64)
+    top = a[:12].mean(axis=0)
+    kernel = np.hanning(161)
+    kernel /= kernel.sum()
+    top = np.stack([np.convolve(np.pad(top[:, c], 80, 'edge'), kernel, 'valid') for c in range(3)], -1)
+    slope = (a[60:120].mean(axis=(0, 1)) - a[:60].mean(axis=(0, 1))) / 60.0
+    up = np.arange(rows, 0, -1, dtype=np.float64)[:, None, None]
+    # The slope dies away over the added rows, so the sky's top settles on one blue.
+    fall = rows * 0.5 * (1.0 - np.exp(-up / (rows * 0.5)))
+    sky = top[None] - (slope[None, None] * fall)
+    # The seam: the picture's own first rows glide into it.
+    ease = np.clip(np.arange(40) / 40.0, 0, 1)[:, None, None]
+    a[:40] = (a[:40] * ease) + ((top[None] + (slope[None, None] * np.arange(40)[:, None, None])) * (1 - ease))
+    noise = np.random.default_rng(7).uniform(-0.5, 0.5, sky.shape)
+    return Image.fromarray(np.uint8(np.clip(np.round(np.concatenate([sky + noise, a])), 0, 255)), 'RGB')
 
 
 def sha(path):
@@ -320,7 +342,7 @@ def main(argv):
     # The background: as delivered, stored as JPEG (opaque), its rows recorded.
     bg_out, bg_file = BACKGROUND
     path = os.path.join(source, bg_file)
-    bg = Image.open(path).convert('RGB')
+    bg = more_sky(Image.open(path).convert('RGB'), BACKGROUND_SKY)
     out = os.path.join(DECOR, bg_out)
     bg.save(out, 'JPEG', quality=JPEG_QUALITY, optimize=True, subsampling=2)
     record['background'] = {

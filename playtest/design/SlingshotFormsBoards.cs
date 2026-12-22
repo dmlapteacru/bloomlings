@@ -346,8 +346,9 @@ namespace Bloomlings.Playtest.Design
             }
 
             // More of it behind than before: there the sun throws the tables' shadows, and on earth they read best.
-            const float Rim = 0.45f, Before = 3.3f, Behind = 3.2f;
-            return new VolumeGround(floor, PhysicsView.Mid - 4.6f, PhysicsView.Mid + 4.6f, -4f, 5f, Earth, x0 - Rim, x1 + Rim, z0 - Before, z1 + Behind, C.LawnDark.Mix(C.MinigameShadow, 0.62f).Darken(0.55f).WithAlpha(0.6f));
+            // The shadows go on well behind the tables, where what flies off comes to lie.
+            const float Rim = 0.45f, Before = 3.3f, Behind = 3.2f, Far = 9f;
+            return new VolumeGround(floor, PhysicsView.Mid - 4.6f, PhysicsView.Mid + 4.6f, -4f, Far, Earth, x0 - Rim, x1 + Rim, z0 - Before, z1 + Behind, C.LawnDark.Mix(C.MinigameShadow, 0.62f).Darken(0.55f).WithAlpha(0.6f));
         }
 
         private static byte[] EarthPixels(int w, int h)

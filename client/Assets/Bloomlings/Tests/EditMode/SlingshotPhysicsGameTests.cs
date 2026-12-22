@@ -2303,6 +2303,9 @@ namespace Bloomlings.Client.Tests
             Assert.That(SlingshotPhysicsLook.Combo(0f, 0f).Scale, Is.LessThan(0.6f), "it pops up");
             Assert.That(SlingshotPhysicsLook.Combo(1f, 0f).Scale, Is.InRange(1.05f, 1.25f), "one more swells it");
             Assert.That(SlingshotPhysicsLook.Combo(2f, 0.4f), Is.EqualTo((1f, 1f)).Using<(float, float)>((x, y) => Math.Abs(x.Item1 - y.Item1) < 0.01f && x.Item2 == y.Item2));
+            (float small, float whole) = SlingshotPhysicsLook.Combo(3f, SlingshotPhysicsLook.ComboSeconds - 0.03f);
+            Assert.That(small, Is.LessThan(0.4f), "it shrinks away");
+            Assert.That(whole, Is.EqualTo(1f), "never half clear: its dark layers would show through");
             Assert.That(SlingshotPhysicsLook.Combo(3f, SlingshotPhysicsLook.ComboSeconds + 0.01f).Alpha, Is.EqualTo(0f));
         }
     }

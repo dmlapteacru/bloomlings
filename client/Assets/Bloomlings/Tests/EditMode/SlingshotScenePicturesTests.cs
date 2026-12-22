@@ -126,10 +126,9 @@ namespace Bloomlings.Client.Tests
                 Assert.That(bg.Width / bg.Height, Is.EqualTo(SlingshotScenePictures.BackgroundWidth / (float)SlingshotScenePictures.BackgroundHeight).Within(Close), shape + ": its aspect kept");
                 Assert.That(bg.CenterX, Is.EqualTo(r.Shelves.CenterX).Within(Close), shape + ": centred on the table");
 
-                // The painted horizon on the camera's, or where the picture is no taller than the page needs, a little over it (the
-                // sky's top on the page's); never under it, nor near a table's top.
+                // The painted horizon on the camera's, on the tallest phones too; never near a table's top.
                 float painted = bg.Top + (SlingshotScenePictures.BackgroundHorizon * bg.Height);
-                Assert.That(painted, Is.InRange(horizonY - (bg.Top > page.Top - Close ? page.Width * 0.2f : Close), horizonY + Close), shape + ": the horizon");
+                Assert.That(painted, Is.EqualTo(horizonY).Within(1f), shape + ": the horizon");
                 (_, float top) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, 0f, PhysicsView.Back);
                 Assert.That(top, Is.GreaterThan(painted + r.Cell), shape + ": the tables stand on the lawn");
             }

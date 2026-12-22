@@ -125,6 +125,25 @@ def place(rgba, scale, x0, y0):
     return Image.fromarray(np.uint8(np.round(out * 255)), 'RGBA')
 
 
+def clean_edge(img, reach=3):
+    """The thin half-clear rim of the figure in the figure's own colours: the key leaves dark and white dashes in it, which show on
+    a bright lawn. Each half-clear pixel within `reach` of the solid figure takes the colour of the nearest solid pixel a little
+    inside; what is broad and half clear (the shadow at the feet, an arm's blur) keeps its own."""
+    from scipy import ndimage
+    a = np.asarray(img).copy()
+    alpha = a[..., 3]
+    solid = ndimage.binary_opening(alpha >= 250, iterations=1)
+    inner = ndimage.binary_erosion(solid, iterations=2)
+    core = inner | (solid & ~ndimage.binary_dilation(inner, iterations=3))   # what is too thin to have an inside keeps itself
+    half = (alpha > 0) & ~solid
+    broad = ndimage.binary_dilation(ndimage.binary_opening(half, structure=np.ones((5, 5))), iterations=1)
+    near = ndimage.distance_transform_edt(~solid) <= reach
+    rim = ((half & near & ~broad) | (solid & ~core & (ndimage.distance_transform_edt(solid) <= 1.0)))
+    _, (iy, ix) = ndimage.distance_transform_edt(~core, return_indices=True)
+    a[..., :3][rim] = a[iy, ix][..., :3][rim]
+    return Image.fromarray(a, 'RGBA')
+
+
 def main():
     video = sys.argv[1] if len(sys.argv) > 1 else SOURCE
     with tempfile.TemporaryDirectory() as work:
@@ -149,7 +168,7 @@ def main():
         despill(rgba)
         edges.append(int((rgba[:, 0, 3] > 0.5).sum()))
         rgba[..., 3] *= ramp[None, :]
-        img = place(rgba, scale, x0, y0)
+        img = clean_edge(place(rgba, scale, x0, y0))
         img.save(os.path.join(DECOR, 'twig-sling.%02d.png' % i), optimize=True)
 
     sw = int(round(w * scale))

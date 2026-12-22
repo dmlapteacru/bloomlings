@@ -228,10 +228,10 @@
   "source": "tools/slingshot-skins/source/scene/background-spring-meadow.png",
   "sourceSha256": "5bc89eee10c8b590342649695a9bf26d7d79800792a6f2c59bbde02a3ac79bc1",
   "width": 802,
-  "height": 1961,
-  "horizonRow": 780,
-  "sha256": "e9038f88ee84c537dad3ef706d1220552d652c955a9ff14b323ec8b929be6814",
-  "bytes": 149288
+  "height": 2161,
+  "horizonRow": 980,
+  "sha256": "86d7922a520f07567710e166f547d7f2fd409af59fe5ca7c3c8702b82b1908ea",
+  "bytes": 151711
  },
  "logo": {
   "picture": "slingshot-logo.png",

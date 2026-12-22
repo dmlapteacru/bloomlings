@@ -2161,11 +2161,13 @@ namespace Bloomlings.Client.UI.Design
                     toward = (plane - ((nx * ex) + (ny * ey) + (nz * ez))) / far;
                 }
 
+                // A plane seen edge on tells nothing; through the camera a hair off it already shows a side.
+                float edgeOn = camera ? 0.01f : 0.05f;
                 bool aNear = ((la + ha) < (lb + hb)) == (toward > 0f);
                 if (overlap >= SlingshotPhysicsVolume.Touch)
                 {
                     // Sunk into each other along it: kept in case nothing separates them.
-                    if (Math.Abs(toward) >= 0.05f && overlap < sunk)
+                    if (Math.Abs(toward) >= edgeOn && overlap < sunk)
                     {
                         sunk = overlap;
                         sunkResult = aNear ? -1 : 1;
@@ -2174,7 +2176,7 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
-                if (Math.Abs(toward) < 0.05f)
+                if (Math.Abs(toward) < edgeOn)
                 {
                     sideways = true;
                     continue;

@@ -749,8 +749,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   on its front, the kit's `AcornSack`; the drawn pyramid `AcornStack` stands in),
   over the owner's meadow of 2026-12-22 («Попробуй ее как фон в рогатке», after the fair's big tents stood in the way of the
   things; `Decor/slingshot-background.jpg` from `tools/slingshot-skins/source/scene/background-spring-meadow.png`, `prepare_scene.py`), its
-  painted horizon on the camera's (`SlingshotScenePictures.Backdrop`, `SlingshotPhysicsLook.HorizonY`, `PhysicsView.HorizonV`; a new
-  background needs its horizon's row there), on it the game's patch of trodden earth and one sun with cast shadows
+  painted horizon on the camera's (`SlingshotScenePictures.Backdrop`, `SlingshotPhysicsLook.HorizonY`, `PhysicsView.HorizonV`; 200 rows of its own sky added for
+  tall phones; a new background needs its horizon's row there), on it the game's patch of trodden earth and one sun with cast shadows
   (`SlingshotPhysicsSun.cs`, `SlingshotFormsBoards.Ground`), the tables as forms (`SlingshotFormsBoards.cs`: a plank top with a painted
   band, one turned leg, a foot; the owner's tablecloth pictures of 2026-12-14 kept unused, the drawn garden the stand-in); since the owner's request of 2026-12-15 ("more volumetric, cartoon realistic,
   natural textures", no black outline; the owner's reference measured) everything is drawn as textured

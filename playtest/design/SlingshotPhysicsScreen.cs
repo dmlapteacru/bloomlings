@@ -928,7 +928,7 @@ namespace Bloomlings.Playtest.Design
                 (float x, float y, float z, float scale) = Flying(r, game, s.WindUp.Animation, at);
                 (float px, float py) = SlingshotPhysicsLook.Project(r, x, y, z);
                 (float width, float alpha) = SlingshotPhysicsLook.Trail(i);
-                float radius = SlingshotPhysicsLook.AcornCells * scale * width * r.Cell / 2f;
+                float radius = SlingshotPhysicsLook.AcornCells * scale * width * r.Cell / 2f * PhysicsView.ScaleAt(PhysicsView.Project(x, y, z).Depth);
                 SlingshotPhysicsArt.SoftBlob(p, px, py, radius * 1.3f, radius * 1.3f, C.CreamTop.Mix(C.MedalGold, 0.45f * i / SlingshotPhysicsLook.TrailPuffs), alpha);
             }
         }
@@ -1040,8 +1040,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The debris of what broke in this shot, where it broke: on the table it pops in place over the item's middle, on the ground
-        /// where it landed (<see cref="SlingshotPhysicsGame.GroundHits"/>); what never breaks lies there itself. A strike on tin rings
-        /// round the can.
+        /// where it landed (<see cref="SlingshotPhysicsGame.GroundHits"/>); what never breaks lies there itself. A struck can rings
+        /// round its middle (a churn is too tall for it: the blow shows where it was struck).
         /// </summary>
         private static void Debris(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
         {
@@ -1058,7 +1058,7 @@ namespace Bloomlings.Playtest.Design
                 float since = game.Time - hit.At;
                 PhysicsItemSpec spec = PhysicsItems.Of(hit.Kind);
                 if (since < 0f || since > SlingshotPhysicsDebris.DebrisSeconds || SlingshotPhysicsLook.Hidden(Boards(game), hit.X, hit.Y, hit.Z)
-                    || (!hit.Broke && !(spec.Material == PhysicsMaterial.Tin && hit.Cause == PhysicsBreakCause.Acorn)))
+                    || (!hit.Broke && !(hit.Kind == PhysicsItemKind.Can && hit.Cause == PhysicsBreakCause.Acorn)))
                 {
                     continue;
                 }

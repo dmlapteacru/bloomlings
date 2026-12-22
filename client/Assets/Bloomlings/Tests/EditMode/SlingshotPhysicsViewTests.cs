@@ -195,6 +195,20 @@ namespace Bloomlings.Client.Tests
             Assert.That(Turn(two, 0), Is.GreaterThan(Turn(two, 1)));
         }
 
+        [TestCase(1.2f)]
+        [TestCase(1.9f)]
+        [TestCase(2.8f)]
+        [TestCase(3.4f)]
+        public void TheCamera_PutsAStoreyBeforeTheOneItsEyeIsBehind(float plane)
+        {
+            // One crate on another, the plane between them a little under or over the eye's height: seen from over it the upper one hides
+            // the lower one's top, from under it the lower one hides the upper one's underside.
+            PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
+            float half = PhysicsVolumes.Size(PhysicsItemKind.Crate).Height / 2f;
+            VolumeRenderer r = Draw(new VolumeItem(PhysicsItemKind.Crate, PhysicsView.Mid, plane - half, 0f, PhysicsRotation.Identity, id: 1), new VolumeItem(PhysicsItemKind.Crate, PhysicsView.Mid, plane + half, 0f, PhysicsRotation.Identity, id: 2));
+            Assert.That(Turn(r, 1) > Turn(r, 0), Is.EqualTo(plane < PhysicsView.Eye.Y), "the eye is at " + PhysicsView.Eye.Y);
+        }
+
         [Test]
         public void AFormThroughTheCamera_LiesWhereItsPointsShow_KeptOrMoved()
         {

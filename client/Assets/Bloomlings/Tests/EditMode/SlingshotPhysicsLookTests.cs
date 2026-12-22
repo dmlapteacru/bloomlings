@@ -401,7 +401,7 @@ namespace Bloomlings.Client.Tests
             (float x0, float y0, float z0, float scale0) = SlingshotPhysicsLook.Flight(U0, V0, Depth0, sx, sy, sz, 0f);
             (float u, float v, float depth) = PhysicsView.Project(x0, y0, z0);
             Assert.That((u, v, depth), Is.EqualTo((U0, V0, Depth0)).Using<(float, float, float)>(Near3), "it leaves the pouch");
-            Assert.That(scale0, Is.EqualTo(1f));
+            Assert.That(scale0 * PhysicsView.ScaleAt(Depth0), Is.EqualTo(1f).Within(Close), "its own size on the page, however near the eye");
             (float x1, float y1, float z1, float scale1) = SlingshotPhysicsLook.Flight(U0, V0, Depth0, sx, sy, sz, 1f);
             Assert.That((x1, y1, z1), Is.EqualTo((sx, sy, sz)).Using<(float, float, float)>(Near3), "and lands on the strike");
             Assert.That(scale1, Is.EqualTo(SlingshotPhysicsLook.AcornFar).Within(Close), "a little smaller, farther in");

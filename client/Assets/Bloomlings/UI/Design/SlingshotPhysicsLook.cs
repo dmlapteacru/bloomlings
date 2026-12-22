@@ -362,7 +362,7 @@ namespace Bloomlings.Client.UI.Design
         /// The acorn's flight into the scene at <paramref name="t"/> (0–1), as a world point: on the page it runs from the pouch
         /// (the view-plane point (u0, v0)) to the point it strikes (x1, y1, z1), nearly straight (it is there in a fifth of a second),
         /// while it goes into the scene from <paramref name="depth0"/> (the game's pouch's depth, in front of everything) to the
-        /// strike's depth; and its size as a share of its size in the pouch (shrinking a little as it goes in).
+        /// strike's depth; and its size as a share of its size in the pouch (on the page it shrinks a little as it goes in).
         /// </summary>
         public static (float X, float Y, float Z, float Scale) Flight(float u0, float v0, float depth0, float x1, float y1, float z1, float t)
         {
@@ -373,7 +373,9 @@ namespace Bloomlings.Client.UI.Design
             float v = v0 + ((v1 - v0) * t) + (rise * 4f * t * (1f - t));
             float depth = depth0 + ((depth1 - depth0) * t);
             (float x, float y, float z) = PhysicsView.Unproject(u, v, depth);
-            return (x, y, z, 1f - ((1f - AcornFar) * t));
+            // Its size on the page goes evenly from the pouch's to the struck place's; what the camera adds to it at its depth is taken out.
+            float near = PhysicsView.ScaleAt(depth), shown = 1f + (((AcornFar * PhysicsView.ScaleAt(depth1)) - 1f) * t);
+            return (x, y, z, shown / near);
         }
 
         /// <summary>How far the flight's arc rises over its straight line on the page, from the pouch's height to the point's.</summary>
@@ -570,8 +572,8 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The combo's caption <paramref name="up"/> seconds after the third thing went, <paramref name="since"/> after the last one: its scale (it
-        /// pops up once, then swells a little with each thing more, never starting over: ten may go in a second) and its alpha, whole
-        /// while the count goes on and for a moment after.
+        /// pops up once, then swells a little with each thing more, never starting over: ten may go in a second; at its end it shrinks
+        /// away, its layers never seen through each other) and its alpha, whole until the last moment.
         /// </summary>
         public static (float Scale, float Alpha) Combo(float up, float since)
         {
@@ -581,7 +583,8 @@ namespace Bloomlings.Client.UI.Design
             }
 
             float grown = Math.Min(1f, up / 0.14f), swell = 0.16f * (float)Math.Exp(-since * 11f);
-            return ((0.4f + (0.6f * grown * (2f - grown))) * (1f + swell), Math.Min(1f, (ComboSeconds - since) / 0.3f));
+            float left = Math.Min(1f, (ComboSeconds - since) / 0.22f), gone = left * (2f - left);
+            return ((0.4f + (0.6f * grown * (2f - grown))) * (1f + swell) * gone, left > 0.02f ? 1f : 0f);
         }
 
         /// <summary>How high over the tables the caption stands (V): in the sky, over what is built and what comes down.</summary>

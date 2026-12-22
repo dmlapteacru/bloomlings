@@ -91,14 +91,15 @@ namespace Bloomlings.Client.UI.Design
         public static SlingshotTablePicture TableFor(int stage) => StageTables[((stage % StageTables.Length) + StageTables.Length) % StageTables.Length];
 
         /// <summary>The background's size as made (px; the build may store it smaller, the aspect is what counts).</summary>
-        public const int BackgroundWidth = 802, BackgroundHeight = 1961;
+        public const int BackgroundWidth = 802, BackgroundHeight = 2161;
 
         /// <summary>
-        /// The background's horizon, where its open lawn begins (row 780 of the owner's meadow's 1961, his picture of 2026-12-22),
+        /// The background's horizon, where its open lawn begins (row 980 of the 2161: the owner's meadow of 2026-12-22 with 200 rows of its
+        /// plain sky added over it, so the horizon comes down to the camera's on the tallest phones),
         /// as a share of its height: it goes on the camera's own horizon (<see cref="PhysicsView.HorizonV"/>), so the tables stand on
         /// that lawn.
         /// </summary>
-        public const float BackgroundHorizon = 780f / BackgroundHeight;
+        public const float BackgroundHorizon = 980f / BackgroundHeight;
 
         /// <summary>The whole table canvas on the page, its master px scaled to the page's cells.</summary>
         public static Box TableBox(VolumeViewport view)
