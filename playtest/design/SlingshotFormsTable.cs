@@ -67,7 +67,7 @@ namespace Bloomlings.Playtest.Design
         public static int Design(in PhysicsPlacement piece, IReadOnlyList<PhysicsPlacement> stage) => DesignOf(Look(piece, stage), IsOpen(piece, stage));
 
         /// <summary>The design of a look (0 up to <see cref="Looks"/>).</summary>
-        public static int DesignOf(int look, bool open) => 1 + (look * 2) + (open ? 1 : 0);
+        public static int DesignOf(int look, bool open) => SlingshotFormsYard.DesignOf(look, open);
 
         /// <summary>Added to a look for a break (<see cref="VolumeBreak"/>): an open thing without what stands in it, and what stands in it alone.</summary>
         private const int BareDesign = 1000, LooseDesign = 2000;

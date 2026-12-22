@@ -98,8 +98,8 @@ namespace Bloomlings.Client.Tests
         {
             foreach (VolumeItem item in Items())
             {
-                // What may stand out: a bird's beak and a perch, a boot's instep and loop, a yarn's loose end; else a nail's head.
-                float slack = item.Kind switch { PhysicsItemKind.Birdhouse => 0.17f, PhysicsItemKind.Boot => 0.08f, PhysicsItemKind.Yarn => 0.145f, _ => 0.011f };
+                // What may stand out: a bird's beak and a perch, a boot's instep and loop, a yarn's loose end, a struck keg's snapped staves; else a nail's head.
+                float slack = item.Kind switch { PhysicsItemKind.Birdhouse => 0.17f, PhysicsItemKind.Boot => 0.08f, PhysicsItemKind.Yarn => 0.145f, PhysicsItemKind.Keg when item.Damage > 0 => 0.065f, _ => 0.011f };
                 VolumeModel m = Build(item);
                 IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(item.Kind, item.Span);
                 float worst = 0f, rx = 0f, ry = 0f, rz = 0f;
@@ -163,9 +163,11 @@ namespace Bloomlings.Client.Tests
         }
 
         /// <summary>A look with the yard's forms.</summary>
-        private sealed class YardLook : IVolumeLook, IVolumeForms
+        private sealed class YardLook : IVolumeLook, IVolumeForms, IVolumeBreaks
         {
             private readonly Yard _yard = new Yard();
+
+            public VolumeBreak Break(in VolumeItem item) => SlingshotFormsYard.Break(item);
 
             public Rgba Shadow => DesignTokens.Colors.GardenShadow;
 
@@ -182,6 +184,112 @@ namespace Bloomlings.Client.Tests
             public long FormKey(in VolumeItem item) => _yard.FormKey(item);
 
             public void Form(VolumeModelBuilder m, in VolumeItem item) => _yard.Form(m, item);
+        }
+
+        [Test]
+        public void EveryForm_CarriesItsGlintsOnItsSheet_SoItIsDrawnInOneCall()
+        {
+            foreach (VolumeItem item in Items())
+            {
+                Assert.That(Build(item).GlintsOnSheet, Is.True, Name(item));
+            }
+        }
+
+        [Test]
+        public void ACrateThatCarriesSomething_HasALid_AndAnOpenOneShowsWhatIsInIt()
+        {
+            for (int look = 0; look < SlingshotFormsYard.Looks(PhysicsItemKind.Crate); look++)
+            {
+                VolumeItem Crate(bool open) => new VolumeItem(PhysicsItemKind.Crate, 0f, 0f, 0f, PhysicsRotation.Identity, design: SlingshotFormsYard.DesignOf(look, open));
+                bool Lid(VolumeModel m)
+                {
+                    // A level triangle at its top over its middle.
+                    for (int t = 0; t < m.TriangleCount; t++)
+                    {
+                        (int a, int b, int c) = m.Triangle(t);
+                        (float ax, float ay, float az) = m.Vertex(a);
+                        (float bx, float by, float bz) = m.Vertex(b);
+                        (float cx, float cy, float cz) = m.Vertex(c);
+                        float x = 0.03f, z = 0.05f, d = ((bx - ax) * (cz - az)) - ((cx - ax) * (bz - az)), wb = (((x - ax) * (cz - az)) - ((cx - ax) * (z - az))) / d, wc = (((bx - ax) * (z - az)) - ((x - ax) * (bz - az))) / d;
+                        if (Math.Min(ay, Math.Min(by, cy)) > 0.46f && Math.Abs(d) > 1e-6f && wb >= 0f && wc >= 0f && wb + wc <= 1f)
+                        {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                Assert.That(SlingshotFormsYard.Look(Crate(true)), Is.EqualTo(look));
+                Assert.That(Lid(Build(Crate(false))), Is.True, "look " + look + " with something on it");
+                Assert.That(Lid(Build(Crate(true))), Is.EqualTo(look is 4 or 7), "look " + look + " open (two are nailed shut)");
+                Assert.That(SlingshotFormsYard.Key(Crate(true)), Is.Not.EqualTo(SlingshotFormsYard.Key(Crate(false))));
+            }
+        }
+
+        [Test]
+        public void WhatIsMadeOfWoodAndBrick_BreaksWhole_TheSameWayEveryTime_AndWhatWasInItTumblesOut()
+        {
+            foreach (PhysicsItemKind kind in new[] { PhysicsItemKind.Crate, PhysicsItemKind.Plank, PhysicsItemKind.Birdhouse, PhysicsItemKind.Keg, PhysicsItemKind.Brick })
+            {
+                foreach (float turn in new[] { 0f, 0.9f, 1.57f })
+                {
+                    float span = PhysicsVolumes.Spans(kind) ? 2.2f : 0f;
+                    var item = new VolumeItem(kind, 2f, 1f, 0f, PhysicsRotation.About(0.3f, 1f, 0.2f, turn), span, 1, 1, design: SlingshotFormsYard.DesignOf(0, true), id: 3);
+                    var look = new YardLook();
+                    VolumeBreak inside = look.Break(item);
+                    var renderer = new VolumeRenderer(look) { Caches = false };
+                    renderer.Begin();
+                    renderer.Add(inside.Bare > 0 ? item.Wearing(inside.Bare) : item);
+                    float whole = Area(renderer.Build(), VolumeRole.Form);
+                    var shards = new VolumeShards(look);
+                    shards.Cut(item, 5);
+                    int things = inside.Things?.Count ?? 0;
+                    Assert.That(shards.Count - things, Is.InRange(3, 30), kind + ": bits");
+                    float cut = Area(shards.At(0f), VolumeRole.Form) - Loose(look, item, inside);
+                    Assert.That(cut, Is.EqualTo(whole).Within(0.03f * whole), kind + " turned " + turn + ": nothing of it lost or drawn twice");
+                    VolumeDrawList later = shards.At(0.2f);
+                    int points = later.PointCount;
+                    float first = later.Points[7];
+                    var again = new VolumeShards(look);
+                    again.Cut(item, 5);
+                    VolumeDrawList same = again.At(0.2f);
+                    Assert.That((same.PointCount, same.Points[7]), Is.EqualTo((points, first)), "the same cut");
+                    Assert.That(shards.At(VolumeShards.Seconds + 0.01f).Count, Is.Zero, "gone");
+                }
+            }
+
+            static float Loose(IVolumeLook look, in VolumeItem item, in VolumeBreak inside)
+            {
+                float sum = 0f;
+                for (int i = 0; inside.Things != null && i < inside.Things.Count; i++)
+                {
+                    VolumeThing thing = inside.Things[i];
+                    (float x, float y, float z) = item.Rotation.Rotate(thing.X, thing.Y, thing.Z);
+                    var r = new VolumeRenderer(look) { Caches = false };
+                    r.Begin();
+                    r.AddForm(new VolumeItem(VolumeItem.NoKind, item.X + x, item.Y + y, item.Z + z, item.Rotation.After(thing.Turn), design: thing.Design), new PhysicsPart(PhysicsPartShape.Sphere, 0f, 0f, 0f, 1f, 1f, 1f), thing.Size, 0, VolumeShadow.None);
+                    sum += Area(r.Build(), VolumeRole.Form);
+                }
+
+                return sum;
+            }
+
+            static float Area(VolumeDrawList list, VolumeRole role)
+            {
+                float sum = 0f;
+                for (int c = 0; c < list.Count; c++)
+                {
+                    VolumeCommand command = list[c];
+                    for (int i = command.IndexFirst; command.Op == VolumeOp.Mesh && command.Role == role && i < command.IndexFirst + command.IndexCount; i += 3)
+                    {
+                        int a = (command.First + list.Indices[i]) * 2, b = (command.First + list.Indices[i + 1]) * 2, d = (command.First + list.Indices[i + 2]) * 2;
+                        sum += Math.Abs(((list.Points[b] - list.Points[a]) * (list.Points[d + 1] - list.Points[a + 1])) - ((list.Points[d] - list.Points[a]) * (list.Points[b + 1] - list.Points[a + 1]))) / 2f;
+                    }
+                }
+
+                return sum;
+            }
         }
 
         [Test]

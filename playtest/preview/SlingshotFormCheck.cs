@@ -232,7 +232,7 @@ namespace Bloomlings.Playtest.Preview
                 for (int i = mesh.IndexFirst; i < mesh.IndexFirst + mesh.IndexCount && !mesh.Glint; i += 3)
                 {
                     int p = mesh.First + e.Indices[i], q = mesh.First + e.Indices[i + 1], w = mesh.First + e.Indices[i + 2];
-                    if (e.Alpha[p] == 0 || e.Alpha[q] == 0 || e.Alpha[w] == 0)
+                    if (e.Alpha[p] == 0 || e.Alpha[q] == 0 || e.Alpha[w] == 0 || e.Source[p] < 0)
                     {
                         continue;
                     }
@@ -310,13 +310,22 @@ namespace Bloomlings.Playtest.Preview
                 VolumeFormEntry e = Draw(renderer, kind, span, turn);
                 var covered = new bool[Side * Side];
                 Place(e.Model!, turn, out float[] u, out float[] v, out _);
+
+                // What its own picture cuts out (a daisy's petals on a clear leaf) covers nothing.
+                var clear = new HashSet<int>();
+                for (int i = 0; i < e.Model!.PieceCount; i++)
+                {
+                    VolumeModel.Piece piece = e.Model.Pieces[i];
+                    clear.UnionWith(piece.Clear ? e.Model.Tri.Skip(piece.First * 3).Take(piece.Count * 3) : Array.Empty<int>());
+                }
+
                 for (int i = 0; i < e.MeshCount; i++)
                 {
                     VolumeFormEntry.Mesh mesh = e.Meshes[i];
                     for (int t = mesh.IndexFirst; t < mesh.IndexFirst + mesh.IndexCount && !mesh.Glint; t += 3)
                     {
                         int a = mesh.First + e.Indices[t], b = mesh.First + e.Indices[t + 1], c = mesh.First + e.Indices[t + 2];
-                        if (e.Alpha[a] >= 230 && e.Alpha[b] >= 230 && e.Alpha[c] >= 230)
+                        if (e.Source[a] >= 0 && !clear.Contains(e.Source[a]) && e.Alpha[a] >= 230 && e.Alpha[b] >= 230 && e.Alpha[c] >= 230)
                         {
                             Fill(u, v, e.Source[a], e.Source[b], e.Source[c], (s, _, _) => covered[s] = true);
                         }

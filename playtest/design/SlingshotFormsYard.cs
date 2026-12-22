@@ -78,6 +78,9 @@ namespace Bloomlings.Playtest.Design
             return item.Id < 0 ? 0 : Math.Min(looks - 1, (int)(VolumeModelBuilder.Rand(((int)item.Kind * 31) + 7, item.Id) * looks));
         }
 
+        /// <summary>The design of a look (0 up to <see cref="Looks"/>): whether the thing stands open is in it.</summary>
+        public static int DesignOf(int look, bool open) => 1 + (look * 2) + (open ? 1 : 0);
+
         /// <summary>Whether a crate stands open, what is in it showing: one with a design says so (a crate that carries something has a lid); one without does.</summary>
         private static bool Open(in VolumeItem item) => item.Design % BareDesign is int design && (design == 0 || (design & 1) == 0);
 
@@ -168,7 +171,7 @@ namespace Bloomlings.Playtest.Design
                 return default;
             }
 
-            int look = Look(item), bare = BareDesign + SlingshotFormsTable.DesignOf(look, Open(item));
+            int look = Look(item), bare = BareDesign + DesignOf(look, Open(item));
             Rgba dust = C.WoodLight.Mix(C.WoodMid, 0.4f);
             switch (item.Kind)
             {
@@ -1208,7 +1211,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             p.Paint(chime).To(R(half) - Wall, half).Paint(chime).To(R(half) - Wall, half - Deep).Paint(head).To(0f, half - Deep);
-            m.Lathe(p, 30);
+            m.Lathe(p, cracked ? 26 : 30);
             if (!cracked)
             {
                 return;
@@ -1348,24 +1351,22 @@ namespace Bloomlings.Playtest.Design
 
             // The last turns of the yarn standing off it: side by side in pairs, one pair over the other, then its end.
             (float X, float Y, float Z, float Off)[] turns = { (0.25f, 1f, 0.3f, -0.05f), (0.25f, 1f, 0.3f, 0.055f), (1f, 0.35f, -0.3f, 0.02f), (1f, 0.35f, -0.3f, 0.125f) };
-            const int Around = 18;
             for (int i = 0; i < turns.Length; i++)
             {
+                // Its outer half alone, turned round its own axis: what of it is seen always lies over the ball.
                 (float ax, float ay, float az, float off) = turns[i];
-                float l = MathF.Sqrt((ax * ax) + (ay * ay) + (az * az));
-                (ax, ay, az) = (ax / l, ay / l, az / l);
-                float ux = -ay, uy = ax, uz = 0f, ul = MathF.Sqrt((ux * ux) + (uy * uy));
-                (ux, uy) = (ux / ul, uy / ul);
-                float vx = (ay * uz) - (az * uy), vy = (az * ux) - (ax * uz), vz = (ax * uy) - (ay * ux);
-                float over = core + (0.016f * (i / 2)), ring = MathF.Sqrt((over * over) - (off * off));
-                var p = new float[(Around + 1) * 3];
-                for (int k = 0; k <= Around; k++)
+                float l = MathF.Sqrt((ax * ax) + (ay * ay) + (az * az)), over = core + (0.016f * (i / 2)), ring = MathF.Sqrt((over * over) - (off * off));
+                var p = new VolumeProfile().Paint(cord);
+                const int Bends = 6;
+                for (int k = 0; k <= Bends; k++)
                 {
-                    float a = k * 2f * Pi / Around, c = ring * MathF.Cos(a), n = ring * MathF.Sin(a);
-                    (p[k * 3], p[(k * 3) + 1], p[(k * 3) + 2]) = ((ax * off) + (ux * c) + (vx * n), (ay * off) + (uy * c) + (vy * n), (az * off) + (uz * c) + (vz * n));
+                    float a = Pi * 1.16f * ((k / (float)Bends) - 0.5f), c = Cord * MathF.Cos(a) / over, n = Cord * MathF.Sin(a) / over;
+                    p.To(ring + (c * ring) - (n * off), off + (c * off) + (n * ring));
                 }
 
-                m.Tube(p, Cord, Cord, cord, -1f, 6, 1, LoftEnd.None, LoftEnd.None);
+                m.Push().Turn(az, 0f, -ax, MathF.Acos(ay / l));
+                m.Lathe(p, 30);
+                m.Pop();
             }
 
             m.Tube(new[] { 0.15f, -0.23f, -0.14f, 0.21f, -0.275f, -0.19f, 0.29f, -0.305f, -0.16f, 0.315f, -0.305f, -0.06f, 0.265f, -0.305f, 0.01f }, Cord, Cord * 0.9f, cord, -1f, 6, 3, LoftEnd.None, LoftEnd.Round);
