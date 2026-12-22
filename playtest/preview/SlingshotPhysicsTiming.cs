@@ -30,6 +30,13 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
+            if (frames == 0)
+            {
+                // The pictures alone: what each takes to paint and what they hold.
+                Memory();
+                return 0;
+            }
+
             FirstFrames();
             List<VolumeItem> items = Table(biggest);
             Time("stage " + (biggest + 1), items, SlingshotPhysicsVolumeArt.Look, frames);
@@ -168,7 +175,7 @@ namespace Bloomlings.Playtest.Preview
                 float now = 0f;
                 session.Update(now);
                 p.Asked = ahead;
-                SlingshotPhysicsVolumeArt.Warm(p, Table(s));
+                session.Warm(p);
                 p.BeginFrame();
                 SlingshotPhysicsScreen.Moment(p, r, session);
                 int shots = 0, asked = ahead.Count;
@@ -240,7 +247,14 @@ namespace Bloomlings.Playtest.Preview
 
             foreach (VolumeTexture made in textures.Select(SlingshotPhysicsMatcaps.Get).Where(t => t.Picture < 0 && t.Width * t.Height > 64 * 64).OrderByDescending(t => t.Width * t.Height))
             {
-                Console.Write($"{made.Key} {made.Width}x{made.Height}; ");
+                // What each takes to paint on every core and on one, and whether both paint the same.
+                UiRaster.ParallelRows = false;
+                long t0 = Stopwatch.GetTimestamp();
+                byte[] rgba = made.Render!(made.Width, made.Height);
+                long t1 = Stopwatch.GetTimestamp();
+                UiRaster.ParallelRows = true;
+                bool same = made.Render!(made.Width, made.Height).AsSpan().SequenceEqual(rgba);
+                Console.Write($"{(same ? string.Empty : "WRONG, not the same on one core: ")}{made.Key} {made.Width}x{made.Height} in {Ms(Stopwatch.GetTimestamp() - t1):0} ms ({Ms(t1 - t0):0} on one core); ");
             }
 
             Console.WriteLine();

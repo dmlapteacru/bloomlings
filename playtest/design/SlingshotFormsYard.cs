@@ -1693,24 +1693,30 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Moss in patches over a level face, thicker toward its edges, stone showing between them.</summary>
         private static void Mossy(SheetPainter s, VolumeRegion r, int seed, float bare)
         {
-            // The moss painted whole once, then the stone let through it.
             float w = r.Width / (float)VolumeSheet.TexelsPerCell, h = r.Height / (float)VolumeSheet.TexelsPerCell;
-            var stone = new Dictionary<(int, int), (float, float, float)>();
-            s.Each(r, (ref Texel px) => stone[Place(px)] = (px.R, px.G, px.B));
-            s.Each(r, (ref Texel px) => MossTexel(ref px, px.X, -px.Y * 0.6f, 0f, seed));
             s.Each(r, (ref Texel px) =>
             {
                 float edge = Math.Min(Math.Min(px.S, 1f - px.S) * w, Math.Min(px.T, 1f - px.T) * h);
                 float cover = (0.8f * Noise.Fbm(px.X * 2.2f, px.Y * 2.8f, 3f, seed + 5, 3)) + (0.5f * Noise.Fbm(px.X * 16f, px.Y * 16f, 4f, seed + 6, 3)) + (0.45f * Smooth(0.2f, 0f, edge)) - bare;
                 float moss = Smooth(-0.03f, 0.06f, cover);
-                (float pr, float pg, float pb) = stone[Place(px)];
                 float shade = 1f - (0.3f * Smooth(-0.1f, -0.01f, cover));
-                px.R = (px.R * moss) + (pr * (1f - moss) * (1f - ((1f - shade) * 0.8f)));
-                px.G = (px.G * moss) + (pg * (1f - moss) * shade);
-                px.B = (px.B * moss) + (pb * (1f - moss) * shade);
+                Overgrow(ref px, moss, 1f, shade, px.X, -px.Y * 0.6f, 0f, seed);
             });
+        }
 
-            static (int, int) Place(in Texel px) => ((int)MathF.Round(px.S * 4000f), (int)MathF.Round(px.T * 4000f));
+        /// <summary>Moss over a texel by its <paramref name="cover"/> (<paramref name="rim"/> its own shade at its edge), what shows of the stone in the moss's shade; no moss is worked out where none shows.</summary>
+        private static void Overgrow(ref Texel px, float cover, float rim, float shade, float x, float y, float z, int seed)
+        {
+            var moss = new Texel();
+            if (cover > 0f)
+            {
+                MossTexel(ref moss, x, y, z, seed);
+                px.A = 1f;
+            }
+
+            px.R = (moss.R * cover * rim) + (px.R * (1f - cover) * (1f - ((1f - shade) * 0.8f)));
+            px.G = (moss.G * cover * rim) + (px.G * (1f - cover) * shade);
+            px.B = (moss.B * cover * rim) + (px.B * (1f - cover) * shade);
         }
 
         /// <summary>A flower cut into the stone.</summary>
@@ -1904,20 +1910,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>Moss on a stone: over its top from a wavy height, reaching down along its edges.</summary>
         private static void Cushion(SheetPainter s, VolumeRegion r, RockShape shape, float from, int seed)
         {
-            var stone = new List<(float, float, float)>();
-            s.Ball(r, (ref Texel px) => stone.Add((px.R, px.G, px.B)));
-            s.Ball(r, (ref Texel px) => MossTexel(ref px, px.Dx * 0.5f, px.Dy * 0.5f, px.Dz * 0.5f, seed));
-            int at = 0;
             s.Ball(r, (ref Texel px) =>
             {
                 shape.At(px.Dx, px.Dy, px.Dz, out _, out float edge);
                 float line = px.Dy - from + (0.42f * Noise.Fbm(px.Dx * 2.4f, px.Dy * 2.4f, px.Dz * 2.4f, seed + 3, 3)) + (0.12f * Noise.Fbm(px.Dx * 11f, px.Dy * 11f, px.Dz * 11f, seed + 4, 2)) + (0.12f * Smooth(0.09f, 0f, edge)) + (0.12f * px.Dx);
                 float cover = Smooth(0f, 0.035f, line), shade = 1f - (0.34f * Smooth(-0.13f, 0f, line));
-                (float pr, float pg, float pb) = stone[at++];
                 float rim = 0.78f + (0.22f * Smooth(0f, 0.12f, line));
-                px.R = (px.R * cover * rim) + (pr * (1f - cover) * (1f - ((1f - shade) * 0.8f)));
-                px.G = (px.G * cover * rim) + (pg * (1f - cover) * shade);
-                px.B = (px.B * cover * rim) + (pb * (1f - cover) * shade);
+                Overgrow(ref px, cover, rim, shade, px.Dx * 0.5f, px.Dy * 0.5f, px.Dz * 0.5f, seed);
             });
         }
 

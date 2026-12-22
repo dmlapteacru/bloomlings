@@ -1307,7 +1307,7 @@ namespace Bloomlings.Client.UI.Design
         /// some), returning when every row is done. Each row must write only its own pixels and read nothing another row
         /// writes.
         /// </summary>
-        private static void Rows(int width, int height, Action<int> row)
+        internal static void Rows(int width, int height, Action<int> row)
         {
             int threads = Environment.ProcessorCount;
             if (!ParallelRows || threads < 2 || height < 2 || (long)width * height < ParallelPixels)

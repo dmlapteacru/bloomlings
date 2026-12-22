@@ -60,28 +60,38 @@ namespace Bloomlings.Client.UI.Design
             int x0 = (int)MathF.Floor(x), y0 = (int)MathF.Floor(y), z0 = (int)MathF.Floor(z);
             nearest = second = 9f;
             id = 0f;
-            for (int k = -1; k <= 1; k++)
+
+            // Its own cell first, then its neighbours, those left out whose point cannot be nearer than the second found (a point keeps 0.08 off its cell's walls).
+            for (int n = -1; n < 27; n++)
             {
-                for (int j = -1; j <= 1; j++)
+                if (n == 13)
                 {
-                    for (int i = -1; i <= 1; i++)
-                    {
-                        int cx = x0 + i, cy = y0 + j, cz = z0 + k;
-                        float px = cx + 0.5f + (0.42f * Corner(cx, cy, cz, seed)) - x, py = cy + 0.5f + (0.42f * Corner(cx, cy, cz, seed + 1)) - y, pz = cz + 0.5f + (0.42f * Corner(cx, cy, cz, seed + 2)) - z;
-                        float d = MathF.Sqrt((px * px) + (py * py) + (pz * pz));
-                        if (d < nearest)
-                        {
-                            second = nearest;
-                            nearest = d;
-                            id = 0.5f + (0.5f * Corner(cx, cy, cz, seed + 3));
-                        }
-                        else if (d < second)
-                        {
-                            second = d;
-                        }
-                    }
+                    continue;
+                }
+
+                int m = n < 0 ? 13 : n, cx = x0 + (m % 3) - 1, cy = y0 + ((m / 3) % 3) - 1, cz = z0 + (m / 9) - 1;
+                float gx = Gap(cx - x), gy = Gap(cy - y), gz = Gap(cz - z);
+                if ((gx * gx) + (gy * gy) + (gz * gz) > second * second)
+                {
+                    continue;
+                }
+
+                float px = cx + 0.5f + (0.42f * Corner(cx, cy, cz, seed)) - x, py = cy + 0.5f + (0.42f * Corner(cx, cy, cz, seed + 1)) - y, pz = cz + 0.5f + (0.42f * Corner(cx, cy, cz, seed + 2)) - z;
+                float d = MathF.Sqrt((px * px) + (py * py) + (pz * pz));
+                if (d < nearest)
+                {
+                    second = nearest;
+                    nearest = d;
+                    id = 0.5f + (0.5f * Corner(cx, cy, cz, seed + 3));
+                }
+                else if (d < second)
+                {
+                    second = d;
                 }
             }
+
+            // How far off a cell's points are at the least along one way, its wall at a distance.
+            static float Gap(float wall) => Math.Max(0f, Math.Max(wall + 0.0799f, -(wall + 0.9201f)));
         }
 
         private static float Lerp(float a, float b, float t) => a + ((b - a) * t);
@@ -210,7 +220,8 @@ namespace Bloomlings.Client.UI.Design
     /// <see cref="Apple"/>, <see cref="Honey"/>, <see cref="Jam"/>, <see cref="Cloth"/>…), marks on them (<see cref="Bands"/>,
     /// <see cref="Stamp"/>, <see cref="Crack"/>, <see cref="Drips"/>, <see cref="Nail"/>, <see cref="Wear"/>…), or any
     /// <see cref="Each"/> texel by hand. A colour painted is the colour the surface shows turned to the viewer (the light is added
-    /// when it is drawn). Engine-free; the same sheet always paints the same bytes.
+    /// when it is drawn). Engine-free; the same sheet always paints the same bytes: a big region's rows are painted on several cores
+    /// (<see cref="UiRaster.ParallelRows"/>), so a texel's paint depends on that texel alone and keeps nothing between them.
     /// </summary>
     public sealed class SheetPainter
     {
@@ -272,19 +283,29 @@ namespace Bloomlings.Client.UI.Design
         // ---- Any texel ----
 
         /// <summary>Paints every texel of a region by hand (and a hair past its edges, so they stay clean); <see cref="Texel"/> says where it is.</summary>
-        public void Each(VolumeRegion region, TexelPaint paint)
+        public void Each(VolumeRegion region, TexelPaint paint) =>
+            Each(region, -Bleed, -Bleed, region.Width + Bleed, region.Height + Bleed, paint);
+
+        /// <summary>Only the texels about a small mark: within <paramref name="reach"/> cells of a place in the region (cells from its middle).</summary>
+        private void Around(VolumeRegion region, float cx, float cy, float reach, TexelPaint paint)
         {
-            Texel px = default;
+            float x = (cx * PerCell) + (region.Width / 2f), y = (cy * PerCell) + (region.Height / 2f), far = (reach * PerCell) + 1f;
+            Each(region, Math.Max(-Bleed, (int)MathF.Floor(x - far)), Math.Max(-Bleed, (int)MathF.Floor(y - far)), Math.Min(region.Width + Bleed, (int)MathF.Ceiling(x + far) + 1), Math.Min(region.Height + Bleed, (int)MathF.Ceiling(y + far) + 1), paint);
+        }
+
+        private void Each(VolumeRegion region, int x0, int y0, int x1, int y1, TexelPaint paint)
+        {
             float round = region.Width / PerCell / (2f * MathF.PI);
-            for (int y = -Bleed; y < region.Height + Bleed; y++)
+            UiRaster.Rows(Math.Max(0, x1 - x0), Math.Max(0, y1 - y0), row =>
             {
-                int py = region.Y + y;
+                int y = y0 + row, py = region.Y + y;
                 if (py < 0 || py >= _h)
                 {
-                    continue;
+                    return;
                 }
 
-                for (int x = -Bleed; x < region.Width + Bleed; x++)
+                Texel px = default;
+                for (int x = x0; x < x1; x++)
                 {
                     int qx = region.X + x;
                     if (qx < 0 || qx >= _w)
@@ -305,38 +326,44 @@ namespace Bloomlings.Client.UI.Design
                     paint(ref px);
                     Store(at, px);
                 }
-            }
+            });
         }
 
         /// <summary>Paints a ball's six sides (<see cref="VolumeModelBuilder.Ball"/>), each texel by the direction it faces (<see cref="Texel.Dx"/>…; y up, the front −z).</summary>
         public void Ball(VolumeRegion region, TexelPaint paint)
         {
-            Texel px = default;
-            for (int f = 0; f < 6; f++)
+            // Every side is the same size: their rows are one picture's.
+            VolumeRegion one = region.Part(0f, 0f, 1f / 3f, 0.5f);
+            UiRaster.Rows(one.Width, 6 * one.Height, row =>
             {
+                int f = row / one.Height, y = row % one.Height;
                 VolumeRegion side = region.Part((f % 3) / 3f, (f / 3) / 2f, ((f % 3) + 1) / 3f, ((f / 3) + 1) / 2f);
-                for (int y = 0; y < side.Height; y++)
+                int qy = side.Y + y;
+                if (qy >= _h)
                 {
-                    for (int x = 0; x < side.Width; x++)
-                    {
-                        int qx = side.X + x, qy = side.Y + y;
-                        if (qx >= _w || qy >= _h)
-                        {
-                            continue;
-                        }
-
-                        px.S = x / (float)Math.Max(1, side.Width - 1);
-                        px.T = y / (float)Math.Max(1, side.Height - 1);
-                        VolumeModelBuilder.CubeDirection(f, px.S, px.T, out px.Dx, out px.Dy, out px.Dz);
-                        px.X = px.S;
-                        px.Y = px.T;
-                        int at = (qy * _w) + qx;
-                        Load(at, ref px);
-                        paint(ref px);
-                        Store(at, px);
-                    }
+                    return;
                 }
-            }
+
+                Texel px = default;
+                for (int x = 0; x < one.Width; x++)
+                {
+                    int qx = side.X + x;
+                    if (qx >= _w)
+                    {
+                        continue;
+                    }
+
+                    px.S = x / (float)Math.Max(1, one.Width - 1);
+                    px.T = y / (float)Math.Max(1, one.Height - 1);
+                    VolumeModelBuilder.CubeDirection(f, px.S, px.T, out px.Dx, out px.Dy, out px.Dz);
+                    px.X = px.S;
+                    px.Y = px.T;
+                    int at = (qy * _w) + qx;
+                    Load(at, ref px);
+                    paint(ref px);
+                    Store(at, px);
+                }
+            });
         }
 
         private void Load(int at, ref Texel px)
@@ -510,7 +537,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             reach = (MathF.Sqrt(reach) * scale) + 0.02f;
-            Each(region, (ref Texel px) =>
+            Around(region, cx, cy, reach, (ref Texel px) =>
             {
                 float dx = px.X - cx, dy = -(px.Y - cy);
                 if (Math.Abs(dx) > reach || Math.Abs(dy) > reach)
@@ -1025,7 +1052,7 @@ namespace Bloomlings.Client.UI.Design
         {
             float cx = (s - 0.5f) * region.Width / PerCell, cy = (t - 0.5f) * region.Height / PerCell;
             Rgba iron = SlingshotPhysicsMatcaps.Tone(C.MedalSilver, 0.72f, 0f);
-            Each(region, (ref Texel px) =>
+            Around(region, cx, cy, radius * 4f, (ref Texel px) =>
             {
                 float dx = px.X - cx, dy = px.Y - cy, d = MathF.Sqrt((dx * dx) + (dy * dy));
                 if (d > radius * 4f)

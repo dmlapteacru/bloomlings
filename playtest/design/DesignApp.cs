@@ -2582,9 +2582,10 @@ namespace Bloomlings.Playtest.Design
 
             if (_warmStep == WarmSteps && Now - _homeIdleSince >= 1f)
             {
-                // Then the slingshot's first table is built on workers, so its page opens at once.
+                // Then the slingshot's first table is built and painted on workers, so its page opens at once.
                 _warmStep++;
                 SlingshotPhysics.Prepare();
+                SlingshotPhysics.Warm(p);
             }
 
             if (_warmStep < WarmSteps && Now - _homeIdleSince >= .6f + (.45f * _warmStep) && warmer.WarmProgress >= 1f)

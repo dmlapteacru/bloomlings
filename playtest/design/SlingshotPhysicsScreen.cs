@@ -49,8 +49,8 @@ namespace Bloomlings.Playtest.Design
         /// </summary>
         public static TwigSlingAnimation? TwigSling => s_twigSling.Value;
 
-        /// <summary>The table whose volumes' pictures were made ahead (<see cref="SlingshotPhysicsVolumeArt.Warm"/>; −1 none yet).</summary>
-        public int WarmedStage { get; set; } = -1;
+        /// <summary>The tables whose things' pictures were asked for ahead (<see cref="Warm"/>): the one on now, and the one after it (−1 none yet), and that one's first thing's number.</summary>
+        private int _warmedStage = -1, _warmedNext = -1, _nextFirst;
 
         /// <summary>The table whose forms, and the next one's, were asked for ahead (<see cref="Prepare"/>; −1 none yet).</summary>
         private int _preparedStage = -1;
@@ -67,6 +67,31 @@ namespace Bloomlings.Playtest.Design
             int first = Game.Items[0].Id, stage = Game.Stage;
             IReadOnlyList<PhysicsStage> stages = Game.Stages;
             SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(stages, stage, first), () => SlingshotPhysicsBreaks.Things(stages, stage + 1, first + stages[stage].Placements.Count));
+        }
+
+        /// <summary>
+        /// Makes ahead the pictures the table on now asks for, then, once those are made, the next one's while this one is played (a
+        /// painter that warms, the APK's): a stone's or a board's sheet takes seconds to paint on a phone, and a missing one holds the page. An
+        /// idle Home asks for the first table's.
+        /// </summary>
+        public void Warm(IPainter p)
+        {
+            if (!(p is IPictureWarmer warmer) || !warmer.WarmsPictures || Game.Items.Count == 0)
+            {
+                return;
+            }
+
+            if (_warmedStage != Game.Stage)
+            {
+                // The things are numbered on from the first of this table.
+                (_warmedStage, _nextFirst) = (Game.Stage, Game.Items[0].Id + Game.Stages[Game.Stage].Placements.Count);
+                SlingshotPhysicsVolumeArt.Warm(p, SlingshotPhysicsBreaks.Things(Game.Stages, Game.Stage, Game.Items[0].Id));
+            }
+            else if (_warmedNext != Game.Stage + 1 && Game.Stage + 1 < Game.StageCount && warmer.WarmProgress >= 1f)
+            {
+                _warmedNext = Game.Stage + 1;
+                SlingshotPhysicsVolumeArt.Warm(p, SlingshotPhysicsBreaks.Things(Game.Stages, Game.Stage + 1, _nextFirst));
+            }
         }
 
         /// <summary>
@@ -229,20 +254,8 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsSession s = app.SlingshotPhysics;
             s.Update(app.Now);
             SlingshotPhysicsGame game = s.Game;
-            if (s.WarmedStage != game.Stage && p is IPictureWarmer warmer && warmer.WarmsPictures)
-            {
-                // A table coming on: its volumes' light, detail and shadow pictures made ahead on the worker.
-                s.WarmedStage = game.Stage;
-                var items = new List<VolumeItem>(game.Items.Count);
-                foreach (PhysicsItem item in game.Items)
-                {
-                    items.Add(new VolumeItem(item.Kind, item.X, item.Y, item.Z, item.Rotation, item.Span, design: s.Breaks.Design(game, item), id: item.Id));
-                }
-
-                SlingshotPhysicsVolumeArt.Warm(p, items);
-            }
-
-            // This table's forms and the next one's built on workers.
+            // This table's pictures and forms, and the next one's while it is played, made ahead on workers.
+            s.Warm(p);
             s.Prepare();
 
             p.Mark("ui.minigame.slingshot_physics");
