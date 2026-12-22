@@ -3834,10 +3834,10 @@
  "tune": {
   "Normal|canal|intro": {},
   "Normal|shutters+links+latch|regular": {
-   "t": 0.67,
+   "t": 0.5,
    "cols": 4,
-   "offset": 0.91,
-   "quick": 0.625,
+   "offset": 0.83,
+   "quick": 0.575,
    "at": "2026-12-22"
   }
  },

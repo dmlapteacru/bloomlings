@@ -1,5 +1,9 @@
 {
  "picture": "P9121",
  "candidates": [],
- "rejected": []
+ "rejected": [],
+ "searched": [],
+ "tune": {
+  "Normal|links+cells|regular": {}
+ }
 }

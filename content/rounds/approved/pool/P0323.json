@@ -1,7 +1,7 @@
 {
  "code": "P0323",
- "state": "used",
- "usedBy": "L0187",
+ "state": "free",
+ "usedBy": null,
  "version": 2,
  "title": "Окаменевшее гнездо с кристаллическим яйцом",
  "theme": "Доисторические находки",

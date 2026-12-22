@@ -543,7 +543,13 @@
    "quick": 0.8,
    "at": "2026-12-22"
   },
-  "Super Hard|links+latch+hidden|Super Hard": {}
+  "Super Hard|links+latch+hidden|Super Hard": {
+   "t": 0.42,
+   "cols": 5,
+   "offset": 1.58,
+   "quick": 0.1,
+   "at": "2026-12-22"
+  }
  },
  "placed": []
 }

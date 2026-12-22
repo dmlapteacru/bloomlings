@@ -11676,10 +11676,10 @@
  ],
  "tune": {
   "Normal|latch+links+cells|regular": {
-   "t": 0.92,
+   "t": 0.51,
    "cols": 4,
-   "offset": 2.29,
-   "quick": 0.6,
+   "offset": 1.71,
+   "quick": 0.55,
    "at": "2026-12-22"
   }
  },

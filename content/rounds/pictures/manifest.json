@@ -5749,7 +5749,8 @@
    "status": "approved",
    "batch": "packs-0268-0467",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0112"
   },
   {
    "id": "P0322",
@@ -5785,8 +5786,7 @@
    "status": "approved",
    "batch": "packs-0268-0467",
    "note": null,
-   "redrawn": "2026-12-22",
-   "usedBy": "L0187"
+   "redrawn": "2026-12-22"
   },
   {
    "id": "P0324",
@@ -6604,7 +6604,8 @@
    "status": "approved",
    "batch": "packs-0268-0467",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0168"
   },
   {
    "id": "P0369",
@@ -8708,7 +8709,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0218"
   },
   {
    "id": "P0847",
@@ -9449,7 +9451,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0227"
   },
   {
    "id": "P0888",
@@ -11100,7 +11103,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0204"
   },
   {
    "id": "P0979",
@@ -11190,7 +11194,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0196"
   },
   {
    "id": "P0984",
@@ -11280,7 +11285,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0239"
   },
   {
    "id": "P0989",
@@ -11298,8 +11304,7 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22",
-   "usedBy": "L0153"
+   "redrawn": "2026-12-22"
   },
   {
    "id": "P0990",
@@ -11427,7 +11432,8 @@
    "status": "approved",
    "batch": "packs-0833-1082",
    "note": null,
-   "redrawn": "2026-12-22"
+   "redrawn": "2026-12-22",
+   "usedBy": "L0249"
   },
   {
    "id": "P0997",
