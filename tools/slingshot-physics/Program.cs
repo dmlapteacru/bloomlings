@@ -258,6 +258,11 @@ for (int s = 0; s < stages.Count; s++)
     totalGreedy += greedy.Shots;
     totalCasual += mean;
     Console.WriteLine($"{s + 1,5} | {targets,2}+{placed.Count - targets,-2} | {(broke > 0 ? "BROKE " + broke : moved.ToString("0.000")),6} | {simple.Shots,2}{(simple.Cleared ? "" : "!"),-4} | {greedy.Shots,2}{(greedy.Cleared ? "" : "!"),-4} | {mean,5:0.0} / {p90,2} / {cs.Max(),2} ({casualRuns}) | {shots.Average(),11:0.00} | {shots.Count(n => n >= 3) * 100.0 / shots.Count,3:0}% | {shots.Max(),3} | {all.Sum(r => r.Fallen.Sum()) / (double)all.Count,6:0.0} | {all.SelectMany(r => r.Moved).Average(),10:0.0} | {Median(all.SelectMany(r => r.Steps)),6} / {all.SelectMany(r => r.Steps).Max(),4}");
+    foreach (int i in PhysicsItems.Lifted(placed))
+    {
+        Console.WriteLine($"        LIFTED #{i} {placed[i].Kind} at ({placed[i].X:0.00}, {placed[i].Y:0.00}, {placed[i].Z:0.00}): it stands on the edge of a neighbour, above what should carry it");
+    }
+
     Console.WriteLine($"        height {height:0.00}; simple per shot: {string.Join(" ", simple.Broken)}   greedy: {string.Join(" ", greedy.Broken)}");
 }
 

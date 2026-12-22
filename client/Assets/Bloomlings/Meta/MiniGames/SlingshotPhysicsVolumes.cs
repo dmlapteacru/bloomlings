@@ -327,14 +327,16 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// owner's word of 2026-12-14: "jars of different sizes, stones"); every other kind has its own.
     /// <para>
     /// The storeys (the owner's word of 2026-12-21: "stacked in packs, in several levels, layers, rows"): heights are whole
-    /// courses (<see cref="Course"/>, a brick's 0.32), so different things of one storey carry one level shelf.
+    /// courses (<see cref="Course"/>, a brick's 0.32), so different things of one storey carry one level shelf (those that <see cref="Carries"/>).
     /// </para>
     /// <list type="table">
     /// <item><description>S1 = 1 course, 0.32: a brick lying; three plates in a pile; a pebble (0.33).</description></item>
     /// <item><description>S2 = 2 courses, 0.64: a cup, a can, a small jar; two bricks; six plates.</description></item>
-    /// <item><description>S3 = 3 courses, 0.96: a medium jar, a vase, a flower pot, a honey pot, a crate, a keg standing, a boot;
+    /// <item><description>S3 = 3 courses, 0.96: a medium jar, a vase, a flower pot, a honey pot, a crate, a keg standing;
     /// three bricks; a brick on its end (0.9) is a little lower.</description></item>
-    /// <item><description>S4 = 4 courses, 1.28: a large jar, a bottle; four bricks; a cup, a can or a small jar on another.</description></item>
+    /// <item><description>S4 = 4 courses, 1.28: a large jar; four bricks; a cup, a can or a small jar on another.</description></item>
+    /// <item><description>As tall, but only for a top layer, never under a shelf or each other (<see cref="Carries"/>): a boot
+    /// (0.96) and a bottle (1.28).</description></item>
     /// <item><description>A shelf of planks adds <see cref="Board"/> 0.22; a slab, or a post lying, 0.52; a post stands 1.48 (S3 and
     /// a slab). Round things lying: a keg 0.84, a can or a small jar 0.54, a medium jar 0.8.</description></item>
     /// </list>
@@ -458,6 +460,30 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             return (w, h, d);
         }
+
+        /// <summary>
+        /// Whether things may stand on the kind when it stands (upright or upside down), its own kind or a shelf: not what is
+        /// round or has a ridge on top, nor a bottle (all its load would stand on a cork a fifth of a cell wide) nor a boot (its
+        /// shaft stands at one end of its foot): three high those fall on a table tilted by 5 degrees, where cans and jars stand
+        /// at 13 and crates at 34. They go on top, or between other things.
+        /// </summary>
+        public static bool Carries(PhysicsItemKind kind) => kind switch
+        {
+            PhysicsItemKind.Bottle => false,
+            PhysicsItemKind.Boot => false,
+            PhysicsItemKind.Apple => false,
+            PhysicsItemKind.Ball => false,
+            PhysicsItemKind.Yarn => false,
+            PhysicsItemKind.Birdhouse => false,
+            PhysicsItemKind.WateringCan => false,
+            _ => true,
+        };
+
+        /// <summary>
+        /// How many of a hollow kind's solids, from part 0 on, its hollow runs through (<see cref="PhysicsItemSpec.Wall"/>): only
+        /// the body's, but a flower pot's goes up through its rim, soil and all.
+        /// </summary>
+        public static int Hollows(PhysicsItemKind kind) => kind == PhysicsItemKind.Pot ? 2 : 1;
 
         private static PhysicsPart Round(PhysicsProfile profile, float x, float bottom, float width, float height) =>
             new PhysicsPart(PhysicsPartShape.Turned, x, bottom + (height / 2f), 0f, width, height, width, profile: profile);
@@ -755,6 +781,23 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             return Math.Min(fp, fq);
+        }
+
+        /// <summary>
+        /// How far <paramref name="upper"/> would have to go sideways to clear <paramref name="lower"/> (cells): how much of it
+        /// stands over it. 0 or less: beside it.
+        /// </summary>
+        public static double Bearing(in PhysicsSolid upper, in PhysicsSolid lower)
+        {
+            double least = double.MaxValue;
+            double dx = lower._x - upper._x, dz = lower._z - upper._z, apart = Math.Sqrt((dx * dx) + (dz * dz));
+            for (int k = apart > 1e-6 ? -1 : 0; k < Around; k++)
+            {
+                double x = k < 0 ? dx / apart : Cos[k], z = k < 0 ? dz / apart : Sin[k];
+                least = Math.Min(least, upper.Reach(x, 0.0, z) + lower.Reach(-x, 0.0, -z));
+            }
+
+            return least;
         }
 
         private const int Around = 16, Sections = 26;

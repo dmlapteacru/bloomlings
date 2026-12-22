@@ -1,6 +1,7 @@
 // The physics slingshot's bodies: like the game, they need Jitter2 (BLOOMLINGS_PHYSICS3D); Unity compiles them to nothing.
 #if BLOOMLINGS_PHYSICS3D
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using Jitter2;
 using Jitter2.Collision;
@@ -15,14 +16,19 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// the turned ones and the cut balls have exact shapes of their own, so a keg rolls on its belly and stands on its end), the
     /// weight where it lies in life (a hollow boot is all shell, a bottle heavy at its foot:
     /// <see cref="PhysicsItemSpec.Wall"/>), the grip and bounce of each pair of things (<see cref="PhysicsItems.Between"/>), and
-    /// the rolling resistance that stops a ball (<see cref="PhysicsItemSpec.Rolling"/>).
+    /// the rolling resistance that stops a ball (<see cref="PhysicsRolling"/>).
     /// </summary>
     internal static class PhysicsBodies
     {
         /// <summary>A body for a placed piece, its centre of mass in the item's frame (from its box's middle) in <paramref name="com"/>: the body turns about it.</summary>
         public static RigidBody Create(World world, PhysicsItemSpec spec, PhysicsPlacement place, IReadOnlyList<PhysicsPart> parts, out JVector com)
         {
-            Weigh(spec, parts, out float mass, out com, out JSymmetricMatrix inertia);
+            (float mass, JVector middle, JSymmetricMatrix inertia) = s_weights.GetOrAdd((place.Kind, PhysicsItems.Of(place.Kind).Spans ? place.Span : 0f), _ =>
+            {
+                Weigh(spec, parts, out float m, out JVector c, out JSymmetricMatrix i);
+                return (m, c, i);
+            });
+            com = middle;
             var solids = new List<RigidBodyShape>();
             foreach (PhysicsPart part in parts)
             {
@@ -41,6 +47,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             body.BeginCollide += s_pair;
             return body;
         }
+
+        /// <summary>Each kind's and size's weight, worked out once (a table has many of a kind, and is loaded anew for every table and trial).</summary>
+        private static readonly ConcurrentDictionary<(PhysicsItemKind, float), (float, JVector, JSymmetricMatrix)> s_weights = new ConcurrentDictionary<(PhysicsItemKind, float), (float, JVector, JSymmetricMatrix)>();
 
         // ---- Grip and bounce, by pair ----
 
@@ -68,138 +77,212 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
         }
 
-        // ---- Rolling resistance ----
-
-        /// <summary>
-        /// After each substep of the world: where round things touch, a turning force against their rolling on each other, as
-        /// strong as they press times the sum of their lever arms (<see cref="PhysicsItemSpec.Rolling"/>), and never more than
-        /// stops it. So a keg at rest in a pile holds like one with a chock under it, a struck ball rolls out over a cell or two,
-        /// and a thing in the air spins on freely.
-        /// </summary>
-        public static void Roll(IReadOnlyList<PhysicsItem> items)
-        {
-            for (int i = 0; i < items.Count; i++)
-            {
-                RigidBody body = items[i].Body;
-                if (!body.IsActive)
-                {
-                    continue;
-                }
-
-                foreach (Arbiter arbiter in body.Contacts)
-                {
-                    RigidBody other = arbiter.Body1 == body ? arbiter.Body2 : arbiter.Body1;
-                    var its = other.Tag as PhysicsItem;
-                    if (its != null && arbiter.Body1 != body)
-                    {
-                        // A pair of items is held once, from its first body.
-                        continue;
-                    }
-
-                    float arm = items[i].Spec.Rolling + (its != null ? its.Spec.Rolling : 0f);
-                    if (arm <= 0f)
-                    {
-                        continue;
-                    }
-
-                    ref ContactData data = ref arbiter.Handle.Data;
-                    float press = 0f;
-                    uint mask = data.UsageMask;
-                    press += (mask & ContactData.MaskContact0) != 0 ? data.Contact0.Impulse : 0f;
-                    press += (mask & ContactData.MaskContact1) != 0 ? data.Contact1.Impulse : 0f;
-                    press += (mask & ContactData.MaskContact2) != 0 ? data.Contact2.Impulse : 0f;
-                    press += (mask & ContactData.MaskContact3) != 0 ? data.Contact3.Impulse : 0f;
-                    if (press <= 0f)
-                    {
-                        continue;
-                    }
-
-                    JVector spin = body.AngularVelocity - other.AngularVelocity;
-                    float speed = spin.Length();
-                    if (speed < 1e-6f)
-                    {
-                        continue;
-                    }
-
-                    // The turning impulse that would stop the spin between them, or the resistance's if that is less.
-                    JVector axis = spin * (1f / speed);
-                    bool dynamic = its != null;
-                    float ease = JVector.Dot(axis, JVector.Transform(axis, body.Data.InverseInertiaWorld)) + (dynamic ? JVector.Dot(axis, JVector.Transform(axis, other.Data.InverseInertiaWorld)) : 0f);
-                    float hold = Math.Min(arm * press, speed / ease);
-                    body.AngularVelocity -= JVector.Transform(axis * hold, body.Data.InverseInertiaWorld);
-                    if (dynamic)
-                    {
-                        other.AngularVelocity += JVector.Transform(axis * hold, other.Data.InverseInertiaWorld);
-                    }
-                }
-            }
-        }
-
         // ---- Weight ----
 
-        /// <summary>The thin slices a solid's weight is summed over, from its foot to its top.</summary>
-        private const int Slices = 48;
+        /// <summary>The thin slices a thing's weight is summed over from its foot to its top, and the lines across each slice.</summary>
+        private const int Slices = 40, Lines = 40;
 
         /// <summary>
         /// An item's mass (its density over the volume of its solids), its centre of mass and its turning inertia about it, in its
-        /// own frame: every solid through, but the body (part 0) of a hollow thing a shell with what is in it.
+        /// own frame. Where its weight lies is that of the whole thing: solids that run into each other (a boot's foot and its
+        /// shaft) count once, and the hollow of a hollow one (<see cref="PhysicsItemSpec.Wall"/>, through as many of its solids as
+        /// <see cref="PhysicsVolumes.Hollows"/> says) holds only what is in it. Thin tilted bars (a watering can's spout and
+        /// handle) are added on their own.
         /// </summary>
         public static void Weigh(PhysicsItemSpec spec, IReadOnlyList<PhysicsPart> parts, out float mass, out JVector com, out JSymmetricMatrix inertia)
         {
-            double m = 0.0, mx = 0.0, my = 0.0, mz = 0.0;
-            double xx = 0.0, yy = 0.0, zz = 0.0, xy = 0.0;
+            var sum = new Moments();
+            var cuts = new List<double>();
             float volume = 0f;
+            int hollows = spec.Wall > 0f ? PhysicsVolumes.Hollows(spec.Kind) : 0;
+            double floor = double.PositiveInfinity, brim = floor, deep = 0.0;
             for (int p = 0; p < parts.Count; p++)
             {
                 PhysicsPart part = parts[p];
                 volume += part.Volume;
-                bool hollow = p == 0 && spec.Wall > 0f;
-                double thick = part.Height / (double)Slices, cos = Math.Cos(part.Tilt), sin = Math.Sin(part.Tilt);
-                double floor = (-part.Height / 2.0) + spec.Wall, brim = floor + ((part.Height - spec.Wall) * spec.Level);
-                for (int i = 0; i < Slices; i++)
+                if (part.Tilt != 0f)
                 {
-                    double y = (-part.Height / 2.0) + ((i + 0.5) * thick);
-                    Section(part, y, out double hx, out double hz, out bool round);
-                    Add(hx, hz, 1.0);
-                    if (hollow && y > floor)
-                    {
-                        // The hollow taken out, its contents put back.
-                        Add(Math.Max(0.0, hx - spec.Wall), Math.Max(0.0, hz - spec.Wall), (y < brim ? spec.Fill : 0.0) - 1.0);
-                    }
+                    Bar(part, sum);
+                    continue;
+                }
 
-                    void Add(double a, double b, double density)
-                    {
-                        // The slice's weight, its middle in the item's frame, and its spread along its own two level axes and across.
-                        double w = (round ? Math.PI : 4.0) * a * b * thick * density, spread = round ? 0.25 : 1.0 / 3.0;
-                        double x = part.X - (sin * y), up = part.Y + (cos * y), z = part.Z;
-                        double sa = w * a * a * spread, sb = w * b * b * spread, sy = w * thick * thick / 12.0;
-                        m += w;
-                        mx += w * x;
-                        my += w * up;
-                        mz += w * z;
+                cuts.Add(part.Y - (part.Height / 2.0));
+                cuts.Add(part.Y + (part.Height / 2.0));
+                deep = Math.Max(deep, part.Depth / 2.0);
+            }
 
-                        // Second moments (the sum of w·x·x and so on): the inertia follows from them.
-                        xx += (w * x * x) + (sa * cos * cos) + (sy * sin * sin);
-                        yy += (w * up * up) + (sa * sin * sin) + (sy * cos * cos);
-                        zz += (w * z * z) + sb;
-                        xy += (w * x * up) + ((sa - sy) * sin * cos);
+            if (hollows > 0)
+            {
+                PhysicsPart last = parts[hollows - 1];
+                floor = parts[0].Y - (parts[0].Height / 2.0) + spec.Wall;
+                brim = floor + ((last.Y + (last.Height / 2.0) - floor) * spec.Level);
+                cuts.Add(floor);
+                cuts.Add(brim);
+            }
+
+            // The slices never straddle a solid's end, so each is one section through and through.
+            cuts.Sort();
+            double slice = (cuts[cuts.Count - 1] - cuts[0]) / Slices;
+            Span<double> from = stackalloc double[parts.Count], to = stackalloc double[parts.Count];
+            Span<double> solidFrom = stackalloc double[parts.Count], solidTo = stackalloc double[parts.Count];
+            for (int c = 0; c + 1 < cuts.Count; c++)
+            {
+                int count = (int)Math.Ceiling(((cuts[c + 1] - cuts[c]) / slice) - 1e-6);
+                double thick = count > 0 ? (cuts[c + 1] - cuts[c]) / count : 0.0;
+                for (int i = 0; i < count; i++)
+                {
+                    double y = cuts[c] + ((i + 0.5) * thick);
+                    bool hollow = y > floor;
+                    double held = y < brim ? spec.Fill : 0.0;
+                    for (int k = 0; k < Lines; k++)
+                    {
+                        // Lines along x, closer together toward the front and the back, where a round narrows fast.
+                        double a = Math.PI * (k + 0.5) / Lines, z = -deep * Math.Cos(a), wide = deep * Math.Sin(a) * Math.PI / Lines;
+
+                        // Everything the line runs through, then the hollow of it not taken up by its other solids, less what is in it.
+                        int n = Crossed(parts, 0, parts.Count, 0.0, y, z, from, to);
+                        for (int e = 0; e < n; e++)
+                        {
+                            sum.Line(from[e], to[e], y, z, thick * wide, 1.0);
+                        }
+
+                        if (!hollow)
+                        {
+                            continue;
+                        }
+
+                        n = Crossed(parts, 0, hollows, spec.Wall, y, z, from, to);
+                        int solids = Crossed(parts, hollows, parts.Count, 0.0, y, z, solidFrom, solidTo);
+                        for (int e = 0; e < n; e++)
+                        {
+                            double at = from[e];
+                            for (int q = 0; q < solids && at < to[e]; q++)
+                            {
+                                sum.Line(at, Math.Min(to[e], solidFrom[q]), y, z, thick * wide, held - 1.0);
+                                at = Math.Max(at, solidTo[q]);
+                            }
+
+                            sum.Line(at, to[e], y, z, thick * wide, held - 1.0);
+                        }
                     }
                 }
             }
 
             mass = spec.Density * volume;
-            double scale = mass / m;
-            double cx = mx / m, cy = my / m, cz = mz / m;
+            double m = sum.M, scale = mass / m;
+            double cx = sum.X / m, cy = sum.Y / m, cz = sum.Z / m;
             com = new JVector((float)cx, (float)cy, (float)cz);
-            xx = scale * (xx - (m * cx * cx));
-            yy = scale * (yy - (m * cy * cy));
-            zz = scale * (zz - (m * cz * cz));
-            xy = scale * (xy - (m * cx * cy));
+            double xx = scale * (sum.XX - (m * cx * cx)), yy = scale * (sum.YY - (m * cy * cy)), zz = scale * (sum.ZZ - (m * cz * cz)), xy = scale * (sum.XY - (m * cx * cy));
             inertia = JSymmetricMatrix.Zero;
             inertia.M11 = (float)(yy + zz);
             inertia.M22 = (float)(xx + zz);
             inertia.M33 = (float)(xx + yy);
             inertia.M21 = (float)-xy;
+        }
+
+        /// <summary>
+        /// The stretches of the line along x at (<paramref name="y"/>, <paramref name="z"/>) inside any of the upright parts from
+        /// <paramref name="first"/> to before <paramref name="end"/>, each drawn in by <paramref name="wall"/>: joined where they
+        /// meet, from left to right, their count returned.
+        /// </summary>
+        private static int Crossed(IReadOnlyList<PhysicsPart> parts, int first, int end, double wall, double y, double z, Span<double> from, Span<double> to)
+        {
+            int n = 0;
+            for (int p = first; p < end; p++)
+            {
+                PhysicsPart part = parts[p];
+                double up = y - part.Y;
+                if (part.Tilt != 0f || Math.Abs(up) > part.Height / 2.0)
+                {
+                    continue;
+                }
+
+                Section(part, up, out double hx, out double hz, out bool round);
+                hx -= wall;
+                hz -= wall;
+                double off = Math.Abs(z - part.Z);
+                if (hx <= 0.0 || hz <= 0.0 || off >= hz)
+                {
+                    continue;
+                }
+
+                double half = round ? hx * Math.Sqrt(1.0 - (off * off / (hz * hz))) : hx, left = part.X - half, right = part.X + half;
+
+                // Into its place, taking in what it touches.
+                int keep = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    if (from[i] <= right && to[i] >= left)
+                    {
+                        left = Math.Min(left, from[i]);
+                        right = Math.Max(right, to[i]);
+                    }
+                    else
+                    {
+                        (from[keep], to[keep]) = (from[i], to[i]);
+                        keep++;
+                    }
+                }
+
+                n = keep;
+                while (keep > 0 && from[keep - 1] > left)
+                {
+                    (from[keep], to[keep]) = (from[keep - 1], to[keep - 1]);
+                    keep--;
+                }
+
+                (from[keep], to[keep]) = (left, right);
+                n++;
+            }
+
+            return n;
+        }
+
+        /// <summary>A tilted solid through and through, in slices across its own axis.</summary>
+        private static void Bar(in PhysicsPart part, Moments sum)
+        {
+            double thick = part.Height / (double)Slices, cos = Math.Cos(part.Tilt), sin = Math.Sin(part.Tilt);
+            for (int i = 0; i < Slices; i++)
+            {
+                double y = (-part.Height / 2.0) + ((i + 0.5) * thick);
+                Section(part, y, out double a, out double b, out bool round);
+
+                // The slice's weight, its middle in the item's frame, and its spread along its own two level axes and across.
+                double w = (round ? Math.PI : 4.0) * a * b * thick, spread = round ? 0.25 : 1.0 / 3.0;
+                double x = part.X - (sin * y), up = part.Y + (cos * y);
+                double sa = w * a * a * spread, sb = w * b * b * spread, sy = w * thick * thick / 12.0;
+                sum.Add(w, x, up, part.Z, (sa * cos * cos) + (sy * sin * sin), (sa * sin * sin) + (sy * cos * cos), sb, (sa - sy) * sin * cos);
+            }
+        }
+
+        /// <summary>Weight, first and second moments (the sums of w, w·x, w·x·x and so on), summed bit by bit.</summary>
+        private sealed class Moments
+        {
+            public double M, X, Y, Z, XX, YY, ZZ, XY;
+
+            /// <summary>A bit of weight <paramref name="w"/> at (x, y, z) with its own spread about its middle.</summary>
+            public void Add(double w, double x, double y, double z, double sx, double sy, double sz, double sxy)
+            {
+                M += w;
+                X += w * x;
+                Y += w * y;
+                Z += w * z;
+                XX += (w * x * x) + sx;
+                YY += (w * y * y) + sy;
+                ZZ += (w * z * z) + sz;
+                XY += (w * x * y) + sxy;
+            }
+
+            /// <summary>A stretch along x of the section <paramref name="area"/>; nothing when it is empty.</summary>
+            public void Line(double from, double to, double y, double z, double area, double density)
+            {
+                double length = to - from;
+                if (length > 0.0)
+                {
+                    double w = length * area * density;
+                    Add(w, (from + to) / 2.0, y, z, w * length * length / 12.0, 0.0, 0.0, 0.0);
+                }
+            }
         }
 
         /// <summary>A solid's level section at a height in its frame: its half sizes along x and z, a round or a box.</summary>
@@ -461,6 +544,138 @@ namespace Bloomlings.Client.Meta.MiniGames
 
                 SupportMap(direction, out vertices[0]);
                 return 1;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Rolling resistance: where round things touch, a turning force against their rolling on each other, as strong as they press
+    /// times the sum of their lever arms (<see cref="PhysicsItem.Arm"/>), and never more than stops it. So a keg at rest in a
+    /// pile holds like one with a chock under it, a struck ball rolls out over a cell or two, and a thing in the air spins on freely.
+    /// <para>
+    /// It is worked out after each substep of the world and what it took is given again before the next one, as the engine does
+    /// with its own contacts: a thing on a slope is then held by a steady force. Only braking it afterwards, substep by substep,
+    /// would let gravity turn it a hair each time, and a pile at rest would creep for ever.
+    /// </para>
+    /// </summary>
+    internal sealed class PhysicsRolling
+    {
+        private readonly IReadOnlyList<PhysicsItem> _items;
+        private Dictionary<ArbiterKey, JVector> _held = new Dictionary<ArbiterKey, JVector>(), _next = new Dictionary<ArbiterKey, JVector>();
+
+        public PhysicsRolling(IReadOnlyList<PhysicsItem> items)
+        {
+            _items = items;
+        }
+
+        /// <summary>Its hooks round a world's substeps.</summary>
+        public void Join(World world)
+        {
+            _held.Clear();
+            world.PreSubStep += _ => Pass(false);
+            world.PostSubStep += _ => Pass(true);
+        }
+
+        private void Pass(bool after)
+        {
+            if (!after && _held.Count == 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _items.Count; i++)
+            {
+                RigidBody body = _items[i].Body;
+                bool awake = body.IsActive;
+                if (!awake && !after)
+                {
+                    continue;
+                }
+
+                foreach (Arbiter arbiter in body.Contacts)
+                {
+                    RigidBody other = arbiter.Body1 == body ? arbiter.Body2 : arbiter.Body1;
+                    var its = other.Tag as PhysicsItem;
+                    if (its != null && arbiter.Body1 != body)
+                    {
+                        // A pair of items is held once, from its first body.
+                        continue;
+                    }
+
+                    float arm = _items[i].Arm + (its != null ? its.Arm : 0f);
+                    if (arm <= 0f)
+                    {
+                        continue;
+                    }
+
+                    ref ContactData data = ref arbiter.Handle.Data;
+                    bool holds = _held.TryGetValue(data.Key, out JVector held);
+                    if (!awake)
+                    {
+                        // Asleep it leans on what holds it: it wakes to the same forces.
+                        if (holds)
+                        {
+                            _next[data.Key] = held;
+                        }
+
+                        continue;
+                    }
+
+                    if (!after)
+                    {
+                        Turn(body, its != null ? other : null, held);
+                        continue;
+                    }
+
+                    float most = arm * Press(ref data);
+                    JVector spin = body.AngularVelocity - other.AngularVelocity;
+                    float speed = spin.Length();
+                    JVector hold = held;
+                    if (speed > 1e-7f)
+                    {
+                        // The turning impulse that would stop the spin left between them.
+                        JVector axis = spin * (1f / speed);
+                        float ease = JVector.Dot(axis, JVector.Transform(axis, body.Data.InverseInertiaWorld))
+                            + (its != null ? JVector.Dot(axis, JVector.Transform(axis, other.Data.InverseInertiaWorld)) : 0f);
+                        hold -= axis * (speed / ease);
+                    }
+
+                    // No more than the resistance has.
+                    float length = hold.Length();
+                    hold = length > most ? hold * (most / length) : hold;
+                    Turn(body, its != null ? other : null, hold - held);
+                    if (most > 0f)
+                    {
+                        _next[data.Key] = hold;
+                    }
+                }
+            }
+
+            if (after)
+            {
+                (_held, _next) = (_next, _held);
+                _next.Clear();
+            }
+        }
+
+        /// <summary>How hard a contact presses (its points' impulses in the last substep).</summary>
+        private static float Press(ref ContactData data)
+        {
+            uint mask = data.UsageMask;
+            float press = (mask & ContactData.MaskContact0) != 0 ? data.Contact0.Impulse : 0f;
+            press += (mask & ContactData.MaskContact1) != 0 ? data.Contact1.Impulse : 0f;
+            press += (mask & ContactData.MaskContact2) != 0 ? data.Contact2.Impulse : 0f;
+            press += (mask & ContactData.MaskContact3) != 0 ? data.Contact3.Impulse : 0f;
+            return Math.Max(0f, press);
+        }
+
+        /// <summary>A turning impulse on a body, and against it on the other (null: the table, which never turns).</summary>
+        private static void Turn(RigidBody body, RigidBody? other, JVector impulse)
+        {
+            body.AngularVelocity += JVector.Transform(impulse, body.Data.InverseInertiaWorld);
+            if (other != null)
+            {
+                other.AngularVelocity -= JVector.Transform(impulse, other.Data.InverseInertiaWorld);
             }
         }
     }

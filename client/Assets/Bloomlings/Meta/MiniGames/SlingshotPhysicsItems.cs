@@ -181,14 +181,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         public float Restitution { get; }
 
         /// <summary>
-        /// Its rolling resistance (cells): the lever arm of the turning force that holds a round thing back where it touches, so a
-        /// ball on a flat rolls to a stop as in life and one at rest stays at rest; two things touching share the sum of theirs.
-        /// 0: flat things, which never roll.
+        /// Its rolling resistance: the lever arm of the turning force that holds a round thing back where it touches, as a share of
+        /// its round body's radius (so a large jar runs out about as far as a small one). A ball on a flat rolls to a stop as in
+        /// life and one at rest stays at rest; two things touching share the sum of theirs. 0: flat things, which never roll.
         /// </summary>
         public float Rolling { get; }
 
         /// <summary>
-        /// How its mass lies in its body (part 0): the wall of a hollow one (cells; 0: solid through), and what is in it, its
+        /// How its mass lies in its body (part 0; a flower pot's rim too, <see cref="PhysicsVolumes.Hollows"/>): the wall of a
+        /// hollow one (cells; 0: solid through), and what is in it, its
         /// density as a share of the wall's (<see cref="Fill"/>) up to a share of the hollow's height (<see cref="Level"/>): an
         /// empty boot is all shell, a bottle has its weight at its foot, a jar of jam is solid. Only where the weight lies
         /// (the centre of mass, the turning inertia); how much there is, is <see cref="Density"/>'s.
@@ -341,30 +342,30 @@ namespace Bloomlings.Client.Meta.MiniGames
             //   can 0.20, vase 0.26, brick 0.27, cobble 0.28, bottle 0.29, watering can 0.32, boot 0.35, pot 0.49, jar 0.55,
             //   big stone and birdhouse 0.67, honey pot 0.94, crate 1.10, slab 1.25 a cell of its length, keg 1.26, post 1.29,
             //   large jar 1.31, boulder 1.33. (A slab over a cell long is the one heavier thing: a lintel, not a shelf.)
-            new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.78f, 0.08f, 1.2f, 0.4f, 0.05f, rolling: 0.018f),
-            new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.38f, 1.14f, 0.17f, 1.95f, 0.4f, 0.05f, rolling: 0.018f, wall: 0.045f, fill: 0.45f, level: 0.45f),
-            new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.44f, 0.36f, 1f, 0.45f, 0.05f, rolling: 0.018f, wall: 0.06f, fill: 0.25f, level: 0.8f),
-            new PhysicsItemSpec(PhysicsItemKind.Plate, 'p', PhysicsMaterial.Porcelain, PhysicsShape.Box, PhysicsFall.Slider, 0.96f, 0.14f, 0f, 2.4f, 0.35f, 0.05f, rolling: 0.018f),
-            new PhysicsItemSpec(PhysicsItemKind.Vase, 'v', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Tippy, 0.46f, 0.86f, 0.26f, 1.5f, 0.45f, 0.05f, rolling: 0.018f, wall: 0.06f, fill: 0.3f, level: 0.4f),
-            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1.5f, 0.55f, 0.12f, rolling: 0.03f),
-            new PhysicsItemSpec(PhysicsItemKind.Pot, 'c', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.74f, 0.72f, 0.46f, 1.15f, 0.75f, 0.02f, rolling: 0.03f, wall: 0.08f, fill: 0.45f, level: 0.9f),
-            new PhysicsItemSpec(PhysicsItemKind.HoneyPot, 'h', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Stable, 0.72f, 0.72f, 0f, 1.95f, 0.65f, 0.03f, rolling: 0.03f, wall: 0.08f, fill: 0.7f, level: 0.9f),
+            new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.78f, 0.08f, 1.2f, 0.4f, 0.05f, rolling: 0.12f),
+            new PhysicsItemSpec(PhysicsItemKind.Bottle, 'b', PhysicsMaterial.Glass, PhysicsShape.Bottle, PhysicsFall.Tippy, 0.38f, 1.14f, 0.17f, 1.95f, 0.4f, 0.05f, rolling: 0.12f, wall: 0.045f, fill: 0.45f, level: 0.45f),
+            new PhysicsItemSpec(PhysicsItemKind.Cup, 'u', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.56f, 0.44f, 0.36f, 1f, 0.45f, 0.05f, rolling: 0.12f, wall: 0.06f, fill: 0.25f, level: 0.8f),
+            new PhysicsItemSpec(PhysicsItemKind.Plate, 'p', PhysicsMaterial.Porcelain, PhysicsShape.Box, PhysicsFall.Slider, 0.96f, 0.14f, 0f, 2.4f, 0.35f, 0.05f, rolling: 0.12f),
+            new PhysicsItemSpec(PhysicsItemKind.Vase, 'v', PhysicsMaterial.Porcelain, PhysicsShape.Trapezoid, PhysicsFall.Tippy, 0.46f, 0.86f, 0.26f, 1.5f, 0.45f, 0.05f, rolling: 0.12f, wall: 0.06f, fill: 0.3f, level: 0.4f),
+            new PhysicsItemSpec(PhysicsItemKind.Apple, 'a', PhysicsMaterial.Fruit, PhysicsShape.Circle, PhysicsFall.Roller, 0.46f, 0.46f, 0f, 1.5f, 0.55f, 0.12f, rolling: 0.12f),
+            new PhysicsItemSpec(PhysicsItemKind.Pot, 'c', PhysicsMaterial.Clay, PhysicsShape.Trapezoid, PhysicsFall.Stable, 0.74f, 0.72f, 0.46f, 1.15f, 0.75f, 0.02f, rolling: 0.12f, wall: 0.08f, fill: 0.45f, level: 0.9f),
+            new PhysicsItemSpec(PhysicsItemKind.HoneyPot, 'h', PhysicsMaterial.Clay, PhysicsShape.Circle, PhysicsFall.Stable, 0.72f, 0.72f, 0f, 1.95f, 0.65f, 0.03f, rolling: 0.12f, wall: 0.08f, fill: 0.7f, level: 0.9f),
             new PhysicsItemSpec(PhysicsItemKind.Crate, 'w', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Stable, 0.84f, 0.76f, 0f, 1.1f, 0.7f, 0.08f, wall: 0.08f, fill: 0.4f, level: 0.85f),
             new PhysicsItemSpec(PhysicsItemKind.Plank, '=', PhysicsMaterial.Wood, PhysicsShape.Box, PhysicsFall.Beam, 1f, 0.18f, 0f, 0.9f, 0.7f, 0.08f),
             new PhysicsItemSpec(PhysicsItemKind.Birdhouse, 'n', PhysicsMaterial.Wood, PhysicsShape.House, PhysicsFall.Tippy, 0.82f, 0.9f, 0.64f, 1.1f, 0.7f, 0.08f, wall: 0.08f),
-            new PhysicsItemSpec(PhysicsItemKind.Keg, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 2.6f, 0.7f, 0.05f, rolling: 0.025f, wall: 0.08f, fill: 0.8f, level: 0.95f),
-            new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Chamfer, PhysicsFall.Bouncer, 0.44f, 0.58f, 0.05f, 1.36f, 0.4f, 0.25f, rolling: 0.02f, wall: 0.03f, fill: 0.35f, level: 1f),
-            new PhysicsItemSpec(PhysicsItemKind.WateringCan, 'l', PhysicsMaterial.Tin, PhysicsShape.Spout, PhysicsFall.Tippy, 0.96f, 0.7f, 0.58f, 1.75f, 0.45f, 0.15f, rolling: 0.02f, wall: 0.04f, fill: 0.25f, level: 0.35f),
-            new PhysicsItemSpec(PhysicsItemKind.Ball, 'm', PhysicsMaterial.Rubber, PhysicsShape.Circle, PhysicsFall.Bouncer, 0.48f, 0.48f, 0f, 1.2f, 0.9f, 0.55f, rolling: 0.03f, wall: 0.06f),
-            new PhysicsItemSpec(PhysicsItemKind.Yarn, 'y', PhysicsMaterial.Wool, PhysicsShape.Circle, PhysicsFall.Roller, 0.52f, 0.52f, 0f, 1f, 1f, 0f, rolling: 0.08f),
-            new PhysicsItemSpec(PhysicsItemKind.Boot, 's', PhysicsMaterial.Rubber, PhysicsShape.Boot, PhysicsFall.Tippy, 0.66f, 0.84f, 0.38f, 1.45f, 0.95f, 0.2f, rolling: 0.03f, wall: 0.05f),
+            new PhysicsItemSpec(PhysicsItemKind.Keg, 'r', PhysicsMaterial.Wood, PhysicsShape.Circle, PhysicsFall.Roller, 0.8f, 0.8f, 0f, 2.6f, 0.7f, 0.05f, rolling: 0.12f, wall: 0.08f, fill: 0.8f, level: 0.95f),
+            new PhysicsItemSpec(PhysicsItemKind.Can, 't', PhysicsMaterial.Tin, PhysicsShape.Chamfer, PhysicsFall.Bouncer, 0.44f, 0.58f, 0.05f, 1.36f, 0.4f, 0.25f, rolling: 0.12f, wall: 0.03f, fill: 0.35f, level: 1f),
+            new PhysicsItemSpec(PhysicsItemKind.WateringCan, 'l', PhysicsMaterial.Tin, PhysicsShape.Spout, PhysicsFall.Tippy, 0.96f, 0.7f, 0.58f, 1.75f, 0.45f, 0.15f, rolling: 0.12f, wall: 0.04f, fill: 0.25f, level: 0.35f),
+            new PhysicsItemSpec(PhysicsItemKind.Ball, 'm', PhysicsMaterial.Rubber, PhysicsShape.Circle, PhysicsFall.Bouncer, 0.48f, 0.48f, 0f, 1.2f, 0.9f, 0.55f, rolling: 0.1f, wall: 0.06f),
+            new PhysicsItemSpec(PhysicsItemKind.Yarn, 'y', PhysicsMaterial.Wool, PhysicsShape.Circle, PhysicsFall.Roller, 0.52f, 0.52f, 0f, 1f, 1f, 0f, rolling: 0.25f),
+            new PhysicsItemSpec(PhysicsItemKind.Boot, 's', PhysicsMaterial.Rubber, PhysicsShape.Boot, PhysicsFall.Tippy, 0.66f, 0.84f, 0.38f, 1.45f, 0.95f, 0.2f, rolling: 0.15f, wall: 0.05f),
             new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, 0.42f, 0.06f, 2.8f, 0.95f, 0f),
             new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 2.8f, 0.95f, 0f),
-            new PhysicsItemSpec(PhysicsItemKind.Boulder, 'o', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Crusher, 0.86f, 0.6f, 0.12f, 2.9f, 0.95f, 0f, rolling: 0.12f),
+            new PhysicsItemSpec(PhysicsItemKind.Boulder, 'o', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Crusher, 0.86f, 0.6f, 0.12f, 2.9f, 0.95f, 0f, rolling: 0.23f),
 
             // The stones tumble a turn or two and settle on a flat, as dense as the mossy stone; the brick is the clay pot's clay,
             // rough and steady in a wall.
-            new PhysicsItemSpec(PhysicsItemKind.Stone, 'q', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.52f, 0.38f, 0.1f, 2.8f, 0.85f, 0.05f, rolling: 0.06f),
+            new PhysicsItemSpec(PhysicsItemKind.Stone, 'q', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.52f, 0.38f, 0.1f, 2.8f, 0.85f, 0.05f, rolling: 0.19f),
             new PhysicsItemSpec(PhysicsItemKind.Brick, 'k', PhysicsMaterial.Clay, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.72f, 0.26f, 0.03f, 2.1f, 0.8f, 0.02f),
         };
 
@@ -375,7 +376,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         public static float Between(float a, float b) => (float)Math.Sqrt(a * b);
 
         /// <summary>The table's cloth: how it grips what stands on it and how little it lets things bounce.</summary>
-        public const float ClothFriction = 0.6f, ClothRestitution = 0.12f;
+        public const float ClothFriction = 0.6f, ClothRestitution = 0.4f;
 
         /// <summary>Every kind, in the enum's order.</summary>
         public static IReadOnlyList<PhysicsItemSpec> All => Specs;
@@ -476,6 +477,57 @@ namespace Bloomlings.Client.Meta.MiniGames
             return placed;
         }
 
+        /// <summary>The least of a thing that has to stand over what carries it (cells; <see cref="Lifted"/>).</summary>
+        public const float LeastBearing = 0.1f;
+
+        /// <summary>
+        /// The pieces of a layout that something catches at its side: a neighbour they overlap by less than
+        /// <see cref="LeastBearing"/> holds them higher than all they really stand on would (a cup on the edge of the next one's
+        /// handle, a pile of plates on a jar's shoulder), so they seem to hang. A stage has none: move them apart, or over it.
+        /// </summary>
+        public static List<int> Lifted(IReadOnlyList<PhysicsPlacement> placed)
+        {
+            var lifted = new List<int>();
+            var solids = new List<PhysicsSolid[]>();
+            for (int i = 0; i < placed.Count; i++)
+            {
+                PhysicsPlacement at = placed[i];
+                PhysicsSolid[] own = Solids(PhysicsVolumes.Parts(at.Kind, at.Span), at.Rotation, at.X, at.Y, at.Z);
+                solids.Add(own);
+
+                // How much lower it would come (0: as it stands) on the table and on what it stands well over.
+                double drop = double.MinValue;
+                foreach (PhysicsSolid solid in own)
+                {
+                    drop = Math.Max(drop, solid.Reach(0.0, -1.0, 0.0));
+                }
+
+                for (int j = 0; j < i && drop < -Hanging; j++)
+                {
+                    foreach (PhysicsSolid upper in own)
+                    {
+                        foreach (PhysicsSolid lower in solids[j])
+                        {
+                            if (PhysicsSolid.Bearing(upper, lower) >= LeastBearing)
+                            {
+                                drop = Math.Max(drop, PhysicsSolid.Drop(upper, lower, drop));
+                            }
+                        }
+                    }
+                }
+
+                if (drop < -Hanging)
+                {
+                    lifted.Add(i);
+                }
+            }
+
+            return lifted;
+        }
+
+        /// <summary>How much higher than its real support a piece may stand and not be <see cref="Lifted"/> (cells).</summary>
+        private const double Hanging = 0.01;
+
         private static PhysicsSolid[] Solids(IReadOnlyList<PhysicsPart> parts, PhysicsRotation turn, float x, float y, float z)
         {
             var solids = new PhysicsSolid[parts.Count];
@@ -493,10 +545,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>
         /// A block of like things round (<paramref name="x"/>, <paramref name="z"/>): <paramref name="columns"/> along the table,
         /// <paramref name="rows"/> deep, <paramref name="layers"/> high, each touching its neighbours and standing on the one under
-        /// it (<paramref name="gap"/> cells between columns, when they should not touch).
+        /// it (<paramref name="gap"/> cells between columns, when they should not touch). One layer of what cannot carry
+        /// (<see cref="PhysicsVolumes.Carries"/>: bottles, boots, round things).
         /// </summary>
         public static IEnumerable<PhysicsPiece> Block(PhysicsItemKind kind, float x, float z, int columns, int rows, int layers = 1, PhysicsPose pose = PhysicsPose.Upright, float size = 0f, float gap = 0f)
         {
+            Stacks(kind, pose, layers);
             (float w, _, float d) = PhysicsVolumes.Posed(kind, pose, size);
             for (int layer = 0; layer < layers; layer++)
             {
@@ -517,6 +571,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public static IEnumerable<PhysicsPiece> Steps(PhysicsItemKind kind, float x, float z, int bottom, int rows, int layers, PhysicsPose pose = PhysicsPose.Upright, float size = 0f)
         {
+            Stacks(kind, pose, layers);
             for (int layer = 0; layer < layers && layer < bottom; layer++)
             {
                 foreach (PhysicsPiece piece in Block(kind, x, z, bottom - layer, rows, 1, pose, size))
@@ -606,6 +661,15 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public static IEnumerable<PhysicsPiece> Pile(PhysicsItemKind kind, float x, float z, int count, PhysicsPose pose = PhysicsPose.Upright, float size = 0f) =>
             Block(kind, x, z, 1, 1, count, pose, size);
+
+        /// <summary>A pack over one layer high is of things that carry each other (<see cref="PhysicsVolumes.Carries"/>), or lies.</summary>
+        private static void Stacks(PhysicsItemKind kind, PhysicsPose pose, int layers)
+        {
+            if (layers > 1 && pose != PhysicsPose.LyingX && pose != PhysicsPose.LyingZ && !PhysicsVolumes.Carries(kind))
+            {
+                throw new ArgumentException("nothing stands on a " + kind + ": a top layer only");
+            }
+        }
 
         /// <summary>The place of the <paramref name="i"/>th of <paramref name="count"/> in a row round its middle, in pitches.</summary>
         private static float Off(int i, int count) => i - ((count - 1) / 2f);

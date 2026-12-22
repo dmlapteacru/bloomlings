@@ -38,6 +38,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             (Width, Height, Depth) = PhysicsVolumes.Size(spec.Kind, placed.Span);
             Body = body;
             Com = com;
+            Arm = spec.Rolling * parts[0].Width / 2f;
         }
 
         public int Id { get; }
@@ -103,6 +104,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         internal RigidBody Body { get; }
 
+        /// <summary>The lever arm of its rolling resistance (cells): <see cref="PhysicsItemSpec.Rolling"/> of its round body's radius.</summary>
+        internal float Arm { get; }
+
         /// <summary>The centre of mass in the item's frame, from its box's middle (the body's origin is the centre of mass).</summary>
         internal JVector Com { get; }
 
@@ -110,6 +114,44 @@ namespace Bloomlings.Client.Meta.MiniGames
         internal int LastDamage { get; set; } = -1;
 
         internal int LastThud { get; set; } = -1;
+
+        /// <summary>
+        /// The steps it has stood still (<see cref="Track"/>): neither its middle nor its turn has left where they were that many
+        /// steps ago by more than <see cref="SlingshotPhysicsGame.StillMove"/>.
+        /// </summary>
+        internal int StillSteps { get; private set; }
+
+        private JVector _stillAt;
+        private JQuaternion _stillTurn;
+
+        /// <summary>After each step of a shot: one more step still, or a new place to stand still from. Asleep is still.</summary>
+        internal void Track()
+        {
+            const float move = SlingshotPhysicsGame.StillMove * SlingshotPhysicsGame.StillMove;
+            if (!Body.IsActive || ((Body.Position - _stillAt).LengthSquared() <= move && TurnSquared(Body.Orientation, _stillTurn) <= move))
+            {
+                StillSteps++;
+                return;
+            }
+
+            Unsettle();
+        }
+
+        /// <summary>It counts as moving from here on, until it has stood still again.</summary>
+        internal void Unsettle()
+        {
+            StillSteps = 0;
+            _stillAt = Body.Position;
+            _stillTurn = Body.Orientation;
+        }
+
+        /// <summary>The angle between two turns, squared (small ones, which a dot product would lose in rounding).</summary>
+        private static float TurnSquared(JQuaternion a, JQuaternion b)
+        {
+            float dot = (a.X * b.X) + (a.Y * b.Y) + (a.Z * b.Z) + (a.W * b.W), s = dot < 0f ? -1f : 1f;
+            float x = a.X - (s * b.X), y = a.Y - (s * b.Y), z = a.Z - (s * b.Z), w = a.W - (s * b.W);
+            return 4f * ((x * x) + (y * y) + (z * z) + (w * w));
+        }
 
         private JVector Middle => Body.Position - JVector.Transform(Com, Body.Orientation);
     }
@@ -224,11 +266,10 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// with its middle under the table's top (on its way over an edge). The stage is clear when nothing at all is left on the
     /// table.</description></item>
     /// <item><description>The world steps only during a shot, in fixed steps of <see cref="Step"/> seconds, single-threaded, in
-    /// Jitter2's deterministic mode; the rules count whole steps. A shot ends when everything has been calm for
-    /// <see cref="CalmSeconds"/>; past <see cref="CapSeconds"/> once nothing is faster than <see cref="FreezeSpeed"/>, at
-    /// <see cref="HardCapSeconds"/> whatever still rolls; but never while something drops or is still on its way over an edge
-    /// (its centre of mass past it, moving), until <see cref="FallCapSeconds"/>, which takes what is still on its way off as
-    /// fallen. Then every body stops and sleeps, so waiting changes nothing, and nothing is left frozen in the air.</description></item>
+    /// Jitter2's deterministic mode; the rules count whole steps. A shot ends when everything has stood still for
+    /// <see cref="StillSeconds"/> (nothing has left its place, however slowly it goes), so what falls, topples or rolls
+    /// plays on to its end; <see cref="CapSeconds"/> and <see cref="LastSeconds"/> are the last resorts. Then every body stops
+    /// and sleeps, so waiting changes nothing, and nothing is left frozen in the air or half way over.</description></item>
     /// </list>
     /// Engine-free; the same build and the same shots give the same table, bit for bit. Dispose it (or let the finalizer) to
     /// free the physics world's memory.
@@ -286,21 +327,36 @@ namespace Bloomlings.Client.Meta.MiniGames
         private const float StrikePad = 0.05f;
 
         /// <summary>
-        /// The highest a push lands on what it strikes, as a share of its height over its foot: about a tall thing's centre of
-        /// percussion, where a push tips it over its back edge without kicking its foot out (a strike higher up lands here).
+        /// The highest a push lands on what it strikes, as a share of the height of its centre of percussion over its foot: a push
+        /// there would tip it without its foot sliding at all, one a good way under it tips it over its back edge and never swings
+        /// it off the table (a boot has it low, over its heavy foot; a post high). A strike higher up lands here.
         /// </summary>
-        public const float SweetSpot = 0.6f;
+        public const float SweetSpot = 0.7f;
 
         /// <summary>
-        /// A shot ends once everything has been calm (slower than <see cref="CalmSpeed"/>) this long and at least
-        /// <see cref="MinShotSeconds"/> passed after the strike; past <see cref="CapSeconds"/> once nothing is faster than
-        /// <see cref="FreezeSpeed"/>; at <see cref="HardCapSeconds"/> whatever still rolls on the table. Past the caps it plays on
-        /// while something drops (faster down than <see cref="FreezeSpeed"/>) or is still on its way over an edge, at most until
-        /// <see cref="FallCapSeconds"/> (a fall from the highest stage to the floor takes about a second).
+        /// A shot ends once everything has stood still for <see cref="StillSeconds"/> and at least <see cref="MinShotSeconds"/>
+        /// passed after the strike. Still is judged by the way a thing goes, never by its speed
+        /// (<see cref="PhysicsItem.StillSteps"/>): it has not left where it stood by more than <see cref="StillMove"/> (cells, or
+        /// radians) in that time. (A thing just past its balance starts to topple slower than any speed that would do for a pile
+        /// at rest, and used to be frozen leaning.)
         /// </summary>
-        public const float CalmSeconds = 0.5f, MinShotSeconds = 0.4f, CapSeconds = 4.5f, HardCapSeconds = 6f, FallCapSeconds = 8f;
+        public const float StillSeconds = 0.5f, MinShotSeconds = 0.5f, StillMove = 0.005f;
 
-        public const float CalmSpeed = 0.06f, FreezeSpeed = 0.8f;
+        /// <summary>
+        /// A shot this long after the strike ends as soon as nothing is faster than <see cref="CapSpeed"/> (a pile that still
+        /// creeps), and at <see cref="LastSeconds"/> whatever moves, which takes what is still on its way over an edge as fallen:
+        /// the last resorts. Rolling resistance and grip bring nearly every shot to rest long before.
+        /// </summary>
+        public const float CapSeconds = 7f, CapSpeed = 0.1f, LastSeconds = 11f;
+
+        /// <summary>Slower than this (cells a second, its rim's turn counted in) a thing is calm: a stage's settling, the tests.</summary>
+        public const float CalmSpeed = 0.06f;
+
+        /// <summary>
+        /// The world puts what touches each other to sleep together once all of it has been slower than this (cells and radians a
+        /// second) for a second. The engine's own bound is sixteen times as high: it would stop a slow topple half way over.
+        /// </summary>
+        public const float SleepSpeed = 0.02f;
 
         /// <summary>The time between two hits (or two thuds) on one item: one impact is one hit, however many steps its contact lasts.</summary>
         public const float HitCooldown = 0.15f;
@@ -313,7 +369,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// Every body's spin slows a little in the air too (a second); what stops a rolling thing is the ground's rolling
-        /// resistance (<see cref="PhysicsItemSpec.Rolling"/>), not this.
+        /// resistance (<see cref="PhysicsRolling"/>), not this.
         /// </summary>
         public const float AngularDamping = 0.35f;
 
@@ -331,12 +387,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         private readonly List<PhysicsThud> _thuds = new List<PhysicsThud>();
         private readonly List<PhysicsItem> _pending = new List<PhysicsItem>();
         private readonly Impacts _impacts;
+        private readonly PhysicsRolling _rolling;
         private World _world;
         private RigidBody? _target;
         private JVector _targetPoint;
         private bool _striking;
         private float _accumulator;
-        private int _calmSteps;
         private int _shotSteps;
         private bool _damage;
         private int _nextId;
@@ -351,6 +407,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             _stages = stages;
             _impacts = new Impacts(this);
+            _rolling = new PhysicsRolling(_items);
             _world = new World();
             Acorns = StartAcorns;
             Load(stage);
@@ -455,13 +512,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             _hits.Clear();
             _thuds.Clear();
             _accumulator = 0f;
-            _calmSteps = 0;
             _shotSteps = 0;
             StruckId = -1;
             foreach (PhysicsItem item in _items)
             {
                 item.LastDamage = -1;
                 item.LastThud = -1;
+                item.Unsettle();
             }
 
             // Nothing moves between shots, so the line finds now what the acorn strikes when it lands.
@@ -588,6 +645,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             _damage = false;
+            _world.AllowDeactivation = false;
             for (int i = 0; i < StepsOf(seconds); i++)
             {
                 _world.Step(Step, false);
@@ -616,10 +674,56 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             _damage = false;
+            _world.AllowDeactivation = false;
             for (int i = 0; i < StepsOf(seconds); i++)
             {
                 _world.Step(Step, false);
             }
+        }
+
+        /// <summary>The tests' drop: the first item from <paramref name="height"/> cells over where it stands; how far it comes back up after its first landing.</summary>
+        internal float Bounce(float height)
+        {
+            RigidBody body = _items[0].Body;
+            float rest = body.Position.Y, back = 0f;
+            body.SetActivationState(true);
+            body.Position += new JVector(0f, height, 0f);
+            body.Velocity = JVector.Zero;
+            _damage = false;
+            bool landed = false;
+            for (int i = 0; i < StepsOf(4f); i++)
+            {
+                _world.Step(Step, false);
+                landed |= body.Position.Y < rest + 0.03f;
+                back = landed ? Math.Max(back, body.Position.Y - rest) : 0f;
+            }
+
+            return back;
+        }
+
+        /// <summary>
+        /// The tests' tilt of the whole table: leaned slowly over to <paramref name="degrees"/> toward (<paramref name="x"/>,
+        /// <paramref name="z"/>) and held there, without damage. What stands well inside what carries it stays; what barely holds
+        /// falls. The table is no longer the game's after it.
+        /// </summary>
+        internal void Lean(float degrees, float x, float z)
+        {
+            _damage = false;
+            _world.AllowDeactivation = false;
+            foreach (PhysicsItem item in _items)
+            {
+                item.Body.SetActivationState(true);
+            }
+
+            for (int i = 1; i <= 180; i++)
+            {
+                double lean = degrees * Math.PI / 180.0 * Math.Min(1.0, i / 90.0);
+                float along = Gravity * (float)Math.Sin(lean);
+                _world.Gravity = new JVector(along * x, -Gravity * (float)Math.Cos(lean), along * z);
+                _world.Step(Step, false);
+            }
+
+            _world.Gravity = new JVector(0f, -Gravity, 0f);
         }
 
         /// <summary>Whether everything stands still: every item slower than <see cref="CalmSpeed"/> (or asleep).</summary>
@@ -696,6 +800,9 @@ namespace Bloomlings.Client.Meta.MiniGames
             return v.LengthSquared() > speed * speed || w.LengthSquared() * reach * reach > speed * speed;
         }
 
+        /// <summary>The steps of a shot that ran into <see cref="CapSeconds"/> (the tests).</summary>
+        internal static int CapSteps => StepsOf(FlightSeconds) + StepsOf(CapSeconds);
+
         /// <summary>A length of time in whole fixed steps: the rules time a shot by its steps, so the float clock's size never matters.</summary>
         private static int StepsOf(float seconds) => (int)Math.Round(seconds / Step);
 
@@ -761,8 +868,6 @@ namespace Bloomlings.Client.Meta.MiniGames
                 _hits.Add(HitOf(struck, speed, PhysicsBreakCause.Acorn));
             }
 
-            // Pushed no higher than its sweet spot over its foot: struck above it, a tall thing would kick its foot out towards
-            // the viewer and hop; at it, it tips cleanly over its back edge (the owner's word of 2026-12-14: "it jumps").
             JVector low = new JVector(float.MaxValue), high = new JVector(float.MinValue);
             foreach (RigidBodyShape shape in body.Shapes)
             {
@@ -770,13 +875,19 @@ namespace Bloomlings.Client.Meta.MiniGames
                 high = JVector.Max(high, shape.WorldBoundingBox.Max);
             }
 
-            float foot = low.Y, top = high.Y;
+            JVector way = _targetPoint - new JVector(PouchX, PouchY, PouchZ);
+
+            // Pushed no higher than its sweet spot: struck above it, a thing would kick its foot out towards the viewer and hop; at
+            // it, it tips cleanly over its back edge (the owner's word of 2026-12-14: "it jumps"). Its centre of percussion over
+            // its foot is h + I/(m·h): h its middle's height, I its inertia about the level axis across the push.
+            JVector across = JVector.Normalize(new JVector(way.Z, 0f, -way.X));
+            float h = Math.Max(0.01f, body.Position.Y - low.Y), turn = 1f / JVector.Dot(across, JVector.Transform(across, body.Data.InverseInertiaWorld));
+            float sweet = low.Y + (SweetSpot * (h + (turn / (body.Mass * h))));
 
             // The point on its solid (ItemAt found it there), held to its box all the same: the push's arm is never longer than the thing.
             JVector pad = new JVector(StrikePad);
             JVector at = JVector.Max(low - pad, JVector.Min(high + pad, _targetPoint));
-            at = new JVector(at.X, Math.Min(at.Y, foot + (SweetSpot * (top - foot))), at.Z);
-            JVector way = _targetPoint - new JVector(PouchX, PouchY, PouchZ);
+            at = new JVector(at.X, Math.Min(at.Y, sweet), at.Z);
             way = JVector.Normalize(new JVector(way.X, way.Y * Lift, way.Z));
             body.ApplyImpulse(way * (speed * body.Mass), at, true);
         }
@@ -808,15 +919,16 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             ApplyPending();
-            // Counted in whole steps from the strike (see StepsOf). The caps never freeze something on its way off the table or
-            // down to it: past them the shot plays on while anything falls or hangs off, up to the fall's cap.
+            // Counted in whole steps from the strike (see StepsOf).
             int shot = _shotSteps - StepsOf(FlightSeconds);
-            _calmSteps = Calm() ? _calmSteps + 1 : 0;
-            bool end = (shot >= StepsOf(MinShotSeconds) && _calmSteps >= StepsOf(CalmSeconds))
-                || (shot >= StepsOf(CapSeconds) && !AnyFaster(FreezeSpeed) && !AnyFalling())
-                || (shot >= StepsOf(HardCapSeconds) && !AnyFalling())
-                || shot >= StepsOf(FallCapSeconds);
-            if (end)
+            bool still = true;
+            foreach (PhysicsItem item in _items)
+            {
+                item.Track();
+                still &= item.StillSteps >= StepsOf(StillSeconds);
+            }
+
+            if ((still && shot >= StepsOf(MinShotSeconds)) || (shot >= StepsOf(CapSeconds) && !AnyFaster(CapSpeed)) || shot >= StepsOf(LastSeconds))
             {
                 EndShot();
             }
@@ -842,23 +954,6 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Whether something is still on its way down: dropping faster than <see cref="FreezeSpeed"/>, or going over an edge
-        /// (<see cref="GoingOff"/>). What rests (asleep, or still) is held up, even past an edge on something that overhangs it.
-        /// </summary>
-        private bool AnyFalling()
-        {
-            foreach (PhysicsItem item in _items)
-            {
-                if ((item.Body.IsActive && item.Body.Velocity.Y < -FreezeSpeed) || GoingOff(item))
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
         /// Whether an item is on its way off the table: its centre of mass past an edge (beyond either end, past the front or the
         /// back, or under the top's plane), where the table no longer holds it up, and still moving.
         /// </summary>
@@ -866,13 +961,13 @@ namespace Bloomlings.Client.Meta.MiniGames
         {
             JVector c = item.Body.Position;
             bool off = c.X < 0f || c.X > PhysicsView.TableWidth || Math.Abs(c.Z) > PhysicsView.TableDepth / 2f || c.Y < 0f;
-            return off && Faster(item, CalmSpeed);
+            return off && item.Body.IsActive && item.StillSteps < StepsOf(StillSeconds);
         }
 
         private void EndShot()
         {
             // What the end caught on its way off the table (its middle under the table's top, or still going over an edge at the
-            // fall's cap) has fallen: the floor takes it, so nothing is left hanging off the table.
+            // cap) has fallen: the floor takes it, so nothing is left hanging off the table.
             foreach (PhysicsItem item in _items)
             {
                 if (item.Hp > 0 && (item.Y < 0f || GoingOff(item)))
@@ -886,7 +981,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             ApplyPending();
             Freeze();
             Busy = false;
-            _calmSteps = 0;
             _damage = false;
             StageCleared = _items.Count == 0;
         }
@@ -1053,7 +1147,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             // Things resting on each other may sink this little into each other (cells), so five storeys do not settle by a hair each.
             _world.ContactSettings.AllowedPenetration = 0.004f;
-            _world.PostSubStep += _ => PhysicsBodies.Roll(_items);
+            _rolling.Join(_world);
             RigidBody table = _world.CreateRigidBody();
             table.AddShape(new BoxShape(PhysicsView.TableWidth, PhysicsView.TableThickness, PhysicsView.TableDepth));
             table.Position = new JVector(PhysicsView.TableWidth / 2f, -PhysicsView.TableThickness / 2f, 0f);
@@ -1095,6 +1189,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             IReadOnlyList<PhysicsPart> parts = PhysicsVolumes.Parts(place.Kind, place.Span);
             RigidBody body = PhysicsBodies.Create(_world, spec, place, parts, out JVector com);
             body.Damping = (PerStep(LinearDamping), PerStep(AngularDamping));
+            body.DeactivationVelocity = (SleepSpeed, SleepSpeed);
             var item = new PhysicsItem(_nextId++, spec, place, parts, body, com);
             body.Tag = item;
             return item;

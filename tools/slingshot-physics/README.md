@@ -19,7 +19,7 @@ dotnet run -c Release --project tools/slingshot-physics -- --perf    # milliseco
 Columns: `items` everything but the mossy stone + the mossy stone (slabs, posts, the boulder; the goal is an empty table:
 every item counts); `settle` how far the items moved (cells, plus their turn in radians) while the stage settled before the
 first shot (the test holds it under 0.07, the stages keep under 0.03;
-`BROKE` means something fell off); `simple` the acorns the simple bot (strikes what holds the most up, high on its face)
+`BROKE` means something fell off, a `LIFTED` line under the stage a piece caught on the edge of its neighbour); `simple` the acorns the simple bot (strikes what holds the most up, high on its face)
 took, `greedy` the greedy bot (points on every item tried on a replay, the strike that clears the most), `!` not cleared;
 `casual` a new player's bot (any item it sees, struck with a shaky aim): mean, 90th percentile and most over the seeds
 (the test's four seeds are `--casual 4`); `broken/shot` items gone a shot, `>=3` the share of shots taking three or more,
@@ -58,5 +58,15 @@ Packs (the owner's word of 2026-12-21: "stacked in packs, in several levels, lay
 `Courses`, `Shelf`, `Lying` with `Stops`, and `Pile` give their pieces from the bottom up; `PhysicsVolumes` lists the storeys
 (whole courses of 0.32, so different things of one storey carry one level shelf) and how many rows of each kind the 2.2 deep
 table takes. `Place` sets every piece down touching exactly what its solids meet, so a cup's handle that overlaps its
-neighbour by a hair lifts the cup onto it: use the helpers' pitches. A pack three by two by three of any kind strays under
-0.01 cells in four seconds, a stall of five storeys about 0.015 (`EveryKindsPack_StandsRockStill_AndSurvivesAKnockOnTheTable`).
+neighbour by a hair lifts the cup onto it: use the helpers' pitches. `PhysicsItems.Lifted` finds such pieces (held up by
+something they overlap by less than 0.1 cells); the tool prints them and the tests refuse a stage or a pack with one. Bottles,
+boots and round-topped things go on top only (`PhysicsVolumes.Carries`; `Block` and `Steps` throw on a second layer). A pack
+settles by at most about 0.01 cells and then does not move at all, however long the world runs, and stands on a table knocked
+at 0.3 cells a second or tilted by 5 degrees (`EveryKindsPack_StandsRockStill_AndSurvivesAKnockOnTheTable`; every stage is held
+to the tilt too).
+
+What keeps it still (2026-12-21): the rolling resistance (`PhysicsRolling`) is given again before each substep, as the engine
+does with its contacts; braking the spin only afterwards let gravity turn every round thing a hair each substep, and piles
+crept for ever. A shot ends when nothing has left its place by 0.005 cells in half a second, not when everything is slow: at
+packed tables 35 of 1440 seeded shots used to leave something leaning that fell at the next one, now 4, and the median shot
+lasts about a second after the strike.
