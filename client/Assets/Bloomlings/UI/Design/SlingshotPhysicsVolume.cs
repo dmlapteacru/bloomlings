@@ -446,7 +446,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The same command moved in its list (a cached solid's replayed at another place in the order).</summary>
         internal VolumeCommand Moved(int node, int pointShift, int indexShift) =>
-            new VolumeCommand(Op, Role, Face, node, Item, Part, First + pointShift, Count, Width, Radius, Color, Texture, IndexFirst + indexShift, IndexCount, VertexAlpha, Tinted);
+            new VolumeCommand(Op, Role, Face, node, Item, Part, First + pointShift, Count, Width, Radius, Color, Texture, IndexCount > 0 ? IndexFirst + indexShift : IndexFirst, IndexCount, VertexAlpha, Tinted);
     }
 
     /// <summary>The renderer's output, reused frame to frame: the commands in drawing order (far to near) over one point buffer.</summary>
@@ -631,6 +631,8 @@ namespace Bloomlings.Client.UI.Design
             Room(PointCount + 1);
             _points[PointCount * 2] = u;
             _points[(PointCount * 2) + 1] = v;
+            _texels[PointCount * 2] = 0f;
+            _texels[(PointCount * 2) + 1] = 0f;
             _alphas[PointCount] = 255;
             return PointCount++;
         }
