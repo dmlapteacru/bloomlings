@@ -1280,6 +1280,20 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void WhatGoesOverTheBack_LandsBehindTheTable_AndNeverVanishesInTheAir()
+        {
+            // The review of 2026-12-22: a thing was gone five cells into the scene, wherever it was then: the brick house's birdhouse,
+            // struck off its gable, vanished in the air over the meadow, and its dust came up over the tablecloth.
+            using var house = new SlingshotPhysicsGame(PhysicsItems.Stages, 3);
+            PhysicsItem birdhouse = house.Items.Single(i => i.Kind == PhysicsItemKind.Birdhouse);
+            Shoot(house, On(house, birdhouse));
+            PhysicsHit fall = house.Hits.Single(h => h.Id == birdhouse.Id && h.Broke);
+            Assert.That(fall.Z, Is.GreaterThan(PhysicsView.Back), "off the back");
+            Assert.That(fall.Y, Is.LessThan(PhysicsView.FloorY + 1f), "on the ground, at z = " + fall.Z);
+            Assert.That(SlingshotPhysicsLook.BehindTable(fall.X, PhysicsView.FloorY, fall.Z), Is.True, "out of sight behind the table");
+        }
+
+        [Test]
         public void WhatStoodOnTheLastThingToBreak_FallsBeforeTheShotEnds()
         {
             // The review of 2026-12-22: what a break left without a foot had stood still for half a second, so when the shot's very
@@ -1419,15 +1433,15 @@ namespace Bloomlings.Client.Tests
 
         /// <summary>
         /// The balance of the packed tables (tools/slingshot-physics/README.md, 2026-12-22): the fewest acorns any bot may clear a
-        /// table in; the acorns a new player takes on each (the casual bot's means over two hundred seeds) and how far a dozen
-        /// seeds may be off them (physics is chaotic: any change to a table, a shot or the engine moves them by a few tenths); the
+        /// table in; the acorns a new player takes on each (the casual bot's means over four hundred seeds) and how far a dozen
+        /// seeds may be off them (one table's runs stray by 2 to 3 acorns, a dozen's mean by up to 0.8, one in twenty by twice that; physics is chaotic: any change to a table, a shot or the engine moves them by a few tenths); the
         /// most acorns the casual bot may ever take for a table, and the simple one, which is no good at kegs.
         /// </summary>
         private const int FewestShots = 4, MostCasual = 24, MostSimple = 20;
 
-        private static readonly double[] CasualAcorns = { 6.9, 8.9, 10.6, 12.1, 12.7, 13.6 };
+        private static readonly double[] CasualAcorns = { 6.9, 8.9, 10.7, 11.9, 12.5, 14.1 };
 
-        private const double CasualSway = 1.4;
+        private const double CasualSway = 1.8;
 
         /// <summary>The acorns a run through every table is given in these tests: the casual bot's 65 and a quarter to spare.</summary>
         private const int RunAcorns = 82;

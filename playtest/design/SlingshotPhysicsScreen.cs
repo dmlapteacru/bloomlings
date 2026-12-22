@@ -967,9 +967,9 @@ namespace Bloomlings.Playtest.Design
                 float vu = hit.Vx, vv = -((hit.Vy * PitchCos) + (hit.Vz * PitchSin));
                 if (hit.Cause == PhysicsBreakCause.Fall)
                 {
-                    if (SlingshotPhysicsLook.BehindTable(hit.X, hit.Y, hit.Z))
+                    if (SlingshotPhysicsLook.BehindTable(hit.X, SlingshotPhysicsLook.FloorY, hit.Z))
                     {
-                        // Out of sight behind the table: a breath of dust over its back edge.
+                        // Out of sight behind the table, where the ground it lands on is: a breath of dust over its back edge.
                         (float bx, float by) = SlingshotPhysicsLook.Project(r, hit.X, 0f, PhysicsView.Back);
                         SlingshotPhysicsArt.Puff(p, bx, by, 0.35f, since, cell);
                         continue;

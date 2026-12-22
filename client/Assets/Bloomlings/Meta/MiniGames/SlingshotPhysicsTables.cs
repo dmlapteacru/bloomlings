@@ -81,12 +81,13 @@ namespace Bloomlings.Client.Meta.MiniGames
                 One(WateringCan, -0.03f, -0.15f), Pair(Vase, 0.32f, 0.5f)),
 
             // 6. The castle: a white wall of cups upside down, two rows three high and a lower one before them with an apple on each
-            // cup, between two towers of crates, each with a mossy post and a bottle on top and a vase at its foot; along the wall's
-            // top a walk of two boards with a mossy slab, the boulder and a pebble for the keep, between bottles for flags. The boards tie the wall's files
-            // together, so what goes takes its neighbours along.
+            // cup, between two towers of crates, each with a mossy post on top and a small jar before it (a bottle there hid the post:
+            // it looked like glass under moss) and a vase at its foot; along the wall's top a walk of two boards with a mossy slab, the
+            // boulder and a pebble for the keep, between bottles for flags. The boards tie the wall's files together, so what goes
+            // takes its neighbours along.
             Table(6,
                 Block(Crate, -1.78f, 0.58f, 1, 1, 2), Block(Crate, 1.78f, 0.58f, 1, 1, 2), Pair(Vase, 1.78f, -0.4f),
-                Pair(Post, 1.78f, 0.72f), Pair(Bottle, 1.78f, 0.17f),
+                Pair(Post, 1.78f, 0.77f), Pair(Jar, 1.78f, 0.195f, Small),
                 Block(Cup, 0f, 0.42f, 3, 2, 3, Inverted), Block(Cup, 0f, -0.54f, 3, 1, 2, Inverted), Block(Apple, -0.06f, -0.56f, 3, 1, gap: 0.18f),
                 Shelf(0f, 0.42f, 2.4f), One(Slab, 0f, 0.42f, span: 1.1f), One(Boulder, 0f, 0.42f), One(Stone, 0f, 0.42f, PhysicsVolumes.Pebble),
                 Block(Bottle, -0.85f, 0.42f, 1, 3), Block(Bottle, 0.85f, 0.42f, 1, 3)),

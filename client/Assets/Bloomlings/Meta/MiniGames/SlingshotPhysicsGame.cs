@@ -253,8 +253,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>
         /// The acorns the game starts with (the precomputed slingshot keeps its own <see cref="SlingshotGame.StartAcorns"/>): two,
         /// the owner's word of 2026-12-15 ("at the start we give 2 acorns; then the player gets them for passing levels", the
-        /// earning to come later). The six dense tables of 2026-12-14 take a new player (tools/slingshot-physics' casual bot,
-        /// forty seeds) about 62 acorns in all, 9 to 12 a table; until levels pay acorns the test button adds
+        /// earning to come later). The six packed tables of 2026-12-22 take a new player (tools/slingshot-physics' casual bot,
+        /// four hundred seeds) about 65 acorns in all, 7 to 14 a table; until levels pay acorns the test button adds
         /// <see cref="SlingshotGame.TestAcorns"/> more.
         /// </summary>
         public const int StartAcorns = 2;
@@ -274,8 +274,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>The solver: substeps a step, and its iterations and relaxation sweeps a substep (stacks stand rock still).</summary>
         public const int Substeps = 4, Iterations = 6, Relaxations = 2;
 
-        /// <summary>How far an item may fly off before it is gone (x past either end, z past either edge), cells.</summary>
-        public const float OffX = 4f, OffZ = 5f;
+        /// <summary>
+        /// How far the acorn may fly off before it is gone (x past either end, z past either edge), cells; and how far into the scene
+        /// a thing may: what goes over the back in a high arc comes down seven or eight cells behind the table, and has sunk out of
+        /// sight behind it by then. (At the acorn's 5 one fall in six vanished in the air over the meadow.)
+        /// </summary>
+        public const float OffX = 4f, OffZ = 5f, FarZ = 9f;
 
         /// <summary>The acorn's flight from the pouch into the scene, to the point it strikes.</summary>
         public const float FlightSeconds = 0.42f;
@@ -872,7 +876,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
 
                 float x = item.X, z = item.Z;
-                if (lowest <= PhysicsView.FloorY + FloorTouch || x < -OffX || x > PhysicsView.TableWidth + OffX || Math.Abs(z) > OffZ)
+                if (lowest <= PhysicsView.FloorY + FloorTouch || x < -OffX || x > PhysicsView.TableWidth + OffX || Math.Abs(z) > FarZ)
                 {
                     item.Hp = 0;
                     JVector v = item.Body.Velocity;
