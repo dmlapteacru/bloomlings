@@ -1785,16 +1785,20 @@ namespace Bloomlings.Client.Tests
             foreach (PhysicsItem item in game.Items)
             {
                 item.Body.SetActivationState(true);
-                item.Body.Velocity = new JVector(0f, 1f, item.Z < 0f ? -5f : 5f);
+                item.Body.Velocity = new JVector(0f, 1f, item.Z < 0f ? -4f : 5f);
             }
 
-            int most = 0, fell = 0;
+            int most = 0, all = 0;
             for (int i = 0; i < 900 && (game.Busy || game.GroundBusy); i++)
             {
                 game.Advance(SlingshotPhysicsGame.Step * 1.0001f);
-                most = Math.Max(most, game.Fallen.Count > fell ? 0 : game.Fallen.Count(item => item.Shown >= 1f));
-                fell = game.Fallen.Count;
+                most = Math.Max(most, game.Fallen.Count(item => item.Shown >= 1f && item.Lain > 0));
+                all = Math.Max(all, game.Fallen.Count);
+                PhysicsItem? gone = game.Fallen.FirstOrDefault(item => item.Lain < 0 && item.Shown < 1f && item.Z > -4f);
+                Assert.That(gone, Is.Null, "nothing goes on its way down: at " + gone?.Y + ", " + gone?.Z + ", " + gone?.Away + " steps");
             }
+
+            Assert.That(all, Is.GreaterThan(SlingshotPhysicsGame.GroundMost + 10), "too many at once");
 
             Assert.That(most, Is.InRange(10, SlingshotPhysicsGame.GroundMost + 2));
             Assert.That(game.Fallen, Is.Empty);
@@ -1838,6 +1842,36 @@ namespace Bloomlings.Client.Tests
             }
 
             Assert.That(game.StageCleared, Is.True);
+        }
+
+        [Test]
+        public void ALintelOverTheGap_IsHeldUp_WhateverTheClockSays_AndWhatTipsOverAnEdgeIsNot()
+        {
+            using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, 3);
+            PhysicsItem[] lintels = game.Items.Where(i => i.Kind == PhysicsItemKind.Beam && !game.Boards.Any(b => b.Over(i.X, i.Z))).ToArray();
+            Assert.That(lintels.Length, Is.EqualTo(2), "the bridge's two lie over neither table");
+            foreach (PhysicsItem lintel in lintels)
+            {
+                lintel.Body.SetActivationState(true);
+                lintel.Unsettle();
+            }
+
+            game.DropWhenWoken(0.1f);
+            foreach (PhysicsItem lintel in lintels)
+            {
+                lintel.Unsettle();
+                Assert.That(lintel.Moving, Is.True);
+                Assert.That(game.GoingOff(lintel), Is.False, "it lies on its two pillars: a shot that runs into its cap must not drop it through them");
+            }
+
+            // A crate whose weight is past the edge it hangs on.
+            using var edge = On(P(PhysicsItemKind.Crate, Mid));
+            PhysicsItem crate = edge.Items[0];
+            crate.Body.SetActivationState(true);
+            crate.Body.Position = new JVector(Mid, crate.Body.Position.Y, PhysicsView.Front - 0.02f);
+            edge.DropWhenWoken(0.05f);
+            crate.Unsettle();
+            Assert.That(edge.GoingOff(crate), Is.True);
         }
 
         [Test]
@@ -2146,6 +2180,13 @@ namespace Bloomlings.Client.Tests
             Assert.That(gap.ItemAt(u, v), Is.Null);
             Shoot(gap, (u, v));
             Assert.That(gap.StruckId, Is.GreaterThanOrEqualTo(0), "it touches one on its way");
+
+            // A hair beside a lone one: the acorn is a ball and strikes it, never stepping aside to miss.
+            using var beside = On(P(PhysicsItemKind.Crate, Mid));
+            (u, v, _) = PhysicsView.Project(Mid + (PhysicsVolumes.Size(PhysicsItemKind.Crate).Width / 2f) + 0.1f, 0.5f, 0f);
+            Assert.That(beside.ItemAt(u, v), Is.Null);
+            Shoot(beside, (u, v));
+            Assert.That(beside.StruckId, Is.EqualTo(beside.Hits[0].Id));
 
             using var empty = On(P(PhysicsItemKind.Crate, 1f));
             bool flew = false;

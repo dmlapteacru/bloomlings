@@ -230,7 +230,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// of the shot (<see cref="AcornWay"/>) through the point tapped; when something beside or before that point is in the ball's way, by as
         /// little beside it as lets it past (within its own radius); and when nothing does (the top of what stands behind something as
         /// tall), down along the viewer's line. What is seen only through a slit no ball gets through leaves it to what it meets on that line.
-        /// Null <paramref name="target"/>: a shot at nothing, which may brush something on its way.
+        /// Null <paramref name="target"/>: a shot at nothing, straight through the point, to the first thing it brushes on its way.
         /// </summary>
         private (JVector At, JVector Way) Approach(in JVector point, PhysicsItem? target)
         {
@@ -253,10 +253,15 @@ namespace Bloomlings.Client.Meta.MiniGames
                         JVector start = Clear(through, way) - (way * RunUp);
                         (PhysicsItem? met, float along, float next) = Met(start, way, RunUp + Beyond);
                         JVector at = start + (way * (met != null ? along + Kiss : RunUp));
-                        first ??= from == 1 || target == null ? (at, way) : ((JVector, JVector)?)null;
+                        first ??= from == 1 ? (at, way) : ((JVector, JVector)?)null;
+                        if (target == null)
+                        {
+                            return (at, way);
+                        }
+
                         if (met == target)
                         {
-                            if (target == null || next - along > Alone)
+                            if (next - along > Alone)
                             {
                                 return (at, way);
                             }
@@ -265,11 +270,6 @@ namespace Bloomlings.Client.Meta.MiniGames
                             close ??= (at, way);
                         }
                     }
-                }
-
-                if (target == null)
-                {
-                    break;
                 }
             }
 

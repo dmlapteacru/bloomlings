@@ -24,7 +24,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public const float GroundSeconds = 1f, GroundFade = 0.3f, GroundLast = 3.5f;
 
-        /// <summary>The most things on the ground at once: the longest there goes first, so a whole table down costs no more than a part of one.</summary>
+        /// <summary>The most things lying on the ground at once: the longest there goes first, so a whole table down costs no more than a part of one.</summary>
         public const int GroundMost = 24;
 
         /// <summary>The ground's grip and bounce: trodden grass, softer than the table's top.</summary>
@@ -41,6 +41,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// on top flies far over the meadow, and must not be gone in the air at a stroke.
         /// </summary>
         public const float GroundHaze = 4f;
+
+        /// <summary>
+        /// How fast a thing goes on into the scene behind the tables (cells a second), and how quickly (a second) what is faster comes down to
+        /// that. The page has no perspective, so how fast a thing goes away hardly shows; but the farther off it lands the higher it lies on
+        /// the page: level with the table, as if it floated there, and what the acorn sent off at fifteen was at the meadow's end before it had come
+        /// down, and faded in mid air. So it lands behind the table, under it on the page.
+        /// </summary>
+        public const float AwaySpeed = 2.5f, AwayEase = 8f;
 
         private readonly List<PhysicsItem> _fallen = new List<PhysicsItem>();
         private readonly List<PhysicsAcorn> _spent = new List<PhysicsAcorn>();
@@ -86,7 +94,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             _items.Remove(item);
             _fallen.Add(item);
             _hits.Add(HitOf(item, body.Velocity.Length(), PhysicsBreakCause.Fall));
-            Crowd();
         }
 
         private void DropAcorn(PhysicsAcorn acorn)
@@ -110,12 +117,22 @@ namespace Bloomlings.Client.Meta.MiniGames
             body.DeactivationVelocity = (SleepSpeed, SleepSpeed);
         }
 
-        /// <summary>Too many on the ground: those there longest start to go.</summary>
+        /// <summary>Too many on the ground: those that have lain there longest start to go. What is still in the air falls and lands first: nothing goes on its way down.</summary>
         private void Crowd()
         {
-            for (int i = 0; i < _fallen.Count - GroundMost; i++)
+            int over = -GroundMost;
+            foreach (PhysicsItem item in _fallen)
             {
-                _fallen[i].Lain = Math.Max(_fallen[i].Lain, StepsOf(GroundSeconds));
+                over += item.Lain >= 0 ? 1 : 0;
+            }
+
+            for (int i = 0; i < _fallen.Count && over > 0; i++)
+            {
+                if (_fallen[i].Lain >= 0)
+                {
+                    _fallen[i].Lain = Math.Max(_fallen[i].Lain, StepsOf(GroundSeconds));
+                    over--;
+                }
             }
         }
 
@@ -138,7 +155,18 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             _groundSteps++;
+            foreach (PhysicsItem item in _fallen)
+            {
+                Ease(item.Body);
+            }
+
+            foreach (PhysicsAcorn acorn in _spent)
+            {
+                Ease(acorn.Body);
+            }
+
             StepWorld(_ground, SlicesOf(_fallen, null));
+            Crowd();
             for (int i = _fallen.Count - 1; i >= 0; i--)
             {
                 PhysicsItem item = _fallen[i];
@@ -169,6 +197,16 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
 
                 acorn.Shown = shown;
+            }
+        }
+
+        /// <summary>One step's share of <see cref="AwayEase"/>, for what is past the tables' back.</summary>
+        private void Ease(RigidBody? body)
+        {
+            if (body != null && body.Velocity.Z > AwaySpeed && body.Position.Z > _back)
+            {
+                JVector v = body.Velocity;
+                body.Velocity = new JVector(v.X, v.Y, v.Z - ((v.Z - AwaySpeed) * PerStep(AwayEase, Step)));
             }
         }
 

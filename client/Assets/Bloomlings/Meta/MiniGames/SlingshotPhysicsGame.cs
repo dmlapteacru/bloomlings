@@ -304,7 +304,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         public const float Reach = 0.05f;
 
-        /// <summary>How far into the scene (z) an acorn that flies past everything has faded from the page (the page's; the game lets anything go on to <see cref="GroundReach"/>).</summary>
+        /// <summary>How far into the scene (z) an acorn that flies past everything has faded behind the owner's table pictures (the page's; the tables as objects need it no more, and the game lets anything go on to <see cref="GroundReach"/>).</summary>
         public const float OffZ = 9f;
 
         /// <summary>The acorn's flight from the pouch into the scene, to the point it strikes.</summary>
@@ -998,10 +998,10 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>
-        /// Whether an item is on its way off its table: its centre of mass past the edges of every one, where nothing holds it up, and
-        /// still moving.
+        /// Whether an item is on its way off its table: its centre of mass past the edges of every one, nothing under it on both sides that
+        /// holds it up (a lintel from one table to the other lies over neither), and still moving.
         /// </summary>
-        private bool GoingOff(PhysicsItem item)
+        internal bool GoingOff(PhysicsItem item)
         {
             JVector c = item.Body.Position;
             foreach (PhysicsBoard board in Boards)
@@ -1012,7 +1012,42 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            return item.Body.IsActive && item.StillSteps < StepsOf(StillSeconds);
+            return item.Body.IsActive && item.StillSteps < StepsOf(StillSeconds) && !Borne(item.Body);
+        }
+
+        /// <summary>Whether a body lies on what is under it: the places that press up against it stand all round its centre of mass, so it cannot tip.</summary>
+        private static bool Borne(RigidBody body)
+        {
+            var ways = new List<double>();
+            foreach (Arbiter arbiter in body.Contacts)
+            {
+                ref ContactData data = ref arbiter.Handle.Data;
+                bool first = arbiter.Body1 == body;
+
+                // The normal goes from the first body into the second: up into this one, what is under it carries.
+                if ((first ? -data.Normal.Y : data.Normal.Y) < 0.5f)
+                {
+                    continue;
+                }
+
+                for (int k = 0; k < 4; k++)
+                {
+                    if ((data.UsageMask & (1u << k)) != 0)
+                    {
+                        JVector at = arbiter.Body1.Position + (k == 0 ? data.Contact0 : k == 1 ? data.Contact1 : k == 2 ? data.Contact2 : data.Contact3).RelativePosition1 - body.Position;
+                        ways.Add(Math.Atan2(at.Z, at.X));
+                    }
+                }
+            }
+
+            ways.Sort();
+            double widest = ways.Count == 0 ? 2.0 * Math.PI : ways[0] + (2.0 * Math.PI) - ways[ways.Count - 1];
+            for (int i = 1; i < ways.Count; i++)
+            {
+                widest = Math.Max(widest, ways[i] - ways[i - 1]);
+            }
+
+            return widest < Math.PI;
         }
 
         /// <summary>

@@ -218,7 +218,9 @@ drafts none struck another thing first, of 180 taps all over the trial packs fiv
 **The ground** (`SlingshotPhysicsGround.cs`): what sinks under the lowest table's top (its centre of mass) leaves the tables' world for one of its own, with
 the ground, the tables' tops, legs and feet, and what fell before. It no longer counts. What can break breaks there at its first knock over 2.4 cells a second (a fall lands
 at about six), the rest lies a second from its first touch and fades in 0.3 s; 3.5 s after leaving the table everything goes, and
-over 24 things the longest there go first. Two worlds, so that nothing under the table can touch what stands on it: a player who shoots while things
+over 24 things those that have lain there longest go first (what is still in the air lands first). Behind the tables the ground's world eases what goes away faster than 2.5
+cells a second down to that (`AwaySpeed`): nobody sees it without perspective, and what flew at 15 used to fade in mid air or lie so far off that it seemed to
+float level with the table (of 1700 things the farthest tenth lay beyond 6.1 cells, three in a hundred beyond 13; now 4.4 and 5.8). Two worlds, so that nothing under the table can touch what stands on it: a player who shoots while things
 still roll and one who waits get the same table, bit for bit. Between shots only the ground's world steps.
 
 **Still.** The rolling resistance (`PhysicsRolling`) is given again before each substep, as the engine
