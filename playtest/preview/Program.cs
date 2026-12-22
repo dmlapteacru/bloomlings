@@ -58,7 +58,7 @@ bool globeMotion = false;
 bool barsMotion = false;
 bool gardenMotion = false;
 bool balloonMotion = false;
-bool twigMotion = false, slingshotMotion = false, slingshotDrafts = false;
+bool twigMotion = false, slingshotMotion = false, slingshotQuick = false, slingshotDrafts = false;
 bool teamMotion = false;
 bool profileMotion = false;
 bool rewardMotion = false;
@@ -154,7 +154,12 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-play" && i + 3 < args.Length)
     {
-        // --slingshot-play <table> <seed> <out dir> [shots] [shape]: the casual bot's run on a table (1-6, draft-1 …, fair-1 …), a sheet of sixteen moments for each shot (SlingshotPlayFilm)
+        // --slingshot-play <table> <seed> <out dir> [shots] [shape] [quick]: the casual bot's run on a table (1-6, draft-1 …, fair-1 …), a sheet of sixteen moments for each shot, or with "quick" a tap about every second and ten moments of each second (SlingshotPlayFilm)
+        if (args.Contains("quick"))
+        {
+            return SlingshotPlayFilm.Quick(args[i + 1], int.Parse(args[i + 2], System.Globalization.CultureInfo.InvariantCulture), args[i + 3], i + 4 < args.Length && int.TryParse(args[i + 4], out int taps) ? taps : 6, i + 5 < args.Length && args[i + 5] != "quick" ? args[i + 5] : "19.5x9");
+        }
+
         return SlingshotPlayFilm.Run(args[i + 1], int.Parse(args[i + 2], System.Globalization.CultureInfo.InvariantCulture), args[i + 3], i + 4 < args.Length ? int.Parse(args[i + 4], System.Globalization.CultureInfo.InvariantCulture) : 60, i + 5 < args.Length ? args[i + 5] : "19.5x9");
     }
     else if (args[i] == "--slingshot-tables" && i + 1 < args.Length)
@@ -375,7 +380,10 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-motion")
     {
+        // --slingshot-motion [quick]: two shots at each of Slingshot+'s tables on video, or a player in a hurry at three of them (MiniGameBarsMotion)
         slingshotMotion = true;
+        slingshotQuick = i + 1 < args.Length && args[i + 1] == "quick";
+        i += slingshotQuick ? 1 : 0;
     }
     else if (args[i] == "--slingshot-drafts")
     {
@@ -609,7 +617,7 @@ if (slingshotDrafts)
 
 if (slingshotMotion)
 {
-    Fixtures.SlingshotMotion(content, Path.Combine(outDir, "slingshot-motion"));
+    Fixtures.SlingshotMotion(content, Path.Combine(outDir, slingshotQuick ? "slingshot-quick" : "slingshot-motion"), slingshotQuick);
     return 0;
 }
 

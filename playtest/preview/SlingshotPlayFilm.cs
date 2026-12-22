@@ -78,5 +78,68 @@ namespace Bloomlings.Playtest.Preview
 
             return 0;
         }
+
+        /// <summary>
+        /// A player in a hurry on film (<c>quick</c> after the rest): a tap about every second at a thing seen, one in three of them too early, and ten
+        /// moments of each second as the page draws them, a row a second, with the rings, Twig and the sack: how shots over each other look.
+        /// </summary>
+        public static int Quick(string table, int seed, string folder, int taps, string shape)
+        {
+            const int Columns = 10, Rows = 4, Wide = 270;
+            Directory.CreateDirectory(folder);
+            int dash = table.IndexOf('-');
+            string[] sides = shape.Split('x');
+            int tall = (int)(1080 * float.Parse(sides[0], CultureInfo.InvariantCulture) / float.Parse(sides[1], CultureInfo.InvariantCulture));
+            using var p = new SkiaPainter(1080, tall, new Insets(tall > 2000 ? 110 : 60, tall > 2000 ? 63 : 0));
+            SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+            VolumeViewport view = SlingshotPhysicsLook.View(r);
+            var session = new SlingshotPhysicsSession();
+            session.Show(int.Parse(table.AsSpan(dash + 1), provider: CultureInfo.InvariantCulture) - 1, SlingshotReview.Named(dash > 0 ? table.Substring(0, dash) : string.Empty));
+            SlingshotPhysicsGame game = session.Game;
+            game.AddAcorns(taps);
+            var random = new Random(seed);
+            float now = 0f, next = 0.1f;
+            session.Update(now);
+            int top = Math.Max(0, (int)view.Y(5.2f)), high = (tall - top) * Wide / 1080, line = high + 22;
+            using var ink = new SKPaint { Color = SKColors.Black, IsAntialias = true };
+            using var font = new SKFont(SKTypeface.Default, 15f);
+            for (int sheetAt = 1; (taps > 0 || game.Busy || session.WindUp.Playing(now)) && sheetAt <= 20; sheetAt++)
+            {
+                using SKSurface sheet = SKSurface.Create(new SKImageInfo((Wide * Columns) + 8, (line * Rows) + 8));
+                sheet.Canvas.Clear(SKColors.White);
+                for (int k = 0; k < Columns * Rows; k++)
+                {
+                    string did = string.Empty;
+                    for (int f = 0; f < 6; f++)
+                    {
+                        session.Update(now += 1f / 60f);
+                        if (taps > 0 && now >= next && game.Items.Count > 0)
+                        {
+                            taps--;
+                            (float u, float v) = SlingshotPhysicsBot.Casual(game, random);
+                            bool early = session.WindUp.Playing(now), taken = session.Taps.Tap(game, u, v, now, out _);
+                            did = $" tap{(taken ? early ? ", next" : string.Empty : " lost")} at {game.ItemAt(u, v)?.Item.Kind.ToString() ?? "nothing"}";
+                            next = now + (random.Next(3) == 0 ? 0.65f : 1.05f);
+                        }
+                    }
+
+                    p.BeginFrame();
+                    SlingshotPhysicsScreen.Moment(p, r, session);
+                    SlingshotPhysicsScreen.AtTheBottom(p, r, session, now);
+                    using SKImage image = p.Snapshot();
+                    int x = 4 + (k % Columns * Wide), y = 4 + (k / Columns * line);
+                    sheet.Canvas.DrawImage(image, new SKRect(0, top, 1080, tall), new SKRect(x, y, x + Wide - 3, y + high), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                    sheet.Canvas.DrawText($"{now:0.0} s, {game.Items.Count} left{(game.Busy ? string.Empty : ", still")}{did}", x + 4, y + high + 16, font, ink);
+                }
+
+                string file = Path.Combine(folder, $"{table}-{seed}-quick-{sheetAt:00}.png");
+                using SKImage film = sheet.Snapshot();
+                using SKData data = film.Encode(SKEncodedImageFormat.Png, 90);
+                File.WriteAllBytes(file, data.ToArray());
+                Console.WriteLine($"{file}: to {now:0.0} s, {game.Items.Count} left, {game.Shots.Count} shots over each other, combo {game.Combo.Count}");
+            }
+
+            return 0;
+        }
     }
 }

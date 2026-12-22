@@ -50,6 +50,33 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
     }
 
+    /// <summary>How a table went for a player in a hurry (<see cref="SlingshotPhysicsBot.PlayQuick"/>).</summary>
+    public sealed class PhysicsQuickRun
+    {
+        public bool Cleared { get; internal set; }
+
+        /// <summary>The acorns shot, those of them that struck nothing, and the taps no acorn went for (nothing was left there).</summary>
+        public int Shots { get; internal set; }
+
+        public int Misses { get; internal set; }
+
+        public int Kept { get; internal set; }
+
+        /// <summary>The acorns that came back, still in the air as the table was emptied (not among <see cref="Shots"/>).</summary>
+        public int Forgiven { get; internal set; }
+
+        /// <summary>The whole table in fixed steps, waits and all, from the first tap to the table empty and still.</summary>
+        public int Steps { get; internal set; }
+
+        /// <summary>The longest time after a strike with no shot after it that the tables were still busy (seconds).</summary>
+        public float LongestSettle { get; internal set; }
+
+        /// <summary>The most acorns about at once, in the air and on the tables, and the longest combo.</summary>
+        public int MostAcorns { get; internal set; }
+
+        public int BestCombo { get; internal set; }
+    }
+
     /// <summary>
     /// The physics slingshot's bots, for its balance (product/plans/minigames-and-hero-rewards-2026-12-13.md §4.4–4.6), all
     /// aiming at points of the view plane (<see cref="PhysicsView"/>) as a player's finger does: a simple one that strikes the
@@ -136,16 +163,24 @@ namespace Bloomlings.Client.Meta.MiniGames
             return false;
         }
 
-        /// <summary>The casual bot: any item it sees, struck a little off its middle (the shake may miss it).</summary>
-        public static (float U, float V) Casual(SlingshotPhysicsGame game, Random random)
+        /// <summary>
+        /// The casual bot: any item it sees, struck a little off its middle (the shake may miss it); with <paramref name="standing"/> one that
+        /// stands, as long as any it sees does (a player in a hurry rarely goes for what is on its way down).
+        /// </summary>
+        public static (float U, float V) Casual(SlingshotPhysicsGame game, Random random, bool standing = false)
         {
             var seen = new List<(PhysicsItem Item, float U, float V)>();
             foreach (PhysicsItem item in game.Items)
             {
-                if (Visible(game, item, 0f, 0f) is { } aim)
+                if ((!standing || (item.Vx * item.Vx) + (item.Vy * item.Vy) + (item.Vz * item.Vz) < 0.25f) && Visible(game, item, 0f, 0f) is { } aim)
                 {
                     seen.Add((item, aim.U, aim.V));
                 }
+            }
+
+            if (seen.Count == 0 && standing)
+            {
+                return Casual(game, random);
             }
 
             if (seen.Count == 0)
@@ -382,6 +417,67 @@ namespace Bloomlings.Client.Meta.MiniGames
                 run.Steps.Add(game.Steps - steps);
             }
 
+            run.Cleared = game.StageCleared;
+            return run;
+        }
+
+        /// <summary>
+        /// Plays <paramref name="stage"/> as a player in a hurry does: a tap every second or so whatever still falls (the time to the next one
+        /// from <paramref name="every"/>, never sooner than <paramref name="reload"/>), the acorn leaving <paramref name="windUp"/> after it as on the page: at the thing
+        /// tapped where it is by then, or not at all when nothing is left there (<see cref="SlingshotPhysicsGame.Renew"/>).
+        /// <paramref name="step"/> is told after every step (null: nobody).
+        /// </summary>
+        public static PhysicsQuickRun PlayQuick(IReadOnlyList<PhysicsStage> stages, int stage, Func<SlingshotPhysicsGame, (float U, float V)> pick, Func<float> every, float windUp = 0.32f, float reload = 0.9f, float reach = 0.3f, int maxShots = 60, Action<SlingshotPhysicsGame>? step = null)
+        {
+            using var game = new SlingshotPhysicsGame(stages, stage);
+            var run = new PhysicsQuickRun();
+            float tapAt = 0f;
+            PhysicsAim? aim = null;
+            int start = game.Acorns, given = 0;
+            while (!game.StageCleared && (run.Shots < maxShots || game.Busy))
+            {
+                float now = run.Steps * SlingshotPhysicsGame.Step;
+                if (aim is { } taken && now >= tapAt + windUp)
+                {
+                    game.AddAcorns(1);
+                    given++;
+                    if (game.Items.Count > 0 && game.Renew(taken, SlingshotPhysicsGame.FlightSeconds, reach) is { } still && game.FireAt(still))
+                    {
+                        run.Shots++;
+                    }
+                    else
+                    {
+                        run.Kept++;
+                    }
+
+                    aim = null;
+                    tapAt += Math.Max(reload, every());
+                }
+                else if (aim == null && now >= tapAt && game.Items.Count > 0 && run.Shots < maxShots)
+                {
+                    (float u, float v) = pick(game);
+                    aim = game.Aim(u, v);
+                }
+
+                game.Advance(SlingshotPhysicsGame.Step);
+                run.Steps++;
+                run.MostAcorns = Math.Max(run.MostAcorns, game.Acting.Count + (game.Flying ? 1 : 0));
+                run.BestCombo = Math.Max(run.BestCombo, game.Combo.Count);
+                if (game.Busy && game.Strike is { Struck: true } strike)
+                {
+                    run.LongestSettle = Math.Max(run.LongestSettle, game.Time - strike.StrikeAt);
+                    if (Math.Abs(game.Time - strike.StrikeAt - 0.5f) < SlingshotPhysicsGame.Step / 2f)
+                    {
+                        run.Misses += game.StruckId < 0 ? 1 : 0;
+                    }
+                }
+
+                step?.Invoke(game);
+            }
+
+            // What was in the air as the table was emptied came back.
+            run.Forgiven = run.Shots - (start + given - game.Acorns);
+            run.Shots -= run.Forgiven;
             run.Cleared = game.StageCleared;
             return run;
         }

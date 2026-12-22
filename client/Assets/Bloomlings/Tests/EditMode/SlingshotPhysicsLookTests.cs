@@ -180,18 +180,20 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void ATap_WindsUpAShot_DueAtTheRelease_AndTapsMeanwhileDoNothing()
+        public void ATap_WindsUpAShot_DueAtTheRelease_AndTheNextOneWaitsForTwig()
         {
             var windUp = new SlingshotWindUp();
             Assert.That(windUp.ReleaseSeconds, Is.EqualTo(SlingshotPhysicsLook.WindUpSeconds));
+            Assert.That(windUp.ReloadSeconds, Is.EqualTo(SlingshotPhysicsLook.ReloadSeconds).And.InRange(0.8f, 1f), "the owner's word: about a second, and the second one can be shot");
             Assert.That((windUp.Winding, windUp.Playing(5f), windUp.Since(5f), windUp.Frame(5f)), Is.EqualTo((false, false, -1f, 0)), "at rest");
-            Assert.That(windUp.Tap(1f, 2f, 10f, busy: true), Is.False, "a tap during a shot does nothing");
-            Assert.That(windUp.Winding, Is.False);
+            Assert.That(windUp.Tap(float.NaN, 1f, 9f), Is.EqualTo(SlingshotTap.None));
 
-            Assert.That(windUp.Tap(1f, 2f, 10f, busy: false), Is.True, "a tap winds up");
+            Assert.That(windUp.Tap(1f, 2f, 10f), Is.EqualTo(SlingshotTap.WindsUp), "a tap winds up");
             Assert.That(windUp.Target, Is.EqualTo(((float, float)?)(1f, 2f)));
-            Assert.That(windUp.Tap(3f, 4f, 10.1f, busy: false), Is.False, "a tap during the wind-up does nothing");
-            Assert.That(windUp.Target, Is.EqualTo(((float, float)?)(1f, 2f)), "it keeps its point");
+            Assert.That(windUp.Tap(1.1f, 2.1f, 10.15f), Is.EqualTo(SlingshotTap.None), "a finger that knocked twice is one tap");
+            Assert.That(windUp.Tap(3f, 4f, 10.1f), Is.EqualTo(SlingshotTap.Next), "a tap during the wind-up is the next shot");
+            Assert.That(windUp.Tap(5f, 6f, 10.2f), Is.EqualTo(SlingshotTap.Next), "the latest one");
+            Assert.That((windUp.Target, windUp.Next), Is.EqualTo((((float, float)?)(1f, 2f), ((float, float)?)(5f, 6f))), "one waits, no more, and the first keeps its point");
             float release = 10f + SlingshotPhysicsLook.WindUpSeconds;
             Assert.That(windUp.ReleaseAt, Is.EqualTo(release).Within(1e-5f));
             Assert.That(windUp.Due(release - 0.001f), Is.False, "not before the release");
@@ -201,16 +203,47 @@ namespace Bloomlings.Client.Tests
             Assert.That(windUp.Release(release), Is.EqualTo(((float, float)?)(1f, 2f)), "at the tapped point");
             Assert.That((windUp.Winding, windUp.Release(release)), Is.EqualTo((false, ((float, float)?)null)), "once");
 
-            // The band's snap still plays, and then the shot runs: taps do nothing until both are over.
-            Assert.That(windUp.Playing(release + 0.05f), Is.True);
-            Assert.That(windUp.Tap(5f, 6f, release + 0.05f, busy: true), Is.False, "a tap during the snap and the shot");
-            float rest = 10f + windUp.Seconds;
-            Assert.That(windUp.Tap(5f, 6f, rest + 0.5f, busy: true), Is.False, "a tap while the shot still runs");
-            Assert.That(windUp.Draw(rest + 0.5f), Is.EqualTo(0f));
-            Assert.That(windUp.Tap(5f, 6f, rest + 1f, busy: false), Is.True, "the next tap once all is calm");
+            // The waiting one starts once Twig is ready, and is released as long after that as any.
+            float ready = 10f + SlingshotPhysicsLook.ReloadSeconds;
+            Assert.That(windUp.Playing(ready - 0.01f), Is.True);
+            Assert.That((windUp.NextDue(ready - 0.01f), windUp.NextDue(ready)), Is.EqualTo((false, true)));
+            Assert.That((windUp.Seconds, windUp.Draw(ready)), Is.EqualTo((windUp.Seconds, 0f)), "he is back at rest by then");
+            windUp.StartNext(5.5f, 6f, ready);
+            Assert.That((windUp.Target, windUp.Next, windUp.Frame(ready)), Is.EqualTo((((float, float)?)(5.5f, 6f), ((float, float)?)null, 0)), "where its thing is by then");
+            Assert.That(windUp.SinceTap(ready), Is.EqualTo(ready - 10.2f).Within(1e-5f), "its ring has been there since the tap");
+            Assert.That(windUp.ReleaseAt, Is.EqualTo(ready + SlingshotPhysicsLook.WindUpSeconds).Within(1e-5f));
+
+            // A page that stood still for a while takes nothing from him.
+            windUp.Hold(7f);
+            Assert.That(windUp.ReleaseAt, Is.EqualTo(ready + 7f + SlingshotPhysicsLook.WindUpSeconds).Within(1e-4f));
             windUp.Reset();
             Assert.That((windUp.Winding, windUp.Since(20f)), Is.EqualTo((false, -1f)), "a new table forgets it");
-            Assert.That(windUp.Tap(float.NaN, 1f, 21f, busy: false), Is.False);
+            Assert.That(windUp.Tap(5f, 6f, 20f), Is.EqualTo(SlingshotTap.WindsUp), "and the next tap is the first");
+            Assert.That(windUp.Tap(5f, 6f, 20.01f + SlingshotPhysicsLook.SameTapSeconds), Is.EqualTo(SlingshotTap.Next), "the same thing again, meant this time");
+        }
+
+        [Test]
+        public void WithNothingLeftToShootAt_TwigLetsTheBandDown_TheWayHeDrewIt()
+        {
+            foreach (TwigSlingAnimation? twig in new[] { null, new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 6, 22, 37) })
+            {
+                var windUp = new SlingshotWindUp(twig);
+                windUp.Tap(1f, 1f, 10f);
+                float down = 10f + (windUp.ReleaseSeconds * 0.6f);
+                float drawn = windUp.Draw(down - 0.05f);
+                int frame = windUp.Frame(down - 0.05f);
+                windUp.Lower(down);
+                Assert.That((windUp.Winding, windUp.Release(20f)), Is.EqualTo((false, ((float, float)?)null)), "no shot");
+                Assert.That(windUp.Draw(down + 0.05f), Is.EqualTo(drawn).Within(1e-3f));
+                Assert.That(windUp.Frame(down + 0.0499f), Is.EqualTo(frame).Within(1), "back over the same frames");
+                Assert.That((windUp.Frame(down + 0.3f), windUp.Draw(down + 0.3f), windUp.Playing(down + 0.3f)), Is.EqualTo((0, 0f, false)), "to rest");
+                Assert.That(windUp.Tap(2f, 2f, down + 0.35f), Is.EqualTo(SlingshotTap.WindsUp), "ready at once then");
+                Assert.That(windUp.Due(down + 0.35f + windUp.ReleaseSeconds), Is.True);
+
+                // Even at the release itself.
+                windUp.Lower(windUp.ReleaseAt);
+                Assert.That(twig == null || windUp.Frame(windUp.ReleaseAt) < twig.ReleaseFrame, Is.True, "the band never snaps");
+            }
         }
 
         [Test]
@@ -242,7 +275,7 @@ namespace Bloomlings.Client.Tests
             var windUp = new SlingshotWindUp(twig);
             Assert.That(windUp.ReleaseSeconds, Is.EqualTo(twig.ReleaseSeconds));
             Assert.That(windUp.Seconds, Is.EqualTo(twig.Seconds));
-            Assert.That(windUp.Tap(2f, 3f, 4f, busy: false), Is.True);
+            Assert.That(windUp.Tap(2f, 3f, 4f), Is.EqualTo(SlingshotTap.WindsUp));
             float release = 4f + (11f / 30f);
             Assert.That(windUp.Due(release - 0.002f), Is.False);
             Assert.That(windUp.Frame(release - 0.002f), Is.EqualTo(twig.ReleaseFrame - 1), "the frame before the release");
@@ -250,9 +283,8 @@ namespace Bloomlings.Client.Tests
             Assert.That(windUp.Frame(release), Is.EqualTo(twig.ReleaseFrame), "showing the release frame");
             Assert.That(windUp.Release(release), Is.EqualTo(((float, float)?)(2f, 3f)));
             Assert.That(windUp.Frame(release + 0.1f), Is.GreaterThan(twig.ReleaseFrame), "the frames after it play on");
-            Assert.That(windUp.Tap(5f, 6f, 4.7f, busy: false), Is.False, "no tap until they are over");
             Assert.That(windUp.Frame(4f + twig.Seconds), Is.EqualTo(0), "then Twig rests");
-            Assert.That(windUp.Tap(5f, 6f, 4f + twig.Seconds, busy: false), Is.True);
+            Assert.That(windUp.Tap(5f, 6f, 4f + SlingshotPhysicsLook.ReloadSeconds), Is.EqualTo(SlingshotTap.WindsUp));
         }
 
         [Test]
@@ -267,10 +299,12 @@ namespace Bloomlings.Client.Tests
             Assert.That(played, Is.EqualTo(Enumerable.Range(6, 16).Concat(Enumerable.Range(37, 37))));
             Assert.That((twig.FrameAt(-1f), twig.FrameAt(twig.Seconds)), Is.EqualTo((0, 0)), "at rest frame 0");
             var windUp = new SlingshotWindUp(twig);
-            windUp.Tap(1f, 1f, 10f, busy: false);
+            windUp.Tap(1f, 1f, 10f);
             Assert.That(windUp.Frame(10f + twig.ReleaseSeconds), Is.EqualTo(40), "due on the release frame");
             Assert.That(Enumerable.Range(1, 4).Select(n => twig.Ahead(-1f, n)), Is.EqualTo(new[] { 6, 7, 8, 9 }), "at rest a shot's first frames are asked for");
             Assert.That(Enumerable.Range(1, 3).Select(n => twig.Ahead(14f / 60f, n)), Is.EqualTo(new[] { 21, 37, 38 }), "then the ones to come");
+            Assert.That(Enumerable.Range(1, 4).Select(n => twig.Ahead(51f / 60f, n)), Is.EqualTo(new[] { 73, 6, 7, 8 }), "and the next shot's before this one's are over");
+            Assert.That(twig.Seconds, Is.LessThanOrEqualTo(SlingshotPhysicsLook.ReloadSeconds), "he is at rest again before he may wind up: no frame of his is cut off");
             Assert.Throws<ArgumentException>(() => new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 41));
             Assert.Throws<ArgumentException>(() => new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 6, 22, 41));
             Assert.Throws<ArgumentException>(() => new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 6, 22, 20));
@@ -337,7 +371,7 @@ namespace Bloomlings.Client.Tests
             var windUp = new SlingshotWindUp(still);
             Assert.That(windUp.ReleaseSeconds, Is.EqualTo(SlingshotPhysicsLook.WindUpSeconds), "the drawn wind-up's release");
             Assert.That(windUp.Seconds, Is.EqualTo(SlingshotPhysicsLook.WindUpSeconds + SlingshotPhysicsLook.SnapSeconds), "and its snap");
-            Assert.That(windUp.Tap(1f, 1f, 0f, busy: false), Is.True);
+            Assert.That(windUp.Tap(1f, 1f, 0f), Is.EqualTo(SlingshotTap.WindsUp));
             Assert.That(windUp.Frame(0.2f), Is.EqualTo(0), "always the one frame");
             Assert.That(windUp.Due(SlingshotPhysicsLook.WindUpSeconds * 0.5f), Is.False, "no shot before the release");
             Assert.That(windUp.Due(SlingshotPhysicsLook.WindUpSeconds), Is.True, "the shot at the release");

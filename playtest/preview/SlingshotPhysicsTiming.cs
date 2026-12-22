@@ -202,7 +202,9 @@ namespace Bloomlings.Playtest.Preview
                     session.Game.AddAcorns(1);
                     (float u, float v) = SlingshotPhysicsBot.Casual(session.Game, random);
                     bool taken = session.FireAt(u, v);
-                    for (int f = 0; f < 200 && taken && (session.Game.Busy || f < 30); f++)
+                    // Every other shot the next one leaves while this one's things still fall, as in a hurry.
+                    int most = shots % 2 == 0 ? (int)(SlingshotPhysicsLook.ReloadSeconds * 30f) : 200;
+                    for (int f = 0; f < most && taken && (session.Game.Busy || f < 30); f++)
                     {
                         session.Update(now += 1f / 30f);
                         p.BeginFrame();

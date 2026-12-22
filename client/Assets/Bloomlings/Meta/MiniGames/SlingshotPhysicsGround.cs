@@ -93,7 +93,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             item.LastThud = -1;
             _items.Remove(item);
             _fallen.Add(item);
-            _hits.Add(HitOf(item, body.Velocity.Length(), PhysicsBreakCause.Fall));
+            Note(HitOf(item, body.Velocity.Length(), PhysicsBreakCause.Fall));
         }
 
         private void DropAcorn(PhysicsAcorn acorn)

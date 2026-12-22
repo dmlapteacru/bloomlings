@@ -203,7 +203,8 @@ namespace Bloomlings.Playtest.Preview
                 (float ox, float oy) = SlingshotPhysicsLook.ToScreen(r, PhysicsView.Mid + 1.5f, 1f);
                 Tap(p, Box.FromCenter(x, y, 2f, 2f));
                 Tap(p, Box.FromCenter(ox, oy, 2f, 2f));
-                Expect(s.WindUp.Target is (float wu, float wv) && Math.Abs(wu - tu) < 1e-4f && Math.Abs(wv - tv) < 1e-4f, "taps during the wind-up do nothing");
+                Expect(s.WindUp.Target is (float wu, float wv) && Math.Abs(wu - tu) < 1e-4f && Math.Abs(wv - tv) < 1e-4f, "taps during the wind-up leave its shot as it is");
+                Expect(s.Taps.NextAimed(game) is (float nu, float nv) && Math.Abs(nu - (PhysicsView.Mid + 1.5f)) < SlingshotPhysicsLook.TapReach + 0.01f && Math.Abs(nv - 1f) < SlingshotPhysicsLook.TapReach + 0.01f, "the one on another thing is the next shot, its ring shown at once");
                 Run(app, p, s.WindUp.ReleaseSeconds * 0.35f);
                 float draw = s.WindUp.Draw(app.Now);
                 Expect(s.WindUp.Winding && !game.Busy && game.Acorns == SlingshotPhysicsGame.StartAcorns, "still winding up, nothing shot");
@@ -351,6 +352,46 @@ namespace Bloomlings.Playtest.Preview
                 Run(app, p, 0.2f);
                 Expect(app.IsOpen(Overlay.MiniGameInfo), "the page's close does nothing under the card");
                 Run(app, p, 0.5f);
+            });
+
+            yield return new Fixture(378, "slingshot-physics-quick", "Twig's Slingshot+: shots over each other (the owner's word of 2026-12-22, about a second between them): the third acorn in the air while what the first two struck still falls, the next thing tapped already in its ring", (p, data) =>
+            {
+                DesignApp app = Open(p, data);
+                ToStage(app, p, 3);
+                SlingshotRegions r = Page(p);
+                SlingshotPhysicsSession s = app.SlingshotPhysics;
+                SlingshotPhysicsGame game = s.Game;
+                game.AddAcorns(4);
+                int left = game.Acorns;
+                var random = new Random(3);
+                void TapOne()
+                {
+                    (float u, float v) = SlingshotPhysicsBot.Casual(game, random, standing: true);
+                    (float x, float y) = SlingshotPhysicsLook.ToScreen(r, u, v);
+                    Tap(p, Box.FromCenter(x, y, 2f, 2f));
+                }
+
+                TapOne();
+                for (int shot = 1; shot <= 2; shot++)
+                {
+                    Run(app, p, 0.7f);
+                    Expect(game.Busy && !s.WindUp.Winding, "shot " + shot + " is at work");
+                    TapOne();
+                    Expect(s.WindUp.Next != null, "a tap before Twig is ready is kept");
+                    Run(app, p, 0.27f);
+                    Expect(s.WindUp.Next == null && s.WindUp.Winding && game.Busy, "and winds up by itself nine tenths of a second after the one before, whatever still falls");
+                }
+
+                for (int f = 0; f < 60 && game.Shots.Count < 3; f++)
+                {
+                    Run(app, p, 1f / 60f);
+                }
+
+                TapOne();
+                Run(app, p, 1f / 15f);
+                Expect(game.Shots.Count == 3 && game.Flying && game.Acorns == left - 3, "three shots over each other, the third acorn in the air");
+                Expect(s.WindUp.Next != null && p.Slots.Contains("ui.minigame.aim"), "the fourth tapped already, its ring shown");
+                Expect(game.Items.Count(i => i.Moving) >= 2, "things still moving");
             });
 
             foreach (Fixture f in SlingshotPhysicsExplainer(content))

@@ -55,6 +55,111 @@ namespace Bloomlings.Tools.SlingshotPhysics
             Console.WriteLine($"in all: casual {total:0.0}, good {totalGood:0.0}");
         }
 
+        /// <summary>
+        /// A player in a hurry beside one who waits (<c>--quick</c>), the same seeds: a tap every <paramref name="every"/> seconds, give or take a
+        /// tenth or two, at any thing seen, falling ones too ("any"), or at one that stands while there is one ("standing").
+        /// </summary>
+        public static void Quick(IReadOnlyList<PhysicsStage> stages, int seeds, int only, float every)
+        {
+            Console.WriteLine($"stage | who | acorns: mean (median, p90, worst) | not cleared in 60 | acorns that struck nothing, taps kept, acorns given back a run | seconds a table: mean, worst | longest from the last strike to the end | most acorns about at once | combo: median best, best");
+            var totals = new double[3];
+            for (int s = 0; s < stages.Count; s++)
+            {
+                if (only >= 0 && s != only)
+                {
+                    continue;
+                }
+
+                int stage = s;
+                var waits = new PhysicsStageRun[seeds];
+                Parallel.For(0, seeds, seed =>
+                {
+                    var random = new Random(((seed + 1) * 7919) + stage);
+                    waits[seed] = SlingshotPhysicsBot.Play(stages, stage, (g, h) => SlingshotPhysicsBot.Casual(g, random));
+                });
+
+                // Tap, wind up, wait for the end, tap again a third of a second after it: what the page asked of a player before.
+                List<double> its = waits.Select(r => r.Steps.Sum(n => (n * (double)SlingshotPhysicsGame.Step) + 0.65)).OrderBy(n => n).ToList();
+                List<int> shots = waits.Select(r => r.Shots).OrderBy(n => n).ToList();
+                totals[0] += shots.Average();
+                Console.WriteLine($"{s + 1,2} | waits    | {shots.Average(),4:0.0} ({shots[seeds / 2]}, {At(shots, 0.9)}, {shots[^1]}) | {waits.Count(r => !r.Cleared)} | | {its.Average():0}, {its[^1]:0} | {waits.Max(r => r.Steps.Max()) * SlingshotPhysicsGame.Step - SlingshotPhysicsGame.FlightSeconds:0.0} | 1 | {waits.Select(r => r.MostAtOnce).OrderBy(n => n).ElementAt(seeds / 2)}, {waits.Max(r => r.MostAtOnce)}");
+                foreach (bool standing in new[] { false, true })
+                {
+                    var runs = new PhysicsQuickRun[seeds];
+                    Parallel.For(0, seeds, seed =>
+                    {
+                        var random = new Random(((seed + 1) * 7919) + stage);
+                        runs[seed] = SlingshotPhysicsBot.PlayQuick(stages, stage, g => SlingshotPhysicsBot.Casual(g, random, standing), () => every + (0.3f * ((float)random.NextDouble() - 0.5f)));
+                    });
+                    shots = runs.Select(r => r.Shots).OrderBy(n => n).ToList();
+                    totals[standing ? 2 : 1] += shots.Average();
+                    Console.WriteLine($"{s + 1,2} | {(standing ? "standing" : "any     ")} | {shots.Average(),4:0.0} ({shots[seeds / 2]}, {At(shots, 0.9)}, {shots[^1]}) | {runs.Count(r => !r.Cleared)} | {runs.Average(r => r.Misses):0.00}, {runs.Average(r => r.Kept):0.00}, {runs.Average(r => r.Forgiven):0.00} | {runs.Average(r => r.Steps) * SlingshotPhysicsGame.Step:0}, {runs.Max(r => r.Steps) * SlingshotPhysicsGame.Step:0} | {runs.Max(r => r.LongestSettle):0.0} | {runs.Max(r => r.MostAcorns)} | {runs.Select(r => r.BestCombo).OrderBy(n => n).ElementAt(seeds / 2)}, {runs.Max(r => r.BestCombo)}");
+                }
+            }
+
+            // How long the tables go on once the player stops: after bursts of two to five quick shots.
+            for (int s = 0; s < stages.Count; s++)
+            {
+                if (only >= 0 && s != only)
+                {
+                    continue;
+                }
+
+                int stage = s;
+                var settles = new double[seeds];
+                Parallel.For(0, seeds, seed =>
+                {
+                    var random = new Random(((seed + 1) * 7919) + stage);
+                    settles[seed] = SlingshotPhysicsBot.PlayQuick(stages, stage, g => SlingshotPhysicsBot.Casual(g, random), () => every, maxShots: 2 + (seed % 4)).LongestSettle;
+                });
+                List<double> sorted = settles.OrderBy(n => n).ToList();
+                Console.WriteLine($"{s + 1,2} | still after a burst of 2 to 5: median {At(sorted, 0.5):0.0} s from the last strike, 95 % {At(sorted, 0.95):0.0}, longest {sorted[^1]:0.0}");
+            }
+
+            Console.WriteLine($"in all: waits {totals[0]:0.0}, quick at any thing {totals[1]:0.0}, quick at one that stands {totals[2]:0.0}");
+        }
+
+        /// <summary>What a step costs with several acorns about and everything tumbling (<c>--quick-perf</c>): each step the best of five runs of the same shots.</summary>
+        public static void QuickPerf(IReadOnlyList<PhysicsStage> stages, int stage)
+        {
+            foreach (float every in new[] { 0.9f, 0.45f })
+            {
+                var best = new List<double>();
+                var acorns = new List<int>();
+                for (int pass = 0; pass < 6; pass++)
+                {
+                    int at = 0;
+                    for (int seed = 0; seed < 6; seed++)
+                    {
+                        var random = new Random(seed + 1);
+                        long from = System.Diagnostics.Stopwatch.GetTimestamp();
+                        SlingshotPhysicsBot.PlayQuick(stages, stage, g => SlingshotPhysicsBot.Casual(g, random), () => every, windUp: 0.02f, reload: every, step: g =>
+                        {
+                            double ms = (System.Diagnostics.Stopwatch.GetTimestamp() - from) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                            if (best.Count <= at)
+                            {
+                                best.Add(double.MaxValue);
+                                acorns.Add(g.Acting.Count + (g.Flying ? 1 : 0));
+                            }
+
+                            best[at] = pass == 0 ? double.MaxValue : Math.Min(best[at], ms);
+                            at++;
+                            from = System.Diagnostics.Stopwatch.GetTimestamp();
+                        });
+                    }
+                }
+
+                foreach (int least in new[] { 1, 2, 3 })
+                {
+                    List<double> with = best.Where((_, i) => acorns[i] >= least).OrderBy(n => n).ToList();
+                    if (with.Count > 0)
+                    {
+                        Console.WriteLine($"table {stage + 1}, a shot every {every:0.00} s, {least} or more acorns about: {with.Count} steps, median {At(with, 0.5):0.00} ms, 95 % {At(with, 0.95):0.00}, most {with[^1]:0.00}");
+                    }
+                }
+            }
+        }
+
         /// <summary>A casual run of so many acorns is worth a look: is something out of reach?</summary>
         private const int Long = 22;
 

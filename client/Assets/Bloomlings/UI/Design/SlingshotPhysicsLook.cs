@@ -66,6 +66,19 @@ namespace Bloomlings.Client.UI.Design
         public const float WindUpSeconds = 0.32f, SnapSeconds = 0.18f;
 
         /// <summary>
+        /// From one shot's tap to the next one's wind-up at the soonest (seconds; the owner's word of 2026-12-22: "about a second, and the
+        /// second one can be shot"): as long as the owner's frames of Twig take to come back to rest, so his next draw begins where the last one
+        /// ended. Whatever still falls, nothing else is waited for.
+        /// </summary>
+        public const float ReloadSeconds = 0.9f;
+
+        /// <summary>
+        /// A second tap this soon after a shot's first one and this near it (seconds; cells) is the same tap, a finger that knocked twice: it
+        /// costs no second acorn.
+        /// </summary>
+        public const float SameTapSeconds = 0.3f, SameTapReach = 0.5f;
+
+        /// <summary>
         /// How far the drawn pouch goes back by the release (cells on the page): down toward the viewer and a little across
         /// toward Twig at the left, as the owner's template pulls it (product/previews/slingshot-skins-2026-12-14/templates).
         /// </summary>
@@ -134,10 +147,10 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>The page's shake: the knocks that move it, how long one shakes, how far a hard one moves it (cells), how fast it trembles.</summary>
         public const float ShakeFrom = 4f, ShakeSeconds = 0.32f, ShakeCells = 0.09f, ShakeHertz = 26f;
 
-        /// <summary>The combo: the breaks in one shot that make it, and how long its pop shows.</summary>
+        /// <summary>The combo: the things gone one after another that make it, and how long its pop shows after the last: as long as the next one still counts (<c>SlingshotPhysicsGame.ComboKeep</c>).</summary>
         public const int ComboFrom = 3;
 
-        public const float ComboSeconds = 1.1f;
+        public const float ComboSeconds = 1.4f;
 
         /// <summary>
         /// The acorn's size as it leaves the pouch (cells) and its size where it strikes, as a share of it: the game's acorn, 0.48 across
@@ -683,17 +696,32 @@ namespace Bloomlings.Client.UI.Design
         }
     }
 
+    /// <summary>What a tap at the slingshot's scene did (<see cref="SlingshotWindUp.Tap"/>).</summary>
+    public enum SlingshotTap
+    {
+        /// <summary>Nothing: no point, or the same tap twice.</summary>
+        None,
+
+        /// <summary>Twig winds up for it.</summary>
+        WindsUp,
+
+        /// <summary>It is the next one, shot as soon as Twig is ready.</summary>
+        Next,
+    }
+
     /// <summary>
-    /// A shot's wind-up on the page's clock (Slingshot+ since the owner's word of 2026-12-14: the player taps a thing on the
+    /// The shots' wind-ups on the page's clock (Slingshot+ since the owner's word of 2026-12-14: the player taps a thing on the
     /// table, Twig winds up and the acorn flies to it; nobody pulls the band): a tap picks the view-plane point and starts the
     /// wind-up, and the shot is due at the release (<see cref="ReleaseSeconds"/> after the tap: the owner's release frame,
-    /// else <see cref="SlingshotPhysicsLook.WindUpSeconds"/>), when the host fires it at that same point. A tap does nothing
-    /// while the world is busy with a shot, or while a wind-up or Twig's motion after it (<see cref="Seconds"/>) plays.
-    /// Twig's frame and the drawn band at a moment come from here too (<see cref="Frame"/>, <see cref="Draw"/>). Engine-free.
+    /// else <see cref="SlingshotPhysicsLook.WindUpSeconds"/>), when the host fires it. Twig is ready for the next one
+    /// <see cref="ReloadSeconds"/> after the tap, whatever still falls (the owner's word of 2026-12-22). A tap before that is not lost: the last
+    /// one is kept as the <see cref="Next"/>, one at the most, and winds up by itself the moment he is ready (<see cref="NextDue"/>), so it is never older than
+    /// the reload. Twig's frame and the drawn band at a moment come from here too (<see cref="Frame"/>, <see cref="Draw"/>). Engine-free.
     /// </summary>
     public sealed class SlingshotWindUp
     {
-        private float _tappedAt = float.NaN;
+        private float _startedAt = float.NaN, _tappedAt, _nextAt, _loweredAt = float.NaN;
+        private (float U, float V) _last;
 
         /// <param name="animation">The owner's frames of Twig with his slingshot, or null for the drawn stand-in.</param>
         public SlingshotWindUp(TwigSlingAnimation? animation = null)
@@ -710,40 +738,87 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>From the tap to the end of Twig's motion: the owner's last frame, or the drawn wind-up's snap back to rest (the stand-in and the still).</summary>
         public float Seconds => Animation is { Still: false } frames ? frames.Seconds : SlingshotPhysicsLook.WindUpSeconds + SlingshotPhysicsLook.SnapSeconds;
 
+        /// <summary>From one wind-up's start to the next one's at the soonest: the reload, or the release when frames take longer to it.</summary>
+        public float ReloadSeconds => Math.Max(SlingshotPhysicsLook.ReloadSeconds, ReleaseSeconds);
+
         /// <summary>The tapped view-plane point while the wind-up runs (null: none, or it has been released).</summary>
         public (float U, float V)? Target { get; private set; }
+
+        /// <summary>The point tapped for the shot after it, waiting for Twig to be ready (null: none).</summary>
+        public (float U, float V)? Next { get; private set; }
 
         /// <summary>Whether a wind-up runs: tapped, not yet released.</summary>
         public bool Winding => Target != null;
 
         /// <summary>The page's clock at the release of the wind-up that runs or ran last (NaN before the first tap).</summary>
-        public float ReleaseAt => _tappedAt + ReleaseSeconds;
+        public float ReleaseAt => _startedAt + ReleaseSeconds;
 
-        /// <summary>Seconds since the last tap that started a wind-up, at the page's clock <paramref name="now"/> (−1 before the first).</summary>
-        public float Since(float now) => float.IsNaN(_tappedAt) ? -1f : now - _tappedAt;
+        /// <summary>The page's clock when Twig is ready to wind up again (long ago before the first tap).</summary>
+        public float ReadyAt => float.IsNaN(_startedAt) ? float.MinValue : float.IsNaN(_loweredAt) ? _startedAt + ReloadSeconds : (2f * _loweredAt) - _startedAt;
 
-        /// <summary>Whether a wind-up or Twig's motion after its release still plays at <paramref name="now"/>.</summary>
+        /// <summary>Seconds since the last wind-up started, at the page's clock <paramref name="now"/> (−1 before the first).</summary>
+        public float Since(float now) => float.IsNaN(_startedAt) ? -1f : now - _startedAt;
+
+        /// <summary>Seconds since the finger tapped the point wound up for, and the one that waits (their rings' coming on).</summary>
+        public float SinceTap(float now) => now - _tappedAt;
+
+        public float SinceNext(float now) => now - _nextAt;
+
+        /// <summary>Whether a wind-up or Twig's motion after its release still plays at <paramref name="now"/>, or a tap waits for him.</summary>
         public bool Playing(float now)
         {
-            float since = Since(now);
-            return Winding || (since >= 0f && !TwigSlingAnimation.Reached(since, Seconds));
+            float shown = Moment(now);
+            return Winding || Next != null || (shown >= 0f && !TwigSlingAnimation.Reached(shown, Seconds));
         }
 
         /// <summary>
         /// A tap on the view-plane point (<paramref name="u"/>, <paramref name="v"/>) at the page's clock
-        /// <paramref name="now"/>: starts the wind-up and keeps the point, unless the world is <paramref name="busy"/> (a shot
-        /// running, the table cleared) or a wind-up still plays; then it does nothing. Whether it started one.
+        /// <paramref name="now"/>: starts the wind-up when Twig is ready, else waits as the <see cref="Next"/> one in place of any that did.
         /// </summary>
-        public bool Tap(float u, float v, float now, bool busy)
+        public SlingshotTap Tap(float u, float v, float now)
         {
-            if (busy || Playing(now) || !float.IsFinite(u) || !float.IsFinite(v) || !float.IsFinite(now))
+            if (!float.IsFinite(u) || !float.IsFinite(v) || !float.IsFinite(now))
             {
-                return false;
+                return SlingshotTap.None;
             }
 
-            _tappedAt = now;
+            float du = u - _last.U, dv = v - _last.V;
+            if (!float.IsNaN(_startedAt) && now >= _startedAt && now - _startedAt < SlingshotPhysicsLook.SameTapSeconds && (du * du) + (dv * dv) < SlingshotPhysicsLook.SameTapReach * SlingshotPhysicsLook.SameTapReach)
+            {
+                return SlingshotTap.None;
+            }
+
+            if (Winding || !TwigSlingAnimation.Reached(now, ReadyAt))
+            {
+                Next = (u, v);
+                _nextAt = now;
+                return SlingshotTap.Next;
+            }
+
+            Start(u, v, now, now);
+            return SlingshotTap.WindsUp;
+        }
+
+        /// <summary>Whether a tap waits and Twig is ready for it at <paramref name="now"/>.</summary>
+        public bool NextDue(float now) => Next != null && !Winding && TwigSlingAnimation.Reached(now, ReadyAt);
+
+        /// <summary>The waiting tap's wind-up starts at <paramref name="now"/>, at the point where its thing shows by then; the tap is no longer the next one.</summary>
+        public void StartNext(float u, float v, float now)
+        {
+            Start(u, v, now, _nextAt);
+            Next = null;
+        }
+
+        /// <summary>Forgets the waiting tap.</summary>
+        public void DropNext() => Next = null;
+
+        private void Start(float u, float v, float now, float tappedAt)
+        {
+            _startedAt = now;
+            _tappedAt = tappedAt;
+            _loweredAt = float.NaN;
+            _last = (u, v);
             Target = (u, v);
-            return true;
         }
 
         /// <summary>Whether the wind-up's release has come at <paramref name="now"/>: the shot is due.</summary>
@@ -762,18 +837,52 @@ namespace Bloomlings.Client.UI.Design
             return target;
         }
 
-        /// <summary>Forgets the wind-up (a new table, a restart): no point, Twig at rest.</summary>
+        /// <summary>There is nothing left to shoot at: Twig lets the band back down the way he drew it, and the acorn stays with him.</summary>
+        public void Lower(float now)
+        {
+            if (Winding)
+            {
+                Target = null;
+                _loweredAt = Math.Min(now, ReleaseAt - TwigSlingAnimation.Slack - TwigSlingAnimation.Slack);
+            }
+        }
+
+        /// <summary>The page stood still for <paramref name="seconds"/> (closed, or a frame that took too long): so did Twig.</summary>
+        public void Hold(float seconds)
+        {
+            _startedAt += seconds;
+            _tappedAt += seconds;
+            _nextAt += seconds;
+            _loweredAt += seconds;
+        }
+
+        /// <summary>Forgets the wind-up and the waiting tap (a new table, a restart): no point, Twig at rest.</summary>
         public void Reset()
         {
-            _tappedAt = float.NaN;
+            _startedAt = float.NaN;
+            _loweredAt = float.NaN;
             Target = null;
+            Next = null;
+        }
+
+        /// <summary>The moment of Twig's motion shown at <paramref name="now"/> (seconds from its start; −1 at rest): backwards once he lets the band down.</summary>
+        private float Moment(float now)
+        {
+            float since = Since(now);
+            if (float.IsNaN(_loweredAt) || since < 0f || now < _loweredAt)
+            {
+                return since;
+            }
+
+            float back = (2f * _loweredAt) - now - _startedAt;
+            return back > 0f ? back : -1f;
         }
 
         /// <summary>The owner's frame to show at <paramref name="now"/>: the frames from the first after a tap, frame 0 at rest (always 0 without the owner's frames).</summary>
-        public int Frame(float now) => Animation?.FrameAt(Since(now)) ?? 0;
+        public int Frame(float now) => Animation?.FrameAt(Moment(now)) ?? 0;
 
         /// <summary>The drawn stand-in's band, or the owner's still picture's pull, at <paramref name="now"/> (<see cref="SlingshotPhysicsLook.Draw"/>).</summary>
-        public float Draw(float now) => SlingshotPhysicsLook.Draw(Since(now));
+        public float Draw(float now) => SlingshotPhysicsLook.Draw(Moment(now));
     }
 
     /// <summary>
@@ -886,8 +995,15 @@ namespace Bloomlings.Client.UI.Design
             return Math.Min(Frames - 1, frame < HoldFrom || HoldTo == HoldFrom ? frame : frame + HoldTo - HoldFrom);
         }
 
-        /// <summary>The <paramref name="next"/>th frame (from 1) after the one <paramref name="since"/> seconds after the tap (at rest: of a shot about to be): what to have ready.</summary>
-        public int Ahead(float since, int next) => since >= 0f && !Reached(since, Seconds) ? FrameAt(since + (next / Fps)) : FrameAt((next - 1) / Fps);
+        /// <summary>
+        /// The <paramref name="next"/>th frame (from 1) after the one <paramref name="since"/> seconds after the tap (at rest, and once the last one is in sight,
+        /// of a shot about to be): what to have ready.
+        /// </summary>
+        public int Ahead(float since, int next)
+        {
+            float at = since + (next / Fps);
+            return since < 0f || Reached(since, Seconds) ? FrameAt((next - 1) / Fps) : FrameAt(Reached(at, Seconds) ? at - Seconds : at);
+        }
 
         /// <summary>Whether <paramref name="since"/> has reached the moment <paramref name="at"/>, within <see cref="Slack"/>.</summary>
         public static bool Reached(float since, float at) => since + Slack >= at;

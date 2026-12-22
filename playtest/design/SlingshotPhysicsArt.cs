@@ -314,20 +314,9 @@ namespace Bloomlings.Playtest.Design
         /// The blow where the acorn struck (<paramref name="t"/> 0–1 of its time): a thin ring in the light of what was struck and
         /// a few little rays leaping off it in its colours, all no bigger than the acorn (<paramref name="acorn"/>, the page's pixels).
         /// </summary>
-        public static void Blow(IPainter p, SlingshotPhysicsGame game, float x, float y, float acorn, float t)
+        public static void Blow(IPainter p, PhysicsItemKind kind, float x, float y, float acorn, float t)
         {
-            PhysicsItemKind? kind = null;
-            for (int i = 0; i < game.Items.Count && kind == null; i++)
-            {
-                kind = game.Items[i].Id == game.StruckId ? game.Items[i].Kind : kind;
-            }
-
-            for (int i = 0; i < game.Hits.Count && kind == null; i++)
-            {
-                kind = game.Hits[i].Id == game.StruckId ? game.Hits[i].Kind : kind;
-            }
-
-            (Rgba body, Rgba accent, Rgba light) = DebrisColors(kind ?? PhysicsItemKind.Crate);
+            (Rgba body, Rgba accent, Rgba light) = DebrisColors(kind);
             float ease = 1f - ((1f - t) * (1f - t)), fade = 1f - t;
             SoftBlob(p, x, y, acorn * (0.5f + (0.35f * ease)), acorn * (0.5f + (0.35f * ease)), light.Mix(C.MedalGold, 0.2f), 0.3f * fade);
             p.StrokeCircle(x, y, acorn * (0.42f + (0.3f * ease)), Math.Max(1f, acorn * 0.055f * fade), light.Mix(Rgba.White, 0.4f).WithAlpha(0.8f * fade));

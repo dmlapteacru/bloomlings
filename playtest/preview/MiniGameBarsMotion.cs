@@ -131,9 +131,11 @@ namespace Bloomlings.Playtest.Preview
 
         /// <summary>
         /// Slingshot+'s six packed tables on video (<c>--slingshot-motion</c>, 19.5×9, written at half size; the owner's word of
-        /// 2026-12-21): two shots of a good player at each.
+        /// 2026-12-21): two shots of a good player at each. With <paramref name="quick"/> (<c>--slingshot-motion quick</c>; his word of 2026-12-22: "about
+        /// a second, and the second one can be shot") a player in a hurry at the second, the fourth and the last: a tap about once a second, now
+        /// and then too early, whatever still falls.
         /// </summary>
-        public static void SlingshotMotion(ContentSet content, string folder)
+        public static void SlingshotMotion(ContentSet content, string folder, bool quick = false)
         {
             Directory.CreateDirectory(folder);
             foreach (string old in Directory.GetFiles(folder, "*.png"))
@@ -141,7 +143,7 @@ namespace Bloomlings.Playtest.Preview
                 File.Delete(old);
             }
 
-            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", "slingshot-motion");
+            string data = Path.Combine(Path.GetTempPath(), "bloomlings-preview", Path.GetFileName(folder));
             if (Directory.Exists(data))
             {
                 Directory.Delete(data, recursive: true);
@@ -171,7 +173,29 @@ namespace Bloomlings.Playtest.Preview
             Run(app, p, 0.4f);
             SlingshotPhysicsSession s = app.SlingshotPhysics;
             SlingshotRegions r = SlingshotPhysicsLook.Page(safe, p.U(1f));
-            for (int stage = 0; stage < s.Game.StageCount; stage++)
+            foreach (int stage in quick ? new[] { 1, 3, 5 } : Array.Empty<int>())
+            {
+                s.Show(stage);
+                s.Game.AddAcorns(16);
+                Run(app, p, 0.2f);
+                Film(0.4f);
+                var random = new Random(40 + stage);
+                float next = app.Now, end = app.Now + (stage == 5 ? 9.5f : 7.2f);
+                while (app.Now < end)
+                {
+                    if (app.Now >= next && s.Game.Items.Count > 0)
+                    {
+                        (float u, float v) = SlingshotPhysicsBot.Casual(s.Game, random, standing: random.Next(4) > 0);
+                        (float x, float y) = SlingshotPhysicsLook.ToScreen(r, u, v);
+                        Tap(p, Box.FromCenter(x, y, 2f, 2f));
+                        next += random.Next(3) == 0 ? 0.65f : 1.05f;
+                    }
+
+                    Film(Frame);
+                }
+            }
+
+            for (int stage = 0; stage < s.Game.StageCount && !quick; stage++)
             {
                 if (stage > 0)
                 {

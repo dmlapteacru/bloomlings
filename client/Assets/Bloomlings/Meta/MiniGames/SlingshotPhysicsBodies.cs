@@ -591,10 +591,7 @@ namespace Bloomlings.Client.Meta.MiniGames
     internal sealed class PhysicsRolling
     {
         private readonly IReadOnlyList<PhysicsItem> _items;
-        private readonly IReadOnlyList<PhysicsAcorn>? _acorns;
-
-        /// <summary>The shot's acorn while it is in the world: it rolls to a stop as the items do.</summary>
-        public PhysicsAcorn? Acorn { get; set; }
+        private readonly IReadOnlyList<PhysicsAcorn> _acorns;
 
         /// <summary>A body's lever arm: an item's or the acorn's own, 0 for the table's.</summary>
         private static float ArmOf(RigidBody body) => body.Tag is PhysicsItem item ? item.Arm : body.Tag is PhysicsAcorn ? SlingshotPhysicsGame.AcornArm : 0f;
@@ -602,16 +599,16 @@ namespace Bloomlings.Client.Meta.MiniGames
         private Dictionary<ArbiterKey, JVector> _held = new Dictionary<ArbiterKey, JVector>(), _next = new Dictionary<ArbiterKey, JVector>();
 
         /// <param name="items">The things of the world.</param>
-        /// <param name="acorns">Its acorns, when it may hold more than the shot's one (the ground's).</param>
-        public PhysicsRolling(IReadOnlyList<PhysicsItem> items, IReadOnlyList<PhysicsAcorn>? acorns = null)
+        /// <param name="acorns">Its acorns: they roll to a stop as the items do.</param>
+        public PhysicsRolling(IReadOnlyList<PhysicsItem> items, IReadOnlyList<PhysicsAcorn> acorns)
         {
             _items = items;
             _acorns = acorns;
         }
 
-        private int Count => _items.Count + (_acorns?.Count ?? (Acorn != null ? 1 : 0));
+        private int Count => _items.Count + _acorns.Count;
 
-        private RigidBody? BodyAt(int i) => i < _items.Count ? _items[i].Body : _acorns != null ? _acorns[i - _items.Count].Body : Acorn!.Body;
+        private RigidBody? BodyAt(int i) => i < _items.Count ? _items[i].Body : _acorns[i - _items.Count].Body;
 
         /// <summary>Its hooks round a world's substeps.</summary>
         public void Join(World world)

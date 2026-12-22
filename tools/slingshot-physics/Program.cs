@@ -36,6 +36,21 @@ if (play >= 0)
     return;
 }
 
+int quick = Array.IndexOf(args, "--quick");
+if (quick >= 0)
+{
+    // A player in a hurry beside one who waits, `--quick [seeds] [--every 1.0]`.
+    int every = Array.IndexOf(args, "--every");
+    PlayReport.Quick(stages, args.Length > quick + 1 && int.TryParse(args[quick + 1], out int seeds) ? seeds : 40, only, every >= 0 ? float.Parse(args[every + 1]) : 1f);
+    return;
+}
+
+if (args.Contains("--quick-perf"))
+{
+    PlayReport.QuickPerf(stages, only >= 0 ? only : stages.Count - 1);
+    return;
+}
+
 if (args.Contains("--knock"))
 {
     PlayReport.Knock(stages);

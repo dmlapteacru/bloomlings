@@ -17,6 +17,8 @@ dotnet run -c Release --project tools/slingshot-physics -- --perf    # milliseco
 dotnet run -c Release --project tools/slingshot-physics -- --play 200 --good 24   # how the tables play for a new player (PlayReport.cs; [--stage S])
 dotnet run -c Release --project tools/slingshot-physics -- --spots 4      # what a shaky first shot at each thing seen moves and takes: where a hit hardly shows
 dotnet run -c Release --project tools/slingshot-physics -- --knock        # how far each table's things stray awake, knocked and on a tilt, and which strays most
+dotnet run -c Release --project tools/slingshot-physics -- --quick 200     # a player in a hurry (a tap a second, whatever still falls) beside one who waits ([--every 1.0] [--stage S])
+dotnet run -c Release --project tools/slingshot-physics -- --quick-perf   # what a step costs with several acorns about, on the biggest table
 dotnet run -c Release --project tools/slingshot-physics -- --stage 3 --trace-seed 45   # one casual run of --play shot by shot (it names the long ones)
 # any of them with --fair: the six packs of 2026-12-21 (PhysicsTables), --drafts: the set's eight drafts (PhysicsSetTables), --trials: the four trial packs (TrialPacks.cs)
 ```
@@ -277,3 +279,42 @@ carrier in the front row. And a gap between two tables as wide as a thing is lon
 
 `--slingshot-film stall|cans|bricks|jars <u> <v> <out.png>` (playtest/preview) shows a shot at a trial table (or
 a table of the game, `1` to `6`) as twelve moments; `--slingshot-tables <dir>` draws all six as placed.
+
+## Shots over each other (2026-12-22, `SlingshotPhysicsShots.cs`)
+
+The owner, on the engine's shot ("the physics is insanely good"): one has to wait until everything has broken and fallen; "about a second, and the
+second one can be shot". So nothing waits for the tables any more. A shot joins the run of the tables' world that is on (`Begin`, `Fire`), several
+acorns are about at once (`Shots`, `Acting`), and the run ends when everything stands still with no acorn in the air or on a table; only
+then is anything stopped or what hangs over an edge dropped, so a lintel at rest is never taken from under the next shot. The
+caps count from the last strike. Twig is ready 0.9 s after a tap (`SlingshotPhysicsLook.ReloadSeconds`: his frames are back at rest at 0.88, so none
+is cut), a tap before that waits, one at the most, the latest (`SlingshotWindUp.Next`).
+
+**A shot that has the tables to itself is the old one, bit for bit**: every hit, thud, touch and place of 240 whole tables (2453 shots, 267,504 steps)
+hashed before and after. All the numbers above stand.
+
+**At a moving thing.** Half a second passes from a tap to the strike, and what falls goes a cell and more in it. A tap picks the thing and the place on it
+(`Aim`), the ring goes with it (`Where`), the acorn is led to where it will be and bends by a few hundredths of a cell on its way (`Follow`), and
+where it strikes is found as it arrives (`Arrive`). What broke, fell off, or will be off by then is not followed: what shows at the point
+is meant, or within the tap's reach of it, and with nothing there no acorn goes (`Renew`); Twig lets the band down. An acorn in the air when the last thing goes comes back.
+
+`--quick 200`: the same two hundred seeds, a player who waits and one who taps every 1.0 s (0.85 to 1.15; never under 0.9), at any
+thing seen, falling ones too ("any"), or at one that stands while there is one ("standing"):
+
+| table | waits: mean (worst) | any | standing | seconds a table: waits, any | nothing struck, no acorn sent, came back (any, a run) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 6.6 (10) | 7.1 (11) | 6.8 (11) | 13, 7 | 0.04, 0.32, 0.02 |
+| 2 | 9.0 (14) | 9.5 (14) | 9.1 (13) | 21, 10 | 0.04, 0.32, 0.03 |
+| 3 | 9.0 (15) | 9.9 (15) | 9.4 (15) | 23, 10 | 0.06, 0.43, 0.02 |
+| 4 | 10.3 (16) | 11.3 (17) | 10.4 (16) | 28, 12 | 0.05, 0.58, 0.03 |
+| 5 | 11.2 (17) | 11.9 (18) | 11.0 (17) | 28, 12 | 0.05, 0.54, 0.03 |
+| 6 | 14.2 (19) | 15.1 (19) | 14.3 (20) | 36, 16 | 0.05, 0.54, 0.03 |
+| in all | 60.3 | 64.8 (+7 %) | 61.0 (+1 %) | 149, 67 | |
+
+No table was left uncleared, by any of them. So a hurry costs an acorn in thirteen at the worst (a second one at what was coming down anyway) and nothing for whoever shoots at what stands, and
+takes less than half the time; it saves no acorns either. After a burst of two to five quick shots (24 seeds a table) the tables are still 0.9 to 3.1 s after
+the last strike in the median, 7.0 at the longest, as after one shot. At most four acorns were about at once. A step of the castle's worlds with
+three or more acorns takes 0.29 ms in the median, 0.54 at the 95th percentile; with a shot every 0.45 s, twice as fast as the page allows, 0.33 and
+0.63, 2.0 at the most (best of five runs, on the build machine).
+
+The combo counts on over quick shots while the next one lands within 1.4 s of the last thing gone (`ComboKeep`, as long as its caption shows). A
+steady hurry keeps it up for the whole table: its best is then the table's count.

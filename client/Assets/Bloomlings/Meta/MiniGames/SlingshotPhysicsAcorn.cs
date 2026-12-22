@@ -81,6 +81,13 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         internal int Away { get; set; }
 
+        /// <summary>The shot it is, the steps it has been on the tables, and the step it last touched a table's top (−1: not yet).</summary>
+        internal PhysicsShot? Shot { get; set; }
+
+        internal int Steps { get; set; }
+
+        internal int Touched { get; set; } = -1;
+
         internal PhysicsStill Still;
 
         private JVector Position => _body?.Position ?? _at;
@@ -198,18 +205,19 @@ namespace Bloomlings.Client.Meta.MiniGames
         private const float Kiss = 2e-3f;
 
         private readonly List<PhysicsTouch> _touches = new List<PhysicsTouch>();
-        private readonly List<(float Mass, JVector Into)> _through = new List<(float, JVector)>();
-        private JVector _acornFrom, _acornWay;
-        private PhysicsItem? _aimed;
-        private int _acornSteps, _acornTouched, _struckAt;
+        private readonly List<(PhysicsAcorn Acorn, float Mass, JVector Into)> _through = new List<(PhysicsAcorn, float, JVector)>();
+        private readonly List<PhysicsAcorn> _acorns = new List<PhysicsAcorn>();
 
-        /// <summary>The shot's acorn as a body from the strike until it leaves the table or has lain still on it; null before the strike and after.</summary>
-        public PhysicsAcorn? Acorn { get; private set; }
+        /// <summary>The last shot's acorn as a body from the strike until it leaves the table or has lain still on it; null before the strike and after.</summary>
+        public PhysicsAcorn? Acorn => _shots.Count > 0 ? _shots[_shots.Count - 1].Acorn : null;
 
-        /// <summary>Where the acorn's middle is when it strikes (the end of the page's flight), for the current or last shot.</summary>
-        public (float X, float Y, float Z) AcornFrom => (_acornFrom.X, _acornFrom.Y, _acornFrom.Z);
+        /// <summary>The acorns on the tables, one a shot that has struck, until the tables are done with them (<see cref="SpentAcorns"/>).</summary>
+        public IReadOnlyList<PhysicsAcorn> Acting => _acorns;
 
-        /// <summary>What the acorn touched hard in the current or last shot, in time order.</summary>
+        /// <summary>Where the acorn's middle is when it strikes (the end of the page's flight), for the last shot.</summary>
+        public (float X, float Y, float Z) AcornFrom => _shots.Count > 0 ? _shots[_shots.Count - 1].From : default;
+
+        /// <summary>What the acorns touched hard in the current or last run of shots, in time order.</summary>
         public IReadOnlyList<PhysicsTouch> Touches => _touches;
 
         /// <summary>The way the acorn goes at the strike: into the scene, rising a little, sideways as the aim is from the pouch.</summary>
@@ -218,12 +226,6 @@ namespace Bloomlings.Client.Meta.MiniGames
             JVector level = JVector.Normalize(new JVector(to.X - PouchX, 0f, to.Z - PouchZ));
             return JVector.Normalize(new JVector(level.X, AcornClimb, level.Z));
         }
-
-        /// <summary>
-        /// How the acorn is turned <paramref name="before"/> seconds before it strikes, tumbling as it does then: the page's flight
-        /// ends upright, as the body starts.
-        /// </summary>
-        public PhysicsRotation AcornTurn(float before) => PhysicsRotation.About(_acornWay.Z, 0f, -_acornWay.X, -AcornSpin * before);
 
         /// <summary>
         /// Where the acorn, a ball, comes to touch the thing tapped before anything else: its middle there and its way. It comes the way
@@ -378,32 +380,32 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>The acorn becomes a body where its flight ends, touching what it strikes: the world's next step is the blow.</summary>
-        private void ReleaseAcorn()
+        private void ReleaseAcorn(PhysicsShot shot)
         {
             RigidBody body = AcornBody(_world);
-            body.Position = _acornFrom;
-            body.Velocity = _acornWay * StrikeSpeed;
-            body.AngularVelocity = JVector.Normalize(new JVector(_acornWay.Z, 0f, -_acornWay.X)) * AcornSpin;
-            var acorn = new PhysicsAcorn(body, Time);
+            body.Position = shot.Middle;
+            body.Velocity = shot.Way * StrikeSpeed;
+            body.AngularVelocity = JVector.Normalize(new JVector(shot.Way.Z, 0f, -shot.Way.X)) * AcornSpin;
+            var acorn = new PhysicsAcorn(body, Time) { Shot = shot };
             body.Tag = acorn;
-            Acorn = acorn;
-            _rolling.Acorn = acorn;
-            _acornSteps = 0;
-            _acornTouched = -1;
-            _through.Clear();
+            shot.Acorn = acorn;
+            _acorns.Add(acorn);
         }
 
         /// <summary>
         /// Before each slice of a step: a fast acorn goes just as far as the first thing in its way in it, so it passes through
         /// nothing and the engine works the blow out where they touch, not half a ball deep. Slower, the engine's own contacts do.
         /// </summary>
-        private void MoveAcorn(float slice)
+        private void MoveAcorns(float slice)
         {
-            if (Acorn?.Body is not { } body)
+            foreach (PhysicsAcorn acorn in _acorns)
             {
-                return;
+                MoveAcorn(acorn.Body!, slice);
             }
+        }
 
+        private void MoveAcorn(RigidBody body, float slice)
+        {
             JVector v = body.Velocity;
             float speed = v.Length();
             if (speed * Step < 0.25f * AcornRadius)
@@ -439,8 +441,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// the thing's own threshold as any knock; what breaks lets it through, and takes from it what a dead stop between the two would
         /// (<see cref="PassThrough"/>). The blow itself is the engine's.
         /// </summary>
-        private bool AcornContact(RigidBody acorn, RigidBody other, JVector point, float approach)
+        private bool AcornContact(PhysicsAcorn acorn, RigidBody other, JVector point, float approach)
         {
+            if (other.Tag is PhysicsAcorn)
+            {
+                // Two acorns pass through each other: one that lies there must not get in the next one's way.
+                return false;
+            }
+
             if (other.Tag is PhysicsItem item)
             {
                 if (item.Hp <= 0)
@@ -448,15 +456,24 @@ namespace Bloomlings.Client.Meta.MiniGames
                     return false;
                 }
 
-                if (approach < StrikeFrom || (item.LastTouch >= 0 && _shotSteps - item.LastTouch < StepsOf(HitCooldown)))
+                if (approach < StrikeFrom || (item.LastTouch >= 0 && item.TouchedBy == acorn && _shotSteps - item.LastTouch < StepsOf(HitCooldown)))
                 {
                     return true;
                 }
 
                 item.LastTouch = _shotSteps;
+                item.TouchedBy = acorn;
                 // The first thing it touches; of two it touches in the same step, the one tapped.
-                bool first = StruckId < 0 || (item == _aimed && _shotSteps == _struckAt);
-                (StruckId, _struckAt) = first ? (item.Id, _shotSteps) : (StruckId, _struckAt);
+                PhysicsShot shot = acorn.Shot!;
+                bool first = shot.StruckId < 0 || (item == shot.Aimed && _shotSteps == shot.StruckStep);
+                if (first)
+                {
+                    (shot.StruckId, shot.StruckKind, shot.StruckStep) = (item.Id, item.Kind, _shotSteps);
+
+                    // A shot always costs what it strikes a hit, though a knock may have cost it one a moment before.
+                    item.LastDamage = -1;
+                }
+
                 float took = approach * Share(AcornMass, item.Mass);
                 item.Struck += first || approach >= RingFrom ? 1 : 0;
                 if (approach >= TouchFrom)
@@ -469,21 +486,21 @@ namespace Bloomlings.Client.Meta.MiniGames
                     if (first || approach >= RingFrom)
                     {
                         item.HitAt = Time;
-                        _hits.Add(HitOf(item, took, PhysicsBreakCause.Acorn));
+                        Note(HitOf(item, took, PhysicsBreakCause.Acorn));
                     }
                 }
                 else if ((first || took >= item.Spec.Threshold) && Damage(item, PhysicsBreakCause.Acorn, took) && item.Hp <= 0)
                 {
-                    _through.Add((item.Mass, acorn.Velocity - item.Body.Velocity));
+                    _through.Add((acorn, item.Mass, acorn.Body!.Velocity - item.Body.Velocity));
                     return false;
                 }
 
                 return true;
             }
 
-            if (other.Tag == TableTag && approach >= LandFrom && (_acornTouched < 0 || _shotSteps - _acornTouched >= StepsOf(HitCooldown)))
+            if (other.Tag == TableTag && approach >= LandFrom && (acorn.Touched < 0 || _shotSteps - acorn.Touched >= StepsOf(HitCooldown)))
             {
-                _acornTouched = _shotSteps;
+                acorn.Touched = _shotSteps;
                 _touches.Add(new PhysicsTouch(point.X, point.Y, point.Z, approach, null, Time));
             }
 
@@ -493,9 +510,9 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>What broke on the acorn took its share of the acorn's way: as much as it takes to carry the pieces along.</summary>
         private void PassThrough()
         {
-            if (_through.Count > 0 && Acorn?.Body is { } body)
+            foreach ((PhysicsAcorn acorn, float mass, JVector into) in _through)
             {
-                foreach ((float mass, JVector into) in _through)
+                if (acorn.Body is { } body)
                 {
                     body.Velocity -= into * Share(mass, AcornMass);
                 }
@@ -504,34 +521,30 @@ namespace Bloomlings.Client.Meta.MiniGames
             _through.Clear();
         }
 
-        /// <summary>After each step of the world: the acorn is done with the table once it is off it (it goes on over the ground), has lain still, or has gone on too long.</summary>
-        private void TrackAcorn()
+        /// <summary>After each step of the world: the tables are done with an acorn once it is off them (it goes on over the ground), has lain still, or has gone on too long.</summary>
+        private void TrackAcorns()
         {
-            if (Acorn is not { Body: { } body } acorn)
+            for (int i = _acorns.Count - 1; i >= 0; i--)
             {
-                return;
-            }
-
-            _acornSteps++;
-            acorn.Still.Track(body);
-            if (Off(body.Position))
-            {
-                DropAcorn(acorn);
-            }
-            else if (acorn.Still.Steps >= StepsOf(AcornRest) || _acornSteps >= StepsOf(AcornSeconds))
-            {
-                RestAcorn();
+                PhysicsAcorn acorn = _acorns[i];
+                RigidBody body = acorn.Body!;
+                acorn.Steps++;
+                acorn.Still.Track(body);
+                if (Off(body.Position))
+                {
+                    DropAcorn(acorn);
+                }
+                else if (acorn.Still.Steps >= StepsOf(AcornRest) || acorn.Steps >= StepsOf(AcornSeconds))
+                {
+                    RestAcorn(acorn);
+                }
             }
         }
 
         /// <summary>The acorn is taken out of the table's world where it is, to fade there; what leaned on it comes to rest anew, and the shot waits for it.</summary>
-        private void RestAcorn()
+        private void RestAcorn(PhysicsAcorn acorn)
         {
-            if (Acorn is not { Body: { } body } acorn)
-            {
-                return;
-            }
-
+            RigidBody body = acorn.Body!;
             Loosen(body);
             acorn.Body = null;
             _world.Remove(body);
@@ -542,8 +555,11 @@ namespace Bloomlings.Client.Meta.MiniGames
         private void Spend(PhysicsAcorn acorn)
         {
             _spent.Add(acorn);
-            Acorn = null;
-            _rolling.Acorn = null;
+            _acorns.Remove(acorn);
+            if (acorn.Shot is { } shot)
+            {
+                shot.Acorn = null;
+            }
         }
     }
 }

@@ -234,11 +234,14 @@ pair, tables, shadows: sixteen moments of shadows on their way; the ground, the 
 against a true depth picture (how many places show the farther of two things, and which two), and whether taps strike what they show;
 `--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
 `--slingshot-play <table> <seed> <out dir> [shots] [shape]` a new player's run on a table (the casual bot's; `1` to `6`, `draft-1` …), a sheet of
-sixteen moments for each shot, so shots at a half fallen table are seen too (`--slingshot-camera 28` before it for the other view);
+sixteen moments for each shot, so shots at a half fallen table are seen too (`--slingshot-camera 28` before it for the other view); with `quick` at the end a tap about every
+second whatever still falls, one in three before Twig is ready, ten moments of each second with the rings, Twig and the sack;
+`--slingshot-motion [quick]` two shots at each table as video frames (`<out>/slingshot-motion/`), or a player in a hurry at the second, the
+fourth and the last (`<out>/slingshot-quick/`, 25 s at 30 frames a second: `ffmpeg -framerate 30 -i %04d.png -c:v libx264 -pix_fmt yuv420p out.mp4`);
 `--slingshot-time [frames] [packs]` the time the biggest table takes to draw, at rest and tumbling, a dozen of its things on the ground, six breaking (with `packs` also a packed one of 44 old things), each table's first frame and
 picture calls by what they draw, six breaks in one frame while the rest tumbles, what each kind's cut costs, and what the
 pictures and the forms hold in memory, table by table, with each sheet's time to paint on every core and on one (`0`: only these last);
-`--slingshot-ahead` plays every table and lists the pictures and forms a shot asks for that were not made before it (each would hold a
+`--slingshot-ahead` plays every table, every other shot over the one before it, and lists the pictures and forms a shot asks for that were not made before it (each would hold a
 phone's frame in the middle of the shot; the exit code is 1 when there is one).
 
 Both APKs play the Unity client's synthesized sounds (`ToneSynth`, linked) through a SoundPool and its haptic patterns

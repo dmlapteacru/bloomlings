@@ -2229,7 +2229,6 @@ namespace Bloomlings.Client.Tests
             (float u, float v) = SlingshotPhysicsBot.Simple(game);
             Assert.That(game.FireAt(u, v), Is.True);
             Assert.That(game.Acorns, Is.EqualTo(SlingshotPhysicsGame.StartAcorns - 1));
-            Assert.That(game.FireAt(u, v), Is.False, "no second shot while one plays");
             game.RunShot();
             Assert.That(game.Acorns, Is.EqualTo(SlingshotPhysicsGame.StartAcorns - 1), "two to start (the owner's word of 2026-12-15)");
             game.AddAcorns((int)(CasualAcorns.Sum() * 1.4) - game.Acorns);
@@ -2265,6 +2264,427 @@ namespace Bloomlings.Client.Tests
             Assert.That(empty.FireAt(-3f, 8f), Is.False, "no acorn, no shot");
             empty.AddAcorns(SlingshotGame.TestAcorns);
             Assert.That(empty.Acorns, Is.EqualTo(SlingshotGame.TestAcorns));
+        }
+
+        // ---- Shots over each other (the owner's word of 2026-12-22: about a second, and the second one can be shot) ----
+
+        /// <summary>Whole fixed steps of the game's clock, each told to <paramref name="each"/>.</summary>
+        private static void Steps(SlingshotPhysicsGame game, int steps, Action? each = null)
+        {
+            for (int i = 0; i < steps; i++)
+            {
+                game.Advance(SlingshotPhysicsGame.Step);
+                each?.Invoke();
+            }
+        }
+
+        private const int AcornFlight = 12, Reload = 54;
+
+        /// <summary>A game played by a player in a hurry: a shot every <see cref="Reload"/> steps at a thing it sees, moving or not.</summary>
+        private static SlingshotPhysicsGame Hurry(int stage, int seed, int shots, List<string>? states = null, Action<SlingshotPhysicsGame>? each = null)
+        {
+            var game = new SlingshotPhysicsGame(PhysicsItems.Stages, stage);
+            game.AddAcorns(shots);
+            var random = new Random(seed);
+            for (int shot = 0; shot < shots && game.Items.Count > 0; shot++)
+            {
+                (float u, float v) = SlingshotPhysicsBot.Casual(game, random);
+                PhysicsAim aim = game.Aim(u, v);
+                Steps(game, 19, () => each?.Invoke(game));
+                if (game.Items.Count > 0)
+                {
+                    game.FireAt(aim);
+                }
+
+                Steps(game, Reload - 19, () => each?.Invoke(game));
+                states?.Add(State(game) + game.Acting.Count + game.Hits.Count);
+            }
+
+            return game;
+        }
+
+        [Test]
+        public void ASecondShot_LeavesWhileThingsOfTheFirstStillFall_AndStrikesInTime()
+        {
+            int went = 0;
+            for (int stage = 0; stage < PhysicsItems.Stages.Count; stage++)
+            {
+                using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, stage);
+                var random = new Random(3 + stage);
+                (float u, float v) = SlingshotPhysicsBot.Casual(game, random);
+                Assert.That(game.FireAt(u, v), Is.True);
+                Steps(game, AcornFlight + 20);
+                Assert.That(game.Busy && game.Items.Any(i => i.Moving), Is.True, "things still fall");
+                PhysicsHit[] hits = game.Hits.ToArray();
+                (u, v) = SlingshotPhysicsBot.Casual(game, random, standing: true);
+                int target = game.ItemAt(u, v)?.Item.Id ?? -1, steps = game.Steps;
+                Assert.That(game.FireAt(u, v), Is.True, "and the next acorn leaves");
+                Assert.That((game.Acorns, game.Shots.Count, game.Flying), Is.EqualTo((SlingshotPhysicsGame.StartAcorns - 2, 2, true)));
+                Assert.That(game.Hits.Take(hits.Length), Is.EqualTo(hits), "what the first one did stays on the page");
+                var before = game.Items.ToDictionary(i => i.Id, i => i.X + i.Y + i.Z);
+                Steps(game, AcornFlight - 1);
+                Assert.That(game.Shots[1].Struck, Is.False);
+                went += game.Items.Any(i => Math.Abs(before[i.Id] - (i.X + i.Y + i.Z)) > 0.05f) ? 1 : 0;
+                Steps(game, 3);
+                Assert.That(game.Shots[1].Struck, Is.True, "a fifth of a second after it left, as any");
+                Assert.That(game.Steps - steps, Is.EqualTo(AcornFlight + 2));
+                Assert.That(game.Shots[1].StruckId, Is.EqualTo(target), "the thing it was shot at");
+                Assert.That(game.Shots[0].StruckId, Is.Not.EqualTo(-1), "and the first one keeps its own");
+                game.RunShot();
+                Assert.That((game.Busy, game.Acting.Count, game.Flying), Is.EqualTo((false, 0, false)));
+                Assert.That(game.Items.All(i => !i.Moving), Is.True, "all at rest at the end of both");
+            }
+
+            Assert.That(went, Is.GreaterThanOrEqualTo(4), "the tables do not wait for it");
+        }
+
+        [Test]
+        public void QuickShots_GiveTheSameTable_BitForBit()
+        {
+            foreach (int stage in new[] { 1, 5 })
+            {
+                List<string> a = new List<string>(), b = new List<string>();
+                using SlingshotPhysicsGame first = Hurry(stage, 11, 6, a), second = Hurry(stage, 11, 6, b);
+                Assert.That(b, Is.EqualTo(a), "the same taps at the same moments of the game's clock");
+                Assert.That(second.Hits.Select(h => (h.Id, h.Cause, h.At, Bits(h.X))), Is.EqualTo(first.Hits.Select(h => (h.Id, h.Cause, h.At, Bits(h.X)))));
+            }
+        }
+
+        [Test]
+        public void AShotThatHasTheTablesToItself_IsTheSame_ThroughATapOrAPoint()
+        {
+            // A player who waits gets what the balance was measured on, whether the page shoots at the thing or a bot at the point.
+            using SlingshotPhysicsGame point = new SlingshotPhysicsGame(PhysicsItems.Stages, 2), tap = new SlingshotPhysicsGame(PhysicsItems.Stages, 2);
+            var random = new Random(4);
+            for (int shot = 0; shot < 5; shot++)
+            {
+                (float u, float v) = SlingshotPhysicsBot.Casual(point, random);
+                point.AddAcorns(1);
+                tap.AddAcorns(1);
+                Assert.That(tap.Renew(tap.Aim(u, v), SlingshotPhysicsGame.FlightSeconds, 0.3f) is { } aim && tap.FireAt(aim), Is.True);
+                point.FireAt(u, v);
+                point.RunShot();
+                tap.RunShot();
+                Assert.That(State(tap), Is.EqualTo(State(point)));
+            }
+        }
+
+        [Test]
+        public void ATapOnAMovingThing_StrikesIt_WhereItHasGotTo()
+        {
+            // A block sliding along the table.
+            foreach (float speed in new[] { 1.6f, -1.6f, 1.2f })
+            {
+                using var game = On(P(PhysicsItemKind.Block, Mid - (Math.Sign(speed) * 1.4f)), P(PhysicsItemKind.Preserve, Mid - (Math.Sign(speed) * 2f), 0.8f));
+                PhysicsItem block = game.Items[0];
+                Assert.That(game.FireAt(-3f, 8f), Is.True, "a shot at nothing, so the world runs");
+                block.Body.SetActivationState(true);
+                block.Body.Friction = 0f;
+                block.Body.Velocity = new JVector(speed, 0f, 0f);
+                Steps(game, AcornFlight + 1);
+                (float u, float v) = On(game, block);
+                PhysicsAim aim = game.Aim(u, v);
+                Assert.That(aim.Id, Is.EqualTo(block.Id), "the tap picks what shows there now");
+                Steps(game, 19);
+                (float nu, _) = game.Where(aim);
+                Assert.That(Math.Abs(nu - u), Is.GreaterThan(0.07f), "it has gone on, and the ring with it");
+                Assert.That(game.Renew(aim, SlingshotPhysicsGame.FlightSeconds, 0.3f)?.Id, Is.EqualTo(block.Id));
+                Assert.That(game.FireAt(aim), Is.True);
+                PhysicsShot shot = game.Shots[1];
+                float led = shot.From.X;
+                Steps(game, AcornFlight - 1);
+                Assert.That(Math.Abs(shot.From.X - led), Is.LessThan(0.05f), "led right from the start: the flight does not bend");
+                Steps(game, 2);
+                Assert.That((shot.Struck, shot.StruckId), Is.EqualTo((true, block.Id)), "and is struck");
+                Assert.That(Math.Abs(shot.U - (float)PhysicsView.Project(block.X, block.Y, block.Z).U), Is.LessThan(0.3f), "the blow shows on it");
+            }
+        }
+
+        [Test]
+        public void ATap_NeverMeansAThingThatIsOffTheTables_OrBrokeMeanwhile()
+        {
+            using var game = On(P(PhysicsItemKind.Preserve, Mid), P(PhysicsItemKind.Block, Mid, 0.9f), P(PhysicsItemKind.Preserve, Mid + 2f));
+            PhysicsItem jar = game.Items[0], block = game.Items[1], far = game.Items[2];
+            (float u, float v) = On(game, jar);
+            PhysicsAim aim = game.Aim(u, v), other = game.Aim(On(game, far).U, On(game, far).V);
+            Assert.That(game.FireAt(-3f, 8f), Is.True);
+            game.Pop(jar);
+            game.RunShot();
+            Assert.That(game.Items, Has.No.Member(jar));
+            Assert.That(game.Renew(aim, 0.2f, 0.3f)?.Id, Is.EqualTo(block.Id), "the jar broke: what shows in its place");
+            Assert.That(game.Where(aim), Is.EqualTo((u, v)), "and the ring stays there");
+
+            // On its way over the edge: by the time an acorn gets there it is off, and nothing else is there.
+            game.AddAcorns(5);
+            Assert.That(game.FireAt(-3f, 8f), Is.True);
+            far.Body.SetActivationState(true);
+            far.Body.Position = new JVector(PhysicsView.TableWidth + 0.3f, 0.3f, 0f);
+            far.Body.Velocity = new JVector(1f, -2.5f, 0f);
+            Assert.That(game.Renew(other, 0.2f, 0.3f), Is.Null, "no acorn goes after a thing that will be off the table");
+            for (int i = 0; i < 40 && game.Items.Contains(far); i++)
+            {
+                Steps(game, 1);
+            }
+
+            Assert.That(game.Items, Has.No.Member(far));
+            Assert.That(game.Fallen, Has.Member(far));
+            Assert.That(game.Aim(PhysicsView.Project(far.X, far.Y, far.Z).U, PhysicsView.Project(far.X, far.Y, far.Z).V).Id, Is.Not.EqualTo(far.Id), "nor can it be tapped");
+        }
+
+        [Test]
+        public void AThingThatBreaksUnderAnAcornInTheAir_LeavesItToWhatIsBehind()
+        {
+            using var game = On(P(PhysicsItemKind.Preserve, Mid), P(PhysicsItemKind.Block, Mid, 0.9f));
+            game.AddAcorns(5);
+            PhysicsItem jar = game.Items[0], block = game.Items[1];
+            (float u, float v) = On(game, jar);
+            Assert.That(game.FireAt(-3f, 8f), Is.True);
+            Steps(game, AcornFlight + 2);
+            Assert.That(game.FireAt(u, v), Is.True);
+            Steps(game, 5);
+            game.Pop(jar);
+            Steps(game, AcornFlight);
+            Assert.That((game.Shots[1].Struck, game.Shots[1].StruckId), Is.EqualTo((true, block.Id)), "the line goes on to the block");
+        }
+
+        [Test]
+        public void AShot_CostsWhatItStrikesAHit_ThoughAKnockDidAMomentBefore()
+        {
+            using var game = On(P(PhysicsItemKind.Planter, Mid));
+            game.AddAcorns(3);
+            PhysicsItem planter = game.Items[0];
+            (float u, float v) = On(game, planter);
+            Assert.That(planter.Hp, Is.EqualTo(2));
+            game.FireAt(u, v);
+            Steps(game, 5);
+            game.FireAt(u, v);
+            Steps(game, AcornFlight + 6);
+            Assert.That(game.Items, Has.No.Member(planter), "two acorns close on each other are two hits");
+        }
+
+        [Test]
+        public void TheCombo_CountsOnOverQuickShots_AndStartsAnewAfterAPause()
+        {
+            Assert.That(SlingshotPhysicsGame.ComboKeep, Is.EqualTo(SlingshotPhysicsLook.ComboSeconds), "it counts for as long as its caption shows");
+            PhysicsPiece[] jars = Enumerable.Range(0, 6).Select(i => P(PhysicsItemKind.Preserve, 0.45f + (i * 0.9f))).ToArray();
+            using var game = On(jars);
+            game.AddAcorns(10);
+            PhysicsItem[] all = game.Items.ToArray();
+            for (int i = 0; i < 4; i++)
+            {
+                (float u, float v) = On(game, all[i]);
+                Assert.That(game.FireAt(u, v), Is.True);
+                float at = game.ComboU;
+                Steps(game, Reload);
+                Assert.That(game.Combo.Count, Is.EqualTo(i + 1), "one jar a shot, one more each");
+                Assert.That(game.ComboU, Is.EqualTo(i == 0 ? u : at), "where the first one struck: the caption stays in its place");
+            }
+
+            game.RunShot();
+            Steps(game, (int)(SlingshotPhysicsGame.ComboKeep * 60f) + 1);
+            Assert.That(game.Combo.Count, Is.EqualTo(4), "it stands while nothing new strikes");
+            (float lu, float lv) = On(game, all[4]);
+            game.FireAt(lu, lv);
+            Steps(game, AcornFlight + 3);
+            Assert.That((game.Combo.Count, game.ComboU), Is.EqualTo((1, lu)), "after a pause a new one");
+        }
+
+        [Test]
+        public void TheLastShotsPieces_StayOnThePage_WhenTheNextRunBegins()
+        {
+            using var game = On(P(PhysicsItemKind.Preserve, 1f), P(PhysicsItemKind.Preserve, 4f));
+            game.AddAcorns(5);
+            (float u, float v) = On(game, game.Items[1]);
+            Shoot(game, On(game, game.Items[0]));
+            PhysicsHit broke = game.Hits.First(h => h.Broke);
+            Assert.That(game.FireAt(u, v), Is.True);
+            Assert.That(game.Hits, Is.Empty, "the new run's own list");
+            Assert.That(game.EarlierHits, Has.Member(broke));
+            game.RunShot();
+            Steps(game, 150);
+            Assert.That(game.StageCleared, Is.True);
+        }
+
+        [Test]
+        public void NothingEnds_WhileAnAcornIsInTheAir()
+        {
+            // The first shot's things have all but come to rest as the next one leaves: the tables stay awake for it, and only what the
+            // last one leaves is put to rest.
+            using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, 3);
+            game.AddAcorns(10);
+            var random = new Random(8);
+            for (int shot = 0; shot < 8 && game.Items.Count > 0; shot++)
+            {
+                (float u, float v) = SlingshotPhysicsBot.Casual(game, random);
+                Assert.That(game.FireAt(u, v), Is.True);
+                for (int i = 0; i < Reload; i++)
+                {
+                    PhysicsItem[] borne = game.Items.Where(x => x.Kind == PhysicsItemKind.Beam && x.StillSteps > 30 && !game.Boards.Any(b => b.Over(x.X, x.Z))).ToArray();
+                    bool flying = game.Flying;
+                    game.Advance(SlingshotPhysicsGame.Step);
+                    Assert.That(!flying || game.Busy, Is.True, "still busy while one flies");
+                    Assert.That(!game.Busy || borne.All(b => game.Items.Contains(b)), Is.True, "a lintel at rest over the gap is never dropped in the middle of the shots");
+                }
+            }
+        }
+
+        [Test]
+        public void QuickPlay_LeavesNothingFrozenInTheAir_AndEndsSoonAfterTheLastShot()
+        {
+            for (int stage = 0; stage < PhysicsItems.Stages.Count; stage++)
+            {
+                using SlingshotPhysicsGame game = Hurry(stage, 20 + stage, 5);
+                float strike = game.Shots[game.Shots.Count - 1].StrikeAt;
+                game.RunShot();
+                Assert.That(game.Time - strike, Is.LessThan(SlingshotPhysicsGame.LastSeconds));
+                Assert.That(game.Items.All(i => i.Hp > 0 && !i.Moving), Is.True);
+                Assert.That(game.DropWhenWoken(1.5f), Is.LessThan(1f), "table " + (stage + 1) + ": nothing was left hanging");
+            }
+        }
+
+        [Test]
+        public void AnAcornStillInTheAir_AsTheTableIsEmptied_ComesBack_AndTheTableIsClearedOnce()
+        {
+            using var game = On(P(PhysicsItemKind.Preserve, Mid));
+            game.AddAcorns(3);
+            (float u, float v) = On(game, game.Items[0]);
+            Assert.That(game.FireAt(u, v), Is.True);
+            Steps(game, AcornFlight - 4);
+            Assert.That(game.FireAt(u, v), Is.True);
+            int left = game.Acorns;
+            Steps(game, 6);
+            Assert.That((game.Items.Count, game.Flying, game.StageCleared), Is.EqualTo((0, true, false)), "empty, one acorn still on its way");
+            Assert.That(game.Acorns, Is.EqualTo(left + 1), "it costs nothing");
+            Assert.That(game.FireAt(u, v), Is.False, "and nothing more is shot at an empty table");
+            game.NextStage();
+            Assert.That(game.Finished, Is.False, "not before it is over");
+            game.RunShot();
+            Assert.That((game.StageCleared, game.Acorns), Is.EqualTo((true, left + 1)));
+        }
+
+        [Test]
+        public void TheLastAcorn_IsShotWhileTheOneBeforeItStillWorks_ThenNoMore()
+        {
+            using var game = new SlingshotPhysicsGame(PhysicsItems.Stages, 5);
+            var random = new Random(2);
+            Assert.That(game.FireAt(SlingshotPhysicsBot.Casual(game, random).U, 0.5f), Is.True);
+            Steps(game, Reload);
+            (float u, float v) = SlingshotPhysicsBot.Casual(game, random);
+            Assert.That(game.FireAt(u, v), Is.True);
+            Assert.That(game.Acorns, Is.EqualTo(0));
+            Steps(game, Reload);
+            Assert.That(game.FireAt(u, v), Is.False);
+            game.RunShot();
+            Assert.That((game.Busy, game.StageCleared), Is.EqualTo((false, false)));
+            game.AddAcorns(1);
+            Assert.That(game.FireAt(u, v), Is.True, "won some more, it goes on");
+        }
+
+        [Test]
+        public void OnThePage_TapsBecomeShots_OneAboutASecond()
+        {
+            using var game = On(Enumerable.Range(0, 6).Select(i => P(PhysicsItemKind.Block, 0.45f + (i * 0.9f))).ToArray());
+            game.AddAcorns(8);
+            var twig = new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 6, 22, 37);
+            var taps = new SlingshotPhysicsTaps(new SlingshotWindUp(twig));
+            PhysicsItem[] all = game.Items.ToArray();
+            (float U, float V)[] on = all.Select(i => On(game, i)).ToArray();
+            float now = 5f;
+            var fired = new List<float>();
+            void Run(float seconds)
+            {
+                for (float until = now + seconds; now < until - 1e-4f;)
+                {
+                    now += 1f / 60f;
+                    if (taps.Update(game, now))
+                    {
+                        fired.Add(now);
+                    }
+                }
+            }
+
+            taps.Update(game, now);
+            Assert.That(taps.Tap(game, on[0].U, on[0].V, now, out _), Is.True);
+            Run(0.2f);
+            Assert.That(taps.Tap(game, on[1].U, on[1].V, now, out _), Is.True, "a tap that comes early is taken");
+            Assert.That(taps.NextAimed(game), Is.EqualTo(on[1]), "and its ring shows at once");
+            Run(0.3f);
+            Assert.That(taps.Tap(game, on[2].U, on[2].V, now, out _), Is.True, "a later one takes its place");
+            Assert.That(taps.Tap(game, on[2].U + 3f, on[2].V + 5f, now, out bool empty) || empty, Is.False, "a tap on nothing changes nothing");
+            Run(2f);
+            Assert.That(fired.Count, Is.EqualTo(2), "the first and the latest");
+            Assert.That(fired[1] - fired[0], Is.EqualTo(SlingshotPhysicsLook.ReloadSeconds).Within(0.02f), "nine tenths of a second between them");
+            Assert.That((all[0].Struck, all[1].Struck, all[2].Struck), Is.EqualTo((1, 0, 1)));
+
+            // The page closed for a minute between a tap and its release: nothing is lost, nothing jumps.
+            Assert.That(taps.Tap(game, on[3].U, on[3].V, now, out _), Is.True);
+            Run(0.1f);
+            now += 60f;
+            Assert.That(taps.Update(game, now), Is.False);
+            Run(0.35f);
+            Assert.That((fired.Count, game.Shots[game.Shots.Count - 1].StruckId), Is.EqualTo((3, -1)).Or.EqualTo((3, all[3].Id)));
+
+            // The last acorn is Twig's already: no tap can be the next one.
+            Run(3f);
+            while (game.Acorns > 1)
+            {
+                game.FireAt(-3f, 8f);
+            }
+
+            Run(3f);
+            Assert.That(taps.Tap(game, on[4].U, on[4].V, now, out _), Is.True);
+            Run(0.1f);
+            Assert.That(taps.Tap(game, on[5].U, on[5].V, now, out empty), Is.False);
+            Assert.That(empty, Is.True);
+        }
+
+        [Test]
+        public void OnThePage_WithTheTableEmptied_TwigKeepsHisAcorn()
+        {
+            using var game = On(P(PhysicsItemKind.Preserve, Mid));
+            game.AddAcorns(3);
+            var taps = new SlingshotPhysicsTaps(new SlingshotWindUp());
+            (float u, float v) = On(game, game.Items[0]);
+            float now = 0f;
+            taps.Update(game, now);
+            Assert.That(taps.Tap(game, u, v, now, out _), Is.True);
+            int left = game.Acorns - 1;
+            for (int i = 0; i < 300; i++)
+            {
+                taps.Update(game, now += 1f / 60f);
+                if (i == 24)
+                {
+                    Assert.That(game.Items.Count, Is.EqualTo(1), "still flying");
+                    Assert.That(taps.Tap(game, u, v, now, out _), Is.True, "impatient");
+                }
+            }
+
+            Assert.That((game.StageCleared, game.Acorns, taps.WindUp.Next, taps.WindUp.Winding), Is.EqualTo((true, left, ((float, float)?)null, false)), "one acorn for one jar");
+            Assert.That(taps.Tap(game, u, v, now, out bool empty) || empty, Is.False, "no taps on a cleared table");
+        }
+
+        [Test]
+        public void QuickPlay_IsNoTrap_NorAShortcut()
+        {
+            // The same seeds: a new player who waits, and one who taps every second at whatever shows (tools/slingshot-physics --quick 200 has the numbers).
+            const int seeds = 16;
+            double waits = 0, quick = 0;
+            for (int stage = 0; stage < PhysicsItems.Stages.Count; stage += 2)
+            {
+                int s = stage;
+                var runs = new (int Waits, PhysicsQuickRun Quick)[seeds];
+                System.Threading.Tasks.Parallel.For(0, seeds, seed =>
+                {
+                    Random one = new Random(((seed + 1) * 7919) + s), two = new Random(((seed + 1) * 7919) + s);
+                    runs[seed] = (SlingshotPhysicsBot.Play(PhysicsItems.Stages, s, (g, h) => SlingshotPhysicsBot.Casual(g, one)).Shots,
+                        SlingshotPhysicsBot.PlayQuick(PhysicsItems.Stages, s, g => SlingshotPhysicsBot.Casual(g, two), () => 0.95f + (0.2f * (float)two.NextDouble())));
+                });
+                Assert.That(runs.All(r => r.Quick.Cleared), Is.True, "no dead end on table " + (stage + 1));
+                waits += runs.Average(r => r.Waits);
+                quick += runs.Average(r => r.Quick.Shots);
+            }
+
+            Assert.That(quick / waits, Is.InRange(0.85, 1.2), $"acorns: {quick:0.0} against {waits:0.0}");
         }
 
         [Test]
