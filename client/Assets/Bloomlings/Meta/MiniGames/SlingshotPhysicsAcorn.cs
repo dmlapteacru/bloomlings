@@ -195,7 +195,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         private readonly List<PhysicsTouch> _touches = new List<PhysicsTouch>();
         private readonly List<(float Mass, JVector Into)> _through = new List<(float, JVector)>();
         private JVector _acornFrom, _acornWay;
-        private int _acornSteps, _acornTouched;
+        private PhysicsItem? _aimed;
+        private int _acornSteps, _acornTouched, _struckAt;
 
         /// <summary>The shot's acorn as a body from the strike until it leaves the table or has lain still on it; null before the strike and after.</summary>
         public PhysicsAcorn? Acorn { get; private set; }
@@ -223,7 +224,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// Where the acorn, a ball, comes to touch the thing tapped before anything else: its middle there and its way. It comes the way
         /// of the shot (<see cref="AcornWay"/>) through the point tapped; when something beside or before that point is in the ball's way, by as
         /// little beside it as lets it past (within its own radius); and when nothing does (the top of what stands behind something as
-        /// tall), down along the viewer's line. What is seen only through a slit no ball gets through leaves it to what it meets.
+        /// tall), down along the viewer's line. What is seen only through a slit no ball gets through leaves it to what it meets on that line.
         /// Null <paramref name="target"/>: a shot at nothing, which may brush something on its way.
         /// </summary>
         private (JVector At, JVector Way) Approach(in JVector point, PhysicsItem? target)
@@ -245,7 +246,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                         JVector start = Clear(through, way) - (way * RunUp);
                         (PhysicsItem? met, float along, float next) = Met(start, way, RunUp + Beyond);
                         JVector at = start + (way * (met != null ? along + Kiss : RunUp));
-                        first ??= (at, way);
+                        first ??= from == 1 || target == null ? (at, way) : ((JVector, JVector)?)null;
                         if (met == target)
                         {
                             if (target == null || next - along > Alone)
@@ -448,8 +449,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
                 item.LastTouch = _shotSteps;
                 item.Struck++;
-                bool first = StruckId < 0;
-                StruckId = first ? item.Id : StruckId;
+                // The first thing it touches; of two it touches in the same step, the one tapped.
+                bool first = StruckId < 0 || (item == _aimed && _shotSteps == _struckAt);
+                (StruckId, _struckAt) = first ? (item.Id, _shotSteps) : (StruckId, _struckAt);
                 float took = approach * Share(AcornMass, item.Mass);
                 if (approach >= TouchFrom)
                 {

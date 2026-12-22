@@ -136,7 +136,7 @@ namespace Bloomlings.Client.Tests
         public void TheDrawnBand_EasesBackOverTheWindUp_ReleasesAtItsTime_AndSnapsBackToRest()
         {
             const float Wind = SlingshotPhysicsLook.WindUpSeconds, Snap = SlingshotPhysicsLook.SnapSeconds;
-            Assert.That(Wind, Is.InRange(0.35f, 0.45f), "the placeholder's wind-up");
+            Assert.That(Wind, Is.InRange(0.25f, 0.35f), "the placeholder's wind-up, as long as the owner's frames'");
             Assert.That(SlingshotPhysicsLook.Draw(-1f), Is.EqualTo(0f), "at rest before a tap");
             Assert.That(SlingshotPhysicsLook.Draw(0f), Is.EqualTo(0f), "the band starts at rest");
             float last = 0f;
@@ -145,7 +145,7 @@ namespace Bloomlings.Client.Tests
                 float draw = SlingshotPhysicsLook.Draw(t);
                 Assert.That(draw, Is.GreaterThanOrEqualTo(last), "it only goes back during the wind-up (" + t + ")");
                 Assert.That(draw, Is.InRange(0f, 1f));
-                Assert.That(draw - last, Is.LessThan(0.08f), "smoothly, no jump (" + t + ")");
+                Assert.That(draw - last, Is.LessThan(0.1f), "smoothly, no jump (" + t + ")");
                 last = draw;
             }
 
@@ -253,6 +253,27 @@ namespace Bloomlings.Client.Tests
             Assert.That(windUp.Tap(5f, 6f, 4.7f, busy: false), Is.False, "no tap until they are over");
             Assert.That(windUp.Frame(4f + twig.Seconds), Is.EqualTo(0), "then Twig rests");
             Assert.That(windUp.Tap(5f, 6f, 4f + twig.Seconds, busy: false), Is.True);
+        }
+
+        [Test]
+        public void AShortenedWindUp_EntersLate_LeavesOutTheHeldDraw_AndStillReleasesAtTheReleaseFrame()
+        {
+            // The owner's word of 2026-12-22: the shot answers at once. The frames are the owner's; a tap enters among them where Twig
+            // starts to draw the band back and goes over the ones he only holds it in.
+            var twig = new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 6, 22, 37);
+            Assert.That(twig.ReleaseSeconds, Is.EqualTo((16f + 3f) / 60f).Within(1e-5f));
+            Assert.That(twig.Seconds, Is.EqualTo((19f + 34f) / 60f).Within(1e-5f));
+            var played = Enumerable.Range(0, 53).Select(i => twig.FrameAt(i / 60f)).ToList();
+            Assert.That(played, Is.EqualTo(Enumerable.Range(6, 16).Concat(Enumerable.Range(37, 37))));
+            Assert.That((twig.FrameAt(-1f), twig.FrameAt(twig.Seconds)), Is.EqualTo((0, 0)), "at rest frame 0");
+            var windUp = new SlingshotWindUp(twig);
+            windUp.Tap(1f, 1f, 10f, busy: false);
+            Assert.That(windUp.Frame(10f + twig.ReleaseSeconds), Is.EqualTo(40), "due on the release frame");
+            Assert.That(Enumerable.Range(1, 4).Select(n => twig.Ahead(-1f, n)), Is.EqualTo(new[] { 6, 7, 8, 9 }), "at rest a shot's first frames are asked for");
+            Assert.That(Enumerable.Range(1, 3).Select(n => twig.Ahead(14f / 60f, n)), Is.EqualTo(new[] { 21, 37, 38 }), "then the ones to come");
+            Assert.Throws<ArgumentException>(() => new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 41));
+            Assert.Throws<ArgumentException>(() => new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 6, 22, 41));
+            Assert.Throws<ArgumentException>(() => new TwigSlingAnimation(74, 60f, 40, 600f, 700f, 1150f, 6, 22, 20));
         }
 
         [Test]
@@ -397,7 +418,7 @@ namespace Bloomlings.Client.Tests
         public void TheFlight_EndsAsTheBodySetsOff_WithNoJumpOnThePage()
         {
             // The page's flight hands the acorn over to its body at the strike: at the same place, as big as the body, going up the
-            // page about as fast as the body that flies on into the scene.
+            // page still (it is there in a fifth of a second, straight, and stops at what it strikes).
             Assert.That(SlingshotPhysicsLook.AcornCells * SlingshotPhysicsLook.AcornFar, Is.EqualTo(2f * SlingshotPhysicsGame.AcornRadius).Within(0.01f), "drawn as big as it is");
             foreach ((float x, float y, float z) in new[] { (PhysicsView.Mid, 0.5f, -1f), (1f, 1.8f, 0.2f), (5.6f, 3.9f, 0.6f) })
             {
@@ -406,10 +427,9 @@ namespace Bloomlings.Client.Tests
                 (float bx, float by, float bz, _) = SlingshotPhysicsLook.Flight(SlingshotPhysicsLook.PouchX, -4f, -6.4f, x, y, z, 1f - Back);
                 (float u0, float v0, float d0) = PhysicsView.Project(bx, by, bz);
                 float seconds = Back * SlingshotPhysicsGame.FlightSeconds;
-                float up = (v1 - v0) / seconds, body = SlingshotPhysicsGame.StrikeSpeed * (float)Math.Sin(PhysicsView.Pitch);
-                Assert.That(up, Is.InRange(0f, body + 3f), "up the page at " + up + " cells a second, the body then at about " + body);
-                Assert.That((d1 - d0) / seconds, Is.InRange(0.7f * SlingshotPhysicsGame.StrikeSpeed, 1.3f * SlingshotPhysicsGame.StrikeSpeed), "into the scene about as fast as the body");
-                Assert.That(Math.Abs(u1 - u0) / seconds, Is.LessThan(9f));
+                Assert.That((v1 - v0) / seconds, Is.InRange(10f, 45f), "up the page to the last");
+                Assert.That((d1 - d0) / seconds, Is.GreaterThan(SlingshotPhysicsGame.StrikeSpeed), "into the scene no slower than the body goes on");
+                Assert.That(Math.Abs(u1 - u0) / seconds, Is.LessThan(18f));
             }
         }
 #endif

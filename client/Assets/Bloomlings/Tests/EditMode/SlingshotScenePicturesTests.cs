@@ -229,8 +229,8 @@ namespace Bloomlings.Client.Tests
             TwigSlingAnimation? twig = TwigSlingAnimation.Parse(File.ReadAllText(Path.Combine(folder, OwnerPictures.TwigSlingData)));
             Assert.That(twig, Is.Not.Null, "twig-sling.json parses");
             Assert.That(twig!.Still, Is.False, "the owner's frames, no longer the still");
-            Assert.That((twig.Frames, twig.Fps, twig.ReleaseFrame), Is.EqualTo((74, 36f, 40)), "the video's frames but 1-6 and 7 back to rest, 36 a second (2026-12-17: faster shots), the release at 40");
-            Assert.That(twig.ReleaseSeconds, Is.LessThan(1.2f), "the acorn leaves within 1.2 s of the tap");
+            Assert.That((twig.Frames, twig.Fps, twig.ReleaseFrame), Is.EqualTo((74, 60f, 40)), "the video's frames but 1-6 and 7 back to rest, 60 a second (2026-12-22: the shot answers at once), the release at 40");
+            Assert.That(twig.ReleaseSeconds, Is.LessThan(0.35f), "the acorn leaves within a third of a second of the tap (and strikes a fifth of a second later)");
             Assert.That(twig.ReleaseSeconds, Is.LessThan(twig.Seconds), "the follow-through after the release");
             for (int i = 0; i < twig.Frames; i++)
             {

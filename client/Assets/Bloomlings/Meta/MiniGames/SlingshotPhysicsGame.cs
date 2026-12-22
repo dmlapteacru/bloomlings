@@ -517,8 +517,10 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             // Nothing moves between shots, so the line finds now what the acorn strikes when it lands.
+            _aimed = null;
             if (Cast(u, v) is { } found)
             {
+                _aimed = found.Item;
                 _targetPoint = found.At;
                 (_acornFrom, _acornWay) = Approach(_targetPoint, found.Item);
             }
@@ -1166,6 +1168,7 @@ namespace Bloomlings.Client.Meta.MiniGames
             _rolling.Acorn = null;
             Strike = null;
             StruckId = -1;
+            _aimed = null;
             _world.Dispose();
             _ground.Dispose();
             _world = NewWorld(_impacts, _rolling);

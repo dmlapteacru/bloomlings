@@ -340,12 +340,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             // kind, code, material, flat outline (shape, fall, width, height, detail: the interim 2D drawing), density (a cubic
             // cell), friction, restitution; then, named, the rolling resistance and how a hollow one's weight lies.
             //
-            // The masses that come of it (density x the volume of its solids), as in life but squeezed so that light things carry
-            // heavy ones and heavy ones light in one stack (about 12 to 1 from the boulder to a pebble):
-            //   pebble 0.10, plate 0.13, plank 0.14 a cell of its length, apple, ball and yarn 0.15, small jar 0.16, cup 0.17,
-            //   can 0.20, vase 0.26, brick 0.27, cobble 0.28, bottle 0.29, watering can 0.32, boot 0.35, keg (an empty one, for the
-            //   show) and pot 0.49, jar 0.55, big stone, birdhouse and honey pot 0.67, crate 0.75, slab 1.25 a cell of its length,
-            //   post 1.29, large jar 1.31, boulder 1.33. (A slab over a cell long is the one heavier thing: a lintel, not a shelf.)
+            // The masses that come of it (density x the volume of its solids), beside the acorn's 1 (the recordings of 2026-12-22: a
+            // hollow thing a third to a half of the ball that fells it, a stone beam three times it), squeezed so that light things
+            // carry heavy ones in one stack:
+            //   plate 0.13, plank 0.14 a cell of its length, apple, ball and yarn 0.15, small jar 0.16, cup 0.17, pebble and can 0.20,
+            //   vase 0.26, brick 0.27, bottle 0.29, watering can 0.32, boot 0.35, keg (an empty one, for the show) and pot 0.49,
+            //   jar 0.55, cobble 0.56, birdhouse and honey pot 0.67, crate 0.75, large jar 1.31, big stone 1.34, slab 2.5 a cell of its
+            //   length, post 2.6, boulder 2.7. (The stones weighed half as much while the acorn weighed 0.6: it went on past them.)
             // The keg, the crate and the honey pot weighed 1.26, 1.10 and 0.94 until the packed tables (2026-12-22): one such
             // thing was then a shot of its own, two rows of them never went over together.
             new PhysicsItemSpec(PhysicsItemKind.Jar, 'g', PhysicsMaterial.Glass, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.64f, 0.78f, 0.08f, 1.2f, 0.4f, 0.05f, rolling: 0.12f),
@@ -365,13 +366,13 @@ namespace Bloomlings.Client.Meta.MiniGames
             new PhysicsItemSpec(PhysicsItemKind.Ball, 'm', PhysicsMaterial.Rubber, PhysicsShape.Circle, PhysicsFall.Bouncer, 0.48f, 0.48f, 0f, 1.2f, 0.9f, 0.55f, rolling: 0.1f, wall: 0.06f),
             new PhysicsItemSpec(PhysicsItemKind.Yarn, 'y', PhysicsMaterial.Wool, PhysicsShape.Circle, PhysicsFall.Roller, 0.52f, 0.52f, 0f, 1f, 1f, 0f, rolling: 0.25f),
             new PhysicsItemSpec(PhysicsItemKind.Boot, 's', PhysicsMaterial.Rubber, PhysicsShape.Boot, PhysicsFall.Tippy, 0.66f, 0.84f, 0.38f, 1.45f, 0.95f, 0.2f, rolling: 0.15f, wall: 0.05f),
-            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, 0.42f, 0.06f, 2.8f, 0.95f, 0f),
-            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 2.8f, 0.95f, 0f),
-            new PhysicsItemSpec(PhysicsItemKind.Boulder, 'o', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Crusher, 0.86f, 0.6f, 0.12f, 2.9f, 0.95f, 0f, rolling: 0.23f),
+            new PhysicsItemSpec(PhysicsItemKind.Slab, '#', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Beam, 1f, 0.42f, 0.06f, 5.6f, 0.95f, 0f),
+            new PhysicsItemSpec(PhysicsItemKind.Post, '|', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Tippy, 0.42f, 1.26f, 0.06f, 5.6f, 0.95f, 0f),
+            new PhysicsItemSpec(PhysicsItemKind.Boulder, 'o', PhysicsMaterial.Moss, PhysicsShape.Chamfer, PhysicsFall.Crusher, 0.86f, 0.6f, 0.12f, 5.8f, 0.95f, 0f, rolling: 0.23f),
 
             // The stones tumble a turn or two and settle on a flat, as dense as the mossy stone; the brick is the clay pot's clay,
             // rough and steady in a wall.
-            new PhysicsItemSpec(PhysicsItemKind.Stone, 'q', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.52f, 0.38f, 0.1f, 2.8f, 0.85f, 0.05f, rolling: 0.19f),
+            new PhysicsItemSpec(PhysicsItemKind.Stone, 'q', PhysicsMaterial.Stone, PhysicsShape.Chamfer, PhysicsFall.Roller, 0.52f, 0.38f, 0.1f, 5.6f, 0.85f, 0.05f, rolling: 0.19f),
             new PhysicsItemSpec(PhysicsItemKind.Brick, 'k', PhysicsMaterial.Clay, PhysicsShape.Chamfer, PhysicsFall.Stable, 0.72f, 0.26f, 0.03f, 2.1f, 0.8f, 0.02f),
         };
 
