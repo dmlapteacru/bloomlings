@@ -8,7 +8,8 @@ call its animations with the buttons as with the video hero".
   `SprigDefault_Satchel.fbx` (the satchel), `SprigDefault@Anims.fbx` (the clips Idle 105, LookInBag 64, Joy 60 and Wave 77
   frames at 24 a second) and `SprigDefault.manifest.json`. Source only: the game carries no model.
   Since the owner's second export of that day ("replace it with this, I improved it a little") the hands are smooth
-  mittens with a thumb, one mesh with the body: the separate `Fist.L` / `Fist.R` that swapped in by scale are gone. The clips keep their
+  mittens with a thumb, one mesh with the body: the separate `Fist.L` / `Fist.R` that swapped in by scale are gone. The mittens are
+  meant ("as intended, keep the mittens", the same day). The clips keep their
   lengths. A new export replaces the four files; then render and pack again.
 - `render.py` (with `fbxskin.py`): renders every clip offline to transparent PNG, from the front through one fixed camera, in a
   light matched to the video Sprig's (`team-sprig-bag`), the hero about as tall in pixels as in his video.
