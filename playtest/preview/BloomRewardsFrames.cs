@@ -10,7 +10,7 @@ namespace Bloomlings.Playtest.Preview
     /// <summary>
     /// The popup of Home's progress bar (the owner's mockup "Bloom Rewards" of 2026-12-19; frames 730–735): a tap on the bar
     /// opens it over Home with the milestones' rewards from the oldest at the bottom; a player at Level 30, one at Level 4 with
-    /// nothing granted yet, one at Level 161 with two granted under the next, the gold climbing as it opens, the rows scrolled
+    /// nothing granted yet, one at Level 161 with two granted under the next, the fill climbing as it opens, the rows scrolled
     /// to the top, and its explainer.
     /// </summary>
     public static partial class Fixtures
@@ -32,7 +32,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             // The popup's parts, and each whole row in view: its level on its node, a granted one's check, the next one's and
-            // later ones' rewards (coins "+N"), a padlock ahead, the divider between.
+            // later ones' rewards (coins "+N"), a padlock ahead, no divider.
             BloomRewardsRegions ExpectPopup(DesignApp app, SkiaPainter p, int highest)
             {
                 p.Slots.Clear();
@@ -73,11 +73,11 @@ namespace Bloomlings.Playtest.Preview
                 Expect(shown >= 3, "at least three whole rows in view (" + shown + ")");
                 Expect(!claimed || p.Slots.Contains("ui.check.round") || p.Slots.Contains("ui.badge.ball/green"), "the check on a granted milestone");
                 Expect(!later || p.Slots.Contains("ui.album.padlock"), "the padlock on the milestones ahead");
-                Expect(p.Slots.Contains("ui.bloompass.divider") == (current > 0), "the gold divider over the granted milestones");
+                Expect(!p.Slots.Contains("ui.bloompass.divider") && !p.Slots.Contains("ui.bloompass.fx"), "no divider and no sparkles: the pass' alone");
                 return r;
             }
 
-            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (only the check in its middle), the gold divider, Level 50 next on the gold card breathing (its coins and the Daisy Frame), the ones further on dimmed with padlocks, all on the pass' cards in leaf green", (p, data) =>
+            yield return new Fixture(730, "bloomrewards", "Home at Level 30, its progress bar tapped (the popup closed by its red close and opened again): Bloom Rewards, the game's wooden sign with the blue (i) and the red close, Home's bar at 4/25, \"21 wins to go\", Level 25 granted at the bottom (light green, only the check in its middle), Level 50 next breathing (its coins and the Daisy Frame), the ones further on with padlocks, all on cream cards", (p, data) =>
             {
                 DesignApp app = Open(p, data, 29, 0.4f);
                 BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, BloomRewardsCard.Steps(app).Count, 1);
@@ -91,12 +91,12 @@ namespace Bloomlings.Playtest.Preview
                 ExpectPopup(app, p, 29);
             });
 
-            yield return new Fixture(731, "bloomrewards-fresh", "Bloom Rewards at Level 4: nothing granted yet, Level 25 the next one at the bottom of the well, the whole well dimmed without a divider, \"22 wins to go\"", (p, data) =>
+            yield return new Fixture(731, "bloomrewards-fresh", "Bloom Rewards at Level 4: nothing granted yet, Level 25 the next one at the bottom of the well, \"22 wins to go\"", (p, data) =>
             {
                 DesignApp app = Open(p, data, 3, 1.4f);
                 BloomRewardsRegions r = ExpectPopup(app, p, 3);
                 Expect(BloomRewardsCard.Steps(app)[0].State == BloomRowState.Current, "the first row the next milestone");
-                Expect(BloomRewardsLook.Fill(r, 0, 2f) == null, "no gold while nothing is granted");
+                Expect(BloomRewardsLook.Fill(r, 0, 2f) == null, "no fill while nothing is granted");
             });
 
             yield return new Fixture(732, "bloomrewards-deep", "Bloom Rewards at Level 161: Levels 125 and 150 granted at the bottom, 175 next, 200 further on with all its rewards (its coins, a charge of every booster, the item)", (p, data) =>
@@ -115,14 +115,14 @@ namespace Bloomlings.Playtest.Preview
                 Expect(BloomRewardsCard.Rewards(p, steps[current + 1].Grant!).Count >= 5, "Level 200's coins, boosters and item side by side");
             });
 
-            yield return new Fixture(733, "bloomrewards-opening", "Bloom Rewards opening at Level 161: the card popping in, the bar's fill and the track's gold on their way up, a granted node popping as the gold passes", (p, data) =>
+            yield return new Fixture(733, "bloomrewards-opening", "Bloom Rewards opening at Level 161: the card popping in, the bar's and the track's fills on their way up, a granted node popping as the fill passes", (p, data) =>
             {
                 DesignApp app = Open(p, data, 160, BloomRewardsLook.ClimbSeconds * 0.45f);
                 Expect(p.Slots.Contains("ui.bloomrewards.track"), "the track");
                 IReadOnlyList<BloomStep> steps = BloomRewardsCard.Steps(app);
                 int current = BloomRewardsLook.CurrentIndex(steps);
                 BloomRewardsRegions r = BloomRewardsCard.Regions(p, app, steps.Count, current);
-                Expect(BloomRewardsLook.Fill(r, current, BloomRewardsLook.ClimbSeconds * 0.45f) is Box fill && fill.Top > r.Rows[current].Bottom, "the gold on its way up");
+                Expect(BloomRewardsLook.Fill(r, current, BloomRewardsLook.ClimbSeconds * 0.45f) is Box fill && fill.Top > r.Rows[current].Bottom, "the fill on its way up");
             });
 
             yield return new Fixture(734, "bloomrewards-scrolled", "Bloom Rewards at Level 161 dragged down: the rows scrolled to the top, Level 350 the last one shown with its padlock", (p, data) =>

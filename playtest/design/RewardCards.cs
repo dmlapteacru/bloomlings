@@ -11,8 +11,8 @@ namespace Bloomlings.Playtest.Design
     /// The Bloom Pass' reward cards and what stands round them, shared by the pass' page (<see cref="BloomPassScreen"/>) and the
     /// popups that open from a progress bar with rewards (<see cref="BloomRewardsCard"/>, <see cref="MiniGameStagesCard"/>), so one
     /// look serves them all (the owner's word of 2026-12-21: "this is the ideal; bring the popups to this format, the cream popup and
-    /// the same cards as in the pass, in texture and structure"): the card stretched by its middle with a gold one's shimmer, beam
-    /// and rising motes, the count in the offers' letters, the check and the padlock over its corner, the numbered node, the gold
+    /// the same cards as in the pass, in texture and structure"; since his word of 2026-12-22 the popups' cards are cream, still, and
+    /// without the divider): the card stretched by its middle with a gold one's shimmer, beam and rising motes (the pass'), the count in the offers' letters, the check and the padlock over its corner, the numbered node, the gold
     /// divider with the padlock disc and the time left on the cream pill.
     /// </summary>
     internal static class RewardCards
@@ -321,35 +321,24 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly string s_panel = PainterBase.DecorPrefix + OwnerPictures.BloomRewardsCard;
 
-        private static readonly RewardTheme[] s_themes = { RewardTheme.Leaf, RewardTheme.Berry, RewardTheme.Dew };
+        private static readonly string s_cream = PainterBase.DecorPrefix + OwnerPictures.RewardCard(false), s_claimed = PainterBase.DecorPrefix + OwnerPictures.RewardCard(true);
 
-        private static readonly string[] s_cards = Array.ConvertAll(s_themes, t => PainterBase.DecorPrefix + OwnerPictures.RewardCard(t));
-
-        private static readonly string[] s_wells = Array.ConvertAll(s_themes, t => PainterBase.DecorPrefix + OwnerPictures.RewardWell(t));
-
-        /// <summary>A popup's well, track and dim in its theme's colours (the berry red ones the pass').</summary>
-        private static (Rgba Well, Rgba Track, Rgba Dim) Colors(RewardTheme theme) => theme switch
-        {
-            RewardTheme.Berry => (C.BloomPassWell, C.BloomPassTrack, C.BloomPassDim),
-            RewardTheme.Dew => (C.RewardsDewWell, C.RewardsDewTrack, C.RewardsDewDim),
-            _ => (C.BloomRewardsWell, C.BloomRewardsTrackPale, C.BloomRewardsDim),
-        };
+        private static readonly string[] s_wells = Array.ConvertAll(new[] { RewardTheme.Leaf, RewardTheme.Sand }, t => PainterBase.DecorPrefix + OwnerPictures.RewardWell(t));
 
         /// <summary>
-        /// A reward popup's well as the pass' (<see cref="BloomRewardsRegions"/>, the rows running up): the theme's well with round
-        /// corners, the rows not reached yet dimmed, the track with its gold climbing to the divider, the beams and motes of the gold
-        /// cards, each card with its shimmer, a reached one's only the check in its middle, the others' rewards (<paramref name="content"/>)
-        /// and the padlock over a later one's corner, the nodes (a reached one popping as the gold passes, the current one bigger and breathing
-        /// with its card), and the divider: the disc popping in as the gold reaches it, the line growing out of it.
+        /// A reward popup's well (<see cref="BloomRewardsRegions"/>, the rows running up): the theme's well with round corners, the
+        /// track with its lime fill climbing to the current node, each card cream with its rewards (<paramref name="content"/>) and the
+        /// padlock over a later one's corner, a reached one light green with only the check in its middle, and the nodes (a reached one
+        /// popping as the fill passes, the current one bigger and breathing with its card). The sparkles, the gold cards and the
+        /// divider are the pass' alone (the owner's word of 2026-12-22).
         /// </summary>
         /// <param name="reached">How many rows from the bottom are reached (the next one is the current one).</param>
-        /// <param name="gold">Whether a row's card is gold.</param>
         /// <param name="number">A row's node's text.</param>
         /// <param name="content">Draws a row's rewards on its card (as drawn: breathing).</param>
-        public static void Road(IPainter p, BloomRewardsRegions r, RewardTheme theme, int reached, float since, float now, Func<int, bool> gold, Func<int, string> number, Action<int, Box> content)
+        public static void Road(IPainter p, BloomRewardsRegions r, RewardTheme theme, int reached, float since, Func<int, string> number, Action<int, Box> content)
         {
-            float k = r.K, radius = BloomRewardsLook.WellRadius * k;
-            (Rgba well, Rgba track, Rgba dim) = Colors(theme);
+            float radius = BloomRewardsLook.WellRadius * r.K;
+            (Rgba well, Rgba track) = theme == RewardTheme.Sand ? (C.RewardsSandWell, C.RewardsSandTrack) : (C.BloomRewardsWell, C.BloomRewardsTrackPale);
             string picture = s_wells[(int)theme];
             p.Mark("ui.bloomrewards.well");
             p.PushClipRound(r.Well, radius);
@@ -361,28 +350,14 @@ namespace Bloomlings.Playtest.Design
                 p.Sprite(picture, Box.FromCenter(r.Well.CenterX, r.Well.CenterY, size.Width * cover, size.Height * cover));
             }
 
-            if (BloomRewardsLook.DimTo(r, reached) is float dimTo && dimTo > r.Well.Top)
-            {
-                p.FillRect(new Box(r.Well.Left, r.Well.Top, r.Well.Right, Math.Min(r.Well.Bottom, dimTo)), dim.WithAlpha(BloomPassLook.DimAlpha));
-            }
-
             p.Mark("ui.bloomrewards.track");
             p.FillRound(r.Track, r.Track.Width / 2f, track);
             if (BloomRewardsLook.Fill(r, reached, since) is Box fill)
             {
-                p.FillRound(fill, fill.Width / 2f, C.BloomPassTrackFill);
+                p.FillRound(fill, fill.Width / 2f, C.BloomRewardsTrack);
             }
 
             int count = r.Rows.Count;
-            for (int i = 0; i < count; i++)
-            {
-                if (gold(i))
-                {
-                    Beam(p, r.Rows[i], r.View, i + 1, now);
-                    Motes(p, r.Rows[i], r.View, i + 1, now);
-                }
-            }
-
             float breath = BloomRewardsLook.Breath(since);
             for (int i = 0; i < count; i++)
             {
@@ -391,10 +366,9 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                bool golden = gold(i);
                 Box row = i == reached ? r.Rows[i].Scale(breath, breath) : r.Rows[i];
                 p.Mark("ui.bloomrewards.row");
-                Face(p, row, golden ? Gold : s_cards[(int)theme], golden, golden ? BloomPassLook.Shimmer(now, i) : -1f);
+                Face(p, row, i < reached ? s_claimed : s_cream, false, -1f);
                 BloomRowParts parts = BloomRewardsLook.Row(row, 0);
                 if (i < reached)
                 {
@@ -427,12 +401,6 @@ namespace Bloomlings.Playtest.Design
                 p.Mark("ui.bloomrewards.node");
                 string text = number(i);
                 Node(p, r.Nodes[i].Scale(scale, scale), text, state, text.Length > 3 ? 0.34f : 0.44f);
-            }
-
-            if (BloomRewardsLook.LineAt(r.Rows, reached) is float y && BloomRewardsLook.DiscScale(since) is float disc && disc > 0f)
-            {
-                (Box line, Box discBox) = BloomRewardsLook.Divider(r, y, BloomRewardsLook.LineGrowth(since));
-                Divider(p, line, discBox, k, disc, 1f);
             }
 
             p.PopClip();

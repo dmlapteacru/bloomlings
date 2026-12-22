@@ -1,19 +1,19 @@
-"""Recolours Bloom Rewards' gold reward card into the reward cards of the Bloom Pass and of the reward popups, and Bloom
-Rewards' green well into the popups' other two wells.
+"""Recolours Bloom Rewards' gold reward card into the reward cards of the Bloom Pass, and Bloom Rewards' green well into the
+neutral sand well of the mini-games' stages popup.
 
 The owner's word of 2026-12-21 ("can the Free cards be red? and the gold ones more golden"): the free row's card is the
 same card with its rays in crimson, the premium row's in a deeper, more saturated gold than Bloom Rewards' pale one.
-His next word of that day ("bring the popups a progress bar with rewards opens to this format: the cream popup and the
-cards as in the pass, in texture and structure"): the same card in leaf green and dew blue, and his green well with its
-faint leaves in berry red and dew blue, so each popup's cards stand tone on tone on its well as the pass' crimson ones do.
+His word of 2026-12-22 ("in the mini-games the cards simply cream, the background more neutral, not tied to an event or the
+pass"): the popups' cards are his own cream and light green ones (tools/bloom-rewards), so the leaf green and dew blue cards
+and the berry red and dew blue wells of the day before are gone, and his green well with its faint leaves comes in sand.
 Each pixel's brightness over the picture (a card's rim's dark edge to its rays' light middle) is mapped onto a ramp of the
 new colour, the alpha kept, so the rim, the bevel, the rays and the leaves stay as the owner drew them.
 
     python3 -I tools/bloom-pass/recolour_cards.py
 
 reads  tools/bloom-rewards/source/Reward_Active.png and Track_Green.png
-writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/bloompass-card-free.png, bloompass-card-premium.png,
-       bloomrewards-card-leaf.png, bloomrewards-card-dew.png, bloomrewards-well-berry.jpg and bloomrewards-well-dew.jpg
+writes client/Assets/Bloomlings/Art/Decor/Resources/Decor/bloompass-card-free.png, bloompass-card-premium.png
+       and bloomrewards-well-sand.jpg
 """
 
 import os
@@ -32,14 +32,11 @@ WELL = os.path.join(ORIGINALS, "Track_Green.png")
 RAMPS = {
     "bloompass-card-free.png": [(0.0, "#5A0518"), (0.45, "#8E0D2B"), (0.65, "#A8123A"), (0.8, "#C41D44"), (0.9, "#DA3157"), (1.0, "#F06282")],
     "bloompass-card-premium.png": [(0.0, "#946600"), (0.45, "#D9A200"), (0.65, "#F2BC00"), (0.8, "#FFD015"), (0.9, "#FFDF3A"), (1.0, "#FFEF85")],
-    "bloomrewards-card-leaf.png": [(0.0, "#07401F"), (0.45, "#12692F"), (0.65, "#1C8040"), (0.8, "#2B9A4E"), (0.9, "#43B263"), (1.0, "#7DD28B")],
-    "bloomrewards-card-dew.png": [(0.0, "#062F66"), (0.45, "#0D5296"), (0.65, "#1766B2"), (0.8, "#257FCE"), (0.9, "#3F9AE2"), (1.0, "#80C4F5")],
 }
 
 # The wells, from the green well's darkest pixel to its lightest.
 WELLS = {
-    "bloomrewards-well-berry.jpg": [(0.0, "#5C0420"), (0.5, "#7B0A2C"), (1.0, "#A3254A")],
-    "bloomrewards-well-dew.jpg": [(0.0, "#062F5E"), (0.5, "#0D437A"), (1.0, "#2A6CA8")],
+    "bloomrewards-well-sand.jpg": [(0.0, "#CBAC7E"), (0.5, "#D6BA8E"), (1.0, "#E6D0AA")],
 }
 
 

@@ -27,6 +27,24 @@
     "sha256": "0da5b81a38e53cb36c76e1e77f7a9e733ea3a3ff7078300b05bf1e51fcf4d176"
   },
   {
+    "file": "bloomrewards-card-claimed.png",
+    "source": "Reward_Claimed.png",
+    "how": "the same pixels, PNG optimized",
+    "width": 1120,
+    "height": 368,
+    "sourceSha256": "ff5bbada1010d763a8a1cb46b6649f7b482f495494f8200f79305eb5c0b5d89d",
+    "sha256": "b973d998c46ef2d17690cc56b023d814e98dfb9d40e0380fc95cd91a0e4edfe4"
+  },
+  {
+    "file": "bloomrewards-card-cream.png",
+    "source": "Reward_Locked.png",
+    "how": "the same pixels, PNG optimized",
+    "width": 1120,
+    "height": 368,
+    "sourceSha256": "6ff13f2429eae3f370846fc38a9aab3dc9bc9a231d870b413240763a2447382f",
+    "sha256": "d12e180fc749e5c6f1924d0a682c62c0ef7cfafd1c6e1088017f786c69dd2d3f"
+  },
+  {
     "file": "bloomrewards-well.jpg",
     "source": "Track_Green.png",
     "how": "JPEG 90 at its size",

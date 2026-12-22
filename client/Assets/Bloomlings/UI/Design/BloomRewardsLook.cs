@@ -12,17 +12,14 @@ namespace Bloomlings.Client.UI.Design
         Later,
     }
 
-    /// <summary>A reward popup's colours: its well and its cards tone on tone, as the Bloom Pass' crimson ones (the gold cards the same in all).</summary>
+    /// <summary>A reward popup's well (the cards the same cream and light green in all; the Bloom Pass alone has its own red and gold).</summary>
     public enum RewardTheme
     {
-        /// <summary>The green well with leaf green cards (Bloom Rewards, Slingshot+, Sprig's Garden).</summary>
+        /// <summary>The owner's green well (Bloom Rewards, the popup of Home's bar, as his mockup).</summary>
         Leaf,
 
-        /// <summary>The berry red well with the pass' crimson cards (Bloom's Nectar, Ladybug Match).</summary>
-        Berry,
-
-        /// <summary>The dew blue well with blue cards (Droplet Drop).</summary>
-        Dew,
+        /// <summary>The neutral sand well (every mini-game's stages: no event's or pass' colour, the owner's word of 2026-12-22).</summary>
+        Sand,
     }
 
     /// <summary>One row of the rewards popup: the milestone's level, its state and what it grants (null for one already granted: its card shows only the check).</summary>
@@ -91,11 +88,12 @@ namespace Bloomlings.Client.UI.Design
     /// (the wins toward the next milestone), a cream pill with the wins to go, and his green well with the track and the
     /// milestones as rows from the oldest at the bottom. Since his word of 2026-12-21 ("we made excellent reward cards in the pass,
     /// this is the ideal; bring the popups that a progress bar with rewards opens to this format, the cream popup and the same cards
-    /// as in the pass, in texture and structure") the rows are the Bloom Pass': its cards (leaf green on the green well, gold for the
-    /// next milestone and the major ones, with their shimmer, beams and motes), each reward's icon big with its count right under it
+    /// as in the pass, in texture and structure") the rows are laid out as the Bloom Pass'; since his word of 2026-12-22 ("nowhere but in
+    /// the pass may the cards sparkle; not gold cards everywhere; simply cream") each card is his cream one, a granted one's his light
+    /// green one, still, each reward's icon big with its count right under it
     /// (coins "+N", boosters "×N") overlapping its foot a little, the padlock big over the card's bottom right corner, a granted one's card with only the
-    /// check in its middle (his word of that day: "for the claimed rewards just the check in the middle, without the reward"), the gold divider with the padlock
-    /// disc over the last granted row and the rows past it dimmed. The mini-games' stages popup (<see cref="MiniGameStagesLook"/>) is
+    /// check in its middle (his word of that day: "for the claimed rewards just the check in the middle, without the reward"); no divider and no dim (his word of 2026-12-22: "in the
+    /// ordinary progresses we don't put the divider with the padlock, only the padlock on the cards"). The mini-games' stages popup (<see cref="MiniGameStagesLook"/>) is
     /// laid out by the same <see cref="Layout"/> without the bar. Measured on his mockup (941 × 1672) in units of his card,
     /// <see cref="CardUnits"/> wide. Engine-free.
     /// </summary>
@@ -435,45 +433,15 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>
-        /// The divider's middle over the last reached row (the pass', the rows running up here): half way over the gap to the first
-        /// row not reached; null while none or all are reached.
-        /// </summary>
-        public static float? LineAt(IReadOnlyList<Box> rows, int reached) =>
-            reached > 0 && reached < rows.Count ? (rows[reached - 1].Top + rows[reached].Bottom) / 2f : (float?)null;
-
-        /// <summary>The well's part dimmed down from its top: to the divider, the whole well while nothing is reached, null once everything is.</summary>
-        public static float? DimTo(BloomRewardsRegions r, int reached) => reached <= 0 ? r.Well.Bottom : LineAt(r.Rows, reached);
-
-        /// <summary>The divider at <paramref name="y"/>, as the pass': the gold line grown out of the track to <paramref name="growth"/> (0 to 1) of the well's width, and the padlock disc on the track.</summary>
-        public static (Box Line, Box Disc) Divider(BloomRewardsRegions r, float y, float growth)
-        {
-            float k = r.K, cx = r.Track.CenterX;
-            float left = r.Well.Left + (BloomPassLook.DividerInset * k), right = r.Well.Right - (BloomPassLook.DividerInset * k);
-            float g = Math.Max(0f, Math.Min(1f, growth)), half = BloomPassLook.DividerThickness * k / 2f;
-            return (new Box(cx - ((cx - left) * g), y - half, cx + ((right - cx) * g), y + half),
-                Box.FromCenter(cx, y, BloomPassLook.DiscSize * k, BloomPassLook.DiscSize * k));
-        }
-
-        /// <summary>How long the gold takes to climb the track to the divider when the popup opens (seconds).</summary>
+        /// <summary>How long the lime fill takes to climb the track to the current node when the popup opens (seconds).</summary>
         public const float ClimbSeconds = 0.6f;
 
-        /// <summary>The divider's disc's scale after the popup opens: it pops in as the gold reaches it.</summary>
-        public static float DiscScale(float since) => BloomPassLook.PopIn(since - (ClimbSeconds * 0.8f), BloomPassLook.DiscSeconds);
-
-        /// <summary>The divider's line growing out of its disc after the popup opens (0 to 1, ease-out).</summary>
-        public static float LineGrowth(float since)
-        {
-            float u = Math.Max(0f, Math.Min(1f, (since - (ClimbSeconds * 0.8f) - (BloomPassLook.DiscSeconds * 0.5f)) / BloomPassLook.LineSeconds));
-            return 1f - ((1f - u) * (1f - u));
-        }
-
-        /// <summary>Where the track's gold ends with <paramref name="reached"/> rows reached: the divider, or the track's top once all are.</summary>
+        /// <summary>Where the track's fill ends with <paramref name="reached"/> rows reached: the current row's node, or the track's top once all are.</summary>
         private static float ClimbTo(BloomRewardsRegions r, int reached) =>
-            Math.Max(r.Track.Top, Math.Min(r.Track.Bottom, LineAt(r.Rows, reached) ?? (reached <= 0 ? r.Track.Bottom : r.Track.Top)));
+            reached <= 0 ? r.Track.Bottom : reached >= r.Nodes.Count ? r.Track.Top : Math.Max(r.Track.Top, Math.Min(r.Track.Bottom, r.Nodes[reached].CenterY));
 
         /// <summary>
-        /// The share of its way up the gold has climbed <paramref name="since"/> seconds after the popup opens (0 to 1, quick then
+        /// The share of its way up the fill has climbed <paramref name="since"/> seconds after the popup opens (0 to 1, quick then
         /// settling).
         /// </summary>
         public static float ClimbShare(float since)
@@ -482,7 +450,7 @@ namespace Bloomlings.Client.UI.Design
             return 1f - ((1f - u) * (1f - u) * (1f - u));
         }
 
-        /// <summary>The track's gold from its foot up to the divider, climbing over <see cref="ClimbSeconds"/> after the popup opens; null before it starts and while nothing is reached.</summary>
+        /// <summary>The track's lime fill from its foot up to the current node, climbing over <see cref="ClimbSeconds"/> after the popup opens; null before it starts and while nothing is reached.</summary>
         public static Box? Fill(BloomRewardsRegions r, int reached, float since)
         {
             float share = ClimbShare(since);
@@ -494,7 +462,7 @@ namespace Bloomlings.Client.UI.Design
             return new Box(r.Track.Left, r.Track.Bottom - ((r.Track.Bottom - ClimbTo(r, reached)) * share), r.Track.Right, r.Track.Bottom);
         }
 
-        /// <summary>When the climbing gold passes a reached node (seconds after opening): its pop starts then.</summary>
+        /// <summary>When the climbing fill passes a reached node (seconds after opening): its pop starts then.</summary>
         public static float PassedAt(BloomRewardsRegions r, int index, int reached)
         {
             if (r.Rows.Count == 0 || r.Track.Height <= 0f)
@@ -509,7 +477,7 @@ namespace Bloomlings.Client.UI.Design
             return ClimbSeconds * (1f - (float)Math.Pow(1f - share, 1.0 / 3.0));
         }
 
-        /// <summary>A reached node's pop as the gold passes it: up to 1.12 and back over 0.3 s.</summary>
+        /// <summary>A reached node's pop as the fill passes it: up to 1.12 and back over 0.3 s.</summary>
         public static float NodePop(float t)
         {
             if (t <= 0f || t >= 0.3f)
@@ -522,11 +490,5 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>The next row's node and card breathing: 1 ± 3 % over 1.6 s.</summary>
         public static float Breath(float t) => 1f + (0.03f * (float)Math.Sin(2.0 * Math.PI * Math.Max(0f, t) / 1.6));
-
-        /// <summary>From how many levels apart a milestone's card is gold wherever it stands (the major and prestige ones).</summary>
-        public const int GoldEvery = 100;
-
-        /// <summary>Whether a milestone's card is gold: the next one's, and every major one (<see cref="GoldEvery"/>).</summary>
-        public static bool Gold(BloomStep step) => step.State == BloomRowState.Current || step.Level % GoldEvery == 0;
     }
 }

@@ -1073,7 +1073,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             int reached = Reached(s);
-            return new MiniGameStagesView("minigame.butterfly.title", rows, reached, RewardTheme.Dew, PlaytestText.F("minigame.stage", Math.Min(rows.Length, reached + 1), rows.Length));
+            return new MiniGameStagesView("minigame.butterfly.title", rows, reached, PlaytestText.F("minigame.stage", Math.Min(rows.Length, reached + 1), rows.Length));
         }
 
         /// <summary>The goal's butterfly: the one flying in to it, else the first still free, else the meadow's first.</summary>
