@@ -1,7 +1,7 @@
 {
  "code": "P0363",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0137",
  "version": 2,
  "title": "Папоротник из каменных пластин",
  "theme": "Доисторические находки",

@@ -42,10 +42,10 @@
   "P0155",
   "P0098",
   "P0166",
-  "P1014",
+  "P1181",
   "P0060",
   "P0082",
-  "P1181",
+  "P1014",
   "P0153",
   "P0008",
   "P0012",
@@ -81,14 +81,14 @@
    "decidedAt": "2026-12-12",
    "word": "Принять как исключение",
    "notes": [
-    "медиана обычных Normal вне 50–60 % в окнах по 20 уровней: L28–L50 (61–63 %); по диапазону 60 % (§5)"
+    "медиана обычных Normal вне 50–60 % в окнах по 20 уровней: L28–L50 (61–62 %); по диапазону 61 % (§5)"
    ]
   }
  ],
  "engine": {
   "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
   "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
-  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  },
  "counts": {
@@ -102,6 +102,6 @@
  "confirmed": "content/rounds/runs/L0021-L0050/confirmed.json",
  "audit": "content/rounds/audit-L0021-L0050.md",
  "ownerResults": [],
- "exportedAt": "2026-12-14T10:51:35.704Z",
+ "exportedAt": "2026-12-22T16:56:55.827Z",
  "fixtureErrors": []
 }

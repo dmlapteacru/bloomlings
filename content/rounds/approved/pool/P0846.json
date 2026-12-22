@@ -1,7 +1,7 @@
 {
  "code": "P0846",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0218",
  "version": 2,
  "title": "Грузчик желудей",
  "theme": "100 новых картинок основной кампании — 2026-11-01",

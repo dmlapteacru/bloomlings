@@ -533,6 +533,27 @@
    "reasons": {
     "evaluate: не тот класс по быстрой оценке": 1
    }
+  },
+  {
+   "combo": "Super Hard|links+latch+hidden||tune|2026-12-13",
+   "tune": {
+    "slot": "Super Hard",
+    "t": 0.91,
+    "attempts": 16,
+    "quick": 27,
+    "evaluated": 8,
+    "seconds": 776
+   },
+   "tried": 16,
+   "found": 1,
+   "reasons": {
+    "связки: доза снижена до минимума (вынужденные решения)": 7,
+    "связки: каждая следующая пара поднимает вынужденные решения выше 35 % (§5)": 7,
+    "evaluate: нет решения": 4,
+    "evaluate: ниже 5 %": 1,
+    "evaluate: дебют + цвета: выигрывает после первого запуска (§5)": 2,
+    "быстрая оценка вне зоны после поправок": 1
+   }
   }
  ],
  "tune": {
@@ -544,12 +565,14 @@
    "at": "2026-12-22"
   },
   "Super Hard|links+latch+hidden|Super Hard": {
-   "t": 0.42,
+   "t": 0.91,
    "cols": 5,
-   "offset": 1.58,
-   "quick": 0.1,
+   "offset": 5.86,
+   "quick": 0.125,
    "at": "2026-12-22"
   }
  },
- "placed": []
+ "placed": [
+  "P0364-Slinks+latch+hidden-g1213-a-s2-15"
+ ]
 }

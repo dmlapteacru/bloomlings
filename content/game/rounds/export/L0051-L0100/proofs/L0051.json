@@ -1,132 +1,132 @@
 {
  "format": "round-proof.v1",
  "number": 51,
- "definitionVersion": 1,
+ "definitionVersion": 2,
  "solution": {
   "commands": [
    {
     "type": "tap",
-    "pod": 15,
+    "pod": 0,
     "atUs": 0
    },
    {
     "type": "tap",
-    "pod": 5,
-    "atUs": 13775000
-   },
-   {
-    "type": "tap",
-    "pod": 23,
-    "atUs": 68650000
-   },
-   {
-    "type": "tap",
-    "pod": 16,
-    "atUs": 68650000
-   },
-   {
-    "type": "tap",
-    "pod": 0,
-    "atUs": 85575000
+    "pod": 4,
+    "atUs": 17425000
    },
    {
     "type": "tap",
     "pod": 11,
-    "atUs": 104750000
-   },
-   {
-    "type": "tap",
-    "pod": 18,
-    "atUs": 119825000
-   },
-   {
-    "type": "tap",
-    "pod": 4,
-    "atUs": 134600000
-   },
-   {
-    "type": "tap",
-    "pod": 1,
-    "atUs": 152100000
-   },
-   {
-    "type": "tap",
-    "pod": 13,
-    "atUs": 208825000
-   },
-   {
-    "type": "tap",
-    "pod": 10,
-    "atUs": 225050000
-   },
-   {
-    "type": "tap",
-    "pod": 19,
-    "atUs": 244500000
-   },
-   {
-    "type": "tap",
-    "pod": 8,
-    "atUs": 258950000
-   },
-   {
-    "type": "tap",
-    "pod": 22,
-    "atUs": 282750000
-   },
-   {
-    "type": "tap",
-    "pod": 20,
-    "atUs": 300600000
-   },
-   {
-    "type": "tap",
-    "pod": 9,
-    "atUs": 319150000
-   },
-   {
-    "type": "tap",
-    "pod": 21,
-    "atUs": 343475000
-   },
-   {
-    "type": "tap",
-    "pod": 17,
-    "atUs": 369450000
-   },
-   {
-    "type": "tap",
-    "pod": 6,
-    "atUs": 453725000
+    "atUs": 32700000
    },
    {
     "type": "tap",
     "pod": 3,
-    "atUs": 471600000
+    "atUs": 32700000
    },
    {
     "type": "tap",
-    "pod": 7,
-    "atUs": 487625000
-   },
-   {
-    "type": "tap",
-    "pod": 12,
-    "atUs": 510250000
+    "pod": 8,
+    "atUs": 54150000
    },
    {
     "type": "tap",
     "pod": 14,
-    "atUs": 528225000
+    "atUs": 108525000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 108525000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 133600000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 168100000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 190950000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 206850000
    },
    {
     "type": "tap",
     "pod": 2,
-    "atUs": 549100000
+    "atUs": 206850000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 224750000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 248250000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 288125000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 322325000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 333100000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 346025000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 363750000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 376250000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 387150000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 416100000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 436950000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 448600000
    }
   ],
   "outcome": "Won",
-  "endUs": 565225000
+  "endUs": 465200000
  },
  "randomTest": {
   "policy": "17§5 extended: uniform over legal actions + wait before a state event",
@@ -150,16 +150,16 @@
   "bridgeKind": null,
   "bridgeSingle": null,
   "pressure": {
-   "stuck": 0.68,
-   "tight": 0.86
+   "stuck": 0.44,
+   "tight": 0.87
   },
   "calm": {
    "runs": 200,
-   "wins": 200,
-   "share": 1,
+   "wins": 199,
+   "share": 0.995,
    "wilson95": [
-    0.981,
-    1
+    0.972,
+    0.999
    ],
    "borderline": false,
    "protocol": "§5 calm: uniform over legal actions, the board settled before each",
@@ -175,14 +175,15 @@
   "result": "OK",
   "report": "content/rounds/audit-L0051-L0100.md",
   "notes": [
-   "последний запуск при 97 % W (ориентир 80–92 %, §10)",
+   "после 80 % W запусков 5 (ориентир 1–4, §10)",
+   "последний запуск при 96 % W (ориентир 80–92 %, §10)",
    "Normal 100 % — выше предпочтительной зоны 60–90 % (§5)"
   ]
  },
  "engine": {
   "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
   "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
-  "palette": "0b20966371a32c1e91dc5f446360f241a437e1f25ccd745e56d17e583a02cddf",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
   "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
  }
 }

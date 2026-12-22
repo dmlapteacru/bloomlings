@@ -27,33 +27,6 @@
    },
    "held": true,
    "recipe": "links+shutters+latch"
-  },
-  {
-   "level": 180,
-   "cls": "Super Hard",
-   "intro": null,
-   "allowed": [
-    "hidden",
-    "links",
-    "bridge",
-    "cells",
-    "latch",
-    "canal",
-    "shutters"
-   ],
-   "stage": {
-    "cells": [
-     400,
-     1500
-    ],
-    "colours": [
-     4,
-     10
-    ],
-    "compact": true
-   },
-   "held": true,
-   "recipe": "links+latch+hidden"
   }
  ]
 }

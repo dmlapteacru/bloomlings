@@ -1,7 +1,7 @@
 {
  "code": "P0364",
- "state": "free",
- "usedBy": null,
+ "state": "used",
+ "usedBy": "L0180",
  "version": 2,
  "title": "Дом-гармошка",
  "theme": "Невозможная архитектура",
