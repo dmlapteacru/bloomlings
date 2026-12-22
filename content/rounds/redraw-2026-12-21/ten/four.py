@@ -31,57 +31,60 @@ def fountain():        # L23: the fountain in the square
     put(p,far,p.layer().poly([(9.6,15),(28.4,15),(25,19.4),(13,19.4)],'C').rect(9,14.6,29,16,'B').rect(20,17,29,20,'X',on='C'),'D')
     put(p,far,p.layer().rect(10.6,22.4,27.4,28.6,'C').rect(10,22,28,24,'B').rect(12,22,15,23,'C').rect(22,22,25,23,'C').rect(24,24,28,29,'X',on='C').fill(lambda x,y:int(x)%5==3 and y>24.9,'X',on='C'),'D')
     return close(p,far,[('left',16),('left',26)])
-def dino():            # L43: a long-necked dinosaur in the lake
-    p=Pic(37,31,'S');far=set()
-    p.put(p.layer().ell(13,5,3.9,3.9,'Y'),'O')
-    p.put(p.layer().ell(21,8,3.6,1.8,'W').ell(19,7,2.6,2.2,'W'))
-    p.put(p.layer().rect(0,19,38,31,'B'))
-    p.put(p.layer().poly([(0,9.6),(7,10),(9.6,13),(9.8,16.6),(0,17)],'E').rect(0,9,9,11,'O',on='E'))
-    p.put(p.layer().poly([(0,20),(5,21),(7.4,24),(6,31),(0,31)],'O').ell(2,20,2,1.6,'O'))
-    l=p.layer().ell(17.6,18.4,9.6,6.6,'G').line(22.6,18,28.4,6.6,5,'G').ell(29.6,5.2,3.9,3.1,'G').ell(32.4,6.2,2.3,1.9,'G').poly([(10,15),(13,22.6),(6.4,22.4),(3.6,18.2)],'G')
-    l.fill(lambda x,y:y>20.4+.02*(x-17)**2,'L',on='G').fill(lambda x,y:(x-22.6)*(6.6-18)-(y-18)*(28.4-22.6)<-6 and x>21 and y>9 and y<=20.4+.02*(x-17)**2,'L',on='G')
-    for x in (13,17,21): l.rect(x,13.4,x+2,15.4,'M',on='G')
-    l.fill(lambda x,y:y>24.2,'B');[l.c.pop(k) for k in list(l.c) if k[1]>23]
-    put(p,far,l,'M');put(p,far,p.layer().rect(29,3,31,5.9,'W').rect(30,4,31,6,'M'));put(p,far,p.layer().dots('M',(31,7),(32,7),(33,6),(17,17)))
-    p.put(p.layer().rect(10,26,16,27,'W').rect(23,27.6,30,28.6,'W').rect(30,21,36,22,'W').rect(14,29,19,30,'W'))
-    return close(p,far,[('left',13),('left',20)])
-def rose():            # L50: the cathedral's rose window
-    p=Pic(34,36,'Z');c=17;far=set()
-    for y in range(36):
-        for x in range(34):
-            if y%6==5 or (x+(0 if y//6%2 else 5))%10==0: p.g[y][x]='E'
-    p.put(p.layer().ell(c,16.6,16.4,16.4,'C'),None);l=p.layer().ell(c,16.6,12.6,12.6,'D')
-    for k in range(8):
-        w=k*math.pi/4-math.pi/2;l.ell(c+8.6*math.cos(w),16.6+8.6*math.sin(w),2.9,2.9,'V' if k%2==0 else 'B').ell(c+8.6*math.cos(w),16.6+8.6*math.sin(w),1.1,1.1,'C')
-        w+=math.pi/8;l.ell(c+11*math.cos(w),16.6+11*math.sin(w),.9,.9,'Y')
-    for k in range(8): w=k*math.pi/4;l.ell(c+4*math.cos(w),16.6+4*math.sin(w),1.5,1.5,'R')
-    l.ell(c,16.6,2.5,2.5,'D').ell(c,16.6,2,2,'Y');put(p,far,l)
-    v=p.layer().poly([(3,36),(14.6,36),(13.2,30.4),(15,28),(12.4,28),(9,31)],'M').ell(5.6,32.4,3.2,2.2,'M').ell(11.6,31.6,3,2.4,'M').ell(3.6,28.6,2,1.6,'M').line(4,28,5,33,1.2,'M')
-    q=p.layer().line(20,28,19,36,1.5,'E').line(25,26,26.4,36,1.5,'E')
-    for y in (30.5,33.5): q.line(20,y,26,y,1.3,'E')
-    for t in (v,q):
-        for k in [k for k in t.c if k in far or any((k[0]+a,k[1]+b) in far for a,b in((1,0),(-1,0),(0,1),(0,-1)))]: del t.c[k]
-        p.put(t)
-    p.g[30][20]=p.g[30][19]='E';p.g[30][14]=p.g[30][13]=p.g[31][14]=p.g[31][13]=p.g[32][13]='M';return close(p,far,[('bottom',14),('bottom',19)])
-def snail():           # L60: the snail with its house
-    p=Pic(39,33,'S');far=set()
-    p.put(p.layer().rect(0,21,39,33,'G'))
-    put(p,far,p.layer().rect(28,3.6,31,8,'A').rect(26.6,2.4,32.4,4,'R'),'E')
-    for x in (4.4,10.4): put(p,far,p.layer().line(x,5,x+.6,11,1.4,'Z'),'E');put(p,far,p.layer().ell(x+.1,4.4,2.5,2.5,'W').rect(x-.4,3.6,x+1.6,5.9,'E'),'E')
-    put(p,far,p.layer().ell(7.6,14.6,5.6,6,'Z').rect(2.6,15,12.6,26,'Z').rect(2.6,22,32,26.6,'Z').ell(32,24.8,3.4,1.9,'Z').rect(6,25,33,26.6,'C',on='Z'),'E')
-    l=p.layer().ell(22.6,14.6,10.4,10,'O');sx,sy=22.6,14.4
-    for k in range(0,1000):
-        t=k/1000*5.2*math.pi;r=.5+t*.56
-        if r<9.4: l.ell(sx+r*math.cos(t+.6),sy+r*math.sin(t+.6),.75,.75,'E',on='O')
-    l.fill(lambda x,y:((x-21)/10)**2+((y-13)/9.8)**2>1,'A',on='O').line(15.6,10.6,17.6,7.6,1.5,'C',on='O');put(p,far,l,'E')
-    put(p,far,p.layer().dots('E',(5,14),(5,15),(10,14),(10,15),(6,18),(7,19),(8,19),(9,18)).dots('R',(3,17),(4,17),(11,17),(12,17)))
-    r,a=close(p,far,[('bottom',17),('right',14)]);r=[list(x) for x in r];(ax,ay),(bx,by)=a
+def approved(n,cmap,pad,edit=None):
+    """The owner's approved picture of level n in the game's colours on a wider canvas; pad = left, right, top, bottom (the edge cells go on)."""
+    r=[''.join(cmap.get(c,c) for c in q) for q in json.load(open(H+f'/../out/main-{n}.json'))['rows']];l,k,t,b=pad
+    if edit: r=edit([list(q) for q in r])
+    r=[q[0]*l+''.join(q)+q[-1]*k for q in (''.join(q) for q in r)];r=[r[0]]*t+r+[r[-1]]*b
+    p=Pic(len(r[0]),len(r));p.g=[list(q) for q in r];return p
+def subject(p,back,seeds=()):
+    """The cells that no way from the picture's edge over the background's colours reaches."""
+    q=[(x,y) for y in range(p.H) for x in range(p.W) if (x in (0,p.W-1) or y in (0,p.H-1)) and p.g[y][x] in back];seen=set(q)
+    while q:
+        x,y=q.pop()
+        for a,b in((1,0),(-1,0),(0,1),(0,-1)):
+            u,v=x+a,y+b
+            if 0<=u<p.W and 0<=v<p.H and (u,v) not in seen and p.g[v][u] in back: seen.add((u,v));q.append((u,v))
+    return {(x,y) for y in range(p.H) for x in range(p.W)}-seen
+def dino():            # L43: the approved dinosaur in the lake; its bridges from the brown shore and from the foam
+    def e(g):
+        for y in (14,15,16):
+            for x in range(37):
+                if g[y][x]=='M' and (x>(27 if y==16 else 28) or x<(1 if y==14 else 3)): g[y][x]='E'
+        for y in range(23,29):
+            for x in range(37): g[y][x]={'N':'B'}.get(g[y][x],g[y][x])
+        for x in range(12,18): g[23][x]='W'
+        return g
+    p=approved(43,{},(2,1,0,0),e);low={(x,y) for y in range(22,p.H) for x in range(p.W)};far=subject(p,'SBWEOY')-low
+    return close(p,far,[('left',16),('bottom',16)])
+def rose():            # L50: the approved rose window; its bridges up the ivy and the ladder
+    def e(g):
+        g+=[['Z']*34 for _ in range(3)]
+        for y in range(34,37): g[y][4]=g[y][29]='A'
+        for x,y in ((x,y) for y in range(37) for x in range(34)):
+            if (x-16.5)**2+(y-16.5)**2<=14.6**2: continue
+            if ((x-8.5)/5.6)**2+((y-34)/3.4)**2<=1 or 11<=x<=13 and 29<=y<=34 or (x-6)**2+(y-29)**2<=5: g[y][x]='M'
+            if x in (19,24) and y>=30 or y in (32,35) and 19<=x<=24: g[y][x]='A'
+        return g
+    p=approved(50,{'H':'C','S':'C'},(0,0,0,0),e)
+    far={(x,y) for y in range(p.H) for x in range(p.W) if (x-16.5)**2+(y-16.5)**2<=13.6**2};return close(p,far,[('bottom',13),('bottom',19)])
+def snail():           # L60: the approved snail with its house; its bridges from the pebbles and from the strawberries
+    def e(g):
+        for x,y in ((x,y) for y in range(31) for x in range(36)):
+            if y>=27: g[y][x]='G'
+        return g
+    p=approved(60,{'J':'E','P':'R','C':'W','Y':'W'},(2,4,1,3),e);g=p.g
+    for y in range(p.H):
+        for x in range(38,p.W):
+            if g[y][x]=='E': g[y][x]='G'
+    far=subject(p,'SG')
     for y in range(p.H):
         for x in range(p.W):
-            if r[y][x]=='G' and y>=ay and abs(x-ax)<=1.6+(y-ay)*.7: r[y][x]='X'
-            if r[y][x] in 'SG' and x>=bx and ((x-bx-1.4)/2.6)**2+((y-by-.4)/3.4)**2<=1: r[y][x]='R'
-            elif r[y][x] in 'S' and x>=bx-1 and by-6<=y<=by-3 and abs(x-bx-2)<=2: r[y][x]='G'
-    return [''.join(x) for x in r],a
+            if (x,y) in far: continue
+            if y>=29 and abs(x-19)<=1.6+(y-29)*.8: g[y][x]='X'
+            if x>=38 and ((x-40)/2.4)**2+((y-16)/3.4)**2<=1: g[y][x]='R'
+            elif x>=38 and 11<=y<=12: g[y][x]='G'
+    return close(p,far,[('bottom',19),('right',16)])
 if __name__=='__main__':
     o={}
     for k,f in {'23':fountain,'43':dino,'50':rose,'60':snail}.items():
