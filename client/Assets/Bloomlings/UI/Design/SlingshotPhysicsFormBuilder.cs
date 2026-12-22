@@ -1388,9 +1388,11 @@ namespace Bloomlings.Client.UI.Design
         /// A flat panel of any outline (x, y pairs round the point (<paramref name="cx"/>, <paramref name="cy"/>), which sees the
         /// whole of it: a birdhouse's gable front, a sole, a star), <paramref name="thickness"/> cells thick along the frame's z
         /// round its middle, with a round hole of <paramref name="hole"/> cells at that point (none at 0): its front (−z) and back
-        /// show <paramref name="face"/>'s region over the outline's box, its edges and the hole's wall <paramref name="edge"/>.
+        /// show <paramref name="face"/>'s region over the outline's box, its edges and the hole's wall <paramref name="edge"/>; with
+        /// <paramref name="edgeAt"/> each stretch of its edge the paint it gives for its middle (x, y) (a snapped board: its long sides
+        /// and its torn end).
         /// </summary>
-        public void Panel(float[] outline, float thickness, float bevel, VolumePaint face, VolumePaint edge, float cx = 0f, float cy = 0f, float hole = 0f)
+        public void Panel(float[] outline, float thickness, float bevel, VolumePaint face, VolumePaint edge, float cx = 0f, float cy = 0f, float hole = 0f, Func<float, float, VolumePaint>? edgeAt = null)
         {
             int n = outline.Length / 2;
             float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
@@ -1486,6 +1488,8 @@ namespace Bloomlings.Client.UI.Design
                     continue;
                 }
 
+                _paint = edgeAt != null ? edgeAt((px[i] + px[j]) / 2f, (py[i] + py[j]) / 2f) : edge;
+
                 // Outward from the middle.
                 float nx = ey / el, ny = -ex / el;
                 if ((nx * (px[i] - cx)) + (ny * (py[i] - cy)) < 0f)
@@ -1512,6 +1516,7 @@ namespace Bloomlings.Client.UI.Design
             }
 
             End();
+            _paint = edge;
             if (hole > 0f)
             {
                 Begin();

@@ -40,7 +40,7 @@ namespace Bloomlings.Playtest.Preview
                 kinds.Add(VolumeItem.NoKind);
             }
 
-            using var p = new SkiaPainter(3600, kinds.Count * 640, new Insets(0, 0));
+            using var p = new SkiaPainter(6600, kinds.Count * 640, new Insets(0, 0));
             p.BeginFrame();
             p.FillRoundGradient(new Box(0f, 0f, p.Width, p.Height), 0f, C.CreamTop, C.WoodLight.Mix(C.CreamFace, 0.5f));
             VolumeRenderer r = SlingshotPhysicsVolumeArt.NewRenderer();
