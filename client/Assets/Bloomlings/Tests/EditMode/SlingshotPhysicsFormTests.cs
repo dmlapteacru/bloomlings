@@ -562,14 +562,82 @@ namespace Bloomlings.Client.Tests
             Assert.That(shards.Count, Is.InRange(6, 13), "its pieces and the bunch that stood in it");
             VolumeDrawList start = shards.At(0f);
             Assert.That(Commands(start).Any(c => c.Op == VolumeOp.Fill || c.Op == VolumeOp.Disc), Is.False, "at the break it is whole: no edge, no drop yet");
-            int whole = Commands(start).Where(c => c.Op == VolumeOp.Mesh).Sum(c => c.IndexCount);
+            int whole = Commands(start).Where(c => c.Role == VolumeRole.Form).Sum(c => c.IndexCount);
+            Assert.That(Commands(start).Any(c => c.Role == VolumeRole.Decal), Is.False);
             VolumeDrawList later = shards.At(0.35f);
-            Assert.That(Commands(later).Count(c => c.Op == VolumeOp.Fill && c.Color.R > 200), Is.GreaterThan(3), "broken edges and raw insides");
+            Assert.That(Commands(later).Count(c => c.Op == VolumeOp.Mesh && c.Role == VolumeRole.Decal && c.Texture == VolumeSheet.White.Texture), Is.EqualTo(2), "their broken edges and their raw insides, a mesh each");
             Assert.That(Commands(later).Count(c => c.Op == VolumeOp.Disc), Is.GreaterThan(6), "drops with a light on each");
-            Assert.That(Commands(later).Where(c => c.Op == VolumeOp.Mesh).Sum(c => c.IndexCount), Is.LessThan(whole), "the pieces that lie over hide their painted side");
+            Assert.That(Commands(later).Where(c => c.Role == VolumeRole.Form).Sum(c => c.IndexCount), Is.LessThan(whole), "the pieces that lie over hide their painted side");
             Assert.That(shards.At(VolumeShards.Seconds + 0.01f).Count, Is.EqualTo(0));
 
             static IEnumerable<VolumeCommand> Commands(VolumeDrawList list) => Enumerable.Range(0, list.Count).Select(i => list[i]);
+        }
+
+        [Test]
+        public void ABrokenPiecesWall_FillsTheWayToItsFarFace_EvenSeenEdgeOn()
+        {
+            // Drawn as its outline twice, a piece seen edge on was two thin lines with the air between them.
+            var shards = new VolumeShards(new BreakingLook((PhysicsItemKind.Cup, Cup)));
+            shards.Cut(new VolumeItem(PhysicsItemKind.Cup, 3f, 0.3f, 0f, PhysicsRotation.Identity), 7);
+            int thin = 0;
+            for (float since = 0.05f; since < 0.4f; since += 0.0025f)
+            {
+                VolumeDrawList list = shards.At(since);
+                VolumeCommand sides = Enumerable.Range(0, list.Count).Select(i => list[i]).First(c => c.Role == VolumeRole.Decal);
+                foreach (VolumeCommand outline in Enumerable.Range(0, list.Count).Select(i => list[i]).Where(c => c.Op == VolumeOp.Stroke))
+                {
+                    float area = 0f, u = 0f, v = 0f, round = 0f;
+                    for (int i = 0; i < outline.Count; i++)
+                    {
+                        int a = (outline.First + i) * 2, b = (outline.First + ((i + 1) % outline.Count)) * 2;
+                        area += (list.Points[a] * list.Points[b + 1]) - (list.Points[b] * list.Points[a + 1]);
+                        round += MathF.Sqrt(Square(list.Points[b] - list.Points[a]) + Square(list.Points[b + 1] - list.Points[a + 1]));
+                        (u, v) = (u + (list.Points[a] / outline.Count), v + (list.Points[a + 1] / outline.Count));
+                    }
+
+                    if (Math.Abs(area) / 2f > 0.003f * round || round < 0.3f)
+                    {
+                        continue;
+                    }
+
+                    // Edge on: half its wall away from it, on the one side or the other, there is wood.
+                    thin++;
+                    (float du, float dv) = Along(list, outline);
+                    Assert.That(Covers(list, sides, u - (dv * 0.015f), v + (du * 0.015f)) || Covers(list, sides, u + (dv * 0.015f), v - (du * 0.015f)), Is.True, "at " + since);
+                }
+            }
+
+            Assert.That(thin, Is.GreaterThan(3), "some were seen edge on");
+
+            static float Square(float x) => x * x;
+
+            static (float U, float V) Along(VolumeDrawList list, VolumeCommand outline)
+            {
+                float best = 0f, du = 1f, dv = 0f;
+                for (int i = 0; i < outline.Count; i++)
+                {
+                    float u = list.Points[(outline.First + i) * 2] - list.Points[outline.First * 2], v = list.Points[((outline.First + i) * 2) + 1] - list.Points[(outline.First * 2) + 1], l = MathF.Sqrt((u * u) + (v * v));
+                    (best, du, dv) = l > best ? (l, u / l, v / l) : (best, du, dv);
+                }
+
+                return (du, dv);
+            }
+
+            static bool Covers(VolumeDrawList list, VolumeCommand mesh, float u, float v)
+            {
+                for (int i = mesh.IndexFirst; i < mesh.IndexFirst + mesh.IndexCount; i += 3)
+                {
+                    int a = (mesh.First + list.Indices[i]) * 2, b = (mesh.First + list.Indices[i + 1]) * 2, c = (mesh.First + list.Indices[i + 2]) * 2;
+                    float Side(int p, int q) => ((list.Points[q] - list.Points[p]) * (v - list.Points[p + 1])) - ((list.Points[q + 1] - list.Points[p + 1]) * (u - list.Points[p]));
+                    float x = Side(a, b), y = Side(b, c), z = Side(c, a);
+                    if ((x >= 0f && y >= 0f && z >= 0f) || (x <= 0f && y <= 0f && z <= 0f))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
         }
 
         [Test]

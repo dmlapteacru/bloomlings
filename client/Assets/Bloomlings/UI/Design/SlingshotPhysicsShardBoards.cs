@@ -376,6 +376,77 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>
+        /// The broken edges of the pieces: along each piece's outline where its wall shows, a side as deep as the wall as the piece
+        /// tips, lit by the way it faces, its far border fading over a pixel. A piece seen edge on is a whole bit of board, never
+        /// two lines with the air between them. All of them are one mesh.
+        /// </summary>
+        private void Sides(Span<byte> alpha, Span<float> cos, Span<float> sin, Span<float> ou, Span<float> ov, Span<float> over, Span<float> tip, Span<float> axisCos, Span<float> axisSin)
+        {
+            int first = _list.PointCount, indexFirst = _list.IndexTotal, count = 0;
+            for (int i = 0; i < Count; i++)
+            {
+                ref Piece piece = ref _pieces[i];
+                float off = -_break.Thick * tip[i];
+                if (piece.Loose || alpha[i] == 0 || Math.Abs(tip[i]) <= 0.05f || piece.FillCount < 3)
+                {
+                    continue;
+                }
+
+                // How far its far face lies off on the page, and which way its outline runs there.
+                var turn = new Turn(cos[i], sin[i], ou[i], ov[i], over[i], 0f, axisCos[i], axisSin[i]);
+                float across = -off * axisSin[i], up = off * axisCos[i], du = (across * cos[i]) - (up * sin[i]), dv = (across * sin[i]) + (up * cos[i]);
+                float way = over[i] >= 0f ? 1f : -1f, deep = Math.Abs(off), a = alpha[i] * _break.Core.A / 255f;
+                int last = (piece.FillFirst + piece.FillCount - 1) * 2;
+                Move(piece, _cells[last], _cells[last + 1], turn, out float u0, out float v0);
+                for (int k = 0; k < piece.FillCount; k++)
+                {
+                    int at = (piece.FillFirst + k) * 2;
+                    Move(piece, _cells[at], _cells[at + 1], turn, out float u1, out float v1);
+                    float nu = way * (v1 - v0), nv = way * (u0 - u1), l = (float)Math.Sqrt((nu * nu) + (nv * nv));
+                    if (l > 1e-5f && ((nu * du) + (nv * dv)) > 0f)
+                    {
+                        float light = 0.84f + (0.1f * ((nu * SlingshotPhysicsMatcaps.L2X) + (nv * SlingshotPhysicsMatcaps.L2Y)) / l);
+                        Rgba c = SlingshotPhysicsMatcaps.Tone(_break.Core, light, 0.05f);
+                        uint tint = ((uint)c.R << 16) | ((uint)c.G << 8) | c.B, full = tint | ((uint)Math.Round(a) << 24);
+                        int own = _list.PointCount - first;
+                        for (int step = 0; step < 3; step++)
+                        {
+                            float far = step == 0 ? 0f : step == 1 ? 1f : 1f + (BorderWidth / deep);
+                            Corner(u0 + (du * far), v0 + (dv * far), step < 2 ? full : tint);
+                            Corner(u1 + (du * far), v1 + (dv * far), step < 2 ? full : tint);
+                        }
+
+                        for (int step = 0; step < 4; step += 2)
+                        {
+                            _list.Index(own + step);
+                            _list.Index(own + step + 1);
+                            _list.Index(own + step + 3);
+                            _list.Index(own + step);
+                            _list.Index(own + step + 3);
+                            _list.Index(own + step + 2);
+                        }
+
+                        count += 12;
+                    }
+
+                    (u0, v0) = (u1, v1);
+                }
+            }
+
+            if (count > 0)
+            {
+                _list.Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Decal, -1, 0, 0, 0, first, _list.PointCount - first, 0f, 0f, Rgba.White, VolumeSheet.White.Texture, indexFirst, count, false, true));
+            }
+
+            void Corner(float u, float v, uint tint)
+            {
+                // As large on the white picture as on the page: a canvas leaves out a triangle with no size on its picture.
+                int point = _list.Point(u, v, 0.5f + (0.2f * u), 0.5f + (0.2f * v));
+                _list.Tints[point] = tint;
+            }
+        }
+
         /// <summary>The insides of the pieces that lie over: darker toward the light and lit away from it, as a hollow is, or their board's own grain; an apple's pips.</summary>
         private void Backs(Span<byte> alpha, Span<float> cos, Span<float> sin, Span<float> ou, Span<float> ov, Span<float> over, Span<float> axisCos, Span<float> axisSin)
         {

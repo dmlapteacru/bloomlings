@@ -574,15 +574,19 @@ namespace Bloomlings.Client.UI.Design
             int x0 = Math.Max(1, (int)(Math.Min(ax, Math.Min(bx, cx)) - 0.5f)), x1 = Math.Min(wide - 2, (int)(Math.Max(ax, Math.Max(bx, cx)) + 0.5f));
             int y0 = Math.Max(1, (int)(Math.Min(ay, Math.Min(by, cy)) - 0.5f)), y1 = Math.Min(tall - 2, (int)(Math.Max(ay, Math.Max(by, cy)) + 0.5f));
             const float Least = -1e-3f;
+
+            // How far inside its three edges a square's middle is, step by step along a row.
+            float ex = -way * (by - ay), ey = way * (bx - ax), fx = -way * (cy - by), fy = way * (cx - bx), gx = -way * (ay - cy), gy = way * (ax - cx);
             for (int y = y0; y <= y1; y++)
             {
-                float py = y + 0.5f;
-                for (int x = x0; x <= x1; x++)
+                float py = y + 0.5f, px = x0 + 0.5f;
+                float e = (ey * (py - ay)) + (ex * (px - ax)), f = (fy * (py - by)) + (fx * (px - bx)), g = (gy * (py - cy)) + (gx * (px - cx));
+                int row = y * wide;
+                for (int x = x0; x <= x1; x++, e += ex, f += fx, g += gx)
                 {
-                    float px = x + 0.5f;
-                    if (way * (((bx - ax) * (py - ay)) - ((by - ay) * (px - ax))) >= Least && way * (((cx - bx) * (py - by)) - ((cy - by) * (px - bx))) >= Least && way * (((ax - cx) * (py - cy)) - ((ay - cy) * (px - cx))) >= Least)
+                    if (e >= Least && f >= Least && g >= Least)
                     {
-                        _mask[(y * wide) + x] = own;
+                        _mask[row + x] = own;
                     }
                 }
             }
@@ -756,17 +760,10 @@ namespace Bloomlings.Client.UI.Design
             // What was in it, still behind the pieces.
             Things(since, false, alpha, cos, sin, ou, ov);
 
-            // The broken edges under the pieces: each piece's outline again, off by its wall as it tips.
+            // The broken edges beside the pieces, as deep as their walls as they tip.
             if (_break.Thick > 0f)
             {
-                Rgba edge = SlingshotPhysicsMatcaps.Tone(_break.Core, 0.84f, 0.05f);
-                for (int i = 0; i < Count; i++)
-                {
-                    if (alpha[i] > 0 && Math.Abs(tip[i]) > 0.05f)
-                    {
-                        Outline(i, new Turn(cos[i], sin[i], ou[i], ov[i], over[i], -_break.Thick * tip[i], axisCos[i], axisSin[i]), edge.WithAlpha(edge.A / 255f * alpha[i] / 255f));
-                    }
-                }
+                Sides(alpha, cos, sin, ou, ov, over, tip, axisCos, axisSin);
             }
 
             for (int m = 0; m < _sourceCount; m++)
@@ -893,27 +890,6 @@ namespace Bloomlings.Client.UI.Design
 
                 _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Decal, -1, 0, 0, 0, first, 6, 0f, 0f, color.WithAlpha(a)));
             }
-        }
-
-        /// <summary>A piece's outline filled where the turn puts it.</summary>
-        private void Outline(int i, in Turn turn, Rgba color)
-        {
-            ref Piece piece = ref _pieces[i];
-            if (piece.FillCount < 3)
-            {
-                return;
-            }
-
-            int first = -1;
-            for (int k = 0; k < piece.FillCount; k++)
-            {
-                int at = (piece.FillFirst + k) * 2;
-                Move(piece, _cells[at], _cells[at + 1], turn, out float u, out float v);
-                int index = _list.Point(u, v);
-                first = first < 0 ? index : first;
-            }
-
-            _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Base, -1, 0, 0, 0, first, piece.FillCount, 0f, 0f, color));
         }
 
         /// <summary>Where a piece is: its turn on the page, its way, and how far over it lies (its height across its axis foreshortened, <see cref="Off"/> of its wall off it).</summary>
