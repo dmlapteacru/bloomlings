@@ -6,7 +6,7 @@ block, beam and jar (`dotnet run -c Release --project playtest/preview -- --slin
 | | what it is | vertices (block / beam / jar) | memory | what it looks like |
 |---|---|---|---|---|
 | A | the game paints the materials (one sheet) on a form with a sunk panel and a raised emblem | 910 / 874 / 1010 | 5.1 MB for all eight kinds in every colour | the emblem and the frame catch the light as it turns; the clearest at the game's size |
-| B | one flat picture wrapped on a plain rounded box or jar | 294 / 434 / 802 | 1.0 MB a kind AND a colour at 512 px (4 MB at 1024) | the richest material close up; flat, as a sticker, once it tips |
+| B | one flat picture wrapped on a plain rounded box or jar | 294 / 434 / 761 | 1.0 MB a kind AND a colour at 512 px (4 MB at 1024) | the richest material close up; flat, as a sticker, once it tips |
 | C | the picture's materials on the form of A, the emblem cut from the same picture and raised | 910 / 874 / 1010 | as B | both: a painted material and a real relief |
 
 **Our advice.** Keep the form of A. If the owner draws, use his pictures as C: his materials and his emblems on our relief. The
