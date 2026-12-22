@@ -998,6 +998,16 @@ namespace Bloomlings.Playtest.Design
         private static readonly SheetLayout KegL = new SheetLayout(512);
         private static readonly VolumeRegion KegSide = KegL.Take(495, 184), KegBroken = KegL.Take(495, 184), KegHead = KegL.Take(130, 130), KegHoop = KegL.Take(300, 16), KegChime = KegL.Take(300, 16), KegInside = KegL.Take(170, 60);
 
+        /// <summary>The staves in the middle of a struck keg's holes, one on each side of it.</summary>
+        private static readonly int[] KegHoles = { 7, 3, 11, 0 };
+
+        /// <summary>Where a stave beside (−1, 1) or in the middle of a hole is gone: from and to (cells from the keg's top).</summary>
+        private static (float Up, float Down) KegGap(int which, int stave)
+        {
+            float shift = 0.03f * (Rand(which + 21, stave + 2) - 0.5f);
+            return stave == 0 ? (0.26f + shift, 0.6f + shift) : stave == (which % 2 == 0 ? 1 : -1) ? (0.36f + shift, 0.62f + shift) : (0.3f + shift, 0.47f + shift);
+        }
+
         /// <summary>What was in a keg.</summary>
         private static readonly Rgba Juice = C.BadgeHard.Mix(C.LotusLine, 0.55f);
 
@@ -1038,14 +1048,14 @@ namespace Bloomlings.Playtest.Design
                 });
             }
 
-            // Stove in on each side of it: three staves broken through, dark behind them with the far staves faint
-            // in it, the wood's pale thickness along its lower and its right edges; what was in it runs out over the hoop.
-            Rgba juice = Juice, inner = C.WoodDarkLine.Mix(C.WoodDark, 0.4f);
+            // Stove in on each side of it: three staves snapped, each at heights of its own, their torn ends long, pale and splintered;
+            // in the gaps the far staves in the shade; what was in it runs out over the hoop.
+            Rgba juice = Juice, inner = C.WoodDark.Mix(C.WoodDarkTop, 0.55f);
             s.Each(KegBroken, (ref Texel px) =>
             {
                 float at = px.S * Staves, near = 99f;
                 int which = 0;
-                foreach (int place in new[] { 7, 3, 11, 0 })
+                foreach (int place in KegHoles)
                 {
                     float off = at - place - 0.5f;
                     off = off > Staves / 2f ? off - Staves : off;
@@ -1057,40 +1067,42 @@ namespace Bloomlings.Playtest.Design
 
                 // Across it in staves, down it in cells.
                 const float Wide = 2.58f / Staves;
-                float x = near, y = px.T * KegHigh, hole = Hole(x, y);
+                float x = near, y = px.T * KegHigh;
+                int stave = (int)MathF.Round(x);
                 float middle = 0.12f + (0.1f * MathF.Sin(which)), run = 0.034f - (MathF.Abs(x - middle + (0.05f * MathF.Sin(y * 16f))) * Wide), second = 0.02f - (MathF.Abs(x + 0.62f) * Wide);
                 run = Math.Max(run, y < 0.86f ? second : -1f);
                 float wet = Smooth(-0.003f, 0.003f, run) * Smooth(0.6f, 0.64f, y);
-                px.Mix(juice, 0.95f * wet * Smooth(0.01f, -0.01f, hole));
-                px.Light(0.5f * wet * Smooth(0.012f, 0.004f, MathF.Abs(run - 0.022f)) * Smooth(0.01f, -0.01f, hole));
-                if (hole > -0.03f)
+                px.Mix(juice, 0.95f * wet);
+                px.Light(0.5f * wet * Smooth(0.012f, 0.004f, MathF.Abs(run - 0.022f)));
+                if (stave is < -1 or > 1)
                 {
-                    float thick = Math.Min(hole, Math.Min(Hole(x + (0.028f / Wide), y) + 0.004f, Hole(x, y + 0.036f) + 0.004f)), far = MathF.Abs(((x * 1.4f) + 7.3f) - MathF.Round((x * 1.4f) + 7.3f));
-                    px.Mix(Fresh, Smooth(-0.012f, 0f, hole));
-                    px.Light(-0.14f * Smooth(0f, 0.012f, hole) + (0.1f * Noise.Value(x * 9f, y * 8f, 2f, 8)));
-                    var deep = new Texel();
-                    deep.Set(inner);
-                    deep.Mix(C.WoodDark, 0.75f * Smooth(0.34f, 0.62f, y) * Smooth(0.03f, 0.1f, far));
-                    float cover = Smooth(0.002f, 0.01f, thick);
-                    px.R += (deep.R - px.R) * cover;
-                    px.G += (deep.G - px.G) * cover;
-                    px.B += (deep.B - px.B) * cover;
+                    return;
                 }
 
-                // How far inside the break a place is (cells, below 0 on the wood): an oval across three staves, its two ends splintered long along the grain.
-                float Hole(float sx, float sy)
-                {
-                    const float Half = 1.35f;
-                    if (MathF.Abs(sx) >= Half)
-                    {
-                        return (Half - MathF.Abs(sx)) * Wide;
-                    }
+                // Where this stave is gone: from its upper torn end to its lower one, in teeth along the grain.
+                (float up, float down) = KegGap(which, stave);
+                float across = x - stave, k = (across + 0.5f) * 3.4f, f = k - MathF.Floor(k), tooth = 1f - MathF.Abs((2f * f) - 1f);
+                float upper = up + (0.075f * tooth * (0.4f + (0.6f * Rand(which + 3, (stave * 7) + (int)k)))), lower = down - (0.075f * tooth * (0.4f + (0.6f * Rand(which + 13, (stave * 7) + (int)k))));
+                float hole = Math.Min(Math.Min(y - upper, lower - y), (0.5f - MathF.Abs(across)) * Wide);
 
-                    float k = (sx + 9f) * 3.1f, f = k - MathF.Floor(k), peak = 1f - MathF.Abs((2f * f) - 1f), open = MathF.Sqrt(1f - Sq(sx / Half));
-                    float up = 0.455f + (0.035f * sx) - (0.2f * open) + (0.13f * peak * open * Rand(which + 3, (int)MathF.Floor(k)));
-                    float down = 0.455f + (0.035f * sx) + (0.2f * open) - (0.13f * peak * open * Rand(which + 13, (int)MathF.Floor(k)));
-                    return Math.Min(sy - up, down - sy) * 0.55f;
+                // Torn wood is pale a good way up the grain.
+                float torn = Math.Max(Smooth(0.075f, 0.01f, upper - y) * (y < upper ? 1f : 0f), Smooth(0.075f, 0.01f, y - lower) * (y > lower ? 1f : 0f)) * Smooth(0.5f, 0.44f, MathF.Abs(across));
+                px.Mix(Fresh, 0.95f * torn);
+                px.Light(torn * ((0.16f * Noise.Value(x * 14f, y * 7f, 2f, 8)) - (0.1f * tooth)));
+                if (hole <= 0f)
+                {
+                    return;
                 }
+
+                var deep = new Texel();
+                float far = MathF.Abs(((x * 1.3f) + 7.3f) - MathF.Round((x * 1.3f) + 7.3f)), low = Math.Max(0f, Math.Min(1f, (y - up) / Math.Max(0.05f, down - up)));
+                deep.Set(inner);
+                deep.Light(-0.52f + (0.4f * low));
+                deep.Light(-0.3f * Smooth(0.09f, 0.02f, far));
+                float cover = Smooth(0.001f, 0.007f, hole);
+                px.R += (deep.R - px.R) * cover;
+                px.G += (deep.G - px.G) * cover;
+                px.B += (deep.B - px.B) * cover;
             });
 
             // A stave from within, darker with what stood against it.
@@ -1179,6 +1191,42 @@ namespace Bloomlings.Playtest.Design
 
             p.Paint(chime).To(R(half) - Wall, half).Paint(chime).To(R(half) - Wall, half - Deep).Paint(head).To(0f, half - Deep);
             m.Lathe(p, 30);
+            if (!cracked)
+            {
+                return;
+            }
+
+            // The snapped staves' ends sprung out of the holes: one down from above, one up from below, their tips pale and splintered.
+            var fresh = new VolumePaint(VolumeFamily.Wood, Fresh);
+            foreach (int hole in KegHoles)
+            {
+                float round = Pi - (2f * Pi * (hole + 0.5f) / Staves), stave = 2f * Pi / Staves, bit = 0.055f;
+                for (int k = 0; k < 2; k++)
+                {
+                    int beside = k == 0 ? 0 : hole % 2 == 0 ? 1 : -1;
+                    (float up, float down) = KegGap(hole, beside);
+                    float end = k == 0 ? half - up + 0.05f : half - down - 0.05f, way = k == 0 ? -1f : 1f, l = k == 0 ? 0.25f : 0.2f;
+                    float[] tip = { -bit, 0f, -bit, way * l * 0.62f, -bit * 0.45f, way * l, -bit * 0.1f, way * l * 0.7f, bit * 0.35f, way * l * 0.92f, bit * 0.62f, way * l * 0.55f, bit, way * l * 0.74f, bit, 0f };
+                    if (way < 0f)
+                    {
+                        Turned(tip);
+                    }
+
+                    VolumePaint wood = VolumePaint.Of(VolumeFamily.Wood, KegSide.Part((5.12f + k) / Staves, 0.36f, (5.88f + k) / Staves, 0.6f)).With(tone);
+                    m.Push().Turn(0f, 1f, 0f, round - (beside * stave)).At(0f, end, -R(end) - 0.004f).Turn(1f, 0f, 0f, -way * 0.3f).Turn(0f, 0f, 1f, k == 0 ? 0.1f : -0.14f);
+                    m.Panel(tip, 0.024f, 0.004f, wood, fresh, 0f, way * l * 0.3f, edgeAt: (x, y) => MathF.Abs(y) < l * 0.35f ? wood : fresh);
+                    m.Pop();
+                }
+            }
+
+            static void Turned(float[] points)
+            {
+                for (int i = 0, j = (points.Length / 2) - 1; i < j; i++, j--)
+                {
+                    (points[i * 2], points[j * 2]) = (points[j * 2], points[i * 2]);
+                    (points[(i * 2) + 1], points[(j * 2) + 1]) = (points[(j * 2) + 1], points[(i * 2) + 1]);
+                }
+            }
         }
 
         // ================= A ball =================

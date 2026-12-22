@@ -814,7 +814,7 @@ namespace Bloomlings.Playtest.Design
             return SlingshotPhysicsLook.Flight(u0, v0, depth0, x, y, z, since / SlingshotPhysicsGame.FlightSeconds);
         }
 
-        /// <summary>The acorn's short soft trail while it flies to the table: a few cream puffs behind it, smaller and fainter the older.</summary>
+        /// <summary>The acorn's short soft trail while it flies to the table: soft puffs behind it from cream to gold, smaller and fainter the older.</summary>
         private static void Trail(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s)
         {
             SlingshotPhysicsGame game = s.Game;
@@ -837,7 +837,7 @@ namespace Bloomlings.Playtest.Design
                 (float px, float py) = SlingshotPhysicsLook.Project(r, x, y, z);
                 (float width, float alpha) = SlingshotPhysicsLook.Trail(i);
                 float radius = SlingshotPhysicsLook.AcornCells * scale * width * r.Cell / 2f;
-                SlingshotPhysicsArt.SoftBlob(p, px, py, radius * 1.3f, radius * 1.3f, C.CreamTop, alpha);
+                SlingshotPhysicsArt.SoftBlob(p, px, py, radius * 1.3f, radius * 1.3f, C.CreamTop.Mix(C.MedalGold, 0.45f * i / SlingshotPhysicsLook.TrailPuffs), alpha);
             }
         }
 
@@ -965,7 +965,7 @@ namespace Bloomlings.Playtest.Design
 
                 // Its velocity on the page: cells a second, y down.
                 float vu = hit.Vx, vv = -((hit.Vy * PitchCos) + (hit.Vz * PitchSin));
-                if (hit.Cause == PhysicsBreakCause.Fall)
+                if (hit.Cause == PhysicsBreakCause.Fall && !SlingshotPhysicsBreaks.Cuts(hit))
                 {
                     if (SlingshotPhysicsLook.BehindTable(hit.X, SlingshotPhysicsLook.FloorY, hit.Z))
                     {
@@ -1039,7 +1039,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// A breath of cream (the acorn stays plain to see through it) and a white ring where the acorn struck (the view-plane point it
+        /// The blow in the colours of what was struck (<see cref="SlingshotPhysicsArt.Blow"/>) where the acorn struck (the view-plane point it
         /// was aimed at, on the struck surface); none for a miss.
         /// </summary>
         private static void Pop(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
@@ -1059,8 +1059,7 @@ namespace Bloomlings.Playtest.Design
             float acorn = SlingshotScreen.AcornSize(r);
             float t = after / SlingshotPhysicsLook.PopSeconds;
             p.Mark("ui.minigame.acorn_pop");
-            SlingshotPhysicsArt.SoftBlob(p, x, y, acorn * (0.7f + (0.9f * t)), acorn * (0.7f + (0.9f * t)), C.CreamTop, 0.25f * (1f - t));
-            p.StrokeCircle(x, y, acorn * (0.6f + (1.1f * t)), Math.Max(1.5f, acorn * 0.12f * (1f - t)), Rgba.White.WithAlpha(0.85f * (1f - t)));
+            SlingshotPhysicsArt.Blow(p, game, x, y, acorn, t);
         }
 
         /// <summary>Three or more breaks in one shot: "Combo ×N" pops over the table where the last one broke, growing with each.</summary>

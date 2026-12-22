@@ -382,9 +382,9 @@ namespace Bloomlings.Client.UI.Design
         /// The acorn's trail in flight: how many soft puffs follow it, how far apart (seconds of its flight), and the first one's
         /// width and alpha (shares of the acorn's); each smaller and fainter than the one before.
         /// </summary>
-        public const int TrailPuffs = 16;
+        public const int TrailPuffs = 20;
 
-        public const float TrailGap = 0.005f, TrailWidth = 0.7f, TrailAlpha = 0.17f;
+        public const float TrailGap = 0.0066f, TrailWidth = 0.74f, TrailAlpha = 0.19f;
 
         /// <summary>The width (a share of the acorn's) and the alpha of the trail's puff <paramref name="i"/>, counted from 1 behind the acorn.</summary>
         public static (float Width, float Alpha) Trail(int i)

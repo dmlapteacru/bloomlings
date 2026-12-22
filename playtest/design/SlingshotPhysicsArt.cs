@@ -281,7 +281,10 @@ namespace Bloomlings.Playtest.Design
         /// three soft cream clouds spreading along the ground and fading over <see cref="SlingshotPhysicsDebris.PuffSeconds"/>,
         /// bigger for a harder landing (<paramref name="strength"/> 0–1).
         /// </summary>
-        public static void Puff(IPainter p, float x, float y, float strength, float since, float cell)
+        public static void Puff(IPainter p, float x, float y, float strength, float since, float cell) =>
+            Puff(p, x, y, strength, since, cell, C.CreamTop);
+
+        private static void Puff(IPainter p, float x, float y, float strength, float since, float cell, Rgba dust)
         {
             if (since < 0f || since > SlingshotPhysicsDebris.PuffSeconds || strength <= 0f)
             {
@@ -302,8 +305,38 @@ namespace Bloomlings.Playtest.Design
                 float r = r0 * (1f + (1.5f * ease)) * (side == 0 ? 0.85f : 1f);
 
                 // Soft dust (the shadow blob's soft picture in cream, overlapping), never a hard disc.
-                SoftBlob(p, cx, cy + (r * 0.1f), r * 1.35f, r * 1.2f, C.CreamLip, alpha * 0.55f);
-                SoftBlob(p, cx - (r * 0.1f), cy - (r * 0.12f), r * 1.1f, r, C.CreamTop, alpha);
+                SoftBlob(p, cx, cy + (r * 0.1f), r * 1.35f, r * 1.2f, dust.Mix(C.CreamLip, 0.5f), alpha * 0.55f);
+                SoftBlob(p, cx - (r * 0.1f), cy - (r * 0.12f), r * 1.1f, r, dust, alpha);
+            }
+        }
+
+        /// <summary>
+        /// The blow where the acorn struck (<paramref name="t"/> 0–1 of its time): a thin ring in the light of what was struck and
+        /// a few little rays leaping off it in its colours, all no bigger than the acorn (<paramref name="acorn"/>, the page's pixels).
+        /// </summary>
+        public static void Blow(IPainter p, SlingshotPhysicsGame game, float x, float y, float acorn, float t)
+        {
+            PhysicsItemKind? kind = null;
+            for (int i = 0; i < game.Items.Count && kind == null; i++)
+            {
+                kind = game.Items[i].Id == game.StruckId ? game.Items[i].Kind : kind;
+            }
+
+            for (int i = 0; i < game.Hits.Count && kind == null; i++)
+            {
+                kind = game.Hits[i].Id == game.StruckId ? game.Hits[i].Kind : kind;
+            }
+
+            (Rgba body, Rgba accent, Rgba light) = DebrisColors(kind ?? PhysicsItemKind.Crate);
+            float ease = 1f - ((1f - t) * (1f - t)), fade = 1f - t;
+            SoftBlob(p, x, y, acorn * (0.5f + (0.35f * ease)), acorn * (0.5f + (0.35f * ease)), light.Mix(C.MedalGold, 0.2f), 0.3f * fade);
+            p.StrokeCircle(x, y, acorn * (0.42f + (0.3f * ease)), Math.Max(1f, acorn * 0.055f * fade), light.Mix(Rgba.White, 0.4f).WithAlpha(0.8f * fade));
+            const int Rays = 7;
+            for (int i = 0; i < Rays; i++)
+            {
+                float turn = ((i + (0.35f * (i % 3))) * 2f * (float)Math.PI / Rays) + 0.4f, c = (float)Math.Cos(turn), s = (float)Math.Sin(turn);
+                float from = acorn * (0.46f + (0.34f * ease)), to = from + (acorn * (i % 2 == 0 ? 0.2f : 0.13f) * fade);
+                p.Line(x + (c * from), y + (s * from), x + (c * to), y + (s * to), Math.Max(1.5f, acorn * 0.07f * fade), (i % 2 == 0 ? C.CreamTop : i % 3 == 0 ? body.Lighten(0.25f) : accent.Lighten(0.15f)).WithAlpha(fade));
             }
         }
 
@@ -320,8 +353,9 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
+            // In what was struck's own colour, and small: a pale dust of wood, of brick, of stone.
             float s = Math.Min(1f, strength / 14f);
-            Puff(p, x, y + (cell * 0.12f), 0.3f * s, since, cell);
+            Puff(p, x, y + (cell * 0.12f), 0.22f * s, since, cell * 0.8f, kind is { } of ? DebrisColors(of).Light.Mix(C.CreamTop, 0.35f).WithAlpha(0.6f) : C.CreamTop.WithAlpha(0.6f));
             if (material is not (PhysicsMaterial.Moss or PhysicsMaterial.Stone or PhysicsMaterial.Tin) || since > SlingshotPhysicsDebris.GlintSeconds)
             {
                 return;

@@ -141,8 +141,21 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The acorn (<see cref="SlingshotFormsYard"/>), <paramref name="size"/> cells across, turned; it casts a blob shadow on the table.</summary>
         public static void AddAcorn(VolumeRenderer r, float x, float y, float z, float size, PhysicsRotation turn, float alpha = 1f)
         {
-            var thing = new VolumeItem(VolumeItem.NoKind, x, y, z, turn, alpha: alpha, design: SlingshotFormsYard.Acorn, moving: true);
+            var thing = new VolumeItem(VolumeItem.NoKind, x, y, z, InProfile(turn), alpha: alpha, design: SlingshotFormsYard.Acorn, moving: true);
             r.AddForm(thing, new PhysicsPart(PhysicsPartShape.Sphere, 0f, 0f, 0f, size, size, size), size, Acorn);
+        }
+
+        /// <summary>
+        /// The acorn as it turns, always seen from its side: end over end into the scene it would show the cap's or the nut's round end
+        /// half the time, a brown ball at the size it has there. Its long axis turns on the page instead, by as much as it tumbles, seen
+        /// a little from over its cap, so its cap, its nut and its stalk read at once.
+        /// </summary>
+        private static PhysicsRotation InProfile(PhysicsRotation turn)
+        {
+            (float x, float y, float z) = turn.Rotate(0f, 1f, 0f);
+            float into = MathF.Atan2(z, y), aside = MathF.Asin(Math.Max(-1f, Math.Min(1f, -x)));
+            float page = into + (aside * MathF.Cos(into)), pitch = PhysicsView.Pitch;
+            return PhysicsRotation.About(0f, MathF.Sin(pitch), -MathF.Cos(pitch), -page).After(PhysicsRotation.About(1f, 0f, 0f, 0.14f));
         }
 
         /// <summary>

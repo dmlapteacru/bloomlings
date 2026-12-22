@@ -764,13 +764,28 @@ namespace Bloomlings.Client.UI.Design
                 return;
             }
 
-            // The whole form again in white.
+            // Struck: a short warm brightening. Its own colours, lit up as if by a lamp (never a white ghost of it)...
+            float lit = Math.Min(1f, flash);
+            lit *= lit;
+            for (int i = 0; i < e.PointCount; i++)
+            {
+                if (e.Source[i] >= 0)
+                {
+                    uint t = _tints[first + i], r = (t >> 16) & 0xFF, g = (t >> 8) & 0xFF, b = t & 0xFF;
+                    r = (uint)Math.Min(255f, r * (1f + (0.5f * lit)));
+                    g = (uint)Math.Min(255f, g * (1f + (0.42f * lit)));
+                    b = (uint)Math.Min(255f, b * (1f + (0.24f * lit)));
+                    _tints[first + i] = (t & 0xFF000000u) | (r << 16) | (g << 8) | b;
+                }
+            }
+
+            // ... and a breath of warm light over it.
             first = PointCount;
             index = IndexTotal;
             Copy(e, cu, cv);
             for (int i = 0; i < e.PointCount; i++)
             {
-                _tints[first + i] = ((uint)e.Alpha[i] << 24) | 0xFFFFFFu;
+                _tints[first + i] = ((uint)(e.Source[i] >= 0 ? e.Alpha[i] : 0) << 24) | 0xFFE49Au;
 
                 // As large on the white picture as on the page: a canvas leaves out a triangle with no size on its picture.
                 _texels[(first + i) * 2] = 0.5f + (0.2f * e.Points[i * 2]);
@@ -782,10 +797,13 @@ namespace Bloomlings.Client.UI.Design
                 VolumeFormEntry.Mesh m = e.Meshes[k];
                 if (!m.Glint)
                 {
-                    Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Flash, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, Rgba.White.WithAlpha(0.55f * Math.Min(1f, flash) * Math.Min(1f, alpha)), VolumeSheet.White.Texture, index + m.IndexFirst, m.IndexCount, false, true));
+                    Add(new VolumeCommand(VolumeOp.Mesh, VolumeRole.Flash, -1, node, item, 0, first + m.First, m.Count, 0f, 0f, Rgba.White.WithAlpha(FlashLight * lit * Math.Min(1f, alpha)), VolumeSheet.White.Texture, index + m.IndexFirst, m.IndexCount, false, true));
                 }
             }
         }
+
+        /// <summary>How much warm light lies over a struck form at the blow.</summary>
+        private const float FlashLight = 0.13f;
 
         private void Copy(VolumeFormEntry e, float cu, float cv)
         {
