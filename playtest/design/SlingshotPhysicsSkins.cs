@@ -90,11 +90,12 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A jar's design in a theme, from its piece's id: its fruit, and whether it wears the theme's lid (about one in three).</summary>
         public static int Design(SlingshotTheme theme, int piece)
         {
-            uint h = Mix(unchecked(((uint)piece * 0x9E3779B1u) + 0x85EBCA77u));
-
             // Fruits by the golden ratio: pieces near one another in a pack (one apart in its depth, two or three along it) differ.
-            return Design(theme, (int)(SlingshotFormsTable.Spread(piece, 0.13f) * Fruits), (h / Fruits) % 3 == 0);
+            return Design(theme, (int)(SlingshotFormsTable.Spread(piece, 0.13f) * Fruits), ThemeLid(piece));
         }
+
+        /// <summary>Whether a piece's jar wears the theme's lid, not its fruit's.</summary>
+        public static bool ThemeLid(int piece) => (Mix(unchecked(((uint)piece * 0x9E3779B1u) + 0x85EBCA77u)) / Fruits) % 3 == 0;
 
         /// <summary>The design of a theme's fruit (0–3: peach, blackberry, raspberry, strawberry) with its fruit's lid or the theme's.</summary>
         public static int Design(SlingshotTheme theme, int fruit, bool themeLid) => 1 + ((int)theme * 2 * Fruits) + (fruit * 2) + (themeLid ? 1 : 0);

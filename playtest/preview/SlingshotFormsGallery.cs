@@ -106,6 +106,7 @@ namespace Bloomlings.Playtest.Preview
                 int damage = PhysicsItems.Of(kind).Hits - 1;
                 var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.2f), 0f, damage, damage, design: kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 3, false) : SlingshotFormsTable.DesignOf(0, true), id: 1);
                 var shards = new VolumeShards(SlingshotPhysicsVolumeArt.Look);
+                shards.Cut(item, 11 + k);
                 var clock = System.Diagnostics.Stopwatch.StartNew();
                 shards.Cut(item, 11 + k);
                 double cut = clock.Elapsed.TotalMilliseconds;
@@ -188,13 +189,28 @@ namespace Bloomlings.Playtest.Preview
             for (int i = 0; i < placed.Count; i++)
             {
                 PhysicsPlacement q = placed[i];
-                int design = q.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(q.Kind, i) : SlingshotFormsTable.Draws(q.Kind) ? SlingshotFormsTable.Design(q.Kind, i, SlingshotFormsTable.IsOpen(q, placed)) : 0;
+                int design = SlingshotPhysicsBreaks.Design(q, i, placed);
                 renderer.Add(new VolumeItem(q.Kind, q.X, q.Y, q.Z, q.Rotation, q.Span, design: design, id: i));
             }
 
             SlingshotPhysicsVolumeArt.Paint(p, renderer.Build(), view, table: table);
             File.WriteAllBytes(output, p.Png());
-            Console.WriteLine(output + ": " + placed.Count + " pieces");
+            int touching = 0, same = 0;
+            for (int i = 0; i < placed.Count; i++)
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    PhysicsPlacement a = placed[i], b = placed[j];
+                    float x = 2f * Math.Abs(a.X - b.X) / (a.Width + b.Width), up = 2f * Math.Abs(a.Y - b.Y) / (a.Height + b.Height), z = 2f * Math.Abs(a.Z - b.Z) / (a.Depth + b.Depth);
+                    if (a.Kind == b.Kind && SlingshotFormsTable.Draws(a.Kind) && x + up + z < 1.15f)
+                    {
+                        touching++;
+                        same += SlingshotFormsTable.Look(a, placed) == SlingshotFormsTable.Look(b, placed) ? 1 : 0;
+                    }
+                }
+            }
+
+            Console.WriteLine($"{output}: {placed.Count} pieces, {same} of {touching} touching pairs of a kind in the same look");
         }
 
         // ---- The forms against their colliders ----

@@ -41,7 +41,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The design a piece of the game wears (<see cref="SlingshotFormsTable.Design(PhysicsItemKind, int, bool)"/>), worked out once
+        /// The design a piece of the game wears (<see cref="SlingshotFormsTable.Design(in PhysicsPlacement, IReadOnlyList{PhysicsPlacement})"/>), worked out once
         /// as its table is set, so it stays the same when what stood on it is gone, and its pieces are cut from the very same look.
         /// </summary>
         public int Design(SlingshotPhysicsGame game, PhysicsItem item)
@@ -61,7 +61,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>The design of a stage's piece with the id it gets as the stage is set: a jar's owner pictures, another thing's look and whether it stands open.</summary>
         public static int Design(in PhysicsPlacement piece, int id, IReadOnlyList<PhysicsPlacement> stage) =>
-            piece.Kind == PhysicsItemKind.Jar || !SlingshotFormsTable.Draws(piece.Kind) ? SlingshotPhysicsSkins.Design(piece.Kind, id) : SlingshotFormsTable.Design(piece.Kind, id, SlingshotFormsTable.IsOpen(piece, stage));
+            piece.Kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(SlingshotPhysicsSkins.Theme, SlingshotFormsTable.Look(piece, stage), SlingshotPhysicsSkins.ThemeLid(id))
+            : SlingshotFormsTable.Draws(piece.Kind) ? SlingshotFormsTable.Design(piece, stage) : 0;
 
         private readonly Dictionary<int, int> _designs = new Dictionary<int, int>();
 

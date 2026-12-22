@@ -219,7 +219,7 @@ struck; `--slingshot-pack <out.png>` two packed tables of them, large, at the ga
 between two frames nearly alike, with the turns to look at (`<Kind>-turns.png`, `-order.png`, `-jumps.png`);
 `--slingshot-table <out.png>` every look of the laid table's things (`SlingshotFormsTable`), three trial tables packed with
 them (`-1.png` to `-3.png`), what each breaks into at seven moments (`-breaks.png`), and each look against its colliders
-(exit code 1 when one stands out of them or falls short); `--slingshot-check` takes a design too (`Pot:2`, hit `Pot:2:1`);
+(exit code 1 when one stands out of them or falls short) and how many touching pieces of a kind look the same; `--slingshot-check` takes a design too (`Pot:2`, hit `Pot:2:1`);
 `--slingshot-forms <out.png>` the sample forms, a table of them (`-table.png`) and every painted material (`-materials.png`);
 `--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
 `--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things.
