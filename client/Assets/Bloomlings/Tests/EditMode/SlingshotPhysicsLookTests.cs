@@ -393,26 +393,35 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheSpentAcorn_BouncesOff_AndDropsToTheGroundInFrontOfTheTable_NeverIntoIt()
+        public void TheFlight_EndsAsTheBodySetsOff_WithNoJumpOnThePage()
         {
-            foreach ((float x, float y, float z) in new[] { (2f, 0.4f, 0.2f), (SlingshotPhysicsLook.TableWidth - 0.6f, 3.1f, 0.9f), (PhysicsView.Mid, 0.1f, -1f), (0.5f, 4f, 1.1f) })
+            // The page's flight hands the acorn over to its body at the strike: at the same place, as big as the body, going up the
+            // page about as fast as the body that flies on into the scene.
+            Assert.That(SlingshotPhysicsLook.AcornCells * SlingshotPhysicsLook.AcornFar, Is.EqualTo(2f * SlingshotPhysicsGame.AcornRadius).Within(0.01f), "drawn as big as it is");
+            foreach ((float x, float y, float z) in new[] { (PhysicsView.Mid, 0.5f, -1f), (1f, 1.8f, 0.2f), (5.6f, 3.9f, 0.6f) })
             {
-                (float x0, float y0, float z0, float alpha0, _) = SlingshotPhysicsLook.Spent(x, y, z, 0f);
-                Assert.That((x0, y0, z0), Is.EqualTo((x, y, z)).Using<(float, float, float)>(Near3), "it starts where it struck");
-                Assert.That(alpha0, Is.EqualTo(1f));
-                float total = SlingshotPhysicsLook.SpentSeconds(y);
-                for (float t = 0f; t <= total; t += 0.01f)
-                {
-                    (float sx, float sy, float sz, _, _) = SlingshotPhysicsLook.Spent(x, y, z, t);
-                    bool overTheTable = sz > PhysicsView.Front - 0.12f && sx > -0.12f && sx < SlingshotPhysicsLook.TableWidth + 0.12f;
-                    Assert.That(!overTheTable || sy >= Math.Min(y, 0.12f) - Close, Is.True, "never sinks into the table (" + t + ")");
-                }
+                const float Back = 0.02f;
+                (float u1, float v1, float d1) = PhysicsView.Project(x, y, z);
+                (float bx, float by, float bz, _) = SlingshotPhysicsLook.Flight(SlingshotPhysicsLook.PouchX, -4f, -6.4f, x, y, z, 1f - Back);
+                (float u0, float v0, float d0) = PhysicsView.Project(bx, by, bz);
+                float seconds = Back * SlingshotPhysicsGame.FlightSeconds;
+                float up = (v1 - v0) / seconds, body = SlingshotPhysicsGame.StrikeSpeed * (float)Math.Sin(PhysicsView.Pitch);
+                Assert.That(up, Is.InRange(0f, body + 3f), "up the page at " + up + " cells a second, the body then at about " + body);
+                Assert.That((d1 - d0) / seconds, Is.InRange(0.7f * SlingshotPhysicsGame.StrikeSpeed, 1.3f * SlingshotPhysicsGame.StrikeSpeed), "into the scene about as fast as the body");
+                Assert.That(Math.Abs(u1 - u0) / seconds, Is.LessThan(9f));
+            }
+        }
 
-                (float ex, float ey, float ez, float ealpha, _) = SlingshotPhysicsLook.Spent(x, y, z, total - (SlingshotPhysicsLook.DropLinger / 2f));
-                Assert.That(ez, Is.LessThan(PhysicsView.Front), "it lies in front of the table");
-                Assert.That(ey, Is.EqualTo(SlingshotPhysicsLook.FloorY + SlingshotPhysicsLook.DropRadius).Within(Close), "on the ground");
-                Assert.That(ealpha, Is.InRange(0.01f, 0.99f), "fading");
-                Assert.That(SlingshotPhysicsLook.Spent(x, y, z, total + 0.01f).Alpha, Is.EqualTo(0f), "then it is gone");
+        [Test]
+        public void TheTrail_FadesAndNarrowsBehindTheAcorn()
+        {
+            float width = 1f, alpha = 1f;
+            for (int i = 1; i <= SlingshotPhysicsLook.TrailPuffs; i++)
+            {
+                (float w, float a) = SlingshotPhysicsLook.Trail(i);
+                Assert.That(w, Is.InRange(0.05f, width - 1e-4f));
+                Assert.That(a, Is.InRange(0.001f, alpha - 1e-4f));
+                (width, alpha) = (w, a);
             }
         }
 
@@ -465,27 +474,36 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void AMissedAcorn_FliesOnIntoTheScene_AndFadesAway_NeverBouncingOffThinAir()
+        public void AStrayAcorn_FadesIntoTheDistance_AndSinksBehindTheTableAsAThingDoes()
         {
-            const float U0 = SlingshotPhysicsLook.PouchX, V0 = -8f, Depth0 = -6.4f;
-            (float sx, float sy, float sz) = (4.1f, 4.4f, 1.5f);
-            (float x1, float y1, float z1, _, float alpha1) = SlingshotPhysicsLook.FlightOn(U0, V0, Depth0, sx, sy, sz, 1f);
-            Assert.That((x1, y1, z1), Is.EqualTo((sx, sy, sz)).Using<(float, float, float)>(Near3), "it carries on from the point it was aimed at");
-            Assert.That(alpha1, Is.EqualTo(1f));
-            (float pu, _, float pd) = PhysicsView.Project(sx, sy, sz);
-            float lastDepth = pd, lastU = pu, lastAlpha = 1f;
-            for (float t = 1.05f; t < 1f + SlingshotPhysicsLook.MissCarry; t += 0.05f)
+            float Shown(float y, float z) => SlingshotPhysicsLook.AcornShown(PhysicsView.Mid, y, z, SlingshotPhysicsGame.OffZ);
+            Assert.That(Shown(1f, 0f), Is.EqualTo(1f), "over the table");
+            Assert.That(Shown(1f, SlingshotPhysicsLook.FarFrom), Is.EqualTo(1f));
+            float last = 1f;
+            for (float z = SlingshotPhysicsLook.FarFrom + 0.2f; z < SlingshotPhysicsGame.OffZ; z += 0.2f)
             {
-                (float x, float y, float z, float scale, float alpha) = SlingshotPhysicsLook.FlightOn(U0, V0, Depth0, sx, sy, sz, t);
-                (float u, _, float depth) = PhysicsView.Project(x, y, z);
-                Assert.That(depth, Is.GreaterThan(lastDepth), "on into the scene, never back toward the viewer (" + t + ")");
-                Assert.That(u, Is.GreaterThan(lastU), "on along its way across (" + t + ")");
-                Assert.That(alpha, Is.LessThan(lastAlpha), "fading");
-                Assert.That(scale, Is.LessThan(SlingshotPhysicsLook.AcornFar), "smaller still, farther in");
-                (lastDepth, lastU, lastAlpha) = (depth, u, alpha);
+                Assert.That(Shown(3f, z), Is.LessThan(last), "fading as it goes");
+                last = Shown(3f, z);
             }
 
-            Assert.That(SlingshotPhysicsLook.FlightOn(U0, V0, Depth0, sx, sy, sz, 1f + SlingshotPhysicsLook.MissCarry).Alpha, Is.EqualTo(0f), "then it is gone");
+            Assert.That(Shown(3f, SlingshotPhysicsGame.OffZ), Is.EqualTo(0f), "gone where the game lets it go");
+            Assert.That(Shown(-1.5f, 1.4f), Is.EqualTo(0f), "hidden behind the table");
+        }
+
+        [Test]
+        public void TheGlint_IsAFewSparks_MoreOfThemTheHarderTheKnock()
+        {
+            var pieces = new List<DebrisPiece>();
+            SlingshotPhysicsDebris.FillGlint(pieces, 3, 0.05f, 0.1f);
+            int soft = pieces.Count;
+            SlingshotPhysicsDebris.FillGlint(pieces, 3, 0.05f, 1f);
+            Assert.That(pieces.Count, Is.GreaterThan(soft));
+            Assert.That(pieces.All(p => p.Shape == DebrisShape.Spark && Math.Abs(p.X) < 0.6f && Math.Abs(p.Y) < 0.6f), Is.True);
+            foreach (float none in new[] { -0.1f, SlingshotPhysicsDebris.GlintSeconds + 0.01f, float.NaN })
+            {
+                SlingshotPhysicsDebris.FillGlint(pieces, 3, none, 1f);
+                Assert.That(pieces, Is.Empty);
+            }
         }
 
         [Test]

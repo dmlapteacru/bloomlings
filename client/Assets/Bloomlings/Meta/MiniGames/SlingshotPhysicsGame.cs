@@ -831,10 +831,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                     continue;
                 }
 
-                if (item.Body.Velocity.Y > MostRise)
-                {
-                    item.Body.Velocity = new JVector(item.Body.Velocity.X, MostRise, item.Body.Velocity.Z);
-                }
+                Calmed(item.Body);
 
                 // Off the table: down on the floor (it lands and breaks where it lands), or flown far off.
                 float lowest = float.MaxValue;
@@ -902,6 +899,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         private void EndShot()
         {
             RemoveAcorn(true);
+            Jolt(ends: true);
 
             // What the end caught on its way off the table (its middle under the table's top, or still going over an edge at the
             // cap) has fallen: the floor takes it, so nothing is left hanging off the table.

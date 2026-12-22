@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Tools.SlingshotPhysics;
 
 // The physics slingshot's numbers for each stage: the acorns the simple, greedy and casual bots take, what a shot breaks,
 // and whether the stage stands still when it is placed. `dotnet run -c Release -- [--casual N] [--stage S]`; README.md.
@@ -21,7 +22,8 @@ for (int i = 0; i < args.Length; i++)
     if (args[i] == "--no-greedy") noGreedy = true;
 }
 
-IReadOnlyList<PhysicsStage> stages = PhysicsItems.Stages;
+// `--trials`: the packed trial tables (TrialPacks) in place of the game's.
+IReadOnlyList<PhysicsStage> stages = args.Contains("--trials") ? TrialPacks.Stages : PhysicsItems.Stages;
 
 int perf = Array.IndexOf(args, "--perf");
 if (perf >= 0)

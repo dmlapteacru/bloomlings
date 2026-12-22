@@ -154,26 +154,28 @@ namespace Bloomlings.Client.Meta.MiniGames
         public const int AcornPops = 3;
 
         /// <summary>
-        /// The fastest a blow sets a thing going (cells a second; the acorn loses the rest: a dent), so a can slides off the back
-        /// and never shoots away; and how fast anything may rise on the table, whatever levered it: a hand's breadth, no hop
-        /// (the owner's word of 2026-12-14: "it jumps").
+        /// The fastest a blow sets a thing going (cells a second; the acorn loses the rest: a dent): one of a pack, which has the
+        /// others to shove along, and one that stands alone, which tips or slides off the back
+        /// and never shoots away; the fastest anything goes along the table (what is squeezed out of a pile would shoot off); and how
+        /// fast it may rise, whatever levered it: a hand's breadth, no hop (the owner's word of 2026-12-14: "it jumps").
         /// </summary>
-        public const float MostShove = 8f, MostRise = 2f;
+        public const float MostShove = 8f, AloneShove = 3.5f, MostSpeed = 9f, MostRise = 1.6f;
 
         /// <summary>
         /// The lowest a blow lands on what it strikes, as a share of its middle's height (lower down it would kick the foot away and
         /// spin the thing on the spot), and how much of its way off the middle sideways counts.
         /// </summary>
-        public const float LowSpot = 0.75f, SideArm = 0.5f;
+        public const float LowSpot = 0.75f, SideArm = 0.2f;
 
         /// <summary>
         /// A blow jolts loose what it strikes and what that knocks on: for this long they grip by this share of their grip, so a
-        /// packed row is shoved however much stands on it; a knock from this fast (cells a second) passes the jolt on.
+        /// packed row is shoved however much stands on it; a knock from this fast (cells a second) passes the jolt on. What stands
+        /// alone keeps its grip: its foot holds while its top goes over.
         /// </summary>
         public const float JoltSeconds = 0.5f, JoltGrip = 0.15f, JoltFrom = 0.6f;
 
         /// <summary>How the acorn springs up off what throws it back (a share of its speed, off the hardest stone).</summary>
-        private const float Rise = 0.22f;
+        private const float Rise = 0.16f;
 
         /// <summary>
         /// Its own grip and bounce, and its rolling resistance (a share of its radius): an acorn is no marble, it rolls a cell or two
@@ -370,18 +372,32 @@ namespace Bloomlings.Client.Meta.MiniGames
         }
 
         /// <summary>The least the hardest stone throws the acorn back (a share of its speed).</summary>
-        private const float HardBack = 0.26f;
+        private const float HardBack = 0.14f;
 
         /// <summary>How a thing's material throws the acorn back: how springy the knock is, and the least it comes back at off what is heavier than it (shares of its speed).</summary>
         private static (float Spring, float Back) Rebound(PhysicsMaterial material) => material switch
         {
-            PhysicsMaterial.Moss => (0.35f, 0.22f),
+            PhysicsMaterial.Moss => (0.35f, 0.12f),
             PhysicsMaterial.Stone => (0.4f, HardBack),
-            PhysicsMaterial.Tin => (0.3f, 0.2f),
-            PhysicsMaterial.Rubber => (0.4f, 0.2f),
+            PhysicsMaterial.Tin => (0.3f, 0.1f),
+            PhysicsMaterial.Rubber => (0.4f, 0.1f),
             PhysicsMaterial.Wool => (0f, 0f),
-            _ => (0.12f, 0.08f),
+            _ => (0.12f, 0.06f),
         };
+
+        /// <summary>Whether nothing but the table touches a thing.</summary>
+        private static bool Alone(RigidBody body)
+        {
+            foreach (Arbiter arbiter in body.Contacts)
+            {
+                if ((arbiter.Body1 == body ? arbiter.Body2 : arbiter.Body1).Tag is PhysicsItem)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
 
         /// <summary>The acorn meets a thing at a point of its surface (<paramref name="normal"/> out of it, toward the acorn).</summary>
         private void Meet(PhysicsItem item, JVector at, JVector normal, bool first)
@@ -441,9 +457,14 @@ namespace Bloomlings.Client.Meta.MiniGames
             JVector arm = JVector.Cross(at - its.Position, push);
             float ease = (1f / its.Mass) + JVector.Dot(arm, JVector.Transform(arm, its.Data.InverseInertiaWorld));
             (float spring, float back) = Rebound(item.Spec.Material);
-            _jolted.Add(item);
+            bool alone = Alone(its);
+            if (!alone && !_jolted.Contains(item))
+            {
+                _jolted.Add(item);
+            }
+
             _joltEnds = _shotSteps + StepsOf(JoltSeconds);
-            float impulse = Math.Min((1f + spring) * speed / ((1f / AcornMass) + ease), MostShove * its.Mass);
+            float impulse = Math.Min((1f + spring) * speed / ((1f / AcornMass) + ease), (alone ? AloneShove : MostShove) * its.Mass);
             its.ApplyImpulse(push * impulse, at, true);
 
             // The acorn: what the shove cost it, never still into the thing, and back off what is heavier.
@@ -472,14 +493,14 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// What the acorn has just struck, and what that knocks on, grips less for a moment (<see cref="JoltSeconds"/>): a blow
         /// jolts a loaded thing loose, so a packed row is shoved however much stands on it.
         /// </summary>
-        private void Jolt()
+        private void Jolt(bool ends = false)
         {
             if (_jolted.Count == 0)
             {
                 return;
             }
 
-            bool over = _shotSteps >= _joltEnds;
+            bool over = ends || _shotSteps >= _joltEnds;
             foreach (PhysicsItem item in _jolted)
             {
                 if (item.Hp <= 0 || !_items.Contains(item))
@@ -499,6 +520,17 @@ namespace Bloomlings.Client.Meta.MiniGames
             if (over)
             {
                 _jolted.Clear();
+            }
+        }
+
+        /// <summary>After each step of the world: no thing goes faster along the table than <see cref="MostSpeed"/>, nor up than <see cref="MostRise"/>.</summary>
+        private static void Calmed(RigidBody body)
+        {
+            JVector v = body.Velocity;
+            float level = (float)Math.Sqrt((v.X * v.X) + (v.Z * v.Z)), share = level > MostSpeed ? MostSpeed / level : 1f;
+            if (share < 1f || v.Y > MostRise)
+            {
+                body.Velocity = new JVector(v.X * share, Math.Min(v.Y, MostRise), v.Z * share);
             }
         }
 
