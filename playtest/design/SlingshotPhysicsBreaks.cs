@@ -6,9 +6,10 @@ using Bloomlings.Client.UI.Design;
 namespace Bloomlings.Playtest.Design
 {
     /// <summary>
-    /// The pictured items' breaks on Slingshot+'s page (the skins pilot: the jars): each break in sight is cut once into pieces of
-    /// the jar as it was drawn (<see cref="VolumeShards"/>, its label and lid on them) and, for the breaks' time, set into the
-    /// scene's drawing order where the jar stood (<see cref="VolumeRenderer.AddAnchor"/>), so pieces of a jar that held up a slab
+    /// The breaks of the laid table's things on Slingshot+'s page (<see cref="SlingshotFormsTable"/>: jars, bottles, cups, plates,
+    /// vases, apples, pots, honey pots): each break in sight is cut once into pieces of the thing as it was drawn
+    /// (<see cref="VolumeShards"/>, a jar's label and lid on them) and, for the breaks' time, set into the
+    /// scene's drawing order where it stood (<see cref="VolumeRenderer.AddAnchor"/>), so pieces of a jar that held up a slab
     /// stay under it. The page keeps one, beside its renderer; the cuts are reused.
     /// </summary>
     public sealed class SlingshotPhysicsBreaks
@@ -39,9 +40,36 @@ namespace Bloomlings.Playtest.Design
             public bool Seen;
         }
 
-        /// <summary>Whether a hit's break is drawn as pieces cut from the item (a pictured jar's, broken in sight), not as the debris' shards.</summary>
+        /// <summary>
+        /// The design a piece of the game wears (<see cref="SlingshotFormsTable.Design(PhysicsItemKind, int, bool)"/>), worked out once
+        /// as its table is set, so it stays the same when what stood on it is gone, and its pieces are cut from the very same look.
+        /// </summary>
+        public int Design(SlingshotPhysicsGame game, PhysicsItem item)
+        {
+            if (item.Kind == PhysicsItemKind.Jar || !SlingshotFormsTable.Draws(item.Kind))
+            {
+                return SlingshotPhysicsSkins.Design(item.Kind, item.Id);
+            }
+
+            if (!_designs.TryGetValue(item.Id, out int design))
+            {
+                if (_designs.Count > 512)
+                {
+                    _designs.Clear();
+                }
+
+                design = SlingshotFormsTable.Design(item.Kind, item.Id, SlingshotFormsTable.IsOpen(item.Placed, game.Stages[game.Stage].Placements));
+                _designs[item.Id] = design;
+            }
+
+            return design;
+        }
+
+        private readonly Dictionary<int, int> _designs = new Dictionary<int, int>();
+
+        /// <summary>Whether a hit's break is drawn as pieces cut from the item (one of the table's things, broken in sight), not as the debris' shards.</summary>
         public static bool Cuts(in PhysicsHit hit) =>
-            hit.Broke && hit.Kind == PhysicsItemKind.Jar && !SlingshotPhysicsLook.BehindTable(hit.X, hit.Y, hit.Z);
+            hit.Broke && SlingshotFormsTable.Draws(hit.Kind) && !SlingshotPhysicsLook.BehindTable(hit.X, hit.Y, hit.Z);
 
         /// <summary>
         /// The breaks of the game's shot still showing, each cut once (seeded by its item's id) and anchored in the renderer
@@ -69,7 +97,8 @@ namespace Bloomlings.Playtest.Design
                 int at = Find(hit.Id, hit.At);
                 if (at < 0)
                 {
-                    var item = new VolumeItem(hit.Kind, hit.X, hit.Y, hit.Z, hit.Rotation, hit.Span, design: SlingshotPhysicsSkins.Design(hit.Kind, hit.Id), id: hit.Id);
+                    int design = _designs.TryGetValue(hit.Id, out int worn) ? worn : SlingshotPhysicsSkins.Design(hit.Kind, hit.Id), damage = PhysicsItems.Of(hit.Kind).Hits - 1;
+                    var item = new VolumeItem(hit.Kind, hit.X, hit.Y, hit.Z, hit.Rotation, hit.Span, damage, damage, design: design, id: hit.Id);
                     VolumeShards shards = _spare.Count > 0 ? _spare.Pop() : new VolumeShards(SlingshotPhysicsVolumeArt.Look);
                     shards.Cut(item, hit.Id);
                     float vv = (hit.Vy * PitchCos) + (hit.Vz * PitchSin);

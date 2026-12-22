@@ -5,6 +5,54 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 namespace Bloomlings.Client.UI.Design
 {
     /// <summary>
+    /// What a thing is inside when it breaks (<see cref="IVolumeBreaks"/>): the colour of its broken edge and of its pieces'
+    /// backs (white porcelain, raw clay, an apple's flesh), how thick its wall is, and what spills out of it.
+    /// </summary>
+    public readonly struct VolumeBreak
+    {
+        public VolumeBreak(Rgba core, float thick, Rgba spill = default, int drops = 0, bool wet = true, Rgba pip = default, int bare = 0, int loose = 0)
+        {
+            Bare = bare;
+            Loose = loose;
+            Core = core;
+            Thick = thick;
+            Spill = spill;
+            Drops = drops;
+            Wet = wet;
+            Pip = pip;
+        }
+
+        public Rgba Core { get; }
+
+        /// <summary>The wall's thickness (cells); 0: the pieces are thin as paper and never turn over.</summary>
+        public float Thick { get; }
+
+        /// <summary>The colour of what spills, and in how many drops (<see cref="Wet"/>: jam, honey, juice) or crumbs (earth).</summary>
+        public Rgba Spill { get; }
+
+        public int Drops { get; }
+
+        public bool Wet { get; }
+
+        /// <summary>A dark spot on some pieces' backs (an apple's pips), or none.</summary>
+        public Rgba Pip { get; }
+
+        /// <summary>
+        /// The designs to cut and to let fall whole in place of its own (0: none): the thing without what stands in it, and what
+        /// stood in it alone (a bunch of flowers, a honey dipper), which drops as it is and is never cut.
+        /// </summary>
+        public int Bare { get; }
+
+        public int Loose { get; }
+    }
+
+    /// <summary>A look that knows what its things are inside (<see cref="VolumeShards"/>).</summary>
+    public interface IVolumeBreaks
+    {
+        VolumeBreak Break(in VolumeItem item);
+    }
+
+    /// <summary>
     /// A pictured item's break in Slingshot+ (the skins plan's P4, the owner's pilot on the jars of 2026-12-14; the new look of
     /// 2026-12-15): the item as it was drawn at the break is cut into pieces on the page, each piece carrying its part of every
     /// mesh the item was drawn with (its light, its label and lid pictures with their light, its decorations), so the shards
@@ -20,7 +68,8 @@ namespace Bloomlings.Client.UI.Design
     /// <item><description>The flight (<see cref="At"/>): as the debris' shards (<see cref="SlingshotPhysicsDebris"/>), each piece
     /// pops a little out from the item's middle and up, keeps <see cref="SlingshotPhysicsDebris.Inherit"/> of the item's
     /// velocity, falls, spins about its middle and fades out within 0.42–0.68 s; a white glint runs along its lit edges as it
-    /// turns.</description></item>
+    /// turns. A piece of a thing with a wall (<see cref="IVolumeBreaks"/>) turns over as it falls, foreshortened: its broken edge
+    /// shows as it tips, its raw inside once it is over; what was in it falls in drops or crumbs beside it.</description></item>
     /// </list>
     /// Keep one for each break being shown: it reuses its buffers. Engine-free.
     /// </summary>
@@ -61,6 +110,7 @@ namespace Bloomlings.Client.UI.Design
         private int _seed;
         private PhysicsItemKind _kind;
         private Rgba _tint = C.MinigameShardLilac;
+        private VolumeBreak _break;
         private VolumeItem _shown;
         private float _cu, _cv;
 
@@ -80,6 +130,12 @@ namespace Bloomlings.Client.UI.Design
         {
             public int CellFirst, CellCount;
             public float Cu, Cv;
+
+            /// <summary>The cell's bounds on the page (a triangle clear of them is not cut to it).</summary>
+            public float U0, V0, U1, V1;
+
+            /// <summary>What stood in the thing, whole (<see cref="VolumeBreak.Loose"/>).</summary>
+            public bool Loose;
         }
 
         /// <summary>One mesh of the item as drawn, its triangles cut into the pieces: its picture, its role, its alpha.</summary>
@@ -107,8 +163,10 @@ namespace Bloomlings.Client.UI.Design
             (_cu, _cv, _) = PhysicsView.Project(item.X, item.Y, item.Z);
             _renderer.Begin();
             VolumeItem shown = item.With(item.Damage, item.Struck, 0f, 1f);
+            _break = _look is IVolumeBreaks breaks ? breaks.Break(shown) : default;
+            shown = _break.Bare > 0 ? shown.Wearing(_break.Bare) : shown;
             _shown = shown;
-            _tint = _look.Skin(shown, 0).Side;
+            _tint = _break.Thick > 0f ? _break.Core : _look.Skin(shown, 0).Side;
             _renderer.Add(shown);
             VolumeDrawList drawn = _renderer.Build();
             if (!Hull(drawn))
@@ -132,6 +190,157 @@ namespace Bloomlings.Client.UI.Design
                     && SlingshotPhysicsMatcaps.Get(command.Texture).Picture < 0;
                 AddSource(drawn, command, glass);
             }
+
+            if (_break.Thick > 0f)
+            {
+                Trim();
+            }
+
+            if (_break.Loose > 0)
+            {
+                _renderer.Begin();
+                _renderer.Add(shown.Wearing(_break.Loose));
+                Whole(_renderer.Build());
+            }
+        }
+
+        /// <summary>What stood in the thing as one more piece, uncut and without an outline: it falls and turns on the page, never over.</summary>
+        private void Whole(VolumeDrawList drawn)
+        {
+            int index = Count, first = _triVerts;
+            NewPiece();
+            for (int c = 0; c < drawn.Count; c++)
+            {
+                VolumeCommand command = drawn[c];
+                if (command.Op != VolumeOp.Mesh || command.Item < 0 || !command.Tinted)
+                {
+                    continue;
+                }
+
+                ref Source source = ref NewSource();
+                source.Texture = command.Texture;
+                source.Part = command.Part;
+                source.Face = command.Face;
+                source.Role = command.Role;
+                source.Alpha = command.Color.A;
+                source.Tinted = true;
+                source.First = _triVerts;
+                for (int i = command.IndexFirst; i < command.IndexFirst + command.IndexCount; i++)
+                {
+                    int vertex = command.First + drawn.Indices[i];
+                    uint tint = drawn.Tints[vertex];
+                    _clipA[0] = drawn.Points[vertex * 2];
+                    _clipA[1] = drawn.Points[(vertex * 2) + 1];
+                    _clipA[2] = drawn.Texels[vertex * 2];
+                    _clipA[3] = drawn.Texels[(vertex * 2) + 1];
+                    _clipA[4] = tint >> 24;
+                    _clipA[5] = (tint >> 16) & 0xFF;
+                    _clipA[6] = (tint >> 8) & 0xFF;
+                    _clipA[7] = tint & 0xFF;
+                    TriVertex(_clipA, 0, index);
+                }
+
+                source.Count = _triVerts - source.First;
+            }
+
+            float cu = 0f, cv = 0f;
+            for (int v = first; v < _triVerts; v++)
+            {
+                cu += _tris[v * Stride];
+                cv += _tris[(v * Stride) + 1];
+            }
+
+            ref Piece piece = ref _pieces[index];
+            piece.Loose = true;
+            piece.Cu = cu / Math.Max(1, _triVerts - first);
+            piece.Cv = cv / Math.Max(1, _triVerts - first);
+        }
+
+        private ref Source NewSource()
+        {
+            if (_sourceCount == _sources.Length)
+            {
+                Array.Resize(ref _sources, _sources.Length * 2);
+            }
+
+            return ref _sources[_sourceCount++];
+        }
+
+        /// <summary>
+        /// Draws each piece's outline in from its cell to what of the item is in it (a cell of a bottle's hull is empty beside its
+        /// neck): the farthest points of its triangles in twenty directions, a convex outline again.
+        /// </summary>
+        private void Trim()
+        {
+            const int Directions = 20;
+            if (_cells.Length < Count * Directions * 2)
+            {
+                Array.Resize(ref _cells, Count * Directions * 2);
+            }
+
+            Span<float> most = stackalloc float[Directions * 3];
+            Span<float> ways = stackalloc float[Directions * 2];
+            for (int d = 0; d < Directions; d++)
+            {
+                ways[d * 2] = (float)Math.Cos(d * 2.0 * Math.PI / Directions);
+                ways[(d * 2) + 1] = (float)Math.Sin(d * 2.0 * Math.PI / Directions);
+            }
+
+            for (int p = 0; p < Count; p++)
+            {
+                for (int d = 0; d < Directions; d++)
+                {
+                    most[d * 3] = float.MinValue;
+                }
+
+                for (int v = 0; v < _triVerts; v++)
+                {
+                    int at = v * Stride;
+                    if ((int)_tris[at + Carried] != p || _tris[at + 4] < 60f)
+                    {
+                        continue;
+                    }
+
+                    for (int d = 0; d < Directions; d++)
+                    {
+                        float far = (_tris[at] * ways[d * 2]) + (_tris[at + 1] * ways[(d * 2) + 1]);
+                        if (far > most[d * 3])
+                        {
+                            (most[d * 3], most[(d * 3) + 1], most[(d * 3) + 2]) = (far, _tris[at], _tris[at + 1]);
+                        }
+                    }
+                }
+
+                ref Piece piece = ref _pieces[p];
+                piece.CellFirst = p * Directions;
+                piece.CellCount = 0;
+                if (most[0] == float.MinValue)
+                {
+                    continue;
+                }
+
+                float cu = 0f, cv = 0f;
+                for (int d = 0; d < Directions; d++)
+                {
+                    float u = most[(d * 3) + 1], v = most[(d * 3) + 2];
+                    int last = (piece.CellFirst + piece.CellCount - 1) * 2, first = piece.CellFirst * 2;
+                    if (piece.CellCount > 0 && (Near(_cells[last], _cells[last + 1], u, v) || Near(_cells[first], _cells[first + 1], u, v)))
+                    {
+                        continue;
+                    }
+
+                    int at = (piece.CellFirst + piece.CellCount++) * 2;
+                    (_cells[at], _cells[at + 1]) = (u, v);
+                    cu += u;
+                    cv += v;
+                }
+
+                piece.Cu = cu / piece.CellCount;
+                piece.Cv = cv / piece.CellCount;
+                piece.CellCount = piece.CellCount < 3 ? 0 : piece.CellCount;
+            }
+
+            static bool Near(float u0, float v0, float u1, float v1) => Math.Abs(u0 - u1) + Math.Abs(v0 - v1) < 0.004f;
         }
 
         /// <summary>
@@ -153,6 +362,7 @@ namespace Bloomlings.Client.UI.Design
             Span<float> cos = stackalloc float[Count], sin = stackalloc float[Count], ou = stackalloc float[Count], ov = stackalloc float[Count];
             Span<byte> alpha = stackalloc byte[Count];
             Span<float> glint = stackalloc float[Count];
+            Span<float> over = stackalloc float[Count], tip = stackalloc float[Count], axisCos = stackalloc float[Count], axisSin = stackalloc float[Count];
             for (int i = 0; i < Count; i++)
             {
                 ref Piece piece = ref _pieces[i];
@@ -175,10 +385,30 @@ namespace Bloomlings.Client.UI.Design
                 float slow = (1f - (float)Math.Exp(-Drag * since)) / Drag, terminal = Gravity / Drag;
                 ou[i] = startU * slow;
                 ov[i] = (startV * slow) - ((terminal * since) - (terminal * slow));
-                float turn = ((Hash(i, 8) < 0.5f ? -1f : 1f) * (160f + (Hash(i, 9) * 220f)) * since) * (float)Math.PI / 180f;
+                float turn = ((Hash(i, 8) < 0.5f ? -1f : 1f) * (piece.Loose ? 70f : 160f + (Hash(i, 9) * 220f)) * since) * (float)Math.PI / 180f;
                 cos[i] = (float)Math.Cos(turn);
                 sin[i] = (float)Math.Sin(turn);
+
+                // A piece with a wall turns over about a line across it.
+                float flip = _break.Thick > 0f && !piece.Loose ? (3.2f + (Hash(i, 11) * 4.2f)) * since : 0f, axis = Hash(i, 12) * (float)Math.PI * 2f;
+                over[i] = (float)Math.Cos(flip);
+                tip[i] = (float)Math.Sin(flip);
+                axisCos[i] = (float)Math.Cos(axis);
+                axisSin[i] = (float)Math.Sin(axis);
                 glint[i] = (float)Math.Pow(Math.Abs(Math.Sin((turn * 2f) + (Hash(i, 7) * 3f))), 10.0);
+            }
+
+            // The broken edges under the pieces: each piece's outline again, off by its wall as it tips.
+            if (_break.Thick > 0f)
+            {
+                Rgba edge = SlingshotPhysicsMatcaps.Tone(_break.Core, 0.84f, 0.05f);
+                for (int i = 0; i < Count; i++)
+                {
+                    if (alpha[i] > 0 && Math.Abs(tip[i]) > 0.05f)
+                    {
+                        Outline(i, new Turn(cos[i], sin[i], ou[i], ov[i], over[i], -_break.Thick * tip[i], axisCos[i], axisSin[i]), edge.WithAlpha(edge.A / 255f * alpha[i] / 255f));
+                    }
+                }
             }
 
             for (int m = 0; m < _sourceCount; m++)
@@ -188,7 +418,7 @@ namespace Bloomlings.Client.UI.Design
                 for (int v = source.First; v < source.First + source.Count; v += 3)
                 {
                     int p = (int)_tris[(v * Stride) + Carried];
-                    if (alpha[p] == 0)
+                    if (alpha[p] == 0 || over[p] <= 0f)
                     {
                         continue;
                     }
@@ -196,7 +426,7 @@ namespace Bloomlings.Client.UI.Design
                     for (int k = 0; k < 3; k++)
                     {
                         int at = (v + k) * Stride;
-                        Move(_pieces[p], _tris[at], _tris[at + 1], cos[p], sin[p], ou[p], ov[p], out float u, out float w);
+                        Move(_pieces[p], _tris[at], _tris[at + 1], new Turn(cos[p], sin[p], ou[p], ov[p], over[p], 0f, axisCos[p], axisSin[p]), out float u, out float w);
                         byte shown = (byte)Math.Round(alpha[p] * source.Alpha * _tris[at + 4] / (255f * 255f));
                         int point = _list.Point(u, w, _tris[at + 2], _tris[at + 3], shown);
                         if (source.Tinted)
@@ -214,18 +444,37 @@ namespace Bloomlings.Client.UI.Design
                 }
             }
 
+            // The pieces that lie over show their raw inside.
+            for (int i = 0; i < Count && _break.Thick > 0f; i++)
+            {
+                if (alpha[i] == 0 || over[i] > 0f)
+                {
+                    continue;
+                }
+
+                float a = alpha[i] / 255f;
+                var turned = new Turn(cos[i], sin[i], ou[i], ov[i], over[i], 0f, axisCos[i], axisSin[i]);
+                Outline(i, turned, _break.Core.WithAlpha(_break.Core.A / 255f * a));
+                if (_break.Pip.A > 0 && i % 3 == 0)
+                {
+                    ref Piece piece = ref _pieces[i];
+                    Move(piece, piece.Cu, piece.Cv, turned, out float u, out float v);
+                    _list.Add(new VolumeCommand(VolumeOp.Disc, VolumeRole.Decal, -1, 0, 0, 0, _list.Point(u, v), 1, 0f, 0.022f, _break.Pip.WithAlpha(a)));
+                }
+            }
+
             // Each piece's border in the glass's own hue, a pixel wide (the painters smooth strokes, never the triangles' edges).
             Rgba border = SlingshotPhysicsMatcaps.Tone(_tint, 0.92f, 0.04f);
             for (int i = 0; i < Count; i++)
             {
-                if (alpha[i] > 0)
+                if (alpha[i] > 0 && _pieces[i].CellCount >= 3)
                 {
                     ref Piece piece = ref _pieces[i];
                     int first = -1;
                     for (int k = 0; k < piece.CellCount; k++)
                     {
                         int at = (piece.CellFirst + k) * 2;
-                        Move(piece, _cells[at], _cells[at + 1], cos[i], sin[i], ou[i], ov[i], out float u, out float v);
+                        Move(piece, _cells[at], _cells[at + 1], new Turn(cos[i], sin[i], ou[i], ov[i], over[i], 0f, axisCos[i], axisSin[i]), out float u, out float v);
                         int index = _list.Point(u, v);
                         first = first < 0 ? index : first;
                     }
@@ -236,25 +485,118 @@ namespace Bloomlings.Client.UI.Design
 
             for (int i = 0; i < Count; i++)
             {
-                if (alpha[i] > 0)
+                if (alpha[i] > 0 && over[i] > 0f && _pieces[i].CellCount >= 3 && (_break.Thick <= 0f || Shiny))
                 {
-                    Glint(i, cos[i], sin[i], ou[i], ov[i], Rgba.White.WithAlpha((0.45f + (0.5f * glint[i])) * alpha[i] / 255f));
+                    Glint(i, new Turn(cos[i], sin[i], ou[i], ov[i], over[i], 0f, axisCos[i], axisSin[i]), Rgba.White.WithAlpha((0.45f + (0.5f * glint[i])) * alpha[i] / 255f));
                 }
             }
 
+            Spill(since, iu, iv);
             return _list;
         }
 
-        private static void Move(in Piece piece, float u, float v, float cos, float sin, float ou, float ov, out float mu, out float mv)
+        /// <summary>Whether its pieces glint along their edges (glass and glaze; never clay or fruit).</summary>
+        private bool Shiny => _kind == PhysicsItemKind.Jar || _kind == PhysicsItemKind.Bottle || _kind == PhysicsItemKind.Cup || _kind == PhysicsItemKind.Plate || _kind == PhysicsItemKind.Vase;
+
+        /// <summary>What was in it: round drops with a light on each, or crumbs, dropping from among the pieces.</summary>
+        private void Spill(float since, float iu, float iv)
+        {
+            for (int k = 0; k < _break.Drops && Count > 0; k++)
+            {
+                int s = 100 + k;
+                float life = 0.4f + (Hash(s, 3) * 0.26f), a = since > life ? 0f : Math.Min(1f, (life - since) / 0.18f);
+                ref Piece from = ref _pieces[k % Count];
+                if (a <= 0f || from.CellCount == 0)
+                {
+                    continue;
+                }
+
+                float slow = (1f - (float)Math.Exp(-Drag * since)) / Drag, terminal = Gravity / Drag, angle = Hash(s, 5) * (float)Math.PI * 2f, speed = 0.25f + (0.5f * Hash(s, 1));
+                float su = ((float)Math.Cos(angle) * speed) + iu, sv = ((float)Math.Sin(angle) * speed * 0.6f) + 0.2f + (Hash(s, 4) * 0.4f) + iv;
+                float u = from.Cu + (su * slow), v = from.Cv + (sv * slow) - ((terminal * since) - (terminal * slow));
+                float size = (_break.Wet ? 0.018f + (0.03f * Hash(s, 6)) : 0.014f + (0.026f * Hash(s, 6))) * Math.Min(1f, since / 0.05f);
+                if (size < 0.002f)
+                {
+                    continue;
+                }
+
+                Rgba color = SlingshotPhysicsMatcaps.Tone(_break.Spill, 0.86f + (0.28f * Hash(s, 7)));
+                if (_break.Wet)
+                {
+                    // A drop, a longer one where it falls faster, and the light in it.
+                    float fall = Math.Min(1.6f, 1f + (0.9f * since));
+                    _list.Add(new VolumeCommand(VolumeOp.Disc, VolumeRole.Decal, -1, 0, 0, 0, _list.Point(u, v + (size * (fall - 1f))), 1, 0f, size * 0.7f, color.WithAlpha(a)));
+                    _list.Add(new VolumeCommand(VolumeOp.Disc, VolumeRole.Decal, -1, 0, 0, 0, _list.Point(u, v), 1, 0f, size, color.WithAlpha(a)));
+                    _list.Add(new VolumeCommand(VolumeOp.Disc, VolumeRole.Gloss, -1, 0, 0, 0, _list.Point(u - (size * 0.32f), v + (size * 0.34f)), 1, 0f, size * 0.3f, Rgba.White.WithAlpha(0.7f * a)));
+                    continue;
+                }
+
+                int first = -1;
+                float turn = angle + (since * 9f * (Hash(s, 8) - 0.5f));
+                for (int e = 0; e < 6; e++)
+                {
+                    float w = turn + (e * (float)Math.PI / 3f), r = size * (0.7f + (0.5f * Hash(s, 20 + e)));
+                    int index = _list.Point(u + (r * (float)Math.Cos(w)), v + (r * (float)Math.Sin(w)));
+                    first = first < 0 ? index : first;
+                }
+
+                _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Decal, -1, 0, 0, 0, first, 6, 0f, 0f, color.WithAlpha(a)));
+            }
+        }
+
+        /// <summary>A piece's outline filled where the turn puts it.</summary>
+        private void Outline(int i, in Turn turn, Rgba color)
+        {
+            ref Piece piece = ref _pieces[i];
+            if (piece.CellCount < 3)
+            {
+                return;
+            }
+
+            int first = -1;
+            for (int k = 0; k < piece.CellCount; k++)
+            {
+                int at = (piece.CellFirst + k) * 2;
+                Move(piece, _cells[at], _cells[at + 1], turn, out float u, out float v);
+                int index = _list.Point(u, v);
+                first = first < 0 ? index : first;
+            }
+
+            _list.Add(new VolumeCommand(VolumeOp.Fill, VolumeRole.Base, -1, 0, 0, 0, first, piece.CellCount, 0f, 0f, color));
+        }
+
+        /// <summary>Where a piece is: its turn on the page, its way, and how far over it lies (its height across its axis foreshortened, <see cref="Off"/> of its wall off it).</summary>
+        private readonly struct Turn
+        {
+            public Turn(float cos, float sin, float ou, float ov, float over, float off, float axisCos, float axisSin)
+            {
+                Cos = cos;
+                Sin = sin;
+                Ou = ou;
+                Ov = ov;
+                Over = over;
+                Off = off;
+                AxisCos = axisCos;
+                AxisSin = axisSin;
+            }
+
+            public readonly float Cos, Sin, Ou, Ov, Over, Off, AxisCos, AxisSin;
+        }
+
+        private static void Move(in Piece piece, float u, float v, in Turn turn, out float mu, out float mv)
         {
             float du = u - piece.Cu, dv = v - piece.Cv;
-            mu = piece.Cu + (du * cos) - (dv * sin) + ou;
-            mv = piece.Cv + (du * sin) + (dv * cos) + ov;
+            float along = (du * turn.AxisCos) + (dv * turn.AxisSin), across = (((dv * turn.AxisCos) - (du * turn.AxisSin)) * turn.Over) + turn.Off;
+            du = (along * turn.AxisCos) - (across * turn.AxisSin);
+            dv = (along * turn.AxisSin) + (across * turn.AxisCos);
+            mu = piece.Cu + (du * turn.Cos) - (dv * turn.Sin) + turn.Ou;
+            mv = piece.Cv + (du * turn.Sin) + (dv * turn.Cos) + turn.Ov;
         }
 
         /// <summary>A white line along a piece's edges that face the light (one run: the piece is convex).</summary>
-        private void Glint(int i, float cos, float sin, float ou, float ov, Rgba color)
+        private void Glint(int i, in Turn turn, Rgba color)
         {
+            float cos = turn.Cos, sin = turn.Sin;
             ref Piece piece = ref _pieces[i];
             int n = piece.CellCount;
             int start = -1;
@@ -276,7 +618,7 @@ namespace Bloomlings.Client.UI.Design
             for (int k = 0; k <= n && (k == 0 || Lit(piece, (start + k - 1) % n, cos, sin)); k++)
             {
                 int at = (piece.CellFirst + ((start + k) % n)) * 2;
-                Move(piece, _cells[at], _cells[at + 1], cos, sin, ou, ov, out float u, out float v);
+                Move(piece, _cells[at], _cells[at + 1], turn, out float u, out float v);
                 int index = _list.Point(u, v);
                 first = count == 0 ? index : first;
                 count++;
@@ -473,8 +815,13 @@ namespace Bloomlings.Client.UI.Design
                 piece.CellFirst = cellAt;
                 piece.CellCount = n;
                 float cu = 0f, cv = 0f;
+                (piece.U0, piece.V0, piece.U1, piece.V1) = (float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
                 for (int i = 0; i < n; i++)
                 {
+                    piece.U0 = Math.Min(piece.U0, from[i * 2]);
+                    piece.V0 = Math.Min(piece.V0, from[(i * 2) + 1]);
+                    piece.U1 = Math.Max(piece.U1, from[i * 2]);
+                    piece.V1 = Math.Max(piece.V1, from[(i * 2) + 1]);
                     _cells[(cellAt + i) * 2] = from[i * 2];
                     _cells[((cellAt + i) * 2) + 1] = from[(i * 2) + 1];
                     cu += from[i * 2];
@@ -536,11 +883,6 @@ namespace Bloomlings.Client.UI.Design
         /// </summary>
         private void AddSource(VolumeDrawList drawn, in VolumeCommand command, bool glass)
         {
-            if (_sourceCount == _sources.Length)
-            {
-                Array.Resize(ref _sources, _sources.Length * 2);
-            }
-
             int tiles = 1;
             int texture = command.Texture;
             if (glass)
@@ -550,7 +892,7 @@ namespace Bloomlings.Client.UI.Design
                 texture = SlingshotPhysicsMatcaps.Shard(_look.Skin(_shown, command.Part).Side);
             }
 
-            ref Source source = ref _sources[_sourceCount++];
+            ref Source source = ref NewSource();
             source.Texture = texture;
             source.Part = command.Part;
             source.Face = command.Face;
@@ -560,9 +902,18 @@ namespace Bloomlings.Client.UI.Design
             source.First = _triVerts;
             for (int t = command.IndexFirst; t + 2 < command.IndexFirst + command.IndexCount; t += 3)
             {
+                int ta = (command.First + drawn.Indices[t]) * 2, tb = (command.First + drawn.Indices[t + 1]) * 2, tc = (command.First + drawn.Indices[t + 2]) * 2;
+                float[] points = drawn.Points;
+                float u0 = Math.Min(points[ta], Math.Min(points[tb], points[tc])), u1 = Math.Max(points[ta], Math.Max(points[tb], points[tc]));
+                float v0 = Math.Min(points[ta + 1], Math.Min(points[tb + 1], points[tc + 1])), v1 = Math.Max(points[ta + 1], Math.Max(points[tb + 1], points[tc + 1]));
                 for (int p = 0; p < Count; p++)
                 {
                     ref Piece piece = ref _pieces[p];
+                    if (u1 < piece.U0 || u0 > piece.U1 || v1 < piece.V0 || v0 > piece.V1)
+                    {
+                        continue;
+                    }
+
                     int n = 3;
                     for (int k = 0; k < 3; k++)
                     {

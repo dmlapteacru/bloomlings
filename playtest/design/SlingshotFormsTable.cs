@@ -53,6 +53,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The design of a look (0 up to <see cref="Looks"/>).</summary>
         public static int DesignOf(int look, bool open) => 1 + (look * 2) + (open ? 1 : 0);
 
+        /// <summary>Added to a look for a break (<see cref="VolumeBreak"/>): an open thing without what stands in it, and what stands in it alone.</summary>
+        private const int BareDesign = 1000, LooseDesign = 2000;
+
         /// <summary>Whether a piece of a stage stands upright with nothing on it as the stage is set.</summary>
         public static bool IsOpen(in PhysicsPlacement piece, IReadOnlyList<PhysicsPlacement> stage)
         {
@@ -104,13 +107,33 @@ namespace Bloomlings.Playtest.Design
             Of(item, out int look, out bool open);
             bool cracked = item.Damage > 0 && (item.Kind == PhysicsItemKind.Pot || item.Kind == PhysicsItemKind.HoneyPot);
             int aside = item.Kind == PhysicsItemKind.Can || item.Kind == PhysicsItemKind.Bottle ? Aside(item.Id) : 0;
-            return key | (uint)(look << 8) | (uint)(aside << 4) | (open ? 2u : 0u) | (cracked ? 1u : 0u);
+            return key | (uint)(look << 8) | (uint)(aside << 5) | (item.Design >= BareDesign ? (uint)(item.Design / BareDesign) << 2 : 0u) | (open ? 2u : 0u) | (cracked ? 1u : 0u);
+        }
+
+        /// <summary>
+        /// Builds a piece's other forms ahead: a jar's in its design when the item does not say it, an open thing's without what
+        /// stands in it and that alone (its break's).
+        /// </summary>
+        public static void Prepare(IVolumeLook look, in VolumeItem item, int damage)
+        {
+            if (item.Kind == PhysicsItemKind.Jar && item.Design == 0)
+            {
+                VolumeForms.Of(look, item.Wearing(SlingshotPhysicsSkins.Design(item.Kind, item.Id)));
+                return;
+            }
+
+            if (Draws(item.Kind) && item.Kind != PhysicsItemKind.Jar && Break(item) is { Loose: > 0 } broken)
+            {
+                VolumeForms.Of(look, item.With(damage, damage, 0f).Wearing(broken.Bare));
+                VolumeForms.Of(look, item.Wearing(broken.Loose));
+            }
         }
 
         private static void Of(in VolumeItem item, out int look, out bool open)
         {
-            look = item.Design > 0 ? ((item.Design - 1) / 2) % Looks(item.Kind) : Look(item.Kind, item.Id);
-            open = item.Design > 0 && (item.Design & 1) == 0;
+            int design = item.Design % BareDesign;
+            look = design > 0 ? ((design - 1) / 2) % Looks(item.Kind) : Look(item.Kind, item.Id);
+            open = design > 0 && (design & 1) == 0;
         }
 
         /// <summary>Builds the form (<see cref="IVolumeForms.Form"/>).</summary>
@@ -124,6 +147,13 @@ namespace Bloomlings.Playtest.Design
 
             Of(item, out int look, out bool open);
             float turn = AsideTurn(Aside(item.Id));
+            bool holds = item.Design < BareDesign;
+            if (item.Design >= LooseDesign)
+            {
+                Loose(m, item.Kind, look);
+                return;
+            }
+
             switch (item.Kind)
             {
                 case PhysicsItemKind.Bottle:
@@ -136,16 +166,16 @@ namespace Bloomlings.Playtest.Design
                     Plate(m, look);
                     break;
                 case PhysicsItemKind.Vase:
-                    Vase(m, look, open);
+                    Vase(m, look, open && holds);
                     break;
                 case PhysicsItemKind.Apple:
                     Apple(m, look);
                     break;
                 case PhysicsItemKind.Pot:
-                    Pot(m, look, open, item.Damage > 0);
+                    Pot(m, look, open, holds, item.Damage > 0);
                     break;
                 case PhysicsItemKind.HoneyPot:
-                    HoneyPot(m, look, open, item.Damage > 0);
+                    HoneyPot(m, look, open, holds, item.Damage > 0);
                     break;
                 case PhysicsItemKind.WateringCan:
                     WateringCan(m, look);
@@ -153,6 +183,58 @@ namespace Bloomlings.Playtest.Design
                 case PhysicsItemKind.Can:
                     Can(m, look, turn);
                     break;
+            }
+        }
+
+        /// <summary>What stands in an open thing, alone: a vase's or a pot's flowers, the honey's dipper.</summary>
+        private static void Loose(VolumeModelBuilder m, PhysicsItemKind kind, int look)
+        {
+            switch (kind)
+            {
+                case PhysicsItemKind.Vase:
+                    m.Sheet(VaseSheet);
+                    Tulips(m, look);
+                    break;
+                case PhysicsItemKind.Pot:
+                    m.Sheet(PotSheet);
+                    Daisies(m, look);
+                    break;
+                default:
+                    m.Sheet(HoneySheet);
+                    Dipper(m);
+                    break;
+            }
+        }
+
+        /// <summary>What each is inside when it breaks: glass over its jam or its drink, white porcelain, raw clay and earth, honey, an apple's flesh.</summary>
+        public static VolumeBreak Break(in VolumeItem item)
+        {
+            Of(item, out int look, out bool open);
+            int bare = open ? BareDesign + DesignOf(look, true) : 0, loose = open ? LooseDesign + DesignOf(look, true) : 0;
+            switch (item.Kind)
+            {
+                case PhysicsItemKind.Jar:
+                {
+                    Rgba jam = SlingshotPhysicsMatcaps.Tone(SlingshotPhysicsSkins.Jam(item.Design), 1.12f, 0.08f);
+                    return new VolumeBreak(C.FxGlass.Mix(jam, 0.3f).WithAlpha(0.62f), 0.026f, jam, 18);
+                }
+
+                case PhysicsItemKind.Bottle:
+                    return new VolumeBreak(C.FxGlass.Mix(Lemonade[look], 0.3f).WithAlpha(0.62f), 0.024f, Lemonade[look], 14);
+                case PhysicsItemKind.Cup:
+                    return new VolumeBreak(White.Mix(CupInk[look], 0.18f), 0.034f, C.WoodGrain.Mix(C.ButtonOrange, 0.5f), open ? 9 : 0);
+                case PhysicsItemKind.Plate:
+                    return new VolumeBreak(White, 0.028f);
+                case PhysicsItemKind.Vase:
+                    return new VolumeBreak(White, 0.034f, C.StateLink2.Lighten(0.25f), open ? 10 : 0, bare: bare, loose: loose);
+                case PhysicsItemKind.Apple:
+                    return new VolumeBreak(C.CreamTop.Mix(C.PetalCenter, 0.16f), 0.07f, C.PetalCenter.Mix(Rgba.White, 0.35f), 8, pip: C.WoodDark);
+                case PhysicsItemKind.Pot:
+                    return new VolumeBreak(Terracotta.Lighten(0.12f), 0.055f, Earth.Lighten(0.08f), 26, wet: false, bare: bare, loose: loose);
+                case PhysicsItemKind.HoneyPot:
+                    return new VolumeBreak(RawClay, 0.05f, C.FxFirefly.Mix(C.ButtonOrange, 0.55f), 22, bare: bare, loose: loose);
+                default:
+                    return default;
             }
         }
 
@@ -169,7 +251,6 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>A peach's fold: a thin curved sliver from its stem down.</summary>
         private static readonly float[] Crescent = { 0.12f, 0.96f, 0.26f, 0.6f, 0.32f, 0.2f, 0.29f, -0.2f, 0.16f, -0.55f, 0.24f, -0.2f, 0.255f, 0.2f, 0.19f, 0.6f };
-        private static readonly float[] DropShape = MakeDrop(24);
 
         private static float[] Polar(int n, Func<float, float> radius)
         {
@@ -191,18 +272,6 @@ namespace Bloomlings.Playtest.Design
                 float a = i * 2f * Pi / n, s = MathF.Sin(a);
                 p[i * 2] = s * s * s;
                 p[(i * 2) + 1] = ((13f * MathF.Cos(a)) - (5f * MathF.Cos(2f * a)) - (2f * MathF.Cos(3f * a)) - MathF.Cos(4f * a)) / 16f;
-            }
-
-            return p;
-        }
-
-        private static float[] MakeDrop(int n)
-        {
-            var p = new float[n * 2];
-            for (int i = 0; i < n; i++)
-            {
-                float a = i * 2f * Pi / n;
-                (p[i * 2], p[(i * 2) + 1]) = (0.95f * MathF.Sin(a) * MathF.Sin(a / 2f), -MathF.Cos(a));
             }
 
             return p;
@@ -358,8 +427,8 @@ namespace Bloomlings.Playtest.Design
         private static readonly VolumeRegion[] BottleLabel = { BottleL.Take(160, 84), BottleL.Take(160, 84), BottleL.Take(160, 84) };
         private static readonly VolumeRegion BottleGlass = BottleL.Take(40, 220), BottleCork = BottleL.Take(110, 40), BottleCorkTop = BottleL.Take(44, 44);
 
-        /// <summary>The lemonades: lemon, raspberry and mint; their glass a breath of the same.</summary>
-        private static readonly Rgba[] Lemonade = { C.FxFirefly.Mix(C.PetalCenter, 0.6f), C.LotusFill.Mix(C.BadgeHard, 0.2f), C.StateLink.Mix(C.ButtonBlue, 0.4f).Lighten(0.06f) };
+        /// <summary>The lemonades: lemon, cherry and mint; their glass a breath of the same.</summary>
+        private static readonly Rgba[] Lemonade = { Sun, C.LotusFill.Mix(C.BadgeHard, 0.35f), C.StateLink.Mix(C.ButtonBlue, 0.4f).Lighten(0.06f) };
 
         private static readonly VolumeSheet BottleSheet = BottleL.Sheet("table/bottle", s =>
         {
@@ -390,15 +459,13 @@ namespace Bloomlings.Playtest.Design
                 }
                 else if (i == 1)
                 {
-                    s.Stamp(label, LeafShape, 0.38f, 0.32f, 0.1f, -0.4f, C.Foliage);
-                    s.Stamp(label, LeafShape, 0.62f, 0.32f, 0.1f, 0.4f, C.Foliage);
-                    for (int b = 0; b < 10; b++)
+                    // A pair of cherries on their stalks.
+                    s.Stamp(label, LeafShape, 0.64f, 0.27f, 0.12f, 0.15f, C.Foliage);
+                    foreach (float side in new[] { -1f, 1f })
                     {
-                        // A raspberry of round drupelets, 4 + 3 + 2 + 1.
-                        int row = b < 4 ? 0 : b < 7 ? 1 : b < 9 ? 2 : 3, of = 4 - row, at = b - (row == 0 ? 0 : row == 1 ? 4 : row == 2 ? 7 : 9);
-                        float x = 0.5f + ((at - ((of - 1) / 2f)) * 0.075f), y = 0.41f + (row * 0.115f);
-                        s.Stamp(label, Round, x, y, 0.036f, 0f, C.LotusLine.Mix(C.BadgeHard, 0.4f));
-                        s.Stamp(label, Round, x - 0.012f, y - 0.03f, 0.011f, 0f, C.LotusTip, soft: 0.006f);
+                        s.Stamp(label, new[] { -1f, -0.06f, 1f, -0.06f, 1f, 0.06f, -1f, 0.06f }, 0.5f + (side * 0.045f), 0.37f, 0.075f, side * -1.15f, C.Foliage);
+                        s.Stamp(label, Round, 0.5f + (side * 0.1f), 0.62f, 0.075f, 0f, C.BadgeHard);
+                        s.Stamp(label, Round, 0.47f + (side * 0.1f), 0.55f, 0.018f, 0f, C.LotusTip, soft: 0.01f);
                     }
                 }
                 else
@@ -539,7 +606,7 @@ namespace Bloomlings.Playtest.Design
             const float X = -PhysicsVolumes.CupHandle / 2f;
             Rgba ink = CupInk[look];
             var white = new VolumePaint(VolumeFamily.Porcelain, White);
-            var inside = new VolumePaint(VolumeFamily.Porcelain, White.Mix(ink, 0.42f), CupInside, 0.5f);
+            var inside = new VolumePaint(VolumeFamily.Porcelain, White.Mix(ink, 0.55f), CupInside, 0.5f);
             VolumeProfile p = new VolumeProfile().Paint(white).To(0f, -0.29f).To(0.145f, -0.29f).To(0.155f, -0.32f).To(0.19f, -0.32f).To(0.2f, -0.295f)
                 .Paint(VolumePaint.Of(VolumeFamily.Porcelain, CupSide[look], 1f, 2)).Through(3, 0.2f, -0.295f, 0.256f, -0.2f, 0.301f, -0.02f, 0.317f, 0.19f, 0.319f, 0.295f)
                 .Paint(new VolumePaint(VolumeFamily.Porcelain, look == 1 ? White : ink)).Curve(0.319f, 0.32f, 0.305f, 0.319f, 3).Curve(0.291f, 0.318f, 0.291f, 0.29f, 2).Paint(inside);
@@ -549,7 +616,7 @@ namespace Bloomlings.Playtest.Design
             }
             else
             {
-                p.Through(2, 0.291f, 0.29f, 0.272f, 0.02f, 0.21f, -0.18f, 0.12f, -0.25f).Paint(new VolumePaint(VolumeFamily.Porcelain, SlingshotPhysicsMatcaps.Tone(White.Mix(ink, 0.42f), 0.9f), gloss: 0.4f)).To(0f, -0.255f);
+                p.Through(2, 0.291f, 0.29f, 0.272f, 0.02f, 0.21f, -0.18f, 0.12f, -0.25f).Paint(new VolumePaint(VolumeFamily.Porcelain, SlingshotPhysicsMatcaps.Tone(White.Mix(ink, 0.55f), 0.94f), gloss: 0.4f)).To(0f, -0.255f);
             }
 
             m.Push().At(X, 0f, 0f).Turn(0f, 1f, 0f, Aback);
@@ -734,11 +801,14 @@ namespace Bloomlings.Playtest.Design
             m.Lathe(new VolumeProfile().Paint(new VolumePaint(VolumeFamily.Porcelain, glaze, VaseInside, 0.3f, 2)).To(0.18f, 0.45f).To(0.135f, 0.37f).To(0.118f, 0.27f)
                 .Paint(new VolumePaint(VolumeFamily.Matte, C.WoodDark.Darken(0.3f))).To(0f, 0.27f), 24);
             m.Pop();
-            if (!flowers)
+            if (flowers)
             {
-                return;
+                Tulips(m, look);
             }
+        }
 
+        private static void Tulips(VolumeModelBuilder m, int look)
+        {
             for (int i = 0; i < 3; i++)
             {
                 float lean = (i - 1) * 0.16f, top = i == 1 ? 0.84f : 0.72f, z = i == 1 ? 0.03f : -0.04f;
@@ -931,7 +1001,7 @@ namespace Bloomlings.Playtest.Design
             return best;
         }
 
-        private static void Pot(VolumeModelBuilder m, int look, bool flowers, bool cracked)
+        private static void Pot(VolumeModelBuilder m, int look, bool flowers, bool holds, bool cracked)
         {
             // Its box 0.92 × 0.96 × 0.92: a tapered pot, a thick collar, earth in it; a hole in its foot.
             m.Sheet(PotSheet);
@@ -954,7 +1024,11 @@ namespace Bloomlings.Playtest.Design
                 m.Band(0.46f, 0.276f, 0.46f, 0.458f, 0.12f, VolumePaint.Of(VolumeFamily.Clay, PotCrack.Part(0.2f, 0f, 0.75f, 0.42f), clear: true), -0.13f, lift: 0.003f, segments: 28);
             }
 
-            if (!flowers)
+            if (flowers && holds)
+            {
+                Daisies(m, look);
+            }
+            else if (holds)
             {
                 // Seedlings that stay under the rim: something may stand on it.
                 for (int i = 0; i < 3; i++)
@@ -965,10 +1039,11 @@ namespace Bloomlings.Playtest.Design
                         m.Leaf(x, 0.398f, z, s, 0.4f, -0.1f, -0.35f * s, 0.7f, -0.7f, 0.15f, 0.1f, VolumePaint.Of(VolumeFamily.Matte, PotLeaf), bend: 0.02f);
                     }
                 }
-
-                return;
             }
+        }
 
+        private static void Daisies(VolumeModelBuilder m, int look)
+        {
             Daisy(m, 0f, 0.4f, 0f, 0.02f, 0.86f, -0.04f, 0.165f, look);
             Daisy(m, -0.1f, 0.4f, 0.02f, -0.25f, 0.71f, -0.08f, 0.135f, look);
             Daisy(m, 0.1f, 0.4f, 0.02f, 0.26f, 0.67f, -0.1f, 0.135f, look);
@@ -1097,7 +1172,7 @@ namespace Bloomlings.Playtest.Design
             s.Stamp(r, Round, x + (0.066f * k / w), y + (0.012f * k / h), 0.013f * k, 0f, ink);
         }
 
-        private static void HoneyPot(VolumeModelBuilder m, int look, bool open, bool cracked)
+        private static void HoneyPot(VolumeModelBuilder m, int look, bool open, bool holds, bool cracked)
         {
             // Its box 0.94 × 0.96 × 0.94: a round belly with honey run down it, a cord round its neck; a wooden lid, or its lid off
             // and the dipper in it.
@@ -1130,8 +1205,14 @@ namespace Bloomlings.Playtest.Design
                 return;
             }
 
-            m.Tube(new[] { -0.02f, 0.36f, 0f, 0.13f, 0.6f, 0.02f, 0.25f, 0.8f, 0.04f }, 0.024f, 0.03f, new VolumePaint(VolumeFamily.Wood, C.WoodMid.Mix(C.ButtonOrange, 0.2f)), -1f, 7, 2, LoftEnd.None);
+            if (holds)
+            {
+                Dipper(m);
+            }
         }
+
+        private static void Dipper(VolumeModelBuilder m) =>
+            m.Tube(new[] { -0.02f, 0.36f, 0f, 0.13f, 0.6f, 0.02f, 0.25f, 0.8f, 0.04f }, 0.024f, 0.03f, new VolumePaint(VolumeFamily.Wood, C.WoodMid.Mix(C.ButtonOrange, 0.2f)), -1f, 7, 2, LoftEnd.None);
 
         // ---- A watering can ----
 

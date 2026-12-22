@@ -32,6 +32,7 @@ namespace Bloomlings.Playtest.Preview
                 Table(tables[t], t * 2, stem + "-" + (t + 1) + ".png");
             }
 
+            Breaks(stem + "-breaks.png");
             Bounds();
             return 0;
         }
@@ -89,6 +90,37 @@ namespace Bloomlings.Playtest.Preview
                     }
                 }
             }
+        }
+
+        /// <summary>Each kind that breaks at seven moments after it did, at twice the game's size.</summary>
+        private static void Breaks(string output)
+        {
+            const float Cell = 294f, Wide = 1.75f * Cell, Tall = 1.9f * Cell;
+            float[] moments = { 0f, 0.04f, 0.09f, 0.16f, 0.24f, 0.34f, 0.46f };
+            PhysicsItemKind[] kinds = Kinds.Where(k => PhysicsItems.Of(k).Breakable).ToArray();
+            using var p = new SkiaPainter((int)(moments.Length * Wide), (int)(kinds.Length * Tall), new Insets(0, 0));
+            p.BeginFrame();
+            p.FillRoundGradient(new Box(0f, 0f, p.Width, p.Height), 0f, C.LawnLight.Lighten(0.35f), C.LawnLight);
+            for (int k = 0; k < kinds.Length; k++)
+            {
+                PhysicsItemKind kind = kinds[k];
+                int damage = PhysicsItems.Of(kind).Hits - 1;
+                var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.About(0f, 1f, 0f, 0.2f), 0f, damage, damage, design: kind == PhysicsItemKind.Jar ? SlingshotPhysicsSkins.Design(SlingshotTheme.Spring, 3, false) : SlingshotFormsTable.DesignOf(0, true), id: 1);
+                var shards = new VolumeShards(SlingshotPhysicsVolumeArt.Look);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                shards.Cut(item, 11 + k);
+                double cut = clock.Elapsed.TotalMilliseconds;
+                for (int i = 0; i < moments.Length; i++)
+                {
+                    float x = (i + 0.5f) * Wide, y = (k + 0.5f) * Tall;
+                    SlingshotPhysicsVolumeArt.Paint(p, shards.At(moments[i]), new VolumeViewport(x, y, Cell));
+                }
+
+                Console.WriteLine($"  {kind}: {shards.Count} pieces, cut in {cut:0.0} ms, {shards.At(0.1f).PointCount} points a frame");
+            }
+
+            File.WriteAllBytes(output, p.Png());
+            Console.WriteLine(output);
         }
 
         // ---- Trial tables ----
