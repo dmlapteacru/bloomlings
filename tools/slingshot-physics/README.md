@@ -48,7 +48,8 @@ two hundred seeds; a good one: the best of four of its shots):
 | 5 arcade | 43 | 11.0 (11, 14, 18) | 0 | 7.8 | 3.9 | 10, 22 | 77 % (1.3) |
 | 6 castle | 48 | 14.0 (14, 16, 19) | 0 | 10.1 | 3.4 | 9, 18 | 77 % (1.4) |
 
-59.4 acorns a run for a new player, 42.0 for a good one (71 %). Perfect play (each point tried on a replay) needs 4 for the first table, 3 for the second.
+59.4 acorns a run for a new player, 42.0 for a good one (71 %). Through the game's camera (on since the same day; the table above is the parallel view's)
+the same two hundred seeds take 6.6, 9.0, 9.0, 10.3, 11.2 and 14.2, 60.3 in all, a good player 40.3: what a shaky aim meets differs a little, nothing else. Perfect play (each point tried on a replay) needs 4 for the first table, 3 for the second.
 
 A new player's first three shots at a table (600 each; "moved": gone, a third of a cell or 20 degrees), and how much of what is knocked off comes down
 before the table, in view:

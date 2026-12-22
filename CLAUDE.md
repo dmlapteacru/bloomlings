@@ -699,7 +699,7 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Meta/MiniGames/SlingshotPhysicsGame.cs` on Jitter2 2.15.1 (MIT, `SolveMode.Deterministic`, single-threaded fixed
   steps), only under `BLOOMLINGS_PHYSICS3D` (preview, client check, Android playtest, the balance tool; Unity would use
   its own 3D physics). The contract `SlingshotPhysicsVolumes.cs` holds the axes (cells; x along the 5.4-cell table, y up,
-  z away from the viewer), the one fixed view (`PhysicsView`: 16° from above, no perspective, the view plane U, V), each
+  z away from the viewer), the one fixed view (`PhysicsView`: since 2026-12-22 10° from above through a gentle camera of 28°, the owner's «Точно делаем с перспективой», constitution 3.1.0; `CameraDegrees` 0 is the parallel view before it; the view plane U, V, `Project`, `Unproject`, a tap's `Ray`), each
   kind's size and solids (`PhysicsVolumes.Parts`: box, cylinder, frustum, sphere, ellipsoid, roof and, since 2026-12-21, turned
   profiles and ellipsoids cut flat; the physics' colliders) and the stage poses (upright, lying along, lying end on with the top to the
   viewer, turned). 22 kinds in four classes (`SlingshotPhysicsItems`: glass, porcelain and fruit pop at one hit, clay (pots
@@ -707,16 +707,18 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   neither; the owner's word of 2026-12-14 "round; jars of different sizes, stones, bricks": jars in three sizes and stones
   from a pebble to a big one, a piece's span being a plank's or slab's length or a jar's or stone's size, the boot with a
   round toe), no number on an item, the table done once it is empty; stages are piece lists round the table's middle
-  (`PhysicsItems.Place`: each set down touching what it stands on), since the owner's word of 2026-12-21 ("improve the
-  physics much more, the things, their texture, so they look like themselves; the things must be stacked in packs, as the levels
-  go on, in several levels, layers, rows; not one row with an unclear stack where they barely hold") six packed tables
-  (`SlingshotPhysicsTables.cs`): the jam shop (20 things, two storeys), the can wall (28), the keg cellar (29), the brick house
-  with a doorway and a gable (37), the pantry with two full shelves (46) and the castle (48), two to three rows deep, 59 to 85 % of
-  the table's length, each held to stand awake without moving, on a tilt and after a knock, with nothing caught on a neighbour's
-  edge (`PhysicsItems.Lifted`), bottles, boots and round things only on top (`PhysicsVolumes.Carries`); the pack helpers `Block`,
-  `Steps`, `Courses`, `Shelf`, `Lying`, `Pile`; about 7 acorns on the first table to 14 on the last for a casual player, never three
-  (the measured balance and what makes a good table: `tools/slingshot-physics/README.md`; any change to a table, a collider or a shot
-  constant is measured again there); the physics game starts with two acorns (`SlingshotPhysicsGame.StartAcorns`; the owner's word of 2026-12-15:
+  (`PhysicsItems.Place`: each set down touching what it stands on), since the owner's words of 2026-12-21 and 2026-12-22 ("the things must be stacked in packs, in several
+  levels, layers, rows"; then, with recordings of a reference: "nearer to reality; the table an object, not a picture; two tables in
+  a level; review our things or stack them more logically, so it looks organic") a stage stands on one table or two
+  (`PhysicsBoard`, `PhysicsStage.Boards`: each its place, size, height and turn) and is built of the building set in whole units of
+  0.64 (`PhysicsSet`: block, beam, barrel, churn, jar, planter, toadstool, gable, each in the stage's palette with a raised emblem of
+  the four families, `SlingshotFormsSet.cs`): the jam shop (21 things), the pyramid (28), two stands (31, one higher and turned),
+  the bridge over two tables (37), the arcade (43) and the castle (48) (`SlingshotPhysicsSetStages.cs`), each held to stand awake
+  without moving, on a tilt and after a knock; the 22 kinds' six packs of 2026-12-21 are a library (`SlingshotPhysicsTables.cs`,
+  `fair` in the tools), the set's eight drafts another (`draft`); a set kind is painted by the game (the owner may give pictures on
+  the templates in `tools/slingshot-skins/set-templates/`, his choice open); about 7 acorns on the first table to 14 on the last for a
+  casual player, never three (the measured balance and what makes a good table: `tools/slingshot-physics/README.md`; any change to a
+  table, a collider or a shot constant is measured again there); the physics game starts with two acorns (`SlingshotPhysicsGame.StartAcorns`; the owner's word of 2026-12-15:
   levels are to pay more later, the test button adds ten). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
   winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`;
   since 2026-12-16 the owner's video of Twig from behind shooting it, 74 frames (the video's 73 but its still frames 1–6,
@@ -727,13 +729,13 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   missing), a frame not decoded yet leaving the last one on the page (`SlingshotPhysicsSession.TwigShown`); the
   still of 2026-12-15 (`TwigSlingAnimation.Still`, `prepare_twig.py`) is pulled back a little over `WindUpSeconds`; without
   either his stock frame and a drawn band), taps do nothing meanwhile, and at the release the
-  acorn leaves the pouch and from the strike on is a body of the world (`SlingshotPhysicsAcorn.cs`): it always strikes the
-  tapped, front-most thing on the view's line first, then goes on with what it has left into the next row (three pops at the
-  most), springs back off stone and tin, rolls and is gone; a pop bursts in place, no blast; hard knocks between things break glass
-  and crack clay; pushes land low enough that nothing hops (`SweetSpot`); hollow things weigh as shells, round ones have a rolling
-  resistance (`PhysicsRolling`), friction and bounce go by pair; a shot ends once nothing has left its place for half a second, its
-  slow end played up to three times as fast (`Hurry`, the page's clock, never the steps). Something is gone once it
-  touches the ground or leaves the bounds, off any edge. The page (the kit's `SlingshotPhysicsLook`) has its own header
+  acorn leaves the pouch, strikes half a second after the tap and is a heavy body of the world (`SlingshotPhysicsAcorn.cs`): the engine
+  decides the shot, no added pushes; it strikes the tapped thing first, goes on with what it has left into the next row and springs
+  back; a pop bursts in place, no blast; hard knocks between things break glass and crack clay; hollow things weigh as shells, round ones have a
+  rolling resistance (`PhysicsRolling`), friction and bounce go by pair; a shot ends once nothing has left its place for half a second, its
+  slow end played up to three times as fast (`Hurry`, the page's clock, never the steps). What leaves the tables, off any edge, is off
+  at once for the rules (`Off`) and falls on into a world of the ground's own (`SlingshotPhysicsGround.cs`, `Fallen`, `SpentAcorns`):
+  it lands on the earth behind, under or before the table in view, breaks or lies there and fades; pieces fall and lie too. The page (the kit's `SlingshotPhysicsLook`) has its own header
   (the owner's blue info button at the top left opening its explainer, below, since 2026-12-15; the How to play card,
   `Overlay.MiniGameInfo`, is kept for comparison, frame 377; the owner's red round
   close at the top right doing what back did; the owner's logo about 1.5 times bigger between them; the time to Friday's
@@ -745,10 +747,12 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   the slingshot and the acorns under it (instead of the acorns' plaque: the owner's sack of acorns by the slingshot,
   `Decor/slingshot-acorn-sack.png` cut out by `tools/slingshot-skins/prepare_sack.py`, with the count written over the acorn
   on its front, the kit's `AcornSack`; the drawn pyramid `AcornStack` stands in),
-  over the owner's spring-fair background and a table with a tablecloth a stage (yellow, red, pink, blue; the owner's
-  pictures of 2026-12-14, `Decor/slingshot-*`, fitted to the physics table by `tools/slingshot-skins/prepare_scene.py`: the top un-tapered, cloth
-  and legs squeezed to the floor, drawn in slices at the physics pieces' turns; the kit's `SlingshotScenePictures`; the
-  drawn garden and table stand in); since the owner's request of 2026-12-15 ("more volumetric, cartoon realistic,
+  over the owner's meadow of 2026-12-22 («Попробуй ее как фон в рогатке», after the fair's big tents stood in the way of the
+  things; `Decor/slingshot-background.jpg` from `tools/slingshot-skins/source/scene/background-spring-meadow.png`, `prepare_scene.py`), its
+  painted horizon on the camera's (`SlingshotScenePictures.Backdrop`, `SlingshotPhysicsLook.HorizonY`, `PhysicsView.HorizonV`; a new
+  background needs its horizon's row there), on it the game's patch of trodden earth and one sun with cast shadows
+  (`SlingshotPhysicsSun.cs`, `SlingshotFormsBoards.Ground`), the tables as forms (`SlingshotFormsBoards.cs`: a plank top with a painted
+  band, one turned leg, a foot; the owner's tablecloth pictures of 2026-12-14 kept unused, the drawn garden the stand-in); since the owner's request of 2026-12-15 ("more volumetric, cartoon realistic,
   natural textures", no black outline; the owner's reference measured) everything is drawn as textured
   triangles from the one fixed view, turned, culled and ordered far to near (`SlingshotPhysicsVolume`, `IPainter.Triangles`; Android's
   `drawVertices`, so the playtest needs Android 10). Since 2026-12-21 every kind is a whole form (`IVolumeForms`): turned profiles,
@@ -767,7 +771,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `Prepare`; the first one's on an idle Home) and an effect's colour goes in the vertices of the one white picture
   (`SlingshotPhysicsArt.SoftBlob`): after changing forms, tables or effects `--slingshot-ahead` must exit 0. Review tools
   (playtest/README.md): `--slingshot-tables`, `--slingshot-film` (u from 0 to 5.4), `--slingshot-lineup`, `--slingshot-check`,
-  `--slingshot-looks`, `--slingshot-breaks`, `--slingshot-time`; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt`
+  `--slingshot-looks`, `--slingshot-breaks`, `--slingshot-time`, `--slingshot-play` (a casual run on film), `--slingshot-scene 28` (order and
+  taps), `--slingshot-drafts`, `--slingshot-camera <degrees>` before any of them; debris `SlingshotPhysicsDebris` (kit) and `SlingshotPhysicsArt`
   (playtest); bots
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
   `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsFormTests`, `SlingshotFormsYardTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
@@ -1481,7 +1486,7 @@ integration (`.specify/` + `.claude/skills/speckit-*`). Feature work goes throug
 in order:
 
 1. `/speckit-constitution` — project principles → `.specify/memory/constitution.md`
-   (ratified 2026-09-29, current **v3.0.0**; amend only via PR with a version bump — see its Governance).
+   (ratified 2026-09-29, current **v3.1.0**; amend only via PR with a version bump — see its Governance).
 2. `/speckit-specify <description>` — feature spec → `specs/NNN-<name>/spec.md`
 3. `/speckit-clarify` (optional) — resolve ambiguities before planning
 4. `/speckit-plan` — implementation plan, research, data model, contracts
@@ -1511,7 +1516,7 @@ To upgrade Spec Kit templates/skills: install the CLI with
 
 ## Design invariants to respect in any spec or code
 
-Summary of the constitution (`.specify/memory/constitution.md` v3.0.0, principles I–VII). The
+Summary of the constitution (`.specify/memory/constitution.md` v3.1.0, principles I–VII). The
 constitution is authoritative; it adds the Colony Flow structure, fair monetization (lives only lost by
 leaving a round mid-way, back in 25 minutes; no pay-to-win), simplicity/offline-first and the workflow gates.
 
@@ -1536,8 +1541,8 @@ leaving a round mid-way, back in 25 minutes; no pay-to-win), simplicity/offline-
   illustrations may appear as flat pictures on meta screens (Home, win and milestone, Wardrobe, profile); inside a level
   only a hero's flat frames as a mechanic's figure, such as the hero of the held pod's colour holding the latch's padlock
   (constitution 1.3.0, the owner, 2026-11-02), never over the board. The weekly mini-games off the level (Twig's Slingshot+) may simulate
-  rigid bodies in 3D and draw them as shaded volumes, flat polygons from one fixed tilted viewpoint without perspective
-  (constitution 1.4.0, the owner, 2026-12-14); the volumes' faces may carry the owner's flat pictures, mapped from that
+  rigid bodies in 3D and draw them as shaded volumes, flat polygons from one fixed tilted viewpoint (constitution 1.4.0, the
+  owner, 2026-12-14) with a gentle perspective (constitution 3.1.0, the owner, 2026-12-22); the volumes' faces may carry the owner's flat pictures, mapped from that
   viewpoint and lit in the same light as the volumes, which may come from light and detail pictures the game makes, with no dark outline
   (constitution 1.5.1, the owner, 2026-12-15), a broken piece may be cut from its item's
   picture, and the page may show the owner's flat background, table and frames of Twig with his slingshot, which animate

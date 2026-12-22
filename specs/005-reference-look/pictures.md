@@ -286,7 +286,7 @@ drawn garden, the drawn table or the wooden title sign shows.
 
 | # | File | Size | What | Slot |
 |---|---|---|---|---|
-| J1 | `slingshot-background.jpg` | 897 × 1752, JPEG | the spring fair (tents, bunting, a windmill, a target over a lawn; the owner's second picture): covers the page behind the scene, still when the world shakes, the floor line on its lawn | `ui.minigame.ground` |
+| J1 | `slingshot-background.jpg` | 802 × 1961, JPEG | a wide spring meadow, a house, a windmill and trees small on its horizon (the owner's, 2026-12-22; a spring fair before): covers the page behind the scene, still when the world shakes, its horizon on the camera's; 1080 × 2640 would be sharper on a phone | `ui.minigame.ground` |
 | J2–J5 | `slingshot-table-yellow.png`, `-red`, `-pink`, `-blue` | 1184 × 518 | the owner's tables with tablecloths, fitted to the physics table's parallel view (160 px a cell); drawn in three slices at the physics pieces' turns; the stages take them in turn (yellow, red, pink, blue, yellow, red: `SlingshotScenePictures.StageTables`) | `ui.minigame.table` |
 | J6 | `slingshot-logo.png` | 768 × 317 | "Twig's Slingshot" on a wooden sign with a slingshot and an acorn: the page's title | `ui.minigame.logo` |
 | K1 | `garden-background.jpg` | 896 × 1755, JPEG | Sprig's Garden: a garden with a shed, a sack, a watering can and a market stall over a lawn, covering the page (`tools/sprig-garden/prepare_garden.py`) | `ui.minigame.garden.ground` |

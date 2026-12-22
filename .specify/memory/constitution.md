@@ -1,23 +1,19 @@
 <!--
-Sync Impact Report (2.0.0 -> 3.0.0, 2026-12-20)
-- Changed: VI. Fair Monetization, No Power Creep: the rule "There are no lives or energy gates: a failed or abandoned
-  attempt costs nothing" is replaced by the lives rule: at most 5 lives, each coming back by itself 25 minutes after the
-  one before; a life spent only when the player leaves a round level himself in its middle (after its first tap, before
-  it is won or lost); a lost, won or restarted round costs none; a round already started is never stopped for want of a
-  life; with no life left a new level waits for the next one, and waiting alone is always enough (no level requires
-  money or ads). MAJOR: a principle's guarantee is redefined in a backward-incompatible way.
-- Why: the product owner's word of 2026-12-20 in the session: «Вводим понятие жизней у нас в игре ... по дефолту 5
-  жизней, они восстанавливаются в течение 25 минут ... Ты теряешь именно при выходе из раунда. Именно сам, когда
-  игрок сам это делает» (at a loss no life is lost); the amendment approved the same day: «Да, правь конституцию».
-- Migration: no level, picture or save migrates; a save without lives starts with all 5 (the playtest's lives.txt,
-  the engine-free Meta/Lives/Lives.cs). Unity does not have lives yet.
-- Not affected: no pay-to-win, optional boosters and rewarded ads, the ad placements, exact matching, determinism,
-  validated content and every other principle (VI is not NON-NEGOTIABLE, so no spec change is required).
-- Status: decided by the product owner on 2026-12-20 (the words above, in the session).
-- Templates and docs: CLAUDE.md (version, the invariants' summary, the lives paragraph); no spec template change.
+Sync Impact Report (3.0.0 -> 3.1.0, 2026-12-22)
+- Changed: VII. Simplicity, Readability and Offline-First: the weekly mini-games' volumes (Twig's Slingshot+) may be
+  drawn through a gentle perspective from their one fixed viewpoint (an angle of view of at most 30 degrees), where the
+  rule asked for none; their tables may be volumes too. No free camera, rotation or zoom, no 3D engine, model file or
+  scene, as before. MINOR: the mini-games' allowance is expanded, nothing else loosened.
+- Why: the product owner's word of 2026-12-22 in the session, after seeing both views side by side: «Точно делаем с
+  перспективой».
+- Migration: none (drawing only; a tap goes by the same view).
+- Not affected: the levels, the board, Home and the navigation screens (no perspective projection there), and every
+  other principle.
+- Status: decided by the product owner on 2026-12-22 (the words above, in the session).
+- Templates and docs: CLAUDE.md (version, the invariants' summary, Slingshot+'s paragraph); no spec template change.
 
-Previous: 1.5.1 -> 2.0.0 (2026-12-19): the symbols mode for colour-blind players removed from II; materials are told
-apart by hue alone.
+Previous: 2.0.0 -> 3.0.0 (2026-12-20): VI, the lives rule in the place of "no lives or energy gates" (at most 5, each
+back in 25 minutes, one spent only by leaving a round in its middle).
 -->
 # Bloomlings Constitution
 
@@ -168,8 +164,9 @@ Rationale: A long-run, relaxing puzzle keeps players through trust, not pressure
   latch's padlock in that pod's place (the product owner, 2026-11-02). They are flat pictures in the plane like the rest of the level,
   never a 3D scene, model or camera, and they never cover the board.
 - The weekly mini-games, played off the level from Home (Twig's Slingshot+), MAY simulate their pieces as rigid bodies in
-  three dimensions and draw them as simple shaded volumes: flat polygons worked out each frame from one fixed tilted
-  viewpoint with no perspective, with no free camera, rotation or zoom, and no 3D engine, model file or scene. Their
+  three dimensions and draw them, and the tables they stand on, as simple shaded volumes: flat polygons worked out each
+  frame from one fixed tilted viewpoint, with a gentle perspective of at most 30 degrees of view (the product owner,
+  2026-12-22), with no free camera, rotation or zoom, and no 3D engine, model file or scene. Their
   volumes' faces MAY carry the product owner's flat pictures, mapped onto each face or facet from the same viewpoint by a
   2D affine map and lit in the same light as the volumes. That light MAY come from small flat light pictures the game makes
   once per material and colour and looks up by the direction each surface faces, and the surfaces MAY carry flat
@@ -278,4 +275,4 @@ existing content migrates.
 
 Non-compliant changes MUST NOT be merged.
 
-**Version**: 3.0.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-20
+**Version**: 3.1.0 | **Ratified**: 2026-09-29 | **Last Amended**: 2026-12-22
