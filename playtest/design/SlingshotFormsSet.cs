@@ -77,6 +77,7 @@ namespace Bloomlings.Playtest.Design
         }
 
         private static readonly Rgba Ivory = Rgba.White.Mix(C.CreamTop, 0.45f), Gold = C.MedalGold.Mix(C.ButtonOrange, 0.12f);
+        private static readonly Rgba Green = Vivid(C.GardenLeaf1.Mix(C.Foliage, 0.2f));
         private static readonly Rgba Teal = Vivid(C.StateLink.Mix(C.GardenGemI, 0.5f));
 
         /// <summary>A paint as bright as paint on a toy: fuller, so it stands out from the fair's green in the shade too.</summary>
@@ -84,22 +85,35 @@ namespace Bloomlings.Playtest.Design
 
         private static readonly Palette[] Palettes =
         {
-            new Palette(Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.24f)), Ivory.Mix(C.MinigameStoneWarm, 0.42f), Teal, Teal, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f)), Teal, C.PetalFill.Lighten(0.25f)),
-            new Palette(Vivid(C.GardenGemS), Rgba.White.Mix(C.BackdropBlossom, 0.3f), Vivid(C.GardenGemS), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.4f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), C.PetalCenter.Lighten(0.15f)),
-            new Palette(Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Ivory.Mix(C.MinigameStoneWarm, 0.3f).Mix(C.MedalGold, 0.14f), Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), C.PetalCenter.Mix(C.GardenGemO, 0.7f).Mix(C.ButtonOrange, 0.06f), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.35f)), C.PetalFill.Lighten(0.2f)),
+            new Palette(Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.24f)), Ivory.Mix(C.MinigameStoneWarm, 0.42f), Green, Teal, Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.12f)), Teal, C.PetalFill.Lighten(0.25f)),
+            new Palette(Vivid(C.GardenGemS), Rgba.White.Mix(C.BackdropBlossom, 0.3f), Green, Vivid(C.LotusLine.Mix(C.GardenGemL, 0.4f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), Vivid(C.LotusLine.Mix(C.GardenGemL, 0.3f)), C.PetalCenter.Lighten(0.15f)),
+            new Palette(Vivid(C.GardenGemT.Mix(C.BoosterShuffle, 0.25f)), Ivory.Mix(C.MinigameStoneWarm, 0.3f).Mix(C.MedalGold, 0.14f), Green, C.PetalCenter.Mix(C.GardenGemO, 0.7f).Mix(C.ButtonOrange, 0.06f), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.2f)), Vivid(C.BadgeHard.Mix(C.ButtonOrange, 0.35f)), C.PetalFill.Lighten(0.2f)),
         };
 
         // ---- The emblems (x, y pairs round the middle, y up, counter-clockwise) ----
 
         private static readonly float[] Flower = Polar(35, a => 0.55f + (0.45f * MathF.Pow(MathF.Abs(MathF.Cos(2.5f * (a - (Pi / 2f)))), 0.55f)));
-        private static readonly float[] LeafShape = Polar(20, a =>
-        {
-            // A plump leaf, its tip up, a stub of a stem under it.
-            float s = MathF.Sin(a), c = MathF.Abs(MathF.Cos(a));
-            return 0.7f + (0.36f * MathF.Pow(MathF.Max(0f, s), 7f)) - (0.05f * s) + (0.16f * MathF.Pow(MathF.Max(0f, -s), 14f)) + (0.02f * c);
-        });
+        private static readonly float[] LeafShape = MakeLeaf(10);
 
         private static readonly float[] Droplet = MakeDrop(22);
+
+        /// <summary>A leaf, its tip up and drawn out to a point, broadest low down, a short stem under it.</summary>
+        private static float[] MakeLeaf(int n)
+        {
+            var p = new List<float> { 0.1f, -1f };
+            for (int i = 0; i <= 2 * n; i++)
+            {
+                // Up its right side to the tip, down its left one.
+                float t = (i <= n ? i : (2 * n) - i) / (float)n, side = i <= n ? 1f : -1f;
+                float half = Math.Max(t < 0.5f ? 0.12f : 0f, 0.66f * MathF.Pow(MathF.Max(0f, MathF.Sin(Pi * MathF.Pow(t, 0.72f))), 0.92f));
+                p.Add(i == n ? 0f : side * half);
+                p.Add(-0.76f + (1.8f * t));
+            }
+
+            p.Add(-0.1f);
+            p.Add(-1f);
+            return p.ToArray();
+        }
 
         /// <summary>A drop of water: a round foot drawn up to a point.</summary>
         private static float[] MakeDrop(int n)
@@ -118,8 +132,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>An acorn, its cap broader than its nut, a stalk on top.</summary>
         private static readonly float[] Nut =
         {
-            0f, -0.98f, 0.2f, -0.84f, 0.44f, -0.55f, 0.58f, -0.2f, 0.62f, 0.1f, 0.78f, 0.12f, 0.8f, 0.26f, 0.68f, 0.5f, 0.42f, 0.68f, 0.14f, 0.75f, 0.13f, 1f,
-            -0.13f, 1f, -0.14f, 0.75f, -0.42f, 0.68f, -0.68f, 0.5f, -0.8f, 0.26f, -0.78f, 0.12f, -0.62f, 0.1f, -0.58f, -0.2f, -0.44f, -0.55f, -0.2f, -0.84f,
+            0f, -0.98f, 0.2f, -0.84f, 0.44f, -0.55f, 0.58f, -0.2f, 0.62f, 0.1f, 0.78f, 0.12f, 0.8f, 0.26f, 0.68f, 0.5f, 0.42f, 0.68f, 0.19f, 0.75f, 0.17f, 1f,
+            -0.17f, 1f, -0.19f, 0.75f, -0.42f, 0.68f, -0.68f, 0.5f, -0.8f, 0.26f, -0.78f, 0.12f, -0.62f, 0.1f, -0.58f, -0.2f, -0.44f, -0.55f, -0.2f, -0.84f,
         };
 
         private static float[] Polar(int n, Func<float, float> radius)
@@ -141,7 +155,7 @@ namespace Bloomlings.Playtest.Design
         private static readonly VolumeRegion BlockSide = L.Take(180, 180), BlockSide2 = L.Take(180, 180), BeamEnd = L.Take(130, 130), BarrelLid = L.Take(130, 130);
         private static readonly VolumeRegion[] Emblems = { L.Take(150, 150), L.Take(130, 160), L.Take(130, 160), L.Take(140, 170) };
         private static readonly VolumeRegion CarvedLeaf = L.Take(130, 160), Cracks = L.Take(150, 150), Split = L.Take(220, 110);
-        private static readonly VolumeRegion Wave = L.Take(300, 48), CapSide = L.Take(200, 128), TileFace = L.Take(64, 130), GableFace = L.Take(240, 160), LidSide = L.Take(150, 28);
+        private static readonly VolumeRegion CapSide = L.Take(200, 128), TileFace = L.Take(64, 130), GableFace = L.Take(240, 160), LidSide = L.Take(150, 28);
         private static readonly VolumeRegion[] JamSide = { L.Take(150, 110), L.Take(150, 110), L.Take(150, 110), L.Take(150, 110) };
         private static readonly VolumeRegion GlassSide = L.Take(40, 120), PotSide = L.Take(120, 90), SoilTop = L.Take(100, 100), LeafBlade = L.Take(40, 80);
 
@@ -304,7 +318,7 @@ namespace Bloomlings.Playtest.Design
                         px.Mix(C.GardenLeaf1.Mix(C.Foliage, 0.2f), rim);
                     }
 
-                    px.Light(rim * ((-0.3f * Smooth(0.034f, 0.014f, side)) - (0.24f * Smooth(0.03f, 0.012f, f) * Smooth(0.5f, 0.36f, side) * Smooth(0.62f, 0.45f, y) * (y > -0.7f ? 1f : 0f)) + (x > 0f ? -0.07f : 0.05f)));
+                    px.Light(rim * ((-0.36f * Smooth(0.05f, 0.02f, side)) - (0.27f * Smooth(0.036f, 0.014f, f) * Smooth(0.5f, 0.36f, side) * Smooth(0.62f, 0.45f, y) * (y > -0.7f ? 1f : 0f)) + (x > 0f ? -0.07f : 0.05f)));
                 });
             }
 
@@ -324,7 +338,7 @@ namespace Bloomlings.Playtest.Design
             s.Each(Emblems[3], (ref Texel px) =>
             {
                 (float x, float y) = On(px, Nut);
-                float rim = Rim(px, Nut);
+                float rim = Math.Max(Rim(px, Nut), Smooth(0.6f, 0.66f, y) * Smooth(0.94f, 0.9f, y) * Smooth(0.12f, 0.08f, MathF.Abs(x)));
                 bool cap = y > 0.11f;
                 px.Set(Ivory);
                 px.A = 1f;
@@ -363,7 +377,7 @@ namespace Bloomlings.Playtest.Design
             return Smooth(-0.13f, -0.165f, SheetPainter.Distance(outline, x, y));
         }
 
-        /// <summary>A churn's enamel in white, and the wave that runs round its foot, light over clear.</summary>
+        /// <summary>A churn's enamel in white, a shade deeper toward its foot.</summary>
         private static void Churn(SheetPainter s)
         {
             s.Each(ChurnSide, (ref Texel px) =>
@@ -373,14 +387,6 @@ namespace Bloomlings.Playtest.Design
                 px.Light(0.03f * Noise.Fbm(px.Dx * 5f, px.Y * 5f, px.Dz * 5f, 3, 3));
                 px.Light(-0.1f * Smooth(0.86f, 1f, px.T));
                 px.Light(0.06f * Smooth(0.3f, 0f, px.T));
-            });
-            s.Each(Wave, (ref Texel px) =>
-            {
-                // Six rolling waves round: their crests leaning one way.
-                float f = (px.S * 6f) - MathF.Floor(px.S * 6f), crest = 0.5f - (0.5f * MathF.Cos(2f * Pi * f)), edge = 0.74f - (0.56f * MathF.Pow(crest, 1.35f));
-                px.Set(Rgba.White);
-                px.A = Smooth(edge - 0.045f, edge + 0.045f, px.T);
-                px.Light(-0.12f * Smooth(0.16f, 0.05f, MathF.Abs(px.T - edge - 0.05f)));
             });
         }
 
@@ -404,8 +410,11 @@ namespace Bloomlings.Playtest.Design
                 px.Set(Rgba.White);
                 px.A = 1f;
                 px.Light((0.1f * VolumeModelBuilder.Rand(3, (int)tile)) - 0.05f);
-                px.Light(0.1f * MathF.Sin(f * Pi));
-                px.Light(-0.4f * Smooth(0.07f, 0.02f, Math.Min(f, 1f - f)));
+                px.Light(0.14f * MathF.Sin(f * Pi));
+
+                // Their joints broad and soft: from the front a course is a dozen pixels deep, a thin line would break up. The next course's shade over the upper end.
+                px.Light(-0.22f * Smooth(0.14f, 0.02f, Math.Min(f, 1f - f)));
+                px.Light(-0.3f * Smooth(0.86f, 1f, px.S));
                 px.Light(0.03f * Noise.Fbm(px.X * 14f, px.Y * 14f, 1f, 5, 3));
             });
             s.Each(GableFace, (ref Texel px) =>
@@ -513,7 +522,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             m.Sheet(Sheet);
-            if (item.Design >= LooseDesign)
+            if (item.Design % PictureDesign >= LooseDesign)
             {
                 Bloom(m, Palettes[look]);
                 return;
@@ -604,8 +613,8 @@ namespace Bloomlings.Playtest.Design
             VolumePaint rim = new VolumePaint(VolumeFamily.Wood, C.WoodMid.Mix(C.ButtonOrange, 0.5f).Lighten(0.2f));
             const float In = 0.022f;
             m.Lathe(new VolumeProfile().Paint(lid).To(0f, -H + In).To(0.246f, -H + In).Paint(rim).To(0.254f, -H).To(0.284f, -H)
-                .Paint(stave).To(0.289f, -0.262f).Paint(hoop).To(0.301f, -0.256f).To(0.31f, -0.176f).Paint(stave).To(0.299f, -0.17f).To(0.304f, 0f).To(0.299f, 0.17f)
-                .Paint(hoop).To(0.31f, 0.176f).To(0.301f, 0.256f).Paint(stave).To(0.289f, 0.262f).To(0.284f, H).Paint(rim).To(0.254f, H).Paint(lid).To(0.246f, H - In).To(0f, H - In), 18);
+                .Paint(stave).To(0.289f, -0.262f).Paint(hoop).To(0.301f, -0.256f).To(0.31f, -0.176f).To(0.299f, -0.17f).Paint(stave).To(0.304f, 0f).To(0.299f, 0.17f)
+                .Paint(hoop).To(0.31f, 0.176f).To(0.301f, 0.256f).To(0.289f, 0.262f).Paint(stave).To(0.284f, H).Paint(rim).To(0.254f, H).Paint(lid).To(0.246f, H - In).To(0f, H - In), 18);
             for (int k = 0; k < 2; k++)
             {
                 m.Push().Turn(0f, 1f, 0f, k * Pi);
@@ -622,19 +631,22 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>An enamel milk churn: a straight body as broad as its unit, its shoulder drawn in to a neck with an ear at each side, a broad lid that carries.</summary>
         private static void Churn(VolumeModelBuilder m, Palette c)
         {
             float top = 1.5f * U;
             VolumePaint trim = new VolumePaint(VolumeFamily.Porcelain, Ivory, default, 0.6f), body = VolumePaint.Of(VolumeFamily.Porcelain, ChurnSide, 0.8f, 2).With(c.Bright);
-            m.Lathe(new VolumeProfile().Paint(trim).To(0f, -top).To(0.27f, -top).Round(0.316f, -top, 0.03f).Round(0.316f, -top + 0.07f, 0.02f).To(0.298f, -top + 0.082f)
-                .Paint(body).To(0.3f, -top + 0.09f).To(0.3f, top - 0.2f).Paint(trim).To(0.3f, top - 0.19f).Round(0.318f, top - 0.18f, 0.012f).Round(0.318f, top - 0.03f, 0.03f).Round(0.29f, top, 0.02f).To(0.24f, top).To(0.232f, top - 0.012f)
-                .Paint(new VolumePaint(VolumeFamily.Lacquer, c.Bright, default, 0.5f)).To(0f, top - 0.012f), 18);
-            m.Band(0.3f, -top + 0.09f, 0.3f, -top + 0.33f, 1f, new VolumePaint(VolumeFamily.Porcelain, Ivory, Wave, 0.5f, 1, clear: true), 0f, -1, 0.002f, 18);
+            m.Lathe(new VolumeProfile().Paint(trim).To(0f, -top).To(0.27f, -top).Round(0.316f, -top, 0.03f).Round(0.316f, -top + 0.12f, 0.02f).To(0.3f, -top + 0.13f)
+                .Paint(body).To(0.3f, 0.14f).Curve(0.3f, 0.29f, 0.235f, 0.37f, 3).Curve(0.19f, 0.43f, 0.19f, 0.52f, 2).To(0.195f, 0.64f)
+                .Paint(trim).To(0.23f, 0.65f).Round(0.318f, 0.71f, 0.03f).Round(0.318f, top - 0.03f, 0.03f).Round(0.29f, top, 0.02f).To(0.24f, top).To(0.232f, top - 0.012f)
+                .Paint(new VolumePaint(VolumeFamily.Lacquer, c.Bright, default, 0.5f)).To(0f, top - 0.012f), 16);
             for (int k = 0; k < 2; k++)
             {
-                m.Push().Turn(0f, 1f, 0f, k * Pi).At(0f, 0.12f, 0f);
-                Mark(m, 2, 0.56f, 0.018f, Rgba.White, VolumeFamily.Porcelain, _ => 0.3f, 0.7f);
+                m.Push().Turn(0f, 1f, 0f, k * Pi).At(0f, -0.2f, 0f);
+                Mark(m, 2, 0.54f, 0.018f, Rgba.White, VolumeFamily.Porcelain, _ => 0.3f, 0.7f);
                 m.Pop();
+                float side = k == 0 ? 1f : -1f;
+                m.Tube(new[] { side * 0.262f, 0.28f, 0f, side * 0.297f, 0.42f, 0f, side * 0.28f, 0.53f, 0f, side * 0.18f, 0.57f, 0f }, 0.021f, 0.021f, trim, -1f, 5, 2, LoftEnd.Flat, LoftEnd.Flat);
             }
         }
 
@@ -722,8 +734,8 @@ namespace Bloomlings.Playtest.Design
         {
             const float Half = 1.5f * U, Thick = 0.115f;
             const int Rows = 4;
-            float slope = MathF.Sqrt((Half * Half) + (U * U)), ax = Half / slope, ay = U / slope;
-            VolumePaint tile = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile), tileEnd = new VolumePaint(VolumeFamily.Clay, c.Tile.Mix(Rgba.White, 0.3f));
+            float slope = MathF.Sqrt((Half * Half) + (U * U));
+            VolumePaint tile = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile), tileEnd = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile.Mix(Rgba.White, 0.3f));
 
             // The wall under the tiles, its flower on both faces.
             float inX = Half - (Thick * slope / U), inY = H - (Thick * slope / Half);
@@ -748,26 +760,7 @@ namespace Bloomlings.Playtest.Design
             // The courses from the eaves up, each lying on the one under it.
             for (int side = -1; side <= 1; side += 2)
             {
-                for (int row = 0; row < Rows; row++)
-                {
-                    float s0 = slope * row / Rows, s1 = Math.Min(slope, (slope * (row + 1) / Rows) + 0.02f);
-                    (float X, float Y) At(float s, float n) => (side * (Half - (ax * s) - (ay * n)), -H + (ay * s) - (ax * n));
-                    (float X, float Y) a = At(s0, 0f), b = At(s1, 0.032f), inner1 = At(s1, Thick), inner0 = At(s0, Thick);
-                    if (row == 0)
-                    {
-                        inner0 = (side * inX, -H);
-                    }
-
-                    if (row == Rows - 1)
-                    {
-                        // Cut upright at the ridge.
-                        b = (0f, H);
-                        inner1 = (0f, inY);
-                    }
-
-                    m.Panel(side > 0 ? new[] { a.X, a.Y, b.X, b.Y, inner1.X, inner1.Y, inner0.X, inner0.Y } : new[] { a.X, a.Y, inner0.X, inner0.Y, inner1.X, inner1.Y, b.X, b.Y }, U, 0.018f, tileEnd, tileEnd,
-                        (a.X + b.X + inner1.X + inner0.X) / 4f, (a.Y + b.Y + inner1.Y + inner0.Y) / 4f, 0f, (x, y) => ((side * x * ay) + (y * ax)) > ((a.X + b.X) * side * ay / 2f) + ((a.Y + b.Y) * ax / 2f) - 0.03f ? tile : tileEnd);
-                }
+                m.Shingles(side, Half, -H, H, U, Thick, Rows, 0.036f, tile, tileEnd);
             }
         }
 

@@ -42,16 +42,16 @@ namespace Bloomlings.Playtest.Design
             // An emblem's box on its side (pixels of the template, from the side's middle) in the same picture.
             void Raise(float[] outline, float size, float sunk, float high, int cx, int cy, float half, VolumeFamily family)
             {
-                (float w, float h) = (0f, 0f);
+                (float x0, float x1, float y0, float y1) = (0f, 0f, 0f, 0f);
                 for (int i = 0; i < outline.Length; i += 2)
                 {
-                    (w, h) = (Math.Max(w, MathF.Abs(outline[i])), Math.Max(h, MathF.Abs(outline[i + 1])));
+                    (x0, x1, y0, y1) = (Math.Min(x0, outline[i]), Math.Max(x1, outline[i]), Math.Min(y0, outline[i + 1]), Math.Max(y1, outline[i + 1]));
                 }
 
                 for (int k = 0; k < 4; k++)
                 {
                     m.Push().Turn(0f, 1f, 0f, k * Pi / 2f).At(0f, 0f, -H + sunk);
-                    m.Emblem(outline, size / 2f, high, 0.042f, At(family, (int)(cx - (w * half)), (int)(cy - (h * half)), (int)(2f * w * half), (int)(2f * h * half)));
+                    m.Emblem(outline, size / 2f, high, 0.042f, At(family, (int)(cx + (x0 * half)), (int)(cy - (y1 * half)), (int)((x1 - x0) * half), (int)((y1 - y0) * half)));
                     m.Pop();
                 }
             }
@@ -64,7 +64,7 @@ namespace Bloomlings.Playtest.Design
                     if (raised)
                     {
                         m.Coffer(U, U, U, Round, Frame, Sunk, VolumeFaces.All(top));
-                        Raise(Flower, 0.38f, Sunk, 0.024f, 260, 260, 138f, VolumeFamily.Wood);
+                        Raise(Flower, 0.38f, Sunk, 0.024f, 260, 260, 145f, VolumeFamily.Wood);
                         return true;
                     }
 
@@ -80,7 +80,7 @@ namespace Bloomlings.Playtest.Design
                         // The stone beside the leaf twice over: a side's upper part and the same turned over is not worth a region here.
                         VolumePaint stone = At(VolumeFamily.Porcelain, 688, 352, 312, 588);
                         m.Coffer(U, 3f * U, U, 0.075f, 0.05f, 0.018f, new VolumeFaces { Front = stone, Back = stone, Left = stone, Right = stone, Top = end, Bottom = end }, 0.32f);
-                        Raise(LeafShape, 0.42f * 1.05f, 0.018f, 0.018f, 172, 484, 110f, VolumeFamily.Wood);
+                        Raise(LeafShape, 0.42f * 1.05f, 0.018f, 0.018f, 172, 484, 107f, VolumeFamily.Wood);
                         return true;
                     }
 

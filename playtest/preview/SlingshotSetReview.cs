@@ -25,14 +25,18 @@ namespace Bloomlings.Playtest.Preview
 
         public static int Textures(string output, string? folder, int pixels)
         {
-            folder ??= Path.Combine(Root(), "tools", "slingshot-skins", "set-templates", "test");
+            string tests = Path.Combine(Root(), "tools", "slingshot-skins", "set-templates", "test");
             foreach ((PhysicsItemKind kind, string file) in Kinds)
             {
-                string path = Path.Combine(folder, file + ".png");
-                if (File.Exists(path))
+                // One picture is enough to try: the others stay the test ones.
+                string path = Path.Combine(folder ?? tests, file + ".png");
+                if (!File.Exists(path))
                 {
-                    SlingshotFormsSet.Pictures[kind] = new VolumeSheet("set/picture/" + file, pixels, pixels, (w, h) => Load(path, w, h));
+                    Console.WriteLine($"no {path}: the test picture stands in");
+                    path = Path.Combine(tests, file + ".png");
                 }
+
+                SlingshotFormsSet.Pictures[kind] = new VolumeSheet("set/picture/" + file, pixels, pixels, (w, h) => Load(path, w, h));
             }
 
             const float Large = 300f, Game = 186f;
@@ -43,7 +47,7 @@ namespace Bloomlings.Playtest.Preview
             for (int way = 0; way < 3; way++)
             {
                 float top = way * Height / 3f;
-                p.Text(way == 0 ? "A: painted by the game, emblem raised" : way == 1 ? "B: one flat picture wrapped on a plain form" : "C: the picture on the form of A, emblem raised", 760f, top + 40f, DesignTokens.Type.Title, C.InkBrown, 1460f);
+                p.Text(way == 0 ? "A: painted by the game, emblem raised" : way == 1 ? "B: a flat picture wrapped on a plain form" : "C: B's picture on A's form, emblem raised", 800f, top + 40f, DesignTokens.Type.Title, C.InkBrown, 1460f);
                 p.Text("the game's size", 2010f, top + 40f, DesignTokens.Type.Title, C.InkBrown, 600f);
                 VolumeRenderer r = SlingshotPhysicsVolumeArt.NewRenderer();
                 r.Begin();
@@ -133,6 +137,14 @@ namespace Bloomlings.Playtest.Preview
             using SKBitmap from = SKBitmap.Decode(path);
             using SKBitmap to = from.Resize(new SKImageInfo(w, h, SKColorType.Rgba8888, SKAlphaType.Unpremul), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
             byte[] rgba = to.Bytes;
+
+            // Brightened as the game's own sheets are (SheetPainter.Expose), for a side that looks at the viewer is lit a little under
+            // its picture: a painter's colours come out as he chose them, and the ways are compared fairly.
+            for (int at = 0; at < rgba.Length; at += 4)
+            {
+                Rgba lit = SheetPainter.Expose(new Rgba(rgba[at], rgba[at + 1], rgba[at + 2]));
+                (rgba[at], rgba[at + 1], rgba[at + 2]) = (lit.R, lit.G, lit.B);
+            }
 
             // The corner every plain surface shows stays white (VolumeSheet.PlainSize).
             for (int y = 0; y < VolumeSheet.PlainSize; y++)

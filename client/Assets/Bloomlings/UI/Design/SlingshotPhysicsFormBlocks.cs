@@ -225,6 +225,107 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
+        /// <summary>
+        /// One slope of a tiled roof lying along the frame's z, from its eaves at (<paramref name="side"/> times
+        /// <paramref name="half"/>, <paramref name="foot"/>) up to its ridge at (0, <paramref name="ridge"/>), <paramref name="depth"/>
+        /// cells long: <paramref name="rows"/> courses of tiles, each one's lower edge a rounded step <paramref name="step"/> cells
+        /// high over the course under it, <paramref name="thick"/> cells thick, open under. Both slopes make a closed body. All its
+        /// courses are one part, drawn from the eaves up or from the ridge down as it is turned, so no course's edge ever shows
+        /// through the next one. <paramref name="tile"/>'s region is one course's, from its lower edge (left) to its upper one, its
+        /// ends' too, in the colour of <paramref name="end"/>.
+        /// </summary>
+        public void Shingles(int side, float half, float foot, float ridge, float depth, float thick, int rows, float step, in VolumePaint tile, in VolumePaint end)
+        {
+            float rise = ridge - foot, slope = MathF.Sqrt((half * half) + (rise * rise)), ax = half / slope, ay = rise / slope;
+            float nose = 0.4f * step, inner = half - (thick * slope / rise), under = ridge - (thick * slope / half), hz = depth / 2f;
+
+            // Up the slope, and out of it.
+            float ux = -side * ax, uy = ay, ox = side * ay, oy = ax;
+            float[] zs = { -hz, -hz / 3f, hz / 3f, hz };
+            VolumePaint keep = _paint;
+            (float X, float Y) At(float s, float n) => (side * (half - (ax * s) - (ay * n)), foot + (ay * s) - (ax * n));
+            (float X, float Y) Inner(int row) => row == 0 ? (side * inner, foot) : row == rows ? (0f, under) : At(slope * row / rows, thick);
+
+            // What a course is from its lower edge up: the step's foot, its lip, over the nose, its upper end under the next one.
+            (float X, float Y) Edge(int row, int k)
+            {
+                float s = slope * row / rows;
+                return k switch
+                {
+                    0 => row == 0 ? At(0f, 0f) : At(s, step),
+                    1 => row == 0 ? At(0f, 0f) : At(s, nose),
+                    2 => At(s + nose, 0f),
+                    _ => row == rows - 1 ? (0f, ridge) : At(slope * (row + 1) / rows, step),
+                };
+            }
+
+            _paint = tile;
+            Begin();
+            for (int row = 0; row < rows; row++)
+            {
+                int start = _m.Vertices;
+                for (int k = 0; k < 4; k++)
+                {
+                    (float x, float y) = Edge(row, k);
+                    float down = k switch { 0 => 1f, 1 => 0.8f, 2 => 0.35f, _ => 0f }, outward = k switch { 0 => 0.15f, 1 => 0.6f, _ => 0.95f };
+                    foreach (float z in zs)
+                    {
+                        float lean = z == zs[0] ? -0.35f : z == zs[3] ? 0.35f : 0f;
+                        V(x, y, z, (outward * ox) - (down * ux), (outward * oy) - (down * uy), lean, k switch { 0 => 0f, 1 => 0.02f, 2 => 0.07f, _ => 1f }, 0.5f + (z / depth));
+                    }
+                }
+
+                for (int k = row == 0 ? 1 : 0; k < 3; k++)
+                {
+                    for (int i = 0; i < 3; i++)
+                    {
+                        int a = start + (k * 4) + i;
+                        Quad(a, a + 1, a + 5, a + 4);
+                    }
+                }
+            }
+
+            End(ux, uy, 0f);
+
+            // Its ends, what is seen under it and the eaves' foot: all of it as far out as the slope goes.
+            _paint = end;
+            Begin();
+            for (int face = 0; face < 2; face++)
+            {
+                float z = face == 0 ? -hz : hz, nz = face == 0 ? -1f : 1f;
+                for (int row = 0; row < rows; row++)
+                {
+                    (float X, float Y) low = Inner(row), high = Inner(row + 1);
+                    int first = V(low.X, low.Y, z, 0f, 0f, nz, 0.1f, 0.2f), last = -1;
+                    for (int k = row == 0 ? 1 : 0; k < 5; k++)
+                    {
+                        (float x, float y) = k == 4 ? high : Edge(row, k);
+                        int next = V(x, y, z, 0f, 0f, nz, k >= 3 ? 1f : 0.1f, k == 4 ? 0.2f : 0.13f);
+                        if (last >= 0)
+                        {
+                            Tri(first, last, next);
+                        }
+
+                        last = next;
+                    }
+                }
+            }
+
+            _paint = new VolumePaint(end.Family, end.Color);
+            for (int row = 0; row <= rows; row++)
+            {
+                // The foot first, then its under side course by course.
+                (float X, float Y) from = row == 0 ? (side * half, foot) : Inner(row - 1), to = Inner(row == 0 ? 0 : row);
+                (float nx, float ny) = row == 0 ? (0f, -1f) : (-ox, -oy);
+                int a = V(from.X, from.Y, -hz, nx, ny, 0f, 0f, 0f), b = V(from.X, from.Y, hz, nx, ny, 0f, 0f, 1f);
+                int c = V(to.X, to.Y, hz, nx, ny, 0f, 1f, 1f), d = V(to.X, to.Y, -hz, nx, ny, 0f, 1f, 0f);
+                Quad(a, b, c, d);
+            }
+
+            End();
+            _paint = keep;
+        }
+
         /// <summary>A flat picture <paramref name="width"/> by <paramref name="height"/> facing −z round the frame's origin (cracks laid over a side: its region mostly clear).</summary>
         public void Patch(float width, float height, VolumePaint paint)
         {

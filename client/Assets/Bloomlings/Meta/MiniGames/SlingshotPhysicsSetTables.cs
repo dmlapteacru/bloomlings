@@ -66,12 +66,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         public static readonly IReadOnlyList<string> Names = new[] { "the jam shop", "the stepped pyramid", "the gate with towers", "the wall with windows", "the bridge (two tables)", "the twin towers (two tables)", "the temple", "the castle" };
 
         /// <summary>
-        /// Two tables side by side with a gap between them a unit wide, each a little longer than the three units that stand on it: a
-        /// lintel laid over the gap rests on both.
+        /// Two tables side by side with a gap between them four fifths of a unit wide, each a little longer at both ends than the three
+        /// units that stand on it (nothing stands on an edge): a lintel laid over the gap rests on both.
         /// </summary>
         public static readonly IReadOnlyList<PhysicsBoard> Two = new[]
         {
-            new PhysicsBoard(PhysicsView.Mid - (2.1f * U), 0f, 0f, 3.2f * U, PhysicsView.TableDepth), new PhysicsBoard(PhysicsView.Mid + (2.1f * U), 0f, 0f, 3.2f * U, PhysicsView.TableDepth),
+            new PhysicsBoard(PhysicsView.Mid - (2.05f * U), 0f, 0f, 3.3f * U, PhysicsView.TableDepth), new PhysicsBoard(PhysicsView.Mid + (2.05f * U), 0f, 0f, 3.3f * U, PhysicsView.TableDepth),
         };
 
         private static IReadOnlyList<PhysicsStage>? _drafts;

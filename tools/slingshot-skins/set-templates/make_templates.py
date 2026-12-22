@@ -12,7 +12,6 @@ import os
 import random
 import sys
 
-import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,14 +23,55 @@ LAYOUT = {
     "beam": {"FRONT (leaf)": (16, 16, 312, 936), "SIDE (leaf)": (352, 16, 312, 936), "END": (688, 16, 312, 312), "PLAIN SIDE (no leaf; for the raised leaf)": (688, 352, 312, 588)},
     "jar": {"BODY, half way round (fruit in the middle)": (16, 16, 992, 508), "LID TOP": (16, 560, 440, 440), "LID SIDE, half way round": (480, 560, 528, 72), "JAM, seen from under": (480, 680, 320, 320)},
     "barrel": {"STAVES, half way round (acorn in the middle)": (16, 16, 992, 668), "LID (acorn)": (16, 712, 296, 296), "HOOP, half way round": (340, 712, 668, 56)},
-    "churn": {"BODY, half way round (drop in the middle)": (16, 16, 496, 992), "RIM, half way round": (536, 16, 472, 60), "LID": (536, 100, 400, 400)},
+    "churn": {"BODY, half way round (drop low on it)": (16, 16, 496, 776), "RIM, half way round": (536, 16, 472, 60), "LID": (536, 100, 400, 400)},
     "planter": {"BODY, half way round (flower in the middle)": (16, 16, 992, 520), "RIM, half way round": (16, 564, 992, 192), "EARTH": (16, 784, 224, 224)},
     "toadstool": {"CAP, from its rim (bottom) to its top (top edge), half way round": (16, 16, 992, 556), "STEM, half way round": (16, 600, 620, 220), "GILLS (a disc)": (664, 600, 340, 340)},
     "gable": {"FRONT (flower; the triangle only)": (16, 16, 992, 331), "TILES, one course seen from above": (16, 380, 480, 200), "TILES, their front edge": (520, 380, 488, 90)},
 }
 
-# Where the big emblem goes, as shares of its side: (middle x, middle y, size of the side's shorter length).
-EMBLEM = {"block": 0.62, "beam": 0.66, "jar": 0.8, "barrel": 0.5, "churn": 0.75, "planter": 0.62, "gable": 0.5}
+# The emblems' outlines, x and y up from their middle: the same as playtest/design/SlingshotFormsSet.cs cuts them (Flower, LeafShape, Droplet, Nut).
+
+
+def flower_outline(n=70):
+    return [(r * math.cos(a), r * math.sin(a)) for a in (math.pi / 2 + i * 2 * math.pi / n for i in range(n)) for r in [0.55 + 0.45 * abs(math.cos(2.5 * (a - math.pi / 2))) ** 0.55]]
+
+
+def leaf_outline(n=10):
+    p = [(0.1, -1.0)]
+    for i in range(2 * n + 1):
+        t = (i if i <= n else 2 * n - i) / n
+        half = max(0.12 if t < 0.5 else 0.0, 0.66 * max(0.0, math.sin(math.pi * t ** 0.72)) ** 0.92)
+        p.append((0.0 if i == n else half if i < n else -half, -0.76 + 1.8 * t))
+    return p + [(-0.1, -1.0)]
+
+
+def drop_outline(n=22):
+    p = []
+    for i in range(n - 2):
+        a = (0 if i == 0 else i + 1) * 2 * math.pi / n
+        p.append((-0.82 * math.sin(a) * abs(math.sin(a / 2)) ** 1.35, 0.98 * math.cos(a) + 0.06))
+    return p
+
+
+def acorn_outline():
+    right = [(0.0, -0.98), (0.2, -0.84), (0.44, -0.55), (0.58, -0.2), (0.62, 0.1), (0.78, 0.12), (0.8, 0.26), (0.68, 0.5), (0.42, 0.68), (0.19, 0.75), (0.17, 1.0)]
+    return right + [(-x, y) for x, y in reversed(right[1:])]
+
+
+OUTLINES = {"flower": flower_outline(), "leaf": leaf_outline(), "drop": drop_outline(), "acorn": acorn_outline()}
+
+# kind -> start of a side's name -> (emblem, pixels a unit of its outline, pixels its middle is below the side's).
+EMBLEMS = {
+    "block": {"FRONT": ("flower", 145, 0), "SIDE": ("flower", 145, 0)},
+    "beam": {"FRONT": ("leaf", 107, 0), "SIDE": ("leaf", 107, 0)},
+    "barrel": {"STAVES": ("acorn", 170, 0), "LID": ("acorn", 108, 0)},
+    "churn": {"BODY": ("drop", 149, 55)},
+    "planter": {"BODY": ("flower", 187, 0)},
+    "gable": {"FRONT": ("flower", 102, 20)},
+}
+
+# The step from a side's frame down to its panel: from so many pixels in to so many.
+STEP = {"block": (82, 100), "beam": (61, 69)}
 
 
 def font(size):
@@ -43,7 +83,7 @@ def font(size):
     return ImageFont.load_default()
 
 
-def template(kind):
+def template(kind, emblem=None):
     im = Image.new("RGB", (SIZE, SIZE), (214, 214, 220))
     d = ImageDraw.Draw(im)
     for name, (x, y, w, h) in LAYOUT[kind].items():
@@ -52,10 +92,15 @@ def template(kind):
         d.rectangle((x, y, x + w - 1, y + h - 1), fill=(255, 255, 255), outline=(200, 40, 60), width=2)
         quiet = int(0.1 * min(w, h))
         d.rectangle((x + quiet, y + quiet, x + w - quiet, y + h - quiet), outline=(120, 160, 230), width=2)
-        if "(" in name and "raw" not in name and "PLAIN" not in name and kind in EMBLEM and not name.startswith("GILLS"):
-            r = EMBLEM[kind] * min(w, h) / 2 if h > 60 else 0
-            cx, cy = x + w / 2, y + h / 2 + (0.12 * h if kind == "gable" else 0)
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(40, 150, 70), width=4)
+        if kind in STEP and "INSIDE" not in name:
+            a, b = STEP[kind]
+            d.rectangle((x + a, y + a, x + w - a, y + h - a), outline=(255, 214, 150), width=b - a)
+        if kind == "jar" and name.startswith("BODY"):
+            d.ellipse((x + w / 2 - 203, y + h / 2 - 203, x + w / 2 + 203, y + h / 2 + 203), outline=(40, 150, 70), width=4)
+        for start, (mark, unit, below) in EMBLEMS.get(kind, {}).items():
+            if name.startswith(start):
+                points = [(x + w / 2 + px * unit, y + h / 2 + below - py * unit) for px, py in OUTLINES[emblem or mark]]
+                d.line(points + points[:2], fill=(40, 150, 70), width=4, joint="curve")
         if kind == "gable" and name.startswith("FRONT"):
             d.line((x, y + h, x + w / 2, y, x + w, y + h), fill=(200, 40, 60), width=3)
         size, words = 22, name.split(" ")
@@ -69,7 +114,7 @@ def template(kind):
         lines.append(line)
         for i, text in enumerate(lines):
             d.text((x + 12, y + 10 + i * 27), text, fill=(60, 60, 80), font=font(size))
-    im.save(os.path.join(HERE, "template-%s.png" % kind), optimize=True)
+    im.save(os.path.join(HERE, "template-%s.png" % (kind if emblem is None else kind + "-" + emblem)), optimize=True)
 
 
 # ---- Test pictures: painted with a few thousand brush strokes, no light in them ----
@@ -124,13 +169,7 @@ class Canvas:
 
     def save(self, kind):
         im = self.im.resize((SIZE, SIZE), Image.LANCZOS)
-
-        # The game shows a side that looks at the viewer at 0.88 of its picture: brighter by as much here.
-        a = np.asarray(im).astype(np.float32) / 255.0
-        most = a.max(axis=2, keepdims=True)
-        x = most * 1.14
-        gain = np.where(x < 0.86, x, 0.86 + 0.14 * (1 - np.exp(-(x - 0.86) / 0.14))) / np.maximum(most, 1e-4)
-        Image.fromarray((np.clip(a * gain, 0, 1) * 255).astype(np.uint8)).save(os.path.join(HERE, "test", kind + ".png"), optimize=True)
+        im.save(os.path.join(HERE, "test", kind + ".png"), optimize=True)
 
 
 def mix(a, b, t):
@@ -147,11 +186,11 @@ def daisy(c, cx, cy, r):
         a = -math.pi / 2 + i * 2 * math.pi / 5
         px, py = cx + math.cos(a) * r * 0.58, cy + math.sin(a) * r * 0.58
         petal = polar(px, py, r * 0.43, lambda t: 1.0)
-        c.shape(petal, (226, 214, 214), 0.8)
+        c.shape(petal, (240, 226, 216), 0.8)
         c.shape(polar(px, py, r * 0.385, lambda t: 1.0), (253, 248, 238), 1.4)
         inside = lambda x, y, px=px, py=py: math.hypot(x + bx - px, y + by - py) < r * 0.36
         bx, by = px - r * 0.45, py - r * 0.45
-        c.strokes((bx, by, r * 0.9, r * 0.9), [(255, 253, 246), (240, 230, 224), (248, 238, 228)], 220, r * 0.35, 3, a, 0.25, 150, inside)
+        c.strokes((bx, by, r * 0.9, r * 0.9), [(255, 253, 246), (248, 240, 232), (252, 245, 236)], 220, r * 0.35, 3, a, 0.25, 150, inside)
     c.shape(polar(cx, cy, r * 0.32, lambda t: 1.0), (196, 120, 20), 1)
     c.shape(polar(cx, cy, r * 0.28, lambda t: 1.0), (246, 184, 40), 1.4)
     for i in range(46):
@@ -190,7 +229,7 @@ def block():
             px, py = c.r.choice(((x + t * w, y + 20), (x + t * w, y + h - 20), (x + 20, y + t * h), (x + w - 20, y + t * h)))
             c.shape(polar(px, py, c.r.uniform(4, 11), lambda a, s=c.r.random(): 0.7 + 0.3 * math.sin(3 * a + 9 * s)), (238, 186, 128), 0.8, 220)
         if "emblem" in name:
-            daisy(c, x + w / 2, y + h / 2, 148)
+            daisy(c, x + w / 2, y + h / 2, 150)
     c.save("block")
 
 
@@ -213,20 +252,23 @@ def beam():
         c.edge(box, 40, 6, mix(deep, (130, 100, 80), 0.4), 170)
         c.edge(box, 30, 5, light, 200)
         if "leaf" in name:
-            cx, cy, r = x + w / 2, y + h / 2, 118
-            leaf = lambda a: 0.72 + 0.34 * max(0.0, -math.sin(a)) ** 7 + 0.05 * math.sin(a) + 0.14 * max(0.0, math.sin(a)) ** 12
-            c.shape(polar(cx, cy, r * 1.1, leaf), mix(deep, (110, 84, 60), 0.5), 5, 170)
-            c.shape(polar(cx, cy, r, leaf), (24, 122, 122), 1)
-            c.shape(polar(cx, cy, r * 0.92, leaf), (52, 178, 170), 1.6)
+            # Painted a little past the outline, which is where way C cuts it.
+            cx, cy, r = x + w / 2, y + h / 2, 107
+            shape = lambda k: [(cx + px * k, cy - py * k) for px, py in OUTLINES["leaf"]]
+            c.shape(shape(r * 1.13), mix(deep, (110, 84, 60), 0.5), 5, 170)
+            c.shape(shape(r * 1.05), (44, 104, 34), 1)
+            c.shape(shape(r * 0.95), (92, 168, 52), 1.6)
+            half = lambda t: 0.66 * max(0.0, math.sin(math.pi * min(1.0, max(0.0, t)) ** 0.72)) ** 0.92
             for side in (-1, 1):
                 bx, by = cx - (r if side < 0 else 0), cy - r
-                ok = lambda px, py, bx=bx, by=by: math.hypot(px + bx - cx, py + by - cy) < 0.88 * r * leaf(math.atan2(py + by - cy, px + bx - cx))
-                c.strokes((bx, by, r, 2 * r), [(78, 204, 190), (36, 150, 146), (60, 186, 176), (110, 220, 200)], 300, 40, 5, -side * 0.75, 0.12, 150, ok)
-            c.shape([(cx - 3, cy + r * 0.8), (cx + 3, cy + r * 0.8), (cx + 1, cy - r * 0.86), (cx - 1, cy - r * 0.86)], (14, 92, 96), 0.8)
+                ok = lambda px, py, bx=bx, by=by: abs(px + bx - cx) < 0.86 * r * half(((cy - py - by) / r + 0.76) / 1.8)
+                c.strokes((bx, by, r, 2 * r), [(122, 194, 70), (70, 144, 44), (100, 178, 58), (146, 210, 92)], 300, 40, 5, -side * 0.75, 0.12, 150, ok)
+            c.shape([(cx - 4, cy + r * 0.95), (cx + 4, cy + r * 0.95), (cx + 1, cy - r * 0.9), (cx - 1, cy - r * 0.9)], (38, 92, 30), 0.8)
             for k in range(4):
                 for side in (-1, 1):
-                    ty = cy + r * (0.5 - 0.32 * k)
-                    c.shape([(cx, ty - 2.5), (cx, ty + 2.5), (cx + side * r * 0.5, ty - r * 0.36)], (14, 92, 96), 0.8)
+                    ty = cy + r * (0.52 - 0.3 * k)
+                    reach = 0.48 if k < 3 else 0.3
+                    c.shape([(cx, ty - 3), (cx, ty + 3), (cx + side * r * reach, ty - r * 0.75 * reach)], (38, 92, 30), 0.8)
     c.save("beam")
 
 
@@ -293,6 +335,8 @@ def jar():
 if __name__ == "__main__":
     for each in LAYOUT:
         template(each)
+    for each in ("leaf", "drop", "acorn"):
+        template("block", each)
     if "--test" in sys.argv:
         os.makedirs(os.path.join(HERE, "test"), exist_ok=True)
         block()
