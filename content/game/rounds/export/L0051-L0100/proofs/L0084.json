@@ -1,0 +1,215 @@
+{
+ "format": "round-proof.v1",
+ "number": 84,
+ "definitionVersion": 3,
+ "solution": {
+  "commands": [
+   {
+    "type": "tap",
+    "pod": 0,
+    "atUs": 0
+   },
+   {
+    "type": "tap",
+    "pod": 11,
+    "atUs": 18850000
+   },
+   {
+    "type": "tap",
+    "pod": 16,
+    "atUs": 44875000
+   },
+   {
+    "type": "tap",
+    "pod": 9,
+    "atUs": 55575000
+   },
+   {
+    "type": "tap",
+    "pod": 15,
+    "atUs": 74925000
+   },
+   {
+    "type": "tap",
+    "pod": 25,
+    "atUs": 88775000
+   },
+   {
+    "type": "tap",
+    "pod": 20,
+    "atUs": 101400000
+   },
+   {
+    "type": "tap",
+    "pod": 24,
+    "atUs": 117650000
+   },
+   {
+    "type": "tap",
+    "pod": 23,
+    "atUs": 151400000
+   },
+   {
+    "type": "tap",
+    "pod": 5,
+    "atUs": 164650000
+   },
+   {
+    "type": "tap",
+    "pod": 1,
+    "atUs": 164650000
+   },
+   {
+    "type": "tap",
+    "pod": 18,
+    "atUs": 179625000
+   },
+   {
+    "type": "tap",
+    "pod": 13,
+    "atUs": 197625000
+   },
+   {
+    "type": "tap",
+    "pod": 6,
+    "atUs": 215125000
+   },
+   {
+    "type": "tap",
+    "pod": 22,
+    "atUs": 215125000
+   },
+   {
+    "type": "tap",
+    "pod": 3,
+    "atUs": 222025000
+   },
+   {
+    "type": "tap",
+    "pod": 10,
+    "atUs": 296625000
+   },
+   {
+    "type": "tap",
+    "pod": 21,
+    "atUs": 340675000
+   },
+   {
+    "type": "tap",
+    "pod": 2,
+    "atUs": 360825000
+   },
+   {
+    "type": "tap",
+    "pod": 7,
+    "atUs": 390800000
+   },
+   {
+    "type": "tap",
+    "pod": 17,
+    "atUs": 423475000
+   },
+   {
+    "type": "tap",
+    "pod": 12,
+    "atUs": 440275000
+   },
+   {
+    "type": "tap",
+    "pod": 4,
+    "atUs": 458300000
+   },
+   {
+    "type": "tap",
+    "pod": 19,
+    "atUs": 479575000
+   },
+   {
+    "type": "tap",
+    "pod": 14,
+    "atUs": 499175000
+   }
+  ],
+  "outcome": "Won",
+  "endUs": 518950000
+ },
+ "randomTest": {
+  "policy": "17§5 extended: uniform over legal actions + wait before a state event",
+  "seedBase": 1,
+  "runs": 400,
+  "wins": 214,
+  "share": 0.535,
+  "wilson95": [
+   0.486,
+   0.583
+  ],
+  "classOfShare": "Normal",
+  "borderline": true
+ },
+ "checks": {
+  "forced": 0.14,
+  "opening": null,
+  "hold": true,
+  "greedyLoses": false,
+  "hiddenMatters": null,
+  "bridgeKind": null,
+  "bridgeSingle": null,
+  "pressure": {
+   "stuck": 1.6,
+   "tight": 0.93
+  },
+  "calm": {
+   "runs": 200,
+   "wins": 168,
+   "share": 0.84,
+   "wilson95": [
+    0.783,
+    0.884
+   ],
+   "borderline": false,
+   "protocol": "§5 calm: uniform over legal actions, the board settled before each",
+   "seedBase": 3
+  },
+  "traps": {
+   "links": 1,
+   "traps": 0,
+   "top": 0
+  },
+  "latch": {
+   "latches": [
+    {
+     "latch": 0,
+     "column": 2,
+     "depth": 3,
+     "behind": 5,
+     "key": 1102,
+     "atW": 0.716,
+     "command": 20,
+     "waitMs": 0
+    }
+   ],
+   "maxBlocked": 0,
+   "limit": 1,
+   "lastOpenAtW": 0.716,
+   "waits": false,
+   "randomOverLimit": 0,
+   "ok": true,
+   "problems": [],
+   "notes": []
+  }
+ },
+ "audit": {
+  "result": "OK",
+  "report": "content/rounds/audit-L0051-L0100.md",
+  "notes": [
+   "класс на границе по Wilson 49 %–58 % — нужно решение владельца (§5)",
+   "последний запуск при 95 % W (ориентир 80–92 %, §10)"
+  ]
+ },
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

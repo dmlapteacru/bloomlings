@@ -1,0 +1,276 @@
+{
+ "format": "round-level.v1",
+ "number": 84,
+ "definitionVersion": 3,
+ "class": "Normal",
+ "picture": {
+  "id": "P0378",
+  "version": 2
+ },
+ "board": {
+  "w": 35,
+  "h": 44,
+  "rowsBottomFirst": [
+   "#################.#################",
+   "#.................................#",
+   "#...EEEEEEEEEEEEEEEEEEEEEEEEEEE...#",
+   "#..EOOOOOOOOOOOOOOOOOOOOOOOOOOOE..#",
+   "#.EOOOOOOOOOOOOOOOOOOOOOOOOOOOOOE.#",
+   "#.EYYYYYYYYYYYYYYYYYYYYYYYYYYOOOE.#",
+   "#.EYYYYYYYYYYYYYYYYYYYYYYYYYYYOOE.#",
+   "#.EYYYEEEEEEEEEEEEEEEEEEEEEEEYOOE.#",
+   "#.EYYYEEEEEEEEEEEEEEEEEEEEEEEYOOE.#",
+   "#.EYYYEAAAAAAAAAAAAAAAAAAAAAEYOOE.#",
+   "#.EYYYEAAAAAAAAAAAAAAAAAAAAAEYOOE.#",
+   "#.EYYYEVPPPPVVVVVVVXXXOOOOOVEYOOE.#",
+   "#.EYYYEVVPPVVVVVVVVXXXVVVVVVEYOOE.#",
+   "#.EYYYEVVVYYVVVVVPPVVVVVWWVVEYOOE.#",
+   "#.EYYYEVVVYVVVVVVPVVVVVVWVVVEYOOE.#",
+   "#.EYYYEVVVYYVVVVVPPVVVVVWWVVEYOOE.#",
+   "#.EYYYEVVVYVVVVVVPVVVVVVWVVVEYOOE.#",
+   "#.EYYYEVVVYVVVVVVPVVVVVVWVVVEYOOE.#",
+   "#.EYYYEVVYYYVVVVPPPVVVVWWWVVEYOOE.#",
+   "#.EYYYEVYVVVYVVPVVVPVVWVVVWVEYOOE.#",
+   "#.EYWWEVYVVVYVVPVVVPVVWVVVWVEYOOE.#",
+   "#.EYWWEVVYYYVVVVPPPVVVVWWWVVEYOOE.#",
+   "#.EYWWEVVVVVVVVVVVVVVVVVVVVVEYOOE.#",
+   "#.EYWWEEEEEEEEEEEEEEEEEEEEEEEYOOE.#",
+   "#.EYWWWWWWYYYYYYYYYYYYYYYYYYYYOOE.#",
+   "#.EYYYYYYYYYYYYYYYYYYYYYYYYYYYOOE.#",
+   "#..EYYYYYYYYYYYYYYYYYYYYYYYYYYOE..#",
+   "#...EEEEEEEEEEEEEEEEEEEEEEEEEEE...#",
+   "#......NXXWXXN.......NXXXXXN......#",
+   "#......NXXWXXN.......NXXXXXN......#",
+   "#......NXXWXXN.......NXXXXXN......#",
+   "#......NXXWXXN.......NXXXXXN......#",
+   "#......NXXWXXN.......NXXXXXN......#",
+   "#......NXXWWXN.......NXXXXXN......#",
+   "#......NXXXWXXN.....NXXXXXXN......#",
+   "#.......NXXWWXXNNNNNXXXXXXN.......#",
+   "#.......NXXXWWXXXXXXXXXXXXN.......#",
+   "#........NXXXWWXXXXXXXXXXN........#",
+   "#.........NXXXWWXXXXXXXXN.........#",
+   "#..........NXXXXXXXXXXXN..........#",
+   "#...........NNXXXXXXXNN...........#",
+   "#.............NNNNNNN.............#",
+   "#.................................#",
+   "###################################"
+  ],
+  "entries": [
+   17
+  ],
+  "hiddenCells": [
+   235,
+   236,
+   267,
+   268,
+   269,
+   270,
+   271,
+   302,
+   303,
+   304,
+   305,
+   306,
+   337,
+   338,
+   339,
+   340,
+   341,
+   547,
+   548,
+   549,
+   582,
+   583,
+   584,
+   612,
+   613,
+   616,
+   617,
+   618,
+   619,
+   647,
+   648,
+   649,
+   650,
+   651,
+   652,
+   653,
+   654,
+   682,
+   683,
+   684,
+   685,
+   686,
+   687,
+   688,
+   689,
+   717,
+   718,
+   719,
+   720,
+   721
+  ]
+ },
+ "capacity": 5,
+ "pods": [
+  {
+   "code": "N",
+   "count": 27,
+   "group": "A"
+  },
+  {
+   "code": "N",
+   "count": 27
+  },
+  {
+   "code": "X",
+   "count": 46
+  },
+  {
+   "code": "X",
+   "count": 46
+  },
+  {
+   "code": "X",
+   "count": 45
+  },
+  {
+   "code": "W",
+   "count": 24
+  },
+  {
+   "code": "W",
+   "count": 23
+  },
+  {
+   "code": "E",
+   "count": 50
+  },
+  {
+   "code": "E",
+   "count": 50,
+   "group": "A"
+  },
+  {
+   "code": "E",
+   "count": 50
+  },
+  {
+   "code": "E",
+   "count": 49
+  },
+  {
+   "code": "Y",
+   "count": 51
+  },
+  {
+   "code": "Y",
+   "count": 51
+  },
+  {
+   "code": "Y",
+   "count": 51
+  },
+  {
+   "code": "Y",
+   "count": 51
+  },
+  {
+   "code": "O",
+   "count": 35
+  },
+  {
+   "code": "O",
+   "count": 35
+  },
+  {
+   "code": "O",
+   "count": 35
+  },
+  {
+   "code": "V",
+   "count": 46
+  },
+  {
+   "code": "V",
+   "count": 46
+  },
+  {
+   "code": "V",
+   "count": 46
+  },
+  {
+   "code": "V",
+   "count": 46
+  },
+  {
+   "code": "P",
+   "count": 12
+  },
+  {
+   "code": "P",
+   "count": 11
+  },
+  {
+   "code": "A",
+   "count": 21
+  },
+  {
+   "code": "A",
+   "count": 21
+  }
+ ],
+ "tray": [
+  [
+   0,
+   11,
+   16,
+   9,
+   15,
+   25,
+   20,
+   24,
+   23
+  ],
+  [
+   5,
+   1,
+   18,
+   13,
+   6,
+   22,
+   3,
+   10,
+   21
+  ],
+  [
+   8,
+   2,
+   7,
+   17,
+   12,
+   4,
+   19,
+   14
+  ]
+ ],
+ "latches": [
+  {
+   "column": 2,
+   "depth": 3,
+   "key": 1102
+  }
+ ],
+ "mechanics": [
+  "links",
+  "cells",
+  "latch"
+ ],
+ "engine": {
+  "rules": "324262943e44f728f86f7260c2022b87472bf7c8283199edcb8eb5c55b381326",
+  "timeline": "601833ba95b78c68668efeb4b263daeb73a7de5b0752df8b2cf185f198d1c5ec",
+  "palette": "f38f00a1d5a055c189b55578cbd95cea29fbe38eb8dadc8444f1e87981180930",
+  "clock": "6e92f23f672a4bf196e0031999ba8155788529552468edc7fbdadb797222928e"
+ }
+}

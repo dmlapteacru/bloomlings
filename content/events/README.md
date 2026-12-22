@@ -15,6 +15,20 @@ They are saved here so the event bubble can take them as they are once the event
 Every picture is in its event's series once. Egg Trail part 1 (the round-palette experiment removed from
 `content/experiments/` on 2026-12-10, in git history) is not used.
 
+## Cleaner pictures, clearer tones, sizes in order (the owner, 2026-12-22)
+
+The owner's word: the cleaner variant for every round, tones of a picture never too close, and no tiny level followed by a huge one
+("500, then 700, 1100, back to 900, then 1500, back to 1200, then 2000"). What changed (`content/rounds/redraw-2026-12-21/`):
+
+- The small pictures are redrawn, the large scenes cleaned of stray cubes and drawn on 1369–2700 cells instead of 2500–3500 (the numbers
+  below are the first build's); the codes stayed, the versions went up.
+- Each picture's own colours are at least ΔE2000 20 apart (`palette-clean.json`, over the older palettes), as near the old ones as that allows
+  (`soft.py`); an accent the builder paints is told apart too (`accents.py`). `events.mjs` refuses a board under 20 (was 16).
+- The series climbs in waves of eight levels (`events.mjs` `sizeWaves`): two steps up and a smaller one back, the low and the high line both
+  rising; it is dealt by annealing over the pictures and their candidates, a step past ×1.45 costing more and more. The class calendar, the
+  gentle positions and the album objects' due levels stay. `events.mjs series` prints the sizes and the biggest step.
+- Large boards from 1450 cells are built with a mechanic (without one they come out too easy): `build_events.mjs`.
+
 ## Large scenes (the owner, 2026-12-10)
 
 The owner's second sheet per event, "Large Scenes": 25 scenes each, 50×50 to 59×59 cells (2500–3500), 12 colours, read
@@ -85,8 +99,7 @@ embeds them, frames 320–355 show each scene on the album's page at 0 / 4 … 4
   in the random test); no Super Hard.
 - The first level has no mechanic; no lead mechanic three times in a row; a mechanic on about two Normals of three.
 - Each picture once, as close to the owner's order as the classes allow. A candidate whose board shows two colours
-  closer than ΔE2000 16 (an accent the builder painted included; 15.5 counts, the hex rounding of the owner's
-  separation) is not taken.
+  closer than ΔE2000 20 (an accent the builder painted included; 19.5 counts, the hex rounding) is not taken.
 - A picture too easy for a regular Normal (the 2–4 colour Valentine pictures: over the zone even in the reverse order)
   is built as a breather (`--slot breather`, 17 §5 «Передышка»: none or one easy mechanic, 75 %+) and placed in the
   gentle positions.
