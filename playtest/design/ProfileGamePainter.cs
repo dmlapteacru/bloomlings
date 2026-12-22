@@ -43,7 +43,15 @@ namespace Bloomlings.Playtest.Design
             string? asset=ShopCatalogDesign.Accessory(badge.Id);
             if(asset!=null&&p.HasSprite(asset)){p.Sprite(asset,b);return;}
             string? image=badge.Id.StartsWith(CosmeticCatalog.AchievementBadgePrefix,StringComparison.Ordinal) ? PainterBase.BadgePrefix+badge.Id.Substring(CosmeticCatalog.AchievementBadgePrefix.Length) : badge.Id=="badge.sprout" ? PainterBase.BadgePrefix+"first_bloom" : badge.Id=="badge.golden_leaf" ? PainterBase.BadgePrefix+"young_gardener" : null;
-            if(image!=null&&p.HasSprite(image))p.Sprite(image,b);else p.Shape("cosmetic.badge",b,Visuals.Tint(badge));
+            if(image!=null&&p.HasSprite(image))p.Sprite(image,b);else OutlinedShape(p,"cosmetic.badge",b,Visuals.Tint(badge));
+        }
+
+        /// <summary>An item without a picture: its shape in its tint in a thin brown outline, so a pale one reads on a cream card.</summary>
+        internal static void OutlinedShape(IPainter p,string shape,Box b,Rgba tint)
+        {
+            float line=b.Width*.045f;
+            for(int i=0;i<8;i++){float a=i*MathF.PI/4f;p.Shape(shape,b.Offset(line*MathF.Cos(a),line*MathF.Sin(a)),DesignTokens.Colors.InkBrown);}
+            p.Shape(shape,b,tint);
         }
     }
 }

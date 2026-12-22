@@ -2,9 +2,10 @@
 "Home has a progress bar; implement its opening, like the mockup; the buttons and some things from our game; the title").
 
 His sprites go into the game as they came (Decor/bloomrewards-*.png): the three track nodes (Chip_Active with its leaves,
-Chip_Claimed, Chip_Locked; one 624 x 480 canvas each, so their circles line up). His three reward cards (Reward_Active with its
-rays, Reward_Claimed, Reward_Locked; 1120 x 368) stay in source/ since his word of 2026-12-21: the cards are the Bloom Pass'
-(tools/bloom-pass/recolour_cards.py makes them from Reward_Active). His opaque green well (Track_Green.png, 1122 x 1402) becomes an opaque
+Chip_Claimed, Chip_Locked; one 624 x 480 canvas each, so their circles line up). His light green and his cream
+reward card (Reward_Claimed, Reward_Locked; 1120 x 368) are the popups' cards since his word of 2026-12-22 ("simply cream"; the
+claimed ones "green, a little lighter"), the same pixels in a smaller file; his gold one with its rays (Reward_Active) stays in
+source/, the Bloom Pass' cards made from it (tools/bloom-pass/recolour_cards.py). His opaque green well (Track_Green.png, 1122 x 1402) becomes an opaque
 JPEG like the other backgrounds. His cream card (sent as a picture in the chat, 1024 x 1536 WebP) is cleaned of its near-clear
 specks (alpha under 8 made clear) and cut to its box. His mockup and the originals stay in source/.
 
@@ -44,6 +45,10 @@ def main():
     for source, out in AS_SENT.items():
         shutil.copyfile(os.path.join(SRC, source), os.path.join(DECOR, out))
         record(records, out, source, 'as sent')
+
+    for source, out in {'Reward_Claimed.png': 'bloomrewards-card-claimed.png', 'Reward_Locked.png': 'bloomrewards-card-cream.png'}.items():
+        Image.open(os.path.join(SRC, source)).convert('RGBA').save(os.path.join(DECOR, out), optimize=True)
+        record(records, out, source, 'the same pixels, PNG optimized')
 
     well = Image.open(os.path.join(SRC, 'Track_Green.png')).convert('RGB')
     well.save(os.path.join(DECOR, 'bloomrewards-well.jpg'), quality=90, optimize=True)

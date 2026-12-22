@@ -382,8 +382,8 @@ namespace Bloomlings.Client.UI.Design
 
         // Bloom Rewards, the popup of Home's progress bar (the owner's BloomRewards_Sprites.zip, mockup and cream card of
         // 2026-12-19, tools/bloom-rewards/prepare_bloomrewards.py): his nodes as they came, his well as a JPEG, his card cleaned of
-        // specks; the rows' cards are the Bloom Pass' since his word of 2026-12-21, tone on tone with their wells
-        // (tools/bloom-pass/recolour_cards.py).
+        // specks; the rows' cards his cream and light green ones since his word of 2026-12-22, the mini-games' well his in neutral
+        // sand (tools/bloom-pass/recolour_cards.py).
 
         /// <summary>The prefix of every Bloom Rewards picture.</summary>
         public const string BloomRewardsPrefix = "bloomrewards-";
@@ -406,21 +406,11 @@ namespace Bloomlings.Client.UI.Design
         /// <summary>His node of a row's state (624 × 480, the circle in the middle; the next one's with leaves): <c>bloomrewards-chip-active</c> …</summary>
         public static string BloomRewardsChip(BloomRowState state) => BloomRewardsPrefix + "chip-" + BloomState(state);
 
-        /// <summary>A reward popup's card in its theme's colour (1120 × 368; the pass' crimson one for <see cref="RewardTheme.Berry"/>).</summary>
-        public static string RewardCard(RewardTheme theme) => theme switch
-        {
-            RewardTheme.Berry => BloomPassFreeCard,
-            RewardTheme.Dew => BloomRewardsPrefix + "card-dew",
-            _ => BloomRewardsPrefix + "card-leaf",
-        };
+        /// <summary>A reward popup's card (1120 × 368, stretched by its middle): his light green one once claimed, else his cream one.</summary>
+        public static string RewardCard(bool claimed) => BloomRewardsPrefix + (claimed ? "card-claimed" : "card-cream");
 
-        /// <summary>A reward popup's well with faint leaves in its theme's colour (1122 × 1402, an opaque JPEG, named with its extension).</summary>
-        public static string RewardWell(RewardTheme theme) => theme switch
-        {
-            RewardTheme.Berry => BloomRewardsPrefix + "well-berry.jpg",
-            RewardTheme.Dew => BloomRewardsPrefix + "well-dew.jpg",
-            _ => BloomRewardsWellFile,
-        };
+        /// <summary>A reward popup's well with faint leaves (1122 × 1402, an opaque JPEG, named with its extension): his green one, or the same in neutral sand.</summary>
+        public static string RewardWell(RewardTheme theme) => theme == RewardTheme.Sand ? BloomRewardsPrefix + "well-sand.jpg" : BloomRewardsWellFile;
 
         // The Bloom Pass (the owner's mockup "Bloom Pass · Sweet Hearts" and his four pictures of 2026-12-20,
         // tools/bloom-pass/prepare_bloompass.py): his logo and ticket cleaned of specks, his header scene and hearts well as JPEGs.

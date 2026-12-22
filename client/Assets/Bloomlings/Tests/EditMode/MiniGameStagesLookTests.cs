@@ -92,37 +92,33 @@ namespace Bloomlings.Client.Tests
             Assert.That(At(middle).Rows[3].Bottom, Is.LessThanOrEqualTo(r.View.Bottom));
 
             Assert.That(MiniGameStagesLook.Following(r, 3, 0f), Is.EqualTo(0f), "the view at the bottom on opening");
-            Assert.That(MiniGameStagesLook.Following(r, 3, 5f), Is.EqualTo(middle).Within(0.01f), "then up to the current stage with the gold");
+            Assert.That(MiniGameStagesLook.Following(r, 3, 5f), Is.EqualTo(middle).Within(0.01f), "then up to the current stage with the fill");
         }
 
         [Test]
-        public void EachStage_IsDone_TheOneBeingPlayed_OrAhead_AndGoldForTheOnePlayedAndTheChest()
+        public void EachStage_IsDone_TheOneBeingPlayed_OrAhead()
         {
             Assert.That(MiniGameStagesLook.State(1, 2), Is.EqualTo(BloomRowState.Claimed));
             Assert.That(MiniGameStagesLook.State(2, 2), Is.EqualTo(BloomRowState.Current));
             Assert.That(MiniGameStagesLook.State(3, 2), Is.EqualTo(BloomRowState.Later));
             Assert.That(MiniGameStagesLook.State(0, 0), Is.EqualTo(BloomRowState.Current), "nothing done: the first is played");
             Assert.That(MiniGameStagesLook.State(5, 6), Is.EqualTo(BloomRowState.Claimed), "every stage done");
-            for (int i = 0; i < 6; i++)
-            {
-                Assert.That(MiniGameStagesLook.Gold(i, 2, 6), Is.EqualTo(i == 2 || i == 5), "stage " + (i + 1));
-            }
         }
 
         [Test]
-        public void TheGold_ClimbsToTheDivider_OrToTheChestOnceEveryStageIsDone()
+        public void TheFill_ClimbsToTheCurrentStage_OrToTheTrackTopOnceEveryStageIsDone()
         {
             BloomRewardsRegions r = MiniGameStagesLook.Layout(1080f, 2340f, new Insets(110f, 63f), 6);
-            Assert.That(BloomRewardsLook.Fill(r, 0, 5f), Is.Null, "no gold while nothing is done");
+            Assert.That(BloomRewardsLook.Fill(r, 0, 5f), Is.Null, "no fill while nothing is done");
             Box full = BloomRewardsLook.Fill(r, 3, 5f)!.Value;
-            Assert.That(full.Top, Is.EqualTo(BloomRewardsLook.LineAt(r.Rows, 3)!.Value).Within(0.5f), "up to the divider");
+            Assert.That(full.Top, Is.EqualTo(r.Nodes[3].CenterY).Within(0.5f), "up to the current stage");
             Assert.That(full.Bottom, Is.EqualTo(r.Nodes[0].CenterY).Within(0.01f), "from the first node");
             Assert.That(BloomRewardsLook.Fill(r, 6, 5f)!.Value.Top, Is.EqualTo(r.Nodes[5].CenterY).Within(0.01f), "up to the chest");
             float last = r.Track.Bottom;
             for (float t = 0.02f; t <= BloomRewardsLook.ClimbSeconds; t += 0.05f)
             {
                 float top = BloomRewardsLook.Fill(r, 3, t)!.Value.Top;
-                Assert.That(top, Is.LessThanOrEqualTo(last), "the gold only climbs");
+                Assert.That(top, Is.LessThanOrEqualTo(last), "the fill only climbs");
                 last = top;
             }
         }

@@ -975,7 +975,7 @@ namespace Bloomlings.Playtest.Design
                 reached += done > i ? 1 : 0;
             }
 
-            return new MiniGameStagesView("minigame.flowerpop.title", rows, reached, RewardTheme.Berry, PlaytestText.F("minigame.stage", Math.Min(stages, done + 1), stages));
+            return new MiniGameStagesView("minigame.flowerpop.title", rows, reached, PlaytestText.F("minigame.stage", Math.Min(stages, done + 1), stages));
         }
 
         /// <summary>The flowers left on show: the pond before a watering minus those already hit, the cleared pond's none until the wave's middle.</summary>

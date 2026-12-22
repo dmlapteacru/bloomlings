@@ -20,10 +20,10 @@ namespace Bloomlings.Playtest.Design
 
     /// <summary>
     /// What the stages popup shows of a game: its title's string, a row for each stage with a reward (its number on the node and
-    /// its rewards on the card), the rows reached, the colours of its well and cards, and the pill's words where the game has no
+    /// its rewards on the card), the rows reached, and the pill's words where the game has no
     /// time of its own (null: the time left to Friday, the weekly games').
     /// </summary>
-    internal sealed record MiniGameStagesView(string TitleKey, IReadOnlyList<MiniGameStageRow> Rows, int Reached, RewardTheme Theme, string? Pill = null);
+    internal sealed record MiniGameStagesView(string TitleKey, IReadOnlyList<MiniGameStageRow> Rows, int Reached, string? Pill = null);
 
     /// <summary>A stage of the popup: its number (1-based) and its rewards.</summary>
     internal sealed record MiniGameStageRow(int Number, IReadOnlyList<RewardCards.Item> Rewards);
@@ -43,13 +43,13 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The open game's stages <paramref name="now"/>, as its bar shows them.</summary>
         internal static MiniGameStagesView View(IPainter p, DesignApp app, MiniGameKind kind, float now) => kind switch
         {
-            MiniGameKind.Garden => new MiniGameStagesView("minigame.garden.title", Rows(p, app.Garden.Checkpoints), SprigGardenScreen.Reached(app.Garden), RewardTheme.Leaf),
-            MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", Rows(p, app.Nectar.Checkpoints), BloomNectarScreen.Reached(app.Nectar, now), RewardTheme.Berry),
-            MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", Rows(p, app.Droplet.Checkpoints), DropletDropScreen.Reached(app.Droplet, now), RewardTheme.Dew),
-            MiniGameKind.Ladybug => new MiniGameStagesView("minigame.ladybug.title", Rows(p, app.Ladybug.Checkpoints), LadybugMatchScreen.Reached(app.Ladybug), RewardTheme.Berry),
+            MiniGameKind.Garden => new MiniGameStagesView("minigame.garden.title", Rows(p, app.Garden.Checkpoints), SprigGardenScreen.Reached(app.Garden)),
+            MiniGameKind.Nectar => new MiniGameStagesView("minigame.nectar.title", Rows(p, app.Nectar.Checkpoints), BloomNectarScreen.Reached(app.Nectar, now)),
+            MiniGameKind.Droplet => new MiniGameStagesView("minigame.droplet.title", Rows(p, app.Droplet.Checkpoints), DropletDropScreen.Reached(app.Droplet, now)),
+            MiniGameKind.Ladybug => new MiniGameStagesView("minigame.ladybug.title", Rows(p, app.Ladybug.Checkpoints), LadybugMatchScreen.Reached(app.Ladybug)),
             MiniGameKind.Butterfly => ButterflyCatchScreen.Stages(p, app.Butterfly),
             MiniGameKind.FlowerPop => FlowerPopScreen.Stages(p, app.FlowerPop),
-            _ => new MiniGameStagesView("minigame.slingshot_physics.title", Rows(p, app.SlingshotPhysics.Checkpoints), SlingshotPhysicsScreen.Reached(app.SlingshotPhysics), RewardTheme.Leaf),
+            _ => new MiniGameStagesView("minigame.slingshot_physics.title", Rows(p, app.SlingshotPhysics.Checkpoints), SlingshotPhysicsScreen.Reached(app.SlingshotPhysics)),
         };
 
         /// <summary>A row for each checkpoint of a weekly game's bar.</summary>
@@ -89,7 +89,7 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>The popup as drawn now: following the gold up to the current stage, or where the player scrolled it.</summary>
+        /// <summary>The popup as drawn now: following the fill up to the current stage, or where the player scrolled it.</summary>
         public static BloomRewardsRegions Regions(IPainter p, DesignApp app, int count, int reached, float since)
         {
             BloomRewardsRegions unscrolled = MiniGameStagesLook.Layout(p.Width, p.Height, p.Insets, count);
@@ -111,8 +111,7 @@ namespace Bloomlings.Playtest.Design
             p.Hit(r.Card, () => { });
             p.Mark("ui.offer.timer");
             RewardCards.Timer(p, r.Pill, view.Pill ?? OfferCatalog.TimeLeft(SlingshotScreen.UntilFriday(app.LocalNow)), view.Pill == null);
-            RewardCards.Road(p, r, view.Theme, reached, since, app.Now, i => MiniGameStagesLook.Gold(i, reached, count),
-                i => view.Rows[i].Number.ToString(System.Globalization.CultureInfo.InvariantCulture), (i, row) =>
+            RewardCards.Road(p, r, RewardTheme.Sand, reached, since, i => view.Rows[i].Number.ToString(System.Globalization.CultureInfo.InvariantCulture), (i, row) =>
                 {
                     p.Mark("ui.minigame.stages.row");
                     RewardCards.Rewards(p, row, view.Rows[i].Rewards);

@@ -15,9 +15,9 @@ namespace Bloomlings.Playtest.Design
     /// <see cref="BloomRewardsLook"/>): a tap on the bar opens it over Home. His cream card, the game's wooden title sign with the
     /// blue (i) and the red round close over its corners, Home's bar (the wins toward the next milestone, its fill running from
     /// empty as it opens), the wins to go on the cream pill, and his green well with the milestones from the oldest at the bottom,
-    /// drawn as the Bloom Pass' rows since his word of 2026-12-21 (<see cref="RewardCards.Road"/>): the last two granted (his green
-    /// node, only the check in the card's middle), the next one (his gold node with leaves and the pass' gold card, breathing) and the
-    /// ones further on (his cream node, the padlock over the corner; the major ones gold), each card the milestone's rewards as the
+    /// laid out as the Bloom Pass' rows since his word of 2026-12-21, on his cream cards since 2026-12-22 (<see cref="RewardCards.Road"/>): the last two granted (his green
+    /// node, his light green card with only the check in its middle), the next one (his gold node with leaves, breathing) and the
+    /// ones further on (his cream node, the padlock over the corner), each card the milestone's rewards as the
     /// win's milestone card grants them, the coins "+N", the boosters and the item "×N". The rows scroll. Nothing is granted here:
     /// the milestones pay on the win, as before.
     /// </summary>
@@ -56,7 +56,7 @@ namespace Bloomlings.Playtest.Design
             p.Hit(r.Card, () => { });
             Bar(p, app, r, since);
             Pill(p, app, r);
-            RewardCards.Road(p, r, RewardTheme.Leaf, current, since, app.Now, i => BloomRewardsLook.Gold(steps[i]), i => NumberText.Group(steps[i].Level), (i, row) =>
+            RewardCards.Road(p, r, RewardTheme.Leaf, current, since, i => NumberText.Group(steps[i].Level), (i, row) =>
             {
                 if (steps[i].Grant is { } grant)
                 {
@@ -160,7 +160,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// A milestone's item: a frame round a cream square (its picture where the shop has one), a badge as the profile shows it,
-        /// else its shape in its tint (a star while it is unknown).
+        /// else its shape in its tint, outlined so a pale one reads on the cream card (a star while it is unknown).
         /// </summary>
         private static void Item(IPainter p, Box box, CosmeticItem? item)
         {
@@ -179,7 +179,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             string shape = item != null ? ShapeLibrary.CosmeticId(item.Shape) : "ui.star";
-            p.Shape(ShapeLibrary.Has(shape) ? shape : "ui.star", box, item != null ? Visuals.Tint(item) : C.MedalGold);
+            ProfileGamePainter.OutlinedShape(p, ShapeLibrary.Has(shape) ? shape : "ui.star", box, item != null ? Visuals.Tint(item) : C.MedalGold);
         }
 
         /// <summary>The popup's explainer (its (i)): the bar, then the next milestone's card under it.</summary>

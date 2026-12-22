@@ -8,12 +8,11 @@ namespace Bloomlings.Client.UI.Design
     /// bottom to the chest at the top as a road, about four a screen, scrolling, no points on them. Since his word of 2026-12-21
     /// ("bring the popups a progress bar with rewards opens to this format: the cream popup, and the cards the same as in the pass, in
     /// texture and structure") it is Bloom Rewards' cream card, laid out by <see cref="BloomRewardsLook.Layout"/> without its bar:
-    /// the game's title on the wooden sign, the red round close, the time left on the cream pill, and a well with the pass' rows, in
-    /// the game's own colours (<see cref="RewardTheme"/>): a stage's card with its reward big in the middle and the amount right under
-    /// it, only the check in a claimed one's middle, the padlock over a later one's corner, the current
-    /// stage's and the chest's gold with the shimmer and the rising motes; the gold divider with the padlock disc over the last claimed
-    /// stage and the stages past it dimmed. On opening the gold climbs the track to the divider, each claimed node popping as it
-    /// passes, the view following it (<see cref="Following"/>) until the player drags.
+    /// the game's title on the wooden sign, the red round close, the time left on the cream pill, and a well with the pass' rows: a
+    /// stage's card with its reward big in the middle and the amount right under it, the padlock over a later one's corner. Since his
+    /// word of 2026-12-22 the pass alone has gold cards, sparkles and the divider: here every card is cream on a neutral sand well, a
+    /// claimed one light green with only the check in its middle. On opening the lime fill climbs the track to the current stage, each
+    /// claimed node popping as it passes, the view following it (<see cref="Following"/>) until the player drags.
     /// </summary>
     public static class MiniGameStagesLook
     {
@@ -37,9 +36,6 @@ namespace Bloomlings.Client.UI.Design
         public static BloomRowState State(int stage, int reached) =>
             stage < reached ? BloomRowState.Claimed : stage == reached ? BloomRowState.Current : BloomRowState.Later;
 
-        /// <summary>Whether a stage's card is gold: the one being played and the chest's (the last).</summary>
-        public static bool Gold(int stage, int reached, int count) => stage == reached || stage == count - 1;
-
         /// <summary>
         /// The scroll that brings stage <paramref name="stage"/>'s card to the view's middle (as near as the list's ends allow),
         /// from regions laid out unscrolled.
@@ -57,7 +53,7 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The view's scroll <paramref name="since"/> seconds after opening while the player has not dragged it: following the
-        /// gold from the bottom up to <see cref="Focus"/> on the current stage (the chest once every stage is done).
+        /// fill from the bottom up to <see cref="Focus"/> on the current stage (the chest once every stage is done).
         /// </summary>
         public static float Following(BloomRewardsRegions unscrolled, int reached, float since) =>
             Focus(unscrolled, reached) * BloomRewardsLook.ClimbShare(since);
