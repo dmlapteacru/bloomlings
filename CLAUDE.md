@@ -76,7 +76,15 @@ Water/Dew, Wood/Acorn). The launch has 2500 sequential levels, with later expans
   any difference; never edit a fixture by hand. The game's round content is `content/game/rounds/` (`levels`,
   `pictures`, `proofs`, `conformance`, `published` for the clients, `transfers.jsonl`). The playtest and Unity play
   round levels only (`RoundPlay`, `RoundAnimator`, `RoundBoardLayout`, `LinkTube` in the kit; Daily off, "new levels
-  soon" after the last level). Cubes have no variant icon and no symbol: hue alone tells the materials apart (the
+  soon" after the last level). After a change of `palette.cjs` or another engine file all six waves are exported again (`--repack` for an
+  unchanged one) and imported as one set (one folder with every wave's `levels`, `pictures`, `proofs`, `conformance` and an `export.json` of
+  `[1, 250]`); `rounds validate` and `rounds publish` then take 20–40 minutes each. Since the owner's word of 2026-12-22 ("the cleaner ones for every
+  round", "the tones not too close to each other, or it is hard to play"; content v15) 103 of L1–L250 stand on redrawn, cleaner pictures, each number
+  with its class, recipe and slot, and the 24 colours are at least ΔE2000 20 apart (were 14; `tools/rounds/engine/palette.cjs`, `RoundMaterial.cs`);
+  the redraws, the colour tools and the rebuild scripts are `content/rounds/redraw-2026-12-21/` (its README). Event pictures keep their own colours,
+  20 apart too (`content/events/<event>/palette-clean.json`): tones are told apart by lightness, never by more saturation (`soft.py`). L1–L20 boards
+  carry no accents. The event series climb in waves by size, never a tiny level beside a huge one: steps up to about ×1.5, now and then back to a smaller
+  one, the large scenes 1369–2704 cells (`tools/rounds/events.mjs` `sizeWaves`, `content/events/README.md`). Cubes have no variant icon and no symbol: hue alone tells the materials apart (the
   owner removed Settings' symbols mode for colour-blind players on 2026-12-19, «Символы из настроек тоже убираем и их
   функционал»; constitution 2.0.0; an older save's `settings.symbols` is read and ignored). A hidden cell (spec 006 FR-066, `board.hiddenCells`) is the
   neutral «?» cube (`UiRaster.HiddenBoardCube`) until its `cellReveal` event, which the rules emit the moment it becomes
@@ -725,18 +733,22 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   levels are to pay more later, the test button adds ten). A tap on a thing aims at a view-plane point (nobody pulls the band, the owner, 2026-12-14): Twig
   winds up (`SlingshotWindUp`; the owner's frames `Decor/twig-sling.NN.png` with `twig-sling.json`, `TwigSlingAnimation`;
   since 2026-12-16 the owner's video of Twig from behind shooting it, 74 frames (the video's 73 but its still frames 1–6,
-  and 7 interpolated back to rest) played at 36 a second since the owner's word of 2026-12-17 ("the shots clearly must be
-  faster"), the canvas at half size, the release at frame 40 (1.1 s after the tap), `tools/slingshot-skins/
-  prepare_twig_frames.py`; the frames due and ahead are asked for without holding the phone's frame (`ITransientPictures`:
+  and 7 interpolated back to rest), since 2026-12-22 played at 60 a second from frame 6 with the held draw left out, the canvas at half
+  size, the release at frame 40 (0.32 s after the tap), `tools/slingshot-skins/prepare_twig_frames.py`; the frames due and ahead are asked for without holding the phone's frame (`ITransientPictures`:
   the phone's painter keeps its last complete frame, shows its loading ring and stops the page's clock while a picture is
   missing), a frame not decoded yet leaving the last one on the page (`SlingshotPhysicsSession.TwigShown`); the
   still of 2026-12-15 (`TwigSlingAnimation.Still`, `prepare_twig.py`) is pulled back a little over `WindUpSeconds`; without
-  either his stock frame and a drawn band), taps do nothing meanwhile, and at the release the
+  either his stock frame and a drawn band). Since the owner's word of 2026-12-22 ("about a second, and the second one can be shot", not waiting
+  until everything has fallen) the shots go over each other (`SlingshotPhysicsShots.cs`, the kit's `SlingshotPhysicsTaps`): Twig is ready 0.9 s
+  after a tap (`SlingshotPhysicsLook.ReloadSeconds`) whatever still falls, a tap before that waits, one at the most, the latest
+  (`SlingshotWindUp.Next`); a tap on a moving thing follows it and strikes it where it has got to, else what is left at the point, and with nothing
+  there no acorn is spent (`Renew`); the combo counts on over quick shots (`ComboKeep` 1.4 s); a hurry costs a casual player about 7 % more
+  acorns, a shot with the tables to itself is unchanged. At the release the
   acorn leaves the pouch, strikes half a second after the tap and is a heavy body of the world (`SlingshotPhysicsAcorn.cs`): the engine
   decides the shot, no added pushes; it strikes the tapped thing first, goes on with what it has left into the next row and springs
   back; a pop bursts in place, no blast; hard knocks between things break glass and crack clay; hollow things weigh as shells, round ones have a
-  rolling resistance (`PhysicsRolling`), friction and bounce go by pair; a shot ends once nothing has left its place for half a second, its
-  slow end played up to three times as fast (`Hurry`, the page's clock, never the steps). What leaves the tables, off any edge, is off
+  rolling resistance (`PhysicsRolling`), friction and bounce go by pair; a run of shots ends once everything stands still with
+  no acorn in the air or on a table (nothing waits for it). What leaves the tables, off any edge, is off
   at once for the rules (`Off`) and falls on into a world of the ground's own (`SlingshotPhysicsGround.cs`, `Fallen`, `SpentAcorns`):
   it lands on the earth behind, under or before the table in view, breaks or lies there and fades; pieces fall and lie too. The page (the kit's `SlingshotPhysicsLook`) has its own header
   (the owner's blue info button at the top left opening its explainer, below, since 2026-12-15; the How to play card,
@@ -780,7 +792,8 @@ Requires the .NET 10 SDK (pinned by `core/global.json`; outputs go to `core/arti
   `SlingshotPhysicsBot` and the balance tool `tools/slingshot-physics`; `SlingshotPhysicsGameTests`,
   `SlingshotPhysicsVolumeTests`, `SlingshotPhysicsFormTests`, `SlingshotFormsYardTests`, `SlingshotPhysicsLookTests`, `SlingshotPhysicsSkinTests`, `SlingshotScenePicturesTests`,
   `SlingshotPhysicsCheckpointsTests`; preview frames 367–377 (373 the volumes sheet, 376 the jars' pictures, 377 the How
-  to play card), `--twig-motion` writing two shots' video frames and `--slingshot-motion` two shots at each of the six tables.
+  to play card), `--twig-motion` writing two shots' video frames and `--slingshot-motion` two shots at each of the six tables (`--slingshot-motion quick` a
+  player in a hurry at three of them).
 - Sprig's Garden, the second weekly mini-game (the owner's mockup and pictures of 2026-12-15: "the logic as in Battleship: the
   player opens the beds, and under them are shapes, gems; for now as in Tetris; collect shovels and dig by tapping a bed";
   plan §4.9): Home's garden bubble under the slingshot's (`ui.home.bubble.garden`, the owner's `Decor/bubble-garden.png`) opens
