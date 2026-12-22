@@ -24,9 +24,20 @@ every round, the tones of one picture never too close, each round keeping its di
   colour each accent of a banked level is shown in.
 - `seam.py`: takes single rows and columns out of a picture past its level's size (L8, L49, L238).
 - `main_final.py` → `main_rows.json` → `apply_main.py`: the main redraws, at most nine colours each; `was.json` is what each level was
-  (class, recipe, slot, share). L43, L50 and L60 keep their pictures: their hand-built bridges stand on a strip the redraws have not.
+  (class, recipe, slot, share). L43, L50 and L60 kept their pictures then (`ten/` below).
 - `swap.mjs`: two levels of a wave change pictures where the redrawn one cannot carry the level's mechanic (no island for the channel, no depth for a Super Hard, a family too near).
 - `picks.mjs`, `median.mjs`, `hand.mjs`: the picks for `levels.mjs place`, the waves' median and greedy quota, the hand positions' Super Hards.
 - `build_events.mjs`, `build_main.mjs`: the levels built again, a process a picture, resumable. `view.py`: the sheets.
 
 Python 3 with numpy, Pillow and scipy; `raster.mjs` needs Playwright.
+
+**Ten more pictures (`ten/`, the owner, 2026-12-22: «Сделай все десять», then «Да, ставь все семь»)**
+
+- L43, L50, L60: the redraws the owner approved on the page, with a neutral line round the subject and two approaches for the bridges;
+  L23, L126, L139, L154, L179, L237, L250: new pictures of the same subjects. Class, recipe and slot as they were (`ten/was.json`).
+- `art.py` (the painter), `seven.py` → `six.json`, `four.py` → `four.json` (the four bridge pictures; `approved()` takes the approved redraw),
+  `look.py`, `sheet.py` (the owner's sheet now / new), `apply.py` (into a trial `ROUNDS_DIR`, or `--repo`).
+- `bridge.mjs`: bridge levels by local search: pods change places while the random games, the bridges' offers, the forced share and the opening
+  come nearer to the class; then the exact checks, `../experiments/contour-bridges-51/full.mjs` and `levels.mjs adopt`. What the pictures taught:
+  the subject may not touch the picture's edge (the walkway beside it is cut off), and for a deciding bridge (`single`) the two bridges land on
+  colours of different parts, not on one outline that joins them.

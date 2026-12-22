@@ -53,10 +53,10 @@ def dino():            # L43: the approved dinosaur in the lake; its bridges fro
                 if g[y][x]=='M' and (x>(27 if y==16 else 28) or x<(1 if y==14 else 3)): g[y][x]='E'
         for y in range(23,29):
             for x in range(37): g[y][x]={'N':'B'}.get(g[y][x],g[y][x])
-        for x in range(12,18): g[23][x]='W'
+        for x in (4,5): g[20][x]='W'
         return g
     p=approved(43,{},(2,1,0,0),e);low={(x,y) for y in range(22,p.H) for x in range(p.W)};far=subject(p,'SBWEOY')-low
-    return close(p,far,[('left',16),('bottom',16)])
+    return close(p,far,[('left',16),('left',20)])
 def rose():            # L50: the approved rose window; its bridges up the ivy and the ladder
     def e(g):
         g+=[['Z']*34 for _ in range(3)]
@@ -82,9 +82,11 @@ def snail():           # L60: the approved snail with its house; its bridges fro
         for x in range(p.W):
             if (x,y) in far: continue
             if 29<=y<=32 and abs(x-19)<=2+(y-29)*1.3: g[y][x]='X'
-            if x>=36 and ((x-39.4)/2.6)**2+((y-22.6)/3)**2<=1: g[y][x]='R'
-            elif x>=37 and 18<=y<=20 and (x+y)%4: g[y][x]='G'
-    return close(p,far,[('bottom',19),('right',22)])
+            if x>=36 and ((x-39.6)/2.6)**2+((y-20.4)/4.4)**2<=1: g[y][x]='R'
+            elif x>=38 and 14<=y<=16 and (x+y)%4: g[y][x]='G'
+    for x in (18,19,20): g[27][x]='W'          # no dark line at the two landings: the belly's and the shell's own colours meet the bridge
+    for y in (17,18,19): x=max(x for x in range(p.W) if (x,y) in far);g[y][x]='A'
+    return close(p,far,[('bottom',19),('right',18)])
 if __name__=='__main__':
     o={}
     for k,f in {'23':fountain,'43':dino,'50':rose,'60':snail}.items():

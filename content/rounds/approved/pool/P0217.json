@@ -2,7 +2,7 @@
  "code": "P0217",
  "state": "used",
  "usedBy": "L0154",
- "version": 1,
+ "version": 2,
  "title": "Пиноккио",
  "theme": "Сказочные герои",
  "family": "Игрушки и настольные игры",
@@ -15,78 +15,95 @@
   "25–60",
   "61+"
  ],
- "w": 30,
- "h": 30,
- "N": 900,
- "colours": 7,
+ "w": 38,
+ "h": 37,
+ "N": 895,
+ "colours": 9,
  "volumes": {
-  "S": {
-   "cells": 524,
-   "name": "Небо",
-   "hex": "#ACF0FF"
-  },
-  "O": {
-   "cells": 112,
-   "name": "Тыква",
-   "hex": "#FC7F00"
-  },
-  "A": {
-   "cells": 111,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
-  "R": {
-   "cells": 57,
-   "name": "Ягода",
-   "hex": "#D1283C"
-  },
-  "N": {
-   "cells": 51,
-   "name": "Глубина",
-   "hex": "#085FA9"
-  },
   "E": {
-   "cells": 27,
+   "cells": 304,
    "name": "Кора",
    "hex": "#5E3019"
   },
+  "Z": {
+   "cells": 190,
+   "name": "Песок",
+   "hex": "#DCB49B"
+  },
+  "R": {
+   "cells": 89,
+   "name": "Ягода",
+   "hex": "#D1283C"
+  },
   "Y": {
-   "cells": 18,
+   "cells": 77,
    "name": "Солнце",
    "hex": "#EDBC29"
+  },
+  "O": {
+   "cells": 69,
+   "name": "Тыква",
+   "hex": "#FC7F00"
+  },
+  "B": {
+   "cells": 64,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "W": {
+   "cells": 48,
+   "name": "Снег",
+   "hex": "#F9F8FF"
+  },
+  "A": {
+   "cells": 46,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "P": {
+   "cells": 8,
+   "name": "Лепесток",
+   "hex": "#F96B91"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "SSSSRSSSSSRRSSSSSSSSSSSSSSSSSS",
-  "SSSRRRRRRRRRRRRRSSSSSSSSSSSSSS",
-  "SSSRRRRRRRRRRRRRRSSSSSSSSSSSSS",
-  "SSSSRSRRRRRRRRRRRSSSSSSSSSSSSS",
-  "SSSSSSSRRRRRRRRRRRSSSSSSSSSSSS",
-  "SSSSSSSSSAAAAAAAASSSSSSSSSSSSS",
-  "SSSSSSSSSAAAAAEEASSSSSSSSSSSSS",
-  "SSSSSSSSAAAAAAEEAAAAAAAAAAASSS",
-  "SSSSSSSSSAARRAAAAAAAAAAAAAASSS",
-  "SSSSSSSSSAARRAAAASSSSSSSSSSSSS",
-  "SSSSSSSSSSAAAEEESSSSSSSSSSSSSS",
-  "SSSSSSSSSSSAAAASSSSSSSSSSSSSSS",
-  "SSSSSSSAAYNAAANNYAASSSSSSSSSSS",
-  "SSSSSSSAAYNNYYNNYAASSSSSSSSSSS",
-  "SSSSSSSAAYNNYYNNYAASSSSSSSSSSS",
-  "SSSSSSSAAYNNYYNNYAASSSSSSSSSSS",
-  "SSSSSSSAAYNNYYNNYAASSSSSSSSSSS",
-  "SSSSSSSAANNNNNNNNAASSSSSSSSSSS",
-  "SSSSSSSAANNNNNNNNAASSSSSSSSSSS",
-  "SSSSSSSAANNNNNNNNAASSSSSSSSSSS",
-  "SSSSSSSAANNNNNNNNAASSSSSSSSSSS",
-  "SSSSSSSAASAASSAASAASSSSSSSSSSS",
-  "SSSSSSSSSSAASSAASSSSSSSSSSSSSS",
-  "SSSSSSSSSSEESSEESSSSSSSSSSSSSS",
-  "SSSSSSSSSEEEEEEEESSSSSSSSSSSSS",
-  "OOOOOOOOOEEEEEEEEOOOOOOOOOOOOO",
-  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-  "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  "................EYOOE...EEEEEE........",
+  "...............EYYOOE..ERRRWRRE.......",
+  ".............EEYYYYOOEERRRWWRE........",
+  "............EYYYYYYOOEERRWWRE.........",
+  "...........EYYYYYYYYOERRWWRRE.........",
+  ".........EEYYYYYYYYYERRWWRRE..........",
+  "....E...EYYYYYYYYYYYERWWREE...........",
+  "...EEE.EYYYYYYYYYYYERWWRE.............",
+  "..EEEEEYYYYYYYYYYYYYEWREEEE...........",
+  ".EOOOOOOOOOOOOOOOOOOOEEOOOOE..........",
+  ".EOOOOOOOOOOOOOOOOOOOOOOOOOE..........",
+  "..EEEEEEEEEEEEEEEEEEEEEEEEE...........",
+  "..EEEEEEEEEZZZZZZZZEEEEEE.............",
+  "...EEEEEEEZZZZZZZZZZZEEEE.............",
+  "...EEEEEEEEEZZZZZEEEZZZEE.............",
+  "...EEEEEEWWWEZZZEWWWEZZZAE............",
+  "...EEEEEWWBBWEZEWWBBWEZZAE............",
+  ".EEZEZZEWWEEWEZEWWEEWEZZZAE...........",
+  "EZEZZZZEWWEEWEZEWWEEWEZZZAE...........",
+  "EZEZZZZZEWBBEZZZEWBBEZZZZAE...........",
+  "ZZEZZZZZZEWEZZZZZEEEEEEEEEEEEEEEEEEEE.",
+  "EZEZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZOOZE",
+  "EZEAZZPPZZZZZZZZZZZZZZZZAAZZZZZZZOOOOE",
+  ".EEEZPPPPZZZZZZZZZZZZZZZAAZZZZZZZOOOOE",
+  "...EAZPPEZZZZZZZZZEAAAAAAAAAAAAAAAOOAE",
+  "....EZZZERWWWWWWWREEEEEEEEEEEEEEEEEEE.",
+  "....EAZZERRRRRRRRREZZZZAE.............",
+  ".....EAAZERRRRRRREZZZAAE..............",
+  ".....EEEAZEEEEEEEZZZAEEE..............",
+  ".....EBBEAAAAZZZAAAAEBBE..............",
+  ".....EBBBEEEEAAAEEEEBBBE..............",
+  ".....EBBBBBBBEEEBBBBBBBE..............",
+  "...EEEBBBBBBBYYYBBBBBBBEEE............",
+  "..ERREBBBBBEEYYYEEBBBBBERRE...........",
+  "..ERREBBBEERREEERREEBBBERRE...........",
+  ".ERRREBEERRRRYYYRRRREEBERRRE..........",
+  ".ERRRRERRRRRRYYYRRRRRRERRRRE.........."
  ]
 }

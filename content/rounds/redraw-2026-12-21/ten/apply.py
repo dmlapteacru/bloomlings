@@ -19,5 +19,5 @@ for n in map(int,[x for x in A if x!='--repo']):
     if p['rows']==rows: continue
     if p.get('redrawn')!='2026-12-23': p['version']+=1
     p.update(rows=rows,w=len(rows[0]),h=len(rows),redrawn='2026-12-23',N=sum(v.values()),colours=len(v),volumes=dict(v));m.update({k:p[k] for k in('version','w','h','N','colours','redrawn')})
-    p.pop('usedBy',None);m.pop('usedBy',None);w(f,p);w(f'{R}/bank/{i}.json',dict(picture=i,candidates=[],rejected=[]));print(n,i,'v',p['version'],p['N'],p['colours'])
+    p.pop('usedBy',None);m.pop('usedBy',None);w(f,p);os.path.exists(f'{R}/bank/{i}.json') and w(f'{R}/bank/{i}.json',dict(picture=i,candidates=[],rejected=[]));print(n,i,'v',p['version'],p['N'],p['colours'])
 w(R+'/pictures/manifest.json',M);w(wf,was)

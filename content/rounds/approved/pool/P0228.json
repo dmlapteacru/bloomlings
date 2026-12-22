@@ -2,7 +2,7 @@
  "code": "P0228",
  "state": "used",
  "usedBy": "L0179",
- "version": 1,
+ "version": 2,
  "title": "Картошка-культурист с гантелей",
  "theme": "Смешные и абсурдные герои",
  "family": "Овощи и урожай",
@@ -11,86 +11,101 @@
  "source": "оригинальный",
  "locked": null,
  "stages": [
-  "10–24",
   "25–60",
   "61+"
  ],
- "w": 34,
- "h": 29,
- "N": 986,
- "colours": 8,
+ "w": 40,
+ "h": 40,
+ "N": 1129,
+ "colours": 9,
  "volumes": {
-  "S": {
-   "cells": 386,
-   "name": "Небо",
-   "hex": "#ACF0FF"
-  },
-  "A": {
-   "cells": 232,
-   "name": "Янтарь",
-   "hex": "#A15B0F"
-  },
   "E": {
-   "cells": 141,
+   "cells": 394,
    "name": "Кора",
    "hex": "#5E3019"
   },
-  "V": {
-   "cells": 78,
-   "name": "Слива",
-   "hex": "#6C489B"
+  "Y": {
+   "cells": 281,
+   "name": "Солнце",
+   "hex": "#EDBC29"
   },
-  "D": {
-   "cells": 47,
-   "name": "Земля",
-   "hex": "#394D47"
+  "X": {
+   "cells": 122,
+   "name": "Туман",
+   "hex": "#8D8D93"
+  },
+  "R": {
+   "cells": 105,
+   "name": "Ягода",
+   "hex": "#D1283C"
   },
   "N": {
-   "cells": 41,
+   "cells": 64,
    "name": "Глубина",
    "hex": "#085FA9"
   },
-  "C": {
-   "cells": 36,
-   "name": "Жемчуг",
-   "hex": "#FFF5C7"
+  "W": {
+   "cells": 55,
+   "name": "Снег",
+   "hex": "#F9F8FF"
   },
-  "R": {
-   "cells": 25,
-   "name": "Ягода",
-   "hex": "#D1283C"
+  "A": {
+   "cells": 46,
+   "name": "Янтарь",
+   "hex": "#A15B0F"
+  },
+  "B": {
+   "cells": 34,
+   "name": "Вода",
+   "hex": "#00AAD2"
+  },
+  "G": {
+   "cells": 28,
+   "name": "Лист",
+   "hex": "#5AB64C"
   }
  },
  "approvedAt": "2026-11-01",
  "rows": [
-  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
-  "NNNSSSSSSSSSSNNNSSSSSSSSSSSSSSSSSS",
-  "NNNSSSSSSSSSSNNNSSSSSSSSSSSSSSSSSS",
-  "NNNSSSSSSSSSSNNNSSSSSSSSSSSSSSSSSS",
-  "NNNSSSAASSSSSNNNSSSSSSSSSSSSSSSSSS",
-  "NNNDDDAADDDDDNNNSSSSSSSSSSSSSSSSSS",
-  "NNNDDDAAADDDDNNNSEEEEESSSSSSSSSSSS",
-  "NNNSEAAAAESSSNNEEAAAAAEESSSSSSSSSS",
-  "SSSSEAAAAESSSSEERRRRRRREESSSEEEESS",
-  "SSSSEAAAAESSSEEERRRRRRRRESSEAAAAES",
-  "SSSSEAAAAESSSERRRRRRRRRRAESEAAAAES",
-  "SSSSEAAAAESSAAAAAAAAAAAAAEEEAAAAES",
-  "SSSSEAAAAESSAACCCCAACCCCAAEEAAAAES",
-  "SSSSEAAAAESEAACCCCAACCCCAAEEAAAAES",
-  "SSSSEAAAAESEAACCDDAADDCCAAEAAAAAES",
-  "SSSSEAAAAESEAACCDDAADDCCAAEAAAAAES",
-  "SSSSEAAAAAEEAAAAAAAAAAAAAAEAAAAAES",
-  "SSSSEAAAAAAEAAAAAAAAAAAAAAEAAAAAES",
-  "SSSSSAAAAAAEAAADDDDDDDDDAAEAAAAAES",
-  "SSSSSSSSAAAEAAADCCCDCCCDAAAAAAAAES",
-  "SSSSSSSSSSAAEEEDCCCDCCCDAAAAAAAAES",
-  "SSSSSSSSSSEEEEEDDDDDDDDDEAAAAAASSS",
-  "SSSSSSSSSSSSEEAAAAAAAAEEEAEEEEESSS",
-  "SSSSSSSSSSSSSEEAAAAAAAEEEESSSSSSSS",
-  "SSSSSSSSSSSSSSEEAAAAAEEESSSSSSSSSS",
-  "SSSSSSSSSSSSSSEEEEEEEEEESSSSSSSSSS",
-  "VVVVVVVVVVVVVEEEEEEEEEEEEVVVVVVVVV",
-  "VVVVVVVVVVVVVEEEEEEEEEEEEVVVVVVVVV",
-  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  "....EEE..........................EEE....",
+  "...EBBBE........................EBBBE...",
+  ".EEEBBBE........................EBBBEEE.",
+  "ENNEBBBEEEE..................EEEEBBENNNE",
+  "ENNEBBEYYYYEEEEEEEEEEEEEEEEEEYYYYEBENNNE",
+  "ENNEBEYYYYYYEXXXXXXXXXXXXXXEYYYYYYEENNNE",
+  "ENNEBEYYYYYYEXXXXXXXXXXXXXXEYYYYYYEENNNE",
+  "ENNEBBEYYYYEEEEEEEEEEEEEEEEEEYYYYEBENNNE",
+  "ENNEBBEEYYEE...EGGGEEGGGGGE.EEYYEEBENNNE",
+  ".EEEBBEYEEAE..EGGGGGGGGGGGE.EAEEAEBBEEE.",
+  "...EBEYYYAE...EGGGGGGEGGGE...EYYYAEBE...",
+  "....EEYYYAE....EEEEEEEEEE....EYYYAEE....",
+  ".....EYYYAE.....EEYYYYYEE....EAYYAE.....",
+  "....EYYYAE.....EYYYYYYYYYAA...EYYYAE....",
+  "....EYYYAE....EYWWWYYYYYYAA...EYYYAE....",
+  "....EYYYAE...EYYYYYYYYYYYYYE..EYYYAE....",
+  "...EYYYYAE..EEEEEEYYYYYEEEEE..EYYYYAE...",
+  "...EYYYYAE..EEEEEEYYYYYEEEEYE.EYYYYAE...",
+  "..EYYYYYAE.EYEWWWWEYYYEWWWEYE.EYYYYYAE..",
+  "..EYYYYYYAEEEWWWWWWEYEWWWWWEYEYYYYYYAE..",
+  "..EYYYYYYYAEEWWWWEEEYEWWWEEEYEYYYYYYAE..",
+  "..EAAYYYYYEYEWWWWEEEYEWWWEEEYEYYYYYAAE..",
+  "...EEAYYYEYYEWWWWEEEYEWWWEEEYYEYYYAEE...",
+  ".....EAYYEYYYEWWWWEYYYEWWWEYYYEYYAE.....",
+  "......EAEYYYYAAEEEEEEEEEEEYYYYYEAE......",
+  ".......EEYYYYAAYERRRRRRREYAAYYYEE.......",
+  "........EYYYYYYYEERRRRREEYYYYYYE........",
+  "........EYYRRRRYYERRRRREYRRRRRYE........",
+  "........EYRRRRRRYEEEEEEERRRRRRYE........",
+  "........EYRRRRRRRRRRRRRRRRRRRRYE........",
+  ".........ERRRRRRRRRWWWRRRRRRRYE.........",
+  ".........EYRRRRRRRRWWWRRRRRRREE.........",
+  "..........EYRRRRRRRRRRRRRRRREE..........",
+  "...........EEEEEEEEEEEEEEEEEE...........",
+  "...........ENEEYYYYYYYYYYEENE...........",
+  "..........ENNNNEEEYYYYEEENNNNE..........",
+  "EEEEEEEEEEENNNNNNNEEEENNNNNNNEEEEEEEEEEE",
+  "XXXXXXXXXXXEENNNNNEXXENNNNNEEXXXXXXXXXXX",
+  "XXXXXXXXXXXXXEEEEEXXXXEEEEEXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
  ]
 }
