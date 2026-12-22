@@ -26,6 +26,13 @@ namespace Bloomlings.Client.UI.Design
             for (int step = 0; step < 12; step++)
             {
                 int f = step % 6, pass = step / 6;
+                if (step == 6 && sunk > 0f)
+                {
+                    // The frames are a part of their own: what stands in a panel comes between.
+                    End();
+                    Begin();
+                }
+
                 _paint = faces[f];
                 int a = f / 2, b = (a + 1) % 3, c = (a + 2) % 3;
                 float sign = (f & 1) == 0 ? -1f : 1f, ha = Half(a), hb = Half(b), hc = Half(c);

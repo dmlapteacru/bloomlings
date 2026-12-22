@@ -609,7 +609,7 @@ namespace Bloomlings.Playtest.Design
             for (int k = 0; k < 2; k++)
             {
                 m.Push().Turn(0f, 1f, 0f, k * Pi);
-                Mark(m, 3, 0.33f, 0.018f, Rgba.White, VolumeFamily.Wood, _ => 0.302f);
+                Mark(m, 3, 0.31f, 0.018f, Rgba.White, VolumeFamily.Wood, _ => 0.302f);
                 m.Pop();
                 m.Push().Turn(1f, 0f, 0f, k == 0 ? Pi / 2f : -Pi / 2f).At(0f, 0f, -H + In);
                 Mark(m, 3, 0.36f, 0.018f, Rgba.White);
@@ -723,7 +723,7 @@ namespace Bloomlings.Playtest.Design
             const float Half = 1.5f * U, Thick = 0.115f;
             const int Rows = 4;
             float slope = MathF.Sqrt((Half * Half) + (U * U)), ax = Half / slope, ay = U / slope;
-            VolumePaint tile = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile), tileEnd = new VolumePaint(VolumeFamily.Clay, c.Tile.Mix(Rgba.White, 0.1f));
+            VolumePaint tile = VolumePaint.Of(VolumeFamily.Clay, TileFace).With(c.Tile), tileEnd = new VolumePaint(VolumeFamily.Clay, c.Tile.Mix(Rgba.White, 0.3f));
 
             // The wall under the tiles, its flower on both faces.
             float inX = Half - (Thick * slope / U), inY = H - (Thick * slope / Half);
@@ -731,7 +731,7 @@ namespace Bloomlings.Playtest.Design
             for (int k = 0; k < 2; k++)
             {
                 m.Push().Turn(0f, 1f, 0f, k * Pi).At(0f, -0.1f, -H + 0.045f);
-                Mark(m, 0, 0.31f, 0.022f, c.Block, VolumeFamily.Wood);
+                Mark(m, 0, 0.31f, 0.022f, c.Cap, VolumeFamily.Wood);
                 m.Pop();
             }
 

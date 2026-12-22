@@ -218,6 +218,10 @@ struck; `--slingshot-pack <out.png>` two packed tables of them, large, at the ga
 `-page2.png`);
 `--slingshot-breaks <out.png> [Kind:look[:shut],..]` how things break, eight moments each, at twice the game's size and at it
 (`-game.png`; with no kinds named the crates, the keg, the birdhouse, the plank and the brick);
+`--slingshot-tables <dir> draft` the building set's eight draft tables (`PhysicsSetTables`), two of them on two tables;
+`--slingshot-film draft-3 …`, `--slingshot-time [frames] draft` and `--slingshot-ahead draft` take them too;
+`--slingshot-textures <out.png> [folder] [512]` the set's block, beam and jar painted by the game, in one flat picture, and in the
+picture's materials with a raised emblem, and what each costs (`tools/slingshot-skins/set-templates/README.md`);
 `--slingshot-table <out.png>` every look of the laid table's things (`SlingshotFormsTable`), three trial tables packed with
 them (`-1.png` to `-3.png`), what each breaks into at seven moments (`-breaks.png`), and each look against its colliders
 (exit code 1 when one stands out of them or falls short) and how many touching pieces of a kind look the same; `--slingshot-check` takes a design too (`Pot:2`, hit `Pot:2:1`);
