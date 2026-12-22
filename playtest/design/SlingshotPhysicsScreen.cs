@@ -1033,7 +1033,10 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
-        /// <summary>A cream flash and a white ring where the acorn struck (the view-plane point it was aimed at, on the struck surface); none for a miss.</summary>
+        /// <summary>
+        /// A breath of cream (the acorn stays plain to see through it) and a white ring where the acorn struck (the view-plane point it
+        /// was aimed at, on the struck surface); none for a miss.
+        /// </summary>
         private static void Pop(IPainter p, SlingshotRegions r, SlingshotPhysicsGame game)
         {
             if (game.Strike is not { Struck: true } strike || game.StruckId < 0)
@@ -1051,7 +1054,7 @@ namespace Bloomlings.Playtest.Design
             float acorn = SlingshotScreen.AcornSize(r);
             float t = after / SlingshotPhysicsLook.PopSeconds;
             p.Mark("ui.minigame.acorn_pop");
-            SlingshotPhysicsArt.SoftBlob(p, x, y, acorn * (0.7f + (0.9f * t)), acorn * (0.7f + (0.9f * t)), C.CreamTop, 0.6f * (1f - t));
+            SlingshotPhysicsArt.SoftBlob(p, x, y, acorn * (0.7f + (0.9f * t)), acorn * (0.7f + (0.9f * t)), C.CreamTop, 0.25f * (1f - t));
             p.StrokeCircle(x, y, acorn * (0.6f + (1.1f * t)), Math.Max(1.5f, acorn * 0.12f * (1f - t)), Rgba.White.WithAlpha(0.85f * (1f - t)));
         }
 

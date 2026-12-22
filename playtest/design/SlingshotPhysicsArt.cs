@@ -308,7 +308,7 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// Where the acorn touched a thing (<see cref="PhysicsTouch"/>), at the page point (<paramref name="x"/>,
-        /// <paramref name="y"/>): a breath of dust the harder the knock the bigger, and off stone and tin a few bright sparks
+        /// <paramref name="y"/>): a breath of dust just under it (the acorn itself stays plain to see), the harder the knock the bigger, and off stone and tin a few bright sparks
         /// (<see cref="SlingshotPhysicsDebris.FillGlint"/>). What pops shows its own pieces instead.
         /// </summary>
         public static void Touch(IPainter p, PhysicsItemKind? kind, float x, float y, float strength, float since, float cell, int seed)
@@ -320,7 +320,7 @@ namespace Bloomlings.Playtest.Design
             }
 
             float s = Math.Min(1f, strength / 14f);
-            Puff(p, x, y, 0.55f * s, since, cell);
+            Puff(p, x, y + (cell * 0.12f), 0.3f * s, since, cell);
             if (material is not (PhysicsMaterial.Moss or PhysicsMaterial.Stone or PhysicsMaterial.Tin) || since > SlingshotPhysicsDebris.GlintSeconds)
             {
                 return;

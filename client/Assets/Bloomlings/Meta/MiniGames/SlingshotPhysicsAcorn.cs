@@ -192,6 +192,12 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// <summary>Slower than this toward a thing, the engine's own contacts carry on (cells a second); from this fast a touch is seen on the page.</summary>
         private const float AcornFast = 1.2f, TouchFrom = 2f, LandFrom = 1.5f;
 
+        /// <summary>
+        /// The farthest before what it strikes the acorn's flight may end (cells along the viewer's line; seen through a slit far
+        /// in front of it, it pushes in between what stands there).
+        /// </summary>
+        private const float MostLead = 0.75f;
+
         /// <summary>The most things the acorn meets in one step.</summary>
         private const int Meetings = 6;
 
@@ -252,18 +258,23 @@ namespace Bloomlings.Client.Meta.MiniGames
             _acornPops = 0;
             _acornSteps = 0;
             _acornTouched = -1;
+            _met.Clear();
             if (struck != null)
             {
+                // The world has not moved yet when the acorn first goes on: one blow, not two.
+                _met.Add(struck);
                 Meet(struck, _targetPoint, _targetNormal, true);
                 ApplyPending();
             }
         }
 
         /// <summary>
-        /// Where a shot at nothing, through a gap narrower than the acorn or close by a thing's edge, first brushes an item on
-        /// the viewer's line: the acorn's middle there, whence it goes on as a body; null: it touches nothing.
+        /// Where the acorn, its middle on the viewer's line through (<paramref name="u"/>, <paramref name="v"/>), first touches an
+        /// item: its middle there and how far along the line; null: it touches nothing. A shot at nothing (through a gap narrower
+        /// than the acorn, close by a thing's edge) goes on from there as a body, and so does one at something among others, which
+        /// would stick in them at the very point tapped.
         /// </summary>
-        private (float X, float Y, float Z)? Brushed(float u, float v)
+        private (JVector Middle, float Along)? Brushed(float u, float v)
         {
             (float ox, float oy, float oz) = PhysicsView.Unproject(u, v, -RayStart);
             (float dx, float dy, float dz) = PhysicsView.Direction;
@@ -282,8 +293,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 }
             }
 
-            JVector middle = origin + (way * (first - RayPad));
-            return first < float.MaxValue ? (middle.X, middle.Y, middle.Z) : null;
+            return first < float.MaxValue ? (origin + (way * (first - RayPad)), first - RayPad) : null;
         }
 
         /// <summary>Whether the acorn with its middle at <paramref name="at"/> touches a solid (a sweep may give up on one far off, as a cast does).</summary>
@@ -302,7 +312,11 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             RigidBody body = acorn.Body;
-            _met.Clear();
+            if (_acornSteps > 0)
+            {
+                _met.Clear();
+            }
+
             float left = Step;
             for (int i = 0; i < Meetings && left > 0f; i++)
             {
@@ -342,7 +356,8 @@ namespace Bloomlings.Client.Meta.MiniGames
                             continue;
                         }
 
-                        if (JVector.Dot(rel, n) <= 0.05f)
+                        // Its own way into the thing makes a blow; what falls on it or carries it along is a contact as any other.
+                        if (JVector.Dot(rel, n) <= 0.05f || JVector.Dot(v, n) < AcornFast)
                         {
                             continue;
                         }
@@ -370,6 +385,9 @@ namespace Bloomlings.Client.Meta.MiniGames
                 ApplyPending();
             }
         }
+
+        /// <summary>From this share of its speed level into a thing on, the acorn has met it head on.</summary>
+        private const float HeadOn = 0.5f;
 
         /// <summary>The least the hardest stone throws the acorn back (a share of its speed).</summary>
         private const float HardBack = 0.14f;
@@ -457,27 +475,32 @@ namespace Bloomlings.Client.Meta.MiniGames
             JVector arm = JVector.Cross(at - its.Position, push);
             float ease = (1f / its.Mass) + JVector.Dot(arm, JVector.Transform(arm, its.Data.InverseInertiaWorld));
             (float spring, float back) = Rebound(item.Spec.Material);
-            bool alone = Alone(its);
-            if (!alone && !_jolted.Contains(item))
+            bool alone = Alone(its), headOn = -((v.X * normal.X) + (v.Z * normal.Z)) > HeadOn * v.Length();
+            if (!alone && (first || headOn) && !_jolted.Contains(item))
             {
                 _jolted.Add(item);
             }
 
             _joltEnds = _shotSteps + StepsOf(JoltSeconds);
-            float impulse = Math.Min((1f + spring) * speed / ((1f / AcornMass) + ease), (alone ? AloneShove : MostShove) * its.Mass);
+
+            // What was tapped takes the whole blow wherever it was tapped; later on a thing met from above is pressed, not shoved.
+            float share = first ? 1f : (float)Math.Sqrt((normal.X * normal.X) + (normal.Z * normal.Z));
+            float impulse = share * Math.Min((1f + spring) * speed / ((1f / AcornMass) + ease), (alone ? AloneShove : MostShove) * its.Mass);
             its.ApplyImpulse(push * impulse, at, true);
 
-            // The acorn: what the shove cost it, never still into the thing, and back off what is heavier.
-            float along = JVector.Dot(v, push), after = Math.Min(along - (impulse / AcornMass), JVector.Dot(VelocityAt(its, at), push));
-            if (its.Mass > AcornMass)
+            // The acorn: what the shove cost it; met head on, no faster than the thing goes, and back off what is heavier. Over a
+            // thing's top or past its side it goes on with what it has left.
+            float along = JVector.Dot(v, push), after = along - (impulse / AcornMass);
+            if (headOn)
             {
-                after = Math.Min(after, -back * speed);
+                after = Math.Min(after, JVector.Dot(VelocityAt(its, at), push));
+                after = its.Mass > AcornMass ? Math.Min(after, -back * speed) : after;
             }
 
             v += push * (after - along);
             float into = JVector.Dot(v - VelocityAt(its, at), normal);
             v -= into < 0f ? normal * into : JVector.Zero;
-            if (speed > CrackFrom)
+            if (headOn && speed > CrackFrom)
             {
                 v.Y = Math.Max(v.Y, Rise * speed * (back / HardBack));
             }

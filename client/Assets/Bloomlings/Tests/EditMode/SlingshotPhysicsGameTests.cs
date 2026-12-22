@@ -1544,6 +1544,110 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void ACrateOnAFloorOfCrates_IsShovedOverIt()
+        {
+            // Two storeys, two rows deep, under heavy slabs: an upper front crate slides back over the seam between the two under it,
+            // the one behind it before it; the next crate's top edge used to stop it dead.
+            PhysicsPiece[] pack = PhysicsItems.Block(PhysicsItemKind.Crate, Mid, 0f, 4, 2, 2).Concat(PhysicsItems.Shelf(Mid, 0f, 4.2f, 2, PhysicsItemKind.Slab)).ToArray();
+            for (int i = 0; i < 4; i++)
+            {
+                using var game = On(pack);
+                PhysicsItem front = game.Items.Where(c => c.Kind == PhysicsItemKind.Crate && c.Y > 1f && c.Z < 0f).OrderBy(c => c.X).ElementAt(i);
+                float from = front.Z;
+                Shoot(game, On(game, front));
+                Assert.That(!game.Items.Contains(front) || front.Z - from > 0.12f, Is.True, "crate " + i);
+            }
+        }
+
+        [Test]
+        public void TheAcorn_EndsItsFlightClearOfTheOthers()
+        {
+            // Tapped wherever, the acorn never starts inside what stands beside the thing it strikes: it comes down the viewer's line
+            // until it touches something, and is seen at the point tapped.
+            for (int t = 0; t < TrialPacks.Stages.Count; t++)
+            {
+                for (float u = 0.7f; u < PhysicsView.TableWidth; u += 0.53f)
+                {
+                    for (float v = -0.1f; v < 4.2f; v += 0.61f)
+                    {
+                        using var game = new SlingshotPhysicsGame(TrialPacks.Stages, t);
+                        if (game.ItemAt(u, v) == null)
+                        {
+                            continue;
+                        }
+
+                        game.FireAt(u, v);
+                        string at = TrialPacks.Names[t] + " (" + u + ", " + v + ")";
+                        (float x, float y, float z) = game.AcornFrom;
+                        (float seenU, float seenV, float depth) = PhysicsView.Project(x, y, z);
+                        Assert.That(seenU, Is.EqualTo(u).Within(1e-3f), at);
+                        Assert.That(seenV, Is.EqualTo(v).Within(1e-3f), at);
+                        float struck = PhysicsView.Project(game.Strike!.Value.X, game.Strike.Value.Y, game.Strike.Value.Z).Depth;
+                        Assert.That(struck - depth, Is.InRange(0f, 0.76f), at);
+                        if (struck - depth < 0.74f)
+                        {
+                            Assert.That(DeepestIn(game, x, y, z), Is.LessThan(0.02f), at);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>How deep the acorn at a point is in the thing it is deepest in (cells).</summary>
+        private static float DeepestIn(SlingshotPhysicsGame game, float x, float y, float z)
+        {
+            var ball = new Jitter2.Collision.Shapes.SphereShape(SlingshotPhysicsGame.AcornRadius);
+            var at = new Jitter2.LinearMath.JVector(x, y, z);
+            float deepest = 0f;
+            foreach (PhysicsItem item in game.Items)
+            {
+                foreach (Jitter2.Collision.Shapes.RigidBodyShape shape in item.Body.Shapes)
+                {
+                    if (Jitter2.Collision.NarrowPhase.MprEpa(ball, shape, Jitter2.LinearMath.JQuaternion.Identity, item.Body.Orientation, at, item.Body.Position, out _, out _, out _, out float deep))
+                    {
+                        deepest = Math.Max(deepest, deep);
+                    }
+                }
+            }
+
+            return deepest;
+        }
+
+        [Test]
+        public void TheAcorn_IsNeverSpedUp()
+        {
+            // From the strike on the acorn only loses speed, but for what it gains falling: over the crates' tops, among
+            // falling things, or carried on one, nothing throws it. It used to take up the whole speed of what it touched.
+            PhysicsPiece[] pack = PhysicsItems.Block(PhysicsItemKind.Crate, Mid, 0f, 3, 2, 2).ToArray();
+            for (float u = 1.8f; u < 5f; u += 0.3f)
+            {
+                for (float v = 1.7f; v < 2.2f; v += 0.1f)
+                {
+                    using var game = On(pack);
+                    if (game.ItemAt(u, v) == null)
+                    {
+                        continue;
+                    }
+
+                    float energy = float.PositiveInfinity, most = 0f;
+                    Play(game, (u, v), () =>
+                    {
+                        if (game.Acorn is { } a)
+                        {
+                            float now = (0.5f * a.Speed * a.Speed) + (SlingshotPhysicsGame.Gravity * a.Y);
+                            most = Math.Max(most, now - energy);
+                            energy = now;
+                        }
+                    });
+                    Assert.That(most, Is.LessThan(EnergyGain), "over the crates at " + u + ", " + v);
+                }
+            }
+        }
+
+        /// <summary>What a thing falling on the acorn, or carrying it along, may give it in a step (cells squared a second squared; it strikes with 162).</summary>
+        private const float EnergyGain = 8f;
+
+        [Test]
         public void OnThePackedTables_NothingHops_AndTheAcornNeverStays()
         {
             // Seeded shots at the four packed tables until each is empty or twenty are spent: nothing on the table is thrown up by

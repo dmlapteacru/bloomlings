@@ -486,24 +486,28 @@ namespace Bloomlings.Client.Meta.MiniGames
             }
 
             // Nothing moves between shots, so the line finds now what the acorn strikes when it lands.
-            (float X, float Y, float Z) point;
+            (JVector Middle, float Along)? brushed = Brushed(u, v);
             if (Cast(u, v) is { } found)
             {
                 _target = found.Item.Body;
-                point = (found.At.X, found.At.Y, found.At.Z);
+                _targetPoint = found.At;
                 _targetNormal = found.Normal;
+
+                // The acorn comes down the viewer's line until it touches: the thing itself, or what stands close before it.
+                (float dx, float dy, float dz) = PhysicsView.Direction;
+                float lead = brushed is { } b ? Math.Min(found.Along - b.Along, MostLead) : AcornRadius;
+                _acornFrom = _targetPoint - (new JVector(dx, dy, dz) * Math.Max(lead, 0f));
             }
             else
             {
                 _target = null;
                 _targetNormal = JVector.Zero;
-                float depth = (PhysicsView.Back - (v * Sin)) / Cos;
-                point = Brushed(u, v) ?? PhysicsView.Unproject(u, v, Math.Max(0f, depth));
+                (float bx, float by, float bz) = PhysicsView.Unproject(u, v, Math.Max(0f, (PhysicsView.Back - (v * Sin)) / Cos));
+                _targetPoint = brushed is { } b ? b.Middle : new JVector(bx, by, bz);
+                _acornFrom = _targetPoint;
             }
 
-            _targetPoint = new JVector(point.X, point.Y, point.Z);
-            _acornFrom = _targetPoint + (_targetNormal * AcornRadius);
-            Strike = (u, v, point.X, point.Y, point.Z, Time, Time + FlightSeconds, false);
+            Strike = (u, v, _targetPoint.X, _targetPoint.Y, _targetPoint.Z, Time, Time + FlightSeconds, false);
             _striking = true;
             _damage = true;
             Busy = true;
@@ -566,8 +570,8 @@ namespace Bloomlings.Client.Meta.MiniGames
         public (PhysicsItem Item, float X, float Y, float Z)? ItemAt(float u, float v) =>
             Cast(u, v) is { } hit ? (hit.Item, hit.At.X, hit.At.Y, hit.At.Z) : null;
 
-        /// <summary><see cref="ItemAt"/> with the way its surface faces there (out of the item).</summary>
-        private (PhysicsItem Item, JVector At, JVector Normal)? Cast(float u, float v)
+        /// <summary><see cref="ItemAt"/> with the way its surface faces there (out of the item) and how far along the viewer's line it is.</summary>
+        private (PhysicsItem Item, JVector At, JVector Normal, float Along)? Cast(float u, float v)
         {
             if (!float.IsFinite(u) || !float.IsFinite(v))
             {
@@ -598,7 +602,7 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return null;
             }
 
-            return (best, origin + (direction * nearest), normal);
+            return (best, origin + (direction * nearest), normal, nearest);
         }
 
         /// <summary>
@@ -988,6 +992,11 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return false;
             }
 
+            if (ia != null && ib != null && Snags(shapeA, shapeB, normal))
+            {
+                return false;
+            }
+
             if (!_damage || (ia == null && ib == null) || a.Tag == FloorTag || b.Tag == FloorTag)
             {
                 return true;
@@ -1022,6 +1031,25 @@ namespace Bloomlings.Client.Meta.MiniGames
 
             return !broke;
         }
+
+        /// <summary>
+        /// Whether a contact is only a snag: one thing slides over what it stands on and meets, side on, the next thing of the same
+        /// storey under it, whose top is level with its foot but for the hair they sink into each other. Kept, it would stop a
+        /// crate dead on a floor of crates; once the thing is over the next one, that one carries it.
+        /// </summary>
+        private static bool Snags(RigidBodyShape a, RigidBodyShape b, in JVector normal)
+        {
+            if (Math.Abs(normal.Y) > 0.5f)
+            {
+                return false;
+            }
+
+            JBoundingBox one = a.WorldBoundingBox, other = b.WorldBoundingBox;
+            return Math.Min(one.Max.Y, other.Max.Y) - Math.Max(one.Min.Y, other.Min.Y) < SnagDepth;
+        }
+
+        /// <summary>How deep two things' heights overlap (cells) for the one to stand on the other's storey, not beside it.</summary>
+        private const float SnagDepth = 0.03f;
 
         private static JVector VelocityAt(RigidBody body, JVector point) =>
             body.MotionType == MotionType.Dynamic ? body.Velocity + JVector.Cross(body.AngularVelocity, point - body.Position) : JVector.Zero;
