@@ -1611,8 +1611,8 @@ namespace Bloomlings.Client.UI.Design
             }
 
             // The foot: the corner (rf, −h) between the cap's normal (0, −1) and the side's; the top's the same way.
-            Fillet(rf * e0, -h, 0f, -1f, fnr, fny, rho, FootFlat, false);
-            Fillet(rt * e1, h, 0f, 1f, tnr, tny, rho, TopSide, true);
+            Fillet(rf * e0, -h, 0f, -1f, fnr, fny, CornerRho(rho, -fny), FootFlat, false);
+            Fillet(rt * e1, h, 0f, 1f, tnr, tny, CornerRho(rho, tny), TopSide, true);
             _pr[0] = 0f;
             _py[0] = -h;
             _pnr[0] = 0f;
@@ -1754,6 +1754,25 @@ namespace Bloomlings.Client.UI.Design
             nr = 1f / l;
             ny = -slope / l;
         }
+
+        /// <summary>
+        /// The rounded edge's radius at a cap's corner, from the cosine between the cap's normal and the side's: on a corner
+        /// sharper than a right angle (a plate's rim) a round of ρ draws the solid in by ρ·(tan(angle/2) − 1), so there it is
+        /// smaller, and the thing stays as wide as its collider but for <see cref="MostDrawnIn"/>.
+        /// </summary>
+        private static float CornerRho(float rho, float cos)
+        {
+            if (cos >= 0f)
+            {
+                return rho;
+            }
+
+            float past = (float)Math.Sqrt((1f - cos) / Math.Max(1e-4f, 1f + cos)) - 1f;
+            return Math.Min(rho, MostDrawnIn / Math.Max(1e-4f, past));
+        }
+
+        /// <summary>The most a sharp rim's rounding may draw a turned solid in (cells).</summary>
+        private const float MostDrawnIn = 0.012f;
 
         /// <summary>A rounded edge of radius ρ between a cap (normal (0, ±1)) and the side, five rows from the cap's flat to the side (or back).</summary>
         private void Fillet(float r, float y, float n0r, float n0y, float n1r, float n1y, float rho, int row, bool reverse)

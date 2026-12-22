@@ -628,6 +628,47 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
+        public void EveryKindsBody_IsAsBigAsItsColliders()
+        {
+            // The other half of it: a body drawn smaller than it collides leaves gaps between things that touch and lets what
+            // stands on it hang in the air. On every axis each solid's body reaches at least 95% of its collider (a stone's
+            // facets are worn in a little more), or comes within a hair of it (a watering can's rose).
+            const float Hair = 0.015f;
+            var reach = new Dictionary<(PhysicsPartShape, float, float, float), (float X, float Y, float Z)>();
+            VolumeBrush.BodyProbe = (b, x, y, z) =>
+            {
+                var key = (b.Shape, b.Width, b.Height, b.Depth);
+                reach.TryGetValue(key, out (float X, float Y, float Z) far);
+                reach[key] = (Math.Max(far.X, Math.Abs(x)), Math.Max(far.Y, Math.Abs(y)), Math.Max(far.Z, Math.Abs(z)));
+            };
+
+            var small = new List<string>();
+            try
+            {
+                foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
+                {
+                    reach.Clear();
+                    Draw(new[] { VolumeItem.Resting(kind, PhysicsPose.Upright, 4f, 0.1f, 0f, 1.6f) }, caches: false);
+                    foreach (var ((shape, w, h, d), far) in reach)
+                    {
+                        float least = shape == PhysicsPartShape.Ellipsoid && kind != PhysicsItemKind.Apple ? 0.88f : 0.95f;
+                        bool Short(float reached, float size) => reached < least * size / 2f && reached < (size / 2f) - Hair;
+                        if (Short(far.X, w) || Short(far.Y, h) || Short(far.Z, d))
+                        {
+                            small.Add(kind + " " + shape + " " + (2f * far.X / w) + ", " + (2f * far.Y / h) + ", " + (2f * far.Z / d));
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                VolumeBrush.BodyProbe = null;
+            }
+
+            Assert.That(small, Is.Empty);
+        }
+
+        [Test]
         public void ACachedBuild_IsTheBuildItCopies_AtRestAndMovedWithoutTurning()
         {
             VolumeItem[] stage = Sample().ToArray();
