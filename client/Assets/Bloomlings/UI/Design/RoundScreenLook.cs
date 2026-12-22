@@ -272,7 +272,7 @@ namespace Bloomlings.Client.UI.Design
         /// bound (CIEDE2000 10) from every other material's colour, top row or waiting (FR-047's measure): above it, a waiting
         /// water reads as sky and a waiting petal as blush. <see cref="InactiveLighten"/> above this is the owner's choice.
         /// </summary>
-        public const float ReadableInactiveLighten = 0.18f;
+        public const float ReadableInactiveLighten = 0.22f;
 
         /// <summary>The count's type size on a pod cube, as a share of the cube's side.</summary>
         public const float CountShare = 0.42f;
