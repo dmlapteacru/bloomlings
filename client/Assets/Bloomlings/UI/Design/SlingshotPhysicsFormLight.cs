@@ -81,8 +81,9 @@ namespace Bloomlings.Client.UI.Design
         {
             VolumeFamily.Glass => (0.55f, 0.2f, 0.16f),
             VolumeFamily.ClearGlass => (0.5f, 0.7f, 0.16f),
-            VolumeFamily.Porcelain => (0.62f, 0.75f, 0.05f),
-            VolumeFamily.Honey => (0.6f, 0f, 0.08f),
+            // Glaze, paper and drink stay bright and only a little cool: white must read as white on the sunny fair.
+            VolumeFamily.Porcelain => (0.46f, 0.4f, 0.05f),
+            VolumeFamily.Honey => (0.48f, 0f, 0.08f),
             VolumeFamily.Grey => (0.84f, 0.75f, 0.08f),
             VolumeFamily.Stone => (0.68f, 0.3f, 0.08f),
             VolumeFamily.Metal => (0.8f, 0.7f, 0.14f),

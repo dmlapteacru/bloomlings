@@ -33,8 +33,8 @@ namespace Bloomlings.Playtest.Preview
 
         private static readonly Rgba Green = new Rgba(0, 255, 0);
 
-        // The piece asked for: its id (its look), its damage, its name on the files.
-        private static int s_id = 1, s_damage;
+        // The piece asked for: its id (its look; a table's thing has its design instead), its damage, its name on the files.
+        private static int s_id = 1, s_damage, s_design;
         private static string s_name = string.Empty;
 
         public static int Run(IVolumeLook? samples, string folder, string? only)
@@ -46,11 +46,13 @@ namespace Bloomlings.Playtest.Preview
                 // Kind[:look[:damage[:span]]], or Acorn.
                 string[] told = asked.Split(':');
                 PhysicsItemKind kind = told[0] == "Acorn" ? VolumeItem.NoKind : Enum.Parse<PhysicsItemKind>(told[0], true);
-                s_id = told.Length > 1 ? SlingshotLooksReview.IdOf(kind, int.Parse(told[1])) : 1;
+                bool table = SlingshotFormsTable.Draws(kind);
+                s_design = kind == VolumeItem.NoKind ? SlingshotFormsYard.Acorn : table && told.Length > 1 ? int.Parse(told[1]) : 0;
+                s_id = !table && told.Length > 1 ? SlingshotLooksReview.IdOf(kind, int.Parse(told[1])) : 1;
                 s_damage = told.Length > 2 ? int.Parse(told[2]) : 0;
                 float span = told.Length > 3 ? float.Parse(told[3], System.Globalization.CultureInfo.InvariantCulture) : kind != VolumeItem.NoKind && PhysicsVolumes.Spans(kind) ? 1.4f : 0f;
                 s_name = asked.Replace(':', '-');
-                var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.Identity, span, s_damage, id: s_id, design: kind == VolumeItem.NoKind ? SlingshotFormsYard.Acorn : 0);
+                var item = new VolumeItem(kind, 0f, 0f, 0f, PhysicsRotation.Identity, span, s_damage, s_damage, design: s_design, id: s_id);
                 if (VolumeForms.Of(look, item) is not { } model)
                 {
                     continue;
@@ -208,7 +210,7 @@ namespace Bloomlings.Playtest.Preview
             }
             else
             {
-                r.Add(new VolumeItem(kind, 0f, 0f, 0f, turn, span, s_damage, id: s_id, moving: true));
+                r.Add(new VolumeItem(kind, 0f, 0f, 0f, turn, span, s_damage, s_damage, design: s_design, id: s_id, moving: true));
             }
 
             r.Build();
