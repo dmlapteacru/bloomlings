@@ -216,13 +216,16 @@ a kind may name its look, its damage and its span, `Crate:2:1`, or be the `Acorn
 `--slingshot-looks <out.png> [Kind,Kind]` every look of the yard's kinds (`playtest/design/SlingshotFormsYard.cs`), whole and
 struck; `--slingshot-pack <out.png>` two packed tables of them, large, at the game's size and on the page (`-page1.png`,
 `-page2.png`);
-between two frames nearly alike, with the turns to look at (`<Kind>-turns.png`, `-order.png`, `-jumps.png`);
+`--slingshot-breaks <out.png> [Kind:look[:shut],..]` how things break, eight moments each, at twice the game's size and at it
+(`-game.png`; with no kinds named the crates, the keg, the birdhouse, the plank and the brick);
 `--slingshot-table <out.png>` every look of the laid table's things (`SlingshotFormsTable`), three trial tables packed with
 them (`-1.png` to `-3.png`), what each breaks into at seven moments (`-breaks.png`), and each look against its colliders
 (exit code 1 when one stands out of them or falls short) and how many touching pieces of a kind look the same; `--slingshot-check` takes a design too (`Pot:2`, hit `Pot:2:1`);
 `--slingshot-forms <out.png>` the sample forms, a table of them (`-table.png`) and every painted material (`-materials.png`);
 `--slingshot-film <table 1-6> <u> <v> <out.png>` twelve moments of one shot as the page draws them;
-`--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things.
+`--slingshot-time [frames]` the time a table takes to draw, also a packed one of 44 things, each table's first frame and
+picture calls by what they draw, six breaks in one frame while the rest tumbles, what each kind's cut costs, and what the
+pictures and the forms hold in memory, table by table.
 
 Both APKs play the Unity client's synthesized sounds (`ToneSynth`, linked) through a SoundPool and its haptic patterns
 on the vibrator (`PlaytestSound`), as the client's `FeedbackPolicy` decides: each clearing style's act sounds and its

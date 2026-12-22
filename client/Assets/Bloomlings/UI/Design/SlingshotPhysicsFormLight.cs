@@ -204,13 +204,14 @@ namespace Bloomlings.Client.UI.Design
             return rgba;
         }
 
-        /// <summary>One tile of glints (a material's by direction, or along a turned side) painted at (<paramref name="x0"/>, <paramref name="y0"/>) of a picture <paramref name="w"/> texels wide.</summary>
-        internal static void PaintTile(byte[] rgba, int w, int x0, int y0, int side, VolumeFamily family, bool along)
+        /// <summary>One tile of glints (a material's by direction, or along a turned side) painted at (<paramref name="x0"/>, <paramref name="y0"/>) of a picture <paramref name="w"/> texels wide, its border carried <paramref name="round"/> texels past it (a picture drawn small looks there too).</summary>
+        internal static void PaintTile(byte[] rgba, int w, int x0, int y0, int side, VolumeFamily family, bool along, int round = 0)
         {
-            for (int y = 0; y < side; y++)
+            for (int ty = -round; ty < side + round; ty++)
             {
-                for (int x = 0; x < side; x++)
+                for (int tx = -round; tx < side + round; tx++)
                 {
+                    int x = Math.Max(0, Math.Min(side - 1, tx)), y = Math.Max(0, Math.Min(side - 1, ty));
                     float u = ((x + 0.5f) / side - 0.5f) / 0.48f, v = ((y + 0.5f) / side - 0.5f) / 0.48f;
                     float white, dark;
                     if (!along)
@@ -234,7 +235,7 @@ namespace Bloomlings.Client.UI.Design
                     white = Math.Min(0.96f, Math.Max(0f, white));
                     dark = Math.Min(0.8f, Math.Max(0f, dark)) * (1f - white);
                     float a = white + dark, c = a > 1e-4f ? white / a : 1f;
-                    int at = (((y0 + y) * w) + x0 + x) * 4;
+                    int at = (((y0 + ty) * w) + x0 + tx) * 4;
 
                     // The dark is a deep cool one (what tin and glass mirror of the ground).
                     rgba[at] = SlingshotPhysicsMatcaps.B8(c + ((1f - c) * 0.16f));

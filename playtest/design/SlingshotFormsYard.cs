@@ -1022,11 +1022,11 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The staves in the middle of a struck keg's holes, one on each side of it.</summary>
         private static readonly int[] KegHoles = { 7, 3, 11, 0 };
 
-        /// <summary>Where a stave beside (−1, 1) or in the middle of a hole is gone: from and to (cells from the keg's top).</summary>
+        /// <summary>Where a stave beside (−1, 1) or in the middle of a hole is gone: from and to (cells from the keg's top); one beside it higher and one lower, so the break runs aslant, never like a mouth.</summary>
         private static (float Up, float Down) KegGap(int which, int stave)
         {
             float shift = 0.03f * (Rand(which + 21, stave + 2) - 0.5f);
-            return stave == 0 ? (0.26f + shift, 0.6f + shift) : stave == (which % 2 == 0 ? 1 : -1) ? (0.36f + shift, 0.62f + shift) : (0.3f + shift, 0.47f + shift);
+            return stave == 0 ? (0.27f + shift, 0.57f + shift) : stave == (which % 2 == 0 ? 1 : -1) ? (0.47f + shift, 0.665f + shift) : (0.2f + shift, 0.35f + shift);
         }
 
         /// <summary>What was in a keg.</summary>

@@ -94,6 +94,9 @@ namespace Bloomlings.Client.UI.Design
     public sealed class SheetLayout
     {
         private const int Gap = 5;
+
+        /// <summary>How far past a region nothing else is painted (half the way to the next).</summary>
+        internal const int Margin = 2;
         private readonly int _width;
         private int _x, _y, _row;
 

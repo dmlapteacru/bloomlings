@@ -92,8 +92,8 @@ namespace Bloomlings.Client.UI.Design
             byte[] bytes = painter.Bytes();
             foreach ((VolumeFamily family, VolumeRegion byNormal, VolumeRegion along) in _glints)
             {
-                SlingshotPhysicsFormLight.PaintTile(bytes, Width, byNormal.X, byNormal.Y, byNormal.Width, family, false);
-                SlingshotPhysicsFormLight.PaintTile(bytes, Width, along.X, along.Y, along.Width, family, true);
+                SlingshotPhysicsFormLight.PaintTile(bytes, Width, byNormal.X, byNormal.Y, byNormal.Width, family, false, SheetLayout.Margin);
+                SlingshotPhysicsFormLight.PaintTile(bytes, Width, along.X, along.Y, along.Width, family, true, SheetLayout.Margin);
             }
 
             return bytes;
