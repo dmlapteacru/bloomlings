@@ -1,0 +1,224 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.UI.Design;
+using Bloomlings.Playtest.Design;
+using SkiaSharp;
+
+namespace Bloomlings.Playtest.Preview
+{
+    /// <summary>
+    /// The review pictures of Slingshot+'s scene (<c>--slingshot-stage</c>): the tables as objects (wide, narrow, turned, two of
+    /// them), the ground with things lying on it before and behind the leg, the sun's shadows, a collapse, on the page as it is
+    /// drawn, with the parallel projection and with the camera (<see cref="PhysicsView.CameraDegrees"/>).
+    /// </summary>
+    public static class SlingshotStageReview
+    {
+        /// <summary>A table of its own size, turned a little, and one turned by half a right angle; two on a stage.</summary>
+        internal static readonly PhysicsBoard[] Pair =
+        {
+            new PhysicsBoard(PhysicsView.Mid - 1.55f, 0f, 0f, 2.3f, 2f), new PhysicsBoard(PhysicsView.Mid + 1.5f, 0.35f, 0.1f, 2.1f, 2.1f, (float)Math.PI / 4f),
+        };
+
+        internal static readonly PhysicsBoard[] Narrow = { new PhysicsBoard(PhysicsView.Mid, 0f, 0f, 4f, 2f) };
+
+        private static VolumeItem On(PhysicsItemKind kind, float x, float z, float floor, PhysicsPose pose = PhysicsPose.Upright, float span = 0f, int design = 0, int id = 0, float turn = 0f)
+        {
+            VolumeItem item = VolumeItem.Resting(kind, pose, x, z, floor, span, design, id);
+            return turn == 0f ? item : new VolumeItem(kind, item.X, item.Y, item.Z, PhysicsRotation.About(0f, 1f, 0f, turn).After(item.Rotation), span, design: design, id: id);
+        }
+
+        /// <summary>Two small tables: crates and kegs on the one, tins, bricks and a birdhouse on the turned one, and a few things already on the ground.</summary>
+        internal static List<VolumeItem> OnThePair()
+        {
+            var items = new List<VolumeItem>();
+            int id = 100;
+            float l = Pair[0].X, r = Pair[1].X, up = Pair[1].Y, z = Pair[1].Z;
+            for (int i = 0; i < 2; i++)
+            {
+                for (int row = 0; row < 2; row++)
+                {
+                    items.Add(On(PhysicsItemKind.Crate, l - 0.46f + (0.92f * i), -0.4f + (0.88f * row), 0f, design: 1 + (2 * ((i + row) % 4)), id: id++));
+                    items.Add(On(PhysicsItemKind.Keg, l - 0.42f + (0.84f * i), -0.4f + (0.88f * row), 0.76f, id: id++));
+                }
+            }
+
+            items.Add(On(PhysicsItemKind.Plank, l, -0.3f, 1.72f, span: 1.8f, id: id++));
+            items.Add(On(PhysicsItemKind.Jar, l - 0.4f, -0.3f, 1.9f, span: 0.64f, design: 1, id: id++));
+            items.Add(On(PhysicsItemKind.Jar, l + 0.4f, -0.3f, 1.9f, span: 0.64f, design: 2, id: id++));
+            for (int k = 0; k < 3; k++)
+            {
+                for (int i = 0; i < 3 - k; i++)
+                {
+                    float x = (i - ((2 - k) / 2f)) * 0.5f, c = (float)Math.Cos(Math.PI / 4), s = (float)Math.Sin(Math.PI / 4), dz = -0.45f;
+                    items.Add(On(PhysicsItemKind.Can, r + (x * c) + (dz * s), z - (x * s) + (dz * c), up + (0.58f * k), id: id++, turn: (float)Math.PI / 4f));
+                    dz = 0.35f;
+                    items.Add(On(PhysicsItemKind.Can, r + (x * c) + (dz * s), z - (x * s) + (dz * c), up + (0.58f * k), id: id++, turn: (float)Math.PI / 4f));
+                }
+            }
+
+            items.AddRange(Fallen());
+            return items;
+        }
+
+        /// <summary>Things on the ground: before the leg, beside it and behind it.</summary>
+        internal static List<VolumeItem> Fallen() => new List<VolumeItem>
+        {
+            On(PhysicsItemKind.Can, 1.6f, -2.2f, PhysicsView.FloorY, PhysicsPose.LyingX, id: 300, turn: 0.5f),
+            On(PhysicsItemKind.Ball, 3.3f, -1.7f, PhysicsView.FloorY, id: 301),
+            On(PhysicsItemKind.Boot, 2.5f, 1.5f, PhysicsView.FloorY, PhysicsPose.LyingX, id: 302),
+            On(PhysicsItemKind.Boulder, 3.15f, 1.2f, PhysicsView.FloorY, id: 303),
+            On(PhysicsItemKind.Keg, 1.0f, 0.9f, PhysicsView.FloorY, PhysicsPose.LyingX, id: 304, turn: -0.4f),
+        };
+
+        /// <summary>A stage that stands still, on the page's own scene.</summary>
+        internal static void Still(IPainter p, SlingshotRegions r, VolumeRenderer renderer, IReadOnlyList<PhysicsBoard> boards, IReadOnlyList<VolumeItem> items, int look, (float X, float Y, float Z)? acorn = null)
+        {
+            SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
+            renderer.Begin();
+            SlingshotPhysicsScreen.AddTables(renderer, boards, look);
+            for (int i = 0; i < items.Count; i++)
+            {
+                renderer.Add(items[i]);
+            }
+
+            if (acorn is { } at)
+            {
+                SlingshotPhysicsVolumeArt.AddAcorn(renderer, at.X, at.Y, at.Z, 0.54f, PhysicsRotation.Identity);
+            }
+
+            SlingshotPhysicsVolumeArt.Paint(p, renderer.Build(), SlingshotPhysicsLook.View(r));
+        }
+
+        private static readonly (int W, int H, Insets Safe)[] Shapes = { (1080, 1920, new Insets(63, 0)), (1080, 2340, new Insets(110, 63)), (1080, 2520, new Insets(120, 66)) };
+
+        /// <summary>The scenes in turn: a full table, a collapse, the wide table emptied over things on the ground, a narrow table, two tables.</summary>
+        internal static readonly string[] Scenes = { "full", "collapse", "ground", "narrow", "pair" };
+
+        private static void Scene(SkiaPainter p, string scene, float degrees, out SlingshotRegions regions)
+        {
+            // The game plays with the parallel view either way: the very same moment, seen through the one and the other.
+            PhysicsView.CameraDegrees = 0f;
+            SlingshotRegions r = regions = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
+            var session = new SlingshotPhysicsSession();
+            float now = 0f;
+            void Run(float seconds)
+            {
+                for (float end = now + seconds; now < end;)
+                {
+                    session.Update(now += 1f / 60f);
+                }
+            }
+
+            VolumeRenderer renderer = SlingshotPhysicsVolumeArt.NewRenderer();
+            session.Show(scene == "collapse" ? 4 : 5);
+            Run(0.5f);
+            if (scene == "collapse")
+            {
+                session.FireAt(1.3f, 1.2f);
+                Run(1.35f);
+            }
+
+            PhysicsView.CameraDegrees = degrees;
+            p.BeginFrame();
+            switch (scene)
+            {
+                case "full":
+                case "collapse":
+                    SlingshotPhysicsScreen.Moment(p, r, session);
+                    break;
+                case "ground":
+                    var few = Fallen();
+                    few.Add(On(PhysicsItemKind.Slab, 1.4f, -0.2f, 0f, span: 1.4f, id: 310));
+                    few.Add(On(PhysicsItemKind.Crate, 3.4f, 0.3f, 0f, design: 1, id: 311));
+                    few.Add(On(PhysicsItemKind.Jar, 4.4f, -0.5f, 0f, span: 0.64f, design: 1, id: 312));
+                    Still(p, r, renderer, PhysicsBoard.One, few, 0, (3.25f, 0.5f, -0.75f));
+                    break;
+                case "narrow":
+                    var wall = new List<VolumeItem>();
+                    for (int k = 0; k < 7; k++)
+                    {
+                        for (int i = 0; i < 4; i++)
+                        {
+                            wall.Add(On(PhysicsItemKind.Jar, PhysicsView.Mid - 0.96f + (0.64f * i), -0.3f, 0.78f * 0.64f / 0.64f * k * 0.82f, span: 0.64f, design: 1 + ((i + k) % 4), id: 400 + (k * 4) + i));
+                        }
+                    }
+
+                    Still(p, r, renderer, Narrow, wall, 1);
+                    break;
+                default:
+                    Still(p, r, renderer, Pair, OnThePair(), 2);
+                    break;
+            }
+
+            SlingshotPhysicsScreen.AtTheBottom(p, r, session, now);
+            PhysicsView.CameraDegrees = 0f;
+        }
+
+        /// <summary>Every scene (or the named ones) on a 19.5:9 page, as pictures in <paramref name="folder"/>; the first and the pair on all three shapes.</summary>
+        public static int Run(string folder, string? only, float degrees)
+        {
+            Directory.CreateDirectory(folder);
+            foreach (string scene in only?.Split(',') ?? Scenes)
+            {
+                for (int k = 0; k < Shapes.Length; k++)
+                {
+                    if (k != 1 && scene != "full" && scene != "pair")
+                    {
+                        continue;
+                    }
+
+                    (int w, int h, Insets safe) = Shapes[k];
+                    using var p = new SkiaPainter(w, h, safe);
+                    Scene(p, scene, degrees, out _);
+                    string output = Path.Combine(folder, $"{scene}{(k == 1 ? string.Empty : k == 0 ? "-16x9" : "-21x9")}.png");
+                    File.WriteAllBytes(output, p.Png());
+                    Console.WriteLine(output);
+                }
+            }
+
+            return 0;
+        }
+
+        /// <summary>The same three moments (a full table, a collapse, two tables) without the camera and with it, side by side for the owner.</summary>
+        public static int Compare(string output)
+        {
+            string[] scenes = { "full", "collapse", "pair" };
+            const int W = 620, Label = 56;
+            int h = 0, top = 0, bottom = 0;
+            SKSurface? sheet = null;
+            using var ink = new SKPaint { Color = SKColors.Black, IsAntialias = true };
+            using var font = new SKFont(SKTypeface.Default, 30f);
+            for (int row = 0; row < 2; row++)
+            {
+                for (int i = 0; i < scenes.Length; i++)
+                {
+                    using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
+                    Scene(p, scenes[i], row == 0 ? 0f : PhysicsView.GentleCamera, out SlingshotRegions r);
+                    if (sheet == null)
+                    {
+                        VolumeViewport view = SlingshotPhysicsLook.View(r);
+                        top = (int)view.Y(5.1f);
+                        bottom = (int)view.Y(-3.6f);
+                        h = (bottom - top) * W / 1080;
+                        sheet = SKSurface.Create(new SKImageInfo((W * scenes.Length) + 16, ((h + Label) * 2) + 8));
+                        sheet.Canvas.Clear(SKColors.White);
+                    }
+
+                    using SKImage page = p.Snapshot();
+                    sheet.Canvas.DrawImage(page, new SKRect(0, top, 1080, bottom), SKRect.Create(4 + (i * (W + 4)), Label + (row * (h + Label)), W, h), new SKSamplingOptions(SKCubicResampler.Mitchell));
+                }
+
+                sheet!.Canvas.DrawText(row == 0 ? "now: no perspective (the game's rule today)" : $"a gentle camera, {PhysicsView.GentleCamera:0} degrees of view", 12, (row * (h + Label)) + 40, font, ink);
+            }
+
+            using SKImage all = sheet!.Snapshot();
+            using SKData data = all.Encode(SKEncodedImageFormat.Png, 90);
+            File.WriteAllBytes(output, data.ToArray());
+            sheet.Dispose();
+            Console.WriteLine(output);
+            return 0;
+        }
+    }
+}

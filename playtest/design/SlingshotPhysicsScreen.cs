@@ -66,7 +66,7 @@ namespace Bloomlings.Playtest.Design
             _preparedStage = Game.Stage;
             int first = Game.Items[0].Id, stage = Game.Stage;
             IReadOnlyList<PhysicsStage> stages = Game.Stages;
-            SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(stages, stage, first), () => SlingshotPhysicsBreaks.Things(stages, stage + 1, first + stages[stage].Placements.Count));
+            SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(stages, stage, first), () => SlingshotPhysicsBreaks.Things(stages, stage + 1, first + stages[stage].Placements.Count), SlingshotPhysicsScreen.Tables(stages, stage));
         }
 
         /// <summary>
@@ -273,7 +273,11 @@ namespace Bloomlings.Playtest.Design
             // The world shakes on a hard knock; the page's controls stand still.
             (float dx, float dy) = Shake(game);
             p.PushTransform(dx * r.Cell, dy * r.Cell, 1f, 0f, 0f);
-            SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
+            if (PictureTables)
+            {
+                SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
+            }
+
             Scene(p, r, s);
             Trail(p, r, s);
             Puffs(p, r, game);
@@ -332,7 +336,11 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsArt.Garden(p, r, p.Width, p.Height);
             (float dx, float dy) = Shake(game);
             p.PushTransform(dx * r.Cell, dy * r.Cell, 1f, 0f, 0f);
-            SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
+            if (PictureTables)
+            {
+                SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
+            }
+
             Scene(p, r, s);
             Trail(p, r, s);
             Puffs(p, r, game);
@@ -340,6 +348,13 @@ namespace Bloomlings.Playtest.Design
             Pop(p, r, game);
             p.PopTransform();
             Combo(p, r, game);
+        }
+
+        /// <summary>What stands on the page's bottom at this moment, without the page (the review pictures').</summary>
+        internal static void AtTheBottom(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s, float now)
+        {
+            Sling(p, r, s, now);
+            AcornPile(p, r, s.Game.Acorns);
         }
 
         private static void Header(IPainter p, DesignApp app, SlingshotRegions r)
@@ -747,6 +762,37 @@ namespace Bloomlings.Playtest.Design
         private static readonly string[] TableNames = Array.ConvertAll(SlingshotScenePictures.Tables, t => PainterBase.DecorPrefix + t.Picture);
 
         /// <summary>
+        /// Draws the owner's four table pictures of 2026-12-14 in place of the tables as objects (off since his word of 2026-12-22;
+        /// kept to compare: one table of the usual size only).
+        /// </summary>
+        public static bool PictureTables { get; set; }
+
+        /// <summary>The tables of the stage on now.</summary>
+        private static IReadOnlyList<PhysicsBoard> Boards(SlingshotPhysicsGame game) => game.Stages[game.Stage].Boards;
+
+        /// <summary>The ground of a stage and its tables on it (<see cref="SlingshotFormsBoards"/>), before its things.</summary>
+        internal static void AddTables(VolumeRenderer renderer, IReadOnlyList<PhysicsBoard> boards, int stage)
+        {
+            renderer.Ground(SlingshotFormsBoards.Ground(boards));
+            for (int i = 0; i < boards.Count; i++)
+            {
+                SlingshotFormsBoards.Add(renderer, boards[i], stage);
+            }
+        }
+
+        /// <summary>The tables of a stage and of the one after it with their paint, to build ahead.</summary>
+        internal static IReadOnlyList<(IReadOnlyList<PhysicsBoard> Boards, int Look)> Tables(IReadOnlyList<PhysicsStage> stages, int stage)
+        {
+            var tables = new List<(IReadOnlyList<PhysicsBoard>, int)>(2);
+            for (int i = stage; i < Math.Min(stages.Count, stage + 2); i++)
+            {
+                tables.Add((stages[i].Boards, i));
+            }
+
+            return tables;
+        }
+
+        /// <summary>
         /// The scene's volumes, built and painted in one go: the table (the owner's picture of the stage in slices at its
         /// physics pieces' turns, or the drawn table), every item on it as its body is (turned, its damage, a white flash after
         /// a hit, fading out of sight once it has fallen behind the table), and the acorn: flying from the pouch into the
@@ -758,21 +804,21 @@ namespace Bloomlings.Playtest.Design
             SlingshotPhysicsGame game = s.Game;
             VolumeRenderer renderer = s.Renderer;
             renderer.Begin();
-            SlingshotPhysicsVolumeArt.TablePicture? table = TablePicture(p, game.Stage);
+            SlingshotPhysicsVolumeArt.TablePicture? table = PictureTables ? TablePicture(p, game.Stage) : null;
             if (table is { } picture)
             {
                 SlingshotPhysicsVolumeArt.AddTablePicture(renderer, picture.Table);
             }
             else
             {
-                SlingshotPhysicsVolumeArt.AddTable(renderer);
+                AddTables(renderer, Boards(game), game.Stage);
             }
 
             IReadOnlyList<PhysicsItem> items = game.Items;
             for (int i = 0; i < items.Count; i++)
             {
                 PhysicsItem item = items[i];
-                float alpha = SlingshotPhysicsLook.Shown(item.Parts, item.X, item.Y, item.Z, item.Rotation);
+                float alpha = table != null ? SlingshotPhysicsLook.Shown(item.Parts, item.X, item.Y, item.Z, item.Rotation) : 1f;
                 if (alpha <= 0.01f)
                 {
                     continue;
@@ -805,7 +851,7 @@ namespace Bloomlings.Playtest.Design
             const float Size = SlingshotPhysicsLook.AcornCells;
             if (game.Acorn is { } acorn)
             {
-                float alpha = SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ);
+                float alpha = PictureTables ? SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ) : SlingshotPhysicsLook.Far(acorn.Z, SlingshotPhysicsGame.OffZ);
                 if (alpha > 0.01f)
                 {
                     SlingshotPhysicsVolumeArt.AddAcorn(renderer, acorn.X, acorn.Y, acorn.Z, Size * SlingshotPhysicsLook.AcornFar, acorn.Rotation, alpha);
@@ -981,7 +1027,7 @@ namespace Bloomlings.Playtest.Design
                 float vu = hit.Vx, vv = -((hit.Vy * PitchCos) + (hit.Vz * PitchSin));
                 if (hit.Cause == PhysicsBreakCause.Fall && !SlingshotPhysicsBreaks.Cuts(hit))
                 {
-                    if (SlingshotPhysicsLook.BehindTable(hit.X, SlingshotPhysicsLook.FloorY, hit.Z))
+                    if (SlingshotPhysicsLook.Hidden(Boards(game), hit.X, SlingshotPhysicsLook.FloorY, hit.Z))
                     {
                         // Out of sight behind the table, where the ground it lands on is: a breath of dust over its back edge.
                         (float bx, float by) = SlingshotPhysicsLook.Project(r, hit.X, 0f, PhysicsView.Back);
@@ -994,7 +1040,7 @@ namespace Bloomlings.Playtest.Design
                     continue;
                 }
 
-                if (SlingshotPhysicsLook.BehindTable(hit.X, hit.Y, hit.Z))
+                if (SlingshotPhysicsLook.Hidden(Boards(game), hit.X, hit.Y, hit.Z))
                 {
                     continue;
                 }
@@ -1021,7 +1067,7 @@ namespace Bloomlings.Playtest.Design
             {
                 PhysicsThud thud = thuds[i];
                 float since = game.Time - thud.At;
-                if (since < 0f || since > SlingshotPhysicsDebris.PuffSeconds || SlingshotPhysicsLook.BehindTable(thud.X, thud.Y, thud.Z))
+                if (since < 0f || since > SlingshotPhysicsDebris.PuffSeconds || SlingshotPhysicsLook.Hidden(Boards(game), thud.X, thud.Y, thud.Z))
                 {
                     continue;
                 }
@@ -1036,7 +1082,7 @@ namespace Bloomlings.Playtest.Design
             {
                 PhysicsTouch touch = touches[i];
                 float since = game.Time - touch.At;
-                if (since < 0f || since > SlingshotPhysicsDebris.PuffSeconds || SlingshotPhysicsLook.BehindTable(touch.X, touch.Y, touch.Z))
+                if (since < 0f || since > SlingshotPhysicsDebris.PuffSeconds || SlingshotPhysicsLook.Hidden(Boards(game), touch.X, touch.Y, touch.Z))
                 {
                     continue;
                 }
@@ -1045,7 +1091,7 @@ namespace Bloomlings.Playtest.Design
                 SlingshotPhysicsArt.Touch(p, touch.Kind, x, y, touch.Strength, since, r.Cell, i);
             }
 
-            if (game.AcornPuff is { } gone && !SlingshotPhysicsLook.BehindTable(gone.X, gone.Y, gone.Z))
+            if (game.AcornPuff is { } gone && !SlingshotPhysicsLook.Hidden(Boards(game), gone.X, gone.Y, gone.Z))
             {
                 (float x, float y) = SlingshotPhysicsLook.Project(r, gone.X, gone.Y, gone.Z);
                 SlingshotPhysicsArt.Puff(p, x, y, 0.3f, game.Time - gone.At, r.Cell);

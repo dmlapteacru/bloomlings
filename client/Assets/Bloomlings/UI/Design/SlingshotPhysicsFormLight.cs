@@ -343,7 +343,7 @@ namespace Bloomlings.Client.UI.Design
 
     /// <summary>
     /// What an item's neighbours keep from it: the light round it where they touch or stand close (the dark between packed
-    /// things, under a shelf, at a foot on the table) and the light's own soft shadow of what stands between. The neighbours are
+    /// things, under a shelf, at a foot on the table); the sun's own shadows are <see cref="VolumeSun"/>'s. The neighbours are
     /// their colliders, asked how far away their surface is.
     /// </summary>
     internal sealed class VolumeOcclusion
@@ -352,16 +352,13 @@ namespace Bloomlings.Client.UI.Design
         {
             public PhysicsPartShape Shape;
             public float Cx, Cy, Cz, Ax, Ay, Az, Bx, By, Bz, Wx, Wy, Wz, Hx, Hy, Hz, Foot, Reach;
-
-            /// <summary>Whether it stands near enough to darken the item where they meet, and toward the light so its shadow may fall on it.</summary>
-            public bool Meets, Throws;
         }
 
-        /// <summary>How far a neighbour's contact darkens (cells) and how far its shadow is looked for.</summary>
-        public const float Contact = 0.15f, Cast = 0.95f;
+        /// <summary>How far a neighbour's contact darkens (cells).</summary>
+        public const float Contact = 0.15f;
 
-        /// <summary>How dark a surface shut against a neighbour gets, how dark a neighbour's shadow is, and the least light left.</summary>
-        private const float ContactDark = 0.44f, CastDark = 0.25f, Least = 0.48f;
+        /// <summary>How dark a surface shut against a neighbour gets, and the least light left.</summary>
+        private const float ContactDark = 0.44f, Least = 0.48f;
 
         private Solid[] _near = new Solid[32];
 
@@ -376,7 +373,7 @@ namespace Bloomlings.Client.UI.Design
             Key = 17;
         }
 
-        public void Add(in VolumeRenderer.Node node, bool meets, bool throws)
+        public void Add(in VolumeRenderer.Node node)
         {
             if (Count == _near.Length)
             {
@@ -387,7 +384,7 @@ namespace Bloomlings.Client.UI.Design
             {
                 Shape = node.Shape, Cx = node.Cx, Cy = node.Cy, Cz = node.Cz, Ax = node.Ax, Ay = node.Ay, Az = node.Az, Bx = node.Bx, By = node.By, Bz = node.Bz,
                 Wx = node.Wx, Wy = node.Wy, Wz = node.Wz, Hx = node.Hx, Hy = node.Hy, Hz = node.Hz, Foot = node.Foot,
-                Reach = MathF.Sqrt((node.Hx * node.Hx) + (node.Hy * node.Hy) + (node.Hz * node.Hz)), Meets = meets, Throws = throws,
+                Reach = MathF.Sqrt((node.Hx * node.Hx) + (node.Hy * node.Hy) + (node.Hz * node.Hz)),
             };
             unchecked
             {
@@ -436,53 +433,28 @@ namespace Bloomlings.Client.UI.Design
             }
         }
 
-        /// <summary>The share of its light a surface point keeps among the neighbours.</summary>
+        /// <summary>The share of its light a surface point keeps among the neighbours it meets.</summary>
         public float At(float x, float y, float z, float nx, float ny, float nz)
         {
-            float keep = 1f, shadow = 0f;
-            float facing = (nx * SlingshotPhysicsVolume.LightX) + (ny * SlingshotPhysicsVolume.LightY) + (nz * SlingshotPhysicsVolume.LightZ);
+            float keep = 1f;
             float ox = x + (nx * Contact), oy = y + (ny * Contact), oz = z + (nz * Contact);
             for (int i = 0; i < Count; i++)
             {
                 ref Solid s = ref _near[i];
-                float dx = x - s.Cx, dy = y - s.Cy, dz = z - s.Cz, far = (dx * dx) + (dy * dy) + (dz * dz);
-                float reach = s.Reach + (2f * Contact);
-                if (s.Meets && far < reach * reach)
-                {
-                    float d = Away(s, ox, oy, oz);
-                    if (d < Contact)
-                    {
-                        float close = d <= 0f ? 1f : 1f - (d / Contact);
-                        keep *= 1f - (ContactDark * close * close * (3f - (2f * close)));
-                    }
-                }
-
-                // Only what lies toward the light from the point can stand in it.
-                if (!s.Throws || facing <= 0.05f)
+                float dx = x - s.Cx, dy = y - s.Cy, dz = z - s.Cz, reach = s.Reach + (2f * Contact);
+                if ((dx * dx) + (dy * dy) + (dz * dz) >= reach * reach)
                 {
                     continue;
                 }
 
-                float toward = -((dx * SlingshotPhysicsVolume.LightX) + (dy * SlingshotPhysicsVolume.LightY) + (dz * SlingshotPhysicsVolume.LightZ));
-                if (toward > -s.Reach)
+                float d = Away(s, ox, oy, oz);
+                if (d < Contact)
                 {
-                    reach = s.Reach + Cast;
-                    if (far < reach * reach && far - (toward * toward) < (s.Reach + 0.2f) * (s.Reach + 0.2f))
-                    {
-                        for (int k = 0; k < 2 && shadow < 0.95f; k++)
-                        {
-                            float t = k == 0 ? 0.24f : 0.68f, soft = 0.03f + (0.2f * t);
-                            float d = Away(s, x + (nx * 0.03f) + (SlingshotPhysicsVolume.LightX * t), y + (ny * 0.03f) + (SlingshotPhysicsVolume.LightY * t), z + (nz * 0.03f) + (SlingshotPhysicsVolume.LightZ * t));
-                            if (d < soft)
-                            {
-                                shadow = Math.Max(shadow, Math.Min(1f, (soft - d) / (1.6f * soft)) * (1f - (0.4f * t)));
-                            }
-                        }
-                    }
+                    float close = d <= 0f ? 1f : 1f - (d / Contact);
+                    keep *= 1f - (ContactDark * close * close * (3f - (2f * close)));
                 }
             }
 
-            keep *= 1f - (CastDark * shadow * Math.Min(1f, facing * 2f));
             return Math.Max(Least, keep);
         }
     }

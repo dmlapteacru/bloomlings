@@ -178,7 +178,7 @@ namespace Bloomlings.Playtest.Preview
                 session.Warm(p);
                 p.BeginFrame();
                 SlingshotPhysicsScreen.Moment(p, r, session);
-                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, session.Game.Items[0].Id), () => Array.Empty<VolumeItem>()).Wait();
+                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, session.Game.Items[0].Id), () => Array.Empty<VolumeItem>(), SlingshotPhysicsScreen.Tables(PhysicsItems.Stages, s)).Wait();
                 int shots = 0, asked = ahead.Count, forms = VolumeForms.Held().Count;
                 for (; shots < 20 && session.Game.Items.Count > 0; shots++)
                 {
@@ -271,7 +271,7 @@ namespace Bloomlings.Playtest.Preview
             {
                 int next = first + PhysicsItems.Stages[s].Placements.Count, stage = s, from = first;
                 long t0 = Stopwatch.GetTimestamp();
-                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, first), () => SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, stage + 1, next)).Wait();
+                SlingshotPhysicsVolumeArt.Prepare(SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, s, first), () => SlingshotPhysicsBreaks.Things(PhysicsItems.Stages, stage + 1, next), SlingshotPhysicsScreen.Tables(PhysicsItems.Stages, s)).Wait();
                 (int count, long bytes) = VolumeForms.Held();
                 Console.WriteLine($"slingshot+ on table {s + 1} the page keeps {count} forms (its own and the next one's, whole, struck and broken), {bytes / 1048576.0:0.0} MB, made in {Ms(Stopwatch.GetTimestamp() - t0):0} ms");
                 first = next;

@@ -277,8 +277,7 @@ namespace Bloomlings.Client.Meta.MiniGames
         /// </summary>
         private (JVector Middle, float Along)? Brushed(float u, float v)
         {
-            (float ox, float oy, float oz) = PhysicsView.Unproject(u, v, -RayStart);
-            (float dx, float dy, float dz) = PhysicsView.Direction;
+            ((float ox, float oy, float oz), (float dx, float dy, float dz)) = PhysicsView.Ray(u, v, RayStart);
             JVector origin = new JVector(ox, oy, oz), way = new JVector(dx, dy, dz);
             var ball = new SphereShape(AcornRadius);
             float first = float.MaxValue;

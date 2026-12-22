@@ -164,12 +164,17 @@ namespace Bloomlings.Playtest.Design
         /// (<paramref name="next"/>), so a table's first frame finds its forms made. What only earlier tables wore is let go. A form asked for
         /// meanwhile is waited for or built where it is asked for.
         /// </summary>
-        public static System.Threading.Tasks.Task Prepare(IReadOnlyList<VolumeItem> now, Func<IReadOnlyList<VolumeItem>> next)
+        public static System.Threading.Tasks.Task Prepare(IReadOnlyList<VolumeItem> now, Func<IReadOnlyList<VolumeItem>> next, IReadOnlyList<(IReadOnlyList<PhysicsBoard> Boards, int Look)>? tables = null)
         {
             int table = VolumeForms.NewTable();
             return System.Threading.Tasks.Task.Run(() =>
             {
                 var few = new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Math.Min(3, Environment.ProcessorCount - 1)) };
+                foreach ((IReadOnlyList<PhysicsBoard> boards, int look) in tables ?? Array.Empty<(IReadOnlyList<PhysicsBoard>, int)>())
+                {
+                    SlingshotFormsBoards.Prepare(boards, look);
+                }
+
                 for (int t = 0; t < 2; t++)
                 {
                     IReadOnlyList<VolumeItem> items = t == 0 ? now : next();
@@ -229,6 +234,8 @@ namespace Bloomlings.Playtest.Design
                 }
 
                 Ask(SlingshotFormsYard.SheetOf(VolumeItem.NoKind).Texture);
+                Ask(SlingshotFormsBoards.Sheet.Texture);
+                Ask(SlingshotFormsBoards.Earth);
                 Ask(VolumeSheet.White.Texture);
                 Ask(SlingshotPhysicsMatcaps.Blob(Rgba.White));
                 SlingshotPhysicsArt.WarmCrumbs(p);
@@ -516,11 +523,15 @@ namespace Bloomlings.Playtest.Design
             public VolumeBreak Break(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Break(item) : SlingshotFormsYard.Break(item);
 
             /// <summary>Every kind is a whole form: the laid table's things and the yard's (with the acorn), each in a file of its own.</summary>
-            public long FormKey(in VolumeItem item) => SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
+            public long FormKey(in VolumeItem item) => SlingshotFormsBoards.Draws(item) ? SlingshotFormsBoards.Key(item) : SlingshotFormsTable.Draws(item.Kind) ? SlingshotFormsTable.Key(item) : SlingshotFormsYard.Key(item);
 
             public void Form(VolumeModelBuilder m, in VolumeItem item)
             {
-                if (SlingshotFormsTable.Draws(item.Kind))
+                if (SlingshotFormsBoards.Draws(item))
+                {
+                    SlingshotFormsBoards.Form(m, item);
+                }
+                else if (SlingshotFormsTable.Draws(item.Kind))
                 {
                     SlingshotFormsTable.Build(m, item);
                 }

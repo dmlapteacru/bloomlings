@@ -80,9 +80,9 @@ namespace Bloomlings.Playtest.Design
 
         private readonly Dictionary<int, int> _designs = new Dictionary<int, int>();
 
-        /// <summary>Whether a hit's break is drawn as pieces cut from the item (what breaks, in sight), not as the debris' shards.</summary>
+        /// <summary>Whether a hit's break is drawn as pieces cut from the item (what breaks, wherever: a table's top hides them as it does the item), not as the debris' shards.</summary>
         public static bool Cuts(in PhysicsHit hit) =>
-            hit.Broke && !SlingshotPhysicsDebris.IsLanding(PhysicsItems.Of(hit.Kind).Break) && !SlingshotPhysicsLook.BehindTable(hit.X, hit.Y, hit.Z);
+            hit.Broke && !SlingshotPhysicsDebris.IsLanding(PhysicsItems.Of(hit.Kind).Break);
 
         /// <summary>
         /// The breaks of the game's shot still showing, each cut once (seeded by its item's id) and anchored in the renderer

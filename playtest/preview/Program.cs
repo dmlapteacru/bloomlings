@@ -149,6 +149,17 @@ for (int i = 0; i < args.Length; i++)
         // --slingshot-tables <out dir> [name]: every Slingshot+ table as placed, on the page's scene, a picture each (<name>-1.png …) and all on one sheet (SlingshotReview.Tables)
         return SlingshotReview.Tables(args[i + 1], i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) ? args[i + 2] : "table");
     }
+    else if (args[i] == "--slingshot-stage" && i + 1 < args.Length)
+    {
+        // --slingshot-stage <out dir> [scene,scene…|all] [degrees]: Slingshot+'s scene, its tables, ground and shadows, and through a camera of so many degrees (SlingshotStageReview)
+        string? scenesAsked = i + 2 < args.Length && !args[i + 2].StartsWith("--", StringComparison.Ordinal) && args[i + 2] != "all" ? args[i + 2] : null;
+        return SlingshotStageReview.Run(args[i + 1], scenesAsked, i + 3 < args.Length && float.TryParse(args[i + 3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float degrees) ? degrees : 0f);
+    }
+    else if (args[i] == "--slingshot-view" && i + 1 < args.Length)
+    {
+        // --slingshot-view <out.png>: three moments of Slingshot+ without perspective and through a gentle camera, for the owner (SlingshotStageReview)
+        return SlingshotStageReview.Compare(args[i + 1]);
+    }
     else if (args[i] == "--slingshot-forms" && i + 1 < args.Length)
     {
         // --slingshot-forms <out.png>: the forms' engine's samples in the same turns, and on a table beside it (<out>-table.png)

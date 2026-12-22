@@ -1,0 +1,373 @@
+using System;
+using System.Collections.Generic;
+using Bloomlings.Client.Meta.MiniGames;
+using Bloomlings.Client.UI.Design;
+using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
+
+namespace Bloomlings.Playtest.Design
+{
+    /// <summary>
+    /// The table of Twig's Slingshot+ as an object of its own world (the owner's word of 2026-12-22: "now it is a picture, better to
+    /// make it an object, so it looks more harmonious"): a thick top of honey planks with a painted band carved with daisies round
+    /// its edge and an acorn medal in the middle of each side, on one turned leg that grows out of a tulip of leaves on a round
+    /// foot. One design for any <see cref="PhysicsBoard"/> (wide, narrow, small, turned, higher or lower) in
+    /// <see cref="Looks"/> colours of its paint; and the round patch of trodden earth it stands on. Drawn by the forms' own
+    /// renderer, so it takes the same sun, the things' shadows and theirs.
+    /// </summary>
+    internal static class SlingshotFormsBoards
+    {
+        private const float Pi = (float)Math.PI;
+
+        /// <summary>The paint's colours: leaf green, lotus pink, sky blue.</summary>
+        public const int Looks = 3;
+
+        /// <summary>The paint of a stage's tables (from 0).</summary>
+        public static int LookFor(int stage) => ((stage % Looks) + Looks) % Looks;
+
+        private const int Flag = 1 << 30, Turned = 1 << 28, TopPart = 0, LegPart = 1, FootPart = 2;
+
+        /// <summary>Sizes are kept in twentieths of a cell in a form's key.</summary>
+        private const float Fine = 20f;
+
+        /// <summary>
+        /// Adds a table (its top, which catches the things' foot shadows, its leg and its foot, each at its own turn in the order,
+        /// so what lies on the ground goes before and behind the leg) standing on the ground at <paramref name="floor"/>.
+        /// </summary>
+        public static void Add(VolumeRenderer r, in PhysicsBoard board, int look, float floor = PhysicsView.FloorY)
+        {
+            float thick = PhysicsView.TableThickness, under = board.Y - thick, height = under - floor;
+            PhysicsRotation turn = PhysicsRotation.About(0f, 1f, 0f, board.Turn);
+            int design = Flag | (Step(board.Width, 255) << 5) | (Step(board.Depth, 127) << 13) | (Step(height, 255) << 20) | (LookFor(look) << 2) | (Math.Abs(MathF.Sin(2f * board.Turn)) > 0.05f ? Turned : 0), whole = r.ItemCount;
+            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, board.Y - (thick / 2f), board.Z, turn, design: design | TopPart), new PhysicsPart(PhysicsPartShape.Box, 0f, 0f, 0f, board.Width, thick, board.Depth), 1f, SlingshotPhysicsVolumeArt.TableTop, VolumeShadow.Catches);
+            if (height < PhysicsBoard.FootHeight + 0.2f)
+            {
+                return;
+            }
+
+            float leg = height - PhysicsBoard.FootHeight, foot = PhysicsBoard.FootHeight, girth = board.Girth;
+            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, floor + foot + (leg / 2f), board.Z, turn, design: design | LegPart), new PhysicsPart(PhysicsPartShape.Cylinder, 0f, 0f, 0f, 2f * board.LegRadius, leg, 2f * board.LegRadius), 1f, SlingshotPhysicsVolumeArt.TableLeg, VolumeShadow.Lit, whole);
+            r.AddForm(new VolumeItem(VolumeItem.NoKind, board.X, floor + (foot / 2f), board.Z, turn, design: design | FootPart), new PhysicsPart(PhysicsPartShape.Turned, 0f, 0f, 0f, 2f * board.FootRadius, foot, 2f * board.FootRadius, profile: FootOutline), 1f, SlingshotPhysicsVolumeArt.TableLeg, VolumeShadow.None, whole);
+        }
+
+        private static readonly PhysicsProfile FootOutline = new PhysicsProfile((1f, -1f), (0.98f, -0.2f), (0.42f, 1f));
+
+        private static int Step(float cells, int most) => Math.Max(1, Math.Min(most, (int)MathF.Round(cells * Fine)));
+
+        /// <summary>Whether an item is one of a table's forms.</summary>
+        public static bool Draws(in VolumeItem item) => item.Kind == VolumeItem.NoKind && item.Design >= Flag;
+
+        /// <summary>A form's key: above every kind's (the things that are no item are at bit 56).</summary>
+        public static long Key(in VolumeItem item) => (1L << 57) | (long)item.Design;
+
+        /// <summary>Asks for every form of a stage's tables ahead.</summary>
+        public static void Prepare(IReadOnlyList<PhysicsBoard> boards, int look)
+        {
+            var r = new VolumeRenderer(SlingshotPhysicsVolumeArt.Look);
+            r.Begin();
+            for (int i = 0; i < boards.Count; i++)
+            {
+                Add(r, boards[i], look);
+            }
+        }
+
+        public static void Form(VolumeModelBuilder m, in VolumeItem item)
+        {
+            int d = item.Design & ~Flag, look = (d >> 2) & 7;
+            float width = ((d >> 5) & 255) / Fine, depth = ((d >> 13) & 127) / Fine, height = ((d >> 20) & 255) / Fine;
+            m.Sheet(Sheet);
+            switch (d & 3)
+            {
+                case TopPart:
+                    Top(m, width, depth, look, (d & Turned) != 0);
+                    break;
+                case LegPart:
+                    Leg(m, height - PhysicsBoard.FootHeight, new PhysicsBoard(0f, 0f, 0f, width, depth).Girth, look);
+                    break;
+                default:
+                    Foot(m, new PhysicsBoard(0f, 0f, 0f, width, depth).Girth, look);
+                    break;
+            }
+        }
+
+        // ---- The parts ----
+
+        private static VolumePaint Wood(VolumeRegion region) => VolumePaint.Of(VolumeFamily.Wood, region);
+
+        /// <summary>The planks with a rounded nose, the painted band set in under them, a second nose under it, and a medal in the middle of its front and its back (of every side when it stands turned).</summary>
+        private static void Top(VolumeModelBuilder m, float width, float depth, int look, bool turned)
+        {
+            const float Deck = 0.12f, Band = 0.21f, Lip = 0.09f, Grid = 0.11f;
+            float thick = PhysicsView.TableThickness, top = thick / 2f;
+            VolumeRegion Mid(VolumeRegion r, float length) => r.Part(0.5f - (0.5f * Math.Min(1f, length / Long)), 0f, 0.5f + (0.5f * Math.Min(1f, length / Long)), 1f);
+            VolumeRegion planks = Planks.Part(0.5f - (0.5f * Math.Min(1f, width / Long)), 0f, 0.5f + (0.5f * Math.Min(1f, width / Long)), Math.Min(1f, depth / Deep));
+            var wood = new VolumeFaces { Top = Wood(planks), Bottom = Wood(Mid(Nose, width)), Front = Wood(Mid(Nose, width)), Back = Wood(Mid(Nose, width)), Left = Wood(Mid(Nose, depth)), Right = Wood(Mid(Nose, depth)) };
+
+            m.Push().At(0f, top - Deck - Band - (Lip / 2f), 0f);
+            VolumePaint low = Wood(Mid(Nose, width)).With(Shade(0.86f)), lowSide = Wood(Mid(Nose, depth)).With(Shade(0.86f));
+            m.Box(width - 0.03f, Lip, depth - 0.03f, 0.03f, new VolumeFaces { Top = low, Bottom = low, Front = low, Back = low, Left = lowSide, Right = lowSide }, 0.3f, across: 0.12f);
+            m.Pop();
+
+            m.Push().At(0f, top - Deck - (Band / 2f), 0f);
+            VolumePaint paint = VolumePaint.Of(VolumeFamily.Lacquer, Mid(Bands[look], width), 0.6f), side = VolumePaint.Of(VolumeFamily.Lacquer, Mid(Bands[look], depth), 0.6f);
+            m.Box(width - 0.09f, Band, depth - 0.09f, 0.004f, new VolumeFaces { Top = paint, Bottom = paint, Front = paint, Back = paint, Left = side, Right = side }, Grid * 1.5f, across: 0.3f);
+            m.Pop();
+
+            m.Push().At(0f, top - (Deck / 2f), 0f);
+            m.Box(width, Deck, depth, 0.042f, wood, Grid, across: Grid);
+            m.Pop();
+
+            for (int k = 0; k < 4; k += turned ? 1 : 2)
+            {
+                m.Push().Turn(0f, 1f, 0f, k * Pi / 2f).At(0f, top - Deck - (Band / 2f) + 0.005f, -((k & 1) == 0 ? depth : width) / 2f);
+                Medal(m, look);
+                m.Pop();
+            }
+        }
+
+        /// <summary>A round medal of the top's own wood with an acorn carved on it, facing the frame's −z.</summary>
+        private static void Medal(VolumeModelBuilder m, int look)
+        {
+            m.Push().Turn(1f, 0f, 0f, -Pi / 2f);
+            m.Lathe(new VolumeProfile().Paint(Wood(Nose.Part(0.1f, 0f, 0.4f, 1f))).To(0f, -0.04f).To(0.2f, -0.04f).Round(0.2f, 0.035f, 0.022f).To(0.168f, 0.035f).Paint(new VolumePaint(VolumeFamily.Satin, C.CreamFace, gloss: 0.5f)).Curve(0.16f, 0.012f, 0.14f, 0.012f, 2).To(0f, 0.012f), 32);
+            m.Pop();
+
+            m.Push().At(0f, -0.038f, -0.016f);
+            m.Ball(0.078f, 0.094f, 0.045f, new VolumePaint(VolumeFamily.Satin, C.MedalGold.Mix(C.ButtonOrange, 0.7f)), grid: 5);
+            m.At(0f, 0.068f, -0.008f);
+            m.Ball(0.096f, 0.05f, 0.054f, new VolumePaint(VolumeFamily.Wood, C.WoodDarkTop), grid: 5);
+            m.At(0f, 0.052f, 0f);
+            m.Ball(0.016f, 0.034f, 0.016f, new VolumePaint(VolumeFamily.Wood, C.WoodDark), grid: 3);
+            m.Pop();
+        }
+
+        private static Rgba Shade(float light) => Rgba.Black.Mix(Rgba.White, light);
+
+        /// <summary>The turned leg: a full belly under the top, a bead of paint between two gold ones, a waist held by a tulip of leaves.</summary>
+        private static void Leg(VolumeModelBuilder m, float height, float girth, int look)
+        {
+            // The top's edge hides the leg's first quarter of a cell on the page: what is worth seeing starts under it.
+            float h = height / 2f, k = girth, bead = h - Math.Min(0.36f, height * 0.36f), belly = bead - 0.17f;
+            VolumePaint wood = Wood(Turning), paint = new VolumePaint(VolumeFamily.Lacquer, Paints[look], gloss: 0.8f), gold = new VolumePaint(VolumeFamily.Satin, C.MedalGold.Mix(C.ButtonOrange, 0.25f), gloss: 0.8f), dark = Wood(Turning).With(Shade(0.8f));
+            m.Lathe(new VolumeProfile()
+                .Paint(wood).To(0f, -h).To(0.17f * k, -h).Curve(0.12f * k, -h + 0.2f, 0.15f * k, belly - 0.24f, 5)
+                .Curve(0.19f * k, belly - 0.14f, 0.225f * k, belly - 0.06f, 4).Curve(0.25f * k, belly + 0.02f, 0.2f * k, belly + 0.09f, 5)
+                .Curve(0.17f * k, belly + 0.11f, 0.165f * k, bead - 0.05f, 2)
+                .Paint(gold).Curve(0.2f * k, bead - 0.05f, 0.2f * k, bead - 0.03f, 2).Curve(0.2f * k, bead - 0.012f, 0.165f * k, bead - 0.01f, 2)
+                .Paint(paint).Curve(0.245f * k, bead - 0.005f, 0.245f * k, bead + 0.045f, 4).Curve(0.245f * k, bead + 0.09f, 0.165f * k, bead + 0.095f, 4)
+                .Paint(gold).Curve(0.2f * k, bead + 0.096f, 0.2f * k, bead + 0.115f, 2).Curve(0.2f * k, bead + 0.135f, 0.165f * k, bead + 0.137f, 2)
+                .Paint(dark).Curve(0.19f * k, h - 0.07f, 0.42f * k, h - 0.05f, 4).To(0.42f * k, h).To(0f, h), 30);
+
+            // The tulip: a ring of broad leaves up from the foot, holding the waist and bending off at their tips; a taller ring between them behind.
+            for (int ring = 1; ring >= 0; ring--)
+            {
+                for (int i = 0; i < 5; i++)
+                {
+                    float a = (i + (ring * 0.5f)) * 2f * Pi / 5f, x = MathF.Sin(a), z = -MathF.Cos(a), r = (0.17f - (ring * 0.015f)) * k, tall = Math.Min(ring == 0 ? 0.4f : 0.55f, height * 0.5f);
+                    m.Leaf(x * r, -h - 0.01f, z * r, x * 0.03f, 1f, z * 0.03f, x, 0f, z, tall, 0.25f * k, VolumePaint.Of(VolumeFamily.Satin, Blade, 0.4f).With(ring == 0 ? Rgba.White : Shade(0.86f)), bend: -0.1f * k, fold: 0.42f, belly: 0.5f);
+                }
+            }
+        }
+
+        /// <summary>The round foot: a step, a painted roll, a gold bead and the hill the leg stands on; blades of grass round it.</summary>
+        private static void Foot(VolumeModelBuilder m, float girth, int look)
+        {
+            const float H = PhysicsBoard.FootHeight / 2f;
+            float r = 0.72f * girth;
+            VolumePaint wood = Wood(Turning), paint = VolumePaint.Of(VolumeFamily.Lacquer, FootBands[look], 0.8f), gold = new VolumePaint(VolumeFamily.Satin, C.MedalGold.Mix(C.ButtonOrange, 0.25f), gloss: 0.8f);
+            m.Lathe(new VolumeProfile()
+                .Paint(wood.With(Shade(0.9f))).To(0f, -H).To(r, -H).Round(r, -H + 0.075f, 0.02f).To(r - 0.045f, -H + 0.08f)
+                .Paint(paint).Curve(r + 0.012f, -H + 0.09f, r - 0.012f, -H + 0.14f, 4).Curve(r - 0.03f, -H + 0.205f, r - 0.13f, -H + 0.21f, 4)
+                .Paint(gold).Curve(r - 0.115f, -H + 0.222f, r - 0.125f, -H + 0.236f, 2).Curve(r - 0.14f, -H + 0.25f, r - 0.17f, -H + 0.248f, 2)
+                .Paint(wood).Curve(r * 0.5f, H - 0.075f, 0.24f * girth, H - 0.04f, 5).Curve(0.2f * girth, H - 0.03f, 0.19f * girth, H, 2).To(0f, H), 40);
+
+            // Grass where the foot stands on the earth.
+            for (int i = 0; i < 26; i++)
+            {
+                float a = (i + (0.7f * VolumeModelBuilder.Rand(41, i))) * 2f * Pi / 26f, x = MathF.Sin(a), z = -MathF.Cos(a), away = r + 0.005f + (0.03f * VolumeModelBuilder.Rand(42, i)), lean = 0.35f + (0.7f * VolumeModelBuilder.Rand(43, i)), aside = 1.2f * (VolumeModelBuilder.Rand(44, i) - 0.5f);
+                m.Leaf(x * away, -H - 0.004f, z * away, (x * lean) - (z * aside), 1f, (z * lean) + (x * aside), x, 0.4f, z, 0.1f + (0.09f * VolumeModelBuilder.Rand(45, i)), 0.045f, new VolumePaint(VolumeFamily.Matte, C.LawnDark.Mix(C.LawnLight, 0.75f * VolumeModelBuilder.Rand(46, i))), bend: 0.03f, fold: 0.2f, belly: 0.3f);
+            }
+        }
+
+        // ---- The sheet ----
+
+        /// <summary>The longest top a region is painted for (cells), and the deepest.</summary>
+        private const float Long = PhysicsView.TableWidth, Deep = PhysicsView.TableDepth;
+
+        private static readonly SheetLayout L = new SheetLayout(1024);
+
+        // The top is seen flat on from the side: its boards need few texels across.
+        private static readonly VolumeRegion Planks = L.Take(1008, 220), Turning = L.Take(420, 200), Blade = L.Take(40, 160), Nose = L.Take(1008, 28);
+        private static readonly VolumeRegion[] Bands = { L.Take(1008, 40), L.Take(1008, 40), L.Take(1008, 40) }, FootBands = { L.Take(840, 34), L.Take(840, 34), L.Take(840, 34) };
+
+        private static readonly Rgba[] Paints =
+        {
+            C.GardenLeaf1.Mix(C.LawnDark, 0.35f), C.LotusFill.Mix(C.BadgeHard, 0.18f), C.ButtonBlue.Mix(C.GardenLeaf1, 0.12f),
+        };
+
+        /// <summary>The honey of its wood.</summary>
+        private static readonly Rgba Honey = C.WoodEdge.Mix(C.ButtonOrange, 0.42f);
+
+        private static readonly float[] Petal = Oval(0.6f, 1f), LeafShape = Oval(0.4f, 1f);
+
+        private static float[] Oval(float wide, float tall)
+        {
+            var shape = new float[24];
+            for (int i = 0; i < 12; i++)
+            {
+                float a = i * Pi / 6f;
+                shape[i * 2] = wide / 2f * MathF.Cos(a);
+                shape[(i * 2) + 1] = (tall / 2f) + (tall / 2f * MathF.Sin(a));
+            }
+
+            return shape;
+        }
+
+        /// <summary>The one picture the tables wear.</summary>
+        internal static readonly VolumeSheet Sheet = L.Sheet("boards/table", Paint, VolumeFamily.Lacquer, VolumeFamily.Satin);
+
+        private static void Paint(SheetPainter s)
+        {
+            // Five long planks, a dark seam between them, a nail at each end.
+            const int Boards = 5;
+            for (int i = 0; i < Boards; i++)
+            {
+                VolumeRegion board = Planks.Part(0f, i / (float)Boards, 1f, (i + 1f) / Boards);
+                s.Wood(board, SlingshotPhysicsMatcaps.Tone(Honey, 1.03f + (0.1f * (VolumeModelBuilder.Rand(7, i) - 0.5f)), -0.02f), 31 + (i * 7), 0.4f, 0.8f, 0.6f);
+            }
+
+            for (int i = 1; i < Boards; i++)
+            {
+                s.Groove(Planks, 0f, i / (float)Boards, 1f, i / (float)Boards, 0.02f, 1.2f);
+            }
+
+            s.Wood(Nose, SlingshotPhysicsMatcaps.Tone(Honey, 1.05f, 0f), 77, 0f, 0.8f, 0f);
+            s.Wood(Turning, SlingshotPhysicsMatcaps.Tone(Honey, 0.98f, 0.04f), 91, 0.3f, 0.85f, 0f);
+            s.LeafBlade(Blade, C.GardenLeaf1.Mix(C.LawnLight, 0.35f), 5);
+            for (int look = 0; look < Looks; look++)
+            {
+                Garland(s, Bands[look], Paints[look], 10, look);
+                Garland(s, FootBands[look], Paints[look], 10, look);
+            }
+        }
+
+        /// <summary>A painted band: daisies a step apart with a pair of leaves between them, pale against the paint, an even number of steps each side of the middle.</summary>
+        private static void Garland(SheetPainter s, VolumeRegion band, Rgba paint, int steps, int look)
+        {
+            float high = band.Height / (float)VolumeSheet.TexelsPerCell;
+            Rgba leaf = look == 0 ? C.LawnLight.Mix(C.CreamTop, 0.4f) : C.GardenLeaf1.Mix(C.CreamTop, 0.15f);
+            s.Each(band, (ref Texel px) =>
+            {
+                px.Set(paint);
+                px.A = 1f;
+                px.Light(0.06f * Noise.Fbm(px.X * 6f, px.Y * 30f, 2f, 3 + look, 2));
+                px.Light(-0.22f * SheetPainter.Smooth(0.22f, 0f, px.T));
+            });
+            for (int i = 0; i < steps; i++)
+            {
+                float at = (i + 0.5f) / steps, next = (i + 1f) / steps;
+                for (int k = 0; k < 5; k++)
+                {
+                    s.Stamp(band, Petal, at, 0.5f, high * 0.4f, k * 2f * Pi / 5f, Rgba.White.Mix(C.CreamTop, 0.4f), soft: 0.003f);
+                }
+
+                s.Stamp(band, Dot, at, 0.5f, high * 0.14f, 0f, C.MedalGold.Mix(C.ButtonOrange, 0.35f), soft: 0.003f);
+                if (i + 1 < steps)
+                {
+                    s.Stamp(band, LeafShape, next, 0.5f, high * 0.95f, Pi / 2.35f, leaf, soft: 0.003f);
+                    s.Stamp(band, LeafShape, next, 0.5f, high * 0.95f, -Pi / 2.35f, leaf, soft: 0.003f);
+                }
+            }
+        }
+
+        private static readonly float[] Dot = Ngon(12);
+
+        private static float[] Ngon(int n)
+        {
+            var shape = new float[n * 2];
+            for (int i = 0; i < n; i++)
+            {
+                shape[i * 2] = MathF.Cos(i * 2f * Pi / n);
+                shape[(i * 2) + 1] = MathF.Sin(i * 2f * Pi / n);
+            }
+
+            return shape;
+        }
+
+        // ---- The ground ----
+
+        /// <summary>The patch's picture: so many texels, seen flat on, so fewer up than across.</summary>
+        private const int EarthWidth = 760, EarthHeight = 240;
+
+        private static int s_earth = -1;
+
+        /// <summary>The trodden earth's picture (<see cref="SlingshotPhysicsMatcaps.Get"/>).</summary>
+        public static int Earth => s_earth >= 0 ? s_earth : s_earth = SlingshotPhysicsMatcaps.Sheet("sheet/boards/earth", EarthWidth, EarthHeight, EarthPixels);
+
+        /// <summary>The ground of a stage: a round patch under its tables, a little wider than they are together, and the shadows on it and on the lawn round it.</summary>
+        public static VolumeGround Ground(IReadOnlyList<PhysicsBoard> boards, float floor = PhysicsView.FloorY)
+        {
+            float x0 = float.MaxValue, x1 = float.MinValue, z0 = float.MaxValue, z1 = float.MinValue;
+            for (int i = 0; i < boards.Count; i++)
+            {
+                PhysicsBoard b = boards[i];
+                float reach = Math.Max(b.FootRadius + 1.2f, 0.42f * b.Width);
+                x0 = Math.Min(x0, b.X - reach);
+                x1 = Math.Max(x1, b.X + reach);
+                z0 = Math.Min(z0, b.Z);
+                z1 = Math.Max(z1, b.Z);
+            }
+
+            const float Rim = 0.45f, Before = 3.4f, Behind = 2.1f;
+            return new VolumeGround(floor, PhysicsView.Mid - 4.6f, PhysicsView.Mid + 4.6f, -4.1f, 4.1f, Earth, x0 - Rim, x1 + Rim, z0 - Before, z1 + Behind, C.LawnDark.Mix(C.MinigameShadow, 0.45f).Darken(0.5f).WithAlpha(0.42f));
+        }
+
+        private static byte[] EarthPixels(int w, int h)
+        {
+            var bytes = new byte[w * h * 4];
+            Rgba soil = C.StoneLip.Mix(C.ButtonOrange, 0.2f), light = C.WoodMid.Mix(C.ButtonOrange, 0.1f), deep = C.WoodDarkTop.Mix(C.StoneLip, 0.3f), grass = C.LawnLight, rim = C.LawnDark.Mix(C.LawnLight, 0.35f);
+            UiRaster.Rows(w, h, y =>
+            {
+                float v = ((y + 0.5f) / h * 2f) - 1f;
+                for (int x = 0; x < w; x++)
+                {
+                    float u = ((x + 0.5f) / w * 2f) - 1f, d = MathF.Sqrt((u * u) + (v * v)), a = MathF.Atan2(v, u), ca = MathF.Cos(a), sa = MathF.Sin(a);
+
+                    // The lawn's edge runs in and out, in tufts.
+                    float edge = 0.88f + (0.05f * Noise.Fbm(ca * 3f, sa * 3f, 1f, 11, 2)) + (0.035f * Noise.Value(ca * 19f, sa * 19f, 3f, 12));
+                    float px = u * 4f, pz = v * 2.6f, inside = edge - d;
+                    int at = ((y * w) + x) * 4;
+                    if (inside < -0.09f)
+                    {
+                        // Clear, in the rim's own colour: no dark fringe where the picture is drawn smaller.
+                        (bytes[at], bytes[at + 1], bytes[at + 2]) = (rim.R, rim.G, rim.B);
+                        continue;
+                    }
+
+                    float broad = Noise.Fbm(px * 0.9f, pz * 1.3f, 4f, 21, 3), fine = Noise.Fbm(px * 9f, pz * 12f, 5f, 22, 2);
+                    Texel t = default;
+                    t.Set(soil);
+                    t.Mix(light, SheetPainter.Smooth(-0.2f, 0.7f, broad + (0.5f * (1f - d))));
+                    t.Light((0.07f * fine) + (0.05f * broad));
+
+                    // Pebbles and dents, few.
+                    Noise.Cells(px * 3.1f, pz * 4.2f, 2f, 23, out float near, out _, out float id);
+                    float stone = id > 0.72f ? SheetPainter.Smooth(0.13f, 0.09f, near) : 0f, under = id > 0.72f ? SheetPainter.Smooth(0.2f, 0.12f, near) : 0f;
+                    t.Mix(deep, 0.5f * under * (1f - stone));
+                    t.Mix(C.StoneFace.Mix(light, 0.35f), stone * 0.85f);
+                    t.Mix(deep, 0.42f * SheetPainter.Smooth(0.16f, 0.02f, inside + (0.03f * fine)));
+
+                    // The grass laps over its rim: blades, the darker ones under.
+                    float blade = Noise.Value(ca * 46f, sa * 46f, 7f, 24), lap = 0.05f + (0.05f * blade);
+                    float over = SheetPainter.Smooth(lap, lap - 0.02f, inside);
+                    t.Mix(rim.Mix(grass, 0.5f + (0.5f * blade)), over);
+                    float alpha = SheetPainter.Smooth(-0.085f, -0.01f, inside);
+                    bytes[at] = SlingshotPhysicsMatcaps.B8(t.R);
+                    bytes[at + 1] = SlingshotPhysicsMatcaps.B8(t.G);
+                    bytes[at + 2] = SlingshotPhysicsMatcaps.B8(t.B);
+                    bytes[at + 3] = SlingshotPhysicsMatcaps.B8(alpha);
+                }
+            });
+            return bytes;
+        }
+    }
+}
