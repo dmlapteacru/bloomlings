@@ -123,6 +123,11 @@ for (int i = 0; i < args.Length; i++)
         // --slingshot-check <samples|game> <out dir> [kind,kind…]: the forms in many turns against a true depth picture (SlingshotFormCheck)
         return SlingshotFormCheck.Run(args[i + 1] == "samples" ? new SlingshotFormsDemo() : null, args[i + 2], i + 3 < args.Length && !args[i + 3].StartsWith("--", StringComparison.Ordinal) ? args[i + 3] : null);
     }
+    else if (args[i] == "--slingshot-table" && i + 1 < args.Length)
+    {
+        // --slingshot-table <out.png>: every look of the laid table's things, and three trial tables packed with them (SlingshotFormsGallery)
+        return SlingshotFormsGallery.Run(args[i + 1]);
+    }
     else if (args[i] == "--slingshot-film" && i + 4 < args.Length)
     {
         // --slingshot-film <table 1-6, or a trial pack: stall, cans, bricks, jars> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)

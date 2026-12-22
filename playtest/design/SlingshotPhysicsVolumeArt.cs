@@ -587,6 +587,10 @@ namespace Bloomlings.Playtest.Design
             public long FormKey(in VolumeItem item)
             {
                 // The table's things (SlingshotFormsTable).
+                if (SlingshotFormsTable.Draws(item.Kind))
+                {
+                    return SlingshotFormsTable.Key(item);
+                }
 
                 // The yard's things and the acorn (SlingshotFormsYard).
                 long yard = SlingshotFormsYard.Key(item);
@@ -601,6 +605,11 @@ namespace Bloomlings.Playtest.Design
             public void Form(VolumeModelBuilder m, in VolumeItem item)
             {
                 // The table's things (SlingshotFormsTable).
+                if (SlingshotFormsTable.Draws(item.Kind))
+                {
+                    SlingshotFormsTable.Build(m, item);
+                    return;
+                }
 
                 // The yard's things and the acorn (SlingshotFormsYard).
                 if (SlingshotFormsYard.Key(item) >= 0)
