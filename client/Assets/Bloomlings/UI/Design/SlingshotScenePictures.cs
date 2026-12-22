@@ -34,8 +34,8 @@ namespace Bloomlings.Client.UI.Design
     }
 
     /// <summary>
-    /// The owner's scene of Slingshot+'s page (the owner's pictures of 2026-12-14; plan slingshot-skins §3): the spring-fair
-    /// background behind everything, still when the world shakes; one of four tables with tablecloths drawn in three slices
+    /// The owner's scene of Slingshot+'s page (the owner's pictures of 2026-12-14; plan slingshot-skins §3): the meadow of
+    /// 2026-12-22 (a spring fair before) behind everything, still when the world shakes; one of four tables with tablecloths drawn in three slices
     /// at the physics table's place (the top with its cloth and apron, the left legs, the right legs), each at its piece's
     /// turn in the volumes' far-to-near order; and the "Twig's Slingshot" logo in the header's title place. Engine-free: the
     /// numbers here are the fitting tool's (<c>tools/slingshot-skins/prepare_scene.py</c>), the page draws them.
@@ -91,17 +91,14 @@ namespace Bloomlings.Client.UI.Design
         public static SlingshotTablePicture TableFor(int stage) => StageTables[((stage % StageTables.Length) + StageTables.Length) % StageTables.Length];
 
         /// <summary>The background's size as made (px; the build may store it smaller, the aspect is what counts).</summary>
-        public const int BackgroundWidth = 897, BackgroundHeight = 1752;
+        public const int BackgroundWidth = 802, BackgroundHeight = 1961;
 
         /// <summary>
-        /// The background's lawn row where things land, as a share of its height (row 1320 of the owner's second picture's
-        /// 1752, measured by eye): on a page that leaves room it is put on the floor line under the table's front edge; on
-        /// phones the picture covers the page's height and it lands near it.
+        /// The background's horizon, where its open lawn begins (row 780 of the owner's meadow's 1961, his picture of 2026-12-22),
+        /// as a share of its height: it goes on the camera's own horizon (<see cref="PhysicsView.HorizonV"/>), so the tables stand on
+        /// that lawn.
         /// </summary>
-        public const float BackgroundGround = 1320f / BackgroundHeight;
-
-        /// <summary>Where the background's open lawn starts in front of the fair's tents and target (row 940 of 1752), as a share of its height.</summary>
-        public const float BackgroundLawn = 940f / BackgroundHeight;
+        public const float BackgroundHorizon = 780f / BackgroundHeight;
 
         /// <summary>The whole table canvas on the page, its master px scaled to the page's cells.</summary>
         public static Box TableBox(VolumeViewport view)
@@ -151,15 +148,15 @@ namespace Bloomlings.Client.UI.Design
 
         /// <summary>
         /// The background on the page (the whole screen, <paramref name="page"/>): cover-fitted and centred across, as low or
-        /// high as puts its lawn row (<see cref="BackgroundGround"/>) on <paramref name="floorY"/> (the floor line under the
-        /// table's front edge) while it still covers the page; a picture of <paramref name="width"/> × <paramref name="height"/>.
+        /// high as puts its horizon (<see cref="BackgroundHorizon"/>) on <paramref name="horizonY"/> (the camera's) while it still
+        /// covers the page; a picture of <paramref name="width"/> × <paramref name="height"/>.
         /// </summary>
-        public static Box Backdrop(Box page, float floorY, int width, int height)
+        public static Box Backdrop(Box page, float horizonY, int width, int height)
         {
             float w = Math.Max(1, width), h = Math.Max(1, height);
             float scale = Math.Max(page.Width / w, page.Height / h);
             float drawnH = h * scale, drawnW = w * scale;
-            float top = floorY - (BackgroundGround * drawnH);
+            float top = horizonY - (BackgroundHorizon * drawnH);
             top = Math.Min(page.Top, Math.Max(page.Bottom - drawnH, top));
             float left = page.CenterX - (drawnW / 2f);
             return new Box(left, top, left + drawnW, top + drawnH);

@@ -256,7 +256,7 @@ namespace Bloomlings.Client.Tests
             Assert.That(renderer.Turned, Is.EqualTo(0));
             Assert.That(Frame(-0.2f).Count, Is.EqualTo(count));
             Assert.That(renderer.Version, Is.Not.EqualTo(version));
-            Assert.That(renderer.Turned, Is.EqualTo(0), "it slid: its drawing only moves");
+            Assert.That(renderer.Turned, Is.EqualTo(PhysicsView.Camera ? 1 : 0), "it slid: the camera sees it from another side; without perspective its drawing only moves");
             Assert.That(renderer.Relit, Is.InRange(1, 6), "it and what stood by it are lit again, not the whole wall");
         }
 
@@ -323,7 +323,7 @@ namespace Bloomlings.Client.Tests
         public void AHoop_LiesBeforeItsBodyInFront_AndBehindItAtTheBack_InEveryTurn()
         {
             var look = new FormLook((PhysicsItemKind.Keg, Hooped));
-            float Cos = (float)Math.Cos(PhysicsView.Pitch), Sin = (float)Math.Sin(PhysicsView.Pitch);
+            (float tx, float ty, float tz) = PhysicsView.Toward(0f, 0f, 0f);
             foreach ((float x, float y, float z) in new[] { (0f, 1f, 0f), (1f, 0f, 0f), (0f, 0f, 1f), (0.6f, 0.3f, 0.7f) })
             {
                 for (int step = 0; step < 90; step++)
@@ -335,7 +335,7 @@ namespace Bloomlings.Client.Tests
                         // Points of the hoop's outer side: seen when they face the viewer, unless the body's end stands before them.
                         double a = (k * Math.PI / 12.0) + 0.05;
                         (float nx, float ny, float nz) = turn.Rotate((float)Math.Cos(a), 0f, (float)Math.Sin(a));
-                        if ((ny * Sin) - (nz * Cos) < 0.25f)
+                        if ((nx * tx) + (ny * ty) + (nz * tz) < 0.25f)
                         {
                             continue;
                         }
@@ -348,7 +348,7 @@ namespace Bloomlings.Client.Tests
                     foreach (float end in new[] { -0.4f, 0.4f })
                     {
                         (float ex, float ey, float ez) = turn.Rotate(0f, end, 0f);
-                        if (((ey * Sin) - (ez * Cos)) / 0.4f > 0.1f)
+                        if (((ex * tx) + (ey * ty) + (ez * tz)) / 0.4f > 0.1f)
                         {
                             (float u, float v, _) = PhysicsView.Project(ex, ey, ez);
                             Assert.That(Seen(list, u, v), Is.EqualTo(end > 0f ? 1 : 2), $"an end after {step} steps about ({x}, {y}, {z})");
@@ -402,7 +402,7 @@ namespace Bloomlings.Client.Tests
             double before = -1.0, greatest = 0.0, most = 0.0, least = double.MaxValue;
             for (int f = 0; f < 720; f++)
             {
-                VolumeDrawList list = Draw(look, new VolumeItem(PhysicsItemKind.Can, 0f, 0f, 0f, PhysicsRotation.About(0f, 0f, 1f, f * (float)Math.PI / 360f)));
+                VolumeDrawList list = Draw(look, new VolumeItem(PhysicsItemKind.Can, PhysicsView.Mid, 0f, 0f, PhysicsRotation.About(0f, 0f, 1f, f * (float)Math.PI / 360f)));
                 double light = 0.0;
                 for (int c = 0; c < list.Count; c++)
                 {
@@ -418,7 +418,7 @@ namespace Bloomlings.Client.Tests
                             float a = k / 8f, b = (1f - a) * 0.5f;
                             float s = (a * list.Texels[p * 2]) + (b * (list.Texels[q * 2] + list.Texels[r * 2])), t = (a * list.Texels[(p * 2) + 1]) + (b * (list.Texels[(q * 2) + 1] + list.Texels[(r * 2) + 1]));
                             int x = Math.Max(0, Math.Min(glints.Width - 1, (int)(s * glints.Width))), y = Math.Max(0, Math.Min(glints.Height - 1, (int)(t * glints.Height)));
-                            light += area * u * bytes[(((y * glints.Width) + x) * 4) + 3] / 255.0 * (list.Tints[p] >> 24) / 255.0;
+                            light += area * (u - PhysicsView.Mid) * bytes[(((y * glints.Width) + x) * 4) + 3] / 255.0 * (list.Tints[p] >> 24) / 255.0;
                         }
                     }
                 }

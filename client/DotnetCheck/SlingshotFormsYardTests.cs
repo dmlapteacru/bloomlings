@@ -332,7 +332,9 @@ namespace Bloomlings.Client.Tests
             }
 
             float one = Wide(1f), small = Wide(0.4f);
-            Assert.That(one, Is.EqualTo(1f).Within(0.06f));
+            // A cell before the table's middle: a little bigger through the camera.
+            float near = PhysicsView.ScaleAt(PhysicsView.Project(0f, 0.05f, -1f).Depth);
+            Assert.That(one, Is.EqualTo(near).Within(0.06f));
             Assert.That(small, Is.EqualTo(0.4f * one).Within(0.03f));
         }
 

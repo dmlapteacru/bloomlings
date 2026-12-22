@@ -18,6 +18,9 @@ namespace Bloomlings.Client.Tests
     /// </summary>
     public class SlingshotPhysicsVolumeTests
     {
+        [TearDown]
+        public void Back() => PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
+
         private const float Close = 1e-3f;
 
         /// <summary>The table's middle, where the tests set their things down.</summary>
@@ -425,6 +428,8 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void EveryKindInEveryPose_HasAnEdge_WithinItsProjectedBox()
         {
+            // Without the camera, where it holds exactly: through it a plain part's edge is drawn at its middle's scale (the game's things are forms).
+            PhysicsView.CameraDegrees = 0f;
             foreach (PhysicsItemKind kind in Enum.GetValues(typeof(PhysicsItemKind)))
             {
                 foreach (PhysicsPose pose in Enum.GetValues(typeof(PhysicsPose)))

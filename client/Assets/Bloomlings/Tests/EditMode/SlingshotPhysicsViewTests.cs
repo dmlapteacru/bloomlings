@@ -7,8 +7,8 @@ using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 namespace Bloomlings.Client.Tests
 {
     /// <summary>
-    /// Slingshot+'s view (<see cref="PhysicsView"/>): the parallel projection of the game and, behind its one switch
-    /// (<see cref="PhysicsView.CameraDegrees"/>, off), a gentle camera. Everything goes by it: where a point shows and back, a tap's
+    /// Slingshot+'s view (<see cref="PhysicsView"/>): the game's gentle camera and, behind its one switch
+    /// (<see cref="PhysicsView.CameraDegrees"/>), the parallel projection it had before. Everything goes by it: where a point shows and back, a tap's
     /// line into the scene, what shows bigger, which sides show, what stands before what; and the sun's shadows
     /// (<see cref="VolumeSun"/>), which no view moves.
     /// </summary>
@@ -17,14 +17,21 @@ namespace Bloomlings.Client.Tests
         private const float Close = 2e-3f;
 
         [TearDown]
-        public void Off() => PhysicsView.CameraDegrees = 0f;
+        public void Back() => PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
 
         [Test]
-        public void TheCamera_IsOff_UntilItIsAskedFor()
+        public void TheCamera_IsOn_AndGentle()
         {
-            // Constitution VII: no perspective in the game until the owner says so.
-            Assert.That(PhysicsView.CameraDegrees, Is.EqualTo(0f));
-            Assert.That(PhysicsView.Camera, Is.False);
+            // Constitution VII: one fixed viewpoint with a gentle perspective (the owner, 2026-12-22).
+            Assert.That(PhysicsView.CameraDegrees, Is.EqualTo(PhysicsView.GentleCamera).And.InRange(20f, 32f));
+            Assert.That(PhysicsView.Camera, Is.True);
+            Assert.That(PhysicsView.ScaleAt(3f), Is.InRange(0.8f, 0.95f));
+
+            // What lies far off on the ground comes to the horizon, which the background's goes on.
+            Assert.That(PhysicsView.Project(PhysicsView.Mid, PhysicsView.FloorY, 20000f).V, Is.EqualTo(PhysicsView.HorizonV).Within(0.01f));
+            float horizon = PhysicsView.HorizonV;
+            PhysicsView.CameraDegrees = 0f;
+            Assert.That(PhysicsView.HorizonV, Is.EqualTo(horizon));
             Assert.That(PhysicsView.ScaleAt(3f), Is.EqualTo(1f));
             Assert.That(PhysicsView.Pitch, Is.InRange(0.1f, 0.28f), "nearly level at the table's top, the ground still wide enough to land on");
         }
@@ -56,6 +63,7 @@ namespace Bloomlings.Client.Tests
         [Test]
         public void TheCamera_DrawsWhatIsNearBigger_AndLeavesTheTablesMiddleWhereItWas()
         {
+            PhysicsView.CameraDegrees = 0f;
             (float u, float v, float d) = PhysicsView.Project(PhysicsView.Mid, 0f, 0f);
             float Wide(float z) => PhysicsView.Project(3f, 0f, z).U - PhysicsView.Project(2f, 0f, z).U;
             Assert.That(Wide(-2f), Is.EqualTo(Wide(2f)).Within(1e-4f));
@@ -168,6 +176,7 @@ namespace Bloomlings.Client.Tests
                 return n;
             }
 
+            PhysicsView.CameraDegrees = 0f;
             int edge = Right(Draw(crate));
             PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
             VolumeRenderer seen = Draw(crate);

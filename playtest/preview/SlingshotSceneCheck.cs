@@ -57,7 +57,7 @@ namespace Bloomlings.Playtest.Preview
                 float now = 0f;
                 for (int shot = 0; shot < 2; shot++)
                 {
-                    PhysicsView.CameraDegrees = 0f;
+                    PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
                     for (int i = 0; i < 40; i++)
                     {
                         session.Update(now += 1f / 60f);
@@ -66,7 +66,7 @@ namespace Bloomlings.Playtest.Preview
                     session.FireAt(shot == 0 ? 1.3f : 3.6f, shot == 0 ? 1.1f : 0.5f);
                     for (int i = 0; i < 150; i++)
                     {
-                        PhysicsView.CameraDegrees = 0f;
+                        PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
                         session.Update(now += 1f / 60f);
                         if (i % 6 == 0)
                         {
@@ -105,7 +105,7 @@ namespace Bloomlings.Playtest.Preview
                 }
             }
 
-            PhysicsView.CameraDegrees = 0f;
+            PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
             Tell($"{moments} moments of the six stages", all, wrong);
             Console.WriteLine($"{missed} of {taps} taps well inside a thing's picture strike another ({100.0 * missed / Math.Max(1, taps):0.00} %)");
             return 0;

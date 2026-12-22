@@ -1,4 +1,4 @@
-"""Slingshot+'s scene pictures (the owner's AI-made pictures of 2026-12-14): the spring-fair background, four tables with
+"""Slingshot+'s scene pictures (the owner's AI-made pictures of 2026-12-14): the background, four tables with
 tablecloths and the "Twig's Slingshot" logo, prepared for the page (product/plans/slingshot-skins-2026-12-14.md §3,
 product/previews/slingshot-skins-2026-12-14/templates/README.md "The scene").
 
@@ -71,17 +71,15 @@ TABLES = [
     ('slingshot-table-pink', 'table-pink-dots.png', 590),
     ('slingshot-table-blue', 'table-blue-stripes.png', 650),
 ]
-BACKGROUND = ('slingshot-background.jpg', 'background-spring-fair-2.png')
+BACKGROUND = ('slingshot-background.jpg', 'background-spring-meadow.png')
 LOGO = ('slingshot-logo.png', 'slingshot-logo.png')
 LOGO_WIDTH = 768        # a little over twice its width in the header on a 1080 px page (about 340 px)
 JPEG_QUALITY = 90       # as the backgrounds (specs/005-reference-look/pictures.md B)
 
-# The background's rows (px of the owner's second picture, 897 x 1752, of 2026-12-14: the fair without the blossoming
-# tree and the front flowers, the first one's background-spring-fair.png kept as source), measured by eye: where the open
-# lawn starts in front of the fair's tents and target, and a lawn row where things land (the game puts it on the floor
-# line under the table's front edge when the page leaves room; on phones the picture covers the page's height).
-BACKGROUND_LAWN_ROW = 940
-BACKGROUND_GROUND_ROW = 1320
+# The background's horizon (px of the owner's meadow of 2026-12-22, 802 x 1961, measured on its rows), where the open lawn begins;
+# the game puts it on its camera's horizon. The fairs before it, background-spring-fair-2.png (in the game until then: its big
+# tents and target stood right behind the things) and background-spring-fair.png, are kept as sources.
+BACKGROUND_HORIZON_ROW = 780
 
 
 def sha(path):
@@ -327,7 +325,7 @@ def main(argv):
     bg.save(out, 'JPEG', quality=JPEG_QUALITY, optimize=True, subsampling=2)
     record['background'] = {
         'picture': bg_out, 'source': 'tools/slingshot-skins/source/scene/' + bg_file, 'sourceSha256': sha(path),
-        'width': bg.width, 'height': bg.height, 'lawnRow': BACKGROUND_LAWN_ROW, 'groundRow': BACKGROUND_GROUND_ROW,
+        'width': bg.width, 'height': bg.height, 'horizonRow': BACKGROUND_HORIZON_ROW,
         'sha256': sha(out), 'bytes': os.path.getsize(out),
     }
     print('%s: %d x %d, JPEG q%d, %d bytes' % (bg_out, bg.width, bg.height, JPEG_QUALITY, os.path.getsize(out)))

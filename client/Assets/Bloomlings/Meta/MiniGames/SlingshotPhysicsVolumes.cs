@@ -283,9 +283,10 @@ namespace Bloomlings.Client.Meta.MiniGames
     /// The scene's one fixed viewpoint (the owner's choice of 2026-12-14, "volumetric shapes": constitution VII as amended for the
     /// mini-games): world units are cells, x along the table to the right, y up, z away from the viewer; the table's top is y = 0
     /// over x from 0 to <see cref="TableWidth"/> and z from −<see cref="TableDepth"/>/2 (its front edge) to +<see cref="TableDepth"/>/2.
-    /// The viewer looks along +z from a little above (<see cref="Pitch"/>), with no perspective: a world point maps to the view plane
-    /// at (U, V) = (x, y·cos p + z·sin p), U to the right and V up, and lies <c>Depth</c> = z·cos p − y·sin p into the scene (larger is
-    /// farther). A tap on the page is a point of the view plane; the acorn flies along the view's line through it.
+    /// The viewer looks along +z from a little above (<see cref="Pitch"/>) through a gentle camera since the owner's word of 2026-12-22
+    /// ("with perspective", <see cref="CameraDegrees"/>; none before): a world point lies at (x, y·cos p + z·sin p) of the view, U to the
+    /// right and V up, and <c>Depth</c> = z·cos p − y·sin p into the scene (larger is farther), and is drawn the smaller the farther it
+    /// lies. A tap on the page is a point of the view plane; the acorn flies along the view's line through it.
     /// </summary>
     public static class PhysicsView
     {
@@ -323,8 +324,8 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The one switch of the camera's perspective: its angle of view (degrees) over <see cref="CameraSpan"/> cells of the
-        /// view plane's height, 0 (the game's: constitution VII allows none until the owner says so) for the parallel projection.
-        /// 25 to 30 is a gentle one. Everything goes by it: <see cref="Project"/>, <see cref="Unproject"/>, a tap's ray
+        /// view plane's height, the game's <see cref="GentleCamera"/> (the owner's word of 2026-12-22, constitution VII), 0 for the
+        /// parallel projection it had before, kept for the comparison pictures and the tests. Everything goes by it: <see cref="Project"/>, <see cref="Unproject"/>, a tap's ray
         /// (<see cref="Ray"/>), which sides show, what stands before what, the light. The view plane goes through the world's
         /// origin (the table's front to back middle), so what stands in the table's middle keeps its size and its place on the page.
         /// </summary>
@@ -334,17 +335,22 @@ namespace Bloomlings.Client.Meta.MiniGames
             set
             {
                 s_degrees = Math.Max(0f, Math.Min(60f, value));
-                s_eye = s_degrees > 0f ? CameraSpan / 2f / (float)Math.Tan(s_degrees * Math.PI / 360.0) : float.PositiveInfinity;
+                s_eye = s_degrees > 0f ? EyeOf(s_degrees) : float.PositiveInfinity;
             }
         }
 
         /// <summary>The page's scene is about so many cells high; the camera looks at the view-plane point (<see cref="Mid"/>, <see cref="EyeV"/>).</summary>
         public const float CameraSpan = 9.5f, EyeV = -0.9f;
 
-        /// <summary>A gentle camera's angle, for the comparison pictures and the tests.</summary>
+        /// <summary>The game's camera: a gentle angle of view.</summary>
         public const float GentleCamera = 28f;
 
-        private static float s_degrees, s_eye = float.PositiveInfinity;
+        private static float s_degrees = GentleCamera, s_eye = EyeOf(GentleCamera);
+
+        private static float EyeOf(float degrees) => CameraSpan / 2f / (float)Math.Tan(degrees * Math.PI / 360.0);
+
+        /// <summary>Where the level ground's horizon shows on the view plane (V), the game's camera's also while the perspective is off.</summary>
+        public static float HorizonV => EyeV + ((s_degrees > 0f ? s_eye : EyeOf(GentleCamera)) * (Sin / Cos));
 
         /// <summary>Whether the camera's perspective is on.</summary>
         public static bool Camera => s_degrees > 0f;

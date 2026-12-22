@@ -563,7 +563,7 @@ namespace Bloomlings.Client.Tests
                 using var game = On(P(spec.Kind, Mid, 0f, PhysicsPose.Upright, span));
                 PhysicsItem item = game.Items.Single();
                 game.AddAcorns(1);
-                (float u, float v) = On(game, item, spec.Kind == PhysicsItemKind.WateringCan ? -0.2f : 0f, 0.3f);
+                (float u, float v) = spec.Kind == PhysicsItemKind.WateringCan ? On(game, item, 0f, 0.1f) : On(game, item, 0f, 0.3f);
                 Assert.That(game.FireAt(u, v), Is.True);
                 float up = 0f;
                 while (game.Busy)

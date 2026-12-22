@@ -195,7 +195,7 @@ namespace Bloomlings.Client.Tests
             }
             finally
             {
-                PhysicsView.CameraDegrees = 0f;
+                PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
             }
         }
 

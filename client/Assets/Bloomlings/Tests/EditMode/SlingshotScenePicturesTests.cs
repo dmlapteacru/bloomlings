@@ -115,29 +115,23 @@ namespace Bloomlings.Client.Tests
         }
 
         [Test]
-        public void TheBackground_CoversEveryPage_WithTheTableAndTheFloorOnItsLawn()
+        public void TheBackground_CoversEveryPage_WithItsHorizonOnTheCameras_AndTheTablesOnItsLawn()
         {
             foreach ((SlingshotRegions r, Box safe, Box page, _) in Pages())
             {
                 string shape = page.ToString();
-                (_, float floor) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, PhysicsView.FloorY, PhysicsView.Front);
-                Box bg = SlingshotScenePictures.Backdrop(page, floor, SlingshotScenePictures.BackgroundWidth, SlingshotScenePictures.BackgroundHeight);
+                float horizonY = SlingshotPhysicsLook.HorizonY(r);
+                Box bg = SlingshotScenePictures.Backdrop(page, horizonY, SlingshotScenePictures.BackgroundWidth, SlingshotScenePictures.BackgroundHeight);
                 Assert.That(bg.Left <= page.Left + Close && bg.Top <= page.Top + Close && bg.Right >= page.Right - Close && bg.Bottom >= page.Bottom - Close, Is.True, shape + ": no gap");
                 Assert.That(bg.Width / bg.Height, Is.EqualTo(SlingshotScenePictures.BackgroundWidth / (float)SlingshotScenePictures.BackgroundHeight).Within(Close), shape + ": its aspect kept");
                 Assert.That(bg.CenterX, Is.EqualTo(r.Shelves.CenterX).Within(Close), shape + ": centred on the table");
 
-                // The floor line where things land, and the table's top, are on the open lawn in front of the fair.
-                float floorShare = (floor - bg.Top) / bg.Height;
-                Assert.That(floorShare, Is.InRange(SlingshotScenePictures.BackgroundLawn + 0.1f, 0.9f), shape + ": the floor on the lawn");
-                (_, float topFront) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, 0f, PhysicsView.Front);
-                Assert.That((topFront - bg.Top) / bg.Height, Is.GreaterThan(SlingshotScenePictures.BackgroundLawn), shape + ": the table stands on the lawn");
-
-                // On a phone the picture covers the page's height exactly; with room to spare the lawn row goes on the floor line.
-                if (Math.Abs(bg.Height - page.Height) > 1f)
-                {
-                    float spare = Math.Abs((bg.Top + (SlingshotScenePictures.BackgroundGround * bg.Height)) - floor);
-                    Assert.That(spare < 1f || bg.Top >= page.Top - Close || bg.Bottom <= page.Bottom + Close, Is.True, shape + ": the lawn row on the floor line unless that leaves a gap");
-                }
+                // The painted horizon on the camera's, or where the picture is no taller than the page needs, a little over it (the
+                // sky's top on the page's); never under it, nor near a table's top.
+                float painted = bg.Top + (SlingshotScenePictures.BackgroundHorizon * bg.Height);
+                Assert.That(painted, Is.InRange(horizonY - (bg.Top > page.Top - Close ? page.Width * 0.2f : Close), horizonY + Close), shape + ": the horizon");
+                (_, float top) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, 0f, PhysicsView.Back);
+                Assert.That(top, Is.GreaterThan(painted + r.Cell), shape + ": the tables stand on the lawn");
             }
         }
 

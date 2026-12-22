@@ -267,6 +267,9 @@ namespace Bloomlings.Client.UI.Design
             return ToScreen(r, pu, pv);
         }
 
+        /// <summary>The camera's horizon on the page (y), where the background's goes (<see cref="SlingshotScenePictures.Backdrop"/>).</summary>
+        public static float HorizonY(SlingshotRegions r) => ToScreen(r, 0f, PhysicsView.HorizonV).Y;
+
         /// <summary>The pouch at rest on the page, as a view-plane point (the drawn stand-in's band is drawn back from it).</summary>
         public static (float X, float Y) Pouch(SlingshotRegions r)
         {

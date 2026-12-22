@@ -30,7 +30,7 @@ namespace Bloomlings.Playtest.Design
 
         private const int RingPoints = 44;
 
-        /// <summary>The painter's name of the owner's spring-fair background (a JPEG in the Decor folder).</summary>
+        /// <summary>The painter's name of the owner's background, a wide meadow (a JPEG in the Decor folder).</summary>
         public static readonly string Background = PainterBase.DecorPrefix + OwnerPictures.SlingshotBackgroundFile;
 
         /// <summary>Whether the build carries the owner's background (else the drawn garden stands in).</summary>
@@ -38,8 +38,8 @@ namespace Bloomlings.Playtest.Design
 
         /// <summary>
         /// The scene's backdrop, the page's whole height, drawn before the shaking world (it stays still): the owner's
-        /// spring-fair background (<see cref="SlingshotScenePictures.Backdrop"/>: covering the page, its lawn under and round
-        /// the table, the floor line where things land on it), or while it is missing the drawn garden: the sky from the top
+        /// meadow (<see cref="SlingshotScenePictures.Backdrop"/>: covering the page, its horizon on the camera's, its lawn under
+        /// and round the tables), or while it is missing the drawn garden: the sky from the top
         /// down to the horizon behind the table (<see cref="SlingshotPhysicsLook.Ground"/>), soft far and near hills on it,
         /// then the lawn down to the page's bottom with a few tufts of grass.
         /// </summary>
@@ -48,8 +48,8 @@ namespace Bloomlings.Playtest.Design
             p.Mark("ui.minigame.ground");
             if (HasBackground(p))
             {
-                (_, float floor) = SlingshotPhysicsLook.Project(r, PhysicsView.Mid, SlingshotPhysicsLook.FloorY, PhysicsView.Front);
-                p.Sprite(Background, SlingshotScenePictures.Backdrop(new Box(0f, 0f, width, height), floor, SlingshotScenePictures.BackgroundWidth, SlingshotScenePictures.BackgroundHeight));
+                float horizonY = SlingshotPhysicsLook.HorizonY(r);
+                p.Sprite(Background, SlingshotScenePictures.Backdrop(new Box(0f, 0f, width, height), horizonY, SlingshotScenePictures.BackgroundWidth, SlingshotScenePictures.BackgroundHeight));
                 return;
             }
 

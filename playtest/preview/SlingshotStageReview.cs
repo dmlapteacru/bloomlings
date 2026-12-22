@@ -99,7 +99,7 @@ namespace Bloomlings.Playtest.Preview
         private static void Scene(SkiaPainter p, string scene, float degrees, out SlingshotRegions regions)
         {
             // The game plays with the parallel view either way: the very same moment, seen through the one and the other.
-            PhysicsView.CameraDegrees = 0f;
+            PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
             SlingshotRegions r = regions = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
             var session = new SlingshotPhysicsSession();
             float now = 0f;
@@ -169,7 +169,7 @@ namespace Bloomlings.Playtest.Preview
             }
 
             SlingshotPhysicsScreen.AtTheBottom(p, r, session, now);
-            PhysicsView.CameraDegrees = 0f;
+            PhysicsView.CameraDegrees = PhysicsView.GentleCamera;
         }
 
         /// <summary>Every scene (or the named ones) on a 19.5:9 page, as pictures in <paramref name="folder"/>; the first and the pair on all three shapes.</summary>
