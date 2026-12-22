@@ -378,10 +378,10 @@ namespace Bloomlings.Pipeline.Tests.Rounds
             {
                 Assert.That(pairs, Has.Count.EqualTo(276), "24 materials give 276 pairs");
                 Assert.That(RoundReadability.Gate(pairs), Is.Empty);
-                Assert.That(pairs.Min(p => p.Normal), Is.GreaterThanOrEqualTo(10));
+                Assert.That(pairs.Min(p => p.Normal), Is.GreaterThanOrEqualTo(20), "the owner's word of 2026-12-22, tones told apart: the closest pair 20.2 (14.0 before)");
                 Assert.That(report["passes"]!.Value<bool>(), Is.True);
-                Assert.That(report["mergingSimulatedPairs"]!.Value<int>(), Is.EqualTo(29), "research R6: 11 pairs of the 16 merge for colour-blind players, 29 of the 24 (2026-11-01)");
-                Assert.That(pairs.Single(p => p.A.Code == 'V' && p.B.Code == 'N').DeltaE[Readability.Vision.Protanopia], Is.LessThan(1), "Слива/Глубина 0.7 under protanopia");
+                Assert.That(report["mergingSimulatedPairs"]!.Value<int>(), Is.EqualTo(29), "research R6: 11 pairs of the 16 merge for colour-blind players, 29 of the 24 (2026-11-01, and on the palette of 2026-12-22)");
+                Assert.That(pairs.Single(p => p.A.Code == 'V' && p.B.Code == 'N').DeltaE[Readability.Vision.Protanopia], Is.EqualTo(4.2).Within(0.05), "Слива/Глубина under protanopia (0.7 before the palette of 2026-12-22)");
             });
         }
 
