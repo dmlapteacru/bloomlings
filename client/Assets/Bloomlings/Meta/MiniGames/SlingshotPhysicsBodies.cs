@@ -55,6 +55,9 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         private static readonly Action<Arbiter> s_pair = Pair;
 
+        /// <summary>The contacts of a body made elsewhere (the acorn) take the pair's grip and bounce too.</summary>
+        public static void Pairs(RigidBody body) => body.BeginCollide += s_pair;
+
         /// <summary>
         /// Two bodies start to touch: their contact takes the pair's grip and bounce (the engine would take the larger of the two).
         /// Called for each of the two; the second time changes nothing.
@@ -561,6 +564,13 @@ namespace Bloomlings.Client.Meta.MiniGames
     internal sealed class PhysicsRolling
     {
         private readonly IReadOnlyList<PhysicsItem> _items;
+
+        /// <summary>The shot's acorn while it is in the world: it rolls to a stop as the items do.</summary>
+        public PhysicsAcorn? Acorn { get; set; }
+
+        /// <summary>A body's lever arm: an item's or the acorn's own, 0 for the table's.</summary>
+        private static float ArmOf(RigidBody body) => body.Tag is PhysicsItem item ? item.Arm : body.Tag is PhysicsAcorn ? SlingshotPhysicsGame.AcornArm : 0f;
+
         private Dictionary<ArbiterKey, JVector> _held = new Dictionary<ArbiterKey, JVector>(), _next = new Dictionary<ArbiterKey, JVector>();
 
         public PhysicsRolling(IReadOnlyList<PhysicsItem> items)
@@ -583,9 +593,9 @@ namespace Bloomlings.Client.Meta.MiniGames
                 return;
             }
 
-            for (int i = 0; i < _items.Count; i++)
+            for (int i = 0; i < _items.Count + (Acorn != null ? 1 : 0); i++)
             {
-                RigidBody body = _items[i].Body;
+                RigidBody body = i < _items.Count ? _items[i].Body : Acorn!.Body;
                 bool awake = body.IsActive;
                 if (!awake && !after)
                 {
@@ -595,14 +605,14 @@ namespace Bloomlings.Client.Meta.MiniGames
                 foreach (Arbiter arbiter in body.Contacts)
                 {
                     RigidBody other = arbiter.Body1 == body ? arbiter.Body2 : arbiter.Body1;
-                    var its = other.Tag as PhysicsItem;
-                    if (its != null && arbiter.Body1 != body)
+                    bool its = other.Tag is PhysicsItem || other.Tag is PhysicsAcorn;
+                    if (its && arbiter.Body1 != body)
                     {
                         // A pair of items is held once, from its first body.
                         continue;
                     }
 
-                    float arm = _items[i].Arm + (its != null ? its.Arm : 0f);
+                    float arm = ArmOf(body) + ArmOf(other);
                     if (arm <= 0f)
                     {
                         continue;
@@ -623,7 +633,7 @@ namespace Bloomlings.Client.Meta.MiniGames
 
                     if (!after)
                     {
-                        Turn(body, its != null ? other : null, held);
+                        Turn(body, its ? other : null, held);
                         continue;
                     }
 
@@ -636,14 +646,14 @@ namespace Bloomlings.Client.Meta.MiniGames
                         // The turning impulse that would stop the spin left between them.
                         JVector axis = spin * (1f / speed);
                         float ease = JVector.Dot(axis, JVector.Transform(axis, body.Data.InverseInertiaWorld))
-                            + (its != null ? JVector.Dot(axis, JVector.Transform(axis, other.Data.InverseInertiaWorld)) : 0f);
+                            + (its ? JVector.Dot(axis, JVector.Transform(axis, other.Data.InverseInertiaWorld)) : 0f);
                         hold -= axis * (speed / ease);
                     }
 
                     // No more than the resistance has.
                     float length = hold.Length();
                     hold = length > most ? hold * (most / length) : hold;
-                    Turn(body, its != null ? other : null, hold - held);
+                    Turn(body, its ? other : null, hold - held);
                     if (most > 0f)
                     {
                         _next[data.Key] = hold;

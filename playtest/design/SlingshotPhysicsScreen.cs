@@ -122,11 +122,11 @@ namespace Bloomlings.Playtest.Design
             ReachedAt = -1f;
         }
 
-        /// <summary>A round that starts at table <paramref name="stage"/> (from 0), for the review tools.</summary>
-        internal void Show(int stage)
+        /// <summary>A round that starts at table <paramref name="stage"/> (from 0) of the game's or of <paramref name="stages"/>, for the review tools.</summary>
+        internal void Show(int stage, IReadOnlyList<PhysicsStage>? stages = null)
         {
             Game.Dispose();
-            Game = new SlingshotPhysicsGame(PhysicsItems.Stages, stage);
+            Game = new SlingshotPhysicsGame(stages ?? PhysicsItems.Stages, stage);
             WindUp.Reset();
         }
 
@@ -256,6 +256,7 @@ namespace Bloomlings.Playtest.Design
             p.PushTransform(dx * r.Cell, dy * r.Cell, 1f, 0f, 0f);
             SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
             Scene(p, r, s);
+            Trail(p, r, s);
             Puffs(p, r, game);
             Debris(p, r, game);
             Pop(p, r, game);
@@ -314,6 +315,7 @@ namespace Bloomlings.Playtest.Design
             p.PushTransform(dx * r.Cell, dy * r.Cell, 1f, 0f, 0f);
             SlingshotPhysicsArt.Patch(p, r, earth: !SlingshotPhysicsArt.HasBackground(p));
             Scene(p, r, s);
+            Trail(p, r, s);
             Puffs(p, r, game);
             Debris(p, r, game);
             Pop(p, r, game);
@@ -729,8 +731,8 @@ namespace Bloomlings.Playtest.Design
         /// The scene's volumes, built and painted in one go: the table (the owner's picture of the stage in slices at its
         /// physics pieces' turns, or the drawn table), every item on it as its body is (turned, its damage, a white flash after
         /// a hit, fading out of sight once it has fallen behind the table), and the acorn: flying from the pouch into the
-        /// scene to the point it strikes, then bouncing off and dropping to the ground in front of the table. The draw list it
-        /// painted.
+        /// scene to the point it strikes, then as its body is, among the items (<see cref="SlingshotPhysicsGame.Acorn"/>). The
+        /// draw list it painted.
         /// </summary>
         internal static VolumeDrawList Scene(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s)
         {
@@ -775,52 +777,64 @@ namespace Bloomlings.Playtest.Design
         }
 
         /// <summary>
-        /// The acorn of the current shot as a volume: in flight from the pouch where the release left it (the owner's release
-        /// frame's pouch point, else the drawn band's full draw) to the strike, then spent, dropping to the ground; a miss flies
-        /// on past the point it was aimed at into the scene and fades away.
+        /// The acorn of the current shot as a volume, one of the scene's: in flight from the pouch where the release left it (the
+        /// owner's release frame's pouch point, else the drawn band's full draw) to the strike, then where its body is and as it is
+        /// turned, going out of sight behind the table as the items do, or into the distance when it flies on past everything.
         /// </summary>
         private static void AddAcorn(VolumeRenderer renderer, SlingshotRegions r, SlingshotPhysicsGame game, TwigSlingAnimation? twig)
         {
-            if (game.Strike is not { } strike)
-            {
-                return;
-            }
-
             const float Size = SlingshotPhysicsLook.AcornCells;
-            float since = game.Time - strike.FiredAt;
-            (float rx, float ry) = SlingshotPhysicsLook.ReleasePouch(r, twig);
-            (float u0, float v0) = SlingshotPhysicsLook.ToWorld(r, rx, ry);
-            float depth0 = PhysicsView.Project(SlingshotPhysicsGame.PouchX, SlingshotPhysicsGame.PouchY, SlingshotPhysicsGame.PouchZ).Depth;
-            if (!strike.Struck)
+            if (game.Acorn is { } acorn)
             {
-                (float x, float y, float z, float scale) = SlingshotPhysicsLook.Flight(u0, v0, depth0, strike.X, strike.Y, strike.Z, since / SlingshotPhysicsGame.FlightSeconds);
-                SlingshotPhysicsVolumeArt.AddAcorn(renderer, x, y, z, Size * scale, Tumble(since * 14f));
-                return;
-            }
-
-            if (game.StruckId < 0)
-            {
-                // Nothing stood where it was aimed: it carries on into the scene, never bouncing off thin air.
-                float flights = 1f + ((game.Time - strike.StrikeAt) / SlingshotPhysicsGame.FlightSeconds);
-                (float mx, float my, float mz, float mscale, float malpha) = SlingshotPhysicsLook.FlightOn(u0, v0, depth0, strike.X, strike.Y, strike.Z, flights);
-                if (malpha > 0f)
+                float alpha = SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ);
+                if (alpha > 0.01f)
                 {
-                    SlingshotPhysicsVolumeArt.AddAcorn(renderer, mx, my, mz, Size * mscale, Tumble(since * 14f), malpha);
+                    SlingshotPhysicsVolumeArt.AddAcorn(renderer, acorn.X, acorn.Y, acorn.Z, Size * SlingshotPhysicsLook.AcornFar, acorn.Rotation, alpha);
                 }
-
-                return;
             }
-
-            (float sx, float sy, float sz, float alpha, float spin) = SlingshotPhysicsLook.Spent(strike.X, strike.Y, strike.Z, game.Time - strike.StrikeAt);
-            if (alpha > 0f)
+            else if (game.Strike is { Struck: false } strike)
             {
-                SlingshotPhysicsVolumeArt.AddAcorn(renderer, sx, sy, sz, Size * SlingshotPhysicsLook.AcornFar, Tumble(spin), alpha);
+                (float x, float y, float z, float scale) = Flying(r, game, twig, game.Time - strike.FiredAt);
+                SlingshotPhysicsVolumeArt.AddAcorn(renderer, x, y, z, Size * scale, game.AcornTurn(SlingshotPhysicsGame.FlightSeconds - (game.Time - strike.FiredAt)));
             }
         }
 
-        /// <summary>The acorn's turn as it spins: mostly round the viewer's line, tumbling a little over.</summary>
-        private static PhysicsRotation Tumble(float angle) =>
-            PhysicsRotation.About(0f, 0f, 1f, -angle).After(PhysicsRotation.About(1f, 0f, 0f, 0.35f * (float)Math.Sin(angle * 0.5f)));
+        /// <summary>Where the acorn is <paramref name="since"/> seconds after its release, on its way to where it strikes, and its size's share.</summary>
+        private static (float X, float Y, float Z, float Scale) Flying(SlingshotRegions r, SlingshotPhysicsGame game, TwigSlingAnimation? twig, float since)
+        {
+            (float rx, float ry) = SlingshotPhysicsLook.ReleasePouch(r, twig);
+            (float u0, float v0) = SlingshotPhysicsLook.ToWorld(r, rx, ry);
+            float depth0 = PhysicsView.Project(SlingshotPhysicsGame.PouchX, SlingshotPhysicsGame.PouchY, SlingshotPhysicsGame.PouchZ).Depth;
+            (float x, float y, float z) = game.AcornFrom;
+            return SlingshotPhysicsLook.Flight(u0, v0, depth0, x, y, z, since / SlingshotPhysicsGame.FlightSeconds);
+        }
+
+        /// <summary>The acorn's short soft trail while it flies to the table: a few cream puffs behind it, smaller and fainter the older.</summary>
+        private static void Trail(IPainter p, SlingshotRegions r, SlingshotPhysicsSession s)
+        {
+            SlingshotPhysicsGame game = s.Game;
+            if (game.Strike is not { Struck: false } strike)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.puff");
+            float since = game.Time - strike.FiredAt;
+            for (int i = SlingshotPhysicsLook.TrailPuffs; i >= 1; i--)
+            {
+                float at = since - ((i + 1.2f) * SlingshotPhysicsLook.TrailGap);
+                if (at < 0f)
+                {
+                    continue;
+                }
+
+                (float x, float y, float z, float scale) = Flying(r, game, s.WindUp.Animation, at);
+                (float px, float py) = SlingshotPhysicsLook.Project(r, x, y, z);
+                (float width, float alpha) = SlingshotPhysicsLook.Trail(i);
+                float radius = SlingshotPhysicsLook.AcornCells * scale * width * r.Cell / 2f;
+                SlingshotPhysicsArt.SoftBlob(p, px, py, radius * 1.3f, radius * 1.3f, C.CreamTop, alpha);
+            }
+        }
 
         /// <summary>
         /// A tap on the scene at the page point (x, y): a wind-up of a shot at the view-plane point under it when that is on an
@@ -996,6 +1010,27 @@ namespace Bloomlings.Playtest.Design
                 (float x, float y) = SlingshotPhysicsLook.Project(r, thud.X, thud.Y, thud.Z);
                 SlingshotPhysicsArt.Puff(p, x, y, Math.Min(1f, (thud.Strength - SlingshotPhysicsGame.ThudSpeed) / 6f), since, r.Cell);
             }
+
+            // The acorn's own knocks, and the puff it leaves where it lands or lies.
+            IReadOnlyList<PhysicsTouch> touches = game.Touches;
+            for (int i = 0; i < touches.Count; i++)
+            {
+                PhysicsTouch touch = touches[i];
+                float since = game.Time - touch.At;
+                if (since < 0f || since > SlingshotPhysicsDebris.PuffSeconds || SlingshotPhysicsLook.BehindTable(touch.X, touch.Y, touch.Z))
+                {
+                    continue;
+                }
+
+                (float x, float y) = SlingshotPhysicsLook.Project(r, touch.X, touch.Y, touch.Z);
+                SlingshotPhysicsArt.Touch(p, touch.Kind, x, y, touch.Strength, since, r.Cell, i);
+            }
+
+            if (game.AcornPuff is { } gone && !SlingshotPhysicsLook.BehindTable(gone.X, gone.Y, gone.Z))
+            {
+                (float x, float y) = SlingshotPhysicsLook.Project(r, gone.X, gone.Y, gone.Z);
+                SlingshotPhysicsArt.Puff(p, x, y, 0.3f, game.Time - gone.At, r.Cell);
+            }
         }
 
         /// <summary>A cream flash and a white ring where the acorn struck (the view-plane point it was aimed at, on the struck surface); none for a miss.</summary>
@@ -1016,8 +1051,8 @@ namespace Bloomlings.Playtest.Design
             float acorn = SlingshotScreen.AcornSize(r);
             float t = after / SlingshotPhysicsLook.PopSeconds;
             p.Mark("ui.minigame.acorn_pop");
-            p.FillCircle(x, y, acorn * (0.6f + (1.4f * t)), C.CreamTop.WithAlpha(0.75f * (1f - t)));
-            p.StrokeCircle(x, y, acorn * (0.8f + (1.8f * t)), Math.Max(1.5f, acorn * 0.14f * (1f - t)), Rgba.White.WithAlpha(0.85f * (1f - t)));
+            SlingshotPhysicsArt.SoftBlob(p, x, y, acorn * (0.7f + (0.9f * t)), acorn * (0.7f + (0.9f * t)), C.CreamTop, 0.6f * (1f - t));
+            p.StrokeCircle(x, y, acorn * (0.6f + (1.1f * t)), Math.Max(1.5f, acorn * 0.12f * (1f - t)), Rgba.White.WithAlpha(0.85f * (1f - t)));
         }
 
         /// <summary>Three or more breaks in one shot: "Combo ×N" pops over the table where the last one broke, growing with each.</summary>

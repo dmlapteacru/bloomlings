@@ -98,7 +98,7 @@ namespace Bloomlings.Client.UI.Design
         public const float DebrisSeconds = 0.9f, PuffSeconds = 0.4f;
 
         /// <summary>The pieces' fall (cells a second squared, y down) and the share of the item's velocity they keep.</summary>
-        public const float Gravity = 6f, Inherit = 0.12f;
+        public const float Gravity = 9f, Inherit = 0.12f;
 
         /// <summary>How long a piece takes to fade out at the end of its life.</summary>
         private const float Fade = 0.22f;
@@ -161,6 +161,32 @@ namespace Bloomlings.Client.UI.Design
                 default:
                     Thud(pieces, seed, since, w);
                     break;
+            }
+        }
+
+        /// <summary>How long a knock's glint shows.</summary>
+        public const float GlintSeconds = 0.22f;
+
+        /// <summary>
+        /// The glint where the acorn rings off stone or tin (its place the middle), <paramref name="strength"/> 0–1: a few short
+        /// sparks thrown out round it, the harder the knock the more and the farther, into a list the page keeps (cleared first).
+        /// </summary>
+        public static void FillGlint(List<DebrisPiece> pieces, int seed, float since, float strength)
+        {
+            pieces.Clear();
+            if (!(since >= 0f) || since > GlintSeconds || strength <= 0f)
+            {
+                return;
+            }
+
+            float u = since / GlintSeconds, s = Math.Min(1f, strength), ease = 1f - ((1f - u) * (1f - u));
+            int sparks = 3 + (int)(3f * s);
+            for (int i = 1; i <= sparks; i++)
+            {
+                float angle = Up + (((i - 0.5f) / sparks) - 0.5f + ((Hash(seed, 110 + i, 1) - 0.5f) * 0.2f)) * 4.2f;
+                float reach = (0.08f + (0.3f * s * (0.7f + (0.6f * Hash(seed, 110 + i, 2))))) * ease;
+                float size = (0.07f + (0.08f * s)) * (1f - u);
+                pieces.Add(new DebrisPiece(DebrisShape.Spark, 2, Cos(angle) * reach, Sin(angle) * reach, size, size, (angle * 180f / (float)Math.PI) + 45f, 1f - (u * u), 1f));
             }
         }
 

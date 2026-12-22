@@ -78,7 +78,7 @@ namespace Bloomlings.Client.UI.Design
         public const float AimRingFrom = 0.34f, AimRingTo = 0.22f, AimRingFadeIn = 0.08f;
 
         /// <summary>The acorn's pop where it hit, and the wait after the last break before the cleared card.</summary>
-        public const float PopSeconds = 0.35f, ClearedDelay = 0.7f;
+        public const float PopSeconds = 0.2f, ClearedDelay = 0.7f;
 
         /// <summary>The world's table and floor (<see cref="PhysicsView"/>): the table's length and thickness, the floor's height.</summary>
         public const float TableWidth = PhysicsView.TableWidth, TableThickness = PhysicsView.TableThickness, FloorY = PhysicsView.FloorY;
@@ -353,113 +353,53 @@ namespace Bloomlings.Client.UI.Design
         /// The acorn's flight into the scene at <paramref name="t"/> (0–1), as a world point: on the page it runs from the pouch
         /// (the view-plane point (u0, v0)) to the point it strikes (x1, y1, z1) in a gentle arc rising over the straight line,
         /// while it goes into the scene from <paramref name="depth0"/> (the game's pouch's depth, in front of everything) to the
-        /// strike's depth; and its size as a share of its size in the pouch (shrinking a little as it goes in).
+        /// strike's depth; and its size as a share of its size in the pouch (shrinking a little as it goes in). It climbs the page
+        /// slower and slower, so at the strike it moves there about as fast as the acorn that flies on into the scene.
         /// </summary>
         public static (float X, float Y, float Z, float Scale) Flight(float u0, float v0, float depth0, float x1, float y1, float z1, float t)
         {
             t = Math.Max(0f, Math.Min(1f, t));
             (float u1, float v1, float depth1) = PhysicsView.Project(x1, y1, z1);
-            float rise = Rise(v0, v1);
+            float rise = Rise(v0, v1), up = t * (1.5f - (0.5f * t));
             float u = u0 + ((u1 - u0) * t);
-            float v = v0 + ((v1 - v0) * t) + (rise * 4f * t * (1f - t));
+            float v = v0 + ((v1 - v0) * up) + (rise * 4f * t * (1f - t));
             float depth = depth0 + ((depth1 - depth0) * t);
             (float x, float y, float z) = PhysicsView.Unproject(u, v, depth);
             return (x, y, z, 1f - ((1f - AcornFar) * t));
         }
 
         /// <summary>How far the flight's arc rises over its straight line on the page, from the pouch's height to the point's.</summary>
-        private static float Rise(float v0, float v1) => Math.Max(0.5f, Math.Abs(v1 - v0) * 0.1f);
-
-        /// <summary>How far a missed acorn carries on past the point it was aimed at, in flights (its flight's length and time), fading out as it goes.</summary>
-        public const float MissCarry = 0.6f;
+        private static float Rise(float v0, float v1) => Math.Max(0.25f, Math.Abs(v1 - v0) * 0.06f);
 
         /// <summary>
-        /// A missed acorn <paramref name="t"/> flights after it left the pouch (as <see cref="Flight"/>; past 1 it is past the
-        /// point it was aimed at, where nothing stood): it carries on along its flight's way into the scene, slowing, shrinking
-        /// and fading out over <see cref="MissCarry"/> flights, never bouncing off thin air; its alpha 0 when it is gone.
+        /// The acorn's trail in flight: how many soft puffs follow it, how far apart (seconds of its flight), and the first one's
+        /// width and alpha (shares of the acorn's); each smaller and fainter than the one before.
         /// </summary>
-        public static (float X, float Y, float Z, float Scale, float Alpha) FlightOn(float u0, float v0, float depth0, float x1, float y1, float z1, float t)
+        public const int TrailPuffs = 16;
+
+        public const float TrailGap = 0.005f, TrailWidth = 0.7f, TrailAlpha = 0.17f;
+
+        /// <summary>The width (a share of the acorn's) and the alpha of the trail's puff <paramref name="i"/>, counted from 1 behind the acorn.</summary>
+        public static (float Width, float Alpha) Trail(int i)
         {
-            float s = Math.Max(0f, t - 1f);
-            if (s >= MissCarry)
-            {
-                return (x1, y1, z1, AcornFar, 0f);
-            }
-
-            // On along the flight's way as it ends (its tangent per flight), slowing to a stop as it fades.
-            (float u1, float v1, float depth1) = PhysicsView.Project(x1, y1, z1);
-            float go = s * (1f - (s / (2f * MissCarry)));
-            float u = u1 + ((u1 - u0) * go);
-            float v = v1 + (((v1 - v0) - (4f * Rise(v0, v1))) * go);
-            float depth = depth1 + ((depth1 - depth0) * go);
-            (float x, float y, float z) = PhysicsView.Unproject(u, v, depth);
-            float k = s / MissCarry;
-            return (x, y, z, AcornFar * (1f - (0.35f * k)), 1f - k);
+            float k = 1f - (i / (TrailPuffs + 1f));
+            return (TrailWidth * (0.35f + (0.65f * k)), TrailAlpha * k);
         }
-
-        /// <summary>The spent acorn's fall (cells a second squared), the ground it lands on in front of the table (z), and its radius.</summary>
-        public const float DropGravity = 9f, DropFront = 0.75f, DropRadius = 0.12f;
-
-        /// <summary>The spent acorn's bounce off what it struck, its hop where it lands, and how long it lies there fading.</summary>
-        public const float DropBounce = 0.2f, DropHop = 0.24f, DropLinger = 0.32f;
-
-        /// <summary>How long the spent acorn shows after a strike at the height <paramref name="y"/>: its bounce, its fall, its hop and its fade.</summary>
-        public static float SpentSeconds(float y) => DropBounce + DropFall(y) + DropHop + DropLinger;
-
-        /// <summary>The top of the spent acorn's bounce over a strike at the height <paramref name="y"/>.</summary>
-        private static float DropPeak(float y) => Math.Max(y, 0.35f) + 0.28f;
-
-        /// <summary>How long it falls from the top of its bounce to the ground.</summary>
-        private static float DropFall(float y) => (float)Math.Sqrt(2f * Math.Max(0.01f, DropPeak(y) - (FloorY + DropRadius)) / DropGravity);
 
         /// <summary>
-        /// The spent acorn <paramref name="since"/> seconds after it struck at the world point (x, y, z): it bounces off toward
-        /// the viewer and up a little, past the table's front edge (so it never sinks into the table), drops to the ground
-        /// (<see cref="FloorY"/>) in front of the table, hops once and fades; its alpha 0 when it is gone
-        /// (<see cref="SpentSeconds"/>), and its spin (radians).
+        /// How much of the acorn shows once it is a body: as an item does behind the table (<see cref="Shown"/>), and what flies on
+        /// past everything fades into the distance from <see cref="FarFrom"/> cells into the scene on, gone where the game lets it go.
         /// </summary>
-        public static (float X, float Y, float Z, float Alpha, float Spin) Spent(float x, float y, float z, float since)
+        public static float AcornShown(float x, float y, float z, float gone)
         {
-            float total = SpentSeconds(y);
-            if (since < 0f || since > total)
-            {
-                return (x, y, z, 0f, 0f);
-            }
-
-            float frontZ = PhysicsView.Front - 0.35f, groundZ = PhysicsView.Front - DropFront;
-            float peakY = DropPeak(y), fall = DropFall(y);
-            float drift = (x < PouchX ? -1f : 1f) * 0.3f;
-            float px, py, pz;
-            if (since < DropBounce)
-            {
-                // Off the struck surface toward the viewer and up, past the table's front edge.
-                float t = since / DropBounce;
-                float ease = 1f - ((1f - t) * (1f - t));
-                px = x + (drift * 0.4f * t);
-                pz = z + ((frontZ - z) * ease);
-                py = y + ((peakY - y) * (float)Math.Sin(t * Math.PI / 2.0));
-            }
-            else
-            {
-                float t = since - DropBounce;
-                float ground = FloorY + DropRadius;
-                px = x + (drift * 0.4f) + (drift * Math.Min(t, fall + DropHop));
-                pz = frontZ + ((groundZ - frontZ) * Math.Min(1f, t / Math.Max(0.01f, fall)));
-                if (t < fall)
-                {
-                    py = peakY - (0.5f * DropGravity * t * t);
-                }
-                else
-                {
-                    // One small hop where it lands.
-                    float h = (t - fall) / DropHop;
-                    py = h < 1f ? ground + (0.22f * 4f * h * (1f - h)) : ground;
-                }
-            }
-
-            float alpha = since < total - DropLinger ? 1f : (total - since) / DropLinger;
-            return (px, py, pz, alpha, since * 11f * (x < PouchX ? 1f : -1f));
+            float far = 1f - ((z - FarFrom) / (gone - FarFrom));
+            return Math.Max(0f, Math.Min(1f, far)) * Shown(AcornParts, x, y, z, PhysicsRotation.Identity);
         }
+
+        /// <summary>From how far into the scene (z) a stray acorn starts to fade.</summary>
+        public const float FarFrom = 2.4f;
+
+        private static readonly PhysicsPart[] AcornParts = { new PhysicsPart(PhysicsPartShape.Sphere, 0f, 0f, 0f, AcornCells * AcornFar, AcornCells * AcornFar, AcornCells * AcornFar) };
 
         /// <summary>
         /// How much of an item shows (its alpha), decided on the page: what has gone behind the table (its middle past the table's

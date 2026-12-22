@@ -15,6 +15,7 @@
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsItems.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsBodies.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsGame.cs" />
+    <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsAcorn.cs" />
     <Compile Include="../../client/Assets/Bloomlings/Meta/MiniGames/SlingshotPhysicsBot.cs" />
   </ItemGroup>
 </Project>

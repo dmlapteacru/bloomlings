@@ -410,16 +410,16 @@ namespace Bloomlings.Client.Meta.MiniGames
 
         /// <summary>
         /// The knock that costs an item of <paramref name="material"/> one hit (see <see cref="PhysicsItemSpec.Threshold"/>; at
-        /// gravity 6 a fall of h cells lands at about √(12h)): glass and porcelain at a fall of a third of a cell or a topple,
+        /// gravity 9 a fall of h cells lands at about √(18h)): glass and porcelain at a fall of a third of a cell or a topple,
         /// fruit a little more, clay at a fall off a shelf (about a cell), wood only at a heavy landing; never what does not break.
         /// </summary>
         public static float ThresholdOf(PhysicsMaterial material) => material switch
         {
-            PhysicsMaterial.Glass => 2f,
-            PhysicsMaterial.Porcelain => 2f,
-            PhysicsMaterial.Fruit => 2.4f,
-            PhysicsMaterial.Clay => 3.4f,
-            PhysicsMaterial.Wood => 5.5f,
+            PhysicsMaterial.Glass => 2.4f,
+            PhysicsMaterial.Porcelain => 2.4f,
+            PhysicsMaterial.Fruit => 2.9f,
+            PhysicsMaterial.Clay => 4.1f,
+            PhysicsMaterial.Wood => 6.6f,
             _ => float.PositiveInfinity,
         };
 

@@ -21,6 +21,8 @@
   <ItemGroup>
     <Compile Include="UnityStubs.cs" />
     <Compile Include="../Assets/Bloomlings/**/*.cs" />
+    <!-- The packed trial tables of the physics slingshot's shot tests, shared with its tools. -->
+    <Compile Include="../../tools/slingshot-physics/TrialPacks.cs" />
     <!-- Unity's test framework ships NUnit 3; NUnit 4 has no netstandard build. -->
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

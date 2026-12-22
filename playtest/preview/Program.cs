@@ -114,9 +114,9 @@ for (int i = 0; i < args.Length; i++)
     }
     else if (args[i] == "--slingshot-film" && i + 4 < args.Length)
     {
-        // --slingshot-film <table 1-6> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)
+        // --slingshot-film <table 1-6, or a trial pack: stall, cans, bricks, jars> <u> <v> <out.png>: twelve moments of one shot as the page draws them (SlingshotReview.Film)
         System.Globalization.CultureInfo plain = System.Globalization.CultureInfo.InvariantCulture;
-        return SlingshotReview.Film(int.Parse(args[i + 1], plain), float.Parse(args[i + 2], plain), float.Parse(args[i + 3], plain), args[i + 4]);
+        return SlingshotReview.Film(args[i + 1], float.Parse(args[i + 2], plain), float.Parse(args[i + 3], plain), args[i + 4]);
     }
     else if (args[i] == "--slingshot-forms" && i + 1 < args.Length)
     {

@@ -306,6 +306,36 @@ namespace Bloomlings.Playtest.Design
             }
         }
 
+        /// <summary>
+        /// Where the acorn touched a thing (<see cref="PhysicsTouch"/>), at the page point (<paramref name="x"/>,
+        /// <paramref name="y"/>): a breath of dust the harder the knock the bigger, and off stone and tin a few bright sparks
+        /// (<see cref="SlingshotPhysicsDebris.FillGlint"/>). What pops shows its own pieces instead.
+        /// </summary>
+        public static void Touch(IPainter p, PhysicsItemKind? kind, float x, float y, float strength, float since, float cell, int seed)
+        {
+            PhysicsMaterial? material = kind is { } k ? PhysicsItems.Of(k).Material : null;
+            if (material is PhysicsMaterial.Glass or PhysicsMaterial.Porcelain or PhysicsMaterial.Fruit)
+            {
+                return;
+            }
+
+            float s = Math.Min(1f, strength / 14f);
+            Puff(p, x, y, 0.55f * s, since, cell);
+            if (material is not (PhysicsMaterial.Moss or PhysicsMaterial.Stone or PhysicsMaterial.Tin) || since > SlingshotPhysicsDebris.GlintSeconds)
+            {
+                return;
+            }
+
+            p.Mark("ui.minigame.debris");
+            SlingshotPhysicsDebris.FillGlint(s_pieces, seed, since, s);
+            float line = Math.Max(1.5f, cell * 0.03f);
+            for (int i = 0; i < s_pieces.Count; i++)
+            {
+                DebrisPiece piece = s_pieces[i];
+                Spark(p, x + (piece.X * cell), y + (piece.Y * cell), piece.Width * cell, piece.Height * cell, piece.Turn, line, C.CreamTop.WithAlpha(piece.Alpha), C.MedalGold.WithAlpha(0.6f * piece.Alpha));
+            }
+        }
+
         [ThreadStatic]
         private static float[]? s_blobPoints, s_blobTexels;
 

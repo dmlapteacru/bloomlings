@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Bloomlings.Client.Meta.MiniGames;
 using Bloomlings.Client.UI.Design;
 using Bloomlings.Playtest.Design;
+using Bloomlings.Tools.SlingshotPhysics;
 using SkiaSharp;
 using C = Bloomlings.Client.UI.Design.DesignTokens.Colors;
 
@@ -139,19 +141,28 @@ namespace Bloomlings.Playtest.Preview
         }
 
         /// <summary>
-        /// Twelve moments of one shot on table <paramref name="table"/> (1–6) at the view-plane point (u, v) (cells: u from the
-        /// table's left end, v up from its middle line), as the page draws them: before it, in flight, at the strike and after.
+        /// Twelve moments of one shot on table <paramref name="table"/> (1–6, or a trial pack's name, <see cref="TrialPacks"/>) at
+        /// the view-plane point (u, v) (cells: u from the table's left end, v up from its middle line), as the page draws them:
+        /// before it, in flight, at the strike and after.
         /// </summary>
-        public static int Film(int table, float u, float v, string output)
+        public static int Film(string table, float u, float v, string output)
         {
-            float[] at = { 0f, 0.3f, 0.43f, 0.5f, 0.6f, 0.75f, 0.95f, 1.2f, 1.5f, 2f, 2.8f, 4f };
+            float[] at = { 0f, 0.3f, 0.43f, 0.47f, 0.52f, 0.6f, 0.72f, 0.9f, 1.15f, 1.5f, 2.1f, 3.2f };
             const int Columns = 4;
             const float Shrink = 0.62f;
             using var p = new SkiaPainter(1080, 2340, new Insets(110, 63));
             SlingshotRegions r = SlingshotPhysicsLook.Page(ScreenLayout.SafeArea(p.Width, p.Height, p.Insets), p.U(1f));
             VolumeViewport view = SlingshotPhysicsLook.View(r);
             var session = new SlingshotPhysicsSession();
-            session.Show(Math.Max(1, Math.Min(PhysicsItems.Stages.Count, table)) - 1);
+            int trial = TrialPacks.Names.ToList().IndexOf(table);
+            if (trial >= 0)
+            {
+                session.Show(trial, TrialPacks.Stages);
+            }
+            else
+            {
+                session.Show(Math.Max(1, Math.Min(PhysicsItems.Stages.Count, int.Parse(table, System.Globalization.CultureInfo.InvariantCulture))) - 1);
+            }
 
             float now = 0f, fired = -1f;
             session.Update(now);
