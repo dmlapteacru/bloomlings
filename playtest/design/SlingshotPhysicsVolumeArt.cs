@@ -30,7 +30,7 @@ namespace Bloomlings.Playtest.Design
         public static readonly IVolumeLook Look = new Recipes();
 
         /// <summary>A renderer with this look; keep one per page and reuse it every frame.</summary>
-        public static VolumeRenderer NewRenderer() => new VolumeRenderer(Look);
+        public static VolumeRenderer NewRenderer(bool sun = true) => new VolumeRenderer(Look) { Sun = sun };
 
         /// <summary>
         /// The one wooden table: its top plate from <paramref name="left"/> over <paramref name="width"/> cells and

@@ -37,6 +37,9 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The renderer of the scene's volumes, kept for the page (its lists are reused frame to frame).</summary>
         public VolumeRenderer Renderer { get; } = SlingshotPhysicsVolumeArt.NewRenderer();
 
+        /// <summary>The renderer of the few things shown alone, on the explainer and the How to play card.</summary>
+        public VolumeRenderer Samples { get; } = SlingshotPhysicsVolumeArt.NewRenderer(sun: false);
+
         /// <summary>The next shot's wind-up: the tapped point until the release, Twig's frame or the drawn band at a moment.</summary>
         public SlingshotWindUp WindUp { get; } = new SlingshotWindUp(TwigSling);
 
@@ -214,6 +217,14 @@ namespace Bloomlings.Playtest.Design
         /// <summary>The build's file of the animation's numbers, beside its frames in the Decor folder.</summary>
         private const string TwigSlingFile = "decor/" + OwnerPictures.TwigSlingData;
 
+        private bool _cleared;
+
+        /// <summary>
+        /// Whether the cleared table's card is up: a moment after the last thing went or broke on the ground. Once up it stays: what lands
+        /// later still must not take its button from under the finger.
+        /// </summary>
+        public bool Cleared() => _cleared = Game.StageCleared && !Game.Busy && (_cleared || Game.Time - LastBreakAt >= SlingshotPhysicsLook.ClearedDelay);
+
         /// <summary>When the last item of the shot was gone from the table, or broke on the ground under it (the game's clock), or −1.</summary>
         public float LastBreakAt
         {
@@ -310,7 +321,7 @@ namespace Bloomlings.Playtest.Design
 
             Sounds(app, s);
 
-            if (game.StageCleared && !game.Busy && game.Time - s.LastBreakAt >= SlingshotPhysicsLook.ClearedDelay)
+            if (s.Cleared())
             {
                 bool last = game.Stage + 1 >= game.StageCount;
                 SlingshotScreen.ClearedCard(p, s.Checkpoints.Next(game.Stage).Reward, last, () =>
@@ -723,7 +734,8 @@ namespace Bloomlings.Playtest.Design
         /// <summary>A few things as volumes standing side by side, fitted in <paramref name="art"/> (the How to play card's rows, the explainer's pictures).</summary>
         private static void Volumes(IPainter p, DesignApp app, PhysicsItemKind[] kinds, Box art)
         {
-            VolumeRenderer renderer = app.SlingshotPhysics.Renderer;
+            // Not the scene's renderer: things without a number are told apart by their place in the list, as its tables are.
+            VolumeRenderer renderer = app.SlingshotPhysics.Samples;
             renderer.Begin();
             float x = 0f, height = 0f;
             var widths = new float[kinds.Length];
@@ -877,7 +889,7 @@ namespace Bloomlings.Playtest.Design
 
         private static void AddAcorn(VolumeRenderer renderer, PhysicsAcorn acorn)
         {
-            float alpha = acorn.Shown * (PictureTables ? SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ) : SlingshotPhysicsLook.Far(acorn.Z, SlingshotPhysicsGame.OffZ));
+            float alpha = acorn.Shown * (PictureTables ? SlingshotPhysicsLook.AcornShown(acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsGame.OffZ) : 1f);
             if (alpha > 0.01f)
             {
                 SlingshotPhysicsVolumeArt.AddAcorn(renderer, acorn.X, acorn.Y, acorn.Z, SlingshotPhysicsLook.AcornCells * SlingshotPhysicsLook.AcornFar, acorn.Rotation, alpha);

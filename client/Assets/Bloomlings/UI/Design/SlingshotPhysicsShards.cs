@@ -196,7 +196,7 @@ namespace Bloomlings.Client.UI.Design
 
         // Scratch: the hull, the seeds, the clips.
         private float[] _hull = new float[2 * 256];
-        private float[] _seeds = new float[2 * 16];
+        private float[] _seeds = new float[2 * 24];
         private const int Carried = Stride - 1;
         private readonly float[] _clipA = new float[Carried * MaxCell], _clipB = new float[Carried * MaxCell];
         private readonly float[] _cellA = new float[2 * MaxCell], _cellB = new float[2 * MaxCell];
@@ -212,7 +212,7 @@ namespace Bloomlings.Client.UI.Design
         public VolumeShards(IVolumeLook look)
         {
             _look = look;
-            _renderer = new VolumeRenderer(look) { Caches = false };
+            _renderer = new VolumeRenderer(look) { Caches = false, Sun = false };
         }
 
         /// <summary>How many pieces the last cut made.</summary>
@@ -1213,7 +1213,7 @@ namespace Bloomlings.Client.UI.Design
                 maxV = Math.Max(maxV, _cellA[(i * 2) + 1]);
             }
 
-            int seeds = _break.Seeds > 0 ? _break.Seeds : 9 + (int)(Hash(900, 1) * 4f);
+            int seeds = _break.Seeds > 0 ? Math.Min(_break.Seeds, _seeds.Length / 2) : 9 + (int)(Hash(900, 1) * 4f);
             int placed = 0;
             for (int attempt = 0; attempt < 200 && placed < seeds; attempt++)
             {

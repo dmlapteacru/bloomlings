@@ -802,7 +802,7 @@ namespace Bloomlings.Playtest.Design
                 case PhysicsItemKind.Planter:
                     return new VolumeBreak(C.CreamFace.Mix(C.ButtonOrange, 0.3f), 0.055f, C.WoodDark.Darken(0.2f), 22, wet: false, bare: Open(item) ? item.Design + BareDesign : 0, loose: Open(item) ? item.Design + LooseDesign : 0);
                 case PhysicsItemKind.Gable:
-                    return new VolumeBreak(C.ButtonOrange.Mix(C.CreamFace, 0.45f), 0.08f, C.ButtonOrange.Mix(C.CreamFace, 0.3f), 20, wet: false);
+                    return new VolumeBreak(C.ButtonOrange.Mix(C.CreamFace, 0.45f), 0.08f, C.ButtonOrange.Mix(C.CreamFace, 0.3f), 20, wet: false, seeds: 18);
                 default:
                     return default;
             }

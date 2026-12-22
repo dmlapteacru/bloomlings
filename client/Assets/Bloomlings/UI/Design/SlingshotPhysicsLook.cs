@@ -468,6 +468,11 @@ namespace Bloomlings.Client.UI.Design
             for (int i = 0; i < boards.Count; i++)
             {
                 PhysicsBoard b = boards[i];
+                if (y > b.Y - OnTop && b.Over(x, z))
+                {
+                    // On the top itself: a knock on it is found a hair inside it.
+                    continue;
+                }
 
                 // Where the line on toward the viewer crosses the levels of the top and of its foot side, and its length between them.
                 float t0 = (b.Y - TableThickness - y) / dy, t1 = (b.Y - y) / dy;
@@ -483,6 +488,9 @@ namespace Bloomlings.Client.UI.Design
 
             return false;
         }
+
+        /// <summary>How far under a table's top (cells) a place still counts as on it: things land a little into it.</summary>
+        private const float OnTop = 0.06f;
 
         /// <summary>How far from an item's outline (cells) a tap still aims at it.</summary>
         public const float TapReach = 0.3f;

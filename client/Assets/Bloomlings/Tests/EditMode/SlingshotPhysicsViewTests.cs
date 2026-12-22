@@ -251,5 +251,16 @@ namespace Bloomlings.Client.Tests
             VolumeSun.At(4.5f, 0f, -0.5f, out float x, out float y, out float up);
             Assert.That(sun.Shade(x, y, up, VolumeSun.Ground, 2f, 0.02f), Is.EqualTo(0f), "beside them the sun shines");
         }
+
+        [Test]
+        public void AKnock_OnATablesTop_IsSeen_AndOneBehindItIsHidden()
+        {
+            PhysicsBoard board = PhysicsBoard.Usual;
+            var boards = new[] { board };
+            Assert.That(SlingshotPhysicsLook.Hidden(boards, PhysicsView.Mid, -0.005f, 0f), Is.False, "things land a hair into the top");
+            Assert.That(SlingshotPhysicsLook.Hidden(boards, PhysicsView.Mid, 0.4f, 0f), Is.False);
+            Assert.That(SlingshotPhysicsLook.Hidden(boards, PhysicsView.Mid, -0.2f, board.Z + (board.Depth / 2f) + 0.2f), Is.True, "just behind and under it");
+            Assert.That(SlingshotPhysicsLook.Hidden(boards, PhysicsView.Mid, PhysicsView.FloorY, board.Z - (board.Depth / 2f) - 0.5f), Is.False, "on the ground before it");
+        }
     }
 }
